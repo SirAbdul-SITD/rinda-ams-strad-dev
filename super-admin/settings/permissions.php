@@ -145,7 +145,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $result = ['type' => 'danger', 'message' => $e->getMessage()];
     } catch (PDOException $e) {
         error_log('permissions: ' . $e->getMessage());
-        $result = ['type' => 'danger', 'message' => 'Could not save. Has the latest database migration been run?'];
+        $result = ['type' => 'danger', 'message' => 'It was not saved. Please try again. If it happens again, open Settings > Database update (main account) and run it.'];
     }
     $_SESSION['permissions_flash'] = $result;
     $anchor = $action === 'admin_portal_perms' ? '#admin-portal' : (strncmp($action, 'bursar_', 7) === 0 ? '#bursars' : (str_starts_with($action, 'admin') || $action === 'add_admin' ? '#admins' : ''));
@@ -166,7 +166,7 @@ try {
         ORDER BY s.first_name, s.last_name")->fetchAll(PDO::FETCH_ASSOC);
 } catch (PDOException $e) {
     error_log('permissions staff: ' . $e->getMessage());
-    $flash = ['type' => 'danger', 'message' => 'Could not load staff. Has the latest database migration been run?'];
+    $flash = ['type' => 'danger', 'message' => 'The staff list could not be shown. Please try again. If it happens again, open Settings > Database update (main account) and run it.'];
 }
 $admins = $pdo->query('SELECT id, first_name, last_name, email, status, type FROM super_admin ORDER BY first_name')->fetchAll(PDO::FETCH_ASSOC);
 $bursars = array_values(array_filter($admins, static fn($a) => bursar_type($a['type'])));
@@ -366,7 +366,7 @@ $(function () {
     $('#staffResetModal').modal('show');
   });
   $(document).on('submit', '.admin-status-form', function () {
-    return $(this).find('[name=status]').val() === '1' || confirm('Disable this super admin? They will no longer be able to sign in.');
+    return $(this).find('[name=status]').val() === '1' || confirm('Disable ' + $(this).closest('td').find('.reset-pass').data('name') + '? They will no longer be able to sign in.');
   });
 });
 </script>

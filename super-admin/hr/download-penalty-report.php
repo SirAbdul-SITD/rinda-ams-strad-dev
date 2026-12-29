@@ -1,6 +1,6 @@
 <?php
 /*
- * HR > Penalties > Download Report (CSV).
+ * HR > Penalties > Download Report (Excel).
  *   type=summary     one row per department: count and total, settled or not
  *   type=detailed    one row per penalty
  *   type=department  one row per penalty, grouped by department
@@ -75,4 +75,6 @@ if ($type === 'summary') {
     $totals = ['TOTAL', $sum(1), $sum(2), $sum(3), $sum(4)];
 }
 
-send_csv_report("penalty_report_{$month}_{$type}.csv", $headers, $rows, $totals);
+send_sheet_report("penalty_report_{$month}_{$type}.xlsx", $headers, $rows, $totals, $type === 'summary'
+    ? [1 => 'whole', 2 => 'whole', 3 => 'whole', 4 => 'money']
+    : [4 => 'money', 5 => 'day', 7 => 'time', 8 => 'time']);

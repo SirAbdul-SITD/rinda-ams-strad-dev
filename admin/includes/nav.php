@@ -20,7 +20,7 @@ return [
                      'academics/parents.php', 'academics/parent.php', 'academics/add_parent.php', 'academics/edit_parent.php', 'academics/parent-slips.php', 'academics/parent-requests.php']],
         ['label' => 'Results', 'icon' => 'check-circle', 'href' => 'assessments/index.php', 'match' => ['assessments/']],
         ['label' => 'Lessons', 'icon' => 'book-open', 'href' => 'resources/index.php',
-         'match' => ['resources/', 'academics/lesson-notes.php', 'academics/scheme.php', 'academics/curriculum.php', 'academics/assignments.php', 'academics/online-classes.php', 'academics/tests.php', 'academics/entrance.php', 'academics/library.php']],
+         'match' => ['resources/', 'academics/lesson-notes.php', 'academics/scheme.php', 'academics/curriculum.php', 'academics/assignments.php', 'academics/online-classes.php', 'academics/tests.php', 'academics/entrance.php', 'academics/practice.php', 'academics/library.php']],
     ],
 
     // The Control Panel (the grid button in the top bar): name, icon, address, section it stands for.
@@ -44,7 +44,8 @@ return [
             ['label' => 'All Subjects', 'href' => 'academics/all-subjects.php', 'icon' => 'server'],
             ['label' => 'Add subjects to classes', 'href' => 'academics/bulk-subjects.php', 'icon' => 'plus-square'],
             ['label' => 'Subject teachers', 'href' => 'academics/bulk-teachers.php', 'icon' => 'user-check'],
-            ['label' => 'All Classes', 'href' => 'academics/all-classes.php', 'icon' => 'home', 'match' => ['academics/section.php', 'academics/groups.php']],
+            ['label' => 'All Classes', 'href' => 'academics/all-classes.php', 'icon' => 'home', 'match' => ['academics/section.php']],
+            ['label' => 'Clubs and groups', 'href' => 'academics/clubs.php', 'icon' => 'layers', 'match' => ['academics/groups.php']],
             ['label' => 'Class Management', 'href' => 'academics/class_management.php', 'icon' => 'fast-forward', 'match' => ['academics/class-move.php']],
             ['label' => 'Timetable', 'href' => 'academics/timetable.php', 'icon' => 'calendar'],
             ['label' => 'Attendance register', 'href' => 'academics/attendance-register.php', 'icon' => 'check-square'],

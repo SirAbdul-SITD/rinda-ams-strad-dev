@@ -11,8 +11,10 @@
  * Viewed under Settings > Activity Log (super-admin).
  */
 
+require_once __DIR__ . '/table-make.php';
+
 if (!function_exists('activity_log')) {
-    define('ACTIVITY_LOG_SKIP_PAGES', '/^(fetch|get|check|search|load|lookup|push|staff-lookup|mark-messages-read|draft)[-_.]|^(class-remarks|bulk-subjects|bulk-teachers|bulk-fees|copy-types|class-move|export|students-export)\.php$/i');
+    define('ACTIVITY_LOG_SKIP_PAGES', '/^(fetch|get|check|search|load|lookup|push|staff-lookup|mark-messages-read|draft)[-_.]|^(class-remarks|ratings|scheme|bulk-subjects|bulk-teachers|bulk-fees|copy-types|class-move|export|students-export)\.php$/i');
     define('ACTIVITY_LOG_SECRET_FIELDS', '/pass|pwd|token|csrf|otp|secret|pin$|^pin|card|cvv|auth|signature|key$|^meet_link$/i');
 
     function activity_log_pdo(?PDO $pdo = null): ?PDO
@@ -34,12 +36,12 @@ if (!function_exists('activity_log')) {
     function activity_log_ensure(PDO $pdo): void
     {
         static $done = false;
-        if ($done) {
+        if ($done || $pdo->inTransaction()) { // making a table would end the transaction and save it
             return;
         }
         $done = true;
         try {
-            $pdo->exec("CREATE TABLE IF NOT EXISTS activity_log (
+            table_make($pdo, "CREATE TABLE IF NOT EXISTS activity_log (
                 id BIGINT AUTO_INCREMENT PRIMARY KEY,
                 portal VARCHAR(20) NOT NULL,
                 user_id INT NULL,
@@ -69,6 +71,10 @@ if (!function_exists('activity_log')) {
             return;
         }
         activity_log_ensure($pdo);
+        $portal = $portal === 'staff' ? 'staffs' : $portal; // the name of the portal, as every other line has it
+        if (trim((string) $userName) === '' && $userId !== null && $userId === (int) ($_SESSION['user_id'] ?? 0)) {
+            $userName = trim(($_SESSION['first_name'] ?? '') . ' ' . ($_SESSION['last_name'] ?? '')) ?: null;
+        }
         if ($portal === 'super-admin' && $userName !== null && demo_site() && demo_on() && !demo_email($_SESSION['email'] ?? null)) {
             $userName = 'Main Account'; // demo visitors can read this list
         }
@@ -126,6 +132,43 @@ if (!function_exists('activity_log')) {
         return mb_substr(implode(', ', $parts), 0, 1000);
     }
 
+    /** Is this message of a page ['type' => 'danger', 'message' => ...] or [words, kind] an error? */
+    function activity_log_refusal(array $v): bool
+    {
+        $words = array_filter([$v['type'] ?? null, $v['message'] ?? null, $v[0] ?? null, $v[1] ?? null], 'is_string');
+        // A warning can also say that it was saved, with a remark: only its words tell.
+        return array_intersect(['error', 'danger'], $words) || (in_array('warning', $words, true)
+            && preg_match('/nothing was |cannot be deleted|not found|could not be found|no longer exists|has already been|there is nobody|is not (here|marked)|^tick /i', implode(' ', $words)));
+    }
+
+    /** Did the page answer the form in place (no redirect) with an error? Pages keep it in one of these variables. */
+    function activity_log_refused_here(): bool
+    {
+        if (http_response_code() !== 200) {
+            return false;
+        }
+        foreach (['error', 'error_msg', 'errors', 'bad', 'flash', 'result', 'message'] as $name) {
+            $v = $GLOBALS[$name] ?? null;
+            if (is_array($v) ? ($name === 'errors' ? $v !== [] : activity_log_refusal($v))
+                : is_string($v) && $v !== '' && (in_array($name, ['error', 'error_msg', 'errors', 'bad'], true) || strpos($v, 'alert-danger') !== false)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /** The error messages waiting for the next page: key => text. */
+    function activity_log_errors(): array
+    {
+        $out = [];
+        foreach ($_SESSION ?? [] as $k => $v) {
+            if (is_array($v) && preg_match('/flash$|^message$/', (string) $k) && activity_log_refusal($v)) {
+                $out[$k] = md5((string) json_encode($v));
+            }
+        }
+        return $out;
+    }
+
     /** Call once from a portal bootstrap: logs this request at the end if it was a form submission. */
     function activity_log_watch_posts(string $portal, PDO $pdo): void
     {
@@ -138,14 +181,38 @@ if (!function_exists('activity_log')) {
         }
         $post = $_POST;
         $files = $_FILES;
-        register_shutdown_function(static function () use ($portal, $pdo, $page, $post, $files): void {
+        // The start of the answer tells whether a form without a page change was saved ({"success":false,...}).
+        // Pieces go out at once (size 1), so nothing on the page changes.
+        $start = '';
+        ob_start(static function (string $piece) use (&$start): string {
+            if (strlen($start) < 400) {
+                $start .= substr($piece, 0, 400);
+            }
+            return $piece;
+        }, 1);
+        $before = activity_log_errors();
+        register_shutdown_function(static function () use ($portal, $pdo, $page, $post, $files, $before, &$start): void {
+            try {
+                if ($pdo->inTransaction()) { // the page stopped halfway (time limit, error): half of its work must not be saved with this line
+                    $pdo->rollBack();
+                }
+            } catch (PDOException $e) { // the database is gone, and with it the open work
+                error_log('activity_log: ' . $e->getMessage());
+                return;
+            }
             $uid = isset($_SESSION['user_id']) ? (int) $_SESSION['user_id'] : null;
             $name = trim(($_SESSION['first_name'] ?? '') . ' ' . ($_SESSION['last_name'] ?? ''));
+            if (($post['result'] ?? '') === 'not saved') {
+                unset($post['result']); // these words are only ours to write
+            }
             $summary = activity_log_summarise($post, $files);
             if ($summary === '' && !$files) {
                 return; // empty POSTs from widgets
             }
             $status = http_response_code();
+            if (preg_match('/^\s*\{[^{}]*?"(?:success|status|ok)"\s*:\s*(?:false|"(?:error|danger|failed|fail)")|^\s*\{[^{}]*?"message"\s*:\s*"Nothing was changed/', $start) || array_diff_assoc(activity_log_errors(), $before) || activity_log_refused_here() || !empty($GLOBALS['activity_refused'])) {
+                $summary = 'result=not saved, ' . $summary;
+            }
             activity_log($pdo, $portal, $uid, $name !== '' ? $name : null, 'Form submitted', $page, $summary, is_int($status) ? $status : null);
         });
     }
@@ -190,8 +257,10 @@ if (!function_exists('activity_log')) {
             'Invoice cancelled' => 'Cancelled an invoice', 'Invoices cancelled' => 'Cancelled invoices', 'Invoice put back' => 'Put back a cancelled invoice', 'Students billed' => 'Billed students',
             'Invoices created' => 'Created invoices', 'Invoice status changed' => 'Changed an invoice', 'Mark removed' => 'Removed a mark',
             'Class remarks saved' => 'Wrote result remarks',
+            'Behaviour and skills saved' => 'Rated behaviour and skills', 'Scheme of work saved' => 'Wrote in a scheme of work', 'Scheme of work copied' => 'Copied a scheme of work',
             'Service payment recorded' => 'Recorded a payment', 'Service payment cancelled' => 'Cancelled a payment',
             'Moved to another class' => 'Moved students to a class',
+            'Academic year added' => 'Added an academic year', 'Students imported' => 'Imported students', 'Student import undone' => 'Undid a student import',
             'Parent changed own details' => 'Changed their own details', 'Parent changed own email address' => 'Changed their own email address', 'Parent asked to link a child' => 'Asked to link a child', 'Parent request accepted' => 'Accepted the request of a parent', 'Parent request declined' => 'Declined the request of a parent'];
         if (!in_array($action, ['Form submitted', 'create', 'update', 'delete'], true)) {
             return $named[$action] ?? $action;
@@ -202,7 +271,9 @@ if (!function_exists('activity_log')) {
             'student-assessment', 'subject-assessment', 'past-student-assessment', 'past-subject-assessment', 'past-students', 'past-subjects', 'student-remark',
             'print', 'staff', 'edit_staff', 'update-invoice-status', 'invoice', 'fee-payment', 'family-payment', 'family-receipt', 'debtors', 'payment-slips', 'change_invoice_status', 'invoice-reminder', 'other-income-save', 'delete-expense', 'cancel-invoice', 'bill-students', 'parent-slips', 'steps',
              'service-payment',
+             'club-fees',
              'parent-requests',
+             'import-students', 'student-imports',
             'bulk-subjects', 'bulk-teachers', 'copy-types', 'bulk-fees',
              'application-interview', 'application-photo'];
         if ($action === 'Form submitted' && (in_array($file, $quiet, true) || ($status !== null && $status >= 400))) {

@@ -38,7 +38,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
     }
     try {
-        $pdo->exec(NOTICE_TABLE);
+        table_make($pdo, NOTICE_TABLE);
         sp_save($pdo, 'notices', (string) json_encode((object) $keep));
     } catch (Throwable $e) {
         error_log('notification settings: ' . $e->getMessage());

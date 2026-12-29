@@ -331,7 +331,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'clear
 // Fetch students for selected class
 $students = [];
 $asked = isset($_POST['class_id'], $_POST['attendance_date']) ? $_POST : $_GET; // after saving, stay on the class and day just saved
-$selClass = (int) ($asked['class_id'] ?? 0);
+$selClass = (int) ($asked['class_id'] ?? (count($classIds) === 1 ? $classIds[0] : 0)); // the only class needs no choice
 $selDate = $validDate((string) ($asked['attendance_date'] ?? '')) ?? $today;
 if ($selClass && in_array($selClass, $classIds, true)) {
     $stmt = $pdo->prepare('SELECT id, firstName, lastName FROM students WHERE (class_id = ? OR `2ndClass_id` = ?) AND status = 1 ORDER BY firstName, lastName');
@@ -394,6 +394,9 @@ foreach ($students as $i => $student) {
         <form method="get" class="mb-4" id="attPick">
           <div class="form-row align-items-end">
             <div class="form-group col-md-4">
+              <?php if (count($classes) === 1 && $selClass === $classIds[0]): ?>
+              <strong><?= ui_e($classes[0]['class']) ?></strong><input type="hidden" id="class_id" name="class_id" value="<?= $selClass ?>">
+              <?php else: ?>
               <label for="class_id">Class</label>
               <select class="form-control" id="class_id" name="class_id" required>
                 <option value="">-- Select Class --</option>
@@ -401,6 +404,7 @@ foreach ($students as $i => $student) {
                   <option value="<?= (int) $c['id'] ?>" <?= $selClass === (int) $c['id'] ? 'selected' : '' ?>><?= htmlspecialchars($c['class']) ?></option>
                 <?php endforeach; ?>
               </select>
+              <?php endif; ?>
             </div>
             <div class="form-group col-md-3">
               <label for="attendance_date">Date</label>

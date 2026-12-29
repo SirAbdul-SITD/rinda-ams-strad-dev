@@ -14,6 +14,8 @@
  */
 declare(strict_types=1);
 
+require_once __DIR__ . '/table-make.php';
+
 if (!function_exists('sp_ready')) {
     /** Counted up when includes/student-tables.php gets a new table. */
     define('SP_TABLES_VERSION', '1');
@@ -55,7 +57,7 @@ if (!function_exists('sp_ready')) {
 
     function sp_save(PDO $pdo, string $name, string $value): void
     {
-        $pdo->exec("CREATE TABLE IF NOT EXISTS app_settings (
+        table_make($pdo, "CREATE TABLE IF NOT EXISTS app_settings (
             name VARCHAR(64) NOT NULL PRIMARY KEY,
             value TEXT NULL,
             updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
@@ -71,7 +73,7 @@ if (!function_exists('sp_ready')) {
             return;
         }
         foreach (require __DIR__ . '/student-tables.php' as $sql) {
-            $pdo->exec($sql);
+            table_make($pdo, $sql);
         }
         sp_save($pdo, 'sp_tables', SP_TABLES_VERSION);
     }
@@ -451,14 +453,29 @@ if (!function_exists('sp_ready')) {
         return in_array($staffId, sp_list($pdo, 'sp_librarians'), true);
     }
 
+    /** While students do not use the clubs page, a teacher sees Clubs only when they are in charge of one. */
+    function sp_staff_club_menu(PDO $pdo, int $staffId): array
+    {
+        try {
+            $st = $pdo->prepare('SELECT 1 FROM clubs WHERE teacher_id = ? AND status = 1 LIMIT 1');
+            $st->execute([$staffId]);
+            return $st->fetchColumn() ? [['label' => 'Clubs', 'href' => 'academics/clubs.php', 'icon' => 'users']] : [];
+        } catch (PDOException $e) {
+            return []; // no clubs at this school
+        }
+    }
+
     /**
      * Menu items of the student portal for the school's own portals; none while it is off.
      * $portal: 'super-admin' | 'admin' | 'staffs'. $part: 'academics' | 'learning' | 'messages'.
      */
     function sp_school_menu($pdo, string $portal, string $part, int $userId = 0): array
     {
-        if (!$pdo instanceof PDO || !sp_ready($pdo)) {
+        if (!$pdo instanceof PDO) {
             return [];
+        }
+        if (!sp_ready($pdo)) {
+            return $portal === 'staffs' && $part === 'academics' ? sp_staff_club_menu($pdo, $userId) : [];
         }
         $staff = $portal === 'staffs';
         $items = [];
@@ -469,6 +486,12 @@ if (!function_exists('sp_ready')) {
             require_once __DIR__ . '/entrance-practice.php';
             if ($staff ? ce_staff_classes($pdo, $userId) : ce_classes($pdo)) {
                 $items[] = ['label' => 'Common Entrance practice', 'href' => ['super-admin' => 'lms/entrance.php', 'admin' => 'academics/entrance.php', 'staffs' => 'assessments/entrance.php'][$portal], 'icon' => 'target'];
+            }
+        }
+        if ($part === 'learning' && sp_feature($pdo, 'practice')) {
+            require_once __DIR__ . '/practice-view.php';
+            if (pr_classes($pdo, $staff ? $userId : null)) {
+                $items[] = ['label' => 'Exam practice', 'href' => ['super-admin' => 'lms/practice.php', 'admin' => 'academics/practice.php', 'staffs' => 'assessments/practice.php'][$portal], 'icon' => 'target'];
             }
         }
         if ($part === 'learning' && sp_feature($pdo, 'library') && (!$staff || sp_is_librarian($pdo, $userId))) {
@@ -484,8 +507,8 @@ if (!function_exists('sp_ready')) {
             if (!$staff && sp_feature($pdo, 'messages')) {
                 $items[] = ['label' => 'Student messages', 'href' => 'academics/student-messages.php', 'icon' => 'message-circle'];
             }
-            if (sp_feature($pdo, 'clubs')) {
-                $items[] = ['label' => 'Clubs', 'href' => 'academics/clubs.php', 'icon' => 'users'];
+            if ($staff) { // the office has Clubs and groups in its own menu
+                $items = array_merge($items, sp_feature($pdo, 'clubs') ? [['label' => 'Clubs', 'href' => 'academics/clubs.php', 'icon' => 'users']] : sp_staff_club_menu($pdo, $userId));
             }
             if (!$staff && sp_feature($pdo, 'elections')) {
                 $items[] = ['label' => 'Elections', 'href' => 'academics/elections.php', 'icon' => 'check-circle'];

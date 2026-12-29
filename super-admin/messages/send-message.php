@@ -32,6 +32,7 @@ $to_all = ($_POST['whom'] ?? 'all') === 'all';
 $ids = $to_all ? null : (array) ($_POST['recipients'] ?? []);
 $later = ($_POST['timing'] ?? 'now') === 'later';
 $classIds = $audience === 'parents' && !$to_all ? array_values(array_filter(array_map('intval', (array) ($_POST['class_ids'] ?? [])))) : [];
+$about = $audience === 'parents' && !$to_all ? msg_about_posted($_POST['about'] ?? '') : []; // which child, for parents with more than one
 // "+ Add parents of a class": parents of every pupil in those classes.
 // A scheduled message to whole classes only keeps the classes, so pupils who join before it goes out are included.
 if ($classIds) {
@@ -40,6 +41,9 @@ if ($classIds) {
         send_json(false, 'No active parents are linked to pupils in that class.');
     }
     if (!$later || $ids) {
+        foreach (msg_parents_children($pdo, $classParents) as $pid => $children) { // the message is about their child in that class
+            $about['child_classes'][$pid] = array_values(array_unique(array_merge($about['child_classes'][$pid] ?? [], array_intersect(array_column($children, 2), $classIds))));
+        }
         $ids = array_values(array_unique(array_merge(array_map('intval', $ids), $classParents)));
         $classIds = [];
     }
@@ -57,6 +61,7 @@ $req = [
     'sms_style' => (string) ($_POST['sms_style'] ?? 'short'),
     'force' => !empty($_POST['force']),
 ];
+$req += $about;
 if ($classIds) {
     $req['class_ids'] = $classIds; // parents worked out when it is sent
     unset($req['ids']);

@@ -305,6 +305,9 @@ if (!function_exists('demo_active')) {
         if ((($path === 'academics/update-student-info.php' && isset($_POST['class_id'])) || $path === 'academics/class_update.php') && demo_moves_student()) {
             return 'This student is the demo student, who stays in this class. Try it with another student.';
         }
+        if ($path === 'academics/student-imports.php') {
+            return 'In your own school these students and parents would now be removed. The demo keeps its people as they are, so nothing was changed.';
+        }
         if ($path === 'academics/promotion.php' && in_array($_POST['action'] ?? '', ['promote', 'undo'], true)) {
             return 'The demo shows the promotion preview, but does not move the whole school.';
         }
@@ -342,7 +345,7 @@ if (!function_exists('demo_active')) {
             return false;
         }
         $number = is_string($_POST['admission_no'] ?? null) ? trim($_POST['admission_no']) : '';
-        return $row && ((int) ($_POST['id'] ?? 0) === (int) $row['id'] || strcasecmp($number, (string) $row['admission_no']) === 0)
+        return $row && ((int) ($_POST['id'] ?? 0) === (int) $row['id'] || strcasecmp($number, trim((string) $row['admission_no'])) === 0)
             && (int) ($_POST['section'] ?? 1) === 1 && (int) ($_POST['class_id'] ?? 0) !== (int) $row['class_id'];
     }
 

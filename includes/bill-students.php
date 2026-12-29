@@ -60,7 +60,7 @@ if (!function_exists('bill_students_plan')) {
         $billed = bill_students_billed($pdo, $students, $year, $term);
         $out = [];
         foreach (array_chunk($students, 500) as $ids) {
-            $st = $pdo->prepare("SELECT s.id AS student_id, CONCAT(s.firstName, ' ', s.lastName) AS student, s.admission_no, s.class_id, c.class
+            $st = $pdo->prepare("SELECT s.id AS student_id, CONCAT_WS(' ', s.firstName, s.lastName) AS student, s.admission_no, s.class_id, c.class
                 FROM students s LEFT JOIN classes c ON c.id = s.class_id WHERE s.status = 1 AND s.id IN (" . implode(',', array_fill(0, count($ids), '?')) . ')');
             $st->execute($ids);
             foreach ($st->fetchAll(PDO::FETCH_ASSOC) as $s) {
@@ -91,8 +91,11 @@ if (!function_exists('bill_students_plan')) {
         return $row['student_id'] . ':' . (int) $row['n'] . ':' . number_format((float) $row['amount'], 2, '.', '');
     }
 
-    /** Make the invoices of the students in $seen (bill_students_seen). Returns ['made' => rows, 'left' => names]. Throws when nothing was saved. */
-    function bill_students_run(PDO $pdo, array $seen, array $what, string $year, int $term, int $userId, string $userName): array
+    /**
+     * Make the invoices of the students in $seen (bill_students_seen). Returns ['made' => rows, 'left' => names]. Throws when nothing was saved.
+     * For club fees: $may(row) says while the lock is held if this student is still to be billed, and $done(row, invoice id) runs in the same transaction.
+     */
+    function bill_students_run(PDO $pdo, array $seen, array $what, string $year, int $term, int $userId, string $userName, ?callable $may = null, ?callable $done = null): array
     {
         $want = [];
         foreach ($seen as $s) {
@@ -109,12 +112,15 @@ if (!function_exists('bill_students_plan')) {
             $ins = $pdo->prepare('INSERT INTO fees_invoices (fee_id, invoice_ref, student_id, class_id, type, amount, validity, session, term, updated_by) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)');
             $pdo->beginTransaction();
             foreach ($found as $r) {
-                if ($r['no'] !== '' || bill_students_seen($r) !== $want[(int) $r['student_id']]) {
+                if ($r['no'] !== '' || bill_students_seen($r) !== $want[(int) $r['student_id']] || ($may && !$may($r))) {
                     $left[] = trim((string) $r['student']);
                     continue;
                 }
                 $ins->execute([$r['fee_id'], new_invoice_ref($pdo), (int) $r['student_id'], (int) $r['class_id'], $r['type'], $r['amount'],
                     isset($what['fee']) ? 'Per Term' : 'One-off', $year, $term, $userId]);
+                if ($done) {
+                    $done($r, (int) $pdo->lastInsertId());
+                }
                 $made[] = $r;
             }
             $pdo->commit();

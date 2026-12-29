@@ -132,7 +132,7 @@
                                     data-name="<?= htmlspecialchars($category['category']) ?>"
                                     data-days="<?= htmlspecialchars($category['days']) ?>"><i
                                       class="fe fe-edit"></i></button>
-                                  <button class="btn btn-sm btn-outline-danger delete-btn"
+                                  <button class="btn btn-sm btn-outline-danger delete-btn" data-name="<?= htmlspecialchars($category['category']) ?>"
                                     data-id="<?= htmlspecialchars((string) $category['id'], ENT_QUOTES, 'UTF-8') ?>"><i class="fe fe-trash"></i></button>
                                 </td>
                               </tr>
@@ -276,7 +276,7 @@
       // Delete
       $(document).on('click', '.delete-btn', function () {
         var id = $(this).data('id');
-        if (confirm('Are you sure you want to delete this category?')) {
+        if (confirm('Delete the leave category "' + $(this).data('name') + '"? A category with leave requests cannot be deleted.')) {
           $.ajax({
             url: 'remove-leave-category.php',
             type: 'POST',

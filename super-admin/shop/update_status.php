@@ -28,7 +28,10 @@ try {
         exit;
     }
     require_once __DIR__ . '/../../includes/shop-stock.php';
-    $done = shop_set_status($pdo, $orderId, $status);
+    // What the person saw on the page: the parent or somebody else may have changed the order since.
+    $seen = is_string($_POST['seen'] ?? null) ? $_POST['seen'] : null;
+    $done = shop_set_status($pdo, $orderId, $status, 'school', static fn(array $o): string => $seen === null || $seen === (string) $o['status'] ? ''
+        : 'Nothing was changed: this order is now "' . $o['status'] . '". It was changed a moment ago. Load the page again.');
     if ($done['old'] !== $status) { // the order confirmation promises the parent this news
         require_once __DIR__ . '/order-notify.php';
         shop_order_notify($pdo, $order, $SCH, 'Order ' . $order['order_ref'] . ': ' . $status,

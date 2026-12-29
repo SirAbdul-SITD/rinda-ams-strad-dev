@@ -8,8 +8,9 @@ $pageTitle  = 'Timetable';
 $activePage = 'timetable';
 
 require_once __DIR__ . '/../settings.php';
-require_once __DIR__ . '/../../includes/timetable.php';
+require_once __DIR__ . '/../../includes/timetable-print.php';
 require_once __DIR__ . '/../../includes/class-list.php';
+require_once __DIR__ . '/../../includes/teacher-pick.php';
 
 timetable_ensure($pdo);
 $csrf = $_SESSION['csrf_token'];
@@ -22,7 +23,7 @@ foreach ($pdo->query("SELECT id, TRIM(CONCAT(first_name, ' ', last_name)) AS nam
 }
 
 $view = (string) ($_GET['view'] ?? 'class');
-if (!in_array($view, ['class', 'teacher', 'periods'], true)) {
+if (!in_array($view, ['class', 'teacher', 'periods', 'print'], true)) {
     $view = 'class';
 }
 $classId = (int) ($_GET['class_id'] ?? 0);
@@ -292,9 +293,13 @@ require_once __DIR__ . '/../includes/head.php';
 rinda_ui_top();
 rinda_ui_menu();
 echo timetable_css();
+$sheets = $view === 'print' ? timetable_class_sheets($pdo, $classes)
+    : ($view === 'class' && $classId ? [['title' => $classes[$classId], 'grid' => $grid, 'show' => 'class']]
+    : ($view === 'teacher' && isset($teachers[$teacherId]) ? [['title' => $teachers[$teacherId], 'grid' => $grid, 'show' => 'teacher']] : []));
 ?>
 <main role="main" class="main-content">
   <div class="container-fluid">
+    <?php timetable_sheets($pdo, $periods, $sheets); ?>
     <div class="row align-items-center my-3">
       <div class="col">
         <h2 class="page-title mb-1">Timetable</h2>
@@ -303,6 +308,9 @@ echo timetable_css();
       <div class="col-auto no-print mt-2 mt-md-0">
         <?php if (($view === 'class' && $classId) || ($view === 'teacher' && $teacherId)): ?>
           <button type="button" class="btn btn-outline-secondary" onclick="window.print()"><span class="fe fe-printer mr-2"></span>Print</button>
+        <?php endif; ?>
+        <?php if ($view === 'class' && $periods): ?>
+          <a class="btn btn-outline-secondary" href="timetable.php?view=print">Print all classes</a>
         <?php endif; ?>
       </div>
     </div>
@@ -317,15 +325,18 @@ echo timetable_css();
       <div class="alert alert-<?= $h($flash['type']) ?> no-print"><?= $h($flash['message']) ?></div>
     <?php endif; ?>
 
-    <?php if ($view === 'periods'): ?>
+    <?php if ($view === 'print'): ?>
+      <?= timetable_print_all($periods, $classes, $sheets) ?>
+    <?php elseif ($view === 'periods'): ?>
       <div class="card shadow mb-4">
         <div class="card-body">
-          <div class="d-flex justify-content-between align-items-center mb-3">
+          <div class="d-flex flex-wrap justify-content-between align-items-center mb-3" style="gap:.5rem">
             <h5 class="card-title mb-0">Periods &amp; breaks</h5>
-            <button type="button" class="btn btn-primary btn-sm" id="newPeriodBtn"><span class="fe fe-plus mr-1"></span>Add period</button>
+            <div class="d-flex flex-wrap justify-content-end" style="gap:.5rem"><a class="btn btn-<?= $periods ? 'outline-primary' : 'primary' ?> btn-sm" href="timetable-day.php"><span class="fe fe-clock mr-1"></span>Make my day</a>
+            <button type="button" class="btn btn-<?= $periods ? 'primary' : 'outline-primary' ?> btn-sm" id="newPeriodBtn"><span class="fe fe-plus mr-1"></span>Add period</button></div>
           </div>
           <?php if (!$periods): ?>
-            <p class="text-muted">No periods yet. Add the school day's lessons and breaks, e.g. Period 1 08:00&ndash;08:40, Break 10:00&ndash;10:20.</p>
+            <p class="text-muted">No periods yet. Press Make my day: you type when the day starts and how long a lesson is, and Rinda fills in all the times. Or add the lessons and breaks one by one.</p>
           <?php else: ?>
             <table class="table table-sm">
               <thead><tr><th>Name</th><th>Starts</th><th>Ends</th><th>Type</th><th class="text-right">Action</th></tr></thead>
@@ -393,9 +404,7 @@ echo timetable_css();
         <label for="teacher_id" class="mr-2">Teacher</label>
         <select class="custom-select mr-2" id="teacher_id" name="teacher_id" onchange="this.form.submit()">
           <option value="">Choose a teacher</option>
-          <?php foreach ($teachers as $id => $name): ?>
-            <option value="<?= $id ?>" <?= $id === $teacherId ? 'selected' : '' ?>><?= $h($name) ?></option>
-          <?php endforeach; ?>
+          <?= teacher_options($pdo, $teachers, $teacherId) ?>
         </select>
         <noscript><button class="btn btn-primary">Show</button></noscript>
       </form>
@@ -478,9 +487,7 @@ echo timetable_css();
                   <label for="s_teacher">Teacher</label>
                   <select class="custom-select" id="s_teacher" name="teacher_id">
                     <option value="">&mdash; None &mdash;</option>
-                    <?php foreach ($teachers as $id => $name): ?>
-                      <option value="<?= $id ?>"><?= $h($name) ?></option>
-                    <?php endforeach; ?>
+                    <?= teacher_options($pdo, $teachers) ?>
                   </select>
                 </div>
                 <div class="form-group mb-0">
@@ -534,7 +541,7 @@ $(function () {
     $('#s_teacher').val(d.teacher ? String(d.teacher) : '');
     $('#s_note').val(d.note || '');
     $('#slotClear').toggle(!!(d.subject || d.note));
-    $('#slotModalLabel').text(d.label); $('#slotModal').modal('show');
+    $('#slotModalLabel').text(d.slot); $('#slotModal').modal('show');
   }
   $(document).on('click', '.tt-edit', function () { openSlot(this); });
   $(document).on('keydown', '.tt-edit', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openSlot(this); } });

@@ -23,6 +23,7 @@ if (!function_exists('bursar_pages')) {
         $pages = array_fill_keys([
             // Home, own account, help, search, phone notices
             'administration/index.php', 'profile/index.php', 'profile/settings.php', 'profile/notifications.php', 'profile/help.php', 'ui-search.php', 'push.php',
+            'search-pupils.php', // finding one pupil on the pages of the services
             // Fees, invoices, payments, discounts, reminders, receipts
             'administration/fees.php', 'administration/add-fee.php', 'administration/update-fee.php', 'administration/remove_fee.php', 'administration/bulk-fees.php',
             'administration/create-invoices.php', 'administration/invoices.php', 'administration/invoice.php', 'administration/update-invoice-status.php',
@@ -30,6 +31,7 @@ if (!function_exists('bursar_pages')) {
             'administration/owed.php', 'administration/student-card.php',
             'administration/family-payment.php', 'administration/family-receipt.php', 'administration/debtors.php', 'administration/payment-slips.php', 'administration/payment-slip-file.php',
             'administration/bill-students.php', 'administration/cancel-invoice.php',
+            'administration/club-fees.php',
             // Expenses and other income
             'administration/expenses.php', 'administration/add-expense.php', 'administration/delete-expense.php',
             'administration/other-income.php', 'administration/other-income-save.php', 'administration/money-categories.php', 'administration/money-export.php',
@@ -43,7 +45,7 @@ if (!function_exists('bursar_pages')) {
             'administration/remove-plan.php',
             'administration/islamiyyah-fees.php', 'administration/islamiyyah.php', 'administration/islamiyyah-membership.php',
             // Shop: orders and how they were paid (products, stock and handing over stay with the shop)
-            'shop/orders.php', 'shop/search-orders.php', 'shop/get_order_items.php', 'shop/update_payment.php', 'shop/send-receipt.php',
+            'shop/orders.php', 'shop/update_payment.php', 'shop/send-receipt.php',
         ], true);
         $pages['export.php'] = ['type' => ['invoices', 'debtors']];
         return $pages;
@@ -458,7 +460,7 @@ if (!function_exists('bursar_pages')) {
                       <?php if ($may): ?>
                         <button type="button" class="btn btn-sm btn-outline-secondary bursar-open" data-action="bursar_edit" data-id="<?= (int) $b['id'] ?>" data-first="<?= $h($b['first_name']) ?>" data-last="<?= $h($b['last_name']) ?>" data-email="<?= $h($b['email']) ?>">Edit</button>
                         <button type="button" class="btn btn-sm btn-outline-secondary bursar-open" data-action="bursar_password" data-id="<?= (int) $b['id'] ?>" data-name="<?= $h($name) ?>">New password</button>
-                        <form method="post" class="d-inline"<?= $on ? ' onsubmit="return confirm(\'Disable this bursar? They will be signed out and can no longer sign in.\')"' : '' ?>>
+                        <form method="post" class="d-inline"<?= $on ? ' data-confirm="' . $h('Disable ' . $name . '? They will be signed out and can no longer sign in.') . '"' : '' ?>>
                           <?= $hidden('bursar_status', (int) $b['id']) ?><input type="hidden" name="status" value="<?= $on ? 0 : 1 ?>">
                           <button type="submit" class="btn btn-sm <?= $on ? 'btn-outline-danger' : 'btn-outline-success' ?>"><?= $on ? 'Disable' : 'Enable' ?></button>
                         </form>

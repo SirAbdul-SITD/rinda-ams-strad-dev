@@ -13,6 +13,8 @@
  * A draft only fills the form; nothing is saved until the teacher saves.
  */
 
+require_once __DIR__ . '/table-make.php';
+
 if (!function_exists('ai_providers')) {
 
     function ai_providers(): array
@@ -43,7 +45,7 @@ if (!function_exists('ai_providers')) {
         if (!empty($_SESSION['ai_schema_v'])) {
             return;
         }
-        $pdo->exec("CREATE TABLE IF NOT EXISTS app_settings (
+        table_make($pdo, "CREATE TABLE IF NOT EXISTS app_settings (
             name VARCHAR(64) NOT NULL PRIMARY KEY,
             value TEXT NULL,
             updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP

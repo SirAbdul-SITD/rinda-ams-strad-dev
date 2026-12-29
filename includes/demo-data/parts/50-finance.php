@@ -472,13 +472,22 @@ return static function (DemoBuilder $d): void {
     };
     foreach ([['Primary shirt', 'White short-sleeved shirt with the school badge. Sizes 4 to 12.', 6500, 64, 1, 'shirt'], ['Primary pinafore', 'Navy blue pinafore, knee length. Sizes 4 to 12.', 9500, 38, 1, 'pinafore'], ['Navy shorts', 'Hard-wearing shorts with an elastic back. Sizes 4 to 12.', 5500, 41, 1, 'shorts'],
         ['Secondary blazer', 'Lined navy blazer with an embroidered badge.', 24500, 4, 1, 'blazer'], ['School cardigan', 'Warm navy cardigan for the harmattan months.', 11000, 22, 1, 'cardigan'], ['School tie', 'Striped tie, ready knotted for primary pupils.', 2500, 73, 1, 'tie'],
-        ['House vest', 'Sports vest in red, blue, green or yellow. Tell us the house when you collect it.', 4000, 55, 2, 'vest'], ['School tracksuit', 'Two-piece tracksuit for games and cold mornings.', 15500, 3, 2, 'tracksuit'], ['Sports socks, pair', 'White ankle socks with cushioned soles.', 1200, 90, 2, 'socks'],
+        ['House vest', 'Sports vest in red, blue, green or yellow. Choose the house.', 4000, 55, 2, 'vest'], ['School tracksuit', 'Two-piece tracksuit for games and cold mornings.', 15500, 3, 2, 'tracksuit'], ['Sports socks, pair', 'White ankle socks with cushioned soles.', 1200, 90, 2, 'socks'],
         ['English workbook, primary', 'Reading and grammar practice for the year.', 3500, 47, 3, 'english'], ['Mathematics workbook, primary', 'Practice questions with answers at the back.', 3500, 0, 3, 'maths'], ['Junior secondary atlas', 'Colour maps of Nigeria, Africa and the world.', 7800, 16, 3, 'atlas'],
         ['Exercise books, pack of 12', 'Eighty-leaf ruled books with the school cover.', 4800, 120, 4, 'exercise'], ['Mathematical set', 'Compass, divider, protractor, set squares and ruler.', 2200, 34, 4, 'mathset'], ['Pens, box of 10', 'Blue ballpoint pens.', 1500, 5, 4, 'pens'],
         ['School backpack', 'Padded straps, two pockets and a name label.', 18500, 0, 5, 'bag'], ['Water bottle', 'Leak-proof 600 ml bottle.', 3800, 27, 5, 'bottle'], ['PE cap', 'Cotton cap with the school badge.', 2800, 31, 5, 'cap']] as $i => [$name, $text, $cost, $left, $group, $key]) {
         $products[$i + 1] = ['id' => $i + 1, 'name' => $name, 'description' => $text, 'price' => $cost, 'quantity_available' => $left, 'category_id' => (string) $group, 'image_url' => $picture($key)];
     }
     $d->insert('products', $products);
+    // Sizes with the stock of each: together they are the stock of the product above.
+    $sizes = $sizesOf = [];
+    foreach ([1 => ['Size 4' => 9, 'Size 6' => 14, 'Size 8' => 16, 'Size 10' => 13, 'Size 12' => 12], 3 => ['Size 4' => 6, 'Size 6' => 9, 'Size 8' => 11, 'Size 10' => 8, 'Size 12' => 7],
+        7 => ['Red house' => 17, 'Blue house' => 14, 'Green house' => 13, 'Yellow house' => 11]] as $item => $list) {
+        foreach ($list as $label => $left) {
+            $sizes[] = $sizesOf[$item][] = ['id' => count($sizes) + 1, 'product_id' => $item, 'label' => $label, 'quantity' => $left, 'sort' => count($sizesOf[$item] ?? []), 'active' => 1];
+        }
+    }
+    $d->insert('product_sizes', $sizes);
 
     $plan = [];
     foreach ($terms as $i => $t) {
@@ -507,16 +516,27 @@ return static function (DemoBuilder $d): void {
         $sent[] = [sprintf('%s %02d:%02d:%02d', $day, mt_rand(7, 21), mt_rand(0, 59), mt_rand(0, 59)), $parent, $item, $state];
     }
     sort($sent);
-    $orders = $items = [];
+    $orders = $items = $bySize = [];
     foreach ($sent as $i => [$when, $parent, $item, $state]) {
         $p = $d->parents[$parent];
         $many = $item === 16 || $item === 4 || $item === 8 ? 1 : $d->pick([1, 1, 2, 2, 3]);
         $state ??= substr($when, 0, 10) > $d->day('-8 days') && $d->chance(60) ? 'Processing' : ($d->chance(7) ? 'Cancelled' : 'Completed');
         $done = $state === 'Processing' ? $when : $stamp(min($shift(substr($when, 0, 10), mt_rand(1, 5)), $d->day('today')));
-        $sum = $many * $products[$item]['price'];
+        $things = [[$item, $many]];
+        if ($parent === $d->demoParent && $state === 'Processing' && $when > $d->day('-2 days')) {
+            $things[] = [1, 2]; // one order with two kinds of things
+        }
+        $new = $state === 'Processing' && $when > $d->day('-4 days'); // ordered since the parents choose sizes and pay afterwards
+        $sum = array_sum(array_map(static fn($x) => $x[1] * $products[$x[0]]['price'], $things));
         $orders[] = ['id' => $i + 1, 'order_ref' => '#' . strtotime($when), 'parent_id' => $parent, 'purchase_date' => $when, 'name' => $p['firstName'] . ' ' . $p['lastName'], 'phone' => $p['phoneNumber'], 'email' => $p['email'],
-            'total' => $sum, 'total_amount' => $sum, 'payment' => 'Cash', 'status' => $state, 'order_date' => max($when, $done), 'stock_taken' => $state === 'Cancelled' ? 2 : 1];
-        $items[] = ['order_id' => $i + 1, 'product_id' => $item, 'quantity' => $many, 'price_at_purchase' => $products[$item]['price']];
+            'total' => $sum, 'total_amount' => $sum, 'payment' => $new ? 'Not paid' : 'Cash', 'status' => $state, 'order_date' => max($when, $done), 'stock_taken' => $state === 'Cancelled' ? 2 : 1];
+        foreach ($things as [$item, $many]) {
+            $items[] = ['id' => count($items) + 1, 'order_id' => $i + 1, 'product_id' => $item, 'quantity' => $many, 'price_at_purchase' => $products[$item]['price']];
+            if ($new && isset($sizesOf[$item])) {
+                $size = $sizesOf[$item][($i + 1) % count($sizesOf[$item])];
+                $bySize[] = ['order_item_id' => count($items), 'size_id' => $size['id'], 'label' => $size['label']];
+            }
+        }
         if ($parent === $d->demoParent && $state !== 'Processing' && $when > $terms[$lastTerm]['start']) {
             $ref = '#' . strtotime($when);
             $notices[] = ['parent_id' => $parent, 'student_id' => 0, 'invoice_id' => null, 'kind' => 'order', 'title' => "Order $ref: $state",
@@ -525,6 +545,7 @@ return static function (DemoBuilder $d): void {
     }
     $d->insert('orders', $orders);
     $d->insert('order_items', $items);
+    $d->insert('order_item_sizes', $bySize);
 
     // ---- The demo parent's bell: the last three pieces of news are unread ----
     usort($notices, static fn($a, $b) => $a['created_at'] <=> $b['created_at']);

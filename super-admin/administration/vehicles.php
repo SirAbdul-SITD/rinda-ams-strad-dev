@@ -159,7 +159,7 @@ rinda_ui_menu();
                           <span class="fe fe-edit-2"></span> Edit
                         </button>
                         <form method="post" class="d-inline"
-                          onsubmit="return confirm('Retire this vehicle?');">
+                          data-confirm="<?= htmlspecialchars('Retire the vehicle ' . $v['plate_number'] . '? It can no longer be chosen. Its record is kept.', ENT_QUOTES, 'UTF-8') ?>">
                           <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($csrf, ENT_QUOTES, 'UTF-8') ?>">
                           <input type="hidden" name="action" value="delete">
                           <input type="hidden" name="id" value="<?= (int) $v['id'] ?>">

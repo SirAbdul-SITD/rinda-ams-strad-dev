@@ -46,6 +46,10 @@ try {
         if ($open && !$open['read_at']) {
             msg_parent_mark_read($pdo, $parentId, $id);
         }
+        if ($open && $open['log_id']) {
+            require_once __DIR__ . '/../../includes/notice-reads.php';
+            notice_read_message($pdo, 'parent', $parentId, (int) $open['log_id']);
+        }
         $openFiles = $open && $open['log_id'] ? msg_attachments_for($pdo, (int) $open['log_id']) : [];
     }
     if (!$open) {

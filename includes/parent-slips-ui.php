@@ -190,7 +190,7 @@ function pslips_ui_post(PDO $pdo, array $viewer): void
             sp_back($here, $do === 'make' ? 'There was no one to make a slip for.' : 'No new password was made. This parent already signs in with a password of their own, or has no phone number or email.', 'warning');
         }
         sp_log($pdo, $viewer, $do === 'new' ? 'Parent given a new password' : 'Parent sign-in slips made',
-            $made === 1 ? "parent #$lastId $last" : $made . ' parents' . ($scope[1] !== '' ? ', ' . $scope[1] : ''));
+            $made === 1 ? "parent #$lastId" : $made . ' parents' . ($scope[1] !== '' ? ', ' . $scope[1] : ''));
         sp_back($here, ($made === 1 ? 'The slip for ' . $last . ' is ready.' : "$made slips are ready.") . ' Print or send ' . ($made === 1 ? 'it' : 'them') . ' now: the password' . ($made === 1 ? '' : 's') . ' can be read only for the next 15 minutes.'
             . ($left ? " $left more are waiting: press Make slips again." : '') . ($meanwhile !== '' ? ' ' . $meanwhile : ''));
     }

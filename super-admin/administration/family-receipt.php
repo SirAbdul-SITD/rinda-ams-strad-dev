@@ -33,7 +33,8 @@ unset($_SESSION['family_flash']);
 $family = 'family-payment.php?' . ($g['parent_id'] ? 'parent=' . (int) $g['parent_id'] : 'student=' . (int) $g['student_id']);
 $below = '';
 if (empty($g['voided_at']) && $g['counts'] > 0) {
-    $below = '<details class="under"' . (($flash['type'] ?? '') === 'error' ? ' open' : '') . '><summary>Cancel this payment</summary>'
+    require_once __DIR__ . '/../../includes/ask-ui.php';
+    $below = ask_head_script('../ui/', (string) @filemtime(__DIR__ . '/../ui/ask.js')) . '<details class="under"' . (($flash['type'] ?? '') === 'error' ? ' open' : '') . '><summary>Cancel this payment</summary>'
         . '<p>Use this only when the payment was recorded by mistake. ' . $h(fee_money($g['counts'])) . ' will be owed again. Nothing is deleted: the receipt stays, marked as cancelled, with your name and the reason. To cancel only one fee, open that invoice or school service and cancel its payment there.</p>'
         . '<form method="post" action="' . $h($self) . '" onsubmit="var b=this.querySelector(\'button\');if(b.disabled||!confirm(\'Cancel the whole payment of ' . $h(fee_money($g['counts'])) . '?\'))return false;b.disabled=true">'
         . '<input type="hidden" name="csrf_token" value="' . $h($_SESSION['csrf_token'] ?? '') . '">'

@@ -529,7 +529,7 @@ rinda_ui_menu();
       <div class="col-12 col-xl-10">
         <div class="phead"><div>
           <h1 class="page-title">Database update</h1>
-          <p>After new code is uploaded, this adds the tables and columns it needs to your database. It only adds what is missing; it never deletes or changes your school's records, marks or results, so it is safe to run more than once. Take a <a href="backup.php">backup</a> first.</p>
+          <p>After a new version of Rinda is put on your website, press the button below once, so that everything new has a place to be saved. It only adds what is missing; it never deletes or changes your school's records, marks or results, so it is safe to run more than once. Take a <a href="backup.php">backup</a> first.</p>
         </div></div>
 
         <?php if (!empty($result['error'])): ?>

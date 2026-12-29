@@ -5,6 +5,7 @@
  * taken back stays in it with the time. The places that save a sign-up call service_signup_note().
  */
 require_once __DIR__ . '/service-pay.php';
+require_once __DIR__ . '/table-make.php';
 
 if (!function_exists('service_signup_ensure')) {
     /** Makes the table. Never inside a transaction: making a table would save half of it. */
@@ -14,7 +15,7 @@ if (!function_exists('service_signup_ensure')) {
         if ($done) {
             return;
         }
-        $pdo->exec("CREATE TABLE IF NOT EXISTS service_parent_signups (
+        table_make($pdo, "CREATE TABLE IF NOT EXISTS service_parent_signups (
             id INT AUTO_INCREMENT PRIMARY KEY,
             kind VARCHAR(20) NOT NULL,
             item_id INT NOT NULL,

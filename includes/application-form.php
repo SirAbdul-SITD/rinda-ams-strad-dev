@@ -405,7 +405,7 @@ if (!function_exists('application_questions')) {
         $n = 0;
         foreach ($steps as $k => $title) {
             $n++;
-            $head .= '<li class="' . ($n === 1 ? 'current' : 'disabled') . '"><a href="#step-' . $k . '" data-step="' . ($n - 1) . '"><span class="step-of">Step ' . $n . ' of ' . count($steps) . ': </span><span class="number">' . $n . '.</span> ' . $h($title) . '</a></li>';
+            $head .= '<li class="' . ($n === 1 ? 'current' : 'disabled') . '"><a href="#step-' . $k . '" data-step="' . ($n - 1) . '"><span class="step-of">Step ' . $n . ' of ' . count($steps) . '</span><span class="number">' . $n . '.</span> ' . $h($title) . '</a></li>';
             $sections .= '<section class="app-step" id="step-' . $k . '" aria-label="' . $h($title) . '"' . ($n > 1 ? ' hidden' : '') . (['child' => ' data-draft="1"', 'people' => ' data-draft="2"'][$k] ?? '') . '>' . $body[$k] . '</section>';
         }
         $hidden = '';
@@ -422,7 +422,7 @@ if (!function_exists('application_questions')) {
 
         return application_form_css()
             . '<form id="applicationForm" class="app-form" action="save-application.php" method="post" novalidate>' . $hidden
-            . '<div class="wizard"><div class="steps"><ul>' . $head . '</ul></div><div class="app-steps">' . $sections . '</div></div>'
+            . '<div class="wizard"><div class="steps"><ul>' . $head . '</ul><div class="app-bar" aria-hidden="true"><span style="width:' . round(100 / max(1, $n)) . '%"></span></div></div><div class="app-steps">' . $sections . '</div></div>'
             . '<p class="app-note text-muted" id="appNote" role="status"></p>'
             . '<div class="app-nav"><button type="button" class="btn btn-secondary" id="appPrev" hidden>Previous</button><button type="button" class="btn btn-primary" id="appNext">Next</button></div></form>'
             . $sent
@@ -455,7 +455,7 @@ HTML;
   .app-form .steps ul { display: flex; gap: .5rem; padding: 0; margin: 0 0 1.5rem; list-style: none; }
   .app-form .wizard > .steps > ul > li { float: none !important; width: auto !important; flex: 1 1 0; min-width: 0; }
   .app-form .wizard > .steps > ul > li a { margin: 0 !important; height: 100%; }
-  .app-form .step-of { display: none; }
+  .app-form .step-of, .app-form .app-bar { display: none; }
   .app-form fieldset { min-width: 0; margin: 0 0 1.5rem; padding: 0; border: 0; }
   .app-form legend { width: auto; margin: 0 0 .5rem; font-size: 1.125rem; font-weight: 600; }
   .app-form .app-terms { padding-left: 1.5rem; }
@@ -473,13 +473,14 @@ HTML;
   .app-ref span { display: block; color: var(--text-2); }
   .app-ref strong { font-size: 1.25rem; overflow-wrap: anywhere; user-select: all; }
   @media (max-width: 767.98px) {
-    .app-form .steps ul { flex-wrap: wrap; }
-    .app-form .wizard > .steps > ul > li.current { order: -1; flex: 0 0 100%; }
-    .app-form .wizard > .steps > ul > li a { padding: .5rem !important; text-align: center; min-height: 44px; line-height: 28px; }
-    .app-form .steps li:not(.current) a { font-size: 0; }
-    .app-form .steps li:not(.current) a .number { font-size: .875rem; }
-    .app-form .steps .current .step-of { display: inline; }
+    /* A phone shows the step you are on, with its name, and how far you are. */
+    .app-form .steps ul { margin-bottom: .5rem; }
+    .app-form .wizard > .steps > ul > li:not(.current) { display: none; }
+    .app-form .wizard > .steps > ul > li.current a { padding: 0 !important; background: none !important; color: inherit !important; font-size: 1.25rem; font-weight: 600; line-height: 1.3; text-align: left; cursor: default; }
+    .app-form .steps .current .step-of { display: block; font-size: .9375rem; font-weight: 400; }
     .app-form .steps .current .number { display: none; }
+    .app-form .app-bar { display: block; height: 6px; margin-bottom: 1.5rem; border-radius: 3px; background: var(--border-2, #d5dae1); overflow: hidden; }
+    .app-form .app-bar span { display: block; height: 100%; border-radius: 3px; background: var(--accent, #1d4ed8); transition: width .2s; }
     .app-form .form-control { min-height: 44px; font-size: 1rem; }
     .app-nav .btn { flex: 1 1 0; min-height: 48px; }
   }
@@ -503,6 +504,7 @@ document.addEventListener('DOMContentLoaded', function () {
     now = i;
     steps.forEach(function (s, n) { s.hidden = n !== i; });
     tabs.forEach(function (t, n) { t.className = n === i ? 'current' : (n < i ? 'done' : 'disabled'); });
+    form.querySelector('.app-bar span').style.width = 100 * (i + 1) / steps.length + '%';
     prev.hidden = i === 0;
     next.textContent = i === steps.length - 1 ? 'Finish' : 'Next';
     if (!still) { form.scrollIntoView({ block: 'start' }); window.scrollBy(0, -80); }

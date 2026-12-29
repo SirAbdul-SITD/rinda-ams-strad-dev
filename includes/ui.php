@@ -18,6 +18,7 @@
  */
 
 require_once __DIR__ . '/ui-colors.php';
+require_once __DIR__ . '/ask-ui.php';
 require_once __DIR__ . '/demo.php';
 require_once __DIR__ . '/person-picture.php'; // and school-logo.php
 
@@ -96,7 +97,7 @@ if (!function_exists('rinda_ui_head')) {
         if ($v === null) {
             $dir = dirname(__DIR__) . '/' . (ui_here()['portal'] ?: 'super-admin') . '/ui/';
             $sum = '';
-            foreach (['rinda.css', 'theme.js', 'rinda.js', 'app.js'] as $f) {
+            foreach (['rinda.css', 'theme.js', 'rinda.js', 'ask.js', 'app.js'] as $f) {
                 $sum .= (int) @filemtime($dir . $f) . '.' . (int) @filesize($dir . $f) . ',';
             }
             $v = substr(md5($sum), 0, 8);
@@ -125,6 +126,7 @@ if (!function_exists('rinda_ui_head')) {
             . '<style id="rinda-look">' . ui_look_css($look['accent'] ?: ui_portal_seed($here['portal'])) . '</style>' . "\n"
             . '<script src="' . $p . 'theme.js?v=' . $v . '"></script>' . "\n"
             . '<script defer src="' . $p . 'rinda.js?v=' . $v . '"></script>' . "\n"
+            . ask_head_script($p, $v)
             . (school_logo_neutral() ? ui_neutral_logo_script() : '')
             . (demo_quiet() ? demo_head_script(demo_active()) : '')
             . ui_app_head($here['prefix'], (int) ($_SESSION['user_id'] ?? 0));
@@ -330,7 +332,7 @@ if (!function_exists('rinda_ui_head')) {
 
     function ui_logo_url(): string
     {
-        return school_logo_src(ui_here()['prefix'] . (ui_here()['portal'] === 'student' ? 'app.php?f=logo&v=' : 'assets/images/logo.jpg?v=') . rawurlencode((string) school_logo_version()));
+        return school_logo_src(ui_here()['prefix'] . (['student' => 'app.php?f=logo&v=', 'parent' => 'app.php?f=logo&s=96&v='][ui_here()['portal']] ?? 'assets/images/logo.jpg?v=') . rawurlencode((string) school_logo_version()));
     }
 
     /** The small red dot on the bell, worked out by each portal. */
@@ -413,7 +415,7 @@ if (!function_exists('rinda_ui_head')) {
 <?php endif; ?>
     <span class="rtop-page"><?= ui_e($title !== '' ? $title : ui_school_name()) ?></span>
   </div>
-  <button type="button" class="rtop-search" data-palette aria-label="Search or jump to a page"<?= ui_here()['portal'] === 'student' ? ' data-none="Try the name of a page, for example Homework."' : '' ?>><i class="fe fe-search" aria-hidden="true"></i><span>Search or jump to…</span><kbd>Ctrl K</kbd></button>
+  <button type="button" class="rtop-search" data-palette aria-label="Search or jump to a page"<?= ui_here()['portal'] === 'student' ? ' data-hint="Homework, tests, books, pages…" data-none="Try a word of the title, a subject or the name of a page."' : '' ?>><i class="fe fe-search" aria-hidden="true"></i><span>Search or jump to…</span><kbd>Ctrl K</kbd></button>
   <a class="rtop-btn rtop-panel" href="#" role="button" data-toggle="modal" data-target=".modal-shortcut" aria-label="Control Panel" title="Control Panel"><i class="fe fe-grid" aria-hidden="true"></i></a>
   <a class="rtop-btn rtop-mode" href="#" id="modeSwitcher" role="button" aria-label="Switch between light and dark"><i class="fe fe-moon" aria-hidden="true"></i><i class="fe fe-sun" aria-hidden="true"></i></a>
   <a class="rtop-btn nav-notif" href="#" role="button" data-toggle="modal" data-target=".modal-notif" aria-label="Notifications"><i class="fe fe-bell" aria-hidden="true"></i><?= ui_bell_dot() ?></a>

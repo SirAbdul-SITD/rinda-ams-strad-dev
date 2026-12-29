@@ -341,7 +341,7 @@ if ($typed !== null) {
                               </button>
                               <div class="dropdown-menu dropdown-menu-right">
                                 <a class="dropdown-item" href="?edit_id=<?= htmlspecialchars((string) $hostel['id'], ENT_QUOTES, 'UTF-8') ?>">Edit</a>
-                                <form method="post" class="m-0" onsubmit="return confirm('Are you sure you want to delete this hostel?')">
+                                <form method="post" class="m-0" data-confirm="<?= htmlspecialchars('Delete the hostel ' . $hostel['hostel_name'] . '? Its rooms are deleted too. A hostel that has or had students cannot be deleted.', ENT_QUOTES, 'UTF-8') ?>">
                                   <input type="hidden" name="delete_id" value="<?= (int) $hostel['id'] ?>">
                                   <input type="hidden" name="csrf_token" value="<?= htmlspecialchars((string) ($_SESSION['csrf_token'] ?? ''), ENT_QUOTES, 'UTF-8') ?>">
                                   <button type="submit" class="dropdown-item delete-hostel">Remove</button>

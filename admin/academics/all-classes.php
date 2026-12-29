@@ -289,12 +289,8 @@
                         echo '<option value="" selected disabled>No Teacher added Yet!</option>';
                       } else {
                         echo "<option value=''>Select Teacher</option>";
-                        foreach ($teachers as $teacher):
-                          $x = (int) $teacher['id'];
-                          $y = htmlspecialchars($teacher['first_name'] . ' ' . $teacher['last_name'], ENT_QUOTES, 'UTF-8');
-                          $z = htmlspecialchars((string) $teacher['email'], ENT_QUOTES, 'UTF-8');
-                          echo "<option value='" . htmlspecialchars((string) $x, ENT_QUOTES, 'UTF-8') . "'>$y - $z</option>";
-                        endforeach;
+                        require_once __DIR__ . '/../../includes/teacher-pick.php';
+                        echo teacher_options_email($pdo, $teachers);
                       }
                       ?>
                     </select>
@@ -334,13 +330,12 @@
         <div class="modal-dialog modal-dialog-centered" role="document">
           <div class="modal-content">
             <div class="modal-header justify-content-center">
-              <h5 class="modal-title text-center" id="warningModelTitle">Class Role Already Assigned</h5>
+              <h5 class="modal-title text-center" id="warningModelTitle">Change the teacher?</h5>
             </div>
-            <div class="modal-body">This Role Is Already Assigned to another teacher, do you want to change teacher
-              assign to this role?</div>
+            <div class="modal-body">Another teacher has this already. Change it to the teacher you chose?</div>
             <div class="modal-footer">
               <button type="button" class="btn mb-2 btn-secondary" data-dismiss="modal">Cancel</button>
-              <button type="button" class="btn mb-2 btn-primary" id="force_assign">Change Role</button>
+              <button type="button" class="btn mb-2 btn-primary" id="force_assign">Change teacher</button>
             </div>
           </div>
         </div>

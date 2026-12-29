@@ -18,18 +18,11 @@ const SESSION_TABLES = [
     'islamiyyah_members' => 'Islamiyyah records',
 ];
 require_once __DIR__ . '/../../includes/money-lines.php';
+require_once __DIR__ . '/../../includes/academic-year.php';
 $sessionTables = SESSION_TABLES + (money_ready($pdo) ? ['other_income' => 'other income'] : []);
 
 $flash = $_SESSION['sessions_flash'] ?? null;
 unset($_SESSION['sessions_flash']);
-
-$dateOk = function (string $d): bool {
-    if ($d === '') {
-        return true;
-    }
-    $dt = DateTime::createFromFormat('Y-m-d', $d);
-    return $dt && $dt->format('Y-m-d') === $d;
-};
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $action = (string) ($_POST['action'] ?? '');
@@ -40,31 +33,29 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             throw new RuntimeException('Invalid session. Please refresh and try again.');
         }
         if ($action === 'save') {
-            $name = trim((string) ($_POST['session'] ?? ''));
+            $typed = is_string($_POST['session'] ?? null) ? trim($_POST['session']) : '';
+            $name = year_name($typed); // also typed like 2025-2026 or 2025/26
+            $years = $pdo->query('SELECT id, session FROM sessions')->fetchAll(PDO::FETCH_KEY_PAIR);
+            if ($id > 0 && $typed !== '' && trim((string) ($years[$id] ?? '')) === $typed) {
+                $name = (string) $years[$id]; // an old year written another way (2020-2021) keeps its name: its records are found by it
+            }
             $start = trim((string) ($_POST['start_date'] ?? ''));
             $end = trim((string) ($_POST['end_date'] ?? ''));
             $status = ($_POST['status'] ?? '1') === '0' ? 0 : 1;
-            if (!preg_match('#^(\d{4})/(\d{4})$#', $name, $m) || (int) $m[2] !== (int) $m[1] + 1) {
+            if ($name === '') {
                 throw new RuntimeException('Write the academic year like 2025/2026.');
             }
-            if (!$dateOk($start) || !$dateOk($end) || ($start !== '' && $end !== '' && $end < $start)) {
-                throw new RuntimeException('Check the start and end dates.');
-            }
-            $dup = $pdo->prepare('SELECT COUNT(*) FROM sessions WHERE session = ? AND id <> ?');
-            $dup->execute([$name, $id]);
-            if ($dup->fetchColumn()) {
-                throw new RuntimeException("$name already exists.");
+            foreach ($years as $other => $saved) {
+                if ((int) $other !== $id && $name !== ($years[$id] ?? null) && ($saved === $name || year_name((string) $saved) === $name)) {
+                    throw new RuntimeException("$saved already exists.");
+                }
             }
             // Two years can't run at the same time. Dates saved before are left alone: only new or changed ones are checked.
             $was = $pdo->prepare('SELECT start_date, end_date FROM sessions WHERE id = ?');
             $was->execute([$id]);
             $was = $was->fetch(PDO::FETCH_ASSOC) ?: ['start_date' => '', 'end_date' => ''];
-            if ($start !== '' && $end !== '' && [$start, $end] !== [substr((string) $was['start_date'], 0, 10), substr((string) $was['end_date'], 0, 10)]) {
-                $hit = $pdo->prepare('SELECT session, start_date, end_date FROM sessions WHERE id <> ? AND start_date <= ? AND end_date >= ? ORDER BY start_date LIMIT 1');
-                $hit->execute([$id, $end, $start]);
-                if ($x = $hit->fetch(PDO::FETCH_ASSOC)) {
-                    throw new RuntimeException("These dates overlap $x[session], which runs from " . date('j M Y', strtotime($x['start_date'])) . ' to ' . date('j M Y', strtotime($x['end_date'])) . '. Change the dates.');
-                }
+            if ([$start, $end] !== [substr((string) $was['start_date'], 0, 10), substr((string) $was['end_date'], 0, 10)] && ($wrong = year_dates_problem($pdo, $start, $end, $id)) !== '') {
+                throw new RuntimeException($wrong);
             }
             if ($id > 0) {
                 $old = $pdo->prepare('SELECT session FROM sessions WHERE id = ?');
@@ -150,8 +141,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 
 $rows = $pdo->query('SELECT * FROM sessions ORDER BY session DESC')->fetchAll(PDO::FETCH_ASSOC);
-$y = (int) date('Y');
-$suggest = (date('n') >= 8 ? $y : $y - 1) . '/' . (date('n') >= 8 ? $y + 1 : $y);
+$suggest = year_suggest($pdo);
 
 require_once __DIR__ . '/../includes/head.php';
 rinda_ui_top();
@@ -178,8 +168,8 @@ rinda_ui_menu();
                   <tr>
                     <td><?= $h($r['session']) ?>
                       <?= $r['session'] === $curr_session ? '<span class="badge badge-success ml-1">Current</span>' : '' ?></td>
-                    <td><?= $h($r['start_date'] ?: '—') ?></td>
-                    <td><?= $h($r['end_date'] ?: '—') ?></td>
+                    <td><?= $h(year_day($r['start_date']) ?: '—') ?></td>
+                    <td><?= $h(year_day($r['end_date']) ?: '—') ?></td>
                     <td><?= (int) $r['status'] === 1 ? 'Open' : '<span class="text-muted">Closed</span>' ?></td>
                     <td class="text-right text-nowrap">
                       <button type="button" class="btn btn-sm btn-outline-primary edit-session" data-id="<?= (int) $r['id'] ?>"
@@ -215,7 +205,8 @@ rinda_ui_menu();
           <input type="hidden" name="id" value="">
           <div class="form-group">
             <label for="session_name">Academic year</label>
-            <input class="form-control" id="session_name" name="session" required pattern="\d{4}/\d{4}" placeholder="<?= $h($suggest) ?>">
+            <input class="form-control" id="session_name" name="session" required maxlength="12" autocomplete="off" placeholder="<?= $h($suggest) ?>">
+            <small class="form-text text-muted">Written like <?= $h($suggest) ?>.</small>
           </div>
           <div class="form-row">
             <div class="form-group col-6"><label for="start_date">Starts</label><input type="date" class="form-control" id="start_date" name="start_date"></div>

@@ -82,6 +82,7 @@ if ($id && $_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') ===
             $SCH['name'] = ($SCH['name'] ?? '') ?: ($school_name ?: 'the school');
             $res = msg_dispatch($pdo, [
                 'audience' => $orig['audience'], 'people' => $people, 'subject' => $orig['subject'], 'body' => $orig['body'],
+                'words' => $orig['audience'] === 'parents' ? msg_words_sent($pdo, $id) : [], // the same names as the first time
                 'channels' => [$via], 'sms_style' => $orig['sms_style'] ?: 'full', 'no_inbox' => true, 'resend_of' => $id,
                 'force' => !empty($_POST['force']),
             ], ['type' => 'super-admin', 'id' => (int) $user_id, 'name' => (string) $full_name], $SCH);
@@ -331,7 +332,7 @@ rinda_ui_menu();
                       <td class="text-right text-nowrap">
                         <?php if ($sc['status'] === 'pending'): ?>
                           <a class="btn btn-sm btn-outline-secondary" href="compose.php?schedule=<?= (int) $sc['id'] ?>">Change</a>
-                          <form method="post" class="d-inline" onsubmit="return confirm('Cancel this scheduled message?');">
+                          <form method="post" class="d-inline" data-confirm="<?= $h('Cancel the message "' . $sc['subject'] . '"? It will not be sent.') ?>">
                             <input type="hidden" name="csrf_token" value="<?= $h($_SESSION['csrf_token']) ?>">
                             <input type="hidden" name="action" value="cancel_schedule">
                             <input type="hidden" name="schedule_id" value="<?= (int) $sc['id'] ?>">

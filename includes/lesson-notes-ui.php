@@ -10,6 +10,8 @@ require_once __DIR__ . '/lesson-notes.php';
 require_once __DIR__ . '/ai-draft.php';
 require_once __DIR__ . '/form-tools.php';
 require_once __DIR__ . '/curriculum-arabic.php';
+require_once __DIR__ . '/lesson-note-draft.php';
+require_once __DIR__ . '/lesson-note-queue.php';
 
 if (!function_exists('ln_ui_post')) {
     function ln_ui_csrf(): string
@@ -74,6 +76,7 @@ if (!function_exists('ln_ui_post')) {
     {
         ln_ensure($pdo);
         if ($_SERVER['REQUEST_METHOD'] !== 'POST' || !isset($_POST['ln_action'])) {
+            lnd_ui_before($pdo, $v);
             return;
         }
         $self = $v['self'];
@@ -127,17 +130,23 @@ if (!function_exists('ln_ui_post')) {
                     throw new RuntimeException('Lesson notes are written by teachers in the staff portal.');
                 }
                 $note = $id ? ln_get($pdo, $id) : null;
-                if ($id && (!$note || !ln_ui_owner($v, $note))) {
+                if ($note && !ln_ui_owner($v, $note)) {
                     throw new RuntimeException('Lesson note not found.');
                 }
-                $back = $self . ($id ? '?edit=' . $id : '?new=1');
-                $newId = ln_save($pdo, $_POST, (int) $v['id'], $note, $a === 'save_submit');
-                if ($a === 'save_submit') {
+                $back = $self . ($note ? '?edit=' . $id : '?new=1'); // a note deleted meanwhile: lnd_save() keeps the text and says so
+                $before = $note['status'] ?? '';
+                $newId = lnd_save($pdo, $_POST, (int) $v['id'], $id, $a === 'save_submit');
+                if ($a === 'save_submit' && $before !== 'submitted') {
                     ln_tell_ask($pdo, $newId);
                 }
                 unset($_SESSION['ln_draft']);
                 ln_ui_flash($a === 'save_submit' ? 'Saved and sent for approval.' : 'Saved as a draft. Submit it when it is ready.');
                 ln_ui_go($self . '?id=' . $newId);
+            }
+            if ($a === 'draft_drop' && $v['kind'] === 'staff') {
+                $gone = lnd_drop($pdo, is_string($_POST['draft_key'] ?? null) ? $_POST['draft_key'] : '', (int) $v['id']);
+                ln_ui_flash($gone ? 'Thrown away.' : 'That text is not here any more. It was saved or thrown away.', $gone ? 'success' : 'warning');
+                ln_ui_go($self . '?tab=mine');
             }
             $note = $id ? ln_get($pdo, $id) : null;
             if (!$note || !ln_ui_can_see($v, $note)) {
@@ -167,16 +176,28 @@ if (!function_exists('ln_ui_post')) {
                 ln_ui_flash('Lesson note deleted.');
                 ln_ui_go($self);
             }
-            if ($a === 'approve' || $a === 'return') {
+            if ($a === 'approve' || $a === 'approve_next' || $a === 'return') {
+                $order = lnq_ids($pdo, $v);
+                $onward = $a === 'approve_next';
+                $a = $onward ? 'approve' : $a;
                 if (!ln_ui_can_review($v, $note)) {
                     throw new RuntimeException('You cannot review this note.');
                 }
+                if (is_string($_POST['seen'] ?? null) && $_POST['seen'] !== lnd_mark($note) . $note['status']) {
+                    throw new RuntimeException($note['status'] === 'draft' ? 'The teacher took this note back. It is not waiting any more.' : ($note['status'] === 'submitted' ? 'The teacher changed this note after you opened it. Please read it again.'
+                        : LN_STATUSES[$note['status']] . ' by ' . ($note['reviewer_name'] ?: 'someone else') . ' after you opened it. Nothing was changed.'));
+                }
                 ln_review($pdo, $note, $a, (string) ($_POST['comment'] ?? ''), (int) $v['id'], $v['kind'], (string) ($v['name'] ?? ''));
                 ln_ui_log($pdo, $v, 'update', ($a === 'approve' ? 'Approved' : 'Returned') . " lesson note \"{$note['topic']}\" ({$note['subject']}, {$note['class']}, {$note['teacher']})");
-                ln_ui_flash($a === 'approve' ? 'Approved. The teacher has been told.' : 'Returned to the teacher with your comment.');
-                ln_ui_go($back);
+                $now = lnq_ids($pdo, $v);
+                $next = $onward ? lnq_next($order, $id, $now) : 0;
+                ln_ui_flash($a === 'return' ? 'Returned to the teacher with your comment.' : ($onward ? 'Approved: ' . $note['topic'] . ' (' . trim((string) $note['class']) . '). The teacher has been told.' . ($now ? '' : ' No more notes are waiting.') : 'Approved. The teacher has been told.'));
+                ln_ui_go($onward ? $self . ($next ? '?id=' . $next : '?tab=review') : $back);
             }
             throw new RuntimeException('Unknown action.');
+        } catch (LndClash $e) { // the text is kept as a draft: the form opens again with it
+            ln_ui_flash($e->getMessage(), 'danger');
+            ln_ui_go($self . ($id && ln_get($pdo, $id) ? '?edit=' . $id : '?new=1') . '&draft=' . $e->key);
         } catch (PDOException $e) {
             error_log('lesson notes: ' . $e->getMessage());
             ln_ui_flash('Something went wrong. Please try again.', 'danger');
@@ -275,7 +296,7 @@ if (!function_exists('ln_ui_post')) {
         }
         if (isset($_GET['edit'])) {
             $n = ln_get($pdo, (int) $_GET['edit']);
-            return $n && ln_ui_owner($v, $n) ? ln_ui_form_html($pdo, $v, $n) : ln_ui_missing($v);
+            return $n && ln_ui_owner($v, $n) ? (lnd_ui_closed($pdo, $v, $n) ?: ln_ui_form_html($pdo, $v, $n)) : ln_ui_missing($v);
         }
         if (isset($_GET['id'])) {
             $n = ln_get($pdo, (int) $_GET['id']);
@@ -423,7 +444,7 @@ if (!function_exists('ln_ui_post')) {
                 $f['statuses'] = ['submitted', 'approved', 'returned'];
             }
         }
-        $rows = ln_list($pdo, $f);
+        [$rows, $pager] = lnq_page(ln_list($pdo, $f));
         $showTeacher = $tab !== 'mine';
         ob_start(); ?>
 <div class="container-fluid">
@@ -436,6 +457,10 @@ if (!function_exists('ln_ui_post')) {
     </div>
     <?= ln_ui_flash() ?>
     <?= ln_ui_tabs($v, $tab, $waiting) ?>
+    <?= lnq_css() ?>
+    <?php if ($tab === 'mine'): echo lnd_ui_list($pdo, $v); elseif ($tab === 'review' && $rows && $waiting > 1): ?>
+      <div class="lnq"><span><strong><?= lnq_words($waiting) ?></strong></span><a class="btn btn-primary" href="<?= asg_h($v['self'] . '?id=' . (int) $rows[0]['id']) ?>">Start reading<span class="fe fe-arrow-right ml-2" aria-hidden="true"></span></a></div>
+    <?php endif; ?>
     <form method="get" class="form-row mb-3">
       <input type="hidden" name="tab" value="<?= asg_h($tab) ?>">
       <div class="col-6 col-md-2 mb-2"><select name="term" class="custom-select custom-select-sm" aria-label="Term"><option value="">All terms</option>
@@ -447,7 +472,7 @@ if (!function_exists('ln_ui_post')) {
       <div class="col-8 col-md-4 mb-2"><input name="q" value="<?= asg_h($q) ?>" class="form-control form-control-sm" placeholder="Search topic" aria-label="Search"></div>
       <div class="col-4 col-md-2 mb-2"><button class="btn btn-sm btn-outline-primary btn-block">Show</button></div>
     </form>
-    <div class="card shadow-sm mb-4"><div class="list-group list-group-flush">
+    <div class="card shadow-sm mb-4" id="lnList"><div class="list-group list-group-flush">
       <?php foreach ($rows as $r): ?>
         <a class="list-group-item list-group-item-action" href="<?= asg_h($v['self'] . '?id=' . (int) $r['id']) ?>">
           <div class="d-flex flex-wrap align-items-center">
@@ -462,6 +487,7 @@ if (!function_exists('ln_ui_post')) {
       <?php endforeach; ?>
       <?php if (!$rows): ?><div class="list-group-item text-center text-muted py-5"><?= $tab === 'review' ? 'Nothing is waiting for approval.' : ($tab === 'mine' && !$term && !$status && $q === '' ? 'No lesson notes yet. Use "New lesson note" to write the first one.' : 'No lesson notes match.') ?></div><?php endif; ?>
     </div></div>
+    <?= $pager . lnd_ui_script($v) ?>
   </div></div>
 </div>
 <?php
@@ -473,8 +499,9 @@ if (!function_exists('ln_ui_post')) {
         $d = $_SESSION['ln_draft'] ?? [];
         unset($_SESSION['ln_draft']);
         [, $curTerm] = asg_current_term($pdo);
-        $val = $d + ($n ?? []) + ['term' => $curTerm ?: 1];
-        if (!$n && !$d) {
+        $open = lnd_ui_open($pdo, $v, $n);
+        $val = $d + ($open['draft'] ? array_filter($open['draft']['fields'], fn($x) => $x !== 0) : []) + ($n ?? []) + ['term' => $curTerm ?: 1];
+        if (!$n && !$d && !$open['draft']) {
             // From a curriculum page's "View Plan" link: start with its topic.
             foreach (['topic', 'subtopic'] as $k) {
                 $g = trim((string) ($_GET[$k] ?? ''));
@@ -502,6 +529,7 @@ if (!function_exists('ln_ui_post')) {
   <div class="row justify-content-center"><div class="col-12 col-lg-10">
     <div class="d-flex align-items-center my-3"><h2 class="page-title mb-0 mr-auto"><?= $n ? 'Edit lesson note' : 'New lesson note' ?></h2><a class="btn btn-outline-secondary" href="<?= asg_h($back) ?>">Cancel</a></div>
     <?= ln_ui_flash() ?>
+    <?= $d ? '' : $open['banner'] ?>
     <?php if ($n && $n['status'] === 'returned' && $n['review_comment']): ?>
       <div class="alert alert-danger"><strong>Returned by <?= asg_h($n['reviewer_name'] ?: 'the school') ?>:</strong> <?= nl2br(asg_h($n['review_comment'])) ?></div>
     <?php endif; ?>
@@ -509,12 +537,12 @@ if (!function_exists('ln_ui_post')) {
     <?php if ($broken): ?><div class="alert alert-info">Some Arabic lines below came from the curriculum with damaged letters. They are not shown when the note is read or printed. Please replace them with your own words.</div><?php endif; ?>
     <form method="post" class="card shadow-sm" id="lnForm" data-guard="<?= $d ? 'unsaved' : '' ?>" action="<?= asg_h($v['self']) ?>">
       <input type="hidden" name="csrf_token" value="<?= asg_h(ln_ui_csrf()) ?>">
-      <?php if ($n): ?><input type="hidden" name="id" value="<?= (int) $n['id'] ?>"><?php endif; ?>
+      <input type="hidden" name="id" value="<?= $n ? (int) $n['id'] : '' ?>"><?= lnd_ui_hidden($open) ?>
       <div class="card-body">
         <div class="form-row">
           <div class="form-group col-md-6"><label for="lnSubject">Subject and class</label>
             <select class="custom-select" id="lnSubject" name="subject_id" required><option value="">Choose…</option>
-              <?php foreach ($subjects as $s): ?><option value="<?= (int) $s['id'] ?>"<?= (int) ($val['subject_id'] ?? 0) === (int) $s['id'] ? ' selected' : '' ?>><?= asg_h($s['subject'] . ' – ' . $s['class']) ?></option><?php endforeach; ?>
+              <?php foreach ($subjects as $s): ?><option value="<?= (int) $s['id'] ?>"<?= (int) ($val['subject_id'] ?? 0) === (int) $s['id'] || (empty($val['subject_id']) && count($subjects) === 1) ? ' selected' : '' ?>><?= asg_h($s['subject'] . ' – ' . $s['class']) ?></option><?php endforeach; ?>
             </select></div>
           <div class="form-group col-6 col-md-3"><label for="lnTerm">Term</label>
             <select class="custom-select" id="lnTerm" name="term" required><?php for ($t = 1; $t <= 3; $t++): ?><option value="<?= $t ?>"<?= (int) $val['term'] === $t ? ' selected' : '' ?>>Term <?= $t ?></option><?php endfor; ?></select></div>
@@ -530,7 +558,7 @@ if (!function_exists('ln_ui_post')) {
         <?php if ($aiOn): ?>
           <div class="alert alert-light border d-flex flex-wrap align-items-center mb-3" id="lnAiBox">
             <div class="mr-auto mb-2 mb-md-0" style="flex:1 1 260px"><span class="fe fe-zap text-primary mr-1"></span><strong>Draft with AI.</strong>
-              <span class="small text-muted">Fills the sections below from the subject, class, topic and scheme of work. Read and correct it before you submit; nothing is saved until you press Save.</span></div>
+              <span class="small text-muted">Fills the sections below from the subject, class, topic and scheme of work. Read and correct it before you submit.</span></div>
             <button type="button" class="btn btn-sm btn-primary" id="lnAiBtn"><span class="fe fe-zap mr-1"></span>Draft with AI</button>
             <div class="w-100 small mt-2" id="lnAiMsg" role="status" hidden></div>
           </div>
@@ -540,14 +568,14 @@ if (!function_exists('ln_ui_post')) {
             <textarea class="form-control" id="ln_<?= $k ?>" name="<?= $k ?>" rows="<?= $k === 'presentation' ? 8 : 3 ?>" placeholder="<?= asg_h($ph) ?>"><?= asg_h($val[$k] ?? '') ?></textarea></div>
         <?php endforeach; ?>
       </div>
-      <div class="card-footer d-flex flex-wrap justify-content-end">
-        <button class="btn btn-outline-primary mr-2 mb-1" name="ln_action" value="save" formnovalidate onclick="return lnReady()"><span class="fe fe-save mr-1"></span>Save draft</button>
-        <button class="btn btn-primary mb-1" name="ln_action" value="save_submit"<?= $subjects ? '' : ' disabled' ?>><span class="fe fe-send mr-1"></span>Save and submit for approval</button>
+      <div class="card-footer form-actions is-sticky"><?= lnd_ui_sign() ?>
+        <button class="btn btn-outline-primary" name="ln_action" value="save" formnovalidate onclick="return lnReady()"><span class="fe fe-save mr-1"></span>Save draft</button>
+        <button class="btn btn-primary" name="ln_action" value="save_submit"<?= $subjects ? '' : ' disabled' ?>><span class="fe fe-send mr-1"></span>Save and submit<span class="d-none d-md-inline"> for approval</span></button>
       </div>
     </form>
   </div></div>
 </div>
-<?= form_script('form-guard') ?>
+<?= form_script('form-guard') . lnd_ui_script($v) ?>
 <script>
 /* "Save draft": only the subject, week and topic are needed. Says what is missing and goes there. */
 function lnReady() {
@@ -594,6 +622,7 @@ function lnReady() {
       .then(function (d) {
         if (!d.ok) { say(d.error || 'Drafting failed. Please try again.', true); return; }
         keys.forEach(function (k) { if (typeof d.sections[k] === 'string') document.getElementById('ln_' + k).value = d.sections[k]; });
+        document.getElementById('lnForm').dispatchEvent(new Event('input', {bubbles: true}));
         say('Draft filled in. Read it through and correct anything before you save.');
       })
       .catch(function () { say('Could not reach the server. Check your connection and try again.', true); })
@@ -610,6 +639,9 @@ function lnReady() {
         $id = (int) $n['id'];
         $owner = ln_ui_owner($v, $n);
         $canReview = ln_ui_can_review($v, $n);
+        $seen = lnd_mark($n) . $n['status'];
+        $left = $canReview ? lnq_ids($pdo, $v) : [];
+        $changes = lnd_ui_on_note($pdo, $v, $n);
         $csrf = ln_ui_csrf();
         $hid = '<input type="hidden" name="csrf_token" value="' . asg_h($csrf) . '"><input type="hidden" name="id" value="' . $id . '">';
         $broken = false;
@@ -624,20 +656,21 @@ function lnReady() {
 <div class="container-fluid">
   <div class="row justify-content-center"><div class="col-12 col-lg-10">
     <div class="d-flex flex-wrap align-items-center my-3 ln-noprint">
-      <a class="small mr-auto" href="<?= asg_h($v['self']) ?>"><span class="fe fe-arrow-left"></span> All lesson notes</a>
+      <a class="small mr-auto" href="<?= asg_h($v['self'] . ($canReview && !$owner ? '?tab=review' : '')) ?>"><span class="fe fe-arrow-left"></span> All lesson notes</a>
       <button type="button" class="btn btn-sm btn-outline-secondary mr-2" onclick="window.print()"><span class="fe fe-printer mr-1"></span>Print</button>
       <?php if ($owner && in_array($n['status'], ['draft', 'returned'], true)): ?>
         <a class="btn btn-sm btn-outline-primary mr-2" href="<?= asg_h($v['self'] . '?edit=' . $id) ?>"><span class="fe fe-edit-2 mr-1"></span>Edit</a>
-        <form method="post" class="d-inline mr-2"><?= $hid ?><button class="btn btn-sm btn-primary" name="ln_action" value="submit"><span class="fe fe-send mr-1"></span>Submit for approval</button></form>
+        <form method="post" class="d-inline mr-2"<?= $changes !== '' ? ' onsubmit="return confirm(\'You typed changes that are not in this note yet. Submit the note without them?\')"' : '' ?>><?= $hid ?><button class="btn btn-sm btn-primary" name="ln_action" value="submit"><span class="fe fe-send mr-1"></span>Submit for approval</button></form>
       <?php endif; ?>
       <?php if ($owner && $n['status'] === 'submitted'): ?>
         <form method="post" class="d-inline mr-2"><?= $hid ?><button class="btn btn-sm btn-outline-secondary" name="ln_action" value="withdraw">Withdraw to edit</button></form>
       <?php endif; ?>
       <?php if (($owner && in_array($n['status'], ['draft', 'returned'], true)) || ln_ui_admin($v)): ?>
-        <form method="post" class="d-inline" onsubmit="return confirm('Delete this lesson note?')"><?= $hid ?><button class="btn btn-sm btn-outline-danger" name="ln_action" value="delete"><span class="fe fe-trash-2"></span><span class="sr-only">Delete</span></button></form>
+        <form method="post" class="d-inline" data-confirm="<?= asg_h('Delete the lesson note "' . ($n['topic'] ?? '') . '"? This cannot be undone.') ?>"><?= $hid ?><button class="btn btn-sm btn-outline-danger" name="ln_action" value="delete"><span class="fe fe-trash-2"></span><span class="sr-only">Delete</span></button></form>
       <?php endif; ?>
     </div>
-    <?= ln_ui_flash() ?>
+    <?= ln_ui_flash() . $changes . lnd_ui_script($v) ?>
+    <?= $canReview ? lnq_css() . lnq_strip($v, $n, $left) : '' ?>
     <?php if ($broken): ?><div class="alert alert-info">Arabic lines that came from the curriculum with damaged letters are not shown here.<?= $owner ? ' Edit the note to write them in your own words.' : '' ?></div><?php endif; ?>
     <div class="card shadow-sm mb-4"><div class="card-body">
       <div class="d-flex flex-wrap align-items-start mb-3">
@@ -661,14 +694,15 @@ function lnReady() {
     </div></div>
     <?php if ($canReview && in_array($n['status'], ['submitted', 'returned', 'approved'], true)): ?>
       <?= form_script('form-guard') ?>
-      <form method="post" class="card shadow-sm mb-4 ln-noprint" id="lnReview" data-guard><?= $hid ?>
+      <form method="post" class="card shadow-sm mb-4 ln-noprint" id="lnReview" data-guard><?= $hid ?><input type="hidden" name="seen" value="<?= asg_h($seen) ?>">
         <div class="card-header"><strong>Review</strong></div>
         <div class="card-body">
           <label for="lnComment">Comment for the teacher <span class="text-muted small">(needed when returning)</span></label>
           <textarea class="form-control" id="lnComment" name="comment" rows="3"></textarea>
         </div>
         <div class="card-footer text-right">
-          <?php if ($n['status'] !== 'approved'): ?><button class="btn btn-success mr-2" name="ln_action" value="approve"><span class="fe fe-check mr-1"></span>Approve</button><?php endif; ?>
+          <?php $more = count(array_diff($left, [$id])); if ($n['status'] !== 'approved' && $more): ?><button class="btn btn-success is-first" name="ln_action" value="approve_next"><span class="fe fe-check mr-1"></span>Approve and next (<?= $more ?> more)</button><?php endif; ?>
+          <?php if ($n['status'] !== 'approved'): ?><button class="btn btn-<?= $more ? 'outline-secondary' : 'success' ?>" name="ln_action" value="approve"><?= $more ? '' : '<span class="fe fe-check mr-1"></span>' ?>Approve</button><?php endif; ?>
           <?php if ($n['status'] !== 'returned'): ?><button class="btn btn-outline-danger" name="ln_action" value="return"><span class="fe fe-corner-up-left mr-1"></span>Return for changes</button><?php endif; ?>
         </div>
       </form>
@@ -696,7 +730,7 @@ function lnReady() {
         <p class="text-muted small">Management can always approve lesson notes. You can also let some teachers approve them (for example heads of department or the vice principal academics). They see a "Waiting for approval" tab in the staff portal. Nobody can approve their own note.</p>
         <form method="post" class="form-row mb-3"><input type="hidden" name="csrf_token" value="<?= asg_h($csrf) ?>"><input type="hidden" name="ln_action" value="reviewer_add">
           <div class="col-8"><select name="staff_id" class="custom-select" required aria-label="Staff member"><option value="">Choose a staff member…</option>
-            <?php foreach ($staff as $sid => $name): if (in_array((string) $sid, array_map('strval', $in), true)) continue; ?><option value="<?= (int) $sid ?>"><?= asg_h($name) ?></option><?php endforeach; ?></select></div>
+            <?php require_once __DIR__ . '/teacher-pick.php'; echo teacher_options($pdo, array_diff_key($staff, array_flip(array_map('intval', $in)))); ?></select></div>
           <div class="col-4"><button class="btn btn-primary btn-block">Add</button></div>
         </form>
         <ul class="list-group">
@@ -726,6 +760,10 @@ function lnReady() {
             echo json_encode(ln_nerdc((string) $_GET['nerdc']), JSON_UNESCAPED_UNICODE);
             exit;
         }
+        require_once __DIR__ . '/scheme-form.php';
+        if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['ln_action'] ?? '') === 'scheme_weeks') {
+            scheme_answer($pdo, $v); // the page's own script
+        }
         if ($_SERVER['REQUEST_METHOD'] !== 'POST' || !in_array($_POST['ln_action'] ?? '', ['scheme_save', 'scheme_copy'], true)) {
             return;
         }
@@ -740,9 +778,28 @@ function lnReady() {
                 throw new RuntimeException('Your session expired. Please try again.');
             }
             $subject = ln_scheme_subject($pdo, $v, $subjectId, true);
-            $kept = ln_scheme_save($pdo, (int) $subject['class_id'], $subjectId, $term, (array) ($_POST['topic'] ?? []), (array) ($_POST['details'] ?? []), (int) $v['id'], $v['kind']);
-            ln_ui_log($pdo, $v, 'update', "Saved scheme of work: {$subject['subject']} ({$subject['class']}), term $term, $kept week(s)");
-            ln_ui_flash('Scheme of work saved (' . $kept . ' week' . ($kept === 1 ? '' : 's') . ').');
+            $seen = json_decode(is_string($_POST['seen'] ?? null) ? $_POST['seen'] : '', true); // the weeks as they were when the page was opened
+            if (is_array($seen)) {
+                $rows = [];
+                for ($w = 1; $w <= LN_WEEKS; $w++) {
+                    $new = [((array) ($_POST['topic'] ?? []))[$w] ?? '', ((array) ($_POST['details'] ?? []))[$w] ?? ''];
+                    if (scheme_clean($new) !== scheme_clean($seen[$w] ?? null)) {
+                        $rows[$w] = [$seen[$w] ?? null, $new];
+                    }
+                }
+                $r = scheme_weeks_save($pdo, (int) $subject['class_id'], $subjectId, $term, $rows, (int) $v['id'], $v['kind']);
+                scheme_log_saved($pdo, $v, $subject, $term, $r['log']);
+                $no = array_map(static fn($w) => "Week $w was changed by somebody else meanwhile, so yours was not saved there.", array_keys($r['changed']));
+                foreach ($r['wrong'] as $w => $why) {
+                    $no[] = "Week $w: $why";
+                }
+                $n = count($r['saved']);
+                ln_ui_flash(trim(($n ? "Saved $n week" . ($n === 1 ? '' : 's') . '. ' : ($no ? '' : 'Nothing was changed.')) . implode(' ', $no)), $no ? 'danger' : 'success');
+            } else {
+                $kept = ln_scheme_save($pdo, (int) $subject['class_id'], $subjectId, $term, (array) ($_POST['topic'] ?? []), (array) ($_POST['details'] ?? []), (int) $v['id'], $v['kind']);
+                scheme_log($pdo, $v, 'Scheme of work saved', "{$subject['subject']} ({$subject['class']}), " . scheme_term_name($term) . ": $kept week(s)");
+                ln_ui_flash('Scheme of work saved (' . $kept . ' week' . ($kept === 1 ? '' : 's') . ').');
+            }
         } catch (PDOException $e) {
             error_log('scheme of work: ' . $e->getMessage());
             ln_ui_flash('Something went wrong. Please try again.', 'danger');
@@ -785,7 +842,7 @@ function lnReady() {
             if (!$done) {
                 throw new RuntimeException('Choose another class or term to copy to.');
             }
-            ln_ui_log($pdo, $v, 'update', "Copied scheme of work {$from['subject']} ({$from['class']}) term $term to term $toTerm of " . implode(', ', $done) . ($replace ? ' (replaced)' : ' (empty weeks)'));
+            scheme_log($pdo, $v, 'Scheme of work copied', "{$from['subject']} ({$from['class']}), " . scheme_term_name($term) . ' to ' . scheme_term_name($toTerm) . ' of ' . implode(', ', $done) . ($replace ? ', the whole term replaced' : ', only empty weeks'));
             ln_ui_flash('Copied to ' . implode(', ', $done) . ', term ' . $toTerm . ': ' . $weeks . ' week' . ($weeks === 1 ? '' : 's') . ' written' . ($replace ? '.' : '; weeks that already had a topic were kept.'));
         } catch (PDOException $e) {
             error_log('scheme copy: ' . $e->getMessage());
@@ -817,6 +874,9 @@ function lnReady() {
         $mine = $v['kind'] === 'staff' ? array_map(fn($x) => (int) $x['id'], asg_subjects($pdo, (int) $v['id'], true)) : null;
         [$session, $curTerm] = asg_current_term($pdo);
         $subjectId = (int) ($_GET['subject_id'] ?? 0);
+        if (!isset($_GET['subject_id']) && $mine !== null && count($mine) === 1) {
+            $subjectId = $mine[0]; // the only subject needs no choice; the box still offers the others to read
+        }
         $term = (int) ($_GET['term'] ?? ($curTerm ?: 1));
         $term = $term >= 1 && $term <= 3 ? $term : 1;
         $subject = null;
@@ -826,9 +886,15 @@ function lnReady() {
             }
         }
         $canEdit = $subject && ($mine === null || in_array($subjectId, $mine, true));
-        $weeks = $subject ? ln_scheme($pdo, (int) $subject['class_id'], $subjectId, $term) : [];
+        try {
+            $weeks = $subject ? ln_scheme($pdo, (int) $subject['class_id'], $subjectId, $term) : [];
+        } catch (PDOException $e) { // a school that has not run the database update yet
+            error_log('scheme of work: ' . $e->getMessage());
+            return '<div class="container-fluid"><h2 class="page-title my-3">Scheme of work</h2><div class="alert alert-info">This is not switched on yet. Please ask the super admin to run Settings &gt; Database update.</div></div>';
+        }
         $csrf = ln_ui_csrf();
         $broken = array_filter($weeks, fn($r) => ln_ui_broken((string) ($r['details'] ?? '')));
+        require_once __DIR__ . '/scheme-form.php';
         ob_start(); ?>
 <div class="container-fluid">
   <div class="row justify-content-center"><div class="col-12">
@@ -842,7 +908,7 @@ function lnReady() {
         <h3 class="mb-1"><?= asg_h((string) ($GLOBALS['SCH']['name'] ?? $GLOBALS['school_name'] ?? '')) ?></h3>
         <h4 class="mb-3">Scheme of work: <?= asg_h($subject['subject'] . ' – ' . $subject['class'] . ', term ' . $term) ?><?= $session !== '' ? ' (' . asg_h($session) . ')' : '' ?></h4>
         <table class="table table-sm table-bordered"><thead><tr><th style="width:70px">Week</th><th>Topic</th><th>Details</th></tr></thead><tbody>
-          <?php for ($w = 1; $w <= LN_WEEKS; $w++): $r = $weeks[$w] ?? null; ?><tr><td>Week <?= $w ?></td><td><?= asg_h($r['topic'] ?? '–') ?></td><td style="white-space:pre-wrap"><?= asg_h(cur_clean((string) ($r['details'] ?? ''))) ?></td></tr><?php endfor; ?>
+          <?php for ($w = 1; $w <= LN_WEEKS; $w++): $r = $weeks[$w] ?? null; ?><tr data-print-week="<?= $w ?>"><td>Week <?= $w ?></td><td><?= asg_h($r['topic'] ?? '–') ?></td><td style="white-space:pre-wrap"><?= asg_h(cur_clean((string) ($r['details'] ?? ''))) ?></td></tr><?php endfor; ?>
         </tbody></table>
       </div>
     <?php endif; ?>
@@ -853,35 +919,30 @@ function lnReady() {
         <?php foreach ($all as $s): if ($mine !== null && in_array((int) $s['id'], $mine, true)) continue; ?><option value="<?= (int) $s['id'] ?>"<?= (int) $s['id'] === $subjectId ? ' selected' : '' ?>><?= asg_h($s['subject'] . ' – ' . $s['class']) ?></option><?php endforeach; ?>
         <?php if ($mine !== null): ?></optgroup><?php endif; ?>
       </select></div>
-      <div class="col-6 col-md-2 mb-2"><select name="term" class="custom-select" aria-label="Term" onchange="if (!window.rindaGuard || rindaGuard.ok()) this.form.submit(); else this.form.reset()"><?php for ($t = 1; $t <= 3; $t++): ?><option value="<?= $t ?>"<?= $term === $t ? ' selected' : '' ?>>Term <?= $t ?></option><?php endfor; ?></select></div>
+      <div class="col-6 col-md-2 mb-2"><select name="term" class="custom-select" aria-label="Term" onchange="if (!window.rindaGuard || rindaGuard.ok()) this.form.submit(); else this.form.reset()"><?php for ($t = 1; $t <= 3; $t++): ?><option value="<?= $t ?>"<?= $term === $t ? ' selected' : '' ?>><?= scheme_term_name($t) ?></option><?php endfor; ?></select></div>
       <noscript><div class="col-auto"><button class="btn btn-outline-primary">Show</button></div></noscript>
     </form>
     <?php if ($broken): ?><div class="alert alert-info">Some Arabic lines in this scheme came from the curriculum with damaged letters. They are not printed.<?= $canEdit ? ' Please replace them with your own words.' : '' ?></div><?php endif; ?>
     <?php if ($subject): ?>
       <div class="row">
         <div class="<?= $canEdit ? 'col-lg-8' : 'col-12' ?> mb-4">
-          <form method="post" class="card shadow-sm" id="schemeForm"<?= $canEdit ? ' data-guard' : '' ?>>
-            <input type="hidden" name="csrf_token" value="<?= asg_h($csrf) ?>"><input type="hidden" name="ln_action" value="scheme_save">
-            <input type="hidden" name="subject_id" value="<?= $subjectId ?>"><input type="hidden" name="term" value="<?= $term ?>">
-            <div class="card-header"><strong><?= asg_h($subject['subject'] . ' – ' . $subject['class'] . ', term ' . $term) ?></strong><?= $canEdit ? '' : ' <span class="badge badge-secondary ml-2">Read only</span>' ?></div>
+          <?php if ($canEdit): ?><?= scheme_form_html($v, $subject, $term, $weeks, $term === (int) $curTerm ? ln_current_week($pdo, $session, $term) : 0) ?>
+          <?php else: ?>
+          <div class="card shadow-sm">
+            <div class="card-header"><strong><?= asg_h($subject['subject'] . ' – ' . $subject['class'] . ', ' . scheme_term_name($term)) ?></strong> <span class="badge badge-secondary ml-2">Read only</span></div>
             <div class="table-responsive"><table class="table table-sm mb-0">
               <thead><tr><th style="width:70px">Week</th><th>Topic</th><th>Details</th></tr></thead>
               <tbody>
                 <?php for ($w = 1; $w <= LN_WEEKS; $w++): $r = $weeks[$w] ?? null; ?>
                   <tr>
                     <td class="align-middle text-nowrap">Week <?= $w ?></td>
-                    <?php if ($canEdit): ?>
-                      <td style="min-width:200px"><input class="form-control form-control-sm sw-topic" name="topic[<?= $w ?>]" maxlength="255" value="<?= asg_h($r['topic'] ?? '') ?>" aria-label="Week <?= $w ?> topic"></td>
-                      <td style="min-width:240px"><textarea class="form-control form-control-sm sw-details" name="details[<?= $w ?>]" rows="1" aria-label="Week <?= $w ?> details"><?= asg_h($r['details'] ?? '') ?></textarea></td>
-                    <?php else: ?>
-                      <td><?= asg_h($r['topic'] ?? '–') ?></td><td class="small" style="white-space:pre-wrap"><?= asg_h(cur_clean((string) ($r['details'] ?? ''))) ?></td>
-                    <?php endif; ?>
+                    <td><?= asg_h($r['topic'] ?? '–') ?></td><td class="small" style="white-space:pre-wrap"><?= asg_h(cur_clean((string) ($r['details'] ?? ''))) ?></td>
                   </tr>
                 <?php endfor; ?>
               </tbody>
             </table></div>
-            <?php if ($canEdit): ?><div class="card-footer d-flex align-items-center"><span class="small text-muted mr-auto">Leave a topic empty for a week with no lesson (e.g. exams).</span><button class="btn btn-primary"><span class="fe fe-check mr-1"></span>Save scheme</button></div><?php endif; ?>
-          </form>
+          </div>
+          <?php endif; ?>
         </div>
         <?php if ($canEdit): ?>
           <div class="col-lg-4 mb-4">
@@ -892,7 +953,7 @@ function lnReady() {
                   <div class="col-6 mb-2"><select id="nerdcLevel" class="custom-select custom-select-sm" aria-label="NERDC class"><option value="">Class…</option><?php foreach (ln_nerdc() as $l): ?><option><?= asg_h($l) ?></option><?php endforeach; ?></select></div>
                   <div class="col-6 mb-2"><select id="nerdcSubject" class="custom-select custom-select-sm" aria-label="NERDC subject" disabled><option value="">Subject…</option></select></div>
                 </div>
-                <p class="small text-muted mb-2">Click a topic to put it in the next empty week. Nothing is saved until you press "Save scheme".</p>
+                <p class="small text-muted mb-2">Click a topic to put it in the next empty week. Nothing is saved until you press Save.</p>
                 <div id="nerdcTopics" class="list-group list-group-flush small"></div>
               </div>
             </div>
@@ -922,7 +983,7 @@ function lnReady() {
               </div>
               <div class="col-md-5 mb-2">
                 <label class="small mb-1" for="cpTerm">Into term</label>
-                <select class="custom-select custom-select-sm mb-2" id="cpTerm" name="to_term"><?php for ($t = 1; $t <= 3; $t++): ?><option value="<?= $t ?>"<?= $term === $t ? ' selected' : '' ?>>Term <?= $t ?></option><?php endfor; ?></select>
+                <select class="custom-select custom-select-sm mb-2" id="cpTerm" name="to_term"><?php for ($t = 1; $t <= 3; $t++): ?><option value="<?= $t ?>"<?= $term === $t ? ' selected' : '' ?>><?= scheme_term_name($t) ?></option><?php endfor; ?></select>
                 <div class="custom-control custom-radio"><input type="radio" class="custom-control-input" id="cpFill" name="mode" value="fill" checked><label class="custom-control-label small" for="cpFill">Only fill weeks that are empty there</label></div>
                 <div class="custom-control custom-radio mb-2"><input type="radio" class="custom-control-input" id="cpReplace" name="mode" value="replace"><label class="custom-control-label small" for="cpReplace">Replace the whole term there</label></div>
                 <button class="btn btn-sm btn-outline-primary"><span class="fe fe-copy mr-1"></span>Copy</button>
@@ -962,11 +1023,7 @@ function lnReady() {
       b.textContent = t.topic || '(no title)';
       if (t.items && t.items.length) { var s = document.createElement('div'); s.className = 'text-muted'; s.textContent = t.items.join('; '); b.appendChild(s); }
       b.addEventListener('click', function () {
-        var tops = document.querySelectorAll('#schemeForm .sw-topic'), dets = document.querySelectorAll('#schemeForm .sw-details');
-        for (var i = 0; i < tops.length; i++) {
-          if (!tops[i].value.trim()) { tops[i].value = t.topic; if (!dets[i].value.trim()) dets[i].value = (t.items || []).join('\n'); tops[i].focus(); b.classList.add('disabled'); return; }
-        }
-        alert('Every week already has a topic. Clear a week first.');
+        if (schemePut(t.topic, (t.items || []).join('\n'))) b.classList.add('disabled');
       });
       list.appendChild(b);
     });

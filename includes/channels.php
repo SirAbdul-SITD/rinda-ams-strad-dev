@@ -106,11 +106,11 @@ if (!function_exists('chan_env')) {
         return ($plus && strlen($d) >= 8 && strlen($d) <= 15) ? $d : '';
     }
 
-    /** SMS pages a text uses (GSM: 160 then 153 per page; Unicode: 70 then 67). */
+    /** SMS pages a text uses (GSM: 160 then 153 per page; Unicode: 70 then 67). Some signs take the room of two: [ ] { } ~ ^ | \ and most emoji. */
     function sms_pages(string $text): int
     {
         $uni = (bool) preg_match('/[^\x00-\x7F]/', $text);
-        $n = mb_strlen($text);
+        $n = mb_strlen($text) + (int) ($uni ? preg_match_all('/[\x{10000}-\x{10FFFF}]/u', $text) : preg_match_all('/[\[\]{}~^|\\\\]/', $text));
         if ($n === 0) {
             return 0;
         }

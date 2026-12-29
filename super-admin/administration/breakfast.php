@@ -457,7 +457,9 @@
     $(function () {
       var removeId = null;
       $('.table').on('click', '.dropdown-item.remove', function () {
-        removeId = $(this).closest('tr').find('.edit-breakfast-id').val();
+        var row = $(this).closest('tr');
+        removeId = row.find('.edit-breakfast-id').val();
+        $('#confirmationModal .modal-body').text('Delete the plan "' + row.find('.edit-breakfast-category').val() + ', ' + row.find('.edit-breakfast-duration').val() + '"? Plans that students are or were subscribed to cannot be deleted.');
         $('#confirmationModal').modal('show');
       });
       $('#confirmationModal .confirm-remove').off('click').on('click', function () {

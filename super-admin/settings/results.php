@@ -12,6 +12,7 @@ require_once __DIR__ . '/../../includes/admin-permissions.php';
 require_once __DIR__ . '/../../includes/result-lock.php';
 require_once __DIR__ . '/../../includes/result-summary.php';
 require_once __DIR__ . '/../../includes/head-comments.php';
+require_once __DIR__ . '/../../includes/teacher-pick.php';
 
 $csrf = $_SESSION['csrf_token'];
 $h = static fn($v) => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');
@@ -262,9 +263,12 @@ rinda_ui_menu();
                 <p class="text-muted">Writes for <?= $h($where[$col]) ?>. You can choose more than one.</p>
                 <input type="search" class="form-control mb-2" placeholder="Find a name" aria-label="Find a name for <?= $h($who) ?>">
                 <div class="heads-list">
-                  <?php foreach ($staffList as $id => $name): ?>
+                  <?php foreach (teacher_split($pdo, $staffList) as $n => $part): ?>
+                  <?php if ($n && $part): ?><strong class="heads-other">Other staff</strong><?php endif; ?>
+                  <?php foreach ($part as $id => $name): ?>
                     <div class="custom-control custom-checkbox"><input type="checkbox" class="custom-control-input" id="<?= $col . '-' . (int) $id ?>" name="<?= $col ?>[]" value="<?= (int) $id ?>" <?= isset($picked[$id]) ? 'checked' : '' ?>>
                       <label class="custom-control-label" for="<?= $col . '-' . (int) $id ?>"><?= $h($name) ?></label></div>
+                  <?php endforeach; ?>
                   <?php endforeach; ?>
                   <?php if (!$staffList): ?><p class="mb-0">There are no teachers yet.</p><?php endif; ?>
                 </div>
@@ -277,7 +281,7 @@ rinda_ui_menu();
     </section>
     <style>
       .heads-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(14rem,1fr));gap:0 1rem;max-height:20rem;overflow:auto}
-      .heads-list .custom-control{min-height:44px;display:flex;align-items:center}.heads-list label{flex:1;min-height:44px;display:flex;align-items:center}
+      .heads-other{grid-column:1/-1;padding-top:.75rem}.heads-list .custom-control{min-height:44px;display:flex;align-items:center}.heads-list label{flex:1;min-height:44px;display:flex;align-items:center}
       .heads-list .custom-control-label::before,.heads-list .custom-control-label::after{top:50%;transform:translateY(-50%)}
     </style>
 

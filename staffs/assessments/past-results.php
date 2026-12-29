@@ -85,116 +85,45 @@
       <div class="container-fluid">
         <div class="row justify-content-center">
           <div class="col-12">
-            <div class="w-50 mx-auto text-center justify-content-center py-5 my-5">
-              <h2 class="page-title mb-0">Past Results</h2>
-              <p class="lead text-muted mb-0">Choose a session and term to see its marks. Marks of a past term can be changed only when the school owner has opened that term.</p>
+            <div class="phead">
+              <div>
+                <h2 class="page-title">Past Results</h2>
+                <p>Choose an academic year and a term to see its marks. They can be changed only when the school owner has opened that term.</p>
+              </div>
             </div>
-            <div class="row my-4">
-              <div class="col-12 col-lg-6">
-                <div class="card shadow mb-4">
-                  <div class="card-body">
-
-                    <form method="GET" action="past-subjects.php">
-                      <div class="modal-body">
-                        <div class="row col-12">
-                          <div class="col-md-6">
-                            <div class="form-group mb-3">
-                              <label for="session">Session</label>
-                              <select class="form-control select1" required name="session">
-                                <?php
-                                $query = "SELECT session FROM sessions ORDER BY session DESC";
-                                $stmt = $pdo->prepare($query);
-                                $stmt->execute();
-                                $db_sessions = $stmt->fetchAll(PDO::FETCH_ASSOC);
-
-                                if (count($db_sessions) < 1) {
-                                  echo '<option value="" selected disabled>No Previous Session Exist</option>';
-                                } else {
-                                  echo "<option value='' selected>Select Session</option>";
-                                  foreach ($db_sessions as $db_session):
-                                    $past_sessions = $db_session['session'];
-                                    echo "<option value='" . htmlspecialchars((string) $past_sessions, ENT_QUOTES, 'UTF-8') . "'>" . htmlspecialchars((string) $past_sessions, ENT_QUOTES, 'UTF-8') . " Session</option>";
-                                  endforeach;
-                                }
-                                ?>
-                              </select>
-                            </div>
-
-                          </div> <!-- /.col -->
-                          <div class="col-md-6">
-                            <div class="form-group mb-3">
-                              <label for="term">Term</label>
-                              <select class="form-control select1" required name="term">
-                                <option value="" selected disabled>Select Term</option>
-                                <option value="1">First Term</option>
-                                <option value="2">Second Term</option>
-                                <option value="3">Third Term</option>
-                              </select>
-                            </div>
-                          </div> <!-- /.col -->
-                        </div>
-                      </div>
-                      <div class="modal-footer">
-                        <button type="submit" class="btn mb-2 btn-success w-100">See marks by subject</button>
-                      </div>
-                    </form>
-                  </div> <!-- .card-body -->
+            <?php $past_sessions = $pdo->query('SELECT session FROM sessions ORDER BY session DESC')->fetchAll(PDO::FETCH_COLUMN); ?>
+            <?php if (!$past_sessions): ?>
+            <section class="block"><?= ui_empty('No academic year yet', 'Past results show here after the first term.', 'calendar') ?></section>
+            <?php else: ?>
+            <form method="get" action="past-subjects.php" class="block">
+              <div class="block-body pt-4">
+                <div class="form-row">
+                  <div class="form-group col-md-6">
+                    <label for="session">Academic year</label>
+                    <select class="form-control" id="session" name="session" required>
+                      <option value="">Choose…</option>
+                      <?php foreach ($past_sessions as $past_session): ?>
+                        <option><?= htmlspecialchars((string) $past_session, ENT_QUOTES, 'UTF-8') ?></option>
+                      <?php endforeach; ?>
+                    </select>
+                  </div>
+                  <div class="form-group col-md-6">
+                    <label for="term">Term</label>
+                    <select class="form-control" id="term" name="term" required>
+                      <option value="">Choose…</option>
+                      <option value="1">First Term</option>
+                      <option value="2">Second Term</option>
+                      <option value="3">Third Term</option>
+                    </select>
+                  </div>
                 </div>
-              </div> <!-- .col-md-->
-              <div class="col-12 col-lg-6">
-                <div class="card shadow mb-4">
-                  <div class="card-body">
-
-                    <form method="GET" action="past-students.php">
-                      <div class="modal-body">
-                        <div class="row col-12">
-                          <div class="col-md-6">
-                            <div class="form-group mb-3">
-                              <label for="session">Session</label>
-                              <select class="form-control select1" required name="session">
-                                <?php
-                                $query = "SELECT session FROM sessions ORDER BY session DESC";
-                                $stmt = $pdo->prepare($query);
-                                $stmt->execute();
-                                $db_sessions = $stmt->fetchAll(PDO::FETCH_ASSOC);
-
-                                if (count($db_sessions) < 1) {
-                                  echo '<option value="" selected disabled>No Previous Session Exist</option>';
-                                } else {
-                                  echo "<option value='' selected>Select Session</option>";
-                                  foreach ($db_sessions as $db_session):
-                                    $past_sessions = $db_session['session'];
-                                    echo "<option value='" . htmlspecialchars((string) $past_sessions, ENT_QUOTES, 'UTF-8') . "'>" . htmlspecialchars((string) $past_sessions, ENT_QUOTES, 'UTF-8') . " Session</option>";
-                                  endforeach;
-                                }
-                                ?>
-                              </select>
-                            </div>
-
-                          </div> <!-- /.col -->
-                          <div class="col-md-6">
-                            <div class="form-group mb-3">
-                              <label for="term">Term</label>
-                              <select class="form-control select1" required name="term">
-                                <option value="" selected disabled>Select Term</option>
-                                <option value="1">First Term</option>
-                                <option value="2">Second Term</option>
-                                <option value="3">Third Term</option>
-                              </select>
-                            </div>
-                          </div> <!-- /.col -->
-                        </div>
-                      </div>
-                      <div class="modal-footer">
-                        <button type="submit" class="btn mb-2 btn-success w-100">See marks by student</button>
-                      </div>
-                    </form>
-                  </div> <!-- .card-body -->
+                <div class="btn-row">
+                  <button class="btn btn-primary">See marks by subject</button>
+                  <button class="btn btn-secondary" formaction="past-students.php">See marks by pupil</button>
                 </div>
-              </div> <!-- .col-md-->
-
-            </div> <!-- .row -->
-
+              </div>
+            </form>
+            <?php endif; ?>
           </div> <!-- .col-12 -->
         </div> <!-- .row -->
       </div> <!-- .container-fluid -->

@@ -141,6 +141,7 @@ try {
   $stmt = $pdo->prepare("SELECT a.id, a.title, c.class, COUNT(u.id) AS waiting
                            FROM assignments a
                            JOIN assignment_submissions u ON u.assignment_id = a.id
+                           JOIN students st ON st.id = u.student_id AND st.status = 1 AND a.class_id IN (st.class_id, st.`2ndClass_id`)
                            LEFT JOIN classes c ON c.id = a.class_id
                            LEFT JOIN assignment_scores x ON x.assignment_id = a.id AND x.student_id = u.student_id
                           WHERE a.teacher_id = ? AND x.score IS NULL AND x.marked_at IS NULL

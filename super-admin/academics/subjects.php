@@ -298,12 +298,8 @@ require_once __DIR__ . '/../../includes/subject-teacher.php'; require_once __DIR
                         echo '<option value="" selected disabled>No Teacher added Yet!</option>';
                       } else {
                         echo "<option value=''>Select Teacher</option>";
-                        foreach ($teachers as $teacher):
-                          $x = (int) $teacher['id'];
-                          $y = htmlspecialchars($teacher['first_name'] . ' ' . $teacher['last_name'], ENT_QUOTES, 'UTF-8');
-                          $z = htmlspecialchars((string) $teacher['email'], ENT_QUOTES, 'UTF-8');
-                          echo "<option value='$x'>$y - $z</option>";
-                        endforeach;
+                        require_once __DIR__ . '/../../includes/teacher-pick.php';
+                        echo teacher_options_email($pdo, $teachers);
                       }
                       ?>
                     </select>
@@ -328,13 +324,12 @@ require_once __DIR__ . '/../../includes/subject-teacher.php'; require_once __DIR
         <div class="modal-dialog modal-dialog-centered" role="document">
           <div class="modal-content">
             <div class="modal-header justify-content-center">
-              <h5 class="modal-title text-center" id="warningModelTitle">Class Role Already Assigned</h5>
+              <h5 class="modal-title text-center" id="warningModelTitle">Change the teacher?</h5>
             </div>
-            <div class="modal-body">This Role Is Already Assigned to another teacher, do you want to change teacher
-              assign to this role?</div>
+            <div class="modal-body">Another teacher has this already. Change it to the teacher you chose?</div>
             <div class="modal-footer">
               <button type="button" class="btn mb-2 btn-secondary" data-dismiss="modal">Cancel</button>
-              <button type="button" class="btn mb-2 btn-primary" id="force_assign">Change Role</button>
+              <button type="button" class="btn mb-2 btn-primary" id="force_assign">Change teacher</button>
             </div>
           </div>
         </div>
@@ -604,10 +599,13 @@ require_once __DIR__ . '/../../includes/subject-teacher.php'; require_once __DIR
       });
 
       // Event delegation for remove action
+      let opening = false; // the question names one subject: a second press while it is on its way must not change which one is removed
       document.body.addEventListener('click', function (event) {
         const removeLink = event.target.closest('.remove-action');
         if (removeLink) {
           event.preventDefault();
+          if (opening) return;
+          opening = true;
           const parentTr = removeLink.closest('tr');
           const subjectId = parentTr.dataset.id;
 
@@ -616,7 +614,7 @@ require_once __DIR__ . '/../../includes/subject-teacher.php'; require_once __DIR
             if (!r.success) { displayPopup(r.message, false); return; }
             $('#confirmationModal .modal-body').text(r.message);
             $('#confirmationModal').modal('show');
-          }).fail(function () { displayPopup('Could not open the subject. Please try again.', false); });
+          }).fail(function () { displayPopup('Could not open the subject. Please try again.', false); }).always(function () { opening = false; });
 
           // Add click event listener to the confirmation button
           $('.confirm-remove').off('click').on('click', function () {

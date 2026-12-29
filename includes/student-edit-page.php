@@ -14,8 +14,9 @@ $portalDir = dirname((string) $_SERVER['SCRIPT_FILENAME'], 2);
 $admission_no = $_POST['admission_no'] ?? $_GET['admission_no'] ?? ''; // from a button on another page, or a link
 $student = null;
 if (is_string($admission_no) && trim($admission_no) !== '') {
-  $st = $pdo->prepare('SELECT * FROM students WHERE admission_no = ? LIMIT 1');
-  $st->execute([trim($admission_no)]);
+  require_once __DIR__ . '/student-number.php';
+  $st = $pdo->prepare('SELECT * FROM students WHERE id = ?');
+  $st->execute([student_id_by_number($pdo, $admission_no)]);
   $student = $st->fetch(PDO::FETCH_ASSOC);
 }
 if (!$student) {

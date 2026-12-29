@@ -3,6 +3,8 @@
 require_once '../settings.php';
 require_once __DIR__ . '/../../includes/admin-permissions.php';
 if (!admin_can($pdo, 'release_results')) {
+    $GLOBALS['activity_refused'] = true;
+    $_SESSION['assess_flash'] = 'Releasing results is not allowed for admins. Ask the super admin to allow it in Settings > Permissions.';
     header('Location: index.php');
     exit;
 }

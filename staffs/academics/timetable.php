@@ -3,7 +3,7 @@
 ini_set('display_errors', '0');
 
 require('../settings.php');
-require_once __DIR__ . '/../../includes/timetable.php';
+require_once __DIR__ . '/../../includes/timetable-print.php';
 $page_title = 'My Timetable - Rinda AMS';
 
 $h = fn($v) => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');
@@ -24,6 +24,8 @@ echo timetable_css();
 ?>
 <main role="main" class="main-content">
   <div class="container-fluid">
+    <?php timetable_sheets($pdo, $periods, array_merge($mine || !$classId ? [['title' => $full_name, 'grid' => $mine, 'show' => 'teacher']] : [],
+        $classId ? [['title' => $myClasses[$classId], 'grid' => timetable_grid($pdo, 'class', $classId), 'show' => 'class']] : [])); ?>
     <div class="row align-items-center my-3">
       <div class="col"><h2 class="page-title mb-0">My Timetable</h2></div>
       <div class="col-auto no-print"><button type="button" class="btn btn-outline-secondary" onclick="window.print()">

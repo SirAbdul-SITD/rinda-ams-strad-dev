@@ -10,9 +10,11 @@ $activePage = 'import-students';
 
 require_once __DIR__ . '/../settings.php';
 require_once __DIR__ . '/admission-number.php';
+require_once __DIR__ . '/../../includes/student-number.php';
 require_once __DIR__ . '/../../includes/spreadsheet.php';
 require_once __DIR__ . '/../../includes/student-record.php';
 require_once __DIR__ . '/../../includes/parent-record.php';
+require_once __DIR__ . '/../../includes/student-import.php';
 
 $csrf = $_SESSION['csrf_token'];
 $h = fn($v) => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');
@@ -63,6 +65,14 @@ function import_same_parent(array $list, array $r): ?int
 
 if (isset($_GET['template'])) {
     sheet_download('student-import-template.csv', array_column(IMPORT_COLUMNS, 0), []);
+}
+if (($_GET['download'] ?? '') === 'mistakes') { // the rows with mistakes of the last file, with what to correct
+    if (!empty($_SESSION['import_problems']['rows'])) {
+        simport_problems_download($_SESSION['import_problems'], IMPORT_COLUMNS);
+    }
+    $_SESSION['import_flash'] = ['type' => 'info', 'message' => 'There are no rows with mistakes now. Upload your file again to see them.'];
+    header('Location: import-students.php');
+    exit;
 }
 
 // Classes by lower-cased name (and "name (section)").
@@ -161,9 +171,7 @@ $checkRow = function (array $r, array &$seenAdm, array &$seenChild, int $line) u
             $errors[] = "Admission no {$r['admission_no']} appears twice in the file";
         }
         $seenAdm[$key] = true;
-        $st = $pdo->prepare('SELECT COUNT(*) FROM students WHERE admission_no = ?');
-        $st->execute([$r['admission_no']]);
-        if ($st->fetchColumn()) {
+        if (student_ids_by_number($pdo, $r['admission_no'])) { // also when it was saved with a space around it
             $errors[] = "Admission no {$r['admission_no']} is already used";
         }
     } else {
@@ -265,15 +273,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 throw new RuntimeException('Import at most ' . IMPORT_MAX_ROWS . ' students at a time. Split the file and upload each part.');
             }
             $seenAdm = $seenChild = [];
-            $out = [];
+            $out = $wrongRows = [];
             foreach ($rows as $n => $cells) {
                 $r = array_fill_keys(array_keys(IMPORT_COLUMNS), '');
                 foreach ($map as $i => $k) {
                     $r[$k] = student_text((string) ($cells[$i] ?? ''), $k === 'address');
                 }
+                $typed = $r;
                 [$r, $errors, $notes, $twinNote] = $checkRow($r, $seenAdm, $seenChild, $n + 2);
                 if ($errors) { // a line that is not imported does not make the next one a double
                     $seenChild = array_filter($seenChild, fn($l) => $l !== $n + 2);
+                    $wrongRows[] = ['line' => $n + 2, 'typed' => $typed, 'errors' => $errors];
                 }
                 $out[] = ['line' => $n + 2, 'data' => $r, 'errors' => $errors, 'notes' => $notes, 'twin' => $twinNote];
             }
@@ -297,6 +307,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 }
             }
             $_SESSION['import_preview'] = ['file' => (string) $f['name'], 'rows' => $out, 'session' => $curr_session];
+            $_SESSION['import_problems'] = $wrongRows ? ['file' => (string) $f['name'], 'rows' => $wrongRows] : null;
             header('Location: import-students.php');
             exit;
         }
@@ -327,6 +338,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $parentsCreated = 0;
             $needSlip = false;
             $linked = 0;
+            @set_time_limit(300); // a first password for every new parent takes the server a moment each
+            $sids = $madeParents = $links = []; // for Past imports
+            $remember = simport_ensure($pdo); // before the transaction: making a table ends one
             $newIds = $newParents = []; // new parents: by phone number, and as import_same_parent() keeps them
             $pdo->beginTransaction();
             foreach ($ok as $o) {
@@ -336,6 +350,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     $termId, $preview['session'], $nul($r['address']), $nul($r['phone']), $nul($r['religion']), $nul($r['email']),
                     $nul($r['city']), $nul($r['state']), $nul($r['country']), $nul($r['blood_group']), $nul($r['join_date']), (int) $user_id]);
                 $sid = (int) $pdo->lastInsertId();
+                $sids[] = $sid;
                 $added++;
                 $pid = $r['parent_id'];
                 if ($pid === null && $r['parent_new']) {
@@ -350,6 +365,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         $insParent->execute([$r['parent_first_name'], $nul($r['parent_last_name']), $nul($r['parent_email']), $nul($r['parent_phone']),
                             $nul($r['relationship']), parent_first_password($r['parent_phone'])]);
                         $pid = (int) $pdo->lastInsertId();
+                        $madeParents[] = $pid;
                         $parentsCreated++;
                         $newIds[phone_key($r['parent_phone'])] = $pid;
                         $newParents[] = [$pid, $r['parent_email'], $r['parent_phone']];
@@ -358,10 +374,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 }
                 if ($pid !== null) {
                     $link->execute([(int) $pid, $sid, $nul($r['relationship']), (int) $user_id]);
+                    $links[] = (int) $pdo->lastInsertId();
                     $linked++;
                 }
             }
+            $importId = $remember ? simport_record($pdo, (string) $preview['file'], (string) $preview['session'], (int) $user_id, (string) $full_name, $sids, $madeParents, $links) : 0;
             $pdo->commit();
+            activity_log($pdo, 'super-admin', (int) $user_id, $full_name, 'Students imported', 'academics/import-students.php',
+                $added . ' student' . ($added === 1 ? '' : 's') . ', ' . $parentsCreated . ' new parent' . ($parentsCreated === 1 ? '' : 's') . ' from ' . $preview['file']);
             unset($_SESSION['import_preview']);
             $bad = count(array_filter($preview['rows'], fn($o) => (bool) $o['errors']));
             $left = count($preview['rows']) - count($ok) - $bad;
@@ -371,19 +391,19 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 . ($left ? " $left row" . ($left === 1 ? ' was' : 's were') . ' left out because ' . ($left === 1 ? 'it was' : 'they were') . ' not ticked.' : '')
                 . ($parentsCreated ? ($needSlip ? ' New parents need a sign-in slip: it says how to sign in and has their first password.'
                     : ' New parents sign in with their email, and their phone number (as on their page in Parents) is the first password. You can also give them sign-in slips.') : ''),
-                'slips' => $parentsCreated > 0];
+                'slips' => $parentsCreated > 0, 'import' => $importId];
             header('Location: import-students.php');
             exit;
         }
         throw new RuntimeException('Unknown action.');
-    } catch (RuntimeException $e) {
-        $_SESSION['import_flash'] = ['type' => 'danger', 'message' => $e->getMessage()];
     } catch (PDOException $e) {
         if ($pdo->inTransaction()) {
             $pdo->rollBack();
         }
         error_log('import-students: ' . $e->getMessage());
         $_SESSION['import_flash'] = ['type' => 'danger', 'message' => 'The import failed and nothing was saved. Please check the file and try again.'];
+    } catch (RuntimeException $e) {
+        $_SESSION['import_flash'] = ['type' => 'danger', 'message' => $e->getMessage()];
     }
     header('Location: import-students.php');
     exit;
@@ -409,12 +429,20 @@ rinda_ui_menu();
             <p class="text-muted mb-0">Add many students at once from an Excel or CSV file. You see a preview before anything is saved.</p>
           </div>
           <div class="col-auto mt-2 mt-md-0">
+            <a class="btn btn-outline-primary" href="student-imports.php"><span class="fe fe-clock mr-2"></span>Past imports</a>
             <a class="btn btn-outline-primary" href="import-students.php?template=1"><span class="fe fe-download mr-2"></span>Download template</a>
           </div>
         </div>
         <?php require_once __DIR__ . '/../../includes/setup-guide.php'; echo setup_first($pdo, 'year') ?: setup_first($pdo, 'classes'); ?>
         <?php if ($flash): ?>
-          <div class="alert alert-<?= $h($flash['type']) ?>"><?= $h($flash['message']) ?><?php if (!empty($flash['slips'])): ?> <a class="alert-link" href="parent-slips.php?show=new">Make sign-in slips</a><?php endif; ?></div>
+          <div class="alert alert-<?= $h($flash['type']) ?>"><?= $h($flash['message']) ?><?php if (!empty($flash['slips'])): ?> <a class="alert-link" href="parent-slips.php?show=new">Make sign-in slips</a><?php endif; ?><?php if (!empty($flash['import'])): ?><?= !empty($flash['slips']) ? ' &middot;' : '' ?> <a class="alert-link" href="student-imports.php?id=<?= (int) $flash['import'] ?>">See or undo this import</a><?php endif; ?></div>
+        <?php endif; ?>
+        <?php if (!empty($_SESSION['import_problems']['rows'])): $wrong = count($_SESSION['import_problems']['rows']); ?>
+          <div class="alert alert-warning d-flex flex-wrap align-items-center" style="gap:.75rem">
+            <span class="mr-auto" style="flex:1 1 16rem"><strong><?= $wrong ?> row<?= $wrong === 1 ? '' : 's' ?> with mistakes</strong> in <?= $h($_SESSION['import_problems']['file']) ?>.
+              The Excel file says what to correct in each row. Correct it and upload the same file here.</span>
+            <a class="btn btn-secondary" href="import-students.php?download=mistakes"><span class="fe fe-download mr-2"></span>Download <?= $wrong === 1 ? 'this row' : 'these rows' ?></a>
+          </div>
         <?php endif; ?>
 
         <?php if (!$preview): ?>

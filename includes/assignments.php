@@ -15,13 +15,15 @@
  *                      score, comment
  *   assignment_submissions  work a parent or the student handed in online: one
  *                      file (and note) per pupil, replaceable until it is marked;
- *                      an answer typed on the page is kept as a .txt file
+ *                      an answer typed on the page is kept as a .txt file.
+ *                      Handing in, more photos and drafts: homework-work.php
  *
  * Attachments are stored under super-admin/lms/uploads/assignments/ and are
  * only served through pages that check who is asking (asg_stream).
  */
 
 require_once __DIR__ . '/lms-materials.php';
+require_once __DIR__ . '/table-make.php';
 
 if (!function_exists('asg_ensure')) {
     /** Longest answer a student may type, in letters. */
@@ -48,7 +50,7 @@ if (!function_exists('asg_ensure')) {
                 $pdo->exec("ALTER TABLE assignments ADD COLUMN `$col` $def");
             }
         }
-        $pdo->exec("CREATE TABLE IF NOT EXISTS assignment_scores (
+        table_make($pdo, "CREATE TABLE IF NOT EXISTS assignment_scores (
             id INT AUTO_INCREMENT PRIMARY KEY,
             assignment_id INT NOT NULL,
             student_id INT NOT NULL,
@@ -60,7 +62,7 @@ if (!function_exists('asg_ensure')) {
             UNIQUE KEY uq_asg_student (assignment_id, student_id),
             KEY idx_student (student_id)
         ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci");
-        $pdo->exec("CREATE TABLE IF NOT EXISTS assignment_submissions (
+        table_make($pdo, "CREATE TABLE IF NOT EXISTS assignment_submissions (
             id INT AUTO_INCREMENT PRIMARY KEY,
             assignment_id INT NOT NULL,
             student_id INT NOT NULL,
@@ -315,6 +317,7 @@ if (!function_exists('asg_ensure')) {
 
     function asg_delete(PDO $pdo, array $row): void
     {
+        hw_forget($pdo, (int) $row['id']);
         foreach (asg_submissions($pdo, (int) $row['id']) as $sub) {
             lms_delete_file($sub['file_path']);
         }
@@ -867,7 +870,8 @@ if (!function_exists('asg_ensure')) {
               WHERE a.class_id IN (?, ?) AND (a.session IS NULL OR a.session = '' OR a.session = ? OR a.due_date >= CURDATE() OR x.id IS NOT NULL OR u.id IS NOT NULL)
               ORDER BY a.due_date < CURDATE(), CASE WHEN a.due_date < CURDATE() THEN NULL ELSE a.due_date END, a.due_date DESC, a.id DESC");
         // Homework set in an earlier year for last year's pupils of the class is not this child's.
-        [$session] = asg_current_term($pdo);
+        static $now = null; // asked once for all children
+        [$session] = $now ??= asg_current_term($pdo);
         $q->execute([(int) $k['id'], (int) $k['id'], (int) $k['class_id'], (int) $k['2ndClass_id'], $session]);
         return $q->fetchAll(PDO::FETCH_ASSOC);
     }
@@ -944,7 +948,7 @@ if (!function_exists('asg_ensure')) {
             return 'That file is too large. The limit is ' . upload_words(upload_most(ASG_MAX_BYTES)) . '. Please choose a smaller file. Nothing was handed in.';
         }
         if (!$f || ($f['error'] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_OK || !is_uploaded_file((string) ($f['tmp_name'] ?? ''))) {
-            return null; // asg_submit() reports a missing or failed upload
+            return null; // hw_hand_in() reports a missing or failed upload
         }
         if ((int) $f['size'] === 0) {
             return 'This file is empty. Please choose another one. Nothing was handed in.';
@@ -983,107 +987,6 @@ if (!function_exists('asg_ensure')) {
     }
 
     /**
-     * A parent (or the student: $parentId null) hands in or replaces a pupil's work: a file, or with $typed an
-     * answer written on the page. Ticks "Handed in" (or "late") on the marking sheet when the teacher has not
-     * set a status yet.
-     */
-    function asg_submit(PDO $pdo, array $row, int $studentId, ?int $parentId, ?array $file, string $note, string $typed = ''): void
-    {
-        $typed = trim(str_replace(["\r\n", "\r"], "\n", $typed));
-        if (asg_is_marked($pdo, (int) $row['id'], $studentId)) {
-            throw new RuntimeException('This has already been marked, so it can no longer be changed.');
-        }
-        $noFile = !$file || $file['error'] === UPLOAD_ERR_NO_FILE;
-        if ($typed !== '') {
-            if (!$noFile) {
-                throw new RuntimeException('Choose a file or type the answer, not both.');
-            }
-            if (!mb_check_encoding($typed, 'UTF-8') || mb_strlen($typed) > ASG_TYPED_MAX) {
-                throw new RuntimeException('The answer is too long. Use ' . number_format(ASG_TYPED_MAX) . ' letters at most.');
-            }
-        } elseif ($noFile) {
-            throw new RuntimeException('Choose the file to hand in (a photo of the work, a PDF or a document).');
-        } elseif ($file['error'] !== UPLOAD_ERR_OK) {
-            throw new RuntimeException('The file could not be uploaded. Please try again.');
-        } elseif ($file['size'] > ASG_MAX_BYTES) {
-            throw new RuntimeException('The file is too large. The limit is ' . upload_words(upload_most(ASG_MAX_BYTES)) . '.');
-        }
-        try {
-            $ext = $typed !== '' ? 'txt' : lms_check_upload_name((string) $file['name']);
-            $dir = lms_ensure_dir('assignments/handed-in');
-            // Pupils' work is only served through pages that check who is asking.
-            if (!is_file($dir . '.htaccess')) {
-                @file_put_contents($dir . '.htaccess', "# Handed-in homework: no direct web access.\n<IfModule mod_authz_core.c>\n  Require all denied\n</IfModule>\n<IfModule !mod_authz_core.c>\n  Deny from all\n</IfModule>\n");
-            }
-        } catch (Exception $e) {
-            throw new RuntimeException($e->getMessage());
-        }
-        $path = 'assignments/handed-in/' . uniqid('hw_', true) . '.' . $ext;
-        $saved = $typed !== '' ? file_put_contents($dir . basename($path), $typed) === strlen($typed) : move_uploaded_file($file['tmp_name'], $dir . basename($path));
-        if (!$saved) {
-            lms_delete_file($path); // half a file, when the disk is full
-            throw new RuntimeException('Failed to save the file on the server.');
-        }
-        $name = $typed !== '' ? 'Typed answer.txt' : mb_substr(basename(str_replace('\\', '/', (string) $file['name'])), 0, 255);
-        $note = mb_substr(trim($note), 0, 500);
-        $old = asg_submission($pdo, (int) $row['id'], $studentId);
-        if ($note === '' && $old) {
-            $note = (string) ($old['note'] ?? ''); // replacing only the file keeps the earlier note
-        }
-        try {
-            if ($old) {
-                $pdo->prepare('UPDATE assignment_submissions SET parent_id = ?, file_path = ?, file_name = ?, note = ?, submitted_at = NOW() WHERE id = ?')
-                    ->execute([$parentId, $path, $name, $note !== '' ? $note : null, (int) $old['id']]);
-            } else {
-                $pdo->prepare('INSERT INTO assignment_submissions (assignment_id, student_id, parent_id, file_path, file_name, note, submitted_at)
-                               VALUES (?, ?, ?, ?, ?, ?, NOW())')
-                    ->execute([(int) $row['id'], $studentId, $parentId, $path, $name, $note !== '' ? $note : null]);
-            }
-        } catch (Throwable $e) {
-            lms_delete_file($path);
-            throw $e;
-        }
-        if ($old) {
-            lms_delete_file($old['file_path']);
-        }
-        $late = $row['due_date'] && date('Y-m-d') > $row['due_date'];
-        $st = $pdo->prepare('SELECT id, status FROM assignment_scores WHERE assignment_id = ? AND student_id = ?');
-        $st->execute([(int) $row['id'], $studentId]);
-        $sc = $st->fetch(PDO::FETCH_ASSOC);
-        if (!$sc) {
-            $pdo->prepare('INSERT INTO assignment_scores (assignment_id, student_id, status) VALUES (?, ?, ?)')
-                ->execute([(int) $row['id'], $studentId, $late ? 'late' : 'done']);
-        } elseif ($sc['status'] === null || $sc['status'] === 'missing') {
-            $pdo->prepare('UPDATE assignment_scores SET status = ? WHERE id = ?')->execute([$late ? 'late' : 'done', (int) $sc['id']]);
-        }
-        if (!$old) { // another file for the same work is no news
-            asg_tell_handed_in($pdo, $row, $studentId);
-        }
-    }
-
-    /** Takes back what was handed in (only before it is marked). */
-    function asg_unsubmit(PDO $pdo, array $row, int $studentId): void
-    {
-        if (asg_is_marked($pdo, (int) $row['id'], $studentId)) {
-            throw new RuntimeException('This has already been marked, so it can no longer be removed.');
-        }
-        $old = asg_submission($pdo, (int) $row['id'], $studentId);
-        if (!$old) {
-            return;
-        }
-        $pdo->prepare('DELETE FROM assignment_submissions WHERE id = ?')->execute([(int) $old['id']]);
-        lms_delete_file($old['file_path']);
-        if (!asg_submissions($pdo, (int) $row['id'])) {
-            require_once __DIR__ . '/notices.php';
-            notice_drop($pdo, 'homework_in', 'hw' . (int) $row['id']);
-        }
-        // Undo the automatic tick only if nothing else was recorded.
-        $pdo->prepare("UPDATE assignment_scores SET status = NULL WHERE assignment_id = ? AND student_id = ? AND status IN ('done','late')
-                         AND score IS NULL AND (comment IS NULL OR comment = '') AND marked_by IS NULL")
-            ->execute([(int) $row['id'], $studentId]);
-    }
-
-    /**
      * Send the assignment's attachment, or with ?student=ID the work handed in for that
      * pupil. The caller has already checked that the viewer may see this assignment.
      */
@@ -1098,10 +1001,11 @@ if (!function_exists('asg_ensure')) {
                 echo 'Nothing was handed in for this pupil.';
                 exit;
             }
-            lms_stream(['file_path' => $sub['file_path'], 'file_name' => $sub['file_name'] ?: basename((string) $sub['file_path']),
-                'title' => $row['title'], 'type' => 'document'], $download, true);
+            hw_stream($pdo, $row, $sub, $download);
             return;
         }
         asg_stream($row, $download);
     }
 }
+
+require_once __DIR__ . '/homework-work.php';

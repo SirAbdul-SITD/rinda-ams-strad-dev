@@ -33,11 +33,10 @@ function shop_order_notify(PDO $pdo, array $order, array $SCH, string $title, st
     if (filter_var((string) $order['email'], FILTER_VALIDATE_EMAIL)) {
         $list = '';
         if ($receipt) {
-            $st = $pdo->prepare('SELECT oi.quantity, oi.price_at_purchase, p.name FROM order_items oi LEFT JOIN products p ON p.id = oi.product_id WHERE oi.order_id = ? ORDER BY oi.id');
-            $st->execute([(int) $order['id']]);
-            foreach ($st->fetchAll(PDO::FETCH_ASSOC) as $i) {
-                $list .= '<tr><td style="padding:4px 12px 4px 0">' . (int) $i['quantity'] . ' x ' . $h($i['name'] ?? 'Item') . '</td><td style="text-align:right">₦'
-                    . number_format((int) $i['quantity'] * (float) $i['price_at_purchase'], 2) . '</td></tr>';
+            require_once __DIR__ . '/../../includes/shop-sizes.php';
+            foreach (shop_order_items($pdo, [(int) $order['id']])[(int) $order['id']] ?? [] as $i) {
+                $list .= '<tr><td style="padding:4px 12px 4px 0">' . $h(shop_item_text($i)) . '</td><td style="text-align:right">₦'
+                    . number_format($i['quantity'] * $i['price'], 2) . '</td></tr>';
             }
             $list = '<table>' . $list . '<tr><td style="padding:4px 12px 4px 0"><strong>Total</strong></td><td style="text-align:right"><strong>₦'
                 . number_format((float) $order['total'], 2) . '</strong></td></tr><tr><td style="padding:4px 12px 4px 0">Paid by</td><td style="text-align:right">'

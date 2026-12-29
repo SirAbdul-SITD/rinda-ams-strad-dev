@@ -1847,3 +1847,158 @@ CREATE TABLE IF NOT EXISTS mark_absences (
   KEY idx_term (session, term),
   KEY idx_type (assessment_id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- Every import of students, so that a wrong one can be undone (the same tables as in includes/student-import.php).
+-- kind: student, parent, or link (a row of parent_student). Older imports are not in here.
+
+CREATE TABLE IF NOT EXISTS student_imports (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  file_name VARCHAR(255) NOT NULL DEFAULT '',
+  session VARCHAR(30) NOT NULL DEFAULT '',
+  students INT NOT NULL DEFAULT 0,
+  parents INT NOT NULL DEFAULT 0,
+  made_by INT NULL,
+  made_by_name VARCHAR(160) NOT NULL DEFAULT '',
+  made_at DATETIME NOT NULL,
+  undone_students INT NOT NULL DEFAULT 0,
+  undone_parents INT NOT NULL DEFAULT 0,
+  undone_by_name VARCHAR(160) NOT NULL DEFAULT '',
+  undone_at DATETIME NULL,
+  KEY idx_made (made_at)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+CREATE TABLE IF NOT EXISTS student_import_rows (
+  import_id INT NOT NULL,
+  kind VARCHAR(10) NOT NULL,
+  person_id INT NOT NULL,
+  name VARCHAR(310) NOT NULL DEFAULT '',
+  info VARCHAR(60) NOT NULL DEFAULT '',
+  made VARCHAR(30) NOT NULL DEFAULT '',
+  details CHAR(40) NOT NULL DEFAULT '',
+  pw_sig CHAR(32) NOT NULL DEFAULT '',
+  removed_at DATETIME NULL,
+  PRIMARY KEY (import_id, kind, person_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+-- The fee of a club for a term, the group of the old list it came from, and who was billed in which term
+-- (the same tables as in includes/club-extra.php). The tables clubs, club_members, groups and fees_invoices are not changed.
+
+CREATE TABLE IF NOT EXISTS club_extra (
+  club_id INT NOT NULL PRIMARY KEY,
+  fee DECIMAL(12,2) NULL,
+  group_id INT NULL,
+  updated_by VARCHAR(150) NOT NULL DEFAULT '',
+  updated_at DATETIME NOT NULL,
+  UNIQUE KEY uq_group (group_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+CREATE TABLE IF NOT EXISTS club_bills (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  club_id INT NOT NULL,
+  student_id INT NOT NULL,
+  session VARCHAR(60) NOT NULL,
+  term INT NOT NULL,
+  invoice_id INT NOT NULL,
+  amount DECIMAL(12,2) NOT NULL,
+  made_by VARCHAR(150) NOT NULL DEFAULT '',
+  made_at DATETIME NOT NULL,
+  UNIQUE KEY uq_bill (club_id, student_id, session, term),
+  KEY idx_invoice (invoice_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+-- What a teacher is typing in a lesson note, kept for its writer only (the same table as in includes/lesson-note-draft.php). The lesson notes themselves are not changed.
+
+CREATE TABLE IF NOT EXISTS lesson_note_drafts (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  draft_key CHAR(32) NOT NULL,
+  teacher_id INT NOT NULL,
+  note_id INT NULL,
+  state VARCHAR(10) NOT NULL DEFAULT 'open',
+  base CHAR(32) NOT NULL DEFAULT '',
+  ver INT NOT NULL DEFAULT 0,
+  tab CHAR(16) NOT NULL DEFAULT '',
+  seq INT NOT NULL DEFAULT 0,
+  data MEDIUMTEXT NULL,
+  updated_at DATETIME NOT NULL,
+  UNIQUE KEY uq_key (draft_key),
+  KEY idx_teacher (teacher_id, state)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+-- Who opened a notice, and each time a notice was sent (the same tables as in includes/notice-reads.php). The table notices is not changed.
+
+CREATE TABLE IF NOT EXISTS notice_reads (
+  notice_id INT NOT NULL,
+  who VARCHAR(10) NOT NULL,
+  user_id INT NOT NULL,
+  read_at DATETIME NOT NULL,
+  PRIMARY KEY (notice_id, who, user_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+CREATE TABLE IF NOT EXISTS notice_sends (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  notice_id INT NOT NULL,
+  audience VARCHAR(10) NOT NULL,
+  seq INT NOT NULL,
+  whom VARCHAR(10) NOT NULL DEFAULT 'all',
+  people INT NOT NULL DEFAULT 0,
+  ways VARCHAR(60) NOT NULL DEFAULT '',
+  log_id INT NULL,
+  sent_by VARCHAR(150) NOT NULL DEFAULT '',
+  sent_at DATETIME NOT NULL,
+  result VARCHAR(500) NOT NULL DEFAULT '',
+  UNIQUE KEY uq_send (notice_id, audience, seq),
+  KEY idx_log (log_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+-- Shop: sizes of a product with the stock of each, the size of an ordered thing, and extra facts about an order
+-- (the same tables as in includes/shop-sizes.php). The tables products, orders and order_items are not changed.
+
+CREATE TABLE IF NOT EXISTS product_sizes (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  product_id INT NOT NULL,
+  label VARCHAR(40) NOT NULL,
+  quantity INT NOT NULL DEFAULT 0,
+  sort INT NOT NULL DEFAULT 0,
+  active TINYINT NOT NULL DEFAULT 1,
+  KEY idx_product (product_id, active, sort)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+CREATE TABLE IF NOT EXISTS order_item_sizes (
+  order_item_id INT NOT NULL PRIMARY KEY,
+  size_id INT NOT NULL,
+  label VARCHAR(40) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+CREATE TABLE IF NOT EXISTS shop_order_extra (
+  order_id INT NOT NULL PRIMARY KEY,
+  parent_id INT NOT NULL,
+  token VARCHAR(40) NULL,
+  note VARCHAR(300) NOT NULL DEFAULT '',
+  cancelled_by VARCHAR(10) NOT NULL DEFAULT '',
+  cancelled_at DATETIME NULL,
+  UNIQUE KEY uq_token (parent_id, token)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+-- More than one photo for a homework, and typed answers that are not handed in yet (the same tables as in includes/homework-work.php).
+-- assignment_submissions is not changed: it keeps the file, or the first photo.
+
+CREATE TABLE IF NOT EXISTS homework_photos (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  submission_id INT NOT NULL,
+  place TINYINT NOT NULL,
+  file_path VARCHAR(255) NOT NULL,
+  file_name VARCHAR(255) NULL,
+  KEY idx_submission (submission_id, place)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+CREATE TABLE IF NOT EXISTS homework_drafts (
+  assignment_id INT NOT NULL,
+  student_id INT NOT NULL,
+  answer MEDIUMTEXT NOT NULL,
+  stamp VARCHAR(20) NOT NULL,
+  saved_at DATETIME NOT NULL,
+  PRIMARY KEY (assignment_id, student_id),
+  KEY idx_student (student_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+-- The exam practice subjects a pupil chose to have first (the same table as in includes/practice-view.php).
+
+CREATE TABLE IF NOT EXISTS practice_subjects (
+  student_id INT NOT NULL PRIMARY KEY,
+  subjects TEXT NOT NULL,
+  saved_at DATETIME NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;

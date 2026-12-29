@@ -727,6 +727,7 @@
   window.addEventListener("submit", function (e) {   /* a form that leaves the page */
     var f = e.target, to = e.submitter && e.submitter.getAttribute("formtarget") || f.target, it;
     if (e.defaultPrevented || to && to !== "_self" || /export|download|backup/i.test(e.submitter && e.submitter.hasAttribute("formaction") ? e.submitter.formAction : f.getAttribute("action") || location.pathname)) return;
+    if (String(f.method).toLowerCase() === "post" && navigator.onLine === false && !/^(localhost|127\.|\[::1\])/.test(location.hostname)) { e.preventDefault(); toast(OFFLINE, "bad"); return; } // the browser's error page would lose what was typed
     if (String(f.method).toLowerCase() === "post" && (it = begin())) { setTimeout(function () { if (it.n) { it.n = 1; finish(it); } }, 20000); return; }
     loading(); setTimeout(function () { if (!busy) line.classList.remove("on"); }, 15000);
   });

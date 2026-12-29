@@ -115,27 +115,8 @@ require '../settings.php';
                         <div class="row col-12">
                           <div class="col-md-12">
                             <div class="form-group mb-3">
-                              <label for="dependant">Select Student</label>
-                              <select class="form-control select1" required name="id">
-                                <?php
-                                // Active students not already in an Islamiyyah class
-                                $sql = "SELECT s.id, s.admission_no, CONCAT(s.firstName, ' ', s.lastName) AS full_name, c.class
-                                  FROM students s
-                                  LEFT JOIN classes c ON s.class_id = c.id
-                                  WHERE s.status = 1 AND (s.`2ndClass_id` IS NULL OR s.`2ndClass_id` = 0)
-                                  ORDER BY s.firstName, s.lastName";
-                                $students = $pdo->query($sql)->fetchAll(PDO::FETCH_ASSOC);
-                                if (count($students) === 0) {
-                                  echo '<option value="" selected disabled>No students available to enroll</option>';
-                                } else {
-                                  echo "<option value='' selected disabled>Select Student</option>";
-                                  foreach ($students as $student):
-                                    $label = $student['full_name'] . ($student['class'] ? ' — ' . $student['class'] : '') . ($student['admission_no'] ? ' (' . $student['admission_no'] . ')' : '');
-                                    echo '<option value="' . (int) $student['id'] . '">' . htmlspecialchars($label) . '</option>';
-                                  endforeach;
-                                }
-                                ?>
-                              </select>
+                              <?php require_once __DIR__ . '/../../includes/pupil-picker.php'; // pupils who are not in an Islamiyyah class yet
+                              echo pupil_picker($pdo, 'id', 'pupil', 0, 'no-islamiyyah'); ?>
                             </div>
 
                           </div> <!-- /.col -->
@@ -234,6 +215,7 @@ require '../settings.php';
   <script src='../js/daterangepicker.js'></script>
   <script src='../js/jquery.stickOnScroll.js'></script>
   <script src="../js/apps.js"></script>
+  <?= pupil_picker_script() ?>
 
   <script>
     function setCookie(name, value) {

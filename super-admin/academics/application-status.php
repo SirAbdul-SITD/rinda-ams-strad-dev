@@ -350,7 +350,7 @@ if ($studentId) {
       $.ajax({ url: 'application-photo.php', type: 'POST', data: { ref: <?= json_encode((string) $app['ref'], JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>, replace: replace }, dataType: 'json' }).done(function (r) {
         button.prop('disabled', false);
         if (r.success) { button.closest('.block-body').find('p').text(r.message); button.remove(); rindaToast(r.message, 'good'); }
-        else if (r.code === 'has_photo') { if (confirm(r.message)) usePhoto('1'); }
+        else if (r.code === 'has_photo') { rindaAsk(r.message).then(function (yes) { if (yes) usePhoto('1'); }); }
         else rindaToast(r.message, 'bad');
       }).fail(failed(button));
     }
@@ -389,7 +389,7 @@ if ($studentId) {
           $('#interview').remove();
           window.scrollTo(0, 0);
         } else if (r.code === 'possible_duplicate') {
-          if (confirm(r.message)) { grant('&allow_duplicate=1'); return; }
+          rindaAsk(r.message).then(function (yes) { if (yes) grant('&allow_duplicate=1'); });
         } else {
           rindaToast(r.message, 'bad');
         }

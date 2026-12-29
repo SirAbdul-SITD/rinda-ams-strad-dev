@@ -19,8 +19,9 @@ try {
         $stmt->execute([(int) $_GET['id']]);
     } else {
         $stmt = $pdo->prepare("SELECT s.id, s.admission_no, CONCAT(s.firstName, ' ', s.lastName) AS full_name, c.class
-            FROM students s LEFT JOIN classes c ON c.id = s.class_id WHERE s.admission_no = ?");
-        $stmt->execute([(string) ($_GET['admission_no'] ?? $_GET['reg'] ?? '')]);
+            FROM students s LEFT JOIN classes c ON c.id = s.class_id WHERE s.id = ?");
+        require_once __DIR__ . '/../../includes/student-number.php';
+        $stmt->execute([student_id_by_number($pdo, $_GET['admission_no'] ?? $_GET['reg'] ?? '')]);
     }
     $student = $stmt->fetch(PDO::FETCH_ASSOC) ?: null;
 } catch (PDOException $e) {

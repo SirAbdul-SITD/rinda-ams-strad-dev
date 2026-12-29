@@ -35,4 +35,42 @@ if (!function_exists('shop_payment_new')) {
     {
         return shop_payment_unpaid($payment) ? 'Not paid yet' : (string) $payment;
     }
+
+    /** May parents cancel their own orders? A switch in Settings > Store; on until the school turns it off. */
+    function shop_parent_cancel_on(PDO $pdo): bool
+    {
+        try {
+            $st = $pdo->prepare("SELECT value FROM app_settings WHERE name = 'shop_parent_cancel'");
+            $st->execute();
+            return $st->fetchColumn() !== '0';
+        } catch (PDOException $e) {
+            return true; // nothing was ever saved in Settings
+        }
+    }
+
+    /** Why a parent can no longer cancel this order, or '': only while it is not paid and the school has not handled it. */
+    function shop_parent_cancel_problem(array $order): string
+    {
+        if (strcasecmp((string) $order['status'], 'Cancelled') === 0) {
+            return 'This order is already cancelled.';
+        }
+        if (strcasecmp((string) $order['status'], 'Processing') !== 0) {
+            return 'The school has already handled this order. Please ask the school.';
+        }
+        return shop_payment_unpaid($order['payment']) ? '' : 'This order may already be paid. Please ask the school.';
+    }
+
+    /** The coloured word for the status of an order. */
+    function shop_status_badge(?string $status): string
+    {
+        $tone = ['completed' => 'success', 'cancelled' => 'secondary', 'processing' => 'info'][strtolower(trim((string) $status))] ?? 'warning';
+        return '<span class="badge badge-pill badge-' . $tone . '">' . htmlspecialchars((string) $status, ENT_QUOTES, 'UTF-8') . '</span>';
+    }
+
+    /** How an order was paid. */
+    function shop_payment_badge(?string $payment): string
+    {
+        return shop_payment_unpaid($payment) ? '<span class="badge badge-pill badge-warning">Not paid yet</span>'
+            : htmlspecialchars((string) $payment, ENT_QUOTES, 'UTF-8');
+    }
 }

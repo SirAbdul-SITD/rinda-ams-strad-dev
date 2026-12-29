@@ -236,8 +236,8 @@ if (!function_exists('result_lock_why')) {
     if (!f.matches || !f.matches(FORMS) || f.querySelector("[name=past_ok]")) return;
     if (!asking) {
       asking = true; // the question takes the cursor out of the box, which would send the mark again
-      yes = confirm(QUESTION);
-      setTimeout(function () { asking = false; }, 0);
+      try { yes = confirm(QUESTION, { tellNo: true }); } /* see ui/ask.js: "no" comes here too, it puts the old mark back */
+      finally { setTimeout(function () { asking = false; }, 0); }
     }
     if (yes) {
       [].forEach.call(document.querySelectorAll(FORMS), function (x) {

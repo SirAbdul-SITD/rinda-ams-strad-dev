@@ -18,6 +18,7 @@ declare(strict_types=1);
 require_once __DIR__ . '/phone.php';
 require_once __DIR__ . '/session-check.php';
 require_once __DIR__ . '/account-security.php';
+require_once __DIR__ . '/table-make.php';
 
 if (!function_exists('parent_signin')) {
     /** Of a password nobody knows. */
@@ -26,7 +27,7 @@ if (!function_exists('parent_signin')) {
     /** The same table is in new database/migrations_cleanup.sql. kind: temp, or start (the phone number was changed later). */
     function parent_temp_ensure(PDO $pdo): void
     {
-        $pdo->exec("CREATE TABLE IF NOT EXISTS parent_temp_passwords (
+        table_make($pdo, "CREATE TABLE IF NOT EXISTS parent_temp_passwords (
             parent_id INT NOT NULL PRIMARY KEY,
             pw_sig CHAR(32) NOT NULL,
             kind VARCHAR(10) NOT NULL DEFAULT 'temp',

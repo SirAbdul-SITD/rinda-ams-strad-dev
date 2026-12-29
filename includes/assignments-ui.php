@@ -227,7 +227,13 @@ if (!function_exists('asg_ui_post')) {
         } else {
             $f['for_teacher'] = (int) $viewer['id'];
         }
-        $rows = asg_list($pdo, $f);
+        $list = null; // a teacher's own list: filters, and what waits for marking first
+        if (!$admin) {
+            require_once __DIR__ . '/homework-list.php';
+            $f['q'] = '';
+            $list = hwl_apply($pdo, asg_list($pdo, $f), hwl_choice((int) $viewer['id']));
+        }
+        $rows = $list ? $list['rows'] : asg_list($pdo, $f);
         $classes = [];
         if ($admin) {
             require_once __DIR__ . '/class-list.php';
@@ -250,6 +256,7 @@ if (!function_exists('asg_ui_post')) {
       <a class="btn btn-primary mt-2 mt-md-0" href="<?= asg_h(asg_ui_url($viewer, 'new=1')) ?>"><span class="fe fe-plus mr-1"></span>New assignment</a>
     </div>
     <?= asg_ui_flash() ?>
+    <?php if ($list): echo hwl_filters($list); else: ?>
     <form method="get" class="form-row mb-3">
       <?php if ($admin): ?>
         <div class="col-6 col-md-3 mb-2"><select name="class_id" class="custom-select custom-select-sm" aria-label="Class"><?= $opt($classes, $f['class_id'], 'All classes') ?></select></div>
@@ -258,8 +265,10 @@ if (!function_exists('asg_ui_post')) {
       <div class="col-8 col-md-4 mb-2"><input name="q" value="<?= asg_h($f['q']) ?>" class="form-control form-control-sm" placeholder="Search by title" aria-label="Search"></div>
       <div class="col-4 col-md-2 mb-2"><button class="btn btn-sm btn-outline-primary btn-block">Show</button></div>
     </form>
+    <?php endif; ?>
     <div class="card shadow-sm mb-4"><div class="list-group list-group-flush">
-      <?php foreach ($rows as $r):
+      <?php foreach ($rows as $i => $r):
+          echo $list ? hwl_head($list, $i) : '';
           [$dueText, $dueClass] = asg_due($r['due_date']);
           $pupils = (int) $r['pupils'];
           $marked = (int) $r['marked']; ?>
@@ -272,13 +281,14 @@ if (!function_exists('asg_ui_post')) {
             </div>
             <div class="mt-2 mt-md-0">
               <span class="badge badge-<?= $dueClass ?>"><?= asg_h($dueText) ?></span>
+              <?php if (!empty($r['waiting'])): ?><span class="badge badge-warning"><?= (int) $r['waiting'] ?> to mark</span><?php endif; ?>
               <?php if ((int) ($r['handed_in'] ?? 0)): ?><span class="small text-primary ml-2"><span class="fe fe-upload"></span> <?= (int) $r['handed_in'] ?> handed in</span><?php endif; ?>
               <span class="small text-muted ml-2"><?= $marked ?>/<?= $pupils ?> marked</span>
             </div>
           </div>
         </a>
       <?php endforeach; ?>
-      <?php if (!$rows): ?><div class="list-group-item text-center text-muted py-5"><?= $f['q'] !== '' || !empty($f['class_id']) || ($admin && $f['teacher_id']) ? 'No assignments match.' : 'No assignments yet. Use "New assignment" to set the first one.' ?></div><?php endif; ?>
+      <?php if (!$rows): ?><div class="list-group-item text-center text-muted py-5"><?= ($list && $list['on']) || $f['q'] !== '' || !empty($f['class_id']) || ($admin && $f['teacher_id']) ? 'No assignments match.' : 'No assignments yet. Use "New assignment" to set the first one.' ?></div><?php endif; ?>
     </div></div>
   </div></div>
 </div>
@@ -293,6 +303,9 @@ if (!function_exists('asg_ui_post')) {
         unset($_SESSION['asg_draft']);
         $v = $d + ($d ? ['email_parents' => ''] : []) + ($row ?? []) + ['max_score' => 10, 'email_parents' => $row ? '' : '1'];
         $subjects = asg_subjects($pdo, $staffId);
+        if (!$row && $staffId !== null && count($subjects) === 1) {
+            $v += ['subject_id' => $subjects[0]['id']]; // the only subject needs no choice
+        }
         // C.A. columns for every class in the subject list, so the picker can follow the subject.
         $ca = [];
         foreach (array_unique(array_column($subjects, 'class_id')) as $cid) {
@@ -368,6 +381,7 @@ if (!function_exists('asg_ui_post')) {
         $id = (int) $row['id'];
         $sheet = asg_sheet($pdo, $row);
         $subs = asg_submissions($pdo, $id);
+        $handed = hw_files_of($pdo, $subs); // several photos of one pupil are shown together, under the row
         $caCols = asg_ca_columns($pdo, (int) $row['class_id']);
         $ca = $caCols[(int) ($row['ca_assessment_id'] ?? 0)] ?? null;
         [$dueText, $dueClass] = asg_due($row['due_date']);
@@ -382,7 +396,7 @@ if (!function_exists('asg_ui_post')) {
         ob_start(); ?>
 <div class="container-fluid">
   <div class="row justify-content-center"><div class="col-12">
-<style>@media(max-width:767px){#asgSheet .mark-cards{padding:0 1rem}}.asg-answer>td{border-top:0!important;padding-top:0}.asg-answer summary{padding:.5rem 0;color:var(--accent-text);cursor:pointer}.asg-answer div{max-width:80ch;max-height:60vh;overflow:auto;padding:.75rem 1rem;border-radius:var(--r-md);background:var(--surface-2);white-space:pre-wrap;overflow-wrap:anywhere}
+<?= HW_CSS ?><style>@media(max-width:767px){#asgSheet .mark-cards{padding:0 1rem}}.asg-answer>td{border-top:0!important;padding-top:0}.asg-answer summary{padding:.5rem 0;color:var(--accent-text);cursor:pointer}.asg-answer div{max-width:80ch;max-height:60vh;overflow:auto;padding:.75rem 1rem;border-radius:var(--r-md);background:var(--surface-2);white-space:pre-wrap;overflow-wrap:anywhere}
 @media print{.sidebar-left,.topnav,.asg-noprint,.alert{display:none!important}.main-content{margin:0!important;padding:0!important}}</style>
     <div class="d-flex flex-wrap align-items-center my-3 asg-noprint">
       <div class="mr-auto"><a class="small" href="<?= asg_h($viewer['self']) ?>"><span class="fe fe-arrow-left"></span> All assignments</a>
@@ -391,7 +405,7 @@ if (!function_exists('asg_ui_post')) {
       <div class="mt-2 mt-md-0">
         <button type="button" class="btn btn-outline-secondary" onclick="window.print()"><span class="fe fe-printer mr-1"></span>Print</button>
         <a class="btn btn-outline-primary" href="<?= asg_h(asg_ui_url($viewer, 'edit=' . $id)) ?>"><span class="fe fe-edit-2 mr-1"></span>Edit</a>
-        <form method="post" class="d-inline" onsubmit="return confirm('Delete this assignment and its marking? Scores already copied into C.A. stay on the result sheet.')">
+        <form method="post" class="d-inline" data-confirm="<?= asg_h('Delete the assignment "' . $row['title'] . '"? Its marking is deleted too. Scores already copied into C.A. stay on the result sheet.') ?>">
           <input type="hidden" name="csrf_token" value="<?= asg_h($csrf) ?>"><input type="hidden" name="id" value="<?= $id ?>">
           <button class="btn btn-outline-danger" name="asg_action" value="delete"><span class="fe fe-trash-2 mr-1"></span>Delete</button></form>
       </div>
@@ -434,7 +448,7 @@ if (!function_exists('asg_ui_post')) {
                 <tr>
                   <td class="align-middle"><?= asg_h($p['name']) ?><div class="small text-muted"><?= asg_h($p['admission_no']) ?></div>
                     <?php if (isset($subs[$sid])): $u = $subs[$sid]; ?>
-                      <div class="small mt-1"><a href="<?= asg_h($viewer['file'] . '?id=' . $id . '&student=' . $sid) ?>" target="_blank" rel="noopener" class="d-inline-block py-2"><span class="fe fe-paperclip mr-1"></span>Handed in online</a>
+                      <div class="small mt-1"><a href="<?= asg_h($viewer['file'] . '?id=' . $id . '&student=' . $sid) ?>" target="_blank" rel="noopener" class="d-inline-block py-2"><span class="fe fe-paperclip mr-1"></span>Handed in online<?= count($handed[(int) $u['id']]) > 1 ? ' (' . count($handed[(int) $u['id']]) . ' photos)' : '' ?></a>
                         <span class="text-muted"><?= asg_h(date('j M, H:i', strtotime((string) $u['submitted_at']))) ?></span>
                         <?= $u['note'] ? '<div class="text-muted" style="white-space:pre-wrap">"' . asg_h($u['note']) . '"</div>' : '' ?></div>
                     <?php endif; ?></td>
@@ -443,6 +457,9 @@ if (!function_exists('asg_ui_post')) {
                   <td><input class="form-control form-control-sm" name="score[<?= $sid ?>]" placeholder="Score" inputmode="decimal" oninput="var v=this.value.trim().replace(',','.');this.setCustomValidity(v===''||/^\d*\.?\d*$/.test(v)&&v<=<?= $fmt($max) ?>?'':'Type a score from 0 to <?= $fmt($max) ?>.')" value="<?= $p['score'] !== null ? $fmt($p['score']) : '' ?>" aria-label="Score for <?= asg_h($p['name']) ?>"></td>
                   <td style="min-width:180px"><input class="form-control form-control-sm" name="comment[<?= $sid ?>]" placeholder="<?= $forWhom ?>" maxlength="500" value="<?= asg_h($p['comment'] ?? '') ?>" aria-label="Comment for <?= asg_h($p['name']) ?>"></td>
                 </tr>
+                <?php if (isset($subs[$sid]) && count($handed[(int) $subs[$sid]['id']]) > 1): ?>
+                  <tr class="asg-answer"><td colspan="4"><details><summary>See <?= asg_h($p['name']) ?>'s <?= count($handed[(int) $subs[$sid]['id']]) ?> photos</summary><?= hw_photos_html($handed[(int) $subs[$sid]['id']], $viewer['file'] . '?id=' . $id . '&student=' . $sid . '&photo=') ?></details></td></tr>
+                <?php endif; ?>
                 <?php if (sp_ready($pdo) && isset($subs[$sid]) && ($typed = asg_typed_text($subs[$sid])) !== null): ?>
                   <tr class="asg-answer"><td colspan="4"><details><summary>Read <?= asg_h($p['name']) ?>'s answer</summary><div><?= asg_h($typed) ?></div></details></td></tr>
                 <?php endif; ?>

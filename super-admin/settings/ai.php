@@ -44,7 +44,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             ai_setting_set($pdo, 'ai_model', $p === '' ? '' : $model);
             activity_log($pdo, 'super-admin', (int) $user_id, $full_name, 'update', 'settings/ai.php',
                 $p === '' ? 'Switched AI drafting off' : 'AI drafting uses ' . $providers[$p]['name'] . ($model !== '' ? " ($model)" : ''));
-            $_SESSION['ai_flash'] = ['type' => 'success', 'message' => $p === '' ? 'AI drafting is switched off.' : 'Saved. Teachers now see "Draft with AI" on the lesson-note form' . (ai_missing_keys($p) ? ' once the key is added to .env.' : '.')];
+            $_SESSION['ai_flash'] = ['type' => 'success', 'message' => $p === '' ? 'AI drafting is switched off.' : 'Saved. Teachers now see "Draft with AI" on the lesson-note form' . (ai_missing_keys($p) ? ' once your website technician has added the key.' : '.')];
         } elseif ($action === 'test') {
             $t0 = microtime(true);
             $draft = ai_draft_lesson_note($pdo, ['subject' => 'Mathematics', 'class' => 'Primary 2', 'term' => 1, 'week' => 3,
@@ -97,18 +97,18 @@ rinda_ui_menu();
                   <input type="radio" class="mt-1 mr-3" name="provider" id="p_<?= $h($k) ?>" value="<?= $h($k) ?>"<?= $cfg['provider'] === $k ? ' checked' : '' ?>>
                   <span class="flex-fill"><strong><?= $h($p['name']) ?></strong>
                     <?php if ($miss): ?>
-                      <span class="badge badge-warning ml-1">Key not set</span><br>
-                      <span class="small text-muted">Add <?= implode(' and ', array_map(fn($x) => '<code>' . $h($x) . '</code>', $miss)) ?> to the server's <code>.env</code> file. <?= $h($p['help']) ?></span>
+                      <span class="badge badge-warning ml-1">No key yet</span><br>
+                      <span class="small text-muted">Add <?= implode(' and ', array_map(fn($x) => '<code>' . $h($x) . '</code>', $miss)) ?> to the server's <code>.env</code> file (for your website technician). <?= $h($p['help']) ?></span>
                     <?php else: ?>
-                      <span class="badge badge-success ml-1">Key found in .env</span>
+                      <span class="badge badge-success ml-1">Key is in place</span>
                     <?php endif; ?>
                   </span>
                 </label>
                 <div class="form-group mb-0 mt-2 ml-4 pl-1" style="max-width:420px">
-                  <label class="small mb-1" for="m_<?= $h($k) ?>">Model</label>
+                  <label class="small mb-1" for="m_<?= $h($k) ?>">Version of the service</label>
                   <input class="form-control form-control-sm" id="m_<?= $h($k) ?>" name="model[<?= $h($k) ?>]" maxlength="100"
                     value="<?= $h($cfg['provider'] === $k && $savedModel !== '' ? $savedModel : $p['model']) ?>">
-                  <small class="form-text text-muted">Leave as <code><?= $h($p['model']) ?></code> unless your account uses another model.</small>
+                  <small class="form-text text-muted">Leave as <code><?= $h($p['model']) ?></code> unless your website technician says otherwise.</small>
                 </div>
               </div>
             <?php endforeach; ?>
@@ -120,13 +120,13 @@ rinda_ui_menu();
           <div class="card-header"><strong>Try it</strong></div>
           <div class="card-body">
             <?php if (ai_ready($pdo)): ?>
-              <p class="small text-muted">Drafts a sample note (Primary 2 Mathematics, addition) with <?= $h($cfg['name']) ?> to check the key and model. This makes one paid request.</p>
+              <p class="small text-muted">Drafts a sample note (Primary 2 Mathematics, addition) with <?= $h($cfg['name']) ?> to check that it works. The service charges for one draft.</p>
               <form method="post" id="aiTest" onsubmit="this.querySelector('button').disabled = true; this.querySelector('button').textContent = 'Drafting… up to a minute';">
                 <input type="hidden" name="csrf_token" value="<?= $h($csrf) ?>"><input type="hidden" name="action" value="test">
                 <button class="btn btn-outline-primary"><span class="fe fe-zap mr-1"></span>Draft a sample note</button>
               </form>
             <?php else: ?>
-              <p class="small text-muted mb-0">Choose a service and add its key to <code>.env</code>, then you can try it here.</p>
+              <p class="small text-muted mb-0">Choose a service and save. When its key is in place, you can try it here.</p>
             <?php endif; ?>
             <?php if (is_array($sample)): ?>
               <hr>

@@ -17,6 +17,7 @@ declare(strict_types=1);
 require_once __DIR__ . '/parent-children.php';
 require_once __DIR__ . '/parent-signin.php';
 require_once __DIR__ . '/activity-log.php';
+require_once __DIR__ . '/table-make.php';
 
 if (!function_exists('parent_details_save')) {
     define('PARENT_EMAIL_HOURS', 24);   // how long the link works
@@ -25,12 +26,12 @@ if (!function_exists('parent_details_save')) {
     /** The same tables are in new database/migrations_cleanup.sql. Never call this inside a transaction. */
     function parent_details_ensure(PDO $pdo): void
     {
-        $pdo->exec("CREATE TABLE IF NOT EXISTS parent_details (
+        table_make($pdo, "CREATE TABLE IF NOT EXISTS parent_details (
             parent_id INT NOT NULL PRIMARY KEY,
             phone2 VARCHAR(30) NOT NULL DEFAULT '',
             updated_at DATETIME NOT NULL
         ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci");
-        $pdo->exec("CREATE TABLE IF NOT EXISTS parent_email_changes (
+        table_make($pdo, "CREATE TABLE IF NOT EXISTS parent_email_changes (
             id INT AUTO_INCREMENT PRIMARY KEY,
             parent_id INT NOT NULL,
             old_email VARCHAR(255) NOT NULL DEFAULT '',

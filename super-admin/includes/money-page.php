@@ -195,7 +195,7 @@ $extraScripts = dash_chart_js() . "<script>window.moneyPage = $js;</script>" . <
   // A sent form gets an answer, or a question ("confirm") that has to be answered first.
   function send(url, data, done) {
     $.ajax({ url: url, type: 'POST', data: data, dataType: 'json' }).done(function (r) {
-      if (r.confirm) { if (window.confirm(r.confirm)) send(url, data + '&sure=1', done); else done(false); return; }
+      if (r.confirm) { rindaAsk(r.confirm).then(function (yes) { if (yes) send(url, data + '&sure=1', done); else done(false); }); return; }
       say(r.message, r.success); done(r.success);
     }).fail(function (x) { say(x.responseJSON && x.responseJSON.message || 'No answer from the school website. Check your internet connection and try again.', false); done(false); });
   }

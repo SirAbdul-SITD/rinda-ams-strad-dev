@@ -9,6 +9,8 @@
 // feature works the moment the code is deployed.
 declare(strict_types=1);
 
+require_once __DIR__ . '/table-make.php';
+
 const TICKET_STATUSES = [
     'open'        => ['Open', 'warning'],
     'in_progress' => ['In progress', 'info'],
@@ -33,7 +35,7 @@ function tickets_ensure_tables(PDO $pdo): void
     if ($done) {
         return;
     }
-    $pdo->exec("CREATE TABLE IF NOT EXISTS support_tickets (
+    table_make($pdo, "CREATE TABLE IF NOT EXISTS support_tickets (
         id INT NOT NULL AUTO_INCREMENT,
         requester_type ENUM('parent','staff') NOT NULL DEFAULT 'parent',
         requester_id INT NOT NULL,
@@ -48,7 +50,7 @@ function tickets_ensure_tables(PDO $pdo): void
         KEY idx_requester (requester_type, requester_id),
         KEY idx_status (status)
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci");
-    $pdo->exec("CREATE TABLE IF NOT EXISTS support_ticket_replies (
+    table_make($pdo, "CREATE TABLE IF NOT EXISTS support_ticket_replies (
         id INT NOT NULL AUTO_INCREMENT,
         ticket_id INT NOT NULL,
         author_type ENUM('parent','staff','school') NOT NULL,

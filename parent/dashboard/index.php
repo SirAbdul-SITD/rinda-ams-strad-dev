@@ -1,6 +1,7 @@
 <?php 
 require('../settings.php'); 
 $page_title = "Dashboard | " . ($SCH['name'] ?? 'Rinda');
+$page_light = true; // see includes/head.php
 ?>
 <!doctype html>
 
@@ -16,15 +17,17 @@ $page_title = "Dashboard | " . ($SCH['name'] ?? 'Rinda');
         require_once __DIR__ . '/../../super-admin/includes/dash.php';
         require_once __DIR__ . '/../../includes/notice-board.php';
         require_once __DIR__ . '/../../includes/assignments.php';
-        require_once __DIR__ . '/../../includes/student-photo.php';
         require_once __DIR__ . '/../includes/own-timeline.php';
         require_once __DIR__ . '/../includes/children.php';
         require_once __DIR__ . '/../../includes/online-classes-page.php';
 
         // Own, active children (parent_student link)
-        $kids = dash_rows($pdo, "SELECT DISTINCT s.id, s.firstName, s.lastName, s.admission_no, s.photo, s.gender, c.class
-                                   FROM students s JOIN parent_student p ON p.student_id = s.id LEFT JOIN classes c ON c.id = s.class_id
-                                  WHERE p.parent_id = ? AND p.status = 1 AND s.status = 1 ORDER BY s.firstName", [(int) $user_id]);
+        try {
+            $kids = parent_children($pdo, (int) $user_id);
+        } catch (PDOException $e) {
+            error_log('parent dashboard children: ' . $e->getMessage());
+            $kids = [];
+        }
         // What is still owed: fee invoices and this year's school services (includes/children.php)
         try {
             $owed = parent_owed($pdo, (int) $user_id, array_column($kids, 'id'), (string) ($curr_session ?? ''), (int) ($term ?? 0));
@@ -51,9 +54,8 @@ $page_title = "Dashboard | " . ($SCH['name'] ?? 'Rinda');
         } catch (Throwable $e) {
             error_log('parent dashboard homework: ' . $e->getMessage());
         }
-        require_once __DIR__ . '/../../includes/messages.php';
-        $unread = (int) msg_parent_unread($pdo, (int) $user_id); // the same count as the menu and the bell
-        $money = fn($v) => '₦' . number_format((float) $v, 0);
+        $unread = (int) (ui_counts()['messages'] ?? 0); // the same count as the menu and the bell
+        $money = fn($v) => '₦' . number_format((float) $v, fmod(round((float) $v, 2), 1) != 0 ? 2 : 0);
         $first = trim(explode(' ', trim((string) $full_name))[0]);
 
         echo ui_hero(ui_greeting() . ', ' . $first, date('l, j F Y') . ' · ' . dash_term_label((int) ($term ?? 1), (string) ($curr_session ?? '')),
@@ -67,7 +69,7 @@ $page_title = "Dashboard | " . ($SCH['name'] ?? 'Rinda');
         // Today's online classes of each child, else the next one
         $online = [];
         try {
-            foreach (oc_for_parent($pdo, (int) $user_id) as $k) {
+            foreach (oc_for_parent($pdo, (int) $user_id, false) as $k) {
                 foreach (oc_page_home($k['classes']) as $r) {
                     $online[] = ['r' => $r, 'child' => $k['child']];
                 }
@@ -103,7 +105,7 @@ $page_title = "Dashboard | " . ($SCH['name'] ?? 'Rinda');
           <?php foreach ($kids as $k): $adm = rawurlencode((string) $k['admission_no']); $later = $owed[(int) $k['id']]['later'] ?? 0; $due = ($owed[(int) $k['id']]['sum'] ?? 0) - $later; ?>
             <article class="kid">
               <a class="kid-top" href="student.php?admission_no=<?= $adm ?>">
-                <?= ui_avatar($k['firstName'] . ' ' . $k['lastName'], person_photo($k['photo']) !== '' ? ($SCH['site_url'] ?? '') . '/uploads/student-profiles/' . rawurlencode((string) $k['photo']) : '', 'lg') ?>
+                <?= parent_child_avatar($k, 'lg') ?>
                 <span class="kid-name"><strong><?= dash_h($k['firstName'] . ' ' . $k['lastName']) ?></strong><small><?= dash_h(trim(($k['class'] ?? 'No class') . ' · ' . $k['admission_no'], ' ·')) ?></small></span>
                 <i class="fe fe-chevron-right text-muted" aria-hidden="true"></i>
               </a>

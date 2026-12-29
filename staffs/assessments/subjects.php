@@ -1,5 +1,7 @@
 <?php require('../settings.php');
-require_once __DIR__ . '/../../includes/mark-limit.php'; ?>
+require_once __DIR__ . '/../../includes/mark-limit.php';
+require_once __DIR__ . '/../../includes/only-one.php';
+only_subject_go($pdo, (int) $user_id); ?>
 <!doctype html>
 <html lang="en">
 

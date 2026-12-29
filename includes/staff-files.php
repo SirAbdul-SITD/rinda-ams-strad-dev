@@ -28,6 +28,8 @@ const STAFF_DOC_TYPES = [
         'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' => 'xlsx',
 ];
 
+require_once __DIR__ . '/table-make.php';
+
 if (!function_exists('staff_files_root')) {
 
     function staff_files_root(): string
@@ -166,7 +168,7 @@ if (!function_exists('staff_files_root')) {
         if ($done) {
             return;
         }
-        $pdo->exec("CREATE TABLE IF NOT EXISTS staff_documents (
+        table_make($pdo, "CREATE TABLE IF NOT EXISTS staff_documents (
             id INT AUTO_INCREMENT PRIMARY KEY,
             staff_id INT NOT NULL,
             title VARCHAR(150) NOT NULL DEFAULT '',

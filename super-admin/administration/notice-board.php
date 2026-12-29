@@ -22,6 +22,8 @@ $otherNotices = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
 // Every notice, for the manage table (edit / delete)
 $allNotices = $pdo->query("SELECT * FROM notices ORDER BY start_date DESC, id DESC")->fetchAll(PDO::FETCH_ASSOC);
+require_once __DIR__ . '/../../includes/notice-reads.php';
+$readers = $allNotices ? notice_read_counts($pdo, $allNotices) : []; // how many parents and staff opened each one
 $latestNotice = $latestNotice ?: ['subject' => 'No notices yet', 'start_date' => date('Y-m-d'),
     'content' => 'Use the New button to post the first notice.'];
 ?>
@@ -199,7 +201,7 @@ $latestNotice = $latestNotice ?: ['subject' => 'No notices yet', 'start_date' =>
                   <p class="text-muted mb-0">No notices yet.</p>
                 <?php else: ?>
                   <table class="table table-hover mb-0">
-                    <thead><tr><th>Subject</th><th>From</th><th>To</th><th>Who can see it</th><th>Posted by</th><th></th></tr></thead>
+                    <thead><tr><th>Subject</th><th>From</th><th>To</th><th>Who can see it</th><th>Read by</th><th>Posted by</th><th></th></tr></thead>
                     <tbody>
                       <?php foreach ($allNotices as $n):
                         $notify = array_filter([$n['parents'] ? 'Parents' : '', $n['staffs'] ? 'Staff' : '', !empty($n['students']) && sp_ready($pdo) ? 'Students' : '']); ?>
@@ -208,11 +210,17 @@ $latestNotice = $latestNotice ?: ['subject' => 'No notices yet', 'start_date' =>
                           <td class="text-muted"><?= $n['start_date'] ? date('d/m/Y', strtotime($n['start_date'])) : '' ?></td>
                           <td class="text-muted"><?= $n['end_date'] ? date('d/m/Y', strtotime($n['end_date'])) : '—' ?></td>
                           <td class="text-muted"><?= htmlspecialchars($notify ? implode(', ', $notify) : '—') ?></td>
+                          <td class="text-muted"><?php $seen = $readers['read'][(int) $n['id']] ?? [];
+                            foreach ($seen as $group => $many): ?><a class="d-block text-nowrap py-1" href="notice-readers.php?id=<?= (int) $n['id'] ?>&amp;to=<?= $group ?>"><?= $many === null ? ($group === 'staff' ? 'Staff' : 'Parents') . ': not known' : number_format($many) . ' of ' . number_format($readers['people'][$group]) . ' ' . $group ?></a><?php endforeach; ?><?= $seen ? '' : '—' ?></td>
                           <td class="text-muted"><?= htmlspecialchars((string) $n['posted_by']) ?></td>
                           <td class="text-right">
                             <button class="btn btn-sm dropdown-toggle more-horizontal" type="button" data-toggle="dropdown"
                               aria-haspopup="true" aria-expanded="false"><span class="text-muted sr-only">Action</span></button>
                             <div class="dropdown-menu dropdown-menu-right">
+                              <?php if ($seen): ?>
+                                <a class="dropdown-item" href="notice-readers.php?id=<?= (int) $n['id'] ?>">Who read it</a>
+                                <a class="dropdown-item" href="notice-readers.php?id=<?= (int) $n['id'] ?>#again">Send again</a>
+                              <?php endif; ?>
                               <a class="dropdown-item edit-notice" href="#" data-notice="<?= htmlspecialchars(json_encode($n), ENT_QUOTES) ?>">Edit</a>
                               <a class="dropdown-item text-danger delete-notice" href="#" data-id="<?= (int) $n['id'] ?>"
                                 data-subject="<?= htmlspecialchars((string) ($n['subject'] ?: $n['title'])) ?>">Delete</a>

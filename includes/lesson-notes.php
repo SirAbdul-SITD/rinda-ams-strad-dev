@@ -20,6 +20,7 @@
  */
 
 require_once __DIR__ . '/assignments.php'; // asg_subjects, asg_current_term, asg_h
+require_once __DIR__ . '/table-make.php';
 
 if (!function_exists('ln_ensure')) {
     define('LN_STATUSES', ['draft' => 'Draft', 'submitted' => 'Waiting for approval', 'approved' => 'Approved', 'returned' => 'Returned for changes']);
@@ -43,7 +44,7 @@ if (!function_exists('ln_ensure')) {
         if ($done || (($_SESSION['ln_schema_v'] ?? 0) === 1)) {
             return;
         }
-        $pdo->exec("CREATE TABLE IF NOT EXISTS scheme_of_work (
+        table_make($pdo, "CREATE TABLE IF NOT EXISTS scheme_of_work (
             id INT AUTO_INCREMENT PRIMARY KEY,
             class_id INT NOT NULL,
             subject_id INT NOT NULL,
@@ -56,7 +57,7 @@ if (!function_exists('ln_ensure')) {
             updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
             UNIQUE KEY uq_scheme_week (class_id, subject_id, term, week)
         ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci");
-        $pdo->exec("CREATE TABLE IF NOT EXISTS lesson_notes (
+        table_make($pdo, "CREATE TABLE IF NOT EXISTS lesson_notes (
             id INT AUTO_INCREMENT PRIMARY KEY,
             class_id INT NOT NULL,
             subject_id INT NOT NULL,
@@ -82,7 +83,7 @@ if (!function_exists('ln_ensure')) {
             KEY idx_status (status),
             KEY idx_class_subject (class_id, subject_id, term, week)
         ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci");
-        $pdo->exec("CREATE TABLE IF NOT EXISTS lesson_note_reviewers (
+        table_make($pdo, "CREATE TABLE IF NOT EXISTS lesson_note_reviewers (
             staff_id INT NOT NULL PRIMARY KEY,
             added_by INT NULL,
             added_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
@@ -325,11 +326,19 @@ if (!function_exists('ln_ensure')) {
             if (trim((string) $note['objectives']) === '' || trim((string) $note['presentation']) === '') {
                 throw new RuntimeException('Fill in at least the objectives and the presentation before submitting.');
             }
-            $pdo->prepare("UPDATE lesson_notes SET status = 'submitted', submitted_at = NOW() WHERE id = ?")->execute([(int) $note['id']]);
+            $st = $pdo->prepare("UPDATE lesson_notes SET status = 'submitted', submitted_at = NOW() WHERE id = ? AND status = ?");
+            $st->execute([(int) $note['id'], $from]);
+            if (!$st->rowCount()) {
+                throw new RuntimeException('That change is not possible now.');
+            }
             return;
         }
         if ($to === 'draft' && $from === 'submitted') {
-            $pdo->prepare("UPDATE lesson_notes SET status = 'draft', submitted_at = NULL WHERE id = ?")->execute([(int) $note['id']]);
+            $st = $pdo->prepare("UPDATE lesson_notes SET status = 'draft', submitted_at = NULL WHERE id = ? AND status = 'submitted'");
+            $st->execute([(int) $note['id']]);
+            if (!$st->rowCount()) { // approved or returned a moment ago
+                throw new RuntimeException('That change is not possible now.');
+            }
             ln_ask_done($pdo);
             return;
         }
@@ -359,8 +368,12 @@ if (!function_exists('ln_ensure')) {
         } else {
             throw new RuntimeException('Choose approve or return.');
         }
-        $pdo->prepare('UPDATE lesson_notes SET status = ?, reviewed_by = ?, reviewer_type = ?, reviewer_name = ?, reviewed_at = NOW(), review_comment = ? WHERE id = ?')
-            ->execute([$to, $reviewerId, $reviewerType, mb_substr($reviewerName, 0, 120), $comment !== '' ? mb_substr($comment, 0, 5000) : null, (int) $note['id']]);
+        // Only the note as it was read: two heads, or the teacher, may act on it at the same time.
+        $st = $pdo->prepare('UPDATE lesson_notes SET status = ?, reviewed_by = ?, reviewer_type = ?, reviewer_name = ?, reviewed_at = NOW(), review_comment = ? WHERE id = ? AND status = ? AND updated_at = ?');
+        $st->execute([$to, $reviewerId, $reviewerType, mb_substr($reviewerName, 0, 120), $comment !== '' ? mb_substr($comment, 0, 5000) : null, (int) $note['id'], $note['status'], $note['updated_at']]);
+        if (!$st->rowCount()) {
+            throw new RuntimeException('This note was changed a moment ago. Please read it again.');
+        }
         $what = $note['subject'] . ' (' . $note['class'] . '), term ' . (int) $note['term'] . ' week ' . (int) $note['week'] . ': ' . $note['topic'];
         $subject = $to === 'approved' ? 'Lesson note approved' : 'Lesson note returned for changes';
         $msg = ($to === 'approved' ? 'Your lesson note was approved' : 'Your lesson note was returned for changes')

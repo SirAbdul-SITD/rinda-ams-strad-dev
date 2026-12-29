@@ -6,7 +6,7 @@ if (empty($ref)) {
     exit;
 }
 require_once __DIR__ . '/../includes/application-guard.php';
-require_once __DIR__ . '/../includes/application-form.php';
+require_once __DIR__ . '/../includes/application-leave.php';
 $st = $pdo->prepare('SELECT * FROM applications WHERE ref = ? LIMIT 1');
 $st->execute([$ref]);
 $application = $st->fetch(PDO::FETCH_ASSOC);
@@ -34,4 +34,5 @@ public_page_top($SCH, ['title' => 'Application form', 'h1' => 'New student appli
       <?= application_form_html($pdo, $SCH, ['saved' => $saved, 'hidden' => ['ref' => $ref], 'draft' => true, 'ref' => $ref, 'upload' => ['ref' => $ref, 'csrf_token' => $token]]) ?>
     </div>
 <?php
+echo application_leave_js();
 public_page_bottom($token);

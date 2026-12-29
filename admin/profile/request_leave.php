@@ -102,7 +102,7 @@ $(function () {
   });
   $('#requestLeaveForm').on('submit', function (e) { e.preventDefault(); send(this.action, $(this).serialize()); });
   $('.cancel-leave').on('click', function () {
-    if (confirm('Withdraw this leave request?')) {
+    if (confirm('Withdraw this leave request? The school no longer decides on it.')) {
       send('cancel_leave.php', { id: $(this).data('id'), csrf_token: $('#requestLeaveForm [name=csrf_token]').val() });
     }
   });

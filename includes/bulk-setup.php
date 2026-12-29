@@ -19,14 +19,14 @@ if (!function_exists('bulk_run')) {
 
     /** Subjects many Nigerian schools teach, to tick instead of typing. */
     define('BULK_COMMON', [
-        'Nursery' => ['Letter Work', 'Number Work', 'Phonics', 'Rhymes and Songs', 'Handwriting', 'Health Habits', 'Social Habits', 'Basic Science', 'Creative Arts', 'Colouring', 'Story Time', 'Bible Knowledge', 'Qur\'anic Studies'],
-        'Primary' => ['English Language', 'Mathematics', 'Basic Science', 'Basic Science and Technology', 'Social Studies', 'Civic Education', 'Security Education', 'Nigerian History', 'Christian Religious Studies',
+        'Nursery' => ['Letter Work', 'Number Work', 'Phonics', 'Rhymes and Songs', 'Handwriting', 'Health Habits', 'Social Habits', 'Basic Science', 'Creative Arts', 'Colouring', 'Story Time', 'Qur\'anic Studies'],
+        'Primary' => ['English Language', 'Mathematics', 'Basic Science', 'Basic Science and Technology', 'Social Studies', 'Civic Education', 'Security Education', 'Nigerian History',
             'Islamic Religious Studies', 'Cultural and Creative Arts', 'Physical and Health Education', 'Agricultural Science', 'Home Economics', 'Computer Studies', 'Verbal Reasoning', 'Quantitative Reasoning',
             'Handwriting', 'Phonics', 'French', 'Arabic', 'Hausa', 'Igbo', 'Yoruba'],
         'Junior secondary' => ['English Studies', 'Mathematics', 'Basic Science', 'Basic Technology', 'Computer Studies', 'Business Studies', 'Social Studies', 'Civic Education', 'Security Education', 'Nigerian History',
-            'Christian Religious Studies', 'Islamic Religious Studies', 'Cultural and Creative Arts', 'Physical and Health Education', 'Agricultural Science', 'Home Economics', 'French', 'Arabic', 'Hausa', 'Igbo', 'Yoruba'],
+            'Islamic Religious Studies', 'Cultural and Creative Arts', 'Physical and Health Education', 'Agricultural Science', 'Home Economics', 'French', 'Arabic', 'Hausa', 'Igbo', 'Yoruba'],
         'Senior secondary' => ['English Language', 'Mathematics', 'Further Mathematics', 'Biology', 'Chemistry', 'Physics', 'Agricultural Science', 'Economics', 'Government', 'Literature in English', 'Geography', 'Nigerian History',
-            'Civic Education', 'Christian Religious Studies', 'Islamic Religious Studies', 'Commerce', 'Financial Accounting', 'Marketing', 'Computer Studies', 'Data Processing', 'Technical Drawing', 'Food and Nutrition',
+            'Civic Education', 'Islamic Religious Studies', 'Commerce', 'Financial Accounting', 'Marketing', 'Computer Studies', 'Data Processing', 'Technical Drawing', 'Food and Nutrition',
             'Home Management', 'Visual Arts', 'Music', 'Physical Education', 'French', 'Arabic', 'Hausa', 'Igbo', 'Yoruba'],
     ]);
 

@@ -9,7 +9,7 @@ $activePage = 'attendance-summary';
 
 require_once __DIR__ . '/../settings.php';
 require_once __DIR__ . '/../../includes/hr.php';
-require_once __DIR__ . '/../../includes/spreadsheet.php';
+require_once __DIR__ . '/../../includes/sheet-excel.php';
 require_once __DIR__ . '/../includes/dash.php';
 
 hr_ensure($pdo);
@@ -24,7 +24,7 @@ $settings = hr_settings($pdo);
 
 if (($_GET['download'] ?? '') === '1') {
     activity_log($pdo, 'super-admin', (int) $user_id, $full_name, 'Exported attendance summary', 'hr/attendance-summary.php', "month=$month");
-    sheet_download("staff-attendance-$month", ['Staff', 'Department', 'Working days', 'Present', 'Late', 'Half day', 'Absent', 'On leave', 'Not marked', 'Average check-in', 'Hours', 'Attendance %'],
+    sheet_excel("staff-attendance-$month.xlsx", ['Staff', 'Department', 'Working days', 'Present', 'Late', 'Half day', 'Absent', 'On leave', 'Not marked', 'Average check-in', 'Hours', 'Attendance %'],
         array_map(fn($r) => [$r['name'], $r['department'] ?? '', $r['working'], (int) $r['present'], (int) $r['late'], (int) $r['half'], (int) $r['absent'],
             $r['leave'], $r['unmarked'], $r['avg_in'] ? substr($r['avg_in'], 0, 5) : '', $r['hours'] !== null ? round((float) $r['hours'], 1) : '', $r['rate'] ?? ''], $rows));
 }

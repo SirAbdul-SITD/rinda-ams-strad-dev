@@ -24,6 +24,7 @@ if (!function_exists('setup_guide_on')) {
 
     function setup_guide_save(PDO $pdo, string $value): void
     {
+        require_once __DIR__ . '/admin-permissions.php';
         admin_perm_ensure($pdo);
         $pdo->prepare('INSERT INTO app_settings (name, value) VALUES (?, ?) ON DUPLICATE KEY UPDATE value = VALUES(value)')->execute([SETUP_GUIDE, $value]);
     }
@@ -82,7 +83,7 @@ if (!function_exists('setup_guide_on')) {
 
         $add('year', 'Academic year', static function () use ($val) {
             $y = $val('SELECT session FROM sessions ORDER BY status DESC, session DESC LIMIT 1');
-            return $y !== false ? [true, "$y is there.", '../settings/sessions.php', 'Change'] : [false, 'Add the year you are in now, with the day it starts and ends. Everything else belongs to a year.', '../settings/sessions.php', 'Add the year'];
+            return $y !== false ? [true, "$y is there.", '../settings/sessions.php', 'Change'] : [false, 'Add the year you are in now, such as 2026/2027. Everything else belongs to a year.', '../settings/setup-guide.php#addYear', 'Add the year'];
         });
         $add('school', 'School name, email and address', static function () use ($SCH) {
             $gone = array_keys(array_filter(['name' => $SCH['name'] === '', 'email' => $SCH['email'] === '', 'address' => $SCH['address'] === '']));
@@ -200,7 +201,7 @@ if (!function_exists('setup_guide_on')) {
     function setup_first(PDO $pdo, string $what): string
     {
         [$sql, $text, $href, $link] = [
-            'year' => ['SELECT 1 FROM sessions LIMIT 1', 'Your school has no academic year yet. Add it first, then come back to this page.', '../settings/sessions.php', 'Add the academic year'],
+            'year' => ['SELECT 1 FROM sessions LIMIT 1', 'Your school has no academic year yet. Add it first, then come back to this page.', '../settings/index.php#addYear', 'Add the academic year'],
             'sections' => ['SELECT 1 FROM sections LIMIT 1', 'A class belongs to a section, such as Nursery or Primary. Add your sections first.', '../academics/section.php', 'Add sections'],
             'classes' => ['SELECT 1 FROM classes WHERE status = 1 LIMIT 1', 'There are no classes yet. Add your classes first.', '../academics/classes.php', 'Add classes'],
             'departments' => ['SELECT 1 FROM departments LIMIT 1', 'A designation belongs to a department, such as Teaching. Add a department first.', '../hr/department.php', 'Add a department'],

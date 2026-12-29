@@ -6,7 +6,7 @@
  *   ?pages=1   every page in this portal's menu
  *   ?q=aisha   people and invoices this user may see (the same ones the portal's lists show)
  *
- * It only reads. Parents only ever find their own children and invoices.
+ * A student finds homework, materials, tests and library books (student-search.php). It only reads. Parents only ever find their own children and invoices.
  */
 require_once __DIR__ . '/ui.php';
 
@@ -67,7 +67,8 @@ if (!function_exists('ui_search_reply')) {
         $join = static fn(array $p): string => implode(' · ', array_filter(array_map(static fn($x) => trim((string) $x), $p), 'strlen'));
         $groups = [];
         if ($portal === 'student') {
-            return []; // pages only: a student never finds other people
+            require_once __DIR__ . '/student-search.php'; // homework, materials, tests and books; a student never finds other people
+            return student_search($pdo, $GLOBALS['student'], $q);
         }
 
         [$w, $a] = $where('s.firstName, s.lastName, s.admission_no');

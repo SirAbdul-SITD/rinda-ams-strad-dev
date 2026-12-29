@@ -65,6 +65,7 @@ try {
             color: #1565c0;
         }
     </style>
+    <?php require_once __DIR__ . '/../../includes/ask-ui.php'; echo ask_head_script('../ui/', (string) @filemtime(__DIR__ . '/../ui/ask.js')); ?>
 </head>
 <body class="vertical light">
     <div class="container mt-5">

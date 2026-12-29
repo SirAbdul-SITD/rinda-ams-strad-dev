@@ -18,6 +18,7 @@
 declare(strict_types=1);
 
 require_once __DIR__ . '/session.php';
+require_once __DIR__ . '/table-make.php';
 
 if (!function_exists('stay_resume')) {
     define('STAY_SECONDS', 7 * 86400);
@@ -25,7 +26,7 @@ if (!function_exists('stay_resume')) {
     /** The same table is in new database/migrations_cleanup.sql. account_type: parent, staff, admin, super-admin, student. */
     function stay_ensure(PDO $pdo): void
     {
-        $pdo->exec("CREATE TABLE IF NOT EXISTS account_stays (
+        table_make($pdo, "CREATE TABLE IF NOT EXISTS account_stays (
             selector CHAR(24) NOT NULL PRIMARY KEY,
             validator_hash CHAR(64) NOT NULL,
             account_type VARCHAR(20) NOT NULL,

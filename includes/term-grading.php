@@ -10,12 +10,13 @@
  */
 require_once __DIR__ . '/grading.php';
 require_once __DIR__ . '/result-class.php';
+require_once __DIR__ . '/table-make.php';
 
 if (!function_exists('grading_kept')) {
     /** Made when it is first needed (also in Settings > Database update). */
     function term_grading_ensure(PDO $pdo): void
     {
-        $pdo->exec("CREATE TABLE IF NOT EXISTS term_grading (
+        table_make($pdo, "CREATE TABLE IF NOT EXISTS term_grading (
             session VARCHAR(50) NOT NULL,
             term INT NOT NULL,
             ca_best_count TINYINT UNSIGNED NOT NULL,

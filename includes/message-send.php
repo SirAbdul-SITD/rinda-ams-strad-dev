@@ -15,6 +15,8 @@
  *       'force' => false,                   // send SMS even if the balance looks too low
  *       'no_inbox' => false,                // resends: don't copy into the portal inbox again
  *       'resend_of' => 0,
+ *       'on_log' => null,                   // function (message_log id, how many people), called before it goes out
+ *       'class_ids' / 'child_classes' / 'child_ids' => which children are named (message-children.php)
  *   ], ['type' => 'super-admin', 'id' => 1, 'name' => '...'], $SCH);
  *   // ['ok' => bool, 'message' => string, 'log_id' => int, 'code' => '' | 'low_balance']
  *
@@ -23,6 +25,7 @@
  */
 
 require_once __DIR__ . '/messages.php';
+require_once __DIR__ . '/message-children.php';
 require_once __DIR__ . '/push.php';
 require_once __DIR__ . '/channels.php';
 require_once __DIR__ . '/upload-limit.php';
@@ -172,6 +175,13 @@ if (!function_exists('msg_dispatch')) {
      */
     function msg_email_designed(array $SCH, string $audience, string $subject, string $body, string $name, array $files = []): array
     {
+        [$parts, $list] = msg_email_parts($SCH, $audience, $subject, $body, $name, $files);
+        return email_build($parts, $list);
+    }
+
+    /** What that email is made of: [parts, files] for email_build(). */
+    function msg_email_parts(array $SCH, string $audience, string $subject, string $body, string $name, array $files): array
+    {
         require_once __DIR__ . '/email-layout.php';
         $parts = ['title' => $subject, 'greeting' => $name !== '' ? 'Dear ' . $name . ',' : '', 'text' => $body];
         $site = rtrim((string) ($SCH['site_url'] ?? ''), '/');
@@ -185,7 +195,7 @@ if (!function_exists('msg_dispatch')) {
         foreach ($files as $f) {
             $list[] = ['path' => msg_attachment_abs($f), 'name' => (string) $f['file_name'], 'mime' => (string) $f['mime']];
         }
-        return email_build($parts, $list);
+        return [$parts, $list];
     }
 
     /** [parent_id => ['email' => 1, 'sms' => 1, 'whatsapp' => 1]] for those who changed anything. */
@@ -275,23 +285,26 @@ if (!function_exists('msg_dispatch')) {
         return $audience === 'students' || (bool) preg_match('/\{(child|class)\}|\[(student|child|pupil|name|him|her|he|she|his)\b/i', $text);
     }
 
-    /** Add first_name / child / class to each person (for {fields}). */
-    function msg_people_fields(PDO $pdo, string $audience, array $people): array
+    /** Add first_name / child / class to each person (for {fields}). $about: which children are meant, see message-children.php. */
+    function msg_people_fields(PDO $pdo, string $audience, array $people, ?array $about = null): array
     {
         $ids = array_values(array_filter(array_map(fn($p) => (int) ($p['id'] ?? 0), $people)));
         $extra = [];
         try {
             if ($ids && $audience === 'parents') {
                 foreach (array_chunk($ids, 500) as $chunk) {
-                    $st = $pdo->prepare('SELECT ps.parent_id, st.firstName, c.class FROM parent_student ps JOIN students st ON st.id = ps.student_id
+                    $st = $pdo->prepare('SELECT DISTINCT ps.parent_id, st.id, st.firstName, st.lastName, st.class_id, c.class FROM parent_student ps JOIN students st ON st.id = ps.student_id
                         LEFT JOIN classes c ON c.id = st.class_id WHERE ps.status = 1 AND st.status = 1 AND ps.parent_id IN ('
-                        . implode(',', array_fill(0, count($chunk), '?')) . ') ORDER BY st.firstName');
+                        . implode(',', array_fill(0, count($chunk), '?')) . ') ORDER BY st.firstName, st.lastName, st.id');
                     $st->execute($chunk);
+                    $of = [];
                     foreach ($st->fetchAll(PDO::FETCH_ASSOC) as $r) {
-                        $extra[(int) $r['parent_id']]['child'][] = trim((string) $r['firstName']);
-                        if ($r['class'] !== null && $r['class'] !== '') {
-                            $extra[(int) $r['parent_id']]['class'][] = (string) $r['class'];
+                        if (msg_about_child($about, $r)) {
+                            $of[(int) $r['parent_id']][] = $r;
                         }
+                    }
+                    foreach ($of as $pid => $children) {
+                        $extra[$pid] = ['child' => msg_child_names($children), 'class' => array_map('strval', array_column($children, 'class'))];
                     }
                 }
             } elseif ($ids && $audience === 'students') {
@@ -315,7 +328,7 @@ if (!function_exists('msg_dispatch')) {
             $x = $extra[(int) ($p['id'] ?? 0)] ?? [];
             $p['first_name'] = trim((string) strtok(trim((string) ($p['name'] ?? '')), ' '));
             $p['child'] = $join($x['child'] ?? []) ?: 'your child';
-            $p['class'] = $join($x['class'] ?? []);
+            $p['class'] = $join($x['class'] ?? []) ?: ($about && !$x ? 'their class' : ''); // the child meant has left that class since
         }
         unset($p);
         return $people;
@@ -419,9 +432,15 @@ if (!function_exists('msg_dispatch')) {
         $school = (string) (($SCH['name'] ?? '') ?: 'the school');
         $personal = msg_has_fields($subject . ' ' . $body);
         if ($personal) {
-            $people = msg_people_fields($pdo, $audience, $people);
+            $people = msg_people_fields($pdo, $audience, $people, msg_about($r));
         }
-        $mine = fn(array $p, string $t) => $personal ? msg_merge($t, $p, $school) : $t;
+        $words = $personal ? (array) ($r['words'] ?? []) : []; // [person => [subject, text]] already filled in: a message sent again
+        $mine = static function (array $p, string $t) use ($personal, $words, $subject, $school): string {
+            if (isset($words[(int) $p['id']])) {
+                return (string) $words[(int) $p['id']][$t === $subject ? 0 : 1];
+            }
+            return $personal ? msg_merge($t, $p, $school) : $t;
+        };
 
         // Each parent's own choice of channels
         $prefs = $audience === 'parents' ? msg_prefs($pdo, array_column($people, 'id')) : [];
@@ -468,6 +487,9 @@ if (!function_exists('msg_dispatch')) {
             }
         } catch (PDOException $e) {
             error_log('msg_dispatch log: ' . $e->getMessage());
+        }
+        if (is_callable($r['on_log'] ?? null)) { // the caller keeps which message this is, before anybody can open it
+            $r['on_log']($logId, count($people));
         }
 
         // Portal inboxes
@@ -630,7 +652,7 @@ if (!function_exists('msg_dispatch')) {
     function msg_schedule_save(PDO $pdo, array $r, array $sender, string $runAt, int $id = 0): int
     {
         msg_ensure($pdo);
-        $payload = json_encode(array_intersect_key($r, array_flip(['audience', 'ids', 'class_ids', 'subject', 'body', 'channels', 'sms_style', 'force', 'inbox_from'])));
+        $payload = json_encode(array_intersect_key($r, array_flip(['audience', 'ids', 'class_ids', 'subject', 'body', 'channels', 'sms_style', 'force', 'inbox_from', 'child_classes', 'child_ids'])));
         $every = isset(MSG_REPEATS[(string) ($r['repeat_every'] ?? '')]) ? ((string) ($r['repeat_every'] ?? '') ?: null) : null;
         $until = $every && !empty($r['repeat_until']) && strtotime((string) $r['repeat_until']) ? date('Y-m-d', strtotime((string) $r['repeat_until'])) : null;
         if ($id) {
@@ -758,6 +780,8 @@ if (!function_exists('msg_dispatch')) {
      */
     function msg_class_page(PDO $pdo, array $sender, ?int $staffId, array $SCH): array
     {
+        require_once __DIR__ . '/keep-message.php';
+        keep_message_guard();
         msg_ensure($pdo);
         if (empty($_SESSION['csrf_token']) || !is_string($_SESSION['csrf_token'])) {
             $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
@@ -775,6 +799,9 @@ if (!function_exists('msg_dispatch')) {
                 if (array_filter((array) ($_FILES['attachments']['name'] ?? []), fn($n) => (string) $n !== '')) {
                     $msg .= ' Everything you typed is still here. Choose the files again.';
                 }
+            }
+            if ($type === 'success') {
+                keep_message_sent();
             }
             $_SESSION['mc_flash'] = ['type' => $type, 'message' => $msg];
             header('Location: message-class.php', true, 303);
@@ -866,6 +893,7 @@ if (!function_exists('msg_dispatch')) {
     /** The form for msg_class_page() (Tinydash markup; both portals use the same). */
     function msg_class_form(array $mc, string $backHref): string
     {
+        require_once __DIR__ . '/message-preview.php';
         $e = fn($v) => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');
         $t = $mc['typed'] ?? null; // what was typed when the last try was refused
         $v = fn(string $k): string => is_string($t[$k] ?? null) ? $t[$k] : '';
@@ -899,14 +927,14 @@ if (!function_exists('msg_dispatch')) {
               </div>
               <div class="form-group">
                 <label for="mcMessage">Message</label>
-                <textarea class="form-control" id="mcMessage" name="message" rows="6" maxlength="10000" required><?= $e($v('message')) ?></textarea>
+                <textarea class="form-control" id="mcMessage" name="message" data-keep="class" rows="6" maxlength="10000" required><?= $e($v('message')) ?></textarea>
                 <div class="mt-1 small">
                   <span class="text-muted mr-1">Insert for each parent:</span>
                   <?php foreach (msg_fields('parents') as $fk => $fl): ?>
                     <button type="button" class="btn btn-sm btn-outline-secondary py-0 px-2 mb-1 mc-field" data-field="{<?= $e($fk) ?>}"><?= $e($fl) ?></button>
                   <?php endforeach; ?>
                 </div>
-                <small class="text-muted d-block">Words in braces, like {child}, are filled in for each parent.</small>
+                <small class="text-muted d-block">Words in braces, like {child}, are filled in for each parent. {child} is their child in the class you choose.</small>
               </div>
               <div class="form-group">
                 <label>Delivery</label>
@@ -951,7 +979,8 @@ if (!function_exists('msg_dispatch')) {
                   </div>
                 </div>
               </div>
-              <button type="submit" class="btn btn-primary" id="mcSend"><?= $later ? 'Schedule' : 'Send to parents' ?></button>
+              <button type="submit" class="btn btn-primary mb-2" id="mcSend"><?= $later ? 'Schedule' : 'Send to parents' ?></button>
+              <?= msg_preview_button('mcForm', 'parent', 'btn btn-outline-secondary mb-2') ?>
               <a href="<?= $e($backHref) ?>" class="btn btn-link">Cancel</a>
             </form>
           </div>
@@ -969,7 +998,7 @@ if (!function_exists('msg_dispatch')) {
                   <td><?= $e($p['subject']) ?></td>
                   <td><?= $p['repeat_every'] ? $e(MSG_REPEATS[$p['repeat_every']] ?? $p['repeat_every']) . ($p['repeat_until'] ? ' until ' . $e(date('j M Y', strtotime($p['repeat_until']))) : '') : '<span class="text-muted">No</span>' ?></td>
                   <td class="text-right">
-                    <form method="post" action="message-class.php" class="d-inline" onsubmit="return confirm('Cancel this scheduled message?');">
+                    <form method="post" action="message-class.php" class="d-inline" data-confirm="<?= $e('Cancel the message "' . $p['subject'] . '"? It will not be sent.') ?>">
                       <input type="hidden" name="csrf_token" value="<?= $e($mc['csrf']) ?>">
                       <button type="submit" name="cancel_schedule" value="<?= (int) $p['id'] ?>" class="btn btn-sm btn-outline-danger">Cancel</button>
                     </form>
@@ -1028,6 +1057,7 @@ if (!function_exists('msg_dispatch')) {
           });
         })();
         </script>
+        <?= keep_message() ?>
         <?php endif;
         return (string) ob_get_clean();
     }

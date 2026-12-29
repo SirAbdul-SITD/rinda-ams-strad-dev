@@ -533,6 +533,7 @@ $closed = $REMARK_DENIED ? null : result_lock_pupil($pdo, $id, $session, $term);
 
   <?php if ($closed === null): ?>
   <!-- Update Result Info -->
+  <style>@media (max-width:767.98px){#resultInfo .modal-footer{position:sticky;bottom:0;z-index:2;background:var(--surface);border-top:1px solid var(--border)}#resultInfo .row.col-12{margin:0;padding:0}}</style>
   <div class="modal fade resultInfo w-80" id="resultInfo" tabindex="-1" role="dialog" aria-labelledby="Result Infol"
     aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered" role="document">
@@ -614,8 +615,9 @@ $closed = $REMARK_DENIED ? null : result_lock_pupil($pdo, $id, $session, $term);
                     value="<?= htmlspecialchars($ctNames[2], ENT_QUOTES, 'UTF-8') ?>" class="form-control" placeholder="Assigned assistant">
                   <small class="form-text text-muted">For everyone in <?= htmlspecialchars((string) ($student['class'] ?? 'this class'), ENT_QUOTES, 'UTF-8') ?> this term. Leave blank to use the assigned teacher. <?= $RESULT_PAST ? '' : 'When School &amp; Term moves to the next term, these are replaced by the teachers assigned then.' ?></small>
                   <datalist id="staffNameList">
-                    <?php foreach ($pdo->query("SELECT TRIM(CONCAT(first_name, ' ', last_name)) AS n FROM staffs WHERE status = 1 ORDER BY first_name, last_name") as $ctRow): ?>
-                      <option value="<?= htmlspecialchars((string) $ctRow['n'], ENT_QUOTES, 'UTF-8') ?>">
+                    <?php require_once __DIR__ . '/../../includes/teacher-pick.php'; // teachers first
+                    foreach (array_merge(...teacher_split($pdo, $pdo->query("SELECT id, TRIM(CONCAT(first_name, ' ', last_name)) FROM staffs WHERE status = 1 ORDER BY first_name, last_name")->fetchAll(PDO::FETCH_KEY_PAIR))) as $ctName): ?>
+                      <option value="<?= htmlspecialchars((string) $ctName, ENT_QUOTES, 'UTF-8') ?>">
                     <?php endforeach; ?>
                   </datalist>
                 </div>

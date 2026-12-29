@@ -130,7 +130,7 @@ rinda_ui_menu();
                     <a class="btn btn-sm btn-primary mr-2 mb-1" href="compose.php?to=<?= $h($audience) ?>&amp;tpl=<?= (int) $t['id'] ?>">Use</a>
                     <button type="button" class="btn btn-sm btn-outline-secondary mr-2 mb-1 js-edit"
                       data-id="<?= (int) $t['id'] ?>" data-title="<?= $h($t['title']) ?>" data-category="<?= $h($t['category']) ?>" data-body="<?= $h($t['body']) ?>">Edit</button>
-                    <form method="post" class="mb-1" onsubmit="return confirm('Delete this template?');">
+                    <form method="post" class="mb-1" data-confirm="<?= $h('Delete the template "' . $t['title'] . '"? Messages already sent stay as they are.') ?>">
                       <input type="hidden" name="csrf_token" value="<?= $h($csrf) ?>">
                       <input type="hidden" name="audience" value="<?= $h($audience) ?>">
                       <input type="hidden" name="action" value="delete">

@@ -235,7 +235,7 @@ $percentageUnpaid = $totalAmount > 0 ? ($totalAmountUnpaid / $totalAmount) * 100
           <div class="col-12">
 
             <div class="row align-items-center my-3">
-              <div class="col">
+              <div class="col" style="min-width:14rem">
                 <h3 class="page-title"><?= $showCancelled ? 'Cancelled Invoices' : 'Student Invoices' ?></h3>
                 <div class="text-muted small">
                   Academic year: <strong><?= e($selectedSession) ?></strong>

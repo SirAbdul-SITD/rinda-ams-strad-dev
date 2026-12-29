@@ -7,8 +7,9 @@
 declare(strict_types=1);
 
 require_once __DIR__ . '/online-classes.php';
-require_once __DIR__ . '/spreadsheet.php';
+require_once __DIR__ . '/sheet-excel.php';
 require_once dirname(__DIR__) . '/super-admin/includes/dash.php';
+require_once __DIR__ . '/teacher-pick.php';
 
 function oc_n(int $n, string $one, string $many = ''): string
 {
@@ -255,6 +256,9 @@ function oc_ui_form(PDO $pdo, array $viewer, ?array $r): string
     if ($r) {
         $names += [(int) $r['subject_id'] => $r['class'] . ' - ' . $r['subject']];
     }
+    if (!$r && !$office && count($names) === 1 && (string) $v['subject_id'] === '') {
+        $v['subject_id'] = array_key_first($names); // the only subject needs no choice
+    }
     if (!$names) {
         return $out . '<section class="block">' . ui_empty('No subject to teach yet', $office ? 'Add subjects to your classes first.' : 'You have no class or subject yet. Please ask the school office.', 'book') . '</section>';
     }
@@ -272,7 +276,7 @@ function oc_ui_form(PDO $pdo, array $viewer, ?array $r): string
     $out .= '<form method="post" class="block" autocomplete="off" id="ocForm">' . sp_token() . '<input type="hidden" name="do" value="save"><input type="hidden" name="id" value="' . $id . '"><div class="block-body pt-4">'
         . ($rest > 0 ? '<fieldset class="form-group"><legend class="col-form-label pt-0">What to change</legend>' . $scope('one', 'Only this class') . $scope('rest', 'This and the following ' . oc_n($rest, 'class', 'classes')) . '</fieldset>' : '')
         . '<div class="form-row"><div class="form-group col-md-6"><label for="oSubject">Class and subject</label><select class="custom-select" id="oSubject" name="subject_id" required>' . oc_ui_options($names, $v['subject_id'], $r ? '' : 'Choose...') . '</select></div>'
-        . ($office ? '<div class="form-group col-md-6"><label for="oTeacher">Teacher</label><select class="custom-select" id="oTeacher" name="teacher_id">' . oc_ui_options($staff, $v['teacher_id'], 'The teacher of the subject') . '</select></div>' : '') . '</div>'
+        . ($office ? '<div class="form-group col-md-6"><label for="oTeacher">Teacher</label><select class="custom-select" id="oTeacher" name="teacher_id">' . '<option value="">The teacher of the subject</option>' . teacher_options($pdo, $staff, (int) $v['teacher_id']) . '</select></div>' : '') . '</div>'
         . '<div class="form-group"><label for="oTitle">Title</label><input class="form-control" id="oTitle" name="title" maxlength="200" required value="' . sp_h($v['title']) . '" placeholder="For example: Fractions, part 2"></div>'
         . '<div class="form-row"><div class="form-group col-6 col-md-4"><label for="oDate">Date</label><input type="date" class="form-control" id="oDate" name="date" required value="' . sp_h($v['date']) . '" min="' . date('Y-m-d') . '"' . $lock . '></div>'
         . '<div class="form-group col-6 col-md-4"><label for="oTime">Starts at</label><input type="time" class="form-control" id="oTime" name="time" required value="' . sp_h($v['time']) . '"' . $lock . '></div>'
@@ -357,7 +361,7 @@ function oc_ui_who(PDO $pdo, array $viewer, array $r): string
         }
         return $h !== '' ? '<ul class="rows">' . $h . '</ul>' : '<p class="text-muted px-4 pb-3">' . $none . '</p>';
     };
-    return '<section class="block"><header class="block-head"><h2>Joined ' . count($in) . ' of ' . count($all) . '</h2>' . ($all ? '<a class="btn btn-sm btn-secondary" href="' . sp_h($viewer['self'] . '?id=' . (int) $r['id'] . '&export=1') . '"><i class="fe fe-download mr-1" aria-hidden="true"></i>CSV</a>' : '')
+    return '<section class="block"><header class="block-head"><h2>Joined ' . count($in) . ' of ' . count($all) . '</h2>' . ($all ? '<a class="btn btn-sm btn-secondary" href="' . sp_h($viewer['self'] . '?id=' . (int) $r['id'] . '&export=1') . '"><i class="fe fe-download mr-1" aria-hidden="true"></i>Excel</a>' : '')
         . '</header><div class="block-body pb-3"><p class="text-muted mb-0">This is not the attendance register. It only shows who pressed Join in Rinda, not how long they stayed. Mark attendance as usual.</p></div>'
         . '<div class="oc-two"><div><h3>Joined (' . count($in) . ')</h3>' . $list($in, 'oc_ui_how', 'Nobody has joined yet.') . '</div><div><h3>' . (oc_state($r) === 'ended' ? 'Did not join' : 'Not yet') . ' (' . count($out) . ')</h3>'
         . $list($out, static fn($s) => (string) $s['admission_no'], $all ? 'Everyone joined.' : 'There are no students in this class.') . '</div></div></section>';
@@ -366,12 +370,12 @@ function oc_ui_who(PDO $pdo, array $viewer, array $r): string
 function oc_ui_export(PDO $pdo, array $r): void
 {
     $rows = [];
-    $t = static fn(array $x, string $f): string => $x ? date('Y-m-d H:i', $f(array_column($x, $f === 'min' ? 'first' : 'last'))) : '';
+    $t = static fn(array $x, string $f) => $x ? sheet_time(date('Y-m-d H:i', $f(array_column($x, $f === 'min' ? 'first' : 'last')))) : '';
     foreach (oc_sheet($pdo, $r) as $s) {
         $x = array_merge($s['own'] ? [$s['own']] : [], $s['parents']);
         $rows[] = [$s['name'], $s['admission_no'], $s['class'], $x ? 'Yes' : 'No', $x ? implode(' and ', array_filter([$s['own'] ? 'Student' : '', $s['parents'] ? 'Parent' : ''])) : '', implode(', ', array_filter(array_column($s['parents'], 'name'))),
             $t($x, 'min'), $t($x, 'max'), $x ? array_sum(array_column($x, 'times')) : 0];
     }
-    sheet_download('Online class joins ' . $r['class'] . ' ' . $r['title'] . ' ' . date('Y-m-d', (int) $r['starts_at']) . '.csv',
+    sheet_excel('Online class joins ' . $r['class'] . ' ' . $r['title'] . ' ' . date('Y-m-d', (int) $r['starts_at']) . '.xlsx',
         ['Name', 'Admission number', 'Class', 'Joined (not the attendance register)', 'Joined by', 'Parent', 'First joined', 'Last joined', 'Times'], $rows);
 }

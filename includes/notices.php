@@ -14,6 +14,7 @@
  * Call it after the change is saved. It never stops the page that calls it.
  */
 require_once __DIR__ . '/push.php';
+require_once __DIR__ . '/table-make.php';
 
 if (!function_exists('notice')) {
     define('NOTICE_KEEP_DAYS', 90);
@@ -136,7 +137,7 @@ if (!function_exists('notice')) {
         try {
             static $made = false;
             if (!$made) {
-                $pdo->exec(NOTICE_TABLE);
+                table_make($pdo, NOTICE_TABLE);
                 $made = true;
             }
             if ($who === 'owner') { // a bursar only hears of money
@@ -191,7 +192,7 @@ if (!function_exists('notice')) {
     function notice_once(PDO $pdo, string $kind, string $what): bool
     {
         try {
-            $pdo->exec(NOTICE_TABLE);
+            table_make($pdo, NOTICE_TABLE);
             $st = $pdo->prepare("SELECT 1 FROM app_notices WHERE who = 'once' AND kind = ? AND ref = ? LIMIT 1");
             $st->execute([$kind, $what]);
             if ($st->fetchColumn()) {
@@ -337,6 +338,10 @@ if (!function_exists('notice')) {
             }
             header('Location: notifications.php', true, 303);
             exit;
+        }
+        if (isset($_GET['news'])) {
+            require_once __DIR__ . '/notice-reads.php';
+            notice_read_news($pdo, push_people($portal), $userId, $_GET['news']);
         }
         $rows = [];
         try {
