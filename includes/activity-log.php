@@ -185,7 +185,8 @@ if (!function_exists('activity_log')) {
             'Fee extra charge added' => 'Added an extra charge', 'Fee reminder sent' => 'Sent a fee reminder', 'Hostel invoices created' => 'Created hostel invoices',
             'Invoice cancelled' => 'Cancelled an invoice', 'Invoices cancelled' => 'Cancelled invoices', 'Invoice put back' => 'Put back a cancelled invoice', 'Students billed' => 'Billed students',
             'Invoices created' => 'Created invoices', 'Invoice status changed' => 'Changed an invoice', 'Mark removed' => 'Removed a mark',
-            'Class remarks saved' => 'Wrote result remarks'];
+            'Class remarks saved' => 'Wrote result remarks',
+            'Service payment recorded' => 'Recorded a payment', 'Service payment cancelled' => 'Cancelled a payment'];
         if (!in_array($action, ['Form submitted', 'create', 'update', 'delete'], true)) {
             return $named[$action] ?? $action;
         }
@@ -194,6 +195,7 @@ if (!function_exists('activity_log')) {
         $quiet = ['student', 'edit_student', 'manage_parents', 'add_student_parent', 'parent', 'parents', 'students', 'link-student', 'class_management', 'message-parent',
             'student-assessment', 'subject-assessment', 'past-student-assessment', 'past-subject-assessment', 'past-students', 'past-subjects', 'student-remark',
             'print', 'staff', 'edit_staff', 'update-invoice-status', 'invoice', 'fee-payment', 'family-payment', 'family-receipt', 'debtors', 'payment-slips', 'change_invoice_status', 'invoice-reminder', 'cancel-invoice', 'bill-students', 'parent-slips', 'steps',
+            'service-payment',
             'bulk-subjects', 'bulk-teachers', 'copy-types', 'bulk-fees'];
         if ($action === 'Form submitted' && (in_array($file, $quiet, true) || ($status !== null && $status >= 400))) {
             return '';

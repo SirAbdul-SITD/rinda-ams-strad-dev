@@ -2061,6 +2061,45 @@ CREATE TABLE `sections` (
   UNIQUE KEY `section` (`section`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
+CREATE TABLE `service_parent_signups` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `kind` varchar(20) NOT NULL,
+  `item_id` int(11) NOT NULL,
+  `student_id` int(11) NOT NULL,
+  `parent_id` int(11) NOT NULL,
+  `details` text DEFAULT NULL,
+  `created_at` datetime NOT NULL,
+  `cancelled_at` datetime DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  KEY `idx_service_parent_signups_item` (`kind`,`item_id`),
+  KEY `idx_service_parent_signups_parent` (`parent_id`,`created_at`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+CREATE TABLE `service_payments` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `form_key` varchar(64) DEFAULT NULL,
+  `kind` varchar(20) NOT NULL,
+  `item_id` int(11) NOT NULL,
+  `student_id` int(11) NOT NULL,
+  `family_payment_id` int(11) DEFAULT NULL,
+  `amount` decimal(14,2) NOT NULL,
+  `method` varchar(30) NOT NULL DEFAULT '',
+  `paid_on` date DEFAULT NULL,
+  `reference` varchar(100) NOT NULL DEFAULT '',
+  `note` varchar(255) NOT NULL DEFAULT '',
+  `recorded_by` int(11) DEFAULT NULL,
+  `recorded_by_name` varchar(150) NOT NULL DEFAULT '',
+  `created_at` datetime NOT NULL,
+  `voided_at` datetime DEFAULT NULL,
+  `voided_by_name` varchar(150) DEFAULT NULL,
+  `void_reason` varchar(255) DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `uq_service_payments_form` (`form_key`),
+  KEY `idx_service_payments_item` (`kind`,`item_id`),
+  KEY `idx_service_payments_family` (`family_payment_id`),
+  KEY `idx_service_payments_student` (`student_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
 CREATE TABLE `sessions` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `session` varchar(30) NOT NULL,

@@ -1683,3 +1683,43 @@ CREATE TABLE IF NOT EXISTS term_grading (
   kept_by VARCHAR(150) NOT NULL DEFAULT '',
   PRIMARY KEY (session, term)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+-- Payments of school services (breakfast, lunch, shuttle, IEP, shadow teacher), one row each, also the cancelled ones
+-- (the same table as in includes/service-pay.php). The tables of the services themselves are not changed.
+
+CREATE TABLE IF NOT EXISTS service_payments (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  form_key VARCHAR(64) NULL,
+  kind VARCHAR(20) NOT NULL,
+  item_id INT NOT NULL,
+  student_id INT NOT NULL,
+  family_payment_id INT NULL,
+  amount DECIMAL(14,2) NOT NULL,
+  method VARCHAR(30) NOT NULL DEFAULT '',
+  paid_on DATE NULL,
+  reference VARCHAR(100) NOT NULL DEFAULT '',
+  note VARCHAR(255) NOT NULL DEFAULT '',
+  recorded_by INT NULL,
+  recorded_by_name VARCHAR(150) NOT NULL DEFAULT '',
+  created_at DATETIME NOT NULL,
+  voided_at DATETIME NULL,
+  voided_by_name VARCHAR(150) NULL,
+  void_reason VARCHAR(255) NULL,
+  UNIQUE KEY uq_service_payments_form (form_key),
+  KEY idx_service_payments_item (kind, item_id),
+  KEY idx_service_payments_family (family_payment_id),
+  KEY idx_service_payments_student (student_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+-- Sign-ups for school services made by a parent, who may take them back on the same day (the same table as in includes/service-signup.php).
+
+CREATE TABLE IF NOT EXISTS service_parent_signups (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  kind VARCHAR(20) NOT NULL,
+  item_id INT NOT NULL,
+  student_id INT NOT NULL,
+  parent_id INT NOT NULL,
+  details TEXT NULL,
+  created_at DATETIME NOT NULL,
+  cancelled_at DATETIME NULL,
+  KEY idx_service_parent_signups_item (kind, item_id),
+  KEY idx_service_parent_signups_parent (parent_id, created_at)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;

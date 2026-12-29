@@ -38,6 +38,7 @@ if (!function_exists('bursar_pages')) {
             'administration/iep.php', 'administration/add-iep.php', 'administration/update-iep.php', 'administration/iep-membership.php',
             'administration/shadow.php', 'administration/add-shadow.php', 'administration/update-shadow.php', 'administration/shadow-membership.php',
             'administration/shuttle.php', 'administration/route.php', 'administration/add-route.php', 'administration/update-route.php', 'administration/shuttle-membership.php',
+            'administration/service-payment.php', 'administration/service-receipt.php',
             'administration/remove-plan.php',
             'administration/islamiyyah-fees.php', 'administration/islamiyyah.php', 'administration/islamiyyah-membership.php',
             // Shop: orders and how they were paid (products, stock and handing over stay with the shop)
