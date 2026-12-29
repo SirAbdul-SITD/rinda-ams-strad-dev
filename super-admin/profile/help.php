@@ -27,7 +27,8 @@ $help = array_filter([
     ['Cancel an invoice made by mistake', 'On Student Invoices, open the menu at the end of the row and choose Cancel invoice. Only an invoice without payments can be cancelled, and it can be put back later.', 'administration/invoices.php', 'Student Invoices'],
     ['Meals, shuttle and other services', 'Open the service in the menu, then its members. Add a child, or mark the service as paid.', 'administration/lunch-membership.php', 'Lunch members'],
     ['Shop orders', 'Mark an order as paid when the money is in. Handing the items over stays with the shop.', 'shop/orders.php', 'Shop orders'],
-    ['Record what the school spent', 'Open School Expenses and choose New.', 'administration/expenses.php', 'School Expenses'],
+    ['Record what the school spent', 'Open School Expenses and choose Add expense.', 'administration/expenses.php', 'School Expenses'],
+    ['Record hall rent, donations or other money', 'Open Other Income and choose Add income.', 'administration/other-income.php', 'Other Income'],
 ]);
 
 require_once __DIR__ . '/../includes/head.php';
