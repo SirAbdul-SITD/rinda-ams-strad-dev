@@ -57,6 +57,7 @@ $howMany = $pdo->query('SELECT COALESCE(SUM(COALESCE(status, 1) = 1), 0) AS acti
               </div>
               <div class="col-auto">
 
+                <?php require_once __DIR__ . '/../../includes/parent-requests.php'; $asks = parent_requests_waiting($pdo); if ($asks): ?><a class="btn btn-outline-primary mr-2 mb-2 mb-md-0" href="parent-requests.php"><span class="fe fe-user-plus fe-16 mr-2"></span>Requests (<?= $asks ?>)</a><?php endif; ?>
                 <?= $canEditParent ? parent_slips_button() : '' ?>
                 <a href="add_parent.php">
                   <button type="button" class="btn btn-primary"><span class="fe fe-plus fe-16 mr-3"></span>Add

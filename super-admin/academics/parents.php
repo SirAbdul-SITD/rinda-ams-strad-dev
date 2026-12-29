@@ -103,6 +103,7 @@ $howMany = $pdo->query('SELECT COALESCE(SUM(COALESCE(status, 1) = 1), 0) AS acti
               </div>
               <div class="col-auto">
                 <a class="btn btn-outline-success mr-2 mb-2 mb-md-0" href="../export.php?type=parents"><span class="fe fe-download fe-16 mr-2"></span>Export to Excel</a>
+                <?php require_once __DIR__ . '/../../includes/parent-requests.php'; $asks = parent_requests_waiting($pdo); if ($asks): ?><a class="btn btn-outline-primary mr-2 mb-2 mb-md-0" href="parent-requests.php"><span class="fe fe-user-plus fe-16 mr-2"></span>Requests (<?= $asks ?>)</a><?php endif; ?>
                 <?= parent_slips_button() ?>
                 <a href="add_parent.php">
                   <button type="button" class="btn btn-primary mb-2 mb-md-0">

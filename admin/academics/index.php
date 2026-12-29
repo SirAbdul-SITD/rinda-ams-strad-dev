@@ -77,6 +77,10 @@ $birthdays = dash_rows($pdo,
 
 // ---- Needs attention
 $attention = [];
+require_once __DIR__ . '/../../includes/parent-requests.php';
+if ($asks = parent_requests_waiting($pdo)) {
+    $attention[] = ['level' => 'warning', 'icon' => 'user-plus', 'href' => 'parent-requests.php', 'text' => dash_plural($asks, 'parent asks', 'parents ask') . ' to link a child'];
+}
 if ($noClass > 0) {
     $attention[] = ['level' => 'warning', 'icon' => 'users', 'href' => 'class_management.php', 'text' => dash_plural($noClass, 'active student') . ' with no class'];
 }

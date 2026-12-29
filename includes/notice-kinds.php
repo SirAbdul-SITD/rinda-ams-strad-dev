@@ -46,6 +46,7 @@ return [
     'child_club' => $k('Parents', 'Child joined or left a club, or its meeting changed', 'users', true, false),
     'child_class' => $k('Parents', 'Child moved to another class', 'fast-forward', true, false),
     'child_linked' => $k('Parents', 'Child linked to or removed from the account', 'user-plus'),
+    'child_ask_answer' => $k('Parents', 'Request to link a child was not accepted', 'user-x'),
     'child_portal' => $k('Parents', 'Child\'s student portal: new PIN, closed or opened', 'key'),
     'application_answer' => $k('Parents', 'Admission application: new status', 'file-text'),
     'parent_message' => $k('Parents', 'Message from the school', 'mail', $inbox),
@@ -69,6 +70,7 @@ return [
     // ---------- The office
     'application_new' => $k('The office', 'New admission application, or a document for one', 'file-plus', $waiting),
     'parent_new' => $k('The office', 'A new parent registered', 'user-plus'),
+    'child_ask' => $k('The office', 'A parent asks to link their child', 'user-plus'),
     'service_new' => $k('The office', 'A parent signed a child up for a service', 'coffee'),
     'order_new' => $k('The office', 'New shop order', 'shopping-bag'),
     'stock_low' => $k('The office', 'Shop: a product is running out', 'package', true, false),

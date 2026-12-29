@@ -28,7 +28,7 @@ try {
         <div class="phead"><div>
           <h1 class="page-title">My children</h1>
           <p>Choose a child to see their details, results and fees.</p>
-        </div></div>
+        </div><?php if ($kids): ?><div class="phead-actions"><a class="btn btn-outline-primary" href="link-child.php"><i class="fe fe-user-plus" aria-hidden="true"></i>Link another child</a></div><?php endif; ?></div>
         <?php if ($loadError): ?>
           <div class="alert alert-danger">This information could not be loaded. Please try again later.</div>
         <?php else: ?>
