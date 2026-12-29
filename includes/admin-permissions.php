@@ -6,6 +6,8 @@
  */
 declare(strict_types=1);
 
+require_once __DIR__ . '/table-make.php';
+
 if (!function_exists('admin_permissions')) {
     /** key => [label, help] */
     function admin_permissions(): array
@@ -27,7 +29,7 @@ if (!function_exists('admin_permissions')) {
         if ($done) {
             return;
         }
-        $pdo->exec("CREATE TABLE IF NOT EXISTS app_settings (
+        table_make($pdo, "CREATE TABLE IF NOT EXISTS app_settings (
             name VARCHAR(64) NOT NULL PRIMARY KEY,
             value TEXT NULL,
             updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP

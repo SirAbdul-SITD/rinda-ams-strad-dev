@@ -7,6 +7,8 @@
  *   timetable_entries  - class + weekday + period -> subject, teacher, note
  */
 
+require_once __DIR__ . '/table-make.php';
+
 if (!function_exists('timetable_ensure')) {
     define('TIMETABLE_DAYS', [1 => 'Monday', 2 => 'Tuesday', 3 => 'Wednesday', 4 => 'Thursday', 5 => 'Friday']);
 
@@ -18,7 +20,7 @@ if (!function_exists('timetable_ensure')) {
         }
         $done = true;
         try {
-            $pdo->exec("CREATE TABLE IF NOT EXISTS timetable_periods (
+            table_make($pdo, "CREATE TABLE IF NOT EXISTS timetable_periods (
                 id INT AUTO_INCREMENT PRIMARY KEY,
                 label VARCHAR(40) NOT NULL,
                 start_time TIME NOT NULL,
@@ -26,7 +28,7 @@ if (!function_exists('timetable_ensure')) {
                 is_break TINYINT(1) NOT NULL DEFAULT 0,
                 created_at TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP
             ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4");
-            $pdo->exec("CREATE TABLE IF NOT EXISTS timetable_entries (
+            table_make($pdo, "CREATE TABLE IF NOT EXISTS timetable_entries (
                 id INT AUTO_INCREMENT PRIMARY KEY,
                 class_id INT NOT NULL,
                 day TINYINT NOT NULL,

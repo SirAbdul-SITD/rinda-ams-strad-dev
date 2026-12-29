@@ -15,6 +15,8 @@
  * fees_invoices.paid_amount / amount stay the totals every other page reads.
  */
 
+require_once __DIR__ . '/table-make.php';
+
 if (!function_exists('fee_ledger_ensure')) {
 
     function fee_ledger_ensure(PDO $pdo): void
@@ -23,7 +25,7 @@ if (!function_exists('fee_ledger_ensure')) {
         if ($done) {
             return;
         }
-        $pdo->exec("CREATE TABLE IF NOT EXISTS fee_payments (
+        table_make($pdo, "CREATE TABLE IF NOT EXISTS fee_payments (
             id INT AUTO_INCREMENT PRIMARY KEY,
             invoice_id INT NOT NULL,
             amount DECIMAL(14,2) NOT NULL,
@@ -39,7 +41,7 @@ if (!function_exists('fee_ledger_ensure')) {
             void_reason VARCHAR(255) NULL,
             KEY idx_fee_payments_invoice (invoice_id)
         ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci");
-        $pdo->exec("CREATE TABLE IF NOT EXISTS fee_invoice_charges (
+        table_make($pdo, "CREATE TABLE IF NOT EXISTS fee_invoice_charges (
             id INT AUTO_INCREMENT PRIMARY KEY,
             invoice_id INT NOT NULL,
             amount_before DECIMAL(14,2) NOT NULL,
@@ -50,7 +52,7 @@ if (!function_exists('fee_ledger_ensure')) {
             created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
             KEY idx_fee_invoice_charges_invoice (invoice_id)
         ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci");
-        $pdo->exec("CREATE TABLE IF NOT EXISTS parent_fee_notices (
+        table_make($pdo, "CREATE TABLE IF NOT EXISTS parent_fee_notices (
             id INT AUTO_INCREMENT PRIMARY KEY,
             parent_id INT NOT NULL,
             student_id INT NOT NULL,

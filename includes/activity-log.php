@@ -11,6 +11,8 @@
  * Viewed under Settings > Activity Log (super-admin).
  */
 
+require_once __DIR__ . '/table-make.php';
+
 if (!function_exists('activity_log')) {
     define('ACTIVITY_LOG_SKIP_PAGES', '/^(fetch|get|check|search|load|lookup|push|staff-lookup|mark-messages-read|draft)[-_.]|^(class-remarks|bulk-subjects|bulk-teachers|bulk-fees|copy-types|class-move|export|students-export)\.php$/i');
     define('ACTIVITY_LOG_SECRET_FIELDS', '/pass|pwd|token|csrf|otp|secret|pin$|^pin|card|cvv|auth|signature|key$|^meet_link$/i');
@@ -39,7 +41,7 @@ if (!function_exists('activity_log')) {
         }
         $done = true;
         try {
-            $pdo->exec("CREATE TABLE IF NOT EXISTS activity_log (
+            table_make($pdo, "CREATE TABLE IF NOT EXISTS activity_log (
                 id BIGINT AUTO_INCREMENT PRIMARY KEY,
                 portal VARCHAR(20) NOT NULL,
                 user_id INT NULL,

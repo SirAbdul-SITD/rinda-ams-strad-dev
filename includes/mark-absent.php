@@ -14,6 +14,7 @@
  * Pages that only read work without the table; it is made when the first ABS is saved.
  */
 require_once __DIR__ . '/result-class.php';
+require_once __DIR__ . '/table-make.php';
 
 if (!function_exists('absent_ensure')) {
     /** Never call this inside a transaction: making a table would end it. */
@@ -23,7 +24,7 @@ if (!function_exists('absent_ensure')) {
         if ($done) {
             return;
         }
-        $pdo->exec("CREATE TABLE IF NOT EXISTS mark_absences (
+        table_make($pdo, "CREATE TABLE IF NOT EXISTS mark_absences (
             id INT AUTO_INCREMENT PRIMARY KEY,
             student_id INT NOT NULL,
             subject_id INT NOT NULL,

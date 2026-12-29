@@ -9,6 +9,7 @@
  * The pictures are in uploads/payment-slips, closed to the web, and are only sent by slip_file_send() after the page checked who asks.
  */
 require_once __DIR__ . '/fee-pay.php';
+require_once __DIR__ . '/table-make.php';
 
 if (!function_exists('slip_ensure')) {
     /** The most slips of one parent that may wait at the same time, and be sent in one day. */
@@ -26,7 +27,7 @@ if (!function_exists('slip_ensure')) {
             return;
         }
         fee_pay_ensure($pdo); // the lists look for the receipt of a slip too
-        $pdo->exec("CREATE TABLE IF NOT EXISTS fee_payment_slips (
+        table_make($pdo, "CREATE TABLE IF NOT EXISTS fee_payment_slips (
             id INT AUTO_INCREMENT PRIMARY KEY,
             form_key VARCHAR(64) NOT NULL,
             parent_id INT NOT NULL,

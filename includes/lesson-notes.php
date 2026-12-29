@@ -20,6 +20,7 @@
  */
 
 require_once __DIR__ . '/assignments.php'; // asg_subjects, asg_current_term, asg_h
+require_once __DIR__ . '/table-make.php';
 
 if (!function_exists('ln_ensure')) {
     define('LN_STATUSES', ['draft' => 'Draft', 'submitted' => 'Waiting for approval', 'approved' => 'Approved', 'returned' => 'Returned for changes']);
@@ -43,7 +44,7 @@ if (!function_exists('ln_ensure')) {
         if ($done || (($_SESSION['ln_schema_v'] ?? 0) === 1)) {
             return;
         }
-        $pdo->exec("CREATE TABLE IF NOT EXISTS scheme_of_work (
+        table_make($pdo, "CREATE TABLE IF NOT EXISTS scheme_of_work (
             id INT AUTO_INCREMENT PRIMARY KEY,
             class_id INT NOT NULL,
             subject_id INT NOT NULL,
@@ -56,7 +57,7 @@ if (!function_exists('ln_ensure')) {
             updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
             UNIQUE KEY uq_scheme_week (class_id, subject_id, term, week)
         ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci");
-        $pdo->exec("CREATE TABLE IF NOT EXISTS lesson_notes (
+        table_make($pdo, "CREATE TABLE IF NOT EXISTS lesson_notes (
             id INT AUTO_INCREMENT PRIMARY KEY,
             class_id INT NOT NULL,
             subject_id INT NOT NULL,
@@ -82,7 +83,7 @@ if (!function_exists('ln_ensure')) {
             KEY idx_status (status),
             KEY idx_class_subject (class_id, subject_id, term, week)
         ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci");
-        $pdo->exec("CREATE TABLE IF NOT EXISTS lesson_note_reviewers (
+        table_make($pdo, "CREATE TABLE IF NOT EXISTS lesson_note_reviewers (
             staff_id INT NOT NULL PRIMARY KEY,
             added_by INT NULL,
             added_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP

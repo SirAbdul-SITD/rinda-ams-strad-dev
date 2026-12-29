@@ -16,6 +16,7 @@
 
 require_once __DIR__ . '/school-logo.php';
 require_once __DIR__ . '/login-guard.php';
+require_once __DIR__ . '/table-make.php';
 
 if (!function_exists('acct_ensure')) {
     define('ACCT_TABLES', ['staff' => 'staffs', 'parent' => 'parents', 'super-admin' => 'super_admin']);
@@ -28,7 +29,7 @@ if (!function_exists('acct_ensure')) {
         if ($done || (($_SESSION['acct_schema_v'] ?? 0) === 1)) {
             return;
         }
-        $pdo->exec("CREATE TABLE IF NOT EXISTS account_password_resets (
+        table_make($pdo, "CREATE TABLE IF NOT EXISTS account_password_resets (
             id INT AUTO_INCREMENT PRIMARY KEY,
             account_type VARCHAR(20) NOT NULL,
             account_id INT NOT NULL,
