@@ -317,9 +317,7 @@ rinda_ui_menu();
               <label for="teacher">Teacher</label>
               <select id="teacher" class="custom-select" required name="teacher">
                 <option value="">Select teacher…</option>
-                <?php foreach ($teachers as $t): ?>
-                  <option value="<?= (int) $t['id'] ?>"><?= $h(trim(($t['first_name'] ?? '') . ' ' . ($t['last_name'] ?? ''))) ?><?= !empty($t['email']) ? ' — ' . $h($t['email']) : '' ?></option>
-                <?php endforeach; ?>
+                <?php require_once __DIR__ . '/../../includes/teacher-pick.php'; echo teacher_options_email($pdo, $teachers); ?>
               </select>
               <small class="form-text text-muted">If the subject already has a teacher, this replaces them.</small>
             </div>

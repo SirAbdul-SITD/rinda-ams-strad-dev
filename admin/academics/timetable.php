@@ -46,9 +46,7 @@ require __DIR__ . '/../includes/page-top.php';
             <label for="teacher_id">Teacher</label>
             <select class="custom-select" id="teacher_id" name="teacher_id" onchange="this.form.submit()">
               <option value="">Choose a teacher</option>
-              <?php foreach ($teachers as $id => $name): ?>
-                <option value="<?= (int) $id ?>" <?= !$classId && (int) $id === $teacherId ? 'selected' : '' ?>><?= $h($name) ?></option>
-              <?php endforeach; ?>
+              <?php require_once __DIR__ . '/../../includes/teacher-pick.php'; echo teacher_options($pdo, $teachers, $classId ? 0 : $teacherId); ?>
             </select>
           </form>
         </div>

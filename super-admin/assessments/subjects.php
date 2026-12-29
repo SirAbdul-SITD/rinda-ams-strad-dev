@@ -228,12 +228,8 @@ require_once __DIR__ . '/../../includes/subject-teacher.php'; ?>
                         echo '<option value="" selected disabled>No Teacher added Yet!</option>';
                       } else {
                         echo "<option value=''>Select Teacher</option>";
-                        foreach ($teachers as $teacher):
-                          $x = (int) $teacher['id'];
-                          $y = htmlspecialchars($teacher['first_name'] . ' ' . $teacher['last_name'], ENT_QUOTES, 'UTF-8');
-                          $z = htmlspecialchars((string) $teacher['email'], ENT_QUOTES, 'UTF-8');
-                          echo "<option value=$x>$y - $z</option>";
-                        endforeach;
+                        require_once __DIR__ . '/../../includes/teacher-pick.php';
+                        echo teacher_options_email($pdo, $teachers);
                       }
                       ?>
                     </select>

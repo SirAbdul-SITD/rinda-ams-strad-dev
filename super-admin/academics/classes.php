@@ -251,12 +251,8 @@
                         echo '<option value="" selected disabled>No Teacher added Yet!</option>';
                       } else {
                         echo "<option value=''>Select Teacher</option>";
-                        foreach ($teachers as $teacher):
-                          $tid = (int) $teacher['id'];
-                          $tname = (string) $teacher['first_name'] . ' ' . (string) $teacher['last_name'];
-                          $temail = (string) $teacher['email'];
-                          echo "<option value='{$tid}'>" . htmlspecialchars($tname, ENT_QUOTES, 'UTF-8') . " - " . htmlspecialchars($temail, ENT_QUOTES, 'UTF-8') . "</option>";
-                        endforeach;
+                        require_once __DIR__ . '/../../includes/teacher-pick.php';
+                        echo teacher_options_email($pdo, $teachers);
                       }
                       ?>
                     </select>

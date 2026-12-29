@@ -9,6 +9,7 @@ declare(strict_types=1);
 require_once __DIR__ . '/online-classes.php';
 require_once __DIR__ . '/spreadsheet.php';
 require_once dirname(__DIR__) . '/super-admin/includes/dash.php';
+require_once __DIR__ . '/teacher-pick.php';
 
 function oc_n(int $n, string $one, string $many = ''): string
 {
@@ -272,7 +273,7 @@ function oc_ui_form(PDO $pdo, array $viewer, ?array $r): string
     $out .= '<form method="post" class="block" autocomplete="off" id="ocForm">' . sp_token() . '<input type="hidden" name="do" value="save"><input type="hidden" name="id" value="' . $id . '"><div class="block-body pt-4">'
         . ($rest > 0 ? '<fieldset class="form-group"><legend class="col-form-label pt-0">What to change</legend>' . $scope('one', 'Only this class') . $scope('rest', 'This and the following ' . oc_n($rest, 'class', 'classes')) . '</fieldset>' : '')
         . '<div class="form-row"><div class="form-group col-md-6"><label for="oSubject">Class and subject</label><select class="custom-select" id="oSubject" name="subject_id" required>' . oc_ui_options($names, $v['subject_id'], $r ? '' : 'Choose...') . '</select></div>'
-        . ($office ? '<div class="form-group col-md-6"><label for="oTeacher">Teacher</label><select class="custom-select" id="oTeacher" name="teacher_id">' . oc_ui_options($staff, $v['teacher_id'], 'The teacher of the subject') . '</select></div>' : '') . '</div>'
+        . ($office ? '<div class="form-group col-md-6"><label for="oTeacher">Teacher</label><select class="custom-select" id="oTeacher" name="teacher_id">' . '<option value="">The teacher of the subject</option>' . teacher_options($pdo, $staff, (int) $v['teacher_id']) . '</select></div>' : '') . '</div>'
         . '<div class="form-group"><label for="oTitle">Title</label><input class="form-control" id="oTitle" name="title" maxlength="200" required value="' . sp_h($v['title']) . '" placeholder="For example: Fractions, part 2"></div>'
         . '<div class="form-row"><div class="form-group col-6 col-md-4"><label for="oDate">Date</label><input type="date" class="form-control" id="oDate" name="date" required value="' . sp_h($v['date']) . '" min="' . date('Y-m-d') . '"' . $lock . '></div>'
         . '<div class="form-group col-6 col-md-4"><label for="oTime">Starts at</label><input type="time" class="form-control" id="oTime" name="time" required value="' . sp_h($v['time']) . '"' . $lock . '></div>'
