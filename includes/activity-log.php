@@ -210,7 +210,7 @@ if (!function_exists('activity_log')) {
                 return; // empty POSTs from widgets
             }
             $status = http_response_code();
-            if (preg_match('/^\s*\{[^{}]*?"(?:success|status|ok)"\s*:\s*(?:false|"(?:error|danger|failed|fail)")|^\s*\{[^{}]*?"message"\s*:\s*"Nothing was changed/', $start) || array_diff_assoc(activity_log_errors(), $before) || activity_log_refused_here()) {
+            if (preg_match('/^\s*\{[^{}]*?"(?:success|status|ok)"\s*:\s*(?:false|"(?:error|danger|failed|fail)")|^\s*\{[^{}]*?"message"\s*:\s*"Nothing was changed/', $start) || array_diff_assoc(activity_log_errors(), $before) || activity_log_refused_here() || !empty($GLOBALS['activity_refused'])) {
                 $summary = 'result=not saved, ' . $summary;
             }
             activity_log($pdo, $portal, $uid, $name !== '' ? $name : null, 'Form submitted', $page, $summary, is_int($status) ? $status : null);

@@ -256,7 +256,7 @@ rinda_ui_menu();
             <h3 class="page-title">Hostel Membership</h3>
             <p class="text-muted mb-0">
               Students currently allocated to hostels for <?= htmlspecialchars((string) $curr_session, ENT_QUOTES, 'UTF-8') ?>
-              &middot; Term <?= (int) $term ?>
+              &middot; <?= (int) $term ? 'Term ' . (int) $term : 'No term chosen yet' ?>
             </p>
           </div>
           <div class="col-auto">

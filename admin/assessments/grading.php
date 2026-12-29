@@ -4,6 +4,7 @@
 require_once '../settings.php';
 require_once __DIR__ . '/../../includes/admin-permissions.php';
 if (!admin_can($pdo, 'grading')) {
+    $GLOBALS['activity_refused'] = true;
     $_SESSION['assess_flash'] = 'Changing grading is not allowed for admins. Ask the super admin to allow it in Settings > Permissions.';
     header('Location: index.php');
     exit;

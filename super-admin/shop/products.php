@@ -622,7 +622,7 @@
           displayPopup(r.message, r.success);
           if (r.success) { $(modal).modal('hide'); setTimeout(function () { location.reload(); }, 1000); }
         })
-        .fail(function () { displayPopup('Could not reach the server. Please try again.', false); });
+        .fail(function (x) { if (!x.getResponseHeader('X-Rinda-Demo')) displayPopup((x.responseJSON && x.responseJSON.message) || 'Could not reach the server. Please try again.', false); });
     }
     document.getElementById('addProductBtn').addEventListener('click', function () {
       sendProduct('add_product.php', new FormData(document.getElementById('addProductForm')), '#addModel');

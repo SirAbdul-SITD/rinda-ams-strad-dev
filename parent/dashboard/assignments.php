@@ -29,7 +29,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     } else {
         try {
             if (($_POST['action'] ?? '') === 'unsubmit') {
-                hw_take_back($pdo, $row, (int) $child['id'], $hwSeen);
+                hw_take_back($pdo, $row, (int) $child['id'], $hwSeen, true);
                 $flash = ['success', 'Removed what you handed in for ' . $child['firstName'] . '.'];
             } else {
                 hw_hand_in($pdo, $row, (int) $child['id'], (int) $user_id, ['files' => hw_uploads(), 'order' => is_string($_POST['order'] ?? null) ? $_POST['order'] : '', 'note' => $note, 'seen' => $hwSeen]);
@@ -122,11 +122,11 @@ $fmt = fn($n) => rtrim(rtrim(number_format((float) $n, 2, '.', ''), '0'), '.');
                       $hid = '<input type="hidden" name="seen" value="' . hw_seen($sub, $files) . '"><input type="hidden" name="csrf_token" value="' . $h($csrf) . '"><input type="hidden" name="id" value="' . (int) $a['id'] . '"><input type="hidden" name="student_id" value="' . (int) $k['id'] . '"><input type="hidden" name="show" value="' . $h($show) . '">'; ?>
                       <?php if ($a['sub_id']): ?>
                         <div class="small mt-2 p-2 border rounded">
-                          <span class="fe fe-check-circle text-success mr-1"></span>Handed in <?= $h(date('j M Y, H:i', strtotime((string) $a['sub_at']))) ?>:
+                          <span class="fe fe-check-circle text-success mr-1"></span>Handed in <?= $h(date('j M Y, g:ia', strtotime((string) $a['sub_at']))) ?>:
                           <a href="assignment-file.php?id=<?= (int) $a['id'] ?>&amp;student=<?= (int) $k['id'] ?>" target="_blank" rel="noopener"><?= $h(hw_files_words($files)) ?></a>
                           <?= $a['sub_note'] ? '<div class="text-muted mt-1">Your note: ' . $h($a['sub_note']) . '</div>' : '' ?>
                           <?php if (!$locked): ?>
-                            <form method="post" action="<?= $to ?>" class="d-inline ml-2" onsubmit="return confirm('<?= $a['sub_name'] === 'Typed answer.txt' ? 'Remove this typed answer? It will be deleted and cannot be brought back.' : (count($files) > 1 ? 'Remove these ' . count($files) . ' photos? The teacher will no longer see them. To change only one, use Change what was handed in.' : 'Remove what you handed in?') ?>')"><?= $hid ?><button class="btn btn-link btn-sm p-0 text-danger" name="action" value="unsubmit">Remove</button></form>
+                            <form method="post" action="<?= $to ?>" class="d-inline ml-2" onsubmit="return confirm('<?= $a['sub_name'] === 'Typed answer.txt' ? (hw_ready($pdo) ? 'Remove this typed answer? The teacher will no longer see it. Your child keeps it as a draft and can hand it in again.' : 'Remove this typed answer? It will be deleted and cannot be brought back.') : (count($files) > 1 ? 'Remove these ' . count($files) . ' photos? The teacher will no longer see them. To change only one, use Change what was handed in.' : 'Remove what you handed in?') ?>')"><?= $hid ?><button class="btn btn-link btn-sm p-0 text-danger" name="action" value="unsubmit">Remove</button></form>
                           <?php endif; ?>
                         </div>
                       <?php endif; ?>
@@ -136,7 +136,7 @@ $fmt = fn($n) => rtrim(rtrim(number_format((float) $n, 2, '.', ''), '0'), '.');
                           <form method="post" action="<?= $to ?>" enctype="multipart/form-data" class="mt-2">
                             <?= $hid ?><input type="hidden" name="action" value="submit">
                             <div class="mb-1"><strong>Photos of <?= $h($k['firstName']) ?>'s work</strong></div>
-                            <?= hw_photos_field($files, $photo) ?>
+                            <?= hw_photos_field($files, $photo, hw_ready($pdo) ? HW_MAX_PHOTOS : 1) ?>
                             <div class="form-group mb-2"><input class="form-control form-control-sm" name="note" maxlength="500" value="<?= $h($said['note'] ?? '') ?>" placeholder="Note for the teacher (optional)" aria-label="Note for the teacher"></div>
                             <button class="btn btn-primary"><span class="fe fe-upload mr-1"></span>Hand in</button>
                             <p class="small text-muted mt-2 mb-0">You can change it until it is marked.</p>

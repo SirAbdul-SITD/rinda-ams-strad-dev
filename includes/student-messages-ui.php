@@ -343,7 +343,7 @@ function smsg_office_talk(PDO $pdo, array $viewer): string
     $st->execute([$tid]);
     $teacher = $st->fetchColumn() ?: 'a former teacher';
     $name = $s ? trim($s['firstName'] . ' ' . $s['lastName']) : 'Former student';
-    sp_log($pdo, $viewer, 'Read a student conversation', "student #$sid with $teacher (staff #$tid)");
+    sp_log($pdo, $viewer, 'Read a student conversation', "student #$sid with staff #$tid");
     $pins = $s && (int) $s['status'] === 1 && in_array((int) $s['class_id'], sp_classes($pdo), true);
     return '<div class="phead"><div><h1 class="page-title">' . sp_h($name) . ' and ' . sp_h($teacher) . '</h1><p>' . sp_h(trim(($s['class'] ?? '') . ' · ' . ($s['admission_no'] ?? ''), ' ·')) . '</p></div><div class="phead-actions"><a class="btn btn-secondary" href="' . sp_h($back) . '">Back to the list</a>'
         . ($viewer['kind'] === 'admin' && $tid === $viewer['id'] ? '<a class="btn btn-primary" href="' . sp_h($viewer['self']) . '?student=' . $sid . '">Answer</a>' : '')

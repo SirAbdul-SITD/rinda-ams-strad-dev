@@ -173,7 +173,7 @@ if (!function_exists('parent_child_search')) {
         fetch((opts.url || 'search-children.php') + '?q=' + encodeURIComponent(q) + (opts.more ? opts.more() : ''), { credentials: 'same-origin', headers: { 'Accept': 'application/json', 'X-Requested-With': 'XMLHttpRequest' } }).then(function (r) { if (!r.ok) { throw 0; } return r.json(); }).then(function (r) {
           if (mine !== turn) { return; }
           found = q;
-          note(r.children.length ? '' : 'No child found. Check the spelling, or try the admission number.');
+          note(r.children.length ? '' : opts.none && opts.none() || 'No child found. Check the spelling, or try the admission number.');
           r.children.forEach(function (k) {
             var b = document.createElement('button'), s = document.createElement('span'), n = document.createElement('strong'), m = document.createElement('small');
             b.type = 'button'; n.textContent = k.name; m.textContent = (opts.text || rindaChildText)(k); s.append(n, m); b.append(s);

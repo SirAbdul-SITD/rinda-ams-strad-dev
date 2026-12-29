@@ -39,7 +39,7 @@ return static function (DemoBuilder $d): void {
             }
             foreach ($ids as $i => $person) {
                 if (($i * 7 + (int) $n['id']) % 10 < ($audience === 'parents' ? 6 : 8)) {
-                    $at = strtotime($n['date_posted']) + 600 + ($i * 7919) % 170000;
+                    $at = strtotime($n['date_posted']) + 600 + ($i * 7919) % max(60, min(170000, $d->now->getTimestamp() - strtotime($n['date_posted']) - 600));
                     $reads[] = ['notice_id' => $n['id'], 'who' => $audience === 'parents' ? 'parent' : 'staff', 'user_id' => $person, 'read_at' => date('Y-m-d H:i:s', min($at, $d->now->getTimestamp()))];
                 }
             }

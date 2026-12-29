@@ -148,7 +148,7 @@ $item = static function (array $a, string $group) use ($pdo, $user_id, $said, $f
       </div>
       <div data-how="file">
         <?php if ($noFiles): ?><p class="text-muted">Files cannot be uploaded in the demo. Type an answer to try it.</p><?php endif; ?>
-        <?= hw_photos_field($files, 'homework-file.php?id=' . $id . '&mine=1&photo=') ?>
+        <?= hw_photos_field($files, 'homework-file.php?id=' . $id . '&mine=1&photo=', hw_ready($pdo) ? HW_MAX_PHOTOS : 1) ?>
         <div class="form-group"><label for="note<?= $id ?>">Note for your teacher <span class="text-muted">(optional)</span></label><input class="form-control" id="note<?= $id ?>" name="note" maxlength="500" value="<?= sp_h($kept['note'] ?? '') ?>"></div>
       </div>
       <div class="form-group" data-how="type"><label for="answer<?= $id ?>">Your answer</label>

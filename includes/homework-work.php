@@ -416,7 +416,7 @@ function hw_draft_save(PDO $pdo, array $row, int $studentId, string $text, strin
 // ---------- On the page ----------
 
 /** The boxes to take and choose photos (ui/homework.js). $have: hw_files() of what is handed in; its photos can stay, move or go. $src: address of photo n of it, without the number. */
-function hw_photos_field(array $have, string $src): string
+function hw_photos_field(array $have, string $src, int $max = HW_MAX_PHOTOS): string
 {
     $most = upload_most(ASG_MAX_BYTES);
     $post = trim((string) ini_get('post_max_size'));
@@ -425,11 +425,11 @@ function hw_photos_field(array $have, string $src): string
     foreach (array_filter($have, static fn($f) => hw_is_photo($f['path'])) as $i => $f) {
         $list .= '<li data-key="k' . $i . '" data-src="' . asg_h($src . ($i + 1)) . '" data-name="' . asg_h($f['name']) . '"></li>';
     }
-    return '<div class="hwp"' . upload_attrs(ASG_MAX_BYTES) . ' data-all="' . ($all > 0 ? $all : 0) . '" data-photos="' . HW_MAX_PHOTOS . '">'
+    return '<div class="hwp"' . upload_attrs(ASG_MAX_BYTES) . ' data-all="' . ($all > 0 ? $all : 0) . '" data-photos="' . $max . '">'
         . '<ol class="hwp-list" aria-label="Photos to hand in">' . $list . '</ol>'
         . '<div class="hwp-pick"><label class="btn btn-secondary hwp-camera" hidden><i class="fe fe-camera" aria-hidden="true"></i> <span>Take a photo</span><input type="file" class="sr-only" accept="image/*" capture="environment"></label>'
         . '<label class="btn btn-secondary"><i class="fe fe-image" aria-hidden="true"></i> <span>Choose photos or a file</span><input type="file" class="sr-only" name="photos[]" multiple accept="image/*,.pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt"></label></div>'
-        . '<p class="hwp-said" role="status">Up to ' . HW_MAX_PHOTOS . ' photos, or one PDF or document of up to ' . asg_h(upload_words($most)) . '. Big photos are made smaller by themselves.</p>'
+        . '<p class="hwp-said" role="status">' . ($max > 1 ? "Up to $max photos" : 'One photo') . ', or one PDF or document of up to ' . asg_h(upload_words($most)) . '. Big photos are made smaller by themselves.</p>'
         . '<input type="hidden" name="order" value=""></div>';
 }
 

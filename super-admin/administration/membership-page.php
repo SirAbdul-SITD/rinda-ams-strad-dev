@@ -154,7 +154,7 @@ rinda_ui_menu();
           <div class="col">
             <h3 class="page-title"><?= $h($cfg['title']) ?></h3>
             <p class="text-muted mb-0">
-              Students enrolled in <?= $h($cfg['service']) ?> for <?= $h($curr_session) ?> &middot; Term <?= (int) $term ?>
+              Students enrolled in <?= $h($cfg['service']) ?> for <?= $h($curr_session) ?> &middot; <?= (int) $term ? 'Term ' . (int) $term : 'No term chosen yet' ?>
             </p>
           </div>
           <div class="col-auto">

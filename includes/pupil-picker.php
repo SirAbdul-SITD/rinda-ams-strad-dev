@@ -102,7 +102,7 @@ if (!function_exists('pupil_search')) {
     input.addEventListener('input', function () { if (select.value) { set(null); } }); // typing again takes the choice back
     input.addEventListener('focus', function () { if (select.value) { input.select(); } });
     rindaChildSearch(input, list, function (k) { set(k); input.value = k.name + ' (' + text(k) + ')'; input.focus(); },
-      { url: '../search-pupils.php', text: text, enter: true, chosen: function () { return select.value !== ''; }, more: function () { return box.dataset.only ? '&only=' + encodeURIComponent(box.dataset.only) : ''; } });
+      { url: '../search-pupils.php', text: text, enter: true, chosen: function () { return select.value !== ''; }, more: function () { return box.dataset.only ? '&only=' + encodeURIComponent(box.dataset.only) : ''; }, none: function () { return box.dataset.only === 'no-islamiyyah' ? 'No child found. Children who already have an Islamiyyah class are not shown. Otherwise check the spelling, or try the admission number.' : ''; } });
     if (input.form) { input.form.addEventListener('reset', function () { setTimeout(function () { set(null); }); }); }
     check();
   });

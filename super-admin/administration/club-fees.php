@@ -85,7 +85,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             . club_money((float) array_sum(array_column($r['made'], 'amount'))) . '.' . $leftText . ($mail ? ' Parents are being emailed now.' : ''));
     } catch (PDOException $e) {
         error_log('club-fees: ' . $e->getMessage());
-        $back('danger', 'Nothing was saved. Please try again.');
+        $back('danger', 'Nothing was saved. Please try again. If it happens again, the main super admin should run Settings > Database update.');
     } catch (RuntimeException $e) {
         $back('warning', $e->getMessage());
     }

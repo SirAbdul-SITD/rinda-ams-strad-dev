@@ -48,7 +48,7 @@ if (!$orders) {
     echo '<section class="block">' . ($q !== '' ? ui_empty('No orders found', 'Nothing here fits "' . $q . '". Try the order number, the name of the parent or a product.', 'search')
         : ui_empty($show === 'Cancelled' ? 'No cancelled orders' : 'No orders yet', $show === 'Cancelled' ? 'Orders that you or a parent cancel are listed here.' : 'When a parent orders something in the store, it is listed here.', 'shopping-bag')) . '</section>';
 } else { ?>
-  <table class="table border table-hover bg-white sum-wrap" id="ordersTable" data-title="Parent" data-sum="Things,Total,Status">
+  <table class="table border table-hover bg-white sum-wrap" id="ordersTable" data-title="Parent" data-sum="<?= bursar_active() ? 'Things,Total,Payment' : 'Things,Total,Status' ?>">
     <thead><tr><th>Order</th><th>Parent</th><th>Things</th><th>Total</th><th>Payment</th><th>Status</th><th>Action</th></tr></thead>
     <tbody>
       <?php foreach ($orders as $o): $id = (int) $o['id']; $x = $extra[$id] ?? ['note' => '', 'cancelled_by' => '', 'cancelled_at' => null]; $unpaid = shop_payment_unpaid($o['payment']); ?>

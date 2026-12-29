@@ -52,7 +52,7 @@ foreach ($q('SELECT DISTINCT session, term FROM fees_invoices i WHERE ' . fee_in
 }
 $all = $withInvoices;
 foreach (array_unique(array_merge(array_map('strval', $sessions ?? []), [$currSession])) as $yr) {
-    if ($yr === '') {
+    if ($yr === '' || ($currSession !== '' && strcmp($yr, $currSession) > 0)) { // a later year shows once it has invoices
         continue;
     }
     foreach ([1, 2, 3] as $tn) {

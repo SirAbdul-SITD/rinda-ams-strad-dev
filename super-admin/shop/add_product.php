@@ -29,7 +29,7 @@ try {
 if ($sizes && $sizes['rows']) { // the stock is the sum of the sizes
     $quantity = array_sum(array_column($sizes['rows'], 2));
     if (!shop_tables_ensure($pdo)) {
-        product_reply(false, 'Sizes cannot be saved right now. Please try again.');
+        product_reply(false, 'Sizes cannot be saved yet. The main super admin should run Settings > Database update.');
     }
 }
 if ($name === '' || $category <= 0 || !is_numeric($price) || $price < 0 || !is_numeric($quantity) || $quantity < 0) {

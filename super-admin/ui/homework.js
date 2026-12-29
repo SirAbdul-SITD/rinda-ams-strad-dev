@@ -218,7 +218,7 @@
       if (how() === "file" && !p.ok()) { e.preventDefault(); e.stopImmediatePropagation(); return; }
       if (e.defaultPrevented) return;
       if (d) d.stop();
-      setTimeout(function () { button.disabled = true; }, 0);
+      setTimeout(function () { if (e.defaultPrevented) { if (d) d.go(); return; } button.disabled = true; }, 0);
     });
     window.addEventListener("pageshow", function (e) { if (e.persisted && d) d.go(); look(); });
     look();

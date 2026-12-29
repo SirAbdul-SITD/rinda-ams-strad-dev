@@ -55,7 +55,7 @@ $page_light = true; // see includes/head.php
             error_log('parent dashboard homework: ' . $e->getMessage());
         }
         $unread = (int) (ui_counts()['messages'] ?? 0); // the same count as the menu and the bell
-        $money = fn($v) => '₦' . number_format((float) $v, 0);
+        $money = fn($v) => '₦' . number_format((float) $v, fmod(round((float) $v, 2), 1) != 0 ? 2 : 0);
         $first = trim(explode(' ', trim((string) $full_name))[0]);
 
         echo ui_hero(ui_greeting() . ', ' . $first, date('l, j F Y') . ' · ' . dash_term_label((int) ($term ?? 1), (string) ($curr_session ?? '')),
