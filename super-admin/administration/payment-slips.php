@@ -191,8 +191,8 @@ rinda_ui_menu();
       <?php else: ?>
         <?php if (!$lines): ?>
           <section class="block"><div class="empty"><span class="empty-ico"><i class="fe fe-check" aria-hidden="true"></i></span><h3><?= $children ? 'This family owes nothing' : 'No child is linked to this parent' ?></h3>
-            <p><?= $children ? 'Rinda cannot keep money for later. Create the next invoice first and open this slip again, or tell the parent below why it is not accepted.' : 'Link the children to the parent first, and then open this slip again.' ?></p>
-            <a class="btn btn-secondary" href="<?= $children ? 'create-invoices.php' : '../academics/parents.php' ?>"><?= $children ? 'Create invoices' : 'Open Parents' ?></a></div></section>
+            <p><?= $children ? 'Rinda cannot keep money for later. Create the next invoice first and open this slip again, or tell the parent below why it is not accepted.' : (bursar_active() ? 'Ask the school office to link the children to the parent, and then open this slip again.' : 'Link the children to the parent first, and then open this slip again.') ?></p>
+            <?php if ($children || !bursar_active()): ?><a class="btn btn-secondary" href="<?= $children ? 'create-invoices.php' : '../academics/parents.php' ?>"><?= $children ? 'Create invoices' : 'Open Parents' ?></a><?php endif; ?></div></section>
         <?php else: ?>
         <form method="post" action="<?= $h($self) ?>" id="familyForm" novalidate>
           <input type="hidden" name="csrf_token" value="<?= $h($_SESSION['csrf_token'] ?? '') ?>">
