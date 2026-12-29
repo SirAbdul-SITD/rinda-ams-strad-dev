@@ -436,7 +436,7 @@ function areg_reasons_html(array $r): string
 /** A file that opens in Excel. */
 function areg_excel(PDO $pdo, array $viewer, array $r, array $period): void
 {
-    require_once __DIR__ . '/spreadsheet.php';
+    require_once __DIR__ . '/sheet-excel.php';
     $school = (string) ($GLOBALS['SCH']['name'] ?? $GLOBALS['school_name'] ?? '');
     $sums = ['Present', 'Late', 'Absent', 'Excused', 'Percent'];
     $months = $period['term'] ? areg_months($r) : [];
@@ -490,11 +490,12 @@ function areg_excel(PDO $pdo, array $viewer, array $r, array $period): void
         $rows[] = [];
         $rows[] = ['', 'Reasons', 'Date', 'Mark', 'Reason'];
         foreach ($list as [$d, $name, $state, $why]) {
-            $rows[] = ['', $name, $d, $state, $why];
+            $rows[] = ['', $name, sheet_day((string) $d), $state, $why];
         }
     }
     sp_log($pdo, $viewer, 'Attendance register downloaded', $r['class'] . ', ' . $period['name']);
-    sheet_download('Attendance register ' . $r['class'] . ' ' . $period['name'] . '.csv', [$school !== '' ? $school : 'Attendance register'], $rows);
+    sheet_excel('Attendance register ' . $r['class'] . ' ' . $period['name'] . '.xlsx', $rows[4], array_slice($rows, 5),
+        array_merge([[$school !== '' ? $school : 'Attendance register']], array_slice($rows, 0, 4))); // the class, the teacher and the days above the heading
 }
 
 /** The register on paper: A4 on its side, with the heading on every page. */

@@ -251,6 +251,8 @@ $next = date('Y-m', strtotime("$first +1 month"));
                 <h6 class="dropdown-header">Downloads</h6>
                 <a class="dropdown-item" href="payroll-export.php?type=bank&pending=1&month=<?= $h($month) ?>">Bank transfer schedule (unpaid)</a>
                 <a class="dropdown-item" href="payroll-export.php?type=bank&month=<?= $h($month) ?>">Bank transfer schedule (all)</a>
+                <a class="dropdown-item" href="payroll-export.php?type=bank&pending=1&file=csv&month=<?= $h($month) ?>">File for the bank's website, unpaid (CSV)</a>
+                <a class="dropdown-item" href="payroll-export.php?type=bank&file=csv&month=<?= $h($month) ?>">File for the bank's website, all (CSV)</a>
                 <a class="dropdown-item" href="payroll-export.php?type=pension&month=<?= $h($month) ?>">Pension schedule</a>
                 <a class="dropdown-item" href="payroll-export.php?type=paye&month=<?= $h($month) ?>">PAYE schedule</a>
                 <a class="dropdown-item" href="payroll-export.php?type=register&month=<?= $h($month) ?>">Payroll register</a>

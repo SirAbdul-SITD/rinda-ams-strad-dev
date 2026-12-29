@@ -96,7 +96,7 @@ return [
             ['label' => 'Requests from parents', 'href' => 'academics/parent-requests.php', 'icon' => 'user-plus'],
             ['label' => 'Parent sign-in slips', 'href' => 'academics/parent-slips.php', 'icon' => 'key'],
             ['label' => 'ID Cards', 'href' => 'academics/id-cards.php', 'icon' => 'credit-card'],
-            ['label' => 'Import Students', 'href' => 'academics/import-students.php', 'icon' => 'upload'],
+            ['label' => 'Import Students', 'href' => 'academics/import-students.php', 'icon' => 'upload', 'match' => ['academics/student-imports.php']],
             ['heading' => 'Classes'],
             ['label' => 'Classes', 'href' => 'academics/classes.php', 'icon' => 'home'],
             ['label' => 'Sections', 'href' => 'academics/section.php', 'icon' => 'copy'],

@@ -1,28 +1,21 @@
 <?php
 /*
- * Streams rows as a CSV download (opens directly in Excel / Google Sheets).
- * Used by the HR payroll and penalty reports; needs no extra libraries.
+ * Sends a payroll or penalty report as an Excel file (.xlsx): amounts can be added up and dates are real dates.
+ * $kinds: [column number => 'money', 'whole', 'day' or 'time']; the other columns are text.
  */
-require_once __DIR__ . '/../../includes/spreadsheet.php';
+require_once __DIR__ . '/../../includes/sheet-excel.php';
 
-function send_csv_report(string $filename, array $headers, array $rows, ?array $totals = null): void
+function send_sheet_report(string $filename, array $headers, array $rows, ?array $totals = null, array $kinds = []): void
 {
-    header('Content-Type: text/csv; charset=utf-8');
-    header('Content-Disposition: attachment; filename="' . $filename . '"');
-    header('Cache-Control: max-age=0');
-
-    $out = fopen('php://output', 'w');
-    fwrite($out, "\xEF\xBB\xBF"); // UTF-8 BOM so Excel shows ₦ and names correctly
-    fputcsv($out, $headers);
-    foreach ($rows as $row) {
-        // Names and descriptions are typed by people: sheet_cell() stops Excel running one as a formula.
-        fputcsv($out, array_map('sheet_cell', array_values($row)));
+    $lines = [];
+    foreach ($totals !== null ? array_merge($rows, [$totals]) : $rows as $row) {
+        $row = array_values($row);
+        foreach ($kinds as $i => $kind) {
+            $row[$i] = $kind === 'day' ? sheet_day($row[$i]) : ($kind === 'time' ? sheet_time($row[$i]) : sheet_number($row[$i], $kind === 'whole'));
+        }
+        $lines[] = $row;
     }
-    if ($totals !== null) {
-        fputcsv($out, $totals);
-    }
-    fclose($out);
-    exit;
+    sheet_excel($filename, $headers, $lines);
 }
 
 /** "2025-01" from <input type="month">, or null if it is not a valid month. */

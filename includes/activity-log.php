@@ -36,7 +36,7 @@ if (!function_exists('activity_log')) {
     function activity_log_ensure(PDO $pdo): void
     {
         static $done = false;
-        if ($done) {
+        if ($done || $pdo->inTransaction()) { // making a table would end the transaction and save it
             return;
         }
         $done = true;
@@ -141,6 +141,9 @@ if (!function_exists('activity_log')) {
         $post = $_POST;
         $files = $_FILES;
         register_shutdown_function(static function () use ($portal, $pdo, $page, $post, $files): void {
+            if ($pdo->inTransaction()) { // the page stopped halfway (time limit, error): half of its work must not be saved with this line
+                $pdo->rollBack();
+            }
             $uid = isset($_SESSION['user_id']) ? (int) $_SESSION['user_id'] : null;
             $name = trim(($_SESSION['first_name'] ?? '') . ' ' . ($_SESSION['last_name'] ?? ''));
             $summary = activity_log_summarise($post, $files);
@@ -194,6 +197,7 @@ if (!function_exists('activity_log')) {
             'Class remarks saved' => 'Wrote result remarks',
             'Service payment recorded' => 'Recorded a payment', 'Service payment cancelled' => 'Cancelled a payment',
             'Moved to another class' => 'Moved students to a class',
+            'Students imported' => 'Imported students', 'Student import undone' => 'Undid a student import',
             'Parent changed own details' => 'Changed their own details', 'Parent changed own email address' => 'Changed their own email address', 'Parent asked to link a child' => 'Asked to link a child', 'Parent request accepted' => 'Accepted the request of a parent', 'Parent request declined' => 'Declined the request of a parent'];
         if (!in_array($action, ['Form submitted', 'create', 'update', 'delete'], true)) {
             return $named[$action] ?? $action;
@@ -205,6 +209,7 @@ if (!function_exists('activity_log')) {
             'print', 'staff', 'edit_staff', 'update-invoice-status', 'invoice', 'fee-payment', 'family-payment', 'family-receipt', 'debtors', 'payment-slips', 'change_invoice_status', 'invoice-reminder', 'other-income-save', 'delete-expense', 'cancel-invoice', 'bill-students', 'parent-slips', 'steps',
              'service-payment',
              'parent-requests',
+             'import-students', 'student-imports',
             'bulk-subjects', 'bulk-teachers', 'copy-types', 'bulk-fees',
              'application-interview', 'application-photo'];
         if ($action === 'Form submitted' && (in_array($file, $quiet, true) || ($status !== null && $status >= 400))) {
