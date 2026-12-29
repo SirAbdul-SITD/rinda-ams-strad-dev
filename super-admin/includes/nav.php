@@ -54,7 +54,7 @@ return [
             ['label' => 'Other Income', 'href' => 'administration/other-income.php', 'icon' => 'trending-up'],
             ['heading' => 'School'],
             ['label' => 'Academic Calendar', 'href' => 'administration/calendar.php', 'icon' => 'calendar'],
-            ['label' => 'Notice Board', 'href' => 'administration/notice-board.php', 'icon' => 'bell'],
+            ['label' => 'Notice Board', 'href' => 'administration/notice-board.php', 'icon' => 'bell', 'match' => ['administration/notice-readers.php']],
             ['heading' => 'Services'],
             ['label' => 'Hostel', 'icon' => 'home', 'children' => [
                 ['label' => 'Hostels', 'href' => 'administration/hostel.php'],

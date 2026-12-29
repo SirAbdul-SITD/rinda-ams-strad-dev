@@ -15,6 +15,7 @@
  *       'force' => false,                   // send SMS even if the balance looks too low
  *       'no_inbox' => false,                // resends: don't copy into the portal inbox again
  *       'resend_of' => 0,
+ *       'on_log' => null,                   // function (message_log id, how many people), called before it goes out
  *       'class_ids' / 'child_classes' / 'child_ids' => which children are named (message-children.php)
  *   ], ['type' => 'super-admin', 'id' => 1, 'name' => '...'], $SCH);
  *   // ['ok' => bool, 'message' => string, 'log_id' => int, 'code' => '' | 'low_balance']
@@ -486,6 +487,9 @@ if (!function_exists('msg_dispatch')) {
             }
         } catch (PDOException $e) {
             error_log('msg_dispatch log: ' . $e->getMessage());
+        }
+        if (is_callable($r['on_log'] ?? null)) { // the caller keeps which message this is, before anybody can open it
+            $r['on_log']($logId, count($people));
         }
 
         // Portal inboxes

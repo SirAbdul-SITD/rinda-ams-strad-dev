@@ -21,5 +21,29 @@ return static function (DemoBuilder $d): void {
     $add('parent', $d->demoParent, 'child_linked', 'demo', 'A child was added to your account', $name($me) . ' is now in your account.', 'dashboard/students.php', 4000, true);
     $add('staff', $d->demoStaff, 'duty', 'demo', 'New subject', 'You now teach a new subject. See your subjects.', ['staffs' => 'academics/subjects.php'], 300);
     $d->insert('app_notices', $rows);
+    // Who opened the notices of the last weeks (Notice Board > Read by); the older ones say "not known"
+    $since = $d->now->modify('-14 days')->format('Y-m-d 00:00:00');
+    $d->insert('app_settings', [['name' => 'notice_reads_since', 'value' => $since]]);
+    $sends = $reads = [];
+    $st = $d->pdo->prepare('SELECT id, parents, staffs, posted_by, date_posted FROM `' . DEMO_NEW . 'notices` WHERE event_id IS NULL AND date_posted >= ? ORDER BY id');
+    $st->execute([$since]);
+    $all = ['parents' => 'SELECT id FROM `' . DEMO_NEW . 'parents` WHERE COALESCE(status, 1) = 1', 'staff' => 'SELECT id FROM `' . DEMO_NEW . 'staffs` WHERE status = 1 AND (privilege = 3 OR admin = 1)'];
+    foreach ($st->fetchAll(PDO::FETCH_ASSOC) as $n) {
+        foreach (['parents' => 'parents', 'staff' => 'staffs'] as $audience => $column) {
+            if (!$n[$column]) {
+                continue;
+            }
+            $ids = $d->pdo->query($all[$audience])->fetchAll(PDO::FETCH_COLUMN);
+            $sends[] = ['notice_id' => $n['id'], 'audience' => $audience, 'seq' => 1, 'people' => count($ids), 'ways' => 'email', 'sent_by' => $n['posted_by'], 'sent_at' => $n['date_posted'], 'result' => 'ok'];
+            foreach ($ids as $i => $person) {
+                if (($i * 7 + (int) $n['id']) % 10 < ($audience === 'parents' ? 6 : 8)) {
+                    $at = strtotime($n['date_posted']) + 600 + ($i * 7919) % 170000;
+                    $reads[] = ['notice_id' => $n['id'], 'who' => $audience === 'parents' ? 'parent' : 'staff', 'user_id' => $person, 'read_at' => date('Y-m-d H:i:s', min($at, $d->now->getTimestamp()))];
+                }
+            }
+        }
+    }
+    $d->insert('notice_sends', $sends);
+    $d->insert('notice_reads', $reads);
     $d->pdo->exec('UPDATE `' . DEMO_NEW . 'app_notices` SET created_at = (SELECT MAX(asked_at) FROM `' . DEMO_NEW . "library_loans` WHERE status = 'asked') WHERE kind = 'library_ask'");
 };

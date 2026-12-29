@@ -58,7 +58,7 @@ try {
         }
     };
 
-    require_once __DIR__ . '/../../includes/message-send.php';
+    require_once __DIR__ . '/../../includes/notice-reads.php';
     $now = static function (int $id) use ($pdo): array {
         $st = $pdo->prepare('SELECT title, content, start_date, end_date, students, parents, staffs FROM notices WHERE id = ?');
         $st->execute([$id]);
@@ -143,6 +143,8 @@ try {
                 $req = ['audience' => $audience, 'ids' => null, 'subject' => $subject, 'body' => $content,
                         'channels' => $channels, 'sms_style' => 'short', 'no_inbox' => !$inbox,
                         'push' => ['School notice', 'There is a new notice from the school. Open the app to read it.', 'school_notice']];
+                // Which message it is, so that opening it counts as reading the notice (includes/notice-reads.php)
+                $req['on_log'] = notice_send_note($pdo, $id, $audience, $channels, $sender['name'], $inbox);
                 $res = msg_dispatch($pdo, $req, $sender, $SCH);
                 if (!$res['ok'] && $res['code'] === 'low_balance') {
                     // Not enough SMS credit: send everything else, and say so.
@@ -220,6 +222,7 @@ try {
         exit;
     }
 
+    notice_reads_ensure($pdo); // before the notice, so that its readers are known from the start
     // Prepare SQL insert
     $stmt = $pdo->prepare("
         INSERT INTO notices (
@@ -253,6 +256,7 @@ try {
     ]);
 
     $newId = (int) $pdo->lastInsertId();
+    notice_reads_forget($pdo, $newId); // an older database can give the number of a deleted notice again
     $forStudents($newId);
     if (!$over) { // parents and staff get it in their inbox, below
         msg_tell_school($pdo, 'school_notice', array_intersect(['students'], $to($now($newId))), 'School notice', [trim($subject . ': ' . $content), $newText], 'notice' . $newId);

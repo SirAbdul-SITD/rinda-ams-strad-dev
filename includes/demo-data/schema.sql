@@ -1628,6 +1628,31 @@ CREATE TABLE `notice_board` (
   KEY `event_id` (`event_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
+CREATE TABLE `notice_reads` (
+  `notice_id` int(11) NOT NULL,
+  `who` varchar(10) NOT NULL,
+  `user_id` int(11) NOT NULL,
+  `read_at` datetime NOT NULL,
+  PRIMARY KEY (`notice_id`,`who`,`user_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+CREATE TABLE `notice_sends` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `notice_id` int(11) NOT NULL,
+  `audience` varchar(10) NOT NULL,
+  `seq` int(11) NOT NULL,
+  `whom` varchar(10) NOT NULL DEFAULT 'all',
+  `people` int(11) NOT NULL DEFAULT 0,
+  `ways` varchar(60) NOT NULL DEFAULT '',
+  `log_id` int(11) DEFAULT NULL,
+  `sent_by` varchar(150) NOT NULL DEFAULT '',
+  `sent_at` datetime NOT NULL,
+  `result` varchar(500) NOT NULL DEFAULT '',
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `uq_send` (`notice_id`,`audience`,`seq`),
+  KEY `idx_log` (`log_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
 CREATE TABLE `notices` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `title` varchar(255) NOT NULL,
