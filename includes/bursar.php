@@ -23,6 +23,7 @@ if (!function_exists('bursar_pages')) {
         $pages = array_fill_keys([
             // Home, own account, help, search, phone notices
             'administration/index.php', 'profile/index.php', 'profile/settings.php', 'profile/notifications.php', 'profile/help.php', 'ui-search.php', 'push.php',
+            'search-pupils.php', // finding one pupil on the pages of the services
             // Fees, invoices, payments, discounts, reminders, receipts
             'administration/fees.php', 'administration/add-fee.php', 'administration/update-fee.php', 'administration/remove_fee.php', 'administration/bulk-fees.php',
             'administration/create-invoices.php', 'administration/invoices.php', 'administration/invoice.php', 'administration/update-invoice-status.php',
@@ -30,6 +31,7 @@ if (!function_exists('bursar_pages')) {
             'administration/owed.php', 'administration/student-card.php',
             'administration/family-payment.php', 'administration/family-receipt.php', 'administration/debtors.php', 'administration/payment-slips.php', 'administration/payment-slip-file.php',
             'administration/bill-students.php', 'administration/cancel-invoice.php',
+            'administration/club-fees.php',
             // Expenses and other income
             'administration/expenses.php', 'administration/add-expense.php', 'administration/delete-expense.php',
             'administration/other-income.php', 'administration/other-income-save.php', 'administration/money-categories.php', 'administration/money-export.php',

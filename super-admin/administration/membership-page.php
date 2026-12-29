@@ -14,6 +14,7 @@ require_once __DIR__ . '/../../includes/fee-ledger.php';
 require_once __DIR__ . '/../../includes/service-plans.php';
 require_once __DIR__ . '/../../includes/service-pay.php';
 require_once __DIR__ . '/../../includes/service-fit.php';
+require_once __DIR__ . '/../../includes/pupil-picker.php';
 
 if (!isset($membership) || !is_array($membership)) {
     // Opened directly: this file is included by the per-service pages.
@@ -127,16 +128,6 @@ try {
     $plans = $pdo->query("SELECT r.id, {$cfg['plan_select']} FROM `{$cfg['plan_table']}` r ORDER BY r.id")->fetchAll(PDO::FETCH_ASSOC);
 } catch (PDOException $e) {
     error_log("{$cfg['plan_table']} list failed: " . $e->getMessage());
-}
-
-$students = [];
-try {
-    $students = $pdo->query(
-        "SELECT id, admission_no, COALESCE(class_id, 0) AS class_id, CONCAT(firstName, ' ', lastName) AS full_name
-         FROM students WHERE status = 1 ORDER BY firstName, lastName"
-    )->fetchAll(PDO::FETCH_ASSOC);
-} catch (PDOException $e) {
-    error_log('students list failed: ' . $e->getMessage());
 }
 
 $fits = service_fit_classes($pdo, $kind); // which plans are for which class
@@ -268,15 +259,7 @@ rinda_ui_menu();
           </div>
           <div class="modal-body">
             <div class="form-group">
-              <label for="student_id">Student</label>
-              <select class="custom-select" id="student_id" name="student_id" required>
-                <option value="">Select a student…</option>
-                <?php foreach ($students as $s): ?>
-                  <option value="<?= (int) $s['id'] ?>" data-class="<?= (int) $s['class_id'] ?>"<?= (int) $s['id'] === $again['student'] ? ' selected' : '' ?>>
-                    <?= $h($s['full_name']) ?><?= !empty($s['admission_no']) ? ' (' . $h($s['admission_no']) . ')' : '' ?>
-                  </option>
-                <?php endforeach; ?>
-              </select>
+              <?= pupil_picker($pdo, 'student_id', 'student_id', (int) $again['student']) ?>
             </div>
             <div class="form-group">
               <label for="plan_id"><?= $h($cfg['plan_heading']) ?></label>
@@ -319,7 +302,7 @@ rinda_ui_menu();
 $fitJson = json_encode($fits, JSON_HEX_TAG | JSON_HEX_AMP | JSON_UNESCAPED_UNICODE | JSON_FORCE_OBJECT);
 $reopen = $again['student'] ? 'true' : 'false';
 $emptyText = json_encode('No ' . $cfg['service'] . ' members this term yet.');
-$extraScripts = <<<HTML
+$extraScripts = pupil_picker_script() . <<<HTML
 <script>
   if ($.fn && $.fn.DataTable) {
     $('#membersTable').DataTable({
