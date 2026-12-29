@@ -153,7 +153,7 @@ rinda_ui_menu();
 ?>
 <style>
   #debtTable td { vertical-align: top }
-  #debtTable .db-terms { min-width: 15rem }
+  #debtTable .db-terms { min-width: 13rem }
   #debtTable .db-terms div { display: flex; justify-content: space-between; gap: 1rem; font-size: .875rem }
   #debtTable .db-terms div span:last-child { font-variant-numeric: tabular-nums; white-space: nowrap }
   .db-tick { display: inline-flex; align-items: center; justify-content: center; min-width: 28px; min-height: 28px; margin: 0; cursor: pointer }
@@ -221,7 +221,7 @@ rinda_ui_menu();
             <td><?= $r['phone'] !== '' ? '<a class="db-tel" href="tel:' . $h(preg_replace('/[^\d+]/', '', $r['phone'])) . '">' . $h($r['phone']) . '</a>' : '<span class="text-muted">None</span>' ?></td>
             <td class="db-terms"><?php foreach ($r['terms'] as $t => $v): ?><div><span><?= $h(fee_term_words((string) $t)) ?></span><span><?= $h($money($v)) ?></span></div><?php endforeach; ?></td>
             <td class="text-nowrap" data-order="<?= round($r['total'], 2) ?>"><strong><?= $h($money($r['total'])) ?></strong></td>
-            <td><a class="btn btn-sm btn-outline-primary text-nowrap" href="family-payment.php?<?= $r['parent_id'] ? 'parent=' . $r['parent_id'] : 'student=' . array_key_first($r['students']) ?>">Record payment</a></td>
+            <td><a class="btn btn-sm btn-outline-primary text-nowrap" href="family-payment.php?<?= $r['parent_id'] ? 'parent=' . $r['parent_id'] : 'student=' . array_key_first($r['students']) ?>" aria-label="Record payment of <?= $h($name($r)) ?>">Record</a></td>
           </tr>
         <?php endforeach; ?>
         </tbody>
@@ -244,7 +244,7 @@ rinda_ui_menu();
           <p id="remindWho"></p>
           <p class="mb-1">Each parent gets the list of what their children owe, the total and the bank details, in the messages of the parent portal and by:</p>
           <?php foreach ($ways as $k => $label): ?>
-            <div class="custom-control custom-checkbox py-2"><input type="checkbox" class="custom-control-input" id="way_<?= $k ?>" name="ways[]" value="<?= $k ?>" <?= $k === 'email' ? 'checked' : '' ?>><label class="custom-control-label" for="way_<?= $k ?>"><?= $label ?><?= $k === 'sms' ? ' (you pay for each one)' : '' ?></label></div>
+            <div class="custom-control custom-checkbox py-2"><input type="checkbox" class="custom-control-input" id="way_<?= $k ?>" name="ways[]" value="<?= $k ?>" <?= $k === 'email' ? 'checked' : '' ?>><label class="custom-control-label" for="way_<?= $k ?>"><?= $label ?><?= $k === 'sms' ? ' (only a short text that there is a reminder and where to read it; you pay for each one)' : '' ?></label></div>
           <?php endforeach; ?>
           <p class="small text-muted">A parent who turned one of these off does not get it that way.<?= empty($SCH['bank_set']) ? ' The bank details of the school are not filled in yet, so the text asks parents to get them from the school office. Add them in Settings.' : '' ?></p>
           <?php if ($sample): ?><details class="fold"><summary>See an example</summary><pre class="db-sample"><?= $h($sample[1]) ?></pre></details><?php endif; ?>

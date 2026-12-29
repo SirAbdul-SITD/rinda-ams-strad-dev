@@ -75,6 +75,16 @@ if (!function_exists('fee_family_pay')) {
         $done = true;
     }
 
+    /**
+     * Inside a query: does something of this family payment still count? False when it was cancelled as a whole, and also when
+     * every part of it was cancelled on its own page (as 'counts' of fee_family_load()). $f: the alias of fee_family_payments.
+     */
+    function fee_family_counts_sql(string $f = 'f'): string
+    {
+        return "($f.voided_at IS NULL AND EXISTS (SELECT 1 FROM fee_family_payment_lines ffl LEFT JOIN fee_payments ffp ON ffp.id = ffl.payment_id
+            WHERE ffl.family_payment_id = $f.id AND ffl.voided_at IS NULL AND (ffl.kind <> 'invoice' OR (ffp.id IS NOT NULL AND ffp.voided_at IS NULL))))";
+    }
+
     function fee_family_number(int $id): string
     {
         return 'FAM-' . str_pad((string) $id, 6, '0', STR_PAD_LEFT);
@@ -169,8 +179,8 @@ if (!function_exists('fee_family_pay')) {
                     : $no('This page is out of date. Reload it and try again.');
             }
             if (empty($pay['same_ok'])) {
-                $st = $pdo->prepare('SELECT id FROM fee_family_payments WHERE ' . ($parentId ? 'parent_id' : 'student_id') . ' = ? AND amount = ? AND method = ? AND paid_on = ? AND reference = ?
-                    AND voided_at IS NULL AND created_at > NOW() - INTERVAL 1 HOUR ORDER BY id DESC LIMIT 1');
+                $st = $pdo->prepare('SELECT id FROM fee_family_payments f WHERE ' . ($parentId ? 'parent_id' : 'student_id') . ' = ? AND amount = ? AND method = ? AND paid_on = ? AND reference = ?
+                    AND ' . fee_family_counts_sql() . ' AND created_at > NOW() - INTERVAL 1 HOUR ORDER BY id DESC LIMIT 1');
                 $st->execute([$parentId ?: $studentId, $sum / 100, $method, $paidOn, $reference]);
                 if ($same = (int) $st->fetchColumn()) {
                     return $stop('The same payment was recorded a short while ago (receipt ' . fee_family_number($same) . '). Nothing was saved now. If this is really a second payment, tick the box below and record it again.', ['same' => $same]);

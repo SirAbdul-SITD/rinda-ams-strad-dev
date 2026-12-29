@@ -19,7 +19,7 @@ $demo = demo_active();
 $kids = $lines = [];
 $loadError = false;
 try {
-    $kids = parent_children($pdo, $parentId);
+    $kids = array_values(fee_family_children($pdo, $parentId)); // also those who left: a reminder names what they still owe too
     $lines = fee_open_lines($pdo, (string) $curr_session, array_column($kids, 'id'));
 } catch (Throwable $e) {
     error_log('i-have-paid: ' . $e->getMessage());
