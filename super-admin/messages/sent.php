@@ -82,6 +82,7 @@ if ($id && $_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') ===
             $SCH['name'] = ($SCH['name'] ?? '') ?: ($school_name ?: 'the school');
             $res = msg_dispatch($pdo, [
                 'audience' => $orig['audience'], 'people' => $people, 'subject' => $orig['subject'], 'body' => $orig['body'],
+                'words' => $orig['audience'] === 'parents' ? msg_words_sent($pdo, $id) : [], // the same names as the first time
                 'channels' => [$via], 'sms_style' => $orig['sms_style'] ?: 'full', 'no_inbox' => true, 'resend_of' => $id,
                 'force' => !empty($_POST['force']),
             ], ['type' => 'super-admin', 'id' => (int) $user_id, 'name' => (string) $full_name], $SCH);

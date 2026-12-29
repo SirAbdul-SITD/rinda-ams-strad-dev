@@ -6,7 +6,7 @@
 declare(strict_types=1);
 
 require_once __DIR__ . '/../settings.php';
-require_once __DIR__ . '/../../includes/message-send.php';
+require_once __DIR__ . '/../../includes/message-preview.php';
 $smsOn = sms_configured();
 $waOn = wa_configured();
 msg_ensure($pdo);
@@ -100,6 +100,21 @@ if (in_array($audience, ['parents', 'students'], true)) {
         }
     } catch (PDOException $e) {
         error_log('compose.php classes: ' . $e->getMessage());
+    }
+}
+// Parents with more than one child: which child the message is about (the class they were added through, or a chosen child)
+$children = [];
+$aboutNow = [];
+if ($audience === 'parents') {
+    try {
+        $children = array_filter(msg_parents_children($pdo, null), static fn($c) => count($c) > 1);
+    } catch (PDOException $e) {
+        error_log('compose.php children: ' . $e->getMessage());
+    }
+    foreach (['child_classes' => 'c', 'child_ids' => 's'] as $k => $short) {
+        foreach ($sched ? (array) ($sched['p'][$k] ?? []) : [] as $pid => $list) {
+            $aboutNow[(int) $pid][$short] = array_map('intval', (array) $list);
+        }
     }
 }
 $withPhone = count(array_filter($people, fn($p) => chan_phone((string) ($p['phone'] ?? '')) !== ''));
@@ -201,6 +216,14 @@ rinda_ui_menu();
                   <option value="<?= (int) $p['id'] ?>"<?= in_array((int) $p['id'], $preIds, true) ? ' selected' : '' ?> data-dept="<?= (int) ($p['department_id'] ?? 0) ?>" data-desig="<?= (int) ($p['designation_id'] ?? 0) ?>" data-cls="<?= $h($classOf[(int) $p['id']] ?? '') ?>" data-phone="<?= chan_phone((string) ($p['phone'] ?? '')) !== '' ? 1 : 0 ?>"><?= $h($p['name']) ?><?= $p['email'] ? ' — ' . $h($p['email']) : '' ?></option>
                 <?php endforeach; ?>
               </select>
+              <?php if ($audience === 'parents'): ?>
+                <input type="hidden" name="about" id="about" value="">
+                <details id="aboutBox" class="mt-3 d-none" data-children="<?= $h(json_encode((object) $children)) ?>" data-now="<?= $h(json_encode((object) $aboutNow)) ?>">
+                  <summary class="py-2"><strong>Which child is it about?</strong> <small class="text-muted" id="aboutSay"></small></summary>
+                  <small class="text-muted d-block mb-2">This decides the names for {child} and {class}.</small>
+                  <div id="aboutRows"></div>
+                </details>
+              <?php endif; ?>
             </div>
 
             <div class="form-group">
@@ -305,6 +328,7 @@ rinda_ui_menu();
             </div>
           </div>
           <div class="card-footer text-right">
+            <?= msg_preview_button('composeForm', $aud['singular'], 'btn btn-outline-secondary mr-2 my-1') ?>
             <button type="submit" class="btn btn-primary" id="sendBtn"><span class="fe fe-send mr-1"></span> <span id="sendLabel"><?= $sched ? 'Save changes' : 'Send' ?></span></button>
           </div>
         </form>
@@ -319,6 +343,35 @@ $extraScripts = <<<'JS'
 $(function () {
   var $sel = $('#recipients');
   if ($.fn.select2) { $sel.select2({ theme: 'bootstrap4', placeholder: 'Search by name' }); }
+  // Which child: {parent id: {c: [classes added through], s: [the chosen child]}}
+  var $box = $('#aboutBox'), kids = $box.data('children') || {}, about = $box.data('now') || {};
+  function aboutShow() {
+    if (!$box.length) return;
+    var vals = $sel.val() || [], many = [], $rows = $('#aboutRows').empty();
+    Object.keys(about).forEach(function (p) { if (vals.indexOf(p) < 0) delete about[p]; });
+    if (/\{(child|class)\}/.test($('#subject').val() + ' ' + $('#content').val())) { many = vals.filter(function (p) { return kids[p]; }); }
+    many.slice(0, 12).forEach(function (p) {
+      var a = about[p] || {}, name = $sel.find('option[value="' + p + '"]').text().split(' \u2014 ')[0];
+      var $s = $('<select class="custom-select">').attr('id', 'about' + p).append($('<option value="all">').text('All: ' + kids[p].map(function (k) { return k[1]; }).join(', ')));
+      var inClass = kids[p].filter(function (k) { return (a.c || []).indexOf(k[2]) >= 0; });
+      if (inClass.length && inClass.length < kids[p].length) $s.append($('<option value="c">').text('In the class you added: ' + inClass.map(function (k) { return k[1]; }).join(', ')));
+      kids[p].forEach(function (k) { $s.append($('<option>').val('s' + k[0]).text(k[1] + (k[3] ? ', ' + k[3] : ''))); });
+      $s.val(a.s && a.s.length === 1 ? 's' + a.s[0] : (a.s && a.s.length ? 'all' : ((a.c || []).length && inClass.length && inClass.length < kids[p].length ? 'c' : 'all')));
+      $s.on('change', function () {
+        var v = this.value, x = about[p] = about[p] || {};
+        if (v === 'c') { delete x.s; } else { x.s = v === 'all' ? kids[p].map(function (k) { return k[0]; }) : [Number(v.slice(1))]; }
+        aboutKeep();
+      });
+      $rows.append($('<div class="form-group mb-2">').append($('<label class="mb-1">').attr('for', 'about' + p).text(name), $s));
+    });
+    if (many.length > 12) $rows.append($('<small class="text-muted d-block">').text('And ' + (many.length - 12) + ' more. A parent you added through a class is told about their child in that class, any other parent about all their children.'));
+    $('#aboutSay').text(many.length + (many.length === 1 ? ' parent has' : ' parents have') + ' more than one child.');
+    if ($box.hasClass('d-none')) $box.prop('open', many.length < 4); // a whole class: folded, the choice is made already
+    $box.toggleClass('d-none', !many.length);
+    aboutKeep();
+  }
+  function aboutKeep() { $('#about').val(JSON.stringify(about)); }
+  $sel.on('change', aboutShow); $('#subject, #content').on('input change', aboutShow); $(aboutShow);
   function count() { $('#recipientCount').text(($sel.val() || []).length + ' selected'); }
   $sel.on('change', count); count();
   // Add everyone in the chosen department / designation to the recipients.
@@ -329,6 +382,10 @@ $(function () {
     $sel.find('option').each(function () {
       var v = String($(this).data(field));
       var hit = field === 'cls' ? v.indexOf(',' + id + ',') >= 0 : v === id;
+      if (hit && field === 'cls' && $box.length) { // the message is about their child in this class
+        var x = about[this.value] = about[this.value] || {};
+        x.c = (x.c || []).concat(Number(id)); delete x.s;
+      }
       if (hit && vals.indexOf(this.value) < 0) { vals.push(this.value); added++; }
     });
     $sel.val(vals).trigger('change');
@@ -384,7 +441,7 @@ $(function () {
   });
   $('#repeatEvery').on('change', function () { $('#untilGroup').toggleClass('d-none', !this.value); });
   var busy = false, sentText = '';
-  function what() { return JSON.stringify([$('#subject').val(), $('#content').val(), $('input[name=whom]:checked').val(), $sel.val()]); }
+  function what() { return JSON.stringify([$('#subject').val(), $('#content').val(), $('input[name=whom]:checked').val(), $sel.val(), $('#about').val()]); }
   $('#composeForm').on('submit', function (e) {
     e.preventDefault();
     if (busy) return; // one press sends once

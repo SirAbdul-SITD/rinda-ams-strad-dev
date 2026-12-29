@@ -82,7 +82,7 @@ if (!function_exists('student_office_card')) {
 
         foreach ($parents as $p) {
             $who = $p['name'] !== '' ? $p['name'] : 'Parent';
-            $out .= $row('message-circle', 'Message ' . $h($who), $h(implode(', ', array_filter([(string) $p['relationship'], (string) $p['phoneNumber']]))), $go('message-parent.php?parent_id=' . (int) $p['id'], 'Write', 'Write to ' . $who));
+            $out .= $row('message-circle', 'Message ' . $h($who), $h(implode(', ', array_filter([(string) $p['relationship'], (string) $p['phoneNumber']]))), $go('message-parent.php?parent_id=' . (int) $p['id'] . '&child=' . $id, 'Write', 'Write to ' . $who));
         }
         if (!$parents) {
             $out .= $row('message-circle', 'Message the parent', 'No parent is linked yet, so there is nobody to write to.', $go('manage_parents.php?id=' . $id, 'Add a parent', 'Add or link a parent'));

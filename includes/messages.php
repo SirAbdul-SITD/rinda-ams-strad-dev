@@ -418,17 +418,20 @@ if (!function_exists('msg_ensure')) {
         } elseif (!$parent && !$flash) {
             $flash = ['type' => 'warning', 'message' => 'Parent not found. Open a pupil from Manage Parents and choose Message.'];
         }
+        require_once __DIR__ . '/message-send.php';
+        $staffId = $teacherOnly ? (int) $sender['id'] : null;
         if (!$parent || !isset($_POST['send_message'])) {
-            require_once __DIR__ . '/channels.php';
             return ['parent' => $parent, 'flash' => $flash, 'csrf' => $csrf, 'sms' => sms_configured(), 'whatsapp' => wa_configured(),
                     // what was typed when the last try to this parent was refused, or null
                     'typed' => $typed && (int) ($typed['parent_id'] ?? 0) === $pid ? array_filter($typed, 'is_string') : null,
+                    'children' => $parent ? msg_parents_children($pdo, [$pid], $staffId)[$pid] ?? [] : [],
+                    'child' => (int) ($typed['about_child'] ?? (is_scalar($_GET['child'] ?? null) ? $_GET['child'] : 0)),
                     'phone' => $parent ? chan_phone((string) $parent['phoneNumber']) !== '' : false];
         }
 
         $back = function (string $type, string $msg) use ($pid) {
             if ($type !== 'success') { // not sent: the form comes back as it was typed
-                $_SESSION['mp_typed'] = array_intersect_key($_POST, array_flip(['parent_id', 'subject', 'message', 'email', 'sms', 'whatsapp']));
+                $_SESSION['mp_typed'] = array_intersect_key($_POST, array_flip(['parent_id', 'about_child', 'subject', 'message', 'email', 'sms', 'whatsapp']));
             }
             $_SESSION['mp_flash'] = ['type' => $type, 'message' => $msg];
             header('Location: message-parent.php?parent_id=' . $pid, true, 303);
@@ -445,12 +448,11 @@ if (!function_exists('msg_ensure')) {
         $subject = mb_substr($subject, 0, 255);
         $body = mb_substr($body, 0, 10000);
         // Words in braces are filled in here too, as in a message to a class
-        require_once __DIR__ . '/message-send.php';
         if (($bad = msg_unknown_error($subject . "\n" . $body, 'parents', 'Take the word out.')) !== '') {
             $back('danger', $bad);
         }
         if (msg_has_fields($subject . ' ' . $body)) {
-            [$one] = msg_people_fields($pdo, 'parents', [['id' => $pid, 'name' => trim($parent['firstName'] . ' ' . $parent['lastName'])]]);
+            [$one] = msg_people_fields($pdo, 'parents', [['id' => $pid, 'name' => trim($parent['firstName'] . ' ' . $parent['lastName'])]], msg_parent_about($pdo, $pid, $staffId));
             $subject = mb_substr(msg_merge($subject, $one, $school), 0, 255);
             $body = msg_merge($body, $one, $school);
         }

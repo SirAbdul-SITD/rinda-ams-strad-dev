@@ -2,7 +2,7 @@
 // Message one parent (Academics > Manage Parents > Message). The message is saved
 // to the parent's portal inbox (parent portal > Messages) and, if ticked, emailed.
 require('../settings.php');
-require_once __DIR__ . '/../../includes/messages.php';
+require_once __DIR__ . '/../../includes/message-preview.php';
 
 $mp = msg_parent_page($pdo, ['type' => 'admin', 'id' => (int) $user_id, 'name' => (string) $full_name], false, (string) (($SCH['name'] ?? '') ?: ($school_name ?: 'the school')), (string) ($SCH['mail_from'] ?? ''));
 $parent = $mp['parent'];
@@ -111,10 +111,11 @@ $mpH = fn($v) => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');
                       <p class="mb-1"><strong>Phone:</strong> <?= $mpH($parent['phoneNumber'] ?: '—') ?></p>
                     </div>
                     <hr>
-                    <form action="message-parent.php" method="post">
+                    <form action="message-parent.php" method="post" id="mpForm">
                       <input type="hidden" name="csrf_token" value="<?= $mpH($mp['csrf']) ?>">
                       <input type="hidden" name="parent_id" value="<?= (int) $parent['id'] ?>">
                       <input type="hidden" name="send_message" value="1">
+                      <?= msg_parent_child_field($mp['children'], $mp['child']) ?>
                       <div class="form-group">
                         <label for="subject">Subject</label>
                         <input type="text" class="form-control" id="subject" name="subject" maxlength="255" placeholder="Enter message subject" required value="<?= $mpH($mp['typed']['subject'] ?? '') ?>">
@@ -122,6 +123,7 @@ $mpH = fn($v) => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');
                       <div class="form-group">
                         <label for="message">Message</label>
                         <textarea class="form-control" id="message" name="message" rows="6" maxlength="10000" placeholder="Type your message here..." required><?= $mpH($mp['typed']['message'] ?? '') ?></textarea>
+                        <small class="text-muted d-block mt-1">Write {child} for the child's name and {class} for the class. They are filled in when it is sent.</small>
                       </div>
                       <div class="form-group">
                         <label>Delivery</label>
@@ -137,7 +139,8 @@ $mpH = fn($v) => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');
                           </div>
                         <?php endforeach; ?>
                       </div>
-                      <button type="submit" class="btn btn-primary">Send Message</button>
+                      <button type="submit" class="btn btn-primary mb-2">Send Message</button>
+                      <?= msg_preview_button('mpForm', 'parent', 'btn btn-outline-secondary mb-2') ?>
                     </form>
                   </div>
                 </div>
