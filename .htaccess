@@ -42,6 +42,30 @@ Options -Indexes
   </IfModule>
 </IfModule>
 
+# "This page does not exist": 404.php, for addresses that are not there (the answer stays 404).
+# Never needed for the site to work: where a line is not understood, the server shows its own short page.
+#  - 404.php at the top of the website is right for an installation in the root.
+#  - Apache 2.4.13 and later also finds an installation in a subfolder (such as /demo/), up to three deep.
+#    LiteSpeed does not know that rule. Rinda in a subfolder there, with nothing else in the root? Then
+#    write the folder in the first line: ErrorDocument 404 /folder/404.php
+#  - A missing picture, style or script gets the server's one-line answer.
+ErrorDocument 404 /404.php
+<IfModule !LiteSpeed>
+  <IfModule mod_version.c>
+    <IfVersion >= 2.4.13>
+      <IfModule mod_setenvif.c>
+        SetEnvIfExpr "%{REQUEST_URI} =~ m#^/([^/]+)/# && -f '%{DOCUMENT_ROOT}/$1/404.php'" RINDA_AT=$1/
+        SetEnvIfExpr "%{REQUEST_URI} =~ m#^/([^/]+/[^/]+)/# && -f '%{DOCUMENT_ROOT}/$1/404.php'" RINDA_AT=$1/
+        SetEnvIfExpr "%{REQUEST_URI} =~ m#^/([^/]+/[^/]+/[^/]+)/# && -f '%{DOCUMENT_ROOT}/$1/404.php'" RINDA_AT=$1/
+        ErrorDocument 404 "/%{reqenv:RINDA_AT}404.php"
+      </IfModule>
+    </IfVersion>
+  </IfModule>
+</IfModule>
+<FilesMatch "(?i)\.(css|js|mjs|map|json|xml|txt|ico|svg|png|jpe?g|gif|webp|avif|bmp|woff2?|ttf|otf|eot|mp[34]|webm|webmanifest)$">
+  ErrorDocument 404 default
+</FilesMatch>
+
 # Browsers use every file as the type the server names, never a guessed one.
 # (Pages add their own frame and referrer rules in includes/config.php.)
 <IfModule mod_headers.c>
