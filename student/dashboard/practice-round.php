@@ -1,9 +1,11 @@
 <?php
 // One round of exam practice: the questions, and after "Finish" the score, the right answers and the topics to work on. The page's script posts answers here too.
 require __DIR__ . '/../settings.php';
-student_need('practice');
 require_once __DIR__ . '/../csrf-check.php';
-require_once __DIR__ . '/../../includes/practice.php';
+require_once __DIR__ . '/../../includes/entrance-practice.php';
+if (!ce_open($pdo, $student)) {
+    student_need('practice');
+}
 require_once __DIR__ . '/../../includes/student-page.php';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -12,7 +14,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $id = (int) (is_scalar($_POST['id'] ?? null) ? $_POST['id'] : 0);
         $mine = cbt_rows($pdo, 'SELECT * FROM practice_rounds WHERE id = ? AND student_id = ?', [$id, $user_id])[0] ?? null;
         if (!$mine) { // also a round without any answer, which is not kept when it ends
-            quiz_answer(['ok' => true, 'done' => true, 'lost' => 0, 'to' => 'practice.php']);
+            quiz_answer(['ok' => true, 'done' => true, 'lost' => 0, 'to' => ce_open($pdo, $student) ? 'entrance.php' : 'practice.php']);
         }
         $refused = [];
         $lost = 0;
@@ -32,7 +34,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 session_start();
                 student_flash('You did not answer any question, so that round was not kept.', 'info');
             }
-            quiz_answer(['ok' => true, 'done' => true, 'lost' => $lost, 'message' => 'This round is over', 'to' => $done ? 'practice-round.php?id=' . $id : 'practice.php']);
+            quiz_answer(['ok' => true, 'done' => true, 'lost' => $lost, 'message' => 'This round is over', 'to' => $done ? 'practice-round.php?id=' . $id : ($mine['exam'] === CE_EXAM ? 'entrance.php' : 'practice.php')]);
         }
         $out = ['ok' => true, 'left' => $left, 'refused' => array_map('strval', $refused)];
         if (!empty($_POST['full'])) {
@@ -48,9 +50,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 $round = pr_round($pdo, $student, (int) (is_scalar($_GET['id'] ?? null) ? $_GET['id'] : 0));
 if (!$round) {
     student_flash('That round was not found. A round without any answer is not kept.', 'danger');
-    header('Location: practice.php');
+    header('Location: ' . (ce_open($pdo, $student) ? 'entrance.php' : 'practice.php'));
     exit;
 }
+$home = $round['exam'] === CE_EXAM ? 'entrance.php' : 'practice.php';
+$mixed = $round['subject'] === CE_MOCK;
 $name = $round['subject'] . ($round['topic'] !== null ? ': ' . $round['topic'] : '');
 if ($round['finished_at'] === null) {
     $id = (int) $round['id'];
@@ -69,14 +73,14 @@ foreach (pr_history($pdo, $student) as $r) {
         $rounds++;
     }
 }
-$again = ['exam' => $round['exam'], 'subject' => $file];
+$again = ['exam' => $round['exam'], 'subject' => $mixed ? 'mock' : $file];
 
 $pageTitle = 'Practice result';
 $extraHead = QUIZ_REVIEW_CSS;
 require __DIR__ . '/../includes/page-top.php';
 ?>
 <header class="phead"><div><h1 class="page-title"><?= sp_h($name) ?></h1><p><?= sp_h($round['exam']) ?> style practice · <?= sp_h(ucfirst(cbt_when($round['finished_at']))) ?></p></div>
-  <div class="phead-actions"><a class="btn btn-secondary" href="practice.php">All practice</a><a class="btn btn-primary" href="practice.php?<?= sp_h(http_build_query($again + ['topic' => (string) $round['topic']])) ?>#prForm">Practise again</a></div></header>
+  <div class="phead-actions"><a class="btn btn-secondary" href="<?= $home ?>">All practice</a><a class="btn btn-primary" href="<?= $home ?>?<?= sp_h(http_build_query($again + ['topic' => (string) $round['topic']])) ?>#prForm">Practise again</a></div></header>
 <section class="block"><div class="quiz-score"><p>Your score</p><strong><?= (int) $round['score'] ?> of <?= (int) $round['total'] ?></strong><p><?= pr_percent($round) ?>%<?= $rounds > 1 ? ' · Your best in ' . sp_h($round['subject']) . ': ' . $best . '%' : '' ?></p>
   <progress max="100" value="<?= pr_percent($round) ?>" aria-label="Your score"></progress>
   <p>Time used: <?= quiz_minutes(max(1, (int) round(((int) $round['finished_at'] - (int) $round['started_at']) / 60))) ?></p></div></section>
@@ -85,7 +89,7 @@ require __DIR__ . '/../includes/page-top.php';
   <header class="block-head"><h2>By topic</h2><p>Work on the first ones.</p></header>
   <div class="rows"><?php foreach ($topics as $t) {
       $weak = $t['percent'] < 60;
-      echo student_row($weak ? 'trending-up' : 'check', $t['topic'], $t['right'] . ' of ' . $t['of'] . ' right', $weak ? '<span class="btn btn-secondary">Practise</span>' : '', $weak ? 'practice.php?' . http_build_query($again + ['topic' => $t['topic']]) . '#prForm' : '');
+      echo student_row($weak ? 'trending-up' : 'check', $t['topic'], ($mixed ? $t['subject'] . ' · ' : '') . $t['right'] . ' of ' . $t['of'] . ' right', $weak ? '<span class="btn btn-secondary">Practise</span>' : '', $weak ? $home . '?' . http_build_query(['exam' => $round['exam'], 'subject' => $t['file'], 'topic' => $t['topic']]) . '#prForm' : '');
   } ?></div>
 </section>
 <?php endif; ?>

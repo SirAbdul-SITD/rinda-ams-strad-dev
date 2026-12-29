@@ -6,6 +6,7 @@ require_once __DIR__ . '/../../includes/student-page.php';
 require_once __DIR__ . '/../../includes/assignments.php';
 require_once __DIR__ . '/../../includes/timetable.php';
 require_once __DIR__ . '/../../includes/student-progress.php';
+require_once __DIR__ . '/../../includes/entrance-practice.php';
 require_once __DIR__ . '/../../includes/online-classes-page.php';
 require_once __DIR__ . '/../../super-admin/includes/dash.php';
 
@@ -74,6 +75,9 @@ echo ui_hero(ui_greeting() . ', ' . trim((string) $student['firstName']), date('
   <?= dash_kpi('In school', ($att['days'] ?? 0) ? round($att['present'] / $att['days'] * 100) . '%' : '–', ($att['days'] ?? 0) ? (int) $att['present'] . ' of the last ' . (int) $att['days'] . ' days marked' : 'No attendance marked yet', 'check-square', 'info', 'attendance.php') ?>
   <?php if (sp_feature($pdo, 'progress')): $badges = sp_badge_count($pdo, $student); ?><?= dash_kpi('Badges', (string) $badges, $badges ? 'See what you have earned' : 'See how to earn one', 'award', 'info', 'progress.php#badges') ?><?php endif; ?>
 </div>
+<?php if (ce_open($pdo, $student)): ?>
+<section class="block"><div class="rows"><?= student_row('target', 'Common Entrance practice', 'Ready questions, marked at once', '<span class="btn btn-secondary">Practise</span>', 'entrance.php') ?></div></section>
+<?php endif; ?>
 <?php if ($online): ?>
 <section class="block">
   <header class="block-head"><h2>Online classes</h2><a href="online-classes.php">All online classes</a></header>
