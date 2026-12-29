@@ -11,6 +11,7 @@ require_once __DIR__ . '/../../includes/school-logo.php';
 require_once __DIR__ . '/../../includes/term-change.php';
 require_once __DIR__ . '/../../includes/result-lock.php';
 require_once __DIR__ . '/../../includes/setup-guide.php';
+require_once __DIR__ . '/../../includes/academic-year.php';
 result_blank_from($pdo); // kept before the current term can be changed here
 require_once __DIR__ . '/../academics/admission-number.php';
 
@@ -239,7 +240,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $errors[] = 'A valid school email is required.';
     }
     if (!in_array($in['curr_session'], $sessionNames, true)) {
-        $errors[] = 'Choose the current academic year (add it under Academic Years first).';
+        $errors[] = 'Choose the current academic year. If it is not in the list, press "Add an academic year".';
     }
     if (!isset(TERM_NAMES[$in['term_id']])) {
         $errors[] = 'Choose the current term.';
@@ -281,10 +282,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         try {
             if ($admPrefixIn !== admission_prefix_saved($pdo)) {
                 // Made here, before the transaction: creating a table ends an open one.
-                $pdo->exec('CREATE TABLE IF NOT EXISTS app_settings (
-                    name VARCHAR(64) NOT NULL PRIMARY KEY,
-                    value TEXT NULL,
-                    updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4');
+                admin_perm_ensure($pdo);
             }
             $pdo->beginTransaction();
             if ($admPrefixIn !== admission_prefix_saved($pdo)) {
@@ -448,7 +446,8 @@ rinda_ui_menu();
                         <?= $h($s['session']) ?><?= (int) $s['status'] === 1 ? '' : ' (closed)' ?></option>
                     <?php endforeach; ?>
                   </select>
-                  <small class="form-text text-muted"><a href="sessions.php">Manage academic years</a></small>
+                  <div class="d-flex flex-wrap"><a class="d-inline-flex align-items-center mr-4" style="min-height:44px" href="#addYear">Add an academic year</a><a class="d-inline-flex align-items-center" style="min-height:44px" href="sessions.php">All academic years</a></div>
+                  <small class="form-text text-success" role="status" id="yearAdded"></small>
                 </div>
                 <div class="form-group col-md-6">
                   <label for="term_id">Term</label>
@@ -686,6 +685,7 @@ rinda_ui_menu();
       </div>
     </div>
   </div>
+  <?= year_window($pdo, $csrf, 'term') ?>
 </main>
 <?php
 $termDays = [];
@@ -702,6 +702,18 @@ JS;
 $extraScripts .= <<<'JS'
 <script>
 $(function () {
+  // A year added in the small window joins the list. It is chosen at once only when the school has no year yet: changing the year is a step of its own.
+  document.addEventListener('rinda:year', function (e) {
+    e.preventDefault();
+    var y = e.detail, list = $('#curr_session'), first = !$('#schoolSettingsForm').data('session');
+    TERM_DATES[y.name] = y.terms || {};
+    $('#setupFirst').remove();
+    list.find('option[value=""]').remove();
+    var after = list.find('option').filter(function () { return this.value > y.name; }).last(), o = $('<option>').val(y.name).text(y.name);
+    after.length ? after.after(o) : list.prepend(o);
+    if (first) list.val(y.name).trigger('change');
+    $('#yearAdded').text(first ? y.name + ' is added and chosen. Press Save settings when this page is ready.' : y.name + ' is added. It becomes the current year only when you choose it here and save.');
+  });
   // Show the chosen academic year's own term dates.
   $('#curr_session').on('change', function () {
     var d = TERM_DATES[this.value] || {};

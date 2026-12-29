@@ -221,13 +221,13 @@ if (!function_exists('next_term_after')) {
             $try('year', static function () use ($pdo, $next) {
                 $s = ['title' => 'Next academic year', 'href' => 'sessions.php', 'button' => 'Academic years'];
                 if (!$next) {
-                    return ['state' => 'todo', 'why' => 'Add the next academic year, written like 2026/2027.'] + $s;
+                    return ['href' => 'next-term.php?part=close#addYear', 'button' => 'Add the year', 'state' => 'todo', 'why' => 'Add the next academic year, written like 2026/2027.'] + $s;
                 }
                 $st = $pdo->prepare('SELECT * FROM sessions WHERE session = ?');
                 $st->execute([$next['session']]);
                 $y = $st->fetch(PDO::FETCH_ASSOC);
                 if (!$y || (int) $y['status'] !== 1) {
-                    return ['state' => 'todo', 'why' => $y ? "$next[session] is closed. Open it first." : "Add $next[session] with the day it starts and the day it ends."] + $s;
+                    return ($y ? [] : ['href' => 'next-term.php?part=close#addYear', 'button' => 'Add the year']) + ['state' => 'todo', 'why' => $y ? "$next[session] is closed. Open it first." : "Add $next[session] with the day it starts and the day it ends."] + $s;
                 }
                 return trim((string) $y['start_date']) === '' || trim((string) $y['end_date']) === '' ? ['state' => 'todo', 'why' => "$next[session] is there, but its dates are missing."] + $s
                     : ['state' => 'done', 'why' => "$next[session] runs from " . next_term_day($y['start_date']) . ' to ' . next_term_day($y['end_date']) . '.', 'button' => 'Change'] + $s;

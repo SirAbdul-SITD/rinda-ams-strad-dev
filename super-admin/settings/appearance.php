@@ -53,11 +53,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $back('danger', 'Choose a colour, or type one like #2456d3.');
     }
     try {
-        $pdo->exec("CREATE TABLE IF NOT EXISTS app_settings (
-            name VARCHAR(64) NOT NULL PRIMARY KEY,
-            value TEXT NULL,
-            updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
-        ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4");
+        admin_perm_ensure($pdo);
         $save = $pdo->prepare('INSERT INTO app_settings (name, value) VALUES (?, ?) ON DUPLICATE KEY UPDATE value = VALUES(value)');
         $save->execute(['ui_rail', $rail]);
         $save->execute(['ui_accent', $own ? $accent : '']);
