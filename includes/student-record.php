@@ -184,9 +184,11 @@ if (!function_exists('student_record_save')) {
             $say(false, 'Unknown student.', 400);
         }
         try {
+            require_once __DIR__ . '/student-number.php';
+            $id = student_id_by_number($pdo, $no);
             $pdo->beginTransaction();
-            $st = $pdo->prepare('SELECT * FROM students WHERE admission_no = ? LIMIT 1 FOR UPDATE'); // two people saving at once wait for each other
-            $st->execute([trim($no)]);
+            $st = $pdo->prepare('SELECT * FROM students WHERE id = ? FOR UPDATE'); // two people saving at once wait for each other
+            $st->execute([$id]);
             $old = $st->fetch(PDO::FETCH_ASSOC);
             if (!$old) {
                 $say(false, 'Student not found.', 404);

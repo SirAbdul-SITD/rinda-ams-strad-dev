@@ -12,6 +12,7 @@ require_once __DIR__ . '/../includes/dash.php';
 require_once __DIR__ . '/../../includes/class-list.php';
 require_once __DIR__ . '/../../includes/fee-totals.php';
 require_once __DIR__ . '/../../includes/student-fees.php';
+require_once __DIR__ . '/../../includes/student-number.php';
 require_once __DIR__ . '/../../includes/ui.php';
 
 $h = 'dash_h';
@@ -19,7 +20,7 @@ $get = static fn(string $k): string => is_string($_GET[$k] ?? null) ? trim($_GET
 $cardUrl = static fn(array $s): string => 'student-card.php?' . ((string) $s['admission_no'] !== '' ? 'admission_no=' . rawurlencode((string) $s['admission_no']) : 'id=' . (int) $s['id']);
 $who = static fn(array $s): string => trim($s['firstName'] . ' ' . $s['lastName']) ?: 'Student';
 
-$number = $get('admission_no');
+$number = is_string($_GET['admission_no'] ?? null) && trim($_GET['admission_no']) !== '' ? $_GET['admission_no'] : '';
 $id = (int) $get('id');
 $parentId = (int) $get('parent_id');
 $q = mb_substr($get('q'), 0, 80);
@@ -32,8 +33,8 @@ $failed = false;
 $cols = 's.id, s.admission_no, s.firstName, s.lastName, s.status, TRIM(c.class) AS class';
 try {
     if ($one) {
-        $st = $pdo->prepare("SELECT $cols FROM students s LEFT JOIN classes c ON c.id = s.class_id WHERE " . ($number !== '' ? 's.admission_no = ?' : 's.id = ?') . ' LIMIT 1');
-        $st->execute([$number !== '' ? $number : $id]);
+        $st = $pdo->prepare("SELECT $cols FROM students s LEFT JOIN classes c ON c.id = s.class_id WHERE s.id = ? LIMIT 1");
+        $st->execute([$number !== '' ? student_id_by_number($pdo, $number) : $id]);
         $student = $st->fetch(PDO::FETCH_ASSOC) ?: null;
         if ($student) {
             $st = $pdo->prepare('SELECT p.id, p.firstName, p.lastName, p.phoneNumber, MAX(ps.relationship_type) AS relationship

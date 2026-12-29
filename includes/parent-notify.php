@@ -122,8 +122,9 @@ if (!function_exists('parent_notif_items')) {
         }
         try {
             if ($path === 'dashboard/student.php') {
-                $st = $pdo->prepare("UPDATE parent_fee_notices SET read_at = NOW() WHERE parent_id = ? AND kind = 'hostel' AND read_at IS NULL AND student_id IN (SELECT id FROM students WHERE admission_no = ?)");
-                $st->execute([$parentId, is_string($_GET['admission_no'] ?? null) ? $_GET['admission_no'] : '']);
+                $st = $pdo->prepare("UPDATE parent_fee_notices SET read_at = NOW() WHERE parent_id = ? AND kind = 'hostel' AND read_at IS NULL AND student_id = ?");
+                require_once __DIR__ . '/student-number.php';
+                $st->execute([$parentId, student_id_by_number($pdo, $_GET['admission_no'] ?? '')]);
                 if ($st->rowCount()) {
                     unset($_SESSION['parent_notif_cache']);
                 }
