@@ -22,7 +22,7 @@ if (!function_exists('fee_family_remind')) {
         }
         $body .= "\n\nTotal to pay: " . fee_money(array_sum(array_column($lines, 'owed')));
         $body .= "\n\nPlease pay to " . $SCH['bank_sentence'] . '. Use your child\'s name as the payment reference.';
-        return ['Fee reminder', $body . "\n\nIf you have paid already, please tell the school and keep your proof of payment. Thank you."];
+        return ['Fee reminder', $body . "\n\nIf you have paid already, please send us the slip: in the parent portal open Fees and tap \"I have paid\". Thank you."];
     }
 
     /** When each parent was last reminded of fees: [parent id => 'Y-m-d H:i:s']. */

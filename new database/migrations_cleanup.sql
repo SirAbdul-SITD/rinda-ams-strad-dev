@@ -1113,6 +1113,31 @@ CREATE TABLE IF NOT EXISTS fee_family_payments (
   KEY idx_fee_family_payments_parent (parent_id),
   KEY idx_fee_family_payments_student (student_id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+-- Slips parents send with "I have paid" (includes/payment-slips.php).
+CREATE TABLE IF NOT EXISTS fee_payment_slips (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  form_key VARCHAR(64) NOT NULL,
+  parent_id INT NOT NULL,
+  amount DECIMAL(14,2) NOT NULL,
+  paid_on DATE NOT NULL,
+  method VARCHAR(30) NOT NULL DEFAULT '',
+  bank VARCHAR(100) NOT NULL DEFAULT '',
+  reference VARCHAR(100) NOT NULL DEFAULT '',
+  note VARCHAR(500) NOT NULL DEFAULT '',
+  fees TEXT NULL,
+  file VARCHAR(80) NOT NULL DEFAULT '',
+  file_hash VARCHAR(40) NOT NULL DEFAULT '',
+  status VARCHAR(12) NOT NULL DEFAULT 'waiting',
+  reason VARCHAR(255) NOT NULL DEFAULT '',
+  family_payment_id INT NULL,
+  decided_by INT NULL,
+  decided_by_name VARCHAR(150) NOT NULL DEFAULT '',
+  decided_at DATETIME NULL,
+  created_at DATETIME NOT NULL,
+  UNIQUE KEY uq_fee_payment_slips_form (form_key),
+  KEY idx_fee_payment_slips_parent (parent_id, status),
+  KEY idx_fee_payment_slips_status (status, id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- Schools on the first version: columns the current pages read or write that the
 -- first version's tables didn't have. Add-only; existing rows keep their values and

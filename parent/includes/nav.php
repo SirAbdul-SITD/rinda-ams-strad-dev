@@ -16,7 +16,7 @@ return [
     'tabs' => [
         ['label' => 'Home', 'icon' => 'home', 'href' => 'dashboard/index.php', 'match' => ['dashboard/student.php', 'dashboard/students.php']],
         ['label' => 'Results', 'icon' => 'award', 'href' => 'dashboard/past-results.php', 'match' => ['dashboard/results.php', 'dashboard/perfomance.php']],
-        ['label' => 'Fees', 'icon' => 'credit-card', 'href' => 'dashboard/invoices.php', 'match' => ['dashboard/invoice.php', 'dashboard/receipt.php', 'dashboard/family-receipt.php']],
+        ['label' => 'Fees', 'icon' => 'credit-card', 'href' => 'dashboard/invoices.php', 'match' => ['dashboard/invoice.php', 'dashboard/receipt.php', 'dashboard/family-receipt.php', 'dashboard/i-have-paid.php']],
         ['label' => 'Messages', 'icon' => 'mail', 'href' => 'dashboard/messages.php', 'badge' => 'messages'],
     ],
 
@@ -35,6 +35,7 @@ return [
             ['label' => 'Home', 'href' => 'dashboard/index.php', 'icon' => 'home', 'match' => ['dashboard/student.php', 'dashboard/students.php']],
             ['label' => 'Messages', 'href' => 'dashboard/messages.php', 'icon' => 'mail', 'badge' => 'messages'],
             ['label' => 'Fees', 'href' => 'dashboard/invoices.php', 'icon' => 'credit-card', 'match' => ['dashboard/invoice.php', 'dashboard/receipt.php', 'dashboard/family-receipt.php']],
+            ['label' => 'I have paid', 'href' => 'dashboard/i-have-paid.php', 'icon' => 'check-circle'],
             ['heading' => 'Learning'],
             ['label' => 'Results', 'href' => 'dashboard/past-results.php', 'icon' => 'award', 'match' => ['dashboard/results.php', 'dashboard/perfomance.php']],
             ['label' => 'Homework', 'href' => 'dashboard/assignments.php', 'icon' => 'clipboard'],

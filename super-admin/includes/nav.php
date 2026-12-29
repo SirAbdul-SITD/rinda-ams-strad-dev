@@ -19,7 +19,7 @@ return [
         ['label' => 'Students', 'icon' => 'users', 'href' => 'academics/students.php', 'match' => ['academics/']],
         ['label' => 'Fees', 'icon' => 'credit-card', 'href' => 'administration/invoices.php',
          'match' => ['administration/invoice.php', 'administration/owed.php', 'administration/create-invoices.php', 'administration/fees.php', 'administration/update-invoice-status.php',
-             'administration/family-payment.php', 'administration/debtors.php']],
+             'administration/family-payment.php', 'administration/debtors.php', 'administration/payment-slips.php'], 'badge' => 'slips'],
         ['label' => 'Messages', 'icon' => 'mail', 'href' => 'messages/index.php', 'match' => ['messages/']],
     ],
 
@@ -44,6 +44,7 @@ return [
              'match' => ['administration/invoice.php', 'administration/owed.php', 'administration/update-invoice-status.php']],
             ['label' => 'Family Payment', 'href' => 'administration/family-payment.php', 'icon' => 'users'],
             ['label' => 'Debtors', 'href' => 'administration/debtors.php', 'icon' => 'alert-circle'],
+            ['label' => 'Payment Slips', 'href' => 'administration/payment-slips.php', 'icon' => 'inbox', 'badge' => 'slips'],
             ['label' => 'Create Invoices', 'href' => 'administration/create-invoices.php', 'icon' => 'plus-square'],
             ['label' => 'School Expenses', 'href' => 'administration/expenses.php', 'icon' => 'credit-card'],
             ['heading' => 'School'],

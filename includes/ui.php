@@ -248,6 +248,12 @@ if (!function_exists('rinda_ui_head')) {
                 } elseif ($portal === 'student') {
                     require_once __DIR__ . '/student-bell.php';
                     $c = student_counts($pdo, $uid);
+                } elseif ($portal === 'super-admin') { // slips of parents who say "I have paid"
+                    try {
+                        $c['slips'] = (int) $pdo->query("SELECT COUNT(*) FROM fee_payment_slips WHERE status = 'waiting'")->fetchColumn();
+                    } catch (PDOException $e) {
+                        // no parent has sent one yet, so the table is not there
+                    }
                 }
                 if ($portal === 'staffs') { // messages from students, when the school uses the student portal
                     $c['all_messages'] = $c['messages'];

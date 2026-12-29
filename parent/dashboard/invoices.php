@@ -35,7 +35,7 @@ $total = $owed ? array_sum(array_column($owed, 'sum')) : 0;
         <div class="phead"><div>
           <h1 class="page-title">Fees</h1>
           <p><?= $total > 0 ? 'To pay for all your children: <strong>₦' . number_format($total, 2) . '</strong>. Choose a child to see how to pay.' : 'Choose a child to see their invoices and receipts.' ?></p>
-        </div></div>
+        </div><?php if ($total > 0): ?><div class="phead-actions"><a class="btn btn-primary" href="i-have-paid.php">I have paid</a></div><?php endif; ?></div>
         <?php if ($loadError): ?>
           <div class="alert alert-danger">This information could not be loaded. Please try again later.</div>
         <?php else: ?>
