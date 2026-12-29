@@ -68,6 +68,13 @@ if (trim((string) $app['email']) !== '') {
   $ps = $pdo->prepare('SELECT role, firstName, lastName, phoneNumber FROM parents WHERE email = ? AND COALESCE(status, 1) = 1 ORDER BY id LIMIT 1');
   $ps->execute([$app['email']]);
   $account = $ps->fetch(PDO::FETCH_ASSOC) ?: [];
+} else { // a parent without email applied in the parent portal
+  require_once __DIR__ . '/../../parent/includes/own-application.php';
+  if ($by = parent_app_accounts($pdo, $app)) {
+    $ps = $pdo->prepare('SELECT role, firstName, lastName, phoneNumber FROM parents WHERE id = ?');
+    $ps->execute([(int) $by[0]['id']]);
+    $account = $ps->fetch(PDO::FETCH_ASSOC) ?: [];
+  }
 }
 $groups = [
   'Applied by' => ['Email' => $app['email'], 'Parent account' => trim(($account['firstName'] ?? '') . ' ' . ($account['lastName'] ?? '')) . (($account['role'] ?? '') ? ' (' . $account['role'] . ')' : ''),
@@ -262,7 +269,7 @@ try {
             <div class="modal-header">
               <h5 class="modal-title" id="warningModelTitle">Grant admission to <?= $h($name) ?>?</h5>
             </div>
-            <div class="modal-body">The child is added to <?= $h($class['class']) ?>, the fees set for that class are invoiced, and the acceptance letter is emailed to <?= $h($app['email'] ?: 'the parent') ?>.</div>
+            <div class="modal-body">The child is added to <?= $h($class['class']) ?>, <?= trim((string) $app['email']) !== '' ? 'the fees set for that class are invoiced, and the acceptance letter is emailed to ' . $h($app['email']) . '.' : 'and the fees set for that class are invoiced. There is no email address on this application, so no acceptance letter is sent: please tell the parent yourself.' ?></div>
             <div class="modal-footer">
               <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
               <button type="button" class="btn btn-primary" id="link_button">Grant admission</button>

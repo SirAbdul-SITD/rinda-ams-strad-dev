@@ -149,8 +149,9 @@ function pslips_ui_post(PDO $pdo, array $viewer): void
         $one = (int) ($_POST['id'] ?? 0);
         $who = $do === 'make' ? array_diff_key($rows, $fresh) : array_intersect_key($rows, [$one => 1]);
         $who = array_filter($who, static fn($p) => $p['way']);
-        $made = $left = $lastId = 0;
-        $last = '';
+        $made = $left = $lastId = $others = 0;
+        $last = $other = '';
+        $seen = is_string($_POST['seen'] ?? null) && (int) $_POST['seen'] > 0 ? (int) $_POST['seen'] : PHP_INT_MAX; // when this page was opened
         try {
             foreach ($who as $id => $p) {
                 if (microtime(true) > $until) {
@@ -160,7 +161,11 @@ function pslips_ui_post(PDO $pdo, array $viewer): void
                 if ($do !== 'new' && pslips_kind($p, INF) === 'own') {
                     continue;
                 }
-                $pw = parent_issue_temp($pdo, $id, $viewer['name'] ?: 'School office', $do === 'new', $sig);
+                $pw = parent_issue_temp($pdo, $id, $viewer['name'] ?: 'School office', $do === 'new', $sig, $seen, $taken);
+                if ($taken !== null && !isset($fresh[$id])) { // a colleague made one meanwhile: their slip may be printed already
+                    $others++;
+                    $other = $p['name'] . ' was made a moment ago' . ($taken !== '' ? ' by ' . $taken : '');
+                }
                 if ($pw !== null) {
                     $_SESSION['parent_slips'][$id] = ['pw' => $pw, 'sig' => $sig, 'at' => time(), 'email' => 0, 'sms' => 0];
                     $made++;
@@ -173,7 +178,12 @@ function pslips_ui_post(PDO $pdo, array $viewer): void
                 sp_back($here, 'The passwords could not be saved. Please try again.', 'danger');
             }
         }
-        if (!$made && $do !== 'new' && $fresh) { // pressed twice
+        $meanwhile = $others ? ($others === 1 ? "A new slip for $other, in another window. That slip still works, so it was left as it is."
+            : "$others parents were left as they are: slips for them were made a moment ago in another window, and those still work.") : '';
+        if (!$made && $others) {
+            sp_back($here, $meanwhile . ' If it is lost, press the button again.', 'warning');
+        }
+        if (!$made && $fresh && ($do !== 'new' || isset($fresh[$one]))) { // pressed twice
             sp_back($here, 'The slips are ready. Print or send them now.');
         }
         if (!$made) {
@@ -182,7 +192,7 @@ function pslips_ui_post(PDO $pdo, array $viewer): void
         sp_log($pdo, $viewer, $do === 'new' ? 'Parent given a new password' : 'Parent sign-in slips made',
             $made === 1 ? "parent #$lastId $last" : $made . ' parents' . ($scope[1] !== '' ? ', ' . $scope[1] : ''));
         sp_back($here, ($made === 1 ? 'The slip for ' . $last . ' is ready.' : "$made slips are ready.") . ' Print or send ' . ($made === 1 ? 'it' : 'them') . ' now: the password' . ($made === 1 ? '' : 's') . ' can be read only for the next 15 minutes.'
-            . ($left ? " $left more are waiting: press Make slips again." : ''));
+            . ($left ? " $left more are waiting: press Make slips again." : '') . ($meanwhile !== '' ? ' ' . $meanwhile : ''));
     }
 
     if ($do === 'email' || $do === 'sms') {
@@ -289,7 +299,7 @@ function pslips_ui_html(PDO $pdo, array $viewer): string
         }
     }
     $form = static fn(string $do, string $button, string $extra = '', string $ask = '') => '<form method="post" class="d-inline"' . ($ask !== '' ? ' onsubmit="return confirm(' . sp_h(json_encode($ask, JSON_UNESCAPED_UNICODE)) . ')"' : '') . '>' . sp_token()
-        . '<input type="hidden" name="scope" value="' . sp_h($scope[0]) . '"><input type="hidden" name="do" value="' . $do . '">' . $extra . $button . '</form>';
+        . '<input type="hidden" name="scope" value="' . sp_h($scope[0]) . '"><input type="hidden" name="seen" value="' . time() . '"><input type="hidden" name="do" value="' . $do . '">' . $extra . $button . '</form>';
     $s = static fn(int $n): string => $n === 1 ? '' : 's';
     $sub = static fn(array $p): string => '<small class="d-block text-muted" style="overflow-wrap:anywhere">' . implode(' · ', array_map(static fn($w) => str_replace('@', '<wbr>@', sp_h($w)), $p['way'])) . '</small>'
         . ($p['kids'] ? '<small class="d-block text-muted">Parent of ' . sp_h(implode(', ', $p['kids'])) . '</small>' : '');
