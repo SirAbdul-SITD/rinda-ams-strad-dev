@@ -35,6 +35,8 @@ function shop_delete_image(?string $name): void
     if ($name !== '' && is_file(SHOP_IMAGE_DIR . $name)) {
         @unlink(SHOP_IMAGE_DIR . $name);
     }
+    require_once __DIR__ . '/../../includes/small-picture.php';
+    shop_picture_small_gone($name);
 }
 
 /** Image URL relative to a page two folders below the site root (e.g. super-admin/shop). */

@@ -230,6 +230,7 @@ return [
             ['label' => 'Look & colours', 'href' => 'settings/appearance.php', 'icon' => 'droplet'],
             ['label' => 'Student portal', 'href' => 'settings/student-portal.php', 'icon' => 'smartphone'],
             ['label' => 'Online classes', 'href' => 'settings/online-classes.php', 'icon' => 'video'],
+            ['label' => 'Store', 'href' => 'settings/store.php', 'icon' => 'shopping-bag'],
             ['label' => 'Notifications', 'href' => 'settings/notifications.php', 'icon' => 'bell'],
             ['label' => 'Email design', 'href' => 'settings/email-design.php', 'icon' => 'mail'],
             ['label' => 'AI drafting', 'href' => 'settings/ai.php', 'icon' => 'zap', 'locked' => $locked],

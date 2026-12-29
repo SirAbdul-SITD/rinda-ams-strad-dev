@@ -1,4 +1,4 @@
-<?php require_once('../settings.php'); require_once __DIR__ . '/product-image.php'; ?>
+<?php require_once('../settings.php'); require_once __DIR__ . '/product-image.php'; require_once __DIR__ . '/sizes-form.php'; ?>
 <!doctype html>
 <html lang="en">
 
@@ -90,6 +90,7 @@
     END,
     p.id DESC");
       $products = $stmt->fetchAll(PDO::FETCH_ASSOC);
+      $sizes = shop_sizes($pdo, array_column($products, 'id'));
 
       ?>
 
@@ -137,6 +138,9 @@
                                 <?php echo $product['quantity_available'] . ' In Stock'; ?>
                               </p>
                             </div>
+                            <?php if (isset($sizes[(int) $product['id']])): ?>
+                              <p class="small text-muted"><?= htmlspecialchars(implode(', ', array_map(static fn($z) => $z['label'] . ': ' . $z['quantity'], $sizes[(int) $product['id']]))) ?></p>
+                            <?php endif; ?>
                             <button class="btn btn-primary mt-auto w-100 edit-product-btn"
                               data-product-id="<?php echo $product['id']; ?>"
                               data-product-name="<?php echo htmlspecialchars($product['name']); ?>"
@@ -144,6 +148,7 @@
                               data-product-category-id="<?php echo $product['category_id']; ?>"
                               data-category-name="<?= htmlspecialchars((string) $product['category_name']) ?>"
                               data-available-quantity="<?php echo $product['quantity_available']; ?>"
+                              data-sizes="<?= htmlspecialchars((string) json_encode($sizes[(int) $product['id']] ?? [])) ?>"
                               data-product-price="<?php echo $product['price']; ?>"
                               data-product-image="<?= htmlspecialchars(shop_image_url($product['image_url'])) ?>">
                               Edit Product
@@ -218,6 +223,7 @@
                       required>
                   </div>
                 </div>
+                <?= shop_sizes_form('add') ?>
                 <div class="form-group">
                   <label for="add-product-image" class="col-form-label">Product Image:</label>
                   <div class="custom-file">
@@ -310,6 +316,7 @@
                       required>
                   </div>
                 </div>
+                <?= shop_sizes_form('edit') ?>
                 <div class="form-group">
                   <label for="edit-product-image" class="col-form-label">Product Image:</label>
                   <div class="custom-file">
@@ -606,6 +613,8 @@
 
 
 
+    <?= shop_sizes_js() ?>
+
     // Add / edit / delete all answer with JSON {success, message}
     function sendProduct(url, formData, modal) {
       $.ajax({ url: url, type: 'POST', data: formData, processData: false, contentType: false, dataType: 'json' })
@@ -637,6 +646,7 @@
         $('#edit-product-price').val(productPrice);
         $('#edit-categories').val(String(productCategory)).trigger('change');
         $('#edit-product-quantity, #edit-product-quantity-was').val(productQuantity);
+        shopSizesFill($(this).data('sizes'));
         $('#edit-product-thumbnail').attr('src', productImage);
         $('#edit-product-image').val('');
 

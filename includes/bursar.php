@@ -43,7 +43,7 @@ if (!function_exists('bursar_pages')) {
             'administration/remove-plan.php',
             'administration/islamiyyah-fees.php', 'administration/islamiyyah.php', 'administration/islamiyyah-membership.php',
             // Shop: orders and how they were paid (products, stock and handing over stay with the shop)
-            'shop/orders.php', 'shop/search-orders.php', 'shop/get_order_items.php', 'shop/update_payment.php', 'shop/send-receipt.php',
+            'shop/orders.php', 'shop/update_payment.php', 'shop/send-receipt.php',
         ], true);
         $pages['export.php'] = ['type' => ['invoices', 'debtors']];
         return $pages;

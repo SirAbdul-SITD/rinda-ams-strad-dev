@@ -35,6 +35,8 @@ super-admin/lms/uploads/**
 
 # Copies of the demo shop's drawings (includes/demo-data/files/shop)
 uploads/shop/demo-*.webp
+# Small copies of the shop's pictures (includes/small-picture.php)
+uploads/shop/small/
 
 # Private uploads: HR staff documents and parent application documents stay on
 # the server, never in git. Only the folder guards are tracked.

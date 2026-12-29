@@ -1847,3 +1847,31 @@ CREATE TABLE IF NOT EXISTS mark_absences (
   KEY idx_term (session, term),
   KEY idx_type (assessment_id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+-- Shop: sizes of a product with the stock of each, the size of an ordered thing, and extra facts about an order
+-- (the same tables as in includes/shop-sizes.php). The tables products, orders and order_items are not changed.
+
+CREATE TABLE IF NOT EXISTS product_sizes (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  product_id INT NOT NULL,
+  label VARCHAR(40) NOT NULL,
+  quantity INT NOT NULL DEFAULT 0,
+  sort INT NOT NULL DEFAULT 0,
+  active TINYINT NOT NULL DEFAULT 1,
+  KEY idx_product (product_id, active, sort)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+CREATE TABLE IF NOT EXISTS order_item_sizes (
+  order_item_id INT NOT NULL PRIMARY KEY,
+  size_id INT NOT NULL,
+  label VARCHAR(40) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+CREATE TABLE IF NOT EXISTS shop_order_extra (
+  order_id INT NOT NULL PRIMARY KEY,
+  parent_id INT NOT NULL,
+  token VARCHAR(40) NULL,
+  note VARCHAR(300) NOT NULL DEFAULT '',
+  cancelled_by VARCHAR(10) NOT NULL DEFAULT '',
+  cancelled_at DATETIME NULL,
+  UNIQUE KEY uq_token (parent_id, token)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
