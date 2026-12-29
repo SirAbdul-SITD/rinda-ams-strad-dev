@@ -10,6 +10,9 @@ $stmt = $pdo->prepare('SELECT DISTINCT c.id, c.class, c.section_id + 0 AS sec FR
 $stmt->execute([$user_id]);
 $classes = $stmt->fetchAll(PDO::FETCH_ASSOC);
 $notOwnClass = false;
+if (!isset($_GET['class_id']) && count($classes) === 1) {
+    $_GET['class_id'] = (int) $classes[0]['id']; // the only class needs no choice
+}
 if (isset($_GET['class_id']) && $_GET['class_id'] !== '') {
     $reqClassId = is_scalar($_GET['class_id']) ? (int) $_GET['class_id'] : 0;
     if (in_array($reqClassId, array_map('intval', array_column($classes, 'id')), true)) {
@@ -119,6 +122,9 @@ $url = fn(array $change) => 'view_attendance.php?' . http_build_query(array_filt
           <?php if ($allDays): ?><input type="hidden" name="days" value="all"><?php endif; ?>
           <div class="form-row align-items-end">
             <div class="form-group col-md-4">
+              <?php if (count($classes) === 1 && $class_id): ?>
+              <strong><?= ui_e($className) ?></strong><input type="hidden" id="class_id" name="class_id" value="<?= (int) $class_id ?>">
+              <?php else: ?>
               <label for="class_id">Class</label>
               <select class="form-control" id="class_id" name="class_id" required>
                 <option value="">-- Select Class --</option>
@@ -126,6 +132,7 @@ $url = fn(array $change) => 'view_attendance.php?' . http_build_query(array_filt
                   <option value="<?= (int) $c['id'] ?>" <?= ($class_id == $c['id']) ? 'selected' : '' ?>><?= htmlspecialchars($c['class']) ?></option>
                 <?php endforeach; ?>
               </select>
+              <?php endif; ?>
             </div>
             <?php if ($attendance_records || $asked): ?>
             <div class="form-group col-md-3">

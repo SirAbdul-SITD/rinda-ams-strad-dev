@@ -382,7 +382,18 @@ HTML;
     th.mark-sum, td.mark-sum { text-align: center; min-width: 5rem; }
     td.mark-sum { vertical-align: middle; line-height: 1.2; font-variant-numeric: tabular-nums; }
     td.mark-sum small { display: block; color: var(--text-2); }
+    .mark-how { display: none; }
     @media (max-width: 767.98px) { .add_marks_form .mark-abs { min-height: 44px; } .add_marks_form .form-control { min-height: 44px; } }
+    @media screen and (max-width: 767.98px) {
+      /* the choice of assessment and how many are saved stay in view */
+      .mark-top { position: sticky; top: var(--top-h); z-index: 8; align-items: center; flex-wrap: nowrap; margin: 0 -.25rem .5rem; padding: .375rem .25rem; background: var(--surface); }
+      .mark-top .mark-pick { flex: 1 1 0; min-width: 0; font-size: 0; }
+      .mark-top .mark-pick .custom-select { margin: 0; }
+      .mark-top .mark-count { flex: 0 1 auto; max-width: 50%; }
+      .mark-top .mark-count strong { margin: 0; }
+      .mark-top .mark-count span { display: none; }
+      .mark-how { display: block; margin: 0 0 .5rem; font-size: .875rem; color: var(--text-2); }
+    }
   </style>
   <script>
     (function () {
@@ -436,6 +447,8 @@ HTML;
       top.innerHTML = '<label class="mark-pick">Assessment<select class="custom-select"><option value="">All</option></select></label>'
         + '<p class="mark-count"><strong></strong> <span>Marks save by themselves as you go. Enter goes to the next ' + kind + '.</span></p>';
       wrap.parentNode.insertBefore(top, wrap);
+      var how = document.createElement('p'); how.className = 'mark-how no-print'; how.textContent = top.querySelector('.mark-count span').textContent; // on a phone above the bar that stays
+      wrap.parentNode.insertBefore(how, top);
       bar.className = 'mark-bar no-print'; bar.hidden = true; bar.setAttribute('data-no-busy', '');
       bar.innerHTML = '<p role="status"></p><button type="button" class="btn btn-primary"></button>';
       document.body.appendChild(bar);
@@ -684,16 +697,25 @@ HTML;
         only.textContent = pick.value ? '@media screen and (max-width:767.98px){.mark-grid tr>:nth-child(n+2):not(:nth-child(' + (+pick.value + 1) + ')):not(.mark-sum){display:none}'
           // the boxes of one test and the total beside each other
           + 'table.mark-grid{width:100%;min-width:0}table.mark-grid tr>*{padding-left:.5rem;padding-right:.5rem;width:auto;min-width:0}table.mark-grid tr>:first-child{width:6.5rem;min-width:6.5rem;max-width:6.5rem;white-space:normal}'
-          + 'table.mark-grid .add_marks_form input.form-control{width:4rem!important;min-width:0!important;padding-left:.25rem;padding-right:.25rem}table.mark-grid tr>.mark-sum{white-space:normal;overflow-wrap:break-word}}' : '';
+          + 'table.mark-grid .add_marks_form input.form-control{width:4rem!important;min-width:0!important;padding-left:.25rem;padding-right:.25rem}table.mark-grid tr>.mark-sum{white-space:normal;overflow-wrap:break-word}'
+          + (/^exams\b/i.test(title(pick.value)) ? '' : '.mark-exam{display:none}') + '}' : '';
         if (pick.value) col = +pick.value;
         tally();
       }
       pick.addEventListener('change', function () { show(); try { localStorage.setItem('marks-column', pick.value ? title(pick.value) : ''); } catch (e) { /* not remembered */ } });
-      try { var kept = localStorage.getItem('marks-column'); all.call(pick.options).forEach(function (o) { if (o.value && o.textContent === kept) pick.value = o.value; }); } catch (e) { /* not remembered */ }
+      var kept = null;
+      try { kept = localStorage.getItem('marks-column'); } catch (e) { /* not remembered */ }
+      all.call(pick.options).forEach(function (o) { if (o.value && o.textContent === kept) pick.value = o.value; });
+      // Nothing chosen on this phone yet: the first assessment with empty boxes, so that nobody has to scroll sideways.
+      if (kept === null) all.call(pick.options).some(function (o) {
+        var open = o.value && column(+o.value).some(function (f) { return f.querySelector('input[name="marks"]').defaultValue === ''; });
+        if (open) pick.value = o.value;
+        return open;
+      });
       table.classList.add('mark-grid');
       if (all.call(table.rows[0].cells).some(function (c) { return /^exams\b/i.test(c.textContent.trim()); })) {
         var hint = document.createElement('p');
-        hint.className = 'text-muted small mb-2';
+        hint.className = 'text-muted small mb-2 mark-exam';
         hint.textContent = 'Leave the exam box empty until the mark is known. Type 0 for a score of 0. Press ABS (or type A) for a pupil who was absent.';
         (table.closest('.table-responsive') || wrap).insertAdjacentElement('beforebegin', hint);
       }
@@ -733,6 +755,7 @@ HTML;
       var from = new URLSearchParams(location.search), to = from.get('pupil') && all.call(document.querySelectorAll(FORM)).filter(function (f) {
         return f.elements.student_id && f.elements.assessment_id && f.elements.student_id.value === from.get('pupil') && f.elements.assessment_id.value === from.get('box');
       })[0];
+      if (to && pick.value && +pick.value !== to.closest('td').cellIndex) { pick.value = to.closest('td').cellIndex; show(); } // its column was hidden on a phone
       if (to) setTimeout(function () { var i = to.querySelector('input[name="marks"]'); i.scrollIntoView({ block: 'center', inline: 'center' }); i.focus({ preventScroll: true }); }, 300);
     })();
   </script>

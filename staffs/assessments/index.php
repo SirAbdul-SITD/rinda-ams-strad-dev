@@ -1,5 +1,7 @@
 <?php require('../settings.php');
-require_once __DIR__ . '/../../includes/mark-limit.php'; ?>
+require_once __DIR__ . '/../../includes/mark-limit.php';
+require_once __DIR__ . '/../../includes/only-one.php';
+only_subject_go($pdo, (int) $user_id); ?>
 <!doctype html>
 <html lang="en">
 
@@ -85,7 +87,6 @@ require_once __DIR__ . '/../../includes/mark-limit.php'; ?>
                 <p class="mb-3">Choose a subject to enter or change its marks for the current term.</p>
               </div>
             </div>
-            <?php require_once __DIR__ . '/../../includes/notice-board.php'; echo notice_board_card($pdo, 'staffs'); ?>
 
 
 
@@ -181,6 +182,7 @@ require_once __DIR__ . '/../../includes/mark-limit.php'; ?>
 
 
             </div> <!-- end section -->
+            <?php require_once __DIR__ . '/../../includes/notice-board.php'; echo notice_board_card($pdo, 'staffs'); ?>
           </div> <!-- .col-12 -->
         </div> <!-- .row -->
       </div> <!-- .container-fluid -->

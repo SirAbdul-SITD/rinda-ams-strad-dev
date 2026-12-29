@@ -265,7 +265,7 @@ if (!function_exists('class_remarks_page')) {
 
     function class_remarks_past_html(): void
     {
-        echo '<p class="text-muted">This page is for the current term. For an earlier term, open the pupil in <a href="add-remarks.php">Remarks and results</a> and choose Past results.</p>';
+        echo '<p class="text-muted">This page is for the current term. For an earlier term, open the pupil in <a class="d-inline-block py-2" href="add-remarks.php">Remarks and results</a> and choose Past results.</p>';
     }
 
     function class_remarks_class_html(array $p): void

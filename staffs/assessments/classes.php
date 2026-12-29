@@ -1,4 +1,9 @@
-<?php require('../settings.php'); ?>
+<?php require('../settings.php');
+require_once __DIR__ . '/../../includes/only-one.php';
+if ($only = only_class($pdo, (int) $user_id)) { // one class needs no choice
+  header('Location: students.php?class_id=' . $only);
+  exit;
+} ?>
 <!doctype html>
 <html lang="en">
 

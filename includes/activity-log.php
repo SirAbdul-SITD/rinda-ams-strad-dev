@@ -14,7 +14,7 @@
 require_once __DIR__ . '/table-make.php';
 
 if (!function_exists('activity_log')) {
-    define('ACTIVITY_LOG_SKIP_PAGES', '/^(fetch|get|check|search|load|lookup|push|staff-lookup|mark-messages-read|draft)[-_.]|^(class-remarks|bulk-subjects|bulk-teachers|bulk-fees|copy-types|class-move|export|students-export)\.php$/i');
+    define('ACTIVITY_LOG_SKIP_PAGES', '/^(fetch|get|check|search|load|lookup|push|staff-lookup|mark-messages-read|draft)[-_.]|^(class-remarks|ratings|scheme|bulk-subjects|bulk-teachers|bulk-fees|copy-types|class-move|export|students-export)\.php$/i');
     define('ACTIVITY_LOG_SECRET_FIELDS', '/pass|pwd|token|csrf|otp|secret|pin$|^pin|card|cvv|auth|signature|key$|^meet_link$/i');
 
     function activity_log_pdo(?PDO $pdo = null): ?PDO
@@ -223,6 +223,7 @@ if (!function_exists('activity_log')) {
             'Invoice cancelled' => 'Cancelled an invoice', 'Invoices cancelled' => 'Cancelled invoices', 'Invoice put back' => 'Put back a cancelled invoice', 'Students billed' => 'Billed students',
             'Invoices created' => 'Created invoices', 'Invoice status changed' => 'Changed an invoice', 'Mark removed' => 'Removed a mark',
             'Class remarks saved' => 'Wrote result remarks',
+            'Behaviour and skills saved' => 'Rated behaviour and skills', 'Scheme of work saved' => 'Wrote in a scheme of work', 'Scheme of work copied' => 'Copied a scheme of work',
             'Service payment recorded' => 'Recorded a payment', 'Service payment cancelled' => 'Cancelled a payment',
             'Moved to another class' => 'Moved students to a class',
             'Students imported' => 'Imported students', 'Student import undone' => 'Undid a student import',

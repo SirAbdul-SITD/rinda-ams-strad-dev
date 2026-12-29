@@ -803,7 +803,7 @@ if (!function_exists('rf_page')) {
         $p = ['ready' => rf_ready($pdo), 'owner' => $portal === 'super-admin', 'teacher' => $teacher, 'classes' => rc_classes($pdo, $teacher), 'session' => $session, 'term' => $term, 'note' => '',
             'sessions' => $pdo->query('SELECT session FROM sessions ORDER BY session DESC')->fetchAll(PDO::FETCH_COLUMN)];
         $class = is_scalar($_GET['class_id'] ?? null) ? (int) $_GET['class_id'] : 0;
-        $p['class'] = isset($p['classes'][$class]) ? $class : 0;
+        $p['class'] = isset($p['classes'][$class]) ? $class : ($class === 0 && count($p['classes']) === 1 ? (int) array_key_first($p['classes']) : 0); // the only class needs no choice
         $when = [1 => 'First Term', 2 => 'Second Term', 3 => 'Third Term'][$term] . ' ' . $session;
         $one = !$p['ready'] ? 0 : (is_scalar($_GET['student'] ?? null) ? (int) $_GET['student'] : 0);
         if ($one) {
@@ -845,6 +845,9 @@ if (!function_exists('rf_page')) {
     {
         $h = 'rf_e';
         ob_start(); ?>
+    <?php if ($p['class']): /* on a phone one line, that opens */ ?><details class="rc-choose" open><summary><span><?= $h($p['classes'][$p['class']] . ', ' . [1 => 'First Term', 2 => 'Second Term', 3 => 'Third Term'][$p['term']] . ' ' . $p['session']) ?></span><b>Change</b></summary>
+    <style>.rc-choose>summary{display:none}@media screen and (max-width:767.98px){.rc-choose{margin-bottom:.75rem}.rc-choose>summary{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:44px;font-weight:500;cursor:pointer;list-style:none}.rc-choose>summary::-webkit-details-marker{display:none}.rc-choose>summary b{color:var(--accent-text);font-weight:500}.rc-choose .card{margin-bottom:0!important}}</style>
+    <script>if (window.matchMedia('(max-width:767.98px)').matches) document.querySelector('.rc-choose').open = false; window.matchMedia('(min-width:768px)').addListener(function (m) { if (m.matches) document.querySelector('.rc-choose').open = true; });</script><?php endif; ?>
     <form method="get" class="card mb-4"><div class="card-body"><div class="form-row align-items-end">
       <div class="form-group col-md-4"><label for="class_id">Class</label><select class="custom-select" id="class_id" name="class_id" required><option value="">Choose a class</option>
         <?php foreach ($p['classes'] as $k => $c): ?><option value="<?= (int) $k ?>"<?= (int) $k === $p['class'] ? ' selected' : '' ?>><?= $h($c) ?></option><?php endforeach; ?></select></div>
@@ -852,6 +855,7 @@ if (!function_exists('rf_page')) {
       <div class="form-group col-md-3"><label for="term">Term</label><select class="custom-select" id="term" name="term"><?php foreach ([1 => 'First Term', 2 => 'Second Term', 3 => 'Third Term'] as $k => $t): ?><option value="<?= $k ?>"<?= $k === $p['term'] ? ' selected' : '' ?>><?= $t ?></option><?php endforeach; ?></select></div>
       <div class="form-group col-md-2"><button class="btn btn-primary btn-block">Show</button></div>
     </div></div></form>
+    <?= $p['class'] ? '</details>' : '' ?>
         <?php
         return (string) ob_get_clean();
     }
@@ -900,7 +904,11 @@ if (!function_exists('rf_page')) {
             'sessions' => $pdo->query('SELECT session FROM sessions ORDER BY session DESC')->fetchAll(PDO::FETCH_COLUMN)];
         unset($_SESSION['rf_flash']);
         $class = is_scalar($_GET['class_id'] ?? null) ? (int) $_GET['class_id'] : 0;
-        $p['class'] = isset($p['classes'][$class]) ? $class : 0;
+        $p['class'] = isset($p['classes'][$class]) ? $class : ($class === 0 && count($p['classes']) === 1 ? (int) array_key_first($p['classes']) : 0); // the only class needs no choice
+        require_once __DIR__ . '/class-ratings-ui.php';
+        if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['cells']) && !$p['class']) {
+            class_ratings_refuse($teacher === null ? 'Not saved. This class was not found.' : 'Not saved. You are not a class teacher of this class.');
+        }
         if (!$p['ready'] || !$p['class']) {
             return $p;
         }
@@ -916,6 +924,9 @@ if (!function_exists('rf_page')) {
         require_once __DIR__ . '/result-lock.php';
         $p['closed'] = $teacher === null ? null : result_lock_why($pdo, $session, $term, [$p['class']]); // a past term, for teachers
         $p['ask'] = $teacher === null ? result_past_script($pdo, $session, $term, '#rr') : '';
+        if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['cells'])) {
+            class_ratings_answer($pdo, $p, $portal, $by); // the phone view, saved by itself
+        }
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $here = 'ratings.php?' . http_build_query(['class_id' => $p['class'], 'session' => $session, 'term' => $term]);
             if (!rf_csrf_ok()) {
@@ -927,26 +938,24 @@ if (!function_exists('rf_page')) {
             if ($teacher === null && ($wait = result_past_wait($pdo, $session, $term))) {
                 rf_back('danger', $wait['message'], $here);
             }
-            // Only the boxes that were changed are sent, so two people can fill in the same class.
+            // Only the boxes that were changed are sent, each with what it was, so two people can fill in the same class.
             $in = json_decode(is_string($_POST['changes'] ?? null) ? $_POST['changes'] : '', true);
-            $items = array_map('intval', array_column($p['items'], 'id'));
-            $n = 0;
+            $items = array_column($p['items'], 'name', 'id');
+            $names = array_column($p['pupils'], 'name', 'id');
             try {
-                $pdo->beginTransaction();
-                $st = $pdo->prepare('INSERT INTO result_ratings (student_id, class_id, session, term, item_id, rating, rated_by) VALUES (?, ?, ?, ?, ?, ?, ?) ON DUPLICATE KEY UPDATE rating = VALUES(rating), rated_by = VALUES(rated_by)');
-                foreach (is_array($in) ? array_slice($in, 0, 20000) : [] as $c) {
-                    if (is_array($c) && count($c) === 3 && in_array((int) $c[0], $ids, true) && in_array((int) $c[1], $items, true) && is_scalar($c[2]) && ($c[2] === '' || isset($p['scale'][(string) $c[2]]))) {
-                        $st->execute([(int) $c[0], $p['class'], $session, $term, (int) $c[1], (string) $c[2], mb_substr($by, 0, 150)]);
-                        $n++;
-                    }
-                }
-                $pdo->commit();
-            } catch (PDOException $e) {
-                $pdo->inTransaction() && $pdo->rollBack();
+                $r = class_ratings_save($pdo, $p['class'], $session, $term, $ids, array_keys($items), $p['scale'], is_array($in) ? array_slice($in, 0, 20000) : [], $by);
+            } catch (Throwable $e) {
                 error_log('ratings: ' . $e->getMessage());
                 rf_back('danger', 'That could not be saved. Please try again.', $here);
             }
-            rf_back($n ? 'success' : 'info', $n ? ($n === 1 ? '1 rating saved.' : "$n ratings saved.") : 'Nothing was changed.', $here);
+            class_ratings_log($pdo, $portal, (int) ($_SESSION['user_id'] ?? 0), $by, class_ratings_where($p), $names, $items, $r['written']);
+            $n = count($r['saved']);
+            $text = $n ? ($n === 1 ? '1 rating saved.' : "$n ratings saved.") : 'Nothing was changed.';
+            if ($r['changed']) {
+                $text = ($n ? $text : 'Not saved.') . ' ' . (count($r['changed']) === 1 ? 'One rating was' : count($r['changed']) . ' ratings were') . ' changed by somebody else after you opened this page, so yours was not saved there: '
+                    . implode('; ', array_map(static fn($c) => $names[$c[0]] . ', ' . $items[$c[1]] . ' is ' . ($c[2] === '' ? 'empty' : $c[2]) . ' now', array_slice($r['changed'], 0, 8))) . (count($r['changed']) > 8 ? ' and more' : '') . '.';
+            }
+            rf_back($r['changed'] ? 'warning' : ($n ? 'success' : 'info'), $text, $here);
         }
         $p['got'] = rc_ratings($pdo, $ids, $p['class'], $session, $term);
         return $p;
@@ -966,11 +975,13 @@ if (!function_exists('rf_page')) {
     <?php elseif ($p['class'] && !$p['pupils']): ?><div class="alert alert-info">No pupils in this class for that term.</div>
     <?php elseif ($p['class'] && !empty($p['closed'])): ?>
     <?= result_lock_note($p['closed']) ?>
-    <div class="card mb-4"><div class="card-body"><div class="rr-wrap" tabindex="0" role="region" aria-label="Ratings"><table class="rr no-stack">
+    <?= class_ratings_phone_html($p) ?>
+    <div class="card mb-4" id="rr"><div class="card-body"><div class="rr-wrap" tabindex="0" role="region" aria-label="Ratings"><table class="rr no-stack">
       <thead><tr><th scope="col">Pupil</th><?php foreach ($p['items'] as $it): ?><th scope="col"><small><?= $h($it['grp']) ?></small><?= $h($it['name']) ?></th><?php endforeach; ?></tr></thead>
       <tbody><?php foreach ($p['pupils'] as $s): ?><tr><th scope="row"><?= $h($s['name']) ?></th><?php foreach ($p['items'] as $it): ?><td class="text-center"><?= $h($p['got'][(int) $s['id']][(int) $it['id']] ?? '') ?: '<span class="text-muted">&mdash;</span>' ?></td><?php endforeach; ?></tr><?php endforeach; ?></tbody>
     </table></div></div></div>
     <?php elseif ($p['class']): ?>
+    <?= class_ratings_phone_html($p) ?>
     <form method="post" class="card mb-4" id="rr" data-guard action="ratings.php?<?= $h(http_build_query(['class_id' => $p['class'], 'session' => $p['session'], 'term' => $p['term']])) ?>"><div class="card-body">
       <?= rf_field() ?><input type="hidden" name="changes">
       <p class="text-muted"><?= $h(implode(', ', array_map(fn($k, $v) => $k . ($v !== '' ? " = $v" : ''), array_keys($p['scale']), $p['scale']))) ?>. Use the top row to give the whole class the same rating, then change the ones that differ.</p>
@@ -993,7 +1004,7 @@ if (!function_exists('rf_page')) {
         if (c != null) { var v = e.target.value; if (v !== '') all.forEach(function (s) { if (s.dataset.c === c) s.value = v; }); e.target.value = ''; }
         count();
       });
-      f.addEventListener('submit', function () { f.elements.changes.value = JSON.stringify(changed().map(function (s) { return [+s.dataset.s, +s.dataset.i, s.value]; })); });
+      f.addEventListener('submit', function () { f.elements.changes.value = JSON.stringify(changed().map(function (s) { return [+s.dataset.s, +s.dataset.i, s.value, s.dataset.was]; })); });
     })();
     </script>
     <?= $p['ask'] ?? '' ?>
