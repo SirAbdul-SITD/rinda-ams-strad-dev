@@ -21,13 +21,13 @@ const ACTIVITY_AREAS = [
     'money' => ['Fees and money', ['administration/%fee%', 'administration/%invoice%', 'administration/%payment%', 'administration/%expense%', 'administration/%income%', 'administration/debtors%', 'administration/family-%', 'administration/service-%', 'administration/money-%', 'administration/bill-%', 'administration/cancel-invoice%', 'administration/fee-plan%', 'dashboard/cancel-signup%']],
     'marks' => ['Marks and results', ['assessments/%', 'settings/grading%', 'settings/results%']],
     'attendance' => ['Attendance', ['%attendance%']],
-    'people' => ['Students and parents', ['academics/%student%', 'academics/%parent%', 'academics/admit%', 'academics/%application%', 'academics/grant-admission%', 'academics/promotion%', 'academics/class_update%', 'academics/class-move%', 'academics/class_management%', 'academics/upload%', 'academics/import-%', 'dashboard/link-child%', 'dashboard/student-pin%', 'dashboard/my-details%', 'confirm-email%']],
+    'people' => ['Students and parents', ['academics/%student%', 'academics/%parent%', 'academics/admit%', 'academics/%application%', 'academics/grant-admission%', 'academics/promotion%', 'academics/class_update%', 'academics/class-move%', 'academics/class_management%', 'academics/upload%', 'academics/import-%', 'academics/elections%', 'dashboard/link-child%', 'dashboard/student-pin%', 'dashboard/my-details%', 'confirm-email%']],
     'classes' => ['Classes, subjects and timetable', ['academics/%class%', 'academics/%subject%', 'academics/%section%', 'academics/%group%', 'academics/%teacher%', 'academics/timetable%', 'academics/clubs%']],
-    'staff' => ['Staff and pay', ['hr/%']],
-    'messages' => ['Messages and notices', ['messages/%', 'academics/message%', '%notice%', 'administration/calendar%']],
-    'lms' => ['E-learning', ['lms/%', 'Lesson notes%', 'Assignments%', 'curriculum/%']],
-    'services' => ['Hostel, transport and meals', ['administration/hostel%', 'administration/room-%', 'administration/vehicles%', 'administration/drivers%', 'administration/%route%', 'administration/%shuttle%', 'administration/%breakfast%', 'administration/%lunch%', 'administration/%iep%', 'administration/%shadow%', 'administration/islamiyyah%', 'administration/membership%']],
-    'shop' => ['Shop', ['shop/%']],
+    'staff' => ['Staff and pay', ['hr/%', 'academics/staff-%']],
+    'messages' => ['Messages and notices', ['messages/%', 'academics/message%', '%notice%', 'administration/calendar%', 'academics/support%']],
+    'lms' => ['E-learning', ['lms/%', 'resources/%', 'Lesson notes%', 'Assignments%', 'curriculum/%', 'academics/lesson-notes%', 'academics/scheme%', 'academics/assignments%', 'academics/tests%', 'academics/online-classes%', 'academics/library%', 'academics/entrance%', 'academics/practice%']],
+    'services' => ['Hostel, transport and meals', ['administration/hostel%', 'administration/room-%', 'administration/vehicles%', 'administration/drivers%', 'administration/%route%', 'administration/%shuttle%', 'administration/%breakfast%', 'administration/%lunch%', 'administration/%iep%', 'administration/%shadow%', 'administration/islamiyyah%', 'administration/membership%', 'administration/remove-plan%', 'academics/subscribe-islamiyyah%']],
+    'shop' => ['Shop', ['shop/%', 'dashboard/orders%', 'settings/store%']],
     'settings' => ['Settings and own account', ['settings%', 'profile/%']],
     'files' => ['Downloads', ['%export%', 'settings/backup%']],
     'signin' => ['Sign-ins', ['login']],
@@ -41,14 +41,18 @@ if (!function_exists('activity_lines')) {
     /** Passwords, PINs, tokens, card and account numbers never show, also not in lines written long ago. */
     function activity_safe(string $text): string
     {
-        // "password=abc", "new_pin=1234", "api_key=..."
-        $text = preg_replace('/\b([\w\[\]-]*(?:pass(?:word|code|wd)?|pwd|csrf|token|secret|otp|cvv|signature|api_?key|auth(?!or))(?<!pass(?=port))[\w\[\]-]*)\s*=\s*[^,]*/i', '$1=hidden', $text);
-        $text = preg_replace('/\b((?:[\w-]*_)?pins?(?:_[\w-]*)?|card[\w-]*)\s*=\s*[^,]*/i', '$1=hidden', $text);
-        // in a sentence: "Your PIN is 4821", "password: Abc123"
+        // "password=abc", "new_pin=1234", "api_key=...": all up to the next field, as a password can have a comma
+        $value = '\s*=(?:(?!,\s*[A-Za-z_][\w-]*(?:\[\d+\]|(?: file)?=)).)*';
+        $text = preg_replace('/\b([\w\[\]-]*(?:pass(?:word|code|wd)?|pwd|csrf|token|secret|otp|cvv|iban|signature|api_?key|auth(?!or))(?<!pass(?=port))[\w\[\]-]*|[\w-]*_key)' . $value . '/is', '$1=hidden', $text);
+        $text = preg_replace('/\b((?:[\w-]*_)?pins?(?:_[\w-]*)?|card[\w-]*)' . $value . '/is', '$1=hidden', $text);
+        $text = preg_replace('/\b([A-Za-z]*[a-z]P(?:in|IN)s?)' . $value . '/s', '$1=hidden', $text);
+        // in a sentence: "Your PIN is 4821", "password: Abc123", "PIN for Ada: 4821", "login code 482190"
+        $text = preg_replace('/\b(password|passcode)"?\s*[:=]?\s*"(?!hidden")[^"]*"/iu', '$1 hidden', $text);
         $text = preg_replace('/\b(password|passcode|pin|pin code|otp|token)(\s*(?::|=)\s*|\s+(?:is|was)\s+(?:now\s+)?|\s+(?=\d{4,}\b))(?!hidden|made|sent)\S+/iu', '$1 hidden', $text);
+        $text = preg_replace('/\b(pins?|otp|(?:login|sign-in|verification|security|access) code)\b([^\d,;#]{0,60})(?<!\d)\d{4,8}\b(?:\s*,\s*\d{4,8}\b)*/iu', '$1$2hidden', $text);
         // account numbers: only the last four digits. A number inside a reference (RMS_1791552589_5F) is no account.
-        $text = preg_replace_callback('/\b((?:[\w-]*(?:account|acct|iban|nuban)[\w-]*)\s*[=:]\s*)([\d][\d\s-]{5,}\d)/i', static fn($m) => $m[1] . activity_end($m[2]), $text);
-        return preg_replace_callback('/(?<![\w.\/#+-])(?:\d{10}|\d{12,19}|\d{4}(?:[ -]\d{4}){2,3})(?![\w\/])/', static fn($m) => activity_end($m[0]), $text) ?? '';
+        $text = preg_replace_callback('/\b((?:[\w-]*(?:account|acct|nuban)[\w-]*)\s*[=:]\s*)([\d][\d\s-]{5,}\d)/i', static fn($m) => $m[1] . activity_end($m[2]), $text);
+        return preg_replace_callback('/(?<![\w.#+])(?<!amount=|seen=)(?:\d{10}|\d{12,19}|\d{4}(?:[ -]\d{4}){2,3})(?!\w)/', static fn($m) => activity_end($m[0]), $text) ?? '';
     }
 
     function activity_end(string $number): string
@@ -154,16 +158,16 @@ if (!function_exists('activity_lines')) {
             'save-marks' => ['changed a mark', 'changed {n} marks', null, ['student', 'subject', 'class', 'term']],
             'save-student-marks' => ['changed a mark', 'changed {n} marks', null, ['student', 'subject', 'class', 'term']],
             'update-result-remarks' => ['wrote a remark', 'wrote {n} remarks', null, ['student', 'class', 'term']],
-            'update-result-info' => ['changed the result details of a student', 'changed the result details of {n} students', null, ['student', 'class', 'term']],
-            'academics/mark_attendance' => ['marked attendance', 'marked attendance {n} times', null, ['class', 'date', 'pupils']],
+            'update-result-info' => ['changed the result details of a student', 'changed the result details of students {n} times', null, ['student', 'class', 'term']],
+            'mark_attendance:clear_day' => ['cleared the attendance of a day', '', null, ['class', 'date']], 'academics/mark_attendance' => ['marked attendance', 'marked attendance {n} times', null, ['class', 'date', 'pupils']],
             'hr/save-attendance' => ['marked staff attendance', 'marked staff attendance {n} times', null, ['staff', 'date']],
-            'hr/attendance-import' => ['imported staff attendance', '', null, []],
+            'hr/attendance-import' => ['used the import of staff attendance', '', null, []], 'attendance-import:save' => ['imported staff attendance', '', null, []],
             'admit' => ['admitted a student', 'admitted {n} students', null, ['"firstName', '"first_name', 'class']],
             'grant-admission' => ['admitted a student', 'admitted {n} students', null, ['"name', 'class']],
             'change_application_status' => ['changed an application', 'changed {n} applications', null, ['ref', 'to']],
             'application-interview' => ['changed the interview day of an application', '', null, ['ref']],
             'application-photo' => ['used the passport photo of an application', '', null, ['ref']],
-            'update-student-info' => ['changed the details of a student', 'changed the details of students {n} times', 'student', ['student']],
+            'update-student-info' => ['changed the details of a student', 'changed the details of students {n} times', 'student', ['student', '"firstName', '"lastName']],
             'switch_student_status' => ['turned a student on or off', 'turned students on or off {n} times', 'student', ['student']],
             'delete-student' => ['deleted a student for good', 'deleted {n} students for good', 'student', ['student']],
             'student' => ['opened the page of a student', 'opened the page of a student {n} times', 'student', ['student', '"admission_no']],
@@ -180,7 +184,8 @@ if (!function_exists('activity_lines')) {
             'unlink-student' => ['unlinked a parent from a student', 'unlinked parents from students {n} times', 'student', ['parent', 'student']],
             'class_update' => ['moved students to a class', '', null, ['class']],
             'promotion' => ['used Promote Students', '', null, []], 'promotion:promote' => ['promoted students', '', null, []], 'promotion:undo' => ['undid a promotion', '', null, []], 'promotion:preview' => ['looked at a promotion before doing it', '', null, []],
-            'import-students' => ['imported students', '', null, ['class']],
+            'import-students' => ['used Import Students', '', null, ['class']], 'import-students:confirm' => ['imported students', '', null, ['class']], 'student-imports' => ['used Past Imports', '', null, []],
+            'resources/upload' => ['added learning material', 'added learning material {n} times', null, ['"name', '"title']], 'lms/upload' => ['added learning material', 'added learning material {n} times', null, ['"name', '"title']],
             'upload' => ['uploaded a picture', 'uploaded {n} pictures', null, ['student']],
             'add_class' => ['added a class', 'added {n} classes', null, ['"class', '"class_name']], 'edit_class' => ['changed the name of a class', '', 'class', ['class']], 'remove_class' => ['removed a class', 'removed {n} classes', 'class', ['class']],
             'add_subject' => ['added a subject', 'added {n} subjects', null, ['"subject', 'class']], 'edit_subject' => ['changed the name of a subject', '', 'subject', ['subject']], 'remove_subject' => ['removed a subject', 'removed {n} subjects', 'subject', ['subject']],
@@ -193,26 +198,26 @@ if (!function_exists('activity_lines')) {
             'send-message' => ['sent a message', 'sent {n} messages', null, ['audience', '"subject']], 'message-parent' => ['wrote to a parent', 'wrote to parents {n} times', null, ['parent', '"subject']], 'message-class' => ['wrote to the parents of a class', 'wrote to parents {n} times', null, ['class', '"subject']],
             'support-tickets' => ['changed a help request', 'changed help requests {n} times', 'ticket', ['ticket']], 'support-tickets:reply' => ['answered a help request', 'answered {n} help requests', 'ticket', ['ticket']], 'support-tickets:delete' => ['deleted a help request', '', null, []],
             'templates' => ['changed the message templates', '', null, ['"title']],
-            'add-notice' => ['posted a notice', 'posted {n} notices', null, ['"subject', '"title']], 'delete-notice' => ['deleted a notice', 'deleted {n} notices', null, []],
+            'add-notice' => ['posted a notice', 'posted {n} notices', null, ['"subject', '"title']], 'add-notice:edit' => ['changed a notice', 'changed notices {n} times', null, ['"subject', '"title']], 'delete-notice' => ['deleted a notice', 'deleted {n} notices', null, []],
             'calendar:add_event' => ['added an event to the calendar', 'added {n} events to the calendar', null, ['"title']], 'calendar:update_event' => ['changed an event in the calendar', 'changed {n} events in the calendar', null, ['"title']], 'calendar:delete_event' => ['deleted an event from the calendar', '', null, []],
             'fee-payment' => ['used Payments and discounts', '', null, ['student']], 'family-payment' => ['used Family Payment', '', null, ['parent']], 'family-receipt' => ['used a family receipt', '', null, []], 'service-payment' => ['used payments of a school service', '', null, []],
             'debtors' => ['used the list of debtors', '', null, []], 'payment-slips' => ['checked a payment slip', 'checked {n} payment slips', null, []], 'invoice' => ['opened an invoice', '', null, []], 'update-invoice-status' => ['opened an invoice', 'opened {n} invoices', null, []],
             'change_invoice_status' => ['changed an invoice', 'changed {n} invoices', null, []], 'invoice-reminder' => ['sent a fee reminder', 'sent {n} fee reminders', null, []], 'cancel-invoice' => ['used Cancel invoices', '', null, []], 'create-invoices' => ['used Create Invoices', '', null, ['class', 'term']], 'bill-students' => ['used Bill Students', '', null, []],
             'membership-page:remove' => ['took a student out of a school service', '', null, []], 'membership-page:set_status' => ['changed a payment of a school service', '', null, []], 'membership-page' => ['added a student to a school service', '', null, ['student']],
-            'hostel-membership:checkout' => ['checked a student out of the hostel', 'checked {n} students out of the hostel', null, []], 'hostel-membership' => ['checked a student in to the hostel', 'checked {n} students in to the hostel', null, ['student']],
+            'hostel-membership:checkout' => ['checked a student out of the hostel', 'checked {n} students out of the hostel', null, []], 'hostel-membership:charge' => ['used Create hostel invoices', '', null, []], 'hostel-membership' => ['checked a student in to the hostel', 'checked {n} students in to the hostel', null, ['student']],
             'hostel' => ['changed the hostels', '', null, ['"hostel_name']], 'room-types' => ['changed the hostel rooms', '', null, ['"room_number']], 'vehicles' => ['changed the vehicles', '', null, ['"plate_number']], 'drivers' => ['changed the drivers', '', null, ['"first_name', '"last_name']],
             'expenses' => ['changed the expenses', '', null, []], 'add-expense' => ['saved an expense', 'saved {n} expenses', null, ['"description']], 'delete-expense' => ['deleted an expense', '', null, []], 'other-income-save' => ['saved other income', '', null, ['"description']], 'money-categories' => ['changed the money categories', '', null, ['"name']],
             'save-staff' => ['saved a staff member', 'saved {n} staff members', 'staff', ['staff', '"first_name', '"last_name']], 'staff-login' => ['changed the sign-in of a staff member', '', 'staff', ['staff']], 'staff-files' => ['changed the files of a staff member', '', null, ['staff']],
             'add-penalty' => ['gave a penalty', 'gave {n} penalties', null, ['staff', 'date']], 'update-penalty' => ['changed a penalty', '', null, ['staff']], 'delete-penalty' => ['deleted a penalty', 'deleted {n} penalties', null, []], 'resolve-penalty' => ['marked a penalty settled', 'marked {n} penalties settled', null, []],
             'change-request-status' => ['answered a leave request', 'answered {n} leave requests', 'leave', ['leave']], 'leave-application' => ['used Leave Applications', '', 'leave', ['staff', 'leave']], 'submit_leave' => ['asked for leave', '', null, []], 'cancel_leave' => ['took back a leave request', '', null, []], 'apply-leave' => ['entered leave for a staff member', '', null, ['staff']],
-            'loans' => ['used Loans and advances', '', 'loan', ['staff', 'loan']], 'payroll' => ['used Payroll', '', null, ['"month']], 'payroll-settings' => ['changed the payroll settings', '', null, []], 'salary-structure' => ['changed a salary', '', null, ['staff']], 'save-fingerprint' => ['saved a fingerprint number', '', null, ['staff']],
+            'loans' => ['used Loans and advances', '', 'loan', ['staff', 'loan']], 'payroll' => ['used Payroll', '', null, ['"month']], 'payroll-settings' => ['changed the payroll settings', '', null, []], 'salary-structure' => ['changed a salary', '', null, ['staff']], 'salary-structure:add_item' => ['added a pay item', '', null, ['"name']], 'salary-structure:edit_item' => ['changed a pay item', '', null, ['"name']], 'save-fingerprint' => ['saved a fingerprint number', '', null, ['staff']],
             'assessment-types' => ['changed the assessment types', '', null, ['"name', '"assessment_type', 'class']], 'assessment-types:delete' => ['deleted an assessment type', '', null, []], 'question-bank' => ['saved a question in the question bank', 'saved {n} questions in the question bank', null, []], 'question-bank:delete' => ['deleted a question from the question bank', '', null, []],
             'release-results' => ['changed which results parents see', '', null, []], 'grading' => ['changed the grading', '', null, []], 'result-format-edit' => ['changed a report card format', '', null, ['"name']], 'result-formats' => ['changed the report card formats', '', null, []],
             'add_product' => ['added a product to the shop', 'added {n} products to the shop', null, ['"product_name', '"name']], 'update_product' => ['changed a product of the shop', '', null, ['"product_name', '"name']], 'delete_product' => ['deleted a product from the shop', '', null, []], 'update_status' => ['changed a shop order', 'changed {n} shop orders', null, []], 'update_payment' => ['changed the payment of a shop order', '', null, []], 'send-receipt' => ['sent a shop receipt', '', null, []],
             'edit_profile' => ['changed their own details', '', null, []], 'profile/settings' => ['changed their own account', '', null, []], 'profile/index' => ['changed their own account', '', null, []], 'request_reason' => ['asked a staff member for a reason', '', null, ['staff']],
-            'settings/index' => ['changed the school settings', '', null, []], 'sessions' => ['changed the academic years', '', null, ['"session', '"name']], 'sessions:delete' => ['deleted an academic year', '', null, []], 'next-term' => ['changed the term dates', '', null, []], 'logo' => ['changed the school logo', '', null, []],
+            'settings/index' => ['changed the school settings', '', null, []], 'sessions' => ['changed the academic years', '', null, ['"session', '"name']], 'sessions:delete' => ['deleted an academic year', '', null, []], 'next-term' => ['used Start next term', '', null, []], 'next-term:dates' => ['changed the term dates', '', null, []], 'logo' => ['changed the school logo', '', null, []],
             'permissions' => ['changed who may do what', '', null, []], 'permissions:admin_status' => ['turned a super admin on or off', '', null, []], 'permissions:admin_password' => ['gave a super admin a new password', '', null, []], 'permissions:add_admin' => ['added a super admin', '', null, ['"first_name', '"last_name']], 'permissions:staff_access' => ['changed what a staff member may open', '', 'staff', ['staff']], 'permissions:admin_portal_perms' => ['changed what admins may do', '', null, []],
-            'notifications' => ['changed the notifications', '', null, []], 'appearance' => ['changed the look and colours', '', null, []], 'messaging' => ['changed the SMS and WhatsApp settings', '', null, []], 'settings/results' => ['changed the settings for results', '', null, []], 'settings/ai' => ['changed the AI settings', '', null, []], 'db-update' => ['used Database update', '', null, []], 'settings/student-portal' => ['changed the settings of the student portal', '', null, []], 'settings/online-classes' => ['changed the settings of online classes', '', null, []], 'settings/admissions' => ['changed the admission settings', '', null, []], 'email-design' => ['changed the design of emails', '', null, []],
+            'notifications' => ['changed the notifications', '', null, []], 'appearance' => ['changed the look and colours', '', null, []], 'messaging' => ['used the SMS and WhatsApp settings', '', null, []], 'settings/results' => ['changed the settings for results', '', null, []], 'settings/ai' => ['changed the AI settings', '', null, []], 'ai:test' => ['tried AI drafting', '', null, []], 'db-update' => ['used Database update', '', null, []], 'settings/student-portal' => ['changed the settings of the student portal', '', null, []], 'settings/online-classes' => ['changed the settings of online classes', '', null, []], 'settings/admissions' => ['changed the admission settings', '', null, []], 'email-design' => ['changed the design of emails', '', null, []], 'email-design:test' => ['sent a sample email', '', null, []],
             'lesson-notes' => ['used Lesson notes', '', null, ['subject', '"topic']], 'assignments' => ['used Assignments', '', null, ['"title']], 'materials' => ['changed the learning materials', '', null, ['"title', '"name']], 'scheme' => ['changed a scheme of work', '', null, ['subject']], 'print' => ['printed results', 'printed results {n} times', null, ['student', 'class', 'term']],
             'staff' => ['opened the page of a staff member', '', 'staff', ['staff']], 'edit_staff' => ['opened the details of a staff member', '', 'staff', ['staff']],
             'student-assessment' => ['opened the marks of a student', '', null, ['student', 'class']], 'past-student-assessment' => ['opened old marks of a student', '', null, ['student', 'class']], 'subject-assessment' => ['opened the marks of a subject', '', 'subject', ['subject', 'class']], 'past-subject-assessment' => ['opened old marks of a subject', '', 'subject', ['subject', 'class']], 'student-remark' => ['opened the remarks of a student', '', null, ['student', 'class']], 'past-students' => ['opened old marks', '', null, ['class']], 'past-subjects' => ['opened old marks', '', null, ['class']],
@@ -225,7 +230,7 @@ if (!function_exists('activity_lines')) {
         return [
             'Signed in' => ['signed in', 'signed in {n} times'], 'Sign-in failed' => ['Someone could not sign in', 'Someone could not sign in, {n} times'],
             'Fee payment recorded' => ['recorded a payment', 'recorded {n} payments'], 'Fee payment voided' => ['cancelled a payment', 'cancelled {n} payments'], 'Fee discount given' => ['gave a discount', 'gave {n} discounts'],
-            'Fee extra charge added' => ['added an extra charge', 'added {n} extra charges'], 'Family payment recorded' => ['recorded a payment for a family', 'recorded payments for {n} families'], 'Family payment cancelled' => ['cancelled a payment of a family', 'cancelled {n} payments of families'],
+            'Fee extra charge added' => ['added an extra charge', 'added {n} extra charges'], 'Family payment recorded' => ['recorded a payment for a family', 'recorded payments for families {n} times'], 'Family payment cancelled' => ['cancelled a payment of a family', 'cancelled payments of families {n} times'],
             'Service payment recorded' => ['recorded a payment for a school service', 'recorded {n} payments for school services'], 'Service payment cancelled' => ['cancelled a payment for a school service', 'cancelled {n} payments for school services'],
             'Fee reminder sent' => ['sent a fee reminder', 'sent {n} fee reminders'], 'Fee reminders sent' => ['sent fee reminders', 'sent fee reminders {n} times'], 'Invoice put back' => ['put back a cancelled invoice', 'put back {n} cancelled invoices'],
             'Students billed' => ['billed students', 'billed students {n} times'], 'Payment slip accepted' => ['accepted a payment slip', 'accepted {n} payment slips'], 'Payment slip not accepted' => ['did not accept a payment slip', 'did not accept {n} payment slips'],
@@ -233,14 +238,14 @@ if (!function_exists('activity_lines')) {
             'Marks reminder sent' => ['reminded teachers of missing marks', ''], 'Grading changed' => ['changed the grading', ''], 'Grading of a past term changed' => ['changed the grading of a past term', ''], 'Current term changed' => ['changed the current term', ''],
             'Moved to another class' => ['moved students to another class', ''], 'Parent changed own details' => ['changed their own details', ''], 'Parent changed own email address' => ['changed their own email address', ''], 'Own bank details changed' => ['changed their own bank details', ''],
             'Parent asked to link a child' => ['asked to link a child', 'asked to link {n} children'], 'Parent request accepted' => ['accepted the request of a parent', 'accepted {n} requests of parents'], 'Parent request declined' => ['declined the request of a parent', 'declined {n} requests of parents'],
-            'Parent given a new password' => ['gave a parent a new password', 'gave {n} parents a new password'], 'Parent sign-in slips made' => ['made sign-in slips for parents', ''], 'Parent sign-in details sent' => ['sent sign-in details to parents', 'sent sign-in details to parents {n} times'],
-            'Reset staff password' => ['gave a staff member a new password', 'gave {n} staff members a new password'], 'Student PIN made' => ['made a new PIN for a student', 'made new PINs for students {n} times'], 'Student PINs made' => ['made PINs for students', ''],
+            'Parent given a new password' => ['gave a parent a new password', 'gave parents a new password {n} times'], 'Parent sign-in slips made' => ['made sign-in slips for parents', ''], 'Parent sign-in details sent' => ['sent sign-in details to parents', 'sent sign-in details to parents {n} times'],
+            'Reset staff password' => ['gave a staff member a new password', 'gave staff members a new password {n} times'], 'Student PIN made' => ['made a new PIN for a student', 'made new PINs for students {n} times'], 'Student PINs made' => ['made PINs for students', ''],
             'Exported' => ['downloaded a list', 'downloaded {n} lists'], 'Backup downloaded' => ['downloaded a backup of the database', 'downloaded {n} backups of the database'], 'Exported attendance summary' => ['downloaded the attendance summary', ''], 'Exported leave balances' => ['downloaded the leave balances', ''],
             'Imported fingerprint log' => ['imported the fingerprint log', ''], 'Fingerprint sync' => ['read attendance from the fingerprint machine', ''], 'Payroll prepared' => ['prepared the payroll', ''], 'Payroll discarded' => ['threw away an unpaid payroll', ''], 'Payroll paid' => ['marked salaries as paid', ''], 'Payment undone' => ['set a paid salary back to unpaid', ''],
             'Salaries in School Expenses' => ['wrote the salaries in School Expenses', ''], 'Salary changed' => ['changed a salary', 'changed {n} salaries'], 'Leave filed' => ['entered leave for a staff member', ''],
             'Leave approved' => ['approved a leave request', 'approved {n} leave requests'], 'Leave rejected' => ['rejected a leave request', 'rejected {n} leave requests'], 'Leave cancelled' => ['cancelled a leave request', 'cancelled {n} leave requests'],
-            'Passport photo used as picture' => ['used the passport photo of an application as the picture of the student', ''], 'Published' => ['published a report card format', ''], 'Message sent to students' => ['wrote to students', 'wrote to students {n} times'], 'Read a student conversation' => ['read the messages between a student and a teacher', ''],
-            'Service sign-up cancelled' => ['cancelled a sign-up for a school service', ''], 'Order payment changed' => ['changed the payment of a shop order', 'changed the payment of {n} shop orders'], 'Test email' => ['sent a test email', 'sent {n} test emails'], 'Set-up guide hidden' => ['hid the set-up guide', ''],
+            'Passport photo used as picture' => ['used the passport photo of an application as the picture of the student', ''], 'Notice sent again' => ['sent a notice again', ''], 'Promotion undone' => ['undid a promotion', ''], 'Student import undone' => ['took back an import of students', ''], 'Published' => ['published a report card format', ''], 'Message sent to students' => ['wrote to students', 'wrote to students {n} times'], 'Read a student conversation' => ['read the messages between a student and a teacher', ''],
+            'Service sign-up cancelled' => ['cancelled a sign-up for a school service', ''], 'Order payment changed' => ['changed the payment of a shop order', 'changed the payment of shop orders {n} times'], 'Test email' => ['sent a test email', 'sent {n} test emails'], 'Set-up guide hidden' => ['hid the set-up guide', ''],
             'Look & colours changed' => ['changed the look and colours', ''], 'Online classes turned on' => ['turned online classes on', ''], 'Online classes turned off' => ['turned online classes off', ''], 'Acceptance letter set back to the usual words' => ['set the acceptance letter back to the usual words', ''],
             'Online test marked' => ['marked an online test', 'marked online tests {n} times'], 'Online test copied to marks' => ['copied online test scores to C.A. marks', ''], 'Term dates saved' => ['saved the term dates', ''], 'Material added' => ['added learning material', 'added learning material {n} times'],
         ];
@@ -296,7 +301,8 @@ if (!function_exists('activity_lines')) {
                 }
             }
         }
-        return $menu[$page] ?? ucfirst(str_replace(['-', '_'], ' ', basename($page, '.php')));
+        $file = basename($page, '.php');
+        return $menu[$page] ?? ucfirst(str_replace(['-', '_'], ' ', $file === 'index' && strpos($page, '/') ? basename(dirname($page)) : $file));
     }
 
     // ------------------------------------------------------------ one row
@@ -326,9 +332,14 @@ if (!function_exists('activity_lines')) {
             }
             $words = activity_page_words();
             $file = basename($path);
+            if (preg_match('/^(breakfast|lunch|shuttle|iep|shadow)-membership$/', $file)) { // five pages, one form
+                $file = 'membership-page';
+            } elseif ($file === 'add-notice' && !empty($f['id'])) { // the same form changes one that is there
+                $do = 'edit';
+            }
             $w = $words["$file:$do"] ?? $words[$path] ?? null;
             // a page that is known only for some of its actions, or whose words are about another thing than this action
-            $w = $w ?? ($do === '' || !preg_match('/^(delete|remove|discard|clear)/', $do) ? ($words[$file] ?? null) : null);
+            $w = $w ?? ($do === '' || !preg_match('/^(delete|remove|discard|clear)/', $do) || preg_match('/^(delete|remove)[-_]/', $file) ? ($words[$file] ?? null) : null);
             if ($w) {
                 [$x['one'], $x['many'], $id, $x['parts']] = $w;
             } else {
@@ -347,7 +358,13 @@ if (!function_exists('activity_lines')) {
             $x['one'] = $summary === '' ? activity_file_words($page, $action) : mb_strtolower(mb_substr($summary, 0, 1)) . mb_substr($summary, 1);
             return $x;
         }
-        $named = activity_named_words()[$action] ?? null;
+        static $cut = null; // the log keeps 40 letters of a name
+        $cut = $cut ?? array_combine(array_map(static fn($k) => mb_substr($k, 0, 40), array_keys(activity_named_words())), activity_named_words());
+        $named = $cut[$action] ?? null;
+        if (is_string($f['staff'] ?? null) && preg_match('/^(\d{1,9}) (.+)$/', $f['staff'], $m)) { // "staff=5 2027-01-13 to 2027-01-14"
+            [$f['staff'], $f['']] = [$m[1], $m[2]];
+            $x['fields'] = $f;
+        }
         $x['one'] = $named[0] ?? activity_action_words($action);
         $x['many'] = $named[1] ?? '';
         if ($action === 'Sign-in failed' || $f) {
@@ -372,7 +389,9 @@ if (!function_exists('activity_lines')) {
             if ($p[0] === '"') {
                 $v = $f[substr($p, 1)] ?? '';
                 $v = is_string($v) && !ctype_digit($v) ? activity_safe($v) : '';
-                if ($v !== '') {
+                if ($v !== '' && in_array($p, ['"lastName', '"last_name'], true) && is_string($f[$p === '"lastName' ? 'firstName' : 'first_name'] ?? null) && $out) {
+                    $out[] = array_pop($out) . ' ' . $v; // one name
+                } elseif ($v !== '') {
                     $out[] = in_array($p, ['"subject', '"title', '"topic', '"description', '"group'], true) ? '"' . $v . '"' : $v;
                 }
             } elseif ($p === 'term') {
@@ -404,7 +423,7 @@ if (!function_exists('activity_lines')) {
             } elseif ($p === 'rest') { // "amount=5000", "month=2026-11"
                 foreach ($f as $k => $v) {
                     if (is_string($v) && $v !== '' && !in_array($v, $x['ids'], true) && !in_array($k, ['session', 'term', 'action', 'result', 'database'], true)) {
-                        $out[] = $k === 'amount' && is_numeric($v) ? "\u{20A6}" . number_format((float) $v, fmod((float) $v, 1.0) ? 2 : 0) : ($k === 'list' ? '' : str_replace('_', ' ', $k) . ' ') . activity_safe($v);
+                        $out[] = $k === 'amount' && is_numeric($v) ? "\u{20A6}" . number_format((float) $v, fmod((float) $v, 1.0) ? 2 : 0) : (in_array($k, ['list', ''], true) ? '' : str_replace('_', ' ', $k) . ' ') . activity_safe($v);
                     }
                 }
             } elseif (($n = $name($p)) !== '') {
@@ -451,6 +470,10 @@ if (!function_exists('activity_lines')) {
     function activity_lines(PDO $pdo, array $rows, int $max = PHP_INT_MAX, bool $fold = true, int $before = PHP_INT_MAX): array
     {
         $rows = array_values($rows);
+        foreach ($rows as &$r) { // lesson notes and homework were written as "staff"
+            $r['portal'] = $r['portal'] === 'staff' ? 'staffs' : $r['portal'];
+        }
+        unset($r);
         $read = [];
         $want = [];
         foreach ($rows as $i => $r) {
@@ -560,7 +583,7 @@ if (!function_exists('activity_lines')) {
         $seen = [];
         foreach ($rows as $r) {
             $f = activity_fields((string) $r['summary']);
-            $seen[($f['student_id'] ?? '') . '-' . ($f['assessment_id'] ?? '')] = 1;
+            $seen[($f['student_id'] ?? '') . '-' . ($f['subject_id'] ?? '') . '-' . ($f['assessment_id'] ?? '')] = 1;
         }
         return count($seen);
     }

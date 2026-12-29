@@ -25,8 +25,8 @@ $where = [];
 $args = [];
 $likeArg = static fn(string $v): string => '%' . addcslashes($v, '%_\\') . '%';
 if ($f['person'] !== '' && preg_match('/^([a-z-]+):(\d{1,9})$/D', $f['person'], $m) && isset(LOG_PORTALS[$m[1]])) { // one exact person, from a click on the name
-    $where[] = 'portal = ? AND user_id = ?';
-    array_push($args, $m[1], (int) $m[2]);
+    $where[] = 'portal IN (?, ?) AND user_id = ?';
+    array_push($args, $m[1], $m[1] === 'staffs' ? 'staff' : $m[1], (int) $m[2]); // "staff": see activity_lines()
 } else {
     $f['person'] = '';
 }
@@ -42,8 +42,8 @@ if (isset(ACTIVITY_AREAS[$f['area']])) {
     $f['area'] = '';
 }
 if (isset(LOG_PORTALS[$f['portal']])) {
-    $where[] = 'portal = ?';
-    $args[] = $f['portal'];
+    $where[] = 'portal IN (?, ?)';
+    array_push($args, $f['portal'], $f['portal'] === 'staffs' ? 'staff' : $f['portal']);
 } else {
     $f['portal'] = '';
 }

@@ -71,6 +71,10 @@ if (!function_exists('activity_log')) {
             return;
         }
         activity_log_ensure($pdo);
+        $portal = $portal === 'staff' ? 'staffs' : $portal; // the name of the portal, as every other line has it
+        if (trim((string) $userName) === '' && $userId !== null && $userId === (int) ($_SESSION['user_id'] ?? 0)) {
+            $userName = trim(($_SESSION['first_name'] ?? '') . ' ' . ($_SESSION['last_name'] ?? '')) ?: null;
+        }
         if ($portal === 'super-admin' && $userName !== null && demo_site() && demo_on() && !demo_email($_SESSION['email'] ?? null)) {
             $userName = 'Main Account'; // demo visitors can read this list
         }
@@ -128,12 +132,37 @@ if (!function_exists('activity_log')) {
         return mb_substr(implode(', ', $parts), 0, 1000);
     }
 
+    /** Is this message of a page ['type' => 'danger', 'message' => ...] or [words, kind] an error? */
+    function activity_log_refusal(array $v): bool
+    {
+        $words = array_filter([$v['type'] ?? null, $v['message'] ?? null, $v[0] ?? null, $v[1] ?? null], 'is_string');
+        // A warning can also say that it was saved, with a remark: only its words tell.
+        return array_intersect(['error', 'danger'], $words) || (in_array('warning', $words, true)
+            && preg_match('/nothing was |cannot be deleted|not found|could not be found|no longer exists|has already been|there is nobody|is not (here|marked)|^tick /i', implode(' ', $words)));
+    }
+
+    /** Did the page answer the form in place (no redirect) with an error? Pages keep it in one of these variables. */
+    function activity_log_refused_here(): bool
+    {
+        if (http_response_code() !== 200) {
+            return false;
+        }
+        foreach (['error', 'error_msg', 'errors', 'bad', 'flash', 'result', 'message'] as $name) {
+            $v = $GLOBALS[$name] ?? null;
+            if (is_array($v) ? ($name === 'errors' ? $v !== [] : activity_log_refusal($v))
+                : is_string($v) && $v !== '' && (in_array($name, ['error', 'error_msg', 'errors', 'bad'], true) || strpos($v, 'alert-danger') !== false)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     /** The error messages waiting for the next page: key => text. */
     function activity_log_errors(): array
     {
         $out = [];
         foreach ($_SESSION ?? [] as $k => $v) {
-            if (is_array($v) && preg_match('/flash$|^message$/', (string) $k) && in_array($v['type'] ?? $v[0] ?? null, ['error', 'danger'], true)) {
+            if (is_array($v) && preg_match('/flash$|^message$/', (string) $k) && activity_log_refusal($v)) {
                 $out[$k] = md5((string) json_encode($v));
             }
         }
@@ -163,8 +192,13 @@ if (!function_exists('activity_log')) {
         }, 1);
         $before = activity_log_errors();
         register_shutdown_function(static function () use ($portal, $pdo, $page, $post, $files, $before, &$start): void {
-            if ($pdo->inTransaction()) { // the page stopped halfway (time limit, error): half of its work must not be saved with this line
-                $pdo->rollBack();
+            try {
+                if ($pdo->inTransaction()) { // the page stopped halfway (time limit, error): half of its work must not be saved with this line
+                    $pdo->rollBack();
+                }
+            } catch (PDOException $e) { // the database is gone, and with it the open work
+                error_log('activity_log: ' . $e->getMessage());
+                return;
             }
             $uid = isset($_SESSION['user_id']) ? (int) $_SESSION['user_id'] : null;
             $name = trim(($_SESSION['first_name'] ?? '') . ' ' . ($_SESSION['last_name'] ?? ''));
@@ -176,7 +210,7 @@ if (!function_exists('activity_log')) {
                 return; // empty POSTs from widgets
             }
             $status = http_response_code();
-            if (preg_match('/^\s*\{[^{}]*?"(?:success|status|ok)"\s*:\s*(?:false|"(?:error|danger|failed|fail)")/', $start) || array_diff_assoc(activity_log_errors(), $before)) {
+            if (preg_match('/^\s*\{[^{}]*?"(?:success|status|ok)"\s*:\s*(?:false|"(?:error|danger|failed|fail)")|^\s*\{[^{}]*?"message"\s*:\s*"Nothing was changed/', $start) || array_diff_assoc(activity_log_errors(), $before) || activity_log_refused_here()) {
                 $summary = 'result=not saved, ' . $summary;
             }
             activity_log($pdo, $portal, $uid, $name !== '' ? $name : null, 'Form submitted', $page, $summary, is_int($status) ? $status : null);
