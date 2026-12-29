@@ -599,10 +599,13 @@ require_once __DIR__ . '/../../includes/subject-teacher.php'; require_once __DIR
       });
 
       // Event delegation for remove action
+      let opening = false; // the question names one subject: a second press while it is on its way must not change which one is removed
       document.body.addEventListener('click', function (event) {
         const removeLink = event.target.closest('.remove-action');
         if (removeLink) {
           event.preventDefault();
+          if (opening) return;
+          opening = true;
           const parentTr = removeLink.closest('tr');
           const subjectId = parentTr.dataset.id;
 
@@ -611,7 +614,7 @@ require_once __DIR__ . '/../../includes/subject-teacher.php'; require_once __DIR
             if (!r.success) { displayPopup(r.message, false); return; }
             $('#confirmationModal .modal-body').text(r.message);
             $('#confirmationModal').modal('show');
-          }).fail(function () { displayPopup('Could not open the subject. Please try again.', false); });
+          }).fail(function () { displayPopup('Could not open the subject. Please try again.', false); }).always(function () { opening = false; });
 
           // Add click event listener to the confirmation button
           $('.confirm-remove').off('click').on('click', function () {
