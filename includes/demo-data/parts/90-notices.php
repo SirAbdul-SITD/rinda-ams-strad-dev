@@ -25,7 +25,7 @@ return static function (DemoBuilder $d): void {
     $since = $d->now->modify('-14 days')->format('Y-m-d 00:00:00');
     $d->insert('app_settings', [['name' => 'notice_reads_since', 'value' => $since]]);
     $sends = $reads = [];
-    $st = $d->pdo->prepare('SELECT id, parents, staffs, posted_by, date_posted FROM `' . DEMO_NEW . 'notices` WHERE event_id IS NULL AND date_posted >= ? ORDER BY id');
+    $st = $d->pdo->prepare('SELECT id, event_id, parents, staffs, posted_by, date_posted FROM `' . DEMO_NEW . 'notices` WHERE date_posted >= ? ORDER BY id');
     $st->execute([$since]);
     $all = ['parents' => 'SELECT id FROM `' . DEMO_NEW . 'parents` WHERE COALESCE(status, 1) = 1', 'staff' => 'SELECT id FROM `' . DEMO_NEW . 'staffs` WHERE status = 1 AND (privilege = 3 OR admin = 1)'];
     foreach ($st->fetchAll(PDO::FETCH_ASSOC) as $n) {
@@ -34,7 +34,9 @@ return static function (DemoBuilder $d): void {
                 continue;
             }
             $ids = $d->pdo->query($all[$audience])->fetchAll(PDO::FETCH_COLUMN);
-            $sends[] = ['notice_id' => $n['id'], 'audience' => $audience, 'seq' => 1, 'people' => count($ids), 'ways' => 'email', 'sent_by' => $n['posted_by'], 'sent_at' => $n['date_posted'], 'result' => 'ok'];
+            if ($n['event_id'] === null) { // school events are not sent as a message
+                $sends[] = ['notice_id' => $n['id'], 'audience' => $audience, 'seq' => 1, 'people' => count($ids), 'ways' => 'email', 'sent_by' => $n['posted_by'], 'sent_at' => $n['date_posted'], 'result' => 'ok'];
+            }
             foreach ($ids as $i => $person) {
                 if (($i * 7 + (int) $n['id']) % 10 < ($audience === 'parents' ? 6 : 8)) {
                     $at = strtotime($n['date_posted']) + 600 + ($i * 7919) % 170000;
