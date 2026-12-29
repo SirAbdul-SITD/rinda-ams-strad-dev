@@ -54,6 +54,7 @@
                 <button type="button" class="btn btn-success" id="addClassBtn">Add Class</button>
               </div>
             </div>
+            <?php require_once __DIR__ . '/../../includes/setup-guide.php'; echo setup_first($pdo, 'sections'); ?>
 
             <div class="row my-4">
               <!-- Add Class -->

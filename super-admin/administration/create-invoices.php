@@ -197,6 +197,7 @@ rinda_ui_menu();
           <a href="bill-students.php" class="btn btn-sm btn-outline-primary mr-2">Bill one child</a>
           <a href="invoices.php" class="btn btn-sm btn-outline-secondary">Back to Student Invoices</a>
         </div>
+        <?php require_once __DIR__ . '/../../includes/setup-guide.php'; echo setup_first($pdo, 'fees'); ?>
         <?php if ($flash): ?><div class="alert alert-<?= $h($flash[0]) ?>"><?= $h($flash[1]) ?></div><?php endif; ?>
         <p class="text-muted">Creates the term's invoices from <a href="fees.php">General Fees</a> for every active student in each class.
           Students who already have an invoice for a fee in that year and term are skipped, so nothing is ever created twice.

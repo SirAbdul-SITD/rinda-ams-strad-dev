@@ -105,6 +105,7 @@
                     class="fe fe-plus fe-16 mr-3"></span>New</button>
               </div>
             </div>
+            <?php require_once __DIR__ . '/../../includes/setup-guide.php'; echo setup_first($pdo, 'classes'); ?>
             <div class="row">
               <!-- Striped rows -->
               <div class="col-md-12 my-4">

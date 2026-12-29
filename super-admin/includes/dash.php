@@ -44,7 +44,7 @@ if (!function_exists('dash_rows')) {
     function dash_term_label(int $term, string $session = ''): string
     {
         $names = [1 => 'First Term', 2 => 'Second Term', 3 => 'Third Term'];
-        return trim(($names[$term] ?? "Term $term") . ' ' . $session);
+        return trim(($names[$term] ?? ($term > 0 ? "Term $term" : 'No term chosen yet')) . ' ' . $session);
     }
 
     /** The styles now live in ui/rinda.css; kept so that older pages can still call it. */

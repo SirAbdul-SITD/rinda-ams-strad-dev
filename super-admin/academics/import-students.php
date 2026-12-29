@@ -410,6 +410,7 @@ rinda_ui_menu();
             <a class="btn btn-outline-primary" href="import-students.php?template=1"><span class="fe fe-download mr-2"></span>Download template</a>
           </div>
         </div>
+        <?php require_once __DIR__ . '/../../includes/setup-guide.php'; echo setup_first($pdo, 'year') ?: setup_first($pdo, 'classes'); ?>
         <?php if ($flash): ?>
           <div class="alert alert-<?= $h($flash['type']) ?>"><?= $h($flash['message']) ?><?php if (!empty($flash['slips'])): ?> <a class="alert-link" href="parent-slips.php?show=new">Make sign-in slips</a><?php endif; ?></div>
         <?php endif; ?>

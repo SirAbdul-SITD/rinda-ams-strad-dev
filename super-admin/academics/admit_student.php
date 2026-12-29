@@ -97,6 +97,7 @@ $nowTerm = (int) ($term ?? 0);
                 <p>Fields marked * must be filled. Everything else can be added later from the student's profile.</p>
               </div>
             </div>
+            <?php require_once __DIR__ . '/../../includes/setup-guide.php'; echo setup_first($pdo, 'year') ?: setup_first($pdo, 'classes'); ?>
 
             <div class="alert alert-success" id="admitDone" role="status" hidden>
               <p class="h5 mb-2"><i class="fe fe-check-circle mr-1" aria-hidden="true"></i> <span></span></p>

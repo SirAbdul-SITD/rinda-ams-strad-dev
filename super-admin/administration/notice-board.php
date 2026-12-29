@@ -404,6 +404,17 @@ $latestNotice = $latestNotice ?: ['subject' => 'No notices yet', 'start_date' =>
         mode(false);
         $('#newModalLabel').text('Add New Notice'); $('#saveBtn').text('Add Notice');
       });
+      <?php if (($_GET['ready'] ?? '') === 'resumption') { // from Settings > Start next term: the words are ready, nothing is posted yet
+        require_once __DIR__ . '/../../includes/next-term.php';
+        if ($ready = next_term_notice($pdo, (string) $curr_session, (int) $term)): ?>
+      (function (n) {
+        $('[data-target="#newModal"]').first().trigger('click');
+        $('#subject').val(n.subject); $('#content').val(n.content); $('#start_date').val(n.start);
+        setToggle('toggleEndDate', n.end ? 1 : 0); $('#end_date').val(n.end);
+        setToggle('toggleParents', 1);
+        history.replaceState(null, '', 'notice-board.php'); // so that it does not open again after saving
+      })(<?= json_encode($ready, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_UNICODE) ?>);
+      <?php endif; } ?>
       $(document).on('click', '.edit-notice', function (e) {
         e.preventDefault();
         var n = $(this).data('notice'), f = $('#newForm');

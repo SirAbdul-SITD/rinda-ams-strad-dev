@@ -10,6 +10,8 @@
  */
 
 require_once __DIR__ . '/../../includes/notices.php';
+require_once __DIR__ . '/../../includes/next-term.php';
+require_once __DIR__ . '/../../includes/setup-guide.php';
 
 if (!function_exists('attention_items')) {
     function attention_items(PDO $pdo, bool $fresh = false): array
@@ -67,9 +69,22 @@ if (!function_exists('attention_items')) {
                 'text' => "$n failed sign-in attempts in the last 24 hours"];
         }
 
+        // A new school first needs its set-up; a backup, term dates and timetables come later (they are steps of the guide).
+        if ($new = setup_guide_on($pdo)) {
+            $items[] = ['level' => 'info', 'icon' => 'check-square', 'count' => 1, 'href' => 'settings/setup-guide.php', 'text' => 'Set up your school, step by step'];
+        }
+
+        try {
+            if ($ends = next_term_attention($pdo)) {
+                $items[] = $ends;
+            }
+        } catch (Throwable $e) {
+            // no term dates table yet
+        }
+
         // Only once the activity log exists, so a fresh install isn't nagged before it can record anything.
         // Backup is a main-super-admin-only page, so only that account is reminded.
-        if (!empty($GLOBALS['is_owner']) && $one('SELECT COUNT(*) FROM activity_log') !== null) {
+        if (!($new && !setup_has($pdo, 'students')) && !empty($GLOBALS['is_owner']) && $one('SELECT COUNT(*) FROM activity_log') !== null) {
             $last = $one("SELECT MAX(created_at) FROM activity_log WHERE action = 'Backup downloaded'");
             $days = $last ? (int) floor((time() - strtotime((string) $last)) / 86400) : null;
             if ($days === null || $days >= 7) {
@@ -86,13 +101,13 @@ if (!function_exists('attention_items')) {
         }
 
         $termSet = $one('SELECT COUNT(*) FROM academic_terms t JOIN general_settings g ON g.curr_session = t.session AND g.term_id = t.term_id');
-        if ($termSet !== null && (int) $termSet === 0) {
+        if (!$new && $termSet !== null && (int) $termSet === 0) {
             $items[] = ['level' => 'info', 'icon' => 'calendar', 'count' => 1, 'href' => 'settings/index.php',
                 'text' => "The current term's start and end dates are not set"];
         }
 
         $periods = $one('SELECT COUNT(*) FROM timetable_periods');
-        if ($periods !== null && (int) $periods === 0) {
+        if (!$new && $periods !== null && (int) $periods === 0) {
             $items[] = ['level' => 'info', 'icon' => 'clock', 'count' => 1, 'href' => 'academics/timetable.php?view=periods',
                 'text' => 'Class timetables have not been set up'];
         }
