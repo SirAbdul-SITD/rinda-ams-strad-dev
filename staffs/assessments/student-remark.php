@@ -533,6 +533,7 @@ $closed = $REMARK_DENIED ? null : result_lock_pupil($pdo, $id, $session, $term);
 
   <?php if ($closed === null): ?>
   <!-- Update Result Info -->
+  <style>@media (max-width:767.98px){#resultInfo .modal-footer{position:sticky;bottom:0;z-index:2;background:var(--surface);border-top:1px solid var(--border)}#resultInfo .row.col-12{margin:0;padding:0}}</style>
   <div class="modal fade resultInfo w-80" id="resultInfo" tabindex="-1" role="dialog" aria-labelledby="Result Infol"
     aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered" role="document">

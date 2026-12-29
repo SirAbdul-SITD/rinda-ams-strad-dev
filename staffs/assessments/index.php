@@ -87,7 +87,6 @@ only_subject_go($pdo, (int) $user_id); ?>
                 <p class="mb-3">Choose a subject to enter or change its marks for the current term.</p>
               </div>
             </div>
-            <?php require_once __DIR__ . '/../../includes/notice-board.php'; echo notice_board_card($pdo, 'staffs'); ?>
 
 
 
@@ -183,6 +182,7 @@ only_subject_go($pdo, (int) $user_id); ?>
 
 
             </div> <!-- end section -->
+            <?php require_once __DIR__ . '/../../includes/notice-board.php'; echo notice_board_card($pdo, 'staffs'); ?>
           </div> <!-- .col-12 -->
         </div> <!-- .row -->
       </div> <!-- .container-fluid -->
