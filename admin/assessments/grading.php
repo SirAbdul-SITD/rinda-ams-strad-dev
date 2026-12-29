@@ -8,7 +8,7 @@ if (!admin_can($pdo, 'grading')) {
     header('Location: index.php');
     exit;
 }
-require_once __DIR__ . '/../../includes/grading.php';
+require_once __DIR__ . '/../../includes/term-grading.php';
 require_once __DIR__ . '/../../includes/result-marks.php';
 
 $csrf = $_SESSION['csrf_token'];
@@ -16,6 +16,9 @@ $h = fn($v) => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');
 $num = fn($v) => rtrim(rtrim(number_format((float) $v, 2, '.', ''), '0'), '.');
 
 grading_ensure($pdo);
+// An earlier term chosen above the form, or null: the grading in use, from the current term on.
+$one = grading_term_asked($pdo, $_POST['for'] ?? $_GET['term'] ?? '');
+$here = 'grading.php' . ($one ? '?' . http_build_query(['term' => $one['session'] . '|' . $one['term']]) : '');
 
 $flash = $_SESSION['grading_flash'] ?? null;
 unset($_SESSION['grading_flash']);
@@ -28,6 +31,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     try {
         if (!hash_equals($csrf, (string) ($_POST['csrf_token'] ?? ''))) {
             throw new RuntimeException('Invalid session. Please refresh and try again.');
+        }
+        if (!$one && isset($_POST['for'])) {
+            throw new RuntimeException('That term was not found. Nothing was saved.'); // never save it as the grading of now
         }
         if ($action === 'save') {
             $best = (int) ($_POST['ca_best_count'] ?? 0);
@@ -78,32 +84,20 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             }
             // What looks like a slip is asked about once; what was already saved like that is not asked again.
             $typed = md5(json_encode([$bands, $best]));
-            $before = array_map(fn($b) => ['min' => $b['min_score'], 'max' => $b['max_score'], 'grade' => $b['grade']], grading_scale($pdo));
-            $questions = array_diff(grading_questions($pdo, $bands, $best), grading_questions($pdo, $before, grading_best_ca($pdo)));
+            $when = $one ? [$one['session'], $one['term']] : [null, null];
+            $before = array_map(fn($b) => ['min' => $b['min_score'], 'max' => $b['max_score'], 'grade' => $b['grade']], grading_scale($pdo, ...$when));
+            $questions = array_diff(grading_questions($pdo, $bands, $best), grading_questions($pdo, $before, grading_best_ca($pdo, ...$when)));
             if ($questions && ($_POST['sure'] ?? '') !== $typed) {
                 $ask = $typed;
                 throw new RuntimeException('Not saved yet. ' . implode(' ', $questions) . ' Correct it, or press "Save anyway" if this is right.');
             }
-            $pdo->beginTransaction();
-            $pdo->exec('DELETE FROM grading_scale');
-            $ins = $pdo->prepare('INSERT INTO grading_scale (min_score, max_score, grade, remark) VALUES (?, ?, ?, ?)');
-            foreach ($bands as $b) {
-                $ins->execute([$b['min'], $b['max'], $b['grade'], $b['remark']]);
-            }
-            $pdo->prepare('UPDATE general_settings SET ca_best_count = ?')->execute([$best]);
-            $pdo->commit();
+            $msg = $one ? grading_save_term($pdo, $one['session'], $one['term'], $bands, $best, 'admin', (int) $user_id, (string) $full_name)
+                : grading_save($pdo, $bands, $best, 'admin', (int) $user_id, (string) $full_name);
             unset($_SESSION['grading_old']);
-            $result = ['type' => 'success', 'message' => 'Grading saved. Report cards now use these bands.'];
-        } elseif ($action === 'reset') {
-            $pdo->beginTransaction();
-            $pdo->exec('DELETE FROM grading_scale');
-            $ins = $pdo->prepare('INSERT INTO grading_scale (min_score, max_score, grade, remark) VALUES (?, ?, ?, ?)');
-            foreach (grading_default_scale() as $b) {
-                $ins->execute([$b['min_score'], $b['max_score'], $b['grade'], $b['remark']]);
-            }
-            $pdo->exec('UPDATE general_settings SET ca_best_count = 4');
-            $pdo->commit();
-            $result = ['type' => 'success', 'message' => 'Grading reset to the original bands and best 4 C.A.s.'];
+            $result = ['type' => 'success', 'message' => $msg];
+        } elseif ($action === 'reset' && !$one) {
+            $msg = grading_save($pdo, grading_default_scale(), 4, 'admin', (int) $user_id, (string) $full_name);
+            $result = ['type' => 'success', 'message' => 'These are the original bands and best 4 C.A.s again. ' . $msg];
         }
     } catch (RuntimeException $e) {
         $result = ['type' => isset($ask) ? 'warning' : 'danger', 'message' => $e->getMessage()];
@@ -123,13 +117,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $result = ['type' => 'danger', 'message' => 'Could not save the grading.'];
     }
     $_SESSION['grading_flash'] = $result;
-    header('Location: grading.php');
+    header('Location: ' . $here);
     exit;
 }
 
-$scale = $old['rows'] ?? $pdo->query('SELECT min_score, max_score, grade, remark FROM grading_scale ORDER BY min_score DESC')
-    ->fetchAll(PDO::FETCH_ASSOC);
-$best = $old['best'] ?? grading_best_ca($pdo);
+$nowTerm = $pdo->query('SELECT curr_session, term_id FROM general_settings LIMIT 1')->fetch(PDO::FETCH_NUM) ?: [null, null];
+$shown = $one ? [$one['session'], $one['term']] : $nowTerm;
+$scale = $old['rows'] ?? grading_scale($pdo, ...$shown);
+$best = $old['best'] ?? grading_best_ca($pdo, ...$shown);
 $fmtVal = fn($v) => is_numeric($v) ? $num($v) : (string) $v;
 
 ?>
@@ -214,15 +209,19 @@ $fmtVal = fn($v) => is_numeric($v) ? $num($v) : (string) $v;
         <div class="row align-items-center my-3">
           <div class="col">
             <h2 class="page-title mb-1">Grading</h2>
-            <p class="text-muted mb-0">How report cards turn a subject total into a grade. Changes apply to every report card
-              (staff, admin and the parent portal) straight away, including past terms.</p>
+            <p class="text-muted mb-0">How report cards turn a subject total into a grade. A change counts from the current term on.
+              Report cards of earlier terms stay as they are.</p>
           </div>
         </div>
         <?php if ($flash): ?>
           <div class="alert alert-<?= $h($flash['type']) ?>"><?= $h($flash['message']) ?></div>
         <?php endif; ?>
 
-        <form method="post" id="gradingForm">
+        <?= grading_term_picker($pdo, $one) ?>
+        <?php if ($one): ?><h2 class="h5 mb-3">Grading of <?= $h(term_words($one['session'], $one['term'])) ?></h2><?php endif; ?>
+
+        <form method="post" id="gradingForm"<?= $one ? ' data-question="' . $h(grading_term_question($one)) . '"' : '' ?>>
+          <?php if ($one): ?><input type="hidden" name="for" value="<?= $h($one['session'] . '|' . $one['term']) ?>"><?php endif; ?>
           <input type="hidden" name="csrf_token" value="<?= $h($csrf) ?>">
           <input type="hidden" name="action" value="save">
           <?php if (!empty($old['sure'])): ?><input type="hidden" name="sure" value="<?= $h($old['sure']) ?>"><?php endif; ?>
@@ -270,8 +269,8 @@ $fmtVal = fn($v) => is_numeric($v) ? $num($v) : (string) $v;
           </div>
 
           <div class="d-flex flex-wrap justify-content-between mb-5">
-            <button type="submit" class="btn btn-primary mb-2"><span class="fe fe-save mr-2"></span><span id="saveWord"><?= empty($old['sure']) ? 'Save grading' : 'Save anyway' ?></span></button>
-            <button type="submit" form="resetForm" class="btn btn-outline-secondary mb-2">Reset to original</button>
+            <button type="submit" class="btn btn-primary mb-2"><span class="fe fe-save mr-2"></span><span id="saveWord"><?= !empty($old['sure']) ? 'Save anyway' : ($one ? 'Save for this term only' : 'Save grading') ?></span></button>
+            <?php if (!$one): ?><button type="submit" form="resetForm" class="btn btn-outline-secondary mb-2">Reset to original</button><?php endif; ?>
           </div>
         </form>
         <form method="post" id="resetForm">
@@ -308,9 +307,10 @@ $(function () {
   });
   $(document).on('click', '.remove-band', function () { $(this).closest('tr').remove(); });
   // Changed after the question: it is a new save, checked again.
-  $('#gradingForm').on('input', function () { $(this).find('[name=sure]').remove(); $('#saveWord').text('Save grading'); });
+  $('#gradingForm').on('input', function () { $(this).find('[name=sure]').remove(); $('#saveWord').text(this.dataset.question ? 'Save for this term only' : 'Save grading'); });
+  $('#gradingForm').on('submit', function () { return !this.dataset.question || confirm(this.dataset.question); });
   $('#resetForm').on('submit', function () {
-    return confirm('Replace the bands with the original A+ to E scale and count the best 4 C.A.s?');
+    return confirm('Replace the bands with the original A+ to E scale and count the best 4 C.A.s? This counts from the current term on.');
   });
 });
 </script>

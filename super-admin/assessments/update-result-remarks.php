@@ -31,6 +31,12 @@ if (!ctype_digit((string) $student_id) || !(int) $stmt_check_student->fetchColum
     exit;
 }
 
+// A past term: the page has asked first.
+require_once __DIR__ . '/../../includes/result-lock.php';
+if ($wait = result_past_wait($pdo, $session, $term)) {
+    echo json_encode($wait);
+    exit;
+}
 require_once __DIR__ . '/../../includes/result-info.php';
 result_info_turn($pdo, $student_id, $session, $term); // one save at a time for one pupil
 

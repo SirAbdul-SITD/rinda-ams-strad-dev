@@ -119,7 +119,7 @@ if ($classId && !empty($_GET['download'])) {
     <div class="row align-items-center my-3">
       <div class="col">
         <h2 class="page-title mb-1">Broadsheet</h2>
-        <p class="text-muted mb-0">Each subject total is the best <?= (int) grading_best_ca($pdo) ?> C.A.s plus the exam.
+        <p class="text-muted mb-0">Each subject total is the best <?= (int) grading_best_ca($pdo, $session, $term) ?> C.A.s plus the exam.
           Position is by average over the subjects with marks.</p>
       </div>
       <?php if ($data && $data['students']): ?>

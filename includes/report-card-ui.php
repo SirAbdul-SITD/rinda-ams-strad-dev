@@ -813,7 +813,7 @@ if (!function_exists('rf_page')) {
             if (!$may || $may($one, $session, $term)) {
                 $set = rc_print_set($pdo, [$one], $session, $term, $o);
                 if ($set['cards']) {
-                    rc_print_page($set, rc_meta($pdo), $o['image'], $set['cards'][0]['f']['student_name'] . ', ' . $when, 'student-remark.php?' . http_build_query(['student' => $one, 'session' => $session, 'term' => $term]));
+                    rc_print_page($set, rc_meta($pdo, $session, $term), $o['image'], $set['cards'][0]['f']['student_name'] . ', ' . $when, 'student-remark.php?' . http_build_query(['student' => $one, 'session' => $session, 'term' => $term]));
                 }
                 $p['note'] = 'This pupil\'s class still uses the standard printout. Use Print on the pupil\'s page.';
             } else {
@@ -834,7 +834,7 @@ if (!function_exists('rf_page')) {
                 @set_time_limit(180);
                 $set = rc_print_set($pdo, $ids, $session, $term, $o, $p['class']);
                 if ($set['cards']) {
-                    rc_print_page($set, rc_meta($pdo), $o['image'], $p['classes'][$p['class']] . ', ' . $when, 'print-results.php?' . http_build_query(['class_id' => $p['class'], 'session' => $session, 'term' => $term]));
+                    rc_print_page($set, rc_meta($pdo, $session, $term), $o['image'], $p['classes'][$p['class']] . ', ' . $when, 'print-results.php?' . http_build_query(['class_id' => $p['class'], 'session' => $session, 'term' => $term]));
                 }
                 $p['note'] = 'These pupils\' classes still use the standard printout.';
             }
@@ -915,10 +915,19 @@ if (!function_exists('rf_page')) {
             $p['pupils'] = array_values(array_filter($p['pupils'], fn($s) => $may((int) $s['id'], $session, $term)));
         }
         $ids = array_map('intval', array_column($p['pupils'], 'id'));
+        require_once __DIR__ . '/result-lock.php';
+        $p['closed'] = $teacher === null ? null : result_lock_why($pdo, $session, $term, [$p['class']]); // a past term, for teachers
+        $p['ask'] = $teacher === null ? result_past_script($pdo, $session, $term, '#rr') : '';
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $here = 'ratings.php?' . http_build_query(['class_id' => $p['class'], 'session' => $session, 'term' => $term]);
             if (!rf_csrf_ok()) {
                 rf_back('danger', 'Your session expired. Please try again.', $here);
+            }
+            if ($p['closed'] !== null) {
+                rf_back('danger', $p['closed'], $here);
+            }
+            if ($teacher === null && ($wait = result_past_wait($pdo, $session, $term))) {
+                rf_back('danger', $wait['message'], $here);
             }
             // Only the boxes that were changed are sent, so two people can fill in the same class.
             $in = json_decode(is_string($_POST['changes'] ?? null) ? $_POST['changes'] : '', true);
@@ -957,6 +966,12 @@ if (!function_exists('rf_page')) {
     <?= rc_choose($p) ?>
     <?php if ($p['class'] && !$p['items']): ?><div class="alert alert-info"><?= $canDesign ? 'Choose what teachers rate first, at <a href="result-format.php?tab=ratings">Result format &gt; Behaviour and skills</a>.' : 'The school has not chosen what to rate yet.' ?></div>
     <?php elseif ($p['class'] && !$p['pupils']): ?><div class="alert alert-info">No pupils in this class for that term.</div>
+    <?php elseif ($p['class'] && !empty($p['closed'])): ?>
+    <?= result_lock_note($p['closed']) ?>
+    <div class="card mb-4"><div class="card-body"><div class="rr-wrap" tabindex="0" role="region" aria-label="Ratings"><table class="rr no-stack">
+      <thead><tr><th scope="col">Pupil</th><?php foreach ($p['items'] as $it): ?><th scope="col"><small><?= $h($it['grp']) ?></small><?= $h($it['name']) ?></th><?php endforeach; ?></tr></thead>
+      <tbody><?php foreach ($p['pupils'] as $s): ?><tr><th scope="row"><?= $h($s['name']) ?></th><?php foreach ($p['items'] as $it): ?><td class="text-center"><?= $h($p['got'][(int) $s['id']][(int) $it['id']] ?? '') ?: '<span class="text-muted">&mdash;</span>' ?></td><?php endforeach; ?></tr><?php endforeach; ?></tbody>
+    </table></div></div></div>
     <?php elseif ($p['class']): ?>
     <form method="post" class="card mb-4" id="rr" data-guard action="ratings.php?<?= $h(http_build_query(['class_id' => $p['class'], 'session' => $p['session'], 'term' => $p['term']])) ?>"><div class="card-body">
       <?= rf_field() ?><input type="hidden" name="changes">
@@ -983,6 +998,7 @@ if (!function_exists('rf_page')) {
       f.addEventListener('submit', function () { f.elements.changes.value = JSON.stringify(changed().map(function (s) { return [+s.dataset.s, +s.dataset.i, s.value]; })); });
     })();
     </script>
+    <?= $p['ask'] ?? '' ?>
     <script defer src="../ui/form-guard.js?v=<?= (int) @filemtime(__DIR__ . '/../super-admin/ui/form-guard.js') ?>"></script>
     <?php endif; ?>
   </div>

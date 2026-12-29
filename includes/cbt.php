@@ -1270,19 +1270,28 @@ function cbt_ca(PDO $pdo, array $test): ?array
 function cbt_ca_copy(PDO $pdo, int $testId): int
 {
     cbt_close_due($pdo, $testId);
-    return cbt_edit($pdo, $testId, static function (array $t) use ($pdo) { // locked, so a second click finds the marks of the first
+    $test = [];
+    $log = [];
+    $done = cbt_edit($pdo, $testId, static function (array $t) use ($pdo, &$test, &$log) { // locked, so a second click finds the marks of the first
         $ca = cbt_ca($pdo, $t);
         if (!$ca) {
             throw new CbtError('Choose a C.A. column under Settings first.');
         }
+        if ($why = asg_ca_closed($pdo, $t)) {
+            throw new CbtError($why);
+        }
+        $test = $t;
         $ins = $pdo->prepare('INSERT INTO assessment_marks (student_id, subject_id, class_id, session, term, assessment_id, mark) VALUES (?, ?, ?, ?, ?, ?, ?)');
         $n = 0;
         foreach ($ca['rows'] as $r) {
             if ($r['current'] === null) {
                 $ins->execute([$r['student_id'], (int) $t['subject_id'], (int) $t['class_id'], (string) $t['session'], (int) $t['term'], (string) (int) $t['ca_assessment_id'], $r['scaled']]);
+                $log[] = [$r['student_id'], null, $r['scaled']];
                 $n++;
             }
         }
         return $n;
     }, '');
+    asg_ca_log($pdo, $test, $log);
+    return $done;
 }

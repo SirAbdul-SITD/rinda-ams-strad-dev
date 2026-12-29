@@ -12,8 +12,8 @@
  * school has always used apply.
  *
  *   require_once __DIR__ . '/../../includes/grading.php';
- *   $GRADING = grading_scale($pdo);
- *   $best = grading_best_ca($pdo);
+ *   $GRADING = grading_scale($pdo, $session, $term);   // a term can have its own grading (includes/term-grading.php)
+ *   $best = grading_best_ca($pdo, $session, $term);    // without a term: the grading in use now
  *   echo grade_label($total, $GRADING);      // A+ (EXCELLENT)
  */
 
@@ -64,10 +64,16 @@ if (!function_exists('grading_scale')) {
         }
     }
 
-    /** Bands, highest first. */
-    function grading_scale(PDO $pdo): array
+    /** Bands, highest first. With a term: the ones that term's report cards use. */
+    function grading_scale(PDO $pdo, $session = null, $term = null): array
     {
         static $cache = null;
+        if ($session !== null) {
+            require_once __DIR__ . '/term-grading.php';
+            if ($own = grading_kept($pdo, $session, $term)) {
+                return $own['scale'];
+            }
+        }
         if ($cache !== null) {
             return $cache;
         }
@@ -81,10 +87,16 @@ if (!function_exists('grading_scale')) {
         return $cache = ($rows ?: grading_default_scale());
     }
 
-    /** How many of the best C.A. marks count (1-20, default 4). */
-    function grading_best_ca(PDO $pdo): int
+    /** How many of the best C.A. marks count (1-20, default 4). With a term: in that term. */
+    function grading_best_ca(PDO $pdo, $session = null, $term = null): int
     {
         static $cache = null;
+        if ($session !== null) {
+            require_once __DIR__ . '/term-grading.php';
+            if ($own = grading_kept($pdo, $session, $term)) {
+                return $own['best'];
+            }
+        }
         if ($cache !== null) {
             return $cache;
         }

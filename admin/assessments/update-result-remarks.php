@@ -20,6 +20,12 @@ $islamiyya_teacher = checkEmpty($_POST['islamiyya_teacher']);
 $islamiyya_head = checkEmpty($_POST['islamiyya_head']);
 $school_head = checkEmpty($_POST['school_head']);
 
+// A past term: the page has asked first.
+require_once __DIR__ . '/../../includes/result-lock.php';
+if ($wait = result_past_wait($pdo, $session, $term)) {
+    echo json_encode($wait);
+    exit;
+}
 require_once __DIR__ . '/../../includes/result-info.php';
 result_info_turn($pdo, $student_id, $session, $term); // one save at a time for one pupil
 

@@ -184,8 +184,8 @@ if (!function_exists('result_ca_pick')) {
     function result_marks_table(PDO $pdo, $studentId, $classId, $session, $term, bool $past, string $who = 'main', $highClass = null): string
     {
         $h = static fn($v) => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');
-        $scale = grading_scale($pdo);
-        $best = grading_best_ca($pdo);
+        $scale = grading_scale($pdo, $session, $term);
+        $best = grading_best_ca($pdo, $session, $term);
         $marks = result_term_marks($pdo, $studentId, $session, $term);
         $rows = $picked = [];
         foreach (result_subjects($pdo, $classId, $session, $term, $studentId) as $s) {

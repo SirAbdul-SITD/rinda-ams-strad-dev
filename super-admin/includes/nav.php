@@ -222,6 +222,7 @@ return [
             ['label' => 'Start next term', 'href' => 'settings/next-term.php', 'icon' => 'skip-forward'],
             ['label' => 'Academic Years', 'href' => 'settings/sessions.php', 'icon' => 'calendar'],
             ['label' => 'Grading', 'href' => 'settings/grading.php', 'icon' => 'award'],
+            ['label' => 'Results', 'href' => 'settings/results.php', 'icon' => 'check-circle'],
             ['label' => 'Admissions', 'href' => 'settings/admissions.php', 'icon' => 'file-plus'],
             ['label' => 'Look & colours', 'href' => 'settings/appearance.php', 'icon' => 'droplet'],
             ['label' => 'Student portal', 'href' => 'settings/student-portal.php', 'icon' => 'smartphone'],

@@ -53,7 +53,7 @@ if (isset($_GET['print'])) {
         $set = student_card_clean(parent_report_card_set($pdo, $student, $year, $t, $o));
         if ($set['cards']) {
             ob_start(static fn(string $html): string => str_replace('../assets/images/logo.jpg', '../app.php?f=logo', $html)); // the tab icon
-            rc_print_page($set, rc_meta($pdo), $o['image'], $full_name . ', ' . $when, $here);
+            rc_print_page($set, rc_meta($pdo, $year, $t), $o['image'], $full_name . ', ' . $when, $here);
         }
     }
     header('Location: ' . $here); // no format of the school's own: the page itself is printed
@@ -62,7 +62,8 @@ if (isset($_GET['print'])) {
 
 require_once __DIR__ . '/../../includes/result-print.php';
 $pageTitle = 'Report card';
-$extraHead = result_print_css();
+require_once __DIR__ . '/../../includes/result-summary.php';
+$extraHead = result_print_css() . result_summary_css();
 require __DIR__ . '/../includes/page-top.php';
 (static function (int $id, string $session, int $term) use ($pdo, $SCH, $school_name, $days_opened): void {
     $term_name = release_term_name($term);

@@ -137,13 +137,13 @@ if (!function_exists('sp_badges')) {
         require_once __DIR__ . '/grading.php';
         require_once __DIR__ . '/result-class.php';
         require_once __DIR__ . '/result-marks.php';
-        $scale = grading_scale($pdo);
-        $best = grading_best_ca($pdo);
         $st = $pdo->prepare('SELECT m.subject_id, m.mark, t.assessment_type FROM assessment_marks m JOIN assessment_types t ON t.assessment_id = m.assessment_id
                               WHERE m.student_id = ? AND m.session = ? AND m.term = ? AND t.assessment_type IS NOT NULL ORDER BY m.id');
         $name = $pdo->prepare('SELECT TRIM(class) FROM classes WHERE id = ?');
         $out = [];
         foreach ($terms as ['session' => $session, 'term' => $term]) {
+            $scale = grading_scale($pdo, $session, $term);
+            $best = grading_best_ca($pdo, $session, $term);
             $st->execute([(int) $student['id'], $session, $term]);
             $ca = $exam = $subjects = $main = [];
             foreach ($st->fetchAll(PDO::FETCH_ASSOC) as $m) {

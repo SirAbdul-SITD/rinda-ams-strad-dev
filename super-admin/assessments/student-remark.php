@@ -6,8 +6,9 @@ require_once __DIR__ . '/../../includes/term-days.php';
 require_once __DIR__ . '/../../includes/result-class.php';
 require_once __DIR__ . '/../../includes/result-teacher.php';
 require_once __DIR__ . '/../../includes/result-print.php';
+require_once __DIR__ . '/../../includes/result-summary.php';
+require_once __DIR__ . '/../../includes/result-lock.php';
 require_once __DIR__ . '/../../includes/mark-limit.php';
-$GRADING = grading_scale($pdo);
 
 
 if (!isset($_REQUEST['student'])) {
@@ -22,6 +23,7 @@ if ($past = marks_past_term()) { // else the current term
   [$session, $term, $term_name] = $past;
 }
 $days_opened = term_days_opened($pdo, $session, $term); // of the card's own term
+$GRADING = grading_scale($pdo, $session, $term);
 
 
 
@@ -96,7 +98,7 @@ $days_opened = term_days_opened($pdo, $session, $term); // of the card's own ter
       }
     }
   </style>
-  <?= result_print_css() ?>
+  <?= result_print_css() . result_summary_css() ?>
   <?php require_once __DIR__ . '/../../includes/ui.php'; rinda_ui_head(); ?>
 </head>
 
@@ -343,6 +345,7 @@ $days_opened = term_days_opened($pdo, $session, $term); // of the card's own ter
             <div class="card shadow">
               <div class="card-body">
 
+                <?= result_summary($pdo, $student, $class_id ?? 0, $session, $term, $RESULT_PAST, true) ?>
                 <?= result_marks_table($pdo, $id, $class_id ?? 0, $session, $term, $RESULT_PAST) ?>
                 <?= result_print_summary($pdo, $student, $class_id ?? 0, $session, $term, $RESULT_PAST, true) ?>
               </div>
@@ -362,6 +365,7 @@ $days_opened = term_days_opened($pdo, $session, $term); // of the card's own ter
               <div class="card shadow">
                 <div class="card-body">
 
+                  <?= result_summary($pdo, $student, $islamiyyaClass_id, $session, $term, $RESULT_PAST, true, 'second') ?>
                   <?= result_marks_table($pdo, $id, $islamiyyaClass_id, $session, $term, $RESULT_PAST, 'second') ?>
                   <?= result_print_summary($pdo, $student, $islamiyyaClass_id, $session, $term, $RESULT_PAST, true, 'second') ?>
                 </div>
@@ -904,6 +908,7 @@ $days_opened = term_days_opened($pdo, $session, $term); // of the card's own ter
     });
   </script>
   <?= marks_empty_details_script() ?>
+  <?= $student ? result_past_script($pdo, $session, $term, '#update-result-info, #update-result-remarks') : '' ?>
   <script src="../js/apps.js"></script>
   <script defer src="../ui/form-guard.js?v=<?= (int) @filemtime(__DIR__ . '/../ui/form-guard.js') ?>"></script>
 </body>
