@@ -373,7 +373,7 @@ if (!function_exists('lib_ui_post')) {
 (function () {
   var f = document.getElementById("libTerm"), b = document.getElementById("libTermGo"), sure = false;
   function n() { return f.querySelectorAll("input[type=checkbox]:checked").length; }
-  function care() { var c = f.querySelectorAll("input[data-care]:checked").length; return c ? " " + c + (c === 1 ? " note has" : " notes have") + " a sentence to read first. It stands above the note." : ""; }
+  function care() { var c = f.querySelectorAll("input[data-care]:checked").length; return c ? " " + c + (c === 1 ? " note has a sentence to read first. It stands above the note." : " notes have a sentence to read first. It stands above each of them.") : ""; }
   function say(c) { return c + (c === 1 ? " draft" : " drafts"); }
   function paint() { b.textContent = n() ? "Make " + say(n()) : "Make drafts"; }
   f.addEventListener("change", paint); window.addEventListener("pageshow", paint); paint();

@@ -25,7 +25,7 @@ if (!function_exists('lib_care_said')) {
             $why = 'it is longer than ' . LIB_CARE_MOST . ' characters';
         } elseif (strpos($s, LIB_CARE_START) !== 0) {
             $why = 'it does not start with "' . LIB_CARE_START . '"';
-        } elseif (trim(substr($s, strlen(LIB_CARE_START))) === '') {
+        } elseif (!preg_match('/\p{L}/u', substr($s, strlen(LIB_CARE_START)))) { // nothing, or only dots
             $why = 'it says nothing';
         }
         return $why === '' ? $s : '';
@@ -60,7 +60,7 @@ if (!function_exists('lib_care_said')) {
     /** The box above the note, or nothing. The page needs lib_care_css() too. */
     function lib_care_html(string $care): string
     {
-        return $care === '' ? '' : '<div class="lib-care" role="note"><span class="fe fe-alert-circle" aria-hidden="true"></span><p><strong>' . asg_h(LIB_CARE_START) . '</strong>' . asg_h(substr($care, strlen(LIB_CARE_START))) . '</p></div>';
+        return $care === '' ? '' : '<div class="lib-care" role="note"><span class="fe fe-alert-circle" aria-hidden="true"></span><p><strong>' . asg_h(LIB_CARE_START) . '</strong> ' . asg_h(ltrim(substr($care, strlen(LIB_CARE_START)))) . '</p></div>';
     }
 
     /** The small sign in a list. */
