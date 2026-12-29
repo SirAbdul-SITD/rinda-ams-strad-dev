@@ -9,7 +9,7 @@ $owed = null;
 $kids = [];
 try {
   $kids = parent_children($pdo, (int) $user_id);
-  $owed = parent_owed($pdo, (int) $user_id, array_column($kids, 'id'), (string) $curr_session);
+  $owed = parent_owed($pdo, (int) $user_id, array_column($kids, 'id'), (string) $curr_session, (int) $term);
 } catch (Throwable $e) {
   // The details go to the server log, not to the page.
   error_log('parent invoices: ' . $e->getMessage());
@@ -20,6 +20,7 @@ if (count($kids) === 1) {
   exit();
 }
 $total = $owed ? array_sum(array_column($owed, 'sum')) : 0;
+$later = $owed ? array_sum(array_column($owed, 'later')) : 0; // for terms that have not begun
 ?>
 <!doctype html>
 <html lang="en">
@@ -34,7 +35,8 @@ $total = $owed ? array_sum(array_column($owed, 'sum')) : 0;
       <div class="container-fluid">
         <div class="phead"><div>
           <h1 class="page-title">Fees</h1>
-          <p><?= $total > 0 ? 'To pay for all your children: <strong>₦' . number_format($total, 2) . '</strong>. Choose a child to see how to pay.' : 'Choose a child to see their invoices and receipts.' ?></p>
+          <p><?= $later > 0 ? 'Due now for all your children: <strong>₦' . number_format($total - $later, 2) . '</strong>. Later terms: ₦' . number_format($later, 2) . '. Choose a child to see how to pay.'
+            : ($total > 0 ? 'To pay for all your children: <strong>₦' . number_format($total, 2) . '</strong>. Choose a child to see how to pay.' : 'Choose a child to see their invoices and receipts.') ?></p>
         </div><?php if ($total > 0): ?><div class="phead-actions"><a class="btn btn-primary" href="i-have-paid.php">I have paid</a></div><?php endif; ?></div>
         <?php if ($loadError): ?>
           <div class="alert alert-danger">This information could not be loaded. Please try again later.</div>
@@ -43,8 +45,13 @@ $total = $owed ? array_sum(array_column($owed, 'sum')) : 0;
             if ($owed === null) {
               return '';
             }
-            $due = $owed[(int) $k['id']]['sum'] ?? 0;
-            return $due > 0 ? '<span class="row-end"><strong>₦' . number_format($due, fmod($due, 1) ? 2 : 0) . '</strong><small class="d-block">to pay</small></span>' : '<span class="badge badge-success">Nothing to pay</span>';
+            $later = $owed[(int) $k['id']]['later'] ?? 0;
+            $due = ($owed[(int) $k['id']]['sum'] ?? 0) - $later;
+            $naira = static fn($v) => '₦' . number_format($v, fmod($v, 1) ? 2 : 0);
+            if ($later > 0) {
+              return '<span class="row-end"><strong>' . $naira($due) . '</strong><small class="d-block">due now</small><small class="d-block">' . $naira($later) . ' later</small></span>';
+            }
+            return $due > 0 ? '<span class="row-end"><strong>' . $naira($due) . '</strong><small class="d-block">to pay</small></span>' : '<span class="badge badge-success">Nothing to pay</span>';
           }) ?>
           <?php require_once __DIR__ . '/../../includes/family-receipt.php'; ?>
           <?= family_receipt_list($pdo, (int) $user_id) ?>
