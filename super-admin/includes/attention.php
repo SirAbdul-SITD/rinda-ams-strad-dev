@@ -16,7 +16,7 @@ if (!function_exists('attention_items')) {
     {
         $cache = $_SESSION['attention_cache'] ?? null;
         if (!$fresh && is_array($cache) && ($cache['at'] ?? 0) > time() - 60) {
-            return $cache['items'];
+            return bursar_attention($pdo, $cache['items']);
         }
         $items = [];
         $one = static function (string $sql, array $args = []) use ($pdo) {
@@ -91,6 +91,7 @@ if (!function_exists('attention_items')) {
                 'text' => 'Class timetables have not been set up'];
         }
 
+        $items = bursar_attention($pdo, $items);
         $order = ['danger' => 0, 'warning' => 1, 'info' => 2];
         usort($items, fn($a, $b) => $order[$a['level']] <=> $order[$b['level']]);
         $_SESSION['attention_cache'] = ['at' => time(), 'items' => $items];

@@ -265,6 +265,7 @@ rinda_ui_menu();
           </div></section>
         <?php endif; ?>
 
+        <?php if (!bursar_active()): // a bursar sees the money part of this page ?>
         <!-- School -->
         <div class="stats is-4">
           <?php
@@ -278,12 +279,13 @@ rinda_ui_menu();
           <?= dash_kpi('Classes', number_format($classTotal), 'Active classes', 'layers', 'success', '../academics/classes.php') ?>
           <?= dash_kpi('Applications', number_format($pendingApplications), 'Waiting for review', 'file-plus', $pendingApplications ? 'warning' : 'success', '../academics/applications.php') ?>
         </div>
+        <?php endif; ?>
 
         <div class="row">
           <!-- Needs attention -->
           <?= dash_attention(array_map(fn($a) => ['href' => '../' . $a['href']] + $a, $attention)) ?>
           <!-- Quick actions -->
-          <?= dash_quick([
+          <?= dash_quick(bursar_active() ? bursar_quick() : [
               ['../academics/admit_student.php', 'user-plus', 'Admit student'],
               ['invoices.php', 'file-text', 'Invoices'],
               ['fees.php', 'layers', 'Fees'],
@@ -366,6 +368,7 @@ rinda_ui_menu();
           </div>
         </div>
 
+        <?php if (!bursar_active()): ?>
         <div class="row">
           <div class="col-lg-5 mb-4">
             <section class="block h-100">
@@ -409,6 +412,7 @@ rinda_ui_menu();
             </section>
           </div>
         </div>
+        <?php endif; ?>
 
       </div>
     </div>

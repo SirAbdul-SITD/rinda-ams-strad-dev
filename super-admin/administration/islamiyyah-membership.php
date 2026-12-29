@@ -102,9 +102,9 @@ require_once __DIR__ . '/../../includes/fee-totals.php';
                     <h3 class="page-title">Islamiyyah Members</h3>
                   </div>
                   <div class="col-auto">
-                    <a href="../academics/enroll_student.php">
+                    <?php if (!bursar_active()): ?><a href="../academics/enroll_student.php">
                       <button type="button" class="btn btn-primary"><span
-                          class="fe fe-plus fe-16 mr-3"></span>Enroll</button></a>
+                          class="fe fe-plus fe-16 mr-3"></span>Enroll</button></a><?php endif; ?>
                   </div>
                 </div>
                 <div class="card shadow">

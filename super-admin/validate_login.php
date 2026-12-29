@@ -216,6 +216,13 @@ try {
         $redirect_url = 'administration/';
     }
 
+    require_once __DIR__ . '/../includes/bursar.php';
+    if (bursar_type((string) ($user['type'] ?? ''))) { // a page kept from someone else's sign-in may not be theirs
+        $portalFolder = rtrim(str_replace('\\', '/', dirname((string) ($_SERVER['SCRIPT_NAME'] ?? '/'))), '/') . '/';
+        $wanted = strncmp($redirect_url, $portalFolder, strlen($portalFolder)) === 0 ? substr($redirect_url, strlen($portalFolder)) : $redirect_url;
+        $redirect_url = bursar_may($wanted) ? $redirect_url : 'administration/';
+    }
+
     respond([
         'success' => true,
         'message' => 'Login successful.',

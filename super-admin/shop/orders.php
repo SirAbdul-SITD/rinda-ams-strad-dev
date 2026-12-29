@@ -127,7 +127,7 @@
                     </button>
                     <div class=\"dropdown-menu dropdown-menu-right\">
                       <a class=\"dropdown-item view-items-link\" data-order-id=\"{$order['id']}\" href=\"#\">View Items</a>
-                      <a class=\"dropdown-item change-status-link\" data-order-id=\"{$order['id']}\" data-status=\"{$order['status_h']}\" href=\"#\">Change status</a>
+                      " . (bursar_active() ? '' : "<a class=\"dropdown-item change-status-link\" data-order-id=\"{$order['id']}\" data-status=\"{$order['status_h']}\" href=\"#\">Change status</a>") . "
                       <a class=\"dropdown-item change-payment-link\" data-order-id=\"{$order['id']}\" data-payment=\"{$order['payment_h']}\" href=\"#\">" . ($unpaid ? 'Mark as paid' : 'Change payment') . "</a>
                       <a class=\"dropdown-item send-receipt-link\" data-order-id=\"{$order['id']}\" href=\"#\">Send Receipt</a>
                     </div>
@@ -497,7 +497,8 @@
                     </button>
                     <div class="dropdown-menu dropdown-menu-right">
                         <a class="dropdown-item view-items-link" data-order-id="${esc(order.id)}" href="#">View Items</a>
-                        <a class="dropdown-item change-status-link" data-order-id="${esc(order.id)}" data-status="${esc(order.status)}" href="#">Change status</a>
+                        <?php if (!bursar_active()): ?><a class="dropdown-item change-status-link" data-order-id="${esc(order.id)}" data-status="${esc(order.status)}" href="#">Change status</a><?php endif; ?>
+
                         <a class="dropdown-item change-payment-link" data-order-id="${esc(order.id)}" data-payment="${esc(order.payment)}" href="#">${order.unpaid ? 'Mark as paid' : 'Change payment'}</a>
                         <a class="dropdown-item send-receipt-link" data-order-id="${esc(order.id)}" href="#">Send Receipt</a>
                     </div>

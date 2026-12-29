@@ -178,6 +178,9 @@ if (!function_exists('rinda_ui_head')) {
                 }
                 unset($mod);
             }
+            if ($nav && ui_here()['portal'] === 'super-admin' && function_exists('bursar_active') && bursar_active()) {
+                $nav = bursar_nav($nav); // a bursar sees the money pages only
+            }
             $nav += ['home' => 'index.php', 'tabs' => [], 'modules' => [], 'user' => [], 'logout' => 'logout.php'];
         }
         return $nav;

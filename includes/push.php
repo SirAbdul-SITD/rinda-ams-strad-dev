@@ -136,6 +136,10 @@ if (!function_exists('push_note')) {
         if ($kind !== '') {
             require_once __DIR__ . '/notices.php';
         }
+        if ($who === 'owner') { // a bursar only hears of money
+            require_once __DIR__ . '/bursar.php';
+            $ids = bursar_notice_ids($pdo, $ids, $url);
+        }
         if (!$ids || demo_quiet() || ($kind !== '' && !notice_on($pdo, $kind, 'phone'))) {
             return;
         }
