@@ -12,6 +12,7 @@ require_once __DIR__ . '/../settings.php';
 require_once __DIR__ . '/admission-number.php';
 require_once __DIR__ . '/../../includes/spreadsheet.php';
 require_once __DIR__ . '/../../includes/student-record.php';
+require_once __DIR__ . '/../../includes/parent-record.php';
 
 $csrf = $_SESSION['csrf_token'];
 $h = fn($v) => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');
@@ -40,6 +41,25 @@ const IMPORT_COLUMNS = [
     'relationship' => ['Relationship', false],
 ];
 const IMPORT_MAX_ROWS = 1000;
+
+/** What the preview says about a parent who is not on the list yet. */
+function import_parent_note(array $r): string
+{
+    return 'Creates a new parent account (' . ($r['parent_email'] !== '' && $r['parent_phone'] !== '' ? 'first password: ' . $r['parent_phone']
+        : 'signs in with ' . ($r['parent_email'] ?: $r['parent_phone']) . '; give them a sign-in slip') . ')';
+}
+
+/** The new parent of an earlier line who is the same person: the same email address or, when one of the two has none, the same phone number. $list: [[..., email, phone], ...]. Answers with the key, or null. */
+function import_same_parent(array $list, array $r): ?int
+{
+    foreach ($list as $k => [, $email, $phone]) {
+        if ($email !== '' && $r['parent_email'] !== '' ? mb_strtolower($email) === mb_strtolower($r['parent_email'])
+            : phone_key($phone) !== '' && phone_key($phone) === phone_key($r['parent_phone'])) {
+            return $k;
+        }
+    }
+    return null;
+}
 
 if (isset($_GET['template'])) {
     sheet_download('student-import-template.csv', array_column(IMPORT_COLUMNS, 0), []);
@@ -183,13 +203,13 @@ $checkRow = function (array $r, array &$seenAdm, array &$seenChild, int $line) u
                 $st->execute([(int) $pid]);
                 $p = $st->fetch(PDO::FETCH_ASSOC);
                 $notes[] = 'Links to existing parent ' . $p['name'] . ($byPhone ? ', who has the same phone number' : '') . ($p['active'] ? '' : ' (inactive: switch the account on again in Parents)');
-            } elseif ($r['parent_first_name'] === '' || $r['parent_phone'] === '' || $r['parent_email'] === '') {
-                $errors[] = 'Parent not found; to create one give the parent first name, email and phone';
+            } elseif ($r['parent_first_name'] === '') {
+                $errors[] = 'Parent not found; to create one give the parent first name as well';
             } elseif (($wrong = phone_tidy($r['parent_phone'])[1]) !== '') {
                 $errors[] = "Parent phone: $wrong";
             } else {
                 $r['parent_new'] = true;
-                $notes[] = 'Creates a new parent account (first password: ' . $r['parent_phone'] . ')';
+                $notes[] = import_parent_note($r);
             }
         }
     }
@@ -257,17 +277,23 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             }
             // Same new parent on several rows (siblings): create once.
             $newParents = [];
-            foreach ($out as &$o) {
-                if ($o['data']['parent_new']) {
-                    $key = mb_strtolower($o['data']['parent_email']);
-                    if (isset($newParents[$key])) {
-                        $o['notes'] = array_map(fn($x) => str_starts_with($x, 'Creates a new parent') ? 'Same new parent as line ' . $newParents[$key] : $x, $o['notes']);
-                    } else {
-                        $newParents[$key] = $o['line'];
-                    }
+            $note = fn(array $notes, string $new) => array_map(fn($x) => str_starts_with($x, 'Creates a new parent') ? $new : $x, $notes);
+            foreach ($out as $i => $o) {
+                if (!$o['data']['parent_new']) {
+                    continue;
+                }
+                $same = import_same_parent($newParents, $o['data']);
+                if ($same === null) {
+                    $newParents[] = [$i, $o['data']['parent_email'], $o['data']['parent_phone']];
+                    continue;
+                }
+                $first = $newParents[$same][0];
+                $out[$i]['notes'] = $note($o['notes'], 'Same new parent as line ' . $out[$first]['line']);
+                if ($newParents[$same][1] === '' && $o['data']['parent_email'] !== '') { // only this line has the email address
+                    $newParents[$same][1] = $out[$first]['data']['parent_email'] = $o['data']['parent_email'];
+                    $out[$first]['notes'] = $note($out[$first]['notes'], import_parent_note($out[$first]['data']));
                 }
             }
-            unset($o);
             $_SESSION['import_preview'] = ['file' => (string) $f['name'], 'rows' => $out, 'session' => $curr_session];
             header('Location: import-students.php');
             exit;
@@ -297,8 +323,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $nul = fn($v) => $v === '' ? null : $v;
             $added = 0;
             $parentsCreated = 0;
+            $needSlip = false;
             $linked = 0;
-            $newIds = [];
+            $newIds = $newParents = []; // new parents: by phone number, and as import_same_parent() keeps them
             $pdo->beginTransaction();
             foreach ($ok as $o) {
                 $r = $o['data'];
@@ -310,15 +337,21 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $added++;
                 $pid = $r['parent_id'];
                 if ($pid === null && $r['parent_new']) {
-                    $findParent->execute([$r['parent_email']]);
-                    $pid = $findParent->fetchColumn() ?: null; // created for an earlier sibling row
+                    $same = import_same_parent($newParents, $r);
+                    $pid = $same === null ? null : $newParents[$same][0]; // created for an earlier sibling row
+                    if ($pid === null && $r['parent_email'] !== '') {
+                        $findParent->execute([$r['parent_email']]);
+                        $pid = $findParent->fetchColumn() ?: null;
+                    }
                     $pid = $pid ?? (isset($newIds[phone_key($r['parent_phone'])]) ? null : (phone_parents($pdo, $r['parent_phone'])[0]['id'] ?? null)); // added by hand since the preview
                     if ($pid === null) {
-                        $insParent->execute([$r['parent_first_name'], $nul($r['parent_last_name']), $r['parent_email'], $r['parent_phone'],
-                            $nul($r['relationship']), password_hash($r['parent_phone'], PASSWORD_DEFAULT)]);
+                        $insParent->execute([$r['parent_first_name'], $nul($r['parent_last_name']), $nul($r['parent_email']), $nul($r['parent_phone']),
+                            $nul($r['relationship']), parent_first_password($r['parent_phone'])]);
                         $pid = (int) $pdo->lastInsertId();
                         $parentsCreated++;
                         $newIds[phone_key($r['parent_phone'])] = $pid;
+                        $newParents[] = [$pid, $r['parent_email'], $r['parent_phone']];
+                        $needSlip = $needSlip || $r['parent_email'] === '' || $r['parent_phone'] === '';
                     }
                 }
                 if ($pid !== null) {
@@ -334,7 +367,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 . ($linked ? ", $linked linked to a parent" : '') . ($parentsCreated ? ", $parentsCreated new parent account" . ($parentsCreated === 1 ? '' : 's') : '')
                 . '.' . ($bad ? " $bad row" . ($bad === 1 ? ' was' : 's were') . ' skipped because of errors.' : '')
                 . ($left ? " $left row" . ($left === 1 ? ' was' : 's were') . ' left out because ' . ($left === 1 ? 'it was' : 'they were') . ' not ticked.' : '')
-                . ($parentsCreated ? ' New parents sign in with their email, and their phone number (as on their page in Parents) is the first password.' : '')];
+                . ($parentsCreated ? ($needSlip ? ' New parents need a sign-in slip: it says how to sign in and has their first password.'
+                    : ' New parents sign in with their email, and their phone number (as on their page in Parents) is the first password. You can also give them sign-in slips.') : ''),
+                'slips' => $parentsCreated > 0];
             header('Location: import-students.php');
             exit;
         }
@@ -376,7 +411,7 @@ rinda_ui_menu();
           </div>
         </div>
         <?php if ($flash): ?>
-          <div class="alert alert-<?= $h($flash['type']) ?>"><?= $h($flash['message']) ?></div>
+          <div class="alert alert-<?= $h($flash['type']) ?>"><?= $h($flash['message']) ?><?php if (!empty($flash['slips'])): ?> <a class="alert-link" href="parent-slips.php?show=new">Make sign-in slips</a><?php endif; ?></div>
         <?php endif; ?>
 
         <?php if (!$preview): ?>
@@ -410,7 +445,7 @@ rinda_ui_menu();
                     <li><strong>Dates:</strong> 2015-03-27 or 27/03/2015 (day first).</li>
                     <li>Leave <strong>Admission no</strong> blank to have one assigned automatically.</li>
                     <li><strong>Parent:</strong> give the parent's email or phone to link an existing parent. For a new parent,
-                      give their first name, email and phone; their first password is their phone number.</li>
+                      give their first name and a phone number, an email or both. Afterwards you print their sign-in slips.</li>
                     <li><strong>Phone numbers:</strong> Excel often drops the first 0. Rinda puts it back and shows you.</li>
                   </ul>
                   <details class="small">

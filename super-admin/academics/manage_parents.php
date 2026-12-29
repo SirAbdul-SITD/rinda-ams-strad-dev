@@ -152,7 +152,7 @@ $h = fn($v) => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');
             </div>
 
             <?php if (!empty($_SESSION['parent_flash'])): ?>
-              <div class="alert alert-success" role="status"><?= $h($_SESSION['parent_flash']) ?></div>
+              <div class="alert alert-success" role="status"><?= $h($_SESSION['parent_flash']); require_once __DIR__ . '/../../includes/parent-record.php'; echo parent_flash_slip((string) $_SESSION['parent_flash']) ?></div>
               <?php unset($_SESSION['parent_flash']); ?>
             <?php endif; ?>
             <div class="collapse<?= $parents ? '' : ' show' ?>" id="linkParent">
@@ -217,7 +217,7 @@ $h = fn($v) => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');
                                 <?= htmlspecialchars((string) $parent['relationship_type'], ENT_QUOTES, 'UTF-8') ?>
                               </td>
                               <td>
-                                <?= htmlspecialchars((string) $parent['email'], ENT_QUOTES, 'UTF-8') ?>
+                                <?= htmlspecialchars((string) ($parent['email'] ?: '–'), ENT_QUOTES, 'UTF-8') ?>
                               </td>
                               <td>
                                 <?= htmlspecialchars((string) $parent['phoneNumber'], ENT_QUOTES, 'UTF-8') ?>

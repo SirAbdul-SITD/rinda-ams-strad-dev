@@ -16,6 +16,9 @@
 //   3. the school has linked a child to this account (the school vouches for it), or
 //   4. it has an old-style reference (GHA_<time>) and this account already
 //      existed when it was made.
+//
+// A parent without an email address applies in the portal too: the application then has an empty email and is
+// remembered for the account that made it (as in 2). Nobody else can open it.
 
 require_once __DIR__ . '/../../includes/school-refs.php';
 
@@ -55,9 +58,7 @@ if (!function_exists('parent_app_new_ref')) {
     {
         require_once __DIR__ . '/../../includes/notices.php';
         try {
-            $st = $pdo->prepare('SELECT id FROM parents WHERE email = ? AND COALESCE(status, 1) = 1');
-            $st->execute([(string) ($app['email'] ?? '')]);
-            $to = array_filter($app['email'] ? $st->fetchAll(PDO::FETCH_COLUMN) : [], fn($id) => parent_app_can_open($pdo, (int) $id, $app));
+            $to = array_filter(array_column(parent_app_accounts($pdo, $app), 'id'), fn($id) => parent_app_can_open($pdo, (int) $id, $app));
             notice($pdo, 'application_answer', 'parent', $to, 'Your application', [$text, 'There is news about your application. Open the app to see it.'],
                 'dashboard/application-status.php?ref=' . rawurlencode((string) $app['ref']), (string) $app['ref']);
             return (bool) $to;
@@ -65,6 +66,32 @@ if (!function_exists('parent_app_new_ref')) {
             error_log('application_answer_notice: ' . $e->getMessage());
             return false;
         }
+    }
+
+    /** The parent accounts in use an application may belong to: those with its email address or, when it has none, the one that made it. Rows: id, role. */
+    function parent_app_accounts(PDO $pdo, array $app): array
+    {
+        $email = trim((string) ($app['email'] ?? ''));
+        if ($email !== '') {
+            $st = $pdo->prepare('SELECT id, role FROM parents WHERE email = ? AND COALESCE(status, 1) = 1');
+            $st->execute([$email]);
+            return $st->fetchAll(PDO::FETCH_ASSOC);
+        }
+        try {
+            $st = $pdo->prepare("SELECT name FROM app_settings WHERE name LIKE 'parent\\_app\\_%' AND value = ?");
+            $st->execute([(string) ($app['ref'] ?? '')]);
+            foreach ($st->fetchAll(PDO::FETCH_COLUMN) as $name) {
+                $id = (int) (explode('_', (string) $name)[2] ?? 0);
+                if (hash_equals(parent_app_memory_key($id, (string) $app['ref']), (string) $name)) {
+                    $st = $pdo->prepare('SELECT id, role FROM parents WHERE id = ? AND COALESCE(status, 1) = 1');
+                    $st->execute([$id]);
+                    return $st->fetchAll(PDO::FETCH_ASSOC);
+                }
+            }
+        } catch (PDOException $e) {
+            // No app_settings table on this database.
+        }
+        return [];
     }
 
     /** True when the school has linked at least one child to this parent account. */
@@ -166,6 +193,9 @@ if (!function_exists('parent_app_new_ref')) {
         if ($parentId <= 0 || $ref === '') {
             return false;
         }
+        if (array_key_exists('email', $app) && trim((string) $app['email']) === '') {
+            return isset(parent_app_remembered($pdo, $parentId)[$ref]); // no email to go by: only the account that made it
+        }
         if (preg_match('/^[A-Z]{1,6}_\d+_P[0-9A-F]{6}$/D', $ref)) {
             return true;
         }
@@ -188,10 +218,10 @@ if (!function_exists('parent_app_new_ref')) {
     /** The application with that reference, or null when this parent may not open it. */
     function parent_app_get(PDO $pdo, int $parentId, string $email, string $ref): ?array
     {
-        if ($ref === '' || $email === '') {
+        if ($ref === '') {
             return null;
         }
-        $st = $pdo->prepare('SELECT * FROM applications WHERE ref = ? AND email = ? LIMIT 1');
+        $st = $pdo->prepare("SELECT * FROM applications WHERE ref = ? AND (email = ? OR email = '') LIMIT 1");
         $st->execute([$ref, $email]);
         $app = $st->fetch(PDO::FETCH_ASSOC);
         return ($app && parent_app_can_open($pdo, $parentId, $app)) ? $app : null;
@@ -207,6 +237,9 @@ if (!function_exists('parent_app_new_ref')) {
         $ref = mb_substr(trim($ref), 0, 60);
         if ($ref === '') {
             return [false, 'Please enter the reference number.'];
+        }
+        if ($email === '') {
+            return [false, 'Your account has no email address, so we cannot find an application made on the admissions page. Please ask the school office to add your email address.'];
         }
         $guard = __DIR__ . '/../../includes/login-guard.php';
         if (is_file($guard)) {

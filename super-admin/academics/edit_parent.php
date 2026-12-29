@@ -53,6 +53,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['save'])) {
                 $stmt->execute([$in['firstName'], $in['lastName'], $in['email'] ?: null, $in['phoneNumber'], $in['address'] ?: null,
                     $in['state'] ?: null, $in['city'] ?: null, $in['state_of_origin'] ?: null, $in['occupation'] ?: null,
                     $in['office_address'] ?: null, $in['ps'] ?: null, $in['role'] ?: null, $in['status'], $parent_id]);
+                if ($in['phoneNumber'] !== trim((string) $old['phoneNumber'])) {
+                    require_once __DIR__ . '/../../includes/parent-signin.php';
+                    parent_phone_changed($pdo, $old, $in['phoneNumber']);
+                }
                 $_SESSION['parent_flash'] = $in['status'] === 1
                     ? 'Parent details updated.'
                     : 'Parent marked inactive. They are kept under Inactive, where you can open them and switch them on again.';
@@ -117,11 +121,11 @@ rinda_ui_menu();
               <div class="form-group col-md-6">
                 <label for="email">Email</label>
                 <input type="<?= $v('email') === '' || filter_var($parent['email'], FILTER_VALIDATE_EMAIL) ? 'email' : 'text' ?>" class="form-control" id="email" name="email" maxlength="255" value="<?= $v('email') ?>">
-                <small class="form-text text-muted">Used for the parent portal login and fee reminders.</small>
+                <small class="form-text text-muted">Used for fee reminders and other emails. The parent can sign in with the email or the phone number: one of the two is needed.</small>
               </div>
               <div class="form-group col-md-6">
-                <label for="phoneNumber">Phone Number *</label>
-                <input class="form-control" id="phoneNumber" name="phoneNumber" type="tel"<?= $need('phoneNumber') ?> maxlength="200" value="<?= $v('phoneNumber') ?>">
+                <label for="phoneNumber">Phone Number</label>
+                <input class="form-control" id="phoneNumber" name="phoneNumber" type="tel" maxlength="200" value="<?= $v('phoneNumber') ?>">
               </div>
             </div>
             <div class="form-row">

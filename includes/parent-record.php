@@ -14,9 +14,68 @@ if (!function_exists('parent_register')) {
     function parent_by_email(PDO $pdo, string $email, int $except = 0): ?array
     {
         $st = $pdo->prepare("SELECT id, TRIM(CONCAT(firstName, ' ', COALESCE(lastName, ''))) AS name, COALESCE(status, 1) = 1 AS active
-            FROM parents WHERE LOWER(TRIM(email)) = LOWER(?) AND id <> ? ORDER BY active DESC, id LIMIT 1");
+            FROM parents WHERE email <> '' AND LOWER(TRIM(email)) = LOWER(?) AND id <> ? ORDER BY active DESC, id LIMIT 1");
         $st->execute([trim($email), $except]);
         return $st->fetch(PDO::FETCH_ASSOC) ?: null;
+    }
+
+    /**
+     * What is stored as the password of a new parent: their phone number, which opens the account only together with
+     * the email address (includes/parent-signin.php). Without a phone number nothing fits until they choose one or get a slip.
+     */
+    function parent_first_password(string $phone): string
+    {
+        return $phone !== '' ? password_hash($phone, PASSWORD_DEFAULT) : '';
+    }
+
+    /** After adding a parent: a link to their sign-in slip, next to the message in $_SESSION['parent_flash']. Shown once. */
+    function parent_flash_slip(string $flash, bool $may = true): string
+    {
+        [$id, $for] = $_SESSION['parent_flash_slip'] ?? [0, ''];
+        unset($_SESSION['parent_flash_slip']);
+        return $id > 0 && $for === $flash && $may ? ' <a class="alert-link" href="parent-slips.php?parent=' . $id . '">Sign-in slip</a>' : '';
+    }
+
+    /** Parents: the button above the list for sign-in slips. With ticks it opens the page for those parents, else to choose a class. */
+    function parent_slips_button(): string
+    {
+        return '<form method="post" action="parent-slips.php" class="d-inline" id="slipForm"><input type="hidden" name="csrf_token" value="' . htmlspecialchars((string) ($_SESSION['csrf_token'] ?? ''), ENT_QUOTES, 'UTF-8') . '">'
+            . '<input type="hidden" name="do" value="pick"><input type="hidden" name="ids" value=""><button class="btn btn-outline-primary mr-2 mb-2 mb-md-0" type="submit"><span class="fe fe-key fe-16 mr-2"></span>Sign-in slips<span id="slipCount"></span></button></form>';
+    }
+
+    /** The tick box of one parent, or of the whole list ($id 0). */
+    function parent_tick(int $id = 0, string $name = '', bool $active = true): string
+    {
+        if ($id > 0 && !$active) {
+            return ''; // an inactive parent cannot sign in
+        }
+        return '<label class="m-0 d-inline-flex align-items-center justify-content-center" style="min-width:44px;min-height:44px;cursor:pointer"><input type="checkbox" class="parent-tick" value="' . $id . '" aria-label="'
+            . ($id > 0 ? 'Choose ' . htmlspecialchars($name !== '' ? $name : 'this parent', ENT_QUOTES, 'UTF-8') : 'Choose all parents found') . '"></label>';
+    }
+
+    /** After the list is made (#dataTable-1): ticks on every page of the list count, the box in the heading ticks all that the search finds. */
+    function parent_tick_script(): string
+    {
+        return <<<'HTML'
+<script>
+    (function () {
+      var table = $('#dataTable-1').DataTable(), form = document.getElementById('slipForm'), count = document.getElementById('slipCount');
+      if (!form) { return; }
+      function ticked() { return $(table.rows().nodes()).find('.parent-tick:checked').map(function () { return this.value; }).get(); }
+      function show() { var n = ticked().length; count.textContent = n ? ' (' + n + ')' : ''; }
+      $('#dataTable-1').on('change', '.parent-tick', function () {
+        if (this.value === '0') { $(table.rows({ search: 'applied' }).nodes()).find('.parent-tick').prop('checked', this.checked); }
+        show();
+      });
+      $(form).on('submit', function (e) {
+        var ids = ticked();
+        if (!ids.length) { e.preventDefault(); location.href = 'parent-slips.php'; return; }
+        form.ids.value = ids.join(',');
+      });
+      show();
+    })();
+  </script>
+HTML;
     }
 
     /** register_parent.php of both portals: adds a parent account and answers with JSON {success, message, id | parent}. */
@@ -40,23 +99,27 @@ if (!function_exists('parent_register')) {
         foreach ($fields as $k => [$label, $max]) {
             // An older form calls the phone number "number".
             $v[$k] = $k === 'phoneNumber' && isset($_POST['number']) ? $in('number') : $in($k);
-            if ($v[$k] === '' && in_array($k, ['firstName', 'lastName', 'phoneNumber', 'email'], true)) {
+            if ($v[$k] === '' && in_array($k, ['firstName', 'lastName'], true)) {
                 $no("Please enter the $label.", null, $k);
             }
             if (mb_strlen($v[$k]) > $max) {
                 $no('The ' . $label . " is too long: at most $max letters.", null, $k);
             }
         }
+        // They sign in with either; many parents have no email address.
+        if ($v['phoneNumber'] === '' && $v['email'] === '') {
+            $no('Please enter a phone number or an email address. The parent signs in with it.', null, 'phoneNumber');
+        }
         $v['role'] = $v['role'] !== '' ? $v['role'] : 'Parent';
         [$v['phoneNumber'], $wrong] = phone_tidy($v['phoneNumber']);
         if ($wrong !== '') {
             $no($wrong, null, 'phoneNumber');
         }
-        if (!filter_var($v['email'], FILTER_VALIDATE_EMAIL)) {
+        if ($v['email'] !== '' && !filter_var($v['email'], FILTER_VALIDATE_EMAIL)) {
             $no('Please enter a valid email address.', null, 'email');
         }
         try {
-            $there = parent_by_email($pdo, $v['email']);
+            $there = $v['email'] !== '' ? parent_by_email($pdo, $v['email']) : null;
             $what = 'email address';
             if (!$there) {
                 $there = phone_parents($pdo, $v['phoneNumber'])[0] ?? null;
@@ -65,16 +128,24 @@ if (!function_exists('parent_register')) {
             if ($there) {
                 $no(($there['name'] ?: 'A parent') . " is already on the parents list with this $what" . ($there['active'] ? '.' : ', but the account is inactive. Open it and set it to Active again.'), $there);
             }
-            $pdo->prepare('INSERT INTO parents (' . implode(', ', array_keys($v)) . ', password) VALUES (' . str_repeat('?, ', count($v)) . '?)')
-                ->execute(array_merge(array_values($v), [password_hash($v['phoneNumber'], PASSWORD_DEFAULT)])); // the first password is the phone number
+            $save = ['phoneNumber' => $v['phoneNumber'] ?: null, 'email' => $v['email'] ?: null] + $v;
+            $pdo->prepare('INSERT INTO parents (' . implode(', ', array_keys($save)) . ', password) VALUES (' . str_repeat('?, ', count($save)) . '?)')
+                ->execute(array_merge(array_values($save), [parent_first_password($v['phoneNumber'])]));
             $id = (int) $pdo->lastInsertId();
         } catch (Throwable $e) {
             error_log('register_parent: ' . $e->getMessage());
             $no('The parent was not saved. Please try again.');
         }
         $name = trim($v['firstName'] . ' ' . $v['lastName']);
-        $_SESSION['parent_flash'] = "$name is added. They sign in to the parent portal with $v[email], and the first password is their phone number: $v[phoneNumber]. We also send this to their email address.";
+        $_SESSION['parent_flash'] = "$name is added. " . ($v['email'] === ''
+            ? "They sign in to the parent portal with their phone number, $v[phoneNumber]. Give them a sign-in slip: it has their first password."
+            : ($v['phoneNumber'] === '' ? "They sign in to the parent portal with $v[email]. We send them an email that says how to choose a password. You can also give them a sign-in slip."
+                : "They sign in to the parent portal with $v[email], and the first password is their phone number: $v[phoneNumber]. We also send this to their email address."));
+        $_SESSION['parent_flash_slip'] = [$id, $_SESSION['parent_flash']];
         echo json_encode(['success' => true, 'id' => $id, 'message' => "$name is added."]);
+        if ($v['email'] === '') {
+            exit;
+        }
         // The page does not wait for the email.
         session_write_close();
         if (function_exists('fastcgi_finish_request')) {
@@ -85,8 +156,8 @@ if (!function_exists('parent_register')) {
             $school = trim((string) ($SCH['name'] ?? '')) ?: 'the school';
             $url = rtrim((string) ($SCH['parent_portal_url'] ?? ''), '/');
             app_mail($v['email'], "Your parent account at $school", "Dear $name,\n\n$school has opened a parent account for you. There you can see your child's results, fees and messages.\n\n"
-                . ($url !== '' ? "Sign in here: $url/login.php\n" : '') . "Email: $v[email]\nFirst password: the phone number you gave the school ($v[phoneNumber])\n\n"
-                . "Please change the password after you sign in for the first time.\n\n$school", "MIME-Version: 1.0\r\nContent-type: text/plain; charset=UTF-8\r\n");
+                . ($url !== '' ? "Sign in here: $url/login.php\n" : '') . "Email: $v[email]\n" . ($v['phoneNumber'] !== '' ? "First password: the phone number you gave the school ($v[phoneNumber])\n\nPlease change the password after you sign in for the first time."
+                    : "\nTo choose your password, press \"Forgot password?\" on the sign-in page and type this email address.") . "\n\n$school", "MIME-Version: 1.0\r\nContent-type: text/plain; charset=UTF-8\r\n");
         } catch (Throwable $e) {
             error_log('register_parent email: ' . $e->getMessage());
         }
@@ -98,10 +169,13 @@ if (!function_exists('parent_register')) {
     {
         $new = static fn(string $k): bool => $in[$k] !== trim((string) ($old[$k] ?? ''));
         $errors = [];
-        foreach (['firstName' => 'first name', 'lastName' => 'last name', 'phoneNumber' => 'phone number'] as $k => $label) {
+        foreach (['firstName' => 'first name', 'lastName' => 'last name'] as $k => $label) {
             if ($in[$k] === '' && $new($k)) {
                 $errors[] = "Please enter the $label.";
             }
+        }
+        if ($in['phoneNumber'] === '' && $in['email'] === '' && ($new('phoneNumber') || $new('email'))) {
+            $errors[] = 'Please enter a phone number or an email address. The parent signs in with it.';
         }
         if ($in['phoneNumber'] !== '' && $new('phoneNumber')) {
             [$in['phoneNumber'], $wrong] = phone_tidy($in['phoneNumber']);
