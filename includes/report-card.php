@@ -511,7 +511,7 @@ if (!function_exists('rf_ready')) {
                 'has' => $has || $absExam || $abs['ca'], 'left_out' => $absExam && !$done,
                 'ca_total' => $c['marks'] ? rc_num($c['sum']) : '', 'exam' => $absExam ? 'ABS' : (isset($exam[$sid]) ? rc_num($exam[$sid]) : ($has ? '—' : '')), 'total' => $has ? rc_num($total) : '',
                 'grade' => (string) ($g['grade'] ?? ''), 'remark' => (string) ($g['remark'] ?? ''),
-                'high' => rc_num(result_highest_score($pdo, $past ? 'subjects' : $who, $classId, $sid, $session, $term, 'Exams', $best)),
+                'high' => isset($stats['sub'][$sid]['low']) ? rc_num(result_highest_score($pdo, $past ? 'subjects' : $who, $classId, $sid, $session, $term, 'Exams', $best)) : '', // empty until somebody has an exam mark
                 'low' => rc_num($stats['sub'][$sid]['low'] ?? null), 'avg' => ($a = $stats['sub'][$sid]['avg'] ?? null) === null ? '' : rc_num(round($a, 1)),
                 'pos' => rc_ordinal($stats['sub'][$sid]['pos'][$studentId] ?? null), 'cum' => $cum === null ? '' : rc_num(round($cum, 1)), 'cum_grade' => (string) ($cg['grade'] ?? '')];
             for ($t = 1; $t <= 3; $t++) {

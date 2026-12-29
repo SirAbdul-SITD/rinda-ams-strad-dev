@@ -694,7 +694,7 @@ HTML;
         var hint = document.createElement('p');
         hint.className = 'text-muted small mb-2';
         hint.textContent = 'Leave the exam box empty until the mark is known. Type 0 for a score of 0. Press ABS (or type A) for a pupil who was absent.';
-        (table.closest('.table-responsive') || table).insertAdjacentElement('beforebegin', hint);
+        (table.closest('.table-responsive') || wrap).insertAdjacentElement('beforebegin', hint);
       }
 
       /* ---- ABS beside every box ---- */

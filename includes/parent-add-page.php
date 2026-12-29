@@ -263,6 +263,10 @@ $h = static fn($v): string => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8')
           refuse('Please enter a phone number or an email address. The parent signs in with it.', null, 'phoneNumber');
           return;
         }
+        if (app && !list.children.length && !confirm('No child is chosen, so this parent will not see any child yet. Add the parent without a child?')) {
+          document.getElementById('childFind').focus();
+          return;
+        }
         button.disabled = true;
         error.hidden = true;
         var data = new FormData(form);

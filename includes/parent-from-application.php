@@ -38,7 +38,7 @@ if (!function_exists('parent_application')) {
         $people = [];
         foreach (['Father' => 'father_', 'Mother' => 'mother_'] as $as => $p) {
             $f = ['firstName' => $v($p . 'firstName'), 'lastName' => $v($p . 'lastName'), 'phoneNumber' => $v($p . 'number'), 'email' => $v($p . 'email'),
-                'address' => $v('student_address'), 'state' => $v($p . 'state'), 'occupation' => $v($p . 'job'), 'office_address' => $v($p . 'office'), 'ps' => $v($p . 'ps')];
+                'address' => $v('student_address'), 'state_of_origin' => $v($p . 'state'), 'occupation' => $v($p . 'job'), 'office_address' => $v($p . 'office'), 'ps' => $v($p . 'ps')];
             if (phone_tidy($f['phoneNumber'])[1] === '') {
                 $f['phoneNumber'] = phone_tidy($f['phoneNumber'])[0];
             }
