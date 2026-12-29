@@ -833,6 +833,23 @@ CREATE TABLE `fee_payment_slips` (
   KEY `idx_fee_payment_slips_status` (`status`,`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
+CREATE TABLE `fee_invoice_cancellations` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `invoice_id` int(11) NOT NULL,
+  `amount_before` double NOT NULL,
+  `status_before` varchar(255) NOT NULL,
+  `reason` varchar(255) NOT NULL DEFAULT '',
+  `parents_told` tinyint(1) NOT NULL DEFAULT 0,
+  `cancelled_by` int(11) DEFAULT NULL,
+  `cancelled_by_name` varchar(150) NOT NULL DEFAULT '',
+  `cancelled_at` datetime NOT NULL,
+  `undone_by` int(11) DEFAULT NULL,
+  `undone_by_name` varchar(150) DEFAULT NULL,
+  `undone_at` datetime DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  KEY `idx_fee_invoice_cancellations_invoice` (`invoice_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
 CREATE TABLE `fee_payments` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `invoice_id` int(11) NOT NULL,

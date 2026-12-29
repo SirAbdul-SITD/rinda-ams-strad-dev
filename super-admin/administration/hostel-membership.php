@@ -53,6 +53,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                                       AND (i.type LIKE '%hostel%' OR i.type LIKE '%boarding%'))");
                 $st->execute(array_merge([$curr_session, $term], $hostelId ? [$hostelId] : []));
                 $due = $st->fetchAll(PDO::FETCH_ASSOC);
+                // Cancelled for a student before: not made again without being asked for (Bill students can).
+                $st = $pdo->prepare("SELECT DISTINCT i.student_id FROM fees_invoices i WHERE i.session = ? AND i.term = ? AND " . fee_invoice_cancelled_sql() . " AND (i.type LIKE '%hostel%' OR i.type LIKE '%boarding%')");
+                $st->execute([$curr_session, $term]);
+                $gone = array_flip($st->fetchAll(PDO::FETCH_COLUMN));
+                $wanted = count($due);
+                $due = array_values(array_filter($due, fn($d) => !isset($gone[$d['id']])));
+                $gone = $wanted - count($due);
                 $pdo->beginTransaction();
                 $ins = $pdo->prepare("INSERT INTO fees_invoices (fee_id, invoice_ref, student_id, class_id, type, amount, validity, session, term, updated_by)
                     VALUES (0, ?, ?, ?, 'Hostel', ?, 'Per Term', ?, ?, ?)");
@@ -63,6 +70,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $flash = ['type' => 'success', 'message' => $due
                     ? count($due) . (count($due) === 1 ? ' hostel invoice' : ' hostel invoices') . ' of ₦' . number_format($amount, 2) . ' created. Record payments under Invoices.'
                     : 'No new invoices were needed: every student here already has a hostel invoice this term.'];
+                if ($gone) {
+                    $flash['message'] = ($due ? $flash['message'] : 'No hostel invoices were created.') . ' ' . $gone . ($gone === 1 ? ' student was' : ' students were')
+                        . ' left out because their hostel invoice was cancelled before. To charge them again, use Bill students.';
+                }
                 if ($due) {
                     activity_log($pdo, 'super-admin', (int) $user_id, (string) $full_name, 'Hostel invoices created', 'administration/hostel-membership.php',
                         sprintf('%d invoices of ₦%s for %s, term %d', count($due), number_format($amount, 2), $curr_session, $term));

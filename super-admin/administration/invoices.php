@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 require_once '../settings.php';
 require_once __DIR__ . '/../../includes/fee-totals.php';
+require_once __DIR__ . '/../../includes/invoice-cancel.php';
 $activePage = 'invoices';
 
 
@@ -53,7 +54,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && (isset($_POST['session']) || isset(
   $_SESSION['invoice_term'] = $term;
   $_SESSION['invoice_who'] = isset(fee_who_options()[$_POST['who'] ?? '']) ? $_POST['who'] : 'all';
 
-  header("Location: invoices.php"); // avoid resubmission
+  header('Location: invoices.php' . (($_POST['show'] ?? '') === 'cancelled' ? '?show=cancelled' : '')); // avoid resubmission
   exit();
 }
 
@@ -79,6 +80,9 @@ $selectedTerm = (int) ($_SESSION['invoice_term'] ?? 4); // default full year
 if ($selectedSession !== '' && !in_array($selectedSession, $sessions, true)) {
   $selectedSession = $curr_session ?? '';
 }
+
+// The cancelled invoices are only listed when they are asked for, and never kept as the choice for next time.
+$showCancelled = ($_GET['show'] ?? '') === 'cancelled';
 
 // --------------------------
 // Fetch invoices
@@ -111,7 +115,7 @@ $sql = "
     GROUP BY l.student_id
   ) ps ON ps.student_id = s.id
   WHERE " . fee_who_sql($who) . "
-    AND " . fee_invoice_shown_sql($pdo) . "
+    AND " . ($showCancelled ? fee_invoice_cancelled_sql() : fee_invoice_shown_sql($pdo)) . "
     AND i.session = :session
 ";
 
@@ -130,6 +134,8 @@ try {
   error_log("Invoices query error: " . $e->getMessage());
   $invoices = [];
 }
+
+$cancels = $showCancelled ? invoice_cancel_history($pdo, array_column($invoices, 'invoice_id')) : []; // what each one was before
 
 // --------------------------
 // Summaries
@@ -191,6 +197,16 @@ $percentageUnpaid = $totalAmount > 0 ? ($totalAmountUnpaid / $totalAmount) * 100
     .card {
       border-radius: 8px;
     }
+
+    .tick-box {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      margin: -8px -12px;
+      cursor: pointer;
+    }
   </style>
   <?php require_once __DIR__ . '/../../includes/ui.php'; rinda_ui_head(); ?>
 </head>
@@ -220,7 +236,7 @@ $percentageUnpaid = $totalAmount > 0 ? ($totalAmountUnpaid / $totalAmount) * 100
 
             <div class="row align-items-center my-3">
               <div class="col">
-                <h3 class="page-title">Student Invoices</h3>
+                <h3 class="page-title"><?= $showCancelled ? 'Cancelled Invoices' : 'Student Invoices' ?></h3>
                 <div class="text-muted small">
                   Academic year: <strong><?= e($selectedSession) ?></strong>
                   • Term:
@@ -231,16 +247,25 @@ $percentageUnpaid = $totalAmount > 0 ? ($totalAmountUnpaid / $totalAmount) * 100
                 </div>
               </div>
               <div class="col-auto">
+                <?php if ($showCancelled): ?>
+                <a class="btn btn-outline-primary mr-2" href="invoices.php"><span class="fe fe-arrow-left fe-16 mr-2"></span>Student invoices</a>
+                <?php else: ?>
+                <a class="btn btn-outline-primary mr-2" href="bill-students.php"><span class="fe fe-user-plus fe-16 mr-2"></span>Bill students</a>
                 <a class="btn btn-outline-primary mr-2" href="family-payment.php"><span class="fe fe-users fe-16 mr-2"></span>Family payment</a>
                 <a class="btn btn-outline-primary mr-2" href="debtors.php"><span class="fe fe-alert-circle fe-16 mr-2"></span>Debtors</a>
                 <a class="btn btn-outline-primary mr-2" href="create-invoices.php?<?= e(http_build_query(['session' => $selectedSession, 'term' => in_array($selectedTerm, [1, 2, 3], true) ? $selectedTerm : 1])) ?>"><span class="fe fe-plus fe-16 mr-2"></span>Create invoices</a>
                 <a class="btn btn-outline-success mr-2" href="../export.php?<?= e(http_build_query(['type' => 'invoices', 'session' => $selectedSession, 'term' => $selectedTerm, 'who' => $who])) ?>"><span class="fe fe-download fe-16 mr-2"></span>Export to Excel</a>
+                <?php endif; ?>
                 <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#filterModal">
                   <span class="fe fe-filter fe-16 mr-2"></span>Filter
                 </button>
               </div>
             </div>
 
+            <?php if ($showCancelled): ?>
+              <p class="text-muted">These invoices were made by mistake and cancelled. Nothing is charged or owed for them, and parents do not see them.</p>
+              <?php if (!$invoices): ?><section class="block"><?= ui_empty('No cancelled invoices', 'No invoice of this period was cancelled.', 'file-text', '<a class="btn btn-primary" href="invoices.php">Student invoices</a>') ?></section><?php endif; ?>
+            <?php else: ?>
             <div class="row align-items-center my-3">
               <div class="col-md-6 mb-3">
                 <div class="card shadow">
@@ -288,11 +313,39 @@ $percentageUnpaid = $totalAmount > 0 ? ($totalAmountUnpaid / $totalAmount) * 100
                 <strong>₦<?= number_format($svcTotal, 2) ?></strong> charged, <strong>₦<?= number_format($svcOwed, 2) ?></strong> still to be paid. The Administration dashboard adds both together.</p>
             <?php endif; ?>
 
+            <?php endif; ?>
+
+            <?php if ($showCancelled && $invoices): ?>
             <div class="card shadow my-4">
               <div class="card-body">
-                <table class="table datatables" id="dataTable-1">
+                <table class="table datatables" id="cancelledTable" data-title="Student" data-sum="Type,Was,Status">
+                  <thead><tr><th>Student</th><th>Class</th><th>Type</th><th>Term</th><th>Was</th><th>Why</th><th>Cancelled</th><th>Status</th><th>Action</th></tr></thead>
+                  <tbody>
+                    <?php foreach ($invoices as $inv): $was = invoice_cancel_open($cancels[(int) $inv['invoice_id']] ?? []); ?>
+                      <tr>
+                        <td><?= e($inv['full_name']) ?><?= fee_left_badge($inv['student_status']) ?></td>
+                        <td><?= e($inv['class'] ?? '') ?></td>
+                        <td><?= e($inv['type']) ?></td>
+                        <td><?= e($termNames[(int) $inv['term']] ?? '') ?></td>
+                        <td data-order="<?= (float) ($was['amount_before'] ?? 0) ?>"><?= $was ? e(fee_money($was['amount_before'])) : '-' ?></td>
+                        <td><?= e($was['reason'] ?? '') ?></td>
+                        <td data-order="<?= e($was['cancelled_at'] ?? '') ?>"><?= $was ? e(date('j M Y', strtotime((string) $was['cancelled_at'])) . ', ' . $was['cancelled_by_name']) : '' ?></td>
+                        <td><span class="badge badge-secondary">Cancelled</span></td>
+                        <td class="text-nowrap"><a class="btn btn-sm btn-outline-primary" href="cancel-invoice.php?undo=<?= (int) $inv['invoice_id'] ?>">Undo</a>
+                          <a class="btn btn-sm btn-secondary" href="update-invoice-status.php?id=<?= (int) $inv['invoice_id'] ?>">Open</a></td>
+                      </tr>
+                    <?php endforeach; ?>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <?php elseif (!$showCancelled): ?>
+            <div class="card shadow my-4">
+              <div class="card-body">
+                <table class="table datatables" id="dataTable-1" data-sum="Type,Amount,Status">
                   <thead>
                     <tr>
+                      <th>Tick</th>
                       <th>#</th>
                       <th>Student</th>
                       <th>Class</th>
@@ -315,6 +368,7 @@ $percentageUnpaid = $totalAmount > 0 ? ($totalAmountUnpaid / $totalAmount) * 100
                       $termLabel = $termNames[(int) $inv['term']] ?? '';
                       ?>
                       <tr>
+                        <td><label class="tick-box"><input type="checkbox" class="inv-tick" value="<?= (int) $inv['invoice_id'] ?>" aria-label="<?= e('Tick ' . $inv['full_name'] . ', ' . $inv['type']) ?>"></label></td>
                         <td><?= (int) $index + 1 ?></td>
                         <td><?= e($inv['full_name'] ?? '') ?><?= fee_left_badge($inv['student_status']) ?></td>
                         <td><?= e($inv['class'] ?? '') ?></td>
@@ -355,6 +409,9 @@ $percentageUnpaid = $totalAmount > 0 ? ($totalAmountUnpaid / $totalAmount) * 100
                               <button type="submit" class="dropdown-item">Payments &amp; discounts</button>
                             </form>
                             <a class="dropdown-item" href="family-payment.php?student=<?= (int) $inv['id'] ?>">Family payment</a>
+                            <?php if ($paid <= 0.004): ?>
+                              <a class="dropdown-item" href="cancel-invoice.php?id=<?= (int) $inv['invoice_id'] ?>">Cancel invoice</a>
+                            <?php endif; ?>
                             <?php if ($paid > 0 || $status === 'Paid'): ?>
                               <a class="dropdown-item" href="receipt.php?id=<?= (int) $inv['invoice_id'] ?>" target="_blank" rel="noopener">Print receipt</a>
                             <?php endif; ?>
@@ -383,8 +440,16 @@ $percentageUnpaid = $totalAmount > 0 ? ($totalAmountUnpaid / $totalAmount) * 100
                     <?php endforeach; ?>
                   </tbody>
                 </table>
+                <form method="post" action="cancel-invoice.php" id="tickedBar" class="form-actions is-sticky" hidden>
+                  <input type="hidden" name="ids" value="">
+                  <div class="btn-row">
+                    <button type="submit" class="btn btn-danger">Cancel ticked invoices</button>
+                    <button type="button" class="btn btn-secondary" id="tickedClear">Clear ticks</button>
+                  </div>
+                </form>
               </div>
             </div>
+            <?php endif; ?>
 
           </div>
         </div>
@@ -430,6 +495,14 @@ $percentageUnpaid = $totalAmount > 0 ? ($totalAmountUnpaid / $totalAmount) * 100
               </div>
 
               <div class="form-group col-12">
+                <label for="show">Show</label>
+                <select class="custom-select" id="show" name="show">
+                  <option value="">Invoices</option>
+                  <option value="cancelled" <?= $showCancelled ? 'selected' : '' ?>>Cancelled invoices</option>
+                </select>
+              </div>
+
+              <div class="form-group col-12">
                 <label for="who">Students</label>
                 <select class="custom-select" id="who" name="who">
                   <?php foreach (fee_who_options() as $k => $label): ?><option value="<?= $k ?>" <?= $k === $who ? 'selected' : '' ?>><?= e($label) ?></option><?php endforeach; ?>
@@ -466,8 +539,27 @@ $percentageUnpaid = $totalAmount > 0 ? ($totalAmountUnpaid / $totalAmount) * 100
   <script>
     $('#dataTable-1').DataTable({
       autoWidth: true,
+      order: [[1, 'asc']],
+      columnDefs: [{ orderable: false, searchable: false, targets: 0 }],
       lengthMenu: [[16, 32, 64, -1], [16, 32, 64, "All"]]
     });
+    $('#cancelledTable').DataTable({ order: [], autoWidth: true, lengthMenu: [[16, 32, 64, -1], [16, 32, 64, "All"]] });
+
+    // Ticked invoices, also the ones on other pages of the list.
+    (function () {
+      var bar = document.getElementById('tickedBar');
+      if (!bar) return;
+      var boxes = function () { return $('#dataTable-1').DataTable().$('.inv-tick:checked'); };
+      function show() {
+        var n = boxes().length;
+        bar.hidden = n === 0;
+        bar.querySelector('button[type=submit]').textContent = n === 1 ? 'Cancel 1 ticked invoice' : 'Cancel ' + n + ' ticked invoices';
+      }
+      $('#dataTable-1').on('change', '.inv-tick', show);
+      $('#tickedClear').on('click', function () { boxes().prop('checked', false); show(); });
+      bar.addEventListener('submit', function () { bar.elements.ids.value = boxes().map(function () { return this.value; }).get().join(','); });
+      window.addEventListener('pageshow', show);
+    })();
 
     // Accessibility: return focus to Filter button after modal close (kills Chrome aria warning)
     $('#filterModal').on('hidden.bs.modal', function () {

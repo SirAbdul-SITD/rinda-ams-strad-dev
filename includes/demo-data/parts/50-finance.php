@@ -202,7 +202,14 @@ return static function (DemoBuilder $d): void {
         }
     }
     usort($payments, static fn($a, $b) => $a['created_at'] <=> $b['created_at']);
+    // One made by mistake and cancelled, for the list of cancelled invoices.
+    $last = end($invoices);
+    $oops = min($shift($terms[$lastTerm]['start'], 6) . ' 11:20:00', $d->now->format('Y-m-d H:i:s'));
+    $invoices[] = ['id' => $last['id'] + 1, 'fee_id' => 0, 'invoice_ref' => 'RMS_inv' . strtotime($oops) . '0ca9ce', 'type' => 'Excursion', 'amount' => 0, 'paid_amount' => null,
+        'validity' => 'One-off', 'status' => 'Cancelled', 'updated_by' => $by, 'updated_ on' => $oops] + $last;
     $d->insert('fees_invoices', $invoices);
+    $d->insert('fee_invoice_cancellations', [['invoice_id' => $last['id'] + 1, 'amount_before' => 7500, 'status_before' => 'Unpaid', 'reason' => 'This student is not going on the trip',
+        'cancelled_by' => $by, 'cancelled_by_name' => $byName, 'cancelled_at' => $oops]]);
     $d->insert('fee_payments', $payments);
     // That transfer as one family receipt (includes/fee-pay.php)
     $lines = [];
