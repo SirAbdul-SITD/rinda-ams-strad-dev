@@ -126,6 +126,18 @@ if (!function_exists('activity_log')) {
         return mb_substr(implode(', ', $parts), 0, 1000);
     }
 
+    /** The error messages waiting for the next page: key => text. */
+    function activity_log_errors(): array
+    {
+        $out = [];
+        foreach ($_SESSION ?? [] as $k => $v) {
+            if (is_array($v) && preg_match('/flash$|^message$/', (string) $k) && in_array($v['type'] ?? $v[0] ?? null, ['error', 'danger'], true)) {
+                $out[$k] = md5((string) json_encode($v));
+            }
+        }
+        return $out;
+    }
+
     /** Call once from a portal bootstrap: logs this request at the end if it was a form submission. */
     function activity_log_watch_posts(string $portal, PDO $pdo): void
     {
@@ -138,14 +150,30 @@ if (!function_exists('activity_log')) {
         }
         $post = $_POST;
         $files = $_FILES;
-        register_shutdown_function(static function () use ($portal, $pdo, $page, $post, $files): void {
+        // The start of the answer tells whether a form without a page change was saved ({"success":false,...}).
+        // Pieces go out at once (size 1), so nothing on the page changes.
+        $start = '';
+        ob_start(static function (string $piece) use (&$start): string {
+            if (strlen($start) < 400) {
+                $start .= substr($piece, 0, 400);
+            }
+            return $piece;
+        }, 1);
+        $before = activity_log_errors();
+        register_shutdown_function(static function () use ($portal, $pdo, $page, $post, $files, $before, &$start): void {
             $uid = isset($_SESSION['user_id']) ? (int) $_SESSION['user_id'] : null;
             $name = trim(($_SESSION['first_name'] ?? '') . ' ' . ($_SESSION['last_name'] ?? ''));
+            if (($post['result'] ?? '') === 'not saved') {
+                unset($post['result']); // these words are only ours to write
+            }
             $summary = activity_log_summarise($post, $files);
             if ($summary === '' && !$files) {
                 return; // empty POSTs from widgets
             }
             $status = http_response_code();
+            if (preg_match('/^\s*\{[^{}]*?"(?:success|status|ok)"\s*:\s*(?:false|"(?:error|danger|failed|fail)")/', $start) || array_diff_assoc(activity_log_errors(), $before)) {
+                $summary = 'result=not saved, ' . $summary;
+            }
             activity_log($pdo, $portal, $uid, $name !== '' ? $name : null, 'Form submitted', $page, $summary, is_int($status) ? $status : null);
         });
     }

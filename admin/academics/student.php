@@ -526,6 +526,9 @@ $titleName = trim((string) $nameSt->fetchColumn()) ?: 'Student';
           event.preventDefault();
 
           // Show confirmation modal
+          var off = /disable/i.test(button.textContent), who = <?= json_encode(trim(($student['firstName'] ?? '') . ' ' . ($student['lastName'] ?? '')) ?: 'this student', JSON_HEX_TAG | JSON_HEX_AMP) ?>;
+          $('#confirmationModal .modal-body').text(off ? 'Disable ' + who + '? The student is taken off the class and student lists. Nothing is deleted, and you can enable the student again.' : 'Enable ' + who + '? The student goes back on the class and student lists.');
+          $('#confirmationModal .confirm-remove').text(off ? 'Disable student' : 'Enable student').toggleClass('btn-danger', off).toggleClass('btn-primary', !off);
           $('#confirmationModal').modal('show');
 
           // Add click event listener to the confirmation button

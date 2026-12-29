@@ -108,6 +108,7 @@
       doc.body.appendChild(d);
       open = d;
       d.showModal();
+      if (body.scrollHeight > body.clientHeight + 1) body.tabIndex = 0; /* a long text can be read with the keyboard too */
       if (box) { box.focus(); box.select(); } else no.focus();
     });
   }
