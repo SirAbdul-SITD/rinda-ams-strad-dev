@@ -19,6 +19,12 @@ if (!function_exists('application_token')) {
         return is_string($sent) && $sent !== '' && !empty($_SESSION['csrf_token']) && hash_equals((string) $_SESSION['csrf_token'], $sent);
     }
 
+    /** What to say when the token is wrong. A page opened before the pages had tokens sends none: pressing again never helps there. */
+    function application_token_words(string $else): string
+    {
+        return isset($_POST['csrf_token']) ? $else : 'This page has changed since you opened it. Please reload it and go on: what you sent up to your last "Next" is kept.';
+    }
+
     /**
      * Counts one more $what from this internet address; false when there were $max already in the last hour.
      * The numbers are high on purpose: a whole school or phone network can share one address.

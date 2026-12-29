@@ -39,7 +39,7 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST' || empty($_FILES['file']) || !is_array
     upload_reply(false, 'No file uploaded.', 400);
 }
 if (!application_token_ok()) {
-    upload_reply(false, 'This page was open for a long time. Please open it again and send the file once more.', 419);
+    upload_reply(false, application_token_words('This page was open for a long time. Please open it again and send the file once more.'), 419);
 }
 $ref = (string) ($_SESSION['ref'] ?? '');
 if (isset($_POST['ref']) && $_POST['ref'] !== $ref) { // two families on one computer

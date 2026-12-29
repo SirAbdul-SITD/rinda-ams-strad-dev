@@ -11,6 +11,13 @@ if (!function_exists('application_extra_ensure')) {
     {
         static $ok = null;
         if ($ok === null) {
+            try {
+                $pdo->query('SELECT upload_id FROM application_document_kinds LIMIT 1')->fetchAll();
+                $pdo->query('SELECT student_id FROM application_extra LIMIT 1')->fetchAll();
+                return $ok = true; // both are there, also when this database account may not make tables
+            } catch (PDOException $e) {
+                // not yet: made below
+            }
             if ($pdo->inTransaction()) {
                 return false; // making a table would end the transaction
             }
@@ -108,7 +115,7 @@ if (!function_exists('application_extra_ensure')) {
     function application_documents_missing(PDO $pdo, array $SCH, string $ref): array
     {
         $must = array_filter(application_documents_asked($pdo, $SCH), static fn($v) => $v === 'must');
-        if (!$must) {
+        if (!$must || !application_extra_ensure($pdo)) { // names cannot be kept on this database: nobody may be stopped for them
             return [];
         }
         $sent = $ref === '' ? [] : array_column(application_documents($pdo, $ref), 'kind');

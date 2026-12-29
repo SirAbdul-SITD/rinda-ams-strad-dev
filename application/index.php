@@ -2,6 +2,7 @@
 // The first page of the admissions site: start an application, or look one up with its number and email address.
 require 'db.php';
 require_once __DIR__ . '/../includes/application-guard.php';
+require_once __DIR__ . '/../includes/application-form.php';
 require_once __DIR__ . '/../includes/public-page.php';
 
 $statusError = (string) ($_SESSION['status_error'] ?? '');
@@ -38,7 +39,7 @@ echo public_card_css();
       </div>
       <button type="submit" class="btn" id="startBtn"><span class="spin" aria-hidden="true"></span><span>Start</span><?= $arrow ?></button>
       <div class="msg" id="startMsg" role="alert"></div>
-      <p class="plain">We send your reference number to this address. With it you can stop and go on later.</p>
+      <p class="plain">We send your reference number to this address. With it you can stop and go on later.<?= application_demo_words() ?></p>
     </form>
     <div id="started" tabindex="-1" hidden>
       <p class="plain" style="margin:0 0 12px">Your reference number. Keep it safe:</p>
@@ -107,7 +108,7 @@ $script = "var TOKEN = $token;\n" . <<<'JS'
       done();
       if (!r.success) { say(r.message || 'Your application could not be started. Please try again.'); return; }
       document.getElementById('ref_number').textContent = r.ref;
-      document.getElementById('startedMail').textContent = r.mailed ? 'We have also sent it to ' + email.value.trim() + '.' : 'We could not send it by email just now. Please write it down.';
+      document.getElementById('startedMail').textContent = r.mailed ? 'We have also sent it to ' + email.value.trim() + '.' + (r.demo || '') : 'We could not send it by email just now. Please write it down.';
       form.hidden = true;
       var box = document.getElementById('started');
       box.hidden = false;

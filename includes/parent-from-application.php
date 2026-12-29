@@ -8,6 +8,7 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/parent-children.php';
 require_once __DIR__ . '/student-record.php';
+require_once __DIR__ . '/application-documents.php';
 
 if (!function_exists('parent_application')) {
     /**
@@ -30,7 +31,8 @@ if (!function_exists('parent_application')) {
         $admitted = $v('status') === 'Admitted';
         if ($admitted) {
             $twin = student_twin($pdo, $v('student_firstName'), $v('student_lastName'), student_dob_iso($v('student_dob')));
-            $id = $student > 0 ? $student : (int) ($twin['id'] ?? 0);
+            // The student this application became, when that was kept: the name may have been corrected since, or belong to two children.
+            $id = $student > 0 ? $student : (application_student($pdo, $a) ?: (int) ($twin['id'] ?? 0));
             $child = parent_child_rows($pdo, [$id])[$id] ?? null;
         }
         $people = [];

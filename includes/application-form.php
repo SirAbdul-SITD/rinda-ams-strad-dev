@@ -16,6 +16,12 @@ if (!function_exists('application_questions')) {
         return htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');
     }
 
+    /** In the demo, beside every "we have sent": '' in a real school. */
+    function application_demo_words(): string
+    {
+        return function_exists('demo_quiet') && demo_quiet() ? ' This is the demo: no email or SMS really leaves.' : '';
+    }
+
     /** A value of app_settings, or '' (also when that table is not there yet). */
     function application_setting(PDO $pdo, string $name): string
     {
@@ -406,7 +412,7 @@ if (!function_exists('application_questions')) {
         foreach ($o['hidden'] ?? [] as $k => $v) {
             $hidden .= '<input type="hidden" name="' . $h($k) . '" value="' . $h($v) . '">';
         }
-        $config = json_encode(['draft' => !empty($o['draft']) || !empty($o['start']), 'start' => !empty($o['start']), 'portal' => $portal, 'keep' => (string) ($o['keep'] ?? ''), 'status' => (string) ($o['status'] ?? 'application-status.php')], JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT);
+        $config = json_encode(['draft' => !empty($o['draft']) || !empty($o['start']), 'start' => !empty($o['start']), 'portal' => $portal, 'demo' => application_demo_words(), 'keep' => (string) ($o['keep'] ?? ''), 'status' => (string) ($o['status'] ?? 'application-status.php')], JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT);
         $statusUrl = $h($o['status'] ?? 'application-status.php');
         // Shown in place of the form once it is sent (or was sent before, in another window).
         $sent = '<section class="app-sent" id="appSent" tabindex="-1" aria-live="polite" hidden><h2 id="sentTitle">Application sent</h2><p id="sentIntro">Thank you. The school has your application.</p>'
@@ -625,7 +631,7 @@ document.addEventListener('DOMContentLoaded', function () {
     document.getElementById('sentPay').hidden = !r.amount;
     document.getElementById('sentRef').textContent = r.ref || '';
     document.querySelector('#appSent .app-ref').hidden = !r.ref;
-    document.getElementById('sentKeep').textContent = r.mail_to ? 'We have sent this number and what to do next to ' + r.mail_to + '.'
+    document.getElementById('sentKeep').textContent = r.mail_to ? 'We have sent this number and what to do next to ' + r.mail_to + '.' + (set.demo || '')
       : (r.ref ? 'Please write this number down or take a picture of this page. We could not send it to you by email, and you need it to follow the application.' : '');
     if (r.status_page) document.querySelectorAll('.app-status-link').forEach(function (a) { a.href = r.status_page; });
     var docs = document.getElementById('sentDocs');
