@@ -185,11 +185,22 @@ if (!function_exists('invoice_cancel_ensure')) {
     /** Another invoice of the same fee that this student has in that term, or null: putting this one back would charge it twice. */
     function invoice_cancel_twin(PDO $pdo, array $inv): ?array
     {
-        $st = $pdo->prepare('SELECT i.id, i.type, i.amount, i.paid_amount, i.status FROM fees_invoices i
-            WHERE i.student_id = ? AND i.session = ? AND i.term = ? AND i.id <> ? AND ' . fee_invoice_shown_sql($pdo) . ' ORDER BY i.id');
-        $st->execute([(int) $inv['student_id'], (string) $inv['session'], (int) $inv['term'], (int) $inv['id']]);
-        foreach ($st->fetchAll(PDO::FETCH_ASSOC) as $r) {
-            if (fee_name_key($r['type']) === fee_name_key($inv['type'])) {
+        // By the name on the invoice and, for a fee renamed since, by the name it has now, as Create invoices does.
+        $st = $pdo->prepare('SELECT i.id, i.type, i.amount, i.paid_amount, i.status, f.type AS type_now, ' . fee_invoice_shown_sql($pdo) . ' AS shown FROM fees_invoices i
+            LEFT JOIN compulsory_fees f ON f.id = i.fee_id AND f.class_id = i.class_id
+            WHERE i.student_id = ? AND i.session = ? AND i.term = ? ORDER BY i.id');
+        $st->execute([(int) $inv['student_id'], (string) $inv['session'], (int) $inv['term']]);
+        $rows = $st->fetchAll(PDO::FETCH_ASSOC);
+        // The Islamiyyah school fee is one fee, whichever days it is for.
+        $names = static fn(array $r): array => preg_replace('/^school fees \(week.*/', 'school fees', [fee_name_key($r['type']), fee_name_key($r['type_now'] ?? $r['type'])]);
+        $mine = $names($inv);
+        foreach ($rows as $r) {
+            if ((int) $r['id'] === (int) $inv['id']) {
+                $mine = $names($r);
+            }
+        }
+        foreach ($rows as $r) {
+            if ((int) $r['id'] !== (int) $inv['id'] && $r['shown'] && array_intersect($mine, $names($r))) {
                 return $r;
             }
         }
