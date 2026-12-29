@@ -28,6 +28,7 @@ if (!function_exists('sp_school_page')) {
         'parent-slips' => ['Sign-in slips for parents', 'parent-slips-ui.php', 'pslips', 'any'],
         'register' => ['Attendance register', 'attendance-register-ui.php', 'areg', 'any'],
         'notices' => ['Notifications', 'notices.php', 'notices', 'any'],
+        'class-move' => ['Change class for many pupils', 'class-move-ui.php', 'cmove', 'any'],
     ]);
 
     /** Remembers a line for the next page and goes there. */

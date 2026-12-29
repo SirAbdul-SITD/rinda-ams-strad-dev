@@ -12,7 +12,7 @@
  */
 
 if (!function_exists('activity_log')) {
-    define('ACTIVITY_LOG_SKIP_PAGES', '/^(fetch|get|check|search|load|lookup|push|staff-lookup|mark-messages-read|draft)[-_.]|^(class-remarks|bulk-subjects|bulk-teachers|bulk-fees|copy-types)\.php$/i');
+    define('ACTIVITY_LOG_SKIP_PAGES', '/^(fetch|get|check|search|load|lookup|push|staff-lookup|mark-messages-read|draft)[-_.]|^(class-remarks|bulk-subjects|bulk-teachers|bulk-fees|copy-types|class-move|export|students-export)\.php$/i');
     define('ACTIVITY_LOG_SECRET_FIELDS', '/pass|pwd|token|csrf|otp|secret|pin$|^pin|card|cvv|auth|signature|key$|^meet_link$/i');
 
     function activity_log_pdo(?PDO $pdo = null): ?PDO
@@ -185,7 +185,7 @@ if (!function_exists('activity_log')) {
             'Fee extra charge added' => 'Added an extra charge', 'Fee reminder sent' => 'Sent a fee reminder', 'Hostel invoices created' => 'Created hostel invoices',
             'Invoice cancelled' => 'Cancelled an invoice', 'Invoices cancelled' => 'Cancelled invoices', 'Invoice put back' => 'Put back a cancelled invoice', 'Students billed' => 'Billed students',
             'Invoices created' => 'Created invoices', 'Invoice status changed' => 'Changed an invoice', 'Mark removed' => 'Removed a mark',
-            'Class remarks saved' => 'Wrote result remarks'];
+            'Class remarks saved' => 'Wrote result remarks', 'Moved to another class' => 'Moved students to a class'];
         if (!in_array($action, ['Form submitted', 'create', 'update', 'delete'], true)) {
             return $named[$action] ?? $action;
         }

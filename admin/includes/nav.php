@@ -45,7 +45,7 @@ return [
             ['label' => 'Add subjects to classes', 'href' => 'academics/bulk-subjects.php', 'icon' => 'plus-square'],
             ['label' => 'Subject teachers', 'href' => 'academics/bulk-teachers.php', 'icon' => 'user-check'],
             ['label' => 'All Classes', 'href' => 'academics/all-classes.php', 'icon' => 'home', 'match' => ['academics/section.php', 'academics/groups.php']],
-            ['label' => 'Class Management', 'href' => 'academics/class_management.php', 'icon' => 'fast-forward'],
+            ['label' => 'Class Management', 'href' => 'academics/class_management.php', 'icon' => 'fast-forward', 'match' => ['academics/class-move.php']],
             ['label' => 'Timetable', 'href' => 'academics/timetable.php', 'icon' => 'calendar'],
             ['label' => 'Attendance register', 'href' => 'academics/attendance-register.php', 'icon' => 'check-square'],
             ['label' => 'Staff', 'href' => 'academics/staffs.php', 'icon' => 'briefcase', 'match' => ['academics/staff.php']],

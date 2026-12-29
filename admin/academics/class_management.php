@@ -65,11 +65,16 @@
       <div class="container-fluid">
         <div class="row justify-content-center">
           <div class="col-12">
-            <div class="row align-items-center my-3">
-              <div class="col">
-                <h2 class="mb-2 page-title">Class Management</h2>
+            <div class="phead">
+              <div>
+                <h1 class="page-title">Class Management</h1>
+                <p>Change the class of one pupil at a time here.</p>
+              </div>
+              <div class="phead-actions">
+                <a class="btn btn-primary" style="min-height:44px;display:inline-flex;align-items:center" href="class-move.php"><span class="fe fe-users mr-2" aria-hidden="true"></span>Many pupils at once</a>
               </div>
             </div>
+
             <div class="row my-4">
               <!-- Small table -->
               <div class="col-md-12">
