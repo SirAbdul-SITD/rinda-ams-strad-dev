@@ -320,7 +320,7 @@ if (!function_exists('marks_missing_page')) {
             return '';
         }
         $h = 'dash_h';
-        $out = '<h6 class="mb-1">Pupils without a C.A. mark</h6><p class="text-muted">The box is empty on their report card, and the C.A. adds nothing to the total. Type 0 for a pupil who scored 0.</p>'
+        $out = '<h6 class="mb-1">Pupils without a C.A. mark</h6><p class="text-muted">The box is empty on their report card, and the C.A. adds nothing to the total. Type 0 for a pupil who scored 0, or ABS for one who was absent.</p>'
             . '<table class="table table-hover mb-4"><thead><tr><th>Subject</th><th>Pupils</th><th>Action</th></tr></thead><tbody>';
         foreach ($cas as $id => $s) {
             $list = [];

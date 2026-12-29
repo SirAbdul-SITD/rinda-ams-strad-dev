@@ -4,6 +4,7 @@
  * Shown on Assessments > Missing marks and in the check of Release Results (marks-missing-ui.php). Marks are only read here;
  * the one thing written is the reminder to a teacher.
  *
+ * A pupil marked absent (ABS) is not missing.
  * An assessment is asked for once somebody in the class has a mark for it, or once the last week given to it is over.
  * A pupil without a single mark in a subject that others have marks for is listed apart: not everybody takes every subject.
  */
@@ -59,6 +60,15 @@ if (!function_exists('marks_missing')) {
             if (isset($nameOf[(int) $ass])) {
                 $have[(int) $sub][(int) $stu][$nameOf[(int) $ass]] = true;
                 $started[(int) $cls][$nameOf[(int) $ass]] = true;
+            }
+        }
+
+        // A pupil marked absent (ABS) has nothing left to be typed there.
+        foreach (absent_term($pdo, $session, $term) as $stu => $subjects) {
+            foreach ($subjects as $sub => $abs) {
+                foreach (array_merge($abs['exam'] ? ['exams'] : [], array_map('mb_strtolower', $abs['ca'])) as $key) {
+                    $have[$sub][$stu][$key] = true;
+                }
             }
         }
 
@@ -265,7 +275,7 @@ if (!function_exists('marks_missing')) {
                         $list[] = '- ' . $s['subject'] . ' (' . $s['class'] . '): ' . implode(', ', marks_missing_words($s));
                     }
                     $text = 'Some marks are still missing for ' . substr($title, strlen('Missing marks, ')) . ". Please type them:\n\n" . implode("\n", $list)
-                        . "\n\nThe names are in the staff portal under Assessments, Missing marks. Type 0 for a pupil who scored 0." . ($from !== '' ? "\n\n– $from" : '');
+                        . "\n\nThe names are in the staff portal under Assessments, Missing marks. Type 0 for a pupil who scored 0, or ABS for one who was absent." . ($from !== '' ? "\n\n– $from" : '');
                     $ins->execute([$t, $title, $text]);
                     $told[(int) $pdo->lastInsertId()] = [$t, $text];
                     $out['sent'][] = $m['teachers'][$t];
