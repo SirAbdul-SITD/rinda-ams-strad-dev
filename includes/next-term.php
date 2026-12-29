@@ -311,6 +311,9 @@ if (!function_exists('next_term_after')) {
             }
             $none = (int) $one("SELECT COUNT(*) FROM students s WHERE s.status = 1 AND s.class_id IN (SELECT f.class_id FROM compulsory_fees f WHERE f.$col > 0)
                 AND s.id NOT IN (SELECT i.student_id FROM fees_invoices i WHERE i.session = ? AND i.term = ? AND i.student_id IS NOT NULL)", [$session, $term]);
+            if ($one("SELECT 1 FROM fees_invoices i WHERE i.session = ? AND i.term = ? AND NOT (i.status = 'Cancelled' AND i.amount = 0) LIMIT 1", [$session, $term]) === false) {
+                $none = $of; // there are none, or all of them were cancelled
+            }
             return $none ? ['state' => 'todo', 'why' => ($none === $of ? 'No student has an' : next_term_n($none, 'student has', 'students have') . ' ') . ($none === $of ? '' : 'no') . " invoice for $here yet. You see a preview first."] + $s
                 : ['state' => 'done', 'why' => 'Every student whose class has a fee has an invoice.', 'button' => 'Look'] + $s;
         });

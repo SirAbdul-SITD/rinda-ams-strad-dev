@@ -228,6 +228,10 @@ rinda_ui_menu();
       }
       $changes = ["From now on, marks, attendance, fees and invoices are entered for $then, in every portal.",
           "The marks, invoices and debts of $here stay as they are. To correct a mark later, use Edit Past Results."];
+      require_once __DIR__ . '/../../includes/result-lock.php';
+      if (!result_lock_settings($pdo)['all']) {
+          $changes[] = "Teachers can no longer change the marks, remarks and ratings of $here, unless you open that term for them in Settings > Results.";
+      }
       if ($next['session'] !== $cs) {
           $changes[] = "The school moves to the academic year $next[session]. Students stay in their classes until you promote them.";
       }

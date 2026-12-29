@@ -9,6 +9,7 @@ $activePage = 'settings';
 require_once __DIR__ . '/../settings.php';
 require_once __DIR__ . '/../../includes/school-logo.php';
 require_once __DIR__ . '/../../includes/term-change.php';
+require_once __DIR__ . '/../../includes/result-lock.php';
 require_once __DIR__ . '/../../includes/setup-guide.php';
 result_blank_from($pdo); // kept before the current term can be changed here
 require_once __DIR__ . '/../academics/admission-number.php';
@@ -730,7 +731,7 @@ $(function () {
     var changed = $('#curr_session').val() !== String(f.data('session')) || $('#term_id').val() !== String(f.data('term'));
     if (changed) {
       return leaving = confirm('Change the current academic year/term to ' + $('#curr_session').val() + ', '
-        + $('#term_id option:selected').text() + '? New fees, attendance and results will be recorded against it.');
+        + $('#term_id option:selected').text() + '? New fees, attendance and results will be recorded against it.'<?= result_lock_settings($pdo)['all'] ? '' : " + ' Teachers can only change the results of the current term.'" ?>);
     }
     return leaving = true;
   });
