@@ -96,8 +96,10 @@ if (!function_exists('sp_badges')) {
         }
         $out = [];
         $level = sp_level((string) ($student['class'] ?? '')) ?? 0;
+        require_once __DIR__ . '/entrance-practice.php';
+        $entrance = ce_open($pdo, $student); // its rounds count too
         foreach (SP_BADGES as $key => [$name, $icon, $how, $need, $what, $feature]) {
-            $open = $feature === '' || (sp_feature($pdo, $feature) && ($feature !== 'practice' || $level >= 7)); // exam practice starts in JSS 1
+            $open = $feature === '' || (sp_feature($pdo, $feature) && ($feature !== 'practice' || $level >= 7)) || ($feature === 'practice' && $entrance); // exam practice starts in JSS 1
             if ($open || isset($earned[$key])) {
                 $out[$key] = ['name' => $name, 'icon' => $icon, 'how' => $how, 'need' => $need, 'have' => $need ? min($need, $have[$what]) : 0, 'earned' => $earned[$key] ?? []];
             }

@@ -125,6 +125,7 @@ $page_title = ($name ?: 'My child') . ' | ' . ($SCH['name'] ?? 'Rinda');
               </div>
             </section>
           <?php endif; ?>
+          <?php require_once __DIR__ . '/../../includes/entrance-practice.php'; echo ce_parent_block($pdo, $student); ?>
           <section class="block">
             <header class="block-head"><h2>Details the school has</h2></header>
             <ul class="rows">

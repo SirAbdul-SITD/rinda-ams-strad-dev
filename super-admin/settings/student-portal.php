@@ -9,6 +9,7 @@ $activePage = 'student-portal';
 require_once __DIR__ . '/../settings.php';
 require_once __DIR__ . '/../../includes/ui.php';
 require_once __DIR__ . '/../../includes/student-portal.php';
+require_once __DIR__ . '/../../includes/entrance-practice.php';
 
 $csrf = $_SESSION['csrf_token'];
 $classes = sp_all_classes($pdo);
@@ -34,6 +35,23 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     foreach (SP_FEATURES as $k => $x) {
         $features[$k] = isset($parts[$k]) ? 1 : 0;
     }
+    // Common Entrance practice: saved only when it was changed here, and not over somebody else's change.
+    $entrance = null;
+    if (is_string($_POST['entrance_was'] ?? null)) {
+        $chosen = array_values(array_intersect(array_keys($classes), array_map('intval', is_array($_POST['entrance_classes'] ?? null) ? $_POST['entrance_classes'] : [])));
+        $new = ce_setting_text(!empty($_POST['entrance']), $chosen, $classes);
+        if ($new !== $_POST['entrance_was']) {
+            if (ce_setting_now($pdo, $classes) !== $_POST['entrance_was']) {
+                $back('warning', 'Common Entrance practice was changed by someone else since you opened this page. Nothing was saved. Please look at it again.');
+            }
+            if (!empty($_POST['entrance']) && !$chosen) {
+                $back('danger', 'Choose at least one class for Common Entrance practice, or turn it off. Nothing was saved.');
+            }
+            $entrance = $new;
+        } elseif (!isset(sp_settings($pdo)['sp_entrance']) && (bool) $features['practice'] !== ce_setting($pdo)['on']) {
+            $entrance = $new; // it went along with exam practice until now: keep what the page showed
+        }
+    }
     $lib = array_values(array_intersect(array_keys($staff), array_map('intval', is_array($_POST['librarians'] ?? null) ? $_POST['librarians'] : [])));
     $oldLib = sp_list($pdo, 'sp_librarians');
     try {
@@ -44,13 +62,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         sp_save($pdo, 'sp_features', json_encode($features));
         sp_save($pdo, 'sp_hide_unpaid', empty($_POST['hide_unpaid']) ? '0' : '1');
         sp_save($pdo, 'sp_librarians', json_encode($lib));
+        if ($entrance !== null) {
+            sp_save($pdo, 'sp_entrance', $entrance);
+        }
         sp_save($pdo, 'sp_on', $on ? '1' : '0'); // last, so the portal never opens half set up
     } catch (Throwable $e) {
         error_log('student portal settings: ' . $e->getMessage());
         $back('danger', 'Could not save. Please try again, or run Settings > Database update first.');
     }
     activity_log($pdo, 'super-admin', (int) $user_id, $full_name, 'Student portal settings changed', 'settings/student-portal.php',
-        ($on ? 'On' : 'Off') . ', classes: ' . (implode(', ', array_map(static fn($i) => $classes[$i]['class'], $ids)) ?: 'none'));
+        ($on ? 'On' : 'Off') . ', classes: ' . (implode(', ', array_map(static fn($i) => $classes[$i]['class'], $ids)) ?: 'none')
+        . ($entrance !== null ? '. Common Entrance practice: ' . (empty($_POST['entrance']) ? 'off' : implode(', ', array_map(static fn($i) => $classes[$i]['class'], $chosen))) : ''));
     // Turning the portal or the library on or off tells nobody; being chosen or taken off does.
     if ($on && $features['library']) {
         require_once __DIR__ . '/../../includes/notices.php';
@@ -125,6 +147,24 @@ $tick = static fn(string $id, string $name, string $value, bool $checked, string
           <?php foreach (SP_FEATURES as $k => [$name, $help]): ?>
             <?= $tick('spf' . $k, "parts[$k]", '1', (bool) ($features[$k] ?? true), $name, $help) ?>
           <?php endforeach; ?>
+        </div>
+      </section>
+
+      <?php $ce = ce_setting($pdo); $ceOn = static fn(array $c): bool => $ce['classes'] === null ? ce_usual_class($c['class']) : in_array($c['id'], $ce['classes'], true); ?>
+      <section class="block" id="entrance">
+        <header class="block-head"><h2>Common Entrance practice</h2></header>
+        <div class="block-body">
+          <p class="text-muted">About <?= number_format(intdiv(array_sum(array_map(static fn($b) => count($b['questions']), ce_banks())), 50) * 50) ?> ready questions for the National Common Entrance: English, Mathematics, Quantitative and Verbal Reasoning, Science, National Values and Vocational Aptitude. They were written for Rinda and are not past questions. Pupils are marked at once; nothing counts for a report card. Parents see how their child does, and teachers see their own classes.</p>
+          <input type="hidden" name="entrance_was" value="<?= sp_h(ce_setting_now($pdo, $classes)) ?>">
+          <div class="custom-control custom-switch mb-3">
+            <input type="checkbox" class="custom-control-input" id="ceOn" name="entrance" value="1" <?= $ce['on'] ? 'checked' : '' ?>>
+            <label class="custom-control-label" for="ceOn">Pupils can practise for the Common Entrance <small class="text-muted d-block">Only in the classes ticked here, and only where the student portal is open.</small></label>
+          </div>
+          <div class="row">
+            <?php foreach ($classes as $c): ?>
+              <div class="col-sm-6 col-lg-4"><?= $tick('cec' . $c['id'], 'entrance_classes[]', (string) $c['id'], $ceOn($c), $c['class'], $ceOn($c) && !$c['on'] ? 'The student portal is not open for this class' : '') ?></div>
+            <?php endforeach; ?>
+          </div>
         </div>
       </section>
 

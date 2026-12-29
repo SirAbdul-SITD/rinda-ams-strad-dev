@@ -8,6 +8,8 @@ $level = sp_level((string) ($GLOBALS['student']['class'] ?? '')) ?? 0;
 $if = static fn(bool $show, array $item): array => $show ? [$item] : [];
 require_once __DIR__ . '/../../includes/online-classes.php';
 $practice = $on('practice') && $level >= 7;
+require_once __DIR__ . '/../../includes/entrance-practice.php';
+$entrance = ($GLOBALS['pdo'] ?? null) instanceof PDO && ce_open($GLOBALS['pdo'], $GLOBALS['student'] ?? []);
 
 return [
     'home' => 'dashboard/index.php',
@@ -38,7 +40,8 @@ return [
              ['label' => 'Learning materials', 'href' => 'dashboard/materials.php', 'icon' => 'folder', 'match' => ['dashboard/material.php']]],
             $if($on('tests'), ['label' => 'Tests', 'href' => 'dashboard/tests.php', 'icon' => 'edit-3', 'match' => ['dashboard/test.php', 'dashboard/test-result.php'], 'badge' => 'tests']),
             oc_menu($GLOBALS['pdo'] ?? null, 'dashboard/online-classes.php', ['badge' => 'online']),
-            $if($practice, ['label' => 'Exam practice', 'href' => 'dashboard/practice.php', 'icon' => 'target', 'match' => ['dashboard/practice-round.php']]),
+            $if($practice, ['label' => 'Exam practice', 'href' => 'dashboard/practice.php', 'icon' => 'target', 'match' => $entrance ? [] : ['dashboard/practice-round.php']]),
+            $if($entrance, ['label' => 'Common Entrance', 'href' => 'dashboard/entrance.php', 'icon' => 'target', 'match' => ['dashboard/practice-round.php']]),
             $if($on('library'), ['label' => 'Library', 'href' => 'dashboard/library.php', 'icon' => 'book']),
             [['heading' => 'How I am doing'],
              ['label' => 'Results', 'href' => 'dashboard/results.php', 'icon' => 'award', 'match' => ['dashboard/result.php']]],

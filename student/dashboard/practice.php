@@ -6,7 +6,14 @@ require_once __DIR__ . '/../csrf-check.php';
 require_once __DIR__ . '/../../includes/practice.php';
 require_once __DIR__ . '/../../includes/student-page.php';
 
+require_once __DIR__ . '/../../includes/entrance-practice.php';
+
 $level = pr_level($student);
+$entrance = ce_open($pdo, $student);
+if ($level === '' && $entrance) {
+    header('Location: entrance.php');
+    exit;
+}
 $banks = pr_banks_for($student);
 $in = $_SERVER['REQUEST_METHOD'] === 'POST' ? $_POST : $_GET;
 $text = static fn(string $k): string => is_string($in[$k] ?? null) ? $in[$k] : '';
@@ -26,6 +33,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 $open = pr_open($pdo, $student);
 $rounds = pr_history($pdo, $student);
+if ($entrance) { // they have their own page
+    $rounds = array_values(array_filter($rounds, static fn($r) => $r['exam'] !== CE_EXAM));
+}
 $best = [];
 foreach ($rounds as $r) {
     $key = $r['exam'] . '|' . $r['subject'];

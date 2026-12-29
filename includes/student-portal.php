@@ -465,6 +465,12 @@ if (!function_exists('sp_ready')) {
         if ($part === 'learning' && sp_feature($pdo, 'tests')) {
             $items[] = ['label' => 'Online tests', 'href' => ['super-admin' => 'lms/tests.php', 'admin' => 'academics/tests.php', 'staffs' => 'assessments/tests.php'][$portal], 'icon' => 'edit-3'];
         }
+        if ($part === 'learning') {
+            require_once __DIR__ . '/entrance-practice.php';
+            if ($staff ? ce_staff_classes($pdo, $userId) : ce_classes($pdo)) {
+                $items[] = ['label' => 'Common Entrance practice', 'href' => ['super-admin' => 'lms/entrance.php', 'admin' => 'academics/entrance.php', 'staffs' => 'assessments/entrance.php'][$portal], 'icon' => 'target'];
+            }
+        }
         if ($part === 'learning' && sp_feature($pdo, 'library') && (!$staff || sp_is_librarian($pdo, $userId))) {
             array_push($items, ['heading' => 'Library'], ['label' => 'Library', 'href' => $portal === 'super-admin' ? 'lms/library.php' : 'academics/library.php', 'icon' => 'book']);
         }
