@@ -80,7 +80,7 @@ function attendance_day(PDO $pdo, string $session, string $date): array
 }
 
 /** What was saved: how many, who was absent, and the next class still to mark that day. $n: how many of each state. */
-function attendance_saved_html(PDO $pdo, array $classes, int $classId, string $date, array $n, int $skipped, array $absentIds): string
+function attendance_saved_html(PDO $pdo, array $classes, int $classId, string $date, array $n, int $skipped, array $absentIds, int $kept = 0): string
 {
     $h = fn($v) => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');
     $names = [];
@@ -92,7 +92,8 @@ function attendance_saved_html(PDO $pdo, array $classes, int $classId, string $d
     $className = array_column($classes, 'class', 'id')[$classId] ?? '';
     $html = '<div class="alert alert-success"><strong>Attendance saved for ' . $h($className) . ', ' . date('l, j F Y', strtotime($date)) . '.</strong><br>'
         . att_count_text($n) . ($names ? ': ' . $h(implode(', ', $names)) : '') . '.'
-        . ($skipped ? ' ' . $skipped . ' entr' . ($skipped === 1 ? 'y was' : 'ies were') . ' skipped.' : '');
+        . ($skipped ? ' ' . $skipped . ' entr' . ($skipped === 1 ? 'y was' : 'ies were') . ' skipped.' : '')
+        . ($kept ? '<br>Somebody else has changed this day since you opened it. You had not touched ' . ($kept === 1 ? 'one of those marks, so it was' : $kept . ' of those marks, so they were') . ' kept as they saved ' . ($kept === 1 ? 'it' : 'them') . '. Please check the list.' : '');
     // The teacher's next class, in the order of the Class box, with pupils and no marks for that day.
     $st = $pdo->prepare('SELECT EXISTS (SELECT 1 FROM students s WHERE s.status = 1 AND (s.class_id = ? OR s.`2ndClass_id` = ?))
         AND NOT EXISTS (SELECT 1 FROM attendance a WHERE a.class_id = ? AND a.date = ?)');
@@ -176,8 +177,23 @@ function attendance_tell_parents(PDO $pdo, array $before, array $now, string $da
     }
 }
 
+/** The marks of a class on one day: [student id => [state, reason, who marked it]]. */
+function attendance_of_day(PDO $pdo, int $classId, string $date): array
+{
+    $st = $pdo->prepare('SELECT student_id, status, marked_by FROM attendance WHERE class_id = ? AND date = ? ORDER BY id');
+    $st->execute([$classId, $date]);
+    $notes = att_notes($pdo, 'class', $classId, $date, $date);
+    $out = [];
+    foreach ($st->fetchAll(PDO::FETCH_ASSOC) as $r) { // the newest, should a day have been saved twice
+        $note = $notes[(int) $r['student_id']][$classId][$date] ?? null;
+        $out[(int) $r['student_id']] = [att_state((string) $r['status'], $note), att_reason((string) $r['status'], $note), (int) $r['marked_by']];
+    }
+    return $out;
+}
+
 // Handle attendance submission
 $message = '';
+$seen = is_string($_POST['seen'] ?? null) ? json_decode($_POST['seen'], true) : null; // the marks as they were when the page was opened
 $unsaved = $unsavedWhy = []; // what was ticked and typed, when it could not be saved
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'clear_day') {
     // A day marked by mistake: takes this class's marks of that day away again.
@@ -245,7 +261,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'clear
         $find = $pdo->prepare('SELECT student_id, id FROM attendance WHERE class_id = ? AND date = ?');
         $upd = $pdo->prepare('UPDATE attendance SET status = ?, marked_by = ? WHERE id = ?');
         $ins = $pdo->prepare('INSERT INTO attendance (student_id, class_id, date, status, marked_by) VALUES (?, ?, ?, ?, ?)');
-        $skipped = 0; $absentIds = [];
+        $skipped = $kept = 0; $absentIds = [];
         $saved = array_fill_keys(array_keys(ATT_STATES), 0);
         try {
             foreach ($attendance as $student_id => $state) {
@@ -259,11 +275,19 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'clear
             $before = $attendance_date === $today ? attendance_absent_today($pdo, $classStudents, $today) : null;
             $find->execute([$class_id, $attendance_date]);
             $rows = $find->fetchAll(PDO::FETCH_COLUMN | PDO::FETCH_GROUP); // every row of that day, should it have been saved twice
+            $current = is_array($seen) ? attendance_of_day($pdo, $class_id, $attendance_date) : [];
             foreach ($attendance as $student_id => $state) {
                 $student_id = (int) $student_id;
                 if (!in_array($student_id, $classStudents, true) || !is_string($state) || !isset(ATT_STATES[$state])) {
                     $skipped++;
                     continue;
+                }
+                $reason = $state === 'Present' ? '' : ($reasons[$student_id] ?? '');
+                // A mark the sender did not touch stays as somebody else has saved it meanwhile (the teacher and the assistant both open the day).
+                $other = $current[$student_id] ?? null;
+                if ($other && $other[2] !== (int) $user_id && [$other[0], $other[1]] !== [$state, $reason] && ($seen[$student_id] ?? ['Present', '']) === [$state, $reason]) {
+                    [$state, $reason] = $other;
+                    $kept++;
                 }
                 // Re-saving the same day updates that day's mark instead of adding another row.
                 $status = ATT_STATES[$state];
@@ -273,7 +297,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'clear
                 if (empty($rows[$student_id])) {
                     $ins->execute([$student_id, $class_id, $attendance_date, $status, $user_id]);
                 }
-                att_note_save($pdo, $student_id, $class_id, $attendance_date, $state, $reasons[$student_id] ?? '', (int) $user_id);
+                att_note_save($pdo, $student_id, $class_id, $attendance_date, $state, $reason, (int) $user_id);
                 $saved[$state]++;
                 if ($status === 'Absent') {
                     $absentIds[] = $student_id;
@@ -283,7 +307,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'clear
             if ($before !== null && ($now = attendance_absent_today($pdo, $classStudents, $today)) !== null) {
                 attendance_tell_parents($pdo, $before, $now, $today);
             }
-            $message = attendance_saved_html($pdo, $classes, $class_id, $attendance_date, $saved, $skipped, $absentIds);
+            $message = attendance_saved_html($pdo, $classes, $class_id, $attendance_date, $saved, $skipped, $absentIds, $kept);
         } catch (Throwable $e) {
             if ($pdo->inTransaction()) {
                 $pdo->rollBack();
@@ -310,23 +334,14 @@ if ($selClass && in_array($selClass, $classIds, true)) {
 }
 // Marks already saved for this class and day: the form starts from them. (It used to start
 // with everyone Present, so opening a marked day and saving turned the absents into Present.)
-$marked = [];
-if ($students) {
-    $stmt = $pdo->prepare('SELECT student_id, status FROM attendance WHERE class_id = ? AND date = ? ORDER BY id');
-    $stmt->execute([$selClass, $selDate]);
-    foreach ($stmt->fetchAll(PDO::FETCH_ASSOC) as $r) {
-        $marked[(int) $r['student_id']] = $r['status'];
-    }
-}
-$notes = $students ? att_notes($pdo, 'class', $selClass, $selDate, $selDate) : [];
+$marked = $students ? attendance_of_day($pdo, $selClass, $selDate) : [];
 $dayCheck = $students && !$marked ? attendance_day($pdo, (string) $curr_session, $selDate) : ['no' => '', 'ask' => ''];
 $nowCount = [];
 foreach ($students as $i => $student) {
     $sid = (int) $student['id'];
-    $note = $notes[$sid][$selClass][$selDate] ?? null;
-    $state = $unsaved[$sid] ?? (isset($marked[$sid]) ? att_state((string) $marked[$sid], $note) : 'Present');
+    $state = $unsaved[$sid] ?? $marked[$sid][0] ?? 'Present';
     $students[$i]['state'] = $state = is_string($state) && isset(ATT_STATES[$state]) ? $state : 'Present';
-    $students[$i]['reason'] = $unsaved ? ($unsavedWhy[$sid] ?? '') : (isset($marked[$sid]) ? att_reason((string) $marked[$sid], $note) : '');
+    $students[$i]['reason'] = $unsaved ? ($unsavedWhy[$sid] ?? '') : ($marked[$sid][1] ?? '');
     $nowCount[$state] = ($nowCount[$state] ?? 0) + 1;
 }
 ?>
@@ -394,6 +409,7 @@ foreach ($students as $i => $student) {
           <input type="hidden" name="class_id" value="<?= $selClass ?>">
           <input type="hidden" name="attendance_date" value="<?= htmlspecialchars($selDate) ?>">
           <input type="hidden" name="csrf_token" value="<?= htmlspecialchars((string) ($_SESSION['csrf_token'] ?? ''), ENT_QUOTES, 'UTF-8') ?>">
+          <input type="hidden" name="seen" value="<?= ui_e(json_encode($unsaved && is_array($seen) ? $seen : (object) array_map(static fn($m) => [$m[0], $m[1]], $marked), JSON_UNESCAPED_UNICODE)) ?>">
           <p class="text-muted">Marking attendance for <strong><?= htmlspecialchars(date('l, j F Y', strtotime($selDate))) ?></strong>.<?php if ($marked): ?> This day has already been marked: the saved marks are shown, and saving again updates them.<?php endif; ?></p>
           <?php if ($dayCheck['ask'] !== ''): ?>
           <div class="alert alert-warning">
