@@ -72,6 +72,18 @@ try {
 $admin_id = 39904194;
 
 $user_id      = $_SESSION['user_id'];
+// The office or the parent may have changed these since signing in, also on another device (the link in the email that changes the address).
+try {
+    $me = $pdo->prepare('SELECT email, phoneNumber FROM parents WHERE id = ?');
+    $me->execute([(int) $_SESSION['user_id']]);
+    if ($me = $me->fetch(PDO::FETCH_ASSOC)) {
+        $_SESSION['email'] = (string) $me['email'];
+        $_SESSION['phone'] = (string) $me['phoneNumber'];
+    }
+} catch (PDOException $e) {
+    error_log('parent settings contact: ' . $e->getMessage());
+}
+unset($me);
 $user_email   = $_SESSION['email'];
 $user_phone   = $_SESSION['phone'] ?? '';
 $full_name    = trim(($_SESSION['first_name'] ?? '') . ' ' . ($_SESSION['last_name'] ?? ''));

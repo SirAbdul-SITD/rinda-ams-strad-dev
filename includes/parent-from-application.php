@@ -15,7 +15,7 @@ if (!function_exists('parent_application')) {
      * as in parent_child_rows(), or null), people ['Father' => [...], 'Mother' => [...]].
      * A person: name, fields (as on Add parent), and match: the parent on the list with the same phone number or email
      * address, or null: id, name, active, by ('phone number' or 'email address'), linked (already a parent of the child).
-     * $student: the child the page was opened for, otherwise the student with the same names and birth date.
+     * $student: the child the page was opened for, otherwise the student made from this application (an older one: the same names and birth date).
      */
     function parent_application(PDO $pdo, string $ref, int $student = 0): ?array
     {
@@ -29,8 +29,11 @@ if (!function_exists('parent_application')) {
         $child = null;
         $admitted = $v('status') === 'Admitted';
         if ($admitted) {
-            $twin = student_twin($pdo, $v('student_firstName'), $v('student_lastName'), student_dob_iso($v('student_dob')));
-            $id = $student > 0 ? $student : (int) ($twin['id'] ?? 0);
+            require_once __DIR__ . '/application-documents.php';
+            $id = $student > 0 ? $student : (int) (application_extra($pdo, $v('ref'))['student_id'] ?? 0); // kept when admission was granted
+            if ($id === 0) {
+                $id = (int) (student_twin($pdo, $v('student_firstName'), $v('student_lastName'), student_dob_iso($v('student_dob')))['id'] ?? 0);
+            }
             $child = parent_child_rows($pdo, [$id])[$id] ?? null;
         }
         $people = [];
