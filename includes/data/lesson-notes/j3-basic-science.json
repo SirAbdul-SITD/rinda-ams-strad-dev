@@ -67,7 +67,8 @@
      "title": "Boy or girl?",
      "alt": "A square with the father's X and Y above and the mother's two X at the side. Two boxes are XX (girl) and two are XY (boy, shaded)."
     }
-   ]
+   ],
+   "care": "Read this first: Do not ask students to compare themselves with their parents or say who is a carrier. Some do not live with their birth parents. If a student has albinism, allow no staring or jokes."
   },
   {
    "id": "j3-basic-science-1-03",
@@ -103,7 +104,8 @@
      "title": "Children of two AS parents",
      "alt": "A square with A and S of the father above and A and S of the mother at the side. The boxes are AA, AS, AS and SS; SS is shaded."
     }
-   ]
+   ],
+   "care": "Read this first: Ask nobody for his or her own genotype or blood group, and use only made-up families. A student may have sickle cell disease or have lost a brother or sister to it. No blood is taken in class."
   },
   {
    "id": "j3-basic-science-1-04",
@@ -248,7 +250,8 @@
      "title": "Harm to the organs",
      "alt": "Outline of a person with labels. Brain: poor memory. Lungs: cancer, cough. Heart: too fast, sudden death. Liver: destroyed by alcohol. Stomach: sores and bleeding. Kidneys: may fail."
     }
-   ]
+   ],
+   "care": "Read this first: Describe harm, not how drugs are taken, mixed or bought. Bring no real drugs. Name the counsellor or nurse to whom a student can speak alone."
   },
   {
    "id": "j3-basic-science-1-09",
@@ -274,7 +277,8 @@
      "title": "The circle of dependence",
      "alt": "Four boxes in a ring joined by arrows: problem or curiosity, drug, good feeling for a short time, bad feeling with debts and anger, and back to the problem."
     }
-   ]
+   ],
+   "care": "Read this first: A student may tell you about drug use at home or of his or her own. Agree with the head before the lesson who will help. Listen in private, do not punish or shame, and use no real names."
   },
   {
    "id": "j3-basic-science-1-10",
@@ -714,7 +718,7 @@
    "materials": "Labels copied from appliances (watts and volts), an old three-pin plug that is not connected, fuse wire or an old fuse, a used electricity bill or a token slip without a name.",
    "previous_knowledge": "Students can use Ohm's law and know that power is work divided by time.",
    "introduction": "Write: \"Iron 1,000 W for 1 hour, or LED bulb 10 W for 50 hours: which costs more?\" Students stand on the side of their choice. The sum at the end of the first period will decide.",
-   "presentation": "Step 1: Power. Electric power is the electrical energy used in one second.\nP = I × V, unit watt (W)\nExample 1. A bulb on 230 V takes 0.2 A. P = 0.2 × 230 = 46 W.\nExample 2. An iron of 1,150 W on 230 V: I = P ÷ V = 1,150 ÷ 230 = 5 A.\n\nStep 2: The unit on the bill. The joule is too small for the bill. The electricity company sells kilowatt-hours (kWh), called units.\nenergy in kWh = power in kW × time in hours\nThe iron in the introduction: 1 kW × 1 h = 1 kWh. The bulb: 10 W = 0.01 kW; 0.01 × 50 = 0.5 kWh. So the iron costs twice as much.\n\nStep 3: A family's bill. Work it out in columns. Price of one unit in this example: ₦100 (use the price of your area).\nFan 70 W, 10 hours a day: 0.07 × 10 = 0.7 kWh\nFridge 150 W, running 8 hours: 0.15 × 8 = 1.2 kWh\nFive bulbs of 10 W, 6 hours: 0.05 × 6 = 0.3 kWh\nTelevision 100 W, 5 hours: 0.1 × 5 = 0.5 kWh\nTotal for one day: 2.7 kWh. For 30 days: 2.7 × 30 = 81 kWh. Cost: 81 × 100 = ₦8,100.\nAsk how the family could pay less.\nEnd of the first period.\n\nStep 4: The plug and its helpers. Pass the old plug round and draw Figure 1 on the board. Live wire (brown): brings the current. Neutral wire (blue): completes the circuit. Earth wire (green and yellow): leads the current into the ground if the metal case of an appliance becomes live.\nFuse: a thin wire that melts and breaks the circuit when the current is too large. It sits in the live wire. For the iron with 5 A we choose a fuse a little above, not a 13 A one for everything and never a nail or thick wire. Circuit breaker: a switch that jumps off by itself.\nThe earth pin is the longest, so that it makes contact first.\n\nStep 5: Dangers. Students explain each rule: no wet hands on switches; no many plugs on one socket (hot wires, fire); no bare or taped cables; nothing metal in sockets; switch off before changing a bulb; keep away from fallen wires and do not build under high-tension lines; no kite flying near wires; only trained people repair.\n\nStep 6: Electric shock. Do not touch the person while he or she is in contact with the current. Switch off, or push the wire away with a dry wooden stick while standing on dry plastic or wood. Shout for help. If the person does not breathe, a trained person begins pressing the chest; go to hospital. Practise with a rope as the wire and a broomstick.\n\nBoard summary:\nElectric power: P = I × V (watt)\nI = P ÷ V = 1,150 ÷ 230 = 5 A\nEnergy in kWh = kW × hours. 1 kWh = 1 unit.\nIron: 1 kW × 1 h = 1 kWh\nBulb: 0.01 kW × 50 h = 0.5 kWh\nCost = units × price of one unit\n81 kWh × ₦100 = ₦8,100\nPlug (Figure 1):\nLive: brown. Neutral: blue. Earth: green and yellow.\nFuse: thin wire that melts when the current is too large; in the live wire.\nEarth wire: leads leaking current into the ground.\nCircuit breaker: switches off by itself.\nSafety: dry hands, no overloaded sockets, no bare wires, no metal in sockets.\nShock: switch off first; use dry wood; never touch the person; call for help.",
+   "presentation": "Step 1: Power. Electric power is the electrical energy used in one second.\nP = I × V, unit watt (W)\nExample 1. A bulb on 230 V takes 0.2 A. P = 0.2 × 230 = 46 W.\nExample 2. An iron of 1,150 W on 230 V: I = P ÷ V = 1,150 ÷ 230 = 5 A.\n\nStep 2: The unit on the bill. The joule is too small for the bill. The electricity company sells kilowatt-hours (kWh), called units.\nenergy in kWh = power in kW × time in hours\nThe iron in the introduction: 1 kW × 1 h = 1 kWh. The bulb: 10 W = 0.01 kW; 0.01 × 50 = 0.5 kWh. So the iron costs twice as much.\n\nStep 3: A family's bill. Work it out in columns. Price of one unit in this example: ₦100 (use the price of your area).\nFan 70 W, 10 hours a day: 0.07 × 10 = 0.7 kWh\nFridge 150 W, running 8 hours: 0.15 × 8 = 1.2 kWh\nFive bulbs of 10 W, 6 hours: 0.05 × 6 = 0.3 kWh\nTelevision 100 W, 5 hours: 0.1 × 5 = 0.5 kWh\nTotal for one day: 2.7 kWh. For 30 days: 2.7 × 30 = 81 kWh. Cost: 81 × 100 = ₦8,100.\nAsk how the family could pay less.\nEnd of the first period.\n\nStep 4: The plug and its helpers. Pass the old plug round and draw Figure 1 on the board. Live wire (brown): brings the current. Neutral wire (blue): completes the circuit. Earth wire (green and yellow): leads the current into the ground if the metal case of an appliance becomes live.\nFuse: a thin wire that melts and breaks the circuit when the current is too large. It sits in the live wire. For the iron with 5 A we choose a fuse a little above, not a 13 A one for everything and never a nail or thick wire. Circuit breaker: a switch that jumps off by itself.\nThe earth pin is the longest, so that it makes contact first.\n\nStep 5: Dangers. Students explain each rule: no wet hands on switches; no many plugs on one socket (hot wires, fire); no bare or taped cables; nothing metal in sockets; switch off before changing a bulb; keep away from fallen wires and do not build under high-tension lines; no kite flying near wires; only trained people repair.\n\nStep 6: Electric shock. Do not touch the person while he or she is in contact with the current. Switch off, or push the wire away with a dry wooden stick while standing on dry plastic or wood. Shout for help. Near fallen power lines a stick does not protect you: stay far away. If the person does not breathe, call 112 and press the middle of the chest hard and fast until help comes. After any strong shock go to hospital. Practise with a rope as the wire and a broomstick.\n\nBoard summary:\nElectric power: P = I × V (watt)\nI = P ÷ V = 1,150 ÷ 230 = 5 A\nEnergy in kWh = kW × hours. 1 kWh = 1 unit.\nIron: 1 kW × 1 h = 1 kWh\nBulb: 0.01 kW × 50 h = 0.5 kWh\nCost = units × price of one unit\n81 kWh × ₦100 = ₦8,100\nPlug (Figure 1):\nLive: brown. Neutral: blue. Earth: green and yellow.\nFuse: thin wire that melts when the current is too large; in the live wire.\nEarth wire: leads leaking current into the ground.\nCircuit breaker: switches off by itself.\nSafety: dry hands, no overloaded sockets, no bare wires, no metal in sockets.\nShock: switch off first; use dry wood; never touch the person; call for help.",
    "evaluation": "1. Write the formula for electric power.\n2. An appliance on 230 V takes 3 A. Find its power.\n3. A 2,000 W heater runs for 3 hours. How many kWh does it use? Find the cost at ₦100 per unit.\n4. What does a fuse do?\n5. What is the colour of the live wire and of the earth wire?\n6. Why is it dangerous to join many appliances to one socket?\n7. Your brother gets a shock from a standing fan and cannot let go. What do you do first?\nAnswers:\n1. P = I × V.\n2. P = 3 × 230 = 690 W.\n3. 2 kW × 3 h = 6 kWh; 6 × 100 = ₦600.\n4. It melts and breaks the circuit when the current is too large.\n5. Live: brown; earth: green and yellow.\n6. Together they take a large current; the wires become hot and may start a fire.\n7. Switch off the current at the wall or main switch without touching him; if that is not possible, push the fan or wire away with dry wood.",
    "conclusion": "Each row makes one safety slogan of at most eight words. The best one is written on cardboard for the classroom.",
    "assignment": "1. List five appliances at home (or in a shop) with their power in watts and the hours of use in a day. Calculate the kWh of one day. Read the labels only; do not open anything.\n2. A television of 80 W runs 6 hours a day. Find the energy in 30 days and the cost at ₦100 per unit.\n3. Draw a three-pin plug and label the wires with their colours.\n4. Someone puts a nail in place of a burnt fuse. \"Now it works again!\" Explain why this is dangerous.\nAnswers:\n2. 0.08 × 6 = 0.48 kWh a day; 0.48 × 30 = 14.4 kWh; 14.4 × 100 = ₦1,440.\n4. The nail does not melt. With a too large current the wires become hot and start a fire.",
@@ -724,7 +728,8 @@
      "title": "Inside a three-pin plug",
      "alt": "An open plug. The earth wire (green and yellow) goes to the longest pin at the top, the neutral wire (blue) to the left pin, the live wire (brown) through the fuse to the right pin. A grip holds the cord."
     }
-   ]
+   ],
+   "care": "Read this first: Practise the shock rescue only with a rope and a broomstick, never near a live socket or wire. A stick helps only with house current, never with fallen power lines."
   },
   {
    "id": "j3-basic-science-3-05",
