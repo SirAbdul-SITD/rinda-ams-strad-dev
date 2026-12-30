@@ -1,0 +1,945 @@
+{
+ "level": "SS 2",
+ "subject": "Technical Drawing",
+ "names": [
+  "Technical Drawing",
+  "Technical Drawings",
+  "TD",
+  "T.D.",
+  "T/D",
+  "Tech. Drawing",
+  "Tech Drawing",
+  "Technical Draw."
+ ],
+ "notes": [
+  {
+   "id": "s2-technical-drawing-1-01",
+   "term": 1,
+   "week": 1,
+   "topic": "Tangency",
+   "subtopic": "Circles through given points and touching given lines",
+   "minutes": 80,
+   "covers": [],
+   "objectives": "By the end of the lesson, students should be able to:\n1. state the two places on which the centre of a touching circle must lie.\n2. draw a circle that touches a line at a given point and passes through a second point.\n3. draw a circle in a corner that passes through a given point.\n4. draw a circle that touches a given circle at a given point and a given line.",
+   "materials": "Drawing instruments, A4 paper, a coin, two rulers, a round tin lid.",
+   "previous_knowledge": "In SS 1 students joined lines and circles with arcs whose radius was given.",
+   "introduction": "Hold the tin lid against the edge of the table and put a chalk dot on the table top. \"Last year I told you the radius of every arc. Today nobody gives you the radius. The lid must touch this edge exactly here and pass through this dot. How many lids can do that?\" Let students guess: many, two, only one? The drawing will decide.",
+   "presentation": "Step 1: Two conditions, one centre. A centre is never guessed. Each condition gives a line on which it must lie:\n- the circle passes through two points: the bisector of the line between them\n- it touches a line at a known point T: the upright at T\n- it touches two lines: the bisector of their angle\n- it touches a circle at a known point S: the line from its centre O through S\nTwo conditions give two lines. Where they cross is the centre. Let students repeat the four sentences with closed books.\n\nStep 2: A line, its contact point and one more point. P lies 40 mm to the right of T and 20 mm above the line. Draw Figure 1.\n1. Erect the upright at T.\n2. Join TP and bisect it at right angles.\n3. Both lines meet at C. Draw the circle with radius CT.\nCheck by sum: radius = (40 × 40 + 20 × 20) ÷ (2 × 20) = 50 mm. So only one lid fits.\n\nStep 3: A corner and a point. The lines meet at V at 60°. P lies 52 mm to the right of V and 16 mm above the lower line. Draw Figure 2.\n1. Bisect the angle at V.\n2. Draw any small circle that touches both lines; its centre D is on the bisector.\n3. The line VP cuts this circle at Q.\n4. Through P draw a parallel to QD. It meets the bisector at C.\n5. Draw the circle about C with radius CP: about 19 mm.\nWhy does it work? From V the small circle is enlarged to the big one. D goes to C and Q goes to P. The line VP cuts the small circle twice; the second cut would give a second, larger circle.\nEnd of the first period.\n\nStep 4: A circle, its contact point and a line. Circle about O with 20 mm radius, 40 mm above a line; S is given on the lower right of the circle. Draw Figure 3.\n1. Draw the tangent at S, at right angles to OS. It meets the line at V.\n2. Bisect the angle at V between the tangent and the line.\n3. Lengthen OS to meet the bisector at C.\n4. C is the centre, CS the radius. Mark T under C.\nAsk: \"Why are CS and CT equal?\" (Tangents from V: C lies on the bisector, so it has the same distance from both lines.)\n\nStep 5: Practice in pairs. One student chooses T and P, the other draws the circle. Then they change. Test: put the compasses at C, touch P, swing to T. The pencil must just kiss the line. If it cuts the line, the upright was not at right angles.\n\nBoard summary:\nThe centre of a touching circle lies where two lines cross:\ntwo points: bisector of the line between them\nline with contact point T: upright at T\ntwo lines: bisector of the angle\ncircle with contact point S: line OS lengthened\nFigure 1: upright at T and bisector of TP meet at C\nFigure 2: help circle about D touching both lines; VP cuts it at Q; PC parallel to QD\nFigure 3: tangent at S meets the line at V; bisector at V meets OS at C\nAlways mark the contact points before drawing the circle",
+   "evaluation": "1. On which line does the centre of a circle lie that touches a line at T?\n2. On which line does the centre lie if the circle passes through A and B?\n3. P is 30 mm to the right of T and 10 mm above the line. Calculate the radius of the circle that touches the line at T and passes through P.\n4. In Figure 2, why is PC drawn parallel to QD?\n5. In Figure 3, which two lines meet at C?\n6. How can you test with compasses that a circle touches the line and passes through P?\nAnswers:\n1. On the upright at T.\n2. On the bisector of AB at right angles.\n3. (900 + 100) ÷ 20 = 50 mm.\n4. The small circle is enlarged from V; D goes to C and Q goes to P, so these lines are parallel.\n5. The line OS lengthened and the bisector of the angle at V.\n6. Set them to CT; the same opening must reach P and only kiss the line at T.",
+   "conclusion": "Come back to the lid: only one circle touches the edge at that place and passes through the dot. Students tell a partner the two lines that prove it.",
+   "assignment": "1. Draw a circle that touches a line at T and passes through a point P which is 60 mm to the right and 30 mm above it. Measure the radius.\n2. Two lines meet at 90°. Draw a circle that touches both and passes through a point 20 mm from one line and 40 mm from the other. How many are possible?\n3. Draw a circle of 25 mm radius with its centre 50 mm above a line. Choose S on it and draw the circle that touches the first one at S and the line.\nAnswers:\n1. (3600 + 900) ÷ 60 = 75 mm.\n2. Two: one of 20 mm radius and one of 100 mm radius.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Circle through P that touches a line at T",
+     "alt": "A level line with the point T and a point P 40 mm to the right and 20 mm above it. The upright at T and the bisector of TP meet at C. The circle about C with 50 mm radius touches the line at T and passes through P."
+    },
+    {
+     "n": 2,
+     "title": "Circle in a corner of 60° that passes through P",
+     "alt": "Two lines meet at V at 60 degrees, P lies between them. Any circle about D on the bisector touches both lines. VP cuts it at Q. PC is parallel to QD; C is the centre of the red circle, which passes through P and touches both lines."
+    },
+    {
+     "n": 3,
+     "title": "Circle that touches a given circle at S and a line",
+     "alt": "The tangent at S meets the line at V. The bisector of the angle at V meets the line OS, lengthened, at C. The circle about C touches the given circle at S and the line at T."
+    }
+   ]
+  },
+  {
+   "id": "s2-technical-drawing-1-02",
+   "term": 1,
+   "week": 2,
+   "topic": "Tangency",
+   "subtopic": "Drawing project: the crane hook",
+   "minutes": 80,
+   "covers": [],
+   "objectives": "By the end of the lesson, students should be able to:\n1. plan the order of work for an outline made of several arcs.\n2. find the centres of three joining arcs by adding or taking away radii.\n3. draw a crane hook full size with smooth joints.\n4. check another student's drawing with five test questions.",
+   "materials": "Drawing instruments, A4 paper, a coat hanger or a wire hook, eraser and shield of thin card.",
+   "previous_knowledge": "Students find centres of touching arcs and mark contact points.",
+   "introduction": "Hang a bag on the coat hanger. \"Where would this hook open or break if I hung a cement bag on it?\" Follow the bend with a finger: the bottom and the back carry most, so a crane hook is thickest there and thin at the tip. \"The maker does not draw this shape by feeling. He uses only straight lines and arcs. Count how many arcs you need.\"",
+   "presentation": "Step 1: Read the shape. Draw Figure 1 on the board and let students find: two known circles (radius 20 about A for the hollow, radius 40 about B for the back) and two straight lines of the shank, 24 mm apart. B lies 8 mm to the right of A and 4 mm below it. That makes the hook thick at the right and at the bottom, thin at the tip. Three arcs have no centre yet: 8, 30 and 6 mm. These are the joining arcs.\n\nStep 2: Known parts first. In thin lines:\n1. Centre lines through A and B.\n2. Circle of 20 mm about A, circle of 40 mm about B.\n3. Shank lines 12 mm to the left and 12 mm to the right of the upright through A. The top is 84 mm above A.\n\nStep 3: The three centres. Draw Figure 2. For every centre ask two questions: how far from the first line or circle, how far from the second?\nC₁ (radius 8): inside the shank, so 8 mm to the right of the left line. It touches the hollow from outside: 20 + 8 = 28 mm from A.\nC₂ (radius 30): outside the shank, so 30 mm to the right of the right line. It touches the back circle from outside: 40 + 30 = 70 mm from B.\nC₃ (radius 6, the tip): it touches the hollow from outside: 20 + 6 = 26 mm from A. It lies inside the back circle: 40 - 6 = 34 mm from B.\nStudents say each sum before they set the compasses.\nEnd of the first period.\n\nStep 4: Contact points. A line through two centres gives the contact point: A C₁, A C₃, B C₂ and B C₃. From C₁ and C₂ level lines to the shank give the other two. Six points in all, marked with small ticks. Whoever has fewer than six has forgotten one.\n\nStep 5: Line in. Order: small arcs of 6 and 8, then 30, then the arcs of 20 and 40 from contact point to contact point, last the two straight lines and the top. Use one pencil and the same pressure. Write the radii, 24 and 84, and the title \"Crane hook, scale 1:1\".\n\nStep 6: The five tests. Pairs exchange drawings and tick:\n1. six contact points marked? 2. no corner between arcs? 3. outline of even thickness? 4. construction thin but still there? 5. all sizes written once?\n\nBoard summary:\nOrder: centre lines, known circles and lines, joining centres, contact points, thick outline, sizes\nTouching from outside: add the radii; one inside the other: take away\nC₁: 8 mm from the shank line and 20 + 8 = 28 mm from A\nC₂: 30 mm from the shank line and 40 + 30 = 70 mm from B\nC₃: 20 + 6 = 26 mm from A and 40 - 6 = 34 mm from B\nContact points of two arcs lie on the line of centres\nArcs are lined in before straight lines (Figures 1 and 2)\nA hook is thick where the load bends it most: at the back and at the bottom",
+   "evaluation": "1. Which parts of the hook are drawn first?\n2. How far is C₂ from B, and why?\n3. Why is the distance from C₃ to B 34 mm and not 46 mm?\n4. How many contact points has the hook?\n5. Which lines are drawn last?\n6. The back circle is changed to 45 mm radius. Give the new distance from C₂ to B and from C₃ to B.\nAnswers:\n1. The centre lines, the circles of 20 and 40 mm and the two shank lines.\n2. 70 mm; the arcs touch from outside, 40 + 30.\n3. The tip arc lies inside the back circle, so the radii are taken away: 40 - 6.\n4. Six.\n5. The straight lines of the shank.\n6. 45 + 30 = 75 mm and 45 - 6 = 39 mm.",
+   "conclusion": "Hold three good drawings against the window light: a smooth outline shows no dark blot at the joints. Name what each of the three did well.",
+   "assignment": "1. Finish the hook with title, sizes and the sign for the scale.\n2. Draw the hook again at half size. Write a list of all radii you need.\n3. Look at a spanner, a door handle or a bicycle part at home. Sketch it and mark where an arc joins a line and where an arc joins an arc.\nAnswers:\n2. 10, 20, 4, 15 and 3 mm; A and B are 4 mm and 2 mm apart in the two directions; shank 12 mm.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Crane hook",
+     "alt": "The outline of a hook. The shank is 24 mm wide. The hollow has radius 20 mm about A, the back radius 40 mm about B, 8 mm to the right of A and 4 mm below it. Arcs of 8, 30 and 6 mm join the parts."
+    },
+    {
+     "n": 2,
+     "title": "The three joining centres of the hook",
+     "alt": "The known circles about A and B and the two lines of the shank are thin. C1 lies 28 mm from A, C2 70 mm from B, C3 26 mm from A and 34 mm from B. The red arcs end at the marked contact points."
+    }
+   ]
+  },
+  {
+   "id": "s2-technical-drawing-1-03",
+   "term": 1,
+   "week": 3,
+   "topic": "The Ellipse",
+   "subtopic": "Ellipse in a parallelogram, finding the axes, and the oval of four arcs",
+   "minutes": 80,
+   "covers": [],
+   "objectives": "By the end of the lesson, students should be able to:\n1. construct an ellipse in a given parallelogram.\n2. find the axes of an ellipse that is already drawn.\n3. draw an oval of four arcs for given axes.\n4. say when the four arcs are good enough and when they are not.",
+   "materials": "Drawing instruments, A4 paper, a round tin, a strip of card, a French curve if there is one.",
+   "previous_knowledge": "Students drew ellipses in a rectangle, with a paper strip and with foci in SS 1.",
+   "introduction": "Quick quiz, answers on paper: 1. What is the longest line in an ellipse called? 2. What do the two distances from any point to the foci add up to? 3. What does a round tin look like when you look into it from the side? (Major axis; the major axis; an ellipse.) Then draw a leaning parallelogram: \"Can an ellipse live in this crooked box too?\"",
+   "presentation": "Step 1: The crooked box. Isometric circles sit in a parallelogram, so we need this method often. Sides 90 and 60 mm, angle 60°. Draw Figure 1.\n1. Halve all sides. Join the middles: AB = 90 mm, CD = 60 mm; they cross at O.\n2. Divide AO into four equal parts, numbered 1, 2, 3 from A.\n3. Divide the half side above A into four parts, numbered 1, 2, 3 from A upwards.\n4. Join C to the marks on the side. From D draw lines through the marks on AO.\n5. Equal numbers meet in points of the ellipse.\nRepeat for the other quarters, or use the middle O: every point has a partner at the same distance on the other side of O.\nAB and CD are called conjugate diameters. They are not the axes, because they do not cross at right angles.\n\nStep 2: Where are the axes? Draw Figure 2.\n1. O is the middle of the ellipse. Draw a circle about O that cuts the ellipse in four points.\n2. The four points are the corners of a rectangle.\n3. Through O draw parallels to its sides. These are the axes.\nReason: an ellipse is the same on both sides of each axis, and so is the circle. Their common points must lie the same way.\nFor our ellipse the axes measure about 97 mm and 48 mm, and the long axis is turned about 13° from AB. Students measure theirs; 1 mm more or less is good.\nEnd of the first period.\n\nStep 3: Four arcs. Compasses are quicker than a curve through points. Axes AB = 100 mm and 60 mm. Draw Figure 3.\n1. Join AC. On OC lengthened mark E with OE = OA.\n2. The arc about C with radius CE = 50 - 30 = 20 mm cuts AC at F.\n3. Bisect AF at right angles. The bisector cuts OA at P and the short axis, lengthened, at Q.\n4. Draw the small arc about P with radius PA (about 22 mm) and the large arc about Q with radius QC (about 76 mm). They meet at J on the line QP.\n5. Mark the partners of P and Q on the other side of O and complete the oval.\n\nStep 4: Is it an ellipse? No. An ellipse has no arc of a circle anywhere; its bend changes all the time. The oval is a stand-in. Use it for a drawing at small scale, for a picture of a pipe end or for lettering. Do not use it when points are carried on to another view or to a development. In an examination use it only if the question asks for an approximate method.\n\nStep 5: Practice. Half of the class draws the oval of 80 × 50 mm, the other half the true ellipse with a paper strip. Lay one over the other against the window. Where do they differ most? (Between the ends of the axes.)\n\nBoard summary:\nEllipse in a parallelogram: halve the sides; divide AO and the half side into equal parts; lines from C and D through equal numbers meet on the curve (Figure 1)\nLines joining the middles of opposite sides: conjugate diameters\nAxes of a given ellipse: circle about O, four points, rectangle, parallels through O (Figure 2)\nOval of four arcs: OE = OA, CF = CE, bisector of AF gives the centres P and Q (Figure 3)\nThe oval is approximate; the ellipse has no part of a circle",
+   "evaluation": "1. What are AB and CD in Figure 1 called?\n2. Why are they not the axes?\n3. How do you find the axes of a printed ellipse whose centre is known?\n4. The axes are 120 and 80 mm. How long is CE in the four-arc method?\n5. On which line do the small and the large arc meet?\n6. Name one use where the oval of four arcs is not good enough.\nAnswers:\n1. Conjugate diameters.\n2. They do not cross at right angles.\n3. Draw a circle about the centre that cuts the ellipse in four points; the axes run through the centre, parallel to the sides of the rectangle of these points.\n4. 60 - 40 = 20 mm.\n5. On the line QP that joins their centres.\n6. For example when the points are carried to a development or another view.",
+   "conclusion": "Each student finishes the sentence: \"I would use four arcs for ..., but points for ...\" Hear five answers.",
+   "assignment": "1. Draw an ellipse in a parallelogram with sides of 80 and 80 mm and an angle of 60°.\n2. Find the axes of the ellipse from task 1 and measure them.\n3. Draw an oval of four arcs with axes of 90 and 60 mm and mark all contact points.\nAnswers:\n2. Long axis about 98 mm, short axis about 57 mm. They lie along the diagonals of the parallelogram.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Ellipse in a parallelogram",
+     "alt": "A parallelogram with sides 90 and 60 mm and an angle of 60 degrees. AB and CD through its middle are parallel to the sides. AO and the half side above A are divided into four parts. Lines from C and D through equal numbers meet on the ellipse."
+    },
+    {
+     "n": 2,
+     "title": "Finding the axes of an ellipse",
+     "alt": "A slanting ellipse with centre O. A circle about O cuts it in the points 1, 2, 3 and 4, the corners of a rectangle. The two axes, drawn thick and red, run through O parallel to the sides of this rectangle."
+    },
+    {
+     "n": 3,
+     "title": "An oval of four arcs that looks like an ellipse",
+     "alt": "Axes 100 and 60 mm. E lies on OC produced with OE equal to OA. The arc about C with radius CE cuts AC at F. The bisector of AF gives P on the long axis and Q on the short axis: the centres of a small and a large arc that meet at J."
+    }
+   ]
+  },
+  {
+   "id": "s2-technical-drawing-1-04",
+   "term": 1,
+   "week": 4,
+   "topic": "Conic Sections",
+   "subtopic": "Three curves cut from a cone; focus, directrix and eccentricity",
+   "minutes": 80,
+   "covers": [],
+   "objectives": "By the end of the lesson, students should be able to:\n1. name the curves that come from cutting a cone.\n2. explain focus, directrix and eccentricity.\n3. construct an ellipse from its focus, directrix and eccentricity.\n4. tell the curve from the value of the eccentricity.",
+   "materials": "Drawing instruments, A4 paper, a cone of clay or modelling dough, thin thread for cutting, a torch if there is one.",
+   "previous_knowledge": "Students know the ellipse and can measure a distance from a line at right angles.",
+   "introduction": "Shine a torch straight at the wall: a circle. Lean it: the circle grows long. Lean it more, until the light no longer closes: it runs away along the wall. Without a torch use the clay cone and thread. \"One cone, one cut, and always another curve. What decides which one we get?\"",
+   "presentation": "Step 1: Cutting the cone. The teacher cuts the clay cone with a thread. Draw Figure 1. What counts is how much the cut leans against the base:\n- level cut: circle\n- flatter than the side of the cone: ellipse\n- parallel to the side: parabola\n- steeper than the side: hyperbola\nAn upright cut through the top point gives a triangle. These curves are called conic sections.\n\nStep 2: One rule for three curves. All three can be drawn flat on paper, without a cone. We need a fixed point F, the focus, and a fixed line, the directrix. For every point P of the curve we compare\ndistance to F ÷ distance to the directrix = e\nThis number is the eccentricity. It stays the same along the whole curve.\ne smaller than 1: ellipse. e equal to 1: parabola. e larger than 1: hyperbola.\nDraw Figure 2. In all three curves F is 40 mm from the directrix. The vertices, that is the points of the curves on the axis, lie 24, 20 and 16 mm from the directrix. Test: for the ellipse 24 mm to the line and 40 - 24 = 16 mm to F, and 16 ÷ 24 = 2/3. For the hyperbola 16 mm and 24 mm: 24 ÷ 16 = 3/2.\nMemory help: e is small, the curve stays at home; e is large, it runs away.\nEnd of the first period.\n\nStep 3: Ellipse with e = 2/3. F is 40 mm from the directrix. Draw Figure 3.\n1. Draw the directrix and the axis at right angles; mark F.\n2. The vertex A: divide the 40 mm in the ratio 3 : 2, that is 24 and 16 mm.\n3. Draw uprights 30, 45, 60 and 75 mm from the directrix.\n4. Take two thirds of each distance: 20, 30, 40, 50 mm.\n5. With these radii draw arcs about F. Each arc cuts its own upright above and below the axis.\n6. Join the points in one sweep.\nTest at P: 60 mm from the line, 40 mm from F: 40 ÷ 60 = 2/3.\nThe far vertex lies 120 mm from the directrix: 120 × 2/3 = 80 mm from F, and 40 + 80 = 120. Let students add it.\n\nStep 4: The other two curves. Half of the class uses the same uprights with e = 1 (radii 30, 45, 60, 75), the other half with e = 3/2 (radii 45, 67.5, 90). For the upright at 30 mm the arc of 30 mm must reach it: it does, because F is only 10 mm away from it.\n\nStep 5: Where do we meet them? Ellipse: a slanting cut through a pipe. Parabola: water from a hose, the mirror of a headlamp. Hyperbola: the light of a lamp with a round shade on the wall beside it. Students find one more example each at home.\n\nBoard summary:\nConic sections (Figure 1): ellipse: cut flatter than the side; parabola: parallel to the side; hyperbola: steeper than the side\nFocus F: fixed point; directrix: fixed line\nEccentricity e = distance to F ÷ distance to directrix\ne < 1 ellipse; e = 1 parabola; e > 1 hyperbola (Figure 2)\nConstruction (Figure 3): uprights at chosen distances from the directrix; arcs about F with e × distance; join the points\nVertex: divide the distance from directrix to F; for e = 2/3 in the ratio 3 : 2",
+   "evaluation": "1. Which curve comes from a cut parallel to the side of a cone?\n2. What is the eccentricity of a curve?\n3. A point is 50 mm from the directrix and 40 mm from the focus. Calculate e and name the curve.\n4. A curve has e = 2/3. How far from the focus is a point that lies 36 mm from the directrix?\n5. Focus and directrix are 50 mm apart. Where is the vertex of the parabola?\n6. Name the fixed line used in these constructions.\nAnswers:\n1. The parabola.\n2. The distance to the focus divided by the distance to the directrix.\n3. 40 ÷ 50 = 0.8; an ellipse.\n4. 36 × 2/3 = 24 mm.\n5. Halfway, 25 mm from each.\n6. The directrix.",
+   "conclusion": "Lean the torch or a pencil against the clay cone three times. The class calls the name of the curve and the value of e: smaller than, equal to or larger than 1.",
+   "assignment": "1. Construct an ellipse with F 50 mm from the directrix and e = 2/3. Find both vertices.\n2. Construct a curve with F 40 mm from the directrix and e = 3/2 with uprights at 16, 25, 35 and 45 mm.\n3. Make a table with the three curves, their cuts, the value of e and one use of each.\nAnswers:\n1. The vertices lie 30 mm and 150 mm from the directrix.\n2. Radii 24, 37.5, 52.5 and 67.5 mm.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Three slanting cuts through a cone",
+     "alt": "Three cones from the front. A cut that is flatter than the side gives an ellipse, a cut parallel to the side a parabola, a steeper cut a hyperbola."
+    },
+    {
+     "n": 2,
+     "title": "Ellipse, parabola and hyperbola from one focus",
+     "alt": "A vertical line, the directrix, and the focus F, 40 mm to its right. The closed curve has the eccentricity 2/3, the thick curve 1, the broken curve 3/2. They cross the axis 24, 20 and 16 mm from the directrix."
+    },
+    {
+     "n": 3,
+     "title": "Points of an ellipse from focus and directrix",
+     "alt": "Uprights stand 30, 45, 60 and 75 mm from the directrix. Arcs about F with two thirds of these distances, 20, 30, 40 and 50 mm, cut them. At P the distance to the line is 60 mm and to the focus 40 mm."
+    }
+   ],
+   "care": "Read this first: Cut the clay cone yourself with thread, not with a blade. If the clay is dug from the ground, students wash their hands with soap after the lesson."
+  },
+  {
+   "id": "s2-technical-drawing-1-05",
+   "term": 1,
+   "week": 5,
+   "topic": "The Parabola",
+   "subtopic": "Rectangle method, tangent method, focus, tangent and normal",
+   "minutes": 80,
+   "covers": [],
+   "objectives": "By the end of the lesson, students should be able to:\n1. construct a parabola in a given rectangle.\n2. construct a parabola from tangents in a triangle.\n3. find the focus of a parabola with a sum.\n4. draw the tangent and the normal at a point of the curve.",
+   "materials": "Drawing instruments, A4 paper, thread or string, a small ball.",
+   "previous_knowledge": "Students know focus, directrix and that e = 1 for a parabola.",
+   "introduction": "Throw a ball gently across the class to a student and let the others trace its path in the air. Hang a thread between two hands: \"Is this the same curve upside down?\" It looks alike, but it is not quite the same. The path of the ball is very nearly a parabola. \"A builder wants an arch of this shape, 12 m wide and 4.5 m high. How do we give him the curve?\"",
+   "presentation": "Step 1: The box of the arch. The builder gives width and height. We draw at 1:100, so 120 by 45 mm. Draw Figure 1.\n1. Draw the rectangle and the centre line; V is the middle of the top.\n2. Divide each half of the top into four parts, numbered from V to the corner.\n3. Divide each upright side into four parts, numbered from the top down.\n4. From V draw rays to the marks on the sides.\n5. From the marks on the top draw uprights. Equal numbers meet on the curve.\nCheck with a sum: the drop grows with the square. At mark 1 the curve is 45 ÷ 16 = 2.8 mm below V, at mark 2 four times as much, 11.25 mm, at mark 3 nine times, 25.3 mm. Students measure their points.\nCompare with the ellipse: there both rays turn; here one line of each pair is upright.\n\nStep 2: Only straight lines. Triangle with base AB = 100 mm and height 80 mm. Draw Figure 2.\n1. Divide both sides into eight equal parts.\n2. Number the left side from A up to T, the right side from T down to B.\n3. Join equal numbers.\nNobody has drawn a curve, but everybody sees one. It touches every line. Its highest point V is halfway up the triangle, at 40 mm. String art on card uses the same trick.\nEnd of the first period.\n\nStep 3: Focus and directrix. The focus of an arch lies below V by\nf = half width × half width ÷ (4 × height)\nFor our arch 60 × 60 ÷ (4 × 45) = 3600 ÷ 180 = 20 mm. The directrix lies 20 mm above V. Test: point A is 45 + 20 = 65 mm from the directrix. From F it is √(60² + 25²) = √4225 = 65 mm. Equal, so e = 1.\n\nStep 4: Tangent and normal. Draw Figure 3 with f = 20 mm.\n1. From P draw PN at right angles to the directrix, and PF.\n2. Halve the angle FPN: this line is the tangent.\n3. The normal stands on it at P at right angles.\nQuicker way: go from P square to the axis; the tangent meets the axis as far behind V as P is in front of it.\n\nStep 5: What the focus is good for. A ray that comes in parallel to the axis is thrown back to F, whatever P we take. A dish for television collects weak signals there. In a headlamp the bulb sits near F and the light leaves as a narrow beam. Ask: \"Where must the pot stand in a solar cooker?\" (At the focus.) Nobody looks into sunlight in a mirror.\n\nBoard summary:\nParabola: every point is as far from the focus as from the directrix\nRectangle method (Figure 1): numbers from V outwards and from the top down; rays from V meet uprights\nDrop below V grows with the square of the distance from the centre line\nTangent method (Figure 2): number one side up, the other side down, join equal numbers; V is halfway up\nf = half width² ÷ (4 × height)\nTangent halves the angle FPN; normal at right angles (Figure 3)\nParallel rays meet at the focus: dish, headlamp, solar cooker",
+   "evaluation": "1. In which order are the marks on the upright side of the rectangle numbered?\n2. A parabola is 160 mm wide and 64 mm high. How far is the focus from V?\n3. In an arch 80 mm wide and 32 mm high, how far below V is the curve 20 mm from the centre line?\n4. A triangle for the tangent method is 90 mm high. How high is the top of the parabola?\n5. Which angle does the tangent at P halve?\n6. Where does the receiver of a dish sit?\nAnswers:\n1. From the top down.\n2. 80 × 80 ÷ (4 × 64) = 25 mm.\n3. A quarter of 32 mm: 8 mm.\n4. 45 mm.\n5. The angle between PF and the line from P square to the directrix.\n6. At the focus.",
+   "conclusion": "Throw the ball once more and stop it in thought at the top: \"Name this point.\" (V, the vertex.) \"Where is the curve most bent?\" (Also there.)",
+   "assignment": "1. Draw a parabola in a rectangle 100 mm wide and 60 mm high with five parts on each half.\n2. Draw a parabola with tangents in a triangle of base 80 mm and height 100 mm.\n3. Calculate the focus of the arch in task 1, mark it, and draw tangent and normal at a point of your choice.\nAnswers:\n3. 50 × 50 ÷ (4 × 60) = about 10.4 mm below V.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Parabola in a rectangle",
+     "alt": "A rectangle 120 by 45 mm. The half top edge and the upright side are divided into four equal parts, both numbered from the top. Uprights through 1, 2 and 3 meet the rays from V to 1, 2 and 3 on the curve."
+    },
+    {
+     "n": 2,
+     "title": "Parabola from its tangents",
+     "alt": "Triangle ABT with base 100 mm and height 80 mm. Both sides are divided into eight parts, numbered from A up to T and from T down to B. Lines join equal numbers. The curve touches all these lines; its top V is halfway up."
+    },
+    {
+     "n": 3,
+     "title": "Focus, directrix, tangent and normal",
+     "alt": "A parabola that opens to the right with vertex V, focus F and directrix. PN is level and as long as PF. The tangent halves the angle FPN. A ray parallel to the axis is thrown back from P to F."
+    }
+   ],
+   "care": "Read this first: Never focus sunlight with a mirror or a curved sheet in this lesson: it can burn skin, start a fire and blind the eyes. The solar cooker is only talked about. Throw a soft ball."
+  },
+  {
+   "id": "s2-technical-drawing-1-06",
+   "term": 1,
+   "week": 6,
+   "topic": "The Hyperbola",
+   "subtopic": "Construction from foci, asymptotes and the rectangular hyperbola",
+   "minutes": 80,
+   "covers": [],
+   "objectives": "By the end of the lesson, students should be able to:\n1. state the rule that all points of a hyperbola obey.\n2. construct a hyperbola from its foci and vertices.\n3. draw the asymptotes.\n4. construct a rectangular hyperbola through a given point.",
+   "materials": "Drawing instruments, A4 paper, a table with a wall behind it and a torch or lamp if possible.",
+   "previous_knowledge": "Students know that e > 1 gives a hyperbola. They know that in an ellipse the two distances to the foci ADD up to a fixed length.",
+   "introduction": "Write on the board: \"20 workers finish a wall in 45 hours. 45 workers need how long?\" (20 × 45 = 900, 900 ÷ 45 = 20 hours.) Ask for more pairs: 30 and 30, 60 and 15. Put them as dots into two axes. \"They do not lie on a line, and not on a circle. What curve is this, and can it ever touch the axis?\"",
+   "presentation": "Step 1: Sum and difference. Remind: ellipse, sum of the distances to F₁ and F₂ is fixed. Change one word: hyperbola, the DIFFERENCE is fixed. It is as long as the distance AB between the two vertices. Because the difference can be taken in two ways, the curve has two branches.\n\nStep 2: Hyperbola from foci. F₁F₂ = 60 mm, AB = 40 mm. Draw Figure 1.\n1. Mark O, the foci 30 mm and the vertices 20 mm on each side.\n2. Choose pairs of radii with a difference of 40: 50 and 10 (this is B), 55 and 15, 60 and 20, 65 and 25, 75 and 35.\n3. The large radius about F₁ and the small one about F₂ cut above and below the axis. These are points of the right branch.\n4. Change the centres: the left branch.\nAt P: 65 - 25 = 40.\nCommon fault: the difference is taken as 60, the distance of the foci, instead of 40. Always write the pairs into a table first.\n\nStep 3: The asymptotes. Draw the circle about O through the foci (radius 30) and uprights at A and B. Where the uprights meet the circle, two lines through O pass: the asymptotes. The upright from B to the circle is √(30² - 20²) = √500 = about 22.4 mm. The curve comes nearer and nearer to these lines and never meets them. Draw them BEFORE the curve; they guide the hand.\nEnd of the first period.\n\nStep 4: Rectangular hyperbola. If the asymptotes cross at 90°, we have a rectangular hyperbola. For every point: distance to one axis × distance to the other = the same number. P is 20 mm from the upright and 45 mm from the level axis: 20 × 45 = 900. Draw Figure 2.\n1. Through P draw a level and an upright line.\n2. Mark points 1, 2, 3, 4 on the level line, here 30, 45, 60 and 80 mm from the upright axis.\n3. Join each to O. The ray cuts the upright through P.\n4. A level line from that cut and the upright from the mark meet on the curve.\nCheck: under mark 2 the height is 900 ÷ 45 = 20 mm, under mark 3 it is 15 mm. The workers of the introduction lie on this curve.\n\nStep 5: Why engineers draw it. If a gas is pressed together slowly at a steady temperature, pressure × volume stays the same: half the volume, twice the pressure. The diagram is a rectangular hyperbola. Tall cooling towers have a hyperbola as outline, seen from the side. Students continue the curve to the left of P with a mark 15 mm from the axis: 900 ÷ 15 = 60 mm high.\n\nBoard summary:\nHyperbola: the difference of the distances to two foci is fixed and equals AB\nConstruction (Figure 1): pairs of radii, for example 65 and 25, difference 40\nAsymptotes: lines through O which the curve nears but never meets; found with the circle through the foci and uprights at A and B\nRectangular hyperbola (Figure 2): asymptotes at 90°; the product of the two distances is fixed, 20 × 45 = 900\nUses: diagram of pressure and volume of a gas, outline of cooling towers",
+   "evaluation": "1. What is fixed for all points of a hyperbola?\n2. The vertices are 50 mm apart. The radius about F₁ is 80 mm. What is the radius about F₂ for the near branch?\n3. What is an asymptote?\n4. A rectangular hyperbola passes through a point 30 mm and 40 mm from the axes. How high is it 60 mm from the upright axis?\n5. Why has a hyperbola two branches?\n6. Name one use of the rectangular hyperbola.\nAnswers:\n1. The difference of the distances to the two foci.\n2. 80 - 50 = 30 mm.\n3. A line that the curve comes nearer to without meeting it.\n4. 30 × 40 = 1200; 1200 ÷ 60 = 20 mm.\n5. The larger distance can be to the left or to the right focus.\n6. The diagram of pressure and volume of a gas.",
+   "conclusion": "Put four words on the board: sum, equal, difference, product. Students match them with ellipse, parabola, hyperbola and rectangular hyperbola.",
+   "assignment": "1. Construct both branches of a hyperbola with foci 70 mm and vertices 50 mm apart, five points above and five below on each branch.\n2. Construct a rectangular hyperbola through a point 25 mm and 40 mm from the axes.\n3. Calculate three points of task 2 and check them in your drawing: 20, 50 and 80 mm from the upright axis.\nAnswers:\n1. For example radii 65 and 15, 70 and 20, 75 and 25, 80 and 30, 90 and 40.\n3. 25 × 40 = 1000; heights 50, 20 and 12.5 mm.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Hyperbola from its foci",
+     "alt": "Foci F1 and F2 are 60 mm apart, the vertices A and B 40 mm. The arcs of 65 mm about F1 and 25 mm about F2 meet at P: the difference is 40 mm. Two broken lines, the asymptotes, are neared by both branches."
+    },
+    {
+     "n": 2,
+     "title": "Rectangular hyperbola through a given point",
+     "alt": "Two axes at right angles meet at O. P is 20 mm from the upright and 45 mm from the level axis. Rays from O to points on the level line through P cut the upright through P. Level lines from there and uprights from the points meet on the curve."
+    }
+   ]
+  },
+  {
+   "id": "s2-technical-drawing-1-07",
+   "term": 1,
+   "week": 7,
+   "topic": "Loci",
+   "subtopic": "The cycloid with its normal and tangent",
+   "minutes": 80,
+   "covers": [],
+   "objectives": "By the end of the lesson, students should be able to:\n1. explain what a locus is.\n2. calculate how far a wheel rolls in one turn.\n3. construct a cycloid for a given rolling circle.\n4. draw the normal and the tangent at a point of the cycloid.",
+   "materials": "Drawing instruments, A4 paper, a tin lid with a chalk mark on its rim, a ruler fixed to the board, chalk.",
+   "previous_knowledge": "Students know the circumference of a circle and can divide a circle into twelve parts with the 60° set square.",
+   "introduction": "Roll the lid along the ruler on the board while the chalk at its rim writes. First let students draw their guess in the air. Most draw a wave. The chalk draws arches with sharp points on the ground. \"At the moment when the chalk touches the ruler, does it move forward at all?\" No. It stands still for an instant and goes straight up again.",
+   "presentation": "Step 1: Locus. The path of a point that moves by a fixed rule is called a locus; more than one are called loci. A circle is the locus of all points with a fixed distance from a centre. The locus of a point on the rim of a rolling wheel is the cycloid. Rolling means without slipping: after one full turn the wheel has moved on by its circumference.\n\nStep 2: Prepare the sum. Rolling circle of 42 mm diameter. With 22/7: 42 × 22/7 = 132 mm. One twelfth of a turn moves the wheel on by 132 ÷ 12 = 11 mm. The numbers were chosen to be easy. For other circles calculate first, or divide the line into twelve parts with a slanting line.\n\nStep 3: Construction. Draw Figure 1.\n1. Draw the ground line 132 mm long and the circle standing at its left end.\n2. Divide the circle into twelve parts. Number them from the ground, clockwise: a wheel that rolls to the right turns this way.\n3. Divide the ground line into twelve parts and erect short uprights; they give the centres 1 to 12 on the level line through the first centre.\n4. Draw level lines through the marks of the circle.\n5. About centre 1 draw an arc of 21 mm: it cuts the level line of mark 1. About centre 2 do the same with mark 2, and so on.\n6. Take the cut on the left side for 1 to 5 and on the right side for 7 to 11. Point 6 is the top, 42 mm high.\nJoin the thirteen points by hand, then with a French curve.\nFollow point 3 together: the centre has moved 33 mm, the point is level with the centre and 21 mm to its left, so it stands 33 - 21 = 12 mm from the start.\nEnd of the first period.\n\nStep 4: Normal and tangent. A line that must leave a curve at right angles is the normal. Draw Figure 2.\n1. P is given on the curve. With radius 21 mm cut the level line of centres from P. There are two cuts: while the curve rises take the one to the right of P, while it falls the one to the left. This is centre C, the place of the wheel when it wrote P.\n2. Go straight down from C: contact point N. Go straight up: T.\n3. PN is the normal, PT the tangent.\nWhy? For an instant the wheel turns about N. So P moves at right angles to NP. And NT is a diameter, so the angle at P is 90°.\n\nStep 5: Look at the bicycle. A stone in the tread of a tyre flies on cycloids. A mark on a spoke, inside the rim, makes a flatter wave without sharp points. Ask: \"Which part of a rolling wheel is the fastest?\" (The top.) Students mark the top and bottom point on their drawing and write \"fast\" and \"at rest\".\n\nBoard summary:\nLocus: path of a point that moves by a rule\nCycloid: locus of a point on the rim of a circle that rolls on a straight line without slipping\nLength of one arch on the ground = circumference; 42 × 22/7 = 132 mm; height = diameter\nConstruction (Figure 1): twelve parts on circle and line; level lines through the marks; arcs of the rolling radius about the moved centres\nNormal at P (Figure 2): line to the contact point N of the wheel; tangent: line to its highest point T",
+   "evaluation": "1. What is a locus?\n2. How long is the ground line for one turn of a circle of 35 mm diameter? Use 22/7.\n3. How far does the wheel in Figure 1 move in three twelfths of a turn?\n4. How high is the highest point of the cycloid of a circle of 50 mm diameter?\n5. To which point is the normal at P drawn?\n6. What is the angle between normal and tangent?\nAnswers:\n1. The path of a point that moves by a fixed rule.\n2. 35 × 22/7 = 110 mm.\n3. 3 × 11 = 33 mm.\n4. 50 mm.\n5. To the point where the rolling circle, in its place at P, touches the ground.\n6. 90°.",
+   "conclusion": "Repeat the chalk and lid. This time students call \"at rest\" and \"fast\" at the right moments.",
+   "assignment": "1. Construct one arch of the cycloid of a circle of 35 mm diameter.\n2. Draw normal and tangent at a point 20 mm above the ground line.\n3. Mark a point 10 mm from the centre inside the circle of Figure 1. Plot its path with the same centres. What is different?\nAnswers:\n1. Ground line 110 mm, one part about 9.2 mm.\n3. The curve is a flat wave without sharp points; it runs between 11 and 31 mm above the ground.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Cycloid of a circle of 42 mm diameter",
+     "alt": "The circle and the ground line are divided into twelve parts. Level lines run through the marks of the circle. The circle is drawn once more above mark 3: its arc of 21 mm cuts the level line of mark 3 at P3. The red arch joins all points."
+    },
+    {
+     "n": 2,
+     "title": "Normal and tangent of a cycloid",
+     "alt": "The rolling circle is drawn in the place where it passes through P. N is its point of contact with the ground, T its highest point. PN is the normal and PT the tangent; the angle at P is 90 degrees."
+    }
+   ]
+  },
+  {
+   "id": "s2-technical-drawing-1-08",
+   "term": 1,
+   "week": 8,
+   "topic": "Loci",
+   "subtopic": "Epicycloid and hypocycloid",
+   "minutes": 80,
+   "covers": [],
+   "objectives": "By the end of the lesson, students should be able to:\n1. tell the epicycloid from the hypocycloid.\n2. calculate the angle that a rolling circle covers on the base circle.\n3. construct an epicycloid and a hypocycloid.\n4. name where these curves are used.",
+   "materials": "Drawing instruments, protractor, A4 or A3 paper, two coins of the same size, a large and a small round lid.",
+   "previous_knowledge": "Students can construct a cycloid on a straight line.",
+   "introduction": "Lay two equal coins on the desk, one fixed. \"I roll the second coin once round the first. How often does its picture turn?\" Most say once. Roll it: the head stands upright again already at the half way. It turns twice. A curved road has surprises. Today the ground line becomes a circle.",
+   "presentation": "Step 1: Outside and inside. Roll the small lid outside on the big one, then inside a ring. A point on the rim of the small circle draws\n- an epicycloid, if it rolls outside\n- a hypocycloid, if it rolls inside\nThe large fixed circle is the base circle (radius R), the small one the rolling circle (radius r). Help for the memory: epi means \"on\", hypo means \"under\".\n\nStep 2: The angle. In one turn the small circle rolls off its circumference 2πr on the arc of the base circle. So\nangle = 360 × r ÷ R\nR = 60 mm, r = 20 mm: 360 × 20 ÷ 60 = 120°. Twelve parts have 10° each. We do not need π at all. Ask: \"Which r gives 90° on the same base circle?\" (15 mm.)\n\nStep 3: Epicycloid. Draw Figure 1.\n1. Draw the base arc with R = 60 mm about O and mark 120° on it in twelve parts of 10°, numbered 0 to 12.\n2. The centres of the rolling circle move on an arc about O with 60 + 20 = 80 mm. Mark them on the rays from O.\n3. Draw the first rolling circle at 0 and divide it into twelve parts. Number them clockwise, the way it turns.\n4. Carry each mark round with an arc about O. (On the straight line these were level lines.)\n5. About centre 3 draw an arc of 20 mm. It cuts the arc of mark 3 at P₃. Do the same for all others.\n6. Join the points. The top of the curve is 60 + 40 = 100 mm from O.\nStudents who are slow draw only the points 0, 2, 4, 6, 8, 10 and 12.\nEnd of the first period.\n\nStep 4: Hypocycloid. The same numbers, the circle rolls inside. Draw Figure 2. What changes?\n- centres on an arc of 60 - 20 = 40 mm\n- the deepest point lies 60 - 40 = 20 mm from O\n- the small circle now turns the other way, so its marks are numbered anticlockwise\nEverything else is the same work. Groups say each step aloud before they do it.\nA surprise for quick students: with r = 30 mm, half of R, the hypocycloid is a straight line, a diameter of the base circle. Try it with six points.\n\nStep 5: Normal and use. At any point P the normal runs to the contact point of the rolling circle with the base circle, as with the cycloid. The tangent stands on it at right angles. Use: teeth of some gears in clocks have these curves, because the teeth then roll on each other and hardly rub. Some rotary pumps also have rotors with such outlines.\n\nBoard summary:\nEpicycloid: path of a point on a circle that rolls outside on a base circle\nHypocycloid: the circle rolls inside\nAngle for one turn = 360° × r ÷ R; 360 × 20 ÷ 60 = 120°\nCentres move on an arc of R + r = 80 mm (epi) or R - r = 40 mm (hypo)\nConstruction: twelve parts on both; arcs about O through the marks; arcs of radius r about the moved centres (Figures 1 and 2)\nNormal: to the contact point of the two circles\nUse: teeth of clock gears, rotors of pumps",
+   "evaluation": "1. Which curve does a point draw if the circle rolls inside another circle?\n2. R = 80 mm and r = 20 mm. Which angle does one turn cover?\n3. How far from O do the centres lie for the epicycloid in question 2?\n4. How far from O is the highest point of that epicycloid?\n5. Which lines of the cycloid construction are replaced by arcs about O?\n6. Where does the normal at P lead?\nAnswers:\n1. The hypocycloid.\n2. 360 × 20 ÷ 80 = 90°.\n3. 80 + 20 = 100 mm.\n4. 80 + 40 = 120 mm.\n5. The level lines through the marks of the first circle.\n6. To the point where the rolling circle touches the base circle.",
+   "conclusion": "Back to the two coins: here r = R, so the angle is 360°, one full round. The coin turns once for rolling and once more because its road is a circle.",
+   "assignment": "1. Construct an epicycloid with R = 72 mm and r = 18 mm.\n2. Construct the hypocycloid for the same circles.\n3. Write two differences between cycloid and epicycloid.\nAnswers:\n1. Angle 360 × 18 ÷ 72 = 90°, one part 7.5°; centres 90 mm from O; top 108 mm from O.\n2. Centres 54 mm from O; deepest point 36 mm from O.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Epicycloid",
+     "alt": "A circle of 20 mm radius rolls outside on a base circle of 60 mm radius. One turn covers an angle of 120 degrees, divided into twelve parts of 10 degrees. P3 lies on the arc about O through mark 3 of the first circle."
+    },
+    {
+     "n": 2,
+     "title": "Hypocycloid",
+     "alt": "The same circle rolls inside the base circle of 60 mm radius. The red curve bends towards the centre between its two ends on the base circle; its deepest point is 20 mm from O."
+    }
+   ]
+  },
+  {
+   "id": "s2-technical-drawing-1-09",
+   "term": 1,
+   "week": 9,
+   "topic": "Loci",
+   "subtopic": "Involute of a circle and a square, and the Archimedean spiral",
+   "minutes": 80,
+   "covers": [],
+   "objectives": "By the end of the lesson, students should be able to:\n1. explain how an involute is made with a string.\n2. construct the involute of a circle and of a square.\n3. construct an Archimedean spiral for one turn.\n4. tell an involute from a spiral.",
+   "materials": "Drawing instruments, A4 paper, string, a tin, a square piece of wood or card, a pencil.",
+   "previous_knowledge": "Students can draw tangents to a circle at given points and divide a circle into twelve parts.",
+   "introduction": "Stand a tin on a sheet of paper on the table and wind a string round it. Tie a pencil to the end and unwind the string, always tight. The pencil draws a growing curve. \"Where does the string leave the tin?\" Always at a right angle to the radius, along a tangent. \"And how long is the free piece?\" As long as the piece of rim it has covered before. These two answers are the whole construction.",
+   "presentation": "Step 1: Involute of a circle. Diameter 35 mm, so the circumference is 35 × 22/7 = 110 mm. One twelfth is 110 ÷ 12 = 9.17 mm. Draw Figure 1.\n1. Divide the circle into twelve parts, starting at A.\n2. Draw a tangent at every mark, all in the same sense of turning.\n3. On tangent 1 set off one twelfth (9.2 mm), on tangent 2 two twelfths (18.3), on tangent 3 three twelfths (27.5), at the last 110 mm.\nTrick: draw a line of 110 mm, divide it into twelve parts and take the lengths from it with dividers. Do not step the small part again and again, the errors add up.\n4. Join the ends.\nThe string itself is the normal of the curve. The tangent stands on it at right angles.\n\nStep 2: Involute of a square. Side 16 mm. Draw Figure 2. The string begins at D.\n1. About A with 16 mm a quarter circle.\n2. About B with 32 mm the next quarter.\n3. About C with 48 mm, about D with 64 mm.\nEvery new corner adds one side. Here compasses are enough. Ask: \"How does it go on for a triangle?\" (Arcs of 120°, each one side longer.)\n\nStep 3: Use. Most gear teeth in lorries, mixers and lathes have involute sides. Such teeth press on each other evenly, and a small error in the distance of the shafts does no harm.\nEnd of the first period.\n\nStep 4: The spiral. Now a beetle walks on a clock hand from the middle outwards, always at the same speed, while the hand turns evenly. Its path is the Archimedean spiral. One turn, 60 mm. Draw Figure 3.\n1. Draw twelve rays, 30° apart.\n2. Divide 60 mm on the starting ray into twelve parts of 5 mm.\n3. Carry 1 to ray 1 with an arc about O, 2 to ray 2, and so on.\n4. Join the points.\nAfter a quarter turn the point is 15 mm from O, after half a turn 30 mm. For two turns go on with 65, 70 and so on.\nUse: the scroll in the chuck of a lathe, grooves of old records, some clock springs.\n\nStep 5: Which is which? Draw both curves freehand on the board. Test with a ruler: in the spiral the gap between two turns, measured on a ray from O, is always the same. An involute starts at the rim of its circle; a spiral starts at O. Students label their sheets and mark starting point, centre and one normal of the involute.\n\nBoard summary:\nInvolute: path of the end of a tight string that is unwound from a circle or a polygon\nCircle of 35 mm: circumference 110 mm; tangent 1 is 1/12 of it, tangent 2 is 2/12, tangent 12 is 110 mm (Figure 1)\nSquare: quarter circles about A, B, C, D with 1, 2, 3 and 4 sides (Figure 2)\nUse: teeth of gears\nArchimedean spiral: a point moves out evenly on a line that turns evenly (Figure 3)\n60 mm in one turn: 5 mm more for every 30°",
+   "evaluation": "1. In which direction does the string leave the circle?\n2. The circle has a circumference of 132 mm. How long is the tangent at mark 5 of twelve?\n3. Give the four radii of the involute of a square of 20 mm side.\n4. A spiral grows 72 mm in one turn. How far from O is the point after 120°?\n5. Name one use of the involute and one of the spiral.\n6. Where does each of the two curves start?\nAnswers:\n1. Along the tangent, at right angles to the radius.\n2. 132 × 5 ÷ 12 = 55 mm.\n3. 20, 40, 60 and 80 mm.\n4. 72 × 120 ÷ 360 = 24 mm.\n5. Involute: teeth of gears. Spiral: scroll of a lathe chuck, clock springs.\n6. The involute on the rim of the circle, the spiral at the centre O.",
+   "conclusion": "Students close their eyes and draw both curves in the air while you say \"string\" or \"beetle\".",
+   "assignment": "1. Construct the involute of a circle of 28 mm diameter for one turn. Calculate the circumference with 22/7 first.\n2. Construct the involute of an equilateral triangle of 20 mm side with three arcs.\n3. Construct a spiral that grows from O to 48 mm in one turn.\nAnswers:\n1. 88 mm; one part about 7.3 mm.\n2. Arcs of 120° with 20, 40 and 60 mm.\n3. One part 4 mm for every 30°.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Involute of a circle",
+     "alt": "A circle of 35 mm diameter with twelve marks. The tangent at mark 1 is one twelfth of the circumference long, at mark 2 two twelfths and so on. Their ends lie on the red involute. The tangent at mark 12 is 110 mm long."
+    },
+    {
+     "n": 2,
+     "title": "Involute of a square",
+     "alt": "A square ABCD of 16 mm side. A string wound round it is opened from D. Quarter circles follow each other: about A with 16 mm, about B with 32 mm, about C with 48 mm and about D with 64 mm."
+    },
+    {
+     "n": 3,
+     "title": "Archimedean spiral",
+     "alt": "Twelve rays from O, 30 degrees apart. The ray to the right is divided into twelve parts of 5 mm. Arcs carry part 1 to ray 1, part 2 to ray 2 and so on. The curve grows evenly from O to 60 mm in one turn."
+    }
+   ]
+  },
+  {
+   "id": "s2-technical-drawing-1-10",
+   "term": 1,
+   "week": 10,
+   "topic": "Loci",
+   "subtopic": "Paths of points on moving machine parts",
+   "minutes": 80,
+   "covers": [],
+   "objectives": "By the end of the lesson, students should be able to:\n1. explain a slider and crank and a four-bar linkage.\n2. plot the locus of a point on a connecting rod.\n3. plot the locus of a point on a four-bar linkage.\n4. calculate the stroke of a slider.",
+   "materials": "Drawing instruments, A4 paper, strips of card, drawing pins or paper fasteners, a soft board.",
+   "previous_knowledge": "Students can plot points of a curve and join them. In JSS 3 they met crank and slider as a way to change motion.",
+   "introduction": "Let a student pedal in the air while the others watch the knee, the middle of the shin and the foot. \"The foot goes round, the knee goes up and down. And the middle of the shin?\" Nobody is sure. \"An engineer must know, or the rod will hit the housing. We ask the drawing.\"",
+   "presentation": "Step 1: Four words. Crank: a short arm that turns fully round. Connecting rod: joins the crank to another part. Slider: moves to and fro on a straight way, like a piston. Rocker: an arm that only swings. Rule for all plots: lengths never change. A rod of 60 mm is 60 mm in every position, so compasses are the main tool.\n\nStep 2: Slider and crank. Crank OA = 20 mm, rod AB = 60 mm, P is the middle of AB; B slides on the level line through O. Draw Figure 1.\n1. Draw the crank circle and divide it into twelve parts, 0 to 11.\n2. With 60 mm in the compasses go from each mark to the line of B. Number the positions of B.\n3. Draw each rod thin and mark its middle.\n4. Join the twelve middles in order.\nResult: a closed curve like an egg, 40 mm long and 20 mm wide.\nWhich end is more pointed? (The end on the side of the slider.)\nStroke of B: the largest distance is 60 + 20 = 80 mm, the smallest 60 - 20 = 40 mm. Stroke = 80 - 40 = 40 mm, twice the crank.\nEnd of the first period.\n\nStep 3: Four-bar linkage. Fixed centres O₁ and O₂ are 60 mm apart. Crank O₁A = 20 mm, bar AB = 60 mm, rocker O₂B = 40 mm. P is the middle of AB. Draw Figure 2.\n1. Draw the crank circle in twelve parts and an arc of 40 mm about O₂.\n2. From each mark cut this arc with 60 mm: position of B, always above the line of centres.\n3. Mark the middle of every bar and join.\nB never goes round, it swings on its arc. This is how a treadle sewing machine works, the other way round: the foot rocks and the wheel turns.\n\nStep 4: Faults and cure. The curve has a dent: one point is wrong. Check the length of that rod first, then its number. Two points lie far apart: add a crank position halfway between them. Never bend a curve to save a wrong point.\n\nStep 5: Card model. Pairs cut strips with the lengths of Figure 2, at double size, and join them with paper fasteners on a soft board. A pencil through a hole at P draws the locus in one turn. The curve of the model must be twice as large as that of the drawing.\n\nBoard summary:\nCrank turns round; rocker swings; slider moves to and fro; rod joins them\nRule: the length of each part never changes\nSlider and crank (Figure 1): twelve positions of the crank, set off the rod, mark P, join\nStroke of the slider = 2 × crank = 2 × 20 = 40 mm\nFour-bar linkage (Figure 2): cut the arc of the rocker with the length of the bar, mark P, join\nExtra positions where points are far apart\nUse: engines, pumps, sewing machines, wipers",
+   "evaluation": "1. What is the difference between a crank and a rocker?\n2. A crank is 35 mm long. What is the stroke of the slider?\n3. The rod is 90 mm and the crank 25 mm. What are the largest and the smallest distance of the slider from O?\n4. Which length do you keep in the compasses while you look for the positions of B in Figure 1?\n5. Your curve has a dent. What do you check first?\n6. Name two machines with a crank.\nAnswers:\n1. A crank turns fully round, a rocker only swings to and fro.\n2. 70 mm.\n3. 90 + 25 = 115 mm and 90 - 25 = 65 mm.\n4. The length of the rod, 60 mm.\n5. Whether the rod has its full length in that position.\n6. For example engine, pump, sewing machine, bicycle.",
+   "conclusion": "Repeat the pedalling. Now students can say what the middle of the shin does: it moves on a closed curve, neither a circle like the foot nor an up and down like the knee.",
+   "assignment": "1. Plot the locus of a point on the rod of Figure 1 that is 15 mm from A. Compare it with the curve of the middle.\n2. A ladder 60 mm long (at scale) slides down from an upright wall to the floor. Plot the path of its middle.\n3. Make a list of four moving things at home or on a farm. Write crank, slider or rocker beside their parts.\nAnswers:\n1. The curve is rounder, because the point is nearer to the crank circle.\n2. A quarter circle of 30 mm radius about the corner of wall and floor.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Path of a point on a connecting rod",
+     "alt": "A crank of 20 mm turns about O. A rod of 60 mm leads from its end to the slider B on the level line. The rod is drawn in twelve positions; its middle P moves on a closed red curve like an egg."
+    },
+    {
+     "n": 2,
+     "title": "Path of a point on a four-bar linkage",
+     "alt": "Crank O1A of 20 mm turns round. A bar AB of 60 mm joins it to the rocker O2B of 40 mm; the fixed centres are 60 mm apart. B only swings to and fro. The middle P of AB moves on a closed red curve."
+    }
+   ],
+   "care": "Read this first: Pins and strips of card are used. Count the drawing pins before and after the lesson so that none stays on a chair or on the floor."
+  },
+  {
+   "id": "s2-technical-drawing-2-01",
+   "term": 2,
+   "week": 1,
+   "topic": "Solid Geometry",
+   "subtopic": "Points and lines on the two planes of projection",
+   "minutes": 80,
+   "covers": [],
+   "objectives": "By the end of the lesson, students should be able to:\n1. state the position of a point from its two projections.\n2. draw plan and elevation of a line inclined to one plane.\n3. tell in which view a line shows its true length.\n4. calculate the length of the plan of a sloping line.",
+   "materials": "Drawing instruments, A4 paper, a folded card as corner of wall and floor, a pencil or straw, a torch.",
+   "previous_knowledge": "Students drew blocks in first and third angle projection in SS 1. They know plan, elevation and the line XY.",
+   "introduction": "Stand the folded card on the table: one half is the wall, the other the floor. Hold a pencil in the corner. \"The sun stands straight above. How long is the shadow on the floor?\" Turn the pencil: from the full length it shrinks to a dot. \"The pencil never changed. So can we trust a plan?\" Only if we know when a view tells the truth. That is the topic of today.",
+   "presentation": "Step 1: Point by point. A solid is made of faces, a face of lines, a line of points. Draw Figure 1.\nCapital letters: the real point in space (A). Small letters: its plan (a). Small letter with a dash: its elevation (a′).\nThe elevation shows height and position to the left or right. The plan shows the distance in front of the wall.\nRule: a and a′ always stand on one upright line, square to XY.\nExample: \"A is 15 mm above the floor and 20 mm in front of the wall\": a′ is 15 mm above XY, a is 20 mm below XY. Students set out three points of their own.\n\nStep 2: A line that slopes to the floor. AB = 60 mm, parallel to the VP, 30° to the HP. A is 15 mm above the HP and 20 mm in front of the VP. Draw Figure 2.\n1. XY, then a′ 15 mm above and a 20 mm below.\n2. The line is parallel to the wall, so the elevation tells the truth: a′b′ = 60 mm at 30°.\n3. From a draw a line parallel to XY. The upright from b′ gives b.\nMeasure ab: 52 mm. By sum: 60 × cos 30° = 60 × 0.866 = 51.96 mm.\nb′ stands 15 + 30 = 45 mm above XY, because 60 × sin 30° = 30.\nEnd of the first period.\n\nStep 3: Which view is true? Put the pencil into the card corner in the three positions of Figure 3. Students first say what they expect, then draw.\n1. Upright: elevation true, plan a point.\n2. Level and square to the wall: elevation a point, plan true.\n3. Level, at 45° to the wall: plan true, elevation too short.\nThe law: a line shows its true length on a plane if it is parallel to this plane. Then the other view is parallel to XY or a point.\n\nStep 4: Backwards. Give two views without a story: a′b′ parallel to XY and 40 mm long, ab at 30° to XY. \"Which view is true?\" The plan, because the elevation is parallel to XY. The line is level and leans 30° to the wall. How long is it? 40 ÷ cos 30° = 46.2 mm. Students turn the pencil until it fits.\n\nStep 5: Practice. CD = 70 mm is parallel to the HP, 25 mm above it, at 40° to the VP. C is 10 mm in front of the VP. Students draw both views. The plan is true; the elevation is 70 × cos 40° = 53.6 mm.\n\nBoard summary:\nA real point, a plan, a′ elevation; a and a′ lie on one line square to XY (Figure 1)\nAbove XY: height above the HP. Below XY: distance in front of the VP\nA line shows its true length on the plane to which it is parallel\nThen the other view is parallel to XY or a point (Figure 3)\nParallel to VP and 30° to HP: elevation true with 30°, plan parallel to XY (Figure 2)\nLength of the short view = true length × cos of the angle; 60 × cos 30° = 52 mm",
+   "evaluation": "1. What does the elevation of a point tell you about the point?\n2. b is 30 mm below XY and b′ 12 mm above XY. Where is B?\n3. The plan of a line is parallel to XY. Which view shows the true length?\n4. A line of 80 mm is parallel to the VP and makes 60° with the HP. How long is its plan?\n5. The elevation of a line is a point. How does the line lie?\n6. Why do a and a′ always stand on one upright line?\nAnswers:\n1. Its height above the HP (and its place to the left or right).\n2. 30 mm in front of the VP and 12 mm above the HP.\n3. The elevation.\n4. 80 × cos 60° = 40 mm.\n5. Level and square to the VP.\n6. Both show the same place to the left or right; the opened planes only turn about XY.",
+   "conclusion": "Hold the pencil in five positions. Students call \"plan true\", \"elevation true\" or, for the crooked last one, \"neither\". This last one is for next week.",
+   "assignment": "1. Draw plan and elevation of a line of 65 mm, parallel to the VP, 45° to the HP, its lower end 10 mm above the HP and 25 mm in front of the VP.\n2. A level line of 50 mm makes 60° with the VP. Draw both views and calculate the length of the elevation.\n3. Make a corner of card and fix a straw in it for task 1.\nAnswers:\n1. The plan is 65 × cos 45° = 46 mm long and parallel to XY.\n2. 50 × cos 60° = 25 mm.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "A line and its two pictures on the planes",
+     "alt": "A wall, the vertical plane, and a floor, the horizontal plane, meet at XY. The red line AB hangs in the corner. Rays square to the wall give the elevation, rays straight down give the plan."
+    },
+    {
+     "n": 2,
+     "title": "Elevation and plan of a line of 60 mm",
+     "alt": "Above XY the elevation, 60 mm long and at 30 degrees, from 15 to 45 mm above XY. Below XY the plan, parallel to XY, 20 mm from it and only 52 mm long. Thin uprights join a with a dash to a and b with a dash to b."
+    },
+    {
+     "n": 3,
+     "title": "Three special lines",
+     "alt": "1: an upright line; the elevation is true, the plan is a point. 2: a level line square to the wall; the elevation is a point, the plan is true. 3: a level line at 45 degrees to the wall; the plan is true, the elevation is too short. True lengths are red."
+    }
+   ]
+  },
+  {
+   "id": "s2-technical-drawing-2-02",
+   "term": 2,
+   "week": 2,
+   "topic": "Solid Geometry",
+   "subtopic": "True length and inclination of a line sloping to both planes",
+   "minutes": 80,
+   "covers": [],
+   "objectives": "By the end of the lesson, students should be able to:\n1. explain why neither view of an oblique line is true.\n2. find the true length by turning the plan.\n3. find the true angles to the HP and to the VP.\n4. calculate a true length with the theorem of Pythagoras.",
+   "materials": "Drawing instruments, A4 paper, card corner, a straw, thread, a box.",
+   "previous_knowledge": "Students know that a line is true on the plane to which it is parallel.",
+   "introduction": "A mast stands on the playground. A wire runs from its top, 12 m high, to a peg that is 4 m to the east and 3 m to the south of the foot. \"The trader sells wire by the metre. How much do we buy?\" From the plan students get 5 m, from the front view about 12.6 m. Both are wrong. \"The wire hides its length in both views. We have to make it show it.\"",
+   "presentation": "Step 1: Turn it like a door. Stretch a thread across the card corner from the floor at the front to the wall. It is parallel to neither plane. Now imagine a door whose hinge stands upright in A and whose edge is the wire. Turn the door until it is parallel to the wall. Height and length have not changed, but now the elevation tells the truth. That is the whole method.\n\nStep 2: True length and angle to the HP. a is 12 mm below XY, a′ 10 mm above. B lies 48 mm further to the right: b is 48 mm below, b′ 35 mm above XY. Draw Figure 1.\n1. Draw both views. Measure ab = 60 mm.\n2. Turn ab about a until it is parallel to XY: b₁.\n3. Go up from b₁, and level across from b′. They meet at b₁′.\n4. a′b₁′ is the true length: 65 mm. Its angle to a level line is θ, the true angle to the HP: about 22.6°.\nWhy level from b′? While the door turns, the height of B stays.\n\nStep 3: Check by sum. The differences are 48, 36 and 25 mm.\nPlan: √(48² + 36²) = √3600 = 60 mm.\nTrue length: √(60² + 25²) = √4225 = 65 mm.\nThe mast: plan 5 m, height 12 m, √(25 + 144) = √169 = 13 m of wire.\nEnd of the first period.\n\nStep 4: The angle to the VP. The door can also have a level hinge. Now the elevation is turned. Draw Figure 2.\n1. Turn a′b′ about a′ until it is parallel to XY: b₂′.\n2. Go down from b₂′ and level across from b. They meet at b₂.\n3. ab₂ is again 65 mm. Its angle to a level line is φ, the angle to the VP: about 33.6°.\nBoth constructions must give the same length. If they differ by more than 1 mm, repeat.\nWarning: the angles seen in the first two views, between ab or a′b′ and XY, are NOT the true angles. They are always larger.\n\nStep 5: Practice. A roof corner: a rafter runs 40 mm to the right, 30 mm to the front and 30 mm up (scale 1:100). Students find the true length by turning and by sum: plan 50 mm, √(2500 + 900) = 58.3 mm, that is 5.83 m. The carpenter who cuts 5 m is short by more than 80 cm.\n\nBoard summary:\nA line inclined to both planes: no view is true\nTurn the plan parallel to XY, carry the end up to its old height: true length and angle θ to the HP (Figure 1)\nTurn the elevation parallel to XY, carry the end down to its old distance: true length and angle φ to the VP (Figure 2)\nHeights stay when we turn about an upright line\nSum: true length = √(length of plan² + difference of heights²)\nExample: √(60² + 25²) = 65 mm\nAngles in the given views are larger than the true angles",
+   "evaluation": "1. Why does neither view show the true length of an oblique line?\n2. What stays the same while the plan is turned?\n3. The plan is 40 mm long, the heights differ by 30 mm. How long is the line?\n4. Which angle do you find when you turn the elevation?\n5. A wire runs from the top of an 8 m pole to a peg 6 m from the foot. How long is it?\n6. A student measures 24° in one construction and 27° for the same angle in the other. What does he do?\nAnswers:\n1. It is not parallel to any of the two planes.\n2. The length of the plan and the height of each point.\n3. √(1600 + 900) = 50 mm.\n4. The angle to the VP.\n5. √(64 + 36) = 10 m.\n6. The drawing is not exact; he repeats it and also compares the true lengths.",
+   "conclusion": "Answer the trader: 13 m, and some more for the knots. \"Which two sums did we need?\" (Pythagoras on the ground, Pythagoras with the height.)",
+   "assignment": "1. a is 10 mm and b 40 mm below XY; a′ is 40 mm and b′ 5 mm above XY; the uprights are 50 mm apart. Find the true length and both true angles.\n2. Calculate the longest straight stick that fits into a box of 60 × 30 × 20 cm.\n3. Draw the wire of the mast at 1:100 and find its length by turning.\nAnswers:\n1. √(50² + 30² + 35²) = 68 mm; angle to the HP about 31°, to the VP about 26°.\n2. √(3600 + 900 + 400) = 70 cm.\n3. 130 mm.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "True length by turning the plan",
+     "alt": "The plan ab, 60 mm long, is turned about a until it lies parallel to XY. The end b1 is carried up to the level of b with a dash. The red line from a with a dash to this new point is the true length, 65 mm, and shows the angle theta to the horizontal plane."
+    },
+    {
+     "n": 2,
+     "title": "The angle to the vertical plane",
+     "alt": "Now the elevation is turned about a with a dash until it lies parallel to XY. Its end is carried down to the level of b. The red line in the plan is again 65 mm long; its angle phi to XY is the angle of the line to the vertical plane."
+    }
+   ]
+  },
+  {
+   "id": "s2-technical-drawing-2-03",
+   "term": 2,
+   "week": 3,
+   "topic": "Solid Geometry",
+   "subtopic": "Solids with a tilted axis",
+   "minutes": 80,
+   "covers": [],
+   "objectives": "By the end of the lesson, students should be able to:\n1. choose the first position of a solid for a given tilt.\n2. draw elevation and plan of a tilted prism in two stages.\n3. draw a pyramid that lies on a side face.\n4. decide which edges are hidden.",
+   "materials": "Drawing instruments, A4 paper, a six-sided pencil or nut, a pyramid of card, matchbox.",
+   "previous_knowledge": "Students can carry points between plan and elevation. They can draw a hexagon.",
+   "introduction": "Place a matchbox flat, then lean it against a book. \"Draw me the plan of the leaning box in one minute.\" The drawings look very different. \"Who is sure? Nobody. So we do what a photographer does: first a simple picture, then we tilt.\"",
+   "presentation": "Step 1: The two-stage method.\nStage 1: draw the solid in an easy position, axis upright, so that one view shows a true shape.\nStage 2: tilt the finished elevation, without changing its shape, and find the new plan.\nThe law of the tilt: if a solid is turned about an axis square to the VP, the elevation keeps its shape, and every point keeps its distance from XY in the plan. So the new plan lies on level lines through the old plan.\nThe first choice is the important one: the edge on which the solid will tilt must be square to the VP.\n\nStep 2: Hexagonal prism. Side of base 20 mm, height 50 mm. It rests on one edge of its base, and the base makes 30° with the HP. Draw Figure 1.\n1. Stage 1: hexagon with two sides upright on the paper, so these sides are square to the VP. Width across flats: 20 × √3 = 34.6 mm.\n2. Elevation above it: 34.6 mm wide and 50 mm high.\n3. Stage 2: copy the elevation with its base at 30° to XY, resting on the right corner. Use a set square, or carry it over on tracing paper.\n4. From every corner drop an upright; from the first plan draw level lines. Mark each cut with its number at once.\n5. Join in the order of the solid: first the top hexagon, then the base, then the six long edges.\nEnd of the first period.\n\nStep 3: Hidden or not? We look from above. The outline is always visible. The end that lies higher is seen as a whole; here it is the top hexagon on the right. Edges that start at the lowest corners are covered. They are drawn broken. Let students hold a pencil in the same position and look down with one eye.\n\nStep 4: Pyramid on its side. Base 40 mm square, height 50 mm. It lies with one side face on the HP. Draw Figure 2.\n1. Stage 1: plan with sides parallel to XY, elevation a triangle.\n2. The side face on the right is seen as one line in the elevation. Its length is √(50² + 20²) = 53.9 mm.\n3. Stage 2: draw the triangle again so that this line lies on XY. Copy with compasses from the three side lengths: 40, 53.9 and 53.9 mm.\n4. Uprights and level lines give the plan.\nThe two edges from the tip to the lower corners of the base lie underneath: broken lines.\n\nStep 5: Test each other. Partners count: prism 12 corners and 18 edges, pyramid 5 corners and 8 edges. Every edge must be in the plan, full or broken, or lie exactly under another one.\n\nBoard summary:\nTilted solids are drawn in two stages: easy position, then tilt\nThe edge of the tilt stands square to the VP\nTilting the elevation: its shape stays; in the plan every point stays on its level line\nPrism (Figure 1): base at 30° to the HP means axis at 60°\nPyramid on a side face (Figure 2): the line of this face lies on XY\nVisible: outline and the higher end; broken: edges underneath\nNumber the corners in both stages",
+   "evaluation": "1. Which view does not change its shape in stage 2?\n2. A prism rests on an edge of its base and the base makes 40° with the HP. What angle does the axis make with the HP?\n3. How must the edge of the tilt lie to the VP?\n4. How wide across the flats is a hexagon of 30 mm side?\n5. Which end of a tilted prism is fully visible in the plan?\n6. How many edges must be found in the plan of a square pyramid?\nAnswers:\n1. The elevation.\n2. 90 - 40 = 50°.\n3. Square to it (at right angles).\n4. 30 × √3 = 52 mm.\n5. The higher end.\n6. Eight.",
+   "conclusion": "Lean the matchbox once more. Students compare their first one-minute drawing with the method and name the mistake they had made.",
+   "assignment": "1. Draw a cube of 40 mm edge that rests on one edge, one face at 30° to the HP, in elevation and plan.\n2. Draw a cylinder of 40 mm diameter and 60 mm length with its axis at 45° to the HP. Use eight points on each end.\n3. Draw a square pyramid, base 40 mm, height 60 mm, lying on one side face.\nAnswers:\n1. The plan is 40 mm deep and 40 × cos 30° + 40 × sin 30° = 54.6 mm long.\n3. The line on XY is √(3600 + 400) = 63.2 mm long.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "A six-sided prism in two stages",
+     "alt": "1: the prism stands upright; the plan is a true hexagon. 2: the same elevation is turned by 30 degrees about its lower right edge. The new plan lies on level lines from the first plan and on uprights from the turned elevation. Hidden edges are broken."
+    },
+    {
+     "n": 2,
+     "title": "A square pyramid laid on one side face",
+     "alt": "1: the pyramid stands on its base of 40 mm, 50 mm high. 2: the same triangle is turned until the right side face lies on XY. The plan follows from the first plan and the turned elevation. The two slant edges that lie underneath are broken."
+    }
+   ]
+  },
+  {
+   "id": "s2-technical-drawing-2-04",
+   "term": 2,
+   "week": 4,
+   "topic": "Solid Geometry",
+   "subtopic": "Auxiliary views",
+   "minutes": 80,
+   "covers": [],
+   "objectives": "By the end of the lesson, students should be able to:\n1. explain why a sloping face needs an extra view.\n2. draw an auxiliary view that shows the true shape of a sloping face.\n3. draw an auxiliary elevation on a new ground line.\n4. state which measurements are carried over from which view.",
+   "materials": "Drawing instruments, A4 paper, a wedge of wood, card or cut yam, a coin, strips of paper.",
+   "previous_knowledge": "Students can draw plan and elevation of simple blocks and know when a line is true.",
+   "introduction": "Glue a coin on the slope of the wedge. Look from the front: a line. Look from above: an oval. \"A worker must drill this hole. He sees an oval on the drawing and drills an oval?\" Now look square to the slope: a circle. \"We need a third eye that stands wherever we want. This eye is called an auxiliary view.\"",
+   "presentation": "Step 1: The third eye. Draw Figure 1. A face shows its true shape only to an eye that looks square at it. Front and top are not square to the slope, so both views are too short in one direction. Auxiliary means helping. The view is taken in the direction of the arrow.\n\nStep 2: True shape of the slope. Block 70 × 40 × 50 mm, slope at 45° from a height of 20 mm, hole of 16 mm in the middle of the slope. Draw Figure 2.\n1. Elevation and plan. In the elevation the slope is a line, 42.4 mm long: this length is true.\n2. From both ends of this line draw lines square to it.\n3. The depth is not visible in the elevation. Take it from the plan: 40 mm. Mark it on the lines.\n4. Join: a rectangle of 42.4 × 40 mm.\n5. The hole is a true circle of 16 mm. In the plan it is an ellipse, 16 mm deep and 16 × cos 45° = 11.3 mm wide.\nRule to learn: lengths along the slope come from the view in which the slope is a line, depths come from the other view.\nUsually only the sloping face is drawn in the auxiliary view, not the rest of the block. That is called a partial view. It is quicker and clearer.\nEnd of the first period.\n\nStep 3: Auxiliary elevation. Sometimes we want to see a solid from a new side. Then we draw a new ground line X₁Y₁. Pyramid, base 40 mm, height 50 mm; we want to look at a corner. Draw Figure 3.\n1. Elevation and plan as usual.\n2. X₁Y₁ at 45° to XY, clear of the plan.\n3. From each corner of the plan a line square to X₁Y₁, and beyond it.\n4. Heights are taken from the first elevation: base corners 0, tip 50 mm. Set them off from X₁Y₁.\n5. Join. The base is now as wide as its diagonal: 40 × √2 = 56.6 mm.\nRule: a new elevation keeps the heights. A new plan keeps the distances from the VP.\n\nStep 4: Common faults. Lines not square to the slope or to X₁Y₁. Heights measured from the wrong ground line. Views that overlap: leave room before you begin; a strip of paper shows how wide the new view will be.\n\nStep 5: Practice in pairs. One student draws a wedge with a slope at 30°, the other places a square of 20 mm in the middle of the slope. Both construct the auxiliary view. In it the square must be a true square; that is the test.\n\nBoard summary:\nAuxiliary view: extra view in a direction that we choose\nA face is true when we look at it square to the face (Figure 1)\nSlope is a line in the elevation: lines square to it, depths from the plan (Figure 2)\nPartial view: only the sloping face is drawn\nAuxiliary elevation (Figure 3): new ground line X₁Y₁, lines from the plan square to it, heights from the first elevation\nNew elevation keeps heights; new plan keeps distances from the VP",
+   "evaluation": "1. Why does the hole look like an ellipse in the plan?\n2. In which direction are the lines for the auxiliary view of a slope drawn?\n3. From which view do you take the depth of the face in Figure 2?\n4. Which measurements stay the same in an auxiliary elevation?\n5. A slope rises 30 mm over a length of 40 mm. How long is it in the true view?\n6. What is a partial view?\nAnswers:\n1. We do not look square at the sloping face, so the circle is shortened in one direction.\n2. At right angles to the line of the slope.\n3. From the plan.\n4. The heights.\n5. √(900 + 1600) = 50 mm.\n6. A view in which only the interesting part, here the sloping face, is drawn.",
+   "conclusion": "Return to the worker: which three views should be on his sheet? (Elevation, plan and the auxiliary view of the slope with a true circle.)",
+   "assignment": "1. Draw a block 60 × 40 × 40 mm with a slope at 30° at one end and its auxiliary view.\n2. Draw an auxiliary elevation of a cube of 40 mm edge on a ground line at 30° to XY.\n3. Find a tool or a roof with a sloping face. Sketch it and mark the direction of the third eye with an arrow.\nAnswers:\n2. The new view is 40 mm high and 40 × cos 30° + 40 × sin 30° = 54.6 mm wide.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Block with a sloping face and a round hole",
+     "alt": "A block 70 by 40 by 50 mm. On the left a face slopes at 45 degrees from a height of 20 mm up to the top. A round hole of 16 mm lies in the middle of this face. An arrow looks square at the face."
+    },
+    {
+     "n": 2,
+     "title": "Auxiliary view of the sloping face",
+     "alt": "The elevation with its 45 degree slope, the plan below it and a new view beyond the slope, drawn on lines square to it. In the new view the face is a rectangle of 42.4 by 40 mm and the hole a true circle. In the plan the hole looks like an ellipse."
+    },
+    {
+     "n": 3,
+     "title": "Auxiliary elevation of a pyramid",
+     "alt": "Elevation and plan of a square pyramid with 40 mm base and 50 mm height. A new ground line X1Y1 lies at 45 degrees. Lines from the plan cross it at right angles, and every height is carried over from the first elevation. The new view looks at a corner."
+    }
+   ],
+   "care": "Read this first: Cut the wedge yourself before the lesson. No knives in the hands of students. A compass has a sharp point: it is put down or closed when it is not in use."
+  },
+  {
+   "id": "s2-technical-drawing-2-05",
+   "term": 2,
+   "week": 5,
+   "topic": "Sections of Solids",
+   "subtopic": "Cutting prisms and pyramids; true shape of a section",
+   "minutes": 80,
+   "covers": [],
+   "objectives": "By the end of the lesson, students should be able to:\n1. explain cutting plane, section and true shape.\n2. draw the sectional plan of a cut prism and a cut pyramid.\n3. construct the true shape of both sections.\n4. hatch a cut face correctly.",
+   "materials": "Drawing instruments, A4 paper, a prism and a pyramid of clay, soap or yam cut by the teacher, a thin wire.",
+   "previous_knowledge": "Students can draw an auxiliary view of a sloping face.",
+   "introduction": "Show a carrot or a stick of clay. \"One straight cut. I want the largest possible slice.\" Students point: slanting. The teacher cuts straight and slanting and prints both faces on paper with chalk dust. \"Same stick, two shapes. The slanting one is longer but not wider. Today we draw that print before we cut.\"",
+   "presentation": "Step 1: New words. The cutting plane is an imagined knife. In the elevation it is seen as one line, drawn as a chain line. The part in front of or above the knife is taken away and shown thin. The cut face is the section. It is hatched with thin lines at 45°, evenly spaced, about 3 mm apart. The view of the section from above is the sectional plan. Only a view square to the cut gives the true shape.\n\nStep 2: Six-sided prism. Side 25 mm, height 70 mm, cut at 45° from 20 mm on the left to 70 mm on the right. Draw Figure 1.\n1. Plan and elevation; the cutting line in the elevation.\n2. Mark where it crosses the edges: 20, 32.5, 57.5 and 70 mm high.\n3. Sectional plan: all edges are upright, so the section has the outline of the hexagon. Hatch it.\n4. True shape: from the four marks draw lines square to the cut. Draw a centre line parallel to the cut.\n5. Take the widths from the plan: 0 at the ends, 21.65 mm to each side of the centre line for the others.\nThe true shape is 50 ÷ cos 45° = 70.7 mm long and 43.3 mm wide. Stretched, not wider: the print told us so.\nEnd of the first period.\n\nStep 3: Square pyramid. Base 50 mm, height 70 mm. The cut goes through the axis 25 mm above the base, at 30°. Draw Figure 2.\n1. Elevation, plan with both diagonals (they are the slant edges), cutting line.\n2. The cut meets the left edges about 13 mm high, the right edges about 33 mm high.\n3. Bring these points down to the diagonals. Each gives two points. Join: a trapezium.\n4. True shape: lines square to the cut, widths from the plan, about 40 mm and 27 mm. The length along the cut is about 39 mm.\nAsk: \"Why is this section not a square?\" (A pyramid is thinner higher up, and the right end of the cut is higher.)\n\nStep 4: Three checks.\n1. The number of corners of the section = the number of edges and base lines that the knife meets.\n2. The section must lie inside the outline of the solid.\n3. The length of the true shape = the length of the cutting line inside the solid.\n\nStep 5: Practice. Half of the class cuts the prism at 30°, the other half the pyramid with a level plane at half the height. The second group finds a square of 25 mm and sees: a level cut is already true in the plan.\n\nBoard summary:\nCutting plane: imagined knife, chain line in the elevation\nSection: the cut face, hatched at 45°, thin and even\nSectional plan: view from above after the upper part is taken away\nTrue shape: lines square to the cutting line, widths from the plan\nPrism cut at 45° (Figure 1): 70.7 mm long, 43.3 mm wide\nPyramid cut on the slant (Figure 2): a trapezium\nA level cut shows its true shape in the plan\nThe number of corners of the section = the number of edges the knife meets",
+   "evaluation": "1. How is a cutting plane shown in the elevation?\n2. In which view do you take the widths for the true shape?\n3. A square prism of 40 mm side is cut at 60° to its base. How long is the true shape?\n4. What is the section of an upright square pyramid cut level at half its height, base 60 mm?\n5. How are hatching lines drawn?\n6. Why is the sectional plan in Figure 1 still a regular hexagon?\nAnswers:\n1. As a straight chain line.\n2. In the plan.\n3. 40 ÷ cos 60° = 80 mm.\n4. A square of 30 mm side.\n5. Thin, at 45°, parallel and evenly spaced.\n6. The side faces are upright, so from above the cut lies exactly over the base.",
+   "conclusion": "Print the slanting cut once more and lay the true shape of a student beside it. \"Which of the two is more exact, the knife or the pencil?\"",
+   "assignment": "1. Cut the prism of Figure 1 at 30° through the middle of its axis. Draw sectional plan and true shape.\n2. A square pyramid, base 40 mm, height 60 mm, is cut level 20 mm above the base. Draw the sectional plan.\n3. Collect three things at home that show a cut face (wood, fruit, block) and sketch the section of each.\nAnswers:\n1. The true shape is 50 ÷ cos 30° = 57.7 mm long and 43.3 mm wide.\n2. A square of 40 × 40 ÷ 60 = 26.7 mm side.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Six-sided prism cut at 45°",
+     "alt": "Elevation of a prism 70 mm high with a side of 25 mm, cut from 20 mm on the left to 70 mm on the right. The plan stays a hexagon, now hatched. Square to the cutting line the true shape is drawn: a hexagon stretched to 70.7 mm, 43.3 mm wide."
+    },
+    {
+     "n": 2,
+     "title": "Square pyramid cut at 30°",
+     "alt": "Pyramid with base 50 mm and height 70 mm. The cutting line crosses the axis 25 mm above the base at 30 degrees. The hatched section in the plan and the true shape are both trapeziums; the true shape is longer."
+    }
+   ],
+   "care": "Read this first: Only the teacher cuts, on a firm board and away from the body, before or in front of the class. Yam or carrot used here with chalk is not eaten afterwards."
+  },
+  {
+   "id": "s2-technical-drawing-2-06",
+   "term": 2,
+   "week": 6,
+   "topic": "Sections of Solids",
+   "subtopic": "Cutting cylinders and cones",
+   "minutes": 80,
+   "covers": [],
+   "objectives": "By the end of the lesson, students should be able to:\n1. divide a cylinder and a cone into generators.\n2. construct the true shape of a slanting section of a cylinder.\n3. find points of a cone section with level cuts.\n4. name the section from the direction of the cut.",
+   "materials": "Drawing instruments, A4 paper, a clear plastic bottle with coloured water, a paper cone, thread.",
+   "previous_knowledge": "Students can draw the true shape of the section of a prism. They know the ellipse and the names of the conic sections.",
+   "introduction": "Half fill a clear bottle with coloured water. Upright, the surface is a circle. Lean it: the surface grows long. \"The water is our cutting plane, always level. Which measure of the surface changes, and which never?\" The width stays as wide as the bottle. Only the length grows. With this we already know the result of the first drawing.",
+   "presentation": "Step 1: A round body has no edges. So we draw some: straight lines on the surface, called generators. Twelve are enough. A cylinder is then treated like a prism with twelve sides, only that the points are joined with a curve.\n\nStep 2: Cylinder. Diameter 50 mm, cut at 45° through the axis 32 mm above the base. Draw Figure 1.\n1. Plan: circle with twelve parts, 0 to 11.\n2. Uprights from the plan to the cutting line. Each upright serves two points, one in front and one behind.\n3. From every point on the cut draw a line square to it.\n4. Draw a centre line parallel to the cut. From the plan take the distance of each point from the level centre line and set it off on both sides.\n5. Join the twelve points: an ellipse.\nMajor axis 50 ÷ cos 45° = 70.7 mm, minor axis 50 mm.\nIn the plan the section is again the circle, hatched.\nEnd of the first period.\n\nStep 3: Cone, the idea. Cut a cone level: the cut is a circle, and in the plan it is drawn with compasses. So every height gives us one easy circle. A point of the slanting section at this height lies on this circle. This is the method of level cuts.\n\nStep 4: Cone, the drawing. Base 70 mm, height 80 mm, cut at 30° through the axis 30 mm above the base. Draw Figure 2.\n1. Elevation, plan and cutting line. The ends of the cut on the sides of the cone give the first two points on the centre line of the plan.\n2. Choose a level line, for example through P′. Its half length in the elevation is the radius of the circle: 35 × 50 ÷ 80 = 21.9 mm.\n3. Draw this circle in the plan. The upright from P′ cuts it in two points P.\n4. Repeat with four or five other heights between the ends of the cut.\n5. Join the points in the plan. Then construct the true shape as before: lines square to the cut, widths from the plan.\nThe true shape is an ellipse, about 54 mm long and 45 mm wide.\nCommon fault: the radius is measured from the axis to the cutting line. It must reach to the SIDE of the cone.\n\nStep 5: Other cuts. Ask quickly, students answer from the clay cone of last term: parallel to the side? (Parabola.) Parallel to the axis? (Hyperbola.) Through the tip? (Triangle.) The same level cuts work for all of them. Cylinder: parallel to the axis gives a rectangle.\n\nBoard summary:\nGenerator: straight line on a curved surface\nCylinder, slanting cut (Figure 1): twelve generators; true shape is an ellipse\nMinor axis = diameter 50 mm; major axis = 50 ÷ cos 45° = 70.7 mm\nCylinder cut parallel to the axis: rectangle\nCone (Figure 2): level cuts are circles; radius = half length of the level line from axis to side\nThe upright from the cutting line meets this circle in two points of the section\nTrue shape: lines square to the cut, widths from the plan",
+   "evaluation": "1. What is a generator?\n2. A cylinder of 40 mm diameter is cut at 60° to its base. Give both axes of the section.\n3. Why do we use level cuts for the cone?\n4. A cone has a base radius of 40 mm and a height of 80 mm. What is the radius of the level cut 20 mm above the base?\n5. How many points of the section does one level cut usually give?\n6. Which section comes from a cut parallel to the axis of a cylinder?\nAnswers:\n1. A straight line on a curved surface, from base to top or tip.\n2. 40 mm and 40 ÷ cos 60° = 80 mm.\n3. They are circles in the plan and easy to draw.\n4. 40 × 60 ÷ 80 = 30 mm.\n5. Two.\n6. A rectangle.",
+   "conclusion": "Lean the bottle again and stop at about 45°. Students say the length of the water surface if the bottle is 7 cm wide. (About 9.9 cm.)",
+   "assignment": "1. Construct the true shape of a cylinder of 42 mm diameter cut at 30°.\n2. A cone, base 60 mm, height 70 mm, is cut parallel to its axis, 10 mm from it. Find five points of the curve seen from the front of the cut.\n3. Fill a bottle half with water, lean it, and measure width and length of the surface. Compare with the rule.\nAnswers:\n1. 42 mm wide and 42 ÷ cos 30° = 48.5 mm long.\n2. The highest point is 70 × 20 ÷ 30 = 46.7 mm above the base; the base points are 2 × √(900 - 100) = 56.6 mm apart.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Cylinder cut at 45°",
+     "alt": "A cylinder of 50 mm diameter. The plan is divided into twelve parts; uprights carry them to the cutting line. From there lines square to the cut and the widths from the plan give the true shape, an ellipse 70.7 mm long and 50 mm wide."
+    },
+    {
+     "n": 2,
+     "title": "Cone cut at 30°",
+     "alt": "Cone with 70 mm base and 80 mm height. A level cut through P with a dash is a circle in the plan; it gives the two points P of the section. More level cuts give the whole ellipse in the plan. The true shape is drawn square to the cutting line."
+    }
+   ],
+   "care": "Read this first: Use a plastic bottle, not glass, with clean coloured water, and pour the water away afterwards. Only you cut the paper cone if a blade is used."
+  },
+  {
+   "id": "s2-technical-drawing-2-07",
+   "term": 2,
+   "week": 7,
+   "topic": "Development of Surfaces",
+   "subtopic": "Parallel line method: prisms and square ducts",
+   "minutes": 80,
+   "covers": [],
+   "objectives": "By the end of the lesson, students should be able to:\n1. explain what a development is and who needs it.\n2. develop the side faces of a cut prism.\n3. draw the pattern of a square duct elbow.\n4. add laps where parts are joined.",
+   "materials": "Drawing instruments, stiff paper or card, scissors, glue, an empty milk or juice carton.",
+   "previous_knowledge": "Students can draw the cut six-sided prism of the lesson on sections.",
+   "introduction": "Open an empty carton carefully along its glued seam and lay it flat. \"This flat piece was cut out before anybody folded it. How did the maker know its shape?\" Students find the lap for the glue, the fold lines and the lids. \"Tinsmith, tailor and carton maker have the same question: which flat piece gives this body?\"",
+   "presentation": "Step 1: What a development is. The surface of a solid laid flat, every face in its TRUE size. So before we begin we ask of every line: is it true in my views? For an upright prism the upright edges are true in the elevation and the sides of the base are true in the plan. All edges are parallel; therefore we speak of the parallel line method.\n\nStep 2: The cut prism. Side 25 mm, edges 20, 32.5, 57.5 and 70 mm. Draw Figure 1.\n1. Elevation at the left. Number the edges, begin at the SHORTEST edge. There the seam is made: short seam, little solder.\n2. Lengthen the base line. This is the stretch-out line. Set off the way round the base: 6 × 25 = 150 mm.\n3. Erect uprights and number them 1, 2, 3, 4, 5, 6, 1.\n4. Carry the heights over with level lines, number to number.\n5. Join the points with straight lines.\nCheck: first and last edge must be equal, 20 mm.\nIf the whole body is wanted, add the base (hexagon) to one side of the stretch-out line and the true shape of the section to the slanting edge of one face.\n\nStep 3: Laps. Where two edges meet, paper needs a lap for glue and sheet metal a lap for solder or a fold. Draw it 5 to 8 mm wide with slanting ends, outside the pattern line. Cut lines full, fold lines thin.\nEnd of the first period.\n\nStep 4: Elbow of a square duct. Ducts for air in kitchens and halls turn round corners. 30 mm square, two pieces, joined on a slanting line at 45°. Draw Figure 2.\nPiece 1: the outside is 60 mm, the inside 30 mm high. The stretch-out line is 4 × 30 = 120 mm.\nOrder of the faces: front, outside, back, inside. The front rises from 30 to 60 mm, the outside is 60 mm all over, the back falls from 60 to 30 mm and the inside is 30 mm all over. So the seam lies at a short edge, as in Step 2.\nPiece 2 has the same pattern. Ask: \"How could we cut both pieces from one strip with little waste?\" (Turn the second pattern upside down; the slanting edges fit together.)\n\nStep 5: Make it. Groups of four: two draw piece 1, two draw piece 2 on stiff paper, add laps, cut, fold and glue. Test with the try square: the elbow must turn exactly 90°. Scissors point down when somebody walks.\n\nBoard summary:\nDevelopment: surface laid flat in true size\nParallel line method: for prisms and cylinders\nStretch-out line = way round the base; 6 × 25 = 150 mm\nHeights are carried from the elevation, number to number (Figure 1)\nBegin at the shortest edge: short seam\nLaps 5 to 8 mm outside the pattern\nSquare elbow (Figure 2): four strips of 30 mm; outside 60 mm, inside 30 mm\nFirst and last edge of a pattern are equal: they become one edge",
+   "evaluation": "1. What is a development?\n2. Which lengths may be taken from the elevation of an upright prism?\n3. How long is the stretch-out line of a prism with a five-sided base of 18 mm side?\n4. Why is the seam placed at the shortest edge?\n5. Which two edges of the pattern must be equal, and why?\n6. What is the lap for?\nAnswers:\n1. The surface of a body laid flat with every face in true size.\n2. The heights of the upright edges.\n3. 5 × 18 = 90 mm.\n4. The joint is shorter and needs less solder or glue.\n5. The first and the last; they become the same edge.\n6. For the joint: glue, solder or fold.",
+   "conclusion": "Hold a finished elbow beside its flat pattern. Students point with a finger to the same edge on both, three times.",
+   "assignment": "1. Develop a square prism, base 30 mm, height 60 mm, cut by a plane at 45° through one upper edge.\n2. Draw the pattern of a box 60 × 40 × 20 mm without lid, with laps, and make it from stiff paper.\n3. Calculate the area of paper needed for the four side faces of Figure 2, piece 1.\nAnswers:\n1. Heights 60, 60, 30, 30 mm; stretch-out line 120 mm.\n3. 30 × 30 + 30 × 60 + 2 × 30 × 45 = 5400 mm².",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Development of the cut six-sided prism",
+     "alt": "Left the elevation of the cut prism with edges 1 to 4. Right its side faces, laid flat: six strips of 25 mm. Level lines carry the heights 20, 32.5, 57.5 and 70 mm from the elevation to the edges."
+    },
+    {
+     "n": 2,
+     "title": "Elbow of a square duct and the pattern of one piece",
+     "alt": "Left the front view of a right-angled elbow of 30 mm square duct, joined on a slanting line. Right the pattern of piece 1: four strips of 30 mm. The front rises from 30 to 60 mm, the outside is 60 mm high, the back falls to 30 mm, the inside is 30 mm high. The seam lies at a short edge."
+    }
+   ],
+   "care": "Read this first: Students cut card with scissors. Nobody walks about with open scissors, and scissors are handed over with the handle first. Sheet metal has sharp edges: show it only from your own hand."
+  },
+  {
+   "id": "s2-technical-drawing-2-08",
+   "term": 2,
+   "week": 8,
+   "topic": "Development of Surfaces",
+   "subtopic": "Cylinders and pipe elbows",
+   "minutes": 80,
+   "covers": [],
+   "objectives": "By the end of the lesson, students should be able to:\n1. calculate the stretch-out line of a pipe.\n2. develop a cylinder cut on the slant.\n3. explain how elbows of two and three pieces are cut.\n4. check a pattern by rolling it.",
+   "materials": "Drawing instruments, stiff paper, scissors, tape, two paper tubes, a tin with a paper label.",
+   "previous_knowledge": "Students can develop prisms and find points of a cut cylinder with twelve generators.",
+   "introduction": "Take the paper label off a tin. A rectangle! \"How long is it, if I know only the diameter?\" Now cut a paper tube slanting with scissors and ask: \"If I open this tube, what line does the edge make?\" Vote with hands: straight, zigzag, or wave. Open it. It is a wave.",
+   "presentation": "Step 1: Length of the pattern. Way round = π × diameter. 42 × 22/7 = 132 mm. If the pipe is made of thick metal, take the diameter to the middle of the metal. For our paper the thickness does not matter.\n\nStep 2: Cut cylinder. Diameter 42 mm, cut at 45°, shortest side 18 mm, longest 18 + 42 = 60 mm. Draw Figure 1.\n1. Elevation. Draw half the circle under it and divide it into six parts, 0 to 6. Half a circle is enough: the back is the same as the front.\n2. Uprights from the marks to the cutting line.\n3. Stretch-out line of 132 mm, divided into twelve parts of 11 mm. Number 0, 1, 2 up to 12.\n4. Level lines carry the heights over: mark 1 also serves 11, mark 2 serves 10, and so on.\n5. Join with a smooth curve. At 0, 6 and 12 the curve is level for a moment, it has no corner there.\nHeights to check: 18; 20.8; 28.5; 39; 49.5; 57.2; 60 mm.\nDo not measure the twelfth on the circle with dividers; the chord is shorter than the arc (10.9 instead of 11 mm). Over twelve parts more than 1 mm is lost.\nEnd of the first period.\n\nStep 3: Elbow of two pieces. Draw Figure 2, left. A pipe turns by 90°. Both pipes are cut at half of it, 45°. Pattern: the one we have just drawn, twice. One is turned round, so both waves fit into each other on one sheet.\nTest: roll two patterns, tape them and put them together. If they do not meet at 90°, the cut was not 45°.\n\nStep 4: Three pieces are better. Air, smoke or water dislikes sharp corners. Draw Figure 2, right. The centre O of the bend lies outside. The quarter turn is divided: end piece one part, middle piece two parts, end piece one part, together four. 90 ÷ 4 = 22.5°. So every cut leans 22.5° to a straight cut. The middle piece is cut on both sides.\nGeneral rule: with n pieces there are 2 × n - 2 parts. Four pieces: 6 parts of 15°.\n\nStep 5: Practice. Each student develops one pipe of 35 mm diameter (110 mm), shortest side 15 mm, cut at 45°. Partners join their pipes to an elbow. Seams go on the short side, so the seam does not lie on the outside of the bend.\n\nBoard summary:\nStretch-out line = π × diameter; 42 × 22/7 = 132 mm\nHalf circle in six parts, line in twelve parts of 11 mm\nHeights by level lines; the edge becomes a smooth wave (Figure 1)\nCalculate the length, do not step chords\nTwo-piece elbow of 90°: cuts at 45°\nThree-piece elbow: 90° ÷ 4 = 22.5° (Figure 2)\nn pieces: 2 × n - 2 parts\nMark 1 has the same height as 11, mark 2 the same as 10\nSeam on the shortest side",
+   "evaluation": "1. How long is the pattern of a pipe of 70 mm diameter? Use 22/7.\n2. A pipe of 42 mm diameter is cut at 45°. Its shortest side is 25 mm. How long is the longest?\n3. Why is half a circle under the elevation enough?\n4. Why must the twelfth parts not be stepped off as chords?\n5. By which angle are the cuts of a three-piece elbow of 90° inclined?\n6. How many parts has the quarter turn for an elbow of five pieces, and how large is each?\nAnswers:\n1. 70 × 22/7 = 220 mm.\n2. 25 + 42 = 67 mm.\n3. The front and the back half have the same heights.\n4. The chord is shorter than the arc; the pattern would become too short.\n5. 22.5°.\n6. 2 × 5 - 2 = 8 parts; 90 ÷ 8 = 11.25°.",
+   "conclusion": "Roll the pattern of a student and stand it on the desk against a set square of 45°. If no light shines through, the wave is right.",
+   "assignment": "1. Develop a pipe of 28 mm diameter, longest side 50 mm, cut at 45°.\n2. Develop the middle piece of a three-piece elbow for a pipe of 42 mm diameter; its middle line is 40 mm long. Both ends lean 22.5°.\n3. Look for a gutter, a stove pipe or an exhaust pipe with a bend. Sketch it and count its pieces.\nAnswers:\n1. Pattern 88 mm long; shortest side 50 - 28 = 22 mm.\n2. The half difference at each end is 21 × tan 22.5° = 8.7 mm; longest side 57.4 mm, shortest 22.6 mm.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Development of a cylinder cut at 45°",
+     "alt": "Left the elevation of a pipe of 42 mm diameter, 18 mm high on the short and 60 mm on the long side, with half the end circle in six parts. Right the rectangle of 132 mm with twelve uprights; level lines carry the heights over; the top is a wave."
+    },
+    {
+     "n": 2,
+     "title": "Pipe elbows of two and of three pieces",
+     "alt": "Left a right-angled elbow of two pipes, both cut at 45 degrees. Right a softer bend of three pieces about the centre O. The end pieces are cut at 22.5 degrees, the middle piece is twice as wide as an end piece."
+    }
+   ],
+   "care": "Read this first: Students cut and roll paper pipes. Scissors stay on the desk when they are not used. Do not let students cut tins or metal pipes: the edges are sharp."
+  },
+  {
+   "id": "s2-technical-drawing-2-09",
+   "term": 2,
+   "week": 9,
+   "topic": "Development of Surfaces",
+   "subtopic": "Radial line method: pyramids",
+   "minutes": 80,
+   "covers": [],
+   "objectives": "By the end of the lesson, students should be able to:\n1. find the true length of the slant edge of a pyramid.\n2. develop a square pyramid with its base.\n3. develop a pyramid that is cut on the slant.\n4. explain why slant lengths may not be taken from the elevation.",
+   "materials": "Drawing instruments, stiff paper, scissors, glue, a paper pyramid.",
+   "previous_knowledge": "Students can find a true length by turning the plan.",
+   "introduction": "A student wants to make a paper tent, a pyramid with a base of 40 mm and a height of 60 mm. He takes the side of the triangle from the elevation, draws four triangles, folds, and the tent is only 57 mm high. \"Who stole 3 mm?\" Let the class think. The side seen in the elevation is the middle line of a face, not an edge.",
+   "presentation": "Step 1: The thief. Hold the paper pyramid. Point to three different lengths: height (60 mm, inside), middle line of a face (√(60² + 20²) = 63.2 mm) and slant edge. The corner of the base is 20 × √2 = 28.3 mm from the middle. Slant edge: √(60² + 28.3²) = √4400 = 66.3 mm. Only this length may be used for the arc.\n\nStep 2: By drawing. Draw Figure 1, left part.\n1. Elevation and plan; the diagonals are the edges in the plan.\n2. Turn half a diagonal until it is parallel to XY.\n3. Go up to XY and join with the tip. This line is the true slant edge, 66.3 mm.\n\nStep 3: The radial method. All edges run to one point V, like the rays of a wheel. Right part of Figure 1.\n1. Arc about V with 66.3 mm.\n2. Step off the side of the base, 40 mm, four times as chords. Chords are right here, because the base has straight sides.\n3. Join the marks with each other and with V: four equal triangles.\n4. Add the square to one side.\nLaps on one end edge and on three sides of the square.\nEnd of the first period.\n\nStep 4: Cut on the slant. The cut leaves the left edges 18 mm high and the right edges 30 mm high. Draw Figure 2.\n1. Draw the whole development with thin lines first.\n2. In the elevation carry the two heights LEVEL to the true edge. A level line keeps the height, and equal heights cut off equal parts of all slant edges.\n3. Measure on the true edge from below: 19.9 and 33.2 mm.\nCheck: 66.33 × 18 ÷ 60 = 19.9 and 66.33 × 30 ÷ 60 = 33.2 (rounded).\n4. Set them off on the rays: edges 1 and 4 (left) 19.9 mm, edges 2 and 3 (right) 33.2 mm.\n5. Join and line in. The seam is at edge 1, a short one.\nFor a level cut all four edges get the same length: a frustum, like a lamp shade or a hopper for grain.\n\nStep 5: Make and judge. Each student makes the pyramid of Figure 1 from stiff paper. Two tests: does it close without a gap, and is it 60 mm high? Measure with a set square standing beside it. Who gets 57 mm meets the thief again.\n\nBoard summary:\nThree lengths: height 60; middle line of a face 63.2; slant edge 66.3 mm\nTrue slant edge: turn half the diagonal, go up to XY, join with the tip (Figure 1)\nRadial line method: arc about V with the true edge; sides of the base as chords; join to V\nCut pyramid (Figure 2): whole development first; heights level to the true edge; shortened edges on the rays\nLevel cut: frustum, all edges equally long\nNever take the slant edge directly from the elevation",
+   "evaluation": "1. Which length is the radius of the arc in the development of a pyramid?\n2. Calculate the slant edge of a square pyramid with base 60 mm and height 70 mm.\n3. Why may the sides of the base be stepped off as chords?\n4. Why are the heights of the cut carried level to the true edge?\n5. The slant edge is 80 mm. A level cut lies at one quarter of the height from below. How long are the remaining pieces of the edges?\n6. What is the name of a pyramid without its top?\nAnswers:\n1. The true length of the slant edge.\n2. Half diagonal 30 × √2 = 42.4 mm; √(4900 + 1800) = 81.9 mm.\n3. They are straight lines in the solid too.\n4. Points at the same height divide all slant edges in the same ratio, and only the true edge shows real lengths.\n5. 80 ÷ 4 = 20 mm.\n6. A frustum.",
+   "conclusion": "Three students explain with the paper model in one sentence each: height, middle line, edge.",
+   "assignment": "1. Develop a six-sided pyramid, side of base 20 mm, height 60 mm.\n2. Develop the frustum that is left when the pyramid of Figure 1 is cut level 30 mm above the base.\n3. Design a small lamp shade or gift box from task 2 and make it from paper with laps.\nAnswers:\n1. Slant edge √(3600 + 400) = 63.2 mm; six chords of 20 mm.\n2. Outer arc 66.3 mm, inner arc 33.2 mm; sides 40 and 20 mm.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "True slant edge and development of a square pyramid",
+     "alt": "Left elevation and plan of a pyramid with 40 mm base and 60 mm height. A slant edge is turned in the plan; the red line in the elevation is its true length, 66.3 mm. Right four triangles on an arc of 66.3 mm about V, with the square base."
+    },
+    {
+     "n": 2,
+     "title": "Development of a pyramid cut on the slant",
+     "alt": "Left the elevation. The cutting line meets the edges on the left 18 mm and on the right 30 mm above the base. Both heights are carried level to the red true edge. Right the four faces with the shortened edges of 19.9 and 33.2 mm."
+    }
+   ],
+   "care": "Read this first: Students cut card with scissors. Scissors stay on the desk when they are not used and are handed over with the handle first."
+  },
+  {
+   "id": "s2-technical-drawing-2-10",
+   "term": 2,
+   "week": 10,
+   "topic": "Development of Surfaces",
+   "subtopic": "Cones and cut cones",
+   "minutes": 80,
+   "covers": [],
+   "objectives": "By the end of the lesson, students should be able to:\n1. calculate the slant side and the sector angle of a cone.\n2. develop a cone and a frustum of a cone.\n3. develop a cone cut on the slant.\n4. compare the sector angle by sum and by stepping.",
+   "materials": "Drawing instruments, protractor, stiff paper, scissors, tape, a paper cup or a cone for groundnuts.",
+   "previous_knowledge": "Students know the radial line method for pyramids and generators on a cone.",
+   "introduction": "Take a sheet of paper and roll the cone in which a trader sells groundnuts. \"I have only a circle of paper with a piece missing. What decides whether the cone becomes tall and thin or flat and wide?\" Give out circles; students cut out a small, a middle and a large piece and compare. The more is missing, the steeper the cone. \"And how large must the piece be for exactly this cone?\"",
+   "presentation": "Step 1: Two sums. Base radius r = 30 mm, height h = 72 mm.\nSlant side s = √(72² + 30²) = √(5184 + 900) = √6084 = 78 mm.\nThe arc of the sector must be as long as the base circle. The full circle with radius s is s ÷ r times too long, so\nangle = 360 × r ÷ s = 360 × 30 ÷ 78 = 138.5°.\nHere no π is needed. A cone has no edges, so its outer line in the elevation is true: it is already parallel to the VP.\n\nStep 2: Draw it. Draw Figure 1.\n1. Elevation with half the base circle in six parts.\n2. Arc about V with 78 mm.\n3. Measure 138.5° with the protractor, or step the twelfth part of the base circle twelve times along the arc. Stepping loses a little, the sum is better.\n4. Divide the sector into twelve rays, 0 to 12.\n5. Lap on one side.\n\nStep 3: Frustum. If a level cut takes the tip away, one more arc about V does the work. Cut 48 mm above the base: 24 mm of 72 mm are missing, one third. Inner radius 78 ÷ 3 = 26 mm. The pattern of a bucket or a paper cup has this shape.\nEnd of the first period.\n\nStep 4: Cut on the slant. The cutting line crosses the axis 30 mm above the base and rises to the right. Draw Figure 2.\n1. Whole development in thin lines with twelve rays.\n2. In the elevation draw the generators 0 to 6 from the half circle to the tip.\n3. Each generator is cut at some height. Carry this point LEVEL to the outer side of the cone, the only true line. Measure from the tip to there.\n4. Set off this length from V on the ray with the same number. 1 also serves 11, 2 serves 10, and so on.\n5. Join with a smooth curve.\nValues from V: ray 0 about 57.5 mm, ray 3 about 45.5 mm, ray 6 about 37.7 mm.\nTypical fault: the length is measured along the generator in the elevation. Only generators 0 and 6 are true there; the others look too short.\n\nStep 5: Practice. Groups make one cone each: r = 30 mm with s = 60, 72 and 90 mm. Before drawing they calculate the angles: 180°, 150° and 120°. They stand the three cones in a row and see: a smaller sector gives a steeper cone.\n\nBoard summary:\ns = √(h² + r²); here √(5184 + 900) = 78 mm\nSector angle = 360° × r ÷ s; 360 × 30 ÷ 78 = 138.5°\nDevelopment of a cone: sector with radius s (Figure 1)\nFrustum: second arc about V with the slant side of the missing tip\nSlanting cut (Figure 2): twelve generators; carry the cut points level to the outer side; set off from V on the rays\nOnly the outer line of the cone is true in the elevation",
+   "evaluation": "1. Which line of a cone is the radius of its development?\n2. A cone has r = 20 mm and s = 80 mm. Calculate the sector angle.\n3. Calculate s for r = 21 mm and h = 28 mm.\n4. A sector is a half circle of 70 mm radius. What is the base radius of the cone?\n5. Why are the cut points carried to the outer side of the elevation?\n6. How many arcs has the pattern of a frustum of a cone?\nAnswers:\n1. The slant side.\n2. 360 × 20 ÷ 80 = 90°.\n3. √(441 + 784) = 35 mm.\n4. 180 ÷ 360 × 70 = 35 mm.\n5. Only there generators appear in true length.\n6. Two, with the same centre.",
+   "conclusion": "Take the first groundnut cone, open it and lay it on the board. Students estimate its angle, then one student measures it.",
+   "assignment": "1. Develop a cone with 50 mm base diameter and 60 mm height.\n2. Draw the pattern of a cup: upper diameter 60 mm, lower diameter 40 mm, slant side 80 mm. Hint: first find the full cone.\n3. Make the cup of task 2 from paper with a lap. Test how high it is.\nAnswers:\n1. s = 65 mm; angle 360 × 25 ÷ 65 = 138.5°.\n2. Full cone: s = 80 × 30 ÷ 10 = 240 mm, inner radius 160 mm, angle 360 × 30 ÷ 240 = 45°.\n3. √(80² - 10²) = 79.4 mm.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Development of a cone",
+     "alt": "Left a cone with 60 mm base and 72 mm height; its slant side is 78 mm. Half the base circle is divided into six parts. Right a sector of radius 78 mm with an angle of 138.5 degrees; its arc carries twelve of these parts."
+    },
+    {
+     "n": 2,
+     "title": "Development of a cone cut on the slant",
+     "alt": "Left the elevation with six generators and the cutting line. The cut points are carried level to the right side, drawn red, where lengths are true. Right the sector; the lengths from V to the cut are set off on the rays and joined to a wave."
+    }
+   ],
+   "care": "Read this first: Students cut paper cones. Scissors stay on the desk when they are not used and are handed over with the handle first."
+  },
+  {
+   "id": "s2-technical-drawing-3-01",
+   "term": 3,
+   "week": 1,
+   "topic": "Development of Surfaces",
+   "subtopic": "Triangulation: from a square to a round pipe",
+   "minutes": 80,
+   "covers": [],
+   "objectives": "By the end of the lesson, students should be able to:\n1. explain when triangulation is needed.\n2. find true lengths with one right-angled triangle.\n3. develop half of a transition piece from square to round.\n4. check the pattern with two tests.",
+   "materials": "Drawing instruments, stiff paper, scissors, tape, a cup and a small square box.",
+   "previous_knowledge": "Students develop prisms and cylinders with parallel lines, pyramids and cones with radial lines.",
+   "introduction": "Put the cup upside down on the square box. \"A grain mill has a square hopper above and a round pipe below. Build me the piece between them.\" Students try with a sheet of paper round both. It is neither prism nor cone: its lines are not parallel and do not run to one point. \"Two methods, and both fail. What is the one flat shape that can never be bent out of shape?\" (The triangle.)",
+   "presentation": "Step 1: The idea. Three sticks give only one triangle. So we divide any surface into triangles, find the true lengths of all sides and lay triangle beside triangle on the paper. This is triangulation. The more triangles on the curved parts, the better the pattern.\n\nStep 2: The views. Square base 60 mm, round top 40 mm, height 40 mm, both on one axis. Draw Figure 1.\n1. Elevation and plan. Divide the circle into twelve parts.\n2. Join each corner with the four nearest points: A with 0, 1, 2 and 3.\n3. So the surface has four large flat triangles, one on each side of the square, and in every corner three narrow ones.\nBecause of the symmetry all corners are equal, and A1 = A2, A0 = A3. Only two lengths must be found.\n\nStep 3: True lengths. A line has a plan length and a height. Put both at right angles; the long side is the true length. (It is the turning of last term, without the arcs.)\nA1: plan 23.7, height 40: √(23.7² + 40²) = 46.5 mm.\nA0: plan 31.6, height 40: √(31.6² + 40²) = 51.0 mm.\nThe side AB lies in the base: true in the plan, 60 mm. The parts of the circle are true in the plan too; the chord measures about 10.4 mm.\nEnd of the first period.\n\nStep 4: Lay the pattern. Draw Figure 2.\n1. AB = 60 mm. Arcs of 51.0 from A and B meet at 3.\n2. From 3 an arc of 10.4, from A an arc of 46.5: point 2. From 2 again 10.4 and from A 46.5: point 1. Then 10.4 and 51.0: point 0.\n3. The seam is in the middle of a side: from A an arc of 30 mm, from 0 an arc of √(10² + 40²) = 41.2 mm: point M.\n4. The same on the right side to N.\nAlways keep two compasses set, one at 10.4 and one at 46.5.\n\nStep 5: Two tests. The angle at M must be 90°, because the seam runs down the middle of a flat face. The curve 0 to 6 must be smooth. Then students cut two halves with a lap, tape them and set the cup on top. The full pattern is drawn in the same way on larger paper.\n\nBoard summary:\nTriangulation: surfaces that are neither prism nor cone are divided into triangles\nTransition piece (Figure 1): each corner joined with four points of the circle; four large and twelve narrow triangles\nTrue length = long side of a right-angled triangle with plan length and height\nA1: √(23.7² + 40²) = 46.5 mm; A0: √(31.6² + 40²) = 51.0 mm\nPattern (Figure 2): begin with AB3, then triangle by triangle with arcs\nSeam in the middle of a flat side; test: 90° at M\nUses: hoppers, hoods, air ducts",
+   "evaluation": "1. Why is the triangle used and not a square?\n2. How many large flat triangles has the piece in Figure 1?\n3. A line has a plan length of 30 mm and a height of 40 mm. What is its true length?\n4. Which lines are already true in the plan?\n5. Where is the seam and which angle must be found there?\n6. Why are only two slant lengths needed for the corner at A?\nAnswers:\n1. Its shape is fixed by its three sides; it cannot be pushed out of shape.\n2. Four.\n3. √(900 + 1600) = 50 mm.\n4. The sides of the square and the parts of the circle, because they are level.\n5. In the middle of a side of the square; 90°.\n6. The piece is symmetrical: A1 = A2 and A0 = A3.",
+   "conclusion": "Name five bodies; students answer with \"parallel\", \"radial\" or \"triangles\": tin, bucket, gutter, hopper from square to round, tent. (Parallel, radial, parallel, triangles, radial.)",
+   "assignment": "1. Draw the half pattern of a transition piece: square 50 mm, circle 30 mm, height 30 mm.\n2. Calculate the true lengths of task 1 first.\n3. Find one transition piece in the neighbourhood (kitchen hood, mill, lorry) and sketch it.\nAnswers:\n2. Plan lengths: √(10² + 25²) = 26.9 mm and √(12.01² + 17.5²) = 21.2 mm; true lengths 40.3 and 36.7 mm.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "From a square to a round pipe: views and true lengths",
+     "alt": "Left elevation and plan of a piece with a square base of 60 mm and a round top of 40 mm, 40 mm high. Lines join each corner with four points of the circle. Right a triangle with the height 40 mm and the plan lengths 23.7 and 31.6 mm gives the true lengths 46.5 and 51.0 mm."
+    },
+    {
+     "n": 2,
+     "title": "Half of the pattern",
+     "alt": "Triangle AB3 with the side AB of 60 mm stands in the middle. To its left and right three narrow triangles follow and at the ends a right-angled triangle down to M and N, the middles of the sides. The upper edge 0 to 6 becomes half of the round opening."
+    }
+   ],
+   "care": "Read this first: Students cut a paper pattern. Scissors are handed over with the handle first. Visit a mill only when it stands still and with the permission of the owner."
+  },
+  {
+   "id": "s2-technical-drawing-3-02",
+   "term": 3,
+   "week": 2,
+   "topic": "Intersection of Solids",
+   "subtopic": "Square prisms that meet at right angles",
+   "minutes": 80,
+   "covers": [],
+   "objectives": "By the end of the lesson, students should be able to:\n1. explain what the line of intersection is.\n2. find the points where the edges of one prism meet the faces of the other.\n3. draw the joint of two square prisms in three views.\n4. develop one arm of the joint.",
+   "materials": "Drawing instruments, two square card tubes, scissors, a clay or soap model cut by the teacher.",
+   "previous_knowledge": "Students can draw three views in first angle projection and develop prisms.",
+   "introduction": "Hold two square tubes so that one seems to run through the other. \"I want to push the thin one through the thick one, corner first. Which hole do I cut?\" Students draw their guess on the thick tube with a finger. Then: \"The edge finds the hole. We only have to ask where each edge meets a face.\"",
+   "presentation": "Step 1: The line of intersection. Where two surfaces meet, there is a line that belongs to both. On flat faces it is straight, on curved ones it is usually curved. For prisms we look for its corner points. Each one is the place where an EDGE of one solid goes through a FACE of the other, or where edge meets edge.\n\nStep 2: Read the task. Upright prism 60 mm over the corners, 72 mm high, turned by 45°. Level prism 36 mm over the corners, also turned by 45°. The axes meet at right angles, 36 mm above the base. Draw Figure 1, first without the joint.\nBegin with the views in which a prism is seen from its end: the plan for the upright one, the view from the left for the level one. In these views all its faces are only lines.\n\nStep 3: Find the points.\n1. Upper edge of the level prism: in the plan it lies on the centre line. It meets the upright prism at its corner, 30 mm from the axis. Point 1 in the front view: 30 mm out, 36 + 18 = 54 mm high.\n2. Front edge: in the plan it runs 18 mm in front of the centre line. There it meets the slanting face. The face leans 45°, so the point is 30 - 18 = 12 mm from the axis. An upright from the plan to the level of the edge gives point 2 in the front view.\n3. Lower edge: as 1, at 36 - 18 = 18 mm height: point 3.\nJoin 1, 2 and 3 with straight lines. On the other side the same picture mirrored.\nEnd of the first period.\n\nStep 4: Hidden or visible? The part of the joint at the back lies exactly behind the front part. Inside, the level prism is not drawn at all: the two bodies are one piece now. Many students draw its edges through; take them out.\n\nStep 5: Pattern of an arm. The arm ends 52 mm from the axis. Draw Figure 2.\n1. Side of the square: 18 × √2 = 25.5 mm, four strips.\n2. Length of the edges: upper and lower 52 - 30 = 22 mm, front and back 52 - 12 = 40 mm.\n3. Join the ends: a zigzag line.\nCut it from stiff paper, fold it and hold it against the corner of the thick tube. No light may come through.\n\nBoard summary:\nLine of intersection: belongs to both surfaces\nIts corners: edge of one solid through a face of the other\nStart with the views in which the faces are only lines\nFront view (Figure 1): point 1: 30 mm from the axis; point 2: 30 - 18 = 12 mm; point 3 like 1\nFlat faces: join with straight lines; number the points in all views\nInside the joint no edges are drawn\nArm (Figure 2): four strips of 25.5 mm, edges 22, 40, 22, 40 mm",
+   "evaluation": "1. What is a line of intersection?\n2. Which points do we look for when two prisms meet?\n3. In which view are the side faces of an upright prism seen as lines?\n4. The level prism is changed to 40 mm over the corners. How far from the axis is point 2?\n5. Why is the joint of two prisms made of straight lines?\n6. Which edges are not drawn at the joint?\nAnswers:\n1. The line that belongs to both surfaces where two solids meet.\n2. The points where edges of one go through faces or edges of the other.\n3. In the plan.\n4. 30 - 20 = 10 mm.\n5. Two flat faces meet in a straight line.\n6. The edges of the one prism inside the other.",
+   "conclusion": "Push the finished arm against the thick tube. Students compare the joint with their finger guess from the beginning.",
+   "assignment": "1. Draw the joint of two square prisms as in Figure 1 with 70 mm and 50 mm over the corners.\n2. Develop one arm of task 1 that ends 60 mm from the axis.\n3. Sketch the joint if both prisms have the same size. What do you notice at point 2?\nAnswers:\n1. Point 1 lies 35 mm, point 2 lies 10 mm from the axis.\n2. Strips of 25 × √2 = 35.4 mm; edges 25, 50, 25, 50 mm.\n3. Point 2 lies on the axis; the joint makes a V with straight lines to the middle.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Two square prisms that go through each other",
+     "alt": "Front view, plan and view from the left. The upright prism is turned by 45 degrees and measures 60 mm over the corners, the level prism 36 mm. Points 1, 2 and 3 of the joint lie on edges. In the front view the joint is made of straight lines."
+    },
+    {
+     "n": 2,
+     "title": "Pattern of one arm of the level prism",
+     "alt": "Four strips of 25.5 mm. The edges are in turn 22, 40, 22, 40 and 22 mm long, so the upper end is a zigzag line that fits round the corner of the upright prism."
+    }
+   ],
+   "care": "Read this first: Cut the clay or soap model yourself. Students use scissors only while they sit, and hand them over with the handle first."
+  },
+  {
+   "id": "s2-technical-drawing-3-03",
+   "term": 3,
+   "week": 3,
+   "topic": "Intersection of Solids",
+   "subtopic": "Cylinders that meet at right angles",
+   "minutes": 80,
+   "covers": [],
+   "objectives": "By the end of the lesson, students should be able to:\n1. construct the joint line of two unequal pipes.\n2. state how the joint of two equal pipes looks.\n3. calculate a point of the joint line.\n4. develop the smaller pipe.",
+   "materials": "Drawing instruments, two paper tubes of different size, stiff paper, scissors, tape.",
+   "previous_knowledge": "Students find joint points of prisms. They can divide the end of a pipe into twelve parts.",
+   "introduction": "Lay a water tap or a T-piece of pipe on the table and let the students feel the line where the branch enters. \"Is this line flat? Put a ruler on it.\" It is a line that runs over a hill. \"A welder must cut the branch so that it fits without a gap. One millimetre too much and the water comes out.\"",
+   "presentation": "Step 1: Edges for round bodies. Cylinders have no edges, so we give the small pipe twelve generators, as we did for sections. Each one is a straight line that goes into the big pipe somewhere. The plan shows where, because there the big pipe is only a circle.\n\nStep 2: The drawing. Upright pipe 60 mm, level pipe 40 mm, axes meet. Draw Figure 1.\n1. Front view, plan and view from the left, without the joint.\n2. In the view from the left the small pipe is a circle. Divide it into twelve parts: 0 at the front, 3 at the top, 6 at the back, 9 at the bottom.\n3. Carry the depth of points 0, 1, 2, 3 into the plan. There the generators meet the big circle.\n4. From these meeting points go up to the front view.\n5. From the points in the view from the left go level to the front view. Equal numbers meet.\n6. Join with a smooth curve. Points 11, 10 and 9 lie as 1, 2 and 3, only lower.\nEnd of the first period.\n\nStep 3: Check by sum. For a generator that lies y in front of the axis, the distance of the joint from the axis of the big pipe is √(30² - y²).\nPoint 3: y = 0: 30 mm. Point 0: y = 20: √(900 - 400) = 22.4 mm. Point 1: y = 20 × cos 30° = 17.3: √(900 - 300) = 24.5 mm.\nSo the curve goes 7.6 mm deep.\n\nStep 4: Equal and unequal. Draw Figure 2. If both pipes have the same diameter, the joint is seen as two straight lines at 45°, which meet on the axis. The thinner the branch, the flatter the curve. The curve always bends towards the axis of the THICKER pipe. Typical mistake: it is bent the wrong way. Look at the T-piece again.\n\nStep 5: Pattern of the branch. Its end is 64 mm from the axis. Draw Figure 3.\n1. Length π × 40 = 125.7 mm, twelve parts of 10.5 mm. The seam is at 3.\n2. Height of each generator: 64 minus the distance from Step 3: at 3 it is 64 - 30 = 34 mm, at 0 it is 64 - 22.4 = 41.6 mm, at 1 it is 39.5 mm, at 2 it is 35.7 mm.\n3. Join with a curve: a double wave with two hills.\nRoll it, tape it and hold it against the tube of 60 mm.\n\nBoard summary:\nJoint of two cylinders: twelve generators on the smaller pipe\nPlan: big pipe is a circle; there each generator ends\nUpright from the plan and level line from the end view meet in the front view (Figure 1)\nDistance from the axis = √(R² - y²); 0: 22.4 mm, 1: 24.5 mm, 3: 30 mm\nEqual pipes: straight lines at 45°; unequal: curve that bends towards the axis of the thicker pipe (Figure 2)\nPattern of the branch (Figure 3): 125.7 mm long, double wave, 34 to 41.6 mm high",
+   "evaluation": "1. On which pipe do we draw the generators?\n2. In which view is the big upright pipe only a circle?\n3. R = 50 mm, y = 30 mm. How far from the axis is the joint point?\n4. What does the joint of two equal pipes look like from the front?\n5. Towards which axis does the curve bend?\n6. How many hills has the edge of the pattern of the branch?\nAnswers:\n1. On the smaller pipe.\n2. In the plan.\n3. √(2500 - 900) = 40 mm.\n4. Two straight lines at 45° that meet on the axis.\n5. Towards the axis of the thicker pipe.\n6. Two.",
+   "conclusion": "Students run a finger over the joint of the T-piece once more and call \"hill\" and \"valley\". They compare it with their paper branch.",
+   "assignment": "1. Draw the joint of two pipes of 70 mm and 50 mm diameter, axes meeting at right angles.\n2. Develop the smaller pipe of task 1 if it ends 75 mm from the axis.\n3. Draw a T-piece of two pipes of 48 mm and explain why a carpenter can saw this joint with straight cuts.\nAnswers:\n1. The curve lies between 35 mm and √(1225 - 625) = 24.5 mm from the axis.\n2. Length about 157 mm; heights from 40 mm to 50.5 mm.\n3. The joint lies in two flat planes at 45°, so straight saw cuts fit.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "A small pipe enters a large one",
+     "alt": "Front view, plan and end view of an upright pipe of 60 mm and a level pipe of 40 mm. The end circle has twelve marks. From the plan uprights rise, from the end view level lines run across; equal numbers meet on the red joint line, a flat curve."
+    },
+    {
+     "n": 2,
+     "title": "The joint of equal and of unequal pipes",
+     "alt": "Left two pipes of the same diameter meet at a right angle: the joint is seen as two straight lines at 45 degrees. Right a thin pipe enters a thick one: the joint is a flat curve that bends towards the axis of the thick pipe."
+    },
+    {
+     "n": 3,
+     "title": "Pattern of the small pipe",
+     "alt": "A strip of 125.7 mm with twelve uprights numbered from 3 over 0, 9 and 6 back to 3. The upper edge is a double wave: 34 mm high at 3 and 9, 41.6 mm at 0 and 6."
+    }
+   ]
+  },
+  {
+   "id": "s2-technical-drawing-3-04",
+   "term": 3,
+   "week": 4,
+   "topic": "Intersection of Solids",
+   "subtopic": "A pipe that enters a cone: the method of level cuts",
+   "minutes": 80,
+   "covers": [],
+   "objectives": "By the end of the lesson, students should be able to:\n1. explain the method of level cuts.\n2. choose useful heights for the cuts.\n3. construct the joint of a cone and a level cylinder in two views.\n4. calculate the radius of the cone at a given height.",
+   "materials": "Drawing instruments, a paper cone, a paper tube, a ruler or card as cutting plane.",
+   "previous_knowledge": "Students know level cuts from the section of a cone. They can draw the joint of two pipes.",
+   "introduction": "Show a funnel or a filter vessel with a pipe on its side. \"The cone gets wider from line to line. Our generators from last week meet a wall that runs away. Is there a trick that gives us only circles and straight lines?\" Lay a level card against both models at one height: \"What does the card touch on the cone? What on the pipe?\"",
+   "presentation": "Step 1: One cut, two easy lines. A level plane cuts the upright cone in a circle and the level pipe in a strip with two parallel sides. Draw Figure 1, a picture of the level plane. Circle and strip meet in P and Q. P and Q lie on both bodies, so they are points of the joint. Every new height gives two more points.\n\nStep 2: Choose the heights. Cone: base 80 mm, height 90 mm. Pipe: 30 mm, axis 30 mm above the base. The joint lies between 15 and 45 mm height, so cuts elsewhere are useless. Good heights belong to the twelve parts of the pipe circle:\n15 (lowest), 17, 22.5, 30, 37.5, 43, 45 (highest).\nNow draw Figure 2 without the joint.\n\nStep 3: One cut in full, at height 37.5 mm.\n1. Level line through the front view and the view from the left.\n2. Radius of the cone at this height: 40 × (90 - 37.5) ÷ 90 = 23.3 mm. By drawing: from the axis to the side. Draw this circle in the plan.\n3. Half width of the pipe at this height: from the view from the left, 13 mm. Draw the two lines in the plan, 13 mm on both sides of the centre line.\n4. Circle and lines meet at P. An upright gives P′ on the level line.\nThe teacher draws this once in red chalk; the class says every step aloud before it is done.\nEnd of the first period.\n\nStep 4: All cuts. Groups share the heights: each student does two, then the values are compared.\nHighest point: radius 40 × 45 ÷ 90 = 20 mm. Lowest: 40 × 75 ÷ 90 = 33.3 mm. Both lie on the centre line of the plan.\nHeight 30: radius 26.7, half width 15: √(26.7² - 15²) = about 22 mm from the axis.\nJoin in the front view. In the plan the points above the axis of the pipe are visible, the points below are hidden: full line above, broken line below. The change is at height 30, on the outline of the pipe.\n\nStep 5: Look at the result. The joint is not symmetrical like that of two pipes: the lower part reaches further out. Ask: \"What would change if the cone were replaced by a pyramid?\" (The level cuts are squares, and the joint has corners.)\n\nBoard summary:\nMethod of level cuts: a level plane cuts the cone in a circle, the level pipe in a strip (Figure 1)\nWhere circle and strip meet: points P and Q of the joint\nHeights only between the lowest and the highest line of the pipe\nRadius of the cone at height z: 40 × (90 - z) ÷ 90; at 37.5 mm: 23.3 mm\nHalf width of the strip: from the end view (Figure 2)\nPlan: points above the pipe axis full, below broken",
+   "evaluation": "1. What is the level section of an upright cone?\n2. What is the level section of a level cylinder?\n3. A cone has a base radius of 60 mm and a height of 120 mm. What is its radius at a height of 40 mm?\n4. Why are cuts above 45 mm of no use in Figure 2?\n5. Which part of the joint is drawn broken in the plan?\n6. How many points does one level cut usually give?\nAnswers:\n1. A circle.\n2. A strip (rectangle) with two parallel sides.\n3. 60 × 80 ÷ 120 = 40 mm.\n4. They do not meet the pipe.\n5. The part below the axis of the pipe.\n6. Two.",
+   "conclusion": "Lay the card at a new height against the models. One student says the shape on the cone, one the shape on the pipe, a third points to P and Q.",
+   "assignment": "1. Construct the joint of a cone, base 90 mm, height 100 mm, with a pipe of 36 mm diameter whose axis is 35 mm above the base.\n2. Calculate for task 1 the radius of the cone at the highest and lowest line of the pipe.\n3. Write the five steps of one level cut in your own words.\nAnswers:\n2. Highest line 53 mm: 45 × 47 ÷ 100 = 21.15 mm; lowest line 17 mm: 45 × 83 ÷ 100 = 37.35 mm.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "What one level cut shows",
+     "alt": "A level plane with a circle, the cut through the cone, and a strip with parallel sides, the cut through the pipe. They meet in P and Q. Both are points of the joint."
+    },
+    {
+     "n": 2,
+     "title": "A pipe enters a cone",
+     "alt": "Front view, plan and end view. One level cut, drawn blue, gives a circle on the cone and two lines on the pipe; in the plan they meet at P. From P an upright leads to P with a dash in the front view. The red joint lines go through all such points."
+    }
+   ]
+  },
+  {
+   "id": "s2-technical-drawing-3-05",
+   "term": 3,
+   "week": 5,
+   "topic": "Sectional Views",
+   "subtopic": "Full section and the rules of hatching",
+   "minutes": 80,
+   "covers": [],
+   "objectives": "By the end of the lesson, students should be able to:\n1. explain why sectional views are drawn.\n2. draw a full section of a bearing block.\n3. mark a cutting plane in the plan.\n4. hatch according to three rules.",
+   "materials": "Drawing instruments, A4 paper, an avocado, orange or bread roll cut by the teacher, a hollow block model of card.",
+   "previous_knowledge": "Students cut geometrical solids with planes and know hidden lines.",
+   "introduction": "Draw on the board the front view of a block with many broken lines inside, all crossing. \"How many holes has it, and which is in front?\" Nobody can tell. The teacher cuts the orange in two halves: \"Now you see the inside. Nobody asks a question any more.\" In workshops the knife is only thought of, never used.",
+   "presentation": "Step 1: The idea. We think of a plane that cuts the part. The half between the eye and the plane is taken away, on this one view only. All other views stay complete. What the knife touched is hatched. What lies behind is drawn with full lines if it can be seen.\n\nStep 2: The part. Draw Figure 1. A bearing block: base 90 × 44 × 14 mm, on it a boss of 44 mm diameter up to a height of 50 mm, a bore of 24 mm through all, two bolt holes of 10 mm, 68 mm apart. Ask: \"Where does the knife meet metal? Where only air?\" Students point at the picture.\n\nStep 3: Section A-A. Draw Figure 2.\n1. Plan first. The cutting plane is a chain line along the middle, with thick ends, letters A and arrows in the direction of view.\n2. Draw the outline of the front view as usual.\n3. Draw the edges of the bore and the holes as FULL lines, because now they are visible.\n4. Hatch the metal: four areas, two small ones outside the bolt holes and two large ones beside the bore.\n5. Add the edges behind the cut: the upper and lower rim of the bore and of the holes are level lines across the openings.\n6. Write \"section A-A\" near the view.\nHidden lines are left out in a section unless something would be missed without them.\nEnd of the first period.\n\nStep 4: Rules of hatching. Draw Figure 3.\n1. One part: one direction, even spacing, 45°, thin lines. Also if the part is seen in several separate areas.\n2. Two parts that touch: opposite directions, or a different spacing.\n3. Very thin parts such as gaskets and sheets: black.\nIf the outline itself runs at 45°, choose 30° or 60°. A size number inside a hatched area gets a free space.\n\nStep 5: Find the fault. The teacher draws the section of a tube with three faults: hatching across the bore, broken lines for the bore, no line at the far rim. Pairs find them in two minutes. Then everybody finishes section A-A with sizes.\n\nBoard summary:\nSection: part cut in thought; the piece before the plane is taken away in this view only\nCutting plane: chain line with thick ends, letters, arrows of view\nHatched: only material that is cut; not hatched: holes and what lies behind\nEdges behind the cut: full lines; hidden lines are usually left out\nFigure 2: full section A-A of a bearing block\nHatching: 45°, thin, even; neighbouring parts in opposite directions; thin sheets black (Figure 3)\nAll other views show the whole part",
+   "evaluation": "1. What is the purpose of a sectional view?\n2. What do the arrows at the cutting plane show?\n3. Which areas of the bearing block are not hatched?\n4. How are two parts that touch distinguished?\n5. Is half of the block also missing in the plan of Figure 2? Give the reason.\n6. How is a gasket of 1 mm thickness shown in section?\nAnswers:\n1. To show the inside clearly without many hidden lines.\n2. The direction in which we look at the cut.\n3. The bore and the bolt holes.\n4. By hatching in opposite directions (or with different spacing).\n5. No; the part is cut only in thought, for this one view.\n6. As a black thick line.",
+   "conclusion": "Show the orange again: \"Peel, flesh, seeds: three parts, so how would you hatch?\" Accept every answer that uses different directions.",
+   "assignment": "1. Draw a full section and a plan of a round plate, 80 mm diameter and 16 mm thick, with a centre hole of 30 mm and four holes of 10 mm on a circle of 56 mm.\n2. Draw the section of a flat iron 60 × 10 mm lying on another one of the same size, with a gasket between them.\n3. Look at a cut loaf, a cut pipe or a cut log. Sketch the section with correct hatching.\nAnswers:\n1. The section through two of the holes shows the bore of 30 mm and beside it, 28 mm from the axis, the two holes of 10 mm, all white.\n2. The two irons are hatched in opposite directions, the gasket is black.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Bearing block cut in half",
+     "alt": "Picture of the back half of a bearing block. The front half has been taken away. The cut face is hatched; the bore in the middle and the two bolt holes in the base are not hatched, because the knife meets no material there."
+    },
+    {
+     "n": 2,
+     "title": "Full section of the bearing block",
+     "alt": "Above section A-A: hatched base and walls, white bore and holes, and the edges behind the cut as full lines. Below the plan with the cutting plane A-A as a chain line with thick ends; the arrows show the direction of view."
+    },
+    {
+     "n": 3,
+     "title": "Three rules of hatching",
+     "alt": "1: a single part is hatched in one direction with even spacing. 2: two parts that touch are hatched in opposite directions. 3: very thin parts, here a gasket between two plates, are filled in black."
+    }
+   ],
+   "care": "Read this first: Only the teacher cuts the fruit or roll, on a firm board. Fruit that has been handled in class is not eaten if hands and knife were not washed."
+  },
+  {
+   "id": "s2-technical-drawing-3-06",
+   "term": 3,
+   "week": 6,
+   "topic": "Sectional Views",
+   "subtopic": "Half section of round parts",
+   "minutes": 80,
+   "covers": [],
+   "objectives": "By the end of the lesson, students should be able to:\n1. compare outside view, full section and half section.\n2. draw a half section of a sleeve.\n3. mark the cutting plane of a half section.\n4. draw a belt pulley in half section with dimensions.",
+   "materials": "Drawing instruments, A4 paper, half an orange with one more quarter cut out by the teacher, a sewing reel or a pulley.",
+   "previous_knowledge": "Students can draw a full section and hatch it.",
+   "introduction": "Put the orange on the table, from which one quarter is missing. \"Tell me two things you see: from the outside and from the inside.\" Colour of the peel and segments, both in one look. \"With a full section we lose the outside. With an outside view we lose the inside. This orange shows both.\"",
+   "presentation": "Step 1: Three ways. Draw Figure 1. A sleeve with a flange: 50 mm long, flange 80 mm, body 50 mm, bore 30 mm. Students say what each view tells.\nOutside view: the flange is clear, the bore is hidden.\nFull section: the bore is clear, but nobody sees whether the outside is round, painted or has a mark on it.\nHalf section: one quarter of the part is taken away. One half of the view is cut, the other half shows the outside.\nIt is used for parts that are the same on both sides of a centre line: sleeves, pulleys, pistons, bottles.\n\nStep 2: Rules of the half section.\n1. The border between the cut and the uncut half is the CENTRE LINE, thin, never a thick line: there is no real edge.\n2. In the outside half no hidden lines; the other half has already shown the inside.\n3. For a level axis the upper half is usually cut, for an upright axis often the right half.\n4. A diameter whose second end is not drawn gets a dimension line with one arrow that runs a little past the centre line.\nEnd of the first period.\n\nStep 3: Belt pulley. Outside diameter 100 mm, rim 30 mm wide, V-groove 16 mm deep, 18 mm wide at the top and 10 mm at the bottom, hub 36 mm, total width 40 mm, bore 20 mm. Draw Figure 2.\n1. Centre lines, then the end view: circles of 100, 36 and 20 mm. The hub is on the far side, so its circle is broken.\n2. Cutting plane: from above to the centre, there it turns to the right.\n3. Upper half of the front view: outline with the groove, hatch rim and hub in ONE piece.\n4. Lower half: outside. From the edges of the groove upright lines run to the centre line. They are the rims of round edges.\n5. Dimensions: 100, 40, 30, 36, 20.\nAngle of the groove: each side leans 4 mm over 16 mm, so tan of the lean = 4 ÷ 16 = 0.25, about 14°; together about 28°.\n\nStep 4: Typical faults. Thick line on the axis. Hatching that crosses the axis. Upright lines of the groove forgotten in the lower half. Pairs check each other for these three.\n\nStep 5: Choice. Which kind of view for: a bottle, a solid shaft, a block that is different left and right, a bucket? (Half section; outside view; full section; half section.) Students give a reason each time.\n\nBoard summary:\nHalf section: a quarter of the part is taken away; half of the view cut, half outside (Figure 1)\nFor parts that are the same on both sides of a centre line\nBorder: thin centre line, no thick line\nNo hidden lines in the outside half\nCutting plane goes to the centre and turns by 90° (Figure 2)\nEdges of round parts run as straight lines to the centre line\nHalf dimensions: one arrow, line a little past the centre",
+   "evaluation": "1. Which part of a body is taken away for a half section?\n2. Which line separates the two halves of the view?\n3. Why are no hidden lines drawn in the outside half?\n4. For which kind of parts is the half section suitable?\n5. The hub in Figure 2 is 36 mm wide in diameter and the bore 20 mm. How thick is its wall?\n6. What do the upright lines in the lower half of the pulley show?\nAnswers:\n1. One quarter.\n2. The thin centre line.\n3. The cut half already shows the inside.\n4. For parts that are the same on both sides of a centre line.\n5. (36 - 20) ÷ 2 = 8 mm.\n6. The round edges of the groove and the rim, seen from the front.",
+   "conclusion": "Three students describe the orange as a draughtsman would: \"centre line here, hatched here, outside view there.\"",
+   "assignment": "1. Draw a half section and an end view of a bush: length 60 mm, outside 50 mm, bore 30 mm, with a collar of 70 mm diameter and 10 mm width at one end.\n2. Draw a bottle or a glass of your choice in half section.\n3. Write three faults to avoid in half sections.\nAnswers:\n3. For example thick line on the axis, hidden lines in the outside half, hatching across the axis.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "One sleeve, three ways to show it",
+     "alt": "A flanged sleeve with level axis. The outside view hides the bore behind broken lines. The full section shows the inside but not the outside. The half section shows the cut inside above the centre line and the outside below it."
+    },
+    {
+     "n": 2,
+     "title": "Belt pulley in half section",
+     "alt": "Left the pulley of 100 mm diameter with a V-groove. Above the centre line it is cut and hatched, below it is seen from outside. Right the end view; the cutting plane goes from the top to the centre and turns to the right. The hub on the far side is broken."
+    }
+   ]
+  },
+  {
+   "id": "s2-technical-drawing-3-07",
+   "term": 3,
+   "week": 7,
+   "topic": "Isometric Drawing",
+   "subtopic": "Curved edges by ordinates and a cut-away bush",
+   "minutes": 80,
+   "covers": [],
+   "objectives": "By the end of the lesson, students should be able to:\n1. draw a curved plate in isometric with ordinates.\n2. draw the second face of a plate by moving points.\n3. draw a bush with a quarter cut away in isometric.\n4. decide how to hatch cut faces in a picture.",
+   "materials": "Drawing instruments, A4 paper, isometric paper if there is some, a thick slice of bread or a tile with a curved edge, a cardboard tube.",
+   "previous_knowledge": "Students draw isometric circles with four arcs and solids in a crate.",
+   "introduction": "Hold up a hoe blade, the sole of a shoe or a slice of bread. \"Your compasses draw every circle. Where is the centre of this curve?\" There is none. \"Still we have to draw it. What did we do last term with ellipses that had no centre for the compasses?\" (We used points.)",
+   "presentation": "Step 1: Ordinates. An ordinate is a measured line from a base line to the curve. With enough ordinates any curve can be carried into any kind of drawing. Take the plate in Figure 1: 80 mm long, 14 mm thick.\nLeft: base line with 8 parts of 10 mm, uprights to the curve. Read them: 20, 34, 42, 45, 43, 37, 28, 21, 20 mm.\n\nStep 2: Into isometric. Right part of Figure 1.\n1. Draw the base line of the upper face at 30° and mark the parts of 10 mm. Lengths along the axes are true.\n2. From each mark draw a line parallel to the depth axis and set off the ordinate.\n3. Join the points with a smooth curve.\n4. Thickness: from some points go 14 mm straight down and draw the visible part of the lower curve parallel to the upper one.\n5. The upright line at the outermost point of the curve is the outline there.\nDo not turn the page and do not measure the ordinates at right angles to the base line of the picture. They run along the axis.\nEnd of the first period.\n\nStep 3: A look inside. Isometric pictures can be cut too. Bush: outside 60 mm, bore 36 mm, height 50 mm. Draw Figure 2.\n1. Draw both isometric circles on the upper face, then the lower outer circle, thin.\n2. The two cutting planes go through the axis along the two level isometric axes. From the centre draw both axis lines to the front.\n3. Where they cross the circles, drop uprights of 50 mm. This gives two rectangles of 12 × 50 mm: the cut faces.\n4. Rub out the front quarter.\n5. Show what can be seen inside: a piece of the lower edge of the bore.\nWall: (60 - 36) ÷ 2 = 12 mm.\n\nStep 4: Hatching in a picture. The two cut faces lean to different sides, so they are hatched in different directions. A good direction is one that would be 45° on the real face; it looks steep in the picture. Never let hatching run parallel to an outline.\n\nStep 5: Practice. Each student chooses: the sole of his own shoe at half size with ordinates every 10 mm, or a pipe of 50 mm outside and 40 mm inside, 60 mm high, with a quarter cut away. The neighbour checks three lengths with the ruler along the axes.\n\nBoard summary:\nOrdinate: measured line from a base line to a curve\nCurves in isometric (Figure 1): equal marks on the base line, ordinates parallel to an axis, points, smooth line\nSecond face: move points by the thickness\nCut-away bush (Figure 2): cuts through the axis along two isometric axes\nCut faces: rectangles of wall × height, 12 × 50 mm, hatched in different directions\nOnly lengths along the axes are true\nOf the inside we draw only what the eye can see through the gap",
+   "evaluation": "1. What is an ordinate?\n2. Why can the ellipse of four arcs not be used for the plate in Figure 1?\n3. In which direction are the ordinates drawn in the isometric view?\n4. A bush is 80 mm outside and 56 mm inside. How wide is each cut face?\n5. Why are the two cut faces hatched in different directions?\n6. How do you get the lower curve of the plate?\nAnswers:\n1. A measured line from a base line to a curve.\n2. Its edge is not a circle.\n3. Parallel to the axis of depth.\n4. (80 - 56) ÷ 2 = 12 mm.\n5. They lie in different planes; so the eye can tell them apart.\n6. Points of the upper curve are moved straight down by the thickness and joined.",
+   "conclusion": "Put three good pictures beside the real bread slice or tube. Which of them could a stranger recognise from the last bench?",
+   "assignment": "1. Draw a plate in isometric, 12 mm thick, with a base line of 60 mm and ordinates of 15, 25, 32, 35, 32, 25 and 15 mm at every 10 mm.\n2. Draw a bush in isometric with a quarter cut away: outside 70 mm, bore 40 mm, height 40 mm.\n3. Copy the outline of a leaf with ordinates and enlarge it to twice its size.\nAnswers:\n2. The cut faces measure 15 × 40 mm.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "A curved plate drawn with ordinates",
+     "alt": "Left the true shape of a plate, 80 mm long, with upright lines every 10 mm up to a curved edge; the longest is 45 mm. Right the same plate in isometric drawing, 14 mm thick, with the same lines drawn parallel to the axis of depth."
+    },
+    {
+     "n": 2,
+     "title": "Bush with a quarter cut away",
+     "alt": "Isometric drawing of an upright bush, 60 mm outside, 36 mm inside, 50 mm high. The front quarter is taken away. The two cut faces are rectangles of 12 by 50 mm, hatched; the bore is seen between them."
+    }
+   ]
+  },
+  {
+   "id": "s2-technical-drawing-3-08",
+   "term": 3,
+   "week": 8,
+   "topic": "Oblique Drawing",
+   "subtopic": "A stepped flange in cabinet drawing and its section",
+   "minutes": 80,
+   "covers": [],
+   "objectives": "By the end of the lesson, students should be able to:\n1. choose the front face of a round machine part.\n2. find the centres of circles that lie at different depths.\n3. draw a stepped flange in cabinet drawing.\n4. draw the same part cut along its axis.",
+   "materials": "Drawing instruments, A4 paper, a stack of coins of different sizes glued together, a sewing reel.",
+   "previous_knowledge": "Students know cavalier and cabinet drawing and have moved one circle back along the receding axis.",
+   "introduction": "Hold the stack of coins towards the class, the small coin in front. \"How many compass openings do I need to draw this?\" One for each coin and one for the hole. \"And how many centres?\" Let them guess: one, two, three? In isometric this part would cost us many ellipses. Oblique drawing does it with circles only.",
+   "presentation": "Step 1: The plan of work. The part: a disc of 72 mm diameter, 16 mm thick; in front of it a boss of 36 mm diameter, 24 mm long; a bore of 18 mm through both. Circles face the viewer, so all stay true circles. In cabinet drawing depths are halved: 24 mm gives 12 mm, 16 mm gives 8 mm.\n\nStep 2: Centres on one line. Draw Figure 1, part 1.\n1. The axis at 45°.\n2. C₁ is the centre of the front face of the boss.\n3. C₂ lies 12 mm further back: here the boss ends and the front face of the disc begins.\n4. C₃ lies another 8 mm back: the rear face of the disc.\n5. Circles about C₁: 9 and 18 mm radius. About C₂: 18 and 36 mm. About C₃: 36 mm.\nEvery circle belongs to one centre. Write the radii beside the centres before you draw.\n\nStep 3: Tangents and outline. Part 2 of Figure 1. The outlines between equal circles are lines at 45° that touch both. Draw them with the set square: they start at the ends of the diameter that is square to the axis. What is covered by the boss or by the disc is left out. Of the bore only the front circle is seen, unless the part is thin.\nTest: remove the ruler and look. Does the boss seem to come forward? If not, the wrong half of a circle was rubbed out.\nEnd of the first period.\n\nStep 4: Cut it open. The cutting plane is upright and runs through the axis. The right half is taken away. Draw Figure 2.\n1. Of all front circles only the left halves stay.\n2. The cut face starts on the upright line through C₁ and runs back at 45°. Its sizes: heights are true (9, 18, 36 mm), depths are halved.\n3. Above the bore a stepped shape, below the bore the same mirrored.\n4. Hatch both areas level. They belong to one part, so one direction.\n5. Between them the bore: a strip that runs back.\n\nStep 5: Oblique or isometric? Discuss: Oblique is best if all circles lie in parallel planes. If a part has holes from two sides, isometric is fairer to both. Students decide for: a wheel, a box with a hole in each face, a flute, a hinge.\n\nBoard summary:\nOblique: circles towards the viewer stay true circles\nCabinet drawing: depths at 45° and half size; 24 mm becomes 12 mm, 16 mm becomes 8 mm\nOne centre for every face, all on the axis (Figure 1): C₁, C₂, C₃\nTangents at 45° join equal circles\nCut along the axis (Figure 2): half circles in front, stepped cut face with true heights and halved depths\nBest use: parts with all circles in parallel planes\nCovered parts of circles are rubbed out",
+   "evaluation": "1. Which face of a round part is turned to the viewer in oblique drawing, and why?\n2. A shaft is 50 mm long. How long is it drawn in cabinet drawing?\n3. How many centres are needed for three discs glued together?\n4. In which direction do the outlines between two equal circles run?\n5. Which lengths of the cut face in Figure 2 are true?\n6. A part has holes in the front, on top and at the side. Which pictorial drawing do you choose?\nAnswers:\n1. The face with the circles; they stay true circles.\n2. 25 mm.\n3. Four: one for each visible change of face, front, two joints and rear.\n4. Along the receding axis, at 45°.\n5. The heights.\n6. Isometric.",
+   "conclusion": "Glue the coin stack to the board edge and compare with the best drawing. Students name the three centres on the real stack.",
+   "assignment": "1. Draw a stepped pulley in cabinet drawing: discs of 80, 60 and 40 mm diameter, each 20 mm thick, bore 16 mm, the small disc in front.\n2. Draw task 1 cut along its axis.\n3. Draw the flange of Figure 1 in cavalier drawing. What looks wrong?\nAnswers:\n1. Centres 10, 20 and 30 mm behind the first one.\n3. With full depths of 24 and 16 mm the part looks too long.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Stepped flange in cabinet drawing",
+     "alt": "1: on a line at 45 degrees lie the centres C1, C2 and C3, 12 and 20 mm from the first. About them circles are drawn with compasses. 2: tangents at 45 degrees join equal circles; hidden parts are left out."
+    },
+    {
+     "n": 2,
+     "title": "The flange cut along its axis",
+     "alt": "Left half of the flange in cabinet drawing. The front faces keep their true half circles. The cut face at the right is hatched and shows the stepped outline above and below the bore; depths are drawn half size."
+    }
+   ]
+  },
+  {
+   "id": "s2-technical-drawing-3-09",
+   "term": 3,
+   "week": 9,
+   "topic": "Loci",
+   "subtopic": "The helix: screw threads, springs and drills",
+   "minutes": 80,
+   "covers": [],
+   "objectives": "By the end of the lesson, students should be able to:\n1. explain how a helix is formed.\n2. construct one turn of a helix.\n3. calculate the length and the angle of one turn.\n4. tell a right-hand helix from a left-hand one.",
+   "materials": "Drawing instruments, a paper triangle, a round pencil or stick, a bolt, a spring, a twist drill.",
+   "previous_knowledge": "Students draw loci in twelve steps and develop cylinders.",
+   "introduction": "Cut a right-angled triangle from coloured paper and roll it round a stick, starting with the upright side. The slanting edge climbs round the stick. \"What was this line when it was flat?\" (Straight.) \"And what is it now?\" Compare with the bolt. \"So every screw is a rolled-up hill.\"",
+   "presentation": "Step 1: Two motions at once. A point moves round a cylinder and at the same time along it, both evenly. Its path is a helix. The height that it gains in one full turn is the lead. A thread of a bolt with one groove has lead = pitch, the distance from thread to thread.\nWarning about words: a helix keeps its distance from the axis, a spiral moves away from the centre. A \"spiral staircase\" is really a helical one.\n\nStep 2: Construction. Cylinder 42 mm, lead 48 mm. Draw Figure 1, left part.\n1. Plan with twelve marks, 0 at the left, 1 to 5 in front, 6 at the right, 7 to 11 behind.\n2. Elevation 48 mm high, divided by level lines into twelve parts of 4 mm.\n3. Mark 1 goes up to level 1, mark 2 to level 2, and so on.\n4. Join: from 0 to 6 on the front side, full line; from 6 to 12 on the back, broken line.\nThe curve is flat at the outlines and steepest in the middle. Many beginners draw a zigzag with sharp corners at the edges; there the curve must turn softly.\nEnd of the first period.\n\nStep 3: Unroll it. Right part of Figure 1. The surface is a rectangle, 132 mm by 48 mm; the helix is its diagonal.\nLength of one turn: √(132² + 48²) = √19728 = 140.5 mm.\nAngle: tan of the angle = 48 ÷ 132 = 0.364, about 20°.\nAsk: \"What happens to the angle if the lead is only 4 mm?\" (Very flat, about 2°.) That is why a screw holds and does not turn back by itself, and why a small hand can clamp hard with it.\n\nStep 4: Right or left? Draw Figure 2. Hold the axis upright. If the visible part climbs from left to right, the helix is right-handed. Turn the bolt upside down: it still climbs to the right. Nearly all bolts are right-handed. Left-hand threads are used where turning would loosen a normal one, for example on the left pedal of a bicycle and on some fittings for fuel gas.\n\nStep 5: Where we meet it. Bolt, spring, twist drill, worm gear, rope, staircase round a post. Students find on each object: diameter, lead, right or left. A spring of wire is drawn with two or more helices, one for each edge that is seen; in simple drawings one thick line is enough.\n\nBoard summary:\nHelix: path of a point that moves evenly round and along a cylinder\nLead: height gained in one turn; for a single thread lead = pitch\nConstruction (Figure 1): twelve marks in the plan, twelve level lines, equal numbers meet\nFront half full, back half broken\nUnrolled: diagonal of the rectangle circumference × lead\nLength = √(132² + 48²) = 140.5 mm; angle about 20°\nRight-hand helix climbs from left to right in front (Figure 2)\nUses: bolts, springs, drills",
+   "evaluation": "1. Which two motions make a helix?\n2. What is the lead?\n3. The lead is 36 mm. How much does the point rise from mark 0 to mark 5 of twelve?\n4. What does a helix look like on the unrolled surface?\n5. Circumference 80 mm, lead 60 mm. How long is one turn?\n6. A thread climbs from right to left in front. What kind is it?\nAnswers:\n1. An even turning round the axis and an even motion along it.\n2. The height gained in one full turn.\n3. 36 × 5 ÷ 12 = 15 mm.\n4. A straight slanting line.\n5. √(6400 + 3600) = 100 mm.\n6. A left-hand thread.",
+   "conclusion": "Roll the paper triangle once more, now from the other side. The class calls \"right-hand\" or \"left-hand\" before it is finished.",
+   "assignment": "1. Construct one turn of a helix on a cylinder of 56 mm diameter with a lead of 60 mm.\n2. Calculate the length of this turn with π = 22/7.\n3. Construct two turns with a lead of 24 mm on a cylinder of 42 mm.\nAnswers:\n2. Circumference 176 mm; √(176² + 60²) = 185.9 mm.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Helix and its development",
+     "alt": "Left a cylinder of 42 mm diameter with its plan in twelve parts. The height of 48 mm has twelve level lines. The red helix rises one line for every part; the half behind is broken. Right the unrolled surface: the helix is the diagonal of a rectangle 132 by 48 mm, at 20 degrees."
+    },
+    {
+     "n": 2,
+     "title": "Right-hand and left-hand helix",
+     "alt": "Two upright cylinders with two turns each. Left the front part of the curve, drawn full, rises from the left to the right: a right-hand helix. Right it rises to the left: a left-hand helix. Broken lines run behind."
+    }
+   ]
+  },
+  {
+   "id": "s2-technical-drawing-3-10",
+   "term": 3,
+   "week": 10,
+   "topic": "Year Project",
+   "subtopic": "A funnel: working drawing, patterns and card model",
+   "minutes": 80,
+   "covers": [],
+   "objectives": "By the end of the lesson, students should be able to:\n1. plan a project from drawing to model.\n2. calculate all sizes of the patterns.\n3. draw view and patterns on one sheet.\n4. make the funnel from stiff paper and test it.",
+   "materials": "Drawing instruments, A3 or two A4 sheets, stiff paper, scissors, glue or tape, dry sand or rice, a bottle.",
+   "previous_knowledge": "Students develop cones, frustums and cylinders and find slant lengths.",
+   "introduction": "Pour sand from a cup into a narrow bottle; half falls beside it. \"Every kerosene seller and every kitchen needs one cheap thing here.\" A funnel. \"A tinsmith makes ten from one sheet if the pattern is right, and none if it is wrong. Today you are the drawing office AND the workshop.\"",
+   "presentation": "Step 1: The order. Draw Figure 1. Upper diameter 84 mm, neck 12 mm, height of the cone 48 mm, pipe 12 mm diameter and 30 mm long. Students make a time plan on the board: sums 10 minutes, view 15, patterns 20, cutting 10, joining and test 10, marking 5.\n\nStep 2: The sums. Work in pairs, one calculates, one checks.\nSlant side of the frustum: the radii are 42 and 6 mm, difference 36 mm: √(48² + 36²) = √3600 = 60 mm.\nThe full cone, if it ended in a tip: 60 × 42 ÷ 36 = 70 mm. The missing tip: 70 - 60 = 10 mm.\nSector angle: 360 × 42 ÷ 70 = 216°.\nPipe: π × 12 = 37.7 mm.\nCheck with the small circle: 360 × 6 ÷ 10 = 216°. Both sums give the same angle, so the patterns will close.\n\nStep 3: The sheet. Border, title block, first angle sign. Left the front view with sizes, right the patterns. Draw Figure 2.\n1. Cone: from V two arcs, 70 and 10 mm; angle 216°. It is easier to measure the missing part: 360 - 216 = 144°.\n2. Lap of 6 mm on one straight edge.\n3. Pipe: rectangle 37.7 × 30 mm with a lap of 6 mm.\n4. Four small tabs at the neck of the pipe join it to the cone. Let the students add them.\nEnd of the first period.\n\nStep 4: Make it. Copy the patterns on stiff paper. Cut on full lines, never into the laps. Roll the cone over the edge of the desk first, so that it does not break. Glue the laps, hold for one minute. Push the pipe in from above, tabs outwards, and glue.\nSafety: scissors are passed with the handle first; paper scraps are collected.\n\nStep 5: Test and mark. Upper diameter 84 mm? Height of the cone 48 mm? Does rice run through? Marks out of 20: sums 4, view and sizes 5, patterns 5, clean lines and lettering 3, model 3. Each group writes one sentence: \"Next time we would ...\" The model holds only dry things; a real one is made of sheet metal and soldered.\n\nBoard summary:\nFunnel = frustum of a cone + cylinder (Figure 1)\nSlant side: √(48² + 36²) = 60 mm\nFull cone: 60 × 42 ÷ 36 = 70 mm; missing tip 10 mm\nSector angle: 360 × 42 ÷ 70 = 216°\nPipe: 12 × π = 37.7 mm by 30 mm (Figure 2)\nLaps 6 mm; tabs at the neck\nSteps: order, sums, sheet, pattern, model, test\nCheck: 360 × 6 ÷ 10 = 216°, the neck closes with the same angle",
+   "evaluation": "1. Of which two solids is the funnel made?\n2. How do you find the slant side of the cone?\n3. Why are two arcs needed for the pattern of the cone?\n4. A funnel has radii of 50 and 10 mm and a slant side of 60 mm. How large is the radius of the outer arc?\n5. How large is its sector angle?\n6. How can you check with a sum that the pattern closes at the neck too?\nAnswers:\n1. A frustum of a cone and a cylinder.\n2. With Pythagoras from the height and the difference of the radii.\n3. The tip is cut off; the inner arc becomes the neck.\n4. 60 × 50 ÷ 40 = 75 mm.\n5. 360 × 50 ÷ 75 = 240°.\n6. The small radius and the small arc must give the same angle: 360 × 10 ÷ 15 = 240°.",
+   "conclusion": "All funnels stand in a row. The class chooses the best drawing and the best model and says why. Then look back: which three topics of this year were in this small thing?",
+   "assignment": "1. Complete the sheet with title, scale and all sizes.\n2. Calculate the patterns for a funnel twice as large. Which value does not change?\n3. Design a scoop for rice or gari. Sketch it and name the methods for its patterns.\nAnswers:\n2. All lengths double: arcs 140 and 20 mm, pipe 75.4 × 60 mm. The angle of 216° stays.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "The funnel",
+     "alt": "A funnel from the front: a cone with 84 mm upper and 12 mm lower diameter, 48 mm high, on a pipe of 12 mm diameter and 30 mm length. The slant side of the cone, drawn red, is 60 mm long."
+    },
+    {
+     "n": 2,
+     "title": "Patterns of the funnel",
+     "alt": "Left the pattern of the cone: a ring sector of 216 degrees with radii of 70 and 10 mm and a lap on one straight edge. Right the pattern of the pipe: a rectangle of 37.7 by 30 mm with a lap."
+    }
+   ],
+   "care": "Read this first: Students cut and glue card. Scissors are handed over with the handle first. The paper funnel is only for dry sand or rice, never for kerosene, petrol or hot liquids. Tinsmith work with solder is not done in this lesson."
+  }
+ ]
+}
