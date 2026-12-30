@@ -1,0 +1,854 @@
+{
+ "level": "SS 3",
+ "subject": "Further Mathematics",
+ "names": [
+  "Further Mathematics",
+  "Further Maths",
+  "F/Maths",
+  "Further Math",
+  "F/Mathematics",
+  "F. Maths",
+  "F/Math",
+  "Additional Mathematics",
+  "Additional Maths",
+  "Add Maths"
+ ],
+ "notes": [
+  {
+   "id": "s3-further-maths-1-01",
+   "term": 1,
+   "week": 1,
+   "topic": "Inequalities",
+   "subtopic": "Quadratic inequalities",
+   "minutes": 80,
+   "covers": [
+    "Inequalities"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. solve a quadratic inequality with critical values and a sign table.\n2. read the solution from the sketch of a quadratic graph.\n3. use the discriminant to find the values of a constant for which an equation has real roots.",
+   "materials": "Chalkboard, ruler, graph paper, coloured chalk.",
+   "previous_knowledge": "Students can factorise quadratics, sketch parabolas and solve linear inequalities.",
+   "introduction": "Set a problem from the farm. \"Mrs Danladi has 40 m of wire for a rectangular pen. She wants at least 84 m² for her birds. If one side is x, the other is 20 − x. So x(20 − x) ≥ 84. Is x = 5 enough? Is x = 8?\" Students test: 75 is too small, 96 is enough. \"There must be an exact border. Today we find it without guessing.\"",
+   "presentation": "Step 1: A warning. Ask the class to solve x² < 9. Many write x < 3. Test x = −5: 25 < 9 is false. The answer is −3 < x < 3. In the same way x² > 9 gives x < −3 or x > 3. With squares a single test number is never enough.\n\nStep 2: The sign table. Example 1: solve x² − x − 6 > 0.\nFactorise: (x + 2)(x − 3) > 0.\nCritical values, where the product is 0: x = −2 and x = 3. They cut the number line into three parts. Draw Figure 1 and fill the signs with the class, one factor at a time.\nx < −2: (-)(-) = +\n−2 < x < 3: (+)(-) = -\nx > 3: (+)(+) = +\nWe want a positive product: x < −2 or x > 3.\nCommon mistake: writing 3 < x < −2. No number is greater than 3 and less than −2 at once, so two parts need the word \"or\".\n\nStep 3: The graph. Draw Figure 2. Where y = x² − x − 6 lies above the x-axis, the expression is positive; between the roots it is negative. So x² − x − 6 ≤ 0 gives −2 ≤ x ≤ 3, and with ≤ the end points belong to the answer.\nIf the coefficient of x² is positive: \"less than 0\" means between the roots, \"greater than 0\" means outside them.\nEnd of the first period.\n\nStep 4: Negative x². Example 2: 5 − 4x − x² ≥ 0.\nMultiply by −1 and turn the sign: x² + 4x − 5 ≤ 0\n(x + 5)(x − 1) ≤ 0\nBetween the roots: −5 ≤ x ≤ 1.\nCheck with x = 0: 5 ≥ 0 is true, and 0 is in the interval.\n\nStep 5: The pen. x(20 − x) ≥ 84 becomes x² − 20x + 84 ≤ 0, (x − 6)(x − 14) ≤ 0, so 6 ≤ x ≤ 14. Mrs Danladi may choose any side from 6 m to 14 m. Ask, \"Which side gives the largest pen?\" x = 10, the square.\n\nStep 6: Discriminant. Example 3: For which k has x² + kx + 9 = 0 real roots?\nReal roots need b² − 4ac ≥ 0: k² − 36 ≥ 0, (k + 6)(k − 6) ≥ 0, k ≤ −6 or k ≥ 6.\nFor −6 < k < 6 there are no real roots, and the expression is positive for every x.\nIn pairs students find the k for which x² + 2kx + 5k = 0 has real roots. (4k² − 20k ≥ 0, so k ≤ 0 or k ≥ 5.)\n\nBoard summary:\nQuadratic inequality: 1. bring all to one side; 2. factorise; 3. mark the critical values; 4. test the signs.\nx² − x − 6 > 0: (x + 2)(x − 3) > 0, x < −2 or x > 3\nx² − x − 6 ≤ 0: −2 ≤ x ≤ 3\nPositive x²: \"< 0\" lies between the roots, \"> 0\" outside.\nMultiplying by a negative number turns the sign.\n5 − 4x − x² ≥ 0: x² + 4x − 5 ≤ 0, −5 ≤ x ≤ 1\nReal roots: b² − 4ac ≥ 0\nx² + kx + 9 = 0: real roots if k ≤ −6 or k ≥ 6",
+   "evaluation": "1. Solve x² − 7x + 10 < 0.\n2. Solve x² + 3x ≥ 28.\n3. Solve 12 + x − x² > 0.\n4. Solve 2x² − 5x − 3 ≤ 0.\n5. Find the values of k for which kx² + 4x + 1 = 0, k not 0, has two different real roots.\n6. Show that x² − 6x + 11 > 0 for every real x.\nAnswers:\n1. (x − 2)(x − 5) < 0; 2 < x < 5\n2. (x + 7)(x − 4) ≥ 0; x ≤ −7 or x ≥ 4\n3. x² − x − 12 < 0, (x + 3)(x − 4) < 0; −3 < x < 4\n4. (2x + 1)(x − 3) ≤ 0; −1/2 ≤ x ≤ 3\n5. 16 − 4k > 0; k < 4 and k not 0\n6. (x − 3)² + 2 is at least 2",
+   "conclusion": "Write four answers on the board: \"x < 1 or x > 4\", \"1 < x < 4\", \"x > 1 and x > 4\", \"4 < x < 1\". Students say which one belongs to (x − 1)(x − 4) > 0, which to (x − 1)(x − 4) < 0, and which one can never be true.",
+   "assignment": "1. Solve x² − 4x − 21 ≥ 0 and show the answer on a number line.\n2. Solve 3x² + 2x < 8.\n3. A ball is thrown up. Its height after t seconds is h = 20t − 5t² metres. During which time is it higher than 15 m?\n4. Find the values of p for which x² + (p + 1)x + 4 = 0 has no real roots.\nAnswers:\n1. (x + 3)(x − 7) ≥ 0; x ≤ −3 or x ≥ 7\n2. (3x − 4)(x + 2) < 0; −2 < x < 4/3\n3. 5t² − 20t + 15 < 0, (t − 1)(t − 3) < 0; from 1 s to 3 s\n4. (p + 1)² < 16; −5 < p < 3",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Sign table for (x + 2)(x − 3) > 0",
+     "alt": "Three rows of signs over a number line cut at −2 and 3. x + 2: minus, plus, plus. x − 3: minus, minus, plus. Product: plus, minus, plus. The parts x < −2 and x > 3 are marked, the ends are open."
+    },
+    {
+     "n": 2,
+     "title": "Graph of y = x² − x − 6",
+     "alt": "A U-shaped curve that cuts the x-axis at −2 and 3. Between the roots it lies below the axis (shaded, y < 0), outside them above the axis (y > 0)."
+    }
+   ]
+  },
+  {
+   "id": "s3-further-maths-1-02",
+   "term": 1,
+   "week": 2,
+   "topic": "Inequalities",
+   "subtopic": "Rational inequalities and inequalities with the modulus",
+   "minutes": 80,
+   "covers": [
+    "Inequalities"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. solve inequalities with a variable in the denominator.\n2. explain the modulus of a number as a distance.\n3. solve inequalities of the forms |ax + b| < c, |ax + b| > c and |x − a| < |x − b|.",
+   "materials": "Chalkboard, a tape measure, coloured chalk, graph paper.",
+   "previous_knowledge": "Students can solve quadratic inequalities with a sign table.",
+   "introduction": "Ask two students to measure the same table with a tape. They get perhaps 119.8 cm and 120.3 cm. \"A carpenter in Awka promises 120 cm, wrong by at most 0.5 cm. How do I write that in one line?\" Collect ideas, then write |L − 120| ≤ 0.5. \"These two upright lines ask only how far, not in which direction.\"",
+   "presentation": "Step 1: The trap. Example 1: solve (2x − 1)/(x + 3) < 1. Ask, \"May I multiply both sides by x + 3?\" No: we do not know whether x + 3 is positive or negative. If it is negative, the sign must turn.\nSafe way: bring everything to one side and make one fraction.\n(2x − 1)/(x + 3) − 1 < 0\n(2x − 1 − x − 3)/(x + 3) < 0\n(x − 4)/(x + 3) < 0\n\nStep 2: Signs of a quotient. A quotient has the sign of the product. Critical values: 4 and −3. Between them the numerator is negative and the denominator positive: −3 < x < 4.\nExample 2: (x + 1)/(x − 2) ≥ 3\n(x + 1 − 3x + 6)/(x − 2) ≥ 0\n(7 − 2x)/(x − 2) ≥ 0\nCritical values 2 and 7/2. Test x = 3: 1/1 is positive. So 2 < x ≤ 7/2.\nThe value 2 never belongs to the answer, because the denominator would be 0.\nAnother safe way is to multiply by the square of the denominator, which is never negative.\nEnd of the first period.\n\nStep 3: Modulus. |x| is the distance of x from 0, so |5| = |−5| = 5. |x − a| is the distance from x to a.\n|x| < c means −c < x < c\n|x| > c means x < −c or x > c, for c > 0\nExample 3: |2x − 3| ≤ 5\n−5 ≤ 2x − 3 ≤ 5\n−2 ≤ 2x ≤ 8\n−1 ≤ x ≤ 4\nDraw Figure 1. The middle of the interval is 3/2, and both ends are 5/2 away from it.\nExample 4: |3x + 1| > 7\n3x + 1 < −7 or 3x + 1 > 7\nx < −8/3 or x > 2\nCommon mistake: writing −7 > 3x + 1 > 7 in one line.\n\nStep 4: Two moduli. Example 5: |x − 2| < |x + 4|. Both sides are not negative, so we may square.\nx² − 4x + 4 < x² + 8x + 16\n−12 < 12x\nx > −1\nMeaning: x is nearer to 2 than to −4. The middle between 2 and −4 is −1. Show both graphs in Figure 2: the V of |x − 2| lies below the V of |x + 4| to the right of −1.\n\nStep 5: Group work. Each group takes one task and explains it at the board.\nA: (x − 1)/(x + 5) > 0. (x < −5 or x > 1)\nB: |4 − x| < 3. (1 < x < 7)\nC: the temperature T of a vaccine box must stay within 3 degrees of 5 °C. Write it with a modulus and solve. (|T − 5| ≤ 3, 2 ≤ T ≤ 8)\n\nBoard summary:\nNever multiply by a denominator of unknown sign. Bring all to one side, make one fraction, test the signs.\n(2x − 1)/(x + 3) < 1: (x − 4)/(x + 3) < 0, −3 < x < 4\nA zero of the denominator never belongs to the answer.\n|x − a| = distance from x to a\n|x| < c: −c < x < c\n|x| > c: x < −c or x > c (c > 0)\n|2x − 3| ≤ 5: −1 ≤ x ≤ 4\n|3x + 1| > 7: x < −8/3 or x > 2\n|x − 2| < |x + 4|: square both sides, x > −1",
+   "evaluation": "1. Solve (x + 2)/(x − 5) < 0.\n2. Solve (3x + 1)/(x − 1) > 2.\n3. Solve |x + 6| < 2.\n4. Solve |5 − 2x| ≥ 9.\n5. Solve |x − 1| > |x − 7|.\n6. Write the interval 10 ≤ x ≤ 16 as one inequality with a modulus.\nAnswers:\n1. −2 < x < 5\n2. (x + 3)/(x − 1) > 0; x < −3 or x > 1\n3. −8 < x < −4\n4. x ≤ −2 or x ≥ 7\n5. −2x + 1 > −14x + 49; x > 4\n6. |x − 13| ≤ 3",
+   "conclusion": "Quick game. Say a sentence; students write the inequality in the air or on slates: \"x is less than 4 away from 10\" (|x − 10| < 4), \"x is at least 2 away from 0\" (|x| ≥ 2), \"x is nearer to 3 than to 9\" (|x − 3| < |x − 9|).",
+   "assignment": "1. Solve (x − 6)/(x + 1) ≥ 2.\n2. Solve |3x − 2| ≤ 10.\n3. A bag of rice is sold as 50 kg, wrong by at most 0.4 kg. Write this with a modulus and give the smallest and the largest mass.\n4. Solve |2x + 1| < |x − 4|. Hint: square both sides and factorise.\nAnswers:\n1. (−x − 8)/(x + 1) ≥ 0; −8 ≤ x < −1\n2. −8/3 ≤ x ≤ 4\n3. |m − 50| ≤ 0.4; 49.6 kg and 50.4 kg\n4. 3x² + 12x − 15 < 0, (x + 5)(x − 1) < 0; −5 < x < 1",
+   "figures": [
+    {
+     "n": 1,
+     "title": "The solution −1 ≤ x ≤ 4",
+     "alt": "A number line from −2 to 5. The part from −1 to 4 is thick, both ends closed. Its middle is 3/2, and each end is 5/2 away from it."
+    },
+    {
+     "n": 2,
+     "title": "Graphs of |x − 2| and |x + 4|",
+     "alt": "Two V-shaped graphs. The full one has its lowest point at (2, 0), the broken one at (−4, 0). They cross at (−1, 3); to the right of it |x − 2| is lower."
+    }
+   ]
+  },
+  {
+   "id": "s3-further-maths-1-03",
+   "term": 1,
+   "week": 3,
+   "topic": "Matrices and Determinants",
+   "subtopic": "Special matrices, products and determinants of order 3 × 3",
+   "minutes": 80,
+   "covers": [
+    "Matrices & determinants(2 * 2, 3 * 3)"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. name special matrices and write the transpose of a matrix.\n2. multiply two 3 × 3 matrices.\n3. calculate a 3 × 3 determinant by diagonals and by cofactors of any row or column.\n4. use the properties of determinants to save work.",
+   "materials": "Chalkboard, coloured chalk, strips of cardboard to cover a row and a column.",
+   "previous_knowledge": "Students can add and multiply matrices and know the determinant ad − bc of a 2 × 2 matrix.",
+   "introduction": "Write [1 2 3; 2 4 6; 7 8 9] in large brackets on the board. \"I bet that I can say the determinant of this matrix in one second: it is 0.\" Let two students calculate it while the class looks for the secret. (The second row is twice the first.) \"Whoever knows the rules of determinants works less.\"",
+   "presentation": "Step 1: Names. We type a matrix row by row, the rows parted by semicolons; on the board write it in large brackets.\nDiagonal matrix: only the main diagonal is not zero. Identity I = [1 0 0; 0 1 0; 0 0 1].\nTranspose Aᵀ: rows become columns. A symmetric matrix equals its transpose.\nA = [1 2 0; 3 −1 4; 2 0 5] has Aᵀ = [1 3 2; 2 −1 0; 0 4 5].\n\nStep 2: Product. B = [2 0 1; 1 3 0; 0 1 −1]. Go along a row of A and down a column of B.\nRow 1 of AB: 1×2 + 2×1 + 0×0 = 4; 1×0 + 2×3 + 0×1 = 6; 1×1 + 2×0 + 0×(−1) = 1\nRows 2 and 3 are done by the class:\nAB = [4 6 1; 5 1 −1; 4 5 −3]\nRemember: BA is different, and (AB)ᵀ = BᵀAᵀ.\n\nStep 3: Determinant by diagonals. Draw Figure 1: write the first two columns again on the right. Add the three products that go down, subtract the three that go up.\ndet A = (−5 + 16 + 0) − (0 + 0 + 30) = 11 − 30 = −19\nThis works only for 3 × 3.\nEnd of the first period.\n\nStep 4: Cofactors. The minor of an element is the 2 × 2 determinant that is left when its row and its column are covered. The cofactor is the minor with the sign of its place:\n+ − +\n− + −\n+ − +\nMultiply the elements of any row or column with their cofactors and add. Choose the line with most zeros. Row 1 of A:\ndet A = 1 × (−5 − 0) − 2 × (15 − 8) + 0 = −5 − 14 = −19\nCommon mistake: forgetting the minus in front of the second term.\n\nStep 5: Properties. Let students test each one with a small matrix.\n1. det Aᵀ = det A\n2. Exchange two rows: the sign changes.\n3. Two rows equal or in proportion: det = 0.\n4. A common factor of a row may be taken out.\n5. Add a multiple of one row to another: no change.\n6. det(AB) = det A × det B\nExample 2: factorise the determinant D of [1 a a²; 1 b b²; 1 c c²].\nRow 2 − row 1 and row 3 − row 1 (rule 5): [1 a a²; 0 b−a b²−a²; 0 c−a c²−a²]\nTake out (b − a) and (c − a) (rule 4): [1 a a²; 0 1 b+a; 0 1 c+a]\nD = (b − a)(c − a)(c + a − b − a) = (b − a)(c − a)(c − b)\n\nStep 6: An equation. Find x if det [x 2 1; 3 x 0; 1 0 1] = 0.\nx(x) − 2(3) + 1(0 − x) = 0\nx² − x − 6 = 0\n(x − 3)(x + 2) = 0, x = 3 or x = −2\n\nBoard summary:\nTranspose Aᵀ: rows become columns. Symmetric: Aᵀ = A\nA = [1 2 0; 3 −1 4; 2 0 5]\nSigns of the cofactors: + − + ; − + − ; + − +\ndet A = 1(−5) − 2(7) + 0 = −19\nAny row or column may be used; choose the one with most zeros.\nProperties: det Aᵀ = det A; two rows exchanged: sign changes; equal or proportional rows: 0; common factor of a row comes out; adding a multiple of another row changes nothing; det(AB) = det A × det B\ndet A = 0: A is singular.",
+   "evaluation": "Use P = [2 1 3; 0 −1 4; 1 2 5] and Q = [1 0 2; 3 1 0; −1 2 1].\n1. Write Pᵀ.\n2. Find PQ.\n3. Find det P.\n4. Find the determinant of [3 0 2; 1 4 −1; 5 0 6] with the second column.\n5. Without calculating, give the determinant of [4 1 7; 2 5 3; 4 1 7]. State the reason.\n6. Matrix M of order 3 × 3 has det M = 5. State det(M²) and the determinant after two rows of M are exchanged.\nAnswers:\n1. [2 0 1; 1 −1 2; 3 4 5]\n2. [2 7 7; −7 7 4; 2 12 7]\n3. 2(−5 − 8) − 1(0 − 4) + 3(0 + 1) = −26 + 4 + 3 = −19\n4. 4 × (18 − 10) = 32\n5. 0; rows 1 and 3 are equal\n6. 25; −5",
+   "conclusion": "Go back to the bet. Students make their own 3 × 3 matrix with determinant 0 that does not show at first sight, for example with row 3 = row 1 + row 2, and give it to a neighbour to test.",
+   "assignment": "1. R = [1 4 2; 3 0 1; 2 1 −1]. Find det R by diagonals and by cofactors of the second row.\n2. Find x if [1 x 2; 3 1 x; 0 2 1] is singular.\n3. Show with the properties that the determinant of [1 a b+c; 1 b c+a; 1 c a+b] is 0. Hint: add column 2 to column 3.\n4. A 3 × 3 matrix T has det T = 4. Find det(2T).\nAnswers:\n1. 1(0 − 1) − 4(−3 − 2) + 2(3 − 0) = −1 + 20 + 6 = 25\n2. 13 − 5x = 0, x = 13/5\n3. Column 3 becomes a + b + c in every row; take it out, and columns 1 and 3 are equal.\n4. A factor 2 comes out of each of three rows: 8 × 4 = 32",
+   "figures": [
+    {
+     "n": 1,
+     "title": "A 3 × 3 determinant by diagonals",
+     "alt": "The first two columns of A are written again on the right. Three full lines go down: −5, 16 and 0, they are added. Three broken lines go up: 0, 0 and 30, they are subtracted. The result is −19."
+    }
+   ]
+  },
+  {
+   "id": "s3-further-maths-1-04",
+   "term": 1,
+   "week": 4,
+   "topic": "Matrices and Determinants",
+   "subtopic": "Inverse of a 3 × 3 matrix; three equations by Cramer's rule",
+   "minutes": 80,
+   "covers": [
+    "Matrices & determinants(2 * 2, 3 * 3)"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. find the adjugate and the inverse of a 3 × 3 matrix and check it.\n2. solve three linear equations with the inverse matrix.\n3. solve three linear equations with Cramer's rule.",
+   "materials": "Chalkboard, coloured chalk, three \"receipts\" on cardboard.",
+   "previous_knowledge": "Students can calculate cofactors and 3 × 3 determinants and know the inverse of a 2 × 2 matrix.",
+   "introduction": "Show three receipts from a stall in Lokoja. \"2 pens, 1 ruler, 1 eraser: ₦2,300. 1 pen, 2 rulers, 1 eraser: ₦2,400. 1 pen, 1 ruler, 3 erasers: ₦3,200. The single prices are missing. Can the numbers tell us?\" Three unknowns, three equations: today a machine is built that solves them all.",
+   "presentation": "Step 1: Matrix of cofactors. A = [1 1 1; 2 −1 1; 1 2 −1].\nWork out each cofactor with its sign. Row 1:\n+(1 − 2) = −1; −(−2 − 1) = 3; +(4 + 1) = 5\nRows 2 and 3 are shared between the two halves of the class:\nC = [−1 3 5; 3 −2 −1; 2 1 −3]\ndet A = 1(−1) + 1(3) + 1(5) = 7\n\nStep 2: Adjugate and inverse. The adjugate (also called adjoint) is the transpose of the matrix of cofactors: rows become columns.\nadj A = [−1 3 2; 3 −2 1; 5 −1 −3]\nA⁻¹ = adj A ÷ det A = 1/7 × [−1 3 2; 3 −2 1; 5 −1 −3]\nCheck one row of A⁻¹A: 1/7 × [−1+6+2 −1−3+4 −1+3−2] = 1/7 × [7 0 0] = [1 0 0].\nCommon mistakes: forgetting the signs of the places, and forgetting to transpose. Figure 1 shows the four steps in order; draw it on the board.\nIf det A = 0, there is no inverse.\nEnd of the first period.\n\nStep 3: Solving with the inverse. Solve\nx + y + z = 6\n2x − y + z = 3\nx + 2y − z = 2\nThis is AX = K, so X = A⁻¹K.\nX = 1/7 × [−6+9+4; 18−6+2; 30−3−6] = 1/7 × [7; 14; 21]\nx = 1, y = 2, z = 3. Check in the third equation: 1 + 4 − 3 = 2.\n\nStep 4: Cramer's rule. Let D = det A. Replace the x-column by the right-hand sides: Dx. Do the same for y and z. Then\nx = Dx/D, y = Dy/D, z = Dz/D\nDx = det [6 1 1; 3 −1 1; 2 2 −1]\n= 6(1 − 2) − 1(−3 − 2) + 1(6 + 2) = −6 + 5 + 8 = 7\nx = 7/7 = 1, as before. Students find Dy = 14 and Dz = 21.\nCompare: Cramer's rule is short if only one unknown is wanted; the inverse is better if the right-hand sides change every day.\n\nStep 5: When D = 0. The three equations then have either no solution or infinitely many. x + y + z = 2, 2x + 2y + 2z = 5 cannot both be true; x + y + z = 2 and 2x + 2y + 2z = 4 say the same thing twice.\n\nStep 6: The receipts. Groups set up the matrix [2 1 1; 1 2 1; 1 1 3] and the column [2,300; 2,400; 3,200]. (D = 7; Dx = 3,500, Dy = 4,200, Dz = 4,900; pen ₦500, ruler ₦600, eraser ₦700.)\n\nBoard summary:\nInverse of a 3 × 3 matrix: 1. cofactors with signs; 2. transpose: adj A; 3. det A; 4. A⁻¹ = adj A ÷ det A\nA = [1 1 1; 2 −1 1; 1 2 −1], det A = 7\nA⁻¹ = 1/7 × [−1 3 2; 3 −2 1; 5 −1 −3]\nAX = K gives X = A⁻¹K\nCramer: D = det A; in Dx the x-column is replaced by the right-hand sides.\nx = Dx/D, y = Dy/D, z = Dz/D\nExample: D = 7, Dx = 7, Dy = 14, Dz = 21; x = 1, y = 2, z = 3\nD = 0: no single solution",
+   "evaluation": "Use G = [1 0 2; 2 1 0; 0 3 1].\n1. Find det G.\n2. Find the matrix of cofactors of G.\n3. Write G⁻¹.\n4. Solve x + 2z = 7, 2x + y = 4, 3y + z = 9 with G⁻¹.\n5. For 2x − y + z = 3, x + y + z = 6, 3x + y − 2z = −1 find D and Dx, and so x.\n6. Why has the system x + y + z = 1, x + 2y + 3z = 4, 2x + 3y + 4z = 5 no single solution?\nAnswers:\n1. 1(1 − 0) − 0 + 2(6 − 0) = 13\n2. [1 −2 6; 6 1 −3; −2 4 1]\n3. 1/13 × [1 6 −2; −2 1 4; 6 −3 1]\n4. 1/13 × [7+24−18; −14+4+36; 42−12+9] = [1; 2; 3]; x = 1, y = 2, z = 3\n5. D = −13, Dx = −13, x = 1\n6. The third equation is the sum of the first two; D = 0",
+   "conclusion": "Students explain in three sentences to an absent friend how to find the inverse of a 3 × 3 matrix. The class listens for the two words that must not be missing: \"signs\" and \"transpose\".",
+   "assignment": "1. Find the inverse of [1 2 −1; 3 1 1; 1 −1 2] and check one row.\n2. Solve x + 2y − z = 2, 3x + y + z = 8, x − y + 2z = 5.\n3. Fares on a ferry: 1 adult, 1 student and 1 load pay ₦900; 1 adult and 2 loads pay ₦700; 2 adults and 1 student pay ₦1,300. Write the matrix of the system, find D and use Cramer's rule to find each fare.\n4. Find t if x + y + z = 0, x + ty + 2z = 0, 2x + y + z = 0 has more than the zero solution.\nAnswers:\n1. det = −3; −1/3 × [3 −3 3; −5 3 −4; −4 3 −5]\n2. x = 1, y = 2, z = 3\n3. [1 1 1; 1 0 2; 2 1 0]; D = 3; adult 1,500/3 = ₦500, student 900/3 = ₦300, load 300/3 = ₦100\n4. D = 1(t − 2) − 1(1 − 4) + 1(1 − 2t) = 2 − t = 0; t = 2",
+   "figures": [
+    {
+     "n": 1,
+     "title": "From A to its inverse in four steps",
+     "alt": "A with the rows 1 1 1, 2 −1 1, 1 2 −1. Step 1: matrix of cofactors with signs. Step 2: transpose, the shaded first row becomes the first column of adj A. Step 3: the determinant 7. Step 4: the inverse is 1/7 times adj A."
+    }
+   ]
+  },
+  {
+   "id": "s3-further-maths-1-05",
+   "term": 1,
+   "week": 5,
+   "topic": "Matrices and Determinants",
+   "subtopic": "Matrices as transformations of the plane",
+   "minutes": 80,
+   "covers": [
+    "Matrices & determinants(2 * 2, 3 * 3)"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. find the image of a point under a 2 × 2 matrix.\n2. write the matrix of a reflection, a rotation, an enlargement and a shear.\n3. use the determinant as the factor of area.\n4. combine two transformations in the right order.",
+   "materials": "Squared paper, a triangle of cardboard, coloured chalk.",
+   "previous_knowledge": "Students can multiply 2 × 2 matrices, find the inverse of a 2 × 2 matrix and know reflection, rotation and enlargement.",
+   "introduction": "Hold a cardboard triangle against a grid on the board, then turn it a quarter turn. \"A computer game turns and flips such shapes thousands of times a second. It has no hands and no cardboard. It has only numbers. What does it do with the corners?\" It multiplies each corner by a matrix.",
+   "presentation": "Step 1: Point as a column. M = [0 −1; 1 0] acts on the point (3, 1):\n[0 −1; 1 0] times [3; 1] = [0−1; 3+0] = [−1; 3]\nSo P(3, 1) goes to P'(−1, 3). Let the class map A(1, 1), B(4, 1), C(4, 3): A'(−1, 1), B'(−1, 4), C'(−3, 4). Draw Figure 1. It is a quarter turn anticlockwise about the origin O. The origin itself never moves under a matrix.\n\nStep 2: The secret of the columns. [a b; c d] sends (1, 0) to (a, c), its first column, and (0, 1) to (b, d), its second column. So to build a matrix, ask only where these two points go.\nReflection in the x-axis: (1, 0) stays, (0, 1) goes to (0, −1): [1 0; 0 −1]\nReflection in the y-axis: [−1 0; 0 1]\nReflection in y = x: [0 1; 1 0]\nRotation of 180°: [−1 0; 0 −1]\nRotation through θ anticlockwise: [cos θ −sin θ; sin θ cos θ]\nEnlargement with factor k from O: [k 0; 0 k]\nShear along the x-axis: [1 k; 0 1]\nEnd of the first period.\n\nStep 3: Area. Draw Figure 2. The matrix [3 1; 1 2] sends the unit square to a parallelogram with the corners (0, 0), (3, 1), (4, 3), (1, 2). Its area is det = 6 − 1 = 5. For every shape:\narea of image = |det| × area of object\nA negative determinant means that the shape is also turned over, as in a mirror. A determinant 0 presses everything onto one line.\nExample: a triangle of 6 cm² under [2 1; 0 3] has an image of 6 × 6 = 36 cm².\n\nStep 4: Two in a row. First a reflection in the x-axis, X = [1 0; 0 −1], then the quarter turn M. The first one stands next to the point: M(XP) = (MX)P.\nMX = [0 −1; 1 0] times [1 0; 0 −1] = [0 1; 1 0]\nTogether they are the reflection in y = x. In the other order XM = [0 −1; −1 0], the reflection in y = −x. The order matters.\n\nStep 5: Back again. The inverse matrix undoes the change. If N = [2 1; 1 1] sends Q to (7, 4), then N⁻¹ = [1 −1; −1 2] and Q = [7−4; −7+8] = (3, 1).\n\nStep 6: Pairs at work. Find the matrix that sends (1, 0) to (2, 3) and (0, 1) to (−1, 4), its area factor and the image of (2, 1). ([2 −1; 3 4]; 8 + 3 = 11; (3, 10).)\n\nBoard summary:\nImage of P = matrix × column of P. The origin stays.\nFirst column = image of (1, 0); second column = image of (0, 1)\nReflection in the x-axis [1 0; 0 −1], in the y-axis [−1 0; 0 1], in y = x [0 1; 1 0]\nRotation of 90° anticlockwise [0 −1; 1 0], of 180° [−1 0; 0 −1]\nRotation through θ: [cos θ −sin θ; sin θ cos θ]\nEnlargement [k 0; 0 k]; shear [1 k; 0 1]\nArea of image = |det| × area of object\nFirst X, then M: the matrix is MX.\nM⁻¹ brings the image back.",
+   "evaluation": "1. Find the image of (4, −2) under [3 1; 2 5].\n2. Which transformation has the matrix [0 1; −1 0]?\n3. Write the matrix of an enlargement from O with factor 4. By what factor does the area grow?\n4. A triangle has the area 7 cm². Find the area of its image under [5 2; 1 3].\n5. Find the single matrix for a reflection in the y-axis followed by a reflection in y = x.\n6. Under [2 1; 5 3] the image of R is (4, 11). Find R.\nAnswers:\n1. [12−2; 8−10] = (10, −2)\n2. A rotation of 90° clockwise about O\n3. [4 0; 0 4]; 16\n4. 13 × 7 = 91 cm²\n5. [0 1; 1 0] times [−1 0; 0 1] = [0 1; −1 0]\n6. Inverse [3 −1; −5 2]; R = (12 − 11, −20 + 22) = (1, 2)",
+   "conclusion": "Students stand on a grid drawn on the floor or point to one on the board. Call a matrix, for example [−1 0; 0 1]; a student at (2, 3) moves to the image, and the class names the transformation.",
+   "assignment": "1. Draw the triangle A(1, 0), B(3, 0), C(3, 2) and its image under [1 2; 0 1]. Name the transformation and compare the areas.\n2. Write the matrix of a rotation of 60° anticlockwise with exact values and find the image of (2, 0).\n3. Find the matrix that sends (1, 0) to (4, 1) and (0, 1) to (3, 1), and the matrix that brings the images back.\n4. All points of the plane are mapped by [2 4; 1 2]. Show that every image lies on one line and give its equation.\nAnswers:\n1. A'(1, 0), B'(3, 0), C'(7, 2); a shear along the x-axis; both areas are 2 square units\n2. [1/2 −√3/2; √3/2 1/2]; (1, √3)\n3. [4 3; 1 1]; inverse [1 −3; −1 4]\n4. Image (2x + 4y, x + 2y); its first coordinate is twice the second: y = x/2",
+   "figures": [
+    {
+     "n": 1,
+     "title": "A quarter turn by a matrix",
+     "alt": "Triangle A(1, 1), B(4, 1), C(4, 3) and its broken image A′(−1, 1), B′(−1, 4), C′(−3, 4). The arrow shows the turn of 90° anticlockwise about the origin."
+    },
+    {
+     "n": 2,
+     "title": "The unit square and its image",
+     "alt": "The square with side 1 at the origin becomes a parallelogram with the corners (0, 0), (3, 1), (4, 3) and (1, 2). Its area is 5, the determinant of the matrix."
+    }
+   ]
+  },
+  {
+   "id": "s3-further-maths-1-06",
+   "term": 1,
+   "week": 6,
+   "topic": "Partial Fractions",
+   "subtopic": "Proper fractions with different linear factors",
+   "minutes": 80,
+   "covers": [
+    "Partial fractions"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. explain what partial fractions are.\n2. resolve a proper fraction with different linear factors into partial fractions.\n3. find the constants by substitution and by comparing coefficients.\n4. use partial fractions to add a series whose terms cancel.",
+   "materials": "Chalkboard, coloured chalk, flash cards with fractions.",
+   "previous_knowledge": "Students can add algebraic fractions, factorise quadratics and use the remainder theorem.",
+   "introduction": "Write 1/2 + 1/3 = 5/6. \"Forward, that is JSS 1 work. Now backward: I give you 5/6, and you find the two simple fractions that made it.\" Then write 2/(x − 1) + 3/(x + 2) and let the class add it: (5x + 1)/((x − 1)(x + 2)). \"Somebody gives you only the result. How do you find the 2 and the 3?\"",
+   "presentation": "Step 1: The idea. To resolve into partial fractions means to split one algebraic fraction into a sum of simpler ones. It is adding fractions run backwards. We need it for integration and for series.\nFirst look: the fraction must be proper, that is, the degree above is lower than the degree below.\n\nStep 2: Method of substitution. Example 1: resolve (5x + 1)/((x − 1)(x + 2)).\nEach linear factor gets one unknown constant:\n(5x + 1)/((x − 1)(x + 2)) ≡ A/(x − 1) + B/(x + 2)\nMultiply by the whole denominator:\n5x + 1 ≡ A(x + 2) + B(x − 1)\nThe sign ≡ says \"equal for every x\", so we may choose handy values.\nx = 1: 6 = 3A, A = 2\nx = −2: −9 = −3B, B = 3\nAnswer: 2/(x − 1) + 3/(x + 2)\nCheck with x = 0: 1/(−2) = −2 + 3/2. Correct.\n\nStep 3: Comparing coefficients. The same line again: 5x + 1 ≡ (A + B)x + (2A − B).\nx: A + B = 5; constants: 2A − B = 1\nAdding: 3A = 6, A = 2, B = 3.\nCommon mistake: losing the bracket in B(x − 1).\nEnd of the first period.\n\nStep 4: Factorise first. Example 2: (7x − 1)/(x² − 1). The denominator is (x − 1)(x + 1).\n7x − 1 ≡ A(x + 1) + B(x − 1)\nx = 1: 6 = 2A, A = 3\nx = −1: −8 = −2B, B = 4\nAnswer: 3/(x − 1) + 4/(x + 1)\n\nStep 5: Three factors. Example 3: (2x² + 6x − 2)/(x(x − 1)(x + 2)).\n2x² + 6x − 2 ≡ A(x − 1)(x + 2) + Bx(x + 2) + Cx(x − 1)\nx = 0: −2 = −2A, A = 1\nx = 1: 6 = 3B, B = 2\nx = −2: −6 = 6C, C = −1\nAnswer: 1/x + 2/(x − 1) − 1/(x + 2)\n\nStep 6: A sum that folds up. You met this sum in SS 1; now you see where the split comes from: 1/(r(r + 1)) = 1/r − 1/(r + 1). Write the first terms of the series\n1/(1×2) + 1/(2×3) + 1/(3×4) + ... + 1/(n(n + 1))\nin this form and draw Figure 1. All terms cancel except the first and the last:\nSum = 1 − 1/(n + 1) = n/(n + 1)\nFor n = 99 the sum is 99/100. Ask, \"What happens when n grows without end?\" The sum comes near to 1.\n\nBoard summary:\nPartial fractions: one fraction split into a sum of simpler ones.\nThe fraction must be proper: degree above lower than degree below.\nEach different linear factor (ax + b) gives one term A/(ax + b).\n(5x + 1)/((x − 1)(x + 2)) ≡ A/(x − 1) + B/(x + 2)\n5x + 1 ≡ A(x + 2) + B(x − 1)\nx = 1: A = 2; x = −2: B = 3\nAnswer: 2/(x − 1) + 3/(x + 2)\nOr compare coefficients: A + B = 5, 2A − B = 1\n1/(r(r + 1)) = 1/r − 1/(r + 1); the sum of the first n terms is n/(n + 1)",
+   "evaluation": "1. What is a proper algebraic fraction? Give an example.\n2. Resolve (x + 11)/((x + 3)(x − 1)).\n3. Resolve (4x + 3)/(x² + 3x).\n4. Resolve (8x − 1)/((2x − 1)(x + 1)).\n5. Resolve 12/((x − 1)(x + 1)(x + 3)).\n6. Resolve 2/(r(r + 2)) and use it to add the first 10 terms of 2/(1×3) + 2/(2×4) + 2/(3×5) + ...\nAnswers:\n1. The degree of the numerator is lower than that of the denominator, for example (x + 1)/(x² − 4)\n2. 3/(x − 1) − 2/(x + 3)\n3. 1/x + 3/(x + 3)\n4. 2/(2x − 1) + 3/(x + 1)\n5. 3/(2(x − 1)) − 3/(x + 1) + 3/(2(x + 3))\n6. 1/r − 1/(r + 2); 1 + 1/2 − 1/11 − 1/12 = 175/132, about 1.33",
+   "conclusion": "One student writes a sum of two simple fractions, adds them and passes on only the result. A neighbour resolves it. If the answer is not the same, both look for the mistake together.",
+   "assignment": "1. Resolve (3x − 14)/((x − 2)(x − 6)).\n2. Resolve (x + 13)/(x² − x − 6).\n3. Resolve 6/(x(x + 1)(x + 2)).\n4. Show that 1/((3r − 2)(3r + 1)) = 1/3 × (1/(3r − 2) − 1/(3r + 1)) and find the sum 1/(1×4) + 1/(4×7) + 1/(7×10) + ... to n terms.\nAnswers:\n1. 2/(x − 2) + 1/(x − 6)\n2. 16/(5(x − 3)) − 11/(5(x + 2))\n3. 3/x − 6/(x + 1) + 3/(x + 2)\n4. 1/3 × (1 − 1/(3n + 1)) = n/(3n + 1)",
+   "figures": [
+    {
+     "n": 1,
+     "title": "A sum that folds up",
+     "alt": "Each term is written as a difference: 1 − 1/2, 1/2 − 1/3, 1/3 − 1/4 and so on to 1/n − 1/(n + 1). All middle fractions are struck out in pairs. Only 1 and 1/(n + 1) are left."
+    }
+   ]
+  },
+  {
+   "id": "s3-further-maths-1-07",
+   "term": 1,
+   "week": 7,
+   "topic": "Partial Fractions",
+   "subtopic": "Repeated factors, quadratic factors and improper fractions",
+   "minutes": 80,
+   "covers": [
+    "Partial fractions"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. resolve fractions with a repeated linear factor.\n2. resolve fractions with a quadratic factor that cannot be factorised.\n3. divide an improper fraction first and then resolve it.\n4. choose the right form of the partial fractions from the denominator.",
+   "materials": "Chalkboard, a set of eight cards with denominators.",
+   "previous_knowledge": "Students can resolve proper fractions with different linear factors.",
+   "introduction": "Write (3x + 5)/(x + 1)² and let the class try last week's way: A/(x + 1) + B/(x + 1). After a minute someone sees that this is just (A + B)/(x + 1), and the x above has nowhere to come from. \"Our tool was good, but this lock is new. We need three new keys.\"",
+   "presentation": "Step 1: Repeated factor. (x + 1)² needs a term for each power:\n(3x + 5)/(x + 1)² ≡ A/(x + 1) + B/(x + 1)²\n3x + 5 ≡ A(x + 1) + B\nx = −1: B = 2; coefficients of x: A = 3\nAnswer: 3/(x + 1) + 2/(x + 1)²\n\nStep 2: Mixed case. Example 2: (x² + 7x + 1)/((x − 1)²(x + 2)).\n≡ A/(x − 1) + B/(x − 1)² + C/(x + 2)\nx² + 7x + 1 ≡ A(x − 1)(x + 2) + B(x + 2) + C(x − 1)²\nx = 1: 9 = 3B, B = 3\nx = −2: −9 = 9C, C = −1\nx²: 1 = A + C, A = 2\nAnswer: 2/(x − 1) + 3/(x − 1)² − 1/(x + 2)\nCommon mistake: multiplying A by (x − 1)² instead of (x − 1)(x + 2).\nEnd of the first period.\n\nStep 3: Quadratic factor. x² + 1 has no real factors, for its discriminant is negative. Above such a factor we write Bx + C.\nExample 3: (3x² + 2x − 1)/((x − 1)(x² + 1)) ≡ A/(x − 1) + (Bx + C)/(x² + 1)\n3x² + 2x − 1 ≡ A(x² + 1) + (Bx + C)(x − 1)\nx = 1: 4 = 2A, A = 2\nx²: 3 = A + B, B = 1\nconstants: −1 = A − C, C = 3\nAnswer: 2/(x − 1) + (x + 3)/(x² + 1)\n\nStep 4: Improper fraction. If the degree above is equal or higher, divide first.\nExample 4: (x² + 5x + 8)/((x + 1)(x + 2)). The denominator is x² + 3x + 2.\nx² + 5x + 8 = 1 × (x² + 3x + 2) + (2x + 6)\nSo the fraction is 1 + (2x + 6)/((x + 1)(x + 2)).\n2x + 6 ≡ A(x + 2) + B(x + 1)\nx = −1: A = 4; x = −2: 2 = −B, B = −2\nAnswer: 1 + 4/(x + 1) − 2/(x + 2)\n\nStep 5: Choose the form. Draw Figure 1 and let students lead a fraction through the chart. Then show the cards; the class writes only the form, no constants:\nx(x − 4): A/x + B/(x − 4)\nx²(x + 5): A/x + B/x² + C/(x + 5)\n(x + 2)(x² + 3): A/(x + 2) + (Bx + C)/(x² + 3)\nx² − 9: first factorise, A/(x − 3) + B/(x + 3)\nRule for checking: the number of constants is equal to the degree of the denominator.\n\nStep 6: Proof by value. Put one easy number, not a root, into the question and into the answer. Example 3 with x = 0: −1/(−1) = 1, and −2 + 3 = 1. Correct.\n\nBoard summary:\nFirst: is the fraction proper? If not, divide.\nRepeated factor (x − a)²: A/(x − a) + B/(x − a)²\nQuadratic factor without real roots, x² + q: (Bx + C)/(x² + q)\n(3x + 5)/(x + 1)² = 3/(x + 1) + 2/(x + 1)²\n(3x² + 2x − 1)/((x − 1)(x² + 1)) = 2/(x − 1) + (x + 3)/(x² + 1)\n(x² + 5x + 8)/((x + 1)(x + 2)) = 1 + 4/(x + 1) − 2/(x + 2)\nNumber of constants = degree of the denominator\nCheck with one easy value of x.",
+   "evaluation": "1. Write only the form of the partial fractions of 5/(x²(x − 1)).\n2. Resolve (2x + 9)/(x + 4)².\n3. Resolve (4x² − 3x + 5)/((x − 1)²(x + 2)).\n4. Resolve (5x² + 4)/(x(x² + 4)).\n5. Resolve (x² + 1)/(x² − 1).\n6. Why do we write Bx + C and not only B above x² + 4?\nAnswers:\n1. A/x + B/x² + C/(x − 1)\n2. 2/(x + 4) + 1/(x + 4)²\n3. 1/(x − 1) + 2/(x − 1)² + 3/(x + 2)\n4. 1/x + 4x/(x² + 4)\n5. 1 + 1/(x − 1) − 1/(x + 1)\n6. A proper fraction over a quadratic may have a numerator of degree 1, so two constants are needed",
+   "conclusion": "Each student writes one sentence that begins \"Before I resolve a fraction, I look ...\". Read four of them aloud: proper or not, factorised or not, repeated or not, quadratic or not.",
+   "assignment": "1. Resolve (2x² + 3)/(x(x + 1)²).\n2. Resolve (3x² + x + 4)/((x + 1)(x² + 2)).\n3. Resolve (x³ + 2)/(x² − 1). Divide first.\n4. Find the mistake: \"(x + 5)/(x − 2)² = A/(x − 2)² + B/(x − 2)²\". Write the right form and find the constants.\nAnswers:\n1. 3/x − 1/(x + 1) − 5/(x + 1)²\n2. 2/(x + 1) + x/(x² + 2)\n3. x + 3/(2(x − 1)) − 1/(2(x + 1))\n4. A/(x − 2) + B/(x − 2)²; A = 1, B = 7",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Which form do I need?",
+     "alt": "Flow chart. If the degree above is not lower, divide first. Then factorise the denominator. A single factor gives A/(x − a); a repeated factor gives A/(x − a) + B/(x − a)²; a quadratic without roots gives (Bx + C)/(x² + q)."
+    }
+   ]
+  },
+  {
+   "id": "s3-further-maths-1-08",
+   "term": 1,
+   "week": 8,
+   "topic": "Integration",
+   "subtopic": "Standard integrals and integration by substitution",
+   "minutes": 80,
+   "covers": [
+    "Integration"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. write the integrals of xⁿ, 1/x, eˣ, sin x, cos x and sec² x.\n2. integrate functions of ax + b.\n3. integrate by substitution, also with limits.\n4. recognise an integral of the form f'(x)/f(x).",
+   "materials": "Chalkboard, a wall list of derivatives, graph paper.",
+   "previous_knowledge": "Students know derivatives of the usual functions, the chain rule and the integral of xⁿ.",
+   "introduction": "Begin with a riddle on the board: d/dx (?) = 1/x. \"The power rule gives x⁰/0. That is nonsense. So is there no function with the derivative 1/x?\" Let students remember the derivative of ln x from SS 2. \"Every line of your list of derivatives, read from right to left, is an integral.\"",
+   "presentation": "Step 1: Standard integrals. Students turn their list of derivatives round. Remind them of + c, as the derivative of a constant is 0.\n∫xⁿ dx = xⁿ⁺¹/(n + 1) + c, n not −1\n∫1/x dx = ln|x| + c\n∫eˣ dx = eˣ + c\n∫cos x dx = sin x + c\n∫sin x dx = −cos x + c\n∫sec² x dx = tan x + c\nDraw Figure 1: the area under y = 1/x from 1 to e is ln e − ln 1 = 1.\nCommon mistake: the minus belongs to the integral of sin x, not of cos x. Angles are in radians.\n\nStep 2: Linear inside. If x is replaced by ax + b, integrate as usual and divide by a.\n∫(3x + 2)⁴ dx = (3x + 2)⁵/15 + c\n∫e^(2x) dx = e^(2x)/2 + c\n∫cos 5x dx = (sin 5x)/5 + c\n∫1/(4x − 1) dx = (1/4) ln|4x − 1| + c\nCheck the first by differentiating: 5(3x + 2)⁴ × 3 ÷ 15 = (3x + 2)⁴.\nEnd of the first period.\n\nStep 3: Substitution. Example 1: ∫2x(x² + 1)⁴ dx. The inner part is x² + 1, and its derivative 2x stands beside it.\nLet u = x² + 1, du = 2x dx.\n∫u⁴ du = u⁵/5 + c = (x² + 1)⁵/5 + c\nExample 2: ∫x√(x² + 9) dx. u = x² + 9, du = 2x dx, so x dx = du/2.\n1/2 ∫u^(1/2) du = 1/2 × 2/3 × u^(3/2) + c = (x² + 9)^(3/2)/3 + c\nExample 3: ∫sin³ x cos x dx. u = sin x: (sin⁴ x)/4 + c\n\nStep 4: Numerator is the derivative. With u = f(x):\n∫f'(x)/f(x) dx = ln|f(x)| + c\n∫(2x + 3)/(x² + 3x + 7) dx = ln(x² + 3x + 7) + c\n∫tan x dx = ∫sin x/cos x dx = −ln|cos x| + c\n\nStep 5: With limits. In this note ∫(a to b) shows the limits; on the board write them small, below and above the sign.\nExample 4: ∫(0 to 4) x√(x² + 9) dx. When x = 0, u = 9; when x = 4, u = 25.\n[u^(3/2)/3] from 9 to 25 = (125 − 27)/3 = 98/3\nChange the limits together with the letter, and you need not go back to x.\n\nStep 6: Squares of sine and cosine. sin² x = (1 − cos 2x)/2, so\n∫sin² x dx = x/2 − (sin 2x)/4 + c\nPairs do ∫cos² x dx in the same way. (x/2 + (sin 2x)/4 + c)\n\nBoard summary:\n∫xⁿ dx = xⁿ⁺¹/(n + 1) + c (n not −1); ∫1/x dx = ln|x| + c\n∫eˣ dx = eˣ + c; ∫cos x dx = sin x + c; ∫sin x dx = −cos x + c; ∫sec² x dx = tan x + c\nInside ax + b: divide by a. ∫(3x + 2)⁴ dx = (3x + 2)⁵/15 + c\nSubstitution: choose u = inner part, find du, change everything, integrate, go back.\n∫2x(x² + 1)⁴ dx = (x² + 1)⁵/5 + c\n∫f'(x)/f(x) dx = ln|f(x)| + c\nWith limits: change the limits to values of u.\n∫(0 to 4) x√(x² + 9) dx = 98/3",
+   "evaluation": "1. Integrate 6x² + 4/x with respect to x.\n2. Find ∫(5x − 2)³ dx.\n3. Find ∫sin 4x dx.\n4. Find ∫3x²(x³ + 5)⁶ dx.\n5. Find ∫(0 to 1) e^(3x) dx.\n6. Find ∫(1 to 3) 2x/(x² + 1) dx.\nAnswers:\n1. 2x³ + 4 ln|x| + c\n2. (5x − 2)⁴/20 + c\n3. −(cos 4x)/4 + c\n4. (x³ + 5)⁷/7 + c\n5. (e³ − 1)/3, about 6.36\n6. ln 10 − ln 2 = ln 5, about 1.61",
+   "conclusion": "Show five integrals and let students only call out the first step, not the answer: \"divide by a\", \"u = ...\", \"derivative above\", \"use the double angle\". Recognising the type is half of the work.",
+   "assignment": "1. Find ∫(e^(4x) + sec² 2x) dx.\n2. Find ∫x²/(x³ + 1) dx.\n3. Find ∫(0 to 2) x(x² + 4)² dx by substitution and check it by expanding the bracket.\n4. Find ∫(0 to π/2) sin² x cos x dx.\n5. A tank is filled at the rate of 12/(2t + 1) litres per minute. How many litres flow in during the first 4 minutes?\nAnswers:\n1. e^(4x)/4 + (tan 2x)/2 + c\n2. (1/3) ln|x³ + 1| + c\n3. [u³/6] from 4 to 8 = (512 − 64)/6 = 224/3\n4. 1/3\n5. 6 ln 9, about 13.2 litres",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Area under y = 1/x",
+     "alt": "The curve y = 1/x falls from left to right. The area under it from x = 1 to x = e is shaded; it is exactly 1."
+    }
+   ]
+  },
+  {
+   "id": "s3-further-maths-1-09",
+   "term": 1,
+   "week": 9,
+   "topic": "Integration",
+   "subtopic": "Integration with partial fractions and integration by parts",
+   "minutes": 80,
+   "covers": [
+    "Integration"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. integrate a rational function with partial fractions.\n2. state the rule for integration by parts and choose u well.\n3. integrate products such as x eˣ, x cos x and ln x.\n4. choose the right method for a given integral.",
+   "materials": "Chalkboard, ten cards with integrals.",
+   "previous_knowledge": "Students can resolve partial fractions and know standard integrals and substitution.",
+   "introduction": "Put two integrals beside each other: ∫(5x + 1)/((x − 1)(x + 2)) dx and ∫x eˣ dx. \"Neither yields to substitution. For the first one you already own the tool, from week 6. For the second one we turn the product rule inside out.\" Ask who remembers the first tool.",
+   "presentation": "Step 1: Split, then integrate. Example 1: ∫(5x + 1)/((x − 1)(x + 2)) dx\n= ∫(2/(x − 1) + 3/(x + 2)) dx\n= 2 ln|x − 1| + 3 ln|x + 2| + c\nExample 2: ∫(3x + 5)/(x + 1)² dx = ∫(3/(x + 1) + 2/(x + 1)²) dx\n= 3 ln|x + 1| − 2/(x + 1) + c\nCommon mistake: writing a logarithm for 2/(x + 1)². It is a power, (x + 1)⁻².\n\nStep 2: With limits. ∫(2 to 4) 2/(x² − 1) dx. Partial fractions: 1/(x − 1) − 1/(x + 1).\n[ln|x − 1| − ln|x + 1|] from 2 to 4\n= (ln 3 − ln 5) − (ln 1 − ln 3) = 2 ln 3 − ln 5 = ln(9/5), about 0.588\nEnd of the first period.\n\nStep 3: The rule for parts. Product rule: d(uv) = u dv + v du. Integrate both sides and rearrange:\n∫u dv = uv − ∫v du\nDraw Figure 1: the whole rectangle uv is made of the two areas ∫u dv and ∫v du.\nChoose as u what becomes simpler when it is differentiated. A helpful order: logarithm, power of x, trigonometric function, exponential function. The one that comes first is u.\n\nStep 4: Examples.\nExample 3: ∫x eˣ dx. u = x, dv = eˣ dx; du = dx, v = eˣ.\n= x eˣ − ∫eˣ dx = x eˣ − eˣ + c\nExample 4: ∫x cos x dx. u = x, v = sin x.\n= x sin x − ∫sin x dx = x sin x + cos x + c\nExample 5: ∫ln x dx. Think of ln x × 1: u = ln x, dv = dx; du = dx/x, v = x.\n= x ln x − ∫1 dx = x ln x − x + c\nCheck example 5 by differentiating: ln x + x × 1/x − 1 = ln x.\n\nStep 5: Twice and with limits. Example 6: ∫x² eˣ dx = x² eˣ − 2∫x eˣ dx\n= x² eˣ − 2x eˣ + 2eˣ + c\nExample 7: ∫(0 to π) x sin x dx = [−x cos x] from 0 to π + ∫(0 to π) cos x dx\n= π + 0 = π\n\nStep 6: Which method? Hold up the cards. Students show one finger for a standard integral, two for substitution, three for partial fractions, four for parts.\n∫x e^(x²) dx (two) ; ∫x e^(2x) dx (four) ; ∫1/(x² − 4) dx (three) ; ∫sec² 3x dx (one) ; ∫x³ ln x dx (four) ; ∫cos x/(1 + sin x) dx (two)\n\nBoard summary:\nRational function: resolve into partial fractions, then integrate each part.\n∫(5x + 1)/((x − 1)(x + 2)) dx = 2 ln|x − 1| + 3 ln|x + 2| + c\n∫1/(x + 1)² dx = −1/(x + 1) + c\nBy parts: ∫u dv = uv − ∫v du\nOrder for u: logarithm, power of x, trigonometric, exponential\n∫x eˣ dx = x eˣ − eˣ + c\n∫x cos x dx = x sin x + cos x + c\n∫ln x dx = x ln x − x + c\n∫x² eˣ dx: use parts twice.",
+   "evaluation": "1. Find ∫(x + 11)/((x + 3)(x − 1)) dx.\n2. Find ∫(2 to 3) 1/(x(x − 1)) dx.\n3. Find ∫x sin x dx.\n4. Find ∫x e^(2x) dx.\n5. Find ∫x ln x dx.\n6. Which of the methods suits ∫x/(x² + 5) dx? Integrate it.\nAnswers:\n1. 3 ln|x − 1| − 2 ln|x + 3| + c\n2. [ln((x − 1)/x)] from 2 to 3 = ln(2/3) − ln(1/2) = ln(4/3), about 0.288\n3. −x cos x + sin x + c\n4. (x e^(2x))/2 − e^(2x)/4 + c\n5. (x² ln x)/2 − x²/4 + c\n6. Substitution u = x² + 5; (1/2) ln(x² + 5) + c",
+   "conclusion": "Each student writes an integral on a slip, together with the name of the best method on the back. Mix the slips and draw five. The class names the method before the slip is turned.",
+   "assignment": "1. Find ∫(8x − 1)/((2x − 1)(x + 1)) dx.\n2. Find ∫(1 to e) x² ln x dx.\n3. Find ∫x² cos x dx.\n4. Find ∫(0 to 1) (x² + 5x + 8)/((x + 1)(x + 2)) dx. Use the result of week 7.\nAnswers:\n1. ln|2x − 1| + 3 ln|x + 1| + c\n2. [(x³ ln x)/3 − x³/9] from 1 to e = (2e³ + 1)/9, about 4.57\n3. x² sin x + 2x cos x − 2 sin x + c\n4. 1 + 4 ln 2 − 2 ln(3/2) = 1 + 6 ln 2 − 2 ln 3, about 2.96",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Why integration by parts works",
+     "alt": "A rectangle with the sides u and v is cut by a curve. The part below the curve is ∫u dv, the part beside it is ∫v du. Together they are the whole rectangle uv."
+    }
+   ]
+  },
+  {
+   "id": "s3-further-maths-1-10",
+   "term": 1,
+   "week": 10,
+   "topic": "Integration",
+   "subtopic": "Areas between curves, volumes of revolution and the trapezium rule",
+   "minutes": 80,
+   "covers": [
+    "Integration"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. calculate the area between a line and a curve.\n2. calculate the volume of a solid of revolution about the x-axis.\n3. estimate an area with the trapezium rule and judge the error.",
+   "materials": "Graph paper, a clay pot or a bottle, a ruler, chalkboard.",
+   "previous_knowledge": "Students can evaluate definite integrals and find the area under a curve.",
+   "introduction": "Put a round clay pot on the table. \"How much water does it hold? No formula in your book has this shape. But look: every cut across it is a circle.\" Then draw a crooked stream bed. \"And this one has no equation at all. Still the engineer who plans a bridge needs its area.\"",
+   "presentation": "Step 1: Area between two graphs. Example 1: the line y = x + 2 and the curve y = x². Draw Figure 1.\nThey meet where x² = x + 2, (x + 1)(x − 2) = 0, x = −1 and x = 2.\nArea = ∫(upper − lower) dx = ∫(−1 to 2) (x + 2 − x²) dx\n= [x²/2 + 2x − x³/3] from −1 to 2\n= (2 + 4 − 8/3) − (1/2 − 2 + 1/3) = 10/3 + 7/6 = 9/2 square units\nCommon mistake: taking lower minus upper; an area is never negative.\n\nStep 2: Volume of revolution. Let the area under y = f(x) turn once about the x-axis. A thin slice is a disc with radius y and thickness dx, so its volume is πy² dx. Adding all slices:\nV = π∫(a to b) y² dx\nExample 2: y = √x from 0 to 4. Draw Figure 2.\nV = π∫(0 to 4) x dx = π[x²/2] from 0 to 4 = 8π, about 25.1 cubic units\n\nStep 3: A formula proved. The line y = rx/h from 0 to h turns about the x-axis and makes a cone.\nV = π∫(0 to h) r²x²/h² dx = π × r²/h² × h³/3 = πr²h/3\nStudents know this formula from JSS; now they have proved it.\nEnd of the first period.\n\nStep 4: Trapezium rule. When a function cannot be integrated, or only measurements are known, cut the area into n strips of equal width h = (b − a)/n and treat each as a trapezium:\nArea ≈ h/2 × [first + last + 2 × (sum of the others)]\nExample 3: the depths of a stream, every 2 m from bank to bank, are 0, 1.2, 2.0, 2.4, 1.5 and 0 m. Draw Figure 3.\nArea ≈ 2/2 × [0 + 0 + 2(1.2 + 2.0 + 2.4 + 1.5)] = 14.2 m²\n\nStep 5: How good is it? Example 4: ∫(1 to 2) 1/x dx with 4 strips, h = 0.25.\nx: 1, 1.25, 1.5, 1.75, 2\ny: 1, 0.8, 0.6667, 0.5714, 0.5\nArea ≈ 0.125 × [1.5 + 2(2.0381)] = 0.125 × 5.5762 = 0.6970\nExact: ln 2 = 0.6931. The error is about 0.6 %. The estimate is too large, because the curve hangs below the straight tops of the strips. More strips make the error smaller.\n\nStep 6: Practice. Row A finds the area between y = x² and y = 2x (4/3). Row B finds the volume when y = 3x from 0 to 2 turns about the x-axis (24π). Row C estimates ∫(0 to 2) x² dx with 4 strips (2.75, exact 8/3).\n\nBoard summary:\nArea between graphs = ∫(upper − lower) dx between the crossing points\ny = x + 2 and y = x²: area 9/2\nVolume of revolution about the x-axis: V = π∫(a to b) y² dx\ny = √x from 0 to 4: V = 8π\nTrapezium rule, n strips, h = (b − a)/n:\nArea ≈ h/2 × [first + last + 2 × (sum of the others)]\nStream: h = 2 m, area ≈ 14.2 m²\n∫(1 to 2) 1/x dx ≈ 0.6970 with 4 strips; exact ln 2 = 0.6931\nMore strips: smaller error",
+   "evaluation": "1. Find the area between y = x² and y = x + 6.\n2. Find the area between y = 6x − x² and y = 2x.\n3. The area under y = x² from x = 0 to x = 2 turns about the x-axis. Find the volume.\n4. The area under y = 2x + 1 from 0 to 3 turns about the x-axis. Find the volume.\n5. Use the trapezium rule with 4 strips for ∫(0 to 4) √x dx. Give 2 decimal places.\n6. Is your answer to question 5 too large or too small? Compare with the exact value.\nAnswers:\n1. From −2 to 3: 125/6 square units\n2. From 0 to 4: 32/3 square units\n3. π∫(0 to 2) x⁴ dx = 32π/5\n4. π∫(0 to 3) (4x² + 4x + 1) dx = π(36 + 18 + 3) = 57π\n5. 1/2 × [0 + 2 + 2(1 + 1.4142 + 1.7321)] = 5.15\n6. Too small; the exact value is 16/3 = 5.33, because the curve lies above the straight tops",
+   "conclusion": "Return to the clay pot. Groups plan in words how they would find its volume: measure the radius at equal heights, square, use the trapezium rule and multiply by π. Which measurement will be the hardest?",
+   "assignment": "1. Find the area between y = x² − 4x + 5 and y = 5.\n2. The circle x² + y² = r² turns about the x-axis. Use y² = r² − x² from −r to r to prove the volume of a sphere.\n3. Speeds of a bus in m/s, every 5 s, are 0, 6, 10, 13, 14. Estimate with the trapezium rule the distance it travels in 20 s.\n4. Measure the radius of a bottle or a pot at five equal heights and estimate its volume.\nAnswers:\n1. From 0 to 4: 32/3 square units\n2. π[r²x − x³/3] from −r to r = 4πr³/3\n3. 5/2 × [0 + 14 + 2(6 + 10 + 13)] = 5/2 × 72 = 180 m",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Area between y = x + 2 and y = x²",
+     "alt": "The line and the U-shaped curve meet at (−1, 1) and (2, 4). The area between them is shaded and has the size 9/2."
+    },
+    {
+     "n": 2,
+     "title": "The curve y = √x turns about the x-axis",
+     "alt": "A solid that opens like a bowl lying on its side, from x = 0 to x = 4. One thin disc is marked; its radius is y, its area πy² and its thickness dx."
+    },
+    {
+     "n": 3,
+     "title": "Section of a stream in five strips",
+     "alt": "A stream 10 m wide. The depths every 2 m are 0, 1.2, 2.0, 2.4, 1.5 and 0 m; they cut the section into strips with straight bottoms. Depths are drawn larger than widths."
+    }
+   ]
+  },
+  {
+   "id": "s3-further-maths-2-01",
+   "term": 2,
+   "week": 1,
+   "topic": "Conic Sections",
+   "subtopic": "The parabola: focus, directrix, tangent and use",
+   "minutes": 80,
+   "covers": [
+    "Conic sections"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. define a parabola as a locus.\n2. find the vertex, focus, directrix and latus rectum of a parabola.\n3. bring an equation into standard form by completing the square.\n4. find the equation of a tangent to y² = 4ax.",
+   "materials": "Squared paper, ruler, a set square, a torch or a picture of a satellite dish.",
+   "previous_knowledge": "Students know the parabola as the graph of a quadratic function, and the circle as a locus.",
+   "introduction": "\"Why does every satellite dish on the roofs of Nigeria have the same kind of shape, and why does the small receiver sit in front of it on an arm and not in the dish?\" Collect guesses. \"The shape has a secret point. Whoever knows it can cook with the sun, build a headlamp or catch a signal.\"",
+   "presentation": "Step 1: Locus. A parabola is the set of all points that are equally far from a fixed point, the focus F, and from a fixed line, the directrix. Take F(a, 0) and the directrix x = −a. For a point P(x, y):\nPF² = distance to the line squared\n(x − a)² + y² = (x + a)²\ny² = 4ax\nDraw Figure 1 for y² = 8x. Here 4a = 8, a = 2, so F is (2, 0) and the directrix is x = −2. Test P(4.5, 6): PF = √(2.5² + 6²) = √42.25 = 6.5, and the distance to the line is 4.5 + 2 = 6.5.\n\nStep 2: Words. Vertex: the turning point, here (0, 0), halfway between focus and directrix. Axis: the line of symmetry, here y = 0. Latus rectum: the chord through F at right angles to the axis; its length is 4a, here 8, from (2, −4) to (2, 4).\nx² = 4ay is the same curve opening upwards, with F(0, a) and directrix y = −a.\n\nStep 3: Moved parabola. With the vertex at (h, k): (y − k)² = 4a(x − h).\nExample 1: y² − 4y − 8x + 12 = 0. Complete the square:\ny² − 4y + 4 = 8x − 12 + 4\n(y − 2)² = 8(x − 1)\nVertex (1, 2), a = 2, focus (3, 2), directrix x = −1.\nCommon mistake: adding a to the wrong coordinate. The focus lies inside the curve, on the axis.\nEnd of the first period.\n\nStep 4: Tangent. Differentiate y² = 4ax: 2y dy/dx = 4a, so dy/dx = 2a/y. The tangent at (x₁, y₁) can be written\nyy₁ = 2a(x + x₁)\nExample 2: y² = 8x at (2, 4): 4y = 4(x + 2), so y = x + 2.\nEvery point of the curve can be written (at², 2at). For y² = 8x and t = 1 this gives (2, 4).\n\nStep 5: The secret of the dish. Draw Figure 2. All rays that come in parallel to the axis are reflected to the focus, and light from a lamp in the focus leaves as a parallel beam.\nExample 3: A dish is 1.2 m wide and 0.2 m deep. Where does the receiver belong? Put the vertex at (0, 0): the rim is at (0.6, 0.2).\nx² = 4ay: 0.36 = 0.8a, a = 0.45 m\nThe receiver sits 45 cm in front of the deepest point.\nSafety: never look into a mirror dish in the sun, and never leave one uncovered; the focus becomes hot enough to burn.\n\nStep 6: Practice. Row A finds focus and directrix of y² = 24x ((6, 0), x = −6), row B of x² = 12y ((0, 3), y = −3), row C the vertex of (y + 1)² = 4(x − 5) ((5, −1)).\n\nBoard summary:\nParabola: all points equally far from the focus F and the directrix\ny² = 4ax: vertex (0, 0), focus (a, 0), directrix x = −a, latus rectum 4a\nx² = 4ay: focus (0, a), directrix y = −a\nMoved: (y − k)² = 4a(x − h), vertex (h, k), focus (h + a, k)\ny² − 4y − 8x + 12 = 0: (y − 2)² = 8(x − 1), vertex (1, 2), focus (3, 2)\nTangent at (x₁, y₁): yy₁ = 2a(x + x₁)\ny² = 8x at (2, 4): y = x + 2\nPoint with parameter t: (at², 2at)\nParallel rays meet in the focus: dishes, headlamps.",
+   "evaluation": "1. Define a parabola as a locus.\n2. Find the focus, the directrix and the length of the latus rectum of y² = 20x.\n3. Write the equation of the parabola with focus (3, 0) and directrix x = −3.\n4. Find the vertex and the focus of (x − 2)² = 4(y + 1).\n5. Find the tangent to y² = 12x at (3, 6).\n6. Find the point of y² = 4x with the parameter t = 2.\nAnswers:\n1. The set of points that are equally far from a fixed point (focus) and a fixed line (directrix)\n2. (5, 0); x = −5; 20\n3. y² = 12x\n4. Vertex (2, −1); a = 1, focus (2, 0)\n5. 6y = 6(x + 3); y = x + 3\n6. (4, 4)",
+   "conclusion": "Fold a parabola: students draw a straight line and a point F 3 cm away from it, then fold the paper many times so that the line touches the point at different places. The folds are tangents, and the curve appears between them.",
+   "assignment": "1. Sketch y² = 16x with focus, directrix and latus rectum.\n2. Bring y² − 6y − 4x + 5 = 0 into standard form and find vertex, focus and directrix.\n3. The mirror of a headlamp is 20 cm wide and 5 cm deep. How far from the deepest point must the bulb be?\n4. Find the normal to y² = 8x at P(2, 4) and the point N where it meets the x-axis. Show that FN = FP.\nAnswers:\n1. Focus (4, 0), directrix x = −4, latus rectum from (4, −8) to (4, 8)\n2. (y − 3)² = 4(x + 1); vertex (−1, 3), focus (0, 3), directrix x = −2\n3. 10² = 4a × 5, a = 5 cm\n4. y = −x + 6; N(6, 0); FN = 4 and FP = 4",
+   "figures": [
+    {
+     "n": 1,
+     "title": "The parabola y² = 8x",
+     "alt": "The curve opens to the right from the vertex (0, 0). The focus F(2, 0) lies inside, the directrix x = −2 on the left. The point P(4.5, 6) is 6.5 away from both. The latus rectum goes from (2, −4) to (2, 4)."
+    },
+    {
+     "n": 2,
+     "title": "A dish collects parallel rays in the focus",
+     "alt": "Side view of a dish 1.2 m wide and 0.2 m deep. Four rays parallel to the axis hit it and are reflected to the focus, 0.45 m in front of the deepest point."
+    }
+   ],
+   "care": "Read this first: Do not use a real mirror dish in the sun. The focus burns skin and paper and can blind."
+  },
+  {
+   "id": "s3-further-maths-2-02",
+   "term": 2,
+   "week": 2,
+   "topic": "Conic Sections",
+   "subtopic": "The ellipse and the hyperbola",
+   "minutes": 80,
+   "covers": [
+    "Conic sections"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. draw an ellipse with two pins and a thread and explain why it works.\n2. find axes, foci and eccentricity of an ellipse and a hyperbola.\n3. write the equation of an ellipse from given facts.\n4. tell the conics apart by their eccentricity.",
+   "materials": "Two pins or nails, a thread, cardboard, a torch, squared paper.",
+   "previous_knowledge": "Students know the circle and the parabola as loci and can complete the square.",
+   "introduction": "Shine a torch straight at the wall: a circle. Tilt it slowly. \"What do you see now?\" The circle becomes longer, an ellipse. Tilt further until the edge of the light no longer closes. \"All these curves come from cutting one cone of light. That is why they are called conic sections.\"",
+   "presentation": "Step 1: Pins and thread. Fix two pins 6 cm apart, tie a thread of 10 cm between them, stretch it with a pencil and move round. The curve is an ellipse: the set of points P for which PF₁ + PF₂ is constant (= 2a). The pins are the foci.\n\nStep 2: The equation. With the centre at O and the longer axis along the x-axis:\nx²/a² + y²/b² = 1, a > b\nMajor axis 2a, minor axis 2b, foci (±c, 0) with c² = a² − b²\nEccentricity e = c/a, less than 1. The smaller e, the rounder the ellipse.\nExample 1: 16x² + 25y² = 400. Divide by 400: x²/25 + y²/16 = 1.\na = 5, b = 4, c = √(25 − 16) = 3; foci (±3, 0), e = 3/5.\nDraw Figure 1. For P(3, 3.2): PF₂ = 3.2, PF₁ = √(36 + 10.24) = 6.8, sum 10 = 2a.\nCommon mistake: forgetting to divide so that 1 stands on the right.\nEnd of the first period.\n\nStep 3: The hyperbola. Now the difference of the distances is constant: PF₁ and PF₂ differ by 2a.\nx²/a² − y²/b² = 1, foci (±c, 0) with c² = a² + b², e = c/a greater than 1\nExample 2: x²/9 − y²/16 = 1. a = 3, b = 4, c = 5, e = 5/3; vertices (±3, 0).\nFar from the centre the curve comes near to two lines, the asymptotes y = ±bx/a, here y = ±4x/3. Draw Figure 2. To sketch it, draw the box from −3 to 3 and from −4 to 4 and its diagonals first.\n\nStep 4: One family. For every conic the distance to the focus is e times the distance to the directrix.\ne < 1 ellipse; e = 1 parabola; e > 1 hyperbola. A circle is an ellipse with e = 0.\nThe planets move on ellipses with the sun in one focus.\n\nStep 5: Building equations. Example 3: foci (±4, 0), major axis 10. a = 5, c = 4, b² = 25 − 16 = 9: x²/25 + y²/9 = 1.\nTangent at (x₁, y₁) of the ellipse: xx₁/a² + yy₁/b² = 1.\nExample 4: x²/18 + y²/8 = 1 at (3, 2): 3x/18 + 2y/8 = 1, which is 2x + 3y = 12.\n\nStep 6: Sort. Call out equations; students say circle, parabola, ellipse or hyperbola: x² + y² = 7 (circle), y² = 5x (parabola), 2x² + 3y² = 6 (ellipse), x² − 4y² = 4 (hyperbola), 3x² + 3y² = 1 (circle).\n\nBoard summary:\nEllipse: PF₁ + PF₂ = 2a\nx²/a² + y²/b² = 1, c² = a² − b², foci (±c, 0), e = c/a < 1\nx²/25 + y²/16 = 1: a = 5, b = 4, c = 3, e = 3/5\nHyperbola: the difference of PF₁ and PF₂ is 2a\nx²/a² − y²/b² = 1, c² = a² + b², e = c/a > 1\nAsymptotes y = ±bx/a\nx²/9 − y²/16 = 1: vertices (±3, 0), foci (±5, 0), e = 5/3, y = ±4x/3\nParabola: e = 1; circle: e = 0\nTangent to the ellipse: xx₁/a² + yy₁/b² = 1",
+   "evaluation": "1. Find the foci and the eccentricity of x²/100 + y²/36 = 1.\n2. Bring 4x² + 9y² = 36 into standard form and state the lengths of the axes.\n3. Write the equation of the ellipse with foci (±6, 0) and major axis 20.\n4. Find the vertices, foci and asymptotes of x²/16 − y²/9 = 1.\n5. Name the conics with e = 1, e = 0.5 and e = 1.5.\n6. How does a hyperbola differ from an ellipse in its definition as a locus?\nAnswers:\n1. c = 8; (±8, 0); e = 4/5\n2. x²/9 + y²/4 = 1; 6 and 4\n3. a = 10, b² = 100 − 36 = 64; x²/100 + y²/64 = 1\n4. (±4, 0); (±5, 0); y = ±3x/4\n5. Parabola, ellipse, hyperbola\n6. Ellipse: the sum of the distances to the foci is constant; hyperbola: their difference is constant",
+   "conclusion": "Bring the two pins nearer and nearer together with the same thread. Students describe how the ellipse changes, what happens to e, and which curve appears when both pins stand at the same place.",
+   "assignment": "1. A gardener wants an elliptical flower bed 10 m long and 6 m wide. How far apart must the pegs be, and how long must the rope from peg to peg be?\n2. For 9x² − 4y² = 36 find vertices, foci and asymptotes and sketch the curve.\n3. Find the centre and the foci of (x − 2)²/25 + (y + 1)²/9 = 1.\n4. Show that the point (a cos θ, b sin θ) lies on the ellipse x²/a² + y²/b² = 1 for every θ.\nAnswers:\n1. a = 5, b = 3, c = 4: pegs 8 m apart, rope 10 m\n2. x²/4 − y²/9 = 1; (±2, 0); (±√13, 0); y = ±3x/2\n3. Centre (2, −1); foci (6, −1) and (−2, −1)\n4. cos² θ + sin² θ = 1",
+   "figures": [
+    {
+     "n": 1,
+     "title": "An ellipse with its foci",
+     "alt": "The ellipse x²/25 + y²/16 = 1 reaches from −5 to 5 and from −4 to 4. The foci are (−3, 0) and (3, 0). From P(3, 3.2) the distances to them are 6.8 and 3.2, together 10."
+    },
+    {
+     "n": 2,
+     "title": "The hyperbola x²/9 − y²/16 = 1",
+     "alt": "Two curves that open to the left and to the right from (−3, 0) and (3, 0), with the foci (−5, 0) and (5, 0). They come near to two broken slanting lines, the diagonals of a box from −3 to 3 and −4 to 4."
+    }
+   ]
+  },
+  {
+   "id": "s3-further-maths-2-03",
+   "term": 2,
+   "week": 3,
+   "topic": "Statistics",
+   "subtopic": "Scatter diagram, correlation coefficients and the line of best fit",
+   "minutes": 80,
+   "covers": [
+    "Correlation"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. draw a scatter diagram and describe the correlation.\n2. calculate the product moment coefficient r and the rank coefficient.\n3. find the regression line of y on x and use it for an estimate.\n4. explain why correlation does not prove a cause.",
+   "materials": "Graph paper, ruler, a table of data on cardboard, calculators or tables of square roots.",
+   "previous_knowledge": "Students know mean, variance, scatter of points on a graph and the equation of a line.",
+   "introduction": "Ask six students to write on the board how many hours a week they practise a sport or an instrument and how well they do it out of 10. \"Do those who practise more do it better? Always? Nearly always? Can one number say how strong the link is?\"",
+   "presentation": "Step 1: Scatter diagram. Data of six players: x = hours of practice a week, y = score out of 10.\nx: 1, 2, 3, 4, 5, 6\ny: 3, 5, 4, 8, 7, 9\nStudents plot the points as in Figure 1. The cloud rises: positive correlation. If it falls, the correlation is negative; if there is no direction, there is none. Show the three patterns in Figure 2.\n\nStep 2: The number r. The product moment coefficient is\nr = (nΣxy − ΣxΣy) / √((nΣx² − (Σx)²)(nΣy² − (Σy)²))\nThe class fills the columns xy, x², y² and adds:\nn = 6, Σx = 21, Σy = 36, Σxy = 146, Σx² = 91, Σy² = 244\nAbove: 6 × 146 − 21 × 36 = 876 − 756 = 120\nBelow: (546 − 441)(1,464 − 1,296) = 105 × 168 = 17,640; √17,640 = 132.8\nr = 120/132.8 = 0.90\nr always lies from −1 to 1. Near 1: strong positive; near −1: strong negative; near 0: weak or none. A result outside this range is a mistake.\nCommon mistake: mixing Σx² = 91 with (Σx)² = 441.\nEnd of the first period.\n\nStep 3: Regression line. The regression line of y on x is the line of best fit y = a + bx:\nb = (nΣxy − ΣxΣy)/(nΣx² − (Σx)²) = 120/105 = 1.14\na = mean of y − b × mean of x = 6 − 1.143 × 3.5 = 2.0\ny = 2.0 + 1.14x. It passes through the point of the means (3.5, 6).\nEstimate for 4.5 hours: 2.0 + 1.14 × 4.5 = 7.1. An estimate far outside the data, say for 30 hours, is worthless.\n\nStep 4: Ranks. Two judges give points to six dance groups:\nJudge 1: 8, 5, 9, 6, 7, 3, ranks 2, 5, 1, 4, 3, 6\nJudge 2: 7, 6, 9, 4, 8, 3, ranks 3, 4, 1, 5, 2, 6\nd: −1, 1, 0, −1, 1, 0; Σd² = 4\nSpearman's coefficient = 1 − 6Σd²/(n(n² − 1)) = 1 − 24/210 = 0.89\nThe judges agree well. If two values are equal, both get the mean of the two ranks.\n\nStep 5: Cause or not? In a town more umbrellas are sold in the months with more malaria. Do umbrellas cause malaria? No: rain is behind both. Correlation shows a link, not the reason. Let groups invent one more such example.\n\nBoard summary:\nScatter diagram: points (x, y). Rising cloud: positive; falling: negative; no direction: none.\nr = (nΣxy − ΣxΣy)/√((nΣx² − (Σx)²)(nΣy² − (Σy)²)), from −1 to 1\nPractice: r = 120/132.8 = 0.90, strong positive\nLine of best fit y = a + bx: b = (nΣxy − ΣxΣy)/(nΣx² − (Σx)²); a = mean of y − b × mean of x\ny = 2.0 + 1.14x, through the point of the means\nRank coefficient = 1 − 6Σd²/(n(n² − 1))\nJudges: 1 − 24/210 = 0.89\nCorrelation does not prove a cause.",
+   "evaluation": "For x: 1, 2, 3, 4, 5 (days after harvest) and y: 9, 8, 6, 5, 2 (freshness of vegetables): Σx = 15, Σy = 30, Σxy = 73, Σx² = 55, Σy² = 210.\n1. Calculate r.\n2. Describe the correlation in words.\n3. Find the regression line of y on x.\n4. Estimate y for x = 2.5.\n5. Two teachers rank five essays: 1, 2, 3, 4, 5 and 2, 1, 4, 3, 5. Find the rank coefficient.\n6. A student finds r = 1.3. What do you say?\nAnswers:\n1. (365 − 450)/√(50 × 150) = −85/86.6 = −0.98\n2. Strong negative: the longer after the harvest, the less fresh\n3. b = −85/50 = −1.7; a = 6 + 1.7 × 3 = 11.1; y = 11.1 − 1.7x\n4. 11.1 − 4.25 = 6.85\n5. Σd² = 4; 1 − 24/120 = 0.8\n6. There is a mistake; r cannot be greater than 1",
+   "conclusion": "Say three pairs of quantities. Students show with an arm the direction they expect: age and price of a used car (falling), height and arm length (rising), house number and shoe size (no direction).",
+   "assignment": "1. Find r and the line of best fit for x: 2, 4, 6, 8, 10 and y: 5, 8, 9, 12, 16.\n2. Find the rank coefficient of the marks: Physics 72, 65, 80, 58, 65; Chemistry 60, 58, 75, 50, 62.\n3. Measure height and arm span of eight people, draw the scatter diagram and describe it.\n4. A newspaper writes: \"Students with more books at home get better marks, so buy books and marks will rise.\" What is wrong with the \"so\"?\nAnswers:\n1. r = 260/√(200 × 350) = 0.98; y = 2.2 + 1.3x\n2. Ranks 2, 3.5, 1, 5, 3.5 and 3, 4, 1, 5, 2; Σd² = 3.5; 1 − 21/120 = 0.825\n4. The link may have other reasons, such as the time and the education of the parents; correlation does not prove a cause.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Practice and score of six players",
+     "alt": "Six points rise from (1, 3) to (6, 9). The line of best fit y = 2.0 + 1.14x runs through the point of the means (3.5, 6)."
+    },
+    {
+     "n": 2,
+     "title": "Three patterns of a scatter diagram",
+     "alt": "Three small diagrams. The points rise from left to right: positive, r near 1. The points fall: negative, r near −1. The points lie everywhere: no correlation, r near 0."
+    }
+   ]
+  },
+  {
+   "id": "s3-further-maths-2-04",
+   "term": 2,
+   "week": 4,
+   "topic": "Probability",
+   "subtopic": "Random variables, expected value and variance",
+   "minutes": 80,
+   "covers": [
+    "Variance"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. write the probability distribution of a discrete random variable.\n2. calculate its expected value, variance and standard deviation.\n3. use E(aX + b) and Var(aX + b).\n4. decide with the expected value whether a game or a plan is fair.",
+   "materials": "Two dice, a bag with bottle tops of two colours, chalkboard.",
+   "previous_knowledge": "Students know probability, mean and variance of a frequency table, and combinations.",
+   "introduction": "Offer a raffle on the board: \"100 tickets at ₦200. One prize of ₦5,000, five prizes of ₦1,000. Will you buy one?\" Let the class vote. \"In half an hour you will be able to say exactly what a ticket is worth.\"",
+   "presentation": "Step 1: Random variable. A random variable X gives a number to each result of an experiment. It is discrete if its values can be listed. A football team scored in 20 matches: 0 goals twice, 1 goal six times, 2 goals eight times, 3 goals four times. As relative frequencies:\nx: 0, 1, 2, 3\nP(X = x): 0.1, 0.3, 0.4, 0.2\nThe probabilities must add up to 1. Draw Figure 1.\n\nStep 2: Expected value. E(X) is the mean in the long run:\nE(X) = Σ x P(x) = 0 × 0.1 + 1 × 0.3 + 2 × 0.4 + 3 × 0.2 = 1.7\nNo match has 1.7 goals; it is the balance point of the figure.\n\nStep 3: Variance. It measures how far the values spread around the mean:\nVar(X) = E(X²) − (E(X))²\nE(X²) = 0 × 0.1 + 1 × 0.3 + 4 × 0.4 + 9 × 0.2 = 3.7\nVar(X) = 3.7 − 1.7² = 3.7 − 2.89 = 0.81\nStandard deviation σ = √0.81 = 0.9 goals\nThis is the variance that you know from frequency tables, with f/n replaced by the probability.\nCommon mistakes: squaring the probabilities, and forgetting to subtract the square of the mean.\nEnd of the first period.\n\nStep 4: Finding the distribution. Example 2: P(X = x) = kx for x = 1, 2, 3, 4.\nk + 2k + 3k + 4k = 1, k = 1/10\nE(X) = (1 + 4 + 9 + 16)/10 = 3\nE(X²) = (1 + 8 + 27 + 64)/10 = 10; Var(X) = 10 − 9 = 1\nExample 3: a fair die has E(X) = 21/6 = 3.5, E(X²) = 91/6, Var(X) = 91/6 − 49/4 = 35/12.\n\nStep 5: Changing the scale. E(aX + b) = aE(X) + b and Var(aX + b) = a² Var(X). Adding b moves all values and does not change the spread.\nThe team gets ₦2,000 for a match and ₦5,000 for each goal: Y = 5,000X + 2,000.\nE(Y) = 5,000 × 1.7 + 2,000 = ₦10,500; σ of Y = 5,000 × 0.9 = ₦4,500\n\nStep 6: The raffle. Let G be the gain in naira: 4,800 with 0.01; 800 with 0.05; −200 with 0.94.\nE(G) = 48 + 40 − 188 = −100\nOn average each ticket loses ₦100, half of its price. A game is fair if E(G) = 0. In raffles and betting the organiser sets the prizes so that players lose in the long run.\n\nBoard summary:\nRandom variable X: a number for each result. Σ P(x) = 1\nExpected value E(X) = Σ x P(x)\nVariance Var(X) = E(X²) − (E(X))²; standard deviation σ = √Var(X)\nGoals 0, 1, 2, 3 with 0.1, 0.3, 0.4, 0.2:\nE(X) = 1.7; E(X²) = 3.7; Var(X) = 0.81; σ = 0.9\nE(aX + b) = aE(X) + b\nVar(aX + b) = a² Var(X)\nFair game: E(gain) = 0\nRaffle: 4,800 × 0.01 + 800 × 0.05 − 200 × 0.94 = −100; each ticket loses ₦100 on average.",
+   "evaluation": "X takes the values 1, 3, 5 with the probabilities 1/4, 1/2, 1/4.\n1. Find E(X).\n2. Find Var(X).\n3. Find E(4X − 1) and Var(4X − 1).\n4. P(Y = y) = k(5 − y) for y = 1, 2, 3, 4. Find k.\n5. Two coins are tossed, and H is the number of heads. Write the distribution of H and find its variance.\n6. Why can a variance never be negative?\nAnswers:\n1. 1/4 + 3/2 + 5/4 = 3\n2. E(X²) = 1/4 + 9/2 + 25/4 = 11; 11 − 9 = 2\n3. 11; 16 × 2 = 32\n4. k(4 + 3 + 2 + 1) = 1, k = 1/10\n5. 0, 1, 2 with 1/4, 1/2, 1/4; E = 1; 1.5 − 1 = 0.5\n6. It is a mean of squared distances from the expected value, and squares are not negative",
+   "conclusion": "Repeat the vote on the raffle. Who changed the decision, and why? Ask for a prize that would make the raffle fair. (For example a first prize of ₦15,000.)",
+   "assignment": "1. Three students are chosen by lot from 3 boys and 4 girls. X is the number of boys. Find the distribution, E(X) and Var(X).\n2. A trader earns ₦30,000 on a dry day and loses ₦8,000 on a rainy day. The chance of rain is 0.3. Find the expected gain and the standard deviation.\n3. E(X) = 6 and Var(X) = 4. Find E(X²), and E(Y) and σ of Y for Y = 3X + 5.\n4. Two dice are thrown, and D is the difference of the numbers (never negative). Write the distribution of D and find E(D).\nAnswers:\n1. 4/35, 18/35, 12/35, 1/35 for 0, 1, 2, 3; E(X) = 45/35 = 9/7; Var(X) = 24/49\n2. E = 21,000 − 2,400 = ₦18,600; σ = 38,000 × √0.21, about ₦17,400\n3. 40; 23; 6\n4. 0 to 5 with 6/36, 10/36, 8/36, 6/36, 4/36, 2/36; E(D) = 70/36 = 35/18",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Distribution of the goals in a match",
+     "alt": "Four bars: 0 goals 0.1, 1 goal 0.3, 2 goals 0.4 and 3 goals 0.2. A wedge under the axis at 1.7 marks the balance point, the expected value."
+    }
+   ],
+   "care": "Read this first: The raffle stands only on the board; play for no money. Let the result show that a player loses on average, and do not ask who in a family plays or bets."
+  },
+  {
+   "id": "s3-further-maths-2-05",
+   "term": 2,
+   "week": 5,
+   "topic": "Probability Distributions",
+   "subtopic": "The binomial and the Poisson distribution",
+   "minutes": 80,
+   "covers": [
+    "Probability distributions and approximations"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. state the conditions of a binomial experiment and calculate binomial probabilities.\n2. state mean and variance of the binomial distribution.\n3. calculate probabilities with the Poisson distribution.\n4. use the Poisson distribution to approximate the binomial.",
+   "materials": "Coins, slips with five nonsense questions, calculators or tables of e⁻ˣ.",
+   "previous_knowledge": "Students know combinations, the binomial theorem, independent events and random variables.",
+   "introduction": "Give a \"test\" of five questions in a language nobody knows, each with five options. All guess; read out the key you wrote before the lesson. Count how many students have 0, 1, 2 ... right. \"Hardly anyone has 4 or 5. Could we have foretold this table?\"",
+   "presentation": "Step 1: Binomial conditions. 1. A fixed number n of trials. 2. Each trial has two results, success or failure. 3. The chance p of success is the same each time. 4. The trials are independent.\nThe guessing test: n = 5, p = 1/5 = 0.2, q = 1 − p = 0.8.\n\nStep 2: The formula. Exactly 2 right, for example R R W W W, has the chance 0.2² × 0.8³. There are ⁵C₂ = 10 such orders. In general\nP(X = r) = ⁿCᵣ pʳ qⁿ⁻ʳ\nP(X = 2) = 10 × 0.04 × 0.512 = 0.2048\nP(at least 1) = 1 − P(0) = 1 − 0.8⁵ = 1 − 0.3277 = 0.6723\nCommon mistake: forgetting the number of orders ⁿCᵣ.\nFigure 1 shows all six probabilities. In a class of 40 about 40 × 0.2048 = 8 students should have exactly 2 right. Compare with the count from the introduction.\n\nStep 3: Mean np, variance npq. Here np = 1 and npq = 0.8.\nEnd of the first period.\n\nStep 4: Poisson. Some events happen now and then, without a fixed number of trials: calls at a clinic, faults in a roll of cloth, accidents at a junction. If the mean number is λ (say \"lambda\"), then\nP(X = r) = e^(−λ) λʳ/r!, r = 0, 1, 2, ...\nMean and variance are both λ.\nExample 2: A clinic in Gusau gets 3 calls an hour on average. e⁻³ = 0.0498.\nP(0) = 0.0498\nP(1) = 0.0498 × 3 = 0.1494\nP(2) = 0.0498 × 9/2 = 0.2240\nP(more than 2) = 1 − (0.0498 + 0.1494 + 0.2240) = 0.5768\nFor half an hour λ = 1.5, so P(no call) = e^(−1.5) = 0.2231. The mean must fit the time asked for.\n\nStep 5: Poisson for binomial. If n is large, p small and np not above about 5, put λ = np.\nExample 3: 200 bags, each torn with probability 0.01. λ = 2.\nP(3 torn) = e⁻² × 2³/3! = 0.1353 × 8/6 = 0.1804\nThe exact binomial value is 0.1814. The short way is good enough.\n\nStep 6: Which one? Students answer \"binomial\", \"Poisson\" or \"neither\": heads in 12 tosses (binomial); potholes on 1 km of road (Poisson); red cards drawn from a pack without putting back (neither: p changes); defects among 1,000 bulbs with p = 0.002 (binomial, best by Poisson).\n\nBoard summary:\nBinomial: fixed n, two results, same p, independent trials\nP(X = r) = ⁿCᵣ pʳ qⁿ⁻ʳ, q = 1 − p\nMean = np, variance = npq\nn = 5, p = 0.2: P(2) = 10 × 0.2² × 0.8³ = 0.2048; P(at least 1) = 1 − 0.8⁵ = 0.6723\nPoisson: events now and then with mean λ\nP(X = r) = e^(−λ) λʳ/r!; mean = variance = λ\nλ = 3: P(0) = 0.0498, P(1) = 0.1494, P(2) = 0.2240\nLarge n, small p: use Poisson with λ = np.\nn = 200, p = 0.01: λ = 2, P(3) = 0.1804 (exact 0.1814)",
+   "evaluation": "1. State the four conditions of a binomial experiment.\n2. A coin is tossed 6 times. Find the probability of exactly 3 heads.\n3. For n = 4, p = 0.3 find P(at least 1).\n4. A binomial distribution has the mean 12 and the variance 3. Find p and n.\n5. X is Poisson with λ = 2 and e⁻² = 0.1353. Find P(X > 1).\n6. 500 bulbs are each faulty with probability 0.006. Estimate the chance that none is faulty.\nAnswers:\n1. Fixed number of trials; two results; constant p; independent trials\n2. 20/64 = 0.3125\n3. 1 − 0.7⁴ = 1 − 0.2401 = 0.7599\n4. q = 3/12 = 1/4, p = 3/4, n = 16\n5. 1 − 0.1353 − 0.2707 = 0.5940\n6. λ = 3; e⁻³ = 0.0498",
+   "conclusion": "Go back to the nonsense test. A school wants to accept whoever has 3 or more right. How likely is it to pass by guessing? (0.0512 + 0.0064 + 0.0003 = 0.0579.) Is that a safe test?",
+   "assignment": "1. A seed germinates with probability 0.9. Eight are planted. Find the probability that all grow, and that at least 7 grow.\n2. At a junction there are 0.8 accidents a week on average. Find the probability of a week without accident and of two weeks without accident. (e^(−0.8) = 0.4493)\n3. One person in ten is left-handed. Find the probability that in a group of 10 more than 2 are left-handed.\n4. Show that for a Poisson distribution P(r + 1) = P(r) × λ/(r + 1), and find the most likely value when λ = 2.5.\nAnswers:\n1. 0.9⁸ = 0.4305; 0.4305 + 8 × 0.9⁷ × 0.1 = 0.4305 + 0.3826 = 0.8131\n2. 0.4493; 0.4493² = 0.2019\n3. 1 − (0.3487 + 0.3874 + 0.1937) = 0.0702\n4. The factor 2.5/(r + 1) is above 1 for r = 0 and r = 1, below 1 from r = 2; so 2 is the most likely value.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Guessing five questions with five options each",
+     "alt": "Bar chart of the binomial distribution with n = 5 and p = 0.2: 0.3277, 0.4096, 0.2048, 0.0512, 0.0064 and 0.0003 for 0 to 5 right answers."
+    }
+   ]
+  },
+  {
+   "id": "s3-further-maths-2-06",
+   "term": 2,
+   "week": 6,
+   "topic": "Probability Distributions",
+   "subtopic": "The normal distribution and approximation to the binomial",
+   "minutes": 80,
+   "covers": [
+    "Probability distributions and approximations"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. state the properties of the normal curve.\n2. change a value into a standard score z.\n3. find probabilities with a table of the normal distribution.\n4. approximate a binomial distribution by the normal distribution.",
+   "materials": "A copy of the table in Figure 2 on cardboard, graph paper, tape measure.",
+   "previous_knowledge": "Students know mean, standard deviation, histogram and the binomial distribution.",
+   "introduction": "Let the class form a \"living histogram\": students line up in columns by height in steps of 5 cm. Many stand in the middle columns, few at the ends. \"Heights, masses of loaves, errors of measuring: again and again the same hill appears. If one curve fits all, one table is enough.\"",
+   "presentation": "Step 1: The curve. A continuous variable that is normally distributed with mean μ and standard deviation σ has a bell-shaped curve, symmetrical about μ; mean, median and mode are equal. The total area under it is 1, and probability is area. Draw Figure 1:\nabout 68 % of the values lie within σ of the mean, about 95 % within 2σ, about 99.7 % within 3σ.\n\nStep 2: Standard score. z = (x − μ)/σ tells how many standard deviations x lies above the mean. The heights of a group have μ = 165 cm and σ = 8 cm.\nx = 173: z = 8/8 = 1; x = 161: z = −4/8 = −0.5\n\nStep 3: The table. Figure 2 gives Φ(z), the area to the left of z.\nP(X < 173) = Φ(1) = 0.8413\nP(X > 177): z = 1.5; 1 − Φ(1.5) = 1 − 0.9332 = 0.0668\nFor negative z use the symmetry: Φ(−z) = 1 − Φ(z).\nP(161 < X < 173) = Φ(1) − Φ(−0.5) = 0.8413 − (1 − 0.6915) = 0.5328\nAlways sketch the curve and shade the area first.\nCommon mistake: giving Φ(z) when \"greater than\" is asked. Other tables print the area from 0 to z; then 0.5 must be added.\nEnd of the first period.\n\nStep 4: Backwards. How tall must someone be to belong to the tallest 2.28 %? The area to the left is 0.9772, so z = 2.\nx = μ + zσ = 165 + 2 × 8 = 181 cm\n\nStep 5: Normal for binomial. If np and nq are both greater than 5, the binomial looks like a normal curve with μ = np and σ = √(npq).\nExample: 100 tosses of a coin. P(at least 58 heads)?\nμ = 50, σ = √25 = 5\nThe binomial has whole numbers, the curve has not. The bar for 58 begins at 57.5: continuity correction.\nz = (57.5 − 50)/5 = 1.5\nP = 1 − 0.9332 = 0.0668 (exact 0.0666)\n\"At most 58\" would use 58.5.\n\nStep 6: Practice. Loaves have μ = 700 g, σ = 12 g. Group A: P(more than 712 g) (0.1587). Group B: P(less than 682 g) (z = −1.5: 0.0668). Group C: P(from 691 g to 709 g) (z = ±0.75: 0.5468).\n\nBoard summary:\nNormal curve: bell shape, symmetrical about μ, area 1; mean = median = mode\nWithin σ: 68 %; within 2σ: 95 %; within 3σ: 99.7 %\nz = (x − μ)/σ\nΦ(z) = area to the left of z; P(Z > z) = 1 − Φ(z); Φ(−z) = 1 − Φ(z)\nμ = 165, σ = 8: P(X < 173) = Φ(1) = 0.8413\nP(161 < X < 173) = 0.8413 − 0.3085 = 0.5328\nBackwards: x = μ + zσ\nBinomial with np and nq greater than 5: μ = np, σ = √(npq), correct by 0.5\n100 tosses: P(at least 58 heads): z = (57.5 − 50)/5 = 1.5, 0.0668",
+   "evaluation": "In questions 2 to 4, X is normal with μ = 50 and σ = 4.\n1. State three properties of the normal curve.\n2. Find the z-score of 56.\n3. Find P(X < 56).\n4. Find P(45 < X < 52).\n5. Loaves have μ = 700 g and σ = 12 g. Which mass do 97.72 % of the loaves exceed?\n6. A fair coin is tossed 144 times. Use the normal curve to estimate the probability of at most 76 heads.\nAnswers:\n1. Bell-shaped; symmetrical about the mean; total area 1 (or: mean = median = mode; 68 % within σ)\n2. 6/4 = 1.5\n3. 0.9332\n4. z = −1.25 and 0.5; 0.6915 − 0.1056 = 0.5859\n5. z = −2; 700 − 24 = 676 g\n6. μ = 72, σ = 6, z = (76.5 − 72)/6 = 0.75; 0.7734",
+   "conclusion": "Return to the living histogram. Ask, \"Would it still look like a bell if the smallest students of JSS 1 stood with us?\" (No, two hills: two different groups were mixed.) So not every set of data is normal; we must look first.",
+   "assignment": "1. Marks have the mean 54 and the standard deviation 12. What percentage is above 60? How many of 800 candidates is that?\n2. Find the probability that a normal value lies within 1.5σ of the mean.\n3. A machine fills bottles with σ = 5 ml. Only 0.62 % of the bottles may hold less than 500 ml. To what mean must it be set?\n4. Of 100 seeds each germinates with probability 0.9. Estimate the probability that at least 95 germinate.\nAnswers:\n1. z = 0.5; 1 − 0.6915 = 30.85 %; about 247\n2. 2 × 0.9332 − 1 = 0.8664\n3. z = −2.5; 500 + 12.5 = 512.5 ml\n4. μ = 90, σ = 3, z = (94.5 − 90)/3 = 1.5; 0.0668, about 7 %",
+   "figures": [
+    {
+     "n": 1,
+     "title": "The normal curve",
+     "alt": "A bell-shaped curve, symmetrical about μ. About 68 % of the area lies between μ − σ and μ + σ, about 95 % between μ − 2σ and μ + 2σ, about 99.7 % between μ − 3σ and μ + 3σ."
+    },
+    {
+     "n": 2,
+     "title": "Short table of the normal distribution",
+     "alt": "Table of Φ(z), the area to the left of z: 0: 0.5000, 0.25: 0.5987, 0.5: 0.6915, 0.75: 0.7734, 1: 0.8413, 1.25: 0.8944, 1.5: 0.9332, 1.75: 0.9599, 2: 0.9772, 2.25: 0.9878, 2.5: 0.9938, 3: 0.9987. Beside it a bell curve with the area left of z shaded."
+    }
+   ],
+   "care": "Read this first: Some students are shy about their height. Let only volunteers line up, allow no remarks about anybody's body, or use the lengths of leaves or pencils in place of heights."
+  },
+  {
+   "id": "s3-further-maths-2-07",
+   "term": 2,
+   "week": 7,
+   "topic": "Statics",
+   "subtopic": "Forces at a point: resolving, triangle of forces and Lami's theorem",
+   "minutes": 80,
+   "covers": [
+    "Statics"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. resolve a force into two components at right angles.\n2. find the resultant of several forces at a point.\n3. state the conditions for equilibrium of forces at a point.\n4. use the triangle of forces and Lami's theorem.",
+   "materials": "String, a stone or a bag of sand, a ring, protractor, two strong students.",
+   "previous_knowledge": "Students know vectors, sine and cosine of special angles, and weight = mg. We take g = 10 m/s².",
+   "introduction": "Hang a bag from the middle of a string and let two students pull the ends. \"Pull until the string is quite straight.\" They try and cannot. \"How much force would you need?\" Leave the question open until the end of the lesson. Keep feet away from under the bag.",
+   "presentation": "Step 1: Components. A force F that makes the angle θ with the horizontal has the components\nhorizontal F cos θ, vertical F sin θ\n20 N at 30°: 20 cos 30° = 17.3 N and 20 sin 30° = 10 N.\n\nStep 2: Resultant. Three forces act at O: 10 N at 0°, 8 N at 60°, 6 N at 150°, all measured anticlockwise from the right.\nX = 10 + 8 cos 60° + 6 cos 150° = 10 + 4 − 5.20 = 8.80 N\nY = 0 + 8 sin 60° + 6 sin 150° = 6.93 + 3 = 9.93 N\nR = √(8.80² + 9.93²) = √176 = 13.3 N\ntan θ = 9.93/8.80, θ = 48.4°\nCommon mistake: forgetting that the cosine of an angle greater than 90° is negative.\n\nStep 3: Equilibrium. Statics studies bodies at rest. Forces at one point are in equilibrium if their resultant is zero:\nsum of the horizontal components = 0 and sum of the vertical components = 0\nExample: a block of 4 kg rests on a smooth slope of 30° and is held by a force P along the slope. Weight 40 N.\nAlong the slope: P = 40 sin 30° = 20 N\nAt right angles to it: R = 40 cos 30° = 34.6 N\nEnd of the first period.\n\nStep 4: Triangle of forces. If three forces at a point are in equilibrium, they can be drawn one after the other, head to tail, as a closed triangle. A lamp of weight 60 N hangs on two strings that make 30° and 60° with the horizontal. Draw Figure 1 and Figure 2. The triangle has angles of 30°, 60° and 90°, so\nT₁ = 60 sin 30° = 30 N, T₂ = 60 cos 30° = 52.0 N\n\nStep 5: Lami's theorem. For three forces P, Q, S in equilibrium\nP/sin α = Q/sin β = S/sin γ\nwhere α is the angle between the other two forces Q and S, and so on. For the lamp: the angle between T₂ and the weight is 150°, between T₁ and the weight 120°, between the strings 90°.\nT₁/sin 150° = T₂/sin 120° = 60/sin 90°\nT₁ = 60 × 0.5 = 30 N; T₂ = 60 × 0.866 = 52.0 N\nCommon mistake: dividing by the sine of an angle next to the force. Always take the opposite one.\n\nStep 6: The straight string. A bag of 50 N hangs in the middle of a string whose halves make 5° with the horizontal: 2T sin 5° = 50, T = 50/(2 × 0.0872) = 287 N, more than five times the weight. For 0° the force would have to be infinite. So no hanging rope or power line is quite straight.\n\nBoard summary:\nComponents of F at the angle θ: F cos θ (horizontal), F sin θ (vertical)\nResultant: add all X, add all Y; R = √(X² + Y²), tan θ = Y/X\nEquilibrium at a point: sum of X = 0 and sum of Y = 0\nSmooth slope: P = W sin θ, R = W cos θ\nTriangle of forces: three forces in equilibrium form a closed triangle.\nLami's theorem: P/sin α = Q/sin β = S/sin γ; each angle lies opposite its force.\nLamp of 60 N, strings at 30° and 60° to the horizontal: T₁ = 30 N, T₂ = 52.0 N\nSmall angle, large tension: 2T sin 5° = 50, T = 287 N",
+   "evaluation": "1. Find the components of a force of 50 N that makes 60° with the horizontal.\n2. State the two conditions for equilibrium of forces at a point.\n3. Forces of 9 N to the east and 12 N to the north act at a point. Find the resultant and its direction.\n4. A box of 6 kg rests on a smooth slope of 30°. Find the force along the slope that holds it, and the reaction.\n5. A body of 100 N hangs from two strings that both make 30° with the horizontal. Find the tension.\n6. Three forces in equilibrium make angles of 120° with each other. What do you know about their sizes?\nAnswers:\n1. 25 N horizontal, 43.3 N vertical\n2. The horizontal components add up to 0; the vertical components add up to 0\n3. 15 N; tan θ = 12/9, 53.1° north of east\n4. 60 sin 30° = 30 N; 60 cos 30° = 52.0 N\n5. 2T sin 30° = 100; T = 100 N\n6. They are equal, because the three sines are equal",
+   "conclusion": "Come back to the two students with the bag. Now the class explains to them, with a sketch, why they could not win, and at which angle the tension would be equal to the weight. (30°.)",
+   "assignment": "1. Forces of 5 N at 0°, 5 N at 120° and 5 N at 240° act at a point. Find X, Y and the resultant.\n2. A traffic light of 120 N hangs from two cables that make 45° with the horizontal. Find the tension.\n3. A picture of 20 N hangs from a string at 40° and a string at 50° to the horizontal. Use Lami's theorem to find both tensions.\n4. A boat is pulled by two ropes with 400 N each. The angle between the ropes is 60°. Find the total pull.\nAnswers:\n1. X = 5 − 2.5 − 2.5 = 0, Y = 4.33 − 4.33 = 0; R = 0\n2. 2T sin 45° = 120; T = 84.9 N\n3. String at 40°: 20 sin 140° = 20 cos 50° = 12.9 N; string at 50°: 20 sin 130° = 15.3 N\n4. 2 × 400 cos 30° = 693 N",
+   "figures": [
+    {
+     "n": 1,
+     "title": "A lamp on two strings",
+     "alt": "A lamp of 60 N hangs from a knot. The left string T₁ goes up to the ceiling at 30° to the horizontal, the right string T₂ at 60°."
+    },
+    {
+     "n": 2,
+     "title": "The triangle of forces",
+     "alt": "The weight of 60 N points down, T₁ = 30 N and T₂ = 52.0 N follow head to tail and lead back to the start. T₁ and T₂ meet at a right angle."
+    }
+   ],
+   "care": "Read this first: Use a light bag and a sound string, keep it low over the floor, and keep feet away from under it."
+  },
+  {
+   "id": "s3-further-maths-2-08",
+   "term": 2,
+   "week": 8,
+   "topic": "Statics",
+   "subtopic": "Moments, friction and the equilibrium of rigid bodies",
+   "minutes": 80,
+   "covers": [
+    "Statics"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. calculate moments and use the conditions for equilibrium of a rigid body.\n2. find the reactions at the supports of a beam.\n3. calculate limiting friction with F = μR.\n4. solve the problem of a ladder against a smooth wall.",
+   "materials": "A metre rule or straight stick, two books as supports, stones, a wooden block, a board for a slope.",
+   "previous_knowledge": "Students can resolve forces and know equilibrium at a point and the moment of a force.",
+   "introduction": "Lay a stick on two books and put a stone near one end. \"Which book carries more? How much more?\" Then lean the stick against the wall at a steep angle and at a flat one until it slides. \"Every year painters fall because of this. The mathematics of the ladder fits on one page.\"",
+   "presentation": "Step 1: Moments. The moment of a force about a point = force × perpendicular distance from the point. It can turn a body clockwise or anticlockwise. A rigid body is in equilibrium if\n1. the forces upwards and downwards balance,\n2. the forces to the left and to the right balance,\n3. about any point: sum of clockwise moments = sum of anticlockwise moments.\n\nStep 2: Plank on two supports. A uniform plank of 6 m and 200 N rests on supports at its end A and at B, 5 m from A. A girl of 500 N stands 2 m from A. Draw Figure 1. The weight of a uniform plank acts in its middle, 3 m from A.\nMoments about A: R₂ × 5 = 500 × 2 + 200 × 3 = 1,600, R₂ = 320 N\nUpwards = downwards: R₁ = 700 − 320 = 380 N\nTaking moments about a support removes its unknown reaction. This is the trick in most problems.\nCommon mistake: measuring the distance of the weight from the support B instead of from A.\nEnd of the first period.\n\nStep 3: Friction. Friction acts along the surfaces and against the motion that would happen. It grows with the pull up to a greatest value, the limiting friction:\nF = μR, where μ is the coefficient of friction and R the normal reaction\nA block of 5 kg on a floor with μ = 0.4: R = 50 N, limiting friction 20 N. Pull with 15 N: the block stays, and the friction is 15 N, not 20 N. Pull with 24 N: it moves.\n\nStep 4: Rough slope. A block is just about to slide on a slope of the angle α. Along the slope: mg sin α = μR; at right angles: R = mg cos α. Divide:\nμ = tan α\nStudents measure it: tilt a board with a wooden block, and find height ÷ base at the moment of sliding.\n\nStep 5: The ladder. A uniform ladder of 5 m and 200 N leans against a smooth wall; its foot is 3 m from the wall on rough ground. It reaches 4 m high, as 3² + 4² = 5². Draw Figure 2. The smooth wall only pushes: S. The ground gives the reaction R and the friction F.\nVertical: R = 200 N. Horizontal: F = S.\nMoments about the foot: S × 4 = 200 × 1.5 = 300, S = 75 N\nSo F = 75 N, and μ must be at least F/R = 75/200 = 0.375.\nAsk, \"What happens to F if the foot stands farther out?\" It grows, and the ladder slides.\n\nStep 6: Someone climbs. A man of 600 N stands at the top. Now R = 800 N and S × 4 = 200 × 1.5 + 600 × 3 = 2,100, S = 525 N; μ must be at least 525/800 = 0.66. Therefore a second person holds the foot of the ladder, and nobody works on the top rungs.\n\nBoard summary:\nMoment = force × perpendicular distance\nEquilibrium of a rigid body: up = down; left = right; clockwise moments = anticlockwise moments about any point\nPlank: 5R₂ = 500 × 2 + 200 × 3, R₂ = 320 N, R₁ = 380 N\nLimiting friction F = μR; before that friction is equal to the pull.\nJust sliding on a slope: μ = tan α\nLadder on a smooth wall: R = W; F = S; moments about the foot\n4S = 200 × 1.5, S = F = 75 N, μ at least 0.375",
+   "evaluation": "1. State the principle of moments for a body in equilibrium.\n2. A uniform beam AB of 4 m and 100 N rests on supports at A and B. A load of 300 N hangs 1 m from A. Find both reactions.\n3. A block of 8 kg lies on a floor with μ = 0.25. Find the limiting friction. What is the friction if the pull is 12 N?\n4. A block begins to slide on a slope of 30°. Find μ.\n5. A uniform ladder of 10 m and 300 N leans against a smooth wall; its foot is 6 m from the wall. Find the friction at the ground and the least μ.\n6. Why do we take moments about the foot of the ladder?\nAnswers:\n1. The sum of the clockwise moments about any point is equal to the sum of the anticlockwise moments about it\n2. 4R₂ = 300 × 1 + 100 × 2 = 500; at B 125 N, at A 275 N\n3. 0.25 × 80 = 20 N; 12 N\n4. tan 30° = 0.577\n5. 8S = 300 × 3; F = S = 112.5 N; 112.5/300 = 0.375\n6. Because R and F pass through it and have no moment there, so only S is unknown",
+   "conclusion": "Students name three things that make a ladder safe and give the reason from the forces: rough ground (large μ), foot not too far out (small F), a helper on the foot.",
+   "assignment": "1. A uniform plank of 8 m and 240 N rests on supports 1 m from each end. A boy of 400 N stands 3 m from the left end. Find the reactions.\n2. A box of 20 kg is pulled by a horizontal force of 90 N and just moves. Find μ.\n3. How far can a girl of 400 N walk beyond the support B of a uniform plank of 6 m and 300 N, resting on supports at A (one end) and at B, 4 m from A, before it tips?\n4. A uniform ladder of 13 m and 260 N stands with its foot 5 m from a smooth wall. Find the least μ.\nAnswers:\n1. Left 387 N, right 253 N (moments about the left support: 6R = 400 × 2 + 240 × 3 = 1,520)\n2. 90/200 = 0.45\n3. About B: 400d = 300 × 1; d = 0.75 m\n4. 12S = 260 × 2.5, S = 54.2 N; μ = 54.2/260 = 0.21",
+   "figures": [
+    {
+     "n": 1,
+     "title": "The plank on two supports",
+     "alt": "A plank of 6 m rests on supports at its end A and at B, 5 m from A. The girl's 500 N act 2 m from A, the weight 200 N in the middle, 3 m from A. The reactions R₁ and R₂ push up at A and B."
+    },
+    {
+     "n": 2,
+     "title": "Forces on a ladder",
+     "alt": "A ladder of 5 m leans against a smooth wall. Its foot is 3 m from the wall, its top 4 m high. The wall pushes with S to the right at the top, the weight 200 N acts in the middle, the ground pushes up with R at the foot and the friction F acts towards the wall."
+    }
+   ],
+   "care": "Read this first: Work only with a stick on the desk. Nobody climbs a ladder in this lesson."
+  },
+  {
+   "id": "s3-further-maths-2-09",
+   "term": 2,
+   "week": 9,
+   "topic": "Operations Research",
+   "subtopic": "Modelling: the modelling cycle, growth and the critical path",
+   "minutes": 80,
+   "covers": [
+    "Modeling"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. describe the steps of the modelling cycle.\n2. build and test a linear and an exponential model.\n3. draw the network of a project and find its critical path.\n4. name the limits of a model.",
+   "materials": "Chalkboard, cards with activities, strips of paper, a phone if one is at hand.",
+   "previous_knowledge": "Students know what a model is and some kinds of models (SS 1), linear and exponential functions.",
+   "introduction": "Read a message: \"My phone is at 100 %. After one and a half hours it is at 82 %. The bus from Makurdi needs 7 hours. Will the phone last?\" Students guess first. \"We cannot travel with the phone, but we can build a small world of numbers that behaves like it.\"",
+   "presentation": "Step 1: The cycle. Draw Figure 1. Start with a real problem; simplify it and state the assumptions; write it in mathematics; solve; turn the result back into words; test it with reality. If it does not fit, improve the assumptions and go round again. A model is never the truth, but it may be useful.\n\nStep 2: A linear model. Assumption: the battery falls by the same amount every hour.\n18 % in 1.5 hours is 12 % per hour: B = 100 − 12t\nAfter 7 hours: B = 100 − 84 = 16 %. The phone lasts.\nEmpty: 100 − 12t = 0, t = 8.3 hours\nTest: after 5 hours the phone shows 43 %, the model says 40 %. Good enough. Limit: a long video would break the assumption.\n\nStep 3: An exponential model. Water weed in a fish pond covers 50 m². After 6 days it covers 200 m². A constant number per day cannot be right, as every part grows. Assumption: it doubles in equal times. From 50 to 200 is two doublings in 6 days, so one takes 3 days:\nN = 50 × 2^(t/3)\nAfter 12 days: 50 × 2⁴ = 800 m². The pond has 1,000 m², so the model must fail soon after: space and light run out.\nCommon mistake: trusting a model outside the range where it was tested.\nEnd of the first period.\n\nStep 4: A model of a project. A school builds a kitchen. Write the table on the board.\nA clear the site: 2 days, after nothing\nB order materials: 4 days, after nothing\nC foundation: 3 days, after A\nD walls: 5 days, after B and C\nE roof: 3 days, after D\nF water pipes: 4 days, after C\nG finishing: 2 days, after E and F\nDraw the network, Figure 2, box by box. The students place the cards.\n\nStep 5: Forward and critical. The earliest finish of an activity = the latest finish of those before it + its own time.\nA 2; B 4; C 2 + 3 = 5; D 5 + 5 = 10; E 13; F 5 + 4 = 9; G 13 + 2 = 15\nThe project needs at least 15 days. The longest way through the network is the critical path: A, C, D, E, G (2 + 3 + 5 + 3 + 2 = 15). A delay of one day there delays everything. Other activities have slack: F may finish on day 13 instead of 9, slack 4 days; B may finish on day 5 instead of 4, slack 1 day.\n\nStep 6: What if? Ask: The walls take 7 days (17 days in all). The pipes take 7 days (still 15, as 5 + 7 = 12 is before 13). Two extra workers can shorten one activity by a day: which one? (One on the critical path.)\n\nBoard summary:\nModelling cycle: real problem, assumptions, mathematics, solution, meaning, test, improve\nLinear model: B = 100 − 12t (battery in %, t in hours); empty after 8.3 h\nExponential model: N = 50 × 2^(t/3); after 12 days 800 m²\nEvery model has limits; test it with reality.\nCritical path = longest way through the network = shortest possible time of the project\nKitchen: A 2, C 3, D 5, E 3, G 2: 15 days\nSlack = time an activity may be delayed without delaying the project\nSlack of B 1 day, of F 4 days",
+   "evaluation": "1. Write the steps of the modelling cycle in order.\n2. A tank holds 500 litres and loses 40 litres a day. Write a model and find when it is empty.\n3. Bacteria double every 20 minutes. Write a model for a start with 100 and find the number after 2 hours.\n4. What is a critical path?\n5. In the kitchen project the foundation takes 5 days instead of 3. How long does the project take now?\n6. State one limit of the model N = 50 × 2^(t/3).\nAnswers:\n1. Real problem, assumptions, mathematics, solution, meaning in words, test, improve\n2. V = 500 − 40t; after 12.5 days\n3. N = 100 × 2^(t/20), t in minutes; 100 × 2⁶ = 6,400\n4. The longest path through the network; it fixes the shortest time of the project\n5. A 2, C 7, D 12, E 15, G 17: 17 days\n6. It grows without end, but the pond has only 1,000 m²",
+   "conclusion": "Ask each row for one decision in the school that could be prepared with a model: the number of loaves for the canteen, the time for a sports day, the water for the dry season. Which assumption would be the most doubtful?",
+   "assignment": "1. A car worth ₦4,000,000 loses 20 % of its value each year. Write a model and find the value after 3 years.\n2. Plan a school party with at least six activities, times and \"after which\". Draw the network and find the critical path.\n3. Activities: P 3 days; Q 5 days; R 4 days after P; S 2 days after P and Q; T 3 days after R and S. Find the shortest time, the critical path and the slack of Q.\n4. Record the level of water in a leaking bottle every 5 minutes for half an hour. Is a linear model good?\nAnswers:\n1. V = 4,000,000 × 0.8ⁿ; ₦2,048,000\n3. P 3, Q 5, R 7, S 7, T 10: 10 days. S ends 5 + 2 = 7, so both P, R, T and Q, S, T are critical; slack of Q is 0",
+   "figures": [
+    {
+     "n": 1,
+     "title": "The modelling cycle",
+     "alt": "Six boxes in a ring: real problem, assumptions, mathematics, solution, meaning in words, test with reality. From the test a broken arrow leads back to the assumptions if the model does not fit."
+    },
+    {
+     "n": 2,
+     "title": "Network of the kitchen project",
+     "alt": "Seven boxes with name, time and earliest finish: A 2, day 2; B 4, day 4; C 3, day 5; D 5, day 10; E 3, day 13; F 4, day 9; G 2, day 15. Thick arrows join A, C, D, E and G, the critical path. Broken arrows join B to D, C to F and F to G."
+    }
+   ]
+  },
+  {
+   "id": "s3-further-maths-2-10",
+   "term": 2,
+   "week": 10,
+   "topic": "Operations Research",
+   "subtopic": "Theory of games: pay-off matrix, saddle point and mixed strategies",
+   "minutes": 80,
+   "covers": [
+    "Games theory"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. read and write the pay-off matrix of a game for two.\n2. find the saddle point and the value of a game.\n3. remove dominated strategies.\n4. find the best mixed strategies of a 2 × 2 game.",
+   "materials": "Cardboard matrix, two sets of cards, graph paper.",
+   "previous_knowledge": "Students can read a matrix, find expected values and draw straight lines.",
+   "introduction": "Two students play \"match or not\": both show one or two fingers at the same time. If the numbers are equal, Ada gets a point from Bello; if not, Bello gets a point from Ada. Play ten rounds. \"Bello, what happens if you always show one finger?\" Ada soon sees it and wins. \"A good player must not be predictable. How unpredictable? That can be calculated.\"",
+   "presentation": "Step 1: Words. Game theory studies decisions whose result also depends on what others decide: prices, elections, sport, traffic. In a zero-sum game for two, one wins what the other loses. The pay-off matrix shows what the row player gets. The row player wants large numbers, the column player small ones.\nTwo bakeries, Amara (rows) and Bako (columns), choose one of three offers. The numbers are the customers, in tens, that Amara gains from Bako:\n[4 3 5; 1 2 6; 7 0 2]\n\nStep 2: Saddle point. Each player looks at the worst that can happen. Draw Figure 1.\nRow minima: 3, 1, 0. The largest is 3 (maximin).\nColumn maxima: 7, 3, 6. The smallest is 3 (minimax).\nThey are equal, so the game has a saddle point: Amara plays row 1, Bako column 2, and the value of the game is 3. Nobody gains by changing alone. If Bako leaves column 2, he loses 4 or 5 instead of 3.\nCommon mistake: taking the largest of the column minima. For the column player write down the greatest number of each column.\n\nStep 3: Dominance. In [4 1 5; 2 3 4] column 3 is larger than column 1 in both rows (5 > 4, 4 > 2). Bako, who wants small numbers, will never play it. Strike it out: [4 1; 2 3] is left. In the same way a row that is smaller than another row in every place is struck out.\nEnd of the first period.\n\nStep 4: No saddle point. For [4 1; 2 3] the row minima are 1 and 2, the maximin is 2; the column maxima are 4 and 3, the minimax is 3. They differ. If Amara always plays row 2, Bako takes column 1. So she must mix: row 1 with probability p, row 2 with 1 − p.\nIf Bako plays column 1 she expects 4p + 2(1 − p) = 2 + 2p\nIf he plays column 2: p + 3(1 − p) = 3 − 2p\nDraw both lines, Figure 2. Bako takes the lower one each time; Amara chooses the p where the lower line is highest, at the crossing:\n2 + 2p = 3 − 2p, p = 1/4\nValue: 2 + 2 × 1/4 = 2.5\n\nStep 5: The other side. Bako plays column 1 with probability q:\nRow 1: 4q + (1 − q) = 1 + 3q; row 2: 2q + 3(1 − q) = 3 − q\n1 + 3q = 3 − q, q = 1/2, value 1 + 3/2 = 2.5\nBoth ways give the same value; that is the check.\n\nStep 6: The finger game. The matrix for Ada is [1 −1; −1 1]. Pairs find p = 1/2 and the value 0: a fair game, if both choose by chance, for example with a coin. Real decisions are often not zero-sum: two traders who keep the market clean both win.\n\nBoard summary:\nPay-off matrix: gain of the row player. Zero-sum: one wins what the other loses.\nMaximin = largest of the row minima; minimax = smallest of the column maxima\nEqual: saddle point, pure strategies\n[4 3 5; 1 2 6; 7 0 2]: maximin 3 = minimax 3; row 1, column 2, value 3\nDominance: strike out a row that is always smaller, a column that is always larger.\nNo saddle point: mix. [4 1; 2 3]:\n2 + 2p = 3 − 2p, p = 1/4; 1 + 3q = 3 − q, q = 1/2; value 2.5\nA game is fair if its value is 0.",
+   "evaluation": "1. What is a zero-sum game?\n2. Find the saddle point and the value of [2 5 3; 1 0 4; 2 6 1]. Look at the row minima and column maxima.\n3. Remove dominated rows and columns from [3 2; 5 4] and state the value.\n4. Show that [5 1; 2 4] has no saddle point.\n5. Find the best mixed strategy of the row player for [5 1; 2 4] and the value.\n6. When is a game fair?\nAnswers:\n1. A game in which one player wins exactly what the other loses\n2. Row minima 2, 0, 1; column maxima 2, 6, 4; saddle point at row 1, column 1; value 2\n3. Row 1 is dominated; then column 1 is dominated; the value is 4\n4. Row minima 1, 2: maximin 2; column maxima 5, 4: minimax 4; they differ\n5. 2 + 3p = 4 − 3p, p = 1/3; value 3\n6. When its value is 0",
+   "conclusion": "Play the finger game again for ten rounds; this time Bello decides each time with a coin. Compare the score with the first ten rounds and let the class explain why Ada can no longer read him.",
+   "assignment": "1. Find the saddle point of [6 2 5; 7 4 8; 3 1 9].\n2. Two food sellers choose between jollof rice and fried rice. The matrix of the first one is [3 −1; −2 2]. Find her best mixture and the value.\n3. Find the best mixture of the column player in the same game.\n4. Give an example from school or home in which both sides can win if they work together.\nAnswers:\n1. Row minima 2, 4, 1; column maxima 7, 4, 9; row 2, column 2; value 4\n2. 5p − 2 = 2 − 3p, p = 1/2; value 1/2\n3. 4q − 1 = 2 − 4q, q = 3/8; value 1/2",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Pay-off matrix with a saddle point",
+     "alt": "Rows 4 3 5, 1 2 6 and 7 0 2. Row minima 3, 1, 0, the largest is 3. Column maxima 7, 3, 6, the smallest is 3. The 3 in row 1, column 2 is ringed as the saddle point."
+    },
+    {
+     "n": 2,
+     "title": "The best mixture for Amara",
+     "alt": "Two lines over p from 0 to 1. For column 1 the pay-off rises from 2 to 4, for column 2 it falls from 3 to 1 (broken). The lower of the two is highest where they cross, at p = 1/4 with the value 2.5."
+    }
+   ]
+  },
+  {
+   "id": "s3-further-maths-3-01",
+   "term": 3,
+   "week": 1,
+   "topic": "Revision: Sets, Binary Operations and Logic",
+   "subtopic": "Mixed questions of our own on sets, operations and reasoning",
+   "minutes": 80,
+   "covers": [],
+   "objectives": "By the end of the lesson, students should be able to:\n1. solve problems with two sets and use the laws of De Morgan.\n2. test a binary operation for closure, commutativity, identity and inverse.\n3. complete a truth table and recognise a valid argument.",
+   "materials": "Chalkboard, notebooks of SS 1 and SS 2, slips with questions.",
+   "previous_knowledge": "Students learnt sets, binary operations and logic in SS 1 and SS 2.",
+   "introduction": "Give two minutes for a \"memory page\": each student writes everything the words set, operation and argument bring to mind. Then neighbours swap pages and add one thing in another colour. \"In this term we do not learn much that is new. We learn to find the old quickly.\"",
+   "presentation": "Step 1: Sets. Key ideas:\nn(A∪B) = n(A) + n(B) − n(A∩B)\n(A∪B)' = A'∩B' and (A∩B)' = A'∪B' (De Morgan)\nQuestion 1: Of 45 students 25 act in the drama group, 22 speak in the debating club, 6 do neither. How many do both, and how many exactly one?\nIn at least one: 45 − 6 = 39. Both: 25 + 22 − 39 = 8. Exactly one: 39 − 8 = 31.\nTypical mistake: forgetting the 6 outside.\n\nStep 2: Binary operation. On the real numbers without −1 let a * b = a + b + ab.\n2 * 3 = 2 + 3 + 6 = 11\nCommutative: b * a = b + a + ba, the same.\nAssociative: both (a * b) * c and a * (b * c) give a + b + c + ab + ac + bc + abc.\nIdentity e: a + e + ae = a, e(1 + a) = 0, e = 0.\nInverse of a: a + x + ax = 0, x = −a/(1 + a). For a = 4 it is −4/5.\nQuestion 2: solve x * 4 = 29. x + 4 + 4x = 29, x = 5.\nEnd of the first period.\n\nStep 3: Operation table. Figure 1 shows multiplication mod 5 on {1, 2, 3, 4}. Students read from it:\nclosed (only 1 to 4 appear), commutative (the table is symmetrical about its diagonal), identity 1 (its row repeats the head), inverse of 2 is 3 because 2 × 3 = 1, and 4 is its own inverse.\nQuestion 3: solve 3x = 2 in this system. In row 3 the number 2 stands under 4, so x = 4.\n\nStep 4: Logic. p ⇒ q is false only when p is true and q is false. The contrapositive ~q ⇒ ~p always has the same truth value; the converse q ⇒ p may not. Fill Figure 2 with the class: the last column of ((p ⇒ q) ∧ p) ⇒ q contains only T, a tautology. So this argument is valid:\nIf it rains, the match is cancelled. It rains. Therefore the match is cancelled.\nNot valid: If it rains, the match is cancelled. The match is cancelled. Therefore it rains. (There may be another reason.)\n\nStep 5: Ten minutes alone, then compare. Questions 1 to 4 of the evaluation are done in silence with the watch on the table. Partners mark each other's work and name the first wrong line, not only the wrong answer.\n\nBoard summary:\nn(A∪B) = n(A) + n(B) − n(A∩B); De Morgan: (A∪B)' = A'∩B'\nOperation *: closed? commutative? associative? identity e with a * e = a; inverse x with a * x = e\na * b = a + b + ab: e = 0, inverse of a: −a/(1 + a)\nMultiplication mod 5 on {1, 2, 3, 4}: identity 1; 2 and 3 are inverse to each other; 4 is its own inverse\np ⇒ q is false only for T, F\nSame truth value: p ⇒ q and ~q ⇒ ~p\nTautology: true in every line\nValid: p ⇒ q, p, therefore q. Also: p ⇒ q, ~q, therefore ~p.",
+   "evaluation": "1. Of 60 people 38 read a newspaper, 27 listen to the radio news and 9 do neither. How many do both?\n2. On the integers m * n = m + n − 3. Find the identity and the inverse of 7.\n3. Is m * n = m − 2n commutative? Give a pair of numbers as proof.\n4. Solve 4x = 3 in multiplication mod 5.\n5. Write the contrapositive of \"If a number is divisible by 6, it is even\".\n6. All goats eat grass. Bingo eats grass. Can we conclude that Bingo is a goat?\nAnswers:\n1. At least one: 51; 38 + 27 − 51 = 14\n2. e = 3; 7 + x − 3 = 3, x = −1\n3. No; 1 * 2 = −3, but 2 * 1 = 0\n4. x = 2, as 4 × 2 = 8 = 3 (mod 5)\n5. If a number is not even, it is not divisible by 6\n6. No; other animals also eat grass",
+   "conclusion": "Each student marks the three topics of today with a traffic light: green for \"I can explain it\", yellow for \"with help\", red for \"again\". The teacher counts the reds and plans ten extra minutes for the most frequent one.",
+   "assignment": "1. Of 80 households 50 have a radio, 45 a television, 30 a generator; 25 have radio and television, 15 television and generator, 18 radio and generator, 10 all three. How many have none?\n2. On the set of positive rational numbers a * b = ab/4. Find the identity and the inverse of 8.\n3. Make the table of addition mod 4 on {0, 1, 2, 3}. State the identity and all inverses.\n4. Make a truth table that shows ~(p ∨ q) and ~p ∧ ~q to be the same.\nAnswers:\n1. 50 + 45 + 30 − 25 − 15 − 18 + 10 = 77; none: 3\n2. e = 4; 8x/4 = 4, x = 2\n3. Identity 0; 1 and 3 are inverse to each other, 0 and 2 to themselves",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Multiplication mod 5 on {1, 2, 3, 4}",
+     "alt": "Operation table. Row 1: 1 2 3 4. Row 2: 2 4 1 3. Row 3: 3 1 4 2. Row 4: 4 3 2 1. The table is symmetrical about the broken diagonal; the ones are shaded."
+    },
+    {
+     "n": 2,
+     "title": "Truth table of a valid argument",
+     "alt": "Columns p, q, p ⇒ q, (p ⇒ q) ∧ p and the whole statement. Lines TT: T T T; TF: F F T; FT: T F T; FF: T F T. The last column contains only T."
+    }
+   ]
+  },
+  {
+   "id": "s3-further-maths-3-02",
+   "term": 3,
+   "week": 2,
+   "topic": "Revision: Indices, Logarithms, Surds and Series",
+   "subtopic": "Mixed questions of our own with full solutions",
+   "minutes": 80,
+   "covers": [],
+   "objectives": "By the end of the lesson, students should be able to:\n1. solve index equations that lead to a quadratic and logarithm equations.\n2. rationalise denominators and find the square root of a surd expression.\n3. use the formulas of arithmetic and geometric progressions.\n4. add series with the formulas for Σr and Σr².",
+   "materials": "Chalkboard, a formula strip that students make themselves.",
+   "previous_knowledge": "Students know the laws of indices and logarithms, surds, A.P. and G.P.",
+   "introduction": "Write three \"facts\": log(a + b) = log a + log b; √(9 + 16) = 3 + 4; 2³ × 4² = 8⁵. \"Each of these cost somebody marks last year. Who can destroy them in one line each?\" (For a = b = 1 the left side is log 2, the right side 0; the root of 25 is 5, not 7; 2³ × 2⁴ is 2⁷.)",
+   "presentation": "Step 1: Hidden quadratic. Question 1: 4ˣ − 10 × 2ˣ + 16 = 0.\n4ˣ = (2ˣ)². Let y = 2ˣ: y² − 10y + 16 = 0, (y − 2)(y − 8) = 0\n2ˣ = 2 or 2ˣ = 8, so x = 1 or x = 3.\nTypical mistake: stopping at y = 2 and y = 8.\n\nStep 2: Logarithm equation. Question 2: log₂ x + log₂ (x − 2) = 3.\nlog₂ (x(x − 2)) = 3, x² − 2x = 2³ = 8, (x − 4)(x + 2) = 0\nx = 4. The value −2 falls away, as the logarithm of a negative number does not exist. Always test both answers in the first line.\n\nStep 3: Surds. Question 3: (√5 + √3)/(√5 − √3). Multiply above and below by √5 + √3:\n(5 + 2√15 + 3)/(5 − 3) = 4 + √15\nQuestion 4: √(11 + 4√7) = √a + √b. Then a + b = 11 and 2√(ab) = 4√7, ab = 28: a = 4, b = 7.\nThe root is 2 + √7. Check: (2 + √7)² = 4 + 4√7 + 7.\nEnd of the first period.\n\nStep 4: Progressions. Question 5: The 3rd term of an A.P. is 13, the 8th is 38. Find the sum of 20 terms.\na + 2d = 13, a + 7d = 38, 5d = 25, d = 5, a = 3\nS₂₀ = 20/2 × (2 × 3 + 19 × 5) = 10 × 101 = 1,010\nQuestion 6: A G.P. has the first term 8 and the sum to infinity 12. Find r.\n8/(1 − r) = 12, 1 − r = 2/3, r = 1/3\nDraw Figure 1: the sums 8, 10.67, 11.56, 11.85 climb nearer and nearer to 12 but never reach it. A sum to infinity exists only for |r| < 1.\n\nStep 5: Sigma. Σr = n(n + 1)/2 and Σr² = n(n + 1)(2n + 1)/6, both from r = 1 to n.\nQuestion 7: Σ(3r² − 2r) from r = 1 to 20.\nΣr² = 20 × 21 × 41/6 = 2,870; Σr = 210\n3 × 2,870 − 2 × 210 = 8,610 − 420 = 8,190\n\nStep 6: Relay. Rows of five solve a chain: the answer of one student is the start of the next. Solve 3^(2x) = 81 (x = 2); then log₂ 32 minus that number (3); then that number as d of an A.P. with a = 1: find the 6th term (16); then its square root (4); then the sum to infinity of a G.P. with that first term and r = 1/2 (8).\n\nBoard summary:\n4ˣ = (2ˣ)²: put y = 2ˣ and solve the quadratic.\nlog M + log N = log MN; numbers under a logarithm must be positive.\nRationalise with the conjugate: (√5 + √3)/(√5 − √3) = 4 + √15\n√(11 + 4√7) = 2 + √7 (a + b = 11, ab = 28)\nA.P.: Tₙ = a + (n − 1)d; Sₙ = n/2 × (2a + (n − 1)d)\nG.P.: Tₙ = arⁿ⁻¹; Sₙ = a(1 − rⁿ)/(1 − r); sum to infinity a/(1 − r), |r| < 1\nΣr = n(n + 1)/2; Σr² = n(n + 1)(2n + 1)/6",
+   "evaluation": "1. Solve 9ˣ − 12 × 3ˣ + 27 = 0.\n2. Solve log₃ (x + 6) − log₃ x = 2.\n3. Simplify 6/(3 − √3).\n4. Find √(10 + 2√21) in the form √a + √b.\n5. The first three terms of a G.P. are x − 3, x + 1, x + 9. Find x and the common ratio.\n6. Find the sum of the squares of the numbers from 1 to 30.\nAnswers:\n1. (y − 3)(y − 9) = 0; x = 1 or x = 2\n2. (x + 6)/x = 9; x = 3/4\n3. 6(3 + √3)/6 = 3 + √3\n4. a + b = 10, ab = 21: √7 + √3\n5. (x + 1)² = (x − 3)(x + 9); 2x + 1 = 6x − 27, x = 7; terms 4, 8, 16; r = 2\n6. 30 × 31 × 61/6 = 9,455",
+   "conclusion": "The class builds a \"formula strip\": every student gives one formula of today; it goes on the strip only if the student can say what each letter means and when the formula may not be used.",
+   "assignment": "1. Solve 2^(2x + 1) − 9 × 2ˣ + 4 = 0.\n2. Solve log₂ x + log₄ x = 6.\n3. The sum of the first n terms of a series is Sₙ = 3n² + 2n. Find the first three terms and show that it is an A.P.\n4. Write 0.2727... as a sum of a G.P. and as a fraction.\nAnswers:\n1. 2y² − 9y + 4 = 0, y = 4 or 1/2; x = 2 or −1\n2. log₄ x = (log₂ x)/2; 1.5 log₂ x = 6; x = 16\n3. S₁ = 5, S₂ = 16, S₃ = 33; terms 5, 11, 17; the difference Tₙ = 6n − 1 grows by 6 each time\n4. a = 0.27, r = 0.01; 0.27/0.99 = 3/11",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Sums of 8 + 8/3 + 8/9 + ...",
+     "alt": "Five bars: the sums of 1 to 5 terms are 8, 10.67, 11.56, 11.85 and 11.95. They come nearer and nearer to the broken line at 12."
+    }
+   ]
+  },
+  {
+   "id": "s3-further-maths-3-03",
+   "term": 3,
+   "week": 3,
+   "topic": "Revision: Functions, Quadratic Roots and Polynomials",
+   "subtopic": "Mixed questions of our own with full solutions",
+   "minutes": 80,
+   "covers": [],
+   "objectives": "By the end of the lesson, students should be able to:\n1. find composite and inverse functions and state where they are not defined.\n2. form equations from the sum and product of roots.\n3. use the remainder and factor theorems to factorise and sketch a cubic.",
+   "materials": "Graph paper, chalkboard, coloured chalk.",
+   "previous_knowledge": "Students know functions, roots of quadratic equations and polynomials from SS 1 and SS 2.",
+   "introduction": "Play the \"function machine\". One student is f: doubles and adds 1. Another is g: squares. A number goes through f, then g; then the same number through g, then f. \"Same exit?\" For 3 the class gets 49 and 19. \"The order matters. And can the machine run backwards?\"",
+   "presentation": "Step 1: Functions. f(x) = (3x + 2)/(x − 1), g(x) = x² − 3.\nDomain of f: all real numbers except 1.\nInverse: y = (3x + 2)/(x − 1); yx − y = 3x + 2; x(y − 3) = y + 2\nf⁻¹(x) = (x + 2)/(x − 3), x not 3\nCheck: f(2) = 8, f⁻¹(8) = 10/5 = 2.\nfg(x) means g first: fg(3) = f(6) = 20/5 = 4. But fg(2) = f(1) does not exist: a favourite trap.\n\nStep 2: Roots α and β. For ax² + bx + c = 0: α + β = −b/a, αβ = c/a.\nQuestion 1: α, β are the roots of 2x² − 6x + 3 = 0. Find α² + β², 1/α + 1/β and the equation with the roots α², β².\nα + β = 3, αβ = 3/2\nα² + β² = (α + β)² − 2αβ = 9 − 3 = 6\n1/α + 1/β = (α + β)/αβ = 3 ÷ (3/2) = 2\nNew sum 6, new product (3/2)² = 9/4: x² − 6x + 9/4 = 0, that is 4x² − 24x + 9 = 0\nTypical mistake: the sign in x² − (sum)x + (product) = 0.\nEnd of the first period.\n\nStep 3: Remainder and factor. Dividing P(x) by x − a leaves P(a). If P(a) = 0, then x − a is a factor.\nQuestion 2: P(x) = x³ − 4x² + x + 6. P(1) = 4, so the remainder for x − 1 is 4. P(−1) = −1 − 4 − 1 + 6 = 0, so x + 1 is a factor. Divide:\nP(x) = (x + 1)(x² − 5x + 6) = (x + 1)(x − 2)(x − 3)\nTry the divisors of the last number, here ±1, ±2, ±3, ±6.\n\nStep 4: Sketch. The zeros −1, 2 and 3 and the value P(0) = 6 are enough for a sketch: far to the left the cubic is negative, far to the right positive. Draw Figure 1. Read off: P(x) > 0 for −1 < x < 2 or x > 3.\n\nStep 5: Two unknowns. Question 3: x³ + ax² + bx − 6 has the factor x − 1 and leaves the remainder −24 when divided by x + 1. Find a and b.\nP(1) = 0: 1 + a + b − 6 = 0, a + b = 5\nP(−1) = −24: −1 + a − b − 6 = −24, a − b = −17\n2a = −12, a = −6, b = 11\nThe polynomial is (x − 1)(x − 2)(x − 3).\n\nStep 6: Practice with the watch. Twelve minutes for questions 2, 4 and 5 of the evaluation. Three students write their solutions on the board, and the class awards marks for method and for the answer.\n\nBoard summary:\nfg(x) = f(g(x)): g first. Inverse: solve y = f(x) for x, then exchange the letters.\nf(x) = (3x + 2)/(x − 1): f⁻¹(x) = (x + 2)/(x − 3)\nax² + bx + c = 0: α + β = −b/a, αβ = c/a\nα² + β² = (α + β)² − 2αβ; 1/α + 1/β = (α + β)/αβ\nEquation from its roots: x² − (sum)x + (product) = 0\nRemainder of P(x) ÷ (x − a) is P(a); x − a is a factor if P(a) = 0\nx³ − 4x² + x + 6 = (x + 1)(x − 2)(x − 3)",
+   "evaluation": "1. For f(x) = 3x − 2 and g(x) = x² + 1 find gf(2) and fg(2).\n2. Find the inverse of h(x) = (x + 4)/(2x − 1) and state the value that x may not take in h⁻¹.\n3. α and β are the roots of x² − 5x + 3 = 0. Find α² + β².\n4. Form the equation whose roots are α + 1 and β + 1 for the equation in question 3.\n5. Factorise x³ − 13x + 12 completely.\n6. Find k if x³ + kx² − 4 leaves the remainder 12 when divided by x − 2.\nAnswers:\n1. gf(2) = g(4) = 17; fg(2) = f(5) = 13\n2. h⁻¹(x) = (x + 4)/(2x − 1); x not 1/2 (h is its own inverse)\n3. 25 − 6 = 19\n4. Sum 7, product 3 + 5 + 1 = 9; x² − 7x + 9 = 0\n5. (x − 1)(x − 3)(x + 4)\n6. 8 + 4k − 4 = 12; k = 2",
+   "conclusion": "Quick round with thumbs: \"x − 2 is a factor of x² + 4\" (down), \"P(5) = 0 means that x − 5 is a factor\" (up), \"f⁻¹ means 1/f\" (down), \"the roots of x² − 7x + 9 = 0 have the sum 7\" (up).",
+   "assignment": "1. f(x) = 2x/(x + 1). Find f⁻¹(x) and solve f(x) = f⁻¹(x).\n2. One root of x² − 16x + k = 0 is three times the other. Find k.\n3. α and β are the roots of 3x² − x − 5 = 0. Find the value of α³ + β³. Hint: (α + β)³ − 3αβ(α + β).\n4. Solve x³ − x² − 10x − 8 = 0 and sketch the curve y = x³ − x² − 10x − 8.\nAnswers:\n1. f⁻¹(x) = x/(2 − x); 2x(2 − x) = x(x + 1), x = 0 or x = 1\n2. Roots 4 and 12; k = 48\n3. 1/27 + 5/3 = 46/27\n4. (x + 1)(x + 2)(x − 4) = 0; x = −2, −1, 4; the curve cuts the y-axis at −8",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Sketch of y = x³ − 4x² + x + 6",
+     "alt": "A cubic curve that comes from below, cuts the x-axis at −1, passes (0, 6), cuts the axis at 2 and 3 and rises."
+    }
+   ]
+  },
+  {
+   "id": "s3-further-maths-3-04",
+   "term": 3,
+   "week": 4,
+   "topic": "Revision: Counting, Binomial Theorem and Probability",
+   "subtopic": "Mixed questions of our own with full solutions",
+   "minutes": 80,
+   "covers": [],
+   "objectives": "By the end of the lesson, students should be able to:\n1. decide between permutation and combination and solve problems with conditions.\n2. expand a binomial and use it for approximate values.\n3. find a wanted term of an expansion.\n4. solve problems with conditional probability and a tree diagram.",
+   "materials": "Letter cards for the word ILORIN, chalkboard.",
+   "previous_knowledge": "Students know factorials, ⁿPᵣ, ⁿCᵣ, the binomial theorem and the laws of probability.",
+   "introduction": "Six students hold up the letters I, L, O, R, I, N. \"In how many different orders can they stand?\" Someone says 720. Let the two students with I exchange places. \"Did the word change? No. So 720 counts every word twice.\"",
+   "presentation": "Step 1: Arrangements. Question 1: ILORIN has 6 letters, two of them equal: 6!/2! = 360 orders.\nHow many have the two letters I side by side? Tie them together as one letter: 5! = 120.\nNot side by side: 360 − 120 = 240. Counting the opposite is often shorter.\n\nStep 2: Choices. Order does not matter: combination. Question 2: A committee of 5 is chosen from 6 men and 4 women, with at least 2 women.\n2 women, 3 men: ⁴C₂ × ⁶C₃ = 6 × 20 = 120\n3 women, 2 men: ⁴C₃ × ⁶C₂ = 4 × 15 = 60\n4 women, 1 man: ⁴C₄ × ⁶C₁ = 1 × 6 = 6\nTotal 186\nTypical mistake: adding 6 and 20. \"And\" means multiply, \"or\" means add.\n\nStep 3: Binomial theorem. Question 3: Expand (1 + 2x)⁶ up to x³ and find 1.02⁶.\n(1 + 2x)⁶ = 1 + 6(2x) + 15(2x)² + 20(2x)³ + ...\n= 1 + 12x + 60x² + 160x³ + ...\nx = 0.01: 1 + 0.12 + 0.006 + 0.00016 = 1.12616 (exact to 5 places)\nQuestion 4: Find the term without x in (x² + 1/x)⁶.\nGeneral term ⁶Cᵣ (x²)⁶⁻ʳ (1/x)ʳ = ⁶Cᵣ x¹²⁻³ʳ. 12 − 3r = 0, r = 4: ⁶C₄ = 15\nEnd of the first period.\n\nStep 4: Laws of probability.\nP(A∪B) = P(A) + P(B) − P(A∩B); P(A given B) = P(A∩B)/P(B)\nIndependent: P(A∩B) = P(A) × P(B). Mutually exclusive: P(A∩B) = 0.\nQuestion 5: P(A) = 0.5, P(B) = 0.4, P(A∪B) = 0.7. P(A∩B) = 0.5 + 0.4 − 0.7 = 0.2. This is 0.5 × 0.4, so A and B are independent.\n\nStep 5: Tree diagram. Question 6: It rains on a morning with probability 0.3. A bus is late with probability 0.5 if it rains and 0.1 if it is dry. Draw Figure 1.\nP(late) = 0.3 × 0.5 + 0.7 × 0.1 = 0.15 + 0.07 = 0.22\nThe bus is late. How likely is it that it rains?\nP(rain given late) = 0.15/0.22 = 15/22, about 0.68\nAlong the branches multiply, between the ends add. For \"given late\" divide only by the late cases.\n\nStep 6: Make your own. Pairs write one question with a tree of two stages from daily life and its solution, then pass it on. Collect the best ones for the class collection.\n\nBoard summary:\nEqual letters: n!/(p! q! ...); ILORIN: 6!/2! = 360\nSide by side: tie together, 5! = 120\nOrder counts: ⁿPᵣ = n!/(n − r)!; order does not count: ⁿCᵣ = n!/(r!(n − r)!)\nGeneral term of (a + b)ⁿ: ⁿCᵣ aⁿ⁻ʳ bʳ\n(1 + 2x)⁶ = 1 + 12x + 60x² + 160x³ + ...\nP(A∪B) = P(A) + P(B) − P(A∩B)\nP(A given B) = P(A∩B)/P(B); independent: P(A∩B) = P(A) × P(B)\nTree: multiply along the branches, add between the ends.\nP(late) = 0.15 + 0.07 = 0.22; P(rain given late) = 15/22",
+   "evaluation": "1. In how many ways can the letters of the word ABUJA be arranged?\n2. Seven students stand in a row. In how many ways can they stand if two friends insist on being together?\n3. Three books are chosen from 5 novels and 4 plays. How many choices contain exactly 2 novels?\n4. Find the coefficient of x³ in (2 − x)⁵.\n5. Find the term without x in (x + 2/x)⁴.\n6. P(A) = 0.6, P(B) = 0.5, P(A∩B) = 0.2. Find P(A∪B) and P(A given B). Are A and B independent?\nAnswers:\n1. 5!/2! = 60\n2. 2 × 6! = 1,440\n3. ⁵C₂ × ⁴C₁ = 10 × 4 = 40\n4. 10 × 2² × (−1) = −40\n5. 6 × 4 = 24\n6. 0.9; 0.4; no, because 0.6 × 0.5 = 0.3 is not 0.2",
+   "conclusion": "Call out situations: PIN of a phone, handshakes in a group, a team of eleven, the first three in a race, a lucky dip of four sweets. Students shout \"order!\" or \"no order!\".",
+   "assignment": "1. How many four-digit numbers greater than 4,000 can be made from the digits 2, 3, 4, 5, 6 if no digit is repeated?\n2. Expand (1 − x/2)⁸ up to x³ and use it to find 0.95⁸ to 3 decimal places.\n3. A bag holds 5 red and 3 blue pens. Two are taken without putting back. Find the probability that they have different colours.\n4. A test finds an illness in 90 % of the ill and wrongly in 5 % of the healthy. 2 % of the people are ill. What is the chance that a person with a positive test is ill?\nAnswers:\n1. 3 × 4 × 3 × 2 = 72\n2. 1 − 4x + 7x² − 7x³; x = 0.1: 1 − 0.4 + 0.07 − 0.007 = 0.663\n3. 2 × (5/8 × 3/7) = 15/28\n4. 0.018/(0.018 + 0.049) = 18/67, about 0.27; most positive tests are false alarms, so a second test is needed",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Rain and the late bus",
+     "alt": "Tree diagram. Rain 0.3, then late 0.5 (product 0.15) or in time 0.5 (0.15). Dry 0.7, then late 0.1 (0.07) or in time 0.9 (0.63). The two late branches add up to 0.22."
+    }
+   ],
+   "care": "Read this first: The last homework question speaks of an illness and a test. Use only made-up people, ask nobody about his or her own health, and leave real results to a doctor or nurse."
+  },
+  {
+   "id": "s3-further-maths-3-05",
+   "term": 3,
+   "week": 5,
+   "topic": "Revision: Trigonometry",
+   "subtopic": "Compound and double angles, identities, equations and the form R sin(x + α)",
+   "minutes": 80,
+   "covers": [],
+   "objectives": "By the end of the lesson, students should be able to:\n1. use the compound and double angle formulas with exact values.\n2. prove a trigonometric identity.\n3. solve trigonometric equations in a given range.\n4. write a sin x + b cos x as R sin(x + α) and find its greatest value.",
+   "materials": "Set square, chalkboard, graph paper, tables or calculator.",
+   "previous_knowledge": "Students know radians, special angles, the signs in four quadrants and the identity sin² x + cos² x = 1.",
+   "introduction": "Write \"sin(30° + 60°) = sin 30° + sin 60°\" and ask for thumbs. Left 1, right 0.5 + 0.866. \"A sine greater than 1! Which formula do we need instead?\" Let students try to recall it before anybody opens a notebook.",
+   "presentation": "Step 1: Formulas. sin(A ± B) = sin A cos B ± cos A sin B\ncos(A ± B) = cos A cos B ∓ sin A sin B\nsin 2A = 2 sin A cos A; cos 2A = cos² A − sin² A = 1 − 2 sin² A = 2 cos² A − 1\nQuestion 1: sin 75° = sin(45° + 30°) = √2/2 × √3/2 + √2/2 × 1/2 = (√6 + √2)/4\nQuestion 2: A and B are acute, sin A = 3/5, cos B = 5/13. Find sin(A + B) and cos(A + B).\ncos A = 4/5, sin B = 12/13 (right-angled triangles 3, 4, 5 and 5, 12, 13)\nsin(A + B) = 15/65 + 48/65 = 63/65\ncos(A + B) = 20/65 − 36/65 = −16/65\nThe cosine is negative, so A + B is greater than 90°.\n\nStep 2: Identity. Prove (1 − cos 2A)/sin 2A = tan A. Work on one side only:\n(1 − (1 − 2 sin² A))/(2 sin A cos A) = 2 sin² A/(2 sin A cos A) = sin A/cos A = tan A\nTypical mistake: treating it as an equation and moving terms across.\n\nStep 3: Equation. Question 3: 2 cos² x + 3 sin x = 3 for 0° ≤ x ≤ 360°.\nWrite everything in sin x: 2 − 2 sin² x + 3 sin x − 3 = 0\n2 sin² x − 3 sin x + 1 = 0, (2 sin x − 1)(sin x − 1) = 0\nsin x = 1/2: x = 30°, 150°; sin x = 1: x = 90°\nNever divide by sin x or cos x; solutions would be lost.\nEnd of the first period.\n\nStep 4: The form R sin(x + α). a sin x + b cos x is again one sine wave, with R = √(a² + b²) and tan α = b/a.\nQuestion 4: 4 sin x + 3 cos x: R = 5, tan α = 3/4, α = 36.9°\n4 sin x + 3 cos x = 5 sin(x + 36.9°)\nGreatest value 5, when x + 36.9° = 90°, x = 53.1°. Smallest value −5. Draw Figure 1.\nSolve 4 sin x + 3 cos x = 2.5: sin(x + 36.9°) = 0.5, x + 36.9° = 150° or 390°, x = 113.1° or 353.1°. (30° would give a negative x.)\n\nStep 5: Radians. s = rθ, area of a sector = 1/2 r²θ, with θ in radians; 180° = π.\nQuestion 5: r = 6 cm, θ = 1.5: arc 9 cm, area 1/2 × 36 × 1.5 = 27 cm².\n\nStep 6: Correct the script. Write this on the board: \"sin 2x = sin x, 2 sin x cos x = sin x, 2 cos x = 1, x = 60°, 300°.\" Students find the lost solutions 0°, 180° and 360°, because someone divided by sin x.\n\nBoard summary:\nsin(A ± B) = sin A cos B ± cos A sin B\ncos(A ± B) = cos A cos B ∓ sin A sin B\nsin 2A = 2 sin A cos A; cos 2A = 1 − 2 sin² A = 2 cos² A − 1\nsin 75° = (√6 + √2)/4\nIdentity: change one side until it is the other.\nEquation: one function only, factorise, all angles in the range; never divide by sin x.\na sin x + b cos x = R sin(x + α), R = √(a² + b²), tan α = b/a\n4 sin x + 3 cos x = 5 sin(x + 36.9°), greatest value 5 at 53.1°\ns = rθ; sector = 1/2 r²θ (θ in radians)",
+   "evaluation": "1. Find cos 15° in surd form.\n2. A is acute and sin A = 8/17. Find sin 2A and cos 2A.\n3. Solve 2 sin² x = 1 + cos x for 0° ≤ x ≤ 360°.\n4. Prove that (cos A − sin A)(cos A + sin A) = cos 2A.\n5. Write 15 sin x + 8 cos x as R sin(x + α) and state its smallest value.\n6. Find the area of a sector with radius 10 cm and angle 0.8 radians.\nAnswers:\n1. (√6 + √2)/4\n2. cos A = 15/17; 240/289; 161/289\n3. 2 cos² x + cos x − 1 = 0; cos x = 1/2 or −1; x = 60°, 180°, 300°\n4. The product is cos² A − sin² A, and this is cos 2A\n5. 17 sin(x + 28.1°); −17\n6. 40 cm²",
+   "conclusion": "Each student writes the formula that they mixed up most often on a small card and invents a sentence to remember it by. Read out a few.",
+   "assignment": "1. Find cos 105° in surd form from cos(60° + 45°).\n2. Solve cos 2x + sin x = 0 for 0° ≤ x ≤ 360°.\n3. Prove that cos 3A = 4 cos³ A − 3 cos A.\n4. The depth of water in a harbour is d = 6 + 2 sin(30t)° metres, t hours after midnight. Find the greatest depth and the first time it is reached. When is the depth 7 m for the first time?\nAnswers:\n1. 1/2 × √2/2 − √3/2 × √2/2 = (√2 − √6)/4\n2. 2 sin² x − sin x − 1 = 0; sin x = 1 or −1/2; x = 90°, 210°, 330°\n4. 8 m at t = 3, at 3 a.m.; sin(30t)° = 1/2, t = 1, at 1 a.m.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "4 sin x + 3 cos x is one wave",
+     "alt": "Two broken waves, 4 sin x and 3 cos x, and their sum as a full line. The sum is a sine wave of height 5 with its highest point at (53.1°, 5)."
+    }
+   ]
+  },
+  {
+   "id": "s3-further-maths-3-06",
+   "term": 3,
+   "week": 6,
+   "topic": "Revision: Coordinate Geometry",
+   "subtopic": "Line, circle and conic sections: mixed questions of our own",
+   "minutes": 80,
+   "covers": [],
+   "objectives": "By the end of the lesson, students should be able to:\n1. find the distance of a point from a line and the angle between two lines.\n2. find centre and radius of a circle, its tangent at a point and the length of a tangent.\n3. recognise a conic and state its main facts.",
+   "materials": "Squared paper, ruler, compasses, chalkboard.",
+   "previous_knowledge": "Students know the straight line, the circle (SS 2) and the conic sections (second term).",
+   "introduction": "Draw a circle on squared paper, a point outside and a line. \"Without measuring: How far is the point from the line? How long is the tangent from the point? With coordinates the answer is exact, even if the drawing is bad.\"",
+   "presentation": "Step 1: Line tools.\nDistance of (x₁, y₁) from ax + by + c = 0: |ax₁ + by₁ + c|/√(a² + b²)\nQuestion 1: (1, 2) and 3x + 4y − 26 = 0: |3 + 8 − 26|/5 = 15/5 = 3\nAngle between lines with gradients m₁ and m₂: tan θ = |(m₁ − m₂)/(1 + m₁m₂)|\nQuestion 2: y = 3x and y = x/2: (3 − 0.5)/(1 + 1.5) = 1, θ = 45°\nTypical mistake: using a line that is not yet in the form ax + by + c = 0.\n\nStep 2: Centre and radius. Question 3: x² + y² − 6x + 4y − 12 = 0. Complete both squares:\n(x − 3)² + (y + 2)² = 12 + 9 + 4 = 25\nCentre C(3, −2), radius 5.\nReading trick: halve the numbers before x and y and change their signs.\n\nStep 3: Tangent. Question 4: Find the tangent of this circle at P(7, 1). Is P on the circle? 4² + 3² = 25, yes. Draw Figure 1.\nGradient of CP = 3/4; the tangent is at right angles to it: −4/3\ny − 1 = −4/3 × (x − 7), 4x + 3y = 31\nLength of the tangent from Q(15, 3): CQ² = 12² + 5² = 169, so it is √(169 − 25) = 12.\nEnd of the first period.\n\nStep 4: Line and circle. Three cases: two points, one point (tangent) or none. Put the line into the circle and look at the discriminant, or compare the distance from the centre with r. Is 3x + 4y + 24 = 0 a tangent? Distance from (3, −2): |9 − 8 + 24|/5 = 5 = r. Yes.\n\nStep 5: Recognise the conic. Students answer in five lines: name, standard form, a, focus, e.\n9x² + 25y² = 225: ellipse x²/25 + y²/9 = 1, a = 5, foci (±4, 0), e = 0.8\ny² = 12x: parabola, a = 3, focus (3, 0), directrix x = −3, e = 1\n4x² − 5y² = 20: hyperbola x²/5 − y²/4 = 1, a = √5, foci (±3, 0), e = 3/√5 = 1.34\n\nStep 6: A locus. Question 5: P moves so that it is always twice as far from A(6, 0) as from the origin O. Find its path.\n(x − 6)² + y² = 4(x² + y²)\n3x² + 3y² + 12x − 36 = 0\nx² + y² + 4x − 12 = 0, (x + 2)² + y² = 16\nA circle with centre (−2, 0) and radius 4. Square the condition first; then no roots are left.\n\nBoard summary:\nDistance of a point from a line: |ax₁ + by₁ + c|/√(a² + b²)\ntan θ = |(m₁ − m₂)/(1 + m₁m₂)|\nx² + y² − 6x + 4y − 12 = 0: (x − 3)² + (y + 2)² = 25, centre (3, −2), radius 5\nThe tangent is at right angles to the radius: at (7, 1) 4x + 3y = 31\nLength of tangent from Q: √(CQ² − r²)\nLine is a tangent if its distance from the centre is r.\nParabola e = 1, ellipse e < 1, hyperbola e > 1\nLocus: write the condition with distances, square it, tidy up.",
+   "evaluation": "1. Find the distance of (2, −1) from 5x − 12y + 4 = 0.\n2. Find the acute angle between y = 4x + 1 and 3x − 5y = 10.\n3. Find centre and radius of x² + y² + 8x − 2y + 8 = 0.\n4. Find the tangent to x² + y² = 25 at (3, 4).\n5. Find the length of the tangent from (6, 7) to (x − 1)² + (y + 5)² = 25.\n6. Name the conic x²/36 + y²/20 = 1 and find its foci.\nAnswers:\n1. |10 + 12 + 4|/13 = 2\n2. Gradients 4 and 0.6; 3.4/(1 + 2.4) = 1; 45°\n3. (x + 4)² + (y − 1)² = 9; (−4, 1); 3\n4. 3x + 4y = 25\n5. √(25 + 144 − 25) = 12\n6. Ellipse; c² = 16; (±4, 0)",
+   "conclusion": "Groups of three make a \"wanted poster\" for a conic, with name, shape, equation, special points and one use in daily life. The others guess the conic before the name is uncovered.",
+   "assignment": "1. Find the equation of the circle with the diameter from A(2, 1) to B(8, 9).\n2. For which values of c is y = 2x + c a tangent to x² + y² = 20?\n3. Find the points where the line y = x + 1 meets the circle x² + y² = 25.\n4. P moves so that PA² + PB² = 40 for A(−4, 0) and B(4, 0). Find the path of P.\nAnswers:\n1. Centre (5, 5), r = 5; (x − 5)² + (y − 5)² = 25\n2. |c|/√5 = √20, |c| = 10; c = 10 or −10\n3. x² + x − 12 = 0; (3, 4) and (−4, −3)\n4. 2x² + 2y² + 32 = 40, x² + y² = 4; a circle about the origin with radius 2",
+   "figures": [
+    {
+     "n": 1,
+     "title": "A circle and its tangent at P(7, 1)",
+     "alt": "Circle with centre C(3, −2) and radius 5. The radius CP and the tangent 4x + 3y = 31 meet at a right angle at P(7, 1)."
+    }
+   ]
+  },
+  {
+   "id": "s3-further-maths-3-07",
+   "term": 3,
+   "week": 7,
+   "topic": "Revision: Differentiation and Its Uses",
+   "subtopic": "Rules, implicit differentiation, stationary points, rates and best values",
+   "minutes": 80,
+   "covers": [],
+   "objectives": "By the end of the lesson, students should be able to:\n1. choose and use the product, quotient and chain rules.\n2. differentiate an implicit equation.\n3. find and classify stationary points.\n4. solve problems on rates of change and on greatest or least values.",
+   "materials": "A tin, a string, a ruler, graph paper, chalkboard.",
+   "previous_knowledge": "Students know the rules of differentiation from SS 2.",
+   "introduction": "Put a tin on the table. \"The factory wants a closed tin for 170 cm³ and the least metal. Flat and wide like a fish tin, or tall like a drink can?\" Take votes. \"At the end of the lesson the derivative will decide.\"",
+   "presentation": "Step 1: Which rule? Students first name the rule, then work.\ny = x² e^(3x): product. y' = 2x e^(3x) + 3x² e^(3x) = x e^(3x)(2 + 3x)\ny = ln(x² + 1): chain. y' = 2x/(x² + 1)\ny = (2x − 1)/(x + 3): quotient. y' = (2(x + 3) − (2x − 1))/(x + 3)² = 7/(x + 3)²\ny = sin² x: chain. y' = 2 sin x cos x = sin 2x\nTypical mistake: differentiating a product factor by factor.\n\nStep 2: Implicit. Question 1: Find the gradient of x² + xy + y² = 13 at (1, 3). Differentiate each term with respect to x; every y brings dy/dx:\n2x + y + x dy/dx + 2y dy/dx = 0\ndy/dx = −(2x + y)/(x + 2y) = −5/7 at (1, 3)\n\nStep 3: Stationary points. Question 2: y = 2x³ − 3x² − 12x + 4.\ny' = 6x² − 6x − 12 = 6(x − 2)(x + 1) = 0, x = 2 or x = −1\ny'' = 12x − 6: at x = 2 it is 18 > 0, minimum (2, −16); at x = −1 it is −18 < 0, maximum (−1, 11)\nEnd of the first period.\n\nStep 4: Rate of change. Question 3: A round balloon is filled with 100 cm³ of air per second. How fast does the radius grow when r = 5 cm?\nV = 4πr³/3, dV/dr = 4πr² = 100π\ndV/dt = dV/dr × dr/dt: 100 = 100π × dr/dt\ndr/dt = 1/π, about 0.32 cm per second\n\nStep 5: Best value. Question 4: A closed tin holds V = 54π cm³ (about 170 cm³). Which radius needs the least metal?\nπr²h = 54π, h = 54/r²\nS = 2πr² + 2πrh = 2πr² + 108π/r\ndS/dr = 4πr − 108π/r² = 0, r³ = 27, r = 3 cm, h = 6 cm\nS = 18π + 36π = 54π, about 170 cm²\nThe second derivative 4π + 216π/r³ is positive: a minimum. Figure 1 shows how S changes with r. The best tin is as high as it is wide. Plan for all such problems: write the quantity, use the condition to remove one letter, differentiate, set 0, test, answer in words.\n\nStep 6: Motion. s = 2t³ − 9t² + 12t metres. v = 6t² − 18t + 12, a = 12t − 18. In pairs: When is the body at rest? (t = 1 s and 2 s.) When is the acceleration 0? (t = 1.5 s.) Find v then. (−1.5 m/s: it moves backwards.)\n\nBoard summary:\n(uv)' = u'v + uv'; (u/v)' = (u'v − uv')/v²; chain rule dy/dx = dy/du × du/dx\nImplicit: x² + xy + y² = 13: dy/dx = −(2x + y)/(x + 2y)\nStationary point: y' = 0; y'' > 0 minimum, y'' < 0 maximum\ny = 2x³ − 3x² − 12x + 4: maximum (−1, 11), minimum (2, −16)\nRates: dV/dt = dV/dr × dr/dt\nBalloon, r = 5 cm: dr/dt = 1/π cm/s\nTin with V = 54π: S = 2πr² + 108π/r, r = 3 cm, h = 6 cm\nv = ds/dt, a = dv/dt",
+   "evaluation": "1. Differentiate x³ ln x.\n2. Differentiate √(4x + 1).\n3. Find the gradient of x² + y² = 25 at (3, 4).\n4. Find and classify the stationary points of y = x³ − 12x + 1.\n5. The radius of a round patch of oil on water grows at 0.5 cm/s. How fast does its area grow when the radius is 6 cm?\n6. Two positive numbers have the sum 18. Find them if the product of the first and the square of the second is to be as large as possible.\nAnswers:\n1. 3x² ln x + x²\n2. 2/√(4x + 1)\n3. −x/y = −3/4\n4. Maximum (−2, 17), minimum (2, −15)\n5. 2πr × dr/dt = 2π × 6 × 0.5 = 6π, about 18.8 cm²/s\n6. P = (18 − y)y², 36y − 3y² = 0, y = 12; 6 and 12",
+   "conclusion": "Return to the vote about the tin and compare with real tins that students bring: why are many of them taller than wide? (Shape for the hand, stacking, thicker lids.) A mathematical optimum answers only the question that was asked.",
+   "assignment": "1. Differentiate e^(−x) cos 2x.\n2. Find the tangent to y = x² − 3x + 5 at the point where x = 2.\n3. A rectangular field beside a river is fenced on three sides with 200 m of wire. Find the largest area.\n4. A ladder of 6.5 m leans on a wall. Its foot slides away at 0.24 m/s. How fast does the top come down when the foot is 2.5 m from the wall?\nAnswers:\n1. −e^(−x)(cos 2x + 2 sin 2x)\n2. Point (2, 3), gradient 1; y = x + 1\n3. A = x(200 − 2x), x = 50 m, other side 100 m; 5,000 m²\n4. x² + y² = 42.25, y = 6 m; x dx/dt + y dy/dt = 0; 2.5 × 0.24 = 6 × rate; 0.1 m/s",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Metal needed for a tin of 54π cm³",
+     "alt": "The curve of the surface S against the radius r falls steeply, has its lowest point at r = 3 cm with S = 54π, and rises again. The tangent there is level."
+    }
+   ]
+  },
+  {
+   "id": "s3-further-maths-3-08",
+   "term": 3,
+   "week": 8,
+   "topic": "Revision: Matrices, Partial Fractions and Integration",
+   "subtopic": "Mixed questions of our own with full solutions",
+   "minutes": 80,
+   "covers": [],
+   "objectives": "By the end of the lesson, students should be able to:\n1. solve problems with determinants, inverses and Cramer's rule.\n2. join partial fractions and integration in one question.\n3. choose between substitution and parts.\n4. use integration for areas and for distance from velocity.",
+   "materials": "Chalkboard, method cards from the first term, graph paper.",
+   "previous_knowledge": "Students know these topics from the first term.",
+   "introduction": "Start with a quiz in which nothing is calculated: show six tasks and let students name only the tool. \"det [k 2; 8 k] = 0\" (determinant), \"∫x e^(x²) dx\" (substitution), \"∫x eˣ dx\" (parts), \"∫(x + 7)/((x − 1)(x + 3)) dx\" (partial fractions), \"three equations, only y wanted\" (Cramer), \"area between two curves\" (upper minus lower).",
+   "presentation": "Step 1: Matrices. Question 1: For which k has [k 2; 8 k] no inverse? k² − 16 = 0, k = 4 or −4.\nQuestion 2: M = [2 −1; 4 3]. Find M⁻¹ and solve MX = [5; 25].\ndet M = 6 + 4 = 10; M⁻¹ = 1/10 × [3 1; −4 2]\nX = 1/10 × [15+25; −20+50] = [4; 3]\nQuestion 3: Find only z from x + y + z = 4, 2x − y + 3z = 1, x + 2y − z = 7.\nD = 1(1 − 6) − 1(−2 − 3) + 1(4 + 1) = −5 + 5 + 5 = 5\nDz = det [1 1 4; 2 −1 1; 1 2 7] = 1(−7 − 2) − 1(14 − 1) + 4(4 + 1) = −9 − 13 + 20 = −2\nz = −2/5\nAn answer need not be a whole number. Check the lines of the work, not the look of the result.\n\nStep 2: Fractions, then integral. Question 4: ∫(2 to 5) (x + 7)/((x − 1)(x + 3)) dx.\nx + 7 ≡ A(x + 3) + B(x − 1); x = 1: A = 2; x = −3: B = −1\n[2 ln|x − 1| − ln|x + 3|] from 2 to 5\n= (2 ln 4 − ln 8) − (2 ln 1 − ln 5) = ln 16 − ln 8 + ln 5 = ln 10, about 2.30\nEnd of the first period.\n\nStep 3: Substitution or parts? Question 5: ∫(0 to 1) x e^(x²) dx. The derivative of x² stands there up to a factor: u = x², x dx = du/2.\n1/2 × [eᵘ] from 0 to 1 = (e − 1)/2, about 0.86\nQuestion 6: ∫(0 to 1) x eˣ dx: no inner function, so parts.\n[x eˣ − eˣ] from 0 to 1 = (e − e) − (0 − 1) = 1\n\nStep 4: Velocity and distance. Question 7: v = 3t² − 15t + 12 m/s. How far does a body travel from t = 0 to t = 4?\nv = 3(t − 1)(t − 4): it stops at 1 s and 4 s and moves backwards in between. Draw Figure 1.\ns = t³ − 7.5t² + 12t; s(0) = 0, s(1) = 5.5, s(4) = −8\nDistance: 5.5 m forwards + 13.5 m back = 19 m. Displacement: −8 m.\nTypical mistake: integrating from 0 to 4 in one step and answering \"8 m\".\n\nStep 5: Practice on time. Fifteen minutes for questions 1, 3, 4 and 6 of the evaluation, every line written out. Then the class sets a marking plan: one mark for the right method, one for the right working, one for the answer. Students see that a clear method earns marks even when the last number is wrong.\n\nBoard summary:\nNo inverse: det = 0\nM = [2 −1; 4 3]: M⁻¹ = 1/10 × [3 1; −4 2]\nCramer: x = Dx/D, y = Dy/D, z = Dz/D\n(x + 7)/((x − 1)(x + 3)) = 2/(x − 1) − 1/(x + 3); integral from 2 to 5: ln 10\nSubstitution: the derivative of the inner part stands in the integral.\n∫(0 to 1) x e^(x²) dx = (e − 1)/2\nParts: product without such a pair. ∫(0 to 1) x eˣ dx = 1\nDistance: split the integral where v = 0.\nv = 3t² − 15t + 12 from 0 to 4 s: distance 19 m, displacement −8 m",
+   "evaluation": "1. Find x if det [x 3; 4 x − 1] = 0.\n2. Find the determinant of [2 1 0; 3 4 1; 1 0 2].\n3. Resolve (5x − 4)/(x² − x − 2) into partial fractions.\n4. Find ∫(5x − 4)/(x² − x − 2) dx.\n5. Find ∫(0 to π/2) x cos x dx.\n6. Find ∫(0 to 2) x/√(2x² + 1) dx.\nAnswers:\n1. x² − x − 12 = 0; x = 4 or −3\n2. 2(8 − 0) − 1(6 − 1) = 11\n3. 2/(x − 2) + 3/(x + 1)\n4. 2 ln|x − 2| + 3 ln|x + 1| + c\n5. [x sin x + cos x] from 0 to π/2 = π/2 − 1, about 0.57\n6. [√(2x² + 1)/2] from 0 to 2 = (3 − 1)/2 = 1",
+   "conclusion": "Students write a short letter to themselves for the evening before the examination: \"When I see a fraction under the integral sign, first I ...; when I see a product, first I ...\".",
+   "assignment": "1. Solve with an inverse matrix: 3x + 5y = 1 and x + 2y = 1.\n2. Resolve (x² + 2)/(x(x + 1)²) into partial fractions.\n3. Find the area between y = x² and y = 8 − x².\n4. The area under y = 2/x from x = 1 to x = 4 turns about the x-axis. Find the volume.\nAnswers:\n1. det = 1; [2 −5; −1 3] times [1; 1] = [−3; 2]; x = −3, y = 2\n2. 2/x − 1/(x + 1) − 3/(x + 1)²\n3. From −2 to 2: [8x − 2x³/3] = 64/3 square units\n4. π∫(1 to 4) 4/x² dx = 4π(1 − 1/4) = 3π",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Velocity v = 3t² − 15t + 12",
+     "alt": "The curve starts at 12 m/s, cuts the axis at 1 s and 4 s and has its lowest value −6.75 at 2.5 s. The area above the axis is 5.5 m, the hatched area below it is 13.5 m."
+    }
+   ]
+  },
+  {
+   "id": "s3-further-maths-3-09",
+   "term": 3,
+   "week": 9,
+   "topic": "Revision: Statistics and Distributions",
+   "subtopic": "Grouped data with coding, random variables and the three distributions",
+   "minutes": 80,
+   "covers": [],
+   "objectives": "By the end of the lesson, students should be able to:\n1. find mean, variance and median of grouped data with coding.\n2. find unknown probabilities from a given expected value.\n3. choose between the binomial, Poisson and normal distributions.",
+   "materials": "Table of the normal distribution from the second term, chalkboard, graph paper.",
+   "previous_knowledge": "Students know measures of location and dispersion, correlation, random variables and distributions.",
+   "introduction": "Write three statements: \"The mean of the class is 44, so nobody was better than 50.\" \"The variance is −12.\" \"The chance is 1.3.\" Students throw out the impossible ones and correct the first. \"Whoever knows what an answer can look like finds half of the mistakes alone.\"",
+   "presentation": "Step 1: Coding. Marks of 40 students:\n20 to 29: 4; 30 to 39: 10; 40 to 49: 14; 50 to 59: 8; 60 to 69: 4\nDraw Figure 1. Midpoints 24.5, 34.5, 44.5, 54.5, 64.5. Let u = (x − 44.5)/10:\nu: −2, −1, 0, 1, 2\nfu: −8, −10, 0, 8, 8; Σfu = −2\nfu²: 16, 10, 0, 8, 16; Σfu² = 50\nMean = 44.5 + 10 × (−2/40) = 44.5 − 0.5 = 44\nVariance = 10² × (50/40 − (−2/40)²) = 100 × (1.25 − 0.0025) = 124.75\nStandard deviation = √124.75 = 11.2\nTypical mistake: forgetting to multiply the variance by the square of the class width.\n\nStep 2: Median from the table. The 20th value lies in the class 40 to 49, true lower limit 39.5; 14 values come before it.\nMedian = 39.5 + (20 − 14)/14 × 10 = 39.5 + 4.3 = 43.8\nEnd of the first period.\n\nStep 3: Unknown probabilities. Question 2: X takes 1, 2, 3, 4 with 0.1, a, b, 0.2, and E(X) = 2.7. Find a, b and Var(X).\nSum: a + b = 0.7. Expected value: 0.1 + 2a + 3b + 0.8 = 2.7, 2a + 3b = 1.8\nb = 1.8 − 2 × 0.7 = 0.4, a = 0.3\nE(X²) = 0.1 + 4 × 0.3 + 9 × 0.4 + 16 × 0.2 = 8.1\nVar(X) = 8.1 − 2.7² = 8.1 − 7.29 = 0.81\n\nStep 4: Which distribution? Ask in this order. Is there a fixed number of trials with yes or no? Binomial. Do events come now and then with a known mean? Poisson. Is something measured, with μ and σ given? Normal.\nQuestion 3: 40 % of travellers buy water. Of 10 travellers, P(exactly 3 buy)?\n¹⁰C₃ × 0.4³ × 0.6⁷ = 120 × 0.064 × 0.02799 = 0.2150\nQuestion 4: A typist makes 1.5 errors a page on average. P(at most 1 error)?\ne^(−1.5) × (1 + 1.5) = 0.2231 × 2.5 = 0.558\nQuestion 5: Masses have μ = 60 kg, σ = 8 kg. How many of 500 people are above 70 kg?\nz = 10/8 = 1.25; 1 − 0.8944 = 0.1056; 500 × 0.1056 = 52.8, about 53\n\nStep 5: Silent practice. Questions 1 to 4 of the evaluation in fifteen minutes. Afterwards each student writes one sentence about each result in words, for example \"More than half of the pages have at most one error\".\n\nBoard summary:\nCoding u = (x − A)/c: mean = A + c × Σfu/n; variance = c²(Σfu²/n − (Σfu/n)²)\nMarks: mean 44, variance 124.75, standard deviation 11.2\nMedian = L + (n/2 − F)/f × c = 39.5 + 6/14 × 10 = 43.8\nΣ P(x) = 1; E(X) = Σ x P(x); Var(X) = E(X²) − (E(X))²\nBinomial: fixed n, p. P(r) = ⁿCᵣ pʳ qⁿ⁻ʳ; mean np, variance npq\nPoisson: mean λ. P(r) = e^(−λ) λʳ/r!\nNormal: μ, σ. z = (x − μ)/σ, then the table",
+   "evaluation": "1. Values are coded with u = (x − 30)/5. For n = 50, Σfu = 10 and Σfu² = 52. Find mean and variance of x.\n2. X takes 0, 1, 2 with 0.3, p, q and E(X) = 1.1. Find p and q.\n3. A fair die is thrown 5 times. Find the probability of exactly two sixes.\n4. Calls come at 2 per minute on average. Find P(no call in 2 minutes). (e⁻⁴ = 0.0183)\n5. Bulbs last 1,200 hours on average, σ = 80 hours, normal. What part lasts less than 1,100 hours?\n6. What does a standard deviation of 0 tell you?\nAnswers:\n1. 30 + 5 × 0.2 = 31; 25 × (1.04 − 0.04) = 25\n2. p + q = 0.7, p + 2q = 1.1; q = 0.4, p = 0.3\n3. 10 × (1/6)² × (5/6)³ = 1,250/7,776 = 0.161\n4. λ = 4; 0.0183\n5. z = −1.25; 0.1056\n6. All values are equal",
+   "conclusion": "Correct the three statements of the beginning together. Then students name for each measure (mean, median, mode, variance, r, probability) the range in which its value must lie.",
+   "assignment": "1. Ages of 50 members: 10 to 19: 6; 20 to 29: 14; 30 to 39: 18; 40 to 49: 8; 50 to 59: 4. Find mean and standard deviation by coding.\n2. A binomial variable has n = 12 and mean 3. Find p, the variance and P(X = 0).\n3. Marks are normal with μ = 50, σ = 10. The best 15.87 % get grade A. From which mark on? (Φ(1) = 0.8413)\n4. For x: 1, 2, 3, 4, 5 and y: 3, 4, 6, 7, 10 find r and the line of best fit.\nAnswers:\n1. A = 34.5: Σfu = −10, Σfu² = 62; mean 32.5; variance 100 × (1.24 − 0.04) = 120; standard deviation 11.0\n2. p = 0.25; 2.25; 0.75¹² = 0.0317\n3. z = 1; 60\n4. r = 85/√(50 × 150) = 0.98; y = 0.9 + 1.7x",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Marks of 40 students",
+     "alt": "Histogram with five bars that touch, from 19.5 to 69.5: 4, 10, 14, 8 and 4 students."
+    }
+   ]
+  },
+  {
+   "id": "s3-further-maths-3-10",
+   "term": 3,
+   "week": 10,
+   "topic": "Revision: Vectors, Mechanics and Operations Research",
+   "subtopic": "Mixed questions of our own and how to work in the examination",
+   "minutes": 80,
+   "covers": [],
+   "objectives": "By the end of the lesson, students should be able to:\n1. calculate with vectors in three dimensions.\n2. solve problems on slopes with friction and on projectiles.\n3. find an economic order quantity and a best mixed strategy.\n4. plan the time and the order of work in an examination.",
+   "materials": "A ball, a board as a slope, a watch, chalkboard.",
+   "previous_knowledge": "Students know vectors, dynamics, inventory models, statics and games.",
+   "introduction": "Throw a ball gently to a student and back. \"In this one second the ball followed laws that you know: two motions at once. Soon you will meet such a ball again, on paper.\" Then ask the class which three habits help most when the clock is running. Keep the list for the last step.",
+   "presentation": "Step 1: Vectors. a = 2i − j + 2k, b = i + 2j − 2k.\n|a| = √(4 + 1 + 4) = 3, |b| = √(1 + 4 + 4) = 3\na·b = 2 × 1 + (−1) × 2 + 2 × (−2) = −4\ncos θ = −4/(3 × 3) = −4/9, θ = 116.4°\nTwo vectors are at right angles if a·b = 0.\nTypical mistake: writing a·b as a vector. It is a number.\n\nStep 2: Rough slope. Question 2: A body of 4 kg slides down a slope of 30° with μ = 0.25. Find its acceleration (g = 10 m/s²).\nR = mg cos 30° = 40 × 0.866 = 34.6 N; friction 0.25 × 34.6 = 8.66 N\n40 sin 30° − 8.66 = 4a\na = 11.34/4, about 2.8 m/s²\n\nStep 3: Projectile. Question 3: A ball leaves the ground with 40 m/s at 30°. Draw Figure 1.\nUpwards: 40 sin 30° = 20 m/s; across: 40 cos 30° = 34.6 m/s\nTime to the top: 20/10 = 2 s; time of flight 4 s\nGreatest height: 20²/(2 × 10) = 20 m\nRange: 34.64 × 4 = 139 m\nThe motion across is steady; only the motion up and down feels gravity.\nEnd of the first period.\n\nStep 4: Economic order quantity. Question 4: A shop sells 2,000 bags a year. Each order costs ₦1,000, and keeping one bag for a year costs ₦100. How many bags should be ordered at a time?\nQ = √(2DK/h) = √(2 × 2,000 × 1,000/100) = √40,000 = 200 bags, 10 orders a year\nYearly cost: orders 10 × 1,000 = ₦10,000; storage 200/2 × 100 = ₦10,000. At the best quantity both are equal: a good check.\n\nStep 5: Game. Question 5: [3 5; 4 2]. Maximin 3, minimax 4: no saddle point. Row 1 with probability p:\ncolumn 1: 3p + 4(1 − p) = 4 − p; column 2: 5p + 2(1 − p) = 2 + 3p\n4 − p = 2 + 3p, p = 1/2, value 3.5\n\nStep 6: In the examination. Go back to the list and complete it.\nRead all questions first and mark the ones you can do; begin with the surest.\nDivide the time by the marks and look at the watch after every question.\nWrite the formula, then the numbers, then the result with its unit. Method earns marks.\nDraw a sketch for every problem in mechanics and coordinates.\nTest the answer: is a cosine above 1, a probability above 1, a time negative?\nLeave no question empty; the first line of a right method is worth more than silence.\nSleep, water and food before the day help more than a night of cramming.\n\nBoard summary:\na·b = a₁b₁ + a₂b₂ + a₃b₃ = |a||b| cos θ; at right angles: a·b = 0\nRough slope: mg sin α − μmg cos α = ma\nProjectile: up u sin θ, across u cos θ\nTime of flight 2u sin θ/g; height u² sin² θ/(2g); range u² sin 2θ/g\nu = 40 m/s, θ = 30°: 4 s, 20 m, 139 m\nOrder quantity Q = √(2DK/h)\nMixed strategy: put both expected pay-offs equal.\nIn the examination: read, choose, plan the time, show the method, sketch, check, answer everything.",
+   "evaluation": "1. Find the angle between i + k and j − k.\n2. Find t so that 2i + tj − k and 3i − 2j + 4k are at right angles.\n3. A car of 800 kg speeds up from 5 m/s to 20 m/s in 10 s. Find the resultant force.\n4. A stone is thrown at 30 m/s at 45°. Find its range (g = 10 m/s²).\n5. A shop needs 900 crates a year; an order costs ₦2,000, storage ₦1,000 per crate a year. Find the best order quantity.\n6. Find the value of the game [6 2; 3 5].\nAnswers:\n1. cos θ = −1/2; 120°\n2. 6 − 2t − 4 = 0; t = 1\n3. a = 1.5 m/s²; 1,200 N\n4. 900/10 = 90 m\n5. √(2 × 900 × 2,000/1,000) = √3,600 = 60 crates\n6. 3 + 3p = 5 − 3p, p = 1/3; value 4",
+   "conclusion": "End the course with a round: each student says one sentence, \"At the beginning of SS 1 I could not ..., now I can ...\". Wish the class success, and let everyone write down the one topic to be revised this week.",
+   "assignment": "1. Write your own plan for the last four weeks: topics, days, breaks.\n2. Points A(1, 2, 3), B(3, 5, 9). Find the vector AB, its length and the unit vector in its direction.\n3. Two trolleys of 3 kg at 4 m/s and 1 kg at rest collide and stick together. Find the common speed.\n4. A body is projected at 50 m/s at an angle whose sine is 3/5. Find the time of flight, the greatest height and the range.\nAnswers:\n2. 2i + 3j + 6k; 7; (2i + 3j + 6k)/7\n3. 12 = 4v; 3 m/s\n4. Up 30 m/s, across 40 m/s; 6 s; 45 m; 240 m",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Path of the ball",
+     "alt": "The ball leaves the ground at 30° with 40 m/s, is at its highest point of 20 m after 2 s and lands after 4 s at a distance of 139 m. The path is symmetrical."
+    }
+   ]
+  }
+ ]
+}

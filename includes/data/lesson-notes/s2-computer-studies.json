@@ -1,0 +1,868 @@
+{
+ "level": "SS 2",
+ "subject": "Computer Studies",
+ "names": [
+  "Computer Studies",
+  "Computer & IT",
+  "Computer and IT",
+  "Computer Science",
+  "Computer",
+  "ICT",
+  "IT",
+  "Information Technology",
+  "Information Technology (IT)",
+  "Information and Communication Technology",
+  "Computer Studies (ICT)",
+  "Computer Studies/ICT",
+  "Computer Education",
+  "Computer Studies and ICT"
+ ],
+ "notes": [
+  {
+   "id": "s2-computer-studies-1-01",
+   "term": 1,
+   "week": 1,
+   "topic": "Central Processing Unit",
+   "subtopic": "Control unit, arithmetic and logic unit, registers",
+   "minutes": 40,
+   "covers": [
+    "Central Processing Unit(CPU)"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. define the CPU and state its functions.\n2. describe the work of control unit, ALU and registers.\n3. distinguish between arithmetic and logic operations.\n4. explain the word cache and the word core.",
+   "materials": "Four labels: CONTROL UNIT, ALU, REGISTERS, MEMORY; a slip with a short program; chalk.",
+   "previous_knowledge": "Students know the block diagram of a computer from SS 1.",
+   "introduction": "Four students run a kitchen in front of the class. One reads the recipe line by line and gives orders. One cuts and stirs. One holds a small plate with what is needed at this moment. One stands at the store far away. \"Who is the most important?\" The reader without a cook has no soup, the cook without the reader has chaos. \"Exactly this team sits in a chip smaller than a biscuit.\"",
+   "presentation": "Step 1: Meaning. The central processing unit, or processor, is the part of the computer that fetches instructions, interprets them and carries them out. In a microcomputer it is a single chip, the microprocessor. Its functions: to control the sequence of the work, to calculate and compare, and to move data between its registers, the memory and the devices.\n\nStep 2: Parts. Draw Figure 1 on the board and hand out the labels.\nControl unit (CU): fetches each instruction, decodes it (finds out what it means) and sends control signals to all other parts. It does not calculate.\nArithmetic and logic unit (ALU): carries out the operations.\nRegisters: a few very fast places inside the CPU that hold the data and addresses of this moment.\nClock: gives regular pulses, so that all parts work in step, like a drummer for dancers.\n\nStep 3: Two kinds of operations. Arithmetic: +, −, ×, ÷. Logic: comparing (equal, greater, less) and AND, OR, NOT on bits. The result of a comparison is not a number but true or false. Students sort: 7 × 8 (arithmetic); Is the balance greater than the bill? (logic); is the password equal to the stored one? (logic); add VAT (arithmetic). For the line IF M >= 50 the ALU works out M − 50 and looks at the sign: one unit serves both.\n\nStep 4: Play the team. The slip in the memory says: 1 bring A = 34, 2 bring B = 19, 3 subtract, 4 is the result greater than 10? 5 write the result back. The CU reads each line aloud and points; the memory hands over; the registers hold the numbers; the ALU says 15, then true. Repeat with a mistake: the CU skips line 2. What happens? The ALU works with an old number. It cannot notice this.\n\nStep 5: Cache and cores. The memory is much slower than the CPU. Cache is a small, very fast memory in or near the CPU. It keeps copies of data that were used a short time ago, like the plate near the cook. A core is a complete processing unit with its own CU, ALU and registers. A quad-core CPU has four cores and can work on four streams of instructions at the same time. Ask, \"Do four cooks make one egg four times as fast?\" No. Only work that can be divided gains.\n\nBoard summary:\nCPU (processor): the part that fetches, interprets and carries out instructions.\nParts (Figure 1):\n1. Control unit (CU): fetches and decodes instructions, sends control signals\n2. Arithmetic and logic unit (ALU): calculates and compares\n3. Registers: a few very fast places for data and addresses in use\nClock: regular pulses keep all parts in step.\nArithmetic operations: + − × ÷\nLogic operations: comparing, AND, OR, NOT; result true or false\nCache: small, very fast memory in or near the CPU; copies of data that were just used.\nCore: a complete processing unit. Dual-core: two cores, quad-core: four.\nMore cores help only when the work can be divided.",
+   "evaluation": "1. Define central processing unit.\n2. Which part of the CPU decodes instructions?\n3. Name two arithmetic and two logic operations.\n4. What is a register, and why is it needed?\n5. Why does a cache make a computer faster?\n6. \"A quad-core computer does every job four times as fast.\" Is this right?\nAnswers:\n1. The part of the computer that fetches, interprets and carries out instructions.\n2. The control unit.\n3. Arithmetic: adding, multiplying; logic: comparing, AND (others are possible).\n4. A very fast place inside the CPU for data or an address in use; the ALU can work at once with what lies there.\n5. Data that is needed again comes from the fast cache and not from the slower main memory.\n6. No, only jobs that can be divided among the cores gain; one single chain of steps does not.",
+   "conclusion": "Take the kitchen once more. The class gives the four students their names in the CPU, and one more: who is the cache?",
+   "assignment": "1. Draw the CPU with its parts and write one sentence for each.\n2. Sort: 12 + 5, is X equal to Y?, 100 − 37, is the tank full AND the valve open?\n3. Look for the data of a phone or computer in an advertisement. Which words about the CPU appear? Explain two of them.\n4. Write a talk of eight lines between the control unit and the ALU about who does more.\nAnswers:\n2. Arithmetic: 12 + 5, 100 − 37. Logic: is X equal to Y, tank full AND valve open.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Inside the CPU (simplified)",
+     "alt": "A frame CPU with control unit, ALU, registers, clock and cache. Broken arrows show control signals from the control unit; full arrows show data between registers and ALU and between cache and main memory."
+    }
+   ]
+  },
+  {
+   "id": "s2-computer-studies-1-02",
+   "term": 1,
+   "week": 2,
+   "topic": "Central Processing Unit",
+   "subtopic": "Special registers and the system bus",
+   "minutes": 40,
+   "covers": [
+    "Central Processing Unit(CPU)",
+    "Computer Data Conversion"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. state the function of five special registers.\n2. distinguish between a register and the main memory.\n3. describe address bus, data bus and control bus.\n4. calculate how many places an address bus can reach.",
+   "materials": "Three ropes or chalk lines of different colour, small cards, chalk.",
+   "previous_knowledge": "Students know control unit, ALU and registers.",
+   "introduction": "\"A postman needs two things before he can walk,\" say. \"Which?\" The letter and the address. \"If he has a letter without an address, or an address without a letter, he stands still.\" In a computer data and address even travel on different roads. Let a student be the postman between two desks: one hand carries the number of the house, the other the letter.",
+   "presentation": "Step 1: Special registers. Write the names and let students find the reason for each.\nProgram counter (PC): address of the next instruction. After each fetch it goes up by 1.\nMemory address register (MAR): address of the place in memory that is to be read or written.\nMemory data register (MDR): the data or instruction that comes from memory or goes there. Some books say memory buffer register.\nCurrent instruction register (CIR): the instruction that is being carried out.\nAccumulator (ACC): the results of the ALU.\nAsk, \"Which one is like the finger that you keep on the line of a recipe?\" The PC.\n\nStep 2: Register and main memory. Compare in two columns.\nRegister: inside the CPU; very few; holds one item for a moment; fastest of all.\nMain memory: outside the CPU; thousands of millions of places; holds whole programs and data in use; slower.\nRegisters have names, places in memory have addresses.\n\nStep 3: Buses. A bus is a set of wires that several parts share for moving signals. Draw Figure 1 on the board.\nAddress bus: carries addresses from the CPU to memory and devices. One direction.\nData bus: carries data and instructions. Both directions.\nControl bus: carries orders and signals such as \"read\", \"write\", clock and interrupt.\nLay the ropes between two desks. To read place 6: 6 goes along the first rope, \"read\" along the third, and the contents come back along the second.\n\nStep 4: How many addresses? One wire can be 0 or 1. Two wires give 00, 01, 10, 11, four addresses. Each further wire doubles the number. With n wires there are 2ⁿ addresses.\n8 wires: 2⁸ = 256.\n10 wires: 2¹⁰ = 1,024.\n16 wires: 2¹⁶ = 65,536.\n20 wires: 2²⁰ = 1,048,576.\nIf each place holds 1 byte, 16 wires reach 65,536 bytes = 64 KB. How many wires for 4,096 places? Double from 1 until 4,096: twelve times. So 12.\n\nStep 5: Write to memory. Pairs describe how the CPU stores the number 50 at address 9: address 9 into the MAR and on the address bus; 50 into the MDR and on the data bus; \"write\" on the control bus; the memory puts 50 into place 9. The old contents are lost. When reading, the contents stay.\n\nBoard summary:\nRegisters:\nPC: address of the next instruction\nMAR: address that is to be read or written\nMDR: data on its way from or to the memory\nCIR: instruction being carried out\nACC: results of the ALU\nRegister: inside the CPU, few, fastest. Main memory: outside, very many places, slower.\nBus: set of wires shared by several parts (Figure 1).\nAddress bus: addresses, one direction\nData bus: data and instructions, both directions\nControl bus: read, write, clock and other signals\nn address wires reach 2ⁿ places.\n2¹⁰ = 1,024; 2¹⁶ = 65,536 places, with 1 byte each 64 KB\nWriting replaces the old contents; reading leaves them.",
+   "evaluation": "1. What does the program counter hold?\n2. Distinguish between MAR and MDR.\n3. State two differences between a register and the main memory.\n4. Which bus has only one direction? Why?\n5. How many places can 12 address wires reach?\n6. Which signals go on the three buses when the CPU reads place 20?\nAnswers:\n1. The address of the next instruction.\n2. MAR holds the address of the place in memory; MDR holds the data that is read from there or written there.\n3. A register is inside the CPU, there are few and they are the fastest; main memory is outside, has very many places and is slower.\n4. The address bus: only the CPU says which place is wanted; the memory does not send addresses back.\n5. 2¹² = 4,096.\n6. Address bus: 20; control bus: read; data bus: the contents of place 20 go to the CPU.",
+   "conclusion": "The postman comes back. Students tell him in the words of today what is in his left hand, what in his right hand, and which whistle he hears.",
+   "assignment": "1. Draw CPU, memory and an output device with the three buses and arrows.\n2. How many address wires are needed for (a) 512 places (b) 2,048 places (c) 1,048,576 places?\n3. Make five riddles for the five registers, for example \"I always look one step ahead\".\n4. What would go wrong if two parts put different data on the data bus at the same time?\nAnswers:\n2. (a) 9 (b) 11 (c) 20.\n4. The signals would mix, and nobody could read the right data; so the control unit allows only one part to send at a time.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "CPU, memory and the three buses",
+     "alt": "Left the CPU with the registers PC, MAR, MDR, CIR and ACC, right the memory with numbered places. Three wide arrows join them: the address bus in one direction, the data bus in both directions, the control bus with read and write."
+    }
+   ]
+  },
+  {
+   "id": "s2-computer-studies-1-03",
+   "term": 1,
+   "week": 3,
+   "topic": "Computer Data Conversion",
+   "subtopic": "The fetch and execute cycle with a paper computer",
+   "minutes": 80,
+   "covers": [
+    "Computer Data Conversion"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. describe the stages of the fetch and execute cycle.\n2. explain the parts of an instruction: operation code and operand.\n3. trace a small machine program with registers.\n4. write programs of up to eight instructions for the paper computer.",
+   "materials": "A row of ten desks or chalk squares numbered 0 to 9 as memory, slips of paper, cards PC, CIR, ACC; chalk.",
+   "previous_knowledge": "Students know the registers, the buses and the levels of programming languages.",
+   "introduction": "Ten slips lie face down on ten squares, numbered 0 to 9. A student gets only one rule: \"Read square 0, do what it says, then read the next square.\" He turns the first: \"Clap twice.\" The next: \"Go to square 5.\" Square 5: \"Sit down.\" Ask, \"Did he understand the whole plan?\" No. \"He only ever knows one line, and still the plan is done. That is how a processor lives.\"",
+   "presentation": "Step 1: The instruction. A machine instruction has two parts: the operation code (opcode) says what to do, the operand says with what, mostly by an address. In LDA 5 the opcode is LDA and the operand 5: load the contents of place 5 into the accumulator. Our paper computer knows:\nLDA n: contents of place n into ACC\nADD n: add contents of place n to ACC\nSUB n: subtract contents of place n from ACC\nSTA n: store ACC in place n\nJMP n: go on at place n\nJZ n: go on at place n if ACC is 0\nHLT: halt\n\nStep 2: The cycle. Draw Figure 1 on the board.\nFetch: the address in the PC goes to the MAR; the instruction comes from memory through the MDR into the CIR; the PC goes up by 1.\nDecode: the control unit finds out what the opcode means.\nExecute: the instruction is carried out, often with the ALU.\nThen again from the beginning, thousands of millions of times a second, until HLT.\n\nStep 3: First program. The squares hold: 0 LDA 5, 1 ADD 6, 2 STA 7, 3 HLT, 5 the number 12, 6 the number 30. Three students are PC, CIR and ACC and hold slips. Trace with Figure 2.\nAfter square 0: PC 1, ACC 12.\nAfter square 1: PC 2, ACC 42.\nAfter square 2: PC 3, place 7 holds 42.\nSquare 3: halt.\nAsk, \"What tells the computer that 12 is a number and LDA 5 an order?\" Nothing but the PC: whatever it points to is taken as an instruction.\nEnd of the first period.\n\nStep 4: Change it. The class changes one slip so that 30 − 12 is worked out: 0 LDA 6, 1 SUB 5. ACC 18. Then a program for A + B − C with A in 6, B in 7, C in 8 and the result in 9: LDA 6, ADD 7, SUB 8, STA 9, HLT. Test with 20, 15 and 8: 27.\n\nStep 5: A jump. Count down from 3.\n0 LDA 7\n1 JZ 4\n2 SUB 8\n3 JMP 1\n4 HLT\nPlace 7 holds 3, place 8 holds 1. Trace the ACC: 3, not zero, 2, not zero, 1, not zero, 0, then JZ sends the PC to 4, halt. \"What has the jump changed?\" Only the PC. All loops of high-level languages become such jumps.\n\nStep 6: Speed of the cycle. The slip computer needs perhaps 10 seconds for one instruction. A real one does 1,000,000,000 in one second. For the same number the class would need 10,000,000,000 seconds, about 317 years.\n\nBoard summary:\nInstruction = operation code (what to do) + operand (with what, mostly an address).\nFetch and execute cycle (Figure 1):\n1. Fetch: PC to MAR; instruction from memory through MDR to CIR; PC + 1\n2. Decode: the control unit interprets the opcode\n3. Execute: the instruction is carried out\nThen the next cycle, until HLT.\nProgram for 12 + 30:\n0 LDA 5\n1 ADD 6\n2 STA 7\n3 HLT\n5: 12, 6: 30, 7: result 42\nTrace: ACC 12, then 42 (Figure 2)\nJMP n: go on at place n. JZ n: only if ACC is 0. A jump changes only the PC.",
+   "evaluation": "1. Name the three stages of the cycle and say what happens in each.\n2. Which part is the opcode and which the operand in SUB 8?\n3. What happens to the PC in the fetch stage?\n4. Place 5 holds 9, place 6 holds 4. What is in the ACC after LDA 5, ADD 5, SUB 6?\n5. Write a program that adds the contents of place 7 three times and stores the result in place 8.\n6. What would happen if HLT were missing in the first program?\nAnswers:\n1. Fetch: the instruction is brought from memory into the CIR and the PC goes up by 1; decode: the control unit interprets it; execute: it is carried out.\n2. Opcode SUB, operand 8.\n3. It goes up by 1, so that it points to the next instruction.\n4. 9 + 9 − 4 = 14.\n5. LDA 7, ADD 7, ADD 7, STA 8, HLT.\n6. The computer would take the contents of the next places as instructions and do something senseless or stop with an error.",
+   "conclusion": "All stand up and speak the cycle in rhythm with three movements: fetch (reach out), decode (finger to the head), execute (clap). Faster and faster, until the teacher calls \"HLT\".",
+   "assignment": "1. Trace this program: 0 LDA 6, 1 SUB 7, 2 SUB 7, 3 STA 8, 4 HLT with 50 in place 6 and 15 in place 7. Give ACC after each step.\n2. Write a program that exchanges the contents of places 7 and 8 with the help of place 9.\n3. Work out how often the count-down program carries out SUB when place 7 holds 6 and place 8 holds 2.\n4. Explain with your own example why the order of instructions matters.\nAnswers:\n1. 50, 35, 20; place 8 holds 20.\n2. 0 LDA 7, 1 STA 9, 2 LDA 8, 3 STA 7, 4 LDA 9, 5 STA 8, 6 HLT.\n3. Three times: 4, 2, 0.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "The fetch and execute cycle",
+     "alt": "Three boxes in a ring: fetch the instruction from memory into the CIR and add 1 to the PC; decode it; execute it; back to fetch. After HLT the computer stops."
+    },
+    {
+     "n": 2,
+     "title": "Program and trace on the paper computer",
+     "alt": "Left the memory: places 0 to 3 hold LDA 5, ADD 6, STA 7, HLT; 5 holds 12, 6 holds 30, 7 gets 42. Right the trace: ACC 12, 42, 42 and PC 1, 2, 3, 4."
+    }
+   ]
+  },
+  {
+   "id": "s2-computer-studies-1-04",
+   "term": 1,
+   "week": 4,
+   "topic": "Computer Data Conversion",
+   "subtopic": "From letters, pictures and sound to bits, and back again",
+   "minutes": 80,
+   "covers": [
+    "Computer Data Conversion"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. change numbers up to 255 into binary and back.\n2. code text with the ASCII table.\n3. describe how a picture and a sound become bits.\n4. explain analogue-to-digital conversion and its opposite.\n5. calculate the size of a sound file.",
+   "materials": "Squared paper, chalk; a string or rope for the wave.",
+   "previous_knowledge": "Students know bits, bytes and small binary numbers from JSS 2, pixels and signals from SS 1.",
+   "introduction": "Write on the board: 01001010 01001111 01010011. \"This is the name of a city in Nigeria.\" After a minute of guessing: \"In one hour you will read it as easily as a road sign.\" Do not give the answer yet.",
+   "presentation": "Step 1: Why convert? The memory holds only bits. People have letters, pictures, sound and measured values. So every input is converted into bits and every output back into a form for people. The conversion follows a code, a table on which both sides agree.\n\nStep 2: Numbers with eight bits. The places are 128, 64, 32, 16, 8, 4, 2, 1.\n01001101 = 64 + 8 + 4 + 1 = 77.\nFrom decimal: divide by 2 and write the remainders from the bottom up. 77: 38 r 1, 19 r 0, 9 r 1, 4 r 1, 2 r 0, 1 r 0, 0 r 1. Upwards: 1001101, with eight bits 01001101. The largest number is 11111111 = 255.\nStudents change 200 (11001000) and 00101010 (42).\n\nStep 3: Text. In the ASCII code A is 65, B is 66 and so on to Z, 90; a is 97; the space is 32. Now read the city: 01001010 = 64 + 8 + 2 = 74, J; 01001111 = 79, O; 01010011 = 83, S. For all scripts of the world and signs such as ẹ, ọ and ṣ there is the larger code Unicode.\nPairs code BAG: 66, 65, 71, which is 01000010 01000001 01000111.\nEnd of the first period.\n\nStep 4: Pictures. Draw Figure 1 on the board. Each square is black (1) or white (0). Every row of 8 squares is one byte: the top row 00011000 = 24. So this small house needs 8 bytes. For colours each pixel needs more bits. One student dictates numbers, a partner draws: 129, 66, 36, 24, 24, 36, 66, 129. (A cross from corner to corner.)\n\nStep 5: Sound. A sound is a wave of air pressure, an analogue quantity. Draw Figure 2 on the board. The converter measures the height at equal distances of time (sampling) and gives each value the nearest of a few steps (quantising). In the figure there are eight steps, so 3 bits are enough. The device is an analogue-to-digital converter (ADC). For the loudspeaker a digital-to-analogue converter (DAC) makes a wave again. \"How can the copy come nearer to the wave?\" More samples in a second and more steps.\n\nStep 6: The size. Music is often sampled 44,100 times a second with 2 bytes for each value and 2 channels (stereo).\n44,100 × 2 × 2 = 176,400 bytes in a second.\nOne minute: 176,400 × 60 = 10,584,000 bytes, about 10.1 MB.\nSpeech with 8,000 samples of 1 byte and one channel: 480,000 bytes a minute. Ask, \"Why does a phone send speech in this small form?\" Less data, quicker, and still understood.\n\nBoard summary:\nEvery input is converted into bits by a code, every output back.\nPlaces of a byte: 128 64 32 16 8 4 2 1\n01001101 = 64 + 8 + 4 + 1 = 77; largest number 255\nDecimal to binary: divide by 2, read the remainders from the bottom up.\nASCII: A = 65, B = 66 ... Z = 90, a = 97, space = 32. Unicode: code for all scripts.\nJOS = 74 79 83 = 01001010 01001111 01010011\nPicture: each pixel has a code; 8 black-and-white pixels = 1 byte (Figure 1).\nSound: sampling (measure at equal times) and quantising (nearest step) (Figure 2)\nADC: analogue to digital. DAC: digital to analogue.\n44,100 samples × 2 bytes × 2 channels × 60 s = 10,584,000 bytes in a minute",
+   "evaluation": "1. Change to decimal: (a) 00110010 (b) 10000001\n2. Change 90 into eight bits.\n3. Which word is 01000011 01000001 01010000?\n4. What do ADC and DAC do? Name a device for each.\n5. A row of a picture is 11100111. Which number is stored?\n6. Speech is sampled 8,000 times a second with 1 byte. How many bytes are needed for 30 seconds?\nAnswers:\n1. (a) 32 + 16 + 2 = 50 (b) 128 + 1 = 129.\n2. 64 + 16 + 8 + 2 = 90: 01011010.\n3. 67, 65, 80: CAP.\n4. ADC changes an analogue signal into digital values (microphone input); DAC changes digital values into an analogue signal (loudspeaker output).\n5. 128 + 64 + 32 + 4 + 2 + 1 = 231.\n6. 8,000 × 30 = 240,000 bytes.",
+   "conclusion": "Each student writes the first letter of his or her name as a byte on a slip. Mix the slips; the class decodes six of them.",
+   "assignment": "1. Write your town in ASCII numbers and in binary (at least four letters).\n2. Draw an 8 × 8 picture and write its eight numbers. Let somebody at home draw it from the numbers.\n3. Change 35, 127 and 240 into eight bits.\n4. A recording has 22,050 samples a second, 2 bytes, one channel. How many bytes are needed for one minute?\nAnswers:\n3. 00100011, 01111111, 11110000.\n4. 22,050 × 2 × 60 = 2,646,000 bytes.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "A picture of 8 by 8 pixels as eight bytes",
+     "alt": "A small house of black squares in a grid of 8 by 8. Beside each row stands its byte and its number: 24, 60, 126, 255, 66, 90, 90, 126."
+    },
+    {
+     "n": 2,
+     "title": "Sampling a sound wave",
+     "alt": "A smooth wave over time with eight levels from 000 to 111. At equal distances a stroke measures the height and a dot marks the nearest level. Below stand the codes: 100 110 110 101 100 011 011."
+    }
+   ]
+  },
+  {
+   "id": "s2-computer-studies-1-05",
+   "term": 1,
+   "week": 5,
+   "topic": "Computer Data Conversion",
+   "subtopic": "What makes a computer fast: clock, bus, word and cache",
+   "minutes": 40,
+   "covers": [
+    "Central Processing Unit(CPU)",
+    "Computer Data Conversion"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. explain clock speed, word length and bus width.\n2. calculate the number of instructions in a second.\n3. calculate how many trips a bus needs.\n4. name factors that affect the speed of data transfer and find a bottleneck.",
+   "materials": "24 pebbles or bottle caps, two small cups, a watch, chalk.",
+   "previous_knowledge": "Students know the fetch and execute cycle and the three buses.",
+   "introduction": "One student carries 24 pebbles from one table to another, one pebble at a time. Take the time. Then four pebbles at a time. \"The legs were not faster. What was?\" More was carried on each way. Then a third run: the student may carry four, but at the second table a sleepy partner takes one at a time. \"And now?\" The slowest partner decides.",
+   "presentation": "Step 1: The clock. All parts of the CPU move to the beat of a clock. Its speed is measured in hertz: 1 GHz = 1,000,000,000 beats per second. An instruction takes one or more beats.\nExample: 3 GHz, on average 4 beats for an instruction. 3,000,000,000 ÷ 4 = 750,000,000 instructions per second.\nAnother CPU has only 2 GHz, but needs 2 beats: 1,000,000,000 instructions per second. Ask, \"Which is faster?\" The second. So clock speed alone does not decide.\n\nStep 2: Word length. A word is the number of bits that the CPU handles at once, for example 8, 16, 32 or 64. An 8-bit processor must add two large numbers in several pieces; a 64-bit processor does it in one.\n\nStep 3: Bus width. The width of the data bus says how many bits travel together. Draw Figure 1 on the board. 96 bits are to be moved. With 8 wires: 96 ÷ 8 = 12 trips. With 32 wires: 96 ÷ 32 = 3 trips.\nTransfer rate = width in bytes × trips per second.\nA bus of 64 bits (8 bytes) with 100 million trips a second: 8 × 100,000,000 = 800,000,000 bytes a second, about 800 MB.\n\nStep 4: Factors. Students explain each with the pebbles.\nSpeed of the bus: how often one walks.\nWidth of the bus: how much one carries.\nSpeed of the memory and of the device: the sleepy partner.\nCache: a plate near the cook, fewer ways.\nSize of the RAM: if it is too small, the computer must fetch from the slow disk again and again.\nNumber of cores: more walkers.\nThe slowest link in the chain is the bottleneck. To improve anything else is wasted money.\n\nStep 5: Advise. Case 1: Mrs Okafor opens twenty programs; the disk light never goes off, the CPU works at 10%. Advice: more RAM. Case 2: a student calculates pictures of a film; the CPU stands at 100% for hours. Advice: a faster CPU with more cores. Case 3: web pages come slowly, all else is quick. Advice: look at the network, not at the computer. Pairs write one more case.\n\nBoard summary:\nClock speed: beats per second; 1 GHz = 1,000,000,000 Hz\nInstructions per second = clock speed ÷ beats for one instruction\n3,000,000,000 ÷ 4 = 750,000,000\nWord length: number of bits that the CPU handles at once (8, 16, 32, 64)\nBus width: number of bits that travel together\nTrips = bits ÷ width; 96 ÷ 8 = 12, 96 ÷ 32 = 3 (Figure 1)\nTransfer rate = width in bytes × trips per second\n8 × 100,000,000 = 800,000,000 bytes per second\nFactors of speed: bus speed, bus width, speed of memory and device, cache, size of RAM, number of cores\nBottleneck: the slowest part, which limits the whole.",
+   "evaluation": "1. What does 2.5 GHz mean?\n2. A CPU of 2.4 GHz needs 3 beats for an instruction. How many instructions does it do in a second?\n3. How many trips does a 16-bit bus need for 256 bits?\n4. Find the transfer rate of a 32-bit bus with 50 million trips a second.\n5. What is a bottleneck?\n6. A computer with little RAM becomes slow when many programs are open. Why?\nAnswers:\n1. 2,500,000,000 beats of the clock in one second.\n2. 2,400,000,000 ÷ 3 = 800,000,000.\n3. 256 ÷ 16 = 16.\n4. 4 bytes × 50,000,000 = 200,000,000 bytes per second.\n5. The slowest part, which limits the speed of the whole.\n6. Data that finds no room must be moved to the disk and back, and the disk is much slower than RAM.",
+   "conclusion": "The runner with the pebbles gets three wishes: bigger hands, faster legs or an awake partner. The class says for each case which wish helps most.",
+   "assignment": "1. Processor A: 3.2 GHz, 4 beats. Processor B: 2 GHz, 2 beats. Which does more instructions in a second?\n2. How long does a bus with 400,000,000 bytes per second need for a file of 60,000,000 bytes?\n3. Find a bottleneck in daily life, for example at a bank or bus stop, and suggest how to widen it.\n4. Write six lines of advice to a friend who wants to buy a computer for schoolwork. Which numbers matter, and which not?\nAnswers:\n1. A: 800 million; B: 1,000 million. B.\n2. 0.15 seconds.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Narrow bus and wide bus",
+     "alt": "96 bits are moved. On a bus of 8 bits they need 12 small blocks one after the other, on a bus of 32 bits only 3 blocks that are four times as high."
+    }
+   ]
+  },
+  {
+   "id": "s2-computer-studies-1-06",
+   "term": 1,
+   "week": 6,
+   "topic": "Memory Unit",
+   "subtopic": "Primary memory: RAM, ROM and their kinds",
+   "minutes": 40,
+   "covers": [
+    "Memory Unit"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. define memory and distinguish between primary and secondary memory.\n2. compare RAM and ROM.\n3. describe SRAM, DRAM, PROM, EPROM and EEPROM.\n4. explain the words volatile and non-volatile.",
+   "materials": "A slate or board with a wet cloth, a printed page, chalk.",
+   "previous_knowledge": "Students know that programs must lie in the memory before the CPU can fetch them.",
+   "introduction": "Write a sentence on the board, hold up a printed book. \"Light off!\" Wipe the board. \"What is left?\" Only the book. \"Board and book are both memory. Why does a classroom need both?\" The board is quickly written and changed, the book stays. A computer has the same two.",
+   "presentation": "Step 1: Two groups. Memory is the part that holds data and instructions. Primary memory (main memory) is joined directly to the CPU: RAM, ROM and cache. Secondary memory (backing storage) keeps data for a long time: disks, flash drives. The CPU can only carry out what lies in primary memory. So a program is loaded from the disk into the RAM first.\n\nStep 2: RAM. Random access memory can be read and written. \"Random\" means that each place is reached directly and in the same time, without passing the others. It is volatile: the contents are lost when the power is off. It holds the operating system, programs and data in use. Two kinds:\nDynamic RAM (DRAM): each bit is a tiny electric charge that leaks and must be refreshed many times a second; cheap; used for main memory.\nStatic RAM (SRAM): keeps its state without refreshing while there is power; faster, dearer; used for cache.\n\nStep 3: ROM. Read only memory is normally only read. It is non-volatile. It holds the start program of the computer and the fixed programs of machines, for example of a washing machine.\nPROM: empty from the factory, can be written once.\nEPROM: can be erased by strong ultraviolet light and written again.\nEEPROM: can be erased electrically without taking it out. Flash memory in drives and phones is of this family.\nDraw Figure 1 on the board as a summary.\n\nStep 4: Compare. Students complete the table by asking the board and the book: Can it be changed quickly? Does it stay without power? What does it hold? How large is it? RAM: yes; no; work in progress; a few GB. ROM: no; yes; start program; small, some MB.\n\nStep 5: Judge. True or false, with reason. \"A document that I am typing lies in the RAM.\" (True, until I save it.) \"More RAM keeps more photos for ever.\" (False, that is storage.) \"If the ROM were volatile, the computer could not start.\" (True; nobody would tell it the first step.) \"Flash memory is a kind of RAM of the computer.\" (False; it is non-volatile storage.) Then explain what happens on a power cut: the text since the last saving is gone.\n\nBoard summary:\nMemory: the part that holds data and instructions.\nPrimary memory: RAM, ROM, cache; joined directly to the CPU. Secondary memory: disks, flash drives; keeps data for a long time.\nRAM (random access memory): read and write; volatile; holds programs and data in use.\nDRAM: must be refreshed; cheap; main memory. SRAM: no refreshing; faster, dearer; cache.\nROM (read only memory): normally only read; non-volatile; holds the start program.\nPROM: written once. EPROM: erased by ultraviolet light. EEPROM: erased electrically; flash memory belongs here.\nVolatile: loses its contents when the power is off.\nTree: Figure 1.",
+   "evaluation": "1. Distinguish between primary and secondary memory.\n2. What do RAM and ROM stand for?\n3. State three differences between RAM and ROM.\n4. Why is SRAM used for the cache and DRAM for the main memory?\n5. Which kind of ROM can be written only once?\n6. You typed for an hour and the power fails. What is lost, and why?\nAnswers:\n1. Primary memory is joined directly to the CPU and holds what is in use; secondary memory keeps data for a long time.\n2. Random access memory; read only memory.\n3. RAM can be read and written, is volatile and holds work in progress; ROM is normally only read, is non-volatile and holds the start program.\n4. SRAM is faster but dear, so a little is used for the cache; DRAM is cheaper and serves for the large main memory.\n5. PROM.\n6. Everything after the last saving, because it was only in the RAM, which is volatile.",
+   "conclusion": "Clean the board once more. Students call out the word for board (volatile, RAM) and book (non-volatile, ROM) and one place where the comparison does not fit.",
+   "assignment": "1. Draw the tree of primary memory from memory.\n2. Make a table with RAM, ROM, cache and disk: volatile or not, quick or slow, what it holds.\n3. Name four machines at home that must have a ROM or flash memory with a fixed program.\n4. A seller says, \"This phone has 128 GB memory.\" Which question would you ask him about the word memory?\nAnswers:\n4. Whether he means storage for photos and apps or RAM for running programs.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Kinds of primary memory",
+     "alt": "A tree. RAM, volatile: DRAM for main memory, SRAM fast and used for cache. ROM, non-volatile: PROM written once, EPROM erased by ultraviolet light, EEPROM and flash erased electrically. Cache in or near the CPU."
+    }
+   ]
+  },
+  {
+   "id": "s2-computer-studies-1-07",
+   "term": 1,
+   "week": 7,
+   "topic": "Memory Unit",
+   "subtopic": "Secondary memory and the memory hierarchy",
+   "minutes": 40,
+   "covers": [
+    "Memory Unit"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. state the features of secondary memory.\n2. classify storage devices as magnetic, optical or solid state.\n3. distinguish between sequential and direct access.\n4. arrange kinds of memory by speed, size and cost.",
+   "materials": "A cassette, CD, flash drive or memory card if there are any; a book; five cards with kinds of memory.",
+   "previous_knowledge": "Students know RAM, ROM, cache and registers.",
+   "introduction": "\"Where is your pen?\" In the hand. \"Your exercise books?\" In the bag. \"Your thick blanket for the harmattan?\" At home in a box. \"The birth certificates of your grandparents?\" Perhaps in an office in another town. \"The nearer, the quicker, and the less there is room for.\" Draw this as a staircase and keep it.",
+   "presentation": "Step 1: Features. Secondary memory is non-volatile, large and cheap for each GB, but slow compared with RAM. The CPU does not fetch instructions from it directly; they are first copied into the RAM.\n\nStep 2: Three ways of keeping bits.\nMagnetic: tiny spots are magnetised in one direction or the other. Hard disk, magnetic tape. Enemies: strong magnets, falls, heat.\nOptical: a laser reads pits and flat places on a disc by reflected light. CD about 700 MB, DVD 4.7 GB on one layer, Blu-ray disc 25 GB on one layer. Enemies: scratches, sun.\nSolid state: electric charge held in chips without moving parts. Flash drive, memory card, SSD. Enemies: loss, water, many thousands of writings on the same place.\n\nStep 3: Access. On a tape the wanted data comes only after everything before it has passed: sequential access. On a disk the head goes nearly straight to it: direct access. Let one student find page 87 in a book by turning every page and another by opening it near the place. A tape is right for backups of a whole company: cheap, large, seldom read.\n\nStep 4: The hierarchy. Draw Figure 1 on the board, or let five students with cards line up. From top to bottom: registers, cache, main memory, disk or SSD, tape or discs in a cupboard. Going down: larger, cheaper for each GB, slower. Going up: smaller, dearer, faster. Rough times: register less than 1 ns, cache some ns, RAM about 100 ns, SSD about 0.1 ms, hard disk about 10 ms.\nHow many times slower is the disk than the RAM? 10 ms = 10,000,000 ns; 10,000,000 ÷ 100 = 100,000 times. If the way to the RAM took one minute, the way to the disk would take 100,000 minutes, about 69 days.\n\nStep 5: Choose. Groups choose storage for: a film for a friend; the backup of a hospital each night; the system of a laptop that travels on bad roads; a class project of 3 MB. (Flash drive; hard disk or tape in another building; SSD, no moving parts; flash drive or cloud.) Say each time which feature decided.\n\nBoard summary:\nSecondary memory: non-volatile, large, cheap for each GB, slower than RAM.\nKinds:\n1. Magnetic: hard disk, tape\n2. Optical: CD (about 700 MB), DVD (4.7 GB), Blu-ray (25 GB); one layer\n3. Solid state: flash drive, memory card, SSD; no moving parts\nSequential access: everything before must pass (tape). Direct access: straight to the place (disk).\nMemory hierarchy (Figure 1): registers, cache, main memory, disk or SSD, tape\nDownwards: larger, cheaper, slower. Upwards: smaller, dearer, faster.\nRAM about 100 ns, hard disk about 10 ms: 100,000 times slower.",
+   "evaluation": "1. State three features of secondary memory.\n2. Classify: DVD, SSD, magnetic tape, memory card.\n3. Distinguish between sequential and direct access.\n4. Arrange from fastest to slowest: RAM, hard disk, register, cache, SSD.\n5. How many CDs of 700 MB hold the contents of a flash drive of 14,000 MB?\n6. Why does a laptop for rough travel need an SSD rather than a hard disk?\nAnswers:\n1. Non-volatile, large, cheap for each GB, slower than RAM (any three).\n2. Optical; solid state; magnetic; solid state.\n3. Sequential: all data before it must pass first; direct: the device goes straight to the wanted place.\n4. Register, cache, RAM, SSD, hard disk.\n5. 14,000 ÷ 700 = 20.\n6. It has no moving parts that could be damaged by shocks.",
+   "conclusion": "Back to the staircase of the beginning. Students write beside hand, bag, box at home and office in another town the fitting kinds of memory.",
+   "assignment": "1. Draw the pyramid of memory and add for each step one real device or place.\n2. How many photos of 4 MB fit on 4.7 GB? Use 1 GB = 1,000 MB.\n3. Compare flash drive and cloud for keeping your school project: three points each.\n4. Why has a computer not simply one large, fast memory? Answer in four sentences.\nAnswers:\n2. 4,700 ÷ 4 = 1,175 photos.\n4. The fastest memory is very dear and small and loses its contents without power; so a little fast memory works together with much cheap and lasting memory.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "The memory hierarchy",
+     "alt": "A pyramid with five steps from top to bottom: registers, cache, main memory, SSD and hard disk, tape and discs. Upwards faster and dearer, downwards larger and cheaper."
+    }
+   ]
+  },
+  {
+   "id": "s2-computer-studies-1-08",
+   "term": 1,
+   "week": 8,
+   "topic": "Memory Unit",
+   "subtopic": "Addresses, capacity and access time: calculations",
+   "minutes": 80,
+   "covers": [
+    "Memory Unit"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. distinguish between address and contents.\n2. calculate memory capacity from address lines and word length.\n3. convert units of memory.\n4. calculate the capacity of a hard disk.\n5. work out the average access time with a cache.",
+   "materials": "Squared paper, chalk, calculators if allowed; old envelopes as pigeonholes.",
+   "previous_knowledge": "Students know 2ⁿ, buses, cache and disks.",
+   "introduction": "Put eight envelopes in a row, numbered 0 to 7, each with a slip: 5, 0, 12, 7, 3, 9, 1, 4. \"What is in number 3?\" 7. \"Where is 3?\" In number 4. Repeat faster and faster until somebody mixes them. \"Number on the envelope, number in the envelope. Whoever mixes these two will never understand memory.\"",
+   "presentation": "Step 1: Address and contents. Memory is a long row of places. Each has a fixed number, its address, and contents that can change. Addresses are counted from 0. So eight places have the addresses 0 to 7, and 1,024 places 0 to 1,023. In our row the largest address of n places is n − 1.\n\nStep 2: Capacity. Capacity = number of places × word length.\nExample 1: 10 address lines, 8 bits in each place. 2¹⁰ = 1,024 places × 8 bits = 8,192 bits = 1,024 bytes = 1 KB.\nExample 2: 16 lines and words of 16 bits (2 bytes): 65,536 × 2 = 131,072 bytes; ÷ 1,024 = 128 KB.\nExample 3: a chip of 4 KB with 1 byte in each place: 4 × 1,024 = 4,096 = 2¹² places, so 12 lines.\nStudents: 12 lines, words of 32 bits. (4,096 × 4 = 16,384 bytes = 16 KB.)\n\nStep 3: Units again. 1 KB = 2¹⁰ bytes, 1 MB = 2²⁰, 1 GB = 2³⁰ = 1,073,741,824 bytes. With 32 address lines and 1 byte in each place a computer reaches 2³² bytes = 4 GB. That is why 32-bit computers could not use much more RAM.\nEnd of the first period.\n\nStep 4: Hard disk. Draw Figure 1 on the board. A disk has plates with two surfaces each. Every surface has rings, the tracks; each track is divided into sectors.\nCapacity = surfaces × tracks × sectors × bytes in a sector.\nSmall old disk: 4 surfaces, 1,000 tracks, 50 sectors, 512 bytes: 4 × 1,000 × 50 × 512 = 102,400,000 bytes; ÷ 1,024 ÷ 1,024 = about 97.7 MB.\nAsk, \"What are the three waiting times when a sector is read?\" The arm moves (seek time), the disk turns the sector to the head (rotational delay), the data is read (transfer time). A disk with 6,000 turns a minute makes 100 turns a second; one turn takes 10 ms; on average half a turn is needed, 5 ms.\n\nStep 5: Does the cache help? The cache answers in 2 ns, the main memory in 50 ns. In 90 of 100 cases the wanted data is in the cache.\nAverage = 0.9 × 2 + 0.1 × 50 = 1.8 + 5 = 6.8 ns.\n50 ÷ 6.8 = about 7.4 times as fast as without a cache. What if only 60 of 100 are found? 0.6 × 2 + 0.4 × 50 = 1.2 + 20 = 21.2 ns.\n\nStep 6: Contest. Two groups write three questions each: one on addresses, one on capacity, one on the disk. They exchange them and show every line of the working.\n\nBoard summary:\nAddress: number of a place, from 0. Contents: what lies in it.\nn address lines: 2ⁿ places. Largest address = number of places − 1.\nCapacity = number of places × word length\n10 lines, 8 bits: 1,024 × 1 byte = 1 KB\n16 lines, 16 bits: 65,536 × 2 bytes = 128 KB\n1 KB = 2¹⁰, 1 MB = 2²⁰, 1 GB = 2³⁰ bytes\nHard disk (Figure 1): surfaces × tracks × sectors × bytes\n4 × 1,000 × 50 × 512 = 102,400,000 bytes = about 97.7 MB\nAccess time: seek time + rotational delay + transfer time\nAverage time with cache = 0.9 × 2 + 0.1 × 50 = 6.8 ns",
+   "evaluation": "1. A memory has 256 places. Give the first and the last address.\n2. Find the capacity in KB of a memory with 14 address lines and 1 byte in each place.\n3. How many address lines does a memory of 8 KB need (1 byte in each place)?\n4. A disk has 2 surfaces, 500 tracks, 40 sectors and 512 bytes in a sector. Find the capacity in bytes.\n5. Cache 3 ns, main memory 60 ns, 80 of 100 cases in the cache. Find the average time.\n6. Name the three parts of the access time of a hard disk.\nAnswers:\n1. 0 and 255.\n2. 2¹⁴ = 16,384 bytes = 16 KB.\n3. 8 × 1,024 = 8,192 = 2¹³: 13 lines.\n4. 2 × 500 × 40 × 512 = 20,480,000 bytes.\n5. 0.8 × 3 + 0.2 × 60 = 2.4 + 12 = 14.4 ns.\n6. Seek time, rotational delay, transfer time.",
+   "conclusion": "Take the eight envelopes. The teacher calls either \"address of 12\" or \"contents of 5\"; the class answers in one voice (2 and 9).",
+   "assignment": "1. Make a table for 8, 10, 12, 14 and 16 address lines: places, last address, capacity in KB with 1 byte in each place.\n2. A disk makes 7,200 turns a minute. How long does one turn take in ms? And half a turn?\n3. A memory has 4,096 places of 4 bits. Give the capacity in bytes.\n4. Explain to a younger student with envelopes why \"address\" and \"contents\" are two things.\nAnswers:\n1. 256, 255, 0.25; 1,024, 1,023, 1; 4,096, 4,095, 4; 16,384, 16,383, 16; 65,536, 65,535, 64.\n2. 7,200 ÷ 60 = 120 turns a second; 1,000 ÷ 120 = about 8.3 ms; half a turn about 4.2 ms.\n3. 4,096 × 4 ÷ 8 = 2,048 bytes.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Tracks and sectors of a hard disk",
+     "alt": "One round surface with rings. A broken circle marks one track, a filled piece of it one sector. An arm reaches in from the right with the head at its tip."
+    }
+   ]
+  },
+  {
+   "id": "s2-computer-studies-1-09",
+   "term": 1,
+   "week": 9,
+   "topic": "Logic Circuits",
+   "subtopic": "The three basic gates: AND, OR and NOT",
+   "minutes": 80,
+   "covers": [
+    "Logis Circuits I(Standard single logic gates)"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. define logic gate and truth table.\n2. draw the symbols of AND, OR and NOT.\n3. write the truth tables of the three gates.\n4. write the Boolean expression of each gate.\n5. complete truth tables for gates with three inputs.",
+   "materials": "Chalk, cards 0 and 1; if there is time a torch cell of 1.5 V, a small bulb and two switches (never the mains).",
+   "previous_knowledge": "Students know that computers work with 0 and 1 and used AND and OR in BASIC conditions.",
+   "introduction": "Make three rules for the door. Rule 1: \"You may go out if you have finished AND you have cleaned your desk.\" Rule 2: \"You may go out if you are ill OR you are called.\" Rule 3: \"You stay if you do NOT ask.\" Let students act cases, and the class says yes or no. \"A chip has millions of such little door-keepers. They are called gates.\"",
+   "presentation": "Step 1: Meaning. A logic gate is an electronic circuit that has one or more inputs and one output and follows a fixed rule of logic. Inputs and outputs have only two states: 1 (true, on, high voltage) and 0 (false, off, low voltage). A truth table lists all possible inputs with their output. For n inputs there are 2ⁿ rows: 1 input 2 rows, 2 inputs 4, 3 inputs 8. George Boole, an English mathematician of the 19th century, worked out the algebra of true and false; so we speak of Boolean algebra.\n\nStep 2: AND gate. Draw Figure 1 on the board. The output is 1 only if all inputs are 1. Expression: Q = A AND B, written A.B.\nA B Q\n0 0 0\n0 1 0\n1 0 0\n1 1 1\nLike two switches in one line, shown in Figure 2: the bulb lights only if both are closed.\n\nStep 3: OR gate. The output is 1 if at least one input is 1. Q = A OR B, written A + B.\nA B Q\n0 0 0\n0 1 1\n1 0 1\n1 1 1\nLike two switches side by side. Warn: here 1 + 1 = 1, for the sign + means OR and not plus.\nEnd of the first period.\n\nStep 4: NOT gate. It has one input and turns it round. It is also called inverter. Q = NOT A, written with a bar above the A.\nA = 0 gives Q = 1; A = 1 gives Q = 0.\nThe small circle at the tip of the symbol means \"turned round\".\n\nStep 5: Living gates. Two students are inputs with cards 0 and 1, a third is the gate and shows the output. The class calls the rule: AND, OR; with one input NOT. Check all rows. Then name the gate from the behaviour: \"I gave 1 and 0 and got 1.\" (OR.) \"I gave 0 and got 1.\" (NOT.) \"Only one of four cases gives 1.\" (AND.)\n\nStep 6: Three inputs. A bank safe opens only if the manager (A), the cashier (B) and the clock (C) agree: Q = A.B.C. Among 8 rows only 1 1 1 gives 1. A fire alarm rings if one of three sensors reports smoke: Q = A + B + C. Only 0 0 0 gives 0, so seven rows give 1. Students write both tables. Count in binary from 000 to 111, then no row is forgotten.\n\nBoard summary:\nLogic gate: a circuit with one or more inputs and one output that follows a rule of logic.\nTruth table: all inputs with their output; n inputs, 2ⁿ rows.\nAND: 1 only if all inputs are 1. Q = A.B\nOR: 1 if at least one input is 1. Q = A + B\nNOT (inverter): turns the input round. Q = NOT A (bar above A)\nA B | A.B | A + B\n0 0 | 0 | 0\n0 1 | 0 | 1\n1 0 | 0 | 1\n1 1 | 1 | 1\nNOT 0 = 1, NOT 1 = 0\nAND: switches in one line. OR: switches side by side.\nSymbols: Figure 1. Switches: Figure 2.",
+   "evaluation": "1. Define logic gate and truth table.\n2. Draw the symbol of the AND gate and write its truth table.\n3. Which gate gives 0 only when all inputs are 0?\n4. How many rows has the truth table of a gate with 4 inputs?\n5. Give the output: (a) 1 AND 0 (b) 1 OR 0 (c) NOT 1 (d) 1 AND 1 AND 0\n6. A machine may start only if the guard is closed and the button is pressed. Which gate is needed?\nAnswers:\n1. A logic gate is a circuit with one or more inputs and one output that follows a rule of logic; a truth table lists all inputs with their output.\n2. Symbol as in Figure 1; outputs for 00, 01, 10, 11: 0, 0, 0, 1.\n3. The OR gate.\n4. 2⁴ = 16.\n5. (a) 0 (b) 1 (c) 0 (d) 0.\n6. AND.",
+   "conclusion": "Say the three rules of the door again, now as Boolean expressions with letters for each condition.",
+   "assignment": "1. Draw the three symbols and write under each its table and an example from daily life.\n2. Write the truth table for Q = A + B + C with eight rows.\n3. Find the outputs for A = 1, B = 0, C = 1: (a) A.B.C (b) A + B (c) NOT C (d) A.C\n4. A car warns if the driver's door is open or the belt is not fastened. Name inputs and gates.\nAnswers:\n2. Only 0 0 0 gives 0; the other seven rows give 1.\n3. (a) 0 (b) 1 (c) 0 (d) 1.\n4. A = door open, B = belt fastened; NOT on B, then OR: Q = A OR (NOT B).",
+   "figures": [
+    {
+     "n": 1,
+     "title": "The three basic gates",
+     "alt": "The symbols of AND, OR and NOT with inputs and output. AND: Q = A.B, 1 only if both are 1. OR: Q = A + B, 1 if at least one is 1. NOT: Q = NOT A, turns the input round."
+    },
+    {
+     "n": 2,
+     "title": "Two switches as AND and as OR",
+     "alt": "Left the switches A and B stand in one line with a cell and a lamp: both must be closed. Right the switches stand side by side: one closed switch is enough."
+    }
+   ],
+   "care": "Read this first: Use one torch cell of 1.5 V and a small bulb only, never the mains or a car battery, and never join the two ends of the cell directly with a wire, for it gets hot."
+  },
+  {
+   "id": "s2-computer-studies-1-10",
+   "term": 1,
+   "week": 10,
+   "topic": "Logic Circuits",
+   "subtopic": "Joining gates: from words to expression, circuit and truth table",
+   "minutes": 80,
+   "covers": [
+    "Logis Circuits I(Standard single logic gates)"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. write the Boolean expression for a circuit.\n2. draw the circuit for an expression.\n3. complete a truth table with columns for the steps between.\n4. design a circuit for a problem given in words.",
+   "materials": "Squared paper, chalk, cards 0 and 1.",
+   "previous_knowledge": "Students know symbols, expressions and truth tables of AND, OR and NOT.",
+   "introduction": "A message comes from the poultry farm: \"The lamp must go on if it is dark and the door is closed, or if somebody presses the button.\" Ask, \"Is one gate enough?\" Let students underline the little words and, or. \"Three conditions, two gates. Which one comes first?\" The word and binds dark and door together.",
+   "presentation": "Step 1: Reading a circuit. Draw Figure 1 on the board. Go from left to right and write at each output wire what flows there. A and B go into the AND gate: A.B. C goes through NOT: NOT C. Both go into OR: Q = A.B + (NOT C). As in algebra . is done before +, and NOT belongs to its letter only.\n\nStep 2: Truth table with steps. Never jump to Q. Draw Figure 2 on the board and fill in one column after the other: A.B, then NOT C, then Q. Row 0 0 0: A.B = 0, NOT C = 1, Q = 1. Row 1 1 1: 1, 0, 1. Row 0 1 1: 0, 0, 0. Students complete the rest. Q is 1 in five rows of eight.\n\nStep 3: Drawing from an expression. Q = (A + B).C. Work from inside: OR for A and B, then AND with C. Find Q for A = 0, B = 1, C = 1: (0 + 1).1 = 1; for A = 1, B = 1, C = 0: 1.0 = 0. Ask, \"What changes without the brackets?\" A + B.C has AND first. Test A = 1, B = 0, C = 0: with brackets 0, without 1. So the brackets matter.\nEnd of the first period.\n\nStep 4: From words to circuit. Follow four steps.\n1. Name the inputs and say what 1 means.\n2. Write the sentence with AND, OR, NOT.\n3. Draw the circuit.\n4. Test it with a table.\nThe farm: D = it is dark, T = door is closed, B = button pressed. Lamp L = D.T + B. Test: dark, door open, button not pressed: 1 AND 0 is 0, OR 0 gives 0, no light. Dark, door closed: 1 AND 1 is 1, OR 0 gives 1, light.\n\nStep 5: The water pump. Draw Figure 3 on the board. A pump (P) should run if the tank is not full (F = 1 means full) and there is power from the public line (N) or from the generator (G). P = (NOT F).(N + G). Test: F = 0, N = 0, G = 1: 1.1 = 1, it runs. F = 1, N = 1, G = 1: 0.1 = 0, it stops. \"What would happen if we forgot the NOT?\" It would run only when the tank is already full.\n\nStep 6: Groups design. Give one task to each group: a school bell that rings if it is time (T) and it is not a holiday (H); a lift that moves if the door is closed (C), a floor is chosen (F) and it is not too heavy (W); a buzzer that sounds if a window (X) or a door (Y) is open while the alarm is on (Z). (T.(NOT H); C.F.(NOT W); (X + Y).Z.)\n\nBoard summary:\nReading a circuit: from left to right; write the expression at each output.\nOrder: brackets, NOT, AND, OR\nCircuit of Figure 1: Q = A.B + (NOT C)\nTruth table: one column for every step (Figure 2). Q is 1 for 000, 010, 100, 110, 111.\n(A + B).C is not the same as A + B.C\nFrom words to circuit:\n1. Name the inputs; say what 1 means\n2. Write the sentence with AND, OR, NOT\n3. Draw the circuit\n4. Test with a truth table\nWater pump: P = (NOT F).(N + G) (Figure 3)\nF = 0, N = 0, G = 1: P = 1 (runs)\nF = 1: P = 0 (tank full, pump stops)",
+   "evaluation": "1. Write the expression: A and B go into an OR gate; its output and C go into an AND gate.\n2. Find Q = A.B + (NOT C) for A = 1, B = 0, C = 1.\n3. How many rows and how many columns between has the table for Q = (NOT A).B?\n4. Draw the circuit for Q = NOT (A.B) with an AND and a NOT gate.\n5. Find P of the water pump for F = 0, N = 1, G = 0.\n6. A student writes L = D + T.B for the lamp of the farm. Show with one case that this is wrong.\nAnswers:\n1. Q = (A + B).C\n2. 0 + 0 = 0.\n3. Four rows and one column between, NOT A.\n4. A and B into AND, its output into NOT, then Q.\n5. 1.(1 + 0) = 1; it runs.\n6. Dark, door open, button not pressed: D = 1, T = 0, B = 0 gives 1 + 0 = 1, but the lamp should stay off (0).",
+   "conclusion": "One group shows its circuit. Three students are the inputs, two or three the gates. The class calls a case, and the \"current\" runs through the living circuit.",
+   "assignment": "1. Make the full truth table for Q = (A + B).C.\n2. Draw the circuit for the lamp of the farm, L = D.T + B.\n3. Write expression and circuit: a phone unlocks if the finger is right (F) or the code is right (C), and it is not blocked (B).\n4. Write a sentence from daily life that needs one AND and one NOT, and translate it into an expression.\nAnswers:\n1. Q = 1 only for A B C = 0 1 1, 1 0 1, 1 1 1.\n3. U = (F + C).(NOT B): OR for F and C, NOT for B, then AND.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Circuit for Q = A.B + (NOT C)",
+     "alt": "A and B go into an AND gate, C goes into a NOT gate. Both outputs, A.B and NOT C, go into an OR gate with the output Q."
+    },
+    {
+     "n": 2,
+     "title": "Truth table of the circuit",
+     "alt": "Eight rows for A, B, C from 000 to 111 with the columns A.B, NOT C and Q. Q is 1, 0, 1, 0, 1, 0, 1, 1."
+    },
+    {
+     "n": 3,
+     "title": "Circuit for the water pump",
+     "alt": "F, tank is full, goes through a NOT gate. N, public power, and G, generator, go into an OR gate. Both results go into an AND gate; its output P runs the pump."
+    }
+   ]
+  },
+  {
+   "id": "s2-computer-studies-2-01",
+   "term": 2,
+   "week": 1,
+   "topic": "Logic Circuits",
+   "subtopic": "Alternative gates: NAND, NOR, XOR and XNOR",
+   "minutes": 80,
+   "covers": [
+    "Logic Circuits II(Alternative logic gates)"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. describe NAND, NOR, XOR and XNOR gates.\n2. draw their symbols and write their truth tables.\n3. name a gate from its table.\n4. use XOR for a stair light and for a parity check.",
+   "materials": "Chalk, cards 0 and 1, two coins for each pair.",
+   "previous_knowledge": "Students know AND, OR and NOT, expressions and truth tables with steps.",
+   "introduction": "Two students stand at the foot and at the top of an imaginary staircase, each with a switch. A third is the lamp. \"Whoever presses the switch, below or above, must change the light.\" Let them try the rules AND and OR. With AND both must be on; with OR the lamp cannot be put out from one end. \"We need a door-keeper with a new rule.\"",
+   "presentation": "Step 1: NAND and NOR. NAND means NOT AND: first AND, then turned round. The output is 0 only if all inputs are 1. NOR means NOT OR: the output is 1 only if all inputs are 0. Draw Figure 1 on the board: the symbols are those of AND and OR with a small circle at the tip.\nA B, NAND, NOR\n0 0, 1, 1\n0 1, 1, 0\n1 0, 1, 0\n1 1, 0, 0\nExpressions: Q = NOT (A.B) and Q = NOT (A + B).\n\nStep 2: Check with NOT. Students write the columns A.B and then NOT (A.B) and find the same table. Then a trap: is NOT (A.B) the same as (NOT A).(NOT B)? Take A = 1, B = 0. Left: NOT 0 = 1. Right: 0.1 = 0. Not the same.\n\nStep 3: XOR. Exclusive OR gives 1 if the inputs are different. \"Tea or coffee?\" In a restaurant this usually means one of them, not both. Symbol: the OR symbol with a second line at the back. Expression: Q = A.(NOT B) + (NOT A).B, short A ⊕ B. XNOR is the opposite: 1 if the inputs are equal. Draw Figure 2 on the board and let students fill in the last two columns: XOR 0, 1, 1, 0; XNOR 1, 0, 0, 1.\nEnd of the first period.\n\nStep 4: The staircase. Lamp L = A ⊕ B. Both switches 0: dark. Below pressed: 1 and 0, light. Above pressed: 1 and 1, dark. The three students of the beginning act it again. Every change of one switch changes the lamp.\n\nStep 5: Coins. Each partner throws a coin, head = 1, tail = 0. One notes the two values, the other the outputs of all seven gates. After five throws they compare with the tables. Then the riddle \"Which gate am I?\" is played: 0 1 gives 1 and 1 1 gives 0 (NAND or XOR; ask for 0 0: 1 means NAND, 0 means XOR).\n\nStep 6: Parity by XOR. For even parity the extra bit must be 1 when the number of ones is odd. XOR does exactly this for two bits. For three bits take A ⊕ B, and the result ⊕ C. For 1, 0, 1: 1 ⊕ 0 = 1; 1 ⊕ 1 = 0; the parity bit is 0, for there are already two ones. Students work out 1, 1, 1 (0, then 1). XNOR compares: it gives 1 when two bits are the same, for example when a password is tested bit by bit.\n\nBoard summary:\nNAND = NOT AND: 0 only if all inputs are 1. Q = NOT (A.B)\nNOR = NOT OR: 1 only if all inputs are 0. Q = NOT (A + B)\nXOR (exclusive OR): 1 if the inputs are different. Q = A ⊕ B = A.(NOT B) + (NOT A).B\nXNOR: 1 if the inputs are equal.\nA B | NAND | NOR | XOR | XNOR\n0 0 | 1 | 1 | 0 | 1\n0 1 | 1 | 0 | 1 | 0\n1 0 | 1 | 0 | 1 | 0\n1 1 | 0 | 0 | 0 | 1\nSymbols: Figure 1. The small circle means NOT.\nNOT (A.B) is not the same as (NOT A).(NOT B).\nUses: XOR for a light with two switches and for parity; XNOR for comparing.",
+   "evaluation": "1. When is the output of a NAND gate 0?\n2. Draw the symbol of the NOR gate and write its table.\n3. Which gate gives 1 for 0 1 and 1 0 only?\n4. Give the outputs for A = 1 and B = 1: NAND, NOR, XOR, XNOR.\n5. Why is an OR gate wrong for a staircase light with two switches?\n6. Work out the even parity bit for 0, 1, 1 with XOR.\nAnswers:\n1. Only when all inputs are 1.\n2. OR symbol with a small circle; outputs for 00, 01, 10, 11: 1, 0, 0, 0.\n3. XOR.\n4. 0, 0, 0, 1.\n5. If one switch is on, the other cannot put the light out.\n6. 0 ⊕ 1 = 1; 1 ⊕ 1 = 0; parity bit 0.",
+   "conclusion": "The staircase is played by three new students, while a fourth speaks the rule aloud with the word \"different\".",
+   "assignment": "1. Draw the seven gates with name, symbol and one sentence for the rule.\n2. Make the truth table for Q = A.(NOT B) + (NOT A).B with all columns between, and compare it with XOR.\n3. A game has two buttons for two players. Which gate shows that exactly one player has pressed? Which shows that nobody has?\n4. Work out NAND and NOR for three inputs (eight rows).\nAnswers:\n3. XOR; NOR.\n4. NAND: 1 in all rows except 1 1 1. NOR: 0 in all rows except 0 0 0.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Four more gates",
+     "alt": "Symbols of NAND (AND with a small circle), NOR (OR with a small circle), XOR (OR with a second line at the back) and XNOR (XOR with a small circle), each with its rule."
+    },
+    {
+     "n": 2,
+     "title": "Six gates in one truth table",
+     "alt": "For A B = 00, 01, 10, 11: AND 0001, OR 0111, NAND 1110, NOR 1000, XOR 0110, XNOR 1001."
+    }
+   ]
+  },
+  {
+   "id": "s2-computer-studies-2-02",
+   "term": 2,
+   "week": 2,
+   "topic": "Logic Circuits",
+   "subtopic": "Universal gates, equal circuits and the half adder",
+   "minutes": 80,
+   "covers": [
+    "Logic Circuits II(Alternative logic gates)"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. build NOT, AND and OR from NAND gates only.\n2. prove with a truth table that two circuits are equal.\n3. state the two rules of De Morgan.\n4. add two bits with a half adder and explain sum and carry.",
+   "materials": "Squared paper, chalk, cards 0 and 1.",
+   "previous_knowledge": "Students know all seven gates and truth tables with steps.",
+   "introduction": "\"A tailor has only straight pieces of cloth. Can he sew a round cap?\" Yes, with many small pieces in the right order. \"A factory for chips would like to make only one kind of gate, because that is cheaper. Which one gate could replace all others?\" Collect guesses and write them down; the answer will be proved, not believed.",
+   "presentation": "Step 1: NOT from NAND. Join both inputs of a NAND to the same wire A. Then the inputs are 0 0 or 1 1. NAND gives 1 for 0 0 and 0 for 1 1. That is NOT A. Draw Figure 1 on the board and begin with its top part.\n\nStep 2: AND and OR from NAND. AND is NAND turned round, so a second NAND as NOT follows the first. OR needs three: turn A round, turn B round, and put both into a NAND. Prove it with a table.\nA B, NOT A, NOT B, NAND of both\n0 0, 1, 1, 0\n0 1, 1, 0, 1\n1 0, 0, 1, 1\n1 1, 0, 0, 1\nThe last column is OR. So every circuit can be built with NAND gates only. NAND is called a universal gate; NOR is one too.\n\nStep 3: Equal circuits. Two circuits are equal if their truth tables have the same output in every row. In Step 2 we found: NOT ((NOT A).(NOT B)) = A + B. The rules of De Morgan say:\nNOT (A.B) = (NOT A) + (NOT B)\nNOT (A + B) = (NOT A).(NOT B)\nIn words: \"not both\" means \"at least one is missing\"; \"none of the two\" means \"not this and not that\". Groups prove the first rule with a table. (Both sides 1, 1, 1, 0.)\nEnd of the first period.\n\nStep 4: How does a chip add? Two single bits: 0 + 0 = 0, 0 + 1 = 1, 1 + 0 = 1, 1 + 1 = 10, \"zero, carry one\". Write sum S and carry C as a table.\nA B, C, S\n0 0, 0, 0\n0 1, 0, 1\n1 0, 0, 1\n1 1, 1, 0\n\"Do you know these columns?\" S is XOR, C is AND. Draw Figure 2 on the board. This circuit is the half adder.\n\nStep 5: Living adder. Two students give bits, one is XOR, one is AND. The class reads the result as a binary number of two digits, carry first: 10 is two. All four cases are played.\n\nStep 6: Longer numbers. In the second column three bits can meet: two digits and the carry. Work out 11 + 01 (3 + 1). Right column: 1 + 1 = 0, carry 1. Left column: 1 + 0 + 1 = 0, carry 1. Result 100, four. A full adder does this for three bits; it can be made of two half adders and an OR gate. 32 or 64 of them side by side are the heart of the ALU. Students add 101 + 011 (5 + 3 = 1000).\n\nBoard summary:\nNAND is a universal gate: every circuit can be built from it. NOR is one too.\nNOT: both inputs of a NAND on A\nAND: NAND, then NAND as NOT\nOR: NOT A and NOT B into a NAND (Figure 1)\nTwo circuits are equal if their truth tables have the same output.\nDe Morgan:\nNOT (A.B) = (NOT A) + (NOT B)\nNOT (A + B) = (NOT A).(NOT B)\nHalf adder (Figure 2): S = A ⊕ B, C = A.B\n0 + 0 = 00, 0 + 1 = 01, 1 + 0 = 01, 1 + 1 = 10\n11 + 01 = 100 (3 + 1 = 4)\nFull adder: adds two digits and a carry. Many full adders side by side form the adder of the ALU.",
+   "evaluation": "1. What is a universal gate? Name two.\n2. How do you make NOT from one NAND gate?\n3. How do you prove that two circuits are equal?\n4. Complete: NOT (A + B) = ...\n5. Give S and C of a half adder for (a) 1 and 0 (b) 1 and 1.\n6. Add 110 + 011 in binary and check it in decimal.\nAnswers:\n1. A gate from which all other gates can be built; NAND and NOR.\n2. Join both inputs to the same wire A.\n3. Write both truth tables; the output must be the same in every row.\n4. (NOT A).(NOT B).\n5. (a) S = 1, C = 0 (b) S = 0, C = 1.\n6. 1001; 6 + 3 = 9.",
+   "conclusion": "Read out the guesses of the beginning. Who was right? One student proves the NOT from NAND in thirty seconds at the board.",
+   "assignment": "1. Build AND and OR from NOR gates only. Draw the circuits.\n2. Prove the second rule of De Morgan with a truth table.\n3. Add in binary: (a) 1010 + 0111 (b) 1111 + 0001. Check in decimal.\n4. Say in simple English: NOT (it rains AND it is cold). Use De Morgan.\nAnswers:\n1. OR: NOR, then NOR as NOT. AND: turn A and B round with NOR gates, then both into a NOR.\n3. (a) 10001 (17) (b) 10000 (16).\n4. It does not rain or it is not cold (or neither).",
+   "figures": [
+    {
+     "n": 1,
+     "title": "NOT, AND and OR from NAND gates",
+     "alt": "Top: one NAND with both inputs on A gives NOT A. Middle: two NAND gates, the second as NOT, give A.B. Bottom: A and B are each turned round by a NAND, a third NAND gives A + B."
+    },
+    {
+     "n": 2,
+     "title": "The half adder",
+     "alt": "A and B go into an XOR gate, which gives the sum S, and into an AND gate, which gives the carry C. Beside it the table: 00 gives C 0 S 0, 01 and 10 give C 0 S 1, 11 gives C 1 S 0."
+    }
+   ]
+  },
+  {
+   "id": "s2-computer-studies-2-03",
+   "term": 2,
+   "week": 3,
+   "topic": "Concept of Computer Files",
+   "subtopic": "Field, record, file; kinds of files",
+   "minutes": 40,
+   "covers": [
+    "Concept of Computer Files"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. define computer file and arrange bit, character, field, record, file and database.\n2. identify a key field.\n3. distinguish between master, transaction and reference file.\n4. name file types from their extension.\n5. calculate the size of a file with fixed records.",
+   "materials": "The class register, a card from the school library or a hospital card, chalk.",
+   "previous_knowledge": "Students know data types, primary key and tables from JSS 3 and SS 1.",
+   "introduction": "Take the class register and ask questions from large to small: \"What is this whole book? What is one line? What is one box in the line? What is one letter in the box?\" Write their words on the board from top to bottom. \"The computer has the same order, and we only have to give the steps their names.\"",
+   "presentation": "Step 1: Meaning. A computer file is a collection of related data or instructions that is stored under one name on a storage device. A photo, a letter, a program and the marks of a class are files.\n\nStep 2: The order. Draw Figure 1 on the board with the real register beside it.\nBit: 0 or 1.\nCharacter: letter, digit or sign, often one byte.\nField: one item about a person or thing, such as the surname.\nRecord: all fields of one person or thing.\nFile: all records of the same kind.\nDatabase: several files or tables that belong together.\nStudents find the levels in a hospital: temperature (field), card of Mrs Bello (record), all cards (file), cards, drugs, staff and bills together (database).\n\nStep 3: The key. The key field makes each record unique: admission number, account number. \"Why not the surname?\" Three Musas in one class. Without a key the computer cannot be sure which record is meant.\n\nStep 4: Kinds by use.\nMaster file: the lasting main records, for example all customers with their balance.\nTransaction file: the events of a day or week, for example payments in and out; it is used to bring the master file up to date.\nReference file: fixed data for looking up, for example prices or tax rates.\nBackup file: a copy for safety. Program file: holds instructions.\nAsk for a school: list of students (master), payments of this week (transaction), fees for each class (reference).\n\nStep 5: Names and types. A file name often has two parts, a name and an extension that tells the type: letter.docx (word processor), marks.xlsx (spreadsheet), photo.jpg (picture), song.mp3 (sound), notes.txt (plain text), report.pdf (fixed pages), setup.exe (program in Windows). Whoever changes the extension does not change the contents. Never open an unknown .exe from a message.\n\nStep 6: Size. A record has admission number 8 bytes, name 30, class 5, date of birth 10, fees 7. 8 + 30 + 5 + 10 + 7 = 60 bytes. For 850 students: 850 × 60 = 51,000 bytes, about 49.8 KB. With fixed lengths \"Obi\" also takes 30 bytes. That wastes room, but the place of each record can be worked out: record 100 begins after 99 × 60 = 5,940 bytes.\n\nBoard summary:\nComputer file: a collection of related data or instructions stored under one name.\nOrder (Figure 1): bit, character, field, record, file, database\nField: one item. Record: all fields of one person or thing. File: all records of the same kind.\nKey field: makes each record unique, for example admission number.\nKinds:\n1. Master file: lasting main records\n2. Transaction file: events of a day or week; brings the master file up to date\n3. Reference file: fixed data for looking up\n4. Backup file, program file\nExtensions: .docx, .xlsx, .jpg, .mp3, .txt, .pdf, .exe\nSize = number of records × length of a record\n850 × 60 = 51,000 bytes = about 49.8 KB",
+   "evaluation": "1. Define computer file.\n2. Arrange from small to large: record, bit, database, field, file, character.\n3. Why is a phone number of the parents a weak key for a student file?\n4. Is it master, transaction or reference file? (a) today's sales of a shop (b) all bank customers (c) list of bus fares\n5. Which type of file has the extension (a) .jpg (b) .mp3 (c) .txt?\n6. A record is 120 bytes long. Find the size of a file with 2,000 records in KB.\nAnswers:\n1. A collection of related data or instructions that is stored under one name on a storage device.\n2. Bit, character, field, record, file, database.\n3. Brothers and sisters have the same number, and it can change.\n4. (a) transaction (b) master (c) reference.\n5. (a) picture (b) sound (c) plain text.\n6. 2,000 × 120 = 240,000 bytes; ÷ 1,024 = about 234.4 KB.",
+   "conclusion": "Ask the four questions of the beginning again. Now the answers are file, record, field, character. \"And who is the database?\" The office with all its books.",
+   "assignment": "1. Design the record of a file for a football club: at least six fields, each with length, and the key. Find the size for 40 players.\n2. Name a master file, a transaction file and a reference file for a hospital.\n3. List ten files on a phone or computer you know, or invented ones, with name, extension and type.\n4. Record 25 of a file with records of 60 bytes: after how many bytes does it begin?\nAnswers:\n4. 24 × 60 = 1,440 bytes.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "From the file down to the bit",
+     "alt": "A table STUDENTS is the file. The row of S043 Bello is marked as a record, the surname Bello as a field, B as a character with the byte 01000010 made of bits. The admission number is the key field."
+    }
+   ]
+  },
+  {
+   "id": "s2-computer-studies-2-04",
+   "term": 2,
+   "week": 4,
+   "topic": "Concept of Computer Files",
+   "subtopic": "File organisation and access",
+   "minutes": 80,
+   "covers": [
+    "Concept of Computer Files"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. describe serial, sequential, indexed sequential and random organisation.\n2. distinguish between sequential and direct access.\n3. work out the place of a record by hashing.\n4. calculate the average number of records read in a search.\n5. choose the right organisation for a job.",
+   "materials": "Twelve cards with numbers and names, chalk, a dictionary or phone list.",
+   "previous_knowledge": "Students know record, key, tape and disk.",
+   "introduction": "Lay twelve cards in any order on a table. One student looks for number 38, the class counts the cards he turns. Then lay them in order and let another look for 52. Then give a third the hint, \"Numbers 40 to 60 lie on the right table.\" \"Same cards, same student, three different times. The order is worth money.\"",
+   "presentation": "Step 1: Organisation and access. File organisation is the way in which the records are arranged on the storage device. File access is the way in which a program reaches a record. The four kinds are shown in Figure 1. Draw it on the board step by step.\n\nStep 2: Serial and sequential. Serial: records stand in the order in which they came, like visitors in a book. Adding is easy, at the end; finding means reading from the beginning. Sequential: records are sorted by the key. Reading one after another is fast when nearly all are needed, such as for pay slips. A new record in the middle means that the file must be written anew. Both suit tape.\nHow many are read? In a serial file with 1,000 records a record that exists is found on average after (1,000 + 1) ÷ 2 = 500.5, about half of the file.\n\nStep 3: Indexed sequential. The records are sorted, and an index, like the tabs of a dictionary, tells where each group begins: up to 200 block 1, up to 400 block 2, up to 600 block 3. Looking for 389: the index says block 2; only this block is read. It is good for both: one record quickly and all in order. The index needs room and must be kept up to date. It needs a disk.\nEnd of the first period.\n\nStep 4: Random (direct). The place is worked out from the key by a rule, the hash function. Example with 7 places: place = remainder of key ÷ 7. Draw Figure 2 on the board.\n23 ÷ 7 = 3 remainder 2: place 2.\n38 ÷ 7 = 5 remainder 3: place 3.\n15 ÷ 7 = 2 remainder 1: place 1.\n52 ÷ 7 = 7 remainder 3: place 3 is taken. This is a collision. A simple cure: take the next free place, 4.\nTo find 52: work out 3, there lies 38, look at the next, found. One or two steps, however long the file is. But reading in order is not possible without sorting.\n\nStep 5: Play. Seven chairs are places 0 to 6. Students get the keys 30, 44, 18, 65 and sit down by the rule. (30: 2; 44: 2, taken, so 3; 18: 4; 65: 2, taken, 3 and 4 taken, so 5.) Then somebody calls a key and the class finds the person. Ask, \"What happens when nearly all chairs are taken?\" Many collisions; so a file needs free room.\n\nStep 6: Choose. A cash machine looks for one account among millions (random or indexed). Pay slips for all 3,000 workers at the end of the month (sequential). A log of all visitors of a website (serial). Library: one book at the desk, but also a printed list in order (indexed sequential). Each answer needs its reason.\n\nBoard summary:\nFile organisation: how records are arranged. File access: how a program reaches a record.\n1. Serial: in the order of arrival; easy to add; slow to find\n2. Sequential: sorted by key; good when nearly all records are needed\n3. Indexed sequential: sorted, with an index; good for one record and for all\n4. Random (direct): place worked out from the key; quickest for one record\nKinds: Figure 1\nSearch in a serial file: on average (n + 1) ÷ 2 records; for 1,000 records 500.5\nHash function: place = remainder of key ÷ 7\n23: 2, 38: 3, 15: 1, 52: 3 is taken, next free place 4 (Figure 2)\nCollision: two keys get the same place.\nSerial and sequential suit tape; indexed and random need a disk.",
+   "evaluation": "1. Distinguish between serial and sequential organisation.\n2. What is an index of a file?\n3. Work out the places for the keys 24, 40 and 33 with 7 places.\n4. What is a collision, and what can be done?\n5. How many records are read on average in a serial file with 199 records?\n6. Which organisation suits (a) monthly bills for all customers (b) one patient's card in an emergency?\nAnswers:\n1. Serial: in the order of arrival; sequential: sorted by the key field.\n2. A table that tells where the records of a group begin.\n3. 24: remainder 3; 40: remainder 5; 33: remainder 5, taken, so place 6.\n4. Two keys get the same place; for example the next free place is taken.\n5. (199 + 1) ÷ 2 = 100.\n6. (a) sequential (b) random or indexed sequential.",
+   "conclusion": "The student of the beginning looks for number 38 once more, now with a rule of the class. Compare the number of cards turned.",
+   "assignment": "1. Place the keys 12, 26, 33, 47, 54 in a file with 11 places by the remainder of ÷ 11. Is there a collision?\n2. Compare a dictionary, a visitors' book and seats with numbers in a bus with the kinds of file organisation.\n3. Make a table of the four kinds with one strong side, one weak side and one use.\n4. A sequential file on tape gets one new record in the middle. Describe what has to be done.\nAnswers:\n1. 12: 1; 26: 4; 33: 0; 47: 3; 54: 10. No collision.\n2. Dictionary: indexed sequential; visitors' book: serial; numbered seats: direct.\n4. Copy all records before it to a new tape, write the new one, copy the rest.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Four kinds of file organisation",
+     "alt": "Serial: 52, 23, 71, 15, 38, 64 in order of arrival. Sequential: the same keys sorted. Indexed sequential: an index points to block 1 with 15, 23, 38 and block 2 with 52, 64, 71. Random: key 38 goes through a rule to place 3."
+    },
+    {
+     "n": 2,
+     "title": "Places worked out from the key",
+     "alt": "Seven places from 0 to 6. The keys 15, 23 and 38 go to the places 1, 2 and 3. Key 52 also has remainder 3; this is a collision, and it takes the next free place 4."
+    }
+   ]
+  },
+  {
+   "id": "s2-computer-studies-2-05",
+   "term": 2,
+   "week": 5,
+   "topic": "Handling Computer Files",
+   "subtopic": "Operations, folders and paths, commands and wildcards",
+   "minutes": 80,
+   "covers": [
+    "Handling Computer Files"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. name the operations on files.\n2. write the full path of a file in a tree of folders.\n3. use basic commands of a command line.\n4. select groups of files with wildcards.\n5. organise files with a clear system.",
+   "materials": "Paper folders or envelopes in each other, slips as files, chalk; a computer if there is one.",
+   "previous_knowledge": "Students moved and copied files with the mouse in JSS 2 and know file names and extensions.",
+   "introduction": "Ask a student to describe the way to his or her home for a stranger who comes from the airport: country, state, town, street, house. \"What happens if you leave out the town?\" There are many streets with the same name. \"Every file has such an address too. Today you learn to read and write it.\"",
+   "presentation": "Step 1: Operations. Handling files means to create, open, read, write (update), save, close, rename, copy, move, delete, search, sort, print and protect them. Let students give the difference: copy (there are two afterwards) and move (there is one, in another place); save (same name) and save as (a second name). Deleted files mostly wait in the recycle bin; on a flash drive they are often gone at once.\n\nStep 2: Tree and path. A folder (directory) holds files and other folders. The top is the root. Draw Figure 1 on the board. The path names all folders from the root to the file, with a stroke between them. Windows uses the backslash \\ as in Figure 1; Linux, phones and web addresses use the slash. In our notes we write the slash:\nC:/SCHOOL/SS2/MARKS.TXT\nStudents write the paths of FEES.TXT and of PLAN.TXT. (C:/SCHOOL/OFFICE/FEES.TXT, C:/SCHOOL/SS2/PLAN.TXT.) A second MARKS.TXT may lie in the folder SS1, because its path is different. An absolute path begins at the root; a relative path begins at the folder in which we are: from SCHOOL it is SS2/MARKS.TXT.\n\nStep 3: Play the tree. Large envelopes are folders, small slips files. One student is the file manager, the class gives orders with full paths only. A wrong path is answered with \"File not found\".\nEnd of the first period.\n\nStep 4: Commands. In the command line the same work is typed. Draw Figure 2 on the board.\nMD NOTES makes a folder. CD NOTES goes into it. CD .. goes one step up.\nDIR lists the contents.\nCOPY MARKS.TXT D: copies to drive D.\nREN OLD.TXT NEW.TXT renames.\nDEL OLD.TXT deletes, without the recycle bin.\nPairs write the commands: we stand in SCHOOL, go into SS2, look at its contents, copy MARKS.TXT to drive D, call PLAN.TXT PLAN2.TXT and go back. (CD SS2, DIR, COPY MARKS.TXT D:, REN PLAN.TXT PLAN2.TXT, CD ..)\n\nStep 5: Wildcards. The star stands for any number of signs, the question mark for one sign.\n*.TXT all text files; M*.* all files that begin with M; TEST?.TXT the files TEST1.TXT and TESTA.TXT, but not TEST10.TXT.\nWhich files are chosen from MARKS.TXT, MAP.JPG, TEST1.TXT, MEAL.TXT by M*.TXT? MARKS.TXT and MEAL.TXT. \"Why is DEL *.* dangerous?\" It deletes every file in the folder. First try the same pattern with DIR, then delete.\n\nStep 6: A clear system. Groups design folders for the school office: at most three steps deep, names without spaces and strange signs, year first in dates (2027-01-15), one place for each thing, no private files among them. They test it: another group must find \"the letter to the parents of last term\" in ten seconds.\n\nBoard summary:\nOperations: create, open, read, write, save, close, rename, copy, move, delete, search, protect\nCopy: two files afterwards. Move: one file in another place.\nFolder (directory): holds files and folders. Root: the top.\nPath: C:/SCHOOL/SS2/MARKS.TXT (Figure 1); Windows writes the backslash \\ between the names.\nAbsolute path: from the root. Relative path: from the present folder.\nCommands (Figure 2):\nMD make folder, CD change folder, DIR list\nCOPY copy, REN rename, DEL delete\nWildcards: * any number of signs, ? one sign\nM*.TXT: all text files that begin with M\nBefore DEL with a wildcard, test the pattern with DIR.\nGood order: few levels, clear names, year first in dates.",
+   "evaluation": "1. Distinguish between copying and moving a file.\n2. What is a path?\n3. Write the path of the file LIST.TXT in the folder OFFICE of the folder SCHOOL on drive C.\n4. What do these commands do? (a) MD PHOTOS (b) REN A.TXT B.TXT (c) DIR\n5. Which of these fit R??.TXT: RUN.TXT, RICE.TXT, RED.JPG, ROW.TXT?\n6. Why can two files with the same name lie in different folders?\nAnswers:\n1. After copying there are two files; after moving there is one, in another place.\n2. The list of all folders from the root (or the present folder) to the file.\n3. C:/SCHOOL/OFFICE/LIST.TXT\n4. (a) makes a folder PHOTOS (b) renames A.TXT as B.TXT (c) lists the contents of the folder.\n5. RUN.TXT and ROW.TXT.\n6. Their full paths are different.",
+   "conclusion": "The student of the beginning gives the way to his or her home once more, this time as a path with a stroke between the parts.",
+   "assignment": "1. Draw a tree of folders for your own schoolwork with at least three folders and six files. Write two full paths.\n2. You stand in the folder SCHOOL. Write the commands: make a folder OLD, go into SS2, list its contents, copy all its text files to drive D.\n3. Which files fit (a) S*.* (b) ?A*.TXT among SALT.TXT, SUN.JPG, MAT.TXT, STAR.DOCX?\n4. Write rules for five people who share the files of an office.\nAnswers:\n2. MD OLD; CD SS2; DIR; COPY *.TXT D:\n3. (a) SALT.TXT, SUN.JPG, STAR.DOCX (b) SALT.TXT, MAT.TXT.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "A tree of folders and the path of a file",
+     "alt": "Drive C with the folders SCHOOL and PHOTOS. SCHOOL holds OFFICE with FEES.TXT, SS1 with MARKS.TXT and SS2 with MARKS.TXT and PLAN.TXT. The path of one file is written out: C:\\SCHOOL\\SS2\\MARKS.TXT."
+    },
+    {
+     "n": 2,
+     "title": "Six commands and the same work with the mouse",
+     "alt": "A table: MD makes a folder, CD goes into it, DIR lists the contents, COPY copies, REN renames, DEL deletes, each with the matching action of the mouse."
+    }
+   ]
+  },
+  {
+   "id": "s2-computer-studies-2-06",
+   "term": 2,
+   "week": 6,
+   "topic": "Handling Computer Files",
+   "subtopic": "Bringing files up to date, files in a program, and backup",
+   "minutes": 80,
+   "covers": [
+    "Handling Computer Files"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. bring a master file up to date with a transaction file.\n2. write and read a text file with a short Python program.\n3. explain the backup system of three generations.\n4. state six dangers for files and the protection against them.",
+   "materials": "Two sheets of paper with the tables of Figure 1, chalk; a computer with Python if there is one.",
+   "previous_knowledge": "Students know master and transaction file, sequential organisation, and print, input and if in Python.",
+   "introduction": "\"At eight in the morning there were 40 bags of rice in the store. During the day 12 were sold and nobody wrote it down in the list. In the evening a customer orders 35. The clerk looks at the list and says yes.\" Ask, \"Where is the mistake? Who pays for it?\" The list was right in the morning; it was not brought up to date.",
+   "presentation": "Step 1: Updating by hand. Draw Figure 1 on the board. Both files are sorted by the item number. We go through both at the same time.\n101: 40 − 12 = 28. 102: no transaction, 25 stays. 103: is not in the master file, a new record with 20. 104: 60 + 30 = 90.\nThe result is written as a new master file. Sorted files need to be read only once. \"What if the transaction were not sorted?\" We should have to search the whole master file for each line.\n\nStep 2: Rules. Before updating, the transactions are checked (validation). Records that fail, for example a sale of 50 bags where only 25 are there, go to an error list. The old master file and the transactions are kept. If something goes wrong, the work can be done again from them.\n\nStep 3: Three generations. Monday's master file with Monday's transactions gives the file of Tuesday, and so on. The newest is the son, the one before the father, the one before that the grandfather. Draw Figure 2 on the board. If the son is damaged, he is made again from father and transactions. The grandfather is kept in another building. Ask, \"Which files do we need to make Wednesday again?\" Tuesday's file and Tuesday's transactions.\nEnd of the first period.\n\nStep 4: A program writes a file. The word \"w\" means write; an old file of this name is replaced. \"a\" would append at the end.\nwith open(\"stock.txt\", \"w\") as f:\n    print(\"rice\", 28, file=f)\n    print(\"beans\", 25, file=f)\n    print(\"sugar\", 20, file=f)\nprint(\"saved\")\nTrace: on the screen appears only: saved. The three lines are in the file.\n\nStep 5: A program reads the file. The loop takes one line after the other, a sequential access. split() cuts the line at the spaces.\ntotal = 0\nwith open(\"stock.txt\") as f:\n    for line in f:\n        item, number = line.split()\n        print(item, \"has\", number)\n        total = total + int(number)\nprint(\"Total\", total)\nOutput: rice has 28, beans has 25, sugar has 20, Total 73. One student is the file and hands over line by line, one is the program, one keeps total: 0, 28, 53, 73. \"Why int(number)?\" From the file comes text.\n\nStep 6: Dangers. Collect with the class: deletion by mistake, power cut, malware, theft, fire or water, curious people. Protection: backup in another place, saving often and a UPS, antivirus, locked room, passwords and rights (read only, or read and write), a list of who changed what. Each group makes a poster line for one danger.\n\nBoard summary:\nUpdating: the master file is changed by the transactions; result: new master file (Figure 1).\n40 − 12 = 28; new record 103 with 20; 60 + 30 = 90\nBoth files sorted: reading once is enough. Wrong transactions go to an error list.\nThree generations: son (newest), father, grandfather (Figure 2). Son damaged: make him again from father and transactions.\nPython: with open(\"stock.txt\", \"w\") as f: write (replaces the old file)\n\"a\": append. Without a letter: read.\nprint(..., file=f) writes a line; for line in f: reads line after line.\nProtection: backup in another place, saving often, UPS, antivirus, locked room, passwords, rights (read only).",
+   "evaluation": "1. What is the difference between a master file and a transaction file?\n2. Stock 75, sold 30, new delivery 45. What is the new stock?\n3. Why are both files sorted before a sequential update?\n4. The son is damaged. How is he made again?\n5. What happens to an old file \"stock.txt\" when a program opens it with \"w\"?\n6. What do the lines of Step 5 print if the file holds only the line: salt 9?\nAnswers:\n1. The master file holds the lasting main records; the transaction file holds the events that change them.\n2. 75 − 30 + 45 = 90.\n3. Then both can be read once from beginning to end; otherwise each transaction needs a new search.\n4. From the father and the transactions of that day.\n5. It is replaced; the old contents are lost.\n6. salt has 9, Total 9.",
+   "conclusion": "Return to the clerk with 35 bags. The class says which sentence he should have spoken and which file was missing.",
+   "assignment": "1. Master: 201 soap 50, 202 oil 18, 205 salt 64. Transactions: 201 sold 20, 203 matches new 100, 205 delivered 36. Write the new master file.\n2. Draw the three generations for the days Monday to Thursday.\n3. Change the program of Step 4 so that it also saves garri 90. What does the program of Step 5 then print as total?\n4. Make a backup plan for a small clinic: what, when, where, who.\nAnswers:\n1. 201 soap 30, 202 oil 18, 203 matches 100, 205 salt 100.\n3. 163.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "A master file is brought up to date",
+     "alt": "Old master file: rice 40, beans 25, garri 60. Transactions: 101 sold 12, 103 new 20, 104 bought 30. New master file: rice 28, beans 25, sugar 20, garri 90."
+    },
+    {
+     "n": 2,
+     "title": "Three generations of a master file",
+     "alt": "Three boxes in a row: the master file of Monday is the grandfather, that of Tuesday the father, that of Wednesday the son. The transactions of a day turn one file into the next."
+    }
+   ]
+  },
+  {
+   "id": "s2-computer-studies-2-07",
+   "term": 2,
+   "week": 7,
+   "topic": "Systems Development Cycle",
+   "subtopic": "The stages from the problem to the working system",
+   "minutes": 40,
+   "covers": [
+    "Systems Development Cycle"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. define system and systems development cycle.\n2. name the stages in order and state the work in each.\n3. describe the work of the systems analyst.\n4. explain why a mistake found late is dear.",
+   "materials": "Eight cards with the stages, chalk.",
+   "previous_knowledge": "Students know the five components of a computer system and kinds of software.",
+   "introduction": "\"A family builds a house. The walls stand, the roof is on, then somebody asks, 'Where is the kitchen?'\" Laughter. \"When would this question have cost nothing?\" On the paper plan. \"Every year organisations buy computer systems without a kitchen. There is a way to prevent it.\"",
+   "presentation": "Step 1: Meaning. A system is a group of parts that work together for one aim, for example the library of a school with books, cards, people and rules. The systems development cycle (SDC, also called system development life cycle, SDLC) is the ordered row of stages through which a new system is planned, made, used and improved. It is called a cycle because the end leads back to the beginning: every system becomes old.\n\nStep 2: The analyst. A systems analyst studies how work is done now, finds the needs of the people and designs a better way. He or she stands between the users and the programmers and must be able to listen, draw, calculate and explain.\n\nStep 3: The stages. Draw Figure 1 on the board. We follow the library of Sunrise School, where books disappear.\n1. Preliminary investigation: What is the problem? 60 books lost in a year.\n2. Feasibility study: Is a solution possible and worth its price?\n3. Analysis: How does the work go now? Who does what? What must the new system do?\n4. Design: input forms, screens, files with their fields, reports, security.\n5. Development: programs are written or bought, computers obtained.\n6. Testing: with invented and with real data, by the makers and the users.\n7. Implementation: data is entered, staff trained, change-over from old to new.\n8. Maintenance and review: mistakes are corrected, new wishes are added, the success is measured.\nEach stage ends with a document, so that nothing hangs in the head of one person only.\n\nStep 4: Find the stage. The teacher reads, students call the number. \"The librarian learns to use the scanner.\" (7) \"We draw the form for a new reader.\" (4) \"An error with double names is corrected after three months.\" (8) \"We watch the desk on a busy Monday.\" (3) \"The price of two ways is compared.\" (2)\n\nStep 5: Late mistakes are dear. Suppose a forgotten field costs ₦1,000 when it is found in the analysis, ten times as much in the development and a hundred times as much in use: ₦10,000 and ₦100,000. These are example numbers, but the direction is always the same. Ask why: forms, programs, data and training must be changed too.\n\nBoard summary:\nSystem: a group of parts that work together for one aim.\nSystems development cycle (SDC or SDLC): the ordered stages through which a system is planned, made, used and improved.\nStages (Figure 1):\n1. Preliminary investigation: the problem\n2. Feasibility study: possible and worth it?\n3. Analysis: how is it done now, what is needed?\n4. Design: input, screens, files, output, security\n5. Development: writing or buying programs\n6. Testing\n7. Implementation: data, training, change-over\n8. Maintenance and review\nSystems analyst: studies the present work, finds the needs and designs a better system.\nEach stage ends with a document.\nA mistake is cheapest when it is found early.",
+   "evaluation": "1. Define systems development cycle.\n2. Why is it called a cycle?\n3. Name the eight stages in order.\n4. What are two tasks of a systems analyst?\n5. In which stage (a) are the fields of a file fixed (b) is the staff trained (c) are errors in daily use corrected?\n6. Why is it cheaper to find a mistake in the analysis than in use?\nAnswers:\n1. The ordered stages through which a system is planned, made, used and improved.\n2. After some time the system no longer fits, and the work begins again with a new investigation.\n3. Preliminary investigation, feasibility study, analysis, design, development, testing, implementation, maintenance and review.\n4. Any two: studies the present system, finds the needs of the users, designs the new system, explains it to programmers.\n5. (a) design (b) implementation (c) maintenance.\n6. Only the paper plan is changed; later also programs, forms, data and training must be changed.",
+   "conclusion": "Eight students take the cards in a mixed order and stand in a circle in the right one. The class asks each, \"Which document do you hand to your neighbour?\"",
+   "assignment": "1. Choose a system that you know, for example the canteen or the attendance register, and write one sentence for each stage.\n2. Ask a person in a shop or office: what is slow or often wrong in your daily work? Write a preliminary investigation of ten lines.\n3. Draw the cycle from memory.\n4. Which qualities does a good analyst need? Name four with reasons.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "The systems development cycle",
+     "alt": "Eight boxes in a ring with arrows: preliminary investigation, feasibility, analysis, design, development, testing, implementation, maintenance and review, and back to the beginning."
+    }
+   ]
+  },
+  {
+   "id": "s2-computer-studies-2-08",
+   "term": 2,
+   "week": 8,
+   "topic": "Systems Development Cycle",
+   "subtopic": "Feasibility, collecting facts and the change-over",
+   "minutes": 80,
+   "covers": [
+    "Systems Development Cycle"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. name five sides of a feasibility study.\n2. calculate when a new system has paid for itself.\n3. compare four ways of collecting facts.\n4. write good questions for a questionnaire.\n5. choose a way of change-over and give reasons.",
+   "materials": "Chalk, paper for interviews.",
+   "previous_knowledge": "Students know the stages of the systems development cycle.",
+   "introduction": "Two students play an interview. First the \"analyst\" asks, \"Your work is good, isn't it?\" and the \"clerk\" says, \"Yes.\" Then he asks, \"Tell me what you did this morning from eight to nine.\" The clerk tells of three lists and a lost key. \"Which question has found the problem?\" The open one. An analyst lives by his questions.",
+   "presentation": "Step 1: Feasibility study. Before money is spent, five questions are answered.\nTechnical: Do we have or can we get machines, power, network?\nEconomic: Is the gain larger than the cost?\nOperational: Will the people use it, and can they?\nLegal: Does it respect laws, for example on personal data?\nTime (schedule): Can it be ready when it is needed?\nOne clear no can stop the project. Students find a no for \"face recognition at the gate of a village school\".\n\nStep 2: Costs and gains. A shop pays ₦600,000 for a new system. It costs ₦5,000 a month to run and saves ₦45,000 a month in lost goods and extra hours. Net gain each month: 45,000 − 5,000 = 40,000. 600,000 ÷ 40,000 = 15 months. After that it has paid for itself. In three years (36 months): 36 × 40,000 − 600,000 = ₦840,000 gain. Gains without a price also count: less trouble, quicker service.\n\nStep 3: Collecting facts. Compare.\nInterview: deep, one can ask further; takes much time.\nQuestionnaire: many people quickly; no further questions, some do not answer.\nObservation: one sees what really happens; people behave differently when they are watched.\nStudy of documents: forms, books, receipts show numbers; they may be out of date.\nA good analyst uses at least two. Ask, \"In what way do you find that a form is filled in wrongly on Mondays?\" Documents and observation.\n\nStep 4: Good questions. Not \"Is the queue long?\" but \"How many minutes did you wait today? under 10, 10 to 20, 20 to 30, more than 30\". Rules: one thing in each question, no question that already gives the answer, choices that do not overlap, no name if it is not needed. Pairs improve: \"Do you not also think that the slow and dear canteen should be changed?\"\nEnd of the first period.\n\nStep 5: Change-over. Draw Figure 1 on the board. It shows the old and the new system on a line of time.\nDirect: old off, new on in one day. Cheap, but dangerous.\nParallel: both run together for a time and are compared. Safe, but double work.\nPilot: first one branch or class, then all. A mistake hurts only few.\nPhased: one part after the other, first the stock, then the sales, then the accounts.\nDecide: salaries of 5,000 teachers (parallel); a bank with 80 branches (pilot); a new game (direct); a hospital with many departments (phased).\n\nStep 6: Role play. Groups of four: analyst, manager, clerk who fears for his job, customer. The analyst leads a talk of three minutes. The others note: Did he listen? Did he promise too much? Fear is a fact too; training and honest words belong to every new system.\n\nBoard summary:\nFeasibility study: technical, economic, operational, legal, time.\nPay-back: 600,000 ÷ (45,000 − 5,000) = 15 months\nCollecting facts:\n1. Interview: deep, slow\n2. Questionnaire: many people, no further questions\n3. Observation: shows real work; people may change their behaviour\n4. Documents: numbers and forms; may be old\nGood question: asks one thing, does not give the answer away, has choices that do not overlap\nChange-over (Figure 1):\nDirect: old off, new on; cheap, risky\nParallel: both for a time; safe, double work\nPilot: first one branch\nPhased: part after part\nTraining and honest information belong to every change.",
+   "evaluation": "1. Name the five sides of a feasibility study.\n2. A system costs ₦480,000, runs for ₦10,000 a month and saves ₦70,000 a month. After how many months has it paid for itself?\n3. Give one advantage and one disadvantage of a questionnaire.\n4. What is wrong with the choices \"1 to 5 times, 5 to 10 times\"?\n5. Distinguish between direct and parallel change-over.\n6. Which change-over suits a chain of 30 shops? Why?\nAnswers:\n1. Technical, economic, operational, legal, time.\n2. 480,000 ÷ 60,000 = 8 months.\n3. It reaches many people quickly; no further questions are possible, and some do not answer.\n4. 5 stands in both; the choices overlap.\n5. Direct: the old system stops and the new one starts at once; parallel: both run together for a time.\n6. Pilot: the system is tried in one shop, and mistakes are corrected before all others change.",
+   "conclusion": "The first interview is played again. This time the class gives the analyst three open questions before he begins.",
+   "assignment": "1. Write a questionnaire with six questions about the school library. Follow the rules.\n2. Interview somebody about one step of his or her work and write down what is done, by whom, how often and with which paper.\n3. System A costs ₦300,000 and brings ₦25,000 net a month, system B ₦900,000 and ₦60,000. Find pay-back and gain after 24 months for both.\n4. A manager says, \"Switch off the old system tonight, it saves money.\" Answer him in five sentences.\nAnswers:\n3. A: 12 months, gain 24 × 25,000 − 300,000 = ₦300,000. B: 15 months, gain 24 × 60,000 − 900,000 = ₦540,000.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Four ways of changing over",
+     "alt": "Bars over time. Direct: old ends and new begins at once. Parallel: both run together for a time. Pilot: new in one branch first, then in all. Phased: stock changes first, then sales, then accounts."
+    }
+   ]
+  },
+  {
+   "id": "s2-computer-studies-2-09",
+   "term": 2,
+   "week": 9,
+   "topic": "Programme Development",
+   "subtopic": "Stages, good programs, modules and documentation",
+   "minutes": 40,
+   "covers": [
+    "Programme Development"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. name the stages of programme development in order.\n2. state features of a good program.\n3. explain modular programming with a structure chart.\n4. choose normal, extreme and wrong test data.\n5. state the contents of a documentation.",
+   "materials": "Chalk, squared paper.",
+   "previous_knowledge": "Students write BASIC and Python programs with input, processing, decision and output.",
+   "introduction": "Show two programs for the same job on the board: one with the names A, B, C, X9 and no remark, one with clear names and three remarks. \"You wrote one of them a year ago and must change it today. Which one do you wish to have written?\" Programs are written once, but read many times.",
+   "presentation": "Step 1: The stages. 1. Define the problem: which input, which output, which rules? 2. Plan the solution: algorithm, pseudocode or flow chart. 3. Write the code (coding). 4. Test and remove errors (debugging). 5. Document. 6. Maintain: correct, adapt, extend. \"Many beginners start with stage 3. What is this like?\" Like cooking without knowing how many guests come.\n\nStep 2: A good program. Collect with reasons: correct for all allowed input; clear to read; easy to change; friendly to the user; does not stop when the input is wrong (robust); fast and small enough; runs on other machines (portable); documented.\n\nStep 3: Modules. A large problem is cut into smaller ones, until each can be written and tested alone. This is top-down design; the pieces are modules or subprograms. Draw Figure 1 on the board. It shows the program for a result sheet with the modules Read marks, Work out, Print; Work out has Total, Average and Grade. Advantages: several people work at the same time, errors are found quickly, a module can be used again. Students cut \"canteen bill\" into modules.\n\nStep 4: Testing. Test data is chosen before the program is ready. For a mark from 0 to 100:\nnormal: 47, 73\nextreme (at the border, still allowed): 0, 100\nwrong (must be refused): −1, 101, \"ten\"\nA dry run is testing on paper with a trace table. Beta testing: chosen users test the nearly finished program. Pairs write three kinds of test data for the month of a date. (6, 11; 1, 12; 0, 13, \"May\".)\n\nStep 5: Documentation. Internal: remarks, clear names, moved-in lines in the program itself. User guide: what the program does, how to start it, examples, messages and what to do. Technical guide for programmers: algorithm, flow chart, list of variables, files, test data with results, date and version. Ask, \"Who needs which when the only programmer moves to another town?\" The next programmer needs the technical guide.\n\nBoard summary:\nStages of programme development:\n1. Define the problem (input, output, rules)\n2. Plan: algorithm, pseudocode, flow chart\n3. Code\n4. Test and debug\n5. Document\n6. Maintain\nGood program: correct, clear, easy to change, user-friendly, robust, fast enough, portable, documented.\nModular programming: a large program is cut into small modules that are written and tested alone (Figure 1). Top-down design: from the whole to the parts.\nTest data for 0 to 100: normal 47; extreme 0 and 100; wrong −1, 101\nDry run: test on paper with a trace table.\nDocumentation: internal (remarks, names), user guide, technical guide.",
+   "evaluation": "1. Put in order: code, maintain, define the problem, document, test, plan.\n2. What does robust mean for a program?\n3. State two advantages of modular programming.\n4. Give normal, extreme and wrong test data for an age from 11 to 25.\n5. Distinguish between user guide and technical guide.\n6. What is a dry run?\nAnswers:\n1. Define the problem, plan, code, test, document, maintain.\n2. It does not stop or give nonsense when the input is wrong, but asks again.\n3. Any two: several people can work, errors are found quickly, modules can be used again, easier to change.\n4. For example normal 15, extreme 11 and 25, wrong 10, 26, \"old\".\n5. The user guide explains how to use the program; the technical guide explains how it is built.\n6. Following a program on paper with a trace table.",
+   "conclusion": "Look at the two programs of the beginning again. Students give the first one three clear names and one remark.",
+   "assignment": "1. Draw a structure chart for a program that prepares the bill of a hotel guest.\n2. Write a user guide of ten lines for one of your programs of SS 1.\n3. Choose test data of three kinds for: number of goals in a match; price of a shirt; percentage.\n4. Take an old program of yours, give the variables better names and add remarks. Let a friend judge.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Structure chart of a program",
+     "alt": "At the top the program Result sheet. Below it the modules Read marks, Work out and Print. Work out is divided into Total, Average and Grade."
+    }
+   ]
+  },
+  {
+   "id": "s2-computer-studies-2-10",
+   "term": 2,
+   "week": 10,
+   "topic": "Algorithms and Flowchart",
+   "subtopic": "Pseudocode, the three structures and a loop with an end mark",
+   "minutes": 80,
+   "covers": [
+    "Algorithms and Flowchart"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. write algorithms in pseudocode.\n2. name the three control structures.\n3. draw a flow chart with a loop and a decision.\n4. trace an algorithm with a trace table.\n5. correct an algorithm that does not end.",
+   "materials": "Squared paper, chalk, slips with numbers.",
+   "previous_knowledge": "Students drew flow charts for decisions and counting loops in JSS 2 and know test data.",
+   "introduction": "Give a student a bag with slips: 12, 7, 20, 5, 0. \"Add up the numbers. I will not tell you how many there are. When a 0 comes, you are ready.\" Let the class observe what the student does, again and again. \"How many rules did he need?\" Three: take one, look whether it is 0, else add. We will write down these three rules.",
+   "presentation": "Step 1: Three structures. Draw Figure 1 on the board. Every program, however large, can be built from:\nSequence: one step after the other.\nSelection: a condition decides between two ways.\nRepetition (loop): steps are done again while a condition is true.\nEach has one entrance and one exit, so they fit together like bricks.\n\nStep 2: Pseudocode. It is an algorithm in short, fixed words, half language, half program, without the exact rules of a programming language. Words: BEGIN, END, READ, PRINT, IF ... THEN ... ELSE ... ENDIF, WHILE ... DO ... ENDWHILE. What stands inside is moved in. The arrow ← means \"gets the value\".\n\nStep 3: The sum with an end mark. Write:\nBEGIN\ntotal ← 0\nREAD n\nWHILE n is not 0 DO\n    total ← total + n\n    READ n\nENDWHILE\nPRINT total\nEND\nThe 0 is an end mark (sentinel); it is not a value. Draw Figure 2 on the board and compare line by line. \"Why does READ stand twice?\" The first number is needed for the first question; the second READ fetches the next.\nEnd of the first period.\n\nStep 4: Trace. For 12, 7, 20, 5, 0 the table has the columns n, n not 0?, total.\nStart: total 0\n12, yes, 12\n7, yes, 19\n20, yes, 39\n5, yes, 44\n0, no, 44\nPrinted: 44. Test the border too: the first number is 0. Printed: 0. Right, for nothing was there.\n\nStep 5: Extend it. The average is wanted as well. We need a counter: count ← 0 at the beginning, count ← count + 1 in the loop, and after it: IF count > 0 THEN PRINT total / count ELSE PRINT \"no data\". Here 44 / 4 = 11. \"Why the IF?\" Division by 0 would stop the program. Groups draw the longer flow chart.\n\nStep 6: Repair. What is wrong?\ntotal ← 0\nREAD n\nWHILE n is not 0 DO\n    total ← total + n\nENDWHILE\nThe second READ is missing; n never changes, the loop never ends. Another: total ← 0 stands inside the loop. Then the sum is lost each time, and 5 is printed for our numbers. Pairs write a faulty algorithm for their neighbours.\n\nBoard summary:\nControl structures (Figure 1): sequence, selection, repetition\nPseudocode: an algorithm in short, fixed words, without the exact rules of a language.\nSum with end mark 0:\nBEGIN\ntotal ← 0\nREAD n\nWHILE n is not 0 DO\n    total ← total + n\n    READ n\nENDWHILE\nPRINT total\nEND\nFlow chart: Figure 2\nTrace for 12, 7, 20, 5, 0: total 0, 12, 19, 39, 44; printed 44\nEnd mark (sentinel): a value that says \"no more data\".\nAverage: count the numbers; divide only if count > 0. 44 / 4 = 11\nA loop needs a start value, a condition and a change inside.",
+   "evaluation": "1. Name the three control structures.\n2. What is pseudocode?\n3. What does the algorithm of Step 3 print for 8, 15, 4, 0?\n4. Why must a loop change something that stands in its condition?\n5. Write pseudocode that reads two numbers and prints the larger one.\n6. Choose an end mark for a list of temperatures that may also be 0 °C. Give the reason.\nAnswers:\n1. Sequence, selection, repetition.\n2. An algorithm in short, fixed words without the exact rules of a programming language.\n3. 27.\n4. Otherwise the condition stays true and the loop never ends.\n5. BEGIN, READ a, b, IF a > b THEN PRINT a ELSE PRINT b ENDIF, END.\n6. A value that cannot occur, for example 999, because 0 is a possible temperature.",
+   "conclusion": "The student with the bag plays the algorithm once more, while the class speaks the pseudocode line by line.",
+   "assignment": "1. Write pseudocode and flow chart for counting how many marks in a list are 50 or more. End mark −1.\n2. Trace your algorithm with 62, 48, 50, 91, 33, −1.\n3. Write pseudocode that reads numbers until 0 and prints the largest. All numbers are positive.\n4. Describe selection and repetition in the recipe of a soup.\nAnswers:\n2. Three marks (62, 50, 91).\n3. BEGIN, max ← 0, READ n, WHILE n is not 0 DO, IF n > max THEN max ← n ENDIF, READ n, ENDWHILE, PRINT max, END.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "The three control structures",
+     "alt": "Sequence: three steps one after the other. Selection: a condition leads to step 1 or step 2, then the ways meet. Repetition: while the condition is true the step is done and the way goes back to the condition."
+    },
+    {
+     "n": 2,
+     "title": "Flow chart: sum with an end mark",
+     "alt": "Start, total becomes 0, read n, question: is n not 0? Yes: total becomes total plus n, read n, back to the question. No: print total, stop."
+    }
+   ]
+  },
+  {
+   "id": "s2-computer-studies-3-01",
+   "term": 3,
+   "week": 1,
+   "topic": "Algorithms and Flowchart",
+   "subtopic": "Searching and sorting step by step",
+   "minutes": 80,
+   "covers": [
+    "Algorithms and Flowchart"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. carry out a linear search and a binary search.\n2. compare the two by the number of steps.\n3. sort five numbers with bubble sort.\n4. count the comparisons of bubble sort.\n5. state when each method is useful.",
+   "materials": "15 cards with numbers in order, 5 cards with 38, 12, 45, 20, 7, chalk.",
+   "previous_knowledge": "Students know pseudocode, loops and trace tables.",
+   "introduction": "\"I think of a number from 1 to 100. Ask, and I answer only 'higher', 'lower' or 'right'.\" Let the class play; most begin somewhere. Then show the trick: always ask for the middle, 50, then 75 or 25. \"With this way you never need more than seven questions.\" Play again and count. Today we find out why.",
+   "presentation": "Step 1: Linear search. Lay five cards face down in any order and look for 20. Turn the first, compare, turn the next, until it is found or the row is over.\ni ← 1\nWHILE i ≤ n AND card i is not the number DO\n    i ← i + 1\nENDWHILE\nIF i ≤ n THEN PRINT \"found at\", i ELSE PRINT \"not found\"\nIt works with every row. With n cards it needs n steps in the worst case.\n\nStep 2: Binary search. The row must be sorted. Draw Figure 1 on the board. Fifteen cards: 4, 9, 13, 18, 22, 27, 31, 36, 42, 47, 53, 58, 64, 71, 80. We look for 22.\nMiddle card is number 8: 36. 22 is smaller; cards 8 to 15 fall away.\nCards 1 to 7, middle 4: 18. 22 is larger; 1 to 4 fall away.\nCards 5 to 7, middle 6: 27. Smaller.\nCard 5: 22. Found in 4 steps. Students look for 58. (36, then card 12: 58, two steps.)\n\nStep 3: How many steps? Each step halves the rest: 15, 7, 3, 1. So 4 steps are enough for 15 cards, 7 for 100, 10 for 1,000 (2¹⁰ = 1,024) and 20 for a million. The linear search needs up to a million. Ask, \"Why do we not always use binary search?\" Because the row must be sorted first.\nEnd of the first period.\n\nStep 4: Bubble sort. Neighbours are compared; if they stand in the wrong order, they change places. After one pass the largest is at the end. Draw Figure 2 on the board and play it with five students.\nStart: 38 12 45 20 7\nPass 1: 12 38 20 7 45\nPass 2: 12 20 7 38 45\nPass 3: 12 7 20 38 45\nPass 4: 7 12 20 38 45\n\nStep 5: Pseudocode and counting.\nFOR p ← 1 TO n − 1 DO\n    FOR i ← 1 TO n − p DO\n        IF card i > card i + 1 THEN swap them ENDIF\n    ENDFOR\nENDFOR\nFor 5 cards: 4 + 3 + 2 + 1 = 10 comparisons. In general n(n − 1) ÷ 2. For 100 cards: 100 × 99 ÷ 2 = 4,950. It is easy but slow; large lists are sorted by better methods.\n\nStep 6: Which one? Groups decide: a pile of 8 exercise books, unsorted (linear); a printed list of 50,000 candidates in order of number (binary); a list that is searched a thousand times a day (sort once, then binary).\n\nBoard summary:\nLinear search: look at one item after the other; any order; up to n steps.\nBinary search: only in a sorted row; look at the middle, leave out the wrong half (Figure 1).\n15 items: 4 steps; 1,000 items: 10 steps; 1,000,000 items: 20 steps\nBubble sort: compare neighbours and swap if the order is wrong; after each pass the largest of the rest stands at its place (Figure 2).\n38 12 45 20 7\n12 38 20 7 45\n12 20 7 38 45\n12 7 20 38 45\n7 12 20 38 45\nComparisons: n(n − 1) ÷ 2; for 5 items 10\nSorting takes time, but afterwards the search is quick.",
+   "evaluation": "1. What must be true of a list before binary search can be used?\n2. How many steps does linear search need at most for 60 items?\n3. Which cards are compared when we look for 71 in the row of Step 2?\n4. Do the first pass of bubble sort with 9, 4, 7, 1.\n5. How many comparisons does bubble sort need for 8 items?\n6. Why is binary search so much quicker for large lists?\nAnswers:\n1. It must be sorted.\n2. 60.\n3. Card 8 (36), card 12 (58), card 14 (71): three steps.\n4. 4, 7, 1, 9.\n5. 8 × 7 ÷ 2 = 28.\n6. Each step leaves out half of the items that are left.",
+   "conclusion": "Play the guessing game once more with 1 to 15. The class must find each number in at most four questions.",
+   "assignment": "1. Sort 25, 8, 31, 14, 2 with bubble sort and write the row after each pass.\n2. Look for 13 and for 50 in the row of Step 2 by binary search. Write every card that is compared.\n3. How many steps does binary search need at most for 500 items?\n4. Write the algorithm for finding the smallest of ten cards in pseudocode.\nAnswers:\n1. 8 25 14 2 31; 8 14 2 25 31; 8 2 14 25 31; 2 8 14 25 31.\n2. 13: 36, 18, 9, 13, found. 50: 36, 58, 47, 53, not found.\n3. 9, because 2⁹ = 512.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Binary search for 22",
+     "alt": "Fifteen sorted numbers in four rows. Step 1 looks at 36, too large; step 2 at 18, too small; step 3 at 27, too large; step 4 finds 22. The part that is left grows smaller each time."
+    },
+    {
+     "n": 2,
+     "title": "Bubble sort of five numbers",
+     "alt": "Five rows. Start 38, 12, 45, 20, 7. After pass 1: 12, 38, 20, 7, 45. After 2: 12, 20, 7, 38, 45. After 3: 12, 7, 20, 38, 45. After 4: 7, 12, 20, 38, 45. The numbers already in place are shaded."
+    }
+   ]
+  },
+  {
+   "id": "s2-computer-studies-3-02",
+   "term": 3,
+   "week": 2,
+   "topic": "BASIC Programming",
+   "subtopic": "Loops with FOR ... NEXT",
+   "minutes": 80,
+   "covers": [
+    "BASIC Programming II"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. explain the statement FOR ... TO ... STEP ... NEXT.\n2. write programs with counting loops.\n3. calculate how often a loop runs.\n4. trace a loop with a table.\n5. work out totals and factorials with a loop.",
+   "materials": "Chalk, squared paper; a computer with BASIC if there is one.",
+   "previous_knowledge": "Students know INPUT, LET, IF ... THEN ... ELSE and loops in flow charts.",
+   "introduction": "Write on the board a program that prints the numbers 1 to 5 with five PRINT lines. \"Now print them to 1,000. Who writes the other 995 lines for me?\" Nobody. In JSS 2 we used IF and GOTO. BASIC has a shorter and safer way: three words do the work.",
+   "presentation": "Step 1: The form. Write:\n10 INPUT \"TABLE OF\"; T\n20 FOR I = 1 TO 5\n30 PRINT T; \"X\"; I; \"=\"; T * I\n40 NEXT I\n50 END\nFOR gives the counter I its start value 1. The lines up to NEXT are the body. NEXT adds 1 and goes back as long as I is not greater than 5. For 7 the program prints the table from 7 X 1 = 7 to 7 X 5 = 35. Draw Figure 1 on the board. Ask, \"Which value has I after the loop?\" 6: the first one that was too large.\n\nStep 2: STEP. The counter can go in other steps, also down.\n10 FOR K = 10 TO 0 STEP -2\n20 PRINT K;\n30 NEXT K\n40 END\nPrinted: 10 8 6 4 2 0. The semicolon keeps all in one line.\nNumber of runs = INT((end - start) / step) + 1. Here (0 - 10) / -2 + 1 = 6. FOR K = 1 TO 20 STEP 4: INT(19 / 4) + 1 = 5 runs: 1, 5, 9, 13, 17.\nIf the start is already beyond the end, the body is not done at all.\n\nStep 3: Practise. Students write loops for: 3, 6, 9 ... 30; 5, 4, 3, 2, 1; the squares from 1 to 10. (FOR I = 3 TO 30 STEP 3; FOR I = 5 TO 1 STEP -1; PRINT I * I.)\nEnd of the first period.\n\nStep 4: Adding up. A total begins with 0 before the loop.\n10 INPUT \"LAST NUMBER\"; N\n20 LET S = 0\n30 FOR I = 1 TO N\n40 LET S = S + I\n50 NEXT I\n60 PRINT \"SUM =\"; S\n70 END\nTrace for 4: I 1, 2, 3, 4; S 1, 3, 6, 10. For 100 the answer is 5050. Check with N(N + 1)/2: 100 × 101 ÷ 2 = 5,050. \"What happens if line 20 stands inside the loop?\" S begins again each time, and 100 is printed.\n\nStep 5: Factorial. 5! = 1 × 2 × 3 × 4 × 5. A product begins with 1.\n10 INPUT \"N\"; N\n20 LET F = 1\n30 FOR I = 1 TO N\n40 LET F = F * I\n50 NEXT I\n60 PRINT F\n70 END\nFor 5: 1, 2, 6, 24, 120. Why not begin with 0? Then the product stays 0.\n\nStep 6: Savings. Halima saves ₦500 in the first week and each week ₦100 more than before. Groups change the program for the sum so that it prints the savings after 10 weeks. Line 40 becomes LET S = S + 500 + (I - 1) * 100. Result: 5,000 + 4,500 = ₦9,500.\n\nBoard summary:\nFOR I = start TO end STEP s\nbody\nNEXT I\nWithout STEP the counter goes up by 1. STEP -1 counts down.\nNumber of runs = INT((end - start) / step) + 1\nFOR K = 1 TO 20 STEP 4: 5 runs (1, 5, 9, 13, 17)\nSum from 1 to N:\n20 LET S = 0\n30 FOR I = 1 TO N\n40 LET S = S + I\n50 NEXT I\nN = 100: S = 5050\nA sum begins with 0, a product with 1, both before the loop.\n5! = 120\nFlow chart of the loop: Figure 1",
+   "evaluation": "1. What does NEXT I do?\n2. What is printed by FOR A = 2 TO 11 STEP 3, PRINT A;, NEXT A?\n3. How often does the loop FOR J = 5 TO 50 STEP 5 run?\n4. Trace the sum program for N = 3.\n5. Which start value has (a) a sum (b) a product?\n6. Write a program that prints the even numbers from 2 to 20.\nAnswers:\n1. It raises the counter by the step and goes back to the body if the end is not passed.\n2. 2 5 8 11\n3. INT((50 − 5) / 5) + 1 = 10 times.\n4. I: 1, 2, 3; S: 1, 3, 6. Printed: SUM = 6.\n5. (a) 0 (b) 1.\n6. For example:\n10 FOR I = 2 TO 20 STEP 2\n20 PRINT I;\n30 NEXT I\n40 END",
+   "conclusion": "The whole class is a loop: the first student says \"I = 1\", each further one adds the step that the teacher calls. Who is beyond the end sits down.",
+   "assignment": "1. Write a program that prints the table of 12 from 12 × 1 to 12 × 12.\n2. Write a program that adds all odd numbers from 1 to 99. What is the result?\n3. A ball loses half of its height at each bounce. Write a program that starts with 160 cm and prints the height after each of 5 bounces.\n4. What is wrong? 10 FOR I = 1 TO 10, 20 PRINT I, 30 NEXT J.\nAnswers:\n2. FOR I = 1 TO 99 STEP 2; the sum is 2500.\n3. H = 160; in the loop LET H = H / 2 and PRINT H: 80, 40, 20, 10, 5.\n4. The name after NEXT must be I.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "What FOR and NEXT do",
+     "alt": "A flow chart: I becomes 1. Question: is I at most 5? Yes: print T times I, I becomes I plus 1, back to the question. No: stop. Beside it the three BASIC lines."
+    }
+   ]
+  },
+  {
+   "id": "s2-computer-studies-3-03",
+   "term": 3,
+   "week": 3,
+   "topic": "BASIC Programming",
+   "subtopic": "READ and DATA, largest value and loops in loops",
+   "minutes": 80,
+   "covers": [
+    "BASIC Programming II"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. use READ and DATA to put values into a program.\n2. find total, average and largest value with a loop.\n3. count values that fulfil a condition.\n4. trace a nested loop.",
+   "materials": "Chalk, squared paper, five slips with marks; a computer with BASIC if there is one.",
+   "previous_knowledge": "Students write FOR ... NEXT loops for tables and sums.",
+   "introduction": "Give five slips with marks to a student who shows them one by one. A second must say at the end which was the largest, but may keep only one number in the head. Let the class watch. \"What did you do with each new slip?\" Compare it with the number in the head, and change it if the new one is larger. \"That is the whole program.\"",
+   "presentation": "Step 1: READ and DATA. INPUT asks the user each time. If the values are known, they are written into DATA lines, and READ takes them one after the other, like cards from a pile. When READ finds no more data, the program stops with the message \"out of data\".\n\nStep 2: Marks of five students.\n10 LET T = 0\n20 LET L = 0\n30 FOR I = 1 TO 5\n40 READ M\n50 LET T = T + M\n60 IF M > L THEN LET L = M\n70 NEXT I\n80 PRINT \"TOTAL\"; T\n90 PRINT \"AVERAGE\"; T / 5\n100 PRINT \"LARGEST\"; L\n110 DATA 47, 82, 65, 39, 71\n120 END\nTrace with columns I, M, T, L.\n1, 47, 47, 47\n2, 82, 129, 82\n3, 65, 194, 82\n4, 39, 233, 82\n5, 71, 304, 82\nPrinted: TOTAL 304, AVERAGE 60.8, LARGEST 82. Ask, \"How do we find the smallest?\" Begin with a large value such as 101 and turn the sign to <.\n\nStep 3: Names and counting.\n10 LET C = 0\n20 FOR I = 1 TO 4\n30 READ N$ , M\n40 IF M >= 50 THEN PRINT N$ ; \" PASS\"\n50 IF M >= 50 THEN LET C = C + 1\n60 NEXT I\n70 PRINT \"PASSED:\"; C\n80 DATA \"ADA\", 64, \"BALA\", 48, \"CHI\", 50, \"DAN\", 77\n90 END\nPrinted: ADA, CHI and DAN with PASS, then PASSED: 3. The order in DATA must be the same as in READ: a name, then a mark.\nEnd of the first period.\n\nStep 4: A loop in a loop. Think of a clock: for every hour the minute hand goes round completely. Draw Figure 1 on the board.\n10 FOR R = 1 TO 4\n20 FOR C = 1 TO R\n30 PRINT \"X\";\n40 NEXT C\n50 PRINT\n60 NEXT R\n70 END\nThe outer loop makes the rows, the inner one the signs of a row. PRINT in line 50 ends the row. Output: X, XX, XXX, XXXX under each other. \"How many X in all?\" 1 + 2 + 3 + 4 = 10. The inner NEXT must come before the outer one; loops may not cross.\n\nStep 5: Change it. Pairs change one line so that a full square of 4 × 4 appears (20 FOR C = 1 TO 4), then a rectangle of 3 rows with 6 signs. Then predict: what is printed with PRINT R * C; in line 30? (1; 2 4; 3 6 9; 4 8 12 16.)\n\nStep 6: Class project on paper. A program for the sales of a kiosk for 7 days with DATA: total, average, best day and number of days above 5,000. Each group writes one part and tests it with 4200, 5100, 3900, 6000, 5000, 7300, 2800. (Total 34,300, average 4,900, best 7,300, 3 days.)\n\nBoard summary:\nREAD takes values from DATA lines, one after the other. READ and DATA must have the same order.\nTotal: T = T + M, start 0\nLargest: IF M > L THEN LET L = M, start with a very small value (0 for marks)\nSmallest: start with a very large value, sign <\nCounting: IF M >= 50 THEN LET C = C + 1\n47, 82, 65, 39, 71: total 304, average 60.8, largest 82\nNested loop: a loop in the body of another loop (Figure 1).\n10 FOR R = 1 TO 4\n20 FOR C = 1 TO R\n30 PRINT \"X\";\n40 NEXT C\n50 PRINT\n60 NEXT R\nFor each value of R the inner loop runs completely. The inner loop is closed first.",
+   "evaluation": "1. What is the difference between INPUT and READ?\n2. Trace L in the marks program for DATA 30, 55, 42, 90, 61.\n3. What does the names program print if DAN has 45?\n4. How often is line 30 of the nested loop carried out?\n5. What appears if line 20 is changed to FOR C = 1 TO 5?\n6. What is wrong? 30 READ M, N$ with DATA \"ADA\", 64\nAnswers:\n1. INPUT asks the user while the program runs; READ takes values that stand in DATA lines of the program.\n2. 30, 55, 55, 90, 90.\n3. ADA PASS, CHI PASS, PASSED: 2.\n4. 1 + 2 + 3 + 4 = 10 times.\n5. Four rows with five X each.\n6. The order is wrong: M would get the text \"ADA\", which is not a number.",
+   "conclusion": "Two students are clock hands: the \"minute\" walks round the table completely each time before the \"hour\" takes one step. The class says which one is the inner loop.",
+   "assignment": "1. Write a program that reads seven temperatures from DATA and prints the smallest and the largest.\n2. Write a program with a nested loop that prints 5 rows: 1, then 1 2, then 1 2 3 and so on.\n3. Trace the marks program with 12, 12, 40, 8, 28. Give total, average and largest.\n4. Finish the kiosk program of your group in your notebook.\nAnswers:\n2. FOR R = 1 TO 5, FOR C = 1 TO R, PRINT C;, NEXT C, PRINT, NEXT R.\n3. Total 100, average 20, largest 40.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "A loop in a loop",
+     "alt": "For R = 1 the inner loop runs once, for R = 2 twice, for R = 3 three times and for R = 4 four times. The printed rows are X, XX, XXX, XXXX."
+    }
+   ]
+  },
+  {
+   "id": "s2-computer-studies-3-04",
+   "term": 3,
+   "week": 4,
+   "topic": "BASIC Programming",
+   "subtopic": "WHILE ... WEND and subroutines with GOSUB",
+   "minutes": 80,
+   "covers": [
+    "BASIC Programming II"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. use WHILE ... WEND when the number of runs is not known.\n2. check input with a loop.\n3. find the highest common factor by Euclid's method.\n4. use GOSUB and RETURN for parts that are needed again.\n5. choose between FOR and WHILE.",
+   "materials": "Chalk, a cup and dry beans; a computer with BASIC if there is one.",
+   "previous_knowledge": "Students know FOR ... NEXT, READ and DATA and the flow chart of a loop with an end mark.",
+   "introduction": "Fill a cup with beans, one spoon after the other, until it is full. \"How many spoons did I plan?\" None; you looked each time whether there was still room. \"With FOR I must know the number before. What do I do when I do not know it?\" WHILE there is room, go on.",
+   "presentation": "Step 1: The form. WHILE condition, body, WEND. The condition is tested before each run; if it is false at the beginning, the body is never done. Savings of ₦10,000 grow by 10% each year. After how many years are they at least ₦20,000?\n10 LET A = 10000\n20 LET Y = 0\n30 WHILE A < 20000\n40 LET A = A * 1.1\n50 LET Y = Y + 1\n60 WEND\n70 PRINT Y; \"YEARS\"\n80 END\nTrace the first values: 11,000; 12,100; 13,310 ... The program prints 8 YEARS. Before running, let students guess; many say 10, because they forget that the interest also earns interest.\n\nStep 2: Checking input. A good program does not accept nonsense.\n10 INPUT \"MARK\"; M\n20 WHILE M < 0 OR M > 100\n30 INPUT \"0 TO 100 PLEASE\"; M\n40 WEND\n50 PRINT \"THANK YOU\"; M\n60 END\nPlay it: 170, −5, 68. Asked again twice, then THANK YOU 68.\n\nStep 3: Euclid. The highest common factor of two numbers: divide, and go on with the divisor and the remainder until the remainder is 0. MOD gives the remainder of a division.\n10 INPUT \"TWO NUMBERS\"; A, B\n20 WHILE B > 0\n30 LET R = A MOD B\n40 LET A = B\n50 LET B = R\n60 WEND\n70 PRINT \"HCF =\"; A\n80 END\n48 and 18: R = 12; then 18 and 12: R = 6; then 12 and 6: R = 0. HCF = 6. This method is more than 2,000 years old.\nEnd of the first period.\n\nStep 4: Subroutine. A part that is needed several times is written once and called with GOSUB. RETURN leads back to the statement after the call. Draw Figure 1 on the board.\n10 PRINT \"RESULTS\"\n20 GOSUB 100\n30 PRINT \"ADA 64\"\n40 GOSUB 100\n50 PRINT \"END OF LIST\"\n60 END\n100 REM DRAW A LINE\n110 PRINT \"----------\"\n120 RETURN\nFollow with a finger: 10, 20, 100, 110, 120, back to 30, 40, 100, 110, 120, back to 50, 60. \"Why must END stand before line 100?\" Otherwise the program would run into the subroutine without a call, and RETURN would find no way back.\n\nStep 5: FOR or WHILE? Hands up. Ten students each give a mark (FOR). Read until 0 comes (WHILE). Print the table of 9 (FOR). Halve a number until it is below 1 (WHILE). Rule: number of runs known, FOR; not known, WHILE.\n\nStep 6: Practise. Pairs write a program that halves 100 until it is below 1 and counts the steps. (100, 50, 25, 12.5, 6.25, 3.125, 1.5625, 0.78125: 7 steps.)\n\nBoard summary:\nWHILE condition ... WEND: repeats the body while the condition is true; the test comes first.\nFOR: number of runs known. WHILE: number of runs not known.\nChecking input:\n10 INPUT \"MARK\"; M\n20 WHILE M < 0 OR M > 100\n30 INPUT \"0 TO 100 PLEASE\"; M\n40 WEND\nA MOD B: remainder of A ÷ B; 48 MOD 18 = 12\nEuclid: 48, 18; 18, 12; 12, 6; remainder 0; HCF = 6\nSubroutine: a part that is written once and called with GOSUB; RETURN goes back to the statement after the call (Figure 1). END stands before the subroutines.",
+   "evaluation": "1. When does a WHILE loop stop?\n2. What is the value of (a) 17 MOD 5 (b) 24 MOD 6?\n3. Trace the program for the HCF with 30 and 12.\n4. What does the check program do with the inputs 101, 100?\n5. What do GOSUB 100 and RETURN do?\n6. FOR or WHILE? (a) wait until the right password comes (b) print 20 lines\nAnswers:\n1. When its condition is false at the test.\n2. (a) 2 (b) 0.\n3. R = 6, then A = 12, B = 6; R = 0, then A = 6, B = 0. HCF = 6.\n4. It asks again after 101 and accepts 100: THANK YOU 100.\n5. GOSUB 100 goes to the subroutine at line 100; RETURN goes back to the statement after the call.\n6. (a) WHILE (b) FOR.",
+   "conclusion": "Fill the cup again. This time the class speaks the program aloud: WHILE there is room, put in a spoon, WEND.",
+   "assignment": "1. A town has 50,000 people and grows by 3% a year. Write a program that finds after how many years it has more than 60,000.\n2. Find the HCF of 84 and 36 with the trace of the program.\n3. Write a subroutine that prints your school name in a frame and call it twice.\n4. What happens if line 40 of the savings program is forgotten?\nAnswers:\n1. LET P = 50000, WHILE P <= 60000, LET P = P * 1.03, LET Y = Y + 1, WEND: 7 years.\n2. 84 MOD 36 = 12; 36 MOD 12 = 0; HCF = 12.\n4. A stays 10,000, the condition stays true, and the loop never ends.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Two calls of one subroutine",
+     "alt": "The main program with lines 10 to 60 and the subroutine with lines 100 to 120. Line 20 and line 40 call the subroutine; broken arrows show the return to line 30 and to line 50."
+    }
+   ]
+  },
+  {
+   "id": "s2-computer-studies-3-05",
+   "term": 3,
+   "week": 5,
+   "topic": "Programme Development",
+   "subtopic": "Python: loops, lists and functions",
+   "minutes": 80,
+   "covers": [
+    "Programme Development"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. write for and while loops in Python.\n2. explain range() and why its end is left out.\n3. go through a list with a loop.\n4. define and call a function with parameters.\n5. turn a flow of thought into tested modules.",
+   "materials": "Chalk, squared paper; a computer or phone with Python if there is one.",
+   "previous_knowledge": "Students know input, print, if and else in Python and loops in BASIC, and modules from the notes on programme development.",
+   "introduction": "Write FOR I = 1 TO 5 and for i in range(1, 6): on the board. \"Twins, but one has a strange number. Who sees it?\" The 6. \"Python counts like a security man who says, 'You may go up to gate 6, but not through it.'\" The end of range is never reached.",
+   "presentation": "Step 1: for and range.\ntotal = 0\nfor i in range(1, 6):\n    print(i, i * i)\n    total = total + i * i\nprint(\"Total\", total)\nPrinted: 1 1, 2 4, 3 9, 4 16, 5 25, Total 55. Compare with BASIC: no NEXT; the body is what is moved in. The last print is not moved in, so it runs once. range(5) begins at 0: 0, 1, 2, 3, 4. range(2, 11, 3): 2, 5, 8.\n\nStep 2: while. The sum of the digits of a number:\nn = int(input(\"Number: \"))\ns = 0\nwhile n > 0:\n    s = s + n % 10\n    n = n // 10\nprint(s)\nTrace for 4072. n: 4072, 407, 40, 4, 0. s: 2, 9, 9, 13. n % 10 cuts off the last digit, n // 10 removes it. A number can be divided by 9 if its digit sum can: 13 cannot, so 4072 cannot.\n\nStep 3: A list holds many values under one name.\nmarks = [47, 82, 65, 39, 71]\nbest = marks[0]\nfor m in marks:\n    if m > best:\n        best = m\nprint(\"Best\", best, \"of\", len(marks))\nPrinted: Best 82 of 5. Places are counted from 0, so marks[0] is 47. Python has ready parts too: max(marks), sum(marks), len(marks).\nEnd of the first period.\n\nStep 4: Functions. A function is a module with a name. Draw Figure 1 on the board: values go in (parameters), one value comes back (return).\ndef area(length, width):\n    return length * width\n\ndef cost(length, width, price):\n    return area(length, width) * price\n\nprint(area(6, 4))\nprint(cost(6, 4, 2500))\nPrinted: 24 and 60000. cost calls area. \"What would we change if fields were triangles?\" Only the function area; the rest stays. That is the use of modules.\n\nStep 5: A function with a decision.\ndef prime(n):\n    if n < 2:\n        return False\n    for d in range(2, n):\n        if n % d == 0:\n            return False\n    return True\n\nfor n in range(1, 21):\n    if prime(n):\n        print(n, end=\" \")\nPrinted: 2 3 5 7 11 13 17 19. For 9: d = 2 rest 1, d = 3 rest 0, False. return leaves the function at once.\n\nStep 6: Test the modules. Each group gets one function to write: larger(a, b), is_even(n), pass_or_fail(mark), fare(age). It writes three tests with the expected answers before the code. Another group plays the function: it hears the values and calls the result. Hand out points only when all three tests agree.\n\nBoard summary:\nfor i in range(1, 6): i is 1, 2, 3, 4, 5. The end is left out.\nrange(5): 0 to 4. range(2, 11, 3): 2, 5, 8\nwhile n > 0: repeats as long as the condition is true\nThe body is moved in by four spaces.\nn % 10: last digit; n // 10: number without the last digit\nList: marks = [47, 82, 65]; marks[0] is 47; len, max, sum\nFunction (Figure 1):\ndef area(length, width):\n    return length * width\narea(6, 4) gives 24\nParameters: values that go in. return: gives the result back and ends the function.\nUse: written once, tested alone, used many times.",
+   "evaluation": "1. Which numbers does range(3, 8) give?\n2. Trace the digit program for 305.\n3. a = [5, 8, 2]. What are a[1], len(a) and max(a)?\n4. What is the difference between print and return?\n5. Write a function double(x) that gives back twice x.\n6. What does cost(5, 3, 100) give?\nAnswers:\n1. 3, 4, 5, 6, 7.\n2. s: 5, 5, 8; n: 305, 30, 3, 0. Printed: 8.\n3. 8, 3 and 8.\n4. print shows a value on the screen; return gives it back to the place of the call, where it can be used again.\n5. def double(x): and in the next line, moved in: return 2 * x\n6. 15 × 100 = 1500.",
+   "conclusion": "Two students stand as \"area\" and \"cost\". The teacher calls cost(3, 2, 100). \"cost\" must ask \"area\" aloud, wait for the answer and then give the result.",
+   "assignment": "1. Write a program that prints the table of 8 with a for loop.\n2. Write a function average(a, b, c) and three tests.\n3. What does this print? for i in range(10, 0, -3): print(i)\n4. Use the list marks and write a loop that counts how many marks are 50 or more.\nAnswers:\n2. def average(a, b, c): return (a + b + c) / 3. Tests: 3, 3, 3 gives 3.0; 0, 5, 10 gives 5.0; 1, 2, 3 gives 2.0.\n3. 10, 7, 4, 1.\n4. count = 0, for m in marks:, if m >= 50:, count = count + 1; 3 marks.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "A function takes values and gives one back",
+     "alt": "The box area gets the parameters 6 and 4 and returns 24. The box cost calls area, gets 24, takes the price 2500 and returns 60000."
+    }
+   ]
+  },
+  {
+   "id": "s2-computer-studies-3-06",
+   "term": 3,
+   "week": 6,
+   "topic": "Word Processing",
+   "subtopic": "Mail merge: one letter for many people",
+   "minutes": 80,
+   "covers": [
+    "Word Processing"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. define mail merge and name its parts.\n2. prepare a data source and a main document.\n3. carry out the steps of a mail merge.\n4. work out time, sheets and labels.\n5. check merged letters for mistakes.",
+   "materials": "Slips with four names and data, sheets with a letter with gaps, scissors, paste; a computer with a word processor if there is one.",
+   "previous_knowledge": "Students write official letters and tables and know record and field.",
+   "introduction": "Read aloud: \"Dear Parent, your child owes some money.\" Then: \"Dear Mrs Bello, Zainab's balance for the first term is ₦12,500.\" Ask, \"To which letter would you answer?\" The second. \"But there are 130 parents. Who types 130 letters?\" Let students guess the time. The computer does it in a few minutes, if we prepare two files.",
+   "presentation": "Step 1: Meaning. Mail merge joins one main document with a list of data and makes a personal copy for each record. Draw Figure 1 on the board. Three parts:\nMain document: the text that is the same for all, with places for the fields.\nData source: a table; each row is one person (record), each column a field.\nMerged documents: one letter for each record.\nUses: letters to parents, invitations, certificates, labels, pay slips.\n\nStep 2: Data source first. Students draw the table with the head Title, Surname, Child, Balance and four records: Mrs, Bello, Zainab, 12,500; Mr, Okafor, Chidi, 8,000; Dr, Etuk, Mfon, 20,000; Mrs, Adeola, Tunde, 5,500. Rules: one fact in one column; the first row holds the names of the fields; no empty rows; the same way of writing everywhere. \"Why title and surname in two columns?\" Then the greeting \"Dear Mrs Bello\" can be put together freely.\n\nStep 3: Main document. Fields stand in double angle signs.\nDear «Title» «Surname»,\nThe balance of «Child» for the first term is ₦«Balance». Please pay it before the end of the month.\nRead the letter for record 3 aloud. Test the grammar for boys and girls: \"his or her\" would be a trap, so we write the name.\nEnd of the first period.\n\nStep 4: The steps in the program. 1. Write the main document and save it. 2. Start the mail merge (tab Mailings in many programs). 3. Choose the data source. 4. Insert the fields at their places. 5. Preview: look at several records. 6. Finish: print, or make a new document. Without a computer groups play it: one holds the letter with gaps, one hands over the slips record by record, one pastes, one checks.\n\nStep 5: Only some records. With a filter we choose, for example only balances above ₦10,000: Bello and Etuk. Or we sort by surname. \"A letter about debts to a parent who has paid\" is the worst mistake of all; so test the filter with a preview.\n\nStep 6: Sums. By hand: 130 letters × 6 minutes = 780 minutes = 13 hours. With mail merge: 40 minutes for data and letter. Saved: 12 hours 20 minutes. Labels: a sheet has 3 × 8 = 24; 130 ÷ 24 = 5.4, so 6 sheets. Then talk about privacy: the list with balances does not belong on the table of the staff room, and each letter goes into a closed envelope with the right name.\n\nBoard summary:\nMail merge: joins one main document with a list of data and makes a personal copy for each record.\nParts (Figure 1):\n1. Main document: common text with fields\n2. Data source: table; row = record, column = field\n3. Merged documents: one for each record\nField: Dear «Title» «Surname»\nSteps: write main document, start mail merge, choose data source, insert fields, preview, finish (print or new document)\nFilter: only some records, for example balance above 10,000\nData source: names of fields in the first row, one fact in each column, no empty rows\n130 × 6 minutes = 13 hours by hand\n130 ÷ 24 = 5.4: 6 sheets of labels\nCheck the preview; keep personal data private.",
+   "evaluation": "1. Define mail merge.\n2. Distinguish between main document and data source.\n3. How many letters come from a data source with 85 records?\n4. Why should first name and surname stand in different columns?\n5. Arrange: preview, insert fields, choose data source, finish, write main document.\n6. A sheet has 2 × 7 labels. How many sheets are needed for 100 addresses?\nAnswers:\n1. Joining one main document with a list of data so that each record gets a personal copy.\n2. The main document holds the text that is the same for all; the data source holds the data that differs.\n3. 85.\n4. Then each can be used and sorted alone, for example only the surname in the greeting.\n5. Write main document, choose data source, insert fields, preview, finish.\n6. 100 ÷ 14 = 7.1, so 8 sheets.",
+   "conclusion": "Read the two sentences of the introduction again. Students say which words of the second letter came from the data source.",
+   "assignment": "1. Prepare the data source (five records) and the main document for an invitation to a prize-giving day.\n2. Write out in full the merged letters for two of your records.\n3. Which fields does a certificate for a sports day need? Draw the certificate with the fields.\n4. Find the mistakes in this head of a table: Name and address; ; Phone or e-mail; Class.\nAnswers:\n4. Two facts in one column (name and address; phone or e-mail), an empty column.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "From one letter and a table to many letters",
+     "alt": "A data source with title, surname and child and a main document with fields go into the mail merge. Two finished letters come out: Dear Mrs Bello with Zainab, and Dear Mr Okafor with Chidi."
+    }
+   ],
+   "care": "Read this first: Use only the invented names and balances; never show or print what a real family owes, and count the scissors in again at the end."
+  },
+  {
+   "id": "s2-computer-studies-3-07",
+   "term": 3,
+   "week": 7,
+   "topic": "Word Processing",
+   "subtopic": "Long documents: styles, contents and working together",
+   "minutes": 40,
+   "covers": [
+    "Word Processing"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. explain styles and their advantage.\n2. make a table of contents from headings.\n3. use page break, footnote and list of sources.\n4. work on one text with comments and tracked changes.",
+   "materials": "A book with contents and index, chalk, three pencils of different colour.",
+   "previous_knowledge": "Students know headers, page numbers, tables and mail merge.",
+   "introduction": "Open a thick book. \"Where does it speak about ...?\" Let a student find a topic, once by turning pages, once with the table of contents. Then ask, \"Who wrote these page numbers? And what happens when the writer adds two pages at the front?\" Every number would be wrong. \"Nobody types them. How is it done?\"",
+   "presentation": "Step 1: Styles. A style is a set of formats with a name, for example Heading 1: bold, 16 points, 12 points of space before it. Instead of formatting forty headings one by one, we give each the style. If the principal wants all headings larger, the style is changed once, and forty headings follow. Formatting by hand: 40 × 20 seconds = 800 seconds, more than 13 minutes, and one is always forgotten.\n\nStep 2: Outline and contents. Draw Figure 1 on the board. Headings have levels: Heading 1 for a chapter, Heading 2 for a section. From them the program makes the table of contents with page numbers. After changes it must be updated by one order. Students number the outline of a report on \"Water in our town\": 1 Introduction, 2 Our water, 2.1 Wells, 2.2 Boreholes, 3 Problems, 4 Proposals. \"What is wrong with 2.1 without 2.2?\" A chapter with only one section needs no section.\n\nStep 3: Breaks and notes. Page break (Ctrl + Enter): a new chapter begins on a new page. Do not press Enter twenty times; after the next change everything moves. A section break allows different pages in one file, for example a landscape page for a wide table. A footnote explains at the bottom of the page; at the end stands the list of sources: author, title, year. Whoever uses the words or ideas of others without naming them commits plagiarism.\n\nStep 4: Working together. Three students write one report. Comments are remarks at the edge that do not change the text. With tracked changes the program shows every change: what is added, what is deleted, by whom. The author accepts or rejects each. Play it on paper: one sentence, two correctors with different colours, the author decides. Example: \"The borehole was dug at 2019 and it is very useful\" becomes \"The borehole was drilled in 2019 and serves 400 people.\"\n\nStep 5: Versions. Before large changes save a copy: water-report-v1, v2, final. Read the final text on paper; have a stranger read it. Groups agree on the outline, the styles and the person who brings all parts together.\n\nBoard summary:\nStyle: a set of formats with a name (Heading 1, Heading 2, Normal). Change the style once and all places follow.\nTable of contents: made from the headings (Figure 1); update it after changes.\nOutline: 1, 2, 2.1, 2.2, 3\nPage break: Ctrl + Enter. Section break: different page forms in one file.\nFootnote: remark at the bottom of the page.\nSources: author, title, year. Using others' words without naming them is plagiarism.\nComment: remark at the edge; the text stays as it is.\nTracked changes: added and deleted words are shown; the author accepts or rejects.\nSave versions: report-v1, report-v2.",
+   "evaluation": "1. What is a style?\n2. State one advantage of styles over formatting by hand.\n3. From what does the program make a table of contents?\n4. Why should you use a page break and not many empty lines?\n5. Distinguish between a comment and a tracked change.\n6. What is plagiarism, and how do you avoid it?\nAnswers:\n1. A set of formats with a name that is given to parts of a text.\n2. One change of the style changes all places at once; all headings look the same (one).\n3. From the headings and their levels.\n4. After a change in the text the empty lines move, and the new chapter begins at a wrong place.\n5. A comment is a remark beside the text; a tracked change shows words that were added or deleted.\n6. Using words or ideas of others as if they were one's own; name the source and mark quotations.",
+   "conclusion": "Take the book once more. The class explains in two sentences how the page numbers in its contents can always be right.",
+   "assignment": "1. Write the outline with at least four chapters and two levels for a report about your town, farm or sports club.\n2. Correct a page of a friend's text with comments only, not with changes.\n3. Write the source of two books you have at home or in school in the order author, title, year.\n4. A report has 30 headings. By hand each takes 15 seconds. How long does a change of all take? And with styles?\nAnswers:\n4. 30 × 15 = 450 seconds = 7 minutes 30 seconds; with styles only one change, some seconds.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Headings become a table of contents",
+     "alt": "Left a text with headings of two levels: Introduction, Our water with Wells and Boreholes, Problems. Right the table of contents made from them with page numbers 1, 2, 2, 4, 5."
+    }
+   ]
+  },
+  {
+   "id": "s2-computer-studies-3-08",
+   "term": 3,
+   "week": 8,
+   "topic": "Internet",
+   "subtopic": "How the internet works: addresses, names and protocols",
+   "minutes": 40,
+   "covers": [
+    "Internet"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. define internet, ISP, server and client.\n2. explain IP address and domain name.\n3. describe the steps from typing an address to seeing the page.\n4. state the work of the protocols TCP/IP, HTTP, HTTPS and FTP.",
+   "materials": "Cards: BROWSER, DNS SERVER, WEB SERVER; slips with invented addresses, chalk.",
+   "previous_knowledge": "Students know networks, packets and web addresses from the junior classes and transmission media from SS 1.",
+   "introduction": "\"Call the teacher's phone,\" you say to a student. \"I do not know the number.\" \"You know my name, that is enough, isn't it?\" No, the phone finds only numbers; the contact list turns the name into a number. \"Now you already understand one of the cleverest parts of the internet.\"",
+   "presentation": "Step 1: The network of networks. The internet is the worldwide connection of computer networks that all follow the same rules. It grew from a research network that began in the United States in 1969. No single company or state owns it. An internet service provider (ISP) sells the access. A server is a computer that offers a service; a client asks for it, for example the browser on a phone.\n\nStep 2: Addresses. Every device that is reached in the internet has an IP address. The older form (IPv4) has four numbers from 0 to 255, for example 192.0.2.45. Each number is one byte, so the address has 32 bits. 2³² = 4,294,967,296 addresses, about 4.3 thousand million. \"Is that enough for all people with phones, computers and cameras?\" No, so a longer form with 128 bits (IPv6) is being used more and more. Which of these are impossible? 10.1.2.3, 192.0.300.1, 172.16.5. (The second: 300 is above 255; the third has only three numbers.)\n\nStep 3: Names. Numbers are hard to remember, so servers have domain names. Read www.sunrise.example.ng from the right: ng for Nigeria, then the parts below it. Other endings: com, org, edu, gov. The domain name system (DNS) is the contact list of the internet: it turns names into IP addresses.\n\nStep 4: The way of a page. Draw Figure 1 on the board. Three students take the cards.\n1. The browser asks the DNS server, \"Which number has www.sunrise.example.ng?\"\n2. The DNS server answers: 192.0.2.45.\n3. The browser sends a request to this address.\n4. The web server sends the page in packets.\nThen the browser puts the packets together and shows the page. Play it twice; the second time the DNS server is \"ill\". What can we still do? Type the number, if we know it.\n\nStep 5: Protocols. A protocol is a set of rules for the exchange of data.\nIP: addresses the packets and finds the way.\nTCP: cuts data into packets, numbers them, puts them in order again and asks for lost ones.\nHTTP: request and delivery of web pages. HTTPS: the same with encryption.\nFTP: moves files between computers.\nTest TCP: hand out five numbered slips of a sentence in the wrong order, one missing. The receiver orders them and asks, \"Number 4 again, please.\"\n\nBoard summary:\nInternet: the worldwide connection of networks that follow the same rules (TCP/IP).\nISP: firm that gives access. Server: offers a service. Client: asks for it.\nIP address: number of a device, for example 192.0.2.45; four numbers from 0 to 255 = 32 bits; 2³² = about 4.3 thousand million addresses. IPv6: 128 bits.\nDomain name: easy name, for example www.sunrise.example.ng\nDNS: turns names into IP addresses.\nWay of a page (Figure 1): ask DNS, get the number, send a request, receive the page.\nProtocol: rules for the exchange of data\nTCP: packets, order, lost packets. IP: addresses, way.\nHTTP: web pages. HTTPS: with encryption. FTP: files.",
+   "evaluation": "1. What is an ISP?\n2. Distinguish between client and server.\n3. Is 192.168.256.7 a possible IPv4 address? Give the reason.\n4. What is the work of the DNS?\n5. Arrange: web server sends the page, browser asks the DNS, browser sends the request, DNS gives the number.\n6. What does TCP do when a packet is lost?\nAnswers:\n1. Internet service provider, a firm that sells access to the internet.\n2. The client asks for a service; the server offers it.\n3. No, 256 is greater than 255.\n4. It turns domain names into IP addresses.\n5. Browser asks the DNS, DNS gives the number, browser sends the request, web server sends the page.\n6. It notices the missing number and asks for the packet again.",
+   "conclusion": "Call the teacher \"by name\" once more. A student explains, \"Name, contact list, number, call,\" and puts beside each word its partner in the internet.",
+   "assignment": "1. Draw the way of a page with the four steps from memory.\n2. Which of these can be IPv4 addresses? 8.0.0.300, 41.0.0.9, 10.20.30, 255.1.1.1\n3. Write a short scene with the persons Browser, DNS, Web Server and a lost Packet.\n4. Explain to your parents in five sentences what the internet is, without the words protocol and server.\nAnswers:\n2. 41.0.0.9 and 255.1.1.1 have the right form. In 8.0.0.300 a number is too large; 10.20.30 has only three numbers.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "The way of a web page",
+     "alt": "The browser asks the DNS server for the number of a name (1) and gets 192.0.2.45 (2). It sends a request to the web server with this number (3) and gets the page in packets (4)."
+    }
+   ]
+  },
+  {
+   "id": "s2-computer-studies-3-09",
+   "term": 3,
+   "week": 9,
+   "topic": "Internet",
+   "subtopic": "Services, encryption and safe use",
+   "minutes": 40,
+   "covers": [
+    "Internet"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. distinguish between the internet and the World Wide Web.\n2. name six services of the internet.\n3. explain encryption with a simple cipher.\n4. calculate how many passwords are possible.\n5. state rules for safe and wise use.",
+   "materials": "Two paper strips with the letters A to Z, chalk.",
+   "previous_knowledge": "Students know IP address, DNS, HTTP and HTTPS.",
+   "introduction": "Write PHHW DW WHQ on the board. \"I sent this to a friend, and three curious people have read it on the way. Did they learn anything?\" Let the class puzzle for one minute. \"By the end you will read it in ten seconds, and you will know why your bank needs the same idea.\"",
+   "presentation": "Step 1: Internet and web. The internet is the network, the roads. The World Wide Web is one of its services: pages joined by links that a browser shows. Other services travel on the same roads. Students name one use of each:\ne-mail; file transfer (FTP) and download; calls and video over the internet (VoIP); chat and social media; cloud storage; streaming of music and films; e-commerce and banking; e-learning.\nCorrect a sentence: \"I have no web, only e-mail.\" It is possible: e-mail is not the web.\n\nStep 2: Encryption. Data passes through many computers on its way. Encryption changes a readable text into a secret one; only the owner of the right key can read it. Draw Figure 1 on the board. Lay the two strips so that A stands above D: every letter is moved by 3. H becomes K, E becomes H. The message PHHW DW WHQ, moved back by 3, is MEET AT TEN. The key is 3. \"How safe is it?\" Not at all today: there are only 25 other positions, a child can try them all. Banks use keys with 128 bits and more. A padlock and https in the browser show that the way is encrypted. They do not show that the owner of the page is honest.\n\nStep 3: Passwords. How many are possible?\n4 digits: 10 × 10 × 10 × 10 = 10,000.\n8 small letters: 26⁸ = 208,827,064,576, more than 208 thousand million.\nEach further sign makes the number many times larger. A long sentence of several words is strong and easy to keep. Two-step login asks also for a code on your phone; this code is given to nobody, not even to a caller \"from the bank\".\n\nStep 4: Wise use. Searching: \"yam storage\" in quotation marks finds the words side by side; a minus sign leaves a word out: jaguar -car. Judging: Who wrote it? When? For what aim? Do others say the same? Rights: pictures and texts belong to their makers. Time: decide before you begin how long you will stay.\n\nStep 5: Case talk. A page with a padlock promises ten times your money in a week. A stranger who is friendly in a game asks for a photo and a secret meeting. A friend sends a shocking message \"share with all\". Groups say what they do and whom they tell. (Close it; refuse, keep the message as proof, tell a parent or teacher; check it first, do not pass it on.)\n\nBoard summary:\nInternet: the network. World Wide Web: one service, pages joined by links.\nServices: web, e-mail, file transfer, calls and video (VoIP), chat, cloud, streaming, e-commerce, e-learning\nEncryption: changes a readable text into a secret one; only the right key opens it.\nKey 3: A becomes D (Figure 1); MEET AT TEN = PHHW DW WHQ\nhttps and padlock: the way is encrypted; the owner need not be honest.\nPossible passwords: 4 digits 10,000; 8 small letters 26⁸ = 208,827,064,576\nLong passwords, two-step login, codes to nobody.\nSearch: quotation marks for words side by side, minus sign leaves out a word.\nJudge: who, when, for what aim, do others agree?\nStrangers: no photo, no secret meeting; tell an adult you trust.",
+   "evaluation": "1. What is the difference between the internet and the World Wide Web?\n2. Name four services of the internet besides the web.\n3. Encrypt JOS with the key 3.\n4. Decrypt NDQR (key 3).\n5. How many codes with 6 digits are possible?\n6. A shop page has a padlock. Is it certainly honest? Explain.\nAnswers:\n1. The internet is the network of computers; the web is a service on it, pages joined by links.\n2. Any four: e-mail, file transfer, VoIP, chat, cloud, streaming.\n3. MRV.\n4. KANO.\n5. 10⁶ = 1,000,000.\n6. No, the padlock says only that the way is encrypted; cheats can have it too.",
+   "conclusion": "All read PHHW DW WHQ aloud in clear text. Then each student writes a word of four letters with a key and lets the neighbour open it.",
+   "assignment": "1. Encrypt the name of your town with the key 5 and write the key on another slip.\n2. How many times as many passwords are possible with 9 small letters as with 8?\n3. Compare two pages, reports or newspapers on the same event with the questions who, when, for what aim.\n4. Write six rules for safe use of the internet for your family.\nAnswers:\n2. 26 times as many.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Two strips moved by three letters",
+     "alt": "The alphabet in clear text above and moved by three letters below: A stands over D, B over E, and so on to Z over C. MEET AT TEN becomes PHHW DW WHQ."
+    }
+   ],
+   "care": "Read this first: Do not ask who was cheated or troubled online. Name a teacher or counsellor whom students can tell alone, and let nobody write a real password or meet a stranger from the internet."
+  },
+  {
+   "id": "s2-computer-studies-3-10",
+   "term": 3,
+   "week": 10,
+   "topic": "Electronic Mail",
+   "subtopic": "E-mail services: the way of a mail, functions and good manners",
+   "minutes": 40,
+   "covers": [
+    "Electronic mail(Email).Services"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. define e-mail and explain the parts of an address.\n2. describe the way of a mail and the protocols SMTP, POP3 and IMAP.\n3. use To, Cc, Bcc, reply, forward and attachment rightly.\n4. state advantages, disadvantages and rules of e-mail.",
+   "materials": "Chalk, a real envelope with address, slips for a role play.",
+   "previous_knowledge": "Students know client, server, domain name and protocol, and wrote simple e-mails in JSS 2.",
+   "introduction": "Hold up the envelope. \"It takes three days to Sokoto. Which stations does it pass?\" Box, post office, lorry, post office, postman. \"An e-mail passes nearly the same stations, in some seconds. Only the postman does not come: you must go to the box yourself.\" Write the stations and leave room for their electronic partners.",
+   "presentation": "Step 1: Meaning and address. Electronic mail is a service for sending messages and files from one computer user to another over a network. Address: amina.yusuf@school.example. Before the sign @ stands the name of the user, behind it the domain of the mail server. No spaces are allowed, and one wrong letter sends the mail to a stranger or back to us.\n\nStep 2: The way. Draw Figure 1 on the board.\n1. Amina writes in her mail program or in the browser and presses Send.\n2. SMTP brings the mail to the server of her provider and from there to the server of the receiver, which the DNS has found.\n3. There it lies in the mailbox of Bayo until he fetches it.\n4. Bayo reads it with IMAP or POP3. IMAP leaves the mails on the server, so that phone and computer show the same. POP3 usually fetches them to one device and may delete them on the server.\nAsk, \"Must Bayo be online when Amina sends?\" No. That is an advantage over a call.\n\nStep 3: Functions. To: the person who should act. Cc (carbon copy): others who should know; everybody sees them. Bcc (blind carbon copy): receivers whom the others do not see. Subject: the matter in a few words. Reply, Reply all, Forward. Attachment: a file that travels along. Inbox, Sent, Drafts, Spam (unwanted mails), Trash. Decide: an invitation to 60 parents who do not know each other. (Bcc, so that nobody's address is passed on.)\n\nStep 4: Size of attachments. Providers allow only a certain size, often about 20 to 25 MB. In the mail an attachment grows by about a third, because it is written in simple characters: every 3 bytes become 4. 18 MB: 18 × 4 ÷ 3 = 24 MB. For larger files send a link to a cloud folder.\n\nStep 5: Good manners (netiquette). Students improve this mail: subject empty, \"hi send me the thing now!!! its urgent\". Rules: clear subject; greeting and name; short and polite; no text in capital letters, for it sounds like shouting; read once more before sending; \"Reply all\" only when all need it; no chain letters; do not open unexpected attachments; sign out on a shared computer.\nModel: Subject: Mathematics notes of Monday. Good morning, Bayo. I was ill on Monday. Could you please send me a photo of your notes by Thursday? Thank you. Amina.\n\nBoard summary:\nE-mail: a service for sending messages and files over a network.\nAddress: user name @ domain; amina.yusuf@school.example\nWay (Figure 1): sender, server of the sender, server of the receiver, receiver\nSMTP: sends mail. IMAP: reads mail and leaves it on the server. POP3: fetches mail to one device.\nTo: who should act. Cc: who should know. Bcc: hidden receivers.\nAttachment: a file sent along; grows by about a third (18 MB become 24 MB).\nSpam: unwanted mail.\nAdvantages: quick, cheap, many receivers, files, can be read later.\nDisadvantages: needs network and device, spam, malware, false senders.\nNetiquette: clear subject, greeting, polite, no capitals, read again, sign out.",
+   "evaluation": "1. Define e-mail.\n2. Name user name and domain in tunde.ojo@farm.example.\n3. Which protocol sends mail, and which two are used for reading it?\n4. Distinguish between Cc and Bcc.\n5. An attachment has 12 MB. How large is it about in the mail?\n6. State two advantages and two disadvantages of e-mail.\nAnswers:\n1. A service for sending messages and files from one user to another over a network.\n2. User name tunde.ojo, domain farm.example.\n3. SMTP sends; IMAP and POP3 are for reading.\n4. Receivers in Cc are seen by all; receivers in Bcc are not seen by the others.\n5. 12 × 4 ÷ 3 = 16 MB.\n6. Advantages: quick, cheap, many receivers; disadvantages: spam, malware, needs a network (any two each).",
+   "conclusion": "Fill in the electronic partners beside the stations of the letter: box, post office, lorry, post office, postman. Which one has no partner? The postman; the receiver fetches the mail himself.",
+   "assignment": "1. Write a polite mail to a company in which you ask for a place for your holiday work. Give To, Subject and text.\n2. Draw the way of a mail from you to a friend in Accra.\n3. Choose To, Cc or Bcc: (a) the teacher who must sign (b) the principal who should know (c) 40 members of a club who do not know each other.\n4. Compare e-mail, letter and phone call in cost, speed and proof.\nAnswers:\n3. (a) To (b) Cc (c) Bcc.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "The way of an e-mail",
+     "alt": "Amina's computer sends the mail with SMTP to the server of the sender, this one with SMTP to the server of the receiver, where it waits in the mailbox. Bayo's phone fetches it with IMAP or POP3."
+    }
+   ],
+   "care": "Read this first: Use invented addresses and messages only; nobody opens a suspicious mail for practice or shows a real mailbox or password to the class."
+  }
+ ]
+}
