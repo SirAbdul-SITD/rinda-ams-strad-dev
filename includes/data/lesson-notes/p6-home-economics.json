@@ -1,0 +1,833 @@
+{
+ "level": "Primary 6",
+ "subject": "Home Economics",
+ "names": [
+  "Home Economics",
+  "Home Econs",
+  "Home Econs.",
+  "Home Eco",
+  "Home Eco.",
+  "Home Econ",
+  "H. Economics",
+  "H/Economics",
+  "H/E",
+  "Home Ec",
+  "Home Economics Education",
+  "Pre-Vocational Studies (Home Economics)",
+  "PVS (Home Economics)",
+  "Prevocational Studies (Home Economics)"
+ ],
+ "notes": [
+  {
+   "id": "p6-home-economics-1-01",
+   "term": 1,
+   "week": 1,
+   "topic": "Healthy Home Environment",
+   "subtopic": "Seven signs of a healthy home",
+   "minutes": 40,
+   "covers": [
+    "Healthy Home Environment"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. explain what a healthy home environment is\n2. name the seven signs of a healthy home\n3. score a home with the seven signs\n4. suggest a cheap improvement for a weak sign",
+   "materials": "Figure 1, a score card for each pupil (seven lines on a piece of paper).",
+   "previous_knowledge": "Pupils know from Primary 5 that a family provides, protects and cares for its members.",
+   "introduction": "Say, \"Two families live in the same street. They have the same income and the same kind of house. In one house somebody coughs, itches or has a running stomach nearly every week. In the other house hardly anybody is ill. What could be different?\" Write the guesses on one side of the board and keep them for Step 2.",
+   "presentation": "Step 1: The meaning. A home environment is the house, everything in it and the compound around it. It is healthy when the people who live there can stay well in body and mind. Stress that healthy does not mean rich. A mud house with a swept compound and a covered water pot can be healthier than a big house with a blocked gutter.\n\nStep 2: Seven signs. Draw Figure 1 on the board and point to each number. Compare with the guesses from the beginning.\n1 Fresh air and light come through open windows.\n2 Drinking water is safe and covered.\n3 Rooms and compound are swept and dry.\n4 The toilet is clean, and there is soap and water for the hands.\n5 Refuse lies in a covered bin.\n6 Pests such as rats and mosquitoes find no food, water or hiding place.\n7 People are safe from accidents and live in peace.\nAsk, \"Which sign helps the mind most?\" (The seventh. Constant shouting and fear also make people ill.)\n\nStep 3: The score card. For each sign we give 0 (not there), 1 (partly) or 2 (good). Work an example. The Etim family has these points: air 2, water 1, clean rooms 2, toilet 1, refuse 2, pests 0, safety and peace 2.\nSum: 2 + 1 + 2 + 1 + 2 + 0 + 2 = 10\nHighest score: 7 × 2 = 14\nThe home has 10 out of 14 points. The weakest sign is number 6, pests. That is where the family begins.\n\nStep 4: From score to action. Ask, \"What can the Etims do without much money?\" Let groups find an answer for signs 2, 4 and 6: put a lid on the water pot, hang soap in a net beside the toilet, keep leftovers covered and empty old tins. Every group begins its sentence with a verb.\n\nStep 5: Score our classroom. Use only the signs that fit a classroom, for example 1, 3, 5 and 7. Pupils walk round quietly, write points and compare. Choose one improvement for this week and one pupil who reports on Friday. Tell pupils, \"The score of your own home is private. Nobody has to read it aloud.\"\n\nBoard summary:\nA healthy home\nA home environment is the house, everything in it and the compound around it. It is healthy when people can stay well in body and mind.\nSeven signs:\n1. Fresh air and light\n2. Safe, covered water\n3. Clean, dry rooms and compound\n4. A clean toilet with soap and water\n5. Refuse in a covered bin\n6. Few pests\n7. Safety and peace\nPoints: 0 not there, 1 partly, 2 good. Highest score: 7 × 2 = 14\nWe improve the weakest sign first.\nA healthy home does not need much money. It needs care every day.",
+   "evaluation": "1. What is a home environment?\n2. When do we call a home healthy?\n3. Name five of the seven signs of a healthy home.\n4. A family scores 2, 2, 1, 0, 1, 2 and 1. How many points out of 14 does it have?\n5. The fourth score in question 4 is 0. What is missing in this home?\n6. Is a healthy home always an expensive home? Give a reason.\nAnswers:\n1. The house, everything in it and the compound around it\n2. When the people in it can stay well in body and mind\n3. Any five: fresh air and light, safe covered water, clean dry rooms, clean toilet with soap, covered refuse, few pests, safety and peace\n4. 2 + 2 + 1 + 0 + 1 + 2 + 1 = 9 points\n5. A clean toilet with soap and water\n6. No; sweeping, covering water and opening windows cost little or nothing",
+   "conclusion": "Go back to the two families in the same street. Three pupils each name one difference that would explain why one family is ill so often. Agree on the class improvement for the week.",
+   "assignment": "1. Score your home with the seven signs, together with an adult. Keep the paper; you will need it again in week 10.\n2. Write one improvement that costs nothing.\n3. Draw a covered water container and write why it needs a lid.\nAnswers:\n1. and 2. Pupils' own work\n3. For example: the lid keeps out dust, insects and dirty hands",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Seven signs of a healthy home",
+     "alt": "Seven numbered pictures: 1 an open window, 2 a water pot with a lid, 3 a broom, 4 a toilet with soap beside it, 5 a covered bin, 6 a crossed-out rat, 7 a family."
+    }
+   ],
+   "care": "Read this first: Pupils judge the invented home or the classroom, not the home of a classmate. Results from their own home stay private."
+  },
+  {
+   "id": "p6-home-economics-1-02",
+   "term": 1,
+   "week": 2,
+   "topic": "Healthy Home Environment",
+   "subtopic": "Fresh air and light in the house",
+   "minutes": 40,
+   "covers": [
+    "Healthy Home Environment"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. explain what ventilation is\n2. describe how air moves through a room with openings on two sides\n3. give three effects of a stuffy, dark room\n4. state why charcoal fires and generators are never used in closed rooms",
+   "materials": "Figure 1, thin strips of paper or thread, a small stick for each group, a damp cloth.",
+   "previous_knowledge": "Pupils know that fresh air and light are the first sign of a healthy home.",
+   "introduction": "Close all doors and windows for the first three minutes of the lesson, if the weather allows it. Then ask, \"How does the room feel? What do you smell?\" Open everything. \"What has changed? Where did the old air go?\"",
+   "presentation": "Step 1: The word. Ventilation means that used air leaves a room and fresh air comes in. We breathe out air that is warm and moist. Many people in a closed room make it hot and damp, and a person with a cough or cold passes germs to the others more easily.\n\nStep 2: Air needs a way in and a way out. Draw Figure 1 on the board. It shows two rooms seen from above. In room A there is only one window. The air near the window changes, but the far corners stay stuffy. In room B two windows lie on opposite sides. The wind enters on one side and leaves on the other. This is called cross ventilation. Ask, \"What can the people in room A do?\" (Open the door too.)\n\nStep 3: Find the way of the air. Groups tie a strip of thin paper to a stick. They hold it still in the doorway, in the middle of the room, in a corner and at the window. Where does it move most? Then close the door and test again. Write the results: strong, weak or no movement. Say, \"Beds should stand where air passes, but beds and curtains must not block the window.\"\n\nStep 4: Light. Sunlight helps us to see dirt and dries damp places. On damp walls and in dark, closed cupboards mould can grow, which smells and can trouble the lungs. Collect cheap ways to let in light and air: open curtains in the morning, clean dusty window nets, cut back branches in front of the window, air mattresses and pillows in the sun. At dusk we close the nets, not the air.\n\nStep 5: The danger without smell. Speak slowly. \"Burning charcoal, wood, petrol and kerosene can make a poisonous gas, carbon monoxide. Nobody can see it or smell it. It has killed families in their sleep.\" Give two strict rules. Never bring burning charcoal into a closed room, not even when the weather is cold. A generator runs outside, far from doors and windows, never in the kitchen, corridor or veranda. Someone who gets a headache and feels dizzy near a fire or generator goes out into the fresh air at once and calls an adult.\n\nBoard summary:\nFresh air and light\nVentilation: used air leaves the room and fresh air comes in.\nCross ventilation: openings on two sides, so that air passes through the room.\nA stuffy, dark room\n1. is hot and damp and lets mould grow\n2. helps germs to pass from person to person\n3. gives headaches and hides dirt\nWhat we do: open windows and curtains, clean the nets, keep furniture away from windows, air the bedding in the sun.\nDanger: burning charcoal and generators make a poisonous gas that has no smell. Never use them in a closed room or near doors and windows.",
+   "evaluation": "1. What is ventilation?\n2. What do we call it when air enters on one side of a room and leaves on the other?\n3. Give two bad effects of a stuffy, dark room.\n4. A room has one window and a door on the opposite side. How can we get cross ventilation?\n5. Why can nobody notice carbon monoxide in time?\n6. Where must a generator run?\nAnswers:\n1. Used air leaves a room and fresh air comes in\n2. Cross ventilation\n3. Any two: it is hot and damp, mould grows, germs pass on more easily, headaches, dirt is not seen\n4. By opening the window and the door together\n5. It cannot be seen or smelt\n6. Outside, far from doors and windows",
+   "conclusion": "One pupil stands in the doorway with a paper strip. The class closes and opens windows and calls out \"strong\", \"weak\" or \"none\". All repeat the rule about charcoal and generators.",
+   "assignment": "1. Draw your sleeping room from above. Mark the openings and show the way of the air with arrows.\n2. Write two things that you can do each morning to let in air and light.\n3. Uncle Dan says, \"It is raining. Let us put the generator in the passage.\" Write what you would answer him.\nAnswers:\n1. and 2. Pupils' own work\n3. For example: No, the fumes are poisonous and nobody can smell the gas; it must stay outside, far from doors and windows",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Two rooms seen from above",
+     "alt": "Room A has one window on the left. Short arrows show a little fresh air near the window; the air in the other corners is stuffy. Room B has windows on the left and on the right, and arrows show air that passes through the whole room."
+    }
+   ],
+   "care": "Read this first: Speak calmly about charcoal and generators: the gas has no smell and has killed families. If a pupil has lost somebody in this way, do not ask about it in class. No fire or generator is used in this lesson."
+  },
+  {
+   "id": "p6-home-economics-1-03",
+   "term": 1,
+   "week": 3,
+   "topic": "Healthy Home Environment",
+   "subtopic": "Cleaning a room in the right order",
+   "minutes": 40,
+   "covers": [
+    "Healthy Home Environment"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. tell daily, weekly and special cleaning apart\n2. put the steps of cleaning a room in the right order\n3. explain why we clean from top to bottom\n4. dust a desk with a damp cloth",
+   "materials": "Figure 1, two soft cloths, a bowl of water, chalk dust, broom, dustpan or a piece of carton, seven slips of paper with the steps.",
+   "previous_knowledge": "Pupils sweep the classroom and help with housework.",
+   "introduction": "Tell this story: \"Bisi swept the sitting room until it shone. Then she saw cobwebs under the ceiling and pulled them down. Then she wiped the shelf. When she had finished, she looked at the floor and sat down and cried.\" Ask, \"Why did she cry? What would you tell her?\"",
+   "presentation": "Step 1: How often? Some work comes back every day, other work can wait. Write three words on the board and let pupils sort examples.\nDaily cleaning: make the bed, sweep, wash plates, empty the bin, wipe the table.\nWeekly cleaning: mop all floors, wipe window sills and doors, wash the bathroom walls, change the sheets.\nSpecial cleaning, a few times a year: move heavy furniture, wash curtains and nets, take down cobwebs in high corners.\nAsk, \"Where does cleaning the gutter belong before the rains?\" (Special cleaning.)\n\nStep 2: The seven steps. Mix the slips. A group puts them in order at the front, the class corrects. Then draw Figure 1 on the board.\n1 Open the windows.\n2 Put things in their places and take out dirty plates and clothes.\n3 Remove cobwebs from the ceiling and the corners.\n4 Dust furniture with a damp cloth.\n5 Sweep from the far wall to the door and pick up the dirt.\n6 Mop, walking backwards to the door.\n7 Let the floor dry, then put back mats and chairs.\n\nStep 3: Why from top to bottom? Dust falls. If we sweep first, dust from the shelf dirties the floor again and we do the work twice. \"Bisi's broom was good. Her order was wrong.\"\n\nStep 4: Dry or damp? Put a little chalk dust on two desks. One pupil wipes the first desk with a dry cloth and quick strokes. Another wipes the second with a damp cloth that was wrung out well. Look at the desks and the air against the light. The dry cloth moves part of the dust into the air. The damp cloth holds it. Warn: \"Never touch plugs, sockets, a television or a computer with a damp cloth. An adult unplugs electric things and cleans them with a dry cloth.\"\n\nStep 5: All together. Rows clean their own desks in the right order: clear, damp dust, pick up from the floor, dry. Fold the cloth, so that a clean side is used each time. At the end rinse and hang up the cloths and wash your hands. Praise work that is quiet and complete.\n\nBoard summary:\nCleaning a room\nDaily: sweep, make the bed, wash plates, empty the bin\nWeekly: mop, wipe doors and sills, change the sheets\nSpecial: wash curtains, move furniture, high corners\nOrder:\n1. Open the windows.\n2. Tidy up.\n3. Remove cobwebs.\n4. Dust with a damp cloth.\n5. Sweep towards the door.\n6. Mop, walking backwards.\n7. Let it dry, then put things back.\nWe clean from top to bottom, because dust falls.\nA damp cloth holds the dust. A dry cloth sends it into the air.\nNo damp cloth on electric things.",
+   "evaluation": "1. Give one example each of daily, weekly and special cleaning.\n2. Why do we clean from top to bottom?\n3. Which comes first: sweeping or taking down cobwebs?\n4. Why is a damp cloth better than a dry one for dusting a desk?\n5. Why do we walk backwards when we mop?\n6. Which things must never be wiped with a damp cloth?\nAnswers:\n1. For example: sweeping; mopping all floors; washing curtains\n2. Dust falls down, and the floor would get dirty again\n3. Taking down cobwebs\n4. It holds the dust and does not send it into the air\n5. So that we do not step on the wet, clean floor\n6. Electric things such as plugs, sockets and the television",
+   "conclusion": "Call out a step. The pupil who holds the next slip stands up and reads it. Go through all seven steps in this way without a mistake.",
+   "assignment": "1. Clean one shelf, table or corner at home from top to bottom. Write down the order in which you worked.\n2. Sort these jobs into daily, weekly and special: change the sheets, wash the window nets, sweep the kitchen, mop all rooms.\n3. Write a letter of three sentences to Bisi and tell her how to save work.\nAnswers:\n2. daily: sweep the kitchen; weekly: change the sheets, mop all rooms; special: wash the window nets",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Cleaning a room from top to bottom",
+     "alt": "A room from the front with numbers. 1 the open window, 2 things on the shelf, 3 a cobweb in the corner of the ceiling, 4 a cloth on the table, 5 a broom on the floor, 6 a bucket and a mop near the door. 7, the last step, is written below: let it dry and put things back."
+    }
+   ],
+   "care": "Read this first: Use little chalk dust, open the windows and wet the floor lightly. A pupil with asthma stands outside the dust. Nobody wipes sockets, switches or electric devices."
+  },
+  {
+   "id": "p6-home-economics-1-04",
+   "term": 1,
+   "week": 4,
+   "topic": "Healthy Home Environment",
+   "subtopic": "A fair work plan for the home",
+   "minutes": 40,
+   "covers": [
+    "Healthy Home Environment"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. give three reasons for a work plan\n2. read a work plan in a table\n3. add up the work time of each person\n4. make a fair plan for four people and four jobs",
+   "materials": "Figure 1, squared paper or notebooks, rulers.",
+   "previous_knowledge": "Pupils know daily, weekly and special cleaning and the right order of work in a room.",
+   "introduction": "Act a short scene with two pupils. \"Who swept yesterday?\" \"I did!\" \"No, I did!\" \"And who fetched water?\" Silence. Stop the scene and ask, \"What is missing in this house?\" (A plan that everybody knows.)",
+   "presentation": "Step 1: Why plan? A work plan is a list or table that shows who does which job and when. Collect the reasons. Nothing is forgotten. Nobody has to do everything. Everyone learns every job. There are fewer quarrels, and time is left for school work and play.\n\nStep 2: Read a plan. Draw Figure 1 on the board. Four children of the Danjuma family share four evening jobs from Monday to Thursday. Ask, \"Who washes the plates on Wednesday?\" (Rahila.) \"What does Hosea do on Tuesday?\" (He fetches water.) \"What do you notice about each row?\" Everybody does each job once. The jobs move on by one place every day. This is called a rota.\n\nStep 3: Is it fair? Work with minutes. Sweeping takes 15 minutes, plates 20 minutes, water 25 minutes, and wiping the table and emptying the bin 10 minutes.\nOne day of work: 15 + 20 + 25 + 10 = 70 minutes.\nEach child in four days: 15 + 20 + 25 + 10 = 70 minutes.\nWithout the rota Hosea fetched water every day: 4 × 25 = 100 minutes, and Ruth emptied the bin every day: 4 × 10 = 40 minutes. The plan makes it equal.\n\nStep 4: Equal and fair are not always the same. Discuss three cases. Grandmother has pain in the knees: she can sort beans while sitting. Little Sule is four years old: he puts the spoons away. Big sister writes an examination this week: the others take over, and she helps later. Say clearly, \"Boys and girls do the same housework. Cooking is not only for girls and carrying is not only for boys.\" Children do not lift very heavy loads and do not work with hot oil, strong chemicals or on roofs.\n\nStep 5: Make a plan. In groups of four pupils write four classroom jobs on the left and four days on top. Each name stands once in every row and once in every column. Groups exchange their plans and check with this rule. Hang up the best plan and use it next week.\n\nBoard summary:\nA work plan\nA work plan shows who does which job and when.\nReasons: nothing is forgotten, the work is shared, everybody learns every job, there are fewer quarrels.\nA rota: the jobs move on, so that each person does each job once.\nRule for checking: each name once in every row and once in every column.\nSum: 15 + 20 + 25 + 10 = 70 minutes for each child in four days\nA fair plan looks at age, health and school work.\nBoys and girls share all the work.\nChildren do no dangerous work.",
+   "evaluation": "1. What does a work plan show?\n2. Give two reasons for having a work plan.\n3. Look at Figure 1. Who fetches water on Thursday?\n4. Musa sweeps for 15 minutes on each of 5 days. How many minutes is that?\n5. How do we check that a rota is right?\n6. Is it fair to give a four-year-old the same job as a twelve-year-old? Why?\nAnswers:\n1. Who does which job and when\n2. Any two: nothing is forgotten, work is shared, everyone learns every job, fewer quarrels, time for school and play\n3. Rahila\n4. 5 × 15 = 75 minutes\n5. Each name stands once in every row and once in every column\n6. No; a small child is weaker and could be hurt, so he or she gets a small, safe job",
+   "conclusion": "Play the scene from the beginning again. This time the plan hangs on the wall. The two pupils look at it and find the answer without a quarrel.",
+   "assignment": "1. Write a work plan for two people and two jobs for four days at home. Ask an adult to check it.\n2. Plates take 20 minutes a day. How many minutes is that in a week of 7 days? Write it also in hours and minutes.\n3. Name two jobs that children should leave to adults.\nAnswers:\n2. 7 × 20 = 140 minutes = 2 hours 20 minutes\n3. For example: cleaning with strong chemicals, frying in hot oil, repairing wires, work on a roof",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Work plan of the Danjuma children",
+     "alt": "A table. Sweep: Ruth, Rahila, Daniel, Hosea. Wash plates: Hosea, Ruth, Rahila, Daniel. Fetch water: Daniel, Hosea, Ruth, Rahila. Table and bin: Rahila, Daniel, Hosea, Ruth. The days are Monday to Thursday."
+    }
+   ],
+   "care": "Read this first: Families share work in different ways. Do not judge a home. If a child tells you about too heavy work or work instead of school, speak to the head in private."
+  },
+  {
+   "id": "p6-home-economics-1-05",
+   "term": 1,
+   "week": 5,
+   "topic": "Healthy Home Environment",
+   "subtopic": "Using cleaning products without harm",
+   "minutes": 40,
+   "covers": [
+    "Healthy Home Environment"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. name four groups of cleaning products and one use of each\n2. read the warnings on a label\n3. explain why bleach is never mixed with other products\n4. store cleaning products safely",
+   "materials": "Figure 1, three empty, washed containers or drawings of labels, a bar of soap, ash or fine sand, a rag.",
+   "previous_knowledge": "Pupils know how to clean a room with a damp cloth, a broom and a mop.",
+   "introduction": "Show a clear soft drink bottle with coloured water in it. \"I found it under the sink. It looks tasty. Would you drink it?\" Then say, \"In some homes kerosene or bleach is kept in such a bottle, and children have been badly hurt. Today we make sure that this does not happen in our homes.\"",
+   "presentation": "Step 1: Four groups. Say what each group does and ask for examples from home.\nWater: carries loose dirt away.\nSoap and detergent: loosen grease and oil, so that water can take them away. For plates, floors, clothes.\nScouring things such as fine sand, ash and scouring powder: rub off burnt and stuck dirt. They scratch glass and non-stick pots.\nDisinfectant and bleach: kill germs in toilets and drains. They work only when the dirt has been washed off first.\nShow the difference: rub an oily spot on a plate with water only and then with soap.\n\nStep 2: Read before you use. Draw Figure 1 on the board. It is an invented label. Find the five things: name and use, how much, warnings, what to do in an accident, date. Ask, \"How much of this product goes into 5 litres of water?\" (One capful for 1 litre, so 5 capfuls.) \"More is not better. It costs money and burns skin and lungs.\"\n\nStep 3: Never mix! Write it in capital letters. When bleach meets toilet cleaner, vinegar or another acid, or a product with ammonia, a poisonous gas comes off. It hurts the eyes and lungs. Use one product, rinse with plenty of water, and open the window. Bleach and toilet cleaner are for adults only.\n\nStep 4: Where do they live? Good storage has four rules. Keep them in their own container with the label. Never put them in drink or food containers. Keep them high up or locked, away from children. Keep them away from food. Let pupils judge: soap powder beside the salt (wrong), kerosene in a labelled can in a locked store (right), rat poison on the kitchen shelf (wrong).\n\nStep 5: If something happens. Pupils learn three sentences. On the skin: rinse at once with much running water. In the eye: rinse with clean water for a long time and go to a clinic. Swallowed: do not make the person vomit, call an adult and take the container along to the clinic at once.\n\nBoard summary:\nCleaning products\n1. Water carries loose dirt away.\n2. Soap and detergent loosen grease.\n3. Ash, sand and scouring powder rub off stuck dirt.\n4. Disinfectant and bleach kill germs; for adults only.\nBefore use, read the label: use, amount, warning, help, date.\nNEVER MIX bleach with other products. A poisonous gas can come off.\nStorage: own container with label, never in a drink bottle, locked or high up, away from food.\nAccident: rinse skin or eyes with much water. If swallowed, do not cause vomiting; go to the clinic at once with the container.",
+   "evaluation": "1. What does soap do that water alone cannot do?\n2. Why must bleach not be mixed with toilet cleaner?\n3. Name three things that a good label tells us.\n4. One capful is needed for 1 litre of water. How many capfuls are needed for 3 litres?\n5. Why is a soft drink bottle a bad place for kerosene?\n6. A child has swallowed a cleaning product. What do you do?\nAnswers:\n1. It loosens grease and oil\n2. A poisonous gas can come off that hurts eyes and lungs\n3. Any three: name and use, amount, warning, help in an accident, date\n4. 3 capfuls\n5. Somebody may think that it is a drink and swallow it\n6. Call an adult at once, do not make the child vomit, take the container along to the clinic",
+   "conclusion": "Hold up the bottle from the beginning again. A pupil sticks a paper with the words \"NOT A DRINK\" on it, and another says, \"Better still: never use a drink bottle at all.\" Pour the coloured water away.",
+   "assignment": "1. Together with an adult, look where the cleaning products stand at home. Do not open them. Write which storage rule is kept and which is not.\n2. Write a label for a pot of ash that is used for scouring. Use at least three of the five facts.\n3. Which group would you use: a greasy plate, a pot with burnt rice, dust on a clean floor?\nAnswers:\n1. Pupils' own work\n2. For example: Ash for scouring pots. Use one spoonful on a wet rag. Do not rub on glass.\n3. soap; ash, sand or scouring powder; water with a damp mop",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Five facts on a label (invented example)",
+     "alt": "A bottle of floor cleaner. Its label shows 1 name and use, 2 how much: one capful for one litre of water, 3 the warning: danger for eyes, do not mix, 4 help: in the eye, rinse and see a doctor, 5 the date before which it should be used."
+    }
+   ],
+   "care": "Read this first: Bring only empty, washed containers or drawings, never real bleach, kerosene or toilet cleaner. Pour the coloured water away in front of the class, and do not leave the drink bottle in the room."
+  },
+  {
+   "id": "p6-home-economics-1-06",
+   "term": 1,
+   "week": 6,
+   "topic": "Healthy Home Environment",
+   "subtopic": "A clean toilet and bathroom",
+   "minutes": 40,
+   "covers": [
+    "Healthy Home Environment"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. describe how germs travel from a dirty toilet to the mouth\n2. name three barriers that stop them\n3. put the steps of cleaning a toilet in order\n4. follow four rules for users of a shared toilet",
+   "materials": "Figure 1, a bowl of water, soap, some flour or fine ash, a used but clean toilet brush or a stick with a rag to show the movement.",
+   "previous_knowledge": "Pupils know that disinfectant works only after the dirt has been washed off and that adults handle strong products.",
+   "introduction": "Put some flour on your right hand without a word. Greet four pupils with a handshake, touch the door, a book and a pencil. Then ask everybody to look at hands and things. \"White spots! Now imagine that they were germs, and nobody could see them.\"",
+   "presentation": "Step 1: The way of a germ. Say calmly, \"In faeces live germs that can give us running stomach, typhoid and worms. How could they get into a mouth?\" Draw Figure 1 on the board. Follow the arrows: from the toilet by hands, by flies, by water and by soil to food, and from food to the mouth. Pupils tell each way as a small story, for example: \"A fly sits on faeces, then on my uncovered rice.\"\n\nStep 2: Three barriers. Barrier means something that blocks the way. First barrier: a clean toilet that everybody uses, with a cover or water seal, so that flies stay out. Second barrier: washing hands with soap after using the toilet and before touching food. Third barrier: covered food and safe water. Cross out the arrows in the figure as each barrier is named.\n\nStep 3: Rules for the user. One, aim well and leave the place as you would like to find it. Two, flush or pour water; in a pit latrine put back the cover. Three, put paper where the family has agreed; pads and nappies are wrapped and put into the bin, never into the toilet. Four, wash your hands with soap. Say, \"It is not a job for girls only. Whoever uses it, cares for it.\"\n\nStep 4: Cleaning it. An adult or a big pupil with gloves does this work; today we only act it. Order: open the window; put on gloves; pour water; brush the bowl or slab with soap or toilet cleaner from the top down; wipe seat, handle and door knob with a second cloth; wash the floor towards the drain; rinse brush and cloths and dry them in the sun; wash hands and arms. The cloth for the toilet has its own colour and is never used in the kitchen.\n\nStep 5: The bathroom. Water that stands on the floor makes it slippery and green. After the bath each person rinses the place, sweeps the water to the drain, takes hair out of the drain, and hangs up towel and sponge to dry.\n\nBoard summary:\nA clean toilet and bathroom\nGerms from faeces travel by hands, flies, water and soil to food and then into the mouth.\nBarriers:\n1. A clean, covered toilet that everybody uses\n2. Hands washed with soap\n3. Covered food and safe water\nRules for users: leave it clean, flush or cover, wrap pads and nappies for the bin, wash your hands.\nCleaning: open the window, gloves, brush from top to bottom, wipe seat and handle, wash the floor, dry the brush, wash hands.\nThe toilet cloth is never used in the kitchen.\nDry bathroom floors are not slippery.",
+   "evaluation": "1. Name three ways on which germs travel from a toilet to food.\n2. What is a barrier?\n3. Which barrier does each person carry out after using the toilet?\n4. Why must a pit latrine have a cover?\n5. Where do pads and nappies go?\n6. Why does the toilet cloth have its own colour?\nAnswers:\n1. Any three: hands, flies, water, soil\n2. Something that blocks the way\n3. Washing hands with soap\n4. So that flies cannot get in and out\n5. Wrapped into the bin, never into the toilet\n6. So that nobody uses it in the kitchen by mistake",
+   "conclusion": "Two pupils shake hands and act the washing with soap. The class counts slowly to twenty. Then all pupils who touched the flour really wash their hands.",
+   "assignment": "1. Draw the way of a germ from a toilet to a plate of food and put in one barrier.\n2. Write a friendly notice of two sentences for a shared toilet.\n3. Put in order: wash hands, brush the bowl, put on gloves, wipe the handle.\nAnswers:\n2. For example: Please leave this place clean for the next person. Soap is on the left.\n3. put on gloves, brush the bowl, wipe the handle, wash hands",
+   "figures": [
+    {
+     "n": 1,
+     "title": "The way of germs from the toilet to the mouth",
+     "alt": "A toilet on the left. Four arrows lead from it to hands, flies, water and soil. From each of them an arrow leads to food, and from the food an arrow leads to a mouth."
+    }
+   ],
+   "care": "Read this first: Pupils only act the cleaning; they do not clean real toilets with chemicals. Use calm words, allow no jokes about girls or about a pupil's home, and let everybody who touched the flour wash the hands."
+  },
+  {
+   "id": "p6-home-economics-1-07",
+   "term": 1,
+   "week": 7,
+   "topic": "Healthy Home Environment",
+   "subtopic": "Household pests: keeping them out",
+   "minutes": 40,
+   "covers": [
+    "Healthy Home Environment"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. name five household pests and the harm they do\n2. explain what pests look for in a house\n3. match each pest with a way to keep it out\n4. state two safety rules for insecticides",
+   "materials": "Figure 1, six cards with names of pests, twelve small pieces of carton as \"crumbs\".",
+   "previous_knowledge": "Pupils know how flies carry germs from a toilet to food.",
+   "introduction": "Read a letter: \"Dear family, thank you for the crumbs under the stove, the drip under the tap and the warm hole behind the cupboard. We have invited all our cousins. We come out when you put off the lamp. Yours, C.\" Ask, \"Who wrote it?\" (A cockroach.) \"What did the family give it?\"",
+   "presentation": "Step 1: What pests are. A household pest is an animal that lives in or near the house and harms people, food or things. Hold up the cards and ask what each one does.\nCockroach: walks over dirt and food, carries germs, smells.\nHousefly: carries germs on its feet.\nRat and mouse: eat and dirty food, gnaw wires and clothes, can carry serious diseases such as Lassa fever.\nMosquito: some kinds pass on malaria.\nBedbug: sucks blood at night, itches.\nTermite: eats wood and paper.\n\nStep 2: Three wishes. All pests want the same three things: food, water and a hiding place. Take them away, and the pests go. Read the letter again and let pupils underline the three gifts.\n\nStep 3: Keep them out. Draw Figure 1 on the board and read it row by row. Ask, \"Which measure helps against several pests at once?\" (Covered food, a covered bin, closed holes.) \"Which pest does not care about crumbs?\" (The mosquito needs standing water, the bedbug needs blood, the termite needs wood.) Say, \"One evening of cleaning does not help. Pests come back when the gifts come back.\"\n\nStep 4: The crumb hunt. Hide the twelve pieces of carton in the room before the lesson. For two minutes pupils look for them without touching anything else. Count: how many were found, and where? Were they low, behind, under? \"These are the places where a cockroach eats and where our broom must go.\"\n\nStep 5: Poison is the last choice. Insecticides and rat poison can also harm people and pets. Only an adult uses them and reads the label first. Food, plates and water are covered or carried out, children and animals leave the room, and nobody sleeps there until it has been aired well. Never touch a dead rat with bare hands. An adult takes it up with a plastic bag over the hand, puts it into a covered bin and washes with soap. If somebody in the house has fever after contact with rats, go to a clinic early.\n\nBoard summary:\nHousehold pests\nA pest is an animal in or near the house that harms people, food or things.\nExamples: cockroach, housefly, rat, mosquito, bedbug, termite\nPests want: food, water, a hiding place.\nWe keep them out:\n1. Cover food and the bin.\n2. Sweep up crumbs and wash plates in the evening.\n3. Repair dripping taps and empty old tins.\n4. Close holes and hang nets.\n5. Air bedding in the sun and wash sheets.\nPoison is the last choice and for adults only.\nNever touch a rat with bare hands.",
+   "evaluation": "1. What is a household pest?\n2. Which three things do pests look for?\n3. How does a rat harm a family? Give two ways.\n4. Which pest needs standing water to breed?\n5. What helps against bedbugs?\n6. Why is insect poison the last choice?\nAnswers:\n1. An animal in or near the house that harms people, food or things\n2. Food, water and a hiding place\n3. Any two: it eats and dirties food, gnaws wires and clothes, can carry diseases\n4. The mosquito\n5. Washing sheets, airing bedding in the sun and closing cracks\n6. It can also harm people and pets",
+   "conclusion": "Write an answer to the cockroach with the class: \"Dear C., we are sorry, but ...\" Each row adds one sentence that takes a gift away.",
+   "assignment": "1. With an adult, look for food, water and hiding places for pests in one room at home. Write what you found and what can be done.\n2. Which pest was here? a) small holes in a wooden door frame, b) itching spots in the morning and tiny dark stains on the sheet, c) a gnawed bag of rice.\n3. Ask an older person how food was protected from rats in former times.\nAnswers:\n2. a) termite b) bedbug c) rat or mouse",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Six household pests",
+     "alt": "A table with pest, harm and how to keep it out. Cockroach: no crumbs, dry sink, closed cracks. Housefly: cover food, bin and latrine. Rat: tight tins, closed holes. Mosquito: no standing water, nets. Bedbug: wash sheets, air the mattress. Termite: keep wood dry and off the soil."
+    }
+   ],
+   "care": "Read this first: Do not use poison or show dead pests. No pupil has to say that there are bedbugs or rats at home. Signs of illness after contact with rats belong to a clinic."
+  },
+  {
+   "id": "p6-home-economics-1-08",
+   "term": 1,
+   "week": 8,
+   "topic": "Healthy Home Environment",
+   "subtopic": "Kitchen waste, waste water and a paper bin liner",
+   "minutes": 40,
+   "covers": [
+    "Healthy Home Environment"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. sort household waste into four groups\n2. tell where waste water should go\n3. explain how a drain gets blocked\n4. line a bin with old newspaper",
+   "materials": "Figure 1, two double sheets of old newspaper for each group, a small bin, bucket or carton, clean waste such as paper, a dry leaf, a tin without sharp edge, a bottle cap.",
+   "previous_knowledge": "Pupils know that uncovered refuse feeds flies, rats and cockroaches.",
+   "introduction": "Play \"Where do I go?\" You are an orange peel, then a torn letter, then a cup of dishwater, then a broken glass. Speak with a changed voice: \"I am an orange peel. Where do I go?\" Pupils answer. Do not correct yet; write the open questions on the board.",
+   "presentation": "Step 1: Four heaps. Put the pieces of clean waste on a table and make four groups.\nRots: peels, leaves, leftovers. For the compost heap or as feed for animals.\nCan be used again: bottles, tins, paper, bags. Washed and dried, or sold to a collector.\nHarms: broken glass, blades, batteries, old medicine. Wrapped, marked and given to an adult.\nThe rest: into the covered bin for collection.\n\"Every piece that goes to the first two groups makes the bin lighter.\"\n\nStep 2: Waste water. Water from washing plates, clothes and the body is called waste water. It is not poured in front of the door. There it stands, smells and brings insects. It goes into a drain, a gutter that flows, or a soakaway, which is a pit filled with stones where water sinks into the ground. Water with little soap can be poured on the soil round banana plants.\n\nStep 3: The sick drain. Ask, \"A drain has swallowed oil, rice, hair and a nylon bag. How does it feel?\" Oil becomes thick and sticks to the wall. Food and hair cling to it. The hole gets smaller until water comes back. Prevention: scrape plates into the bin, wipe oily pots with old paper, put a sieve over the drain, throw nothing into the gutter.\n\nStep 4: Practical. A bin liner keeps the bin clean and costs nothing. Draw Figure 1 on the board and do each step with the class.\n1 Lay one double sheet of newspaper across the bin and press it down gently in the middle to the bottom.\n2 Lay the second sheet over it the other way, like a cross, and press it down too.\n3 Fold the parts that stick out over the rim to the outside.\n4 When the bin is full, fold the four ends together over the waste and lift the packet out with both hands.\nIt suits dry and slightly damp waste. For wet waste use more sheets. We never burn waste in the compound, above all not plastic, because the smoke is poisonous.\n\nStep 5: Test. Groups put the clean waste in, fold the packet and carry it to the door. Did it hold? Why, or why not? Wash your hands.\n\nBoard summary:\nWaste in the home\nFour heaps:\n1. It rots: compost or animal feed\n2. Can be used again: wash, keep or sell\n3. It harms: wrap, mark, give to an adult\n4. The rest: covered bin\nWaste water goes into a drain, a flowing gutter or a soakaway, not in front of the door.\nA drain is blocked by oil, food, hair and nylon. So scrape plates, wipe oily pots, use a sieve.\nBin liner: 1 sheet across, 2 second sheet like a cross, 3 fold over the rim, 4 fold together and lift out.\nWe do not burn waste.",
+   "evaluation": "1. Into which group does a yam peel belong?\n2. What do we do with broken glass?\n3. What is waste water? Give one example.\n4. Name three things that block a drain.\n5. Why do we lay the two sheets like a cross?\n6. Why do we not burn plastic?\nAnswers:\n1. Waste that rots\n2. Wrap it, mark it and give it to an adult\n3. Water that has been used, for example from washing plates\n4. Any three: oil, food, hair, nylon bags\n5. So that paper covers all sides of the bin\n6. The smoke is poisonous",
+   "conclusion": "Play \"Where do I go?\" once more with the same four speakers from the beginning. This time a pupil takes the part of each one, and the class must answer in a full sentence.",
+   "assignment": "1. Line a bin at home with old paper. Write after two days whether it held and what you would change.\n2. Sort: egg shells, an empty jam jar, a used battery, sweepings.\n3. Write two rules for the kitchen that keep the drain open.\nAnswers:\n2. egg shells: rots; jam jar: can be used again; battery: harms; sweepings: the rest\n3. For example: Scrape plates before washing. Do not pour oil into the drain.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "A bin liner from newspaper",
+     "alt": "Four pictures. 1: a sheet lies across the bin and is pressed down in the middle. 2: a second sheet lies over it the other way, like a cross. 3: the ends are folded over the rim to the outside. 4: the ends are folded together over the waste and the packet is lifted out."
+    }
+   ],
+   "care": "Read this first: Use only clean waste. No glass, blades, batteries, medicine or real kitchen waste. All wash their hands with soap at the end."
+  },
+  {
+   "id": "p6-home-economics-1-09",
+   "term": 1,
+   "week": 9,
+   "topic": "Healthy Home Environment",
+   "subtopic": "A place for everything: making a storage box",
+   "minutes": 40,
+   "covers": [
+    "Healthy Home Environment"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. give three reasons why order belongs to a healthy home\n2. sort things by how often they are used\n3. measure and mark the parts of a divided box\n4. make a storage box with four compartments",
+   "materials": "For each group: an empty carton about 30 cm long, 20 cm wide and 10 cm high (or another size), strong carton for the dividers, ruler, pencil, scissors with round ends, paste, old paper for covering. Figure 1.",
+   "previous_knowledge": "Pupils know that tidying up is the second step of cleaning a room. They can measure in centimetres.",
+   "introduction": "Hide your chalk among a heap of books, papers and rags. \"I have lost the chalk. Please find it. I count the seconds.\" Then put the same things in order and hide the chalk in its box. Count again. Write both numbers on the board.",
+   "presentation": "Step 1: Order and health. Ask what a heap on the floor can do. People fall over things. Dust and cockroaches hide below. Tools, medicine and money get lost, and looking for them makes us late and angry. \"A place for everything, and everything in its place.\"\n\nStep 2: Where is the best place? Sort by use. Daily things such as spoons and school books stand in front, at the height of your hand. Things used once a week stand behind or above. Rare things go on top, but heavy things always stand low, so that they cannot fall on anybody. Dangerous things are locked away. Try it: school bag, big cooking pot, Christmas or Sallah decorations, medicine.\n\nStep 3: Plan the box. Draw Figure 1 on the board. Our box is 30 cm long, 20 cm wide and 10 cm high. We need two dividers that cross each other.\nLong divider: 30 cm long and 10 cm high.\nShort divider: 20 cm long and 10 cm high.\nEach one gets a slit in the middle, half as deep as the divider is high: 10 ÷ 2 = 5 cm.\nThe slit in the long divider lies at 30 ÷ 2 = 15 cm, the slit in the short one at 20 ÷ 2 = 10 cm.\nGroups with another carton measure it and work out their own numbers in the same way.\n\nStep 4: Make it. One pupil measures, one marks, one cuts, one checks. Draw both dividers on strong carton and cut them out. Cut each slit a little wider than one thickness of the carton. The slit of the long divider opens upwards, the slit of the short one downwards. Push them together to a cross and set the cross into the box. If it sticks, cut off a thin strip. Cover the outside with paper and paste. Thick carton is cut by the teacher; pupils do not get a blade.\n\nStep 5: Use and judge. Fill the four rooms with pencils, chalk, scissors and rulers and write labels. Judge with three questions: Does the cross stand straight? Do the labels fit? Can I find a thing in five seconds? Clear up all scraps.\n\nBoard summary:\nA place for everything\nOrder prevents falls, leaves no hiding place for pests and saves time.\nDaily things: in front, at hand height\nRare things: on top\nHeavy things: low down\nDangerous things: locked away\nA box with four rooms (30 cm × 20 cm × 10 cm):\nLong divider 30 cm × 10 cm, slit at 15 cm\nShort divider 20 cm × 10 cm, slit at 10 cm\nDepth of each slit: 10 ÷ 2 = 5 cm\nOne slit opens upwards, the other downwards. Push them together to a cross.\nWrite a label for every room of the box.",
+   "evaluation": "1. Give two reasons why order is good for health.\n2. Where do heavy things belong, and why?\n3. A divider is 12 cm high. How deep is the slit?\n4. A divider is 36 cm long. How far from the end does the middle slit lie?\n5. How many compartments do two crossing dividers make?\n6. In which directions do the two slits open?\nAnswers:\n1. Any two: nobody falls over things, no hiding place for pests, nothing is lost, less anger\n2. Low down, so that they cannot fall on anybody\n3. 12 ÷ 2 = 6 cm\n4. 36 ÷ 2 = 18 cm\n5. Four\n6. One upwards and one downwards",
+   "conclusion": "Repeat the game with the chalk, now with the new box. Compare the three numbers on the board. Let the pupils say what order has saved.",
+   "assignment": "1. Put one drawer, shelf or corner at home in order. Write where the daily, the rare and the heavy things stand now.\n2. A box is 40 cm long, 24 cm wide and 8 cm high. Write the sizes of the two dividers, the place of each slit and its depth.\n3. Draw a label for each room of a box for sewing things.\nAnswers:\n2. Long divider 40 cm × 8 cm, slit at 20 cm; short divider 24 cm × 8 cm, slit at 12 cm; depth of each slit 4 cm\n3. For example: thread, needles in a case, scissors, buttons",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Two dividers make four compartments",
+     "alt": "Above: a long divider, 30 cm by 10 cm, with a slit 5 cm deep from the top at 15 cm; a short divider, 20 cm by 10 cm, with a slit 5 cm deep from below at 10 cm. Below: the box from above with the two dividers as a cross and four compartments for pencils, rulers, chalk and scissors."
+    }
+   ],
+   "care": "Read this first: Only you cut the thick carton with a blade. Pupils use scissors with round ends. Judge the order of the class box, not the homes of pupils."
+  },
+  {
+   "id": "p6-home-economics-1-10",
+   "term": 1,
+   "week": 10,
+   "topic": "Healthy Home Environment",
+   "subtopic": "Preventing accidents, room by room",
+   "minutes": 40,
+   "covers": [
+    "Healthy Home Environment"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. name six dangers in the rooms of a house\n2. suggest a way to prevent each one\n3. check a home with a list\n4. say what to do first when an accident happens",
+   "materials": "Figure 1, six cards with the names of rooms and places, the score cards from week 1.",
+   "previous_knowledge": "Pupils know how to store cleaning products safely and why order prevents falls.",
+   "introduction": "Tell the class, \"Most of us feel safest at home. Yet many burns, falls and poisonings of children happen there. Close your eyes and walk through your home. Stop where somebody has once been hurt.\" After half a minute ask only for the place, not for the story.",
+   "presentation": "Step 1: Accident and prevention. An accident is something bad that happens without anybody wanting it. Most accidents have a cause, and a cause can be removed. This is prevention. Example: a wet floor (cause), a fall (accident), dry the floor at once (prevention).\n\nStep 2: Walk through the house. Draw the plan in Figure 1 on the board. It has six numbers. Six groups each get one card, find a danger at this place, and write cause, accident and prevention.\n1 Kitchen: pot handles over the edge, a child pulls the pot down. Turn handles to the back, keep small children away from the fire.\n2 Bathroom: wet, soapy floor, a fall. Rinse and sweep it dry.\n3 Sitting room: a torn wire or too many plugs in one socket, shock or fire. An adult has it repaired; one plug for one socket.\n4 Bedroom: medicine beside the bed, a small child swallows it. Lock it up. A candle near the net: use a torch.\n5 Veranda and steps: toys and buckets, somebody stumbles. Clear the way, have a light at night.\n6 Yard: an open well or a basin full of water, a child drowns. Cover the well, empty the basin.\n\nStep 3: Who is in danger most? Small children do not know dangers and put things into the mouth. Old people see and walk less well. \"So the bigger ones look at the house with the eyes of the smallest one.\" Let two pupils kneel and look at the classroom from the height of a crawling child. What do they see that others do not?\n\nStep 4: When it has happened. Four words: STOP, LOOK, CALL, HELP. Stop, so that you are not hurt too. Look: is there still current, fire or glass? Call an adult loudly. Help only as you have learnt, for example cool a burn with clean running water for about 20 minutes. Never pull a person off a wire with bare hands; the current must be switched off first.\n\nStep 5: Back to the score cards. Pupils take their private card from week 1 and score sign 7 again, now with the six places. Everyone writes one danger that can be removed this week and with whom they will speak about it. Remind them that children do not repair wires, climb on roofs or cover wells. They tell an adult.\n\nBoard summary:\nPreventing accidents at home\nCause, accident, prevention: remove the cause, and the accident does not happen.\n1. Kitchen: turn pot handles to the back.\n2. Bathroom: keep the floor dry.\n3. Sitting room: no torn wires, one plug for one socket.\n4. Bedroom: lock up medicine, no candle near the net.\n5. Veranda: keep the way free.\n6. Yard: cover the well, empty basins.\nSmall children and old people are in danger most.\nWhen an accident happens: STOP, LOOK, CALL, HELP.\nA child tells an adult about a danger and does not repair it alone.",
+   "evaluation": "1. What does prevention of accidents mean?\n2. How do we prevent a fall in the bathroom?\n3. Why must a basin of water not stand in the yard when a baby is there?\n4. Name two groups of people who are in danger most.\n5. Which four words tell us what to do in an accident?\n6. Your friend is touching a wire and cannot let go. Why must you not pull him with your hands?\nAnswers:\n1. Removing the cause, so that the accident does not happen\n2. Rinse the soap away and keep the floor dry\n3. A small child can drown even in a little water\n4. Small children and old people\n5. Stop, look, call, help\n6. The current would hurt you too; it must be switched off first",
+   "conclusion": "Each group leaves its card at the front with the prevention sentence. Read them as one text: it is the safety list of the class. Pupils say which of the seven signs of a healthy home they understand best after this term.",
+   "assignment": "1. Walk through your home with an adult and the safety list. Write two dangers that were removed.\n2. Write cause, accident and prevention for: a banana peel on the steps.\n3. Make a card for the door with the names of three adults to call in an emergency. Ask an adult to write the telephone numbers.\nAnswers:\n2. cause: the peel lies on the steps; accident: somebody slips and falls; prevention: put peels into the bin at once",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Six places where accidents happen",
+     "alt": "A plan of a house from above: 1 kitchen, 2 bathroom, 3 sitting room, 4 bedroom, 5 veranda with steps, 6 the yard with a well and a tree."
+    }
+   ],
+   "care": "Read this first: Some pupils have been hurt or have lost somebody in an accident. Ask for places, not for stories. No sockets, wires, medicine or wells are touched."
+  },
+  {
+   "id": "p6-home-economics-2-01",
+   "term": 2,
+   "week": 1,
+   "topic": "Stitches",
+   "subtopic": "Three groups of stitches; how to begin and end",
+   "minutes": 40,
+   "covers": [
+    "Stitches: Types and Uses"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. explain what a stitch is\n2. name the three groups of stitches and the work of each\n3. begin and end a line of stitches firmly\n4. follow the rules for work with needles",
+   "materials": "Figure 1, for each pupil a piece of plain cotton cloth about 20 cm × 20 cm, a needle, thread in a colour that can be seen well; pincushion, scissors with round ends, chalk or pencil, ruler, a few old garments.",
+   "previous_knowledge": "Pupils know the sewing tools and have threaded a card needle, made a knot and laced on card in Primary 5.",
+   "introduction": "Give out old garments and let pupils turn them inside out. \"Go on a journey with your finger. Follow one line of thread. Where does it begin? What does it hold together?\" After two minutes each table reports one thing it has found, such as a seam, a hem, a button or a flower.",
+   "presentation": "Step 1: Needle rules first. Write them on the board and let pupils repeat them. My needle is in the cloth, in my fingers or in the pincushion, never in my mouth, on the seat or in my clothes. I sit with an elbow's space between me and my neighbour. I sew away from my face. I say it at once when a needle is missing. Now count the needles aloud as you give them out and write the number on the board.\n\nStep 2: What a stitch is. A stitch is one loop of thread that the needle makes in cloth. Many stitches in a row make a line. The better side of the cloth, which is seen when we wear it, is the right side. The inside is the wrong side. A cut edge is called a raw edge, because threads can come out of it.\n\nStep 3: Three groups. Draw Figure 1 on the board.\nTemporary stitches hold cloth for a short time. They are long and loose and are taken out later. Example: tacking.\nPermanent stitches stay in the garment. They are small and firm. Examples: running stitch, backstitch, hemming, overcasting.\nDecorative stitches make cloth beautiful and also stay. Examples: cross stitch, chain stitch.\nPupils look at the old garments again and say, \"This line is permanent, because ...\"\n\nStep 4: Begin and end. Thread the needle with a thread as long as from your elbow to the fingertips. Make a knot at the long end. Draw a thin pencil line on the right side of the practice cloth, 2 cm from the edge. Bring the needle up from the wrong side, so that the knot is hidden there. Sew five stitches in and out. To end, make two tiny stitches on the same spot, one on top of the other, and cut the thread. Do not bite it off. Pupils do this twice: one line of 10 cm, then a second one below it.\n\nStep 5: Test and count. Pull gently at the beginning and at the end of the line. If the thread slips through, the knot is too small or the two end stitches are missing. Then collect the needles and count them aloud. The number must be the same as at the beginning. If not, nobody leaves the seat until the needle is found. A magnet helps.\n\nBoard summary:\nStitches\nA stitch is one loop of thread made by the needle in cloth.\nRight side: the better side. Wrong side: the inside. Raw edge: the cut edge.\nThree groups:\n1. Temporary: long and loose, taken out later (tacking)\n2. Permanent: small and firm, stay (running stitch, backstitch, hemming, overcasting)\n3. Decorative: make cloth beautiful (cross stitch, chain stitch)\nBegin with a knot on the wrong side.\nEnd with two tiny stitches on the same spot.\nNeedle rule: in the cloth, in the fingers or in the pincushion.\nCount the needles before and after the work.",
+   "evaluation": "1. What is a stitch?\n2. Name the three groups of stitches.\n3. Which group is taken out again?\n4. What is the raw edge of cloth?\n5. How do we end a line of stitches?\n6. Where may a needle be during the lesson?\nAnswers:\n1. One loop of thread that the needle makes in cloth\n2. Temporary, permanent and decorative stitches\n3. Temporary stitches\n4. The cut edge, from which threads can come out\n5. With two tiny stitches on the same spot\n6. In the cloth, in the fingers or in the pincushion",
+   "conclusion": "Play \"Stay or go?\" Name a stitch or a job, for example \"tacking\", \"the seam of my trousers\", \"a flower on a blouse\". Pupils stand up if the stitch stays and remain seated if it goes. (Go, stay, stay.)",
+   "assignment": "1. Look at one garment at home. Find a joining line, a folded edge and a decoration. Write where they are.\n2. Copy and complete: Tacking is a ___ stitch. Backstitch is a ___ stitch. Cross stitch is a ___ stitch.\n3. Write a needle rule for a small brother or sister and draw a picture for it.\nAnswers:\n2. temporary, permanent, decorative",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Three groups of stitches",
+     "alt": "Three strips of cloth. Temporary: long, loose tacking stitches with gaps. Permanent: a close line of small backstitches. Decorative: a row of crosses."
+    }
+   ],
+   "care": "Read this first: Count the needles aloud before and after the lesson and write the number down. No needle in the mouth or in clothes. If one is missing, nobody moves until it is found. Plasters and clean water should be at hand."
+  },
+  {
+   "id": "p6-home-economics-2-02",
+   "term": 2,
+   "week": 2,
+   "topic": "Stitches",
+   "subtopic": "Practical: tacking two pieces of cloth",
+   "minutes": 40,
+   "covers": [
+    "Stitches: Types and Uses"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. state three uses of tacking\n2. work even tacking with stitches of 1 cm\n3. work uneven tacking with a long and a short part\n4. take tacking out without harming the cloth",
+   "materials": "Figure 1, for each pupil two pieces of cotton cloth 20 cm × 10 cm, needle, thread in a bright colour, two pins, chalk or pencil, ruler, scissors with round ends.",
+   "previous_knowledge": "Pupils know the three groups of stitches and can begin with a knot.",
+   "introduction": "Lay two sheets of paper on top of each other and try to cut a circle from both while you hold them only with two fingers. They slip, and the circles are different. \"Paper slips. Cloth slips even more. How can we stop it before we sew?\" Collect ideas such as pins, clips and thread.",
+   "presentation": "Step 1: What tacking is for. Tacking, also called basting, is a line of long, loose stitches that holds cloth for a short time. It keeps two layers from slipping. It lets us try a dress on before the real sewing. It marks a line or holds a folded hem. We use a thread of another colour, so that we see it easily when we take it out.\n\nStep 2: Two kinds. Draw Figure 1 on the board. A full line is thread that we see on top, a gap is thread below the cloth.\nEven tacking: 1 cm on top, 1 cm below. It is steady and good for seams.\nUneven tacking: 2 cm on top, 1 cm below. It is quicker and good for hems.\nDo a sum. On a line of 24 cm even tacking makes 24 ÷ (1 + 1) = 12 stitches on top. Uneven tacking makes 24 ÷ (2 + 1) = 8 stitches on top. \"Fewer stitches, less time.\"\n\nStep 3: Prepare. Count out the needles. Pupils lay the two pieces together with the right sides facing. The edges are level. They draw a line 2 cm from the long edge and make a small mark at every centimetre. Two pins hold the cloth. They lie across the line, with the heads to the outside, so that they can be pulled out easily.\n\nStep 4: Tack. Right-handed pupils work from right to left, left-handed pupils from left to right.\n1 Knot, needle up at the first mark.\n2 Down at the second mark, up at the third, down at the fourth.\n3 Pull until the thread lies flat. The cloth must not pucker. Pucker means to make small folds.\n4 End with one small stitch on the same spot, not with a big knot.\nTake the pins out as you reach them. Then draw a second line on the other long side and work uneven tacking. Go round, look at the length of the stitches and at the hands: the finger under the cloth keeps away from the point.\n\nStep 5: Test and take out. Pull the two layers gently sideways. Do they slip? Then cut the end stitch of the first line, lift the thread at the knot and pull it out in one go. \"It comes out quickly and leaves no hole. That is good tacking.\" Leave the second line in. Count the needles.\n\nBoard summary:\nTacking (basting)\nTacking is a line of long, loose stitches that holds cloth for a short time.\nUses: it stops layers from slipping, holds a garment for trying on, holds a folded hem.\nEven tacking: 1 cm on top, 1 cm below; for seams\nUneven tacking: 2 cm on top, 1 cm below; for hems\nLine of 24 cm: even 24 ÷ 2 = 12 stitches, uneven 24 ÷ 3 = 8 stitches\nHow to do it:\n1. Right sides together, edges level.\n2. Draw a line and pin across it.\n3. Needle up, down, up, down along the marks.\n4. Pull flat, no puckers.\n5. End with one small stitch.\nUse thread of another colour.",
+   "evaluation": "1. What is tacking?\n2. Give two uses of tacking.\n3. How long are the stitches and the spaces in even tacking?\n4. How many stitches on top does even tacking make on a line of 30 cm?\n5. How many stitches on top does uneven tacking make on 30 cm?\n6. Why do we use a thread of another colour?\nAnswers:\n1. A line of long, loose stitches that holds cloth for a short time\n2. Any two: stops layers from slipping, for trying on, holds a hem, marks a line\n3. Both 1 cm\n4. 30 ÷ 2 = 15 stitches\n5. 30 ÷ 3 = 10 stitches\n6. So that we see it easily when we take it out",
+   "conclusion": "Partners exchange their cloth. Each one gives a star for one good thing, for example equal stitches or no puckers, and one tip. Keep the pieces in a labelled envelope for the next lesson.",
+   "assignment": "1. Draw a line of 12 cm twice. Show even tacking on the first and uneven tacking on the second with full lines and gaps.\n2. A hem is 60 cm long. How many stitches on top does uneven tacking make?\n3. Explain to somebody at home why a tailor sews a dress \"twice\".\nAnswers:\n1. Even: 6 full lines of 1 cm with gaps of 1 cm; uneven: 4 full lines of 2 cm with gaps of 1 cm\n2. 60 ÷ 3 = 20 stitches\n3. First with loose tacking for trying on, then with small, firm stitches",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Even and uneven tacking",
+     "alt": "Two strips of cloth, each with a line of 24 cm. Even tacking: 12 stitches of 1 cm with gaps of 1 cm. Uneven tacking: 8 stitches of 2 cm with gaps of 1 cm. Below, the thread from the side goes over and under the cloth."
+    }
+   ],
+   "care": "Read this first: Count needles and pins before and after the lesson. Pupils sit with room between them and sew away from the face. A pupil who is pricked washes the finger and does not share the needle."
+  },
+  {
+   "id": "p6-home-economics-2-03",
+   "term": 2,
+   "week": 3,
+   "topic": "Stitches",
+   "subtopic": "Practical: running stitch and backstitch",
+   "minutes": 40,
+   "covers": [
+    "Stitches: Types and Uses"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. describe how running stitch and backstitch are made\n2. work 10 cm of each\n3. compare the strength of the two stitches\n4. choose the right one for a job",
+   "materials": "Figure 1, the tacked cloth from the last lesson, needle and thread in the colour of the cloth or a little darker, ruler, pencil, scissors with round ends; two finished samples by the teacher.",
+   "previous_knowledge": "Pupils can hold two layers of cloth together with tacking.",
+   "introduction": "Ask two pupils to walk to the door. The first takes one step forward each time. The second takes two steps forward and one back. \"Who is faster? Whose footsteps lie closer together?\" Say, \"Two stitches walk in just this way. One is quick, the other is strong.\"",
+   "presentation": "Step 1: Running stitch. Draw Figure 1 on the board. The holes are numbered from right to left, 5 mm apart. Running stitch: up at 1, down at 2, up at 3, down at 4. It is the way of tacking, but small and even. It is quick and good for light seams, for gathers and for thin cloth that carries no weight.\n\nStep 2: Backstitch. The thread goes back one step each time: up at 2, down at 1; up at 3, down at 2; up at 4, down at 3. On top there are no gaps, and it looks like a line made by a machine. Below, the threads lie one over the other. So it is the strongest hand stitch for joining. Let pupils say it like a rhyme: \"One behind, two ahead!\" Show it slowly with a big needle and string on a carton with holes.\n\nStep 3: Prepare. Count out the needles. On the tacked cloth pupils draw a line of 10 cm just beside the tacking and mark every half centimetre. How many steps is that? 10 cm = 100 mm; 100 ÷ 5 = 20 steps. Below it they draw a second line.\n\nStep 4: Work. On the first line pupils work running stitch. On the second line they work backstitch. Those who are left-handed turn the numbers round and work from left to right. Help with these mistakes: a gap between backstitches (the needle did not go back into the same hole), puckers (the thread was pulled too tight), crooked line (look at the line, not at the needle). Better five good stitches than twenty in a hurry. Those who do not finish go on in the free time under your eyes.\n\nStep 5: Test. Hold the two layers and pull gently, first beside the running stitch, then beside the backstitch. Small gaps open at the running stitch. The backstitch holds. Choose together: the seat of trousers (backstitch), gathers of a doll's skirt (running stitch), the strap of a bag (backstitch). Take out the tacking and count the needles.\n\nBoard summary:\nRunning stitch and backstitch\nBoth are permanent joining stitches. Each step is about 5 mm.\nRunning stitch: up at 1, down at 2, up at 3, down at 4. There are gaps on top. It is quick, for light seams and gathers.\nBackstitch: up at 2, down at 1, up at 3, down at 2, up at 4, down at 3. There are no gaps on top. It is strong, for trousers, bags and sleeves.\nA line of 10 cm has 100 ÷ 5 = 20 steps.\nRules: draw a line, small equal stitches, no puckers.\nTake out the tacking only after the seam is sewn.",
+   "evaluation": "1. To which group do running stitch and backstitch belong?\n2. Which stitch has no gaps on top?\n3. After \"up at 4\", where does the needle go down in backstitch?\n4. Which stitch would you use for the strap of a school bag? Why?\n5. How many steps of 5 mm fit on a line of 15 cm?\n6. What is wrong when the cloth puckers?\nAnswers:\n1. To the permanent stitches\n2. Backstitch\n3. At 3\n4. Backstitch, because it is the stronger one\n5. 150 ÷ 5 = 30 steps\n6. The thread was pulled too tight",
+   "conclusion": "Close your eyes and draw backstitch in the air while the class says, \"One behind, two ahead!\" Then let pupils place their samples in two rows, \"quick\" and \"strong\".",
+   "assignment": "1. Draw eight holes in a row and number them from right to left. Show with a red pencil which way backstitch goes on top.\n2. Write \"running stitch\" or \"backstitch\": a) gathers on a sleeve b) a torn seam of shorts c) the handle of a cloth bag.\n3. Complete the sample at home if an adult is with you. Count your needle before and after.\nAnswers:\n1. A line without gaps from hole 1 to hole 8\n2. a) running stitch b) backstitch c) backstitch",
+   "figures": [
+    {
+     "n": 1,
+     "title": "The way of the needle in two stitches",
+     "alt": "Holes are numbered from 1 on the right to 8 on the left. Running stitch: thread on top between 1 and 2, 3 and 4, 5 and 6, 7 and 8, with gaps. Backstitch: thread on top between all holes, no gaps. From the side, the thread of the backstitch makes long steps below the cloth."
+    }
+   ],
+   "care": "Read this first: Count the needles before and after the lesson. Leave time for slow pupils to finish under your eyes; no needle is taken home without the agreement of an adult."
+  },
+  {
+   "id": "p6-home-economics-2-04",
+   "term": 2,
+   "week": 4,
+   "topic": "Stitches",
+   "subtopic": "Practical: overcasting and hemming an edge",
+   "minutes": 40,
+   "covers": [
+    "Stitches: Types and Uses"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. explain why a raw edge must be made safe\n2. work overcasting over a raw edge\n3. fold a narrow hem and sew it down\n4. calculate the size of a cloth after hemming",
+   "materials": "Figure 1, for each pupil a piece of woven cotton cloth 20 cm × 20 cm, needle, thread, two pins, ruler, pencil; a scrap of cloth with a frayed edge.",
+   "previous_knowledge": "Pupils can tack and know that a cut edge is called a raw edge.",
+   "introduction": "Give each table a small scrap of woven cloth. \"Pull one thread out at the edge. And one more. What happens to the cloth?\" It becomes smaller and gets a beard. \"Imagine this at the edge of your uniform after ten washes.\"",
+   "presentation": "Step 1: The trouble. Woven cloth is made of threads that cross. At a cut edge nothing holds the last thread. It falls out. We say the edge frays. There are two simple answers. We tie the edge with thread (overcasting) or we hide it in a fold (a hem).\n\nStep 2: Overcasting. Draw the upper part of Figure 1 on the board. The needle comes up from the wrong side about 5 mm below the edge. The thread goes over the edge and comes up again 5 mm further on. The stitches lie slanting like rain. Do not pull hard, or the edge curls. We use it on seams inside a garment. After counting out the needles, pupils overcast 8 cm at the first side.\n\nStep 3: Folding a hem. Draw the lower part of the figure. A hem is an edge that is folded twice and sewn down. First fold: 0.5 cm to the wrong side. Second fold: 1 cm, so that the raw edge disappears. Press each fold with the thumbnail along a ruler. Pin and tack it.\n\nStep 4: Hemming stitch. Hold the fold towards you. Hide the knot inside the fold. The needle picks up one or two threads of the cloth just beside the fold, then goes slanting through the edge of the fold, and so on, about 5 mm apart. On the right side only tiny dots are seen. Pupils hem 8 cm at the second side. Go round and turn the work over: \"Which dots are too big?\" At the end they take out the tacking of that part. Count the needles.\n\nStep 5: How big will it be? Each hem takes 0.5 cm + 1 cm = 1.5 cm. Our cloth is 20 cm long and is to get a hem at both ends.\nFinished length = 20 − 1.5 − 1.5 = 17 cm.\nThe other way round: a napkin is to be 30 cm long.\nLength to cut = 30 + 1.5 + 1.5 = 33 cm.\n\"Whoever forgets the hem gets a napkin that is too small.\"\n\nBoard summary:\nMaking a raw edge safe\nWoven cloth frays at a raw edge: threads fall out.\n1. Overcasting: slanting stitches over the edge, 5 mm deep and 5 mm apart. It is used inside seams.\n2. Hem: an edge folded twice and sewn down.\nFirst fold 0.5 cm, second fold 1 cm, tack, then hemming stitch.\nHemming stitch: pick up one or two threads of the cloth, then the edge of the fold. Hardly anything is seen on the right side.\nFinished length = 20 − 1.5 − 1.5 = 17 cm\nLength to cut = 30 + 1.5 + 1.5 = 33 cm",
+   "evaluation": "1. What does \"the edge frays\" mean?\n2. How do the stitches of overcasting lie?\n3. How often is the edge folded in a hem?\n4. How much cloth does one hem of 0.5 cm and 1 cm take?\n5. A tablecloth is to be 90 cm long, with a hem of 1.5 cm at both ends. How long must the cloth be cut?\n6. How does good hemming look on the right side?\nAnswers:\n1. Threads fall out of the cut edge\n2. Slanting, over the edge\n3. Twice\n4. 1.5 cm\n5. 90 + 1.5 + 1.5 = 93 cm\n6. Only tiny dots are seen",
+   "conclusion": "Pass the scrap with the beard round again. Each table says one sentence: \"I would save this edge with ..., because ...\"",
+   "assignment": "1. Fold a hem in paper: strip of 20 cm × 10 cm, first fold 0.5 cm, second fold 1 cm at each short end. Measure the length now.\n2. A curtain is to be 120 cm long. At the top 5 cm and at the bottom 5 cm are needed for hems. How long is it cut?\n3. Look at three garments at home. Is the edge inside overcast, hemmed, or left raw? Write a short table.\nAnswers:\n1. 17 cm\n2. 120 + 5 + 5 = 130 cm",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Two ways to make a raw edge safe",
+     "alt": "Above: overcasting, slanting stitches over the raw edge. Below: a hem in three pictures. 1: the edge is folded by 0.5 cm. 2: it is folded again by 1 cm. 3: small slanting hemming stitches join the fold to the cloth."
+    }
+   ],
+   "care": "Read this first: Count needles and pins before and after the lesson. Pupils tack before they hem, so that pins do not stay in the cloth."
+  },
+  {
+   "id": "p6-home-economics-2-05",
+   "term": 2,
+   "week": 5,
+   "topic": "Stitches",
+   "subtopic": "Practical: cross stitch from a squared pattern",
+   "minutes": 40,
+   "covers": [
+    "Stitches: Types and Uses"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. describe how one cross stitch is made\n2. read a pattern on squared paper\n3. work a row of ten crosses that all look the same\n4. name things that can be decorated with stitches",
+   "materials": "Figure 1, for each pupil a piece of checked cloth, or plain cloth on which squares of 1 cm were drawn with pencil; needle, thick thread in two colours, squared paper, coloured pencils.",
+   "previous_knowledge": "Pupils know that decorative stitches make cloth beautiful and can begin and end a thread.",
+   "introduction": "Draw a diamond of small crosses on paper and hold it up at the far end of the room. \"From far you see a diamond. Come near: what do you see?\" (Only small crosses.) \"Many small, equal things make one big thing. Weavers, bead makers and mosaic makers use the same trick.\"",
+   "presentation": "Step 1: Stitches that decorate. On caps, blouses, kaftans, bags, cushions and tablecloths we find patterns made with thread. This is embroidery. Ask pupils for examples from their region, for example embroidered necks of agbada and babban riga, or bead and thread work on blouses. Embroidery adds beauty and value. A plain bag sells for less than one with a neat pattern.\n\nStep 2: One cross. Draw the left part of Figure 1 on the board. A square has four corners. Number 1 is bottom left, 2 top right, 3 bottom right, 4 top left. The needle comes up at 1, goes down at 2, up at 3, down at 4. That is one cross. The rule for beauty: the second thread always leans the same way. If it changes, the pattern looks spotted.\n\nStep 3: A row is quicker in two journeys. First go to the right and make only the first half: up at 1, down at 2, ten times. Now you have ten slanting lines. Then come back to the left and make the second half. Count out the needles. Pupils draw a row of ten squares or use the checks of the cloth, and work the row. Look at the back too: short straight threads, no long loops.\n\nStep 4: Read the pattern. Look at the right part of the figure. Each cross on the paper is one cross on the cloth. Count together from the top: 1, 2, 3, 4, 5, 4, 3, 2, 1. Sum: 25 crosses. Ask, \"Which row has the most crosses?\" (The middle one, 5.) \"Is the left half the same as the right half?\" (Yes, it is symmetrical.)\n\nStep 5: Plan your own. On squared paper pupils draw the first letter of their name or a small border, at most 7 squares high, and write the number of crosses beside it. Those who are ready begin to sew. The work goes on in free periods. Count the needles at the end.\n\nBoard summary:\nCross stitch\nCross stitch is a decorative stitch. Work with thread that decorates cloth is called embroidery.\nOne cross: up at 1 (bottom left), down at 2 (top right), up at 3 (bottom right), down at 4 (top left).\nA row: first all the first halves, then on the way back all the second halves.\nRule: all top threads lean the same way.\nPattern: one cross on paper = one cross on cloth.\nOur pattern: 1 + 2 + 3 + 4 + 5 + 4 + 3 + 2 + 1 = 25 crosses\nUses: bags, blouses, caps, cushions, tablecloths. Neat decoration adds value.",
+   "evaluation": "1. To which group of stitches does cross stitch belong?\n2. Where does the needle come up first?\n3. Which rule makes all crosses look the same?\n4. How many crosses has the pattern in Figure 1?\n5. A border has 12 crosses for one flower. How many crosses do 5 flowers need?\n6. Name three things that can be decorated with stitches.\nAnswers:\n1. To the decorative stitches\n2. At 1, bottom left\n3. All top threads lean the same way\n4. 25\n5. 5 × 12 = 60 crosses\n6. For example a bag, a blouse, a cap, a cushion or a tablecloth",
+   "conclusion": "Hang the rows of crosses on a string. Everybody steps back five steps. \"Whose row looks like one piece from here?\" The maker tells the class how he or she did it.",
+   "assignment": "1. Finish the pattern of your letter on squared paper and count the crosses.\n2. Draw a border that repeats every 4 squares. How many times does it fit into 28 squares?\n3. Ask at home or in a tailor's shop which decorations are liked in your area. Draw one of them.\nAnswers:\n2. 28 ÷ 4 = 7 times",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Cross stitch: one cross and a pattern",
+     "alt": "Left: a square with the corners 1 bottom left, 2 top right, 3 bottom right, 4 top left. The first thread goes from 1 to 2, the second from 3 to 4 over it. Right: squared paper with a diamond of 25 crosses in rows of 1, 2, 3, 4, 5, 4, 3, 2 and 1."
+    }
+   ],
+   "care": "Read this first: Count the needles before and after the lesson. Accept every pattern that is polite; pupils choose a letter or a border that fits their own custom."
+  },
+  {
+   "id": "p6-home-economics-2-06",
+   "term": 2,
+   "week": 6,
+   "topic": "Stitches",
+   "subtopic": "Sewing on a button; which stitch for which job?",
+   "minutes": 40,
+   "covers": [
+    "Stitches: Types and Uses"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. sew on a button that sits firmly\n2. explain what the little stem under a button is for\n3. choose the right stitch for eight jobs\n4. give reasons for the choice",
+   "materials": "Figure 1, for each pair a button with two or four holes, a piece of double cloth 10 cm × 10 cm, needle, strong thread, a matchstick with the head cut off or a thin straw; eight job cards.",
+   "previous_knowledge": "Pupils have worked tacking, running stitch, backstitch, overcasting, hemming and cross stitch.",
+   "introduction": "Read the notice: \"LOST! I am round and white and have four holes. I held the collar of a school shirt. My thread was thin and I had no stem. One pull, and I rolled under a bus.\" Ask, \"Who writes? What does the poor button mean by a stem?\"",
+   "presentation": "Step 1: Why a stem? A button must go through another layer of cloth, the one with the buttonhole. If it is sewn flat and tight, there is no room for this layer. The button pulls and the thread breaks. So we leave a little neck of thread, the stem or shank, between button and cloth.\n\nStep 2: Sew it on. Draw Figure 1 on the board. Count out the needles. One partner reads the steps, the other sews, then they change.\n1 Mark the place with a cross. Use a double thread with a knot. Make two tiny stitches on the cross.\n2 Put on the button and lay the matchstick on top of it. Bring the needle up through one hole, over the matchstick, and down through the opposite hole. Do this four times.\n3 Pull out the matchstick and lift the button. Bring the needle out between button and cloth and wind the thread round the threads three times. That is the stem.\n4 Go to the wrong side, make two tiny stitches on the same spot and cut the thread.\nWith four holes do step 2 for each pair of holes.\n\nStep 3: Test it. The button stands up a little, does not wobble and can be pulled gently. Slip a folded piece of cloth below it. \"Is there room for the buttonhole layer?\"\n\nStep 4: Stitch doctor. Lay out the job cards. Groups decide on a stitch and give a reason. Read out: hold a sleeve for trying on (tacking), join the sides of trousers (backstitch), stop an edge inside a seam from fraying (overcasting), fold up the lower edge of a skirt (hemming), gather a doll's skirt (running stitch), put a star on a bag (cross stitch), close a torn seam under the arm (backstitch), hold a hem before it is sewn (uneven tacking).\n\nStep 5: Two wrong doctors. Ask, \"What happens if the side of trousers is only tacked?\" (It opens at the first jump.) \"What happens if we try on a dress that was sewn with backstitch and it is too tight?\" (All small stitches must be cut out one by one.) \"The best stitch is the one that suits the job.\" Count the needles.\n\nBoard summary:\nSewing on a button\n1. Mark the place, double thread, two tiny stitches.\n2. Lay a matchstick on the button; sew over it four times.\n3. Take the stick out; wind the thread three times round to make a stem.\n4. Fasten on the wrong side.\nThe stem gives room for the layer with the buttonhole.\nWhich stitch?\nHold for a short time: tacking\nLight seam, gathers: running stitch\nStrong seam: backstitch\nRaw edge: overcasting\nFolded edge: hemming\nDecoration: cross stitch",
+   "evaluation": "1. What is the stem of a button?\n2. Why do we lay a matchstick on the button?\n3. How often do we wind the thread round to make the stem?\n4. Which stitch holds a hem before it is sewn down?\n5. Which stitch closes a torn seam of trousers? Why?\n6. Which stitch keeps a raw edge inside a seam from fraying?\nAnswers:\n1. A little neck of thread between the button and the cloth\n2. So that the stitches stay loose enough for the stem\n3. Three times\n4. Tacking, best uneven tacking\n5. Backstitch, because it is strong\n6. Overcasting",
+   "conclusion": "Say one line for each stitch and let pupils guess it: \"I leave as soon as the others come.\" (tacking) \"I always step back first.\" (backstitch) \"I lie over the edge like rain.\" (overcasting)",
+   "assignment": "1. Check the buttons of your school clothes. Write how many are firm and how many are loose. Sew a loose one on when an adult is with you.\n2. A shirt has 7 buttons. One was lost and 2 are loose. How many are firm?\n3. Write your own riddle about hemming or cross stitch.\nAnswers:\n2. 7 − 1 − 2 = 4 buttons\n3. For example: I hide the edge in a fold and show only tiny dots. (hemming)",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Sewing on a button, seen from the side",
+     "alt": "Four pictures from the side. 1: a cross marks the place on the cloth. 2: the thread goes through the button over a matchstick. 3: the stick is out, the button is lifted and the thread is wound round to make a stem. 4: the finished button; the layer with the buttonhole fits between button and cloth."
+    }
+   ],
+   "care": "Read this first: Count needles and buttons before and after the lesson. Cut the heads off the matches yourself before the lesson. Small buttons do not go into the mouth."
+  },
+  {
+   "id": "p6-home-economics-2-07",
+   "term": 2,
+   "week": 7,
+   "topic": "Clothing Construction",
+   "subtopic": "From an idea to a garment: the eight steps",
+   "minutes": 40,
+   "covers": [
+    "Clothing Construction Process"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. explain what clothing construction means\n2. put the eight steps in the right order\n3. say what happens at each step\n4. tell what goes wrong when a step is left out",
+   "materials": "Figure 1, eight slips of paper with the steps, a school shirt or gown, a piece of newspaper, chalk.",
+   "previous_knowledge": "Pupils know the most important stitches and what each one is for.",
+   "introduction": "Hold up a school shirt. \"This shirt was once flat like a bed sheet. How did a flat thing become a thing with arms?\" Let pupils count its parts: front, back, sleeves, collar, pocket, buttons.",
+   "presentation": "Step 1: The meaning. Clothing construction is the work of turning flat cloth into a garment that fits a person. It is done by hand or with a machine, at home, by a tailor or in a factory. The order of the work is nearly always the same.\n\nStep 2: The story of Ngozi's gown. Tell it slowly. After each part a pupil holds up the right slip.\n\"Ngozi needs a new school gown. Aunt Ebele asks: which style, which cloth, how much money?\" (1 plan)\n\"She takes the tape and writes down chest, waist and length.\" (2 measure)\n\"She draws the parts on newspaper and adds a strip for the seams.\" (3 make a pattern)\n\"She lays the pattern on the cloth, pins it, looks twice and cuts.\" (4 lay out and cut)\n\"With long, loose stitches she holds the parts together.\" (5 tack)\n\"Ngozi tries it on. The waist is a little wide. Aunt Ebele moves the line.\" (6 fit)\n\"Now she sews the seams with small stitches, makes the raw edges safe and hems the lower edge.\" (7 sew and neaten)\n\"She takes out the tacking, sews on the buttons, cuts off loose threads and presses the gown.\" (8 finish and press)\n\nStep 3: See it as a chain. Draw Figure 1 on the board. Read it in chorus, then wipe out three boxes and let pupils fill them in from memory.\n\nStep 4: What if? Give each group one question. No plan? (The cloth does not suit the gown or the money is not enough.) No measuring? (It is too small.) No strip for the seams in the pattern? (It becomes tight.) Cutting before laying out all parts? (There is no cloth left for the sleeves.) No fitting? (The mistake is found when everything is sewn.) Which mistake cannot be repaired? (Cutting too small. Therefore we say: measure twice, cut once.)\n\nStep 5: Order game. Eight pupils get the slips in mixed order and stand in a line without speaking until the order is right. The class checks with the figure. Play it again against the clock with eight others.\n\nBoard summary:\nClothing construction\nIt is the work of turning flat cloth into a garment that fits a person.\nEight steps:\n1. Plan: style, cloth, money\n2. Measure the body\n3. Make a pattern and add room for the seams\n4. Lay out, pin and cut\n5. Tack the parts together\n6. Fit: try on and correct\n7. Sew the seams, make the edges safe, hem\n8. Finish: take out tacking, sew on buttons, press\nMeasure twice, cut once. A piece that was cut too small cannot be made bigger.",
+   "evaluation": "1. What is clothing construction?\n2. Which step comes directly after measuring?\n3. Why do we tack before we sew?\n4. What do we do at the step \"fit\"?\n5. Which mistake is the hardest to repair?\n6. Put in order: sew, plan, cut, press.\nAnswers:\n1. The work of turning flat cloth into a garment that fits\n2. Making the pattern\n3. So that the garment can be tried on and corrected\n4. We try the garment on and correct it\n5. Cutting too small\n6. plan, cut, sew, press",
+   "conclusion": "Point to the shirt again. Pupils say in one sentence each which step made the thing you touch: the button (finish), the side line (sew), the sleeve shape (pattern and cutting).",
+   "assignment": "1. Write the eight steps from memory. Check them with your notebook.\n2. Talk to a tailor or somebody who sews. Ask which step takes the most time. Write the answer.\n3. Emeka cut the sleeves, then made the pattern, then measured. Write the right order and what probably happened.\nAnswers:\n3. measure, make the pattern, cut the sleeves; the sleeves probably did not fit",
+   "figures": [
+    {
+     "n": 1,
+     "title": "From flat cloth to a garment",
+     "alt": "Eight boxes joined by arrows: 1 plan, 2 measure, 3 make a pattern, 4 lay out and cut, 5 tack, 6 fit, 7 sew, make the edges safe and hem, 8 finish and press."
+    }
+   ]
+  },
+  {
+   "id": "p6-home-economics-2-08",
+   "term": 2,
+   "week": 8,
+   "topic": "Clothing Construction",
+   "subtopic": "Taking measurements and working out the cloth",
+   "minutes": 40,
+   "covers": [
+    "Clothing Construction Process"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. show where chest, waist, hip and length are measured\n2. follow the rules for good measuring\n3. explain what ease and seam allowance are\n4. work out the width and length of a piece of cloth",
+   "materials": "Figure 1, tape measures or strips of paper marked in centimetres, notebooks.",
+   "previous_knowledge": "Pupils know that measuring is the second of the eight steps and can read a tape measure.",
+   "introduction": "Measure a table with your hand span and let a small pupil do the same. \"Seven for me, eleven for her. Who is right?\" (Both, but nobody can cut cloth with this.) \"That is why tailors use centimetres.\"",
+   "presentation": "Step 1: Where? Draw Figure 1 on the board and explain the lines.\nChest: round the fullest part, under the arms.\nWaist: round the narrowest part of the body, or where a belt sits.\nHip: round the widest part below the waist.\nLength: from the highest point of the shoulder down to where the garment ends.\n\nStep 2: How? Six rules. Measure over thin clothes. The person stands straight and breathes normally. The tape lies flat and level, neither tight nor loose; two fingers fit under it. Do not measure over a full pocket. Write each number down at once. Measure a second time. Add a rule of respect: \"We ask before we measure. We say no word about anybody's body. The numbers belong to that person.\" Pupils practise on the upper arm or wrist, on a chair back or a pillow. Nobody has to be measured.\n\nStep 3: Two additions. A shirt as wide as the body would burst when we breathe in. Ease is the extra room for moving. Seam allowance is the strip of cloth outside the seam line. Tell the class, \"Body plus ease plus seam allowance: that is what we cut.\"\n\nStep 4: Work an example together. A simple shirt has one front and one back piece. Chudi's chest is 68 cm. The ease is 10 cm.\nAll round: 68 + 10 = 78 cm.\nEach piece: 78 ÷ 2 = 39 cm.\nSeam allowance 2 cm at both sides: 39 + 2 + 2 = 43 cm wide.\nThe shirt is to be 55 cm long. At the shoulder we add 2 cm, at the lower edge 3 cm for the hem.\nLength to cut: 55 + 2 + 3 = 60 cm.\nSo each piece is cut 43 cm wide and 60 cm long.\n\nStep 5: Your turn. Pupils work out the pieces for Halima: chest 74 cm, ease 10 cm, seam allowance 2 cm at each side, shirt length 58 cm, 2 cm at the shoulder, 3 cm hem. They check with a partner. Solution: 74 + 10 = 84; 84 ÷ 2 = 42; 42 + 4 = 46 cm wide; 58 + 5 = 63 cm long.\n\nBoard summary:\nTaking measurements\nChest: round the fullest part, under the arms\nWaist: round the narrowest part\nHip: round the widest part below the waist\nLength: from the shoulder to the end of the garment\nRules: thin clothes, stand straight, tape flat and level, write it down, measure twice. Ask first and be polite.\nEase: extra room for moving\nSeam allowance: strip of cloth outside the seam line\nExample: chest 68 cm, ease 10 cm\n68 + 10 = 78; 78 ÷ 2 = 39; 39 + 2 + 2 = 43 cm wide\nLength: 55 + 2 + 3 = 60 cm",
+   "evaluation": "1. Where do we measure the hip?\n2. Give three rules for good measuring.\n3. What is ease?\n4. What is seam allowance?\n5. A chest measures 70 cm and the ease is 10 cm. How wide is each of two pieces with 2 cm seam allowance at both sides?\n6. A skirt is to be 45 cm long. We add 3 cm at the top and 3 cm for the hem. How long is it cut?\nAnswers:\n1. Round the widest part below the waist\n2. Any three: thin clothes, stand straight, tape flat and level, write down at once, measure twice, ask first\n3. Extra room in a garment for moving\n4. The strip of cloth outside the seam line\n5. 70 + 10 = 80; 80 ÷ 2 = 40; 40 + 2 + 2 = 44 cm\n6. 45 + 3 + 3 = 51 cm",
+   "conclusion": "Say a word and pupils show it with the hands in the air or on their own body: waist, length, tape too tight, two fingers under the tape. Finish with, \"Measure ...!\" and the class answers, \"... twice!\"",
+   "assignment": "1. Measure a pillow or cushion: length and width. Work out the size of one piece of a cover with 2 cm seam allowance on all four sides.\n2. Explain to a small child why a shirt needs more cloth than the body is wide.\n3. Find the mistake: chest 72 cm, ease 10 cm, \"each piece is 72 ÷ 2 = 36 cm wide\".\nAnswers:\n1. Length + 4 cm, width + 4 cm\n3. Ease and seam allowance were forgotten: 72 + 10 = 82; 82 ÷ 2 = 41; 41 + 4 = 45 cm",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Where we measure",
+     "alt": "A child from the front. Red lines show the chest round the fullest part under the arms, the waist round the narrowest part and the hip round the widest part below. A blue arrow shows the length from the shoulder to the end of the garment."
+    }
+   ],
+   "care": "Read this first: Do not measure pupils in front of the class. Let them practise on a wrist, a chair or a pillow, ask before touching anybody, and allow no remark about a body."
+  },
+  {
+   "id": "p6-home-economics-2-09",
+   "term": 2,
+   "week": 9,
+   "topic": "Clothing Construction",
+   "subtopic": "Practical: a drawstring bag 1, pattern and cutting out",
+   "minutes": 40,
+   "covers": [
+    "Clothing Construction Process"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. plan a bag for clean sports clothes\n2. draw the pattern with seam allowance and channel\n3. lay the pattern on double cloth and pin it\n4. cut out two equal pieces",
+   "materials": "Figure 1; for each group of four: old newspaper, washed cotton cloth at least 40 cm × 64 cm (an old bed sheet or wrapper is good), ruler or tape, pencil, chalk, pins, cloth scissors.",
+   "previous_knowledge": "Pupils know the eight steps and can add seam allowance to a measurement.",
+   "introduction": "Show a finished bag with a string at the top, or pull the string of a hood. \"One pull, and it is closed. No zip, no button. The same trick holds pyjamas, sports shorts and a hood. How does the string stay inside the cloth?\" (It runs in a channel, a tube of cloth.)",
+   "presentation": "Step 1: Plan. We make the bag as tailors make clothes, in the same steps. A channel for a string or elastic is also found at the waist of shorts and skirts. The finished bag is to be 25 cm wide and 30 cm high. It needs one front, one back and two strings. The cloth must be firm, washable and not slippery.\n\nStep 2: Work out the pattern. Do the sums together.\nWidth: 25 cm + 2 cm seam on the left + 2 cm seam on the right = 29 cm.\nHeight: 30 cm + 2 cm seam at the bottom + 4 cm for the channel at the top = 36 cm.\nWhy 4 cm? The top edge is folded twice, first 1 cm, then 3 cm.\nString: it runs through front and back, 2 × 25 = 50 cm, and needs 20 cm for the knot and for pulling. 50 + 20 = 70 cm. We need two strings.\n\nStep 3: Draw it. Draw Figure 1 on the board. Groups draw the rectangle of 29 cm by 36 cm on newspaper and check the corners with the corner of a book. They draw the seam lines 2 cm inside, and the fold line 4 cm from the top. They write on it: BAG, CUT 2, TOP. Another group measures it before it is cut out.\n\nStep 4: Lay out and pin. Iron or smooth the cloth. Fold it, right side inside, so that it lies double. Now one cut gives two equal pieces. Look at the threads: the long side of the pattern runs along the threads of the cloth, not slanting. Pin about every 8 cm, inside the line. Hands on the cloth: \"Is it flat? Is it double everywhere? Is TOP at the top?\" The group leader calls, \"Measured twice!\"\n\nStep 5: Cut. One pupil cuts at a time with long strokes, while the scissors rest on the table. A partner holds the cloth flat with the hands far from the blades. The scissors are passed with the handles first. Mark the fold line with chalk on both pieces. Put pieces, pattern and strings into an envelope with the names of the group. Count pins and scissors, collect the scraps for dusters.\n\nBoard summary:\nDrawstring bag: pattern and cutting out\nFinished size: 25 cm wide, 30 cm high\nWidth to cut: 25 + 2 + 2 = 29 cm\nHeight to cut: 30 + 2 + 4 = 36 cm\nThe 4 cm at the top are for the channel: folds of 1 cm and 3 cm.\nString: 2 × 25 + 20 = 70 cm; cut two strings.\nSteps:\n1. Draw the pattern on paper and write BAG, CUT 2, TOP.\n2. Fold the cloth double, right side inside.\n3. Lay the pattern along the threads and pin.\n4. Check the measurements.\n5. Cut with long strokes.\n6. Mark the fold line for the channel.",
+   "evaluation": "1. What is a channel in a garment or bag?\n2. Why is the pattern wider than the finished bag?\n3. Why do we fold the cloth double before cutting?\n4. A bag is to be 20 cm wide. How wide is the pattern with 2 cm seam at each side?\n5. How long is the string for this bag of 20 cm width, with 20 cm extra?\n6. What must be written on the pattern?\nAnswers:\n1. A tube of cloth in which a string or elastic runs\n2. Because of the seam allowance at both sides\n3. So that one cut gives two equal pieces\n4. 20 + 2 + 2 = 24 cm\n5. 2 × 20 + 20 = 60 cm\n6. What it is, how many pieces are cut, and where the top is",
+   "conclusion": "Groups hold up their two pieces against each other. If they cover each other exactly, the class claps once. Ask which of the eight steps are done now (plan, measure, pattern, cut).",
+   "assignment": "1. Draw the pattern of a bag that is 18 cm wide and 22 cm high when it is finished. Use the same allowances and write all numbers.\n2. Look for channels in clothes at home. Write where you found one and what runs in it.\n3. Write in your own words why \"TOP\" stands on the pattern.\nAnswers:\n1. 18 + 2 + 2 = 22 cm wide; 22 + 2 + 4 = 28 cm high\n2. For example in the waist of pyjamas or shorts; string or elastic\n3. So that the channel is made at the right end",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Pattern of the drawstring bag",
+     "alt": "A rectangle 29 cm wide and 36 cm high. A blue fold line lies 4 cm from the top, for the channel. A red seam line runs 2 cm inside the two sides and the bottom. On the pattern stand the words BAG, CUT 2, TOP and an arrow for the direction of the threads."
+    }
+   ],
+   "care": "Read this first: One pair of sharp scissors for each group, under your eyes, passed with the handles first. Count scissors and pins at the end. Try the pattern out yourself once before the lesson."
+  },
+  {
+   "id": "p6-home-economics-2-10",
+   "term": 2,
+   "week": 10,
+   "topic": "Clothing Construction",
+   "subtopic": "Practical: a drawstring bag 2, sewing and finishing",
+   "minutes": 80,
+   "covers": [
+    "Clothing Construction Process"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. fold and sew the channel at the top of each piece\n2. join the pieces with backstitch\n3. make the raw edges safe and turn the bag\n4. pull in two strings and judge the finished work",
+   "materials": "Figures 1 and 2, the envelopes from the last lesson, needles, thread, pins, a safety pin for each group, ruler, scissors with round ends, an iron with a pressing cloth (used by the teacher only) or a smooth block of wood.",
+   "previous_knowledge": "Pupils have cut out two pieces of 29 cm × 36 cm and can work tacking, hemming, backstitch and overcasting.",
+   "introduction": "Pack your things the wrong way round: put a shoe on the desk, lay cloth over it and try to tie a string round it. It slips off. \"Today your bag gets a tube, so that the string stays. By the end of the lesson it must carry a pair of sandals without opening.\" Open the envelopes; each group tells which steps are still to do.",
+   "presentation": "Step 1: Share the work. In each group two pupils sew the front, two the back. Count out the needles. Remind them of the needle rules.\n\nStep 2: The channel. Draw Figure 1 on the board and work picture 1. Lay the piece with the wrong side up. Turn in both side edges by 2 cm along the uppermost 7 cm, so that the ends of the tube are neat, and tack them. A small cut of 1.5 cm at the lower end of the 7 cm lets the edge turn. Now fold the top edge down by 1 cm, then by 3 cm, so that the fold lies on the chalk line. Pin, tack and sew along the lower edge of the fold with hemming stitch or small running stitches. The tube stays open at both ends. Do the same with the second piece and measure: both must now be equally high, 36 − 4 = 32 cm.\nEnd of the first period.\n\nStep 3: The seam. Picture 2. Lay the pieces on each other with the right sides inside and the channels exactly together. Pin. Draw the seam line 2 cm from the edge: down one side, along the bottom, up the other side. Begin just below the channel, never across it. Tack and sew with backstitch. Two pupils can sew at the same time from the two sides to the middle of the bottom. Begin and end with two tiny stitches on the spot.\n\nStep 4: Safe edges. Picture 3. Take out the tacking. Overcast the raw edges at the sides and at the bottom. Cut the two lower corners slanting, but not nearer than 5 mm to the seam. Turn the bag right side out and push the corners out with a blunt pencil. You press it under a cloth, or pupils rub the seams with the block of wood.\n\nStep 5: The strings. Picture 4. Fix the safety pin to the first string. Push it from the left through the front channel and back through the back channel to the left side. Tie the two ends together. The second string begins on the right and ends on the right. Draw Figure 2 on the board. Pull both knots at the same time: the bag closes.\n\nStep 6: Judge. Measure the bag: 25 cm wide, 30 cm high? One centimetre more or less is good for a first work. Then put in a pair of sandals and carry it to the door. Each group names one thing it did well and one thing it would do better. Work that is not finished is continued in a free period with the teacher. Count needles, pins and safety pins.\n\nBoard summary:\nDrawstring bag: sewing and finishing\n1. Channel: turn in the ends, fold 1 cm and 3 cm, tack, sew along the fold. The ends stay open.\n2. Right sides inside, pin, tack, backstitch 2 cm from the edge: side, bottom, side. Do not sew across the channel.\n3. Overcast the raw edges, cut the corners slanting, turn, press.\n4. Pull in the first string from the left and the second from the right, each through both channels. Tie the ends.\nFinished: 36 − 4 − 2 = 30 cm high, 29 − 2 − 2 = 25 cm wide\nWe judge: size, firm seams, neat edges, strings that run well.",
+   "evaluation": "1. Why must the ends of the channel stay open?\n2. Which stitch joins the two pieces?\n3. Are the right sides inside or outside while we sew the seam?\n4. Why do we overcast the edges?\n5. What does the safety pin help us to do?\n6. The piece is cut 36 cm high. How high is the finished bag? Show the working.\n7. Name two points by which we judge the work.\nAnswers:\n1. So that the string can go in and out\n2. Backstitch\n3. Inside\n4. So that they do not fray\n5. To pull the string through the channel\n6. 36 − 4 − 2 = 30 cm\n7. Any two: right size, firm seams, neat edges, strings that run well",
+   "conclusion": "All groups show their bags at the same time and pull the strings on your signal. Say together the eight steps from idea to garment and tick those the class has now done itself.",
+   "assignment": "1. Write a guide in six short sentences for somebody who wants to make the same bag. Begin each sentence with a verb.\n2. The cloth cost 600 naira, the thread 100 naira and the string 150 naira. The cloth is enough for 2 bags, thread and string for 1 bag. What does the material for one bag cost?\n3. Think of two other things that could be made in the same way.\nAnswers:\n1. For example: Cut two pieces. Sew the channels. Join the sides and the bottom. Overcast the edges. Turn the bag. Pull in the strings.\n2. 600 ÷ 2 + 100 + 150 = 300 + 250 = 550 naira\n3. For example a shoe bag, a bag for marbles, a rice bag",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Sewing the drawstring bag",
+     "alt": "Four pictures. 1: the top edge is sewn to a channel with open ends. 2: right sides inside, a seam runs down one side, along the bottom and up the other side. 3: the raw edges are overcast, the corners cut slanting. 4: from above, one string goes through both channels from the left, the other one from the right."
+    },
+    {
+     "n": 2,
+     "title": "The finished bag",
+     "alt": "A closed cloth bag. A string with a knot comes out of the channel on the left and another one on the right. Arrows show that both are pulled outwards."
+    }
+   ],
+   "care": "Read this first: Only you use the iron. Count needles, pins and safety pins. The work needs time: plan a free period for finishing, and make one bag yourself beforehand."
+  },
+  {
+   "id": "p6-home-economics-3-01",
+   "term": 3,
+   "week": 1,
+   "topic": "The Kitchen",
+   "subtopic": "What a kitchen is and its five work places",
+   "minutes": 40,
+   "covers": [
+    "Kitchen: Definition, Types"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. define a kitchen\n2. name five work places in a kitchen\n3. follow the way of food through the work places\n4. put kitchen things at the right work place",
+   "materials": "Figure 1, five sheets with the names of the work places, twelve cards with kitchen things, desks that can be moved.",
+   "previous_knowledge": "Pupils know from Primary 5 the cooking tools, stoves and the right order of washing up.",
+   "introduction": "Sniff the air and say, \"I smell onions. I hear a pestle. Something steams. Somebody laughs. Where am I?\" (In the kitchen.) \"Yet there is no door and no wall. I sit under a mango tree. Is it still a kitchen?\" Let pupils argue for a minute.",
+   "presentation": "Step 1: Definition. A kitchen is a room or place where food is prepared and cooked. In many homes food is also stored, served and eaten there. So the place under the mango tree is a kitchen too: the work makes the kitchen, not the wall. Ask, \"What else happens in your kitchen?\" Collect: talking, warming water, teaching children to cook.\n\nStep 2: Five work places. Draw Figure 1 on the board and follow the numbers.\n1 Storing: shelf, cupboard, basket, refrigerator. Food waits here, dry, cool and covered.\n2 Washing and preparing: water, basin or sink, table, board, knife, mortar. Food is washed, peeled, cut, pounded.\n3 Cooking: fire, stove or cooker, pots, pot holder.\n4 Serving: a clean table, plates, spoons, tray.\n5 Washing up: basin or sink, soap, sponge, drying rack.\nIn a small kitchen one table can be two work places, first for preparing and, after wiping, for serving.\n\nStep 3: The way of a yam. A pupil \"is\" a yam and walks through the figure. The class says what happens: it waits on the rack, it is washed and peeled, it is boiled, it lies on the plate, and the plate goes to washing up. \"Notice that the yam never goes back. Raw food and cooked food do not meet.\"\n\nStep 4: Build a kitchen. Push desks together to five work places and lay down the sheets with names. Pupils draw one card each, for example sieve, sponge, matches, salt, tray, grater, pot lid, bucket, ladle, garri tin, soap, knife. They bring the card to its place and give a reason. Some things have two good places. The knife is used at place 2, but it is stored where small children cannot reach it.\n\nStep 5: What makes a good work place? Let groups test their \"kitchen\": Is there light? Is the table as high as the hip, so that the back does not bend? Are the things that belong together close together? Is the fire away from the door, where people run, and from curtains? Write the four questions on the board.\n\nBoard summary:\nThe kitchen\nA kitchen is a room or place where food is prepared and cooked.\nFive work places:\n1. Storing: shelf, cupboard, refrigerator\n2. Washing and preparing: water, table, board, knife\n3. Cooking: stove or fire, pots\n4. Serving: clean table, plates, tray\n5. Washing up: basin, soap, sponge, rack\nFood goes from 1 to 4 and does not go back.\nRaw food and cooked food do not meet.\nA good work place has light, the right height, its tools close by, and a fire away from curtains and doors.",
+   "evaluation": "1. What is a kitchen?\n2. Name the five work places.\n3. At which work place do we find the sponge and the drying rack?\n4. Can a place in the open air be a kitchen? Give a reason.\n5. What happens at the second work place?\n6. Why should a stove not stand beside a curtain?\nAnswers:\n1. A room or place where food is prepared and cooked\n2. Storing, washing and preparing, cooking, serving, washing up\n3. Washing up\n4. Yes, because food is prepared and cooked there\n5. Food is washed, peeled, cut or pounded\n6. The curtain can catch fire",
+   "conclusion": "Name a thing, and pupils point to the right corner of the class kitchen. Go faster and faster: pestle, plate, garri tin, soap, pot. Then all put the desks back.",
+   "assignment": "1. Draw the kitchen or cooking place at home and mark the five work places with numbers. If one is missing, write where that work is done.\n2. Write three things for each of the places 2 and 3.\n3. Follow a tomato through a kitchen in four sentences.\nAnswers:\n2. For example place 2: basin, knife, board; place 3: stove, pot, turning stick\n3. For example: It lies in a basket. It is washed and cut. It cooks in the stew. It is served on rice.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Five work places in a kitchen",
+     "alt": "A kitchen from the front with five numbers: 1 a shelf for storing, 2 a table with knife, board and basin for washing and preparing, 3 a stove with a pot for cooking, 4 a table with plates for serving, 5 a basin with a tap and a rack for washing up. An arrow shows the way of the food from 1 to 4."
+    }
+   ]
+  },
+  {
+   "id": "p6-home-economics-3-02",
+   "term": 3,
+   "week": 2,
+   "topic": "The Kitchen",
+   "subtopic": "Types of kitchen: traditional and modern",
+   "minutes": 40,
+   "covers": [
+    "Kitchen: Definition, Types"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. describe a traditional and a modern kitchen\n2. give two advantages and two disadvantages of each\n3. explain why smoke harms the cook\n4. suggest improvements for a kitchen with an open fire",
+   "materials": "Figure 1, two large sheets of paper, pupils' drawings of the kitchen at home.",
+   "previous_knowledge": "Pupils know the five work places of a kitchen.",
+   "introduction": "Two pupils play Grandma Ebun from the village and Cousin Tolu from the city on the telephone. Grandma: \"My firewood is wet today.\" Tolu: \"My light has been off since morning and the gas is finished.\" Ask, \"Which of the two will eat first?\" Leave the answer open until the end.",
+   "presentation": "Step 1: Two types. Draw Figure 1 on the board. Let pupils describe before you name anything.\nA traditional kitchen often stands apart from the house, in a hut or under a roof without walls. The cook uses a fire on three stones or a clay hearth, clay or iron pots, mortar and grinding stone. Water is fetched in a pot or bucket.\nA modern kitchen is a room of the house. It has a gas, kerosene or electric cooker, a sink with a tap, cupboards, a refrigerator and electric helpers such as a blender.\nMany Nigerian homes have something of both, for example a gas cooker inside and a fire outside for big pots at feasts. That is a mixed kitchen.\n\nStep 2: Good and bad sides. Two teams write on the two sheets. Then compare and complete.\nTraditional: cheap to build, works without electricity, room for big pots and many helpers. But smoke, sparks, bending, much time for firewood, rain can stop the work.\nModern: quick, clean, little smoke, water and tools are near. But it is costly, needs gas or current, and careless use of gas and current is dangerous.\nSay, \"Traditional does not mean dirty, and modern does not mean clean. The people make it so.\"\n\nStep 3: The trouble with smoke. Wood smoke burns the eyes and harms the lungs of the cook and of a baby on the back. So a kitchen with a fire needs a way out for smoke.\n\nStep 4: Make it better. Groups look at the left part of the figure and suggest cheap improvements: use dry wood, because wet wood smokes more; leave openings high up on two sides or build a chimney; put a shelf for covered food; cook on a raised hearth, so that the back stays straight; use a clay stove that keeps the heat round the pot and burns less wood; keep a bucket of sand beside the fire. Every group shows one with a drawing.\n\nStep 5: Other kitchens. Ask who cooks for more than a family: school kitchen, hotel, bakery, hospital, food seller. These large kitchens have big pots, several cooks, and strict rules for cleanliness, because one mistake can make many people ill.\n\nBoard summary:\nTypes of kitchen\nTraditional kitchen: often outside; three-stone fire or clay hearth, mortar, grinding stone.\nGood: cheap, needs no electricity, room for big pots\nBad: smoke, sparks, bending, firewood takes time\nModern kitchen: a room in the house; cooker, sink with tap, cupboards, refrigerator.\nGood: quick, clean, little smoke\nBad: costly, needs gas or current, danger with careless use\nMixed kitchen: something of both\nSmoke harms eyes and lungs.\nImprove a fire kitchen: dry wood, openings high up or a chimney, raised hearth, shelf for covered food, bucket of sand.",
+   "evaluation": "1. Name two things that we find in a traditional kitchen.\n2. Name two things that we find in a modern kitchen.\n3. Give one advantage of a traditional kitchen.\n4. Give one disadvantage of a modern kitchen.\n5. How does wood smoke harm the cook?\n6. Name two ways to have less smoke in the kitchen.\nAnswers:\n1. For example three-stone fire, clay hearth, mortar, grinding stone\n2. For example gas cooker, sink with tap, refrigerator, cupboards\n3. For example: it is cheap, it works without electricity, there is room for big pots\n4. For example: it is costly, it needs gas or current\n5. It burns the eyes and harms the lungs\n6. Any two: dry wood, openings high up, a chimney, a better stove",
+   "conclusion": "Return to Grandma Ebun and Cousin Tolu. \"What would you advise each of them, so that she can cook on a bad day?\" (Dry wood under a roof; a second small stove, or food that needs no cooking.)",
+   "assignment": "1. Ask the oldest person you can reach how the kitchen of her or his childhood looked. Write four sentences.\n2. Write in two columns what is traditional and what is modern in the kitchen that you know best.\n3. A cook has red eyes every evening. Write her two sentences of advice.\nAnswers:\n3. For example: Burn only dry wood. Ask for openings high up in the wall, so that the smoke can leave.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Two types of kitchen",
+     "alt": "Left a traditional kitchen: a roof on posts, a pot on stones over burning wood with smoke, mortar and pestle. Right a modern kitchen: a sink with a tap, a cooker with a pot, cupboards, a window and a refrigerator."
+    }
+   ],
+   "care": "Read this first: Praise both kinds of kitchen; nobody has to say what the family has. No fire is lit in this lesson."
+  },
+  {
+   "id": "p6-home-economics-3-03",
+   "term": 3,
+   "week": 3,
+   "topic": "The Kitchen",
+   "subtopic": "Shapes of a kitchen",
+   "minutes": 40,
+   "covers": [
+    "Kitchen: Definition, Types"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. recognise five shapes of kitchens from above\n2. draw three of them\n3. compare the steps a cook has to walk\n4. choose a shape for a given room",
+   "materials": "Figure 1, chalk for the floor or the playground, three sheets of paper with the words STORE, WATER, FIRE, squared paper.",
+   "previous_knowledge": "Pupils know the five work places and the types of kitchen.",
+   "introduction": "Lay three school bags at three far corners of the room. \"This is your store, this is your water, this is your fire.\" One pupil \"cooks\": from store to water, to fire, back to water, to the store. The class counts the steps. Then push the bags close together and repeat. Write both numbers on the board. \"The food is the same. The feet are not.\"",
+   "presentation": "Step 1: Seen from above. An architect draws a room as a bird sees it. Thick bars are the tables, the sink and the stove along the walls. The empty part is the place where the cook walks. Practise with the classroom: draw it from above in one minute.\n\nStep 2: Five shapes. Draw Figure 1 on the board.\nOne-wall kitchen: everything on one wall. For small rooms and narrow corridors. It is cheap, but the way from end to end is long.\nCorridor kitchen: two rows opposite each other, with a passage between. Short ways, but nobody should run through while someone cooks.\nL-shaped kitchen: along two walls that meet in a corner. There is free space for a dining table.\nU-shaped kitchen: along three walls. Much room for storing and working, short ways, one entrance.\nIsland kitchen: like one of the others, with a free table in the middle. It needs a big room. In a compound a table in the middle of the cooking place does the same.\nPupils draw each shape in the air with a finger.\n\nStep 3: Try them out. On the playground draw the shapes with chalk in the size of 3 metres by 3 metres. Three pupils hold the sheets STORE, WATER and FIRE. In each shape one pupil walks the round store, water, fire, store. The class counts the steps and writes a table. In the one-wall kitchen the round is long when the three places lie far apart. In L- and U-shape it is shorter. \"Short ways save time and strength, and fewer hot pots are carried about.\"\n\nStep 4: Choose. Read three rooms. A passage room, 2 m wide, with a door at each end. (Corridor or one wall.) A square room, where the family also wants to eat. (L-shape.) The big kitchen of a boarding school with ten helpers. (Island, because many people can stand round the table.) Groups choose and defend their answer. There can be more than one good answer.\n\nStep 5: Draw to scale. On squared paper two squares are one metre. Draw a room 4 m long and 3 m wide: 8 squares by 6 squares. Put in an L-shaped kitchen and mark store, water and fire. Leave the door free.\n\nBoard summary:\nShapes of a kitchen (seen from above)\n1. One-wall: all on one wall; for small rooms\n2. Corridor: two rows opposite each other; short ways\n3. L-shape: along two walls; room for a table\n4. U-shape: along three walls; much working space\n5. Island: a free table in the middle; for big rooms\nStore, water and fire should be near each other, but not so near that water splashes on the stove.\nShort ways save time and strength and prevent accidents.\nScale: 2 squares = 1 m. A room of 4 m × 3 m has 8 × 6 squares.",
+   "evaluation": "1. What does \"seen from above\" mean?\n2. Which shape goes along three walls?\n3. Which shape has two rows opposite each other?\n4. Which shape suits a big school kitchen with many helpers?\n5. Why is it good when store, water and fire are near each other?\n6. With 2 squares for 1 m, how many squares long is a wall of 5 m?\nAnswers:\n1. As a bird sees it from the air\n2. The U-shape\n3. The corridor kitchen\n4. The island kitchen\n5. The cook walks less, saves time and carries hot pots only a short way\n6. 5 × 2 = 10 squares",
+   "conclusion": "Draw a shape in the air with your back to the class. Pupils call its name and one good point of it. Finish with the two numbers of steps from the beginning.",
+   "assignment": "1. Count your steps at home from the food store to the water and on to the fire. Write how the way could become shorter.\n2. Draw a U-shaped kitchen in a room of 3 m × 3 m on squared paper (2 squares = 1 m).\n3. Which shape does your kitchen or cooking place have? If it has none of the five, draw it and give it a name.\nAnswers:\n2. A square of 6 × 6 squares with bars along three sides; the fourth side with the entrance stays free",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Five shapes of kitchens, seen from above",
+     "alt": "Five square rooms with blue bars for tables, sink and stove. 1 one-wall: one bar. 2 corridor: two bars opposite each other. 3 L-shape: bars along two walls. 4 U-shape: bars along three walls. 5 island: an L-shape with a free table in the middle."
+    }
+   ]
+  },
+  {
+   "id": "p6-home-economics-3-04",
+   "term": 3,
+   "week": 4,
+   "topic": "The Kitchen",
+   "subtopic": "A clean and safe kitchen",
+   "minutes": 40,
+   "covers": [
+    "Kitchen: Definition, Types"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. name five rules for clean work in the kitchen\n2. say how a cook should be dressed\n3. tell three rules for safe work at the fire\n4. explain what an adult does when oil in a pan burns",
+   "materials": "Figure 1, an apron, a scarf or cap, a cold pan with a lid, a bucket with sand, a cloth.",
+   "previous_knowledge": "Pupils know the shapes and work places of a kitchen and the four keys to safe food from Primary 5.",
+   "introduction": "Come in with loose hair, long hanging sleeves, a big bracelet, and flip-flops, and stir a cold pot. \"I am ready to cook!\" Pupils call out what is wrong. Change one thing after the other until you look like a safe cook.",
+   "presentation": "Step 1: The cook. Write what the class has found. Hair covered or tied, sleeves short or rolled up, a clean apron, closed shoes, no rings, short nails, hands washed. A cut on the hand is covered with a clean plaster. A person with a running stomach does not cook for others. Each point has a reason: ask for it.\n\nStep 2: A clean kitchen, three times a day. Before cooking: wipe the table, wash hands. While cooking: clean as you go, wipe up drops, put peels into the bin at once. After cooking: wash up, wipe the stove when it is cold, sweep, empty the bin, hang the wet cloth to dry. Once a week wash the shelves and look for expired food. A wet, dirty dishcloth can bring more germs to a plate than it takes away. So boil or wash it often and dry it in the sun.\n\nStep 3: Safe at the fire. Read each rule, and a pupil shows it with the cold pan.\nTurn the handle to the side, not over the edge.\nUse a dry, thick cloth for hot pots. A wet cloth lets the heat through.\nLift the lid away from the face, so that steam goes out on the other side.\nNever leave oil on the fire alone.\nKeep children, paper, cloth and kerosene away.\nGas: when there is a smell of gas, touch no switch and light no match. Open doors and windows, go out, and call an adult, who closes the gas bottle.\n\nStep 4: When oil burns. Draw Figure 1 on the board. Say, \"This is the work of an adult. A child goes out and calls for help. But you must know it, so that you never do the wrong thing.\" 1: Turn off the heat if it can be reached. 2: Slide a lid or a flat tray over the pan from the front to the back. Without air the fire dies. 3: Leave the lid on until the pan is quite cold. Never pour water on burning oil! It shoots up in a big flame. Never carry the pan. If the fire is bigger than the pan, everybody leaves the house and calls for help.\n\nStep 5: Practise the words. In pairs pupils act \"Mother and child\": the child sees flames, goes out, shouts \"Fire!\", and names the address. They do not play with real fire.\n\nBoard summary:\nA clean and safe kitchen\nThe cook: hair covered, apron, closed shoes, short sleeves, washed hands, no rings.\nClean: wipe before, tidy up while cooking, wash up and sweep afterwards. Dry the dishcloth in the sun.\nSafe:\n1. Turn pot handles away from the edge.\n2. Use a dry, thick cloth for hot pots.\n3. Lift the lid away from your face.\n4. Never leave oil on the fire alone.\n5. Smell of gas: no switch, no match, open doors, go out, call an adult.\nBurning oil: heat off, lid on, wait. NEVER WATER.\nA child goes out and calls for help.",
+   "evaluation": "1. Name three things that belong to the clothes of a safe cook.\n2. Why is a wet cloth bad for lifting a hot pot?\n3. In which direction do we lift the lid?\n4. Why does a lid put out burning oil?\n5. What must never be poured on burning oil?\n6. You smell gas in the kitchen. What do you do?\n7. What do we do with the dishcloth after use?\nAnswers:\n1. Any three: covered hair, apron, closed shoes, short or rolled sleeves, no rings\n2. The heat goes through it and burns the hand\n3. Away from the face\n4. The fire gets no more air\n5. Water\n6. Touch no switch, light no match, open doors, go out and call an adult\n7. Wash it and dry it in the sun",
+   "conclusion": "Put your loose sleeves and bracelet on again for a moment. The class says \"Stop!\" and gives the reasons. Then ask one question only: \"Burning oil?\" and all answer, \"Lid, not water!\"",
+   "assignment": "1. Write a kitchen notice with four short rules and draw a small sign for each.\n2. Look at the place of the stove at home with an adult. Is there anything within one arm's length that could burn?\n3. Explain in two sentences to a younger child what to do when he or she sees a fire.\nAnswers:\n3. For example: Go out quickly and do not hide. Shout \"Fire!\" and call an adult.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Burning oil: what an adult does",
+     "alt": "Three pictures. 1: flames above a pan, the heat is turned off. 2: a lid is slid over the pan. 3: the lid lies on the pan, no flames are seen, wait until it is cold. Below: a crossed-out bucket and the words never water."
+    }
+   ],
+   "care": "Read this first: No real fire, oil or gas in this lesson; use a cold pan. Putting out burning oil is work for an adult. Pupils learn to go out, shout and call for help."
+  },
+  {
+   "id": "p6-home-economics-3-05",
+   "term": 3,
+   "week": 5,
+   "topic": "Meal Planning",
+   "subtopic": "What meal planning is and why we do it",
+   "minutes": 40,
+   "covers": [
+    "Meal Planning for Healthy Living"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. explain the words meal, menu and meal planning\n2. give five reasons for planning meals\n3. name the five steps of planning\n4. compare a day with a plan and a day without one",
+   "materials": "Figure 1, two slips with the parts of a scene, five cards with the steps.",
+   "previous_knowledge": "Pupils know the six classes of food from Primary 4 and cooking methods from Primary 5.",
+   "introduction": "Two pupils read a scene. Mr. Bassey: \"It is six o'clock. What do we eat?\" Mrs. Bassey: \"I thought you bought something.\" Child: \"I am hungry!\" Mr. Bassey: \"There is rice, but no onion. Give the child biscuits.\" Ask, \"Is this family poor? Is it lazy? What does it lack?\"",
+   "presentation": "Step 1: Three words. A meal is food that we eat at a certain time of the day: breakfast, lunch, supper. A small thing between the meals is a snack. A menu is a list of the dishes for a meal, a day or a week. Meal planning is thinking beforehand about what we will eat, when, who will cook it and what must be bought. Healthy living means living in such a way that the body and mind stay well. Good meals are a big part of it.\n\nStep 2: Why plan? Give half a minute for each question and collect answers.\nHealth: every day has all classes of food.\nMoney: we buy only what we need, and buy it where it is cheap.\nTime: beans can be soaked the evening before, and nobody runs to the market twice.\nVariety: not garri every day. Variety means that things are different.\nLess waste: what is left over today is used tomorrow.\nPeace: everybody knows what will be on the table.\n\nStep 3: How to plan. Draw Figure 1 on the board. Five steps go in a circle.\n1 Who eats, and how many?\n2 What do we have at home, and what is in season?\n3 Choose dishes with all classes of food.\n4 Write the shopping list and count the money.\n5 Cook, eat and ask: was it good, was it enough? This helps with the next plan.\n\nStep 4: Help the Basseys. In groups pupils plan tomorrow's supper for the family: two adults, one child, at home there are rice, palm oil and dried fish. Which class of food is missing? (Vitamins and roughage from vegetables or fruit.) They write a menu in one line and a shopping list with not more than four things. One possible answer: rice with fish stew and green vegetable, oranges; list: tomatoes, onions, green leaves, oranges.\n\nStep 5: Play the scene again. \"It is six o'clock.\" This time Mr. Bassey reads the menu from the door of the cupboard, the child washes the leaves and Mrs. Bassey puts the rice on. Ask, \"Who had more work: the family without a plan or the family with one?\"\n\nBoard summary:\nMeal planning\nMeal: food eaten at a certain time (breakfast, lunch, supper). Snack: something small between the meals.\nMenu: a list of dishes for a meal, a day or a week.\nMeal planning: thinking beforehand what we eat, when, who cooks and what we must buy.\nReasons: health, less cost, less time, variety, less waste, peace at home.\nFive steps:\n1. Who eats?\n2. What do we have? What is in season?\n3. Choose dishes with all classes of food.\n4. List and money.\n5. Cook, eat, ask how it was.",
+   "evaluation": "1. What is a menu?\n2. What is meal planning?\n3. Give three reasons for planning meals.\n4. What is the first question when we plan?\n5. Why do we look into the cupboard before we go to the market?\n6. A family plans beans for Tuesday. What can it do on Monday evening?\nAnswers:\n1. A list of dishes for a meal, a day or a week\n2. Thinking beforehand what we eat, when, who cooks and what must be bought\n3. Any three: health, less cost, less time, variety, less waste, peace\n4. Who eats, and how many?\n5. So that we do not buy what we already have and use food before it goes bad\n6. Pick and soak the beans",
+   "conclusion": "Hold up the five cards in the wrong order. Pupils call \"Swap!\" until the circle is right. Then ask for the reason that is most important in their own home.",
+   "assignment": "1. Write the menu of what you ate yesterday: breakfast, lunch, supper, snacks. Bring it to the next lesson. You need not show it to others.\n2. Which vegetables and fruits are in season now? Ask at the market or at home and write five.\n3. Write the scene of the Basseys with a happy end in six lines.\nAnswers:\nAll three are pupils' own work.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Five steps of meal planning",
+     "alt": "A ring of five boxes, clockwise: 1 who eats, 2 what do we have, 3 choose dishes, 4 list and money, 5 cook, eat and ask; then back to the beginning."
+    }
+   ]
+  },
+  {
+   "id": "p6-home-economics-3-06",
+   "term": 3,
+   "week": 6,
+   "topic": "Meal Planning",
+   "subtopic": "A balanced day of meals",
+   "minutes": 40,
+   "covers": [
+    "Meal Planning for Healthy Living"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. explain what a balanced diet is\n2. check a day of meals with the six classes of food\n3. improve a poor menu with cheap foods\n4. plan a balanced day",
+   "materials": "Figure 1, pupils' menus of yesterday, tokens in six kinds, for example bean, stone, leaf, button, stick, bottle cap.",
+   "previous_knowledge": "Pupils know the six classes of food and the five steps of planning.",
+   "introduction": "Riddle: \"I eat until I am full, every day. Garri in the morning, garri at noon, garri at night. Yet my body asks for more. What does it ask for?\" (Not for more food, but for other food.)",
+   "presentation": "Step 1: Balanced. Hold a ruler on one finger. \"It is balanced when no side is too heavy.\" A balanced diet has all six classes of food in the right amounts. Repeat them quickly, with the tokens: carbohydrates, proteins, fats and oils, vitamins, mineral salts, water. Roughage, the part of plants that we cannot digest, helps the bowels and comes with fruits, vegetables, beans and whole grains.\n\nStep 2: Check a day. Draw Figure 1 on the board without the entries. Read the menu: breakfast: pap with akara and an orange. Lunch: rice with fish stew and green vegetable. Supper: yam with egg sauce and a banana. Water several times a day. Pupils say for every food where it belongs, and you fill the table. Many foods belong to more than one class. Akara gives protein from the beans and fat from frying. Look at the rows: is one empty? (No.) So the day is balanced.\n\nStep 3: Repair a menu. Write: \"Breakfast: tea with sugar and white bread. Lunch: garri with sugar and water. Supper: noodles.\" Check it. Carbohydrates three times, hardly any protein, no fruit, no vegetable. Now repair with cheap foods: bread with an egg or mashed beans; garri with groundnuts and a slice of coconut; noodles with green leaves, onion and small dried fish; a mango or guava from the tree. Ask, \"Which repair costs least in our area now?\"\n\nStep 4: How much? A simple picture for the plate: half of it vegetables and fruit, one quarter yam, rice or another carbohydrate food, one quarter beans, fish, egg or meat. Little salt, little sugar, not everything fried. Children who grow need three meals and one or two healthy snacks, for example fruit or groundnuts.\n\nStep 5: Plan and check. Pairs write a menu for one day with foods that are known at home. They lay a token for each class beside each meal. If a kind of token is missing for the whole day, they change something. Pupils who like may check their own menu from yesterday. Nobody has to read it aloud, because not every family can choose freely.\n\nBoard summary:\nA balanced day\nA balanced diet has all six classes of food in the right amounts: carbohydrates, proteins, fats and oils, vitamins, mineral salts, water. Roughage helps the bowels.\nExample:\nBreakfast: pap, akara, orange\nLunch: rice, fish stew, green vegetable\nSupper: yam, egg sauce, banana\nPlate: half vegetables and fruit, a quarter carbohydrate food, a quarter protein food\nLittle sugar, little salt, not everything fried\nCheap helpers: beans, groundnuts, dried fish, green leaves, fruit in season\nAn empty row in the table shows which class is missing.",
+   "evaluation": "1. What is a balanced diet?\n2. Which class of food does the fish in the stew mainly give?\n3. Which two classes does akara mainly give?\n4. A menu has bread, rice and yam, but no beans, egg, fish or meat. Which class is missing?\n5. Name two cheap foods that give protein.\n6. Which part of the plate should be vegetables and fruit?\nAnswers:\n1. Food with all six classes in the right amounts\n2. Protein\n3. Protein and fat\n4. Protein\n5. Any two: beans, groundnuts, dried fish, egg\n6. Half of the plate",
+   "conclusion": "Repeat the riddle from the beginning and let pupils finish it: \"Garri in the morning with ..., at noon ..., at night ...\" so that the body stops asking.",
+   "assignment": "1. Write a balanced menu for one day of a family in your area. Write the class of food beside each dish.\n2. Repair: \"Supper: white rice with salt and oil.\"\n3. Rule a table with six rows for the classes and tick today's food in it. Keep it for yourself.\nAnswers:\n2. For example: rice with beans, onions, green leaves and a little palm oil, and an orange",
+   "figures": [
+    {
+     "n": 1,
+     "title": "One day checked with six classes of food",
+     "alt": "A table. Carbohydrate: pap, rice, yam. Protein: akara from beans, fish, egg. Fats and oils: oil of the akara, oil in the stew, oil in the sauce. Vitamins: orange, green vegetable, banana. Mineral salts: beans, green vegetable and fish, egg. Water at every meal."
+    }
+   ],
+   "care": "Read this first: Not every family can choose its food freely. Menus from home stay private. Praise cheap, good foods and speak to nobody about weight."
+  },
+  {
+   "id": "p6-home-economics-3-07",
+   "term": 3,
+   "week": 7,
+   "topic": "Meal Planning",
+   "subtopic": "Who eats? Meals for different people",
+   "minutes": 40,
+   "covers": [
+    "Meal Planning for Healthy Living"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. name six things that decide what a person needs to eat\n2. describe suitable food for five groups of people\n3. respect customs, religion and allergies when planning\n4. change one family meal so that everybody can eat it",
+   "materials": "Figure 1, six role cards, notebooks.",
+   "previous_knowledge": "Pupils can plan a balanced day of meals.",
+   "introduction": "Say, \"In the Salami house one pot stands on the table: fried yam with very hot pepper sauce. At the table sit a baby of eight months, Grandpa without teeth, a bricklayer, and a boy with a running stomach.\" Ask, \"Who will be happy? Who will not?\"",
+   "presentation": "Step 1: What decides? Collect with the class and write six words: age, work, health, custom and religion, taste, money. The same dish can be right for one and wrong for another. This does not mean that a family needs six pots.\n\nStep 2: Look at the people. Draw Figure 1 on the board and go through the rows.\nBaby from six months: breast milk and thick, soft food without pepper, several times a day. Before six months breast milk is enough.\nSchool child: grows and plays, so body-building food at every meal, fruit, water, a snack for school.\nPerson who does hard work: more energy food and much water.\nPregnant or breastfeeding mother: more protein, green leaves, fruit; the advice of the clinic is important.\nOld person: soft food, small portions, little salt and fat, fruit, water even without thirst.\nSick person: light, soft food, much to drink; with a running stomach salt-sugar solution and the advice of a health worker.\n\nStep 3: Custom, religion, allergy. Muslims do not eat pork and fast in the month of Ramadan. Many Christians fast before Easter. Some families do not eat certain animals. Some people become ill from one food, for example groundnuts, egg or milk. This is an allergy, and even a little can be dangerous. \"We ask before we cook, and we never laugh at or trick anybody.\"\n\nStep 4: One pot, many plates. Return to the Salami family. Groups plan yam pottage with beans and green leaves. How can everybody eat it? Take out the baby's and Grandpa's portion before pepper goes in and mash it. Give the bricklayer a second spoon of beans and an extra piece of yam. The sick boy gets mashed yam without oil, and salt-sugar solution. The work is only a little more, and everybody eats together.\n\nStep 5: Role play. Six pupils draw role cards, for example \"I am 75 and have three teeth\", \"I carry blocks all day\", \"I must not eat groundnuts\". The others are the cooks and may ask two questions. Then they offer a meal from their area. The guest says whether it suits and why.\n\nBoard summary:\nWho eats?\nNeeds differ with age, work, health, custom and religion, taste and money.\nBaby from 6 months: breast milk and soft, thick food without pepper\nSchool child: body-building food, fruit, water, a snack\nHard worker: more energy food, much water\nPregnant or breastfeeding mother: more protein, green leaves, fruit\nOld person: soft food, small portions, little salt\nSick person: light, soft food, much to drink\nAllergy: a food makes a person ill. Ask before you cook.\nOne pot, many plates: take out a part before the pepper and mash it.",
+   "evaluation": "1. Name four things that decide what a person needs to eat.\n2. What is enough food for a baby before six months?\n3. Why does a bricklayer need more energy food?\n4. What food suits an old person without teeth?\n5. What is a food allergy?\n6. How can one pot of pottage feed a baby and an adult who likes pepper?\nAnswers:\n1. Any four: age, work, health, custom and religion, taste, money\n2. Breast milk\n3. Hard work uses much energy\n4. Soft food in small portions, for example mashed yam or fish without bones\n5. A person becomes ill from a certain food, even from a little of it\n6. Take out the baby's part before the pepper goes in and mash it",
+   "conclusion": "Ask about the first pot, fried yam with hot pepper sauce, once more. Each table changes it with one sentence so that one of the four people can eat it.",
+   "assignment": "1. Choose three people of different age whom you know. Write for each one what suits and one reason.\n2. Plan a school party for a class with Muslims, Christians and one child who must not eat groundnuts. Write three foods that all can eat.\n3. Write two polite questions that a host asks before cooking for guests.\nAnswers:\n2. For example: jollof rice with fish or egg, plantain that is not fried in groundnut oil, oranges\n3. For example: Is there any food that you do not eat? Does any food make you ill?",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Six people and their food",
+     "alt": "A table with six people, what they need and an example: baby from six months, school child, hard worker, mother with a baby, old person and sick person."
+    }
+   ],
+   "care": "Read this first: Ask parents about allergies beforehand. For groundnut allergy also the frying oil counts. Speak with the same respect about every custom and fast. For babies and sick people the clinic gives the advice."
+  },
+  {
+   "id": "p6-home-economics-3-08",
+   "term": 3,
+   "week": 8,
+   "topic": "Meal Planning",
+   "subtopic": "Shopping list and cost of a meal",
+   "minutes": 40,
+   "covers": [
+    "Meal Planning for Healthy Living"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. write a shopping list from a menu\n2. change amounts for more people\n3. calculate the cost of a meal and the cost for one person\n4. give four rules for wise buying",
+   "materials": "Figure 1, notebooks. The prices are examples for calculating; use the prices of your market if you like.",
+   "previous_knowledge": "Pupils know the five steps of planning and can multiply and divide with naira.",
+   "introduction": "Hold up a tiny list: \"rice, fish, things\". \"Uncle Musa sent me with this list to the market. I came back with the wrong fish, too much rice and no 'things'.\" Ask, \"What is missing on the list?\" (Amounts, exact names.)",
+   "presentation": "Step 1: A good list. It has the food, the amount and a price limit. It is written after a look into the cupboard. Similar things stand together, so that we go to each seller only once. On the right there is room for the price that was really paid.\n\nStep 2: More people. The recipe for jollof rice with fish is for 4 people and needs 4 cups of rice. The Garba family has 6 people. For one person: 4 ÷ 4 = 1 cup. For six people: 6 × 1 = 6 cups. Do the fish too: 2 pieces for 4 people are 1/2 piece for one person; for six people 6 × 1/2 = 3 pieces.\n\nStep 3: The cost. Draw Figure 1 on the board. Add with the class:\n1,500 + 700 + 200 + 400 + 1,500 + 500 = 4,800 naira.\nFor one person: 4,800 ÷ 6 = 800 naira.\nThe family finds that there is still enough oil in the cupboard. Then it must take to the market:\n4,800 − 400 = 4,400 naira.\nAsk, \"Which two things cost most?\" (Rice and fish.) \"How could the family make the meal cheaper and still keep protein?\" (Beans or small dried fish in place of the big fish.)\n\nStep 4: Compare prices. A cup of rice costs 250 naira when bought singly. A bowl with 10 cups costs 2,200 naira. One cup from the bowl: 2,200 ÷ 10 = 220 naira. For 6 cups the family saves 6 × (250 − 220) = 180 naira. \"But is the bigger amount always better?\" Only if we can pay it, store it and use it before it spoils. Never buy many tomatoes only because they are cheap.\n\nStep 5: Wise buying. Collect rules. Go with a list and not hungry. Ask two sellers before you buy. Buy what is in season. Look, smell and turn over: no mouldy grain, no bad smell, no swollen or rusty tins, look at the date. Put raw fish and meat into a separate bag and buy them last. Count the change in front of the seller. Two pupils play buyer and seller and show three of these rules.\n\nBoard summary:\nShopping list and cost\nA good list has the food, the amount and a price limit.\nFirst look into the cupboard.\nMore people: find the amount for one person, then multiply.\n4 cups for 4 people: 1 cup each; 6 people need 6 cups.\nCost of the meal: 1,500 + 700 + 200 + 400 + 1,500 + 500 = 4,800 naira\nCost for one person: 4,800 ÷ 6 = 800 naira\nBig amount: 2,200 ÷ 10 = 220 naira a cup, cheaper than 250 naira\nWise buying: list, compare, season, check quality and date, fish and meat last, count the change.",
+   "evaluation": "1. What belongs on a good shopping list?\n2. A soup for 5 people needs 10 cups of water. How much is needed for 8 people?\n3. A meal for 4 people costs 3,600 naira. What does it cost for one person?\n4. A small tin of milk costs 450 naira, a pack of 6 tins 2,400 naira. What does one tin of the pack cost?\n5. When is a big amount not a good buy?\n6. Why do we buy fish and meat last?\nAnswers:\n1. The food, the amount and a price limit\n2. 10 ÷ 5 = 2 cups for one person; 8 × 2 = 16 cups\n3. 3,600 ÷ 4 = 900 naira\n4. 2,400 ÷ 6 = 400 naira\n5. When we cannot store it or use it before it spoils\n6. So that they do not stay long in the heat",
+   "conclusion": "Repair Uncle Musa's list together: \"6 cups of rice, 3 pieces of fresh fish, ...\" Three pupils each add one line with an amount.",
+   "assignment": "1. Write the shopping list for beans porridge for your family. Ask at home for amounts and prices.\n2. Beans 1,600 naira, plantain 900 naira, palm oil 300 naira, onions and pepper 400 naira. Find the total and the cost for each of 8 people.\n3. A recipe for 3 people needs 6 eggs. How many are needed for 7 people?\nAnswers:\n2. 1,600 + 900 + 300 + 400 = 3,200 naira; 3,200 ÷ 8 = 400 naira\n3. 6 ÷ 3 = 2 eggs each; 7 × 2 = 14 eggs",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Shopping list for jollof rice with fish",
+     "alt": "A table with example prices: rice 6 cups 1,500 naira; tomatoes and pepper 700; onions 200; oil 400; fish 3 pieces 1,500; green vegetable 500. Total for 6 people 4,800 naira."
+    }
+   ],
+   "care": "Read this first: Money is short in some homes. Use the example prices and do not ask what a family spends."
+  },
+  {
+   "id": "p6-home-economics-3-09",
+   "term": 3,
+   "week": 9,
+   "topic": "Meal Planning",
+   "subtopic": "Practical: a balanced sandwich without fire",
+   "minutes": 40,
+   "covers": [
+    "Meal Planning for Healthy Living"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. plan the food for the whole class\n2. work with clean hands and clean tools\n3. make a sandwich with foods of several classes\n4. judge a meal by taste, look and food value",
+   "materials": "For each pupil: 2 slices of bread, half a hard-boiled egg (or 2 spoons of cooked, mashed beans), 2 slices of tomato, 2 slices of cucumber, 1 teaspoon of margarine or mashed avocado. Soap, clean water, clean cloth, plates, spoons, a knife and board for the teacher only, a covered bowl. Figure 1. Eggs are boiled for 10 to 12 minutes shortly before the lesson, cooled, kept in the shell in a clean covered bowl and peeled in class. If more than two hours lie between boiling and eating, keep them in a refrigerator; without one, use beans that were cooked just before the lesson.",
+   "previous_knowledge": "Pupils can plan a balanced meal and calculate amounts.",
+   "introduction": "Ask, \"What do you do when the gas is finished, it rains into the kitchen, and four hungry people look at you?\" Take the bread out of a bag. \"Today we cook without fire.\"",
+   "presentation": "Step 1: Plan for all. The class has 30 pupils. Do the sums on the board, then with the real number of your class.\nBread: 30 × 2 = 60 slices. A loaf has 20 slices: 60 ÷ 20 = 3 loaves.\nEggs: 30 ÷ 2 = 15 eggs.\nTomato: 30 × 2 = 60 slices. One tomato gives 5 slices: 60 ÷ 5 = 12 tomatoes.\nAsk who may not eat egg or something else, and give mashed beans in its place.\n\nStep 2: Clean first. Tables are wiped. All pupils wash their hands with soap and sit down. Hair is tied back. Tomatoes and cucumbers were washed twice in clean, safe water before the lesson; show this with the last two. Whoever coughs turns away and washes the hands again.\n\nStep 3: What the teacher does. You alone cut eggs, tomatoes and cucumbers on a clean board and tell what you do: fingers bent, the point of the knife stays on the board, blade away from the body. Four helpers carry covered plates to the tables.\n\nStep 4: Build it. Draw Figure 1 on the board. From the bottom to the top: bread, a thin layer of margarine or avocado, which also keeps the bread from getting wet; egg in slices or mashed beans; cucumber; tomato; bread. Press gently. The teacher cuts it into two triangles. Pupils name the class of each layer: bread gives carbohydrate; margarine or avocado fat; egg or beans protein; cucumber and tomato vitamins, mineral salts, water and roughage.\n\nStep 5: Eat and judge. Wait until all are served. Eat slowly, sitting down, with the mouth closed. Pupils who fast help with serving and do not lose any mark. Judge with three questions: How does it taste? Does it look nice? Which class could be stronger? The meal is eaten within the lesson. Nothing with egg is kept in a warm bag until the evening. Then all wash up, wipe the tables and put waste into the bin.\n\nBoard summary:\nA sandwich without fire\nFor 1 person: 2 slices of bread, half a boiled egg or 2 spoons of mashed beans, 2 slices of tomato, 2 slices of cucumber, 1 teaspoon of margarine or avocado\nFor 30 pupils: 60 slices of bread (3 loaves), 15 eggs, 12 tomatoes\nBread: carbohydrate\nMargarine, avocado: fat\nEgg, beans: protein\nTomato, cucumber: vitamins, mineral salts, water, roughage\nRules: wash hands and vegetables, only the teacher cuts, cover the food, eat it fresh, wash up at once.\nAsk about allergies before you serve.",
+   "evaluation": "1. Which part of the sandwich gives protein?\n2. What does the thin layer of margarine do besides giving fat?\n3. How many slices of bread are needed for 24 pupils?\n4. A loaf has 20 slices. How many loaves must be bought for 24 pupils?\n5. What do you give a pupil who must not eat egg?\n6. Why is a sandwich with egg not kept in a warm bag until the evening?\nAnswers:\n1. The egg or the beans\n2. It keeps the bread from getting wet\n3. 24 × 2 = 48 slices\n4. 48 ÷ 20 = 2 remainder 8, so 3 loaves\n5. For example mashed beans\n6. Germs grow quickly in warm food, and it can make us ill",
+   "conclusion": "Thank the helpers. Each table gives the meal a name and says one sentence of praise and one idea for the next time.",
+   "assignment": "1. Invent another cold meal with foods of four classes. Draw it and write the classes beside it.\n2. Work out bread, eggs and tomatoes for a class of 40 pupils with the same recipe.\n3. Write down in five steps how the sandwich is made. Begin with \"Wash\".\nAnswers:\n1. For example bread, groundnuts, banana, avocado and water\n2. 80 slices = 4 loaves; 20 eggs; 80 tomato slices ÷ 5 = 16 tomatoes",
+   "figures": [
+    {
+     "n": 1,
+     "title": "The layers of the sandwich",
+     "alt": "Layers drawn apart. From the bottom: bread, margarine, slices of egg, slices of cucumber, slices of tomato, bread. Beside each layer stands its class of food."
+    }
+   ],
+   "care": "Read this first: Ask about allergies. Boil eggs shortly before the lesson; not over two hours outside a refrigerator, one hour on a very hot day. Only you cut. Wash hands and vegetables. Who fasts or may not eat something helps and loses no marks."
+  },
+  {
+   "id": "p6-home-economics-3-10",
+   "term": 3,
+   "week": 10,
+   "topic": "Meal Planning",
+   "subtopic": "A menu for a week and wise use of leftovers",
+   "minutes": 40,
+   "covers": [
+    "Meal Planning for Healthy Living"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. judge a weekly menu with four questions\n2. complete a menu for a week\n3. use leftovers safely\n4. say what we have learnt about healthy living this year",
+   "materials": "Figure 1, seven slips with days, notebooks, pencils.",
+   "previous_knowledge": "Pupils can plan a day, shop wisely and think of different people at the table.",
+   "introduction": "Seven pupils stand in a row, each holds the slip of a day. Go along and ask, \"What was for supper?\" All have been told to answer, \"Rice!\" By Thursday the class groans. \"What is wrong with this week? Rice is a good food!\"",
+   "presentation": "Step 1: A week in one table. Draw Figure 1 on the board. It is the supper menu of the Ekanem family. Read it aloud like a restaurant card.\n\nStep 2: Four test questions. Write them and let groups test the menu.\nDoes the same carbohydrate food come on two days one after the other? (No.)\nIs there a protein food every day, and does it change? (Yes: beans, fish, egg, groundnuts, beans again, chicken, fish again.)\nIs there a vegetable or fruit every day? (Yes.)\nIs something cooked that uses food from the day before? (Tuesday's leftover vegetable goes into Wednesday's sauce.)\nAsk, \"On which day would you serve the most expensive dish, and why?\" (For example on Saturday, when all are at home.)\n\nStep 3: Leftovers are not rubbish, but they are not harmless. Germs grow quickly in food that stands warm. Teach four rules. Cool it quickly in a flat, covered dish. Put it into a refrigerator within two hours, if there is one. Without a refrigerator cook only as much as will be eaten. Heat leftovers once only, until they steam all through. Food that smells, looks slimy or has mould is thrown away, all of it, and never tasted. Rice or beans that stood in a warm kitchen all night are not safe, even if they smell good.\n\nStep 4: From old to new. How can safe leftovers become a new dish? Boiled yam: fried slices with egg. Rice: with vegetables and egg in the pan. Bread that is dry but not mouldy: toasted. Fish without bones: in a sauce. Pupils add an idea from home.\n\nStep 5: Plan your own week. In groups of four pupils plan lunches for five school days, for foods that can be carried and stay safe until noon, for example bread, roasted groundnuts, bananas, oranges, coconut, or maize that was boiled the same morning. Food with egg, fish, meat, rice or beans does not stay safe in a warm bag. They test their plan with the first three questions. Two groups write theirs on the board.\n\nBoard summary:\nA menu for a week\nTest questions:\n1. Does the carbohydrate food change from day to day?\n2. Is there protein every day?\n3. Is there a vegetable or fruit every day?\n4. Do we use what is left over?\nLeftovers:\nCool quickly, cover, refrigerator within two hours.\nNo refrigerator: cook only what we eat.\nHeat once, until it steams all through.\nSmell, slime or mould: throw all of it away, do not taste.\nWarm rice or beans that stood all night are not safe.\nA plan saves money, time and food and keeps the family healthy.",
+   "evaluation": "1. What is wrong with rice for supper on seven days?\n2. Look at Figure 1. On which days is there fish?\n3. How often may leftovers be heated?\n4. The soup stood on the warm table all night and smells good. What do you do?\n5. What do you do with bread that has a spot of mould?\n6. Name two foods for school that stay safe until noon.\nAnswers:\n1. There is no variety, and the body needs other foods too\n2. On Tuesday and Sunday\n3. Once\n4. Throw it away, because germs may have grown\n5. Throw all of it away, because the mould goes deeper than we see\n6. For example bananas, oranges, roasted groundnuts, coconut, bread",
+   "conclusion": "Close the year. Each table draws one of the three parts, healthy home, sewing or meals, and says in half a minute what every family should know about it. Thank the class for the bags, buttons and sandwiches.",
+   "assignment": "1. Plan suppers for your family for one week together with an adult and test them with the four questions.\n2. Use one leftover at home in a safe way with an adult's help. Write what it became.\n3. Choose the three things from this year that you will really do in the holidays. Write them as promises: \"I will ...\"\nAnswers:\nAll three are pupils' own work.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Suppers of the Ekanem family for one week",
+     "alt": "A table. Monday: yam pottage with beans, orange. Tuesday: jollof rice with fish, green vegetable. Wednesday: boiled plantain, egg sauce, vegetable in the sauce. Thursday: tuwo with groundnut soup, okra. Friday: sweet potato with beans, banana. Saturday: rice with chicken stew, cabbage salad. Sunday: eba with fish soup, green leaves."
+    }
+   ],
+   "care": "Read this first: Do not taste old food in class and do not bring spoiled food. Speak kindly: some families have no refrigerator or little food."
+  }
+ ]
+}

@@ -1,0 +1,830 @@
+{
+ "level": "Primary 6",
+ "subject": "Computer Studies",
+ "names": [
+  "Computer Studies",
+  "Information Technology",
+  "Information Technology (IT)",
+  "ICT",
+  "IT",
+  "Computer Science",
+  "Computer",
+  "Computer Studies (ICT)",
+  "Computer Studies/ICT",
+  "Information and Communication Technology",
+  "Computer & IT",
+  "Computer Education"
+ ],
+ "notes": [
+  {
+   "id": "p6-computer-studies-1-01",
+   "term": 1,
+   "week": 1,
+   "topic": "Learning Word Processing",
+   "subtopic": "Why we write with a word processor",
+   "minutes": 40,
+   "covers": [
+    "Learning Word Processing With the Computer"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. say what a word processor and a document are\n2. compare writing with a pen, a typewriter and a word processor\n3. work out how much time a word processor saves for many copies",
+   "materials": "A letter of four sentences on paper, the same letter on eight strips of paper, sticky tape or pins, chalk, Figure 1.",
+   "previous_knowledge": "Pupils know application software and the commands cut, copy, paste and undo.",
+   "introduction": "Hold up a letter written in ink. \"The head has read it and wants three changes: another date, one sentence less, and the last sentence first.\" Ask, \"What must I do?\" Write it all again. Then pin the same letter on strips to the board and make the three changes in half a minute. \"The strips behave like a word processor.\"",
+   "presentation": "Step 1: Meaning. \"A word processor is a program with which we type, change, arrange, save and print texts. The text that we make with it is called a document.\" Let pupils name documents: a letter, a story, a report, a programme for a wedding, a list of players, a notice.\nStep 2: Three tools. Draw Figure 1 on the board. Explain the typewriter: a machine with keys that prints each letter on the paper at once. Go down the lines of the table and ask for the reason each time. \"A mistake?\" With the pen we cross it out. On the typewriter we paint it over or begin again. In the word processor we delete it, and nobody sees it. \"Twenty copies?\" Only the third column can do it with one order. \"And when there is no light?\" Now the pen wins. So we still learn good handwriting.\nStep 3: Who uses it? Pupils think of people and their documents: a secretary types letters, a teacher a test, a pastor or an imam a programme, a trader a price list, a writer a book, a pupil a report on goats. Pairs find two more.\nStep 4: Work out the time. \"A school wants to invite the parents of 30 pupils. One letter by hand takes 8 minutes.\" 30 × 8 = 240 minutes, and 240 ÷ 60 = 4 hours. \"With a word processor we type the letter once in 15 minutes. The printer needs 3 minutes for 30 pages.\" 15 + 3 = 18 minutes. \"How much time do we save?\" 240 − 18 = 222 minutes, that is 3 hours 42 minutes. Ask, \"What if we need only one short note?\" Then the pen is quicker.\nStep 5: What it does not do. \"Does the program think out the letter?\" It helps with spelling and order, but what we want to say must come from our own head. Read two sentences: \"Pls cme tmrw\" and \"Please come tomorrow at 9 o'clock to the school hall.\" Both can be typed. Only the second is a good message. Groups plan three sentences for an invitation to a school play: What? When? Where? They keep the paper for the next lessons.\nBoard summary:\nA word processor is a program with which we type, change, arrange, save and print texts.\nA document is a text made with it: letter, story, report, notice.\nIts strong sides:\n1. Mistakes can be corrected without a trace.\n2. Sentences can be moved.\n3. The text can be saved and used again.\n4. Many copies are printed quickly.\nA pen is better for a short note and when there is no light.\n30 letters by hand: 30 × 8 = 240 minutes = 4 hours\nWith a word processor: 15 + 3 = 18 minutes\nThe good ideas must come from us.",
+   "evaluation": "1. What is a word processor?\n2. What is a document? Give two examples.\n3. Name three things that a word processor does better than a pen.\n4. When is a pen better?\n5. One letter by hand takes 6 minutes. How long do 20 letters take?\n6. The same letter is typed in 12 minutes, and 20 copies are printed in 2 minutes. How much time is saved?\nAnswers:\n1. A program with which we type, change, arrange, save and print texts\n2. A text made with a word processor, for example a letter and a story\n3. Any three: correct without a trace, move sentences, save and use again, print many copies\n4. For a short note and when there is no light\n5. 20 × 6 = 120 minutes = 2 hours\n6. 120 − 14 = 106 minutes",
+   "conclusion": "Name a job, and pupils call \"Pen!\" or \"Program!\": a shopping list, 40 invitations, a signature, a story that will be changed often, a note on the door. They give a reason for each.",
+   "assignment": "1. Ask an adult which documents he or she needs at work. Write three.\n2. A hand-written programme takes 10 minutes. How many hours do 24 programmes take?\n3. Write the invitation of your group in clean sentences.\nAnswers:\n1. Pupil's own answer\n2. 24 × 10 = 240 minutes = 4 hours\n3. Pupil's own work; it tells what, when and where",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Pen, typewriter and word processor",
+     "alt": "A table. A mistake: cross it out; paint over it; delete, no trace. Move a sentence: write it anew; type it anew; cut and paste. 20 copies: write 20 times; type again and again; print 20 pages. Keep it: on paper; on paper; as a file and on paper. Without light: yes; yes; only with a battery."
+    }
+   ]
+  },
+  {
+   "id": "p6-computer-studies-1-02",
+   "term": 1,
+   "week": 2,
+   "topic": "Learning Word Processing",
+   "subtopic": "The window of the word processor",
+   "minutes": 40,
+   "covers": [
+    "Learning Word Processing With the Computer"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. name seven parts of the window of a word processor\n2. say what each part is for\n3. choose the right tab for a command",
+   "materials": "A large sheet as \"page\", cards with the names of the parts, a pencil as cursor, chalk, Figure 1.",
+   "previous_knowledge": "Pupils know the parts of a window and what a word processor does.",
+   "introduction": "Play \"Kitchen\". \"Where do I find the salt? Where do the spoons lie?\" In our own kitchen we find everything with closed eyes, in a strange one we search. \"Today we learn the kitchen of the word processor, so that we do not search for ten minutes for one button.\"",
+   "presentation": "Step 1: Open it. Start button, name of the program, new empty document. On many computers a double-click on the icon is enough. Word processors come from different makers and do not all look the same, but the parts have the same work.\nStep 2: The parts. Draw Figure 1 on the board. Point and explain.\nTitle bar: it shows the name of the document.\nTabs: words such as File, Home, Insert. Each one opens another row of buttons.\nTool buttons: small pictures for quick commands, for example B for thick letters.\nRuler: it shows how wide the text is.\nPage: the white sheet for the text.\nMargin: the empty edge round the text. \"Why do we leave an edge?\" For holding, for holes, and because it looks calm.\nCursor: the thin blinking line. The next letter comes there.\nScroll bar: it moves a long text up and down.\nStatus bar: it tells the number of the page and of the words.\nStep 3: Cursor or pointer? Many mix them up. \"The pointer follows the mouse. In the text it looks like a big I. The cursor blinks and stays where I have clicked.\" Show it at the large sheet: move your finger (pointer), tap, and stick the pencil there (cursor). Ask a pupil to put the cursor before the third word, and another to put it at the end of the line.\nStep 4: Which tab? \"File is for the whole document: new, open, save, print. Home is for the look of the text: thick letters, size, place on the line. Insert is for things that we put in: picture, table, page number.\" Call out jobs, and the class calls the tab: print the letter (File), make the heading larger (Home), put in a table (Insert), open the story of yesterday (File), put in a photo (Insert), move the heading to the middle (Home).\nStep 5: Build the window. Nine pupils get cards and go to their place at the large sheet on the board. The class checks. Then each says one sentence: \"I am the status bar. I count your words.\" Those with a computer find the parts on the screen, one pair after the other, and type only their first names.\nBoard summary:\nThe window of a word processor\nTitle bar: name of the document\nTabs: File, Home, Insert; each opens a row of buttons\nTool buttons: quick commands\nRuler: how wide the text is\nPage: the sheet for the text\nMargin: the empty edge round the text\nCursor: the blinking line where the next letter comes\nScroll bar: moves a long text\nStatus bar: number of the page and of the words\nFile: new, open, save, print. Home: the look of the text. Insert: picture, table\nThe pointer follows the mouse. The cursor stays where I clicked.",
+   "evaluation": "1. Which part shows the name of the document?\n2. What is the cursor?\n3. What is the margin?\n4. Which tab do we need to put in a picture?\n5. Where can we read how many words we have written?\n6. What is the difference between pointer and cursor?\nAnswers:\n1. The title bar\n2. The blinking line where the next letter comes\n3. The empty edge round the text\n4. Insert\n5. In the status bar\n6. The pointer follows the mouse; the cursor stays where we clicked and shows where the next letter comes",
+   "conclusion": "Riddles: \"I blink and wait for you.\" (Cursor.) \"I am white and always round the text.\" (Margin.) \"I know how many words you wrote.\" (Status bar.) \"I open a row of buttons.\" (Tab.) Pupils make one more riddle.",
+   "assignment": "1. Draw the window and write at least six parts from memory. Then compare with your notes.\n2. Write the tab for: save, number the pages, make letters thick, print.\n3. Why does nearly every printed page have a margin? Write two reasons.\nAnswers:\n1. As in Figure 1\n2. File, Insert, Home, File\n3. For example: we hold the page there, holes can be made, the text looks clear",
+   "figures": [
+    {
+     "n": 1,
+     "title": "The window of a word processor",
+     "alt": "A window with the title bar at the top, the tabs File, Home and Insert, a row of tool buttons, the ruler, the white page with its margin, the blinking cursor in the text, the scroll bar at the right and the status bar with page and number of words at the bottom."
+    }
+   ]
+  },
+  {
+   "id": "p6-computer-studies-1-03",
+   "term": 1,
+   "week": 3,
+   "topic": "Learning Word Processing",
+   "subtopic": "Typing a text: word wrap, Enter and spaces",
+   "minutes": 40,
+   "covers": [
+    "Learning Word Processing With the Computer"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. explain what word wrap is\n2. use Enter, Shift and the space bar in the right place when typing\n3. type or write a short text without mistakes in the spaces",
+   "materials": "Paper keyboards, two strips of card, one wide and one narrow, chalk, Figure 1.",
+   "previous_knowledge": "Pupils know the window, the cursor and the paper keyboard.",
+   "introduction": "Write a sentence on the board and run into the edge. \"The board is at its end, but my sentence is not. What do I do?\" Go to the next line. \"In your exercise book your eyes tell you. In the word processor nobody has to look. Let us see why.\"",
+   "presentation": "Step 1: Word wrap. \"When a line is full, the program puts the next word on a new line by itself. This is called word wrap.\" Draw Figure 1 on the board. It shows the same 13 words on a wide page and on a narrow page. Ask, \"How many lines are there on the left?\" (3.) \"And on the right?\" (5.) \"Did somebody press Enter?\" No. If the page becomes narrower, the program breaks the lines anew.\nStep 2: When do we press Enter? \"Only when a new paragraph begins, after a heading, and in a list. Whoever presses Enter at the end of every line gets a torn text as soon as one word is added.\" Show it on the board: write four short lines, put one long word into the first line, and let pupils see how the line runs over.\nStep 3: Spaces. Teach four rules and let pupils say them with clapping.\nOne space between two words, not two.\nNo space before a full stop, comma, question mark.\nOne space after them.\nNo spaces to push a word into the middle of the line. For that there is a command.\nWrite wrong lines, and pupils correct them: \"We went home ,then we ate .\" becomes \"We went home, then we ate.\"\nStep 4: Capital letters and signs. Hold Shift and press the letter: A. Hold Shift and press the key with the slash: ? on many keyboards. Caps Lock is only for whole words in capitals. \"WE DO NOT TYPE EVERYTHING LIKE THIS. IT LOOKS LIKE SHOUTING AND IS HARD TO READ.\"\nStep 5: Practice. Dictate the text, and pupils tap it on their paper keyboards and at the same time say every special key aloud: \"Shift O, u, r, space ...\" The text: \"Our class has planted twelve orange trees. Every morning two pupils bring water.\" Then a new paragraph: \"Enter! The goats must stay outside.\" Pairs change after each sentence. At a computer, each pair types these three sentences and reads the number of words in the status bar: 13 + 5 = 18.\nStep 6: Check it. \"Good writers read their text once more from the beginning.\" Partners look for: two spaces, a missing full stop, a small letter at the beginning of a sentence.\nBoard summary:\nWord wrap: when a line is full, the program puts the next word on a new line by itself.\nEnter: only for a new paragraph, after a heading, in a list\nSpaces:\n1. one between two words\n2. none before . , ? !\n3. one after . , ? !\n4. never to push a word into the middle\nShift + letter: capital letter\nCaps Lock: only for whole words in capitals\nA wrong line: We went home ,then we ate .\nThe right line: We went home, then we ate.\nAt the end I read my text once more.",
+   "evaluation": "1. What is word wrap?\n2. Name two places where we press Enter.\n3. Correct: \"Musa ,Ada and Ife came late .\"\n4. How do we type a capital B?\n5. Why do we not press Enter at the end of every line?\n6. How many spaces stand between two words?\nAnswers:\n1. The program puts the next word on a new line by itself when a line is full\n2. Any two: for a new paragraph, after a heading, in a list\n3. \"Musa, Ada and Ife came late.\"\n4. Hold Shift and press b\n5. The text is torn when words are added or the page gets narrower\n6. One",
+   "conclusion": "You are the text, pupils are the keys. Read slowly, \"Good morning comma dear parents full stop new paragraph\". The class calls \"space\", \"Shift\" and \"Enter\" at the right places.",
+   "assignment": "1. Write the text as it should be: \"the rain came at noon .we ran home , but Uche stayed .\"\n2. Write five lines about your way to school and mark with a red line where you would press Enter.\n3. Practise ten minutes on the paper keyboard with the sentence \"Every morning two pupils bring water.\"\nAnswers:\n1. \"The rain came at noon. We ran home, but Uche stayed.\"\n2. Red lines only at the end of a paragraph and after a heading\n3. Pupil's own work",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Word wrap: the same text on two pages",
+     "alt": "The same text of 13 words on a wide page in 3 lines and on a narrow page in 5 lines. Below: nobody pressed Enter, the program breaks the lines."
+    }
+   ]
+  },
+  {
+   "id": "p6-computer-studies-1-04",
+   "term": 1,
+   "week": 4,
+   "topic": "Learning Word Processing",
+   "subtopic": "Saving, opening, and the difference between Save and Save As",
+   "minutes": 40,
+   "covers": [
+    "Learning Word Processing With the Computer"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. save a document with a good name in the right place\n2. tell the difference between Save and Save As\n3. say which files exist after some steps",
+   "materials": "Three sheets of paper, a folder of carton, slips with file names, chalk, Figure 1.",
+   "previous_knowledge": "Pupils know files, folders, good names and backups.",
+   "introduction": "Tell the story. \"Rukayat wrote an invitation for Class 4. It was a good one, so she opened it again, changed the 4 into a 5 and clicked Save. The next day the teacher of Class 4 asked for his invitation. It was gone.\" Ask, \"Where did it go?\" Let pupils guess. We shall find out.",
+   "presentation": "Step 1: The first Save. \"After the first two sentences we save, not at the end.\" Click File, then Save. The program asks two questions: Where? (the place, a folder) and What is it called? (the name). Then we click Save. Good names tell what is inside: invitation-play-class4. Not: doc1, new, aaa.\nStep 2: Save again. \"The next time the program knows place and name, so it asks nothing. The new text is written over the old one.\" A short way is Ctrl and S together. When do we do this? After each paragraph, and before we stand up. Ask, \"The light goes off. We saved five minutes ago. What is lost?\" The work of the last five minutes.\nStep 3: Save As. Draw Figure 1 on the board. \"Save As means: save it under another name or in another place. The old file stays as it was, and a new one is made.\" Return to Rukayat. What should she have done? Open invitation-class4, choose Save As, name it invitation-class5, and then change the number. Now there are two files.\nStep 4: Play it with paper. Sheet 1 is the file \"invitation-class4\" and lies in the carton folder. A pupil copies the text on sheet 2, which is the open document. Case A: he changes 4 into 5 and calls \"Save!\" Sheet 1 is thrown away, and sheet 2 takes its place. Case B: he calls \"Save As, invitation-class5!\" Sheet 2 goes in beside sheet 1. The class counts the files after each case: 1 and 2.\nStep 5: Which files are there? Pairs solve it. \"Ife types a story and saves it as goat-story. She writes one more page and clicks Save. Then she clicks Save As and types goat-story-short, and takes out half of the text. She clicks Save.\" Two files: goat-story with the long text and goat-story-short with the short text.\nStep 6: Close and open. File, Close. \"If the program asks, Do you want to save the changes? we read it and do not just click.\" To open: File, Open, choose the folder, choose the name. If we do not find it, we look in the right folder first, and then search by the name.\nBoard summary:\nThe first Save asks: Where? (folder) and What name?\nGood name: invitation-play-class4\nSave again: writes the new text over the old one (Ctrl + S)\nSave As: makes a new file with another name or in another place. The old file stays.\nUse Save As when you want to keep the old document.\nRukayat: open invitation-class4, Save As invitation-class5, then change\nSave after each paragraph and before you stand up.\nOpen: File, Open, folder, name\nBefore closing, read the question \"Save the changes?\"",
+   "evaluation": "1. Which two questions does the program ask at the first Save?\n2. What happens to the old text when we click Save again?\n3. What does Save As do?\n4. Sule opens letter-uncle, chooses Save As with the name letter-aunt and changes the text. Which files are there?\n5. Which name is better: \"work\" or \"report-rain-may\"? Why?\n6. When should we save?\nAnswers:\n1. Where, and what name\n2. The new text is written over it\n3. It makes a new file with another name or in another place; the old one stays\n4. letter-uncle (unchanged) and letter-aunt\n5. \"report-rain-may\", because it tells what is inside\n6. After the first sentences, after each paragraph, before we stand up",
+   "conclusion": "Call cases, and pupils raise one hand for Save and two hands for Save As: \"I wrote one more sentence.\" \"I want the same letter for another uncle, and I want to keep the first.\" \"I want a copy on the flash drive.\" \"Lunch time!\"",
+   "assignment": "1. Explain in two sentences why the invitation of Class 4 was gone.\n2. Write good names for: a poem about rain, a list of the football team, a letter to the head.\n3. Bola saves \"farm\", clicks Save As \"farm2\", then Save As \"farm3\". How many files are there?\nAnswers:\n1. Rukayat used Save. The new text was written over the old one.\n2. For example poem-rain, list-football-team, letter-head-teacher\n3. Three",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Save and Save As",
+     "alt": "Above, Save: the file invitation-class4 with the words Class 4 becomes invitation-class4 with the words Class 5; the old text is gone. Below, Save As: the file invitation-class4 stays as it was, and beside it there is a new file invitation-class5."
+    }
+   ]
+  },
+  {
+   "id": "p6-computer-studies-1-05",
+   "term": 1,
+   "week": 5,
+   "topic": "Learning Word Processing",
+   "subtopic": "Correcting: spelling checker, find and replace",
+   "minutes": 40,
+   "covers": [
+    "Learning Word Processing With the Computer"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. say what the wavy lines under words mean\n2. find mistakes that the spelling checker does not see\n3. use Find and Replace with care",
+   "materials": "A text with four mistakes on the board, a list of right words as \"dictionary\", chalk, Figure 1.",
+   "previous_knowledge": "Pupils know Backspace, Delete, undo and good typing.",
+   "introduction": "Write \"Their are too goats in the gardin\" on the board. Ask, \"How many mistakes do you see?\" (Three: There, two, garden.) \"I know somebody who will find only one of them. He is very quick and he never sleeps, but he does not understand what he reads.\"",
+   "presentation": "Step 1: The helper with the red line. \"The word processor compares each word with a list of words. If a word is not on the list, it gets a red wavy line. This is the spelling checker.\" When we click on the word with the right button, it offers some words. We choose. We do not simply take the first one. \"Is every red word wrong?\" No. Names such as Chukwuemeka or Oluwaseun, names of villages and words like akara may not be on the list, although they are right. Newer programs also mark a word that does not seem to fit its place, often with a blue line. They are not always right.\nStep 2: What it does not see. Draw Figure 1 on the board. The text is: \"We went to the markit. Their we bougt too yams.\" Red lines are under markit and bougt. \"Which mistakes are left?\" Their must be There, too must be two. \"Why did the program not mark them?\" Both words exist, so they are on the list. They only stand in the wrong place. There are 4 mistakes, the checker finds 2, our eyes find the other 2. The right text: \"We went to the market. There we bought two yams.\"\nStep 3: Be the checker. One group gets the list of right words and is the program: it looks only whether a word is on the list. The other groups give words: school (yes), teecher (no), form (yes). \"But the pupil meant from!\" The program cannot know it.\nStep 4: Find. \"In a long text we look for a word with Find. We type the word, and the program shows every place.\" Ctrl and F is a short way on many computers.\nStep 5: Replace. \"In the whole story the girl must be called Halima and not Hauwa. The name comes 15 times.\" With Replace we type the old word and the new word, and the program changes all. A trap: we replace \"he\" with \"she\" everywhere. What happens to the word \"the\"? In \"the\" stands \"he\", so it becomes \"tshe\"! Write it and laugh. So we choose \"whole words only\", or we go from place to place and say yes or no each time. If something goes wrong: Undo.\nStep 6: Read aloud. The best check is the last one. Partners read their invitation of the first week aloud to each other, slowly. Ears notice what eyes jump over.\nBoard summary:\nSpelling checker: a red wavy line means that the word is not on the list of the program.\nNames may be right and still have a red line.\nThe checker does not see right words in the wrong place: their and there, too and two, form and from.\nWe went to the markit. Their we bougt too yams.\n4 mistakes: the checker finds 2, we find 2.\nWe went to the market. There we bought two yams.\nFind: shows every place of a word\nReplace: puts a new word in the place of the old one\nTake care: \"he\" is also in \"the\". Choose whole words only.\nThe best check: read the text aloud.",
+   "evaluation": "1. What does a red wavy line mean?\n2. Give one word that is right but may get a red line.\n3. Find the mistakes: \"I will meat you at the brige.\"\n4. Which of these two mistakes does the checker find?\n5. What does Replace do?\n6. Why is it dangerous to replace \"is\" with \"was\" everywhere?\nAnswers:\n1. The word is not on the list of the program\n2. For example a name or akara\n3. meat must be meet; brige must be bridge\n4. brige, because it is not a word; meat is a word\n5. It puts a new word in the place of the old one, everywhere if we want\n6. \"is\" is also inside other words: \"this\" becomes \"thwas\"",
+   "conclusion": "Return to the sentence of the beginning. The class says which word the quick helper marks (gardin) and which two it does not (Their, too). Then all read the right sentence aloud: \"There are two goats in the garden.\"",
+   "assignment": "1. Correct: \"Last weak we past the river. Hour bus was sloww.\" Underline the mistake that the checker finds.\n2. Write a sentence with one mistake that a checker does not see. Your neighbour looks for it.\n3. The word \"cat\" is replaced by \"dog\" everywhere. What becomes of \"catch\"?\nAnswers:\n1. \"Last week we passed the river. Our bus was slow.\" The checker finds sloww.\n2. Pupil's own answer\n3. \"dogch\"",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Which mistakes does the checker find?",
+     "alt": "The text: We went to the markit. Their we bougt too yams. Under markit and bougt is a red wavy line. Round Their and too is a broken frame, because only we find these mistakes. Below stands the right text: We went to the market. There we bought two yams."
+    }
+   ]
+  },
+  {
+   "id": "p6-computer-studies-1-06",
+   "term": 1,
+   "week": 6,
+   "topic": "Learning Word Processing",
+   "subtopic": "The look of letters: font, size, bold, italic, underline",
+   "minutes": 40,
+   "covers": [
+    "Learning Word Processing With the Computer"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. mark words and change their look with five commands\n2. choose the right look for a heading, an important word and a normal text\n3. judge whether a page is easy to read",
+   "materials": "Chalk in two colours, two notices on paper, one plain and one with too many colours, Figure 1.",
+   "previous_knowledge": "Pupils can mark words, and know the tabs of the word processor.",
+   "introduction": "Say the sentence \"Bring your lunch on Friday\" three times: softly, normally, and with force on \"Friday\". Ask, \"What did my voice do?\" It showed what is important. \"On paper nobody hears my voice. How can letters speak loudly or softly?\"",
+   "presentation": "Step 1: First mark, then command. \"The program must know which words we mean. We drag over the words, or double-click for one word. Then we click the button.\" If we forget to mark, nothing changes in the old text.\nStep 2: Five commands. Draw Figure 1 on the board and write each line as it looks.\nFont: the kind of the letters. Some are plain, some have small feet, some look like handwriting.\nSize: a normal text has size 12, a heading perhaps 18, a poster 60 and more.\nBold, the button B: thick letters.\nItalic, the button I: slanting letters.\nUnderline, the button U: a line under the word.\nThere is also colour for the letters. The same button takes the look away again.\nStep 3: What for? Ask and collect. Heading: large and bold. Important word: bold. The name of a book or a word from another language: italic, for example the word akara in an English text. Underline: rarely, because on a web page an underlined word looks like a link. Handwriting letters: for an invitation card, not for a report, because they are hard to read.\nStep 4: Judge two notices. Hold up the plain one and the one with too many colours. \"Which one can be read from the last row? Where do you find the date at once?\" Collect three rules: not more than two fonts, not more than two colours, dark letters on a light ground. \"If every word shouts, we hear none.\"\nStep 5: Design on paper. The text is: \"School farm day. We plant cassava on Friday, 9 o'clock. Bring a hat and water. Class 6.\" Pupils plan it first with signs at the side: B for bold, I for italic, a number for the size. Then they write it cleanly. Compare: What is large? (School farm day.) What is bold? (Friday, 9 o'clock.) At the computer, pairs type the text, mark and change it, and undo what they do not like.\nStep 6: Copy a look. Many programs have a small brush that takes the look of one word and puts it on another. \"So all headings look the same.\" A document with the same look for all headings is calm and clear.\nBoard summary:\nFirst mark the words, then give the command.\nFont: the kind of the letters\nSize: text 12, heading about 18\nB = bold (thick), I = italic (slanting), U = underline\nWhat for?\nHeading: large and bold\nImportant word: bold\nName of a book, foreign word: italic\nUnderline: rarely, it looks like a link\nRules: not more than two fonts and two colours, dark letters on a light ground\nIf every word shouts, we hear none. The same look for all headings makes a page calm.",
+   "evaluation": "1. What must we do before we click the button B?\n2. What do the buttons B, I and U do?\n3. Which size fits a normal text: 12 or 40?\n4. How would you make a heading look?\n5. Why should a page not have six colours?\n6. We marked \"Friday\" and clicked B. It should be normal again. What do we do?\nAnswers:\n1. Mark the words\n2. Bold (thick), italic (slanting), underline\n3. 12\n4. Large and bold\n5. It is hard to read, and nothing stands out\n6. Mark it and click B again (or Undo)",
+   "conclusion": "The voice game: you point to a word on the board that is bold, italic, large or small. The class reads bold words loudly, small ones softly, italic ones with the head on one side.",
+   "assignment": "1. Write a notice of three lines about a football match. Mark with B, I and a number what you would change.\n2. Look at a newspaper or a book. Which words are large, which are bold? Write two examples.\n3. Correct this rule: \"The more colours, the better the notice.\"\nAnswers:\n1. and 2. Pupil's own work\n3. For example: One or two colours are enough, or nothing stands out.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "One text in six looks",
+     "alt": "Six lines with the words School farm: normal in size 14, large in size 24, bold, italic, underlined, and in another font with small feet on the letters."
+    }
+   ]
+  },
+  {
+   "id": "p6-computer-studies-1-07",
+   "term": 1,
+   "week": 7,
+   "topic": "Learning Word Processing",
+   "subtopic": "Paragraphs, places on the line and lists",
+   "minutes": 40,
+   "covers": [
+    "Learning Word Processing With the Computer"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. name the four ways to place a text between the margins\n2. choose between a list with points and a list with numbers\n3. break a long text into paragraphs",
+   "materials": "A rope, chalk, ruler, a long text on the board without paragraphs, Figure 1 and Figure 2.",
+   "previous_knowledge": "Pupils know Enter, word wrap and the look of letters.",
+   "introduction": "Read an instruction in one breath: \"For the soup wash the vegetables cut the onions heat the oil add the tomatoes stir and serve.\" \"How many things must I do?\" Nobody is sure. \"The words were right. Only the order on the page was missing.\"",
+   "presentation": "Step 1: Paragraphs. \"A paragraph is a group of sentences about one thought. We begin it with Enter.\" Put the text on the board: \"Our school has a farm. We grow maize and beans. On Fridays there is sport. Class 6 plays football.\" Ask where a new thought begins. (Before \"On Fridays\".) Mark it. Between paragraphs a little space helps the eye.\nStep 2: Four places. Draw Figure 1 on the board. The place of the lines between the margins is called alignment.\nLeft: all lines begin at the left edge. This is good for most texts.\nCentre: each line stands in the middle. Good for headings and invitations.\nRight: all lines end at the right edge. Good for a date or an address.\nJustified: both edges are straight, as in many newspapers.\nAct it. Two pupils hold the rope as the left margin, two as the right one. Five pupils stand one behind the other with arms stretched to the side, some wide, some half: they are the lines. They touch the left rope, stand in the middle, then touch the right rope.\nStep 3: Two lists. Draw Figure 2 on the board. \"When the order does not matter, we take points. When the order matters, we take numbers.\" Things for the trip: hat, water, lunch, pencil. (Points.) How to plant a seed: 1 make a hole, 2 put in the seed, 3 cover it, 4 water it. (Numbers.) Ask, \"What happens if we change lines 2 and 3?\" The seed lies on top. The program writes the points or the next number by itself when we press Enter.\nStep 4: Choose. Pupils show dots with the fingers or call \"Numbers!\" The names of the team (points). The steps for washing hands (numbers). The way to the clinic (numbers). Fruits that we like (points). The winners of the race (numbers).\nStep 5: Repair the soup. Pairs write the instruction from the beginning as a list with numbers: heading in the middle, then 1 wash the vegetables, 2 cut the onions, 3 heat the oil, 4 add the tomatoes, 5 stir, 6 serve. \"How many things must I do?\" Now everybody knows: six. At the computer: type the lines, mark them, click the button with 1, 2, 3.\nBoard summary:\nParagraph: sentences about one thought. A new one begins with Enter.\nAlignment (place between the margins):\nleft: most texts\ncentre: headings, invitations\nright: date, address\njustified: both edges straight, as in newspapers\nList with points: the order does not matter (hat, water, lunch, pencil)\nList with numbers: the order matters\nHow to plant a seed\n1. Make a hole. 2. Put in the seed. 3. Cover it. 4. Water it.\nNever push words with the space bar. Use the commands.",
+   "evaluation": "1. What is a paragraph?\n2. Name the four kinds of alignment.\n3. Which alignment do we use for a heading?\n4. Points or numbers? (a) things in my bag (b) how to cook rice\n5. What does justified mean?\n6. Why should we not use the space bar to bring a heading into the middle?\nAnswers:\n1. A group of sentences about one thought\n2. Left, centre, right, justified\n3. Centre (left is also possible)\n4. (a) points (b) numbers\n5. Both edges of the text are straight\n6. It is never exact and moves when the size changes; the command does it right",
+   "conclusion": "Pupils stand up. Call \"Left\", \"Centre\", \"Right\", \"Justified\", and they lean to the left, stand straight, lean to the right, stretch both arms out. Then call a text: \"Heading!\" \"Date!\" \"Story!\"",
+   "assignment": "1. Write how to clean a keyboard as a list with numbers. Use at least four steps.\n2. Write a list with points: five things in our classroom.\n3. Divide into two paragraphs: \"Goats eat many plants. They climb well. Fish live in water. They breathe with gills.\"\nAnswers:\n1. For example 1 shut down, 2 turn the keyboard over and tap softly, 3 brush between the keys, 4 wipe it with a dry cloth\n2. Pupil's own answer\n3. New paragraph before \"Fish live in water.\"",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Four kinds of alignment",
+     "alt": "Four small pages with lines between two broken margin lines. Left: all lines begin at the left margin. Centre: each line stands in the middle. Right: all lines end at the right margin. Justified: the lines reach from margin to margin, only the last one is short."
+    },
+    {
+     "n": 2,
+     "title": "A list with points and a list with numbers",
+     "alt": "Left a list with points, For the trip: hat, water, lunch, pencil. Right a list with numbers, How to plant a seed: 1 make a hole, 2 put in the seed, 3 cover it, 4 water it."
+    }
+   ]
+  },
+  {
+   "id": "p6-computer-studies-1-08",
+   "term": 1,
+   "week": 8,
+   "topic": "Learning Word Processing",
+   "subtopic": "A letter for three farmers",
+   "minutes": 40,
+   "covers": [
+    "Learning Word Processing With the Computer"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. put the parts of a formal letter in the right place\n2. say which command brings each part to its place\n3. use one letter for several receivers",
+   "materials": "Paper, ruler, eight strips with the parts of a letter, chalk, Figure 1.",
+   "previous_knowledge": "Pupils know letters from English lessons, alignment and Save As.",
+   "introduction": "Mix the eight strips of a letter on the table: date, greeting, name and so on. A pupil reads them as they lie: \"Yours faithfully, 14 May, Dear Sir, we thank you ...\". Everybody laughs. \"All parts are there. What is missing?\" The order.",
+   "presentation": "Step 1: The plan. \"Class 6 wants to visit a farm. We write to a farmer whom we do not know well. So it is a formal letter.\" Ask what must be in it: who we are, what we want, when, how many pupils, a thank you.\nStep 2: Parts and places. Draw Figure 1 on the board. Let pupils bring the strips in order, and add the command each time.\n1 Address of the school and the date: at the right side.\n2 Address of the receiver: left.\n3 Greeting: Dear Sir, or Dear Madam, left. Then Enter. (If we write the name, for example Dear Mr Musa, the letter ends with Yours sincerely.)\n4 Heading: what the letter is about, in the centre, bold.\n5 The text: left, two or three paragraphs.\n6 The end: Yours faithfully, with free lines for the signature, then the name and the class.\nIn the program some people put all parts at the left side. This is also right today, if the whole letter does it in the same way.\nStep 3: Write it. Do the text together. \"We are 32 pupils of Class 6 of Hilltop Primary School. In our science lessons we learn about farm animals. May we visit your farm on Thursday, 21 May, from 9 to 11 o'clock? Two teachers will come with us. We shall not enter the pens and shall not feed the animals without your permission. We thank you and hope for your answer.\" Pupils copy it as a letter on a plain page, with a ruler for the margins.\nStep 4: One letter, three farmers. \"Three farms are near. Must we write three letters?\" No. The text stays, only the address, the greeting and perhaps the date change. \"How do we do it without losing the first letter?\" Save As, with a new name: letter-farm-musa, letter-farm-okoro, letter-farm-ajayi. Work out: typing the first letter takes 20 minutes, each change 3 minutes. 20 + 3 + 3 = 26 minutes. Three letters typed anew would take 3 × 20 = 60 minutes.\nStep 5: The dangerous rest. \"What can go wrong when we change an old letter?\" Dear Mr Musa, but the address of Mr Okoro! Partners check each other's letter with four questions: right name in both places? right date? spelling? signature? A letter that goes out in the name of the school is read and signed by the teacher or the head.\nBoard summary:\nA formal letter with the word processor\n1. Address of the school, date: right\n2. Address of the receiver: left\n3. Greeting: Dear Sir, or Dear Madam,\n4. Heading: centre, bold\n5. Text in paragraphs: Who are we? What do we want? When? Thank you\n6. Yours faithfully, free lines for the signature, name\nOne letter for three receivers: Save As, then change address and greeting\n20 + 3 + 3 = 26 minutes, and not 3 × 20 = 60 minutes\nCheck: name in both places, date, spelling, signature",
+   "evaluation": "1. Where does the date of our letter stand?\n2. Which command brings the heading into the middle?\n3. What does the text of our letter tell? Name three things.\n4. Why do we leave free lines before the name?\n5. We change the letter for a second farmer. Which command do we use first? Why?\n6. The first letter takes 15 minutes, each change 4 minutes. How long do four letters take?\nAnswers:\n1. At the right side, below the address of the school\n2. Centre\n3. Any three: who we are, what we want, when, how many pupils, thank you\n4. For the signature\n5. Save As, so that the first letter stays\n6. 15 + 3 × 4 = 27 minutes",
+   "conclusion": "Read three wrong letters in one sentence each, and pupils say the mistake: \"Dear Madam, Mr Okoro!\" \"We come soon.\" (No date.) \"Yours faithfully, and no name.\"",
+   "assignment": "1. Write a formal letter to a nurse. Invite her to tell your class about clean water.\n2. Mark in the letter which words you must change for another nurse.\n3. Five letters are needed. The first takes 18 minutes, each change 2 minutes. How long does it take?\nAnswers:\n1. Pupil's own work with all six parts\n2. Name, address, greeting, perhaps the date\n3. 18 + 4 × 2 = 26 minutes",
+   "figures": [
+    {
+     "n": 1,
+     "title": "The formal letter of Class 6",
+     "alt": "A letter with numbers at the side. 1 at the right: address of Hilltop Primary School and the date. 2 left: Mr Musa, Green Farm, Jos. 3 left: Dear Sir. 4 in the centre and bold: Visit of Class 6 to your farm. 5 left: the text in paragraphs. 6 left: Yours faithfully, signature, name."
+    }
+   ]
+  },
+  {
+   "id": "p6-computer-studies-1-09",
+   "term": 1,
+   "week": 9,
+   "topic": "Learning Word Processing",
+   "subtopic": "Tables: rows, columns and cells",
+   "minutes": 40,
+   "covers": [
+    "Learning Word Processing With the Computer"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. name row, column and cell of a table\n2. work out how many cells a table has\n3. plan a table for a purpose and fill it in",
+   "materials": "Ruler, pencil, chalk, Figure 1.",
+   "previous_knowledge": "Pupils have read and drawn tables in Mathematics and Science and know the tab Insert.",
+   "introduction": "Say very fast, \"On Monday Team A sweeps, Team B fetches water, on Tuesday Team B sweeps, Team C fetches water, on Wednesday Team C sweeps and Team A fetches water.\" Ask, \"What does Team C do on Tuesday?\" Few can say it. \"How should I have shown it?\"",
+   "presentation": "Step 1: The words. Draw Figure 1 on the board. A row goes from left to right, like a row of seats. A column stands upright, like a pillar. A cell is one box, where a row and a column meet. The first row often holds the headings. Ask, \"What stands in the row Tuesday, column Water?\" (Team C.) Now everybody finds it at once.\nStep 2: Insert a table. \"In the word processor we click Insert, then Table, and choose the number of columns and rows. We count the row with the headings too.\" How many cells does Figure 1 have? 4 rows and 3 columns: 4 × 3 = 12 cells.\nStep 3: Walk through a table. \"We click into the first cell and type. With the key Tab we go to the next cell. At the end of a row it goes on in the next row. When we press Tab in the last cell, many programs add a new row.\" Pupils move a finger over the table on the board and say \"Tab\" at each step. From the cell Monday to the cell Team C in the column Water on Tuesday there are 5 steps: Team A, Team B, Tuesday, Team B, Team C.\nStep 4: Change a table. A new line for Thursday? Insert a row. A new job? Insert a column. The words are too long? Make the column wider: drag its line. Headings bold, numbers at the right side of the cell, so that ones stand under ones.\nStep 5: Plan before you click. Teach three questions: What are the headings? How many rows? How many columns? Pairs plan one of these on paper with a ruler: the results of four teams in three games; a list of five pupils with birthday and favourite sport; prices of six goods in two markets. Check the first: four teams and the headings make 5 rows; team and three games make 4 columns; 5 × 4 = 20 cells. The second: 6 rows, 3 columns, 18 cells. The third: 7 rows, 3 columns, 21 cells.\nStep 6: Fill it. They write three rows with invented data. The neighbour asks one question that the table can answer. If the answer comes in five seconds, the table is good.\nBoard summary:\nA table puts information in order.\nRow: from left to right. Column: upright. Cell: one box\nThe first row holds the headings.\nInsert, Table, number of columns and rows\nNumber of cells = rows × columns: 4 × 3 = 12\nTab key: to the next cell\nPlan first:\n1. What are the headings?\n2. How many rows (with the headings)?\n3. How many columns?\nFour teams, three games: 5 rows × 4 columns = 20 cells\nNumbers stand at the right side of the cell, ones under ones.",
+   "evaluation": "1. What is a cell?\n2. Does a row go from left to right or from top to bottom?\n3. A table has 6 rows and 5 columns. How many cells has it?\n4. Which key brings us to the next cell?\n5. A table shows 8 pupils with name, age and class. How many rows and columns does it need with the headings?\n6. When is a table better than sentences?\nAnswers:\n1. One box of the table, where a row and a column meet\n2. From left to right\n3. 6 × 5 = 30\n4. The Tab key\n5. 9 rows and 3 columns\n6. When the same kind of information is given for many things or days",
+   "conclusion": "Living table: four rows of pupils with three in each. Call \"Row 2!\" \"Column 3!\" \"Cell row 4, column 1!\" and those who are meant stand up.",
+   "assignment": "1. Make a table of your lessons on three days: headings and four lessons a day. How many cells has it if the days are the columns and there is a column for the time?\n2. Measure or ask: names and shoe sizes of four people at home. Write a table.\n3. Write one question that your table answers.\nAnswers:\n1. 5 rows × 4 columns = 20 cells\n2. and 3. Pupil's own work",
+   "figures": [
+    {
+     "n": 1,
+     "title": "The parts of a table",
+     "alt": "A table with the headings Day, Sweeping, Water. Monday: Team A, Team B. Tuesday: Team B, Team C. Wednesday: Team C, Team A. The row Tuesday is coloured, the cell Team C in it is darker. Arrows show row, column and cell. 4 rows times 3 columns are 12 cells."
+    }
+   ]
+  },
+  {
+   "id": "p6-computer-studies-1-10",
+   "term": 1,
+   "week": 10,
+   "topic": "Learning Word Processing",
+   "subtopic": "Project: a page of the class newspaper",
+   "minutes": 40,
+   "covers": [
+    "Learning Word Processing With the Computer"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. plan a page with headline, columns, picture and caption\n2. check a document in the print preview\n3. work out the paper that is needed",
+   "materials": "One large sheet for each group, ruler, coloured pencils, scissors, paste or tape, chalk, Figure 1.",
+   "previous_knowledge": "Pupils know typing, saving, correcting, the look of letters, paragraphs, lists and tables.",
+   "introduction": "Say, \"Extra! Extra! Goat eats the homework of Class 6!\" Ask, \"What did I tell you in one line?\" The headline catches us. \"Today each group makes one page of our newspaper. By the end of the lesson it hangs on the wall.\"",
+   "presentation": "Step 1: How a page is built (6 minutes). Draw Figure 1 on the board. At the top the name of the newspaper, large, with the date. The headline tells the main thing in a few words. The text runs in two columns, because short lines are easy to read. A picture shows something that words cannot show. The caption is the line under the picture. At the bottom are the number of the page and the names of the writers.\nStep 2: Share the work (3 minutes). Editor: chooses and watches the time. Two writers: each writes about 40 words. Artist: draws the picture and writes the caption. Checker: spelling, names, facts. Ideas: the best goalkeeper, a new tree, a recipe, an interview with the cook, riddles.\nStep 3: Write and set (14 minutes). Writers answer five questions: Who? What? When? Where? Why? They write in columns 8 cm wide on separate paper, cut them out and put them on the large sheet. Before they paste, they move them about. \"On the computer we do the same with cut and paste.\" Groups at a computer use Insert for the picture and the command for two columns.\nStep 4: Print preview (4 minutes). \"Before we print, we look at the page as it will come out. This is the print preview: File, Print.\" What do we check? Is the text cut off at the edge? Does one line stand alone on a new page? Is the picture in the right place? Groups hold their sheet at arm's length and look at it in the same way.\nStep 5: Paper (4 minutes). \"Our newspaper has 2 pages, and 24 pupils want one.\" 24 × 2 = 48 printed pages. \"If we print on both sides?\" 48 ÷ 2 = 24 sheets. We save 24 sheets. First we print one copy, read it, correct it, and then the rest. If only page 2 has a mistake, we print only page 2 again.\nStep 6: Fair play. We ask people before we write about them or draw them. We write nothing that shames anybody. We write in our own words, and under a picture stands who drew it.\nBoard summary:\nA page of a newspaper: name and date, headline, text in columns, picture with caption, page number, writers\nGood news answers: Who? What? When? Where? Why?\nPrint preview (File, Print) shows the page before it is printed.\nCheck: edges, last lines, place of the picture\nPaper: 24 copies × 2 pages = 48 pages\nOn both sides: 48 ÷ 2 = 24 sheets\nFirst print one copy, read it, correct it, then print the rest.\nAsk people before you write about them.",
+   "evaluation": "1. What is a headline?\n2. What is a caption?\n3. Which five questions does good news answer?\n4. What do we see in the print preview?\n5. 30 pupils each get a newspaper with 4 pages. How many sheets are needed if both sides are printed?\n6. Why do we print only one copy first?\nAnswers:\n1. A few large words at the top that tell the main thing\n2. The line under a picture that tells what it shows\n3. Who? What? When? Where? Why?\n4. The page as it will come out of the printer\n5. 30 × 4 = 120 pages, 120 ÷ 2 = 60 sheets\n6. To find mistakes before paper and ink are wasted",
+   "conclusion": "Hang up the pages. In a silent walk each pupil chooses the best headline and says why in one sentence. The names of the writers get applause.",
+   "assignment": "1. Write a headline and three sentences about something that happened at home or in your street, with permission of the people.\n2. A report has 6 pages. How many sheets are needed for 10 copies, printed on both sides?\n3. Name five commands of the word processor that you know now, and what each does.\nAnswers:\n1. Pupil's own work\n2. 6 ÷ 2 = 3 sheets for one, 3 × 10 = 30 sheets\n3. For example Save As, bold, centre, Find, Insert table",
+   "figures": [
+    {
+     "n": 1,
+     "title": "How a page of the class newspaper is built",
+     "alt": "A page. At the top the name Class 6 News with school and date. Below the headline Goat eats the homework, then two columns of text, in the right column a picture of a goat with the caption The goat of Mr Bala. At the bottom the writers and the page number."
+    }
+   ]
+  },
+  {
+   "id": "p6-computer-studies-2-01",
+   "term": 2,
+   "week": 1,
+   "topic": "Drawing with the Computer",
+   "subtopic": "The right tool for each job",
+   "minutes": 40,
+   "covers": [
+    "Drawing with the Computer"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. name eight tools of a drawing program\n2. choose tool, colour and thickness before drawing\n3. plan a simple picture as a list of tools",
+   "materials": "Paper, pencils, crayons, a sheet of paper cut as eight tool cards, chalk, Figure 1.",
+   "previous_knowledge": "Pupils know the window of a program, clicking and dragging, and have drawn with simple tools in lower classes.",
+   "introduction": "Draw a wavy, crooked house on the board with quick free strokes. Beside it draw the same house with a ruler. \"Which one would you hang up?\" Ask, \"What helped me with the second one?\" The ruler, a tool. \"In a drawing program we have more than one ruler.\"",
+   "presentation": "Step 1: The place to draw. \"A drawing program is application software for making pictures. The white area is called the canvas, like the cloth of a painter. At the side or at the top is the toolbox, and near it the row of colours, the palette.\" What we draw outside the canvas is not there.\nStep 2: Eight tools. Draw Figure 1 on the board. Read each name and act it in the air.\nPencil: thin free lines, as with the hand.\nBrush: thick soft lines.\nLine: a straight line from one point to another.\nShapes: rectangle, oval, triangle and more.\nFill: pours colour into a closed area.\nText: writes words into the picture.\nEraser: takes away.\nSelect: puts a broken frame round a part, so that we can move, copy or turn it.\nStep 3: Three choices first. \"Before we draw, we choose: which tool, which colour, how thick?\" Pupils repeat: tool, colour, thickness. Who forgets it draws a red hair-thin roof, although it should be thick and brown.\nStep 4: Which tool? Name a job, pupils hold up a card. The wall of a house (shapes: rectangle). The sun (shapes: oval, drawn as a circle). Smoke (pencil or brush). A road sign with the word STOP (text). The blue of a pond (fill). A fence with ten posts (line, then select and copy). A stroke that went wrong (eraser, or better Undo). \"Undo or eraser?\" Undo takes back the whole last stroke. The eraser also rubs out what lies under it.\nStep 5: Plan a picture. Say, \"We want to draw a flag on a pole in front of our school.\" Write the list with the class: 1 rectangle, thick line, for the school; 2 line for the pole; 3 rectangle for the flag; 4 two lines in the flag; 5 fill the two outer parts green. The middle stays white: the flag of Nigeria is green, white, green. Figure 2 shows the finished picture. Pupils draw it on paper by the list, with a ruler as line tool and with a crayon as fill tool. Pairs at the computer do the same with the program and save it as flag-school.\nStep 6: Look back. Neighbours name one tool that was used for each part.\nBoard summary:\nA drawing program is software for making pictures.\nCanvas: the area on which we draw. Palette: the colours\nTools: pencil (thin free lines), brush (thick lines), line (straight), shapes (rectangle, oval), fill (colour in a closed area), text (words), eraser (takes away), select (marks a part)\nFirst choose: tool, colour, thickness. Then draw.\nUndo takes back the last stroke. The eraser also rubs out what lies under it.\nPlan of the flag:\n1. school: rectangle 2. pole: line 3. flag: rectangle 4. two lines 5. fill green, white stays, green",
+   "evaluation": "1. What is the canvas?\n2. Which tool pours colour into an area?\n3. Which tool do we take for (a) a straight pole (b) the word SCHOOL (c) a window?\n4. What three things do we choose before we draw?\n5. What is the difference between Undo and the eraser?\n6. What does the tool select do?\nAnswers:\n1. The area on which we draw\n2. Fill\n3. (a) line (b) text (c) shapes, rectangle\n4. Tool, colour, thickness\n5. Undo takes back the whole last stroke; the eraser rubs out everything under it\n6. It marks a part, so that we can move, copy or turn it",
+   "conclusion": "Act a tool without words: pour a bucket, rub, pull a straight line, write. The class calls the name.",
+   "assignment": "1. Plan a picture of a football goal with a ball. Write the tools in the right order.\n2. Draw it on paper with only these tools.\n3. Which tool would you miss most if it were not there? Give a reason.\nAnswers:\n1. For example lines for the posts and the bar, thin lines for the net, oval for the ball, fill green for the grass\n2. and 3. Pupil's own answers",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Eight tools of a drawing program",
+     "alt": "Eight buttons with pictures and names: pencil, thin free lines; brush, thick lines; line, straight; shapes, a rectangle and an oval; fill, a bucket, colour inside; text, a letter A, words; eraser, takes away; select, a broken frame with a pointer, marks a part."
+    },
+    {
+     "n": 2,
+     "title": "The flag in front of the school",
+     "alt": "A large rectangle for the school, a pole and on it the flag of Nigeria: green, white, green. The numbers name the tools: 1 rectangle, 2 line, 3 rectangle, 4 two lines, 5 fill green."
+    }
+   ]
+  },
+  {
+   "id": "p6-computer-studies-2-02",
+   "term": 2,
+   "week": 2,
+   "topic": "Drawing with the Computer",
+   "subtopic": "Lines and shapes: from corner to corner",
+   "minutes": 40,
+   "covers": [
+    "Drawing with the Computer"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. draw a rectangle and an oval by dragging from corner to corner\n2. work out the width and the height of a shape on a grid\n3. say how a perfect square and a perfect circle are made",
+   "materials": "Squared paper or pages ruled in squares, ruler, a loop of string, chalk, Figure 1.",
+   "previous_knowledge": "Pupils know the tools and can read a place on a grid with two numbers.",
+   "introduction": "Two pupils hold a loop of string with their fingers as two opposite corners, two others keep the free corners. \"Pull!\" The box grows and shrinks. \"One finger stays, the other moves. This is how a computer makes a rectangle.\"",
+   "presentation": "Step 1: Start corner and end corner. \"Choose the rectangle. Press the button of the mouse at one corner, hold it and drag to the corner that lies across. Let go. The shape is ready.\" Draw Figure 1 on the board. We start at (1, 4), go down to the right and let go at (6, 1). \"The first number says how far to the right, the second how far up.\" Ask, \"Which two corners did the program find by itself?\" (1, 1) and (6, 4).\nStep 2: Width and height. Width: 6 − 1 = 5 squares. Height: 4 − 1 = 3 squares. \"How many squares does it cover?\" 5 × 3 = 15. Write the rule: we take away the smaller number from the bigger one.\nStep 3: The oval in the box. \"With the oval we drag in the same way, although we do not see the box. The oval touches the four sides in the middle.\" Draw the oval in the rectangle of Figure 1 with a broken line. Pupils do it on squared paper: rectangle from (0, 6) to (4, 2). Width 4 and height 4: what is it? A square. And the oval in it? A circle.\nStep 4: Help from Shift. \"It is not easy to stop exactly at a square. Hold the key Shift while you drag. In many programs the oval becomes a perfect circle, the rectangle a perfect square, and the line exactly level, upright or slanting by half a right angle.\" Let pupils say it: \"Shift makes it exact.\"\nStep 5: Dictation. Pupils draw a grid from 0 to 10 and from 0 to 8. Read slowly.\nRectangle from (2, 5) to (8, 1). This is the wall. (6 wide, 4 high)\nLine from (1, 5) to (5, 8), line from (5, 8) to (9, 5), line from (9, 5) to (1, 5). This is the roof.\nRectangle from (4, 3) to (5, 1). This is the door. (1 wide, 2 high)\nSquare from (6, 4) to (7, 3). This is the window.\nCircle in the box from (9, 8) to (10, 7). This is the sun.\nNow show Figure 2 and let pupils compare. All are the same, although nobody saw the pattern. \"Numbers can carry a picture.\" Those at the computer draw the house with the program, without the grid.\nStep 6: Mistakes. A shape in the wrong place? Undo at once, or select it and drag it to its place.\nBoard summary:\nRectangle: press at one corner, drag to the corner across, let go.\nExample: from (1, 4) to (6, 1)\nWidth: 6 − 1 = 5. Height: 4 − 1 = 3. Squares: 5 × 3 = 15\nOval: drag in the same way. It touches the middle of the four sides of the box.\nWidth = height: the rectangle is a square, the oval is a circle.\nHold Shift while dragging: perfect square, perfect circle, exact line\nWrong place? Undo, or select and drag.\nHouse: wall, roof (three lines), door, window, sun",
+   "evaluation": "1. Which two corners do we need for a rectangle?\n2. A rectangle goes from (2, 7) to (9, 3). Work out width and height.\n3. How many squares does it cover?\n4. How do we get a perfect circle?\n5. What is a rectangle with a width of 4 and a height of 4?\n6. Write the other two corners of the rectangle from (2, 7) to (9, 3).\nAnswers:\n1. Two corners that lie across from each other\n2. Width 9 − 2 = 7, height 7 − 3 = 4\n3. 7 × 4 = 28\n4. Choose the oval and hold Shift while dragging\n5. A square\n6. (2, 3) and (9, 7)",
+   "conclusion": "Air drawing: you call \"Rectangle, from the lamp to the door handle!\" Pupils drag with one finger through the air. Then \"Circle!\" and they press the other hand on an invisible Shift.",
+   "assignment": "1. Draw a grid from 0 to 8. Draw a rectangle from (1, 6) to (5, 2) and its oval. What are they?\n2. Write the orders for a simple table: one rectangle for the top and two for the legs, with numbers.\n3. A door is 2 wide and 5 high. It starts at (3, 6). Where does it end?\nAnswers:\n1. Width 4, height 4: a square and a circle\n2. For example top from (1, 5) to (7, 4), legs from (2, 4) to (3, 0) and from (5, 4) to (6, 0)\n3. (5, 1), if we drag to the right and down",
+   "figures": [
+    {
+     "n": 1,
+     "title": "A rectangle and its oval, drawn from corner to corner",
+     "alt": "A grid from 0 to 8 and 0 to 6. A red arrow goes from the start (1, 4) to the point (6, 1), where the mouse is let go. Between them lies a rectangle, 5 wide and 3 high, and in it a broken oval that touches the four sides."
+    },
+    {
+     "n": 2,
+     "title": "The house of the dictation",
+     "alt": "A grid from 0 to 10 and 0 to 8 with a house: wall from (2, 5) to (8, 1), roof as a triangle with the top at (5, 8), door from (4, 3) to (5, 1), window from (6, 4) to (7, 3), and a round sun at the top right."
+    }
+   ]
+  },
+  {
+   "id": "p6-computer-studies-2-03",
+   "term": 2,
+   "week": 3,
+   "topic": "Drawing with the Computer",
+   "subtopic": "Colour: closed areas and light",
+   "minutes": 40,
+   "covers": [
+    "Drawing with the Computer"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. explain why colour sometimes runs over the whole picture\n2. find and close the gap in an outline\n3. say from which three colours of light a screen makes its colours",
+   "materials": "A shallow plate with a rim, a little water, crayons, two outlines on paper, chalk, Figure 1.",
+   "previous_knowledge": "Pupils know the tool Fill and the palette.",
+   "introduction": "Pour a little water into a plate. It stays. Make a rim of your fingers on the table and ask, \"Will it stay in my fingers?\" A few drops run through the smallest gap. Wipe the table. \"In a drawing program colour behaves like this water.\"",
+   "presentation": "Step 1: How Fill works. \"We click into an area. The program colours this place and all places beside it that have the same colour, until it comes to a line.\" Draw Figure 1 on the board. Left: the outline of the pot is closed, and the colour stays in. Right: there is a small gap, and the colour has run out over the whole picture.\nStep 2: What do we do? Do not panic. First Undo. Then look for the gap. The magnifier shows the picture larger. Close the gap with the pencil. Fill again. Let pupils repeat: \"Undo, look, close, fill.\"\nStep 3: Find the gaps. Draw three outlines on the board: a fish with a gap at the tail, a leaf without a gap, a cup with a gap at the handle. Pupils point to the gap and say what would be coloured. In the cup the colour runs out only if we click into the part with the gap. Pairs draw a figure with a secret tiny gap for each other and find it.\nStep 4: Order. \"Outline first, then colour, then small things on top.\" If we draw the eye of the fish first and leave a gap round it, the colour goes round it. Black lines also help: colours look clearer beside each other.\nStep 5: Colours of a screen. \"Paper gets its colour from paint. A screen makes light. In each tiny point there are three little lights: red, green and blue. The computer makes each of them strong or weak.\" Write: all three strong give white; all three off give black; red and green together give yellow. \"Is it the same with paint?\" No. Red and green paint give a brownish colour. Light and paint do not mix in the same way. Pupils colour three circles that overlap in their books and write only what they have learnt: white, black, yellow.\nStep 6: Choose with sense. Few colours, light ground, dark lines. Some people cannot tell red from green. So a sign should not say it by the colour alone. We add a word or a shape: a red X and the word \"No\", a green tick and the word \"Yes\".\nBoard summary:\nFill colours a place and all places beside it up to the next line.\nClosed outline: the colour stays in.\nGap: the colour runs out.\nRepair: 1 Undo, 2 look for the gap (magnifier), 3 close it, 4 fill again\nOrder: outline, colour, small things on top\nA screen makes its colours from three lights: red, green, blue.\nAll three strong: white. All off: black. Red and green: yellow\nPaint mixes in another way than light.\nNot everybody sees red and green well. Add a word or a shape.",
+   "evaluation": "1. When does the colour run out of a figure?\n2. What is the first thing we do then?\n3. Which tool helps us to find a tiny gap?\n4. From which three colours of light does a screen make its colours?\n5. What do we see when all three lights are off?\n6. Why should a sign not show Yes and No by colour alone?\nAnswers:\n1. When the outline has a gap\n2. Undo\n3. The magnifier\n4. Red, green and blue\n5. Black\n6. Some people cannot tell red from green",
+   "conclusion": "You describe a figure: \"A circle, but one finger wide is missing.\" Pupils call \"It stays!\" or \"It runs out!\" Use five figures and make the last one a letter: \"The letter C?\" (It runs out.) \"The letter O?\" (It stays.)",
+   "assignment": "1. Which capital letters hold colour in: A, C, D, L, P, S?\n2. Draw a fish with a closed outline and colour it. Use at most three colours.\n3. Write the four steps for repairing a picture when the colour has run out.\nAnswers:\n1. A, D and P (each has a closed area)\n2. Pupil's own work\n3. Undo, look for the gap, close it, fill again",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Closed outline and outline with a gap",
+     "alt": "Two pots. Left the outline is closed, and only the pot is coloured. Right there is a gap in the outline, marked with a broken ring, and the whole picture is coloured."
+    }
+   ]
+  },
+  {
+   "id": "p6-computer-studies-2-04",
+   "term": 2,
+   "week": 4,
+   "topic": "Drawing with the Computer",
+   "subtopic": "Copy, flip and turn: patterns for cloth",
+   "minutes": 40,
+   "covers": [
+    "Drawing with the Computer"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. copy, flip and turn a motif\n2. make a strip pattern from one motif\n3. work out how quickly copies grow",
+   "materials": "Thin paper, scissors, squared paper, crayons, if possible a piece of patterned cloth, chalk, Figure 1.",
+   "previous_knowledge": "Pupils know select, copy and paste and patterns from Mathematics and Art.",
+   "introduction": "Hold up a cloth, or draw a strip of a cloth pattern on the board. \"How many different pictures did the artist draw?\" Often only one. \"And how did the whole cloth become full?\" The picture was repeated. \"A computer never gets tired of repeating.\"",
+   "presentation": "Step 1: The motif. \"The small picture that is repeated is called a motif.\" Draw Figure 1 on the board. The motif is a leaf on a stem that leans to the right. It must not be the same on both sides, or we do not see what flip does.\nStep 2: Three commands. First select the motif, copy and paste it. Then:\nFlip: the copy becomes a mirror picture. The left side goes to the right.\nTurn (rotate): the copy turns like the hand of a clock, for example by a quarter turn.\nMove: drag it to its place.\nDo it with paper: pupils draw a leaf on thin paper, turn the sheet over like a page (flip), hold it against the light and see the mirror picture. Then they turn it on the table (turn).\nStep 3: Flip or turn? Draw the letter F. Ask a pupil to draw it flipped to the side: the arms look to the left. Then turned by half a turn: it stands on its head. \"What about the letter A?\" Flipped to the side it looks the same, because both halves are alike.\nStep 4: A strip. Draw the strip of Figure 1: motif, flipped motif, motif, flipped motif. \"Rule: copy, flip, copy, flip.\" Pupils make a strip of eight boxes on squared paper with their own simple motif, for example a triangle with a dot at one side. They write their rule below it.\nStep 5: Copies of copies. \"I need 16 motifs. Must I paste 15 times?\" No. Copy 1 and paste: 2. Select both, copy, paste: 4. Again: 8. Again: 16. Only 4 times. \"What did the number do each time?\" It became twice as big. Ask for 64: after 6 times.\nStep 6: The work of others. In Nigeria artists make patterns for adire, ankara and woven cloth. Many patterns belong to a person, a family or a firm. We learn from them, but we draw our own motif and do not sell the pattern of another person as ours. Pairs show their strips and guess the rule of the other pair.\nBoard summary:\nMotif: the small picture that is repeated\nSelect it, then:\ncopy and paste: a second one\nflip: a mirror picture\nturn (rotate): it turns like the hand of a clock\nmove: drag it to its place\nStrip pattern: copy, flip, copy, flip\nCopies of copies: 1, 2, 4, 8, 16: only 4 times paste\nF flipped to the side: the arms look to the left. A flipped to the side: looks the same\nWe draw our own motif and do not sell the pattern of others as ours.",
+   "evaluation": "1. What is a motif?\n2. What does flip do?\n3. What does turn do?\n4. Which letter looks the same after a flip to the side: M or R?\n5. We begin with 1 motif and always copy all. How many are there after 5 times?\n6. Write a rule for a pattern with four boxes.\nAnswers:\n1. The small picture that is repeated in a pattern\n2. It makes a mirror picture\n3. It turns the picture round, for example by a quarter turn\n4. M\n5. 2, 4, 8, 16, 32: 32 motifs\n6. For example copy, turn, copy, turn",
+   "conclusion": "The class is the pattern. The first row stands with the right arm up, the next row does \"flip\" (left arm up), the next \"copy\" and so on. Walk along and \"read\" the rule aloud.",
+   "assignment": "1. Make a strip of ten boxes with your own motif and write the rule.\n2. Write five capital letters that look the same after a flip to the side.\n3. Three motifs are on the canvas. We copy all and paste, three times. How many are there now?\nAnswers:\n1. Pupil's own work\n2. Any five of A, H, I, M, O, T, U, V, W, X, Y\n3. 3, 6, 12, 24: 24 motifs",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Copy, flip, turn and a strip pattern",
+     "alt": "Above: a leaf on a stem with a red dot at the lower right as motif, its copy, the mirror picture after flip, and the picture after a quarter turn like the hand of a clock. Below a strip of six boxes: motif and flipped motif in turns."
+    }
+   ]
+  },
+  {
+   "id": "p6-computer-studies-2-05",
+   "term": 2,
+   "week": 5,
+   "topic": "Drawing with the Computer",
+   "subtopic": "A picture from shapes: step by step, front and back",
+   "minutes": 40,
+   "covers": [
+    "Drawing with the Computer"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. see the simple shapes in a thing\n2. draw a lorry from shapes in the right order\n3. explain the commands \"to the front\" and \"to the back\"",
+   "materials": "Coloured paper shapes (rectangles and circles), paste or a tray, squared paper, chalk, Figure 1.",
+   "previous_knowledge": "Pupils can draw rectangles, squares and circles by dragging and can copy a shape.",
+   "introduction": "Hold a drawing of a lorry against the window and say, \"I see five rectangles and two circles.\" Give pupils half a minute to find them in the things of the classroom: \"The door is ...\", \"The clock is ...\". \"Whoever sees shapes can draw nearly everything.\"",
+   "presentation": "Step 1: See the shapes. Ask, \"Which shapes does a lorry have?\" A long rectangle for the load, a smaller one for the cabin, a window, two wheels, each a circle with a smaller circle in it. Write the list.\nStep 2: Four stages. Draw Figure 1 on the board, one stage after the other. Pupils draw with you on squared paper.\nStage 1: the long rectangle of the load and the cabin beside it. They stand on the same line.\nStage 2: one wheel. Draw a circle with Shift, and a small one in it. Select both, copy, paste, and move the copy to its place. \"Why do we not draw the second wheel again?\" The copy has exactly the same size.\nStage 3: window, lamp, a stripe on the load.\nStage 4: fill the colours, then draw the road.\nStep 3: Front and back. Lay the paper shapes on the table: a wheel first, then the load on it. \"Where is the wheel?\" Half hidden. \"What must I do?\" Bring the wheel to the front. In many programs each shape lies on its own layer, like sheets on a pile. \"To the front\" puts it on top, \"To the back\" puts it under all. In simple programs what is drawn last lies on top. So there the order of drawing is most important: things far away first, near things last.\nStep 4: Near and far. Draw on the board a hill, a sun and a tree. \"The sun goes down behind the hill. What do I draw first?\" The sun, then the hill, then the tree in front. Pupils order: a boat, the sea, the sky, a fisherman in the boat. (Sky, sea, fisherman, boat in front of his legs.)\nStep 5: Group. \"When I move the lorry, the wheels stay behind!\" Laugh. So we select all parts and choose Group. Now they move as one thing.\nStep 6: Your own thing. Pairs choose a bus, a house with a water tank, a robot or a drum. They write the list of shapes and the order, then draw. At the computer they save after each stage. Neighbours count the shapes.\nBoard summary:\nFind the simple shapes in a thing.\nLorry: rectangles for load, cabin, window; circles for wheels\nOrder:\n1. big parts 2. wheels (draw one, copy it) 3. small parts 4. colour and road\nTo the front: the shape lies on top. To the back: it lies under the others.\nIn simple programs what is drawn last lies on top.\nDraw far things first, near things last: sun, hill, tree\nGroup: many shapes move as one thing.\nSave after each stage.",
+   "evaluation": "1. Which shapes do we need for the lorry?\n2. Why do we copy the first wheel?\n3. The load hides half of the wheel. What do we do?\n4. What do we draw first: a cloud or the bird that flies before it?\n5. What does Group do?\n6. Put in order: colour and road, big parts, small parts, wheels.\nAnswers:\n1. Rectangles and circles\n2. Both wheels are exactly the same size, and it is quicker\n3. Bring the wheel to the front\n4. The cloud\n5. It joins shapes so that they move as one thing\n6. Big parts, wheels, small parts, colour and road",
+   "conclusion": "Living layers: three pupils stand one behind the other as sky, hill and tree. Call \"Hill to the front!\" and \"Tree to the back!\" The class says what can still be seen.",
+   "assignment": "1. Write the shapes of a bicycle or of a water tank and the order of drawing.\n2. Draw a night picture with moon, hill and hut. Number the parts in the order in which you drew them.\n3. A picture has 4 windows of the same size. How many do you draw, and how many do you copy?\nAnswers:\n1. Pupil's own answer\n2. Moon 1, hill 2, hut 3\n3. I draw 1 and get the other 3 by copying",
+   "figures": [
+    {
+     "n": 1,
+     "title": "A lorry in four stages",
+     "alt": "Stage 1: a long rectangle for the load and a smaller one for the cabin. Stage 2: two wheels, each a circle with a smaller circle in it. Stage 3: window, lamp and a stripe on the load. Stage 4: coloured, and the road under the wheels."
+    }
+   ]
+  },
+  {
+   "id": "p6-computer-studies-2-06",
+   "term": 2,
+   "week": 6,
+   "topic": "Drawing with the Computer",
+   "subtopic": "How a picture is kept as numbers",
+   "minutes": 40,
+   "covers": [
+    "Drawing with the Computer"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. explain what a pixel is\n2. draw a picture from a number code\n3. write the code for a row of boxes",
+   "materials": "Squared paper, pencil, chalk, Figure 1.",
+   "previous_knowledge": "Pupils know that a computer turns letters into numbers and that pictures on a screen are made of small squares.",
+   "introduction": "Ask a pupil to turn his back to the board. Draw a small house of black and white boxes. \"Who can tell him the picture so that he draws it exactly, without seeing it?\" Two pupils try: \"Black, black, white ...\" It takes long. \"Is there a shorter way?\"",
+   "presentation": "Step 1: Pixels. \"Every picture on a screen is made of very small boxes. One box is called a pixel. Each pixel has one colour.\" A small picture with 8 boxes in each row and 8 rows has 8 × 8 = 64 pixels. A photo of a phone has millions of them. So we do not see the single boxes, unless we make the picture very large.\nStep 2: A code for a row. \"We count boxes of the same colour. The first number always counts white boxes, the next black ones, then white again.\" Write the row: white, white, white, black, black, white, white, white. The code is 3 2 3. Check: 3 + 2 + 3 = 8. \"And if the row begins with black?\" Then the first number is 0. A row of eight black boxes is 0 8.\nStep 3: Read the house. Draw Figure 1 on the board, first only the empty grid with the codes at the side. Pupils draw a grid of 8 × 8 and fill row after row.\nRow 1: 3 2 3. Row 2: 2 4 2. Row 3: 1 6 1. Row 4: 0 8. Row 5: 1 1 4 1 1. Row 6: 1 1 1 2 1 1 1. Row 7: 1 1 1 2 1 1 1. Row 8: 1 6 1.\nGo slowly through row 5: 1 white, 1 black, 4 white, 1 black, 1 white. What is it? A house with a dark window. Now show the filled grid.\nStep 4: Find the mistake. \"Somebody sends the row 2 3 2. What is wrong?\" 2 + 3 + 2 = 7, one box is missing. \"So the sum is a good check.\" More rows: 4 4 (right), 0 2 5 (7, wrong), 2 1 2 1 2 (right).\nStep 5: Send a picture. Pairs sit back to back. Each draws a simple picture in a grid of 6 rows and 8 columns, writes the codes, and reads them to the other. Then they compare. If a row is wrong, they look for the mistake together: in the writing or in the reading?\nStep 6: Why is it done? \"Which is shorter, 64 words for the colours or our 33 numbers?\" The numbers. The computer uses such tricks too, so that pictures need less storage and travel quickly. Pictures with large areas of one colour can be made very small.\nBoard summary:\nPixel: one small box of a picture on the screen; it has one colour\n8 rows with 8 boxes: 8 × 8 = 64 pixels\nCode of a row: count boxes of the same colour. First white, then black, then white ...\n3 2 3: 3 white, 2 black, 3 white\n0 8: no white, 8 black\nCheck: the numbers of a row together give 8.\nHouse: 3 2 3 / 2 4 2 / 1 6 1 / 0 8 / 1 1 4 1 1 / 1 1 1 2 1 1 1 / 1 1 1 2 1 1 1 / 1 6 1\nA short code needs less storage and travels quickly.",
+   "evaluation": "1. What is a pixel?\n2. A picture has 10 rows with 12 boxes. How many pixels has it?\n3. Write the code: white, white, black, black, black, black, black, white.\n4. Draw the row 0 3 2 3.\n5. A row of 8 boxes has the code 1 2 1 3. What is wrong?\n6. Why does a computer use short codes for pictures?\nAnswers:\n1. One small box of a picture on the screen\n2. 10 × 12 = 120\n3. 2 5 1\n4. 3 black, 2 white, 3 black\n5. 1 + 2 + 1 + 3 = 7, one box is missing\n6. They need less storage and travel quickly",
+   "conclusion": "Human screen: eight pupils in a row have a dark and a light side of paper. Call \"1 6 1!\" They show the right side. Three rows one after the other. The class checks.",
+   "assignment": "1. Draw the picture with 8 boxes in each row: 1 2 2 2 1 / 0 8 / 0 8 / 1 6 1 / 2 4 2 / 3 2 3. What is it?\n2. Write the codes for the letter T: the first two rows all black, then four rows with two black boxes in the middle.\n3. How many pixels has a picture with 20 rows and 30 boxes in each row?\nAnswers:\n1. A heart\n2. 0 8 / 0 8 / 3 2 3 / 3 2 3 / 3 2 3 / 3 2 3\n3. 20 × 30 = 600",
+   "figures": [
+    {
+     "n": 1,
+     "title": "A house as pixels and as numbers",
+     "alt": "A grid of 8 by 8 boxes, white and black, that shows a house. At the side the code of each row: 3 2 3; 2 4 2; 1 6 1; 0 8; 1 1 4 1 1; 1 1 1 2 1 1 1; 1 1 1 2 1 1 1; 1 6 1."
+    }
+   ]
+  },
+  {
+   "id": "p6-computer-studies-2-07",
+   "term": 2,
+   "week": 7,
+   "topic": "Drawing with the Computer",
+   "subtopic": "Project: a poster that people understand",
+   "minutes": 40,
+   "covers": [
+    "Drawing with the Computer"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. plan a poster with one message, one picture and few words\n2. put a picture into a text document in the right place\n3. judge a poster with three questions",
+   "materials": "A large sheet for each group, ruler, crayons, scissors, paste, a tape measure or a rope of 5 metres, chalk, Figure 1.",
+   "previous_knowledge": "Pupils know the drawing tools, colours, the look of letters and the tab Insert.",
+   "introduction": "Ask everyone to close the eyes and think of a sign on the way to school. \"What do you see?\" Most see a picture and one or two words, no long text. \"A person walks past a poster in three seconds. What can he read in three seconds?\" Count aloud: one, two, three.",
+   "presentation": "Step 1: One message (4 minutes). \"A poster says one thing.\" Draw Figure 1 on the board. What does it say? Close the tap. Look at its parts: a large heading, one picture that shows the same thing, one short reason, and who made it. The empty space round it is not wasted. It helps the eye.\nStep 2: Choose (3 minutes). Groups choose one: Close the tap. Wash your hands. Throw refuse into the bin. Look left and right, then left again. Switch off the light. They finish the sentence, \"After seeing our poster people should ...\"\nStep 3: Sketch (6 minutes). First three small sketches as big as a matchbox. \"Only the places: heading here, picture there.\" The group chooses the best. Good makers always sketch first, because changing a sketch costs nothing.\nStep 4: Make it (14 minutes). Rules: the heading has at most 5 words, letters at least 5 cm high; one large picture made of simple shapes with a dark outline; at most 3 colours; dark letters on a light ground. Groups at a computer draw the picture in the drawing program, save it, open the word processor and choose Insert, Picture. Then they pull the picture at a corner. \"Why at the corner and not at the side?\" At the corner width and height grow together, at the side the picture becomes fat or thin.\nStep 5: Test (6 minutes). Hang the posters up. The class stands 5 metres away. For each poster ask three questions. Can I read it from here? Do I know in three seconds what I should do? Does the picture say the same as the words? Give one praise and one tip.\nStep 6: Whose picture? We drew our own pictures. If we take a picture of another person, we need permission and write the name under it. Most pictures on the internet belong to somebody.\nBoard summary:\nA good poster\n1. one message\n2. heading: at most 5 words, large letters\n3. one large picture that says the same\n4. one short reason\n5. who made it\nAt most 3 colours, dark on light, free space round it\nWork: message, sketch, make, test, improve\nPicture in a document: Insert, Picture. Pull at the corner, so that it does not become fat or thin.\nTest from 5 metres:\nCan I read it? Do I know what to do? Do picture and words fit?\nPictures of others: ask and write the name.",
+   "evaluation": "1. How many messages does a good poster have?\n2. Why do we make small sketches first?\n3. At which place do we pull a picture to make it larger? Why?\n4. Name the three questions of the test.\n5. What is wrong with this heading? \"Please, dear pupils, do not forget to close the tap after you have washed your hands\"\n6. Make a better heading for it.\nAnswers:\n1. One\n2. We try out places quickly, and changes cost nothing\n3. At a corner, so that width and height grow together\n4. Can I read it? Do I know what to do? Do picture and words fit?\n5. It is far too long\n6. For example: Close the tap!",
+   "conclusion": "Each pupil writes one word that he or she remembers from any poster except the own one. Count. The poster with the most words remembered hangs in the corridor.",
+   "assignment": "1. Make a small poster for your home: \"Switch off the light!\" Hang it where it helps.\n2. Look at two signs or posters in your street. Do they pass the three questions? Write yes or no.\n3. A picture is 4 cm wide and 3 cm high. We pull it at the corner until it is 12 cm wide. How high is it?\nAnswers:\n1. and 2. Pupil's own work\n3. 12 ÷ 4 = 3, so 3 × 3 = 9 cm",
+   "figures": [
+    {
+     "n": 1,
+     "title": "A poster with one message",
+     "alt": "A poster. Heading of three words: Close the tap. One large picture: a tap with a cross handle, drops fall into a full cup. One short reason: Water is for all of us. At the bottom: Class 6, Group 3. Labels name heading, picture, reason, free space and who made it."
+    }
+   ]
+  },
+  {
+   "id": "p6-computer-studies-2-08",
+   "term": 2,
+   "week": 8,
+   "topic": "Precautions in the Use of Computers",
+   "subtopic": "Precautions for our body: eyes, hands and back",
+   "minutes": 40,
+   "covers": [
+    "Precautions in the Use of Computers"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. say what can hurt when we use a computer or phone for too long\n2. set up a place so that it fits the body\n3. do four short exercises for a break",
+   "materials": "A chair and a table, a carton as monitor, a cushion or a thick book, a box for the feet, a watch, chalk, Figure 1.",
+   "previous_knowledge": "Pupils know how to sit at a computer from lower classes.",
+   "introduction": "Let all stretch one arm to the front and hold a pencil. Go on talking about something else. After one minute ask, \"Is the pencil heavy?\" No, but the arm hurts. \"It is not the weight, it is the long time without moving. This is what happens at a computer.\"",
+   "presentation": "Step 1: What can hurt? \"A precaution is something that we do before, so that nothing bad happens.\" Collect: eyes become dry and tired, because we blink less when we look at a screen. Neck and back become stiff. Hands and wrists hurt after much typing or pressing. The head aches. Bright screens late in the evening make it harder to fall asleep.\nStep 2: Make the place fit the person. \"Tables are made for all, but we are not all of one size.\" Seat a small pupil and a tall pupil at the same place, one after the other, and let the class be the doctors.\nFeet: do they stand flat? If not, put a box under them.\nBack: does it touch the chair? A cushion helps.\nElbows: about as high as the keys? A thick book on the chair helps a small child.\nEyes: is the top of the screen about as high as the eyes and an arm's length away?\nLight: does the window shine on the screen? Turn the screen.\nStep 3: Phone and tablet. \"Look how your neighbour holds a phone.\" The head hangs down, and the neck carries much more. We lift the device up to the eyes, put the elbows on the table and change hands. We never read on a phone while we walk or cross a road.\nStep 4: A break in time. Teach a rule that is easy to keep: after about 20 minutes look for 20 seconds at something about 6 metres away, for example a tree. In a lesson of 40 minutes this is one break in the middle. \"How many such breaks are there in 2 hours of work?\" 120 ÷ 20 = 6, the last one is the end. After 40 minutes we also stand up and walk about.\nStep 5: Four exercises. Draw Figure 1 on the board and do them together.\n1 Eyes: look at a tree far away and blink ten times.\n2 Shoulders: pull them up, hold, let them fall, five times.\n3 Hands: make a fist, open the fingers wide, five times.\n4 Whole body: stand up, stretch both arms to the ceiling, breathe in and out.\nNobody stretches so far that it hurts.\nStep 6: When it does not go away. If eyes, head or hand hurt often, we tell our parents or the teacher. Perhaps glasses are needed, or simply less time at the screen.\nBoard summary:\nPrecaution: something that we do before, so that nothing bad happens\nToo long at the screen: tired eyes, stiff neck and back, painful hands\nThe place fits me:\nfeet flat, back touches the chair, elbows as high as the keys, top of the screen at eye level, an arm's length away, no window light on the screen\nPhone: lift it to the eyes, change hands, never while walking on the road\nBreak: after about 20 minutes look 20 seconds at something 6 metres away. After 40 minutes stand up.\nExercises: eyes, shoulders, hands, whole body\nPain that does not go away: tell a grown-up.",
+   "evaluation": "1. What is a precaution?\n2. Name three parts of the body that can hurt after too long use.\n3. A small child's feet do not reach the floor. What do we do?\n4. How far should the screen be away?\n5. What do we do after about 20 minutes?\n6. Why should we lift the phone up to the eyes?\nAnswers:\n1. Something that we do before, so that nothing bad happens\n2. Any three: eyes, neck, back, hands, wrists, head\n3. Put a box under them\n4. About an arm's length\n5. Look for about 20 seconds at something about 6 metres away\n6. The head need not hang down, and the neck does not become stiff",
+   "conclusion": "One pupil leads the four exercises without speaking. The class follows and then names the part of the body that each one helps.",
+   "assignment": "1. Teach the four exercises to somebody at home. Write who it was and what he or she said.\n2. Check a place where you read or do homework: feet, back, light. Write one thing that you changed.\n3. Draw a person with a phone, once wrong and once right.\nAnswers:\nPupil's own work. In task 3 the head hangs down in the wrong picture and is nearly upright in the right one.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Four exercises for a break",
+     "alt": "Four pictures. 1: an eye looks at a tree far away. 2: a person pulls the shoulders up and lets them fall. 3: a fist that opens wide. 4: a person stands and stretches both arms to the ceiling."
+    }
+   ],
+   "care": "Read this first: Nobody stretches so far that it hurts. Pupils with pain or an injury only watch. No remarks about the size or body of a pupil."
+  },
+  {
+   "id": "p6-computer-studies-2-09",
+   "term": 2,
+   "week": 9,
+   "topic": "Precautions in the Use of Computers",
+   "subtopic": "Precautions with electricity and fire",
+   "minutes": 40,
+   "covers": [
+    "Precautions in the Use of Computers"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. find six dangers in a computer place and say what is better\n2. say what to do when there is smoke or fire\n3. say how to help when somebody gets an electric shock without getting hurt themselves",
+   "materials": "Chalk, a rope or an old cable without a plug, an empty cup, a cloth, cards with the numbers 1 to 6, Figure 1.",
+   "previous_knowledge": "Pupils know the way of the electricity, the checks before starting and the rule \"hands off, step back, call an adult\".",
+   "introduction": "Say, \"I am a detective. In this picture six things are waiting for an accident. Nobody was bad, but somebody was careless.\" Show Figure 1 for ten seconds, cover it, and ask how many dangers they have found.",
+   "presentation": "Step 1: The detective's picture. Draw Figure 1 on the board. Pupils find the dangers and say what can happen and what is better.\n1 A cup of water beside the keyboard: water and electricity give a shock and spoil the machine. Better: drinks stay outside.\n2 A cloth over the monitor: it gets too hot. Better: nothing on a machine that is on.\n3 A cable with a bare place: whoever touches it gets a shock. Better: nobody uses it, an adult has it replaced.\n4 Too many plugs on one extension: the cable gets hot and can burn. Better: one plug in one place, no extension on an extension.\n5 A cable across the way: somebody falls and pulls everything down. Better: along the wall.\n6 Paper beside the hot extension: it catches fire easily. Better: paper into the bin or the cupboard.\nStep 2: Who repairs? \"You see and tell. Adults switch off, pull out and repair.\" Practise a clear report: \"In the computer room the black cable at table 3 has a bare place.\"\nStep 3: Smoke or fire. Teach five steps and walk them once in earnest, without running and pushing.\n1 Shout \"Fire!\" and tell the teacher.\n2 Leave everything, also the bag. Go out by the nearest free way.\n3 The teacher switches off the main switch, if it can be done safely.\n4 Meet at the meeting place. The teacher counts all.\n5 Nobody goes back. An adult calls for help: 112 is the emergency number in Nigeria.\nNo water on a fire with electricity. If there is much smoke, bend down low, because the air near the floor is better.\nStep 4: Electric shock. \"Tunde is stuck to a cable and cannot let go. What does his friend want to do?\" Pull him away. \"Then both are caught!\" Right: do not touch him. Shout for an adult, who switches off the electricity first. Only then can he be helped, and he must be seen by a doctor or nurse, even if he feels well.\nStep 5: Rain and thunder. When a storm is coming, the machines are shut down, and an adult pulls out the plugs before it is near. When it already thunders, nobody touches a plug. Wet hands, wet shoes, a wet floor: nobody touches a switch or a plug.\nStep 6: Our round. Pairs go through the classroom with their eyes only. They write one thing that is good and one thing that they would report.\nBoard summary:\nSix dangers and what is better:\n1. water near machines: drinks stay outside\n2. cloth on the monitor: nothing on a machine that is on\n3. bare cable: do not touch, report it\n4. too many plugs: one plug in one place\n5. cable across the way: along the wall\n6. paper beside hot things: put it away\nFire: shout, go out, meeting place, nobody goes back, an adult calls 112. No water on a fire with electricity\nElectric shock: do not touch the person. An adult switches off first, then helps. Always to a doctor or nurse\nWet hands: never on a switch or plug",
+   "evaluation": "1. Name four dangers in a computer place.\n2. Why are too many plugs on one extension dangerous?\n3. What do you do first when you see fire?\n4. Why may nobody go back for a bag?\n5. Somebody is stuck to a cable. What do you do, and what do you not do?\n6. Who repairs a bare cable?\nAnswers:\n1. Any four of the six\n2. The cable gets hot and can burn\n3. Shout \"Fire!\" and tell the teacher, then go out\n4. Smoke and fire are more dangerous than the loss of a bag\n5. I shout for an adult who switches off; I do not touch the person\n6. An adult who has learnt it, after the electricity has been switched off",
+   "conclusion": "Hold up a number card, and pupils call the danger and the better way. At the end ask, \"What is our meeting place?\" All must know it.",
+   "assignment": "1. Go round your home with an adult, with eyes only, and look for the six dangers. Write what is good.\n2. Draw your way out of the classroom to the meeting place.\n3. Write a clear report about a socket that smells of burning.\nAnswers:\n1. and 2. Pupil's own work\n3. For example: In Class 6 the socket beside the window smells of burning since 11 o'clock. Nobody has touched it.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "The picture for the detective: six dangers",
+     "alt": "A computer on a table with six numbers. 1: a cup of water beside the machine. 2: a cloth over the monitor. 3: a cable that ends in bare wires. 4: four plugs in one extension on the floor. 5: a cable across the floor. 6: paper beside the extension."
+    }
+   ],
+   "care": "Read this first: Teach with the drawing and an old cable without a plug. Know the way out and who switches off the main switch. Plugs are pulled out before a storm, never while it thunders."
+  },
+  {
+   "id": "p6-computer-studies-2-10",
+   "term": 2,
+   "week": 10,
+   "topic": "Precautions in the Use of Computers",
+   "subtopic": "Before, during and after: a checklist for every user",
+   "minutes": 40,
+   "covers": [
+    "Precautions in the Use of Computers"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. put precautions under before, during and after use\n2. give the reason for each precaution\n3. make a checklist card for a computer place",
+   "materials": "Eighteen slips with precautions, three large sheets with the words Before, During, After, a card for each pair, chalk, Figure 1.",
+   "previous_knowledge": "Pupils know precautions for the body, with electricity and fire, and care, virus protection and backup from Primary 5.",
+   "introduction": "Ask, \"What does a driver do before the journey, during the journey and after it?\" Pupils tell: look at the tyres, put on the belt, watch the road, switch off, lock the door. \"He does not think of it anew each day. He has it in his head as a list.\"",
+   "presentation": "Step 1: Four things that we protect. \"Why do we need precautions?\" Write four words: the person, the machine, the work, the others. Give one example each: a break for the eyes (person), clean hands (machine), saving (work), no cable across the way (others).\nStep 2: The relay. Hang up the three sheets. Three teams run one after the other, take a slip and pin it to the right sheet. Then the class checks.\nBefore: wash and dry the hands; leave food, drinks and bags outside; look at cables with the eyes; set up chair and screen; write name and time in the book; ask before you put in a flash drive.\nDuring: sit well and take breaks; save after each paragraph; do not eat or drink; open only what the task needs; keep passwords secret; call the teacher when something is strange.\nAfter: save the last time and make a copy; close the programs; sign out; shut down and wait; cover on when it is cool; chair to the table, room clean.\nCompare with Figure 1, which you draw on the board with the short words.\nStep 3: Reasons. Choose six slips and ask, \"What happens if we forget it?\" No sign-out: the next user can read and change our files. No saving: one power cut takes all. Pulling out the plug without shutting down: files may be damaged. \"One precaution can protect two things. Which ones does clean hands protect?\" Machine and other persons.\nStep 4: Cases. Pairs decide what was forgotten and where it belongs. \"Zara's story was gone after the light went off.\" (Saving, during.) \"Ibrahim found the photos of another pupil on the screen.\" (Sign out, after.) \"Chioma had a stiff neck.\" (Set up the place, before; breaks, during.) \"Ants live in the keyboard.\" (No food, before and during.)\nStep 5: Our card. Each pair writes a card with three parts and three lines in each part, short enough to read in ten seconds. They may draw small signs. The best cards go beside the computers, or beside the radio, the television or the fan. \"Which lines are also right for these machines?\" Dry hands, eyes on the cable, switch off after use.\nBoard summary:\nWe protect: the person, the machine, the work, the others.\nBefore: clean dry hands, no food and drinks, look at the cables, set up chair and screen, sign the book\nDuring: sit well, take breaks, save often, open only what the task needs, keep passwords secret, call the teacher when something is strange\nAfter: save and copy, close the programs, sign out, shut down, cover on when cool, leave the place tidy\nForgotten to sign out: others can read our files.\nForgotten to save: a power cut takes our work.\nPlug out without shutting down: files may be damaged.",
+   "evaluation": "1. What four things do precautions protect?\n2. Name two precautions before the use of a computer.\n3. Name two precautions during the use.\n4. Name two precautions after the use.\n5. Why do we sign out?\n6. Which precaution protects our work when the light goes off?\nAnswers:\n1. The person, the machine, the work, the others\n2. Any two, for example clean dry hands, no food and drinks\n3. Any two, for example sit well, save often\n4. Any two, for example sign out, shut down\n5. So that nobody else can read or change our files\n6. Saving often",
+   "conclusion": "Stand in three groups: Before, During, After. Call a precaution, and only the right group claps. Finish with a mixed one: \"Dry hands!\" All three clap, for it is always right.",
+   "assignment": "1. Write a checklist with before, during and after for ironing or for cooking, with the help of an adult.\n2. Which precaution do you think is forgotten most often? How can we remember it?\n3. Pupil A saves every 5 minutes, pupil B every 30 minutes. The light goes off. How much work can each one lose at most?\nAnswers:\n1. and 2. Pupil's own answers\n3. A about 5 minutes, B about 30 minutes",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Before, during and after",
+     "alt": "A table. Before: clean dry hands, no food, look at the cables, set up chair and screen, sign the book, ask before using a flash drive. During: sit well, breaks, save often, passwords secret, call the teacher. After: save and copy, close, sign out, shut down, cover, tidy."
+    }
+   ]
+  },
+  {
+   "id": "p6-computer-studies-3-01",
+   "term": 3,
+   "week": 1,
+   "topic": "Common IT Gadgets",
+   "subtopic": "Sorting gadgets with questions",
+   "minutes": 40,
+   "covers": [
+    "Classification Uses Common IT Gadgets"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. say what it means to classify things\n2. put IT gadgets into groups by their work with information\n3. use a key with yes and no questions to name a gadget",
+   "materials": "Twelve cards with names or drawings of gadgets, chalk, Figure 1.",
+   "previous_knowledge": "Pupils know common IT gadgets and have classified animals with a key in science.",
+   "introduction": "Put twelve cards on the table in a heap. \"Bring order into it!\" Two groups sort in one minute, without any help. Then compare. One group sorted by size, the other by what they have at home. \"Who is right?\" Both. \"To classify means to put things into groups by a feature. We only must say which feature.\"",
+   "presentation": "Step 1: Many ways to classify. Name three features and let pupils give examples. By size: in the pocket, on the table, on the wall. By power: battery, mains, or both. By work: what does the gadget do with information? The last way tells most about its use, so we take it today.\nStep 2: Five groups by work.\nCollect: they take information in. Camera, microphone, scanner, barcode reader.\nWork on it: they calculate and change. Calculator, computer.\nKeep: they store. Flash drive, memory card, external hard disk.\nSend and receive: they bring it over a distance. Mobile phone, radio set, television, router.\nShow: they give it out. Monitor, printer, projector, speakers.\nStep 3: One gadget, many groups. \"Where does the smartphone belong?\" Pupils argue. It collects (camera), works on it (calculator), keeps (photos), sends and shows. \"So we put it where its main work is, send and receive, or we say that it belongs to all five groups.\" The same is true of a computer or a tablet. A radio set only receives. It cannot send.\nStep 4: A key. Draw Figure 1 on the board. \"Think of one of these five gadgets: mobile phone, radio set, camera, calculator, printer. I find it with three questions at most.\" Play it: the pupil answers only yes or no. \"Does it bring news from far away? Yes. Can you answer with it? No.\" It is the radio set. Pupils follow the key with a finger. Do it for the printer: far away no, takes pictures no, works out sums no.\nStep 5: Make a key. Groups get four cards, for example flash drive, projector, microphone, television. They write three questions that separate them. Good questions have only yes or no as an answer and ask for something that we can see or test. \"Is it nice?\" is not a good question. Another group tests the key.\nStep 6: Write the class table with five columns and put all twelve cards in. Pupils add gadgets that they have seen: cash machine, smart watch, POS machine, loudspeaker of the market.\nBoard summary:\nTo classify means to put things into groups by a feature.\nFeatures: size, power, work with information\nGroups by work:\n1. collect: camera, microphone, scanner, barcode reader\n2. work on it: calculator, computer\n3. keep: flash drive, memory card\n4. send and receive: phone, radio set, television, router\n5. show: monitor, printer, projector, speakers\nSmartphone and computer belong to several groups.\nA key names a gadget with yes and no questions.\nA good question can be answered by looking or testing.",
+   "evaluation": "1. What does \"to classify\" mean?\n2. Name the five groups by work.\n3. Into which group does each belong: scanner, printer, flash drive, radio set?\n4. Why does a smartphone belong to several groups?\n5. Use the key: it brings no news from far away, it does not take pictures, it works out sums. What is it?\n6. Is \"Is it expensive?\" a good question for a key? Give a reason.\nAnswers:\n1. To put things into groups by a feature\n2. Collect, work on it, keep, send and receive, show\n3. Scanner: collect; printer: show; flash drive: keep; radio set: send and receive (it receives)\n4. It collects, works on, keeps, sends and shows information\n5. A calculator\n6. No, people do not agree on what is expensive, and we cannot see it",
+   "conclusion": "Five corners, five groups. You call a gadget, and pupils point to the corner. At \"smartphone\" they turn round once with stretched arms.",
+   "assignment": "1. Classify by power: torch, desktop computer, laptop, calculator, television.\n2. Write a key with two questions for: camera, speakers, television.\n3. List five gadgets that you have seen this week and write their group.\nAnswers:\n1. For example battery: torch, calculator; mains: desktop computer, television; both: laptop\n2. For example: Does it take pictures? Yes: camera. No: Does it show pictures? Yes: television. No: speakers\n3. Pupil's own answer",
+   "figures": [
+    {
+     "n": 1,
+     "title": "A key for five gadgets",
+     "alt": "A tree of questions. Does it bring news from far away? Yes: Can you answer with it? Yes: phone, no: radio set. No: Does it take pictures? Yes: camera. No: Does it work out sums? Yes: calculator, no: printer."
+    }
+   ]
+  },
+  {
+   "id": "p6-computer-studies-3-02",
+   "term": 3,
+   "week": 2,
+   "topic": "Common IT Gadgets",
+   "subtopic": "The right gadget for the right use",
+   "minutes": 40,
+   "covers": [
+    "Classification Uses Common IT Gadgets"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. compare four gadgets in a table\n2. choose a gadget for a person and give reasons\n3. work out how long a battery lasts for a number of lessons",
+   "materials": "Role slips with people and their wishes, chalk, Figure 1.",
+   "previous_knowledge": "Pupils know the five groups of gadgets.",
+   "introduction": "Say, \"Mama Ngozi sells pepper. A man wants to sell her a big computer. He says: It is the best!\" Ask, \"Is it the best for her?\" She has no table for it and no socket at her stall. \"There is no best gadget. There is only the right gadget for a use.\"",
+   "presentation": "Step 1: Ask five questions before choosing. Write them. What must it do? Where will it be used? Is there electricity? Who will use it? How much money is there, also for data and repair?\nStep 2: Compare. Draw Figure 1 on the board. Read the columns: smartphone, tablet, laptop, desktop computer. Read the rows: can it be carried, does it work without a socket, is it good for long texts, can it phone everywhere. Ask, \"Which one is best for writing a book on the road?\" (Laptop.) \"Which one for a computer room where nobody should carry it away?\" (Desktop computer.) \"Who can phone from the farm?\" (Smartphone.) Tell pupils that some tablets can phone too. A table shows what is usual.\nStep 3: Where are gadgets used? Collect uses by places.\nSchool: computer and projector for lessons, printer for tests.\nClinic: blood pressure meter with numbers, computer for the cards of the patients.\nMarket and bank: POS machine, cash machine, calculator.\nRoad: navigation on a phone, cameras that count or watch the traffic.\nFarm: phone for prices and weather, radio programme for farmers.\nHome: television, radio set, phone.\nStep 4: Choose for people. Pairs draw a slip and give the gadget with two reasons.\nA reporter writes long texts in different towns. (Laptop: a real keyboard, a battery.)\nA grandfather wants news and has no electricity. (Radio set with batteries: cheap, easy.)\nA nurse goes from village to village and shows short films about clean water. (Tablet: larger picture than a phone, light, battery.)\nA school wants 60 pupils to see one picture. (Projector and a computer.)\nA trader wants to add prices quickly. (Calculator: cheap, or the one in her phone.)\nStep 5: Does the battery last? \"A laptop lasts 5 hours. A lesson has 40 minutes.\" 5 × 60 = 300 minutes. 300 ÷ 40 = 7 remainder 20. So it lasts for 7 lessons. \"A tablet lasts 8 hours?\" 480 ÷ 40 = 12 lessons. Batteries grow old and then last a shorter time, so we do not plan to the last minute.\nStep 6: New or used? \"A used gadget costs less.\" We look at the battery, the screen and whether it still gets updates, and an adult buys it from a shop that gives a receipt. A gadget without a receipt may be stolen.\nBoard summary:\nThere is no best gadget, only the right one for a use.\nAsk: What must it do? Where? Is there electricity? Who uses it? How much money, also for data and repair?\nSmartphone: small, phones everywhere\nTablet: larger picture, light\nLaptop: long texts, can be carried\nDesktop computer: large screen, stays in its place, needs a socket\nBattery: 5 hours = 300 minutes; 300 ÷ 40 = 7 remainder 20, so it lasts for 7 lessons of 40 minutes\nAn adult buys it with a receipt.",
+   "evaluation": "1. Name three questions that we ask before we choose a gadget.\n2. Which gadget is good for long texts on a journey? Why?\n3. Name one use of a gadget in a clinic and one on a farm.\n4. Which gadget would you choose for a village without electricity to hear the news?\n5. A battery lasts 6 hours. How many lessons of 40 minutes is that?\n6. Why do we ask for a receipt?\nAnswers:\n1. Any three of the five questions\n2. Laptop; it has a real keyboard and a battery\n3. For example a computer for the cards of the patients; a phone for the weather\n4. A radio set with batteries\n5. 360 ÷ 40 = 9 lessons\n6. It proves that we bought it; without it the gadget may be stolen",
+   "conclusion": "Come back to Mama Ngozi. The class gives her advice in one sentence with a reason, for example, \"Take a simple phone with a calculator, because you can carry it and it needs no socket.\"",
+   "assignment": "1. Choose a gadget for a tailor who wants to show her dresses to people. Give two reasons.\n2. A phone lasts 10 hours of use. A bus journey lasts 3 hours 20 minutes there and the same back. Is it enough, if the phone is used all the time?\n3. Ask an adult which gadget helps most in his or her work, and why.\nAnswers:\n1. For example a smartphone: it takes photos and sends them\n2. 3 h 20 min + 3 h 20 min = 6 h 40 min; yes, it is enough\n3. Pupil's own answer",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Four gadgets compared",
+     "alt": "A table. Easy to carry: smartphone very, tablet yes, laptop yes, desktop computer no. Works without a socket: yes, yes, yes, no. Good for long texts: no, a little, yes, yes. Phones from everywhere: yes, some do, no, no. Size of the picture: small, medium, large, largest."
+    }
+   ]
+  },
+  {
+   "id": "p6-computer-studies-3-03",
+   "term": 3,
+   "week": 3,
+   "topic": "Internet II",
+   "subtopic": "E-mail: address, subject and message",
+   "minutes": 40,
+   "covers": [
+    "Internet II"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. say what an e-mail is\n2. name the parts of an e-mail address\n3. write a short, polite e-mail on a form",
+   "materials": "A paper form as in Figure 1 for each pupil, chalk, envelopes, Figure 1.",
+   "previous_knowledge": "Pupils know web addresses, letters and what a server is.",
+   "introduction": "Ask, \"A letter goes by bus from Sokoto to Calabar. How long does it take?\" Pupils guess days. \"And an e-mail?\" Seconds. \"But the letter and the e-mail need the same three things. Which?\" A receiver, a message, a sender. Keep the three words on the board.",
+   "presentation": "Step 1: Meaning. \"E-mail means electronic mail. It is a letter that goes over the internet from one mailbox to another.\" The mailbox is on a server, so the letter waits there until the receiver opens it. The receiver need not be at the computer when it arrives. This is different from a phone call.\nStep 2: The address. Write hilltop.class6@example.org. \"The sign @ is read as at. In front of it stands the name of the user, behind it the name of the mail service.\" No space is allowed. Everybody has a different address, as no two houses have the same place. Pupils read three addresses aloud: \"farm dot okoro at example dot org\". Find the wrong ones: musa.example.org (no @), ada bello@example.org (a space), uche@example.org (right).\nStep 3: The form. Draw Figure 1 on the board. To: the address of the receiver. Subject: in a few words, what is it about? Then the message, then the button Send. Ask, \"Why do we need a subject?\" The receiver gets many letters and sees at once which one is important. \"Hello\" is a bad subject. \"Visit of Class 6 on 21 May\" is a good one.\nStep 4: Write politely. Greeting, two to five short sentences, a question or a wish, thanks, name. Compare: \"send me the pics\" and \"Dear Aunt Bisi, thank you for your visit. Could you please send me the photos of the garden? Greetings, Femi\". Which one will be answered gladly? No capital letters for a whole sentence, and we read it once more before we press Send. Once it is sent, we cannot be sure to get it back.\nStep 5: Write one. Pupils fill in their paper form: to a farmer, a cousin or another class. They fold it, write the address on the outside, and a pupil as \"server\" puts it on the table of the right person. A letter with a wrong address comes back with the words \"Address not found\".\nStep 6: Who has an address? Many services allow a mailbox of one's own only from a certain age, often 13. Children write together with a parent or the teacher, from the address of the family or the class. We give no address, phone number or photo to people whom we do not know.\nBoard summary:\nE-mail: a letter that goes over the internet from one mailbox to another\nAddress: hilltop.class6@example.org\nname of the user + @ (at) + mail service; no space\nTo: address of the receiver\nSubject: a few words, for example \"Visit of Class 6 on 21 May\"\nMessage: greeting, short sentences, thanks, name\nRead it once more, then press Send. We cannot be sure to get it back.\nThe mail waits on a server until it is opened.\nChildren write together with a parent or teacher.",
+   "evaluation": "1. What does e-mail mean?\n2. Which sign is in every e-mail address?\n3. What stands in front of this sign?\n4. Find the mistake: sani.example.org\n5. What is a good subject for a letter in which you thank your uncle for a book?\n6. Must the receiver sit at the computer when the e-mail arrives? Why?\nAnswers:\n1. Electronic mail, a letter that goes over the internet\n2. @\n3. The name of the user\n4. The sign @ is missing\n5. For example: Thank you for the book\n6. No, it waits in the mailbox on the server",
+   "conclusion": "Speak an e-mail with gestures: \"To\" (point to a person), \"Subject\" (one finger), \"Message\" (write in the air), \"Read again\" (hand over the eyes), \"Send\" (blow over the hand). Three pupils do it with an example.",
+   "assignment": "1. Write an e-mail on paper to a class in another town. Tell one thing about your school and ask one question.\n2. Write two differences between an e-mail and a letter on paper.\n3. Correct this message: \"HEY GIVE ME YOUR NOTES NOW\"\nAnswers:\n1. Pupil's own work with To, Subject, greeting, message, name\n2. For example it takes seconds, it needs electricity and the internet, it needs no stamp\n3. For example: Dear Amina, could you please lend me your notes? Thank you, Chidi",
+   "figures": [
+    {
+     "n": 1,
+     "title": "The form of an e-mail",
+     "alt": "A form with the line To: okoro.farm@example.org, the line Subject: Visit of Class 6 on 21 May, a short polite message to Mr Okoro with greeting and name, and the button Send."
+    }
+   ],
+   "care": "Read this first: Work on the paper form with invented addresses. Nobody writes a real address, phone number or password on the board."
+  },
+  {
+   "id": "p6-computer-studies-3-04",
+   "term": 3,
+   "week": 4,
+   "topic": "Internet II",
+   "subtopic": "The inbox: answer, attach, and see through tricks",
+   "minutes": 40,
+   "covers": [
+    "Internet II"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. tell the difference between Reply and Forward\n2. explain what an attachment is\n3. recognise a trick mail by its signs",
+   "materials": "Five paper mails (as in Figure 1) in full length, a paper clip, chalk, Figure 1.",
+   "previous_knowledge": "Pupils know the parts of an e-mail and the rules for strangers.",
+   "introduction": "Pin a photo or drawing to a letter with a paper clip. \"I send the letter. What travels with it?\" The drawing. Then ask, \"What if somebody has pinned a scorpion to the letter?\" Shudder. \"Today we learn to look at what is pinned, before we touch it.\"",
+   "presentation": "Step 1: The inbox. \"Mails that arrive lie in the inbox. The list shows sender, subject and time. New ones are bold.\" Those that we wrote lie under Sent. Mails that the service thinks are bad go into the folder Spam. Spam is mail that nobody asked for, often advertising or tricks.\nStep 2: Reply or Forward? Reply: we answer the sender. The address stands there already. Forward: we send the mail on to somebody else. \"Aunt Bisi asks when the play begins.\" (Reply.) \"The farmer writes the time of the visit, and the parents should see it.\" (Forward.) \"A friend tells you something private.\" (Reply, but do not forward it without asking.)\nStep 3: Attachment. \"A file that goes with a mail is called an attachment: a photo, a document, a drawing. The sign is a paper clip.\" We name it in the text: \"I send you the plan of the farm.\" Very large files take long and need much data. An attachment can also carry a virus. So we open only what we expect from a person we know, and ask the teacher.\nStep 4: Trick mails. Draw Figure 1 on the board. Read the five mails in the inbox. Pupils find which two are tricks. Collect the signs.\nA prize in a game that we never played.\nHurry: \"within one hour\", \"today only\".\nA wish for a password, a code, money or a bank card.\nA sender whose name does not fit the address, or strange spelling.\nAn attachment that we do not expect.\n\"One sign is enough to stop. A bank never asks for a PIN by mail.\"\nStep 5: What do we do? Teach four words: do not answer, do not click, tell an adult, then delete. Play it: five pupils read a paper mail aloud. The class shows a flat hand for \"Stop\" or a thumb up. Example: \"Dear Class 6, the visit is on Thursday at 9. Bring hats. Mr Okoro.\" (Good, we know him and expect it.) \"Your mailbox will be closed. Send your password today.\" (Stop.)\nStep 6: Good manners. Answer within a day or two. Do not write in anger: wait until the next day. Do not send a chain letter that says, \"Send this to ten people, or you will have bad luck.\" It only fills mailboxes.\nBoard summary:\nInbox: mails that arrived. Sent: mails that we wrote. Spam: mail that nobody asked for\nReply: answer the sender. Forward: send it on to somebody else\nAttachment: a file that goes with the mail (sign: paper clip)\nOpen only what you expect from people you know.\nSigns of a trick mail:\n1. a prize without a game\n2. hurry\n3. asks for password, code or money\n4. strange sender or spelling\n5. attachment that we do not expect\nDo not answer, do not click, tell an adult, delete.\nDo not send chain letters on.",
+   "evaluation": "1. What does Reply do, and what does Forward do?\n2. What is an attachment?\n3. What is spam?\n4. Name three signs of a trick mail.\n5. \"You have won a phone! Send your code in 10 minutes.\" What do you do?\n6. Why do we ask before we forward a private mail?\nAnswers:\n1. Reply answers the sender; Forward sends the mail on to somebody else\n2. A file that goes with a mail\n3. Mail that nobody asked for, often advertising or tricks\n4. Any three: a prize, hurry, asks for password or money, strange sender or spelling, attachment that we do not expect\n5. I do not answer or click, I tell an adult and delete it\n6. The writer told it only to us",
+   "conclusion": "Sort in one minute: call short lines, and pupils say \"Reply\", \"Forward\" or \"Stop\": \"When does the bus leave?\" \"Tell all parents: the play begins at 4.\" \"Your bank needs your PIN!\"",
+   "assignment": "1. Write a trick mail about a free bicycle and mark three signs in it, so that a small child learns from it. Tear it up after you have shown it in class.\n2. Write a polite answer to: \"Dear Class 6, how many pupils will come? Mr Okoro\"\n3. Explain to an older person at home why nobody should give a PIN by mail or phone.\nAnswers:\n1. Pupil's own work; check that the signs are marked\n2. For example: Dear Mr Okoro, we are 32 pupils and 2 teachers. Thank you. Class 6\n3. A PIN is only for its owner; a bank never asks for it; whoever asks wants to steal",
+   "figures": [
+    {
+     "n": 1,
+     "title": "An inbox with five mails",
+     "alt": "A list. 1 Mr Okoro: Thursday at 9 is fine. 2 PRIZE 4 YOU: You won! Send your code today. 3 Aunt Bisi: Photos of the garden, with a paper clip. 4 B4nk-Help: Your PIN is needed in 1 hour. 5 Class 6 Kano: Our answer to your letter. Question: which two mails are tricks?"
+    }
+   ],
+   "care": "Read this first: Use only paper mails. The trick mails of the homework are shown in class and then torn up, never sent."
+  },
+  {
+   "id": "p6-computer-studies-3-05",
+   "term": 3,
+   "week": 5,
+   "topic": "Internet II",
+   "subtopic": "Fetching and sending: download and upload",
+   "minutes": 40,
+   "covers": [
+    "Internet II"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. tell the difference between download and upload\n2. work out how long a download takes\n3. name three things to think of before downloading",
+   "materials": "Two boxes with the words \"My computer\" and \"Server\", paper files, chalk, Figure 1.",
+   "previous_knowledge": "Pupils know servers, data bundles, MB and viruses.",
+   "introduction": "Put a bucket on the table and one on the floor. Pour a little water from the upper into the lower one. \"Where is the water now?\" Then carry it up again. \"Files also go in two directions. Down to me, and up to the server.\"",
+   "presentation": "Step 1: The two words. Draw Figure 1 on the board. \"Download: we fetch a file from a server to our own device. Upload: we send a file from our device to a server.\" Pupils show it with the hand: down to me, up to the server. Call jobs. \"I fetch the timetable from the website of the school.\" (Download.) \"The teacher puts the photos of sports day on the website.\" (Upload.) \"Mother gets a new program.\" (Download.) \"I hand in my homework over the internet.\" (Upload.) What happens to the first file? It stays. The other one is a copy.\nStep 2: How long does it take? \"Our line brings 2 MB in each second. This is an example. Real lines are quicker or slower.\" Rule: time = size ÷ speed. A photo of 4 MB: 4 ÷ 2 = 2 seconds. A film of 60 MB: 60 ÷ 2 = 30 seconds. A program of 600 MB: 600 ÷ 2 = 300 seconds = 5 minutes. \"In the evening many people use the line, and it brings only 1 MB in a second. How long does the film take now?\" 60 seconds, twice as long.\nStep 3: Fetch or only look? \"When we watch a film or hear a song on the internet without keeping it, this is called streaming. Each time we hear it, it uses data again.\" The song has 5 MB. Heard 10 times by streaming: 50 MB. Downloaded once: 5 MB, and then we hear it without the internet. So a lesson film that a class uses often is better downloaded, if the maker allows it.\nStep 4: Think before you download. Let pupils find the reasons.\nIs it allowed? Songs, films, books and programs belong to somebody. Many may be fetched only if we pay or have permission.\nIs it safe? Only from places that the teacher or a parent knows. Then scan it.\nIs there room? A file of 600 MB does not fit when only 400 MB are free.\nDo we have enough data and power?\nStep 5: Think before you upload. \"What goes up can be seen and copied by others.\" No photos of other people without their yes, no addresses, no work of others as our own. Often we do not get it back.\nStep 6: Play it. Two rows carry paper files from box to box. The leader calls \"Download!\" or \"Upload!\" and the size. The class counts the seconds with 2 MB in each second. A slip with a black X is a virus: who opens it without scanning loses a point.\nBoard summary:\nDownload: fetch a file from a server to our device\nUpload: send a file from our device to a server\nThe first file stays. The other one is a copy.\nTime = size ÷ speed. Example with 2 MB in a second:\nphoto 4 MB: 4 ÷ 2 = 2 s\nfilm 60 MB: 60 ÷ 2 = 30 s\nprogram 600 MB: 600 ÷ 2 = 300 s = 5 minutes\nStreaming: hear or see without keeping it; uses data each time\nBefore a download: Is it allowed? Is it safe? Is there room? Is there enough data?\nBefore an upload: Does everybody agree? Is nothing private in it?",
+   "evaluation": "1. What does download mean?\n2. Give an example of an upload.\n3. A file has 80 MB, the line brings 4 MB in a second. How long does the download take?\n4. A song of 6 MB is streamed 5 times. How much data is used?\n5. Name two questions before a download.\n6. The storage has 250 MB free, the file has 300 MB. What happens?\nAnswers:\n1. To fetch a file from a server to our own device\n2. For example the teacher puts photos on the website of the school\n3. 80 ÷ 4 = 20 seconds\n4. 5 × 6 = 30 MB\n5. Any two: Is it allowed? Is it safe? Is there room? Is there enough data?\n6. It does not fit; 50 MB are missing",
+   "conclusion": "Hands down for download, hands up for upload. Call eight cases, faster and faster. The last one is, \"I send my picture to the class website.\"",
+   "assignment": "1. Download or upload? (a) a friend's birthday card comes to our phone (b) we put our recipe on the website of the class (c) Father fetches a form.\n2. How long does a file of 150 MB take with 3 MB in a second?\n3. Write two sentences why we ask before we put a photo of a friend on the internet.\nAnswers:\n1. (a) download (b) upload (c) download\n2. 150 ÷ 3 = 50 seconds\n3. For example: The friend decides about his or her picture. Others can copy it, and we do not get it back.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Download and upload",
+     "alt": "Above a server, below our device, a laptop. A blue arrow goes down: download, fetch a file, for example a timetable or a form. A green arrow goes up: upload, send a file, for example homework or photos."
+    }
+   ],
+   "care": "Read this first: If you use a real computer, download only a file that you have tested before, from a site that you know. Pupils upload no photos or names."
+  },
+  {
+   "id": "p6-computer-studies-3-06",
+   "term": 3,
+   "week": 6,
+   "topic": "Internet II",
+   "subtopic": "Can I believe this page?",
+   "minutes": 40,
+   "covers": [
+    "Internet II"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. ask four questions about a web page\n2. compare two pages and give points\n3. explain why one source is not enough",
+   "materials": "Two paper pages as in Figure 1 in large writing, slips with statements, chalk, Figure 1.",
+   "previous_knowledge": "Pupils know search words, links and web addresses.",
+   "introduction": "Say in a serious voice, \"Yesterday I read on the internet that cows have eight legs, but they hide four.\" Wait. Pupils laugh. \"Why do you not believe me? It was on the internet!\" They know cows. \"And if the page had been about an animal that you have never seen?\" Silence. \"For this we need questions.\"",
+   "presentation": "Step 1: Everybody can write. \"On the internet nobody asks a writer: Is it true? A doctor can write about malaria, and somebody who wants to sell a powder can also write about malaria.\" Some mistakes happen without bad will, some pages are made to deceive. Pictures and films can also be changed or made by a computer.\nStep 2: Four questions. Write them.\nWho wrote it? Is there a name, a school, a hospital, an office?\nWhy was it written? To teach, or to sell something?\nWhen? Is there a date, and is it still right?\nWhere from? Does the page say how it knows this?\nTeach the short form: who, why, when, where from.\nStep 3: Two pages. Draw Figure 1 on the board. Both are invented and tell about mosquitoes. Page A has the name of a health centre, a date, and says how it was found out. Page B has no name, shouts with capital letters and sells a powder. Give one point for each good answer. Page A: who 1, why 1, when 1, where from 1: 4 points. Page B: 0 points. \"Which one do we use for our report?\"\nStep 4: Ask a second and a third. \"Even a page with 4 points can have a mistake.\" So we look whether two other good sources say the same: another website, a book, a teacher, a nurse. Try it with a number: Page 1 says the river is 4,180 km long, page 2 says about 4,180 km, page 3 says 480 km. Which number is probably wrong? The third, perhaps a digit was lost. The Niger is in fact about 4,180 km long.\nStep 5: Sort the statements. Groups get slips and say what they would do. \"Boiling kills germs in water.\" (True, science book and nurse say the same.) \"This powder heals every illness, only today.\" (Do not believe: nothing heals every illness, and it wants to sell.) \"School is closed tomorrow, says a message without a name.\" (Ask the school.) \"A friend sends a photo of a goat with two heads.\" (Perhaps changed. Ask where it comes from.)\nStep 6: Do not pass it on. \"A false story runs quickly, because everybody sends it on. We are the brake.\" If we do not know that it is true, we do not send it. With questions of health we always ask a nurse, a doctor or our parents, never a page alone.\nBoard summary:\nEverybody can write on the internet. Not everything is true.\nFour questions:\n1. Who wrote it?\n2. Why? To teach or to sell?\n3. When? Is there a date?\n4. Where from? How does the page know it?\nOne point for each good answer. Page A: 4 points. Page B: 0 points\nCompare with two other good sources: book, teacher, another website\nPictures can be changed too.\nNot sure? Do not send it on.\nHealth: ask a nurse, a doctor or your parents.",
+   "evaluation": "1. Why is not everything on the internet true?\n2. Name the four questions.\n3. A page has a name and a date, but it wants to sell something and does not say how it knows it. How many points does it get?\n4. Why do we look at more than one source?\n5. A message without a name says, \"Drink this leaf and never go to a doctor.\" What do you do?\n6. What should we do with a story if we do not know whether it is true?\nAnswers:\n1. Everybody can write, and nobody checks it first\n2. Who? Why? When? Where from?\n3. 2 points\n4. Even a good page can have a mistake\n5. I do not believe it, do not send it on, and ask my parents, a nurse or a doctor\n6. Not send it on",
+   "conclusion": "\"Brake or go?\" Say a sentence with a source: \"The nurse told us ...\" \"Somebody wrote ...\" \"The headmistress said in the assembly ...\" \"A page that sells shoes says ...\". Pupils press a foot on the brake or wave it on.",
+   "assignment": "1. Give points to a poster, a newspaper article or an advertisement at home with the four questions.\n2. Write one true and one false statement about an animal. Your neighbour must say how to check them.\n3. Two books say that a spider has eight legs, one page says six. What do you write in your report, and why?\nAnswers:\n1. and 2. Pupil's own work\n3. Eight; two good sources say the same, and we can count the legs",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Two pages about malaria",
+     "alt": "Page A: Mosquitoes and malaria, sleep under a net, says that 200 people were asked, signed by a health centre with a name and the date 3 March 2026: 4 points. Page B: No more malaria, everybody says it, our powder helps in one hour, buy today; no name, no date, wants to sell: 0 points."
+    }
+   ],
+   "care": "Read this first: The page about the powder is invented and false. Say so clearly. For illness we go to a nurse or doctor."
+  },
+  {
+   "id": "p6-computer-studies-3-07",
+   "term": 3,
+   "week": 7,
+   "topic": "Internet II",
+   "subtopic": "What we send does not come back",
+   "minutes": 40,
+   "covers": [
+    "Internet II"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. work out how quickly a picture spreads\n2. explain what a digital footprint is\n3. say how to help somebody who is hurt on the internet",
+   "materials": "Chalk, wet sand or a tray with flour for a footprint, slips of paper, Figure 1.",
+   "previous_knowledge": "Pupils know upload, private information and the four words \"Stop, keep, close, tell\".",
+   "introduction": "Press a shoe into wet sand or flour. \"I go away. What stays?\" The print. Smooth it with the hand. \"In sand it is gone tomorrow. On the internet a print can stay for years, and I cannot smooth it, because others have copied it.\"",
+   "presentation": "Step 1: The footprint. \"All that we write, show and click on the internet leaves traces. All traces together are our digital footprint.\" Later others may read it: classmates, teachers, somebody who wants to give us work. \"What should they find?\" Pupils name things that they would be proud of: a story, a picture of their own, kind words.\nStep 2: One picture, many eyes. Draw Figure 1 on the board. Bayo sends a silly photo of his friend to 3 people. Each of them sends it to 3 others, and these send it to 3 others again. \"How many got it in the third round?\" 3 × 3 × 3 = 27. \"How many have it together with Bayo?\" 1 + 3 + 9 + 27 = 40. \"Bayo deletes his photo. How many are still there?\" 39. Let the class play it with slips until all have one, then ask Bayo to collect them. It takes far longer than the sending.\nStep 3: Three questions before Send. Would I say it to the person's face? Would I show it to my grandmother? May it still be there in ten years? If one answer is No, we do not send it.\nStep 4: When words hurt. \"To hurt somebody again and again by messages or pictures is called cyberbullying. It follows a child home, into the bedroom.\" Ask, \"Who is in such a story?\" The one who does it, the one who is hurt, and many who watch. The watchers are the most, and they can end it.\nStep 5: What can watchers do? Act three short scenes without names from the class. Somebody shows a mean picture and laughs. The good ways: I do not laugh, and I do not send it on. I say, \"Stop, this is not right.\" I go to the child and say, \"I am with you.\" I tell a grown-up. This is not telling tales. It is help. For the one who is hurt: do not answer, keep the messages, tell a grown-up whom you trust. It is not your fault.\nStep 6: Put it right. \"What if I have done it myself?\" Take it away at once, ask those who have it to delete it, say sorry to the person, and tell a grown-up. Everybody can learn.\nBoard summary:\nDigital footprint: all traces that we leave on the internet\nOne photo, each one sends it to 3 others:\n1 + 3 + 9 + 27 = 40 people have it after three rounds\nDeleting my own picture does not delete the other 39.\nBefore Send:\n1. Would I say it to the person's face?\n2. Would I show it to my grandmother?\n3. May it still be there in ten years?\nCyberbullying: hurting somebody again and again by messages or pictures\nWatchers can help: do not laugh, do not send it on, stand by the child, tell a grown-up.\nIf I am hurt: do not answer, keep it, tell. It is not my fault.",
+   "evaluation": "1. What is a digital footprint?\n2. A joke goes from 1 pupil to 2 others, and each one sends it to 2 more, for three rounds. How many have it together with the first?\n3. Why does it not help much to delete my own picture afterwards?\n4. Name two of the three questions before Send.\n5. What is cyberbullying?\n6. A classmate shows you a mean picture of another child. What do you do?\nAnswers:\n1. All traces that we leave on the internet\n2. 1 + 2 + 4 + 8 = 15\n3. Others have copies of it\n4. Any two: Would I say it to the face? Would I show it to my grandmother? May it still be there in ten years?\n5. Hurting somebody again and again by messages or pictures\n6. I do not laugh or send it on, I say stop, stand by the child and tell a grown-up",
+   "conclusion": "Each pupil writes one kind sentence about a classmate, whose name you give out, on a slip. The slips are given over. \"This is also a footprint. It may stay for ten years.\"",
+   "assignment": "1. Write five things that you would like others to find about you in ten years.\n2. Each one sends a message to 4 others, for two rounds after the first sender. How many have it together?\n3. Write what you would say to a friend who has been hurt by messages.\nAnswers:\n1. and 3. Pupil's own answers\n2. 1 + 4 + 16 = 21",
+   "figures": [
+    {
+     "n": 1,
+     "title": "One photo after three rounds",
+     "alt": "A tree of dots. At the top one dot, Bayo. Round 1: 3 dots. Round 2: 9 dots. Round 3: 27 dots. Each dot is joined with 3 dots below it. 1 + 3 + 9 + 27 = 40 people have the picture."
+    }
+   ],
+   "care": "Read this first: Use no real case of your school. If a child tells you something worrying, listen calmly, do not blame, and follow the child protection steps of your school. Keep an eye on pupils who become quiet."
+  },
+  {
+   "id": "p6-computer-studies-3-08",
+   "term": 3,
+   "week": 8,
+   "topic": "IT and the Society",
+   "subtopic": "How IT helps people in their work",
+   "minutes": 40,
+   "covers": [
+    "IT and the Society"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. explain what IT and society mean\n2. compare work before and with IT in five fields\n3. describe one step-by-step example from Nigeria",
+   "materials": "Ten slips with jobs \"before\" and \"with IT\", chalk, Figure 1.",
+   "previous_knowledge": "Pupils know IT gadgets and the uses of the internet.",
+   "introduction": "Invite the class to an interview. A pupil plays a grandmother who tells how she sent news when she was young: a letter, a messenger, waiting for a week. Another plays her granddaughter with a phone. \"Which of the two has more time? Which of the two has more letters in a box to read again?\" Both have something.",
+   "presentation": "Step 1: Two words. \"IT, information technology, means the machines, programs and networks with which we collect, work on, keep and send information. Society means all of us who live together: families, markets, schools, clinics, offices.\" The question of today: what does IT change for us?\nStep 2: Before and now. Draw Figure 1 on the board. Go through the lines and ask for the gain each time.\nHealth: cards of patients on paper; now a computer finds a card in seconds. Gain: time, and the doctor sees what was given before.\nFarm: the price was heard only in the market; now the farmer asks by phone before the journey. Gain: a better price, no useless way.\nMoney: one had to go to the bank and wait; now many payments go by phone or card. Gain: time, less cash in the bag.\nSchool: one book for many; now also lessons by radio, film and computer.\nGovernment and exams: results were hung up far away; now many can be seen on a phone.\nStep 3: The way of a tomato. Tell the example step by step. Hajiya Laraba grows tomatoes near Zaria. 1 She hears the weather on the radio and picks one day before the rain. 2 She asks two markets for the price by phone: ₦18,000 for a basket in one, ₦21,000 in the other. 3 She has 12 baskets. The difference is 12 × ₦3,000 = ₦36,000. 4 The second market is farther, and the lorry costs ₦10,000 more. 5 So she still gains ₦26,000. \"What was the most useful thing here?\" The information, not the phone itself. The prices are invented.\nStep 4: New work. \"IT makes new jobs.\" Collect: repairing phones, selling data, designing pictures, writing programs, making films, entering data. Which of them could we begin to learn at school? Reading, typing, drawing, clear thinking.\nStep 5: People with a disability. A program reads a text aloud for a person who cannot see. Large letters help weak eyes. Messages help a person who cannot hear on the phone. \"For these people IT is not only quicker. It opens a door.\" Pairs match the slips \"before\" and \"with IT\" and read the pairs aloud with the words \"Before ..., now ..., so ...\".\nBoard summary:\nIT: machines, programs and networks with which we collect, work on, keep and send information\nSociety: all people who live together\nIT helps:\nhealth: cards are found in seconds\nfarm: weather and prices before the journey\nmoney: payments by phone or card\nschool: lessons by radio, film and computer\npeople with a disability: a program reads aloud, messages for those who cannot hear\nNew jobs: repairing phones, designing, programming, making films\nTomatoes: 12 × ₦3,000 = ₦36,000 more, minus ₦10,000 for the lorry = ₦26,000 gain\nNot the gadget helps, but the right information at the right time.",
+   "evaluation": "1. What does society mean?\n2. How does IT help in a clinic?\n3. How does a phone help a farmer before she goes to market?\n4. Name two new jobs that came with IT.\n5. How can IT help a person who cannot see?\n6. A basket brings ₦2,000 more in the far market. A farmer has 15 baskets, and the way costs ₦12,000 more. How much does he gain?\nAnswers:\n1. All people who live together\n2. The card of a patient is found in seconds, and the doctor sees what was given before\n3. She asks for prices and hears the weather\n4. For example repairing phones and designing\n5. A program reads texts aloud\n6. 15 × ₦2,000 = ₦30,000; ₦30,000 − ₦12,000 = ₦18,000",
+   "conclusion": "Each row makes one sentence, \"Without IT ... would be slower, because ...\". The other rows listen whether the reason is right.",
+   "assignment": "1. Ask an older person how one of these was done in his or her youth: sending money, hearing news, booking a journey. Write before and now.\n2. Choose a job in your street. Write how IT helps it, or how it could help.\n3. Write two things that were better or nicer before.\nAnswers:\nPupil's own work. In task 1 look for two clear parts, before and now. In task 3 for example more visits, letters that one can keep.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Five fields before and now",
+     "alt": "A table. Health: cards on paper; card found in seconds. Farm: price heard only in the market; price asked by phone. Money: way to the bank, waiting; phone or card. School: one book for many; also radio, film, computer. Results: list on a wall far away; seen on a phone."
+    }
+   ]
+  },
+  {
+   "id": "p6-computer-studies-3-09",
+   "term": 3,
+   "week": 9,
+   "topic": "IT and the Society",
+   "subtopic": "The other side: harm, and how we stay fair",
+   "minutes": 40,
+   "covers": [
+    "IT and the Society"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. name five problems that IT brings\n2. suggest something against each problem\n3. take part in a debate with reasons",
+   "materials": "A stick and string as a balance, two bags with stones, chalk, Figure 1.",
+   "previous_knowledge": "Pupils know how IT helps people, trick mails, false news and cyberbullying.",
+   "introduction": "Hang the stick on a string as a balance. \"Last week we filled only this side.\" Put a bag with stones on the left. It sinks. \"Is IT only good?\" Pupils call out what must be put on the other side, and with every true word a stone goes into the right bag.",
+   "presentation": "Step 1: The other side. Draw Figure 1 on the board. Write the words on the plates with the class.\nFraud: thieves trick people with messages and calls.\nFalse news: it makes people afraid or angry.\nLoss of time: hours at the screen, less sleep, less talk at the table.\nJobs change: some work disappears when a machine does it.\nPrivate things become known.\nOld gadgets become refuse with poisons in it.\nNot everybody has it: some have no network, no electricity, no money or have not learnt it.\nStep 2: What helps? For each word pupils look for a remedy. Fraud: never give a PIN, ask a second person. False news: four questions, do not send it on. Time: fixed hours, no phones at meals. Jobs: go on learning all your life. Old gadgets: repair, give away, collect. \"Which of these can a child of our age do?\" Mark them with a star.\nStep 3: Is it fair? Tell it. \"The results of a competition are given only on a website. In one school 30 of 40 pupils can look at them. In another school, where there is hardly any network, only 10 of 40 can.\" How many cannot? 10 and 30. \"What must the organisers do?\" Also send a list on paper, read it on the radio, let the school computer be used. Say, \"Good IT leaves nobody outside.\"\nStep 4: Debate. The sentence is: \"Every pupil of Primary 6 should have a phone.\" Two groups of four speak for it and against it. The others are judges. Rules: each one speaks half a minute; begin with \"I think ..., because ...\"; answer the reason and not the person. After the debate the judges name the two best reasons, one from each side, and do not vote only for their friends. Tell the class that nobody must say whether he or she has a phone.\nStep 5: A bridge. \"Is there something between Yes and No?\" For example a class phone, a time for learning in the library, a simple phone only for calls. Most questions about IT have such a bridge.\nBoard summary:\nIT also brings problems:\n1. fraud: never give a PIN, ask a second person\n2. false news: check, do not send it on\n3. loss of time and sleep: fixed hours, no phones at meals\n4. some jobs disappear: go on learning\n5. private things become known: think before you send\n6. old gadgets: repair, give away, collect\n7. not everybody has it: also use paper, radio and the school computer\nGood IT leaves nobody outside.\nDebate: I think ..., because ...\nAnswer the reason, not the person.",
+   "evaluation": "1. Name four problems that IT brings.\n2. What helps against fraud?\n3. Why can some people not use IT? Give two reasons.\n4. News is given only on a website. 50 pupils are in the school, 35 can look at it. How many cannot, and what helps them?\n5. What do we do with old gadgets?\n6. Finish: \"In a debate I answer the ..., not the ...\"\nAnswers:\n1. Any four: fraud, false news, loss of time, jobs change, private things become known, old gadgets, not everybody has it\n2. Never give a PIN or password, ask a second person\n3. Any two: no network, no electricity, no money, not learnt it\n4. 50 − 35 = 15; for example a list on paper or an announcement at assembly\n5. Repair them, give them away or bring them to a collection place\n6. reason, person",
+   "conclusion": "Take the balance again. For every remedy that the class names, take one stone out of the right bag. It rises. \"We do not throw IT away. We make the bad side lighter.\"",
+   "assignment": "1. Write three reasons for or against phones in school. Begin with \"I think\".\n2. Make an agreement with your family about one hour without screens. Write what you did in this hour.\n3. How can your school tell something to parents who have no phone? Write two ways.\nAnswers:\n1. and 2. Pupil's own work\n3. For example a letter with the pupil, a notice at the gate, an announcement in the church, the mosque or the market",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Help and harm on the balance",
+     "alt": "A balance with two plates at the same height. Left, help: quick news, better care, payments, new jobs, learning. Right, harm: fraud, false news, lost time and sleep, old gadgets, not for all. Below the question: what can we do to make the right side lighter?"
+    }
+   ],
+   "care": "Read this first: Nobody has to say whether the family has a phone, power or internet."
+  },
+  {
+   "id": "p6-computer-studies-3-10",
+   "term": 3,
+   "week": 10,
+   "topic": "IT and the Society",
+   "subtopic": "Project: IT in our community, a survey and a report",
+   "minutes": 40,
+   "covers": [
+    "IT and the Society",
+    "Classification Uses Common IT Gadgets"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. collect answers in a class survey with tally marks\n2. show the result in a bar chart\n3. write a short report with five parts",
+   "materials": "Squared paper, ruler, coloured pencils, chalk, Figure 1 and Figure 2.",
+   "previous_knowledge": "Pupils know tables, bar charts, headings, lists and tables in a document and what IT does in society.",
+   "introduction": "Say, \"A company wants to help our community with IT. It asks: What do people need most?\" Pupils call out ideas. \"I think, you think, he thinks. How do we find out what is true?\" We ask, count and write a report. \"Today you are researchers.\"",
+   "presentation": "Step 1: A good question (5 minutes). The question for the class is: \"For which of these do people in our community use IT most often?\" The answers: to phone and write; news and music; money; learning. Each pupil thinks of one adult whom he or she knows well, without saying who it is, and chooses one answer. \"Why only one answer?\" So that the total is the number of pupils. We ask no names and nobody is laughed at.\nStep 2: Count (5 minutes). One pupil calls, one makes tally marks on the board. Add the numbers and compare with the number of pupils. Use this example if you wish: phone and write 16, news and music 11, money 8, learning 5. 16 + 11 + 8 + 5 = 40 pupils.\nStep 3: Draw (8 minutes). Draw Figure 1 on the board. The answers stand below, the numbers at the side in steps of 4. All bars have the same width and the same distance. Pupils draw the bars of their own class. Ask, \"What do you read at once?\" In the example learning is the smallest bar. \"How many more use it to phone and write than to learn?\" 16 − 5 = 11.\nStep 4: The report (12 minutes). Draw Figure 2 on the board. A report has five parts. 1 Title. 2 Question: what did we want to know? 3 Way: whom did we ask and how? 4 Result: numbers and chart. 5 What we think: what does it mean, and what do we suggest? Write the last part of the example together: \"Most people use IT to phone and write. Only 5 of 40 use it for learning. We suggest that the school opens its library with a computer on one afternoon a week.\" Groups of four write their own report, one page long. At the computer they use: heading in the centre, a table, the chart as a picture, Save As with a good name.\nStep 5: Present (5 minutes). Two groups read their reports. The class asks, \"How do you know this?\" If the answer stands in the numbers, the report is good. If it stands only in our wishes, we must write \"we think\". Our class is small and not the whole community, and this must stand in the report too.\nBoard summary:\nSurvey and report\n1. one clear question, answers to choose from\n2. count with tally marks, check the total: 16 + 11 + 8 + 5 = 40\n3. bar chart: same width, same distance, numbers at the side\n4. report: title, question, way, result, what we think\nIn the example:\nphone and write 16, news and music 11, money 8, learning 5\n16 − 5 = 11 more to phone and write than to learn\nWhat the numbers show is a result. What we wish is an opinion: write \"we think\".\nWe ask no names.",
+   "evaluation": "1. Why does each pupil choose only one answer?\n2. The numbers are 12, 9, 7 and 6. How many pupils were asked?\n3. What must be the same for all bars in a bar chart?\n4. Name the five parts of the report.\n5. \"Everybody should learn to type.\" Is this a result or an opinion?\n6. How many pupils in the example did not choose \"phone and write\"?\nAnswers:\n1. So that the total is the number of pupils\n2. 12 + 9 + 7 + 6 = 34\n3. The width, the distance and the scale\n4. Title, question, way, result, what we think\n5. An opinion\n6. 40 − 16 = 24",
+   "conclusion": "Look back at the year. Each pupil finishes one sentence: \"I can now ...\" or \"With IT I would like to help ...\". Hang the reports where other classes can read them.",
+   "assignment": "1. Write your report cleanly on one page with all five parts.\n2. Show it to an adult and ask what he or she thinks about your suggestion.\n3. Make a new question with four answers for next year's Primary 6.\nAnswers:\nPupil's own work. Check the total, equal bars, all five parts, and that results and opinions are kept apart.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "What 40 people use IT for most often (example)",
+     "alt": "A bar chart: phone and write 16, news and music 11, money 8, learning 5 people. The numbers at the side go up in steps of 4."
+    },
+    {
+     "n": 2,
+     "title": "The five parts of a report",
+     "alt": "A page with numbers at the side. 1 title: IT in our community. 2 question: what do people use IT for most often. 3 how we asked: each of 40 pupils thought of one adult. 4 result: numbers and a small bar chart. 5 what we think: only 5 of 40 use IT for learning; we suggest to open the library with a computer on one afternoon a week."
+    }
+   ],
+   "care": "Read this first: No names of the adults and no remarks about answers."
+  }
+ ]
+}
