@@ -265,7 +265,7 @@ if (!function_exists('lib_figures')) {
     /** One part of a saved note as the note page shows it: the text as it was typed, with its figures. */
     function lib_fig_text(string $text, array $places): string
     {
-        $div = static fn(string $t): string => '<div style="white-space:pre-wrap">' . asg_h($t) . '</div>';
+        $div = static fn(string $t): string => '<div style="white-space:pre-wrap;unicode-bidi:plaintext;text-align:start">' . asg_h($t) . '</div>';
         if (!$places) {
             return $div($text);
         }

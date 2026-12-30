@@ -582,7 +582,7 @@ if (!function_exists('ln_ui_post')) {
         <div id="lnSchemeHint" class="small text-muted mb-2" hidden></div>
         <?= $n || !$subjects ? '' : lib_form_box($pdo) ?>
         <div class="form-row">
-          <div class="form-group col-md-6"><label for="lnTopic">Topic</label><input class="form-control" id="lnTopic" name="topic" maxlength="255" required value="<?= asg_h($val['topic'] ?? '') ?>"></div>
+          <div class="form-group col-md-6"><label for="lnTopic">Topic</label><input class="form-control" dir="auto" id="lnTopic" name="topic" maxlength="255" required value="<?= asg_h($val['topic'] ?? '') ?>"></div>
           <div class="form-group col-md-4"><label for="lnSub">Sub-topic <span class="text-muted small">(optional)</span></label><input class="form-control" id="lnSub" name="subtopic" maxlength="255" value="<?= asg_h($val['subtopic'] ?? '') ?>"></div>
           <div class="form-group col-md-2"><label for="lnDur">Duration</label><input class="form-control" id="lnDur" name="duration" maxlength="50" value="<?= asg_h($val['duration'] ?? '') ?>" placeholder="40 minutes"></div>
         </div>
@@ -597,7 +597,7 @@ if (!function_exists('ln_ui_post')) {
         <?php foreach (LN_SECTIONS as $k => [$label, $ph]): ?>
           <div class="form-group"><label for="ln_<?= $k ?>"><?= asg_h($label) ?><?= in_array($k, ['objectives', 'presentation'], true) ? '' : ' <span class="text-muted small">(optional)</span>' ?></label>
             <?php if ($k === 'presentation'): ?><div class="lib-figs-by<?= $figs['figures'] ? ' has-figs' : '' ?>"><?php endif; ?>
-            <textarea class="form-control" id="ln_<?= $k ?>" name="<?= $k ?>" rows="<?= $k === 'presentation' ? 8 : 3 ?>" placeholder="<?= asg_h($ph) ?>"><?= asg_h($val[$k] ?? '') ?></textarea><?php if ($k === 'presentation'): ?>
+            <textarea class="form-control" style="unicode-bidi:plaintext;text-align:start" id="ln_<?= $k ?>" name="<?= $k ?>" rows="<?= $k === 'presentation' ? 8 : 3 ?>" placeholder="<?= asg_h($ph) ?>"><?= asg_h($val[$k] ?? '') ?></textarea><?php if ($k === 'presentation'): ?>
             <?= lib_fig_form($figs['figures'], $fixed && $figs['off'], $fixed) ?></div><?php endif; ?></div>
         <?php endforeach; ?>
       </div>
@@ -714,7 +714,7 @@ function lnReady() {
     <?= $care !== '' ? lib_care_css() . lib_care_html($care) : '' ?>
     <div class="card shadow-sm mb-4"><div class="card-body">
       <div class="d-flex flex-wrap align-items-start mb-3">
-        <div class="mr-auto"><h3 class="h4 mb-1"><?= asg_h($n['topic']) ?></h3>
+        <div class="mr-auto"><h3 class="h4 mb-1" dir="auto"><?= asg_h($n['topic']) ?></h3>
           <?php if ($n['subtopic']): ?><div class="text-muted"><?= asg_h($n['subtopic']) ?></div><?php endif; ?>
           <?php if ($from !== ''): ?><div class="small text-muted ln-noprint" id="lnFrom"><span class="fe fe-copy mr-1" aria-hidden="true"></span>From Rinda's ready-made notes, <?= $from === 'same' ? 'not changed' : 'changed by the teacher' ?></div><?php endif; ?></div>
         <div class="ln-noprint"><?= ln_ui_badge($n['status']) ?></div>
