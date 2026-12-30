@@ -116,7 +116,7 @@ if (isset($_POST['class_id']) && $_POST['class_id'] !== '') {
                         try {
                           if ($class_id) {
                             $sql = "
-                              SELECT DISTINCT
+                              SELECT
                                 s.admission_no, s.id, s.firstName, s.lastName, s.gender, s.religion, s.address,
                                 CONCAT(s.firstName, ' ', s.lastName) AS full_name,
                                 c.class
@@ -129,7 +129,8 @@ if (isset($_POST['class_id']) && $_POST['class_id'] !== '') {
                                 s.status = 1
                                 AND a.teacher_id = :user_id
                                 AND c.id = :class_id1
-                              ORDER BY c.section_id + 0, c.class ASC, s.firstName ASC, s.lastName ASC, s.id ASC
+                              GROUP BY s.id, c.class
+                              ORDER BY MIN(c.section_id + 0), c.class ASC, s.firstName ASC, s.lastName ASC, s.id ASC
                             ";
                             $stmt = $pdo->prepare($sql);
                             $stmt->bindValue(':user_id', $user_id, PDO::PARAM_INT);
@@ -138,7 +139,7 @@ if (isset($_POST['class_id']) && $_POST['class_id'] !== '') {
                             $students = $stmt->fetchAll(PDO::FETCH_ASSOC);
                           } else {
                             $sql = "
-                              SELECT DISTINCT
+                              SELECT
                                 s.admission_no, s.id, s.firstName, s.lastName, s.gender, s.religion, s.address,
                                 CONCAT(s.firstName, ' ', s.lastName) AS full_name,
                                 c.class
@@ -150,7 +151,8 @@ if (isset($_POST['class_id']) && $_POST['class_id'] !== '') {
                               WHERE
                                 s.status = 1
                                 AND a.teacher_id = :user_id
-                              ORDER BY c.section_id + 0, c.class ASC, s.firstName ASC, s.lastName ASC, s.id ASC
+                              GROUP BY s.id, c.class
+                              ORDER BY MIN(c.section_id + 0), c.class ASC, s.firstName ASC, s.lastName ASC, s.id ASC
                             ";
                             $stmt = $pdo->prepare($sql);
                             $stmt->bindValue(':user_id', $user_id, PDO::PARAM_INT);

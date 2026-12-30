@@ -23,14 +23,17 @@ try {
         FOREIGN KEY (staff_id) REFERENCES staffs(id) ON DELETE CASCADE
     )");
 
-    // Add end_date column to leave_applications if it doesn't exist
-    $pdo->exec("ALTER TABLE leave_applications 
-                ADD COLUMN IF NOT EXISTS end_date VARCHAR(50) AFTER start_date");
+    // Add end_date column to leave_applications if it doesn't exist (MySQL has no ADD COLUMN IF NOT EXISTS)
+    if (!$pdo->query("SHOW COLUMNS FROM leave_applications LIKE 'end_date'")->fetch()) {
+        $pdo->exec("ALTER TABLE leave_applications ADD COLUMN end_date VARCHAR(50) AFTER start_date");
+    }
 
     // Add department_id column to staffs if it doesn't exist
-    $pdo->exec("ALTER TABLE staffs 
-                ADD COLUMN IF NOT EXISTS department_id INT(11) AFTER designation_id,
-                ADD FOREIGN KEY (department_id) REFERENCES departments(id) ON DELETE SET NULL");
+    if (!$pdo->query("SHOW COLUMNS FROM staffs LIKE 'department_id'")->fetch()) {
+        $pdo->exec("ALTER TABLE staffs
+                    ADD COLUMN department_id INT(11) AFTER designation_id,
+                    ADD FOREIGN KEY (department_id) REFERENCES departments(id) ON DELETE SET NULL");
+    }
 
     echo "Tables and columns created successfully!";
 } catch (PDOException $e) {

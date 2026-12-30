@@ -1078,7 +1078,7 @@ if (!function_exists('hr_ensure')) {
                 LEFT JOIN designations ds ON ds.id = s.designation_id
                 LEFT JOIN departments d ON d.id = COALESCE(s.department_id, ds.department_id)
                 WHERE a.status IN ('late', 'absent') AND a.date >= ?" . ($onlyStaff !== null ? ' AND a.staff_id = ' . $onlyStaff : '') . "
-                GROUP BY a.staff_id, a.date, a.status
+                GROUP BY a.staff_id, a.date, a.status, d.department
                 ORDER BY a.staff_id, a.date");
             $st->execute([$from]);
             $days = $st->fetchAll(PDO::FETCH_ASSOC);
