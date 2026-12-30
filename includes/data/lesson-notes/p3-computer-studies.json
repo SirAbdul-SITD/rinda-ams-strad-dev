@@ -1,0 +1,827 @@
+{
+ "level": "Primary 3",
+ "subject": "Computer Studies",
+ "names": [
+  "Computer Studies",
+  "Information Technology",
+  "Information Technology (IT)",
+  "ICT",
+  "IT",
+  "Computer Science",
+  "Computer",
+  "Computer Studies (ICT)",
+  "Computer Studies/ICT",
+  "Information and Communication Technology",
+  "Computer & IT",
+  "Computer Education"
+ ],
+ "notes": [
+  {
+   "id": "p3-computer-studies-1-01",
+   "term": 1,
+   "week": 1,
+   "topic": "What is a Computer?",
+   "subtopic": "What a computer can do and what it cannot do",
+   "minutes": 35,
+   "covers": [],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. say what a computer is\n2. name four things that a computer does with our work\n3. sort jobs into \"a computer can do it\" and \"a computer cannot do it\"",
+   "materials": "A simple calculator or a phone with a calculator (only the teacher's), chalk, slips of paper with the jobs of Step 4, Figure 1.",
+   "previous_knowledge": "Pupils know the names of the main parts of a computer and some places where computers are used.",
+   "introduction": "Hold a race. One pupil gets the calculator, the class gets chalk or fingers. Say, \"8 + 7 + 6 + 9!\" The answer is 30. Then say to the calculator, \"Good morning! How are you?\" It does not answer. Ask, \"The machine was quick with numbers. Why is it silent now?\"",
+   "presentation": "Step 1: What is a computer? Say, \"A computer is a machine that works with numbers, words, pictures and sounds. It follows the orders that people give it.\" Let the class say it twice. Explain: orders are things we tell someone to do, like \"Stand up\" or \"Add 5 and 3\".\nStep 2: Four things a computer does. Show each one with a movement of the hand, and let pupils do it with you.\n1. It takes in: open hands, pull them to the chest. We type a word, and the computer takes it in.\n2. It works: turn one finger round at the head. It adds the numbers or puts the words in order.\n3. It gives out: push open hands away. It shows the answer on the screen.\n4. It keeps: close a fist. It keeps the work for tomorrow.\nStep 3: Why people like computers. A computer is fast. It does not get tired. It can keep many books, songs and pictures in a small place. If our orders are right, its answers are right. But if we type 5 + 3 when we want 5 + 30, it says 8. \"Who made the mistake, the computer or we?\" (We did.)\nStep 4: Can or cannot? Draw Figure 1 on the board without the jobs. Hand out the slips: add 200 numbers, love your baby sister, play a song, cook soup by itself, keep 1,000 names, taste the soup, show a map, feel sad. Each pupil reads a slip and puts it on one side. The class says \"yes\" or \"change it\". Talk about \"cook soup by itself\": a computer on the table has no hands and no pot. People must do that work.\nStep 5: People come first. Say, \"People made the computer. People tell it what to do. People can also switch it off.\" Ask, \"Who is the boss, you or the computer?\" (We are.)\nBoard summary:\nA computer is a machine that works with numbers, words, pictures and sounds. It follows our orders.\nA computer:\n1. takes in\n2. works\n3. gives out\n4. keeps\nIt is fast and does not get tired.\nIt cannot love, taste or feel.\nRight orders give right answers.\nPeople are the boss of the computer.",
+   "evaluation": "1. What is a computer?\n2. Say the four things that a computer does.\n3. Name two jobs that a computer can do.\n4. Name two things that a computer cannot do.\n5. We typed 5 + 3, but we wanted 5 + 30. Why is the answer of the computer not the one we want?\nAnswers:\n1. A machine that works with numbers, words, pictures and sounds and follows our orders\n2. It takes in, it works, it gives out, it keeps\n3. For example add numbers, play a song, keep names, show a map\n4. For example love, taste, feel sad\n5. We gave a wrong order; the computer did what we typed",
+   "conclusion": "Play \"Computer, sit!\" Pupils follow an order only when you begin with the word \"Computer\". A pupil who sits down without this word was too quick. End with the four hand movements.",
+   "assignment": "1. Draw a computer and write one job under it that it can do.\n2. Copy and complete: A computer takes in, ..., gives out and ...\n3. Ask someone at home: \"Which work would you like to give to a computer?\" Write one sentence.\nAnswers:\n1. Pupil's own drawing\n2. works, keeps\n3. Pupil's own answer",
+   "figures": [
+    {
+     "n": 1,
+     "title": "What a computer can and cannot do",
+     "alt": "A table with two columns. Can: add 200 numbers, play a song, keep 1,000 names, show a map. Cannot: love your baby sister, cook soup by itself, taste the soup, feel sad."
+    }
+   ]
+  },
+  {
+   "id": "p3-computer-studies-1-02",
+   "term": 1,
+   "week": 2,
+   "topic": "History of Computers",
+   "subtopic": "Counting long ago with fingers, stones and marks",
+   "minutes": 35,
+   "covers": [
+    "History of Computers"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. name three things people used for counting before there were machines\n2. match one stone to one animal and find out how many are missing\n3. write and read tally marks up to 20",
+   "materials": "Twenty small stones or bottle tops in a bag, chalk, slips or sticks for each group, Figures 1 and 2.",
+   "previous_knowledge": "Pupils can count to 999 and know what a computer does.",
+   "introduction": "Tell the story: \"Long ago Danladi looked after goats. He could not write numbers. Every morning he put one stone into his bag for each goat that went out.\" Drop six stones into a bag, one by one, and let the class count in silence. \"In the evening the goats came home. How did he know that all of them were back?\" Take some guesses.",
+   "presentation": "Step 1: One stone for one goat. Six pupils are the goats and walk out to the door. In the evening only five come back. For each goat that comes home, a pupil takes one stone out of the bag. One stone stays in the bag. \"What does the stone tell Danladi?\" (One goat is missing.) Draw Figure 1 on the board. Pupils draw lines from goat to stone.\nStep 2: Fingers. \"We carry the first counting tool with us every day.\" Pupils show 4, 9 and 10. Then ask for 27. One pupil has only 10 fingers, so three pupils must stand together: 10 + 10 + 7. Fingers are easy, but they cannot keep the number for tomorrow.\nStep 3: Marks. People cut marks into wood or drew lines on a wall. Marks do not run away. But a long row of lines is hard to read. Write 12 lines in a row and ask how many there are. So we make bundles: four lines, and the fifth line goes across them. This is called a tally. Draw Figure 2 on the board. Read together: 5, 10, 11, 12.\nStep 4: Work in groups. Groups write the tally of 7 (one bundle and two lines), 15 (three bundles) and 18 (three bundles and three lines). Then each group counts something in the classroom, such as windows, benches or bags, one mark for each thing.\nStep 5: What has this to do with computers? \"To compute means to count and work out. People always wanted a tool that counts without mistakes. In the end they made the computer. Our story of the computer begins with stones!\"\nBoard summary:\nCounting long ago\nPeople counted with:\n1. fingers and toes\n2. stones, seeds, sticks and cowries\n3. marks on wood or on a wall\nOne stone stands for one goat.\nTally: the fifth line goes across four lines.\nOne bundle is 5.\nTwo bundles and two lines are 12.\nTo compute means to count and work out.",
+   "evaluation": "1. Name three things people used for counting long ago.\n2. Nine goats went out. Danladi has 9 stones in the bag. He takes out 7 stones in the evening. How many goats are missing?\n3. How many lines are in one tally bundle?\n4. Which number is three bundles and four lines?\n5. Why is a mark on wood better than a finger if you want to know the number tomorrow?\nAnswers:\n1. Any three: fingers, toes, stones, seeds, sticks, cowries, marks\n2. 2 goats\n3. 5\n4. 19\n5. The mark stays; a finger does not keep the number",
+   "conclusion": "Clap a number slowly, for example 13. Pupils draw one line for each clap and cross every fifth line. Compare: two bundles and three lines. Let one pupil clap a last number.",
+   "assignment": "1. Write 8, 14 and 20 in tally marks.\n2. Count the spoons or cups at home with a tally. Write the number.\n3. Draw five goats and one stone for each goat.\nAnswers:\n1. 8: one bundle and three lines; 14: two bundles and four lines; 20: four bundles\n2. Pupil's own answer\n3. Five goats, five stones",
+   "figures": [
+    {
+     "n": 1,
+     "title": "One stone for each goat",
+     "alt": "Five goats in a row, each joined by a line to a stone. The sixth stone has no goat; a question mark stands above it."
+    },
+    {
+     "n": 2,
+     "title": "Tally marks for 5, 10, 11 and 12",
+     "alt": "Four rows. 5 is one bundle: four lines and a fifth line across them. 10 is two bundles, 11 two bundles and one line, 12 two bundles and two lines."
+    }
+   ]
+  },
+  {
+   "id": "p3-computer-studies-1-03",
+   "term": 1,
+   "week": 3,
+   "topic": "History of Computers",
+   "subtopic": "The abacus: reading numbers from beads",
+   "minutes": 35,
+   "covers": [
+    "History of Computers"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. say what an abacus is\n2. name the rods for units, tens and hundreds\n3. read and draw numbers up to 999 on an abacus",
+   "materials": "An abacus if the school has one, or three sticks in clay and bottle tops with holes; chalk; Figures 1 and 2.",
+   "previous_knowledge": "Pupils know hundreds, tens and units, and counting with stones and tallies.",
+   "introduction": "Put 24 bottle tops on the table and ask a pupil to count them while you count the seconds aloud. \"That took long! Now I show you 24 with only six beads.\" Do it on the abacus or draw it: two beads on the tens, four on the units. Ask, \"How can six beads be 24?\"",
+   "presentation": "Step 1: What is an abacus? \"An abacus is a frame with rods and beads. People count and add with it. It is much older than the computer, and in some countries people still use it.\" Write the word and say it in three beats: ab-a-cus. We say one abacus, two abacuses.\nStep 2: The place of the bead counts. Draw Figure 1 on the board. The rod on the right is for units (U). The next one is for tens (T). The left one is for hundreds (H). A bead on U is worth 1. The same bead on T is worth 10, and on H it is worth 100. Hold up one bottle top and move it from rod to rod. Pupils call: \"One! Ten! One hundred!\"\nStep 3: Read a number. Use Figure 1. Begin on the left: 2 beads on H, 4 on T, 3 on U. 200 + 40 + 3 = 243. Now answer the riddle of the beginning: 2 tens are 20, and 4 units make 24. That is why six beads are enough.\nStep 4: An empty rod. Draw Figure 2. There are 3 beads on H, none on T and 5 on U. Ask, \"Is it 35?\" No. 300 + 0 + 5 = 305. The empty rod is a zero. We must write it.\nStep 5: Practice. You say a number, and pairs draw three rods and put in the beads: 152, 60, 407. Partners change books and check. Then one pupil draws beads on the board and the class reads the number. No rod may hold more than 9 beads. Ask why. (Ten beads are worth one bead on the next rod. We use this next week.)\nBoard summary:\nAn abacus is a frame with rods and beads for counting and adding.\nU = units, T = tens, H = hundreds\nThe place of a bead tells what it is worth.\n1 bead on U = 1\n1 bead on T = 10\n1 bead on H = 100\n2 on H, 4 on T, 3 on U: 200 + 40 + 3 = 243\nAn empty rod means zero: 305.\n(Draw the abacus of Figure 1.)",
+   "evaluation": "1. What is an abacus?\n2. What is one bead on the tens rod worth?\n3. Which number has 5 beads on H, 1 on T and 6 on U?\n4. Which number has 7 beads on H, 0 on T and 2 on U?\n5. How many beads do you need to show 134?\nAnswers:\n1. A frame with rods and beads for counting and adding\n2. 10\n3. 516\n4. 702\n5. 8 beads (1 + 3 + 4)",
+   "conclusion": "Living abacus: three pupils stand as H, T and U. They hold up fingers, and the class reads the number. Call for 321, then for 230.",
+   "assignment": "1. Draw an abacus that shows 425.\n2. Write the number: 6 beads on H, 0 on T, 8 on U.\n3. Find a number that needs only three beads. There are many answers.\nAnswers:\n1. 4 beads on H, 2 on T, 5 on U\n2. 608\n3. For example 3, 12, 21, 30, 102, 111, 120, 201, 210, 300",
+   "figures": [
+    {
+     "n": 1,
+     "title": "The abacus shows 243",
+     "alt": "Three rods. Hundreds: 2 beads, tens: 4 beads, units: 3 beads."
+    },
+    {
+     "n": 2,
+     "title": "The abacus shows 305",
+     "alt": "Three rods. Hundreds: 3 beads, tens: no bead, units: 5 beads."
+    }
+   ]
+  },
+  {
+   "id": "p3-computer-studies-1-04",
+   "term": 1,
+   "week": 4,
+   "topic": "History of Computers",
+   "subtopic": "Adding on our own abacus",
+   "minutes": 35,
+   "covers": [
+    "History of Computers"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. make an abacus with columns and counters\n2. change ten units for one ten\n3. add two numbers up to 99 with the abacus",
+   "materials": "For each group: a sheet of old paper or a slate, or three columns drawn on the floor, 30 bottle tops, seeds or small stones, chalk; Figure 1.",
+   "previous_knowledge": "Pupils can read and show numbers on an abacus.",
+   "introduction": "Ask for a helper. Give ₦10 in play money made of ten paper pieces of ₦1 to the helper. \"My pocket is full of paper! Can you give me one note for all of them?\" Change ten ₦1 pieces for one ₦10 piece. \"Is my money less now?\" No, it is the same. \"Today our beads do the same thing.\"",
+   "presentation": "Step 1: Make the abacus. Each group draws three wide columns and writes H, T and U at the top, from left to right. The bottle tops are the beads. Show 26 on yours: 2 beads in T and 6 in U. Go round and look at the order of the letters. Many begin with U on the left.\nStep 2: Add without changing. 23 + 14. Lay 23: 2 in T, 3 in U. Now add 14: 1 more in T, 4 more in U. Count: 3 in T and 7 in U. 23 + 14 = 37. Groups lay it and say each step aloud.\nStep 3: Too many units. 36 + 27. Draw Figure 1 on the board. Lay 36: 3 in T, 6 in U. Add 27: now there are 5 in T and 13 in U. \"The U column has more than 9 beads. What can we do?\" Take away ten beads from U and put one bead into T. 3 beads stay in U, and T has 6. The answer is 63.\nStep 4: Say the rule: \"Ten beads out, one bead in, next column on the left.\" Let pupils move their hands as they say it. A number can only have one figure for each column, so we must change.\nStep 5: Groups work alone. First 45 + 32 (77, no change), then 48 + 25 (T 6, U 13; change; 73), then 19 + 19 (T 2, U 18; change; 38). One pupil lays, one checks, one writes. They change jobs after each sum.\nClose the step with this question: \"Who did the work, the abacus or you?\" We did. The abacus only helped us to remember. Next week we meet a machine that changes the tens by itself.\nBoard summary:\nAdding on the abacus\n1. Lay the first number.\n2. Add the beads of the second number.\n3. If U has more than 9 beads: ten beads out, one bead into T.\n4. Read the answer.\n36 + 27: T has 5, U has 13.\nChange ten: T has 6, U has 3.\n36 + 27 = 63\nWe do the work. The abacus helps us to remember.",
+   "evaluation": "1. Which column is on the right, H, T or U?\n2. For how many units do we get one ten?\n3. Add 31 + 46 on your abacus.\n4. U has 15 beads and T has 2. Change ten. How many are in T and in U now?\n5. Add 57 + 26 on your abacus.\nAnswers:\n1. U\n2. 10\n3. 77\n4. 3 in T, 5 in U\n5. 83",
+   "conclusion": "All groups lay 99. Say, \"Now add one more bead!\" U has ten, so change. T has ten, so change again. One bead stands alone in H: 100. Clap for the lonely bead.",
+   "assignment": "1. Draw three columns at home. Use seeds or stones and work out 28 + 35.\n2. Work out 64 + 23. Did you have to change?\n3. Teach someone at home the rule \"Ten beads out, one bead in\".\nAnswers:\n1. 63\n2. 87; no\n3. Pupil's own work",
+   "figures": [
+    {
+     "n": 1,
+     "title": "36 + 27: ten units become one ten",
+     "alt": "Left: 5 beads in the tens column and 13 beads in the units column; ten of them are in a broken ring. Right, after the change: 6 beads in tens and 3 beads in units."
+    }
+   ]
+  },
+  {
+   "id": "p3-computer-studies-1-05",
+   "term": 1,
+   "week": 5,
+   "topic": "History of Computers",
+   "subtopic": "Machines with wheels that count",
+   "minutes": 35,
+   "covers": [
+    "History of Computers"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. say who made an early adding machine and what helped it to count\n2. make a paper counter with the numbers 0 to 9\n3. show with two wheels how 9 becomes 10",
+   "materials": "For each pair: two circles of stiff paper about 8 cm wide, cut before the lesson, a pencil, a strip of paper; two pins or sticks for the teacher's model; Figure 1.",
+   "previous_knowledge": "Pupils can change ten units for one ten on an abacus.",
+   "introduction": "Draw a small window with the numbers 0 0 9 on the board. \"This is the counter of a petrol pump or the meter in a car. One more! Which number comes now?\" Rub out and write 0 1 0. \"Two numbers moved at the same time. Who told the second one to move?\"",
+   "presentation": "Step 1: A young man with an idea. \"Nearly 400 years ago there lived a young man in France. His name was Blaise Pascal. His father worked with tax money and had to add long lists of numbers every evening. Blaise wanted to help him. In 1642 he made a box with wheels that could add.\" Write PASCAL and 1642 on the board. Ask, \"Why did he make the machine?\" (To help his father.)\nStep 2: How it worked. Each wheel had the numbers 0 to 9. One wheel was for units, one for tens, one for hundreds. When the units wheel went from 9 to 0, it pushed the tens wheel one step. The machine did \"ten out, one in\" by itself. On the abacus we had to do it.\nStep 3: Make the wheels. Draw Figure 1 on the board. Pairs write the numbers 0 to 9 round each circle, in the same order and with the same space. Help: write 0 at the top and 5 at the bottom first, then four numbers on each side. They lay the wheels side by side on the strip of paper. They draw an arrow above each wheel and write T over the left one and U over the right one.\nStep 4: Count. Both arrows point to 0. Turn U step by step: 1, 2, 3 ... 9. \"Now one more!\" U turns to 0 and T turns to 1. The wheels show 10. Go on to 12. Then set the wheels to 39 and add 1. T goes from 3 to 4 and U from 9 to 0: 40.\nStep 5: Add with the wheels. Set 24 and turn U three steps: 27. Set 28 and turn U five steps: 29, 30, 31, 32, 33. T moved once. Pairs work out 16 + 7 (23) and 45 + 5 (50). Say, \"Later people built machines that could also take away, multiply and divide. They were strong and made of metal, but a person had to turn the wheels.\"\nBoard summary:\nMachines with wheels\nBlaise Pascal made an adding machine in 1642.\nHe wanted to help his father.\nEach wheel has the numbers 0 to 9.\nWhen the units wheel goes from 9 to 0, the tens wheel moves one step.\n9 and 1 more: 10\n39 and 1 more: 40\nA person had to turn the wheels.\n(Draw the two wheels of Figure 1.)",
+   "evaluation": "1. Who made an adding machine in 1642?\n2. Why did he make it?\n3. Which numbers are on each wheel?\n4. The wheels show 5 9. You add 1. What do they show now?\n5. What does the machine do by itself that we had to do on the abacus?\nAnswers:\n1. Blaise Pascal\n2. To help his father with adding\n3. 0 to 9\n4. 60\n5. It changes ten units for one ten",
+   "conclusion": "Two pupils stand in front as wheels T and U with their fingers. The class counts from 8 to 13. At 10 the pupil U closes the hands and touches the shoulder of T, who puts up one finger.",
+   "assignment": "1. Look for numbers on wheels or a counter at home or on the way, for example on a water meter or an electricity meter. Look only, do not touch.\n2. Write the next number: 19, 49, 79.\n3. The wheels show 27. You turn U four steps. What do they show?\nAnswers:\n1. Pupil's own answer\n2. 20, 50, 80\n3. 31",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Two paper wheels show 10",
+     "alt": "Two wheels with the numbers 0 to 9 round the edge and an arrow above each. The tens wheel T shows 1, the units wheel U shows 0. An arrow from U to T: from 9 to 0, T moves one step."
+    }
+   ],
+   "care": "Read this first: Cut the paper circles and put in any pins yourself, and count the pins after the lesson. Pupils only look at meters and counters on the way home and touch nothing."
+  },
+  {
+   "id": "p3-computer-studies-1-06",
+   "term": 1,
+   "week": 6,
+   "topic": "History of Computers",
+   "subtopic": "Cards with holes that gave orders",
+   "minutes": 35,
+   "covers": [
+    "History of Computers"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. say what a hole and no hole can mean on a card\n2. read a card with holes\n3. make a card about themselves and sort the cards of the group",
+   "materials": "One piece of stiff paper about 6 cm by 12 cm for each pupil, pencils, a nail or sharp pencil for the teacher, a stick, chalk, Figures 1 and 2.",
+   "previous_knowledge": "Pupils know the abacus and the machine with wheels.",
+   "introduction": "Play \"Stand or sit\". Say, \"I will not speak. When I show a white paper with a hole, stand. When I show a paper without a hole, sit.\" Show the papers in this order: hole, no hole, hole, hole, no hole. \"A piece of paper gave you orders! Long ago machines also took orders from paper.\"",
+   "presentation": "Step 1: The weaving machine. \"Weavers make cloth from threads. For a pattern some threads go up and some stay down in each row. About 200 years ago Joseph Jacquard in France used cards with holes for a weaving machine. A hole let a thread go up. No hole kept it down.\" Draw Figure 1 on the board. Each line of the card makes one row of the cloth. Ask, \"Look at row 1. Which squares are dark?\" (The ones that have a hole.) Pupils read rows 2 and 3 in the same way.\nStep 2: Change the card, change the cloth. \"If the weaver wants another pattern, does he need a new machine?\" No, only new cards. The cards are the orders. Today we call the orders for a computer a program.\nStep 3: Counting people. \"In 1890 the people of the United States of America were counted. They were so many! Herman Hollerith used cards with holes, one card for each person. A machine felt the holes and counted. The work was done much faster than before.\"\nStep 4: Read a card. Draw Figure 2 on the board. The card asks four questions. A hole means yes, and no hole means no. Read the card of Aisha: girl yes, walks to school yes, has a brother no, likes beans yes. Now ask, \"Does Emeka walk to school?\" (No.) \"Who has a brother?\" (Emeka.)\nStep 5: Make your own card. Pupils draw four circles on their card, write their name and blacken each circle that means yes. A black circle counts as a hole. You may make real holes with the nail yourself, on a thick book. Groups put their cards on one heap and ask, \"Who likes beans?\" They take out all cards with circle 4 black and count. Then they do the same for circle 2.\nBoard summary:\nCards with holes\nLong ago machines took orders from cards with holes.\nJoseph Jacquard: cards for a weaving machine\nHerman Hollerith: cards for counting people (1890)\nA hole can mean yes. No hole can mean no.\nNew cards give new orders.\nToday the orders for a computer are called a program.",
+   "evaluation": "1. Which machine took orders from the cards of Jacquard?\n2. What did Hollerith count with his cards?\n3. On our cards, what does a hole mean?\n4. In Figure 2, how many times does Emeka say yes?\n5. What do we call the orders for a computer today?\nAnswers:\n1. A weaving machine\n2. People\n3. Yes\n4. Two times (has a brother, likes beans)\n5. A program",
+   "conclusion": "Show three cards of pupils without the names. The class guesses who it is by asking about the four circles. Pupils keep the cards for the class museum in week 10.",
+   "assignment": "1. Draw a card for your mother, father or guardian with the same questions. Which questions must you change?\n2. Draw a square cloth with 4 by 4 boxes. Colour some boxes. Then draw the card with holes for it.\nAnswers:\n1. For example \"girl\" becomes \"woman\" and \"walks to school\" becomes \"walks to work\"\n2. A hole for each coloured box",
+   "figures": [
+    {
+     "n": 1,
+     "title": "A card with holes gives the pattern of the cloth",
+     "alt": "Left a card with three rows of six places. Row 1 has holes at places 1, 3, 4 and 6, row 2 at 2 and 5, row 3 at 1, 2, 5 and 6. Right the cloth: the same squares are dark."
+    },
+    {
+     "n": 2,
+     "title": "The cards of Aisha and Emeka",
+     "alt": "Two cards with four questions. Aisha: holes at 1 (girl), 2 (walks to school) and 4 (likes beans). Emeka: holes at 3 (has a brother) and 4 (likes beans)."
+    }
+   ],
+   "care": "Read this first: Only the teacher makes holes with the nail. Pupils draw black circles in the place of holes."
+  },
+  {
+   "id": "p3-computer-studies-1-07",
+   "term": 1,
+   "week": 7,
+   "topic": "History of Computers",
+   "subtopic": "The father of the computer and the first giant machines",
+   "minutes": 35,
+   "covers": [
+    "History of Computers"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. say who is called the father of the computer\n2. describe one of the first electronic computers in three facts\n3. compare the size of a giant computer with the classroom",
+   "materials": "Chalk, a long string or a stick of about 1 metre, a phone or a drawing of one, Figure 1.",
+   "previous_knowledge": "Pupils know the machine of Pascal and the cards with holes.",
+   "introduction": "Hold up a phone or a drawing of a phone. \"I can hold this computer in one hand. Now close your eyes. Think of a computer that fills a very large room from wall to wall. Open your eyes. Such a computer was real!\"",
+   "presentation": "Step 1: A plan on paper. \"Nearly 200 years ago Charles Babbage lived in England. The tables of numbers of his time were full of mistakes. He was angry about this and wanted a machine that never makes a mistake. He drew the plan of a great machine with wheels. It should take in numbers from cards, work with them, keep them and print the answer.\" Ask, \"Which four things that a computer does do you hear?\" (Takes in, works, keeps, gives out.) The big machine was never finished, but the plan was very good. So people call Charles Babbage the father of the computer.\nStep 2: A clever friend. Ada Lovelace was a woman who loved numbers. She read the plan and wrote down step by step how the machine could work out a hard sum. Many people call her the first programmer. A programmer writes orders for a computer.\nStep 3: The first giants. About 80 years ago, people built computers that worked with electricity. One of them was ENIAC in the United States of America. In 1946 people could see it for the first time. It filled a large room, was as heavy as about five big elephants and needed very much electricity. It had about 18,000 glass tubes that glowed like small bulbs and became hot. Often a tube broke, and workers had to find it.\nStep 4: How big is that? Draw Figure 1 on the board. Go outside or into the corridor. Let the class take 30 big steps along a wall. \"So long was the row of its boxes, about 30 steps of a child.\" Come back and hold up the phone again. \"This small phone is many times faster than the giant.\"\nStep 5: Say it in a chain. Each pupil gives one fact: a name, a size or what happened. The next pupil repeats it and adds one. Help with these questions: Who drew the plan? Who wrote the steps? What filled a room? What broke often?\nBoard summary:\nThe first computers\nCharles Babbage drew the plan of a great machine. He is called the father of the computer.\nAda Lovelace wrote the steps for it.\nENIAC was one of the first electronic computers (1946).\n1. It filled a large room.\n2. It was very heavy.\n3. It needed very much electricity.\n4. Its glass tubes became hot and often broke.\nA small phone of today is much faster.",
+   "evaluation": "1. Who is called the father of the computer?\n2. What did Ada Lovelace write?\n3. How much room did ENIAC need?\n4. Why did workers have to look for broken parts so often?\n5. Which is faster, ENIAC or a phone of today?\nAnswers:\n1. Charles Babbage\n2. The steps (orders) for the machine\n3. A large room\n4. Its glass tubes became hot and often broke\n5. A phone of today",
+   "conclusion": "Say a sentence and let pupils jump up for \"true\" and sit for \"false\": \"ENIAC fitted into a school bag\" (false). \"Babbage came from England\" (true). \"The first giants needed no electricity\" (false). \"Ada Lovelace was good with numbers\" (true).",
+   "assignment": "1. Copy and complete: ... is called the father of the computer.\n2. Draw a room with a giant computer and a person beside it.\n3. Write two sentences: Why would you not like ENIAC in your house?\nAnswers:\n1. Charles Babbage\n2. Pupil's own drawing\n3. For example: It is too big. It needs too much electricity.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "The giant computer beside people",
+     "alt": "A very long row of grey boxes with small lamps, about 30 metres long. In front of it a pupil and a grown-up stand, both smaller than the boxes. All sizes are drawn to the same scale."
+    }
+   ]
+  },
+  {
+   "id": "p3-computer-studies-1-08",
+   "term": 1,
+   "week": 8,
+   "topic": "History of Computers",
+   "subtopic": "A time line from stones to phones",
+   "minutes": 35,
+   "covers": [
+    "History of Computers"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. put six counting tools and machines in the order of time\n2. read a time line from top to bottom\n3. say what became better from one step to the next",
+   "materials": "Six cards with pictures or words (stones, abacus, wheels, cards with holes, giant computer, phone), a rope or a chalk line on the floor, Figure 1.",
+   "previous_knowledge": "Pupils have learnt about stones, abacus, Pascal, cards with holes, Babbage and ENIAC.",
+   "introduction": "Ask three pupils who are of different age to stand in the order of their birth: the oldest first. Then put a grandmother, a mother and a child in order. \"Machines also have grandmothers! Today we put the family of the computer in order.\"",
+   "presentation": "Step 1: Mixed cards. Give the six cards to six pupils. They stand in front in the wrong order. The class helps with \"before\" and \"after\": \"The abacus came after the stones.\" \"The phone came after the giant computer.\" The six move until the row is right: stones, abacus, wheels, cards with holes, giant computer, phone.\nStep 2: What is a time line? \"A time line is a line with the things that happened, in the order of time. What happened first is at the beginning.\" Draw Figure 1 on the board. Read it from top to bottom. Point to a dot, and pupils read the words beside it.\nStep 3: What became better? Ask at each step.\nFrom stones to the abacus: we need fewer things for a big number.\nFrom the abacus to wheels: the machine changes ten for one by itself.\nFrom wheels to cards with holes: the machine follows orders.\nFrom cards to the giant computer: it works with electricity and is very fast.\nFrom the giant to the phone: small, light, and nearly everybody can use it.\nStep 4: Then and now. Say, \"Nobody woke up one morning and made the computer. Many people in many countries each added a little.\" Ask, \"Which step do you find the cleverest? Why?\" Let four or five pupils answer in whole sentences.\nStep 5: The rope game. Lay the rope on the floor. One end is \"long ago\", the other is \"today\". Call a word, for example \"Pascal\". A pupil runs to the place and stands there. Go on with \"tally marks\", \"ENIAC\", \"abacus\", \"tablet\". The class says who comes first.\nBoard summary:\nTime line of the computer\n1. stones, sticks and marks\n2. the abacus\n3. machines with wheels: Pascal, 1642\n4. cards with holes: Jacquard, about 1800\n5. giant electronic computers: ENIAC, 1946\n6. small computers and phones: today\nMachines became faster, smaller and easier to use.\nMany people helped to make the computer.",
+   "evaluation": "1. What is a time line?\n2. Which came first, the abacus or the machine of Pascal?\n3. Which came last: cards with holes, ENIAC or the mobile phone?\n4. What could a machine with cards do that the abacus could not do?\n5. Write in the right order: phone, stones, ENIAC, abacus.\nAnswers:\n1. A line with things that happened, in the order of time\n2. The abacus\n3. The mobile phone\n4. Follow orders\n5. Stones, abacus, ENIAC, phone",
+   "conclusion": "Whisper a word of the time line into the ears of six pupils. They stand in a row and act it without speaking: count stones, move beads, turn a wheel, make a hole, spread the arms like a giant, swipe on a phone. The class names it.",
+   "assignment": "1. Draw your own time line with four things: when you were born, when you started to walk, when you started school, today.\n2. Ask an old person which machine was new when he or she was young. Write one sentence.\nAnswers:\n1. Pupil's own answer in the right order\n2. Pupil's own answer",
+   "figures": [
+    {
+     "n": 1,
+     "title": "From stones to phones",
+     "alt": "A time line from top to bottom with small pictures: long ago stones, sticks and marks; long ago the abacus; 1642 the machine with wheels of Pascal; about 1800 cards with holes of Jacquard; 1946 the giant computer ENIAC; today small computers and phones. The distances are not to scale."
+    }
+   ]
+  },
+  {
+   "id": "p3-computer-studies-1-09",
+   "term": 1,
+   "week": 9,
+   "topic": "History of Computers",
+   "subtopic": "Computers of today: on the table, in the hand and hidden in machines",
+   "minutes": 35,
+   "covers": [
+    "History of Computers"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. name four kinds of computers that people see and use today\n2. find computers that are hidden in other machines\n3. use the four words takes in, works, gives out, keeps to explain a hidden computer",
+   "materials": "Drawings of the machines, a digital watch or a calculator if there is one, slips with the names of machines, chalk, Figures 1 and 2.",
+   "previous_knowledge": "Pupils know that the first computers were as big as a room and that computers became smaller and smaller.",
+   "introduction": "Say, \"I will tell you a secret. This morning you met a computer, and you did not see it.\" Let pupils guess where it was. Write their ideas on one side of the board: phone, radio, car, traffic light, watch. \"At the end of the lesson we look at this list again.\"",
+   "presentation": "Step 1: Computers that we see. Draw Figure 1 on the board: desktop computer, laptop, tablet, smartphone. Ask a pupil to put them in order from big to small. \"The giant ENIAC filled a room. This one stands on a table, and this one goes into a pocket. All of them are faster than the giant.\" Pupils say what each one is good for in one sentence, for example \"A laptop is good for a teacher who works in two schools.\"\nStep 2: Computers that we do not see. \"Computers became so small that people put them into other machines. We see no keyboard and no big screen. But inside, a tiny computer works.\" Draw Figure 2 on the board and name the machines: digital watch, washing machine, traffic light, modern car, cash machine.\nStep 3: How do we know it? Test the washing machine with the four words. It takes in: we press a button for \"hot\" or \"cold\". It works: it follows the steps wash, rinse, turn. It gives out: a lamp or a sound says \"ready\". It keeps: the steps of washing are stored in it. Now groups do the same with a cash machine. It takes in the card and the secret number. It works: it looks if there is enough money. It gives out notes and a paper. It keeps a list of what was paid.\nStep 4: Hidden computer or not? Hand out the slips: broom, new car, wooden chair, calculator, cooking pot, digital watch, bicycle, traffic light. Pupils put each slip under \"computer inside\" or \"no computer\". (Inside: new car, calculator, digital watch, traffic light.) Say, \"Old cars and simple radios work without a computer. So we cannot always be sure from outside. We ask: Does it follow orders that somebody stored in it?\"\nStep 5: Look at the list. Go back to the ideas of the beginning. The class decides with the question of Step 4. Ask, \"What would be difficult if all computers stopped today?\" (Banks, phones, traffic lights, hospitals.) \"And what could we still do?\" (Farm, play, talk, sing, learn.)\nBoard summary:\nComputers of today\nWe see: desktop, laptop, tablet, smartphone\nHidden in machines: digital watch, washing machine, traffic light, modern car, cash machine\nA hidden computer also takes in, works, gives out and keeps.\nComputers became smaller and faster.\nNot every machine has a computer inside.",
+   "evaluation": "1. Name two computers that we can carry.\n2. Name three machines with a hidden computer.\n3. What does a cash machine take in?\n4. Does a wooden chair have a computer inside? How do you know?\n5. Which is smaller, the computer in a watch or ENIAC?\nAnswers:\n1. Any two: laptop, tablet, smartphone\n2. For example digital watch, washing machine, traffic light, modern car, cash machine\n3. The card and the secret number\n4. No, it does not follow orders\n5. The computer in a watch",
+   "conclusion": "Play \"Hidden or not\". Call a thing. Pupils hide behind their hands if a computer is hidden in it, or show an open face if not. End with \"the head of your friend\". No computer there, but something better!",
+   "assignment": "1. Draw one machine with a hidden computer and write what it does.\n2. Look on your way home for two machines that follow stored orders. Look only, do not touch.\n3. Write one thing that you can do well without any computer.\nAnswers:\n1. Pupil's own answer\n2. For example a traffic light, a cash machine, a new car\n3. Pupil's own answer",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Four kinds of computers",
+     "alt": "Four drawings with names: a desktop computer with monitor, system unit, keyboard and mouse; a laptop; a tablet; a smartphone."
+    },
+    {
+     "n": 2,
+     "title": "Machines with a hidden computer",
+     "alt": "Five drawings with names: a digital watch that shows 7:45, a washing machine, a traffic light, a modern car and a cash machine with notes."
+    }
+   ]
+  },
+  {
+   "id": "p3-computer-studies-1-10",
+   "term": 1,
+   "week": 10,
+   "topic": "History of Computers",
+   "subtopic": "Our class museum of counting and computers",
+   "minutes": 35,
+   "covers": [
+    "History of Computers"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. make a thing for a class museum about the history of computers\n2. write a museum card with a name and two facts\n3. explain the thing to visitors in two sentences",
+   "materials": "Things made this term (stones in a bag, tally sheets, abacus, paper wheels, cards with holes), old carton, paper, clay or mud, crayons, glue or string, Figure 1.",
+   "previous_knowledge": "Pupils have learnt the history of the computer from stones to phones.",
+   "introduction": "Stand behind the table like a guide. \"Welcome, dear visitors! Here you see a bag of stones. The goats of Danladi walked past these stones.\" Ask, \"Where am I?\" Explain: a museum is a house where people can look at old and important things and learn about them. \"Today our classroom becomes a museum.\"",
+   "presentation": "Step 1: Six tables. Make six groups and give each one a table: 1 stones and tallies, 2 abacus, 3 wheels, 4 cards with holes, 5 the giant computer, 6 computers of today. Groups 1 to 4 use what they made in the last weeks and make it neat. Group 5 builds a giant from old cartons with drawn lamps and a small paper person beside it. Group 6 makes a laptop from folded carton and a phone from a flat piece of carton.\nStep 2: The museum card. Draw Figure 1 on the board as a pattern. A museum card has the name in big letters, how old it is and two facts. Write a second one with the class: \"ABACUS. Very old. It has rods and beads. People add with it.\" Groups write their own card in pencil first. Go round and look at the spelling, then they write it with crayon.\nStep 3: Learn to guide. In each group one pupil after the other says the two facts. Teach a good voice: look at the visitor, speak slowly, do not read all the time. The others listen and help.\nStep 4: Open the museum. Half of each group stays at the table as guides. The other half walks round from table to table in the order of time, from 1 to 6. After each clap they go on to the next table. After table 6 the guides and visitors change places.\nStep 5: Visitors ask. Each visitor must ask one question, for example \"Who made it?\" or \"What was not good about it?\" A guide who does not know the answer says, \"I will find out.\" That is also a good answer. At the end the class puts all things into a carton, so that another class can see the museum. Pick up all paper from the floor. All who used clay or mud wash their hands with soap.\nBoard summary:\nOur class museum\nA museum shows old and important things.\nTable 1: stones and tallies\nTable 2: abacus\nTable 3: wheels\nTable 4: cards with holes\nTable 5: giant computer\nTable 6: computers of today\nA museum card has:\n1. the name\n2. how old it is\n3. two facts",
+   "evaluation": "1. What is a museum?\n2. What must be on a museum card?\n3. Which table comes first in the order of time?\n4. Say two facts about the thing of your group.\n5. What did ENIAC look like?\nAnswers:\n1. A house where people look at old and important things and learn about them\n2. The name, how old it is and two facts\n3. Table 1, stones and tallies\n4. Pupil's own answer; the facts must be right\n5. It was a row of big boxes that filled a large room",
+   "conclusion": "Each pupil finishes the sentence, \"The thing I will not forget is ...\" Then the class thanks every table with one clap.",
+   "assignment": "1. Tell someone at home about three tables of our museum.\n2. Draw the computer of the year when you will be as old as your grandmother. Write one thing that it can do.\n3. Learn for the revision: stones, abacus, wheels, cards, giant computer, phone.\nAnswers:\n1. Pupil's own work\n2. Pupil's own idea\n3. The six words in the right order",
+   "figures": [
+    {
+     "n": 1,
+     "title": "A museum card",
+     "alt": "A card with the big name BAG OF STONES, below it: Very old. People counted goats with stones. One stone stands for one goat. At the left the words name, how old, two facts."
+    }
+   ]
+  },
+  {
+   "id": "p3-computer-studies-2-01",
+   "term": 2,
+   "week": 1,
+   "topic": "Input and Output Devices",
+   "subtopic": "In, work, out: what happens between a key and the screen",
+   "minutes": 35,
+   "covers": [
+    "Input and Output Devices"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. explain the words input and output\n2. put the steps input, work and output in order\n3. name the input and the output in three examples from daily life",
+   "materials": "Chalk, slips of paper with small sums, a carton with a hole on each side (or a desk with a cloth over it), Figure 1.",
+   "previous_knowledge": "Pupils know that a computer takes in, works, gives out and keeps.",
+   "introduction": "Bring a carton with a hole on the left and a hole on the right. A pupil sits behind it. \"This is a magic box. Put in a sum, and an answer comes out!\" A pupil pushes in the slip \"6 + 5\". The hidden pupil writes 11 on a new slip and pushes it out on the right. Ask, \"What went in? What came out? What happened inside?\"",
+   "presentation": "Step 1: The mill of Mama Kande. \"Mama Kande grinds pepper. She pours whole peppers in at the top. The machine turns and grinds. Red paste comes out at the bottom.\" Draw the upper row of Figure 1 on the board. Ask, \"What goes in? What does the machine do? What comes out?\"\nStep 2: The words. Write IN + PUT on the board. \"What we put in is called input. What comes out is called output. Between them the machine works.\" Pupils say with their hands: input (pull to the chest), work (turn one finger), output (push away).\nStep 3: The computer. Draw the lower row of Figure 1. We press the keys 6, + and 5. This is the input. The computer adds. This is the work. The screen shows 11. This is the output. Ask, \"What happens if nothing goes in?\" Nothing comes out. The computer waits.\nStep 4: Wrong in, wrong out. Send the slip \"6 + 6\" into the magic box while you say aloud \"I want 6 + 5!\" The box gives 12. \"Is the box bad?\" No, the input was wrong. Pupils give a reason: \"We must look at our input again.\"\nStep 5: Find input and output. Read out, and pairs answer.\nA tailor gets cloth and gives back a dress. (Input: cloth, output: dress.)\nWe touch the picture of a song on a phone, and we hear the song. (Input: touch, output: sound.)\nWe speak into a phone, and the voice comes out at the other phone. (Input: voice, output: voice.)\nLet each group invent one more and test the class.\nBoard summary:\nInput: what we put into the computer\nWork: the computer follows our orders\nOutput: what the computer gives to us\nExample:\nInput: we press 6 + 5\nWork: the computer adds\nOutput: the screen shows 11\nWrong input gives wrong output.\n(Draw the two rows of Figure 1.)",
+   "evaluation": "1. What is input?\n2. What is output?\n3. Put in the right order: output, input, work.\n4. We press 9, + and 4. What is the output?\n5. A baker puts dough into the oven, and bread comes out. What is the input and what is the output?\nAnswers:\n1. What we put into the computer\n2. What the computer gives to us\n3. Input, work, output\n4. 13\n5. Input: dough; output: bread",
+   "conclusion": "Human machine: ten pupils stand in a row. The first gets a word whispered, for example \"goat\". Each one passes it on. The last one says it aloud. Compare: Was the output the same as the input?",
+   "assignment": "1. Write input or output: a) you press a key b) you hear a song c) you see a picture on the screen.\n2. Watch someone who cooks at home. What goes in, what comes out?\n3. Complete: Wrong input gives ...\nAnswers:\n1. a) input b) output c) output\n2. Pupil's own answer\n3. wrong output",
+   "figures": [
+    {
+     "n": 1,
+     "title": "A mill and a computer: input, work, output",
+     "alt": "Two rows of three boxes joined by arrows. Mill: whole peppers, the mill grinds, red paste. Computer: we press 6 + 5, the computer adds, the screen shows 11."
+    }
+   ]
+  },
+  {
+   "id": "p3-computer-studies-2-02",
+   "term": 2,
+   "week": 2,
+   "topic": "Input and Output Devices",
+   "subtopic": "Input devices: seven ways into the computer",
+   "minutes": 35,
+   "covers": [
+    "Input and Output Devices"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. say what an input device does\n2. name at least five input devices and what each one sends\n3. choose an input device for a job",
+   "materials": "Slips with the names of the devices, chalk, any old device that is no longer plugged in, Figure 1.",
+   "previous_knowledge": "Pupils know the words input and output.",
+   "introduction": "Call six pupils to act without words: typing, moving a mouse, speaking into a microphone, taking a photo, swiping on a phone, moving a joystick. The class guesses. \"All of them did the same kind of work. They told the computer something.\"",
+   "presentation": "Step 1: What is an input device? \"A device is a thing made for a job. An input device brings our input into the computer.\" Ask, \"How does a story get into your head?\" Through eyes and ears. \"Input devices are the eyes, ears and skin of the computer.\"\nStep 2: Seven devices. Draw Figure 1 on the board, one device after the other. Say the name, the class repeats it, a pupil shows the movement.\nKeyboard: sends letters and numbers.\nMouse: sends where we point and when we click.\nTouch screen: feels our finger.\nMicrophone: sends sound, for example our voice.\nCamera: sends pictures and films.\nScanner: copies a page from paper into the computer.\nJoystick: tells a game to go left, right, forward or back.\nStep 3: What does it send? Make four corners in the classroom: \"letters\", \"pictures\", \"sound\", \"movement\". Call a device, and a group goes to the right corner. Keyboard: letters. Scanner and camera: pictures. Microphone: sound. Mouse and joystick: movement.\nStep 4: Which one do we need? Read the cases.\nTola wants to write a letter to her aunt. (Keyboard.)\nThe teacher wants the drawing of Musa in the computer. (Scanner or camera.)\nGrandfather cannot see the keys well and wants to send a message. (Microphone.)\nNgozi wants to move a small picture on the screen. (Mouse or touch screen.)\nLet pupils begin the answer with \"He needs ...\" or \"She needs ... because ...\"\nStep 5: No input device. \"The monitor is broken. Can I still type?\" Yes, but I do not see it. \"The keyboard is gone. Can I still type?\" Not on this computer without another input device. So each device has its own job.\nBoard summary:\nAn input device brings our input into the computer.\nKeyboard: letters and numbers\nMouse: pointing and clicking\nTouch screen: the touch of a finger\nMicrophone: sound\nCamera: pictures and films\nScanner: a page from paper\nJoystick: movement in a game\n(Draw three input devices of Figure 1 and write the names.)",
+   "evaluation": "1. What does an input device do?\n2. Which device sends our voice into the computer?\n3. Which device copies a page from a book?\n4. Name two input devices of a smartphone.\n5. Which device is best for writing the names of forty pupils? Why?\nAnswers:\n1. It brings our input into the computer\n2. The microphone\n3. The scanner\n4. Any two: touch screen, microphone, camera\n5. The keyboard, because it sends letters and numbers quickly",
+   "conclusion": "Memory game: the first pupil says, \"In the shop I buy a keyboard.\" The next one says, \"I buy a keyboard and a mouse.\" Go on until all seven devices are in the basket.",
+   "assignment": "1. Draw four input devices and write their names.\n2. Match: scanner, microphone, keyboard with letters, sound, page.\n3. Find out at home: which input devices does a phone of your family have? Ask before you touch it.\nAnswers:\n1. Pupil's own drawing\n2. Scanner: page; microphone: sound; keyboard: letters\n3. For example touch screen, microphone, camera",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Seven input devices",
+     "alt": "Seven drawings with names: keyboard, mouse, touch screen with a finger, microphone, camera, scanner and joystick."
+    }
+   ]
+  },
+  {
+   "id": "p3-computer-studies-2-03",
+   "term": 2,
+   "week": 3,
+   "topic": "Input and Output Devices",
+   "subtopic": "The keyboard: choosing between keys that look like twins",
+   "minutes": 35,
+   "covers": [
+    "Input and Output Devices"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. choose between Shift and Caps Lock\n2. choose between Backspace and Delete\n3. type the signs at the top of a key",
+   "materials": "A keyboard that is not plugged in, or a big drawing of it on a carton; cards with Shift, Caps Lock, Backspace, Delete; chalk; Figures 1 and 2.",
+   "previous_knowledge": "Pupils know the letter keys, the number keys, the Space bar, Enter, Backspace and Shift.",
+   "introduction": "Write on the board: \"i LIVE IN kANO1\". Say, \"Audu has typed this. He wanted: I live in Kano! What went wrong?\" Small letters are big, big letters are small, and there is a 1 in the place of an exclamation mark. \"Audu took the wrong twin among the keys.\"",
+   "presentation": "Step 1: Find the twins. Draw Figure 1 on the board. Pupils show Shift (left and right), Caps Lock (at the left, written Caps) and Backspace (top right, written Back). The Delete key is outside this part, at the right side of most keyboards. On many keyboards it is called Del.\nStep 2: Shift or Caps Lock? \"Shift works only as long as you hold it. It is for one capital letter, like the K of Kano. Caps Lock works like a switch. Press it once, and all letters are capital. Press it again, and they are small.\" Act it: when you hold up one finger, only one pupil stands. When you call \"Caps Lock!\", all stand and stay standing until you call it again. \"What had Audu forgotten?\" (To press Caps Lock again.)\nStep 3: Backspace or Delete? \"The thin line that blinks on the screen is called the cursor. It shows where we are in the text.\" Draw Figure 2: the word \"teabcher\" with the cursor between b and c. \"Backspace takes away the letter on the left: the b goes. Delete takes away the letter on the right: the c goes.\" Ask, \"Which one do we need for teacher?\" (Backspace.) Then write \"manggo\" with the cursor between the two letters g. Both keys are right. Why? (There is a g on the left and a g on the right.)\nStep 4: Two signs on one key. \"On the key 1 there is also the sign !. The lower sign comes when we press the key alone. The upper sign comes when we hold Shift.\" The key with / also has the question mark: hold Shift and press /. Pupils practise in the air: left hand holds, right hand presses.\nStep 5: Which key? Read the cases, and pupils hold up a card or go to a corner. The headline MARKET DAY in big letters. (Caps Lock.) The first letter of \"Fatima\". (Shift.) A wrong letter just before the cursor. (Backspace.) A wrong letter just behind the cursor. (Delete.) An exclamation mark. (Shift.) Then the class repairs the line of Audu and says each key.\nBoard summary:\nShift: hold it, for one capital letter or the upper sign of a key\nCaps Lock: a switch, all letters are capital until we press it again\nThe cursor shows where we are in the text.\nBackspace: takes away the letter on the left of the cursor\nDelete: takes away the letter on the right of the cursor\nShift and 1 gives !\nShift and / gives ?",
+   "evaluation": "1. Which key do we use for only one capital letter?\n2. All your letters are capital, but you want small ones. What do you press?\n3. What is the cursor?\n4. Which key takes away the letter on the right of the cursor?\n5. How do we type a question mark?\nAnswers:\n1. Shift\n2. Caps Lock\n3. The thin blinking line that shows where we are in the text\n4. Delete\n5. We hold Shift and press the key with / and ?",
+   "conclusion": "Living word: six pupils hold up the letters of \"mangos\". One pupil is the cursor and walks between them. Call \"Backspace!\" or \"Delete!\", and the right letter sits down. Read what is left.",
+   "assignment": "1. Write the keys for \"Yes!\" in order.\n2. The cursor is in \"ri|ce\" between i and c. Which word is left after Delete? Which letters are left after Backspace?\n3. Write one sentence: When do we use Caps Lock?\nAnswers:\n1. Shift and Y, E, S, Shift and 1\n2. After Delete: rie; after Backspace: rce\n3. For example: We use Caps Lock when a whole word or headline is in capital letters",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Where Shift, Caps Lock and Backspace are",
+     "alt": "A keyboard. Shaded are Caps at the left in the row of A, Shift at the left and at the right in the row of Z, and Back at the top right."
+    },
+    {
+     "n": 2,
+     "title": "Backspace works to the left, Delete to the right",
+     "alt": "The word teabcher in big letters. The cursor, a thin line, stands between b and c. An arrow to the left: Backspace takes away b. An arrow to the right: Delete takes away c."
+    }
+   ]
+  },
+  {
+   "id": "p3-computer-studies-2-04",
+   "term": 2,
+   "week": 4,
+   "topic": "Input and Output Devices",
+   "subtopic": "Sitting well and typing with two hands",
+   "minutes": 35,
+   "covers": [
+    "Input and Output Devices"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. sit in the right way at a keyboard\n2. say which letters belong to the left hand and which to the right hand\n3. type words with both hands on a paper keyboard",
+   "materials": "For each pupil or pair a paper keyboard (three rows of letters and the Space bar) drawn on old paper or carton, two crayons, a desk and a chair, Figures 1 and 2.",
+   "previous_knowledge": "Pupils know the places of the letter keys and can type their name on a paper keyboard.",
+   "introduction": "Let two pupils race. One picks up twenty bottle tops with one finger and the thumb of one hand, the other with both hands. Who is ready first? \"Many people type with one finger. Today we give work to both hands.\"",
+   "presentation": "Step 1: Sit well. Draw Figure 1 on the board. Go from the feet to the head: feet flat on the floor or on a box, back straight, arms loose, eyes about one arm away from the screen. Sit down in a bad way yourself, with a bent back and the nose near the desk. The class corrects you. Then all pupils sit well.\nStep 2: Two halves. Draw Figure 2 on the board. A thick line goes through the keyboard. The keys on the left belong to the left hand: Q W E R T, A S D F G, Z X C V B. The keys on the right belong to the right hand: Y U I O P, H J K L, N M. Pupils colour the two halves of their paper keyboard in two colours. Count: 15 letters for the left hand, 11 for the right. 15 + 11 = 26.\nStep 3: Where the hands wait. \"Put the first finger of the left hand on F and the first finger of the right hand on J. On most keyboards these keys have a small raised line. So we find them without looking. The thumbs wait over the Space bar. After each letter the finger comes home.\" Pupils practise: F, J, F, J, Space, F, J, Space.\nStep 4: Words for one hand. Read the words, and pupils type them on paper. Only the left hand works: water, bread, red. Only the right hand works: milk, look, you. Check each letter with the figure. Then words for both hands: goat, table, school. Ask, \"Which hand types the g of goat? Which hand types the o?\" (Left, right.) After each word one thumb presses Space.\nStep 5: Slow and right. One partner types the sentence \"We sell milk and bread.\" slowly. The other looks at the fingers and calls \"home!\" when a hand forgets F and J. Then they change. \"First right, then fast. A quick text with ten mistakes takes longer than a slow text without mistakes.\" At the end stretch the fingers, shake the hands and look out of the window at something far away.\nBoard summary:\nSit well: feet flat, back straight, arms loose, eyes one arm away from the screen\nLeft hand: Q W E R T, A S D F G, Z X C V B\nRight hand: Y U I O P, H J K L, N M\nFirst fingers wait on F and J.\nThe thumbs press the Space bar.\nLeft hand only: water, bread\nRight hand only: milk, look\nFirst right, then fast.",
+   "evaluation": "1. On which keys do the two first fingers wait?\n2. Which hand types the letter P?\n3. Which hand types the letter C?\n4. Can the word \"tea\" be typed with the left hand only? Show it with the letters.\n5. How far are the eyes from the screen when we sit well?\nAnswers:\n1. F and J\n2. The right hand\n3. The left hand\n4. Yes: T, E and A are all on the left\n5. About as far as our arm is long",
+   "conclusion": "Hands up: call a letter. Pupils raise the hand that types it. Call A, L, M, G, H, B, Y, T. Finish with \"Space\". (Both thumbs up!)",
+   "assignment": "1. Find two more words that need only one hand. Write the hand beside them.\n2. Type the sentence \"I drink water and milk.\" five times on your paper keyboard.\n3. Watch your back at home when you write. Do you sit straight?\nAnswers:\n1. For example left hand: tree, seed, bag; right hand: oil, pin\n2. Pupil's own work\n3. Pupil's own answer",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Sitting well at the computer",
+     "alt": "A person seen from the side sits on a chair at a table with a screen and a keyboard. The back is straight, the arms are loose, the feet are flat on the floor, the eyes are one arm away from the screen."
+    },
+    {
+     "n": 2,
+     "title": "Which hand types which letter",
+     "alt": "Three rows of letter keys. A thick line divides them. Shaded, for the left hand: Q W E R T, A S D F G, Z X C V B. White, for the right hand: Y U I O P, H J K L, N M. F and J have a small raised line. Below is the Space bar for the thumbs."
+    }
+   ]
+  },
+  {
+   "id": "p3-computer-studies-2-05",
+   "term": 2,
+   "week": 5,
+   "topic": "Input and Output Devices",
+   "subtopic": "The mouse: right button, scroll wheel and the faces of the pointer",
+   "minutes": 35,
+   "covers": [
+    "Input and Output Devices"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. say what the right button and the scroll wheel do\n2. name four shapes of the pointer and what each one means\n3. choose the right mouse action for a job",
+   "materials": "A mouse, or for each pair a smooth stone as big as a mouse; a long strip of paper with a story and a frame of carton for Step 3; chalk; Figure 1.",
+   "previous_knowledge": "Pupils can point, click, double-click and drag.",
+   "introduction": "Send a pupil out and hide a piece of chalk. The class shows with the face if the pupil is near: a smile for \"near\", a sad face for \"far\". \"Your face helped him. The pointer on the screen also changes its face to help us. Today we learn to read it.\"",
+   "presentation": "Step 1: Quick look back. Call the actions, and pupils do them with the stone and one finger: point, click, double-click, drag. \"Which button did you use?\" (The left one.) \"So what is the other button for?\"\nStep 2: The right button. \"When we click a thing with the right button, a small list opens beside the pointer. On it we read what we can do with this thing, for example Open, Copy, Print or Delete. Then we choose with the left button.\" Act it: touch a pupil on the shoulder and say \"right click!\" The pupil says a list of three things that he or she can do: \"Sing, jump, sit.\" Choose one of them. Warn: \"Delete throws a thing away. We do not choose words that we do not understand.\"\nStep 3: The wheel. \"A page is often longer than the screen. The small wheel in the middle moves the page up and down. We call it scrolling.\" Pull the long strip of paper behind the frame. The class reads what comes into the frame. \"Did the words at the top go away for ever?\" No, we can scroll back.\nStep 4: Four faces. Draw Figure 1 on the board and explain.\nArrow: I am ready. Point and click.\nHand with a finger: here is something that opens with one click.\nThin line like a capital I: here you can type or choose words.\nRing that turns: please wait, I am working.\nPupils draw the four faces. When you call a meaning, they hold up the right one.\nStep 5: What do I do? Read the cases. The ring turns, and nothing happens. (Wait. Do not click ten times.) The story is longer than the screen. (Turn the wheel.) I want to print this picture and do not know where. (Right click and read the list.) I want to write my name into a box. (Go there until the pointer is a thin line, click, then type.)\nBoard summary:\nLeft button: choose, open, drag\nRight button: opens a small list of what we can do\nWheel: moves the page up and down. This is called scrolling.\nThe faces of the pointer:\narrow: ready\nhand: opens with one click\nthin line: here we can type\nring that turns: please wait",
+   "evaluation": "1. What opens when we click with the right button?\n2. What do we call moving the page up and down?\n3. The pointer is a hand. What does it tell us?\n4. The pointer is a ring that turns. What do you do?\n5. What does the pointer look like over a place where we can type?\nAnswers:\n1. A small list of what we can do with the thing\n2. Scrolling\n3. Here is something that opens with one click\n4. I wait\n5. A thin line like a capital I",
+   "conclusion": "Pupils become pointers: arrow (arm stretched up like an arrow), hand (one finger up), thin line (stand straight with flat hands above the head), ring (turn slowly once). Call the meanings in mixed order.",
+   "assignment": "1. Draw the four faces of the pointer and write what they mean.\n2. Match: wheel, right button, left button with: opens a list, chooses, moves the page.\n3. Why is it bad to click many times when the ring turns?\nAnswers:\n1. Arrow: ready; hand: opens with one click; thin line: type here; ring: wait\n2. Wheel: moves the page; right button: opens a list; left button: chooses\n3. The computer is still working; it gets the same order many times",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Four faces of the pointer",
+     "alt": "Four drawings. An arrow: ready. A hand with one finger up: opens with one click. A thin line like a capital I: here we can type. A ring that turns: please wait."
+    }
+   ]
+  },
+  {
+   "id": "p3-computer-studies-2-06",
+   "term": 2,
+   "week": 6,
+   "topic": "Input and Output Devices",
+   "subtopic": "Output devices: screen, printer, speakers and more",
+   "minutes": 35,
+   "covers": [
+    "Input and Output Devices"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. say what an output device does\n2. name four output devices and what each one gives\n3. choose an output device for a person or a job",
+   "materials": "Chalk, five cards with the names of the devices, a printed page, a radio or phone that plays a sound (only the teacher's), Figure 1.",
+   "previous_knowledge": "Pupils know seven input devices and the word output.",
+   "introduction": "Whisper a sentence so softly that nobody hears it: \"The headmistress has mangoes for you.\" Ask, \"What did I say?\" Nobody knows. \"My head has done good work, but nothing came out! A computer without an output device is like that.\"",
+   "presentation": "Step 1: What is an output device? \"An output device gives us the result of the computer. We can see it, hear it or hold it.\" Pupils touch their eyes, ears and hands while they repeat it.\nStep 2: Five devices. Draw Figure 1 on the board and write one line for each.\nMonitor (screen): shows words, pictures and films.\nPrinter: puts words and pictures on paper.\nSpeakers: give sound to everybody in the room.\nHeadphones: give sound to one person only.\nProjector: throws a big picture on a wall for many people.\nAsk at each one, \"Do we see it, hear it or hold it?\"\nStep 3: Who needs what? Read out the cases, and pupils hold up the right card.\nThe whole school wants to see a film about fish. (Projector, and speakers for the sound.)\nMrs Okoro wants to put the timetable on the wall. (Printer.)\nSani listens to a story while his brother sleeps. (Headphones.)\nA pupil wants to look at what she typed. (Monitor.)\nThe children want to dance. (Speakers.)\nStep 4: One result, three ways. Say, \"The computer has worked out 25 + 17.\" Ask for the answer: 42. \"Show it!\" One pupil writes 42 on the board (monitor), one says it loudly (speaker), one writes it on a slip and gives it to a friend (printer). \"The result is the same. Only the way is different.\"\nStep 5: Be kind to your ears. Loud sound in headphones can hurt the ears for ever. The sound is right when we can still hear a person who talks beside us. Pupils test it with a hand cupped behind the ear: \"Can you hear your neighbour?\" Never look into the light of a projector, because it is too bright for the eyes.\nBoard summary:\nAn output device gives us the result of the computer.\nMonitor: words, pictures, films\nPrinter: words and pictures on paper\nSpeakers: sound for all\nHeadphones: sound for one person\nProjector: a big picture on the wall\nKeep the sound low. Loud sound hurts the ears.\nDo not look into the light of a projector.",
+   "evaluation": "1. What does an output device do?\n2. Which device puts words on paper?\n3. Which output device is good for one person in a quiet room?\n4. Name two output devices of a smartphone.\n5. Why must the sound in headphones be low?\nAnswers:\n1. It gives us the result of the computer\n2. The printer\n3. Headphones\n4. The screen and the speaker\n5. Loud sound can hurt the ears for ever",
+   "conclusion": "Ask three groups to be devices. You are the computer and show a card with a word, for example \"elephant\". The monitors draw it in the air, the speakers call it, the printers write it. Change the jobs.",
+   "assignment": "1. Draw two output devices and write what each one gives.\n2. Which device do you need? a) a poster for the door b) a song for the whole class\n3. Find two things at home that give out sound or pictures.\nAnswers:\n1. Pupil's own drawing\n2. a) printer b) speakers\n3. For example radio, television, phone",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Five output devices",
+     "alt": "Five drawings with names: monitor, printer with a printed page, two speakers, headphones, projector with a beam of light."
+    }
+   ],
+   "care": "Read this first: Play only one quiet sound from your own radio or phone. Pupils do not share headphones, and nobody looks into the light of a projector."
+  },
+  {
+   "id": "p3-computer-studies-2-07",
+   "term": 2,
+   "week": 7,
+   "topic": "Input and Output Devices",
+   "subtopic": "Soft copy and hard copy",
+   "minutes": 35,
+   "covers": [
+    "Input and Output Devices"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. explain soft copy and hard copy\n2. give two good points of each\n3. decide when we need to print",
+   "materials": "A letter or a page on paper, a phone or a slate with the same words (or a drawing), chalk, old paper with one empty side, Figure 1.",
+   "previous_knowledge": "Pupils know that the monitor and the printer are output devices.",
+   "introduction": "Write a short message on the board: \"No school on Friday.\" Then write the same message on a sheet and give it to a pupil. Rub the board clean. \"Who still has the message?\" Only the pupil with the paper. \"Both messages were the same. What was different?\"",
+   "presentation": "Step 1: Two words. \"What we see on the screen or hear from the computer is called soft copy. We cannot hold it. What is printed on paper is called hard copy. We can hold it, fold it and carry it.\" Draw Figure 1 on the board. The same page is on the screen and on paper. Pupils touch their desk (hard) and wave a hand in the air (soft).\nStep 2: What is good about soft copy? Collect ideas and add the missing ones. It costs no paper. We can change it quickly. We can send it far away in a short time. Ask, \"And what is not good?\" Without electricity or a charged battery we cannot see it.\nStep 3: What is good about hard copy? We can read it without electricity. We can hang it on the wall. We can sign it. What is not good: it costs paper and ink, it can get wet or torn, and we cannot change it easily.\nStep 4: To print or not to print? Read the cases. Pupils stand for \"print\" and sit for \"do not print\". Ask one of each side why.\nA timetable for the classroom wall. (Print.)\nA joke from a friend. (Do not print.)\nA letter that the headteacher must sign. (Print.)\nA photo that you only want to look at once. (Do not print.)\nA story that you still want to change. (Do not print yet.)\nStep 5: Save trees. \"Paper is made from wood. When we print without need, trees are cut for nothing.\" Look at the work on the screen first and correct it, then print once. Show old paper with one empty side: \"Here we can still draw.\" Each pupil folds a small notebook from such a sheet: fold it two times, and there are four small pages on each side.\nBoard summary:\nSoft copy: on the screen, we cannot hold it\nGood: no paper, easy to change, quick to send\nNot good: needs electricity\nHard copy: on paper, we can hold it\nGood: needs no electricity, can hang on the wall\nNot good: costs paper and ink, can tear or get wet\nPrint only what we need. Correct first, then print.",
+   "evaluation": "1. What is a hard copy?\n2. Which device gives a hard copy?\n3. Give one good point of a soft copy.\n4. Give one good point of a hard copy.\n5. Musa has written a poem and has found three mistakes. Should he print it now? Why?\nAnswers:\n1. Output that is printed on paper\n2. The printer\n3. For example it costs no paper, it is easy to change, it is quick to send\n4. For example we can read it without electricity, we can hang it on the wall\n5. No, he must first correct the mistakes, or he wastes paper",
+   "conclusion": "Call things and let pupils show \"hard\" with a knock on the desk or \"soft\" with a wave: a printed photo (hard), a film on a tablet (soft), a school report on paper (hard), a message on a phone (soft).",
+   "assignment": "1. Write soft copy or hard copy: a) a printed letter b) a picture on a phone c) a poster on the wall.\n2. Find three hard copies at home that were made with a printer.\n3. Use an old sheet with one empty side for a drawing.\nAnswers:\n1. a) hard copy b) soft copy c) hard copy\n2. For example a calendar, a receipt, a label\n3. Pupil's own work",
+   "figures": [
+    {
+     "n": 1,
+     "title": "The same page as soft copy and as hard copy",
+     "alt": "Left a monitor, right a sheet of paper with a folded corner. Both show the same page: the title Our farm, a maize plant and a hen."
+    }
+   ]
+  },
+  {
+   "id": "p3-computer-studies-2-08",
+   "term": 2,
+   "week": 8,
+   "topic": "Input and Output Devices",
+   "subtopic": "Input, output or both?",
+   "minutes": 35,
+   "covers": [
+    "Input and Output Devices"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. sort ten devices into input and output\n2. explain why a touch screen belongs to both groups\n3. use the question \"in or out?\" for a device they do not know",
+   "materials": "Ten cards with the names of devices, a rope or chalk for two circles on the floor, Figure 1.",
+   "previous_knowledge": "Pupils know seven input devices and five output devices.",
+   "introduction": "Quick quiz with thumbs. \"Thumb to the chest means in, thumb away from you means out.\" Call: keyboard, printer, microphone, speakers, mouse. Then call \"touch screen\". Some thumbs go one way, some go the other way. \"Who is right? Today we find out.\"",
+   "presentation": "Step 1: The question. \"Ask each device: Do you bring something into the computer, or do you give something out to us?\" Write on the board: IN? OUT? Test it with a pair that many people mix up. The microphone takes our voice in: input. The speaker gives sound out to us: output.\nStep 2: Two circles. Draw two big circles on the floor that overlap in the middle. Write INPUT in the left one and OUTPUT in the right one. The middle part belongs to both. Hand out the ten cards: keyboard, mouse, scanner, camera, microphone, monitor, printer, speakers, projector, touch screen. One after the other, pupils say the name, ask the question and put the card down.\nStep 3: The touch screen. \"We touch it. Does something go in?\" Yes. \"It shows pictures. Does something come out?\" Yes. So the card goes into the middle, because it does both. Draw Figure 1 on the board. Count: 5 input, 4 output, 1 both. 5 + 4 + 1 = 10.\nStep 4: Be a detective. Pupils do not know these devices. Explain each one in one sentence, and they decide.\nA headset: headphones with a small microphone. (Both.)\nA barcode reader in a shop: it reads the lines on a packet and sends them to the computer. (Input.)\nA big screen at a stadium: it shows the goals. (Output.)\nSay, \"You do not have to know a device. You only have to ask: in or out?\"\nStep 5: Repair the sentences. Write them on the board. \"The printer brings letters into the computer.\" \"The scanner gives us a page on paper.\" \"The mouse shows a film.\" Pairs correct them. (The printer gives out words on paper. The scanner brings a page into the computer. The monitor shows a film.)\nBoard summary:\nAsk: in or out?\nInput devices: keyboard, mouse, scanner, camera, microphone\nOutput devices: monitor, printer, speakers, projector\nBoth: touch screen\nWe touch it: input. It shows pictures: output.\n(Draw the two circles of Figure 1.)",
+   "evaluation": "1. Is the microphone an input or an output device?\n2. Which two of these are output devices: scanner, printer, mouse, projector?\n3. Why does the touch screen belong to both groups?\n4. A new device reads your fingerprint and sends it to the computer. Which group is it in?\n5. Correct the sentence: \"The speaker brings sound into the computer.\"\nAnswers:\n1. An input device\n2. Printer and projector\n3. We touch it (input) and it shows pictures (output)\n4. Input\n5. The speaker gives sound out to us",
+   "conclusion": "Line up for a race with two teams. Call a device. The first pupil of each team runs to \"in\", \"out\" or the middle. The team that is right gets a point. Finish with \"touch screen\".",
+   "assignment": "1. Make a table with two columns, Input and Output. Write four devices into each column.\n2. You put on a headset and talk with your aunt. What is input, what is output?\n3. Write one sentence about your favourite device.\nAnswers:\n1. Any four right ones in each column\n2. Your voice in the microphone is input; the voice of the aunt in the headphones is output\n3. Pupil's own answer",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Input, output or both",
+     "alt": "Two circles that overlap. Input: keyboard, mouse, scanner, camera, microphone. Output: monitor, printer, speakers, projector. In the middle part, both: the touch screen."
+    }
+   ]
+  },
+  {
+   "id": "p3-computer-studies-2-09",
+   "term": 2,
+   "week": 9,
+   "topic": "The System Unit",
+   "subtopic": "Outside the box: buttons, lights and ports",
+   "minutes": 35,
+   "covers": [
+    "The system unit"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. say what the system unit is\n2. point to the power button, the light, the ports and the openings for air\n3. state three rules for the system unit",
+   "materials": "An empty carton for a model, crayons or chalk, four paper strips as cables, a system unit without a cable if there is one, Figure 1.",
+   "previous_knowledge": "Pupils know the input and output devices.",
+   "introduction": "Put the cards keyboard, mouse, monitor and printer in a ring on the floor. In the middle put an empty carton. \"All these devices talk to one box. Without this box the keyboard is only a board with keys.\" Ask, \"Which part of the computer do I mean?\"",
+   "presentation": "Step 1: What is it? \"The system unit is the box in which the computer does its work. All other parts are joined to it.\" In a desktop computer it stands alone. In a laptop it sits under the keys. In a phone it is behind the screen.\nStep 2: The front. Draw the left part of Figure 1 on the board. The power button starts the computer. A small light shows that it is on. The USB ports are small flat openings. We can put a flash drive in there.\nStep 3: The back. Draw the right part of the figure. Here are more ports. \"A port is a place where we join a cable to the computer. A ship comes to a port, and a cable comes to a port too.\" The keyboard, the mouse, the monitor and the speakers have their own cables. Each plug fits into its own port. \"Must we push hard?\" No. If it does not go in easily, it is the wrong port or the wrong side. At the back is also the place for the power cable. Only an adult touches it. The openings with lines let warm air out.\nStep 4: Make a model. Groups draw front and back on a carton: button, light, two USB ports, fan openings, a place for the power cable, ports for monitor, keyboard and mouse. They push paper strips into slits as cables and write the name on each strip. Then a pupil of another group points, and the group says the name and the job.\nStep 5: Rules for the box. Ask, \"What happens when a cloth lies over the air openings?\" The computer becomes too hot. Write the rules together. Say very clearly: \"Never put a finger, a pencil or water into an opening. Never open the box. There is electricity inside, and it can kill.\" An adult pulls out the power cable before cleaning.\nBoard summary:\nThe system unit is the box in which the computer works. All other parts are joined to it.\nFront: power button, light, USB ports\nBack: ports for cables, place for the power cable, openings for air\nA port is a place where we join a cable.\nRules:\n1. Do not cover the air openings.\n2. Put nothing into the openings.\n3. Only an adult touches the power cable or opens the box.",
+   "evaluation": "1. What is the system unit?\n2. What is a port?\n3. What does the small light at the front show?\n4. Why does the box have openings with lines?\n5. The plug of the mouse does not go in easily. What do you do?\nAnswers:\n1. The box in which the computer works and to which all parts are joined\n2. A place where we join a cable to the computer\n3. That the computer is on\n4. To let warm air out\n5. Do not push hard; look for the right port and the right side, or ask the teacher",
+   "conclusion": "One pupil is the system unit with both arms out. Others come as keyboard, mouse, monitor and speakers and hold a paper strip that ends in the unit's hand. Each one says, \"I am the ..., I send in ...\" or \"I give out ...\" Let the class check the words.",
+   "assignment": "1. Draw the front of a system unit and write three names.\n2. Where is the system unit of a laptop?\n3. Complete: Do not cover the ... Only an adult touches the ...\nAnswers:\n1. For example power button, light, USB ports\n2. Under the keys\n3. air openings, power cable",
+   "figures": [
+    {
+     "n": 1,
+     "title": "The system unit from the front and from the back",
+     "alt": "Two boxes. Front: power button, light, two USB ports, openings for air. Back: place for the power cable, round openings for air, USB ports, port for the monitor, three small round ports for sound."
+    }
+   ],
+   "care": "Read this first: Use a carton model or a system unit without a power cable. Pupils never touch the power cable, put anything into an opening or open the box."
+  },
+  {
+   "id": "p3-computer-studies-2-10",
+   "term": 2,
+   "week": 10,
+   "topic": "The System Unit",
+   "subtopic": "Inside the box: worker, table and cupboard",
+   "minutes": 35,
+   "covers": [
+    "The system unit"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. name the three helpers inside the system unit\n2. compare each helper with a person or a thing in an office\n3. act how the three work together",
+   "materials": "Three big cards (PROCESSOR, MEMORY, STORAGE), a table, a carton as cupboard, slips with sums, chalk, Figure 1.",
+   "previous_knowledge": "Pupils know the outside of the system unit and that nobody but a trained adult opens it.",
+   "introduction": "Shake a closed carton with a stone in it. \"We may not open the box of a computer. But we can think about it. If the box were an office, who would sit in it?\" Listen to the ideas. \"Today we play this office.\"",
+   "presentation": "Step 1: The worker. Draw Figure 1 on the board and keep it for the next steps. \"The processor is the worker. It adds, compares and follows the orders. It works very, very fast. People often call it the brain of the computer. But it does not think as we do. It only follows orders.\" The word CPU means the same part.\nStep 2: The table. \"The memory is the table of the worker. On it lie the things that he needs just now. It is quick to use. But in the evening the table is cleaned. When the computer goes off, the memory is empty.\" Ask, \"What happens to work that lies only on the table?\" It is lost.\nStep 3: The cupboard. \"The storage is the cupboard. Here the worker keeps things for tomorrow and for next year. They stay there, also without electricity. It is bigger than the table but slower, because he must walk to it.\"\nStep 4: Play the office. One pupil is the processor and sits at the table (memory). The carton is the storage. A pupil at the door is the keyboard and brings the slip \"14 + 5\". The slip is put on the table. The processor works it out and writes 19. Another pupil, the monitor, shows the answer to the class. Then call, \"Save it!\" and the processor puts a copy into the cupboard. Now shout, \"No light!\" Take away everything that is on the table. \"What is still there?\" Only the paper in the cupboard. Play it again with 30 − 12 (18), but this time nobody says \"Save it!\" The answer is gone.\nStep 5: Put the words in the right place. Call a sentence, and pupils say processor, memory or storage: \"I keep the photos of last year.\" (Storage.) \"I add the numbers.\" (Processor.) \"I hold the page on which you type now.\" (Memory.) \"I am empty when the light goes off.\" (Memory.)\nBoard summary:\nInside the system unit\nProcessor (CPU): the worker. It follows the orders.\nMemory: the table. It holds the work of now. It is empty when the computer goes off.\nStorage: the cupboard. It keeps the work for later, also without electricity.\nSave your work, or it is lost.\nThe processor is fast, but it cannot think like a person.",
+   "evaluation": "1. Which part follows the orders and works things out?\n2. With which thing in an office did we compare the memory?\n3. What happens to the memory when the computer goes off?\n4. Where are the photos of last year kept?\n5. Halima typed a page and did not save it. Then the light went off. Is her page still there? Why?\nAnswers:\n1. The processor (CPU)\n2. With the table of the worker\n3. It becomes empty\n4. In the storage\n5. No, it was only in the memory",
+   "conclusion": "Pupils show the parts: processor (move the fingers quickly), memory (a flat hand as table), storage (open and close a door). Call the parts in mixed order and then the sentences of Step 5.",
+   "assignment": "1. Draw an office with a worker, a table and a cupboard. Write processor, memory and storage at the right places.\n2. Where do you keep things in your school bag that you need every day? Is this more like a table or a cupboard?\n3. Complete: When the computer goes off, the ... is empty.\nAnswers:\n1. Worker: processor; table: memory; cupboard: storage\n2. Pupil's own answer with a reason\n3. memory",
+   "figures": [
+    {
+     "n": 1,
+     "title": "The system unit is like an office",
+     "alt": "A worker stands at a table with papers; beside it is a cupboard full of folders. Worker: processor. Table: memory. Cupboard: storage. An arrow goes both ways between table and cupboard."
+    }
+   ],
+   "care": "Read this first: Do not open a computer for this lesson. The office game shows everything that is needed."
+  },
+  {
+   "id": "p3-computer-studies-3-01",
+   "term": 3,
+   "week": 1,
+   "topic": "Storage Devices",
+   "subtopic": "Why a computer must store our work",
+   "minutes": 35,
+   "covers": [
+    "Storage devices"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. say what storage means\n2. explain why we must save our work\n3. compare storing in a computer with storing at home",
+   "materials": "Twelve small things (spoon, key, leaf, chalk ...) under a cloth, a carton with a lid, chalk, paper, Figure 1.",
+   "previous_knowledge": "Pupils know that the processor works, the memory is empty without electricity and the storage keeps things.",
+   "introduction": "Memory game: show twelve small things for as long as you count to ten, then cover them. Pupils write or draw what they remember. Nobody has all twelve. Lift the cloth. \"Our head forgets. The things under the cloth are still there. A computer also has something that forgets and something that keeps.\"",
+   "presentation": "Step 1: Storing at home. Ask, \"Where does your family keep rice? Water? Clothes? Birth certificates?\" In a bag, a drum, a box, a safe place. \"To store means to keep a thing safely so that we can use it later.\" Pupils say it with a fist that closes.\nStep 2: Storing in a computer. \"A computer stores letters, pictures, songs and films. The part on which it keeps them is called a storage device.\" Say it together: storage de-vice. The story that we type now is only in the memory. When we give the order \"Save\", the computer puts a copy on the storage device.\nStep 3: What Bisi did. Draw Figure 1 on the board and tell it. \"On Monday Bisi typed a story about a tortoise. It was nearly ready. Then the light went off. The screen was black. When the light came back, the story was gone. On Tuesday she typed again. After each part she saved. The light went off again. When it came back, she opened her story and went on.\" Ask, \"What was different on Tuesday?\" (She saved.) \"How much of the story did she lose on Tuesday?\" (Only what she typed after the last saving, or nothing.)\nStep 4: Act it. One pupil writes a story on the board: the board is the memory. After two sentences call \"Save!\" and a helper copies them on paper and puts the paper into the carton. The pupil writes one more sentence. Call \"No light!\" and rub the board clean. \"Which sentences do we still have?\" The first two. \"Which one must we write again?\" The last one.\nStep 5: When do we save? Collect the rules: early, with a name, often while we work, and always before we switch off. Ask, \"Is it enough to save at the end?\" No, the light can go off in the middle.\nBoard summary:\nTo store means to keep a thing safely for later.\nA storage device is the part on which a computer keeps our work.\nWe say \"Save\" to the computer, and it stores a copy.\nWhat is not saved is lost when the computer goes off.\nSave:\n1. early\n2. often while you work\n3. always before you switch off",
+   "evaluation": "1. What does \"to store\" mean?\n2. What do we call the part on which a computer keeps songs and pictures?\n3. Why was the story of Bisi gone on Monday?\n4. When must we save? Name two times.\n5. We saved after sentence 4. Then we typed sentences 5 and 6, and the light went off. Which sentences are lost?\nAnswers:\n1. To keep a thing safely for later\n2. A storage device\n3. She did not save, and the light went off\n4. Any two: early, often while we work, before we switch off\n5. Sentences 5 and 6",
+   "conclusion": "Call \"Type!\" and pupils move their fingers. Call \"Save!\" and they close a fist. Call \"No light!\" All who had their hands open must sit down, because their work is lost.",
+   "assignment": "1. Draw three places at home where things are stored. Write what is kept there.\n2. Copy and complete: What is not ... is lost when the computer goes off.\n3. Tell the story of Bisi at home.\nAnswers:\n1. Pupil's own answer\n2. saved\n3. Pupil's own work",
+   "figures": [
+    {
+     "n": 1,
+     "title": "The story of Bisi on Monday and on Tuesday",
+     "alt": "Two rows of three screens. Monday, not saved: lines of text, black screen, empty screen. Tuesday, saved: lines of text, black screen, the lines of text are there again."
+    }
+   ]
+  },
+  {
+   "id": "p3-computer-studies-3-02",
+   "term": 3,
+   "week": 2,
+   "topic": "Storage Devices",
+   "subtopic": "Hard disk, flash drive, memory card and disc",
+   "minutes": 35,
+   "covers": [
+    "Storage devices"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. name four storage devices\n2. describe each one by its look and its place\n3. choose a storage device for a job",
+   "materials": "Four pieces of carton for models, scissors for the teacher, crayons, any old storage device, chalk, Figure 1.",
+   "previous_knowledge": "Pupils know what storage means and why we save.",
+   "introduction": "Riddles: \"I live inside the computer and never come out.\" \"I am as long as your finger and hang on a string or in a pocket.\" \"I am as small as a fingernail and live in a phone or a camera.\" \"I am round, flat and shiny, with a hole in the middle.\" Do not give the answers yet.",
+   "presentation": "Step 1: Four devices. Draw Figure 1 on the board and explain each.\nHard disk: sits inside the system unit. It is the big cupboard. It keeps the programs and most of our work. Many new computers have a drive without turning parts in its place, called SSD. It does the same job.\nFlash drive: small, with a metal end. We put it into a USB port and carry work from one computer to another. Many people call it \"flash\".\nMemory card: very small and flat. It is used in phones and cameras.\nCD or DVD: a round, shiny disc. It holds music, films or programs. Many new computers have no place for discs any more.\nNow solve the riddles.\nStep 2: Inside or outside? Pupils show inside (hand into the shirt pocket) or outside (hand open): hard disk inside; flash drive outside; disc outside; memory card inside the phone, but it can be taken out.\nStep 3: Models. Groups cut or fold the models from carton: a flash drive as long as a finger, a card like a fingernail, a disc drawn round a cup. You cut the thick parts. They write the name on each model.\nStep 4: Which device? Read the cases, and pupils hold up the model.\nMrs Eze typed the exam at home and must bring it to the school. (Flash drive.)\nThe camera of the reporter needs a place for photos. (Memory card.)\nThe school computer needs a home for all its programs. (Hard disk.)\nUncle has a round, shiny film from many years ago. (DVD.)\nStep 5: Look out for a trap. \"A flash drive is on the table and is not in the computer. Is the work of Mrs Eze still there?\" Yes. \"Does a flash drive need a battery to remember?\" No. \"Is the monitor a storage device?\" No, it only shows. When the screen is switched off, the work is still in the computer.\nBoard summary:\nStorage devices\n1. Hard disk: inside the system unit, keeps programs and work\n2. Flash drive: small, goes into the USB port, easy to carry\n3. Memory card: very small, in phones and cameras\n4. CD or DVD: round and shiny, for music and films\nThey keep our work without electricity.\nThe monitor is not a storage device.",
+   "evaluation": "1. Name four storage devices.\n2. Which one is inside the system unit?\n3. Which one is used in cameras?\n4. Into which place do we put a flash drive?\n5. A friend says, \"I pulled out my flash drive, now my work is lost.\" The work was saved. Is the friend right?\nAnswers:\n1. Hard disk, flash drive, memory card, CD or DVD\n2. The hard disk\n3. The memory card\n4. Into a USB port\n5. No, the work stays on the flash drive without electricity",
+   "conclusion": "Mix the models in a bag. A pupil puts a hand in, feels one and tells the class its name without looking. Repeat with four pupils.",
+   "assignment": "1. Draw the four storage devices and write their names.\n2. Find out which storage devices are used in your family or in a shop near you. Ask only, do not touch.\n3. Which one is the odd one out? flash drive, printer, memory card, hard disk\nAnswers:\n1. Pupil's own drawing\n2. Pupil's own answer\n3. Printer, because it does not store",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Four storage devices",
+     "alt": "Four drawings with names: an open hard disk with its round plate, a flash drive, a memory card and a CD or DVD."
+    }
+   ],
+   "care": "Read this first: Cut the thick carton yourself and count the scissors after the lesson. The memory card and other tiny parts stay in your hand, because a small child can swallow them."
+  },
+  {
+   "id": "p3-computer-studies-3-03",
+   "term": 3,
+   "week": 3,
+   "topic": "Storage Devices",
+   "subtopic": "How much fits on it? KB, MB and GB",
+   "minutes": 35,
+   "covers": [
+    "Storage devices"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. say that storage devices can hold different amounts\n2. put KB, MB and GB in order from small to big\n3. count the bytes of a short word",
+   "materials": "A cup, a bucket and a picture of a water tank, squared paper or a slate with boxes, chalk, Figure 1.",
+   "previous_knowledge": "Pupils can name four storage devices.",
+   "introduction": "Hold up a cup and a bucket. \"Both are for water. Can I carry the water of the whole street in this cup?\" No. \"On one flash drive of Aunty Joke we read 32 GB. On another one we read 64 GB. They look the same. Which one holds more?\" Take a vote. The lesson will tell.",
+   "presentation": "Step 1: One letter, one box. \"In a simple text the computer needs one small box for each letter. This box is called a byte. A space also needs a byte.\" Draw boxes and write C O W: 3 boxes, 3 bytes. Write MY COW. Count: M, Y, space, C, O, W: 6 bytes. Pupils draw boxes for their first name and count.\nStep 2: Many bytes. \"A page of a book has very many letters. We cannot say so many bytes every time. So there are bigger names.\" Draw Figure 1 on the board: a cup for KB, a bucket for MB, a tank for GB. \"KB is said kilobyte. It is about one thousand bytes. MB is megabyte. It is about one thousand KB. GB is gigabyte. It is about one thousand MB.\" The picture only shows the order. In truth the bucket is a thousand cups.\nStep 3: What needs how much? A short letter needs some KB: a few cups. A photo or a song needs some MB: a few buckets. A film can need one GB or more: a tank. Read out, and pupils show cup (one hand), bucket (arm hanging) or tank (both arms wide): a message to grandmother (cup), a song (bucket), a long film (tank).\nStep 4: Read the number. Write on the board: 16 GB, 32 GB, 64 GB. All are GB, so we compare the numbers. 64 GB holds the most. Then write 5 GB and 500 MB. \"Now look at the letters first! GB is bigger than MB. 1 GB is about 1,000 MB. So 5 GB is more, although 500 is the bigger number.\"\nStep 5: Full! \"What happens when the bucket is full and we pour more water?\" It runs over. A storage device does not run over. It says that it is full and takes nothing more. \"What can we do?\" Take away what we do not need, but ask first, or use another device. Go back to the question of Aunty Joke and vote again: the one with 64 GB.\nBoard summary:\nA byte is the place for one letter or one space.\nCOW: 3 bytes\nMY COW: 6 bytes\nKB: kilobyte (small, like a cup)\nMB: megabyte (bigger, like a bucket)\nGB: gigabyte (very big, like a tank)\nLetter: KB   Photo, song: MB   Film: GB\n64 GB holds more than 32 GB.\nLook at the letters first, then at the number.",
+   "evaluation": "1. How many bytes does the word GOAT need?\n2. How many bytes does the text MY BAG need?\n3. Put in order from small to big: GB, KB, MB.\n4. Which flash drive holds more, one with 8 GB or one with 32 GB?\n5. Which is more, 2 GB or 900 MB?\nAnswers:\n1. 4\n2. 6 (the space needs a byte too)\n3. KB, MB, GB\n4. The one with 32 GB\n5. 2 GB",
+   "conclusion": "Three pupils stand in front as KB, MB and GB, from small to tall. The class calls \"letter\", \"photo\", \"film\", and the right one jumps. Then they change places quickly, and the class puts them in order again.",
+   "assignment": "1. Count the bytes of your first name and your second name with one space between them.\n2. Write in order from small to big: 4 GB, 4 KB, 4 MB.\n3. Ask someone at home how much fits on his or her phone or memory card. Write the number and the letters.\nAnswers:\n1. Pupil's own answer: all letters and 1 for the space\n2. 4 KB, 4 MB, 4 GB\n3. Pupil's own answer",
+   "figures": [
+    {
+     "n": 1,
+     "title": "KB, MB and GB from small to big",
+     "alt": "A cup with the letters KB, a bucket with MB and a big water tank with GB. Under them: a letter; a photo, a song; a long film. The sizes show only the order."
+    }
+   ]
+  },
+  {
+   "id": "p3-computer-studies-3-04",
+   "term": 3,
+   "week": 4,
+   "topic": "Storage Devices",
+   "subtopic": "A good name for our work: files we can find again",
+   "minutes": 35,
+   "covers": [
+    "Storage devices"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. say what a file is\n2. give a file a good name\n3. find a file by its name",
+   "materials": "Ten sheets of paper with drawings or short texts, a carton, crayons, chalk, Figure 1.",
+   "previous_knowledge": "Pupils know that saved work stays on a storage device.",
+   "introduction": "Put ten folded sheets without names into a carton. Ask a pupil, \"Please find the drawing of the fish!\" The pupil opens one after the other. The class counts the seconds. \"How could it go quicker?\" (Write a name on each sheet.)",
+   "presentation": "Step 1: What is a file? \"A piece of work that is saved in a computer is called a file. A letter is a file. A photo is a file. A song is a file.\" Ask, \"How many files are three photos and one letter?\" (Four.)\nStep 2: Every file needs a name. When we save for the first time, the computer asks, \"Which name?\" Draw Figure 1 on the board. It shows two lists. \"Look at the left list: aaa, new, new2, 123. Where is the letter to the headteacher?\" Nobody knows. \"Look at the right list. Where is it now?\" At once we see it.\nStep 3: Rules for a good name.\n1. It says what is in the file: fish drawing.\n2. It is short: two or three words.\n3. No two files in the same place have the same name.\n4. We do not use signs such as / or ? in a name.\nPupils make bad names better: \"xyz\" for a list of birthdays (class 3 birthdays), \"my thing\" for a poem about rain (rain poem), \"picture\" for a drawing of a lorry (lorry drawing).\nStep 4: Name and find. Each group gets some of the ten sheets, looks at them and writes a good name on the outside. All sheets go back into the carton. Now call for the drawing of the fish again and count the seconds. \"How much quicker are we?\"\nStep 5: The danger of the same name. Say, \"Tunde saves a story with the name rain. Next week he writes another story and saves it with the name rain too. The computer asks: Shall I put the new one in the place of the old one? If he says yes, the old story is gone.\" Ask, \"Which name should he take?\" (For example rain 2 or rain in Jos.) So we read a question on the screen before we click. If we are not sure, we ask the teacher.\nBoard summary:\nA file is a piece of work that is saved in a computer.\nLetters, photos and songs are files.\nA good name:\n1. says what is in the file\n2. is short\n3. is not used by another file in the same place\nGood: fish drawing, rain poem\nBad: aaa, new2, 123\nRead the question on the screen before you click.",
+   "evaluation": "1. What is a file?\n2. When does the computer ask for a name?\n3. Which name is better for a letter to Uncle Sule: \"abc\" or \"letter to Uncle Sule\"?\n4. Give a good name for a photo of your football team.\n5. What can happen if we save a new story with the name of an old one?\nAnswers:\n1. A piece of work that is saved in a computer\n2. When we save for the first time\n3. \"letter to Uncle Sule\", because it says what is in the file\n4. For example \"football team class 3\"\n5. The new one takes the place of the old one, and the old story is gone",
+   "conclusion": "Say what is in a file, for example \"a song about the farm\". Three pupils offer names. The class shows with fingers which name is best and says why.",
+   "assignment": "1. Write good file names for: a) a list of your friends b) a drawing of your house c) a story about a clever hare.\n2. Put names on three of your exercise books or things at home so that everybody finds them.\n3. Copy the three rules for a good name.\nAnswers:\n1. For example a) list of friends b) house drawing c) clever hare story\n2. Pupil's own work\n3. The three rules from the board",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Two lists of files",
+     "alt": "Left bad names: aaa, new, new2, 123. Right good names: letter to head, fish drawing, rain poem, birthdays class 3."
+    }
+   ]
+  },
+  {
+   "id": "p3-computer-studies-3-05",
+   "term": 3,
+   "week": 5,
+   "topic": "Storage Devices",
+   "subtopic": "Taking care of storage devices",
+   "minutes": 35,
+   "covers": [
+    "Storage devices"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. name four things that harm a storage device\n2. take a flash drive out in the right order\n3. explain why we keep a second copy",
+   "materials": "The carton models of week 2, a cup of water, chalk, a small box or tin with a lid, Figure 1.",
+   "previous_knowledge": "Pupils know storage devices and files.",
+   "introduction": "Tell a sad story: \"Mr Danjuma keeps the marks of the whole class on one flash drive. He puts it into his trouser pocket. On Saturday the trousers go into the washing water.\" Stop and let pupils finish the story. \"What should Mr Danjuma do better next time?\"",
+   "presentation": "Step 1: What harms them? Draw Figure 1 on the board. Go from picture to picture and ask, \"What is the danger?\"\nWater: a wet device can stop working.\nHeat: do not leave it in the hot sun or near the fire.\nDust and sand: they get into the metal end.\nFalling and bending: small parts break inside.\nScratches: a disc with scratches cannot be read well.\nStep 2: The right way. For each danger say what we do: keep it dry, in the shade, with its cap on or in a small box, hold it at the case and not at the metal end, hold a disc only at the edge. Pupils show it with the carton models.\nStep 3: In and out. \"Pulling it out while the computer writes on it can spoil the files.\" Teach the order and let pupils do it at a carton with a slit.\n1. Save your work and close it.\n2. Tell the computer that you want to take the flash drive out. This order is often called Eject.\n3. Wait until the computer says that it is safe.\n4. Pull it out straight and gently.\n5. Put it into its box.\nMix the five sentences on the board, and let the class put them in order.\nStep 4: Two are better than one. \"Even a good device can break or get lost. So we keep important work in two places. The second copy is called a backup.\" Act it: write the names of three pupils on two sheets. Hide one in the cupboard and one in your bag. Tear the first sheet. \"Are the names lost?\" No, there is a backup.\nStep 5: Only from people we know. \"A flash drive from the street may carry bad programs that harm the computer. We do not put it in. We give it to a teacher.\"\nBoard summary:\nCare of storage devices\nKeep them away from water, heat, dust and sand.\nDo not drop, bend or scratch them.\nTaking out a flash drive:\n1. Save and close your work.\n2. Choose Eject.\n3. Wait for the message \"safe\".\n4. Pull it out gently.\n5. Put it into its box.\nA backup is a second copy in another place.",
+   "evaluation": "1. Name three things that harm a flash drive.\n2. How do we hold a disc?\n3. What do we do before we pull out a flash drive?\n4. What is a backup?\n5. You find a flash drive at the bus stop. What do you do with it?\nAnswers:\n1. Any three: water, heat, dust, sand, falling, bending\n2. Only at the edge\n3. We save and close the work, choose Eject and wait until it is safe\n4. A second copy in another place\n5. I do not put it into a computer; I give it to a teacher or a parent",
+   "conclusion": "Tell the story of Mr Danjuma once more with a good end: he has a box for the flash drive and a backup in the office. Pupils raise a thumb each time he does something right.",
+   "assignment": "1. Draw two dangers for a storage device and cross them out with a red line.\n2. Write the five steps for taking out a flash drive in the right order.\n3. Which things in your family are so important that a second copy is good?\nAnswers:\n1. For example water, fire\n2. Save and close, Eject, wait, pull out gently, put into the box\n3. For example a birth certificate, phone numbers, photos",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Five dangers and one good place",
+     "alt": "Six pictures. 1: a flash drive in a cup of water. 2: in the hot sun. 3: on dust and sand. 4: it falls from a table. 5: a disc with scratches. 6: a flash drive in a small box, the right place."
+    }
+   ],
+   "care": "Read this first: Talk about water, heat and fire with carton models only."
+  },
+  {
+   "id": "p3-computer-studies-3-06",
+   "term": 3,
+   "week": 6,
+   "topic": "Codes",
+   "subtopic": "A computer turns letters into numbers",
+   "minutes": 35,
+   "covers": [],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. explain that a computer works with numbers inside\n2. write a word in the number code of the class\n3. read a message in the number code",
+   "materials": "Slips with secret messages, squared paper, chalk, Figure 1.",
+   "previous_knowledge": "Pupils know the alphabet and that one letter needs one byte in the storage.",
+   "introduction": "Write on the board: 2  1  7. \"This is a message for you. It is a thing in this room.\" Let pupils guess for a moment. Then write under it A = 1, B = 2, C = 3. A pupil will soon call out, \"bag!\"",
+   "presentation": "Step 1: What is a code? \"A code is a way to write something with other signs. People who know the code can read it.\" Ask for codes that pupils know: a traffic light (red means stop), a school bell (one long ring means closing). \"Our code today is number code.\"\nStep 2: The table. Draw Figure 1 on the board. Each letter has its place in the alphabet: A is 1, B is 2 and so on until Z is 26. Pupils copy the table. Test it: \"What is E? (5) What is 13? (M) What is T? (20)\"\nStep 3: Write a word. Do GOAT together. G is 7, O is 15, A is 1, T is 20. We write 7 - 15 - 1 - 20. \"Why do we need the small lines between the numbers?\" Without them 7 15 1 20 becomes 715120, and nobody knows where a letter ends. Pairs write RICE: 18 - 9 - 3 - 5.\nStep 4: Read a message. Give each pair one slip. 19 - 21 - 14 (SUN). 6 - 1 - 18 - 13 (FARM). 2 - 15 - 15 - 11 (BOOK). 8 - 5 - 14 (HEN). Pairs find the word and draw it, so that the class can check without speaking.\nStep 5: And the computer? \"When you press the key A, the computer does not keep a picture of an A. It keeps a number. Every letter, every sign and even the Space has its own number. When the A comes back on the screen, the computer looks at the number and draws the letter.\" The numbers of a real computer are other ones than ours: the big A has the number 65. \"But the idea is the same. Is number code a good secret from your friends?\" No, because everybody in class has the table. A secret for passwords needs more than that.\nBoard summary:\nA code is a way to write something with other signs.\nNumber code: A = 1, B = 2, C = 3 ... Z = 26\nGOAT = 7 - 15 - 1 - 20\nRICE = 18 - 9 - 3 - 5\nA computer keeps letters as numbers.\nEvery key has its own number, also the Space bar.",
+   "evaluation": "1. What is a code?\n2. What is the number of the letter D in our code?\n3. Write CAP in number code.\n4. Read the word 6 - 9 - 19 - 8.\n5. What does a computer keep when we press a letter key?\nAnswers:\n1. A way to write something with other signs\n2. 4\n3. 3 - 1 - 16\n4. FISH\n5. A number",
+   "conclusion": "Clap a short word in number code with small numbers: two claps, pause, five claps, pause, five claps. (B, E, E: BEE.) The class writes the numbers and reads the word.",
+   "assignment": "1. Write your first name in number code.\n2. Read the message: 23 - 5   12 - 9 - 11 - 5   13 - 1 - 14 - 7 - 15.\n3. Write a word in number code for your friend to read.\nAnswers:\n1. Pupil's own answer\n2. WE LIKE MANGO\n3. Pupil's own answer",
+   "figures": [
+    {
+     "n": 1,
+     "title": "The number code of the class",
+     "alt": "A table with the 26 letters. Under each letter stands its number: A 1, B 2, C 3 and so on until Z 26."
+    }
+   ]
+  },
+  {
+   "id": "p3-computer-studies-3-07",
+   "term": 3,
+   "week": 7,
+   "topic": "Giving Orders to a Computer",
+   "subtopic": "Arrows show the way",
+   "minutes": 35,
+   "covers": [],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. use the arrow orders up, down, left and right\n2. follow a list of arrows on a grid\n3. write arrows for a way round the walls",
+   "materials": "A grid of 5 by 5 boxes drawn with chalk on the floor, stones as walls, arrow cards, squared paper, a seed as robot, Figure 1.",
+   "previous_knowledge": "Pupils can put the steps of a job in the right order and know that a computer does not guess.",
+   "introduction": "Ask a pupil to close the eyes and walk to you, while the class gives orders. (Take away all chairs first and walk beside the pupil.) Words are long. \"Can we write the way with very short signs?\" Let pupils draw a sign for \"one step to the right\". They will find the arrow.",
+   "presentation": "Step 1: Four signs. Write them: → one box to the right, ← one box to the left, ↑ one box up, ↓ one box down. \"One arrow means one box. Not more!\" Pupils show the arrows with the arm. On paper, up is towards the top of the page.\nStep 2: Read a program. Draw Figure 1 on the board. The hen stands at the bottom left. It wants to go to the corn. The dark boxes are walls, and it cannot go through them. Read the program under the picture: → → ↑ ↑ → → ↑ ↑. Move a finger or a seed box by box. \"Does it hit a wall? Does it reach the corn?\" It reaches the corn after 8 steps. \"A list of orders, step by step, is called an algorithm. When we write it for a computer, it is a program.\" Pupils clap the new word: al-go-rithm.\nStep 3: Walk it. Use the grid on the floor with stones as walls in the same places. A pupil is the hen, another holds up the arrow cards one after the other. The hen looks always to the board and steps sideways, without turning. Try it slowly.\nStep 4: Find another way. \"Is there only one way?\" Pairs draw the grid and look for a way that begins with ↑. One right answer is ↑ ↑ → → → → ↑ ↑. Partners test it with a seed. Every arrow is read aloud, and the partner moves the seed. If the seed hits a wall, they find the wrong arrow and repair it. \"A mistake in a program is called a bug. To find it and repair it is called debugging. All programmers do this every day.\"\nStep 5: Find the bug. Write: → → → ↑ ↑ → ↑ ↑. Start at the bottom left again. After three steps to the right and one step up we stand in a dark box. The third arrow comes too early. Let pupils repair it. (Only two steps to the right, then ↑ ↑ → → ↑ ↑.)\nBoard summary:\n→ one box to the right\n← one box to the left\n↑ one box up\n↓ one box down\nThe way of the hen: → → ↑ ↑ → → ↑ ↑\nThis is a small program with 8 orders.\nA list of steps in the right order is called an algorithm.\nA mistake in a program is called a bug.\nWe test, find the bug and repair it.",
+   "evaluation": "1. What does ↑ mean in our program?\n2. How many boxes do we go with → → →?\n3. A seed is in a box. The program is → ↑ ← ↓. Where is the seed at the end?\n4. What is an algorithm?\n5. What is a bug in a program, and what do we do with it?\nAnswers:\n1. One box up\n2. Three boxes to the right\n3. In the box where it began\n4. A list of steps in the right order\n5. A mistake; we find it and repair it",
+   "conclusion": "Arrow dance: hold up arrow cards, and the class steps right, left, forward for up and back for down. Then show four cards at once. Pupils must remember the whole program and dance it.",
+   "assignment": "1. Draw a grid of 4 by 4 boxes with a goat in one corner and grass in the opposite corner. Write the arrows for the way.\n2. The goat has followed the program ← ←. Which arrows bring it home again?\n3. Write a program with 6 arrows that ends in the box where it began.\nAnswers:\n1. For example three times → and three times ↑\n2. → →\n3. For example → → ↑ ← ← ↓",
+   "figures": [
+    {
+     "n": 1,
+     "title": "The hen wants to go to the corn",
+     "alt": "A grid of 5 by 5 boxes. The hen is at the bottom left, the corn at the top right. Four dark boxes are walls. Under the grid stands the program: right, right, up, up, right, right, up, up."
+    }
+   ],
+   "care": "Read this first: Before the walk with closed eyes, take away chairs and bags and hold the pupil's arm. Do it with one pupil only, who wants to do it."
+  },
+  {
+   "id": "p3-computer-studies-3-08",
+   "term": 3,
+   "week": 8,
+   "topic": "Giving Orders to a Computer",
+   "subtopic": "Say it once: repeat",
+   "minutes": 35,
+   "covers": [],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. find a part that comes again and again\n2. write it short with the word \"repeat\"\n3. carry out a repeat order in the right number",
+   "materials": "Chalk, seeds or bottle tops in two colours, squared paper, a desk for knocking, Figure 1.",
+   "previous_knowledge": "Pupils can write a program with arrows.",
+   "introduction": "Make a pattern on the desk: knock, knock, clap. Knock, knock, clap. Knock, knock, clap. The class joins in. \"How can I tell you this dance in few words?\" Do not accept nine words. Someone will say, \"Three times knock, knock, clap.\"",
+   "presentation": "Step 1: Long and short. Write the long way: knock, knock, clap, knock, knock, clap, knock, knock, clap. Count the orders: 9. Write the short way: \"Repeat 3 times: knock, knock, clap.\" Ask, \"Is it the same dance?\" Do both and compare. \"Computers love this word. We write a thing once, and the computer does it a hundred times and does not get tired.\"\nStep 2: The box. We must show clearly what is repeated. Draw a box round knock, knock, clap and write \"3 times\" on it. \"Only what is in the box is repeated.\" Test it: Repeat 2 times: [jump, turn]. Then: sit. Pupils do: jump, turn, jump, turn, sit. Those who sit down two times put \"sit\" into the box by mistake.\nStep 3: A pattern of beads. Draw Figure 1 on the board. A string has red, red, white, red, red, white, red, red, white, red, red, white. \"Which part comes again?\" Red, red, white. \"How often?\" 4 times. Write: \"Repeat 4 times: [red, red, white].\" How many beads are there? 3 beads, 4 times: 3 × 4 = 12. Pairs lay it with seeds of two colours.\nStep 4: Repeat with arrows. A snail goes up stairs. Its way is → ↑ → ↑ → ↑. Write it short: \"Repeat 3 times: [→ ↑].\" Pupils draw the stairs on squared paper. Then they draw \"Repeat 5 times: [→ ↑]\" and count: 10 small steps.\nStep 5: Find repeats around us. Ask for things that come again and again: the days of the week, the beat of a song, the blocks of a wall, weaving a mat, the steps of walking. One group says a repeat order for its thing, for example \"Repeat 7 times: [sleep, get up]\". The others say how it ends.\nBoard summary:\nIf something comes again and again, we use \"repeat\".\nLong: knock, knock, clap, knock, knock, clap, knock, knock, clap\nShort: Repeat 3 times: [knock, knock, clap]\nOnly what is in the box is repeated.\nBeads: Repeat 4 times: [red, red, white]\n3 beads × 4 = 12 beads\nStairs: Repeat 3 times: [→ ↑]",
+   "evaluation": "1. Which word makes a long list of orders short?\n2. Write it short: jump, clap, jump, clap, jump, clap.\n3. Write it long: Repeat 2 times: [→ → ↑].\n4. A string is made with \"Repeat 5 times: [blue, white]\". How many beads has it?\n5. What do you do last here? Repeat 3 times: [clap]. Then: bow.\nAnswers:\n1. Repeat\n2. Repeat 3 times: [jump, clap]\n3. → → ↑ → → ↑\n4. 10\n5. Bow, one time",
+   "conclusion": "Each group makes a dance with one repeat order and writes it on the board. The other groups dance it exactly. Dancers who do one round too many or too few read the order again.",
+   "assignment": "1. Draw a string of beads: Repeat 3 times: [round, round, square].\n2. Write it short: up, up, down, up, up, down, up, up, down, up, up, down.\n3. Find a pattern on a cloth, a mat or a wall at home. Which part comes again?\nAnswers:\n1. 9 beads in the order round, round, square\n2. Repeat 4 times: [up, up, down]\n3. Pupil's own answer",
+   "figures": [
+    {
+     "n": 1,
+     "title": "A string of beads made with \"repeat\"",
+     "alt": "Twelve beads on a string: red, red, white, four times. A bracket with the numbers 1 to 4 stands under each part. Below a box: repeat 4 times red, red, white."
+    }
+   ]
+  },
+  {
+   "id": "p3-computer-studies-3-09",
+   "term": 3,
+   "week": 9,
+   "topic": "Giving Orders to a Computer",
+   "subtopic": "If ... then ...: orders that ask a question",
+   "minutes": 35,
+   "covers": [],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. say what an order with \"if\" does\n2. follow a rule with \"if\" and \"if not\"\n3. write two rules of their own with \"if\"",
+   "materials": "Ten cards with numbers from 1 to 20, two cartons or chalk circles, a red and a green piece of paper, chalk, Figure 1.",
+   "previous_knowledge": "Pupils can write programs with arrows and with repeat.",
+   "introduction": "Say, \"Look at the sky. If it rains at closing time, what do you do? If it does not rain, what do you do?\" Pupils answer: wait in the classroom; go home. \"Your mother gave you one order, but it has two ways. Can a computer also do that?\"",
+   "presentation": "Step 1: The question in the order. \"Some orders ask a question first. The answer is yes or no. For yes the computer does one thing, for no it does another thing.\" Draw Figure 1 on the board and read it with the finger: Is it raining? Yes: wait in the class. No: go home.\nStep 2: Be the computer. Hold up the red or the green paper. The rule is: \"If green, then clap. If not, then sit still.\" Show the papers in mixed order. Then change the rule: \"If red, then clap. If not, stamp.\" Ask, \"What did I change, you or the program?\" (The program.)\nStep 3: Sort numbers. Mix the ten number cards. The rule is: \"If the number is bigger than 10, put it into carton 1. If not, put it into carton 2.\" Pupils come one after the other and put in a card. Ask about the card 10: \"Is 10 bigger than 10?\" No. So it goes into carton 2. Many people make a mistake with this number.\nStep 4: Where does a computer use it? Let pupils finish the sentences.\nIf the secret number is right, then the phone ... (opens).\nIf the hen in the game gets the corn, then ... (you get a point).\nIf the battery is nearly empty, then the phone ... (shows a warning).\nStep 5: Repeat and if together. \"Repeat 5 times: [clap; if you are a girl, then jump].\" Do it. How many times do the boys clap? 5. How many times do the girls jump? 5. Then each group writes one rule with \"if\" for the class, reads it aloud, and the class does it. Good rules can be tested: everybody knows if the answer is yes or no. \"If you are nice\" is not a good question. \"If you wear sandals\" is.\nBoard summary:\nSome orders ask a question first.\nIf the answer is yes, then do one thing.\nIf not, do the other thing.\nExample:\nIf it rains, then wait in the class.\nIf not, go home.\nIf the number is bigger than 10, then carton 1. If not, carton 2.\n10 is not bigger than 10.\nThe question must have a clear yes or no.",
+   "evaluation": "1. What are the two answers to a question in an \"if\" order?\n2. The rule is: \"If the number is bigger than 10, then carton 1. If not, carton 2.\" Where does 14 go? Where does 10 go?\n3. Finish: If the secret number is wrong, then the phone ...\n4. The rule is: \"If red, then clap. If not, stamp.\" The paper is green. What do you do?\n5. Which question is clear: \"Are you good?\" or \"Do you have a pencil in your hand?\"\nAnswers:\n1. Yes and no\n2. 14 goes into carton 1, 10 into carton 2\n3. For example: stays closed\n4. I stamp\n5. \"Do you have a pencil in your hand?\"",
+   "conclusion": "Stand-up game: \"If you have a brother, then stand up. If your name begins with A, then clap. If you have two ears, then smile. If you have 11 fingers, then fly to the moon.\" Nobody flies.",
+   "assignment": "1. Write two rules with \"if\" for your home, for example about washing hands or closing the door.\n2. The rule is: \"If the number is even, then write E. If not, write O.\" Do it for 7, 12, 15 and 20.\n3. Draw a picture like Figure 1 for: Is the cup empty? Yes: fill it. No: drink.\nAnswers:\n1. Pupil's own answer\n2. 7: O, 12: E, 15: O, 20: E\n3. A question with two arrows, yes to \"fill it\" and no to \"drink\"",
+   "figures": [
+    {
+     "n": 1,
+     "title": "An order with a question",
+     "alt": "A box with the question: Is it raining? An arrow Yes goes to Wait in the class. An arrow No goes to Go home."
+    }
+   ]
+  },
+  {
+   "id": "p3-computer-studies-3-10",
+   "term": 3,
+   "week": 10,
+   "topic": "Good Habits with Computers",
+   "subtopic": "Staying safe: secrets, passwords and strangers",
+   "minutes": 35,
+   "covers": [],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. say which things are secrets that we do not tell strangers\n2. say what to do when something on a screen frightens us\n3. tell a weak password from a strong one",
+   "materials": "Chalk, slips with six passwords, paper for a safety card, Figure 1.",
+   "previous_knowledge": "Pupils know the rules of the computer room.",
+   "introduction": "Tell a story: \"Zainab, who is eight, plays a game on her mother's phone. A message comes: You have won a bicycle! Write your name, your school and where you live.\" Stop. \"What would you do? Do we know who wrote this?\" Listen to the answers without laughing at anyone.",
+   "presentation": "Step 1: A stranger is a person we do not know. \"On a phone or a computer we cannot see who writes. Somebody may say he is a child and is a grown-up. A present from a stranger is often a trick.\" Zainab does the right thing: she writes nothing and shows the phone to her mother.\nStep 2: Things we keep secret. Write the list with the class: our full name, our address, our school, our phone number, photos of us, passwords. Explain: \"A password is like a key. It opens a phone or a computer. We tell it to nobody but our parents.\" Ask, \"May your best friend know it?\" No.\nStep 3: Weak and strong passwords. \"A bad lock opens for every key. A weak password is a bad lock.\" Draw Figure 1 on the board and read it. 1234 is weak, because people try it first. A name or a birthday is weak, because others know it. goat7rain4lamp is strong: it is long, it has letters and numbers, and nobody can guess it. We remember it with a small picture: 7 goats in the rain, 4 lamps. Show the slips: 0000 (weak), Chinedu (weak), drum5moon2shoe (strong), password (weak). Then pairs invent a strong password for a toy treasure box. Say, \"Never use a password that you have seen on a board or in a book. Everybody has read it.\"\nStep 4: Something frightens you. \"Sometimes there is a picture or a message on a screen that frightens you or makes you sad. It is not your fault.\" Teach three steps with movements: Stop (hand up). Turn the screen away (turn the hand). Tell a grown-up you trust (point to someone). Ask each pupil to think of two grown-ups to whom they can talk. They need not say the names aloud.\nStep 5: Time for other things. \"A phone is fun. But we also need sleep, play outside, friends and homework.\" Ask, \"What do you do on a day when there is no phone and no light?\" Collect the best ideas. No phone in bed, and none at meals. Pupils make a small safety card with the three steps and one rule of their own.\nBoard summary:\nStaying safe\nDo not tell strangers: full name, address, school, phone number, photos\nA password is like a key. Only our parents may know it.\nWeak: 1234, a name, a birthday\nStrong: long, letters and numbers, hard to guess\nIf something frightens you:\n1. Stop.\n2. Turn the screen away.\n3. Tell a grown-up you trust.\nIt is not your fault.",
+   "evaluation": "1. Name three things that we do not tell strangers.\n2. Why is 1234 a weak password? What makes a password strong?\n3. A message says, \"You have won a phone! Send your address.\" What do you do?\n4. Which three steps do we take when something on a screen frightens us?\n5. Somebody writes, \"Do not tell your parents about me.\" What do you do?\nAnswers:\n1. Any three: full name, address, school, phone number, photos, passwords\n2. People try it first; a strong one is long, has letters and numbers and is hard to guess\n3. I write nothing and show it to a parent or teacher\n4. Stop, turn the screen away, tell a grown-up you trust\n5. I do not answer, and I tell my parents or a teacher at once",
+   "conclusion": "Pupils stand in a circle and say together with the movements, \"Stop! Turn it away! Tell!\" Each one takes the safety card home.",
+   "assignment": "1. Show your safety card at home and explain the three steps.\n2. Make a phone rule together with your family. Write it down.\n3. Write three things that you like to do without a phone.\nAnswers:\n1. Pupil's own work\n2. For example: No phone at meals\n3. Pupil's own answer",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Weak and strong passwords",
+     "alt": "A table. Weak: 1234, the first thing that people try; Zainab, everybody knows her name; the birthday, many people know it. Strong: goat7rain4lamp, long, with letters and numbers, no name in it."
+    }
+   ],
+   "care": "Read this first: Do not ask pupils to tell bad experiences in front of the class. If a child tells you something worrying, listen calmly, do not blame, and follow the child protection steps of your school."
+  }
+ ]
+}

@@ -1,0 +1,837 @@
+{
+ "level": "Primary 4",
+ "subject": "Agriculture",
+ "names": [
+  "Agriculture",
+  "Agricultural Science",
+  "Agric",
+  "Agric Science",
+  "Agric. Science",
+  "Agricultural Sci",
+  "Agric Sci",
+  "AGS",
+  "Pre-Vocational Studies (Agriculture)"
+ ],
+ "notes": [
+  {
+   "id": "p4-agricultural-science-1-01",
+   "term": 1,
+   "week": 1,
+   "topic": "Meaning of Agriculture",
+   "subtopic": "What is agriculture?",
+   "minutes": 40,
+   "covers": [
+    "Meaning of Agriculture"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. say what agriculture means\n2. name three things that belong to agriculture\n3. tell which foods at breakfast come from a farm\n4. say what a farmer is",
+   "materials": "A slice of bread or some garri, an egg or its shell, a few maize grains, a groundnut, a leaf of a vegetable, Figure 1, chalkboard, exercise books.",
+   "previous_knowledge": "Pupils eat farm foods every day. From Basic Science they know what plants and animals need to live.",
+   "introduction": "Ask, \"What did you eat or drink this morning?\" Write eight answers on the board, for example bread, pap, akara, tea, egg, yam. Then say, \"I want to rub out everything that comes from a farm.\" Pupils tell you what to rub out. Nearly nothing is left. \"So without farms we would be hungry. Today we begin a new subject about farms. It is called Agriculture.\"",
+   "presentation": "Step 1: The word. Say it slowly and let pupils clap the parts: ag-ri-cul-ture. Agriculture means growing crops and rearing animals for our use. To rear an animal means to feed it, give it water and a house, and take care of it until we can use it. A crop is a plant that people grow for use.\n\nStep 2: More than planting. Draw Figure 1 on the board. Show the four parts and give an example for each.\nWe prepare the soil and grow crops: maize, yam, tomato.\nWe rear animals: goats, hens, fish in a pond.\nWe look after what we have: we weed, water and feed.\nWe harvest, store and sell: maize goes to the barn and to the market.\nAsk, \"Is a hunter who shoots a wild bird a farmer?\" (No. He did not rear the bird.) \"Is a woman who keeps ten hens behind the house a farmer?\" (Yes.)\n\nStep 3: Crop or wild plant, farm animal or wild animal? Call out names. Pupils draw a hoe in the air when it belongs to agriculture and shake the head when it does not: maize (yes), lion (no), cassava (yes), grass at the roadside (no), goat (yes), monkey in the forest (no), catfish in a tank (yes), orange tree in the garden (yes).\n\nStep 4: From the farm to the plate. Take the real things one after the other. Bread comes from wheat. Garri comes from cassava. Akara comes from beans. Pap comes from maize or guinea corn. The egg comes from a hen. Pupils make sentences: \"Akara is made from beans. A farmer grows beans.\"\n\nStep 5: Who is a farmer? A farmer is a person who grows crops or rears animals. Men and women, young and old can be farmers. A farmer must know soil, rain, plants, animals and prices. Ask who has a farmer in the family. Let two or three pupils tell what this person grows or rears.\n\nBoard summary:\nAgriculture means growing crops and rearing animals for our use.\nA crop is a plant that people grow for use: maize, yam, tomato.\nTo rear an animal means to feed it, house it and take care of it.\nAgriculture also means harvesting, storing and selling farm products.\nA farmer is a person who grows crops or rears animals.\nNearly all our food comes from farms.\nFrom the farm to the plate:\nbeans: akara\ncassava: garri\nmaize: pap\nwheat: bread\nhen: egg",
+   "evaluation": "1. What does agriculture mean?\n2. What is a crop?\n3. Name two animals that farmers rear.\n4. From which crop do we make garri?\n5. Is a lion a farm animal? Give a reason.\n6. What is a farmer?\nAnswers:\n1. Growing crops and rearing animals for our use\n2. A plant that people grow for use\n3. Any two, for example goat and hen\n4. Cassava\n5. No. It lives wild, and nobody rears it for our use.\n6. A person who grows crops or rears animals",
+   "conclusion": "Go back to the breakfast list. Pupils point to one food and thank the farmer: \"Thank you, farmer, for the beans in my akara.\" Everybody says the meaning of agriculture once more by heart.",
+   "assignment": "1. Draw your supper. Write beside each food the crop or the animal it comes from.\n2. Write C for crop and A for farm animal: yam, goat, rice, hen, pepper, cow.\n3. Ask a grown-up at home, \"What did your grandparents grow or rear?\" Write two sentences.\nAnswers:\n2. Yam C, goat A, rice C, hen A, pepper C, cow A",
+   "figures": [
+    {
+     "n": 1,
+     "title": "What farmers do",
+     "alt": "Four pictures: growing maize, rearing a goat and a hen, watering a young plant, and a basket beside a market stall."
+    }
+   ]
+  },
+  {
+   "id": "p4-agricultural-science-1-02",
+   "term": 1,
+   "week": 2,
+   "topic": "Meaning of Agriculture",
+   "subtopic": "The parts of agriculture: crops, animals, fish and trees",
+   "minutes": 40,
+   "covers": [
+    "Meaning of Agriculture"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. name four parts of agriculture\n2. say what is done in each part\n3. put farm products into the right part\n4. tell which parts are found near the school",
+   "materials": "Picture or word cards (maize, goat, fish, plank, egg, tomato, honey, firewood), Figure 1, chalkboard, exercise books.",
+   "previous_knowledge": "Pupils know that agriculture means growing crops and rearing animals.",
+   "introduction": "Tell a riddle in four parts. \"I have four children. The first loves the hoe. The second carries a bucket of feed. The third stands in water. The fourth works in the shade of big trees. All four have the same family name. What is it?\" (Agriculture.) \"Let us learn the names of the children.\"",
+   "presentation": "Step 1: Four parts. Draw Figure 1 on the board and write one part after the other.\nCrop farming: we grow plants on fields and in gardens, such as rice, yam and pepper.\nAnimal farming: we rear animals, such as cattle, sheep, hens and rabbits. Keeping bees for honey belongs here too.\nFishery: we catch fish in rivers and in the sea or rear them in ponds and tanks.\nForestry: we plant trees, care for forests and use their wood in a wise way.\n\nStep 2: What do people do there? Let pupils act the work without words. Crop farming: hoe, sow, weed. Animal farming: pour water, scatter feed, sweep the pen. Fishery: throw a net, feed the pond. Forestry: plant a young tree, measure a trunk. The class says the name of the part.\n\nStep 3: Where does it go? Hold up the cards. Pupils say the part and give a reason.\nmaize (crop farming), egg (animal farming), dried fish (fishery), plank (forestry), tomato (crop farming), honey (animal farming), firewood (forestry), hide for shoes (animal farming).\nIf somebody says that oranges belong to forestry because they grow on trees, explain: an orange tree is grown for its fruit in a garden or orchard, so it belongs to crop farming.\n\nStep 4: The parts help one another. Tell it as a chain and let pupils repeat it. \"Maize from the field feeds the hens. The droppings of the hens feed the soil of the maize. Trees at the edge of the farm keep the strong wind away. Bran from rice feeds the fish.\" Many Nigerian farmers do two or three parts at the same time. A farmer who grows crops and rears animals does mixed farming.\n\nStep 5: Near us. Ask, \"Which parts of agriculture do we see in our own area?\" Make a tally on the board: every pupil names one farm, pond, pen or wood that he or she knows. Count together. Example from another class: crop farming 14, animal farming 9, fishery 3, forestry 2. That is 14 + 9 + 3 + 2 = 28 answers. Which part is the largest there? (Crop farming.)\n\nBoard summary:\nParts of agriculture\n1. Crop farming: growing plants. Rice, yam, pepper.\n2. Animal farming: rearing animals. Cattle, hens, rabbits, bees.\n3. Fishery: catching and rearing fish. Catfish, tilapia.\n4. Forestry: planting and caring for trees. Wood for planks and paper.\nThe parts help one another: maize feeds hens, and hen droppings feed the soil.\nMixed farming: one farmer grows crops and rears animals.\nFarmers can do one part or two or three parts at the same time.\nIn our area we see: ...",
+   "evaluation": "1. Name the four parts of agriculture.\n2. To which part do these belong: (a) an egg (b) a plank (c) a catfish?\n3. What do people do in forestry?\n4. What is mixed farming?\n5. How do hens help the maize field?\n6. Why does an orange tree belong to crop farming?\nAnswers:\n1. Crop farming, animal farming, fishery, forestry\n2. (a) animal farming (b) forestry (c) fishery\n3. They plant trees, care for forests and use the wood in a wise way\n4. One farmer grows crops and rears animals\n5. Their droppings feed the soil\n6. It is grown for its fruit in a garden or orchard",
+   "conclusion": "Four corners of the room stand for the four parts. Call a product. Pupils point to the right corner without leaving their seats. Last question: \"In which corner is the chair you are sitting on?\" (A wooden chair: forestry.)",
+   "assignment": "1. Draw one picture for each of the four parts and write its name.\n2. Find four things at home that come from agriculture. Write the part for each.\n3. Which part of agriculture would you like to work in? Write three sentences and say why.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "The four parts of agriculture",
+     "alt": "A tree with four branches: crop farming with maize and tomato, animal farming with a cow and a hen, fishery with a fish and a boat, forestry with a tree and a table."
+    }
+   ]
+  },
+  {
+   "id": "p4-agricultural-science-1-03",
+   "term": 1,
+   "week": 3,
+   "topic": "Meaning of Agriculture",
+   "subtopic": "What agriculture gives us",
+   "minutes": 40,
+   "covers": [
+    "Meaning of Agriculture"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. name five things that agriculture gives us\n2. trace a product from the farm to its use\n3. match raw materials with the things made from them\n4. work out simple earnings from farm products",
+   "materials": "A piece of cotton cloth, a leather strap or shoe, a wooden ruler, palm oil or soap, some groundnuts, Figure 1, chalkboard.",
+   "previous_knowledge": "Pupils know the four parts of agriculture and some farm products.",
+   "introduction": "Say, \"I shall now take away everything that comes from agriculture. Give me your food. Give me your cotton shirt. Give me your leather shoes, your wooden ruler and your exercise book!\" Pretend to collect. \"What is left on you?\" Pupils laugh and count. \"Agriculture gives us much more than food.\"",
+   "presentation": "Step 1: Five gifts. Hold up one real thing for each and write the gift on the board. Then draw Figure 1.\nFood: yam, rice, beans, milk, fish, fruits.\nClothes: cotton becomes thread and cloth; hides and skins become leather shoes and belts.\nShelter: wood for doors and roofs, grass and palm leaves for thatch.\nWork and money: farmers, drivers, millers and market women earn from farm products.\nRaw materials for factories: palm oil for soap, cocoa for chocolate, wood for paper.\nA raw material is a thing from which something else is made.\n\nStep 2: Follow one product. Tell the way of a cotton shirt. \"A farmer in the north plants cotton. The white balls are picked. A machine takes out the seeds. The cotton is spun to thread. The thread is woven to cloth. A tailor sews the shirt.\" Pupils put six movements to the six steps and repeat them. How many people have worked for the shirt? (At least six.)\n\nStep 3: Match. Write two columns. Pupils join them.\ngroundnut and oil, hide and shoe, wood and paper, cocoa and chocolate, cassava and starch, sugar cane and sugar.\n\nStep 4: Money from the farm. Work the example on the board. \"Mama Efe has 12 hens. In one week they lay 60 eggs. The family eats 10. How many can she sell?\" 60 − 10 = 50 eggs. \"She sells each egg for ₦200. How much money does she get?\" 50 × 200 = ₦10,000. \"From this she buys feed for ₦6,000. How much is left?\" 10,000 − 6,000 = ₦4,000. Say that the prices are only an example and that real prices change.\n\nStep 5: Other gifts. Ask, \"What else do trees give us?\" Shade, clean air, medicine from some leaves, and a home for birds. Trees hold the soil when it rains. Warn the class: no one tastes unknown leaves. Only people who know them well use plants as medicine.\n\nBoard summary:\nWhat agriculture gives us\n1. Food: yam, rice, beans, milk, fish\n2. Clothes: cotton for cloth, hides for leather\n3. Shelter: wood and grass for houses\n4. Work and money: for farmers, drivers, millers, traders\n5. Raw materials for factories: palm oil for soap, cocoa for chocolate, wood for paper\nA raw material is a thing from which something else is made.\nTrees also give shade and hold the soil.\nExample: 60 eggs − 10 eaten = 50 eggs for sale\n50 × ₦200 = ₦10,000",
+   "evaluation": "1. Name four things that agriculture gives us.\n2. What is a raw material?\n3. From which raw material is a leather shoe made?\n4. What is made from cocoa?\n5. A farmer sells 20 tubers of yam for ₦1,500 each. How much money does he get?\n6. Name two people, other than the farmer, who earn money from farm products.\nAnswers:\n1. Any four: food, clothes, shelter, work and money, raw materials for factories\n2. A thing from which something else is made\n3. Hide or skin of an animal\n4. Chocolate or cocoa drink\n5. 20 × 1,500 = ₦30,000\n6. For example a driver, a miller, a market woman",
+   "conclusion": "Every pupil touches one thing on the body or the desk that comes from agriculture and says it aloud: \"My shirt, from cotton.\" Go round quickly, without a break.",
+   "assignment": "1. Draw a table with the five gifts. Write two examples from your home for each.\n2. Write the way of akara from the bean farm to your mouth in five steps.\n3. A farmer picks 80 oranges. The family eats 15, and 5 are bad. He sells the rest for ₦100 each. How much money does he get?\nAnswers:\n3. 80 − 15 − 5 = 60 oranges, 60 × 100 = ₦6,000",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Five gifts of agriculture",
+     "alt": "Five rows with small pictures: food, clothes, shelter, work and money, raw materials for soap and paper."
+    }
+   ]
+  },
+  {
+   "id": "p4-agricultural-science-1-04",
+   "term": 1,
+   "week": 4,
+   "topic": "Meaning of Agriculture",
+   "subtopic": "People who work in agriculture",
+   "minutes": 40,
+   "covers": [
+    "Meaning of Agriculture"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. name eight people who work in agriculture\n2. tell what each of them does\n3. match a farm problem with the person who can help\n4. speak with respect about farm work",
+   "materials": "Eight job cards with a clue on the back, Figure 1, a cap or scarf for acting, chalkboard.",
+   "previous_knowledge": "Pupils know what agriculture gives us. They know farmers, traders and drivers in their area.",
+   "introduction": "Play \"Who am I?\" Give three clues one after another: \"I wear a white coat. I give medicine, but my patients cannot tell me where it hurts. Some have four legs and some have two wings.\" (The animal doctor.) \"In agriculture there are many more jobs than the job with the hoe.\"",
+   "presentation": "Step 1: Eight jobs. Draw Figure 1 on the board and read what each person does.\nThe crop farmer grows food and other plants.\nThe herder leads cattle, sheep or goats to grass and water.\nThe poultry keeper feeds hens and collects the eggs.\nThe fisherman or fisherwoman catches fish or rears them in a pond.\nThe veterinary doctor, in short vet, treats sick animals and gives them vaccines.\nThe extension worker visits farmers and shows them better ways.\nThe tractor driver works the land with a machine.\nThe processor turns farm products into food that keeps, for example cassava into garri.\nTraders, drivers and scientists also belong to the team.\n\nStep 2: Act and guess. Eight pupils draw a card. Each acts the job for ten seconds. The class names the job and gives one sentence: \"She is a vet. She treats sick animals.\"\n\nStep 3: Whom shall I call? Read the problems. Pupils name the helper.\n\"My goats cough and do not eat.\" (The vet.)\n\"I want to try a new kind of rice, but I do not know how.\" (The extension worker.)\n\"My field is large, and the rains come next week.\" (The tractor driver.)\n\"I have so much cassava that it will spoil.\" (The processor.)\n\"I have 300 eggs and nobody to buy them.\" (The trader.)\nWarn: we do not give a sick animal any medicine for people, and children do not touch sick or dead animals.\n\nStep 4: Women, men and new farmers. Ask pupils to close their eyes and see a farmer. \"Was it a man or a woman? Old or young?\" Tell them that in Nigeria women do a great part of the work on farms and in the making of food such as garri and dried fish. Many young people who have been to university now farm with phones, greenhouses and machines. Farm work is honest and needs a clear head.\n\nStep 5: Take one away. The eight stand in a line. Take out the processor. \"What happens?\" (Cassava spoils.) Take out the herder. (Less milk and meat.) Say together, \"Each one is needed.\"\n\nBoard summary:\nPeople who work in agriculture\ncrop farmer: grows crops\nherder: leads cattle, sheep and goats to grass and water\npoultry keeper: feeds hens, collects eggs\nfisherman, fisherwoman: catch or rear fish\nvet: treats sick animals\nextension worker: teaches farmers better ways\ntractor driver: works the land with a machine\nprocessor: makes garri, oil, flour\nTraders and drivers bring the food to us.\nWomen and men, young and old can work in agriculture.\nIf an animal is sick, we call the vet.",
+   "evaluation": "1. Who treats sick animals?\n2. What does an extension worker do?\n3. What does a processor do? Give one example.\n4. Your neighbour's hens do not lay and look ill. Whom should he call?\n5. Who leads cattle to grass and water?\n6. Is farming only for old men? Give a reason for your answer.\nAnswers:\n1. The vet (veterinary doctor)\n2. He or she visits farmers and shows them better ways\n3. A processor turns farm products into food that keeps, for example cassava into garri\n4. The vet\n5. The herder\n6. No. Women and men, young and old work in agriculture, for example poultry keepers, vets and tractor drivers.",
+   "conclusion": "Pupils say good-bye in the role of a worker: \"I am a vet. I must go and see a sick cow.\" The next pupil answers with another job. Clap for all who feed the nation.",
+   "assignment": "1. Choose three of the jobs. Draw the thing that each person uses at work.\n2. Ask somebody who works with crops, animals, fish or food, \"What is hard in your work? What do you like?\" Write two sentences.\n3. Complete: (a) The ... drives a machine on the field. (b) The ... makes oil from palm fruits. (c) The ... rears hens.\nAnswers:\n3. (a) tractor driver (b) processor (c) poultry keeper",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Eight people who work in agriculture",
+     "alt": "Eight boxes with a picture and a sentence each: crop farmer, herder, poultry keeper, fisherman or fisherwoman, vet, extension worker, tractor driver, processor."
+    }
+   ]
+  },
+  {
+   "id": "p4-agricultural-science-1-05",
+   "term": 1,
+   "week": 5,
+   "topic": "Meaning of Agriculture",
+   "subtopic": "Farming then and now, small farms and large farms",
+   "minutes": 40,
+   "covers": [
+    "Meaning of Agriculture"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. tell how farming was done long ago and how it can be done today\n2. compare a small family farm with a large farm\n3. work out how much time a machine saves\n4. give one good point of hand tools and one of machines",
+   "materials": "Figure 1, two strings (one 1 m and one 4 m long), chalkboard, exercise books.",
+   "previous_knowledge": "Pupils know people who work in agriculture, among them the tractor driver.",
+   "introduction": "Mark a small square of one step by one step on the floor with chalk. \"How long does a person need to dig this with a hoe?\" Pupils guess. Then open your arms: \"And a whole football field? Long ago our people dug fields with their hands. How did they do it?\" (Many people came together to help.)",
+   "presentation": "Step 1: Long ago. People first gathered wild fruits and roots and hunted animals. Then somebody saw that a seed which fell on the ground grew into a new plant. People began to plant, to keep animals and to stay in one place. They used wood and stone, later iron hoes and cutlasses. Neighbours helped one another on each other's farm in turn. Ask whether the area has a name for this kind of help.\n\nStep 2: Three sources of power. Draw Figure 1 on the board. Work on the farm can be done with hand tools, with animals such as oxen that pull a plough, or with a tractor. A plough is a tool that cuts and turns the soil. In the north many farmers work with oxen. In all parts of Nigeria hand tools are still used every day.\n\nStep 3: How much time? Use an example. A farmer with a hoe needs 12 days for a field. With two oxen it takes 3 days. The tractor needs 2 hours. How many days do the oxen save? 12 − 3 = 9 days. \"Then why does not everybody use a tractor?\" (It costs much money, needs fuel and a driver, and cannot turn on a very small or stony field.)\n\nStep 4: Small and large. Compare with the class.\nA small farm: the family works; hand tools; many kinds of crops; the food is mostly eaten at home and the rest is sold.\nA large farm: paid workers; machines; one or two kinds of crops; nearly everything is sold.\nBoth are important. The food on our markets comes from very many small farms and from some large ones.\n\nStep 5: Good points of each. Two groups speak for one minute. Group 1 praises the hoe: cheap, needs no fuel, everybody can mend it. Group 2 praises the tractor: fast, digs deep, saves the back. The class votes: which one would they take for a school garden of 5 steps by 5 steps? (The hoe.) For a rice field as large as ten football fields? (The tractor.)\n\nBoard summary:\nFarming then and now\nLong ago people gathered fruits and hunted. Then they learned to plant and to keep animals.\nPower on the farm:\n1. people with hand tools\n2. animals, for example oxen with a plough\n3. machines, for example a tractor\nExample field: hoe 12 days, oxen 3 days, tractor 2 hours\nSmall farm: family work, hand tools, many crops, food mostly for home\nLarge farm: paid workers, machines, few crops, nearly all for sale\nA hoe is cheap and needs no fuel. A tractor is fast but costs much money.",
+   "evaluation": "1. How did people get food before they learned to plant?\n2. Name the three kinds of power on a farm.\n3. What does a plough do?\n4. A field takes 10 days with a hoe and 3 days with oxen. How many days are saved?\n5. Name two differences between a small farm and a large farm.\n6. Give one good point of a hoe and one of a tractor.\nAnswers:\n1. They gathered wild fruits and roots and hunted animals\n2. People with hand tools, animals, machines\n3. It cuts and turns the soil\n4. 10 − 3 = 7 days\n5. Any two: family work or paid workers; hand tools or machines; many crops or few crops; food for home or for sale\n6. Hoe: cheap, or needs no fuel. Tractor: fast, or digs deep.",
+   "conclusion": "Lay the two strings on the floor: 1 m for the hoe, 4 m for the oxen, because 12 ÷ 3 = 4. \"If this is the work of one day, how long must the string of the tractor be?\" Let pupils point: out of the door and across the yard.",
+   "assignment": "1. Ask an old person, \"Which farm tools did you use as a child?\" Write or draw two of them.\n2. Draw a small farm and a large farm. Write three words under each.\n3. One worker weeds 4 ridges in a morning. How many ridges do 5 workers weed? How many mornings does one worker need for 20 ridges?\nAnswers:\n3. 5 × 4 = 20 ridges; 20 ÷ 4 = 5 mornings",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Three kinds of power for the same field",
+     "alt": "Three rows. A person with a hoe needs 12 days, two oxen with a plough 3 days, a tractor 2 hours."
+    }
+   ]
+  },
+  {
+   "id": "p4-agricultural-science-1-06",
+   "term": 1,
+   "week": 6,
+   "topic": "Meaning of Agriculture",
+   "subtopic": "Crops around us: which part do we eat?",
+   "minutes": 40,
+   "covers": [
+    "Meaning of Agriculture"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. name twelve crops\n2. put crops into groups by the part we eat\n3. tell food crops from cash crops\n4. describe a crop so that others can find it",
+   "materials": "Real pieces of crops: maize cob, groundnut, tomato or pepper, a vegetable leaf, onion, cassava or yam, orange; a cloth to cover them; Figure 1; chalkboard.",
+   "previous_knowledge": "Pupils know that a crop is a plant that people grow for use, and they know the parts of a plant from Basic Science.",
+   "introduction": "Hide a crop under the cloth. One pupil puts a hand under it and describes only what he or she feels: \"It is long, rough and heavy.\" The class guesses. (Yam.) Play it with three crops. \"You know many crops. Now we shall put them in order like goods in a shop.\"",
+   "presentation": "Step 1: Which part? A plant has roots, a stem, leaves, flowers, fruits and seeds. We do not eat the same part of every crop. Hold up each piece and ask, \"Which part of the plant is this?\"\nSeeds: maize, rice, millet, beans, groundnuts.\nFruits: tomato, pepper, okra, orange, pawpaw.\nLeaves: ugu, bitter leaf, water leaf, green; onion also, for its bulb is made of thick leaves.\nRoots: cassava, sweet potato, carrot.\nStems: sugar cane; yam also, for its tuber is a thick stem under the ground.\nPupils are often surprised that a tomato is a fruit. Cut it open: it has seeds inside.\n\nStep 2: The board shop. Draw Figure 1 on the board without the examples. Call pupils one by one. Each writes one crop into the right line. If a pupil is not sure, the class helps with the question \"Did it grow under the ground, on the stem, or from the flower?\"\n\nStep 3: For the pot or for the market? A food crop is grown mainly to be eaten: yam, cassava, maize, beans. A cash crop is grown mainly to be sold, often to factories: cocoa, cotton, rubber, oil palm. Some crops are both, such as groundnuts. \"Cash\" means money. Ask, \"Can you eat cotton? Why does a farmer grow it?\" (No. He sells it and buys what the family needs.)\n\nStep 4: How we use them. For five crops pupils name two foods or things. Maize: pap, popcorn. Cassava: garri, fufu. Beans: akara, moi-moi. Groundnut: oil, kulikuli. Oil palm: palm oil, soap; brooms are made from the leaves.\n\nStep 5: Twenty questions. One pupil thinks of a crop. The class may ask only questions with the answer yes or no: \"Do we eat the leaf? Does it grow under the ground? Is it sold to factories?\" Whoever finds the crop goes next.\n\nBoard summary:\nCrops: which part do we eat?\nSeeds: maize, rice, millet, beans, groundnuts\nFruits: tomato, pepper, okra, orange\nLeaves: ugu, bitter leaf, water leaf, onion (thick leaves)\nRoots: cassava, sweet potato, carrot\nStems: sugar cane, yam (a thick stem under the ground)\nFood crop: grown mainly to be eaten. Yam, cassava, maize.\nCash crop: grown mainly to be sold. Cocoa, cotton, rubber.\nSome crops are both: groundnuts.\nA tomato has seeds inside, so it is a fruit.\nMaize gives pap. Cassava gives garri. Beans give akara.",
+   "evaluation": "1. Which part do we eat: (a) rice (b) okra (c) ugu (d) cassava?\n2. What is a food crop? Give two examples.\n3. What is a cash crop? Give two examples.\n4. Why is a tomato a fruit?\n5. Name two foods that are made from beans.\n6. Which crop am I? We eat my seeds. They grow in pods under the ground. People press oil from me.\nAnswers:\n1. (a) seed (b) fruit (c) leaf (d) root\n2. A crop that is grown mainly to be eaten, for example yam and maize\n3. A crop that is grown mainly to be sold, for example cocoa and cotton\n4. It grows from the flower and has seeds inside\n5. For example akara and moi-moi\n6. Groundnut",
+   "conclusion": "Cover the crops with the cloth again. Pupils have one minute to write all seven from memory with the part that we eat. Neighbours check each other.",
+   "assignment": "1. Look in the kitchen or at the market. Write ten crops and the part that we eat.\n2. Draw three crops that grow under the ground.\n3. Put into two groups, food crop or cash crop: cocoa, yam, rubber, beans, cotton, cassava.\nAnswers:\n3. Food crops: yam, beans, cassava. Cash crops: cocoa, rubber, cotton.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Crops grouped by the part that we eat",
+     "alt": "Five rows with pictures: seeds with maize, beans and rice; fruits with tomato and orange; leaves; roots with cassava; stems with sugar cane and yam."
+    }
+   ]
+  },
+  {
+   "id": "p4-agricultural-science-1-07",
+   "term": 1,
+   "week": 7,
+   "topic": "Meaning of Agriculture",
+   "subtopic": "Farm animals around us and what they give",
+   "minutes": 40,
+   "covers": [
+    "Meaning of Agriculture"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. name eight farm animals\n2. tell what each animal gives us\n3. put farm animals into two groups by the number of legs\n4. name four things that every farm animal needs",
+   "materials": "Figure 1, animal cards, an eggshell, a feather, a piece of leather or a leather shoe, wool or a woollen cap if there is one, chalkboard.",
+   "previous_knowledge": "Pupils know some farm animals and their young ones from earlier classes.",
+   "introduction": "Let one half of the class make the sound of a farm animal, softly; the other half names it. After five sounds ask, \"Which farm animal makes no sound that we can hear?\" (The fish or the snail.) \"Today we ask each of them: what do you give us, and what do you want for it?\"",
+   "presentation": "Step 1: The family of farm animals. Farm animals are animals that people keep for use. Poultry is the name for birds on the farm: hens, ducks, turkeys, guinea fowls. Animals with four legs are cattle, sheep, goats, pigs, rabbits and donkeys. Fish, snails and bees are reared too.\n\nStep 2: What do they give? Draw Figure 1 on the board and read its four rows: cow, goat, hen, fish. Then add sheep, bee and donkey in words.\nCow: milk, meat, hide; the ox pulls a plough.\nGoat: meat, skin, milk.\nSheep: meat, skin; some kinds give wool.\nHen: eggs, meat, feathers.\nFish: meat.\nBee: honey and wax.\nDonkey: carries loads.\nAll land animals also give manure for the soil. Some families do not eat pork or keep pigs because of their religion. We respect this.\n\nStep 3: Two groups. Draw two circles, \"two legs\" and \"four legs\". Pupils call animals; you write. Hen, duck, turkey and guinea fowl on the one side; cow, goat, sheep, rabbit, pig and donkey on the other. Ask, \"Where shall I put the fish?\" (Outside both circles. It has fins and no legs.) Small sum: \"In Sani's compound there are 4 goats and 6 hens. How many legs?\" 4 × 4 = 16, 6 × 2 = 12, 16 + 12 = 28 legs.\n\nStep 4: What they need. An animal cannot buy food or open a door. It needs feed, clean water every day, a safe and dry house, and help when it is sick. Ask, \"What happens to a hen that gets no water on a hot day?\" (She stops laying and may die.) A good farmer looks at the animals morning and evening.\n\nStep 5: Kind and safe. Children do not tease, beat or chase animals. Do not go near a mother with young ones; she may bite or kick. Do not touch sick or dead animals; tell an adult. After touching any animal wash the hands with soap.\n\nBoard summary:\nFarm animals and what they give\nCow: milk, meat, hide. The ox pulls a plough.\nGoat: meat, skin, milk\nSheep: meat, skin, some give wool\nHen: eggs, meat, feathers\nFish: meat\nBee: honey, wax\nDonkey: carries loads\nPoultry: birds of the farm, such as hens, ducks and turkeys\nEvery farm animal needs: 1. feed 2. clean water 3. a safe, dry house 4. care when it is sick\nDo not tease animals. Do not touch sick or dead ones.\nWash your hands after touching animals.",
+   "evaluation": "1. Which animal gives us eggs and feathers?\n2. Name three things that a cow gives us.\n3. What is poultry?\n4. Name four things that every farm animal needs.\n5. A farmer has 5 sheep and 8 ducks. How many legs are there?\n6. You see a dead hen beside the road. What do you do?\nAnswers:\n1. The hen (also the duck, turkey or guinea fowl)\n2. Milk, meat, hide\n3. The birds of the farm, such as hens, ducks, turkeys and guinea fowls\n4. Feed, clean water, a safe and dry house, care when it is sick\n5. 5 × 4 = 20, 8 × 2 = 16, 20 + 16 = 36 legs\n6. I do not touch it. I tell an adult.",
+   "conclusion": "Show the eggshell, the feather and the leather one after the other. Pupils name the animal and say, \"Thank you. I will give you water and a safe house.\"",
+   "assignment": "1. Draw one animal with two legs and one with four legs. Write what it gives and what it needs.\n2. Count or ask: how many families in your street keep animals, and which ones? Make a small table.\n3. In a yard there are 24 legs. All belong to goats. How many goats are there? How many hens would have 24 legs?\nAnswers:\n3. 24 ÷ 4 = 6 goats; 24 ÷ 2 = 12 hens",
+   "figures": [
+    {
+     "n": 1,
+     "title": "What four farm animals give us",
+     "alt": "Four rows with arrows. The cow gives milk, meat and leather, the goat meat, leather and milk, the hen eggs, meat and feathers, the fish meat."
+    }
+   ],
+   "care": "Read this first: No live animals are needed. Some families do not eat pork or do not keep certain animals; speak about this with respect. Hands are washed after touching feathers, leather or animals."
+  },
+  {
+   "id": "p4-agricultural-science-1-08",
+   "term": 1,
+   "week": 8,
+   "topic": "Meaning of Agriculture",
+   "subtopic": "What farmers grow and keep in the parts of Nigeria",
+   "minutes": 40,
+   "covers": [
+    "Meaning of Agriculture"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. tell why the same crops do not grow everywhere\n2. name products from the north, the middle and the south of Nigeria\n3. find eight states with their products on a map\n4. explain why the parts of the country trade with one another",
+   "materials": "Figure 1 on a large sheet, a wall map if there is one, product cards, a ball of string, chalkboard.",
+   "previous_knowledge": "Pupils know many crops and farm animals. They know from Basic Science that there is a rainy and a dry season.",
+   "introduction": "Put three things or pictures on the table: a yam, a groundnut, a dried fish. \"These three met in the pot of my neighbour in Ibadan. Where did they come from?\" Pupils guess: the yam perhaps from Benue, the groundnuts from Kano, the fish from Bayelsa. \"Our pot is a small map of Nigeria.\"",
+   "presentation": "Step 1: Rain makes the difference. In the south it rains for many months, and tall trees grow. The more we go to the north, the shorter the rainy season is and the more grass and small trees we see. So oil palm and cocoa like the south, and millet and groundnuts, which need less rain, like the north. The middle has something of both.\n\nStep 2: Three belts. Write three lines on the board and fill them with the class.\nNorth: millet, guinea corn, groundnuts, beans, cotton, onions; large herds of cattle, sheep and goats.\nMiddle: yam, rice, maize, soya beans, cassava.\nSouth: cassava, oil palm, cocoa, rubber, plantain; fish on the coast.\nSay that these are not walls. Maize and cassava, goats and hens are found nearly everywhere.\n\nStep 3: Eight examples. Draw Figure 1 on the board. Read the number, the state and the product: Kebbi rice, Kano groundnuts, Yobe cattle, Plateau Irish potatoes, Benue yams, Ondo cocoa, Akwa Ibom oil palm, Bayelsa fish. Explain why Irish potatoes like Plateau State: the land is high, and the air is cooler. Pupils come to the map and lay the product card on the state. Add your own state and its products if it is not on the list.\n\nStep 4: The string of trade. Pupils stand in a circle with product cards. The first holds the string, says \"I am rice from Kebbi. I travel to ...\", and passes the ball to another. After ten turns there is a net. Let one pupil drop the string. \"The net hangs loose. What does this tell us?\" (We need one another.)\n\nStep 5: Good transport. Tomatoes from the north may need two days to Lagos. Ask, \"What can go wrong on the way?\" (They are squeezed, the lorry breaks down, the sun is hot, they rot.) So farmers need good roads and strong baskets or crates. A sum: 40 baskets leave the farm and 6 are bad when they arrive. How many can be sold? 40 − 6 = 34 baskets.\n\nBoard summary:\nWhat farmers grow and keep in Nigeria\nNorth (shorter rainy season): millet, guinea corn, groundnuts, beans, cotton; cattle, sheep and goats\nMiddle: yam, rice, maize, soya beans\nSouth (long rainy season): oil palm, cocoa, rubber, plantain, cassava; fish on the coast\nExamples: Kebbi rice, Kano groundnuts, Plateau Irish potatoes, Benue yams, Ondo cocoa, Akwa Ibom oil palm, Bayelsa fish\nMaize, cassava, goats and hens are found nearly everywhere.\nThe parts of the country trade with one another. Each has something that the others need.\nOur state is known for: ...",
+   "evaluation": "1. Why do cocoa and oil palm grow better in the south than in the far north?\n2. Name three crops of the north.\n3. Which state is a good example for yams, Benue or Bayelsa?\n4. Why can Irish potatoes grow well in Plateau State?\n5. Why do the parts of the country trade with one another?\n6. 60 baskets of tomatoes leave the farm. 9 are bad on arrival. How many are left?\nAnswers:\n1. They need much rain, and in the south it rains for many months\n2. Any three: millet, guinea corn, groundnuts, beans, cotton, onions\n3. Benue\n4. The land is high and the air is cooler\n5. Each part has something that the others need\n6. 60 − 9 = 51 baskets",
+   "conclusion": "Point to a place on the map. Pupils say, \"Good morning, Ondo! Thank you for the cocoa.\" Finish with your own state.",
+   "assignment": "1. Ask at the market or at home where three foods come from. Write the food and the place.\n2. Draw a pot and write into it five crops from different parts of Nigeria.\n3. Put into the right belt, north or south: millet, cocoa, groundnuts, oil palm.\nAnswers:\n3. North: millet, groundnuts. South: cocoa, oil palm.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Eight states and one product of each (examples)",
+     "alt": "A map of Nigeria with eight numbered states: Kebbi rice, Kano groundnuts, Yobe cattle, Plateau Irish potatoes, Benue yams, Ondo cocoa, Akwa Ibom oil palm, Bayelsa fish."
+    }
+   ]
+  },
+  {
+   "id": "p4-agricultural-science-1-09",
+   "term": 1,
+   "week": 9,
+   "topic": "Agriculture at Our School",
+   "subtopic": "What every farm needs",
+   "minutes": 40,
+   "covers": [],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. name four gifts of nature that a farm needs\n2. name four things that the farmer brings\n3. find out what is missing on a farm\n4. work out the cost of starting a very small garden",
+   "materials": "Figure 1, a tin with soil, a bottle of water, a few seeds, a hand tool, a toy banknote, chalkboard.",
+   "previous_knowledge": "Pupils know from Basic Science that plants need water, light, air and good soil. They know people who work in agriculture.",
+   "introduction": "Say, \"Farmer Lazy has a beautiful hoe, but no land. Farmer Hurry has land, but he forgot the seeds. Farmer Proud has land and seeds, but he does not want to work.\" Ask, \"Which of the three will have something to eat at the end of the year?\" (None.) \"So what does a farm need? Let us make a full list.\"",
+   "presentation": "Step 1: Gifts of nature. Draw Figure 1 on the board and begin with the upper half.\nLand: a place where crops stand and animals live. It may be a field, a pond or only a sack beside the wall.\nSoil: holds the roots and gives plant food.\nWater: from rain, a river, a well or a tap.\nSun and air: leaves need both to make food.\nNobody can make rain or sun. But a farmer can use them well, for example by planting when the rains begin.\n\nStep 2: What the farmer brings. Go to the lower half.\nWork: digging, planting, feeding, weeding, harvesting.\nSeeds or young animals: they must be healthy.\nTools: hoe, cutlass, watering can.\nMoney and a good plan: to buy what is missing and to know what to do first.\nHold up the real things while you speak. Pupils repeat: \"Nature gives four. The farmer brings four.\"\n\nStep 3: What is missing? Read the cases. Pupils name the missing thing.\n\"The maize is planted beside a high wall and gets no sun.\" (Sunlight.)\n\"The pond is dug, but there is no rain and no river.\" (Water.)\n\"The rains are here, but the farmer still looks for somebody to lend him a hoe.\" (Tools and a plan.)\n\"The hens are fine, but nobody has time to feed them.\" (Work.)\n\"The beans have holes and do not come up.\" (Healthy seeds.)\n\nStep 4: A small beginning. A person without a field can begin with sacks and tins. Work out an example: 4 old sacks at ₦150 each, seeds for ₦300, a used watering can for ₦1,100. Sacks: 4 × 150 = ₦600. All together: 600 + 300 + 1,100 = ₦2,000. \"What can we get without money?\" (Old tins and bottles, soil, old dung, a stick to dig.) Say that the prices are only an example.\n\nStep 5: And our school? The class walks round the yard for five minutes and looks for a place in the sun, near to water, where goats and footballs do not come. Two or three places are marked with a stone. Back in class the pupils choose one. Next week sacks and tins will stand there. Bring clean empty tins without sharp edges, old rice sacks and big plastic bottles.\n\nBoard summary:\nWhat every farm needs\nNature gives:\n1. land\n2. soil\n3. water\n4. sun and air\nThe farmer brings:\n1. work\n2. healthy seeds or young animals\n3. tools\n4. money and a good plan\nIf one thing is missing, the farm cannot do well.\nA small farm can begin in a sack or a tin.\nThe place must be in the sun and near water.\nExample: 4 sacks ₦600 + seeds ₦300 + watering can ₦1,100 = ₦2,000\nOur place for the garden: ...",
+   "evaluation": "1. Name the four gifts of nature that a farm needs.\n2. Name three things that the farmer brings.\n3. Seeds have holes made by insects. What is missing on this farm?\n4. Where can a farmer get water from? Name two places.\n5. 3 sacks cost ₦200 each, and seeds cost ₦400. What is the cost altogether?\n6. Somebody has no field. How can he or she still grow vegetables?\nAnswers:\n1. Land, soil, water, sun and air\n2. Any three: work, healthy seeds or young animals, tools, money and a good plan\n3. Healthy seeds\n4. Any two: rain, river, well, tap\n5. 3 × 200 = 600, 600 + 400 = ₦1,000\n6. In sacks, tins or old buckets with soil",
+   "conclusion": "Pupils show four fingers of the left hand and say the gifts of nature, then four of the right hand and say what the farmer brings. Both hands come together: \"This makes a farm.\"",
+   "assignment": "1. Bring one clean container for our garden: a tin without a sharp edge, a big bottle or an old sack.\n2. Draw a farm and show all eight things in the picture.\n3. Look at a farm, garden or pen near your home. Write what it has and what is missing.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "What nature gives and what the farmer brings",
+     "alt": "Two boxes with four pictures each. Nature gives land, soil, water, sun and air. The farmer brings work, seeds or young animals, tools, money and a plan."
+    }
+   ]
+  },
+  {
+   "id": "p4-agricultural-science-1-10",
+   "term": 1,
+   "week": 10,
+   "topic": "Agriculture at Our School",
+   "subtopic": "Our garden in sacks and tins",
+   "minutes": 40,
+   "covers": [],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. prepare a container for planting in five steps\n2. explain why a container needs holes at the bottom\n3. sow beans or maize at the right depth\n4. fill in a duty plan and a garden record",
+   "materials": "Containers from home, two clear cups or cut bottles (one with holes, one without), soil, old rotted manure or compost, small stones, seeds of beans or maize, water, labels, a nail and a stone (for the teacher), Figure 1, soap.",
+   "previous_knowledge": "Pupils know what a farm needs and have chosen a place for the garden.",
+   "introduction": "Show the two cups, both filled with soil. Pour the same amount of water into each. From the one water drips; in the other it stands on top. \"Imagine you are a root. In which cup can you breathe?\" (In the one with holes.) \"This is our first lesson as gardeners.\"",
+   "presentation": "Step 1: Get the containers ready. Before the lesson the teacher or another adult makes five to eight holes in the bottom of each tin or bottle with a nail. A sack needs no holes, because water runs out through the cloth; a thick plastic sack gets some. Pupils do not work with the nail. Sharp edges are bent down or covered. Containers that held oil, paint, battery acid or farm chemicals are never used, not even when they are washed.\n\nStep 2: Fill in five steps. Draw Figure 1 on the board, then go outside.\n1. Set the container on two flat stones, so that water can run out.\n2. Put a layer of small stones at the bottom.\n3. Mix two parts of soil with one part of old manure or compost.\n4. Fill the container up to three fingers below the edge.\n5. Water it gently until drops come out below.\nExample for the mixture: for 6 tins of soil we need 6 ÷ 2 = 3 tins of manure. That gives 9 tins.\n\nStep 3: Sow. Make holes with the finger, about 3 cm deep, that is about as deep as two joints of a small finger. A hand's width lies between two holes. Put two seeds into each, cover them and press softly. A tin has one hole, a sack four. If both seeds in a tin come up, we later take out the weaker plant. Water with a few drops from the hand. Write on the label: crop, date, group.\n\nStep 4: Who does what? The class makes a duty plan. Example for 5 groups: Monday group 1, Tuesday group 2, and so on. Each group does four jobs on its day: feel the soil with a finger and water it only if it is dry, pull out weeds, look for insects, write the record. \"What about Saturday and Sunday?\" Ask who lives near the school, or water well on Friday evening and put the containers into light shade.\n\nStep 5: The garden record. Draw a table: date, what we did, what we saw. First line: \"Monday: sowed 24 beans in 3 sacks and 6 maize grains in 3 tins, watered.\" After about a week pupils count the shoots. Example: 18 of 24 beans came up. How many did not? 24 − 18 = 6. At the end all clean the place and wash the hands with soap.\n\nBoard summary:\nOur garden in sacks and tins\nA container needs holes, so that water can run out and the roots get air.\n1. Put it on two flat stones.\n2. Small stones at the bottom.\n3. Mix 2 parts of soil with 1 part of old manure.\n4. Fill it to three fingers below the edge.\n5. Water it gently.\nSow about 3 cm deep, two seeds in one hole, a hand's width apart.\nLabel: crop, date, group.\nDaily jobs: feel the soil, water if it is dry, weed, look for insects, write the record.\nNever use containers that held oil, paint or chemicals.\nWash hands after the work.",
+   "evaluation": "1. Why does a planting tin need holes at the bottom?\n2. How much manure do we mix with 4 buckets of soil?\n3. How deep do we sow beans?\n4. What do we write on the label?\n5. Why must we not plant in a tin that held farm chemicals?\n6. 20 seeds were sown and 16 came up. How many did not come up?\nAnswers:\n1. So that water can run out and the roots get air\n2. 4 ÷ 2 = 2 buckets\n3. About 3 cm\n4. Crop, date, group\n5. The poison can get into the soil and into our food\n6. 20 − 16 = 4",
+   "conclusion": "The class stands round the garden. Each group reads its label aloud. Together they choose a name for the garden, and one pupil writes it on a board or a flat stone.",
+   "assignment": "1. Plant three beans in a tin at home. Ask an adult to make the holes. Keep a record for ten days.\n2. Draw one of our containers and label the stones, the soil with manure, and the seed.\n3. A class has 8 tins. Each needs 2 seeds. How many seeds are needed? How many seeds does it need for 8 sacks with 4 holes each and 2 seeds in a hole?\nAnswers:\n3. 8 × 2 = 16 seeds; 8 × 4 × 2 = 64 seeds",
+   "figures": [
+    {
+     "n": 1,
+     "title": "A planting tin cut open",
+     "alt": "A tin cut open. It stands on two flat stones. In its bottom are holes, above them small stones, then soil mixed with old manure. A seed lies 3 cm deep, and three fingers are free at the top."
+    }
+   ],
+   "care": "Read this first: The teacher or another adult makes the holes with the nail. Look at every container for sharp edges, and send back all that held oil, paint or farm chemicals."
+  },
+  {
+   "id": "p4-agricultural-science-2-01",
+   "term": 2,
+   "week": 1,
+   "topic": "Soil Types and Enrichment",
+   "subtopic": "What is in the soil?",
+   "minutes": 40,
+   "covers": [
+    "Soil Types and Enrichment"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. say what soil is\n2. find and name five things in a handful of soil\n3. record the finds in a tally\n4. explain why each part of the soil helps plants",
+   "materials": "For each group: a tin of fresh garden soil, an old newspaper, a small stick, a clear bottle or cup; for the class: a clear plastic sheet or bag, water, soap, Figure 1.",
+   "previous_knowledge": "Pupils have planted in sacks and tins. They know that a farm needs soil.",
+   "introduction": "Hold up a handful of soil. \"Some people call this dirt. A farmer calls it treasure. If I sell you this treasure, you want to know what is in it, don't you? Let us open it like a parcel.\"",
+   "presentation": "Step 1: What is soil? Soil is the loose upper cover of the earth in which plants grow. Rock was broken into small pieces by sun, rain and roots, over a very long time. Dead leaves and animals rotted and mixed with these pieces. So soil is still being made, but very slowly. What we lose today does not come back in our life.\n\nStep 2: Open the parcel. Each group spreads its soil on the newspaper and searches with the stick, not with the bare fingers, because there may be glass or an insect that stings. They put equal things together: stones and grains, bits of roots and leaves, small animals. For each find they make a stroke in a tally. Small animals go back to the garden afterwards.\n\nStep 3: Two things we cannot pick up. \"Is there anything else in the soil?\" Put dry-looking soil into the bottle and pour water on it slowly. Bubbles rise. That was air. Now show the soil that you covered with a clear sheet in the sun one hour before the lesson. Drops hang under the sheet. That is water from the soil.\n\nStep 4: Name the five parts. Draw Figure 1 on the board and explain what each part does.\nMineral grains: sand, silt and clay, pieces of old rock. They hold the plant upright.\nHumus: dark rotted remains of plants and animals. It gives plant food and holds water.\nWater: roots drink it together with the plant food.\nAir: roots must breathe.\nLiving things: earthworms, ants and very small beings that we cannot see. They make humus and loosen the soil.\n\nStep 5: Count our finds. Add the tallies on the board. Example from another class: stones 16, roots and leaves 11, animals 5. How many finds are these? 16 + 11 + 5 = 32. Ask which group had the darkest soil and whether it also had more bits of leaves. (Dark soil often has more humus.) Everybody takes the soil back to the garden and washes the hands with soap.\n\nBoard summary:\nSoil\nSoil is the loose upper cover of the earth in which plants grow.\nFive things in soil:\n1. mineral grains: broken rock; hold the plant\n2. humus: rotted plants and animals; gives plant food, holds water\n3. water: roots drink it\n4. air: roots breathe it\n5. living things: earthworms, ants, tiny beings; loosen the soil\nTest for air: bubbles rise when we pour water on dry soil.\nTest for water: drops hang under a clear sheet over soil in the sun.\nDark soil often has much humus.\nSoil is made very slowly, so we must take care of it.",
+   "evaluation": "1. What is soil?\n2. Name the five things that are in soil.\n3. What is humus?\n4. How can we show that there is air in soil?\n5. How do earthworms help the soil?\n6. Why do we search the soil with a stick and not with bare fingers?\nAnswers:\n1. The loose upper cover of the earth in which plants grow\n2. Mineral grains, humus, water, air, living things\n3. Dark rotted remains of plants and animals\n4. We pour water on dry soil and see bubbles\n5. They loosen it and help to make humus\n6. There may be glass or an insect that stings",
+   "conclusion": "Ask, \"Who still wants to say dirt?\" Pupils finish the sentence, \"Soil is a treasure because ...\" Take five different answers.",
+   "assignment": "1. Draw a handful of soil under a big lens. Show and label the five things.\n2. Look at the soil in two places near your home. Which is darker? What grows there?\n3. Correct the sentence: \"Soil is only broken stone.\"\nAnswers:\n3. For example: \"Soil is broken rock mixed with humus, water, air and living things.\"",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Garden soil under a big lens",
+     "alt": "A lens shows soil: mineral grains, dark bits of humus, drops of water, bubbles of air and an earthworm. The sizes are not to scale."
+    }
+   ],
+   "care": "Read this first: Look through the soil for glass and stinging insects before the lesson. Pupils search with a stick, and all wash their hands with soap at the end."
+  },
+  {
+   "id": "p4-agricultural-science-2-02",
+   "term": 2,
+   "week": 2,
+   "topic": "Soil Types and Enrichment",
+   "subtopic": "Naming the soil with a question key",
+   "minutes": 40,
+   "covers": [
+    "Soil Types and Enrichment"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. name the three main types of soil\n2. use a key with two questions to name a soil\n3. describe each type by its grains, its feel and its water\n4. test the soil of the school garden",
+   "materials": "Three numbered tins with sandy, loamy and clay soil (number on the outside, name under the tin), a tin of soil from the school garden, water, soap, Figure 1.",
+   "previous_knowledge": "In Primary 2 pupils rolled soils in the hand, and in Primary 3 they saw how fast water runs through them. They know what is in soil.",
+   "introduction": "Set the three tins on the table. \"These three have lost their names. A farmer from Kano, a rice farmer from Kebbi and a yam farmer from Benue have mixed up their tins: whose soil is whose? You are the judges. But a judge does not guess. He asks questions.\"",
+   "presentation": "Step 1: How a key works. A key is a list of questions that leads to a name. Try it first with animals: \"Has it feathers? Yes: it is a bird. No: has it fins? Yes: it is a fish.\" In the same way we shall find the soil. Draw Figure 1 on the board and read the two questions aloud.\n\nStep 2: Work with the key. Each group takes one spoon of soil number 1, wets it with drops of water and kneads it.\nQuestion 1: Does it hold together as a ball? If no, it is sandy soil. If yes, go on.\nQuestion 2: Can you roll it into a long thin thread, as thin as a pencil, that does not break? If yes, it is clay soil. If no, it is loamy soil.\nDo the same with numbers 2 and 3. Groups write their names on slips. Then turn the tins over and check.\n\nStep 3: Three portraits. Pupils tell what they saw and felt; you complete it.\nSandy soil: large grains, rough, light in colour, loose. Water runs through quickly. It is dry soon and has little plant food.\nClay soil: very fine grains, smooth and sticky when wet, hard with cracks when dry. Water stays on it for long, and little air gets in.\nLoamy soil: a mixture of sand, silt, clay and humus, often dark. It holds enough water, but the rest can run off. It has air and plant food. It is the best soil for most crops.\n\nStep 4: The unknown soil. Now test the soil of our own garden in the same way. Every group writes its result. Count: how many groups say sandy, how many loamy, how many clay? If groups differ, repeat the test with less water, for too much water makes every soil sticky. Write the answer into the garden record.\n\nStep 5: Who came from where? Return to the three farmers. Sandy soil fits the groundnuts of the farmer from Kano, clay soil the wet rice field in Kebbi, loamy soil the yams from Benue. Tell the class that in every state there are several types of soil, often on one and the same farm. All wash hands.\n\nBoard summary:\nThree types of soil\nKey:\n1. Does wet soil hold together as a ball? No: sandy soil. Yes: go on.\n2. Can we roll a long thin thread? Yes: clay soil. No: loamy soil.\nSandy soil: large grains, rough, loose; water runs through fast; little plant food\nClay soil: very fine grains, sticky when wet, hard when dry; holds much water, little air\nLoamy soil: a mixture with humus; holds enough water and air; rich in plant food\nLoamy soil is best for most crops.\nThe soil of our garden is ...",
+   "evaluation": "1. Name the three types of soil.\n2. A wet soil does not hold together as a ball. Which soil is it?\n3. A soil makes a ball, but breaks when we roll a thread. Which soil is it?\n4. Which soil becomes hard and cracks when it dries?\n5. Why is loamy soil good for most crops? Give two reasons.\n6. Why must we not use too much water in the test?\nAnswers:\n1. Sandy soil, clay soil, loamy soil\n2. Sandy soil\n3. Loamy soil\n4. Clay soil\n5. Any two: it holds enough water, it has air, it has much plant food, it is easy to dig\n6. Too much water makes every soil sticky, and we get a wrong answer",
+   "conclusion": "Close the eyes: go round and put a pinch of dry sandy soil or a crumb of clay into the open hand of six pupils. They name it by feeling only. Clean hands and table.",
+   "assignment": "1. Test the soil near your home with the key. Write the answers to the two questions and the name.\n2. Draw the three types in three circles: large grains, very small grains, a mixture with dark humus.\n3. Make a key with two questions for these three fruits: orange, banana, pineapple.\nAnswers:\n3. For example: Is it long and thin? Yes: banana. No: has it leaves like a crown on top? Yes: pineapple. No: orange.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Two questions that name the soil",
+     "alt": "A key. Question 1: does the wet soil hold together as a ball? No: sandy soil. Yes: question 2: can we roll a long thin thread? No: loamy soil. Yes: clay soil."
+    }
+   ]
+  },
+  {
+   "id": "p4-agricultural-science-2-03",
+   "term": 2,
+   "week": 3,
+   "topic": "Soil Types and Enrichment",
+   "subtopic": "The right crop for each soil",
+   "minutes": 40,
+   "covers": [
+    "Soil Types and Enrichment"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. choose a fitting crop for sandy, loamy and clay soil\n2. give a reason for each choice\n3. find the mistake when a crop fails\n4. advise a farmer about soil and crop",
+   "materials": "Three tins with the three soils, a groundnut pod, a few rice grains, a piece of yam or cassava, Figure 1, chalkboard.",
+   "previous_knowledge": "Pupils can name the three types of soil with the key.",
+   "introduction": "\"Try to put on the shoes of your little brother. Then try your father's shoes. What is wrong?\" (Too small, too big.) \"A soil is like a shoe for the crop. A strong crop in the wrong soil cannot walk far. Which shoe fits whom?\"",
+   "presentation": "Step 1: What does the crop ask? Speak for three crops.\nGroundnut: \"I push my pods into the soil. It must be loose, or I cannot get in, and you cannot pull me out.\"\nRice: \"I like wet feet. I want soil that keeps the water.\"\nYam: \"My tuber grows deep and thick. I need loose, deep and rich soil that is not under water.\"\nPupils decide which tin each would like. Put the crop beside it.\n\nStep 2: Three crops at home. Draw Figure 1 on the board: groundnuts in sandy soil, yam in loamy soil, rice in clay soil under water. Then write the full list.\nSandy soil: groundnut, watermelon; with manure also cassava and sweet potato.\nLoamy soil: yam, maize, tomato, vegetables, beans, and nearly all others.\nClay soil: rice in wet fields.\nGive the reason each time. Pupils close the book and repeat one pair with its reason: \"Rice for clay soil, because clay keeps the water.\"\n\nStep 3: What went wrong? Read three short reports. Groups find the mistake.\n\"Mr Danjuma planted groundnuts in heavy clay. At harvest the pods stayed in the ground when he pulled.\" (The clay was too hard.)\n\"Mrs Ekanem planted rice on a sandy hill. After three dry days the leaves were yellow.\" (The water ran away.)\n\"Tayo planted yams beside the swamp. The tubers rotted.\" (Too much water.)\nWhat should each have done? (Another crop, another place or a better soil.)\n\nStep 4: A little arithmetic. \"A farmer has 10 plots. 4 are sandy, 5 are loamy and 1 is clay. She plants groundnuts on the sandy plots. Each gives 3 bags. How many bags is this?\" 4 × 3 = 12 bags. \"On the clay plot rice gives 8 bags. How many bags are there from both together?\" 12 + 8 = 20 bags. Ask what she could plant on the loamy plots.\n\nStep 5: Must the farmer take the soil as it is? No. A poor soil can be made better. Sandy soil learns to hold water, and clay soil becomes looser, when we mix manure or compost into it. This is called enriching the soil. It takes work and time, and we shall learn it in the coming weeks. Until then the wise farmer chooses the crop that fits.\n\nBoard summary:\nThe right crop for each soil\nSandy soil: groundnut, watermelon. Reason: loose, pods and roots get in easily; dries fast.\nLoamy soil: yam, maize, tomato, beans, vegetables. Reason: loose, rich, holds enough water.\nClay soil: rice in wet fields. Reason: holds much water.\nA crop in the wrong soil grows badly:\ngroundnut in hard clay, rice on a sandy hill, yam in a swamp.\nA farmer can\n1. choose a crop that fits the soil, or\n2. make the soil better with manure and compost.\nTo enrich the soil means to make it better and give it more plant food.",
+   "evaluation": "1. Which crop likes clay soil in a wet field?\n2. Why do groundnuts grow well in sandy soil?\n3. Name three crops for loamy soil.\n4. Why did the yams beside the swamp rot?\n5. What does it mean to enrich the soil?\n6. 3 sandy plots give 4 bags of groundnuts each, and one clay plot gives 7 bags of rice. How many bags are there altogether?\nAnswers:\n1. Rice\n2. The soil is loose, so the pods can push in and are easily pulled out\n3. Any three: yam, maize, tomato, beans, vegetables\n4. There was too much water in the soil\n5. To make it better and give it more plant food\n6. 3 × 4 = 12, 12 + 7 = 19 bags",
+   "conclusion": "Play \"Shoe shop\": a pupil comes in as a crop and says, \"I am a watermelon. Which soil fits me?\" The class answers in chorus and gives the reason.",
+   "assignment": "1. Ask a farmer or gardener, \"Which crop grows best in your soil?\" Find out which type of soil it is.\n2. Write a letter of four sentences to Mrs Ekanem and give her advice.\n3. Match: watermelon, rice, tomato with clay soil, loamy soil, sandy soil.\nAnswers:\n3. Watermelon: sandy soil. Rice: clay soil. Tomato: loamy soil.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Three crops in the soil that they like",
+     "alt": "Three pictures: groundnut in loose sandy soil with pods in the ground, yam in a heap of loamy soil with a thick tuber, rice in clay soil that stands under water."
+    }
+   ]
+  },
+  {
+   "id": "p4-agricultural-science-2-04",
+   "term": 2,
+   "week": 4,
+   "topic": "Soil Types and Enrichment",
+   "subtopic": "Topsoil and subsoil",
+   "minutes": 40,
+   "covers": [
+    "Soil Types and Enrichment"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. name the layers of the soil from top to bottom\n2. tell the difference between topsoil and subsoil\n3. explain why farmers protect the topsoil\n4. set up a fair test with beans in both soils",
+   "materials": "A soil pit, ditch or cut bank that is safe and not deeper than the knees (or two tins, one with dark topsoil and one with soil from 50 cm down, dug by an adult), a ruler or stick with marks, four planting tins, eight beans, Figure 1, soap.",
+   "previous_knowledge": "Pupils know the three types of soil and what is in soil.",
+   "introduction": "Cut a loaf of bread, or draw one on the board, from top to bottom. \"The crust looks different from the inside. If I cut the ground like bread, what shall we see?\" Collect ideas. \"Only one part of this earth bread feeds us. We shall find out which one.\"",
+   "presentation": "Step 1: Look at the cut. Go to the ditch or show the two tins. Keep away from high walls of earth, for they can fall. Pupils describe from top to bottom: colour, roots, stones. Measure the dark layer with the stick. In our example it is 20 cm deep.\n\nStep 2: Name the layers. Draw Figure 1 on the board.\nTopsoil: the upper layer, dark, loose, with humus, roots, air and many living things.\nSubsoil: below it, lighter or redder, harder, with little humus and few roots.\nBroken rock: stones, pieces of the old rock.\nSolid rock: hard; from it new soil will be made very slowly.\nPupils draw the layers in the air: hand at the chin for topsoil, at the chest for subsoil, at the hips for broken rock, at the knees for solid rock.\n\nStep 3: Compare. Put both soils on paper. Fill two columns with the class: dark or light, loose or hard, many roots or few, much plant food or little. Ask, \"In which one would you plant beans?\"\n\nStep 4: Ask the beans. A guess is not a proof, so we make a fair test. Fill two tins with topsoil and two with subsoil. Put two beans into each, 3 cm deep. All tins get the same water and the same light. Write TOP and SUB on the labels. \"What do you expect after two weeks?\" Pupils write their guess. Mostly the beans in topsoil grow greener and stronger, for at first a bean lives from its own store of food, and later it needs food from the soil. We measure every Friday.\n\nStep 5: A thin skin. If the topsoil is 20 cm deep and heavy rain washes away 1 cm in a year, how many years does it last? 20 ÷ 1 = 20 years. \"How old will you be then?\" It takes many hundred years until nature has made a few centimetres again. So farmers keep the ground covered with plants, make ridges across the slope and never sell their topsoil as sand for building. Fill any hole that you dug. Wash hands.\n\nBoard summary:\nLayers of the soil, from top to bottom\n1. Topsoil: dark, loose, much humus, many roots and living things. It feeds our crops.\n2. Subsoil: lighter or redder, harder, little humus, few roots.\n3. Broken rock\n4. Solid rock\nOur fair test: the same beans, water and light, but two different soils, TOP and SUB.\nTopsoil is thin and is made very slowly.\nWe protect it:\nkeep it covered with plants\nmake ridges across the slope\ndo not carry it away",
+   "evaluation": "1. Write the four layers from top to bottom.\n2. Which layer has the most humus?\n3. Name two differences between topsoil and subsoil.\n4. In our test, what is different in the tins, and what is the same?\n5. Topsoil is 15 cm deep, and 3 cm are washed away each year. After how many years is it gone?\n6. Name one way to protect topsoil.\nAnswers:\n1. Topsoil, subsoil, broken rock, solid rock\n2. Topsoil\n3. Any two: dark or lighter, loose or harder, much or little humus, many or few roots\n4. The soil is different. The beans, the water and the light are the same.\n5. 15 ÷ 3 = 5 years\n6. For example: keep it covered with plants, or make ridges across the slope",
+   "conclusion": "Show the layers with the hands from chin to knees once more. A pupil asks, \"Where do the roots of maize look for food?\" All touch the chin: \"In the topsoil!\"",
+   "assignment": "1. Draw the four layers. Colour or shade them and write the names.\n2. Look at a ditch, a well edge or a road cut from a safe distance. Draw the layers that you can see. Do not climb on it.\n3. Explain in three sentences why it is bad to sell the topsoil of a farm.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "The ground cut open",
+     "alt": "Four layers from top to bottom: dark topsoil, 20 cm deep, with roots and worms; lighter subsoil with few roots; broken rock; solid rock."
+    }
+   ],
+   "care": "Read this first: Do not take pupils to deep pits, wells or steep banks of earth, because the edge can fall. If there is no shallow cut, use the two tins with soil."
+  },
+  {
+   "id": "p4-agricultural-science-2-05",
+   "term": 2,
+   "week": 5,
+   "topic": "Soil Types and Enrichment",
+   "subtopic": "Helpers in the soil",
+   "minutes": 40,
+   "covers": [
+    "Soil Types and Enrichment"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. name five helpers that live in the soil\n2. tell how earthworms make soil better\n3. build a worm jar and observe it\n4. name actions that kill the helpers and actions that protect them",
+   "materials": "A large clear jar or cut bottle, light sand and dark soil, dry leaves, a little water, three or four earthworms if there are any, dark paper, a cloth with holes as a lid, Figure 1, soap.",
+   "previous_knowledge": "Pupils found small animals in the soil and know that topsoil has humus.",
+   "introduction": "Riddle: \"I am a farmer without hands. My plough is my mouth. I have no eyes and no legs, and I work at night. When it rains, I come out. Who am I?\" (The earthworm.) \"Today we thank a worker who never asks for money.\"",
+   "presentation": "Step 1: Who lives down there? Write the helpers and their work.\nEarthworms eat soil and dead leaves, make tunnels and leave rich little heaps.\nBeetles, millipedes and woodlice break dead leaves into small pieces.\nTermites and ants carry bits of plants down and open the soil. (Some termites also eat our maize and our roof. They are helpers and pests at the same time.)\nFungi, such as mushrooms, rot wood and leaves.\nBacteria are so small that nobody can see them with the naked eye. They finish the work and make plant food.\n\nStep 2: From leaf to plant food. Draw Figure 1 on the board and let the class read the circle. A leaf falls. Small animals chew it. Fungi and bacteria rot it to humus. Roots take up the plant food, and new leaves grow. Ask, \"Where is the beginning of the circle?\" (Anywhere; it goes round and round.) \"What happens if we take all the leaves away and burn them?\" (The circle breaks.)\n\nStep 3: The worm jar. Build it in front of the class. Put layers of dark soil and light sand into the jar, each as high as two fingers. Make it moist, not wet. Lay the worms on top and cover them with dry leaves. Put dark paper round the jar and the cloth on top, and keep it in the shade. \"Worms do not like light. That is why they get a paper house.\" After a week take off the paper. The layers are mixed, tunnels can be seen, and some leaves have been pulled down. If you have no worms, let pupils look for worm heaps on moist ground in the morning.\n\nStep 4: Friend or enemy of the helpers? Pupils show thumb up or down.\nLeaving dry leaves on the bed (up). Burning the field every year (down). Mixing old manure into the soil (up). Pouring engine oil on the ground (down). Letting trees shade part of the farm (up). Using more poison than needed (down).\n\nStep 5: Count and respect. A class dug out one square step of soil in two places and counted worms: under the mango tree 14, on the burnt football corner 2. How many more under the tree? 14 − 2 = 12. Why? (Leaves, shade and moisture.) Handle worms softly with wet hands and put them back into the garden after the week. At the end all wash their hands with soap.\n\nBoard summary:\nHelpers in the soil\nEarthworms: make tunnels, mix the soil, leave rich heaps\nBeetles and millipedes: break dead leaves into pieces\nTermites and ants: carry plant bits, open the soil\nFungi and bacteria: rot leaves to humus\nThe circle: leaf falls, animals chew it, it rots to humus, roots take up plant food, new leaves grow.\nTunnels bring air and water to the roots.\nWe protect the helpers: leave leaves on the ground, use old manure, keep shade.\nWe harm them with fire, oil and too much poison.",
+   "evaluation": "1. Name three helpers that live in the soil.\n2. How do earthworms help plants? Give two ways.\n3. What do fungi and bacteria do with dead leaves?\n4. Why do we put dark paper round the worm jar?\n5. Under a tree there are 11 worms, on bare ground 3. How many more are under the tree?\n6. Name two actions that harm the helpers.\nAnswers:\n1. Any three: earthworms, beetles, millipedes, termites, ants, fungi, bacteria\n2. Any two: their tunnels bring air and water, they mix the soil, their heaps are rich in plant food\n3. They rot them to humus\n4. Worms do not like light\n5. 11 − 3 = 8\n6. Any two: burning, pouring oil on the ground, using too much poison",
+   "conclusion": "Pupils become the circle: one is the leaf, some are the animals, others the humus, the root and the new leaf. They stand in a ring, and each says one sentence.",
+   "assignment": "1. Look for worm heaps, ant nests or mushrooms near your home. Draw what you see and do not touch mushrooms.\n2. Write a thank-you letter of five sentences to an earthworm.\n3. Put in the right order: humus, new leaves grow, leaf falls, roots take up plant food, small animals chew the leaf.\nAnswers:\n3. Leaf falls, small animals chew the leaf, humus, roots take up plant food, new leaves grow",
+   "figures": [
+    {
+     "n": 1,
+     "title": "The circle of plant food",
+     "alt": "A ring of five boxes with arrows: a leaf falls, small animals chew it, fungi and bacteria rot it to humus, roots take up plant food, new leaves grow."
+    }
+   ],
+   "care": "Read this first: Handle worms gently with wet hands and set them free after the week. Pupils do not touch termites, unknown insects or mushrooms. Wash hands with soap."
+  },
+  {
+   "id": "p4-agricultural-science-2-06",
+   "term": 2,
+   "week": 6,
+   "topic": "Soil Types and Enrichment",
+   "subtopic": "How a good soil becomes poor",
+   "minutes": 40,
+   "covers": [
+    "Soil Types and Enrichment"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. name five ways in which soil loses its plant food\n2. use the picture of a savings box to explain tired soil\n3. calculate how much plant food is left after some harvests\n4. recognise signs of poor soil",
+   "materials": "A cup or tin as savings box, 20 beans or bottle tops as plant food, Figure 1, a yellow and a green leaf, chalkboard.",
+   "previous_knowledge": "Pupils know that plants take food from the topsoil and that helpers in the soil make humus.",
+   "introduction": "Tell the story: \"Grandfather's field gave 20 bags of maize. When Father was young, it gave 15 bags. Last year it gave 8. The rain was the same. The seed was the same. Father says, 'The field is tired.' Can a field be tired?\" Pupils tell what they think.",
+   "presentation": "Step 1: The savings box. The soil is like a savings box full of plant food. Put 20 bottle tops into the tin and count them aloud. Each harvest takes 4 out, because the plants carry the food away with them. One pupil takes out 4 each time while the class says, \"First harvest, second harvest ...\" 20 − 4 = 16, 16 − 4 = 12, 12 − 4 = 8. After three harvests 8 are left. \"After how many harvests is the box empty?\" 20 ÷ 4 = 5. Now the field is tired.\n\nStep 2: And if we put something in? Fill the box again. After each harvest the farmer puts back 3 with manure. What is left after one harvest? 20 − 4 + 3 = 19. After three? 19, 18, 17. Draw Figure 1 on the board and let pupils compare the two rows of numbers: 16, 12, 8 without manure and 19, 18, 17 with manure. \"Which farmer sleeps better?\"\n\nStep 3: Five thieves of plant food. Write each one and let pupils give an example.\n1. The same crop on the same field year after year.\n2. Rain and wind that carry away bare topsoil.\n3. Bush fires that burn leaves and humus.\n4. Animals that eat every plant, so that the ground is bare.\n5. Heavy feet and wheels that press the soil hard, so that air and water cannot get in.\nOil, plastic and poison also spoil the soil.\n\nStep 4: Look like a doctor. Signs of poor soil are small plants, yellow leaves, thin cobs, few worms, a pale colour, a hard surface. But careful: yellow leaves can also come from too much water, too little water or an illness. \"So the doctor looks at several signs before he speaks.\" Show the two leaves.\n\nStep 5: Detective walk. The class walks once round the yard and looks for the thieves: a bare slope, a trodden path, a burnt place, a place with much waste. Pupils name the thief and one help: plant grass on the slope, make one path instead of three, do not burn leaves, but gather them for the garden. Write the best idea into the garden record. Wash hands if soil or waste was touched.\n\nBoard summary:\nHow soil becomes poor\nThe soil is like a savings box of plant food.\nWithout manure: 20, 16, 12, 8. Each harvest takes 4.\nWith manure: 20, 19, 18, 17. Each harvest takes 4, manure gives back 3.\nFive thieves of plant food:\n1. the same crop every year\n2. rain and wind on bare soil\n3. bush fires\n4. animals that eat the ground bare\n5. heavy feet and wheels\nSigns of poor soil: small plants, yellow leaves, thin cobs, few worms, hard surface.\nWhat we take out, we must put back.",
+   "evaluation": "1. Why does a field become tired?\n2. Name three thieves of plant food.\n3. A soil has 30 parts of plant food. Each harvest takes 5. How much is left after 4 harvests?\n4. In the same soil manure gives back 4 after each harvest. How much is left after 4 harvests?\n5. Name two signs of poor soil.\n6. Why does a bush fire make the soil poor?\nAnswers:\n1. Each harvest takes plant food away, and nobody puts it back\n2. Any three: the same crop every year, rain and wind on bare soil, bush fires, animals that eat the ground bare, heavy feet and wheels\n3. 4 × 5 = 20, 30 − 20 = 10\n4. It loses 5 − 4 = 1 each time, 30 − 4 = 26\n5. Any two: small plants, yellow leaves, thin cobs, few worms, hard surface\n6. It burns the leaves and the humus",
+   "conclusion": "Return to the story of the three bags. Pupils give Father one piece of advice each. Write the best on the board: \"Put back what you take.\"",
+   "assignment": "1. Look at two places with plants, one with strong green plants and one with weak plants. Write what may be the reason.\n2. Draw your own savings box of plant food. Draw two arrows that go out and two arrows that go in, and write words on them.\n3. A box has 24 parts. Each harvest takes 6. After how many harvests is it empty?\nAnswers:\n3. 24 ÷ 6 = 4 harvests",
+   "figures": [
+    {
+     "n": 1,
+     "title": "The savings box of plant food",
+     "alt": "A bar chart. Without manure the plant food falls from 20 to 16, 12 and 8 after three harvests. With manure it is 20, 19, 18 and 17."
+    }
+   ]
+  },
+  {
+   "id": "p4-agricultural-science-2-07",
+   "term": 2,
+   "week": 7,
+   "topic": "Soil Types and Enrichment",
+   "subtopic": "Animal manure: old gold for the soil",
+   "minutes": 40,
+   "covers": [
+    "Soil Types and Enrichment"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. say what animal manure is and name four kinds\n2. explain why fresh manure must first rot\n3. describe how manure is mixed into the soil\n4. measure manure for a garden and work safely with it",
+   "materials": "A tin with old, dry, rotted manure without smell, a spade or strong stick, a measuring tin, Figure 1, soap and water; old gloves or bags for the hands.",
+   "previous_knowledge": "Pupils know that harvests take plant food out of the soil and that we must put it back.",
+   "introduction": "Tell the story: \"Two sisters planted pepper. Rakiya heard that dung is good, and she put fresh hen droppings round her plants the same morning. After three days the leaves were brown. Her sister Sadiya used a brown crumbly thing that did not smell at all, and her pepper grew like a tree. What was it?\" (Droppings too, but old and rotted.)",
+   "presentation": "Step 1: What is manure? Animal manure is the dung and droppings of farm animals, often mixed with straw or grass from the pen. It feeds the soil. Kinds: cow dung, goat and sheep droppings, poultry droppings, rabbit droppings. Poultry droppings are the strongest, so we need less of them.\n\nStep 2: Fresh or old? Fresh manure is hot and strong. It can burn roots, it smells, it brings flies, and it has germs that make people ill. So the farmer piles it up in the shade, covers it and leaves it for about two to three months. Then it is dark and crumbly, it does not smell any more and is safe for plants. Draw Figure 1 on the board. It shows the way from the pen to the bed: collect, pile up and cover, wait, mix in, plant.\n\nStep 3: What does it do for our three soils? Sandy soil holds more water and food. Clay soil becomes looser and gets air. Loamy soil stays rich. Ask, \"Which other helpers are glad?\" (Earthworms.) Manure works slowly, but for a long time.\n\nStep 4: Use it in the garden. Work with old, rotted manure only. One measure: 2 tins of manure for one square metre. Ask, \"Our bed is 1 m wide and 4 m long. How many tins do we need?\" 4 square metres, 4 × 2 = 8 tins. Spread it evenly, mix it into the upper soil as deep as a hand is long, and wait two weeks before planting. For a sack that is already planted: one handful, a hand's width away from the stem, covered with soil.\n\nStep 5: Safe and clean. Say the rules and let pupils repeat them. We never touch fresh dung with bare hands. We use a spade, a stick, gloves or a bag. We do not put manure on leaves that we want to eat soon. We keep food and drinks away. A pupil with an open wound watches and writes the record. Afterwards all wash hands and arms with soap and clean the tools. Vegetables are washed well before we eat them.\n\nBoard summary:\nAnimal manure\nManure is the dung and droppings of farm animals, often mixed with straw.\nKinds: cow dung, goat and sheep droppings, poultry droppings, rabbit droppings.\nFresh manure burns roots and has germs.\nOld manure (two to three months) is dark, crumbly and does not smell.\nThe way: collect, pile up and cover, wait, mix in, plant after two weeks.\nOur measure: 2 tins for 1 square metre\nBed of 4 square metres: 4 × 2 = 8 tins\nRules: no bare hands on fresh dung, no manure on leaves that we eat, wash hands with soap.",
+   "evaluation": "1. What is animal manure?\n2. Name three kinds of manure.\n3. Why must fresh manure rot before we use it? Give two reasons.\n4. How do we know that manure is old enough?\n5. How many tins of manure do we need for 6 square metres?\n6. What do we do after working with manure?\nAnswers:\n1. The dung and droppings of farm animals, often mixed with straw\n2. Any three: cow dung, goat and sheep droppings, poultry droppings, rabbit droppings\n3. Any two: it burns roots, it has germs, it smells and brings flies\n4. It is dark and crumbly and does not smell any more\n5. 6 × 2 = 12 tins\n6. We wash our hands and arms with soap and clean the tools",
+   "conclusion": "Pupils write a short message for Rakiya: what she did wrong and how she can do it next time. Two are read aloud.",
+   "assignment": "1. Ask somebody who keeps animals, \"What do you do with the dung?\" Write the answer in two or three sentences.\n2. Draw the way from the pen to the bed in four pictures.\n3. A bag holds 10 tins of manure. A garden has 3 beds of 5 square metres each. How many tins and how many bags are needed?\nAnswers:\n3. 3 × 5 = 15 square metres, 15 × 2 = 30 tins, 30 ÷ 10 = 3 bags",
+   "figures": [
+    {
+     "n": 1,
+     "title": "The way of manure from the pen to the bed",
+     "alt": "Five pictures: collect the dung, pile it up and cover it with grass, wait two to three months, mix it into the soil with a fork, plant after two weeks."
+    }
+   ],
+   "care": "Read this first: Use only old, rotted manure. Pupils with open wounds do not touch soil or manure. Everybody washes hands and arms with soap afterwards."
+  },
+  {
+   "id": "p4-agricultural-science-2-08",
+   "term": 2,
+   "week": 8,
+   "topic": "Soil Types and Enrichment",
+   "subtopic": "Compost in a sack",
+   "minutes": 40,
+   "covers": [
+    "Soil Types and Enrichment"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. say what compost is\n2. sort waste into what rots and what does not rot\n3. make a compost sack with layers\n4. keep a record until the compost is ready",
+   "materials": "An old rice sack, dry leaves or grass, green leaves and vegetable peelings, some old manure or garden soil, water in a can with small holes, a strong stick, two flat stones or bricks, labels, Figure 1, soap.",
+   "previous_knowledge": "Pupils know animal manure. In Primary 3 they learned that compost is made in a heap. They know that fungi and bacteria rot dead leaves.",
+   "introduction": "Empty a small bag of clean waste on a sheet: banana peel, dry leaf, plastic bottle, eggshell, tin lid, maize husk, sweet paper. \"If I bury all this today, which things will I find again when you leave secondary school?\" Pupils point. (Plastic and tin.) \"The rest turns into food for our garden, without money and even without a field.\"",
+   "presentation": "Step 1: What is compost? Compost is plant food made from rotted leaves, peelings and other plant waste. It looks like dark crumbly soil. People without animals can make it. A sack is good for a school or a house with little room.\n\nStep 2: Sort. Two groups sort the waste. Into the sack: leaves, grass, husks, peelings, crushed eggshells, a little cold ash. Not into the sack: plastic, glass, metal, batteries, meat, bones, oil and cooked food (they smell and bring rats), dung of dogs and cats, sick plants, weeds with seeds. Use gloves or a bag when you touch waste.\n\nStep 3: Layers. Draw Figure 1 on the board, then build it.\n1. Set the sack on two stones in the shade. Water must be able to run out below. A thick plastic sack gets some holes (teacher).\n2. First a layer of thin sticks, so that air comes in.\n3. Dry brown leaves, a hand high.\n4. Green leaves and peelings, half a hand high.\n5. A thin layer of old manure or garden soil. It brings the tiny helpers.\n6. Sprinkle water until it is moist like a cloth that has been pressed out.\nRepeat brown, green and soil until the sack is nearly full. Tie it loosely and label it with the date.\n\nStep 4: Care. Once a week two pupils turn the material with the stick or roll the sack, for the helpers need air. Feel it: if it is dry, add water; if it is wet and smells bad, add dry leaves and leave it open for a while. After some days it becomes warm inside. This is a good sign: the helpers are at work. After about two to three months it is dark, crumbly and smells like the ground after rain. Now it is ready.\n\nStep 5: How much shall we get? The material shrinks to about half. A sack that was filled 80 cm high will be about 80 ÷ 2 = 40 cm high. \"Is something lost?\" (No, water and gas have gone out, and the good part stays.) Write the first record: date, height, what we put in. Finish with washing hands with soap.\n\nBoard summary:\nCompost in a sack\nCompost is plant food made from rotted plant waste.\nInto the sack: leaves, grass, peelings, husks, crushed eggshells\nNot into the sack: plastic, glass, metal, meat, oil, sick plants\nLayers: 1. thin sticks 2. brown leaves 3. green leaves and peelings 4. old manure or soil. Water a little and repeat.\nCare: turn it once a week, keep it moist like a pressed cloth, keep it in the shade.\nReady after about two to three months: dark, crumbly, smells like fresh soil.\nThe heap shrinks to about half: 80 cm becomes about 40 cm.",
+   "evaluation": "1. What is compost?\n2. Name three things that go into a compost sack.\n3. Why do we not put plastic into it?\n4. Why do we turn the compost once a week?\n5. The compost is wet and smells bad. What do you do?\n6. A sack was filled 60 cm high. About how high is the ready compost?\nAnswers:\n1. Plant food made from rotted plant waste\n2. Any three: leaves, grass, peelings, husks, crushed eggshells\n3. Plastic does not rot\n4. The tiny helpers need air\n5. Add dry leaves and leave it open for a while, so that air gets in\n6. 60 ÷ 2 = about 30 cm",
+   "conclusion": "The class chooses compost keepers for the next four weeks, two pupils for each week, and writes their names beside the record. Say together: \"Brown, green, soil, water, air.\"",
+   "assignment": "1. For two days collect the peelings at home that would be good for compost. Count or weigh them.\n2. Sort into rots and does not rot: orange peel, bottle top, maize husk, nylon bag, dry leaf, broken glass.\n3. Draw the compost sack and label four layers.\nAnswers:\n2. Rots: orange peel, maize husk, dry leaf. Does not rot: bottle top, nylon bag, broken glass.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "A compost sack cut open",
+     "alt": "A sack on two flat stones. From the bottom: thin sticks, brown dry leaves, green leaves and peelings, old manure or soil, and then the last three layers again."
+    }
+   ],
+   "care": "Read this first: Sort the waste yourself first and take out glass and sharp tins. Pupils use gloves or a bag, and nobody stirs the compost with bare hands."
+  },
+  {
+   "id": "p4-agricultural-science-2-09",
+   "term": 2,
+   "week": 9,
+   "topic": "Soil Types and Enrichment",
+   "subtopic": "Beans, changing crops and rest",
+   "minutes": 40,
+   "covers": [
+    "Soil Types and Enrichment"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. explain how beans and groundnuts help the soil\n2. describe crop rotation with three plots\n3. say what fallow means\n4. plan the crops of a small farm for three years",
+   "materials": "A bean or groundnut plant pulled up carefully with its roots, three sheets of paper as plots, word cards MAIZE, BEANS, CASSAVA (three of each), Figure 1, chalkboard.",
+   "previous_knowledge": "Pupils know manure and compost, and they know that the same crop every year makes the soil tired.",
+   "introduction": "Pull the bean plant out of a bag and pass it round. \"Look at the roots. Somebody has hung small balls on them. Are they eggs? Are they an illness?\" Pupils guess. \"They are little kitchens. In them food for the soil is cooked.\"",
+   "presentation": "Step 1: The kitchens on the roots. Draw Figure 1 on the board. The small balls on the roots of beans, groundnuts and soya beans are called nodules. In them live bacteria. They take a gas from the air, nitrogen, and turn it into plant food. The bean uses it, and a part stays in the soil when the roots rot. So we eat the beans and leave the roots in the ground. Plants of this family are called legumes.\n\nStep 2: Changing crops. Maize takes much food from the upper soil. Cassava looks for food deeper down. Beans give some back. If they change places every year, the soil does not get tired so quickly, and insects and diseases of one crop do not find their food again next year. Growing different crops on the same plot in a planned order is called crop rotation.\n\nStep 3: Play the rotation. Lay three sheets on the floor as plots A, B and C. Draw Figure 2 on the board. Year 1: A maize, B beans, C cassava. Year 2: every crop moves on, so A beans, B cassava, C maize. Year 3: A cassava, B maize, C beans. Pupils lay the cards and read across each plot. \"What will stand on plot A in year 4?\" (Maize again.) \"Does the family have all three foods each year?\" (Yes, because each year each crop stands on one plot.)\n\nStep 4: Rest. Long ago, when there was much land, a family used a field for a few years and then let the bush grow on it. This rest is called fallow. Leaves fell, roots rotted, and the soil became rich again. Today many families have little land and cannot let it rest for long. So they need rotation, beans, manure and compost even more. A blanket of low plants, such as melon or beans, between the tall crops also protects the ground from sun and rain. Ask, \"What does a blanket do for you?\"\n\nStep 5: Plan for Farmer Bisi. She has 3 plots and wants groundnuts, maize and yams. Groups make a plan for three years and check two rules: no crop stands twice on the same plot, and each year all three crops are grown. One right answer: plot A yam, groundnuts, maize; plot B groundnuts, maize, yam; plot C maize, yam, groundnuts. Wash hands after touching the roots.\n\nBoard summary:\nBeans, changing crops and rest\nLegumes: beans, groundnuts, soya beans. Small balls on their roots, the nodules, make plant food.\nWe harvest the beans and leave the roots in the soil.\nCrop rotation: different crops on the same plot in a planned order.\nPlot A: year 1 maize, year 2 beans, year 3 cassava\nPlot B: beans, cassava, maize\nPlot C: cassava, maize, beans\nFallow: the field rests, and plants grow on it by themselves.\nLow plants cover the soil like a blanket.\nAll this keeps the soil rich without buying anything.",
+   "evaluation": "1. What do we call the small balls on the roots of beans?\n2. How do beans help the soil?\n3. What is crop rotation?\n4. Plot A had maize this year. Which crop would be good for the soil next year, maize or beans? Why?\n5. What does fallow mean?\n6. Why can many families today not let their land rest for a long time?\nAnswers:\n1. Nodules\n2. The bacteria in their nodules make plant food from the air, and a part stays in the soil\n3. Growing different crops on the same plot in a planned order\n4. Beans, because they give plant food back and insects of the maize do not find their food again\n5. The field rests, and plants grow on it by themselves\n6. They have only little land",
+   "conclusion": "Three pupils stand on the paper plots as maize, beans and cassava. Clap for each new year: they move on in the right order. After three claps each has been everywhere.",
+   "assignment": "1. Draw the three plots with their crops for three years. Use small pictures.\n2. Pull up one bean plant or legume weed, if you are allowed to. Look for nodules and draw them.\n3. Correct the plan: Plot A: maize, maize, maize. Plot B: beans, cassava, beans. Make a good rotation of three crops for each plot.\nAnswers:\n3. For example: Plot A: maize, beans, cassava. Plot B: beans, cassava, maize.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "A bean plant with its little kitchens",
+     "alt": "A bean plant pulled up. On its side roots sit small round balls, the nodules."
+    },
+    {
+     "n": 2,
+     "title": "Crop rotation on three plots",
+     "alt": "A table. Year 1: plot A maize, B beans, C cassava. Year 2: beans, cassava, maize. Year 3: cassava, maize, beans."
+    }
+   ]
+  },
+  {
+   "id": "p4-agricultural-science-2-10",
+   "term": 2,
+   "week": 10,
+   "topic": "Soil Types and Enrichment",
+   "subtopic": "Fertilizer from the bag; the soil doctor decides",
+   "minutes": 40,
+   "covers": [
+    "Soil Types and Enrichment"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. say what fertilizer is\n2. compare fertilizer with manure and compost\n3. choose a treatment for four sick soils\n4. state five safety rules for fertilizer",
+   "materials": "A clean picture or drawing of a fertilizer bag (no real fertilizer in the hands of pupils), Figure 1, four case cards, a white cloth or shirt for the \"soil doctor\", chalkboard.",
+   "previous_knowledge": "Pupils know manure, compost, beans and rotation as ways to enrich soil.",
+   "introduction": "Put on the white shirt. \"Good morning, I am the soil doctor. My waiting room is full. Here is a sandy soil that is always thirsty. There sits a clay soil that cannot breathe. The third one is only skin and bone. Can you help me? But first you must know all my medicines.\"",
+   "presentation": "Step 1: The new medicine. Fertilizer is plant food that is made in a factory. It comes as small grains or powder in bags. Farmers put a small amount beside the plants, and rain or water carries it to the roots. Plants grow greener within a short time.\n\nStep 2: Compare. Draw Figure 1 on the board and go through the lines. Where does it come from? How fast does it work? What does it do to the soil itself? What does it cost? Bring out: manure and compost work slowly, but make the soil loose and dark and help it to hold water. Fertilizer works fast, but it feeds only the plant and costs money. Too much of it burns plants and spoils streams and wells. Many farmers use compost for the soil and a little fertilizer for the plant.\n\nStep 3: The doctor's hour. Four pupils come as soils with their cards. The class gives a name to the trouble and chooses the treatment.\n\"I am sandy. You water me in the morning, and at noon I am dry.\" (Mix in compost or old manure.)\n\"I am clay. I crack in the sun, and roots cannot get into me.\" (Mix in compost, do not walk on me.)\n\"I carried maize for eight years. My last cobs were as long as a finger.\" (Beans next, then rotation, and manure.)\n\"I lie on a slope. Each rain takes a piece of me.\" (Cover me with plants, make ridges across the slope.)\nFor each answer the pupil says, \"Thank you, doctor\", or asks, \"Why?\"\n\nStep 4: Danger in the bag. Fertilizer can look like salt or sugar, but it is poison if we eat it. Five rules: 1. Only adults handle it. 2. It stays in its own closed bag, far from food, water and children. 3. Never use the empty bag for food. 4. Do not throw it into streams. 5. Whoever has touched it washes hands with soap. If a child has swallowed some, an adult takes the child to the clinic at once with the bag.\n\nStep 5: Look at our own garden. Go out for five minutes. How are the bean tins TOP and SUB from week 4? How warm is the compost sack? Which treatment does our garden need next? The class decides and writes it into the record. All wash hands.\n\nBoard summary:\nWays to enrich the soil\nManure and compost: from animals and plants; work slowly; make the soil better; cost little\nFertilizer: from a factory; works fast; feeds only the plant; costs money\nBeans and rotation: keep the soil from getting tired\nThe soil doctor:\nsandy and dry: compost or old manure\nhard clay: compost, do not step on it\ntired field: beans, rotation, manure\nslope: plants and ridges across the slope\nSafety: only adults handle fertilizer. Keep it in its bag, away from food. Never use the bag for food. Wash hands.",
+   "evaluation": "1. What is fertilizer?\n2. Give one good point and one bad point of fertilizer.\n3. Which treatment helps a sandy soil that dries quickly?\n4. A field has carried only maize for many years. What would you plant next, and why?\n5. Name three safety rules for fertilizer.\n6. Why must a fertilizer bag never be used for rice or garri?\nAnswers:\n1. Plant food that is made in a factory\n2. Good: it works fast. Bad: it costs money, or too much burns plants, or it does not make the soil better.\n3. Mixing in compost or old manure\n4. Beans or groundnuts, because they give plant food back to the soil\n5. Any three: only adults handle it, keep it in its own closed bag, keep it away from food and children, never use the bag for food, do not throw it into streams, wash hands\n6. Some fertilizer stays in the bag, and it is poison if we eat it",
+   "conclusion": "Take off the white shirt and hand it to a pupil: \"You are the doctor now. What is the most important sentence of this term?\" (Put back what you take out of the soil.)",
+   "assignment": "1. Make a poster \"Feed the soil\" with three pictures and three short sentences.\n2. Write the advice of the soil doctor for the soil near your home.\n3. Manure or fertilizer? (a) works fast (b) makes sandy soil hold water (c) is made in a factory (d) must rot for two to three months\nAnswers:\n3. (a) fertilizer (b) manure (c) fertilizer (d) manure",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Manure and fertilizer compared",
+     "alt": "A table that compares manure and compost with fertilizer in five lines: where it comes from, how fast it works, what it does to the soil, cost and danger."
+    }
+   ],
+   "care": "Read this first: Do not bring real fertilizer into the class. If a child has swallowed some, go to the nearest clinic at once and take the bag along."
+  },
+  {
+   "id": "p4-agricultural-science-3-01",
+   "term": 3,
+   "week": 1,
+   "topic": "Agricultural Tools and Equipment",
+   "subtopic": "Tool, equipment or machine?",
+   "minutes": 40,
+   "covers": [
+    "Agricultural Tools and Equipment"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. say what a farm tool is\n2. tell the difference between a tool, equipment and a machine\n3. put twelve farm things into three groups\n4. explain why we use tools",
+   "materials": "A hoe, a watering can or rake, a small trowel or an old spoon, picture or word cards, two trays with hard soil, a blunt stick, Figure 1, chalkboard.",
+   "previous_knowledge": "Pupils have worked in the garden with sacks and tins. They know that farm work can be done by hand, with animals or with a tractor.",
+   "introduction": "Two volunteers get a tray with hard soil. One may use only the fingers (stop after a few seconds, so that no nail breaks), the other has an old spoon. Who has the deeper hole after half a minute? \"What made the difference?\" (The spoon.) \"A spoon is a tiny spade. This term we visit the family of tools.\"",
+   "presentation": "Step 1: Why tools? A tool makes our hand stronger, longer, sharper or faster. Pupils find examples: the hoe makes the hand harder, the rake gives it many fingers, the long hook makes the arm longer, the cutlass gives it an edge. Work with the right tool is quicker, better and less tiring.\n\nStep 2: Three words. Explain and show.\nA farm tool is a simple thing that we hold in the hand and move with our own strength: hoe, cutlass, rake.\nFarm equipment is what we set up or use for a special job on the farm: a feeding trough for hens, a drinker, a sprayer, a fishing net, a water tank.\nA farm machine has moving parts and saves much time. Most machines get their power from an engine or a motor: tractor, planter, harvester, grinding mill.\nSay that people sometimes use the word equipment for all three together.\n\nStep 3: Sort. Draw Figure 1 on the board with empty columns. Pupils bring the cards: hoe, spade, sickle, rake, trough, drinker, sprayer, net, tractor, harvester, milling machine, water pump with engine. The class answers with \"tool\", \"equipment\" or \"machine\" and with one reason. If somebody has another good reason, write a question mark and talk about it.\n\nStep 4: The right one for the job. Read and let pupils choose. \"I want to weed between two rows of pepper.\" (Hoe, not a tractor.) \"I want to dig a field as large as six football fields before the rain comes.\" (Tractor.) \"I want to give water to 50 hens.\" (Drinkers.) \"I want to cut one bunch of vegetables.\" (Small knife, used by an adult or under the eye of an adult.) Rule: not the biggest tool is the best, but the right one.\n\nStep 5: Tools with a home language. Ask for the name of the hoe, the cutlass and the basket in the languages that pupils speak. Write some of them on the board. Point out that each area has its own shape of hoe, because the soils and crops differ. Small wide hoes are good for light sandy soil, large strong ones for heaps of yam.\n\nBoard summary:\nTool, equipment, machine\nA tool makes our hand stronger, longer, sharper or faster.\nFarm tool: simple, held in the hand, moved by our own strength. Hoe, cutlass, rake, spade.\nFarm equipment: set up or used for a special job. Trough, drinker, sprayer, fishing net.\nFarm machine: has moving parts, mostly an engine, saves much time. Tractor, harvester, milling machine.\nWe choose the tool that fits the work. The biggest is not always the best.\nWeeding between pepper: hoe\nLarge field: tractor\nWater for hens: drinker",
+   "evaluation": "1. What is a farm tool?\n2. Give two examples of farm equipment.\n3. What is the difference between a hoe and a tractor?\n4. Put into the right group: rake, harvester, drinker.\n5. Why do we use tools? Give two reasons.\n6. Which is better for a garden bed of one metre, a hoe or a tractor? Why?\nAnswers:\n1. A simple thing that we hold in the hand and move with our own strength for farm work\n2. For example a feeding trough and a sprayer\n3. We move a hoe with our own strength. A tractor is a machine with an engine.\n4. Rake: tool. Harvester: machine. Drinker: equipment.\n5. Any two: work is quicker, better, less tiring; tools make the hand stronger, longer or sharper\n6. A hoe. The bed is small, and a tractor cannot turn there.",
+   "conclusion": "Pupils act a tool, a piece of equipment or a machine without words. The class first says the group and then the name.",
+   "assignment": "1. Look at home for five tools of any kind. Write what each makes better: stronger, longer, sharper or faster.\n2. Draw one tool, one piece of equipment and one machine from the farm.\n3. Complete: (a) A ... gives our hand many iron fingers. (b) A ... carries water softly to the plants. (c) A ... pulls the plough on a large field.\nAnswers:\n3. (a) rake (b) watering can (c) tractor (or: pair of oxen)",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Tools, equipment and machines",
+     "alt": "Three columns with four pictures each. Tools: hoe, rake, spade, sickle. Equipment: trough, drinker, sprayer, fishing net. Machines: tractor, harvester, milling machine, water pump."
+    }
+   ]
+  },
+  {
+   "id": "p4-agricultural-science-3-02",
+   "term": 3,
+   "week": 2,
+   "topic": "Agricultural Tools and Equipment",
+   "subtopic": "Tools for cutting and clearing",
+   "minutes": 40,
+   "covers": [
+    "Agricultural Tools and Equipment"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. name four cutting tools and their uses\n2. name the parts of a cutlass\n3. choose the right cutting tool for a job\n4. say why children do not use sharp tools alone",
+   "materials": "A cutlass, a sickle and shears if there are any (kept and shown by the teacher only), a cutlass cut out of cardboard for pupils, Figure 1, chalkboard.",
+   "previous_knowledge": "Pupils know what a farm tool is.",
+   "introduction": "Show some stalks of grass, a branch as thick as an arm and a hedge twig, or draw them. \"Three things must be cut. If I take the axe for the grass, what will people say?\" (They will laugh.) \"If I take scissors for the branch?\" (I shall still be there tomorrow.) \"Every cut has its tool.\"",
+   "presentation": "Step 1: Meet the family. Draw Figure 1 on the board. Hold up the real tools yourself, one after the other, and lay them back behind your table.\nCutlass: long flat blade with a short handle. It cuts grass and small bushes, harvests maize stalks and peels sticks.\nSickle: blade like a new moon, sharp on the inner side. It cuts rice, millet and grass for animals.\nAxe: heavy head with a sharp edge on a strong handle. It fells trees and splits firewood.\nShears: two blades that cut like big scissors. They trim hedges and flowers.\nPupils repeat the name and draw the shape in the air.\n\nStep 2: Parts of a cutlass. Draw Figure 2 on the board and use the cardboard cutlass. Pupils come and touch: the handle is held; the blade is the long flat iron; the cutting edge is sharp; the back is thick and blunt; the rivets hold the handle and the blade together. \"Which part do I look at first before work?\" (The handle and rivets: they must not shake.)\n\nStep 3: Which tool? Pupils answer with the name and the reason. Rice is ripe. (Sickle: it cuts many stalks in one pull.) A dead tree leans over the path. (Axe, used by a trained adult.) The hedge of the school looks like uncombed hair. (Shears.) Tall grass covers the new field. (Cutlass.)\n\nStep 4: How an adult works safely. Show it with the cardboard cutlass. Look round first: nobody stands nearer than four big steps. Wear closed shoes and long trousers. Swing away from your own legs. When you rest, lay the tool down where all can see it, with the edge to the ground. Pass it with the handle first. Never throw it.\n\nStep 5: Our rule. Say clearly: \"In this class pupils do not use cutlass, axe or sickle. You collect, rake and carry the grass. Later, when you are older, an adult will teach you.\" Ask what a child does who finds a cutlass lying in the grass. (Leave it, keep others away, call an adult.) Pupils say the rule together.\n\nBoard summary:\nCutting tools\nCutlass: cuts grass and small bushes\nSickle: curved like a new moon; cuts rice, millet and grass\nAxe: fells trees and splits wood\nShears: trim hedges\nParts of a cutlass: handle, rivets, blade, cutting edge, back\nSafety for adults:\n1. nobody nearer than four big steps\n2. closed shoes, long trousers\n3. swing away from your legs\n4. lay the edge to the ground\n5. pass it handle first\nChildren do not use sharp tools alone. If I find one, I leave it and call an adult.",
+   "evaluation": "1. Which tool do we use for trimming a hedge?\n2. What does a sickle look like, and what does it cut?\n3. Name four parts of a cutlass.\n4. Which tool fells trees?\n5. How far must others stand from a person who works with a cutlass?\n6. You find a cutlass in the grass. What do you do?\nAnswers:\n1. Shears\n2. It is curved like a new moon. It cuts rice, millet and grass.\n3. Any four: handle, rivets, blade, cutting edge, back\n4. The axe\n5. At least four big steps\n6. I leave it there, keep others away and call an adult",
+   "conclusion": "Say a job, and pupils show the shape of the tool with their arms: a moon for the sickle, a flat hand for the cutlass, two moving arms for the shears, two fists above each other for the axe.",
+   "assignment": "1. Draw a cutlass and label its parts.\n2. Ask at home which cutting tools the family has and where they are kept. Is this place out of the reach of small children?\n3. Match: axe, sickle, shears, cutlass with rice, hedge, tall grass, firewood.\nAnswers:\n3. Axe: firewood. Sickle: rice. Shears: hedge. Cutlass: tall grass.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Four cutting tools and their work",
+     "alt": "A cutlass with its long flat blade, a sickle curved like a new moon, an axe with a heavy head, and shears with two blades. Under each stands its work."
+    },
+    {
+     "n": 2,
+     "title": "Parts of a cutlass",
+     "alt": "A cutlass from the side with labels: handle, rivets, blade, blunt back and sharp cutting edge."
+    }
+   ],
+   "care": "Read this first: Only the teacher holds the real cutting tools. Pupils use the cardboard cutlass. Count the tools before and after the lesson and lock them away."
+  },
+  {
+   "id": "p4-agricultural-science-3-03",
+   "term": 3,
+   "week": 3,
+   "topic": "Agricultural Tools and Equipment",
+   "subtopic": "Tools for digging and levelling",
+   "minutes": 40,
+   "covers": [
+    "Agricultural Tools and Equipment"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. name five tools for digging and levelling\n2. tell what each tool does with the soil\n3. show how to stand and move with a hoe or rake\n4. compare a long and a short handle",
+   "materials": "Hoe, spade, garden fork, rake, hand trowel (real tools as far as possible), sticks as practice tools, Figure 1, a piece of ground, soap.",
+   "previous_knowledge": "Pupils know the cutting tools. They know topsoil and subsoil.",
+   "introduction": "Riddles from four corners: \"I bite the soil and pull it towards me.\" (Hoe.) \"I have three or four long teeth and lift, but water runs through me.\" (Garden fork.) \"I am all blade, and you help me with your foot.\" (Spade.) \"I have many short teeth and comb the bed.\" (Rake.) Let pupils go to the tool that they mean, without touching it.",
+   "presentation": "Step 1: What does each do? Draw Figure 1 on the board, then show each tool in the soil.\nHoe: loosens soil, makes ridges and heaps, cuts weeds.\nSpade: cuts into the soil, lifts and turns it. The foot pushes the blade down.\nGarden fork: loosens hard soil, lifts roots, mixes in manure.\nRake: breaks small lumps, makes the bed level, gathers leaves and stones.\nHand trowel: a small spade for one hand. It makes holes for young plants and fills tins.\n\nStep 2: The order. \"Which comes first on hard ground, rake or hoe?\" Work it out: loosen with the fork or hoe, turn with the spade, break lumps, make level with the rake. Pupils say the order with movements: bite, turn, break, comb.\n\nStep 3: Stand and move. Draw Figure 2 on the board. It shows a good and a bad position. Then show it slowly with a hoe. Feet apart, one a little in front. Hands apart on the handle. The knees are soft, the back is straight. Lift the hoe only up to the hip, let it fall and pull. Do not swing it over the head. Pupils practise first with sticks, in one row, with two arm lengths between them. Then small groups of four work on the ground for two minutes each while the others watch from behind the line. Nobody works with bare feet.\n\nStep 4: Long or short? One pupil takes a stick as long as an arm, another a stick as high as the chest. Both \"hoe\" for one minute. Ask, \"Where do you feel it?\" (The one with the short stick feels it in the back.) A short handle is good near small plants, because we see well. A long handle lets us stand upright, and we get tired later.\n\nStep 5: Measure our work. Two groups loosen soil. Group A has done 6 square steps, group B 9. How much is it together? 6 + 9 = 15. How much more has B? 9 − 6 = 3. Was the ground equally hard? (Ask before you praise or blame.) Clean the tools with a stick and a brush, count them, and wash hands with soap.\n\nBoard summary:\nDigging and levelling tools\nHoe: loosens soil, makes ridges and heaps, cuts weeds\nSpade: lifts and turns soil\nGarden fork: loosens hard soil, mixes in manure\nRake: breaks small lumps, levels the bed, gathers leaves\nHand trowel: small holes, filling tins\nThe order: loosen, turn, break lumps, level.\nGood position: feet apart, knees soft, back straight, hoe only up to the hip.\nShort handle: I see well, but the back hurts.\nLong handle: I stand upright and get tired later.\nTwo arm lengths between workers. Closed shoes. No play.",
+   "evaluation": "1. Which tool lifts and turns the soil?\n2. Name two uses of the rake.\n3. For what do we use a hand trowel?\n4. Put in order: level with the rake, loosen with the hoe, break the lumps.\n5. Why is a long handle good for the back?\n6. How do we stand when we use a hoe? Give two points.\nAnswers:\n1. The spade\n2. Any two: breaks small lumps, levels the bed, gathers leaves and stones\n3. For making small holes for young plants and for filling tins\n4. Loosen with the hoe, break the lumps, level with the rake\n5. We can stand upright and need not bend\n6. Any two: feet apart, hands apart, knees soft, back straight, hoe only up to the hip",
+   "conclusion": "\"Simon says\" with tools: \"The teacher says: rake!\" Pupils comb the bed in the air. Whoever moves without \"The teacher says\" sits down. Finish with a stretch for the back.",
+   "assignment": "1. Draw three digging or levelling tools and write under each what it does with the soil.\n2. Ask a person who farms, \"Do you like a long or a short handle? Why?\" Write the answer.\n3. Group C loosened 4 rows of 3 square steps. How many square steps are these?\nAnswers:\n3. 4 × 3 = 12 square steps",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Tools for digging and levelling",
+     "alt": "Five tools with their work: hoe, spade, garden fork, rake and hand trowel."
+    },
+    {
+     "n": 2,
+     "title": "Two ways to stand with a hoe",
+     "alt": "Left: a child stands with soft knees and a straight back and holds a long hoe. Right: a child with a bent back and a short hoe."
+    }
+   ],
+   "care": "Read this first: Practise first with sticks. Only small groups work with real tools, in closed shoes, two arm lengths apart, with you beside them."
+  },
+  {
+   "id": "p4-agricultural-science-3-04",
+   "term": 3,
+   "week": 4,
+   "topic": "Agricultural Tools and Equipment",
+   "subtopic": "Tools for planting and watering",
+   "minutes": 40,
+   "covers": [
+    "Agricultural Tools and Equipment"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. name four tools for planting and watering\n2. make a planting line and a dibber from simple things\n3. use a watering tin so that seeds are not washed away\n4. work out how many plants fit into a row",
+   "materials": "Watering can, strings a little longer than 2 m, sticks, a tin or bottle whose bottom or lid has small holes (made by the teacher), a second tin without holes, a tray with soil and maize grains, a ruler, Figure 1, soap.",
+   "previous_knowledge": "Pupils know the tools that make a bed loose and level. They have sown in sacks and tins.",
+   "introduction": "Put maize grains on the tray with soil. A pupil pours water on them from a cup, high up and fast. The grains jump out and swim to the corner. \"Poor farmer! He has planted, and his field has moved to the neighbour. What went wrong?\" (Too much water, too fast.)",
+   "presentation": "Step 1: Four tools. Draw Figure 1 on the board.\nGarden line: a string between two sticks. It helps us to plant in a straight row.\nDibber: a pointed stick. It makes holes of the same depth.\nHand trowel: digs holes for young plants.\nWatering can: has a rose, the part with small holes, which turns the water into soft drops.\nAsk, \"Why do we want straight rows?\" (We can weed without cutting plants, and each plant gets its room.)\n\nStep 2: Make a line and a dibber. Groups tie a string to two sticks so that 2 m are free between them. For the dibber they take a stick as thick as a thumb with a round point and make a mark 3 cm from the point. If we push it in up to the mark, every hole is 3 cm deep. The point always looks to the ground, and we walk with it.\n\nStep 3: Count the plants. Draw Figure 2 on the board. The row is 2 m long, that is 200 cm. We want one hole every 25 cm. How many spaces are there? 200 ÷ 25 = 8 spaces. We begin with a hole at the very start of the row, so there are 8 + 1 = 9 holes. Check it with the ruler and with nine stones along the string. If two grains go into each hole, we need 9 × 2 = 18 grains.\n\nStep 4: The rose test. Pour the same amount of water over two parts of the tray, once from the tin without holes and once from the tin with holes. Look at the soil. The first makes a hollow and moves the grains. The second only makes the soil dark. \"Which one is like soft rain?\" Pupils practise: hold the can low, move it to and fro, stop before water stands on the soil. Water at the foot of the plant.\n\nStep 5: In the garden. Two groups plant one row in a bed or in a row of sacks with line, dibber and rose. The others watch with a question: \"Are the holes in line, 3 cm deep, 25 cm apart?\" Then change. Empty the cans, hang them upside down so that no water is left for mosquitoes, roll up the string, wash hands.\n\nBoard summary:\nPlanting and watering tools\nGarden line: string between two sticks, for straight rows\nDibber: pointed stick, for holes of the same depth\nHand trowel: digs holes for young plants\nWatering can with rose: soft drops, seeds stay in place\nRow of 200 cm, one hole every 25 cm:\n200 ÷ 25 = 8 spaces, 8 + 1 = 9 holes\nTwo grains in a hole: 9 × 2 = 18 grains\nWater slowly and low. Stop before water stands on the soil.\nLeave no water in cans: mosquitoes breed in it.",
+   "evaluation": "1. For what do we use a garden line?\n2. What is a dibber?\n3. What is the rose of a watering can, and why do we need it?\n4. A row is 100 cm long, with one hole every 20 cm and a hole at the start. How many holes are there?\n5. Why is it good to plant in straight rows?\n6. Why do we hang the empty can upside down?\nAnswers:\n1. To plant in a straight row\n2. A pointed stick that makes planting holes\n3. The part with small holes. It makes soft drops, so seeds are not washed away.\n4. 100 ÷ 20 = 5 spaces, 5 + 1 = 6 holes\n5. We can weed without cutting plants, and each plant gets its room\n6. So that no water is left in which mosquitoes breed",
+   "conclusion": "Rain game: pupils tap with one finger on the desk (soft rain from the rose), then with the whole hand (water from a bucket). \"What do the seeds want?\" One finger.",
+   "assignment": "1. Make a dibber at home from a stick. Mark 3 cm. Show it to the class next week.\n2. Ask an adult to make small holes in the lid of an old bottle. Try it out on dry soil and write what you see.\n3. A row is 3 m long. There is a hole every 50 cm and one at the start. How many holes are there? How many beans are needed for two in each hole?\nAnswers:\n3. 300 ÷ 50 = 6 spaces, 7 holes, 7 × 2 = 14 beans",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Tools for planting and watering",
+     "alt": "A garden line between two sticks, a dibber with a mark 3 cm from the point, a hand trowel and a watering can with a rose."
+    },
+    {
+     "n": 2,
+     "title": "Nine holes in a row of 2 metres",
+     "alt": "A row with a string between two sticks. Nine holes are numbered. They lie at 0, 25, 50, 75, 100, 125, 150, 175 and 200 cm."
+    }
+   ]
+  },
+  {
+   "id": "p4-agricultural-science-3-05",
+   "term": 3,
+   "week": 5,
+   "topic": "Agricultural Tools and Equipment",
+   "subtopic": "Tools for harvesting and carrying",
+   "minutes": 40,
+   "covers": [
+    "Agricultural Tools and Equipment"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. name three things used for harvesting and four used for carrying\n2. choose the best container for a crop\n3. calculate the number of trips with different carriers\n4. lift and carry in a healthy way",
+   "materials": "Basket, head pan or basin, bucket, sack, wheelbarrow if there is one, some light things to carry, four ripe tomatoes or soft fruits, stones, Figure 1, chalkboard.",
+   "previous_knowledge": "Pupils know tools for cutting, digging, planting and watering.",
+   "introduction": "Put four soft tomatoes at the bottom of a bucket and lay some yams or a heavy bag on top for a moment. Take it off. \"Who wants to buy these tomatoes?\" Nobody. \"The farmer worked for three months. In three minutes the wrong packing has spoiled it. How can we do better?\"",
+   "presentation": "Step 1: Get it off the field. Different crops need different ways.\nKnife or sickle: cuts vegetables, rice and millet (adults).\nLong pole with a hook or a small bag at the end: brings down mangoes, oranges or cocoa pods without climbing.\nHoe or garden fork: lifts yams and sweet potatoes. We begin a little away from the plant, so that we do not cut the tuber.\nOur hands: pick tomatoes, pepper, okra and beans.\n\nStep 2: Get it home. Draw Figure 1 on the board and explain each carrier.\nBasket: light, lets air through; for tomatoes, pepper, vegetables.\nCrate: a box with holes and strong sides; the best for soft fruits, because one crate can stand on another without pressing the fruits.\nSack: for dry things such as maize grains, beans, garri.\nHead pan: for soil, sand, manure and tubers.\nWheelbarrow: one wheel, two handles; for heavy loads on a smooth path.\nPupils choose for ripe tomatoes, dry maize, wet sand and yams, and give the reason.\n\nStep 3: How many trips? There are 90 kg of yams at the edge of the field. With a head pan an adult carries 15 kg at a time. 90 ÷ 15 = 6 trips. With a wheelbarrow he pushes 45 kg. 90 ÷ 45 = 2 trips. How many trips are saved? 6 − 2 = 4. Ask, \"Why is the wheelbarrow easier, although the load is bigger?\" (The wheel carries most of the weight.)\n\nStep 4: Lift with the legs, not with the back. Draw Figure 2 on the board and show it with a light box. Go close, bend the knees, keep the back straight, hold the load near the body, stand up with the legs. Pupils practise in pairs with light things. Two carry together what is too heavy for one. Children carry only light loads. \"If your neck or back hurts, the load is too heavy.\"\n\nStep 5: Clean and dry. Baskets and sacks that held fertilizer or poison are never used for food. Wash baskets, dry them in the sun and hang them up, so that no insects and rats move in. Ask for one use of an old sack that has a hole. (Compost, or a planting sack.) Wash hands after the work.\n\nBoard summary:\nHarvesting and carrying\nHarvesting: hand, knife, sickle, hoe or fork for tubers, long pole with hook for fruits\nCarrying:\nbasket: tomatoes, pepper, vegetables; air gets in\ncrate: soft fruits; can be stacked\nsack: dry maize, beans, garri\nhead pan: soil, manure, tubers\nwheelbarrow: heavy loads\n90 kg of yams: head pan 90 ÷ 15 = 6 trips, wheelbarrow 90 ÷ 45 = 2 trips\nLifting: go close, bend the knees, keep the back straight, hold the load near the body.\nNever put food into a bag that held fertilizer or poison.",
+   "evaluation": "1. Which container is best for ripe tomatoes that must travel far? Why?\n2. In what do we carry dry maize grains?\n3. How can we bring down a mango without climbing?\n4. There are 60 kg of cassava. A head pan carries 15 kg. How many trips are needed?\n5. How do we lift a load in a healthy way? Give two points.\n6. Why do we not put garri into an old fertilizer bag?\nAnswers:\n1. A crate, because the strong sides protect the fruits and air gets in\n2. In a sack\n3. With a long pole that has a hook or a small bag at the end\n4. 60 ÷ 15 = 4 trips\n5. Any two: go close, bend the knees, keep the back straight, hold the load near the body\n6. Some fertilizer is still in it, and it is poison for people",
+   "conclusion": "Relay without running: teams choose from cards the right carrier for each crop that you call and bring it to the front. Each right pair with a reason gives a point.",
+   "assignment": "1. Look at the market: in what are tomatoes, onions, yams and beans carried? Make a table.\n2. Draw a wheelbarrow and mark the wheel, the handles and the place for the load.\n3. A farmer has 120 kg of maize. A sack holds 40 kg. How many sacks are needed? How many trips does the wheelbarrow make with two sacks at a time?\nAnswers:\n3. 120 ÷ 40 = 3 sacks; 2 trips (first two sacks, then one)",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Five ways to carry the harvest",
+     "alt": "A basket for tomatoes and pepper, a crate for soft fruits, a sack for dry maize and beans, a head pan for soil and tubers, a wheelbarrow for heavy loads."
+    },
+    {
+     "n": 2,
+     "title": "Lifting a load",
+     "alt": "Left: a child lifts a box with bent knees and a straight back, close to the box. Right: a child bends the back with straight legs."
+    }
+   ],
+   "care": "Read this first: Pupils practise lifting only with light things. The heavy loads in the sum are for adults."
+  },
+  {
+   "id": "p4-agricultural-science-3-06",
+   "term": 3,
+   "week": 6,
+   "topic": "Agricultural Tools and Equipment",
+   "subtopic": "Equipment for farm animals",
+   "minutes": 40,
+   "covers": [
+    "Agricultural Tools and Equipment"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. name five pieces of equipment for farm animals\n2. tell what each is used for\n3. make a drinker from a bottle and a bowl\n4. explain why equipment for animals must be cleaned every day",
+   "materials": "A clean plastic bottle, a shallow bowl or plate, two small flat stones, water, a carton or half a pipe or bamboo as feeder, Figure 1, soap.",
+   "previous_knowledge": "Pupils know what farm animals need and what the word equipment means.",
+   "introduction": "Put a wide open bowl with water on the floor. A pupil acts a hen: she steps into the bowl, scratches, and dirt falls in. \"Now she is thirsty again. Would you drink this?\" (No.) \"A hen cannot hold a cup. So the farmer has to think for her.\"",
+   "presentation": "Step 1: What is there in a pen? Draw Figure 1 on the board and explain.\nFeeder or trough: holds the feed, so that it is not trodden into the dirt.\nDrinker: keeps the water clean.\nNest box: a dark quiet box with dry grass, where hens lay eggs.\nEgg tray: carries eggs so that they do not touch one another.\nMilk pail: a clean bucket for the milk of cows and goats.\nFishing net: takes fish out of the pond. A hutch is a house for rabbits that stands on legs.\n\nStep 2: Which animal, which thing? Call an animal; pupils name the equipment. Hen (feeder, drinker, nest box, egg tray). Cow (trough, milk pail). Catfish (net, tank). Rabbit (hutch, drinker). Ask, \"Why is the nest box dark?\" (The hen feels safe and lays there, not in the bush.)\n\nStep 3: Make a drinker. Draw Figure 2 on the board. Do it in front of the class; groups repeat it.\n1. Put two flat stones into the bowl.\n2. Fill the bottle with clean water to the top.\n3. Close the mouth with your palm and turn the bottle upside down over the bowl.\n4. Set the mouth on the stones, so that it is a little below the rim of the bowl, and let go. Hold or tie the bottle upright.\nWater runs out until it covers the mouth of the bottle. Then it stops. If the hen drinks, air bubbles go up, and new water comes down. \"So the bowl fills itself.\" Pupils draw off some water with a spoon and watch the bubbles.\n\nStep 4: Numbers from a pen. In our example 10 hens drink about 2 litres of water a day. A bottle holds 1 litre. How many bottles are needed for 10 hens? 2 ÷ 1 = 2 bottles. For 30 hens? 30 ÷ 10 = 3 groups, 3 × 2 = 6 litres, so 6 bottles. On hot days they drink more.\n\nStep 5: Clean every day. Old feed gets mould, and dirty water carries sickness from one animal to the others. So the farmer throws away what is left, washes feeder and drinker, rinses them and lets them dry. Whoever has cleaned a pen or touched animals washes hands with soap. Equipment for animals is never used for our own food.\n\nBoard summary:\nEquipment for farm animals\nfeeder or trough: holds feed\ndrinker: keeps water clean\nnest box: hens lay eggs there\negg tray: carries eggs safely\nmilk pail: for milk\nnet: takes fish out of the pond\nhutch: house for rabbits\nA drinker from a bottle: fill it, turn it upside down on two stones in a bowl. The water stops when it covers the mouth. When the hen drinks, new water comes.\n10 hens drink about 2 litres a day (example). 30 hens: 3 × 2 = 6 litres.\nClean feeders and drinkers every day. Wash hands with soap.",
+   "evaluation": "1. For what is a feeder used?\n2. Where does a hen like to lay eggs, and why?\n3. In the bottle drinker, when does the water stop running out?\n4. 10 hens drink 2 litres a day. How much do 50 hens drink?\n5. Why must we clean the drinker every day?\n6. Name one piece of equipment for a rabbit and one for a cow.\nAnswers:\n1. It holds the feed, so that it does not get dirty or trodden down\n2. In a nest box, because it is dark and quiet and she feels safe\n3. When the water in the bowl covers the mouth of the bottle\n4. 50 ÷ 10 = 5, 5 × 2 = 10 litres\n5. Dirty water carries sickness from one animal to the others\n6. Rabbit: hutch or drinker. Cow: trough or milk pail.",
+   "conclusion": "Bring back the wide open bowl and the new drinker. The \"hen\" of the beginning tries both and tells the class which one she likes better, and why.",
+   "assignment": "1. Look at a place where animals are kept. Draw one piece of equipment and write what it is made of.\n2. Invent a feeder from waste material. Draw it and explain in three sentences how the feed stays clean.\n3. 20 eggs were laid on Monday, 24 on Tuesday and 16 on Wednesday. An egg tray holds 30 eggs. How many eggs are there, and how many trays are needed?\nAnswers:\n3. 20 + 24 + 16 = 60 eggs, 60 ÷ 30 = 2 trays",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Equipment for farm animals",
+     "alt": "Six pictures with names: feeder, drinker, nest box, egg tray, milk pail and hutch."
+    },
+    {
+     "n": 2,
+     "title": "A drinker from a bottle and a bowl",
+     "alt": "A bottle full of water stands upside down on two stones in a bowl. The water in the bowl covers the mouth of the bottle. An air bubble rises when a hen drinks."
+    }
+   ]
+  },
+  {
+   "id": "p4-agricultural-science-3-07",
+   "term": 3,
+   "week": 7,
+   "topic": "Agricultural Tools and Equipment",
+   "subtopic": "Working safely with tools",
+   "minutes": 40,
+   "covers": [
+    "Agricultural Tools and Equipment"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. state eight safety rules for farm tools\n2. find dangers in a picture and put them right\n3. carry and pass a hoe or rake in the right way\n4. say what to do when somebody is hurt",
+   "materials": "Hoe and rake, sticks as practice tools, chalk or string for a line on the ground, Figure 1, a clean cloth, soap and water.",
+   "previous_knowledge": "Pupils know cutting, digging, planting, harvesting and carrying tools.",
+   "introduction": "Lay a rake on the ground with its teeth up. Nobody may go near. \"If somebody steps on the teeth, what will the handle do?\" Show it slowly with your own hand on the handle: it flies up. \"The rake is not bad. Who was careless?\" (The person who left it like this.) \"Tools do not think. We must think for them.\"",
+   "presentation": "Step 1: Find the dangers. Draw Figure 1 on the board. Four pictures show mistakes: a rake with the teeth up, a boy who runs with a hoe on his shoulder, two pupils who work too close together, a cutlass that lies in the grass. Groups say what can happen and how it should be. Teeth down; walk and hold the tool at your side with the blade down; two arm lengths apart; tools lie in one place where all can see them.\n\nStep 2: Before, during, after. Collect the rules in three groups.\nBefore: closed shoes on; look at the tool, the handle must not shake; look at the ground, no glass, wire or snake holes; know your place.\nDuring: no running, no playing, no fighting; look round before you lift the hoe; stop when the teacher calls \"Stop\"; rest when you are tired.\nAfter: clean the tools, count them, bring them to the store, wash hands with soap.\n\nStep 3: Carry and pass. Practise with sticks, then with a real hoe and rake, two pupils at a time. Carry: one hand near the blade, the blade low and to the front, the handle beside the body. Pass: set the tool upright on the ground between you, wait until the other holds it, say \"Have you got it?\" and let go after \"Yes\". The class watches and gives a thumb up.\n\nStep 4: Stop game. Pupils stand in a line with sticks, two arm lengths apart, and \"hoe\". At \"Stop!\" everybody lays the stick down at once and takes one step back. Practise until all do it within three seconds. Count the seconds aloud.\n\nStep 5: If somebody is hurt. Four sentences to learn: stop the work; call the teacher at once; do not touch the blood of another person with bare hands; hold a clean cloth on a small cut of your own and press. The teacher washes a small wound with clean water and soap and covers it. If a wound bleeds strongly, an adult presses a clean cloth firmly on it without lifting it and brings the pupil to the clinic at once. A deep wound, or one from a rusty or dirty tool, must be seen at the clinic on the same day, because it can become very dangerous. Nobody hides a wound out of fear.\n\nBoard summary:\nSafe work with farm tools\nBefore: closed shoes, check handle and ground, know your place\nDuring: no running or playing, two arm lengths apart, look round before you lift the tool, stop at \"Stop!\"\nAfter: clean, count, store, wash hands\nCarry a tool at your side, blade down. Never on the shoulder.\nLay a rake with the teeth down.\nPass a tool upright: \"Have you got it?\" \"Yes.\"\nIf somebody is hurt: stop, call the teacher, do not touch the blood of others, press a clean cloth on your own small cut.\nA deep or dirty wound must be seen at the clinic on the same day.",
+   "evaluation": "1. How do we lay a rake on the ground?\n2. How far apart must pupils stand when they hoe?\n3. How do we carry a hoe?\n4. Name two things that we do before the work begins.\n5. What do you do first when a classmate is hurt?\n6. Why must a wound from a rusty tool be seen at the clinic?\nAnswers:\n1. With the teeth down\n2. At least two arm lengths\n3. At the side of the body with the blade down; we walk and do not run\n4. Any two: put on closed shoes, check the handle, look at the ground, know our place\n5. Stop and call the teacher at once\n6. It can become very dangerous, even if it looks small",
+   "conclusion": "Lay the rake down in the right way. Every pupil says one rule before going back into the classroom; no rule may be said twice in a row.",
+   "assignment": "1. Draw one danger and beside it the right way.\n2. Teach somebody at home how to pass a tool. Write what he or she said.\n3. True or false? (a) A hoe is carried on the shoulder. (b) After \"Stop!\" I may finish my row. (c) I tell the teacher about every wound.\nAnswers:\n3. (a) false (b) false (c) true",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Find four dangers",
+     "alt": "Four pictures: a rake with its teeth up, a child who runs with a hoe on the shoulder, two pupils who work too close together, a cutlass hidden in the grass."
+    }
+   ],
+   "care": "Read this first: Follow the first aid rules of your school. A deep or dirty wound must be seen at a clinic on the same day, because of tetanus. Strong bleeding needs firm pressure with a clean cloth by an adult on the way there. Nobody touches the blood of others with bare hands."
+  },
+  {
+   "id": "p4-agricultural-science-3-08",
+   "term": 3,
+   "week": 8,
+   "topic": "Agricultural Tools and Equipment",
+   "subtopic": "Caring for tools: the enemy called rust",
+   "minutes": 40,
+   "covers": [
+    "Agricultural Tools and Equipment"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. explain what rust is and what it needs\n2. set up a test with four nails\n3. clean and oil a tool in the right order\n4. calculate how much money good care saves",
+   "materials": "Four clean iron nails, three small cups or saucers, water, a little used cooking oil, dirty garden tools, a stick, a brush or dry grass, dry cloth, sand, Figure 1, soap.",
+   "previous_knowledge": "Pupils can use the common tools and know the safety rules.",
+   "introduction": "Show a shiny nail and a rusty one (or a rusty tin). \"These two were twins. They were born in the same factory on the same day. One lay in a dry box, the other in the wet grass. What happened to the second one?\" Let pupils touch the red-brown colour with a paper. \"Its name is rust. It eats our tools while we sleep.\"",
+   "presentation": "Step 1: What is rust? Rust is a red-brown crust that forms on iron when water and air touch it for some time. A rusty tool is rough, weak and blunt. Wood and plastic do not rust, but wood can rot or crack.\n\nStep 2: The four nails. Draw Figure 1 on the board and set up the test.\nNail 1 lies dry in a dry cup.\nNail 2 lies in a cup, half in water.\nNail 3 is rubbed with oil and also lies half in water.\nNail 4 lies outside on the wet soil.\nPupils write down what they expect. We look every day for a week. Usually nails 2 and 4 rust first, and nails 1 and 3 stay bright for much longer. \"What does the oil do?\" (It is like a raincoat: it keeps water and air away.)\n\nStep 3: Care in five steps. Show it with a hoe, then groups do it with other blunt tools.\n1. Scrape the soil off with a stick.\n2. Wash the blade and brush it. Rub rust off with sand and dry grass.\n3. Dry it well with a cloth.\n4. Wipe a thin film of oil on the iron, not on the handle.\n5. Hang it up in a dry place under a roof.\nThe teacher cleans the cutlass. Broken or loose handles are repaired by an adult at once.\n\nStep 4: What does care cost, what does neglect cost? A hoe costs ₦4,000 in our example. With care it lasts 8 years: 4,000 ÷ 8 = ₦500 for each year. Left in the rain it lasts 2 years: 4,000 ÷ 2 = ₦2,000 for each year. How much does neglect cost more each year? 2,000 − 500 = ₦1,500. \"What could the school buy with this money?\"\n\nStep 5: Tool clinic. Each group brings one cleaned tool to the \"clinic\" at your table. The doctor pupil checks: no soil, dry, thin oil, handle firm. If a point is missing, the tool goes back. At last put the oily cloths into a closed tin for the next time, do not throw them into the grass, and wash hands with soap.\n\nBoard summary:\nCare of tools\nRust is a red-brown crust on iron. It needs water and air.\nOur test: 1. dry nail 2. nail in water 3. oiled nail in water 4. nail on wet soil. Nails 2 and 4 usually rust first.\nOil is like a raincoat for iron.\nFive steps:\n1. scrape\n2. wash and brush\n3. dry\n4. oil the iron thinly\n5. hang up in a dry place\nHoe for ₦4,000: with care 8 years, ₦500 a year; without care 2 years, ₦2,000 a year.\nNeglect costs ₦1,500 more each year.",
+   "evaluation": "1. What is rust?\n2. What does iron need to rust?\n3. Which nails rust first in our test?\n4. Write the five steps of tool care in order.\n5. How does oil protect the iron?\n6. A rake costs ₦3,000 and lasts 6 years with care. What does it cost for each year?\nAnswers:\n1. A red-brown crust that forms on iron\n2. Water and air\n3. Nail 2 in water and nail 4 on wet soil\n4. Scrape, wash and brush, dry, oil, hang up in a dry place\n5. It keeps water and air away\n6. 3,000 ÷ 6 = ₦500",
+   "conclusion": "Pupils pass a clean hoe along the row and say in turn: scrape, wash, dry, oil, hang up. The last pupil hangs it on its nail in the store.",
+   "assignment": "1. Do the test at home with two nails: one dry, one wet. Look after three and after seven days and write what you see.\n2. Clean one tool or kitchen thing made of iron at home. Ask first. Write the steps.\n3. A cutlass costs ₦3,600. With care it lasts 6 years, without care 3 years. What does it cost for one year in each case?\nAnswers:\n3. With care 3,600 ÷ 6 = ₦600, without care 3,600 ÷ 3 = ₦1,200",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Which nail rusts first?",
+     "alt": "Four nails. 1 dry in a cup: bright. 2 half in water: rusts. 3 oiled and in water: stays bright much longer. 4 on wet soil: rusts."
+    }
+   ],
+   "care": "Read this first: Pupils clean only blunt tools; the teacher cleans the cutlass. Hands are washed after rust and oil. Keep nails away from bare feet."
+  },
+  {
+   "id": "p4-agricultural-science-3-09",
+   "term": 3,
+   "week": 9,
+   "topic": "Agricultural Tools and Equipment",
+   "subtopic": "Tools at work: from rough ground to a seed bed",
+   "minutes": 40,
+   "covers": [
+    "Agricultural Tools and Equipment"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. choose the right tool for each step of making a small bed\n2. measure and mark a bed of one square metre\n3. work in a team with fixed tasks\n4. judge a bed with four points",
+   "materials": "Four sticks and a string of 4 m with a knot at every metre, hoe, rake, garden fork or spade, head pan or bucket, watering can, two tins of old manure for each bed, Figure 1, soap. If there is no ground: a large tray or an old tyre filled with soil.",
+   "previous_knowledge": "Pupils know the names, uses, safety rules and care of the common tools. They know how old manure is used.",
+   "introduction": "Lay seven tools in a wild order on the ground. \"The tools are quarrelling. Each one says, 'I go first!'\" Seven pupils stand behind the tools. The class orders them for the work of today. \"Let us see at the end whether we were right.\"",
+   "presentation": "Step 1: The plan. Draw Figure 1 on the board. It shows the work in six pictures. For each picture pupils name the tool.\n1. Clear: rake and hands take away dry grass and stones. The teacher cuts tall grass before the lesson.\n2. Mark: string and four sticks.\n3. Loosen: hoe or garden fork.\n4. Feed: head pan with old manure; mix it in with the fork.\n5. Level: rake.\n6. Water: watering can with rose.\n\nStep 2: Mark one square metre. Hold the string in a ring with the knots at the four corners. Each side is 1 m, and all round it is 4 × 1 = 4 m. Press the sticks into the corners. Is it a true square? Measure from corner to corner across, both ways. If both are the same, about 1 m 41 cm, the corners are right. The area is 1 × 1 = 1 square metre.\n\nStep 3: Teams of six. Give each pupil a job: clearer, two hoers who take turns, manure carrier, raker, waterer with record. The hoer works while the others stand two arm lengths away. After three minutes call \"Stop!\" and change. The loose layer should be as deep as a hand is long. Do not step on the bed again; walk round it.\n\nStep 4: Judge the bed. Teams visit one another with four questions: Is it level? Is it free of lumps bigger than an egg? Are stones and roots out? Are the edges straight? Each yes is one point. Example: a bed that is level, without stones and with straight edges, but with big lumps, gets 3 of 4 points. What is the medicine? (Break the lumps with the rake.)\n\nStep 5: How much altogether? If five teams make one bed each, the class has 5 × 1 = 5 square metres. At 2 tins of old manure for each square metre it needs 5 × 2 = 10 tins. The bed rests for two weeks before we sow. Cover it with some dry grass until then. Now scrape, wash, dry and count the tools. Everybody washes the hands with soap.\n\nBoard summary:\nFrom rough ground to a seed bed\n1. Clear: rake, hands\n2. Mark: string, four sticks\n3. Loosen: hoe or fork\n4. Feed: head pan with old manure, fork\n5. Level: rake\n6. Water: watering can with rose\nOur bed: 1 m × 1 m = 1 square metre\nAll round: 4 × 1 = 4 m\nManure: 2 tins for 1 square metre\nA good bed is level, has no big lumps, no stones and straight edges.\nAfter the work: clean and count the tools, wash hands.",
+   "evaluation": "1. Which tool do we use for loosening the soil?\n2. What do we need for marking the bed?\n3. Put in order: level, mark, water, loosen.\n4. How do we test whether the marked square has right corners?\n5. How many tins of manure are needed for 7 beds of 1 square metre at 2 tins each?\n6. Name the four points of a good bed.\nAnswers:\n1. A hoe or garden fork\n2. String and four sticks\n3. Mark, loosen, level, water\n4. We measure from corner to corner, both ways. Both must be the same.\n5. 7 × 2 = 14 tins\n6. It is level, has no big lumps, no stones and straight edges",
+   "conclusion": "Compare with the order from the beginning. Which tool had said \"I go first\" without reason? Teams thank one another, and each pupil names the tool that he or she can now use better.",
+   "assignment": "1. Draw the six steps in small pictures and write the tool under each.\n2. A bed is 2 m long and 1 m wide. How long is the string all round? How many square metres does it have? How many tins of manure does it need?\n3. Write to a friend in five sentences how you made a seed bed.\nAnswers:\n2. 2 + 1 + 2 + 1 = 6 m; 2 × 1 = 2 square metres; 2 × 2 = 4 tins",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Six steps to a seed bed",
+     "alt": "Six pictures: clear with the rake, mark with string and four sticks 1 m by 1 m, loosen with the hoe, feed and mix with the fork, level with the rake, water with the can."
+    }
+   ],
+   "care": "Read this first: The teacher cuts tall grass and looks for glass, wire and snake holes before the lesson. One pupil at a time uses the hoe in each team."
+  },
+  {
+   "id": "p4-agricultural-science-3-10",
+   "term": 3,
+   "week": 10,
+   "topic": "Agricultural Tools and Equipment",
+   "subtopic": "The tool store and the tool book; our farm year",
+   "minutes": 40,
+   "covers": [
+    "Agricultural Tools and Equipment"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. arrange tools in a store in a safe and orderly way\n2. fill in a tool book and find a missing tool with it\n3. count and write a tool list\n4. tell what we learned in Agriculture this year",
+   "materials": "The tools of the school or cards with tool names, chalk and a wall or a large sheet for tool outlines, an exercise book as tool book, Figure 1, the garden record of the year.",
+   "previous_knowledge": "Pupils know tools, equipment, safety and care. The garden has a record since the first term.",
+   "introduction": "\"Where is the rake?\" Send two pupils to look for it (hide it before the lesson behind a door). Let the class count the seconds. \"Now imagine this every day. A farmer who looks for the hoe half an hour each morning loses more than time.\" Ask for ideas.",
+   "presentation": "Step 1: A home for each tool. Draw Figure 1 on the board. On the wall we draw the outline of every tool, like a shadow, at the place where it hangs. In the evening one look is enough: an empty shadow means that something is missing. Ask pupils to find the empty shadow in the figure. (The rake.)\n\nStep 2: Order in the store. Discuss each rule with its reason. Dry and under a roof (rust). Long tools hang firmly on their nails or stand in a rack (nobody stumbles). Sharp tools hang high and are locked (small children). Fertilizer and poison never stand beside food or tools for children; they have their own locked place for adults. Light and a free path (nobody falls). Only the teacher or caretaker has the key.\n\nStep 3: The tool book. A table has five columns: date, tool, name, out, back. Play it: three pupils borrow a hoe, a bucket and a trowel and sign. Two bring them back, one \"forgets\". Let the class read the book: \"Which tool is not back? Who has it? What do we say?\" (A friendly reminder: \"Please bring the trowel. Others need it.\") A tick in the last column means that the tool came back clean.\n\nStep 4: The tool list. Count what the school has. Example: hoes 8, rakes 3, trowels 5, watering cans 4, buckets 6. All together 8 + 3 + 5 + 4 + 6 = 26. Four of them are broken. How many can be used? 26 − 4 = 22. What should be done with the four? (Repair, use the parts, or ask for new ones.) A list like this, made every year, helps the head teacher to plan.\n\nStep 5: Look back at our farm year. Open the garden record and read three lines from different months. Then three rounds of memory: What is agriculture? How do we make soil rich? Which tool for which work? Each row collects as many true sentences as it can in two minutes. Every true sentence is a \"grain\"; you put a real maize grain into a glass. Count the harvest together. Wash hands after touching tools or grains.\n\nBoard summary:\nThe tool store and the tool book\nEvery tool has its own place with its outline on the wall.\nRules for the store:\n1. dry, under a roof\n2. sharp tools high and locked\n3. poison and fertilizer in their own locked place\n4. a free path\nTool book: date, tool, name, out, back\nTool list (example): 8 hoes + 3 rakes + 5 trowels + 4 watering cans + 6 buckets = 26 tools\n4 are broken: 26 − 4 = 22 can be used\nThis year we learned: what agriculture is, how to know and feed the soil, how to use and care for tools.",
+   "evaluation": "1. Why do we draw outlines of the tools on the wall?\n2. Name three rules for a good tool store.\n3. Which five columns has the tool book?\n4. A school has 9 hoes, 4 rakes and 7 buckets. 5 things are broken. How many can be used?\n5. Why must sharp tools hang high and be locked?\n6. Name two ways to make soil richer that you learned this year.\nAnswers:\n1. We see at once whether a tool is missing and where it belongs\n2. Any three: dry and under a roof, sharp tools high and locked, poison in its own locked place, a free path\n3. Date, tool, name, out, back\n4. 9 + 4 + 7 = 20, 20 − 5 = 15\n5. So that small children cannot reach them and get hurt\n6. Any two: animal manure, compost, beans, crop rotation, fallow, fertilizer",
+   "conclusion": "The rake comes back from its hiding place and is hung on its shadow. The class claps for all gardeners. Decide who looks after the containers and the beds in the holidays.",
+   "assignment": "1. Choose one place at home, such as the kitchen shelf. Suggest an order in which every thing has its place. Draw it.\n2. Make a list of ten things for the farm or house work at home: name, number, good or broken.\n3. Write a letter to next year's Primary 4: three things that you learned in Agriculture and one piece of advice.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "The tool wall",
+     "alt": "A wall with places for five tools: hoe, spade, rake, fork and hand trowel. At the place of the rake only the broken outline is seen."
+    }
+   ]
+  }
+ ]
+}
