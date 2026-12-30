@@ -1,0 +1,808 @@
+{
+ "level": "Primary 4",
+ "subject": "Computer Studies",
+ "names": [
+  "Computer Studies",
+  "Information Technology",
+  "Information Technology (IT)",
+  "ICT",
+  "IT",
+  "Computer Science",
+  "Computer",
+  "Computer Studies (ICT)",
+  "Computer Studies/ICT",
+  "Information and Communication Technology",
+  "Computer & IT",
+  "Computer Education"
+ ],
+ "notes": [
+  {
+   "id": "p4-computer-studies-1-01",
+   "term": 1,
+   "week": 1,
+   "topic": "Computer Hardware",
+   "subtopic": "Meaning and the four groups of hardware",
+   "minutes": 40,
+   "covers": [
+    "Computer hard ware"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. explain what computer hardware is\n2. name the four groups of hardware and the work of each\n3. put ten pieces of hardware into the right group",
+   "materials": "Ten cards with names of hardware, four sheets of paper as signs, chalk, a computer or old parts without cables if there are any, Figure 1.",
+   "previous_knowledge": "Pupils know input devices, output devices, storage devices and the system unit.",
+   "introduction": "Blindfold a pupil and hand over a spoon, a stone and a book. The pupil names each thing by touch. \"Now touch the song that we sang this morning!\" The pupil cannot. \"Some things can be touched, some cannot. A computer has both kinds. Today we look at the things that we can touch.\"",
+   "presentation": "Step 1: Meaning. Write on the board: \"Computer hardware is all the parts of a computer that we can see and touch.\" Pupils read it together. Ask, \"Is a keyboard hardware? Is the mouse cable hardware? Is a letter that I typed hardware?\" (Yes, yes, no.) Even the parts inside the box, which we do not see from outside, are hardware, because we could touch them if the box were open.\nStep 2: Four groups. Say, \"A school kitchen has people who bring food, people who cook, people who serve, and a store room. Hardware has the same four kinds of work.\" Draw Figure 1 on the board and explain.\nInput hardware brings data and orders in: keyboard, mouse, scanner, microphone.\nProcessing hardware works on them: the processor, also called CPU, with the help of the memory (RAM).\nOutput hardware brings the result out: monitor, printer, speakers.\nStorage hardware keeps the work: hard disk, flash drive, memory card.\nStep 3: Sort. Put the four signs into the four corners. Hand out the ten cards: keyboard, scanner, microphone, processor, monitor, printer, projector, hard disk, flash drive, memory card. Pupils go to a corner, and each group reads its cards aloud. The class corrects. Count: input 3, processing 1, output 3, storage 3.\nStep 4: Do we need all four? Take one group away and let the class think. No input: we cannot tell the computer anything. No processing: nothing is worked out. No output: we never see the result. No storage: everything is lost when the computer goes off. \"Which group is the least important?\" None. They need one another.\nStep 5: A difficult case. A touch screen takes our touch in and shows pictures. It belongs to two groups, input and output. The system unit is not one group: it is the box that holds the processor, the memory and the hard disk.\nBoard summary:\nComputer hardware is all the parts of a computer that we can see and touch.\nFour groups:\n1. Input hardware: keyboard, mouse, scanner, microphone\n2. Processing hardware: processor (CPU), with the memory (RAM)\n3. Output hardware: monitor, printer, speakers\n4. Storage hardware: hard disk, flash drive, memory card\nA touch screen is input and output.\nThe system unit is the box that holds processor, memory and hard disk.\nAll four groups must work together. If one is missing, the computer is not of much use to us.",
+   "evaluation": "1. What is computer hardware?\n2. Name the four groups of hardware.\n3. In which group is a) the printer b) the processor c) the flash drive?\n4. What would happen if a computer had no output hardware?\n5. Why does the touch screen belong to two groups?\n6. Is the photo on the screen hardware?\nAnswers:\n1. All the parts of a computer that we can see and touch\n2. Input, processing, output, storage\n3. a) output b) processing c) storage\n4. We would never see or hear the result\n5. It takes our touch in and shows pictures\n6. No, we can touch the screen but not the photo itself",
+   "conclusion": "Throw a ball of paper and call a piece of hardware. The pupil who catches it says the group and throws it on with a new word. Stop after ten throws.",
+   "assignment": "1. Draw a table with four columns: input, processing, output, storage. Write two or more examples into each column (one is enough for processing).\n2. Look for hardware at home or in a shop. Write three names and their groups.\n3. Complete: Hardware is what we can ... and ...\nAnswers:\n1. For example keyboard, mouse; processor; monitor, printer; hard disk, flash drive\n2. Pupil's own answer\n3. see, touch",
+   "figures": [
+    {
+     "n": 1,
+     "title": "The four groups of hardware",
+     "alt": "Four boxes joined by arrows. Input: keyboard, mouse, microphone. Processing: processor (CPU) and memory (RAM). Output: monitor, printer, speakers. Below, joined with processing by a double arrow, storage: hard disk, flash drive and a memory card."
+    }
+   ],
+   "care": "Read this first: Give the pupil with covered eyes only clean, smooth things without points or edges, and choose a pupil who agrees to it."
+  },
+  {
+   "id": "p4-computer-studies-1-02",
+   "term": 1,
+   "week": 2,
+   "topic": "Computer Hardware",
+   "subtopic": "Choosing the right input hardware",
+   "minutes": 40,
+   "covers": [
+    "Computer hard ware"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. describe six pieces of input hardware and the data they take in\n2. choose input hardware for a job and give a reason\n3. compare typing with scanning and reading a barcode",
+   "materials": "An empty packet with a barcode, a page of a book, slips with the six cases of Step 4, chalk, a ruler, Figure 1.",
+   "previous_knowledge": "Pupils know the four groups of hardware.",
+   "introduction": "Play shop. One pupil is the cashier and copies the long number under a barcode from a packet to the board as quickly as possible. The class checks it figure by figure. \"How long did it take? Was there a mistake? In a big shop fifty people are waiting.\"",
+   "presentation": "Step 1: Which data? \"Data are the letters, numbers, pictures and sounds that we put into a computer.\" Draw Figure 1 on the board. Go through the table and let pupils add an example.\nKeyboard: letters and numbers.\nMouse or touch screen: a place that we choose.\nScanner: a whole page or picture from paper.\nCamera: photos and films.\nMicrophone: voices and other sounds.\nBarcode reader: the number in the black and white lines on goods.\nStep 2: How does the barcode reader help? \"The reader shines light on the lines. Dark lines give back little light, white spaces give back much. In this way it reads the number. The computer looks for this number in its list and finds the name and the price.\" Show the packet. \"So is the price written in the lines?\" No, only a number. The shop can change the price in its list.\nStep 3: Compare. Write three questions on the board: Is it quick? Are there few mistakes? What does it need? Fill in with the class for \"a page of a story\": typing is slow, and we may make mistakes, but afterwards we can change each word. Scanning is quick, but the computer gets a picture of the page. We cannot simply change a word in a picture.\nStep 4: Six cases. Groups draw a slip, choose the hardware and give the reason in a sentence with \"because\".\n1. Mr Adamu wants the old wedding photo of his parents in the computer. (Scanner, because the photo is on paper. A camera is also possible.)\n2. A girl who cannot use her hands wants to write a story. (Microphone, because she can speak it.)\n3. A supermarket sells 2,000 things a day. (Barcode reader, because it is quick and makes few mistakes.)\n4. The secretary writes a new letter. (Keyboard.)\n5. A farmer shows a sick leaf to an expert in another town. (Camera.)\n6. A small child chooses a picture in a game. (Touch screen, because it cannot read or type yet.)\nStep 5: The best input is worth nothing if the data are wrong. \"The cashier scans the soap three times by mistake. What happens?\" The customer pays three times. So people must still look and think.\nBoard summary:\nData are letters, numbers, pictures and sounds that we put into a computer.\nKeyboard: letters, numbers\nMouse, touch screen: a place that we choose\nScanner: a page or picture from paper\nCamera: photos, films\nMicrophone: sounds\nBarcode reader: the number in the lines on goods\nWe choose the hardware that is right for the data and for the person.\nA barcode holds a number, not the price.\nQuick input is good, but people must still check that the data are right.",
+   "evaluation": "1. What are data?\n2. Which hardware reads the lines on a packet of biscuits?\n3. Is the price written in a barcode? Explain.\n4. Give one good point of typing a story and one good point of scanning it.\n5. A teacher wants to put forty names into the computer. Which hardware does she need? Why?\n6. Which input hardware helps a person who cannot use the hands?\nAnswers:\n1. Letters, numbers, pictures and sounds that we put into a computer\n2. A barcode reader\n3. No, it holds a number; the computer finds the price in its list\n4. Typing: we can change each word; scanning: it is quick\n5. The keyboard, because names are letters that she may want to change later\n6. A microphone",
+   "conclusion": "Who am I? You describe a piece of hardware without its name: \"I shine light on black and white lines.\" The first group with the right answer gives the next riddle.",
+   "assignment": "1. Find a barcode on a packet at home. Copy the number under it. How many figures has it?\n2. Choose the input hardware: a) a birdsong b) a drawing by your little brother c) a list of prices.\n3. Write a \"because\" sentence for one of your answers.\nAnswers:\n1. Pupil's own answer, often 13 figures\n2. a) microphone b) scanner or camera c) keyboard\n3. For example: I choose a scanner because the drawing is on paper",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Input hardware and its data",
+     "alt": "A table. Keyboard: letters and numbers. Mouse and touch screen: a place that we choose. Scanner: a page or picture from paper. Camera: photos and films. Microphone: voices and other sounds. Barcode reader: the number in the lines on goods."
+    }
+   ]
+  },
+  {
+   "id": "p4-computer-studies-1-03",
+   "term": 1,
+   "week": 3,
+   "topic": "Computer Hardware",
+   "subtopic": "The processor, RAM and storage",
+   "minutes": 40,
+   "covers": [
+    "Computer hard ware"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. say what the processor, RAM and storage do\n2. give three differences between RAM and storage\n3. explain why a computer becomes slow when many programs are open",
+   "materials": "A small table or desk, a carton as cupboard, eight books or papers, chalk, Figure 1.",
+   "previous_knowledge": "Pupils know processing and storage hardware and have heard that unsaved work is lost.",
+   "introduction": "Put eight open books on one small desk and ask a pupil to work there with an exercise book. There is no place. Books fall, the pupil looks for the right one. \"What would help?\" (Fewer books, or a bigger desk.) \"A computer has the same trouble. Today you will see why.\"",
+   "presentation": "Step 1: The processor. \"The processor, or CPU, carries out the orders of a program one after the other. It adds, compares and moves data. It does millions of small steps in one second.\" Write CPU = central processing unit. \"Central\" means in the middle, because all data pass through it.\nStep 2: RAM. \"RAM is the working memory. The programs that are open and the work of this moment lie here, close to the processor. RAM is very quick. But it needs electricity all the time. When the computer goes off, RAM is empty.\" It is the desk of the introduction.\nStep 3: Storage. \"The hard disk or another drive is the store room. Programs and files stay here, also without electricity. There is much more room, but fetching something takes longer.\" It is the cupboard.\nStep 4: Compare. Draw Figure 1 on the board. Read each line and let pupils complete: \"RAM is quick, storage is ...\" (slower). \"In storage there is much room, in RAM there is ...\" (less). \"RAM forgets when the computer goes off, storage ...\" (keeps).\nStep 5: What happens when we open a story? Act it with a pupil as processor at the desk and the carton as storage.\n1. We double-click the story. The order goes to the processor.\n2. The story is copied from storage to RAM: a paper goes from the carton to the desk.\n3. We change a sentence. Only the paper on the desk changes.\n4. We save. The new paper takes the place of the old one in the carton.\nNow put more and more papers on the desk. The pupil works slower and slower. \"If too many programs are open, RAM becomes full and the computer becomes slow. What do we do?\" We close the programs that we do not need. Then ask, \"When people say 'This phone has 64 GB', do they mostly mean RAM or storage?\" Mostly the storage. The number for RAM is smaller, for example 4 GB.\nBoard summary:\nProcessor (CPU): carries out the orders, very quick\nRAM: the desk. It holds open programs and the work of now.\nStorage: the cupboard. It keeps programs and files.\nRAM: very quick, less room, empty without electricity\nStorage: slower, much room, keeps without electricity\nOpening: a copy goes from storage to RAM.\nSaving: the new work goes from RAM to storage.\nToo many open programs make the computer slow. Close what you do not need.\nCPU means central processing unit. It is in the middle of all the work.",
+   "evaluation": "1. What does CPU mean?\n2. Which is quicker, RAM or storage?\n3. What happens to RAM when the computer goes off?\n4. Where does a story go when we save it?\n5. Why can a computer with twelve open programs be slow?\n6. Which holds more, the RAM or the storage of a computer?\nAnswers:\n1. Central processing unit\n2. RAM\n3. It becomes empty\n4. From RAM to storage\n5. RAM is full, like a desk with too many books\n6. The storage",
+   "conclusion": "Three corners: CPU, RAM, storage. Read sentences and let pupils run: \"I keep last year's photos.\" (Storage.) \"I add 7 and 8.\" (CPU.) \"I am empty in the morning.\" (RAM.) \"Opening means copying from me.\" (Storage.)",
+   "assignment": "1. Draw a desk and a cupboard. Write RAM and storage in the right places and one fact beside each.\n2. Put in order: we change the story, we save it, we open it.\n3. Your aunt says her phone is slow. Which question will you ask her first?\nAnswers:\n1. For example RAM: quick, forgets; storage: big, keeps\n2. We open it, we change it, we save it\n3. For example: Are many apps open?",
+   "figures": [
+    {
+     "n": 1,
+     "title": "RAM and storage compared",
+     "alt": "A table with two columns. RAM, the desk: very quick, less room, empty when the computer is off, holds open programs and the work of now. Storage, the cupboard: slower, much room, keeps everything, holds all programs and files."
+    }
+   ]
+  },
+  {
+   "id": "p4-computer-studies-1-04",
+   "term": 1,
+   "week": 4,
+   "topic": "Computer Hardware",
+   "subtopic": "Output hardware: choosing it and printing without waste",
+   "minutes": 40,
+   "covers": [
+    "Computer hard ware"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. compare output on a screen, on paper and as sound\n2. choose output hardware for a job\n3. work out how many sheets and how much money a print job needs",
+   "materials": "Ten sheets of used paper, chalk, a printed page, slips with cases, Figure 1.",
+   "previous_knowledge": "Pupils know input, processing and storage hardware and the words soft copy and hard copy.",
+   "introduction": "Tell the story: \"Mr Lawal wanted one page of a book. He clicked Print. The printer began. One page, five pages, twenty pages ... The whole book came out! The paper was finished, the money too.\" Ask, \"What should he have looked at before he clicked?\"",
+   "presentation": "Step 1: Three ways out. Draw the table of Figure 1 on the board. Screen: for reading and changing, costs no paper. Paper: for things that must hang, be signed or be read without electricity. Sound: for music, for speaking and for people who cannot see well. \"For a blind person a program can read the text aloud. The speaker takes the place of the screen.\"\nStep 2: Two kinds of printer. An inkjet printer sprays very small drops of ink on the paper. It is good for colour pictures. The ink can run when it gets wet. A laser printer uses a dry powder, called toner, and heat to fix it. It is quick and good for many pages of text. \"Do not touch the inside of a laser printer. It becomes very hot.\"\nStep 3: Before we print. Teach four questions. 1. Is the work correct? 2. Do I need it on paper? 3. Which pages do I need? 4. How many copies? Mr Lawal forgot question 3.\nStep 4: Work it out. Write the example on the board. \"The class newspaper has 6 pages. We need 5 copies.\" Pages in all: 6 × 5 = 30. If we print on one side: 30 sheets. If we print on both sides: 30 ÷ 2 = 15 sheets. Let pupils show with used paper why two pages fit on one sheet. \"The shop wants ₦50 for each printed page. How much is it for 30 pages?\" 30 × 50 = 1,500 naira. Printing on both sides saves paper, but here not money, because the shop counts pages.\nNow pairs do one alone: 4 pages, 10 copies, ₦50 for each page. (40 pages; 20 sheets on both sides; ₦2,000.)\nStep 5: Choose. Read the cases: 200 letters to parents, only text (laser printer); a colour photo for grandmother (inkjet printer); a film for the whole hall (projector and speakers); a blind man listens to his messages (speaker or headphones); a timetable that changes every day (screen). Pupils give reasons.\nBoard summary:\nOutput on a screen: to read and to change, no paper\nOutput on paper: to hang up, to sign, to read without electricity\nOutput as sound: music, speech, help for people who cannot see\nInkjet printer: small drops of ink, good for colour pictures\nLaser printer: powder and heat, quick, good for many pages\nBefore printing ask: Correct? Needed? Which pages? How many copies?\n6 pages × 5 copies = 30 pages\nOn both sides: 30 ÷ 2 = 15 sheets",
+   "evaluation": "1. Which output is best for a notice on the school gate?\n2. Which printer is good for many pages of text?\n3. Name two questions we ask before we print.\n4. A story has 8 pages. We need 3 copies. How many pages are printed? How many sheets do we need if we print on both sides?\n5. How can a person who cannot see use a computer?\n6. Why must we not touch the inside of a laser printer?\nAnswers:\n1. Output on paper\n2. A laser printer\n3. Any two: Is it correct? Do I need it on paper? Which pages? How many copies?\n4. 24 pages, 12 sheets\n5. A program reads the text aloud, and the speaker gives it out\n6. It becomes very hot",
+   "conclusion": "Fold a clean sheet once. \"How many sides can we write on now?\" Pupils show 4. Say together, \"Look first, print once, use both sides.\"",
+   "assignment": "1. A song sheet has 2 pages. The choir has 25 singers. How many pages must be printed? How many sheets, if both sides are used?\n2. The shop wants ₦50 for each page. How much does the choir pay?\n3. Write one thing that you would print and one thing that you would only read on the screen. Give reasons.\nAnswers:\n1. 50 pages, 25 sheets\n2. ₦2,500\n3. Pupil's own answer",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Three ways out of the computer",
+     "alt": "A table. Screen: monitor, projector, good for reading, changing, showing to many. Paper: printer, good for hanging up, signing, reading without electricity. Sound: speakers, headphones, good for music, speech, people who cannot see."
+    }
+   ]
+  },
+  {
+   "id": "p4-computer-studies-1-05",
+   "term": 1,
+   "week": 5,
+   "topic": "Computer Hardware",
+   "subtopic": "How the parts are joined: ports, cables and wireless",
+   "minutes": 40,
+   "covers": [
+    "Computer hard ware"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. explain what a port, a cable and wireless mean\n2. match five pieces of hardware to the way they are joined\n3. find out step by step why a device does not work",
+   "materials": "Strips of paper as cables, cards cut in different shapes (square, long, round) as plugs and a carton with the same holes, chalk, Figure 1.",
+   "previous_knowledge": "Pupils know the four groups of hardware and the ports on the system unit.",
+   "introduction": "Put three pupils in front: \"monitor\", \"system unit\", \"speaker\". The system unit whispers a word to the monitor through a long roll of paper. Then it claps to the speaker without touching. \"One message went through a thing between them, one went through the air. Hardware talks in both ways.\"",
+   "presentation": "Step 1: Ports have shapes. Show the carton with the holes. Pupils try the plugs. The square plug does not go into the round hole. \"Each port has its own shape, so that we join the right cable.\" Draw the four ports of Figure 1 on the board.\nStep 2: Four ports that we meet often. USB: a flat port for keyboard, mouse, printer, flash drive and phone cable. HDMI: a wide port for a monitor, television or projector. It carries picture and sound. Round port: small and round, for headphones, speakers or microphone. Network port: nearly square, for the cable that joins computers with one another.\nStep 3: Wireless. \"Wireless means without a wire. The signal goes through the air, in waves that we cannot see.\" A wireless mouse has a small battery. Bluetooth joins things that are near, for example a phone and a speaker in one room. Wi-Fi joins phones and computers with a network in a house or school. Ask, \"What is good about wireless?\" (No cable to fall over.) \"What is not so good?\" (The battery gets empty, thick walls make the signal weak.)\nStep 4: The mouse does not move. What do we do? \"We do not hit it. We are detectives.\" Write the questions in order.\n1. Is the computer on?\n2. Is the cable in its port? (Wireless: is the battery good?)\n3. Is it in the right port?\n4. Does another mouse work in this port?\nPlay it: a pupil thinks of a fault, for example \"the cable is loose\", and answers only yes or no. The class asks the four questions in order until the fault is found.\nStep 5: Safe hands. \"We may plug in a mouse. The big power plug is only for an adult. Never pull at a cable. Hold the plug. Never touch a cable with wet hands or a cable that is broken. A cable does not lie where people walk.\"\nBoard summary:\nPort: a place on the computer where a cable is joined\nUSB: keyboard, mouse, printer, flash drive\nHDMI: monitor, television, projector\nRound port: headphones, speakers, microphone\nNetwork port: joins computers with one another\nWireless: the signal goes through the air\nBluetooth: things that are near\nWi-Fi: a network in a house or school\nFault? Is it on? Is the cable in? Right port? Does another one work?\nHold the plug, never pull at the cable.\nWireless mouse: it needs a battery.",
+   "evaluation": "1. What is a port?\n2. Into which port do we put a flash drive?\n3. Which port carries picture and sound to a projector?\n4. What does wireless mean?\n5. The wireless mouse has stopped. The computer is on. What do you check first?\n6. How do we take out a cable in the right way?\nAnswers:\n1. A place on the computer where a cable is joined\n2. USB\n3. HDMI\n4. Without a wire; the signal goes through the air\n5. The battery of the mouse\n6. We hold the plug and do not pull at the cable",
+   "conclusion": "Matching game: half of the class are devices, half are ports. When you clap, each device finds its port: headphones, keyboard, projector, network cable, printer.",
+   "assignment": "1. Draw the USB port and the round port and write one device for each.\n2. Write one good point and one bad point of a wireless mouse.\n3. The speaker is silent. Write three questions that a detective would ask.\nAnswers:\n1. For example USB: mouse; round port: headphones\n2. Good: no cable in the way; bad: the battery can be empty\n3. For example: Is it on? Is the cable in? Is the sound too low?",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Four ports",
+     "alt": "Four boxes with the shape of a port and its use. USB, a flat opening: keyboard, mouse, printer, flash drive. HDMI, wide with slanting corners below: monitor, television, projector. Round port: headphones, speakers, microphone. Network port, nearly square with a step: cable to other computers."
+    }
+   ],
+   "care": "Read this first: Practise with paper cables. Only an adult handles power plugs and mains cables."
+  },
+  {
+   "id": "p4-computer-studies-1-06",
+   "term": 1,
+   "week": 6,
+   "topic": "Computer Software",
+   "subtopic": "What software is and how it differs from hardware",
+   "minutes": 40,
+   "covers": [
+    "Computer Software"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. explain what computer software is\n2. give four differences between hardware and software\n3. sort things into hardware and software",
+   "materials": "A recipe on paper, a pot or a drawing of one, a drum or desk, slips for sorting, chalk, Figure 1.",
+   "previous_knowledge": "Pupils know that hardware is what we can touch and that a program is a list of orders.",
+   "introduction": "Put a drum on the table. \"Drum, play!\" Nothing happens. Give a pupil the drum and hum a rhythm. Now there is music. \"The drum is the same as before. What came into it?\" (The rhythm, somebody who knows what to play.) Ask, \"Can I touch the rhythm?\"",
+   "presentation": "Step 1: Meaning. \"Software is all the programs that tell the hardware what to do.\" Write it on the board. \"A program is a list of orders for the computer. Software cannot be touched. We see only what it does.\" A new computer without any software would be like a drum without a drummer.\nStep 2: Two comparisons. Pot and recipe: the pot is hardware, the recipe is software. The same pot can make soup today and rice tomorrow, if the recipe changes. In the same way one computer can play music, write letters and count money, because we change the program. Ask for a third comparison. (Radio set and song, football and rules, school building and timetable.)\nStep 3: Differences. Draw Figure 1 on the board as a table and fill in each line with the class.\nTouch: hardware yes, software no.\nMade by: hardware is built in factories, software is written by programmers.\nWhen it does not work: a hardware part breaks and is repaired or changed. Software has a bug and is corrected.\nWater and dust: they harm hardware. A virus, a bad program, harms software and files.\nExamples: keyboard, monitor; a calculator program, a drawing program.\nStep 4: Sort. Read out: printer, game of cards on a phone, speaker, calculator app, flash drive, alarm on the phone, processor, program for drawing. Pupils knock on the desk for hardware and wave for software. Stop at \"calculator\". \"The small machine with keys is hardware. The calculator on a phone is a program.\" And a story on a flash drive? The flash drive is hardware. The story is a file, not a program.\nStep 5: One needs the other. \"The hardware is a body, the software gives it orders.\" Let pupils finish: \"A computer without software ...\" (does nothing useful). \"Software without hardware ...\" (has nothing to work on). Pairs write one sentence with both words.\nBoard summary:\nSoftware is all the programs that tell the hardware what to do.\nHardware: we can touch it. Built in factories. It can break.\nSoftware: we cannot touch it. Written by programmers. It can have bugs.\nPot and recipe: hardware and software\nExamples of software: calculator app, drawing program, game\nOne computer can do many jobs because we can change the program.\nHardware and software need each other.\nCalculator with keys: hardware. Calculator on a phone: software.\nA story or a photo is a file, not a program.",
+   "evaluation": "1. What is software?\n2. Who writes software?\n3. Is a flash drive hardware or software?\n4. Give two differences between hardware and software.\n5. Why can one phone play music and also show a map?\n6. In the comparison with cooking, what is like the software?\nAnswers:\n1. All the programs that tell the hardware what to do\n2. Programmers\n3. Hardware\n4. For example we can touch hardware but not software; hardware is built, software is written\n5. It has a different program for each job\n6. The recipe",
+   "conclusion": "Two teams stand up. Team Hardware names a part, for example \"speaker\". Team Software must answer with a program that needs it, for example \"music player\". Then they change.",
+   "assignment": "1. Write three examples of hardware and three of software.\n2. Make your own comparison: ... is like hardware, ... is like software.\n3. True or false? a) We can drop software on the floor. b) A printer is hardware. c) A game on a phone is software.\nAnswers:\n1. For example keyboard, mouse, printer; drawing program, game, calculator app\n2. Pupil's own answer\n3. a) false b) true c) true",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Hardware and software compared",
+     "alt": "A table with five questions. Touch: hardware yes, software no. Made by: workers in factories, programmers. What can go wrong: a part breaks, it has a bug. What harms it: water, dust, falling; a virus. Examples: keyboard, monitor; calculator app, drawing program."
+    }
+   ]
+  },
+  {
+   "id": "p4-computer-studies-1-07",
+   "term": 1,
+   "week": 7,
+   "topic": "Computer Software",
+   "subtopic": "System software: the operating system",
+   "minutes": 40,
+   "covers": [
+    "Computer Software"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. say what system software does\n2. name four jobs of the operating system\n3. give two names of operating systems",
+   "materials": "Slips with the names of the jobs, a chair as \"headteacher's office\", chalk, Figure 1.",
+   "previous_knowledge": "Pupils can tell hardware from software.",
+   "introduction": "Ask, \"What would happen in our school if there were no headteacher and no teachers for one day?\" Collect ideas: nobody rings the bell, two classes want the same room, visitors find nobody. \"A computer also needs somebody who keeps order. It is not a person. It is a program.\"",
+   "presentation": "Step 1: Two kinds of software. \"Some programs do the jobs that we want, such as drawing or counting. We meet them next week. Other programs look after the computer itself. These are called system software.\" The most important system software is the operating system.\nStep 2: Four jobs. Draw Figure 1 on the board: we are at the top, the hardware is at the bottom, the operating system is in the middle. Compare each job with the school.\n1. It starts first and gets the computer ready. (Somebody opens the gate in the morning.)\n2. It lets us open and close programs. (It says which class goes to which room.)\n3. It gives hardware to the programs: the printer, the screen, room in the memory. (It shares desks and books.)\n4. It keeps files and folders in order. (It looks after the registers.)\nStep 3: The way of an order. \"Hauwa clicks Print in a drawing program. The drawing program does not talk to the printer itself. It asks the operating system. The operating system passes the work to the printer.\" Act it with three pupils: the program speaks only to the operating system, and only the operating system speaks to the printer. Now two programs want to print at the same time. The operating system says, \"One after the other!\"\nStep 4: Names. \"On many computers the operating system is called Windows. Another one is Linux. Some computers use macOS. Many phones and tablets use Android, others use iOS.\" Pupils do not have to learn all of them. Two are enough. Ask, \"Does a phone have an operating system?\" Yes, each computer needs one, also the small ones.\nStep 5: Update. \"Programmers find bugs and repair them. Then they send a better version. This is called an update. It should be done by an adult, with enough battery, and we do not switch off in the middle.\" Ask why. (The work would be half done, and the computer might not start any more.)\nBoard summary:\nSystem software looks after the computer itself.\nThe most important one is the operating system.\nJobs of the operating system:\n1. starts first and gets the computer ready\n2. opens and closes programs\n3. shares the hardware among the programs\n4. keeps files and folders in order\nExamples: Windows, Linux, macOS; Android on many phones\nAn update is a better version of a program.\nA phone has an operating system too.\nThe programs ask the operating system when they need the printer or the screen.",
+   "evaluation": "1. What does system software do?\n2. What is the most important system software called?\n3. Name two jobs of the operating system.\n4. Name an operating system for computers and one for phones.\n5. Two programs want to print at the same time. Who decides?\n6. What is an update?\nAnswers:\n1. It looks after the computer itself\n2. The operating system\n3. Any two: starts the computer, opens and closes programs, shares the hardware, keeps files in order\n4. For example Windows; Android\n5. The operating system\n6. A better version of a program",
+   "conclusion": "One pupil is the operating system. Three programs shout together, \"I want the printer!\" \"I want the screen!\" \"I want the printer too!\" The pupil must give orders so that everybody gets a turn. The class claps if it was fair.",
+   "assignment": "1. Copy and complete: The operating system starts ..., opens and closes ... and keeps ... in order.\n2. Compare the operating system with a traffic warden or a market leader. Write two sentences.\n3. Ask an adult which operating system is on his or her phone.\nAnswers:\n1. first, programs, files and folders\n2. For example: The warden shows who may go first. The operating system shows which program may use the printer first.\n3. Pupil's own answer",
+   "figures": [
+    {
+     "n": 1,
+     "title": "The operating system stands in the middle",
+     "alt": "Four boxes one under the other, joined by double arrows: You; application programs (drawing, writing, music); the operating system, which keeps order and passes the orders on; hardware (screen, printer, memory, storage)."
+    }
+   ]
+  },
+  {
+   "id": "p4-computer-studies-1-08",
+   "term": 1,
+   "week": 8,
+   "topic": "Computer Software",
+   "subtopic": "Application software: the right program for the job",
+   "minutes": 40,
+   "covers": [
+    "Computer Software"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. say what application software is\n2. name five kinds of application software and their use\n3. choose the right application for a job",
+   "materials": "Six signs with pictures of applications, slips with twelve jobs, chalk, Figure 1.",
+   "previous_knowledge": "Pupils know software and system software.",
+   "introduction": "Hold up a spoon. \"I want to cut a tree with this.\" The class protests. \"I want to eat pounded yam with an axe!\" Laughing is allowed. \"For each job there is a right tool. In a computer the tools are programs. Today we fill our tool box.\"",
+   "presentation": "Step 1: Meaning. \"Application software is a program that helps us to do a job, for example to write, to count, to draw or to play. The short word is app.\" Compare: the operating system works for the computer, an application works for us.\nStep 2: Six kinds. Draw Figure 1 on the board and explain.\nWord processor: writes letters and stories.\nSpreadsheet: works with tables of numbers and adds them up.\nDrawing program: makes and colours pictures.\nBrowser: shows pages of the internet.\nMedia player: plays music and films.\nLearning program or game: we practise spelling, sums and quick thinking.\nStep 3: Which one? Hang up the six signs. Pupils draw the slips and stand under the right sign: a letter to the chairman (word processor); a birthday card with flowers (drawing program); the money of the class for trips, added up (spreadsheet); a film about volcanoes (media player); practise the 7 times table (learning program); look for the page of a museum (browser). Do the other six slips in the same way: a story, a list of marks with the total, a map of the village, a song, a spelling quiz, the page of a newspaper.\nStep 4: One job, two tools. \"Can I write a letter with a drawing program?\" Yes, but it is hard to correct. \"Can I add numbers in a word processor?\" I can write them, but it is not made for adding many. Say, \"Many tools can do a job a little. We take the one that does it best.\"\nStep 5: Where do apps come from? \"They are installed. This means: the program is put on the storage of the computer. Some cost money, some are free. Some bad programs look nice and do harm. So only an adult installs programs, and only from a place that he or she knows.\" Ask what we do when a window says \"Install now!\" (We do not click. We call the teacher.)\nBoard summary:\nApplication software (app): a program that helps us to do a job\n1. Word processor: letters, stories\n2. Spreadsheet: tables, adding numbers\n3. Drawing program: pictures\n4. Browser: pages of the internet\n5. Media player: music, films\n6. Learning program, game: practice and fun\nThe operating system works for the computer. An application works for us.\nTo install means to put a program on the computer. Ask an adult first.\nWe choose the application that does the job best.\nIf a window says \"Install now\", do not click. Call the teacher.",
+   "evaluation": "1. What is application software?\n2. Which application do we use to write a story?\n3. Which application adds up a list of numbers?\n4. Which application shows pages of the internet?\n5. What does \"to install\" mean?\n6. Is the operating system an application for letters? Explain.\nAnswers:\n1. A program that helps us to do a job\n2. A word processor\n3. A spreadsheet\n4. A browser\n5. To put a program on the storage of the computer\n6. No, it is system software and looks after the computer itself",
+   "conclusion": "Team game: you call a job, and one pupil of each team runs to the sign. Last question: \"I want to rest and play with my friends.\" The right answer is the door!",
+   "assignment": "1. Write the right application: a) an invitation with text b) a picture of a bird c) the marks of 30 pupils with the total.\n2. Think of an app that does not exist yet but would help your family. Draw its picture and write what it does.\n3. Why should a child not install programs alone?\nAnswers:\n1. a) word processor b) drawing program c) spreadsheet\n2. Pupil's own idea\n3. Some programs do harm or cost money",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Icons of six kinds of applications",
+     "alt": "Six square icons with names: word processor (a page with lines), spreadsheet (a table), drawing program (a brush), browser (a globe), media player (a play sign), learning program (7 × 8 = ?)."
+    }
+   ]
+  },
+  {
+   "id": "p4-computer-studies-1-09",
+   "term": 1,
+   "week": 9,
+   "topic": "Computer Software",
+   "subtopic": "A program that counts: reading and testing orders",
+   "minutes": 40,
+   "covers": [
+    "Computer Software"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. read a short program with \"repeat\", \"if\" and a counter\n2. follow it with a table and find the result\n3. find and correct one mistake in a program",
+   "materials": "Chalk, an empty box with the word \"count\" on it, slips with numbers, seeds, Figure 1.",
+   "previous_knowledge": "Pupils know orders with \"repeat\" and \"if\" from Primary 3 and know that software is made of programs.",
+   "introduction": "A pupil goes along one row and counts how many children wear something blue, without saying a word. \"What did you do in your head?\" The pupil explains: look at one child, if there is something blue, add one, go to the next. \"This is a program! Let us write it, so that a computer could do it.\"",
+   "presentation": "Step 1: The box for the number. \"A computer needs a place to keep the number while it counts. We think of a box with a name. Our box is called count. At the beginning we put 0 into it.\" Put the slip 0 into the box. \"Add 1 to count\" means: take out the old number, add 1, put in the new one.\nStep 2: Write the program. Draw Figure 1 on the board and read it slowly.\nPut 0 into count.\nRepeat for each mark: if the mark is 5 or more, add 1 to count.\nShow count.\nAsk, \"What does this program find out?\" (How many marks are 5 or more.)\nStep 3: Be the computer. The marks are 7, 4, 5, 9, 2, 6. Make a table and fill it in line by line with the class.\nMark 7: yes, count is 1.\nMark 4: no, count stays 1.\nMark 5: yes, count is 2. (5 is \"5 or more\".)\nMark 9: yes, count is 3.\nMark 2: no, count stays 3.\nMark 6: yes, count is 4.\nThe program shows 4. A pupil changes the slip in the box each time. \"Following a program step by step on paper is called a trace.\"\nStep 4: Now alone. Pairs trace the same program with 3, 8, 5, 1, 10. (No, yes, yes, no, yes: the program shows 3.) Then change the program: \"if the mark is less than 5\". What does it show for the same marks? (3 and 1: it shows 2.)\nStep 5: Find the bug. Write: \"Repeat for each mark: put 0 into count; if the mark is 5 or more, add 1 to count. Show count.\" Trace it with 7, 9, 6. It shows 1, but the right answer is 3. \"Why?\" The box is made empty again for each mark. The order \"Put 0 into count\" must come before the repeat, only once. \"One order in the wrong place, and the result is wrong. So programmers always test with a small example of which they know the answer.\"\nBoard summary:\nA program that counts:\n1. Put 0 into count.\n2. Repeat for each mark: if the mark is 5 or more, add 1 to count.\n3. Show count.\nMarks 7, 4, 5, 9, 2, 6: the program shows 4.\nFollowing a program step by step is called a trace.\n\"Put 0 into count\" comes before the repeat.\nWe test a program with a small example.\nIf a program gives a wrong result, we trace it and look for the order in the wrong place.",
+   "evaluation": "1. Why does the program need the box \"count\"?\n2. What is in the box at the beginning?\n3. The marks are 6, 2, 5. What does the program show?\n4. Does the mark 5 count in \"5 or more\"?\n5. What is a trace?\n6. Why must \"Put 0 into count\" not be inside the repeat?\nAnswers:\n1. To keep the number while it counts\n2. 0\n3. 2\n4. Yes\n5. Following a program step by step\n6. The box would be made empty again for each mark",
+   "conclusion": "The class is a living program: go along the rows and count \"if there is an A in your first name, add 1\". Each pupil who fits says the new number aloud. The last number is the result.",
+   "assignment": "1. Trace the program with the marks 9, 4, 8, 7, 3. What does it show?\n2. Write a program like this one that counts how many bottle tops in a heap are red.\n3. Change one line so that the program counts the marks that are 8 or more. What does it show for the marks of task 1?\nAnswers:\n1. 3\n2. Put 0 into count. Repeat for each bottle top: if it is red, add 1 to count. Show count.\n3. \"If the mark is 8 or more\"; it shows 2",
+   "figures": [
+    {
+     "n": 1,
+     "title": "A program that counts",
+     "alt": "Blocks one under the other: put 0 into count; repeat for each mark: if the mark is 5 or more, then add 1 to count; show count. At the right a box with the name count in which lies a slip with 0."
+    }
+   ]
+  },
+  {
+   "id": "p4-computer-studies-1-10",
+   "term": 1,
+   "week": 10,
+   "topic": "Computer Software",
+   "subtopic": "Hardware and software work together: the way of one letter",
+   "minutes": 40,
+   "covers": [
+    "Computer Software",
+    "Computer hard ware"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. describe the way of a letter from the key to the screen and to paper\n2. say at each station if hardware or software is at work\n3. act the way in a group without a mistake",
+   "materials": "Eight signs (user, keyboard, operating system, word processor, processor and RAM, monitor, storage, printer), a big paper with the letter A, chalk, a ball, Figure 1.",
+   "previous_knowledge": "Pupils know the groups of hardware, system software and application software.",
+   "introduction": "Let a letter travel: whisper \"A\" to a pupil in the first row, who passes it on to the last row. The last pupil writes it on the board. \"In a computer the letter also travels, but in less than the wink of an eye. Which stations does it pass?\"",
+   "presentation": "Step 1: Guess the stations. Pupils call out what must happen between pressing a key and seeing the letter. Write their words on the board without judging. Later tick what was right.\nStep 2: The way to the screen. Draw Figure 1 on the board and explain with the ball in the hand.\n1. The user, Kemi, presses the key A.\n2. The keyboard sends the number of the key to the system unit. (Hardware.)\n3. The operating system takes the number and asks, \"Which program is open?\" It gives it to the word processor. (Software.)\n4. The word processor puts the letter into the text at the place of the cursor. (Software.)\n5. The processor carries out the orders, and the text is held in RAM. (Hardware.)\n6. The monitor shows the A. (Hardware.)\nStep 3: The way to storage and to paper. When Kemi clicks Save, the operating system writes the text on the hard disk. When she clicks Print, it sends the text to the printer, and the A comes out on paper. \"Which copy is a hard copy?\" (The one on paper.)\nStep 4: Play it. Eight pupils get the signs and stand in their places. The big A goes from hand to hand. Each one says one sentence: \"I am the keyboard. I send the letter.\" \"I am the operating system. I give it to the right program.\" Then play a fault: the monitor closes its eyes. The class says what Kemi sees (nothing) and if the letter is lost (no, it is still in RAM). Next fault: the light goes off before Save. (The letter is lost.) Next fault: Save was clicked, then the light goes off. (The letter is on the hard disk.)\nStep 5: What have we learnt this term? Each group draws the way of the letter on a sheet, writes H for hardware or S for software at each station, and shows it to another group. They help each other to correct it.\nBoard summary:\nThe way of the letter A:\n1. The user presses the key.\n2. Keyboard (H) sends a number.\n3. Operating system (S) gives it to the open program.\n4. Word processor (S) puts the letter into the text.\n5. Processor and RAM (H) do the work and hold the text.\n6. Monitor (H) shows it.\nSave: to the hard disk (H)\nPrint: to the printer (H)\nWithout hardware nothing can happen. Without software the hardware does not know what to do.\nH = hardware, S = software",
+   "evaluation": "1. What does the keyboard send to the system unit?\n2. Which software gives the letter to the right program?\n3. Where is the letter before we save it?\n4. The monitor is broken. Is the text of Kemi lost?\n5. Put in order: monitor, keyboard, word processor, operating system.\n6. Name two pieces of hardware and two pieces of software in this story.\nAnswers:\n1. The number of the key\n2. The operating system\n3. In RAM\n4. No, it is still in RAM or, if saved, on the hard disk\n5. Keyboard, operating system, word processor, monitor\n6. For example keyboard and monitor; operating system and word processor",
+   "conclusion": "Play the way of the letter once more against the clock, but with the word \"END\". Three letters travel one after the other. The class reads the word from the monitor.",
+   "assignment": "1. Draw the way of the letter as a chain with arrows and write H or S at each station.\n2. Tell the story from the side of the letter: \"I am the letter K. A finger pressed me, and then ...\" Write five sentences.\n3. Revise for the test: the four groups of hardware and the two kinds of software.\nAnswers:\n1. User, keyboard H, operating system S, word processor S (processor and RAM H), monitor H\n2. Pupil's own story with the right order\n3. Input, processing, output, storage; system software, application software",
+   "figures": [
+    {
+     "n": 1,
+     "title": "The way of the letter A",
+     "alt": "Six stations joined by arrows: you press the key A; the keyboard (hardware) sends its number; the operating system (software) gives it to the open program; the word processor (software) puts the letter into the text; processor and RAM (hardware) do the work and hold the text; the monitor (hardware) shows the letter. Save goes to the hard disk, Print to the printer."
+    }
+   ]
+  },
+  {
+   "id": "p4-computer-studies-2-01",
+   "term": 2,
+   "week": 1,
+   "topic": "Starting up the Computer",
+   "subtopic": "Before we start: electricity and a safe place",
+   "minutes": 40,
+   "covers": [
+    "Starting up the Computer"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. name four checks before a computer is started\n2. describe the way of electricity from the socket to the computer\n3. say what a UPS and a surge protector do\n4. say what to do when they see a danger",
+   "materials": "Chalk, cards with the words socket, surge protector or UPS, system unit, monitor, an old cable without a plug, a carton as monitor, an empty cup, a wet cloth, Figure 1.",
+   "previous_knowledge": "Pupils know hardware and how the parts are joined.",
+   "introduction": "Play \"What is wrong here?\" Put a cup beside a drawn keyboard, lay a cable across the way and hang a wet cloth over the \"monitor\" (a carton). Pupils find the mistakes in one minute. \"A pilot checks the plane before he starts. We check the computer.\"",
+   "presentation": "Step 1: The way of the electricity. Draw Figure 1 on the board. The electricity comes from the socket in the wall. It goes through a surge protector or a UPS to the system unit and to the monitor. \"A surge is a sudden, very strong push of electricity, for example when the light comes back or in a thunderstorm. It can destroy a computer. A surge protector stops the push.\"\nStep 2: What is a UPS? \"The letters mean uninterruptible power supply. That is a long name for a box with a battery. When the light goes off, the battery gives electricity for some minutes.\" Ask, \"What do we do in these minutes?\" We save our work and shut down. We do not go on playing. A laptop has its own battery and does not need a UPS.\nStep 3: Four checks. Teach them with one finger each, and let pairs walk to a desk and do them with their eyes only.\n1. Place: Is the table firm and dry? Is there no food and no water?\n2. Air: Are the openings of the system unit free?\n3. Cables: Are they in the right ports? Is no cable broken, and does none lie where we walk?\n4. Hands: Are they clean and dry?\nStep 4: Who does what? \"The plug in the wall, the UPS switch and the generator are work for an adult. You look and tell. You do not touch.\" Pupils put jobs under \"I\" or \"adult\": wash my hands (I), put the plug into the socket (adult), see a broken cable and report it (I), pour fuel into a generator (adult), press the power button when the teacher says so (I).\nStep 5: Danger! Practise what to do when somebody sees smoke, sparks or a bare wire. Hands off. Step back and warn the others. Call the teacher, who switches off at the wall. No water on a fire with electricity, because water carries electricity to us. If somebody is stuck to a wire, we do not touch the person. We call an adult at once. Let the class do it once in earnest: \"Sparks!\"\nBoard summary:\nBefore we start the computer\n1. Place: firm, dry, no food, no water\n2. Air: openings free\n3. Cables: in the right ports, not broken\n4. Hands: clean and dry\nSocket - surge protector or UPS - system unit and monitor\nSurge protector: stops a sudden strong push of electricity\nUPS: has a battery and gives electricity for some minutes. Save and shut down!\nDanger: hands off, step back, call the teacher. No water on a fire with electricity.\nThe plug, the UPS and the generator are work for an adult.",
+   "evaluation": "1. Name the four checks before we start a computer.\n2. What does a surge protector do?\n3. What is in a UPS, and why is it useful?\n4. The light goes off, and the UPS is on. What do you do?\n5. You see a bare wire. What do you do?\n6. Why must we not pour water on a fire with electricity?\nAnswers:\n1. Place, air, cables, hands\n2. It stops a sudden strong push of electricity\n3. A battery; it gives electricity for some minutes when the light goes off\n4. I save my work and shut down\n5. I do not touch it, I step back, warn the others and call the teacher\n6. Water carries electricity to us",
+   "conclusion": "Checklist song: the class says the four words \"place, air, cables, hands\" to a clapped beat and points to the right place at each word. Faster each time.",
+   "assignment": "1. Draw the way of the electricity from the socket to the monitor.\n2. Look round at home with your eyes only: is there a socket with too many plugs or a broken cable? Tell an adult.\n3. Write two jobs that only an adult may do.\nAnswers:\n1. Socket, surge protector or UPS, system unit and monitor\n2. Pupil's own answer\n3. For example put the plug into the socket, pour fuel into the generator",
+   "figures": [
+    {
+     "n": 1,
+     "title": "The way of the electricity to the computer",
+     "alt": "From left to right: a socket on the wall, a surge protector or UPS, the system unit and the monitor. Blue cables go from the socket to the surge protector and from there to the system unit and to the monitor."
+    }
+   ],
+   "care": "Read this first: Pupils check with their eyes only. Plugs, sockets, UPS and generator are work for an adult. Use the old cable only when it has no plug and is not joined to anything."
+  },
+  {
+   "id": "p4-computer-studies-2-02",
+   "term": 2,
+   "week": 2,
+   "topic": "Starting up the Computer",
+   "subtopic": "Switching on step by step: what happens inside",
+   "minutes": 40,
+   "covers": [
+    "Starting up the Computer"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. switch on a desktop computer in the right order\n2. explain the word booting\n3. say what the computer does between the power button and the desktop",
+   "materials": "A carton model of a computer with drawn buttons, five cards with the steps, chalk, Figure 1.",
+   "previous_knowledge": "Pupils know the four checks and what the operating system is.",
+   "introduction": "Ask, \"What did you do this morning between waking up and leaving the house?\" Pupils say it in order: open the eyes, stretch, wash, dress, eat, take the bag. \"A computer also gets up in the morning. It cannot work in the first second.\"",
+   "presentation": "Step 1: Our part. An adult switches on at the wall. Then we do three things.\n1. Press the button of the UPS or of the surge protector, if the teacher says so.\n2. Press the button of the monitor. A small light shows that it is on.\n3. Press the power button of the system unit once and let it go. Do not hold it down.\nThen we wait. Pupils show the order at the carton model. \"A laptop has only one button for all.\"\nStep 2: The word. \"The starting of a computer, until it is ready for work, is called booting.\" Say it twice. It has nothing to do with the boots of a football player. If the computer was off before, we call it a cold start.\nStep 3: What happens inside. Draw Figure 1 on the board and tell it like a morning.\nPower on: electricity comes, the fan turns. The computer opens its eyes.\nSelf-test: a small program that always stays in the computer looks: Is there RAM? Is there a keyboard? Is there a drive? It is like feeling if arms and legs are all right.\nLoading: the operating system is copied from the storage into RAM. The computer dresses.\nReady: the sign-in page or the desktop appears. The computer opens the door and says \"Come in!\"\nStep 4: Why is the operating system copied each time? \"What happened to RAM when the computer was off?\" It was empty. So the operating system must be fetched again from the storage at each start.\nStep 5: Sign in. On many computers each user has a name and a password. We type them, press Enter, and wait again until all pictures are there and the pointer is no longer a turning ring. Nobody looks at the fingers of a person who types a password.\nStep 6: When it does not start. Mix up the cases, and pupils give the first thing to check. No light at all: is there electricity, is the button of the UPS on? The computer hums, but the screen is black: is the monitor on, is its cable in? A message on the screen: read it and call the teacher. \"We never press the power button again and again.\"\nBoard summary:\nSwitching on\n1. Do the four checks.\n2. UPS or surge protector on\n3. Monitor on\n4. Press the power button once.\n5. Wait.\nBooting is the starting of a computer until it is ready.\nInside: power on - self-test - operating system goes from storage to RAM - ready\nThen we sign in with name and password.\nNever press the power button again and again.\nRAM is empty when the computer is off. So the operating system must be loaded at each start.",
+   "evaluation": "1. What is booting?\n2. Which button do we press first, the one of the monitor or the one of the system unit?\n3. What does the computer do in the self-test?\n4. From where to where is the operating system copied?\n5. The computer hums, but the screen is black. Name two things that you check.\n6. What do we type when we sign in?\nAnswers:\n1. The starting of a computer until it is ready for work\n2. The one of the monitor\n3. It looks if its parts are there and all right\n4. From the storage into RAM\n5. If the monitor is on and if its cable is in\n6. Our name and our password",
+   "conclusion": "Five pupils hold the cards: checks, monitor, power button, self-test, desktop. They mix, the music stops (you clap), and they must stand in the right order before you have counted to ten.",
+   "assignment": "1. Write the steps for switching on in the right order.\n2. Compare the start of a computer with your morning in three sentences.\n3. Watch an adult switch on a phone. What appears first? What appears at the end?\nAnswers:\n1. Checks, UPS, monitor, power button, wait, sign in\n2. Pupil's own answer\n3. For example a name or sign of the maker first; at the end the page for the PIN or the pictures of the apps",
+   "figures": [
+    {
+     "n": 1,
+     "title": "What happens when a computer starts",
+     "alt": "Four boxes with arrows from top to bottom: power on, the fan turns; self-test, are RAM, keyboard and drive there; loading, the operating system goes from storage to RAM; ready, the sign-in page or the desktop appears."
+    }
+   ]
+  },
+  {
+   "id": "p4-computer-studies-2-03",
+   "term": 2,
+   "week": 3,
+   "topic": "Starting up the Computer",
+   "subtopic": "The desktop: icons, taskbar and Start button",
+   "minutes": 40,
+   "covers": [
+    "Starting up the Computer"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. name six parts of the desktop\n2. say what each part is for\n3. find the right way to open a program",
+   "materials": "A big sheet of paper as desktop, paper icons, a paper arrow, chalk, Figure 1.",
+   "previous_knowledge": "Pupils can start a computer and know the pointer, click and double-click.",
+   "introduction": "Look at the teacher's desk together. \"What lies on it? Chalk, register, bell, books. In the drawer are more things. Beside the desk is a waste basket.\" Write the list. \"When the computer is ready, it also shows a desk. That is why its first picture is called the desktop.\"",
+   "presentation": "Step 1: Look and name. Draw Figure 1 on the board. Point to each part, and the class repeats the name.\nBackground: the picture behind all things. It can be a photo or a colour.\nIcons: small pictures. Each one stands for a program, a file or a folder.\nPointer: moves with the mouse.\nTaskbar: the long bar, mostly at the bottom.\nStart button: opens the list of all programs.\nClock: shows time and often the date.\nStep 2: Icons talk. \"An icon is a picture that says what is behind it.\" Pupils guess: a picture of a basket (deleted files), a yellow folder (a place for files), a brush (drawing program), a globe (browser), a sheet with lines (text). Ask, \"Why pictures and not only words?\" (We find them quicker, and also people who read slowly understand them.)\nStep 3: Two ways to open a program. First way: double-click the icon on the desktop. Second way: click the Start button, look for the name in the list, click it once. \"On a phone there is no double-click. One tap opens the app.\" Act it with the paper desktop: a pupil moves the arrow, the class calls the sound \"tick\" or \"tick-tick\".\nStep 4: The taskbar helps. \"When a program is open, its picture is on the taskbar. If three programs are open, we see three. We click on one, and it comes to the front.\" Lay three sheets on top of one another. Tap on a small card on the taskbar, and a helper brings the sheet to the top.\nStep 5: Keep it tidy. Put twenty paper icons on the paper desktop. \"Find the drawing of the cow!\" Then take away what is not needed and put the rest in rows. \"Find it now!\" A desktop is not a store for all files. Later this term we put files into folders. Do not delete icons that others need.\nBoard summary:\nThe desktop is the first picture when the computer is ready.\nBackground: the picture behind\nIcon: small picture of a program, file or folder\nPointer: moves with the mouse\nTaskbar: shows which programs are open\nStart button: opens the list of programs\nClock: shows the time\nOpen a program:\n1. double-click its icon, or\n2. Start button, then click the name\nKeep the desktop tidy. Then we find things quickly.\nOn a phone one tap opens an app.",
+   "evaluation": "1. What is the desktop?\n2. What is an icon?\n3. Where do we see which programs are open?\n4. Name two ways to open a program.\n5. What does the Start button do?\n6. Why is it good when few icons are on the desktop?\nAnswers:\n1. The first picture when the computer is ready\n2. A small picture that stands for a program, file or folder\n3. On the taskbar\n4. Double-click the icon; click the Start button and then the name\n5. It opens the list of programs\n6. We find things quicker",
+   "conclusion": "The class draws a desktop in the air: you call \"background\", and all spread the arms; \"taskbar\", a long line at the bottom; \"Start button\", a point at the left; \"clock\", a point at the right; \"icons\", small squares.",
+   "assignment": "1. Draw a desktop with four icons of your own and a taskbar. Write the names of the parts.\n2. Design an icon for a program about farming and one for a program about songs.\n3. Which icon do you know from a phone? Draw it and write what it opens.\nAnswers:\n1. As in Figure 1\n2. Pupil's own drawings\n3. Pupil's own answer",
+   "figures": [
+    {
+     "n": 1,
+     "title": "The parts of the desktop",
+     "alt": "A monitor. On the screen are three icons at the left (bin, folder, text), the pointer, the background and at the bottom the taskbar with the Start button at the left, two open programs and the clock at the right."
+    }
+   ]
+  },
+  {
+   "id": "p4-computer-studies-2-04",
+   "term": 2,
+   "week": 4,
+   "topic": "Starting up the Computer",
+   "subtopic": "Windows: open, make small, make big, move and close",
+   "minutes": 40,
+   "covers": [
+    "Starting up the Computer"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. name the parts of a window\n2. say what the three buttons at the top right do\n3. work with two windows without losing one",
+   "materials": "Two sheets of coloured paper per pair as windows with a title bar and three buttons, a big sheet as desktop, a strip as taskbar, chalk, Figure 1.",
+   "previous_knowledge": "Pupils know the parts of the desktop and how to open a program.",
+   "introduction": "Hold a paper frame before your face and look through it. \"What do you see through a window of the house? A street, a tree, goats. Through each window we see something else.\" Hold up a second frame. \"In a computer, too, each program has its own window.\"",
+   "presentation": "Step 1: What is a window? \"A window is a frame on the screen in which a program or a file is open.\" Draw Figure 1 on the board. Title bar: the bar at the top with the name. Working area: the big part in the middle. Scroll bar: at the side, to see what is further down. Three buttons at the top right.\nStep 2: The three buttons.\n_ makes the window small. It is hidden, but it is still open. We find it on the taskbar.\n□ makes it as big as the whole screen. The same button makes it smaller again.\n× closes it. The program ends.\nPupils do it with paper: _ slide the sheet down under the taskbar strip, □ hold it before the whole desk, × put it away into the bag. \"The long names are minimise, maximise and close. On some computers the buttons are at the left and look different, but they do the same jobs.\"\nStep 3: Move it. \"Put the pointer on the title bar, hold the button down and drag.\" Pairs do it with one finger on the paper window. Ask, \"At which part must I hold it?\" (At the title bar.)\nStep 4: Two windows. Pairs have a window \"Letter\" and a window \"Music\". Give orders, one at a time: \"Open Letter. Open Music. Which one lies on top? (Music.) Bring Letter to the front with the taskbar. Make Music small. Does the music still play? (Yes, it is still open.) Close Music.\" Walk round and look at the desks. Then a pupil gives the orders.\nStep 5: The question at the end. \"When we close a letter that is not yet saved, a small window asks: Do you want to save? There are three answers.\" Write: Save, Don't save, Cancel. Save keeps the work and closes. Don't save throws the last changes away. Cancel goes back to the letter. Read cases: \"I have finished a good story.\" (Save.) \"I clicked × by mistake.\" (Cancel.) \"I have only played with the keys.\" (Don't save.)\nBoard summary:\nA window is a frame on the screen in which a program or file is open.\nTitle bar: shows the name. We hold it to move the window.\n_ minimise: hides the window, it stays open\n□ maximise: fills the screen\n× close: ends the program\nThe taskbar brings a window to the front.\n\"Do you want to save?\"\nSave: keeps the work\nDon't save: the last changes are lost\nCancel: back to the work\nA small window on the taskbar is still open.",
+   "evaluation": "1. What is a window on a computer?\n2. Which button closes a window?\n3. You click _. Is the program closed?\n4. At which part do we hold a window when we move it?\n5. How do we bring a hidden window back?\n6. You clicked × by mistake, and the computer asks about saving. What do you choose if you want to go on with your work?\nAnswers:\n1. A frame on the screen in which a program or file is open\n2. ×\n3. No, it is only hidden and still open\n4. At the title bar\n5. We click it on the taskbar\n6. Cancel",
+   "conclusion": "\"Window gymnastics\": pupils are windows. _ : squat. □ : stand up with arms and legs wide. × : sit down. Title bar: a hand on the head. The slowest one gives the next orders.",
+   "assignment": "1. Draw a window with title bar, working area and the three buttons. Write what the buttons do.\n2. Put in order: close the window, open the program, save the work, type the letter.\n3. Musa says, \"My music is gone, but I can still hear it.\" What has happened?\nAnswers:\n1. As on the board\n2. Open the program, type the letter, save the work, close the window\n3. He made the window small; it is still open and is on the taskbar",
+   "figures": [
+    {
+     "n": 1,
+     "title": "The parts of a window",
+     "alt": "A window with a title bar at the top that shows the name Letter to Aunty, three buttons at the top right (a low line to hide it, a square to fill the screen, a cross to close), the working area with lines of text, and a scroll bar at the right side."
+    }
+   ]
+  },
+  {
+   "id": "p4-computer-studies-2-05",
+   "term": 2,
+   "week": 5,
+   "topic": "Starting up the Computer",
+   "subtopic": "Shutting down, sleep and restart",
+   "minutes": 40,
+   "covers": [
+    "Starting up the Computer"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. shut down a computer in the right order\n2. tell shut down, sleep and restart apart\n3. explain why we do not just pull out the plug",
+   "materials": "Six cards with steps, the paper desktop of last week, chalk, Figure 1.",
+   "previous_knowledge": "Pupils can start a computer, work with windows and answer the question about saving.",
+   "introduction": "Act two evenings. First evening: you throw books, drop the chalk, leave the door open and run off. Second evening: you close the books, clean the board, close the windows and lock the door. \"Which classroom is ready for tomorrow? The computer also wants a good evening.\"",
+   "presentation": "Step 1: What is open? \"Before we go, we look at the taskbar. Is something still open?\" Pairs lay three paper windows on the desktop. They save each one, then close it.\nStep 2: The steps. Put the cards on the board in mixed order, and the class sorts them.\n1. Save the work.\n2. Close all windows.\n3. Click the Start button and the sign for power.\n4. Choose Shut down.\n5. Wait until the light of the system unit is off.\n6. Switch off the monitor. An adult switches off the UPS and the socket.\nAsk, \"Why must we wait at step 5?\" The operating system still puts its things in order and writes the last data on the disk.\nStep 3: Three choices. Draw Figure 1 on the board. Shut down: all programs end, the computer goes off. It is for the end of the day. Sleep: the work stays in RAM, the screen is dark, the computer uses only a little electricity. It wakes up quickly. It is for a short break. Restart: the computer goes off and starts again by itself. It helps when something does not work well, or after an update.\nStep 4: Which one? Read out the cases. School is over. (Shut down.) Break time, ten minutes. (Sleep.) A program hangs, and the teacher has tried everything else. (Restart.) After an update a window asks for it. (Restart.) The holidays begin. (Shut down, and an adult pulls out the plug.) Then ask a harder one: \"The computer sleeps, and the light goes off. Is unsaved work safe?\" No, because sleep keeps the work in RAM, and RAM needs electricity. So we save also before a break.\nStep 5: Never like this. \"Kola pulls out the plug because he is in a hurry. What can happen?\" Work that was not saved is lost. A file that is just being written can be spoiled. The computer may start badly the next time. \"Holding the power button for a long time is like pulling the plug. Only the teacher does it, when nothing else helps.\"\nBoard summary:\nShutting down\n1. Save the work.\n2. Close all windows.\n3. Start button, power sign\n4. Shut down\n5. Wait until the light is off.\n6. Monitor off; an adult switches off the socket.\nShut down: end of the day\nSleep: short break, the work stays in RAM. Save first!\nRestart: off and on again by itself, helps when something hangs\nNever pull out the plug of a running computer.\nIf we pull it out, unsaved work is lost and a file can be spoiled.",
+   "evaluation": "1. What are the first two steps of shutting down?\n2. Why do we wait until the light is off?\n3. What is the difference between sleep and shut down?\n4. When do we choose Restart? Give one case.\n5. The computer sleeps with unsaved work, and the light goes off. What happens?\n6. Name one thing that can happen when we pull out the plug of a running computer.\nAnswers:\n1. Save the work, close all windows\n2. The computer still puts its things in order and writes the last data\n3. In sleep the work stays in RAM and the computer wakes quickly; after shut down all programs are ended and it is off\n4. For example when a program hangs or after an update\n5. The unsaved work is lost\n6. For example unsaved work is lost, or a file is spoiled",
+   "conclusion": "Evening of the computers: all pupils are computers and hum softly. Call \"sleep!\" (head on the arms, still humming), \"wake up!\", \"restart!\" (silent for three seconds, then stand and hum) and \"shut down!\" (quite silent).",
+   "assignment": "1. Write the six steps of shutting down from memory. Compare with the board summary.\n2. What do we choose? a) lunch break b) end of the school day c) a program does not answer.\n3. Write a note for Kola with one reason why he should not pull out the plug.\nAnswers:\n1. As on the board\n2. a) sleep b) shut down c) restart, with the teacher\n3. For example: Dear Kola, your file can be spoiled.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Shut down, sleep or restart?",
+     "alt": "A table. Shut down: all programs end, electricity off, for the end of the day. Sleep: programs stay open in RAM, very little electricity, for a short break. Restart: all programs end and the computer starts again, electricity stays on, for a program that hangs or an update."
+    }
+   ]
+  },
+  {
+   "id": "p4-computer-studies-2-06",
+   "term": 2,
+   "week": 6,
+   "topic": "Using the Computer",
+   "subtopic": "Cut, copy, paste and undo",
+   "minutes": 40,
+   "covers": [],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. mark words in a text and say why we mark them\n2. use cut, copy, paste and undo in the right place\n3. bring a mixed text into the right order in few steps",
+   "materials": "For each pair a strip of paper with a short text in four sentences, scissors, a small box or envelope (\"clipboard\"), chalk, Figure 1.",
+   "previous_knowledge": "Pupils can type, correct with Backspace and Delete, and open and close windows.",
+   "introduction": "Write on the board: \"She ate the orange. Bola washed the orange. Then she peeled it.\" Read it aloud. \"What a funny girl!\" Ask how to repair it in an exercise book. (Write all of it again.) \"In a computer nobody writes it again. We take sentence 1 and carry it to the end.\"",
+   "presentation": "Step 1: Mark first. \"Before we give an order, we show the computer which words we mean. We put the pointer before the first letter, hold the button down and drag to the last letter. The words get a coloured background. This is called marking or selecting.\" Colour a sentence on the board with chalk at the side to show it.\nStep 2: Four orders. Draw Figure 1 on the board. Between the text and the new place lies a box that we do not see. It is called the clipboard.\nCut: takes the marked words out of the text and puts them into the box.\nCopy: leaves the words where they are and puts a second copy into the box.\nPaste: puts what is in the box into the text, at the place of the cursor.\nUndo: takes back the last step. \"A second chance!\"\nStep 3: Do it with scissors. Pairs get the strip: \"She ate the orange. Bola washed the orange. Then she peeled it. It was sweet.\" They cut out the first sentence with the scissors, put it into the envelope, choose the place of the cursor (before \"It was sweet\") and paste it there. Read: \"Bola washed the orange. Then she peeled it. She ate the orange. It was sweet.\" Good! Collect the scissors.\nStep 4: Cut or copy? \"The refrain of a song comes three times. We type it once. Which order?\" (Copy, then paste two times.) \"The address is at the bottom, but it must be at the top.\" (Cut and paste.) Say, \"What is in the box stays there until we cut or copy something new. So we can paste many times.\" Ask, \"What is lost if I cut A, and then cut B before I have pasted A?\" (A is no longer in the box.)\nStep 5: Short ways on the keyboard. On many computers we hold Ctrl and press a letter: X for cut, C for copy, V for paste, Z for undo. Pupils find the letters on the paper keyboard. X, C and V stand side by side in the lowest row, and Z is on their left. Dictate a small job, and they press the keys on paper: mark, Ctrl and C, go to the end, Ctrl and V.\nStep 6: Honest use. \"Copying is quick. But if we copy the words of another person and say they are ours, this is not honest.\" We write our own words or say who wrote them.\nBoard summary:\nFirst mark the words, then give the order.\nCut (Ctrl + X): takes the words out\nCopy (Ctrl + C): makes a second copy, the first one stays\nPaste (Ctrl + V): puts them in at the cursor\nUndo (Ctrl + Z): takes back the last step\nCut and copied words wait in the clipboard.\nTo move: cut and paste\nTo write again: copy and paste\nDo not say that the words of others are yours.\nUndo is our second chance.",
+   "evaluation": "1. What must we do before we cut or copy?\n2. What is the difference between cut and copy?\n3. At which place are the words pasted?\n4. We deleted a sentence by mistake. Which order helps?\n5. The refrain must come three times. We have typed it once. How many times do we paste?\n6. Where do the words wait between cut and paste?\nAnswers:\n1. Mark the words\n2. Cut takes the words away; copy leaves them and makes a second copy\n3. At the cursor\n4. Undo\n5. Two times\n6. In the clipboard",
+   "conclusion": "Living text: five pupils hold the words \"milk\", \"Ada\", \"drinks\", \"cold\", \"today\". The class gives orders such as \"Cut Ada, paste before milk\" until the sentence is right: Ada drinks cold milk today.",
+   "assignment": "1. Write the orders that repair this text: \"He puts on his shoes. Sule puts on his socks.\"\n2. Cut a short text from an old paper into sentences, mix them and let someone at home bring them into the right order.\n3. Which keys do we press for undo?\nAnswers:\n1. Mark the first sentence, cut, put the cursor at the end, paste\n2. Pupil's own work\n3. Ctrl and Z",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Cut and paste: a sentence moves",
+     "alt": "Left the text before: She ate the orange. Bola washed the orange. Then she peeled it. The first sentence is marked. An arrow 1 cut goes to a box, the clipboard, with this sentence. An arrow 2 paste goes to the text after: Bola washed the orange. Then she peeled it. She ate the orange."
+    }
+   ],
+   "care": "Read this first: Count the scissors before and after Step 3 and hand them over with the handles first."
+  },
+  {
+   "id": "p4-computer-studies-2-07",
+   "term": 2,
+   "week": 7,
+   "topic": "Using the Computer",
+   "subtopic": "Files and folders: a place for everything",
+   "minutes": 40,
+   "covers": [],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. explain what a folder is\n2. draw a tree of folders for a small collection of files\n3. say the way to a file from folder to folder",
+   "materials": "Twelve slips with names of files, six old envelopes or folded sheets as folders, a big sheet or carton, chalk, Figure 1.",
+   "previous_knowledge": "Pupils know what a file is and how to give it a good name.",
+   "introduction": "Empty your bag on the table: pens, books, keys, a handkerchief, a biscuit paper. \"Find my red pen!\" Then put all into the pockets where they belong. \"Find it now!\" Ask, \"What do pockets do?\" (They keep like things together.)",
+   "presentation": "Step 1: Folder. \"A folder is a place in the storage where we keep files that belong together. It has a name, like a file. In a folder there can also be other folders.\" Draw the sign of a folder. Hold up an envelope with the name \"Class 4\" and put two smaller ones into it.\nStep 2: Sort. Give the twelve slips to groups: maths test 1, maths test 2, letter to parents, letter to head, photo sports day, photo garden, song morning, song harvest, story hare, story river, list of names, list of books. \"Which files belong together?\" Groups make envelopes: Maths, Letters, Photos, Songs, Stories, Lists. Each one gets two slips. 6 × 2 = 12, so none is left over.\nStep 3: The tree. Draw Figure 1 on the board. It begins at the top with the folder \"Class 4\". Under it are three folders, and in them the files. \"It looks like a tree that stands on its head. Where is the photo of the garden?\" Pupils say the way: Class 4, then Photos, then garden. \"We write the way like this: Class 4 > Photos > garden.\" Each group says the way to another file.\nStep 4: Four things we do with a folder.\nNew folder: right click on an empty place, choose New and Folder, type the name.\nOpen: double-click it.\nMove a file: drag it into the folder.\nDelete: the folder goes into the bin with all that is in it. \"Look inside first! Ask when it belongs to others.\"\nGroups do these four things with the envelopes.\nStep 5: Rules for good order. Not too many files in one folder. Names that others understand. The folder of a friend is private: we do not open it without asking. Ask, \"Would you make one folder with 300 files or 300 folders with one file?\" Neither! Both make us search for a long time.\nBoard summary:\nA folder is a place where we keep files that belong together.\nA folder can hold files and other folders.\nWay to a file: Class 4 > Photos > garden\nWe can:\n1. make a new folder\n2. open it\n3. move files into it\n4. delete it (look inside first!)\nGive folders clear names.\nDo not open the folder of another person without asking.\nFiles that belong together go into one folder.\nA full folder is hard to search, so we make smaller ones.",
+   "evaluation": "1. What is a folder?\n2. Can a folder hold another folder?\n3. Write the way to the file \"test 2\" in the folder Maths, which is in the folder Class 4.\n4. How do we open a folder?\n5. What happens to the files when we delete a folder?\n6. Into which folder would you put \"poem about the moon\": Lists, Stories or Photos?\nAnswers:\n1. A place in the storage where we keep files that belong together\n2. Yes\n3. Class 4 > Maths > test 2\n4. With a double-click\n5. They go into the bin with the folder\n6. Stories (or a new folder Poems)",
+   "conclusion": "Way-finding race: call a file, and two teams say the way as fast as they can. A point only for the right way without a missing folder.",
+   "assignment": "1. Draw a tree of folders for your family: photos, papers, music, each with two files.\n2. Sort in folders: goat, mango, Kano, sheep, orange, Enugu. Give the folders names.\n3. Tidy one shelf, box or bag at home so that like things are together. Write what you did.\nAnswers:\n1. Pupil's own drawing\n2. For example Animals: goat, sheep; Fruits: mango, orange; Towns: Kano, Enugu\n3. Pupil's own answer",
+   "figures": [
+    {
+     "n": 1,
+     "title": "A tree of folders",
+     "alt": "At the top the folder Class 4. Under it three folders: Maths with the files test 1 and test 2, Letters with parents and head, Photos with sports day and garden. Below: the way Class 4, Photos, garden."
+    }
+   ]
+  },
+  {
+   "id": "p4-computer-studies-2-08",
+   "term": 2,
+   "week": 8,
+   "topic": "Data and Information",
+   "subtopic": "What is data and what is information?",
+   "minutes": 40,
+   "covers": [
+    "Data and Information"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. explain the words data and information\n2. change data into information with three small examples\n3. say which question a piece of information answers",
+   "materials": "Slips with the numbers 34, 36, 35 and others, a cup with a price tag, chalk, Figure 1.",
+   "previous_knowledge": "Pupils know that input is the data we put into a computer and output is the result.",
+   "introduction": "Write only this on the board: 12. \"Please copy this important news!\" Pupils wonder. \"Twelve what?\" Let them guess: goats, naira, years, o'clock. Then add words: \"12 pupils are absent today.\" \"Now you know something! What did I add?\" (What the number means.)",
+   "presentation": "Step 1: Two words. \"Data are facts that nobody has put in order yet: numbers, words, pictures or sounds. Alone they tell us little.\" \"Information is data that has been put in order or worked on, so that it means something to us.\" Write both sentences on the board. Say that we can use both words for one thing or for many.\nStep 2: First example. Draw Figure 1 on the board. The data: Bola 34, Uche 36, Zara 35. \"What are these numbers? Shoe sizes!\" So Uche needs the biggest shoes, and the shoe seller must bring the sizes 34, 35 and 36. This is information. It helps the seller to decide.\nStep 3: Second example. Say, \"red, green, red, red, blue, red, green\". These are the favourite colours of seven pupils, not in order. Count with the class: red 4, green 2, blue 1. The information: most of the seven pupils like red. The class can now buy red paper for the party.\nStep 4: Third example. Write: 6, 8, 7. \"These are the hours that Tayo slept on three nights.\" Add: 6 + 8 + 7 = 21 hours. Divide by 3: 21 ÷ 3 = 7. The information: Tayo slept about 7 hours each night. \"What did we do with the data each time?\" Compare, count, add, divide. This work is called processing.\nStep 5: Is it data or information? Read out, and pupils show one finger for data, two for information. \"35, 38, 33.\" (Data.) \"The tallest girl in class is Amina.\" (Information.) \"Mon, Tue, rain, sun, rain.\" (Data.) \"It rained on two of three days.\" (Information.) \"The bus leaves at 7 o'clock.\" (Information.)\nThen say, \"What is information for one person can be data for another. The mark 15 tells Emeka how good his work was. The headteacher takes the marks of 200 pupils as data and works out which class needs help.\"\nBoard summary:\nData: facts that are not yet in order or worked on (numbers, words, pictures, sounds)\nInformation: data that has been put in order or worked on, so that it means something\nExample:\nData: Bola 34, Uche 36, Zara 35\nInformation: Uche has the biggest shoe size.\nProcessing: compare, count, add, put in order\nData - processing - information\nInformation helps us to decide.\nData: 6, 8, 7 hours of sleep\n6 + 8 + 7 = 21 and 21 ÷ 3 = 7\nInformation: Tayo slept about 7 hours each night.",
+   "evaluation": "1. What are data?\n2. What is information?\n3. Data or information? a) 7, 9, 4, 8 b) Class 4 has won the race.\n4. The data are 10, 20, 30. Work out the total. What could it mean?\n5. Name three things that we can do when we process data.\n6. Why does a shoe seller need information about shoe sizes?\nAnswers:\n1. Facts that are not yet in order or worked on\n2. Data that has been put in order or worked on, so that it means something\n3. a) data b) information\n4. 60; for example 60 naira in three days or 60 oranges in three baskets\n5. For example compare, count, add, put in order\n6. To decide which shoes to bring",
+   "conclusion": "Pass the number: you say a bare number, for example 40. Each of five pupils adds words that make it information: \"40 pupils are in my class.\" \"My uncle is 40 years old.\" No sentence may come twice.",
+   "assignment": "1. Write down the ages of the people in your home. These are data. Then write two sentences of information.\n2. Make information from the data: Monday 5 eggs, Tuesday 3 eggs, Wednesday 7 eggs.\n3. Write one bare number and three different meanings for it.\nAnswers:\n1. For example: My brother is the youngest. My mother is four years older than my aunt.\n2. For example: 15 eggs in three days; most eggs on Wednesday\n3. Pupil's own answer",
+   "figures": [
+    {
+     "n": 1,
+     "title": "From data to information",
+     "alt": "Three boxes with arrows. Data: Bola 34, Uche 36, Zara 35. Processing: compare the numbers. Information: Uche has the biggest shoe size."
+    }
+   ]
+  },
+  {
+   "id": "p4-computer-studies-2-09",
+   "term": 2,
+   "week": 9,
+   "topic": "Data and Information",
+   "subtopic": "Kinds of data: numbers, words, pictures and sounds",
+   "minutes": 40,
+   "covers": [
+    "Data and Information"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. name four kinds of data and give an example of each\n2. choose the right input and output device for each kind\n3. fill in a form with the right kind of data",
+   "materials": "A form copied on paper for each pupil or pair, a small picture, a bell, chalk, Figure 1.",
+   "previous_knowledge": "Pupils know the difference between data and information.",
+   "introduction": "Tell a small event in four ways without explaining: write \"14:05\" on the board, write \"a goat in the garden\", show a quick drawing of a goat, and make \"meh!\" Ask, \"Four pieces of data about the same event. How are they different?\"",
+   "presentation": "Step 1: Four kinds. Draw Figure 1 on the board and fill it in with the class.\nNumbers: 14, 250, 37. We can add and compare them.\nWords (text): names, letters, sentences. We can put them in the order of the ABC.\nPictures: photos, drawings, maps. A film is many pictures one after the other.\nSounds: voices, music, a bell.\nStep 2: Test your ear and eye. Give examples, and pupils name the kind: the photo in a passport (picture), the price of rice (number), the name of the capital (words), a song (sound), a map of Nigeria (picture), \"Danger! Deep water\" (words).\nStep 3: A trap. \"Is a phone number a number?\" It is written with figures. But does anybody add two phone numbers? No. And the 0 at the beginning must stay. So a computer often keeps it as text. The same is true for the number on a house or on the shirt of a football player. \"Ask: would I add it or compare how big it is? If not, it is only a name made of figures.\"\nStep 4: Way in, way out. For each kind the class names one input and one output device. Numbers and words: keyboard, monitor or printer. Pictures: camera or scanner, monitor, projector or printer. Sounds: microphone, speakers. \"Which kind of data needs the most room in the storage?\" A film needs very much, then photos and songs. A page of words needs little.\nStep 5: A form. \"A form asks for data in the right place.\" Write it on the board: Name: ... Age: ... Class: ... Favourite animal (draw it): ... Pupils fill it in. Then ask, \"What is wrong here? Age: Musa. Name: 9.\" The data are in the wrong place. \"A good computer program looks at this. If you type a word at Age, it says: Please type a number.\" Ask why this is helpful. (Mistakes are found at once.)\nRemind the class: we fill in forms with our own data only when a parent or teacher says yes.\nBoard summary:\nFour kinds of data\n1. Numbers: 14, 250, 37 (we can add and compare them)\n2. Words: names, sentences\n3. Pictures: photos, drawings, maps, films\n4. Sounds: voices, music\nA phone number is kept as text, because nobody adds it.\nInput: keyboard, camera, scanner, microphone\nOutput: monitor, printer, speakers\nA form asks for the right data in the right place.\nIn the wrong place data have no meaning: Name: 10, Age: Hadiza.\nFilms need the most room in the storage.",
+   "evaluation": "1. Name the four kinds of data.\n2. Which kind of data is a map?\n3. Why is a phone number often kept as text?\n4. Which input device takes in sound, and which output device gives it out?\n5. What is wrong in this form? Name: 10. Age: Hadiza.\n6. Which needs more storage, a page of text or a film?\nAnswers:\n1. Numbers, words, pictures, sounds\n2. A picture\n3. Nobody adds it, and the 0 at the beginning must stay\n4. Microphone; speakers\n5. The two pieces of data are in the wrong places\n6. A film",
+   "conclusion": "Four corners with the signs number, words, picture, sound. Show or say a piece of data, and pupils go to the corner. Finish with \"the number on the shirt of a player\". Those who go to \"words\" may explain it to the others.",
+   "assignment": "1. Collect one piece of data of each kind about your street: a number, words, a picture and a sound (describe it in words).\n2. Make a form with four questions for a class library.\n3. Which kind? a) 38 kg b) a birthday song c) the drawing of a lorry d) Port Harcourt\nAnswers:\n1. For example 12 houses, the name of the street, a drawing of a shop, the call of a hawker\n2. For example name, class, title of the book, day\n3. a) number b) sound c) picture d) words",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Four kinds of data",
+     "alt": "A table with examples and devices. Numbers: 14, 250, 37; keyboard; monitor, printer. Words: names, sentences; keyboard; monitor, printer. Pictures: photo, map, film; camera, scanner; monitor, projector, printer. Sounds: voice, music, bell; microphone; speakers."
+    }
+   ]
+  },
+  {
+   "id": "p4-computer-studies-2-10",
+   "term": 2,
+   "week": 10,
+   "topic": "Data and Information",
+   "subtopic": "Collecting data: a clear question, a tally and a table",
+   "minutes": 40,
+   "covers": [
+    "Data and Information"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. ask a question with clear choices to collect data\n2. record the answers with a tally and count them\n3. read two facts from the finished table",
+   "materials": "A sheet for each group with an empty table, chalk, Figure 1.",
+   "previous_knowledge": "Pupils know tally marks and the four kinds of data.",
+   "introduction": "Ask four pupils, one after the other, \"What do you like?\" The answers have nothing in common: football, my mother, red, sleeping. \"Can I count this?\" No. \"The pupils were good. My question was bad! Today we learn to ask so that we can count.\"",
+   "presentation": "Step 1: A question that we can count. A good question asks for one thing only and gives clear choices, and everybody understands it in the same way. \"How do you come to school: on foot, by bicycle, by keke or motorcycle, by car or bus?\" Repair two bad ones with the class. \"Do you drink a lot?\" (How many cups of water did you drink yesterday: 0 to 2, 3 to 5, more than 5?) \"Do you like sport and music?\" (Two questions in one: ask them one after the other.)\nStep 2: The plan. Before we start we decide: What do we want to know? Whom do we ask? How do we write it down? Each pupil is asked only once. We are friendly and do not laugh at an answer. Nobody must answer.\nStep 3: Record it. Draw Figure 1 on the board. It shows the answers of a class of 30 pupils to the question \"Which fruit do you like best?\" For each answer we draw one line, and the fifth line goes across. At the end we count: mango 12, orange 8, banana 6, pawpaw 4. Check: 12 + 8 + 6 + 4 = 30. \"Why do we add?\" If the sum is not 30, we have forgotten somebody or counted somebody twice.\nStep 4: Your own survey. Groups choose one question: way to school, favourite fruit, cups of water drunk yesterday (0 to 2, 3 to 5, more than 5), or favourite game. They write the choices into the table, ask the pupils of two rows, and draw the tally. They count and compare the total with the number of pupils they asked.\nStep 5: What do we see? Read Figure 1 like a detective. Mango has the most answers. Pawpaw has the fewest. Mango has 4 more than orange (12 − 8 = 4). Each group writes two such sentences about its own table and reads them aloud. \"Our lines were data. Your sentences are information.\"\nTell the groups to keep the tables. We need them next term.\nBoard summary:\nCollecting data\n1. Ask a clear question with choices.\n2. Ask each person once.\n3. Make one tally line for each answer.\n4. Count and check the total.\nFruit: mango 12, orange 8, banana 6, pawpaw 4\nCheck: 12 + 8 + 6 + 4 = 30\nInformation: Mango has the most answers. Mango has 4 more than orange.\nA good question asks for one thing only, and everybody understands it in the same way.\nWe are friendly and do not laugh at an answer.",
+   "evaluation": "1. Why is \"What do you like?\" not a good question for a survey?\n2. How many times do we ask each person?\n3. Why do we add up the numbers at the end?\n4. In Figure 1, how many pupils like orange or banana?\n5. Write a clear question with three choices about free time.\n6. The tally shows three bundles and one line. Which number is it?\nAnswers:\n1. The answers have nothing in common, we cannot count them\n2. Once\n3. To see that nobody is forgotten or counted twice\n4. 14\n5. For example: What do you like best after school: football, reading or drawing?\n6. 16",
+   "conclusion": "Living table: call the question \"How did you come to school?\" and let pupils stand in four rows. The class counts the rows, adds up and compares with the number of pupils present.",
+   "assignment": "1. Ask ten people at home or near your house one clear question with three choices. Make a tally.\n2. Write two sentences of information about it.\n3. Check your total. Is it 10?\nAnswers:\n1. Pupil's own table\n2. Pupil's own sentences\n3. It must be 10 if each person was asked once",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Favourite fruit of 30 pupils",
+     "alt": "A tally table: mango 12, orange 8, banana 6, pawpaw 4. The total is 30."
+    }
+   ],
+   "care": "Read this first: Choose questions that shame nobody. Do not ask about money, food at home or family matters. A pupil may stay silent."
+  },
+  {
+   "id": "p4-computer-studies-3-01",
+   "term": 3,
+   "week": 1,
+   "topic": "Data and Information",
+   "subtopic": "From a table to a picture chart",
+   "minutes": 40,
+   "covers": [
+    "Data and Information"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. say why a chart can be easier to read than a table\n2. draw a picture chart with a key\n3. read a picture chart with half pictures",
+   "materials": "Squared paper, crayons, the survey tables of last term, bottle tops, chalk, Figure 1.",
+   "previous_knowledge": "Pupils can collect data with a tally and make a table.",
+   "introduction": "Write quickly ten numbers on the board, for example 17, 4, 12, 9 ... and rub them out after five seconds. \"Which was the biggest?\" Few know. Then draw four towers of different height, rub them out after three seconds and ask, \"Which tower was the highest?\" All know it. \"Our eyes are quick with pictures.\"",
+   "presentation": "Step 1: What is a chart? \"A chart is a picture of numbers. A picture chart shows them with small pictures. Another word for it is pictogram.\" It does not give more data than the table, but we see at once what is most and what is least.\nStep 2: The key. Say, \"Class 4 collected plastic bottles for a week: Monday 8, Tuesday 4, Wednesday 10, Thursday 6, Friday 12.\" Ask, \"Must I draw 12 bottles for Friday?\" That is long. So one picture stands for 2 bottles. This line is called the key. Without the key nobody can read the chart.\nStep 3: Work it out. Divide each number by 2. Monday 8 ÷ 2 = 4 pictures, Tuesday 2, Wednesday 5, Thursday 3, Friday 6. Draw Figure 1 on the board, picture by picture, with the pupils counting. All pictures are of the same size and stand exactly under one another. Ask, \"Why?\" (Otherwise a short row can look longer than a long one.)\nStep 4: Half a picture. \"On Saturday 5 bottles came. 5 ÷ 2 is 2 and a half.\" Draw 2 pictures and half a picture. Half a picture stands for 1 bottle. Pupils say how to draw 7 (3 and a half) and 9 (4 and a half).\nStep 5: Draw your own. Groups take their survey table of last term. They choose a key (1 or 2), draw the chart on squared paper with a title, and write the key below. Go round and look for title, key and equal pictures. Then groups ask each other questions such as \"How many more ... than ...?\"\nStep 6: And the computer? \"A spreadsheet can draw a chart in a second from a table. But it draws nonsense if the numbers are wrong. And we must still read the chart and think.\" Ask for information from Figure 1: \"How many bottles in five days?\" 8 + 4 + 10 + 6 + 12 = 40.\nBoard summary:\nA chart is a picture of numbers.\nA picture chart (pictogram) needs:\n1. a title\n2. pictures of the same size in rows\n3. a key\nKey: 1 picture = 2 bottles\nMonday 8 bottles: 8 ÷ 2 = 4 pictures\n5 bottles: 2 and a half pictures\nTotal: 8 + 4 + 10 + 6 + 12 = 40 bottles\nA computer draws charts quickly, but the numbers must be right.\nWe see at once what is most and what is least.",
+   "evaluation": "1. What is a chart?\n2. What does the key tell us?\n3. The key is 1 picture = 2 bottles. How many pictures do we draw for 14 bottles?\n4. The key is 1 picture = 2 bottles. How many bottles are 3 and a half pictures?\n5. Look at Figure 1. How many more bottles came on Friday than on Tuesday?\n6. Why must all pictures have the same size?\nAnswers:\n1. A picture of numbers\n2. How many things one picture stands for\n3. 7\n4. 7\n5. 8\n6. Otherwise a short row can look longer than a long one",
+   "conclusion": "Living chart: bottle tops on the floor in rows show the favourite game of the class, one bottle top for 2 pupils. The class reads the longest row and the shortest row aloud.",
+   "assignment": "1. Draw a picture chart: Musa 6 goats, Bello 10 goats, Aisha 4 goats. Key: 1 picture = 2 goats.\n2. How many goats have the three together?\n3. Look for a chart in an old newspaper or on a poster at the clinic. What does it show?\nAnswers:\n1. Musa 3 pictures, Bello 5, Aisha 2\n2. 20\n3. Pupil's own answer",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Picture chart of the bottles",
+     "alt": "Rows of bottles: Monday 4 pictures, Tuesday 2, Wednesday 5, Thursday 3, Friday 6. Key: one picture stands for 2 bottles."
+    }
+   ]
+  },
+  {
+   "id": "p4-computer-studies-3-02",
+   "term": 3,
+   "week": 2,
+   "topic": "Data and Information",
+   "subtopic": "How a computer works on data: input, processing, output, storage",
+   "minutes": 40,
+   "covers": [
+    "Data and Information"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. name the four stations of data in a computer\n2. work out a result by hand in the way a computer does it\n3. describe the four stations for a shop and for a school",
+   "materials": "Slips with numbers, a tray, a box for storage, four signs, chalk, Figure 1.",
+   "previous_knowledge": "Pupils know data and information, hardware groups and simple programs.",
+   "introduction": "Ask, \"Who can count money faster than Madam Ngozi at the market?\" Let a pupil play Madam Ngozi. The customer buys tomatoes for ₦400, pepper for ₦250 and onions for ₦300 and gives ₦1,000. \"What does she do in her head?\" She adds and takes away. 400 + 250 + 300 = 950. 1,000 − 950 = 50. The change is ₦50.",
+   "presentation": "Step 1: Four stations. Put the four signs in a row. Input: data go in. Processing: the computer works on the data. Output: the information comes out. Storage: data and result are kept for later. Let pupils find the stations in the head of Madam Ngozi: she hears the prices (input), adds (processing), says \"₦50 change\" (output), remembers that the customer has paid (storage).\nStep 2: The same in a shop with a computer. Draw Figure 1 on the board. Input: the reader takes in the barcode of three goods. Processing: the computer finds the prices and adds. Output: the total is on the screen and on the receipt. Storage: the sale is kept in the list. \"In the evening the shop owner asks, How much milk did we sell? The answer comes from the storage.\"\nStep 3: Be the computer. Put pupils at the signs. The input pupils carry the marks of Zainab on slips: 60, 75, 80, 65. The processing pupils work at the board.\nTotal: 60 + 75 + 80 + 65 = 280.\nAverage: 280 ÷ 4 = 70.\nHighest mark: compare the numbers one after the other. 60, then 75 is bigger, then 80 is bigger, 65 is not bigger. The highest is 80.\nThe output pupils write a small report: \"Zainab: total 280, average 70, highest mark 80.\" The storage pupils put a copy into the box. Explain average: the marks if all four were the same.\nStep 4: Again with other data. Pairs do it for Chinedu: 50, 70, 90. (Total 210, average 70, highest 90.) \"Zainab and Chinedu have the same average. Are their marks the same?\" No. One piece of information does not tell everything.\nStep 5: Find the four stations. Pairs choose the school library or the clinic and write one sentence for each station. Clinic: the nurse types the weight of the baby, the computer compares it with last month, the screen shows if the baby has grown, the weight is kept for the next visit.\nBoard summary:\nFour stations of data\n1. Input: data go in\n2. Processing: the computer works on them (adds, compares, sorts)\n3. Output: information comes out\n4. Storage: data and results are kept\nMarks of Zainab: 60, 75, 80, 65\nTotal: 280\nAverage: 280 ÷ 4 = 70\nHighest mark: 80\nExample in a shop:\nInput: the barcode is read. Processing: the prices are added. Output: the receipt is printed. Storage: the sale is kept.",
+   "evaluation": "1. Name the four stations of data.\n2. In which station does the computer add and compare?\n3. A shop computer prints a receipt. Which station is this?\n4. Work out total and average of 40, 60 and 50.\n5. Why does a shop keep its sales in the storage?\n6. The goods cost ₦350 and ₦450. The customer gives ₦1,000. What is the change?\nAnswers:\n1. Input, processing, output, storage\n2. Processing\n3. Output\n4. Total 150, average 50\n5. To find out later what was sold\n6. ₦200",
+   "conclusion": "Walk the four stations: draw four circles on the floor. A pupil walks through them and tells how a football result gets from the field into the radio news: seen, written down, worked on, read out, kept.",
+   "assignment": "1. Write the four stations for your mother's or a neighbour's shop, with or without a computer.\n2. The marks of Bisi are 55, 65, 70 and 90. Work out total, average and highest mark.\n3. Put in order: receipt is printed, barcode is read, prices are added.\nAnswers:\n1. Pupil's own answer\n2. Total 280, average 70, highest 90\n3. Barcode is read, prices are added, receipt is printed",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Four stations in a shop",
+     "alt": "Input: the reader takes in the barcodes of 3 goods. Processing: the computer finds the prices and adds them. Output: the total on the screen and on the receipt. Below, joined with processing by a double arrow, storage: the list of all prices and sales."
+    }
+   ]
+  },
+  {
+   "id": "p4-computer-studies-3-03",
+   "term": 3,
+   "week": 3,
+   "topic": "Data and Information",
+   "subtopic": "Right data, right information: finding mistakes",
+   "minutes": 40,
+   "covers": [
+    "Data and Information"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. explain why wrong data give wrong information\n2. find mistakes in a table with four checks\n3. correct a mistake in the data and work out the result again",
+   "materials": "A copied table with mistakes, chalk of two colours, a sheet for each pair, Figure 1.",
+   "previous_knowledge": "Pupils know the four stations of data and can add up a table.",
+   "introduction": "Read a \"letter of the clinic\" with a serious face: \"Dear mother, your son Ibrahim is 300 years old and weighs 14 kg. Please bring him for his baby injection.\" The class laughs. \"The computer has printed it without laughing. Why?\" (It does not know that this is nonsense.)",
+   "presentation": "Step 1: Wrong in, wrong out. \"A computer works fast and exactly with what we give it. If the data are wrong, the information is wrong too, and it is wrong very fast.\" Somebody typed 300 in the place of 3. One finger too long on the key 0! Ask, \"Who must check the data?\" (People, and good programs help.)\nStep 2: Four checks. Write them on the board.\n1. Is anything missing?\n2. Can it be true? (A child of 300 years, a class of 5,000 pupils.)\n3. Is it in the right place? (A name in the place of a number.)\n4. Is something there twice?\nStep 3: Be a data detective. Draw Figure 1 on the board. It shows the list for a class trip: Ada, 9 years; Bala, 90 years; Chika, no age; 8, Dupe; Ada, 9 years. Pairs find the four mistakes with the four checks. Bala: cannot be true. Chika: missing. Dupe: name and age are in the wrong places. Ada: is there twice.\nStep 4: Do not guess! \"Can we write 9 for Chika because most are nine?\" No, we ask Chika. She says 10. Bala says 9. We also ask if there are two pupils called Ada. No, there is only one. Now the list is right: Ada 9, Bala 9, Chika 10, Dupe 8. Four pupils, not five. The bus needs four places. \"What would the wrong list have cost?\" (One place more than we need.)\nStep 5: The result changes. The prices at the school shop: pens ₦100, books ₦350, rulers ₦1,500. \"The ruler is really ₦150.\" Work out both totals. Wrong: 100 + 350 + 1,500 = 1,950. Right: 100 + 350 + 150 = 600. \"One 0 too many, and the customer pays 1,350 naira too much.\" Then pairs swap the lists that they have copied into their books and use the four checks to look for copying mistakes.\nClose with a rule for ourselves: \"Type, look, compare with the paper, then save.\"\nBoard summary:\nWrong data give wrong information.\nFour checks:\n1. Is anything missing?\n2. Can it be true?\n3. Is it in the right place?\n4. Is something there twice?\nWe do not guess. We ask or look again.\nExample: ruler ₦1,500 typed, ₦150 is right\nWrong total ₦1,950, right total ₦600\nType, look, compare, save.\nA computer does not know when a number is nonsense. People must check.\nNothing missing, all true, right place, nothing twice: now the list is good.",
+   "evaluation": "1. What happens when the data are wrong?\n2. Name the four checks.\n3. Which check finds this mistake? \"Weight of the goat: 4,000 kg\"\n4. Which check finds this mistake? \"Age: Fatima, Name: 9\"\n5. The prices are 200, 50 and 500, but someone typed 5,000 for the last one. What is the right total? How much too much is the wrong one?\n6. The age of a pupil is missing. What do we do?\nAnswers:\n1. The information is wrong too\n2. Is anything missing? Can it be true? Is it in the right place? Is something there twice?\n3. Can it be true?\n4. Is it in the right place?\n5. 750; 4,500 too much\n6. We ask the pupil and do not guess",
+   "conclusion": "\"Can it be true?\" Call facts, and pupils stand up when they can be true: \"Our school has 20,000 teachers.\" \"A week has 7 days.\" \"My lunch cost ₦900,000.\" \"An hour has 60 minutes.\"",
+   "assignment": "1. Correct the list. Three pupils in class: Sani 10 years, Joy 100 years, Sani 10 years, Peter ... Which mistakes do you see?\n2. Work out the total of ₦250, ₦400 and ₦350. Then type a mistake on purpose and see how the total changes.\n3. Copy the four checks and learn them.\nAnswers:\n1. Joy: 100 cannot be true; Sani is there twice; the age of Peter is missing\n2. ₦1,000; pupil's own answer\n3. The four checks from the board",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Find four mistakes in the list for the trip",
+     "alt": "A table with names and ages: Ada 9; Bala 90; Chika with no age; 8 in the place of the name and Dupe in the place of the age; Ada 9 again."
+    }
+   ]
+  },
+  {
+   "id": "p4-computer-studies-3-04",
+   "term": 3,
+   "week": 4,
+   "topic": "Common IT Gadgets",
+   "subtopic": "What an IT gadget is: meaning and groups",
+   "minutes": 40,
+   "covers": [
+    "Common IT Gadgets"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. explain what an IT gadget is\n2. name eight common IT gadgets\n3. put gadgets into groups by the work they do",
+   "materials": "Drawings or empty cases of gadgets, slips with names, five sheets as signs, chalk, Figure 1.",
+   "previous_knowledge": "Pupils know data and information and the four stations of data.",
+   "introduction": "Ask, \"You are on a small island. You may take three machines with you, and the sun gives you electricity. Which ones?\" Collect the wishes: phone, radio, torch, fan, television. Underline those that work with information. \"Which of these helps you to get news? Which one only makes wind?\"",
+   "presentation": "Step 1: Meaning. \"A gadget is a small, clever machine or tool. IT means information technology: all the machines and programs with which we get, work on, keep and send information. So an IT gadget is a small machine that works with information.\" Test it: Is a hammer an IT gadget? No. A radio? Yes, it brings news. A fan? No, it makes wind.\nStep 2: Groups. Draw Figure 1 on the board. Put up five signs and give examples.\nTo talk and send messages: mobile phone, walkie-talkie.\nTo hear and see news: radio, television.\nTo take pictures and sound: digital camera, voice recorder.\nTo work out and write: calculator, laptop, tablet.\nTo pay and count: POS machine, cash machine.\nStep 3: Sort. Pupils draw the slips and stand under a sign. \"Where does the smartphone go?\" It fits under nearly every sign. Let the pupil with this slip walk from sign to sign, and the class says why each one fits.\nStep 4: Who uses it and what for? Pairs choose a gadget and finish three sentences: \"This is a ... It helps ... to ... Its information is ...\" Example: \"This is a voice recorder. It helps a reporter to keep what people say. Its information is sound.\"\nStep 5: Gadget or not? Clear up doubtful cases with the question \"Does it get, work on, keep or send information?\" An electric iron: no. A digital watch: yes, it shows the time and can keep an alarm. A torch: no. A thermometer that shows numbers: yes, it measures and shows the temperature. An exercise book: it keeps information, but it is not a machine.\nBoard summary:\nGadget: a small, clever machine\nIT: information technology\nAn IT gadget is a small machine that works with information.\nGroups:\n1. Talk and send: mobile phone, walkie-talkie\n2. Hear and see: radio, television\n3. Record: digital camera, voice recorder\n4. Work out and write: calculator, laptop, tablet\n5. Pay: POS machine, cash machine\nA smartphone fits into many groups.\nIron, fan and torch are not IT gadgets.\nThe test question: Does it get, work on, keep or send information?",
+   "evaluation": "1. What is an IT gadget?\n2. What do the letters IT mean?\n3. Name four IT gadgets.\n4. To which group does the radio belong?\n5. Is an electric iron an IT gadget? Give a reason.\n6. Why does the smartphone fit into many groups?\nAnswers:\n1. A small machine that works with information\n2. Information technology\n3. For example mobile phone, radio, camera, calculator\n4. Hear and see news\n5. No, it does not work with information\n6. It can call, play, take pictures, work out and pay",
+   "conclusion": "Odd one out: call four things, and pupils name the one that does not fit and say why. \"Radio, television, shovel, phone.\" \"Calculator, laptop, tablet, bucket.\" \"Camera, fan, voice recorder, phone.\"",
+   "assignment": "1. Draw three IT gadgets that you have seen this week and write the group.\n2. Which of these are IT gadgets? wheelbarrow, POS machine, blender, digital camera, digital watch\n3. Interview an adult: \"Which gadget do you need most for your work, and why?\"\nAnswers:\n1. Pupil's own answer\n2. POS machine, digital camera, digital watch\n3. Pupil's own answer",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Five groups of IT gadgets",
+     "alt": "Five drawings, one for each group: mobile phone, talk and send; radio, hear news; digital camera, record; calculator, work out; POS machine with a receipt, pay."
+    }
+   ]
+  },
+  {
+   "id": "p4-computer-studies-3-05",
+   "term": 3,
+   "week": 5,
+   "topic": "Common IT Gadgets",
+   "subtopic": "Reading the signs on a phone or tablet",
+   "minutes": 40,
+   "covers": [
+    "Common IT Gadgets"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. name six signs at the top of a phone screen and their meaning\n2. explain why a call is sometimes not possible\n3. decide what to do when a sign shows a problem",
+   "materials": "Six cards with the drawn signs, a phone of the teacher or a big drawing, chalk, Figure 1.",
+   "previous_knowledge": "Pupils know the smartphone as a small computer.",
+   "introduction": "Draw three road signs or signs from the clinic door on the board, for example a cross and a zebra crossing. \"What do they tell us without words?\" Then draw a small battery with one line in it. \"This sign is on a phone. What does it want to say?\"",
+   "presentation": "Step 1: The line at the top. \"At the top of a phone screen there is a narrow line with small signs. It is the health card of the phone. If you can read it, you know why something does not work.\" Draw Figure 1 on the board, one sign after the other.\nBattery: shows how full it is. Full, half or nearly empty.\nSignal bars: show how strong the network is. Many bars are strong, no bar means no call.\nWi-Fi: the phone is joined to a network in a house or school.\nAeroplane: flight mode. All sending is off.\nCrossed bell: silent. The phone does not ring.\nClock: the time.\nThe signs look a little different on different phones.\nStep 2: How does the call find its way? \"The phone sends waves to a mast. Masts stand in towns and beside big roads. The mast passes the call on to the mast near your friend.\" The SIM card is a small card in the phone. It tells the network which number the phone has. Far from a mast, behind a hill or inside thick walls the waves are weak. \"What can we do?\" Go to an open or higher place, but stay on safe ground. Never climb a roof or a mast.\nStep 3: Be the phone doctor. Read the cases. Pairs point to the sign and give advice.\nAunty calls, but nobody hears it. (Crossed bell. Switch the sound on.)\nFather cannot call, there is no bar. (No network. Go to another place.)\nAll four bars are full, but no call goes out, and an aeroplane is shown. (Flight mode. Switch it off.)\nThe phone goes off in the middle of a call. (Battery empty. An adult charges it.)\nBars and battery are good, but the call does not go. (Perhaps there is no credit.)\nStep 4: Percent. \"The battery shows 50%. It means half: 50 of 100 parts.\" Write 100% full, 50% half, 25% a quarter, 10% nearly empty. The phone loses 10% in one hour of films. \"It has 40%. How long can I look?\" 40 ÷ 10 = 4 hours, then it is empty. \"It is wise to keep something for a call in an emergency.\"\nStep 5: Good manners. When do we put the phone on silent? In class, in church or mosque, in the hospital, when somebody sleeps. And we ask before we take the phone of another person.\nBoard summary:\nSigns on a phone\nBattery: how full it is\nBars: how strong the network is\nWi-Fi: joined to a network in a house or school\nAeroplane: flight mode, sending is off\nCrossed bell: silent\nClock: time\nThe phone sends waves to a mast. The SIM card tells the network the number.\n50% = half full\nNo call? Look at bars, aeroplane, battery and credit.\nPut the phone on silent in class, in church or mosque and in the hospital.",
+   "evaluation": "1. What do the signal bars show?\n2. The aeroplane sign is on. Can we make a normal call?\n3. What does the SIM card do?\n4. The battery shows 25%. Is it more or less than half?\n5. A game takes 15% of the battery in one hour. How much does it take in three hours?\n6. Name two places where the phone should be silent.\nAnswers:\n1. How strong the network is\n2. No, sending is off\n3. It tells the network which number the phone has\n4. Less\n5. 45%\n6. For example in class, in church or mosque, in the hospital",
+   "conclusion": "Hold up the six cards in quick order. Pupils do a movement: battery (show strong or weak arms), bars (step up like stairs), Wi-Fi (waves with the hand), aeroplane (arms wide), bell (finger on the lips), clock (arm as a hand of the clock).",
+   "assignment": "1. Draw the six signs and write what they mean.\n2. A phone has 60%. A film takes 20% in an hour. After how many hours is it empty?\n3. Write some advice for a grandmother: \"Nobody can call me!\" Which two signs should she look at?\nAnswers:\n1. As in Figure 1\n2. 3 hours\n3. For example bars and aeroplane",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Six signs on a phone",
+     "alt": "Six signs with their meaning: a battery that is half full; four signal bars, three of them filled; Wi-Fi waves, joined to a network; an aeroplane, sending is off; a crossed bell, silent; the clock 10:15."
+    }
+   ],
+   "care": "Read this first: Warn pupils clearly never to climb a mast, a roof or a tree to look for network."
+  },
+  {
+   "id": "p4-computer-studies-3-06",
+   "term": 3,
+   "week": 6,
+   "topic": "Common IT Gadgets",
+   "subtopic": "From many gadgets to one: how gadgets changed",
+   "minutes": 40,
+   "covers": [
+    "Common IT Gadgets"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. name six older gadgets and their work\n2. explain how the smartphone took over the work of many gadgets\n3. give good and bad sides of having all in one",
+   "materials": "Drawings of old gadgets, a table with a cloth, chalk, a sheet for each group, Figure 1.",
+   "previous_knowledge": "Pupils know the groups of IT gadgets.",
+   "introduction": "Lay the drawings of an alarm clock, a radio, a camera, a calculator, a torch, a map, a letter and a music player on a table. \"Uncle Femi travelled with all these things in a heavy bag. His daughter travels with one thing in her pocket and has all of this. What is it?\"",
+   "presentation": "Step 1: Old gadgets. Explain what each one did and let pupils ask questions.\nTelephone with a cable: it stood in an office or a house, and one could only talk.\nRadio set: news and music for the whole family.\nCamera with film: 36 pictures on one film. The film was taken to a shop, and days later one saw the photos.\nCassette player: music on a small tape.\nAlarm clock, calculator, paper map: each did one job.\nStep 2: One for all. Draw Figure 1 on the board. In the middle is the smartphone, round it are the gadgets. \"How can one machine do all this?\" Collect: it has a screen, camera, microphone, speaker, clock and a processor. For each job there is a program, an app. \"The hardware is the same, the software changes.\" Pupils remember the pot and the recipe of the first term.\nStep 3: Compare one job. Taking a photo then and now. Then: put in the film, 36 pictures, wait for days, pay for each picture. Now: tap, look at once, delete a bad one, send it to grandmother in a minute. \"How many films did Uncle Femi need for 100 photos?\" 36 + 36 = 72, not enough. 36 + 36 + 36 = 108. He needed 3 films.\nStep 4: Is all in one always better? Half of the class looks for good sides, the other half for bad sides. Good: light to carry, cheaper than buying ten gadgets, quick. Bad: if it is lost, all is gone at once. If the battery is empty, nothing works, not even the clock. Messages disturb us while we work out a sum. Many people look at it all the time. Let two pupils speak for each side.\nStep 5: The old ones are still useful. A radio with batteries works for many days and helps when there is no network. A calculator does not ring in a test. A good camera takes better photos of a football game. A paper map needs no battery. \"We choose the gadget that is right for the job, not the newest one.\" Each group chooses two gadgets for a trip to a village without electricity and gives reasons.\nBoard summary:\nOlder gadgets: telephone with cable, radio set, camera with film, cassette player, alarm clock, calculator\nEach did one job.\nA smartphone does many jobs, because it has many parts and an app for each job.\nGood: light, quick, all in one\nBad: when it is lost or empty, everything is gone; it disturbs us\nOlder gadgets can still be useful: a radio needs no phone network.\n100 photos with film: 3 films of 36 pictures\nChoose the gadget that is right for the job.",
+   "evaluation": "1. Name four older gadgets whose work a smartphone can do.\n2. Why can one smartphone do so many jobs?\n3. Give one good side of having all in one.\n4. Give one bad side.\n5. One film had 36 pictures. How many pictures are on 5 films?\n6. When is a radio with batteries better than a smartphone?\nAnswers:\n1. For example camera, radio, alarm clock, calculator, cassette player\n2. It has many parts and an app for each job\n3. For example it is light to carry\n4. For example when the battery is empty, nothing works\n5. 180\n6. For example when there is no network and no electricity for some days",
+   "conclusion": "Guess the old gadget: pupils act it without words: wind up an alarm clock, turn the button of a radio, look through a camera and push on the film, dial a telephone. The class names the app that does this work today.",
+   "assignment": "1. Ask an old person: \"How did you listen to music when you were young? How did you call someone far away?\" Write three sentences.\n2. Draw Uncle Femi's bag with five gadgets.\n3. Which gadget would you still buy, although a phone can do the same? Give a reason.\nAnswers:\n1. Pupil's own answer\n2. Pupil's own drawing\n3. For example a calculator, because it does not disturb me",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Many gadgets go into one",
+     "alt": "In the middle a smartphone. Seven older gadgets round it with arrows to it: telephone with cable, camera with film, radio set, calculator, cassette player, alarm clock, paper map."
+    }
+   ]
+  },
+  {
+   "id": "p4-computer-studies-3-07",
+   "term": 3,
+   "week": 7,
+   "topic": "Common IT Gadgets",
+   "subtopic": "Gadgets at work: market, clinic, farm and road",
+   "minutes": 40,
+   "covers": [
+    "Common IT Gadgets"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. name IT gadgets in four places of work\n2. describe the way of a payment with a card in the right order\n3. say how a gadget helps a worker and where a person is still needed",
+   "materials": "A play card from carton, a small carton as POS machine, slips of paper as receipts, chalk, Figure 1.",
+   "previous_knowledge": "Pupils know the groups of IT gadgets and the four stations of data.",
+   "introduction": "Act a scene without words: you buy yams, look for money, the pocket is empty, you take out a card, the seller brings a small machine, you type, a paper comes out, both smile. Pupils tell the story in words. \"Where did the money go? Nobody saw a note!\"",
+   "presentation": "Step 1: In the market. \"The small machine is called a POS machine. POS means point of sale, the place where we sell. It asks the bank of the buyer to send money to the seller.\" Draw Figure 1 on the board and read the steps in order: 1 the seller types the amount, 2 the buyer looks at the amount and puts in the card, 3 the buyer covers the keys and types the secret number (PIN), 4 the machine asks the bank, 5 the bank says yes or no, 6 a receipt comes out and is kept.\nStep 2: Play it. Seller, buyer, machine and bank are four pupils. Amount: ₦2,500. In the account are ₦6,000. The bank works it out: 6,000 − 2,500 = 3,500 are left, so yes. Second buyer: ₦4,000 with only ₦3,000 in the account. The bank says no. Ask, \"Why must the buyer look at the amount before the PIN?\" (A 0 too many costs much money.) \"Who may know the PIN?\" (Nobody else.)\nStep 3: In the clinic. A digital thermometer shows the temperature in figures. A blood pressure machine shows two numbers. A tablet keeps the cards of the patients. The gadgets measure and remember. The nurse decides what to do and comforts the child.\nStep 4: On the farm and on the road. The farmer gets the weather report and the market price on the phone and compares two markets: tomatoes ₦9,000 a basket in one, ₦11,000 in the other. \"Which one does he choose?\" Not always the higher price: the way can cost more than ₦2,000. So he thinks before he drives. On the road a driver uses a map on the phone, fixed to the car and set before the trip. Nobody holds a phone while driving. A camera at a crossing helps the police to see what happened.\nStep 5: Gadget and person. Make two columns: \"The gadget does ...\" and \"The person does ...\" Fill in for the nurse, the farmer, the seller and the driver. End with the question, \"Which of these people could we replace by a gadget?\" Let pupils argue politely. Nobody is only a machine.\nBoard summary:\nGadgets at work\nMarket: POS machine (point of sale)\nClinic: digital thermometer, blood pressure machine, tablet\nFarm: phone with weather report and prices\nRoad: map on the phone, camera at the crossing\nPaying with a card:\n1. amount 2. card 3. PIN, cover the keys 4. question to the bank 5. yes or no 6. receipt\nTell nobody the PIN.\nGadgets measure, count and remember. People think, decide and care.\nLook at the amount before you type the PIN.",
+   "evaluation": "1. What does POS mean?\n2. Which step comes before typing the PIN?\n3. The account has ₦5,000. The buyer wants to pay ₦4,200. How much is left?\n4. Name two gadgets in a clinic.\n5. How can a phone help a farmer?\n6. What can a nurse do that a gadget cannot do?\nAnswers:\n1. Point of sale\n2. Looking at the amount and putting in the card\n3. ₦800\n4. For example digital thermometer, blood pressure machine, tablet\n5. It shows the weather report and the prices in the market\n6. For example decide what to do, comfort a child",
+   "conclusion": "Guess the place: call a gadget or a sound, for example \"beep, and a price appears\" or \"37.2 on a small screen\". Pupils call market, clinic, farm or road.",
+   "assignment": "1. Put in order: receipt comes out, PIN is typed, amount is typed, bank says yes, card is put in.\n2. Ask a worker near you which gadget he or she uses. Write what the gadget does and what the person does.\n3. The account has ₦7,500. Two things for ₦3,000 each are bought. How much is left?\nAnswers:\n1. Amount is typed, card is put in, PIN is typed, bank says yes, receipt comes out\n2. Pupil's own answer\n3. ₦1,500",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Six steps when we pay with a card",
+     "alt": "Six boxes with arrows from top to bottom: the seller types the amount; the buyer checks it and puts in the card; the buyer covers the keys and types the PIN; the machine asks the bank; the bank says yes or no; the receipt comes out."
+    }
+   ],
+   "care": "Read this first: Use a carton card and a made-up number. Nobody says or writes a real PIN."
+  },
+  {
+   "id": "p4-computer-studies-3-08",
+   "term": 3,
+   "week": 8,
+   "topic": "Common IT Gadgets",
+   "subtopic": "Batteries, care and old gadgets",
+   "minutes": 40,
+   "covers": [
+    "Common IT Gadgets"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. give five rules for the care of a gadget and its battery\n2. recognise a dangerous battery and say what to do\n3. explain why old gadgets do not belong in the fire or the gutter",
+   "materials": "An empty carton as gadget, a cloth, chalk, six slips with cases, a carton with the sign \"Old gadgets\", Figure 1.",
+   "previous_knowledge": "Pupils know common IT gadgets and the battery sign.",
+   "introduction": "Tell it as a short radio play with voices. Phone: \"Help! It is so hot under this pillow!\" Battery: \"I am full, please pull out the cable!\" Phone: \"And yesterday I fell into the soup!\" Ask, \"What would these two write in a letter to their owner?\"",
+   "presentation": "Step 1: Care of the gadget. Collect rules from the letter and add: Keep it dry. Keep it out of the hot sun and out of a closed car. Put it into a case and do not throw it. Clean it with a soft, dry cloth when it is off. Do not open it.\nStep 2: Care of the battery. An adult charges it, with the right charger, on a hard table and not on a bed or under a pillow. A gadget becomes warm when it is charged, and under a pillow the heat cannot get away. We do not use it while it is being charged, and we take it off when it is full. No charging with a broken cable. A battery lasts longer when it is not left quite empty for weeks.\nStep 3: Danger signs. Draw Figure 1 on the board. A battery that is swollen, leaks, smells strange or is very hot is dangerous. It can catch fire. What do we do? \"Do not touch it, do not press it, do not charge it. Move away and call an adult.\" Small round batteries, like those in watches and toys, are very dangerous when a child swallows them. \"If this happens, tell an adult at once and go to the hospital immediately, even if the child feels well. Do not try to make the child vomit.\"\nStep 4: What do we do with old gadgets? \"Old gadgets are called e-waste. In them are metals that can be used again, and some poisons.\" Ask what happens when they are burnt (poisonous smoke) or thrown into the gutter (poison in the water, a blocked gutter). The right way: first ask, \"Can it be repaired? Can somebody else use it?\" If not, an adult takes it to a repair shop or a collection place that takes old gadgets. Children do not take them apart.\nStep 5: Judge the cases. Groups draw a slip and show thumb up or down with the reason.\nChidi dries his wet phone over the fire. (Down.)\nAmina's father charges the phone on the table and takes it off in the evening. (Up.)\nA boy plays with a swollen battery. (Down, danger.)\nMother has the broken screen repaired. (Up.)\nA neighbour burns old cables. (Down, poisonous smoke. Keep away.)\nThe teacher collects old calculators and radios without batteries in a carton for the repair shop. (Up.)\nBoard summary:\nCare of gadgets: dry, not in the hot sun, in a case, clean with a dry cloth, do not open\nCharging: by an adult, right charger, on a hard table, not under a pillow\nDanger signs of a battery: swollen, leaking, strange smell, very hot\nDo: do not touch, move away, call an adult.\nSmall round batteries: never into the mouth! If swallowed: hospital at once.\nOld gadgets are e-waste. Do not burn them or throw them into the gutter.\nRepair, give away, or bring to a collection place.",
+   "evaluation": "1. Give three rules for the care of a gadget.\n2. Why do we not charge a phone under a pillow?\n3. Name two danger signs of a battery.\n4. What do you do when you see a swollen battery?\n5. A small child has swallowed a round battery and feels well. What must happen?\n6. Why must old gadgets not be burnt?\nAnswers:\n1. Any three: keep it dry, out of the hot sun, in a case, clean with a dry cloth, do not open it\n2. The heat cannot get away, and it can catch fire\n3. Any two: swollen, leaking, strange smell, very hot\n4. I do not touch it, I move away and call an adult\n5. An adult must be told at once, and the child must go to the hospital immediately\n6. The smoke is poisonous",
+   "conclusion": "Finish the radio play with a good end. Two new voices: the phone in its case and the battery on the hard table. Each pupil adds one thank-you sentence to the owner.",
+   "assignment": "1. Make a small poster \"Danger signs of a battery\" for your home.\n2. Write three rules for charging and read them to your family.\n3. What could be done with an old phone that still works? Write two ideas.\nAnswers:\n1. Swollen, leaking, strange smell, very hot; do not touch, call an adult\n2. For example: right charger, hard table, not under a pillow\n3. For example give it to somebody, use it as a clock or for music",
+   "figures": [
+    {
+     "n": 1,
+     "title": "A good battery and three danger signs",
+     "alt": "Four phone batteries. The good one is flat and dry. Danger: one is swollen like a pillow, one leaks at the bottom, one is very hot or smells strange."
+    }
+   ],
+   "care": "Read this first: Never bring a swollen, leaking or hot battery into the class; use the drawing. No old gadgets are taken apart. If a child may have swallowed a round battery, go to a hospital at once and do not make the child vomit."
+  },
+  {
+   "id": "p4-computer-studies-3-09",
+   "term": 3,
+   "week": 9,
+   "topic": "Common IT Gadgets",
+   "subtopic": "Good and safe use: time, truth and kindness",
+   "minutes": 40,
+   "covers": [
+    "Common IT Gadgets"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. plan a day with a good balance of gadget time and other things\n2. test a message with three questions before they believe it or pass it on\n3. say what to do when a message is unkind or strange",
+   "materials": "Paper for a day plan, chalk, three slips with messages, Figure 1.",
+   "previous_knowledge": "Pupils know common gadgets, passwords and that personal data are private.",
+   "introduction": "Play \"Pass it on\": whisper to the first pupil, \"Tomorrow there is a goat in the staff room.\" The last one says aloud what has arrived. Laugh together. \"It was not even true, and it was changed on the way! How quickly do such messages go from phone to phone?\"",
+   "presentation": "Step 1: A good day. A day has 24 hours. Draw the plan of Figure 1 on the board. It shows the day of Halima, who is nine: sleep 10 hours, school and the way 7, homework and helping at home 2, play and friends outside 2, meals and washing 2, gadgets and television 1. Check: 10 + 7 + 2 + 2 + 2 + 1 = 24. \"What happens if she watches films for 4 hours?\" 3 hours are missing: from sleep, homework or play. Pupils say how they feel after too little sleep.\nStep 2: My plan. Each pupil writes his or her own plan for a school day and adds up to 24. Pairs check the sum. Rules that help: no gadget at meals, none in the last hour before sleep, and a family rule about the time.\nStep 3: Is it true? \"Not everything on a screen is true. Anybody can write anything.\" Ask three questions before you believe it. Who says it? How does he or she know it? Do others whom I trust say the same? Read the slips. \"Drink salt water, and you will never be ill. Send this to 10 people!\" (No name, no reason, and it can be dangerous. Do not send it.) \"The headmistress says at assembly that school closes at 12 on Friday.\" (We know who says it, all have heard it.) \"You have won a car. Send ₦5,000 for the papers.\" (A trick.)\nStep 4: Kind words. \"A message hurts like a spoken word, or more, because it stays and many can read it.\" Let pupils change an unkind message into a kind or honest one: \"Your drawing is rubbish\" becomes \"I like the colours. The house could be bigger.\" We do not send photos of others without asking.\nStep 5: When somebody is unkind or strange. Teach four steps and act them. 1 Do not answer. 2 Keep the message, do not delete it. 3 Tell a parent, a teacher or another grown-up you trust. 4 The grown-up can stop this person from writing. \"It is never your fault, and you never have to keep such a thing secret.\" Also helpful: be a friend to somebody who gets unkind messages.\nBoard summary:\nGood use of gadgets\n1. Time: first sleep, school, homework, play. About 1 hour of gadgets is enough on a school day.\n2. Truth: Who says it? How does he or she know? Do others I trust say the same?\n3. Kindness: write only what you would say to the face. Ask before you send a photo.\nUnkind or strange message:\ndo not answer, keep it, tell a grown-up you trust, let the grown-up stop it\nHalima's day: 10 + 7 + 2 + 2 + 2 + 1 = 24 hours",
+   "evaluation": "1. How many hours of gadgets has Halima in her plan?\n2. A pupil sleeps 9 hours, is at school 7 hours, does homework 2 hours, eats and washes 2 hours and plays outside 3 hours. How many hours are left?\n3. Which three questions do we ask about a message?\n4. A message says, \"Send this to 10 people or something bad will happen.\" What do you do?\n5. What are the steps when you get an unkind message?\n6. What do we do before we send a photo of a friend?\nAnswers:\n1. 1 hour\n2. 1 hour\n3. Who says it? How does he or she know it? Do others whom I trust say the same?\n4. I do not send it on and tell a grown-up\n5. Do not answer, keep it, tell a grown-up you trust, let the grown-up stop it\n6. We ask the friend",
+   "conclusion": "Kind-word chain: each pupil turns to the neighbour and says one kind and honest sentence, the way one would write it in a good message. Nobody is left out.",
+   "assignment": "1. Show your day plan at home. Agree on one family rule about gadgets.\n2. Test one message or news with the three questions. Write what you found out.\n3. Write a kind message to someone who was ill.\nAnswers:\n1. Pupil's own work\n2. Pupil's own answer\n3. For example: Dear Tomi, we are happy that you are well again.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Halima's school day in 24 boxes",
+     "alt": "24 boxes, one for each hour, with letters: sleep 10, class and the way to school 7, homework and helping 2, play outside 2, meals and washing 2, gadgets 1."
+    }
+   ],
+   "care": "Read this first: Do not ask for private messages or bad experiences in front of the class. If a child tells you something worrying, listen calmly, do not blame, and follow the child protection steps of your school."
+  },
+  {
+   "id": "p4-computer-studies-3-10",
+   "term": 3,
+   "week": 10,
+   "topic": "Data and Information",
+   "subtopic": "Project: our gadget survey and class report",
+   "minutes": 40,
+   "covers": [
+    "Data and Information",
+    "Common IT Gadgets"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. collect data about gadgets with a clear question\n2. process the data to a total and a picture chart\n3. write and present a short report with three pieces of information",
+   "materials": "Squared paper, a big sheet for each group, crayons, a ruler, chalk, Figure 1.",
+   "previous_knowledge": "Pupils can collect, check, process and show data and know common IT gadgets.",
+   "introduction": "Hold up an empty sheet with the title \"Gadgets in our homes: a report by Class 4\". \"The headteacher wants to know which gadgets families use, so that the school can send messages in the right way: by radio, by phone or on paper. She needs your help. What must we do first?\"",
+   "presentation": "Step 1: Plan. Write the stations on the board: question, collect, check, process, show, tell. Agree on a question that hurts nobody. We do not ask who has much and who has little, and nobody writes names. The question is: \"Which gadget did somebody at home use yesterday to get news?\" Choices: radio, television, phone, none. Each pupil gives one answer, the one that was used most.\nStep 2: Collect and check. Each group collects the answers in one part of the class with a tally. All groups write their numbers on the board, and the class adds them up. Check: is the total the number of pupils present? If not, count again.\nStep 3: Process. Show it with the example of Figure 1, a class of 36 pupils: radio 10, television 6, phone 16, none 4. Check: 10 + 6 + 16 + 4 = 36. Key: one picture stands for 2 pupils. Pictures: 5, 3, 8, 2. Now each group works with the real numbers of the class and draws its picture chart on the big sheet. Go round and look for title, key and equal pictures.\nStep 4: Write the report. Three sentences are enough, and each one is information. Pattern: \"The gadget used most was ... (phone, 16). ... more families use ... than ... (Phone 6 more than radio.) ... families use no gadget. They need a letter on paper.\" Then a sentence of advice: \"The school should send messages by phone and also give a letter to 4 families.\"\nStep 5: Present. Each group shows its sheet for two minutes: one shows the chart, one reads the report, one answers a question. The listeners check two things: Do the numbers fit the chart? Is the advice good for all, also for families without a gadget? Hang up the best things of each sheet.\nLook back: \"Which part could a computer do for us?\" (Add, draw the chart, print.) \"Which part must people do?\" (Find a kind question, check, think, give advice.)\nBoard summary:\nOur survey: six stations\n1. Question 2. Collect 3. Check 4. Process 5. Show 6. Tell\nExample, 36 pupils: radio 10, television 6, phone 16, none 4\nKey: 1 picture = 2 pupils\nPictures: 5, 3, 8, 2\nInformation: The gadget used most was the phone (16). Phone has 6 more than radio.\nAdvice: Send messages by phone and give letters to families without a gadget.\nNo names. The numbers must fit the chart.\nThe total must be the number of pupils we asked: 10 + 6 + 16 + 4 = 36",
+   "evaluation": "1. Name the six stations of our survey in order.\n2. Why do we write no names?\n3. The key is 1 picture = 2 pupils. How many pictures do we draw for 16 pupils?\n4. How many pupils of the example have an answer other than phone?\n5. Give one sentence of information from the example.\n6. Which work in this project can a computer do well?\nAnswers:\n1. Question, collect, check, process, show, tell\n2. So that nobody is hurt or laughed at\n3. 8\n4. 20\n5. For example: Television was used by 6 families\n6. Add the numbers, draw the chart, print the report",
+   "conclusion": "Each group says what was the hardest station and how it solved the problem. The class gives the \"report clap\": two claps for the numbers, one for the friendly voice.",
+   "assignment": "1. Tell your family the result of the survey.\n2. The example class asks again and gets: radio 8, television 10, phone 14, none 4. Is the total 36? How many pictures does each row get with the same key?\n3. Learn for the revision: data, information, input, processing, output, storage, gadget.\nAnswers:\n1. Pupil's own work\n2. Yes, 36; 4, 5, 7 and 2 pictures\n3. The words with their meaning",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Picture chart of the example class",
+     "alt": "Rows of faces: radio 5 pictures, television 3, phone 8, none 2. Key: one picture stands for 2 pupils."
+    }
+   ],
+   "care": "Read this first: The survey must not show who has much and who has little. No names, no remarks about answers."
+  }
+ ]
+}

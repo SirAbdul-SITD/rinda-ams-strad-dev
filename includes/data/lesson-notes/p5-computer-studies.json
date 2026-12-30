@@ -1,0 +1,818 @@
+{
+ "level": "Primary 5",
+ "subject": "Computer Studies",
+ "names": [
+  "Computer Studies",
+  "Information Technology",
+  "Information Technology (IT)",
+  "ICT",
+  "IT",
+  "Computer Science",
+  "Computer",
+  "Computer Studies (ICT)",
+  "Computer Studies/ICT",
+  "Information and Communication Technology",
+  "Computer & IT",
+  "Computer Education"
+ ],
+ "notes": [
+  {
+   "id": "p5-computer-studies-1-01",
+   "term": 1,
+   "week": 1,
+   "topic": "Computer Games",
+   "subtopic": "What a computer game is: goal, rules, score, lives and levels",
+   "minutes": 40,
+   "covers": [
+    "Computer Games"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. say what a computer game is\n2. name five things that most computer games have\n3. work out the score and the lives of a player from the rules",
+   "materials": "Chalk, a basket or carton, ten paper balls as mangoes, a score sheet, Figure 1.",
+   "previous_knowledge": "Pupils know games of the playground, such as ten-ten and ludo, and know what a program is.",
+   "introduction": "Ask, \"How do you know that somebody has won a game of ludo?\" Collect: there is a goal, there are rules, everybody knows when it ends. \"Now take away all the rules. Is it still a game?\" Let the class think for half a minute. It becomes only moving about.",
+   "presentation": "Step 1: Meaning. Say and write, \"A computer game is a program that we play. We give orders with keys, mouse, buttons or fingers, and the computer keeps to the rules and counts.\" Ask, \"Who counts in ludo?\" (We do.) \"Who counts in a computer game?\" (The program.) Computer games run on computers, phones, tablets and on special machines for games.\nStep 2: Read a game screen. Draw Figure 1 on the board. It is an invented game called Mango Catch. Point to each part.\nGoal: what we try to do. Here we catch falling mangoes with the basket.\nScore: the points that we have won.\nLives: how many mistakes are still allowed.\nLevel: the step of the game. A higher level is harder.\nTime: how many seconds are left.\nStep 3: The rules. Write them.\nEach mango in the basket gives 10 points.\nEach mango on the ground takes 1 life. We begin with 3 lives.\nAt 100 points we go to level 2, where the mangoes fall faster.\nWith 0 lives the game is over.\nWork out together: Amina catches 7 mangoes and misses 2. Score: 7 × 10 = 70 points. Lives: 3 − 2 = 1. \"How many more must she catch to reach level 2?\" 100 − 70 = 30 points, 30 ÷ 10 = 3 mangoes.\nStep 4: Play it in the class. One pupil holds the basket. Another stands three steps away and throws five paper balls softly, one after the other. A third is the computer: he or she says nothing but \"plus 10\" or \"minus 1 life\" and writes the numbers. Change the players three times. After each round the class checks the computer. Ask, \"May the computer be kind and give points to a friend?\" No. A program treats every player by the same rules.\nStep 5: Game or not? Name four programs, and pupils show a thumb up for a game: a program for writing letters (no), a race with toy cars on the screen (yes), a calculator (no), a quiz with points (yes). Each time ask for the goal and the score.\nBoard summary:\nComputer games\nA computer game is a program that we play.\nWe give orders. The computer keeps to the rules and counts.\nMost games have:\ngoal: what we try to do\nrules: what is allowed and what gives points\nscore: the points that we have won\nlives: the mistakes that are still allowed\nlevels: steps from easy to hard\nExample Mango Catch: 1 mango = 10 points, 3 lives\n7 caught, 2 missed: 7 × 10 = 70 points, 3 − 2 = 1 life\nTo reach 100 points: 30 more points, 3 more mangoes",
+   "evaluation": "1. What is a computer game?\n2. Name four things that most computer games have.\n3. Who counts the points in a computer game?\n4. In Mango Catch, Bayo catches 5 mangoes and misses 1. What is his score, and how many lives has he left?\n5. How many points does Bayo need to reach level 2?\n6. Is a calculator a game? Give a reason.\nAnswers:\n1. A program that we play\n2. Any four: goal, rules, score, lives, levels, time\n3. The program (the computer)\n4. 50 points; 2 lives\n5. 100 − 50 = 50 points\n6. No, it has no goal to win and no score; it is a tool for sums",
+   "conclusion": "Ask, \"What would you call a game without a goal?\" Let two pupils answer. Then say together, \"Goal, rules, score, lives, levels!\" and count them on five fingers.",
+   "assignment": "1. Choose a game from your playground. Write its goal and two of its rules.\n2. In Mango Catch, Zainab has 90 points and 2 lives. She catches one mango and misses one. Write her points, lives and level.\n3. Make one new rule for Mango Catch.\nAnswers:\n1. Pupil's own answer\n2. 100 points, 1 life, level 2\n3. Pupil's own answer, for example: a bad mango takes away 5 points",
+   "figures": [
+    {
+     "n": 1,
+     "title": "The screen of the game Mango Catch",
+     "alt": "A game screen. At the top: score 70, level 1, time 25 seconds. Below, three small circles for the lives, one of them still filled. Mangoes fall towards the ground, and a basket stands under one of them."
+    }
+   ]
+  },
+  {
+   "id": "p5-computer-studies-1-02",
+   "term": 1,
+   "week": 2,
+   "topic": "Computer Games",
+   "subtopic": "Kinds of computer games",
+   "minutes": 40,
+   "covers": [
+    "Computer Games"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. name six kinds of computer games\n2. put a game into the right group by asking what the player has to do\n3. name one skill that each kind of game trains",
+   "materials": "Six sheets of paper with the names of the kinds, twelve slips with short descriptions of games, chalk, Figure 1.",
+   "previous_knowledge": "Pupils know that games have a goal, rules, score, lives and levels.",
+   "introduction": "Clap three beats and call a playground game. Pupils call what it needs most: \"Running races!\" \"Speed!\" \"Riddles!\" \"Thinking!\" \"Hide and seek!\" \"Looking!\" Then say, \"Games on the computer are also different. Some want quick fingers, others want a quiet head.\"",
+   "presentation": "Step 1: Ask one question. \"To find the kind of a game, ask: What does the player have to do?\" The colours and the figures do not matter. A picture of a car does not make a race when the player only counts wheels.\nStep 2: Six kinds. Draw Figure 1 on the board and explain with an example.\nPuzzle: we put pieces in order or find a way out of a maze. It trains thinking and patience.\nQuiz: we answer questions. It trains knowledge.\nWord and typing game: we find or type words. It trains spelling and the fingers.\nRace and skill game: we steer and react quickly. It trains the eyes and the hands.\nBoard game on the screen: draughts, ludo or chess against a friend or against the computer. It trains planning.\nBuilding game: we build a town or run a farm. It trains planning and saving.\nThere are also sport games, such as football on the screen, and adventure games, in which we live through a story. Many games mix two kinds.\nStep 3: Sort. Hang up the six sheets. Read a slip, count to three, and all point to a sheet.\nTurn the pieces until the picture is whole. (Puzzle)\nWhich town is the capital of Kano State? A, B or C? (Quiz)\nType the word before it reaches the ground. (Word and typing game)\nKeep the boat between the river banks. (Race and skill game)\nJump over the piece of the other player and take it. (Board game)\nBuy seed, plant it, sell the maize and buy a pump. (Building game)\nDo the other six slips in the same way: a maze (puzzle), a times-table contest (quiz), a word search (word game), a bicycle ride with holes in the road (race and skill), ludo (board game), a new market with stalls (building game).\nStep 4: A game that mixes. \"In a car race you must answer a sum before each bend. What kind is it?\" Accept both: race and quiz. Ask pairs to make a mix of two kinds and to say the goal in one sentence. Hear four pairs.\nStep 5: Not every game is for every child. \"Some games show fighting, blood or frightening things. They are made for older people. Many games have an age sign, a number on the first page or on the box. If the number is higher than your age, the game is not for you.\" Ask, \"You are 10. The sign says 12. May you play it?\" No. We ask a grown-up to choose with us.\nBoard summary:\nKinds of computer games\nQuestion: What does the player have to do?\n1. Puzzle: put in order, find the way; trains thinking\n2. Quiz: answer questions; trains knowledge\n3. Word and typing game: find and type words; trains spelling and fingers\n4. Race and skill game: steer, react quickly; trains eyes and hands\n5. Board game: draughts, ludo, chess; trains planning\n6. Building game: build a town or a farm; trains planning and saving\nSome games mix two kinds.\nAge sign: if the number is higher than my age, the game is not for me.",
+   "evaluation": "1. Which question helps us to find the kind of a game?\n2. Name four kinds of computer games.\n3. What kind is a game in which we find the way out of a maze?\n4. Which kind of game trains spelling?\n5. \"Plant yams, sell them and buy a tractor.\" What kind of game is this?\n6. A game has the age sign 16. May a child of ten play it?\nAnswers:\n1. What does the player have to do?\n2. Any four: puzzle, quiz, word and typing game, race and skill game, board game, building game, sport game, adventure game\n3. A puzzle\n4. Word and typing game\n5. A building game\n6. No, it is made for older people",
+   "conclusion": "Ring game: a paper ball goes round. Who catches it names a kind of game; the next one names what it trains. Stop after eight catches.",
+   "assignment": "1. Write the kind of each game: (a) noughts and crosses on the screen (b) Who wrote this story? A, B or C? (c) steer a canoe past the rocks.\n2. Which kind of game would you like most? Give two reasons.\n3. Draw the first screen of a puzzle game.\nAnswers:\n1. (a) board game (b) quiz (c) race and skill game\n2. and 3. Pupil's own answers",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Six kinds of games and what they train",
+     "alt": "Six drawings: a puzzle piece (puzzle: thinking); a question with three answers (quiz: knowledge); falling letters Y, A, M (typing game: spelling and fingers); a car on a road (race and skill: eyes and hands); a board with pieces (board game: planning); houses (building game: planning and saving)."
+    }
+   ],
+   "care": "Read this first: Speak about cruel games only in general. Do not let pupils describe scenes that frighten others."
+  },
+  {
+   "id": "p5-computer-studies-1-03",
+   "term": 1,
+   "week": 3,
+   "topic": "Computer Games",
+   "subtopic": "Starting, pausing, saving and ending a game",
+   "minutes": 40,
+   "covers": [
+    "Computer Games"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. put the steps from finding a game to ending it in the right order\n2. explain the commands Start, Help, Pause, Save and Exit\n3. tell the difference between Pause and Save",
+   "materials": "A large sheet with the menu of Figure 1 (six cards that can be taken off), chalk.",
+   "previous_knowledge": "Pupils know the desktop, icons and how to open and close a window.",
+   "introduction": "Tell a story. \"Kunle opens a new game. He sees no rules, presses every key and loses after four seconds. He is angry with the computer. His sister Hauwa opens the same game and plays ten minutes. What did she do before she played?\" Collect guesses and keep one on the board. The lesson will show whether it is right.",
+   "presentation": "Step 1: Find and open. \"A game is a program. We open it like every other program: we double-click its icon on the desktop, or we click Start and choose its name in the list. On a phone or tablet we tap it once.\" Only games that the teacher or a parent has allowed are opened. We do not install new ones.\nStep 2: Read the menu. Draw Figure 1 on the board. \"The first page of a game is often a menu, a list of things that we can choose.\" Explain each word.\nNew game: begin from the start.\nContinue: go on where we stopped the last time.\nHelp: the rules and the keys. This is what Hauwa read first!\nSettings: make the sound softer, choose easy or hard.\nHigh scores: the best results.\nExit: leave the game.\nStep 3: Pause is not Save. \"The bell rings, and you are in the middle of a game. Pause stops the clock of the game, but the game stays open in RAM. Save writes your level and your score into the storage.\" Ask, \"The light goes off while the game is on pause. What is lost?\" (All since the last saving, because RAM is empty without electricity.) \"And if you had saved?\" (We go on with Continue.) In many games the key Esc or a sign with two upright lines is used for Pause. In some games the saving happens by itself at the end of a level.\nStep 4: End in order. First finish the level or pause, then save, then choose Exit, and answer the question \"Do you want to leave?\" with Yes. We do not end a game with the power button.\nStep 5: Play the menu. One pupil is the player, one is the computer and holds the six cards. The class gives cases, and the player touches the right card. \"You play for the first time.\" (Help, then New game.) \"Your baby brother is asleep.\" (Settings, sound softer.) \"You reached level 4 yesterday and saved.\" (Continue.) \"The teacher says: Two minutes left.\" (Save, then Exit.) Repeat with new players. If the school has a computer, two pupils show the same steps with a game of cards or a puzzle on it.\nBoard summary:\nPlaying in the right order\n1. Open the game (double-click its icon).\n2. Read Help: goal, rules, keys.\n3. Choose New game or Continue.\n4. Play. When somebody calls you: Pause.\n5. Save your level and score.\n6. Choose Exit.\nPause stops the clock. The game stays in RAM.\nSave writes the level and score into the storage.\nSettings: sound, easy or hard\nWe open only games that a grown-up has allowed.\nWe never end a game with the power button.",
+   "evaluation": "1. What do we read before we play a game for the first time?\n2. What does Continue mean in a menu?\n3. What is the difference between Pause and Save?\n4. The light goes off, and the game was only on pause. What happens?\n5. Put in order: Exit, open the game, play, read Help, save.\n6. Where can we make the sound softer?\nAnswers:\n1. Help (the rules and the keys)\n2. We go on where we stopped the last time\n3. Pause stops the game for a short time; Save writes level and score into the storage\n4. Everything since the last saving is lost\n5. Open the game, read Help, play, save, Exit\n6. In Settings",
+   "conclusion": "Go back to the story and to the guess on the board. \"Hauwa read Help first.\" Then say a command, and the class acts it: Pause (all freeze), Save (write in the air), Exit (wave goodbye).",
+   "assignment": "1. Draw a menu for the game Mango Catch with five things to choose.\n2. Write one sentence each for Pause and Save.\n3. Explain to somebody at home why a game is not ended with the power button. Write down what you said.\nAnswers:\n1. For example New game, Continue, Help, Settings, Exit\n2. Pause stops the game for a while. Save keeps level and score in the storage.\n3. What was not saved is lost, and files can be damaged",
+   "figures": [
+    {
+     "n": 1,
+     "title": "The menu of a game",
+     "alt": "A first page with the title Mango Catch and six buttons one under the other: New game, Continue, Help, Settings, High scores, Exit. The pointer stands on Help, and beside it is written: read this first."
+    }
+   ]
+  },
+  {
+   "id": "p5-computer-studies-1-04",
+   "term": 1,
+   "week": 4,
+   "topic": "Computer Games",
+   "subtopic": "The controls: keys that move the player",
+   "minutes": 40,
+   "covers": [
+    "Computer Games"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. say what the arrow keys, the space bar, the mouse and a game pad do in many games\n2. follow a list of key orders exactly\n3. find the shortest list of keys that leads a player to the goal",
+   "materials": "Chalk for a row of ten squares on the floor or in the sand, two stones, ten bottle tops, Figure 1 and Figure 2.",
+   "previous_knowledge": "Pupils know the keyboard and the mouse, and the Help page of a game.",
+   "introduction": "Stand in front of the class as a robot. A pupil calls, \"Left, left, right, jump!\" and you do exactly this. Then the pupil calls \"Faster!\" and you do nothing. Ask, \"Why did I not move?\" The word was not in my list of orders. \"A game knows only the keys that its maker has given to it.\"",
+   "presentation": "Step 1: The controls. Write, \"The keys and buttons with which we give orders in a game are called its controls.\" Draw Figure 1 on the board. In many games the arrow keys move the player to the left, to the right, up and down. The space bar often means jump. Enter often means yes or start, Esc often means pause. \"I say often, not always. So we look at the Help page.\"\nStep 2: Other controls. With a mouse we point, click and drag, for example to move a card. On a touch screen we tap and swipe with a finger. A game pad is held with both hands. It has a cross for the directions and buttons for jump, take and pause. All of these are input hardware.\nStep 3: The row game. Draw the row of Figure 2 on the floor with ten squares, but without the arrows, for they show the answer. Stones lie on squares 4 and 7. The player stands on square 1, the goal is square 10. Two keys are allowed.\nR (arrow to the right): one square forward.\nJ (space bar): jump two squares forward. The square between is not touched.\nNobody may stand on a stone. Let the class call keys, and one pupil moves. After a wrong key he or she goes back to square 1.\nStep 4: Write the solution. R R J R J R R. Follow it with the finger: 1, 2, 3, then jump to 5, then 6, then jump to 8, then 9, then 10. \"Why can I not jump from square 2?\" (2 + 2 = 4, and there is the stone.) Count: 7 keys. Ask, \"Can we do it with fewer keys?\" Let pairs try with bottle tops. More jumps help: J J R J J. The player goes 1, 3, 5, 6, 8, 10. That is only 5 keys. \"Both lists are right. The second is shorter.\"\nStep 5: A new row. Pairs draw ten squares in their books with stones on squares 3 and 8, and look for the shortest list. Let them compare. One answer: R J J R J R. It goes 1, 2, 4, 6, 7, 9, 10 and has 6 keys. Check every answer by moving a finger: nobody may stand on 3 or 8.\nStep 6: Kind to hands and keys. We press keys lightly. Hitting them hard does not make the player faster. We change hands and rest the fingers when they are tired.\nBoard summary:\nControls are the keys and buttons with which we give orders in a game.\nArrow keys: left, right, up, down\nSpace bar: often jump\nEnter: often start or yes\nEsc: often pause\nMouse: point, click, drag. Touch screen: tap, swipe. Game pad: cross and buttons\nThe Help page tells us the controls of a game.\nRow game: R = 1 square, J = 2 squares, stones on 4 and 7\nR R J R J R R: 7 keys\nJ J R J J: 5 keys, shorter\nPress keys lightly.",
+   "evaluation": "1. What are the controls of a game?\n2. Which keys move the player in many games?\n3. Where do we find out which key means jump?\n4. Is a game pad input or output hardware?\n5. The player stands on square 5. Where is he after R J R?\n6. Stones lie on squares 4 and 7, and the player stands on square 5. Why is J a wrong key?\nAnswers:\n1. The keys and buttons with which we give orders\n2. The arrow keys\n3. On the Help page of the game\n4. Input hardware\n5. On square 9 (5, 6, 8, 9)\n6. 5 + 2 = 7, and there lies a stone",
+   "conclusion": "All stand up as players. Call R, J, \"Left!\" or \"Pause!\" and mix in one word that is not in the list, such as \"Fly!\" Who moves at a wrong word sits down.",
+   "assignment": "1. Draw a row of ten squares with stones on 5 and 9. Write a list of keys from 1 to 10.\n2. Write what the arrow keys and the space bar do in many games.\n3. Make a row with three stones for your neighbour. Test first that it can be done.\nAnswers:\n1. For example R R R J J J: 1, 2, 3, 4, 6, 8, 10. The shortest is R J J J J: 1, 2, 4, 6, 8, 10\n2. Arrow keys: move left, right, up and down; space bar: often jump\n3. Pupil's own answer",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Keys that are used in many games",
+     "alt": "The four arrow keys with the words up, left, down and right. The space bar: often jump. Esc: often pause. Enter: often start."
+    },
+    {
+     "n": 2,
+     "title": "The row game and its shortest list of keys",
+     "alt": "A row of ten squares. The player stands on square 1, grey stones lie on squares 4 and 7, square 10 is the goal. Arrows show the way J, J, R, J, J: 1, 3, 5, 6, 8, 10."
+    }
+   ]
+  },
+  {
+   "id": "p5-computer-studies-1-05",
+   "term": 1,
+   "week": 5,
+   "topic": "Computer Games",
+   "subtopic": "Games that teach: fast fingers and right letters",
+   "minutes": 40,
+   "covers": [
+    "Computer Games"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. say how a learning game helps us to practise\n2. work out the number of right letters in a typing game\n3. compare rounds of a game and give good advice to a player",
+   "materials": "Paper keyboards (a page with the keys drawn on it), a watch with seconds, ten short words on the board, Figure 1.",
+   "previous_knowledge": "Pupils know the kinds of games and the places of many letters on the keyboard.",
+   "introduction": "Write 6 × 7 on the board and ask three pupils. Say to each at once, \"Right!\" or \"Try again!\" Then ask, \"When do you hear in a test whether you were right?\" (Often only days later.) \"And in a learning game?\" At once. \"This is the strong side of a learning game.\"",
+   "presentation": "Step 1: What a learning game is. \"A learning game is a game with which we practise something for school or for life: times tables, spelling, typing, the states of Nigeria.\" It helps in three ways. It tells us at once if we are right. It gives the hard questions again. It goes to a harder level only when we are ready. But it does not think for us. If we only guess, we learn nothing.\nStep 2: A typing game. \"Words fall from the top of the screen. We type each word before it reaches the ground. The program counts all letters and the wrong letters.\" Write the rule: right letters = all letters − wrong letters.\nStep 3: Three rounds. Draw Figure 1 on the board. Tunde played three rounds of one minute.\nRound 1: 50 letters, 10 wrong. 50 − 10 = 40 right.\nRound 2: 44 letters, 2 wrong. 44 − 2 = 42 right.\nRound 3: 48 letters, 3 wrong. 48 − 3 = 45 right.\nAsk, \"In which round were his fingers fastest?\" (Round 1.) \"In which round did he have the most right letters?\" (Round 3.) \"What happened in round 1?\" He was in a hurry and made many mistakes. Write, \"First right, then fast.\"\nStep 4: Play on paper. Pairs share one paper keyboard. A reads the words on the board, letter by letter. B taps the letters with the right finger. A counts the taps and marks each wrong one. After 30 seconds (you call the time) they work out the right letters. Then they change. In the second round everybody tries to make fewer mistakes, even if it is slower. Ask who has more right letters now.\nStep 5: Advice for a player. Read three cases, and pupils give advice. \"Ngozi chooses the hardest level, loses each time and gives up.\" (Begin with an easy level.) \"Musa plays only the 2 times table, because he always wins.\" (Go to a harder level, or you learn nothing new.) \"Ada looks at her fingers and not at the screen.\" (Rest the fingers on the middle row and trust them.)\nBoard summary:\nLearning games\nWith a learning game we practise: times tables, spelling, typing.\nIt helps because\n1. it tells us at once if we are right\n2. it gives hard questions again\n3. it becomes harder step by step\nTyping game: right letters = all letters − wrong letters\nRound 1: 50 − 10 = 40\nRound 2: 44 − 2 = 42\nRound 3: 48 − 3 = 45, the best round\nFirst right, then fast.\nChoose a level that is not too easy and not too hard.",
+   "evaluation": "1. What is a learning game?\n2. Name two ways in which it helps us.\n3. Fatima types 60 letters, 15 are wrong. How many are right?\n4. Obi types 52 letters, 4 are wrong. Has he more right letters than Fatima?\n5. What does \"first right, then fast\" mean?\n6. A pupil wins every time without thinking. What should he or she do?\nAnswers:\n1. A game with which we practise something for school or life\n2. Any two: it tells us at once if we are right, gives hard questions again, becomes harder step by step\n3. 60 − 15 = 45\n4. Yes, 52 − 4 = 48, and 48 is more than 45\n5. We learn to type without mistakes first; speed comes with practice\n6. Choose a harder level",
+   "conclusion": "Let the class say who should win a typing contest: 70 letters with 30 wrong, or 45 letters with 1 wrong? 40 right against 44 right. The slower one wins. Clap for careful fingers.",
+   "assignment": "1. Work out the right letters: (a) 38 letters, 6 wrong (b) 55 letters, 20 wrong (c) 41 letters, none wrong. Who is best?\n2. Write three questions for a learning game about your state.\n3. Practise the words \"game\", \"level\" and \"score\" on your paper keyboard, ten times each.\nAnswers:\n1. (a) 32 (b) 35 (c) 41; (c) is best\n2. and 3. Pupil's own work",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Tunde's three rounds",
+     "alt": "Three bars. Round 1: 40 right and 10 wrong letters. Round 2: 42 right and 2 wrong. Round 3: 45 right and 3 wrong. The wrong letters are hatched."
+    }
+   ]
+  },
+  {
+   "id": "p5-computer-studies-1-06",
+   "term": 1,
+   "week": 6,
+   "topic": "Computer Games",
+   "subtopic": "Thinking games: how a computer can win",
+   "minutes": 40,
+   "covers": [
+    "Computer Games"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. play a thinking game by its rules\n2. find the rule with which one can always win\n3. explain that a computer wins by following rules, not by feeling",
+   "materials": "Twelve bottle tops, seeds or small stones for each pair, chalk, Figure 1.",
+   "previous_knowledge": "Pupils know board games and can divide by 4 with a remainder.",
+   "introduction": "Invite a pupil to play against you with ten bottle tops on the table. Do not say that you know a rule. You begin and take 2, so that 8 are left; after your next turn leave 4. Win twice in this way. \"Am I lucky? Or do I know something? At the end of the lesson you will beat me.\"",
+   "presentation": "Step 1: The rules of \"Last Top\". Write them.\nTwo players. Some tops lie on the table.\nWe take turns. At each turn we take 1, 2 or 3 tops.\nWho takes the last top wins.\nPairs play three times with ten tops. They write who began and who won.\nStep 2: Start with the end. \"Good players look at the end first.\" Put 3 tops down. \"It is your turn. Can you win?\" (Yes, take all three.) Put 4 tops down. \"It is your turn. Try everything.\" Take 1, and 3 are left, the other takes them all. Take 2, and 2 are left. Take 3, and 1 is left. The other wins each time. So 4 is a bad number for the one whose turn it is.\nStep 3: The rule. \"If I leave you 4, I win. How can I make sure that I can leave you 4?\" I leave 8 before. Whatever you take from 8, I take enough to make 4 together: you take 1, I take 3; you take 2, I take 2; you take 3, I take 1. Then 4 are left. Draw Figure 1 on the board. Write, \"Leave 4, 8 or 12 tops for the other player.\"\nStep 4: Ten tops. Ask, \"There are 10 tops, and I begin. How many do I take?\" 10 − 8 = 2. I take 2 and leave 8. \"And with 11 tops?\" 11 − 8 = 3. \"With 12?\" This is a number of the rule. The one who begins loses, if the other knows the rule. Pairs play again with 10 tops, and one of them uses the rule.\nStep 5: The computer plays. \"A computer can play Last Top against you. It does not feel, hope or fear. Its program says: If the number of tops can be divided by 4, take 1. If not, take the remainder.\" Test it as a class with 7 tops: 7 ÷ 4 = 1 remainder 3. Take 3, and 4 are left. Good. A person wrote this rule. The computer only follows it, quickly and without mistakes. In a big game such as draughts there are too many ways for one short rule, so the program tries very many moves before it chooses one.\nBoard summary:\nThe game Last Top\nTake 1, 2 or 3 tops in turns. Who takes the last top wins.\nThink from the end: 4 tops are bad for the one whose turn it is.\nWinning rule: leave 4, 8 or 12 for the other player.\n10 tops: take 2, leave 8\n11 tops: take 3, leave 8\nOrder for a computer:\nIf the number can be divided by 4, take 1. If not, take the remainder.\n7 ÷ 4 = 1 remainder 3: take 3\nA computer wins because it follows a good rule without mistakes. A person found the rule.",
+   "evaluation": "1. How many tops may a player take at each turn?\n2. Why is 4 a bad number for the one whose turn it is?\n3. There are 9 tops, and it is your turn. How many do you take?\n4. There are 8 tops. The other player takes 1. How many do you take, and how many are left?\n5. Who found the winning rule, a person or the computer?\n6. Why does the computer make no mistake in this game?\nAnswers:\n1. 1, 2 or 3\n2. Whatever he or she takes, the other player can take the rest\n3. 1, because 9 − 8 = 1\n4. 3; 4 are left\n5. A person\n6. It follows the rule exactly every time",
+   "conclusion": "Let the pupil from the beginning, helped by the class, play against you with 10 tops. The pupil begins and takes 2. This time the class wins. \"You think like a programmer!\"",
+   "assignment": "1. How many do you take when it is your turn? (a) 5 tops (b) 6 tops (c) 14 tops\n2. Teach Last Top to somebody at home. Write how many games you won.\n3. A new rule: we may take only 1 or 2 tops. Which numbers should you leave for the other player? Try with 3 and 6.\nAnswers:\n1. (a) 1 (b) 2 (c) 2, because 14 − 12 = 2\n2. Pupil's own answer\n3. 3, 6, 9 and so on",
+   "figures": [
+    {
+     "n": 1,
+     "title": "The winning rule of Last Top",
+     "alt": "Groups of four bottle tops with the numbers 4, 8, 12. Below: you take 1, I take 3; you take 2, I take 2; you take 3, I take 1; together always 4."
+    }
+   ]
+  },
+  {
+   "id": "p5-computer-studies-1-07",
+   "term": 1,
+   "week": 7,
+   "topic": "Computer Games",
+   "subtopic": "Good sides and bad sides: playing with sense",
+   "minutes": 40,
+   "covers": [
+    "Computer Games"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. name three good sides and three dangers of computer games\n2. work out what small payments in a game cost together\n3. say what to do when a stranger in a game asks questions",
+   "materials": "Chalk, a sheet for the class rules, Figure 1.",
+   "previous_knowledge": "Pupils know the kinds of games and made a plan for a good day in Primary 4.",
+   "introduction": "Draw a line across the front of the class. One end means \"Games are good\", the other \"Games are bad\". Five pupils stand where they like and give one reason. At the end of the lesson ask them again, and see if somebody moves.",
+   "presentation": "Step 1: Good sides. Ask, \"What can games give us?\" Collect and add: joy and rest after work; quick eyes and hands; thinking and planning; practice for school; playing together with a brother, a sister or a friend. Write the best three.\nStep 2: Dangers. Draw the left part of Figure 1 on the board, only the dangers. Let pupils find what can help before you write the right part.\nToo long: tired eyes, stiff neck, too little sleep, homework not done.\nCannot stop: we become angry when somebody calls us, and we think of nothing else.\nCruel games: they frighten, and we may dream badly.\nMoney: some games are free at first and then sell things.\nStrangers: in some games people whom we do not know can write to us.\nStep 3: The cost of small things. Tell the story of Emeka. \"In the game he may buy a hat for his player. It costs only ₦300.\" He used his mother's phone and bought 5 things in one week. Work out: 5 × ₦300 = ₦1,500. \"And if he goes on for 4 weeks?\" 4 × ₦1,500 = ₦6,000. \"Emeka's mother did not know it. Whose money was it?\" Say clearly that buying without asking is taking money that is not ours. The hat is only a picture. Never press Buy or Pay without a parent.\nStep 4: Strangers. \"A player called Star12 writes to you: You play well! How old are you? Where is your school?\" Ask, \"Do we know who Star12 is?\" It may be a child or a grown-up who only says so. Practise the answer: we do not write back, we tell nobody our name, age, school or address, we leave the game and tell a grown-up whom we trust. \"You have done nothing wrong, even if you have already answered. Tell it all the same.\"\nStep 5: Stop well. Give a trick: before the game, say when you will stop, and let somebody at home know it. Finish the level, save, stand up, drink water, look far away. The class writes five rules on the sheet, each as \"We ...\", for example \"We play after homework\", \"We ask before we buy\". All sign.\nBoard summary:\nPlaying with sense\nGood sides: joy and rest, quick hands and eyes, thinking, practice, playing together\nDangers and what helps:\ntoo long: fix the end before you begin\ncruel games: look at the age sign, choose with a grown-up\nmoney: never press Buy without a parent\nstrangers: do not answer, tell nobody your name, age or school, tell a grown-up you trust\nSmall payments add up:\n5 × ₦300 = ₦1,500 in a week\n4 × ₦1,500 = ₦6,000 in four weeks\nFirst homework, help at home and play outside, then the game.",
+   "evaluation": "1. Name three good sides of computer games.\n2. Name three dangers.\n3. A game sells stars for ₦250. Bola buys 6 times. What does it cost together?\n4. What do you do before you press Buy in a game?\n5. A player whom you do not know asks for the name of your school. What do you do?\n6. What helps us to stop in time?\nAnswers:\n1. Any three: joy and rest, quick hands and eyes, thinking, practice, playing together\n2. Any three: playing too long, not being able to stop, cruel games, money, strangers\n3. 6 × ₦250 = ₦1,500\n4. I ask a parent; without a yes I do not buy\n5. I do not answer, I leave the game and tell a grown-up I trust\n6. We fix the end before we begin and tell somebody at home",
+   "conclusion": "Return to the line on the floor. The five pupils stand again. Most will move towards the middle: \"Games are good when we play with sense.\" Read the five rules aloud together.",
+   "assignment": "1. Write two rules for games in your home with your parents.\n2. A game costs nothing at first, but each new level costs ₦200. There are 12 levels, and the first 3 are free. What do all levels cost?\n3. Draw a child who stops a game in time. What does the child do next?\nAnswers:\n1. Pupil's own answer\n2. 12 − 3 = 9 levels, 9 × ₦200 = ₦1,800\n3. Pupil's own answer",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Dangers of games and what helps",
+     "alt": "A table. Playing too long: fix the end before you begin. Cannot stop, angry: finish the level, save, stand up. Cruel games: age sign, choose with a grown-up. Buying in the game: ask a parent before every Buy. Strangers write: no answer, tell a grown-up."
+    }
+   ],
+   "care": "Read this first: Do not ask who has played or paid what. If a child tells you something worrying about a stranger, listen calmly, do not blame, and follow the child protection steps of your school."
+  },
+  {
+   "id": "p5-computer-studies-1-08",
+   "term": 1,
+   "week": 8,
+   "topic": "Computer Games",
+   "subtopic": "How a game is made: when ... then ...",
+   "minutes": 40,
+   "covers": [
+    "Computer Games"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. name four jobs in a team that makes a game\n2. write rules for a game with \"When ... then ...\"\n3. find and correct a mistake in the rules of a game",
+   "materials": "Slips with the rules of Mango Catch, a basket, paper balls, a paper with the score, chalk, Figure 1.",
+   "previous_knowledge": "Pupils know repeat and if from earlier classes, and the game Mango Catch from the first week.",
+   "introduction": "Ask, \"Who tells the mango to fall? Who tells the score to go up?\" Let pupils wonder. \"Nobody sits in the computer. Somebody has written an order for every single thing that can happen.\"",
+   "presentation": "Step 1: A team makes a game. Tell what each one does.\nThe designer thinks out the goal and the rules.\nThe artist draws the figures and the background.\nThe musician makes the sounds.\nThe programmer writes the rules as orders for the computer.\nThe tester plays the game many times and looks for mistakes.\nA small game can be made by one person who does all the jobs.\nStep 2: When and then. \"In a game something happens, and the program answers. What happens is called an event.\" Give examples of events: a key is pressed, two things touch, the time is over. Draw Figure 1 on the board and read the rules of Mango Catch.\nWhen the arrow key right is pressed, then the basket moves one step to the right.\nWhen a mango touches the basket, then add 10 to the score.\nWhen a mango touches the ground, then take 1 away from the lives.\nWhen the lives are 0, then show \"Game over\".\nStep 3: The living game. Give out the slips. One pupil is the basket, one the mango, one the score, one the lives. One is the key: he or she calls \"Right!\" or \"Left!\" The mango walks slowly from the front of the class to the back, which is the ground. Each player does only what is on the slip. The class watches whether every rule is kept. Play it three times.\nStep 4: A bug. Change one slip secretly: \"When a mango touches the basket, then take 1 away from the lives.\" Play again. The class calls \"Stop!\" when something is wrong. \"A mistake in a program is called a bug. To look for it and correct it is called debugging. The computer did not see that the rule was silly. It does what is written.\" Correct the slip together.\nStep 5: New rules. Pairs write one more rule, for example: When a bad mango touches the basket, then take 5 away from the score. When the score is 100, then the mangoes fall faster. When the time is 0, then show the score. Read six rules aloud. For each ask, \"What is the event? What is the answer of the program?\"\nBoard summary:\nHow a game is made\nTeam: designer (goal and rules), artist (pictures), musician (sounds), programmer (orders for the computer), tester (looks for mistakes)\nAn event is something that happens in the game: a key is pressed, two things touch, the time is over.\nRules: When ... then ...\nWhen a mango touches the basket, then add 10 to the score.\nWhen a mango touches the ground, then take 1 away from the lives.\nWhen the lives are 0, then show \"Game over\".\nA bug is a mistake in a program.\nDebugging means to find it and correct it.\nThe computer does what is written, even if it is silly.",
+   "evaluation": "1. What does the tester do?\n2. What is an event in a game? Give one example.\n3. Finish the rule: When the arrow key left is pressed, then ...\n4. What is a bug?\n5. \"When the lives are 0, then add 10 to the score.\" What is wrong? Correct the rule.\n6. Write a rule for the end of the time.\nAnswers:\n1. He or she plays the game many times and looks for mistakes\n2. Something that happens, for example a key is pressed\n3. the basket moves one step to the left\n4. A mistake in a program\n5. With 0 lives the game must end: When the lives are 0, then show \"Game over\"\n6. When the time is 0, then show the score (or show \"Game over\")",
+   "conclusion": "Make a rule for the class: \"When I raise my hand, then you clap once. When I touch my ear, then you stand up.\" Do six events quickly. \"Now you were the program!\"",
+   "assignment": "1. Write three rules with \"When ... then ...\" for a game in which a frog must cross a road.\n2. Which job in the team would you like? Give a reason.\n3. Find the bug: When the time is 0, then the game goes on.\nAnswers:\n1. For example: When the arrow key up is pressed, then the frog jumps one step forward. When a car touches the frog, then take 1 away from the lives. When the frog reaches the grass, then add 50 to the score.\n2. Pupil's own answer\n3. When the time is 0, then the game must end",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Four rules of Mango Catch",
+     "alt": "Four pairs of boxes. When the key with the arrow to the right is pressed, then the basket moves 1 step to the right. When a mango touches the basket, then add 10 to the score. When a mango touches the ground, then take 1 away from the lives. When the lives are 0, then show Game over."
+    }
+   ]
+  },
+  {
+   "id": "p5-computer-studies-1-09",
+   "term": 1,
+   "week": 9,
+   "topic": "Computer Games",
+   "subtopic": "Where is the mango? Two numbers for a place on the screen",
+   "minutes": 40,
+   "covers": [
+    "Computer Games"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. read the place of a thing on a grid with two numbers\n2. draw a thing at a given place\n3. work out where a thing is after some moves",
+   "materials": "Squared paper (or pages ruled in squares), chalk, ruler, Figure 1.",
+   "previous_knowledge": "Pupils know rules with \"When ... then ...\" and rows and columns of a table.",
+   "introduction": "Think of one pupil in the class. Say only \"third row\". Many may be meant. Then add \"second from the window\". Now everybody knows who it is. \"One number is not enough. How many numbers did we need?\" Two.",
+   "presentation": "Step 1: The grid. \"The program must know the place of every mango. It lays a net of lines, a grid, over the screen.\" Draw Figure 1 on the board. The numbers at the bottom go to the right, from 0 to 8. The numbers at the side go up, from 0 to 6.\nStep 2: Two numbers. \"We say first how far to the right, then how far up. Along the corridor, then up the stairs!\" Show the mango: 6 to the right, 5 up. We write (6, 5). Find the others together: the basket is at (2, 1), the hen at (4, 3). \"Is (3, 4) the same place as (4, 3)?\" Let a pupil show both points. No, the order counts.\nStep 3: Moves are sums. A step to the right makes the first number bigger by 1. A step to the left makes it smaller by 1. Up makes the second number bigger, down makes it smaller. The mango falls 1 step down in each second. Write the places: (6, 5), (6, 4), (6, 3), (6, 2), (6, 1). Ask, \"Which number changes, and which stays?\" The first stays 6, because it falls straight down.\nStep 4: Shall we catch it? The basket stands at (2, 1). It can move 1 step in each second. How many steps to the right does it need to stand under the mango? 6 − 2 = 4 steps. How many seconds does the mango need from height 5 to height 1? 5 − 1 = 4 seconds. \"Both need 4 seconds. We catch it, but only if we start at once!\" Ask what happens if the basket starts at (1, 1). It needs 5 steps and comes too late.\nStep 5: Draw by numbers. Pupils draw a grid from 0 to 8 and from 0 to 6 on squared paper. Dictate points and let them join the points in this order: (1, 1), (5, 1), (5, 4), (3, 6), (1, 4), (1, 1). What is it? A house. Those who finish first add a door and write the places of its corners.\nOn a real screen the net is very fine, with many hundreds of places in each row, and many programs count the second number from the top downwards. The idea is the same.\nBoard summary:\nA place on a grid has two numbers.\nFirst: how far to the right. Second: how far up.\nMango (6, 5), basket (2, 1), hen (4, 3)\n(3, 4) is not the same place as (4, 3).\nMoves:\nright: first number + 1, left: first number − 1\nup: second number + 1, down: second number − 1\nThe mango falls: (6, 5), (6, 4), (6, 3), (6, 2), (6, 1): 4 seconds\nThe basket goes from (2, 1) to (6, 1): 6 − 2 = 4 steps",
+   "evaluation": "1. How many numbers do we need for a place on a grid?\n2. What does the first number tell us?\n3. A star is 7 to the right and 2 up. Write its place.\n4. A bird is at (3, 2). It flies 2 steps to the right and 3 up. Where is it now?\n5. A mango falls straight down from (5, 6). Where is it after 4 steps?\n6. A basket is at (1, 1), and a mango comes down at 7 to the right. How many steps must the basket go?\nAnswers:\n1. Two\n2. How far to the right\n3. (7, 2)\n4. (5, 5)\n5. (5, 2)\n6. 7 − 1 = 6 steps",
+   "conclusion": "Battle of places: you call two numbers, and a pupil runs to the grid on the board and draws a small star there. The class says \"yes\" or \"turn the numbers round\". Six pupils have a turn.",
+   "assignment": "1. Draw a grid from 0 to 6 to the right and from 0 to 6 up. Join (1, 2), (5, 2), (4, 1), (2, 1), (1, 2), and then (3, 2), (3, 5), (5, 3), (3, 3). What is it?\n2. A frog is at (0, 0). Each jump goes 2 to the right and 1 up. Where is it after 3 jumps?\n3. Draw a letter of your name on a grid and write the places of its corners.\nAnswers:\n1. A boat with a sail\n2. (6, 3)\n3. Pupil's own answer",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Places on the grid",
+     "alt": "A grid with the numbers 0 to 8 to the right and 0 to 6 up. The basket is at (2, 1), the hen at (4, 3), the mango at (6, 5). A broken arrow shows the mango falling to (6, 1)."
+    }
+   ]
+  },
+  {
+   "id": "p5-computer-studies-1-10",
+   "term": 1,
+   "week": 10,
+   "topic": "Computer Games",
+   "subtopic": "Project: we plan and test our own game",
+   "minutes": 40,
+   "covers": [
+    "Computer Games"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. fill in a plan sheet for a game of their own\n2. play the game on paper with a tester from another group\n3. improve one rule after the test",
+   "materials": "A large sheet of paper for each group of four, coloured pencils, bottle tops, a dice or six numbered slips in a cup, Figure 1.",
+   "previous_knowledge": "Pupils know goal, rules, score, levels, controls, events and places on a grid.",
+   "introduction": "Say, \"Today the class is a house of game makers. In 40 minutes each team must have a game that others can play. Every good maker begins with one sheet of paper, not with a computer.\"",
+   "presentation": "Step 1: The plan sheet (5 minutes). Draw Figure 1 on the board and read it together. It shows the plan of a game called Road to School. Ask questions while you read. \"What is the goal?\" (To reach the school before the bell.) \"Which event gives points?\" (The player picks up a book.) \"What makes it harder in level 2?\" (More holes in the road.)\nStep 2: Our plan (10 minutes). Groups of four share the jobs: designer, artist, programmer, tester. They choose one idea: help a farmer to bring in the maize before the rain, collect refuse in the market, find the way for a lost goat. They fill in the six lines: name, goal, controls, two rules with \"When ... then ...\", lives, level 2. Go round. Ask each group, \"How do I win? How do I lose?\" If they cannot say it in one sentence, the plan is not ready.\nStep 3: The paper game (8 minutes). They draw a road or a board with at least 15 squares on the large sheet. Special squares get a sign: a book gives 10 points, a hole takes 1 life. The dice takes the place of the controls: it tells how many squares the player moves. A bottle top is the player.\nStep 4: The test (7 minutes). The testers go to the next group. The makers read the rules once and then are silent. The tester plays and says aloud what he or she does not understand. A maker writes it down. \"Do not explain! If the tester does not know what to do, the rule is not clear.\" The tester tells one thing that is good and one thing that could be better.\nStep 5: Improve (4 minutes). Each group changes one rule or one square and marks the change in red. Two groups tell the class: \"Our tester said ... So we changed ...\" Point out that real games are tested and changed very many times before they are sold.\nStep 6: Good makers. Ask, \"Did you copy a game that you know?\" An idea may be like another one, but we draw our own figures and choose our own name. We play for fun and points, not for money.\nBoard summary:\nPlan of a game\n1. Name\n2. Goal: How do I win?\n3. Controls: Which keys or which dice?\n4. Rules: When ... then ... (points, lives)\n5. End: When is it over?\n6. Level 2: What becomes harder?\nWork in this order: plan, draw, test, improve.\nThe tester plays. The makers are silent and write down the problems.\nIf the tester does not understand, the rule is not clear.\nUse your own names and drawings. Play for fun and points, not for money.",
+   "evaluation": "1. What does a game maker need before he or she begins to draw?\n2. Name four things that stand on the plan sheet.\n3. Why are the makers silent during the test?\n4. In Road to School a book gives 10 points. A player picks up 4 books and falls into 1 hole. He had 3 lives. Write points and lives.\n5. What do the makers do after the test?\n6. Give one way to make level 2 harder.\nAnswers:\n1. A plan\n2. Any four: name, goal, controls, rules, end, level 2\n3. They see whether the rules are clear without help\n4. 40 points, 2 lives\n5. They improve the game\n6. For example more holes, less time, a longer road",
+   "conclusion": "Hang up the plan sheets as a gallery. Each pupil puts a small star on the game that he or she would like to play most, but not on his or her own.",
+   "assignment": "1. Play your paper game with somebody at home. Write one thing that he or she did not understand.\n2. Change this rule and write the new one.\n3. Write three sentences about your game for a notice: name, goal, and why it is fun.\nAnswers:\nPupil's own work. Check that the new rule is clear and that the notice tells name and goal.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Plan sheet of the game Road to School",
+     "alt": "A sheet with the lines name, goal, controls, rules, end and level 2, filled in for the game Road to School. At the bottom a road of squares with three books and two holes."
+    }
+   ]
+  },
+  {
+   "id": "p5-computer-studies-2-01",
+   "term": 2,
+   "week": 1,
+   "topic": "Care and Protection of Computers",
+   "subtopic": "Dust and heat: the air must find its way",
+   "minutes": 40,
+   "covers": [
+    "Care and Protection of Computers"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. name six things that harm a computer\n2. explain how dust makes a computer hot\n3. show where a system unit must stand so that air can pass",
+   "materials": "Two paper tubes of the same size, a rag or crumpled paper that fits into one of them, a carton as system unit, chalk, Figure 1.",
+   "previous_knowledge": "Pupils know the parts of the system unit and the checks before a computer is started.",
+   "introduction": "Give two pupils one paper tube each. One tube is open, in the other you have pushed crumpled paper. Both blow through their tube onto the hand of a friend, each with his or her own tube. \"Who feels wind?\" Only the friend with the open tube. \"Keep this in mind. Today it will tell us why a computer dies in a dusty room.\"",
+   "presentation": "Step 1: Six enemies. Ask, \"What harms a computer?\" Collect on the board and complete: dust, heat, water, insects and rats, knocks and falls, uneven power. Say one sentence for each. Ants look for a warm, dry home in the machine. Rats bite cables. Water carries electricity to places where it must not go. Today we follow the first two, because they work together.\nStep 2: Why is the machine warm? \"Rub your hands quickly.\" They become warm. \"When a computer works, its parts also become warm, most of all the processor. If it gets too hot, it becomes slow or switches itself off. In the end a part breaks.\"\nStep 3: The way of the air. Draw Figure 1 on the board. A fan turns in the system unit. Cool air comes in through the openings, passes over the warm parts and takes the heat with it. Warm air goes out at the back. \"The computer breathes like the open tube.\"\nStep 4: Now comes the dust. Fine dust flies in with the air. It lies on the parts like a blanket and closes the openings. \"What did the blocked tube show?\" No air passes. The heat stays inside. In the dry months, when the harmattan blows, there is more dust, so we clean more often.\nStep 5: The right place. Put the carton on a table and let pupils try places. Class rule: a hand must fit on every side. \"I push the carton against the wall.\" (Wrong, the warm air cannot go out.) \"I lay my jacket on it, only for a moment.\" (Wrong.) \"It stands on the floor.\" (Wrong, there is the most dust, and somebody may kick it. A low stand is better.) \"It stands in the sun beside the window.\" (Wrong, it is heated from outside too.) \"It stands on the table, a hand from the wall, in the shade.\" (Right.) A laptop stands on a hard table and not on a bed or a cushion, for its openings are often below.\nStep 6: Covers. \"When do we put a dust cover on the machine?\" Only when it is off and has become cool. A cover on a working computer is a blanket.\nBoard summary:\nSix enemies of the computer:\ndust, heat, water, insects and rats, knocks and falls, uneven power\nThe parts become warm when the computer works.\nA fan sends cool air over the parts. Warm air goes out at the back.\nDust closes the openings. The heat stays inside. The computer becomes slow or stops.\nThe right place:\non a table, a hand from the wall, in the shade, nothing on top\nA laptop stands on a hard table, not on a bed.\nDust cover: only when the computer is off and cool",
+   "evaluation": "1. Name four things that harm a computer.\n2. What does the fan in the system unit do?\n3. Explain in two sentences how dust makes a computer hot.\n4. Why must the system unit not touch the wall?\n5. When may we put a dust cover on the computer?\n6. Why should a laptop not stand on a bed when it is on?\nAnswers:\n1. Any four: dust, heat, water, insects and rats, knocks and falls, uneven power\n2. It moves cool air over the warm parts and sends the warm air out\n3. Dust closes the openings and lies on the parts. The air cannot take the heat away.\n4. The warm air must be able to go out\n5. When it is off and cool\n6. The bed closes the openings, and it becomes too hot",
+   "conclusion": "Pupils stand up as a computer: they breathe in, turn one hand as a fan and breathe out. Call \"Dust!\", and they slow down. Call \"Clean!\", and they breathe and turn again.",
+   "assignment": "1. Draw a system unit with arrows for cool air and warm air.\n2. Look at a radio, television or fridge at home, with your eyes only. Where are its openings for air? Is something in front of them?\n3. Write two sentences to a friend whose laptop lies on a pillow.\nAnswers:\n1. As in Figure 1: cool air in, warm air out at the back\n2. Pupil's own answer\n3. For example: The pillow closes the openings. Put the laptop on a hard table, or it becomes too hot.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "The way of the air through the system unit",
+     "alt": "Two system units from the side. Left, clean: cool air comes in at the front, passes over the warm parts, and a fan at the back sends warm air out. Right: dust lies in the openings and on the parts, and there is no way for the air."
+    }
+   ],
+   "care": "Read this first: Each pupil blows through his or her own paper tube. Use a carton as system unit; nobody opens a real one."
+  },
+  {
+   "id": "p5-computer-studies-2-02",
+   "term": 2,
+   "week": 2,
+   "topic": "Care and Protection of Computers",
+   "subtopic": "Cleaning a computer in the right way",
+   "minutes": 40,
+   "covers": [
+    "Care and Protection of Computers"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. choose the right tools for cleaning a computer\n2. put the steps of cleaning in the right order\n3. clean a keyboard and a table with care",
+   "materials": "A soft dry cloth, a soft clean brush, an old keyboard that is not joined to anything (or a carton model), a sheet of white paper, things that must not be used (a wet sponge, sand, a knife drawn on paper), Figure 1.",
+   "previous_knowledge": "Pupils know why dust makes a computer hot.",
+   "introduction": "Hold the old keyboard over the white sheet, turn it round and tap it softly. Show what falls out: dust, hair, crumbs. \"Who has eaten here?\" Pupils guess the food. \"Fingers carry a little of everything to the keys. So first our hands must be clean, then the machine.\"",
+   "presentation": "Step 1: Yes or no? Draw Figure 1 on the board. Name each thing, and pupils show thumb up or down before you put the sign. A soft dry cloth (yes). A soft brush (yes). A cloth that is only a little damp, for the outside of the case (yes, but never dripping, and only when the computer is off). A wet sponge (no, water runs into the openings). Sand or scouring powder (no, it scratches). A knife or a nail (no, it scratches, and it is dangerous).\nStep 2: Off first. \"Before we clean, the computer is shut down. An adult takes the plug out of the socket. We wait until it is cool.\" Ask why. (Electricity and a moving cloth do not go together, and we press keys while we wipe.)\nStep 3: From top to bottom. Ask, \"When you sweep the room, do you sweep the floor first and then the ceiling?\" Laugh and agree: dust falls down, so we begin above. Show each step at the old keyboard and the carton.\n1. Monitor: wipe softly with the dry cloth, from the top to the bottom. Do not press on the screen and do not spray anything on it.\n2. System unit: wipe the outside with the damp cloth, then with the dry one. Brush the openings.\n3. Keyboard: turn it over and tap softly. Then brush between the keys, always in one direction.\n4. Mouse: wipe it. Look below: is there dirt on the little window with the light?\n5. Table: wipe it last.\n6. Wait until all is dry, then put the cover on. Wash your hands.\nStep 4: Clean with care. Groups come in turns to the old keyboard or to their models. One reads the steps, one works, two watch and say only \"well done\" or \"look again\". The others clean the class tables in the same order, from top to bottom.\nStep 5: Not our work. \"The dust inside the system unit is a job for a technician. We never open the case, because some parts can hold electricity even when the plug is out.\" How often do we clean? The outside once a week, the table every day, and more often in the harmattan.\nBoard summary:\nCleaning a computer\nBefore: shut down, an adult pulls out the plug, wait until it is cool\nTools: soft dry cloth, soft brush, damp cloth for the case only\nNever: wet sponge, sand, knife, spraying on the screen\nOrder, from top to bottom:\n1. monitor 2. system unit (outside) 3. keyboard 4. mouse 5. table\nAfter: let it dry, put on the cover, wash your hands\nInside the case: only a technician\nOutside: once a week. Table: every day. In the harmattan: more often.",
+   "evaluation": "1. What must be done before we clean a computer?\n2. Name two good tools for cleaning.\n3. Why do we begin with the monitor and end with the table?\n4. How do we get crumbs out of the keyboard?\n5. Who cleans the inside of the system unit? Why?\n6. Sadiq sprays water on the screen. What is wrong?\nAnswers:\n1. Shut it down, let an adult pull out the plug, wait until it is cool\n2. Soft dry cloth and soft brush\n3. Dust falls down\n4. Turn it over, tap softly, then brush between the keys\n5. A technician; some parts can hold electricity even when the plug is out\n6. Water runs into the machine and spoils it; we use a soft dry cloth",
+   "conclusion": "Say the steps in the wrong order: \"First the table, then I spray the screen, then I pull ...\" Pupils stop you at each mistake and give the right order. At the end all wash their hands.",
+   "assignment": "1. Write the cleaning order as a list of six short lines.\n2. Clean your own table or shelf at home from top to bottom. Write what you found.\n3. Make a small sign for the computer room: \"Clean hands first!\" with a drawing.\nAnswers:\n1. Shut down and unplug (adult); monitor; system unit; keyboard; mouse; table\n2. and 3. Pupil's own work",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Yes or no? Things for cleaning a computer",
+     "alt": "Six drawings. With a green tick: soft dry cloth, soft brush, dust cover on a cool computer that is off. With a red cross: dripping wet sponge, sand or scouring powder, knife or nail."
+    }
+   ],
+   "care": "Read this first: Clean only machines that are off, unplugged by you and cool. Show the knife as a drawing only. Pupils wash their hands at the end."
+  },
+  {
+   "id": "p5-computer-studies-2-03",
+   "term": 2,
+   "week": 3,
+   "topic": "Care and Protection of Computers",
+   "subtopic": "A good room for computers",
+   "minutes": 40,
+   "covers": [
+    "Care and Protection of Computers"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. name six things that a good computer room has\n2. give the reason for each of them\n3. draw a simple plan of a computer room",
+   "materials": "Ruler, pencil, plain paper, chalk, a tape measure or a string of one metre, Figure 1.",
+   "previous_knowledge": "Pupils can draw a simple plan of the classroom and know what harms a computer.",
+   "introduction": "Take a walk with the eyes. \"Look round our classroom. If ten computers came tomorrow, where would you put them? Where would you never put them?\" Pairs talk for one minute. Write one good and one bad place.",
+   "presentation": "Step 1: Read a plan. Draw Figure 1 on the board. \"We look from above, like a bird without a roof in its way.\" Let pupils find the door, the windows, the tables, the board and the free way in the middle. Ask, \"How many computers are there?\" (Eight.)\nStep 2: Why is it so? Point to each thing and ask for the reason before you give it.\nTables along the walls: the cables lie behind them, and nobody falls over them.\nWindows at the side: light comes in, but the sun does not shine straight on the screens. There are nets against mosquitoes and dust, and bars against thieves.\nFree way in the middle: everybody can go out quickly.\nDoor that opens outwards and is never blocked: in an emergency all can leave.\nFan or air conditioner: the room stays cool for people and machines.\nFire extinguisher beside the door: for the teacher. It must be of a kind that is right for electrical fires. Water is not.\nTeacher's table in front: the teacher sees all.\nStrong roof: not one drop may fall on a computer. A bucket under the roof is a warning sign.\nStep 3: Room for each pupil. Two pupils share one computer. Let two pupils sit side by side and measure how much table they need: about 1 metre. \"A wall is 6 metres long. How many places for pairs are there?\" 6 ÷ 1 = 6. \"How many pupils can sit there?\" 6 × 2 = 12.\nStep 4: Who comes in? A good room also needs people who care. The door is locked when no teacher is there. A list on the wall tells who comes when. There is a book in which each user writes name, time and computer number. \"Why do we need the book?\" If something is broken or missing, we know when it happened. Bags, food and drinks stay outside.\nStep 5: My plan. Pupils draw their own room on plain paper with a ruler: four walls, door, two windows, tables for six computers, the teacher's table, the fire extinguisher, a free way. They use small squares for the computers and write a key. Partners check with one finger: \"Can I walk from every seat to the door?\"\nA school without a computer room can use the plan for a corner of the library, a safe box for one laptop or a class phone: dry, cool, locked, away from the window.\nBoard summary:\nA good computer room is dry, cool, clean, bright and safe.\nTables along the walls: cables lie behind them\nWindows at the side, with nets and bars: light, less dust, no thieves\nFree way and free door: quick way out\nFan or air conditioner: cool air\nFire extinguisher for electrical fires, used by adults\nStrong roof: no water\nRules: locked door, list of classes, book with names, no food, no bags on the way\nTwo pupils need about 1 metre of table.",
+   "evaluation": "1. Name four things that a good computer room has.\n2. Why do the tables stand along the walls?\n3. Why must the way to the door be free?\n4. What is written in the book of users?\n5. A wall is 8 metres long. How many pairs have a place if each pair needs 1 metre? How many pupils is that?\n6. Where would you keep one laptop in a school without a computer room?\nAnswers:\n1. Any four: tables along the walls, nets and bars, free way, fan, fire extinguisher, strong roof, locked door\n2. The cables lie behind them, and nobody falls over them\n3. Everybody must be able to go out quickly in an emergency\n4. Name, time and number of the computer\n5. 8 pairs, 16 pupils\n6. In a dry, cool, locked place away from the window",
+   "conclusion": "Two pupils hang up their plans. The class walks through them with the eyes and names one thing that is good in each and one thing to change.",
+   "assignment": "1. Finish your plan and colour it. Write a key.\n2. Write three rules for the door of the computer room.\n3. A room has a hole in the roof and one blocked door. Which do you repair first? Give a reason.\nAnswers:\n1. and 2. Pupil's own work\n3. Open the door at once, because people must be able to get out; then the roof. Until it is repaired, no computer stands under the hole.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Plan of a good computer room",
+     "alt": "A room seen from above. Four computers with two seats each stand on tables along the left wall and four along the right wall. The board and the table of the teacher are in front, two windows at the left side, a free way in the middle to the door, which opens outwards, and a fire extinguisher beside the door."
+    }
+   ]
+  },
+  {
+   "id": "p5-computer-studies-2-04",
+   "term": 2,
+   "week": 4,
+   "topic": "Care and Protection of Computers",
+   "subtopic": "When the power goes up and down",
+   "minutes": 40,
+   "covers": [
+    "Care and Protection of Computers"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. read a simple graph of the power in a school morning\n2. match a stabiliser, a surge protector and a UPS with the trouble that each one helps against\n3. list what to do when the light goes off and when it comes back",
+   "materials": "Chalk, ruler, a cup and a jug with water (away from any device), three cards with the names of the helpers, Figure 1.",
+   "previous_knowledge": "Pupils know the way of the electricity and the word UPS from Primary 4 and can read a line graph with help.",
+   "introduction": "Pour water into a cup: first a thin thread, then a good stream, then suddenly so much that it runs over. \"Which stream do you like when you want to fill the cup?\" The even one. \"A computer also wants an even stream of electricity.\"",
+   "presentation": "Step 1: How strong is the push? \"The push of the electricity is measured in volts. The sockets in our houses are made for about 230 volts. This is dangerous for people, so we only read about it and never test it.\" A computer works well when the push stays near this number.\nStep 2: Read the graph. Draw Figure 1 on the board. It shows an invented morning in a school. The time stands below, the volts at the side. The two broken lines show where the power is good, from 210 to 250 volts. Ask, \"How much is it at 8 o'clock?\" (230.) \"What happens at 9?\" (Only 170. This is called low voltage: lamps are weak, the fan is slow.) \"At 11?\" (Suddenly 290. This is a surge.) \"At 12?\" (0. The light has gone.)\nStep 3: Three helpers. Hang up the cards and let pupils match.\nStabiliser: it keeps the push even when it goes a little too low or too high. It would help at 9.\nSurge protector: it stops a sudden very strong push. It would help at 11.\nUPS: it has a battery and gives power for some minutes when the light goes off. It would help at 12.\n\"No helper is strong enough for lightning. When a storm is coming, we shut down, and an adult pulls out the plugs before it is near. When it already thunders, nobody touches a plug or a cable.\"\nStep 4: The minutes of the UPS. \"Our UPS lasts 15 minutes. Saving takes 2 minutes, closing the programs 1 minute and shutting down 2 minutes. How many minutes are left?\" 2 + 1 + 2 = 5, and 15 − 5 = 10 minutes. \"Are the 10 minutes for playing?\" No. An old battery may stop much earlier.\nStep 5: Act the power cut. You are the light. When you clap once, the light goes off. Pupils say and show: 1 save, 2 close the programs, 3 shut down, 4 switch off the monitor. When you clap twice, the light comes back. \"Do we switch on at once?\" No. When power comes back, it often jumps up and down at first. We wait some minutes until it is steady, and the teacher switches on. The change to a generator is done by an adult, with the computers off.\nBoard summary:\nUneven power harms computers.\nThe push of electricity is measured in volts. Our sockets: about 230 volts\nLow voltage: stabiliser helps\nSurge (sudden strong push): surge protector helps\nNo power: UPS helps for some minutes\nStorm is coming: shut down, an adult pulls out the plugs early\nThe light goes off, and we have a UPS:\nsave, close the programs, shut down, switch off the monitor\n15 minutes − 5 minutes = 10 minutes left, not for playing\nThe light comes back: wait until it is steady. The teacher switches on.",
+   "evaluation": "1. In what unit do we measure the push of electricity?\n2. What is a surge?\n3. Which helper keeps the push even?\n4. Which helper gives power when the light goes off?\n5. A UPS lasts 12 minutes. Saving and shutting down take 7 minutes. How many minutes are left?\n6. Why do we wait when the light has come back?\nAnswers:\n1. In volts\n2. A sudden, very strong push of electricity\n3. The stabiliser\n4. The UPS\n5. 12 − 7 = 5 minutes\n6. The power often jumps at first; we wait until it is steady",
+   "conclusion": "Name a trouble and let the class shout the helper: \"Lamps are weak!\" \"Stabiliser!\" \"The light is off!\" \"UPS!\" \"Sudden strong push!\" \"Surge protector!\" \"A storm is coming!\" \"Shut down, plugs out early!\"",
+   "assignment": "1. Copy and finish: low voltage, ...; surge, ...; no power, ...\n2. Write in one evening when the light went off and came back at home, or ask a neighbour. How many minutes was it off?\n3. A shop has no UPS. What should the owner do with the work on the computer every few minutes? Why?\nAnswers:\n1. Stabiliser, surge protector, UPS\n2. Pupil's own answer\n3. Save it, because all that is not saved is lost when the light goes off",
+   "figures": [
+    {
+     "n": 1,
+     "title": "The power in a school from 8 to 13 o'clock (invented)",
+     "alt": "A line graph. The power is 230 volts at 8, falls to 170 at 9, is 232 at 10, jumps to 290 at 11, comes back to 230 and falls to 0 at 12. Two broken lines at 210 and 250 volts show where it is good."
+    }
+   ],
+   "care": "Read this first: Test nothing at sockets, and keep the water jug far from every device. Plugs are pulled out before a storm is near; when it thunders, nobody touches plugs or cables."
+  },
+  {
+   "id": "p5-computer-studies-2-05",
+   "term": 2,
+   "week": 5,
+   "topic": "Care and Protection of Computers",
+   "subtopic": "Computer virus: a bad program that copies itself",
+   "minutes": 40,
+   "covers": [
+    "Care and Protection of Computers"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. explain what a computer virus is\n2. name four signs that a computer may have a virus\n3. work out how quickly a virus can spread",
+   "materials": "Small slips of paper, some with a cross inside, chalk, Figure 1.",
+   "previous_knowledge": "Pupils know programs, files and flash drives and know how illness goes from one person to another.",
+   "introduction": "Write a sentence on a slip: \"Copy this sentence on two slips and give them to two others.\" Read it aloud and ask, \"If everybody obeys, what happens in our class?\" Soon all have slips and nobody learns any more. \"A computer virus is an order like this, written for computers.\"",
+   "presentation": "Step 1: Meaning. \"A computer virus is a program that somebody has made to do harm. It hides in a file and copies itself into other files and other computers.\" Ask, \"Can we catch it like a cough?\" No. It is not alive. It cannot make people, goats or tables ill. It only works in computers and phones. Harmful programs of all kinds are called malware.\nStep 2: How does it travel? By a flash drive that goes from one machine to the next. By files and programs that we fetch from bad places on the internet. By messages with a file that we should not have opened. The virus waits until somebody opens the file.\nStep 3: The spread. Play it with eight pupils as computers. One has a cross on the slip. In each round every computer with a cross passes it on by a \"flash drive\" (a touch on the shoulder) to one computer that has none. Count after each round: 1, 2, 4, 8. Draw Figure 1 on the board. \"What do you do with the number each time?\" We multiply it by 2. After round 4 there would be 8 × 2 = 16, after round 5 there would be 32. \"So one careless hand can reach a whole school in one day.\"\nStep 4: Signs. \"How do we notice it?\" The computer becomes very slow. Programs open or close by themselves. Files are missing or have strange names. Strange windows and pictures appear. The storage is full, although we saved little. But be careful: a slow computer can also be old, full or dusty. We do not guess, we tell the teacher.\nStep 5: What do we do first? Give the order and let the class show it with fingers. 1 Stop working. 2 Do not put in any flash drive, and do not take one from this computer to another. 3 Tell the teacher. 4 Write down what you saw. \"Do not be afraid to tell it. The longer we wait, the further it goes.\"\nStep 6: Is it a joke? \"Somebody says: I send a small virus to my friend for fun.\" Talk about it. It destroys work and costs money, and it does not stop with the friend. To make or send such programs is wrong and against the law.\nBoard summary:\nA computer virus is a harmful program. It hides in a file and copies itself.\nIt is not alive. It cannot make people ill.\nIt travels by: flash drives, bad downloads, files in strange messages\nSpread, each time times 2: 1, 2, 4, 8, 16, 32\nSigns: very slow, programs open by themselves, files missing, strange windows, storage suddenly full\nWhat we do:\n1. Stop. 2. No flash drive in or out. 3. Tell the teacher. 4. Write down what you saw.\nMaking or sending a virus is wrong.",
+   "evaluation": "1. What is a computer virus?\n2. Can a pupil get a fever from a computer virus?\n3. Name two ways in which a virus travels.\n4. Name three signs of a virus.\n5. Three computers have a virus. Each one passes it on to one more. How many have it then?\n6. You see strange windows on the screen. What do you do?\nAnswers:\n1. A harmful program that hides in a file and copies itself\n2. No, it is only a program\n3. Any two: flash drive, bad downloads, files in strange messages\n4. Any three: slow, programs open by themselves, files missing, strange windows, storage full\n5. 3 × 2 = 6\n6. Stop, use no flash drive, tell the teacher, write down what I saw",
+   "conclusion": "Pupils finish your sentences: \"A virus hides in ...\" \"It copies ...\" \"It cannot make ...\" \"When I see strange windows, I ...\"",
+   "assignment": "1. Go on with the row up to 128: 1, 2, 4, 8, ... In which round do we reach 128?\n2. Write a short warning for the door of the computer room about flash drives.\n3. Grandmother is afraid that the computer virus makes her ill. Write what you tell her.\nAnswers:\n1. 1, 2, 4, 8, 16, 32, 64, 128; in round 7\n2. For example: Stop! Show your flash drive to the teacher before you use it.\n3. It is only a harmful program. It works in computers and cannot make people ill.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "How a virus spreads from one computer",
+     "alt": "Four rows of small computers marked with a cross. Start: 1. After round 1: 2. After round 2: 4. After round 3: 8. The computers that are new in a round are white."
+    }
+   ],
+   "care": "Read this first: Explain that a computer virus does not make people ill. Do not open or show any real suspicious file or message."
+  },
+  {
+   "id": "p5-computer-studies-2-06",
+   "term": 2,
+   "week": 6,
+   "topic": "Care and Protection of Computers",
+   "subtopic": "Antivirus: the guard at the gate",
+   "minutes": 40,
+   "covers": [
+    "Care and Protection of Computers"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. say what an antivirus program does\n2. follow the steps for checking a flash drive\n3. name four habits that keep harmful programs away",
+   "materials": "Twelve paper files (slips with file names), a sheet called \"list of known viruses\", a carton gate or two chairs, chalk, Figure 1.",
+   "previous_knowledge": "Pupils know what a computer virus is, how it travels and what its signs are.",
+   "introduction": "Ask, \"What does the gateman of our school do?\" He looks who comes in, he asks strangers, he calls the head when something is wrong. \"And if he sleeps?\" Then he does not help. \"Today our computer gets a gateman.\"",
+   "presentation": "Step 1: Meaning. \"An antivirus program is software that looks for harmful programs, stops them and removes them.\" To look through files is called scanning. Do not mix it up with the scanner that takes in pictures from paper. The program scans at two times: always when a new file comes in, and now and then through the whole storage.\nStep 2: How does it know a virus? It has a list with the marks of known viruses, and it watches programs that behave strangely. Play it. Two chairs are the gate, and a pupil is the guard with the list: \"free-phone, win-money, open-me-now\". Twelve files want to come in one by one. The guard compares each name with the list and says \"clean\" or \"stop\". Put in a new bad file that is not on the list: \"sweet-gift\". The guard lets it in! \"What does he need?\" A new list.\nStep 3: Update. \"New viruses are made all the time. So the list must be made new again and again. This is called an update. A guard with an old list is like a sleeping gateman.\" The teacher sees to it that the update is done.\nStep 4: The way of a flash drive. Draw Figure 1 on the board and follow it with the finger for two cases. \"Uche's drive is scanned. Nothing is found.\" (We open the files.) \"Maryam's drive is scanned. Something is found.\" (We do not open it. The teacher lets the program clean it. Then it is scanned again.) Ask, \"Why do we scan it again?\" To be sure that nothing is left.\nStep 5: Good habits. A guard is not enough, we must help him. Let pairs decide: right or wrong? \"A window says: Your computer is ill! Click here!\" (Do not click. It is often a trick. Call the teacher.) \"We use only programs from places that the teacher knows.\" (Right.) \"My cousin gives me a game on a drive, and I open it quickly before the teacher comes.\" (Wrong.) \"We keep copies of our work.\" (Right, because then a virus cannot take everything from us.)\nBoard summary:\nAntivirus program: software that looks for harmful programs, stops and removes them\nTo scan means to look through the files.\nUpdate: the program gets a new list of viruses. An old list is not enough.\nFlash drive: put in, scan. Clean? Open the files.\nSomething found? Do not open. The teacher cleans it. Scan again.\nGood habits:\n1. Scan every flash drive.\n2. Use only programs from places that the teacher knows.\n3. Do not click on windows that frighten us or promise gifts.\n4. Keep copies of your work.",
+   "evaluation": "1. What does an antivirus program do?\n2. What does \"to scan\" mean here?\n3. Why does the program need updates?\n4. A flash drive is scanned, and something is found. What happens next?\n5. A window says, \"You have won! Click here!\" What do you do?\n6. Name two good habits against harmful programs.\nAnswers:\n1. It looks for harmful programs, stops them and removes them\n2. To look through the files for harmful programs\n3. New viruses are made all the time; the list must be new\n4. We do not open it, the teacher lets the program clean it, then it is scanned again\n5. I do not click, I call the teacher\n6. Any two: scan flash drives, programs only from known places, do not click on strange windows, keep copies",
+   "conclusion": "Six pupils come through the gate with a file name. The whole class is now the guard and calls \"clean\" or \"stop\". Bring \"sweet-gift\" once more. This time nobody lets it in. \"Your list has been updated!\"",
+   "assignment": "1. Draw the way of a flash drive from the pocket to the open file with four boxes.\n2. Explain why a computer with an antivirus program can still get a virus. Give one reason.\n3. Finish: An antivirus program without updates is like ...\nAnswers:\n1. Put it in, scan it, clean?, open the files\n2. For example: the virus is new, and the list is old; or somebody opened a file in spite of the warning\n3. For example a gateman who sleeps",
+   "figures": [
+    {
+     "n": 1,
+     "title": "The way of a flash drive",
+     "alt": "A chart with arrows: put the flash drive in; scan it; something found? No: open the files. Yes: do not open, the teacher cleans it, and it is scanned again."
+    }
+   ]
+  },
+  {
+   "id": "p5-computer-studies-2-07",
+   "term": 2,
+   "week": 7,
+   "topic": "Care and Protection of Computers",
+   "subtopic": "Codes and locks: keeping others out",
+   "minutes": 40,
+   "covers": [
+    "Care and Protection of Computers"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. say why files and machines are locked\n2. work out how many codes are possible with 1, 2, 3 and 4 digits\n3. name three rules for good codes and passwords",
+   "materials": "Paper slips, chalk, a watch, a padlock if there is one, Figure 1.",
+   "previous_knowledge": "Pupils know that a password is secret and should have no names or birthdays in it, and they can multiply by 10.",
+   "introduction": "Write one digit from 0 to 9 on a slip and hide it. \"This is my lock. How many guesses do you need at most?\" Pupils guess one after the other, until one has it. \"At most ten. That was quick! How can I make my lock stronger?\"",
+   "presentation": "Step 1: Two kinds of locks. \"A lock on the door protects the machine. A password or a code protects the files.\" Ask for examples: a locked room, bars at the window, a locked cupboard for laptops, a code on a phone, a name and password when we sign in. The door does not help when a person who is in the room reads our letters. The password does not help when the whole computer is carried away. We need both.\nStep 2: Count the codes. Draw Figure 1 on the board. One digit: 0 to 9, that is 10 codes. Two digits: 00, 01, 02 and so on up to 99. \"For each first digit there are 10 second digits.\" 10 × 10 = 100 codes. Three digits: 10 × 10 × 10 = 1,000. Four digits: 10 × 10 × 10 × 10 = 10,000. Write, \"Each new digit gives ten times as many codes.\"\nStep 3: How long does a thief need? \"He needs 5 seconds to try one code.\" One digit: 10 × 5 = 50 seconds, less than a minute. Two digits: 100 × 5 = 500 seconds, that is 8 minutes and 20 seconds. Four digits: 10,000 × 5 = 50,000 seconds, that is nearly 14 hours. \"Many phones also stop after some wrong codes. Then the thief must wait.\"\nStep 4: The lazy thief. \"But does the thief try all the codes in order? No. He first tries what many people take.\" Collect and strike out: 1234, 0000, 1111, the year of birth, the last digits of the phone number. So a code should not be easy to guess. Letters make a password much stronger, because there are 26 letters and only 10 digits. A long password of several words is good, for example three words that do not belong together. Nobody uses the examples from the board.\nStep 5: Guard it. Act it in pairs. A types a code on a paper pad. B stands behind and looks. \"What must A do?\" Cover the hand, and ask B politely to look away. \"What must B do?\" Turn the head without being asked. More rules: we tell our password only to our parents. We do not write it on the table. We sign out when we go away. In school the teacher keeps a list in a locked place, for passwords are sometimes forgotten.\nBoard summary:\nA lock on the door protects the machine.\nA password or code protects the files.\nHow many codes are possible?\n1 digit: 10\n2 digits: 10 × 10 = 100\n3 digits: 10 × 10 × 10 = 1,000\n4 digits: 10 × 10 × 10 × 10 = 10,000\nEach new digit gives ten times as many codes.\nBad codes: 1234, 0000, year of birth\nGood passwords: long, with letters and digits, hard to guess\nTell it only to your parents. Cover your hand. Look away when others type. Sign out.",
+   "evaluation": "1. What does a password protect?\n2. How many codes with two digits are there?\n3. How many codes with five digits are there?\n4. A thief needs 5 seconds for one try. How long does he need for all codes with two digits?\n5. Why is 1234 a bad code?\n6. What do you do when your friend types a password?\nAnswers:\n1. The files (and the machine against use by others)\n2. 100\n3. 10 × 10,000 = 100,000\n4. 100 × 5 = 500 seconds = 8 minutes 20 seconds\n5. Many people use it, and a thief tries it first\n6. I look away",
+   "conclusion": "Repeat the guessing game, now with two digits. After each guess say only \"wrong\". Stop after ten tries and ask how many codes are left. (90.) \"One digit more, and the lock is ten times stronger.\"",
+   "assignment": "1. How many codes are there with 6 digits?\n2. Write four locks (for a door or for files) that you can find at home, in a shop or in a school. Say what each one protects.\n3. A padlock has three wheels, and each wheel has only the digits 1 to 5. How many codes are possible?\nAnswers:\n1. 1,000,000\n2. Pupil's own answer\n3. 5 × 5 × 5 = 125",
+   "figures": [
+    {
+     "n": 1,
+     "title": "How many codes are possible?",
+     "alt": "A table. 1 digit: 10 codes, 50 seconds at 5 seconds a try. 2 digits: 100 codes, 8 minutes 20 seconds. 3 digits: 1,000 codes, 83 minutes 20 seconds. 4 digits: 10,000 codes, nearly 14 hours."
+    }
+   ],
+   "care": "Read this first: Nobody says or writes a real code or password. Use invented examples only."
+  },
+  {
+   "id": "p5-computer-studies-2-08",
+   "term": 2,
+   "week": 8,
+   "topic": "Care and Protection of Computers",
+   "subtopic": "Backup: a second copy in another place",
+   "minutes": 40,
+   "covers": [
+    "Care and Protection of Computers"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. explain the word backup\n2. name three places for copies\n3. work out what is lost when the last backup is old",
+   "materials": "Two sheets of paper for each pair, an envelope, chalk, Figure 1.",
+   "previous_knowledge": "Pupils know storage devices, Save and copy, and the dangers for computers.",
+   "introduction": "Tell the story. \"Mr Danladi has written the marks of the whole class on one sheet of paper. A goat came into the office.\" Pause. \"What is left?\" Nothing. \"What should he have had?\" A second sheet, but not in the same office. \"The goat would have eaten both.\"",
+   "presentation": "Step 1: Meaning. \"A backup is a copy of our files that we keep for the day when the first ones are lost.\" Ask how files can be lost: the hard disk breaks, somebody deletes them by mistake, a virus, a thief, fire, water. Saving is not the same as a backup. When we save, there is still only one file, in one place.\nStep 2: Another device, another place. Draw Figure 1 on the board. The first file is on the computer in school. Copy 1 is on an external hard disk or a flash drive in a locked cupboard. Copy 2 is in another house, or in the cloud. \"Cloud does not mean a cloud in the sky. It means storage on computers far away, which we reach by the internet.\" Ask, \"Water comes into the school and spoils the computer and the cupboard. What is left?\" (Copy 2.) \"Why is a copy on the same hard disk not enough?\" (If the disk breaks, both are gone.)\nStep 3: How often? Write the days Monday to Friday. The class writes in a file every day. The backup is made on Monday after school. On Thursday morning the computer breaks. \"Which work comes back?\" That of Monday and before. \"Which is lost?\" That of Tuesday and Wednesday, 2 days. \"And if we make a backup every day after school?\" Then nothing is lost. Say, \"The older the backup, the more is lost.\"\nStep 4: Make a backup on paper. Partners write five words from the lesson on sheet 1. They copy them on sheet 2, put it into the envelope and give it to another pair for keeping. \"Now a virus comes!\" They crumple sheet 1. Then they fetch the envelope and write sheet 1 again. \"This is called restoring: we bring the lost files back from the copy.\" Check: are all five words there? A backup that nobody has tested may be empty.\nStep 5: Give copies good names. \"file, file2, filenew. Which one is the last?\" Nobody knows. Write the date into the name: marks-5B-2027-02-15. The year comes first, then the month, then the day. So the computer puts them in the right order. On the board let pupils name three backups of the class register.\nBoard summary:\nA backup is a copy of our files for the day when the first ones are lost.\nSaving is not a backup: there is still only one file.\nKeep the file and two copies:\n1. on the computer\n2. on another device, in a locked cupboard\n3. in another house or in the cloud (storage far away, reached by the internet)\nThe older the backup, the more is lost.\nBackup on Monday, damage on Thursday morning: the work of Tuesday and Wednesday is lost.\nTo restore means to bring the files back from the copy.\nGood name: marks-5B-2027-02-15",
+   "evaluation": "1. What is a backup?\n2. Why is a copy on the same hard disk not enough?\n3. What does \"the cloud\" mean for files?\n4. The backup was made on Tuesday after school. The computer breaks on Friday morning. The work of which days is lost?\n5. What does \"to restore\" mean?\n6. Which name is better for a backup: \"new\" or \"register-2027-03-01\"? Why?\nAnswers:\n1. A copy of files for the day when the first ones are lost\n2. If the disk breaks, both are gone\n3. Storage on computers far away, which we reach by the internet\n4. Wednesday and Thursday\n5. To bring the files back from the copy\n6. \"register-2027-03-01\", because it tells what it is and how old it is",
+   "conclusion": "\"Goat test\": you name an accident, and pupils say which copy is left. \"The flash drive is lost.\" (Computer and cloud.) \"Fire in the school.\" (The copy in another house or in the cloud.) \"Nothing happened.\" (All three. Good, but we go on making copies.)",
+   "assignment": "1. Write five things that a family would be sad to lose, for example photos. Where could a second copy be?\n2. The backup is made every Friday after school. The computer breaks on Wednesday morning. How many school days of work are lost?\n3. Write a good file name for the backup of your homework of today.\nAnswers:\n1. Pupil's own answer\n2. Monday and Tuesday, 2 school days\n3. For example homework-computer-2027-02-15",
+   "figures": [
+    {
+     "n": 1,
+     "title": "One file and two copies",
+     "alt": "In the school the first file on a computer, and copy 1 on a hard disk in a locked cupboard. In another house copy 2 on a flash drive. Or copy 2 in the cloud."
+    }
+   ]
+  },
+  {
+   "id": "p5-computer-studies-2-09",
+   "term": 2,
+   "week": 9,
+   "topic": "Care and Protection of Computers",
+   "subtopic": "First help: what is wrong with the computer?",
+   "minutes": 40,
+   "covers": [
+    "Care and Protection of Computers"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. follow a question plan to find a simple fault\n2. tell which things they may check and which are work for an adult\n3. report a fault clearly",
+   "materials": "Chalk, cards with faults, a carton computer, a page for the fault report, Figure 1.",
+   "previous_knowledge": "Pupils know how a computer is started, the parts and their cables.",
+   "introduction": "Play doctor. A pupil comes in and says, \"I feel bad.\" The class asks questions: where, since when, what did you eat? \"A good doctor does not give medicine first. He or she asks first.\" Write, \"First ask, then act.\"",
+   "presentation": "Step 1: Look, listen, read. \"When the computer does not do what we want, we stay calm and use eyes and ears.\" Is there a light at the system unit? Do we hear the fan? Is there a message on the screen? Did somebody change something just before? We never shake or beat a machine, and we do not press many keys at once.\nStep 2: The question plan. Draw Figure 1 on the board. The fault is: the screen is dark. Go through it with the finger. \"Is the light of the monitor on? No: we tell the teacher, who looks at the button, the cable and the socket. Yes: we move the mouse or press one key. Perhaps the computer sleeps. Does a picture come? Yes: good, go on. No: we write a report and call the teacher.\"\nStep 3: Four more faults. Pairs draw a card and think of the first question.\nThe keyboard writes nothing. (Is its cable in? Is the right window active? Click into the page once.)\nOnly capital letters come. (Is Caps Lock on? Press it once.)\nThere is no sound. (Is the sound switched off or very low? Are the speakers on?)\nThe program does not answer. (Wait a little, for it may be busy. Then call the teacher, who ends only this program. The power button is the last way, because unsaved work is lost.)\nStep 4: Stop signs. \"When do we do nothing and only call?\" Smoke, a smell of burning, sparks, a loud strange noise, water on a machine, a bare wire. Hands off, step back, call an adult. All work with plugs, sockets and open cases is for adults.\nStep 5: The report. \"It does not work\" helps nobody. A good report tells four things: which computer, what happened, what you did before, what the message says. Write an example with the class: \"Computer 4. The keyboard writes nothing since 10 o'clock. We cleaned the table before. No message.\" Pupils write a report for their card.\nStep 6: Try again. \"Sometimes a restart helps, because all programs end and begin again. Save first, and ask the teacher.\"\nBoard summary:\nFirst ask, then act.\nLook (lights), listen (fan), read (message), remember (what was changed?)\nDark screen:\nlight off: tell the teacher\nlight on: move the mouse or press a key; if no picture comes, write a report\nOnly capital letters: press Caps Lock once\nNo sound: is it switched off or very low?\nProgram does not answer: wait, then call the teacher\nSmoke, sparks, burning smell, water, bare wire: hands off, step back, call an adult\nReport: 1 which computer 2 what happened 3 what we did before 4 what the message says",
+   "evaluation": "1. What do we do before we act?\n2. The screen is dark, but the light of the monitor is on. What do you try?\n3. Only capital letters appear. What is the reason?\n4. Name three stop signs at which we only call an adult.\n5. What four things does a good report tell?\n6. Why is the power button the last way when a program does not answer?\nAnswers:\n1. We ask questions, look, listen and read\n2. I move the mouse or press one key\n3. Caps Lock is on\n4. Any three: smoke, burning smell, sparks, strange loud noise, water, bare wire\n5. Which computer, what happened, what we did before, what the message says\n6. Unsaved work is lost",
+   "conclusion": "Quick doctor: call a fault, and the class calls the first step. End with \"Smoke!\" All step back, hands behind the back, and call, \"Teacher!\"",
+   "assignment": "1. Write a report: Computer 7 has no sound.\n2. Draw a small question plan for this case: The torch does not shine. Use two questions.\n3. What is wrong with this report? \"Computer broken. Come quickly.\"\nAnswers:\n1. For example: Computer 7. No sound since this morning. We opened a song. No message.\n2. For example: Is it switched on? No: switch it on. Yes: Is the battery good? No: ask an adult for a new one.\n3. It does not tell which computer, what happened, what was done before or what the message says",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Question plan: the screen is dark",
+     "alt": "A chart with arrows. Is the light of the monitor on? No: tell the teacher, who checks button, cable and socket. Yes: move the mouse or press one key. Does a picture come? Yes: go on working. No: write a report and call the teacher."
+    }
+   ],
+   "care": "Read this first: Work with the carton model. Pupils touch no plug, socket or open case."
+  },
+  {
+   "id": "p5-computer-studies-2-10",
+   "term": 2,
+   "week": 10,
+   "topic": "Care and Protection of Computers",
+   "subtopic": "Project: a care plan and a logbook",
+   "minutes": 40,
+   "covers": [
+    "Care and Protection of Computers"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. put care tasks under every day, every week and every term\n2. keep a logbook of care\n3. work out the time that the care needs",
+   "materials": "Large paper, ruler, coloured pencils, chalk, Figure 1.",
+   "previous_knowledge": "Pupils know cleaning, the good room, power, viruses, codes, backup and first help.",
+   "introduction": "Ask, \"Who swept our classroom last Tuesday? How do we know?\" Look at the duty list if there is one. \"If a job belongs to everybody and stands on no list, nobody does it. Today we make a list for the computers of our school, or for the machines that we shall have.\"",
+   "presentation": "Step 1: What needs care? Groups of four remember one lesson each and write three tasks on slips: cleaning, room, power, virus, codes, backup, faults. Give an example: \"Scan flash drives.\"\nStep 2: How often? Draw three columns on the board. Pupils bring their slips and put them in the right column. The class agrees or moves them.\nEvery day: wash hands before use, wipe the tables, look at cables with the eyes, sign the book, shut down, put the covers on, lock the door.\nEvery week: clean monitors, cases, keyboards and mice, make a backup, look into the corners for ants and rats.\nEvery term: a technician cleans the inside and tests the UPS. The teacher changes the passwords that others know and checks the date on the fire extinguisher.\nAsk at each task, \"Pupil or adult?\" Mark adult tasks with an A.\nStep 3: The logbook. Draw Figure 1 on the board. \"A logbook is a book in which we write what was done, when and by whom.\" Read the three lines. \"What happened to computer 3?\" (Keys were sticking. The teacher was told.) \"Is the work finished?\" Look at the last column. It stands there: \"open\". Ask, \"Why is this column useful?\" We see at once what has still to be done.\nStep 4: Is there enough time? \"We have 5 computers. To clean one takes 4 minutes.\" 5 × 4 = 20 minutes for one team. \"Two teams start at the same time, one takes 3 computers, the other 2. How long does it take now?\" The longer team needs 3 × 4 = 12 minutes. \"And with 5 teams?\" 4 minutes. Good planning saves time.\nStep 5: Our plan. Each group rules a plan on the large paper: a table with the columns \"What\", \"How often\", \"Who\", \"Done\". They write at least five tasks and the names of their group. A school without computers makes the plan for the class radio, the calculators, a fan or the library books. Two groups present, and the class asks one question to each.\nBoard summary:\nCare plan\nEvery day: clean hands, wipe tables, look at cables, sign the book, shut down, covers on, lock the door\nEvery week: clean the outside of the machines, make a backup, look for insects\nEvery term: technician cleans the inside and tests the UPS (A)\nA = work for an adult\nLogbook: date, computer, what was done or seen, by whom, finished or open\n5 computers × 4 minutes = 20 minutes for one team\nTwo teams (3 and 2 computers): 3 × 4 = 12 minutes\nCare costs a little time. Repair costs much money.",
+   "evaluation": "1. Name three tasks for every day.\n2. Which task belongs to every week: lock the door or make a backup?\n3. What is a logbook?\n4. Six computers must be cleaned, 4 minutes each. How long does one team need?\n5. Three teams share the six computers equally. How long does it take now?\n6. Why is there a column \"finished or open\" in the logbook?\nAnswers:\n1. Any three of the list, for example wash hands, wipe the tables, lock the door\n2. Make a backup\n3. A book in which we write what was done, when and by whom\n4. 6 × 4 = 24 minutes\n5. Each team has 2 computers: 2 × 4 = 8 minutes\n6. We see at once what has still to be done",
+   "conclusion": "Hang the best plan beside the board and choose the first team. Every pupil says one sentence that starts \"To care for a computer, I ...\". Nobody may repeat a sentence.",
+   "assignment": "1. Write a logbook line for today: you cleaned computer 2, and the mouse has a loose cable.\n2. Make a small care plan with four tasks for something at home: a bicycle, a radio or the water filter.\n3. Ten computers, 4 minutes each, 5 teams. How long does it take?\nAnswers:\n1. For example: date of today | computer 2 | cleaned; cable of the mouse loose, teacher told | my name | open\n2. Pupil's own answer\n3. Each team has 2 computers: 8 minutes",
+   "figures": [
+    {
+     "n": 1,
+     "title": "A page of the logbook",
+     "alt": "A table with date, computer, what was done or seen, by whom, finished. 3 February, computers 1 to 5: outside cleaned, Team A, yes. 3 February, computer 3: keys were sticking, teacher told, Bisi, open. 5 February, all: backup made, teacher, yes."
+    }
+   ]
+  },
+  {
+   "id": "p5-computer-studies-3-01",
+   "term": 3,
+   "week": 1,
+   "topic": "Internet I",
+   "subtopic": "From two computers to the internet",
+   "minutes": 40,
+   "covers": [
+    "Internet I"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. say what a network and the internet are\n2. compare two ways of joining computers and count the cables\n3. explain that the internet belongs to nobody alone",
+   "materials": "A long string or rope cut into pieces, name cards for \"computers\", chalk, Figure 1.",
+   "previous_knowledge": "Pupils know network cables, Wi-Fi and the copying of files with a flash drive.",
+   "introduction": "Hand a slip with a sum to a pupil in the last row and ask her to bring the answer to a pupil in the first row, but nobody may stand up or shout. They will pass it from hand to hand. \"You have just built a network. Each of you gave the message to the next one.\"",
+   "presentation": "Step 1: Two computers. \"Without a network we carry files on a flash drive from one computer to the other. With a cable or with Wi-Fi, two computers can send each other files directly.\" Write, \"A network is two or more computers that are joined, so that they can share things.\" What do they share? Files, a printer, messages.\nStep 2: Six cables or four? Four pupils stand as the corners of a square and are computers. \"Join each one with each other one!\" They hold strings, and the class counts. 3 strings go from the first, 2 new ones from the second, 1 new one from the third: 3 + 2 + 1 = 6. Draw the left part of Figure 1. Now a fifth pupil stands in the middle as the \"switch\", a box that passes messages on. Each computer needs only one string to the middle: 4. Draw the right part. \"What if there are 5 computers?\" Each with each: 4 + 3 + 2 + 1 = 10 cables. With a switch: 5. Pupils see why a school uses a switch or a Wi-Fi box.\nStep 3: Send a message. The computer Ade wants to send the word \"rain\" to the computer Efe. The slip goes along the string to the switch, which reads the name on it and passes it only to Efe. \"What must stand on every message?\" The name, or the address, of the receiver.\nStep 4: Networks are joined to networks. \"Our school has a network, a clinic has one, a bank has one, a university in another country has one. They are all joined by cables in the earth and under the sea, by radio masts and by satellites.\" Write, \"The internet is a very large network that joins networks all over the world.\" Ask, \"Who is the owner of the internet?\" Let them guess. No single person, firm or country owns all of it. Many own a part, and all keep the same rules for sending.\nStep 5: Computers that serve. \"Some computers are on day and night and give out what others ask for: pages, films, messages. They are called servers. Our phone asks, the server answers.\" Play it: one pupil asks, \"Please give me the page about yams!\" The server gives a card. \"Without servers the internet would be a road without shops.\"\nBoard summary:\nA network: two or more computers that are joined to share files, printers and messages\n4 computers, each joined with each: 3 + 2 + 1 = 6 cables\n4 computers with a switch in the middle: 4 cables\n5 computers: 10 cables or, with a switch, 5\nEvery message needs the address of the receiver.\nThe internet is a very large network that joins networks all over the world, by cables, masts and satellites.\nNobody owns all of it. All keep the same rules for sending.\nA server is a computer that gives out pages, films and messages when others ask.",
+   "evaluation": "1. What is a network?\n2. Name two things that computers in a network can share.\n3. Three computers are joined, each with each. How many cables are needed?\n4. Six computers are joined by a switch. How many cables are needed?\n5. What is the internet?\n6. What does a server do?\nAnswers:\n1. Two or more computers that are joined to share things\n2. For example files, a printer, messages\n3. 2 + 1 = 3\n4. 6\n5. A very large network that joins networks all over the world\n6. It gives out pages, films or messages when others ask",
+   "conclusion": "Pass a last message through the class: \"The internet joins networks.\" Each one whispers it to the next. The last one says it aloud. Compare. \"A computer network makes copies without mistakes. We are still practising.\"",
+   "assignment": "1. Draw 5 computers, once each joined with each, once with a switch. Count the lines.\n2. Write two reasons why a school puts its computers into a network.\n3. Ask at home what people use the internet for. Write three answers.\nAnswers:\n1. 10 lines and 5 lines\n2. For example they share one printer, and files need no flash drive\n3. Pupil's own answer",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Four computers joined in two ways",
+     "alt": "Left: four computers, each joined with each other one by 6 cables. Right: four computers, each joined with a switch in the middle by 4 cables."
+    }
+   ]
+  },
+  {
+   "id": "p5-computer-studies-3-02",
+   "term": 3,
+   "week": 2,
+   "topic": "Internet I",
+   "subtopic": "What we need to get onto the internet",
+   "minutes": 40,
+   "covers": [
+    "Internet I"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. name five things that we need to use the internet\n2. describe the way from a phone to a server and back\n3. work out how long a data bundle lasts",
+   "materials": "Five cards with the words device, connection, provider, data bundle, browser; chalk, Figure 1.",
+   "previous_knowledge": "Pupils know network, internet and server and the signs on a phone.",
+   "introduction": "Ask, \"We want to visit an aunt in another town. What do we need?\" A vehicle, a road, a ticket, an address. Write it at the side. \"To visit a page on the internet we need nearly the same.\" At the end of the lesson pupils put the pairs together.",
+   "presentation": "Step 1: Five things. Hang up the cards one by one.\nDevice: a computer, a tablet or a smartphone.\nConnection: a cable, Wi-Fi or the network of mobile phones.\nProvider: a company that lets us onto the internet and is paid for it. Its long name is internet service provider, short ISP.\nData bundle: the amount that we may send and fetch for our money.\nBrowser: the program that shows the pages.\nAsk, \"What is missing?\" Take one card away and let the class say what no longer works. Without a browser, for example, we are on the road but see no page.\nStep 2: The way of a page. Draw Figure 1 on the board. Follow it with a finger: the phone sends a wish by radio waves to the mast; the mast passes it to the provider; the provider sends it through the internet to the server. The page comes back by the same stations. \"How long does it take?\" Often only a second or two. Ask, \"What happens where there is no mast near?\" The phone shows no bars, and nothing comes. This is still so in some villages, and people walk to a place with network. Children never climb a mast, a tree or a roof for it.\nStep 3: How long does a bundle last? Remind them: 1 GB is about 1,000 MB. \"In our example, a page with words needs 2 MB, a lesson film needs 200 MB.\" How many films are in 1 GB? 1,000 ÷ 200 = 5 films. How many pages? 1,000 ÷ 2 = 500 pages. \"What did you notice?\" Films eat data much faster than words.\nStep 4: Save data. Collect ideas: read words and not films; choose a smaller picture for a film; fetch big things where there is free and safe Wi-Fi, for example in the school; stop programs that fetch things without being asked. A parent decides how much is used.\nStep 5: Act it. Six pupils are phone, mast, provider, internet, server and page. The page walks from the server to the phone. Call \"No data!\" The provider stops the page. Call \"No network!\" The mast sits down. \"No light at the server!\" It is one of many, so other pages still work.\nBoard summary:\nTo use the internet we need:\n1. a device: computer, tablet, smartphone\n2. a connection: cable, Wi-Fi, mobile network\n3. a provider (ISP): lets us onto the internet for money\n4. data: the amount that we may send and fetch\n5. a browser: the program that shows the pages\nThe way: phone - mast - provider - internet - server, and back\nExample with 1 GB, about 1,000 MB:\nfilms of 200 MB: 1,000 ÷ 200 = 5 films\npages of 2 MB: 1,000 ÷ 2 = 500 pages\nFilms need much more data than words.",
+   "evaluation": "1. Name four things that we need to use the internet.\n2. What does a provider do?\n3. Put in order: provider, server, phone, mast.\n4. A bundle has 1,000 MB. A film needs 250 MB. How many films can we watch?\n5. Name one way to save data.\n6. A phone shows no bars. What is missing?\nAnswers:\n1. Any four: device, connection, provider, data bundle, browser\n2. It lets us onto the internet and is paid for it\n3. Phone, mast, provider, server\n4. 1,000 ÷ 250 = 4 films\n5. For example read words and not films, or use safe free Wi-Fi for big things\n6. The connection to the mobile network",
+   "conclusion": "Come back to the visit to the aunt. Pupils match: vehicle and device, road and connection, ticket and data bundle, address and web address. \"And who keeps the road open?\" The provider.",
+   "assignment": "1. Draw the way from a phone to a server with four stations.\n2. A family has 2 GB for a month, about 2,000 MB. It reads 300 pages of 2 MB. How much is left?\n3. Write two questions that you would ask a parent before you use the data.\nAnswers:\n1. Phone, mast, provider, server\n2. 300 × 2 = 600 MB; 2,000 − 600 = 1,400 MB\n3. For example: May I use the phone now? How much data may I use?",
+   "figures": [
+    {
+     "n": 1,
+     "title": "The way of a page",
+     "alt": "From left to right: a phone sends waves to a mast, then come the provider, the internet and the server. An arrow to the right says: the wish, please send the page. An arrow to the left says: the page comes back."
+    }
+   ]
+  },
+  {
+   "id": "p5-computer-studies-3-03",
+   "term": 3,
+   "week": 3,
+   "topic": "Internet I",
+   "subtopic": "How a message travels in small pieces",
+   "minutes": 40,
+   "covers": [
+    "Internet I"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. say why a message is cut into pieces\n2. put numbered pieces in the right order\n3. say what happens when a piece is lost",
+   "materials": "Four postcards of paper that form one sentence, four envelopes for each group, chalk, Figure 1.",
+   "previous_knowledge": "Pupils know that a message goes from computer to computer and needs an address.",
+   "introduction": "Bring a long bench, or speak of one. \"The door is narrow, and many people want to go through. Is it better that we carry ten benches tied together, or one after the other?\" One after the other, for others can pass between. \"The internet does the same with messages.\"",
+   "presentation": "Step 1: Cut it. \"A photo or a long letter is not sent in one piece. The computer cuts it into small pieces, called packets. Then many people can use the same line at the same time, and nobody has to wait long.\"\nStep 2: What stands on a packet? Draw one on the board. \"To: Musa. From: Ada. Piece 2 of 4.\" And inside is a part of the message. Ask for the reason of each line. To: so that it finds the way. From: so that Musa's computer can answer. 2 of 4: so that the pieces can be put in order.\nStep 3: Different ways. Draw Figure 1 on the board. The message is \"Come to the farm on Saturday morning\". Four pieces leave Ada. Two go by the upper way, two by the lower way. \"Do they arrive in the right order?\" Not always. They arrive as 2, 1, 4, 3. Let a pupil read them in this order: \"the farm / Come to / morning / on Saturday\". Nobody understands. \"What helps?\" The numbers. Now read again in the order 1, 2, 3, 4.\nStep 4: Play it. Groups of eight: one sender, one receiver, and six pupils as computers on the way, in two rows. The sender writes a sentence, cuts it into four pieces and numbers them. Each piece goes from hand to hand, in either row. The receiver puts them in order and reads aloud. In the second round you take one piece away on the way without a word. The receiver finds, \"Piece 3 of 4 is missing!\" What now? He or she asks the sender, \"Please send piece 3 again.\" Only this one piece is sent, not the whole message.\nStep 5: Many hands touch it. \"Could a computer on the way read the piece?\" Yes, if it is written openly, like a postcard. So secret things must be locked before they are sent. A small lock sign in the browser tells that the message is locked on its way. We learn more about it in the lesson on web addresses. \"And how quick is it?\" All this cutting, sending and joining often takes less than a second.\nBoard summary:\nMessages travel in small pieces called packets.\nReason: many people can use the same lines at the same time.\nOn each packet stands:\nTo (receiver), From (sender), number of the piece, for example 2 of 4\nInside: a part of the message\nThe pieces may take different ways and arrive in another order.\nThe receiver's computer puts them in order by their numbers.\nIf a piece is missing, only this piece is sent again.\nA message without a lock can be read on the way like a postcard.",
+   "evaluation": "1. What is a packet?\n2. Why is a message cut into pieces?\n3. Name three things that stand on a packet.\n4. Put in order: 3 \"to the market\", 1 \"Tomorrow\", 4 \"with Mother\", 2 \"I go\".\n5. Pieces 1, 2, 4 and 5 of 5 have arrived. What does the computer do?\n6. Must all pieces take the same way?\nAnswers:\n1. A small piece of a message\n2. So that many people can use the same lines at the same time\n3. Receiver, sender, number of the piece\n4. \"Tomorrow I go to the market with Mother\"\n5. It asks for piece 3 again\n6. No",
+   "conclusion": "Give four pupils one piece each of the sentence \"Small pieces find their way\". They stand up in a wrong order. The class calls commands until the sentence is right. Then all say it.",
+   "assignment": "1. Write a sentence for a friend, cut it into five pieces, number them and mix them. The friend puts them in order.\n2. A photo is cut into packets. The computer has 240 packets, and 12 are lost. How many arrived? How many must be sent again?\n3. Compare a packet with a letter in the post. Write one thing that is the same and one that is different.\nAnswers:\n1. Pupil's own work\n2. 240 − 12 = 228 arrived; 12 are sent again\n3. The same: both have an address. Different: a letter goes in one piece, a message goes in many pieces.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Four pieces on two ways",
+     "alt": "A message goes from Ada to Musa in four pieces: 1 of 4 Come to, 2 of 4 the farm, 3 of 4 on Saturday, 4 of 4 morning. Pieces 2 and 4 go by the computers of the upper way, 1 and 3 by those of the lower way. They arrive as 2, 1, 4, 3 and are put in order."
+    }
+   ]
+  },
+  {
+   "id": "p5-computer-studies-3-04",
+   "term": 3,
+   "week": 4,
+   "topic": "Internet I",
+   "subtopic": "Web pages, websites and links",
+   "minutes": 40,
+   "covers": [
+    "Internet I"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. explain the words web page, website, home page and link\n2. follow links on a map of a website\n3. tell the internet and the web apart",
+   "materials": "Five large cards as pages of a website, wool or string, chalk, Figure 1.",
+   "previous_knowledge": "Pupils know servers, browsers and the way of a page.",
+   "introduction": "Hold up a school book. \"How do you find the chapter about soil?\" We look at the list of contents, we read the number, we turn the pages. \"What if you could press on the word Soil and the book would open there by itself?\" That is a link.",
+   "presentation": "Step 1: The words. Write and explain.\nWeb page: one page that a browser shows, with words, pictures, sound or films.\nWebsite: pages that belong together, like the pages of one book.\nHome page: the first page of a website, its front door.\nLink: a word or a picture that opens another page when we click on it. It is often blue or underlined, and the pointer changes into a hand on it.\nStep 2: A map of a website. Draw Figure 1 on the board. It shows the website of an invented school, Palm View School. Every box is a page, every arrow is a link. Read it with the class. \"Which links are on the home page?\" (Classes, Sports, Contact.) \"I want to see the results of the running race. How do I go?\" Home, Sports, Results: two clicks. \"I am on Results and want to go home. Is there a link?\" Yes, one click.\nStep 3: Be the website. Five pupils hold the cards Home, Classes, Sports, Results, Contact and stand in the room. Strings between them are the links. A visitor stands at Home, and the class gives wishes: \"Find the telephone number of the school!\" (Contact.) \"Find the name of the teacher of Primary 5!\" (Classes.) The visitor may only walk along a string and says \"click\" each time. Then you cut one string. The visitor stands there and cannot go on. \"This is a broken link. It happens when a page has been removed.\"\nStep 4: Links go everywhere. \"A link can also lead to another website, for example from our school to a museum. All the pages in the world with their links are like the threads of a spider. So they are called the World Wide Web, or just the web.\" The three letters www stand for it.\nStep 5: Internet or web? \"People often mix these up. The internet is the roads: cables, masts and computers. The web is only one of the things that travel on the roads. Messages, calls and games travel on them too.\" Sort by hand signs, web page or road: a page about birds (web), a cable under the sea (internet), a page with a recipe (web), a mast (internet).\nStep 6: Think before you click. A link can lead to a page that is not for children. If a page frightens you or wants money, go back or close it and call a grown-up.\nBoard summary:\nWeb page: one page that a browser shows\nWebsite: pages that belong together\nHome page: the first page of a website\nLink: a word or picture that opens another page when we click on it\nPalm View School: Home - Sports - Results: two clicks\nBroken link: the page is no longer there\nWorld Wide Web (www): all the web pages of the world with their links\nInternet = the roads (cables, masts, computers). Web = one of the things that travel on them\nA page frightens me or wants money: close it and call a grown-up.",
+   "evaluation": "1. What is the difference between a web page and a website?\n2. What is the first page of a website called?\n3. How do we notice a link on a page? Give two signs.\n4. How do we go from Home to Results in Figure 1?\n5. What does www mean?\n6. Is a cable under the sea part of the internet or of the web?\nAnswers:\n1. A web page is one page; a website is many pages that belong together\n2. The home page\n3. It is often blue or underlined; the pointer becomes a hand\n4. Click on Sports, then on Results\n5. World Wide Web\n6. Of the internet",
+   "conclusion": "Say sentences with a gap, and pupils fill it: \"I click on a ... and a new ... opens. Many pages together are a ... Its front door is the ...\"",
+   "assignment": "1. Draw a map of a website for a market with four pages and at least four links.\n2. In Palm View School a visitor is on Contact and wants to go to Results. There is a link from Contact to Home. Which pages does he see?\n3. Write one difference between a link and a page number in a book.\nAnswers:\n1. Pupil's own work\n2. Contact, Home, Sports, Results\n3. A link opens the page at once by a click; with a page number we must turn the pages ourselves",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Map of the website of Palm View School",
+     "alt": "Five boxes. Home is joined by arrows in both directions with Classes, Sports and Contact. An arrow goes from Sports to Results, and one from Results back to Home."
+    }
+   ]
+  },
+  {
+   "id": "p5-computer-studies-3-05",
+   "term": 3,
+   "week": 5,
+   "topic": "Internet I",
+   "subtopic": "Reading a web address",
+   "minutes": 40,
+   "covers": [
+    "Internet I"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. name the parts of a web address\n2. copy a web address without a mistake\n3. say what the small lock sign means and what it does not mean",
+   "materials": "Strips of paper with parts of web addresses, chalk, Figure 1.",
+   "previous_knowledge": "Pupils know web page, website and link and folders in folders.",
+   "introduction": "Write an address of a house in mixed order: \"Nigeria, 14, Jos, Hill Road\". \"Can the postman use it?\" With some work. We write it in a fixed order. \"A page on the web has an address too, and there the order is very strict. One wrong sign, and we come to another house or to none.\"",
+   "presentation": "Step 1: The parts. Draw Figure 1 on the board. The address is https://www.example.org/plants/yam. Take it apart like a yam that is cut into slices.\nhttps:// tells the way in which the page is fetched. The s stands for secure: the message is locked on its way.\nwww.example.org is the name of the website.\n/plants is a folder in it.\n/yam is the page.\n\"Where did we see folders in folders before?\" In our files: Class 4, Photos, garden. It is the same idea.\nStep 2: The ending. \"The last part of the name often tells us something. Many websites in Nigeria end in .ng. Many schools end in .edu.ng or .sch.ng, offices of the government in .gov.ng, many organisations in .org and many firms in .com.\" Call out an ending, and pupils say who may stand behind it: .sch.ng (a school in Nigeria), .org (an organisation), .gov.ng (an office of the government), .com (a firm). Say \"often\". The ending alone does not prove that a page is good.\nStep 3: Copy exactly. Teach the rules. No space in the address. The dots and the slanting lines are part of it. The slanting line leans to the right, like this: /. Usually we write small letters. Dictate, \"www dot example dot org slash animals slash goat.\" Pupils write it. Neighbours compare sign by sign. Then show three wrong strips, and pupils find the mistake: www,example.org (comma), www. example.org (space), www.exampel.org (letters changed).\nStep 4: The trick with names. \"A thief builds a page that looks like the page of a bank, and he takes a name that looks nearly the same.\" Write palmview.example and pa1mview.example. (Names with .example are only for practice.) \"Who finds the difference?\" There is the digit 1 in the place of the letter l. So we read slowly, letter by letter.\nStep 5: The lock. Near the address many browsers show a small lock or another sign for a secure page. \"The lock says: nobody on the way can read what I send. It does not say: the person at the other end is honest. A thief can also buy a lock.\" Ask, \"What do we do if a page asks for a password or for money?\" We call a parent or the teacher, lock or no lock.\nBoard summary:\nA web address: https://www.example.org/plants/yam\nhttps:// : the page is fetched in a secure way\nwww.example.org : name of the website\n/plants : folder\n/yam : page\nEndings: .ng Nigeria, .sch.ng school, .gov.ng government, .org organisation, .com firm\nWrite it exactly: no space, dots and slanting lines in the right place\nRead slowly: palmview is not pa1mview (digit 1).\nThe lock means: nobody can read it on the way. It does not mean that the page is honest. Password or money? Call a parent or the teacher first.",
+   "evaluation": "1. In https://www.example.org/animals/goat, what is the name of the website?\n2. Which part names the page?\n3. What does the s in https stand for?\n4. Find the mistake: www,example.org\n5. Which ending do many schools in Nigeria have?\n6. A page has a lock and asks for your mother's bank code. What do you do?\nAnswers:\n1. www.example.org\n2. /goat\n3. Secure\n4. There is a comma in the place of the dot\n5. .sch.ng (or .edu.ng)\n6. I type nothing and call a parent; the lock does not prove that the page is honest",
+   "conclusion": "Relay: five pupils get the strips https:// , www.example.org , /market , /prices , and one empty strip. They must stand in the right order. The one with the empty strip reads the whole address aloud, sign by sign.",
+   "assignment": "1. Take apart the address https://www.palmview.example/sports/results and name each part.\n2. Write an address for an invented website about your village, with one folder and one page.\n3. Find the odd one: www.example.org, www.examp1e.org, www.example.org\nAnswers:\n1. https:// secure way; www.palmview.example website; /sports folder; /results page\n2. Pupil's own answer without spaces\n3. The second one has the digit 1 in the place of the letter l",
+   "figures": [
+    {
+     "n": 1,
+     "title": "The parts of a web address",
+     "alt": "The address https://www.example.org/plants/yam in four boxes: https:// secure way, www.example.org name of the website, /plants folder, /yam page."
+    }
+   ]
+  },
+  {
+   "id": "p5-computer-studies-3-06",
+   "term": 3,
+   "week": 6,
+   "topic": "Internet I",
+   "subtopic": "The browser: our window to the web",
+   "minutes": 40,
+   "covers": [
+    "Internet I"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. name the parts of a browser window\n2. say what Back, Forward and Reload do\n3. work out which page is open after some clicks",
+   "materials": "Five paper pages (Home, Plants, Yam, Maize, Animals), a large carton frame as browser window, chalk, Figure 1.",
+   "previous_knowledge": "Pupils know the parts of a window, links and web addresses.",
+   "introduction": "Hold the empty carton frame before your face and put a paper page into it. \"What do you see?\" The page. \"The page comes from far away. The frame is on our computer. What is the frame called?\" It is the browser.",
+   "presentation": "Step 1: Meaning. \"A browser is a program that fetches web pages and shows them.\" There are several browsers from different makers, and all have nearly the same parts.\nStep 2: The parts. Draw Figure 1 on the board and name them.\nAddress bar: here we read and type the web address. Then we press Enter.\nBack: to the page before.\nForward: again to the page from which we came back.\nReload: fetch the same page again, for example when it did not load to the end.\nTab: a page behind which other pages can wait, like sheets in a file.\nBookmark: a star that keeps the address of a good page, so that we need not type it again.\nScroll bar: for long pages.\nStep 3: Back and Forward with paper. Put the page Home into the frame. A pupil \"clicks\" on Plants: lay this page on top. Then click on Yam. Now three pages lie on each other. \"Back!\" Take Yam away and lay it on the right side. We see Plants. \"Back!\" We see Home. \"Forward!\" Plants comes again. Write the row: Home, Plants, Yam, Back, Back, Forward. \"Which page is open?\" Plants.\nStep 4: Your turn. Pairs work this out with five slips. (a) Home, Animals, Back, Plants, Maize. Which page is open? (Maize.) What do we see after one Back? (Plants.) (b) Home, Plants, Yam, Maize, Back, Back, Back. (Home.) (c) After this, Forward, Forward. (Yam.) Check by laying the slips.\nStep 5: When a page does not come. Put these in order with the class. Is the address written right? Is there a connection? Press Reload once. Wait. Try another page. If no page comes at all, the fault is the connection; if only one does not come, the fault is that page.\nStep 6: Leave no traces for others. \"On a shared computer we sign out of our account, close the browser and never let it keep our password. The browser also keeps a list of the pages that were visited, called the history. The teacher can read it.\" Those who have a computer open one page that you have chosen before the lesson, find the parts and use Back once.\nBoard summary:\nA browser is a program that fetches web pages and shows them.\nAddress bar: read or type the address, then Enter\nBack: the page before. Forward: again to the page from which we came back\nReload: fetch the same page again\nTab: several pages wait behind each other\nBookmark: keeps the address of a good page\nHistory: the list of visited pages\nExample: Home, Plants, Yam, Back, Back, Forward: Plants is open\nA page does not come: check the address, check the connection, Reload, wait\nShared computer: sign out, close the browser, never let it keep the password",
+   "evaluation": "1. What is a browser?\n2. Where do we type a web address?\n3. What does Reload do?\n4. We open Home, Animals, Goat and press Back once. Which page do we see?\n5. Then we press Forward. Which page do we see?\n6. Why do we use a bookmark?\nAnswers:\n1. A program that fetches web pages and shows them\n2. In the address bar\n3. It fetches the same page again\n4. Animals\n5. Goat\n6. It keeps the address, so we need not type it again",
+   "conclusion": "Pupils become browsers. They hold up both hands as a frame. Call \"Back\" (lean to the left), \"Forward\" (lean to the right), \"Reload\" (turn once), \"Bookmark\" (draw a star in the air).",
+   "assignment": "1. Draw a browser window and write five of its parts.\n2. Home, Sports, Results, Back, Contact, Back. Which page is open?\n3. Write three rules for the use of a browser on a shared computer.\nAnswers:\n1. As in Figure 1\n2. Sports\n3. For example sign out, close the browser, do not let it keep the password",
+   "figures": [
+    {
+     "n": 1,
+     "title": "A browser window",
+     "alt": "A window with two tabs, below them the buttons Back, Forward and Reload, the address bar with www.example.org/plants/yam, a star as bookmark, the page about yams and the scroll bar at the right."
+    }
+   ],
+   "care": "Read this first: Open the page yourself before the lesson and stay beside the pupils while the browser is open."
+  },
+  {
+   "id": "p5-computer-studies-3-07",
+   "term": 3,
+   "week": 7,
+   "topic": "Internet I",
+   "subtopic": "What people do with the internet",
+   "minutes": 40,
+   "covers": [
+    "Internet I"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. name six uses of the internet\n2. match a wish with the right use\n3. compare the internet with another way of doing the same thing",
+   "materials": "Ten role slips, chalk, Figure 1.",
+   "previous_knowledge": "Pupils know web pages, addresses and the browser.",
+   "introduction": "Tell one day of an invented family in five sentences and stop at each. \"In the morning Father looks at the weather for the farm. Aunt Kemi sells two baskets to a woman in Kaduna without leaving her house. Brother Sani hears a lesson about fractions. Grandmother in Enugu sees the new baby on a screen. In the evening Mother reads the news.\" Ask, \"What did all of them use?\"",
+   "presentation": "Step 1: Six uses. Draw Figure 1 on the board. Read each line and let pupils give one more example.\nLearn: read about plants, hear a lesson, look up a word.\nTalk and write: messages, e-mail, calls with a picture.\nNews and weather: what happened, will it rain?\nBuy and sell: a shop on the web shows its goods; the buyer pays and the goods are brought.\nFind the way: a map shows the road and the distance.\nRest: music, films, games.\nThere are more, for example filling in a form for an examination or paying a bill.\nStep 2: Match. Ten pupils draw a slip and read it aloud. The class says the use. \"I have a cough and want to know where the clinic is.\" (Find the way.) \"Our choir wants to hear how the song begins.\" (Rest, or learn.) \"I want to send a photo of the new roof to my uncle.\" (Talk and write.) \"Where can I get seed for tomatoes, and what does it cost?\" (Buy and sell.) \"What is a volcano?\" (Learn.) Do the other five in the same way: today's football result (news), a map of Ibadan (find the way), a call with an aunt (talk and write), a pair of shoes (buy and sell), a story for the little brother (rest).\nStep 3: Is it always better? Make a table with two columns, \"Internet\" and \"Other way\", for three wishes.\nFind a word: quick on the internet; a dictionary needs no light and no data.\nAsk how Grandmother is: a call is quick; a visit is warmer.\nBuy yams: the web shows many sellers; in the market we can touch and smell the yam.\n\"So we choose. The internet is a tool, not a king.\"\nStep 4: Not for children alone. \"Buying, selling, paying and filling in forms are for adults. For most messaging services a user must have reached a certain age, often 13. Children use them together with their parents, not in secret.\" Say why: money can be lost, and strangers can write.\nStep 5: One sentence for all. Each pair writes, \"With the internet a ... can ..., for example ...\". Use people at work: a tailor, a nurse, a farmer, a driver, a head teacher. Hear eight pairs. Example: \"With the internet a tailor can show her dresses to many people, for example with photos on a page.\"\nBoard summary:\nUses of the internet\n1. Learn: read, hear lessons, look up words\n2. Talk and write: messages, e-mail, video calls\n3. News and weather\n4. Buy and sell (adults)\n5. Find the way: maps\n6. Rest: music, films, games\nThe internet is quick and brings far places near.\nOther ways are sometimes better: a dictionary needs no data, a visit is warmer, in the market we can touch the yam.\nPaying and filling in forms: only adults\nMessaging services have an age limit. Children use them with their parents.",
+   "evaluation": "1. Name five uses of the internet.\n2. Which use is it when we look for the shortest road to Lokoja?\n3. How can the internet help a farmer? Give one example.\n4. When is a dictionary better than the internet?\n5. Who may buy and pay on the internet?\n6. Write one use that helps you in school.\nAnswers:\n1. Any five: learn, talk and write, news and weather, buy and sell, find the way, rest\n2. Find the way\n3. For example he or she looks at the weather or at prices\n4. When there is no light, no network or no data\n5. Adults\n6. For example read about plants or hear a lesson about fractions",
+   "conclusion": "Finger count: thumb \"Learn\", first finger \"Talk\", middle finger \"News\", ring finger \"Buy and sell\", little finger \"Find the way\", and the open hand on the cheek \"Rest\". Do it twice, the second time without your help.",
+   "assignment": "1. Ask one adult what he or she did with the internet this week, or would like to do. Write it with the name of the use.\n2. Write one wish for which the internet is better and one for which another way is better. Give reasons.\n3. Draw one use of the internet and write its name below.\nAnswers:\nPupil's own work. In task 2 look for a reason such as quick, cheap, needs no light, or warm and personal.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Six uses of the internet",
+     "alt": "A table. Learn: read about plants, hear a lesson. Talk and write: message, e-mail, video call. News and weather: will it rain tomorrow. Buy and sell, adults: baskets from another town. Find the way: map with road and distance. Rest: music, films, games."
+    }
+   ],
+   "care": "Read this first: Some families have no phone or internet. Do not ask who has one. Buying, selling and accounts are for adults."
+  },
+  {
+   "id": "p5-computer-studies-3-08",
+   "term": 3,
+   "week": 8,
+   "topic": "Internet I",
+   "subtopic": "Good search words",
+   "minutes": 40,
+   "covers": [
+    "Internet I"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. say what a search engine does\n2. choose two or three good search words for a question\n3. show with a drawing how a second word makes the list shorter",
+   "materials": "Eight large cards with the page titles of Step 2, two loops of string or two chalk circles on the floor, Figure 1.",
+   "previous_knowledge": "Pupils know web pages and the browser and can sort things into two sets.",
+   "introduction": "Say, \"I have lost something in this room. Help me!\" Pupils ask, \"What is it?\" Say, \"A thing.\" They laugh or complain. \"It is a small red pen.\" Now they can look. \"The better my words, the quicker you find it. A search engine is just the same.\"",
+   "presentation": "Step 1: Meaning. \"A search engine is a website that looks for pages with our words. We type the words into a box and press Enter. A list of links appears.\" It does not understand us like a friend. It compares words. It cannot know what we have only thought.\nStep 2: Eight pages. Hang up the cards and read them.\n1 How to plant a mango tree\n2 Mango juice: how to make it\n3 A disease of the mango tree\n4 The song of the mango tree\n5 A disease of cows\n6 How to plant yams\n7 Fruit juice for a party\n8 Black spots on mango leaves: a disease and its cure\nStep 3: One word, two words. \"Our mango tree is ill. We search for: mango.\" Pupils bring all cards with this word into the first circle: 1, 2, 3, 4, 8. That is 5 pages, and most of them do not help us. \"We search for: disease.\" These are 3, 5 and 8. \"Now we search for both: mango disease.\" Lay the circles over each other. In the middle are 3 and 8. Draw Figure 1 on the board. From 5 pages to 2 pages, and both help! Ask, \"What shall we type when the leaves have black spots?\" Mango disease spots: only card 8 is left.\nStep 4: From a question to search words. \"We do not need the small words.\" Write: What do goats eat in the dry season? Strike out: what, do, in, the. Good words: goats, eat, dry season. Do three more in pairs: How is soap made? (soap, make) Which is the longest river in Africa? (longest river Africa) How far is it from Kano to Jos by road? (distance Kano Jos road) Spelling counts: \"manggo\" may find nothing, or something wrong.\nStep 5: Which link do I open? Read the title, the address and the few lines below it, and do not simply take the first. The first ones are sometimes advertisements, for which somebody has paid. They are marked with a small word such as \"Ad\" or \"Sponsored\". Children search with an adult near them. Many search engines have a setting that hides pages which are not for children, and the teacher switches it on.\nBoard summary:\nA search engine looks for web pages with our words and gives a list of links.\nGood search words: two to four important words, rightly spelt\nLeave out small words: what, is, the, in\nMore words make the list shorter:\nmango: 5 pages; disease: 3 pages; mango disease: 2 pages\nQuestion: What do goats eat in the dry season?\nSearch words: goats eat dry season\nBefore you click: read title, address and the lines below\n\"Ad\" or \"Sponsored\" means: somebody has paid for this place.",
+   "evaluation": "1. What does a search engine do?\n2. How many of the eight cards have the word \"juice\"?\n3. Which cards are found with \"mango juice\"?\n4. Write good search words for: Who made the first radio?\n5. Your list is much too long. What do you do?\n6. What does \"Sponsored\" beside a link mean?\nAnswers:\n1. It looks for web pages with our words and gives a list of links\n2. Two: cards 2 and 7\n3. Only card 2\n4. For example: first radio maker\n5. I add one more fitting word\n6. Somebody has paid so that it stands there",
+   "conclusion": "\"Two words, please!\" Call a question, and pupils answer with two or three search words: \"When does the rainy season begin in Lagos?\" \"How do I bake bread?\" \"Why do cats purr?\"",
+   "assignment": "1. Write search words for: (a) Which foods have much iron? (b) How do I repair a flat tyre of a bicycle?\n2. With the eight cards: which cards have the word \"plant\"? Which have \"plant\" and \"yams\"?\n3. Write six titles of pages about water. Choose two search words that find exactly one of them.\nAnswers:\n1. (a) foods iron (b) repair flat tyre bicycle\n2. Cards 1 and 6; only card 6\n3. Pupil's own work",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Two words make the list shorter",
+     "alt": "Two circles that overlap. In the circle mango are the cards 1, 2, 4 and in the overlap 3 and 8. In the circle disease are 3, 8 and 5. The cards 6 and 7 are outside. Both words: 2 pages."
+    }
+   ],
+   "care": "Read this first: Pupils search only with an adult beside them. Try every search word yourself before you use it in class."
+  },
+  {
+   "id": "p5-computer-studies-3-09",
+   "term": 3,
+   "week": 9,
+   "topic": "Internet I",
+   "subtopic": "Red, yellow, green: what may others know about me?",
+   "minutes": 40,
+   "covers": [
+    "Internet I"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. sort information into what may be told, what needs a question and what stays secret\n2. explain what a photo can tell about a person\n3. name three adults whom they can tell when something is strange",
+   "materials": "Three circles of paper (red, yellow, green, with the words STOP, ASK, GO), twelve slips, chalk, Figure 1.",
+   "previous_knowledge": "Pupils know secrets, passwords and the rule for strangers in games.",
+   "introduction": "Read an invented message: \"Hi! I am Ada from Primary 5 at Palm View School. I walk home alone past the big market at two o'clock. My parents come home at six.\" Ask, \"Ada only wanted to be friendly. What has a stranger learnt from three sentences?\" Her school, her way, the time, and that she is alone.",
+   "presentation": "Step 1: Personal information. \"It is all that tells who I am or where I can be found.\" On the internet we do not see who reads it. A stranger can put small pieces together, as you have just done.\nStep 2: Three lights. Draw Figure 1 on the board and explain.\nGreen, go: things that fit thousands of children. My favourite colour, the food I like, a book that I enjoyed.\nYellow, ask first: photos, films, my first name, the name of my school or my team, a form that wants my age. Ask a parent or the teacher before.\nRed, stop: password and codes, full name, home address, telephone number, where I am now, when nobody is at home, bank cards. These we give to nobody on the internet.\nStep 3: Sort. Hang the circles in three corners. A pupil draws a slip, reads it and walks to a corner. The class says yes or no with a reason. \"I like fried plantain.\" (Green.) \"Our house number is 12.\" (Red.) \"A photo of our class on sports day.\" (Yellow, for other children are on it too.) \"We travel on Friday, and the house is empty.\" (Red.) \"My favourite animal is the elephant.\" (Green.) \"My mother's PIN.\" (Red.) Do the other six in the same way: joke (green), phone number (red), full name (red), song (green), school badge on a shirt (yellow), holiday photo (yellow).\nStep 4: What a photo tells. \"Look at an invented photo in your mind: a girl in school uniform in front of a gate with a name, and behind her the number of a house.\" Which red and yellow things are in it? The school, the place, perhaps the time. Before a photo is shown, we ask: Who is on it? Did all say yes? What is behind them? Would I be ashamed of it next year?\nStep 5: When something is strange. \"Somebody asks for a photo or wants to meet you. Somebody says, Do not tell your parents. Somebody writes ugly things.\" Teach four words: Stop, keep, close, tell. Stop writing. Keep the message, do not delete it. Close the page or the phone. Tell a grown-up whom you trust. \"A person who wants a secret from your parents is not a friend. It is never your fault. You may tell it even if you made a mistake.\" Each pupil writes three trusted adults into his or her book, and keeps the list private.\nBoard summary:\nPersonal information tells who I am or where I can be found.\nGreen (go): favourite food, colour, book\nYellow (ask a parent or teacher first): photo, film, first name, school, age\nRed (stop, tell nobody on the internet): password, full name, address, phone number, where I am, when the house is empty, bank card\nBefore a photo is shown: Who is on it? Did all say yes? What is behind them?\nSomething is strange:\nStop writing. Keep the message. Close the page. Tell a grown-up I trust.\nNobody may ask me to keep a secret from my parents.\nIt is never my fault.",
+   "evaluation": "1. What is personal information?\n2. Name three red things.\n3. Is \"my favourite food is moi moi\" green, yellow or red?\n4. What must you ask before you show a photo of friends?\n5. Somebody writes, \"Do not tell your parents about me.\" What do you do?\n6. Why is it dangerous to write that your family travels on Friday?\nAnswers:\n1. All that tells who I am or where I can be found\n2. Any three: password, full name, address, phone number, where I am, when the house is empty, bank card\n3. Green\n4. Whether all who are on it say yes, and I ask a parent or teacher\n5. Stop, keep the message, close it, tell a grown-up I trust\n6. Thieves learn that the house is empty",
+   "conclusion": "Correct Ada's message together so that it stays friendly and becomes safe, for example, \"Hi! I like drawing birds and I love mangoes. What do you like?\" Compare it with the first one.",
+   "assignment": "1. Write four pieces of information and colour or mark them G, Y or R.\n2. Teach the four words \"Stop, keep, close, tell\" to a brother, sister or friend.\n3. Draw a photo that is safe to show, and write why it is safe.\nAnswers:\n1. Pupil's own answer; check that address, phone number and password are red\n2. and 3. Pupil's own work; a safe photo shows no name, no place and nobody who did not agree",
+   "figures": [
+    {
+     "n": 1,
+     "title": "The traffic light for information",
+     "alt": "A traffic light. Red, stop, tell nobody on the internet: password, codes, full name, address, phone number, where I am now, bank card. Yellow, ask a parent or teacher first: photo, film, first name, school, age. Green, go, may be told: favourite colour, food, book."
+    }
+   ],
+   "care": "Read this first: Do not ask for bad experiences in front of the class. If a child tells you something worrying, listen calmly, do not blame, and follow the child protection steps of your school."
+  },
+  {
+   "id": "p5-computer-studies-3-10",
+   "term": 3,
+   "week": 10,
+   "topic": "Internet I",
+   "subtopic": "Project: a paper website of our class",
+   "minutes": 40,
+   "covers": [
+    "Internet I"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. plan a website with a home page and four other pages\n2. make one page with title, text, picture and links\n3. test the links and the information of another group",
+   "materials": "Five large sheets, coloured pencils, string or thread, pins or tape, chalk, Figure 1.",
+   "previous_knowledge": "Pupils know web page, home page, link, address, search words and the three lights for information.",
+   "introduction": "Say, \"Children in another state want to know how we live and learn. They cannot come. What should they find on our website?\" Collect ten ideas on the board, for example our school garden, games, a recipe, a story, animals.",
+   "presentation": "Step 1: Choose and plan (6 minutes). From the ideas the class chooses four pages. Together with the home page these are five. Draw the map: Home in the middle, the four pages round it, links in both directions. \"How many clicks are needed from one page to every other?\" At most two, by way of Home. Give the website a short name and write its address, for example www.class5.example. Say that it is only an address for practice.\nStep 2: How a page looks. Draw Figure 1 on the board and read it from the top. The address bar. The title in large letters. A row of links to the other pages. A picture with a line that says what it is. A short text. At the bottom: who made it and the date. Ask, \"Why do we write the date?\" The reader can see whether it is still true.\nStep 3: Share the jobs (15 minutes). Five groups make one page each. In each group there are a writer, an artist, a link maker and a checker. The rules for the text: 40 to 60 words of our own, short sentences, true facts. Something you do not know you ask or leave out. Links are underlined in blue, or marked with the word \"link\".\nStep 4: Check before it goes out (5 minutes). The checker asks four questions. Is every word spelt right? Is it true, and who told us? Is there a red thing on it: address, phone number, full names? Do the people in the picture agree? Children are drawn or named by first name only when they and the teacher say yes.\nStep 5: Put it on the web (6 minutes). Hang the five sheets on the wall and fix strings from each link to its page. One pupil from another group is the visitor and gets a task: \"Find out what grows in the school garden\", or \"Find the rules of the game\". The visitor \"clicks\" along the strings. The class counts the clicks. If a link leads nowhere, it is repaired at once.\nStep 6: One good thing, one tip. Each group looks at the page of the next group and says one thing that is good and one tip. A real website is put on the internet only by the school, with the permission of the head and of the parents.\nBoard summary:\nOur website\nPlan: home page and four pages, links in both directions\nA page has: title, links, picture with a line, short text of our own, who made it, date\nBefore it goes out we check:\n1. spelling\n2. Is it true? Who told us?\n3. No address, no phone number, no full names\n4. Do the people in the picture agree?\nTest: Does every link lead to its page? At most two clicks from page to page\nOnly the school puts a real website on the internet.",
+   "evaluation": "1. Name four things that belong on a web page.\n2. Why does a page show the date?\n3. What do we check before a page goes out? Name two things.\n4. Home has links to 4 pages, and each page has a link back to Home. How many links are there together?\n5. How many clicks are needed from the page Garden to the page Games by way of Home?\n6. Who decides whether a real website of the school goes on the internet?\nAnswers:\n1. Any four: title, links, picture, text, who made it, date\n2. The reader sees whether it can still be true\n3. Any two: spelling, truth, no red information, people agree\n4. 4 + 4 = 8 links\n5. 2 clicks\n6. The school (the head), with permission of the parents",
+   "conclusion": "Walk along the wall in silence for one minute. Then each pupil finishes the sentence, \"Before this term I did not know that ...\". Leave the website hanging for a week, and let another class visit it.",
+   "assignment": "1. Draw a page about your favourite animal with title, picture, text of 30 words and two links.\n2. Check your page with the four questions and write what you changed.\n3. Write three search words with which others could find your page.\nAnswers:\nPupil's own work. Look for own words, true facts, at least two links and no personal information.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "How a page of our website looks",
+     "alt": "A page with the address www.class5.example/garden at the top, the title Our school garden, the underlined links Home, Games, Recipe and Story, a picture of maize with the line Our maize in June, a text, and at the bottom: made by group 2, 12 June."
+    }
+   ],
+   "care": "Read this first: The paper website shows no full names, addresses or phone numbers. A real one needs the permission of the head and the parents."
+  }
+ ]
+}

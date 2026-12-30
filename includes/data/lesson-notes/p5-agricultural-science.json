@@ -1,0 +1,831 @@
+{
+ "level": "Primary 5",
+ "subject": "Agriculture",
+ "names": [
+  "Agriculture",
+  "Agricultural Science",
+  "Agric",
+  "Agric Science",
+  "Agric. Science",
+  "Agricultural Sci",
+  "Agric Sci",
+  "AGS",
+  "Pre-Vocational Studies (Agriculture)"
+ ],
+ "notes": [
+  {
+   "id": "p5-agricultural-science-1-01",
+   "term": 1,
+   "week": 1,
+   "topic": "How to Grow Crops",
+   "subtopic": "The farming year: from bare land to harvest",
+   "minutes": 40,
+   "covers": [
+    "How to Grow Crops"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. name the steps of growing a crop in the right order.\n2. say why farmers follow the rains.\n3. read a simple farming calendar.",
+   "materials": "Ten paper strips, each with one farm job (choose the land, clear, make ridges, plant, water, weed, feed the crop, control pests, harvest, store); a ruler; last year's calendar.",
+   "previous_knowledge": "Pupils know what agriculture is and can name simple farm tools.",
+   "introduction": "Give the ten strips, mixed up, to ten pupils. They stand in front of the class and hold them up. Ask: \"What is wrong with this farm?\" (It harvests before it plants!) The class calls out who must change places until all agree. Keep the row standing for Step 1.",
+   "presentation": "Step 1: The steps in order. Read the row of strips aloud with the class: choose the land, clear it, till it, plant, water, weed, feed the crop, keep pests away, harvest, store. Ask what happens if one step is left out. For example: if nobody weeds, the weeds take the plant food. If nobody stores the grain well, rats eat it. Explain that growing a crop is a chain. A chain is only as strong as its weakest ring.\n\nStep 2: The rain is the clock. Most farmers in Nigeria depend on rain. A farm that uses only rain is a rain-fed farm. Tell pupils the two pictures. In the south the rains begin about March or April and last until about October or November. There is often a short break in August. In the far north the rains begin about May or June and end about September or early October. So a farmer in Benin City can plant maize in April, while a farmer near Kano waits until June. The months change a little from year to year, so farmers watch the sky and listen to the weather news.\n\nStep 3: Read a farming calendar. Draw Figure 1 on the board. It shows a maize farm in the south and one in the far north. Put a ruler under one line and ask: \"In which month does the southern farmer plant?\" (April) \"When does he harvest?\" (July and August) \"When does the northern farmer prepare the land?\" (May) Both farmers do the same jobs in the same order, only the months are different.\n\nStep 4: What happens if we are too early or too late? Two pupils play farmers. Farmer A plants in February after one small rain. The seeds sprout, then no rain falls and the young plants dry up. Farmer B plants when the rains are nearly over. His maize has no water when the grains should fill. \"Who will buy food this year?\" (Both.) The best time is when the rain has become regular and the soil is wet as deep as a hand.\n\nStep 5: Farming in the dry season. Some farmers work also without rain. They live near a river, a dam or a well and bring the water to the plants. This is called irrigation. In the dry season they grow tomato, onion and pepper, and get good prices. Farmers without water use the dry season to mend tools, repair stores and sell. Pupils say which kind of farming they have seen near their home.\n\nBoard summary:\nThe farming year\nSteps of growing a crop:\n1. choose the land\n2. clear it\n3. till it: beds, ridges or heaps\n4. plant\n5. water, weed, feed, keep pests away\n6. harvest\n7. store or sell\nRain-fed farming: the crop gets only rain.\nIrrigation: people bring water to the crop.\nSouth: rain from about March or April to October or November\nFar north: rain from about May or June to September or early October\nMaize in the south: plant in April, harvest in July and August\nMaize in the far north: plant in June, harvest in September and October\nToo early: young plants dry up. Too late: grains stay small.",
+   "evaluation": "1. Write in order: plant, clear, harvest, till.\n2. What does a rain-fed farm depend on?\n3. Why does a farmer near Kano plant maize later than a farmer in Benin City?\n4. What can happen to seeds that are planted after the very first small rain?\n5. What is irrigation?\n6. Name one crop that is grown in the dry season with irrigation.\nAnswers:\n1. Clear, till, plant, harvest.\n2. On rain.\n3. The rains begin later in the far north.\n4. They sprout, but the young plants dry up if no more rain falls.\n5. Bringing water to the crop by people, for example from a river, dam or well.\n6. Tomato, onion or pepper.",
+   "conclusion": "Collect the strips and shuffle them. A new group of ten pupils has one minute to stand in the right order without talking. The class checks aloud.",
+   "assignment": "1. Ask an adult: In which month do the rains begin where you live? Which crop is planted first?\n2. Draw a line with the 12 months. Mark the months for planting and harvest of one crop in your area.\n3. A crop needs 4 months from planting to harvest. It is planted at the beginning of May. At the beginning of which month is it ready?\nAnswers:\n3. May + 4 months = September.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Maize in the south and in the far north",
+     "alt": "Two calendars from January to December. South: rain from March to October, land prepared in March, planting in April, care in May and June, harvest in July and August. Far north: rain from the middle of May to September, land prepared in May, planting in June, care in July and August, harvest in September and October."
+    }
+   ]
+  },
+  {
+   "id": "p5-agricultural-science-1-02",
+   "term": 1,
+   "week": 2,
+   "topic": "How to Grow Crops",
+   "subtopic": "Choosing the place and clearing it",
+   "minutes": 40,
+   "covers": [
+    "How to Grow Crops"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. state five things a good place for a crop must have.\n2. choose the best place on a plan of a school.\n3. describe how to clear land without burning it.\n4. keep three safety rules with cutlass, hoe and rake.",
+   "materials": "The school compound; a cutlass (teacher only), rakes, brooms, a basket or head pan; soap and water; a plan of the school on the board.",
+   "previous_knowledge": "Pupils know the steps of the farming year and the names of farm tools.",
+   "introduction": "Say: \"My friend made a garden under a big mango tree behind the kitchen. The plants grew thin and pale. She gave them more and more water, but it did not help. What was wrong?\" Let pupils guess. Write \"light?\" on the board and answer the riddle in Step 1.",
+   "presentation": "Step 1: What a crop asks for. Speak as if you were the maize: \"Give me sun, water, good soil and room!\" Complete the list on the board.\n1. Sunlight for most of the day. A big tree gives shade, and its roots drink the water. This was the mistake in the riddle.\n2. Good soil: dark, loose and deep, with few stones.\n3. Clean water near by, so that nobody carries it far.\n4. Land that is flat or slopes gently. Water stands in a hollow, and it washes the soil from a steep slope.\n5. Safety from goats, cars and playing children: a fence, or a place away from the path.\nA garden must not be beside a latrine, a refuse heap or a place where oil and chemicals are poured, because dirt and poison can get into the food.\n\nStep 2: Choose on the plan. Draw Figure 1 on the board. Four places are marked A, B, C and D. Groups talk for three minutes and choose one. Then ask for reasons. A lies under a big tree: too much shade. B is beside the latrine and the refuse pit: dirty. C lies in a hollow where water stands after rain: the roots rot. D lies in the sun, near the tap and inside the fence: this is the best place.\n\nStep 3: Look at our own school. Walk outside with the class. Look for one good and one bad place. Pupils feel the soil, look for shade and find the way to the water. They give each place a tick for every good point. The place with most ticks wins.\n\nStep 4: How we clear. The teacher or an adult cuts tall grass low with a cutlass. Pupils rake it together, pick up stones, tins and glass (glass is taken by the teacher), and carry the grass away in a basket. Many farmers burn the bush because it is quick. Explain what is lost: the fire destroys the plant food in the leaves, kills small helpers in the soil, leaves the ground bare for the rain and can run out of control. Better: use the cut grass later as a cover on the beds or put it into the compost. Leave some useful trees at the edge of the farm.\n\nStep 5: Safety. Nobody stands near a person who is cutting. Carry tools with the blade down beside the body and never run with them. Lay a rake with the teeth down. Wear shoes and look out for snakes in tall grass. Wash hands with soap after the work.\n\nBoard summary:\nChoosing and clearing the place\nA good place for crops has:\n1. sunlight for most of the day\n2. good, loose, deep soil\n3. clean water near by\n4. flat or gently sloping land\n5. safety from animals and people\nBad places: under big trees, beside a latrine or refuse heap, in a hollow where water stands\nClearing: cut the grass low, rake it, pick up stones and tins.\nDo not burn: fire destroys plant food and leaves the soil bare.\nUse cut grass as a cover for the soil or for compost.\nSafety: keep away from a person who is cutting. Carry tools with the blade down. Lay the rake with its teeth down. Wash your hands.",
+   "evaluation": "1. Give four things a good place for a garden must have.\n2. Why do crops grow badly under a big tree? Give two reasons.\n3. Why is place B on the plan a bad choice?\n4. Give two reasons why it is better not to burn the cut grass.\n5. How do you carry a hoe or cutlass safely?\n6. A place is flat and sunny, but the water is very far away. What problem will the farmer have?\nAnswers:\n1. Any four: sunlight, good soil, water near by, flat or gently sloping land, safety from animals.\n2. The tree gives shade, and its roots take the water and plant food.\n3. It is beside the latrine and refuse pit, so germs and dirt can get into the food.\n4. Any two: fire destroys plant food, kills helpers in the soil, leaves the soil bare, can run out of control.\n5. With the blade down beside the body, walking and not running.\n6. The farmer must carry water far, so the crop may get too little in dry weeks.",
+   "conclusion": "Return to the riddle and let the class advise the friend in one sentence: \"Move your garden to a place where ...\" Mark the winning place in the school with four sticks for the next lesson.",
+   "assignment": "1. Draw a plan of your compound with house, trees, water and path. Mark the best place for a small garden with X.\n2. Write three reasons for your choice.\n3. A neighbour says, \"Burning is good, for the ash is plant food.\" What do you answer him?\nAnswers:\n3. Ash gives a little plant food, but the fire destroys much more, and the bare soil is washed away by rain.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Which place is best for the garden?",
+     "alt": "Plan of a school. A lies beside and under a big tree, B beside the latrine and the refuse pit, C in a hollow where water stands, D in the sun near the tap."
+    }
+   ],
+   "care": "Read this first: Only an adult cuts with the cutlass, with all pupils well away. Check the place for snakes, glass and wasps before the class goes out."
+  },
+  {
+   "id": "p5-agricultural-science-1-03",
+   "term": 1,
+   "week": 3,
+   "topic": "How to Grow Crops",
+   "subtopic": "Beds, ridges and heaps",
+   "minutes": 40,
+   "covers": [
+    "How to Grow Crops"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. explain why soil is tilled before planting.\n2. choose a bed, a ridge, a heap or flat land for a given crop.\n3. make a raised bed step by step.",
+   "materials": "Hoes, spade or garden fork, rake, four sticks, string, a tape or a stick of 1 metre, old dung or compost, water, soap; a tray of damp sand for a model.",
+   "previous_knowledge": "Pupils have chosen and cleared a place for the garden.",
+   "introduction": "Put two flower pots or tins on the table: in one the soil is pressed hard, in the other it is loose. Pour the same cup of water into each. The class watches: where does the water stand, and where does it sink in? \"In which tin would you like to be a root?\"",
+   "presentation": "Step 1: Why we till. To till means to dig and turn the soil. Loose soil lets water and air go down to the roots. Roots can push deep and wide. Weeds are turned under and rot. Stones and old roots come out. Do not till soil that is very wet: it sticks together and dries as hard as a block.\n\nStep 2: Four shapes. Form the shapes in the tray of damp sand while you speak.\nFlat land: for rice and for crops sown on loose, sandy soil.\nRidges: long narrow hills with a furrow, a small ditch, between them: maize, cassava, sweet potato, groundnut.\nHeaps or mounds: high round hills of loose soil: yam, because the tuber needs deep soil to grow thick.\nRaised beds: wide, flat on top, a little higher than the path: vegetables.\nAsk: \"Why does yam not like flat, hard ground?\" (The tuber cannot push down and stays small or crooked.)\n\nStep 3: Ridges on a slope. Draw Figure 1 on the board. On farm A the ridges run up and down the slope. The rain runs down the furrows like a river and carries the soil away. On farm B the ridges run across the slope. Every ridge is a small wall; the water stands behind it and sinks in. Farmers say: across the slope, never down the slope.\n\nStep 4: Make a raised bed. Draw Figure 2 on the board, then go outside. The class works in groups; a few pupils dig and the others measure, carry and rake.\n1. Mark a bed 1 metre wide and 3 metres long with sticks and string. One metre is narrow enough to reach the middle from both sides, so nobody steps on the bed.\n2. Dig the soil as deep as the blade of the hoe and break the lumps.\n3. Take soil from the paths and throw it on the bed until it is about 15 to 20 centimetres high.\n4. Mix in old dung or compost: about two head pans for this bed.\n5. Rake the top smooth and flat, and press the sides so that they do not fall.\nLeave a path of half a metre between two beds.\n\nStep 5: Work it out. \"What is the area of our bed?\" 3 m × 1 m = 3 square metres. \"We make 4 beds. How many head pans of compost do we need?\" 4 × 2 = 8 head pans. Clean the tools, put them away and wash hands with soap.\n\nBoard summary:\nBeds, ridges and heaps\nTo till is to dig and turn the soil.\nWe till so that water, air and roots can go down and weeds die.\nFlat land: rice\nRidges: maize, cassava, sweet potato, groundnut\nHeaps: yam\nRaised beds: vegetables\nOn a slope, ridges run across the slope. They stop the water and the soil.\nMaking a raised bed:\n1. mark 1 m × 3 m\n2. dig and break the lumps\n3. raise it 15 to 20 cm with soil from the path\n4. mix in compost or old dung\n5. rake it smooth\nPath between beds: half a metre\nArea: 3 m × 1 m = 3 square metres",
+   "evaluation": "1. What does \"to till\" mean?\n2. Give two reasons why farmers till the soil.\n3. Which shape of land is best for (a) yam (b) vegetables (c) rice?\n4. Why should ridges run across a slope?\n5. Why is a vegetable bed only about 1 metre wide?\n6. A bed is 5 m long and 1 m wide. What is its area?\nAnswers:\n1. To dig and turn the soil.\n2. Any two: water and air get in, roots grow easily, weeds die, stones come out.\n3. (a) heaps (b) raised beds (c) flat land.\n4. Each ridge stops the water, so it sinks in and does not carry the soil away.\n5. So that we can reach the middle from both sides without stepping on the bed.\n6. 5 m × 1 m = 5 square metres.",
+   "conclusion": "Groups stand round their bed. Say a crop, and they show its shape with their hands: flat hand, long arm, round heap, wide bed.",
+   "assignment": "1. Draw a ridge, a heap and a raised bed from the side and write one crop on each.\n2. How many heaps for yam fit in a row of 8 metres if one heap needs 1 metre?\n3. Go to a farm or garden near you. Write which shape of land you saw and what grew on it.\nAnswers:\n2. 8 ÷ 1 = 8 heaps.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Ridges on a slope",
+     "alt": "Two farms seen from above, the top of the slope above. On farm A the ridges run down the slope and the water runs away between them. On farm B the ridges run across the slope and the water stands behind each ridge."
+    },
+    {
+     "n": 2,
+     "title": "A raised bed",
+     "alt": "A raised bed 3 metres long, 1 metre wide and 15 to 20 centimetres high. Four sticks with string mark the corners."
+    }
+   ],
+   "care": "Read this first: Let only a few pupils dig at a time, at least three big steps apart and with shoes on. The others measure, carry and rake."
+  },
+  {
+   "id": "p5-agricultural-science-1-04",
+   "term": 1,
+   "week": 4,
+   "topic": "How to Grow Crops",
+   "subtopic": "Good seeds and other planting material",
+   "minutes": 40,
+   "covers": [
+    "How to Grow Crops"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. state four signs of good seeds.\n2. choose good cassava stems and yam setts.\n3. work out how many extra seeds a farmer must plant.",
+   "materials": "A cup of mixed beans or maize with some broken, wrinkled, mouldy and holed seeds; saucers; a thick brown and a thin green piece of cassava stem; a piece of yam with skin; soap and water.",
+   "previous_knowledge": "Pupils know from Basic Science that some plants grow from seeds and some from stems, tubers or suckers, and what seeds need to germinate.",
+   "introduction": "Hold up two maize seeds, one full and shiny, one with a hole. \"Both cost the same. Both take the same work to plant. Which one shall I put into my field?\" Then say: \"Today you are seed doctors. Your patients are waiting on the saucers.\"",
+   "presentation": "Step 1: Why the choice matters. A farmer who plants bad seeds does all the work and gets little. A good harvest begins with good planting material. Planting material is anything we put into the soil to get a new plant: a seed, a cassava stem, a piece of yam, a plantain sucker.\n\nStep 2: The seed doctor. Each group gets a saucer of mixed seeds and makes two heaps: \"plant\" and \"do not plant\". Then they give reasons. Write the signs of good seeds on the board: full and heavy, whole, dry and hard, clean, without holes and mould, all of one kind, from a strong and healthy mother plant, and not too old. A seed with a hole has lost its food or its baby plant. A wrinkled seed was harvested too early.\n\nStep 3: Stems and tubers. Show the two cassava stems. The thin green one dries up or rots in the soil. The thick brown one has enough stored food. Choose it from a plant that is 8 months old or more and has no twisted, spotted leaves. A yam sett must have skin with buds, and be firm, with no soft or black spots. Plant it soon after the cut face has dried. A plantain sucker should be strong and free of holes made by beetles. Draw Figure 1 on the board. Pupils say for each pair which one is better and why.\n\nStep 4: Where do seeds come from? Some farmers keep the best cobs or pods of their own harvest. They choose them in the field from the strongest plants, dry them well and store them apart from the food. Others buy packets from a seed shop. Bought seeds are often red, pink or blue: they were covered with poison against insects and fungus. Such seeds must never be eaten, cooked or given to animals, and children do not touch them.\n\nStep 5: How many seeds? Not every good seed grows. The class has tested 10 seeds and 8 of them sprouted. \"We want 40 plants. How many seeds must we plant?\" 40 plants are 5 groups of 8, so we need 5 × 10 = 50 seeds. If only 5 of 10 had sprouted, we would need 40 ÷ 5 × 10 = 80 seeds. Good seeds save money. Pupils wash their hands. The good seeds go into a dry, closed tin with a label: name and date.\n\nBoard summary:\nGood planting material\nPlanting material: seeds, cassava stems, yam setts, suckers\nGood seeds are full, whole, dry, clean, without holes and mould, not too old, and from a healthy mother plant.\nCassava stem: thick, brown, healthy, from a plant of 8 months or more\nYam sett: firm, with skin and buds, no soft spots\nSucker: strong, without holes\nColoured seeds from a packet carry poison. Never eat them.\nHow many seeds?\n8 of 10 seeds sprout. We want 40 plants.\n40 ÷ 8 = 5, 5 × 10 = 50 seeds",
+   "evaluation": "1. What is planting material? Give two examples.\n2. Write four signs of good seeds.\n3. Which cassava stem is better: thin and green or thick and brown? Why?\n4. Why must nobody eat coloured seeds from a packet?\n5. In a test 5 of 10 seeds sprout. How many seeds are needed for 30 plants?\n6. Why should seeds for planting be stored apart from food?\nAnswers:\n1. Anything we put into the soil to get a new plant, for example a seed, a cassava stem, a yam sett or a sucker.\n2. Any four: full, whole, dry, clean, no holes, no mould, not too old, from a healthy plant.\n3. Thick and brown, because it has more stored food and does not dry up or rot quickly.\n4. They are covered with poison.\n5. 30 ÷ 5 = 6, 6 × 10 = 60 seeds.\n6. So that the best seeds are not eaten and nobody eats treated seeds by mistake.",
+   "conclusion": "Each group shows its best seed and its worst seed and says one sentence: \"I plant this one because ...\" and \"I do not plant that one because ...\"",
+   "assignment": "1. Ask an adult for ten beans or maize grains. Sort them into good and bad and write why.\n2. Draw a good yam sett and a bad one.\n3. In a test 9 of 10 seeds sprout. A farmer wants 90 plants. How many seeds must he plant?\nAnswers:\n3. 90 ÷ 9 = 10, 10 × 10 = 100 seeds.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Good and bad planting material",
+     "alt": "Three rows, good on the left, bad on the right. Maize: full grains and grains with a hole, wrinkles or mould. Cassava stem: thick and brown, thin and green. Yam sett: firm with buds, with soft black spots."
+    }
+   ],
+   "care": "Read this first: Use only clean seeds from food or your own harvest. Coloured seeds from a seed packet are treated with poison and must not come into pupils' hands."
+  },
+  {
+   "id": "p5-agricultural-science-1-05",
+   "term": 1,
+   "week": 5,
+   "topic": "How to Grow Crops",
+   "subtopic": "Planting: how deep and how far apart",
+   "minutes": 40,
+   "covers": [
+    "How to Grow Crops"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. plant seeds at the right depth.\n2. mark straight rows with a string.\n3. explain why plants need the right distance.\n4. work out how many stands fit in a row.",
+   "materials": "The prepared bed or ground; string with knots every 25 cm; two sticks; a ruler; bean or maize seeds; a tin with water; soap.",
+   "previous_knowledge": "Pupils have prepared a bed and sorted good seeds.",
+   "introduction": "Ask eight pupils to stand with their arms stretched out. First they stand so close that they hit each other. Then they move until nobody touches a neighbour. \"Which is better for eating your lunch? Plants eat too, with roots and leaves.\"",
+   "presentation": "Step 1: Three ways of putting seeds in. Broadcasting is throwing seeds by hand over the whole bed. It is quick but uneven; it is used for very small seeds and for rice. Drilling is letting seeds fall in a thin line. Planting in holes is putting one to three seeds into each hole; we do this with big seeds such as maize, beans and groundnut. The place of one hole is called a stand.\n\nStep 2: How deep? Draw Figure 1 on the board. Seed A lies on top: birds eat it or the sun dries it. Seed C lies too deep: its food is finished before the shoot reaches the light. Seed B is right. A good rule: cover a seed with soil two to three times as thick as the seed itself, and in dry or sandy soil a little deeper. Maize goes 3 to 5 centimetres deep, about as deep as your finger to the second joint. Tiny seeds like green vegetables get only a thin cover of fine soil.\n\nStep 3: How far apart? If plants stand too close, they fight for light, water and plant food and stay thin. If they stand too far apart, land is wasted and weeds grow in the gaps. Common distances: maize 75 cm between rows and 25 cm in the row; cowpea 60 cm and 25 cm; cassava 1 metre each way. Straight rows also make weeding easy.\n\nStep 4: Plant with a string. Go outside. Two pupils pull the string with the knots tight between two sticks, as Figure 2 shows. At each knot a pupil makes a hole with a finger or a stick, puts in two seeds, covers them and presses gently. Then the sticks move on to the next row, and a pupil measures the distance between the rows with the ruler. Water softly, so that the seeds are not washed out. Put a label with crop and date at the end of the row. All wash their hands.\n\nStep 5: Count the stands. \"Our row is 2 metres long and the distance is 25 cm. How many stands are there?\" 2 m = 200 cm. 200 ÷ 25 = 8 spaces. There is also a stand at the beginning, so 8 + 1 = 9 stands. Let pupils draw the row with 9 dots and count the spaces. \"With 2 seeds in each hole, how many seeds do we need for this row?\" 9 × 2 = 18 seeds.\n\nBoard summary:\nPlanting\nBroadcasting: seeds are thrown over the bed.\nDrilling: seeds fall in a thin line.\nPlanting in holes: 1 to 3 seeds in each hole\nDepth: cover a seed two to three times as thick as the seed. Maize: 3 to 5 cm\nToo shallow: birds and sun. Too deep: the shoot does not reach the light.\nDistance (rows and in the row):\nmaize 75 cm and 25 cm\ncowpea 60 cm and 25 cm\ncassava 1 m and 1 m\nToo close: plants fight for light, water and plant food.\nRow of 2 m, one stand every 25 cm:\n200 ÷ 25 = 8 spaces, 8 + 1 = 9 stands\n9 × 2 = 18 seeds",
+   "evaluation": "1. What is broadcasting?\n2. How deep do we plant maize?\n3. What happens to a seed that is planted much too deep?\n4. Give one bad result of planting too close and one of planting too far apart.\n5. Why do farmers plant in straight rows?\n6. A row is 3 metres long, with one stand every 50 cm. How many stands are there?\nAnswers:\n1. Throwing seeds by hand over the whole bed.\n2. 3 to 5 centimetres.\n3. Its food is finished before the shoot reaches the light, so it dies.\n4. Too close: plants fight for light, water and food and stay thin. Too far: land is wasted and weeds grow.\n5. All plants get room, and weeding and harvesting are easier.\n6. 300 ÷ 50 = 6 spaces, 6 + 1 = 7 stands.",
+   "conclusion": "The eight pupils of the introduction line up again as maize plants, one big step apart. The class names what each now gets: light, water, plant food, room.",
+   "assignment": "1. Draw three seeds: too shallow, right and too deep. Write one sentence under each.\n2. Make a planting string at home with knots every 25 cm. Measure with a ruler.\n3. A row is 4 metres long, with one stand every 25 cm. How many stands? How many seeds, if each hole gets 2?\nAnswers:\n3. 400 ÷ 25 = 16 spaces, 17 stands; 17 × 2 = 34 seeds.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "How deep to plant a maize seed",
+     "alt": "A cut through the soil with three seeds. A lies on top beside a bird, B lies 3 to 5 centimetres deep and has a root and a shoot, C lies too deep and its shoot does not reach the light."
+    },
+    {
+     "n": 2,
+     "title": "Planting along a string with knots",
+     "alt": "A string with knots is stretched between two sticks. Under each knot two seeds lie in the soil. The knots are 25 centimetres apart; there are 9 stands and 8 spaces on 2 metres."
+    }
+   ]
+  },
+  {
+   "id": "p5-agricultural-science-1-06",
+   "term": 1,
+   "week": 6,
+   "topic": "How to Grow Crops",
+   "subtopic": "The nursery and transplanting",
+   "minutes": 40,
+   "covers": [
+    "How to Grow Crops"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. say what a nursery is and name three crops that start there.\n2. care for seedlings in a nursery box.\n3. transplant a seedling in five steps.",
+   "materials": "A wooden box, basket or old bowl with holes in the bottom; fine soil mixed with compost; pepper or tomato seeds; ready seedlings if you have them; a trowel or spoon; water; grass for shade; soap.",
+   "previous_knowledge": "Pupils know how deep and how far apart seeds are planted.",
+   "introduction": "Ask: \"What is a nursery class?\" (A place where small children are looked after before they go to the big school.) \"Do plants also go to nursery?\" Let pupils guess which plants are so tiny that they need one.",
+   "presentation": "Step 1: What a nursery is. A nursery is a small, well-kept place where seedlings grow until they are strong enough for the field. A seedling is a very young plant. Tomato, pepper, onion, garden egg and cabbage begin there; also cocoa and oil palm. Their seeds are small or expensive, and the baby plants are weak. In one small place we can water, shade and guard them easily. Maize, beans and groundnut do not need a nursery; they are planted straight into the field.\n\nStep 2: Make a nursery box. Groups fill a box or an old bowl with fine soil and compost. There must be holes in the bottom, so that water can run out. Draw lines 5 cm apart with a stick, about 1 cm deep. Drop the seeds thinly, cover them with a little fine soil, water with a tin with small holes, and cover the box with grass. When the first shoots come up, usually after about 5 to 10 days, take the grass off and put the box under a light shade.\n\nStep 3: Care. Water gently in the morning. Pull out weeds with two fingers. If seedlings stand too close, take the weakest out. In the last week give less water and more sun each day. This makes the plants hard and strong for the field, as a child practises before a race.\n\nStep 4: Transplanting. Moving a seedling from the nursery to the field is called transplanting. Tomato is ready after about 4 weeks, when it is about 15 centimetres high and has four or more real leaves. Choose a cloudy day or the evening, so that the plants do not wilt. Draw Figure 1 on the board and show each step.\n1. Water the box, so that the soil sticks to the roots.\n2. Lift the seedling with a trowel or spoon under the roots. Hold it by a leaf, not by the thin stem.\n3. Put it in a hole as deep as it stood before.\n4. Fill in soil and press gently.\n5. Water it and give it shade for a few days.\nPupils transplant one seedling for each group. Tomatoes stand about 50 cm apart. They wash their hands at the end.\n\nStep 5: Work it out. \"We have 60 seedlings, and 9 die. How many are left?\" 60 - 9 = 51. \"We need 45 for the beds. How many can we give to parents?\" 51 - 45 = 6 seedlings. So a good gardener always raises a few more plants than he needs.\n\nBoard summary:\nNursery and transplanting\nNursery: a place where seedlings grow until they are strong enough for the field\nSeedling: a very young plant\nNursery crops: tomato, pepper, onion, garden egg, cabbage, cocoa\nPlanted straight into the field: maize, beans, groundnut\nCare: water gently, give light shade, weed, thin out, then more sun and less water\nTransplanting: moving a seedling from the nursery to the field, in the evening or on a cloudy day\n1. water the box\n2. lift the plant with soil round its roots\n3. set it in the hole as deep as before\n4. fill in and press gently\n5. water and shade it\n60 seedlings, 9 die: 60 - 9 = 51 are left",
+   "evaluation": "1. What is a nursery for plants?\n2. Name three crops that are raised in a nursery.\n3. Why does the nursery box need holes in the bottom?\n4. What is transplanting?\n5. Why do we transplant in the evening or on a cloudy day?\n6. Why should some soil stay on the roots?\nAnswers:\n1. A small, well-kept place where seedlings grow until they are strong enough for the field.\n2. Any three: tomato, pepper, onion, garden egg, cabbage, cocoa, oil palm.\n3. So that extra water can run out and the roots do not rot.\n4. Moving a seedling from the nursery to the field.\n5. The sun is weak then, so the plants do not wilt.\n6. It protects the thin roots, and the plant goes on drinking.",
+   "conclusion": "Pupils play the five steps without words while one pupil calls the numbers in mixed order. Choose the pupils who water the box this week.",
+   "assignment": "1. Write the five steps of transplanting in your own words.\n2. Sort into \"nursery\" and \"field\": onion, maize, tomato, groundnut, pepper, beans.\n3. A nursery box has 6 lines with 12 seedlings each. How many seedlings are there? How many are left if 8 die?\nAnswers:\n2. Nursery: onion, tomato, pepper. Field: maize, groundnut, beans.\n3. 6 × 12 = 72 seedlings; 72 - 8 = 64.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Transplanting a seedling",
+     "alt": "Five steps: 1 the nursery box is watered, 2 a seedling is lifted with soil round its roots, 3 it is set in a hole as deep as before, 4 the soil is pressed gently, 5 it gets water and a roof of leaves for shade."
+    }
+   ]
+  },
+  {
+   "id": "p5-agricultural-science-1-07",
+   "term": 1,
+   "week": 7,
+   "topic": "How to Grow Crops",
+   "subtopic": "Growing maize from planting to harvest",
+   "minutes": 40,
+   "covers": [
+    "How to Grow Crops"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. describe how maize grows from week to week.\n2. state the main jobs on a maize farm and when they are done.\n3. tell when maize is ready for boiling and when for storing.",
+   "materials": "A maize plant with roots and a cob, or a drawing; fresh and dry maize cobs; a ruler; the farming calendar of week 1.",
+   "previous_knowledge": "Pupils can choose land, make ridges, choose seeds and plant in rows.",
+   "introduction": "Quick quiz with thumbs up or down: \"Maize is planted in heaps like yam.\" (down) \"Maize seeds are planted 3 to 5 cm deep.\" (up) \"Maize should stand under a big tree.\" (down) \"Pap, tuwo and popcorn come from maize.\" (up)",
+   "presentation": "Step 1: The crop. Maize, which many people call corn, grows in nearly every part of Nigeria. We eat it boiled or roasted, as pap or tuwo, and it is the main food of chickens on farms. Maize wants sunshine, rain and rich, well-drained soil. It does not like standing water.\n\nStep 2: Watch it grow. Draw Figure 1 on the board and tell the story by weeks.\nWeek 1: the shoot comes out of the soil, usually 5 to 8 days after planting.\nWeek 4: the plant is as high as your knee and has many leaves. It grows fast now and needs much plant food.\nWeek 8: the tassel, the male flower, opens at the top. Silk threads, a part of the female flower, hang out of the young cob. The wind carries yellow dust, the pollen, from the tassel to the silk. Every thread that gets pollen makes one grain.\nWeek 11 to 12: the grains are full of milk. This is green maize for boiling and roasting.\nWeek 14 to 16: leaves and cob covers are brown and dry, the grains are hard. This is dry maize for storing. Early kinds are ready some weeks sooner.\nDry weather in week 8 is very bad. Ask why. (The pollen dies and the cobs have empty places.)\n\nStep 3: The jobs. Write the table with the class.\nPlanting: two seeds in each hole, rows 75 cm apart.\nWeek 2 or 3: first weeding; leave the strongest plants.\nWeek 3 or 4: feed the crop with manure or fertilizer, given by adults.\nWeek 6: second weeding; pull soil up to the stems, so that the wind cannot push them over.\nThen: watch for caterpillars in the leaves and birds on the cobs.\nHarvest: break the cobs off by hand; dry them well.\n\nStep 4: Ready or not? Pass round the cobs. Fresh maize: green cover, brown silk, a grain gives white juice when a fingernail presses it. Dry maize: straw-coloured cover, hard grains; at the bottom of the grain there is often a black spot. Pupils test with the fingernail and decide.\n\nStep 5: Work it out. \"A small plot has 6 rows with 20 plants each. Each plant gives one cob. How many cobs?\" 6 × 20 = 120 cobs. \"Birds spoil 15. How many are left?\" 120 - 15 = 105. \"We sell them in heaps of 5. How many heaps?\" 105 ÷ 5 = 21 heaps.\n\nBoard summary:\nGrowing maize\nNeeds: sunshine, rain, rich soil without standing water\nWeek 1: the shoot comes up\nWeek 4: knee high, needs much plant food\nWeek 8: tassel (male flower) and silk (female part); the wind carries the pollen\nWeek 11 to 12: green maize for boiling and roasting\nWeek 14 to 16: dry maize for storing\nJobs: plant in rows, weed in week 2 or 3 and in week 6, feed in week 3 or 4, pull soil to the stems, keep birds and caterpillars away, harvest and dry\n6 rows of 20 plants: 6 × 20 = 120 cobs\n120 - 15 = 105 cobs, 105 ÷ 5 = 21 heaps",
+   "evaluation": "1. What kind of soil does maize like?\n2. What carries the pollen of maize from the tassel to the silk?\n3. Why is dry weather bad when the maize flowers?\n4. When are the two weedings done?\n5. How can you see that maize is ready for storing?\n6. A plot has 8 rows with 15 plants, and each plant gives one cob. How many cobs are there?\nAnswers:\n1. Rich, well-drained soil without standing water.\n2. The wind.\n3. The silk does not get good pollen, so the cobs have few grains.\n4. In week 2 or 3 and in week 6.\n5. Leaves and cob covers are brown and dry, and the grains are hard.\n6. 8 × 15 = 120 cobs.",
+   "conclusion": "Pupils stand up as growing maize: crouch for week 1, half up for week 4, arms up as a tassel for week 8, heads bent down for dry maize. Call the weeks in mixed order.",
+   "assignment": "1. Draw the maize plant at week 1, week 4 and week 8.\n2. Name five foods made from maize in your home or area.\n3. Maize is planted on 1 May. In which month can the family eat green maize after about 12 weeks?\nAnswers:\n3. 12 weeks are 84 days, so near the end of July.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "The life of a maize plant",
+     "alt": "Five plants in a row: a small shoot in week 1, a knee-high plant in week 4, a tall plant with tassel and silk in week 8, a plant with a green cob in weeks 11 to 12, and a brown dry plant with a hanging cob in weeks 14 to 16."
+    }
+   ]
+  },
+  {
+   "id": "p5-agricultural-science-1-08",
+   "term": 1,
+   "week": 8,
+   "topic": "How to Grow Crops",
+   "subtopic": "Growing cassava and yam",
+   "minutes": 40,
+   "covers": [
+    "How to Grow Crops"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. describe how cassava is planted, cared for and harvested.\n2. describe how yam is planted, staked and harvested.\n3. compare the two crops.",
+   "materials": "A piece of cassava stem, a cassava root, a small yam or a yam sett; paper and pencil; a bowl of sand and a small stick for a model heap.",
+   "previous_knowledge": "Pupils know ridges and heaps, and how to choose good stems and setts.",
+   "introduction": "A riddle: \"I hide my treasure under the ground. A goat eats my leaves and never finds it. Only a hoe can open my box.\" Pupils guess (yam, cassava, sweet potato). Then ask: \"Who can tell cassava leaves from yam leaves?\"",
+   "presentation": "Step 1: Cassava. Draw Figure 1 on the board. Cassava grows even on poor soil and can live through dry weeks. It is planted from the beginning of the rains, on ridges or heaps, 1 metre apart. Take a healthy brown stem, cut pieces of 20 to 25 centimetres, and push two thirds of each piece into the soil, slanting, with the buds pointing up. Weed two or three times in the first months. Later the leaves shade the ground and few weeds grow. The food is stored in thick roots. They are ready after about 8 to 12 months or a little later. Cut the stem, loosen the soil and lift the roots without breaking them.\n\nStep 2: Care with cassava. Raw cassava contains a poison, and bitter kinds contain much of it. Never chew raw cassava. Peeling, soaking, grating, pressing, drying and good cooking make it safe. Fresh roots spoil after two or three days, so people soon turn them into garri, fufu or flour.\n\nStep 3: Yam. Yam wants deep, rich soil, so it is planted in big heaps about 1 metre apart, from the late dry season to the first rains. One sett goes into each heap, about as deep as a hand. The heap is covered with dry grass, so that the sett does not get too hot. Yam is a climber: it needs a stake, a strong stick about 2 metres high. Build a small heap of sand with a stick and wind a string round it, to show how the vine climbs. More light on the leaves gives bigger tubers. Yam is ready when the leaves turn yellow and dry, about 7 to 10 months after planting. Dig carefully: a wounded yam rots in the store. Draw Figure 2 on the board and let pupils name heap, sett, stake and vine.\n\nStep 4: Compare. Draw a table with three columns: question, cassava, yam. Pupils fill it in from memory: planting material, land, distance, special care, time, what we eat. Ask, \"Which crop is cheaper to plant?\" (Cassava: the stems cannot be eaten, but the yam sett is food.) \"Which one can wait in the ground?\" (Cassava: many farmers harvest it bit by bit.)\n\nStep 5: Work it out. \"A yam plot has 7 rows with 9 heaps. How many setts and how many stakes are needed?\" 7 × 9 = 63 setts and 63 stakes. \"Each heap gives one yam, but 5 do not grow. How many yams are there?\" 63 - 5 = 58 yams. Pupils who touched cassava wash their hands.\n\nBoard summary:\nCassava and yam\nCassava: grows on poor soil too. Stem pieces of 20 to 25 cm, 1 m apart, two thirds in the soil. Harvest after about 8 to 12 months. The food is in the roots.\nRaw cassava is poisonous. It must be peeled, soaked or grated, pressed and cooked.\nFresh cassava spoils after two or three days.\nYam: needs deep, rich soil in heaps, 1 m apart. Setts with skin and buds, dry grass on the heap, a stake for the vine. Harvest after about 7 to 10 months, when the leaves are dry. The food is in the tuber.\n7 rows of 9 heaps: 7 × 9 = 63 setts and 63 stakes",
+   "evaluation": "1. Which part of cassava is planted, and which part is eaten?\n2. Why must nobody eat raw cassava?\n3. Why is yam planted in heaps?\n4. What is a stake for?\n5. How can a farmer see that yam is ready?\n6. A cassava plot has 8 rows with 12 plants. How many stem pieces are needed?\nAnswers:\n1. A piece of the stem is planted; the thick roots are eaten.\n2. It contains a poison.\n3. The tuber needs deep, loose soil to grow thick.\n4. The vine climbs on it, so the leaves get more light.\n5. The leaves turn yellow and dry up.\n6. 8 × 12 = 96 pieces.",
+   "conclusion": "Write ten words on the board: stake, slanting stem, heap, two or three days, garri, vine, sett, thick roots, dry grass, poison. Pupils call \"cassava\" or \"yam\" for each.",
+   "assignment": "1. Draw a yam heap with sett, stake and vine and label it.\n2. Ask at home which foods are made from cassava and which from yam. Write three of each.\n3. From one long cassava stem Mr Bala cuts 5 pieces. How many stems does he need for 60 pieces?\nAnswers:\n3. 60 ÷ 5 = 12 stems.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Cassava: from the stem piece to the roots",
+     "alt": "Left: a piece of cassava stem stands slanting in the soil, two thirds of it under the ground. Right: a grown plant with stem, leaves and four thick roots in the soil."
+    },
+    {
+     "n": 2,
+     "title": "A yam heap with stake",
+     "alt": "A heap of soil with a yam sett inside and dry grass on top. A vine climbs up a stake about 2 metres high."
+    }
+   ],
+   "care": "Read this first: Raw cassava is poisonous. Nobody tastes it, and all wash their hands after touching stem or root."
+  },
+  {
+   "id": "p5-agricultural-science-1-09",
+   "term": 1,
+   "week": 9,
+   "topic": "How to Grow Crops",
+   "subtopic": "Growing cowpea; two crops in one field",
+   "minutes": 40,
+   "covers": [
+    "How to Grow Crops"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. describe how cowpea is grown.\n2. explain how beans help the soil.\n3. say what mixed cropping is and give two advantages and one disadvantage.",
+   "materials": "Dry cowpea pods and beans; a bean plant pulled up carefully with its roots, if possible; bottle tops or stones in two colours for the model field.",
+   "previous_knowledge": "Pupils know how maize, cassava and yam are grown.",
+   "introduction": "Show a handful of beans and ask: \"Who can name four dishes from this one crop?\" (moin-moin, akara, bean soup, beans and rice.) Then say: \"This plant does something that maize cannot do. It cooks plant food for the soil. Let us find its kitchen.\"",
+   "presentation": "Step 1: Growing cowpea. The common beans that we eat in Nigeria are called cowpea. Much of it grows in the drier north, in states such as Kano, Borno and Sokoto. Cowpea needs less rain than maize. Farmers plant it so that the pods ripen when the rains are ending, because wet pods get mouldy. Plant two seeds in a hole, 2 to 4 centimetres deep, rows about 60 centimetres apart. Weed two times in the first six weeks. Insects love the flowers and pods, so the farmer must look at the plants often. Many kinds are ready after about 60 to 90 days. The dry pods are picked by hand and beaten to get the beans out.\n\nStep 2: The kitchen in the root. Look at the roots of the bean plant or draw them. The small round balls on them are nodules. In them live tiny bacteria that take nitrogen, a plant food, out of the air. A part of it stays in the soil when the roots and leaves rot. So the next crop, for example maize, grows better. Groundnut and soya bean do the same. Such crops are called legumes.\n\nStep 3: Two crops in one field. Growing two or more crops on the same field at the same time is called mixed cropping. Draw Figure 1 on the board: tall maize and low cowpea side by side. Groups lay the pattern with bottle tops: one colour for maize, one for cowpea, two rows of maize, then two rows of cowpea.\n\nStep 4: Good and bad sides. Let one half of the class find advantages and the other half problems.\nGood: the farmer gets two harvests from one field; if one crop fails, the other may still give food; the low crop covers the soil, so fewer weeds grow and less soil is washed away; the bean feeds the soil.\nNot so good: weeding and harvesting take more time; machines cannot be used easily; a tall crop can take the light from the low one, if they stand too close.\n\nStep 5: Work it out. \"Mama Halima's field has 12 rows. Two rows of maize always follow two rows of cowpea. How many rows of each are there?\" 12 ÷ 2 = 6 rows of maize and 6 rows of cowpea. \"Each cowpea row gives 3 kilograms of beans. How much is that together?\" 6 × 3 = 18 kilograms. \"She keeps 4 kilograms for food and seed. How much can she sell?\" 18 - 4 = 14 kilograms.\n\nBoard summary:\nCowpea and mixed cropping\nCowpea: the common beans of Nigeria. It needs less rain than maize.\nTwo seeds in a hole, 2 to 4 cm deep, rows about 60 cm apart\nReady after about 60 to 90 days; dry pods are picked\nLegumes: cowpea, groundnut, soya bean. Balls on their roots (nodules) take nitrogen, a plant food, from the air.\nMixed cropping: two or more crops on the same field at the same time, for example maize and cowpea\nGood: two harvests, less risk, fewer weeds, better soil\nNot so good: more hand work, the tall crop can shade the low one\n6 rows × 3 kg = 18 kg, 18 - 4 = 14 kg to sell",
+   "evaluation": "1. Why should cowpea ripen when the rains are ending?\n2. What are the small balls on the roots of beans called, and what do they do?\n3. Name three legumes.\n4. What is mixed cropping?\n5. Give two advantages and one disadvantage of mixed cropping.\n6. Five rows of cowpea give 4 kilograms each. How many kilograms is this?\nAnswers:\n1. Wet pods get mouldy.\n2. Nodules; bacteria in them take nitrogen, a plant food, from the air.\n3. Cowpea, groundnut, soya bean.\n4. Growing two or more crops on the same field at the same time.\n5. For example: two harvests and fewer weeds; more hand work.\n6. 5 × 4 = 20 kilograms.",
+   "conclusion": "Say a pair of crops: \"yam and maize\", \"cowpea and maize\", \"cassava and groundnut\". Pupils show with their arms which one is tall and which is low, and say why they can share a field.",
+   "assignment": "1. Draw a field with two rows of maize and two rows of cowpea in turn, seen from above. Use two signs.\n2. Ask a farmer or a relative which crops he or she grows together and why.\n3. A farmer says, \"Beans are manure that we can eat.\" Explain this in two sentences.\nAnswers:\n3. The beans on the plant are food for us. The roots and leaves bring nitrogen, a plant food, into the soil for the next crop.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Maize and cowpea in one field",
+     "alt": "A field cut from the side: two rows of tall maize, two rows of low cowpea, again two rows of maize and two of cowpea. The cowpea has pods, and small balls, the nodules, sit on its roots."
+    }
+   ]
+  },
+  {
+   "id": "p5-agricultural-science-1-10",
+   "term": 1,
+   "week": 10,
+   "topic": "How to Grow Crops",
+   "subtopic": "A bed of green leafy vegetables: our garden project",
+   "minutes": 40,
+   "covers": [
+    "How to Grow Crops"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. sow a bed of green vegetables.\n2. plan the work of five weeks.\n3. harvest leaves so that the plant grows again.",
+   "materials": "The raised bed of week 3; seeds of amaranth (green, called tete in Yoruba and alayyahu in Hausa) or another local vegetable; a cup of dry sand; a tin with small holes; rake; exercise book; soap.",
+   "previous_knowledge": "Pupils can make a bed, sow in lines and count stands.",
+   "introduction": "Tell the story: \"Tunde's class sold its first vegetables after only four weeks. Ada's class planted yams on the same day and is still waiting.\" Ask: \"Which crop fits into one school term?\" Collect names of leafy vegetables: green, ewedu, ugu, water leaf, bitter leaf.",
+   "presentation": "Step 1: Why leafy vegetables? They grow fast, need little land and make our food healthy. Amaranth can be picked after about 3 to 5 weeks. Bitter leaf and ugu give leaves for many months.\n\nStep 2: Sow. Tiny seeds are hard to spread. Mix one spoon of seeds with a cup of dry sand. Make lines 20 centimetres apart and 1 centimetre deep across the bed. Let the mixture run thinly into the lines and cover it with fine soil. Water with the tin with small holes, so that the drops are soft. Put some dry grass on the bed and take it off when the shoots appear, usually after 3 to 7 days.\n\nStep 3: The work plan. Pupils copy the plan and write group names beside it.\nWeek 1: sow; water every day when there is no rain.\nWeek 2: take off the grass; pull out weeds.\nWeek 3: thin out: leave one plant every 10 centimetres. The small plants that we take out can be washed, cooked and eaten.\nWeek 4: weed again; loosen the soil between the lines; look under the leaves for caterpillars.\nWeek 5: harvest.\nFresh dung must not touch vegetables, for it carries germs. Use only old, rotted manure, and mix it into the soil before sowing.\n\nStep 4: Harvest two times. Draw Figure 1 on the board. If we pull out the whole plant, we harvest once. If we cut the stem about 10 to 15 centimetres above the soil and leave a few leaves, new shoots grow from the sides, and we can harvest again after about two weeks. Cut in the cool morning with a clean knife (teacher or adult), tie bunches and keep them in the shade. Sprinkle them with clean water so that they stay fresh. At home vegetables are washed well before they are cooked.\n\nStep 5: Write it down. The class book gets four columns: date, work, who did it, what we saw. Example: \"The bed has 14 lines. Every line gave 3 bunches. 14 × 3 = 42 bunches. We used 7 for the school kitchen. 42 - 7 = 35 bunches were sold for 100 naira each. 35 × 100 = 3,500 naira.\" The price is only an example; pupils ask in the market for the real one. After every work in the garden, hands are washed with soap.\n\nBoard summary:\nGreen leafy vegetables\nExamples: amaranth (green), ewedu, ugu, water leaf, bitter leaf\nThey grow fast, need little land and are healthy food.\nSowing: mix tiny seeds with dry sand; lines 20 cm apart, 1 cm deep\nPlan for amaranth:\nWeek 1: sow and water\nWeek 2: take off the grass, weed\nWeek 3: thin to 10 cm\nWeek 4: weed, loosen the soil, look for caterpillars\nWeek 5: harvest\nCut the stem 10 to 15 cm above the soil. New shoots grow, and we harvest again.\nWash vegetables well before cooking.\n14 lines × 3 bunches = 42 bunches\n42 - 7 = 35 bunches, 35 × 100 naira = 3,500 naira",
+   "evaluation": "1. Give two reasons why leafy vegetables are good for a school garden.\n2. Why do we mix tiny seeds with sand?\n3. What does \"to thin out\" mean?\n4. Why must fresh dung not touch vegetables?\n5. How do we cut amaranth so that we can harvest again?\n6. A bed gives 24 bunches at 150 naira each. How much money is that?\nAnswers:\n1. Any two: they grow fast, need little land, are healthy food, can be sold.\n2. So that they are spread thinly and evenly.\n3. To take out some plants so that the others have room.\n4. It carries germs that can make people ill.\n5. We cut the stem 10 to 15 centimetres above the soil and leave a few leaves.\n6. 24 × 150 = 3,600 naira.",
+   "conclusion": "Each group reads its week from the plan aloud and signs in the garden book. Agree who waters on Saturday and Sunday.",
+   "assignment": "1. Draw your bed from above with lines and write the distance between them.\n2. Ask at home for the names of four leafy vegetables in your language.\n3. Sowing was on 6 October. Write the dates on which weeks 2, 3, 4 and 5 begin.\nAnswers:\n3. 13 October, 20 October, 27 October, 3 November.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Cut amaranth and harvest again",
+     "alt": "Three steps: a grown plant is cut 10 to 15 centimetres above the soil; a short stem with a few leaves stays; two weeks later new shoots have grown from the sides."
+    }
+   ]
+  },
+  {
+   "id": "p5-agricultural-science-2-01",
+   "term": 2,
+   "week": 1,
+   "topic": "Caring for Growing Crops",
+   "subtopic": "Watering and mulching",
+   "minutes": 40,
+   "covers": [
+    "How to Grow Crops"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. water a bed in the right way and at the right time.\n2. explain what mulch is and what it does.\n3. carry out a test that compares covered and bare soil.",
+   "materials": "Two equal tins with holes in the bottom, garden soil, dry grass or leaves, a cup, water; a watering can or a tin with small holes; a finger as a \"water meter\".",
+   "previous_knowledge": "Pupils have sown a bed and know that crops need water.",
+   "introduction": "Put two tins of soil on the table. Both got one cup of water yesterday morning; one was covered with dry grass, the other stood bare in the sun. Two pupils push a finger into the soil. \"Which one is still wet? Who stole the water from the other tin?\"",
+   "presentation": "Step 1: Does the plant need water? Leaves that hang down in the morning are a cry for water. Do not wait for that. Teach the finger test: push a finger into the soil as deep as the second joint. If the soil there is dry, water the bed. If it is moist, wait. Too much water is bad as well: it drives the air out of the soil, and the roots rot.\n\nStep 2: How and when to water. Water in the early morning or in the evening. At noon much water turns into vapour before the roots can drink it. Pour the water on the soil at the foot of the plant, slowly, so that it sinks in. Wet leaves during the night help diseases. Use small, soft drops for seedlings, because a strong stream washes seeds out. It is better to water well every second or third day than a little every hour. Pupils show the right way on the class bed.\n\nStep 3: Mulch. Draw Figure 1 on the board. A cover of dry grass, straw, leaves or sawdust on the soil round the crops is called mulch. Under it the soil stays cool and wet. Without it the sun heats the soil and the water goes up into the air. Mulch does more: it keeps weeds in the dark, so that they cannot grow; it softens the fall of heavy rain; and when it rots it becomes plant food. The layer should be about 5 centimetres thick and should not touch the stem, for a wet stem may rot. Use grass without seeds, or you plant weeds. In very wet weather too much mulch can hide snails, so look under it.\n\nStep 4: Our test. Groups repeat the test of the introduction. Fill two equal tins with the same soil. Give each one cup of water. Cover tin A with grass and leave tin B bare. Set both in the sun. Every day at the same time do the finger test and write \"wet\", \"moist\" or \"dry\". Ask, \"Why must both tins be equal and get the same water?\" (So that only the grass makes the difference.)\n\nStep 5: Work it out. \"One bed needs 2 cans of water. A can holds 10 litres. We have 3 beds and water them 4 times in a week. How much water is this?\" One bed 2 × 10 = 20 litres. Three beds 3 × 20 = 60 litres. Four times 4 × 60 = 240 litres. \"With mulch we water only 2 times. How much do we save?\" 2 × 60 = 120 litres are used, 240 - 120 = 120 litres are saved. Wash hands after the work.\n\nBoard summary:\nWatering and mulching\nFinger test: soil dry at the second joint of the finger: water it. Moist: wait.\nWater in the early morning or evening, at the foot of the plant, slowly.\nToo much water drives the air out, and the roots rot.\nMulch: a cover of dry grass, straw or leaves on the soil round the crops\nMulch\n1. keeps the soil wet and cool\n2. stops weeds\n3. protects the soil from heavy rain\n4. rots and becomes plant food\nAbout 5 cm thick, not touching the stem\n3 beds × 20 litres = 60 litres each time\n4 times: 240 litres. With mulch 2 times: 120 litres.\nWe save 240 - 120 = 120 litres.",
+   "evaluation": "1. How do you do the finger test?\n2. What is the best time of the day for watering, and why?\n3. What is mulch?\n4. Give three uses of mulch.\n5. Why must mulch not touch the stem?\n6. A garden gets 5 cans of 10 litres each morning. How many litres is this in 6 days?\nAnswers:\n1. Push a finger into the soil to the second joint; if it is dry there, water the bed.\n2. Early morning or evening, because the sun is weak and less water turns into vapour.\n3. A cover of dry grass, straw or leaves on the soil round the crops.\n4. Any three: keeps the soil wet, keeps it cool, stops weeds, protects from heavy rain, becomes plant food.\n5. A wet stem may rot.\n6. 5 × 10 = 50 litres a day, 6 × 50 = 300 litres.",
+   "conclusion": "Pupils finish the sentence: \"I put grass on the bed because ...\" Nobody may repeat a reason. Then the class covers its own bed with a thin mulch.",
+   "assignment": "1. Write the results of the two tins for three days in a table with the columns day, tin A and tin B.\n2. Name three things near your home that could be used as mulch.\n3. Your aunt waters her pepper at noon with a strong stream on the leaves. Write three pieces of advice for her.\nAnswers:\n3. Water in the morning or evening. Pour gently. Pour on the soil at the foot of the plant, not on the leaves.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Bare soil and soil with mulch",
+     "alt": "Left: the sun shines on bare soil, water rises into the air, the soil has cracks and the plant is small. Right: dry grass covers the soil, drops of water stay in it and the plant is bigger."
+    }
+   ]
+  },
+  {
+   "id": "p5-agricultural-science-2-02",
+   "term": 2,
+   "week": 2,
+   "topic": "Caring for Growing Crops",
+   "subtopic": "Supplying, thinning, earthing up and staking",
+   "minutes": 40,
+   "covers": [
+    "How to Grow Crops"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. explain supplying, thinning, earthing up and staking.\n2. do two of these jobs in the garden.\n3. work out how many seeds or stakes are needed.",
+   "materials": "The class bed or a farm near by; some sticks about one metre long; soft string or strips of old cloth; hoe; seeds; soap.",
+   "previous_knowledge": "Pupils know the right distances between plants and how to water them.",
+   "introduction": "Draw a row of ten plants on the board: two places are empty, in one place three plants stand together, one plant has fallen over. Ask: \"This row is ill. Who can be its doctor?\" Pupils mark every problem with chalk.",
+   "presentation": "Step 1: Empty places. Some seeds do not come up. About one week after the others have sprouted, we plant again in the empty places. This is called supplying. If we wait too long, the new plant stands in the shade of its big neighbours and stays small. For tomato and pepper we use seedlings that were left in the nursery.\n\nStep 2: Too many. Often two or three plants grow from one hole. We take out the weak ones and leave the strongest. This is called thinning. Do it when the soil is wet and hold the soil round the good plant with the other hand, so that its roots are not moved. \"Is it not a pity?\" Let pupils discuss. Three hungry plants together give less than one strong plant.\n\nStep 3: Soil to the stem. Draw Figure 1 on the board. When maize is about knee high to waist high, the farmer pulls soil from the furrow up to the stems. This is earthing up. The plant stands firm in the wind, new roots grow from the lowest part of the stem, and young weeds are buried. With groundnut and sweet potato loose earth round the plant gives room for pods and tubers. Cover tubers that look out of the ridge, for the sun and beetles harm them.\n\nStep 4: A stick for weak stems. Some plants have a soft stem and heavy fruits, like tomato, or they climb, like yam and fluted pumpkin (ugu). They need a stake. Push the stake into the soil first, a hand's width from the stem, so that you do not stab the roots. Tie the plant with soft string in the form of the figure 8: one ring round the stake, one loose ring round the stem, as Figure 2 shows. Fruits that hang in the air stay clean and do not rot on the wet ground. Outside, each group supplies or thins one row and stakes one plant. All wash their hands.\n\nStep 5: Work it out. \"A bed has 80 holes. In 8 holes nothing has grown. We put 2 seeds in each. How many seeds do we need?\" 8 × 2 = 16 seeds. \"In all the 72 other holes 3 plants came up. We leave one in each. How many do we pull out?\" 72 × 2 = 144 plants.\n\nBoard summary:\nCaring for young crops\nSupplying: planting again in empty places, about one week after the others have sprouted\nThinning: taking out weak plants so that the strongest has room\nEarthing up: pulling soil up to the stems. The plant stands firm, makes new roots, and young weeds are buried.\nStaking: giving a plant a stick to climb on or to hold it, for example yam, tomato, ugu\nTie the string loosely, in the form of an 8.\n8 empty holes × 2 seeds = 16 seeds\n72 holes with 3 plants, one stays: 72 × 2 = 144 plants are pulled out",
+   "evaluation": "1. What is supplying?\n2. Why must supplying be done early?\n3. Why do we thin out young plants?\n4. Give two reasons for earthing up maize.\n5. Name two crops that need stakes.\n6. A row has 25 holes, and 4 are empty. How many seeds do we need for supplying, with 3 seeds in each hole?\nAnswers:\n1. Planting again in the places where nothing has grown.\n2. Otherwise the new plants stand in the shade of the big ones and stay small.\n3. So that the strongest plant gets enough light, water, plant food and room.\n4. Any two: it stands firm in the wind, grows more roots, young weeds are buried.\n5. Any two: yam, tomato, ugu, climbing beans.\n6. 4 × 3 = 12 seeds.",
+   "conclusion": "Go back to the ill row on the board. Pupils come out, name the right job for every problem and draw the healthy row.",
+   "assignment": "1. Draw a tomato plant tied to a stake. Show the string in the form of an 8.\n2. Which job is this? (a) A farmer pulls soil to his maize. (b) A girl puts beans into empty holes. (c) A boy pulls out the two thinnest of three plants.\n3. A plot has 6 rows with 15 tomato plants. Every plant needs one stake. How many stakes are needed?\nAnswers:\n2. (a) earthing up (b) supplying (c) thinning. 3. 6 × 15 = 90 stakes.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Earthing up maize",
+     "alt": "Left: a maize plant on a low ridge with weeds beside it. Right: soil is pulled up to the stem from both sides, new roots grow from the covered stem and the weeds are buried."
+    },
+    {
+     "n": 2,
+     "title": "A tomato plant tied to a stake",
+     "alt": "A tomato plant stands a hand's width from a stake. Two pieces of string in the form of the figure 8 hold the stem to the stake. The fruits hang above the ground."
+    }
+   ]
+  },
+  {
+   "id": "p5-agricultural-science-2-03",
+   "term": 2,
+   "week": 3,
+   "topic": "Caring for Growing Crops",
+   "subtopic": "Feeding the crop: manure and fertilizer",
+   "minutes": 40,
+   "covers": [
+    "How to Grow Crops"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. tell from its leaves that a plant is hungry.\n2. compare manure and fertilizer.\n3. show where plant food is put, and name the safety rules.",
+   "materials": "Leaves of healthy and pale plants, a cup of old dung or compost, a picture or drawing of a fertilizer bag (no fertilizer in the hands of pupils), a stick, sand.",
+   "previous_knowledge": "Pupils know that good soil contains plant food and that compost can be made from waste.",
+   "introduction": "\"A baby gets milk again and again, not only on the first day. Your maize is six weeks old. When did it eat last?\" Let pupils answer. Then show a dark green and a pale yellow leaf and ask which plant is hungry.",
+   "presentation": "Step 1: Signs of hunger. Each harvest carries plant food away from the field. After some years the soil is tired. Plants need several foods; three are needed most. Nitrogen makes leaves green. Without it the old leaves turn yellow, and the plant stays small. Phosphorus is needed for roots, flowers and seeds. Potassium makes strong plants and good tubers and fruits. Plants that lack water or are sick can also be yellow, so a farmer looks carefully before he decides.\n\nStep 2: Two kinds of plant food. Make a table with the class.\nManure comes from plants and animals: old dung of cows, goats and fowls, compost, rotted leaves. It is cheap, works slowly and lasts long. It also makes the soil loose and able to hold water. But much of it must be carried.\nFertilizer is made in factories. It is a powder or small grains in bags. It works fast, and a small amount is enough. But it costs money, it does not improve the soil itself, and too much of it burns the roots and dirties streams. NPK on a bag stands for the three foods nitrogen, phosphorus and potassium.\nMany farmers use both: manure before planting and a little fertilizer later.\n\nStep 3: When and where. Manure is mixed into the soil two to three weeks before planting. Later feeding is done when the plant grows fastest: for maize about week 3 or 4. Draw Figure 1 on the board. The food goes into a small hole or a ring about 5 to 10 centimetres away from the stem and is covered with soil. If it touches the stem, it burns it. If it stays on top, the rain washes it away and the sun takes a part. The soil must be wet. Pupils practise the ring with sand round a stick.\n\nStep 4: Safety. Fertilizer is work for adults with gloves or a spoon. Never store it beside food or salt, for it can look like salt or sugar and is poisonous to eat. Never use the bag for food. Wash hands after touching dung or soil; keep fresh dung away from vegetables.\n\nStep 5: Work it out. \"Each maize plant gets 2 bottle caps of manure mixture. A row has 25 plants. How many caps does one row need?\" 25 × 2 = 50 caps. \"A cup holds 10 caps. How many cups?\" 50 ÷ 10 = 5 cups.\n\nBoard summary:\nFeeding the crop\nSigns of hunger: small plant, pale or yellow old leaves\nNitrogen: green leaves. Phosphorus: roots, flowers, seeds. Potassium: strong plants, good tubers and fruits\nManure: from plants and animals (dung, compost). Cheap, works slowly, lasts long, makes the soil better.\nFertilizer: from the factory (NPK). Works fast, small amounts, costs money, too much burns the roots.\nWhen: manure 2 to 3 weeks before planting; maize again in week 3 or 4\nWhere: in a hole or ring 5 to 10 cm from the stem, covered with soil\nSafety: only adults handle fertilizer. Keep it away from food. Wash your hands.\n25 plants × 2 caps = 50 caps, 50 ÷ 10 = 5 cups",
+   "evaluation": "1. What does a maize plant look like that has too little nitrogen?\n2. Give two good points of manure.\n3. Give one good point and one bad point of fertilizer.\n4. What do the letters N, P and K stand for?\n5. Why must fertilizer not touch the stem?\n6. Why must fertilizer be kept away from the kitchen?\nAnswers:\n1. It is small, and its old leaves are yellow.\n2. Any two: cheap, lasts long, makes the soil loose, helps it to hold water.\n3. Good: works fast or a small amount is enough. Bad: costs money, or too much burns the roots and dirties streams.\n4. Nitrogen, phosphorus, potassium.\n5. It burns the stem.\n6. It can look like salt or sugar, and it is poisonous to eat.",
+   "conclusion": "Write \"manure\" on the left wall and \"fertilizer\" on the right wall. Read out sentences such as \"I am made in a factory\" or \"I make sandy soil hold water\". Pupils point to the right side.",
+   "assignment": "1. Make a table of manure and fertilizer with the rows: from where, price, speed, what it does for the soil.\n2. Name three animals near you whose dung can be used. Why should it be old and rotted?\n3. A garden has 8 rows with 10 plants. Each plant gets 3 caps of compost. How many caps are needed?\nAnswers:\n2. For example goat, cow, fowl. Fresh dung can burn the roots and carries germs. 3. 8 × 10 = 80 plants, 80 × 3 = 240 caps.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Where the plant food goes",
+     "alt": "Left: a maize plant from the side. The plant food lies in a hole 5 to 10 centimetres from the stem and is covered with soil. Right: a plant from above with a ring of dots round it."
+    }
+   ],
+   "care": "Read this first: Do not give fertilizer to pupils; practise with sand. Only old, rotted dung is used, and hands are washed with soap."
+  },
+  {
+   "id": "p5-agricultural-science-2-04",
+   "term": 2,
+   "week": 4,
+   "topic": "Weeds, Pests and Diseases of Crops",
+   "subtopic": "Weeds: thieves in the field and how they travel",
+   "minutes": 40,
+   "covers": [
+    "Control of Crop Weeds, Pests and Diseases"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. say what a weed is.\n2. state four ways in which weeds harm crops.\n3. describe how weeds spread from place to place.\n4. name and draw three weeds of the area.",
+   "materials": "Weeds from the school compound with roots and seeds (picked by the teacher); a piece of old cloth or a sock; paper; soap and water.",
+   "previous_knowledge": "Pupils know what crops need: light, water, plant food and room.",
+   "introduction": "Send three pupils with an old sock pulled over one shoe through grass at the edge of the field, or rub the cloth over the seed heads. Come back and count what sticks to it. \"Who asked these seeds to come with us?\"",
+   "presentation": "Step 1: What is a weed? A weed is a plant that grows where we do not want it. Even a maize plant in a bed of tomatoes is a weed there. But most weeds are wild plants that grow fast, make very many seeds and live where crops suffer.\n\nStep 2: Four kinds of harm. Ask, \"What does the weed take from the crop?\" Build the list.\n1. It steals light, water, plant food and room.\n2. It is a hiding place for insects, rats and snakes.\n3. Its seeds get into the harvest and make it cheap; some are poisonous.\n4. It costs work and money to remove it.\nSome weeds have thorns or hairs that hurt. Witchweed (striga) does something special: it fixes its roots to the roots of maize, millet and guinea corn and drinks from them.\n\nStep 3: How weeds travel. Draw Figure 1 on the board. Seeds with fine hairs fly in the wind like small umbrellas. Seeds with hooks stick to clothes and to the hair of goats. Birds and cattle eat seeds and drop them somewhere else with their dung. Water carries seeds from farm to farm. People carry them in dirty seeds, fresh dung and mud on tools. And some weeds do not need seeds at all: if you cut the underground stem of spear grass, each piece with a bud can become a new plant.\n\nStep 4: Know your weeds. Groups get four weeds and find out: Is the leaf narrow like grass or broad? Is the stem round or, as in nut grass, with three edges? Are there hooks, hairs, thorns? Common ones in Nigeria are spear grass, nut grass, goat weed, Siam weed and guinea grass. If the class knows only the local name, write the local name. Do not taste or rub unknown plants on the skin. Each pupil draws one weed with root, stem, leaf and seeds. Wash hands with soap.\n\nStep 5: Think of numbers. \"One weed makes 500 seeds. Only 10 of every 100 grow. How many new weeds are there next season?\" 500 is 5 hundreds, so 5 × 10 = 50 new weeds. \"What would have happened if we had pulled it out before the seeds were ripe?\" (No new weeds from it.) This is why farmers say: do not let weeds make seeds.\n\nBoard summary:\nWeeds\nA weed is a plant that grows where we do not want it.\nHarm done by weeds:\n1. They take light, water, plant food and room.\n2. They hide insects, rats and snakes.\n3. Their seeds spoil the harvest.\n4. They cost work and money.\nHow weeds spread: by wind, on clothes and animals, in dung, by water, with dirty seeds and tools, by pieces of underground stem\nWeeds in Nigeria: spear grass, nut grass, goat weed, Siam weed, guinea grass, striga\nStriga drinks from the roots of maize, millet and guinea corn.\n500 seeds, 10 of every 100 grow: 5 × 10 = 50 new weeds\nPull weeds out before their seeds are ripe.",
+   "evaluation": "1. What is a weed?\n2. When is a maize plant a weed?\n3. State three ways in which weeds harm crops.\n4. How do seeds with hooks travel?\n5. Why does cutting spear grass into pieces with the hoe not finish it?\n6. Why should weeds be removed before they have ripe seeds?\nAnswers:\n1. A plant that grows where we do not want it.\n2. When it grows where it is not wanted, for example in a bed of tomatoes.\n3. Any three: take light, water, food and room; hide pests; spoil the harvest; cost work and money.\n4. They stick to clothes and to the hair of animals.\n5. Each piece of the underground stem with a bud can become a new plant.\n6. So that no new weeds grow from them next season.",
+   "conclusion": "A pupil plays a weed seed and says: \"I travel by ...\" with an action (flying, hooking on, swimming, riding on a hoe). The class says the way.",
+   "assignment": "1. Draw two weeds from your compound. Write the local names, and how you think their seeds travel.\n2. Write two sentences: Why does a clean farm have fewer rats?\n3. A weed makes 300 seeds. 20 of every 100 grow. How many new weeds are there?\nAnswers:\n2. Rats hide in weeds from people and birds. Without weeds they find no home near the crop. 3. 3 × 20 = 60 new weeds.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "How weeds travel",
+     "alt": "Six pictures: seeds with hairs fly in the wind; seeds with hooks hang in the coat of a goat; a bird drops seeds with its dung; seeds swim on water; seeds stick in the mud on a hoe; a cut underground stem grows into two plants."
+    }
+   ]
+  },
+  {
+   "id": "p5-agricultural-science-2-05",
+   "term": 2,
+   "week": 5,
+   "topic": "Weeds, Pests and Diseases of Crops",
+   "subtopic": "Controlling weeds",
+   "minutes": 40,
+   "covers": [
+    "Control of Crop Weeds, Pests and Diseases"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. describe five ways to control weeds.\n2. choose the right way for a given case.\n3. weed a bed without harming the crop.",
+   "materials": "The school bed or a plot with weeds; small hoes; baskets; dry grass; four stones; soap and water.",
+   "previous_knowledge": "Pupils know how weeds harm crops and how they spread.",
+   "introduction": "Say: \"Mr Danjuma has two fields. In one he weeded early, when weeds were as high as a finger. In the other he waited until they stood at his knees. In which field did he sweat more, and in which did he harvest more?\" Pupils vote and explain.",
+   "presentation": "Step 1: The right time. Weeds do the greatest harm when the crop is young. In maize the first six weeks decide. So we weed early, about two or three weeks after planting, and again some weeks later. A dry, sunny morning is best: pulled weeds dry up in the sun and do not grow again.\n\nStep 2: Five ways. Draw Figure 1 on the board and explain each box.\n1. By hand: we pull out weeds beside the crop. The whole root must come out.\n2. With tools: hoe between the rows, cutlass for tall bush. It is hard work but quick.\n3. Cover: mulch, or low crops such as melon, sweet potato and cowpea, keep the ground dark.\n4. Clean start: clean seeds, old manure, clean tools; till the soil and rake the roots out.\n5. Weed killers (herbicides): chemicals that kill weeds. They save work, but they are poison. Only trained adults with protective clothes use them. Children stay far away, also on the next days.\n\nStep 3: Which way? Read cases; groups answer with a number and a reason. (a) Small weeds in a bed of onions: 1, because a hoe would cut the onions. (b) Knee-high grass between rows of maize: 2. (c) A gardener has much dry straw and little time: 3. (d) Spear grass with long underground stems: 4, dig out and rake off every piece, and later 3, plant a crop that covers the ground well.\n\nStep 4: We weed. Show it first: kneel beside the row, hold the crop with one hand and pull the weed low at the stem with the other. With the small hoe scrape only the upper two or three centimetres, so that the roots of the crop are not cut. Each group gets one square metre, marked with four stones. Weeds without seeds stay as mulch between the rows. Weeds with seeds or underground stems go into the basket and are dried in the sun on a hard floor. Tools stay below the knee. All wash their hands.\n\nStep 5: Work it out. \"Six pupils weed 1 square metre each in 10 minutes. The bed has 18 square metres. How long do they need?\" 18 ÷ 6 = 3 rounds, 3 × 10 = 30 minutes. \"With 9 pupils?\" 18 ÷ 9 = 2 rounds, 20 minutes. Many hands make light work.\n\nBoard summary:\nControlling weeds\nWeed early: about 2 or 3 weeks after planting, and again some weeks later. Best on a dry, sunny morning.\nFive ways:\n1. pull them out by hand, with the root\n2. use hoe or cutlass\n3. cover the ground: mulch, melon, sweet potato, cowpea\n4. start clean: clean seeds, old manure, clean tools, tilled soil\n5. weed killers: poison, only for trained adults\nWeeds with seeds or underground stems do not stay on the bed.\nScrape with the hoe only 2 to 3 cm deep near the crop.\n18 square metres, 6 pupils: 18 ÷ 6 = 3 rounds, 3 × 10 = 30 minutes",
+   "evaluation": "1. When do weeds do the greatest harm?\n2. Why is a sunny morning good for weeding?\n3. Name two crops that cover the ground and stop weeds.\n4. Why do we not hoe deep near the crop?\n5. Who may use weed killers, and why not children?\n6. Where do we put weeds that have ripe seeds?\nAnswers:\n1. When the crop is young, in the first weeks.\n2. The weeds that are pulled out dry up and do not grow again.\n3. Any two: melon, sweet potato, cowpea.\n4. We would cut the roots of the crop.\n5. Trained adults with protective clothes; the chemicals are poison.\n6. In a basket, off the bed, to dry on a hard floor.",
+   "conclusion": "Look at the weeded squares together. The class gives a mark out of 5 to each: 3 points for no weeds, 2 points for no harmed crop.",
+   "assignment": "1. Write the five ways of weed control and one advantage of three of them.\n2. Help an adult to weed for some minutes or watch someone. Write which way was used.\n3. A bed has 24 square metres. 8 pupils weed 1 square metre each in 10 minutes. How long do they need for the bed?\nAnswers:\n3. 24 ÷ 8 = 3 rounds, 3 × 10 = 30 minutes.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Five ways to control weeds",
+     "alt": "Five boxes. 1 by hand: small weeds beside the crop. 2 hoe or cutlass: between the rows and tall bush. 3 cover the ground: mulch and low crops. 4 clean start: clean seeds, old manure, clean tools. 5 weed killer: poison, only for trained adults."
+    }
+   ],
+   "care": "Read this first: No weed killer in this lesson, not even an old container. Keep a safe distance between pupils with hoes."
+  },
+  {
+   "id": "p5-agricultural-science-2-06",
+   "term": 2,
+   "week": 6,
+   "topic": "Weeds, Pests and Diseases of Crops",
+   "subtopic": "Who eats our crops? Pests in the field",
+   "minutes": 40,
+   "covers": [
+    "Control of Crop Weeds, Pests and Diseases"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. say what a pest is.\n2. name pests of leaves, stems, roots and grains.\n3. find out from the damage which pest was there.",
+   "materials": "Leaves with holes and torn edges, a damaged cob or fruit, a magnifying glass if there is one; exercise books; soap.",
+   "previous_knowledge": "Pupils know that weeds are plants that harm crops.",
+   "introduction": "Play detective. Show a leaf with holes: \"Last night there was a thief. He left no money, no shoe, only this. Was it a goat, a caterpillar or a bird? How do you know?\" Write the clues on the board.",
+   "presentation": "Step 1: What is a pest? A pest is an animal that harms crops or stored food. There are insects, birds, rats and other rodents, snails, monkeys and also goats and cattle that break into a farm. Not every animal in the field is a pest. Bees bring pollen; ladybirds, spiders, lizards and many birds eat insects. They are the farmer's friends.\n\nStep 2: One plant, many guests. Draw Figure 1 on the board. Go up the maize plant from the root to the cob.\nAt the root and foot: termites and cutworms bite the plant through, so that it falls. Ground squirrels and birds dig out seeds.\nIn the stem: the stem borer, a caterpillar, eats a tunnel. The top dries up.\nOn the leaves: grasshoppers and caterpillars, such as the fall armyworm, eat holes and torn edges.\nOn the cob: birds, monkeys and rats eat the grains.\n\nStep 3: Other crops. Beans: small insects suck the pods. Tomato: a caterpillar bores into the fruit. Yam: the yam beetle makes holes in the tuber. Cassava: goats and grasscutters. Rice and millet: flocks of quelea, small birds that come in thousands. Groups choose one crop and draw one of its pests at the right place.\n\nStep 4: Detectives outside. Walk slowly through the garden or along the hedge. Rules: look under the leaves too; do not touch hairy caterpillars, for their hairs burn; do not put hands into holes. Pupils fill three columns: damage, where, who may it be. Clues: holes in the leaf mean a biting insect; a curled, sticky leaf means sucking insects such as aphids; powder and a hole in the stem mean a borer; a shiny trail means a snail; a whole plant eaten low down means a goat or a grasscutter. Wash hands afterwards.\n\nStep 5: Counting. A farmer does not guess, he counts. \"Look at 20 plants in different places. On 4 of them you find caterpillars. How many would you expect in a field of 500 plants?\" 500 ÷ 20 = 25, and 25 × 4 = 100 plants. If only one or two plants have caterpillars, he picks them off by hand. If many have them, he must act at once. So look at the field at least once a week.\n\nBoard summary:\nPests in the field\nA pest is an animal that harms crops or stored food.\nPests of maize:\nroot and foot: termites, cutworms\nstem: stem borer\nleaves: grasshoppers, caterpillars (fall armyworm)\ncob: birds, rats, monkeys\nYam: yam beetle. Rice and millet: quelea birds. Cassava: goats, grasscutters\nClues: holes = biting insect; curled, sticky leaf = sucking insect; hole with powder in the stem = borer; shiny trail = snail\nFriends of the farmer: bees, ladybirds, spiders, lizards\nLook at the field every week and count.\n4 of 20 plants: 500 ÷ 20 = 25, 25 × 4 = 100 of 500 plants",
+   "evaluation": "1. What is a pest?\n2. Name one pest for each: the stem, the leaves and the cob of maize.\n3. A leaf is curled and sticky. Which kind of insect was there?\n4. Name two animals that help the farmer, and say how.\n5. What damage does the yam beetle do?\n6. On 2 of 10 plants there are caterpillars. How many plants would you expect to have them in a field of 200 plants?\nAnswers:\n1. An animal that harms crops or stored food.\n2. Stem: stem borer. Leaves: grasshopper or caterpillar. Cob: bird, rat or monkey.\n3. A sucking insect, such as an aphid.\n4. For example bees bring pollen; ladybirds, spiders and lizards eat insects.\n5. It makes holes in the tuber.\n6. 200 ÷ 10 = 20, 20 × 2 = 40 plants.",
+   "conclusion": "Say a clue; the class names the thief: \"shiny trail\", \"hole with powder\", \"torn edges\", \"sticky curled leaf\". Then ask which animals of the walk were friends.",
+   "assignment": "1. Collect one damaged leaf, stick it in your book and write who may have done it and why you think so.\n2. Make two lists: pests and friends. Sort: bee, stem borer, spider, quelea, ladybird, rat.\n3. Ask a farmer or gardener: Which pest causes the most trouble here, and in which months?\nAnswers:\n2. Pests: stem borer, quelea, rat. Friends: bee, spider, ladybird.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Pests of a maize plant",
+     "alt": "A maize plant. A bird sits at the cob and eats grains, a grasshopper and holes are at the leaves, a caterpillar, the stem borer, lies in a tunnel in the stem, termites and cutworms are at the root."
+    }
+   ]
+  },
+  {
+   "id": "p5-agricultural-science-2-07",
+   "term": 2,
+   "week": 7,
+   "topic": "Weeds, Pests and Diseases of Crops",
+   "subtopic": "Pests in the store",
+   "minutes": 40,
+   "covers": [
+    "Control of Crop Weeds, Pests and Diseases"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. name three pests of stored crops and the damage they do.\n2. test beans with the water test.\n3. work out how much food is lost in a store.",
+   "materials": "A cup of beans with some that have holes, a bowl of water, a spoon, a cloth; a small bag; soap. Use beans that are not treated with poison.",
+   "previous_knowledge": "Pupils know pests in the field and what clues they leave.",
+   "introduction": "Shake a small bag of beans and open it: powder, holes, little beetles. \"I closed this bag well in December. Nobody opened it. How did the thieves get in?\" Let pupils think; the answer comes in Step 1.",
+   "presentation": "Step 1: How they get in. Many store pests come from the field. The bean weevil lays its eggs on the pods or on the dry beans. A tiny larva creeps out and eats its way into the bean. There it lives and grows. Later a beetle comes out through a round hole and lays new eggs. So the thief was already in the bag when we closed it! In a warm store this takes only about one month, and the number grows fast.\n\nStep 2: Three groups of store pests.\nInsects: weevils in beans, maize and rice; small beetles in flour, dried yam, dried fish and cocoa. They leave holes and powder.\nRodents: rats and mice. They eat grain, bite through bags and leave droppings and urine. Their dirt carries germs that make people very ill, for example Lassa fever.\nMould: it is no animal but a fungus. It grows on damp grain, looks like green, grey or black dust and smells. Mouldy food can hold a strong poison. It must not be eaten, and not be given to animals.\n\nStep 3: The water test. Draw Figure 1 on the board. Put a cup of beans into a bowl of water and stir. Good, full beans sink. Beans that are hollow, because an insect ate them, float. Groups take the floating beans off with the spoon, look for the holes and count both kinds. Warn: beans that are wet must be cooked the same day or dried well again, or they rot. Do not use beans for planting that have holes.\n\nStep 4: Safe storing. Ask how we can shut out the three thieves. Collect: dry the grain well, until it is hard and cracks under a stone instead of being pressed flat; sweep the store and carry the rubbish away; keep new grain apart from old grain; use tight tins, drums or special strong bags without air; set bags on wood, away from walls; close holes against rats; look every two weeks. Without air the insects in a tight drum die.\n\nStep 5: Work it out. \"In our sample of 50 beans 8 float. How many of 100 are bad?\" 100 is 2 × 50, so 2 × 8 = 16 of 100, which is 16%. \"A trader has a bag of 60 kilograms, and weevils and rats destroy 9 kilograms. How much is left?\" 60 - 9 = 51 kilograms. \"What does the loss cost at 1,000 naira for one kilogram?\" 9 × 1,000 = 9,000 naira. (Example price.) Wash hands.\n\nBoard summary:\nPests in the store\nBean weevil: eggs on the beans, the larva eats inside, the beetle leaves a round hole. It often comes from the field.\nRats and mice: eat grain, bite bags, carry germs.\nMould: a fungus on damp grain. Mouldy food can be poisonous. Do not eat it.\nWater test: good beans sink, hollow beans float.\nSafe storing:\n1. dry the grain well\n2. clean the store, keep old and new grain apart\n3. use tight tins, drums or strong bags\n4. set bags on wood, away from walls\n5. close holes against rats\n6. look every two weeks\n8 of 50 beans float: 16 of 100 = 16%\n60 kg - 9 kg = 51 kg",
+   "evaluation": "1. How can weevils be in a bag that was closed all the time?\n2. What do rats do to stored grain? Give two things.\n3. Why must mouldy maize not be eaten?\n4. What does it mean when a bean floats on water?\n5. Give three rules for storing grain safely.\n6. A bag of 80 kg loses 12 kg to weevils. How much is left?\nAnswers:\n1. They came in as eggs or larvae from the field or on the beans.\n2. Any two: they eat it, bite through bags, leave droppings and urine with germs.\n3. It can hold a strong poison.\n4. It is hollow, for an insect has eaten a part of it.\n5. Any three: dry well, clean store, tight containers, bags on wood, close rat holes, look every two weeks.\n6. 80 - 12 = 68 kg.",
+   "conclusion": "Groups report: how many beans sank, how many floated, what they found inside. The class agrees on one sentence of advice for a trader in beans.",
+   "assignment": "1. Look at the place where grain or beans are kept at home. Which two of the six rules are already followed there?\n2. Draw a good store: bags on wood, a tight drum, no holes for rats.\n3. In a sample of 25 beans 3 float. How many of 100 beans would float?\nAnswers:\n3. 100 ÷ 25 = 4, 4 × 3 = 12 beans.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "The water test for beans",
+     "alt": "A bowl of water. Three beans with holes float on top. Nine full beans lie at the bottom."
+    }
+   ],
+   "care": "Read this first: seed beans treated with a coloured powder are poison. Use only clean, untreated food beans from the market, and let nobody taste them."
+  },
+  {
+   "id": "p5-agricultural-science-2-08",
+   "term": 2,
+   "week": 8,
+   "topic": "Weeds, Pests and Diseases of Crops",
+   "subtopic": "Fighting pests with little or no poison",
+   "minutes": 40,
+   "covers": [
+    "Control of Crop Weeds, Pests and Diseases"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. describe five safe ways of keeping pests away.\n2. build a scarecrow.\n3. state six rules about farm chemicals.",
+   "materials": "Two sticks, string, old clothes, dry grass, empty tins; paper for signs.",
+   "previous_knowledge": "Pupils know the pests in field and store and the clues they leave.",
+   "introduction": "Two pupils play. A bird (arms as wings) tries to pick stones, the \"grains\", from a table. The other pupil must not touch the bird. \"What can you do?\" Clapping, waving, standing there. The class has discovered the scarecrow.",
+   "presentation": "Step 1: First the simple ways. A clever farmer does not begin with poison. Collect and explain.\n1. Healthy start: good seeds, planting at the right time together with the neighbours, no weeds where pests hide.\n2. Hands and eyes: pick off caterpillars and beetles every morning and drop them into soapy water.\n3. Keep them out: a fence against goats, nets over small beds, bags round fruits, metal sheets round the legs of the store against rats.\n4. Frighten and catch: scarecrow, noise, shining strips, traps for rats set by adults.\n5. Call the friends: leave spiders, ladybirds, lizards and owls alive; a cat keeps rats away from the store.\n6. Plants that help: some farmers use water in which neem leaves were soaked. Many insects do not like it. An adult makes and uses it.\n\nStep 2: Build a scarecrow. Draw Figure 1 on the board. Groups tie the short stick across the long one, dress it with an old shirt, fill it with dry grass, hang tins and strips from the arms, so that they move and make noise. Set it up in the garden. Birds soon learn that it does nothing, so move it every few days and change its clothes.\n\nStep 3: Chemicals against pests. Poisons that kill pests are called pesticides. They act fast, and sometimes a big attack leaves no other way. But they also kill bees and fish, stay on food and harm people. Therefore teach six rules. Only trained adults spray. They wear mask, gloves, boots and long clothes. They never spray against the wind or before rain. After spraying nobody harvests for the number of days on the label. Children, food and animals stay away. Empty chemical containers are never used for water, oil or food.\n\nStep 4: What would you do? Read four cases. (a) You find a bottle without a label in the field. (Do not touch or smell it; call an adult.) (b) Your friend wants to eat a tomato in a field that was sprayed today. (Stop him; wait and later wash the fruit.) (c) Somebody has touched poison. (Tell an adult at once; wash the skin with much water and soap; go to the clinic with the label.) (d) Ten caterpillars sit on one bed. (Pick them off by hand.)\n\nStep 5: Work it out. \"The label says: wait 14 days after spraying. A field was sprayed on 5 May. From which day may people harvest?\" 5 + 14 = 19, so on 19 May.\n\nBoard summary:\nFighting pests\nFirst without poison:\n1. good seeds, right time, no weeds\n2. pick pests off by hand\n3. fence, nets, metal sheets against rats\n4. scarecrow, noise, traps\n5. protect friends: spiders, ladybirds, lizards, owls, cats\n6. neem water, made by an adult\nPesticides are poisons that kill pests.\nRules: only trained adults spray; mask, gloves, boots; not against the wind; wait the days on the label before harvest; children stay away; never use the empty containers.\nIf poison touches you: tell an adult, wash with much water and soap, go to the clinic.\nSprayed on 5 May, wait 14 days: 5 + 14 = 19 May",
+   "evaluation": "1. Name three ways to fight pests without poison.\n2. Why should a scarecrow be moved every few days?\n3. What is a pesticide?\n4. Give one bad effect of pesticides besides killing pests.\n5. Why must nobody use an empty pesticide container for water?\n6. A field is sprayed on 10 June. The label says: wait 7 days. When may the farmer harvest?\nAnswers:\n1. Any three: picking by hand, fence, nets, scarecrow, noise, traps, protecting friends, clean field, neem water.\n2. Birds learn that it does nothing and are no longer afraid.\n3. A poison that kills pests.\n4. Any one: kills bees or fish, stays on food, harms people.\n5. Poison stays in it, and it can make people ill or kill them.\n6. On 17 June.",
+   "conclusion": "The class gives the scarecrow a name and sets it up. Each pupil says one of the six rules on chemicals before leaving the room.",
+   "assignment": "1. Draw a warning sign for a field that was sprayed today: a picture and at most five words.\n2. Ask at home how your grandparents kept birds and insects away from crops.\n3. Write what is wrong: \"Mr Sule sprayed his beans without a mask, against the wind. Then he kept drinking water in the empty bottle.\"\nAnswers:\n3. No mask; against the wind the poison flies back at him; poison stays in the bottle, so the water is poisoned.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "A scarecrow",
+     "alt": "A scarecrow made of two crossed sticks with an old shirt, a hat and dry grass. Tins and strips hang from its arms. A bird stays away from the young plants."
+    }
+   ],
+   "care": "Read this first: Talk about pesticides, but never bring one, or an empty container, into the class. If a pupil has touched or swallowed poison, go to a clinic at once with the label."
+  },
+  {
+   "id": "p5-agricultural-science-2-09",
+   "term": 2,
+   "week": 9,
+   "topic": "Weeds, Pests and Diseases of Crops",
+   "subtopic": "Sick plants: diseases of crops",
+   "minutes": 40,
+   "covers": [
+    "Control of Crop Weeds, Pests and Diseases"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. say what causes plant diseases.\n2. describe the signs of four crop diseases.\n3. tell pest damage and disease apart.",
+   "materials": "Healthy and sick leaves from the area (cassava, maize, okro, pawpaw), each in a clear bag; a piece of bread or yam with mould in a closed clear bag; crayons.",
+   "previous_knowledge": "Pupils know how pests harm crops and what mould is.",
+   "introduction": "Hold up a healthy and a crumpled, spotted leaf. \"If this leaf could go to the clinic, what would it tell the nurse?\" Pupils speak for the leaf: \"I have yellow spots. I cannot grow. My brothers have it too.\"",
+   "presentation": "Step 1: Plants fall ill too. A plant is diseased when a part of it does not work or grow as it should. Three kinds of germs cause most plant diseases: fungi, bacteria and viruses. They are so small that we see only what they do. Fungi often make spots, rot, or powder that looks like flour or rust. Bacteria often make plants wilt or rot with a bad smell. Viruses often make yellow patterns and crumpled leaves.\n\nStep 2: Four sick plants. Draw Figure 1 on the board.\nCassava mosaic (virus): the leaves have light and dark patches, are small and twisted; the roots stay thin.\nMaize streak (virus): thin pale lines run along the leaf; the cob is small.\nBlack pod of cocoa (fungus): brown to black spots spread over the pod until it is rotten, mostly in the wet months.\nTomato wilt (bacteria or fungi): the plant hangs down although the soil is wet, and dies.\nRepeat each name with sign and cause.\n\nStep 3: How diseases travel. Ask, \"How does a cold pass from pupil to pupil?\" Plant diseases travel too: by wind and splashing rain, by insects (the whitefly carries cassava mosaic, a small leafhopper carries maize streak), on knives, hoes and hands, and with sick planting material. Here is the great danger with cassava: a sick stem gives sick young plants.\n\nStep 4: Pest or disease? Groups look at the bags without opening them and decide. Holes, bites, powder from boring and droppings mean a pest. Spots, patterns, mould, rot and wilting mean a disease. A plant that is only thirsty stands up again after watering; a wilted sick plant does not. Yellow leaves can also mean hunger. A good farmer looks at several plants before he decides.\n\nStep 5: Work it out. \"Mrs Etim counts 40 cassava plants. 10 have mosaic. Which fraction is sick?\" 10/40 = 1/4. \"A healthy plant gives 4 kilograms of roots, a sick one 2 kilograms. How much does she harvest?\" Healthy: 30 × 4 = 120 kg. Sick: 10 × 2 = 20 kg. Together 140 kg. \"How much would she have without the disease?\" 40 × 4 = 160 kg. The disease has taken 20 kg. Throw the mouldy bag away unopened, and wash hands.\n\nBoard summary:\nDiseases of crops\nA plant is diseased when a part of it does not work or grow as it should.\nCauses: fungi, bacteria, viruses\nCassava mosaic (virus): light and dark patches, twisted leaves\nMaize streak (virus): thin pale lines along the leaf\nBlack pod of cocoa (fungus): brown to black rot on the pod\nTomato wilt (bacteria or fungi): the plant hangs down although the soil is wet\nThey travel by wind, rain, insects, tools, hands and sick planting material.\nPest: holes, bites, droppings. Disease: spots, patterns, mould, rot, wilting\n10 of 40 plants are sick: 10/40 = 1/4\n30 × 4 kg + 10 × 2 kg = 120 + 20 = 140 kg",
+   "evaluation": "1. Name the three kinds of causes of plant diseases.\n2. Describe the leaves of a cassava plant with mosaic.\n3. Which crop gets black pod, and what does it look like?\n4. How does cassava mosaic get from plant to plant? Give two ways.\n5. Is it a pest or a disease: (a) holes in cabbage leaves (b) grey mould on tomatoes?\n6. Of 60 maize plants 15 have streak. Which fraction is this?\nAnswers:\n1. Fungi, bacteria and viruses.\n2. They have light and dark patches and are small and twisted.\n3. Cocoa; brown to black spots spread until the pod is rotten.\n4. By the whitefly and by planting stems from sick plants.\n5. (a) pest (b) disease.\n6. 15/60 = 1/4.",
+   "conclusion": "Name a sign; pupils show with their hands: a pincer for \"pest\", a hand on the forehead for \"disease\". End with the cassava leaf, and let one pupil give its full story: name, cause, sign, how it travels.",
+   "assignment": "1. Look at five leaves near your home without picking them all. Draw one that is ill or damaged and write pest or disease.\n2. Make a table of the four diseases with the columns crop, cause and sign.\n3. Of 50 plants 5 are sick. A healthy plant gives 3 kg and a sick one 1 kg. How much is harvested?\nAnswers:\n3. 45 × 3 = 135 kg, 5 × 1 = 5 kg, together 140 kg.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Healthy leaf and three diseases",
+     "alt": "Top: a healthy cassava leaf and a small twisted leaf with pale patches, cassava mosaic. Below: a maize leaf with thin pale lines, maize streak, and a cocoa pod with dark rot at one end, black pod."
+    }
+   ],
+   "care": "Read this first: mould dust can make people cough or ill. Keep any mouldy sample in a clear bag that stays closed, and throw it away after the lesson."
+  },
+  {
+   "id": "p5-agricultural-science-2-10",
+   "term": 2,
+   "week": 10,
+   "topic": "Weeds, Pests and Diseases of Crops",
+   "subtopic": "Stopping diseases; crop rotation",
+   "minutes": 40,
+   "covers": [
+    "Control of Crop Weeds, Pests and Diseases"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. state six ways to prevent crop diseases.\n2. explain why the crop on a field should change.\n3. plan a crop rotation for three beds.",
+   "materials": "Paper strips in three colours (or three signs) for three groups of crops; the class bed or a plan of it; a calendar.",
+   "previous_knowledge": "Pupils know the signs of plant diseases and how these travel.",
+   "introduction": "Ask: \"Your brother has chickenpox. Which three things does your mother do so that you do not catch it?\" (Stays apart, own cup, washing hands.) \"Now the sick one is a tomato plant. Which of these can we do too?\"",
+   "presentation": "Step 1: Prevent it. Most sick plants cannot be cured, so we must stop the disease before it comes. Build the list from the introduction.\n1. Plant healthy seeds, stems and setts.\n2. Choose kinds that stand up to the disease; ask the extension worker, the adviser of farmers.\n3. Give the plants room, so that wind dries the leaves.\n4. Water the soil and not the leaves.\n5. Pull out sick plants early and take them out of the field. Do not put them into the compost. Sick pods and leaves are buried deep.\n6. Wash knives, hoes and hands before going to the next bed. Work in the healthy bed first and in the sick one last.\n7. Keep insects that carry diseases away.\n\nStep 2: Same crop, same place? Tell the story: \"Mr Okon planted tomatoes on the same bed for four years. The first year was wonderful. In the fourth year most plants wilted.\" Explain why. The germs and pests of tomato stayed in the soil and grew in number, and every year their favourite food was there again. Also, each crop takes much of the same plant food, so the soil gets tired of it.\n\nStep 3: Crop rotation. Growing different crops one after another on the same land, in a fixed order, is called crop rotation. Draw Figure 1 on the board. We use three groups: leafy and fruit vegetables, which need much plant food; roots, tubers and grains, which need less or root at another depth; beans and groundnut, which bring nitrogen into the soil. Follow bed 1 with a finger: year 1 vegetables, year 2 maize or cassava, year 3 beans, year 4 vegetables again. When the tomato comes back, most of its germs have died, because they had nothing to eat for two years.\n\nStep 4: Plan it. Groups lay the coloured strips for three beds and three years. The rule: each group of crops is in every year on one bed, and on every bed once in three years. Let them check with the figure. Ask, \"May pepper follow tomato?\" (No. They are of one plant family and share many diseases. Garden egg belongs to it too.)\n\nStep 5: Work it out. \"Beds are planted in the order vegetables, maize, beans. On bed 2 there is maize this year. What will grow there in two years?\" Next year beans, in two years vegetables. \"On which bed are the vegetables in year 5 if they stand on bed 1 in years 1 and 4?\" After year 4 comes the same step as after year 1. In year 2 they were on bed 3, so in year 5 they are on bed 3.\n\nBoard summary:\nStopping crop diseases\n1. healthy seeds, stems and setts; strong kinds\n2. enough room between plants\n3. water the soil, not the leaves\n4. pull out sick plants early; not into the compost\n5. wash tools and hands; go to the sick bed last\n6. keep away insects that carry diseases\nCrop rotation: different crops one after another on the same land, in a fixed order\nOrder: vegetables, maize or cassava, beans, then vegetables again\nWhy: germs and pests of one crop die out; the soil does not get tired; beans bring nitrogen\nTomato, pepper and garden egg are of one family. They must not follow each other.",
+   "evaluation": "1. Why is it better to prevent plant diseases than to wait?\n2. Give four ways to prevent them.\n3. Why do sick plants not go into the compost?\n4. What is crop rotation?\n5. Give two reasons for crop rotation.\n6. A bed has beans this year. The order is vegetables, maize, beans. What grows on it next year?\nAnswers:\n1. Most sick plants cannot be cured.\n2. Any four of the list on the board.\n3. The germs can live on in the compost and get back to the beds.\n4. Growing different crops one after another on the same land, in a fixed order.\n5. Any two: germs and pests die out, the soil does not get tired, beans bring nitrogen.\n6. Vegetables.",
+   "conclusion": "Three pupils are three beds and hold up a strip. At each clap a year passes, and they pass the strips on in the fixed order. After three claps the class checks that every bed is back at the start.",
+   "assignment": "1. Write a rotation for one bed for six years with the order vegetables, cassava, groundnut.\n2. Write two sentences of advice to Mr Okon, whose tomatoes wilt every year.\n3. Sort into two groups of one family: tomato, cowpea, pepper, groundnut, garden egg, soya bean.\nAnswers:\n1. Vegetables, cassava, groundnut, vegetables, cassava, groundnut. 3. Tomato, pepper, garden egg; cowpea, groundnut, soya bean.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Crop rotation on three beds",
+     "alt": "A table of three beds and four years. Bed 1: vegetables, maize, beans, vegetables. Bed 2: maize, beans, vegetables, maize. Bed 3: beans, vegetables, maize, beans. Year 4 is like year 1."
+    }
+   ]
+  },
+  {
+   "id": "p5-agricultural-science-3-01",
+   "term": 3,
+   "week": 1,
+   "topic": "Rearing of Farm Animals",
+   "subtopic": "What rearing means and what every farm animal needs",
+   "minutes": 40,
+   "covers": [
+    "Rearing of Farm Animal"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. say what a farm animal is and what rearing means.\n2. state the six needs of a farm animal.\n3. explain why animals must be treated kindly.",
+   "materials": "Pictures or drawings of farm and wild animals; six cards: food, water, house, space, health care, kindness; a cup, a handful of grass or grain.",
+   "previous_knowledge": "Pupils know many animals from home, market and bush, and they know how crops are grown.",
+   "introduction": "Call out animals. Pupils jump to the right side for \"lives with people on a farm\" and to the left for \"lives in the wild\": goat, lion, duck, monkey, rabbit, snake, cow. Ask at the end: \"Who gives the goat its supper, and who gives the lion his?\"",
+   "presentation": "Step 1: Farm animals and rearing. Animals that people keep and care for, to get food, money or help with work, are farm animals. Long ago their forefathers were wild. Rearing an animal means looking after it from young to old: feeding, housing, keeping it clean and healthy, and letting it have young ones. A bush rat that a hunter catches is not reared. A goat in Aunt Ngozi's compound is.\n\nStep 2: Six needs. Say: \"An animal in the wild can look for what it needs. An animal in a pen can only wait for us.\" Pupils hold up the six cards and the class explains each.\n1. Food: the right kind, enough of it, every day.\n2. Clean water: always, and more in hot weather. An animal suffers sooner from thirst than from hunger.\n3. A house: dry, airy, safe from rain, sun, thieves and wild animals.\n4. Space: to lie down, turn round and move.\n5. Health care: a clean pen, vaccines and a vet, a doctor for animals, when it is sick.\n6. Kindness: no beating, no throwing, no teasing.\n\nStep 3: Every day, every week. Draw Figure 1 on the board. Go through the table and let pupils say what would happen if a job is forgotten for three days. Animals know no Sunday and no holiday. Whoever wants to keep animals must first ask: \"Who does the work when we travel?\"\n\nStep 4: Kindness and safety. Show how to hold animals, or let pupils show it with a school bag. Carry a hen with both hands round the wings, never by one leg. Do not lift a rabbit by its ears; hold the skin of the neck and support its hind part. Lead a goat with a rope at the neck and do not drag it. A frightened animal bites, kicks or falls ill, and a frightened hen may stop laying. Pupils go to big animals such as bulls and rams only with an adult, and never stand behind a cow or donkey. A mother with young ones is left in peace. After touching animals wash hands with soap.\n\nStep 5: Work it out. \"A goat drinks about 4 litres of water a day in hot weather. How much water do 3 goats need in a week?\" 3 × 4 = 12 litres a day, 7 × 12 = 84 litres. \"Our bucket holds 12 litres. How many buckets a day?\" One bucket. The amount changes with weather and food, so the rule is: the bowl is never empty.\n\nBoard summary:\nRearing farm animals\nFarm animals: animals that people keep and care for, for food, money or work\nRearing: looking after animals from young to old\nSix needs:\n1. food\n2. clean water\n3. a dry, airy, safe house\n4. space\n5. health care\n6. kindness\nAnimals need care every day, on holidays too.\nHold a hen with both hands round the wings. Never lift a rabbit by its ears.\nPupils go to big animals only with an adult.\nWash your hands after touching animals.\n3 goats × 4 litres = 12 litres a day, 7 × 12 = 84 litres a week",
+   "evaluation": "1. What does rearing an animal mean?\n2. Write the six needs of a farm animal.\n3. Why does an animal in a pen need more help from us than an animal in the wild?\n4. How do you carry a hen?\n5. Why is it bad for the farmer if hens are frightened?\n6. Five sheep drink 4 litres of water each in a day. How much is this in 6 days?\nAnswers:\n1. Looking after it from young to old: feeding, housing, keeping it clean and healthy.\n2. Food, clean water, a house, space, health care, kindness.\n3. It cannot go and look for food and water; it can only wait for us.\n4. With both hands round the wings.\n5. They may stop laying or fall ill.\n6. 5 × 4 = 20 litres a day, 6 × 20 = 120 litres.",
+   "conclusion": "Take away one card and ask: \"What happens to the animal now?\" Do this with three cards. The class ends with the sentence: \"What an animal cannot ask for, we must think of.\"",
+   "assignment": "1. Choose a farm animal. Write its name in the middle and the six needs round it, each with one example.\n2. Ask someone who keeps animals: What do you do for them in the morning and in the evening?\n3. A friend wants a rabbit but travels every weekend. Write two sentences of advice.\nAnswers:\n3. For example: A rabbit needs food and water every day. Take one only if somebody will look after it at the weekend.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Care of farm animals: when and what",
+     "alt": "A table. Morning: look at every animal, water, feed. Midday: fresh water, shade. Evening: feed, count, close the door. Every week: clean the pen. Every month: look for ticks and cut long hooves. By the vet: vaccines and medicine."
+    }
+   ]
+  },
+  {
+   "id": "p5-agricultural-science-3-02",
+   "term": 3,
+   "week": 2,
+   "topic": "Rearing of Farm Animals",
+   "subtopic": "Houses for farm animals",
+   "minutes": 40,
+   "covers": [
+    "Rearing of Farm Animal"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. state five marks of a good animal house.\n2. draw and label a simple goat house.\n3. work out how many animals fit into a house.",
+   "materials": "A cardboard box, scissors or a knife (teacher), sticks, dry grass; chalk; a tape or a stick of 1 metre.",
+   "previous_knowledge": "Pupils know the six needs of farm animals.",
+   "introduction": "Put a closed cardboard box on the table. \"This is my new hen house. Ten hens will move in tomorrow. Would you like to be one of them?\" Pupils say what is missing: air, light, door, dry floor, place for eggs. The teacher cuts out what they ask for.",
+   "presentation": "Step 1: Why a house? It protects from rain, cold night wind and hot sun, from thieves, dogs and snakes. The farmer finds the animals easily, can feed them and collect the eggs and the dung. Animals that walk about freely are killed on the road, eat the neighbour's crops and lose their eggs in the bush.\n\nStep 2: Marks of a good house. Build the list from the box.\n1. Dry: a roof that does not leak, on ground where no water stands.\n2. Airy: openings high in the walls or walls of wire or slats. Bad air from wet dung hurts eyes and lungs.\n3. Light and shade: the long sides should look north and south, so that the sun does not shine in all day.\n4. Easy to clean: a smooth or slatted floor.\n5. Safe: strong walls and door, small holes only.\n6. Big enough.\nIt should stand some way from the family house and from the well, because of smell, flies and germs.\n\nStep 3: A goat house. Draw Figure 1 on the board and name the parts. Goats hate wet ground, and their feet get sick on it. So the floor is made of strong slats and stands about 1 metre or less above the ground on posts. Dung falls through the gaps, which are about 1.5 centimetres wide: wide enough for dung, too narrow for a hoof. A ramp leads up to the door. The feed rack hangs outside or on the wall, so that goats do not step on their food.\n\nStep 4: Other houses. Hens: a room with litter, a thick, dry layer of wood shavings or rice husks on the floor; perches, sticks to sleep on; and nest boxes, one for about five hens. Rabbits: a hutch, a box with a wire floor on legs. Pigs: a pen with a hard, sloping floor and a shady roof. Cattle: a fenced place with a roof for shade. Pupils match animal and house from cards.\n\nStep 5: How many fit? With chalk mark a square of 1 metre by 1 metre. About 4 laying hens may live on such a square. \"Our house is 5 metres long and 3 metres wide. How many hens?\" Area 5 × 3 = 15 square metres. 15 × 4 = 60 hens. \"Mr Gambo wants to put 100 hens in.\" Let the class answer him: they would have no room, the litter gets wet, they peck each other and diseases travel fast.\n\nBoard summary:\nHouses for farm animals\nA house protects from rain, sun, cold, thieves and wild animals.\nA good house is\n1. dry\n2. airy\n3. shady, with some light\n4. easy to clean\n5. safe\n6. big enough\nIt stands away from the family house and the well.\nGoat house: a slatted floor on posts, a ramp, a roof, a feed rack\nHen house: litter on the floor, perches, nest boxes\nRabbits: hutch with a wire floor on legs\nAbout 4 laying hens on 1 square metre\nHouse of 5 m × 3 m = 15 square metres, 15 × 4 = 60 hens",
+   "evaluation": "1. Give three reasons why farm animals need a house.\n2. Why must air come into the house?\n3. Why does a goat house stand on posts?\n4. What is litter?\n5. Where does a rabbit live on a farm?\n6. A hen house is 4 m long and 3 m wide. About how many hens can live in it, with 4 on each square metre?\nAnswers:\n1. Any three: protection from rain, sun, cold, thieves, wild animals; easy feeding; eggs and dung are easily collected.\n2. Bad air from wet dung hurts the eyes and lungs of the animals.\n3. So that the floor stays dry and dung falls through the gaps; wet ground makes the feet sick.\n4. A thick, dry layer of wood shavings or rice husks on the floor.\n5. In a hutch.\n6. 4 × 3 = 12 square metres, 12 × 4 = 48 hens.",
+   "conclusion": "Look at the cardboard house again. Each group adds one part (perch, nest box, window with wire, ramp) and says which mark of a good house it serves.",
+   "assignment": "1. Draw a goat house and label floor, posts, ramp, roof and feed rack.\n2. Visit an animal house with an adult. Give it a tick for each of the six marks and write what you would change.\n3. A house for hens is 6 m long and 4 m wide. How many hens may live in it, with 4 on each square metre?\nAnswers:\n3. 6 × 4 = 24 square metres, 24 × 4 = 96 hens.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "A goat house on posts",
+     "alt": "A house with roof stands on posts. It has a slatted floor through which dung falls, a wall with openings for air, a door with a ramp and a feed rack outside."
+    }
+   ]
+  },
+  {
+   "id": "p5-agricultural-science-3-03",
+   "term": 3,
+   "week": 3,
+   "topic": "Rearing of Farm Animals",
+   "subtopic": "Feeding farm animals",
+   "minutes": 40,
+   "covers": [
+    "Rearing of Farm Animal"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. name the right food for five farm animals.\n2. say what the main groups of food do for an animal.\n3. work out how much feed is needed.",
+   "materials": "Small samples: grass, maize grains, groundnut cake or beans, crushed clean eggshells or oyster shells, salt, vegetable leaves; small tins; soap.",
+   "previous_knowledge": "Pupils know that food is a need of every animal and must not lie on the dirty floor.",
+   "introduction": "Write a silly menu on the board: \"Goat: fish. Hen: cow. Cow: meat pie. Dog: grass.\" Pupils put it right and laugh. Then ask: \"And why can a cow live on grass, but a hen cannot?\"",
+   "presentation": "Step 1: Different stomachs. Cattle, sheep and goats have a stomach with four parts and chew their food twice. They can live mainly on grass, leaves and hay. Hens and pigs have a simple stomach. They need food that is easy to digest: grain, cakes from groundnut or soya, kitchen leftovers. Rabbits eat grass and leaves, but also some dry feed. Catfish eat small animals in the water and dry feed.\n\nStep 2: What food does. Put the samples on the table and sort them.\nFood for strength: maize, guinea corn, cassava peel (dried).\nFood for growth, eggs and milk: beans, groundnut cake, soya, fish meal.\nFood for bones and eggshells: crushed shells, bone meal, salt in small amounts.\nFood for health: green leaves.\nWater: the most important of all.\nA hen that gets only maize is full, but lays few eggs. Let pupils say why. (It lacks food for growth and eggs.)\n\nStep 3: Rules for feeding. Draw Figure 1 on the board. In the wrong picture the feed lies on the ground, mixed with dung, and a hen stands in it. In the right one it lies in a long, narrow trough with a rail, at the height of the hen's back, and clean water stands beside it. Feed at the same time every day, morning and evening. Take old, wet feed away. Never give mouldy feed. Change to a new feed slowly, over some days. Cut grass must not come from places with poison or rubbish; plastic bags in the grass can kill a goat or cow, because the bag blocks the stomach.\n\nStep 4: A little cheap feed. Many farms use what is left over: dried yam peels, bean husks, maize stalks, groundnut leaves. This saves money, and nothing is wasted. Fresh cassava peels must be dried or soaked first because of their poison. In the dry season grass is short, so clever farmers cut it in the rains, dry it and store it as hay.\n\nStep 5: Work it out. \"One laying hen eats about 120 grams of feed a day. How much do 50 hens eat?\" 50 × 120 = 6,000 grams = 6 kilograms. \"A bag holds 25 kilograms. For how many full days is it enough?\" 25 ÷ 6 = 4 remainder 1, so for 4 full days. \"How many bags do we need for 30 days?\" 30 × 6 = 180 kg, 180 ÷ 25 = 7 remainder 5, so we must buy 8 bags. Wash hands after touching feed.\n\nBoard summary:\nFeeding farm animals\nCattle, sheep, goats: grass, leaves, hay (stomach with four parts)\nRabbits: grass, leaves and some dry feed\nHens and pigs: grain, cakes, leftovers (simple stomach)\nCatfish: small water animals and dry feed\nFor strength: maize, guinea corn\nFor growth, eggs and milk: groundnut cake, soya, fish meal\nFor bones and shells: crushed shells, bone meal, a little salt\nFor health: green leaves\nRules: same time every day, clean trough, fresh water, no mouldy feed, no plastic in the grass\nOne hen: about 120 g a day\n50 hens: 50 × 120 g = 6,000 g = 6 kg a day\n30 days: 180 kg, that is 8 bags of 25 kg",
+   "evaluation": "1. Name the main food of cattle and of hens.\n2. Why can a goat live on grass?\n3. Which food helps a hen to make strong eggshells?\n4. Give two mistakes in the feeding of hens.\n5. Why are plastic bags dangerous for goats?\n6. 20 hens eat 120 grams each a day. How many kilograms is this in 10 days?\nAnswers:\n1. Cattle: grass, leaves and hay. Hens: grain and cakes (mixed feed).\n2. Its stomach has four parts, and it chews its food twice.\n3. Crushed shells or bone meal.\n4. For example: feed on the dirty floor, mouldy feed, only maize, no water.\n5. The bag blocks the stomach, and the goat dies.\n6. 20 × 120 = 2,400 g a day, 10 × 2,400 = 24,000 g = 24 kg.",
+   "conclusion": "Pupils draw a card with an animal and choose the right tins of samples for its plate. The class checks the plate.",
+   "assignment": "1. Write a one-day menu for a goat and for a hen.\n2. Which leftovers in your kitchen could be animal feed, and for which animal?\n3. 30 hens eat 120 g each a day. For how many full days is a bag of 25 kg enough?\nAnswers:\n3. 30 × 120 g = 3,600 g = 3.6 kg a day. 6 × 3.6 = 21.6 kg, 7 × 3.6 = 25.2 kg is too much, so for 6 full days.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Feeding hens: wrong and right",
+     "alt": "Left, wrong: the hen stands in feed that lies on the ground with dung, beside dirty water. Right: the feed lies in a trough on legs with a rail, and clean water stands on a flat stone."
+    }
+   ]
+  },
+  {
+   "id": "p5-agricultural-science-3-04",
+   "term": 3,
+   "week": 4,
+   "topic": "Rearing of Farm Animals",
+   "subtopic": "Daily care: clean water, clean pens",
+   "minutes": 40,
+   "covers": [
+    "Rearing of Farm Animal"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. put the daily jobs with animals in a good order.\n2. clean a drinker and a pen in the right way.\n3. make a duty list for a week.",
+   "materials": "A dirty and a clean bowl; brush or a bundle of grass, soap, water, a broom, a shovel, a basket; paper for the duty list; soap for the hands.",
+   "previous_knowledge": "Pupils know how animals are housed and fed.",
+   "introduction": "Pour water into the dirty bowl, with a leaf and some soil in it, and set it beside a clean bowl of water. \"Which one would you drink from?\" All point to the clean one. \"Hens cannot point. They drink the dirty water and fall ill.\"",
+   "presentation": "Step 1: Dirt makes ill. In dung and dirty water live germs and the eggs of worms. Flies sit on them and carry them to food. When dung gets wet, it gives off a sharp smell, which burns eyes and lungs. So half of animal care is cleaning. \"What does a farmer do more often, cleaning or giving medicine?\" (On a good farm: cleaning.)\n\nStep 2: The order of the morning. Pupils arrange the jobs and give reasons. Then draw Figure 1 on the board.\n1. Look: Are all there? Does one stand alone, hang its head or not come to eat? We look first, because sick animals hide it when they are disturbed.\n2. Wash the drinkers and fill in fresh water.\n3. Clean the trough and feed.\n4. Take out dung and wet litter.\n5. Collect eggs or milk with clean hands.\n6. Write down what was seen.\nIn the evening: water, feed, count the animals, close the door.\n\nStep 3: Clean a drinker. Show it with the dirty bowl. Pour the old water on the compost or a flower bed. Rub the bowl with brush and a little soap. Rinse two times. Fill it with water that people could drink too. Set it on a flat stone, so that hens do not kick dirt into it, and in the shade, so that it stays cool. Two pupils repeat it.\n\nStep 4: Clean a pen. Move the animals to another place first. Wear shoes. Scrape and shovel the dung into the basket and bring it to the compost heap, at least 10 metres from the well. Sweep. Wash hard floors and let them dry before the animals return. Put in fresh, dry litter or grass. Litter in a hen house may stay for months, if it is dry and is turned every week; wet places are taken out at once. Wear a cloth over nose and mouth when it is dusty. Wash hands, arms and shoes at the end.\n\nStep 5: The duty list. Six pupils look after four rabbits from Monday to Saturday, two pupils a day. \"How often is each pupil on duty?\" 6 days × 2 pupils = 12 duties, 12 ÷ 6 = 2 times each. \"Who comes on Sunday?\" The class finds a fair answer and writes the list, with names, days and a column for a tick.\n\nBoard summary:\nDaily care of animals\nDirt and dirty water carry germs and worm eggs.\nIn the morning:\n1. look at every animal\n2. wash the drinkers, give fresh water\n3. clean the trough and feed\n4. take out dung and wet litter\n5. collect eggs or milk with clean hands\n6. write down what you saw\nIn the evening: water, feed, count, close the door\nCleaning a pen: animals out, scrape, shovel, sweep, wash, let it dry, fresh litter, animals in\nDung goes to the compost, at least 10 m from the well.\nWear shoes. Wash hands, arms and shoes.\nDuty list: 6 days × 2 = 12 duties, 12 ÷ 6 pupils = 2 times each",
+   "evaluation": "1. Why does dirty water make animals ill?\n2. What is the first job in the morning, and why?\n3. Put in order: fresh litter, animals out, sweep, let the floor dry.\n4. Where does the dung go?\n5. Write two jobs of the evening.\n6. Two pupils are on duty every morning and two every evening, for 7 days. How many turns must be shared out?\nAnswers:\n1. It has germs and eggs of worms in it.\n2. Look at every animal, to see at once if one is sick or missing.\n3. Animals out, sweep, let the floor dry, fresh litter.\n4. To the compost heap, at least 10 metres from the well.\n5. Any two: water, feed, count, close the door.\n6. 7 × 2 × 2 = 28 turns.",
+   "conclusion": "One pupil leaves the room while the class hides a mistake in the drawn morning plan, for example \"feed\" before \"look\". The pupil comes back and finds it. Repeat once.",
+   "assignment": "1. Draw a clock for the morning and one for the evening and write a job with animals beside each.\n2. Look at the drinker of an animal near you. Is it clean, in the shade, full? Write what you would do.\n3. Four children share the care of goats for 28 days, one child a day. How often is each child on duty?\nAnswers:\n3. 28 ÷ 4 = 7 times.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "The morning with farm animals",
+     "alt": "Six steps from top to bottom: look at every animal; wash drinkers and give fresh water; clean the trough and feed; take out dung and wet litter; collect eggs or milk; write it down."
+    }
+   ]
+  },
+  {
+   "id": "p5-agricultural-science-3-05",
+   "term": 3,
+   "week": 5,
+   "topic": "Rearing of Farm Animals",
+   "subtopic": "Chickens for eggs and for meat",
+   "minutes": 40,
+   "covers": [
+    "Rearing of Farm Animal"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. explain the difference between layers and broilers.\n2. describe how day-old chicks are looked after.\n3. follow the life of a layer from chick to eggs.",
+   "materials": "An egg, some feathers; a carton, dry shavings, a small bowl and a lamp or its picture for a model of the chick house; a ruler.",
+   "previous_knowledge": "Pupils know houses, feeding and daily care of animals.",
+   "introduction": "Ask the old question: \"Which came first, the hen or the egg?\" Let two pupils argue for one minute. Then say: \"On a modern farm neither. First came a box with fifty chicks, one day old, that cry for warmth.\"",
+   "presentation": "Step 1: Two kinds of chickens. Local hens run about, find much of their own food and lay a small number of eggs. On poultry farms there are special kinds. Layers are light hens kept for eggs. Broilers grow fast and are kept for meat; they are ready for the pot after about 6 to 8 weeks. Male chickens are cocks. A hen lays eggs without a cock too, but no chick grows in these eggs.\n\nStep 2: From egg to chick. If a cock is there, a chick can grow in the egg. The hen sits on her eggs and keeps them warm for 21 days, then the chicks break the shell. On big farms a warm box, the incubator, does the work of the hen. Ask, \"The hen begins to sit on 3 March. When do the chicks hatch?\" 3 + 21 = 24, so about 24 March.\n\nStep 3: A nursery for chicks. Day-old chicks have soft down and no real feathers. Without a mother they need heat for about the first three to four weeks. This care is called brooding. Build the model: a round fence of cardboard, so that no chick is crushed in a corner; dry shavings; a safe lamp or heater above the ground, watched by an adult; low bowls with water and chick feed. Look at the chicks: if they crowd under the lamp, they are cold; if they lie far from it with open beaks, they are too hot; if they are spread evenly, all is well. Lamps and litter can start a fire, so the lamp must hang firmly.\n\nStep 4: The life of a layer. Draw Figure 1 on the board. Follow the line: day 1 chick; until about week 4 warmth; then a growing hen, the pullet, gets growers' feed; from about week 18 to 22 the first small eggs come. A good layer then gives five to six eggs a week for about a year. During the life the hens get vaccines, above all against Newcastle disease, which can kill a whole flock. Hens need long light, calm and clean water. A hen without water for a day lays less for many days.\n\nStep 5: Work it out. \"Aunty Bose has 40 layers. Today she collected 32 eggs. How many hens did not lay?\" 40 - 32 = 8. \"32 of 40, what fraction is this?\" 32/40 = 4/5. \"She puts eggs into crates of 30. In a week she gets 210 eggs. How many crates?\" 210 ÷ 30 = 7 crates.\n\nBoard summary:\nChickens\nLayers: light hens kept for eggs\nBroilers: grow fast, kept for meat, ready after about 6 to 8 weeks\nAn egg needs 21 days of warmth until the chick hatches.\nBrooding: keeping young chicks warm for about 3 to 4 weeks\nChicks crowd under the lamp: too cold. Far from it, beaks open: too hot. Spread evenly: right.\nLife of a layer: chick, pullet, first eggs at about week 18 to 22, then five to six eggs a week for about a year\nVaccine against Newcastle disease\nHens need calm, light, clean water and the right feed.\n210 eggs ÷ 30 = 7 crates",
+   "evaluation": "1. What is the difference between a layer and a broiler?\n2. How many days does it take until a chick hatches?\n3. What is brooding?\n4. Chicks crowd under the lamp. What does this tell the farmer?\n5. At about what age does a layer give her first eggs?\n6. A farm collects 270 eggs. How many crates of 30 can be filled?\nAnswers:\n1. Layers are kept for eggs; broilers grow fast and are kept for meat.\n2. 21 days.\n3. Keeping young chicks warm in their first weeks.\n4. They are too cold.\n5. At about 18 to 22 weeks.\n6. 270 ÷ 30 = 9 crates.",
+   "conclusion": "Pupils play the chicks: \"cold\", \"too hot\", \"just right\", and move round a pupil who is the lamp. The class calls out what the farmer must do.",
+   "assignment": "1. Draw the chick house with fence, lamp, feeder and drinker.\n2. Ask at the market or at home: How many eggs are in one crate, and what does a crate cost now?\n3. A hen begins to sit on her eggs on 8 June. On which date will the chicks hatch?\nAnswers:\n3. 8 + 21 = 29, about 29 June.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "The life of a layer",
+     "alt": "A line with the age in weeks. Weeks 0 to 4: chick that needs warmth. Weeks 4 to about 20: pullet that grows. From about week 20 for about a year: layer with five to six eggs a week."
+    }
+   ]
+  },
+  {
+   "id": "p5-agricultural-science-3-06",
+   "term": 3,
+   "week": 6,
+   "topic": "Rearing of Farm Animals",
+   "subtopic": "Goats and sheep",
+   "minutes": 40,
+   "covers": [
+    "Rearing of Farm Animal"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. tell a goat from a sheep by four marks.\n2. describe the care of goats and sheep from birth to sale.\n3. work out how a small flock grows.",
+   "materials": "Pictures or a visit to a goat or sheep of a neighbour; a rope; green leaves and dry grass; a calendar.",
+   "previous_knowledge": "Pupils know the goat house and what goats eat.",
+   "introduction": "Two voices behind the door: one pupil calls \"meh-eh-eh\", another \"baa-aa-aa\". The class guesses goat or sheep. \"If they could not speak, how would you know them?\"",
+   "presentation": "Step 1: Goat or sheep? Draw Figure 1 on the board and compare.\nGoat: the tail stands up; many have a beard; straight hair; it likes leaves of bushes and climbs up on its hind legs.\nSheep: the tail hangs down; no beard, but some rams have long hair at the neck; it likes short grass and stays close to the others.\nLearn the names: male goat buck, female doe, young kid. Male sheep ram, female ewe, young lamb. Both give meat, skin and dung. Some give milk. Families sell them when they need school fees, and many people buy rams or goats for feasts and weddings.\n\nStep 2: Three ways of keeping them. They run free (cheap, but they eat crops and are stolen or hit by cars). They are tied to a post with a rope (safe for crops, but they must get water and shade, and the place must change every day, for the rope can get tangled). They live in a pen, and food is carried to them: more work, but healthy animals and dung for the farm. Pupils discuss which is best in a town.\n\nStep 3: From birth to sale. A doe or ewe carries her young for about 5 months and often has two. The kid stands up soon after birth. It must drink the first yellow milk of its mother within the first hours, for this milk protects it from diseases. After about 3 months it can live without milk. Put a clean, dry, quiet place ready for the birth and call an adult or the vet, if the mother needs help. Young goats are ready for sale after about 9 to 12 months or later.\n\nStep 4: Keep them healthy. Give fresh leaves and grass, dried peels, salt to lick and clean water. Do not let them feed on wet grass early in the morning, where many worms wait. Cut hooves that are too long; an adult does this. Ask the vet for the vaccine against PPR, a disease that kills many goats and sheep, and for medicine against worms. A new goat stays apart for two to four weeks before it joins the others.\n\nStep 5: Work it out. \"Malam Sani has 4 does. Each has 2 kids. How many animals are there now?\" 4 × 2 = 8 kids, 4 + 8 = 12 animals. \"Three kids are sold for 25,000 naira each. How much money is this?\" 3 × 25,000 = 75,000 naira. (Example price.) \"A doe is mated on 1 May. When will her kids come?\" Five months later, about the end of September. Whoever touched the animals washes his hands.\n\nBoard summary:\nGoats and sheep\nGoat: tail up, often a beard, likes leaves of bushes. Buck, doe, kid\nSheep: tail down, no beard, likes short grass. Ram, ewe, lamb\nWays of keeping: running free, tied to a post, in a pen\nIn a pen they are safest, but food must be brought.\nThey carry their young for about 5 months and often have two.\nThe first milk protects the young from diseases.\nHealth: clean water, no wet grass early in the morning, vaccine against PPR, medicine against worms, new animals stay apart for 2 to 4 weeks\n4 does with 2 kids each: 4 × 2 = 8 kids, 4 + 8 = 12 animals",
+   "evaluation": "1. Give two marks by which you know a goat from a sheep.\n2. What are the female and the young of the goat called?\n3. Give one bad side of letting goats run free.\n4. For about how many months does a ewe carry her lamb?\n5. Why must a kid drink the first milk soon?\n6. A family has 6 ewes. Four have 2 lambs each and two have 1 lamb each. How many lambs are there?\nAnswers:\n1. For example: the tail of the goat stands up and that of the sheep hangs down; many goats have a beard.\n2. Doe and kid.\n3. Any one: they eat crops, are stolen, are hit by cars.\n4. For about 5 months.\n5. It protects the kid from diseases.\n6. 4 × 2 + 2 × 1 = 8 + 2 = 10 lambs.",
+   "conclusion": "Read sentences with a gap: \"The young of a sheep is a ...\" \"The tail of a goat stands ...\" Pupils write the word on their palm with a finger and call it together.",
+   "assignment": "1. Draw a goat and a sheep and mark three differences.\n2. Write the good and the bad side of tying a goat to a post.\n3. A flock has 5 does. Each has 2 kids, and one kid dies. How many animals are there now?\nAnswers:\n3. 5 × 2 = 10 kids, 10 - 1 = 9, 5 + 9 = 14 animals.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Goat and sheep",
+     "alt": "A goat with its tail up and a beard, and a sheep with its tail down, thick round coat and no beard."
+    }
+   ],
+   "care": "Read this first: animals can bite, kick or carry germs. Pupils watch calmly from a safe distance, touch an animal only when the keeper allows it, and wash their hands with soap afterwards."
+  },
+  {
+   "id": "p5-agricultural-science-3-07",
+   "term": 3,
+   "week": 7,
+   "topic": "Rearing of Farm Animals",
+   "subtopic": "Rabbits: small animals, quick gain",
+   "minutes": 40,
+   "covers": [
+    "Rearing of Farm Animal"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. give four reasons why rabbits suit a small home or school.\n2. label a rabbit hutch.\n3. describe care of the mother and her young ones.",
+   "materials": "Green leaves safe for rabbits (grass, sweet potato leaves, carrot tops), some dry grass; a carton as a model hutch, sticks; a calendar; if possible a rabbit brought by its owner.",
+   "previous_knowledge": "Pupils know about animal houses, feeding and daily cleaning.",
+   "introduction": "A riddle: \"I have ears like spoons and a nose that never rests. I make no noise, and I turn grass into meat. My house has legs, but it cannot walk.\" Pupils guess the animal and its house.",
+   "presentation": "Step 1: Why rabbits? Collect with the class: they need little space and little money to start; they are quiet; they eat leaves that cost nothing; they have many young ones; their meat is tender, their dung is good manure and the skin can be used. Problems: they cannot bear great heat, wet or draught, and they fall ill quickly if the hutch is dirty.\n\nStep 2: The hutch. Draw Figure 1 on the board. Name the parts: legs that keep the box about 1 metre above the ground, safe from dogs, snakes and damp; a wire floor, so that dung and urine fall through; a door of wire for air and light; a roof; a closed corner for shade and sleep; a feeder, a heavy drinker that cannot be tipped over, and a rack for grass. Each grown rabbit has its own room, because two males fight and bite each other. The hutch stands in the shade.\n\nStep 3: What to feed. Give fresh green leaves and grass each day, some dry feed and hay, and clean water all the time. Let wet leaves wilt and dry a little first, since much wet green food gives them belly pain. Do not give leaves of Irish potato, tomato or plants that you do not know. Their front teeth never stop growing, so they need hard things to bite, such as a clean piece of wood.\n\nStep 4: Mother and young. The male is called a buck, the female a doe and a young one a kit. The doe carries her young for about 31 days. About the 28th day she gets a nest box with dry grass. She pulls out some of her own soft hair and makes a warm bed. Often 5 to 8 kits are born, blind and without hair. The mother feeds them only once or twice a day, so do not worry. Leave the nest in peace; look into it only for a moment and with clean hands, to take out dead ones. The young open their eyes after about 10 days, leave the nest after about 3 weeks and are taken from the mother after about 6 weeks. At 4 to 5 months they are big enough for the market.\n\nStep 5: Work it out. \"The doe was mated on 1 March. When will the kits be born?\" March has 31 days, so 1 March + 31 days = 1 April. \"When do we put in the nest box?\" 1 March + 28 days = 29 March. \"Three does have 7, 5 and 6 kits. How many kits on average?\" 7 + 5 + 6 = 18, 18 ÷ 3 = 6. Wash hands after work with rabbits.\n\nBoard summary:\nRabbits\nGood for small places: little space, little money, eat leaves, quiet, many young ones, good manure\nHutch: legs, wire floor, wire door, roof, closed corner, feeder, heavy drinker, grass rack. It stands in the shade.\nFood: green leaves, grass, hay, some dry feed, clean water. Wilt wet leaves first.\nBuck (male), doe (female), kit (young)\nThe doe carries her young for about 31 days.\nNest box on about the 28th day\nLeave the mother and her nest in peace.\nMated on 1 March, nest box on 29 March, kits on 1 April\n18 kits ÷ 3 does = 6 on average",
+   "evaluation": "1. Give three reasons for keeping rabbits.\n2. Why has the hutch a wire floor?\n3. Why must two male rabbits not live in one room?\n4. For how many days does a doe carry her young?\n5. What is the nest box for?\n6. Two does have 8 and 6 kits; 3 kits die. How many are left?\nAnswers:\n1. Any three: little space, little money, eat leaves, quiet, many young, good manure, tender meat.\n2. Dung and urine fall through, and the hutch stays clean and dry.\n3. They fight and bite each other.\n4. For about 31 days.\n5. The kits are born in it and lie warm and safe.\n6. 8 + 6 = 14, 14 - 3 = 11 kits.",
+   "conclusion": "Pupils stand round the model hutch. One takes a part away, and the others say what trouble the rabbit has now.",
+   "assignment": "1. Draw a hutch from the front and label five parts.\n2. Make a list of ten plants near your home. Ask an adult or a rabbit keeper which of them rabbits may eat.\n3. A doe is mated on 1 July. July has 31 days. When will her kits be born, and when does she get the nest box?\nAnswers:\n3. Kits about 1 August, nest box about 29 July.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "A rabbit hutch",
+     "alt": "A box on legs about 1 metre above the ground, with a roof, a wire door, a wire floor through which dung falls, a closed corner for sleep, a heavy drinker and a rack with grass. A rabbit sits inside."
+    }
+   ],
+   "care": "Read this first: rabbits scratch and bite when they are afraid, and never lift one by its ears. An adult who knows the animal holds it. Some pupils must not eat certain meats; speak about this with respect."
+  },
+  {
+   "id": "p5-agricultural-science-3-08",
+   "term": 3,
+   "week": 8,
+   "topic": "Rearing of Farm Animals",
+   "subtopic": "Catfish in a tank",
+   "minutes": 40,
+   "covers": [
+    "Rearing of Farm Animal"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. explain what fish farming is and why catfish suit it.\n2. describe the care of catfish in a tank.\n3. state four safety rules for ponds and tanks.",
+   "materials": "A clear bowl or bottle with clean water and one with cloudy green or dirty water; a drinking straw; a picture of a catfish; a stick marked in centimetres.",
+   "previous_knowledge": "Pupils know the needs of farm animals: food, clean water, space, health care.",
+   "introduction": "Blow with a straw into a glass of water. \"We breathe air with our lungs. Where does a fish get its air?\" Pupils guess. Say that a little air is mixed into the water, and fish take it out with their gills. \"So what happens to fifty fish in dirty, stale water?\"",
+   "presentation": "Step 1: Fish farming. Keeping and feeding fish in ponds, tanks or cages until they are big enough to sell is fish farming. Fishers catch wild fish; a fish farmer rears them. Fish give much good food for the body, and they grow on little land. In Nigeria catfish and tilapia are kept most.\n\nStep 2: Why catfish? It has a smooth skin without scales, and long feelers at the mouth, called barbels, with which it finds food in the dark. It grows fast, can live close together with others and can even breathe a little air from above, when the water has little oxygen. Buyers like it for pepper soup and smoked.\n\nStep 3: The tank. Draw Figure 1 on the board. A tank may be made of blocks, plastic or strong canvas. The water is about 1 metre deep. An inlet pipe brings clean water. At the lowest point there is an outlet for dirty water. An overflow pipe with a net stops the tank from running over. A net or cover keeps birds, frogs and children out, and fish in, because catfish jump and creep. Shade over a part of the tank keeps the water cool.\n\nStep 4: Daily care. Bring young fish, called fingerlings, in a bag with their own water. Let the bag float in the tank for some minutes, so that they get used to the new temperature. Feed two times a day, only as much as they eat in about 15 minutes. Feed that is left rots and spoils the water. Look at the water: smell, dark colour and fish that hang at the top and gulp air are danger signs. Then stop feeding and change a part of the water. Sort the fish by size every few weeks, for big catfish eat small ones. After about 5 to 6 months many weigh about 1 kilogram and can be sold.\n\nStep 5: Safety. Nobody goes to a tank or pond alone, and small children never. The cover stays closed. No electric cable lies near water. Do not climb on the wall. If somebody falls in, shout for help and reach out a pole or rope; do not jump in after him. Wash hands after touching fish or its water.\n\nStep 6: Work it out. \"Mr Peter puts 200 fingerlings into his tank. At harvest there are 180. How many did he lose?\" 200 - 180 = 20. \"Each of the 180 weighs about 1 kilogram, and he sells 1 kilogram for 3,000 naira. What does he get?\" 180 × 3,000 = 540,000 naira. (Example price.) \"Is this all gain?\" No. He must first pay for fingerlings, feed and water.\n\nBoard summary:\nCatfish in a tank\nFish farming: keeping and feeding fish in ponds or tanks until they can be sold\nCatfish: smooth skin, long barbels, grows fast, can breathe some air from above\nTank: water about 1 m deep, inlet, outlet at the lowest point, overflow with net, cover, shade\nCare: feed two times a day, only what they eat in about 15 minutes; change dirty water; sort by size\nDanger signs: bad smell, dark water, fish gulp air at the top\nReady after about 5 to 6 months, about 1 kg\nSafety: never go alone, keep the cover closed, no cable near water, reach out a pole and shout for help\n200 - 180 = 20 fish lost",
+   "evaluation": "1. What is fish farming?\n2. How do you know a catfish? Give two marks.\n3. Why must feed not be left over in the water?\n4. What do you do when the fish hang at the top and gulp air?\n5. Why are the fish sorted by size?\n6. Write two safety rules for a fish tank.\nAnswers:\n1. Keeping and feeding fish in ponds or tanks until they are big enough to sell.\n2. Smooth skin without scales and long barbels at the mouth.\n3. It rots and spoils the water.\n4. Stop feeding and change a part of the water.\n5. Big catfish eat small ones.\n6. Any two: never go alone, keep the cover closed, no cable near water, do not climb on the wall.",
+   "conclusion": "Each pupil gives the parts of the tank one sentence: \"I am the outlet, I ...\" The class names the part that would be missed first.",
+   "assignment": "1. Draw the tank and label inlet, outlet, overflow, cover and water.\n2. Ask in the market which fish are farmed and which come from rivers or the sea.\n3. 150 fingerlings are put into a tank and 12 die. How many fish are left? What do they earn at 3,000 naira each?\nAnswers:\n3. 150 - 12 = 138 fish; 138 × 3,000 = 414,000 naira.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Section through a tank for catfish",
+     "alt": "A tank with water about 1 metre deep and four catfish. An inlet pipe brings clean water, an outlet pipe leaves at the lowest point of the sloping floor, an overflow with a net lies at the height of the water, and a net covers the tank."
+    }
+   ],
+   "care": "Read this first: Do not take the class to an open pond or tank without enough adults. Water at a depth of 1 metre can drown a child."
+  },
+  {
+   "id": "p5-agricultural-science-3-09",
+   "term": 3,
+   "week": 9,
+   "topic": "Rearing of Farm Animals",
+   "subtopic": "Healthy or sick?",
+   "minutes": 40,
+   "covers": [
+    "Rearing of Farm Animal"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. tell a healthy animal from a sick one by six signs.\n2. name two outside and one inside parasite and the harm they do.\n3. say what to do when an animal is sick or dead.",
+   "materials": "A drawing of a goat on the board; a comb or brush; paper slips with signs; soap and water.",
+   "previous_knowledge": "Pupils know the daily look at the animals and how dirt carries germs.",
+   "introduction": "Play the vet. A pupil comes in as a goat: head down, slow, turning away from the food. \"I cannot speak. Doctor, what do you see?\" Pupils name each sign. Then the healthy goat comes in, jumps about and eats.",
+   "presentation": "Step 1: Look from head to tail. Draw Figure 1 on the board. Go from number to number and compare.\n1. Eyes: bright and open; sick: dull, red or running.\n2. Nose and mouth: clean, normal breath; sick: slime, cough, foam.\n3. Coat: smooth and shiny; sick: rough, hair falls out.\n4. Belly and appetite: eats and chews well; sick: does not eat, big hard belly.\n5. Dung: goat dung is small dry balls; sick: watery or with blood.\n6. Legs: stands and walks well; sick: limps, lies all the time.\nAlso look at the herd: a sick animal often stands alone.\n\nStep 2: Small thieves on and in the body. A parasite lives on or in another living thing and feeds from it. Outside parasites are ticks, lice, fleas and mites. Ticks suck blood and carry diseases. Mites cause mange: the skin itches and hair falls out. Inside parasites are worms in the gut and liver flukes. They take the food, so the animal eats and still stays thin. Help: clean pens, looking through the coat, dips or medicine from the vet, no feeding on wet grass early in the morning.\n\nStep 3: What to do. Tell the steps in order and let groups repeat them.\nFirst, take the sick animal away from the others to a dry, shady place with water. This is isolation.\nSecond, tell the owner or an adult and call the vet or an animal health worker. Say what you saw and since when.\nThird, clean the pen and wash your hands.\nFourth, give only medicine that the vet has named, and only as much as he said. Some medicine stays in meat, milk and eggs. The vet says how many days we must wait before we use them again.\n\nStep 4: Sick animals and people. Some diseases go from animals to people, for example rabies from dogs, bird flu and worms. Therefore pupils do not touch sick or dead animals, not even a dead bird on the path. Never eat an animal that was found dead. Adults bury it deep with gloves, away from water, and tell the vet if many die. If a dog bites you, wash the wound at once for 15 minutes with soap and running water, and go to the clinic the same day.\n\nStep 5: Prevention is cheap. \"A vaccine for a goat costs 500 naira. A sick goat costs 6,000 naira for treatment. How many goats can be vaccinated for the price of one treatment?\" 6,000 ÷ 500 = 12 goats. (Example prices.)\n\nBoard summary:\nHealthy or sick?\nHealthy: bright eyes, clean nose, smooth coat, eats well, normal dung, walks well\nSick: dull or red eyes, slime or cough, rough coat, does not eat, watery dung, limps, stands alone\nParasites live on or in another living thing and feed from it.\nOutside: ticks, lice, fleas, mites. Inside: worms\nWhen an animal is sick:\n1. take it away from the others (isolation)\n2. tell an adult and call the vet\n3. clean the pen, wash your hands\n4. give only the medicine that the vet names\nDo not touch sick or dead animals. Never eat an animal that was found dead.\nDog bite: wash 15 minutes with soap and running water, go to the clinic the same day.\n6,000 ÷ 500 = 12 goats",
+   "evaluation": "1. Give four signs of a sick goat.\n2. What is a parasite?\n3. Name two outside parasites.\n4. Why does an animal with worms stay thin although it eats?\n5. What is the first thing to do with a sick animal?\n6. Why must nobody eat an animal that was found dead?\nAnswers:\n1. Any four: dull eyes, running nose, cough, rough coat, does not eat, watery dung, limps, stands alone.\n2. A living thing that lives on or in another one and feeds from it.\n3. Any two: ticks, lice, fleas, mites.\n4. The worms take a part of its food.\n5. Take it away from the others.\n6. It may have died of a disease that makes people ill.",
+   "conclusion": "Pupils draw a slip with a sign, read it aloud and go to the \"healthy\" or the \"sick\" corner. Two pupils then tell the vet by \"telephone\" what they saw.",
+   "assignment": "1. Draw a healthy and a sick hen and write three signs beside each.\n2. Watch an animal near your home for five minutes from a safe distance. Tick the six signs.\n3. A farmer finds two dead hens in the morning. Write three things that he should do, and one thing he must not do.\nAnswers:\n3. Do: take the others away and look at them, call the vet, bury the dead ones deep with gloves, clean the house, wash hands. Not: eat or sell the dead hens.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Look at the goat from head to tail",
+     "alt": "A goat from the side with six numbers: 1 eyes, 2 nose and mouth, 3 coat, 4 belly, 5 dung, 6 legs."
+    }
+   ],
+   "care": "Read this first: Pupils must not touch sick or dead animals. After a dog bite, wash the wound for 15 minutes with soap and running water and bring the child to a clinic the same day."
+  },
+  {
+   "id": "p5-agricultural-science-3-10",
+   "term": 3,
+   "week": 10,
+   "topic": "Rearing of Farm Animals",
+   "subtopic": "Eggs, milk and manure: collecting what animals give",
+   "minutes": 40,
+   "covers": [
+    "Rearing of Farm Animal"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. collect and store eggs in the right way.\n2. do the water test for old and fresh eggs.\n3. explain how milk is kept clean and safe.\n4. name uses of manure, skins and feathers.",
+   "materials": "Two or three eggs of different age, one of them fresh; a tall glass or clear bowl with water; an egg crate; a clean cloth; soap.",
+   "previous_knowledge": "Pupils know layers, goats, sheep and cattle, and why animals must be clean and healthy.",
+   "introduction": "Put three eggs on the table. \"One is from today, one is some weeks old. I forgot which. I may not break them. Who can find it out?\" Take the ideas (shaking, smelling, looking) and promise a test with water.",
+   "presentation": "Step 1: Collecting eggs. Collect them two to three times a day, so that they do not get dirty, warm or broken. Use a clean basket or crate. Take dirty and cracked eggs out; they are used first and cooked well, or not used if they smell. Do not wash eggs before storing them: water takes off the thin cover that keeps germs out. Wipe them with a dry cloth. Set them in the crate with the pointed end down, in a cool, shady place. Eggs should be used within about two to three weeks.\n\nStep 2: The water test. Draw Figure 1 on the board. In every egg there is a small air space. Water slowly leaves the egg through the shell, and the air space grows. So the egg gets lighter. Lay the eggs gently in the water. A fresh egg lies flat at the bottom. An older one stands up with the round end on top. A very old one floats and is thrown away. Pupils first guess, then watch. The test shows the age. To be sure, break each egg into a cup before you cook it.\n\nStep 3: Milk. In Nigeria much milk comes from the cattle of herding families, for example many Fulani families, and from dairy farms; some comes from goats. Clean milk begins before the milking: wash hands and udder, use a clean bucket with a cover, milk a healthy animal in a clean place. Milk is good food for germs too, so it turns sour quickly in the heat. Boil fresh milk before drinking; this kills dangerous germs. Milk products are butter, yoghurt, cheese (wara) and nono, a sour milk that is eaten with fura.\n\nStep 4: Nothing is thrown away. Ask what is left. Dung feeds the crops, and the crops feed the animals. Skins and hides become shoes, bags and drums. Feathers fill pillows. Horns and hooves become buttons and combs. Bones become bone meal for feed and soil. Pupils name things at home that come from an animal.\n\nStep 5: Work it out. \"Hens lay 48 eggs today; 3 are cracked. How many go to the crate?\" 48 - 3 = 45 eggs. \"One crate holds 30. How many full crates are there, and how many eggs are left?\" 45 ÷ 30 = 1 crate, 15 eggs left. \"A cow gives 2 litres in the morning and 1 litre in the evening. How much is this in 30 days?\" 2 + 1 = 3, 30 × 3 = 90 litres. Wash hands after touching eggs, for the shell may carry germs.\n\nBoard summary:\nWhat animals give us\nEggs: collect them two to three times a day; wipe, do not wash; pointed end down; cool and shady; use within about 2 to 3 weeks.\nWater test: fresh egg lies flat; older egg stands up; very old egg floats (throw it away).\nThe air space in the egg grows with time.\nMilk: clean hands, clean udder, clean covered bucket. Boil fresh milk before drinking.\nFrom milk: butter, yoghurt, wara, nono\nDung: manure. Skins and hides: shoes, bags, drums. Feathers: pillows. Bones: bone meal\n48 - 3 = 45 eggs = 1 crate of 30 and 15 eggs\n(2 + 1) × 30 = 90 litres of milk in 30 days",
+   "evaluation": "1. Why should eggs be collected more than once a day?\n2. Why do we not wash eggs before storing them?\n3. What does a fresh egg do in water, and what does a very old one do?\n4. Why must fresh milk be boiled?\n5. Name one use each of dung, skin and feathers.\n6. A farm has 100 eggs, and 10 are cracked. How many full crates of 30 are there?\nAnswers:\n1. So that they do not get dirty, warm or broken.\n2. Water takes off the thin cover that keeps germs out.\n3. The fresh egg lies flat at the bottom; the very old one floats.\n4. To kill dangerous germs.\n5. Dung: manure. Skin: shoes, bags or drums. Feathers: pillows.\n6. 100 - 10 = 90, 90 ÷ 30 = 3 crates.",
+   "conclusion": "Look back at the year. Each pupil finishes one of the sentences: \"From crops I learnt ...\" or \"From animals I learnt ...\" The class thanks the garden and animal groups for their work.",
+   "assignment": "1. Do the water test with an egg at home with an adult and draw what you see.\n2. Find five things at home that come from animals and write from which animal.\n3. A family gets 6 eggs a day. How many crates of 30 are this in 30 days?\nAnswers:\n3. 30 × 6 = 180 eggs, 180 ÷ 30 = 6 crates.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "The water test for eggs",
+     "alt": "Three glasses of water. A fresh egg lies flat at the bottom, an egg some weeks old stands with the round end up, a very old egg floats. The white air space in the egg is larger in older eggs."
+    }
+   ],
+   "care": "Read this first: Boil milk before anyone drinks it, cook eggs well, and wash hands after touching eggs. Ask whether a pupil is allergic to egg or milk."
+  }
+ ]
+}

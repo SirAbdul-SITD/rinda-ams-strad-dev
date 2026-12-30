@@ -1,0 +1,817 @@
+{
+ "level": "Primary 6",
+ "subject": "Cultural and Creative Arts",
+ "names": [
+  "Cultural and Creative Arts",
+  "Cultural & Creative Arts",
+  "Cultural and Creative Art",
+  "CCA",
+  "C.C.A",
+  "C.C.A.",
+  "Creative Arts",
+  "Creative and Cultural Arts",
+  "Cultural and Creative"
+ ],
+ "notes": [
+  {
+   "id": "p6-cultural-and-creative-arts-1-01",
+   "term": 1,
+   "week": 1,
+   "topic": "Life Drawing",
+   "subtopic": "Drawing a living person in four steps",
+   "minutes": 40,
+   "covers": [
+    "Introduction to life Drawing"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. explain what life drawing is\n2. name the materials for life drawing\n3. draw a standing classmate in four steps, from one line to clothes",
+   "materials": "Pencils (HB or 2B), plain paper or the back of used sheets, an eraser for each group, a hard board or exercise book to lean on, chalk, a chair.",
+   "previous_knowledge": "In Primary 4 and 5 pupils drew objects from observation and learnt about light, shade and different types of drawings.",
+   "introduction": "Ask a pupil to stand in front of the class for ten seconds and then go out. Ask, \"Which foot was in front? Was the head straight? Where were the hands?\" The class will not agree. Call the pupil back and check. Say, \"We look at people all day, but we do not see them well. Today we learn to see.\"",
+   "presentation": "Step 1: What life drawing is. Say, \"Life drawing is drawing a living person who stands, sits or moves before us.\" The person who is drawn is called the model. A stone waits for us, but a living person breathes, gets tired and moves. So we must look sharply and draw quickly. Ask, \"Who uses life drawing at work?\" (Fashion designers, sculptors, makers of cartoons, textbook artists.)\nStep 2: Rules for artist and model. The model is a volunteer, wears normal clothes and rests after three minutes. Nobody laughs at the model or at a drawing. Artists sit in a half circle so that all can see. The model looks at one point on the wall.\nStep 3: Draw Figure 1 on the board, one picture after the other, and say what you do.\n1. The line of the body: one light line from the head to the feet. Is it straight or does it lean?\n2. Ovals: an egg for the head, a big egg for the chest, a smaller one for the hips.\n3. Arms and legs: long thin ovals, with small circles for shoulders, elbows, hips and knees.\n4. Outline: draw round the ovals, add the clothes, then rub out the lines you no longer need.\nRemind pupils, \"The first three steps are light. Only the last step is dark.\"\nStep 4: Two warm-up drawings. A volunteer stands with one hand on the hip. Pupils have one minute for steps 1 and 2 only. Change the model and repeat. Short time teaches the eye to catch the whole person before the buttons.\nStep 5: The main drawing. A new model stands for three minutes, rests one minute and stands again. Pupils make all four steps and fill most of the page. Go round and ask, \"Is the head too big? Does the arm start at the shoulder? Look up more often than you look down.\"\nStep 6: Compare. Pupils lay the drawings on the tables and walk round quietly. Each names one part of a neighbour's drawing that looks alive.\nBoard summary:\nLife drawing is drawing a living person who stands, sits or moves before us.\nThe model is the person who is drawn.\nMaterials: soft pencil, paper, eraser, a board to lean on.\nThe four steps:\n1. One light line for the whole body\n2. Ovals for head, chest and hips\n3. Long ovals for arms and legs, small circles for the joints\n4. Outline and clothes; rub out the extra lines\nRules:\nLook more often at the model than at the paper.\nBegin with light lines.\nRespect the model. Nobody laughs.\nPeople who use life drawing: fashion designers, sculptors, makers of cartoons.\n(Pupils copy the four pictures of Figure 1.)",
+   "evaluation": "1. What is life drawing?\n2. What do we call the person who is drawn?\n3. Why must we draw a living person faster than a stone?\n4. What do we draw in the first step?\n5. Which shape do we use for the head, the chest and the hips?\n6. Name two people who use life drawing in their work.\nAnswers:\n1. Drawing a living person who stands, sits or moves before us\n2. The model\n3. A living person gets tired and moves; a stone does not\n4. One light line for the whole body\n5. An oval, like an egg\n6. Any two: fashion designer, sculptor, maker of cartoons, artist of school books",
+   "conclusion": "Let the class stand up and take the pose of the first model from memory. Is it better remembered now than at the beginning of the lesson? Say, \"Drawing has opened your eyes.\" Collect the drawings; they will be compared with those of week 5.",
+   "assignment": "1. Ask somebody at home to stand still for three minutes. Draw the person in the four steps.\n2. Write the four steps in your own words.\n3. Choose the right word: The (model, artist) stands still and the (model, artist) looks and draws.\nAnswers:\n1. Look for the line, the ovals and the outline\n3. The model stands still and the artist looks and draws.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "From one line to a drawn person",
+     "alt": "Four pictures of the same standing pupil with one hand on the hip. 1: one light line. 2: ovals for head, chest and hips. 3: long ovals for arms and legs with small circles at the joints. 4: outline with clothes."
+    }
+   ],
+   "care": "Read this first: pupils who model are volunteers in normal school clothes. Nobody comments on a body. If a family does not want its child to be drawn or to draw people, let the pupil draw a clothed doll or help with the time."
+  },
+  {
+   "id": "p6-cultural-and-creative-arts-1-02",
+   "term": 1,
+   "week": 2,
+   "topic": "Life Drawing",
+   "subtopic": "Measuring the body in heads",
+   "minutes": 40,
+   "covers": [
+    "Introduction to life Drawing"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. explain the word proportion\n2. measure how many heads tall a person is\n3. calculate the height of a drawn figure from the height of its head\n4. draw a standing person with good proportions",
+   "materials": "Strips of paper about 30 cm long, pencils, rulers, plain paper, chalk; the wall of the classroom.",
+   "previous_knowledge": "Pupils can draw a standing person in four steps and can multiply decimals by whole numbers.",
+   "introduction": "Draw a person on the board with a head as big as the whole body. The class laughs. Ask, \"What is wrong? He has two eyes, two arms and two legs.\" (The sizes do not fit one another.) \"Today we learn a measure that every person carries about: the head.\"",
+   "presentation": "Step 1: Proportion. Write the word. \"Proportion tells how big one part is when we compare it with another part.\" The door is about three times as tall as the desk: that is a proportion. In life drawing we compare all parts with the head.\nStep 2: Measure a classmate. Work in threes. One stands with the back to the wall. The second holds a paper strip beside the head and marks the distance from the top of the head to the chin. That is one head. The third counts how many times the strip goes from the top of the head down to the floor. Do not press the strip into the face. Write the results of all groups on the board. Most pupils of this class will be about six and a half to seven heads tall. Results differ, because people differ, and no result is better than another.\nStep 3: Children and adults. Draw Figure 1. A child of about two years is about 5 heads tall, a pupil of ten about 6 and a half, an adult about 7 and a half. Ask, \"What grows faster after birth, the head or the legs?\" (The legs.) \"If you draw a baby with a small head, it looks like a tiny adult.\"\nStep 4: Where are the parts? Let pupils test on their own bodies, standing. The elbow reaches about the waist. The fingertips reach about the middle of the thigh. The legs begin at about half of the height.\nStep 5: Calculate before you draw. Example 1: I want to draw an adult. My head is 2 cm high. Height = 2 cm x 7.5 = 15 cm. Example 2: a pupil of 6.5 heads with a head of 3 cm: 3 cm x 6.5 = 19.5 cm. Example 3: the paper has room for 26 cm and the pupil is 6.5 heads tall. Head = 26 cm ÷ 6.5 = 4 cm.\nStep 6: Draw. Pupils rule 7 light lines, 3 cm apart, across the page, put the head between the first two lines, the hips a little below the middle of the figure and the feet half a space below the last line. Then they draw a pupil with the four steps of last week.\nBoard summary:\nProportion tells how big one part is when we compare it with another part.\nOne head = the distance from the top of the head to the chin.\nHeight of people (about):\nchild of two years: 5 heads\npupil of ten years: 6 and a half heads\nadult: 7 and a half heads\nThe elbow reaches about the waist.\nThe fingertips reach about the middle of the thigh.\nThe legs begin at about half of the height.\nHeight of the drawing = height of the head x number of heads\nExample: 2 cm x 7.5 = 15 cm\nPeople differ. All bodies are good bodies.\n(Pupils copy Figure 1.)",
+   "evaluation": "1. What does proportion tell us?\n2. From where to where do we measure one head?\n3. About how many heads tall is an adult?\n4. The head of a drawn adult is 4 cm high. How tall is the figure?\n5. Down to where do the fingertips of a standing person reach?\n6. Why does a small child look wrong when we draw it with a small head?\nAnswers:\n1. How big one part is when we compare it with another part\n2. From the top of the head to the chin\n3. About 7 and a half\n4. 4 cm x 7.5 = 30 cm\n5. About the middle of the thigh\n6. The head of a small child is big compared with its body",
+   "conclusion": "Say a height and let pupils answer quickly: \"Five heads!\" (a small child) \"Seven and a half!\" (an adult). Look once more at the funny person from the beginning and let the class say in one sentence what must be changed: the body must be longer, about seven heads.",
+   "assignment": "1. Measure somebody at home in heads with a paper strip. Write the result.\n2. A drawn pupil is 6.5 heads tall. The head is 2 cm. How tall is the drawing?\n3. There is room for 30 cm on the paper. How high is the head of an adult of 7.5 heads?\n4. Draw an adult and a small child side by side with the right number of heads.\nAnswers:\n2. 2 cm x 6.5 = 13 cm\n3. 30 cm ÷ 7.5 = 4 cm\n4. The child has about 5 heads, the adult about 7 and a half",
+   "figures": [
+    {
+     "n": 1,
+     "title": "How many heads tall?",
+     "alt": "A child of two years is 5 heads tall, a pupil of ten years 6 and a half heads and an adult 7 and a half heads. Broken lines mark every head."
+    }
+   ],
+   "care": "Read this first: pupils of one age differ much in height. Give no names to the results, make no list of tall and short, and let nobody be measured who does not want it. Measure beside the body, not on it."
+  },
+  {
+   "id": "p6-cultural-and-creative-arts-1-03",
+   "term": 1,
+   "week": 3,
+   "topic": "Life Drawing",
+   "subtopic": "The head and the face",
+   "minutes": 40,
+   "covers": [
+    "Introduction to life Drawing"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. place eyes, nose, mouth and ears on an oval with the help of light lines\n2. draw the face of a classmate\n3. show two feelings by changing eyebrows and mouth",
+   "materials": "Plain paper, pencils, erasers, rulers; a small mirror if there is one; chalk.",
+   "previous_knowledge": "Pupils know proportion and measure the body in heads.",
+   "introduction": "Say, \"Put one finger on the top of your head and one finger of the other hand under your chin. Now where are your eyes: nearer to the top, nearer to the chin, or in the middle?\" Let the class vote. Most will say nearer to the top. \"Let us measure and see who is right.\"",
+   "presentation": "Step 1: Test it. Partners hold a pencil upright beside the face, not touching it, and compare the distance from the top of the head to the eyes with the distance from the eyes to the chin. They are about equal. The eyes are in the middle of the head! We think they are higher because the hair hides a part of the head.\nStep 2: The guide lines. Draw Figure 1 slowly.\n1. An egg with the narrow end down.\n2. A light upright line through the middle and a light line across the middle: the eye line.\n3. Halfway between the eye line and the chin: the bottom of the nose.\n4. A little less than halfway from the nose to the chin: the mouth line.\n5. The ears lie between the eyes and the bottom of the nose.\nBetween the two eyes there is room for one more eye. Below the ears comes the neck. It is thick, not a stick.\nStep 3: Shapes of the parts. An eye looks like a leaf with a circle in it; the upper lid covers a little of the circle. For the nose draw only the bottom: two small curves and the wing on each side. The upper lip is like a wide M, the lower lip like a soft U. Hair is drawn in groups, as plaits, waves or small curls, not hair by hair.\nStep 4: Draw your partner. Partners sit face to face and draw for ten minutes. Say, \"Look for what belongs only to this person: round or long face, thick eyebrows, a parting, a scarf.\" The drawing need not be beautiful. It must be looked at well.\nStep 5: Feelings. Show Figure 2. Draw one face four times without a mouth and eyebrows, then add them. For joy the corners of the mouth go up. For sadness they go down and the inner ends of the eyebrows go up. For anger the inner ends of the eyebrows go down. For surprise the mouth is round and the eyebrows are high. Pupils choose two feelings and draw them small beside the portrait.\nStep 6: Show and thank. The partner sees the drawing first. Artists and models thank each other. Remind them: \"We never use a drawing to mock a person.\"\nBoard summary:\nThe face on an egg shape:\n1. The eyes are in the middle, halfway between the top of the head and the chin.\n2. The bottom of the nose is halfway between the eyes and the chin.\n3. The mouth is a little nearer to the nose than to the chin.\n4. The ears lie between the eyes and the bottom of the nose.\n5. Between the eyes there is room for one more eye.\nA portrait is a picture of one special person.\nFeelings: joy, corners of the mouth up; anger, inner ends of the eyebrows down; surprise, round mouth.\nDraw the guide lines lightly and rub them out at the end.\nWe never use a drawing to mock a person.\n(Pupils draw Figure 1.)",
+   "evaluation": "1. Where are the eyes on the head?\n2. Where is the bottom of the nose?\n3. How much room is there between the two eyes?\n4. Between which two lines do the ears lie?\n5. What is a portrait?\n6. What do the eyebrows do in an angry face?\nAnswers:\n1. In the middle, halfway between the top of the head and the chin\n2. Halfway between the eyes and the chin\n3. Room for about one more eye\n4. Between the eye line and the bottom of the nose\n5. A picture of one special person\n6. Their inner ends go down",
+   "conclusion": "Repeat the vote from the beginning: \"Where are the eyes?\" Everybody shows the place with a finger on his or her own face. Hang some portraits without names and let the class guess who it is, with kind words only.",
+   "assignment": "1. Draw the face of a person at home with the guide lines.\n2. Draw three eggs. Show joy, sadness and surprise.\n3. A drawn head is 12 cm high. How far below the top is the eye line, and how far below the top is the bottom of the nose?\nAnswers:\n2. Joy: corners up. Sadness: corners down. Surprise: round mouth, high eyebrows\n3. Eye line 12 ÷ 2 = 6 cm; bottom of the nose 6 + 3 = 9 cm",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Guide lines for the face",
+     "alt": "Left: an egg shape with light lines. The eye line is halfway between the top of the head and the chin, the nose line halfway between eyes and chin, the mouth a little nearer to the nose than to the chin; between the eyes there is room for one more eye. Right: the finished head."
+    },
+    {
+     "n": 2,
+     "title": "Four feelings in one face",
+     "alt": "The same face four times. Joy: corners of the mouth up. Sadness: corners of the mouth down, inner ends of the eyebrows up. Anger: inner ends of the eyebrows down. Surprise: round mouth and high eyebrows."
+    }
+   ],
+   "care": "Read this first: portraits can hurt. Allow no jokes about noses, lips, skin or scars, and stop mocking drawings at once. Pencils stay away from the eyes when pupils compare distances."
+  },
+  {
+   "id": "p6-cultural-and-creative-arts-1-04",
+   "term": 1,
+   "week": 4,
+   "topic": "Life Drawing",
+   "subtopic": "Hands and feet",
+   "minutes": 40,
+   "covers": [
+    "Introduction to life Drawing"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. describe the hand as a palm, a thumb and four fingers of different length\n2. draw their own hand from observation\n3. draw a foot from the side with simple shapes",
+   "materials": "Plain paper, pencils, erasers, chalk; pupils' own hands and shoes.",
+   "previous_knowledge": "Pupils can draw a standing person and a face with guide lines.",
+   "introduction": "Hold up a drawing of a hand like a fork with five equal sticks. \"Whose hand is this? A fork's!\" Then ask pupils to look at their own hands for half a minute and call out what a fork does not have: a palm, a thumb that points sideways, joints, nails, fingers of different length.",
+   "presentation": "Step 1: Study the hand. Pupils lay the free hand flat on the desk and answer. \"Which finger is the longest? (The middle one.) Do the fingertips end on a straight line or on a curve? (A curve.) How many parts do you see in each finger? (Three, but the thumb shows two.) Where does the thumb begin?\" (Low, near the wrist, at the side.) Measure: seen from the back, the middle finger is about as long as the back of the hand.\nStep 2: Draw a hand. Draw the upper row of Figure 1.\n1. A shape like a square with round corners for the palm, and a light curve above it for the fingertips.\n2. Four light lines like the ribs of a fan for the fingers and one from the side for the thumb.\n3. Draw the fingers round these lines, mark the joints with small lines, add the nails and rub out the light lines.\nDo not trace round the hand. \"Tracing trains the pencil. Looking trains the eye.\"\nStep 3: Pupils draw the free hand in life size, first flat, then in an easy pose of their own, for example holding a pencil. Go round and check the start of the thumb and the curve of the fingertips.\nStep 4: The foot. Draw the lower row of Figure 1. From the side a foot is a wedge, high at the ankle and flat at the toes. Add a round ball for the heel and a small curve for the arch, then the toes. A shoe follows the same wedge. A foot is bigger than most people think: it is about as long as the forearm from the elbow to the wrist. Let pupils compare in a clean way: hold the forearm beside the shoe, without touching it.\nStep 5: Pupils draw their own shoe or sandal from the side. It stands on a sheet of paper on the desk. After the work pupils put it on again, wipe the desk and wash or wipe their hands.\nStep 6: Where does it belong? Take out the standing person of week 1. Pupils improve the hands and feet of that drawing: a mitten shape first, then the fingers.\nBoard summary:\nThe hand:\nThe palm is like a square with round corners.\nThe middle finger is the longest. The fingertips lie on a curve.\nEach finger shows three parts, the thumb two.\nThe thumb begins low at the side of the hand.\nOrder: palm, lines for the fingers, outline, joints and nails.\nThe foot:\nFrom the side it is a wedge: high at the ankle, flat at the toes.\nIt is about as long as the forearm from elbow to wrist.\nOrder: wedge, heel and arch, toes or shoe.\nWe do not trace. We look and draw.\n(Pupils draw the last picture of each row in Figure 1.)",
+   "evaluation": "1. Which finger is the longest?\n2. Do the fingertips lie on a straight line or on a curve?\n3. How many parts does the thumb show, and how many does each other finger show?\n4. Where does the thumb begin?\n5. Which shape has a foot when we see it from the side?\n6. Why do we not trace round the hand?\nAnswers:\n1. The middle finger\n2. On a curve\n3. The thumb shows two, each other finger three\n4. Low at the side of the hand, near the wrist\n5. A wedge, high at the ankle and flat at the toes\n6. Tracing does not train the eye to look",
+   "conclusion": "Pupils hold their drawing beside the real hand. The partner points to one place that is very true. Ask, \"What is the difference between your first idea of a hand and what you know now?\" Hear three answers.",
+   "assignment": "1. Draw your hand holding a spoon or a cup.\n2. Draw a shoe of somebody at home from the side.\n3. Find the mistake: Musa draws four fingers of the same length and the thumb beside the little finger.\nAnswers:\n3. The fingers must have different lengths, and the thumb begins on the other side, beside the first finger",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Hand and foot in three steps",
+     "alt": "Upper row, a hand: palm with a curve for the fingertips, lines for fingers and thumb, finished hand with joints and nails. Lower row, a foot from the side: wedge, heel with arch and toes, finished outline."
+    }
+   ]
+  },
+  {
+   "id": "p6-cultural-and-creative-arts-1-05",
+   "term": 1,
+   "week": 5,
+   "topic": "Life Drawing",
+   "subtopic": "People who sit, run and bend",
+   "minutes": 40,
+   "covers": [
+    "Introduction to life Drawing"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. find the line of action in a pose\n2. draw quick sketches of people who sit, run and bend\n3. check with an upright line whether a figure stands firmly",
+   "materials": "Plain or used paper with a clean back, pencils, chalk, a chair, a thread with a small stone as a plumb line, an open space for the poses.",
+   "previous_knowledge": "Pupils can draw a standing person with proportions, a face, hands and feet.",
+   "introduction": "Play \"Freeze!\" Pupils walk about the open space and stop at your call as a goalkeeper, a hawker with a load, a farmer with a hoe, a dancer. While they stand still ask, \"Is your back straight? Where is your weight, on the left foot, on the right, or on both?\"",
+   "presentation": "Step 1: The line of action. \"In every pose there is one main line. It goes from the head through the back to the foot that carries the weight.\" Draw Figure 1. In the sitting person the line has corners at the hip and at the knee. In the runner it leans forward. In the farmer it is bent like a bow. Pupils show the three lines with an arm in the air.\nStep 2: From the line to the body. Take the runner. On the line of action put the ovals for head, chest and hips. Then come the arms and legs. When a person runs, the left arm goes forward together with the right leg. That keeps the balance. Pupils try it: they walk slowly on the spot and look at their arms.\nStep 3: Does the person fall? Hold up the thread with the stone. It hangs straight down. If a person stands on one foot, the head is about above this foot. If a drawn figure seems to fall, hold the thread in front of it and check: is the head above the foot? A runner may lean, because the next foot catches him or her.\nStep 4: Quick sketches. Volunteers show a pose for one minute each: sitting on a chair, bending to lift a bag, throwing a ball, carrying a bowl on the head. The class draws each pose in one minute with the line and the ovals only, all on one sheet. \"Do not rub out. Draw the better line beside it.\"\nStep 5: One pose finished. Pupils choose their best sketch and give it an outline, clothes and one thing that tells what the person is doing: a hoe, a ball, a book. Remind them of the 6 and a half heads. In a sitting person the height is smaller, because the thigh points forward.\nStep 6: Then and now. Give back the drawings of week 1. Pupils write one sentence: \"I can now ...\"\nBoard summary:\nThe line of action is the main line of a pose. It goes from the head through the back to the foot that carries the weight.\nSitting: the line has corners at the hip and the knee.\nRunning: the line leans forward.\nBending: the line is like a bow.\nWhen we walk or run, the left arm goes forward with the right leg.\nA person who stands on one foot has the head about above that foot.\nOrder: line of action, ovals, arms and legs, outline, clothes, tool.\nA quick sketch takes about one minute. It shows the pose, not the details.\n(Pupils copy the three lines of action from Figure 1.)",
+   "evaluation": "1. What is the line of action?\n2. What does the line of action of a runner do?\n3. Which arm goes forward with the right leg?\n4. A person stands on the left foot. Where should the head be?\n5. Why is a sitting person less tall than a standing person?\n6. What do we leave out in a quick sketch?\nAnswers:\n1. The main line of a pose, from the head through the back to the foot that carries the weight\n2. It leans forward\n3. The left arm\n4. About above the left foot\n5. The thigh points forward and does not add to the height\n6. Details such as buttons, fingers and hair",
+   "conclusion": "Point to three sketches. The class takes the pose that it sees. If everybody takes the same pose, the drawing speaks clearly. Say, \"With one line you can already tell what a person does.\"",
+   "assignment": "1. Watch people at home or at the market from a decent distance. Make three one-minute sketches of people who work.\n2. Draw a line of action for: carrying a heavy bucket, sleeping, jumping for a ball.\n3. Draw a footballer with line, ovals, outline and clothes.\nAnswers:\n2. Bucket: the line leans away from the bucket. Sleeping: a lying line. Jumping: a long line that points upwards",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Lines of action in three poses",
+     "alt": "Upper row: ovals with a thick red line of action. The sitting line has corners at hip and knee, the running line leans forward, the bending line is like a bow. Lower row: the same people with clothes, on a chair, running, and working with a hoe."
+    }
+   ]
+  },
+  {
+   "id": "p6-cultural-and-creative-arts-1-06",
+   "term": 1,
+   "week": 6,
+   "topic": "Imaginative Drawing",
+   "subtopic": "Four tricks for new ideas",
+   "minutes": 40,
+   "covers": [
+    "Imaginative and Creative Drawing."
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. tell the difference between drawing from looking and drawing from imagination\n2. name four tricks for finding new ideas\n3. draw an imaginary animal, machine or house with a name and a purpose",
+   "materials": "Plain paper, pencils, crayons or coloured pencils, small slips of paper with names of animals and things, two tins or caps for the slips.",
+   "previous_knowledge": "Pupils can draw people and objects from looking and know how parts are joined.",
+   "introduction": "Tell a short story: \"One morning Ebube wanted to go to school, but there was no bus. Then a tortoise as big as a house came along the road. It had windows in its shell and a door in its side. 'Next stop, Primary 6!' said the driver.\" Ask, \"Has anybody seen this bus? Then how can we draw it?\" (We see it inside our heads.)",
+   "presentation": "Step 1: Three sources. Write on the board: I see, I remember, I imagine. Life drawing comes from what we see. A drawing of last year's festival comes from what we remember. A tortoise bus comes from what we imagine. \"Imagination is the power to make new pictures in the mind.\" Nobody starts from nothing: the artist mixes real things in a new way.\nStep 2: Four tricks. Explain each one and let the class add an example.\nJoin: put two things together. Tortoise and bus make a tortoise bus. Draw Figure 1.\nChange the size: an ant as big as a goat, a child as small as a groundnut.\nChange the place: fish that swim between the clouds, a farm on the roof of a bus.\nChange the work: an umbrella becomes a boat, a pineapple becomes a house.\nStep 3: Why it matters. \"Every new thing was first a picture in somebody's mind: the first bicycle, a new dress, a new building.\" Designers, inventors and writers need imagination.\nStep 4: Lucky slips. Put names of animals in one tin and names of things in the other: hen, snail, fish, lizard; lorry, house, shoe, radio. Each group draws one slip from each tin and speaks for two minutes: How are the two joined? What can it do? Who needs it?\nStep 5: Draw. Pupils draw their own idea, not that of the group. Order: first two small quick sketches, then the better one large. Real details make it believable: wheels need an axle, a door needs a hinge, legs need joints. Add colour. Write under it the name and one sentence, for example \"The Snail House goes slowly, so the baby can sleep.\"\nStep 6: Meet the inventors. Six pupils present their work in three sentences: name, what it is made from, what it does. The class asks one question each time. Praise courage and clear drawing. A strange idea is not a wrong idea.\nBoard summary:\nDrawings come from three sources:\n1. I see (life drawing)\n2. I remember (memory drawing)\n3. I imagine (imaginative drawing)\nImagination is the power to make new pictures in the mind.\nFour tricks for new ideas:\n1. Join two things: tortoise and bus.\n2. Change the size: an ant as big as a goat.\n3. Change the place: fish in the clouds.\n4. Change the work: a pineapple is a house.\nOrder: small sketches, choose the best, draw it large, add real details, give it a name.\nDesigners, inventors and writers need imagination.\n(Pupils draw their idea and write its name.)",
+   "evaluation": "1. What is imagination?\n2. Name the three sources of drawings.\n3. Name the four tricks for new ideas.\n4. Which trick is used in a picture of an elephant as small as a mouse?\n5. Which trick is used in a picture of a cow on the moon?\n6. Why do we add real details such as hinges and wheels?\nAnswers:\n1. The power to make new pictures in the mind\n2. I see, I remember, I imagine\n3. Join two things, change the size, change the place, change the work\n4. Change the size\n5. Change the place\n6. They make the imagined thing believable",
+   "conclusion": "Close with a quick game: call out a thing, for example \"bucket\", and a trick, for example \"change the work\". Pupils give ideas: a drum, a hat for a giant, a boat for a frog. Remind them to keep their small sketches; good ideas often come from old ones.",
+   "assignment": "1. Draw one object from your home and change its work.\n2. Which trick is it? a) a bird with wheels b) a market under the sea c) a mango as big as a house\n3. Draw your dream school from imagination and write two sentences about it.\nAnswers:\n1. The real object can still be recognised and its new work is clear\n2. a) join two things b) change the place c) change the size",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Join two things: the tortoise bus",
+     "alt": "A tortoise plus a bus gives a tortoise bus: a big tortoise with windows and a door in its shell and passengers inside."
+    }
+   ]
+  },
+  {
+   "id": "p6-cultural-and-creative-arts-1-07",
+   "term": 1,
+   "week": 7,
+   "topic": "Creative Drawing",
+   "subtopic": "Planning a picture that tells a story",
+   "minutes": 40,
+   "covers": [
+    "Imaginative and Creative Drawing."
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. plan a picture with small sketches\n2. show near and far with size, place and overlapping\n3. draw a creative picture on a given theme with one main thing",
+   "materials": "Plain paper, pencils, erasers, crayons or coloured pencils, chalk, the ideas from last week.",
+   "previous_knowledge": "Pupils know four tricks for new ideas and can draw people in action.",
+   "introduction": "Read this theme aloud: \"The day the animals went to market.\" Pupils close their eyes. Ask slowly, \"Who is the seller? What does the goat buy? Is it morning? What do you see near you, and what far away?\" Let four pupils tell what they saw. \"Everybody had another picture. Now we put it on paper.\"",
+   "presentation": "Step 1: Think small first. Explain the word thumbnail: \"A thumbnail is a very small plan of a picture, no bigger than a matchbox. It shows only where the things are.\" Artists make several and choose. A bad thumbnail costs one minute. A bad big picture costs an hour.\nStep 2: Three plans for one theme. Draw Figure 1. In plan A the animals stand in a row, all of the same size: it looks like a list. In plan B the main animal is so small that one must search for it. In plan C the goat with its basket is big and near, the tortoise at the stall stands behind it, and the hill, the hut and the tree are small and far. Ask, \"Which plan tells the story best? Why?\"\nStep 3: Near and far. Write three rules and show them in plan C.\nNear things are bigger; far things are smaller.\nNear things stand lower on the page; far things stand higher, near the line of the sky.\nA near thing covers a part of a thing behind it. This is called overlapping.\nStep 4: The main thing. The eye must know where to look first. The main thing is big, has the strongest colours and is placed a little beside the middle. Other persons or animals look at it.\nStep 5: Pupils work. Choose one theme: The day the animals went to market; My town in fifty years; The night the masks danced; A football match on the moon. Make three thumbnails in five minutes. Show them to a partner, who points to the clearest one. Then draw it large: big shapes first, details last. No picture is copied from a book or a neighbour. Colour begins at the back, with sky and hills, and ends with the main thing in front.\nStep 6: Talk about the pictures. Ask three questions about two or three works: What do you see first? What is near, what is far? What happens next in the story?\nBoard summary:\nA thumbnail is a very small plan of a picture.\nOrder: theme, three thumbnails, choose, draw large, colour.\nNear and far:\n1. Near things are bigger, far things smaller.\n2. Near things stand lower on the page, far things higher.\n3. Near things cover a part of the things behind them. This is overlapping.\nThe main thing is big, has the strongest colours and stands a little beside the middle.\nColour the back first and the front last.\nA creative picture is our own idea. We do not copy.\n(Pupils draw plan C of Figure 1 as a small plan and mark near and far.)",
+   "evaluation": "1. What is a thumbnail?\n2. Why do artists make several thumbnails?\n3. Is a near tree drawn bigger or smaller than a far tree of the same kind?\n4. What does overlapping mean?\n5. How can we make the main thing easy to find? Give two ways.\n6. Which part of the picture do we colour first?\nAnswers:\n1. A very small plan of a picture\n2. To compare and choose the best plan before the big work\n3. Bigger\n4. A near thing covers a part of a thing behind it\n5. Any two: draw it big, give it the strongest colours, place it a little beside the middle, let the others look at it\n6. The back, such as the sky and the hills",
+   "conclusion": "Hang the pictures by theme. For each theme the class counts how many different ideas there are. Say, \"One theme and thirty pictures: that is creative work.\" Unfinished pictures are taken home.",
+   "assignment": "1. Finish and colour your picture.\n2. Look out of a window. Name two near things and two far things. Which cover each other?\n3. Make two thumbnails for the theme \"The rain that would not stop\".\nAnswers:\n2. Pupil's own answer; the near thing covers the far thing\n3. Each plan is small and shows one main thing",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Three plans for one picture",
+     "alt": "Theme: the day the animals went to market. Plan A: four animals in a row, all the same size. Plan B: the goat is tiny in a wide place. Plan C: a big goat with a basket in front, the tortoise at a stall behind it, small trees and a hut far away."
+    }
+   ],
+   "care": "Read this first: Some families do not want their child to draw masks or masquerades. Let every pupil choose freely among the themes."
+  },
+  {
+   "id": "p6-cultural-and-creative-arts-1-08",
+   "term": 1,
+   "week": 8,
+   "topic": "Care of Art Tools",
+   "subtopic": "Clean tools work longer",
+   "minutes": 40,
+   "covers": [
+    "Care of Tools and Equipment used in Arts; Performing Arts and Entertainment."
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. tell tools, equipment and materials apart\n2. clean and store a brush, scissors and a paint plate in the right way\n3. make a care chart for the class",
+   "materials": "Used and clean brushes, a jar of water, soap, rags, blunt-ended school scissors, a plate with dried paint, pencils, a tin or cut carton as brush stand, a large sheet of paper.",
+   "previous_knowledge": "Pupils have used pencils, brushes, scissors, paint and paper in many lessons.",
+   "introduction": "Show two brushes: one with hard, spread hairs and one clean and pointed. \"These brushes were bought on the same day. One is thrown away now and one will work for years. What happened?\" Collect guesses and say, \"Today we find out how to make tools live long.\"",
+   "presentation": "Step 1: Three groups. Materials are used up: paper, paint, glue, pencil lead. Tools are held in the hand and used again: brush, scissors, ruler, eraser, modelling stick. Equipment is bigger and serves many lessons: easel, drawing board, table, drying line, cupboard. Hold up ten things; pupils call the group.\nStep 2: Washing a brush. Draw Figure 1 and show each step with a real brush.\n1. Wipe the paint out with a rag.\n2. Move the brush gently in water. Do not push it down on the bottom.\n3. Rub a little soap into the hairs and rinse until the water stays clear.\n4. Press the water out and shape the hairs to a point with the fingers.\n5. Lay it flat to dry. Later it stands in the tin with the hairs up.\nAsk, \"Why must the hairs not stand down?\" (They bend, and the brush stays crooked.)\nStep 3: Other tools. Scissors: wipe off glue at once, keep them dry against rust, close them, pass them with the handle first, and use paper scissors for paper only. Pencils: do not drop them, because the lead breaks inside. Paint plates: wash them before the paint dries. Glue and paint pots: close the lid. Drawing boards: stand them upright in a dry place.\nStep 4: Work stations. Five groups change after four minutes: brushes, plates, scissors and rulers, pencils and sharpeners, tables and cupboard. Each group cleans, counts and puts the things in their place.\nStep 5: Care chart. The class makes a chart with four columns: tool, danger, care, who is responsible this week. Example: brush, hairs get hard, wash with soap at once, Table 2. Ask why it saves money: if one brush costs 200 naira and good care lets it serve three years instead of one, the school buys one brush in three years, not three. It saves 400 naira for each brush.\nStep 6: All wash their hands and hang up the rags to dry.\nBoard summary:\nMaterials are used up: paper, paint, glue.\nTools are held in the hand: brush, scissors, ruler.\nEquipment is bigger and serves many lessons: easel, drawing board, cupboard.\nWashing a brush: 1. wipe 2. water 3. soap and rinse 4. shape the point 5. lay flat to dry\nA dry brush stands with the hairs up.\nScissors: keep them clean, dry and closed. Pass them with the handle first.\nPaint and glue: close the lid.\nReasons for care: tools last longer, work is cleaner, there are fewer accidents, we save money.\nClean, count, put back.\n(Pupils copy the care chart with three tools.)",
+   "evaluation": "1. Say whether each is a material, a tool or equipment: glue, easel, brush.\n2. What do we do first with a brush full of paint?\n3. Why must a brush not stand on its hairs?\n4. How do we pass scissors to another person?\n5. Why must scissors be kept dry?\n6. Give two reasons for the care of tools.\nAnswers:\n1. Glue: material; easel: equipment; brush: tool\n2. Wipe the paint out with a rag\n3. The hairs bend and stay crooked\n4. Closed, with the handle first\n5. Water makes them rust\n6. Any two: they last longer, the work is cleaner, there are fewer accidents, we save money",
+   "conclusion": "Count brushes, scissors and rulers aloud with the class and write the numbers on the chart. Say together, \"Clean, count, put back!\" The table groups named on the chart begin their service today.",
+   "assignment": "1. Make a small care chart for three things in your school bag.\n2. A pair of scissors costs 500 naira. It could serve 5 years, but without care the school buys a new pair every year. How much does the school spend in 5 years without care, and how much could it save?\n3. Explain to somebody at home how a paint brush is washed.\nAnswers:\n2. Without care 5 x 500 = 2,500 naira; with care 500 naira; it could save 2,000 naira",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Washing a brush",
+     "alt": "Six pictures: 1 the brush is wiped with a rag, 2 it moves in a jar of water, 3 soap and rinsing, 4 fingers shape the hairs to a point, 5 it lies flat to dry, 6 dry brushes stand in a tin with the hairs up."
+    }
+   ]
+  },
+  {
+   "id": "p6-cultural-and-creative-arts-1-09",
+   "term": 1,
+   "week": 9,
+   "topic": "Rhythmic Patterns",
+   "subtopic": "Beat, strong beat and bar",
+   "minutes": 40,
+   "covers": [
+    "Rhythmic Patterns"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. clap a steady beat\n2. tell a strong beat from a weak beat\n3. clap and write bars of two, three and four beats\n4. tell whether a pattern goes in twos, threes or fours",
+   "materials": "Hands, feet, sticks, tins or drums, a clock or watch with a seconds hand, chalk.",
+   "previous_knowledge": "Pupils know notes and rests from Primary 5 and have danced to eight counts.",
+   "introduction": "Let everybody find the pulse on the wrist or at the side of the neck with two fingers, gently. \"Do you feel it? Tap it on the desk with the other hand. Your heart is a drummer who does not stop. Music has such a pulse too.\"",
+   "presentation": "Step 1: The beat. \"The beat is the steady pulse of music.\" It goes like a clock, not faster and not slower. Clap with the class once in every second for ten seconds while a pupil watches the clock. Then clap quicker, but again steadily. The speed of the beat is called tempo.\nStep 2: Strong and weak. Clap ONE two, ONE two, with the first beat louder. Some beats are strong, others weak. Pupils stamp on the strong beat and clap on the weak ones. Strong beats come back in order, and so the beats fall into groups.\nStep 3: The bar. \"A bar is a group of beats that begins with a strong beat.\" In writing, an upright line, the bar line, stands before each new strong beat. Draw Figure 1. The big dots are strong beats, the small dots weak ones.\nTwos: ONE two | ONE two. It fits marching: left, right.\nThrees: ONE two three | ONE two three. It fits swaying.\nFours: ONE two three four. Most of our dance songs go in fours.\nPupils do each line: stamp on the big dot, clap on the small dots, four bars without stopping.\nStep 4: Listen and find. Drum one kind and do not say which. Pupils show two, three or four fingers. Then sing a song that the class knows and find its strong beats by stamping. A name can help too: Bola! Bola! goes in twos.\nStep 5: How many beats? Example: a song has 8 bars with 4 beats in each bar. 8 x 4 = 32 beats. If one beat lasts one second, the song lasts 32 seconds. Another one: 24 beats in threes: 24 ÷ 3 = 8 bars. Pupils write 12 beats in their books and put the bar lines first for threes, then for fours.\nStep 6: Conductor game. One pupil calls \"Twos!\", \"Threes!\" or \"Fours!\" and the class changes at the next strong beat without losing the tempo.\nBoard summary:\nBeat: the steady pulse of music.\nTempo: the speed of the beat.\nSome beats are strong, others are weak.\nBar: a group of beats that begins with a strong beat.\nBar line: the line that stands before each new strong beat.\nTwos: ONE two | ONE two | (marching)\nThrees: ONE two three | ONE two three | (swaying)\nFours: ONE two three four | ONE two three four | (many dance songs)\nNumber of beats = number of bars x beats in a bar\nExample: 8 bars x 4 beats = 32 beats\n(Pupils copy Figure 1 with big and small dots.)",
+   "evaluation": "1. What is the beat in music?\n2. What do we call the speed of the beat?\n3. With which kind of beat does a bar begin?\n4. How many beats are in each bar of a march in twos?\n5. A song has 6 bars with 3 beats in each. How many beats has it?\n6. Put bar lines for fours: 1 2 3 4 1 2 3 4\nAnswers:\n1. The steady pulse of music\n2. Tempo\n3. With a strong beat\n4. Two\n5. 6 x 3 = 18 beats\n6. 1 2 3 4 | 1 2 3 4 |",
+   "conclusion": "March round the room in twos, stop, sway in threes, stop, dance in fours. Ask, \"What stayed the same all the time?\" (The steady beat.) \"And what changed?\" (The place of the strong beat.)",
+   "assignment": "1. Listen to two songs at home or on the street. Do they go in twos, threes or fours?\n2. Write 12 beats as numbers and put bar lines for threes.\n3. A dance has 40 beats in fours. How many bars is that?\nAnswers:\n2. 1 2 3 | 1 2 3 | 1 2 3 | 1 2 3 |\n3. 40 ÷ 4 = 10 bars",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Beats in twos, threes and fours",
+     "alt": "Three rows of dots. Big dots are strong beats, small dots weak beats, upright lines are bar lines. Twos: 1 2. Threes: 1 2 3. Fours: 1 2 3 4."
+    }
+   ]
+  },
+  {
+   "id": "p6-cultural-and-creative-arts-1-10",
+   "term": 1,
+   "week": 10,
+   "topic": "Rhythmic Patterns",
+   "subtopic": "Long, short and silent: taa, ta-te and rest",
+   "minutes": 40,
+   "covers": [
+    "Rhythmic Patterns"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. say and clap patterns with taa, ta-te, taa-aa and a rest\n2. check that a bar has the right number of beats\n3. make a pattern of two bars and perform it",
+   "materials": "Hands, sticks, tins or drums, cards with the four signs, chalk.",
+   "previous_knowledge": "Pupils can keep a steady beat, know the bar and have met crotchet, quavers and minim in Primary 5.",
+   "introduction": "Clap this message without a word: long, long, short-short, long. The class claps it back. Do it twice more with other messages. \"You answered me without a word. This language is called rhythm. Today we learn to read and write it.\"",
+   "presentation": "Step 1: Beat and rhythm. Half of the class walks on the spot: that is the beat. The other half claps the words \"Bring the water to the house\". \"The beat goes on like the feet. The rhythm is the pattern of long and short sounds on top of it.\"\nStep 2: Four signs. Draw the upper part of Figure 1 and practise each sign with a sound.\nCrotchet: 1 beat. We say taa.\nTwo quavers: together 1 beat, each lasts half a beat. We say ta-te.\nMinim: 2 beats. We say taa-aa: one clap, then hold the hands together for the second beat.\nCrotchet rest: 1 beat of silence. We open the hands and think \"sh\".\n\"The rest is not an empty place. It is silence that is counted.\"\nStep 3: Read a pattern. Point to the lower part of Figure 1. In bars of four beats:\nBar 1: taa, taa, ta-te, taa. Check: 1 + 1 + 1 + 1 = 4 beats.\nBar 2: taa-aa, ta-te, rest. Check: 2 + 1 + 1 = 4 beats.\nSay it, clap it, then play it on tins. The feet keep the beat all the time.\nStep 4: Find the fault. Write three bars of four beats. A: taa, ta-te, taa. (3 beats, one is missing.) B: taa-aa, taa, taa. (4, right.) C: ta-te, ta-te, taa-aa, taa. (5, one too many.) Pupils count and repair A and C: add a taa to A, take away the taa from C.\nStep 5: Words make patterns. \"Okra soup\" can be ta-te, taa. \"Jollof rice\" fits the same pattern. \"Yam\" is taa. Pairs find two food names and clap them.\nStep 6: Your own pattern. Each group lays two bars of four beats with the cards, checks the sum, practises it and performs it three times. The other groups listen and write it down in taa and ta-te.\nBoard summary:\nThe beat is steady. The rhythm is the pattern of long and short sounds on top of the beat.\nCrotchet: 1 beat, taa\nTwo quavers: 1 beat together, ta-te\nMinim: 2 beats, taa-aa\nCrotchet rest: 1 beat of silence\nIn a bar of four the values must add up to 4.\nExample: taa, taa, ta-te, taa: 1 + 1 + 1 + 1 = 4\nExample: taa-aa, ta-te, rest: 2 + 1 + 1 = 4\nA rest is counted like a sound.\n(Pupils draw the four signs and write their own pattern of two bars.)",
+   "evaluation": "1. What is the difference between beat and rhythm?\n2. How many beats has a minim?\n3. How do we say two quavers?\n4. What do we do in a rest?\n5. How many beats are there in: ta-te, taa, taa-aa?\n6. Complete this bar of four beats: taa-aa, taa, ...\nAnswers:\n1. The beat is steady; the rhythm is the pattern of long and short sounds on top of it\n2. Two\n3. Ta-te\n4. We are silent for one beat and count it\n5. 1 + 1 + 2 = 4 beats\n6. Anything that has 1 beat: taa, ta-te or a rest",
+   "conclusion": "All groups perform their patterns one after the other without a pause while you keep the beat on a drum. The term ends with this chain of rhythms. Ask pupils which pattern they still remember, and clap it as a farewell.",
+   "assignment": "1. Clap the rhythm of your full name and write it with taa and ta-te.\n2. Write two bars of four beats with at least one rest.\n3. Which bars have four beats? a) taa, taa, taa-aa b) ta-te, taa, taa c) ta-te, ta-te, ta-te, taa\nAnswers:\n2. Each bar must add up to 4\n3. a) and c); b) has only 3 beats",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Four signs and a pattern of two bars",
+     "alt": "Above: crotchet taa 1 beat, two quavers ta-te 1 beat, minim taa-aa 2 beats, crotchet rest 1 beat of silence. Below: bar 1 is taa, taa, ta-te, taa; bar 2 is taa-aa, ta-te, rest. The beats 1 to 4 stand under each bar."
+    }
+   ]
+  },
+  {
+   "id": "p6-cultural-and-creative-arts-2-01",
+   "term": 2,
+   "week": 1,
+   "topic": "Rhythmic Patterns",
+   "subtopic": "Two patterns that fit together",
+   "minutes": 40,
+   "covers": [
+    "Rhythmic Patterns"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. explain what a repeated pattern (ostinato) is\n2. play one pattern while another group plays a different one\n3. read a rhythm grid of eight beats",
+   "materials": "Tins, sticks, bottles filled with a few stones and closed tightly, drums if there are any, a large sheet with the rhythm grid, chalk.",
+   "previous_knowledge": "Pupils read and clap taa, ta-te, taa-aa and rests in bars of four.",
+   "introduction": "Tell the class, \"Listen to a kitchen in the evening. Somebody pounds yam: boom ... boom. Somebody grates okra: krr-krr, krr-krr. A tap drips. Each one has a small pattern and repeats it. Together it sounds like a band.\" Make the three sounds with three groups.",
+   "presentation": "Step 1: The word ostinato. \"An ostinato is a short pattern that is repeated again and again.\" In many Nigerian ensembles the bell, the clapper or the shaker keeps such a pattern while the leading drum changes and speaks. The repeated pattern holds the players together.\nStep 2: The grid. Draw Figure 1. The numbers 1 to 8 are eight beats. A black circle means play, an empty box means silence. Read it line by line and clap.\nDrum: 1, 3, 5, 7. Stick: 2, 4, 6, 8. Shaker: every beat. Bell (a tin): 1, 4, 7.\nAsk, \"On which beats do the drum and the bell play together?\" (1 and 7.) \"On which beat does the drum rest and the bell play?\" (4.)\nStep 3: Two groups. Group A plays the drum line, group B the stick line. Start with A alone for eight beats, then add B. Say, \"Do not follow the other group. Follow the beat.\" If the class gets faster, stop, count 1 to 8 slowly and begin again.\nStep 4: Add the others. The shaker comes in after eight beats, the bell after eight more. Everybody plays softly enough to hear the other lines. One pupil counts aloud or beats time on the desk. At the leader's raised hand all stop together on beat 8.\nStep 5: Change and invent. Groups change lines. Then each group fills an empty line of eight boxes with its own ostinato: at least two sounds and at least two rests. Test it: can it be repeated four times without a mistake? If not, make it simpler.\nStep 6: Talk about it. Which line was easiest? Which made people want to dance? What happened when one line was missing?\nBoard summary:\nOstinato: a short pattern that is repeated again and again.\nIn a rhythm grid a black circle means play and an empty box means silence.\nBeats: 1 2 3 4 5 6 7 8\nDrum: 1, 3, 5, 7\nStick: 2, 4, 6, 8\nShaker: every beat\nBell: 1, 4, 7\nRules for playing together:\n1. Keep the same steady beat.\n2. Come in one after the other.\n3. Play softly enough to hear the others.\n4. Watch the leader and stop together.\nThe bell or shaker often keeps the ostinato. The leading drum may change its pattern.\n(Pupils copy the grid of Figure 1 and add a line of their own.)",
+   "evaluation": "1. What is an ostinato?\n2. What does an empty box in the grid mean?\n3. On which beats does the stick play?\n4. On which beats do the drum and the bell sound together?\n5. Why must each group play softly enough?\n6. What do we do when the class gets faster and faster?\nAnswers:\n1. A short pattern that is repeated again and again\n2. Silence, a rest\n3. 2, 4, 6 and 8\n4. 1 and 7\n5. So that all can hear the other lines and stay together\n6. Stop, count slowly from 1 to 8 and begin again",
+   "conclusion": "Let the whole class play all four lines once more and fade away: each round softer, until only the drum is left and then silence. Ask, \"Can you still hear it inside your head?\"",
+   "assignment": "1. Listen to a work at home that has a rhythm, such as pounding, sweeping or washing. Draw it in a grid of eight beats.\n2. Fill a line of eight boxes: play on 1, 2, 5 and 6. On which beats is there silence?\n3. On which beats do these two lines sound together? A: 1, 3, 4, 7. B: 2, 3, 6, 7.\nAnswers:\n2. On 3, 4, 7 and 8\n3. On 3 and 7",
+   "figures": [
+    {
+     "n": 1,
+     "title": "A rhythm grid of eight beats",
+     "alt": "A grid with beats 1 to 8. Drum plays on 1, 3, 5, 7; stick on 2, 4, 6, 8; shaker on every beat; bell on 1, 4 and 7. The last row is empty for an own pattern."
+    }
+   ]
+  },
+  {
+   "id": "p6-cultural-and-creative-arts-2-02",
+   "term": 2,
+   "week": 2,
+   "topic": "Choral Singing",
+   "subtopic": "Our class becomes a choir",
+   "minutes": 40,
+   "covers": [
+    "Choral Singing"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. explain what choral singing is\n2. stand and breathe like a singer\n3. name the members of a choir and their places\n4. sing one clear note together",
+   "materials": "An open space in the class, chalk marks on the floor, a tin or a small bell to give a sign.",
+   "previous_knowledge": "Pupils have sung folk songs in call and response and know the solfa ladder.",
+   "introduction": "Ask one pupil to hum a note. Then two, then five, then the whole class hums the same note softly. \"What changed?\" (It became fuller and warmer.) \"Nobody sang louder, but together it filled the room. That is the secret of a choir.\"",
+   "presentation": "Step 1: Choral singing. \"Choral singing is the singing of a group that works as one voice.\" The group is called a choir or chorus. When everybody sings the same tune at the same time, we call it unison. When different groups sing different tunes that fit, we call it part-singing. Ask where pupils have met choirs: school assembly, church, naming and wedding feasts, cultural days, television.\nStep 2: Who is in a choir? The conductor leads with the hands. Singers with high voices sing the higher part, singers with lower voices the lower part. A soloist sings some lines alone. Players of instruments may support them. Draw Figure 1: the singers stand in a half circle, short ones in front, tall ones behind. Everybody can see the conductor, and everybody can hear the neighbours. Arrange the class like this with chalk marks on the floor.\nStep 3: Stand well. Feet a little apart, knees loose, back long, shoulders down, hands at the sides, chin level. Let pupils first sing a note while they are bent over the desk and then while they stand well. Ask, \"Which sounded better?\"\nStep 4: Breathe low. Pupils lay a hand on the belly and breathe in as if they smelt a flower. The hand moves forward, the shoulders stay down. Let the air out on \"sss\" while you count to 4, then 8, then 12. Nobody should press until it hurts. Whoever feels dizzy sits down and breathes normally.\nStep 5: One sound. Give a note that is easy for all. The class hums it, then opens the mouth to \"ah\". Exercise with solfa: d r m r d, then d m s m d. Say, \"Sing so softly that you can hear both neighbours.\" Use a hand sign to start and a closed fist to stop. The stop must be like one door that shuts, not like rain that slowly ends.\nBoard summary:\nChoral singing is the singing of a group that works as one voice.\nChoir: the group of singers.\nConductor: leads the choir with the hands.\nSoloist: sings some lines alone.\nUnison: all sing the same tune at the same time.\nPart-singing: groups sing different tunes that fit together.\nPlaces: a half circle, short singers in front, tall singers behind.\nPosture: feet a little apart, back long, shoulders down, chin level.\nBreathing: low into the belly; the shoulders do not rise.\nA good chorister listens to the neighbours, watches the conductor and starts and stops with the others.\n(Pupils draw Figure 1.)",
+   "evaluation": "1. What is choral singing?\n2. Who leads a choir?\n3. What does unison mean?\n4. Why do short singers stand in front?\n5. What moves when we breathe low, the shoulders or the belly?\n6. Name two things that a good chorister does.\nAnswers:\n1. The singing of a group that works as one voice\n2. The conductor\n3. All sing the same tune at the same time\n4. So that they can see the conductor and be seen\n5. The belly\n6. Any two: listens to the neighbours, watches the conductor, stands well, starts and stops with the others",
+   "conclusion": "Close with the first exercise: one hums, then all, then slowly fewer, until one voice is left. Ask pupils to rest their voices after shouting games, because a sore throat cannot sing.",
+   "assignment": "1. Practise low breathing at home: four times in on 4 counts and out on 8 counts.\n2. Write where you hear a choir in your town and what it sings about.\n3. Put right: The tall singers stand in front, and all lift their shoulders to breathe.\nAnswers:\n3. The short singers stand in front, and the shoulders stay down when we breathe",
+   "figures": [
+    {
+     "n": 1,
+     "title": "The places of a choir, seen from above",
+     "alt": "Singers stand in two half circles round the conductor: short singers in front, tall singers behind. All faces look to the conductor."
+    }
+   ]
+  },
+  {
+   "id": "p6-cultural-and-creative-arts-2-03",
+   "term": 2,
+   "week": 3,
+   "topic": "Choral Singing",
+   "subtopic": "We learn a song line by line",
+   "minutes": 40,
+   "covers": [
+    "Choral Singing"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. learn a song in the order rhythm, tune, words, expression\n2. sing a four-line song in unison with clear words\n3. breathe at the end of a line",
+   "materials": "The song on a large sheet or on the board, a tin or drum for the beat; a pitch pipe, recorder or keyboard if there is one.",
+   "previous_knowledge": "Pupils stand and breathe like singers, read solfa and know bars of four beats.",
+   "introduction": "Say the four lines of the song in a sleepy, unclear voice. \"Did you understand me? What must a singer do so that the last person in the hall understands every word?\" Collect answers: open the mouth, speak the ends of the words, look at the people.",
+   "presentation": "Step 1: Look at the song. Write Figure 1 on the board. The song is called Many Voices. It has four lines, each with two bars of four beats. A line after a letter means: hold the note one more beat. Ask, \"How many beats has one line?\" (8.) \"And the whole song?\" (4 x 8 = 32.) \"Which lines have words that rhyme?\" (1 and 2, 3 and 4.)\nStep 2: Rhythm first. Tap the beat. Pupils speak the words of line 1 in rhythm: six words or parts of words with one beat, the last one with two beats. Do the same with the other lines.\nStep 3: Then the tune. Give the note d in an easy place for children. Sing line 1 in solfa, the class repeats. Point to the steps of the ladder with your hand: high for s and l, low for d. Line 1: s m d r, m m r. Line 2: d r m s, l s m. Join lines 1 and 2. Then line 3: s l s m, s s r. Line 4: s s m r, d r d. Join lines 3 and 4. At last sing all four. If one place is wrong, repeat only that place, slowly, three times.\nStep 4: Then the words. Sing with the words. Open vowels carry the sound: say \"aw\" in \"small\" and \"oh\" in \"go\". The end of \"song\", \"strong\", \"north\" and \"forth\" comes together. Breathe only at the end of a line, not between \"good\" and \"song\".\nStep 5: Expression. Lines 1 and 2 are sung softly, lines 3 and 4 grow louder. \"Louder\" does not mean shouting. The last note is held and stopped at the sign. Ask, \"What does this song want to say?\" (Different people together make something strong.) The face should show it.\nStep 6: Perform. Half of the class sings while the other half listens with one task each: words, breath, stopping together. Then they change.\nBoard summary:\nThe order of learning a song:\n1. Speak the words in rhythm.\n2. Sing the tune in solfa, line by line.\n3. Sing the words.\n4. Add expression: soft and loud, face, a clean end.\nMany Voices\nMany voices, one good song,\nWe are small but we are strong.\nEast and west and south and north,\nLet the happy sound go forth!\nLine 1: s m d r | m m r -\nLine 2: d r m s | l s m -\nLine 3: s l s m | s s r -\nLine 4: s s m r | d r d -\nA dash means: hold the note one more beat.\nBreathe at the end of a line.",
+   "evaluation": "1. What do we learn first, the rhythm or the expression?\n2. How many beats has one line of the song?\n3. What does a dash after a note mean?\n4. Where do we breathe?\n5. On which note does the song end?\n6. What is the message of the song?\nAnswers:\n1. The rhythm\n2. 8 beats\n3. Hold the note for one more beat\n4. At the end of a line\n5. On d (doh)\n6. Different people who sing or work together are strong",
+   "conclusion": "Sing the song once with closed lips, only humming, and once with words. Then let the class say what improved today and what still needs work. Write this one point on a corner of the board for next week.",
+   "assignment": "1. Sing the song to somebody at home and ask which words were not clear.\n2. Write two new lines for the tune, each with seven syllables.\n3. Count: how many beats have lines 1, 2 and 3 together?\nAnswers:\n2. Seven syllables in each line; the last syllable is held for two beats\n3. 3 x 8 = 24 beats",
+   "figures": [
+    {
+     "n": 1,
+     "title": "The song Many Voices",
+     "alt": "Four lines with two bars of four beats each. Under every solfa note stands its syllable. The last note of each line is held for two beats."
+    }
+   ]
+  },
+  {
+   "id": "p6-cultural-and-creative-arts-2-04",
+   "term": 2,
+   "week": 4,
+   "topic": "Choral Singing",
+   "subtopic": "Singing in parts: a second voice and a round",
+   "minutes": 40,
+   "covers": [
+    "Choral Singing"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. explain part-singing with an example\n2. sing a second voice below a known tune\n3. sing a short round in two or more groups",
+   "materials": "The song Many Voices, the round on a large sheet, a tin or drum for the beat, chalk.",
+   "previous_knowledge": "Pupils sing Many Voices in unison.",
+   "introduction": "Ask two pupils to walk round the room side by side with the same steps: \"That is unison.\" Now one starts, and the other follows four steps later on the same way: \"They do the same, but not at the same time. In music this is a round. Two trains on one line, and yet no accident!\"",
+   "presentation": "Step 1: Warm up. Shake arms and legs, breathe low, hum, sing d m s m d. Sing Many Voices in unison.\nStep 2: A second voice. Pupils with lower voices sing a quiet part: only the notes d and low s, two beats each. Low s is written s, with a small sign below. The words are \"Come and sing now\" for each line.\nLines 1 and 3: d d | d s,\nLine 2: d d | d d\nLine 4: d d | s, d\nThe low group practises alone while the others beat time. Then both groups sing together, first line 1, then the whole song. Say, \"Hold your own part like a cup of water and do not spill it into the other one.\" Two different notes that sound well together make harmony.\nStep 3: The round. Write Figure 1. The round is called Come, My Friend. Learn it in unison first: rhythm, tune, words.\nLine 1: Come, my friend. Line 2: Run with me. Line 3: Kick the ball up high. Line 4: Goal! Goal!\nEach line lasts four beats. In line 3 the first four notes are short: two of them in one beat.\nStep 4: Two groups. Group 1 begins. When it reaches line 2, group 2 begins with line 1. Each group sings the round three times and then stops. So group 1 ends first and group 2 four beats later. Figure 1 shows who sings which line at which time. Ask, \"What does group 1 sing while group 2 sings line 1?\" (Line 2.)\nStep 5: More groups. If it is safe, try four groups. Each begins one line later. Now all four lines can be heard at the same time. Sing lightly; whoever shouts gets lost.\nStep 6: Listen. Two groups sing, the others close their eyes and raise a hand when they hear the word \"Goal\". Ask why the round never sounds wrong. (All its notes are d, m and s, and these fit together.)\nBoard summary:\nPart-singing: groups sing different notes at the same time, and the notes fit together.\nHarmony: different notes that sound well together.\nRound: all sing the same tune, but each group begins later than the one before.\nCome, My Friend\nLine 1: d m d - (Come, my friend)\nLine 2: m s m - (Run with me)\nLine 3: ss d'd' s - (Kick the ball up high)\nLine 4: s, - d - (Goal! Goal!)\nEvery line has 4 beats.\nGroup 2 begins when group 1 begins line 2.\nRules: keep the beat, hold your own part, sing lightly, listen.\n(Pupils copy the round and Figure 1.)",
+   "evaluation": "1. What is harmony?\n2. What is a round?\n3. When does group 2 begin in our round?\n4. How many beats has each line of the round?\n5. Group 1 sings line 4. Which line does group 2 sing?\n6. Why do we sing lightly in a round?\nAnswers:\n1. Different notes that sound well together\n2. All sing the same tune, but each group begins later than the one before\n3. When group 1 begins line 2\n4. 4 beats\n5. Line 3\n6. So that we hear the other groups and do not get lost",
+   "conclusion": "Sing the round while walking in two circles, one inside the other. When both groups have stopped, stay silent for four beats. Ask, \"What is harder, to sing alone or to hold your own part next to another?\" Hear a few answers.",
+   "assignment": "1. Teach the round to two people at home and try to sing it together.\n2. Group 1 begins the round. The round has 4 lines of 4 beats. After how many beats has group 1 sung it once?\n3. Explain with your own words the difference between unison and part-singing.\nAnswers:\n2. 4 x 4 = 16 beats\n3. Unison: all sing the same notes at the same time. Part-singing: groups sing different notes that fit together",
+   "figures": [
+    {
+     "n": 1,
+     "title": "A round for two groups",
+     "alt": "Above: the four lines of the round Come, My Friend with solfa notes and words, four beats each. Below: group 1 sings lines 1, 2, 3, 4, 1, 2; group 2 begins with line 1 when group 1 sings line 2."
+    }
+   ]
+  },
+  {
+   "id": "p6-cultural-and-creative-arts-2-05",
+   "term": 2,
+   "week": 5,
+   "topic": "Tie and Dye",
+   "subtopic": "Cloth, resist, dye and safety",
+   "minutes": 40,
+   "covers": [
+    "Fabric Decoration by Tie and Dye Methods."
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. explain what tie and dye is\n2. choose a cloth that takes dye well\n3. name the materials and what each one is for\n4. state five safety rules for dyeing",
+   "materials": "A piece of adire or another tie and dye cloth, scraps of cotton and of nylon or polyester, string, rubber bands, a cup of strong tea or zobo drink, two saucers, chalk.",
+   "previous_knowledge": "Pupils know traditional fabrics such as adire from Primary 3 and weaving with paper from Primary 5.",
+   "introduction": "Pass the patterned cloth round. \"Feel it. Is the pattern painted, printed or sewn on? Look at the back.\" The pattern is seen on both sides. \"Somebody made this pattern with nothing but string and a pot of dye. How can string make a picture?\" Let pupils guess.",
+   "presentation": "Step 1: What it is. \"Tie and dye is a way of decorating cloth. We tie, fold or stitch parts of the cloth tightly and then put it into dye. The tied parts stay light, because the dye cannot get in.\" Anything that keeps the dye away is called a resist. Draw Figure 1: the string presses the cloth together, the dye reaches only the open parts. The Yoruba call cloth decorated in such ways adire. Kano is known for its old indigo dye pits, and tie and dye is made today in many parts of Nigeria.\nStep 2: Which cloth? Put a drop of zobo drink on cotton and on nylon. On cotton it sinks in and spreads. On nylon it stays on top or runs off. \"Cotton drinks the dye.\" White or light cotton is best. New cloth is washed first, because starch in it keeps the dye out.\nStep 3: Materials and their work. Cotton cloth: is decorated. String, raffia, rubber bands: tie. Small stones, beans, bottle tops without sharp edges: make rings. Needle and strong thread: stitch. Dye: gives the colour. Bucket or bowl: holds the dye. Stick or long spoon: turns the cloth. Gloves and apron: protect. Line and pegs: drying.\nStep 4: Dyes. Plants give dyes: indigo leaves blue, turmeric yellow, onion skins yellow to brown, kola nut brown. Factory dyes come as powder. Some need caustic soda, which burns skin and eyes. \"Caustic soda is only for trained adults. We use turmeric.\"\nStep 5: Safety. Pupils say each rule with its reason: old clothes or an apron, because dye stains; gloves or a stick; never taste a dye; no dyeing in cooking pots that are still used; only the teacher boils anything; wipe a wet floor at once; wash the hands at the end.\nStep 6: Decide. Pupils draw a square of 6 cm and sketch the pattern they would like: rings, stripes, squares or a leaf. Next week they learn to tie.\nBoard summary:\nTie and dye: decorating cloth by tying, folding or stitching parts of it tightly before it is put into dye.\nResist: anything that keeps the dye away, such as string, a fold or a stitch.\nBest cloth: white or light cotton. Wash new cloth first to take out the starch.\nMaterials: cloth, string or rubber bands, stones, needle and thread, dye, bucket, stick, gloves, apron, line.\nPlant dyes: indigo (blue), turmeric (yellow), onion skins (yellow to brown), kola nut (brown)\nSafety:\n1. Wear old clothes, an apron and gloves.\n2. Never taste a dye.\n3. Only the teacher boils the dye.\n4. Wipe up spills at once.\n5. Wash your hands at the end.\nCaustic soda is only for trained adults.\n(Pupils draw Figure 1.)",
+   "evaluation": "1. What is tie and dye?\n2. What is a resist?\n3. Why is cotton better than nylon for dyeing?\n4. Why do we wash new cloth before dyeing?\n5. Which colour does indigo give?\n6. Name three safety rules for dyeing.\nAnswers:\n1. Decorating cloth by tying, folding or stitching parts of it tightly before it is put into dye\n2. Anything that keeps the dye away from a part of the cloth\n3. Cotton takes in the dye; nylon hardly does\n4. To take out the starch, which keeps the dye out\n5. Blue\n6. Any three, such as: wear old clothes and gloves, never taste a dye, only the teacher boils, wipe up spills, wash the hands",
+   "conclusion": "Look again at the cloth from the beginning. Pupils now point to the places where the string must have been. Ask each pupil to bring a clean piece of white or light cotton, about 30 cm by 30 cm, for example from an old shirt or bed sheet, and some string.",
+   "assignment": "1. Test with a drop of water: which cloths at home drink the water quickly and which do not? Write two of each.\n2. Match: string, stick, apron, stone; turns the cloth, protects the clothes, makes a ring, ties.\n3. Ask at home whether somebody owns adire or another dyed cloth. Draw its pattern.\nAnswers:\n2. String ties; stick turns the cloth; apron protects the clothes; stone makes a ring",
+   "figures": [
+    {
+     "n": 1,
+     "title": "How a resist works",
+     "alt": "Left: a cloth with a string round it hangs in a bucket of dye; the string keeps the dye away. Right: the opened cloth is coloured and shows a light ring where the string sat."
+    }
+   ],
+   "care": "Read this first: bring no caustic soda or strong factory dye into the class. Use only a food drink such as zobo for the drop test, and let nobody drink from the test cups."
+  },
+  {
+   "id": "p6-cultural-and-creative-arts-2-06",
+   "term": 2,
+   "week": 6,
+   "topic": "Tie and Dye",
+   "subtopic": "Tying rings and stripes",
+   "minutes": 40,
+   "covers": [
+    "Fabric Decoration by Tie and Dye Methods."
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. tie a cloth for one big ring pattern and for many small rings\n2. tie a cloth for stripes\n3. work out where to tie so that the rings are evenly spaced",
+   "materials": "For each pupil or pair a piece of cotton 30 cm x 30 cm, strong string or rubber bands, small smooth stones or beans, ruler, pencil, scissors, paper labels.",
+   "previous_knowledge": "Pupils know what a resist is and have chosen a pattern.",
+   "introduction": "Hold up a handkerchief at its middle so that it hangs like a closed umbrella. \"If I tie a string round the umbrella here and dye it, what shall we see when I open the cloth?\" Pupils draw their guess in the air. Many draw a line. \"Let us find out why it is a ring.\"",
+   "presentation": "Step 1: Why a ring? Mark a dot in the middle of a square of paper and draw a circle round it. Lift the paper at the dot: all points of the circle come together at the same height. A string at this height touches the whole circle. So one tie gives one ring.\nStep 2: One big pattern. Draw Figure 1, left side. The cloth is 30 cm wide, so the middle is 30 ÷ 2 = 15 cm from each side. We want rings 4 cm, 8 cm and 12 cm from the middle. Lift the cloth at the middle, smooth it down and tie it at 4, 8 and 12 cm. The biggest ring will be 2 x 12 = 24 cm wide. It fits on the cloth, because 24 is smaller than 30.\nStep 3: Many small rings. Put a small stone or bean under the cloth, hold it from above and wind the string tightly below it. Each stone gives one small ring. Mark the places first with light pencil dots, for example three rows of three. That makes 3 x 3 = 9 rings.\nStep 4: Stripes. Draw the right side of Figure 1. Fold the cloth to and fro like a fan, about 3 cm wide, until it is a long strip. Tie the strip at equal distances, for example every 6 cm: at 6, 12, 18 and 24 cm. Four ties give four light stripes across the cloth.\nStep 5: Tie your own. Pupils choose one of the three ways. The rules: pull the string tight, wind it at least five times round the same place, make a firm knot and leave a long end. String goes round the cloth only, never round a finger, a wrist or a neck. A partner tests each tie by pulling gently: if it slides, it must be tied again.\nStep 6: Label. Write the name on a paper strip with a pencil, tie it on, and draw in the notebook what you expect to see. Keep the dry bundles in a box. Collect stones, beans and string and sweep the floor.\nBoard summary:\nThree ways of tying:\n1. Lift the cloth at the middle and tie it: big rings, one inside the other.\n2. Tie in small stones or beans: many small rings.\n3. Fold the cloth like a fan and tie the strip: stripes.\nOne tie gives one ring or one stripe.\nExample: cloth 30 cm wide\nMiddle: 30 ÷ 2 = 15 cm from each side\nTies at 4, 8 and 12 cm from the middle\nWidth of the biggest ring: 2 x 12 = 24 cm\nRules: pull tight, wind at least five times, make a firm knot, label the bundle.\nTight string: clear pattern. Loose string: the dye creeps in.\n(Pupils draw Figure 1.)",
+   "evaluation": "1. Which pattern do we get when we lift the cloth at the middle and tie it?\n2. What do small stones in the cloth make?\n3. How do we fold and tie a cloth for stripes?\n4. A cloth is 40 cm wide. How far is the middle from the sides?\n5. A tie is 10 cm from the middle. How wide is the ring?\n6. What happens when the string is loose?\nAnswers:\n1. Rings, one inside the other\n2. Small rings\n3. Fold it to and fro like a fan and tie the strip at equal distances\n4. 40 ÷ 2 = 20 cm\n5. 2 x 10 = 20 cm\n6. The dye creeps under it and the pattern is not clear",
+   "conclusion": "Hold up three bundles, one of each way. The class calls out the pattern that sleeps in each: rings, small rings, stripes. Ask them to be patient. \"Next week we learn two more ways, and then all bundles go into the dye.\"",
+   "assignment": "1. Practise the umbrella tie on a paper serviette or an old cloth. Open it and look at the marks of the folds.\n2. A cloth is 50 cm wide. Ties are 6, 12 and 18 cm from the middle. How wide is the biggest ring? Does it fit?\n3. Draw the pattern for four rows of five tied stones. How many rings are there?\nAnswers:\n2. 2 x 18 = 36 cm; it fits, because 36 is smaller than 50\n3. 4 x 5 = 20 rings",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Tying for rings and for stripes",
+     "alt": "Left: a cloth hangs from its middle and is tied at 4, 8 and 12 cm; dyed and opened it shows three light rings. Right: a cloth folded like a fan is tied at 6, 12, 18 and 24 cm; it shows four light stripes."
+    }
+   ],
+   "care": "Read this first: String goes round cloth only, never round a neck, a wrist or a finger. Count scissors out and in, and keep small stones and beans out of mouths and noses."
+  },
+  {
+   "id": "p6-cultural-and-creative-arts-2-07",
+   "term": 2,
+   "week": 7,
+   "topic": "Tie and Dye",
+   "subtopic": "Folding with boards and stitching a shape",
+   "minutes": 40,
+   "covers": [
+    "Fabric Decoration by Tie and Dye Methods."
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. fold a cloth into a small square and press it between two flat boards\n2. stitch a simple shape for dyeing\n3. predict which parts of the folded cloth stay light",
+   "materials": "Cotton pieces 30 cm x 30 cm, two flat pieces of wood or two stiff plastic lids for each group, string or strong rubber bands, blunt large needles, strong thread, pencils, paper squares, scissors; the bundles of last week.",
+   "previous_knowledge": "Pupils can tie rings and stripes. In Home Economics they learn the running stitch.",
+   "introduction": "Give each pupil a square of paper. \"Fold it in half, and again in half, and find the corner with four loose tips. Press it with two fingers. Imagine that the dye cannot go where your fingers are. How many light places will the open sheet have?\" (Four, because there are four layers.) Pupils shade the corner on every layer, open the sheet and check.",
+   "presentation": "Step 1: Fold and press. \"In this method the resist is a fold and two boards.\" Draw the upper row of Figure 1. Fold the cloth to and fro like a fan into a strip. Then fold the strip to and fro into a small square packet. Lay one board on top and one below and tie them very firmly together. The dye enters only at the edges that stick out. When the cloth is opened, a net of lines appears, with light squares between them.\nStep 2: Count the squares. Example: the cloth is 30 cm x 30 cm and the packet is 6 cm x 6 cm. 30 ÷ 6 = 5 strips in one direction and 5 in the other. 5 x 5 = 25 squares will be seen. Pupils try it with paper first.\nStep 3: Stitch a shape. Draw the lower row of Figure 1. Draw a leaf, a circle or a straight line with pencil. Sew along the line with large running stitches, about 1 cm long. Use double thread with a big knot. Then hold the cloth and pull the thread until the cloth lies in tight folds, wind the thread round and make a firm knot. After dyeing, the line of the leaf appears as a row of small light marks.\nStep 4: Rules for needles. Count the needles before and after the lesson. A needle that is not used sticks in a piece of cloth, never in clothes or in the mouth. Sew away from the face, and sit so that nobody pushes you. A dropped needle is reported and found at once.\nStep 5: Work. Half of the groups fold and press, the other half stitch. After ten minutes they explain their method to a group of the other kind. Whoever has no bundle yet makes one now.\nStep 6: Predict. Label the bundles and draw in the notebook, side by side, the bundle and the expected pattern. Put all in the box with those of last week.\nBoard summary:\nFold and press:\n1. Fold the cloth like a fan into a strip.\n2. Fold the strip into a small square.\n3. Put it between two boards and tie them firmly.\nResult: a net of lines with light squares.\nExample: cloth 30 cm, square 6 cm: 30 ÷ 6 = 5; 5 x 5 = 25 squares\nStitching:\n1. Draw a line or a shape.\n2. Sew large running stitches along it, with a big knot at the beginning.\n3. Pull the thread tight and make a knot.\nResult: the shape in small light marks.\nNeedle rules: count them, stick them into a cloth, sew away from the face, report a lost needle at once.\n(Pupils draw Figure 1.)",
+   "evaluation": "1. What is the resist when we fold and press?\n2. Which pattern does the folded square give?\n3. A cloth of 40 cm x 40 cm is folded to a square of 8 cm x 8 cm. How many squares appear?\n4. Which stitch do we use for the shape?\n5. What do we do with the thread after sewing?\n6. Where do we put a needle that is not in use?\nAnswers:\n1. The folds and the two boards\n2. A net of lines with light squares\n3. 40 ÷ 8 = 5; 5 x 5 = 25 squares\n4. Large running stitches\n5. We pull it tight and make a firm knot\n6. We stick it into a piece of cloth",
+   "conclusion": "Count the needles together: \"We began with ten, we end with ten.\" Lay five bundles in a row, one for each way learnt so far: big rings, small rings, stripes, fold and press, stitching. The class names them. Next week is dyeing day; pupils bring old clothes or an apron.",
+   "assignment": "1. Fold a paper square into 9 equal squares, then open it. How many fold lines go from top to bottom and how many from side to side?\n2. Practise large running stitches along a pencil line on a scrap of cloth, with an adult near you.\n3. Draw the motif from your family's cloth or from a leaf that you would like to stitch.\nAnswers:\n1. Two from top to bottom and two from side to side",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Folding with boards and stitching",
+     "alt": "Upper row: a cloth folded to a strip, to a square, pressed between two boards tied with string, and the opened cloth with 25 light squares. Lower row: a leaf drawn, sewn with large stitches, pulled tight and knotted, and the dyed cloth with a leaf of light marks."
+    }
+   ],
+   "care": "Read this first: count the needles before and after the lesson and look for a lost one at once. With a big class let only one small group sew near you. A pupil who is pricked washes the place and gets a clean plaster."
+  },
+  {
+   "id": "p6-cultural-and-creative-arts-2-08",
+   "term": 2,
+   "week": 8,
+   "topic": "Tie and Dye",
+   "subtopic": "Dyeing day with turmeric",
+   "minutes": 80,
+   "covers": [
+    "Fabric Decoration by Tie and Dye Methods."
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. put the steps of dyeing in the right order\n2. dye a tied cloth safely with a plant dye\n3. rinse, untie and dry the cloth\n4. explain why some patterns are clear and others are not",
+   "materials": "The tied bundles; a bath of turmeric prepared by the teacher (about 5 level tablespoons of ground turmeric in 5 litres of water, simmered for 20 to 30 minutes at home and cooled until it is only hand-warm); two buckets, clean water, sticks, gloves or plastic bags for the hands, blunt scissors, a line in the shade, pegs, old newspapers, soap.",
+   "previous_knowledge": "Pupils have tied, folded or stitched cotton cloth and know the safety rules.",
+   "introduction": "Hold a strip of white cotton. Dip one half for a moment into the turmeric bath and lift it. The class sees the change. \"What colour is the water? What colour is the cloth now? And what will the string do in there?\" Say, \"Today your bundles tell their secret.\"",
+   "presentation": "Step 1: Get the place ready. Work outside or at an open door. Spread newspapers. Pupils put on aprons or old clothes and roll up their sleeves. Repeat the rules: do not taste, do not splash, use gloves or a stick. \"Turmeric is a spice, but it stains skin and clothes, and this water is no food.\" The teacher boiled the bath earlier and tests with his or her own hand that it is no longer hot.\nStep 2: Wet the bundles. Each bundle goes into clean water for a few minutes and is squeezed. Wet cloth takes the dye evenly. Dry cloth takes it in patches. Check once more that all knots are firm and the labels are on.\nStep 3: Into the dye. Draw Figure 1 and point to picture 2. Two pupils from each group lay the bundles into the bath with a stick. All must be under the dye and have room to move. Stir gently every few minutes. The cloth stays in for about 30 minutes.\nStep 4: While we wait. Pupils draw the six pictures of Figure 1 in their notebooks and write one sentence to each. Ask, \"What would happen if we opened the string now?\" (The dye would run into the light parts.) Let each group tell the class which way of tying it used and which pattern it expects.\nEnd of the first period.\nStep 5: Rinse, untie, dry. Lift the bundles with the stick and let them drip. Rinse them in clean water without soap, still tied, and change the water until it is nearly clear. Then cut or open the string carefully. Do not cut the cloth. Now comes the best moment: everybody opens the cloth at your sign. Rinse once more, stretch it and hang it on the line in the shade. Strong sun makes turmeric fade. Pour the cool dye water on bare ground away from the well, clean buckets and tools, and wash hands with soap.\nStep 6: Read the cloth. Compare each cloth with the drawing made before. Is the pattern clear? If it is weak, look for the cause: string too loose, too few turns, too short in the dye, not enough room in the bucket, untied before rinsing. Groups name one thing they will do better.\nBoard summary:\nThe steps of dyeing:\n1. Wet the bundle and squeeze it.\n2. Put it into the dye for about 30 minutes and stir.\n3. Rinse it in clean water while it is still tied.\n4. Untie it carefully.\n5. Rinse it again.\n6. Dry it in the shade.\nWhy? Wet cloth takes the dye evenly. Rinsing before untying keeps the light parts clean. Strong sun makes turmeric fade.\nReasons for a weak pattern: loose string, too few turns, too short in the dye, bucket too full.\nSafety: only the teacher boils; use gloves or a stick; do not taste; wash hands with soap.\nSoap can turn turmeric yellow reddish, so rinse the cloth without soap.\n(Pupils draw Figure 1.)",
+   "evaluation": "1. Put in order: untie, wet, dry, dye, rinse while tied, rinse again.\n2. Why do we wet the bundle before dyeing?\n3. How long does the cloth stay in the turmeric bath?\n4. Why do we rinse before we untie?\n5. Why does the cloth dry in the shade?\n6. Name two reasons for a pattern that is not clear.\nAnswers:\n1. Wet, dye, rinse while tied, untie, rinse again, dry\n2. So that it takes the dye evenly\n3. About 30 minutes\n4. So that loose dye does not run into the light parts\n5. Strong sun makes the colour fade\n6. Any two: loose string, too few turns, too short in the dye, bucket too full, untied too early",
+   "conclusion": "Walk with the class along the line of wet cloths as in a gallery. Every group says one sentence: \"We tied ..., and we got ...\" The last task is to check the ground: no string, no needle, no puddle is left behind.",
+   "assignment": "1. Write a report of dyeing day in six sentences, one for each step.\n2. Two baths of 5 litres are needed for the class. One bath needs 5 tablespoons of turmeric. How many tablespoons are needed for both, and how many for each litre?\n3. Why do we not pour dye water near a well?\nAnswers:\n2. 2 x 5 = 10 tablespoons; 5 ÷ 5 = 1 tablespoon for each litre\n3. It could make the drinking water dirty",
+   "figures": [
+    {
+     "n": 1,
+     "title": "The six steps of dyeing",
+     "alt": "1 The tied bundle goes into clean water. 2 It lies in the yellow dye for 30 minutes and is stirred with a stick. 3 It is rinsed while still tied. 4 The string is opened. 5 The open cloth is rinsed again. 6 It hangs on a line in the shade."
+    }
+   ],
+   "care": "Read this first: boil the turmeric at home or in the kitchen, never among pupils, and bring it hand-warm. Turmeric stains clothes, so tell parents before. Check who has a skin illness or an allergy, and keep the buckets where nobody can fall."
+  },
+  {
+   "id": "p6-cultural-and-creative-arts-2-09",
+   "term": 2,
+   "week": 9,
+   "topic": "Tie and Dye",
+   "subtopic": "Judging, finishing and pricing our cloth",
+   "minutes": 40,
+   "covers": [
+    "Fabric Decoration by Tie and Dye Methods."
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. judge a dyed cloth with four questions\n2. turn a dyed cloth into a wall hanging\n3. work out the cost and the profit of ten cloths",
+   "materials": "The dry dyed cloths, straight sticks about 35 cm long, string, needles and thread or clothes pegs, a flat place for smoothing, paper for labels, chalk.",
+   "previous_knowledge": "Pupils have dyed their own cloth and can calculate with naira.",
+   "introduction": "Lay out two dyed cloths. \"You are a buyer in Osogbo. Which one do you take, and what do you tell the seller about it?\" Two pupils play buyer and seller. Listen for reasons other than \"It is nice.\" Say, \"Today we learn to give reasons.\"",
+   "presentation": "Step 1: Four questions for a cloth. Write them on the board. Is the pattern clear? Is the colour even? Do pattern and cloth fit together, or is one corner empty? Is the work clean, without holes, spots and loose threads? Each question can earn up to 5 points, so the full mark is 4 x 5 = 20. Example: pattern 4, colour 3, plan 4, cleanness 5. Total 4 + 3 + 4 + 5 = 16 out of 20.\nStep 2: Judge kindly. Groups exchange cloths, give points and write one praise and one piece of advice. \"Tie tighter\" helps. \"Ugly\" helps nobody.\nStep 3: Finish. A raw edge frays. Pupils fold 1 cm of each side to the back and fix it with running stitches, or cut a straight fringe by pulling out some threads. Smooth the damp cloth with the flat hand or under a heavy board. Only an adult uses an iron.\nStep 4: A wall hanging. Draw Figure 1. Fold the upper edge 3 cm to the back and sew it down so that a tunnel is made. Push the stick through the tunnel. Tie a string to both ends of the stick. A second stick in the lower edge keeps the cloth straight. Other uses: a scarf, a cover for a book, a patch on a bag.\nStep 5: What does it cost? These prices are only an example. Ten pieces of cloth at 250 naira each: 10 x 250 = 2,500 naira. Turmeric 800 naira. String 300 naira. Total cost: 2,500 + 800 + 300 = 3,600 naira. Cost of one: 3,600 ÷ 10 = 360 naira. If one is sold for 500 naira, the profit is 500 - 360 = 140 naira. For ten: 10 x 140 = 1,400 naira. Ask, \"Which cost did we forget?\" (Our work and time.)\nStep 6: Label. An honest label tells the buyer: name of the maker, cotton, turmeric dye, wash alone in cold water, dry in the shade.\nBoard summary:\nFour questions for a dyed cloth:\n1. Is the pattern clear?\n2. Is the colour even?\n3. Does the pattern fit the cloth?\n4. Is the work clean?\nWall hanging: fold the upper edge, sew a tunnel, push a stick through, tie a string to both ends.\nCost and profit (example):\ncloth 2,500 + turmeric 800 + string 300 = 3,600 naira\none cloth: 3,600 ÷ 10 = 360 naira\nprofit for one: 500 - 360 = 140 naira\nProfit = selling price - cost price\nCare label: wash alone in cold water, dry in the shade.\nOnly an adult uses the iron.\n(Pupils draw Figure 1.)",
+   "evaluation": "1. Name the four questions for judging a dyed cloth.\n2. Why do we fold and sew the edge of a cloth?\n3. What is the tunnel in the wall hanging for?\n4. The cost is 360 naira and the selling price is 450 naira. What is the profit?\n5. What should stand on an honest care label for our cloth?\n6. Say this in a helpful way: \"Your cloth is bad.\"\nAnswers:\n1. Is the pattern clear? Is the colour even? Does the pattern fit the cloth? Is the work clean?\n2. So that it does not fray\n3. The stick goes through it\n4. 450 - 360 = 90 naira\n5. Wash alone in cold water, dry in the shade (also the maker, cotton, turmeric dye)\n6. For example: Your colour is even. Tie tighter next time and the rings will be clear.",
+   "conclusion": "Hang the finished cloths on a line across the class. Each maker reads out the label. Decide together which cloths will decorate the stage when the class performs its play next term.",
+   "assignment": "1. Finish the edge of your cloth at home with an adult near you.\n2. Five cloths cost 5 x 200 naira, the dye 400 naira and the string 100 naira. What does one cloth cost? What is the profit for one if it is sold for 400 naira?\n3. Write a care label for your cloth.\nAnswers:\n2. 1,000 + 400 + 100 = 1,500 naira; 1,500 ÷ 5 = 300 naira for one; profit 400 - 300 = 100 naira\n3. Look for: cotton, wash alone in cold water, dry in the shade",
+   "figures": [
+    {
+     "n": 1,
+     "title": "A wall hanging from a dyed cloth",
+     "alt": "Left: the upper edge of the cloth is folded 3 cm to the back and sewn down, which makes a tunnel. Right: a stick lies in the tunnel, a string joins its ends and hangs on a nail, and a second stick keeps the lower edge straight."
+    }
+   ]
+  },
+  {
+   "id": "p6-cultural-and-creative-arts-2-10",
+   "term": 2,
+   "week": 10,
+   "topic": "Forms of Dance",
+   "subtopic": "Four forms of dance",
+   "minutes": 40,
+   "covers": [
+    "Forms of dance."
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. name and describe four forms of dance\n2. give the purpose of each form\n3. show one typical movement or posture of two forms",
+   "materials": "A drum or tins, an open space, cards with the names of the four forms, chalk.",
+   "previous_knowledge": "Pupils know features of Nigerian traditional dances and components of dance from Primary 4 and 5.",
+   "introduction": "Beat a rhythm and let pupils move freely for one minute. Stop. \"Where did you learn these steps? From your village, from a party, from a friend, from your own head?\" Hands go up for each. \"You see, dance has several homes. Today we visit four of them.\"",
+   "presentation": "Step 1: Traditional dance. \"It belongs to a community and is handed down from old to young.\" Examples: Swange of the Tiv, Atilogwu of the Igbo, Bata of the Yoruba. It is danced at festivals, weddings and coronations. The drum speaks to the dancers, and costumes show where they come from.\nStep 2: Social dance. \"It is danced for fun and to meet people.\" At parties and birthdays everybody may join. The steps are easy, and fashions change quickly. In ballroom dancing, for example the waltz, two partners move together in threes: ONE two three.\nStep 3: Theatre dance. \"It is made for a stage and an audience.\" The dancers train for a long time and often tell a story. One kind is ballet, which grew in Europe, with pointed feet and turned-out legs. A dance drama tells a whole story with movement and music.\nStep 4: Creative or contemporary dance. \"Here dancers look for new movements of their own.\" They mix steps from different places, use the floor and show a feeling or an idea, for example rain, fear or freedom.\nStep 5: Compare. Draw Figure 1 as a table and fill it together: form, where, for whom, example. Ask, \"Can one dance change its form?\" (Yes. When a festival dance is arranged for a stage with a paying audience, it works as theatre dance.)\nStep 6: Four corners. Put one card into each corner of the space. Groups go to a corner, talk for three minutes and show eight beats that fit the card: a traditional step from their home area, a party step, a slow stage movement that tells \"I have lost my goat\", a new movement for rain. The class guesses the form. Everybody chooses movements that are decent and safe. Whoever does not dance for reasons of faith or health keeps the beat or judges the forms.\nBoard summary:\nForms of dance:\n1. Traditional dance: belongs to a community and is handed down. Festivals, weddings. Example: Swange of the Tiv.\n2. Social dance: for fun and meeting people. Parties. Example: party dance, waltz.\n3. Theatre dance: made for a stage and an audience. Example: ballet, dance drama.\n4. Creative or contemporary dance: new movements that show a feeling or an idea.\nOne dance can change its form: a festival dance that is arranged for the stage becomes theatre dance.\nWe respect the dances of all peoples.\n(Pupils copy the table of Figure 1 and add one example of their own.)",
+   "evaluation": "1. Name four forms of dance.\n2. Which form is handed down from old to young in a community?\n3. Where is theatre dance performed and for whom?\n4. In which groups of beats does a waltz go, twos, threes or fours?\n5. What is special about creative dance?\n6. Which form is it? a) At a birthday everybody joins in b) Dancers on a stage tell the story of a hunter\nAnswers:\n1. Traditional, social, theatre and creative (contemporary) dance\n2. Traditional dance\n3. On a stage, for an audience\n4. In threes\n5. The dancers find new movements to show a feeling or an idea\n6. a) social dance b) theatre dance",
+   "conclusion": "Finish with a circle. Each corner group repeats its eight beats in turn, so that 4 x 8 = 32 beats make one long class dance through all four forms. Ask pupils which form they would like to learn more about and why.",
+   "assignment": "1. Ask an older person about a dance from the time when he or she was young: its name, occasion and dress.\n2. Draw a dancer in one of the four forms with the line of action from Term 1.\n3. Sort: masquerade dance at a village festival, ballet in a theatre, dance at a naming party, a new dance about the wind.\nAnswers:\n3. Traditional; theatre; social; creative",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Four forms of dance",
+     "alt": "A table of traditional, social, theatre and creative dance with the place, the people for whom it is danced, and an example."
+    }
+   ],
+   "care": "Read this first: some families do not take part in certain dances because of their faith. Speak of all dances with respect, force nobody, give another task, and allow only decent and safe movements."
+  },
+  {
+   "id": "p6-cultural-and-creative-arts-3-01",
+   "term": 3,
+   "week": 1,
+   "topic": "Forms of Dance",
+   "subtopic": "Solo, duet, group dance and formations",
+   "minutes": 40,
+   "covers": [
+    "Forms of dance."
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. tell solo, duet and group dance apart\n2. name five formations for a group dance\n3. perform a group dance of 32 counts with three formations",
+   "materials": "A drum or tins, chalk or stones for marking the ground, an open space.",
+   "previous_knowledge": "Pupils know four forms of dance and count beats in fours and eights.",
+   "introduction": "Let one pupil move eight beats alone, then two pupils, then ten at once without any plan. The ten bump into one another. Ask, \"Why was it easy for one and hard for ten?\" (Ten need places and a plan.) \"Today we learn how a crowd becomes a dance group.\"",
+   "presentation": "Step 1: How many dance? Solo: one dancer; all eyes are on this person. Duet: two dancers; they answer, mirror or support each other. Group dance: three or more dancers; it is strong when all move as one. In many Nigerian dances the group keeps the step while a soloist comes forward, shows skill and goes back.\nStep 2: Formations. \"A formation is the shape that the dancers make on the ground.\" Draw Figure 1, seen from above as a bird sees it: line, two lines facing each other, circle, V shape, and rows with gaps, so that every face is seen. Groups of eight stand in each formation when you call its name. Give them eight beats to get there.\nStep 3: Rules for moving in a group. Keep one arm's length of room. Look where you go. Walk to the new place in the beat and do not run. Know your neighbour on both sides. No pushing, no lifting of other children.\nStep 4: Plan a dance of 32 counts. 32 = 4 x 8. Write the plan.\nCounts 1 to 8: rows with gaps, step to the right and close, step to the left and close, twice.\nCounts 9 to 16: walk into the circle.\nCounts 17 to 24: the circle stands and claps; one soloist dances in the middle.\nCounts 25 to 32: walk into a V shape, last beat: arms up and hold.\nStep 5: Practise. First walk the ways without music and count aloud. Then add the drum slowly. Then add arms and faces. In a big class half dances and half counts and keeps the beat; then they change.\nStep 6: Show and tell. Each half performs. The watchers answer: Was the circle round? Did all arrive on the beat? What did the soloist add?\nBoard summary:\nSolo: one dancer. Duet: two dancers. Group dance: three or more dancers.\nFormation: the shape that the dancers make on the ground.\nFive formations: line, two facing lines, circle, V shape, rows with gaps\nRules: keep one arm's length of room, look where you go, move in the beat, no pushing and no lifting.\nOur dance of 32 counts:\n1 to 8: rows, steps right and left\n9 to 16: walk into the circle\n17 to 24: solo in the middle, the others clap\n25 to 32: walk into a V, arms up on the last beat\n4 x 8 = 32 counts\n(Pupils draw the formations of Figure 1.)",
+   "evaluation": "1. How many dancers are there in a duet?\n2. What is a formation?\n3. Name four formations.\n4. Why do dancers in the back row stand in the gaps of the front row?\n5. In which counts of our dance does the soloist perform?\n6. How many groups of eight counts are in a dance of 48 counts?\nAnswers:\n1. Two\n2. The shape that the dancers make on the ground\n3. Any four: line, two facing lines, circle, V shape, rows with gaps\n4. So that the audience can see every dancer\n5. 17 to 24\n6. 48 ÷ 8 = 6",
+   "conclusion": "Perform the dance once more with everybody who wants to dance, others at the drums. Stretch arms and legs slowly and drink water. Tell the class to remember this dance, because it can open the show later this term.",
+   "assignment": "1. Draw a plan of a dance for six dancers with three formations, seen from above.\n2. Watch a dance at a celebration or on television. Which formations did you see? Was there a soloist?\n3. Write what a duet of a hen and a hawk could look like, in three sentences.\nAnswers:\n1. Six dots in each of the three plans, with arrows from one plan to the next",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Five formations, seen from above",
+     "alt": "Eight dancers as dots: in a line, in two facing lines, in a circle, in a V shape open to the back, and in two rows with gaps. The audience is below."
+    }
+   ],
+   "care": "Read this first: Clear the ground of stones and keep the drum corner free. Nobody is forced to dance; a pupil may count, drum or judge. A pupil with asthma or pain rests at once."
+  },
+  {
+   "id": "p6-cultural-and-creative-arts-3-02",
+   "term": 3,
+   "week": 2,
+   "topic": "Theatre",
+   "subtopic": "Theatrical elements: what a performance is made of",
+   "minutes": 40,
+   "covers": [
+    "Theatrical elements and personnel"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. explain what theatre is\n2. name eight elements of the theatre\n3. sort the elements into those we see, those we hear and the people",
+   "materials": "A chair, a scarf, a stick, a tin or bell, a torch or lamp if there is one, cards with the names of the elements, chalk.",
+   "previous_knowledge": "Pupils know drama, characters and role play from Primary 4 and 5.",
+   "introduction": "Without a word sit down on a chair, look at an empty hand, look at the door and wait. Then knock on the wood with the other hand and jump up. Ask, \"What happened? Who was I? What was the knock? What made you watch?\" Everything that the pupils name goes on the board. \"You have just found the building stones of the theatre.\"",
+   "presentation": "Step 1: Theatre. \"Theatre is the art of acting out a story before people who are present.\" Without a story there is nothing to show. Without actors nobody shows it. Without an audience it is only practice.\nStep 2: The stones. Give eight pupils a card each: story (script), actors, audience, stage, set and props, costume and make-up, light, sound. Each one steps forward, and the class explains the element with your help.\nStory: what happens; the written play is the script.\nActors: they play the characters.\nAudience: the people who watch and answer with laughter or silence.\nStage: the place where the actors play.\nSet and props: the set shows the place; props are things that actors use, such as a cup.\nCostume and make-up: show who the character is.\nLight: helps us see and shows day or night.\nSound: speech, music, rain, a cock that crows.\nStep 3: Sort them. Draw Figure 1. Three groups: the people (actors, audience), what we see (stage, set and props, costume and make-up, light), what we hear (sound). The story joins all three. Ask, \"Where do words belong?\" (They come from the story, and we hear them as sound.)\nStep 4: Take one away. Two pupils play a very short scene: a child has lost the money for bread and must tell mother. Play it once with everything. Then take away one element each time: without sound, without props, without looking at the audience. After each time ask what was missing. Pupils learn that a play can live without lamps and paint, but not without story, actors and audience.\nStep 5: Build it. Groups get an empty corner, a scarf and a stick. In five minutes they show a place (hospital, bus, farm) and use at least five elements. The others name the elements that they noticed.\nBoard summary:\nTheatre is the art of acting out a story before people who are present.\nElements of the theatre:\n1. Story or script: what happens\n2. Actors: play the characters\n3. Audience: the people who watch\n4. Stage: the place for acting\n5. Set and props: show the place; things that actors use\n6. Costume and make-up: show who a character is\n7. Light: helps us see, shows day or night\n8. Sound: speech, music and noises\nPeople: actors, audience\nWe see: stage, set and props, costume and make-up, light\nWe hear: sound\nA play needs at least a story, actors and an audience.\n(Pupils copy Figure 1.)",
+   "evaluation": "1. What is theatre?\n2. What is a script?\n3. What is the difference between set and props?\n4. Which element shows whether a character is a nurse or a farmer?\n5. Name two things that belong to sound.\n6. Which three elements can a play never do without?\nAnswers:\n1. The art of acting out a story before people who are present\n2. The written play\n3. The set shows the place; props are things that actors use\n4. Costume (with make-up)\n5. Any two: speech, music, noises such as rain or a bell\n6. Story, actors and audience",
+   "conclusion": "Do the first scene with the chair and the knock again. This time pupils call out each element as soon as it appears. Remind them, \"Good theatre is not expensive. A stick can be a fishing rod, a flute or a walking stick. Your playing decides.\"",
+   "assignment": "1. Think of a play, film or masquerade that you have seen. Name five elements in it.\n2. Find in your home three things that could be props, and write for which character.\n3. Which element is missing? a) The hall is ready and the actors play, but nobody has come. b) The nurse wears a school uniform.\nAnswers:\n3. a) the audience b) the right costume",
+   "figures": [
+    {
+     "n": 1,
+     "title": "The elements of the theatre",
+     "alt": "The story joins three groups. People: actors and audience. We see: stage, set and props, costume and make-up, light. We hear: speech, music and noises."
+    }
+   ]
+  },
+  {
+   "id": "p6-cultural-and-creative-arts-3-03",
+   "term": 3,
+   "week": 3,
+   "topic": "Theatre",
+   "subtopic": "Theatrical personnel: the people who make a play",
+   "minutes": 40,
+   "covers": [
+    "Theatrical elements and personnel"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. explain what theatrical personnel means\n2. state the work of eight people in the theatre\n3. match problems in a production with the person who solves them",
+   "materials": "Cards with the names of the jobs, a whistle or bell, a hat, a broom, a hammer or picture of a hammer, a torch, a cloth, a notebook, chalk.",
+   "previous_knowledge": "Pupils know the elements of the theatre.",
+   "introduction": "Say, \"Here is a broken play. The king enters without a crown, the lamp goes out, nobody knows who comes next and the audience has no chairs.\" Ask, \"Whose fault is it? Only the actors'?\" Let pupils feel that many people are needed whom the audience never sees.",
+   "presentation": "Step 1: The word. \"Personnel are the people who work in a place. Theatrical personnel are all the people who make a play.\" Some work on the stage, others behind it, others in front of the house.\nStep 2: Before the play. Draw Figure 1 from the top. The playwright writes the script. The producer finds the money and the place and plans the whole work. The director reads the script, chooses the actors with others and leads the rehearsals. The director is the eye of the audience before the audience comes.\nStep 3: On and behind the stage. The actors play the characters. The stage manager keeps the order: calls the actors in time and says when light and sound begin. The designers plan the set, the costumes and the light. The make-up artist changes faces. The prompter whispers a forgotten line. Stage hands carry the set.\nStep 4: In front of the house. The publicity team makes posters. The ushers show people to their seats and help in an emergency. The box office sells tickets and counts the money.\nStep 5: Who helps? Read out the problems. Pupils hold up the right card.\nThe curtain opens too early. (stage manager)\nNobody in town knows about the play. (publicity team)\nAn actor speaks with the back to the people. (director)\nThe farmer needs a torn shirt. (costume designer)\nAn old lady cannot find a seat. (usher)\nThere is no money for wood. (producer)\nStep 6: Our own team. In three weeks the class begins to rehearse a play. Pupils write a secret note: first wish, second wish and why. A good reason is, for example, \"I am tidy, so I can be stage manager.\" Tell them that nobody is \"only\" a helper: a play with ten good actors and no stage manager ends in confusion. In a small group one person may have two jobs.\nBoard summary:\nTheatrical personnel: all the people who make a play.\nPlaywright: writes the script\nProducer: finds money and place, plans the whole work\nDirector: leads the actors and the rehearsals\nActors: play the characters\nStage manager: keeps order behind the stage, calls actors, light and sound\nDesigners: plan set, costumes and light\nMake-up artist: changes faces\nPrompter: whispers forgotten lines\nStage hands: carry the set\nUshers: show people to their seats\nPublicity team: makes the play known\nEvery job is important.\n(Pupils copy the tree of Figure 1.)",
+   "evaluation": "1. What does theatrical personnel mean?\n2. Who writes the script?\n3. What is the work of the director?\n4. Who calls the actors in time and keeps order behind the stage?\n5. Who helps an old visitor to find a seat?\n6. What is the difference between a producer and a director?\nAnswers:\n1. All the people who make a play\n2. The playwright\n3. He or she leads the actors and the rehearsals\n4. The stage manager\n5. The usher\n6. The producer finds the money and place and plans the whole work; the director leads the actors and the rehearsals",
+   "conclusion": "Play \"Who am I?\" Pupils act one job without words: sweeping the stage, whispering, sewing, pointing to a seat. The class names it. Collect the notes with the wishes and keep them safe for casting.",
+   "assignment": "1. Write the names of five theatre jobs and one tool that each person needs.\n2. Which job fits you best? Give two reasons.\n3. Who is it? a) \"Please sit in row three.\" b) \"Actors for scene two, get ready!\" c) \"Say it again, but angrier.\"\nAnswers:\n1. For example: playwright, pen; stage manager, bell and list; stage hand, broom\n3. a) usher b) stage manager c) director",
+   "figures": [
+    {
+     "n": 1,
+     "title": "The people who make a play",
+     "alt": "Three groups. Before the play: playwright, producer, director. On and behind the stage: actors, stage manager, designers, make-up artist, prompter, stage hands. In front of the house: publicity team, ushers, box office. Each with its work."
+    }
+   ]
+  },
+  {
+   "id": "p6-cultural-and-creative-arts-3-04",
+   "term": 3,
+   "week": 4,
+   "topic": "Play Production",
+   "subtopic": "From the script to the stage",
+   "minutes": 40,
+   "covers": [
+    "Introduction to play production"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. put the stages of a play production in order\n2. read a short script aloud with feeling\n3. make a list of what a script needs: characters, place, props and sounds",
+   "materials": "Copies of the script or the script on a large sheet, a bucket, paper, chalk.",
+   "previous_knowledge": "Pupils know the elements of the theatre and the people who make a play.",
+   "introduction": "Put an empty bucket in front of the class and say nothing for a moment. \"This bucket is the main actor of our new play. What could its story be?\" Hear three ideas. Then say, \"Our story happens at a tap in a street like yours.\"",
+   "presentation": "Step 1: What production means. \"Play production is the whole work that brings a play from the paper to the audience.\" Draw Figure 1 and explain the seven stages: choose the script, plan, casting, rehearsal, making set and costumes, performance, looking back.\nStep 2: Choosing. A good script for a class fits the age, has a clear message, needs few things and gives work to many. Ours was written for this class. Explain how to read it: the name before the colon tells who speaks, words in brackets tell what to do and are not read aloud.\nStep 3: Read The Empty Bucket with four pupils. The whole class speaks the last line.\n(A tap in a street. A queue of buckets.)\nHauwa: Good morning! Who is the last?\nEmeka: I am. But I am strong. I go first. (He pushes his bucket to the tap.)\nBisi: No! Granny Ebi came before all of us.\nEmeka: The tap does not know her name! (He pulls. The bucket falls. The water runs away.)\nGranny Ebi: Now look. The tap is dry, and all our buckets are empty.\nHauwa: Nobody won.\nEmeka: (quietly) I was thirsty. I am sorry, Granny.\nBisi: The water comes back at four o'clock. We could number the buckets.\nEmeka: I will write the numbers. Granny is number one.\nAll: One line, one tap, water for all!\nStep 4: Understand it. Who wants what? Where does the mood change? (When the bucket falls.) What is the message? (Whoever pushes harms all; order helps everybody.)\nStep 5: The production list. The class works in four groups and writes: characters, place, props, sounds. Compare: four speaking characters and a queue that joins in the last line; a street with a tap; buckets, chalk; running water, a falling bucket.\nStep 6: Read again with feeling. New readers. Emeka is loud at first and quiet at the end. Granny Ebi speaks slowly.\nBoard summary:\nPlay production is the whole work that brings a play from the paper to the audience.\nThe stages:\n1. Choose the script\n2. Plan: time, place, money, jobs\n3. Casting: choose the actors\n4. Rehearsal: practise\n5. Make set, props and costumes\n6. Performance\n7. Look back: what was good, what can be better?\nIn a script: the name before the colon speaks; words in brackets tell what to do.\nOur play: The Empty Bucket\nCharacters: Hauwa, Emeka, Bisi, Granny Ebi, people in the queue\nPlace: a street with a tap\nProps: buckets, chalk\nMessage: whoever pushes harms all; order helps everybody.",
+   "evaluation": "1. What is play production?\n2. What comes first, casting or rehearsal?\n3. Name two things that make a script good for a class.\n4. What do the words in brackets tell us?\n5. Where does the mood of our play change?\n6. What is the message of The Empty Bucket?\nAnswers:\n1. The whole work that brings a play from the paper to the audience\n2. Casting\n3. Any two: it fits the age, has a clear message, needs few things, gives work to many\n4. What the actors do; they are not read aloud\n5. When the bucket falls and the water runs away\n6. Whoever pushes harms all; order helps everybody",
+   "conclusion": "Speak the last line together, first as a whisper, then loudly: \"One line, one tap, water for all!\" Tell pupils that next week the parts are given out. Everybody should read the script at home and think about one part.",
+   "assignment": "1. Copy the lines of one character and underline the most important word in each line.\n2. Write two more lines for a new character in the queue.\n3. Put in order: performance, casting, choose the script, look back, rehearsal.\nAnswers:\n3. Choose the script, casting, rehearsal, performance, look back",
+   "figures": [
+    {
+     "n": 1,
+     "title": "From the script to the stage",
+     "alt": "Seven stages joined by arrows: choose the script, plan, casting, rehearsal, set with props and costumes, performance, look back. A broken arrow leads from looking back to the next play."
+    }
+   ]
+  },
+  {
+   "id": "p6-cultural-and-creative-arts-3-05",
+   "term": 3,
+   "week": 5,
+   "topic": "Casting and Rehearsal",
+   "subtopic": "Casting: the right person for the part",
+   "minutes": 40,
+   "covers": [
+    "Casting and rehearsal"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. explain casting and audition\n2. read a line in three different ways\n3. judge an audition fairly with a list of points",
+   "materials": "The script of The Empty Bucket, a list for points for each group, a bell, the secret notes with the wishes, chalk.",
+   "previous_knowledge": "Pupils have read the script and know the jobs in a play production.",
+   "introduction": "Say, \"Good morning! Who is the last?\" three times: like a tired person, like a cheerful one, like an angry one. \"Did the words change? What changed?\" (Voice, face, body.) \"Whoever can do this can act. Let us find out who it is.\"",
+   "presentation": "Step 1: Two words. \"Casting is choosing the actors for the parts of a play. An audition is the short test in which people show what they can do.\" The list of the actors with their parts is called the cast.\nStep 2: Know the part first. For each character the class writes two or three words. Emeka: loud, impatient, later sorry. Hauwa: friendly, calm. Bisi: brave, full of ideas. Granny Ebi: old, slow, wise. A part is given for what the actor can do, not for friendship, money, beauty or the bigger body. A girl may play Emeka and a boy may play Granny Ebi if the class and the families agree. A pupil who uses a wheelchair can play every one of these parts.\nStep 3: The points. Draw Figure 1. Four things are judged, each with 1 to 5 points: voice (loud and clear), face and body, understanding of the part, working with others. The highest total is 4 x 5 = 20. Example: Zainab gets 4 + 5 + 4 + 5 = 18 points. Tunde gets 5 + 3 + 3 + 4 = 15 points.\nStep 4: Warm up. All together: shake the arms, move the lips, say \"Water for Wale, water for Wura\" slowly and quickly. Say one line of the script happily, then sadly, then as a secret.\nStep 5: Audition. In groups of six, each pupil reads two lines of one character and shows one action without words, for example lifting a full bucket. The others give points, and each says one thing that was good. Nobody laughs at a mistake. Nobody is forced to act. The groups name two pupils for each part, and you decide with them.\nStep 6: The cast list. Read it out calmly. In a big class there are two casts, A and B. Now give out the other jobs with the help of the secret notes: director's helper, stage manager, prompter, props, costumes, sound, ushers, posters. Every name must be on the list. Talk about feelings: \"It is normal to be sad when you wished for another part. We say congratulations, and then we work together.\"\nBoard summary:\nCasting: choosing the actors for the parts of a play.\nAudition: a short test in which people show what they can do.\nCast: the actors of a play with their parts.\nBefore casting: read the play and describe each character.\nPoints for an audition (1 to 5 each):\nvoice, face and body, understanding, working with others\nHighest total: 4 x 5 = 20\nFair casting looks at what a person can do, not at friendship, money or beauty.\nRules: one good word for everybody, no laughing at mistakes, nobody is forced.\nEvery pupil has a job on the list.\n(Pupils copy their own line from the cast list.)",
+   "evaluation": "1. What is casting?\n2. What happens in an audition?\n3. What is the cast?\n4. Name three things that are judged in the audition.\n5. Emeka's player gets 4, 4, 5 and 3 points. What is the total?\n6. Is it fair to give the best part to the son of the head teacher because of his father? Why?\nAnswers:\n1. Choosing the actors for the parts of a play\n2. People show in a short test what they can do\n3. The actors of a play with their parts\n4. Any three: voice, face and body, understanding of the part, working with others\n5. 4 + 4 + 5 + 3 = 16\n6. No, a part is given for what the actor can do",
+   "conclusion": "All stand up when their part or job is read out once more, and the class claps for each group. Actors learn their lines by next week. The others begin a list of what their job needs.",
+   "assignment": "1. Learn your lines, or write a list of four tasks for your job.\n2. Say one line of the script to somebody at home in three different ways. Which feeling did the person guess?\n3. Amina gets 5, 4, 4 and 4 points, Chidi gets 3, 5, 5 and 5. Who has more, and by how many points?\nAnswers:\n3. Amina 17, Chidi 18; Chidi has 1 point more",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Points for an audition",
+     "alt": "A table with four things to judge. Zainab gets 4, 5, 4 and 5, together 18 points. Tunde gets 5, 3, 3 and 4, together 15 points. One column is empty for another name."
+    }
+   ]
+  },
+  {
+   "id": "p6-cultural-and-creative-arts-3-06",
+   "term": 3,
+   "week": 6,
+   "topic": "Casting and Rehearsal",
+   "subtopic": "Rehearsal: places, movements and voice",
+   "minutes": 40,
+   "covers": [
+    "Casting and rehearsal"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. explain why a play is rehearsed\n2. use the names of the stage areas\n3. rehearse a scene with fixed places and movements\n4. give useful remarks after a rehearsal",
+   "materials": "The script, three buckets, chalk or rope for marking the stage, a bell, a notebook for the stage manager.",
+   "previous_knowledge": "The parts and jobs are given out, and the actors have learnt their first lines.",
+   "introduction": "Ask two actors to play the first four lines at once, without help. Probably one hides the other and nobody hears the end. Do not blame them. \"Even great actors begin like this. What must we fix before people come?\" Make a list with the class: places, voices, turns.",
+   "presentation": "Step 1: Why rehearse? \"A rehearsal is a practice of the play before it is shown.\" In it we learn the words, fix the places, find mistakes and learn to trust one another. Our plan has four rehearsals: 1. reading, 2. places and movements, 3. without the script, 4. dress rehearsal with everything.\nStep 2: The stage map. Mark a stage of about 6 m x 4 m on the floor. Draw Figure 1. Left and right are always those of the actor who looks at the audience. The part near the audience is downstage, the far part is upstage. Drill it: \"Upstage left! Centre! Downstage right!\" Pupils walk there.\nStep 3: Fix the places. This is called blocking. The tap stands at centre stage. The queue stands in a slanting line from the tap to upstage right, so that nobody hides another. Granny Ebi stands beside the tap. Emeka enters from the left with quick steps. When the bucket falls, all take one step back. The stage manager writes each movement into the script with a pencil.\nStep 4: The first half, slowly. Rules for actors: turn the face to the audience, wait until the laughing is over, speak to the last row, do not stand with crossed arms. If a line is forgotten, stay in the part and wait for the prompter. When Emeka pulls the bucket, he pulls an empty one, slowly and at the agreed word. \"On the stage nobody is really pushed.\"\nStep 5: Without the script. Play the second half twice. The sound group shakes a tin with sand for the running water. The others sit in the last row and raise a hand when they do not understand a word.\nStep 6: Notes. All sit in a circle. The director's helper says first what was good, then two things to improve, and always how: \"Bisi, wait until the bucket lies still, then speak.\" Nobody argues now. All write their own note into the script. Agree on two more short rehearsals during the week.\nBoard summary:\nRehearsal: practice of a play before it is shown.\nWhy: to learn words, fix places, find mistakes, work as a team.\nFour rehearsals: 1. reading 2. places and movements 3. without the script 4. dress rehearsal\nStage areas: upstage is far from the audience, downstage is near it. Left and right are those of the actor who looks at the audience.\nBlocking: fixing where actors stand and move.\nRules for actors:\nTurn the face to the audience.\nSpeak to the last row.\nDo not stand in front of another actor.\nNobody is really pushed or hit.\nGood notes: first praise, then say how to improve.\n(Pupils draw the stage map of Figure 1.)",
+   "evaluation": "1. What is a rehearsal?\n2. What do we call fixing the places and movements of actors?\n3. Where is downstage?\n4. Whose left is \"stage left\"?\n5. What does an actor do when a line is forgotten?\n6. What is a dress rehearsal?\nAnswers:\n1. A practice of a play before it is shown\n2. Blocking\n3. The part of the stage near the audience\n4. The left of the actor who looks at the audience\n5. He or she stays in the part and waits for the prompter\n6. The last rehearsal, with costumes, props and sound, as on the day of the show",
+   "conclusion": "Say the last line of the play together on a sign from the stage manager. Read out who brings which prop and costume next week, and let each one repeat the task. Next week is the show.",
+   "assignment": "1. Practise your lines or your task three times.\n2. Draw a stage map and mark with arrows how your character, or Emeka, moves.\n3. Turn these notes into useful ones: \"You were boring.\" \"Nobody can hear you.\"\nAnswers:\n3. For example: Move your hands and change your voice when you are angry. Please speak to the last row.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Stage map with the places of our play",
+     "alt": "The stage seen from above with the audience below. Upstage is far from the audience, downstage near it; left and right are those of the actor. The tap is in the centre, the queue with Hauwa and Bisi slants to upstage right, Granny Ebi stands beside the tap, Emeka comes from the left."
+    }
+   ],
+   "care": "Read this first: in the scene a bucket is pulled away. Practise it in slow motion with an empty light bucket, on dry ground, and never let actors really push one another."
+  },
+  {
+   "id": "p6-cultural-and-creative-arts-3-07",
+   "term": 3,
+   "week": 7,
+   "topic": "Play Production",
+   "subtopic": "The day of the performance",
+   "minutes": 80,
+   "covers": [
+    "Introduction to play production",
+    "Casting and rehearsal"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. prepare set, props, costumes and sound with a checklist\n2. perform a short play before an audience\n3. behave well as an audience\n4. look back on a performance with three questions",
+   "materials": "Buckets, chalk, a carton painted as a wall with a tap, simple costumes (headscarf, cap, wrapper, walking stick), a tin with sand, a bell, benches, posters or an invitation, the dyed cloths of last term, the checklist.",
+   "previous_knowledge": "Pupils have rehearsed The Empty Bucket and know their jobs.",
+   "introduction": "Read out an invitation: \"Primary 6 invites you to The Empty Bucket, today, in our classroom. Come early, laugh loudly and leave your phone silent.\" Ask, \"What must be ready in thirty minutes?\" The class calls out points, and the stage manager ticks them on the checklist.",
+   "presentation": "Step 1: The checklist. Draw Figure 1 on the board. Each team reports to the stage manager. Set: the wall with the tap stands firmly and falls on nobody. Props: three empty buckets and chalk are on the prop table. Costumes: every actor is dressed. Sound: the tin is tested. Place: benches stand in rows with a free way to the door. The dyed cloths decorate the wall. Everything comes from what we have; nothing new needs to be bought.\nStep 2: Costume and make-up. Costume tells who a person is. Granny Ebi: wrapper, headscarf, stick. Emeka: cap worn sideways. A little safe face paint can draw the lines of age; test it on the arm first, share no sponge, and ask whether the pupil and the family agree. Without paint it works too: a bent back makes a person old.\nStep 3: Dress rehearsal. Play once from beginning to end without stopping, with entrance, sound and bow. The director's helper writes notes but does not interrupt. Afterwards only two notes are given, not ten.\nStep 4: Rules for the audience. Arrive before the beginning, switch phones off, sit quietly, do not walk about, laugh with the actors and not at them, clap at the end. Practise the welcome by the ushers. Pupils drink water and visit the toilet.\nEnd of the first period.\nStep 5: The show. Order: welcome by two pupils; the song Many Voices; the class dance of 32 counts; the play; bow; thanks to all helpers by name. The stage manager gives the signs with the bell: first bell, sit down; second bell, silence; third bell, begin. If something goes wrong, the actors go on playing. With two casts, cast B plays second and shows its own Emeka.\nStep 6: Clear up and look back. Everybody carries something back to its place. Then sit in a circle and answer three questions. What worked well? What surprised us? What shall we do differently next time? Two guests may answer too. The producer team reports: How many people came? Did we need money?\nBoard summary:\nBefore the show, the checklist: set firm, props on the table, actors dressed, sound tested, seats and a free way to the door.\nDress rehearsal: the play from beginning to end with everything, without stopping.\nCostume shows who a person is.\nThree bells: 1. sit down 2. silence 3. begin\nIf something goes wrong, go on playing.\nA good audience comes in time, is quiet, laughs with the actors, claps at the end.\nAfter the show: clear up, thank all helpers, look back.\n1. What worked well?\n2. What surprised us?\n3. What shall we do differently next time?\n(Pupils copy the checklist of Figure 1 and tick it.)",
+   "evaluation": "1. Name four things on the checklist before a show.\n2. Why is a dress rehearsal played without stopping?\n3. How can an actor show an old person without make-up?\n4. What does the third bell mean?\n5. What do actors do when something goes wrong?\n6. Name three rules for a good audience.\nAnswers:\n1. Any four: set, props, costumes, sound, seats and free way to the door\n2. Because the real show cannot stop either; we test whether all runs in order\n3. With a bent back, slow steps and a slow voice (also a stick)\n4. The play begins\n5. They go on playing\n6. Any three: come in time, phones off, sit quietly, do not walk about, laugh with the actors, clap at the end",
+   "conclusion": "Let the class take one last bow together, actors and helpers in one line. Say, \"The audience saw only a few actors. We know that a whole class made this play.\" Hang the cast list and the poster on the wall.",
+   "assignment": "1. Write a report of the performance: who, what, where, how it went, in about eight sentences.\n2. Draw a poster for The Empty Bucket with title, place, day and time.\n3. There were 6 benches with 5 people on each and 8 people stood. How many people watched?\nAnswers:\n2. Title, place, day and time can be read from a distance\n3. 6 x 5 = 30; 30 + 8 = 38 people",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Checklist before the show",
+     "alt": "A table with set, props, costumes, sound, place and actors, what must be right, who looks after it, and an empty column for the tick."
+    }
+   ],
+   "care": "Read this first: test face paint on the arm first and share no sponges. The set must not be able to fall, the way to the door stays free, and no candles are used. Ask parents before you take or share pictures of pupils."
+  },
+  {
+   "id": "p6-cultural-and-creative-arts-3-08",
+   "term": 3,
+   "week": 8,
+   "topic": "Care of Arts Equipment",
+   "subtopic": "Instruments, costumes and stage things",
+   "minutes": 40,
+   "covers": [
+    "Care of Tools and Equipment used in Arts; Performing Arts and Entertainment."
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. name what harms drums, wind instruments, costumes and props\n2. clean, repair and store things of music, dance and drama\n3. keep a simple list for lending and giving back",
+   "materials": "Class instruments, costumes and props from the show, soft dry cloths, soap and water, string, needles and thread, glue, cartons, paper for labels, a notebook with columns.",
+   "previous_knowledge": "Pupils know how to care for brushes and scissors and have just used many things in the show.",
+   "introduction": "Bring a carton in which everything from the show lies in a heap: a damp wrapper, a drum below a bucket, a loose bead string. \"Next year another class wants to play. What will they find in this carton?\" (Mould, a broken drum, lost beads.) \"Let us save our treasure.\"",
+   "presentation": "Step 1: Know the enemies. Draw the left side of Figure 1. Water and damp: skin drums go soft, metal rusts, cloth gets mould. Hot sun: wood cracks, colours fade, skin tears. Dust: wind instruments get blocked. Insects and rats: they eat skin, cloth and paper. Rough hands: strings break. Loss: small things disappear.\nStep 2: Instruments. Skin drum: wipe with a dry cloth, keep it dry and off the floor, never sit on it or put a bucket on it, and loosen the cords if it is made for this. Shaker and bell: wipe dry, check the closing. Flute or recorder: it goes into the mouth, so everybody uses his or her own. It is washed with clean water and mild soap, rinsed and dried. Keyboard or speaker: cover it, keep it dry, and only an adult deals with plug and wires.\nStep 3: Costumes and props. Air and wash costumes after use, dry them well, sew loose buttons, fold them, and put them into a dry box with a label. Head ties and caps are not shared unless they are washed. Props are wiped and laid in a box, heavy things at the bottom. The set stands against a wall, dry.\nStep 4: Work stations. Four groups for six minutes each: instruments, costumes, props, set. Each station has a card with the tasks: clean, check, repair, store, label. What can be repaired? A loose handle is glued; a broken pot is not. Sharp pieces are picked up by you only.\nStep 5: The lending list. Write a table: thing, number, who has it, date out, date back, condition. Example: shaker, 6 lent, 5 back. 6 - 5 = 1 is missing. Whom do we ask? The list knows. Without a list there is only quarrel.\nStep 6: Open the new store. The right side of Figure 1 shows a tidy shelf: light things above, heavy things below, labels to the front, drums off the floor. Compare with your cupboard. All wash their hands.\nBoard summary:\nEnemies of our things: water, hot sun, dust, insects and rats, rough hands, loss.\nSkin drum: keep it dry and off the floor. Never sit on it.\nFlute or recorder: everybody uses his or her own; wash and dry it.\nCostumes: wash, dry, sew, fold, label.\nProps: wipe, sort, heavy things at the bottom.\nSpeaker and keyboard: cover them. Only an adult deals with plug and wires.\nFive words: clean, check, repair, store, label\nLending list: thing, number, who, date out, date back, condition\nGood care saves money and gives the next class a chance.\n(Pupils draw the tidy shelf of Figure 1.)",
+   "evaluation": "1. Name four enemies of instruments and costumes.\n2. Why must a skin drum not get wet?\n3. Why does everybody need his or her own recorder or flute?\n4. What do we do with a costume after the show? Name three things.\n5. The class lent out 12 bells and got 9 back. How many are missing?\n6. Why is a lending list useful?\nAnswers:\n1. Any four: water, hot sun, dust, insects and rats, rough hands, loss\n2. The skin gets soft and may tear or sound bad\n3. It goes into the mouth, and germs could pass from one person to another\n4. Any three: air it, wash it, dry it, sew it, fold it, label it\n5. 12 - 9 = 3\n6. It shows who has the things and whether they came back",
+   "conclusion": "Close the box with a label: \"Primary 6, play and music, all complete.\" Let a pupil from each station report one thing that was repaired. Say, \"Somebody whom you do not know yet will be thankful.\"",
+   "assignment": "1. Choose one thing at home that needs care, for example a radio, a drum or a festive dress. Write down its enemies and its care.\n2. Draw a table for a lending list and fill in two examples.\n3. Find the mistakes: Sule washes the skin drum in a bucket, dries it in the hot sun and puts the box of tools on it.\nAnswers:\n3. A skin drum is wiped with a dry cloth, not washed; it is kept out of hot sun; nothing heavy is put on it",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Enemies of our things and a tidy store",
+     "alt": "Left: water, hot sun, rats and insects, dust. Right: a cupboard with labelled boxes. Costumes and caps are on top, a drum and shakers in the middle, heavy props and tools at the bottom."
+    }
+   ]
+  },
+  {
+   "id": "p6-cultural-and-creative-arts-3-09",
+   "term": 3,
+   "week": 9,
+   "topic": "Recycling",
+   "subtopic": "Reduce, reuse, recycle",
+   "minutes": 40,
+   "covers": [
+    "Recycling."
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. explain reduce, reuse and recycle with examples\n2. sort waste into groups\n3. suggest uses of clean waste in art, music and drama",
+   "materials": "A clean sack with safe waste: paper, carton, a plastic bottle, a closed tin without sharp edges, cloth scraps, a dry banana leaf; five labels, chalk, gloves for the teacher.",
+   "previous_knowledge": "Pupils know how to care for tools and have made props from cartons.",
+   "introduction": "Empty the clean sack on newspaper in front of the class. \"This is what one house threw away in one day. Is it rubbish?\" Lift the bottle. \"What can this become?\" Collect ten ideas in one minute: shaker, flower pot, funnel, lamp cover, stool of many bottles.",
+   "presentation": "Step 1: Three words. Draw Figure 1.\nReduce: use less, so that less waste is made. Example: take a cloth bag to the market and write on both sides of the paper.\nReuse: use a thing again as it is, or for a new work. Example: a jam bottle holds brushes.\nRecycle: change old material into new material. Example: old paper is soaked, mashed and pressed into new paper; old metal is melted in a factory and becomes new pots.\nAsk, \"Which is best?\" The first one, because waste that is never made harms nobody. Then reuse, then recycle.\nStep 2: Test yourselves. Pupils show one, two or three fingers for reduce, reuse, recycle. A shirt becomes a rag. (2) Cans go to the melting factory. (3) Bola says no to a nylon bag. (1) A tyre becomes a swing. (2)\nStep 3: Sort. Put five labels on the floor: paper, plastic, metal, cloth, things that rot. Pupils bring one thing each to its place. Things that rot, such as peels and leaves, become compost for the garden. \"Never pick up needles, broken glass, medicine, batteries or dirty nappies. Call an adult.\" We do not burn plastic, because the smoke is poisonous.\nStep 4: Waste in the arts. Artists have always used what others throw away. Art: collage from cloth scraps, animals from tins, mosaic from bottle caps. Music: shakers, tin drums, box guitars with rubber bands. Drama: crowns from cartons, a paper tree, a curtain from rice sacks. Each group thinks of one product and names material, tool and use.\nStep 5: Count. A class collected bottles: Monday 12, Tuesday 8, Wednesday 15, Thursday 10, Friday 5. 12 + 8 + 15 + 10 + 5 = 50 bottles. One dustbin takes 25 bottles. So 50 ÷ 25 = 2 dustbins were saved in one week.\nStep 6: Clean up and plan. Choose one product for next week. All wash their hands with soap.\nBoard summary:\nReduce: use less, so that less waste is made.\nReuse: use a thing again, as it is or for a new work.\nRecycle: change old material into new material.\nBest order: first reduce, then reuse, then recycle.\nSort: paper, plastic, metal, cloth, things that rot\nPeels and leaves become compost.\nIn the arts: collage, tin animals, shakers, paper crowns, box guitars\nSafety: do not touch needles, broken glass, medicine or batteries. Never burn plastic. Wash your hands.\nWhy recycle? A cleaner place, less waste in drains, less material and money used, new things to sell.\n(Pupils copy Figure 1 with their own examples.)",
+   "evaluation": "1. What does reduce mean?\n2. Is it reuse or recycling when a bottle becomes a flower pot?\n3. Is it reuse or recycling when old paper is mashed and made into new paper?\n4. Into which group does an orange peel go, and what can it become?\n5. Name two musical instruments that can be made from waste.\n6. Name three things in waste that pupils must not touch.\nAnswers:\n1. To use less, so that less waste is made\n2. Reuse\n3. Recycling\n4. Things that rot; it becomes compost\n5. Any two: shaker, tin drum, box guitar\n6. Any three: needles, broken glass, medicine, batteries, dirty nappies",
+   "conclusion": "Every pupil promises one small thing for this week: \"I will reduce by ...\", \"I will reuse ...\" Put the sorted heaps into marked cartons. They stay in class as a store for art lessons. Ask pupils to bring an old T-shirt, washed, if the family can spare one.",
+   "assignment": "1. Look at the waste of your home for one day, without touching it. Make a list and sort it into groups.\n2. Choose one thing from the list and draw what it could become.\n3. Say for each one R: a) buy one big packet, not ten small ones b) old newspapers wrap plates for a journey c) broken glass is melted into new bottles.\nAnswers:\n3. a) reduce b) reuse c) recycle",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Reduce, reuse, recycle",
+     "alt": "Reduce: one cloth bag instead of many nylon bags. Reuse: an empty bottle becomes a flower pot. Recycle: old paper is made into new paper."
+    }
+   ],
+   "care": "Read this first: bring only waste that you have washed and checked yourself. Pupils do not collect rubbish from the street or from bins. Needles, glass, medicine and batteries are for adults only."
+  },
+  {
+   "id": "p6-cultural-and-creative-arts-3-10",
+   "term": 3,
+   "week": 10,
+   "topic": "Recycling",
+   "subtopic": "A bag from an old T-shirt",
+   "minutes": 40,
+   "covers": [
+    "Recycling."
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. make a carrying bag from an old T-shirt without sewing\n2. measure and count the strips for the knots\n3. test and judge a product made from waste",
+   "materials": "One washed old T-shirt for each group, good scissors for each group, ruler, chalk or pencil, some books for the test; paper models of the T-shirt for pupils without a shirt.",
+   "previous_knowledge": "Pupils know reduce, reuse and recycle, can measure in centimetres and tie firm knots.",
+   "introduction": "Hold up a T-shirt with a hole or a stain. \"Nobody wants to wear me any more. Am I dead?\" Fold in the sleeves, hold it upside down and swing it like a bag. \"What do you see?\" Let the class discover the bag in the shirt before you say it.",
+   "presentation": "Step 1: Plan. Which bag do we want? It must carry books or vegetables, need no sewing and cost nothing. Cloth bags can be washed and used for years, so fewer nylon bags are needed. Which R is this? (Reuse. It also helps to reduce.)\nStep 2: Look at the steps. Draw Figure 1 and explain it.\n1. Lay the shirt flat, front on top. Mark and cut off both sleeves just inside the seam. The shoulder parts become the handles.\n2. Cut out the neck in a wide round shape. Leave at least 6 cm of cloth at each shoulder, otherwise the handles tear.\n3. At the bottom cut strips 2 cm wide and 8 cm long through both layers.\n4. Tie the front strip and the back strip of each pair with a double knot. Then tie each pair to its neighbour, so that no hole is left.\nStep 3: Calculate. The shirt is 40 cm wide and each strip is 2 cm wide. 40 ÷ 2 = 20 pairs of strips. If five pupils share the work, 20 ÷ 5 = 4 pairs for each. The shirt was 60 cm long, and the strips take 8 cm. The bag is 60 - 8 = 52 cm deep from the shoulder.\nStep 4: Cut and tie. One pupil holds, one cuts, one measures; then they change. Rules for scissors: sit or stand still, cut away from the body, close the scissors when you walk, only one person at a time cuts. Strips are tied to strips, never round a neck or a hand.\nStep 5: Test. Put in one book, then three, then five, and lift the bag slowly. Does a knot open? Is there a hole in the bottom? Tie again what is loose. Decorate the bag with a tied ring from the leftover sleeve or with a print.\nStep 6: Judge. Give 1 to 5 points for each: strong, neat, useful, idea. Groups explain their product as at a market: \"It is made from ..., it carries ..., you wash it ...\" Collect all scraps; the sleeves make cleaning rags for the brushes.\nBoard summary:\nA bag from an old T-shirt (reuse):\n1. Cut off the sleeves.\n2. Cut a wide round neck. Leave 6 cm at each shoulder for the handles.\n3. Cut strips at the bottom: 2 cm wide, 8 cm long, through both layers.\n4. Tie front and back strips together with double knots. Tie each pair to its neighbour.\n5. Test the bag with books.\nExample: shirt 40 cm wide, strip 2 cm: 40 ÷ 2 = 20 pairs\nSafety: one person cuts at a time, cut away from the body, close the scissors.\nUse the scraps as rags.\nA cloth bag can be washed and used again and again. So we need fewer nylon bags.\n(Pupils draw the four pictures of Figure 1.)",
+   "evaluation": "1. Which R is it when an old shirt becomes a bag?\n2. Which parts of the shirt become the handles?\n3. Why must we leave 6 cm at the shoulders?\n4. A shirt is 44 cm wide and the strips are 2 cm wide. How many pairs of strips are there?\n5. How do we test the bag?\n6. What can we do with the sleeves?\nAnswers:\n1. Reuse\n2. The shoulder parts\n3. So that the handles are strong and do not tear\n4. 44 ÷ 2 = 22 pairs\n5. We put in books, first one, then more, and lift it slowly\n6. Use them as rags, for decoration or as patches",
+   "conclusion": "Hang the bags beside the dyed cloths and the best drawings of the year. Walk round together and let each pupil name one thing learnt in Cultural and Creative Arts this year. Say, \"You can draw a person, dye a cloth, sing in parts, stage a play and make something new from something old. Take that with you.\"",
+   "assignment": "1. Explain the four steps to somebody at home and look together for another old thing to reuse.\n2. A family uses 4 nylon bags a week. How many are saved in 10 weeks if it uses the cloth bag instead?\n3. Write a short advertisement for your bag: name, material, use, care.\nAnswers:\n2. 4 x 10 = 40 bags",
+   "figures": [
+    {
+     "n": 1,
+     "title": "A bag from an old T-shirt",
+     "alt": "Four steps. 1: cut off both sleeves along the broken line. 2: cut a wide round neck; the shoulder parts become handles. 3: cut strips at the bottom, 2 cm wide and 8 cm long. 4: tie the strips together."
+    }
+   ],
+   "care": "Read this first: sharp scissors are needed for cloth. Let groups cut near you, one person at a time, or cut the shirts before the lesson and let pupils tie. Strips never go round a neck. Do not ask poor families for a shirt."
+  }
+ ]
+}

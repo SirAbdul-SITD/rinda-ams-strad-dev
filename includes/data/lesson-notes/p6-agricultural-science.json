@@ -1,0 +1,821 @@
+{
+ "level": "Primary 6",
+ "subject": "Agriculture",
+ "names": [
+  "Agriculture",
+  "Agricultural Science",
+  "Agric",
+  "Agric Science",
+  "Agric. Science",
+  "Agricultural Sci",
+  "Agric Sci",
+  "AGS",
+  "Pre-Vocational Studies (Agriculture)"
+ ],
+ "notes": [
+  {
+   "id": "p6-agricultural-science-1-01",
+   "term": 1,
+   "week": 1,
+   "topic": "Preservation of Farm Produce",
+   "subtopic": "Harvesting at the right time and with care",
+   "minutes": 40,
+   "covers": [
+    "Preservation of Farm Produce"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. say how a farmer knows that five crops are ready.\n2. choose the right ripeness of tomatoes for a near and a far market.\n3. harvest without wounding the produce.\n4. work out how much of a harvest is lost.",
+   "materials": "Three tomatoes, green, half ripe and ripe (or coloured paper circles); a mango or orange with a short stalk; a basket lined with leaves or cloth; soap.",
+   "previous_knowledge": "Pupils know from Primary 5 how crops are planted, cared for and protected from pests.",
+   "introduction": "Tell the story: \"Musa and Chidi grew the same tomatoes. Musa picked everything on Monday, threw it into a deep sack and drove four hours to the city. Chidi picked twice a week into flat boxes. On market day Musa sold red water.\" Ask: \"Which mistakes did Musa make?\" Keep the list for Step 3.",
+   "presentation": "Step 1: What produce is. Everything that a farm gives us, such as grain, tubers, fruits, vegetables, eggs, milk, fish and meat, is called farm produce. The work of a year can be lost in one week after harvest. This year we learn how to keep produce, pack it, sell it and write it down.\n\nStep 2: Is it ready? Ask what pupils have seen at home and complete the list. Maize for storing: covers brown and dry, grains hard. Rice: the heads bend down and most grains are golden. Groundnut: pull up one plant; the inside of the shell is dark. Yam: the leaves are yellow and dry. Okro: young and soft; if the tip breaks with a snap, it is good, if it only bends, it is old and full of fibres. Pawpaw: the first yellow lines show on the skin. Too early means small, sour or wrinkled produce. Too late means insects, birds, rot or shells left in the ground.\n\nStep 3: Near or far market? Draw Figure 1 on the board. A tomato goes on ripening after it is picked. For a market far away we pick when it just turns from green to pink; it is firm and becomes red on the way. For the next day we pick it when it is mostly red. For the pot tonight we pick it fully red. Return to Musa: what should he have done?\n\nStep 4: Harvest with a soft hand. Show it with the fruit. Pick in the cool morning when the dew has dried. Cut or twist the fruit off and leave a short piece of stalk; without it germs enter through the hole. Do not shake fruits down, for a bruise under the skin begins to rot. Lay them into the basket, never throw them. Keep the basket in the shade. Dig tubers without cutting them. Lay wounded produce apart and eat it first. Only adults use the sharp knife and climb trees.\n\nStep 5: Count the losses. \"A farmer harvests 100 kilograms of maize. Birds and spilled grain take 6 kg, bad drying 5 kg, holes in the sack 3 kg, and weevils in the store 10 kg. How much is left?\" 6 + 5 + 3 + 10 = 24 kg are lost, 100 - 24 = 76 kg are left. \"Nearly one quarter is gone. Which loss would you fight first?\" (The store, because it is the largest.) The numbers are an example; the real loss changes from farm to farm.\n\nBoard summary:\nHarvesting with care\nFarm produce: everything that a farm gives us\nReady for harvest:\nmaize for storing: dry covers, hard grains\nrice: heads bend down, golden grains\ngroundnut: dark inside of the shell\nyam: leaves yellow and dry\nokro: young, the tip snaps\nTomato: turning pink for a far market, mostly red for the next day, fully red for today\nRules: pick in the cool morning, leave a short stalk, do not throw or shake down, keep in the shade, eat wounded produce first\nLosses: 6 + 5 + 3 + 10 = 24 kg of 100 kg\n100 - 24 = 76 kg are left",
+   "evaluation": "1. What is farm produce? Give three examples.\n2. How do you find out whether groundnuts are ready?\n3. Which tomato do you pick for a market in a far state, some days away: turning pink or fully red? Why?\n4. Why do we leave a short stalk on a mango?\n5. Why is a bruised fruit a problem for the farmer?\n6. A farmer harvests 80 kg of beans and loses 5 kg in the field and 11 kg in the store. How much is left?\nAnswers:\n1. Everything that a farm gives us, for example grain, tubers, fruits, eggs, milk.\n2. Pull up one plant and open a shell; it is dark inside when the nuts are ready.\n3. Turning pink, because it is firm and ripens on the way.\n4. Without it germs get in through the hole and the fruit rots.\n5. It begins to rot and can make the others rot too.\n6. 5 + 11 = 16 kg, 80 - 16 = 64 kg.",
+   "conclusion": "Name a crop; one half of the class calls the sign that it is ready, the other half calls what happens if it is harvested too late.",
+   "assignment": "1. Ask an adult for the signs that two crops of your area are ready. Write them down.\n2. Write five rules that Musa must follow next time.\n3. From 100 oranges 8 are bruised at picking, and 12 rot on the lorry. How many can be sold?\nAnswers:\n3. 100 - 8 - 12 = 80 oranges.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "When do we pick the tomato?",
+     "alt": "Four tomatoes in a row with arrows: green, not yet; turning pink, for a far market; mostly red, for the next day; fully red, for the pot today."
+    }
+   ]
+  },
+  {
+   "id": "p6-agricultural-science-1-02",
+   "term": 1,
+   "week": 2,
+   "topic": "Preservation of Farm Produce",
+   "subtopic": "Shelling, threshing and winnowing",
+   "minutes": 40,
+   "covers": [
+    "Preservation of Farm Produce"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. explain shelling, threshing and winnowing.\n2. clean a sample of grain by winnowing and picking.\n3. work out how much clean grain comes from a harvest.",
+   "materials": "Dry maize cobs or groundnuts in the shell, some rice or millet heads or beans in pods; two trays or flat baskets; a mat; a bowl; dry leaf bits as chaff; a cloth for nose and mouth.",
+   "previous_knowledge": "Pupils know when grain is ready for harvest.",
+   "introduction": "Put a cob, a bean pod and a groundnut on the table. \"Dinner is ready! Who wants to eat it as it is?\" Nobody wants to. \"What must happen between the field and the pot?\" Pupils give verbs: peel, beat, blow, wash.",
+   "presentation": "Step 1: Why clean at once? Grain from the field still sits on a cob or in a pod. Leaves, dust, stones and insects are mixed with it. Dirt holds water, and in wet grain mould grows. Clean grain dries evenly, stores longer and brings a better price. So this work is the first step of preservation. The grain must be dry before we begin; wet grain is crushed.\n\nStep 2: Two ways to get the grain out. Shelling is taking grain from the cob or nuts from the shell, with the fingers, by rubbing two cobs together or with a small machine. Threshing is beating or treading dry rice, millet, guinea corn or beans, until the grain falls out. People use a clean mat or a hard clean floor, never the roadside: there sand, stones and oil get into the food, and cars put lives in danger. Groups shell one cob and count the rows of grains. A cob nearly always has an even number of rows. Let them test this.\n\nStep 3: Winnowing. After threshing, grain and chaff lie together. Chaff is the light, dry cover of the grain. Draw Figure 1 on the board. A person holds the tray high and lets the mixture fall slowly while the wind blows from the side. The heavy grain falls straight down on the mat. The light chaff flies away. Ask, \"Which natural force helps us, and what do we do on a day without wind?\" (The wind; people toss the grain on a flat tray or use a fan.)\n\nStep 4: We winnow. Go outside. Mix grain with leaf bits. Two pupils stand with the wind at their side, not in front, or the dust flies into their eyes. They wear a cloth over nose and mouth. Pour from the height of the head on the mat. Repeat until the grain is clean. Then pupils pick out stones and broken or mouldy grains by hand. Stones are as heavy as grain, so the wind does not remove them. Compare the sample before and after.\n\nStep 5: Work it out. \"A bag with 50 kilograms of unthreshed rice heads gives 32 kilograms of grain. How much was straw and chaff?\" 50 - 32 = 18 kg. \"Is the straw waste?\" No, it is mulch, animal feed or bedding. \"One group shells 4 cobs in 5 minutes. How long does it need for 60 cobs?\" 60 ÷ 4 = 15, 15 × 5 = 75 minutes. \"A small machine does the same work in 5 minutes. How many times faster is it?\" 75 ÷ 5 = 15 times. All wash hands and faces.\n\nBoard summary:\nShelling, threshing, winnowing\nShelling: taking grain off the cob or nuts out of the shell\nThreshing: beating or treading dry rice, millet or beans until the grain falls out\nWinnowing: letting the mixture fall in the wind. Heavy grain falls down, light chaff flies away.\nChaff: the light, dry cover of the grain\nStones are picked out by hand.\nClean grain dries well, stores longer and brings a better price.\nWork on a clean mat, not on the road.\nStraw is used as mulch, feed or bedding.\n50 kg - 32 kg = 18 kg of straw and chaff\n60 cobs: 60 ÷ 4 = 15, 15 × 5 = 75 minutes",
+   "evaluation": "1. What is the difference between shelling and threshing?\n2. What is chaff?\n3. Why does the grain fall straight down while the chaff flies away?\n4. Why must stones be picked out by hand?\n5. Give two reasons why grain should not be dried or threshed on the road.\n6. From 40 kg of dry bean pods a farmer gets 26 kg of beans. How much is husk?\nAnswers:\n1. Shelling takes grain off the cob or out of the shell; threshing beats or treads the grain out of heads or pods.\n2. The light, dry cover of the grain.\n3. The grain is heavy, and the chaff is light enough for the wind to carry it.\n4. They are as heavy as grain, so the wind does not blow them away.\n5. Any two: sand and stones, oil and dirt get into it; cars are dangerous.\n6. 40 - 26 = 14 kg.",
+   "conclusion": "Without words, pupils mime shelling, threshing, winnowing and picking. The class names the work and says which part is taken away in it.",
+   "assignment": "1. Shell three maize cobs or open ten groundnuts. Count the grains or nuts and write the numbers.\n2. Draw a person winnowing. Show the wind with arrows, the grain and the chaff.\n3. A family threshes 6 bags a day. How many days do they need for 45 bags?\nAnswers:\n3. 45 ÷ 6 = 7 remainder 3, so 8 days.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Winnowing",
+     "alt": "A person holds a tray high and lets the mixture fall. The wind blows from the left. Heavy grain falls straight down on a mat, light chaff flies away to the right."
+    }
+   ],
+   "care": "Read this first: winnowing makes dust. Work outside with the wind blowing away from the pupils. A pupil with asthma or sore eyes stands far away and writes the results."
+  },
+  {
+   "id": "p6-agricultural-science-1-03",
+   "term": 1,
+   "week": 3,
+   "topic": "Preservation of Farm Produce",
+   "subtopic": "Why food spoils",
+   "minutes": 40,
+   "covers": [
+    "Preservation of Farm Produce"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. name four causes that make food spoil.\n2. say what preservation means.\n3. set up and read a test with bread.",
+   "materials": "Four small pieces of the same bread, four clear bags or jars that can be closed, some water, salt or a warm dry place; a bruised fruit; labels; soap.",
+   "previous_knowledge": "Pupils know that mould grows on damp grain and that insects and rats eat stored food.",
+   "introduction": "Put on the table: a dry biscuit, a fresh tomato, a cup of milk, some dry beans, a piece of fresh fish (or its name on paper). \"The light is off for a week. Nobody eats. In which order will these things go bad?\" Pupils write their guess and give reasons.",
+   "presentation": "Step 1: Spoiled food. We say food is spoiled when it is no longer good or safe to eat. Signs are bad smell, slime, mould, strange colour, sour taste, gas in a swollen tin. Warn the class: we never taste food to find out if it is spoiled, and some dangerous germs cannot be seen or smelt. \"If you doubt, throw it out.\"\n\nStep 2: Four thieves of food. Write the names and explain.\n1. Germs: bacteria and moulds, tiny living things. They are the main cause. They need water, warmth and food, and most need air as well.\n2. Insects and rats: they eat food and bring dirt.\n3. The produce itself: a fruit goes on ripening after harvest until it is soft and rots.\n4. Wounds and bad handling: a bruise or cut opens the door to germs.\nNow look at the list of the beginning. Fish and milk are full of water and food for germs: they spoil within hours in the heat. Dry beans have little water: they last for months.\n\nStep 3: What preservation means. Preserving food means treating and keeping it so that it stays good and safe for a longer time. If we know what the germs need, we know how to stop them. No water: we dry. No warmth: we cool. No air: we close tightly. Kill them: we cook or heat. Make it hard for them: we use salt, sugar, smoke or vinegar. This is the plan of the next weeks.\n\nStep 4: The bread test. Four groups prepare the four bags. Draw Figure 1 on the board as a plan.\nBag A: moist bread, warm place.\nBag B: dry toasted bread, warm place.\nBag C: moist bread, cold place (refrigerator, or the coolest place of the school).\nBag D: moist bread with a thick layer of salt, warm place.\nClose and label the bags. Look at them every day for one week, but do not open them, because mould dust is bad for the lungs. Ask for guesses. Usually mould grows first in bag A. Which cause was missing in B, C and D? After the test the closed bags go into the dustbin.\n\nStep 5: Why we care. \"In a village 1,200 baskets of mangoes ripen in the same month. The people eat and sell 900. The rest rots. How many baskets rot?\" 1,200 - 900 = 300 baskets. \"Which part is this?\" 300/1,200 = 1/4. With good preservation there is food in the hungry months, less loss of money and more kinds of food all year. Wash hands.\n\nBoard summary:\nWhy food spoils\nSpoiled food is no longer good or safe to eat.\nSigns: bad smell, slime, mould, strange colour, sour taste\nNever taste food to test it.\nCauses:\n1. germs (bacteria and moulds)\n2. insects and rats\n3. ripening\n4. wounds and bad handling\nGerms need water, warmth and food; most need air.\nPreserving: treating and keeping food so that it stays good and safe for a longer time\nNo water: drying. No warmth: cooling. No air: closing tightly. Killing germs: heating. Also salt, sugar, smoke, vinegar\n1,200 - 900 = 300 baskets rot, 300/1,200 = 1/4",
+   "evaluation": "1. Name the four causes of spoiled food.\n2. What do most germs need to grow?\n3. Why do dry beans last longer than fresh fish?\n4. What does preserving food mean?\n5. In the bread test, in which bag does mould usually grow first, and why?\n6. Why must nobody open the bag with mould?\nAnswers:\n1. Germs, insects and rats, ripening, wounds and bad handling.\n2. Water, warmth, food and air.\n3. Dry beans have little water, so germs cannot grow; fresh fish has much water.\n4. Treating and keeping it so that it stays good and safe for a longer time.\n5. In bag A, because the bread is moist and stands in a warm place.\n6. The dust of the mould is bad for the lungs.",
+   "conclusion": "Say a way of keeping food; pupils call what it takes away from the germs: \"drying\" (water), \"refrigerator\" (warmth), \"tight tin\" (air), \"boiling\" (it kills them).",
+   "assignment": "1. Make a list of six foods at home. Write beside each: hours, days, weeks or months.\n2. Look for one food at home that is kept in a special way. Which thief is stopped?\n3. A trader buys 60 tins of milk. 1 out of every 12 is swollen. How many must be thrown away?\nAnswers:\n3. 60 ÷ 12 = 5 tins.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "The bread test",
+     "alt": "Four closed bags with bread. A moist and warm: mould grows first. B dry and warm: water is missing. C moist and cold: warmth is missing. D moist with salt and warm: salt stops the germs."
+    }
+   ],
+   "care": "Read this first: The bags with mould stay closed during the whole test and go closed into the dustbin. Mould dust is bad for the lungs, above all for pupils with asthma."
+  },
+  {
+   "id": "p6-agricultural-science-1-04",
+   "term": 1,
+   "week": 4,
+   "topic": "Preservation of Farm Produce",
+   "subtopic": "Drying: taking the water away",
+   "minutes": 40,
+   "covers": [
+    "Preservation of Farm Produce"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. explain how drying preserves food.\n2. build a clean drying rack.\n3. dry vegetables and find out how much water they lose.",
+   "materials": "Okro, pepper or tomato; a knife (teacher); a tray, net or thin clean cloth; four stones or sticks; a kitchen scale or simple balance; a clean tin with cover; soap.",
+   "previous_knowledge": "Pupils know the four causes of spoiled food and that germs need water.",
+   "introduction": "Hold up a handful of dried and fresh okro (or pepper). \"These two are sisters. One can stay in the store until next year, the other will be bad by Friday. What did the older sister lose?\" Let pupils feel the weight of both.",
+   "presentation": "Step 1: Why it works. Fresh vegetables are mostly water. Germs cannot grow without water. Sun and wind turn the water in the food into vapour and carry it away. What stays is dry, light and keeps for months. Foods dried in Nigeria: okro, pepper, tomato, onion leaves, maize, beans, yam and cassava slices, fish, thin strips of beef (kilishi).\n\nStep 2: The clean way. Ask what is wrong with drying food on the ground or at the road. Collect: dust, dung, sand, chickens, flies, oil and smoke from cars, rain that comes suddenly. Draw Figure 1 on the board. The rack stands about 1 metre high, so that air passes below and goats cannot reach it. The food lies on a net or mat in one thin layer. A second net covers it against flies. When it rains or gets dark, the tray is carried in, because dew makes the food wet again.\n\nStep 3: Prepare the food. Wash the vegetables. The teacher cuts them into thin, equal slices, for thin slices dry quickly and evenly. Pupils with washed hands lay them on the tray, so that no piece lies on another. Turn them two or three times a day. In good sun okro and pepper need about 2 to 5 days. They are ready when they break with a crack and do not bend. Thick, half-dry pieces get mouldy in the store.\n\nStep 4: Solar dryer and store. Some farmers use a solar dryer: a box with a clear cover. The sun heats the air in it, warm air rises through the trays and leaves at the top. The food dries faster and stays clean. Dried food must cool down first. Then it goes into a clean, dry, tight tin or jar with a label: name and date. If it stands open in the wet season, it takes water from the air again. Before cooking, soak it in clean water.\n\nStep 5: Weigh it. \"Our fresh okro weighed 500 grams. After four days it weighed 80 grams. How much water has gone?\" 500 - 80 = 420 grams. \"Mrs Adamu dries 10 kilograms of fresh pepper. From every 10 kilograms she gets about 2 kilograms of dry pepper. How many kilograms of fresh pepper does she need for 6 kilograms of dry pepper?\" 6 ÷ 2 = 3, 3 × 10 = 30 kg. \"Why is dried pepper so much more expensive for each kilogram?\" (Much fresh pepper and work are in it.)\n\nBoard summary:\nDrying\nGerms need water. Sun and wind take the water away.\nDried foods: okro, pepper, tomato, maize, beans, yam slices, fish, kilishi\nSteps:\n1. wash\n2. cut into thin, equal slices\n3. lay in one thin layer on a rack\n4. cover with a net\n5. turn; carry in at night and in rain\n6. ready when it breaks with a crack\n7. cool, close tightly, label\nA rack is better than the ground: no dust, no dung, no animals, more air.\nSolar dryer: a box with a clear cover, warm air dries the food.\n500 g - 80 g = 420 g of water\n30 kg of fresh pepper give 6 kg of dry pepper.",
+   "evaluation": "1. Why does dried food not spoil quickly?\n2. Give three reasons against drying food on the roadside.\n3. Why do we cut okro into thin slices?\n4. How do you know that the slices are dry enough?\n5. Why must dried food be kept in a tight tin?\n6. Fresh tomatoes weigh 1,000 g, and dried ones 70 g. How much water was lost?\nAnswers:\n1. Germs cannot grow without water.\n2. Any three: dust, dung, animals, flies, oil from cars, danger from traffic.\n3. Thin slices dry quickly and evenly.\n4. They break with a crack and do not bend.\n5. Otherwise it takes water from the air and gets mouldy.\n6. 1,000 - 70 = 930 g.",
+   "conclusion": "The class sets up its rack and chooses who turns the slices and who carries them in. Two pupils write today's weight on the board of the week.",
+   "assignment": "1. Draw a drying rack and label net, food, air below and legs.\n2. Ask at home which foods are dried in your family's home area and how.\n3. 500 g of fresh pepper become 100 g of dry pepper. How much fresh pepper is needed for 400 g of dry pepper?\nAnswers:\n3. 400 ÷ 100 = 4, 4 × 500 = 2,000 g = 2 kg.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "A drying rack",
+     "alt": "A rack about 1 metre high in the sun. Thin slices lie in one layer on a net, a second net covers them against flies, and air passes below."
+    }
+   ],
+   "care": "Read this first: only the teacher cuts, and the knife never lies among the pupils. Do not taste the food from the rack in class."
+  },
+  {
+   "id": "p6-agricultural-science-1-05",
+   "term": 1,
+   "week": 5,
+   "topic": "Preservation of Farm Produce",
+   "subtopic": "Salting and smoking",
+   "minutes": 40,
+   "covers": [
+    "Preservation of Farm Produce"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. show what salt does to a piece of food.\n2. explain how smoke and heat preserve fish and meat.\n3. state the rules for clean and safe smoking.",
+   "materials": "Two equal slices of cucumber, garden egg or yam; salt; two saucers; a clock; a piece of smoked and a piece of salted dried fish, if possible; soap.",
+   "previous_knowledge": "Pupils know that drying takes the water away from germs.",
+   "introduction": "Before the lesson begins, put two equal slices on two saucers. Cover one with salt. Now show both: \"Which slice is crying?\" Pupils see the drops of water round the salted slice. \"Nobody touched it. Who pulled out the water?\"",
+   "presentation": "Step 1: Salt pulls water. Draw Figure 1 on the board and let every group repeat the test with its own slices. After about 20 to 30 minutes the salted slice is soft and lies in water, the other one has hardly changed. Salt draws the water out of the food, and also out of the germs. In very salty food germs cannot live well. So salt is an old and cheap way to preserve fish, meat and skins.\n\nStep 2: How fish is salted. Tell the steps. Clean the fish at once: open it, take out the insides, wash it. Rub it with much salt inside and outside, or lay it into strong salt water. After one or more days the fish is hung up to dry on a rack under a net. It keeps for weeks. Before cooking it is soaked in fresh water to take out salt. Too much salt in our daily food is not healthy, because it can raise the blood pressure.\n\nStep 3: Smoking. Draw Figure 2 on the board. Fish or meat lies on a wire above a small, smoky fire. Three things work together: the heat cooks the food and kills germs; the warm air dries it; the smoke leaves a thin layer that germs and insects do not like and gives the brown colour and taste. Fish that is smoked long and dry keeps for weeks or months. Fish that is only smoked for a short time is still wet inside and must be eaten in a day or two.\n\nStep 4: Clean and safe. Smoking is work for adults. Use dry hard wood, never painted wood, plastic, tyres or paper with print, because their smoke is poisonous. Turn the fish, so that it does not burn; black burnt parts are not healthy. Smoke outside or under a high open roof, because smoke hurts eyes and lungs. A drum or a clay oven with a lid keeps the smoke inside and needs less wood. Children stay away from the fire. Hands and trays must be clean, and the fish must be fresh: smoke does not make bad fish good again.\n\nStep 5: Work it out. \"Mama Ebi buys 40 kilograms of fresh catfish. After smoking 10 kilograms are left. Which part of the weight is left?\" 10/40 = 1/4. \"She sells smoked fish for 9,000 naira a kilogram. What does she get?\" 10 × 9,000 = 90,000 naira. \"The fresh fish cost 60,000 naira, wood and salt 5,000 naira. What does she gain?\" 90,000 - 65,000 = 25,000 naira. (Example prices.)\n\nBoard summary:\nSalting and smoking\nSalt pulls the water out of food and germs.\nSalting fish: clean, open and wash it; rub in much salt or lay it in strong salt water; dry it under a net; soak it before cooking\nSmoking works in three ways:\n1. heat cooks and kills germs\n2. warm air dries\n3. smoke leaves a thin layer that stops germs and insects\nDry smoked fish keeps for weeks or months. Fish smoked for a short time must be eaten in a day or two.\nRules: dry hard wood; no plastic, tyres or painted wood; good air; adults do it; only fresh fish\n40 kg fresh fish become 10 kg smoked fish: 10/40 = 1/4",
+   "evaluation": "1. What does salt do to a slice of cucumber?\n2. Why do salted fish and meat keep longer?\n3. In which three ways does smoking preserve fish?\n4. Why must plastic never be burnt under fish?\n5. Why must smoked fish that is still wet inside be eaten soon?\n6. 25 kg of fresh fish become 5 kg of smoked fish. Which part of the weight is left?\nAnswers:\n1. It pulls the water out, and the slice gets soft.\n2. Germs do not get enough water in salty food.\n3. Heat kills germs, warm air dries, smoke leaves a layer that stops germs and insects.\n4. Its smoke is poisonous.\n5. Germs can grow in the wet part.\n6. 5/25 = 1/5.",
+   "conclusion": "Look at the two slices again. A pupil explains the test to a \"younger brother\" (another pupil) in three sentences, without the word \"preservation\".",
+   "assignment": "1. Do the salt test at home with two equal slices of yam or cucumber, one with salt and one without. An adult cuts the slices. Draw the slices before and after.\n2. Ask in the market which fish are sold smoked and how the seller stores them.\n3. A neighbour wants to smoke fish over old tyres, because wood is expensive. Write three sentences to stop him.\nAnswers:\n3. For example: The smoke of tyres is poisonous. The poison stays on the fish and makes people ill. Use dry wood and an oven with a lid, for it needs less wood.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "What salt does to a slice",
+     "alt": "Two saucers with slices after about half an hour. The slice without salt has hardly changed. Round the slice with salt lies water that came out of it."
+    },
+    {
+     "n": 2,
+     "title": "Smoking fish in a drum",
+     "alt": "A drum with a small fire of dry hard wood at the bottom. Smoke and warm air rise to fish on a wire at the top. A lid keeps the smoke inside."
+    }
+   ],
+   "care": "Read this first: The salt test is safe for pupils. Smoking is only explained; no fire in the classroom."
+  },
+  {
+   "id": "p6-agricultural-science-1-06",
+   "term": 1,
+   "week": 6,
+   "topic": "Preservation of Farm Produce",
+   "subtopic": "Keeping produce cool",
+   "minutes": 40,
+   "covers": [
+    "Preservation of Farm Produce"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. explain what cold does to germs.\n2. build a cooler from two clay pots.\n3. state rules for the use of a refrigerator.",
+   "materials": "Two clay pots, a small one that fits into a large one (or two tins); clean sand; water; a wet cloth; some tomatoes or green leaves; two thermometers, if there are any.",
+   "previous_knowledge": "Pupils know that germs need warmth, and that water turns into vapour.",
+   "introduction": "\"Wet the back of one hand. Now blow on both hands. Which one feels cold?\" The class tries it. \"So a wet thing in the wind gets cool. Can we build a refrigerator from this, without electricity?\"",
+   "presentation": "Step 1: Cold makes germs slow. In warm food germs multiply fast; some double their number about every 20 to 30 minutes. In the cold they grow slowly. In ice they sleep. They are not all dead: when the food gets warm, they wake up. Cold also slows down ripening, so tomatoes stay firm longer. A refrigerator is cold, a freezer turns water in the food into ice. Food keeps for some days in the first and for months in the second, if the power stays on.\n\nStep 2: Rules for the refrigerator. Keep the door closed. Let hot food cool a little, but put it in within two hours. Keep raw meat and fish below cooked food, in a closed bowl, so that nothing drips on it. Do not freeze again what has thawed. If there was no light for more than about 4 hours, meat, fish, milk and cooked food that have become warm must be thrown away, even if they do not smell. Bananas, yams and whole unripe tomatoes do better outside.\n\nStep 3: Cooling without electricity. Draw Figure 1 on the board. A small clay pot stands in a large clay pot. Wet sand fills the space between them. Vegetables lie in the small pot under a wet cloth. The water goes slowly through the wall of the large pot and turns into vapour. For this it takes heat away, just as on your wet hand. The inside gets several degrees cooler. It works best in dry, windy weather, as in the north in the dry season, and much less in damp rainy weather.\n\nStep 4: Build it. Groups work together. 1. Put a layer of sand, about 5 centimetres, into the large pot. 2. Set the small pot on it, so that both rims are level. 3. Fill sand into the space. 4. Pour water on the sand until it is wet. 5. Put in the vegetables and cover them with a wet cloth. 6. Set the cooler on a stand in the shade, where the wind blows. Water the sand every morning and evening. Put the same number of tomatoes in a basket beside it and compare after one week. Do not keep raw meat or fish in it; it is not cold enough. Wash hands.\n\nStep 5: Work it out. \"A market woman has 90 tomatoes. In the basket 1 of 3 rots in a week. In the pot cooler 1 of 10 rots. How many are saved by the cooler?\" Basket: 90 ÷ 3 = 30 rot. Cooler: 90 ÷ 10 = 9 rot. 30 - 9 = 21 tomatoes are saved. (Example numbers.)\n\nBoard summary:\nKeeping produce cool\nCold makes germs and ripening slow. It does not kill all germs.\nRefrigerator: some days. Freezer: months, if the power stays on.\nRules: door closed; raw meat below cooked food; do not freeze again what has thawed\nPot cooler: a small clay pot in a large one, wet sand between them, a wet cloth on top\nWater turns into vapour and takes heat away. The inside gets cool.\nIt works best in dry, windy weather, in the shade. Water the sand morning and evening.\nGood for vegetables and fruits, not for meat and fish\nBasket: 90 ÷ 3 = 30 rot. Cooler: 90 ÷ 10 = 9 rot. Saved: 30 - 9 = 21",
+   "evaluation": "1. What does cold do to germs?\n2. Why must raw meat lie below cooked food in a refrigerator?\n3. What is between the two pots of the pot cooler?\n4. Why does the inside of the pot cooler get cool?\n5. In which weather does it work best?\n6. Of 60 mangoes 1 of 5 rots in a basket and 1 of 12 in a cooler. How many are saved by the cooler?\nAnswers:\n1. It makes them grow slowly; it does not kill all of them.\n2. So that no juice with germs drips on the cooked food.\n3. Wet sand.\n4. Water turns into vapour through the wall of the pot and takes heat away.\n5. In dry, windy weather.\n6. 60 ÷ 5 = 12, 60 ÷ 12 = 5, 12 - 5 = 7 mangoes.",
+   "conclusion": "Pupils touch the outside of the cooler at the end of the lesson and explain in one sentence why it is wet and cool. Choose who waters the sand this week.",
+   "assignment": "1. Draw the pot cooler, cut open, and label five parts.\n2. Hang a wet cloth and a dry cloth in the wind at home. Which one feels cooler? Explain.\n3. Write three rules for a refrigerator on a small sign.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "A cooler made of two pots",
+     "alt": "A cut through the cooler: a small clay pot with tomatoes stands in a large clay pot, wet sand fills the space between them, a wet cloth covers the top. Water turns into vapour outside. The pots stand on a stand."
+    }
+   ],
+   "care": "Read this first: many homes have no refrigerator or no steady light. Let nobody feel ashamed, and give the other ways of keeping food cool the same place."
+  },
+  {
+   "id": "p6-agricultural-science-1-07",
+   "term": 1,
+   "week": 7,
+   "topic": "Preservation of Farm Produce",
+   "subtopic": "From cassava to garri",
+   "minutes": 40,
+   "covers": [
+    "Preservation of Farm Produce"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. put the steps of making garri in order.\n2. explain which steps make cassava safe.\n3. say how good garri is stored.",
+   "materials": "A handful of garri, a cassava root, a grater (teacher shows it), a clean cloth, a sieve; eight cards with the steps.",
+   "previous_knowledge": "Pupils know that raw cassava is poisonous and spoils after two or three days.",
+   "introduction": "Pass round a spoon of garri in a saucer. \"This was once white, wet, heavy and poisonous. Now it is dry, light and good food for months. What happened to it?\" Give out the eight cards in mixed order and let the class guess the right one.",
+   "presentation": "Step 1: Two problems, one answer. Cassava cannot wait: two or three days after harvest dark lines come and the root rots. And it holds a poison that must be removed. By making garri people solve both problems. Making farm produce into another product is called processing. So processing is also a way of preserving.\n\nStep 2: The steps. Draw Figure 1 on the board and explain each box while pupils put the cards in order.\n1. Peel: much of the poison sits in the skin.\n2. Wash in clean water.\n3. Grate to a wet mash. This breaks the root open, so that the poison can get out.\n4. Pack the mash into a clean bag and press it for one to three days under stones or in a press. Sour milky water runs out and carries poison away. The mash gets sour; we say it ferments. Garri that ferments for longer tastes more sour.\n5. Sift: rub the dry cake through a sieve and take out threads and lumps.\n6. Fry (roast) in a wide pan and stir all the time. The heat drives out the rest of the poison and the water. Some people add palm oil; the garri becomes yellow.\n7. Cool it on a clean sheet.\n8. Pack it dry in bags.\n\nStep 3: Which steps make it safe? Pupils underline 1, 3, 4 and 6. Explain: whoever wants to save time and presses for only a few hours may sell garri that makes people ill. The water from the press is poisonous too. It must not run into a stream or a place where goats drink. The smoke of the frying place is bad for eyes and lungs, so it needs a chimney or open sides.\n\nStep 4: Good garri. Look at the sample with clean hands. Good garri is dry, crisp, clean, with grains of one size, and it does not smell of mould. If it feels soft or forms lumps, it has taken water. Keep it in a tight, dry container away from the wall. It must cool completely before packing. Ask, \"Why?\" (Warm garri gives off vapour; it becomes water in the bag, and mould grows.)\n\nStep 5: Work it out. \"From 100 kilograms of cassava roots we get about 25 kilograms of garri. How much cassava is needed for one bag of 50 kilograms?\" 50 ÷ 25 = 2, 2 × 100 = 200 kg. \"The roots cost 20,000 naira, grating and wood 8,000 naira. The bag is sold for 40,000 naira. What is the gain?\" 20,000 + 8,000 = 28,000, 40,000 - 28,000 = 12,000 naira. (Example prices.)\n\nBoard summary:\nFrom cassava to garri\nProcessing: making farm produce into another product\nSteps:\n1. peel\n2. wash\n3. grate\n4. press and ferment for one to three days\n5. sift\n6. fry\n7. cool\n8. pack dry\nPeeling, grating, pressing with fermenting, and frying take the poison out.\nThe water from the press is poisonous. Keep it away from streams and animals.\nGood garri: dry, crisp, clean, no smell of mould\nKeep it in a tight, dry container. Pack it only when it is cool.\n100 kg of cassava give about 25 kg of garri.\n50 kg of garri: 50 ÷ 25 = 2, 2 × 100 = 200 kg of cassava",
+   "evaluation": "1. Give two reasons why cassava is made into garri.\n2. Put in order: fry, grate, pack, press, peel.\n3. Which steps take the poison out of cassava?\n4. Why must garri cool before it is packed?\n5. How do you know good garri? Give two marks.\n6. How much garri can be made from 300 kg of cassava, if 100 kg give 25 kg?\nAnswers:\n1. Fresh cassava spoils soon, and raw cassava is poisonous.\n2. Peel, grate, press, fry, pack.\n3. Peeling, grating, pressing with fermenting, frying.\n4. Warm garri gives off vapour, which becomes water in the bag, and mould grows.\n5. Any two: dry, crisp, clean, grains of one size, no smell of mould.\n6. 3 × 25 = 75 kg.",
+   "conclusion": "The eight pupils with the cards line up without talking. Then one card is hidden, and the class says what would go wrong if this step were left out.",
+   "assignment": "1. Ask a person who makes or sells garri: How long do you press it? Why?\n2. Draw the steps of another product, for example palm oil, yam flour or groundnut paste, as a chain of boxes.\n3. A family eats 3 kg of garri a week. For how many weeks is a bag of 50 kg enough?\nAnswers:\n3. 50 ÷ 3 = 16 remainder 2, so for 16 full weeks.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "From cassava to garri",
+     "alt": "Eight boxes joined by arrows: 1 peel, 2 wash, 3 grate, 4 press and ferment, 5 sift, 6 fry, 7 cool, 8 pack dry. The boxes 1, 3, 4 and 6 have a thick frame because these steps take the poison out."
+    }
+   ],
+   "care": "Read this first: Raw cassava and the water from the press are poisonous. Show the work with cards and with finished garri, and let nobody taste the root."
+  },
+  {
+   "id": "p6-agricultural-science-1-08",
+   "term": 1,
+   "week": 8,
+   "topic": "Preservation of Farm Produce",
+   "subtopic": "Storing grain",
+   "minutes": 40,
+   "covers": [
+    "Preservation of Farm Produce"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. test with salt whether grain is dry enough.\n2. compare four kinds of grain stores.\n3. explain why a tight drum protects grain.\n4. work out how long a store of grain lasts.",
+   "materials": "Two dry clear bottles with covers; dry salt; a cup of well-dried maize and a cup of maize or rice that was made damp the day before; pictures or drawings of stores; labels.",
+   "previous_knowledge": "Pupils know weevils, rats and mould, the pests of the store, and how grain is dried and cleaned.",
+   "introduction": "\"The price of maize is low after harvest and high in the hungry months. A farmer sold all his maize in September and bought some back in May. Was this clever?\" Let two pupils argue. \"What does he need, so that he can wait?\" (A good store.)",
+   "presentation": "Step 1: First dry, then store. The best store cannot save wet grain. In wet grain mould grows, and mouldy grain can hold a poison that harms the liver of people and animals. So we test before we store.\n\nStep 2: The salt test. Draw Figure 1 on the board. Fill a dry bottle to one third with grain. Add a spoon of dry salt. Close it, shake it for about a minute and let it rest for ten minutes. Look at the glass. If salt sticks to the wall, the grain is too wet: the salt has drawn water from it. If the salt falls to the bottom and the glass is clean, the grain is dry enough. Groups test both samples and report. The grain with salt is not kept for planting.\n\nStep 3: Where to store. Draw a table on the board and fill it with the class.\nCrib: a narrow house with walls of sticks or wire, raised on legs. Wind goes through. Good for maize on the cob that still has to dry.\nClay store (rumbu): a big round clay pot with a straw roof, on stones, known in the north. Good in dry areas for millet, guinea corn and cowpea on the head or in the pod.\nBags on wooden boards in a room: easy, but rats and weevils can get in.\nTight container: a metal drum, a special strong bag with an inner lining, or a big silo of metal. Good for threshed, very dry grain.\n\nStep 4: Shut out the air. Weevils breathe. Fill a drum up to the top with dry grain and close it so that no air gets in. The insects inside use up the oxygen. After some days they can no longer move and eat, and they die, without any poison. Do not open the drum every day, for each time new air gets in. Some traders put strong poison into their stores. Tell pupils: never put tablets or powder against insects into food; people have died from this. Ask a trained person.\n\nStep 5: Work it out. \"A family of 6 eats 3 kilograms of maize a day. They store 5 bags of 90 kilograms. How long does it last?\" 5 × 90 = 450 kg, 450 ÷ 3 = 150 days, about 5 months. \"Harvest was at the end of September. When is the store empty?\" About the end of February. \"How many bags do they need for 10 months?\" 300 × 3 = 900 kg, 900 ÷ 90 = 10 bags.\n\nBoard summary:\nStoring grain\nOnly dry, clean grain goes into the store.\nSalt test: grain and dry salt in a dry bottle, shake, wait 10 minutes. Salt sticks to the glass: too wet. Glass is clean: dry enough.\nStores:\ncrib: maize on the cob, wind goes through\nclay store (rumbu): dry areas; millet, guinea corn, cowpea\nbags on boards: easy, but rats and weevils can get in\ntight drum, lined bag or silo: threshed, very dry grain\nWithout air the weevils die. No poison is needed.\nNever put insect poison into food yourself.\n5 bags × 90 kg = 450 kg, 450 ÷ 3 = 150 days, about 5 months",
+   "evaluation": "1. Why must wet grain not be stored?\n2. In the salt test, salt sticks to the glass. What does this tell you?\n3. Which store is best for maize on the cob that must still dry? Why?\n4. Why do weevils die in a tight drum?\n5. Why must bags stand on boards?\n6. A school keeps 400 kg of beans and cooks 8 kg a day. For how many days is it enough?\nAnswers:\n1. Mould grows in it, and it can become poisonous.\n2. The grain is still too wet.\n3. The crib, because the wind goes through its walls.\n4. They use up the oxygen in the drum and get no new air.\n5. So that they do not draw water from the floor, and air can pass below.\n6. 400 ÷ 8 = 50 days.",
+   "conclusion": "Describe a case; the class names the store: \"Millet heads near Sokoto\", \"wet-season maize cobs in Ogun\", \"ten kilograms of dry beans for a family\". They must give one reason.",
+   "assignment": "1. Visit or remember a store in your area. Draw it and write what it does against water, rats and insects.\n2. Explain to your family in three sentences how the salt test works.\n3. Prices: one bag of maize costs 40,000 naira after harvest and 60,000 naira in May. A farmer keeps 4 bags. How much more does he get if he waits? Which costs may he have for storing?\nAnswers:\n3. 60,000 - 40,000 = 20,000, 4 × 20,000 = 80,000 naira more. Costs: bags or a drum, and some loss of grain.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "The salt test for grain",
+     "alt": "Two closed bottles with grain and salt after shaking. Left: salt grains stick to the glass, the grain is too wet. Right: the glass is clean and the salt lies at the bottom, the grain is dry enough."
+    }
+   ],
+   "care": "Read this first: Bring no insect poison for stores to school. The gas of such tablets has killed whole families; tell pupils to call an adult if they find some."
+  },
+  {
+   "id": "p6-agricultural-science-1-09",
+   "term": 1,
+   "week": 9,
+   "topic": "Preservation of Farm Produce",
+   "subtopic": "Storing yams, fruits and vegetables",
+   "minutes": 40,
+   "covers": [
+    "Preservation of Farm Produce"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. describe a yam barn and its advantages.\n2. name the right store for five kinds of fresh produce.\n3. plan the order in which produce must be used.",
+   "materials": "A yam or its picture; sticks and string for a model barn; an onion, a green leaf, an orange; cards with names of produce.",
+   "previous_knowledge": "Pupils know stores for dry grain and the pot cooler.",
+   "introduction": "\"Grain sleeps, but yams are awake.\" Write this sentence on the board. Ask what it may mean. Take answers and give a hint: an old yam in the kitchen has a green shoot on its head.",
+   "presentation": "Step 1: Living food. Yams, fruits and vegetables are alive after harvest. They use air, give off heat and lose water. So a tight drum, which is best for grain, is the wrong place for them: they would get hot, wet and rotten. They need moving air, shade and a cool place, and nothing may press or wound them.\n\nStep 2: The yam barn. Draw Figure 1 on the board. Long poles stand in rows under a light roof of palm leaves or under trees. Yams are tied to the poles, one above the other, so that air passes round each tuber. A fence keeps goats and thieves out. Metal collars round the poles stop rats. Before tying, yams with cuts are sorted out. Small wounds can heal if the tubers lie warm and shady for some days; then a new cork skin grows. Good yams keep for about four to six months. The farmer looks at them every two weeks, takes off rotten ones, and breaks off the shoots, because the shoot eats the food in the tuber. Build a model with sticks and string.\n\nStep 3: The right place for each. Pupils draw a card and find the place.\nOnions and garlic: dry, airy, in nets or flat baskets, not in the cold damp.\nSweet potatoes: shady and airy, or in a pit with dry sand.\nFresh cassava: use at once; or lay unwounded roots in damp sawdust or sand for some days.\nOranges: in flat boxes in the shade, some weeks.\nPlantain and mango: airy and shady, not in a heap.\nGreen leaves: use the same or the next day; keep the stems in water or in the pot cooler.\n\nStep 4: Two rules. \"First in, first out\": what came first into the store is used first. And: one rotten fruit spoils the box. Germs go over to the neighbours, and ripe fruits give off a gas that makes the others ripen faster. Show it: put a ripe banana beside two green ones in a paper bag and two green ones alone in another bag; look after three days. The fruits with the ripe banana turn yellow first. So sort every few days.\n\nStep 5: Work it out. \"A barn holds 240 yams. Each month 1 of every 20 rots. How many rot in the first month?\" 240 ÷ 20 = 12 yams. \"The family takes 30 yams a month for food. How many are left after the first month?\" 240 - 12 - 30 = 198 yams.\n\nBoard summary:\nStoring yams, fruits and vegetables\nFresh produce is alive: it uses air, gives off heat and loses water.\nIt needs moving air, shade, a cool place and no wounds.\nYam barn: poles in rows, yams tied to them, light roof, fence, metal collars against rats\nGood yams keep for about four to six months. Look every two weeks, take off rotten ones, break off shoots.\nOnions: dry and airy. Sweet potatoes: shady, or in dry sand. Oranges: flat boxes in the shade. Green leaves: use at once or keep them cool.\nFirst in, first out: use the oldest first.\nOne rotten fruit spoils the box.\n240 yams: 240 ÷ 20 = 12 rot, 30 are eaten\n240 - 12 - 30 = 198 are left",
+   "evaluation": "1. Why must yams not be stored in a tight drum?\n2. What are the metal collars on the poles for?\n3. Why does the farmer break off the shoots of stored yams?\n4. What does \"first in, first out\" mean?\n5. Why must a rotten orange be taken out of the box at once?\n6. A barn has 300 yams. 1 of every 25 rots, and 40 are sold. How many are left?\nAnswers:\n1. They are alive and need air; in a drum they get hot, wet and rotten.\n2. They stop rats from climbing up.\n3. The shoot eats the food in the tuber.\n4. What came first into the store is used first.\n5. Its germs go over to the other oranges.\n6. 300 ÷ 25 = 12, 300 - 12 - 40 = 248 yams.",
+   "conclusion": "Say a kind of produce; pupils answer \"drum\", \"barn\", \"net\", \"cooler\" or \"today\". Speed up. Then finish the sentence of the beginning: \"Yams are awake because ...\"",
+   "assignment": "1. Draw a yam barn and label pole, yam, roof, fence and rat collar.\n2. Do the banana test at home in two paper bags. Write what you see each day.\n3. A trader has mangoes from Monday, Wednesday and Friday. Which does she sell first, and what is the rule called?\nAnswers:\n3. The mangoes from Monday; first in, first out.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "A yam barn",
+     "alt": "Four poles stand under a light roof of leaves. Yams are tied to the poles one above the other. Metal collars at the foot of the poles stop rats, and a fence stands on both sides."
+    }
+   ]
+  },
+  {
+   "id": "p6-agricultural-science-1-10",
+   "term": 1,
+   "week": 10,
+   "topic": "Preservation of Farm Produce",
+   "subtopic": "Heat, sugar, vinegar and oil; choosing a method",
+   "minutes": 40,
+   "covers": [
+    "Preservation of Farm Produce"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. explain how heat, sugar, vinegar and oil preserve food.\n2. choose the right method for ten kinds of produce.\n3. judge a preserved food by eye and label.",
+   "materials": "Empty clean containers of preserved foods: tin of tomato, jar of jam, bottle of palm oil, milk tin; ten cards with produce; paper for a table.",
+   "previous_knowledge": "Pupils know drying, salting, smoking, cooling and storing.",
+   "introduction": "Put the empty containers on the table and cover them with a cloth. Uncover one at a time: \"The food in this tin was made many months ago and it is still good. How is this possible?\" Pupils guess and then compare with Step 1.",
+   "presentation": "Step 1: Heat. Strong heat kills germs. In a factory tomatoes, beans or fish are filled into tins or jars, closed, and then heated. The germs inside are dead, and no new ones can come in. Such food keeps for a year or longer. If the tin is swollen, leaks or is badly dented, throw it away: germs may live inside and make a deadly poison. Milk is heated for a short time to kill dangerous germs. This is called pasteurising. At home we also cook soup again until it boils to keep it one more day.\n\nStep 2: Sugar, vinegar, oil. Sugar works like salt: it pulls water away from the germs. In jam from mango or pineapple there is about as much sugar as fruit. Vinegar is sour; most germs do not like sour things. Onions, cucumbers and pepper are kept in it. Our own sour foods, such as ogi and fermented cassava, use the same idea. Oil on top of a paste, for example fried pepper or groundnut paste, keeps air away, but the jar must still stay cool and be used within some days. Jars must be boiled clean before they are filled. Making these foods needs an adult and a hot stove, so in class we only talk it through.\n\nStep 3: The right method. Draw Figure 1 on the board. Discuss each row: the food, the best simple method, the time it keeps. The times are only a rough guide. Then groups get the ten cards (maize, catfish, okro, mango, yam, milk, beef, pepper, cowpea, pineapple) and choose. They must answer three questions: Does it hold much water? What do I have: sun, wood, light, money? How soon will it be eaten? There can be more than one right answer.\n\nStep 4: Preservation changes food. Dried mango is sweet, but no longer juicy; smoked fish tastes different; much salt or sugar is not healthy every day. Fresh fruits and vegetables stay the best, if we can get them. So we preserve what is left over and eat fresh food in its season.\n\nStep 5: Work it out. \"One jar of jam needs 500 grams of mango and 400 grams of sugar. How much mango and sugar do 12 jars need?\" 12 × 500 = 6,000 g = 6 kg of mango; 12 × 400 = 4,800 g = 4.8 kg of sugar. \"The jar was made on 10 January 2026 and keeps for 9 months. Until when is it good?\" Until about 10 October 2026.\n\nBoard summary:\nHeat, sugar, vinegar, oil\nHeat kills germs: tins and jars are closed and heated.\nPasteurising: heating milk for a short time to kill dangerous germs\nSwollen or leaking tins are dangerous. Throw them away.\nSugar (jam) pulls water from the germs.\nVinegar is sour; most germs do not like it.\nOil on top keeps the air away.\nChoosing a method. Ask:\n1. Does it hold much water?\n2. What do we have: sun, wood, electricity, money?\n3. How soon will it be eaten?\nGrain, okro, pepper: dry. Fish, meat: smoke, salt or freeze. Yam: barn. Tomato: cool, dry or tin. Milk: heat and cool. Mango: dry or make jam.\n12 jars × 500 g = 6 kg of mango",
+   "evaluation": "1. How does heat preserve food in a tin?\n2. Why must a swollen tin be thrown away?\n3. What does sugar do in jam?\n4. Name one food that is kept in vinegar or by being sour.\n5. Choose a method for (a) cowpea (b) fresh catfish (c) yam.\n6. One jar needs 250 g of pepper. How many kilograms do 20 jars need?\nAnswers:\n1. It kills the germs, and the closed tin lets no new ones in.\n2. Germs may live in it and make a deadly poison.\n3. It pulls water away from the germs.\n4. For example onions, cucumbers, pepper, ogi.\n5. (a) dry it and store it tightly (b) smoke, salt or freeze it (c) tie it in a barn.\n6. 20 × 250 = 5,000 g = 5 kg.",
+   "conclusion": "Quiz between two teams on all methods of the term. One team names a food, the other a method and what it takes away from the germs. One point for each right part.",
+   "assignment": "1. Look at three packages at home with an adult. Write the food, the way it is preserved and the date until which it is good.\n2. Make a table with three columns: food, method, why it works. Fill in six rows.\n3. A family has 30 ripe mangoes and no refrigerator. Give them two ideas, so that nothing rots.\nAnswers:\n3. For example: dry thin slices under a net; make jam with an adult; share or sell some the same day.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Which method for which food?",
+     "alt": "A table with food, best simple way and time. Maize and cowpea: dry, tight drum, 6 to 12 months. Fish and meat: smoke or salt and dry, weeks to months. Yam: barn, 4 to 6 months. Tomato and leaves: pot cooler, some days. Milk: boil and keep cold, 1 to 3 days."
+    }
+   ],
+   "care": "Read this first: do not open or taste old, swollen, rusty or leaking tins, and do not boil jam or oil in class. Hold back tins with sharp edges."
+  },
+  {
+   "id": "p6-agricultural-science-2-01",
+   "term": 2,
+   "week": 1,
+   "topic": "Packaging of Farm Produce",
+   "subtopic": "What a package does",
+   "minutes": 40,
+   "covers": [
+    "Packaging Methods"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. say what packaging is.\n2. name the four jobs of a package.\n3. judge a package by these jobs.",
+   "materials": "Five empty clean packages, for example egg crate, bread bag, tin, sack, bottle; some loose beans or sand; a leaf used as wrapping; soap.",
+   "previous_knowledge": "Pupils know how produce is harvested, dried and stored.",
+   "introduction": "Pour a handful of beans into the open hands of a pupil and say: \"Please carry them to the back, shake three hands on the way, and come back.\" Beans fall everywhere. \"What does Ali need?\" Now begins the new part of our year: packing.",
+   "presentation": "Step 1: What packaging is. Packaging means putting produce into something that holds and protects it on its way from the farm to the user. The thing itself is the package: a sack, crate, bottle, leaf or tin. Ask, \"Which packages has nature made?\" (The shell of a groundnut, the skin of an orange, the cover of a maize cob, the pod of beans.) Nature shows us how it is done: close, light and strong.\n\nStep 2: Four jobs. Draw Figure 1 on the board. Each job gets one movement of the hand.\n1. Hold: it keeps many small things together and gives a fixed amount.\n2. Protect: against pressure, dirt, water, sun, insects, thieves.\n3. Carry: it has a handle, or it can be stacked.\n4. Tell: words and pictures say what is in it, how much, from whom, until when.\nPupils repeat with the hands: hold (two fists), protect (arms over the head), carry (lift), tell (hand at the mouth).\n\nStep 3: Examine packages. Groups get one package each. They answer four questions: Does it hold well? What does it protect against, and what not? How is it carried? What does it tell? They give 0, 1 or 2 points for each job. Write the points in a table. Example, a jute sack with maize: hold 2, protect 1 (rats and rain get in), carry 1 (heavy), tell 0, together 4 of 8 points. The highest number is not always the best: a leaf round moin-moin costs nothing and rots after use.\n\nStep 4: What happens without good packaging? Tell what happens on the way: tomatoes are pressed, garri gets wet, eggs break, vegetables wilt, flies sit on meat. The farmer loses money, and buyers trust him less. A good package also lets a product travel to a far market and be sold at a better price. But a package costs money too. So we ask: does it save more than it costs?\n\nStep 5: Work it out. \"Without crates 6 of 60 eggs break. One egg costs 200 naira. How much is lost?\" 6 × 200 = 1,200 naira. \"A crate for 30 eggs costs 150 naira, and we need 2. With them only 1 egg breaks. What does this way cost?\" 2 × 150 + 200 = 500 naira. \"What do we save?\" 1,200 - 500 = 700 naira. And the crates can be used again. (Example prices.)\n\nBoard summary:\nWhat a package does\nPackaging: putting produce into something that holds and protects it on its way to the user\nPackages of nature: groundnut shell, orange skin, maize cover, bean pod\nFour jobs:\n1. hold: keep things together, give a fixed amount\n2. protect: from pressure, dirt, water, sun, insects\n3. carry: handle, can be stacked\n4. tell: what it is, how much, from whom, until when\nGood packaging means less loss, more trust and a better price.\nA package costs money. It should save more than it costs.\nWithout crates: 6 × 200 = 1,200 naira lost\nWith crates: 2 × 150 + 200 = 500 naira\nSaved: 1,200 - 500 = 700 naira",
+   "evaluation": "1. What is packaging?\n2. Write the four jobs of a package.\n3. Name two packages that nature has made.\n4. Against what does a jute sack not protect grain?\n5. Give two things that can happen to produce without a good package.\n6. Without a good box 8 of 50 pawpaws are spoiled; one costs 500 naira. How much money is lost?\nAnswers:\n1. Putting produce into something that holds and protects it on its way to the user.\n2. Hold, protect, carry, tell.\n3. For example the groundnut shell and the skin of an orange.\n4. Against rats and rain.\n5. For example eggs break, tomatoes are pressed, garri gets wet, vegetables wilt.\n6. 8 × 500 = 4,000 naira.",
+   "conclusion": "Play \"I am a package\": a pupil says \"I hold salt, I am small, I fear water.\" The class guesses the package and names its weak job.",
+   "assignment": "1. Bring one empty, clean package from home for the next lesson (no glass, no medicine, no chemicals).\n2. Give it points for the four jobs, 0 to 2 for each, and add them.\n3. Which package would you choose for 20 oranges for a journey of three hours? Give two reasons.\nAnswers:\n3. For example a flat wooden box or a net: air can pass, it can be stacked or carried, and the fruits are not pressed.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "The four jobs of a package",
+     "alt": "Four pictures: 1 hold, a sack of 50 kilograms; 2 protect, eggs in a crate with arrows of pressure from above; 3 carry, two crates with handles stacked; 4 tell, a bag of garri with a label."
+    }
+   ]
+  },
+  {
+   "id": "p6-agricultural-science-2-02",
+   "term": 2,
+   "week": 2,
+   "topic": "Packaging of Farm Produce",
+   "subtopic": "Packaging materials, old and new",
+   "minutes": 40,
+   "covers": [
+    "Packaging Methods"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. name ten packaging materials.\n2. group them into natural and factory-made ones.\n3. choose a material for a product and give reasons.",
+   "materials": "The packages that pupils brought; leaves, a small basket or calabash; four drops of water, some flour or garri; a table on the board; soap.",
+   "previous_knowledge": "Pupils know the four jobs of a package.",
+   "introduction": "Ask: \"How did your great-grandmother carry garri, palm oil and tomatoes to the market? She had no plastic bag.\" Collect: basket, leaf, calabash, clay pot, skin bag, gourd. \"Are these old things bad, or are some of them clever?\"",
+   "presentation": "Step 1: Two groups. Sort all packages that pupils brought on two tables. Natural materials come from plants, animals and clay: leaves, baskets of cane or palm, calabash, clay pot, wooden box, jute sack. Factory-made materials: paper and carton, glass, tin (metal), plastic bags, buckets and crates, woven plastic sacks. Paper stands in the middle: it is made of wood, but in a factory.\n\nStep 2: Strong and weak points. Draw Figure 1 on the board. Go from row to row; pupils find an example for every material on the table.\nLeaf: cheap, rots after use, but it tears and dries out.\nBasket: air passes, but sharp ends hurt fruits; put grass or paper inside.\nJute sack: strong, air passes, but rain and rats get in.\nPaper, carton: light, easy to write on, but bad when wet.\nGlass: clean, tight, can be used again, but heavy and breaks.\nTin: strong and tight, but it can rust.\nPlastic: light, cheap, keeps water out, but makes long-lasting waste, and fresh produce sweats in it.\n\nStep 3: The drop test. Groups let one drop of water fall on leaf, paper, cloth sack and plastic, and look after one minute. Where has it gone through? Then they rub each one between the fingers and try to tear the leaf and the paper. They write + or - in a table: keeps water out, strong, can be seen through. So we do not believe, we test. Wipe the table and wash hands.\n\nStep 4: Choose. Read a product; groups hold up a material and give two reasons. Palm oil: clean bottle or can with a tight cover. Garri: strong, tight bag. Oranges: net, basket or crate. Fresh bread: paper or a clean clear bag. Yams: open truck with straw or wooden crates. Moin-moin: leaf or clean bowl. Food must only touch material that is clean and made for food. Newspaper with fresh ink, cement bags and paint buckets are not made for food.\n\nStep 5: Work it out. \"A sack holds 50 kilograms and costs 400 naira. How many sacks are needed for 600 kilograms of maize, and what do they cost?\" 600 ÷ 50 = 12 sacks, 12 × 400 = 4,800 naira. \"Each sack can be used 3 times. What does one use cost for all 12 sacks?\" 4,800 ÷ 3 = 1,600 naira. (Example prices.)\n\nBoard summary:\nPackaging materials\nNatural: leaf, basket, calabash, clay pot, wooden box, jute sack\nFactory-made: paper, carton, glass, tin, plastic\nLeaf: cheap, rots; tears easily\nBasket: air passes; line it with grass or paper\nJute sack: strong; rain and rats get in\nPaper: light, easy to write on; bad when wet\nGlass: clean, tight; heavy, breaks\nTin: strong, tight; can rust\nPlastic: light, keeps water out; long-lasting waste, fresh produce sweats\nFood must only touch clean material made for food. No cement bags, paint buckets or old chemical containers.\n600 kg ÷ 50 kg = 12 sacks, 12 × 400 = 4,800 naira",
+   "evaluation": "1. Name three natural and three factory-made packaging materials.\n2. Give one strong and one weak point of glass.\n3. Why is a plastic bag not good for fresh green leaves in the heat?\n4. Why should a basket for tomatoes be lined?\n5. Why must garri not be packed in an old cement bag?\n6. How many crates of 20 kg are needed for 340 kg of oranges?\nAnswers:\n1. For example leaf, basket, jute sack; paper, glass, plastic.\n2. Strong: clean, tight, can be used again. Weak: heavy, breaks.\n3. No air passes; the leaves sweat, get wet and rot.\n4. Sharp ends of the cane would hurt the tomatoes.\n5. Cement dust gets into the food; the bag is not made for food.\n6. 340 ÷ 20 = 17 crates.",
+   "conclusion": "One minute: every pupil touches a thing in the room and calls the material and one product that could be packed in it. Then the two tables are cleared, and what can be used again is kept.",
+   "assignment": "1. Find five packages at home. Write the material and what was in them.\n2. Ask an old person how food was packed when he or she was young. Write two examples.\n3. Draw a package for six eggs made only of natural things.\nAnswers:\n3. For example a small basket lined with dry grass, with a hollow for each egg.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Packaging materials compared",
+     "alt": "A table with seven materials and one good and one bad point of each: leaf, basket, jute sack, paper and carton, glass, tin and plastic."
+    }
+   ]
+  },
+  {
+   "id": "p6-agricultural-science-2-03",
+   "term": 2,
+   "week": 3,
+   "topic": "Packaging of Farm Produce",
+   "subtopic": "Cleaning, sorting and grading",
+   "minutes": 40,
+   "covers": [
+    "Packaging Methods"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. explain cleaning, sorting and grading.\n2. grade a heap of produce by size and quality.\n3. work out why grading brings more money.",
+   "materials": "A mixed heap for each group: oranges, onions, stones or paper circles of three sizes; a carton with three round holes of different size; a damp cloth; labels A, B, C.",
+   "previous_knowledge": "Pupils know packages and materials.",
+   "introduction": "Put two heaps of oranges (or paper circles) on the table: one with big, small, green, clean and spotted ones mixed, the other with only clean big ones. \"Both cost the same for one fruit. From which heap do you buy? What do you do at the mixed heap?\" (Everybody looks for the big ones, and the bad ones stay.)",
+   "presentation": "Step 1: Three jobs before packing. Write the words and explain.\nCleaning: we take away soil, leaves and dust, with a dry brush or cloth, or by washing. Oranges and carrots may be washed and dried. Onions, yams and grain are not washed, because wet ones rot; brush them. Eggs are wiped only.\nSorting: we put different things apart and take out what is rotten, cut or full of holes.\nGrading: we put the good ones into groups of the same size and quality. A grade is such a group, for example A, B and C.\n\nStep 2: A grading board. Draw Figure 1 on the board. A carton has holes of 5, 6 and 7 centimetres width. A fruit that falls through the first hole is small, through the second medium, through the third large. What does not go through any hole is extra large. Test it with the fruits. So two people who never met come to the same result. Ask, \"Why is this better than judging by eye?\" (It is quicker and fair.)\n\nStep 3: Groups at work. Each group cleans its heap, sorts out what is spoiled, and grades the rest. Grade A: large, clean, no spots. Grade B: medium or a few spots. Grade C: small, but sound. Spoiled ones go to the compost. They write the numbers in a table and check the sum with the number at the beginning. Example: 40 oranges: A 18, B 12, C 7, spoiled 3. 18 + 12 + 7 + 3 = 40.\n\nStep 4: Who buys what? Hotels and shops want grade A, families buy B, and juice makers are glad about C, for size does not matter to them. Nobody is cheated, because everybody sees what he pays for. It is not honest to put large fruits on top and small ones below. Buyers notice it at home and do not come back.\n\nStep 5: Work it out. \"Without grading Mrs Dike sells 40 oranges for 80 naira each.\" 37 are good: 37 × 80 = 2,960 naira. \"With grading A costs 120, B 90 and C 50 naira.\" 18 × 120 = 2,160; 12 × 90 = 1,080; 7 × 50 = 350. Together 2,160 + 1,080 + 350 = 3,590 naira. \"How much more is this?\" 3,590 - 2,960 = 630 naira. (Example prices.)\n\nBoard summary:\nCleaning, sorting, grading\nCleaning: taking away soil, leaves and dust. Onions, yams and grain are not washed; eggs are wiped.\nSorting: putting different things apart and taking out spoiled ones\nGrading: making groups of the same size and quality\nGrade A: large, clean, no spots\nGrade B: medium or a few spots\nGrade C: small, but sound\nA grading board has holes of fixed width, so everybody gets the same result.\nDifferent buyers want different grades.\nDo not hide small or bad ones under good ones.\n18 × 120 + 12 × 90 + 7 × 50 = 2,160 + 1,080 + 350 = 3,590 naira\nWithout grading: 37 × 80 = 2,960 naira\nMore: 630 naira",
+   "evaluation": "1. What is the difference between sorting and grading?\n2. Why must onions not be washed before they are packed?\n3. What is a grading board good for?\n4. Which buyers are glad about grade C oranges, and why?\n5. Why is it wrong to put large fruits only on top?\n6. Sell 10 yams of grade A for 2,000 naira each and 5 of grade B for 1,500 naira each. How much money is this?\nAnswers:\n1. Sorting puts different and spoiled things apart; grading makes groups of the same size and quality.\n2. Wet onions rot.\n3. It measures the size quickly, and the result is the same for everybody.\n4. Juice makers, because the size does not matter to them.\n5. It cheats the buyer, who will not come back.\n6. 10 × 2,000 + 5 × 1,500 = 20,000 + 7,500 = 27,500 naira.",
+   "conclusion": "Groups look at the grades of another group and check three fruits. \"Would you accept this as grade A?\" Clean the tables and wash hands.",
+   "assignment": "1. Grade ten stones or leaves by size into three groups and draw the groups.\n2. Ask a trader how he or she sorts goods and what happens to the bad ones.\n3. From 50 tomatoes 6 are spoiled, 20 are grade A and 15 are grade B. How many are grade C?\nAnswers:\n3. 50 - 6 - 20 - 15 = 9 tomatoes.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "A grading board",
+     "alt": "A carton with three round holes, 5, 6 and 7 centimetres wide. Fruits that fall through are small, medium and large. A fruit that does not fall through any hole is extra large."
+    }
+   ]
+  },
+  {
+   "id": "p6-agricultural-science-2-04",
+   "term": 2,
+   "week": 4,
+   "topic": "Packaging of Farm Produce",
+   "subtopic": "Packing produce that breaks or bruises",
+   "minutes": 40,
+   "covers": [
+    "Packaging Methods"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. explain what makes fragile produce spoil on the way.\n2. pack eggs or soft fruits in layers.\n3. state how boxes are stacked safely.",
+   "materials": "For each group a small carton; dry grass, wood shavings or crushed paper; one ripe tomato or a ball of soft clay as \"produce\"; books as weight; an egg crate; soap.",
+   "previous_knowledge": "Pupils can clean, sort and grade produce.",
+   "introduction": "Announce a competition: \"Each group gets one tomato, one small box and grass. At the end the box falls from the height of my knee. Whose tomato will live?\" The groups may discuss their plan for two minutes.",
+   "presentation": "Step 1: Four enemies on the road. Name them and show each with a tomato in the hand. Pressure: the heap above is too heavy. Bumps: the lorry jumps, and fruits hit each other. Rubbing: rough walls scratch the skin. Heat: fruits breathe, get warm and sweat. A bruise is not always seen on the first day; on the third day it is brown and rotten.\n\nStep 2: How to pack in layers. Draw Figure 1 on the board. Use a box that is stiff and not deep. Put soft material on the floor: dry grass, shavings, rice husks or crushed clean paper. Lay the fruits side by side in one layer, with the stalk where it cannot prick a neighbour. Put soft material between the layers and on top. At most two or three layers of soft fruits. Fill the box so that nothing can move, but do not press the lid down. Holes in the walls let warm air out.\n\nStep 3: Eggs. The best package for eggs is a crate with a cup for each egg. It touches the egg all round. Set the pointed end down, take out cracked eggs, and stack only as many full trays as they can carry without bending. Tie them. If there is no crate, lay the eggs in a box with rice husks, so that no egg touches another.\n\nStep 4: Pack and test. Groups pack their tomato (or clay ball). The teacher drops each box from knee height on the ground, then sets two books on top for one minute. Open the boxes and give points: 2 for no harm, 1 for a small bruise, 0 for burst. Discuss: what did the winning group do? The tomatoes are washed and used; the grass goes to the compost.\n\nStep 5: Stack and work out. When boxes are stacked, the corners stand on each other, because corners carry the weight. Heavy boxes stand below, light ones on top. \"A box holds 4 rows of 6 mangoes in one layer, and 2 layers. How many mangoes?\" 4 × 6 × 2 = 48. \"How many boxes for 336 mangoes?\" 336 ÷ 48 = 7 boxes. \"A lorry floor has room for 20 boxes, and we may stack 4 high. How many boxes fit?\" 20 × 4 = 80 boxes.\n\nBoard summary:\nPacking fragile produce\nEnemies on the road: pressure, bumps, rubbing, heat\nPacking in layers:\n1. a stiff, flat box with air holes\n2. soft material on the floor: grass, shavings, husks, paper\n3. fruits side by side in one layer\n4. soft material between the layers and on top\n5. full, so that nothing moves, but not pressed\nSoft fruits: at most two or three layers\nEggs: crate with a cup for each egg, pointed end down, no cracked eggs\nStacking: corner on corner, heavy boxes below\n4 × 6 × 2 = 48 mangoes in a box\n336 ÷ 48 = 7 boxes",
+   "evaluation": "1. Name the four enemies of fragile produce on the road.\n2. Give two materials that make a box soft inside.\n3. Why should a box for tomatoes be flat and not deep?\n4. How do you put an egg into the crate?\n5. Why must the heavy box stand below?\n6. A box holds 5 rows of 6 oranges in each of 3 layers. How many oranges is this?\nAnswers:\n1. Pressure, bumps, rubbing, heat.\n2. Any two: dry grass, shavings, rice husks, crushed paper.\n3. In a deep box the fruits at the bottom are pressed by all the others.\n4. With the pointed end down.\n5. It would press the light box and its fruits.\n6. 5 × 6 × 3 = 90 oranges.",
+   "conclusion": "The winning group explains its box in three sentences. The class writes one thing it will do differently next time.",
+   "assignment": "1. Pack an egg-sized stone in a small box so that it makes no sound when you shake it. Draw how you did it.\n2. Look at a stall or lorry with fruits. Write what is done well and what is not.\n3. How many crates of 30 are needed for 500 eggs?\nAnswers:\n3. 500 ÷ 30 = 16 remainder 20, so 17 crates.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Mangoes packed in two layers",
+     "alt": "A cut through a flat, stiff box with a lid and air holes. Two layers of five mangoes lie side by side with soft grass below, between and above them."
+    }
+   ]
+  },
+  {
+   "id": "p6-agricultural-science-2-05",
+   "term": 2,
+   "week": 5,
+   "topic": "Packaging of Farm Produce",
+   "subtopic": "Packing by weight and by volume",
+   "minutes": 40,
+   "covers": [
+    "Packaging Methods"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. pack dry goods in bags of equal weight.\n2. fill bottles and close bags in the right way.\n3. work out how many packs come from a large amount.",
+   "materials": "Dry sand or beans; a kitchen scale or a home-made balance with stones; small bags; a funnel (a cut clean bottle); water, a clean bottle; string; soap.",
+   "previous_knowledge": "Pupils can use kilogram, gram, litre and millilitre from mathematics.",
+   "introduction": "Hold up two bags of beans that look alike. \"Same price! Which one do you take?\" A pupil weighs them: one is 450 g, the other 500 g. \"Your eyes were fooled. Whom can we trust?\" (The scale.)",
+   "presentation": "Step 1: Why equal packs? A sack of 50 kilograms is too much for a family. Traders pack grain, garri, flour and beans in small bags of 500 g, 1 kg or 2 kg, and oil in bottles of 1 litre or less. The buyer sees the amount and the price at once and can compare. Solid things are sold by weight (gram, kilogram), liquids by volume (millilitre, litre), eggs and coconuts by number.\n\nStep 2: Weigh fairly. Set the scale on a flat table and let it show 0. First put the empty bag or bowl on it and note its weight, for the buyer pays for beans and not for the bag. Example: the bowl weighs 120 g. \"How much must the scale show for 500 g of beans?\" 500 + 120 = 620 g. Groups weigh out three bags with 500 g each. If there is no scale, use a balance: a stick on a string, with a bag hanging at each end; one pupil brings half a kilogram of something known, such as a full packet of salt or sugar with the weight on it.\n\nStep 3: Fill and close. Draw Figure 1 on the board. For liquids use a funnel and a clean, dry bottle. Do not fill it to the rim: leave a small space, about two fingers wide, because liquids get larger when they are warm, and the cover needs room. Wipe the bottle and close it tightly. For a dry bag: fill, press out the air, fold the top two or three times, then tie, staple or seal it. The produce must be cool and dry first. Turn the pack over: does anything come out? Pupils practise with water and sand.\n\nStep 4: Clean work. Wash hands, tie the hair, use clean spoons and not the hands for food. Never blow into a bag to open it, for germs come from the mouth. Do not pack food on the floor.\n\nStep 5: Work it out. \"How many bags of 500 g do we get from 25 kilograms of garri?\" 25 kg = 25,000 g, 25,000 ÷ 500 = 50 bags. \"Each empty bag costs 20 naira. What do the bags cost?\" 50 × 20 = 1,000 naira. \"How many bottles of 750 ml can be filled from 15 litres of palm oil?\" 15 litres = 15,000 ml, 15,000 ÷ 750 = 20 bottles.\n\nBoard summary:\nPacking by weight and volume\nDry goods: by weight (g, kg). Liquids: by volume (ml, litre). Eggs: by number\nWeigh the empty bowl first.\nBowl 120 g + beans 500 g: the scale must show 620 g\nBottle: clean and dry, use a funnel, leave a small space at the top, wipe, close tightly\nBag: fill, press out the air, fold two or three times, tie or seal, test\nThe produce must be cool and dry.\nClean hands, clean spoons, never blow into a bag.\n25 kg = 25,000 g, 25,000 ÷ 500 = 50 bags\n15 litres = 15,000 ml, 15,000 ÷ 750 = 20 bottles",
+   "evaluation": "1. In which unit do we sell (a) beans (b) palm oil (c) eggs?\n2. Why do we weigh the empty bowl first?\n3. Why do we leave a small space at the top of the bottle?\n4. Why must nobody blow into the bag to open it?\n5. A bowl weighs 200 g. What must the scale show for 1 kg of flour in it?\n6. How many bags of 250 g can be filled from 10 kg of groundnuts?\nAnswers:\n1. (a) by weight, gram or kilogram (b) by volume, litre or millilitre (c) by number.\n2. The buyer must pay for the food and not for the bowl.\n3. Liquids get larger when they are warm, and the cover needs room.\n4. Germs from the mouth get into the bag.\n5. 1,000 + 200 = 1,200 g.\n6. 10,000 ÷ 250 = 40 bags.",
+   "conclusion": "One pupil from each group closes his eyes, takes two bags in his hands and says which is heavier. Then the scale speaks. Eyes and hands are often wrong, the scale is not.",
+   "assignment": "1. Look at three packages at home. Write the amounts in g, kg, ml or litres.\n2. Draw a closed bag and a filled bottle and show the space at the top of the bottle.\n3. A trader fills 18 kg of rice into bags of 1 kg 500 g. How many bags does she get?\nAnswers:\n3. 18,000 ÷ 1,500 = 12 bags.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Closing a bottle and a bag",
+     "alt": "Left: a bottle of oil with a small space under the cover. Right: a bag in three steps: 1 press out the air, 2 fold the top two or three times, 3 tie, staple or seal it."
+    }
+   ]
+  },
+  {
+   "id": "p6-agricultural-science-2-06",
+   "term": 2,
+   "week": 6,
+   "topic": "Packaging of Farm Produce",
+   "subtopic": "The label: the package speaks",
+   "minutes": 40,
+   "covers": [
+    "Packaging Methods"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. name six things that a food label tells.\n2. read dates and amounts on a label.\n3. write an honest label for a product of the class.",
+   "materials": "Three or four empty food packages with labels; paper, ruler, pencils, colours; glue made of starch; the bags packed last week.",
+   "previous_knowledge": "Pupils know the four jobs of a package; the fourth is \"tell\".",
+   "introduction": "Put two bags of white powder on the table without any name (salt and sugar, or flour and starch). \"One of them goes into my tea. Which one?\" Nobody may taste. \"What is missing on these bags?\"",
+   "presentation": "Step 1: Why a label? A label is the part of the package with words and pictures about the product. Without it salt and sugar, flour and rat poison look alike. The label protects our health, helps us to compare, and brings the buyer back to the seller he likes.\n\nStep 2: What it tells. Draw Figure 1 on the board. It is an invented example. Name each part and ask why the buyer needs it.\n1. Name of the product: Roasted groundnuts.\n2. What is in it: groundnuts, salt. People who get ill from groundnuts must know this.\n3. Amount without the package, the net weight: 250 g.\n4. Who made it, with address or telephone.\n5. Date when it was packed and \"best before\" date.\n6. How to keep it: cool and dry.\nPackaged food that is sold in shops in Nigeria also needs a registration number from NAFDAC, the office that watches over food and medicine.\n\nStep 3: Read labels. Groups take a package from the table and find the six points. They look at the dates. \"Packed 12 March 2026, best before 12 September 2026. For how many months is it good?\" 6 months. \"Today is 5 October 2026. Would you buy it?\" No, the date has passed. Groups also check whether the date is hidden or printed over another date; such goods we leave in the shop and tell the seller.\n\nStep 4: Honest words. Compare two labels for the same honey. Label 1: \"The best honey in the world. Heals every illness!\" Label 2: \"Honey from Oyo State. 500 g. Nothing added.\" Which one do you believe? A label must be true, easy to read and not hide anything. Pictures must show what is really in it.\n\nStep 5: Write our label. Each pupil draws a rectangle of 10 by 8 centimetres and writes a label for a class product, such as \"Green vegetables of Primary 6\" or the 500 g bag of beans. All six points must be on it. Use large letters for the name. A neighbour checks with six ticks. The best label is glued to the bag. \"We need labels for 24 bags. Six labels fit on one sheet of paper. How many sheets do we need?\" 24 ÷ 6 = 4 sheets.\n\nBoard summary:\nThe label\nA label is the part of the package that gives information about the product.\nIt tells:\n1. the name of the product\n2. what is in it\n3. the net weight (without the package)\n4. who made it, with address\n5. date of packing and best before date\n6. how to keep it\nFood packed for shops also needs a NAFDAC number.\nA label must be true and easy to read.\nDo not buy food when the best before date has passed or is hidden.\nPacked 12 March 2026, best before 12 September 2026: 6 months\n24 labels, 6 on one sheet: 24 ÷ 6 = 4 sheets",
+   "evaluation": "1. What is a label?\n2. Name four things that a food label must tell.\n3. What does net weight mean?\n4. Why must a label say what is in the food?\n5. A pack says \"best before 1 May 2026\". May we buy it on 20 June 2026?\n6. Milk powder was packed on 5 February and is good for 9 months. Until when is it good?\nAnswers:\n1. The part of the package that gives information about the product.\n2. Any four: name, contents, net weight, maker, dates, how to keep it.\n3. The weight of the food without the package.\n4. Some people get ill from certain foods and must avoid them.\n5. No, the date has passed.\n6. Until 5 November.",
+   "conclusion": "Hang the labels up. Pupils walk along and look for one label where a point is missing. The writer puts it right at once.",
+   "assignment": "1. Copy the name, amount and dates from two packages at home.\n2. Write a label for a bag of 1 kg of garri made by your family. Use the six points.\n3. Find the mistakes: \"Sweet oil. Very good. Best before soon.\"\nAnswers:\n3. The kind of oil, the amount, the maker, the way of keeping and a real date are missing. \"Very good\" and \"soon\" tell nothing.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Parts of a food label (invented example)",
+     "alt": "A label for roasted groundnuts with six numbered parts: 1 name, 2 contents groundnuts and salt, 3 net weight 250 grams, 4 maker, 5 packed 12 March 2026 and best before 12 September 2026, 6 keep cool and dry."
+    }
+   ],
+   "care": "Read this first: Some pupils become ill from groundnuts. Use only empty, clean packages, and nobody tastes the powders."
+  },
+  {
+   "id": "p6-agricultural-science-2-07",
+   "term": 2,
+   "week": 7,
+   "topic": "Packaging of Farm Produce",
+   "subtopic": "We make a paper bag",
+   "minutes": 40,
+   "covers": [
+    "Packaging Methods"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. measure and draw the plan of a paper bag.\n2. fold and glue a bag that holds dry produce.\n3. test the strength of the bag.",
+   "materials": "Strong clean paper (24 cm × 20 cm for each pupil), ruler, pencil, starch glue, scissors for the teacher or with care; dry beans or stones; string; a scale.",
+   "previous_knowledge": "Pupils know packaging materials and can write a label.",
+   "introduction": "Hold up a paper bag and pull it apart at the glued places until it lies flat. \"This was a bag. Now it is only a sheet with lines. Who can turn it back into a bag?\" The sheet shows the secret: folds and glue strips.",
+   "presentation": "Step 1: The plan. Many sellers of groundnuts, chin-chin or dry pepper need small bags. Paper bags are cheap and rot after use. They are good for dry things only. Draw Figure 1 on the board and explain the parts: front, back, a glue strip on the side and a strip at the bottom. Measures for our bag: the sheet is 24 cm wide and 20 cm high. Front 11 cm, back 11 cm, side strip 2 cm: 11 + 11 + 2 = 24. Bottom strip 3 cm.\n\nStep 2: Draw and fold. Say and show each step, then wait until all have done it.\n1. Lay the sheet with the long side in front of you. Make a mark at 11 cm and at 22 cm, at the top and at the bottom, and join the marks with thin lines.\n2. Draw a line 3 cm above the lower edge.\n3. Fold along the line at 11 cm and at 22 cm and press the fold with the ruler.\n4. Cut away the bottom strip under the front and under the side strip. Only the strip under the back stays.\n\nStep 3: Glue. The front and the back now lie on each other. Put starch glue on the side strip, fold it round the edge and press it on the front: now there is a tube. Fold the bottom strip of the back over to the front and glue it. Press for two minutes with a book and let it dry. While it dries, pupils write the label on the front.\n\nStep 4: Test. Fill the dry bag with beans, 100 g at a time, and lift it carefully at the top. Write down at which weight it tears. Look for the weak place: usually the glue or the bottom. Ask how to make it stronger. (Broader glue strip, double bottom, stronger paper, less filling.) A good maker tests before he sells. A bag that carries 500 g in the test is sold for 250 g, to be on the safe side.\n\nStep 5: Work it out. \"Strong paper comes in sheets of 72 cm × 60 cm. How many pieces of 24 cm × 20 cm can we cut?\" 72 ÷ 24 = 3, 60 ÷ 20 = 3, 3 × 3 = 9 bags. \"One sheet costs 180 naira. What does the paper for one bag cost?\" 180 ÷ 9 = 20 naira. \"With glue and work we sell a bag for 35 naira. What is left for 90 bags?\" 35 - 20 = 15 naira, 90 × 15 = 1,350 naira for glue and work. (Example prices.) Collect the paper scraps and wash hands.\n\nBoard summary:\nA paper bag\nPaper bags are cheap and rot after use. They are for dry things only.\nSheet: 24 cm × 20 cm\nFront 11 cm + back 11 cm + side strip 2 cm = 24 cm\nBottom strip 3 cm\nSteps:\n1. measure and draw the lines\n2. fold\n3. cut the bottom strip away under front and side strip\n4. glue the side strip\n5. fold up and glue the bottom\n6. press and dry\n7. test, then write the label\nWeak places: glue and bottom\nSheet of 72 cm × 60 cm: 3 × 3 = 9 bags\n180 naira ÷ 9 = 20 naira for one bag",
+   "evaluation": "1. What is the side strip for?\n2. Add the parts: front 11 cm, back 11 cm, strip 2 cm. How wide is the sheet?\n3. Why is a paper bag not good for fresh fish?\n4. Where does a paper bag tear most often?\n5. Give one way to make the bag stronger.\n6. From a sheet of 48 cm × 40 cm, how many pieces of 24 cm × 20 cm can be cut?\nAnswers:\n1. It is folded round, glued to the front and closes the bag at the side.\n2. 11 + 11 + 2 = 24 cm.\n3. Water from the fish makes the paper soft, and it tears.\n4. At the glue and at the bottom.\n5. Any one: stronger paper, broader glue strip, double bottom, less filling.\n6. 2 × 2 = 4 pieces.",
+   "conclusion": "Each pupil holds up the bag with its label. The class counts how many held 300 g or more. The best bags are kept for our market day next term.",
+   "assignment": "1. Make a second bag from clean used paper with your own measures. Write the measures on it.\n2. Show somebody at home how the bag is made, and write what he or she found difficult.\n3. A bag for 1 kg needs a sheet of 40 cm × 30 cm. How many sheets of this size can be cut from 120 cm × 90 cm?\nAnswers:\n3. 120 ÷ 40 = 3, 90 ÷ 30 = 3, 3 × 3 = 9 sheets.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Plan of a paper bag",
+     "alt": "A sheet of 24 by 20 centimetres. From the left: front 11 cm, back 11 cm, glue strip 2 cm. A strip of 3 cm stays under the back for the bottom; under the front and under the side strip it is cut away. Broken lines are folds."
+    }
+   ],
+   "care": "Read this first: use scissors with round ends or tear along a folded line. Count the scissors before and after, and let pupils sit while they cut. Starch glue is safe for the hands, but nobody tastes it."
+  },
+  {
+   "id": "p6-agricultural-science-2-08",
+   "term": 2,
+   "week": 8,
+   "topic": "Packaging of Farm Produce",
+   "subtopic": "Packages and a clean environment",
+   "minutes": 40,
+   "covers": [
+    "Packaging Methods"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. explain what empty packages do to drains, animals and farms.\n2. sort packages by what can be done with them.\n3. say which containers must never be used for food.",
+   "materials": "A clean collection of empty packages from home and school, no broken glass; four signs: \"use again\", \"make something else\", \"rots\", \"dustbin\"; gloves or bags for the hands; soap.",
+   "previous_knowledge": "Pupils know the materials of packages. In Primary 5 they learnt to reduce, reuse and recycle waste.",
+   "introduction": "Count together: \"How many packages did our class open yesterday? Water sachets, sweets, biscuits, bread.\" Write the number, for example 60. \"And in one school week of 5 days?\" 5 × 60 = 300. \"Where are they now?\"",
+   "presentation": "Step 1: After the package has done its work. A leaf rots in some weeks and paper in some months. A tin rusts for many years. Glass and plastic stay in the ground for a very long time. Ask pupils what they have seen: sachets in the gutter stop the rain water, so that roads are flooded; mosquitoes breed in water that stands in old tins; goats and cows die from plastic that they ate; on a field plastic keeps water and roots back.\n\nStep 2: The round trip. Draw Figure 1 on the board. A plastic or wooden crate goes from the farm to the market and comes back empty. It is washed, dried and filled again. \"One crate makes 50 trips. How many paper boxes would we need, if each box makes only one trip?\" 50 boxes. The crate costs more at first, but less for each trip. The same is done with bottles, sacks and egg crates. Sacks are shaken out, washed and dried in the sun, so that no weevils travel with them.\n\nStep 3: Sort. Groups lay each package at one of the four signs and explain. Use again: jar, bucket, sack, crate. Make something else: a tin becomes a flower pot, sachets are sewn into bags, a cut bottle becomes a funnel or seedling pot. Rots: leaf, paper, basket, to the compost. Dustbin: torn, dirty things, so that they are taken away. Burning plastic is no answer, for its smoke is poisonous.\n\nStep 4: Danger! Hold up a card with a skull sign. Containers of insect poison, weed killer, engine oil, paint, bleach or medicine are never used for water or food. The poison goes into the wall of the container, and washing does not take it out. Adults follow the words on the label and give them to a safe collection. They make holes in them, so that nobody takes them. Tell an adult if you see somebody selling drinks from such cans.\n\nStep 5: Work it out and promise. \"A crate costs 4,000 naira and makes 50 trips. What does one trip cost?\" 4,000 ÷ 50 = 80 naira. \"A paper box costs 250 naira and makes one trip. How much is saved on each trip?\" 250 - 80 = 170 naira. (Example prices.) The class writes one promise, for example: \"We bring our own bag to the shop.\" After sorting all wash their hands.\n\nBoard summary:\nPackages and the environment\nLeaf and paper rot. Tin rusts slowly. Glass and plastic stay for a very long time.\nHarm: blocked gutters and floods, mosquitoes in old tins, animals that eat plastic, bad soil\nWhat to do:\n1. use again: crates, sacks, bottles, jars\n2. make something else: seedling pot, funnel, sewn bags\n3. let it rot: leaves, paper\n4. dustbin: the rest. Do not burn plastic.\nNever use containers of poison, oil, paint, bleach or medicine for water or food.\nA crate for 4,000 naira makes 50 trips: 4,000 ÷ 50 = 80 naira for one trip\nPaper box: 250 naira for one trip\nSaved: 250 - 80 = 170 naira for each trip",
+   "evaluation": "1. Which two packaging materials stay in the ground for a very long time?\n2. How can sachets cause a flood?\n3. Give two packages that can be used again.\n4. Why must a sack be washed and dried before it is filled again?\n5. Why must water never be kept in an old container of insect poison?\n6. A crate costs 6,000 naira and makes 40 trips. What does one trip cost?\nAnswers:\n1. Glass and plastic.\n2. They block the gutters, so the rain water cannot run off.\n3. Any two: crate, sack, bottle, jar, egg crate.\n4. So that no weevils and no dirt travel with the new grain.\n5. The poison goes into the wall of the container and cannot be washed out.\n6. 6,000 ÷ 40 = 150 naira.",
+   "conclusion": "Stand at the sign you want to do more for at home and say one thing you will do this week. Two pupils bring the sorted things to their places.",
+   "assignment": "1. Count all packages that your family throws away in one day. Sort them by material.\n2. Make something useful from a clean empty package and bring it to school.\n3. Write two sentences for a poster: \"Do not throw sachets into the gutter, because ...\"",
+   "figures": [
+    {
+     "n": 1,
+     "title": "The round trip of a crate",
+     "alt": "A full crate goes from the farm to the market. The empty crate goes back to the farm, is washed, dried and filled again."
+    }
+   ],
+   "care": "Read this first: Look through the collected packages before the lesson. No broken glass, no medicine, no containers of chemicals."
+  },
+  {
+   "id": "p6-agricultural-science-2-09",
+   "term": 2,
+   "week": 9,
+   "topic": "Packaging of Farm Produce",
+   "subtopic": "Carrying produce to the market",
+   "minutes": 40,
+   "covers": [
+    "Packaging Methods",
+    "Marketing and Farm Records"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. name six ways to carry farm produce.\n2. load a lorry or cart in the right way.\n3. work out trips and the cost of transport.",
+   "materials": "A carton as a \"lorry\", books, a pillow or cloth, paper balls as produce; pictures of means of transport; a map of the local government area or a drawn road.",
+   "previous_knowledge": "Pupils can pack produce in boxes, bags and bottles.",
+   "introduction": "Draw a farm on the left and a city market on the right side of the board, with a river, a hill and a bad road between them. \"One hundred crates of tomatoes stand here. It is Thursday noon. Market day is Friday. How do they get there, and what can happen on the way?\"",
+   "presentation": "Step 1: Ways of carrying. Collect the means and sort them by amount and distance. Head pan and basket: little, short way. Wheelbarrow and handcart: some bags, inside the village. Donkey or ox cart, camel: field to village, above all in the north. Motorcycle and tricycle: small loads on narrow roads. Boat: in the river country, as in Bayelsa and Rivers. Lorry and pick-up: many bags over long distances. Train: heavy loads between big cities. Lorry with a cooling machine: meat, fish, milk. No way is the best for everything. We ask: how much, how far, how fast, how much money?\n\nStep 2: What the produce needs. It should travel fast, cool, clean and without bumps. So drive early in the morning or in the evening, when it is cool, and cover it against sun and rain, but let air pass. Do not load food together with fuel, cement, animals or people who sit on top. Persons on top of a loaded lorry are in danger of their lives.\n\nStep 3: Loading. Draw Figure 1 on the board. Heavy, hard things lie below: yams, bags of grain. Light and soft things lie on top: tomatoes in crates, vegetables. Gaps between the boxes let the air through. The load is tied and covered with a light sheet. What is unloaded first is loaded last. Groups load their carton lorry with books, cloth and paper balls and shake it. Who has lost or pressed something?\n\nStep 4: Plan the trip. \"The lorry leaves at 5.00 in the morning. The distance is 180 kilometres. It drives 60 kilometres in an hour. When does it arrive?\" 180 ÷ 60 = 3 hours, so at 8.00. \"The rain has spoiled the road and it needs 2 hours more.\" It arrives at 10.00, and the best buyers have gone. So good roads are part of good farming.\n\nStep 5: Work it out. \"A tricycle carries 8 bags. How many trips for 40 bags?\" 40 ÷ 8 = 5 trips. \"One trip costs 1,500 naira. What do all trips cost?\" 5 × 1,500 = 7,500 naira. \"A pick-up carries all 40 bags for 6,000 naira. Which is cheaper, and by how much?\" The pick-up, 7,500 - 6,000 = 1,500 naira. \"What does transport cost for one bag with the pick-up?\" 6,000 ÷ 40 = 150 naira. (Example prices.)\n\nBoard summary:\nCarrying produce to the market\nMeans: head pan, wheelbarrow, cart, donkey, motorcycle, tricycle, boat, lorry, train, cooling lorry\nAsk: how much, how far, how fast, how much money?\nProduce should travel fast, cool, clean and without bumps.\nLoading:\n1. heavy, hard things below\n2. light, soft things on top\n3. gaps for air\n4. tie and cover the load\n5. what comes off first is loaded last\nNo people on top of the load. No fuel or chemicals beside food.\n180 km ÷ 60 km = 3 hours: 5.00 to 8.00\nTricycle: 40 ÷ 8 = 5 trips, 5 × 1,500 = 7,500 naira\nPick-up: 6,000 naira, 1,500 naira cheaper",
+   "evaluation": "1. Name four means of carrying farm produce.\n2. Which means suits (a) fresh fish over a long way (b) two bags from the field to the house?\n3. Why do yams lie below and tomatoes on top?\n4. Why must food not travel together with fuel or chemicals?\n5. Why are good roads important for farmers?\n6. A cart carries 6 bags. How many trips are needed for 45 bags?\nAnswers:\n1. Any four from the board.\n2. (a) a lorry with a cooling machine (b) a wheelbarrow, head pan or cart.\n3. Yams are heavy and hard and would press the tomatoes.\n4. The food can take on poison and smell.\n5. The produce arrives fast, fresh and with less loss, and transport is cheaper.\n6. 45 ÷ 6 = 7 remainder 3, so 8 trips.",
+   "conclusion": "The class unloads the best carton lorry and says for each piece why it lay there.",
+   "assignment": "1. Draw the way of one food from the farm to your kitchen, with all means of transport.\n2. Ask a driver or trader what causes the most trouble on the road to the market.\n3. A lorry drives 50 km in an hour. The market is 200 km away and opens at 9.00. When must it leave at the latest?\nAnswers:\n3. 200 ÷ 50 = 4 hours, so at 5.00.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "A well loaded lorry",
+     "alt": "A lorry from the side. Heavy bags of yams and grain lie below, light crates with tomatoes stand on top with gaps for air between them, and a light cover lies over the load."
+    }
+   ]
+  },
+  {
+   "id": "p6-agricultural-science-2-10",
+   "term": 2,
+   "week": 10,
+   "topic": "Plants for Sale",
+   "subtopic": "Ornamental plants: growing and packing flowers and seedlings",
+   "minutes": 40,
+   "covers": [],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. say what ornamental plants are and what they are used for.\n2. grow a hibiscus from a cutting in a bag.\n3. prepare seedlings and cut flowers for sale.\n4. work out the gain of a small plant stall.",
+   "materials": "A branch of hibiscus or another garden plant of the area; strong small bags or tins with holes; soil and compost 3 to 1; water; a knife (teacher); labels; soap.",
+   "previous_knowledge": "Pupils know cuttings, nurseries and transplanting from Primary 5, and packing and labels from this term.",
+   "introduction": "Show a flower or a green pot plant: \"This was grown by a farmer. Nobody will eat it. And still people pay good money for it. Why?\" Collect: weddings, birthdays, schools, hotels, shade, joy.",
+   "presentation": "Step 1: What they are. Ornamental plants are plants that we grow because they are beautiful. Growing them for sale is farming too. Ornamentals in Nigeria: hibiscus, ixora, bougainvillea, croton, marigold, sunflower, roses in cooler places such as Jos, palms, and lawn grass. Uses: they make homes, schools and streets beautiful; hedges mark borders; trees give shade; grass holds the soil; flowers are sold for feasts. Some garden plants are poisonous, for example oleander, and some have thorns. So nobody puts leaves or flowers into the mouth, and we wash our hands.\n\nStep 2: Hibiscus from a cutting. Draw Figure 1 on the board. The teacher cuts pieces as long as a pencil, about 15 centimetres, from a healthy branch that is neither green nor very old. Take off the lower leaves and leave two at the top. Fill a bag that has holes in the bottom with soil and compost. Push the cutting about half its length into it. Press, water, and put it in the shade. Keep it moist. Roots come after about 3 to 6 weeks; new leaves are the sign. Each group plants two.\n\nStep 3: Ready for sale. Which seedling would you buy? A good one stands upright, has fresh leaves without spots, no weeds in the bag and moist soil. Packing: water it some hours before, so that the bag does not drip; tie long plants to a stick; stand the bags close together in a flat box, so that they do not fall; shade them on the way, because wind and sun dry them out. Label: name of the plant, sun or shade, how often to water, price. Cut flowers are cut early in the morning, stand in clean water at once, and are wrapped in damp paper.\n\nStep 4: Selling. Pupils say who may buy: people with new houses, schools, hotels, churches, mosques, offices. Planting time, the beginning of the rains, is the best time for hedge and tree seedlings. Fruit seedlings such as orange, mango and oil palm also sell well.\n\nStep 5: Work it out. \"50 bags cost 1,000 naira, soil and compost 2,000 naira, a watering can 3,000 naira. What are the costs?\" 1,000 + 2,000 + 3,000 = 6,000 naira. \"Of 50 cuttings 40 grow. Each is sold for 400 naira. What comes in?\" 40 × 400 = 16,000 naira. \"What is left?\" 16,000 - 6,000 = 10,000 naira. (Example prices.) All wash their hands.\n\nBoard summary:\nOrnamental plants\nOrnamental plants are grown because they are beautiful: hibiscus, ixora, bougainvillea, croton, marigold, lawn grass\nUses: decorate homes and streets, hedges, shade, hold the soil, flowers for feasts, money\nSome are poisonous. Never put them into the mouth.\nHibiscus cutting: about 15 cm long, two leaves at the top, half in the soil, shade, keep it moist, roots after about 3 to 6 weeks\nGood seedling: upright, fresh leaves, no spots, no weeds, moist soil\nFor sale: tie it, stand the bags close in a flat box, shade, label\nCosts 6,000 naira. 40 plants × 400 = 16,000 naira\n16,000 - 6,000 = 10,000 naira are left.",
+   "evaluation": "1. What are ornamental plants?\n2. Name three uses of ornamental plants.\n3. Why must you never chew leaves of garden plants?\n4. How long is a hibiscus cutting, and how deep does it stand in the soil?\n5. Why are seedlings shaded on the way to the market?\n6. 30 seedlings are sold for 500 naira each. The costs were 7,000 naira. What is left?\nAnswers:\n1. Plants that are grown because they are beautiful.\n2. Any three: decorate, hedge, shade, hold the soil, flowers for feasts, money.\n3. Some are poisonous.\n4. About 15 centimetres; about half of it stands in the soil.\n5. Wind and sun dry them out.\n6. 30 × 500 = 15,000, 15,000 - 7,000 = 8,000 naira.",
+   "conclusion": "Each group names its cutting on a label with the date and gives its first promise as a seller: \"We sell only plants that ...\"",
+   "assignment": "1. Draw an ornamental plant near your home and write its name and use.\n2. Plan a flower bed of 3 m by 1 m in front of the school. Which plants stand at the back, which in front? Why?\n3. 60 cuttings are planted, and 1 of every 5 dies. How many can be sold?\nAnswers:\n2. Tall plants at the back and low ones in front, so that all can be seen and get light. 3. 60 ÷ 5 = 12 die, 60 - 12 = 48.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Hibiscus from a cutting",
+     "alt": "Three steps. 1 a cutting of 15 centimetres with two leaves at the top, the lower leaves are taken off. 2 it stands half in the soil of a bag with holes. 3 it has roots and new leaves."
+    }
+   ],
+   "care": "Read this first: Some garden plants, such as oleander, are poisonous. Nobody puts leaves or flowers into the mouth, and all wash their hands."
+  },
+  {
+   "id": "p6-agricultural-science-3-01",
+   "term": 3,
+   "week": 1,
+   "topic": "Marketing of Farm Produce",
+   "subtopic": "What marketing is; from the farmer to the buyer",
+   "minutes": 40,
+   "covers": [
+    "Marketing and Farm Records"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. say what marketing means.\n2. name the jobs of marketing between farm and kitchen.\n3. compare selling directly and selling through traders.",
+   "materials": "Five name cards: farmer, driver, wholesaler, retailer, consumer; a bag as \"produce\"; play money of paper; chalk.",
+   "previous_knowledge": "Pupils know how produce is harvested, preserved, packed and carried.",
+   "introduction": "Give a pupil the bag: \"You are a farmer near Gboko with 100 yams. Your family can eat ten. The people who want the other ninety live in Lagos. You have never met them.\" Ask: \"How do yams and people find each other?\"",
+   "presentation": "Step 1: What marketing is. Marketing is all the work that brings produce from the farmer to the person who uses it, and brings money back to the farmer. It is more than selling. List the jobs with the class: finding out what people want, grading, packing, storing, carrying, telling people about it, fixing a price, selling. Much of this we already learnt.\n\nStep 2: The people. The one who grows is the producer. The one who uses the product is the consumer. Between them stand traders. A wholesaler buys large amounts and sells them to other traders. A retailer sells small amounts to consumers, for example a woman with a stall. Five pupils with name cards stand in a row. The bag goes from hand to hand to the consumer, and the paper money goes back the other way.\n\nStep 3: Two ways. Draw Figure 1 on the board. Way 1: the farmer sells directly to the consumer, on the farm, at the road or in the village market. He gets the whole price, but he must find buyers and can sell only a little each day. Way 2: he sells to a wholesaler. He gets less for each yam, but everything is sold in one day, and he needs no lorry and no store. Ask, \"Do the traders steal the money of the farmer?\" Discuss: they do useful work and carry the risk of loss. But if one trader is the only buyer, he can press the price. Farmers who sell together, in a cooperative, are stronger.\n\nStep 4: Places of sale. Farm gate, roadside, village market on fixed days, big city market, shop and supermarket, school or hotel kitchen, and by telephone or internet. Pupils match: 5 bunches of vegetables, 200 bags of maize, 3 trays of eggs each week for a hotel.\n\nStep 5: Work it out. \"Directly: 20 yams a day for 1,500 naira each. How long does the farmer need for 90 yams?\" 90 ÷ 20 = 4 remainder 10, so 5 days. \"What does he get?\" 90 × 1,500 = 135,000 naira. \"The wholesaler pays 1,100 naira each and takes all today.\" 90 × 1,100 = 99,000 naira. \"What is the difference?\" 135,000 - 99,000 = 36,000 naira. \"For this he would have to sit in the market for 5 days and pay the transport.\" Let pupils decide and give reasons. (Example prices.)\n\nBoard summary:\nMarketing\nMarketing: all the work that brings produce from the farmer to the user and money back to the farmer\nJobs: find out what people want, grade, pack, store, carry, tell people, fix a price, sell\nProducer: the farmer\nWholesaler: buys and sells large amounts\nRetailer: sells small amounts to consumers\nConsumer: uses the product\nWay 1: farmer to consumer. Whole price, but slow and more work\nWay 2: farmer to wholesaler to retailer to consumer. Lower price for the farmer, but quick\nPlaces: farm gate, roadside, village market, city market, shop, hotel, telephone\nDirect: 90 × 1,500 = 135,000 naira\nWholesaler: 90 × 1,100 = 99,000 naira",
+   "evaluation": "1. What is marketing?\n2. Name four jobs of marketing.\n3. What is the difference between a wholesaler and a retailer?\n4. Give one good and one bad side of selling directly to the consumer.\n5. How can farmers get a better price from a big trader?\n6. A farmer sells 60 pineapples for 700 naira each. What does he get?\nAnswers:\n1. All the work that brings produce from the farmer to the user and money back to the farmer.\n2. Any four: finding out what people want, grading, packing, storing, carrying, telling, fixing a price, selling.\n3. A wholesaler trades in large amounts; a retailer sells small amounts to consumers.\n4. Good: the farmer gets the whole price. Bad: it takes time and he must find buyers.\n5. They can sell together, in a cooperative.\n6. 60 × 700 = 42,000 naira.",
+   "conclusion": "The five people play the way once more, but one is missing, for example the driver. What happens now? Do the same without the retailer.",
+   "assignment": "1. Ask a trader near your home where she buys her goods and who brings them.\n2. Draw the way of rice or fish to your kitchen with all people on it.\n3. Which way would you choose for 30 bunches of fresh vegetables: 1 or 2? Give two reasons.\nAnswers:\n3. For example way 1: vegetables wilt quickly, and the amount is small enough to be sold the same day.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Two ways from the farmer to the consumer",
+     "alt": "Way 1: the farmer sells directly to the consumer. Way 2: the farmer sells to a wholesaler, he to a retailer, and she to the consumer. Produce goes one way, money goes back the other way."
+    }
+   ]
+  },
+  {
+   "id": "p6-agricultural-science-3-02",
+   "term": 3,
+   "week": 2,
+   "topic": "Marketing of Farm Produce",
+   "subtopic": "Costs, selling price, profit and loss",
+   "minutes": 40,
+   "covers": [
+    "Marketing and Farm Records"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. list the costs of a farm product.\n2. work out profit or loss.\n3. fix a fair selling price.",
+   "materials": "Chalk; ten paper notes \"1,000 naira\"; a bunch of vegetables or its drawing; small cards with costs.",
+   "previous_knowledge": "Pupils know the people and jobs of marketing and can calculate with large numbers.",
+   "introduction": "\"Femi sold his rabbits for 40,000 naira. He danced home and said: I have gained 40,000 naira!\" Ask: \"Is Femi right?\" Take opinions, then lay ten paper notes on the table and take some away for feed, hutch and medicine.",
+   "presentation": "Step 1: Money out, money in. Cost is what the farmer spends to make and sell a product: seeds, manure, feed, tools, workers, packages, transport, market fee. People often forget the little ones, and their own work. Pupils name the costs of Femi: young rabbits, feed, wire for the hutch, medicine, transport. The money that comes in from selling is called income or sales.\n\nStep 2: Profit and loss. Write the rule: if the sales are larger than the costs, the difference is profit. If the costs are larger, the difference is loss.\nProfit = sales - costs. Loss = costs - sales.\nFemi: costs 28,000 naira, sales 40,000 naira. 40,000 - 28,000 = 12,000 naira profit. So he gained 12,000 and not 40,000 naira. Draw Figure 1 on the board. The long bar shows the sales; it is made of the costs and the profit.\n\nStep 3: A loss. \"Mama Kemi raised 20 broilers. Chicks 16,000, feed 60,000, medicine and lamp 6,000, transport 3,000 naira. She sold 17 birds, because 3 had died, at 4,500 naira each.\" Costs: 16,000 + 60,000 + 6,000 + 3,000 = 85,000. Sales: 17 × 4,500 = 76,500. The costs are larger: 85,000 - 76,500 = 8,500 naira loss. Ask, \"What could she change?\" (Lose fewer birds, buy feed cheaper, sell heavier birds, ask a higher price.)\n\nStep 4: How to fix a price. First find the cost of one piece. \"50 bunches of vegetables cost us 5,000 naira.\" 5,000 ÷ 50 = 100 naira each. Below this price we lose. Then add a profit, for example 40 naira: 140 naira. Then look at the market: what do the others ask? If they sell equal bunches for 120 naira, nobody will buy ours for 140. If ours are fresher, some people will pay a little more. A fair price lets the seller live and does not cheat the buyer.\n\nStep 5: Practise. Groups solve two cases. (a) Eggs: costs 45,000 naira, sales 20 crates at 3,000 naira. 20 × 3,000 = 60,000, profit 15,000 naira. (b) Tomatoes: costs 30,000 naira, sales 8 baskets at 3,500 naira. 8 × 3,500 = 28,000, loss 2,000 naira. All prices are examples.\n\nBoard summary:\nCosts, sales, profit, loss\nCosts: what we spend, for example seeds, feed, workers, packages, transport\nSales (income): the money that comes in from selling\nProfit = sales - costs\nLoss = costs - sales\nFemi: 40,000 - 28,000 = 12,000 naira profit\nMama Kemi: costs 16,000 + 60,000 + 6,000 + 3,000 = 85,000 naira\nsales 17 × 4,500 = 76,500 naira\nloss 85,000 - 76,500 = 8,500 naira\nFixing a price:\n1. cost of one piece: 5,000 ÷ 50 = 100 naira\n2. add a profit: 100 + 40 = 140 naira\n3. compare with the market",
+   "evaluation": "1. What are costs? Give three examples from a farm.\n2. When does a farmer make a loss?\n3. Costs 18,000 naira, sales 25,000 naira. Is this profit or loss, and how much?\n4. Costs 50,000 naira, sales 46,000 naira. Is this profit or loss, and how much?\n5. 40 cups of groundnuts cost 8,000 naira. What is the cost of one cup?\n6. Why should a seller look at the prices of others?\nAnswers:\n1. What the farmer spends, for example seeds, feed, transport.\n2. When the costs are larger than the sales.\n3. Profit, 25,000 - 18,000 = 7,000 naira.\n4. Loss, 50,000 - 46,000 = 4,000 naira.\n5. 8,000 ÷ 40 = 200 naira.\n6. Buyers compare; if his price is much higher, they buy from others.",
+   "conclusion": "Read three short cases with numbers. Pupils show thumbs up for profit and thumbs down for loss and call the amount.",
+   "assignment": "1. Ask a seller which costs she has besides the goods themselves. Write three.\n2. Mr Udo spends 12,000 naira on feed, 5,000 naira on chicks and 1,000 naira on transport. He sells for 24,000 naira. Work out profit or loss.\n3. You make 30 paper bags for 600 naira. You want 10 naira profit on each. What is the price of one bag?\nAnswers:\n2. 12,000 + 5,000 + 1,000 = 18,000; 24,000 - 18,000 = 6,000 naira profit. 3. 600 ÷ 30 = 20, 20 + 10 = 30 naira.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Sales, costs and profit of Femi",
+     "alt": "Two bars of the same length. The upper bar shows sales of 40,000 naira. The lower one is made of costs of 28,000 naira and profit of 12,000 naira."
+    }
+   ]
+  },
+  {
+   "id": "p6-agricultural-science-3-03",
+   "term": 3,
+   "week": 3,
+   "topic": "Marketing of Farm Produce",
+   "subtopic": "Why prices go up and down",
+   "minutes": 40,
+   "covers": [
+    "Marketing and Farm Records"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. explain how much produce and how many buyers change the price.\n2. read a bar chart of prices.\n3. say how a farmer can get a better price.",
+   "materials": "Ten small stones or sweets as goods; paper money; the bar chart on the board; coloured chalk.",
+   "previous_knowledge": "Pupils can work out costs, profit and loss.",
+   "introduction": "Auction game: five pupils get 100 naira of paper money each. The teacher sells one single stone called \"the only pepper in town\". The price climbs. Then she brings nine more peppers. \"Who will still pay 100 naira?\" Laugh and ask what has changed.",
+   "presentation": "Step 1: Much or little. Tell the two rules from the game. When there is much of a product and few people want it, the price falls. When there is little of it and many people want it, the price rises. The product itself has not changed; only the amount and the wish of the buyers. The amount that sellers bring is called supply. The amount that people want to buy is called demand.\n\nStep 2: The year of the tomato. Draw Figure 1 on the board. It shows the price of one basket in six months, invented numbers from an example town. Pupils read: \"What does a basket cost in February?\" (4,000 naira) \"When is it most expensive?\" (June, 14,000 naira) \"How much more is that?\" 14,000 - 4,000 = 10,000 naira. Why? In the dry, cool months many farmers in the north harvest from watered fields: much supply. In the hot and wet months tomatoes are few and rot on bad roads: little supply.\n\nStep 3: Other reasons. Collect in groups and report: feasts such as Christmas and Sallah (more demand for chickens, rams, rice); a bad harvest from drought, flood or pests; dear fuel and bad roads; good quality; a new product that is cheaper. For each case pupils show with the hand up or down what the price does.\n\nStep 4: What can a farmer do? Read ideas and discuss: dry or store produce and sell later; plant so that the harvest does not come in the same week as everybody's; sell a part each month; turn it into another product (garri, dried pepper, juice); sell together with others; ask for the price in two markets before going. But waiting is a risk: weevils, rot and thieves are waiting too, and the price may also fall.\n\nStep 5: Work it out. \"In February Mr Garba gets 4,000 naira for a basket. He dries 5 baskets instead and sells the dry tomatoes in June for 45,000 naira. Drying costs him 6,000 naira. Was it clever?\" Fresh: 5 × 4,000 = 20,000 naira. Dried: 45,000 - 6,000 = 39,000 naira. Difference: 39,000 - 20,000 = 19,000 naira more.\n\nBoard summary:\nWhy prices change\nSupply: the amount that sellers bring to the market\nDemand: the amount that people want to buy\nMuch supply, little demand: the price falls.\nLittle supply, much demand: the price rises.\nPrices also change with feasts, bad harvests, fuel and roads, and quality.\nTomatoes (example): February 4,000 naira, June 14,000 naira for a basket\n14,000 - 4,000 = 10,000 naira more\nTo get a better price a farmer can\n1. store or dry and sell later\n2. harvest at another time than the others\n3. make another product\n4. sell together with others\n5. ask for prices in two markets\nWaiting is also a risk.",
+   "evaluation": "1. What is supply?\n2. What happens to the price if there is much maize and few buyers?\n3. Why are rams more expensive before a big feast?\n4. Give two reasons why tomatoes can be dear in the rainy months.\n5. Give two ways in which a farmer can get a better price.\n6. A bag costs 35,000 naira in October and 52,000 naira in June. How much has the price risen?\nAnswers:\n1. The amount of a product that sellers bring to the market.\n2. It falls.\n3. Many people want to buy one, so the demand is high.\n4. Any two: few are harvested, they rot quickly, bad roads.\n5. Any two: store and sell later, dry it, make another product, sell together, compare markets.\n6. 52,000 - 35,000 = 17,000 naira.",
+   "conclusion": "Say a headline: \"Flood destroys rice farms!\" \"Everybody planted onions!\" \"New road to the village!\" Pupils point up or down for the price and give the reason.",
+   "assignment": "1. Ask at home for the price of one food today and at another time of the year. Which one is higher? Why?\n2. Draw a bar chart of the example: January 5,000, March 6,000, May 10,000 naira for a basket of pepper.\n3. A farmer has 10 bags. He sells 4 bags in October for 30,000 naira each and 6 in May for 45,000 naira each. What does he get?\nAnswers:\n3. 4 × 30,000 = 120,000, 6 × 45,000 = 270,000, together 390,000 naira.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "The price of tomatoes in six months",
+     "alt": "A bar chart with invented prices for one basket in thousand naira: January 5, February 4, March 5, April 8, May 11, June 14."
+    }
+   ]
+  },
+  {
+   "id": "p6-agricultural-science-3-04",
+   "term": 3,
+   "week": 4,
+   "topic": "Marketing of Farm Produce",
+   "subtopic": "Telling buyers and selling honestly",
+   "minutes": 40,
+   "covers": [
+    "Marketing and Farm Records"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. name five ways to tell people about a product.\n2. write a short, true sign for a product.\n3. tell honest from dishonest selling.",
+   "materials": "Large paper or carton, crayons or charcoal; two equal bowls, one with a false floor of crushed paper under a cloth or carton; beans or sand; the labels of last term.",
+   "previous_knowledge": "Pupils know labels, prices and profit.",
+   "introduction": "Fill the two bowls with beans before the lesson. \"Same bowl, same price. I give you a gift: choose!\" A pupil pours them out into two heaps. One heap is much smaller. \"How did the seller do that?\" Show the false floor.",
+   "presentation": "Step 1: Telling people. Good produce that nobody knows about stays on the farm. Telling people about a product so that they want to buy it is called advertising. Ways: calling out in the market, a sign at the road, a poster in the shop, giving a small piece to taste, radio, a message by telephone, and the best of all, a happy buyer who tells his friends. The first costs nothing, radio costs much.\n\nStep 2: A good sign. Draw Figure 1 on the board. A driver passes in three seconds, so there are few words and large letters. It says what is sold, how much it costs, how good it is and where it is found. Compare with a bad sign: \"Come and see the wonderful great things here.\" Pupils say what is missing.\n\nStep 3: Write one. Groups choose a product of the class or an invented one and write a sign: name of the product, price for which amount, one true good point, place. Not more than 15 words. Hang them at the wall and stand at the other end of the room. Which one can be read from there?\n\nStep 4: Honest and not honest. Read cases and let pupils decide. (a) Water in the milk. (b) A bowl with a false floor. (c) \"These yams have two cut places, so they are cheaper.\" (d) Old eggs sold as fresh. (e) Large tomatoes on top and rotten ones below. (f) Giving back 200 naira that a buyer paid too much. Honest are only c and f. Some tricks are dangerous too, for example colour or chemicals in palm oil or fruits to make them look ripe. In Nigeria it is against the law to cheat with weights and to sell bad food. An honest seller also says \"please\" and \"thank you\", keeps the stall clean and listens to complaints.\n\nStep 5: Work it out. \"Ada cheats: she gives 900 g for the price of 1 kg. A buyer comes once, notices it and stays away. Ada gains 100 naira by the trick. Bisi is honest and earns 150 naira on each kilogram. Her buyer comes back every week, 40 weeks in the year. What does Bisi earn from him?\" 40 × 150 = 6,000 naira. \"Who is the better trader?\" Honesty pays.\n\nBoard summary:\nTelling buyers and selling honestly\nAdvertising: telling people about a product so that they want to buy it\nWays: calling out, sign, poster, tasting, radio, telephone message, happy buyers\nA good sign has few words and large letters and tells\n1. what is sold\n2. the price and the amount\n3. one true good point\n4. the place\nHonest selling: full measure, no hidden bad ones, no water in milk, no false words, right change, clean stall, friendly\nCheating with weights and selling bad food are against the law.\nAn honest seller's buyers come back.\n40 weeks × 150 naira = 6,000 naira from one good buyer",
+   "evaluation": "1. What is advertising?\n2. Name three ways to tell people about a product.\n3. What must stand on a good sign? Give three things.\n4. How does a false floor in a bowl cheat the buyer?\n5. Which is honest: (a) selling old eggs as fresh (b) saying that a yam has a cut?\n6. A buyer spends 800 naira each week at the same stall. How much is this in 50 weeks?\nAnswers:\n1. Telling people about a product so that they want to buy it.\n2. Any three: calling out, sign, poster, tasting, radio, telephone, happy buyers.\n3. Any three: product, price and amount, a true good point, place.\n4. The bowl looks full but holds less.\n5. (b) is honest.\n6. 50 × 800 = 40,000 naira.",
+   "conclusion": "Each group reads its sign aloud like a market caller. The class claps for the sign that is short, true and clear.",
+   "assignment": "1. Copy or draw a sign from your street. Which of the four points are missing?\n2. Write a sign for fresh eggs from your family's farm, at most 15 words.\n3. A trader gives 450 g for 500 g. How much does a buyer lose in 10 such bags?\nAnswers:\n3. 500 - 450 = 50 g, 10 × 50 = 500 g.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "A good sign at the road",
+     "alt": "A large sign on two posts: Fresh eggs, 1 crate 3,000 naira, laid this week, blue gate 100 metres on the right. Words at the side name the four points: what, price, good point, place."
+    }
+   ]
+  },
+  {
+   "id": "p6-agricultural-science-3-05",
+   "term": 3,
+   "week": 5,
+   "topic": "Marketing of Farm Produce",
+   "subtopic": "Our market day",
+   "minutes": 40,
+   "covers": [
+    "Marketing and Farm Records"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. set up a clean stall with prices.\n2. buy and sell politely, with right measure and change.\n3. work out the sales and profit of a stall.",
+   "materials": "Real or paper produce, paper bags and labels of last term, signs of last week, tables, a scale or measuring cup, paper money in notes of 50, 100, 200, 500 and 1,000 naira, a sheet for sales; water and soap.",
+   "previous_knowledge": "Pupils can pack, label, advertise, fix a price and work out profit.",
+   "introduction": "Ring a bell: \"The market of Primary 6 opens in ten minutes!\" Read the roles: seller, helper, cashier, buyer, market inspector. Each pupil draws one.",
+   "presentation": "Step 1: The stall. Draw Figure 1 on the board. Groups of five set up a stall like this: heavy goods below or behind, clean goods in front at the height of the hands, small things in bowls, price cards that everybody can read, a scale that both can see, the money box with the cashier, a clean cloth, a bin beside it. Food does not lie on the ground, and cooked food is covered.\n\nStep 2: Good manners. Show a bad seller first, who sleeps, shouts and points at the goods with the foot. The class laughs and names the mistakes. Then practise the good talk. \"Good morning, madam. You are welcome. These onions came this morning.\" \"How much is one bowl?\" \"Six hundred naira.\" In many markets people bargain: buyer and seller name prices until they agree. Bargaining is friendly. Nobody insults, nobody lies.\n\nStep 3: Right change. The cashier counts forward from the price to the money given. \"The onions cost 650 naira. The buyer gives 1,000 naira.\" Say: 650 and 50 are 700, and 300 are 1,000. The change is 350 naira. Check: 1,000 - 650 = 350. Pupils practise three times: price 420, given 500 (80); price 1,250, given 2,000 (750); price 780, given 1,000 (220).\n\nStep 4: The market is open. For about ten minutes the buyers go round with a list of three things and 2,000 naira of paper money. The cashier writes every sale: what, how much, price. The inspector goes round with a card and gives ticks for clean stall, clear prices, right weight, right change and politeness. If real food is sold, hands are washed first, and the head teacher and parents know about it.\n\nStep 5: Count up. Each group adds its sales and takes the costs away. Example: 8 bags of groundnuts at 300, 5 bunches of vegetables at 200, 4 bowls of beans at 500 naira. 8 × 300 = 2,400; 5 × 200 = 1,000; 4 × 500 = 2,000; together 5,400 naira. Costs 3,900 naira. Profit 5,400 - 3,900 = 1,500 naira. The cashier counts the money in the box. If 5,400 naira are not there, a mistake was made in the change.\n\nBoard summary:\nOur market day\nA good stall: clean, goods not on the ground, clear prices, scale seen by both, money box, bin\nGood manners: greet, smile, answer, no insults, no lies\nBargaining: buyer and seller name prices until they agree.\nGiving change: count forward from the price.\nPrice 650 naira, given 1,000 naira:\n650 + 50 = 700, 700 + 300 = 1,000\nChange: 50 + 300 = 350 naira\nSales: 8 × 300 + 5 × 200 + 4 × 500\n= 2,400 + 1,000 + 2,000 = 5,400 naira\nCosts: 3,900 naira\nProfit: 5,400 - 3,900 = 1,500 naira",
+   "evaluation": "1. Name three things of a good stall.\n2. What is bargaining?\n3. Why must the buyer be able to see the scale?\n4. The price is 380 naira. The buyer gives 500 naira. How much change does he get?\n5. A stall sells 6 pineapples for 700 naira each and 10 oranges for 100 naira each. What are the sales?\n6. The sales are 9,000 naira and the costs 6,500 naira. What is the profit?\nAnswers:\n1. Any three: clean, clear prices, scale, goods not on the ground, money box, bin.\n2. Buyer and seller name prices until they agree.\n3. So that he sees that the weight is right and trusts the seller.\n4. 500 - 380 = 120 naira.\n5. 6 × 700 + 10 × 100 = 4,200 + 1,000 = 5,200 naira.\n6. 9,000 - 6,500 = 2,500 naira.",
+   "conclusion": "The inspectors read their ticks. Each group says one thing that went well and one that it will do better. Clean the room together and keep the sales sheets for the next lessons.",
+   "assignment": "1. Go to a market or shop with an adult. Write three things that made a stall good or bad.\n2. Write a short talk between a buyer and a polite seller, about eight lines.\n3. You buy for 340 naira, 260 naira and 150 naira and pay with 1,000 naira. How much change do you get?\nAnswers:\n3. 340 + 260 + 150 = 750, 1,000 - 750 = 250 naira.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "A good market stall",
+     "alt": "A stall with a roof. On the table clean oranges, bowls and small bags with price cards, a scale and a money box. Heavy sacks stand below the table, a bin beside the stall."
+    }
+   ],
+   "care": "Read this first: If real food or real money is used, ask the head teacher and parents before. Look after pupils who have no money with them; paper money works for everybody."
+  },
+  {
+   "id": "p6-agricultural-science-3-06",
+   "term": 3,
+   "week": 6,
+   "topic": "Farm Records",
+   "subtopic": "What farm records are and why we keep them",
+   "minutes": 40,
+   "covers": [
+    "Marketing and Farm Records"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. say what a farm record is.\n2. name five kinds of farm records.\n3. give four reasons for keeping records.",
+   "materials": "The sales sheets of the market day; an exercise book with a cover; ruler; six cards with short notes from a farm.",
+   "previous_knowledge": "Pupils have written down sales and used a duty list and a garden book.",
+   "introduction": "Ask without warning: \"What did you eat on Tuesday two weeks ago? How much rain fell in that week? On which day did we sow our vegetables?\" Nobody is sure, but the garden book knows the last answer. \"A head forgets. Paper remembers.\"",
+   "presentation": "Step 1: What a record is. A farm record is something written down about the farm: what was done, what came in, what went out, with the date. It is written at once, clearly and truthfully. A record from memory at the end of the month is often wrong.\n\nStep 2: Kinds of records. Draw Figure 1 on the board. Explain each kind with an example.\nFarm diary: what happened day by day. \"6 May: planted maize on field 2.\"\nCrop record: for one field, from planting to harvest.\nAnimal record: births, deaths, eggs, milk, feed, vaccines.\nStore list (inventory): what the farm owns: 3 hoes, 1 sprayer, 40 sacks.\nMoney book: what was spent and earned.\nGive out the six cards; pupils bring them to the right kind: \"2 kids born to the white doe\", \"sold 5 crates of eggs, 15,000 naira\", \"heavy rain, no work\", \"4 cutlasses, 1 broken\", \"field 1: second weeding done\", \"bought feed, 12,000 naira\".\n\nStep 3: Why? Let pupils think of a farmer without any record and collect the trouble. Then turn it into reasons: 1. He sees whether he makes a profit or a loss. 2. He can plan: how much seed and feed he needs next year. 3. He finds mistakes and theft: 40 sacks are in the book, 34 in the store. 4. He knows when a vaccine or a harvest is due. 5. A bank or a cooperative gives a loan more easily, if it can see good records. 6. He learns: which field, which kind of seed was best.\n\nStep 4: Rules for good records. Date first. One line for one thing. Numbers with units: not \"some feed\", but \"25 kg\". Do not rub out; cross a mistake out with one line, so that all can see it. Keep the book dry and in one place. Pupils correct a bad note on the board: \"Sold eggs. Good money.\" (Better: \"12 June: sold 3 crates of eggs at 3,000 naira = 9,000 naira.\")\n\nStep 5: Work it out. \"The store list says 52 sacks. We used 18 in March and bought 10 in April. How many must be there?\" 52 - 18 + 10 = 44 sacks. \"We count 41. What is wrong?\" 44 - 41 = 3 sacks are missing. The farmer looks for them or asks who took them.\n\nBoard summary:\nFarm records\nA farm record is something written down about the farm, with the date.\nKinds:\n1. farm diary: work and events of each day\n2. crop record: one field from planting to harvest\n3. animal record: births, deaths, eggs, feed, vaccines\n4. store list (inventory): what the farm owns\n5. money book: spent and earned\nWhy we keep records: to see profit or loss, to plan, to find mistakes and theft, to do work at the right time, to get a loan, to learn\nRules: date first, at once, true, numbers with units, one line for one thing\nStore list: 52 - 18 + 10 = 44 sacks. Counted: 41. Missing: 3",
+   "evaluation": "1. What is a farm record?\n2. Name four kinds of farm records.\n3. Give three reasons for keeping records.\n4. In which record do you write (a) \"3 lambs born\" (b) \"bought seeds for 4,000 naira\"?\n5. What is wrong with the note \"gave some feed\"?\n6. A store list says 30 hoes. 6 are sold and 4 are bought. How many must be there?\nAnswers:\n1. Something written down about the farm, with the date.\n2. Any four: diary, crop record, animal record, store list, money book.\n3. Any three: see profit or loss, plan, find mistakes and theft, right time for work, loan, learning.\n4. (a) animal record (b) money book.\n5. The date, the amount with its unit and the kind of feed are missing.\n6. 30 - 6 + 4 = 28 hoes.",
+   "conclusion": "Dictate three events of the school day; pupils write each as a good record with date and numbers. Neighbours check with the rules.",
+   "assignment": "1. Make a store list (inventory) of the tools or pots in your kitchen or compound: name, number, condition.\n2. Write a diary for three days about one plant or animal near your home.\n3. Rewrite as good records: (a) \"Sold many oranges.\" (b) \"Goat ill.\"\nAnswers:\n3. For example: (a) 4 June: sold 60 oranges at 100 naira = 6,000 naira. (b) 5 June: brown goat does not eat, vet called at 10.00.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Five kinds of farm records",
+     "alt": "A tree from left to right. Farm records divide into farm diary, crop record, animal record, store list and money book, each with an example."
+    }
+   ]
+  },
+  {
+   "id": "p6-agricultural-science-3-07",
+   "term": 3,
+   "week": 7,
+   "topic": "Farm Records",
+   "subtopic": "The farm diary and the crop record",
+   "minutes": 40,
+   "covers": [
+    "Marketing and Farm Records"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. write a farm diary for a week.\n2. fill in and read a crop record.\n3. work out the harvest from one square metre.",
+   "materials": "The garden book of the class; ruler and pencil; a table drawn on the board; harvest of the class bed, if there is one, and a scale.",
+   "previous_knowledge": "Pupils know the kinds of farm records and the rules for writing them.",
+   "introduction": "Read two notes about the same field. Farmer 1: \"Planted long ago. Harvest was okay.\" Farmer 2: \"Planted 10 April, 75 cm by 25 cm, own seed. Harvested 2 August, 6 bags.\" Ask: \"You want to rent this field next year. Whose book do you want to read?\"",
+   "presentation": "Step 1: The diary. A farm diary has one or two lines for each day: date, weather, work, who did it, what was seen. It is short, but there is something every day, even \"no work, market day\". Write a model for two days on the board. \"Monday 4 May. Sunny. Weeded bed 1, group A. Saw holes in the leaves.\" \"Tuesday 5 May. Rain at night. Picked 12 caterpillars, group B.\" Pupils now write the line for today.\n\nStep 2: The crop record. It follows one crop on one field from the beginning to the end. Draw Figure 1 on the board. Read it from top to bottom and ask questions. \"When was the maize planted?\" (10 April) \"How many days until the first weeding?\" 10 April to 1 May = 21 days. \"How many days from planting to harvest?\" April has 30 days: 20 days are left in April, May 31, June 30, July 31, and 2 days in August: 20 + 31 + 30 + 31 + 2 = 114 days. So next year he knows when to look for buyers.\n\nStep 3: Read what the record teaches. \"The first year he used 1 bag of manure and got 4 bags of maize, the second year 3 bags of manure and 6 bags of maize. What does the farmer learn?\" Probably manure helped. But the rain may also have been better; so he looks at the diary, too. Records do not only give answers, they also tell us what to ask.\n\nStep 4: Harvest from a square metre. Fields have different sizes, so farmers compare how much one unit of land gives. This is called the yield. Yield = harvest ÷ area. \"Bed 1 is 3 square metres and gives 6 kilograms of vegetables. Bed 2 is 5 square metres and gives 8 kilograms. Which bed is better?\" Bed 1: 6 ÷ 3 = 2 kg from each square metre. Bed 2: 8 ÷ 5 = 1.6 kg. Bed 1 is better, though bed 2 gave more in all. Ask why it may be better. (More manure, more light, better weeding.)\n\nStep 5: Our own record. Groups draw the table with the lines crop, area, planting date, seed, spacing, weeding, feeding, pests, harvest date, amount, and fill in the class bed from the garden book. Where a line stays empty, the class learns why records must be written at once.\n\nBoard summary:\nFarm diary and crop record\nDiary: date, weather, work, who, what was seen. Something for every day\nCrop record: one crop on one field from planting to harvest: crop, area, date, seed, spacing, weeding, feeding, pests, harvest\n10 April to 1 May: 21 days\n10 April to 2 August: 20 + 31 + 30 + 31 + 2 = 114 days\nYield: the harvest from one unit of land\nYield = harvest ÷ area\nBed 1: 6 kg ÷ 3 square metres = 2 kg from each square metre\nBed 2: 8 kg ÷ 5 square metres = 1.6 kg from each square metre\nBed 1 is better.",
+   "evaluation": "1. What do we write in a farm diary? Name four things.\n2. What is the difference between a diary and a crop record?\n3. What does yield mean?\n4. A plot of 8 square metres gives 24 kg of tomatoes. What is the yield of one square metre?\n5. A crop is planted on 5 June and harvested on 5 July. After how many days is this?\n6. Field A gives 30 kg from 10 square metres, field B 32 kg from 16 square metres. Which one has the better yield?\nAnswers:\n1. Any four: date, weather, work, who did it, what was seen.\n2. The diary tells about every day on the farm; the crop record follows one crop on one field.\n3. The harvest from one unit of land.\n4. 24 ÷ 8 = 3 kg.\n5. 30 days.\n6. A: 30 ÷ 10 = 3 kg; B: 32 ÷ 16 = 2 kg; field A is better.",
+   "conclusion": "Three pupils read their diary line for today. The class says which one would still be useful in five years and why.",
+   "assignment": "1. Write a diary for a week about the weather and one work in your home or garden.\n2. Draw an empty crop record that you could use for cassava.\n3. Bean plot 1: 12 kg from 6 square metres. Bean plot 2: 15 kg from 10 square metres. Work out both yields.\nAnswers:\n3. 12 ÷ 6 = 2 kg, 15 ÷ 10 = 1.5 kg from each square metre.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "The record of a maize field (invented example)",
+     "alt": "A table: crop maize, area 500 square metres, planted 10 April at 75 by 25 centimetres, weeded 1 May and 25 May, manure 3 bags on 2 May, pests caterpillars, harvested 2 August, amount 6 bags."
+    }
+   ]
+  },
+  {
+   "id": "p6-agricultural-science-3-08",
+   "term": 3,
+   "week": 8,
+   "topic": "Farm Records",
+   "subtopic": "Records of farm animals",
+   "minutes": 40,
+   "covers": [
+    "Marketing and Farm Records"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. fill in a card for one animal.\n2. draw and read a chart of eggs laid in a week.\n3. use records to find a problem.",
+   "materials": "A card of stiff paper for each group; ruler and crayons; squared paper or lines drawn with a ruler; the table on the board.",
+   "previous_knowledge": "Pupils know from Primary 5 how animals are fed, housed and kept healthy, and what records are for.",
+   "introduction": "\"The vet asks three questions: How old is the goat? When did she get her last vaccine? Is she with young?\" The first farmer says \"Hmm\" three times. The second one takes a card from a tin. \"Which goat will get the right medicine?\"",
+   "presentation": "Step 1: One animal, one card. Goats, sheep, cattle and rabbits get a name or a number and a card. On the card stand: name or number, kind, date of birth, mother, colour or mark, vaccines and medicine with dates, young ones, sale. Draw Figure 1 on the board and read the card of the doe Zuma, an invented example. Ask, \"How old was she when her first kids came?\" From March 2025 to June 2026 it is 1 year and 3 months. \"How many kids has she had up to now?\" 1 + 2 = 3. \"When is her next vaccine due?\" On 4 April 2027.\n\nStep 2: A flock. Hens do not get a card each. The farmer writes one line a day for the whole flock: hens alive, eggs, feed in kilograms, dead birds. Write the table on the board: Monday 40 eggs, Tuesday 42, Wednesday 41, Thursday 28, Friday 26, Saturday 38, Sunday 41. The flock has 50 hens.\n\nStep 3: Draw the chart. Draw Figure 2 on the board. Pupils draw it from the numbers: each day one bar; 1 centimetre stands for 10 eggs. Ask, \"What do you see at once?\" The bars of Thursday and Friday are short. The numbers said it too, but the picture shouts it. \"What may have happened?\" (No water, a snake or dog frightened the hens, wrong feed, sickness.) The farmer looks into the diary: \"Wednesday evening: pump broken, no water until Friday noon.\" Now he knows. Without a record he would only say, \"This week was bad.\"\n\nStep 4: Make a card. Groups fill in a card for an animal of a pupil's family or an invented rabbit. They must use dates and leave room for later. The card hangs in a bag at the pen, so that rain does not wash it.\n\nStep 5: Work it out. \"How many eggs in the week?\" 40 + 42 + 41 + 28 + 26 + 38 + 41 = 256 eggs. \"How many full crates of 30?\" 256 ÷ 30 = 8 remainder 16, so 8 crates. \"The hens eat 6 kilograms of feed a day. How much in the week?\" 7 × 6 = 42 kg. \"If the bag of 25 kilograms was opened on Monday, was one bag enough?\" No, two bags are needed.\n\nBoard summary:\nRecords of farm animals\nCard for one animal: name or number, kind, born, mother, mark, vaccines, young, sale\nRecord for a flock, one line a day: hens, eggs, feed, dead birds\nEggs of 50 hens in one week:\nMonday 40, Tuesday 42, Wednesday 41, Thursday 28, Friday 26, Saturday 38, Sunday 41\nSum: 256 eggs, 256 ÷ 30 = 8 crates and 16 eggs\nThursday and Friday were low, because the hens had no water.\nA chart shows a problem at once. The diary tells the reason.\nFeed: 7 × 6 kg = 42 kg in a week",
+   "evaluation": "1. Name five things that stand on an animal card.\n2. Why do hens not get a card each?\n3. What do we write every day about a flock of hens?\n4. Look at the chart: On which two days were there few eggs?\n5. What was the reason, and where did the farmer find it?\n6. A flock gives 35, 36, 34 and 35 eggs on four days. How many eggs is this together?\nAnswers:\n1. Any five: name or number, kind, birth, mother, mark, vaccines, young, sale.\n2. There are too many, and they look alike; the whole flock is written down together.\n3. Hens alive, eggs, feed, dead birds.\n4. On Thursday and Friday.\n5. The hens had no water; he found it in the farm diary.\n6. 35 + 36 + 34 + 35 = 140 eggs.",
+   "conclusion": "Hide the table and show only the chart. Pupils tell the story of the week from the bars. Then the other way: they draw in the air how the bars would look in a week with a sick flock.",
+   "assignment": "1. Make a card for an animal at home or in the neighbourhood, or for an invented goat.\n2. Draw a bar chart: Monday 10 eggs, Tuesday 12, Wednesday 11, Thursday 5, Friday 12.\n3. What may have happened on Thursday? Write two questions that you would ask the farmer.\nAnswers:\n3. For example: Did the hens have water? Was there a noise or a dog in the night? Did you give another feed?",
+   "figures": [
+    {
+     "n": 1,
+     "title": "The card of a goat (invented example)",
+     "alt": "A card: Zuma, number 7, goat, female, born 10 March 2025, mother Rita, brown with a white left ear, vaccine 4 April 2026 and next 4 April 2027, young: 1 kid in June 2026 and 2 kids in February 2027, sold: empty."
+    },
+    {
+     "n": 2,
+     "title": "Eggs in one week",
+     "alt": "A bar chart: Monday 40, Tuesday 42, Wednesday 41, Thursday 28, Friday 26, Saturday 38, Sunday 41 eggs. The bars of Thursday and Friday are short."
+    }
+   ]
+  },
+  {
+   "id": "p6-agricultural-science-3-09",
+   "term": 3,
+   "week": 9,
+   "topic": "Farm Records",
+   "subtopic": "The money book of a small farm",
+   "minutes": 40,
+   "covers": [
+    "Marketing and Farm Records"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. write money in and money out in a simple money book.\n2. work out the balance after each line.\n3. find the profit or loss of a month.",
+   "materials": "Ruler, exercise book, chalk; the sales sheets of the market day; paper money.",
+   "previous_knowledge": "Pupils know costs, sales, profit and loss, and the rules for records.",
+   "introduction": "Ten paper notes of 1,000 naira lie in a tin. Pupils take out and put in money while a story is told: feed 3,000, eggs sold 5,000, a new bucket 2,000. \"How much is in the tin now? Do not count, work it out!\" 10,000 - 3,000 + 5,000 - 2,000 = 10,000.",
+   "presentation": "Step 1: The page. A money book shows all money that comes in and goes out. Draw Figure 1 on the board, first empty. Five columns: date, what for, money in, money out, balance. The balance is what is left in the tin after each line. Income stands in \"in\", expenses stand in \"out\", never both in one line.\n\nStep 2: Fill it in together. The farm of Mrs Lawal, month of June, begins with 20,000 naira. Do each line with the class: \"In or out? New balance?\"\n3 June: chicken feed, out 12,000. 20,000 - 12,000 = 8,000.\n7 June: 6 crates of eggs at 3,000, in 18,000. 8,000 + 18,000 = 26,000.\n12 June: vaccine, out 2,500. 26,000 - 2,500 = 23,500.\n18 June: manure sold, in 4,000. 23,500 + 4,000 = 27,500.\n25 June: 5 crates of eggs, in 15,000. 27,500 + 15,000 = 42,500.\n28 June: transport, out 1,500. 42,500 - 1,500 = 41,000.\n\nStep 3: Check it. Add the columns. In: 18,000 + 4,000 + 15,000 = 37,000. Out: 12,000 + 2,500 + 1,500 = 16,000. Beginning + in - out = 20,000 + 37,000 - 16,000 = 41,000. This is the last balance, so the page is right. Mrs Lawal also counts the money in the tin. If it is not 41,000 naira, a line is missing.\n\nStep 4: Profit of the month. Ask, \"Has she gained 41,000 naira?\" No, 20,000 were there before. Profit = in - out = 37,000 - 16,000 = 21,000 naira. Ask what she should do with it: keep some for feed next month, save some, repair the house, use some for the family. Whoever takes money for the family writes this down too. She keeps the slips of paper from the shops, the receipts, in an envelope.\n\nStep 5: Pupils' own page. They write the page for a school stall that begins with 5,000 naira: 2 May seeds out 1,200; 20 May vegetables in 3,600; 24 May bags out 400; 30 May vegetables in 2,500. Balances: 3,800, 7,400, 7,000, 9,500. Check: in 6,100, out 1,600, 5,000 + 6,100 - 1,600 = 9,500. Profit 6,100 - 1,600 = 4,500 naira. All prices are examples.\n\nBoard summary:\nThe money book\nColumns: date, what for, money in, money out, balance\nBalance: the money that is left after each line\nMoney in: add it. Money out: take it away.\nMrs Lawal, June, beginning 20,000 naira\n3 June feed, out 12,000: 8,000\n7 June eggs, in 18,000: 26,000\n12 June vaccine, out 2,500: 23,500\n18 June manure, in 4,000: 27,500\n25 June eggs, in 15,000: 42,500\n28 June transport, out 1,500: 41,000\nCheck: 20,000 + 37,000 - 16,000 = 41,000 naira\nProfit = in - out = 37,000 - 16,000 = 21,000 naira\nKeep receipts. Count the money in the tin.",
+   "evaluation": "1. What are the five columns of a money book?\n2. What is the balance?\n3. Does \"sold 3 rabbits\" stand under in or out?\n4. The balance is 15,000 naira. Feed is bought for 6,500 naira. What is the new balance?\n5. In June a farm had 50,000 naira in and 38,000 naira out. What is the profit?\n6. The book says 23,000 naira, but 21,000 naira are in the tin. What may be the reason?\nAnswers:\n1. Date, what for, money in, money out, balance.\n2. The money that is left after each line.\n3. Under in.\n4. 15,000 - 6,500 = 8,500 naira.\n5. 50,000 - 38,000 = 12,000 naira.\n6. 2,000 naira were spent and not written down, or were lost or taken.",
+   "conclusion": "Call out money events; pupils step forward for \"in\" and back for \"out\", and the class says the new balance aloud, starting with 1,000 naira.",
+   "assignment": "1. Write a money page for your own pocket money or for an invented stall, with five lines.\n2. Begin with 8,000 naira. Write these lines and find the balances: chicks out 5,000; eggs in 6,000; feed out 3,500; eggs in 7,500.\n3. Work out in, out and profit for number 2.\nAnswers:\n2. 3,000; 9,000; 5,500; 13,000 naira. 3. In 13,500, out 8,500, profit 5,000 naira.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "A page of the money book, June",
+     "alt": "A table with date, what for, in, out and balance in naira. It begins with 20,000 naira, has six lines from 3 June to 28 June and ends with a balance of 41,000 naira. Sum in 37,000, sum out 16,000."
+    }
+   ]
+  },
+  {
+   "id": "p6-agricultural-science-3-10",
+   "term": 3,
+   "week": 10,
+   "topic": "Farm Records",
+   "subtopic": "From seed to sale: a plan for a small farm",
+   "minutes": 40,
+   "covers": [
+    "Marketing and Farm Records",
+    "Packaging Methods",
+    "Preservation of Farm Produce"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. put the steps from the plan to the sale in order.\n2. write a one-page plan for a small farm.\n3. work out the expected costs, sales and profit of the plan.",
+   "materials": "Large paper or a page of the exercise book for each group; ruler; the garden book, labels, signs and money pages of this year.",
+   "previous_knowledge": "Pupils have learnt to grow, preserve, pack, sell and record.",
+   "introduction": "Lay the works of the year on the table: dried okro, a paper bag, a label, a sign, a money page. \"These are five pages of one story. Tell it from the first page to the last.\" Pupils make the row and find that the plan is still missing.",
+   "presentation": "Step 1: Why plan? \"A person who plants first and thinks later sells cheaply.\" A plan answers questions before money is spent: What shall we produce? For whom? Where, when, who does the work? What does it cost? How do we keep, pack and sell it? What can go wrong?\n\nStep 2: The whole way. Draw Figure 1 on the board. Go from box to box and let pupils say what they learnt about each: plan, grow or rear, harvest, clean and grade, preserve or store, pack and label, carry, sell, write and count. The last arrow goes back to the plan: the records of this year make the plan of next year better.\n\nStep 3: Write a plan. Groups choose a product that suits the school: green vegetables, dried pepper, groundnuts in bags, seedlings, eggs. They write one page with seven lines: 1. product, 2. buyers, 3. place and size, 4. calendar, 5. who does what, 6. packing and selling, 7. money. Model for the first six lines: \"Green vegetables; teachers and parents; 2 beds of 3 square metres; sow in week 1, harvest in week 5; groups A to D in turn; bunches with a label, sold on Friday at the gate.\"\n\nStep 4: Money of the plan. \"Seeds 1,000, manure 1,500, string and labels 500 naira. Costs?\" 1,000 + 1,500 + 500 = 3,000 naira. \"We expect 10 bunches from each square metre. How many bunches from 2 beds of 3 square metres?\" 2 × 3 = 6, 6 × 10 = 60 bunches. \"We count with one tenth loss.\" 60 ÷ 10 = 6, 60 - 6 = 54. \"Price 150 naira.\" 54 × 150 = 8,100 naira. \"Expected profit?\" 8,100 - 3,000 = 5,100 naira. Then ask, \"What can go wrong?\" No rain, goats, caterpillars, no buyers. For each danger the group writes one answer. Prices are examples; groups ask for the real ones.\n\nStep 5: Show and judge. Each group reads its plan in one minute. The others ask one question. The class chooses the plan that it wants to try. Tell pupils about the work that waits after school: farmer, animal doctor, food maker, packer, trader, driver, record keeper, adviser of farmers. Farming is not only the hoe; it needs people who can think, write and count.\n\nBoard summary:\nFrom seed to sale\nSteps: plan, grow or rear, harvest, clean and grade, preserve or store, pack and label, carry, sell, write and count, plan again\nA plan answers:\n1. What do we produce?\n2. Who will buy it?\n3. Where, and how much land?\n4. When?\n5. Who does the work?\n6. How do we pack and sell it?\n7. What does it cost, and what comes in?\nCosts: 1,000 + 1,500 + 500 = 3,000 naira\nHarvest: 60 bunches, 6 lost, 54 to sell\nSales: 54 × 150 = 8,100 naira\nExpected profit: 8,100 - 3,000 = 5,100 naira\nThe records of this year make the next plan better.",
+   "evaluation": "1. Why should a farmer make a plan before he begins?\n2. Name four questions that a plan answers.\n3. Put in order: sell, harvest, pack and label, grow, plan.\n4. Name two things that can go wrong with a vegetable bed, and one answer to each.\n5. A plan expects 80 bags at 250 naira each. The costs are 13,000 naira. What is the expected profit?\n6. How do the records of this year help next year?\nAnswers:\n1. He knows costs, buyers, time and dangers before he spends money.\n2. Any four: what, for whom, where, when, who, how to pack and sell, what it costs.\n3. Plan, grow, harvest, pack and label, sell.\n4. For example goats: make a fence; caterpillars: look every day and pick them off.\n5. 80 × 250 = 20,000, 20,000 - 13,000 = 7,000 naira.\n6. They show what went well, what was lost and what it cost, so the next plan is better.",
+   "conclusion": "Each pupil finishes the sentence: \"This year I learnt in Agriculture that ..., and next I want to try ...\" The best plan is hung up beside the garden book.",
+   "assignment": "1. Write a plan with seven lines for a small farm at your home.\n2. Ask a farmer or trader: What was your best plan, and what went wrong once?\n3. Costs: seedlings 4,000, manure 2,000, sticks 1,000 naira. Expected: 90 kg of tomatoes, one tenth is lost, price 300 naira for a kilogram. Work out the expected profit.\nAnswers:\n3. Costs 7,000. 90 - 9 = 81 kg, 81 × 300 = 24,300, 24,300 - 7,000 = 17,300 naira.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "From seed to sale",
+     "alt": "Nine boxes joined by arrows: plan, grow or rear, harvest, clean and grade, preserve or store, pack and label, carry, sell, write and count. A broken arrow leads from the last box back to the plan."
+    }
+   ]
+  }
+ ]
+}

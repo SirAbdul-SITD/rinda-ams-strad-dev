@@ -1,0 +1,853 @@
+{
+ "level": "SS 2",
+ "subject": "Mathematics",
+ "names": [
+  "Mathematics",
+  "General Mathematics",
+  "Maths",
+  "Math"
+ ],
+ "notes": [
+  {
+   "id": "s2-maths-1-01",
+   "term": 1,
+   "week": 1,
+   "topic": "Logarithms of Numbers Less than 1",
+   "subtopic": "Bar notation; multiplication and division with logarithm tables",
+   "minutes": 80,
+   "covers": [
+    "Logarithm"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. write the characteristic of the logarithm of a number between 0 and 1 in bar notation\n2. read logarithms and antilogarithms of such numbers from four-figure tables\n3. add and subtract logarithms with bar characteristics\n4. multiply and divide numbers less than 1 with logarithms",
+   "materials": "Four-figure tables (one for two students), chalkboard, a cardboard strip marked from −3 to 3",
+   "previous_knowledge": "Students can read logarithms and antilogarithms of numbers greater than 1 and can multiply and divide with them (SS 1).",
+   "introduction": "Write a ladder of logarithms on the board and let students read it aloud: log 346 = 2.5391, log 34.6 = 1.5391, log 3.46 = 0.5391. Ask: \"What happened to the number each time? What happened to the logarithm?\" (Divided by 10; 1 less.) \"Take one more step down. What is log 0.346?\" Accept every proposal and test them during the lesson.",
+   "presentation": "Step 1: Bar notation. One step below 0.5391 is 0.5391 − 1. The decimal part (mantissa) stays the same because the digits 346 stay the same. We therefore keep the mantissa positive and put the minus sign over the whole number only:\nlog 0.346 = 1̄.5391, read \"bar one point five three nine one\". It means −1 + 0.5391.\nWarn the class: 1̄.5391 is not −1.5391.\n\nStep 2: Finding the characteristic. Write the number in standard form; the index of 10 is the characteristic.\n0.0346 = 3.46 × 10⁻², so log 0.0346 = 2̄.5391\n0.00825 = 8.25 × 10⁻³, so log 0.00825 = 3̄.9165\nQuick way: the bar number is the place of the first figure that is not zero after the point (0.00825: third place, bar three).\nBackwards: find the number whose logarithm is 2̄.4871. The antilog table gives 3070 for .4871, so the digits are 3.070, and 3.070 × 10⁻² = 0.03070.\n\nStep 3: Adding and subtracting. Work on the decimal parts first, then on the whole numbers with their signs.\n2̄.6 + 1̄.7: 0.6 + 0.7 = 1.3, carry 1; whole numbers: −2 + (−1) + 1 = −2. Result 2̄.3\n1̄.4 − 3̄.8: 0.4 − 0.8 cannot be done, so borrow 1: 1.4 − 0.8 = 0.6; whole numbers: −1 − 1 − (−3) = 1. Result 1.6\nLet students show the whole-number part on the strip.\nEnd of the first period.\n\nStep 4: Multiplication. Example 1: 0.0346 × 0.582\nNo. | Log\n0.0346 | 2̄.5391\n0.582 | 1̄.7649\nAdd | 2̄.3040\nAntilog of .3040 is 2014, so the product is 2.014 × 10⁻² = 0.0201 (3 s.f.).\n\nStep 5: Division. Example 2: 4.87 ÷ 0.0652\nNo. | Log\n4.87 | 0.6875\n0.0652 | 2̄.8142\nSubtract | 1.8733\n(1.6875 − 0.8142 = 0.8733; whole numbers: 0 − 1 + 2 = 1)\nAntilog of .8733 is 7470, so the quotient is 74.7.\nAsk: \"Why is the answer greater than 4.87?\" (We divided by a number less than 1.)\nCommon mistake: writing 0 − 1 − 2 = 3̄. Taking away bar 2 means adding 2.\n\nStep 6: Pairs work 0.0473 × 0.628 and 0.00738 ÷ 0.215. Walk round and look at the bars. (0.0297 and 0.0343)\n\nBoard summary:\nA number between 0 and 1 has a negative characteristic, written with a bar. The mantissa is always positive.\nlog 0.346 = 1̄.5391 means −1 + 0.5391\n0.00825 = 8.25 × 10⁻³; log 0.00825 = 3̄.9165\nantilog 2̄.4871 = 3.070 × 10⁻² = 0.03070\n2̄.6 + 1̄.7 = 2̄.3 (carry 1)\n1̄.4 − 3̄.8 = 1.6 (borrow 1)\nTo multiply, add the logarithms. To divide, subtract them.\n0.0346 × 0.582: 2̄.5391 + 1̄.7649 = 2̄.3040, answer 0.0201\n4.87 ÷ 0.0652: 0.6875 − 2̄.8142 = 1.8733, answer 74.7",
+   "evaluation": "1. State the characteristic of the logarithm of (a) 0.72 (b) 0.0056.\n2. Write log 0.0915 from tables.\n3. Find the number whose logarithm is 3̄.2170.\n4. Work out (a) 1̄.8 + 2̄.5 (b) 2̄.3 − 1̄.9.\n5. Use logarithms to find 0.0572 × 0.836, to 3 significant figures.\n6. Use logarithms to find 0.273 ÷ 0.0384, to 3 significant figures.\nAnswers:\n1. (a) 1̄ (b) 3̄\n2. 2̄.9614\n3. 0.001648\n4. (a) 0.8 + 0.5 = 1.3; −1 − 2 + 1 = −2, so 2̄.3 (b) 1.3 − 0.9 = 0.4; −2 − 1 + 1 = −2, so 2̄.4\n5. 2̄.7574 + 1̄.9222 = 2̄.6796, answer 0.0478\n6. 1̄.4362 − 2̄.5843 = 0.8519, answer 7.11",
+   "conclusion": "Return to the question of the introduction: log 0.346 = 1̄.5391. Let one student explain to the class why we do not write −0.4609, although it is the same value (tables have positive mantissas only).",
+   "assignment": "1. Read the logarithms of (a) 0.451 (b) 0.0062 (c) 0.0538.\n2. Find the antilogarithms of (a) 1̄.6350 (b) 2̄.7300.\n3. Use logarithms to evaluate (a) 0.0817 × 0.394 (b) 0.0263 ÷ 6.42.\n4. A sheet of paper is 0.0092 cm thick. Use logarithms to find how many sheets make a pile 2.76 cm high.\nAnswers:\n1. (a) 1̄.6542 (b) 3̄.7924 (c) 2̄.7308\n2. (a) 0.4315 (b) 0.05370\n3. (a) 2̄.9122 + 1̄.5955 = 2̄.5077, 0.0322 (b) 2̄.4200 − 0.8075 = 3̄.6125, 0.00410\n4. 0.4409 − 3̄.9638 = 2.4771, 300 sheets"
+  },
+  {
+   "id": "s2-maths-1-02",
+   "term": 1,
+   "week": 2,
+   "topic": "Logarithms of Numbers Less than 1",
+   "subtopic": "Powers, roots and mixed calculations",
+   "minutes": 80,
+   "covers": [
+    "Logarithm"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. multiply and divide a logarithm with a bar characteristic by a whole number\n2. calculate powers and roots of numbers less than 1 with logarithms\n3. carry out mixed calculations in a table of numbers and logarithms\n4. judge by estimation whether an answer is reasonable",
+   "materials": "Four-figure tables, squared or ruled paper for neat tables",
+   "previous_knowledge": "Students can write logarithms with bar notation and can add and subtract them.",
+   "introduction": "Start with a puzzle. \"I share 5 oranges among 3 children and I may not cut any. How many more oranges must I borrow so that the sharing is exact?\" (1, to make 6.) \"Today we shall do the same with bar numbers: we borrow until the sharing is exact, and we give the loan back at once.\"",
+   "presentation": "Step 1: Powers. log aⁿ = n × log a. Example 1: find 0.0736³.\nlog 0.0736 = 2̄.8669\n3 × 2̄.8669: 3 × 0.8669 = 2.6007; 3 × (−2) = −6; −6 + 2 = −4, so the result is 4̄.6007\nAntilog of .6007 is 3987, so 0.0736³ = 3.987 × 10⁻⁴ = 0.000399 (3 s.f.).\nCheck by estimation: 0.07³ = 0.000343. The size is right.\n\nStep 2: Roots, easy case. √a has the logarithm 1/2 × log a.\nExample 2: √0.0645. log 0.0645 = 2̄.8096\n2̄.8096 ÷ 2 = 1̄.4048, because 2 divides bar 2 exactly.\nAntilog: 2.540 × 10⁻¹ = 0.254\n\nStep 3: Roots, when the bar number does not divide exactly. Example 3: ³√0.317.\nlog 0.317 = 1̄.5011. 3 does not divide 1 exactly. Borrow: 1̄.5011 = 3̄ + 2.5011 (because −1 = −3 + 2).\n(3̄ + 2.5011) ÷ 3 = 1̄ + 0.8337 = 1̄.8337\nAntilog of .8337 is 6818, so the root is 0.682.\nSay: \"Make the bar number as large as the next multiple of the divisor and add the same amount to the decimal part.\"\nLet students do 2̄.4 ÷ 3 = (3̄ + 1.4) ÷ 3 = 1̄.4667 and 3̄.5 ÷ 2 = (4̄ + 1.5) ÷ 2 = 2̄.75.\nCommon mistake: dividing 1̄.5011 by 3 as if it were −1.5011.\nEnd of the first period.\n\nStep 4: Mixed calculation. Example 4: evaluate (0.0759 × 12.4) ÷ 0.819.\nNo. | Log\n0.0759 | 2̄.8802\n12.4 | 1.0934\nNumerator (add) | 1̄.9736\n0.819 | 1̄.9133\nSubtract | 0.0603\nAntilog of .0603 is 1149, so the answer is 1.15 (3 s.f.).\n\nStep 5: A root of a quotient. Example 5: √(48.6 × 0.0085).\nlog 48.6 = 1.6866, log 0.0085 = 3̄.9294\nSum = 1̄.6160\n1̄.6160 ÷ 2 = (2̄ + 1.6160) ÷ 2 = 1̄.8080\nAntilog: 6.427 × 10⁻¹ = 0.643\nEstimate: 50 × 0.008 = 0.4 and √0.4 is a little more than 0.6. Good.\nOrder of work: first everything under the root, then divide by 2.\n\nStep 6: Class exercise. Row A works out 0.92⁵, row B ⁴√0.0384. Each row checks the other one with a calculator if there is one. (0.659 and 0.443)\n\nBoard summary:\nlog aⁿ = n × log a; log ⁿ√a = (log a) ÷ n\n3 × 2̄.8669 = 4̄.6007 (carry 2)\n2̄.8096 ÷ 2 = 1̄.4048 (exact)\n1̄.5011 ÷ 3 = (3̄ + 2.5011) ÷ 3 = 1̄.8337 (borrow 2 and give it back)\n0.0736³ = 0.000399; √0.0645 = 0.254; ³√0.317 = 0.682\nMixed work: write a table; add for ×, subtract for ÷; do the root or power of a whole expression last.\n(0.0759 × 12.4) ÷ 0.819 = 1.15\n√(48.6 × 0.0085) = 0.643\nAlways estimate to check the place of the point.",
+   "evaluation": "Give answers to 3 significant figures.\n1. Work out 2 × 1̄.6.\n2. Work out 1̄.7 ÷ 2.\n3. Work out 2̄.2 ÷ 3, to 4 decimal places.\n4. Use logarithms to find 0.518².\n5. Use logarithms to find √0.00649.\n6. Use logarithms to find (0.752 × 0.0263) ÷ 0.0915.\nAnswers:\n1. 1̄.2\n2. (2̄ + 1.7) ÷ 2 = 1̄.85\n3. (3̄ + 1.2) ÷ 3 = 1̄.4000\n4. 2 × 1̄.7143 = 1̄.4286, answer 0.268\n5. 3̄.8122 ÷ 2 = (4̄ + 1.8122) ÷ 2 = 2̄.9061, answer 0.0806\n6. 1̄.8762 + 2̄.4200 = 2̄.2962; 2̄.2962 − 2̄.9614 = 1̄.3348, answer 0.216",
+   "conclusion": "Ask three students to finish these sentences: \"Before I divide a bar number I look whether ...\", \"If it does not divide exactly I ...\", \"I check my answer by ...\".",
+   "assignment": "Use logarithms and give answers to 3 significant figures.\n1. (a) 0.645⁴ (b) ³√0.0927\n2. (0.836)² × 0.0473\n3. √(0.394 ÷ 6.42)\n4. A cube-shaped box has a volume of 0.0817 m³. Find the length of its edge.\nAnswers:\n1. (a) 4 × 1̄.8096 = 1̄.2384, 0.173 (b) (3̄ + 1.9671) ÷ 3 = 1̄.6557, 0.453\n2. 1̄.8444 + 2̄.6749 = 2̄.5193, 0.0331\n3. 1̄.5955 − 0.8075 = 2̄.7880; ÷ 2 = 1̄.3940, 0.248\n4. ³√0.0817: (3̄ + 1.9122) ÷ 3 = 1̄.6374, 0.434 m"
+  },
+  {
+   "id": "s2-maths-1-03",
+   "term": 1,
+   "week": 3,
+   "topic": "Approximations",
+   "subtopic": "Rounding, limits of accuracy and percentage error",
+   "minutes": 80,
+   "covers": [
+    "Approximations"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. round numbers to given decimal places, significant figures and units\n2. state the limits between which a rounded measurement lies\n3. calculate the absolute and the percentage error of a measurement or an estimate\n4. choose a degree of accuracy that suits a real situation",
+   "materials": "Rulers marked in cm and mm, a pencil for each group, a tin or book to measure, chalk",
+   "previous_knowledge": "Students can round to the nearest ten and to decimal places (JSS) and use standard form.",
+   "introduction": "Let five students measure the same exercise book, each without seeing the results of the others, and write their lengths on the board. They will hardly agree to the last millimetre. Ask: \"Who is wrong?\" Lead to the idea: \"Nobody. No measurement is exact. Today we learn to say how far from the truth we may be.\"",
+   "presentation": "Step 1: Rounding, one rule for all cases. Look only at the first figure that is dropped: 5 or more, add 1 to the last figure kept; 4 or less, leave it.\nExample 1: 0.040762\nto 3 decimal places: 0.041\nto 3 significant figures: 0.0408 (count from the first figure that is not zero)\nExample 2: 58,463 to 2 significant figures: 58,000. The zeros hold the places; 58 alone would be wrong.\nExample 3: 7.996 to 2 decimal places: 8.00. The zeros after the point show the accuracy, so keep them.\n\nStep 2: Do not round too early. Work out 2.36 × 4.27 ÷ 1.9 to 2 s.f.\nRounding at the end: 10.0772 ÷ 1.9 = 5.3038, that is 5.3\nRounding at the start: 2.4 × 4.3 ÷ 1.9 = 5.43, that is 5.4\nRule: keep at least one or two more figures than the answer needs, and round once, at the end.\n\nStep 3: Limits of a rounded number. \"The length is 8.4 cm to the nearest 0.1 cm.\" The true length lies between 8.35 cm and 8.45 cm. Draw Figure 1.\nHalf of the unit goes to each side: 0.1 ÷ 2 = 0.05\nAsk for the limits of 60 kg to the nearest kg (59.5 kg and 60.5 kg) and of 60 kg to the nearest 10 kg (55 kg and 65 kg).\nEnd of the first period.\n\nStep 4: Error. The error is the difference between the measured or estimated value and the true value, taken as positive.\nPercentage error = error/true value × 100%\nExample 4: a carpenter measures a plank as 2.46 m. Its true length is 2.40 m.\nError = 2.46 − 2.40 = 0.06 m\nPercentage error = 0.06/2.40 × 100% = 2.5%\nAsk: \"Is an error of 0.06 m bad?\" For a plank of 2.40 m, yes; for a road of 5 km it is nothing. That is why we use percentages.\nCommon mistake: dividing by the wrong value. Divide by the true value.\n\nStep 5: When the true value is not known. For a rounded measurement we take the greatest possible error and divide it by the measured value.\nExample 5: a length is given as 8.4 cm to the nearest 0.1 cm.\nGreatest error = 0.05 cm\nPercentage error = 0.05/8.4 × 100% = 0.60% (2 s.f.)\n\nStep 6: Groups measure a pencil to the nearest cm and then to the nearest mm, and find the greatest percentage error in each case. They see that the smaller unit gives the smaller error. Discuss: how accurately should we state the population of a town, the mass of a tablet, the price of rice?\n\nBoard summary:\nRounding: look at the first figure dropped; 5 or more, round up.\n0.040762: 0.041 (3 d.p.), 0.0408 (3 s.f.)\n58,463: 58,000 (2 s.f.); 7.996: 8.00 (2 d.p.)\nRound once, at the end of the working.\n8.4 cm to the nearest 0.1 cm: true length from 8.35 cm to 8.45 cm\nLimits = value ± half of the unit.\nError = difference between the measured and the true value\nPercentage error = error/true value × 100%\nPlank: 0.06/2.40 × 100% = 2.5%\nTrue value unknown: use half of the unit as the greatest error and divide by the measured value.\n0.05/8.4 × 100% = 0.60%",
+   "evaluation": "1. Write 0.0050874 (a) to 3 decimal places (b) to 3 significant figures.\n2. Write 249,650 to 3 significant figures.\n3. A mass is 35 kg to the nearest kg. State the limits of the true mass.\n4. A student estimates a distance of 80 m as 74 m. Find the percentage error.\n5. The mass of a parcel is 2.5 kg to the nearest 0.1 kg. Find the greatest percentage error.\n6. A trader rounds a price of ₦1,960 to ₦2,000. Find the percentage error, to 2 significant figures.\nAnswers:\n1. (a) 0.005 (b) 0.00509\n2. 250,000\n3. 34.5 kg and 35.5 kg\n4. 6/80 × 100% = 7.5%\n5. 0.05/2.5 × 100% = 2%\n6. 40/1,960 × 100% = 2.0%",
+   "conclusion": "Go back to the five measurements of the exercise book. Let the class name the highest and the lowest value and say to what unit all five agree.",
+   "assignment": "1. Round 60.9951 to (a) 1 decimal place (b) 2 decimal places (c) 2 significant figures.\n2. A rectangular plot is measured as 25 m by 18 m, each to the nearest metre. Find the smallest and the greatest possible area.\n3. A fence is exactly 50 m long. A worker measures it as 48.6 m. Find the percentage error.\n4. Measure the length and width of a table or door at home to the nearest cm and find the greatest percentage error of each.\nAnswers:\n1. (a) 61.0 (b) 61.00 (c) 61\n2. 24.5 × 17.5 = 428.75 m² and 25.5 × 18.5 = 471.75 m²\n3. Error 1.4 m; 1.4/50 × 100% = 2.8%\n4. Greatest error 0.5 cm divided by each measured length × 100%; the longer side has the smaller percentage error.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Limits of 8.4 cm to the nearest 0.1 cm",
+     "alt": "A number line from 8.2 to 8.6. The piece from 8.35 to 8.45 is marked; all these lengths are rounded to 8.4."
+    }
+   ]
+  },
+  {
+   "id": "s2-maths-1-04",
+   "term": 1,
+   "week": 4,
+   "topic": "Arithmetic Progression",
+   "subtopic": "Sequences; the nth term of an A.P.",
+   "minutes": 80,
+   "covers": [
+    "Sequence and Series"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. find the next terms and the rule of a simple sequence\n2. define an arithmetic progression, its first term and its common difference\n3. use the formula for the nth term to find a term, the number of terms or the common difference\n4. solve problems from daily life with an A.P.",
+   "materials": "Bottle tops or stones, chalkboard, a calendar page",
+   "previous_knowledge": "Students can solve linear equations and substitute in formulas.",
+   "introduction": "Clap a pattern: 3 claps, 5 claps, 7 claps. Stop and let the class clap the next one (9). Then ask: \"How many claps come in round 50?\" Nobody wants to count that far. \"We need a formula that jumps straight to round 50.\"",
+   "presentation": "Step 1: Sequences. A sequence is a list of numbers in a definite order, made by a rule. Each number is a term. Let students give the next two terms and the rule:\n2, 5, 8, 11, ... (14, 17; add 3)\n3, 6, 12, 24, ... (48, 96; multiply by 2)\n1, 4, 9, 16, ... (25, 36; square the position)\nIf the nth term is 2n² − 1, the first three terms are 1, 7 and 17: put n = 1, 2, 3.\n\nStep 2: Arithmetic progression (A.P.). Lay out or draw the tables and chairs of Figure 1: 1 table has 4 chairs, 2 tables in a row 6, 3 tables 8.\nIn an A.P. each term is the one before it plus the same number, the common difference d. The first term is a.\n4, 6, 8, 10, ...: a = 4, d = 2\n20, 17, 14, ...: a = 20, d = −3 (falling)\nd = any term − the term before it\n\nStep 3: The nth term. Write the terms under each other:\n1st: a\n2nd: a + d\n3rd: a + 2d\n4th: a + 3d\nAsk: \"How many d's has the 10th term?\" (9) \"The nth?\" (n − 1)\nTₙ = a + (n − 1)d\nExample 1: the 50th round of claps: a = 3, d = 2.\nT₅₀ = 3 + 49 × 2 = 101 claps\nCommon mistake: using 50 × d in place of 49 × d.\nEnd of the first period.\n\nStep 4: Finding n. Example 2: which term of 7, 12, 17, ... is 152?\na = 7, d = 5\n7 + (n − 1) × 5 = 152\n(n − 1) × 5 = 145\nn − 1 = 29, n = 30. It is the 30th term.\nCould 100 be a term? (n − 1) × 5 = 93 gives no whole number, so no.\n\nStep 5: Two terms are known. Example 3: the 4th term of an A.P. is 19 and the 10th term is 43. Find a and d.\na + 3d = 19 ... (1)\na + 9d = 43 ... (2)\n(2) − (1): 6d = 24, d = 4\na = 19 − 12 = 7\nCheck: 7, 11, 15, 19.\n\nStep 6: Everyday use. Example 4: Hauwa saves ₦500 in the first week and each week ₦150 more than the week before. How much does she save in the 12th week?\nT₁₂ = 500 + 11 × 150 = ₦2,150\nLet students make up one such question about a taxi fare, a wall of blocks or a calendar column, where d is 7.\n\nBoard summary:\nSequence: numbers in a definite order made by a rule. Each number is a term.\nArithmetic progression (A.P.): the difference between a term and the one before it is always the same.\na = first term, d = common difference\nTₙ = a + (n − 1)d\n3, 5, 7, ...: T₅₀ = 3 + 49 × 2 = 101\nWhich term of 7, 12, 17, ... is 152? 7 + 5(n − 1) = 152, n = 30\n4th term 19 and 10th term 43: a + 3d = 19, a + 9d = 43, so d = 4 and a = 7\nd is negative when the terms fall.",
+   "evaluation": "1. Find the first three terms of the sequence whose nth term is 3n + 4.\n2. Find a and d for 15, 11, 7, ...\n3. Find the 20th term of 6, 13, 20, ...\n4. Which term of 5, 9, 13, ... is 85?\n5. The 3rd term of an A.P. is 14 and the 8th term is 39. Find a and d.\n6. A trader sells 24 loaves on the first day and 6 more every day than the day before. How many does she sell on the 9th day?\nAnswers:\n1. 7, 10, 13\n2. a = 15, d = −4\n3. 6 + 19 × 7 = 139\n4. 4(n − 1) = 80, n = 21: the 21st term\n5. 5d = 25, d = 5, a = 4\n6. 24 + 8 × 6 = 72",
+   "conclusion": "Ask for one example of an A.P. and one of a sequence that is not an A.P. Let students explain with their own fingers why the 10th term has nine steps.",
+   "assignment": "1. Write the nth term of 9, 14, 19, ... in its simplest form and use it to find the 40th term.\n2. How many numbers between 1 and 200 can be divided by 6?\n3. The numbers x, 2x + 1 and 5x − 4 follow each other in an A.P. Find x and the three numbers.\n4. The 5th term of an A.P. is 3 and the 9th term is −9. Find the first term, the common difference and the 15th term.\nAnswers:\n1. 9 + 5(n − 1) = 5n + 4; 204\n2. 6, 12, ..., 198: 6 + 6(n − 1) = 198, n = 33\n3. (2x + 1) − x = (5x − 4) − (2x + 1), x + 1 = 3x − 5, x = 3; 3, 7, 11\n4. 4d = −12, d = −3, a = 15; T₁₅ = 15 − 42 = −27",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Tables in a row and their chairs",
+     "alt": "One table with 4 chairs, two tables joined with 6 chairs, three tables joined with 8 chairs. Every new table adds 2 chairs."
+    }
+   ]
+  },
+  {
+   "id": "s2-maths-1-05",
+   "term": 1,
+   "week": 5,
+   "topic": "Arithmetic Progression",
+   "subtopic": "Sum of an A.P.; arithmetic mean",
+   "minutes": 80,
+   "covers": [
+    "Sequence and Series"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. explain why the sum of an A.P. is half the number of terms times the first plus the last\n2. calculate the sum of a given number of terms\n3. find the number of terms when the sum is known\n4. insert arithmetic means between two numbers",
+   "materials": "Bottle tops or square paper for the staircase, chalkboard",
+   "previous_knowledge": "Students know a, d and Tₙ = a + (n − 1)d and can solve quadratic equations by factors.",
+   "introduction": "Set a race. One half of the class adds 1 + 2 + 3 + ... + 20 in the usual way. Whisper to the other half: \"Pair the first with the last: 1 + 20, 2 + 19, 3 + 18.\" After one minute compare. The pairing group has 10 pairs of 21, which is 210, and finishes first.",
+   "presentation": "Step 1: Series. When we add the terms of a sequence we get a series. Sₙ stands for the sum of the first n terms.\nDraw Figure 1: the stairs 2 + 5 + 8 + 11. A second, equal staircase turned upside down fills the rectangle. The rectangle is 4 columns wide and 2 + 11 = 13 high, so twice the sum is 4 × 13 = 52 and the sum is 26.\n\nStep 2: The formula. In the same way for any A.P. with first term a and last term l:\n2Sₙ = n(a + l)\nSₙ = n/2 × (a + l)\nPut l = a + (n − 1)d:\nSₙ = n/2 × [2a + (n − 1)d]\nUse the first form when the last term is known, the second when d is known.\n\nStep 3: Examples. Example 1: add the numbers from 1 to 100.\nS = 100/2 × (1 + 100) = 50 × 101 = 5,050\nExample 2: find the sum of the first 18 terms of 5, 9, 13, ...\na = 5, d = 4, n = 18\nS₁₈ = 18/2 × [2 × 5 + 17 × 4] = 9 × 78 = 702\nCommon mistake: working out 2a + (n − 1) first and then multiplying by d. Only n − 1 is multiplied by d.\nEnd of the first period.\n\nStep 4: Number of terms unknown. Example 3: how many terms of 3, 7, 11, ... give a sum of 210?\nn/2 × [6 + (n − 1) × 4] = 210\nn/2 × (4n + 2) = 210\n2n² + n − 210 = 0\n(2n + 21)(n − 10) = 0\nn = 10, because n must be a positive whole number.\nCheck: 10/2 × (6 + 36) = 5 × 42 = 210.\n\nStep 5: Arithmetic means. The arithmetic mean of x and y is (x + y)/2; the three numbers x, mean, y form an A.P.\nExample 4: insert three arithmetic means between 5 and 21.\n5, _, _, _, 21 has 5 terms: 5 + 4d = 21, d = 4\nThe means are 9, 13 and 17.\n\nStep 6: Everyday use. Example 5: Mallam Sani repays a loan with ₦2,000 in the first month and ₦500 more each month than in the month before. How much has he paid after 12 months?\nS₁₂ = 12/2 × [2 × 2,000 + 11 × 500] = 6 × 9,500 = ₦57,000\nLet pairs find a term from sums: if S₇ = 77 and S₆ = 57, then T₇ = 77 − 57 = 20.\n\nBoard summary:\nSeries: the sum of the terms of a sequence. Sₙ = sum of the first n terms.\nSₙ = n/2 × (a + l), l = last term\nSₙ = n/2 × [2a + (n − 1)d]\n1 + 2 + ... + 100 = 50 × 101 = 5,050\n5, 9, 13, ... to 18 terms: 9 × [10 + 68] = 9 × 78 = 702\nSum 210 from 3, 7, 11, ...: 2n² + n − 210 = 0, n = 10\nTₙ = Sₙ − Sₙ₋₁\nArithmetic mean of x and y = (x + y)/2\nThree means between 5 and 21: 9, 13, 17 (d = 4)",
+   "evaluation": "1. Find the sum of the numbers from 1 to 40.\n2. Find the sum of the first 15 terms of 2, 5, 8, ...\n3. An A.P. has 12 terms. The first is 7 and the last is 51. Find the sum.\n4. How many terms of 1, 3, 5, ... give a sum of 144?\n5. Insert two arithmetic means between 8 and 23.\n6. S₅ = 40 and S₄ = 28 for an A.P. Find the 5th term.\nAnswers:\n1. 20 × 41 = 820\n2. 15/2 × [4 + 14 × 3] = 15/2 × 46 = 345\n3. 12/2 × (7 + 51) = 6 × 58 = 348\n4. n/2 × [2 + 2(n − 1)] = n² = 144, n = 12\n5. 8 + 3d = 23, d = 5: 13 and 18\n6. 12",
+   "conclusion": "Return to the race of the introduction and let the first group explain the trick to a student who was absent. Ask: \"Which of the two sum formulas would you choose if the last term is given?\"",
+   "assignment": "1. Find the sum of all the multiples of 7 between 1 and 150.\n2. The sum of the first 10 terms of an A.P. is 145 and the first term is 1. Find the common difference and the 10th term.\n3. Rows of seats in a hall hold 20, 23, 26, ... people. There are 16 rows. How many people can sit in the hall?\n4. The sum of the first n terms of an A.P. is Sₙ = n² + 4n. Find the first three terms and the common difference.\nAnswers:\n1. 7, 14, ..., 147: n = 21; 21/2 × (7 + 147) = 21/2 × 154 = 1,617\n2. 5 × (2 + 9d) = 145, 2 + 9d = 29, d = 3; T₁₀ = 28\n3. 8 × [40 + 15 × 3] = 8 × 85 = 680\n4. S₁ = 5, S₂ = 12, S₃ = 21; terms 5, 7, 9; d = 2",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Two equal staircases fill a rectangle",
+     "alt": "Blue columns with 2, 5, 8 and 11 blocks and the same staircase in white upside down with 11, 8, 5 and 2 blocks. Together they form a rectangle 4 columns wide and 13 blocks high."
+    }
+   ]
+  },
+  {
+   "id": "s2-maths-1-06",
+   "term": 1,
+   "week": 6,
+   "topic": "Geometric Progression",
+   "subtopic": "The nth term of a G.P.; geometric mean",
+   "minutes": 80,
+   "covers": [
+    "Sequence and Series"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. define a geometric progression and find its common ratio\n2. use the formula for the nth term\n3. find the first term, the ratio or the number of terms from given facts\n4. compare growth by adding with growth by multiplying",
+   "materials": "A sheet of paper for folding, chalkboard, calculators or tables if there are any",
+   "previous_knowledge": "Students can work with indices and with the nth term of an A.P.",
+   "introduction": "Fold a sheet of paper again and again. After each fold ask for the number of layers: 2, 4, 8, 16, 32. Most papers refuse after six or seven folds. \"Is this an A.P.? What happens from one number to the next?\" (It doubles.) \"If we could fold 20 times, how many layers would there be?\" Keep the question for later.",
+   "presentation": "Step 1: Definition. In a geometric progression (G.P.) each term is the one before it multiplied by the same number, the common ratio r.\nr = any term ÷ the term before it\n2, 6, 18, 54, ...: a = 2, r = 3\n80, 40, 20, 10, ...: r = 40/80 = 1/2 (falling)\n3, −6, 12, −24, ...: r = −2 (the signs change)\nStudents test with division: is 4, 8, 12 a G.P.? 8/4 = 2 but 12/8 = 1.5, so no.\n\nStep 2: The nth term.\n1st: a\n2nd: ar\n3rd: ar²\n4th: ar³\nThe index is always one less than the number of the term.\nTₙ = arⁿ⁻¹\nExample 1: find the 7th term of 2, 6, 18, ...\nT₇ = 2 × 3⁶ = 2 × 729 = 1,458\nCommon mistake: multiplying a by r first and then raising to the power. Only r has the index: 2 × 3⁶ is not 6⁶.\nBack to the paper: the numbers of layers after each fold are 2, 4, 8, ..., with a = 2 and r = 2, so T₂₀ = 2 × 2¹⁹ = 2²⁰ = 1,048,576 layers.\n\nStep 3: Adding or multiplying? Offer two ways to be paid for 8 days: Plan A pays ₦100 on day 1 and ₦100 more each day; Plan B pays ₦10 on day 1 and doubles each day. Let students fill a table and draw Figure 1.\nPlan A: 100, 200, 300, 400, 500, 600, 700, 800\nPlan B: 10, 20, 40, 80, 160, 320, 640, 1,280\nAsk: \"On which day is B better for the first time?\" (Day 8.) The A.P. lies on a straight line, the G.P. on a curve that becomes steeper and steeper.\nEnd of the first period.\n\nStep 4: Two terms are known. Example 2: the 2nd term of a G.P. is 12 and the 5th term is 324. Find a and r.\nar = 12 ... (1)\nar⁴ = 324 ... (2)\n(2) ÷ (1): r³ = 27, r = 3\na = 12 ÷ 3 = 4\nSay: \"In an A.P. we subtract the two equations, in a G.P. we divide them.\"\n\nStep 5: Number of terms. Example 3: which term of 5, 10, 20, ... is 640?\n5 × 2ⁿ⁻¹ = 640\n2ⁿ⁻¹ = 128 = 2⁷\nn − 1 = 7, n = 8\n\nStep 6: Geometric mean. If x, m, y form a G.P., then m/x = y/m, so m² = xy and m = √(xy) for positive numbers.\nThe geometric mean of 4 and 25 is √100 = 10. Check: 4, 10, 25 has the ratio 2.5.\n\nBoard summary:\nGeometric progression (G.P.): each term is the one before it multiplied by the common ratio r.\nr = term ÷ the term before it\nTₙ = arⁿ⁻¹\n2, 6, 18, ...: T₇ = 2 × 3⁶ = 1,458\nar = 12 and ar⁴ = 324: divide, r³ = 27, r = 3, a = 4\n5, 10, 20, ..., 640: 2ⁿ⁻¹ = 128 = 2⁷, n = 8\nGeometric mean of x and y: m = √(xy); for 4 and 25 it is 10\nA.P.: add the same number, graph straight. G.P.: multiply by the same number, graph curved.",
+   "evaluation": "1. Find the common ratio of 81, 27, 9, ...\n2. Find the 6th term of 3, 6, 12, ...\n3. Is 2, 4, 8, 14 a G.P.? Give a reason.\n4. The 3rd term of a G.P. is 20 and the 6th term is 160. Find r and a.\n5. Which term of 1, 3, 9, ... is 729?\n6. Find the geometric mean of 9 and 16.\nAnswers:\n1. 1/3\n2. 3 × 2⁵ = 96\n3. No; 8/4 = 2 but 14/8 = 1.75\n4. r³ = 8, r = 2, a = 5\n5. 3ⁿ⁻¹ = 729 = 3⁶, n = 7: the 7th term\n6. √144 = 12",
+   "conclusion": "Let students place the words \"add\", \"multiply\", \"subtract the equations\", \"divide the equations\", \"straight line\" and \"curve\" in two columns headed A.P. and G.P.",
+   "assignment": "1. Find the 8th term of 128, 64, 32, ...\n2. A town has 20,000 people and grows by 10% every year. Write its population after 1, 2 and 3 years. What is the common ratio?\n3. The numbers x − 2, x + 1 and x + 7 follow each other in a G.P. Find x and the three numbers.\n4. The 2nd term of a G.P. is 6 and the 4th term is 54. Find the two possible values of r and the first term in each case.\nAnswers:\n1. 128 × (1/2)⁷ = 1\n2. 22,000; 24,200; 26,620; r = 1.1\n3. (x + 1)² = (x − 2)(x + 7), x² + 2x + 1 = x² + 5x − 14, x = 5; 3, 6, 12\n4. r² = 9; r = 3 with a = 2, or r = −3 with a = −2",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Adding 100 or doubling",
+     "alt": "Plan A: the points 100, 200, ... 800 lie on a broken straight line. Plan B: the points 10, 20, 40, ... 1,280 lie on a curve that is far below at first and passes the line between day 7 and day 8."
+    }
+   ]
+  },
+  {
+   "id": "s2-maths-1-07",
+   "term": 1,
+   "week": 7,
+   "topic": "Geometric Progression",
+   "subtopic": "Sum of a G.P.; sum to infinity",
+   "minutes": 80,
+   "covers": [
+    "Sequence and Series"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. derive and use the formula for the sum of the first n terms of a G.P.\n2. choose the form of the formula that suits the ratio\n3. calculate the sum to infinity when r lies between −1 and 1\n4. change a recurring decimal to a fraction with a sum to infinity",
+   "materials": "A square sheet of paper, scissors, chalkboard",
+   "previous_knowledge": "Students know Tₙ = arⁿ⁻¹ and the sum of an A.P.",
+   "introduction": "Tell a chain-message story: \"On Monday Bisi sends a message to 3 friends. On Tuesday each of them sends it to 3 others, and so on. How many people have received it after Friday?\" Collect guesses. The numbers are 3, 9, 27, 81, 243. \"Adding five numbers is easy. What about thirty days?\"",
+   "presentation": "Step 1: The trick. Let S = 3 + 9 + 27 + 81 + 243. Multiply every term by the ratio 3 and write it below:\n3S = 9 + 27 + 81 + 243 + 729\nS = 3 + 9 + 27 + 81 + 243\nSubtract: 2S = 729 − 3 = 726, so S = 363. All the middle terms disappear.\n\nStep 2: The formula. In general S = a + ar + ar² + ... + arⁿ⁻¹ and rS = ar + ar² + ... + arⁿ.\nrS − S = arⁿ − a\nSₙ = a(rⁿ − 1)/(r − 1), good when r is greater than 1\nSₙ = a(1 − rⁿ)/(1 − r), good when r is less than 1\nBoth forms give the same value; the second avoids negative numbers. If r = 1, all terms are equal and Sₙ = na.\n\nStep 3: Examples. Example 1: the sum of the first 8 terms of 5, 10, 20, ...\nS₈ = 5(2⁸ − 1)/(2 − 1) = 5 × 255 = 1,275\nExample 2: the sum of the first 6 terms of 32, 16, 8, ...\nr = 1/2\nS₆ = 32(1 − 1/64)/(1 − 1/2) = 32 × 63/64 × 2 = 63\nCheck by adding: 32 + 16 + 8 + 4 + 2 + 1 = 63.\nCommon mistake: using rⁿ⁻¹ in the sum. The sum has rⁿ, the nth term has rⁿ⁻¹.\nEnd of the first period.\n\nStep 4: Does a sum without end exist? Take a square sheet of area 1. Cut it in halves and lay one half down; cut the rest in halves and lay one part down; go on. Draw Figure 1.\n1/2 + 1/4 + 1/8 + 1/16 + ... fills the square more and more, but never goes beyond it. The sum to infinity is 1.\nIf r lies between −1 and 1, rⁿ comes as near to 0 as we like when n grows. Then\nS∞ = a/(1 − r)\nHere S∞ = (1/2)/(1 − 1/2) = 1.\nIf r is 1 or more, or −1 or less, there is no sum to infinity.\n\nStep 5: Examples. Example 3: S∞ of 18 + 6 + 2 + ...: r = 1/3\nS∞ = 18/(1 − 1/3) = 18 × 3/2 = 27\nExample 4: write 0.363636... as a fraction.\n0.36 + 0.0036 + 0.000036 + ...: a = 0.36, r = 0.01\nS∞ = 0.36/0.99 = 36/99 = 4/11\n\nStep 6: Everyday use. Example 5: a ball falls from 4 m and each time jumps up to half of the height before. What distance does it travel in all?\nDown: 4 + 2 + 1 + ... = 4/(1 − 1/2) = 8 m\nUp: 2 + 1 + 1/2 + ... = 2/(1 − 1/2) = 4 m\nTotal: 12 m\n\nBoard summary:\nSₙ = a(rⁿ − 1)/(r − 1), for r greater than 1\nSₙ = a(1 − rⁿ)/(1 − r), for r less than 1\n5, 10, 20, ...: S₈ = 5(2⁸ − 1)/(2 − 1) = 1,275\n32, 16, 8, ...: S₆ = 32(1 − 1/64)/(1/2) = 63\nSum to infinity: S∞ = a/(1 − r), only when r lies between −1 and 1\n1/2 + 1/4 + 1/8 + ... = 1\n18 + 6 + 2 + ... = 18/(2/3) = 27\n0.363636... = 0.36/0.99 = 4/11\nThe nth term has rⁿ⁻¹; the sum has rⁿ.",
+   "evaluation": "1. Find the sum of the first 6 terms of 1, 3, 9, ...\n2. Find the sum of the first 5 terms of 2, 10, 50, ...\n3. Find the sum of the first 4 terms of 27, 9, 3, ...\n4. Find the sum to infinity of 12 + 6 + 3 + ...\n5. Explain why 2 + 4 + 8 + ... has no sum to infinity.\n6. Write 0.444... as a fraction with the sum to infinity.\nAnswers:\n1. (3⁶ − 1)/2 = 364\n2. 2(5⁵ − 1)/4 = 1,562\n3. 27(1 − 1/81)/(2/3) = 40\n4. 12/(1 − 1/2) = 24\n5. r = 2 is greater than 1; the terms grow and the sum grows without end\n6. a = 0.4, r = 0.1: 0.4/0.9 = 4/9",
+   "conclusion": "Ask students to finish the chain-message story for 10 days with the formula: 3(3¹⁰ − 1)/2 = 88,572. Use the moment to say that messages asking to be passed on to many people are often false; one checks before one shares.",
+   "assignment": "1. The first term of a G.P. is 7 and the common ratio is 2. Find the sum of the first 9 terms.\n2. The sum to infinity of a G.P. is 45 and the first term is 30. Find the common ratio.\n3. How many terms of 4, 12, 36, ... give a sum of 484?\n4. Write 0.151515... as a fraction in its lowest terms.\nAnswers:\n1. 7(2⁹ − 1) = 3,577\n2. 30/(1 − r) = 45, 1 − r = 2/3, r = 1/3\n3. 4(3ⁿ − 1)/2 = 484, 3ⁿ = 243, n = 5\n4. 0.15/0.99 = 15/99 = 5/33",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Halves of halves fill the square",
+     "alt": "A square of area 1 cut into 1/2, 1/4, 1/8, 1/16, 1/32, 1/64 and a small rest. The pieces fill the square more and more."
+    }
+   ]
+  },
+  {
+   "id": "s2-maths-1-08",
+   "term": 1,
+   "week": 8,
+   "topic": "Quadratic Equations",
+   "subtopic": "Completing the square and the quadratic formula",
+   "minutes": 80,
+   "covers": [
+    "Quadratic equation"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. find the term that makes an expression a perfect square\n2. solve a quadratic equation by completing the square\n3. derive the quadratic formula\n4. solve a quadratic equation with the formula to a given degree of accuracy",
+   "materials": "Paper cut-outs: one square and two rectangles for Figure 1, square root tables or calculators",
+   "previous_knowledge": "Students can solve quadratic equations by factors and can expand (x + 3)².",
+   "introduction": "Give the class x² + 6x + 5 = 0 and x² + 6x + 4 = 0 and one minute. The first one gives −1 and −5. The second one defeats all factors. \"It is not a wrong question. If you draw its curve, it does cut the x-axis. Today we find a method that never fails.\"",
+   "presentation": "Step 1: Perfect squares. Expand (x + 3)² = x² + 6x + 9. Note that 9 = 3², and 3 is half of 6. Rule: to make x² + bx a perfect square, add the square of half of the coefficient of x.\nShow it with the cut-outs (Figure 1): the square x² and two strips 3 by x leave one corner of 3 × 3 = 9 empty. We \"complete the square\".\nOral practice: x² + 10x needs 25; x² − 8x needs 16; x² + 5x needs (5/2)² = 25/4.\n\nStep 2: Solving by completing the square. Example 1: x² + 6x + 4 = 0.\nMove the number: x² + 6x = −4\nAdd 9 on both sides: x² + 6x + 9 = −4 + 9\n(x + 3)² = 5\nx + 3 = ±√5 = ±2.236\nx = −3 + 2.236 = −0.764 or x = −3 − 2.236 = −5.236\nTo 2 decimal places: −0.76 and −5.24\nCommon mistakes: adding 9 on one side only, and forgetting ±.\n\nStep 3: The coefficient of x² is not 1. Example 2: 2x² − 8x + 3 = 0.\nDivide by 2: x² − 4x + 3/2 = 0\nx² − 4x + 4 = −3/2 + 4 = 5/2\n(x − 2)² = 2.5\nx = 2 ± 1.581\nx = 3.58 or 0.42 (2 d.p.)\nEnd of the first period.\n\nStep 4: The formula. Do the same once for all with ax² + bx + c = 0. Students follow and give the reason for each line.\nx² + (b/a)x = −c/a\nx² + (b/a)x + (b/2a)² = b²/4a² − c/a\n(x + b/2a)² = (b² − 4ac)/4a²\nx + b/2a = ±√(b² − 4ac)/2a\nx = [−b ± √(b² − 4ac)]/2a\n\nStep 5: Using it. Example 3: solve 3x² − 5x − 4 = 0 to 2 decimal places.\na = 3, b = −5, c = −4. Write these down first, with their signs.\nb² − 4ac = 25 − 4 × 3 × (−4) = 25 + 48 = 73\nx = (5 ± √73)/6 = (5 ± 8.544)/6\nx = 13.544/6 = 2.26 or x = −3.544/6 = −0.59\nCommon mistake: 25 − 48. Minus times minus gives plus.\n\nStep 6: What the number under the root tells us. b² − 4ac positive: two different roots. Zero: two equal roots, as in x² − 6x + 9 = 0. Negative: no real roots, as in x² + 2x + 5 = 0, where it is 4 − 20 = −16; the curve does not meet the x-axis.\n\nBoard summary:\nTo complete the square of x² + bx, add (b/2)².\nx² + 6x + 4 = 0\nx² + 6x + 9 = 5\n(x + 3)² = 5\nx = −3 ± 2.236 = −0.76 or −5.24\nIf the coefficient of x² is not 1, divide by it first.\nQuadratic formula for ax² + bx + c = 0:\nx = [−b ± √(b² − 4ac)]/2a\n3x² − 5x − 4 = 0: x = (5 ± √73)/6 = 2.26 or −0.59\nb² − 4ac positive: two roots; zero: two equal roots; negative: no real roots",
+   "evaluation": "1. What must be added to x² − 12x to make a perfect square?\n2. Write x² + 8x + 16 as a square.\n3. Solve x² + 4x − 3 = 0 by completing the square, to 2 decimal places.\n4. State a, b and c for 2x² − 7x = 1 and find b² − 4ac.\n5. Solve 2x² + 3x − 4 = 0 with the formula, to 2 decimal places.\n6. How many real roots has x² − 3x + 4 = 0? Give a reason.\nAnswers:\n1. 36\n2. (x + 4)²\n3. (x + 2)² = 7, x = −2 ± 2.646: 0.65 or −4.65\n4. a = 2, b = −7, c = −1; 49 + 8 = 57\n5. x = (−3 ± √41)/4 = (−3 ± 6.403)/4: 0.85 or −2.35\n6. None, because 9 − 16 = −7 is negative",
+   "conclusion": "Say: \"Factors first, if you see them quickly; otherwise the formula.\" Let students choose the best method for x² − 9x + 20 = 0, x² − 2x − 1 = 0 and x² = 49.",
+   "assignment": "1. Solve by completing the square, to 2 decimal places: (a) x² − 10x + 7 = 0 (b) 3x² + 6x − 2 = 0.\n2. Solve with the formula, to 2 decimal places: (a) x² + 5x + 2 = 0 (b) 4x² − 3x − 2 = 0.\n3. For which value of k has x² + 12x + k = 0 two equal roots?\n4. Solve x² − 7x + 12 = 0 with the formula and check by factors.\nAnswers:\n1. (a) x = 5 ± √18 = 9.24 or 0.76 (b) (x + 1)² = 5/3, x = −1 ± 1.291 = 0.29 or −2.29\n2. (a) (−5 ± √17)/2 = −0.44 or −4.56 (b) (3 ± √41)/8 = 1.18 or −0.43\n3. 144 − 4k = 0, k = 36\n4. (7 ± 1)/2 = 4 or 3",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Completing the square of x² + 6x",
+     "alt": "A square x² and two strips 3 by x. The missing corner, drawn with broken lines, has the area 3 × 3 = 9 and completes the square with the side x + 3."
+    }
+   ]
+  },
+  {
+   "id": "s2-maths-1-09",
+   "term": 1,
+   "week": 9,
+   "topic": "Quadratic Equations",
+   "subtopic": "Word problems that lead to quadratic equations",
+   "minutes": 80,
+   "covers": [
+    "Quadratic equation"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. translate a word problem into a quadratic equation\n2. solve the equation by a suitable method\n3. reject a root that does not fit the situation and give the reason\n4. use the sum and the product of the roots as a check",
+   "materials": "String or chalk for marking a rectangle on the floor, square root tables or calculators",
+   "previous_knowledge": "Students can solve quadratic equations by factors, by completing the square and by the formula.",
+   "introduction": "Mark a rectangle on the floor with chalk and say: \"This is a school garden, 10 m by 6 m. The headmaster wants a path of equal width all round it. Garden and path together may take 96 m². How wide is the path?\" Let students guess a width and test it. Leave the best guess on the board.",
+   "presentation": "Step 1: Five steps for every word problem. Write them at the side of the board:\n1. Choose a letter for the unknown and say what it means, with its unit.\n2. Write the other quantities with this letter.\n3. Form the equation.\n4. Solve it.\n5. Test the roots in the story, not only in the equation.\n\nStep 2: The path. Let the width be x metres. Draw Figure 1. The outer rectangle is 10 + 2x long and 6 + 2x wide.\nAsk: \"Why 2x and not x?\" (There is a path on both sides.)\n(10 + 2x)(6 + 2x) = 96\n60 + 32x + 4x² = 96\n4x² + 32x − 36 = 0\nx² + 8x − 9 = 0\n(x + 9)(x − 1) = 0\nx = 1 or x = −9\nA width cannot be negative. The path is 1 m wide. Check: 12 × 8 = 96.\n\nStep 3: Numbers. Example 2: the product of two consecutive even numbers is 168. Find them.\nLet them be n and n + 2.\nn(n + 2) = 168\nn² + 2n − 168 = 0\n(n + 14)(n − 12) = 0\nn = 12 or n = −14\nHere both roots are possible: 12 and 14, or −14 and −12.\nEnd of the first period.\n\nStep 4: Speed. Example 3: a bus travels 180 km. If it went 15 km/h faster, it would need 1 hour less. Find its speed.\nLet the speed be v km/h. Time = distance ÷ speed.\n180/v − 180/(v + 15) = 1\nMultiply by v(v + 15): 180(v + 15) − 180v = v(v + 15)\n2,700 = v² + 15v\nv² + 15v − 2,700 = 0\n(v − 45)(v + 60) = 0\nv = 45 km/h, since a speed is not negative.\nCheck: 180/45 = 4 hours and 180/60 = 3 hours.\nCommon mistake: taking away the times in the wrong order. The slower journey takes longer, so 180/v comes first.\n\nStep 5: Roots that are not exact. Example 4: a rectangle is 3 m longer than it is wide and has an area of 20 m². Find its width to 2 decimal places.\nw(w + 3) = 20, so w² + 3w − 20 = 0\nw = (−3 ± √89)/2 = (−3 + 9.434)/2 = 3.22 m\n\nStep 6: A quick check. If x₁ and x₂ are the roots of ax² + bx + c = 0, then x₁ + x₂ = −b/a and x₁x₂ = c/a.\nFor v² + 15v − 2,700 = 0: 45 + (−60) = −15 and 45 × (−60) = −2,700. Correct.\nPairs check the roots of examples 1 and 2 in this way.\n\nBoard summary:\nWord problems: name the unknown, write the other quantities, form the equation, solve, test the roots in the story.\nPath round a garden 10 m by 6 m, total area 96 m²: (10 + 2x)(6 + 2x) = 96, x² + 8x − 9 = 0, x = 1 (reject −9)\nEven numbers with product 168: n(n + 2) = 168; 12 and 14, or −14 and −12\nBus: 180/v − 180/(v + 15) = 1, v² + 15v − 2,700 = 0, v = 45 km/h\nSum of the roots = −b/a; product of the roots = c/a\nGive the unit and reject a root only with a reason.",
+   "evaluation": "1. The square of a number is 24 more than five times the number. Form an equation and find the two numbers.\n2. A rectangle is 5 cm longer than it is wide. Its area is 84 cm². Find its length and width.\n3. The product of two consecutive whole numbers is 132. Find the positive pair.\n4. State the sum and the product of the roots of 2x² − 9x + 4 = 0.\n5. A father is 32 years old and his son is 6. In how many years will the product of their ages be 360?\nAnswers:\n1. x² − 5x − 24 = 0, x = 8 or −3\n2. w² + 5w − 84 = 0, w = 7: 12 cm and 7 cm\n3. n² + n − 132 = 0: 11 and 12\n4. 9/2 and 2\n5. (32 + t)(6 + t) = 360, t² + 38t − 168 = 0, (t − 4)(t + 42) = 0, 4 years",
+   "conclusion": "Look again at the best guess for the path. Ask: \"Which of the five steps is forgotten most easily?\" (Saying what the letter means, and testing in the story.)",
+   "assignment": "1. The sides of a right-angled triangle are x cm, (x + 7) cm and (x + 8) cm. Find x.\n2. A piece of wire 40 cm long is bent into a rectangle of area 91 cm². Find its sides.\n3. Some friends share a bill of ₦12,000 equally. When 2 of them cannot pay, each of the others pays ₦1,000 more. How many friends were there at first?\n4. A ball is thrown up so that its height after t seconds is h = 20t − 5t² metres. When is it 15 m high? Why are there two answers?\nAnswers:\n1. x² + (x + 7)² = (x + 8)², x² − 2x − 15 = 0, x = 5 (5, 12, 13)\n2. x(20 − x) = 91, x² − 20x + 91 = 0, 7 cm and 13 cm\n3. 12,000/(n − 2) − 12,000/n = 1,000, n² − 2n − 24 = 0, n = 6\n4. t² − 4t + 3 = 0, t = 1 s on the way up and t = 3 s on the way down",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Garden with a path all round",
+     "alt": "A rectangle 10 m by 6 m inside a larger one. The path between them has the width x on every side, so the larger rectangle is 10 + 2x long and 6 + 2x wide."
+    }
+   ]
+  },
+  {
+   "id": "s2-maths-1-10",
+   "term": 1,
+   "week": 10,
+   "topic": "Simultaneous Equations",
+   "subtopic": "Two linear equations; one linear and one quadratic equation by substitution",
+   "minutes": 80,
+   "covers": [
+    "Simultaneous linear and Quadratic Equations"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. solve two linear equations by elimination and by substitution\n2. solve a linear and a quadratic equation by substitution\n3. pair the values of x and y correctly\n4. solve word problems with two unknowns",
+   "materials": "Chalkboard, cards with the working of one example cut into single lines",
+   "previous_knowledge": "Students can solve simultaneous linear equations (JSS 3) and quadratic equations.",
+   "introduction": "Tell the class: \"Two plates of rice and one soft drink cost ₦2,900. One plate and one drink cost ₦1,700. What does a plate cost?\" Many will see it at once: the difference is one plate, ₦1,200, so the drink is ₦500. \"You have just eliminated an unknown. Today we go further, to equations where one of the unknowns is squared.\"",
+   "presentation": "Step 1: Two linear equations by elimination. Example 1:\n3x + 2y = 16 ... (1)\n5x − 3y = 14 ... (2)\nMake the y-terms equal: (1) × 3: 9x + 6y = 48; (2) × 2: 10x − 6y = 28\nAdd: 19x = 76, x = 4\nFrom (1): 12 + 2y = 16, y = 2\nCheck in (2): 20 − 6 = 14.\nSame signs: subtract. Different signs: add.\n\nStep 2: Substitution. Example 2: y = 2x − 5 and 3x + 4y = 13.\nPut 2x − 5 in place of y, in brackets: 3x + 4(2x − 5) = 13\n11x − 20 = 13, x = 3, y = 1\n\nStep 3: One linear, one quadratic. Example 3:\ny = x + 1 ... (1)\nx² + y² = 25 ... (2)\nAlways take the linear equation, make one letter the subject and put it into the quadratic one.\nx² + (x + 1)² = 25\nx² + x² + 2x + 1 = 25\n2x² + 2x − 24 = 0\nx² + x − 12 = 0\n(x + 4)(x − 3) = 0\nx = 3 or x = −4\nPut each value into the linear equation (1):\nx = 3, y = 4; x = −4, y = −3\nAsk: \"Why are there two pairs?\" (A line can cut a curve in two points; draw Figure 1, where x² + y² = 25 is a circle.)\nCommon mistake: (x + 1)² = x² + 1.\nEnd of the first period.\n\nStep 4: The product form. Example 4: 2x + y = 11, xy = 12.\ny = 11 − 2x\nx(11 − 2x) = 12\n2x² − 11x + 12 = 0\n(2x − 3)(x − 4) = 0\nx = 3/2, y = 8, or x = 4, y = 3\nCheck: 3/2 × 8 = 12 and 4 × 3 = 12.\nHand out the cards with the mixed lines of this example; groups put them in order and give the reason for each line.\n\nStep 5: Difference of two squares as a short way. Example 5: x² − y² = 24, x − y = 4.\n(x − y)(x + y) = 24, so 4(x + y) = 24, x + y = 6\nAdd to x − y = 4: 2x = 10, x = 5, y = 1. Here there is only one pair.\n\nStep 6: Word problem. Example 6: a rectangular farm has a perimeter of 100 m and an area of 600 m². Find its sides.\n2(l + b) = 100, l + b = 50, l = 50 − b\nb(50 − b) = 600\nb² − 50b + 600 = 0\n(b − 20)(b − 30) = 0\nThe farm is 30 m by 20 m. (Both roots describe the same farm.)\n\nBoard summary:\nTwo linear equations: eliminate one letter (same signs subtract, different signs add), or substitute.\n3x + 2y = 16 and 5x − 3y = 14: x = 4, y = 2\nOne linear and one quadratic: 1. make x or y the subject of the linear equation; 2. put it into the quadratic; 3. solve; 4. find the other letter from the linear equation; 5. write the answers in pairs.\ny = x + 1, x² + y² = 25: x² + x − 12 = 0; (3, 4) and (−4, −3)\n2x + y = 11, xy = 12: (3/2, 8) and (4, 3)\nx² − y² = 24, x − y = 4: x + y = 6; (5, 1)\n(x + 1)² = x² + 2x + 1, not x² + 1",
+   "evaluation": "1. Solve 4x + 3y = 18 and 2x − 3y = 0.\n2. Solve y = 3x − 1 and 2x + y = 9.\n3. Solve y = x + 2 and xy = 15.\n4. Solve x + y = 7 and x² + y² = 29.\n5. Solve x² − y² = 45 and x + y = 9.\n6. Two numbers have a sum of 14 and a product of 45. Find them.\nAnswers:\n1. x = 3, y = 2\n2. x = 2, y = 5\n3. x² + 2x − 15 = 0: (3, 5) and (−5, −3)\n4. x² − 7x + 10 = 0: (2, 5) and (5, 2)\n5. x − y = 5: x = 7, y = 2\n6. 5 and 9",
+   "conclusion": "Let a student dictate the five points of the method while the class closes the notebooks. Ask why each value of x must go back into the linear and not into the quadratic equation (there only one value of y belongs to it; the quadratic can offer a false second one).",
+   "assignment": "1. Solve 5x − 2y = 4 and 3x + 4y = 18.\n2. Solve y = 2x − 3 and y = x² − 6.\n3. Solve 3x − y = 5 and x² + xy = 21, giving fractions where needed.\n4. The hypotenuse of a right-angled triangle is 13 cm and its perimeter is 30 cm. Find the other two sides.\nAnswers:\n1. x = 2, y = 3\n2. x² − 2x − 3 = 0: (3, 3) and (−1, −5)\n3. y = 3x − 5, 4x² − 5x − 21 = 0, (4x + 7)(x − 3) = 0: (3, 4) and (−7/4, −41/4)\n4. x + y = 17, x² + y² = 169, x² − 17x + 60 = 0: 5 cm and 12 cm",
+   "figures": [
+    {
+     "n": 1,
+     "title": "The line y = x + 1 cuts the circle x² + y² = 25",
+     "alt": "A circle with radius 5 round the origin and the line y = x + 1. They meet at (3, 4) and at (−4, −3)."
+    }
+   ]
+  },
+  {
+   "id": "s2-maths-2-01",
+   "term": 2,
+   "week": 1,
+   "topic": "Simultaneous Equations",
+   "subtopic": "Graphical solution of one linear and one quadratic equation",
+   "minutes": 80,
+   "covers": [
+    "Simultaneous linear and Quadratic Equations",
+    "Quadratic equation"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. make a table of values for a quadratic and for a linear function\n2. draw both graphs on the same axes\n3. read the solutions of the simultaneous equations from the points of intersection\n4. choose a line that solves a given quadratic equation with a graph already drawn",
+   "materials": "Graph paper (or squared exercise book paper), ruler, pencil, a piece of soft wire or string to show a smooth curve",
+   "previous_knowledge": "Students can draw a quadratic graph and solve simultaneous equations by substitution.",
+   "introduction": "Draw a circle on the board and hold a ruler across it. \"In how many points can a straight line meet the circle?\" (2, 1 or none.) Bend a piece of wire into the shape of a U and repeat the question. \"Each meeting point is a solution of two equations at the same time. Last week we calculated such points, today we see them.\"",
+   "presentation": "Step 1: Tables of values. Solve graphically y = x² − 3x + 1 and y = x − 2 for x from −1 to 4.\nx: −1, 0, 1, 2, 3, 4\nx²: 1, 0, 1, 4, 9, 16\n−3x: 3, 0, −3, −6, −9, −12\n+1: 1, 1, 1, 1, 1, 1\ny: 5, 1, −1, −1, 1, 5\nFor the line three points are enough: x = 0, y = −2; x = 2, y = 0; x = 4, y = 2. (Two points fix it, the third is the check.)\nThe common mistake is (−1)² = −1. It is +1.\n\nStep 2: Drawing. Scale: 2 cm to 1 unit on the x-axis, 1 cm to 1 unit on the y-axis. Plot the points and join those of the curve freehand, turning the paper so that the hand is inside the curve. Between x = 1 and x = 2 the curve goes a little below −1; the lowest point is at x = 1.5, y = −1.25. Never join these two points with a straight line. Then draw the line with a ruler. Compare with Figure 1.\n\nStep 3: Reading. The graphs meet at (1, −1) and (3, 1).\nSolutions: x = 1, y = −1 and x = 3, y = 1\nCheck by substitution: x² − 3x + 1 = x − 2 gives x² − 4x + 3 = 0, (x − 1)(x − 3) = 0.\nEnd of the first period.\n\nStep 4: One curve, many equations. Use the same curve.\n(a) x² − 3x + 1 = 0: read where y = 0: x = 0.4 and 2.6\n(b) x² − 3x − 1 = 0: add 2 on both sides: x² − 3x + 1 = 2. Draw y = 2: x = −0.3 and 3.3\n(c) x² − 2x − 2 = 0: we want x² − 3x + 1 on the left, so subtract x and add 3 on both sides: x² − 3x + 1 = 3 − x. Draw the line y = 3 − x (Figure 2). It cuts at x = −0.7 and x = 2.7.\nMethod: \"curve − equation = line\". Here (x² − 3x + 1) − (x² − 2x − 2) = 3 − x.\n\nStep 5: Touching. Slide the ruler down, parallel to y = x − 2. At y = x − 3 it only touches the curve, at (2, −1): one point, two equal roots, x² − 4x + 4 = 0. Lower down it misses the curve: no real solution.\n\nStep 6: Students finish their graphs and write under them the solutions of (a), (b) and (c). Accept answers within 0.1.\n\nBoard summary:\nTo solve y = quadratic and y = linear by graph: make two tables, draw both on the same axes, read the points where they meet.\ny = x² − 3x + 1\nx: −1, 0, 1, 2, 3, 4\ny: 5, 1, −1, −1, 1, 5\nWith y = x − 2: (1, −1) and (3, 1)\nLine for another equation = (curve) − (left side of the equation)\nx² − 2x − 2 = 0: draw y = 3 − x; x = −0.7 or 2.7\nTwo points: two solutions. One point (tangent): equal roots. No point: no real solution.\nGraph readings are approximate: 1 decimal place.",
+   "evaluation": "Use your graph of y = x² − 3x + 1.\n1. What is the least value of y and at which x does it occur?\n2. Read the values of x for which y = 0.\n3. Which line must be drawn to solve x² − 3x + 1 = 2x − 3?\n4. Which line solves x² − 4x + 2 = 0 with this curve?\n5. Read the solutions of x² − 4x + 2 = 0, to 1 decimal place.\n6. A line touches a curve in one point. What does this say about the roots?\nAnswers:\n1. y = −1.25 at x = 1.5 (readings from −1.2 to −1.3 are good)\n2. 0.4 and 2.6\n3. y = 2x − 3\n4. (x² − 3x + 1) − (x² − 4x + 2) = x − 1, so y = x − 1\n5. 0.6 and 3.4\n6. The two roots are equal.",
+   "conclusion": "Exchange exercise books. The neighbour checks three things: a smooth curve without corners, names on both axes and both graphs, solutions written in pairs.",
+   "assignment": "1. Draw the graph of y = x² − x − 4 for x from −3 to 4 and the line y = x − 1 on the same axes. Read the solutions.\n2. Use the same curve to solve x² − x − 4 = 0.\n3. Which line would you draw on this curve to solve x² − 3x − 2 = 0?\nAnswers:\n1. y: 8, 2, −2, −4, −4, −2, 2, 8; the graphs meet at (−1, −2) and (3, 2)\n2. x = −1.6 and 2.6\n3. (x² − x − 4) − (x² − 3x − 2) = 2x − 2, so y = 2x − 2",
+   "figures": [
+    {
+     "n": 1,
+     "title": "y = x² − 3x + 1 and y = x − 2",
+     "alt": "A U-shaped curve through (−1, 5), (0, 1), (1, −1), (2, −1), (3, 1) and (4, 5) and a rising line. They meet at (1, −1) and (3, 1)."
+    },
+    {
+     "n": 2,
+     "title": "Solving x² − 2x − 2 = 0 with the same curve",
+     "alt": "The curve y = x² − 3x + 1 and the falling line y = 3 − x. They meet at x about −0.7 and x about 2.7."
+    }
+   ]
+  },
+  {
+   "id": "s2-maths-2-02",
+   "term": 2,
+   "week": 2,
+   "topic": "Gradient of a Curve",
+   "subtopic": "Gradient of a straight line; tangent and gradient at a point of a curve",
+   "minutes": 80,
+   "covers": [
+    "Gradient of a Curve"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. calculate the gradient of a straight line through two points\n2. draw a tangent to a curve at a given point\n3. find the gradient of a curve at a point from its tangent\n4. explain what a gradient tells us about speed, rise and fall",
+   "materials": "Graph paper, ruler (a clear plastic one is best), string, an exercise book as a ramp",
+   "previous_knowledge": "Students can draw straight-line and quadratic graphs and know tan θ.",
+   "introduction": "Lean an exercise book on a biro and let a bottle top slide down; then make the slope steeper. \"What makes the top slide faster?\" Ask who has cycled over a hill: \"Was the hill equally steep everywhere?\" (Easy at the top, steep in the middle.) \"A straight road has one steepness, a hill has a new one at every point.\"",
+   "presentation": "Step 1: Gradient of a line. Gradient m = change in y/change in x = (y₂ − y₁)/(x₂ − x₁). Draw Figure 1.\nExample 1: A(1, 2) and B(5, 4)\nm = (4 − 2)/(5 − 1) = 2/4 = 1/2\nExample 2: C(1, 5) and D(4, −1)\nm = (−1 − 5)/(4 − 1) = −6/3 = −2\nRising from left to right: positive. Falling: negative. Level: 0. Upright: no gradient, because we cannot divide by 0.\nCommon mistakes: x over y, and the points in different orders above and below.\n\nStep 2: Gradient and equation. In y = mx + c the gradient is m and c is the point on the y-axis. Ask for the gradient of y = 3x − 4 (3) and of 2y + x = 6 (y = −1/2 x + 3, so −1/2).\n\nStep 3: What does steepness mean on a curve? Draw y = 1/2 x² for x from 0 to 4 (Figure 2). Table: x: 0, 1, 2, 3, 4; y: 0, 0.5, 2, 4.5, 8. The curve gets steeper. At one point P it runs in the direction of its tangent, the line that touches it there.\nThe gradient of a curve at a point is the gradient of the tangent at that point.\nEnd of the first period.\n\nStep 4: Drawing the tangent and measuring. At P(2, 2): lay the ruler so that it touches the curve at P only and leaves equal small gaps on both sides of P. Draw a long line. Choose two far points on the line, not on the curve: here (1, 0) and (3, 4).\nGradient = (4 − 0)/(3 − 1) = 2\nAsk: \"Why far points?\" (A small reading error matters less.)\nLet students draw the tangent at x = 3 too. They should find about 3; accept 2.7 to 3.3.\n\nStep 5: Rise, top and fall. Figure 3 shows y = 4x − x². Tangents: at x = 1 gradient 2, at x = 2 gradient 0, at x = 3 gradient −2.\nWhere the gradient is 0 the curve has a turning point, here the maximum (2, 4).\nLeft of it the gradient is positive, right of it negative. Students say what they would find for y = x² − 4x (first negative, then 0, then positive).\n\nStep 6: Meaning in real life. On a distance-time graph the gradient is the speed: metres divided by seconds. On a graph of the water in a tank it is the rate of filling or emptying. Example 3: the tangent to a distance-time curve passes through (2 s, 5 m) and (6 s, 45 m). Speed at that moment = 40/4 = 10 m/s.\n\nBoard summary:\nGradient of a line m = (y₂ − y₁)/(x₂ − x₁)\nA(1, 2), B(5, 4): m = 2/4 = 1/2\ny = mx + c has the gradient m.\nRising: positive; falling: negative; level: 0\nThe gradient of a curve changes from point to point.\nGradient of a curve at P = gradient of the tangent at P\ny = 1/2 x² at P(2, 2): tangent through (1, 0) and (3, 4), gradient 4/2 = 2\nAt a turning point the gradient is 0.\nOn a distance-time graph the gradient is the speed.",
+   "evaluation": "1. Find the gradient of the line through (2, 3) and (6, 11).\n2. Find the gradient of the line through (−1, 4) and (3, −4).\n3. State the gradient of 3y = 6x + 5.\n4. What is a tangent to a curve?\n5. A tangent to a curve passes through (0, −3) and (4, 5). Find the gradient of the curve at the point of contact.\n6. What is the gradient of a curve at its highest point?\nAnswers:\n1. 8/4 = 2\n2. −8/4 = −2\n3. 2\n4. A straight line that touches the curve at a point and has the direction of the curve there\n5. 8/4 = 2\n6. 0",
+   "conclusion": "Let a student move a ruler along the curve of Figure 3 on the board while the class calls out \"positive\", \"zero\" or \"negative\".",
+   "assignment": "1. The points (k, 1) and (4, 7) lie on a line with gradient 3. Find k.\n2. Draw y = x² for x from −2 to 3 (2 cm to 1 unit on the x-axis, 1 cm to 1 unit on the y-axis). Draw the tangents at x = 1 and x = −1 and find their gradients.\n3. Water in a tank: after 0, 1, 2, 3, 4 minutes there are 0, 7, 12, 15, 16 litres. Draw the curve and find from a tangent how fast the water rises after 2 minutes.\nAnswers:\n1. (7 − 1)/(4 − k) = 3, 4 − k = 2, k = 2\n2. 2 and −2 (accept answers within 0.3)\n3. About 4 litres per minute (accept 3.6 to 4.4)",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Gradient of the line AB",
+     "alt": "A rising line through A(1, 2) and B(5, 4). From A the way goes 4 units to the right and 2 units up, so the gradient is 2/4."
+    },
+    {
+     "n": 2,
+     "title": "Tangent to y = 1/2 x² at P(2, 2)",
+     "alt": "The curve y = 1/2 x² from x = 0 to 4. The tangent touches it at P(2, 2) and passes through (1, 0) and (3, 4): 2 units across and 4 units up."
+    },
+    {
+     "n": 3,
+     "title": "Tangents to y = 4x − x²",
+     "alt": "A curve that rises from (0, 0) to its top at (2, 4) and falls to (4, 0). The tangent at x = 1 rises with gradient 2, the tangent at the top is level, the tangent at x = 3 falls with gradient −2."
+    }
+   ]
+  },
+  {
+   "id": "s2-maths-2-03",
+   "term": 2,
+   "week": 3,
+   "topic": "Linear Inequalities",
+   "subtopic": "Inequalities in one variable; combined inequalities",
+   "minutes": 80,
+   "covers": [
+    "Linear Inequalities"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. solve linear inequalities with brackets and fractions\n2. reverse the sign correctly when multiplying or dividing by a negative number\n3. solve combined inequalities and show the solution on a number line\n4. form and solve inequalities from daily life",
+   "materials": "A long number line on the floor or board, two small paper rings (one filled, one open)",
+   "previous_knowledge": "Students can solve simple inequalities and show them on a number line (JSS 2).",
+   "introduction": "Write 3 < 5. \"Is it true?\" Now multiply both sides by −1 and write −3 < −5. \"Still true?\" Let two students stand on the floor number line at 3 and 5 and then walk to −3 and −5. The one who stood on the right now stands on the left. \"Remember this picture; it explains the rule on which most marks are lost.\"",
+   "presentation": "Step 1: The rules. We may add, subtract, and multiply or divide by a positive number on both sides without any change. When we multiply or divide by a negative number, the sign turns round.\n2 < 6: divide by 2: 1 < 3. Divide by −2: −1 > −3.\nExample 1: 3x − 5 > 7x + 3\n3x − 7x > 3 + 5\n−4x > 8\nx < −2 (divided by −4, sign turned)\nCheck with x = −3: −14 > −18, true. With x = 0: −5 > 3, false.\n\nStep 2: Fractions. Example 2: (2x − 1)/3 − (x + 2)/4 ≤ 1\nMultiply by the LCM 12: 4(2x − 1) − 3(x + 2) ≤ 12\n8x − 4 − 3x − 6 ≤ 12\n5x ≤ 22\nx ≤ 4.4\nCommon mistake: −3 × 2 written as +6.\nAsk for the greatest whole number that fits (4).\n\nStep 3: Number line. Open ring for < and >, the number does not belong; filled ring for ≤ and ≥, it belongs. Draw the first two lines of Figure 1 for x < −2 and x ≤ 4.4. Let a student place the paper rings.\nEnd of the first period.\n\nStep 4: Three parts. Example 3: −3 ≤ 2x + 1 < 9\nSubtract 1 from all three parts: −4 ≤ 2x < 8\nDivide by 2: −2 ≤ x < 4 (third line of Figure 1)\nThe integers that satisfy it are −2, −1, 0, 1, 2, 3.\n\nStep 5: Two inequalities at the same time. Example 4: x + 3 > 1 and 5 − x ≥ 2\nFirst: x > −2\nSecond: −x ≥ −3, so x ≤ 3\nTogether: −2 < x ≤ 3. On the number line it is the piece that both rays cover.\nIf the two rays have no common piece, for example x > 5 and x < 1, there is no solution.\n\nStep 6: Everyday use. Example 5: Musa has ₦5,100. The bus costs ₦800 and an exercise book ₦350. How many books can he buy?\nLet n be the number of books.\n800 + 350n ≤ 5,100\n350n ≤ 4,300\nn ≤ 12.28...\nHe can buy at most 12 books. Ask: \"Why not round to the nearest?\" (Here it gives the same, but at 12.9 it would still be 12: the money must be enough.)\nWords: at most ≤, at least ≥, less than <, more than >.\n\nBoard summary:\nSolve an inequality like an equation, but turn the sign round when you multiply or divide by a negative number.\n3x − 5 > 7x + 3: −4x > 8, x < −2\nFractions: multiply every term by the LCM.\n(2x − 1)/3 − (x + 2)/4 ≤ 1: 5x ≤ 22, x ≤ 4.4\nNumber line: open ring for < and >, filled ring for ≤ and ≥\n−3 ≤ 2x + 1 < 9: −2 ≤ x < 4; integers −2, −1, 0, 1, 2, 3\nx > −2 and x ≤ 3 together: −2 < x ≤ 3\nAt most: ≤. At least: ≥.",
+   "evaluation": "1. Solve 5 − 2x < 11.\n2. Solve 4(x − 1) ≥ 7x + 8.\n3. Solve x/2 − x/5 ≤ 3.\n4. List the integers that satisfy −5 < 3x + 1 ≤ 10.\n5. Which ring do you draw at 7 for x ≥ 7?\n6. A lift carries at most 600 kg. How many crates of 45 kg can go with an operator of 75 kg?\nAnswers:\n1. x > −3\n2. −3x ≥ 12, x ≤ −4\n3. 5x − 2x ≤ 30, x ≤ 10\n4. −2 < x ≤ 3: −1, 0, 1, 2, 3\n5. A filled ring\n6. 75 + 45n ≤ 600, n ≤ 11.67, 11 crates",
+   "conclusion": "Ask the class to say the rule of the turned sign together, and one student to prove it with the numbers 4 and 9.",
+   "assignment": "1. Solve and show on a number line: (a) 2(3x + 1) > 4x − 6 (b) (x − 3)/2 ≥ (2x + 1)/3.\n2. Find the range of values of x for which both 2x − 3 ≤ 7 and 4 − x < 6 are true.\n3. A student has 52, 61 and 58 marks in three tests. How many marks does she need at least in the fourth test for a mean of 60 or more?\n4. Find the smallest whole number n for which 200 − 7n is less than 100.\nAnswers:\n1. (a) x > −4 (b) 3x − 9 ≥ 4x + 2, x ≤ −11\n2. −2 < x ≤ 5\n3. 171 + m ≥ 240, m ≥ 69\n4. 7n > 100, n = 15",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Three solutions on number lines",
+     "alt": "First line: open ring at −2 and an arrow to the left. Second line: filled ring at 4.4 and an arrow to the left. Third line: filled ring at −2, open ring at 4 and a thick line between them."
+    }
+   ]
+  },
+  {
+   "id": "s2-maths-2-04",
+   "term": 2,
+   "week": 4,
+   "topic": "Linear Inequalities",
+   "subtopic": "Inequalities in two variables; regions and the best point of a region",
+   "minutes": 80,
+   "covers": [
+    "Linear Inequalities"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. draw the boundary line of an inequality in two variables as a full or a broken line\n2. find the correct side with a test point and shade it\n3. show the region that satisfies several inequalities\n4. find the greatest value of a simple expression at the corners of a region",
+   "materials": "Graph paper, ruler, coloured pencils or two kinds of hatching",
+   "previous_knowledge": "Students can draw straight-line graphs and solve inequalities in one variable.",
+   "introduction": "Say: \"I have ₦400. Sweets cost ₦100 and biscuits ₦100 a packet. What can I buy?\" List the pairs: (0, 0), (1, 2), (4, 0), (2, 2) and so on. Plot them as dots. \"All possible purchases lie inside one triangle. The line through (4, 0) and (0, 4) is the border: there my money is finished.\"",
+   "presentation": "Step 1: The boundary. x + y ≤ 4. First draw the line x + y = 4 through (0, 4) and (4, 0).\n≤ or ≥: full line, the border belongs to the region\n< or >: broken line, the border does not belong\n\nStep 2: Which side? Take a test point that is not on the line; (0, 0) is easiest. 0 + 0 ≤ 4 is true, so the side with (0, 0) is right. Shade it (Figure 1, left).\nExample 2: y > 2x − 1. Broken line through (0, −1) and (2, 3). Test (0, 0): 0 > −1 is true: shade the side of the origin (Figure 1, right).\nIf the line passes through (0, 0), test another point such as (1, 0).\nCommon mistake: shading \"above\" for every > sign. For 3 − y > x that is wrong. Always test.\nAgree with the class: today we shade the wanted region. In some questions the unwanted side is shaded, so read carefully.\n\nStep 3: Practice. Students draw x ≥ 2 (upright line, right side) and 2x + 3y < 12 (broken line through (6, 0) and (0, 4), side of the origin).\nEnd of the first period.\n\nStep 4: Several inequalities. Example 3: x ≥ 0, y ≥ 0, x + y ≤ 6, 2x + y ≤ 8.\nLines: x + y = 6 through (6, 0) and (0, 6); 2x + y = 8 through (4, 0) and (0, 8).\nThe common region is a quadrilateral (Figure 2). Its corners: (0, 0), (4, 0), (0, 6) and the point where both lines meet:\n2x + y = 8 minus x + y = 6 gives x = 2, y = 4: corner (2, 4).\n\nStep 5: The best point. Tell the story: Tailor Zainab makes x shirts and y caps in a week. She has cloth for at most 6 pieces: x + y ≤ 6. A shirt takes 2 hours, a cap 1 hour, and she has 8 hours: 2x + y ≤ 8. She gains ₦3,000 on a shirt and ₦2,000 on a cap. What is best?\nGain P = 3,000x + 2,000y. The greatest value lies at a corner:\n(0, 0): 0\n(4, 0): ₦12,000\n(2, 4): 6,000 + 8,000 = ₦14,000\n(0, 6): ₦12,000\nShe should make 2 shirts and 4 caps. This method is called linear programming.\n\nStep 6: Pairs test two points inside the region, such as (1, 3) and (3, 2), and find that neither gives more than ₦14,000. (₦9,000 and ₦13,000)\n\nBoard summary:\n1. Draw the boundary line: full for ≤ and ≥, broken for < and >.\n2. Test a point, for example (0, 0).\n3. Shade the side on which the inequality is true.\nx + y ≤ 4: full line through (4, 0) and (0, 4), side of the origin\nSeveral inequalities: the common region satisfies all of them.\nx ≥ 0, y ≥ 0, x + y ≤ 6, 2x + y ≤ 8: corners (0, 0), (4, 0), (2, 4), (0, 6)\nLinear programming: the greatest or least value of an expression is found at a corner.\nP = 3,000x + 2,000y: greatest at (2, 4), ₦14,000",
+   "evaluation": "1. Is the line for y < x + 3 full or broken?\n2. Does (2, 1) satisfy 3x − 2y ≥ 5?\n3. Through which points on the axes does the line 4x + 5y = 20 pass?\n4. Write the inequality for \"the number of goats x is at least twice the number of cows y\".\n5. Find the corner where x + y = 7 and 3x + y = 15 meet.\n6. The corners of a region are (0, 0), (5, 0), (3, 4) and (0, 5). Find the greatest value of 2x + 3y.\nAnswers:\n1. Broken\n2. 6 − 2 = 4; 4 ≥ 5 is false: no\n3. (5, 0) and (0, 4)\n4. x ≥ 2y\n5. 2x = 8, x = 4, y = 3: (4, 3)\n6. 0, 10, 18, 15: the greatest is 18 at (3, 4)",
+   "conclusion": "Point to different places of Figure 2 on the board. The class answers \"all true\" or names the inequality that fails.",
+   "assignment": "1. Show on graph paper the region y ≥ 0, y ≤ x, x + y ≤ 6 and write its corners.\n2. Find the greatest value of x + 2y in this region.\n3. A farmer has at most 5 hectares for x hectares of maize and y hectares of yam. A hectare of maize needs 1 bag of fertiliser and a hectare of yam 3 bags; he has 9 bags. Write all the inequalities, draw the region and find its corners.\nAnswers:\n1. (0, 0), (6, 0), (3, 3)\n2. 0, 6, 9: the greatest is 9 at (3, 3)\n3. x ≥ 0, y ≥ 0, x + y ≤ 5, x + 3y ≤ 9; corners (0, 0), (5, 0), (3, 2), (0, 3)",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Two half-planes",
+     "alt": "Left: the side of the origin of the full line x + y = 4 is shaded. Right: the side of the origin of the broken line y = 2x − 1 is shaded."
+    },
+    {
+     "n": 2,
+     "title": "Region with four corners",
+     "alt": "The lines x + y = 6 and 2x + y = 8 with the axes enclose a shaded quadrilateral with the corners (0, 0), (4, 0), (2, 4) and (0, 6)."
+    }
+   ]
+  },
+  {
+   "id": "s2-maths-2-05",
+   "term": 2,
+   "week": 5,
+   "topic": "Algebraic Fractions",
+   "subtopic": "Simplification; the four operations",
+   "minutes": 80,
+   "covers": [
+    "Algebraic Fractions"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. reduce an algebraic fraction to its lowest terms by factorising\n2. multiply and divide algebraic fractions\n3. add and subtract algebraic fractions with a common denominator",
+   "materials": "Chalkboard, cards with numerators and denominators to be matched",
+   "previous_knowledge": "Students can factorise quadratic expressions, a difference of two squares and by grouping, and can work with ordinary fractions.",
+   "introduction": "Write 16/64 and cancel the two sixes to get 1/4. \"Right answer! Is the method right?\" Try the same with 26/65 (2/5, right again) and 13/34 (1/4, wrong: 13/34 is not 1/4). \"It was luck. We may cancel factors, never single signs. Keep this in mind for letters.\"",
+   "presentation": "Step 1: What may be cancelled. A fraction keeps its value when numerator and denominator are divided by the same factor. A factor multiplies the whole numerator or the whole denominator.\n6x/(9x²) = 2/(3x)\n(x + 6)/6 cannot be simplified: 6 is a term, not a factor. Test with x = 6: 12/6 = 2, but cancelling the 6 would give x = 6 or x + 1 = 7.\n\nStep 2: Factorise first, then cancel.\nExample 1: (x² − 9)/(x² + 5x + 6) = (x + 3)(x − 3)/[(x + 2)(x + 3)] = (x − 3)/(x + 2)\nExample 2: (a² − ab)/(a² − b²) = a(a − b)/[(a + b)(a − b)] = a/(a + b)\nExample 3: (6 − 2x)/(x² − 9). Here 3 − x = −(x − 3).\n= −2(x − 3)/[(x + 3)(x − 3)] = −2/(x + 3)\nAsk: \"What is (5 − y)/(y − 5)?\" (−1.)\n\nStep 3: Multiplying and dividing. Factorise, cancel, then multiply.\nExample 4: (x² − 4)/(x² + 3x) × (x + 3)/(x − 2)\n= (x + 2)(x − 2)/[x(x + 3)] × (x + 3)/(x − 2)\n= (x + 2)/x\nExample 5: (x² − x − 6)/(2x) ÷ (x − 3)/(4x²)\n= (x − 3)(x + 2)/(2x) × 4x²/(x − 3)\n= 2x(x + 2)\nOnly the fraction after ÷ is turned over.\nEnd of the first period.\n\nStep 4: Adding. As with 1/4 + 1/6, find the lowest common denominator.\nExample 6: 3/(x + 2) + 2/(x − 1)\n= [3(x − 1) + 2(x + 2)]/[(x + 2)(x − 1)]\n= (3x − 3 + 2x + 4)/[(x + 2)(x − 1)]\n= (5x + 1)/[(x + 2)(x − 1)]\n\nStep 5: Subtracting. Put the second numerator in brackets.\nExample 7: 5/(x − 3) − 2/(x + 1)\n= [5(x + 1) − 2(x − 3)]/[(x − 3)(x + 1)]\n= (5x + 5 − 2x + 6)/[(x − 3)(x + 1)]\n= (3x + 11)/[(x − 3)(x + 1)]\nCommon mistake: −2 × (−3) written as −6.\nExample 8: factorise the denominators before looking for the LCM.\nx/(x² − 4) − 1/(x + 2) = [x − (x − 2)]/[(x + 2)(x − 2)] = 2/[(x + 2)(x − 2)]\n\nStep 6: Check with a number. Put x = 3 into example 6: 3/5 + 2/2 = 8/5; (15 + 1)/(5 × 2) = 16/10 = 8/5. Students check example 8 with x = 3 (3/5 − 1/5 = 2/5 on both sides).\nThen groups match the cards.\n\nBoard summary:\nCancel factors only, never terms.\nFactorise first: (x² − 9)/(x² + 5x + 6) = (x − 3)/(x + 2)\n3 − x = −(x − 3), so (6 − 2x)/(x² − 9) = −2/(x + 3)\nMultiply: factorise, cancel, multiply.\nDivide: turn the second fraction over, then multiply.\nAdd or subtract: use the LCM of the denominators and put numerators in brackets.\n3/(x + 2) + 2/(x − 1) = (5x + 1)/[(x + 2)(x − 1)]\n5/(x − 3) − 2/(x + 1) = (3x + 11)/[(x − 3)(x + 1)]\nCheck with a simple value of x.",
+   "evaluation": "Simplify:\n1. (x² + 4x)/(x² − 16)\n2. (x² − 7x + 10)/(x² − 25)\n3. (4 − y)/(y² − 16)\n4. (x² − 1)/(3x) × 6x²/(x + 1)\n5. 4/(x + 1) + 1/(x − 2)\n6. 3/x − 2/(x + 5)\nAnswers:\n1. x/(x − 4)\n2. (x − 2)/(x + 5)\n3. −1/(y + 4)\n4. 2x(x − 1)\n5. (5x − 7)/[(x + 1)(x − 2)]\n6. (x + 15)/[x(x + 5)]",
+   "conclusion": "Return to 16/64. Let a student explain why the cancelling of the sixes is not allowed although the result is right.",
+   "assignment": "Simplify:\n1. (2x² + 5x − 3)/(x² + 3x)\n2. (x² − 6x + 9)/(x² − 2x) ÷ (x² − 9)/(x² − 4)\n3. 2/(x − 1) − 3/(x + 4)\n4. 1/(a − b) − 2b/(a² − b²)\nAnswers:\n1. (2x − 1)(x + 3)/[x(x + 3)] = (2x − 1)/x\n2. (x − 3)²/[x(x − 2)] × (x + 2)(x − 2)/[(x + 3)(x − 3)] = (x − 3)(x + 2)/[x(x + 3)]\n3. (11 − x)/[(x − 1)(x + 4)]\n4. (a + b − 2b)/[(a + b)(a − b)] = 1/(a + b)"
+  },
+  {
+   "id": "s2-maths-2-06",
+   "term": 2,
+   "week": 6,
+   "topic": "Algebraic Fractions",
+   "subtopic": "Undefined values, equations with fractions and word problems",
+   "minutes": 80,
+   "covers": [
+    "Algebraic Fractions"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. find the values for which an algebraic fraction is undefined or zero\n2. solve equations with algebraic fractions\n3. recognise a root that must be rejected\n4. evaluate a fraction when the ratio of two letters is given",
+   "materials": "Chalkboard, a calculator if there is one",
+   "previous_knowledge": "Students can simplify, add and subtract algebraic fractions and solve quadratic equations.",
+   "introduction": "\"Divide 12 oranges among 4, 3, 2, 1 children: 3, 4, 6, 12 each. Now divide them among 0 children.\" Let the class argue. Anyone with a calculator tries 12 ÷ 0 and shows the error message. \"Division by zero has no meaning. A fraction with x below the line may hide this trap.\"",
+   "presentation": "Step 1: Undefined and zero. A fraction is undefined when its denominator is 0. It is zero when its numerator is 0 and its denominator is not.\nExample 1: for which x is (x + 4)/(x² − 5x + 6) undefined?\nx² − 5x + 6 = 0\n(x − 2)(x − 3) = 0, x = 2 or x = 3\nIt is zero for x = −4.\nCommon mistake: setting the numerator equal to 0 when the question asks for \"undefined\".\n\nStep 2: Simple equations. Example 2: 3/(x − 2) = 5/(x + 2)\nMultiply both sides by (x − 2)(x + 2):\n3(x + 2) = 5(x − 2)\n3x + 6 = 5x − 10\nx = 8. Check: 3/6 = 5/10.\n\nStep 3: Equations that become quadratic. Example 3: 12/x − 12/(x + 1) = 1\nMultiply every term, also the 1, by x(x + 1):\n12(x + 1) − 12x = x(x + 1)\n12 = x² + x\nx² + x − 12 = 0\n(x + 4)(x − 3) = 0\nx = 3 or x = −4. Check: 4 − 3 = 1 and −3 + 4 = 1.\nEnd of the first period.\n\nStep 4: A false root. Example 4: x/(x − 3) = 3/(x − 3) + 2\nMultiply by x − 3: x = 3 + 2(x − 3)\nx = 2x − 3, x = 3\nBut for x = 3 both fractions are undefined. The equation has no solution.\nRule: note the forbidden values before you start and compare at the end.\n\nStep 5: A ratio is given. Example 5: if x/y = 3/2, find (2x + y)/(x − y).\nDivide each term by y: (2 × 3/2 + 1)/(3/2 − 1) = 4 ÷ (1/2) = 8\nOr put x = 3k, y = 2k: (6k + 2k)/(3k − 2k) = 8k/k = 8. Both ways agree.\n\nStep 6: Work together. Example 6: one pump needs 6 hours more than another to fill a tank. Together they fill it in 4 hours. How long does each need alone?\nLet the faster pump need x hours. In one hour it fills 1/x of the tank, the other one 1/(x + 6).\n1/x + 1/(x + 6) = 1/4\nMultiply by 4x(x + 6): 4(x + 6) + 4x = x(x + 6)\nx² − 2x − 24 = 0\n(x − 6)(x + 4) = 0, x = 6\nThe pumps need 6 hours and 12 hours. Check: 1/6 + 1/12 = 3/12 = 1/4.\nAsk: \"Why is it wrong to add 6 and 12, or to take their mean?\"\n\nBoard summary:\nUndefined: denominator = 0. Zero: numerator = 0 and denominator not 0.\n(x + 4)/(x² − 5x + 6) is undefined for x = 2 and x = 3 and is 0 for x = −4.\nEquations: multiply EVERY term by the LCM of the denominators, solve, compare with the forbidden values.\n3/(x − 2) = 5/(x + 2): x = 8\n12/x − 12/(x + 1) = 1: x² + x − 12 = 0, x = 3 or −4\nx/y = 3/2: put x = 3k and y = 2k\nWorking together: add the parts done in one hour.\n1/x + 1/(x + 6) = 1/4: x = 6; 6 hours and 12 hours",
+   "evaluation": "1. For which value of x is 5/(2x − 7) undefined?\n2. For which values of x is (x − 1)/(x² − 9) undefined, and for which is it zero?\n3. Solve 4/(x + 1) = 3/(x − 1).\n4. Solve 2/x + 1/3 = 1.\n5. Solve 6/x = x − 1.\n6. If a/b = 5/3, find (a − b)/(a + b).\nAnswers:\n1. 3.5\n2. Undefined for 3 and −3; zero for 1\n3. 4x − 4 = 3x + 3, x = 7\n4. 6 + x = 3x, x = 3\n5. x² − x − 6 = 0, x = 3 or −2\n6. 2/8 = 1/4",
+   "conclusion": "Let students state in one sentence what must be done first and last when solving an equation with fractions (note the forbidden values; compare the roots with them).",
+   "assignment": "1. Solve (x + 2)/(x − 1) = 3/2.\n2. Solve 1/(x − 1) + 2/(x + 1) = 1. Give the exact roots.\n3. A cyclist rides 24 km to a town and 24 km back. On the way back she is 4 km/h slower and needs half an hour more. Find her two speeds.\n4. The numerator of a fraction is 3 less than its denominator. When 1 is added to both, the fraction becomes 2/3. Find it.\nAnswers:\n1. 2x + 4 = 3x − 3, x = 7\n2. 3x − 1 = x² − 1, x² − 3x = 0, x = 0 or 3 (check: −1 + 2 = 1 and 1/2 + 1/2 = 1)\n3. 24/(v − 4) − 24/v = 1/2, v² − 4v − 192 = 0, (v − 16)(v + 12) = 0: 16 km/h and 12 km/h\n4. (d − 2)/(d + 1) = 2/3, 3d − 6 = 2d + 2, d = 8: 5/8"
+  },
+  {
+   "id": "s2-maths-2-07",
+   "term": 2,
+   "week": 7,
+   "topic": "Logical Reasoning (Revision)",
+   "subtopic": "Truth tables, equivalent statements and arguments with several steps",
+   "minutes": 80,
+   "covers": [
+    "Logical Reasoning(Revision)"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. write compound statements with the symbols ∧, ∨, ~, ⇒ and ⇔\n2. complete truth tables with up to eight lines\n3. show with a table that two statements are equivalent or that a statement is always true\n4. draw a valid conclusion from a chain of conditional statements",
+   "materials": "Cards marked T and F, chalkboard, squared paper for tables",
+   "previous_knowledge": "Students know statements, negation, \"and\", \"or\", \"if ... then\" and the converse and contrapositive (SS 1).",
+   "introduction": "Play the liar game. Write on two cards: Card A \"The sentence on card B is true.\" Card B \"7 is an even number.\" Ask which card is true. (Neither: B is false, so A is false.) Then: \"If A had said that B is false?\" (Then A is true.) \"With two cards we can think in our heads. With three we need a table.\"",
+   "presentation": "Step 1: Quick revision. p: \"It rains.\" q: \"The road is wet.\"\n~p: It does not rain.\np ∧ q: it rains and the road is wet; true only when both are true\np ∨ q: it rains or the road is wet, or both; false only when both are false\np ⇒ q: if it rains, then the road is wet; false only when p is true and q is false\np ⇔ q: p if and only if q; true when both have the same truth value\nStudents hold up T or F while you call the values of p and q.\n\nStep 2: Building a table. Two statements need 4 lines, three need 2³ = 8. Write the columns for p and q first (T T F F and T F T F), then one column for every step.\nExample 1: show that p ⇒ q and its contrapositive ~q ⇒ ~p are equivalent. Draw the empty table and fill it line by line with the class. Figure 1 is the result.\nThe two columns T F T T are the same, so the statements are equivalent. The converse q ⇒ p has T T F T: it is not equivalent.\n\nStep 3: De Morgan's rules. The negation of \"Uche sings and dances\" is \"Uche does not sing or he does not dance\".\n~(p ∧ q) is equivalent to ~p ∨ ~q\n~(p ∨ q) is equivalent to ~p ∧ ~q\nGroups prove the first with a table: both columns are F T T T.\nCommon mistake: ~p ∧ ~q as the negation of p ∧ q.\nEnd of the first period.\n\nStep 4: Always true, never true. p ∨ ~p is true in every line; such a statement is a tautology. p ∧ ~p is false in every line; it is a contradiction.\nExample 2: is (p ∧ q) ⇒ p a tautology?\np ∧ q: T F F F; p: T T F F; (p ∧ q) ⇒ p: T T T T. Yes.\n\nStep 5: The chain rule. If p ⇒ q and q ⇒ r, then p ⇒ r.\nExample 3: If the pump fails, the tank is empty. If the tank is empty, the kitchen cannot cook. Conclusion: if the pump fails, the kitchen cannot cook.\nTurn round with the contrapositive: if the kitchen can cook, the pump has not failed.\nNot allowed: \"The kitchen cannot cook, so the pump has failed.\" There may be another reason, such as no gas.\n\nStep 6: Three statements. Students write the first three columns of a table for p, q, r with 8 lines: p: 4 T, 4 F; q: T T F F twice; r: T F four times. They fill the column for p ∧ (q ∨ r).\n(Result: T T T F F F F F)\n\nBoard summary:\np ∧ q: true only when both are true\np ∨ q: false only when both are false\np ⇒ q: false only when p is T and q is F\np ⇔ q: true when p and q have the same value\nNumber of lines: 2ⁿ for n statements\np ⇒ q is equivalent to ~q ⇒ ~p (contrapositive), but not to q ⇒ p (converse).\n~(p ∧ q) is equivalent to ~p ∨ ~q; ~(p ∨ q) is equivalent to ~p ∧ ~q\nTautology: true in every line. Contradiction: false in every line.\nChain rule: from p ⇒ q and q ⇒ r follows p ⇒ r.",
+   "evaluation": "1. p is true and q is false. State the truth values of p ∧ q, p ∨ q, p ⇒ q and p ⇔ q.\n2. How many lines has a truth table for four statements?\n3. Write the negation of \"Ngozi is tall and she plays volleyball\".\n4. Write the contrapositive of \"If a triangle is equilateral, it is isosceles\".\n5. Fill the column for ~p ∨ q in the order TT, TF, FT, FF. To which statement is it equivalent?\n6. If x > 5, then x > 3. If x > 3, then x > 0. What follows for x > 5?\nAnswers:\n1. F, T, F, F\n2. 16\n3. Ngozi is not tall or she does not play volleyball.\n4. If a triangle is not isosceles, it is not equilateral.\n5. T, F, T, T; equivalent to p ⇒ q\n6. If x > 5, then x > 0.",
+   "conclusion": "Ask for one everyday example of a wrong conclusion from the converse, for instance in a rumour or an advertisement, and let the class correct it.",
+   "assignment": "1. Make a truth table and show that ~(p ∨ q) and ~p ∧ ~q are equivalent.\n2. Is (p ⇒ q) ∧ p ∧ ~q a contradiction? Show it with a table.\n3. Write in symbols: \"If the shop is open and I have money, then I buy bread.\" Use s, m and b, and write the contrapositive in words.\n4. All squares are rectangles. All rectangles are parallelograms. PQRS is not a parallelogram. What follows? Give the reason.\nAnswers:\n1. Both columns: F F F T\n2. Yes; p ⇒ q: T F T T; with p: T F F F; with ~q: F F F F\n3. (s ∧ m) ⇒ b; if I do not buy bread, then the shop is not open or I have no money\n4. PQRS is not a rectangle and not a square (contrapositive of the chain)",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Truth table of p ⇒ q and its contrapositive",
+     "alt": "A table with four lines. The columns for p ⇒ q and for ~q ⇒ ~p are both T, F, T, T."
+    }
+   ]
+  },
+  {
+   "id": "s2-maths-2-08",
+   "term": 2,
+   "week": 8,
+   "topic": "Chord Property",
+   "subtopic": "Chords and their distance from the centre of a circle",
+   "minutes": 80,
+   "covers": [
+    "Chord Property"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. state and prove that the line from the centre to the middle of a chord is perpendicular to it\n2. calculate the length of a chord, its distance from the centre and the radius\n3. use the fact that equal chords are equally far from the centre\n4. find the centre of a circle by construction",
+   "materials": "Paper circles (drawn round a tin), pair of compasses, ruler, a broken plate or paper piece with a circular edge",
+   "previous_knowledge": "Students know the parts of a circle, congruent triangles and Pythagoras' theorem.",
+   "introduction": "Give each student a paper circle whose centre is not marked. \"Find the centre without a ruler.\" Students fold the circle so that the edges meet, open it and fold again in another direction. The folds cross at the centre. \"Look at one fold and a chord that folds onto itself. What angle do they make?\" (90°, and the chord is halved.)",
+   "presentation": "Step 1: Words. Draw a circle with a chord AB that is not a diameter. The distance of a chord from the centre is always the perpendicular distance OM. The chord cuts the circle into a minor and a major segment.\n\nStep 2: The theorem. A straight line from the centre of a circle to the middle of a chord is perpendicular to the chord.\nGiven: circle with centre O, chord AB, M the midpoint of AB (Figure 1, left)\nTo prove: OM is perpendicular to AB\nConstruction: join OA and OB\nProof: OA = OB (radii); AM = MB (given); OM = OM (common side)\nSo triangles OAM and OBM are congruent (SSS), and angle OMA = angle OMB. The two angles lie on a straight line, so each is 90°.\nThe converse is also true: the perpendicular from the centre bisects the chord.\n\nStep 3: The right-angled triangle. In triangle OMA the hypotenuse is the radius: r² = d² + (half of the chord)².\nExample 1: radius 10 cm, distance 6 cm (Figure 1, right).\nAM² = 10² − 6² = 64, AM = 8 cm, chord AB = 16 cm\nExample 2: a chord of 14 cm is 24 cm from the centre.\nr² = 24² + 7² = 576 + 49 = 625, r = 25 cm\nCommon mistake: using the whole chord in place of its half.\nEnd of the first period.\n\nStep 4: Equal chords. Chords of the same length are equally far from the centre, and chords equally far from the centre have the same length, because the right-angled triangles have the same r and d. The longer the chord, the nearer it is to the centre; the longest is the diameter.\n\nStep 5: Two parallel chords. Example 3: in a circle of radius 13 cm two parallel chords are 24 cm and 10 cm long. How far are they apart?\nDistances from O: √(13² − 12²) = √25 = 5 cm and √(13² − 5²) = √144 = 12 cm\nDraw Figure 2. Chords on opposite sides of O: 5 + 12 = 17 cm. On the same side: 12 − 5 = 7 cm.\nAsk why both answers must be given (the question does not say on which side).\n\nStep 6: The broken plate. Show the piece. \"How large was the plate?\" Draw two chords on its edge and construct their perpendicular bisectors. Both pass through the centre, so the centre is where they cross (Figure 3). Each student does this with an arc drawn round a tin and measures the radius.\nSafety: use paper or wood; do not hand out broken china.\n\nBoard summary:\nThe line from the centre to the middle of a chord is perpendicular to the chord. The perpendicular from the centre bisects the chord.\nProof: OA = OB (radii), AM = MB, OM common; triangles congruent (SSS); angles at M equal, each 90°\nr² = d² + (half chord)²\nr = 10, d = 6: half chord 8, chord 16 cm\nChord 14, d = 24: r = √(576 + 49) = 25 cm\nEqual chords are equally far from the centre.\nr = 13, chords 24 and 10: distances 5 and 12; 17 cm or 7 cm apart\nThe perpendicular bisectors of two chords meet at the centre.",
+   "evaluation": "1. State the theorem about the line from the centre to the middle of a chord.\n2. A chord is 8 cm from the centre of a circle of radius 17 cm. Find its length.\n3. A chord 18 cm long is 12 cm from the centre. Find the radius.\n4. A circle has a radius of 6.5 cm and a chord 12 cm long. Find the distance of the chord from the centre.\n5. Chords PQ and RS of a circle are both 9 cm long. PQ is 4 cm from the centre. How far is RS from it?\n6. What is the longest chord of a circle of radius 5 cm?\nAnswers:\n1. It is perpendicular to the chord.\n2. √(289 − 64) = √225 = 15; 30 cm\n3. √(144 + 81) = √225 = 15 cm\n4. √(42.25 − 36) = √6.25 = 2.5 cm\n5. 4 cm\n6. The diameter, 10 cm",
+   "conclusion": "Let one student explain with the folded paper circle why the fold gives the centre and which theorem is hidden in it.",
+   "assignment": "1. A log of wood lies in water. The surface of the water is a chord 40 cm wide across the end of the log, and the radius of the log is 25 cm. How deep is the log under water if less than half of it is under water?\n2. Two parallel chords of a circle of radius 25 cm are 48 cm and 14 cm long and lie on the same side of the centre. Find the distance between them.\n3. The distance of a chord from the centre is 5 cm and the chord is 11 cm longer than the radius. Find the radius. Hint: let half of the chord be x cm.\n4. Prove that the perpendicular from the centre of a circle bisects a chord.\nAnswers:\n1. d = √(625 − 400) = 15 cm; depth 25 − 15 = 10 cm\n2. Distances 7 cm and 24 cm: 17 cm\n3. r = 2x − 11; (2x − 11)² = 25 + x²; 3x² − 44x + 96 = 0; (3x − 8)(x − 12) = 0; x = 12, r = 13 cm (x = 8/3 would make r negative)\n4. OA = OB (radii), OM common, angles at M 90°: congruent (RHS), so AM = MB",
+   "figures": [
+    {
+     "n": 1,
+     "title": "The line from the centre to the middle of a chord",
+     "alt": "Left: circle with chord AB, M in the middle, radii OA and OB and the line OM. Right: radius 10 cm, distance OM 6 cm, right angle at M."
+    },
+    {
+     "n": 2,
+     "title": "Two parallel chords in a circle of radius 13 cm",
+     "alt": "Left: the chords of 24 cm and 10 cm lie on opposite sides of the centre, 5 cm and 12 cm from it. Right: both lie on the same side."
+    },
+    {
+     "n": 3,
+     "title": "Finding the centre of a broken plate",
+     "alt": "A piece of a plate with a round edge. The perpendicular bisectors of the chords AB and CD meet at the centre."
+    }
+   ]
+  },
+  {
+   "id": "s2-maths-2-09",
+   "term": 2,
+   "week": 9,
+   "topic": "Circle Theorems",
+   "subtopic": "Angle at the centre, angle in a semicircle and angles in the same segment",
+   "minutes": 80,
+   "covers": [
+    "Circle Theorems"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. prove that the angle at the centre is twice the angle at the circumference on the same arc\n2. state the theorems on the semicircle and on angles in the same segment\n3. calculate unknown angles and give a reason for every step",
+   "materials": "Pair of compasses, protractor, ruler, a set square or the corner of a sheet of paper",
+   "previous_knowledge": "Students know isosceles triangles, the exterior angle of a triangle and the chord property.",
+   "introduction": "Let every student draw a circle, an arc AB and three points C, D and E on the other side of the circle, and measure the angles ACB, ADB and AEB. All three come out equal, within 1° or so. Then they measure angle AOB at the centre. \"Compare the two numbers. What do you notice?\" (About twice as large.) \"Measuring makes us believe; a proof makes us sure.\"",
+   "presentation": "Step 1: The words. \"The angle that arc AB subtends at C\" is the angle ACB: join both ends of the arc to C. Show it with two strings.\n\nStep 2: Theorem 1. The angle that an arc subtends at the centre is twice the angle that it subtends at any point on the remaining part of the circumference.\nConstruction: join CO and produce it to D (Figure 1).\nProof: OA = OC (radii), so angle OAC = angle OCA = x\nAngle AOD = x + x = 2x (exterior angle of triangle AOC)\nIn the same way angle OBC = angle OCB = y and angle BOD = 2y\nAngle AOB = 2x + 2y = 2(x + y) = 2 × angle ACB\nLet students give the reason for each line before you write it.\n\nStep 3: First use. Example 1: angle AOB = 130°, C on the major arc.\nAngle ACB = 130° ÷ 2 = 65° (angle at centre = 2 × angle at circumference)\nAngle OAB = (180° − 130°) ÷ 2 = 25° (triangle OAB is isosceles)\nExample 2: P lies on the minor arc AB. Now the arc opposite to P has the reflex angle 360° − 130° = 230° at the centre.\nAngle APB = 230° ÷ 2 = 115°\nCommon mistake: always halving the smaller angle at O.\nEnd of the first period.\n\nStep 4: Theorem 2. If AB is a diameter, the angle at the centre is 180°, so the angle at the circumference is 90°. The angle in a semicircle is a right angle (Figure 2, left).\nExample 3: AB is a diameter and angle BAC = 34°.\nAngle ACB = 90° (angle in a semicircle)\nAngle ABC = 180° − 90° − 34° = 56°\nCarpenters use this: push the corner of a sheet of paper against a circle; its two edges cut the circle at the ends of a diameter. Try it.\n\nStep 5: Theorem 3. Angles in the same segment are equal, because each is half of the same angle at the centre (Figure 2, right).\nExample 4: chords AC and BD cross at X. Angle CAB = 40°, angle AXB = 105°. Find angle ACD (Figure 3).\nIn triangle AXB: angle ABX = 180° − 40° − 105° = 35°\nAngle ACD = angle ABD = 35° (same segment, both on arc AD)\n\nStep 6: Pairs find angles ABD and CDB in Figure 3 and write the reasons. (35°; angle CDB = angle CAB = 40°, same segment on arc BC.)\n\nBoard summary:\n1. Angle at the centre = 2 × angle at the circumference, on the same arc.\nProof: join CO and produce it to D; angle AOD = 2x, angle BOD = 2y (exterior angles of isosceles triangles); angle AOB = 2(x + y) = 2 × angle ACB\n2. The angle in a semicircle is 90°.\n3. Angles in the same segment are equal.\nAngle AOB = 130°: angle ACB = 65°, angle OAB = 25°\nP on the minor arc: angle APB = 230° ÷ 2 = 115°\nDiameter AB, angle BAC = 34°: angle ABC = 56°\nWrite a reason in brackets after every step.",
+   "evaluation": "O is the centre of the circle. Give reasons.\n1. Angle ACB at the circumference is 48°. Find the angle AOB on the same arc.\n2. The obtuse angle AOB is 146°. Find the angle that the arc AB subtends at a point C on the major arc.\n3. PQ is a diameter and R is on the circle. Angle PQR = 27°. Find angle QPR.\n4. A, B, C and D lie on a circle. Angles ACB and ADB stand on the same arc AB. Angle ACB = 3x and angle ADB = x + 40°. Find x.\n5. Angle OAB = 35°. Find angle AOB and the angle ACB on the major arc.\n6. Angle AOB = 160° and P lies on the minor arc AB. Find angle APB.\nAnswers:\n1. 96° (angle at centre = 2 × angle at circumference)\n2. 73° (the same theorem)\n3. 63° (angle in a semicircle is 90°)\n4. 3x = x + 40°, x = 20° (angles in the same segment)\n5. 110° (isosceles triangle) and 55° (angle at centre)\n6. (360° − 160°) ÷ 2 = 100° (angle at centre, reflex angle)",
+   "conclusion": "Point to angles in the figures on the board; the class calls \"centre\", \"semicircle\" or \"same segment\". Remind students that an answer without its reason is only half an answer.",
+   "assignment": "1. AB is a diameter of a circle with centre O, and C is a point on the circle with angle AOC = 84°. Find angles ABC and BAC.\n2. A, B, C and D lie in this order on a circle; AC and BD meet at X. Angle BAC = 32° and angle ACD = 47°. Find angle BDC and angle AXD.\n3. A circle has a radius of 6.5 cm. AB is a diameter and AC = 5 cm. Find BC.\n4. Prove that angles in the same segment are equal.\nAnswers:\n1. Angle ABC = 42° (angle at centre); angle BAC = 90° − 42° = 48° (semicircle)\n2. Angle BDC = 32° (same segment); angle AXD = angle XCD + angle XDC = 47° + 32° = 79° (exterior angle of triangle XCD)\n3. Angle ACB = 90°, AB = 13 cm, BC = √(169 − 25) = 12 cm\n4. Join A and B to O. Angle ACB = 1/2 × angle AOB and angle ADB = 1/2 × angle AOB (angle at centre), so angle ACB = angle ADB.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Proof: angle at the centre = 2 × angle at the circumference",
+     "alt": "Circle with the points A, B and C on it, radii OA and OB, and CO produced to D. The angles x and y at C, the same angles at A and B, and 2x and 2y at the centre."
+    },
+    {
+     "n": 2,
+     "title": "Semicircle and same segment",
+     "alt": "Left: AB is a diameter and the angle at C is a right angle. Right: the angles at C and D on the same arc AB are both x."
+    },
+    {
+     "n": 3,
+     "title": "Two chords that cross at X",
+     "alt": "Points A, B, C and D on a circle. The chords AC and BD cross at X. Angle CAB is 40°, angle AXB is 105°, the angle ACD is asked for."
+    }
+   ]
+  },
+  {
+   "id": "s2-maths-2-10",
+   "term": 2,
+   "week": 10,
+   "topic": "Circle Theorems",
+   "subtopic": "Cyclic quadrilaterals",
+   "minutes": 80,
+   "covers": [
+    "Circle Theorems"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. define a cyclic quadrilateral\n2. prove that its opposite angles add up to 180°\n3. use the exterior angle of a cyclic quadrilateral\n4. solve problems that join several circle theorems",
+   "materials": "Pair of compasses, protractor, scissors, paper circles",
+   "previous_knowledge": "Students know the theorems on the angle at the centre, the semicircle and the same segment.",
+   "introduction": "Each student draws any quadrilateral with its four corners on a circle, cuts it out and tears off two opposite corners. Put side by side on a ruler, they form a straight line. \"Try it with the other pair. Now try with a quadrilateral that does not fit into a circle, such as a slanting parallelogram.\" It fails.",
+   "presentation": "Step 1: Definition. A cyclic quadrilateral has all four vertices on one circle. Show one with a vertex at the centre and ask whether it is cyclic (no).\n\nStep 2: Theorem. The opposite angles of a cyclic quadrilateral are supplementary: they add up to 180° (Figure 1).\nProof: join OB and OD. Let angle A = x and angle C = y.\nAngle BOD on one side = 2x and on the other side = 2y (angle at centre = 2 × angle at circumference)\n2x + 2y = 360° (angles at a point)\nx + y = 180°\nIn the same way angle B + angle D = 180°.\nConverse: if two opposite angles of a quadrilateral add up to 180°, a circle passes through all four vertices.\n\nStep 3: Exterior angle. Produce AB to E (Figure 2). Angle CBE + angle ABC = 180° (straight line) and angle ADC + angle ABC = 180°. So angle CBE = angle ADC.\nThe exterior angle of a cyclic quadrilateral equals the interior opposite angle.\nExample 1: angle CBE = 72°. Then angle ADC = 72° and angle ABC = 108°.\nEnd of the first period.\n\nStep 4: Algebra. Example 2: in the cyclic quadrilateral PQRS angle P = 2x + 10° and angle R = 3x − 20°. Find both.\n2x + 10 + 3x − 20 = 180 (opposite angles)\n5x = 190, x = 38\nAngle P = 86°, angle R = 94°\nIf angle Q : angle S = 4 : 5, then 9 parts = 180°, one part = 20°, angle Q = 80° and angle S = 100°.\nCommon mistake: adding neighbouring angles in place of opposite ones.\n\nStep 5: Several theorems. Example 3 (Figure 3): AB is a diameter, ABCD is cyclic, angle BAC = 28° and AD = DC.\nAngle ACB = 90° (angle in a semicircle)\nAngle ABC = 180° − 90° − 28° = 62°\nAngle ADC = 180° − 62° = 118° (opposite angles of a cyclic quadrilateral)\nAngle DAC = (180° − 118°) ÷ 2 = 31° (AD = DC, isosceles triangle)\nAngle DAB = 31° + 28° = 59°\nAsk at every line: \"Which theorem? Which points lie on the circle?\"\n\nStep 6: Which quadrilaterals can be cyclic? Let groups decide: every rectangle (90° + 90°), every isosceles trapezium; a parallelogram or a rhombus only when its angles are right angles, because its opposite angles are equal and each would have to be 90°.\n\nBoard summary:\nCyclic quadrilateral: all four vertices lie on one circle.\nOpposite angles add up to 180°.\nProof: angles 2x and 2y at the centre fill 360°, so x + y = 180°\nExterior angle = interior opposite angle\n(2x + 10) + (3x − 20) = 180: x = 38, angles 86° and 94°\nDiameter AB, angle BAC = 28°, AD = DC: angle ACB = 90°, angle ABC = 62°, angle ADC = 118°, angle DAC = 31°\nIf opposite angles add up to 180°, the quadrilateral is cyclic.\nRectangles and isosceles trapeziums are cyclic; a parallelogram only if it is a rectangle.",
+   "evaluation": "1. What is a cyclic quadrilateral?\n2. In a cyclic quadrilateral ABCD angle A = 75° and angle B = 98°. Find angles C and D.\n3. Side PQ of a cyclic quadrilateral PQRS is produced to T. Angle RQT = 81°. Find angle PSR.\n4. Opposite angles of a cyclic quadrilateral are 4x and 5x. Find x.\n5. ABCD is cyclic and O is the centre. The obtuse angle BOD is 140° and A lies on the major arc BD. Find angles A and C.\n6. Can a rhombus with an angle of 70° be cyclic? Give a reason.\nAnswers:\n1. A quadrilateral with all four vertices on one circle\n2. C = 105°, D = 82°\n3. 81°\n4. 9x = 180°, x = 20°\n5. A = 70°, C = 110°\n6. No; its opposite angles are 70° and 70°, together 140°",
+   "conclusion": "List all the circle theorems learnt so far on the board, each with a tiny sketch drawn by a different student. There are now five: chord, centre, semicircle, same segment, cyclic quadrilateral.",
+   "assignment": "1. In a cyclic quadrilateral ABCD angle A = 3y, angle B = 2y + 20° and angle C = 2y. Find the four angles.\n2. ABCD is a cyclic quadrilateral, AB is parallel to DC and angle A = 68°. Find the other angles. What kind of quadrilateral is it?\n3. ABCD is cyclic with AB = AD and angle BCD = 100°. Find angles BAD and ABD.\n4. Two circles cut each other at P and Q. A line through P meets them at A and B, a line through Q meets them at C and D (A and C on the first circle, B and D on the second). Prove that AC is parallel to BD. Hint: join PQ and use exterior angles.\nAnswers:\n1. 5y = 180°, y = 36°: A = 108°, B = 92°, C = 72°, D = 88°\n2. D = 112° (co-interior angles), C = 112°, B = 68°; an isosceles trapezium\n3. Angle BAD = 80°; angle ABD = (180° − 80°) ÷ 2 = 50°\n4. Angle PAC + angle PQC = 180° (ACQP is cyclic) and angle PQC = angle PBD (exterior angle of the cyclic quadrilateral PQDB), so angle PAC + angle PBD = 180°; these are co-interior angles, so AC is parallel to BD.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Proof: opposite angles of a cyclic quadrilateral",
+     "alt": "ABCD with all vertices on a circle with centre O. Angle x at A, angle y at C; the radii OB and OD make the angles 2x and 2y at the centre."
+    },
+    {
+     "n": 2,
+     "title": "Exterior angle of a cyclic quadrilateral",
+     "alt": "Side AB of the cyclic quadrilateral ABCD is produced to E. The exterior angle CBE and the opposite interior angle ADC are both 72°."
+    },
+    {
+     "n": 3,
+     "title": "Four points and a diameter",
+     "alt": "AB is a diameter, C and D lie on the same half of the circle. Angle BAC is 28°, angle ACB is a right angle and AD = DC."
+    }
+   ]
+  },
+  {
+   "id": "s2-maths-3-01",
+   "term": 3,
+   "week": 1,
+   "topic": "Circle Theorems",
+   "subtopic": "Tangents to a circle and the angle in the alternate segment",
+   "minutes": 80,
+   "covers": [
+    "Circle Theorems"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. state the properties of a tangent and of two tangents from one point\n2. prove the alternate segment theorem for an acute angle\n3. calculate lengths and angles in figures with tangents",
+   "materials": "A tin or a bicycle rim, a straight stick or ruler, pair of compasses, protractor",
+   "previous_knowledge": "Students know five circle theorems and Pythagoras' theorem.",
+   "introduction": "Roll a tin along the table. \"In how many points does the table touch the round rim?\" (One.) Hold a stick from the centre of the lid to that point. \"What angle does it make with the table?\" Ask why the spoke of a bicycle that points straight down is always square to the level road.",
+   "presentation": "Step 1: The tangent. A tangent touches a circle at exactly one point, the point of contact. A line that cuts it twice is a secant.\nTheorem 1: the radius to the point of contact is perpendicular to the tangent.\nReason: every other point of the tangent lies outside the circle, farther from O than the radius; the shortest way from a point to a line is the perpendicular.\nExample 1: PT is a tangent, OT = 5 cm, OP = 13 cm. Angle OTP = 90°.\nPT = √(13² − 5²) = √144 = 12 cm\n\nStep 2: Two tangents. From a point P outside the circle two tangents PA and PB can be drawn (Figure 1).\nTheorem 2: they have the same length, and OP bisects the angles APB and AOB.\nProof: angles at A and B are 90°, OA = OB (radii), OP is common, so triangles OAP and OBP are congruent (RHS).\n\nStep 3: Example 2: angle APB = 50°. Find angles AOB and PAB.\nIn the quadrilateral OAPB: angle AOB = 360° − 90° − 90° − 50° = 130°\nPA = PB, so angle PAB = (180° − 50°) ÷ 2 = 65°\nCommon mistake: treating the angle at P as the angle at the centre.\nEnd of the first period.\n\nStep 4: The alternate segment. Theorem 3: the angle between a tangent and a chord through the point of contact equals the angle in the alternate (opposite) segment. In Figure 2 angle TAB = angle ACB.\nProof: draw the diameter AD and join DB.\nAngle ABD = 90° (angle in a semicircle), so angle ADB = 90° − angle DAB\nAngle TAD = 90° (radius and tangent), so angle TAB = 90° − angle DAB\nSo angle TAB = angle ADB = angle ACB (same segment)\n\nStep 5: Example 3 (Figure 3): SAT is a tangent at A, angle TAB = 55° and AB = AC. Find the angles of triangle ABC.\nAngle ACB = 55° (alternate segment)\nAngle ABC = 55° (AB = AC)\nAngle BAC = 180° − 110° = 70°\nAngle SAC = 180° − 55° − 70° = 55°. Compare with angle ABC: the theorem holds on the other side as well.\n\nStep 6: Practice. Each student draws a circle, a tangent and a chord, measures the angle between them and an angle in the alternate segment, and compares. Then the class makes a list of the sentences that count as reasons.\n\nBoard summary:\nTangent: touches the circle at one point.\n1. Radius to the point of contact is perpendicular to the tangent.\nOT = 5, OP = 13: PT = √(169 − 25) = 12 cm\n2. Tangents from one point are equal: PA = PB; OP bisects angle APB and angle AOB.\nAngle APB = 50°: angle AOB = 130°, angle PAB = 65°\n3. The angle between tangent and chord = the angle in the alternate segment.\nTangent SAT, angle TAB = 55°, AB = AC: angle ACB = angle ABC = 55°, angle BAC = 70°\nReasons to write: (radius and tangent), (tangents from one point), (alternate segment)",
+   "evaluation": "1. PT is a tangent to a circle with centre O and touches it at T. State angle OTP.\n2. The radius of a circle is 8 cm. P is 17 cm from the centre. Find the length of the tangent from P.\n3. PA and PB are tangents, angle AOB = 116°. Find angle APB.\n4. PA and PB are tangents and angle PAB = 70°. Find angle APB.\n5. TA is a tangent at A, AB a chord, angle TAB = 48°. C lies in the alternate segment. Find angle ACB.\n6. In number 5, AC is a diameter. Find angle BAC.\nAnswers:\n1. 90°\n2. √(289 − 64) = 15 cm\n3. 360° − 180° − 116° = 64°\n4. PA = PB: 180° − 140° = 40°\n5. 48° (alternate segment)\n6. 90° − 48° = 42° (radius and tangent; or angle ABC = 90°)",
+   "conclusion": "Ask: \"I see a tangent in a question. Which three things should I look for?\" (A right angle at a radius, two equal tangents, an angle in the alternate segment.)",
+   "assignment": "1. Two circles with the same centre have radii 5 cm and 13 cm. A chord of the larger circle touches the smaller one. Find its length.\n2. PA and PB are tangents to a circle with centre O. C lies on the major arc AB and angle ACB = 58°. Find angles AOB, APB and OAB.\n3. The sides of triangle XYZ touch a circle at P (on XY), Q (on YZ) and R (on ZX). XP = 4 cm, YQ = 5 cm and ZR = 6 cm. Find the perimeter of the triangle.\n4. SAT is a tangent at A. B and C lie on the circle. Angle TAB = 62° and angle ABC = 71°. Find angles ACB, BAC and SAC.\nAnswers:\n1. Half chord √(169 − 25) = 12 cm; 24 cm\n2. 116°, 64°, (180° − 116°) ÷ 2 = 32°\n3. 2 × (4 + 5 + 6) = 30 cm\n4. 62° (alternate segment), 180° − 71° − 62° = 47°, 71° (alternate segment)",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Two tangents from a point P",
+     "alt": "Circle with centre O and tangents PA and PB. The angles at A and B are right angles, PA = PB, and OP halves the angles: 25° and 25° at P, 65° and 65° at O."
+    },
+    {
+     "n": 2,
+     "title": "Proof of the alternate segment theorem",
+     "alt": "SAT is a tangent at A, AB a chord, C a point in the alternate segment and AD a diameter. The angles TAB, ADB and ACB are equal, here 55°."
+    },
+    {
+     "n": 3,
+     "title": "Tangent SAT and triangle ABC",
+     "alt": "Triangle ABC in a circle with AB = AC. The tangent SAT touches at A and angle TAB is 55°."
+    }
+   ]
+  },
+  {
+   "id": "s2-maths-3-02",
+   "term": 3,
+   "week": 2,
+   "topic": "Trigonometry",
+   "subtopic": "The sine rule",
+   "minutes": 80,
+   "covers": [
+    "Trigonometry"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. find the sine and cosine of an obtuse angle from tables\n2. derive the sine rule\n3. use the sine rule to find a side or an angle of a triangle without a right angle\n4. recognise when two triangles are possible",
+   "materials": "Four-figure tables or calculators, protractor, ruler, a tape for the introduction",
+   "previous_knowledge": "Students can use sine, cosine and tangent in right-angled triangles and know the signs in the four quadrants (SS 1).",
+   "introduction": "\"How wide is a river that nobody can cross?\" Mark two points A and B on the floor as places on this bank and a chair C as a tree on the other bank. \"On our own bank we can measure AB and the angles at A and B, without wet feet. The triangle has no right angle. Today's rule gives us AC.\"",
+   "presentation": "Step 1: Obtuse angles. For an angle between 90° and 180°:\nsin θ = sin (180° − θ) and cos θ = −cos (180° − θ)\nsin 130° = sin 50° = 0.7660; cos 130° = −cos 50° = −0.6428\n\nStep 2: The rule. In any triangle ABC side a lies opposite angle A, b opposite B, c opposite C. Draw Figure 1 with the height h from C to AB.\nIn the left triangle: h = b sin A\nIn the right triangle: h = a sin B\nSo b sin A = a sin B, and a/sin A = b/sin B. With another height we get the third part:\na/sin A = b/sin B = c/sin C\nSay: \"Every side belongs to the sine of the angle opposite to it.\" The rule can be used when a side and its opposite angle are known, and one more part.\n\nStep 3: Finding a side. Example 1: A = 40°, B = 75°, a = 8 cm. Find b.\nb/sin 75° = 8/sin 40°\nb = 8 × 0.9659 ÷ 0.6428 = 12.0 cm\nCheck: the larger angle has the longer side.\nCommon mistake: pairing a side with the angle beside it.\nEnd of the first period.\n\nStep 4: The river. Example 2: AB = 60 m, A = 65°, B = 50° (Figure 2). Find AC.\nAC lies opposite B. Opposite AB lies C = 180° − 65° − 50° = 65°.\nAC = 60 × sin 50° ÷ sin 65° = 60 × 0.7660 ÷ 0.9063 = 50.7 m\nThe width of the river is the height from C to AB: 50.7 × sin 65° = 46.0 m.\n\nStep 5: Finding an angle. Turn the rule over: sin A/a = sin B/b.\nExample 3: a = 7 cm, b = 9 cm, B = 70°. Find A.\nsin A = 7 × sin 70° ÷ 9 = 7 × 0.9397 ÷ 9 = 0.7309\nA = 47.0° (133.0° is impossible: 133° + 70° is more than 180°)\n\nStep 6: Two triangles. Example 4: A = 30°, a = 6 cm, b = 10 cm.\nsin B = 10 × 0.5 ÷ 6 = 0.8333\nB = 56.4° or 180° − 56.4° = 123.6°\nBoth are possible (30° + 123.6° = 153.6° is less than 180°). Figure 3 shows the two places of B. This happens only when the given angle lies opposite the shorter of the two given sides.\n\nBoard summary:\nsin θ = sin (180° − θ); cos θ = −cos (180° − θ)\nSine rule: a/sin A = b/sin B = c/sin C\nUse it when one side and its opposite angle are known.\nA = 40°, B = 75°, a = 8: b = 8 sin 75° ÷ sin 40° = 12.0 cm\nRiver: C = 65°, AC = 60 sin 50° ÷ sin 65° = 50.7 m\nAngle: sin A = 7 sin 70° ÷ 9 = 0.7309, A = 47.0°\nTwo angles can have the same sine: θ and 180° − θ. Test whether the sum of the angles stays below 180°.",
+   "evaluation": "Give lengths to 3 significant figures and angles to 1 decimal place.\n1. Write sin 145° as the sine of an acute angle.\n2. Triangle ABC: B = 48°, C = 62°, c = 10 cm. Find b.\n3. Triangle ABC: a = 12 cm, A = 100°, B = 35°. Find b.\n4. Triangle PQR: P = 80°, p = 9 cm, q = 6 cm. Find Q.\n5. Triangle ABC: A = 42°, B = 110°, a = 9 cm. Find C.\n6. Two angles of a triangle are 50° and 60° and the side between them is 10 cm. Why must you first find the third angle before you use the sine rule?\nAnswers:\n1. sin 35°\n2. 10 sin 48° ÷ sin 62° = 8.42 cm\n3. 12 sin 35° ÷ sin 100° = 6.99 cm\n4. sin Q = 6 sin 80° ÷ 9 = 0.6565, Q = 41.0°\n5. 28°\n6. The given side lies opposite the third angle, and the rule needs a side with its opposite angle.",
+   "conclusion": "Let a student read the triangle on the board aloud: \"side a belongs to angle A\" and so on, and state what must be known before the rule can start.",
+   "assignment": "Give answers to 3 significant figures or 1 decimal place of a degree.\n1. Triangle ABC: A = 54°, B = 67°, a = 11 cm. Find b and c.\n2. Triangle XYZ: x = 5 cm, y = 7 cm, Y = 95°. Find X and Z.\n3. From two points P and Q, 80 m apart on a straight road, the angles between the road and a mast M are QPM = 58° and PQM = 73°. Find PM.\n4. Triangle ABC: A = 35°, a = 7 cm, b = 11 cm. Find the two possible values of B.\nAnswers:\n1. b = 12.5 cm; C = 59°, c = 11.7 cm\n2. sin X = 5 sin 95° ÷ 7 = 0.7116, X = 45.4°, Z = 39.6°\n3. M = 49°, PM = 80 sin 73° ÷ sin 49° = 101 m\n4. sin B = 11 sin 35° ÷ 7 = 0.9013, B = 64.3° or 115.7°",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Triangle ABC with the height h",
+     "alt": "Side a lies opposite angle A, b opposite B, c opposite C. The height h from C to AB makes two right-angled triangles."
+    },
+    {
+     "n": 2,
+     "title": "Width of a river",
+     "alt": "A and B are 60 m apart on one bank, C is a tree on the other bank. The angles at A and B are 65° and 50°. The broken line is the width of the river."
+    },
+    {
+     "n": 3,
+     "title": "Two triangles with A = 30°, a = 6 cm, b = 10 cm",
+     "alt": "From C an arc with radius 6 cm cuts the line from A at two points B₁ and B₂. Both triangles have the given angle and sides."
+    }
+   ]
+  },
+  {
+   "id": "s2-maths-3-03",
+   "term": 3,
+   "week": 3,
+   "topic": "Trigonometry",
+   "subtopic": "The cosine rule; area of a triangle with 1/2 ab sin C",
+   "minutes": 80,
+   "covers": [
+    "Trigonometry"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. derive the cosine rule\n2. find the third side of a triangle from two sides and the angle between them\n3. find an angle when three sides are known\n4. calculate the area of a triangle from two sides and the angle between them",
+   "materials": "Two strips of cardboard joined with a pin, thread, tables or calculators",
+   "previous_knowledge": "Students know the sine rule, Pythagoras' theorem and cosines of obtuse angles.",
+   "introduction": "Hold up two strips joined with a pin, 5 dm and 3 dm long, and stretch a thread between the free ends. Open and close the strips. \"The strips keep their lengths. What changes the length of the thread?\" (The angle.) \"At 90° Pythagoras gives the thread. What gives it at 60° or at 120°?\"",
+   "presentation": "Step 1: Why a new rule? Triangle: b = 7, c = 5, A = 60°. Try the sine rule: no side is known together with its opposite angle. It cannot start.\n\nStep 2: Derivation. Draw Figure 1: height h from C to AB with foot D, AD = x, DB = c − x.\nRight triangle: a² = h² + (c − x)² = h² + c² − 2cx + x²\nLeft triangle: h² + x² = b², and x = b cos A\nSo a² = b² + c² − 2bc cos A\nIn the same way b² = a² + c² − 2ac cos B and c² = a² + b² − 2ab cos C.\nSay: \"Pythagoras with a correction.\" For A = 90° the cosine is 0 and only b² + c² remains.\n\nStep 3: Finding a side. Example 1: b = 7 cm, c = 5 cm, A = 60°.\na² = 49 + 25 − 2 × 7 × 5 × 0.5 = 74 − 35 = 39\na = 6.24 cm\nExample 2: the same sides, A = 120°, cos 120° = −0.5\na² = 74 + 35 = 109, a = 10.4 cm\nCommon mistake: 74 − 70 = 4 and then 4 × cos A. Multiply first, then subtract.\nEnd of the first period.\n\nStep 4: Finding an angle. Make the cosine the subject:\ncos A = (b² + c² − a²)/2bc\nExample 3: the sides of a triangle are 4 cm, 5 cm and 8 cm. Find the largest angle (Figure 2).\nIt lies opposite the longest side:\ncos θ = (4² + 5² − 8²)/(2 × 4 × 5) = −23/40 = −0.575\nA negative cosine means an obtuse angle: θ = 180° − 54.9° = 125.1°\n\nStep 5: Area. The height on the side b is a sin C, so\nArea = 1/2 × ab sin C (two sides and the angle between them)\nExample 4: sides 7 cm and 5 cm with 60° between them:\nArea = 1/2 × 7 × 5 × 0.8660 = 15.2 cm²\n\nStep 6: Which rule? Call out known parts; the class answers \"sine\" or \"cosine\".\nTwo angles and a side: sine\nTwo sides and the angle between them: cosine\nThree sides: cosine\nTwo sides and an angle that is not between them: sine\nA right angle: neither, use SOH CAH TOA.\nAfter one use of the cosine rule we often go on with the sine rule. Example 1: sin B = 7 × sin 60° ÷ 6.24 = 0.9715, B = 76.3° (rounded lengths give rounded angles).\n\nBoard summary:\nCosine rule: a² = b² + c² − 2bc cos A\ncos A = (b² + c² − a²)/2bc\nb = 7, c = 5, A = 60°: a² = 74 − 35 = 39, a = 6.24 cm\nA = 120°: a² = 74 + 35 = 109, a = 10.4 cm\nSides 4, 5, 8: cos θ = −0.575, θ = 125.1°, opposite the longest side\nNegative cosine: obtuse angle\nArea of a triangle = 1/2 ab sin C\nThree sides, or two sides and the angle between them: cosine rule\nSide and opposite angle known: sine rule",
+   "evaluation": "Give lengths and areas to 3 significant figures and angles to 1 decimal place.\n1. Write the cosine rule for the side c.\n2. Triangle ABC: a = 6 cm, b = 9 cm, C = 50°. Find c.\n3. A triangle has sides 6 cm, 7 cm and 10 cm. Find the angle opposite the side of 10 cm.\n4. Triangle PQR: p = 8 cm, q = 11 cm, R = 115°. Find r.\n5. Find the area of a triangle with sides 12 cm and 9 cm and the angle 40° between them.\n6. Which rule do you use first if A = 50°, B = 60° and a = 7 cm?\nAnswers:\n1. c² = a² + b² − 2ab cos C\n2. c² = 117 − 108 × 0.6428 = 47.58, c = 6.90 cm\n3. cos θ = (36 + 49 − 100)/84 = −0.1786, θ = 100.3°\n4. r² = 185 + 176 × 0.4226 = 259.4, r = 16.1 cm\n5. 54 × 0.6428 = 34.7 cm²\n6. The sine rule",
+   "conclusion": "Open the strips of the introduction to about 60° and 120° again and compare the thread with examples 1 and 2: the same two sides (5 and 7), the thread short and long.",
+   "assignment": "1. Triangle ABC: b = 12 cm, c = 9 cm, A = 70°. Find a.\n2. The sides of a triangular plot are 9 m, 10 m and 13 m. Find its largest angle and its area.\n3. The sides of a parallelogram are 6 cm and 10 cm and one angle is 60°. Find the lengths of both diagonals.\n4. Two lorries leave a junction on straight roads that make an angle of 75°. After one hour one has gone 30 km and the other 40 km. How far apart are they?\nAnswers:\n1. a² = 225 − 216 × 0.3420 = 151.1, a = 12.3 cm\n2. cos θ = (81 + 100 − 169)/180 = 0.0667, θ = 86.2°; area = 1/2 × 9 × 10 × sin 86.2° = 44.9 m²\n3. d² = 136 − 60 = 76, d = 8.72 cm; e² = 136 + 60 = 196, e = 14 cm\n4. d² = 2,500 − 2,400 × 0.2588 = 1,879, d = 43.3 km",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Deriving the cosine rule",
+     "alt": "Triangle ABC with the height h from C to D on AB. AD = x and DB = c − x; the sides opposite A and B are a and b."
+    },
+    {
+     "n": 2,
+     "title": "Triangle with sides 4 cm, 5 cm and 8 cm",
+     "alt": "A flat triangle PQR in true proportion. The angle θ opposite the side of 8 cm is obtuse, 125.1°."
+    }
+   ]
+  },
+  {
+   "id": "s2-maths-3-04",
+   "term": 3,
+   "week": 4,
+   "topic": "Bearings",
+   "subtopic": "Bearings and distances with the sine and cosine rules",
+   "minutes": 80,
+   "covers": [
+    "Bearings"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. write and draw three-figure bearings and find a back bearing\n2. calculate distances and bearings in journeys with a right angle\n3. use the cosine and sine rules in journeys without a right angle",
+   "materials": "Protractor, ruler, a compass or the sun to find north, a paper arrow for north, tables or calculators",
+   "previous_knowledge": "Students know simple bearings (JSS 2), Pythagoras' theorem, the sine rule and the cosine rule.",
+   "introduction": "Fix a paper arrow for north on the wall. A volunteer stands in the middle with closed eyes and turns as the class says: \"Face north. Turn 090°. Turn to 180°. Now to 225°.\" (East, south, south-west.) \"A pilot, a fisherman and a surveyor all use this language. Two numbers, a bearing and a distance, fix every place.\"",
+   "presentation": "Step 1: Three-figure bearings. A bearing is the angle from north, clockwise, written with three figures: 060°, 125°, 270°. The bearing \"of B from A\" is measured at A: put the north line at the place after the word \"from\".\nS 40° E means: from south 40° towards east, that is 180° − 40° = 140°. N 30° W is 360° − 30° = 330°.\n\nStep 2: Back bearing. If the bearing of B from A is 060°, the bearing of A from B is 060° + 180° = 240°. Rule: below 180° add 180°, otherwise subtract 180°. Ask for the back bearing of 310° (130°).\n\nStep 3: A journey with a right angle. Example 1: Amina rides 8 km from A on a bearing of 060° to B, then 6 km on 150° to C. Draw Figure 1.\nAt B: the direction back to A is 240°, the direction to C is 150°. Angle ABC = 240° − 150° = 90°.\nAC = √(8² + 6²) = 10 km\ntan BAC = 6/8 = 0.75, angle BAC = 36.9°\nBearing of C from A = 60° + 36.9° = 096.9°\nEnd of the first period.\n\nStep 4: Without a right angle. Example 2: a boat goes 10 km from P on a bearing of 050° to Q, then 7 km on 120° to R (Figure 2). Find the distance and the bearing of R from P.\nBack bearing at Q: 230°. Angle PQR = 230° − 120° = 110°\nCosine rule: PR² = 10² + 7² − 2 × 10 × 7 × cos 110°\n= 149 + 140 × 0.3420 = 196.9\nPR = 14.0 km\nSine rule: sin QPR = 7 × sin 110° ÷ 14.03 = 0.4688, angle QPR = 28.0°\nBearing of R from P = 50° + 28° = 078°\nCommon mistake: using 120° − 50° = 70° as the angle of the triangle. That is the angle by which the boat turns.\n\nStep 5: How far north, how far east? For a journey of d km on the bearing θ: north d cos θ, east d sin θ.\nExample 1: from A to B: north 8 cos 60° = 4 km, east 8 sin 60° = 6.93 km.\nA negative result means south or west: for 6 km on 150°, north = 6 cos 150° = −5.20 km, that is 5.20 km south.\n\nStep 6: Scale drawing as a check. Groups draw example 2 with 1 cm for 1 km, measure PR and the bearing and compare with the calculation. A difference of 2 mm or 2° is acceptable.\n\nBoard summary:\nBearing: angle from north, clockwise, three figures.\n\"Of B from A\": north line at A.\nBack bearing: + 180° or − 180°\nS 40° E = 140°; N 30° W = 330°\nSteps: sketch with a north line at every point; find the angle of the triangle with the back bearing; choose the rule; add to get the bearing.\n8 km on 060°, 6 km on 150°: angle ABC = 90°, AC = 10 km, bearing 096.9°\n10 km on 050°, 7 km on 120°: angle PQR = 110°, PR = 14.0 km, bearing 078°\nNorth part d cos θ, east part d sin θ",
+   "evaluation": "1. Write N 25° E, S 70° W and south-east as three-figure bearings.\n2. The bearing of a mast from a house is 205°. What is the bearing of the house from the mast?\n3. A man walks 5 km due east and then 12 km due south. How far is he from the start, and on what bearing?\n4. A ship sails 9 km on 040° and then 9 km on 100°. Find the angle of the triangle at the turning point and the distance from the start.\n5. A plane flies 200 km on a bearing of 120°. How far south and how far east is it from its start?\nAnswers:\n1. 025°, 250°, 135°\n2. 025°\n3. 13 km; tan θ = 12/5, θ = 67.4°, bearing 90° + 67.4° = 157.4°\n4. 220° − 100° = 120°; d² = 81 + 81 + 81 = 243, d = 15.6 km\n5. 100 km south, 173 km east",
+   "conclusion": "Say three bearings; students point with a stretched arm from their seats, with the paper arrow as north. Then they give the back bearing by pointing the other way.",
+   "assignment": "1. From a harbour H a boat A lies 15 km away on 070° and a boat B lies 20 km away on 160°. Find the distance AB and the bearing of B from A.\n2. A hunter's camp C is 6 km from a village V on 035°. A spring S is 9 km from V on 095°. Find CS.\n3. In number 2, find the bearing of S from C to the nearest degree.\n4. Make a sketch of your way from home to school with two or three bearings estimated from the position of the sunrise.\nAnswers:\n1. Angle AHB = 90°; AB = 25 km; angle HAB = 53.1°; bearing of B from A = 250° − 53.1° = 196.9°\n2. Angle CVS = 60°; CS² = 36 + 81 − 54 = 63, CS = 7.94 km\n3. cos VCS = (36 + 63 − 81)/(2 × 6 × 7.94) = 0.1889, angle VCS = 79.1°; bearing = 215° − 79.1° = 135.9°, about 136°\n4. Answers vary; east is roughly where the sun rises.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "8 km on 060°, then 6 km on 150°",
+     "alt": "From A an arrow 8 km on the bearing 060° to B, from B an arrow 6 km on 150° to C. The broken line AC closes the triangle; there is a right angle at B."
+    },
+    {
+     "n": 2,
+     "title": "10 km on 050°, then 7 km on 120°",
+     "alt": "From P an arrow 10 km on the bearing 050° to Q, from Q an arrow 7 km on 120° to R. The angle PQR of the triangle is 110°."
+    }
+   ]
+  },
+  {
+   "id": "s2-maths-3-05",
+   "term": 3,
+   "week": 5,
+   "topic": "Measures of Central Tendency and Histograms",
+   "subtopic": "Frequency tables, assumed mean, combined mean; histograms with equal and unequal classes",
+   "minutes": 80,
+   "covers": [
+    "Measures of Central Tendency",
+    "Histograms of Grouped Data(Revision)"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. find the mean, median and mode from a frequency table\n2. calculate a mean with an assumed mean and the mean of two groups together\n3. draw a histogram with unequal classes\n4. choose the average that suits a situation",
+   "materials": "Graph paper, ruler, a small tin with number slips, chalkboard",
+   "previous_knowledge": "Students know mean, median and mode (JSS 3) and can group data and draw a histogram with equal classes (SS 1).",
+   "introduction": "Write the daily pay of five workers in a small shop: ₦4,000, ₦4,000, ₦5,000, ₦6,000 and the owner's ₦31,000. \"The owner says: our average pay is ₦10,000. Is he lying?\" Let students work out the mean (10,000), the median (5,000) and the mode (4,000). \"He is not lying, but he chose the average that sounds best.\"",
+   "presentation": "Step 1: Averages from a frequency table. Goals per match in 25 matches:\nGoals x: 0, 1, 2, 3, 4\nMatches f: 4, 7, 8, 4, 2\nfx: 0, 7, 16, 12, 8\nSum of f = 25, sum of fx = 43\nMean = 43/25 = 1.72 goals\nMode = 2 (highest frequency)\nMedian: the (25 + 1)/2 = 13th value. Counting up: 4, 11, 19. The 13th is a 2, so the median is 2.\nCommon mistakes: dividing by 5 (the number of rows), and taking the middle x of the table as the median.\n\nStep 2: Assumed mean. For big numbers guess a mean A and work with d = x − A.\nExample 2: 52, 57, 48, 61, 55, 63 with A = 55\nd: −3, 2, −7, 6, 0, 8; sum 6\nMean = 55 + 6/6 = 56\nAny other A gives the same result; let one row try A = 50.\n\nStep 3: Two groups. Example 3: 20 boys have a mean of 54 marks, 30 girls of 59.\nTotal = 20 × 54 + 30 × 59 = 1,080 + 1,770 = 2,850\nMean of the class = 2,850/50 = 57\nNot (54 + 59)/2, because the groups are not equally large.\nEnd of the first period.\n\nStep 4: Histogram, revision. Bars touch, they stand on the class boundaries, and the AREA of a bar shows the frequency. With equal widths the height can be the frequency.\n\nStep 5: Unequal classes. Time in minutes that 40 students need to reach school:\n0 to 10: 6; 10 to 20: 14; 20 to 30: 11; 30 to 60: 9\nThe last class is three times as wide. With height 9 it would look too big. We use\nfrequency density = frequency ÷ class width\n6/10 = 0.6; 14/10 = 1.4; 11/10 = 1.1; 9/30 = 0.3\nDraw Figure 1. Check one bar: 30 × 0.3 = 9 students.\nThe modal class has the greatest density: 10 to 20 minutes.\nReading back: about how many need more than 40 minutes? 20 × 0.3 = 6.\n\nStep 6: Which average? Groups decide and give reasons: the shoe size a trader should stock most (mode), the typical pay in the shop of the introduction (median), the rice needed per day over a month (mean).\n\nBoard summary:\nMean = sum of fx ÷ sum of f; here 43/25 = 1.72\nMedian: middle value in order, the (n + 1)/2 th; mode: the most frequent value\nAssumed mean A: mean = A + (sum of the differences)/n; for A = 55: 55 + 6/6 = 56\nTwo groups: (20 × 54 + 30 × 59)/50 = 57\nHistogram: the area of a bar shows the frequency.\nUnequal classes: frequency density = frequency ÷ class width; height of the bar = density\nMedian: not disturbed by one very large value. Mean: uses all values. Mode: the most popular.",
+   "evaluation": "Use this table of the number of children in 20 families for questions 1 to 3. Children: 1, 2, 3, 4, 5. Families: 3, 6, 5, 4, 2.\n1. Find the mean.\n2. Find the median.\n3. State the mode.\n4. Use the assumed mean 70 to find the mean of 68, 74, 71, 65 and 77.\n5. 10 workers earn a mean of ₦5,000 and 15 workers a mean of ₦6,000 a day. Find the mean of all 25.\n6. A class from 20 to 40 has a frequency of 12. Find its frequency density.\nAnswers:\n1. 56/20 = 2.8\n2. The mean of the 10th and 11th values: 3\n3. 2\n4. d: −2, 4, 1, −5, 7; sum 5; mean 71\n5. (50,000 + 90,000)/25 = ₦5,600\n6. 0.6",
+   "conclusion": "Return to the shop owner. Ask the class to write a fair sentence about the pay in the shop. (\"Three of the five earn ₦5,000 or less.\")",
+   "assignment": "1. The mean of 8 numbers is 14. When a ninth number is added, the mean becomes 15. Find the ninth number.\n2. The ages of the members of a club: 10 to 15 years: 10; 15 to 20: 18; 20 to 30: 14; 30 to 50: 8. Find the frequency densities and draw the histogram.\n3. From your histogram in number 2, estimate how many members are older than 40.\n4. Write down five numbers with mean 6, median 5 and mode 4.\nAnswers:\n1. 135 − 112 = 23\n2. 2, 3.6, 1.4, 0.4\n3. 10 × 0.4 = 4\n4. For example 4, 4, 5, 8, 9 (sum 30)",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Histogram with unequal classes",
+     "alt": "Four bars that touch: 0 to 10 minutes with density 0.6, 10 to 20 with 1.4, 20 to 30 with 1.1 and 30 to 60 with 0.3. The last bar is three times as wide."
+    }
+   ]
+  },
+  {
+   "id": "s2-maths-3-06",
+   "term": 3,
+   "week": 6,
+   "topic": "Statistics: Averages of Grouped Data",
+   "subtopic": "Mean, median and mode from a grouped frequency table",
+   "minutes": 80,
+   "covers": [
+    "Measures of central tendency for grouped data"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. calculate the mean of grouped data directly and with an assumed mean\n2. find the median with the interpolation formula\n3. find the mode from the histogram and by calculation\n4. explain why these values are estimates",
+   "materials": "Graph paper, ruler, a bathroom or market scale if there is one",
+   "previous_knowledge": "Students know class boundaries, class marks and histograms and can find averages from a frequency table.",
+   "introduction": "Say: \"Nine students have a mass from 45 to 49 kg. What is their total mass?\" Students protest: \"We do not know the single masses.\" \"Right. The table has hidden them. What would be a fair guess?\" Lead to the middle of the class: 9 × 47 kg = 423 kg. \"Some are lighter, some heavier; the errors nearly cancel.\"",
+   "presentation": "Step 1: The table. Masses in kg of 50 students. Fill Figure 1 together, column by column; the class mark x is the middle of the class.\nClass: 40-44, 45-49, 50-54, 55-59, 60-64\nf: 5, 9, 16, 12, 8\nx: 42, 47, 52, 57, 62\nfx: 210, 423, 832, 684, 496\nSum of f = 50, sum of fx = 2,645\nMean = 2,645/50 = 52.9 kg\n\nStep 2: Assumed mean. Take A = 52, the class mark of the middle class. d = x − A\nd: −10, −5, 0, 5, 10\nfd: −50, −45, 0, 60, 80; sum 45\nMean = 52 + 45/50 = 52 + 0.9 = 52.9 kg\nAsk which way is quicker without a calculator.\nEnd of the first period.\n\nStep 3: Median. Half of 50 is 25. Cumulative frequencies: 5, 14, 30, 42, 50. The 25th value lies in the class 50-54, whose lower boundary is 49.5 (not 50).\n14 students are below 49.5; we need 11 more out of the 16 in this class, so we go 11/16 of the class width 5:\nMedian = 49.5 + 11/16 × 5 = 49.5 + 3.4 = 52.9 kg\nIn general: Median = L + (n/2 − F)/f × c, with L = lower boundary, F = cumulative frequency before the class, f = frequency of the class, c = class width.\n\nStep 4: Mode from the histogram. Draw the histogram (Figure 2). In the highest bar join the top left corner to the top left corner of the next bar, and the top right corner to the top right corner of the bar before. Go down from the crossing and read the mode: about 52.7 kg.\n\nStep 5: Mode by calculation. Mode = L + D₁/(D₁ + D₂) × c\nD₁ = 16 − 9 = 7 (modal class minus the class before)\nD₂ = 16 − 12 = 4 (modal class minus the class after)\nMode = 49.5 + 7/11 × 5 = 49.5 + 3.2 = 52.7 kg\nCommon mistakes: using 50 as L, using the class width 4 (54 − 50), and mixing D₁ and D₂.\n\nStep 6: Think. \"Are these the true mean, median and mode?\" No, they are estimates, because we used class marks and spread the values evenly inside the classes. All three are close together here, since the histogram is nearly the same on both sides.\n\nBoard summary:\nx = class mark; mean = sum of fx ÷ sum of f = 2,645/50 = 52.9 kg\nAssumed mean A = 52: mean = A + sum of fd ÷ sum of f = 52 + 45/50 = 52.9 kg\nMedian = L + (n/2 − F)/f × c = 49.5 + 11/16 × 5 = 52.9 kg\nMode = L + D₁/(D₁ + D₂) × c = 49.5 + 7/11 × 5 = 52.7 kg\nL = lower class boundary, c = class width (boundary to boundary)\nF = cumulative frequency before the median class\nD₁, D₂ = modal frequency minus the frequency before, after\nAverages of grouped data are estimates.",
+   "evaluation": "Marks of 40 students: 1-10: 4; 11-20: 8; 21-30: 14; 31-40: 9; 41-50: 5.\n1. Write the class marks.\n2. Calculate the mean.\n3. State the median class and its lower boundary.\n4. Calculate the median, to 1 decimal place.\n5. Calculate the mode, to 1 decimal place.\n6. Why is the mean only an estimate?\nAnswers:\n1. 5.5, 15.5, 25.5, 35.5, 45.5\n2. 22 + 124 + 357 + 319.5 + 227.5 = 1,050; 1,050/40 = 26.25\n3. 21-30; 20.5\n4. 20.5 + (20 − 12)/14 × 10 = 26.2\n5. D₁ = 6, D₂ = 5: 20.5 + 6/11 × 10 = 26.0\n6. The single marks are not known; the class mark stands for all marks of a class.",
+   "conclusion": "Ask three students to explain one letter of the median formula each (L, F, c) with the numbers of the example.",
+   "assignment": "Lengths of 60 yam tubers in cm: 20-24: 6; 25-29: 11; 30-34: 18; 35-39: 15; 40-44: 10.\n1. Find the mean with the assumed mean 32.\n2. Find the median, to 1 decimal place.\n3. Draw the histogram and read the mode from it. Compare with the formula.\n4. Find an estimate for the number of tubers longer than 37 cm.\nAnswers:\n1. fd: −60, −55, 0, 75, 100; sum 60; mean 33 cm\n2. 29.5 + (30 − 17)/18 × 5 = 33.1 cm\n3. 29.5 + 7/10 × 5 = 33 cm\n4. Half of the class 35-39 and all of the last class: 7.5 + 10, about 17 or 18",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Table for the masses of 50 students",
+     "alt": "Five classes from 40-44 to 60-64 with class marks 42 to 62, frequencies 5, 9, 16, 12 and 8, the products fx with the total 2,645 and the cumulative frequencies 5, 14, 30, 42 and 50."
+    },
+    {
+     "n": 2,
+     "title": "Reading the mode from a histogram",
+     "alt": "Histogram on the boundaries 39.5 to 64.5. In the highest bar two lines join its top corners with the corners of the neighbouring bars; from their crossing a broken line goes down to 52.7."
+    }
+   ]
+  },
+  {
+   "id": "s2-maths-3-07",
+   "term": 3,
+   "week": 7,
+   "topic": "Cumulative Frequency",
+   "subtopic": "Cumulative frequency table and curve; median, quartiles and percentiles",
+   "minutes": 80,
+   "covers": [
+    "Cummulative Frequency graph"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. make a cumulative frequency table with upper class boundaries\n2. draw a cumulative frequency curve (ogive)\n3. read the median, the quartiles and percentiles from the curve\n4. use the curve to solve problems on pass marks",
+   "materials": "Graph paper, soft pencil, ruler, a large sheet with the axes ready drawn",
+   "previous_knowledge": "Students know class boundaries and can find the median of grouped data by calculation.",
+   "introduction": "Let eleven volunteers stand in order of the number of letters in their full names. \"Where stands the median student?\" (In the middle, sixth.) Walk along the row: \"About a quarter of the names are shorter than this one, about three quarters shorter than that one.\" They sit down again. \"With 80 or 8,000 candidates nobody can stand in a row. A curve does it for us.\"",
+   "presentation": "Step 1: Cumulative frequency. It is the running total: how many values lie below an upper class boundary. Marks of 80 students:\nClass: 1-10, 11-20, 21-30, 31-40, 41-50, 51-60, 61-70, 71-80\nf: 3, 7, 13, 20, 18, 11, 6, 2\nLess than: 10.5, 20.5, 30.5, 40.5, 50.5, 60.5, 70.5, 80.5\nCumulative f: 3, 10, 23, 43, 61, 72, 78, 80\nSay: \"43 students have less than 40.5 marks.\" The last number must be the total, 80.\n\nStep 2: Drawing the ogive. Marks on the x-axis, cumulative frequency on the y-axis. Plot each total against the UPPER boundary. Start with 0 at 0.5, because nobody is below the first class. Join the points with a smooth curve (Figure 1). It rises like a stretched S and never falls.\nCommon mistakes: plotting against the class marks, and plotting f in place of the totals.\nEnd of the first period.\n\nStep 3: Median and quartiles. n = 80.\nMedian: 1/2 × 80 = 40. Go across from 40 to the curve, then down: about 39 marks.\nLower quartile Q₁: 1/4 × 80 = 20: about 28 marks\nUpper quartile Q₃: 3/4 × 80 = 60: about 50 marks\nThe lines are drawn in Figure 1. A reading may differ by 1 mark from one graph to the next.\nInterquartile range = Q₃ − Q₁ = 50 − 28 = 22 marks. The middle half of the class lies inside these 22 marks.\nSemi-interquartile range = 22/2 = 11 marks\n\nStep 4: Percentiles. The 90th percentile is the mark below which 90% lie: 90/100 × 80 = 72. The total 72 belongs to 60.5, so P₉₀ is 60.5 marks.\nWhat is the 50th percentile called? (The median.)\n\nStep 5: Pass marks. (a) The school wants 70% of the students to pass. Then 30% fail: 30/100 × 80 = 24. Across from 24 and down: the pass mark is about 31.\n(b) The pass mark is 45. How many pass? Go up from 45 to the curve and across: about 51 are below, so 80 − 51 = 29 pass.\nCommon mistake: giving 51 as the answer to (b).\n\nStep 6: Groups complete their own curves and compare readings. Students who finish early calculate the median by the formula: 30.5 + 17/20 × 10 = 39.0.\n\nBoard summary:\nCumulative frequency: running total up to an upper class boundary\nLess than 10.5: 3; 20.5: 10; 30.5: 23; 40.5: 43; 50.5: 61; 60.5: 72; 70.5: 78; 80.5: 80\nOgive: totals plotted against the upper boundaries, smooth curve, begins at 0\nMedian: from n/2; Q₁: from n/4; Q₃: from 3n/4; percentile Pₖ: from k/100 × n\nMedian about 39, Q₁ about 28, Q₃ about 50\nInterquartile range = Q₃ − Q₁ = 22; semi-interquartile range = 11\n70% pass: 30% of 80 = 24 are below the pass mark, about 31\nNumber above = total − number below",
+   "evaluation": "The cumulative frequencies of the masses of 60 parcels are: less than 5 kg: 4; 10 kg: 15; 15 kg: 33; 20 kg: 49; 25 kg: 57; 30 kg: 60.\n1. How many parcels have a mass from 10 kg up to 15 kg?\n2. How many have 20 kg or more?\n3. Against which value do you read the median, and in which class does it lie?\n4. Calculate the median by proportion, to 1 decimal place.\n5. From which cumulative frequency do you read (a) Q₁ (b) Q₃ (c) the 80th percentile?\n6. Why does an ogive never fall?\nAnswers:\n1. 33 − 15 = 18\n2. 60 − 49 = 11\n3. 30; in the class 10 to 15 kg\n4. 10 + 15/18 × 5 = 14.2 kg\n5. (a) 15 (b) 45 (c) 48\n6. It shows running totals; adding a frequency can never make the total smaller.",
+   "conclusion": "Let students complete: \"To find the median I start on the ... axis; to find how many passed I start on the ... axis.\" (Vertical, horizontal.)",
+   "assignment": "Use graph paper. Ages of 100 people in a village meeting: 11-20: 12; 21-30: 23; 31-40: 28; 41-50: 19; 51-60: 11; 61-70: 7.\n1. Make the cumulative frequency table with upper boundaries.\n2. Draw the ogive.\n3. Read the median, the quartiles and the interquartile range.\n4. What percentage are older than 45?\nAnswers:\n1. 20.5: 12; 30.5: 35; 40.5: 63; 50.5: 82; 60.5: 93; 70.5: 100\n2. Smooth curve from (10.5, 0) through these points\n3. Median about 36, Q₁ about 26, Q₃ about 47, interquartile range about 21\n4. About 72 are below 45, so about 28%",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Cumulative frequency curve of the marks of 80 students",
+     "alt": "A curve that rises from 0 at 0.5 through 3, 10, 23, 43, 61, 72 and 78 to 80 at 80.5. Broken lines from 20, 40 and 60 meet the curve and go down to about 28, 39 and 50 marks."
+    }
+   ],
+   "care": "Read this first: The volunteers are ordered by the number of letters in their names, not by height, weight, marks or money. Let nobody be laughed at for a long, short or unusual name."
+  },
+  {
+   "id": "s2-maths-3-08",
+   "term": 3,
+   "week": 8,
+   "topic": "Measures of Dispersion",
+   "subtopic": "Range, mean deviation, variance and standard deviation",
+   "minutes": 80,
+   "covers": [
+    "Measures of Dispersion"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. explain why an average alone does not describe a set of data\n2. calculate the range, the mean deviation, the variance and the standard deviation\n3. calculate the standard deviation of grouped data\n4. compare two sets of data by their spread",
+   "materials": "Chalkboard, square root tables or calculators, 10 bottle tops for a dot plot",
+   "previous_knowledge": "Students can find the mean from raw and grouped data and know the interquartile range.",
+   "introduction": "Two bus drivers are both 8 minutes late on average over 5 days. Driver A: 4, 7, 8, 9, 12. Driver B: 7, 8, 8, 8, 9. \"Which bus do you prefer when you have an examination?\" Most will take B. \"The mean is the same. What is different is the spread, and today we give it a number.\"",
+   "presentation": "Step 1: See the spread. Draw the two dot plots (Figure 1). Both balance at 8.\nRange = largest − smallest: A: 12 − 4 = 8, B: 9 − 7 = 2\nThe range is quick, but it uses only two values; one odd value spoils it.\n\nStep 2: Mean deviation. How far is each value from the mean, on average? For A:\nx − 8: −4, −1, 0, 1, 4. The sum is 0, always. So we leave out the signs:\nMean deviation = (4 + 1 + 0 + 1 + 4)/5 = 10/5 = 2 minutes\n\nStep 3: Variance and standard deviation. Another way to lose the signs is to square.\nSquares: 16, 1, 0, 1, 16; sum 34\nVariance = 34/5 = 6.8\nStandard deviation = √variance = √6.8 = 2.61 minutes\nThe root brings us back from square minutes to minutes.\nStudents do driver B: squares 1, 0, 0, 0, 1; variance 2/5 = 0.4; standard deviation 0.63. B is far more regular.\nCommon mistake: stopping at the variance.\nEnd of the first period.\n\nStep 4: Frequency table. Variance = sum of f(x − mean)² ÷ sum of f. Example 2: rings at a doorbell per day in 20 days:\nx: 1, 2, 3, 4, 5; f: 2, 4, 8, 4, 2; mean 3\n(x − 3)²: 4, 1, 0, 1, 4\nf(x − 3)²: 8, 4, 0, 4, 8; sum 24\nVariance = 24/20 = 1.2; standard deviation = 1.10\n\nStep 5: Grouped data with an assumed mean. Use the table of masses from the lesson on averages: class marks 42, 47, 52, 57, 62; f 5, 9, 16, 12, 8; A = 52.\nd: −10, −5, 0, 5, 10\nfd: −50, −45, 0, 60, 80; sum 45\nfd²: 500, 225, 0, 300, 800; sum 1,825\nVariance = (sum of fd²)/n − [(sum of fd)/n]² = 1,825/50 − (45/50)²\n= 36.5 − 0.81 = 35.69\nStandard deviation = √35.69 = 5.97 kg\nThe subtraction repairs the error of the assumed mean.\n\nStep 6: Meaning. A small standard deviation: values close together, regular, reliable. A large one: values far apart. Ask: who would like a small spread? (A tailor buying buttons, a nurse measuring medicine.) If every value grows by 5, what happens to the mean and to the standard deviation? (Mean + 5; the spread stays.)\n\nBoard summary:\nRange = largest − smallest\nMean deviation = sum of the distances from the mean ÷ n\nVariance = sum of (x − mean)² ÷ n\nStandard deviation = √variance (same unit as the data)\nA: 4, 7, 8, 9, 12: mean 8, range 8, mean deviation 2, variance 6.8, standard deviation 2.61\nWith frequencies: variance = sum of f(x − mean)² ÷ sum of f\nAssumed mean: variance = (sum of fd²)/n − [(sum of fd)/n]²\nMasses: 36.5 − 0.81 = 35.69; standard deviation 5.97 kg\nSmall standard deviation: values close to the mean.",
+   "evaluation": "1. Find the range of 13, 7, 22, 9, 15.\n2. Find the mean and the mean deviation of 2, 5, 6, 7, 10.\n3. Find the variance of the numbers in question 2.\n4. The variance of a set of lengths is 12.25 cm². Find the standard deviation.\n5. x: 0, 1, 2 with f: 3, 4, 3. Find the mean and the variance.\n6. Two machines fill bags of rice. Both have a mean of 50 kg; the standard deviations are 0.2 kg and 1.5 kg. Which machine is better? Why?\nAnswers:\n1. 15\n2. Mean 6; (4 + 1 + 0 + 1 + 4)/5 = 2\n3. (16 + 1 + 0 + 1 + 16)/5 = 6.8\n4. 3.5 cm\n5. Mean 1; (3 + 0 + 3)/10 = 0.6\n6. The first; its bags are all close to 50 kg.",
+   "conclusion": "Compare the answers to questions 2 and 3 with driver A. The numbers are different, the spread is the same. Let a student explain why (each value is 2 less).",
+   "assignment": "1. Find the mean and the standard deviation of 11, 14, 15, 16, 19, to 2 decimal places.\n2. The marks of two students in five tests: Ife 60, 62, 58, 61, 59; Danjuma 40, 80, 60, 75, 45. Find the mean and the standard deviation of each and compare them in one sentence.\n3. Marks of 40 students: class marks 5.5, 15.5, 25.5, 35.5, 45.5 with frequencies 4, 8, 14, 9, 5. Use the assumed mean 25.5 to find the variance and the standard deviation.\nAnswers:\n1. Mean 15; variance 34/5 = 6.8; 2.61\n2. Ife: mean 60, variance 2, standard deviation 1.41; Danjuma: mean 60, variance (400 + 400 + 0 + 225 + 225)/5 = 250, standard deviation 15.81; both have the same mean, but Ife is much more regular\n3. fd: −80, −80, 0, 90, 100, sum 30; fd²: 1,600, 800, 0, 900, 2,000, sum 5,300; variance = 132.5 − 0.5625 = 131.94; standard deviation 11.49",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Same mean, different spread",
+     "alt": "Two dot plots on a number line from 3 to 13. Driver A: dots at 4, 7, 8, 9 and 12. Driver B: one dot at 7, three at 8 and one at 9. Both have the mean 8."
+    }
+   ]
+  },
+  {
+   "id": "s2-maths-3-09",
+   "term": 3,
+   "week": 9,
+   "topic": "Probability",
+   "subtopic": "Sample space, experimental and theoretical probability; the addition law",
+   "minutes": 80,
+   "covers": [
+    "Probability"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. list the sample space of a simple experiment\n2. compare experimental with theoretical probability\n3. calculate probabilities with two dice\n4. use the addition law for events that exclude each other and for events that do not",
+   "materials": "Coins, two dice for each group (or cubes of stiff paper marked 1 to 6), number cards",
+   "previous_knowledge": "Students know simple probability from JSS 2 and can work with fractions and sets.",
+   "introduction": "Put 3 red and 2 blue bottle tops into a bag. Draw one, show it, put it back; do this 20 times with a tally on the board. \"Without opening the bag, tell me what may be inside.\" Then open it. \"Our 20 trials gave a good guess, not the exact truth. Why?\"",
+   "presentation": "Step 1: Words. An experiment has outcomes. All possible outcomes together are the sample space S. An event E is a part of S.\nProbability P(E) = number of outcomes in E ÷ number of outcomes in S, if all are equally likely.\nDie: S = {1, 2, 3, 4, 5, 6}; P(prime) = 3/6 = 1/2 (2, 3, 5)\nP(impossible) = 0, P(certain) = 1, every other lies between.\nP(not E) = 1 − P(E). If the probability of rain is 0.35, that of no rain is 0.65.\n\nStep 2: Trying it. Experimental probability = number of times the event happened ÷ number of trials. Groups toss a coin 20 times and write the number of heads. Add up all groups. The more trials, the nearer the result comes to 1/2. A single group may be far away, and that is not a mistake.\nFactories work in this way: 6 bad bulbs in 200 give P(bad) = 6/200 = 0.03; in 5,000 bulbs we expect 5,000 × 0.03 = 150.\n\nStep 3: Two dice. Draw the grid of Figure 1: 6 × 6 = 36 outcomes with their sums.\nP(sum 7) = 6/36 = 1/6\nP(sum 10 or more) = 6/36 = 1/6 (10 three times, 11 twice, 12 once)\nP(both the same) = 6/36 = 1/6\nCommon mistake: \"There are 11 sums, so each has 1/11.\" The sums are not equally likely: 2 comes in one way, 7 in six.\nEnd of the first period.\n\nStep 4: Events that exclude each other. A and B are mutually exclusive when they cannot happen together. Then\nP(A or B) = P(A) + P(B)\nExample 1: P(sum 7 or sum 11) = 6/36 + 2/36 = 8/36 = 2/9\nExample 2: a box holds 5 red, 4 green and 3 white buttons. P(red or white) = 5/12 + 3/12 = 8/12 = 2/3\n\nStep 5: Events with common outcomes. Example 3: P(both the same or sum 10).\nBoth the same: 6 outcomes. Sum 10: (4, 6), (5, 5), (6, 4). The outcome (5, 5) would be counted twice, so\nP(A or B) = P(A) + P(B) − P(A and B)\n= 6/36 + 3/36 − 1/36 = 8/36 = 2/9\nMark the outcomes in the grid and count them: 8.\n\nStep 6: Number cards. Cards 1 to 20 lie face down. Groups find P(multiple of 3) = 6/20, P(multiple of 5) = 4/20, P(multiple of 3 or 5) = 6/20 + 4/20 − 1/20 = 9/20, and list the nine cards as a check: 3, 5, 6, 9, 10, 12, 15, 18, 20.\nSay a word about betting: the rules of such games are made so that in the long run the players lose and the owner wins.\n\nBoard summary:\nSample space S: all possible outcomes. Event E: some of them.\nP(E) = n(E)/n(S) for equally likely outcomes; 0 ≤ P(E) ≤ 1\nP(not E) = 1 − P(E)\nExperimental probability = times it happened ÷ number of trials\nTwo dice: 36 outcomes; P(sum 7) = 6/36 = 1/6\nMutually exclusive: P(A or B) = P(A) + P(B)\nGeneral: P(A or B) = P(A) + P(B) − P(A and B)\nP(both the same or sum 10) = 6/36 + 3/36 − 1/36 = 8/36 = 2/9",
+   "evaluation": "1. A letter is chosen from the word STATISTICS. Find P(T).\n2. The probability that a bus is late is 0.28. Find the probability that it is not late.\n3. Two dice are thrown. Find P(sum 5).\n4. In 80 trials a drawing pin landed point up 52 times. Estimate the probability of point up.\n5. A bag has 7 black, 5 white and 8 blue marbles. Find P(black or blue).\n6. A number is chosen from 1 to 12. Find P(even or multiple of 3).\nAnswers:\n1. 3/10\n2. 0.72\n3. 4/36 = 1/9\n4. 52/80 = 0.65\n5. 15/20 = 3/4\n6. 6/12 + 4/12 − 2/12 = 8/12 = 2/3",
+   "conclusion": "Ask why a school cannot say \"Our football team has won 3 of 3 games, so the probability of winning is 1\". (Too few trials.)",
+   "assignment": "1. Three coins are tossed. List the sample space and find P(exactly two heads).\n2. Two dice are thrown. Find (a) P(sum less than 5) (b) P(the first number is greater than the second).\n3. In a class of 40, 24 students like football, 18 like volleyball and 10 like both. One student is chosen. Find the probability that the student likes (a) football or volleyball (b) neither.\n4. Toss a bottle top 50 times on soft ground and estimate the probability that it lands with the open side up.\nAnswers:\n1. HHH, HHT, HTH, THH, HTT, THT, TTH, TTT; 3/8\n2. (a) 6/36 = 1/6 (b) 15/36 = 5/12\n3. (a) (24 + 18 − 10)/40 = 32/40 = 4/5 (b) 1/5\n4. Answers vary; number of times open side up ÷ 50",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Sums of two dice",
+     "alt": "A square with the 36 outcomes and their sums from 2 to 12. The six outcomes with the same number on both dice lie on the diagonal; together with (4, 6) and (6, 4) eight squares are shaded."
+    }
+   ],
+   "care": "Read this first: Coins, dice and cards are used only to count chances. Allow no stakes and no betting tips in class. Say plainly that betting firms earn because most players lose. Some families object to cards or dice: slips of paper do as well."
+  },
+  {
+   "id": "s2-maths-3-10",
+   "term": 3,
+   "week": 10,
+   "topic": "Probability",
+   "subtopic": "The multiplication law; independent and dependent events; tree diagrams",
+   "minutes": 80,
+   "covers": [
+    "Probability"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. tell independent from dependent events\n2. use the multiplication law\n3. draw a tree diagram with and without replacement\n4. solve problems with \"both\", \"exactly one\" and \"at least one\"",
+   "materials": "A bag, 5 red and 3 blue bottle tops, chalkboard",
+   "previous_knowledge": "Students know the addition law and P(not E) = 1 − P(E).",
+   "introduction": "Show the bag with 5 red and 3 blue tops. Let a student draw one, keep it in the hand, and let a second student draw. \"Did both have the same chance of a red one?\" The class argues. Repeat, but this time the first top goes back. \"One small act, putting back or not, changes the calculation.\"",
+   "presentation": "Step 1: Independent events. Two events are independent if one does not change the probability of the other: a coin and a die, two different students in two different tests. Then\nP(A and B) = P(A) × P(B)\nExample 1: P(head and 6) = 1/2 × 1/6 = 1/12\n\nStep 2: Both, none, exactly one, at least one. Example 2: Ada passes a driving test with probability 3/4, Bala with 2/3, independently.\nBoth pass: 3/4 × 2/3 = 1/2\nNeither: 1/4 × 1/3 = 1/12\nExactly one: Ada yes and Bala no, or Ada no and Bala yes: 3/4 × 1/3 + 1/4 × 2/3 = 3/12 + 2/12 = 5/12\nAt least one: 1 − P(neither) = 1 − 1/12 = 11/12\nCheck: 1/2 + 5/12 + 1/12 = 1.\n\"And\" along one way: multiply. \"Or\" between different ways: add.\nCommon mistake: 3/4 + 2/3 for \"both\"; it is even greater than 1.\nEnd of the first period.\n\nStep 3: Without replacement. The bag: 5 red, 3 blue. Two tops are drawn one after the other and kept out. After a red one only 7 tops are left, 4 of them red. The second draw depends on the first. Draw the tree in Figure 1 branch by branch and ask for each fraction.\nThe branches from one point always add up to 1.\n\nStep 4: Reading the tree. Multiply along the branches:\nRed, red: 5/8 × 4/7 = 20/56 = 5/14\nRed, blue: 5/8 × 3/7 = 15/56\nBlue, red: 3/8 × 5/7 = 15/56\nBlue, blue: 3/8 × 2/7 = 6/56 = 3/28\nSum: 20 + 15 + 15 + 6 = 56, good.\nP(one of each colour) = 15/56 + 15/56 = 30/56 = 15/28\nP(at least one red) = 1 − 6/56 = 50/56 = 25/28\n\nStep 5: With replacement. The top goes back, so the second fractions are the same as the first:\nP(red, red) = 5/8 × 5/8 = 25/64\nP(one of each) = 2 × 5/8 × 3/8 = 30/64 = 15/32\nWords to look for: \"is put back\", \"one after the other without replacement\", \"two are taken together\" (this is the same as without replacement).\n\nStep 6: Test it. Each group draws two tops 28 times (shaking the bag before every trial) and counts \"one of each colour\". They expect about 15. Compare the results of all groups.\n\nBoard summary:\nIndependent events: P(A and B) = P(A) × P(B)\nAlong the branches multiply; between different ways add.\nP(at least one) = 1 − P(none)\nAda 3/4, Bala 2/3: both 1/2, neither 1/12, exactly one 5/12, at least one 11/12\n5 red, 3 blue, without replacement: P(RR) = 5/8 × 4/7 = 5/14; P(one of each) = 15/28; P(BB) = 3/28\nWith replacement: P(RR) = 5/8 × 5/8 = 25/64\nThe branches from one point add up to 1; the ends of all ways add up to 1.",
+   "evaluation": "1. A coin is tossed three times. Find the probability of three tails.\n2. A bag has 4 white and 6 black balls. Two are drawn with replacement. Find P(both white).\n3. The same bag, without replacement: find P(both white).\n4. The same bag, without replacement: find P(different colours).\n5. The probabilities that two seeds grow are 0.9 and 0.8. Find the probability that at least one grows.\n6. Why are the two draws in question 3 not independent?\nAnswers:\n1. 1/8\n2. 4/10 × 4/10 = 4/25\n3. 4/10 × 3/9 = 12/90 = 2/15\n4. 4/10 × 6/9 + 6/10 × 4/9 = 48/90 = 8/15\n5. 1 − 0.1 × 0.2 = 0.98\n6. The first ball is not put back, so the numbers for the second draw have changed.",
+   "conclusion": "Let the class sort these words under × and +: \"and\", \"or\", \"both\", \"either ... or\", \"one after the other\", \"in one of two ways\".",
+   "assignment": "1. Musa, Chidi and Tola hit a target with probabilities 1/2, 2/3 and 3/4. Each shoots a ball once. Find the probability that (a) all hit (b) none hits (c) at least one hits.\n2. A box contains 7 good and 3 bad torches. Two are taken without replacement. Draw a tree and find the probability that exactly one is bad.\n3. A team wins a match with probability 0.6, draws with 0.1 and loses with 0.3. Find the probability that it wins exactly one of two matches.\n4. A class has 12 girls and 8 boys. Two students are chosen to read. Find the probability that they are of the same sex.\nAnswers:\n1. (a) 1/4 (b) 1/2 × 1/3 × 1/4 = 1/24 (c) 23/24\n2. 7/10 × 3/9 + 3/10 × 7/9 = 42/90 = 7/15\n3. 2 × 0.6 × 0.4 = 0.48\n4. 12/20 × 11/19 + 8/20 × 7/19 = 188/380 = 47/95",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Two tops drawn without replacement",
+     "alt": "A tree. First draw: red 5/8 or blue 3/8. After red: red 4/7 or blue 3/7. After blue: red 5/7 or blue 2/7. The ends are 20/56, 15/56, 15/56 and 6/56."
+    }
+   ]
+  }
+ ]
+}
