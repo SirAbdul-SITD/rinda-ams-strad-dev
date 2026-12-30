@@ -1,0 +1,750 @@
+{
+ "level": "JSS 3",
+ "subject": "Arabic",
+ "names": [
+  "Arabic",
+  "Arabic Language",
+  "Arabic Studies",
+  "Arabic Lang",
+  "اللغة العربية"
+ ],
+ "notes": [
+  {
+   "id": "j3-arabic-1-01",
+   "term": 1,
+   "week": 1,
+   "topic": "أَعْضَاءُ الْجِسْمِ",
+   "subtopic": "More parts of the body, one and two, his and hers",
+   "minutes": 40,
+   "covers": [
+    "يطالب المدرس الطلاب بكتابة بعض الكلمات العربية المتعلقة بأسما عضا ا \" فى كراستة\".",
+    "ي أل المدرس سيلة شفةية ليعرف قدرة معراتة\" للمفردات."
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. name twelve parts of the body in Arabic.\n2. write the names with their vowel signs.\n3. use the dual for parts that come in twos.\n4. join my, his and her to the names.",
+   "materials": "Figure 1, chalkboard, exercise books, strips of paper as labels.",
+   "previous_knowledge": "Students know head, eye, ear, nose, mouth, hand, belly and leg, the dual and the joined pronouns.",
+   "introduction": "Give silent orders: touch your own shoulder, bend your knee, look at your fingers. Then ask, \"Which of these three can you name in Arabic?\" Probably none. Say, \"In JSS 1 we learnt the big parts. A nurse, a tailor and a footballer need more words than that.\"",
+   "presentation": "Step 1: Quick revision. Point to your own head, eye, ear, nose, mouth, hand, belly and leg. The class says the Arabic words. Whatever is forgotten goes on the board in a corner.\n\nStep 2: Twelve new words. Draw Figure 1. Say each word twice, students repeat and touch the part on their own body only.\na face: وَجْهٌ\na neck: رَقَبَةٌ\na shoulder: كَتِفٌ\na chest: صَدْرٌ\na back: ظَهْرٌ\nan arm: ذِرَاعٌ\na finger: إِصْبَعٌ\na knee: رُكْبَةٌ\na foot: قَدَمٌ\na tongue: لِسَانٌ\na tooth, teeth: سِنٌّ / أَسْنَانٌ\na heart: قَلْبٌ\nRemember \"ball of the foot\", kurat al-qadam: there it is again.\n\nStep 3: Two of them. Parts that we have twice are mostly feminine, even without tā marbūṭa. Form the dual:\ntwo shoulders: كَتِفَانِ\ntwo knees: رُكْبَتَانِ\ntwo feet: قَدَمَانِ\nلِي قَدَمَانِ وَعَشْرُ أَصَابِعَ.‏\naṣābiʿ is the plural of iṣbaʿ. The sentence says \"I have two feet and ten fingers.\"\n\nStep 4: Whose? Add the joined pronouns.\nmy face: وَجْهِي\nhis heart: قَلْبُهُ\nher neck: رَقَبَتُهَا\nوَجْهُهَا جَمِيلٌ.‏\nكَتِفُهُ تُؤْلِمُهُ.‏\nIn the last sentence the verb has tā because the shoulder is feminine in Arabic. We speak kindly about bodies; every body is good as it is.\n\nStep 5: Writing. Students draw the outline of a body in the exercise book and write ten labels in Arabic, from right to left, with all signs. Then partners cover the labels and test each other. Special care: ẓāʾ in ẓahr, dhāl in dhirāʿ, ṣād in ṣadr.\n\nBoard summary:\na face: وَجْهٌ\na neck: رَقَبَةٌ\na shoulder: كَتِفٌ\na chest: صَدْرٌ\na back: ظَهْرٌ\nan arm: ذِرَاعٌ\na finger, fingers: إِصْبَعٌ / أَصَابِعُ\na knee: رُكْبَةٌ\na foot: قَدَمٌ\na tongue: لِسَانٌ\nteeth: أَسْنَانٌ\na heart: قَلْبٌ\nParts we have twice are mostly feminine; we use the dual for both of them and join the pronoun at the end:\ntwo feet: قَدَمَانِ\ntwo knees: رُكْبَتَانِ\nmy face: وَجْهِي\nhis heart: قَلْبُهُ\nI have two feet and ten fingers:\nلِي قَدَمَانِ وَعَشْرُ أَصَابِعَ.‏",
+   "evaluation": "1. What does this word mean? رُكْبَةٌ\n2. Write in Arabic: a finger.\n3. Write the dual: قَدَمٌ\n4. Write in Arabic: my back.\n5. Which part of the body do we use to taste food? Answer in Arabic.\n6. What does this sentence mean? كَتِفُهُ تُؤْلِمُهُ.‏\nAnswers:\n1. A knee\n2. إِصْبَعٌ\n3. قَدَمَانِ\n4. ظَهْرِي\n5. لِسَانٌ\n6. His shoulder hurts (him).",
+   "conclusion": "Play \"Simon\" in Arabic: you name a part, students touch it on themselves. Whoever touches the wrong part names it correctly and stays in the game.",
+   "assignment": "1. Write the twelve new words three times with all signs.\n2. Write five sentences with a part of the body and \"my\", \"his\" or \"her\".\n3. Write the dual:\nكَتِفٌ\nذِرَاعٌ\nرَقَبَةٌ\nAnswers:\n3.\nكَتِفَانِ\nذِرَاعَانِ\nرَقَبَتَانِ",
+   "figures": [
+    {
+     "n": 1,
+     "title": "More parts of the body",
+     "alt": "A child from the front with eleven Arabic labels. Right: face, neck, shoulder, heart, finger, foot. Left: teeth, tongue, chest, arm, knee. The back cannot be seen in this picture."
+    }
+   ],
+   "care": "Read this first: the lesson is about the body. Students touch only themselves. Allow no jokes about looks or disability, and let nobody be used as a model. If a child speaks of pain or unwanted touching, listen in private and follow the rules of the school."
+  },
+  {
+   "id": "j3-arabic-1-02",
+   "term": 1,
+   "week": 2,
+   "topic": "الْمُطَالَعَةُ: الصِّحَّةُ وَالنَّظَافَةُ",
+   "subtopic": "Reading: health and cleanliness",
+   "minutes": 40,
+   "covers": [
+    "يختبر المدرس مقدرة الطلاب على قرا ة النص قرا ة حيحة.",
+    "ي أل المدرس سيلة شفةية ليعرف قدرة الطلاب على لعادة ما استمعوه."
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. read a text on health aloud with the right signs.\n2. answer five questions on it in Arabic.\n3. explain the proverb at the end of the text.\n4. write four sentences about what keeps them healthy.",
+   "materials": "The text on cardboard, soap and a bowl of water, chalkboard.",
+   "previous_knowledge": "Students know parts of the body, foods, the present verb and words such as before and after.",
+   "introduction": "Rub a little chalk dust between your hands, then shake hands with one student and let him or her shake hands with the next. \"How far does the chalk travel?\" After three hands it can still be seen. \"Germs travel in the same way, only nobody sees them.\" Let the students with chalk on their hands wash them.",
+   "presentation": "Step 1: Before reading. New words:\nhealth: الصِّحَّةُ\ncleanliness: النَّظَافَةُ\nit protects: تَحْفَظُ\nillness: الْمَرَضُ\nsoap: الصَّابُونُ\nbefore: قَبْلَ\nvegetables: الْخُضَرُ\nfruit: الْفَوَاكِهُ\nearly: مُبَكِّرًا\nthe mind: الْعَقْلُ\nsound, healthy: السَّلِيمُ\n\nStep 2: Listening. Read the text twice. Ask in English: When does the speaker wash the hands? What does the family clean every week?\nالصِّحَّةُ مُهِمَّةٌ لَنَا.‏\nالنَّظَافَةُ تَحْفَظُ الْجِسْمَ مِنَ الْمَرَضِ.‏\nأَغْسِلُ يَدَيَّ بِالْمَاءِ وَالصَّابُونِ قَبْلَ الطَّعَامِ وَبَعْدَ الْحَمَّامِ.‏\nأُنَظِّفُ أَسْنَانِي كُلَّ يَوْمٍ.‏\nآكُلُ الْخُضَرَ وَالْفَوَاكِهَ وَأَشْرَبُ الْمَاءَ النَّظِيفَ.‏\nأَلْعَبُ مَعَ أَصْدِقَائِي فِي الْهَوَاءِ وَأَنَامُ مُبَكِّرًا.‏\nنُنَظِّفُ بَيْتَنَا وَشَارِعَنَا كُلَّ أُسْبُوعٍ.‏\nالْعَقْلُ السَّلِيمُ فِي الْجِسْمِ السَّلِيمِ.‏\nal-hawāʾ is the air; yadayya means \"my two hands\": the dual loses its nūn before \"my\".\n\nStep 3: Reading aloud. The class reads after you, then groups read two lines each. In the last line let them hear the two pairs of noun and adjective: al-ʿaqlu s-salīmu, al-jismi s-salīmi.\n\nStep 4: Questions.\nمَاذَا تَحْفَظُ النَّظَافَةُ؟\nالنَّظَافَةُ تَحْفَظُ الْجِسْمَ.‏\nمَتَى نَغْسِلُ الْيَدَيْنِ؟\nنَغْسِلُ الْيَدَيْنِ قَبْلَ الطَّعَامِ وَبَعْدَ الْحَمَّامِ.‏\nAfter qabla and baʿda the noun ends in kasra.\n\nStep 5: The proverb. Translate it: \"A sound mind is in a sound body.\" Ask what it wants to tell us, for example who can learn well after a night without sleep. Add at once that many people with a sick or weak body have a brilliant mind; the proverb wants to advise, not to judge. Then students write four sentences about themselves with these beginnings:\nأَغْسِلُ\nآكُلُ\nأَنَامُ\n\nBoard summary:\nhealth: الصِّحَّةُ\ncleanliness: النَّظَافَةُ\nillness: الْمَرَضُ\nsoap: الصَّابُونُ\nvegetables: الْخُضَرُ\nfruit: الْفَوَاكِهُ\nearly: مُبَكِّرًا\nbefore: قَبْلَ\nafter: بَعْدَ\nCleanliness protects the body from illness:\nالنَّظَافَةُ تَحْفَظُ الْجِسْمَ مِنَ الْمَرَضِ.‏\nI wash my hands with water and soap before the meal:\nأَغْسِلُ يَدَيَّ بِالْمَاءِ وَالصَّابُونِ قَبْلَ الطَّعَامِ.‏\nI drink clean water:\nأَشْرَبُ الْمَاءَ النَّظِيفَ.‏\nA sound mind is in a sound body:\nالْعَقْلُ السَّلِيمُ فِي الْجِسْمِ السَّلِيمِ.‏\nAfter qabla and baʿda the noun ends in kasra. yadayya means \"my two hands\".",
+   "evaluation": "1. بِمَاذَا نَغْسِلُ الْيَدَيْنِ؟ (With what do we wash the hands?)\n2. مَاذَا نُنَظِّفُ كُلَّ أُسْبُوعٍ؟ (What do we clean every week?)\n3. Write in Arabic: I clean my teeth every day.\n4. Put the right sign on the last word: قَبْلَ الطَّعَامُ\n5. What does this word mean? الْمَرَضُ\n6. Say in English what the proverb advises.\nAnswers:\n1. نَغْسِلُ الْيَدَيْنِ بِالْمَاءِ وَالصَّابُونِ.‏\n2. نُنَظِّفُ الْبَيْتَ وَالشَّارِعَ.‏\n3. أُنَظِّفُ أَسْنَانِي كُلَّ يَوْمٍ.‏\n4. قَبْلَ الطَّعَامِ\n5. Illness\n6. To look after the body so that the mind can work well.",
+   "conclusion": "Let the class say the proverb in three voices: whispering, normal, proud. Two students write it on a strip of paper for the wall beside the place where hands are washed.",
+   "assignment": "1. Copy the text and learn the proverb by heart.\n2. Make a poster with three Arabic sentences about health.\n3. Put the words in order: الْجِسْمَ / النَّظَافَةُ / مِنَ / تَحْفَظُ / الْمَرَضِ\nAnswers:\n3. النَّظَافَةُ تَحْفَظُ الْجِسْمَ مِنَ الْمَرَضِ.‏"
+  },
+  {
+   "id": "j3-arabic-1-03",
+   "term": 1,
+   "week": 3,
+   "topic": "خَطُّ النَّسْخِ",
+   "subtopic": "The naskh script: letters on the line and letters that go below it",
+   "minutes": 40,
+   "covers": [
+    "يطالب المدرس الطلاب بكتابة بعض الكلمات وا م\" بخط الن خ وبخط الرقعة."
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. say where the naskh script is used.\n2. sort letters into those on the line and those below it.\n3. write the letters in even size on ruled lines.\n4. copy three sentences neatly in naskh.",
+   "materials": "Chalkboard with ruled lines, Figure 1, ruled paper, pencil or a pen with a flat point. A bamboo pen may be shown if somebody has one.",
+   "previous_knowledge": "Students write all letters joined and alone, but often without a line and in uneven size.",
+   "introduction": "Write the same Arabic word twice: once carelessly, with letters dancing up and down, once neatly on a line. Ask, \"Which of them would you like to read in a book of a hundred pages?\" Then ask what exactly makes the second word easier. (Same height, same distance, on the line.)",
+   "presentation": "Step 1: A script for reading. The hand you see in printed books, newspapers and school books is called naskh.\nscript, handwriting: الْخَطُّ\nthe naskh script: خَطُّ النَّسْخِ\nThe word is connected with copying: for centuries books were copied by hand in this clear script. It keeps all dots and teeth, and it easily takes vowel signs. So it is the best script for learners.\n\nStep 2: The line. Draw a thick line on the board and Figure 1 on it. Explain the two families when the letters stand alone or at the end of a word.\nOn the line:\nا ب ت ث د ذ ط ظ ف ك ه\nWith a part below the line:\nج ح خ ر ز س ش ص ض ع غ ق ل م ن و ي\nStudents find out: the first family is like people sitting on a bench; the second lets the legs hang down.\n\nStep 3: Size. The alif is our measure; the upright strokes of lām, kāf and ṭāʾ are about as high. The \"plate\" of bā is flat and long. Small round letters such as fā and wāw have a head of the same size. Students write one line each of these, from right to left:\nا ل ك ط\nب ت ث\nف ق و\n\nStep 4: Words and sentences. Write each line slowly, students copy it three times on ruled paper.\nالْكِتَابُ صَدِيقٌ.‏\nالْعِلْمُ نُورٌ.‏\nأَكْتُبُ بِالْقَلَمِ عَلَى الْوَرَقِ.‏\nal-ʿilm is knowledge: \"Knowledge is light.\" First comes the body of the word, then the dots, last the vowel signs.\n\nStep 5: Little exhibition. Students lay their best line on the desk. Everybody walks round and puts a pencil dot beside the line that sits best on the line. Say what is good: \"Your nūn is round\", \"Your dots are clear\". Handwriting grows with practice; nobody laughs at a line.\n\nBoard summary:\nthe script: الْخَطُّ\nthe naskh script: خَطُّ النَّسْخِ\nNaskh is the clear script of printed books and school books. It shows every dot and tooth and can carry vowel signs.\nLetters that stay on the line (alone or at the end):\nا ب ت ث د ذ ط ظ ف ك ه\nLetters with a part below the line:\nج ح خ ر ز س ش ص ض ع غ ق ل م ن و ي\nThe order of writing: first the body of the word, then the dots, last the vowel signs.\nThe book is a friend: الْكِتَابُ صَدِيقٌ.‏\nKnowledge is light: الْعِلْمُ نُورٌ.‏",
+   "evaluation": "1. Where do we meet the naskh script?\n2. Name three letters that stay on the line.\n3. Name three letters that go below the line.\n4. In which order do we write body, vowel signs and dots?\n5. Copy in your best naskh: الْعِلْمُ نُورٌ.‏\n6. What does the sentence of question 5 mean?\nAnswers:\n1. In printed books, newspapers and school books.\n2. Any three of: ا ب ت ث د ذ ط ظ ف ك ه\n3. Any three of: ج ح خ ر ز س ش ص ض ع غ ق ل م ن و ي\n4. Body, dots, vowel signs.\n5. The letters sit on the line, the dots are complete: الْعِلْمُ نُورٌ.‏\n6. Knowledge is light.",
+   "conclusion": "Compare the careless word of the beginning with the lines of the students. Say that next week they will meet a second, faster script, the one in which many people write their notes and letters.",
+   "assignment": "1. Write the 28 letters in two groups on ruled lines: on the line, below the line.\n2. Copy the three sentences once more, each three times.\n3. Look at some printed Arabic, for example on a food packet or a sign, and copy two words.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Two families of letters on the line",
+     "alt": "Two rows of naskh letters on a blue line. Above seven letters that sit on the line: alif, bā, dāl, ṭāʾ, fā, kāf, hā. Below ten letters with a part under the line: jīm, rā, ṣād, ʿayn, qāf, lām, mīm, nūn, wāw, yā."
+    }
+   ]
+  },
+  {
+   "id": "j3-arabic-1-04",
+   "term": 1,
+   "week": 4,
+   "topic": "خَطُّ الرُّقْعَةِ",
+   "subtopic": "The ruqʿa script: the quick hand for everyday notes",
+   "minutes": 40,
+   "covers": [
+    "يطالب المدرس الطلاب بكتابة بعض الكلمات وا م\" بخط الن خ وبخط الرقعة."
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. say what the ruqʿa script is used for.\n2. name four differences between naskh and ruqʿa.\n3. recognise the short forms of dots and of sīn.\n4. write simple words in ruqʿa after the teacher.",
+   "materials": "Chalkboard, Figure 1, a soft pencil, unruled and ruled paper, two or three lines in ruqʿa prepared by the teacher.",
+   "previous_knowledge": "Students know the naskh script, the line, and which letters go below it.",
+   "introduction": "Dictate an English sentence and allow only ten seconds. Look at the writings: letters are joined, dots have become strokes. \"When we hurry, our hand looks for short ways. Arabic writers have made a fine script out of such short ways.\" Its name is ruqʿa.",
+   "presentation": "Step 1: What for? Naskh is for reading, ruqʿa for quick writing by hand: notes, letters, shopping lists, headlines on signs and in newspapers.\nthe ruqʿa script: خَطُّ الرُّقْعَةِ\nWe learn to recognise it and to write a few words. Books are still written in naskh.\n\nStep 2: Four differences. Draw Figure 1, which shows the first three, and explain.\nTwo dots become one short stroke.\nThree dots become a small hat.\nSīn and shīn lose their teeth and become one long stroke.\nMost letters stay on the line; only a few still go below it, above all jīm, ḥāʾ, khāʾ, ʿayn, ghayn and mīm.\nBesides, a word often begins a little above the line and comes down to it at the left, and vowel signs are mostly left out.\n\nStep 3: Watch and copy. Now write in ruqʿa on the board, large and slowly. (If you do not feel sure in this script, practise the words beforehand or ask a colleague who writes it well.) Students copy each word four times.\nباب\nبيت\nكتاب\nسمك\nدرس\nThey say aloud what is different from naskh in each word: the stroke under yā and above tā in \"house\", the long stroke of sīn in \"fish\" and \"lesson\".\n\nStep 4: Twice the same. Students divide a page into two halves. At the right they write the word in naskh with vowel signs, at the left in ruqʿa without them.\nبَيْتٌ\nسَمَكٌ\nدَرْسٌ\nThen they read the bare words aloud with the right vowels. This is an important step towards reading without signs.\n\nStep 5: Guess the word. Show the lines you have prepared, or write three known words in ruqʿa without signs. Groups read them and write them in naskh. Speak about the reason for two scripts: a clear one for all readers, a quick one for the hand. English has the same, print and cursive writing.\n\nBoard summary:\nthe ruqʿa script: خَطُّ الرُّقْعَةِ\nNaskh is for books, ruqʿa for quick handwriting, notes and signs.\nIn ruqʿa:\n1 two dots become a short stroke,\n2 three dots become a small hat,\n3 sīn and shīn are one long stroke without teeth,\n4 most letters stay on the line, only a few go below it.\nVowel signs are mostly left out, so the reader must know the word:\nبيت is read بَيْتٌ\nسمك is read سَمَكٌ\nدرس is read دَرْسٌ\nBoth scripts have the same letters. Only the shape of the strokes changes.",
+   "evaluation": "1. For what do people use the ruqʿa script?\n2. What happens to two dots in ruqʿa?\n3. What happens to the teeth of sīn?\n4. Which script do we find in school books?\n5. Add the vowel signs: كتاب\n6. Name two letters that go below the line in ruqʿa too.\nAnswers:\n1. For quick writing by hand: notes, letters, signs.\n2. They become one short stroke.\n3. They disappear; one long stroke remains.\n4. Naskh\n5. كِتَابٌ\n6. Any two of jīm, ḥāʾ, khāʾ, ʿayn, ghayn, mīm.",
+   "conclusion": "Everybody writes his or her own name once in naskh and once in ruqʿa on a slip. Collect the slips and let the class guess three names from the quick script.",
+   "assignment": "1. Write five known words in naskh and beside them in ruqʿa.\n2. Write this sentence in both scripts:\nالْوَلَدُ فِي الْبَيْتِ.‏\n3. Read aloud and add the vowel signs:\nقلم\nمدرسة\nAnswers:\n3.\nقَلَمٌ\nمَدْرَسَةٌ",
+   "figures": [
+    {
+     "n": 1,
+     "title": "From naskh to ruqʿa",
+     "alt": "Four rows. In the middle the beginning of a letter in naskh, at the left the same in ruqʿa: tā with a short stroke for the two dots, thā with a small hat for the three dots, sīn as one long stroke without teeth, shīn as a long stroke with a small hat."
+    }
+   ]
+  },
+  {
+   "id": "j3-arabic-1-05",
+   "term": 1,
+   "week": 5,
+   "topic": "تَصْرِيفُ الْفِعْلِ الْمَاضِي",
+   "subtopic": "The past verb with all persons",
+   "minutes": 80,
+   "covers": [
+    "ي أل المدرس سيلة شفةية ليعرف قدرة معراتة\" للمفردات.",
+    "ي أل المدرس سيلة شفةية ليعرف قدرة الطلاب على لعادة ما استمعوه."
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. add the dual and the women's plural to the past verb.\n2. say the past of a verb with thirteen forms.\n3. choose the right verb for a pronoun.\n4. find out from the ending who acted.\n5. tell a short event in the past.",
+   "materials": "Chalkboard, Figure 1, two dice of cardboard or slips with pronouns, exercise books.",
+   "previous_knowledge": "Students know the past for he, she, you, I, we, you (many) and they, and the dual of nouns.",
+   "introduction": "Write katabū on the board and draw three women beside it. Shake your head. Then draw two men and shake it again. \"This form serves neither the three women nor the two men. In JSS 2 we left these places empty. Today we fill every chair in the house of the verb.\"",
+   "presentation": "Step 1: What we have. Students say the eight known forms while you write them in the right places of an empty table.\nكَتَبَ، كَتَبَتْ، كَتَبُوا\nكَتَبْتَ، كَتَبْتِ، كَتَبْتُمْ\nكَتَبْتُ، كَتَبْنَا\n\nStep 2: Exactly two. \"They two\" is humā, \"you two\" antumā. The ending of two is a long ā.\nthey two wrote (men): هُمَا كَتَبَا\nthey two wrote (women): هُمَا كَتَبَتَا\nyou two wrote: أَنْتُمَا كَتَبْتُمَا\nLet two boys, two girls and then two students in front of you act it: they write in the air, the class says the form.\n\nStep 3: Women, three or more. New pronouns: hunna, antunna.\nthey wrote (women): هُنَّ كَتَبْنَ\nyou wrote (women): أَنْتُنَّ كَتَبْتُنَّ\nCompare katabna (they, women) with katabnā (we): the long ā decides. Say both ten times in turn.\nكَتَبْنَ\nكَتَبْنَا\n\nStep 4: The whole house. Draw Figure 1. Read it in rows from right to left: one, two, many. The class reads in chorus, then boys and girls in turn. Now do the same with jalasa, orally. End of the first period.\n\nStep 5: Pronoun dice. Repeat Figure 1 with the eyes, then cover it. A student draws a slip with a pronoun, you name a verb from this list, the student builds the form. A right answer earns the next slip.\nhe entered: دَخَلَ\nhe went out: خَرَجَ\nhe opened: فَتَحَ\nhe helped: سَاعَدَ\nhe understood: فَهِمَ\nExamples:\nهُنَّ خَرَجْنَ.‏\nأَنْتُمَا فَهِمْتُمَا الدَّرْسَ.‏\nهُمَا دَخَلَا الْفَصْلَ.‏\n\nStep 6: Who was it? Read the little event. For every verb students name the person. Then they write their own event with six verbs, using at least one dual and one plural.\nدَخَلَ الْمُعَلِّمُ الْفَصْلَ.‏\nالطَّالِبَانِ فَتَحَا النَّافِذَةَ.‏\nالطَّالِبَاتُ كَتَبْنَ الدَّرْسَ.‏\nقُلْنَا: فَهِمْنَا الدَّرْسَ.‏\nqulnā means \"we said\", from qāla.\n\nBoard summary:\nThe past verb \"to write\":\nhe: كَتَبَ\nshe: كَتَبَتْ\nthey two (men): كَتَبَا\nthey two (women): كَتَبَتَا\nthey (men): كَتَبُوا\nthey (women): كَتَبْنَ\nyou (one boy): كَتَبْتَ\nyou (one girl): كَتَبْتِ\nyou two: كَتَبْتُمَا\nyou (men): كَتَبْتُمْ\nyou (women): كَتَبْتُنَّ\nI: كَتَبْتُ\nwe: كَتَبْنَا\nthey two: هُمَا\nthey (women): هُنَّ\nyou (women): أَنْتُنَّ\nThe ending tells who acted. katabna means \"they (women) wrote\", katabnā \"we wrote\". For a mixed group of men and women we use the form for men.",
+   "evaluation": "1. Put \"write\" into the past: هُنَّ ____.‏\n2. Put \"enter\" into the past: هُمَا ____ الْبَيْتَ. (two boys)\n3. Which pronoun belongs to this verb? جَلَسْتُمْ\n4. What does this verb mean? خَرَجْنَا\n5. Write in Arabic: You two opened the door.\n6. What is the difference between katabna and katabnā?\nAnswers:\n1. هُنَّ كَتَبْنَ.‏\n2. هُمَا دَخَلَا الْبَيْتَ.‏\n3. أَنْتُمْ\n4. We went out\n5. أَنْتُمَا فَتَحْتُمَا الْبَابَ.‏\n6. katabna: they (women) wrote; katabnā, with a long ā: we wrote.",
+   "conclusion": "Call thirteen students to the front; each is one chair of the house. You point, they say their forms of \"go\" in the order of Figure 1. The class repeats any form that stumbles.",
+   "assignment": "1. Write the thirteen forms of \"go\" in a table.\n2. Write five sentences in the past, each with another person.\n3. Change into the women's plural:\nالطُّلَّابُ دَخَلُوا الْفَصْلَ.‏\nAnswers:\n1.\nذَهَبَ، ذَهَبَتْ، ذَهَبَا، ذَهَبَتَا، ذَهَبُوا، ذَهَبْنَ\nذَهَبْتَ، ذَهَبْتِ، ذَهَبْتُمَا، ذَهَبْتُمْ، ذَهَبْتُنَّ\nذَهَبْتُ، ذَهَبْنَا\n3. الطَّالِبَاتُ دَخَلْنَ الْفَصْلَ.‏",
+   "figures": [
+    {
+     "n": 1,
+     "title": "The house of the past verb",
+     "alt": "A table read from the right: person, one, two, many. Five rows with the past of \"to write\": he and they (men), she and they (women), you (men), you (women), I and we."
+    }
+   ]
+  },
+  {
+   "id": "j3-arabic-1-06",
+   "term": 1,
+   "week": 6,
+   "topic": "تَصْرِيفُ الْفِعْلِ الْمُضَارِعِ",
+   "subtopic": "The present verb with all persons",
+   "minutes": 80,
+   "covers": [
+    "ي أل المدرس سيلة شفةية ليعرف قدرة معراتة\" للمفردات.",
+    "يطالب المدرس الطلاب بإعادة مااستمعوه منو."
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. say the present of a verb with all persons.\n2. name the four letters at the front and the endings at the back.\n3. change sentences from the past into the present.\n4. write six sentences with different persons.",
+   "materials": "Chalkboard, Figure 1, slips with pronouns from last week.",
+   "previous_knowledge": "Students know the whole past and the present for I, we, you, he, she, they and you (many).",
+   "introduction": "Start with a race of memory: two teams write pronouns on the board in turn, without repeating one. Count them. \"Each of these pronouns is a customer. Last week we served them all in the past. Now they want the present.\"",
+   "presentation": "Step 1: Front and back. Repeat: the past changes at the back. The present has a letter at the front and sometimes an ending too. The four front letters are hamza, nūn, yā and tā.\nأَكْتُبُ\nنَكْتُبُ\nيَكْتُبُ\nتَكْتُبُ\nStudents name the persons. For taktubu there are two answers: \"she\" and \"you\" (one boy).\n\nStep 2: Endings. Write the known forms with endings:\nتَكْتُبِينَ\nيَكْتُبُونَ\nتَكْتُبُونَ\nThen add the new ones, the dual with -āni and the women's plural with -na:\nthey two write (men): هُمَا يَكْتُبَانِ\nthey two write (women): هُمَا تَكْتُبَانِ\nyou two write: أَنْتُمَا تَكْتُبَانِ\nthey write (women): هُنَّ يَكْتُبْنَ\nyou write (women): أَنْتُنَّ تَكْتُبْنَ\nBefore -na the last letter of the verb has sukūn, as in the past.\n\nStep 3: The table. Draw Figure 1 and let the class read it from right to left. One half says the pronoun, the other the verb. Then rub out five forms and let students write them back. End of the first period.\n\nStep 4: Echo and change. Say a sentence; a student repeats it exactly; the next student changes the person that you call.\nالْوَلَدُ يَلْعَبُ فِي الْمَلْعَبِ.‏\nالْوَلَدَانِ يَلْعَبَانِ فِي الْمَلْعَبِ.‏\nالْأَوْلَادُ يَلْعَبُونَ فِي الْمَلْعَبِ.‏\nالْبَنَاتُ يَلْعَبْنَ فِي الْمَلْعَبِ.‏\nbanāt is the plural of bint. Do the same with \"read in the library\".\n\nStep 5: From yesterday to today. Give the past, students give the present. Teach that the vowel in the middle must be learnt with each verb.\nhe entered, he enters: دَخَلَ / يَدْخُلُ\nhe sat, he sits: جَلَسَ / يَجْلِسُ\nhe opened, he opens: فَتَحَ / يَفْتَحُ\nhe understood, he understands: فَهِمَ / يَفْهَمُ\nA good learner writes both forms side by side, as we do with singular and plural.\n\nStep 6: Sentences. Students write six sentences about their school at this moment; each has another person. Partners check the front letter and the ending.\n\nBoard summary:\nThe present verb \"to write\":\nhe: يَكْتُبُ\nshe: تَكْتُبُ\nthey two (men): يَكْتُبَانِ\nthey two (women): تَكْتُبَانِ\nthey (men): يَكْتُبُونَ\nthey (women): يَكْتُبْنَ\nyou (one boy): تَكْتُبُ\nyou (one girl): تَكْتُبِينَ\nyou two: تَكْتُبَانِ\nyou (men): تَكْتُبُونَ\nyou (women): تَكْتُبْنَ\nI: أَكْتُبُ\nwe: نَكْتُبُ\nEvery form begins with hamza, nūn, yā or tā. Endings: -āni for two, -ūna for many men, -na for many women, -īna for one girl.\nLearn past and present together:\nدَخَلَ / يَدْخُلُ\nجَلَسَ / يَجْلِسُ\nفَتَحَ / يَفْتَحُ",
+   "evaluation": "1. Name the four letters at the front of the present verb.\n2. Put \"play\" into the present: هُمَا ____. (two boys)\n3. Put \"write\" into the present: الْبَنَاتُ ____ الدَّرْسَ.‏\n4. Write the present for \"he\": جَلَسَ\n5. Which two persons can this form mean? تَكْتُبُ\n6. Change into the present: دَخَلُوا الْفَصْلَ.‏\nAnswers:\n1. Hamza, nūn, yā and tā.\n2. هُمَا يَلْعَبَانِ.‏\n3. الْبَنَاتُ يَكْتُبْنَ الدَّرْسَ.‏\n4. يَجْلِسُ\n5. \"She\" and \"you\" (one boy).\n6. يَدْخُلُونَ الْفَصْلَ.‏",
+   "conclusion": "Hold the race once more, now with verb forms instead of pronouns: each team writes one present form of \"go\" in turn, none twice. The team that finds the last one wins.",
+   "assignment": "1. Write the thirteen forms of \"open\" in the present.\n2. Write past and present of six verbs side by side.\n3. Change into the present:\nالطَّالِبَاتُ خَرَجْنَ مِنَ الْفَصْلِ.‏\nالْوَلَدَانِ جَلَسَا تَحْتَ الشَّجَرَةِ.‏\nAnswers:\n1.\nيَفْتَحُ، تَفْتَحُ، يَفْتَحَانِ، تَفْتَحَانِ، يَفْتَحُونَ، يَفْتَحْنَ\nتَفْتَحُ، تَفْتَحِينَ، تَفْتَحَانِ، تَفْتَحُونَ، تَفْتَحْنَ\nأَفْتَحُ، نَفْتَحُ\n3.\nالطَّالِبَاتُ يَخْرُجْنَ مِنَ الْفَصْلِ.‏\nالْوَلَدَانِ يَجْلِسَانِ تَحْتَ الشَّجَرَةِ.‏",
+   "figures": [
+    {
+     "n": 1,
+     "title": "The house of the present verb",
+     "alt": "A table read from the right: person, one, two, many. Five rows with the present of \"to write\": he and they (men), she and they (women), you (men), you (women), I and we."
+    }
+   ]
+  },
+  {
+   "id": "j3-arabic-1-07",
+   "term": 1,
+   "week": 7,
+   "topic": "الْمِهَنُ وَالْأَدَوَاتُ",
+   "subtopic": "Craftsmen and their tools: the carpenter and the farmer",
+   "minutes": 40,
+   "covers": [
+    "ي أل المدرس سيلة شفةية ليعرف قدرة معراتة\" للمفردات.",
+    "ي أل المدرس سيلة شفةية ليعرف قدرة الطلاب على لعادة ما استمعوه."
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. name six occupations of the pattern faʿʿāl.\n2. name eight tools in Arabic.\n3. say who uses which tool.\n4. explain the patterns of the words for workers and tools.",
+   "materials": "Figure 1, a ruler, a basket and other harmless things, chalkboard.",
+   "previous_knowledge": "Students know occupations such as muʿallim, ṭabīb and fallāḥ, the preposition bi- and the present verb.",
+   "introduction": "Mime three jobs without a word: sawing, hoeing, sewing. The class calls the jobs in English. Then write ʿ-m-l, the letters of \"work\", on the board and say, \"In Arabic a good listener can often hear from the shape of a word that it is a worker or a tool.\"",
+   "presentation": "Step 1: The worker with the double letter. Many crafts have the pattern faʿʿāl: the second letter is doubled, a long ā follows. Read and feel the shadda.\na carpenter: نَجَّارٌ\na farmer: فَلَّاحٌ\na tailor: خَيَّاطٌ\na baker: خَبَّازٌ\na blacksmith: حَدَّادٌ\na cook: طَبَّاخٌ\nStudents discover old friends: khubz is bread, and khabbāz the man who bakes it; yaṭbukhu is he cooks, and ṭabbākh the cook. A woman gets tā marbūṭa: khayyāṭa.\n\nStep 2: Tools. Show Figure 1, four tools of the carpenter and four of the farmer.\na saw: مِنْشَارٌ\na hammer: مِطْرَقَةٌ\na nail: مِسْمَارٌ\na ruler: مِسْطَرَةٌ\na hoe: مِعْزَقَةٌ\na shovel: مِجْرَفَةٌ\na sickle: مِنْجَلٌ\na basket: سَلَّةٌ\nAsk, \"With which sound do seven of them begin?\" (mi-) Remember milʿaqa, the spoon.\n\nStep 3: Who does what? New verbs:\nhe makes: يَصْنَعُ\nhe plants, he grows: يَزْرَعُ\nhe harvests: يَحْصُدُ\nالنَّجَّارُ يَصْنَعُ الْكُرْسِيَّ مِنَ الْخَشَبِ.‏\nيَقْطَعُ النَّجَّارُ الْخَشَبَ بِالْمِنْشَارِ.‏\nالْفَلَّاحُ يَزْرَعُ الذُّرَةَ.‏\nيَحْصُدُ الْفَلَّاحُ الْأَرُزَّ بِالْمِنْجَلِ.‏\n\nStep 4: Ask and answer. In pairs, with Figure 1:\nلِمَنْ هٰذَا الْمِنْشَارُ؟\nهٰذَا الْمِنْشَارُ لِلنَّجَّارِ.‏\nبِمَاذَا يَعْمَلُ الْفَلَّاحُ؟\nيَعْمَلُ بِالْمِعْزَقَةِ.‏\nli-man means \"for whom, whose?\"\n\nStep 5: Guess the tool. A student thinks of a tool and says in Arabic only what it does or who uses it. The others guess. Talk for a minute about safety: sharp tools are carried with the edge down, laid away after work, and used only with an adult who knows them.\n\nBoard summary:\nWorkers, pattern faʿʿāl:\na carpenter: نَجَّارٌ\na farmer: فَلَّاحٌ\na tailor: خَيَّاطٌ\na baker: خَبَّازٌ\na blacksmith: حَدَّادٌ\na cook: طَبَّاخٌ\nTools, mostly with mi-:\na saw: مِنْشَارٌ\na hammer: مِطْرَقَةٌ\na nail: مِسْمَارٌ\na hoe: مِعْزَقَةٌ\na shovel: مِجْرَفَةٌ\na sickle: مِنْجَلٌ\nhe makes: يَصْنَعُ\nhe plants: يَزْرَعُ\nThe carpenter makes the chair from wood:\nالنَّجَّارُ يَصْنَعُ الْكُرْسِيَّ مِنَ الْخَشَبِ.‏\nThe farmer harvests the rice with the sickle:\nيَحْصُدُ الْفَلَّاحُ الْأَرُزَّ بِالْمِنْجَلِ.‏\nWhose saw is this? li-man means \"for whom?\"\nلِمَنْ هٰذَا الْمِنْشَارُ؟",
+   "evaluation": "1. What does this word mean? خَيَّاطٌ\n2. Write in Arabic: a carpenter.\n3. Write in Arabic: a hammer.\n4. بِمَاذَا يَقْطَعُ النَّجَّارُ الْخَشَبَ؟ (With what does the carpenter cut the wood?)\n5. Which word does not belong here? مِعْزَقَةٌ، مِنْجَلٌ، خَبَّازٌ\n6. With which letter and vowel do many names of tools begin?\nAnswers:\n1. A tailor\n2. نَجَّارٌ\n3. مِطْرَقَةٌ\n4. يَقْطَعُ الْخَشَبَ بِالْمِنْشَارِ.‏\n5. خَبَّازٌ (a baker: a person, not a tool)\n6. With mīm and kasra: mi-.",
+   "conclusion": "Mime the three jobs of the beginning again; now the class answers in Arabic with worker and tool. Ask who has a craftsman in the family, and let the class say thank you for that person's work.",
+   "assignment": "1. Draw and label four tools you have seen, with their Arabic names.\n2. Write five sentences: who works with what?\n3. Match worker and thing:\nالْخَبَّازُ، النَّجَّارُ، الْخَيَّاطُ\nالْخَشَبُ، الْقَمِيصُ، الْخُبْزُ\nAnswers:\n3.\nالْخَبَّازُ / الْخُبْزُ\nالنَّجَّارُ / الْخَشَبُ\nالْخَيَّاطُ / الْقَمِيصُ",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Tools of the carpenter and the farmer",
+     "alt": "Above four things of the carpenter from right to left: saw, hammer, nail, ruler. Below four tools of the farmer: hoe, shovel, sickle, basket. Each has its Arabic name."
+    }
+   ],
+   "care": "Read this first: the lesson names saws, sickles and other sharp tools. Show pictures; real things in class are only a ruler and the like. Students use such tools only with an adult who knows them. Speak with respect of every occupation."
+  },
+  {
+   "id": "j3-arabic-1-08",
+   "term": 1,
+   "week": 8,
+   "topic": "أَهَمِّيَّةُ النَّجَّارِ وَالْفَلَّاحِ",
+   "subtopic": "A dialogue: the importance of the carpenter and the farmer",
+   "minutes": 40,
+   "covers": [
+    "يختبر المدرس مقدرة الطلاب على ايوار ال يط عب همية النجار والفلاح.",
+    "يطالب المدرس الطلاب بإعادة مااستمعوه منو."
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. understand and repeat a dialogue on two occupations.\n2. give two reasons why each of them is important.\n3. agree and disagree politely in Arabic.\n4. act the talk with two other occupations.",
+   "materials": "The dialogue on cardboard, a small piece of wood and a maize cob or some rice, chalkboard.",
+   "previous_knowledge": "Students know the words for workers and tools, \"he makes\" and \"he plants\", and muhimmāni from JSS 1.",
+   "introduction": "Hold the piece of wood in one hand and the maize in the other. \"One family has only this, another only that. Can either of them live well?\" Let two students speak for the wood and two for the maize, one sentence each. \"The two children in our dialogue have the same quarrel. Let us see who wins.\"",
+   "presentation": "Step 1: New words and phrases.\nimportance: أَهَمِّيَّةٌ\nhe feeds: يُطْعِمُ\nthe store: الْمَخْزَنُ\nwithout: بِدُونِ\nso, then: إِذَنْ\nyou are right (to a girl): أَنْتِ عَلَى حَقٍّ\nthat is not right: هٰذَا غَيْرُ صَحِيحٍ\nchairs: الْكَرَاسِيُّ\n\nStep 2: Listening. Books closed, two readings. Ask in English: What does Said's father make? What does Halima's father grow? Who feeds the carpenter?\nسَعِيدٌ: أَبِي نَجَّارٌ. يَصْنَعُ الْأَبْوَابَ وَالْكَرَاسِيَّ.‏\nحَلِيمَةُ: وَأَبِي فَلَّاحٌ. يَزْرَعُ الذُّرَةَ وَالْأَرُزَّ.‏\nسَعِيدٌ: النَّجَّارُ مُهِمٌّ. نَحْنُ نَجْلِسُ عَلَى الْكَرَاسِيِّ.‏\nحَلِيمَةُ: وَالْفَلَّاحُ مُهِمٌّ. نَحْنُ نَأْكُلُ كُلَّ يَوْمٍ.‏\nسَعِيدٌ: مَنْ يَصْنَعُ بَابَ الْمَخْزَنِ؟\nحَلِيمَةُ: النَّجَّارُ يَصْنَعُ الْبَابَ. وَمَنْ يُطْعِمُ النَّجَّارَ؟\nسَعِيدٌ: الْفَلَّاحُ يُطْعِمُ النَّجَّارَ. أَنْتِ عَلَى حَقٍّ.‏\nحَلِيمَةُ: إِذَنْ، النَّجَّارُ وَالْفَلَّاحُ مُهِمَّانِ.‏\nسَعِيدٌ: نَعَمْ. الْفَلَّاحُ يَعْمَلُ لِلنَّجَّارِ، وَالنَّجَّارُ يَعْمَلُ لِلْفَلَّاحِ.‏\n\nStep 3: Repeat what you heard. Each line goes through the class once: three students give it back one after the other. Then the two halves of the class read the roles, first as a quarrel, at the end as friends. Listen for the shadda in najjār and fallāḥ.\n\nStep 4: Reasons. Ask and answer; every answer may be short.\nلِمَاذَا النَّجَّارُ مُهِمٌّ؟\nالنَّجَّارُ يَصْنَعُ الْأَبْوَابَ وَالْكَرَاسِيَّ.‏\nلِمَاذَا الْفَلَّاحُ مُهِمٌّ؟\nالْفَلَّاحُ يَزْرَعُ الطَّعَامَ.‏\nلَا نَأْكُلُ بِدُونِ الْفَلَّاحِ.‏\nlimādhā asks \"why?\"\n\nStep 5: Your turn. Groups of two take two other occupations, for example baker and tailor or teacher and nurse. They prepare six lines: my father or mother is ..., he or she ..., both are important. Remind them that a woman's occupation needs the feminine form. Three pairs act; the class names one good reason it heard.\n\nBoard summary:\nimportance: أَهَمِّيَّةٌ\nhe feeds: يُطْعِمُ\nwithout: بِدُونِ\nwhy? لِمَاذَا؟\nchairs: الْكَرَاسِيُّ\nYou are right (to a boy, to a girl):\nأَنْتَ عَلَى حَقٍّ. / أَنْتِ عَلَى حَقٍّ.‏\nThe carpenter makes the doors and the chairs:\nالنَّجَّارُ يَصْنَعُ الْأَبْوَابَ وَالْكَرَاسِيَّ.‏\nThe farmer grows maize and rice:\nالْفَلَّاحُ يَزْرَعُ الذُّرَةَ وَالْأَرُزَّ.‏\nWe do not eat without the farmer:\nلَا نَأْكُلُ بِدُونِ الْفَلَّاحِ.‏\nSo the carpenter and the farmer are important:\nإِذَنْ، النَّجَّارُ وَالْفَلَّاحُ مُهِمَّانِ.‏\nEvery honest work helps other people. After bidūni the noun ends in kasra. For two persons \"important\" is muhimmāni.",
+   "evaluation": "1. مَاذَا يَصْنَعُ أَبُو سَعِيدٍ؟ (What does Said's father make?)\n2. مَاذَا يَزْرَعُ أَبُو حَلِيمَةَ؟ (What does Halima's father grow?)\n3. مَنْ يُطْعِمُ النَّجَّارَ؟ (Who feeds the carpenter?)\n4. Tell a boy in Arabic that he is right.\n5. What does this sentence mean? لَا نَأْكُلُ بِدُونِ الْفَلَّاحِ.‏\n6. Write in Arabic: The carpenter is important.\nAnswers:\n1. يَصْنَعُ الْأَبْوَابَ وَالْكَرَاسِيَّ.‏\n2. يَزْرَعُ الذُّرَةَ وَالْأَرُزَّ.‏\n3. الْفَلَّاحُ يُطْعِمُ النَّجَّارَ.‏\n4. أَنْتَ عَلَى حَقٍّ.‏\n5. We do not eat without the farmer.\n6. النَّجَّارُ مُهِمٌّ.‏",
+   "conclusion": "Lay the wood and the maize side by side on the desk and let the class say the last line of the dialogue. Ask which occupation somebody in the class would like to learn, and answer with a respectful \"mumtāz\", excellent.",
+   "assignment": "1. Copy the dialogue and learn one role.\n2. Write six lines on the importance of two other occupations.\n3. Write in Arabic: He works for the farmer.\nAnswers:\n3. يَعْمَلُ لِلْفَلَّاحِ.‏"
+  },
+  {
+   "id": "j3-arabic-1-09",
+   "term": 1,
+   "week": 9,
+   "topic": "أَدَوَاتُ الِاسْتِفْهَامِ",
+   "subtopic": "Question words, and \"why\" with \"because\"",
+   "minutes": 40,
+   "covers": [
+    "ي أل المدرس سيلة شفةية ليعرف قدرة الطلاب على لعادة ما استمعوه.",
+    "ي أل المدرس سيلة شفةية ليعرف قدرة معراتة\" للمفردات."
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. use nine question words correctly.\n2. ask for one marked part of a sentence.\n3. answer \"why\" with li-anna.\n4. interview a partner with six questions.",
+   "materials": "Chalkboard, Figure 1, slips with answers.",
+   "previous_knowledge": "Students have met man, mā, mādhā, hal, ayna, matā, kayfa, kam and limādhā in single lessons.",
+   "introduction": "Tell the class, \"I have a thing in my bag. You may ask me ten questions, but only in Arabic.\" Answer briefly in Arabic. After ten questions show the thing (a lemon, a key, a letter). Write the question words that were used on the board: \"These are the keys that opened my bag. How many keys do we have in all?\"",
+   "presentation": "Step 1: The bunch of keys. Draw Figure 1 and read each word with its answer.\nwho? مَنْ؟\nwhat? (before a noun) مَا؟\nwhat? (before a verb) مَاذَا؟\nwhere? أَيْنَ؟\nwhen? مَتَى؟\nhow? كَيْفَ؟\nhow many? كَمْ؟\nwhy? لِمَاذَا؟\nyes or no? هَلْ؟\nAll of them stand at the beginning of the question. The other words keep their order; Arabic needs no helping word like the English \"do\" or \"did\".\n\nStep 2: Look at the answer first. Write a sentence and ask for one part after the other. Mark that part with chalk.\nذَهَبَ أَحْمَدُ إِلَى السُّوقِ أَمْسِ.‏\nمَنْ ذَهَبَ إِلَى السُّوقِ؟\nإِلَى أَيْنَ ذَهَبَ أَحْمَدُ؟\nمَتَى ذَهَبَ أَحْمَدُ إِلَى السُّوقِ؟\nStudents do the same with this sentence:\nقَرَأَتْ مَرْيَمُ كِتَابًا فِي الْمَكْتَبَةِ.‏\n\nStep 3: Little words in front. A preposition may stand before the question word:\nfrom where? مِنْ أَيْنَ؟\nwith whom? مَعَ مَنْ؟\nwith what? بِمَاذَا؟\nfor whom? لِمَنْ؟\nمِنْ أَيْنَ أَنْتَ؟\nأَنَا مِنْ كَانُو.‏\n\nStep 4: Why and because. Teach li-anna, \"because\". It takes the joined pronouns.\nbecause he: لِأَنَّهُ\nbecause she: لِأَنَّهَا\nbecause I: لِأَنَّنِي\nلِمَاذَا هُوَ فِي الْبَيْتِ؟\nلِأَنَّهُ مَرِيضٌ.‏\nلِمَاذَا تَشْرَبِينَ الْمَاءَ؟\nلِأَنَّنِي عَطْشَانَةٌ.‏\nʿaṭshāna is \"thirsty\" for a girl; a boy says ʿaṭshān, a hungry boy jawʿān.\n\nStep 5: Interview. Partners ask each other six questions with six different keys and note the answers. Then each tells the class two things about the partner. Private questions need no answer; \"lā aʿrifu\", I do not know, or a smile is enough.\n\nBoard summary:\nwho? مَنْ؟\nwhat? مَا؟ / مَاذَا؟\nwhere? أَيْنَ؟\nwhen? مَتَى؟\nhow? كَيْفَ؟\nhow many? كَمْ؟\nwhy? لِمَاذَا؟\nyes or no? هَلْ؟\nfrom where? مِنْ أَيْنَ؟\nwith whom? مَعَ مَنْ؟\nmā stands before a noun, mādhā before a verb. After kam the noun is singular with -an.\nWhere are you from? I am from Kano:\nمِنْ أَيْنَ أَنْتَ؟ أَنَا مِنْ كَانُو.‏\nWhy is he in the house? Because he is sick:\nلِمَاذَا هُوَ فِي الْبَيْتِ؟ لِأَنَّهُ مَرِيضٌ.‏\nThe question word stands at the beginning. li-anna, \"because\", takes the joined pronouns: li-annahu, li-annahā, li-annanī.",
+   "evaluation": "1. Which question word asks for a place?\n2. Ask for the time: سَافَرَ أَبِي يَوْمَ الْأَحَدِ.‏\n3. Ask for the person: كَتَبَتْ سَلْمَى الرِّسَالَةَ.‏\n4. Put in mā or mādhā: ‏____ تَأْكُلُ؟\n5. Answer with \"because he is sick\": لِمَاذَا لَا يَلْعَبُ يُوسُفُ؟\n6. Ask a boy in Arabic where he is from.\nAnswers:\n1. أَيْنَ (where)\n2. مَتَى سَافَرَ أَبُوكَ؟\n3. مَنْ كَتَبَ الرِّسَالَةَ؟\n4. مَاذَا تَأْكُلُ؟\n5. لِأَنَّهُ مَرِيضٌ.‏\n6. مِنْ أَيْنَ أَنْتَ؟",
+   "conclusion": "Explain answers 2 and 3: \"my father\" becomes \"your father\" when another person asks, and after man the verb has the form for \"he\". Then play the bag game once more with another thing and five questions only.",
+   "assignment": "1. Write one question with each of the nine words.\n2. Write an interview with a person of your family in eight lines.\n3. Ask for the words in brackets:\nالْكِتَابُ (عَلَى الطَّاوِلَةِ).‏\nفِي الْفَصْلِ (عِشْرُونَ) طَالِبًا.‏\nAnswers:\n3.\nأَيْنَ الْكِتَابُ؟\nكَمْ طَالِبًا فِي الْفَصْلِ؟",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Nine question words",
+     "alt": "A table read from the right: what the word asks for, the question word, and an example of an answer: person, thing, place, time, way, number, reason, yes or no."
+    }
+   ]
+  },
+  {
+   "id": "j3-arabic-1-10",
+   "term": 1,
+   "week": 10,
+   "topic": "الْمُطَالَعَةُ: شَجَرَةُ جَدِّي",
+   "subtopic": "Reading: my grandfather's tree",
+   "minutes": 40,
+   "covers": [
+    "يختبر المدرس مقدرة الطلاب على قرا ة النص المختار.",
+    "ي أل المدرس سيلة شفةية ليعرف قدرة الطلاب على لعادة ما استمعوه."
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. read a story of nine lines aloud with feeling.\n2. answer six questions on it, also \"why\" questions.\n3. find verbs of the past, present and future in it.\n4. say in their own words what the story teaches.",
+   "materials": "The story on cardboard, a mango stone or another seed, exercise books.",
+   "previous_knowledge": "Students know the forms of the past and present, the future with sa-, and question words.",
+   "introduction": "Show the mango stone and ask, \"How long must I wait until this gives me fruit?\" (Several years.) \"And if I am already very old, why should I put it into the ground?\" Let some students answer. Do not say yet what you think; the old man in the story will do it.",
+   "presentation": "Step 1: Before reading. New words:\nhe planted: غَرَسَ\nmango: مَانْجُو\nhe watered: سَقَى\nhe used to water: كَانَ يَسْقِي\nthey laughed: ضَحِكُوا\nyears: سَنَوَاتٌ\nits fruit: ثَمَرُهَا\nsweet: حُلْوٌ\n\nStep 2: Listening. Read the story twice, slowly, and change your voice for the children and for the grandfather.\nغَرَسَ جَدِّي شَجَرَةَ مَانْجُو أَمَامَ الْبَيْتِ.‏\nكَانَتِ الشَّجَرَةُ صَغِيرَةً.‏\nكَانَ جَدِّي يَسْقِي الشَّجَرَةَ كُلَّ يَوْمٍ.‏\nضَحِكَ الْأَوْلَادُ وَقَالُوا: أَنْتَ كَبِيرٌ يَا جَدِّي! مَتَى تَأْكُلُ مِنْ هٰذِهِ الشَّجَرَةِ؟\nقَالَ جَدِّي: أَكَلْتُ مِنْ شَجَرَةِ أَبِي، وَأَنْتُمْ سَتَأْكُلُونَ مِنْ شَجَرَتِي.‏\nبَعْدَ سَنَوَاتٍ كَثِيرَةٍ كَبُرَتِ الشَّجَرَةُ.‏\nالْآنَ نَجْلِسُ تَحْتَهَا وَنَأْكُلُ ثَمَرَهَا. هُوَ حُلْوٌ.‏\nأَمْسِ غَرَسْتُ أَنَا شَجَرَةً صَغِيرَةً.‏\nسَيَأْكُلُ مِنْهَا أَوْلَادٌ لَا أَعْرِفُهُمْ.‏\nkaburat means \"it grew big\", taḥtahā \"under it\", aʿrifuhum \"I know them\".\n\nStep 3: Reading. Give the parts: narrator, children, grandfather. Three groups read, then single students. Explain the long sentence of the grandfather once more, phrase by phrase, and let everybody say it.\n\nStep 4: Questions.\nأَيْنَ غَرَسَ الْجَدُّ الشَّجَرَةَ؟\nغَرَسَ الْجَدُّ الشَّجَرَةَ أَمَامَ الْبَيْتِ.‏\nلِمَاذَا ضَحِكَ الْأَوْلَادُ؟\nلِأَنَّ الْجَدَّ كَبِيرٌ.‏\nAfter li-anna a noun takes fatḥa: al-jadda.\nThen collect verbs in three columns: past (gharasa, ḍaḥika, akaltu), present (naʾkulu, najlisu), future (sa-taʾkulūna, sa-yaʾkulu).\n\nStep 5: What does it teach? In English: Which trees, schools or roads do we use that others made for us? What can we do for those who come after us? Each student writes one Arabic sentence that begins with sa-, for example:\nسَأَغْرِسُ شَجَرَةً.‏\n\nBoard summary:\nhe planted: غَرَسَ\nmango: مَانْجُو\nhe used to water: كَانَ يَسْقِي\nthey laughed: ضَحِكُوا\nyears: سَنَوَاتٌ\nsweet: حُلْوٌ\nMy grandfather planted a mango tree in front of the house:\nغَرَسَ جَدِّي شَجَرَةَ مَانْجُو أَمَامَ الْبَيْتِ.‏\nI ate from my father's tree, and you will eat from my tree:\nأَكَلْتُ مِنْ شَجَرَةِ أَبِي، وَأَنْتُمْ سَتَأْكُلُونَ مِنْ شَجَرَتِي.‏\nNow we sit under it and eat its fruit:\nالْآنَ نَجْلِسُ تَحْتَهَا وَنَأْكُلُ ثَمَرَهَا.‏\nThe story shows that a good person also works for those who come later. kāna with a present verb tells what somebody did again and again.",
+   "evaluation": "1. مَاذَا غَرَسَ الْجَدُّ؟ (What did the grandfather plant?)\n2. مَتَى كَانَ الْجَدُّ يَسْقِي الشَّجَرَةَ؟ (When did the grandfather water the tree?)\n3. مَنْ يَجْلِسُ تَحْتَ الشَّجَرَةِ الْآنَ؟ (Who sits under the tree now?)\n4. Find one verb of the future in the story.\n5. What does this word mean? حُلْوٌ\n6. Why did the grandfather plant a tree although he was old?\nAnswers:\n1. غَرَسَ شَجَرَةَ مَانْجُو.‏\n2. كَانَ يَسْقِي الشَّجَرَةَ كُلَّ يَوْمٍ.‏\n3. الْأُسْرَةُ تَجْلِسُ تَحْتَ الشَّجَرَةِ.‏\n4. سَتَأْكُلُونَ (or: سَيَأْكُلُ)‏\n5. Sweet\n6. So that the children after him would eat its fruit, as he had eaten from his father's tree.",
+   "conclusion": "Put the mango stone into a pot or into the ground of the school garden together, if you can, and wash hands afterwards. The student who waters it first says the sentence with sa-aghrisu.",
+   "assignment": "1. Tell the story to an old person and ask what he or she once planted or built. Write one Arabic sentence about it.\n2. Write the story again in five sentences.\n3. Put into the past:\nيَغْرِسُ جَدِّي شَجَرَةً.‏\nنَأْكُلُ الثَّمَرَ.‏\nAnswers:\n3.\nغَرَسَ جَدِّي شَجَرَةً.‏\nأَكَلْنَا الثَّمَرَ.‏"
+  },
+  {
+   "id": "j3-arabic-2-01",
+   "term": 2,
+   "week": 1,
+   "topic": "فِي الْمَطَارِ",
+   "subtopic": "At the airport: words, places and the way to the aeroplane",
+   "minutes": 40,
+   "covers": [
+    "ي أل المدرس سيلة شفةية ليعرف قدرة معراتة\" للمفردات.",
+    "ي أل المدرس سيلة شفةية ليعرف قدرة الطلاب على لعادة ما استمعوه."
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. name ten words of the airport in Arabic.\n2. describe the way of a traveller in the right order.\n3. use the verbs travel, wait, arrive and board.\n4. answer questions about Figure 1.",
+   "materials": "Figure 1, a toy ticket of paper, a school bag as a suitcase, chalkboard.",
+   "previous_knowledge": "Students know means of transport, telling the time, and words such as before, after and then.",
+   "introduction": "Put chairs in two rows with a path between them and hang up a sign, \"Gate 3\". Do not explain it. The class guesses where it is. Ask who has been to an airport or a motor park and what one must show there. \"Today the motor park gets wings.\"",
+   "presentation": "Step 1: People and things. Read and repeat.\nan airport: مَطَارٌ\na traveller: مُسَافِرٌ / مُسَافِرَةٌ\na pilot: طَيَّارٌ\nan officer: مُوَظَّفٌ / مُوَظَّفَةٌ\na ticket: تَذْكِرَةٌ\na passport: جَوَازُ سَفَرٍ\na suitcase, a bag: حَقِيبَةٌ\nthe scales: الْمِيزَانُ\na gate: بَوَّابَةٌ\na journey, a flight: رِحْلَةٌ\nLet students find relatives: ṭayyār, ṭāʾira, maṭār. They belong to ṭāra, \"he flew\". Ṭayyār has the pattern of the craftsmen.\n\nStep 2: What travellers do. Four verbs:\nhe travels: يُسَافِرُ\nhe waits for: يَنْتَظِرُ\nhe arrives: يَصِلُ\nhe boards, he rides: يَرْكَبُ\nالْمُسَافِرُ يَنْتَظِرُ الطَّائِرَةَ.‏\nتَصِلُ الطَّائِرَةُ فِي السَّاعَةِ الرَّابِعَةِ.‏\nيَرْكَبُ الْمُسَافِرُونَ الطَّائِرَةَ.‏\n\nStep 3: The way. Draw Figure 1, five stations from right to left. Read the text while a finger follows.\nأَوَّلًا يَدْخُلُ الْمُسَافِرُ الْمَطَارَ.‏\nثُمَّ يَضَعُ الْحَقِيبَةَ عَلَى الْمِيزَانِ.‏\nثُمَّ يَنْظُرُ الْمُوَظَّفُ إِلَى التَّذْكِرَةِ وَجَوَازِ السَّفَرِ.‏\nبَعْدَ ذٰلِكَ يَذْهَبُ الْمُسَافِرُ إِلَى الْبَوَّابَةِ.‏\nوَأَخِيرًا يَرْكَبُ الطَّائِرَةَ.‏\nawwalan means \"first\", baʿda dhālika \"after that\", akhīran \"finally\". For a flight inside the country a passport is not always asked for, but every traveller must prove who he or she is. The rules change, so ask the airline before the journey.\n\nStep 4: Questions.\nأَيْنَ يَضَعُ الْمُسَافِرُ الْحَقِيبَةَ؟\nيَضَعُ الْحَقِيبَةَ عَلَى الْمِيزَانِ.‏\nمَنْ يَنْظُرُ إِلَى التَّذْكِرَةِ؟\nالْمُوَظَّفُ يَنْظُرُ إِلَى التَّذْكِرَةِ.‏\n\nStep 5: Our airport. The rows of chairs are the aeroplane. Students play officer, travellers and pilot. A speaker reads the five sentences and the players do what they hear. Change the speaker. Give one rule for real journeys: never carry a bag for a stranger.\n\nBoard summary:\nan airport: مَطَارٌ\na traveller: مُسَافِرٌ\na pilot: طَيَّارٌ\nan officer: مُوَظَّفٌ\na ticket: تَذْكِرَةٌ\na passport: جَوَازُ سَفَرٍ\nthe scales: الْمِيزَانُ\na gate: بَوَّابَةٌ\na journey: رِحْلَةٌ\nhe waits for: يَنْتَظِرُ\nhe arrives: يَصِلُ\nhe boards: يَرْكَبُ\nfirst: أَوَّلًا\nafter that: بَعْدَ ذٰلِكَ\nfinally: أَخِيرًا\nThe traveller waits for the aeroplane:\nالْمُسَافِرُ يَنْتَظِرُ الطَّائِرَةَ.‏\nThe aeroplane arrives at four o'clock:\nتَصِلُ الطَّائِرَةُ فِي السَّاعَةِ الرَّابِعَةِ.‏\nThe words maṭār, ṭāʾira and ṭayyār belong together: airport, aeroplane, pilot. \"He waits for\" needs no preposition in Arabic; the noun takes fatḥa.",
+   "evaluation": "1. What does this word mean? تَذْكِرَةٌ\n2. Write in Arabic: a pilot.\n3. إِلَى أَيْنَ يَذْهَبُ الْمُسَافِرُ بَعْدَ الْمِيزَانِ وَالتَّذْكِرَةِ؟ (Where does the traveller go after scales and ticket?)\n4. Write in Arabic: He waits for the aeroplane.\n5. Which word means \"finally\"? أَوَّلًا، أَخِيرًا، ثُمَّ\n6. What must we never do for a stranger on a journey?\nAnswers:\n1. A ticket\n2. طَيَّارٌ\n3. يَذْهَبُ إِلَى الْبَوَّابَةِ.‏\n4. يَنْتَظِرُ الطَّائِرَةَ.‏\n5. أَخِيرًا\n6. Carry a bag for him or her.",
+   "conclusion": "Announce a flight in Arabic from the desk with town and hour. The \"travellers\" stand up, take their bags and leave the class through Gate 3 at the end of the lesson.",
+   "assignment": "1. Draw a ticket with name, from, to, day and hour in Arabic.\n2. Write the way of a traveller in five sentences from memory.\n3. Put into the plural: الْمُسَافِرُ يَنْتَظِرُ الْحَافِلَةَ.‏\nAnswers:\n3. الْمُسَافِرُونَ يَنْتَظِرُونَ الْحَافِلَةَ.‏",
+   "figures": [
+    {
+     "n": 1,
+     "title": "The way of the traveller",
+     "alt": "Five numbered stations from right to left, joined by arrows: 1 the entrance of the airport, 2 a bag on the scales, 3 ticket and passport, 4 the gate, 5 the aeroplane, each with its Arabic name."
+    }
+   ],
+   "care": "Read this first: the lesson is about travelling. Say that children stay with their own adults and carry no bag for a stranger. Let nobody be ashamed who has never seen an airport. The papers asked for on flights inside Nigeria are changing, so send families to the airline for the present rule."
+  },
+  {
+   "id": "j3-arabic-2-02",
+   "term": 2,
+   "week": 2,
+   "topic": "لِقَاءٌ فِي الْمَطَارِ",
+   "subtopic": "A dialogue: meeting at the airport",
+   "minutes": 40,
+   "covers": [
+    "يطالب المدرس الطلاب بإجرا ايوار ال يط لقا في المطار.",
+    "يطالب المدرس الطلاب بإعادة مااستمعوه منو."
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. understand and repeat a dialogue of eleven lines.\n2. ask about arrival and destination.\n3. use good wishes for a journey.\n4. act a meeting at an airport or a motor park.",
+   "materials": "The dialogue on cardboard, two bags, a paper ticket, the airport picture of last week.",
+   "previous_knowledge": "Students know the words of the airport and the verbs wait, arrive and travel.",
+   "introduction": "Ask, \"What do people say at an airport or a motor park that they say nowhere else?\" Collect: have you got your ticket, when does it leave, safe journey, welcome. Mark the phrases that the class can already say in Arabic with a tick. By the end of the lesson all of them shall have one.",
+   "presentation": "Step 1: New phrases.\nI am waiting for: أَنْتَظِرُ\nmy uncle (father's brother): عَمِّي\nshe (it) will arrive: سَتَصِلُ\nHave you the ticket with you? هَلْ مَعَكَ التَّذْكِرَةُ؟\nlight: خَفِيفَةٌ\nit has arrived: وَصَلَتْ\na happy journey! رِحْلَةً سَعِيدَةً!‏\nwelcome! أَهْلًا وَسَهْلًا!‏\nsir: يَا سَيِّدِي\n\nStep 2: Listening. Read twice with closed books. Ask in English: For whom does Aisha wait? Where is Khalid going, and with whom? What time does the aeroplane arrive?\nخَالِدٌ: أَهْلًا يَا عَائِشَةُ! مَاذَا تَفْعَلِينَ فِي الْمَطَارِ؟\nعَائِشَةُ: أَهْلًا يَا خَالِدُ! أَنْتَظِرُ عَمِّي. هُوَ قَادِمٌ مِنَ الْقَاهِرَةِ.‏\nخَالِدٌ: مَتَى سَتَصِلُ الطَّائِرَةُ؟\nعَائِشَةُ: فِي السَّاعَةِ الرَّابِعَةِ. وَأَنْتَ، إِلَى أَيْنَ تُسَافِرُ؟\nخَالِدٌ: أُسَافِرُ مَعَ أُمِّي إِلَى لَاغُوسَ.‏\nعَائِشَةُ: هَلْ مَعَكَ التَّذْكِرَةُ؟\nخَالِدٌ: نَعَمْ، هٰذِهِ تَذْكِرَتِي، وَحَقِيبَتِي خَفِيفَةٌ.‏\nعَائِشَةُ: اُنْظُرْ! وَصَلَتِ الطَّائِرَةُ. هٰذَا عَمِّي!‏\nخَالِدٌ: أَهْلًا وَسَهْلًا يَا سَيِّدِي!‏\nعَائِشَةُ: رِحْلَةً سَعِيدَةً يَا خَالِدُ!‏\nخَالِدٌ: شُكْرًا. مَعَ السَّلَامَةِ!‏\nqādim means \"coming\", yaʾtī \"he comes\", al-Qāhira is Cairo, the capital of Egypt.\n\nStep 3: Repeat. Go through the text once line by line. Then play \"loudspeaker\": one student with the back to the class says a line, the class repeats it exactly and names the speaker, Khalid or Aisha.\n\nStep 4: Change it. Students replace the person, the town, the hour and the thing that is light. Offer:\nأَنْتَظِرُ جَدَّتِي.‏\nهِيَ قَادِمَةٌ مِنْ كَانُو.‏\nأُسَافِرُ إِلَى أَبُوجَا بِالْحَافِلَةِ.‏\nThe verb must fit: a girl hears tusāfirīna, a boy tusāfiru.\n\nStep 5: Act. Pairs or groups of three prepare a meeting at an airport or a motor park with a greeting, two questions, a surprise and a good wish. Watchers listen for \"riḥlatan saʿīdatan\". Say once clearly: at an airport children stay with their own adults; if they are lost they ask an officer in uniform.\n\nBoard summary:\nI am waiting for my uncle:\nأَنْتَظِرُ عَمِّي.‏\nWhen will the aeroplane arrive?\nمَتَى سَتَصِلُ الطَّائِرَةُ؟\nWhere are you travelling to? (to a boy)\nإِلَى أَيْنَ تُسَافِرُ؟\nWhere are you travelling to? (to a girl)\nإِلَى أَيْنَ تُسَافِرِينَ؟\nI travel with my mother to Lagos:\nأُسَافِرُ مَعَ أُمِّي إِلَى لَاغُوسَ.‏\nHave you the ticket with you?\nهَلْ مَعَكَ التَّذْكِرَةُ؟\nThe aeroplane has arrived:\nوَصَلَتِ الطَّائِرَةُ.‏\nlight, heavy: خَفِيفٌ / ثَقِيلٌ\ncoming: قَادِمٌ / قَادِمَةٌ\nA happy journey! رِحْلَةً سَعِيدَةً!‏\nWelcome! أَهْلًا وَسَهْلًا!‏",
+   "evaluation": "1. مَنْ تَنْتَظِرُ عَائِشَةُ؟ (For whom does Aisha wait?)\n2. مِنْ أَيْنَ يَأْتِي الْعَمُّ؟ (Where does the uncle come from?)\n3. إِلَى أَيْنَ يُسَافِرُ خَالِدٌ؟ (Where does Khalid travel to?)\n4. Wish somebody a happy journey in Arabic.\n5. Ask a girl in Arabic where she is travelling to.\n6. What does this sentence mean? حَقِيبَتِي خَفِيفَةٌ.‏\nAnswers:\n1. تَنْتَظِرُ عَمَّهَا.‏\n2. يَأْتِي مِنَ الْقَاهِرَةِ.‏\n3. يُسَافِرُ إِلَى لَاغُوسَ.‏\n4. رِحْلَةً سَعِيدَةً!‏\n5. إِلَى أَيْنَ تُسَافِرِينَ؟\n6. My bag is light.",
+   "conclusion": "Look at the list of the beginning and tick what the class can say now. Then half of the class leaves on a \"journey\" to the back wall, the other half calls the good wish after them.",
+   "assignment": "1. Learn one role by heart.\n2. Write a dialogue of eight lines in a motor park.\n3. Change for a girl:\nمَاذَا تَفْعَلُ هُنَا؟\nهَلْ مَعَكَ التَّذْكِرَةُ؟\nAnswers:\n3.\nمَاذَا تَفْعَلِينَ هُنَا؟\nهَلْ مَعَكِ التَّذْكِرَةُ؟",
+   "care": "Read this first: the dialogue is about travelling. Say that children stay with their own adults, carry no bag for a stranger, and ask an officer in uniform if they are lost. If a child tells you something worrying, follow the child protection rules of the school."
+  },
+  {
+   "id": "j3-arabic-2-03",
+   "term": 2,
+   "week": 3,
+   "topic": "كَانَ",
+   "subtopic": "The verb kāna: what was",
+   "minutes": 40,
+   "covers": [
+    "ي أل المدرس سيلة شفةية ليعرف قدرة معراتة\" للمفردات."
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. turn a nominal sentence into the past with kāna.\n2. put the khabar after kāna into fatḥa.\n3. use kāna with six persons.\n4. compare \"then\" and \"now\" in four sentences.",
+   "materials": "Chalkboard, Figure 1, slips with nominal sentences.",
+   "previous_knowledge": "Students know mubtadaʾ and khabar, the past verb, and kuntu and kānat as single words.",
+   "introduction": "Draw a small tree and beside it a big one. \"The same tree, once and today.\" Let students say it in English: it was small, now it is big. Ask, \"Which word moved the sentence into the past?\" (was) In Arabic one verb does this work, and it changes one sign as well.",
+   "presentation": "Step 1: Into the past. An Arabic nominal sentence has no word for \"is\". But for \"was\" we need kāna.\nThe weather is hot. The weather was hot.\nالْجَوُّ حَارٌّ.‏\nكَانَ الْجَوُّ حَارًّا.‏\nkāna is placed in front. The first noun keeps its ḍamma. The khabar changes to fatḥa.\n\nStep 2: What changes? Draw Figure 1 and let students explain it with their own words. Then change more sentences together:\nالْبَيْتُ صَغِيرٌ.‏\nكَانَ الْبَيْتُ صَغِيرًا.‏\nالْكِتَابُ جَدِيدٌ.‏\nكَانَ الْكِتَابُ جَدِيدًا.‏\nالسَّيَّارَةُ سَرِيعَةٌ.‏\nكَانَتِ السَّيَّارَةُ سَرِيعَةً.‏\nWith a feminine noun the verb is kānat. The first noun is called ism kāna, the second khabar kāna.\nWhen the khabar is a group such as \"in the house\", nothing can be seen:\nكَانَ أَحْمَدُ فِي الْبَيْتِ.‏\n\nStep 3: I was, you were. The long ā becomes a short u when the ending begins with a consonant.\nhe was: كَانَ\nshe was: كَانَتْ\nI was: كُنْتُ\nyou were (boy): كُنْتَ\nyou were (girl): كُنْتِ\nwe were: كُنَّا\nthey were: كَانُوا\nكُنْتُ مَرِيضًا.‏\nكُنَّا فِي الْمَدْرَسَةِ.‏\nكَانُوا فِي السُّوقِ.‏\nSay it with a short u: kuntu, kunnā. A girl says kuntu marīḍatan.\n\nStep 4: Once and now. Students build pairs with al-āna, now.\nكُنْتُ صَغِيرًا. الْآنَ أَنَا كَبِيرٌ.‏\nكَانَ الشَّارِعُ قَدِيمًا. الْآنَ هُوَ جَدِيدٌ.‏\nكَانَتِ الشَّجَرَةُ صَغِيرَةً. الْآنَ هِيَ كَبِيرَةٌ.‏\n\nStep 5: Slips. Each row draws two slips with nominal sentences, puts them into the past and writes them on the board. The next row checks the last sign. The two fatḥas need an alif, but not after tā marbūṭa.\n\nBoard summary:\nkāna, \"was\", stands in front of a nominal sentence. The first noun keeps ḍamma, the khabar takes fatḥa.\nالْجَوُّ حَارٌّ.‏\nكَانَ الْجَوُّ حَارًّا.‏\nFeminine:\nكَانَتِ السَّيَّارَةُ سَرِيعَةً.‏\nhe was: كَانَ\nshe was: كَانَتْ\nI was: كُنْتُ\nyou were: كُنْتَ / كُنْتِ\nwe were: كُنَّا\nthey were: كَانُوا\nI was sick:\nكُنْتُ مَرِيضًا.‏\nWe were in the school:\nكُنَّا فِي الْمَدْرَسَةِ.‏\nI was small. Now I am big.\nكُنْتُ صَغِيرًا. الْآنَ أَنَا كَبِيرٌ.‏\nA present nominal sentence has no word for \"is\". A group such as \"in the school\" does not change after kāna.",
+   "evaluation": "1. Put into the past: الْوَلَدُ مَرِيضٌ.‏\n2. Put into the past: الْمَدْرَسَةُ جَدِيدَةٌ.‏\n3. Write in Arabic: I was in the market.\n4. What does this sentence mean? كَانُوا فِي الْمَلْعَبِ.‏\n5. Which sign does the khabar take after kāna?\n6. Write in Arabic: we were.\nAnswers:\n1. كَانَ الْوَلَدُ مَرِيضًا.‏\n2. كَانَتِ الْمَدْرَسَةُ جَدِيدَةً.‏\n3. كُنْتُ فِي السُّوقِ.‏\n4. They were in the playground.\n5. Fatḥa (without al-: two fatḥas).\n6. كُنَّا",
+   "conclusion": "Point to the two trees again. The class says the pair of sentences without help. One student adds what he or she was like in JSS 1, with a smile.",
+   "assignment": "1. Write six nominal sentences and put them into the past.\n2. Write three pairs \"once and now\" about your street, your school or yourself.\n3. Take kāna away:\nكَانَ الْفَصْلُ نَظِيفًا.‏\nكَانَتِ الْحَدِيقَةُ جَمِيلَةً.‏\nAnswers:\n3.\nالْفَصْلُ نَظِيفٌ.‏\nالْحَدِيقَةُ جَمِيلَةٌ.‏",
+   "figures": [
+    {
+     "n": 1,
+     "title": "What kāna does",
+     "alt": "Above the nominal sentence \"The weather is hot\" in two boxes, both words with ḍamma. An arrow leads down to the sentence with kāna in front: the first noun keeps ḍamma, the last word now has fatḥa."
+    }
+   ]
+  },
+  {
+   "id": "j3-arabic-2-04",
+   "term": 2,
+   "week": 4,
+   "topic": "الْمُطَالَعَةُ: رِحْلَةٌ إِلَى أَبُوجَا",
+   "subtopic": "Reading: a journey to Abuja",
+   "minutes": 40,
+   "covers": [
+    "يختبر المدرس مقدرة الطلاب على قرا ة النص قرا ة حيحة.",
+    "ي أل المدرس سيلة شفةية ليعرف قدرة الطلاب على لعادة ما استمعوه."
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. read a travel story in the past aloud and fluently.\n2. answer six questions on it in Arabic.\n3. find all verbs for \"we\" in the text.\n4. tell about a journey of their own in five sentences.",
+   "materials": "The story on cardboard, a map of Nigeria drawn on the board, exercise books.",
+   "previous_knowledge": "Students know kāna, the past verb for all persons, times of the day and means of transport.",
+   "introduction": "Draw the outline of Nigeria with a dot in the middle. \"This dot is a capital city that was planned on paper before it was built. Which one?\" (Abuja) Ask what students would like to see there. Write three wishes on the board; the text will show whether they come true.",
+   "presentation": "Step 1: Before reading.\nthe capital: عَاصِمَةٌ\nwe boarded: رَكِبْنَا\nthe road: الطَّرِيقُ\nwe saw: رَأَيْنَا\na rock: صَخْرَةٌ\nnear to: قَرِيبَةٌ مِنْ\nstreets: شَوَارِعُ\nwide: وَاسِعَةٌ\nwe visited: زُرْنَا\nthe children of my uncle: أَوْلَادُ عَمِّي\n\nStep 2: Listening. Read the story once without a stop, once with a short pause after each line.\nفِي الْعُطْلَةِ سَافَرْتُ مَعَ أَبِي إِلَى أَبُوجَا.‏\nأَبُوجَا عَاصِمَةُ نَيْجِيرِيَا.‏\nرَكِبْنَا الْحَافِلَةَ فِي السَّاعَةِ السَّابِعَةِ.‏\nكَانَ الطَّرِيقُ طَوِيلًا وَجَمِيلًا.‏\nرَأَيْنَا صَخْرَةً كَبِيرَةً قَرِيبَةً مِنَ الْمَدِينَةِ.‏\nفِي أَبُوجَا شَوَارِعُ وَاسِعَةٌ وَبُيُوتٌ جَمِيلَةٌ.‏\nزُرْنَا عَمِّي وَأَكَلْنَا مَعَ أُسْرَتِهِ.‏\nلَعِبْتُ مَعَ أَوْلَادِ عَمِّي فِي الْحَدِيقَةِ.‏\nبَعْدَ يَوْمَيْنِ رَجَعْنَا إِلَى قَرْيَتِنَا.‏\nكَانَتْ رِحْلَةً سَعِيدَةً.‏\nAsk in English: With whom did the child travel? How? How long did they stay?\n\nStep 3: Reading. The class reads after you, then students read in a relay: when you clap, the next one goes on, even in the middle of the text. So everybody has to follow with the eyes.\n\nStep 4: Questions and hunting. Ask orally.\nكَيْفَ سَافَرَا إِلَى أَبُوجَا؟\nسَافَرَا بِالْحَافِلَةِ.‏\nكَيْفَ كَانَ الطَّرِيقُ؟\nكَانَ الطَّرِيقُ طَوِيلًا وَجَمِيلًا.‏\nمَنْ زَارَا فِي أَبُوجَا؟\nزَارَا الْعَمَّ وَأُسْرَتَهُ.‏\nThe questions use the dual, because the child and the father are two. Then students list the verbs with -nā: rakibnā, raʾaynā, zurnā, akalnā, rajaʿnā.\n\nStep 5: My journey. Students write five sentences about a real or invented journey: where to, with whom, how, what they saw, how it was. The last sentence is given to all:\nكَانَتْ رِحْلَةً سَعِيدَةً.‏\nThree of them read aloud.\n\nBoard summary:\nthe capital: عَاصِمَةٌ\nthe road: الطَّرِيقُ\na rock: صَخْرَةٌ\nwide streets: شَوَارِعُ وَاسِعَةٌ\nwe boarded: رَكِبْنَا\nwe saw: رَأَيْنَا\nwe visited: زُرْنَا\nAbuja is the capital of Nigeria:\nأَبُوجَا عَاصِمَةُ نَيْجِيرِيَا.‏\nI travelled with my father to Abuja:\nسَافَرْتُ مَعَ أَبِي إِلَى أَبُوجَا.‏\nThe road was long and beautiful:\nكَانَ الطَّرِيقُ طَوِيلًا وَجَمِيلًا.‏\nAfter two days we came back to our village:\nبَعْدَ يَوْمَيْنِ رَجَعْنَا إِلَى قَرْيَتِنَا.‏\nIt was a happy journey:\nكَانَتْ رِحْلَةً سَعِيدَةً.‏\nA travel story tells: when, with whom, where to, how, what we saw, and how it was.",
+   "evaluation": "1. مَا عَاصِمَةُ نَيْجِيرِيَا؟ (What is the capital of Nigeria?)\n2. مَتَى رَكِبَا الْحَافِلَةَ؟ (When did they board the bus?)\n3. مَاذَا رَأَيَا قَرِيبًا مِنَ الْمَدِينَةِ؟ (What did they see near the town?)\n4. أَيْنَ لَعِبَ الْأَوْلَادُ؟ (Where did the children play?)\n5. Write in Arabic: We visited our grandfather.\n6. What does this sentence mean? رَجَعْنَا بَعْدَ يَوْمَيْنِ.‏\nAnswers:\n1. عَاصِمَةُ نَيْجِيرِيَا أَبُوجَا.‏\n2. رَكِبَا الْحَافِلَةَ فِي السَّاعَةِ السَّابِعَةِ.‏\n3. رَأَيَا صَخْرَةً كَبِيرَةً.‏\n4. لَعِبُوا فِي الْحَدِيقَةِ.‏\n5. زُرْنَا جَدَّنَا.‏\n6. We came back after two days.",
+   "conclusion": "Check the three wishes on the board: which of them came true in the text? The class says the last line together, and one student points on the map to the town he or she would like to visit next.",
+   "assignment": "1. Read the story aloud three times and tell it in English to somebody at home.\n2. Write a clean copy of your own journey.\n3. Change \"we\" into \"I\": رَكِبْنَا الْحَافِلَةَ وَرَأَيْنَا النَّهْرَ.‏\nAnswers:\n3. رَكِبْتُ الْحَافِلَةَ وَرَأَيْتُ النَّهْرَ.‏"
+  },
+  {
+   "id": "j3-arabic-2-05",
+   "term": 2,
+   "week": 5,
+   "topic": "أَنْوَاعُ الْخَبَرِ",
+   "subtopic": "The predicate: one word, a phrase or a sentence",
+   "minutes": 40,
+   "covers": [
+    "ي أل المدرس سيلة شفةية ليعرف قدرة معراتة\" للمفردات."
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. find mubtadaʾ and khabar in longer sentences.\n2. name three kinds of khabar with an example of each.\n3. use the inverted order \"in the class is a student\".\n4. add a fitting khabar to six beginnings.",
+   "materials": "Chalkboard, Figure 1, cards with beginnings and endings of sentences.",
+   "previous_knowledge": "Students know the simple nominal sentence, prepositions, the present verb and kāna.",
+   "introduction": "Give one name and ask what the class can say about this person: \"Yusuf ...\" Collect answers in English: Yusuf is tall, Yusuf is in the library, Yusuf plays chess. Write them under each other. \"Three different endings, but one beginning. Arabic does exactly the same.\"",
+   "presentation": "Step 1: The question behind it. The khabar answers \"What about him, her, it?\" Take one mubtadaʾ and three answers. Draw Figure 1.\nالطَّالِبُ نَشِيطٌ.‏\nالطَّالِبُ فِي الْمَكْتَبَةِ.‏\nالطَّالِبُ يَكْتُبُ الدَّرْسَ.‏\nnashīṭ means \"active, busy\".\n\nStep 2: Three kinds. Explain with the figure.\nOne word. It takes ḍamma and agrees with the mubtadaʾ:\nالطَّالِبَةُ نَشِيطَةٌ.‏\nA phrase with a preposition or a word of place. It does not change:\nالْكِتَابُ عَلَى الطَّاوِلَةِ.‏\nالْمَلْعَبُ أَمَامَ الْمَدْرَسَةِ.‏\nA sentence, mostly with a verb. The verb fits the person:\nالْبِنْتُ تَلْعَبُ فِي الْحَدِيقَةِ.‏\nالطُّلَّابُ يَقْرَؤُونَ الْقِصَّةَ.‏\nNote the last one: here the people stand before the verb, therefore the verb is plural.\n\nStep 3: The other way round. When the mubtadaʾ has no al- and means \"a, some\", the phrase goes first.\nفِي الْفَصْلِ طَالِبٌ.‏\nعَلَى الطَّاوِلَةِ كِتَابٌ.‏\nعِنْدِي قَلَمٌ.‏\nEnglish says \"There is a student in the classroom.\" Compare:\nالطَّالِبُ فِي الْفَصْلِ.‏\n\"The student is in the classroom.\" The order tells whether we already know the person.\n\nStep 4: Sorting. Read these sentences; students show one, two or three fingers for word, phrase, sentence.\nالْجَوُّ بَارِدٌ.‏\nأُمِّي تَطْبُخُ السَّمَكَ.‏\nالْبَطَّةُ فِي الْبِرْكَةِ.‏\nالنَّجَّارُ يَصْنَعُ الْبَابَ.‏\nالْعُطْلَةُ جَمِيلَةٌ.‏\n(1, 3, 2, 3, 1)\n\nStep 5: Join the cards. Each student gets half a sentence and looks for a partner so that the sentence is right in grammar and meaning. Funny sentences are allowed when the grammar is right. Then all write one sentence of every kind.\n\nBoard summary:\nThe khabar says something about the mubtadaʾ. It can be\n1 one word, with ḍamma: الطَّالِبُ نَشِيطٌ.‏\n2 a phrase: الطَّالِبُ فِي الْمَكْتَبَةِ.‏\n3 a sentence: الطَّالِبُ يَكْتُبُ الدَّرْسَ.‏\nA single word agrees with the mubtadaʾ:\nالطَّالِبَةُ نَشِيطَةٌ.‏\nThe verb in the khabar fits the person:\nالطُّلَّابُ يَقْرَؤُونَ الْقِصَّةَ.‏\nWhen the mubtadaʾ means \"a, some\", the phrase stands first:\nThere is a student in the classroom:\nفِي الْفَصْلِ طَالِبٌ.‏\nThe student is in the classroom:\nالطَّالِبُ فِي الْفَصْلِ.‏\nI have a pen:\nعِنْدِي قَلَمٌ.‏\nactive: نَشِيطٌ",
+   "evaluation": "1. Name the three kinds of khabar.\n2. Find the khabar: الْقَلَمُ فِي الْحَقِيبَةِ.‏\n3. Find the khabar: الْفَلَّاحُ يَزْرَعُ الذُّرَةَ.‏\n4. Add one word as khabar: الْمَدْرَسَةُ ____.‏\n5. Put into the right verb: الْبَنَاتُ (يَلْعَبُ) فِي الْمَلْعَبِ.‏\n6. Write in Arabic: There is a tree in the garden.\nAnswers:\n1. One word, a phrase, a sentence.\n2. فِي الْحَقِيبَةِ\n3. يَزْرَعُ الذُّرَةَ\n4. Example:\nالْمَدْرَسَةُ كَبِيرَةٌ.‏\n5. الْبَنَاتُ يَلْعَبْنَ فِي الْمَلْعَبِ.‏\n6. فِي الْحَدِيقَةِ شَجَرَةٌ.‏",
+   "conclusion": "Come back to Yusuf. Students say the three sentences of the beginning in Arabic: he is tall, he is in the library, he plays chess. The class shows the kind with its fingers.",
+   "assignment": "1. Write two sentences for each kind of khabar.\n2. Write three sentences that begin with a phrase.\n3. Mark mubtadaʾ and khabar:\nالسَّمَاءُ زَرْقَاءُ.‏\nالْأَوْلَادُ يَأْكُلُونَ الْفَوَاكِهَ.‏\nAnswers:\n3.\nالسَّمَاءُ / زَرْقَاءُ\nالْأَوْلَادُ / يَأْكُلُونَ الْفَوَاكِهَ",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Three kinds of khabar",
+     "alt": "A tree. Above the mubtadaʾ \"the student\"; below three possible predicates: one word, is active; a phrase, is in the library; a sentence, writes the lesson."
+    }
+   ]
+  },
+  {
+   "id": "j3-arabic-2-06",
+   "term": 2,
+   "week": 6,
+   "topic": "شُهُورُ السَّنَةِ",
+   "subtopic": "The months of the year and the date",
+   "minutes": 40,
+   "covers": [
+    "ي أل المدرس سيلة شفةية ليعرف قدرة معراتة\" للمفردات.",
+    "يطالب المدرس الطلاب بإعادة مااستمعوه منو."
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. name the twelve months in Arabic in the right order.\n2. say the ordinal numbers from first to tenth.\n3. give a date in Arabic.\n4. say in which month a well-known day falls.",
+   "materials": "Figure 1, an old calendar, chalkboard, cards with the months.",
+   "previous_knowledge": "Students know the days of the week, the seasons, the numbers and the \"second, third\" of the clock.",
+   "introduction": "Ask everybody to stand in the order of their birthdays without speaking, only with signs. Then check in English: January begins. \"You have built a living calendar. Now it will speak Arabic.\"",
+   "presentation": "Step 1: Twelve names. The months of the common calendar sound almost like English. Read Figure 1 from the top right.\nJanuary: يَنَايِرُ\nFebruary: فِبْرَايِرُ\nMarch: مَارِسُ\nApril: أَبْرِيلُ\nMay: مَايُو\nJune: يُونْيُو\nJuly: يُولْيُو\nAugust: أُغُسْطُسُ\nSeptember: سِبْتَمْبِرُ\nOctober: أُكْتُوبِرُ\nNovember: نُوفَمْبِرُ\nDecember: دِيسَمْبِرُ\nIn some Arab countries other names are used beside these, and Muslims also know the lunar months, such as Ramadan. The lunar year is about eleven days shorter.\n\nStep 2: First to tenth. For the days of the month we need ordinal numbers, here in the masculine, because yawm is masculine.\nالْأَوَّلُ، الثَّانِي، الثَّالِثُ، الرَّابِعُ، الْخَامِسُ\nالسَّادِسُ، السَّابِعُ، الثَّامِنُ، التَّاسِعُ، الْعَاشِرُ\nOn the clock we had the feminine: ath-thālitha. Without tā marbūṭa it is ath-thālith.\n\nStep 3: The date. Teach the question and the pattern: number, min, month.\nمَا تَارِيخُ الْيَوْمِ؟\nالْيَوْمُ هُوَ الْخَامِسُ مِنْ مَارِسَ.‏\nالْيَوْمُ هُوَ الْأَوَّلُ مِنْ مَايُو.‏\nNames of months take fatḥa after min when they can show a sign. Above ten, many people simply read the figure. Say today's date together and write it on the board in Arabic.\n\nStep 4: In which month? Use fī shahr, \"in the month of\".\nمَتَى يَوْمُ الِاسْتِقْلَالِ؟\nيَوْمُ الِاسْتِقْلَالِ فِي الْأَوَّلِ مِنْ أُكْتُوبِرَ.‏\nyawm al-istiqlāl is Independence Day: Nigeria became independent on 1 October 1960. Students add when the rainy season begins at their place and when the school year starts:\nتَبْدَأُ الْمَدْرَسَةُ فِي شَهْرِ سِبْتَمْبِرَ.‏\n\nStep 5: Chain. One student says a month, the next repeats it and adds the following one, until all twelve hang together. Then mix the cards and let three students put them in order.\n\nBoard summary:\na month, months: شَهْرٌ / شُهُورٌ\na year: سَنَةٌ\nJanuary: يَنَايِرُ\nFebruary: فِبْرَايِرُ\nMarch: مَارِسُ\nApril: أَبْرِيلُ\nMay: مَايُو\nJune: يُونْيُو\nJuly: يُولْيُو\nAugust: أُغُسْطُسُ\nSeptember: سِبْتَمْبِرُ\nOctober: أُكْتُوبِرُ\nNovember: نُوفَمْبِرُ\nDecember: دِيسَمْبِرُ\nWhat is today's date?\nمَا تَارِيخُ الْيَوْمِ؟\nToday is the fifth of March:\nالْيَوْمُ هُوَ الْخَامِسُ مِنْ مَارِسَ.‏\nIndependence Day is on the first of October:\nيَوْمُ الِاسْتِقْلَالِ فِي الْأَوَّلِ مِنْ أُكْتُوبِرَ.‏\nPattern of a date: ordinal number, min, month. Most names of months take fatḥa after min.",
+   "evaluation": "1. Which month is this? أَبْرِيلُ\n2. Write in Arabic: December.\n3. Which month comes after yūnyū?\n4. Write in Arabic: the third of May.\n5. Ask in Arabic for today's date.\n6. كَمْ شَهْرًا فِي السَّنَةِ؟ (How many months are in the year?) Answer with the figure or the word.\nAnswers:\n1. April\n2. دِيسَمْبِرُ\n3. يُولْيُو (July)\n4. الثَّالِثُ مِنْ مَايُو\n5. مَا تَارِيخُ الْيَوْمِ؟\n6. فِي السَّنَةِ اثْنَا عَشَرَ شَهْرًا.‏",
+   "conclusion": "Everybody stands in the birthday line again. This time each student says the month of birth in Arabic; those who prefer not to tell may choose a favourite month.",
+   "assignment": "1. Write the twelve months in order with all signs.\n2. Write five important days of your family or school with their dates in Arabic.\n3. Write in Arabic:\nthe first of January\nthe tenth of August\nAnswers:\n3.\nالْأَوَّلُ مِنْ يَنَايِرَ\nالْعَاشِرُ مِنْ أُغُسْطُسَ",
+   "figures": [
+    {
+     "n": 1,
+     "title": "The twelve months",
+     "alt": "Twelve boxes in four rows, read from right to left: the Arabic names of the months with their numbers and English names from January to December."
+    }
+   ]
+  },
+  {
+   "id": "j3-arabic-2-07",
+   "term": 2,
+   "week": 7,
+   "topic": "كِتَابَةُ الرِّسَالَةِ",
+   "subtopic": "Writing a letter to a friend",
+   "minutes": 80,
+   "covers": [
+    "يختبر المدرس مقدرة الطلاب على قرا ة النص قرا ة حيحة.",
+    "يطالب المدرس الطلاب بكتابة بعض الكلمات وا م\" بخط الن خ وبخط الرقعة."
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. name the six parts of a friendly letter.\n2. read a model letter and answer questions.\n3. begin and end a letter in Arabic.\n4. write a letter of eight to ten sentences.\n5. correct the letter with a list.",
+   "materials": "Figure 1, the model letter on cardboard, plain paper, envelopes folded from paper.",
+   "previous_knowledge": "Students can give the date, tell about a journey, and use joined pronouns and good handwriting in naskh.",
+   "introduction": "Bring a folded paper \"letter\" with the name of the class on it. Let a student open it and read one Arabic line aloud:\nأُحِبُّ هٰذَا الْفَصْلَ.‏\n\"A message on a phone is gone tomorrow. A letter can be read again after thirty years.\" Ask who has ever seen an old letter at home.",
+   "presentation": "Step 1: The parts. Draw Figure 1 and name the parts from top to bottom.\nplace and date: الْمَكَانُ وَالتَّارِيخُ\nthe address to the friend: عَزِيزِي / عَزِيزَتِي\nthe greeting: تَحِيَّةً طَيِّبَةً\nthe message: الْمَوْضُوعُ\nthe end: الْخَاتِمَةُ\nthe name of the writer: الِاسْمُ\nʿazīzī means \"my dear\" to a boy, ʿazīzatī to a girl. Arabic letters begin at the right; place and date usually stand at the top.\n\nStep 2: The model. Read it aloud, then the class reads.\nكَادُونَا، الْخَامِسُ مِنْ مَارِسَ\nعَزِيزَتِي سَلْمَى،\nتَحِيَّةً طَيِّبَةً.‏\nكَيْفَ حَالُكِ؟ أَنَا بِخَيْرٍ وَأُسْرَتِي بِخَيْرٍ.‏\nشُكْرًا عَلَى رِسَالَتِكِ. قَرَأْتُهَا وَفَرِحْتُ.‏\nمَدْرَسَتِي جَمِيلَةٌ. عِنْدِي صَدِيقَةٌ جَدِيدَةٌ. اِسْمُهَا مَرْيَمُ.‏\nنَلْعَبُ الْكُرَةَ الطَّائِرَةَ يَوْمَ السَّبْتِ.‏\nفِي الْعُطْلَةِ سَأَزُورُ جَدِّي. هَلْ تَزُورِينَنَا أَيْضًا؟\nاُكْتُبِي لِي.‏\nصَدِيقَتُكِ زَيْنَبُ\nsa-azūru means \"I shall visit\", shukran ʿalā \"thank you for\", qaraʾtuhā \"I read it\", fariḥtu \"I was glad\".\n\nStep 3: Understanding. Who writes? To whom? When? What does the writer tell? What does she ask? Students answer in Arabic where they can.\nمَنْ كَتَبَ الرِّسَالَةَ؟\nكَتَبَتْ زَيْنَبُ الرِّسَالَةَ.‏\nمَتَى سَتَزُورُ زَيْنَبُ جَدَّهَا؟\nسَتَزُورُ جَدَّهَا فِي الْعُطْلَةِ.‏\nA letter to a boy needs other endings: ḥāluka, risālatika, uktub. Change the first five lines for Ahmad together. End of the first period.\n\nStep 4: Plan and write. Each student chooses a friend, real or invented, and one topic: a journey, a match, the school, a new hobby. They note three points in English, then write eight to ten sentences in Arabic. The frame stands on the board. Go round and help with single words.\n\nStep 5: Check. In pairs: Are place, date and greeting there? Do the endings fit a boy or a girl? Is there kasra after fī, ʿalā and maʿa? Are the dots complete? Does the name stand at the end?\n\nStep 6: Clean copy and post. Students write the letter in their best naskh, fold it and put it into an envelope. The \"postman\" carries the letters to the partners, who read them and answer with one Arabic sentence. In real life we write our full address only to people we know.\n\nBoard summary:\nThe parts of a letter:\n1 place and date: الْمَكَانُ وَالتَّارِيخُ\n2 my dear (to a boy, to a girl): عَزِيزِي / عَزِيزَتِي\n3 the greeting: تَحِيَّةً طَيِّبَةً\n4 the message: الْمَوْضُوعُ\n5 the end: الْخَاتِمَةُ\n6 the name: الِاسْمُ\nUseful sentences:\nHow are you? I am well.\nكَيْفَ حَالُكَ؟ أَنَا بِخَيْرٍ.‏\nThank you for your letter:\nشُكْرًا عَلَى رِسَالَتِكَ.‏\nWrite to me! اُكْتُبْ لِي! / اُكْتُبِي لِي!‏\nyour friend: صَدِيقُكَ / صَدِيقَتُكَ\na letter, letters: رِسَالَةٌ / رَسَائِلُ\nI shall visit my grandfather in the holiday:\nسَأَزُورُ جَدِّي فِي الْعُطْلَةِ.‏\nFor a girl use -ki in place of -ka. Check date, greeting, endings, dots and name before you post the letter.",
+   "evaluation": "1. What stands at the top of a letter?\n2. How do you begin a letter to a boy named Yusuf?\n3. مَا اسْمُ صَدِيقَةِ زَيْنَبَ الْجَدِيدَةِ؟ (What is the name of Zaynab's new friend?)\n4. Write in Arabic to a boy: Thank you for your letter.\n5. What does this sentence mean? سَأَزُورُ جَدِّي.‏\n6. What stands at the very end of a letter?\nAnswers:\n1. The place and the date.\n2. عَزِيزِي يُوسُفُ،\n3. اِسْمُهَا مَرْيَمُ.‏\n4. شُكْرًا عَلَى رِسَالَتِكَ.‏\n5. I shall visit my grandfather.\n6. The name of the writer.",
+   "conclusion": "Two students read aloud the letter they received, if the writer agrees. Say that the whole class has now done in Arabic what traders, students and families have done for many centuries.",
+   "assignment": "1. Write an answer to the letter you received, six to eight sentences.\n2. Learn the beginning and the end of the model letter by heart.\n3. Put the parts in order: the name, the greeting, place and date, the message, the end, my dear ...\nAnswers:\n3. Place and date, my dear ..., the greeting, the message, the end, the name.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "The parts of a letter",
+     "alt": "A sheet of paper with six numbered parts from top to bottom: 1 place and date, 2 my dear Ahmad, 3 the greeting, 4 lines for the message, 5 the end, 6 the name: your friend Musa."
+    }
+   ],
+   "care": "Read this first: students write letters. They must not write a full address or phone number to people they do not know. A letter is read aloud only if the writer agrees."
+  },
+  {
+   "id": "j3-arabic-2-08",
+   "term": 2,
+   "week": 8,
+   "topic": "الْعَدَدُ وَالْمَعْدُودُ",
+   "subtopic": "Counting things: three books, three cars",
+   "minutes": 40,
+   "covers": [
+    "ي أل المدرس سيلة شفةية ليعرف قدرة معراتة\" للمفردات."
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. put the counted noun after 3 to 10 into the plural with kasra.\n2. choose the form of the number for masculine and feminine nouns.\n3. count one and two things correctly.\n4. describe a room in six sentences with numbers.",
+   "materials": "Bottle tops, pens, spoons, Figure 1, number cards 1 to 10, chalkboard.",
+   "previous_knowledge": "Students can count and know duals and plurals. They have seen ʿashru aṣābiʿa, ten fingers.",
+   "introduction": "Ask a student to fetch \"three books\" and another \"three pens\". Write in English: three books, three spoons. \"The word three does not care what it counts.\" Then write in Arabic the two forms of three, thalātha and thalāth. \"In Arabic it cares very much, and in a surprising way.\"",
+   "presentation": "Step 1: One and two. We need no number: the noun alone tells it. If we add the number, it stands behind like an adjective.\none book: كِتَابٌ وَاحِدٌ\none car: سَيَّارَةٌ وَاحِدَةٌ\ntwo books: كِتَابَانِ\ntwo cars: سَيَّارَتَانِ\n\nStep 2: Three to ten: opposite partners. Look at the singular of the noun. If it is masculine, the number has tā marbūṭa. If it is feminine, the number has none.\nthree books: ثَلَاثَةُ كُتُبٍ\nthree cars: ثَلَاثُ سَيَّارَاتٍ\nfive boys: خَمْسَةُ أَوْلَادٍ\nfive girls: خَمْسُ بَنَاتٍ\nDraw Figure 1. Say, \"Number and noun change their coats.\"\n\nStep 3: The noun. After 3 to 10 the noun is plural and ends in kasra, for it is the second part of an iḍāfa. The number has no tanwīn.\n4: أَرْبَعَةُ أَقْلَامٍ / أَرْبَعُ مَلَاعِقَ\n6: سِتَّةُ أَبْوَابٍ / سِتُّ شَجَرَاتٍ\n7: سَبْعَةُ رِجَالٍ / سَبْعُ طَالِبَاتٍ\n8: ثَمَانِيَةُ دُرُوسٍ / ثَمَانِي سَنَوَاتٍ\n9: تِسْعَةُ بُيُوتٍ / تِسْعُ صُوَرٍ\n10: عَشَرَةُ أَيَّامٍ / عَشْرُ دَقَائِقَ\nmalāʿiq are spoons, ṣuwar pictures, daqāʾiq minutes. Some plurals, such as malāʿiq and daqāʾiq, take fatḥa instead of kasra when they have no al-.\n\nStep 4: Find the right one. Hold up a number card and name a noun; students answer.\n3, a pen: ثَلَاثَةُ أَقْلَامٍ\n3, a picture: ثَلَاثُ صُوَرٍ\n5, a student (boy): خَمْسَةُ طُلَّابٍ\n5, a student (girl): خَمْسُ طَالِبَاتٍ\nWhoever is unsure asks first, \"Is the singular masculine or feminine?\"\n\nStep 5: Our room. Students count and write six sentences.\nفِي الْفَصْلِ أَرْبَعُ نَوَافِذَ.‏\nفِي الْحَقِيبَةِ خَمْسَةُ كُتُبٍ.‏\nnawāfidh are windows. Numbers from 11 on follow other rules; do not mix them in today.\n\nBoard summary:\n1 and 2: the noun alone, or the number behind it.\nكِتَابٌ وَاحِدٌ / كِتَابَانِ\n3 to 10: the number before the noun; the noun is plural with kasra.\nMasculine noun: number with tā marbūṭa.\nثَلَاثَةُ كُتُبٍ\nخَمْسَةُ أَوْلَادٍ\nFeminine noun: number without tā marbūṭa.\nثَلَاثُ سَيَّارَاتٍ\nخَمْسُ بَنَاتٍ\nWe look at the singular: masculine or feminine?\nThere are five books in the bag:\nفِي الْحَقِيبَةِ خَمْسَةُ كُتُبٍ.‏\nThere are four windows in the classroom:\nفِي الْفَصْلِ أَرْبَعُ نَوَافِذَ.‏\nten days: عَشَرَةُ أَيَّامٍ\nten minutes: عَشْرُ دَقَائِقَ",
+   "evaluation": "1. Write in Arabic: three pens.\n2. Write in Arabic: three (girl) students.\n3. Choose: (خَمْسَةُ / خَمْسُ) سَيَّارَاتٍ\n4. Choose: (أَرْبَعَةُ / أَرْبَعُ) رِجَالٍ\n5. What does this phrase mean? سَبْعَةُ دُرُوسٍ\n6. Put the counted noun into the right form: سِتَّةُ (كِتَابٌ)‏\nAnswers:\n1. ثَلَاثَةُ أَقْلَامٍ\n2. ثَلَاثُ طَالِبَاتٍ\n3. خَمْسُ سَيَّارَاتٍ\n4. أَرْبَعَةُ رِجَالٍ\n5. Seven lessons\n6. سِتَّةُ كُتُبٍ",
+   "conclusion": "Send three students out as \"customers\": each orders two things with a number, for example four pens and three pictures. The class serves only when the order is right.",
+   "assignment": "1. Write 3 to 10 with a masculine and a feminine noun each.\n2. Describe your room in four sentences with numbers.\n3. Correct the mistakes:\nثَلَاثُ كُتُبٍ\nسَبْعَةُ بَنَاتٍ\nAnswers:\n3.\nثَلَاثَةُ كُتُبٍ\nسَبْعُ بَنَاتٍ",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Three books, three cars",
+     "alt": "Two boxes. Above three books: the noun is masculine, the number has tā marbūṭa. Below three cars: the noun is feminine, the number has none."
+    }
+   ]
+  },
+  {
+   "id": "j3-arabic-2-09",
+   "term": 2,
+   "week": 9,
+   "topic": "أَنْ وَلَنْ",
+   "subtopic": "I want to, I can, I must, I will not",
+   "minutes": 40,
+   "covers": [
+    "ي أل المدرس سيلة شفةية ليعرف قدرة معراتة\" للمفردات.",
+    "ي أل المدرس سيلة شفةية ليعرف قدرة الطلاب على لعادة ما استمعوه."
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. say what they want to do with urīdu an.\n2. use \"can\" and \"must\" with an.\n3. deny the future with lan.\n4. put the verb after an and lan into the right form.",
+   "materials": "Chalkboard, Figure 1, a ball, slips with verbs.",
+   "previous_knowledge": "Students know the whole present, the future with sa- and the wish \"I want to be\" from JSS 1.",
+   "introduction": "Remind the class of a sentence from JSS 1, urīdu an akūna ṭabīban. Ask, \"What was your wish then? Is it still the same today?\" Take four answers. \"The little word in the middle, an, opens the door to hundreds of other wishes.\"",
+   "presentation": "Step 1: A changed last sign. After an, \"that, to\", the present verb takes fatḥa in place of ḍamma.\nأَذْهَبُ إِلَى السُّوقِ.‏\nأُرِيدُ أَنْ أَذْهَبَ إِلَى السُّوقِ.‏\nهِيَ تَقْرَأُ قِصَّةً.‏\nهِيَ تُرِيدُ أَنْ تَقْرَأَ قِصَّةً.‏\nIn English the verb after \"want to\" has no person. In Arabic it keeps its person: I want that I go.\n\nStep 2: Nūn falls. Forms that end in -īna, -āni and -ūna lose their nūn. Draw Figure 1.\nهُمْ يَلْعَبُونَ.‏\nهُمْ يُرِيدُونَ أَنْ يَلْعَبُوا.‏\nأَنْتِ تَكْتُبِينَ.‏\nهَلْ تُرِيدِينَ أَنْ تَكْتُبِي؟\nOnly the women's plural keeps its nūn: yaktubna. After yalʿabū a silent alif is written, as in katabū.\n\nStep 3: Can and must. The same pattern serves two more useful verbs.\nI can: أَسْتَطِيعُ أَنْ\nwe must: يَجِبُ أَنْ\nأَسْتَطِيعُ أَنْ أَسْبَحَ.‏\nيَجِبُ أَنْ نُسَاعِدَ الْجَارَ.‏\nيَجِبُ أَنْ تَغْسِلَ يَدَيْكَ.‏\nasbaḥa is \"I swim\", al-jār the neighbour. yajibu itself does not change with the person.\n\nStep 4: Will not. In JSS 2 we promised another word for \"not\". For the future it is lan, and it has the same effect.\nسَأَذْهَبُ غَدًا.‏\nلَنْ أَذْهَبَ غَدًا.‏\nسَيَلْعَبُونَ.‏\nلَنْ يَلْعَبُوا.‏\nNever put sa- after lan. Now the family of \"not\" is complete: mā for the past, lā for the present, lan for the future.\n\nStep 5: Wishes and plans. Throw the ball: \"I want to\", \"I can\", \"I will not\". The catcher finishes the sentence in Arabic. Then everybody writes one wish, one ability, one duty and one \"will not\". For example:\nلَنْ أَكْذِبَ.‏\n\"I will not lie.\"\n\nBoard summary:\nAfter an and lan the present verb takes fatḥa.\nI want to go:\nأُرِيدُ أَنْ أَذْهَبَ.‏\nI can swim:\nأَسْتَطِيعُ أَنْ أَسْبَحَ.‏\nWe must help the neighbour:\nيَجِبُ أَنْ نُسَاعِدَ الْجَارَ.‏\nI will not play:\nلَنْ أَلْعَبَ.‏\n-ūna, -īna and -āni lose their nūn:\nيُرِيدُونَ أَنْ يَلْعَبُوا.‏\nهَلْ تُرِيدِينَ أَنْ تَكْتُبِي؟\nThree kinds of \"not\":\npast: مَا كَتَبَ\npresent: لَا يَكْتُبُ\nfuture: لَنْ يَكْتُبَ\nThe verb after an keeps its person: I want that I go. After lan we never use sa-.",
+   "evaluation": "1. Put the last sign on the verb: أُرِيدُ أَنْ (أَقْرَأُ)‏\n2. Write in Arabic: I can write.\n3. Say the opposite: سَأُسَافِرُ غَدًا.‏\n4. Correct the sentence: يُرِيدُونَ أَنْ يَأْكُلُونَ.‏\n5. What does this sentence mean? يَجِبُ أَنْ نَذْهَبَ.‏\n6. Which \"not\" belongs to the past, which to the future?\nAnswers:\n1. أُرِيدُ أَنْ أَقْرَأَ\n2. أَسْتَطِيعُ أَنْ أَكْتُبَ.‏\n3. لَنْ أُسَافِرَ غَدًا.‏\n4. يُرِيدُونَ أَنْ يَأْكُلُوا.‏\n5. We must go.\n6. mā belongs to the past, lan to the future.",
+   "conclusion": "Ask the four students of the beginning once more for their wishes, now in Arabic with an akūna. The class answers each of them with a word of courage, jayyid jiddan, very good.",
+   "assignment": "1. Write three wishes, three abilities and two duties in Arabic.\n2. Write in a short table one verb in past, present and future with \"not\".\n3. Begin with urīdu an:\nأَشْرَبُ الْمَاءَ.‏\nأَلْعَبُ مَعَ أَخِي.‏\nAnswers:\n3.\nأُرِيدُ أَنْ أَشْرَبَ الْمَاءَ.‏\nأُرِيدُ أَنْ أَلْعَبَ مَعَ أَخِي.‏",
+   "figures": [
+    {
+     "n": 1,
+     "title": "The verb after an and lan",
+     "alt": "A table read from the right: person, the present of \"to play\", and the same after an or lan. Ḍamma becomes fatḥa; the endings -īna, -āni and -ūna lose their nūn; the form for women does not change."
+    }
+   ]
+  },
+  {
+   "id": "j3-arabic-2-10",
+   "term": 2,
+   "week": 10,
+   "topic": "الْمُطَالَعَةُ: الْجَارُ الطَّيِّبُ",
+   "subtopic": "Reading: the good neighbour",
+   "minutes": 40,
+   "covers": [
+    "يختبر المدرس مقدرة الطلاب على قرا ة النص المختار.",
+    "ي أل المدرس سيلة شفةية ليعرف قدرة الطلاب على لعادة ما استمعوه.",
+    "يطالب المدرس الطلاب بإعادة مااستمعوه منو."
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. read a story of nine lines aloud with understanding.\n2. answer six questions on it in Arabic.\n3. put the events of the story in the right order.\n4. tell in three sentences how they once helped somebody.",
+   "materials": "The story on cardboard, slips with its sentences, exercise books.",
+   "previous_knowledge": "Students know \"must\" with an, the past verb in all persons, and words for weather and furniture.",
+   "introduction": "Let the class be silent for a moment and make rain together: first rub the palms, then snap the fingers, then clap, then stamp softly. Stop suddenly. \"It has rained for three hours. Whose house is in danger? Who will help?\" Now read the title.",
+   "presentation": "Step 1: Before reading.\na neighbour, neighbours: جَارٌ / جِيرَانٌ\nhe lives: يَسْكُنُ\nuncle (a polite word for an older man): الْعَمُّ\none day: فِي يَوْمٍ مِنَ الْأَيَّامِ\nit came in: دَخَلَ\nhe carried: حَمَلَ\nhe slept: نَامَ\nhe cleaned: نَظَّفَ\nlike a brother: كَالْأَخِ\n\nStep 2: Listening. Read twice. At the second reading students lift a hand whenever somebody helps.\nيَسْكُنُ الْعَمُّ يُوسُفُ بِجَانِبِ بَيْتِنَا. هُوَ رَجُلٌ كَبِيرٌ.‏\nفِي يَوْمٍ مِنَ الْأَيَّامِ نَزَلَ الْمَطَرُ كَثِيرًا.‏\nدَخَلَ الْمَاءُ بَيْتَ الْعَمِّ يُوسُفَ.‏\nقَالَ أَبِي: يَجِبُ أَنْ نُسَاعِدَ جَارَنَا.‏\nحَمَلَ أَبِي الْكَرَاسِيَّ وَحَمَلْتُ أَنَا الْكُتُبَ.‏\nطَبَخَتْ أُمِّي الطَّعَامَ لِلْجَمِيعِ.‏\nنَامَ الْعَمُّ يُوسُفُ فِي بَيْتِنَا.‏\nفِي الصَّبَاحِ نَظَّفَ الْجِيرَانُ الْبَيْتَ مَعًا.‏\nقَالَ الْعَمُّ يُوسُفُ: شُكْرًا لَكُمْ! الْجَارُ الطَّيِّبُ كَالْأَخِ.‏\nlakum is \"to you all\"; kabīr, said of a person, can also mean \"old\".\n\nStep 3: Repeat and read. Say the last sentence; every row gives it back exactly. Then the class reads in turns: narrator, father, Uncle Yusuf. Look at the verb that stands before al-jīrān: it is singular, although many people clean.\n\nStep 4: Order. Mix the slips of the sentences. A group of nine takes them and stands from right to left in the order of the story, without help from the book. The class reads the line and corrects it.\nQuestions:\nمَاذَا دَخَلَ بَيْتَ الْعَمِّ يُوسُفَ؟\nدَخَلَ الْمَاءُ بَيْتَهُ.‏\nمَنْ نَظَّفَ الْبَيْتَ؟\nنَظَّفَ الْجِيرَانُ الْبَيْتَ مَعًا.‏\n\nStep 5: We too. Students tell a neighbour in English how somebody once helped them, then write three Arabic sentences about helping. A start for everybody:\nسَاعَدْتُ جَدَّتِي.‏\nAdd a word on safety: children do not walk into fast or deep water; they call adults, and nobody touches wires or switches in a wet house.\n\nBoard summary:\na neighbour, neighbours: جَارٌ / جِيرَانٌ\nhe lives: يَسْكُنُ\none day: فِي يَوْمٍ مِنَ الْأَيَّامِ\nhe carried: حَمَلَ\nhe slept: نَامَ\nhe cleaned: نَظَّفَ\nThe rain came down heavily:\nنَزَلَ الْمَطَرُ كَثِيرًا.‏\nWe must help our neighbour:\nيَجِبُ أَنْ نُسَاعِدَ جَارَنَا.‏\nMy mother cooked the food for everybody:\nطَبَخَتْ أُمِّي الطَّعَامَ لِلْجَمِيعِ.‏\nIn the morning the neighbours cleaned the house together:\nفِي الصَّبَاحِ نَظَّفَ الْجِيرَانُ الْبَيْتَ مَعًا.‏\nThe good neighbour is like a brother:\nالْجَارُ الطَّيِّبُ كَالْأَخِ.‏\nka- means \"like\". It is joined to the next word, which takes kasra.",
+   "evaluation": "1. أَيْنَ يَسْكُنُ الْعَمُّ يُوسُفُ؟ (Where does Uncle Yusuf live?)\n2. مَاذَا حَمَلَ الْأَبُ؟ (What did the father carry?)\n3. أَيْنَ نَامَ الْعَمُّ يُوسُفُ؟ (Where did Uncle Yusuf sleep?)\n4. مَاذَا طَبَخَتِ الْأُمُّ؟ (What did the mother cook?)\n5. What does the father say we must do?\n6. Write in Arabic: The good friend is like a brother.\nAnswers:\n1. يَسْكُنُ بِجَانِبِ بَيْتِنَا.‏\n2. حَمَلَ الْأَبُ الْكَرَاسِيَّ.‏\n3. نَامَ فِي بَيْتِنَا.‏\n4. طَبَخَتِ الطَّعَامَ لِلْجَمِيعِ.‏\n5. We must help our neighbour.\n6. الصَّدِيقُ الطَّيِّبُ كَالْأَخِ.‏",
+   "conclusion": "Make the rain once more, softer and softer, until the sun comes out and everybody stretches the arms. The class says the last sentence of the story to the students of the next row.",
+   "assignment": "1. Read the story to your family; ask how neighbours help each other at your place.\n2. Write the story in five sentences from the view of Uncle Yusuf.\n3. Put into the right order:\nنَامَ الْعَمُّ يُوسُفُ فِي بَيْتِنَا.‏\nنَزَلَ الْمَطَرُ كَثِيرًا.‏\nنَظَّفَ الْجِيرَانُ الْبَيْتَ.‏\nدَخَلَ الْمَاءُ الْبَيْتَ.‏\nAnswers:\n3.\nنَزَلَ الْمَطَرُ كَثِيرًا.‏\nدَخَلَ الْمَاءُ الْبَيْتَ.‏\nنَامَ الْعَمُّ يُوسُفُ فِي بَيْتِنَا.‏\nنَظَّفَ الْجِيرَانُ الْبَيْتَ.‏",
+   "care": "Read this first: the story tells of water in a house. Some students may have lived through a flood; do not press them to speak. Repeat the rule: keep out of fast or deep water, touch no wires or switches in a wet house, call an adult."
+  },
+  {
+   "id": "j3-arabic-3-01",
+   "term": 3,
+   "week": 1,
+   "topic": "مُرَاجَعَةُ الْقِرَاءَةِ وَالْفَهْمِ",
+   "subtopic": "Revision: reading a text and answering questions on it",
+   "minutes": 40,
+   "covers": [
+    "يختبر المدرس مقدرة الطلاب على قرا ة النص قرا ة حيحة.",
+    "ي أل المدرس سيلة شفةية ليعرف قدرة الطلاب على لعادة ما استمعوه."
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. follow five steps when they read an unknown text.\n2. answer six questions on a passage in full sentences.\n3. find the meaning of a new word from its neighbours.\n4. use the words of the question in the answer.",
+   "materials": "The passage on cardboard or on the board, exercise books, a watch.",
+   "previous_knowledge": "Students have read several longer texts in JSS 2 and JSS 3 and know the question words.",
+   "introduction": "Say, \"In this term we learn hardly any new grammar, but we become masters of what we have.\" Ask, \"What do you do first when you get an Arabic text in an examination?\" Listen to the answers. Many begin with the first word and stop at the first hard one. \"Today we look for a better way.\"",
+   "presentation": "Step 1: Five steps. Write them on the board and explain each with one sentence.\nRead the title and the questions first; they tell what the text is about.\nRead the whole text once without stopping.\nRead again and mark the place of each answer.\nAnswer with the words of the question.\nCheck the last signs and the person of the verb.\n\nStep 2: The passage. Students read silently for three minutes. Then one reads aloud.\nسُوقُ الْقَرْيَةِ\nفِي قَرْيَتِنَا سُوقٌ كَبِيرَةٌ.‏\nيَذْهَبُ النَّاسُ إِلَيْهَا يَوْمَ الِاثْنَيْنِ.‏\nتَبِيعُ خَالَتِي الطَّمَاطِمَ وَالْبَصَلَ، وَيَبِيعُ عَمِّي الْقُمْصَانَ.‏\nأَمْسِ ذَهَبْتُ إِلَى السُّوقِ مَعَ أُخْتِي.‏\nاِشْتَرَيْنَا خَمْسَ بُرْتُقَالَاتٍ وَثَوْبًا أَزْرَقَ لِأُمِّي.‏\nكَانَتِ السُّوقُ مُزْدَحِمَةً، لٰكِنَّ النَّاسَ كَانُوا سُعَدَاءَ.‏\nرَجَعْنَا إِلَى الْبَيْتِ فِي الْمَسَاءِ.‏\n\nStep 3: New words without a dictionary. Let the class guess and explain how it guessed.\nhe sells: يَبِيعُ\nonions: الْبَصَلُ\nwe bought: اِشْتَرَيْنَا\ncrowded: مُزْدَحِمَةٌ\nbut: لٰكِنَّ\nhappy (many): سُعَدَاءُ\nThe aunt has tomatoes at the market, so tabīʿu can only be something like \"sells\". Al-qumṣān is the plural of qamīṣ.\n\nStep 4: From question to answer. Show how much of the answer stands already in the question.\nمَتَى يَذْهَبُ النَّاسُ إِلَى السُّوقِ؟\nيَذْهَبُ النَّاسُ إِلَى السُّوقِ يَوْمَ الِاثْنَيْنِ.‏\nOnly the question word goes out and the time comes in. With \"you\" the person changes:\nمَعَ مَنْ ذَهَبْتَ؟\nذَهَبْتُ مَعَ أُخْتِي.‏\n\nStep 5: Work alone. Students write the answers to the first five questions of the evaluation in eight minutes. Partners compare, then you go through them and give two marks for each: one for the right content, one for the right form.\n\nBoard summary:\nReading a text in five steps:\n1 title and questions first\n2 the whole text once\n3 read again and mark the answers\n4 answer with the words of the question\n5 check the last signs and the verb\nNew words:\nhe sells: يَبِيعُ\nhe bought: اِشْتَرَى\nonions: الْبَصَلُ\ncrowded: مُزْدَحِمٌ\nbut: لٰكِنَّ\nWhen do the people go to the market?\nمَتَى يَذْهَبُ النَّاسُ إِلَى السُّوقِ؟\nThe people go to the market on Monday:\nيَذْهَبُ النَّاسُ إِلَى السُّوقِ يَوْمَ الِاثْنَيْنِ.‏\nA new word is no reason to stop. Its neighbours often explain it. The question word goes out, the answer comes in, and the rest of the sentence stays.",
+   "evaluation": "1. مَتَى يَذْهَبُ النَّاسُ إِلَى السُّوقِ؟\n2. مَاذَا تَبِيعُ الْخَالَةُ؟\n3. مَنْ يَبِيعُ الْقُمْصَانَ؟\n4. كَمْ بُرْتُقَالَةً اشْتَرَى الْوَلَدُ وَأُخْتُهُ؟\n5. كَيْفَ كَانَتِ السُّوقُ؟\n6. Give another title to the text, in Arabic or English.\nAnswers:\n1. يَذْهَبُ النَّاسُ إِلَى السُّوقِ يَوْمَ الِاثْنَيْنِ.‏\n2. تَبِيعُ الطَّمَاطِمَ وَالْبَصَلَ.‏\n3. الْعَمُّ يَبِيعُ الْقُمْصَانَ.‏\n4. اِشْتَرَى الْوَلَدُ وَأُخْتُهُ خَمْسَ بُرْتُقَالَاتٍ.‏\n5. كَانَتِ السُّوقُ مُزْدَحِمَةً.‏\n6. Example: A day at the market; يَوْمٌ فِي السُّوقِ",
+   "conclusion": "Each student names the step he or she usually forgets and writes it in large letters on the first page of the exercise book. It will be the personal rule of this term.",
+   "assignment": "1. Write three more questions on the text for your neighbour, with the answers.\n2. Choose an old text of this year and read it with the five steps.\n3. Change into \"she\": ذَهَبْتُ إِلَى السُّوقِ وَرَجَعْتُ فِي الْمَسَاءِ.‏\nAnswers:\n3. ذَهَبَتْ إِلَى السُّوقِ وَرَجَعَتْ فِي الْمَسَاءِ.‏"
+  },
+  {
+   "id": "j3-arabic-3-02",
+   "term": 3,
+   "week": 2,
+   "topic": "مُرَاجَعَةُ الِاسْمِ",
+   "subtopic": "Revision of the noun: gender, number, al- and the last sign",
+   "minutes": 40,
+   "covers": [
+    "ي أل المدرس سيلة شفةية ليعرف قدرة معراتة\" للمفردات."
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. describe a noun with four questions.\n2. give dual and plural of ten nouns.\n3. tell sound from broken plurals.\n4. correct six typical mistakes.",
+   "materials": "Chalkboard, Figure 1, slips with nouns, exercise books.",
+   "previous_knowledge": "Students know masculine and feminine, dual, plurals, al-, tanwīn, prepositions, iḍāfa and adjectives.",
+   "introduction": "Hold up an identity card of paper with empty lines: Name, Sex, Number, Address. \"Every noun carries such a card. If you can fill it in, you cannot make a mistake with the noun.\" Fill in one card together for the word \"al-madrasatāni\".",
+   "presentation": "Step 1: Four questions. Draw Figure 1 and ask the four questions of the noun kitāb, then of ṭālibāt.\nMasculine or feminine?\nOne, two or many?\nWith al- or with tanwīn?\nWhich last sign, and why?\n\nStep 2: Gender and number. Students complete the table orally, you write.\nمُهَنْدِسٌ / مُهَنْدِسَانِ / مُهَنْدِسُونَ\nمُهَنْدِسَةٌ / مُهَنْدِسَتَانِ / مُهَنْدِسَاتٌ\nبَابٌ / بَابَانِ / أَبْوَابٌ\nصُورَةٌ / صُورَتَانِ / صُوَرٌ\nmuhandis is an engineer. Remember the feminine nouns without tā marbūṭa: umm, ukht, bint, shams, rīḥ and most parts of the body that come in twos. Remember also: things in the plural take a feminine singular adjective.\n\nStep 3: The last sign. Go through the three reasons with one word.\nḍamma, as doer or first word of a nominal sentence:\nالطَّالِبُ حَاضِرٌ.‏\nfatḥa, as thing acted on or khabar of kāna:\nسَاعَدَ الْمُعَلِّمُ الطَّالِبَ.‏\nkasra, after a preposition or as second part of an iḍāfa:\nكِتَابُ الطَّالِبِ\n\nStep 4: Repair shop. Write six ill sentences. Groups repair them and say what was wrong.\nهٰذَا سَيَّارَةٌ.‏\nالْكُتُبُ جَدِيدٌ.‏\nفِي الْبَيْتُ\nالْكِتَابُ الطَّالِبِ\nالْبِنْتُ الصَّغِيرُ\nطَالِبَانِ جَدِيدٌ\nRight are: hādhihi sayyāratun; al-kutubu jadīdatun; fī l-bayti; kitābu ṭ-ṭālibi; al-bintu ṣ-ṣaghīratu; ṭālibāni jadīdāni.\n\nStep 5: Noun relay. Two teams. A student runs to the board, draws a slip and writes the plural of the noun. The next one adds an adjective, the third makes a sentence of it. The team with the most right sentences after five minutes wins.\n\nBoard summary:\nFour questions to every noun:\n1 masculine or feminine?\n2 one, two or many?\n3 al- or tanwīn?\n4 which last sign, and why?\nDual: -āni / -ayni\nSound plural: -ūna / -īna for men, -ātun / -ātin for women\nBroken plural: learn it with the word.\nبَابٌ / بَابَانِ / أَبْوَابٌ\nمُهَنْدِسَةٌ / مُهَنْدِسَتَانِ / مُهَنْدِسَاتٌ\nḍamma: doer, mubtadaʾ\nالطَّالِبُ حَاضِرٌ.‏\nfatḥa: thing acted on, khabar of kāna\nسَاعَدَ الْمُعَلِّمُ الطَّالِبَ.‏\nkasra: after a preposition, second part of the iḍāfa\nكِتَابُ الطَّالِبِ\nPlural things take a feminine singular adjective:\nالْكُتُبُ جَدِيدَةٌ.‏",
+   "evaluation": "1. Write the dual and the plural: مُسَافِرٌ\n2. Write the plural: بَيْتٌ\n3. Is this plural sound or broken? جِيرَانٌ\n4. Correct: هٰذِهِ قَلَمٌ.‏\n5. Put in the last signs: (الْمُدِير) فِي (الْمَكْتَب).‏\n6. Put the adjective into the right form: الْأَزْهَارُ (جَمِيلٌ)‏\nAnswers:\n1. مُسَافِرَانِ / مُسَافِرُونَ\n2. بُيُوتٌ\n3. Broken (singular: جَارٌ)‏\n4. هٰذَا قَلَمٌ.‏\n5. الْمُدِيرُ فِي الْمَكْتَبِ.‏\n6. الْأَزْهَارُ جَمِيلَةٌ.‏",
+   "conclusion": "Take the identity card of paper once more. Three students give a noun, the class fills in the four lines aloud. Whatever was slow is noted for a short repetition at the beginning of the next lesson.",
+   "assignment": "1. Write singular, dual and plural of six nouns of your choice.\n2. Write three sentences with the word \"al-walad\": once with ḍamma, once with fatḥa, once with kasra.\n3. Sort into masculine and feminine:\nشَمْسٌ، قَمَرٌ، يَدٌ، حَدِيقَةٌ، كُرْسِيٌّ\nAnswers:\n2. Example:\nلَعِبَ الْوَلَدُ. رَأَيْتُ الْوَلَدَ. ذَهَبْتُ مَعَ الْوَلَدِ.‏\n3. Masculine:\nقَمَرٌ، كُرْسِيٌّ\nFeminine:\nشَمْسٌ، يَدٌ، حَدِيقَةٌ",
+   "figures": [
+    {
+     "n": 1,
+     "title": "The identity card of a noun",
+     "alt": "A card for the noun \"the two schools\" with four lines: feminine; two; with al-; the ending -āni because the noun is a doer or mubtadaʾ."
+    }
+   ]
+  },
+  {
+   "id": "j3-arabic-3-03",
+   "term": 3,
+   "week": 3,
+   "topic": "مُرَاجَعَةُ الْفِعْلِ",
+   "subtopic": "Revision of the verb: past, present, future, command and \"not\"",
+   "minutes": 40,
+   "covers": [
+    "ي أل المدرس سيلة شفةية ليعرف قدرة معراتة\" للمفردات.",
+    "يطالب المدرس الطلاب بإعادة مااستمعوه منو."
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. sort verb forms into past, present, future and command.\n2. form the four of them from one verb.\n3. use mā, lā, lan and the lā of prohibition correctly.\n4. change a short text from the past into the present.",
+   "materials": "Chalkboard, Figure 1, a ball, slips with pronouns.",
+   "previous_knowledge": "Students know all persons of past and present, the future, commands and an with fatḥa.",
+   "introduction": "Begin with a drum rhythm on the desk: one beat past, two beats present, three beats future. You beat, the class says the form of \"I write\" that fits. After ten rounds let a student be the drummer.",
+   "presentation": "Step 1: One verb, four doors. Draw Figure 1 with the verb jalasa. Students name the signs by which they recognise each form: the past by the ending, the present by its front letter, the future by sa- or sawfa, the command by the last sukūn.\nجَلَسَ\nيَجْلِسُ\nسَيَجْلِسُ\nاِجْلِسْ\n\nStep 2: The same with three more. Three groups take kataba, fataḥa and shariba and write the four forms on the board.\nكَتَبَ، يَكْتُبُ، سَيَكْتُبُ، اُكْتُبْ\nفَتَحَ، يَفْتَحُ، سَيَفْتَحُ، اِفْتَحْ\nشَرِبَ، يَشْرَبُ، سَيَشْرَبُ، اِشْرَبْ\nAsk why the command of kataba begins with u: the middle letter has ḍamma in yaktubu.\n\nStep 3: Four times \"not\". Read and compare the last sign of the verb.\nمَا كَتَبَ الدَّرْسَ.‏\nلَا يَكْتُبُ الدَّرْسَ.‏\nلَنْ يَكْتُبَ الدَّرْسَ.‏\nلَا تَكْتُبْ عَلَى الْجِدَارِ!‏\nHe did not write; he does not write; he will not write; do not write! No sign for \"not\" may be mixed with the wrong time.\n\nStep 4: Persons with the ball. Throw the ball with a pronoun and a time in English, for example \"they two, women, past\". The catcher forms the verb \"go\". The class repeats the right form.\nهُمَا ذَهَبَتَا.‏\nهُنَّ يَذْهَبْنَ.‏\nنَحْنُ سَنَذْهَبُ.‏\n\nStep 5: Change of time. Students write this text in the present and compare.\nخَرَجَ يُوسُفُ مِنَ الْبَيْتِ وَذَهَبَ إِلَى الْمَدْرَسَةِ. دَخَلَ الْفَصْلَ وَجَلَسَ وَفَتَحَ الْكِتَابَ.‏\nThe present is:\nيَخْرُجُ يُوسُفُ مِنَ الْبَيْتِ وَيَذْهَبُ إِلَى الْمَدْرَسَةِ. يَدْخُلُ الْفَصْلَ وَيَجْلِسُ وَيَفْتَحُ الْكِتَابَ.‏\n\nBoard summary:\npast: كَتَبَ\npresent: يَكْتُبُ\nfuture: سَيَكْتُبُ\ncommand: اُكْتُبْ\n\"Not\":\npast: مَا كَتَبَ\npresent: لَا يَكْتُبُ\nfuture: لَنْ يَكْتُبَ\nprohibition: لَا تَكْتُبْ\nHow to recognise them: the past changes at the end, the present has hamza, nūn, yā or tā in front, the future has sa- or sawfa, the command ends in sukūn. After an and lan the verb takes fatḥa. A verb that stands before its doer is singular:\nيَلْعَبُ الْأَوْلَادُ.‏\nالْأَوْلَادُ يَلْعَبُونَ.‏\nLearn every new verb with past and present:\nخَرَجَ / يَخْرُجُ\nدَخَلَ / يَدْخُلُ",
+   "evaluation": "1. Which form is this: past, present, future or command? اِفْتَحُوا\n2. Write the four forms of \"drink\" for \"he\" (command: to a boy).\n3. Say the opposite: أَكَلْتُ الْخُبْزَ.‏\n4. Say the opposite: سَيُسَافِرُ أَبِي.‏\n5. Put into the present: كَتَبْنَ\n6. Put the right verb: (يَلْعَبُ / يَلْعَبُونَ) الْأَوْلَادُ فِي الْمَلْعَبِ.‏\nAnswers:\n1. Command, to a group.\n2. شَرِبَ، يَشْرَبُ، سَيَشْرَبُ، اِشْرَبْ\n3. مَا أَكَلْتُ الْخُبْزَ.‏\n4. لَنْ يُسَافِرَ أَبِي.‏\n5. يَكْتُبْنَ\n6. يَلْعَبُ الْأَوْلَادُ فِي الْمَلْعَبِ.‏",
+   "conclusion": "One last round of the drum, this time with \"not\": one beat mā, two beats lā, three beats lan. Then the class writes the verb that caused the most trouble on a slip and takes it home.",
+   "assignment": "1. Write the four forms and the four kinds of \"not\" for the verb \"go\".\n2. Write five sentences: one past, one present, one future, one command, one prohibition.\n3. Put into the past:\nيَأْكُلُونَ الْأَرُزَّ.‏\nأَفْهَمُ الدَّرْسَ.‏\nAnswers:\n3.\nأَكَلُوا الْأَرُزَّ.‏\nفَهِمْتُ الدَّرْسَ.‏",
+   "figures": [
+    {
+     "n": 1,
+     "title": "One verb, four doors",
+     "alt": "A tree. From the verb \"to sit\" four arrows lead to the past, the present, the future and the command, each with the Arabic form and the sign by which we know it."
+    }
+   ]
+  },
+  {
+   "id": "j3-arabic-3-04",
+   "term": 3,
+   "week": 4,
+   "topic": "مُرَاجَعَةُ الْجُمْلَةِ",
+   "subtopic": "Revision of the sentence: nominal and verbal, and how to analyse them",
+   "minutes": 40,
+   "covers": [
+    "ي أل المدرس سيلة شفةية ليعرف قدرة معراتة\" للمفردات."
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. sort sentences into nominal and verbal.\n2. name the parts of both kinds.\n3. change a verbal sentence into a nominal one and back.\n4. build a long sentence step by step.",
+   "materials": "Chalkboard, Figure 1, coloured chalk, ten sentences on slips.",
+   "previous_knowledge": "Students know mubtadaʾ, khabar, fiʿl, fāʿil, mafʿūl bihi and the three kinds of khabar.",
+   "introduction": "Write a heap of words on the board without order: al-kitāba, fī, qaraʾa, al-maktabati, yūsufu. \"This is a house after a storm: all bricks are there, but nobody can live in it.\" Let the class build the sentence. (Qaraʾa yūsufu l-kitāba fī l-maktabati.)",
+   "presentation": "Step 1: Two families. Draw Figure 1. The first word decides: noun or verb. Read the slips, students call \"ismiyya\" or \"fiʿliyya\".\nالْجَوُّ جَمِيلٌ.‏\nنَزَلَ الْمَطَرُ.‏\nيَطْبُخُ مُوسَى الْأَرُزَّ.‏\nأُمِّي فِي السُّوقِ.‏\nA sentence that begins with a preposition, such as fī l-faṣli ṭālibun, belongs to the nominal family.\n\nStep 2: Analyse. Teach a short, fixed way of speaking and use it for every word. Example:\nكَتَبَتْ مَرْيَمُ الرِّسَالَةَ.‏\nkatabat: verb, past. Maryamu: doer, ḍamma. ar-risālata: thing acted on, fatḥa.\nالرِّسَالَةُ طَوِيلَةٌ.‏\nar-risālatu: mubtadaʾ, ḍamma. ṭawīlatun: khabar, ḍamma.\nTwo pairs of students analyse the next two sentences aloud:\nشَرِبَ الطِّفْلُ اللَّبَنَ.‏\nالطِّفْلُ نَائِمٌ.‏\nṭifl is a small child, nāʾim means asleep.\n\nStep 3: Change the family. When the doer comes to the front, the verb must fit it.\nيَدْرُسُ الطُّلَّابُ فِي الْفَصْلِ.‏\nالطُّلَّابُ يَدْرُسُونَ فِي الْفَصْلِ.‏\nذَهَبَتِ الْبَنَاتُ إِلَى الْحَدِيقَةِ.‏\nالْبَنَاتُ ذَهَبْنَ إِلَى الْحَدِيقَةِ.‏\nyadrusūna means \"they study\".\n\nStep 4: Let it grow. Begin with two words and add one thing at a time: what, which, where, when.\nقَرَأَ أَحْمَدُ.‏\nقَرَأَ أَحْمَدُ قِصَّةً.‏\nقَرَأَ أَحْمَدُ قِصَّةً جَمِيلَةً.‏\nقَرَأَ أَحْمَدُ قِصَّةً جَمِيلَةً فِي الْمَكْتَبَةِ.‏\nقَرَأَ أَحْمَدُ قِصَّةً جَمِيلَةً فِي الْمَكْتَبَةِ أَمْسِ.‏\nRows compete: which row makes the longest correct sentence from akala Mūsā?\n\nStep 5: Write. Each student writes two nominal and two verbal sentences and analyses one of them in the fixed way.\n\nBoard summary:\nNominal sentence, begins with a noun: mubtadaʾ and khabar, both with ḍamma.\nالرِّسَالَةُ طَوِيلَةٌ.‏\nVerbal sentence, begins with a verb: fiʿl, fāʿil (ḍamma), mafʿūl bihi (fatḥa).\nكَتَبَتْ مَرْيَمُ الرِّسَالَةَ.‏\nVerb first: singular. Doer first: the verb fits it.\nيَدْرُسُ الطُّلَّابُ.‏\nالطُّلَّابُ يَدْرُسُونَ.‏\nA sentence grows with what, which, where and when:\nقَرَأَ أَحْمَدُ قِصَّةً جَمِيلَةً فِي الْمَكْتَبَةِ أَمْسِ.‏\nHow to analyse: name the word, its work in the sentence and its last sign.\nhe studies: يَدْرُسُ\na small child: طِفْلٌ\nasleep: نَائِمٌ",
+   "evaluation": "1. Is this sentence nominal or verbal? رَجَعَ أَبِي مِنَ الْمَزْرَعَةِ.‏\n2. Name the parts: أَكَلَ الْوَلَدُ الْمَوْزَ.‏\n3. Name the parts: الْحَدِيقَةُ جَمِيلَةٌ.‏\n4. Let the doer come first: يَلْعَبُ الطُّلَّابُ فِي الْمَلْعَبِ.‏\n5. Let the verb come first: الْمُسَافِرُونَ رَكِبُوا الْحَافِلَةَ.‏\n6. Add an adjective and a place: رَأَيْتُ طَائِرًا.‏\nAnswers:\n1. Verbal\n2. akala: verb; al-waladu: doer; al-mawza: thing acted on.\n3. al-ḥadīqatu: mubtadaʾ; jamīlatun: khabar.\n4. الطُّلَّابُ يَلْعَبُونَ فِي الْمَلْعَبِ.‏\n5. رَكِبَ الْمُسَافِرُونَ الْحَافِلَةَ.‏\n6. Example:\nرَأَيْتُ طَائِرًا جَمِيلًا فِي الْحَدِيقَةِ.‏",
+   "conclusion": "Read out the longest correct sentence of the competition once more and let everybody write it into the exercise book as a souvenir of the lesson.",
+   "assignment": "1. Write three nominal and three verbal sentences about your family.\n2. Analyse one sentence of each kind.\n3. Build a sentence from the words: الرِّسَالَةَ / زَيْنَبُ / كَتَبَتْ / جَدِّهَا / إِلَى\nAnswers:\n3. كَتَبَتْ زَيْنَبُ الرِّسَالَةَ إِلَى جَدِّهَا.‏",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Two families of sentences",
+     "alt": "A tree. The sentence is nominal or verbal. Nominal: the letter, mubtadaʾ; long, khabar. Verbal: wrote, verb; Maryam, doer; the letter, thing acted on."
+    }
+   ]
+  },
+  {
+   "id": "j3-arabic-3-05",
+   "term": 3,
+   "week": 5,
+   "topic": "التَّرْجَمَةُ",
+   "subtopic": "Translation: from Arabic into English and back",
+   "minutes": 40,
+   "covers": [
+    "ي أل المدرس سيلة شفةية ليعرف قدرة معراتة\" للمفردات.",
+    "ي أل المدرس سيلة شفةية ليعرف قدرة الطلاب على لعادة ما استمعوه."
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. name four places where Arabic and English differ.\n2. translate six Arabic sentences into good English.\n3. translate six English sentences into Arabic.\n4. find mistakes in a translation.",
+   "materials": "Chalkboard, slips with sentences, exercise books.",
+   "previous_knowledge": "Students know the order of words in both languages, iḍāfa, adjectives, \"have\" with ʿind, and the times of the verb.",
+   "introduction": "Write on the board, word for word from Arabic: \"With me book new.\" and \"Wrote the boy the lesson.\" The class laughs and repairs. \"These sentences are not wrong because of the words. They are wrong because somebody carried the words over and left the sentence behind.\"",
+   "presentation": "Step 1: Four differences. Write a pair for each.\nNo word for \"is\":\nالْمُدِيرُ فِي الْمَكْتَبِ.‏\nThe head teacher is in the office.\nThe adjective comes after the noun:\nمَدِينَةٌ كَبِيرَةٌ\na big town\nNo word for \"of\":\nبَابُ الْفَصْلِ\nthe door of the classroom, the classroom door\n\"To have\" is ʿinda or li-:\nعِنْدَ أَحْمَدَ دَرَّاجَةٌ.‏\nAhmad has a bicycle.\n\nStep 2: Into English. The way: find the verb, find who acts, find what is acted on, then say it in natural English. Do two together, then students do two alone.\nيَنْتَظِرُ الطُّلَّابُ الْحَافِلَةَ أَمَامَ الْمَدْرَسَةِ.‏\nThe students are waiting for the bus in front of the school.\nمَا أَكَلَتْ أُخْتِي السَّمَكَ لِأَنَّهَا مَرِيضَةٌ.‏\nMy sister did not eat the fish because she is sick.\nسَأَكْتُبُ رِسَالَةً إِلَى صَدِيقِي غَدًا.‏\nلَنْ يُسَافِرَ أَبِي يَوْمَ الْجُمُعَةِ.‏\n(I shall write a letter to my friend tomorrow. My father will not travel on Friday.)\n\nStep 3: Into Arabic. Four questions before the pen moves: Nominal or verbal? Which time? Masculine or feminine? Which last signs?\nThe new book is on the table.\nالْكِتَابُ الْجَدِيدُ عَلَى الطَّاوِلَةِ.‏\nMaryam opened the window.\nفَتَحَتْ مَرْيَمُ النَّافِذَةَ.‏\nWe want to help the farmer.\nنُرِيدُ أَنْ نُسَاعِدَ الْفَلَّاحَ.‏\nI have three brothers.\nعِنْدِي ثَلَاثَةُ إِخْوَةٍ.‏\nikhwa is a plural of akh.\n\nStep 4: Spot the mistake. Read a wrong translation, students correct.\nThe girl is small. الْبِنْتُ الصَّغِيرَةُ\nRight: الْبِنْتُ صَغِيرَةٌ.‏\nthe house of my uncle: الْبَيْتُ عَمِّي\nRight: بَيْتُ عَمِّي\n\nStep 5: Translation by post. A slip goes through a group of four: the first translates into English and folds the Arabic away, the second translates back, the third again into English. Compare the last with the first sentence and find out where the meaning changed.\n\nBoard summary:\nDo not translate word for word. Carry over the meaning.\n1 Arabic has no word for \"is\":\nالْمُدِيرُ فِي الْمَكْتَبِ.‏\n2 The adjective comes after the noun:\nمَدِينَةٌ كَبِيرَةٌ\n3 \"Of\" is the iḍāfa:\nبَابُ الْفَصْلِ\n4 \"To have\" is ʿinda:\nعِنْدِي ثَلَاثَةُ إِخْوَةٍ.‏\nBefore you write Arabic ask: nominal or verbal? Which time? Masculine or feminine? Which last signs?\nWe want to help the farmer:\nنُرِيدُ أَنْ نُسَاعِدَ الْفَلَّاحَ.‏\nThe students are waiting for the bus:\nيَنْتَظِرُ الطُّلَّابُ الْحَافِلَةَ.‏\nBefore you write English, find the verb and the doer first.",
+   "evaluation": "1. Translate: سَافَرَتْ أُمِّي إِلَى لَاغُوسَ بِالطَّائِرَةِ.‏\n2. Translate: هٰذَا الْقَمِيصُ الْأَبْيَضُ لِأَخِي.‏\n3. Translate into Arabic: The boy drank the milk.\n4. Translate into Arabic: my friend's car (a boy).\n5. Translate into Arabic: I have a new pen.\n6. Translate into Arabic: They (men) went to the market.\nAnswers:\n1. My mother travelled to Lagos by aeroplane.\n2. This white shirt is for my brother. (It belongs to my brother.)\n3. شَرِبَ الْوَلَدُ اللَّبَنَ.‏\n4. سَيَّارَةُ صَدِيقِي\n5. عِنْدِي قَلَمٌ جَدِيدٌ.‏\n6. ذَهَبُوا إِلَى السُّوقِ.‏",
+   "conclusion": "Let the class translate its own motto of the day into Arabic, for example \"Knowledge is light\", and compare it with the line they wrote in the first term in naskh.",
+   "assignment": "1. Translate the first five sentences of the text \"My grandfather's tree\" into good English.\n2. Write four English sentences about your day and translate them into Arabic.\n3. Translate into Arabic:\nThe garden is beautiful.\nThe carpenter makes a door.\nAnswers:\n3.\nالْحَدِيقَةُ جَمِيلَةٌ.‏\nيَصْنَعُ النَّجَّارُ بَابًا.‏"
+  },
+  {
+   "id": "j3-arabic-3-06",
+   "term": 3,
+   "week": 6,
+   "topic": "مُرَاجَعَةُ الْمُفْرَدَاتِ",
+   "subtopic": "Revision of vocabulary: opposites, families of words and topics",
+   "minutes": 40,
+   "covers": [
+    "ي أل المدرس سيلة شفةية ليعرف قدرة معراتة\" للمفردات.",
+    "يطالب المدرس الطلاب بكتابة بعض الكلمات العربية المتعلقة بأسما عضا ا \" فى كراستة\"."
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. give the opposite of twelve words.\n2. sort words into five topics.\n3. build a family of words from three letters.\n4. use a good method for learning words.",
+   "materials": "Figure 1, word cards of all topics, chalkboard.",
+   "previous_knowledge": "Students have met some hundreds of Arabic words in three years.",
+   "introduction": "Give each row a topic (kitchen, clothes, transport, body) and one minute. How many Arabic words can the row call out without looking? A student counts in Arabic. \"The words are all still there. Some are only sleeping at the back of the head. We wake them up today.\"",
+   "presentation": "Step 1: Opposites. Words like to live in pairs. Draw Figure 1 and let students cover one side.\nbig, small: كَبِيرٌ / صَغِيرٌ\nlong, short: طَوِيلٌ / قَصِيرٌ\nnew, old: جَدِيدٌ / قَدِيمٌ\nhot, cold: حَارٌّ / بَارِدٌ\nfast, slow: سَرِيعٌ / بَطِيءٌ\nheavy, light: ثَقِيلٌ / خَفِيفٌ\nnear, far: قَرِيبٌ / بَعِيدٌ\nmany, few: كَثِيرٌ / قَلِيلٌ\nFour verbs too:\nhe entered, he went out: دَخَلَ / خَرَجَ\nhe opened, he closed: فَتَحَ / أَغْلَقَ\nhe wept, he laughed: بَكَى / ضَحِكَ\nhe slept, he woke up: نَامَ / اِسْتَيْقَظَ\n\nStep 2: Families. Most Arabic words grow from three letters. Collect the family of k-t-b with the class:\nكَتَبَ، كِتَابٌ، كَاتِبٌ، مَكْتَبٌ، مَكْتَبَةٌ\nhe wrote, a book, a writer, a desk or office, a library. The pattern with ma- often names a place. Groups find the families of d-r-s and l-ʿ-b:\nدَرَسَ، دَرْسٌ، مُدَرِّسٌ، مَدْرَسَةٌ\nلَعِبَ، لُعْبَةٌ، لَاعِبٌ، مَلْعَبٌ\n\nStep 3: Topics. Write five headings on the board. Give out the cards; students stick or write each word under its heading and read it aloud.\nالْجِسْمُ، الطَّعَامُ، الْمَلَابِسُ، الْمَدْرَسَةُ، السَّفَرُ\nas-safar is travelling. The class corrects gender and vowel signs.\n\nStep 4: Odd one out. Read a row, students name the word that does not belong and say why.\nكَتِفٌ، رُكْبَةٌ، قُبَّعَةٌ، صَدْرٌ\nقِطَارٌ، سَرِيرٌ، حَافِلَةٌ، طَائِرَةٌ\n(cap: not a part of the body; bed: not a means of transport)\n\nStep 5: How do I learn? Collect ways that work: small cards, words in pairs, words on things at home, a sentence for each word, ten minutes a day. Everybody chooses two of them and writes ten sleeping words on a list for this week.\n\nBoard summary:\nOpposites:\nكَبِيرٌ / صَغِيرٌ\nطَوِيلٌ / قَصِيرٌ\nجَدِيدٌ / قَدِيمٌ\nحَارٌّ / بَارِدٌ\nسَرِيعٌ / بَطِيءٌ\nثَقِيلٌ / خَفِيفٌ\nقَرِيبٌ / بَعِيدٌ\nكَثِيرٌ / قَلِيلٌ\nدَخَلَ / خَرَجَ\nفَتَحَ / أَغْلَقَ\nA family of words from k-t-b:\nكَتَبَ، كِتَابٌ، كَاتِبٌ، مَكْتَبٌ، مَكْتَبَةٌ\nA family from l-ʿ-b:\nلَعِبَ، لُعْبَةٌ، لَاعِبٌ، مَلْعَبٌ\nWords beginning with ma- often name a place. We learn words in pairs, in families, by topics and in sentences. Ten minutes every day are better than two hours once a week.",
+   "evaluation": "1. Write the opposite: ثَقِيلٌ\n2. Write the opposite: خَرَجَ\n3. Which word names a place? لَاعِبٌ، مَلْعَبٌ، لَعِبَ\n4. Which word does not belong here? مِلْعَقَةٌ، شَوْكَةٌ، حِذَاءٌ، صَحْنٌ\n5. From which three letters does this word come? مَدْرَسَةٌ\n6. Write three words for the topic \"travel\".\nAnswers:\n1. خَفِيفٌ\n2. دَخَلَ\n3. مَلْعَبٌ\n4. حِذَاءٌ (a shoe; the others are used for eating)\n5. dāl, rāʾ, sīn: د ر س\n6. Example:\nسَفَرٌ، تَذْكِرَةٌ، حَقِيبَةٌ",
+   "conclusion": "Repeat the race of the rows with the same topics. Compare the numbers with those of the beginning and congratulate the row that has gained most, not the one with the most words.",
+   "assignment": "1. Write ten pairs of opposites from memory.\n2. Write a family of words from f-l-ḥ or s-f-r.\n3. Write the opposite sentence:\nالْبَيْتُ قَرِيبٌ.‏\nفَتَحَ الْوَلَدُ الْبَابَ.‏\nAnswers:\n2. Example:\nسَافَرَ، سَفَرٌ، مُسَافِرٌ\n3.\nالْبَيْتُ بَعِيدٌ.‏\nأَغْلَقَ الْوَلَدُ الْبَابَ.‏",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Six pairs of opposites",
+     "alt": "Six rows with a picture at each side and two Arabic words: a big and a small house, a long and a short bar, a high and a low thermometer, a fast aeroplane and a slow tortoise, a heavy stone and a light feather, many and few dots."
+    }
+   ]
+  },
+  {
+   "id": "j3-arabic-3-07",
+   "term": 3,
+   "week": 7,
+   "topic": "الْإِمْلَاءُ",
+   "subtopic": "Dictation: six spelling points that cause trouble",
+   "minutes": 40,
+   "covers": [
+    "يطالب المدرس الطلاب بكتابة بعض الكلمات وا م\" بخط الن خ وبخط الرقعة.",
+    "يطالب المدرس الطلاب بإعادة مااستمعوه منو."
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. explain six spelling rules with an example of each.\n2. write a dictation of six sentences.\n3. correct the dictation of a partner with a key.\n4. learn from their own mistakes with a small list.",
+   "materials": "Chalkboard, ruled paper, pencils of two colours if there are some, the key of the dictation.",
+   "previous_knowledge": "Students write naskh and know al-, tā marbūṭa, the endings of verbs and tanwīn.",
+   "introduction": "Whisper an Arabic sentence of six words to the first student in a row; it wanders from ear to ear to the last one, who writes it on the board. Compare. \"Between ear and pencil a lot can get lost. Six bridges help us to carry the word over safely.\"",
+   "presentation": "Step 1: Letters that are not heard. Read the word, students name the silent letter.\nal- before a sun letter: the lām is written, not heard.\nالشَّمْسُ\nThe alif after the ū of verbs is written, not heard.\nكَتَبُوا\n\nStep 2: Three endings that sound alike. Tā marbūṭa closes feminine nouns, open tā the verb for \"she\".\nمَدْرَسَةٌ\nذَهَبَتْ\nThe ending -hu, \"his\", is a hāʾ without dots:\nكِتَابُهُ\nAt a pause we hear almost the same in madrasah and kitābuh. The two dots make the difference.\n\nStep 3: Long or short? A long vowel needs its letter, a short one only a sign. One letter changes the meaning.\nكَتَبَ\nكَاتِبٌ\nAt the end, the long ā is sometimes written with a yāʾ without dots:\nإِلَى، عَلَى، الْمُسْتَشْفَى\n\nStep 4: Tanwīn with fatḥa. It takes an alif, but not after tā marbūṭa and not after a hamza that follows an alif.\nكِتَابًا\nمَدْرَسَةً\nمَاءً\nPairs write each kind once more with a word of their own.\n\nStep 5: The dictation. Read every sentence three times: once whole, once in pieces, once whole again. No repeating in between; whoever misses a word leaves a gap. Listen for a whole sentence first, then write.\nذَهَبَتْ سَلْمَى إِلَى الْمُسْتَشْفَى.‏\nالْأَوْلَادُ لَعِبُوا فِي الْحَدِيقَةِ.‏\nهٰذِهِ حَقِيبَةُ الْمُدَرِّسَةِ.‏\nقَرَأْتُ كِتَابًا جَدِيدًا.‏\nالشَّمْسُ سَاطِعَةٌ الْيَوْمَ.‏\nشَرِبْنَا مَاءً بَارِدًا.‏\nThen uncover the key. Partners change books and mark every mistake with a dot under the word, without a word of blame. Each student writes the wrong words correctly three times.\n\nBoard summary:\nSix points of spelling:\n1 al- before a sun letter: write the lām. الشَّمْسُ\n2 \"They\" in the past: write a silent alif. كَتَبُوا\n3 Tā marbūṭa for feminine nouns, open tā for \"she did\". مَدْرَسَةٌ / ذَهَبَتْ\n4 The ending -hu has no dots. كِتَابُهُ\n5 Long vowels need a letter; sometimes a yāʾ without dots is read ā. كَاتِبٌ / إِلَى\n6 -an takes an alif, but not after tā marbūṭa or after āʾ. كِتَابًا / مَدْرَسَةً / مَاءً\nListen to the whole sentence first, then write. Last of all put the dots and the vowel signs. We keep a list of our own mistakes and read it before every dictation.",
+   "evaluation": "1. Which letter is written but not heard in this word? الشَّمْسُ\n2. Which is right for \"she went\"? ذَهَبَةْ / ذَهَبَتْ\n3. Write with tanwīn of fatḥa: بَيْتٌ\n4. Write with tanwīn of fatḥa: سَيَّارَةٌ\n5. Which last letter is silent in this word? لَعِبُوا\n6. Write from memory: I drank cold water.\nAnswers:\n1. The lām.\n2. ذَهَبَتْ\n3. بَيْتًا\n4. سَيَّارَةً\n5. The alif.\n6. شَرِبْتُ مَاءً بَارِدًا.‏",
+   "conclusion": "Send another whispered sentence through the row. If it arrives safely this time, the row may choose the first exercise of the next lesson.",
+   "assignment": "1. Let somebody read you five sentences from an old text, or cover and write them from memory. Correct them yourself.\n2. Write three examples for each of the six points.\n3. Correct the spelling:\nالْبِنْتُ ذَهَبَةْ.‏\nالطُّلَّابُ كَتَبُو.‏\nقَرَأْتُ قِصَّتًا.‏\nAnswers:\n3.\nالْبِنْتُ ذَهَبَتْ.‏\nالطُّلَّابُ كَتَبُوا.‏\nقَرَأْتُ قِصَّةً.‏"
+  },
+  {
+   "id": "j3-arabic-3-08",
+   "term": 3,
+   "week": 8,
+   "topic": "مُرَاجَعَةُ الْحِوَارِ",
+   "subtopic": "Revision of speaking: finish the dialogue and choose the right answer",
+   "minutes": 40,
+   "covers": [
+    "يطالب المدرس الطلاب بإجرا ايوار ال يط لقا في المطار.",
+    "يختبر المدرس مقدرة الطلاب على ايوار ال يط عب همية النجار والفلاح.",
+    "يطالب المدرس الطلاب بإعادة مااستمعوه منو."
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. give a fitting answer to everyday questions and wishes.\n2. complete a dialogue with missing lines.\n3. choose the right form for a man or a woman.\n4. speak for one minute with a partner without notes.",
+   "materials": "The unfinished dialogue on cardboard, slips with situations, a watch.",
+   "previous_knowledge": "Students have acted dialogues in the street, the garden, the shop, at the doctor's and at the airport.",
+   "introduction": "Say one Arabic line from an old dialogue, for example \"mundhu matā?\" The class guesses where it was spoken. (At the doctor's.) Do five lines. \"You carry five little theatres in your head. Today we open them all.\"",
+   "presentation": "Step 1: Question and answer. Say the first line of each pair, students answer with the second. Practise quickly, twice.\nكَيْفَ حَالُكَ؟\nأَنَا بِخَيْرٍ، شُكْرًا.‏\nصَبَاحُ الْخَيْرِ!‏\nصَبَاحُ النُّورِ!‏\nبِكَمْ هٰذَا؟\nبِخَمْسِينَ نَيْرَا.‏\nشُكْرًا!‏\nعَفْوًا!‏\nرِحْلَةً سَعِيدَةً!‏\nشُكْرًا، مَعَ السَّلَامَةِ!‏\n\nStep 2: The dialogue with holes. Two friends meet at the airport. Students read it silently and think what is missing. The sentence before and the sentence after are the walls of the hole.\nبِلَالٌ: مَرْحَبًا يَا هُدَى! ____‏\nهُدَى: أَنَا بِخَيْرٍ. وَأَنْتَ؟\nبِلَالٌ: بِخَيْرٍ. ____‏\nهُدَى: أُسَافِرُ إِلَى كَانُو.‏\nبِلَالٌ: ____‏\nهُدَى: مَعَ أَبِي. هُوَ نَجَّارٌ. سَيَعْمَلُ هُنَاكَ.‏\nبِلَالٌ: ____‏\nهُدَى: شُكْرًا يَا بِلَالُ!‏\nhunāka means \"there\".\n\nStep 3: Fill and compare. Pairs write the four lines. Possible answers:\nكَيْفَ حَالُكِ؟\nإِلَى أَيْنَ تُسَافِرِينَ؟\nمَعَ مَنْ تُسَافِرِينَ؟\nرِحْلَةً سَعِيدَةً!‏\nBecause Huda is a girl, the first three need the forms for a girl: -ki once and -īna twice. Let students change the dialogue so that Huda is a boy named Hadi.\n\nStep 4: Situations. Each pair draws a slip and speaks for one minute. No paper in the hand; gestures are allowed.\nYou buy a cap that is too small.\nYou are ill and speak to a nurse.\nYou meet a friend in the garden.\nA farmer and a carpenter talk about their work.\nYou wait for your grandmother at the motor park.\n\nStep 5: Feedback. The listeners say one good thing and one tip in a friendly way: \"Your question was clear\", \"For a girl we say ḥāluki\". Help phrases for a talk that gets stuck:\nمَاذَا قُلْتَ؟\nمَرَّةً أُخْرَى، مِنْ فَضْلِكَ.‏\nThey mean \"What did you say?\" and \"Once more, please.\"\n\nBoard summary:\nHow are you? كَيْفَ حَالُكَ؟ / كَيْفَ حَالُكِ؟\nWhere are you travelling to?\nإِلَى أَيْنَ تُسَافِرُ؟ / إِلَى أَيْنَ تُسَافِرِينَ؟\nHow much is this? بِكَمْ هٰذَا؟\nWhat is the matter with you? مَاذَا بِكَ؟\nWhat are you doing here?\nمَاذَا تَفْعَلُ هُنَا؟\nHave a good journey! رِحْلَةً سَعِيدَةً!‏\nOnce more, please:\nمَرَّةً أُخْرَى، مِنْ فَضْلِكَ.‏\nthere: هُنَاكَ\nWhen a line is missing, read the line before and the line after it. The answer must fit both. Look first whether a man or a woman is spoken to: -ka and tusāfiru for him, -ki and tusāfirīna for her.",
+   "evaluation": "1. Answer: صَبَاحُ الْخَيْرِ!‏\n2. Which question belongs to this answer? أَنَا مِنْ أَبُوجَا.‏\n3. Which question belongs to this answer? رَأْسِي يُؤْلِمُنِي.‏\n4. Say to a woman: What are you doing?\n5. You did not understand. What do you say in Arabic?\n6. Somebody thanks you. What do you answer?\nAnswers:\n1. صَبَاحُ النُّورِ!‏\n2. مِنْ أَيْنَ أَنْتَ؟\n3. مَاذَا بِكَ؟\n4. مَاذَا تَفْعَلِينَ؟\n5. مَرَّةً أُخْرَى، مِنْ فَضْلِكَ. (or: مَاذَا قُلْتَ؟)‏\n6. عَفْوًا!‏",
+   "conclusion": "Form two circles, one inside the other. Partners speak for half a minute, then the outer circle moves one step on. After five partners everybody has spoken more Arabic than in a whole week of silence.",
+   "assignment": "1. Write the dialogue of Bilal and Huda complete and add four lines.\n2. Write a dialogue of eight lines for one of the five situations.\n3. Put in order:\nعَفْوًا!‏\nتَفَضَّلْ.‏\nأُرِيدُ قَلَمًا، مِنْ فَضْلِكَ.‏\nشُكْرًا!‏\nAnswers:\n3.\nأُرِيدُ قَلَمًا، مِنْ فَضْلِكَ.‏\nتَفَضَّلْ.‏\nشُكْرًا!‏\nعَفْوًا!‏"
+  },
+  {
+   "id": "j3-arabic-3-09",
+   "term": 3,
+   "week": 9,
+   "topic": "الْإِنْشَاءُ",
+   "subtopic": "Composition: a short text from plan to clean copy",
+   "minutes": 40,
+   "covers": [
+    "يختبر المدرس مقدرة الطلاب على قرا ة النص قرا ة حيحة.",
+    "يطالب المدرس الطلاب بكتابة بعض الكلمات وا م\" بخط الن خ وبخط الرقعة."
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. make a plan with beginning, middle and end.\n2. join sentences with six linking words.\n3. write a composition of eight to ten sentences.\n4. improve a weak text.",
+   "materials": "Chalkboard, Figure 1, exercise books, the weak text on cardboard.",
+   "previous_knowledge": "Students have written about themselves, their village and a journey, and a letter to a friend.",
+   "introduction": "Tell a story in the wrong order: \"We thanked him. The tyre was flat. My uncle has a bicycle.\" Ask why nobody understands it. \"A composition is like a journey: it needs a start, a way and an arrival.\" Write three words on the board: beginning, middle, end.",
+   "presentation": "Step 1: Plan. Topic of today: my best friend. Draw Figure 1 and fill it with key words from the class, not with whole sentences.\nbeginning: الْمُقَدِّمَةُ\nmiddle: الْمَوْضُوعُ\nend: الْخَاتِمَةُ\nBeginning: name, class, since when. Middle: what the friend is like, what you do together, one small event. End: why this friendship matters.\n\nStep 2: Linking words. They are the bridges between sentences. Give one example of each.\nand: وَ\nthen: ثُمَّ\nbut: لٰكِنَّ\nbecause: لِأَنَّ\nalso: أَيْضًا\nwhen (in the past): عِنْدَمَا\nهُوَ قَصِيرٌ، لٰكِنَّهُ سَرِيعٌ.‏\nعِنْدَمَا كُنْتُ مَرِيضًا، زَارَنِي فِي الْبَيْتِ.‏\nlākinna and li-anna take the joined pronouns, zāranī means \"he visited me\".\n\nStep 3: A model. Read it aloud. Students find the three parts and the bridges.\nصَدِيقِي عُمَرُ\nلِي صَدِيقٌ اسْمُهُ عُمَرُ. هُوَ طَالِبٌ فِي فَصْلِي.‏\nعُمَرُ نَشِيطٌ وَأَمِينٌ. يُحِبُّ كُرَةَ الْقَدَمِ، وَأَنَا أُحِبُّهَا أَيْضًا.‏\nكُلَّ يَوْمٍ نَذْهَبُ إِلَى الْمَدْرَسَةِ، ثُمَّ نَكْتُبُ الْوَاجِبَ مَعًا.‏\nعِنْدَمَا كُنْتُ مَرِيضًا، زَارَنِي عُمَرُ وَقَرَأَ لِي قِصَّةً.‏\nأُحِبُّ صَدِيقِي لِأَنَّهُ يُسَاعِدُنِي.‏\n\nStep 4: Repair a weak text. Show it and let the class improve it with bridges and an ending.\nهٰذِهِ صَدِيقَتِي. اِسْمُهَا لَيْلَى. هِيَ طَالِبَةٌ. هِيَ نَشِيطَةٌ. هِيَ تُحِبُّ الرَّسْمَ. أَنَا أُحِبُّ الرَّسْمَ.‏\nA better version:\nهٰذِهِ صَدِيقَتِي لَيْلَى. هِيَ طَالِبَةٌ نَشِيطَةٌ. تُحِبُّ الرَّسْمَ، وَأَنَا أُحِبُّهُ أَيْضًا.‏\n\nStep 5: Write. Students plan for three minutes and write for twelve. Topics: my best friend, or a person I admire (family or neighbours, no famous names needed). In the last two minutes they read their text half aloud and check: does the adjective fit, is the verb right, do the bridges hold?\n\nBoard summary:\nA composition has three parts:\nbeginning: الْمُقَدِّمَةُ\nmiddle: الْمَوْضُوعُ\nend: الْخَاتِمَةُ\nBridges between sentences:\nand: وَ\nthen: ثُمَّ\nbut: لٰكِنَّ\nbecause: لِأَنَّ\nalso: أَيْضًا\nwhen: عِنْدَمَا\nHe is short, but he is fast:\nهُوَ قَصِيرٌ، لٰكِنَّهُ سَرِيعٌ.‏\nWhen I was sick, he visited me:\nعِنْدَمَا كُنْتُ مَرِيضًا، زَارَنِي.‏\nI like my friend because he helps me:\nأُحِبُّ صَدِيقِي لِأَنَّهُ يُسَاعِدُنِي.‏\nFirst a plan with key words, then the text, at last the check. Eight good sentences are worth more than twenty careless ones. Never begin every sentence with the same word.",
+   "evaluation": "1. Name the three parts of a composition.\n2. Join with \"because\": أُحِبُّ الْمَدْرَسَةَ. الْمَدْرَسَةُ جَمِيلَةٌ. (use li-annahā)\n3. Join with \"then\": أَكَلْنَا. لَعِبْنَا.‏\n4. What does this word mean? عِنْدَمَا\n5. Write in Arabic: He is short, but he is fast.\n6. Write one sentence for the end of a text about your friend (boy or girl).\nAnswers:\n1. Beginning, middle and end.\n2. أُحِبُّ الْمَدْرَسَةَ لِأَنَّهَا جَمِيلَةٌ.‏\n3. أَكَلْنَا، ثُمَّ لَعِبْنَا.‏\n4. When\n5. هُوَ قَصِيرٌ، لٰكِنَّهُ سَرِيعٌ.‏\n6. Example:\nأُحِبُّ صَدِيقَتِي لِأَنَّهَا أَمِينَةٌ.‏",
+   "conclusion": "Two students read their texts. The class names the bridge it liked best. Remind everybody to put a plan of key words on paper first in any examination, even when time is short.",
+   "assignment": "1. Finish your composition and write the clean copy in naskh.\n2. Make a plan with ten key words for a second topic: my favourite day.\n3. Write one sentence with each of the six bridges.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Plan of a composition",
+     "alt": "Three boxes joined by arrows from top to bottom: beginning with name, class and time; middle with what the friend is like, what we do and one event; end with the reason why I like my friend."
+    }
+   ]
+  },
+  {
+   "id": "j3-arabic-3-10",
+   "term": 3,
+   "week": 10,
+   "topic": "اِخْتِبَارٌ لِلْمُرَاجَعَةِ",
+   "subtopic": "A practice test with our own questions, and how to correct it",
+   "minutes": 80,
+   "covers": [
+    "يختبر المدرس مقدرة الطلاب على قرا ة النص المختار.",
+    "ي أل المدرس سيلة شفةية ليعرف قدرة الطلاب على لعادة ما استمعوه.",
+    "يطالب المدرس الطلاب بكتابة بعض الكلمات العربية المتعلقة بأسما عضا ا \" فى كراستة\".",
+    "ي أل المدرس سيلة شفةية ليعرف قدرة معراتة\" للمفردات."
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. work through a test of five parts in thirty minutes.\n2. plan their time for each part.\n3. correct the test with a key.\n4. name what they still have to practise.",
+   "materials": "The test on the board or copied on paper, answer sheets, a watch, the key.",
+   "previous_knowledge": "Students have revised reading, nouns, verbs, sentences, translation, vocabulary, spelling, dialogue and composition.",
+   "introduction": "Ask, \"What makes a test hard: the questions, or the clock?\" Let the class give tips: sleep well, read everything first, begin with what you can do, never leave a line empty. \"This test is ours. It was written only for practice. Nobody will be laughed at, and everybody will know afterwards what to read again.\"",
+   "presentation": "Step 1: The rules. Tell the class: five parts, 40 marks, thirty minutes. Part A reading 10, Part B grammar 10, Part C words 6, Part D translation 8, Part E writing 6. Plan on the board: eight minutes for A, six for B, three for C, six for D, five for E, two for checking. Everybody works alone and in silence.\n\nStep 2: Parts A to C. Write them up or give them out.\nPart A. Read and answer in Arabic (2 marks each).\nفَاطِمَةُ طَالِبَةٌ فِي الصَّفِّ الثَّالِثِ. فِي الْعُطْلَةِ سَافَرَتْ إِلَى عَمَّتِهَا فِي الْمَدِينَةِ. عَمَّتُهَا خَيَّاطَةٌ. كُلَّ يَوْمٍ سَاعَدَتْهَا فَاطِمَةُ. صَنَعَتْ فَاطِمَةُ فُسْتَانًا أَحْمَرَ. هِيَ تُرِيدُ أَنْ تَكُونَ خَيَّاطَةً.‏\n1) مَنْ فَاطِمَةُ؟\n2) إِلَى مَنْ سَافَرَتْ؟\n3) مَا مِهْنَةُ عَمَّتِهَا؟\n4) مَاذَا صَنَعَتْ؟\n5) مَاذَا تُرِيدُ أَنْ تَكُونَ؟\nʿamma is the father's sister, mihna an occupation, aṣ-ṣaff ath-thālith the third class.\nPart B. Put the word into the right form (2 marks each).\n1) dual: كِتَابٌ\n2) plural: مُسَافِرٌ\n3) the past for \"they\" (men): ذَهَبَ\n4) after lan: يَلْعَبُ\n5) after kāna: الْجَوُّ حَارٌّ\nPart C. Write in Arabic (1 mark each): knee, spoon, train, shirt, October, farmer.\n\nStep 3: Parts D and E.\nPart D. Translate (2 marks each).\n1) هٰؤُلَاءِ الطُّلَّابُ نَشِيطُونَ.‏\n2) سَتَصِلُ الطَّائِرَةُ فِي السَّاعَةِ السَّادِسَةِ.‏\n3) The big house is new.\n4) I want to drink water.\nPart E. Write six sentences about your school or your family (1 mark each).\nWhen the time is over, all pens go down. End of the first period.\n\nStep 4: Correct together. Students exchange papers and use another colour. Go through the key slowly and explain why each answer is right. Other right answers count too.\nPart A:\n1) هِيَ طَالِبَةٌ.‏\n2) سَافَرَتْ إِلَى عَمَّتِهَا.‏\n3) عَمَّتُهَا خَيَّاطَةٌ.‏\n4) صَنَعَتْ فُسْتَانًا أَحْمَرَ.‏\n5) تُرِيدُ أَنْ تَكُونَ خَيَّاطَةً.‏\nPart B:\n1) كِتَابَانِ\n2) مُسَافِرُونَ\n3) ذَهَبُوا\n4) لَنْ يَلْعَبَ\n5) كَانَ الْجَوُّ حَارًّا\nPart C:\nرُكْبَةٌ، مِلْعَقَةٌ، قِطَارٌ، قَمِيصٌ، أُكْتُوبِرُ، فَلَّاحٌ\nPart D:\n1) These students are active.\n2) The aeroplane will arrive at six o'clock.\n3) الْبَيْتُ الْكَبِيرُ جَدِيدٌ.‏\n4) أُرِيدُ أَنْ أَشْرَبَ الْمَاءَ.‏\nIn Part E give half a mark for the meaning and half for the form.\n\nStep 5: Read the result. Marks are a map, not a verdict. Each student writes the marks of the five parts under each other and draws a ring round the lowest. For each part name the week where it can be repeated: reading week 1, nouns and verbs weeks 2 and 3, translation week 5, words week 6, writing week 9.\n\nStep 6: Clinic. Form five groups by the lowest part. Each group gets one of the strongest students as a helper and repeats three examples of its topic. Go from group to group.\n\nBoard summary:\nHow to work in a test:\n1 Read all questions first.\n2 Divide the time and keep two minutes for checking.\n3 Begin with what you know well.\n4 Answer with the words of the question.\n5 Check al-, last signs, dots, and the person of the verb.\nAfter the test: correct, understand, repeat.\nthe test: الِاخْتِبَارُ\nthe question, questions: سُؤَالٌ / أَسْئِلَةٌ\nthe answer: الْجَوَابُ\nright, wrong: صَحِيحٌ / خَطَأٌ\nI want to drink water: أُرِيدُ أَنْ أَشْرَبَ الْمَاءَ.‏\nThe big house is new: الْبَيْتُ الْكَبِيرُ جَدِيدٌ.‏\nA mark shows where to practise. Five parts: reading, grammar, words, translation, writing.",
+   "evaluation": "1. What do you do before you write the first answer?\n2. Write in Arabic: a question, questions.\n3. Correct: لَنْ يَلْعَبُ أَحْمَدُ.‏\n4. Correct: كَانَ الْجَوُّ بَارِدٌ.‏\n5. Translate: Fatima made a red dress.\n6. Which part of your test was the lowest, and how will you practise it?\nAnswers:\n1. Read all the questions and divide the time.\n2. سُؤَالٌ / أَسْئِلَةٌ\n3. لَنْ يَلْعَبَ أَحْمَدُ.‏\n4. كَانَ الْجَوُّ بَارِدًا.‏\n5. صَنَعَتْ فَاطِمَةُ فُسْتَانًا أَحْمَرَ.‏\n6. Own answer; it should name one part and one clear plan, such as ten words a day.",
+   "conclusion": "Close the three years with a circle: everyone says one Arabic sentence that he or she could not have said in JSS 1. Thank the class with shukran jazīlan, many thanks, and wish it success:\nبِالتَّوْفِيقِ!‏",
+   "assignment": "1. Write every wrong answer of the test correctly with the rule beside it.\n2. Make a plan for the next two weeks: ten minutes a day, one topic a day.\n3. Write five questions of your own for a partner, with a key.",
+   "care": "Read this first: this is a practice test only, with our own questions. Do not read marks aloud or compare students. Give a slower student more time and allow a break."
+  }
+ ]
+}

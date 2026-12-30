@@ -1,0 +1,760 @@
+{
+ "level": "JSS 2",
+ "subject": "Hausa",
+ "names": [
+  "Hausa",
+  "Hausa Language",
+  "Harshen Hausa",
+  "Hausa Lang"
+ ],
+ "notes": [
+  {
+   "id": "j2-hausa-1-01",
+   "term": 1,
+   "week": 1,
+   "topic": "Ci Gaba da Furuci: Gaɓar Kalma",
+   "subtopic": "Speech sounds continued: the syllable",
+   "minutes": 40,
+   "covers": [
+    "Ci Gaba Da Furuci"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. say what a syllable (gaɓa) is\n2. divide Hausa words into syllables\n3. tell an open syllable from a closed syllable\n4. divide a word correctly at the end of a line",
+   "materials": "Chalkboard, Figure 1 on cardboard, slips of paper with single syllables: ma, ka, ran, ta, ta, lit, fi, tsun, tsu, han, nu (two slips with ta).",
+   "previous_knowledge": "Students know the vowels and consonants of Hausa and the organs of speech.",
+   "introduction": "Clap the names of three students without speaking: one clap for each beat, for example \"Ha-di-za\", three claps. Ask, \"Sunan wa na buga?\" Several names may fit. Now say the name and clap again. Tell students that every word walks in steps, and that today they will count the steps.",
+   "presentation": "Step 1: What a syllable is. Write: \"Gaɓa ita ce ɓangaren kalma da ake furtawa a lokaci ɗaya.\" Say \"makaranta\" slowly and clap: ma-ka-ran-ta. Ask, \"Gaɓa nawa?\" (Huɗu.) Each syllable has one vowel sound. So we count the vowels we hear, and we know the number of syllables. The double vowels ai and au count as one: \"ai-ki\" has two syllables, not three.\n\nStep 2: Open and closed. Draw Figure 1 on the board. Explain:\nBuɗaɗɗiyar gaɓa: tana ƙarewa da wasali. Misali: ma, ka, ta.\nRufaffiyar gaɓa: tana ƙarewa da baƙi. Misali: ran, lit, tsun.\nLet students hold an open hand for an open syllable and a fist for a closed one while you say: ma, ran, ci, lam, bu, gar.\n\nStep 3: Where to cut. Work through the words on the board, one line after the other:\nmalami: ma-la-mi. Baƙi ɗaya yana tafiya da wasalin da yake bayansa.\nlambu: lam-bu. Idan baƙaƙe biyu sun haɗu, muna yanka a tsakaninsu.\nlittafi: lit-ta-fi. Baƙin da aka rubuta sau biyu ma ana raba shi.\ntsuntsu: tsun-tsu. Haruffan ts, sh, kw, gw, ƙw, ky, gy da ƙy sauti ɗaya ne, ba a raba su.\nAsk, \"Me ya sa ba mu rubuta 't-suntsu' ba?\" (Saboda ts sauti ɗaya ne.)\nPairs cut these words: rubutu, fensir, gyaɗa, hannu, asibiti. (ru-bu-tu, fen-sir, gya-ɗa, han-nu, a-si-bi-ti)\n\nStep 4: Card game. Give out the slips. Students walk about without talking and build words: makaranta, littafi, tsuntsu, hannu. Each group reads its word syllable by syllable, then in one breath.\n\nStep 5: At the end of a line. Explain that when a word does not fit, we cut only between syllables and write a small line (-) after the first part: \"maka-ranta\" or \"makaran-ta\", never \"mak-aranta\". A word of one syllable, such as \"sha\", is never cut. Students show where they could cut \"abokina\". (a-bo-ki-na)\n\nBoard summary:\nGaɓa ita ce ɓangaren kalma da ake furtawa a lokaci ɗaya.\nKowace gaɓa tana da sautin wasali ɗaya.\nBuɗaɗɗiyar gaɓa: tana ƙarewa da wasali. Misali: ma, ka, ta.\nRufaffiyar gaɓa: tana ƙarewa da baƙi. Misali: ran, lit, tsun.\nRabon kalmomi:\nma-la-mi, lam-bu, lit-ta-fi, tsun-tsu, ai-ki\nKa'idoji:\n1. Baƙi ɗaya yana tafiya da wasalin da yake bayansa.\n2. Idan baƙaƙe biyu sun haɗu, a raba su.\n3. Kada a raba ts, sh, kw, gw, ƙw, ky, gy, ƙy.\n4. A ƙarshen layi ana yanka kalma a tsakanin gaɓoɓi kawai.",
+   "evaluation": "1. Mece ce gaɓa?\n2. Gaɓa nawa ne a kalmar \"makaranta\"?\n3. Raba kalmar \"littafi\" zuwa gaɓoɓi.\n4. Wace irin gaɓa ce \"ran\": buɗaɗɗiya ko rufaffiya?\n5. Nuna rufaffiyar gaɓa a kalmar \"lambu\".\n6. Me ya sa ba a raba \"ts\" a kalmar \"tsuntsu\"?\nAnswers:\n1. Ɓangaren kalma ne da ake furtawa a lokaci ɗaya.\n2. Huɗu: ma-ka-ran-ta\n3. lit-ta-fi\n4. Rufaffiya\n5. lam\n6. Saboda ts sauti ɗaya ne.",
+   "conclusion": "Let every student clap his or her own first name softly and say the number of syllables. Ask who has a closed syllable in the name, for example \"San\" in \"Sanda\". Remind them that reading aloud is easier when they see the steps of a long word.",
+   "assignment": "1. Raba kalmomin nan zuwa gaɓoɓi: takarda, kasuwa, ƙwarya, tumatir, abinci.\n2. A kowace kalma ta tambaya ta ɗaya, ja layi a ƙarƙashin rufaffiyar gaɓa idan akwai.\n3. Rubuta kalmomi biyu masu gaɓa ɗaya, biyu masu gaɓa biyu, da biyu masu gaɓa uku.\nAnswers:\n1. ta-kar-da, ka-su-wa, ƙwar-ya, tu-ma-tir, a-bin-ci\n2. kar, ƙwar, tir, bin; kasuwa ba ta da rufaffiyar gaɓa\n3. Misali: ci, sha; gida, kifi; malami, kasuwa",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Gaɓoɓin kalmomi uku",
+     "alt": "Three words in boxes, one box for each syllable: ma, ka, ran, ta; lit, ta, fi; tsun, tsu. The closed syllables ran, lit and tsun have a coloured box with a double frame."
+    }
+   ]
+  },
+  {
+   "id": "j2-hausa-1-02",
+   "term": 1,
+   "week": 2,
+   "topic": "Ci Gaba da Furuci: Baƙaƙe Masu Ziza da Marasa Ziza",
+   "subtopic": "Voiced and voiceless consonants",
+   "minutes": 40,
+   "covers": [
+    "Ci Gaba Da Furuci"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. explain how the voice is made in the throat\n2. test with the hand whether a consonant is voiced (mai ziza) or voiceless (maras ziza)\n3. sort at least ten consonants into the two groups\n4. tell apart word pairs such as sani and zani",
+   "materials": "Figure 1 on the board, word cards: sani, zani, tawa, dawa, kasa, gasa, cika, jika.",
+   "previous_knowledge": "Students can divide words into syllables and know the places where consonants are made.",
+   "introduction": "Ask everybody to put two fingers lightly on the front of the throat. Say, \"Ku ce 'zzzz'. Yanzu ku ce 'ssss'.\" Ask, \"Me yatsunku suka ji?\" At z something moves like a bee under the skin; at s there is silence. Tell them that this small movement has a name.",
+   "presentation": "Step 1: The movement in the throat. Explain that there are two thin folds in the throat (maƙogwaro). Air from the lungs passes between them. When they are close together, they shake, and we hear the voice. This shaking is called ziza. When they are apart, the air passes quietly. Write:\n\"Baƙi mai ziza: maƙogwaro yana rawa idan an furta shi.\"\n\"Baƙi maras ziza: maƙogwaro ba ya rawa idan an furta shi.\"\n\nStep 2: The test. Students keep the fingers on the throat and say each sound short, without a vowel after it: z, s, d, t, g, k. They answer after each: \"Mai ziza!\" or \"Maras ziza!\" Warn them that a vowel always shakes the throat, so \"ta\" would deceive them; they must say only the \"t\".\n\nStep 3: The two groups. Draw Figure 1 on the board and read the two lists. In the upper part each voiceless sound stands beside its voiced partner: the mouth does the same work, only the throat changes.\nt da d; k da g; s da z; c da j\nAsk, \"Wane abu ne ya bambanta t da d?\" (Ziza.) Some sounds have no partner, for example f, h and sh are voiceless, and m, n, l, r, w and y are voiced.\n\nStep 4: Pairs of words. Hold up the cards and read each pair. Students give the meaning.\nsani (abin da mutum ya sani); zani (yadin da ake ɗaurawa)\ntawa (mallakata: \"Wannan riga tawa ce\"); dawa (hatsi)\nkasa (rashin iyawa); gasa (takara)\ncika (rashin sauran wuri); jika (ɗan ɗa ko na 'ya)\nRead four sentences and let students lift the right card: \"Ta ɗaura zani.\" \"Mun ci gasa.\" \"Kakana yana wasa da jika.\" \"Ya sayi buhun dawa.\"\n\nStep 5: Telephone game. Two rows stand up. Whisper a word from the pairs to the first student of each row. The word goes from ear to ear and the last student writes it on the board. The row with the correct word wins. Explain why mistakes happen: in a whisper the throat does not shake, so sani and zani sound nearly alike.\n\nBoard summary:\nZiza: rawar da maƙogwaro yake yi idan muna magana.\nBaƙi mai ziza: maƙogwaro yana rawa. Misali: b, d, g, z, j, l, m, n, r, w, y.\nBaƙi maras ziza: maƙogwaro ba ya rawa. Misali: t, k, s, c, f, h, sh.\nAbokan juna:\nt da d: tawa, dawa\nk da g: kasa, gasa\ns da z: sani, zani\nc da j: cika, jika\nGwaji: sa yatsu biyu a wuya, ka furta baƙi kaɗai, ba tare da wasali ba.\nWasula duka suna da ziza.\nBambancin ziza yana canja ma'anar kalma.",
+   "evaluation": "1. Mece ce ziza?\n2. Wanne ne mai ziza: s ko z?\n3. Rubuta baƙaƙe huɗu marasa ziza.\n4. Rubuta baƙi mai ziza da yake abokin t.\n5. Zaɓi daidai: Mama ta ɗaura (sani / zani).\n6. Me ya sa ake sa yatsu a wuya?\nAnswers:\n1. Rawar da maƙogwaro yake yi idan muna magana\n2. z\n3. Kowane huɗu: t, k, s, c, f, h, sh\n4. d\n5. zani\n6. Domin a ji ko maƙogwaro yana rawa.",
+   "conclusion": "Say eight consonants quickly. The class hums for a voiced one and keeps silent for a voiceless one. Praise good listening. Remind students not to press on the throat, only to touch it.",
+   "assignment": "1. Raba baƙaƙen nan gida biyu, masu ziza da marasa ziza: b, f, g, k, m, s, z, h.\n2. Yi jimla da kowace kalma: sani, zani, kasa, gasa.\n3. Rubuta kalmomi uku masu farawa da j da uku masu farawa da c.\nAnswers:\n1. Masu ziza: b, g, m, z. Marasa ziza: f, k, s, h.\n2. Misali: Ilimi sani ne. Zaninta sabo ne. Ya kasa buɗe ƙofa. Ajinmu ya ci gasa.\n3. Misali: jaka, jirgi, jiya; ciyawa, cokali, ciki",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Baƙaƙe masu ziza da marasa ziza",
+     "alt": "A table. Pairs of voiceless and voiced consonants with words: t and d, k and g, s and z, c and j. Below: f, h, sh are voiceless; m, n, l, r, w, y, b are voiced; they have no partner."
+    }
+   ]
+  },
+  {
+   "id": "j2-hausa-1-03",
+   "term": 1,
+   "week": 3,
+   "topic": "Ci Gaba da Furuci: Yadda Ake Furta Baƙaƙe",
+   "subtopic": "How the air leaves the mouth: stops, fricatives and nasals",
+   "minutes": 40,
+   "covers": [
+    "Ci Gaba Da Furuci"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. describe three ways in which the air leaves the mouth\n2. define tsayau, zuzau and hancau and give examples\n3. say why ɓ, ɗ and ƙ sound different from b, d and k\n4. describe a consonant by its place, its manner and its voice",
+   "materials": "Figure 1 on the board, a small strip of thin paper for each student.",
+   "previous_knowledge": "Students know the places of the sounds and the difference between voiced and voiceless consonants.",
+   "introduction": "Hold a strip of paper in front of your lips and say \"ta, ta, ta\". The paper jumps. Then say \"sssss\": the paper trembles all the time. Then \"mmmm\": it stays still. Ask, \"Ina iskar ta tafi a sautin m?\" Students feel under the nose. The air can leave in three different ways.",
+   "presentation": "Step 1: Three ways. Write and explain with the strip of paper:\nTsayau: an tsayar da iska gaba ɗaya, sannan an sake ta. Misali: b, d, t, k, g.\nZuzau: iska tana wucewa ta matsatsiyar hanya da ƙara. Misali: f, s, z, sh, h.\nHancau: iska tana fita ta hanci. Misali: m, n.\nStudents say one of each and feel the difference. Test: \"Za a iya jan sautin?\" We can draw out \"ssss\" and \"mmmm\" as long as we have breath, but not t or k.\n\nStep 2: The picture. Draw Figure 1 on the board. For tsayau the way is closed, for zuzau there is a narrow gap, for hancau the mouth is closed and the nose is open. Students copy the three small drawings.\n\nStep 3: The hooked letters. Say \"ba\" and \"ɓa\", \"da\" and \"ɗa\", \"ka\" and \"ƙa\". The ear hears the difference at once. Explain that ɓ, ɗ and ƙ are stops too, but the throat closes at the same moment. For ɓ and ɗ a little air goes inwards; for ƙ it bursts out strongly. That is why they have their own letters.\n\nStep 4: Other sounds. Mention shortly: c and j begin like a stop and end like a fricative. For l the air passes at the side of the tongue. For r the tongue moves quickly. The sounds w and y are nearly vowels.\n\nStep 5: The full description. Do two with the class:\nb: wurin furuci: leɓɓa biyu. Yanayi: tsayau. Ziza: mai ziza.\ns: wurin furuci: harshe da hanƙa. Yanayi: zuzau. Ziza: maras ziza.\nGroups describe m, k and z in the same way.\n(m: leɓɓa biyu, hancau, mai ziza. k: bayan harshe da handa, tsayau, maras ziza. z: harshe da hanƙa, zuzau, mai ziza.)\n\nStep 6: Who am I. A student thinks of a consonant and gives three clues: \"Ana yi na da leɓɓa biyu. Ni hancau ne. Ina da ziza.\" The class answers: \"Kai ne m!\"\n\nBoard summary:\nHanyoyin furta baƙaƙe:\nTsayau: an tsayar da iska, sannan an sake ta. Misali: b, d, t, k, g, ɓ, ɗ, ƙ.\nZuzau: iska tana wucewa ta matsatsiyar hanya da ƙara. Misali: f, s, z, sh, h.\nHancau: iska tana fita ta hanci. Misali: m, n.\nAna bayyana baƙi da abu uku: wuri, yanayi, ziza.\nb: leɓɓa biyu, tsayau, mai ziza\ns: harshe da hanƙa, zuzau, maras ziza\nm: leɓɓa biyu, hancau, mai ziza\nk: bayan harshe da handa, tsayau, maras ziza\nAna iya jan zuzau da hancau, amma ba a iya jan tsayau.",
+   "evaluation": "1. Mene ne tsayau?\n2. Ta ina iska take fita a sautin hancau?\n3. Rubuta zuzau uku.\n4. Wane irin baƙi ne k?\n5. Bayyana \"m\" da abu uku.\n6. A wajen yanayi, wanne ne ya bambanta: b, t, s, k? Me ya sa?\nAnswers:\n1. Baƙi ne da ake tsayar da iska gaba ɗaya, sannan a sake ta.\n2. Ta hanci\n3. Kowane uku: f, s, z, sh, h\n4. Tsayau ne maras ziza, ana yin sa da bayan harshe da handa.\n5. Leɓɓa biyu, hancau, mai ziza\n6. s, saboda zuzau ne; sauran tsayau ne.",
+   "conclusion": "Say \"ba, sa, ma\" and let the class name the manner each time. Tell students that a doctor of speech, a radio reader and a language teacher all use this knowledge.",
+   "assignment": "1. Raba baƙaƙen nan gida uku, tsayau, zuzau da hancau: t, f, n, g, z, m, sh, d.\n2. Bayyana d da f da abu uku kowanne: wuri, yanayi, ziza.\n3. Rubuta jimla ɗaya mai kalmomi uku masu farawa da s. Ka karanta ta da sauri sau uku.\nAnswers:\n1. Tsayau: t, g, d. Zuzau: f, z, sh. Hancau: n, m.\n2. d: harshe da hanƙa, tsayau, mai ziza. f: leɓe da haƙora, zuzau, maras ziza.\n3. Misali: Sani ya sayi sabulu.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Hanyoyi uku na iska",
+     "alt": "Three simple pictures of the mouth as a pipe with an arrow for the air. Tsayau: a wall stops the air. Zuzau: the air passes a narrow gap. Hancau: the mouth is closed and the air goes up through the nose."
+    }
+   ]
+  },
+  {
+   "id": "j2-hausa-1-04",
+   "term": 1,
+   "week": 4,
+   "topic": "Ci Gaba da Furuci: Karin Sauti",
+   "subtopic": "Tone in Hausa",
+   "minutes": 40,
+   "covers": [
+    "Ci Gaba Da Furuci"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. say what tone (karin sauti) is\n2. name the three tones of Hausa and their marks\n3. read words with the right tone from the marks\n4. explain how tone changes the meaning of a word such as wuya",
+   "materials": "Figure 1 on the board or on cardboard, a drum or two bottles with different amounts of water for a high and a low sound.",
+   "previous_knowledge": "Students know the consonants, the vowels and the syllable.",
+   "introduction": "Beat two sounds on the bottles or hum them: high, low; then low, high. Say with the same tune: \"wuya\" (high, low) and point to your neck. Say \"wuya\" (low, high) and pretend to lift something heavy. Ask, \"Me ya bambanta?\" The letters are the same. Only the music of the word has changed.",
+   "presentation": "Step 1: What tone is. Write: \"Karin sauti shi ne hawa da saukar murya a kan gaɓa.\" Every syllable of a Hausa word has its own height. We do not write it in newspapers and letters, but we hear it. In dictionaries and in language lessons marks show it.\n\nStep 2: The three tones. Write the names with the marks:\nKarin sauti na sama: murya tana sama. Ba a sa alama. Misali: gida.\nKarin sauti na ƙasa: murya tana ƙasa. Alama: à. Misali: gaɓar farko a kàre.\nKarin sauti mai faɗuwa: murya tana farawa a sama, tana sauka ƙasa. Alama: â. Misali: mâi.\nStudents follow with the hand: up, down, or falling.\n\nStep 3: The picture. Draw Figure 1 on the board. A high dot is a high syllable, a low dot is a low syllable, a falling arrow is the falling tone. Read each word and let the class hum it before they say it.\ngida: sama, sama\nyarò: sama, ƙasa\nkàre: ƙasa, sama\nmâi: mai faɗuwa\n\nStep 4: Same letters, other meaning. Write the pairs. Read them clearly; students repeat and make a sentence.\nwuyà (sama, ƙasa): sashen jiki. Tana sa sarƙa a wuya.\nwùya (ƙasa, sama): wahala. Aikin yana da wuya.\nkai (sama): wakilin suna. Kai ne na kira.\nkâi (mai faɗuwa): sashen jiki. Kaina yana ciwo.\nmata (sama, sama): jam'in mace. Mata sun taru.\nmàta (ƙasa, sama): matar aure. Matarsa malama ce.\n\nStep 5: Listening test. Say ten times one word of a pair without a sentence. Students write 1 for the first meaning and 2 for the second. Check at once. Students who speak Hausa at home help the others in pairs: one says the word, the other points to the neck or shows a heavy load.\n\nStep 6: Why it matters. Explain that a learner with wrong tones is often still understood, because the sentence helps, but clear tones make speech pleasant. Many other Nigerian languages, such as Yoruba and Igbo, also use tone. English uses the voice in another way.\n\nBoard summary:\nKarin sauti shi ne hawa da saukar murya a kan gaɓa.\nKarin sauti uku ne a Hausa:\n1. na sama: ba a sa alama. Misali: gida\n2. na ƙasa: alama à. Misali: kàre\n3. mai faɗuwa: alama â. Misali: mâi\nKarin sauti yana bambanta ma'ana:\nwuyà: sashen jiki; wùya: wahala\nkai: wakilin suna; kâi: sashen jiki\nmata: jam'in mace; màta: matar aure\nA rubutu na yau da kullum ba a sa alamar karin sauti. Ma'anar jimla ce take nuna shi.",
+   "evaluation": "1. Mene ne karin sauti?\n2. Rubuta karin sauti uku na Hausa.\n3. Wace alama ce take nuna karin sauti na ƙasa?\n4. Mene ne bambancin wuyà da wùya?\n5. Wane karin sauti ne a \"mâi\"?\n6. Shin ana sa alamar karin sauti a wasiƙa?\nAnswers:\n1. Hawa da saukar murya a kan gaɓa\n2. Na sama, na ƙasa, mai faɗuwa\n3. à (alama a kan wasali)\n4. wuyà: sashen jiki; wùya: wahala\n5. Mai faɗuwa\n6. A'a. Ma'anar jimla ce take nuna shi.",
+   "conclusion": "Hum the tune of one of the words from Figure 1 and let students guess it. Return to the bottles: a word is a small song. Nobody laughs at a learner whose song is not yet right.",
+   "assignment": "1. Yi jimla biyu da \"wuya\": ɗaya mai ma'anar sashen jiki, ɗaya mai ma'anar wahala.\n2. Rubuta karin sautin waɗannan da kalmomi \"sama\" da \"ƙasa\": gida, yarò, kàre.\n3. Ka tambayi wani mai jin Hausa ya furta maka \"kai\" da \"kâi\". Rubuta abin da ka ji.\nAnswers:\n1. Misali: Wuyansa yana ciwo. Lissafin yana da wuya.\n2. gida: sama, sama; yarò: sama, ƙasa; kàre: ƙasa, sama\n3. Misali: Na farko murya tana sama; na biyu tana sauka.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Hawa da saukar murya",
+     "alt": "Dots on a high and a low line. Gida: high, high. Yarò: high, low. Kàre: low, high. Mâi: an arrow falls from high to low."
+    }
+   ]
+  },
+  {
+   "id": "j2-hausa-1-05",
+   "term": 1,
+   "week": 5,
+   "topic": "Rukunin Kalmomi: Suna",
+   "subtopic": "Word classes: the noun, gender and number",
+   "minutes": 40,
+   "covers": [
+    "Rukunin Kalmomi"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. say what a word class (rukunin kalmomi) is\n2. define a noun (suna) and name four kinds\n3. tell masculine nouns from feminine nouns\n4. use ne and ce correctly after nouns",
+   "materials": "Real things from the classroom (book, bag, ruler, cap), chalkboard with two columns.",
+   "previous_knowledge": "Students can find the doer and the receiver in a sentence.",
+   "introduction": "Say, \"Ku yi tunanin kasuwa. Akwai layin hatsi, layin yadi, layin nama. Me ya sa ba a gauraye su?\" Students answer: so that people find things easily. Say that words also have their rows. When we know the row of a word, we know how to use it.",
+   "presentation": "Step 1: Word classes. Write: \"Rukunin kalmomi shi ne tarin kalmomi masu aiki iri ɗaya a cikin jimla.\" Name the main classes that the next lessons will study: suna, wakilin suna, sifa, aikatau, bayanau, kalmar haɗi. Today only the first one, the biggest row of the market.\n\nStep 2: The noun. Write: \"Suna kalma ce da take nuna mutum, dabba, wuri, abu ko hali.\" Students give two examples for each: mutum (Audu, malami), dabba (akwiya, zaki), wuri (Jos, kasuwa), abu (kujera, ruwa), hali (gaskiya, haƙuri).\n\nStep 3: Kinds of nouns. Write and explain:\nSunan yanka: sunan mutum ɗaya ko wuri ɗaya. Misali: Maryam, Bauchi. Ana fara shi da babban harafi.\nSunan gama-gari: yana iya nuna kowane irinsa. Misali: yarinya, gari, littafi.\nSunan tattarau: yana nuna taro. Misali: garke, runduna, aji.\nSunan abin da ba a gani: Misali: ƙauna, tsoro, gaskiya.\nAsk, \"Wane iri ne 'Nijar'? 'garke'? 'tausayi'?\" (yanka, tattarau, abin da ba a gani)\n\nStep 4: Gender. Every singular noun in Hausa is masculine (namiji) or feminine (mace), also things. Test with ne and ce: \"Littafi ne.\" \"Kujera ce.\" Give the useful rule: most nouns that end in -a are feminine: riga, hula, mota, kasuwa. Nouns with another ending are mostly masculine: doki, tebur, kwano. Then the surprises: gida, ruwa, nama, suna and wata end in -a, but they are masculine. Mace is feminine without -a. Students must learn these.\nPairs for people and animals: yaro, yarinya; malami, malama; sarki, sarauniya; bunsuru, akwiya; doki, godiya.\n\nStep 5: Sorting. Hold up the real things. Students name each and say ne or ce: \"Hula ce.\" \"Fensir ne.\" \"Jaka ce.\" Then write ten nouns on the board, and two students write them into the columns Namiji and Mace: gida, taga, ƙofa, kifi, nama, rana, allo, takarda, suna, itace.\n(Namiji: gida, kifi, nama, allo, suna, itace. Mace: taga, ƙofa, rana, takarda.)\n\nBoard summary:\nRukunin kalmomi: tarin kalmomi masu aiki iri ɗaya a jimla.\nSuna: kalma ce da take nuna mutum, dabba, wuri, abu ko hali.\nIre-iren suna:\n1. Sunan yanka: Maryam, Bauchi\n2. Sunan gama-gari: yarinya, gari\n3. Sunan tattarau: garke, runduna\n4. Sunan abin da ba a gani: ƙauna, gaskiya\nJinsi biyu ne: namiji (ne) da mace (ce).\nLittafi ne. Kujera ce.\nYawancin sunaye masu ƙarewa da -a mata ne: riga, mota.\nAmma waɗannan maza ne: gida, ruwa, nama, suna, wata.\nAdadi biyu ne: tilo (yaro) da jam'i (yara). Jam'i yana ɗaukar \"ne\": Yara ne.",
+   "evaluation": "1. Mene ne suna?\n2. Wane irin suna ne \"Bauchi\"?\n3. Rubuta sunaye biyu na abin da ba a gani.\n4. Cike gurbi da ne ko ce: Wannan mota ____. Wannan gida ____.\n5. Mene ne jinsin \"ruwa\"?\n6. Rubuta macen kowanne: sarki, doki.\nAnswers:\n1. Kalma ce da take nuna mutum, dabba, wuri, abu ko hali.\n2. Sunan yanka\n3. Misali: gaskiya, ƙauna\n4. ce; ne\n5. Namiji\n6. sarauniya; godiya",
+   "conclusion": "Call a noun; boys and girls all answer together \"ne\" or \"ce\". End with the five surprises: gida, ruwa, nama, suna, wata. Ask students to write them on the first page of the notebook.",
+   "assignment": "1. Rubuta sunaye goma na abubuwan da suke gidanku. Rubuta \"ne\" ko \"ce\" bayan kowanne.\n2. Nuna sunaye a jimlar nan: Hajara ta kai abinci gona a Kaduna.\n3. Rubuta namijin kowanne: malama, akwiya, yarinya, ɗaliba.\nAnswers:\n2. Hajara, abinci, gona, Kaduna\n3. malami, bunsuru, yaro, ɗalibi"
+  },
+  {
+   "id": "j2-hausa-1-06",
+   "term": 1,
+   "week": 6,
+   "topic": "Rukunin Kalmomi: Wakilin Suna da Sifa",
+   "subtopic": "Word classes: pronouns and adjectives",
+   "minutes": 40,
+   "covers": [
+    "Rukunin Kalmomi"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. define a pronoun (wakilin suna) and name four kinds\n2. use the possessive endings on masculine and feminine nouns\n3. define an adjective (sifa) and give six examples\n4. make the adjective agree with the noun",
+   "materials": "Figure 1 on cardboard, one white and one dark piece of cloth, a big and a small bag.",
+   "previous_knowledge": "Students know nouns, their gender and number.",
+   "introduction": "Read aloud: \"Binta ta ɗauki jakar Binta. Binta ta sa littafin Binta a jakar Binta.\" Ask, \"Me ya sa wannan zancen yake da nauyi?\" The name comes again and again. Let students improve it: \"Binta ta ɗauki jakarta. Ta sa littafinta a ciki.\" Small words have taken the place of the name.",
+   "presentation": "Step 1: The pronoun. Write: \"Wakilin suna kalma ce da ake amfani da ita a madadin suna.\" Give the kinds:\nMai 'yanci: ni, kai, ke, shi, ita, mu, ku, su. Misali: Ita ce shugaba.\nKarɓau: ni, ka, ki, shi, ta, mu, ku, su. Misali: Malam ya kira ta.\nMallaka: -na, -ka, -ki, -sa, -ta, -mu, -ku, -su. Misali: littafinsa.\nNuni: wannan, wancan, waɗannan, waɗancan. Misali: Wannan nawa ne.\n\nStep 2: Possession. Show the bridge between noun and ending: -n- for a masculine noun, -r- for a feminine one.\nlittafi: littafina, littafinka, littafinki, littafinsa, littafinta, littafinmu, littafinku, littafinsu\nriga: rigata, rigarka, rigarki, rigarsa, rigarta, rigarmu, rigarku, rigarsu\n\"My\" is special: littafina, but rigata. Students do the same with \"gida\" and \"hula\" for ni, ke and mu. (gidana, gidanki, gidanmu; hulata, hularki, hularmu)\n\nStep 3: The adjective. Write: \"Sifa kalma ce da take bayyana yadda suna yake: launi, girma, tsawo ko shekaru.\" Hold up the cloth and the bags: \"farin yadi, baƙin yadi, babbar jaka, ƙaramar jaka\".\n\nStep 4: Agreement. Draw Figure 1 on the board and read it row by row. The adjective has three forms: for a masculine noun, a feminine noun and the plural. When it stands before the noun, it takes -n or -r:\nfarin gida, farar mota, fararen gidaje\nbabban yaro, babbar yarinya, manyan yara\nStudents make the same with sabo: \"sabon littafi, sabuwar riga, sababbin littattafai\".\n\nStep 5: Describing. Each student describes one thing in the room with two adjectives, and the class guesses: \"Tana da girma. Fara ce. Tana kan bango.\" When students describe a person, they speak only of clothes, never of the body in a mocking way.\n\nBoard summary:\nWakilin suna: kalma ce da ake amfani da ita a madadin suna.\nMai 'yanci: ni, kai, ke, shi, ita, mu, ku, su\nMallaka: littafina, littafinka, littafinsa; rigata, rigarka, rigarsa\nNuni: wannan, wancan, waɗannan, waɗancan\nSifa: kalma ce da take bayyana yadda suna yake.\nSifa tana bin jinsi da adadin suna:\nfarin gida, farar mota, fararen gidaje\nbabban yaro, babbar yarinya, manyan yara\nƙaramin ɗaki, ƙaramar taga, ƙananan ɗakuna\ndogon titi, doguwar hanya, dogayen tituna\nsabon littafi, sabuwar riga, sababbin littattafai",
+   "evaluation": "1. Mene ne wakilin suna?\n2. Rubuta \"gidan Musa\" da ƙarshen mallaka.\n3. Rubuta \"rigar Hauwa\" da ƙarshen mallaka.\n4. Mene ne sifa?\n5. Zaɓi daidai: Ta sayi (sabon / sabuwar) mota.\n6. Rubuta jam'i: babban gida.\nAnswers:\n1. Kalma ce da ake amfani da ita a madadin suna.\n2. gidansa\n3. rigarta\n4. Kalma ce da take bayyana yadda suna yake.\n5. sabuwar\n6. manyan gidaje",
+   "conclusion": "Point to things and say only the noun; students add a fitting adjective in the right form. Go back to the sentence about Binta and count how many times a pronoun helped.",
+   "assignment": "1. Rubuta da ƙarshen mallaka: (a) littafin yara (b) motar malam (c) hular Ladi (d) gonar Sani da Bala.\n2. Rubuta jimloli biyar game da ajinku. A kowace jimla ka sa sifa ɗaya.\n3. Gyara: (a) babban mota (b) farar gida (c) sabuwar littafi.\nAnswers:\n1. (a) littafinsu (b) motarsa (c) hularta (d) gonarsu\n3. (a) babbar mota (b) farin gida (c) sabon littafi",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Siffofi uku na sifa",
+     "alt": "A table with seven adjectives in three forms: masculine, feminine and plural, for example fari, fara, farare and sabo, sabuwa, sababbi."
+    }
+   ]
+  },
+  {
+   "id": "j2-hausa-1-07",
+   "term": 1,
+   "week": 7,
+   "topic": "Rukunin Kalmomi: Aikatau, Bayanau da Sauransu",
+   "subtopic": "Word classes: verbs, adverbs and the small words",
+   "minutes": 40,
+   "covers": [
+    "Rukunin Kalmomi"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. define a verb (aikatau) and tell a verb with a receiver from one without\n2. define an adverb (bayanau) and name three kinds\n3. recognise joining words, place words, exclamations and ideophones\n4. name the class of every word in a short sentence",
+   "materials": "Figure 1 on the board, word cards for the game in Step 5.",
+   "previous_knowledge": "Students know nouns, pronouns and adjectives.",
+   "introduction": "Walk slowly across the room, then quickly, then on tiptoe. After each ask, \"Me na yi? Yaya na yi shi?\" Write the answers: \"Ka yi tafiya a hankali. Ka yi tafiya da sauri.\" The first question asks for the work, the second for the way. Each has its own class of words.",
+   "presentation": "Step 1: The verb. Write: \"Aikatau kalma ce da take nuna aiki ko halin da ake ciki.\" Examples: ci, sha, rubuta, dafa, zauna, tafi. Some verbs need somebody or something that receives the work, others do not:\nAikatau so-karɓau: dafa, sayi, wanke. Lami ta wanke kwano.\nAikatau ƙi-karɓau: tafi, fita, zauna. Lami ta fita.\nTest: ask \"me?\" after the verb. \"Ta wanke me?\" is a good question. \"Ta fita me?\" is not.\n\nStep 2: The adverb. Write: \"Bayanau kalma ce da take bayyana inda, lokacin ko yadda aka yi aiki.\"\nNa wuri: nan, can, waje, ciki. Yara suna wasa a waje.\nNa lokaci: jiya, yau, gobe, kullum. Mun isa jiya.\nNa yanayi: a hankali, da sauri, sosai. Ta karanta sosai.\n\nStep 3: The small words. Explain with one example each:\nKalmar haɗi: da, amma, ko, saboda. Tuwo da miya.\nKalmar nuna alaƙa: a, daga, zuwa, kan. Littafi yana kan tebur.\nKalmar motsin rai: Kai! Wayyo! Madalla!\nAmsa-kama: fat, ƙirin, wur, shar. Fari fat; baƙi ƙirin; ja wur; kore shar. Such words paint a colour, a sound or a movement. English has few of them, Hausa has very many.\n\nStep 4: The whole market. Draw Figure 1 on the board. Read the classes with the examples. Then take one sentence and name each word:\n\"Kai! Yaro ya sayi sabon littafi jiya.\"\nKai: motsin rai. Yaro: suna. Ya: wakilin suna. Sayi: aikatau. Sabon: sifa. Littafi: suna. Jiya: bayanau.\n\nStep 5: Rows of the market. Put up four signs in the room: SUNA, AIKATAU, SIFA, BAYANAU. Each student gets a word card (gona, rubuta, dogo, yau, kujera, dafa, sabo, da sauri) and goes to the right row. The row reads its cards, and the class says \"daidai\" or helps.\n\nBoard summary:\nAikatau: kalma ce da take nuna aiki ko halin da ake ciki.\nSo-karɓau: yana buƙatar karɓau. Lami ta wanke kwano.\nƘi-karɓau: ba ya buƙatar karɓau. Lami ta fita.\nBayanau: yana bayyana inda, lokacin ko yadda aka yi aiki.\nna wuri: nan, can, waje\nna lokaci: jiya, yau, gobe\nna yanayi: a hankali, da sauri, sosai\nKalmar haɗi: da, amma, ko, saboda\nKalmar nuna alaƙa: a, daga, zuwa, kan\nMotsin rai: Kai! Wayyo! Madalla!\nAmsa-kama: fari fat, baƙi ƙirin, ja wur, kore shar",
+   "evaluation": "1. Mene ne aikatau?\n2. Wane iri ne \"zauna\": so-karɓau ko ƙi-karɓau?\n3. Fito da bayanau: Yara sun dawo jiya.\n4. Rubuta amsa-kama da ya dace: baƙi ____.\n5. Fito da aikatau da karɓau: Manomi ya sayi taki.\n6. Wane rukuni ne \"Madalla!\"?\nAnswers:\n1. Kalma ce da take nuna aiki ko halin da ake ciki.\n2. Ƙi-karɓau\n3. jiya\n4. ƙirin\n5. Aikatau: sayi; karɓau: taki\n6. Motsin rai",
+   "conclusion": "Say a word from any class, and let students shout its row. Close with one new sentence in which the class finds a noun, a verb and an adverb. This ends the three lessons on word classes.",
+   "assignment": "1. Rubuta sunan rukunin kowace kalma: teku, amma, dogo, zauna, gobe, ita.\n2. Rubuta jimla uku masu bayanau: ɗaya na wuri, ɗaya na lokaci, ɗaya na yanayi.\n3. Yi jimla da: fari fat, ja wur.\nAnswers:\n1. teku: suna; amma: kalmar haɗi; dogo: sifa; zauna: aikatau; gobe: bayanau; ita: wakilin suna\n2. Misali: Suna waje. Za mu tafi gobe. Ta yi magana a hankali.\n3. Misali: Rigarsa fara ce fat. Tumatirin ya yi ja wur.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Rukunonin kalmomi da misalai",
+     "alt": "A table with nine word classes and examples for each, from suna (Yaro, littafi, Jos) to amsa-kama (fat, ƙirin, wur)."
+    }
+   ]
+  },
+  {
+   "id": "j2-hausa-1-08",
+   "term": 1,
+   "week": 8,
+   "topic": "Adabin Baka: Ma'ana da Rukunoni",
+   "subtopic": "Oral literature: meaning and branches",
+   "minutes": 40,
+   "covers": [
+    "Ma’ana Da Rukunonin Adabin Baka"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. say what literature (adabi) and oral literature (adabin baka) are\n2. name the four branches of oral literature\n3. place well-known forms such as tatsuniya and karin magana in their branch\n4. state three uses of oral literature",
+   "materials": "Figure 1 on the board, slips of paper with the names of the forms.",
+   "previous_knowledge": "Students know proverbs, folk tales and songs from home and from JSS 1.",
+   "introduction": "Say, \"In da babu littafi, babu rediyo kuma babu waya, yaya za ku san labarin kakanninku?\" Let students answer: \"Za su ba mu labari da baki.\" Ask, \"Wace tatsuniya kuka taɓa ji daga kakarku?\" Two students name the title only; the tale itself comes next week.",
+   "presentation": "Step 1: Literature. Write: \"Adabi shi ne amfani da harshe cikin hikima domin nishaɗi, ilmantarwa da adana al'ada.\" Compare: \"Ruwa yana da amfani\" is only information. \"Ruwa abokin rai ne\" has beauty; it stays in the mind. Adabi uses words as an artist uses colours.\n\nStep 2: Oral literature. Write: \"Adabin baka shi ne adabin da ake shiryawa da ka, ake yaɗa shi da baki.\" It has these signs:\nBa a rubuta shi ba tun farko; ana koyon sa ta kunne.\nYawanci ba a san wanda ya fara shi ba.\nMai bayarwa yana iya sauya kalmomi kaɗan.\nAna yin sa a gaban mutane, da murya, fuska da motsi.\n\nStep 3: The branches. Draw Figure 1 on the board and explain each branch.\nZantukan hikima: karin magana, kacici-kacici, kirari, habaici.\nLabarai: tatsuniya, almara, hikaya, tarihihi.\nWaƙoƙin baka: waƙoƙin makaɗa, waƙoƙin yara, waƙoƙin aiki.\nWasannin gargajiya: wasan dandali, tashe, 'yar tsana.\nAsk for one example that students know of each branch.\n\nStep 4: Sorting. Give out the slips: karin magana, tatsuniya, waƙar daka, wasan 'yar tsana, kacici-kacici, tarihihi, waƙar reno. Students put them under the right branch and give a reason: \"Waƙar reno waƙa ce, saboda ana rera ta wa jariri.\"\n\nStep 5: Uses. Groups discuss: \"Me ya sa kakanninmu suka yi adabin baka?\" Collect:\nnishaɗi: hira bayan aiki\nilmantarwa: koyon hali mai kyau\nadana tarihi da al'ada\nkoyon harshe da iya magana\nhaɗa kan jama'a: ana zama tare\nThen ask, \"Me yake barazana ga adabin baka yau?\" Possible answers: people sit less together in the evening; some elders die and nobody has written down their tales. Students suggest a remedy: record it, write it, tell it.\n\nBoard summary:\nAdabi: amfani da harshe cikin hikima domin nishaɗi, ilmantarwa da adana al'ada.\nAdabin baka: adabin da ake shiryawa da ka, ake yaɗa shi da baki.\nRukunonin adabin baka:\n1. Zantukan hikima: karin magana, kacici-kacici, kirari, habaici\n2. Labarai: tatsuniya, almara, hikaya, tarihihi\n3. Waƙoƙin baka: na makaɗa, na yara, na aiki\n4. Wasannin gargajiya: wasan dandali, tashe, 'yar tsana\nAmfaninsa: nishaɗi, ilmantarwa, adana tarihi, koyon harshe, haɗa kan jama'a.\nYadda za a kare shi: mu saurara, mu rubuta, mu bayar.",
+   "evaluation": "1. Mene ne adabi?\n2. Yaya ake yaɗa adabin baka?\n3. Rubuta rukunoni huɗu na adabin baka.\n4. A wane rukuni ne tatsuniya take?\n5. Rubuta amfanin adabin baka guda uku.\n6. Yaya za mu hana adabin baka ya ɓace?\nAnswers:\n1. Amfani da harshe ne cikin hikima domin nishaɗi, ilmantarwa da adana al'ada.\n2. Da baki: wani ya faɗa, wani ya ji.\n3. Zantukan hikima, labarai, waƙoƙin baka, wasannin gargajiya\n4. Labarai\n5. Kowane uku: nishaɗi, ilmantarwa, adana tarihi, koyon harshe, haɗa kan jama'a\n6. Misali: mu saurari manya, mu rubuta abin da suka faɗa.",
+   "conclusion": "Point to a branch of Figure 1 and let a student give one form that is not yet on the board, for example a children's song. Ask everybody to listen to one tale or song at home before the next lesson.",
+   "assignment": "1. Ka nemi tatsuniya, waƙa ko karin magana daga wani babba. Rubuta sunan mutumin, wurin da kuka zauna da taƙaitaccen bayani.\n2. Haɗa: kirari, almara, tashe, waƙar reno da: labarai, waƙoƙi, zantukan hikima, wasannin gargajiya.\n3. Rubuta jimloli huɗu a kan \"Hirar dare a gidanmu\".\nAnswers:\n2. kirari: zantukan hikima; almara: labarai; tashe: wasannin gargajiya; waƙar reno: waƙoƙi",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Rukunonin adabin baka",
+     "alt": "A tree. Oral literature has four branches: wise sayings, stories, oral songs and traditional plays; under each branch stand three or four examples."
+    }
+   ]
+  },
+  {
+   "id": "j2-hausa-1-09",
+   "term": 1,
+   "week": 9,
+   "topic": "Adabin Baka: Tatsuniya",
+   "subtopic": "The folk tale: Gizo and the talking calabash",
+   "minutes": 80,
+   "covers": [
+    "Ma’ana Da Rukunonin Adabin Baka"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. state four features of a tatsuniya\n2. retell the tale \"Gizo da Ƙwarya Mai Magana\" in the right order\n3. describe the characters Gizo and Kunkuru\n4. state the lesson of the tale\n5. tell a short tale to a group with voice and movement",
+   "materials": "The tale below, a calabash or bowl if there is one, space for sitting in a circle. This is a double period: hearing and understanding first, telling after.",
+   "previous_knowledge": "Students know the branches of oral literature.",
+   "introduction": "Let the class sit close together as in the evening at home. Lower your voice and call: \"Ga ta nan, ga ta nan ku!\" Teach the answer: \"Ta zo mu ji ta!\" Call it three times, each time more softly, until there is silence. Say, \"This is the door of a tale. We may go in.\"",
+   "presentation": "Step 1: The door and the wall. Explain the features of a tatsuniya: \"Tatsuniya labari ne na hikima da aka ƙirƙira domin nishaɗi da tarbiyya.\"\nTana da buɗewa: \"Ga ta nan, ga ta nan ku!\" \"Ta zo mu ji ta!\"\nTana da rufewa: \"Ƙurunƙus!\"\nDabbobi suna magana kamar mutane.\nTana da darasi. Yawanci ana bayar da ita da dare.\nGizo, the spider, is the best-known character: clever, lazy and greedy.\n\nStep 2: Telling. Tell the tale with different voices. Do not read it if you can tell it.\n\"Wata shekara an yi ƙarancin abinci a daji. Dabbobi suka yarda su yi noma tare. Gizo kaɗai bai je gona ba. Ya ce bayansa yana ciwo.\nWata rana Gizo ya sami babbar ƙwarya a bakin hanya. Ya shiga cikinta, ya ɓuya. Da Zomo ya zo wucewa, sai ƙwaryar ta yi magana: 'Ni ce ƙwarya mai magana! Ku kawo mini abinci kowace yamma. Idan ba ku kawo ba, ruwa ba zai sauka ba.'\nZomo ya ji tsoro. Ya gaya wa sauran dabbobi. Kowace yamma suka riƙa kai tuwo da miya. Da dare Gizo yana fitowa, ya cinye duka. Ya yi ƙiba, amma su suna jin yunwa.\nKunkuru ya yi tunani. Ya ce wa ƙwarya, 'Ke da kika san kome, me yake hannuna?' Ƙwarya ta yi shiru. Kunkuru ya yi murmushi. Ya ce wa dabbobi, 'Yau kada mu kai abinci.'\nWashegari hadari ya taso. Ruwa ya sauka da ƙarfi, ya cika ƙwarya. Sai aka ji murya: 'Ku taimake ni! Ni ne, Gizo!'\nDabbobi suka ciro shi. Suka yi dariya. Gizo ya ji kunya. Kunkuru ya ba shi fartanya. Ya ce, 'Ga maganin yunwa. Gona tana jiran ka.'\nƘurunƙus!\"\n\nStep 3: Understanding. Ask: \"Me ya sa Gizo bai je gona ba?\" \"Wa ya fara jin muryar ƙwarya?\" \"Yaya Kunkuru ya gano ƙarya?\" \"Me ya nuna cewa ƙwarya ba ta riƙe ruwa?\" (Ruwa ya sauka ko da yake ba a kai abinci ba.) Write the characters: Gizo: malalaci, mai wayo da kwaɗayi. Kunkuru: mai hankali da tunani. Zomo: mai tsoro.\nEnd of the first period.\n\nStep 4: The order. Students put these in order: Ruwa ya cika ƙwarya. Gizo ya ɓuya a ƙwarya. Dabbobi suka yi noma. Kunkuru ya yi tambaya. Dabbobi suka kai abinci.\n(Noma, ɓuya, kai abinci, tambaya, ruwa.)\n\nStep 5: Telling in groups. Groups of four retell the tale, each student one part. Remind them: look at the listeners, change the voice for each animal, use the hands, stop for a moment before the important word. The group ends together: \"Ƙurunƙus!\"\n\nStep 6: Talking about the lesson. Ask, \"Shin akwai 'ƙwarya mai magana' a zamaninmu?\" Guide students to messages that frighten people so that they pay money. \"Me Kunkuru zai yi?\" He asks a question before he believes.\n\nBoard summary:\nTatsuniya: labarin hikima ne da aka ƙirƙira domin nishaɗi da tarbiyya.\nSiffofinta:\n1. buɗewa: Ga ta nan, ga ta nan ku! Ta zo mu ji ta!\n2. dabbobi suna magana\n3. tana da darasi\n4. rufewa: Ƙurunƙus!\nSuna: Gizo da Ƙwarya Mai Magana\n'Yan labari: Gizo, Zomo, Kunkuru, sauran dabbobi\nHalin Gizo: malalaci ne, mai wayo da kwaɗayi.\nHalin Kunkuru: mai hankali; yana tambaya kafin ya yarda.\nJerin labari: noma; Gizo ya ɓuya; an kai abinci; Kunkuru ya yi tambaya; ruwa ya sauka; an gano Gizo.\nDarasi: Wayo ba ya maye gurbin aiki. Mu yi tambaya kafin mu yarda da magana.",
+   "evaluation": "1. Mece ce tatsuniya?\n2. Rubuta kalmomin buɗe tatsuniya.\n3. A ina Gizo ya ɓuya?\n4. Me Gizo ya ce zai faru idan ba a kai abinci ba?\n5. Me Kunkuru ya tambayi ƙwarya?\n6. Yaya aka gano Gizo?\n7. Mene ne darasin labarin?\nAnswers:\n1. Labarin hikima ne da aka ƙirƙira domin nishaɗi da tarbiyya.\n2. Ga ta nan, ga ta nan ku! Ta zo mu ji ta!\n3. A cikin babbar ƙwarya\n4. Ya ce ruwa ba zai sauka ba.\n5. Ya tambaye ta me yake hannunsa.\n6. Ruwa ya cika ƙwarya, ya yi ihu yana neman taimako.\n7. Misali: Wayo ba ya maye gurbin aiki; a yi tambaya kafin a yarda.",
+   "conclusion": "Let the class choose the best animal voice of the day. Close the circle with the call and the answer once more, and with \"Ƙurunƙus!\" Thank the listeners as well as the tellers: a tale needs both.",
+   "assignment": "1. Rubuta labarin Gizo da ƙwarya a jimloli takwas da kalmominka.\n2. Ka saurari tatsuniya a gida. Rubuta 'yan labari, abin da ya faru da darasi.\n3. Rubuta sabon ƙarshe: Me zai faru in da Kunkuru bai yi tambaya ba?\nAnswers:\n3. Misali: Gizo zai ci gaba da cinye abincin, dabbobi za su rame saboda yunwa."
+  },
+  {
+   "id": "j2-hausa-1-10",
+   "term": 1,
+   "week": 10,
+   "topic": "Adabin Baka: Kacici-Kacici, Almara da Gagara-Gwari",
+   "subtopic": "Riddles, puzzle stories and tongue twisters",
+   "minutes": 40,
+   "covers": [
+    "Ma’ana Da Rukunonin Adabin Baka"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. say what kacici-kacici, almara and gagara-gwari are\n2. answer at least three traditional riddles\n3. solve a puzzle story and explain the answer\n4. make up a riddle about a thing in the classroom",
+   "materials": "Figure 1 to show the answers after the guessing, chalkboard.",
+   "previous_knowledge": "Students know the four branches of oral literature and have told a tatsuniya.",
+   "introduction": "Close your hand round a piece of chalk and say, \"Ina da wani abu. Fari ne. Idan yana aiki, yana raguwa. Mene ne?\" When somebody answers \"Alli!\", open your hand. Say, \"You have just answered a riddle, and nobody taught you. Your eyes and your head worked together.\"",
+   "presentation": "Step 1: Riddles. Write: \"Kacici-kacici tambaya ce ta hikima da ake ɓoye abu a cikinta, domin a nemi amsa.\" The asker calls: \"Ƙulin-ƙulifita!\" The others answer: \"Gauta!\" Then the riddle comes. Whoever cannot answer says \"Na ba ka gari\", gives the asker a town, and hears the answer.\n\nStep 2: Guessing. Read these old riddles. Give time after each. Then draw Figure 1 on the board to show three of the answers.\nƊakin samari babu ƙofa. (Ƙwai)\nShanuna ɗari, maɗaurinsu ɗaya. (Tsintsiya)\nBaba yana ɗaka, gemunsa yana waje. (Wuta da hayaƙi)\nTsumangiyar kan hanya, fyaɗi yaro, fyaɗi babba. (Yunwa)\nAfter each answer ask, \"Me ya sa?\" The egg is a room without a door; the many stalks of a broom have one string; the fire is inside and the smoke outside; hunger beats everybody.\n\nStep 3: A puzzle story. Write: \"Almara gajeren labari ne mai wuyar warwarewa. Yana ƙarewa da tambaya.\" Read twice:\n\"Uba biyu da 'ya'ya biyu suka je kamun kifi. Suka kama kifi uku. Kowa ya kai kifi ɗaya gida. Ta yaya haka zai yiwu?\"\nPairs think for three minutes. Answer: \"Mutum uku ne kawai: kaka, ɗansa da jikansa. Ɗan kaka uba ne, kuma ɗa ne.\" Draw it with three stick figures: kaka, uba, ɗa. Count the fathers: kaka, uba. Count the sons: uba, ɗa.\n\nStep 4: Tongue twisters. Write: \"Gagara-gwari jimla ce mai sautuka masu kama, tana da wuyar faɗi da sauri.\" These were made for this class:\nTsohuwar tsuntsuwa ta tsaya a tsakiyar tsauni.\nKwaɗo ya koma kan kwandon kwano.\nStudents say each slowly, then three times quickly. Remind them of the lesson on sounds: ts and kw are single sounds. The aim is laughter and a skilful tongue, not mocking.\n\nStep 5: Making riddles. Teach a way: choose a thing (agogo); think what it looks like or does (yana da hannaye, ba shi da yatsu); say it without the name. \"Yana da hannaye, amma ba shi da yatsu. Mene ne?\" (Agogo.) Groups make one riddle about something in the room and try it on another group.\n\nBoard summary:\nKacici-kacici: tambaya ce ta hikima da ake ɓoye abu a cikinta.\nMisalai:\nƊakin samari babu ƙofa: ƙwai\nShanuna ɗari, maɗaurinsu ɗaya: tsintsiya\nBaba yana ɗaka, gemunsa yana waje: wuta da hayaƙi\nTsumangiyar kan hanya, fyaɗi yaro, fyaɗi babba: yunwa\nAlmara: gajeren labari ne mai wuyar warwarewa, yana ƙarewa da tambaya.\nGagara-gwari: jimla ce mai sautuka masu kama, mai wuyar faɗi da sauri.\nMisali: Tsohuwar tsuntsuwa ta tsaya a tsakiyar tsauni.\nAmfaninsu: suna wasa ƙwaƙwalwa, suna koyar da harshe, suna sa dariya.",
+   "evaluation": "1. Mene ne kacici-kacici?\n2. Mece ce amsar \"Shanuna ɗari, maɗaurinsu ɗaya\"?\n3. Me ya sa ake ce wa ƙwai \"ɗakin samari babu ƙofa\"?\n4. Mene ne bambancin almara da kacici-kacici?\n5. A almarar kamun kifi, mutum nawa ne? Su wa ne?\n6. Mece ce gagara-gwari?\nAnswers:\n1. Tambaya ce ta hikima da ake ɓoye abu a cikinta.\n2. Tsintsiya\n3. Saboda ƙwai a rufe yake, ba shi da ƙofa ko taga.\n4. Almara labari ne da yake ƙarewa da tambaya; kacici-kacici gajeruwar tambaya ce.\n5. Uku: kaka, uba da ɗa\n6. Jimla ce mai sautuka masu kama, mai wuyar faɗi da sauri.",
+   "conclusion": "Hold a quick contest between two halves of the class with the riddles they made. The best one goes on the wall. This ends the first term: students name one form of oral literature that they will try at home during the holiday.",
+   "assignment": "1. Ka tambayi manya a gida kacici-kacici uku. Rubuta su da amsoshinsu.\n2. Ƙirƙiri kacici-kacici ɗaya a kan: kujera, littafi ko ruwan sama.\n3. Rubuta gagara-gwari ɗaya mai kalmomi uku masu \"ƙ\".\nAnswers:\n2. Misali: Tana da ƙafa huɗu, amma ba ta tafiya. (Kujera)\n3. Misali: Ƙaramar ƙwarya ta faɗa ƙarƙashin ƙofa.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Amsoshin kacici-kacici uku",
+     "alt": "Three pictures: an egg, a broom of many stalks tied together, and a fire inside a room with smoke going out."
+    }
+   ]
+  },
+  {
+   "id": "j2-hausa-2-01",
+   "term": 2,
+   "week": 1,
+   "topic": "Ginin Kalma: Tushe da Ɗafi",
+   "subtopic": "Word building: root and affixes",
+   "minutes": 40,
+   "covers": [
+    "Ginin Kalma"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. say what the root (tushe) of a word and an affix (ɗafi) are\n2. form the name of a worker from a verb with ma-\n3. form the name of a person from a place or people with Ba-\n4. find the root in a word that has been built",
+   "materials": "Figure 1 on the board, word cards: noma, rubuta, saƙa, ɗinka, ƙera, karanta.",
+   "previous_knowledge": "Students know the word classes, above all noun and verb.",
+   "introduction": "Write \"noma\" on the board. Then write in front and behind it until it reads \"manomi\". Ask, \"Kalma ta farko aiki ce. Wannan fa?\" (Mutum ne mai yin noma.) Say, \"A builder does not make new blocks for each house. Hausa does the same: from one block it builds many words.\"",
+   "presentation": "Step 1: The words we need. Write and explain:\nTushe: kalma ko sashen kalma da ake gini a kansa. Misali: noma, rubuta.\nƊafi: ɗan sashe da ake ƙarawa ga tushe domin a sami sabuwar kalma.\nƊafa-goshi: ɗafi a farkon kalma. Misali: ma- a \"manomi\".\nƊafa-ƙeya: ɗafi a ƙarshen kalma. Misali: -ci a \"adalci\".\nStudents touch the forehead (goshi) and the back of the head (ƙeya) to remember the two names.\n\nStep 2: The worker. Draw Figure 1 on the board. The verb takes ma- in front and changes its end: -i for a man, -iya for a woman, -a for many. Read row by row:\nrubuta: marubuci, marubuciya, marubuta\nsaƙa: masaƙi, masaƙiya, masaƙa\nStudents then try \"nema\" for themselves. (manemi, manemiya, manema) Ask, \"Mene ne aikin maƙeri?\" (Yana ƙera kayan ƙarfe.)\n\nStep 3: Place and tool. The same ma- builds other nouns:\nWuri: karanta, makaranta; yanka, mayanka.\nKayan aiki: buɗe, mabuɗi; ɗaure, maɗauri; girbe, magirbi.\nAsk, \"Me ake yi da mabuɗi?\" (Ana buɗe ƙofa.)\n\nStep 4: People and languages. Write:\nKano: Bakano, Bakanuwa, Kanawa\nHausa: Bahaushe, Bahaushiya, Hausawa\nYarbawa: Bayarabe, Bayarabiya, Yarbawa\nSay that not every people has such a form. We can always say \"mutumin Jos\" or \"ɗan Najeriya, 'yar Najeriya, 'yan Najeriya\". For qualities and languages we often use -ci: adali, adalci; jahili, jahilci; Hausa, Hausanci; Turawa, Turanci.\n\nStep 5: Taking apart. Pairs find the root: marubuci (rubuta), mabuɗi (buɗe), adalci (adali), maɗinkiya (ɗinka), masaƙa (saƙa). Then warn: not every word with \"ma\" is built like this. \"Magana\" and \"mage\" have no such root.\n\nBoard summary:\nTushe: sashen kalma da ake gini a kansa. Misali: noma\nƊafi: sashen da ake ƙarawa. Iri biyu:\n1. ɗafa-goshi: a farko. Misali: ma-, Ba-\n2. ɗafa-ƙeya: a ƙarshe. Misali: -ci\nMai yin aiki:\nnoma: manomi, manomiya, manoma\nrubuta: marubuci, marubuciya, marubuta\nƙera: maƙeri, maƙeriya, maƙera\nWuri: makaranta, mayanka\nKayan aiki: mabuɗi, maɗauri, magirbi\nT tana komawa c kafin i: rubuta, marubuci.\nAsalin mutum: Bakano, Bakanuwa, Kanawa\nHali ko harshe: adalci, jahilci, Turanci\nMisali a jimla: Marubuci yana rubuta labari. Maƙeri yana ƙera fartanya.",
+   "evaluation": "1. Mene ne ɗafa-goshi?\n2. Gina sunan mai aiki namiji daga \"saƙa\".\n3. Mene ne tushen \"marubuta\"?\n4. Rubuta jam'in \"Bahaushe\".\n5. Me ake kira wurin da ake karatu? Daga wace kalma ce?\n6. Gina kalma da -ci daga \"adali\".\nAnswers:\n1. Ɗafi ne da ake ƙarawa a farkon kalma.\n2. masaƙi\n3. rubuta\n4. Hausawa\n5. Makaranta; daga \"karanta\"\n6. adalci",
+   "conclusion": "Say a verb, and let the class answer with the three workers: man, woman, many. Ask students to look at their own timetable and find a built word on it.",
+   "assignment": "1. Gina mai aiki namiji, mace da jam'i daga: ɗinka, noma, saƙa.\n2. Fito da tushen kowace: maƙeri, magirbi, jahilci, manemi.\n3. Rubuta jimla uku masu: marubuciya, mabuɗi, adalci.\nAnswers:\n1. maɗinki, maɗinkiya, maɗinka; manomi, manomiya, manoma; masaƙi, masaƙiya, masaƙa\n2. ƙera, girbe, jahili, nema\n3. Misali: Marubuciya ta karanta labarinta. Na rasa mabuɗi. Adalci yana kawo zaman lafiya.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Yadda ake gina sunan mai aiki",
+     "alt": "A table. From each of five verbs three words are built with ma-: for a man, for a woman and for many, for example noma, manomi, manomiya, manoma."
+    }
+   ]
+  },
+  {
+   "id": "j2-hausa-2-02",
+   "term": 2,
+   "week": 2,
+   "topic": "Ginin Kalma: Jam'i",
+   "subtopic": "Word building: how Hausa forms the plural",
+   "minutes": 40,
+   "covers": [
+    "Ginin Kalma"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. explain what tilo and jam'i are\n2. form the plural of common nouns in five patterns\n3. name plurals that must be learnt by heart\n4. change a sentence from singular to plural",
+   "materials": "Figure 1 on cardboard, slips of paper with singular and plural words.",
+   "previous_knowledge": "Students can find the root of a word and know the endings of gender.",
+   "introduction": "Say in English, \"One book, two books. One bag, two bags. English mostly needs only an s.\" Then ask, \"Hausa fa? Wannan riga ce. Waɗannan fa?\" (Riguna ne.) \"Wannan mota ce. Waɗannan fa?\" (Motoci ne.) Tell the class that Hausa has a rich wardrobe for the plural, but the clothes hang in order.",
+   "presentation": "Step 1: One and many. Write: \"Tilo: abu ɗaya. Jam'i: abu biyu ko fiye.\" The plural is made by changing the end of the word. After a number many speakers use the singular, for example \"riga biyar\", but after \"waɗannan\" we need the plural: \"waɗannan riguna\".\n\nStep 2: Five patterns. Draw Figure 1 on the board. Read each row; the class repeats the pair and adds one more word if it can.\n-ai: malami, malamai\n-una: riga, riguna\n-oci, -oyi, -ofi: mota, motoci; hanya, hanyoyi; ƙofa, ƙofofi\n-u: kujera, kujeru\n-aye, -aje: suna, sunaye; gida, gidaje\nShow the secret of the third pattern: the last consonant is said again after o. Hanya has y, so hanyoyi. Taga has g, so tagogi. (In mota the t changes to c before i: motoci.)\n\nStep 3: Words to learn by heart. Some plurals follow no simple rule:\nyaro, yara; mace, mata; mutum, mutane; ido, idanu; doki, dawakai; akwiya, awaki; saniya, shanu; dutse, duwatsu\nRead them with a beat, half the class the singular, half the plural.\n\nStep 4: Finding the partner. Give each student one slip. They look for the partner word. Pairs read aloud: \"Ɗalibi, ɗalibai!\" The class listens for mistakes. Words: ɗalibi, ɗalibai; hula, huluna; bishiya, bishiyoyi; takarda, takardu; gari, garuruwa; ɗaki, ɗakuna.\n\nStep 5: The whole sentence. When the noun changes, its friends change too. Work through:\nYaro ya sayi sabuwar hula. Yara sun sayi sababbin huluna.\nWannan malami yana da mota. Waɗannan malamai suna da motoci.\nAsk, \"Kalmomi nawa ne suka canja?\" Students do the next one alone: \"Wannan kujera tsohuwa ce.\" (Waɗannan kujeru tsofaffi ne.)\n\nBoard summary:\nTilo: abu ɗaya. Jam'i: abu biyu ko fiye.\nHanyoyin gina jam'i:\n1. -ai: malami, malamai; ɗalibi, ɗalibai\n2. -una: riga, riguna; ɗaki, ɗakuna\n3. -oci, -oyi, -ofi: mota, motoci; hanya, hanyoyi; ƙofa, ƙofofi\n4. -u: kujera, kujeru; takarda, takardu\n5. -aye, -aje: suna, sunaye; gida, gidaje\nNa haddacewa: yaro, yara; mace, mata; mutum, mutane; doki, dawakai; akwiya, awaki; dutse, duwatsu\nIdan suna ya canja, wakilin suna da sifa ma sukan canja:\nYaro ya sayi sabuwar hula. Yara sun sayi sababbin huluna.\nJam'i yana ɗaukar \"ne\": Kujeru ne.",
+   "evaluation": "1. Mene ne jam'i?\n2. Rubuta jam'in: malami, riga, hanya.\n3. Rubuta tilon: kujeru, gidaje, dawakai.\n4. Me ya sa ake cewa \"tagogi\"?\n5. Canja zuwa jam'i: Wannan yaro yana da akwiya.\n6. Gyara: Waɗannan mota sababbi ne.\nAnswers:\n1. Abu biyu ko fiye\n2. malamai, riguna, hanyoyi\n3. kujera, gida, doki\n4. Baƙin ƙarshe na \"taga\" shi ne g; ana maimaita shi bayan o.\n5. Waɗannan yara suna da awaki.\n6. Waɗannan motoci sababbi ne.",
+   "conclusion": "Play a quick round: you say a singular noun and point; the student answers with the plural and says the next singular noun. Difficult words go into a corner of the board for the rest of the week.",
+   "assignment": "1. Rubuta jam'in: hula, ƙofa, takarda, ido, bishiya, mutum.\n2. Rubuta jimloli biyar game da kasuwa. A kowace jimla ka yi amfani da jam'i.\n3. Canja zuwa jam'i: (a) Wannan mace tana da ɗa. (b) Doki yana cin ciyawa.\nAnswers:\n1. huluna, ƙofofi, takardu, idanu, bishiyoyi, mutane\n3. (a) Waɗannan mata suna da 'ya'ya. (b) Dawakai suna cin ciyawa.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Hanyoyin gina jam'i",
+     "alt": "A table with the plural endings -ai, -una, -oci, -oyi, -ofi, -u, -aye and -aje, and for each one noun in the singular and in the plural."
+    }
+   ]
+  },
+  {
+   "id": "j2-hausa-2-03",
+   "term": 2,
+   "week": 3,
+   "topic": "Ginin Kalma: Haɗaɗɗun Kalmomi da Ninki",
+   "subtopic": "Word building: compound words and doubling",
+   "minutes": 40,
+   "covers": [
+    "Ginin Kalma"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. say what a compound word (haɗaɗɗiyar kalma) is and give six examples\n2. explain compounds whose meaning is different from their parts\n3. double words correctly to show repetition or a weaker quality\n4. use compounds and doubled words in sentences",
+   "materials": "Two pieces of string to tie together, word cards: farin, baƙin, jirgin, gidan, ciki, sama, ruwa, sauro, jini.",
+   "previous_knowledge": "Students can build words with affixes and form the plural.",
+   "introduction": "Write \"farin\" and \"ciki\" far apart on the board. Ask for the meaning of each: white, stomach. Bring them together: \"farin ciki\". Ask, \"Shin ciki ne mai launin fari?\" Students laugh: it means joy. Two words married, and their child has a face of its own.",
+   "presentation": "Step 1: Words that marry. Write: \"Haɗaɗɗiyar kalma kalma ce da aka gina ta da kalmomi biyu ko fiye.\" Read:\njirgi + sama: jirgin sama. jirgi + ruwa: jirgin ruwa. jirgi + ƙasa: jirgin ƙasa.\ngida + sauro: gidan sauro (ragar da ake kwanciya a cikinta)\nɗan + sanda: ɗan sanda. mai + gida: mai gida.\nThe little -n and -r tie the two words like the string in your hand.\n\nStep 2: When the meaning moves. Some compounds cannot be understood word by word:\nfarin ciki: murna\nbaƙin ciki: damuwa\nfarin jini: yadda mutane suke son mutum\nfarar hula: mutumin da ba soja ko ɗan sanda ba\njan aiki: aiki mai wahala\nStudents guess each meaning from a sentence before you explain it: \"Audu yana da farin jini, kowa yana so ya zauna da shi.\"\n\nStep 3: Doubling. Write: \"Ninki shi ne maimaita kalma ko sashenta.\" There are two ways.\nMaimaita duka: sannu-sannu, kaɗan-kaɗan, biyu-biyu. Yara sun shigo biyu-biyu.\nWith colours and tastes this makes the quality weaker: ja, ja-ja (ya yi kama da ja); gishiri-gishiri (kamar akwai gishiri).\nMaimaita sashe: buga, bubbuga; kira, kikkira; yanka, yayyanka; tambaya, tattambaya. The action is done many times or to many things.\nCompare: \"Ya buga ƙofa.\" (sau ɗaya) \"Ya bubbuga ƙofa.\" (sau da yawa)\n\nStep 4: Forming. Show how the part is doubled in short verbs: take the first consonant and vowel and put them in front, and the first consonant of the old word becomes strong: ki-ra, kik-kira; bu-ga, bub-buga. Students try \"taka\" (tattaka) and \"yaga\" (yayyaga).\n\nStep 5: Story chain. Put the words on the board: jirgin sama, farin ciki, sannu-sannu, bubbuga, gidan sauro. Each group makes a story of five sentences that uses all of them. One group reads; the class claps when it hears one of the words.\n\nBoard summary:\nHaɗaɗɗiyar kalma: an gina ta da kalmomi biyu ko fiye.\njirgin sama, jirgin ƙasa, gidan sauro, ɗan sanda, mai gida\nMasu ma'ana ta musamman:\nfarin ciki: murna\nbaƙin ciki: damuwa\nfarin jini: yadda mutane suke son mutum\nfarar hula: wanda ba soja ko ɗan sanda ba\njan aiki: aiki mai wahala\nNinki: maimaita kalma ko sashenta.\nDuka: sannu-sannu, kaɗan-kaɗan, biyu-biyu\nSashe: buga, bubbuga; kira, kikkira; yanka, yayyanka\nNinkin aikatau yana nuna an yi aiki sau da yawa ko ga abubuwa da yawa.",
+   "evaluation": "1. Mece ce haɗaɗɗiyar kalma?\n2. Me ake nufi da \"farin jini\"?\n3. Haɗa kalmomin nan biyu: jirgi, ruwa.\n4. Mene ne bambancin \"buga\" da \"bubbuga\"?\n5. Cike gurbi: Ɗalibai sun shiga aji ____, ba gaba ɗaya ba. (biyu-biyu / farar hula)\n6. Rubuta ninkin \"kira\".\nAnswers:\n1. Kalma ce da aka gina ta da kalmomi biyu ko fiye.\n2. Yadda mutane suke son mutum\n3. jirgin ruwa\n4. Buga sau ɗaya ne; bubbuga sau da yawa ne.\n5. biyu-biyu\n6. kikkira",
+   "conclusion": "Hold up one card and let students marry it with another: \"gidan ...\" (sauro, waya, ruwa). Accept every combination that people really use. Sum up the three ways of building words: affix, marriage, doubling.",
+   "assignment": "1. Rubuta haɗaɗɗun kalmomi biyar da kake ji a gida ko a kasuwa.\n2. Yi jimla da kowace: farin ciki, jan aiki, sannu-sannu.\n3. Rubuta ninkin: buga, yanka, tambaya.\nAnswers:\n2. Misali: Na yi farin ciki da zuwanku. Gina gida jan aiki ne. Sannu-sannu muka isa gida.\n3. bubbuga, yayyanka, tattambaya"
+  },
+  {
+   "id": "j2-hausa-2-04",
+   "term": 2,
+   "week": 4,
+   "topic": "Nau'o'in Jimloli: Jimlar Bayani da Korewa",
+   "subtopic": "Kinds of sentences: the statement and its negative",
+   "minutes": 40,
+   "covers": [
+    "Nau’o’in Jimloli"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. name four kinds of sentences by their job\n2. write statements with a verb, with ne or ce and with akwai\n3. make each kind of statement negative\n4. correct mistakes in negative sentences",
+   "materials": "Figure 1 on the board, a bag with a few objects.",
+   "previous_knowledge": "Students know simple and complex sentences and the word classes.",
+   "introduction": "Hold up the bag and say four things in four voices: \"Akwai littafi a jakar nan.\" \"Me yake cikin jakar?\" \"Buɗe jakar!\" \"Kai, jakar nan tana da nauyi!\" Ask, \"Jimla huɗu, jaka ɗaya. Me ya bambanta?\" Each sentence does another job.",
+   "presentation": "Step 1: Four jobs. Draw Figure 1 on the board.\nJimlar bayani: tana ba da labari. Tana ƙarewa da aya (.).\nJimlar tambaya: tana neman amsa. Tana ƙarewa da alamar tambaya (?).\nJimlar umarni: tana sa a yi wani abu ko a bar shi.\nJimlar motsin rai: tana nuna murna, mamaki ko tsoro. Tana ƙarewa da alamar motsin rai (!).\nThis lesson is about the first kind; the others follow in the next two weeks.\n\nStep 2: Three statements. Write:\nDa aikatau: Ladi ta sayi hula.\nDa \"ne\" ko \"ce\": Wannan hula ce.\nDa \"akwai\": Akwai hula a shago.\nStudents give one more of each kind about the classroom.\n\nStep 3: Saying no. A statement can be positive or negative. Go through the three:\nLadi ta sayi hula. Ladi ba ta sayi hula ba.\nWannan hula ce. Wannan ba hula ba ce.\nAkwai hula a shago. Babu hula a shago.\nPoint out: with ne and ce, ba stands before and after the noun, and ne or ce comes last. Babu needs no second \"ba\".\n\nStep 4: Time and no. Recall from JSS 1 with one verb:\nYa zo. Bai zo ba. (jiya)\nYana zuwa. Ba ya zuwa. (yanzu, sau ɗaya \"ba\")\nZai zo. Ba zai zo ba. (gobe)\nAdd \"taɓa\": \"Ban taɓa hawa jirgin sama ba.\" It says that something has not happened up to now. Every student says one true sentence with \"Ban taɓa ... ba\".\n\nStep 5: Repairing. Pairs repair four sentences:\nWannan ba littafi ne. (Wannan ba littafi ba ne.)\nBabu ruwa ba. (Babu ruwa.)\nAudu bai tafi. (Audu bai tafi ba.)\nBa zan je. (Ba zan je ba.)\n\nStep 6: True or not. A student makes a statement about the class: \"Tagogi goma ne a ajinmu.\" If it is false, the others deny it in a full sentence: \"Tagogi ba goma ba ne. Tagogi shida ne.\"\n\nBoard summary:\nNau'o'in jimloli bisa ga aikinsu:\n1. jimlar bayani (.)\n2. jimlar tambaya (?)\n3. jimlar umarni\n4. jimlar motsin rai (!)\nJimlar bayani da korewarta:\nLadi ta sayi hula. Ladi ba ta sayi hula ba.\nWannan hula ce. Wannan ba hula ba ce.\nAkwai hula a shago. Babu hula a shago.\nYana zuwa. Ba ya zuwa.\nZai zo. Ba zai zo ba.\nBan taɓa ganin zaki ba: har yanzu haka bai faru ba.\n\"Babu\" ba ta buƙatar \"ba\" ta biyu.",
+   "evaluation": "1. Rubuta nau'o'in jimloli huɗu bisa ga aikinsu.\n2. Wace alama ce take ƙarshen jimlar bayani?\n3. Kore: Akwai ruwa a rijiya.\n4. Kore: Wannan gida ne.\n5. Kore: Yara suna barci.\n6. Gyara: Mun ba mu ci abinci ba.\nAnswers:\n1. Bayani, tambaya, umarni, motsin rai\n2. Aya (.)\n3. Babu ruwa a rijiya.\n4. Wannan ba gida ba ne.\n5. Yara ba sa barci.\n6. Ba mu ci abinci ba.",
+   "conclusion": "Say a statement; the left half of the class repeats it, the right half denies it. Let one student explain why \"Babu ruwa ba\" is wrong. Announce the questions of next week.",
+   "assignment": "1. Rubuta jimlolin bayani biyar game da garinku. Sannan ka kore kowacce.\n2. Rubuta jimla uku masu \"Ban taɓa ... ba\".\n3. Kore: (a) Akwai haske a ɗaki. (b) Baba zai tafi Legas. (c) Wannan mota ce.\nAnswers:\n3. (a) Babu haske a ɗaki. (b) Baba ba zai tafi Legas ba. (c) Wannan ba mota ba ce.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Nau'o'in jimloli huɗu bisa ga aikinsu",
+     "alt": "A tree. A sentence can give information, ask, command or show feeling. Under each kind stand its sign, its job and an example about Ladi and a cap."
+    }
+   ]
+  },
+  {
+   "id": "j2-hausa-2-05",
+   "term": 2,
+   "week": 5,
+   "topic": "Nau'o'in Jimloli: Jimlar Tambaya",
+   "subtopic": "Kinds of sentences: the question",
+   "minutes": 40,
+   "covers": [
+    "Nau’o’in Jimloli"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. ask questions that are answered with eh or a'a\n2. use the question words wa, me, ina, yaushe, nawa, yaya and me ya sa\n3. change a statement into a question with the right form of the pronoun\n4. ask questions politely in an interview",
+   "materials": "Figure 1 on the board, a small object hidden in a paper bag.",
+   "previous_knowledge": "Students can write statements and make them negative.",
+   "introduction": "Show the closed paper bag. Say, \"Zan amsa da 'eh' ko 'a'a' kaɗai. Ku yi tambaya guda goma, ku gano abin da yake ciki.\" Students ask: \"Abinci ne?\" \"Yana da launin ja?\" After ten questions open the bag. Good questions find the answer faster than guessing.",
+   "presentation": "Step 1: Yes or no. Write a statement and the question side by side:\nKa ci abinci. Ka ci abinci?\nThe words are the same. Only the voice at the end and the sign (?) change. We can also put \"Shin\" in front, or \"ko\" at the end:\nShin ka ci abinci? Ka ci abinci ko?\nThe answer is \"Eh, na ci\" or \"A'a, ban ci ba\".\n\nStep 2: Question words. Draw Figure 1 on the board. Read each word with what it asks for. The class forms one question with each word about the school.\nWa ya share aji? Me kuke koyo? Ina ofishin malamai yake? Yaushe ake tashi? Ɗalibai nawa ne? Yaya ake zuwa filin wasa? Me ya sa ake sa kayan makaranta?\n\nStep 3: The small change. Write the pairs and let students discover the rule:\nSun isa jiya. Yaushe suka isa?\nMun sayi littafi. Me muka saya?\nYara suna wasa a fili. Ina yara suke wasa?\nAfter a question word sun becomes suka, mun becomes muka, suna becomes suke, yana becomes yake. \"Ya\" and \"ta\" of the past stay the same: \"Me ya saya?\"\n\nStep 4: From answer to question. Give the answer, students ask for the word in capital letters, which you say loudly:\nHadiza ta zo da SAFE. (Yaushe Hadiza ta zo?)\nBala ya karya ALƘALAMI. (Me Bala ya karya?)\nSuna zaune a YOLA. (Ina suke zaune?)\nMALAM ya kira su. (Wa ya kira su?)\n\nStep 5: Interview. Pairs play a radio reader and a guest, for example a farmer, a nurse or a driver. The reader asks five questions with different question words, begins with a greeting and ends with \"Mun gode da lokacinka\" (or \"lokacinki\"). Questions that shame a person are not asked.\n\nBoard summary:\nJimlar tambaya tana neman amsa. Alamarta ita ce (?).\nTambayar eh ko a'a: Shin ka ci abinci? Ka ci abinci ko?\nKalmomin tambaya:\nwa: mutum\nme: abu\nina: wuri\nyaushe: lokaci\nnawa: adadi\nyaya: hanya ko yanayi\nme ya sa: dalili\nBayan kalmar tambaya:\nsun: suka. Yaushe suka isa?\nmun: muka. Me muka saya?\nsuna: suke. Ina suke wasa?\nyana: yake. Ina yake aiki?\n\"Ya\" da \"ta\" ba sa canjawa: Me ya saya? Me ta dafa?\nMai tambaya mai ladabi yana fara gaisuwa, yana gama da godiya.",
+   "evaluation": "1. Wace alama ce take ƙarshen tambaya?\n2. Wace kalmar tambaya ce take neman dalili?\n3. Canja zuwa tambayar eh ko a'a: Audu ya dawo.\n4. Gyara: Yaushe sun tafi?\n5. Yi tambaya da \"nawa\" wadda amsarta ita ce: Awaki biyar ne.\n6. Yi tambaya wadda amsarta ita ce: Tana aiki a asibiti.\nAnswers:\n1. Alamar tambaya (?)\n2. Me ya sa\n3. Shin Audu ya dawo? (ko: Audu ya dawo?)\n4. Yaushe suka tafi?\n5. Awaki nawa ne?\n6. Ina take aiki?",
+   "conclusion": "Two pairs show their interview. The class counts the question words. Ask, \"Wace tambaya ce ta fito da amsa mafi daɗi?\" Usually it is a question with \"me ya sa\" or \"yaya\".",
+   "assignment": "1. Ka yi wa wani babba tambayoyi biyar game da aikinsa. Rubuta tambayoyin da amsoshin.\n2. Yi tambaya da kowace: wa, ina, yaushe, me ya sa.\n3. Rubuta tambayar kowace amsa: (a) Sun ci shinkafa. (b) Yana karatu a ɗaki.\nAnswers:\n2. Misali: Wa ya zo? Ina kuke zaune? Yaushe za ku dawo? Me ya sa kake dariya?\n3. (a) Me suka ci? (b) Ina yake karatu?",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Kalmomin tambaya",
+     "alt": "A table with seven question words, what each asks for and one example: wa a person, me a thing, ina a place, yaushe a time, nawa a number, yaya a way, me ya sa a reason."
+    }
+   ]
+  },
+  {
+   "id": "j2-hausa-2-06",
+   "term": 2,
+   "week": 6,
+   "topic": "Nau'o'in Jimloli: Umarni, Fata da Motsin Rai",
+   "subtopic": "Kinds of sentences: commands, wishes and exclamations",
+   "minutes": 40,
+   "covers": [
+    "Nau’o’in Jimloli"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. give commands to one person and to many\n2. forbid something with kada\n3. turn a hard command into a polite request\n4. use wishes and exclamations with the right sign",
+   "materials": "Space to move, slips of paper with short commands.",
+   "previous_knowledge": "Students know statements and questions.",
+   "introduction": "Play \"Malam ya ce\". Give commands: \"Ku tashi! Ku ɗaga hannu! Ku zauna!\" Students obey only when you first say \"Malam ya ce\". After two minutes ask, \"Wace irin jimla na yi ta amfani da ita?\" It gives no news and asks no question; it makes people move.",
+   "presentation": "Step 1: The command. Write: \"Jimlar umarni tana sa mutum ya yi wani abu ko ya bar shi.\"\nMutum ɗaya: Zo! Tashi! Karanta!\nDa wakilin suna: Ka zo. Ki zo. (a hankali, da ladabi)\nMutane da yawa: Ku zo. Ku tashi. Ku karanta.\nMu gaba ɗaya: Mu tafi. Mu fara aiki.\nThe short form \"Zo!\" can sound hard; the form with ka or ki is softer.\n\nStep 2: Forbidding. Write the pattern: Kada + ka, ki, ya, ta, mu, ku, su.\nKada ka taɓa wutar lantarki.\nKada ki manta da littafinki.\nKada ku yi gudu a kan titi.\nStudents make three sentences that keep smaller children safe at home.\n\nStep 3: Polite requests. Put the hard sentence on the left and the soft one on the right:\nBa ni ruwa! Don Allah, ka ba ni ruwa.\nMatsa! Don Allah, za ka iya matsawa kaɗan?\nKu yi shiru! Don Allah, ku ɗan saurara.\nAsk, \"Wace jimla za ta fi samun taimako?\" With elders we always use the soft form.\n\nStep 4: Wishes. Hausa speech is full of good wishes (fata). They often begin with \"Allah ya\":\nMara lafiya: Allah ya ba ka lafiya.\nMai tafiya: Allah ya kiyaye hanya. A sauka lafiya.\nMai jarrabawa: Allah ya ba da sa'a.\nStudents choose a wish: \"Yayarka za ta tafi Ilorin.\" \"Abokinka yana kwance a asibiti.\"\n\nStep 5: Exclamations. Write: \"Jimlar motsin rai tana nuna abin da yake zuciyar mai magana.\"\nMamaki: Kai! Bishiyar nan tana da tsawo!\nZafi: Wayyo! Na ƙone hannuna!\nYabo: Madalla! Kun yi aiki mai kyau!\nRead them with feeling. One sign (!) is enough; three in a row are not good writing.\n\nStep 6: Class rules. Groups write five rules for the class, three with \"ku\" and two with \"kada\": \"Ku saurari mai magana.\" \"Kada ku yi wa kowa dariya idan ya yi kuskure.\" The best rules go on the wall.\n\nBoard summary:\nJimlar umarni: tana sa a yi wani abu ko a bar shi.\nMutum ɗaya: Zo! Ka zo. Ki zo.\nMutane da yawa: Ku zo.\nMu gaba ɗaya: Mu tafi.\nHani: Kada ka yi. Kada ki yi. Kada ku yi.\nRoƙo cikin ladabi: Don Allah, ka ba ni ruwa.\nFata:\nAllah ya ba ka lafiya.\nAllah ya kiyaye hanya.\nAllah ya ba da sa'a.\nMotsin rai (!):\nKai! (mamaki)\nWayyo! (zafi)\nMadalla! (yabo)\nSauke murya da \"don Allah\" suna ƙara wa magana kyau.",
+   "evaluation": "1. Mece ce jimlar umarni?\n2. Canja zuwa umarnin mutane da yawa: Ka buɗe littafi.\n3. Hana yaro ya yi wasa da ashana. Rubuta jimla ɗaya.\n4. Mayar da ita ta ladabi: Ba ni alli!\n5. Wace fata ce ta dace da mai tafiya?\n6. Sa alamar da ta dace: Kai, kifin nan babba ne__\nAnswers:\n1. Jimla ce da take sa mutum ya yi wani abu ko ya bar shi.\n2. Ku buɗe littafi.\n3. Kada ka yi wasa da ashana.\n4. Don Allah, ka ba ni alli.\n5. Allah ya kiyaye hanya. (ko: A sauka lafiya.)\n6. !",
+   "conclusion": "Give a last command in the softest form you can: \"Don Allah, ku rufe littattafanku.\" Ask how it sounded. Now the class knows all four jobs of a sentence; let students give one example of each.",
+   "assignment": "1. Rubuta matakai biyar na wanke hannu da jimlolin umarni.\n2. Rubuta jimla uku masu \"kada\" domin kare yara a gida.\n3. Rubuta fata ɗaya ga kowane: mara lafiya, mai jarrabawa, sabon jariri.\nAnswers:\n1. Misali: Ka jiƙa hannunka. Ka shafa sabulu. Ka goge hannu da yatsu. Ka wanke da ruwa. Ka busar da hannu.\n3. Misali: Allah ya ba ka lafiya. Allah ya ba da sa'a. Allah ya raya."
+  },
+  {
+   "id": "j2-hausa-2-07",
+   "term": 2,
+   "week": 7,
+   "topic": "Rubutaccen Adabi: Ma'ana da Rukunoni",
+   "subtopic": "Written literature: meaning and branches",
+   "minutes": 40,
+   "covers": [
+    "Ma’ana da Rukunonin Rubutaccen Adabi"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. say what written literature (rubutaccen adabi) is\n2. name its three branches and the marks of each\n3. recognise the branch of a short text from its form\n4. mention the two kinds of script used for Hausa",
+   "materials": "Figure 1 on the board, the three short texts of Step 3 on cardboard.",
+   "previous_knowledge": "Students know oral literature and its four branches.",
+   "introduction": "Write one idea on the board: \"Yaro ya kare karensa daga ruwa.\" Ask, \"Ta hanyoyi nawa za mu iya rubuta wannan?\" Someone may say a story, another a song, another a play. Say, \"One idea can wear three different clothes. Today we learn their names.\"",
+   "presentation": "Step 1: Meaning. Write: \"Rubutaccen adabi shi ne adabin da mutum ya tsara, ya rubuta, domin a karanta.\" Unlike most oral literature it usually has a known author (marubuci or marubuciya), and the words stay the same in every copy.\n\nStep 2: The three branches. Draw Figure 1 on the board and explain.\nZube: rubutu ne na jimloli da sakin layi. Misali: ƙagaggen labari, tarihin rayuwa.\nWaƙa: rubutu ne na ɗangwaye da baitoci, da amsa-amo.\nWasan kwaikwayo: rubutu ne na zance da motsi, domin 'yan wasa su nuna shi.\nStudents give the key word of each: sakin layi, baiti, zance.\n\nStep 3: Recognising. Show three texts about the same boy. Let students name the branch and give the proof.\nA: \"Da yamma Tanko ya ji kuka a bakin rafi. Karensa ne ya faɗa ruwa.\"\nB: \"Karena ya faɗa a rafi,\nNa miƙa masa reshe mai ƙarfi.\"\nC: \"TANKO: (Ya jefa reshe) Riƙe! Riƙe!\nUWA: Tanko! Kada ka shiga ruwa!\"\n(A zube, B waƙa, C wasan kwaikwayo.) Ask, \"A wanne ne muka fi jin muryar mutane?\" (C)\n\nStep 4: Two scripts. Tell students that Hausa has long been written in two scripts. Ajami uses Arabic letters. In past centuries scholars wrote poems and letters in it, and some people still use it. Boko uses the Latin letters of this lesson and is used in schools, newspapers and most books today. Write the word \"Hausa\" in Latin letters; a student who can write Ajami may write it in that script if he or she likes.\n\nStep 5: Uses and the reader. Ask, \"Me karatun labari yake ba mu?\" Collect: nishaɗi, sababbin kalmomi, sanin halayen mutane, tunani. Then teach how to choose a book for one's age: read the first page, ask a teacher or a parent, and leave a book that is not meant for children.\n\nStep 6: One idea, three clothes. Three groups take the idea \"Yarinya ta rasa takalminta a kasuwa.\" One group writes two sentences of zube, one two lines of a poem, one two lines of a play. They read them aloud.\n\nBoard summary:\nRubutaccen adabi: adabin da mutum ya tsara, ya rubuta, domin a karanta.\nRukunoni uku:\n1. Zube: jimloli da sakin layi. Misali: ƙagaggen labari, tarihin rayuwa\n2. Waƙa: ɗangwaye, baitoci, amsa-amo\n3. Wasan kwaikwayo: 'yan wasa, zance, motsi\nYawanci an san marubucinsa. Kalmominsa ba sa canjawa.\nBambanci: adabin baka da baki ake yaɗa shi; rubutaccen adabi a rubuce ake samun sa.\nRubutun Hausa iri biyu ne:\nAjami: da haruffan Larabci\nBoko: da haruffan Latin\nAmfaninsa: nishaɗi, sababbin kalmomi, ilimi, tunani, sanin halayen mutane.",
+   "evaluation": "1. Mene ne rubutaccen adabi?\n2. Rubuta rukunoni uku na rubutaccen adabi.\n3. A wane rukuni ake samun baiti?\n4. Wane rukuni ne wannan: \"LADI: (Tana dariya) Ka makara!\"?\n5. Mene ne Ajami?\n6. Faɗi bambanci ɗaya tsakanin zube da waƙa.\nAnswers:\n1. Adabi ne da mutum ya tsara, ya rubuta, domin a karanta.\n2. Zube, waƙa, wasan kwaikwayo\n3. Waƙa\n4. Wasan kwaikwayo\n5. Rubutun Hausa da haruffan Larabci\n6. Misali: Zube yana da sakin layi; waƙa tana da baitoci da amsa-amo.",
+   "conclusion": "Read one line of each kind in the right voice, and let the class call out the branch. Invite students to bring a Hausa text from home for a reading corner. You look at each text before it goes into the corner.",
+   "assignment": "1. Rubuta sakin layi ɗaya (jimloli biyar) na zube a kan \"Ranar ruwan sama\".\n2. Mayar da zancen nan zuwa wasan kwaikwayo: Uwa ta ce wa Sadi ya kawo ruwa. Sadi ya ce yana zuwa.\n3. Haɗa: sakin layi, ɗango, 'yan wasa da: waƙa, wasan kwaikwayo, zube.\nAnswers:\n2. Misali: UWA: Sadi, kawo ruwa. SADI: Ina zuwa, Mama.\n3. sakin layi: zube; ɗango: waƙa; 'yan wasa: wasan kwaikwayo",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Rukunonin rubutaccen adabi",
+     "alt": "A tree. Written literature has three branches: prose in paragraphs, poetry in lines and verses with rhyme, and drama in speech and movement."
+    }
+   ]
+  },
+  {
+   "id": "j2-hausa-2-08",
+   "term": 2,
+   "week": 8,
+   "topic": "Rubutaccen Zube: Rijiyar Gamji",
+   "subtopic": "Written prose: a short story to read and study",
+   "minutes": 80,
+   "covers": [
+    "Ma’ana da Rukunonin Rubutaccen Adabi"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. read the story \"Rijiyar Gamji\" with understanding\n2. explain at least five words from the story\n3. name the setting, the characters, the problem and the solution\n4. state the theme (jigo) and prove it with a sentence from the story\n5. write a paragraph from the view of one character",
+   "materials": "The story below on cardboard or copied for groups, Figure 1 for the second period. This is a double period: reading first, study and writing after.",
+   "previous_knowledge": "Students know the three branches of written literature.",
+   "introduction": "Put one cup of water on the table. Say, \"A ce wannan ruwa ne kaɗai a ajinmu har gobe. Yaya za mu raba shi?\" Let two or three students answer. Do not decide who is right. The story of today asks the same question about a whole village.",
+   "presentation": "Step 1: New words. Write and explain with short sentences:\nƙafe: ruwa ya ƙare gaba ɗaya\ngadi: tsaron wani abu\ntanadi: ajiye abu domin gaba\ngobara: wutar da take ƙona gida ko daji\ndattawa: manyan gari\n\nStep 2: Reading. Read the story aloud once; then students read it in silence.\n\"Garin Gamji yana da unguwanni biyu, Gabas da Yamma, da rijiya ɗaya. A tsakiyar rani ruwan rijiya ya ragu. Mutanen Gabas suka ce rijiyar tasu ce, domin tana kusa da gidajensu. Suka sa masu gadi.\nMutanen Yamma suka fara tafiya mai nisa zuwa rafi. Talatu, 'yar Yamma, ta gaji ƙwarai. Ƙawarta Rakiya, 'yar Gabas, ta yi kuka da ta gan ta. Kowane dare Rakiya tana ba ta tulu ɗaya na ruwan gidansu.\nWata rana da dare aka ji ihu: 'Gobara! Gobara a Gabas!' Rijiya kuma ta kusa ƙafewa. Babu isasshen ruwa.\nTalatu ta tashi babanta. 'Mu taimake su,' in ji ta. Wani maƙwabcinsu ya ce, 'Su ne suka hana mu ruwa.' Babanta ya ce, 'Wuta ba ta san unguwa ba.'\nMutanen Yamma suka ɗauko ruwan da suka tanada daga rafi. Suka kafa layi, suka riƙa miƙa tuluna daga hannu zuwa hannu. Aka kashe wutar. Ba wanda ya mutu.\nDa safe dattawan Gabas suka je Yamma. Sun kasa ɗaga ido. Suka ce, 'Ku yafe mana.' Ranar nan aka cire masu gadi. Bayan wata ɗaya unguwannin biyu suka haƙa sabuwar rijiya tare.\"\n\nStep 3: Finding the facts. Students answer with the line that proves it: \"Me ya sa mutanen Gabas suka ce rijiyar tasu ce?\" \"Me Rakiya take yi kowane dare?\" \"Yaya aka kashe wutar?\" \"Me aka yi bayan wata ɗaya?\" Correct the reading of ƙ and ɗ.\nEnd of the first period.\n\nStep 4: The bones of the story. Draw Figure 1 on the board and fill it with the class. Wuri: garin Gamji. Lokaci: tsakiyar rani. 'Yan labari: Talatu, Rakiya, baban Talatu, dattawa. Matsala: an hana Yamma ruwa. Sauyi: gobara. Magani: yafiya da sabuwar rijiya.\n\nStep 5: Theme and style. Ask, \"Mene ne marubuci yake so mu gane?\" Jigo: haɗin kai da yafiya. The proof is in the words of the father: \"Wuta ba ta san unguwa ba.\" Explain that he means: trouble can come to everybody. The writer uses short sentences and real speech, so that we see the night before us.\n\nStep 6: Writing. Students choose Rakiya, Talatu or a guard and write five or six sentences with \"ni\" about the night of the fire: \"Sunana Rakiya. Daren nan ina barci sai na ji ihu ...\" Two read aloud.\n\nBoard summary:\nSuna: Rijiyar Gamji. Rukuni: zube\nWuri: garin Gamji, unguwar Gabas da unguwar Yamma\nLokaci: tsakiyar rani\n'Yan labari: Talatu, Rakiya, baban Talatu, dattawa\nMatsala: an hana mutanen Yamma ruwa.\nSauyi: gobara a Gabas; Yamma sun kawo taimako.\nMagani: neman yafiya, sabuwar rijiya tare\nJigo: haɗin kai da yafiya\nHujja: \"Wuta ba ta san unguwa ba.\"\nSababbin kalmomi:\nƙafe: ruwa ya ƙare\ntanadi: ajiye abu domin gaba\ngobara: wutar da take ƙona gida ko daji\ndattawa: manyan gari\ngadi: tsaron wani abu",
+   "evaluation": "1. A wane lokaci na shekara labarin ya faru?\n2. Me ya sa Talatu ta gaji?\n3. Yaya Rakiya ta taimaki Talatu?\n4. Me baban Talatu ya nufi da \"Wuta ba ta san unguwa ba\"?\n5. Mene ne sauyin labarin?\n6. Mene ne jigon labarin?\n7. Yi jimla da kalmar \"tanadi\".\nAnswers:\n1. A tsakiyar rani\n2. Saboda tana tafiya mai nisa zuwa rafi domin ɗebo ruwa.\n3. Tana ba ta tulu ɗaya na ruwa kowane dare.\n4. Matsala tana iya shafar kowa, saboda haka a taimaki juna.\n5. Gobara ta tashi a Gabas, mutanen Yamma suka taimaka.\n6. Haɗin kai da yafiya\n7. Misali: Mun yi tanadin hatsi domin rani.",
+   "conclusion": "Return to the cup of water. Ask again, \"Yaya za mu raba shi?\" Compare with the first answers. Let one student say which sentence of the story he or she will remember.",
+   "assignment": "1. Rubuta taƙaitaccen labarin a jimloli bakwai.\n2. In da mutanen Yamma sun ƙi taimako, yaya labarin zai ƙare? Rubuta jimloli biyar.\n3. Rubuta dokoki uku na raba ruwan rijiya cikin adalci.\nAnswers:\n3. Misali: Kowa ya bi layi. A fara da marasa lafiya da tsofaffi. A tsabtace wurin rijiya.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Ƙasusuwan labari: Rijiyar Gamji",
+     "alt": "Six rows that hold the bones of the story: place, time, characters, problem, turning point and solution, each filled in for the village of Gamji."
+    }
+   ]
+  },
+  {
+   "id": "j2-hausa-2-09",
+   "term": 2,
+   "week": 9,
+   "topic": "Adabin Baka: Waƙoƙin Baka da Kayan Kiɗa",
+   "subtopic": "Oral songs and musical instruments",
+   "minutes": 40,
+   "covers": [
+    "Ma’ana Da Rukunonin Adabin Baka"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. say what an oral song (waƙar baka) is and how it is performed\n2. name four kinds of oral songs with their occasions\n3. recognise four traditional instruments and say how each is played\n4. perform a short work song with leader and chorus",
+   "materials": "Figure 1 on the board, a real instrument if there is one, otherwise a tin and a stick.",
+   "previous_knowledge": "Students know the branches of oral literature and the parts of a written poem.",
+   "introduction": "Tap a slow beat on the desk and sing or speak one line again and again: \"Mu yi aiki tare!\" Make a movement of hoeing at each beat. Let the class join in. Ask, \"Aikin ya fi sauƙi da waƙa ko ba tare da ita ba?\" Farmers have known the answer for a long time.",
+   "presentation": "Step 1: What it is. Write: \"Waƙar baka waƙa ce da ake shiryawa da ka, ake rera ta da baki, yawanci tare da kiɗa.\" In a big performance there is a leader (jagora) who sings the verses, and a chorus ('yan amshi) who answer him. A professional singer is called makaɗi or mawaƙi. Among the famous Hausa singers of the past are Mamman Shata, Narambada and Ɗan Maraya Jos.\n\nStep 2: Kinds. Write the kinds and ask when each is heard.\nWaƙoƙin fada: ana yabon sarakuna.\nWaƙoƙin aiki: noma, daka, niƙa.\nWaƙoƙin yara: wasa a dandali da hasken wata.\nWaƙoƙin reno: uwa tana rarrashin jariri.\nWaƙoƙin jama'a: a bukukuwa, a kan ilimi, sana'a ko zaman lafiya.\n\nStep 3: Instruments. Draw Figure 1 on the board. Explain each.\nKalangu: ganga ce mai ƙugu siriri. Ana riƙe ta a hammata, ana buga ta da sanda mai lanƙwasa. Idan an matse igiyoyinta, sautinta yana hawa.\nGoge: yana da tsirkiya. Ana goga shi da baka.\nKakaki: dogon ƙaho na ƙarfe. Ana busa shi a fada.\nSarewa: ƙaramin abin busa mai ramuka.\nAsk, \"Wanne ake bugawa? Wanne ake gogawa? Waɗanne ake busawa?\" (Kalangu; goge; kakaki da sarewa.)\n\nStep 4: A work song. This song was made for this class. The leader sings the first part, all answer.\nJagora: Ga shara a filinmu!\nAmshi: Mu share, mu gyara!\nJagora: Ga ciyawa a bakin aji!\nAmshi: Mu share, mu gyara!\nJagora: Tsabta tana kawo lafiya!\nAmshi: Mu share, mu gyara!\nBeat the time with sticks. Groups add two more lines for the leader.\n\nStep 5: Comparing with a written poem. Ask, \"Waƙar baka da rubutacciyar waƙa: me ya bambanta su?\" Collect: the oral song has a chorus and music, and the singer may change words while singing; the written poem has fixed lines and verses. Both have beat and a message.\n\nBoard summary:\nWaƙar baka: ana shiryawa da ka, ana rera ta da baki, yawanci tare da kiɗa.\nJagora: mai ba da waƙa. 'Yan amshi: masu amsawa.\nIre-iren waƙoƙin baka:\nwaƙoƙin fada, waƙoƙin aiki, waƙoƙin yara, waƙoƙin reno, waƙoƙin jama'a\nKayan kiɗa:\nkalangu: ana bugawa da sanda mai lanƙwasa\ngoge: ana gogawa da baka\nkakaki: dogon ƙaho, ana busawa a fada\nsarewa: ƙaramin abin busa mai ramuka\nAmfaninsu: suna sauƙaƙa aiki, suna adana tarihi, suna ba da nishaɗi da gargaɗi.\nMisalin amshi: Mu share, mu gyara!",
+   "evaluation": "1. Mece ce waƙar baka?\n2. Mene ne aikin 'yan amshi?\n3. Wace waƙa ce uwa take yi wa jariri?\n4. Yaya ake kiɗan goge?\n5. Wane kayan kiɗa ne ake busawa a fada?\n6. Faɗi bambanci ɗaya tsakanin waƙar baka da rubutacciyar waƙa.\nAnswers:\n1. Waƙa ce da ake shiryawa da ka, ake rera ta da baki, yawanci tare da kiɗa.\n2. Suna amsa wa jagora.\n3. Waƙar reno\n4. Ana goga shi da baka.\n5. Kakaki\n6. Misali: Waƙar baka tana da amshi da kiɗa; rubutacciya tana da tsayayyun ɗangwaye da baitoci.",
+   "conclusion": "Perform the whole work song with the new lines while the class tidies its own room. Singing made the work short: that is the proof of the lesson.",
+   "assignment": "1. Ka saurari wata waƙar aiki ko ta reno a gida. Rubuta layi huɗu da lokacin da ake yin ta.\n2. Zana kalangu ko goge. Ka rubuta yadda ake kiɗansa a jimloli uku.\n3. Rubuta amshi ɗaya da layi uku na jagora a kan \"Wanke hannu\".\nAnswers:\n3. Misali: Amshi: Mu wanke hannu! Jagora: Kafin mu ci abinci! Bayan mun yi wasa! Da ruwa da sabulu!",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Kayan kiɗa huɗu",
+     "alt": "Four instruments: the drum kalangu, narrow in the middle, with a bent stick; the one-stringed fiddle goge with its bow; the long trumpet kakaki; the small flute sarewa with holes. Not to scale."
+    }
+   ]
+  },
+  {
+   "id": "j2-hausa-2-10",
+   "term": 2,
+   "week": 10,
+   "topic": "Ibada: Ma'ana da Muhimmanci",
+   "subtopic": "Worship: meaning and place in daily life",
+   "minutes": 40,
+   "covers": [
+    "Ibada"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. say what worship (ibada) means\n2. name acts of worship of Muslims and of Christians\n3. explain how the times of prayer became words for the parts of the day\n4. state three fruits of worship for life with other people",
+   "materials": "Figure 1 on the board, a drawing of the sun at five heights on cardboard.",
+   "previous_knowledge": "Students know Hausa greetings, the naming day and the festivals.",
+   "introduction": "Ask, \"Wane sauti ne kuke ji a garinku da asuba? Wane sauti kuke ji ranar Lahadi da safe?\" Students may name the call to prayer, church bells or singing. Say, \"These sounds remind people of something that is dear to them. Today we speak about it with respect.\"",
+   "presentation": "Step 1: Meaning. Write: \"Ibada ita ce bauta wa Allah ta hanyar addu'a da ayyuka nagari.\" Most Hausa people are Muslims, and there are also Hausa Christians. In all Nigeria people of different faiths live side by side. Worship is a matter of the heart, so nobody may be forced or insulted because of it.\n\nStep 2: Two religions. Draw Figure 1 on the board and read the rows. Ask for other words that students know from their own home. Add about each religion in the same way:\nMusulmi suna da ginshiƙai biyar: kalmar shahada, salla, zakka, azumi, hajji.\nKiristoci suna taruwa a coci, suna addu'a, suna karanta Littafi Mai Tsarki, suna rera waƙa, suna taimakon mabuƙata.\n\nStep 3: Prayer and the clock. The five prayers of Muslims have given Hausa words for the parts of the day. Everybody uses them, whatever the religion. Show the drawing of the sun:\nasuba: kafin fitowar rana\nazahar: bayan tsakar rana\nla'asar: da yamma, kafin faɗuwar rana\nmagariba: bayan faɗuwar rana\nisha: da dare\nPractise: \"Za mu haɗu da la'asar.\" Ask, \"Da safe ko da yamma?\" (Da yamma.)\n\nStep 4: Words of peace. Many good wishes in Hausa call on God: \"Allah ya kai mu gobe.\" \"Allah ya sauƙaƙa.\" \"Alhamdulillahi.\" Students say when they have heard them. Good manners also belong here: when others are praying, we do not shout, we do not walk in front of them, and we switch off music.\n\nStep 5: The fruits. Groups discuss: \"Me ibada take koya wa mutum game da zama da mutane?\" Collect on the board:\ngaskiya: mai ibada ba ya cutar da maƙwabcinsa\ntsabta: ana shirya jiki da wuri\ntaimako: ana ba mabuƙata\nhaƙuri da kiyaye lokaci\nEnd with one example: neighbours of two religions who greet each other on their feast days.\n\nBoard summary:\nIbada: bauta wa Allah ta hanyar addu'a da ayyuka nagari.\nGinshiƙan Musulunci biyar: kalmar shahada, salla, zakka, azumi, hajji.\nKiristoci: addu'a, karatun Littafi Mai Tsarki, waƙar yabo, taimakon mabuƙata.\nKalmomin lokaci daga salloli:\nasuba: kafin fitowar rana\nazahar: bayan tsakar rana\nla'asar: da yamma\nmagariba: bayan faɗuwar rana\nisha: da dare\nAmfanin ibada: gaskiya, tsabta, taimako, haƙuri, kiyaye lokaci.\nWurin ibada: masallaci da coci.\nLadabi: mu yi shiru idan wasu suna ibada. Kada a tilasta wa kowa, kada a zagi addinin kowa.",
+   "evaluation": "1. Mece ce ibada?\n2. Rubuta ginshiƙan Musulunci guda biyar.\n3. Rubuta abu biyu da Kiristoci suke yi a coci.\n4. Wane lokaci ne \"magariba\"?\n5. Jera su daga safe zuwa dare: isha, azahar, asuba.\n6. Yaya za ka nuna ladabi idan wasu suna ibada?\nAnswers:\n1. Bauta wa Allah ta hanyar addu'a da ayyuka nagari\n2. Kalmar shahada, salla, zakka, azumi, hajji\n3. Misali: suna addu'a, suna rera waƙa.\n4. Bayan faɗuwar rana\n5. asuba, azahar, isha\n6. Misali: Zan yi shiru, ba zan kunna kiɗa ba.",
+   "conclusion": "Ask each student to finish the sentence in the notebook: \"Zan girmama addinin wani ta hanyar ...\". Read a few aloud without names. End the term with a wish: \"Allah ya kai mu zango na gaba lafiya.\"",
+   "assignment": "1. Rubuta jimloli shida a kan \"Yadda muke zaman lafiya da mutanen wani addini\".\n2. Yi jimla da kowace kalma: asuba, la'asar, magariba.\n3. Ka tambayi wani babba abubuwa biyu da ibada ta koya masa. Rubuta su.\nAnswers:\n2. Misali: Kakana yana tashi da asuba. Mun dawo da la'asar. Magariba ta yi, mu koma gida.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Ibada a addinai biyu",
+     "alt": "A table that places two religions side by side: place of worship, day of meeting, leader, holy book and help for the poor."
+    }
+   ],
+   "care": "Read this first: Students of different religions sit in this class. Teach what people do, not whose faith is right. No student is asked to pray, to recite or to defend a religion, and nobody mocks. Let students speak for their own faith only if they want to."
+  },
+  {
+   "id": "j2-hausa-3-01",
+   "term": 3,
+   "week": 1,
+   "topic": "Ibada: Azumi, Idi da Girmama Juna",
+   "subtopic": "Worship: fasting, feast days and respect for one another",
+   "minutes": 40,
+   "covers": [
+    "Ibada"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. describe a day of fasting in the right order\n2. name the two Muslim feasts and two Christian feasts\n3. use the words buɗe baki, sahur and barka da Sallah correctly\n4. give four ways to live in peace with people of another faith",
+   "materials": "Figure 1 on the board, exercise books.",
+   "previous_knowledge": "Students know what ibada means and the words for the parts of the day.",
+   "introduction": "Write on the board: \"Yau ban ci kome ba tun asuba, amma ban yi fushi ba.\" Ask, \"Wa zai iya faɗin wannan?\" Students answer: \"Mai azumi.\" Ask what is harder, not to eat or not to be angry. Take a few opinions without judging.",
+   "presentation": "Step 1: What fasting is. Write: \"Azumi shi ne barin abinci da abin sha na wani lokaci saboda Allah.\" Muslims fast in the month of Ramadan (Ramalana). Many Christians also fast, for example in the weeks before Easter. The aim is not hunger. The aim is a clean heart, patience and thinking of those who have little.\n\nStep 2: A day in Ramadan. Draw Figure 1 on the board and read it from the top.\nSahur: ana cin abinci kafin asuba.\nAzumi: daga asuba har faɗuwar rana ba a ci, ba a sha.\nBuɗe baki: bayan faɗuwar rana ana shan ruwa, ana cin dabino da abinci. Ana kuma ce da shi \"shan ruwa\".\nSallar dare: wasu suna zuwa masallaci.\nSmall children, the sick and travellers do not have to fast. A doctor's advice is respected.\n\nStep 3: Feast days. Write in two columns with the class.\nMusulmi: Ƙaramar Sallah, bayan azumin Ramalana; Babbar Sallah, lokacin hajji, ana yanka dabba, ana raba nama.\nKiristoci: Kirsimeti, ranar 25 ga Disamba, tunawa da haihuwar Yesu; Ista, tunawa da tashinsa daga matattu.\nAt all these feasts people pray, wear clean clothes, eat together and remember the poor. Good wishes: \"Barka da Sallah!\" \"Barka da Kirsimeti!\" The answer is \"Barka dai!\"\n\nStep 4: Tashe. In many Hausa towns young people perform tashe in the evenings of Ramadan. They wear costumes, act small comic scenes, sing and go from house to house. People laugh and give them small gifts. Remind students that tashe belongs to the oral literature of the first term. Which branch? (Wasannin gargajiya.)\n\nStep 5: Living together. Read the cases; groups say what a wise person does.\nAbokinka yana azumi, kai ba ka yi. (Ba zan ci abinci a gabansa ina yi masa tsokana ba.)\nMaƙwabta suna taro a coci, hanya ta cika. (Zan yi haƙuri, in bi wata hanya.)\nWani ya yi ba'a da addinin wani a aji. (Zan ce masa ya daina, in gaya wa malami.)\nMaƙwabcinka ya kawo muku abincin Sallah ko na Kirsimeti. (Zan gode masa.)\n\nBoard summary:\nAzumi: barin abinci da abin sha na wani lokaci saboda Allah.\nRanar azumi: sahur, azumi, buɗe baki, sallar dare.\nMarasa lafiya, matafiya da ƙananan yara ba dole su yi azumi ba.\nBukukuwan Musulmi: Ƙaramar Sallah, Babbar Sallah\nBukukuwan Kiristoci: Kirsimeti, Ista\nFatan alheri: Barka da Sallah! Barka da Kirsimeti! Amsa: Barka dai!\nTashe: wasan matasa da dare a watan Ramalana.\nManufar azumi: haƙuri, tausayi da kyawawan halaye.\nZaman lafiya da mutanen wani addini:\n1. girmamawa 2. rashin ba'a 3. taimako 4. gaisuwa a ranar bikinsu",
+   "evaluation": "1. Mene ne azumi?\n2. Yaushe ake yin sahur?\n3. Yaushe ake buɗe baki?\n4. Rubuta bukukuwan Musulmi biyu da na Kiristoci biyu.\n5. Mene ne tashe?\n6. Rubuta hanyoyi biyu na zaman lafiya da mutanen wani addini.\nAnswers:\n1. Barin abinci da abin sha na wani lokaci saboda Allah\n2. Kafin asuba\n3. Bayan faɗuwar rana\n4. Ƙaramar Sallah, Babbar Sallah; Kirsimeti, Ista\n5. Wasan matasa ne da dare a watan Ramalana; suna shiga gida-gida.\n6. Misali: gaisuwa a ranar bikinsu; rashin yin ba'a",
+   "conclusion": "Let pairs greet each other for a feast of the other person's choice. Ask, \"Me ya yi kama a duk bukukuwan nan?\" Prayer, food, clean clothes, giving. What we share is larger than what divides us.",
+   "assignment": "1. Rubuta yadda ake shirya ranar biki a gidanku a jimloli takwas.\n2. Jera: buɗe baki, sahur, faɗuwar rana, asuba.\n3. Rubuta gajeriyar wasiƙar taya murna zuwa ga abokin da yake wani addini.\nAnswers:\n2. sahur, asuba, faɗuwar rana, buɗe baki",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Rana ɗaya a watan Ramalana",
+     "alt": "A line of time from top to bottom with five points: food before dawn, dawn when the fast begins, the day with work and patience, sunset with water, dates and food, and the night. Between dawn and sunset nobody eats or drinks."
+    }
+   ],
+   "care": "Read this first: Do not ask who is fasting or not, and let nobody boast or feel ashamed. Some students may not fast because of age, illness or for private reasons. Speak of Muslim and Christian feasts with the same respect."
+  },
+  {
+   "id": "j2-hausa-3-02",
+   "term": 3,
+   "week": 2,
+   "topic": "Shugabanci: A Gida da Sarautar Gargajiya",
+   "subtopic": "Leadership: in the home and in the traditional system",
+   "minutes": 40,
+   "covers": [
+    "Shugabanci"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. say what leadership (shugabanci) is\n2. describe leadership in the home\n3. put the traditional rulers in order from Sarki to mai unguwa\n4. state four duties of a traditional ruler today",
+   "materials": "Figure 1 on the board, five paper caps with the names Sarki, Hakimi, Dagaci, Mai unguwa, Mai gida.",
+   "previous_knowledge": "Students have learnt about respect for elders and about peaceful living.",
+   "introduction": "Ask six students to move a table to the other side of the room, but without speaking and without a leader. Watch the confusion. Then let them choose one person who says \"Ɗaya, biyu, uku!\" The table moves easily. Ask, \"Me ya canja?\" One voice showed the way.",
+   "presentation": "Step 1: What leadership is. Write: \"Shugabanci shi ne jagorantar mutane domin su cimma manufa tare.\" The leader is shugaba; of a girl we say, for example, \"shugabar aji\". People who follow are mabiya. Leadership begins small: in the home, at play, in the classroom.\n\nStep 2: In the home. Parents lead the home together: they plan, they give food and shelter, they teach good manners. The older child helps the younger one. Ask, \"A gidanku wa yake raba aiki?\" Accept every kind of family; a grandmother, an uncle or a mother alone can lead a home well.\n\nStep 3: The traditional ladder. Draw Figure 1 on the board and explain from the top.\nSarki: yana shugabancin masarauta.\nHakimi: yana kula da gunduma.\nDagaci: yana kula da ƙauye ko gari.\nMai unguwa: yana kula da unguwa.\nMai gida: yana kula da iyalinsa.\nA small matter starts at the bottom. If mai unguwa cannot settle it, he takes it to dagaci, and so on. In some places the names or the order differ a little.\n\nStep 4: The court. The Sarki does not work alone. Councillors carry titles, for example Waziri, Galadima, Madaki and Ciroma. They advise him and lead some of the work. Women have also held power: Sarauniya Amina of Zazzau is remembered in history as a brave leader.\n\nStep 5: Work today. Traditional rulers do not make the laws of the country; government does that. Collect their work:\nsulhu tsakanin mutane\nkiyaye zaman lafiya\nadana al'ada\nwayar da kan jama'a, misali a kan rigakafi da makaranta\nba wa gwamnati shawara\n\nStep 6: Role play. Five students wear the caps and stand in order. A sixth brings a case: \"Akuyar maƙwabcina ta cinye shukata.\" The class follows the way of the case. Mai unguwa hears both sides and asks questions before he speaks. The class judges: \"Shin ya saurari ɓangarorin biyu?\"\n\nBoard summary:\nShugabanci: jagorantar mutane domin su cimma manufa tare.\nShugaba yana jagora; mabiya suna taimaka masa.\nMatakan sarautar gargajiya:\n1. Sarki: masarauta\n2. Hakimi: gunduma\n3. Dagaci: ƙauye ko gari\n4. Mai unguwa: unguwa\n5. Mai gida: iyali\nWasu sarautun fada: Waziri, Galadima, Madaki, Ciroma.\nAikin sarakuna a yau: sulhu, zaman lafiya, adana al'ada, wayar da kai, shawara ga gwamnati.\nMai sulhu yana sauraron ɓangarori biyu kafin ya yanke magana.\nSarauniya Amina ta Zazzau tana cikin shugabannin da tarihi yake tunawa.\nA gida iyaye suna jagorantar iyali tare.",
+   "evaluation": "1. Mene ne shugabanci?\n2. Wa yake kula da gunduma?\n3. Jera su daga sama zuwa ƙasa: Dagaci, Sarki, Mai unguwa, Hakimi.\n4. Rubuta sarautun fada biyu.\n5. Rubuta ayyukan sarakuna uku a yau.\n6. Me ya kamata mai sulhu ya yi kafin ya yanke magana?\nAnswers:\n1. Jagorantar mutane domin su cimma manufa tare\n2. Hakimi\n3. Sarki, Hakimi, Dagaci, Mai unguwa\n4. Kowane biyu: Waziri, Galadima, Madaki, Ciroma\n5. Kowane uku: sulhu, zaman lafiya, adana al'ada, wayar da kai, shawara ga gwamnati\n6. Ya saurari ɓangarori biyu.",
+   "conclusion": "Mix the caps and let the class put the wearers in order again without talking. End with the thought that the highest person in the ladder needs the trust of the lowest.",
+   "assignment": "1. Rubuta sunan sarautar da ake wa shugaban garinku ko unguwarku, da aikinsa a jimloli huɗu.\n2. Zana matakan sarauta kamar yadda suke a Figure 1.\n3. An yi faɗa a kan layin ruwa. Rubuta zance na layi shida tsakanin mai unguwa da mutum biyu.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Matakan sarautar gargajiya",
+     "alt": "Five boxes under one another that grow wider: Sarki of the emirate, Hakimi of the district, Dagaci of the village or town, Mai unguwa of the ward, Mai gida of the family."
+    }
+   ]
+  },
+  {
+   "id": "j2-hausa-3-03",
+   "term": 3,
+   "week": 3,
+   "topic": "Shugabanci: Shugabancin Zamani",
+   "subtopic": "Leadership: modern government",
+   "minutes": 40,
+   "covers": [
+    "Shugabanci"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. name the three levels of government in Nigeria and the leader of each\n2. name the three arms of government and their work\n3. compare traditional and modern leadership\n4. explain what a citizen does for good government",
+   "materials": "Figure 1 on the board, slips of paper with public tasks.",
+   "previous_knowledge": "Students know the traditional rulers and their work.",
+   "introduction": "Ask, \"Idan hanyar gaban makarantarmu ta lalace, wa za mu gaya wa? Idan ana so a yi sabuwar doka ga ƙasa duka, wa yake yin ta?\" Students name many people. Say, \"Government is a big house with many rooms. Today we learn which door to knock at.\"",
+   "presentation": "Step 1: Three levels. Draw Figure 1 on the board and read:\nGwamnatin Tarayya: ƙasa duka. Shugaban Ƙasa ne yake jagorantar ta.\nGwamnatin Jiha: jiha ɗaya. Gwamna ne yake jagorantar ta. Najeriya tana da jihohi 36 da Babban Birnin Tarayya, Abuja.\nƘaramar Hukuma: ita ta fi kusa da jama'a. Shugaban Ƙaramar Hukuma ne yake jagorantar ta, tare da kansiloli.\n\nStep 2: Three arms. Write:\nMajalisa: tana yin dokoki.\nƁangaren zartarwa: yana aiwatar da dokoki.\nƁangaren shari'a: yana fassara doka, yana yanke hukunci a kotu.\nAsk, \"Me ya sa ba a ba mutum ɗaya duka uku?\" (Domin kada ya yi amfani da iko yadda ya ga dama.)\n\nStep 3: Which door. Read the tasks from the slips; students answer with the level that is most often in charge.\nKula da sojojin ƙasa. (Tarayya)\nKasuwar unguwa da shara. (Ƙaramar hukuma)\nYawancin makarantun sakandare na gwamnati. (Jiha)\nBuga kuɗin ƙasa. (Tarayya)\nSome work is shared, for example hospitals and roads.\n\nStep 4: Old and new. Compare with the class in two columns:\nSarauta: yawanci daga gidan sarauta; dogon lokaci; al'ada.\nZamani: ta hanyar zaɓe; wa'adi ayyananne; tsarin mulki da doka.\nBoth should serve the people. In daily life they work together, for example when children are vaccinated.\n\nStep 5: The citizen. A person of 18 years or more may register and vote. But everybody has duties already today: obey the law, look after public things, tell the truth, ask politely for what is right. Students finish: \"A matsayina na ɗalibi, zan taimaka wa shugabanci nagari ta hanyar ...\" Say clearly that we do not sell a vote, and that in class we do not campaign for any party.\n\nBoard summary:\nMatakan gwamnati uku:\n1. Gwamnatin Tarayya: Shugaban Ƙasa\n2. Gwamnatin Jiha: Gwamna\n3. Ƙaramar Hukuma: Shugaban Ƙaramar Hukuma\nƁangarorin gwamnati uku:\n1. Majalisa: yin doka\n2. Zartarwa: aiwatar da doka\n3. Shari'a: fassara doka da yanke hukunci\nNajeriya: jihohi 36 da Babban Birnin Tarayya, Abuja.\nBambanci: sarauta tana bin al'ada; shugabancin zamani yana bin zaɓe da tsarin mulki.\nMai shekara 18 ko fiye yana iya kaɗa ƙuri'a.\nAikin ɗan ƙasa: bin doka, kula da kayan jama'a, faɗin gaskiya, zaɓe ba tare da karɓar kuɗi ba.",
+   "evaluation": "1. Rubuta matakan gwamnati uku.\n2. Wa yake jagorantar jiha?\n3. Wane ɓangare ne yake yin dokoki?\n4. Mene ne aikin ɓangaren shari'a?\n5. Faɗi bambanci ɗaya tsakanin sarauta da shugabancin zamani.\n6. Shekara nawa ake buƙata kafin a kaɗa ƙuri'a?\nAnswers:\n1. Tarayya, jiha, ƙaramar hukuma\n2. Gwamna\n3. Majalisa\n4. Fassara doka da yanke hukunci a kotu\n5. Misali: Ana zaɓen shugaban zamani; sarki yawanci yana fitowa daga gidan sarauta.\n6. Shekara 18 ko fiye",
+   "conclusion": "Say a task, and let the class show one, two or three fingers for local, state or federal government. Return to the broken road of the introduction: who is asked first? The class agrees on one polite sentence.",
+   "assignment": "1. Zana tebur mai matakai uku na gwamnati, shugabanninsu da aiki ɗaya na kowane.\n2. Rubuta sunan ƙaramar hukumarku, jiharku da babban birnin jiharku.\n3. Rubuta jimloli biyar: \"In da ni ne shugaban ƙaramar hukuma ...\".",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Matakan gwamnati uku",
+     "alt": "A table with three levels of government: federal for the whole country under the President, state under the Governor (Abuja has a minister), local government under its chairman."
+    }
+   ]
+  },
+  {
+   "id": "j2-hausa-3-04",
+   "term": 3,
+   "week": 4,
+   "topic": "Shugaba Nagari: Zaɓen Shugaban Aji",
+   "subtopic": "The good leader: we elect a class captain",
+   "minutes": 80,
+   "covers": [
+    "Shugabanci"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. name six qualities of a good leader\n2. tell a good leader from a bad one in a short case\n3. write and give a campaign speech of five sentences\n4. hold a fair and secret class election\n5. count the votes and read the result from a chart",
+   "materials": "Figure 1 on the board, a carton with a slit as ballot box, small equal pieces of paper, a list of the class. This is a double period: the good leader first, the election after.",
+   "previous_knowledge": "Students know leadership in the home, in tradition and in government.",
+   "introduction": "Write the sentence: \"Shugaba kamar fitila yake.\" Ask, \"Ta wace hanya?\" Students explain: it gives light, it stands in front, it burns for others. Ask, \"Fitila marar mai fa?\" (Ba ta da amfani.) Then ask what the oil of a leader is.",
+   "presentation": "Step 1: Qualities. Collect in pairs, then write the best:\ngaskiya: yana faɗin abin da yake, yana cika alkawari\nadalci: ba ya nuna bambanci\nhaƙuri: yana sauraro, ba ya saurin fushi\njarumta: yana kare mai rauni\nhimma: yana fara aiki da kansa\ntawali'u: yana karɓar kuskurensa\n\nStep 2: Two captains. Read:\n\"Kabiru shugaban aji ne. Yakan rubuta sunayen masu surutu, amma ba ya rubuta sunan abokansa. Idan za a yi shara, yana zaune yana ba da umarni.\"\n\"Ngozi ma shugabar aji ce. Tana ɗaukar tsintsiya da farko. Rannan ta manta da rajista. Ta ce wa malami, 'Laifina ne.'\"\nAsk, \"Wane hali ne Kabiru ya rasa?\" (Adalci, himma.) \"Me Ngozi ta nuna?\" (Himma, gaskiya, tawali'u.) Point out that a leader may be a boy or a girl.\n\nStep 3: The speech. Give the frame. Students write their own speech in five sentences:\nGaisuwa: \"'Yan'uwana ɗalibai, barkanku da yau.\"\nSuna da niyya: \"Sunana ... Ina neman ku zaɓe ni shugaban aji.\"\nMatsala: \"Na lura cewa ...\"\nAlkawari: \"Idan kun zaɓe ni, zan ...\"\nGodiya: \"Na gode da sauraronku.\"\nA promise must be possible: not \"Zan rage lokacin darasi\", but \"Zan kawo jadawalin shara.\"\nEnd of the first period.\n\nStep 4: Candidates. Three or four volunteers give their speeches. The class asks each one question. Rules: \"Ba zagi. Ba kyauta. Ba tsoratarwa.\"\n\nStep 5: Voting. Explain each step with its word:\nƙuri'a: each student gets one paper\nsirri: he or she writes one name alone, folds the paper\nakwatin zaɓe: the paper goes into the carton\nƙidaya: two students count aloud, all watch\nDraw Figure 1 on the board as an example of a result. A class of 40 voted: Hauwa 17, Sani 14, Ngozi 8, one paper was spoiled. Check: 17 + 14 + 8 + 1 = 40. Hauwa won with three votes more than Sani. Then draw the chart of your own class.\n\nStep 6: After the election. The winner says thank you and asks the others to help. The losers shake hands with the winner: \"Na taya ka murna\" or \"Na taya ki murna\". Say that a leader is chosen to serve everybody, also those who voted for another.\n\nBoard summary:\nHalayen shugaba nagari: gaskiya, adalci, haƙuri, jarumta, himma, tawali'u.\nHalayen mummunan shugaba: son kai, ƙarya, nuna bambanci, fushi.\nMatakan zaɓe na adalci:\n1. 'Yan takara suna yin jawabi.\n2. Kowa yana da ƙuri'a ɗaya.\n3. Ana zaɓe a asirce.\n4. Ana ƙidaya a gaban kowa.\n5. Ana sanar da sakamako.\nWanda ya ci zaɓe yana yi wa kowa aiki.\nWanda bai ci ba yana taya shi murna.\nMisali: 17 + 14 + 8 + 1 = 40. Hauwa ta ci da ƙuri'a 17.",
+   "evaluation": "1. Rubuta halaye huɗu na shugaba nagari.\n2. Mene ne adalci?\n3. Me ya sa ake zaɓe a asirce?\n4. Ƙuri'a nawa ne kowane ɗalibi yake da ita?\n5. A Figure 1, da ƙuri'a nawa Hauwa ta fi Ngozi?\n6. Gyara alkawarin nan ya zama mai yiwuwa: \"Zan hana jarrabawa.\"\nAnswers:\n1. Kowane huɗu: gaskiya, adalci, haƙuri, jarumta, himma, tawali'u\n2. Rashin nuna bambanci tsakanin mutane\n3. Domin kowa ya zaɓi wanda yake so ba tare da tsoro ba.\n4. Ɗaya\n5. 17 − 8 = 9\n6. Misali: Zan shirya karatun rukuni kafin jarrabawa.",
+   "conclusion": "Ask, \"Mene ne man fitilar shugaba?\" Let every student name one quality that he or she will practise this week, also without an office.",
+   "assignment": "1. Rubuta sakin layi ɗaya a kan wani shugaba nagari da ka sani a gida ko a unguwa. Kada ka rubuta game da 'yan siyasa.\n2. An yi zaɓe a aji mai ɗalibai 36: Tijjani 15, Rahila 19, sauran takardu sun lalace. Takarda nawa ta lalace? Wa ya ci?\n3. Rubuta dokoki uku ga shugaban aji.\nAnswers:\n2. 36 − (15 + 19) = 2 takardu; Rahila ta ci.\n3. Misali: Ya zo da wuri. Ya yi adalci. Ya nemi shawara.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Sakamakon zaɓen shugaban aji",
+     "alt": "A bar chart of 40 votes: Hauwa 17, Sani 14, Ngozi 8, and one spoiled paper."
+    }
+   ]
+  },
+  {
+   "id": "j2-hausa-3-05",
+   "term": 3,
+   "week": 5,
+   "topic": "Hanyoyin Samar da Arziki: Noma da Kiwo",
+   "subtopic": "Ways to wealth: farming and keeping animals",
+   "minutes": 40,
+   "covers": [
+    "Hanyoyin Samar Da Arziki"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. say what wealth (arziki) and work (sana'a) mean\n2. put the work of the farming year in order\n3. name five animals that people keep and the use of each\n4. explain how a farmer earns more from the same harvest",
+   "materials": "Figure 1 on the board, seeds of guinea corn, groundnuts and beans.",
+   "previous_knowledge": "Students know the festivals after harvest and the words for tools from daily life.",
+   "introduction": "Put three groundnuts on the table. Ask, \"Nawa ne wannan?\" Then say, \"Idan na ci su, sun ƙare. Idan na shuka su fa?\" Students calculate that one plant gives many pods. \"Here is the first secret of wealth: not everything is eaten today.\"",
+   "presentation": "Step 1: Meaning. Write: \"Arziki shi ne kuɗi, abinci, dabbobi da duk abin da yake taimaka wa rayuwa.\" and \"Sana'a aiki ne da mutum yake yi domin ya sami abin rayuwa.\" Honest work brings clean earnings and respect. Theft and begging without need are no trade.\n\nStep 2: The farming year. Draw Figure 1 on the board. In the north the rains come for some months only, so every work has its time.\nShare gona: kafin damina ta faɗi.\nShuka: bayan ruwan farko.\nNoma: cire ciyawa da fartanya.\nGirbi: a kaka, idan amfani ya nuna.\nAjiya: a rumbu ko a buhu, a busasshen wuri.\nTell that near rivers and dams people also farm in the dry season. This is called noman rani.\n\nStep 3: Keeping animals. Fill a table with the class:\nshanu: nono, nama, fata, taki\ntumaki da awaki: nama, fata, ajiyar kuɗi\nkaji: ƙwai, nama\njakuna da raƙuma: ɗaukar kaya\nkifi a tafki: abinci da kuɗi\nPoint out that farmer and herder need each other: the animals eat the stalks (kara) after the harvest, and their dung feeds the field. Where the paths and the times are agreed, there is peace.\n\nStep 4: More from the same harvest. Follow a sack of groundnuts:\ngyaɗa a buhu: ana sayar da ita kai tsaye.\ngyaɗa an niƙa ta, an matse ta: man gyaɗa.\nabin da ya rage: ƙuli-ƙuli.\nAsk, \"Me ya sa mai yin man gyaɗa yake samun ƙari?\" (Ya ƙara aikin hannunsa.) Pairs do the same for milk (nono, kindirmo, man shanu) and tomatoes (busasshen tumatir).\n\nStep 5: Speaking. Each student chooses a role: manomi, makiyayi, mai kiwon kaji, masunci. In four sentences the student tells what he or she does, when, with which tool and what is sold. The class asks one question.\n\nBoard summary:\nArziki: kuɗi, abinci, dabbobi da duk abin da yake taimaka wa rayuwa.\nSana'a: aikin da mutum yake yi domin ya sami abin rayuwa.\nAikin gona a shekara:\n1. share gona\n2. shuka\n3. noma\n4. girbi\n5. ajiya\nNoman rani: noma a lokacin rani da ruwan kogi ko dam.\nKiwo: shanu, tumaki, awaki, kaji, kifi\nManomi da makiyayi: kara abincin dabbobi ne, taki abincin gona ne.\nƘara daraja: gyaɗa, man gyaɗa, ƙuli-ƙuli.\nAna samun kuɗi fiye idan an ƙara wa amfani aikin hannu.",
+   "evaluation": "1. Mece ce sana'a?\n2. Jera: girbi, shuka, share gona, noma.\n3. Mene ne noman rani?\n4. Rubuta amfanin shanu uku.\n5. Yaya manomi da makiyayi suke taimakon juna?\n6. Me ake samu daga gyaɗa bayan an niƙa ta, an matse ta?\nAnswers:\n1. Aiki ne da mutum yake yi domin ya sami abin rayuwa.\n2. share gona, shuka, noma, girbi\n3. Noma ne a lokacin rani da ruwan kogi ko dam.\n4. Kowane uku: nono, nama, fata, taki\n5. Dabbobi suna cin kara bayan girbi, takinsu yana ciyar da gona.\n6. Man gyaɗa da ƙuli-ƙuli",
+   "conclusion": "Ask, \"Wane aiki ne ake yi a gonaki a wannan watan?\" Collect the seeds again and give them to a student who will plant them. Seeds that were treated with chemicals are never eaten. Everybody washes the hands.",
+   "assignment": "1. Rubuta insha'i na jimloli goma: \"Rana ɗaya a gona\" ko \"Rana ɗaya da makiyayi\".\n2. Zana matakai biyar na aikin gona da sunayensu.\n3. Rubuta abu biyu da ake iya yi da kowane: masara, nono, auduga.\nAnswers:\n3. Misali: masara: tuwo, kunu; nono: kindirmo, man shanu; auduga: zare, yadi",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Aikin gona a shekara",
+     "alt": "A ring of five boxes with arrows: 1 clearing the field, 2 sowing, 3 weeding, 4 harvest, 5 storing, and then clearing again."
+    }
+   ]
+  },
+  {
+   "id": "j2-hausa-3-06",
+   "term": 3,
+   "week": 6,
+   "topic": "Hanyoyin Samar da Arziki: Ciniki",
+   "subtopic": "Ways to wealth: trade, capital, profit and loss",
+   "minutes": 40,
+   "covers": [
+    "Hanyoyin Samar Da Arziki"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. explain jari, riba and faɗuwa\n2. calculate profit or loss in a small trade\n3. hold a polite bargaining talk in Hausa\n4. name four rules of honest trade",
+   "materials": "Figure 1 on the board, five things from the class with price labels, paper money made by students.",
+   "previous_knowledge": "Students know the market from JSS 1 and the work of the farmer.",
+   "introduction": "Say, \"Ladi ta sayi lemo na naira dubu goma sha biyu. Ta sayar da su naira dubu goma sha shida. Tana murna: 'Na sami riba dubu huɗu!' Amma ta manta da wani abu.\" Let students guess what she has forgotten. (Kuɗin mota.) The answer comes in Step 2.",
+   "presentation": "Step 1: Words of trade. Write and explain:\nciniki: saye da sayarwa\njari: kuɗi ko kaya da ake fara sana'a da su\nkuɗin saye: abin da aka biya domin kaya\nkuɗin sayarwa: abin da aka karɓa daga masu saya\nriba: abin da ya rage bayan an cire duk kuɗin da aka kashe\nfaɗuwa: idan kuɗin da aka kashe ya fi kuɗin sayarwa\n\nStep 2: Profit. Draw Figure 1 on the board. Work with the class:\nKuɗin saye: naira 12,000\nKuɗin mota: naira 1,500\nDuk kuɗin da aka kashe: 12,000 + 1,500 = 13,500\nKuɗin sayarwa: 100 × 160 = 16,000\nRiba: 16,000 − 13,500 = 2,500\nSo the profit is naira dubu biyu da ɗari biyar, not dubu huɗu.\n\nStep 3: Loss. Students calculate alone: Sani ya sayi tumatir na naira 9,000. Ya biya kuɗin mota naira 1,000. Wasu tumatir sun lalace, ya sayar da sauran naira 8,500.\n(9,000 + 1,000 = 10,000; 10,000 − 8,500 = 1,500. Faɗuwar naira 1,500.)\nAsk, \"Me Sani zai iya yi gobe?\" (Ya sayi kaɗan; ya sayar da wuri; ya busar da saura.)\n\nStep 4: Bargaining. Read with a student, then pairs act with the things of the class:\nMAI SAYE: Sannu da kasuwa. Nawa ne hular nan?\nMAI SAYARWA: Yauwa, sannu. Dubu uku ne.\nMAI SAYE: Ta yi tsada. Zan biya dubu biyu.\nMAI SAYARWA: Albarka. Ka ƙara kaɗan.\nMAI SAYE: To, dubu biyu da ɗari biyar.\nMAI SAYARWA: Na sallama. Allah ya sa albarka.\nExplain: with \"Albarka\" the seller politely refuses the price; \"Na sallama\" means that he agrees.\n\nStep 5: Honest trade. Groups say why each is wrong: ɓoye kayan da suka lalace; rage awo; ƙarya game da farashi; tara kaya domin su yi tsada. Turn them into good rules: \"Zan nuna aibin kaya.\" \"Zan cika awo.\"\n\nBoard summary:\nCiniki: saye da sayarwa.\nJari: kuɗi ko kaya da ake fara sana'a da su.\nRiba = kuɗin sayarwa − duk kuɗin da aka kashe\nFaɗuwa: idan kuɗin da aka kashe ya fi kuɗin sayarwa.\nMisali:\nkuɗin saye 12,000 + kuɗin mota 1,500 = 13,500\nkuɗin sayarwa 16,000\nriba 16,000 − 13,500 = 2,500\nMaganar ciniki: Nawa ne? Ta yi tsada. Albarka. Na sallama.\nDokokin ciniki: gaskiya, cika awo, nuna aibin kaya, cika alkawari.\nƊan kasuwa mai hikima yana rubuta duk kuɗin da ya kashe.",
+   "evaluation": "1. Mene ne jari?\n2. Mene ne bambancin riba da faɗuwa?\n3. Hauwa ta kashe naira 7,000, ta sayar da kaya naira 9,200. Nawa ne ribarta?\n4. Musa ya kashe naira 5,500, ya sayar naira 5,000. Riba ko faɗuwa? Nawa?\n5. Me ake nufi da \"Na sallama\"?\n6. Rubuta dokoki biyu na ciniki mai gaskiya.\nAnswers:\n1. Kuɗi ko kaya da ake fara sana'a da su\n2. Riba ƙari ne bayan an cire abin da aka kashe; faɗuwa rashi ne.\n3. 9,200 − 7,000 = naira 2,200\n4. Faɗuwa: 5,500 − 5,000 = naira 500\n5. Na yarda da farashin.\n6. Misali: a cika awo; a nuna aibin kaya",
+   "conclusion": "Go back to Ladi: what should she write in her book every day? (Kuɗin saye, kuɗin mota, kuɗin sayarwa.) A trader who writes knows whether the business grows. Collect the things and the paper money.",
+   "assignment": "1. Ka tambayi wani ɗan kasuwa ko 'yar kasuwa: Yaya ka sami jari? Mece ce babbar matsalar kasuwanci? Rubuta amsoshin.\n2. Lissafi: an sayi ƙwai na naira 6,000, kuɗin mota 500, an sayar naira 7,800. Nawa ne riba?\n3. Rubuta zancen ciniki na layi shida a kan takalma.\nAnswers:\n2. 7,800 − (6,000 + 500) = naira 1,300",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Kuɗin saye, kuɗin mota da riba",
+     "alt": "Two columns of the same height. Left: cost of the goods 12,000, transport 1,500 and profit 2,500, one above the other. Right: money from sales 16,000, that is 100 times 160."
+    }
+   ]
+  },
+  {
+   "id": "j2-hausa-3-07",
+   "term": 3,
+   "week": 7,
+   "topic": "Hanyoyin Samar da Arziki: Aikin Hannu, Aikin Albashi da Shirin Sana'a",
+   "subtopic": "Ways to wealth: skills, salaries and a plan for a small business",
+   "minutes": 80,
+   "covers": [
+    "Hanyoyin Samar Da Arziki"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. name three groups of work and give examples of each\n2. match a worker with his or her work\n3. explain why education helps every kind of work\n4. plan the money of a small project with a table\n5. present the plan to the class in Hausa",
+   "materials": "Figure 1 on the board, paper and rulers, a calculator if there is one. This is a double period: kinds of work first, the plan after.",
+   "previous_knowledge": "Students can work out profit and loss.",
+   "introduction": "Act a job without words, for example sewing, writing on a board, listening to a heart, repairing a phone. Students shout the worker: \"Maɗinki!\" \"Malami!\" \"Likita!\" \"Mai gyaran waya!\" Write each name as it comes. Ask, \"Wanne ne yake karɓar albashi a kowane wata?\"",
+   "presentation": "Step 1: Three groups. Write and let students sort the names of the introduction:\nAikin hannu: mutum yana amfani da gwanintarsa. Misali: ɗinki, kafinta, gyaran mota, gyaran gashi.\nAikin albashi: mutum yana aiki a wani wuri, ana biyan sa kowane wata. Misali: malami, ma'aikaciyar jinya, ɗan sanda, akawu.\nSana'o'in zamani: gyaran waya, ɗaukar hoto, zane da kwamfuta, sayar da kaya ta waya.\nThe old Hausa crafts, such as dyeing and leather work, come in JSS 3.\n\nStep 2: Who does what. Call the work, students name the worker: gina gida (magini), kula da marasa lafiya a asibiti (ma'aikaciyar jinya ko likita), tuƙa mota (direba), gyaran famfo (mai gyaran famfo), rubuta labarai (ɗan jarida). Ask, \"Shin mace tana iya zama kafinta? Namiji yana iya zama ma'aikacin jinya?\" Yes: skill has no gender.\n\nStep 3: School and work. Discuss: \"Me lissafi yake yi wa maɗinki?\" (Awo.) \"Me karatu yake yi wa mai magani?\" (Karanta umarni.) Say that children learn a skill after school and on Saturdays, under the eyes of parents, but school comes first. Nobody of their age should sell on a busy road.\nEnd of the first period.\n\nStep 4: The project. The class will sell zoɓo drink on the open day of the school. Draw Figure 1 on the board and fill it together.\nGanyen zoɓo: naira 1,500\nSukari: naira 2,000\nRuwa da ƙanƙara: naira 1,000\nKofuna: naira 1,500\nJimla: 1,500 + 2,000 + 1,000 + 1,500 = naira 6,000\nSayarwa: kofi 30 x naira 300 = naira 9,000\nRiba: 9,000 − 6,000 = naira 3,000\nThe prices are examples; use those of your own market. Add the rules of health: clean water, clean hands, a covered pot.\n\nStep 5: Own plans. Groups of five choose a project: gasasshiyar gyaɗa, katunan gaisuwa, lambun kayan lambu, gyaran littattafai. They make a table: abin da ake buƙata, kuɗi, farashi, riba, wa zai yi me. Go round and check the sums.\n\nStep 6: Presenting. Two groups present in four sentences: \"Sunan sana'armu ... Muna buƙatar ... Za mu sayar da ... Ribar za ta zama ...\" The class asks, \"Idan ba a sayi duka ba, me za ku yi?\" Discuss the use of profit: a part to save, a part for new goods, a part to help somebody.\n\nBoard summary:\nHanyoyin samar da arziki:\n1. noma da kiwo\n2. ciniki\n3. aikin hannu: ɗinki, kafinta, gyaran mota\n4. aikin albashi: malami, likita, ma'aikaciyar jinya\n5. sana'o'in zamani: gyaran waya, zane da kwamfuta\nShirin sana'a: me za mu sayar? me muke buƙata? nawa za mu kashe? nawa za mu samu?\nMisali: kashewa 6,000; samu 30 × 300 = 9,000; riba 3,000\nAmfani da riba: ajiya, sababbin kaya, taimako.\nIlimi yana taimaka wa kowace sana'a.\nMu gama makaranta tukuna, sannan mu nemi aiki.",
+   "evaluation": "1. Rubuta aikin albashi biyu da aikin hannu biyu.\n2. Mene ne albashi?\n3. Me ake kira mutumin da yake gina gida?\n4. Yaya lissafi yake taimakon maɗinki?\n5. An sayar da kofi 25 kawai, kowane naira 300. An kashe naira 6,000. Nawa ne riba?\n6. Rubuta hanyoyi biyu na amfani da riba.\nAnswers:\n1. Misali: malami, akawu; ɗinki, kafinta\n2. Kuɗin da ake biyan ma'aikaci, yawanci kowane wata\n3. Magini\n4. Yana taimaka masa wajen auna yadi da lissafin kuɗi.\n5. 25 × 300 = 7,500; 7,500 − 6,000 = naira 1,500\n6. Misali: ajiya da sayen sababbin kaya",
+   "conclusion": "Let some students say, \"Idan na girma ina so in zama ... saboda ...\". All honest work deserves respect, with a pen or with a hammer. Keep the plans; the best one can be used on the real open day.",
+   "assignment": "1. Rubuta jimloli takwas: \"Aikin da nake so in yi idan na girma\".\n2. Ka tambayi mutum biyu yadda suka koyi aikinsu. Rubuta shekarun da suka ɗauka.\n3. Yi teburin kuɗi na sayar da katuna 20, kowane naira 200, idan takarda da launi sun ci naira 2,500.\nAnswers:\n3. 20 × 200 = 4,000; 4,000 − 2,500 = naira 1,500 riba",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Teburin kuɗin sana'ar zoɓo",
+     "alt": "A table of money in naira: zoɓo leaves 1,500, sugar 2,000, water and ice 1,000, cups 1,500, total cost 6,000; sales of 30 cups at 300 are 9,000; profit 3,000."
+    }
+   ]
+  },
+  {
+   "id": "j2-hausa-3-08",
+   "term": 3,
+   "week": 8,
+   "topic": "Rubutacciyar Waƙa: Manomi",
+   "subtopic": "Written poetry: The farmer",
+   "minutes": 40,
+   "covers": [
+    "Ma’ana da Rukunonin Rubutaccen Adabi"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. read the poem \"Manomi\" with a steady beat\n2. describe its form: verses, lines and end rhymes\n3. explain the theme and the feeling of the poet\n4. find an example of mutuntarwa in the poem\n5. add a verse of four lines with one rhyme",
+   "materials": "The poem on the board, Figure 1.",
+   "previous_knowledge": "Students know the farming year, and from JSS 1 the words ɗango, baiti, amsa-amo and kamance.",
+   "introduction": "Ask, \"Tuwon da kuka ci jiya: ta hannun su wa ya bi kafin ya isa bakinku?\" Go backwards with the class: uwa, mai niƙa, 'yar kasuwa, direba, manomi. The last hand is the first one. The poem of today, written for this class, thanks that hand.",
+   "presentation": "Step 1: Hearing. Read the poem twice. The first time students close their eyes.\nMANOMI\nDamina ta kawo ruwa,\nManomi ya fita shukawa,\nYana aiki ba tsayawa,\nDomin ya yaƙi yunwa.\n\nYa shuka gero da masara,\nYa cire ciyawa, ya gyara,\nYana aiki da basira,\nDa kaka ya yanka, ya tara.\n\nMu gode masa dukanmu,\nShi ne yake ciyar da mu,\nKada mu raina gonarmu,\nNoma ƙarfin ƙasarmu.\n\nStep 2: Words. Explain: basira (hikima da tunani), kaka (lokacin girbi), raina (rashin ganin darajar abu). Students use one of them in a sentence.\n\nStep 3: Form. Draw Figure 1 on the board. Ask, \"Baiti nawa?\" (Uku.) \"Ɗango nawa a kowane baiti?\" (Huɗu.) So it is called 'yar huɗu. Look at the ends of the lines:\nBaiti na 1: ruwa, shukawa, tsayawa, yunwa: -wa\nBaiti na 2: masara, gyara, basira, tara: -ra\nBaiti na 3: dukanmu, da mu, gonarmu, ƙasarmu: -mu\nEvery verse has its own rhyme.\n\nStep 4: Meaning and feeling. Ask, \"Me baiti na farko yake faɗa?\" (Lokacin shuka.) \"Na biyu?\" (Aikin gona har girbi.) \"Na uku?\" (Godiya da gargaɗi.) Jigo: muhimmancin noma da girmama manomi. The feeling is thanks.\nLook at the line \"Domin ya yaƙi yunwa.\" Can one fight hunger with a sword? The poet speaks of hunger as if it were an enemy, a person. This is called mutuntarwa. Students find another example for themselves, for instance \"Rana ta yi murmushi.\"\n\nStep 5: Writing and reciting. Choose with the class a new topic, \"Malami\" or \"Uwa\", and a rhyme that is easy, for example -ta or -na. Collect ten words with this ending first. Pairs write four lines. Three groups recite \"Manomi\", one verse each, and use their arms to show sowing, weeding and thanking.\n\nBoard summary:\nSuna: Manomi. Rukuni: rubutacciyar waƙa\nTsari: baiti uku, kowane ɗango huɗu ('yar huɗu)\nAmsa-amo:\nbaiti na 1: -wa (ruwa, yunwa)\nbaiti na 2: -ra (masara, tara)\nbaiti na 3: -mu (gonarmu, ƙasarmu)\nJigo: muhimmancin noma da girmama manomi\nKalmomi: basira: hikima; kaka: lokacin girbi; raina: rashin ganin darajar abu\nSalo:\nkamance: ana amfani da \"kamar\"\nmutuntarwa: ana magana da abu kamar mutum ne\nMisalin mutuntarwa: Domin ya yaƙi yunwa.\nDarasi: Mu gode wa manomi, kada mu raina noma.\n'Yar huɗu: kowane baiti yana da ɗango huɗu.",
+   "evaluation": "1. Ɗango nawa ne a waƙar \"Manomi\" gaba ɗaya?\n2. Mene ne amsa-amon baiti na biyu?\n3. Mene ne jigon waƙar?\n4. Me ake nufi da \"mutuntarwa\"?\n5. Wane lokaci ne \"kaka\"?\n6. Me mawaƙi yake umartar mu a baiti na uku?\nAnswers:\n1. 3 × 4 = 12\n2. -ra\n3. Muhimmancin noma da girmama manomi\n4. Yin magana da abu kamar mutum ne\n5. Lokacin girbi\n6. Mu gode wa manomi, kada mu raina gonarmu.",
+   "conclusion": "Let two pairs read their own verses. The class names the rhyme. Close with the whole poem in one voice, softly at the beginning, strongly at the last line.",
+   "assignment": "1. Ka haddace baiti biyu na waƙar.\n2. Rubuta waƙar a matsayin labari na jimloli shida, ba tare da amsa-amo ba.\n3. Rubuta jimla biyu masu mutuntarwa a kan: iska, dare.\nAnswers:\n3. Misali: Iska tana raira waƙa. Dare ya lulluɓe gari da bargonsa.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Tsarin waƙar Manomi",
+     "alt": "The form of the poem. Three verses with four lines each. At the end of the lines stand the rhyme words: ruwa, shukawa, tsayawa, yunwa; masara, gyara, basira, tara; dukanmu, da mu, gonarmu, ƙasarmu."
+    }
+   ]
+  },
+  {
+   "id": "j2-hausa-3-09",
+   "term": 3,
+   "week": 9,
+   "topic": "Rubutaccen Wasan Kwaikwayo: Famfon Unguwarmu",
+   "subtopic": "Written drama: The tap of our ward",
+   "minutes": 40,
+   "covers": [
+    "Ma’ana da Rukunonin Rubutaccen Adabi"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. read a short play with expression\n2. say what happens in each scene\n3. describe Tanimu and Jummai with proof from the text\n4. state the theme of the play and act one scene",
+   "materials": "The play below on the board or copied for groups, a bucket.",
+   "previous_knowledge": "Students know the parts of a play, the traditional rulers and the qualities of a leader.",
+   "introduction": "Turn an empty bucket upside down with a sad face. Ask, \"Idan famfon unguwarku ya karye, wa za ku zarga? Wa zai gyara shi?\" Often everybody looks for the guilty person and nobody for the plumber. Keep this in mind while reading.",
+   "presentation": "Step 1: The people. INNA: tsohuwa. JUMMAI: ɗaliba, shugabar matasa. TANIMU: yaro ɗan shekara goma sha biyu. MAI UNGUWA.\n\nStep 2: Reading. Read once with the class in roles.\nFITOWA TA ƊAYA. WURI: Bakin famfo, da safe.\nINNA: (Riƙe da bokiti) Wayyo! Famfo ya karye! Wa ya yi wannan?\nTANIMU: (Ya sunkuyar da kai) Ban sani ba, Inna.\nJUMMAI: Zargi ba zai kawo ruwa ba. Mu gaya wa mai unguwa.\nFITOWA TA BIYU. WURI: Ƙofar gidan mai unguwa.\nMAI UNGUWA: Gyara zai ci naira dubu goma sha biyu. Me za mu yi?\nINNA: Gidaje arba'in ne. Kowane gida ya ba da naira ɗari uku.\nJUMMAI: Zan rubuta sunan kowane gida da kuɗin da ya bayar. Kowa zai gani.\nTANIMU: (Ya tashi a hankali) Ku yi haƙuri. Ni ne. Na rataya a jikin famfo ina wasa.\nINNA: To me ya sa ka yi shiru tun safe?\nTANIMU: Na ji tsoro. Ba ni da kuɗi, amma zan taimaka wa mai gyara.\nMAI UNGUWA: Faɗin gaskiya jarumta ce, Tanimu.\nFITOWA TA UKU. WURI: Bakin famfo, bayan kwana biyu.\nJUMMAI: (Ta buɗe famfo) Ruwa! Ruwa ya zo!\nTANIMU: (Yana rataya allo) Na rubuta: \"Famfo namu ne. Mu kula da shi.\"\nINNA: (Tana murmushi) Yau ka yi wa unguwa aiki, ɗana.\n\nStep 3: Understanding. Ask and let students point to the line: \"Me ya faru da famfo?\" \"Yaya aka raba kuɗin gyara?\" Check: 40 × 300 = 12,000. \"Me ya sa Jummai ta ce kowa zai gani?\" (Domin gaskiya a sha'anin kuɗi.) \"Yaushe Tanimu ya canja?\"\n\nStep 4: Characters. Make a small table:\nTanimu: mai tsoro a farko; daga baya mai gaskiya. Hujja: \"Ni ne.\"\nJummai: shugaba mai hikima. Hujja: \"Zargi ba zai kawo ruwa ba.\"\nMai unguwa: mai adalci; yana yabon gaskiya.\nJigo: ɗaukar alhaki da kula da kayan jama'a.\n\nStep 5: Acting. Three groups, one scene each. Five minutes to prepare, two minutes to act. The class looks for one thing: does the body tell the same as the words? For example, Tanimu's head is down in the first scene and up in the third.\n\nBoard summary:\nSuna: Famfon Unguwarmu. Rukuni: wasan kwaikwayo\n'Yan wasa: Inna, Jummai, Tanimu, Mai unguwa\nFitowa ta 1: famfo ya karye; Tanimu ya ɓoye gaskiya.\nFitowa ta 2: an yi taro; kowane gida zai ba da naira ɗari uku; Tanimu ya faɗi gaskiya.\nFitowa ta 3: an gyara famfo; Tanimu ya rataya allo.\nJigo: ɗaukar alhaki da kula da kayan jama'a\nHali da hujja:\nJummai: mai hikima. \"Zargi ba zai kawo ruwa ba.\"\nTanimu: ya zama mai gaskiya. \"Ni ne.\"\nDarasi: Mu faɗi gaskiya, mu gyara abin da muka ɓata.",
+   "evaluation": "1. A ina fitowa ta farko take faruwa?\n2. Nawa ne kuɗin gyaran famfo?\n3. Me ya sa Tanimu ya ɓoye gaskiya?\n4. Me Jummai ta ce za ta rubuta?\n5. Mene ne jigon wasan?\n6. Me allon Tanimu yake faɗa?\nAnswers:\n1. A bakin famfo\n2. Naira dubu goma sha biyu\n3. Saboda ya ji tsoro.\n4. Sunan kowane gida da kuɗin da ya bayar\n5. Ɗaukar alhaki da kula da kayan jama'a\n6. \"Famfo namu ne. Mu kula da shi.\"",
+   "conclusion": "Ask, \"Wane abu ne na jama'a a makarantarmu yake buƙatar kulawa?\" The class chooses one thing, for example the tap or the desks, and one action for this week.",
+   "assignment": "1. Rubuta taƙaitaccen wasan a jimloli shida.\n2. Rubuta sabuwar fitowa ta huɗu: wani yaro yana so ya rataya a jikin famfo, Tanimu ya gan shi. Layi shida.\n3. Rubuta halaye biyu na Mai unguwa da hujja daga wasan.\nAnswers:\n3. Misali: Yana neman shawara: \"Me za mu yi?\" Yana yabon gaskiya: \"Faɗin gaskiya jarumta ce.\""
+  },
+  {
+   "id": "j2-hausa-3-10",
+   "term": 3,
+   "week": 10,
+   "topic": "Kirari, da Kwatanta Adabin Baka da Rubutaccen Adabi",
+   "subtopic": "Praise names, and oral and written literature compared",
+   "minutes": 40,
+   "covers": [
+    "Ma’ana da Rukunonin Rubutaccen Adabi",
+    "Ma’ana Da Rukunonin Adabin Baka"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. say what kirari is and when it is heard\n2. make a respectful kirari for a thing or a profession\n3. compare oral and written literature in four points\n4. place ten forms of the year in the right group",
+   "materials": "Figure 1 on the board, slips of paper with the names of literary forms.",
+   "previous_knowledge": "Students have studied tales, riddles, songs, a story, a poem and a play this year.",
+   "introduction": "Stand straight, lift the chalk high and announce in a strong voice: \"Alli! Farin mai koyarwa! Ƙarami mai babban aiki!\" Ask, \"Me na yi wa alli?\" Students answer: \"Ka yabe shi.\" Say, \"In Hausa this art has a name, and it needs breath and wit.\"",
+   "presentation": "Step 1: What kirari is. Write: \"Kirari kalmomin yabo ne masu ƙarfi da ake faɗa domin a nuna daraja ko jarumtar mutum, dabba ko abu.\" It is heard at the court of the Sarki, at wrestling and boxing matches, before hunters and at festivals. A person may also say kirari for himself. Kirari belongs to zantukan hikima in oral literature. It praises; its opposite, words that mock somebody, has no place in the school.\n\nStep 2: Making kirari. The example with the chalk was made for this class. Show how it is built: first the name, then two or three short praises with a picture. Groups choose: littafi, manomi, uwa, ruwa. Example: \"Littafi! Abokin mai hankali! Shiru gare ka, amma kana magana da kowa!\" They perform it standing.\n\nStep 3: The comparison. Draw Figure 1 on the board. Left: only oral. Right: only written. Middle: both. Read and ask for an example from the lessons of the year.\nBaka: ana yaɗa shi da baki; yawanci ba a san marubuci ba; kalmomi suna iya canjawa.\nRubutacce: ana karanta shi; an san marubuci; kalmomi ba sa canjawa.\nDuka biyu: harshe mai hikima; nishaɗi; darasi; labari, waƙa da wasa.\n\nStep 4: From one to the other. Ask, \"Idan muka rubuta tatsuniyar kaka, ta zama rubutaccen adabi?\" Let students argue. Writing keeps the tale from getting lost, but the voice, the face and the evening are missing. So we need both: we write and we keep on telling.\n\nStep 5: Year quiz. Two teams draw slips in turn. For each form they say the group and the title of an example from this year: tatsuniya (baka; Gizo da Ƙwarya), zube (rubutacce; Rijiyar Gamji), kacici-kacici (baka), rubutacciyar waƙa (Manomi), wasan kwaikwayo (Famfon Unguwarmu), waƙar aiki (baka), almara (baka), kirari (baka), tarihin rayuwa (rubutacce), gagara-gwari (baka). One point each.\n\nBoard summary:\nKirari: kalmomin yabo masu ƙarfi domin nuna daraja ko jarumta.\nWuraren kirari: fada, kokawa, dambe, farauta, bukukuwa.\nBambanci:\nAdabin baka: da baki; yawanci ba a san marubuci ba; kalmomi suna iya canjawa.\nRubutaccen adabi: a rubuce; an san marubuci; kalmomi ba sa canjawa.\nKama: harshe mai hikima, nishaɗi, darasi.\nNa baka: tatsuniya, kacici-kacici, almara, waƙar baka, kirari, gagara-gwari\nRubutacce: zube, rubutacciyar waƙa, wasan kwaikwayo\nMu rubuta na baka domin kada ya ɓace, mu kuma ci gaba da bayar da shi.",
+   "evaluation": "1. Mene ne kirari?\n2. A ina ake jin kirari? Rubuta wurare biyu.\n3. Rubuta bambanci biyu tsakanin adabin baka da rubutaccen adabi.\n4. Rubuta kama biyu tsakaninsu.\n5. A wane rukuni ne kowane: almara, zube, waƙar reno?\n6. Me ya sa yake da kyau a rubuta tatsuniyoyi?\nAnswers:\n1. Kalmomin yabo ne masu ƙarfi domin nuna daraja ko jarumta.\n2. Kowane biyu: fada, kokawa, dambe, farauta, bukukuwa\n3. Misali: na baka ana yaɗa shi da baki, rubutacce ana karanta shi; na rubutacce an san marubuci.\n4. Misali: nishaɗi, darasi\n5. almara: baka; zube: rubutacce; waƙar reno: baka\n6. Domin kada su ɓace.",
+   "conclusion": "Let the class say a kirari for itself that you build together: \"JSS 2! ...\" Thank them for the year. Each student names one text that he or she will tell at home in the holiday.",
+   "assignment": "1. Rubuta kirari na layi uku ga wani mai sana'a: malami, direba ko maɗinki.\n2. Ka saurari tatsuniya ɗaya a lokacin hutu. Ka rubuta ta domin littafin aji.\n3. Rubuta jimloli shida: \"Wane rubutu na bana ya fi burge ni, kuma me ya sa?\"",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Adabin baka da rubutaccen adabi",
+     "alt": "Two circles that overlap. Left, oral: by mouth, author mostly unknown, words change. Right, written: on paper, author known, words do not change. In the middle, both: skilful language, enjoyment, a lesson."
+    }
+   ]
+  }
+ ]
+}

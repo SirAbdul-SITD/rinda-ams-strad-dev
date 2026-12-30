@@ -1,0 +1,700 @@
+{
+ "level": "JSS 3",
+ "subject": "Igbo",
+ "names": [
+  "Igbo",
+  "Igbo Language",
+  "Asụsụ Igbo",
+  "Igbo Lang",
+  "Asusu Igbo"
+ ],
+ "notes": [
+  {
+   "id": "j3-igbo-1-01",
+   "term": 1,
+   "week": 1,
+   "topic": "Nkejiasụsụ",
+   "subtopic": "The parts of speech: eight kinds of words working together",
+   "minutes": 40,
+   "covers": [],
+   "objectives": "By the end of the lesson, students should be able to:\n1. name the eight parts of speech in Igbo.\n2. say what work each part of speech does.\n3. sort the words of a sentence into parts of speech.\n4. show that one sentence can hold all of them.",
+   "materials": "Chalkboard, Figure 1, twenty word cards in a bag.",
+   "previous_knowledge": "Students met mkpọaha, ngwaa, nnọchiaha, nkọwaaha, nkwuwa, mbuụzọ and njikọ one by one in JSS 1 and JSS 2.",
+   "introduction": "Ask, \"What does a football team need besides players who score?\" A keeper, defenders, a referee. Say, \"A sentence is a team too. Seven of its players you know already. Today the last one joins, and we let the whole team play together.\"",
+   "presentation": "Step 1: Gịnị bụ nkejiasụsụ? Write: \"Nkejiasụsụ bụ otu okwu nwere otu ọrụ n'ahịrịokwu.\" (A part of speech is a group of words that do the same work in a sentence.) We do not ask first what a word means; we ask what it does.\n\nStep 2: Asaa anyị maara. Draw Figure 1 and let students give the work and one new example of each.\n1. mkpọaha names: Ada, osisi, udo\n2. nnọchiaha stands for a noun: ọ, ha, anyị\n3. ngwaa tells the action or state: gara, na-eri, dị\n4. nkọwaaha describes a noun: ọma, ọcha, nnukwu\n5. nkwuwa describes a verb: ngwa ngwa, taa\n6. mbuụzọ shows place: na, n'\n7. njikọ joins: na, mana, n'ihi na\n\nStep 3: Ntimkpu. The eighth is new. \"Ntimkpu bụ okwu na-egosi mmetụta na mberede.\" (An interjection shows a sudden feeling.) Ewoo! (oh dear!) Chei! (wonder or pain) Hei! (calling) It stands alone, often at the beginning, with an exclamation mark: Ewoo! Efere atiwala! (Oh dear! The plate is broken!)\n\nStep 4: Nkewa otu ahịrịokwu. Write a long sentence and work through it word by word.\nEwoo! Nwata ọma ahụ na nne ya gbara ọsọ ngwa ngwa n'ụzọ, mana ha dara.\nEwoo: ntimkpu\nNwata, nne, ọsọ, ụzọ: mkpọaha\nọma: nkọwaaha\nya, ha: nnọchiaha\ngbara, dara: ngwaa\nngwa ngwa: nkwuwa\nn': mbuụzọ\nna (between Nwata and nne), mana: njikọ\nAhụ (that) points to the noun; we count it with the words that go with the noun. Stop at na: here it joins, in n'ụzọ it shows place. The work decides.\n\nStep 5: Akpa okwu. Students draw word cards from the bag and put them under the eight heads. When a group disagrees, it must make a sentence as proof.\n\nBoard summary:\nNkejiasụsụ dị asatọ:\n1. mkpọaha = noun: osisi\n2. nnọchiaha = pronoun: ha\n3. ngwaa = verb: gara\n4. nkọwaaha = adjective: ọma\n5. nkwuwa = adverb: ngwa ngwa\n6. mbuụzọ = preposition: na, n'\n7. njikọ = conjunction: mana\n8. ntimkpu = interjection: Ewoo!\nỌrụ okwu na-arụ n'ahịrịokwu na-egosi nkejiasụsụ ya:\nAda na Obi (njikọ); n'ụzọ (mbuụzọ); na-eri (ngwaa)\nỌmụmaatụ: Ewoo! Ha dara n'ụzọ.\nOkwu ọhụrụ:\nnkejiasụsụ = part of speech\nntimkpu = interjection\nmmetụta = feeling\nna mberede = suddenly",
+   "evaluation": "1. Nkejiasụsụ ole dị n'Igbo ka anyị mụtara?\n2. Kedu nkejiasụsụ na-anọchi anya mkpọaha?\n3. Gịnị ka ntimkpu na-egosi?\n4. Kedu nkejiasụsụ \"ngwa ngwa\" bụ?\n5. Kedu nkejiasụsụ \"mana\" bụ?\n6. Kedu ngwaa dị n'ahịrịokwu a: Ụmụaka gụrụ egwu ọma?\nAnswers:\n1. Asatọ.\n2. Nnọchiaha.\n3. Mmetụta na mberede.\n4. Nkwuwa.\n5. Njikọ.\n6. gụrụ.",
+   "conclusion": "Eight students stand in a row, each with the name of one part of speech. Read a short sentence slowly; whoever hears his or her part takes a step forward. Ask who never moved, and let the class add a word for that person.",
+   "assignment": "1. Dee nkejiasụsụ nke okwu ọ bụla: Eze zụtara akpa ọhụrụ n'ahịa ụnyaahụ.\n2. Dee okwu abụọ maka nkejiasụsụ ọ bụla.\n3. Dee otu ahịrịokwu nwere nkejiasụsụ ise ọ dịkarịa ala (at least). Dee aha ha n'okpuru okwu ndị ahụ.\nAnswers:\n1. Eze: mkpọaha; zụtara: ngwaa; akpa: mkpọaha; ọhụrụ: nkọwaaha; n': mbuụzọ; ahịa: mkpọaha; ụnyaahụ: nkwuwa.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Nkejiasụsụ asatọ (the eight parts of speech)",
+     "alt": "A table with the eight parts of speech, their work and an example: mkpọaha osisi, nnọchiaha ha, ngwaa gara, nkọwaaha ọma, nkwuwa ngwa ngwa, mbuụzọ na and n', njikọ mana, ntimkpu Ewoo."
+    }
+   ]
+  },
+  {
+   "id": "j3-igbo-1-02",
+   "term": 1,
+   "week": 2,
+   "topic": "Ụdị Ahịrịokwu",
+   "subtopic": "Four kinds of sentences: telling, asking, commanding, exclaiming",
+   "minutes": 40,
+   "covers": [],
+   "objectives": "By the end of the lesson, students should be able to:\n1. name the four kinds of sentences by their purpose.\n2. recognise each by its mark and its voice.\n3. change a statement into a question and into a command.\n4. use all four in a short conversation.",
+   "materials": "Chalkboard, Figure 1, twelve sentence strips without punctuation marks.",
+   "previous_knowledge": "Students can write simple sentences, commands, questions with onye, gịnị and ebee, and use . ? and !",
+   "introduction": "Say only the word \"Mmiri\" in four ways: calmly, as a question, as an order to bring some, and as a cry when the pot boils over. After each ask, \"What did I want?\" Say, \"One word, four purposes. Whole sentences do the same.\"",
+   "presentation": "Step 1: Ụdị anọ. Draw Figure 1 and explain each kind.\n1. Ahịrịokwu nkwupụta tells something: Mmiri na-ezo. It ends with kpọm.\n2. Ahịrịokwu ajụjụ asks: Mmiri ọ̀ na-ezo? It ends with akara ajụjụ.\n3. Ahịrịokwu ntịmiwu gives a command or a request: Weta mmiri. Biko, mechie ụzọ. It ends with kpọm, or with akara mkpu when it is strong.\n4. Ahịrịokwu mkpu shows strong feeling: Lee ka mmiri si ezo! (How it is raining!) It ends with akara mkpu.\n\nStep 2: Ajụjụ ụzọ abụọ. There are two ways to ask.\nWith a question word: Onye bịara? Gịnị ka i mere? Ebee ka ọ gara?\nWith yes or no: the pronoun gets a low voice: Ọ̀ bịara? (Did he come?) When the doer is a name, say the name first and then the pronoun: Ada ọ̀ bịara? (Did Ada come?) The answer is Ee or Mba.\n\nStep 3: Mgbanwe. Change one sentence step by step on the board.\nStatement: Ị na-agụ akwụkwọ. (You are reading.)\nQuestion: Ị̀ na-agụ akwụkwọ? (Are you reading?)\nCommand: Gụọ akwụkwọ! (Read!)\nStudents do the same with Ị na-asa efere: Ị̀ na-asa efere? Saa efere!\n\nStep 4: Tinye akara. Give out the strips. Groups read a strip aloud, decide on the kind and put the right mark: Kedu aha gị (?) Obi dị m ụtọ (.) Kwụsị ebe ahụ (!) Chei, ụlọ ahụ mara mma (!) Ha ga-abịa echi (.) Halima ọ̀ nọ n'ụlọ (?)\n\nStep 5: Mkparịtaụka. Pairs write a talk of six lines between a mother and a child who comes home late. All four kinds must be found in it. Two pairs speak theirs; the class names each kind.\n\nBoard summary:\nỤdị ahịrịokwu anọ:\n1. nkwupụta (.) Mmiri na-ezo.\n2. ajụjụ (?) Onye bịara? Ada ọ̀ bịara?\n3. ntịmiwu (. ma ọ bụ !) Weta mmiri!\n4. mkpu (!) Lee ka mmiri si ezo!\nMgbanwe:\nỊ na-agụ akwụkwọ. / Ị̀ na-agụ akwụkwọ? / Gụọ akwụkwọ!\nAjụjụ ụzọ abụọ:\nokwu ajụjụ: onye, gịnị, ebee, ole, kedu\nee ma ọ bụ mba: Ọ̀ bịara?\nAkara na-enyere onye na-agụ ihe aka ịma olu ọ ga-eji.\nOkwu ọhụrụ:\nnkwupụta = statement\nntịmiwu = command\nmkpu = exclamation, shout\nmgbanwe = change",
+   "evaluation": "1. Depụta ụdị ahịrịokwu anọ.\n2. Kedu ụdị ahịrịokwu a bụ: Mechie ụzọ!\n3. Kedu ụdị ahịrịokwu a bụ: Nna m bụ dọkịta.\n4. Tinye akara: Ebee ka i bi\n5. Mee ka ọ bụrụ ajụjụ ee ma ọ bụ mba: Eze gara ahịa.\n6. Mee ka ọ bụrụ ntịmiwu: Ị na-ede aha gị.\nAnswers:\n1. nkwupụta, ajụjụ, ntịmiwu, mkpu.\n2. Ntịmiwu.\n3. Nkwupụta.\n4. Ebee ka i bi?\n5. Eze ọ̀ gara ahịa?\n6. Dee aha gị!",
+   "conclusion": "Read a sentence without its mark, only with your voice. Students show the kind with one, two, three or four fingers. Then a student does the same for the class.",
+   "assignment": "1. Dee ahịrịokwu abụọ maka ụdị ọ bụla (asatọ niile).\n2. Gbanwee ha ka ha bụrụ ajụjụ ee ma ọ bụ mba: (a) Ada na-esi nri. (b) Ị hụrụ enyi m. (c) Ha ga-abịa echi.\n3. Dee mkparịtaụka nke ahịrị isii n'etiti gị na onye ahịa.\nAnswers:\n2. (a) Ada ọ̀ na-esi nri? (b) Ị̀ hụrụ enyi m? (c) Hà ga-abịa echi?",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Ụdị ahịrịokwu anọ (four kinds of sentences)",
+     "alt": "Four rows with the mark, the name and an example: full stop, nkwupụta, Mmiri na-ezo; question mark, ajụjụ, Onye bịara; full stop or exclamation mark, ntịmiwu, Weta mmiri; exclamation mark, mkpu, Lee ka mmiri si ezo."
+    }
+   ]
+  },
+  {
+   "id": "j3-igbo-1-03",
+   "term": 1,
+   "week": 3,
+   "topic": "Ọchịchị Ọdịnala",
+   "subtopic": "How Igbo towns governed themselves",
+   "minutes": 40,
+   "covers": [],
+   "objectives": "By the end of the lesson, students should be able to:\n1. name the groups that took part in the government of a town.\n2. explain the task of three of these groups.\n3. compare traditional government with the government of today.\n4. show in a small meeting how people decide together.",
+   "materials": "Chalkboard, Figure 1, a small stick that gives the right to speak.",
+   "previous_knowledge": "Students know ezinaụlọ, ụmụnna, ogbe and obodo from JSS 2, and the three tiers of government from Civic Education.",
+   "introduction": "Ask the class to decide in one minute whether to sit in a circle or in rows. Everybody shouts. Stop. Give the stick to one student: only the holder speaks. Decide again. Ask, \"What was better the second time?\" Say, \"Igbo towns had such rules for a very long time.\"",
+   "presentation": "Step 1: Onye na-achị? Draw Figure 1 and explain. In most Igbo towns power was shared by several groups; no single person decided alone. Some towns, such as Onitsha and Nri, had a king, eze, from early times. Today many towns have a traditional ruler with a council, and a town union.\n\nStep 2: Otu ndị ọchịchị. Write the groups and their work.\nEzinaụlọ: the father and mother guide the house.\nNdị okenye ụmụnna: the elders of the kindred settle quarrels and care for land that belongs to all. The eldest man often leads them.\nỌha obodo: the assembly of the town. Important things are discussed there in public.\nOtu ọgbọ: people born at about the same time. They clean roads, build and guard.\nỤmụada na ndị inyom: the daughters and the wives of the place. They keep peace, run the market and speak up when something is unjust.\nEze na ndị ichie: the ruler and the titled elders where a town has them.\n\nStep 3: Otu e si ekpebi ihe. Give the way of a decision: the town crier calls the people with the ogene; the matter is explained; those who wish speak; elders go aside to consult, igba izu; one of them announces the decision; all keep it. Ask, \"Where do you see voting in this?\" There was often no count of hands; people talked until most agreed.\n\nStep 4: Ntụnyere. Compare with today in a table: laws are written, leaders are elected, courts judge, women and men have the same right to vote and to lead. In the past women and young people had less say in some meetings. Alike: leaders must listen, and public money and land belong to all.\n\nStep 5: Nzukọ klaasị. Hold a meeting of eight minutes on one question: \"Gịnị ka anyị ga-eme ka klaasị anyị dị ọcha?\" The one with the stick speaks. A group of four \"elders\", girls and boys, consults and announces the decision in one Igbo sentence: \"Anyị kpebiri na ...\"\n\nBoard summary:\nN'ọtụtụ obodo Igbo, otu onye anaghị achị naanị ya.\nOtu ndị ọchịchị ọdịnala:\n1. ndị okenye ụmụnna: ha na-edozi esemokwu\n2. ọha obodo: ha na-ekpebi ihe n'ihu ọha\n3. otu ọgbọ: ha na-arụ ọrụ obodo\n4. ụmụada na ndị inyom: ha na-eme udo\n5. eze na ndị ichie, n'obodo ndị nwere ha\nUsoro mkpebi: ịkpọ oku, ịkọwa okwu, ikwu uche, ịgba izu, mkpebi\nOkwu ọhụrụ:\nọchịchị = government\nmkpebi = decision\nịgba izu = to consult\notu ọgbọ = age grade\nuche = opinion, mind\nOnye ndú ọma na-ege ntị.",
+   "evaluation": "1. Depụta otu atọ na-eso achị obodo.\n2. Kedu ọrụ otu ọgbọ na-arụ?\n3. Kedu ọrụ ndị okenye ụmụnna na-arụ?\n4. Gịnị ka \"ịgba izu\" pụtara?\n5. Hazie n'usoro: mkpebi, ịkọwa okwu, ịkpọ oku, ịgba izu.\n6. Nye otu ihe dị iche n'etiti ọchịchị ọdịnala na nke oge a.\nAnswers:\n1. Atọ ọ bụla: ndị okenye ụmụnna, ọha obodo, otu ọgbọ, ụmụada na ndị inyom, eze na ndị ichie.\n2. Ha na-arụ ọrụ obodo, dị ka ịrụzi ụzọ.\n3. Ha na-edozi esemokwu, na-elekọta ala nke ụmụnna.\n4. Ịpụ iche tụlee okwu tupu e kpebie ya. (to consult)\n5. ịkpọ oku, ịkọwa okwu, ịgba izu, mkpebi.\n6. Ọmụmaatụ: Taa, a na-atụ vootu iji họrọ ndị ndú.",
+   "conclusion": "Read the decision of the class meeting again and write it on a sheet for the wall. Ask whether anybody was not heard, and let him or her speak now.",
+   "assignment": "1. Jụọ onye okenye otu e si ekpebi ihe n'obodo gị. Dee ahịrịokwu ise.\n2. Dee agwa atọ onye ndú ọma kwesịrị inwe.\n3. Dee mkpebi abụọ klaasị gị kwesịrị ime na ihe mere.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Ndị na-ekpebi ihe n'obodo (who takes part in a decision)",
+     "alt": "In the middle mkpebi obodo, the decision of the town. Five boxes point to it: ndị okenye ụmụnna, ọha obodo, otu ọgbọ, ụmụada na ndị inyom, eze na ndị ichie where a town has them."
+    }
+   ]
+  },
+  {
+   "id": "j3-igbo-1-04",
+   "term": 1,
+   "week": 4,
+   "topic": "Ngwaa n'Oge Mmezu",
+   "subtopic": "The perfect: what has been done and what has not yet been done",
+   "minutes": 40,
+   "covers": [],
+   "objectives": "By the end of the lesson, students should be able to:\n1. form the perfect of eight verbs with -la.\n2. say with -beghị that something has not yet been done.\n3. tell the perfect from the simple past and from the prohibition.\n4. report about a list of tasks.",
+   "materials": "Chalkboard, Figure 1, a list of six morning tasks.",
+   "previous_knowledge": "Students know gara, na-aga, ga-aga, the command (gaa, rie, dee) and the prohibition (agala, erila, edela).",
+   "introduction": "Two mothers ask on the phone. The first asks, \"I riri nri ụnyaahụ?\" The second asks, \"I riela nri?\" Ask the class, \"Who worries about yesterday? Who wants to know whether you are hungry now?\" The small ending -la makes the difference.",
+   "presentation": "Step 1: Oge mmezu. \"Oge mmezu na-egosi na e meela ihe, ọ gwụla.\" (The perfect shows that something has been done and is finished.) Ngozi abịala means Ngozi has come; she is here now.\n\nStep 2: Otu e si eme ya. Draw Figure 1. Take the command form that you know and add -la.\ngaa: gaala; rie: riela; dee: deela; gụọ: gụọla; bịa: bịala; kwuo: kwuola\nWith ọ, o, ị, i nothing stands before the verb: Ọ bịala. O riela nri. I deela ya.\nWith a name, a noun, anyị, unu or ha the verb takes a or e in front: Ada abịala. Obi eriela nri. Ha agaala.\nWith m the pronoun follows: Abịala m. Eriela m nri. Edeela m ya.\n\nStep 3: E mebeghị ya. For \"not yet\" the ending is -beghị, joined to the root.\nAda abịabeghị. (Ada has not come yet.)\nObi eribeghị nri. (Obi has not eaten yet.)\nAgụbeghị m akwụkwọ ahụ. (I have not read that book yet.)\nPairs ask and answer: \"Ị saala ahụ?\" \"Ee, asaala m ahụ.\" or \"Mba, asabeghị m ahụ.\"\n\nStep 4: Atọ yiri ibe ha. Write the three that students mix up.\nErila! (Do not eat! root ri)\nEriela m. (I have eaten. command form rie)\nEriri m. (I ate. simple past: O riri nri ụnyaahụ, he ate yesterday.)\nThen agala and agaala: one a is a prohibition, two are the perfect. A single letter can send a person away or call him back.\n\nStep 5: Ndepụta ọrụ. Write six tasks on the board and tick four: ịza klaasị, imeghe windo, ihicha bọọdụ, ịkpọ aha, ichu mmiri, ịgbakọ akwụkwọ. Students report: \"Anyị azaala klaasị. Anyị echubeghị mmiri.\"\n\nBoard summary:\nOge mmezu na-egosi na e meela ihe.\nNtịmiwu + la: gaa, gaala; rie, riela; dee, deela; gụọ, gụọla; bịa, bịala\nỌ bịala. Ada abịala. Abịala m.\nO riela nri. Obi eriela nri. Eriela m nri.\nỌ bụrụ na e mebeghị ihe: -beghị\nAda abịabeghị. Obi eribeghị nri. Agụbeghị m ya.\nMara ọdịiche:\nErila! = Do not eat!\nEriela m. = I have eaten.\nEriri m. = I ate.\nOkwu ọhụrụ: oge mmezu = perfect; ọdịiche = difference; ọrụ = task, work",
+   "evaluation": "1. Gịnị ka oge mmezu na-egosi?\n2. Dee n'oge mmezu: Ada (ịbịa).\n3. Dee n'oge mmezu: O (ide) leta.\n4. Sị na e mebeghị ya: Obi eriela nri.\n5. Tụgharịa n'Igbo: I have read the book.\n6. Kedu ọdịiche dị na \"Agala!\" na \"Ọ gaala\"?\nAnswers:\n1. Na e meela ihe, ọ gwụla.\n2. Ada abịala.\n3. O deela leta.\n4. Obi eribeghị nri.\n5. Agụọla m akwụkwọ ahụ.\n6. \"Agala!\" bụ mgbochi (Do not go!); \"Ọ gaala\" bụ oge mmezu (He or she has gone).",
+   "conclusion": "Ask quickly round the class: \"I riela nri ụtụtụ? I deela ihe omume gị? Ị saala aka?\" Everybody answers truthfully in a full sentence with -la or -beghị. Nobody is blamed; a hungry child is helped quietly.",
+   "assignment": "1. Dee ahịrịokwu atọ banyere ihe i meela taa na atọ banyere ihe i mebeghị.\n2. Gbanwee n'oge mmezu: (a) Eze gara ahịa. (b) Ha gụrụ akwụkwọ. (c) O kwuru eziokwu.\n3. Sị na e mebeghị ya: (a) Ada edeela leta. (b) Ha abịala.\nAnswers:\n2. (a) Eze agaala ahịa. (b) Ha agụọla akwụkwọ. (c) O kwuola eziokwu.\n3. (a) Ada edebeghị leta. (b) Ha abịabeghị.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Otu e si eme oge mmezu (how the perfect is formed)",
+     "alt": "A table of five verbs: the command, the command with la, and the perfect with ọ, with a name and with m. For example gaa, gaala, Ọ gaala, Ada agaala, Agaala m."
+    }
+   ],
+   "care": "Read this first: the lesson asks whether students have eaten. Let anybody answer with an invented sentence. If a child seems to come hungry often, speak with him or her in private and tell the school head."
+  },
+  {
+   "id": "j3-igbo-1-05",
+   "term": 1,
+   "week": 5,
+   "topic": "Ọnụọgụgụ 1001 ruo Otu Nde",
+   "subtopic": "Large numbers: thousands, years and the million",
+   "minutes": 40,
+   "covers": [],
+   "objectives": "By the end of the lesson, students should be able to:\n1. read and write numbers from 1001 to 999,999 in Igbo.\n2. read a year in Igbo.\n3. solve four practical sums with large numbers.\n4. explain what otu nde is.",
+   "materials": "Chalkboard, Figure 1, number cards 0 to 9.",
+   "previous_knowledge": "Students can count to otu puku and join narị, iri and otu with na.",
+   "introduction": "Write 1000 and 1,000,000 side by side. Ask, \"How many bundles of a thousand sheets of paper are needed for the second number?\" Collect guesses and leave them on the board. (A thousand bundles.)",
+   "presentation": "Step 1: Puku. After one thousand we count the thousands like everything else: the word puku first, then how many.\n1,000 = otu puku\n2,000 = puku abụọ\n10,000 = puku iri\n25,000 = puku iri abụọ na ise\n100,000 = otu narị puku\nAloud, \"puku iri abụọ na ise\" can also be heard as 20,005; so write the figure beside the words when it matters. Draw Figure 1: thousands on the left of the comma, hundreds, tens and ones on the right.\n\nStep 2: Ọgụgụ. Read in two halves. First the thousands with puku, a short pause, then the rest.\n1,001 = otu puku na otu\n3,450 = puku atọ na narị anọ na iri ise\n12,608 = puku iri na abụọ na narị isii na asatọ\n47,215 = puku iri anọ na asaa na narị abụọ na iri na ise\nThree students build a number with five cards; the class reads it.\n\nStep 3: Afọ. A year is read like any number. Nigeria became independent on 1 October 1960: otu puku na narị itoolu na iri isii. The year 2000 is puku abụọ. Let each student write the own year of birth in words, for example 2012: puku abụọ na iri na abụọ.\n\nStep 4: Mgbakọ. Work line by line. The amounts are for practice only.\n1. A school has 1,250 students, another 980. Ha niile dị ole? 1,250 + 980 = 2,230. Puku abụọ na narị abụọ na iri atọ.\n2. A trader buys a bag for 45,000 naira and sells it for 52,500. Uru ole? 52,500 − 45,000 = 7,500. Naịra puku asaa na narị ise.\n3. Forty students pay 1,500 naira each for a journey. Ego ole? 40 × 1,500 = 60,000. Naịra puku iri isii.\n4. 60,000 naira is shared equally among five groups. 60,000 ÷ 5 = 12,000. Naịra puku iri na abụọ.\n\nStep 5: Otu nde. A thousand thousands make one million, otu nde. Go back to the guesses. How long is a million? Counting one number every second, a person needs 1,000,000 ÷ 86,400, that is more than eleven days without sleep.\n\nBoard summary:\n1,000 = otu puku\n2,000 = puku abụọ\n10,000 = puku iri\n100,000 = otu narị puku\n1,000,000 = otu nde\nUsoro: puku + na + narị + na + iri + na + otu\n3,450 = puku atọ na narị anọ na iri ise\n12,608 = puku iri na abụọ na narị isii na asatọ\n1960 = otu puku na narị itoolu na iri isii\n1,250 + 980 = 2,230\n52,500 − 45,000 = 7,500\n40 × 1,500 = 60,000\n60,000 ÷ 5 = 12,000\nOkwu ọhụrụ: nde = million; afọ = year; uru = profit, benefit; mgbakọ = calculation",
+   "evaluation": "1. Dee 5,000 n'okwu.\n2. Dee 3,120 n'okwu.\n3. Dee n'akara: puku iri abụọ na narị anọ.\n4. Puku ole dị n'otu nde?\n5. Gbakọọ, dee azịza n'okwu: 2,400 + 1,600.\n6. Dee afọ 1999 n'okwu.\nAnswers:\n1. Puku ise.\n2. Puku atọ na otu narị na iri abụọ.\n3. 20,400.\n4. Otu puku.\n5. 4,000, puku anọ.\n6. Otu puku na narị itoolu na iri itoolu na itoolu.",
+   "conclusion": "Call a number of five figures. The first student says only the thousands, the second the hundreds, the third the rest. Do it four times, each time faster.",
+   "assignment": "1. Dee n'okwu: 1,075; 6,900; 18,340; 250,000.\n2. Dee n'akara: (a) puku asatọ na iri asaa (b) puku iri atọ na narị ise.\n3. Eze na-echekwa naịra 750 kwa izu. Ego ole ka ọ ga-enweta n'izu iri? Dee azịza n'okwu.\nAnswers:\n1. 1,075 = otu puku na iri asaa na ise; 6,900 = puku isii na narị itoolu; 18,340 = puku iri na asatọ na narị atọ na iri anọ; 250,000 = puku narị abụọ na iri ise.\n2. (a) 8,070 (b) 30,500.\n3. 750 × 10 = 7,500: naịra puku asaa na narị ise.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Otu e si agụ 47,215 (how to read 47,215)",
+     "alt": "A place value table with thousands on the left of the comma, 47, and hundreds, tens and ones on the right, 215. Arrows lead to the words puku iri anọ na asaa and narị abụọ na iri na ise."
+    }
+   ]
+  },
+  {
+   "id": "j3-igbo-1-06",
+   "term": 1,
+   "week": 6,
+   "topic": "Aghọtaazaa na Nchịkọta: Mbuze",
+   "subtopic": "Comprehension and summary: a passage about erosion",
+   "minutes": 40,
+   "covers": [],
+   "objectives": "By the end of the lesson, students should be able to:\n1. read a passage of about ninety words with understanding.\n2. answer questions of fact and of thought.\n3. find the main point of each paragraph.\n4. write a summary (nchịkọta) in three sentences.",
+   "materials": "Chalkboard, the passage on cardboard, Figure 1, a slope of soil in a box and a cup of water if possible.",
+   "previous_knowledge": "Students know the four steps of aghọtaazaa from JSS 2 and soil erosion from Basic Science.",
+   "introduction": "Pour a cup of water over the slope of soil. A small channel forms. Ask, \"Gịnị mere?\" Then say, \"In some towns of the south-east this channel is deeper than a house. Read what it is called and what we can do.\"",
+   "presentation": "Step 1: Okwu ọhụrụ. mbuze (erosion), ájá (soil, sand), ọwa mmiri (gutter, water channel), ihe mkpofu (rubbish), igbochi (to prevent), na-akpata (causes), nke nta nke nta (little by little).\n\nStep 2: Ịgụ akụkọ. Students read silently first, then aloud, one paragraph each.\nMBUZE\nMbuze bụ nsogbu siri ike n'ọtụtụ obodo. Mgbe nnukwu mmiri zoro, ọ na-ebupụ ájá. Nke nta nke nta, nnukwu olulu na-apụta. Mbuze emebiela ụzọ, ubi na ụlọ.\nGịnị na-akpata ya? Ụfọdụ ndị na-egbutu osisi, na-akpọ ahịhịa ọkụ. Ụfọdụ na-atụba ihe mkpofu n'ọwa mmiri. Mmiri enweghị ebe ọ ga-esi gafee.\nAnyị nwere ike igbochi ya. Ka anyị kụọ osisi na ahịhịa. Ka anyị kpochaa ọwa mmiri. Onye ọ bụla hụrụ obere olulu, ya gwa ndị obodo ozugbo. Ọ bụrụ na anyị arụkọọ ọrụ, ala anyị ga-adịgide.\n\nStep 3: Ajụjụ ụdị abụọ. Facts stand in the text. \"Gịnị ka mmiri na-ebupụ?\" (Ájá.) \"Gịnị ka mbuze mebiela?\" (Ụzọ, ubi na ụlọ.) Thought questions need several lines: \"Gịnị mere osisi ji dị mkpa?\" (Mgbọrọgwụ osisi na-ejide ájá.) The roots are not named in the passage; we know them from science. An answer may use what we know, but it must fit the text.\n\nStep 4: Nchịkọta. Teach the way with Figure 1.\n1. Find one key sentence for each paragraph. Paragraph 1: mbuze na-emebi ihe. Paragraph 2: ihe ndị mmadụ na-eme na-akpata ya. Paragraph 3: anyị nwere ike igbochi ya.\n2. Leave out examples and repetitions.\n3. Join the points in your own words, about one third of the length or less.\nNchịkọta: Mbuze na-ebupụ ájá, na-emebi ụzọ, ubi na ụlọ. Igbutu osisi na ihe mkpofu dị n'ọwa mmiri na-akpata ya. Ịkụ osisi na ikpocha ọwa mmiri ga-enyere anyị aka igbochi ya.\n\nStep 5: Nke gị. Students cover the model, look only at the three key points and write a summary of their own. Neighbours check: three points? own words? shorter than the passage?\n\nBoard summary:\nNchịkọta bụ ikwu isi okwu akụkọ n'okwu ole na ole.\nUsoro nchịkọta:\n1. Chọta isi okwu nke nkebi ọ bụla.\n2. Hapụ ọmụmaatụ na okwu nkwughachi.\n3. Jikọọ isi okwu ndị ahụ n'okwu nke gị.\nIsi okwu atọ dị na \"Mbuze\":\n1. Mbuze na-emebi ụzọ, ubi na ụlọ.\n2. Igbutu osisi na ihe mkpofu na-akpata ya.\n3. Ịkụ osisi na ikpocha ọwa mmiri na-egbochi ya.\nOkwu ọhụrụ:\nmbuze = erosion\nnchịkọta = summary\nihe mkpofu = rubbish\nọwa mmiri = gutter\nigbochi = to prevent\nmgbọrọgwụ = root",
+   "evaluation": "1. Gịnị ka mbuze mebiela?\n2. Kedu ihe abụọ ndị mmadụ na-eme nke na-akpata mbuze?\n3. Gịnị ka onye hụrụ obere olulu kwesịrị ime?\n4. Gịnị ka anyị kwesịrị ịkụ?\n5. Gịnị bụ nchịkọta?\n6. Dee isi okwu nke nkebi nke atọ.\nAnswers:\n1. Ụzọ, ubi na ụlọ.\n2. Abụọ ọ bụla: ha na-egbutu osisi; ha na-akpọ ahịhịa ọkụ; ha na-atụba ihe mkpofu n'ọwa mmiri.\n3. Ọ ga-agwa ndị obodo ozugbo.\n4. Osisi na ahịhịa.\n5. Ikwu isi okwu akụkọ n'okwu ole na ole.\n6. Anyị nwere ike igbochi mbuze.",
+   "conclusion": "Two students read their summaries. The class says \"Zuru ezu\" (complete) or names the missing point. Walk past the gutters of the school in the break and look. Whoever touched the soil washes the hands.",
+   "assignment": "1. Dechaa nchịkọta gị n'ahịrịokwu atọ.\n2. Dee ahịrịokwu ise: Kedu ebe mbuze ma ọ bụ ihe mkpofu na-enye nsogbu n'obodo gị? Gịnị ka e nwere ike ime?\n3. Dee ajụjụ abụọ banyere akụkọ ahụ: otu nke azịza ya dị n'akụkọ, otu nke chọrọ iche echiche.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Otu e si eme nchịkọta (how a summary is made)",
+     "alt": "Three paragraphs give three key points: erosion destroys roads, farms and houses; felling trees and rubbish cause it; planting trees and clearing gutters stop it. Three arrows lead them into one box, the summary of three sentences in your own words."
+    }
+   ],
+   "care": "Read this first: the lesson speaks of gullies. If you look at erosion outside, stay on the school ground; no student goes near the edge of a gully, above all in the rains. Some families have lost a house or land, so press nobody to tell. Wash hands after work with soil."
+  },
+  {
+   "id": "j3-igbo-1-07",
+   "term": 1,
+   "week": 7,
+   "topic": "Alụmdi na Nwunye Ọdịnala",
+   "subtopic": "Traditional marriage: how two families become one",
+   "minutes": 40,
+   "covers": [],
+   "objectives": "By the end of the lesson, students should be able to:\n1. put the main steps of an Igbo traditional marriage in order.\n2. explain why both families take part.\n3. use eight words of marriage in sentences.\n4. state that marriage needs grown-up partners who both agree.",
+   "materials": "Chalkboard, Figure 1, a cup.",
+   "previous_knowledge": "Students know kinship words, di, nwunye, ọgọ, and the welcome with ọjị.",
+   "introduction": "Ask, \"Who has been to an igba nkwụ? What did you see, hear and eat?\" Let three students tell. Then ask, \"What had happened between the two families before that day?\" Most know only the feast; the way to it is the subject today.",
+   "presentation": "Step 1: Gịnị bụ alụmdi na nwunye? \"Alụmdi na nwunye bụ njikọ nwoke na nwaanyị toro eto, nke jikọtara ezinaụlọ ha abụọ.\" (Marriage is the union of a grown man and a grown woman, which also joins their two families.) In Igbo culture it is said that one does not marry a person alone but a family.\n\nStep 2: Usoro ya. Draw Figure 1 and tell the usual order. Towns differ in the names, the order and the gifts.\n1. Ịkụ aka: the man comes with a few relatives, with kola and wine, and says why he has come. The young woman is asked whether she knows him and agrees.\n2. Ajụjụ: each family asks about the other. Are they healthy? Are they honest? Are they not related by blood?\n3. Ime ego: the families agree on the bride price and the list of gifts. In many towns only a small sum is taken; it is a sign, not a price for a person.\n4. Ịgba nkwụ: the feast of wine-carrying. Guests come, there is food and dance. The bride takes a cup of palm wine or a soft drink, looks for her husband among the guests and gives it to him. Then the elders bless them.\n\nStep 3: Nkwekọrịta. Say this clearly: \"Mmadụ abụọ ahụ ga-ekwekọrịta.\" (The two persons must agree.) They must be grown up. A girl or a boy at school is a child and belongs in school, not in a marriage. Nigerian law on the rights of the child sets eighteen years. Nobody may be forced.\n\nStep 4: Okwu mmemme. Practise in sentences: nwaanyị a na-alụ ọhụrụ (bride), nwoke na-alụ nwaanyị ọhụrụ (bridegroom), ndị ọgọ (in-laws), onyinye (gift), ngọzi (blessing). Example: Ndị ọgọ anyị bịara n'ụbọchị Afọ. Nwaanyị a na-alụ ọhụrụ kere ịchafụ mara mma.\n\nStep 5: Ntụnyere. Students of other peoples and faiths tell one thing about weddings at home. Many couples also marry in church, in the mosque or at the registry. What is alike everywhere? Witnesses, joy, good wishes, a promise. What makes a home good? Respect, truth, shared work, no beating.\n\nBoard summary:\nAlụmdi na nwunye bụ njikọ nwoke na nwaanyị toro eto; ọ na-ejikọta ezinaụlọ abụọ.\nUsoro ya (obodo dị iche iche nwere usoro nke ha):\n1. ịkụ aka\n2. ajụjụ\n3. ime ego\n4. ịgba nkwụ\nIhe dị mkpa:\nMmadụ abụọ ahụ ga-ekwekọrịta.\nHa kwesịrị itozu oke.\nA naghị amanye onye ọ bụla.\nOkwu ọhụrụ:\nalụmdi na nwunye = marriage\nọgọ = in-law\nonyinye = gift\nngọzi = blessing\nnkwekọrịta = agreement\nitozu oke = to be of full age\nNsọpụrụ na eziokwu na-ewu ezi ụlọ.",
+   "evaluation": "1. Gịnị ka alụmdi na nwunye na-ejikọta?\n2. Depụta usoro anọ ya.\n3. Gịnị ka ezinaụlọ abụọ na-eme n'oge ajụjụ?\n4. Gịnị ka nwaanyị a na-alụ ọhụrụ na-eme n'ụbọchị ịgba nkwụ?\n5. Kedu ihe abụọ dị mkpa tupu mmadụ alụọ di ma ọ bụ nwunye?\n6. Tụgharịa n'Igbo: our in-laws\nAnswers:\n1. Nwoke na nwaanyị, na ezinaụlọ ha abụọ.\n2. ịkụ aka, ajụjụ, ime ego, ịgba nkwụ.\n3. Ha na-ajụ ajụjụ banyere ibe ha.\n4. Ọ na-ewere iko mmanya chọta di ya, nye ya.\n5. Ha ga-ekwekọrịta; ha ga-etozu oke.\n6. ndị ọgọ anyị.",
+   "conclusion": "Let the empty cup go from hand to hand through the rows while the class counts to five. Whoever holds it at five says the next step of the order in Igbo, until all four are named. It is only a memory game: nobody plays bride or bridegroom and nobody is teased.",
+   "assignment": "1. Jụọ onye okenye otu e si eme alụmdi na nwunye n'obodo gị. Dee ahịrịokwu isii.\n2. Dee ihe atọ na-eme ka ezinaụlọ nwee udo.\n3. Dee akwụkwọ ọkpụkpọ oku (invitation) dị mkpụmkpụ maka ịgba nkwụ e chepụtara echepụta: onye, ebe, ụbọchị, elekere.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Usoro alụmdi na nwunye ọdịnala (steps of a traditional marriage)",
+     "alt": "Four boxes joined by arrows: ịkụ aka, the visit, where the woman is asked; ajụjụ, both families enquire; ime ego, agreement on gifts; ịgba nkwụ, the feast at which the bride gives her husband the cup."
+    }
+   ],
+   "care": "Read this first: marriage is for adults who both agree; the Child's Rights Act sets eighteen years, and states apply it by their own laws. Pair no students, not even as a joke. If a student speaks of a forced marriage, listen in private and follow the school's child protection rules at once."
+  },
+  {
+   "id": "j3-igbo-1-08",
+   "term": 1,
+   "week": 8,
+   "topic": "Asụsụ Nka: Mmemmadụ na Egbeokwu",
+   "subtopic": "Figures of speech: personification and hyperbole",
+   "minutes": 40,
+   "covers": [],
+   "objectives": "By the end of the lesson, students should be able to:\n1. say what personification (mmemmadụ) and hyperbole (egbeokwu) are.\n2. find them in sentences.\n3. tell the four figures of speech learnt so far apart.\n4. write a short text with three figures of speech.",
+   "materials": "Chalkboard, Figure 1, twelve sentence strips.",
+   "previous_knowledge": "Students know myiri with dị ka and mbụrụ with bụ from JSS 2.",
+   "introduction": "Say with a serious face, \"I have told you a thousand times to close the door. The poor door is crying.\" Ask, \"Have I counted to a thousand? Can a door cry? Why does nobody call me a liar?\" Such speech has a name; today we learn two of them.",
+   "presentation": "Step 1: Nlegharị anya. Quick check: \"Ọ dị ka ọdụm.\" (myiri) \"Ọ bụ ọdụm.\" (mbụrụ) Both compare. The two of today do something else.\n\nStep 2: Mmemmadụ. \"Mmemmadụ na-eme ka ihe na-abụghị mmadụ mee ihe dị ka mmadụ.\" (Personification lets a thing that is not human act like a human being.)\nAnyanwụ na-achị ọchị. (The sun is laughing.)\nIkuku na-eti mkpu n'abalị. (The wind shouts at night.)\nỤra kpọrọ m aha. (Sleep called my name.)\nAsk: which verb belongs to people? laugh, shout, call. That verb gives the figure away. In the poem \"Mmiri Ozuzo\" of JSS 1 people spoke to the rain as to a person: the same idea.\n\nStep 3: Egbeokwu. \"Egbeokwu na-ekwubiga okwu ókè iji mee ka o sie ike.\" (Hyperbole says too much on purpose, to make the words strong.)\nAgwala m gị ya ugboro puku. (I have told you a thousand times.)\nAnya mmiri ya juru bọket. (Her tears filled a bucket.)\nAkpa a dị arọ karịa ụgbọala. (This bag is heavier than a car.)\nIt is no lie, because speaker and hearer both know that it is too much. In a report, in court or to a doctor we do not use it: there we say exactly what happened.\n\nStep 4: Kedu nke n'ime anọ? Draw Figure 1. Groups sort the strips.\nOsisi ahụ na-ekwe isi. (The tree is nodding: mmemmadụ)\nO nwere akwụkwọ ruru eluigwe. (He has books that reach the sky: egbeokwu)\nIhu ya na-enwu dị ka ọnwa. (myiri)\nNne bụ ogidi ụlọ. (mbụrụ)\nAgụụ jidere m n'olu. (Hunger seized me by the neck: mmemmadụ)\nAchọọla m gị n'ụwa niile. (I have looked for you in the whole world: egbeokwu)\n\nStep 5: Ide ihe. Students write four sentences about \"Ụbọchị Anwụ\" (a hot day) with a myiri, a mmemmadụ and an egbeokwu. Partners underline and name them.\n\nBoard summary:\nAsụsụ nka anọ:\n1. myiri na-eji \"dị ka\": Ihu ya na-enwu dị ka ọnwa.\n2. mbụrụ na-asị na otu ihe bụ ihe ọzọ: Nne bụ ogidi ụlọ.\n3. mmemmadụ na-eme ka ihe mee ihe dị ka mmadụ: Anyanwụ na-achị ọchị.\n4. egbeokwu na-ekwubiga okwu ókè: Agwala m gị ya ugboro puku.\nEgbeokwu abụghị ụgha, n'ihi na onye na-ekwu na onye na-ege ntị maara ya.\nOkwu ọhụrụ:\nmmemmadụ = personification\negbeokwu = hyperbole\nikwubiga okwu ókè = to exaggerate\nogidi = pillar\narọ = weight",
+   "evaluation": "1. Gịnị ka mmemmadụ na-eme?\n2. Gịnị ka egbeokwu na-eme?\n3. Kedu asụsụ nka dị na: Ikuku na-eti mkpu?\n4. Kedu asụsụ nka dị na: Anya mmiri ya juru bọket?\n5. Kedu asụsụ nka dị na: Ọ na-agba ọsọ dị ka mgbada?\n6. Mezue ya ka ọ bụrụ mmemmadụ: Ọnwa ...\nAnswers:\n1. Ọ na-eme ka ihe na-abụghị mmadụ mee ihe dị ka mmadụ.\n2. Ọ na-ekwubiga okwu ókè iji mee ka o sie ike.\n3. Mmemmadụ.\n4. Egbeokwu.\n5. Myiri.\n6. Ọmụmaatụ: Ọnwa na-achị anyị ọchị.",
+   "conclusion": "Let three students read their best sentence. The class answers with the name of the figure. End with a joke contest: who can say the biggest, kindest egbeokwu about the class?",
+   "assignment": "1. Dee ahịrịokwu asatọ: abụọ maka asụsụ nka ọ bụla.\n2. Kpọọ aha ha: (a) Oge na-agba ọsọ. (b) Ụlọ ahụ na-ekpo ọkụ dị ka ọkụ. (c) Agadi nwaanyị ahụ bụ akwụkwọ akụkọ obodo anyị. (d) O riri nri zuru narị mmadụ.\nAnswers:\n2. (a) mmemmadụ (b) myiri (c) mbụrụ (d) egbeokwu",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Asụsụ nka anọ (four figures of speech)",
+     "alt": "Four boxes. Myiri, A is like B: Ihu ya na-enwu dị ka ọnwa. Mbụrụ, A is B: Nne bụ ogidi ụlọ. Mmemmadụ, a thing acts like a person: Anyanwụ na-achị ọchị. Egbeokwu, more than the truth: Agwala m gị ya ugboro puku."
+    }
+   ]
+  },
+  {
+   "id": "j3-igbo-1-09",
+   "term": 1,
+   "week": 9,
+   "topic": "Abụ: Osimiri",
+   "subtopic": "Poetry: a poem about a river, studied step by step",
+   "minutes": 40,
+   "covers": [],
+   "objectives": "By the end of the lesson, students should be able to:\n1. read the poem aloud with fitting voice and pauses.\n2. explain the subject and the message.\n3. find three figures of speech in the poem and name them.\n4. write an answer about the poem in three to five sentences.",
+   "materials": "The poem on cardboard or on the board, a bowl of water.",
+   "previous_knowledge": "Students know nkebi, ahịrị, okwu nkwughachi and four figures of speech.",
+   "introduction": "Move your hand in the bowl so that everybody hears the water. Ask, \"If a river could speak, what would it tell us about this town?\" Take three answers in Igbo or English. Say, \"In our poem a person speaks to the river, and at the end the river needs our help.\"",
+   "presentation": "Step 1: Ịgụ abụ. Read it twice, the second time together. It was written for this lesson. (If the school uses a book of poems, treat one of its poems next with the same questions.)\nOSIMIRI\nOsimiri, osimiri!\nỊ na-agba ọsọ n'ehihie,\nỊ na-agba ọsọ n'abalị,\nỊ naghị ezu ike.\n\nỊ na-agụ egwu n'etiti nkume,\nỊ na-achị ọchị n'anwụ,\nỊ dị ka ogologo eriri\nNa-ejikọta obodo anyị niile.\n\nNna nna m ṅụrụ gị,\nỤmụ m ga-aṅụkwa gị.\nOnye na-atụba gị ihe mkpofu\nNa-atụba ya n'iko nwa ya.\n\nStep 2: Okwu ọhụrụ. ezu ike = rest; nkume = stone, rock; eriri = rope, thread; na-ejikọta = joins; ihe mkpofu = rubbish; iko = cup.\n\nStep 3: Nghọta. Ask for each stanza: what is said, and what is meant?\nNkebi 1: The river runs day and night and never rests.\nNkebi 2: It sings and laughs, and joins the towns like a long rope. People on both banks use the same water.\nNkebi 3: The grandfather drank from it, the children will drink from it. Who throws rubbish into it throws it into the cup of his own child.\nIsiokwu: osimiri na uru ya. Ozi (message): Ka anyị debe osimiri anyị ọcha.\n\nStep 4: Nka dị n'abụ. Groups search and name.\nMmemmadụ: Ị na-agụ egwu; Ị na-achị ọchị; Ị naghị ezu ike\nMyiri: Ị dị ka ogologo eriri\nNkwughachi: Osimiri, osimiri; Ị na-agba ọsọ\nAsk what the repetition of \"Ị na-agba ọsọ\" does: we hear the water running on and on.\n\nStep 5: Ịza ajụjụ banyere abụ. Show how to write an answer, not only a word. Question: \"Kedu ozi abụ a na-ezi?\" Build the answer: 1. Say the message. 2. Quote a line. 3. Explain it.\nAbụ a na-agwa anyị ka anyị debe osimiri ọcha. Ọ sịrị: \"Onye na-atụba gị ihe mkpofu na-atụba ya n'iko nwa ya.\" Nke a pụtara na mmiri anyị mebiri taa ga-emerụ ụmụ anyị ahụ.\n\nBoard summary:\nAbụ: Osimiri\n(Students copy the poem.)\nIsiokwu: osimiri na uru ya\nNhazi: nkebi atọ; ahịrị iri na abụọ\nOzi: Ka anyị debe osimiri anyị ọcha.\nAsụsụ nka:\nmmemmadụ: Ị na-agụ egwu; Ị na-achị ọchị\nmyiri: Ị dị ka ogologo eriri\nnkwughachi: Ị na-agba ọsọ\nOtu e si aza ajụjụ banyere abụ:\n1. Kwuo ozi ya.\n2. Dee otu ahịrị site n'abụ ahụ.\n3. Kọwaa ya.\nOkwu ọhụrụ:\nosimiri = river\nizu ike = to rest\neriri = rope, thread\niko = cup\nozi = message",
+   "evaluation": "1. Onye ka onye dere abụ na-agwa okwu?\n2. Gịnị ka osimiri na-eme n'ehihie na n'abalị?\n3. Nye otu mmemmadụ dị n'abụ a.\n4. Nye myiri dị n'abụ a.\n5. Kedu ndị ga-aṅụ mmiri osimiri ahụ n'ọdịnihu?\n6. Kedu ozi abụ a na-ezi?\nAnswers:\n1. Osimiri.\n2. Ọ na-agba ọsọ.\n3. Otu ọ bụla: Ị na-agụ egwu; Ị na-achị ọchị; Ị naghị ezu ike.\n4. Ị dị ka ogologo eriri.\n5. Ụmụ onye na-ekwu okwu.\n6. Ka anyị debe osimiri anyị ọcha.",
+   "conclusion": "Half the class whispers \"Osimiri, osimiri\" without stopping while the other half reads the last stanza over it. Ask for one thing each can do this week to keep water clean. Water from a river is boiled or treated before anybody drinks it.",
+   "assignment": "1. Mụrụ nkebi nke atọ n'isi.\n2. Dee nkebi ọzọ (ahịrị anọ) ebe osimiri na-aza onye na-ekwu okwu.\n3. N'ahịrịokwu atọ ruo ise, kọwaa ahịrị ndị a: \"Nna nna m ṅụrụ gị, ụmụ m ga-aṅụkwa gị.\"\nAnswers:\n3. Isi okwu: Osimiri dị kemgbe; ọgbọ niile ji ya ebi ndụ; ya mere anyị kwesịrị ichekwa ya maka ndị na-abịa n'azụ.",
+   "care": "Read this first: the poem speaks of drinking from a river. Tell students that untreated river water can make them ill and must be boiled or treated first, and that nobody goes into a river alone."
+  },
+  {
+   "id": "j3-igbo-1-10",
+   "term": 1,
+   "week": 10,
+   "topic": "Edemede Arụmụka",
+   "subtopic": "An argumentative composition: phones at school, for and against",
+   "minutes": 40,
+   "covers": [],
+   "objectives": "By the end of the lesson, students should be able to:\n1. say what an argumentative composition (edemede arụmụka) is.\n2. collect reasons for and against a statement.\n3. use five phrases of argument in Igbo.\n4. write four paragraphs that defend one side fairly.",
+   "materials": "Chalkboard, Figure 1, exercise books.",
+   "previous_knowledge": "Students have written descriptive and narrative compositions and join sentences with n'ihi na and mana.",
+   "introduction": "Write on the board: \"Ụmụ akwụkwọ kwesịrị iji ekwentị na klaasị.\" (Students should use phones in class.) Those who agree go to the window, those who disagree to the door. Each side gives one reason. Whoever changes the mind may change the side. Count at the beginning and at the end.",
+   "presentation": "Step 1: Gịnị bụ edemede arụmụka? \"Edemede arụmụka na-ewere otu akụkụ, jiri ihe akaebe kwado ya.\" (It takes one side and supports it with reasons and proof.) Loud words are no reasons. Good reasons are true, clear and have an example.\n\nStep 2: Akụkụ abụọ. Draw Figure 1 and fill it with the reasons of the class.\nNdị kwetara (for): Ekwentị na-enyere anyị aka ịchọta okwu ọhụrụ. Anyị nwere ike ise foto ihe dị na bọọdụ.\nNdị ekwetaghị (against): Ekwentị na-adọpụ uche. (It distracts.) Ọ bụghị onye ọ bụla nwere ya. Ụfọdụ na-eji ya aghọ aghụghọ n'ule.\n\nStep 3: Okwu arụmụka. Practise the phrases that carry an argument.\nEkwetara m na ... (I agree that)\nEkwetaghị m na ... (I do not agree that)\nNke mbụ ... Nke abụọ ... (first, second)\nN'aka nke ọzọ ... (on the other hand)\nYa mere ... (therefore)\nShow respect to the other side: \"Ọ bụ eziokwu na ... mana ...\" (It is true that ... but ...)\n\nStep 4: Edemede nlereanya. Read; students name the work of each paragraph.\nỤfọdụ ndị na-asị na ụmụ akwụkwọ kwesịrị iji ekwentị na klaasị. Ekwetaghị m na nke a.\nNke mbụ, ekwentị na-adọpụ uche. Mgbe onye nkuzi na-akụzi ihe, ụfọdụ na-egwu egwuregwu.\nNke abụọ, ọ bụghị onye ọ bụla nwere ekwentị. Ndị na-enweghị ga-enwe mwute.\nỌ bụ eziokwu na ekwentị nwere uru. Mana anyị nwere ike iji ya mụọ ihe n'ụlọ. Ya mere, ka ekwentị nọrọ n'ụlọ mgbe anyị nọ na klaasị.\n\nStep 5: Ide ihe. Students choose a side of the same or of another statement: \"Obodo ukwu ka obere obodo mma obibi.\" (A city is better to live in than a small town.) Four paragraphs: opinion, first reason, second reason with example, answer to the other side and end. Partners check whether one side is held to the end.\n\nBoard summary:\nEdemede arụmụka na-ewere otu akụkụ, jiri ihe akaebe kwado ya.\nNhazi:\n1. isiokwu na uche m\n2. ihe mbụ kpatara ya\n3. ihe nke abụọ na ọmụmaatụ\n4. ịza ndị ọzọ, mmechi\nOkwu arụmụka:\nEkwetara m na ... / Ekwetaghị m na ...\nNke mbụ, nke abụọ\nN'aka nke ọzọ\nỌ bụ eziokwu na ... mana ...\nYa mere\nWere nsọpụrụ kwuo okwu; akparịla onye ọzọ.\nOkwu ọhụrụ:\narụmụka = argument, debate\nakụkụ = side\nihe akaebe = proof\nuche = opinion\nịdọpụ uche = to distract",
+   "evaluation": "1. Gịnị ka edemede arụmụka na-eme?\n2. Kedu akụkụ onye dere edemede nlereanya nọ?\n3. Nye ihe abụọ o ji kwado ya.\n4. Tụgharịa n'Igbo: I do not agree that ...\n5. Kedu okwu e ji amalite mmechi: \"ya mere\" ma ọ bụ \"nke mbụ\"?\n6. Nye otu uru ekwentị bara n'ọmụmụ ihe.\nAnswers:\n1. Ọ na-ewere otu akụkụ, jiri ihe akaebe kwado ya.\n2. Ọ nọ n'akụkụ ndị ekwetaghị.\n3. Ekwentị na-adọpụ uche; ọ bụghị onye ọ bụla nwere ya.\n4. Ekwetaghị m na ...\n5. ya mere.\n6. Ọmụmaatụ: Ọ na-enyere anyị aka ịchọta okwu ọhụrụ.",
+   "conclusion": "Do the walk to the window and the door once more. How many changed sides, and which reason moved them? Praise a student who spoke well for a side that was not his or her own.",
+   "assignment": "1. Dechaa edemede gị (ihe dị ka narị okwu na iri abụọ).\n2. Dee ihe atọ na-akwado na ihe atọ na-emegide: \"Ihe omume ụlọ adịghị mma.\" (Homework is not good.)\n3. Rụọ arụmụka a n'ụlọ jiri nsọpụrụ. Dee ihe kacha mma ị nụrụ.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Akụkụ abụọ nke arụmụka (two sides of an argument)",
+     "alt": "The statement that students should use phones in class, with two columns. For: finding new words, a photo of the board, and an empty line for a reason of the class. Against: it distracts, some have none, cheating in tests."
+    }
+   ]
+  },
+  {
+   "id": "j3-igbo-2-01",
+   "term": 2,
+   "week": 1,
+   "topic": "Ahịrịokwu Ejikọrọ Ejikọ",
+   "subtopic": "Joined sentences: reason, condition, time and the word nke",
+   "minutes": 40,
+   "covers": [],
+   "objectives": "By the end of the lesson, students should be able to:\n1. find the main part and the added part of a long sentence.\n2. join sentences with n'ihi na, ọ bụrụ na and mgbe.\n3. describe a person or thing with nke or onye.\n4. improve a text of very short sentences.",
+   "materials": "Chalkboard, Figure 1, twelve half sentences on strips.",
+   "previous_knowledge": "Students know the joining words na, ma ọ bụ, mana and n'ihi na from JSS 2.",
+   "introduction": "Read this aloud like a machine: \"Mmiri zoro. Anyị nọrọ n'ụlọ. Mmiri kwụsịrị. Anyị pụrụ.\" Ask, \"Does anybody tell a story like that?\" Then: \"Mgbe mmiri zoro, anyị nọrọ n'ụlọ; mgbe ọ kwụsịrị, anyị pụrụ.\" Ask what makes the second one flow.",
+   "presentation": "Step 1: Isi na mgbakwunye. A joined sentence has a main part, which can stand alone, and an added part, which cannot. Write: Anyị nọrọ n'ụlọ / mgbe mmiri zoro. \"Anyị nọrọ n'ụlọ\" stands alone. \"Mgbe mmiri zoro\" (when it rained) waits for more. Draw Figure 1.\n\nStep 2: Ajụjụ atọ, njikọ atọ. Each joining word answers a question.\nGịnị mere? n'ihi na: Ada nọ n'ụlọ n'ihi na ahụ adịghị ya mma. (because)\nN'ọnọdụ gịnị? ọ bụrụ na: Ọ bụrụ na ị gụọ akwụkwọ, ị ga-emeri. (if)\nOlee mgbe? mgbe: Mgbe m ruru ụlọ, nne m na-esi nri. (when)\nThe added part can come first; then a comma stands after it.\n\nStep 3: Ọ bụrụ na. Look closely at the verb after ọ bụrụ na. With ị, ọ or a name it takes the open ending of the command: ị gụọ, i rie, ọ bịa. Names take a or e in front: Ọ bụrụ na Ada abịa, anyị ga-eri nri. Let students complete: Ọ bụrụ na mmiri ezoo, ... (anyị ga-anọ n'ụlọ). Ọ bụrụ na i rie nri ọma, ... (ahụ ga-esi gị ike).\n\nStep 4: Nke na onye. With nke (which) and onye (who) we pack a description into the sentence.\nỤlọ ahụ mara mma. Nna m wuru ya. becomes: Ụlọ nke nna m wuru mara mma. (The house which my father built is beautiful.)\nNwaanyị ahụ bụ onye nkuzi. Ọ na-ere akwa. becomes: Nwaanyị ahụ na-ere akwa bụ onye nkuzi. (Often no joining word is needed.)\nOnye na-amụ ihe ga-amata ihe. (Who studies will know.)\n\nStep 5: Mmezi. First the strips: students find partners such as \"Ọ bụrụ na ị hụ agwọ,\" and \"agbala ọsọ; laa azụ nwayọ.\" Then they join this text into three sentences: Chidi tetara. Chi abọọla. O riri nri. Ọ gara ụlọ akwụkwọ. O ruru. Ụlọ akwụkwọ mechiri emechi. Ụbọchị ahụ bụ Satọde. (One way: Mgbe Chidi tetara, chi abọọla. O riri nri, gaa ụlọ akwụkwọ. Mgbe o ruru, ụlọ akwụkwọ mechiri emechi n'ihi na ụbọchị ahụ bụ Satọde.)\n\nBoard summary:\nAhịrịokwu ejikọrọ ejikọ nwere isi na mgbakwunye.\nIsi nwere ike ịkwụ naanị ya; mgbakwunye enweghị ike.\nn'ihi na = because: Ada nọ n'ụlọ n'ihi na ahụ adịghị ya mma.\nọ bụrụ na = if: Ọ bụrụ na ị gụọ akwụkwọ, ị ga-emeri.\nmgbe = when: Mgbe m ruru ụlọ, nne m na-esi nri.\nnke, onye = which, who: Ụlọ nke nna m wuru mara mma.\nMgbakwunye bute ụzọ, tinye rịkọm n'azụ ya.\nOkwu ọhụrụ:\nisi = main part, head\nmgbakwunye = addition, added part\nọnọdụ = condition, situation",
+   "evaluation": "1. Kedu akụkụ bụ isi: Anyị nọrọ n'ụlọ mgbe mmiri zoro?\n2. Mezue jiri njikọ: Ọ na-ebe ákwá ... ọ dara n'ala.\n3. Mezue jiri njikọ: ... ị gụọ akwụkwọ, ị ga-emeri.\n4. Jikọọ jiri mgbe: Nna m lọtara. Anyị riri nri.\n5. Kedu akara na-eso mgbakwunye bute ụzọ?\n6. Tụgharịa n'Igbo: The house which my father built is beautiful.\nAnswers:\n1. Anyị nọrọ n'ụlọ.\n2. n'ihi na.\n3. Ọ bụrụ na.\n4. Mgbe nna m lọtara, anyị riri nri.\n5. Rịkọm (,).\n6. Ụlọ nke nna m wuru mara mma.",
+   "conclusion": "Say an added part and point to a row for the main part: \"Mgbe chi bọrọ, ...\" \"Ọ bụrụ na i meghee akwụkwọ a, ...\" Take the funniest sentence that is also correct.",
+   "assignment": "1. Dee ahịrịokwu abụọ maka njikọ ọ bụla: n'ihi na, ọ bụrụ na, mgbe.\n2. Jikọọ: (a) Ngozi na-achị ọchị. O meriri. (n'ihi na) (b) Anyanwụ dara. Anyị lara ụlọ. (mgbe) (c) I sie nri. M ga-asa efere. (ọ bụrụ na)\nAnswers:\n2. (a) Ngozi na-achị ọchị n'ihi na o meriri. (b) Mgbe anyanwụ dara, anyị lara ụlọ. (c) Ọ bụrụ na i sie nri, m ga-asa efere.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Isi na mgbakwunye (main part and added part)",
+     "alt": "Three sentences in two parts. The main part in a full frame, the added part in a broken frame with its joining word: n'ihi na for the reason, ọ bụrụ na for the condition, mgbe for the time."
+    }
+   ]
+  },
+  {
+   "id": "j3-igbo-2-02",
+   "term": 2,
+   "week": 2,
+   "topic": "Akwụkwọ Ozi Anamachọihe",
+   "subtopic": "A formal letter: asking an office or a principal for something",
+   "minutes": 40,
+   "covers": [],
+   "objectives": "By the end of the lesson, students should be able to:\n1. name the parts of a formal letter in Igbo.\n2. tell a formal letter from a friendly one.\n3. write a heading that says the subject in one line.\n4. write a formal letter with a reason and a clear request.",
+   "materials": "Chalkboard, Figure 1, paper.",
+   "previous_knowledge": "Students have written letters to a friend and to parents.",
+   "introduction": "Read this beginning: \"Hei Prinsipal! Kedu? Anyị chọrọ egwu!\" After the laughter ask, \"To whom could one write like this? What will the principal do with it?\" Say, \"A formal letter speaks for people who may never have met. It must be polite, short and exact.\"",
+   "presentation": "Step 1: Gịnị dị iche? \"Akwụkwọ ozi anamachọihe bụ leta anyị na-edegara ụlọ ọrụ ma ọ bụ onye nọ n'ọkwa.\" (A formal letter is one we write to an office or to a person in a position.) It differs in three ways: two addresses, a heading, and a formal closing with full name. No jokes, no greetings to the family.\n\nStep 2: Ngalaba asatọ. Draw Figure 1 and number the parts.\n1. adreesị onye na-ede (address of the writer, right)\n2. ụbọchị (date)\n3. adreesị onye a na-edegara (address of the receiver, left)\n4. ekele mmalite: Nna anyị ukwu, / Nne anyị ukwu, (Dear Sir, Dear Madam)\n5. isiokwu, in capital letters\n6. ahụ leta: who I am, why I write, what I ask\n7. mmechi: Nke gị n'eziokwu, (Yours faithfully)\n8. aha gị niile (full name and class)\n\nStep 3: Leta nlereanya. Read; students give the number of each part.\nKlaasị JSS 3,\nỤlọ Akwụkwọ Ọganihu,\nNsụka.\n12 Febụwarị, 2026.\nOnye Isi Ụlọ Akwụkwọ,\nỤlọ Akwụkwọ Ọganihu,\nNsụka.\nNne anyị ukwu,\nARỊRỊỌ MAKA ỤBỌCHỊ OMENALA\nAnyị bụ ụmụ akwụkwọ JSS 3. Anyị na-ede akwụkwọ ozi a iji rịọ ka e nwee ụbọchị omenala n'ụlọ akwụkwọ anyị.\nN'ụbọchị ahụ, ụmụ akwụkwọ ga-eyi ejiji obodo ha, gụọ egwu ma kọọ akụkọ ifo. Ọ ga-enyere anyị aka ịmụta omenala ibe anyị. Anyị ga-edebe ebe niile ọcha.\nBiko, kwe ka anyị mee ya na Fraịde ikpeazụ nke ọnwa Machị. Anyị ga-ekele gị nke ukwuu.\nNke gị n'eziokwu,\nNkechi Obi (maka klaasị JSS 3)\n\nStep 4: Arịrịọ doro anya. A good request answers: What? When? Why? What shall we do ourselves? Let students find the four answers in the model. (ụbọchị omenala; Fraịde ikpeazụ nke ọnwa Machị; ịmụta omenala ibe anyị; idebe ebe niile ọcha)\n\nStep 5: Ide leta. Groups write a letter on one real matter: a tap that does not run, books for the library, a rubbish pit. Each member writes the whole letter in the own book. Partners check the eight parts.\n\nBoard summary:\nNgalaba akwụkwọ ozi anamachọihe:\n1. adreesị onye na-ede (n'aka nri)\n2. ụbọchị\n3. adreesị onye a na-edegara (n'aka ekpe)\n4. ekele mmalite: Nna anyị ukwu, / Nne anyị ukwu,\n5. ISIOKWU\n6. ahụ leta: onye m bụ, ihe m chọrọ, ihe kpatara ya\n7. mmechi: Nke gị n'eziokwu,\n8. aha gị niile\nAsụsụ ya na-adị nkenke, nwee nsọpụrụ, doo anya.\nOkwu ọhụrụ:\narịrịọ = request\nụlọ ọrụ = office\nọkwa = position\ndoro anya = clear\nnkenke = brief\nn'eziokwu = truly",
+   "evaluation": "1. Onye ka anyị na-edegara akwụkwọ ozi anamachọihe?\n2. Adreesị ole dị n'ime ya?\n3. Ebee ka adreesị onye na-ede na-adị?\n4. Kedu isiokwu leta nlereanya?\n5. Gịnị ka JSS 3 rịọrọ?\n6. Kedu mmechi dabara na leta a?\nAnswers:\n1. Ụlọ ọrụ ma ọ bụ onye nọ n'ọkwa.\n2. Abụọ.\n3. N'elu, n'aka nri.\n4. Arịrịọ maka ụbọchị omenala.\n5. Ka e nwee ụbọchị omenala n'ụlọ akwụkwọ.\n6. Nke gị n'eziokwu,",
+   "conclusion": "Compare the three letters learnt in junior school by calling a closing: Enyi gị, Nwa unu, Nke gị n'eziokwu. The class says for whom each is meant.",
+   "assignment": "1. Dechaa leta gị nke ọma; dee akara 1 ruo 8 n'akụkụ ngalaba ya.\n2. Dee leta anamachọihe degara onye isi ụlọ akwụkwọ iji rịọ akwụkwọ Igbo maka ọba akwụkwọ.\n3. Depụta ihe atọ dị iche n'etiti leta enyi na leta anamachọihe.\nAnswers:\n3. Ọmụmaatụ: Adreesị abụọ; isiokwu; mmechi \"Nke gị n'eziokwu\" na aha niile.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Ngalaba leta anamachọihe (parts of a formal letter)",
+     "alt": "A formal letter with eight numbered parts: 1 address of the writer at the right, 2 date, 3 address of the receiver at the left, 4 greeting, 5 heading in capitals, 6 body, 7 closing, 8 full name."
+    }
+   ]
+  },
+  {
+   "id": "j3-igbo-2-03",
+   "term": 2,
+   "week": 3,
+   "topic": "Ilu: Ndụmọdụ na Obi Ike",
+   "subtopic": "Proverbs of counsel and courage, and how a proverb is built",
+   "minutes": 40,
+   "covers": [],
+   "objectives": "By the end of the lesson, students should be able to:\n1. say six new proverbs and their meaning.\n2. show how many proverbs have two balanced halves.\n3. choose a proverb for a composition or a speech.\n4. explain when a proverb is not in place.",
+   "materials": "Chalkboard, six strips with proverbs, the page \"Ilu m\" of the exercise books.",
+   "previous_knowledge": "Students know twelve proverbs from JSS 1 and JSS 2.",
+   "introduction": "Divide the class. One side says the first half of a known proverb, the other the second: Egbe bere / ugo bere; Nwata kwọọ aka / o soro okenye rie nri; Onye ajụjụ / anaghị efu ụzọ. Stop after six. Ask, \"Why is it so easy to finish a proverb?\" Its form helps the memory.",
+   "presentation": "Step 1: Ilu isii. Write, read, repeat, explain.\n1. Onye kwe, chi ya ekwe. (If a person agrees, his or her chi agrees.) Who is determined and works will succeed. Chi is the personal guiding spirit in the old belief; today people quote the proverb for will and effort.\n2. Otu onye tuo izu, o gbue ọchụ. (Who takes counsel alone goes badly wrong; literally: commits a killing.) Ask others before a big decision.\n3. Mberede nyiri dike, mana mberede ka e ji ama dike. (Sudden trouble is too much for the hero, but by it the hero is known.)\n4. Nkụ dị na mba na-eghere mba nri. (The firewood of a place cooks for that place.) People solve their problems with what they have.\n5. Ihe agwọ mụrụ ga-atọrịrị ogologo. (What a snake bears must be long.) Children take after their parents.\n6. Ehi na-enweghị ọdụdụ, chi ya na-achụrụ ya ijiji. (A cow without a tail: its chi drives away the flies.) The weak, too, find help.\n\nStep 2: Otu e si wuo ilu. Many proverbs have two halves, like two pans of a balance. In number 1 kwe answers ekwe. In number 3 mberede stands in both halves. Repetition of a word or of the verb form gives the beat. Let students beat it on the table: Onye kwe / chi ya ekwe.\n\nStep 3: Ilu na ọnọdụ. The class chooses.\nA town repairs its own bridge with bamboo from its own bush. (Nkụ dị na mba na-eghere mba nri.)\nA shy girl practises every day and wins the reading contest. (Onye kwe, chi ya ekwe.)\nMusa sells his bicycle without asking anybody and is cheated. (Otu onye tuo izu, o gbue ọchụ.)\nWhen fire breaks out, quiet Ada leads all children out. (Mberede ka e ji ama dike.)\n\nStep 4: Mgbe ilu na-adabaghị. Speak about tact. A proverb about cows without tails is not said to the face of a person with a disability; it would hurt. A proverb does not end a serious talk: somebody who is ill needs help, not only words. One or two proverbs adorn a speech; ten confuse it.\n\nStep 5: Ilu n'edemede. Pairs write two sentences for a composition and put a proverb at the beginning or the end: \"Ndị Igbo sị na onye kwe, chi ya ekwe. Ya mere, agaghị m akwụsị ịmụ ihe.\"\n\nBoard summary:\n1. Onye kwe, chi ya ekwe. = Mbọ na-eweta ihe ọma.\n2. Otu onye tuo izu, o gbue ọchụ. = Jụọ ndị ọzọ tupu i kpebie.\n3. Mberede nyiri dike, mana mberede ka e ji ama dike. = Nsogbu na-egosi onye nwere obi ike.\n4. Nkụ dị na mba na-eghere mba nri. = Jiri ihe i nwere dozie nsogbu gị.\n5. Ihe agwọ mụrụ ga-atọrịrị ogologo. = Nwa na-eyi nne na nna ya.\n6. Ehi na-enweghị ọdụdụ, chi ya na-achụrụ ya ijiji. = Onye na-adịghị ike na-enwetakwa enyemaka.\nỌtụtụ ilu nwere ọkara abụọ: Onye kwe / chi ya ekwe.\nOkwu ọhụrụ: mbọ = effort; dike = hero; nkụ = firewood; agwọ = snake; ehi = cow; ijiji = fly",
+   "evaluation": "1. Mezue ilu a: Onye kwe, ...\n2. Mezue ilu a: Nkụ dị na mba ...\n3. Kedu ilu na-agwa anyị ka anyị jụọ ndị ọzọ tupu anyị ekpebie?\n4. Gịnị ka ilu a na-akụzi: Ihe agwọ mụrụ ga-atọrịrị ogologo?\n5. Kedu okwu na-abịa ugboro abụọ na ilu nke atọ?\n6. Nye otu ọnọdụ ebe ilu \"Onye kwe, chi ya ekwe\" dabara.\nAnswers:\n1. chi ya ekwe.\n2. na-eghere mba nri.\n3. Otu onye tuo izu, o gbue ọchụ.\n4. Nwa na-eyi nne na nna ya.\n5. mberede (na dike).\n6. Ọmụmaatụ: Mgbe mmadụ na-agbasi mbọ ike maka ule.",
+   "conclusion": "Each row whispers one proverb down the line from the first to the last student. The last says it aloud. Did it arrive whole? That is how proverbs have travelled for generations.",
+   "assignment": "1. Mụrụ ilu isii ndị a n'isi, dee ha na \"Ilu m\".\n2. Dee edemede nke ahịrịokwu asatọ nke malitere na otu n'ime ha.\n3. Họrọ ilu abụọ i ji mara site na JSS 1 ma ọ bụ JSS 2 na-ekwu maka otu ihe ahụ (nrụkọrịta ọrụ). Dee ha.\nAnswers:\n3. Ọmụmaatụ: Igwe bụ ike. Gidi gidi bụ ugwu eze. Aka nri kwọọ aka ekpe, aka ekpe akwọọ aka nri.",
+   "care": "Read this first: some proverbs name chi, which belongs to old Igbo belief. Explain it as part of the language, with respect, and ask nobody to share or reject the belief. Do not use the proverb of the cow without a tail about a person with a disability."
+  },
+  {
+   "id": "j3-igbo-2-04",
+   "term": 2,
+   "week": 4,
+   "topic": "Nka Ndị Igbo",
+   "subtopic": "Igbo art: metal, wood, clay, cloth and drawing",
+   "minutes": 40,
+   "covers": [],
+   "objectives": "By the end of the lesson, students should be able to:\n1. name five kinds of Igbo art and their materials.\n2. say why the finds of Igbo-Ukwu are important.\n3. describe a work of art in Igbo with four sentences.\n4. make a simple design in the style of uli.",
+   "materials": "Chalkboard, Figure 1, a clay pot, a woven cloth or a carved thing from home if possible; paper and pencil.",
+   "previous_knowledge": "Students know akaọrụ (smith, potter, weaver), uli and adjectives of size, quality and colour.",
+   "introduction": "Show a cooking pot with a pattern, or draw one. Ask, \"The pattern does not make the soup better. Why did the potter spend an hour on it?\" Let the class think in pairs. (For beauty, joy, pride, to show whose work it is.) Say, \"Where people add beauty to use, there is nka.\"",
+   "presentation": "Step 1: Gịnị bụ nka? \"Nka bụ ọrụ mmadụ ji aka na uche ya mee ka ihe maa mma.\" (Art is the work by which a person makes things beautiful with hand and mind.) The artist is onye nka, or ọkwa nka when he or she carves.\n\nStep 2: Ụdị nka ise. Draw Figure 1 and explain with the material.\nọla (metal): at Igbo-Ukwu people found vessels, bells and ornaments of bronze and copper\nosisi (wood): the carvers of Awka are known for doors, stools and panels with fine patterns\nụrọ (clay): pots and figures; around Owerri people built mbari houses full of painted clay figures\nakwa (cloth): the weavers of Akwete make cloth with rich patterns on broad looms\nuli: drawings with fine lines on skin and walls\n\nStep 3: Igbo-Ukwu. Tell it as a story. In the last century a man of this town in today's Anambra State dug in his compound and struck finely worked metal. Later archaeologists dug there carefully. They found that the works are more than a thousand years old. So we know that people here mastered metal casting and traded over long distances very early. The things are kept as treasures; whoever finds old objects reports them and does not sell them.\n\nStep 4: Ịkọwa nka. Give the four questions for a description and do one together about the pot: Gịnị ka ọ bụ? E ji gịnị mee ya? Kedu ka ọ dị? Gịnị ka e ji ya eme?\nIhe a bụ ite. E ji ụrọ mee ya. Ọ gbara okirikiri, nwee ahịrị ọma n'olu ya. E ji ya edebe mmiri.\n\nStep 5: Ime uli. Students draw a square and fill it with a design of few, clear signs: curved line, spiral, dots, triangle. A good uli design leaves much space empty. They give it a title in Igbo: \"Agwọ\", \"Ọnwa\", \"Ụzọ\". Hang six on the wall.\n\nBoard summary:\nNka bụ ọrụ mmadụ ji aka na uche ya mee ka ihe maa mma.\nỤdị nka na ihe e ji eme ya:\n1. ọla: Igbo-Ukwu\n2. osisi: ndị ọkwa nka Awka\n3. ụrọ: ite, mbari\n4. akwa: Akwete\n5. uli: eserese n'ahụ na n'aja ụlọ\nNka Igbo-Ukwu dị ihe karịrị otu puku afọ.\nOtu e si akọwa nka:\nGịnị ka ọ bụ? E ji gịnị mee ya? Kedu ka ọ dị? Gịnị ka e ji ya eme?\nOkwu ọhụrụ:\nnka = art\nọla = metal, jewellery\nụrọ = clay\nosisi = wood, tree\neserese = drawing",
+   "evaluation": "1. Gịnị bụ nka?\n2. Kedu obodo a maara maka nka ọla ochie?\n3. Gịnị ka ndị Akwete na-eme?\n4. E ji gịnị akpụ ite?\n5. Afọ ole ka nka Igbo-Ukwu karịrị?\n6. Gịnị ka i kwesịrị ime ma ị chọta ihe ochie n'ala?\nAnswers:\n1. Ọrụ mmadụ ji aka na uche ya mee ka ihe maa mma.\n2. Igbo-Ukwu.\n3. Ha na-akpa akwa.\n4. Ụrọ.\n5. Otu puku afọ.\n6. Ịkọrọ ya ndị okenye ma ọ bụ ndị ọchịchị; ghara ire ya.",
+   "conclusion": "Walk along the six designs on the wall. The class guesses the title of each before the artist says it. Ask what they would like people to find of our work in a thousand years.",
+   "assignment": "1. Kọwaa otu ihe nka dị n'ụlọ ma ọ bụ n'obodo gị n'ahịrịokwu ise.\n2. Mechaa uli gị, dee ahịrịokwu abụọ banyere ihe ọ pụtara.\n3. Jụọ onye na-eme nka ihe o ji arụ ọrụ na ihe o ji amasị ya.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Ụdị nka ise (five kinds of art)",
+     "alt": "Five simple drawings: ọla, a metal bell; osisi, a carved door panel with diamonds; ụrọ, a clay pot with lines; akwa, a woven cloth with stripes and diamonds; uli, a design with a spiral, a curve and dots."
+    }
+   ]
+  },
+  {
+   "id": "j3-igbo-2-05",
+   "term": 2,
+   "week": 5,
+   "topic": "Akpaalaokwu",
+   "subtopic": "Idioms: expressions whose words mean something else together",
+   "minutes": 40,
+   "covers": [],
+   "objectives": "By the end of the lesson, students should be able to:\n1. say what an idiom (akpaalaokwu) is and how it differs from a proverb.\n2. explain ten common idioms.\n3. use six of them in sentences.\n4. replace plain words in a text by idioms.",
+   "materials": "Chalkboard, twenty cards: ten idioms and ten meanings.",
+   "previous_knowledge": "Students know ilu, myiri, mbụrụ, mmemmadụ and egbeokwu. They know isi, anya, obi and aka as parts of the body.",
+   "introduction": "Say, \"Emeka nwere isi ike.\" Then knock on your head and ask, \"Is his skull of iron?\" (No: he is stubborn.) Say, \"He who knows only the words is lost here. Let us collect ten expressions from the head to the hand.\"",
+   "presentation": "Step 1: Gịnị bụ akpaalaokwu? \"Akpaalaokwu bụ okwu ole na ole a na-ekwukọ ọnụ, nke nkọwa ya dị iche na nkọwa okwu ndị dị na ya.\" (An idiom is a few words said together whose meaning differs from that of the single words.) A proverb is a whole sentence with a teaching. An idiom is only a part that we build into our own sentences: Emeka nwere isi ike. Ada nwere obi ọma.\n\nStep 2: Akpaalaokwu nke ahụ mmadụ. Write in three lines and explain.\nisi ike (strong head) = stubbornness\nanya ukwu (big eye) = greed\nobi ọma (good heart) = kindness\naka ochie (old hand) = an experienced person\nSentences: Anya ukwu mere ka Mbe daa. (Greed made Mbe fall.) Nna m bụ aka ochie n'ọrụ ụzụ. (My father is an old hand at metal work.)\n\nStep 3: Akpaalaokwu nwere ngwaa. These have a verb, which changes with the time.\nịnya isi (to carry the head) = to be proud: Obi na-anya isi n'ihi ụgbọala ya.\nịtụ anya (to throw the eye) = to expect, to hope: Ana m atụ anya gị echi.\nịgba mbọ = to try hard: Ngozi gbara mbọ, merie.\nitinye aka (to put the hand in) = to take part, to help: Onye ọ bụla tinyere aka n'ọrụ ahụ.\nịkụda mmụọ (to knock down the spirit) = to discourage: Ihe ahụ kụdara ya mmụọ.\nịma aka = to challenge: JSS 2 mara JSS 3 aka na bọọlụ.\n\nStep 4: Dakọba kaadị. Lay the twenty cards face down. A student turns up two; if idiom and meaning fit, he or she keeps them and says a sentence. If not, they are turned back. Two groups play on two tables, or the teacher holds the cards in front.\n\nStep 5: Mmezi. Students put idioms for the plain words: \"Eze na-arụsi ọrụ ike.\" (Eze na-agba mbọ.) \"Nneka na-enyere mmadụ niile aka; ọ dị mma.\" (Nneka nwere obi ọma.) \"Ọ naghị ege ntị.\" (O nwere isi ike.) Warn that isi ike and anya ukwu are criticism: we use them for story persons, not to insult a classmate.\n\nBoard summary:\nAkpaalaokwu: okwu ole na ole nke nkọwa ha dị iche na okwu ndị dị na ya.\n1. isi ike = stubbornness\n2. anya ukwu = greed\n3. obi ọma = kindness\n4. aka ochie = an experienced person\n5. ịnya isi = to be proud\n6. ịtụ anya = to expect, to hope\n7. ịgba mbọ = to try hard\n8. itinye aka = to take part, to help\n9. ịkụda mmụọ = to discourage\n10. ịma aka = to challenge\nIlu bụ ahịrịokwu zuru ezu; akpaalaokwu bụ akụkụ ahịrịokwu.\nỌmụmaatụ: Ngozi gbara mbọ, merie.",
+   "evaluation": "1. Gịnị bụ akpaalaokwu?\n2. Gịnị ka \"isi ike\" pụtara?\n3. Kedu akpaalaokwu pụtara \"to try hard\"?\n4. Gịnị ka \"aka ochie\" pụtara?\n5. Mezue jiri akpaalaokwu: Ana m ... gị echi. (expect)\n6. Ọ̀ bụ ilu ka ọ bụ akpaalaokwu: Ebe onye bi ka ọ na-awachi?\nAnswers:\n1. Okwu ole na ole nke nkọwa ha dị iche na okwu ndị dị na ya.\n2. Stubbornness.\n3. ịgba mbọ.\n4. An experienced person.\n5. atụ anya.\n6. Ilu.",
+   "conclusion": "Act without words: a student draws an idiom and plays it literally, pointing to the head or the hand; the class says the idiom and then its real meaning. Five rounds.",
+   "assignment": "1. Dee ahịrịokwu isii, otu maka akpaalaokwu isii ị họọrọ.\n2. Dochie okwu ndị a jiri akpaalaokwu: (a) Ada na-enwe olileanya ịhụ enyi ya. (b) Onye ọ bụla nyere aka n'ọrụ ahụ.\n3. Jụọ n'ụlọ maka akpaalaokwu abụọ ọzọ na nkọwa ha.\nAnswers:\n2. (a) Ada na-atụ anya ịhụ enyi ya. (b) Onye ọ bụla tinyere aka n'ọrụ ahụ."
+  },
+  {
+   "id": "j3-igbo-2-06",
+   "term": 2,
+   "week": 6,
+   "topic": "Ejije: Mba Zuru Ezu",
+   "subtopic": "Drama: a short play about saying no to harmful drugs",
+   "minutes": 40,
+   "covers": [],
+   "objectives": "By the end of the lesson, students should be able to:\n1. read a part with the feeling that belongs to it.\n2. describe the conflict and the turning point of the play.\n3. repeat three ways of saying no in Igbo.\n4. act a scene and judge it by three points.",
+   "materials": "The play on cardboard or copied beforehand, a small empty packet, a bag.",
+   "previous_knowledge": "Students know the parts of a play and the word ọgwụ ọjọọ from JSS 1.",
+   "introduction": "Ask a student to offer you a pen three times, each time with more pressure. Answer: \"Mba, daalụ.\" \"Mba.\" Then turn and walk away. Ask, \"Did I give a long reason?\" Say, \"A short no can be the bravest line of a play. Let us read one.\"",
+   "presentation": "Step 1: Okwu ejije. Two new words for drama. \"Esemokwu\" is the conflict: two wills meet. \"Mgbanwe\" is the turning point: from here everything goes another way. Students look for both.\n\nStep 2: Ịgụ ejije. The play was written for this lesson. Read with four good readers, then with others.\nMBA ZURU EZU\nNdị na-eme ejije: Obinna, Emeka, Chioma, Nọọsụ Hauwa\nIhe nkiri nke mbụ (n'azụ ụlọ akwụkwọ)\nEMEKA: Obinna, bịa! Were otu mkpụrụ ọgwụ a. Ị ga-agụ akwụkwọ abalị niile.\nOBINNA: Gịnị ka ọ bụ? Dọkịta ò nyere gị ya?\nEMEKA: Ụjọ na-atụ gị? Onye ọ bụla na-aṅụ ya!\nOBINNA: Mba, daalụ.\nEMEKA: Naanị otu! Ị̀ bụ enyi m?\nOBINNA: Enyi anaghị enye enyi ya nsi. Mba! (na-apụ apụ)\nCHIOMA: (na-abịa) Obinna, i mere nke ọma. Mana Emeka nọ n'ize ndụ. Ka anyị gwa Nọọsụ Hauwa.\nIhe nkiri nke abụọ (n'ụlọ ọgwụ)\nNỌỌSỤ HAUWA: Emeka, abịaghị m ịta gị ụta. Ọgwụ a nwere ike imebi obi na uche gị.\nEMEKA: (na-ele ala) Achọrọ m ime nke ọma n'ule. Ụjọ na-atụ m.\nNỌỌSỤ HAUWA: Hie ụra, rie nri, gụọ ihe kwa ụbọchị. Anyị ga-agwa nne na nna gị ọnụ.\nEMEKA: Obinna, gịnị mere ị jụrụ m?\nOBINNA: N'ihi na ị bụ enyi m. Ka anyị gụọ ihe ọnụ echi.\nHA NIILE: Mba zuru ezu!\n\nStep 3: Nghọta. Ask: \"Gịnị ka Emeka chọrọ ka Obinna mee?\" (Ka ọ ṅụọ mkpụrụ ọgwụ.) \"Kedu ebe mgbanwe dị?\" (Mgbe Obinna sịrị mba, na mgbe ha gwara nọọsụ.) \"Chioma ọ̀ kọrọ asịrị?\" (Mba. Ọ chọrọ ichebe Emeka.) Telling to save somebody is not gossip.\n\nStep 4: Ụzọ atọ e si asị mba. Practise aloud in pairs with a firm voice.\n\"Mba, daalụ.\" (No, thank you.)\n\"Mba. Achọghị m ya.\" (No. I do not want it.)\n\"Mba. Ana m ala.\" (No. I am leaving.) Then go, and tell an adult you trust.\n\nStep 5: Ime ejije. Groups of four act one scene. The class judges: Was the voice clear? Did face and hands fit? Was the turning point visible? The packet stays empty; nobody plays taking a drug.\n\nBoard summary:\nIsiokwu: Mba Zuru Ezu\nNdị na-eme ejije: Obinna, Emeka, Chioma, Nọọsụ Hauwa\nEsemokwu: Emeka chọrọ ka Obinna ṅụọ ọgwụ ọjọọ; Obinna jụrụ.\nMgbanwe: Obinna sịrị \"Mba!\"; ha gwara nọọsụ.\nIhe ọ na-akụzi: Ezigbo enyi na-asị mba, na-achọkwa enyemaka.\nỤzọ atọ e si asị mba:\n1. Mba, daalụ.\n2. Mba. Achọghị m ya.\n3. Mba. Ana m ala.\nṄụọ naanị ọgwụ dọkịta ma ọ bụ nọọsụ nyere gị.\nOkwu ọhụrụ:\nmkpụrụ ọgwụ = tablet\nnsi = poison\nize ndụ = danger\nasịrị = gossip\nmgbanwe = change, turning point",
+   "evaluation": "1. Gịnị ka Emeka nyere Obinna?\n2. Gịnị mere Emeka ji aṅụ ọgwụ ahụ?\n3. Kedu ndụmọdụ Nọọsụ Hauwa nyere?\n4. Gịnị bụ mgbanwe n'ejije?\n5. Dee ụzọ abụọ i nwere ike isi sị mba.\n6. Gịnị mere na ihe Chioma mere abụghị asịrị?\nAnswers:\n1. Mkpụrụ ọgwụ.\n2. Ọ chọrọ ime nke ọma n'ule; ụjọ na-atụ ya.\n3. Ka o hie ụra, rie nri, gụọ ihe kwa ụbọchị.\n4. Ebe ihe si n'ụzọ ọzọ gawa. (where the story turns)\n5. Abụọ ọ bụla: Mba, daalụ. Mba. Achọghị m ya. Mba. Ana m ala.\n6. Ọ chọrọ ichebe Emeka.",
+   "conclusion": "All stand and say the three sentences of refusal together, then the title of the play. Tell the class to whom in the school a student can go in private with a worry.",
+   "assignment": "1. Dee ihe nkiri nke atọ (ahịrị asatọ): Emeka na enyi ya abụọ n'ụbọchị ule.\n2. Tụlee Obinna na Uche nke ejije \"Ule Echi\" (JSS 1): Gịnị ka onye ọ bụla chọrọ? Gịnị ka enyi ya mere?\n3. Dee ihe anọ na-enyere mmadụ aka n'oge ule, na-ejighị ọgwụ.\nAnswers:\n2. Ọmụmaatụ: Uche chọrọ ile akwụkwọ enyi ya anya; Nneka jụrụ, nyere ya aka ịmụ ihe. Obinna achọghị ọgwụ; ya na Chioma chọtaara Emeka enyemaka.\n3. Ọmụmaatụ: ihi ụra, iri nri, ịgụ ihe kwa ụbọchị, mmega ahụ, ịjụ onye nkuzi ajụjụ.",
+   "care": "Read this first: the play is about drug abuse. Use an empty packet only, name no real drug and ask nobody about own use. If a student asks for help, listen without blame, follow the child protection rules and call in the school nurse or counsellor."
+  },
+  {
+   "id": "j3-igbo-2-07",
+   "term": 2,
+   "week": 7,
+   "topic": "Iduuazị: Àkwà Ọhụrụ",
+   "subtopic": "Prose: a short story about two villages and a bridge",
+   "minutes": 40,
+   "covers": [],
+   "objectives": "By the end of the lesson, students should be able to:\n1. read a short story with understanding.\n2. name setting, persons, conflict and end of the story.\n3. explain how the writer makes the message clear.\n4. write a different end.",
+   "materials": "Chalkboard, the story on cardboard, ten thin sticks and a string.",
+   "previous_knowledge": "Students know iduuazị and isi okwu. They know from the lesson on tone that àkwà means bed or bridge.",
+   "introduction": "Give one student a single stick to break. It is easy. Tie ten sticks together and let another try. Ask, \"Kedu ilu ị na-echeta?\" (Igwe bụ ike.) Say, \"Two villages in our story had many sticks, but no string.\"",
+   "presentation": "Step 1: Okwu ọhụrụ. àkwà (bridge), iyi (stream), ogwe osisi (tree trunk, log), mebiri (broke), achara (bamboo), eriri (rope), ihere (shame).\n\nStep 2: Ịgụ akụkọ. Read it aloud; then silent reading; then one paragraph each. It was written for this lesson. (If your school uses a book of prose, go on with it in the same way.)\nÀKWÀ ỌHỤRỤ\nỤmụeze na Ụmụọma bụ obodo abụọ. Otu iyi dị n'etiti ha. Àkwà ochie nke e ji ogwe osisi mee jikọtara ha.\nOtu abalị, mmiri ozuzo buuru àkwà ahụ.\n\"Ọ bụ ndị Ụmụọma ga-edozi ya,\" ka ndị Ụmụeze sịrị.\n\"Mba! Ọ bụ ndị Ụmụeze!\" ka ndị Ụmụọma zara.\nỌnwa abụọ gara. Ndị ahịa anaghị agafe. Ụmụaka anaghị ahụ ndị enyi ha.\nOtu ụtụtụ, Nkiru si Ụmụeze kwụrụ n'akụkụ iyi. O bu achara. N'akụkụ nke ọzọ, Ikenna si Ụmụọma ji eriri. \"Tụbara m eriri ahụ!\" ka Nkiru tiri mkpu.\nỤmụaka ndị ọzọ bịara. Mgbe ndị okenye hụrụ ha, ihere mere ha. Ha wetara ogwe osisi, mma na hama. Ha gwara ụmụaka ka ha laa azụ, rụọ ọrụ ahụ n'onwe ha.\nMgbe ụbọchị atọ gachara, àkwà ọhụrụ dị njikere. Onye mbụ gafere ya bụ agadi nwaanyị. \"Taa,\" ka ọ sịrị, \"anyị bụ otu obodo.\"\n\nStep 3: Nghazi akụkọ. Work out the plan with Figure 1.\nEbe: iyi dị n'etiti Ụmụeze na Ụmụọma\nNdị isi: Nkiru na Ikenna\nEsemokwu: onye ga-edozi àkwà?\nMgbanwe: ụmụaka malitere ọrụ\nMmechi: obodo abụọ rụkọrọ ọrụ, àkwà ọhụrụ dị njikere\n\nStep 4: Otu onye dere ya si zie ozi. The writer never says \"Work together!\" How do we know the message? The children act without many words; the elders are ashamed; the old woman says \"otu obodo\". Ask what the bridge stands for besides wood. (Udo, mmekọrịta.) Ask also why the elders sent the children back: building over water is work for adults.\n\nStep 5: Mmechi ọzọ. Groups think of a different end: what if the elders had not come? They tell it in four sentences. Compare: which end teaches more?\n\nBoard summary:\nIsiokwu: Àkwà Ọhụrụ\nỤdị: iduuazị\nEbe: iyi dị n'etiti Ụmụeze na Ụmụọma\nNdị isi: Nkiru na Ikenna\nUsoro:\n1. Mmiri buuru àkwà ochie.\n2. Obodo abụọ sere okwu.\n3. Ụmụaka malitere ọrụ.\n4. Ndị okenye wuru àkwà ọhụrụ.\nIsi okwu: Nrụkọrịta ọrụ na-ejikọta ndị mmadụ.\nÀkwà na-anọchi anya udo na mmekọrịta.\nOkwu ọhụrụ:\nàkwà = bridge\nachara = bamboo\neriri = rope\nihere = shame\ndị njikere = is ready\niyi = stream\nogwe osisi = log\nNdị okenye mụtara ihe n'aka ụmụaka.",
+   "evaluation": "1. Gịnị dị n'etiti obodo abụọ ahụ?\n2. Gịnị buuru àkwà ochie?\n3. Ọnwa ole gara tupu ụmụaka amalite?\n4. Gịnị ka Nkiru ji? Gịnị ka Ikenna ji?\n5. Ụbọchị ole ka e ji wuo àkwà ọhụrụ?\n6. Kedu isi okwu akụkọ a?\nAnswers:\n1. Otu iyi.\n2. Mmiri ozuzo.\n3. Abụọ.\n4. Nkiru ji achara; Ikenna ji eriri.\n5. Atọ.\n6. Nrụkọrịta ọrụ na-ejikọta ndị mmadụ.",
+   "conclusion": "Pass the string through the class so that every student holds it for a moment. Whoever holds it says one word that joins people: udo, enyi, ekele, egwuregwu.",
+   "assignment": "1. Dee mmechi ọzọ maka akụkọ a n'ahịrịokwu isii.\n2. Kọwaa Nkiru n'ahịrịokwu atọ. Were ihe o mere gosi agwa ya.\n3. Dee otu ihe ndị obodo gị rụkọrọ ọnụ, ma ọ bụ ihe ha kwesịrị ịrụkọ.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Ebe na usoro akụkọ (setting and plan of the story)",
+     "alt": "Above, the villages Ụmụeze and Ụmụọma on the two sides of a stream, joined by the new bridge. Below, three boxes: esemokwu, who shall repair the bridge; mgbanwe, the children begin; mmechi, both towns work together."
+    }
+   ],
+   "care": "Read this first: children in the story begin to build a bridge. Say clearly that in real life building over water is work for adults, and that no student goes into or over a flooded stream."
+  },
+  {
+   "id": "j3-igbo-2-08",
+   "term": 2,
+   "week": 8,
+   "topic": "Igbo n'Ekwentị na Kọmputa",
+   "subtopic": "Writing Igbo on phones and computers, safely and correctly",
+   "minutes": 40,
+   "covers": [],
+   "objectives": "By the end of the lesson, students should be able to:\n1. explain why dots matter in a typed message.\n2. describe one way to type ị, ọ, ụ and ṅ.\n3. write a short message in correct Igbo.\n4. give four rules for safe messages.",
+   "materials": "Chalkboard, Figure 1, a keyboard drawn on cardboard. No phone or power is needed.",
+   "previous_knowledge": "Students know the four dotted letters, tone and ways of sending messages.",
+   "introduction": "Write a message without dots: \"Biko weta oku.\" Ask, \"What shall I bring? A call? Fire? Light?\" (ọkụ is fire or light; oku is a call.) Say, \"A message without dots makes the reader guess. Today we stop the guessing.\"",
+   "presentation": "Step 1: Akara dị mkpa. Compare pairs on the board: oku (call), ọkụ (fire); isi (head), ịsa (to wash) shows that i and ị are different sounds; nụọ or ṅụọ: for \"drink\" only ṅụọ is right. The dots belong to the spelling of Igbo on paper and on the screen.\n\nStep 2: Otu e si ede ha. Draw Figure 1. On many phones one holds a finger on the letter i, o, u or n; a small row of forms opens; one slides to the dotted one. If the row does not show it, an Igbo keyboard can be added in the settings of many phones and computers, or one copies the letter from an older text. Let students practise on the cardboard keyboard: hold, slide, lift.\n\nStep 3: Okwu teknụzụ. Many words are taken from English and spelt the Igbo way; for others there are Igbo words.\nekwentị (phone), kọmputa (computer), ịntanetị (internet), ozi (message), foto (photo), okwuntughe (password)\nSentences: Zitere m ozi. (Send me a message.) Echefula okwuntughe gị. (Do not forget your password.)\n\nStep 4: Ozi doro anya. A good message has a greeting, the matter, and a name when the number is new. Correct together: \"bia echi 4 biko\" becomes \"Ụtụtụ ọma, Ada. Biko, bịa echi n'elekere anọ. Ọ bụ mụ, Chidi.\" Students write a message of three sentences on paper and pass it to a partner, who answers. This is a chat without a phone.\n\nStep 5: Nchekwa. Write the rules as commands.\n1. Enyela onye ọ bụla okwuntughe gị. (Give nobody your password.)\n2. Ezigala onye ị na-amaghị foto gị ma ọ bụ adreesị gị. (Do not send a stranger your photo or address.)\n3. Edela ihe ga-ewute mmadụ. (Do not write what hurts somebody.)\n4. Ọ bụrụ na ozi atụọ gị ụjọ, gwa onye okenye. (If a message frightens you, tell an adult.)\nAdd: check news before you send it on; ask, \"Onye kwuru ya? Ọ̀ bụ eziokwu?\"\n\nBoard summary:\nAkara n'okpuru ị, ọ, ụ na akara n'elu ṅ dị mkpa:\noku = call; ọkụ = fire, light\nOtu e si ede ha: jide mkpụrụedemede, họrọ nke nwere akara.\nOzi ọma nwere: ekele, okwu doro anya, aha\nIwu nchekwa:\n1. Enyela onye ọ bụla okwuntughe gị.\n2. Ezigala onye ị na-amaghị foto gị.\n3. Edela ihe ga-ewute mmadụ.\n4. Gwa onye okenye ma ozi atụọ gị ụjọ.\nOkwu ọhụrụ:\nekwentị = phone\nịntanetị = internet\nokwuntughe = password\nfoto = photo\nnchekwa = safety\nAsụsụ Igbo dị ndụ mgbe anyị na-ede ya.",
+   "evaluation": "1. Gịnị ka \"oku\" pụtara? Gịnị ka \"ọkụ\" pụtara?\n2. Kedu mkpụrụedemede anọ nwere akara?\n3. Dezie ozi a: biko weta mmiri onunu\n4. Kedu ihe atọ dị n'ozi ọma?\n5. Onye ka i kwesịrị inye okwuntughe gị?\n6. Gịnị ka ị ga-eme ma ozi atụọ gị ụjọ?\nAnswers:\n1. oku: call; ọkụ: fire ma ọ bụ light.\n2. ị, ọ, ụ, ṅ.\n3. Biko, weta mmiri ọṅụṅụ.\n4. Ekele, okwu doro anya, aha.\n5. Ọ dịghị onye ọ bụla. (Parents of a young child may help to keep it.)\n6. Aga m agwa onye okenye m tụkwasịrị obi.",
+   "conclusion": "Three paper messages are read aloud with their answers. The class counts the dots that were forgotten; they are added in colour. Ask who will write the next real message in Igbo to a grandparent.",
+   "assignment": "1. Dee ozi atọ nke ahịrịokwu atọ: nye nne gị, nye enyi gị, nye onye nkuzi gị.\n2. Dezie: (a) kedu ka i mere (b) o na-anu mmiri (c) anyi huru gi n'ahia\n3. Dee iwu ise maka otu ozi (group chat) nke klaasị gị.\nAnswers:\n2. (a) Kedu ka i mere? (b) Ọ na-aṅụ mmiri. (c) Anyị hụrụ gị n'ahịa.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Otu e si ede ị, ọ, ụ na ṅ (how to type the marked letters)",
+     "alt": "Four keys i, o, u, n. From each an arrow leads up to the marked letter ị, ọ, ụ, ṅ: hold the key and choose. Below, the same message without marks and written rightly: Biko, weta mmiri ọṅụṅụ."
+    }
+   ],
+   "care": "Read this first: students write on paper, so nobody needs a phone. Real passwords, numbers and photos stay out of the lesson. If a student reports threats or shameful messages, do not blame; keep the proof, and tell the school head and the parents."
+  },
+  {
+   "id": "j3-igbo-2-09",
+   "term": 2,
+   "week": 9,
+   "topic": "Okwu Ihu Ọha",
+   "subtopic": "Public speaking: a speech of welcome in Igbo",
+   "minutes": 40,
+   "covers": [],
+   "objectives": "By the end of the lesson, students should be able to:\n1. name the four parts of a short speech.\n2. greet an audience in the right order.\n3. use voice, eyes and pauses well.\n4. give a speech of about one minute.",
+   "materials": "Chalkboard, Figure 1, a watch, cards for key words.",
+   "previous_knowledge": "Students can plan a composition, use proverbs with \"Ndị Igbo na-asị na\" and greet by time and occasion.",
+   "introduction": "Speak one sentence twice: first mumbling to the floor, then with your head up, slowly and warmly: \"Nnọọnụ! Obi dị anyị ụtọ ịhụ unu.\" Ask the class to list what changed. (Voice, eyes, speed, face.) The words were the same.",
+   "presentation": "Step 1: Ngalaba anọ. Draw Figure 1 and explain.\n1. Ekele: greet from the most senior to all: \"Onye isi ụlọ akwụkwọ, ndị nkuzi, ndị nne na nna, ụmụ akwụkwọ ibe m, ekelee m unu!\"\n2. Ihe kpatara: say why we are here.\n3. Isi okwu: one or two points, perhaps with a proverb.\n4. Mmechi: a wish and thanks.\nAt Igbo gatherings a speaker often calls \"Igbo kwenu!\" and the people answer \"Yaa!\" It wakes the listeners and joins them. Try it three times.\n\nStep 2: Okwu nlereanya. Read it as a speaker would.\nOnye isi ụlọ akwụkwọ, ndị nkuzi, ndị nne na nna, ụmụ akwụkwọ ibe m, ekelee m unu niile!\nAha m bụ Amara. N'aha JSS 3, ana m asị unu: Nnọọnụ n'ụbọchị omenala anyị!\nTaa, unu ga-ahụ ejiji, egwu na nri sitere n'ọtụtụ obodo Naịjirịa. Ndị Igbo na-asị: Egbe bere, ugo bere. Omenala ọ bụla nwere ebe ya n'ụlọ akwụkwọ anyị.\nKa ụbọchị a tọọ unu ụtọ. Daalụnụ!\nStudents find the four parts and the proverb.\n\nStep 3: Olu na ahụ. Practise four things one after the other with the first sentence: stand still on both feet; look at three points of the room; speak slowly, with a pause after each group you greet; let the last word be heard. Nervousness is normal: breathe in once before you begin.\n\nStep 4: Kaadị okwu. A speaker does not read a whole page. Write only key words on a card: ekele / JSS 3, nnọọ / ejiji, egwu, nri / ilu / daalụ. Show how you look down for a second and up again.\n\nStep 5: Okwu gị. Students choose an occasion: welcome of new students, thanks to a teacher, a birthday of a grandparent. They make a card in five minutes and speak in groups of four, one minute each. The group says first what was good, then one thing to improve. Two speak before the class.\n\nBoard summary:\nNgalaba okwu ihu ọha:\n1. ekele (malite n'onye kacha okenye n'ọkwa)\n2. ihe kpatara nzukọ\n3. isi okwu, ma ọ bụ ilu\n4. mmechi: ọchịchọ ọma na ekele\nAhịrịokwu ndị bara uru:\n... ekelee m unu!\nN'aha klaasị anyị, ana m asị unu nnọọ.\nNdị Igbo na-asị na ...\nKa ụbọchị a tọọ unu ụtọ. Daalụnụ!\nIhe na-enye aka: kwụrụ ọtọ, lee ndị mmadụ anya, kwuo nwayọ, kwuo ka a nụ.\nOkwu ọhụrụ: okwu ihu ọha = public speech; n'aha = in the name of; ọchịchọ ọma = good wish",
+   "evaluation": "1. Depụta ngalaba anọ okwu ihu ọha.\n2. Onye ka Amara buru ụzọ kelee?\n3. Kedu ilu dị n'okwu nlereanya?\n4. Kedu azịza ndị mmadụ na-aza \"Igbo kwenu\"?\n5. Gịnị ka e na-ede na kaadị okwu?\n6. Nye ihe abụọ na-eme ka okwu dị mma.\nAnswers:\n1. ekele, ihe kpatara nzukọ, isi okwu, mmechi.\n2. Onye isi ụlọ akwụkwọ.\n3. Egbe bere, ugo bere.\n4. Yaa!\n5. Naanị isi okwu ole na ole.\n6. Abụọ ọ bụla: ịkwụ ọtọ, ile ndị mmadụ anya, ikwu nwayọ, ikwu ka a nụ.",
+   "conclusion": "The whole class stands and greets an invisible audience together: \"Ekelee m unu niile!\" Ask at which real occasion this term one of them could speak in Igbo.",
+   "assignment": "1. Mụọ okwu gị nke ọma, kwuo ya n'ihu ezinaụlọ gị.\n2. Dee okwu ekele (thanks) nke ahịrịokwu isii maka onye nkuzi na-apụ apụ.\n3. Gee onye na-ekwu okwu ihu ọha ntị. Dee ihe abụọ o mere nke ọma.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Ngalaba okwu ihu ọha (parts of a public speech)",
+     "alt": "Four boxes joined by arrows: greeting; the reason for coming together; the main points with one proverb; the closing with a wish and thanks. Each has words from the model speech."
+    }
+   ]
+  },
+  {
+   "id": "j3-igbo-2-10",
+   "term": 2,
+   "week": 10,
+   "topic": "Edemede Nkọwa Echiche: Uru Agụmakwụkwọ Bara",
+   "subtopic": "An expository composition: explaining an idea with points and examples",
+   "minutes": 40,
+   "covers": [],
+   "objectives": "By the end of the lesson, students should be able to:\n1. say what an expository composition (edemede nkọwa echiche) does.\n2. order points from the general to the example.\n3. write a paragraph with point, reason and example.\n4. write a composition of about one hundred and twenty words.",
+   "materials": "Chalkboard, Figure 1, exercise books.",
+   "previous_knowledge": "Students have written descriptive, narrative, process and argumentative compositions.",
+   "introduction": "Write \"Agụmakwụkwọ dị mma.\" (Education is good.) Ask, \"Is this true?\" (Yes.) \"Did you learn anything from my sentence?\" (No.) Say, \"It is a door without a house. An expository composition builds the house behind it: why, how, for example.\"",
+   "presentation": "Step 1: Gịnị ka ọ na-eme? \"Edemede nkọwa echiche na-akọwa otu echiche nke ọma, jiri isi okwu na ọmụmaatụ.\" (It explains an idea well with points and examples.) It does not quarrel with another opinion, as edemede arụmụka does; it makes something clear.\n\nStep 2: Isi okwu, ihe kpatara, ọmụmaatụ. Draw Figure 1: each paragraph is a small house of three floors.\nIsi okwu: Agụmakwụkwọ na-emepe anya. (Education opens the eyes.)\nIhe kpatara: n'ihi na anyị na-amụta ihe banyere ụwa.\nỌmụmaatụ: Onye gụrụ akwụkwọ nwere ike ịgụ ihe e dere na karama ọgwụ. (Who can read is able to read what is written on a medicine bottle.)\n\nStep 3: Ịchịkọta isi okwu. Groups collect points on the subject and choose three. Possible: ọ na-emepe anya; ọ na-enye ọrụ; ọ na-eme ka obodo too; ọ na-akụzi nsọpụrụ. For every point they need a reason and an example from the own town.\n\nStep 4: Edemede nlereanya. Read; students find the three floors in paragraph 2.\nAgụmakwụkwọ bụ igodo ndụ. N'edemede a, m ga-akọwa uru atọ ọ bara.\nNke mbụ, ọ na-emepe anya. Onye gụrụ akwụkwọ na-amụta ihe banyere ụwa. Ọmụmaatụ, nne nne m mụtara ịgụ ihe mgbe o mere agadi. Ugbu a, ọ na-agụ akwụkwọ ozi ya n'onwe ya.\nNke abụọ, ọ na-enye ọrụ. Onye nkuzi, dọkịta na onye na-arụzi ụgbọala niile mụtara ọrụ ha.\nNke atọ, ọ na-eme ka obodo too. Ndị maara ihe na-ewu ụlọ ọgwụ na ụzọ ọma.\nN'ikpeazụ, ka anyị niile, ụmụ nwoke na ụmụ nwaanyị, gaa akwụkwọ. Agụmakwụkwọ bụ akụ onye ohi na-enweghị ike izu.\n\nStep 5: Ide ihe. Students write on \"Uru Agụmakwụkwọ Bara\" with points of their own, or on \"Uru Osisi Bara\" (the use of trees). Five paragraphs. Partners check with three signs in the margin: I (isi okwu), K (ihe kpatara), Ọ (ọmụmaatụ).\n\nBoard summary:\nEdemede nkọwa echiche na-akọwa otu echiche nke ọma.\nNhazi:\n1. mmalite: isiokwu na ihe m ga-akọwa\n2. isi okwu nke mbụ\n3. isi okwu nke abụọ\n4. isi okwu nke atọ\n5. mmechi\nNkebi ọ bụla nwere: isi okwu, ihe kpatara, ọmụmaatụ.\nUru agụmakwụkwọ:\nọ na-emepe anya; ọ na-enye ọrụ; ọ na-eme ka obodo too\nOkwu enyemaka: nke mbụ, nke abụọ, ọmụmaatụ, n'ihi na, n'ikpeazụ\nOkwu ọhụrụ:\nagụmakwụkwọ = education\nechiche = idea, thought\nakụ = wealth\nonye ohi = thief",
+   "evaluation": "1. Gịnị ka edemede nkọwa echiche na-eme?\n2. Kedu ihe atọ dị na nkebi ọ bụla?\n3. Kedu uru agụmakwụkwọ atọ dị n'edemede nlereanya?\n4. Gịnị ka nne nne onye dere ya mụtara?\n5. Kedu okwu na-ewebata ihe atụ?\n6. Kedu mbụrụ dị n'ahịrịokwu mbụ nke edemede ahụ?\nAnswers:\n1. Ọ na-akọwa otu echiche nke ọma, jiri isi okwu na ọmụmaatụ.\n2. isi okwu, ihe kpatara, ọmụmaatụ.\n3. Ọ na-emepe anya; ọ na-enye ọrụ; ọ na-eme ka obodo too.\n4. Ịgụ ihe.\n5. Ọmụmaatụ.\n6. Agụmakwụkwọ bụ igodo ndụ.",
+   "conclusion": "Each student reads the best example of the partner, not of the own text. The class votes silently for the example nobody will forget. Announce that next term everything learnt in three years is revised.",
+   "assignment": "1. Dechaa edemede gị nke ọma.\n2. Dee otu nkebi (isi okwu, ihe kpatara, ọmụmaatụ) maka isiokwu a: \"Uru mmiri dị ọcha bara\".\n3. Depụta ụdị edemede ise anyị mụtara na ihe nke ọ bụla na-eme.\nAnswers:\n3. edemede nkọwa: na-akọwa otu ihe dị; edemede akụkọ: na-akọ ihe mere eme; edemede usoro: na-akọwa otu e si eme ihe; edemede arụmụka: na-akwado otu akụkụ; edemede nkọwa echiche: na-akọwa echiche.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Nkebi dị ka ụlọ (a paragraph is like a house)",
+     "alt": "A house with a roof and three floors. The roof is one paragraph; the floors are isi okwu, the point; ihe kpatara, the reason; ọmụmaatụ, the example, each with a sentence about education."
+    }
+   ]
+  },
+  {
+   "id": "j3-igbo-3-01",
+   "term": 3,
+   "week": 1,
+   "topic": "Nleghachi: Ụda, Nkejiokwu na Ụdaolu",
+   "subtopic": "Revision: sounds, vowel harmony, syllables and tone",
+   "minutes": 40,
+   "covers": [],
+   "objectives": "By the end of the lesson, students should be able to:\n1. name the vowels, consonants and double letters from memory.\n2. sort words by vowel harmony and break them into syllables.\n3. tell four words apart by their tone.\n4. correct own mistakes with a checklist.",
+   "materials": "Chalkboard, Figure 1, a sheet of paper for each student to keep as a revision page.",
+   "previous_knowledge": "Students learnt the alphabet, vowel harmony and tone in JSS 1 and syllables in JSS 2.",
+   "introduction": "Say, \"This term we learn nothing new and yet we learn the most: we make sure that nothing is lost.\" Give two minutes. Each student writes the alphabet from memory. Then partners exchange and count: 36 letters? Who has all 36 on the first try stands up and gets a clap.",
+   "presentation": "Step 1: Akụkụ ụdaasụsụ. Draw Figure 1 and let students fill in the numbers and examples by heart: ụdaume 8, mgbochiume 28, of these mkpị 9. All examples come from the class.\n\nStep 2: Ndakọrịta ụdaume. Write ten words. Students put them into Otu A (a, ị, ọ, ụ) or Otu E (e, i, o, u).\nọkụ, ego, osisi, akwa, ube, ụzọ, isi, ọcha, enyi, aka\nOtu A: ọkụ, akwa, ụzọ, ọcha, aka. Otu E: ego, osisi, ube, isi, enyi.\nThen the pronoun: ... gụrụ akwụkwọ (Ọ). ... dere aha ya (O). ... zụtara ji (Ọ). ... biri n'Aba (O).\n\nStep 3: Nkejiokwu. Work out and clap:\nmkpụrụ: m-kpụ-rụ (3)\nụgbọala: ụ-gbọ-a-la (4)\nogologo: o-go-lo-go (4)\nagbamakwụkwọ: a-gba-ma-kwụ-kwọ (5)\nAsk for the usual traps: the first m alone, and gb and kw never cut.\n\nStep 4: Ụdaolu. Four students stand in front: crying, cloth, egg, bed. Read a word; the right one steps forward: àkwá (egg), ákwà (cloth), ákwá (crying), àkwà (bed). Then three sentences without marks; the class adds them: Ọkụkọ yiri akwa. (àkwá) Nwata na-ebe akwa. (ákwá) Eze dina n'elu akwa. (àkwà)\n\nStep 5: Ajụjụ ngwa ngwa. Groups write three questions of their own on these topics and ask the next group. A wrong answer goes on the list \"Ihe m ga-amụ ọzọ\" (what I must study again). Each student leaves with such a list; an honest list is worth more than a clean one.\n\nBoard summary:\nMkpụrụedemede Igbo: 36\nỤdaume: 8 (a, e, i, ị, o, ọ, u, ụ)\nMgbochiume: 28; mkpị: 9 (ch, gb, gh, gw, kp, kw, nw, ny, sh)\nOtu A: a, ị, ọ, ụ. Ọ gụrụ akwụkwọ.\nOtu E: e, i, o, u. O dere aha ya.\nNkejiokwu: m-kpụ-rụ (3); ụ-gbọ-a-la (4); a-gba-ma-kwụ-kwọ (5)\nỤdaolu: ákwá = crying; ákwà = cloth; àkwá = egg; àkwà = bed, bridge\nAjụjụ nlele: Etinyere m akara niile? Ekewara m okwu nke ọma?\nIhe m ga-amụ ọzọ: ...",
+   "evaluation": "1. Mgbochiume mkpị ole dị n'Igbo? Depụta ise.\n2. Kedu otu ụdaume okwu a dị: osisi?\n3. Mezue: ... riri nri. (Ọ ma ọ bụ O)\n4. Kewaa okwu a: nnụnụ.\n5. Nkejiokwu ole dị n'okwu a: egwuregwu?\n6. Kedu nke pụtara \"egg\": àkwá ma ọ bụ ákwà?\nAnswers:\n1. Itoolu; ise ọ bụla: ch, gb, gh, gw, kp, kw, nw, ny, sh.\n2. Otu E.\n3. O.\n4. n-nụ-nụ.\n5. Anọ: e-gwu-re-gwu.\n6. àkwá.",
+   "conclusion": "Say the alphabet as a chain, one letter for each student, twice as fast as in JSS 1. Whoever sits at a vowel stands up. Eight must stand in each full round.",
+   "assignment": "1. Kewaa okwu ndị a, dee nkejiokwu ole ha nwere: ahụike, nkịta, omenala, mmanwụ.\n2. Dee okwu ise nke Otu A na ise nke Otu E n'eleghị akwụkwọ anya.\n3. Mụọ ihe atọ dị na ndepụta \"Ihe m ga-amụ ọzọ\".\nAnswers:\n1. a-hụ-i-ke (4); n-kị-ta (3); o-me-na-la (4); m-ma-nwụ (3).",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Akụkụ ụdaasụsụ (the sounds in one picture)",
+     "alt": "A tree. 36 letters: 8 vowels in two groups, a, ị, ọ, ụ and e, i, o, u; 28 consonants, 19 with one sign and 9 double letters. Below: a word is made of syllables and tone."
+    }
+   ]
+  },
+  {
+   "id": "j3-igbo-3-02",
+   "term": 3,
+   "week": 2,
+   "topic": "Nleghachi: Nsoroedide na Akaraedemede",
+   "subtopic": "Revision: spelling and punctuation, a workshop for finding mistakes",
+   "minutes": 40,
+   "covers": [],
+   "objectives": "By the end of the lesson, students should be able to:\n1. state five rules of Igbo spelling.\n2. use six punctuation marks correctly.\n3. find ten mistakes in a short text.\n4. explain each correction with a rule.",
+   "materials": "Chalkboard, the text with mistakes on cardboard, chalk of another colour.",
+   "previous_knowledge": "Students know the dots, the hyphen after na and ga, n' before a vowel, and the marks . , ? ! : and \" \".",
+   "introduction": "Put a red pen or coloured chalk behind the ear. Say, \"Today you are the teachers, and I am a careless student. My text has exactly ten mistakes. Whoever finds nine should not sleep before the tenth.\" Do not show the text yet: first the tools.",
+   "presentation": "Step 1: Iwu ise. Students name the rules and give an example; you write.\n1. Dots: ị, ọ, ụ below, ṅ above: ụlọ, ṅụọ.\n2. The ending is joined to its verb: gara, abịaghị, rienụ.\n3. Hyphen after na and ga before a verb: na-eri, ga-abịa.\n4. n' before a vowel for place: n'ụlọ; but na Kano.\n5. Capital letters at the beginning of a sentence and for names: Ngozi, Enugwu.\n\nStep 2: Akara isii. Ask for the job of each mark: . ends a statement; , makes a short pause or separates things in a list; ? ends a question; ! shows feeling or a strong command; : comes before a list or speech; \" \" hold the exact words of a speaker.\n\nStep 3: Ndezi ọnụ. Do three together.\nAda na eri nri na ulo becomes Ada na-eri nri n'ụlọ.\nNne m sịrị bịa rie nri becomes Nne m sịrị: \"Bịa rie nri.\"\nKedu aha gi becomes Kedu aha gị?\n\nStep 4: Ederede nwere njehie iri. Now show the careless text:\nụnyaahụ emeka gara ahia. o zụtara oroma unere na ose. Ugbu a, o na eri nri. Kedu ebe ọ nọ.\nPairs search for five minutes. Correct text:\nỤnyaahụ, Emeka gara ahịa. Ọ zụtara oroma, unere na ose. Ugbu a, ọ na-eri nri. Kedu ebe ọ nọ?\nThe ten: 1 capital Ụ; 2 comma after Ụnyaahụ; 3 capital E; 4 ị in ahịa; 5 capital at the new sentence; 6 the dot of Ọ; 7 comma after oroma; 8 the dot of ọ in the third sentence; 9 the hyphen in na-eri; 10 the question mark.\n\nStep 5: Ime njehie n'uche. Each student writes a correct text of three sentences, then copies it with five mistakes on a slip. Neighbours exchange and repair. The writer checks with the correct text.\n\nBoard summary:\nIwu nsoroedide ise:\n1. akara n'okpuru ị, ọ, ụ; n'elu ṅ\n2. mgbakwụnye na-esoro ngwaa ya: gara, abịaghị\n3. akara njikọ: na-eri, ga-abịa\n4. n' tupu ụdaume: n'ụlọ; na Kano\n5. mkpụrụedemede ukwu: mmalite ahịrịokwu na aha\nAkaraedemede: kpọm (.), rịkọm (,), akara ajụjụ (?), akara mkpu (!), kpọm abụọ (:), akara okwu ọnụ (\" \")\nUsoro ndezi: gụọ otu ugboro maka akara ị, ọ, ụ; gụọ ọzọ maka akara njikọ; gụọ nke atọ maka kpọm na mkpụrụedemede ukwu.\nỌmụmaatụ: Nne m sịrị: \"Bịa rie nri.\"\nOkwu ọhụrụ: njehie = mistake; ndezi = correction",
+   "evaluation": "1. Dezie: chidi na agụ akwukwo\n2. Dezie: Anyị bi na Aba\n3. Tinye akara: Zụta ihe ndị a ji ose na nnu\n4. Tinye akara: Ebee ka ị na-aga\n5. Kedu akara na-agbachi okwu mmadụ kwuru?\n6. Gịnị mere \"aga ghị\" ji bụrụ njehie?\nAnswers:\n1. Chidi na-agụ akwụkwọ.\n2. Anyị bi n'Aba.\n3. Zụta ihe ndị a: ji, ose na nnu.\n4. Ebee ka ị na-aga?\n5. Akara okwu ọnụ (\" \").\n6. N'ihi na mgbakwụnye na-esoro ngwaa ya: agaghị.",
+   "conclusion": "Ask which of the ten mistakes was found last. Let the class make a rule out of it: the mistake that hides best is the one to look for first in the own text.",
+   "assignment": "1. Degharịa ederede a nke ọma: \"ngozi na obi gara ulọ akwukwo. ha hụrụ onye nkuzi ha. o sịrị ha nnọọ\"\n2. Dee edemede nke ahịrịokwu isii. Gụọ ya ugboro atọ dị ka usoro ndezi si dị.\nAnswers:\n1. Ngozi na Obi gara ụlọ akwụkwọ. Ha hụrụ onye nkuzi ha. Ọ sịrị ha: \"Nnọọ!\""
+  },
+  {
+   "id": "j3-igbo-3-03",
+   "term": 3,
+   "week": 3,
+   "topic": "Nleghachi: Nkejiasụsụ",
+   "subtopic": "Revision: the parts of speech in use",
+   "minutes": 40,
+   "covers": [],
+   "objectives": "By the end of the lesson, students should be able to:\n1. name the part of speech of any simple word in a sentence.\n2. fill gaps with a word of the right kind.\n3. tell the three kinds of na apart.\n4. build sentences after a pattern.",
+   "materials": "Chalkboard, Figure 1, eight headings on cardboard, a soft ball or a bundle of cloth.",
+   "previous_knowledge": "Students learnt the eight parts of speech in first term.",
+   "introduction": "Throw the soft ball to a student and say \"ngwaa!\" He or she calls a verb and throws the ball on with another name: \"nkọwaaha!\" Nobody may repeat a word. After three minutes ask which part of speech was hardest.",
+   "presentation": "Step 1: Tebụl nleghachi. Draw the empty table of Figure 1 and fill it with words from the ball game. For each line ask for the test question: Is it a name? Does it stand for a name? Is it done? Does it describe a name? Does it tell how, when or where? Does it show place? Does it join? Is it a cry?\n\nStep 2: Mezue oghere. Do the first two together, the others alone. The kind of word is given in brackets.\n1. ... gara ahịa ụnyaahụ. (mkpọaha: for example Ada)\n2. Nna m zụtara akpa ... (nkọwaaha: ọhụrụ, ọma, ọcha)\n3. Nkịta ahụ na-agba ọsọ ... (nkwuwa: ngwa ngwa)\n4. Ọ dị nta, ... o nwere ike. (njikọ: mana)\n5. Akwụkwọ dị ...elu tebụl. (mbuụzọ: n')\n6. ...! Efere atiwala. (ntimkpu: Ewoo)\n\nStep 3: Na atọ. Students write 1, 2 or 3 above each na: 1 joins, 2 shows place, 3 belongs to the verb.\nNgozi na Halima na-agụ egwu na klaasị. The answer: 1, 3, 2.\nEze na-ere ji na ede na Nsụka. The answer: 3, 1, 2.\n\nStep 4: Wuo ahịrịokwu. Give a pattern; groups fill it.\nmkpọaha + nkọwaaha + ngwaa + mkpọaha + nkwuwa\nExample: Nwata ọma gụrụ akwụkwọ ụnyaahụ.\nnnọchiaha + ngwaa + mbuụzọ + mkpọaha\nExample: Ha bịara n'ụtụtụ.\nEvery group reads two; the others check the order.\n\nStep 5: Ule nta. Write one sentence: \"Ụmụaka na-agba bọọlụ n'èzí, mana mmiri malitere izo.\" Each student writes the parts of speech of ụmụaka, na-agba, bọọlụ, mana, malitere. Exchange and mark: ụmụaka mkpọaha, na-agba ngwaa, bọọlụ mkpọaha, mana njikọ, malitere ngwaa. Five right is excellent; three or fewer means one more look at the table tonight.\n\nBoard summary:\nAjụjụ nlele maka nkejiasụsụ:\nmkpọaha: Ọ̀ bụ aha? (Ada, ụlọ)\nnnọchiaha: Ọ̀ na-anọchi anya aha? (ọ, ha)\nngwaa: Ọ̀ na-egosi omume? (gara, na-eri)\nnkọwaaha: Ọ̀ na-akọwa aha? (ọma, nnukwu)\nnkwuwa: Olee otu, olee mgbe, olee ebe? (ngwa ngwa, taa)\nmbuụzọ: na, n' (ebe)\nnjikọ: na, mana, n'ihi na\nntimkpu: Ewoo! Chei!\nNa atọ: Ngozi na Halima (njikọ) na-agụ egwu (ngwaa) na klaasị (mbuụzọ).\nUsoro ahịrịokwu: Nwata ọma gụrụ akwụkwọ ụnyaahụ.\nỌrụ okwu na-arụ n'ahịrịokwu na-egosi nkejiasụsụ ya. Mee ahịrịokwu iji nwalee ya.",
+   "evaluation": "1. Kedu nkejiasụsụ \"unu\" bụ?\n2. Kedu nkejiasụsụ \"nwayọ nwayọ\" bụ?\n3. Kedu nkọwaaha dị n'ahịrịokwu a: Ezigbo enyi m bịara?\n4. Mezue jiri njikọ: Achọrọ m ịbịa, ... ahụ adịghị m mma.\n5. Kedu ọrụ \"na\" na-arụ na: ji na mmanụ?\n6. Dee ahịrịokwu nwere ntimkpu.\nAnswers:\n1. Nnọchiaha.\n2. Nkwuwa.\n3. Ezigbo.\n4. mana.\n5. Ọ bụ njikọ; ọ na-ejikọta ji na mmanụ.\n6. Ọmụmaatụ: Ewoo! Mmiri ezoola ebe niile.",
+   "conclusion": "The ball goes round once more: now a student says a word and the next must name its part of speech before throwing on.",
+   "assignment": "1. Dee nkejiasụsụ nke okwu ọ bụla: Ha hụrụ nnukwu agwọ n'ubi ụnyaahụ.\n2. Dee ahịrịokwu atọ soro usoro a: mkpọaha + ngwaa + mkpọaha + nkwuwa.\nAnswers:\n1. Ha: nnọchiaha; hụrụ: ngwaa; nnukwu: nkọwaaha; agwọ: mkpọaha; n': mbuụzọ; ubi: mkpọaha; ụnyaahụ: nkwuwa.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Tebụl nkejiasụsụ (table to fill)",
+     "alt": "A table with the eight parts of speech and a test question for each. The last column is empty for the words of the class."
+    }
+   ]
+  },
+  {
+   "id": "j3-igbo-3-04",
+   "term": 3,
+   "week": 4,
+   "topic": "Nleghachi: Ngwaa na Ahịrịokwu",
+   "subtopic": "Revision: verbs in four times, commands and joined sentences",
+   "minutes": 40,
+   "covers": [],
+   "objectives": "By the end of the lesson, students should be able to:\n1. give four forms of ten verbs without help.\n2. choose the right form from the word of time.\n3. give a command and a prohibition for a situation.\n4. join sentences in three ways.",
+   "materials": "Chalkboard, Figure 1, ten verb cards, four signs: ụnyaahụ, ugbu a, echi, e meela ya.",
+   "previous_knowledge": "Students know the past, the present with na-, the future with ga-, the perfect with -la, commands and prohibitions.",
+   "introduction": "Hang the four signs in the four corners. Say a verb form, for example \"riela\". Eight students walk to the corner that fits. The class says, \"Eziokwu!\" or \"Laghachi!\" (Go back!) Use gara, na-ede, ga-azụ, bịala, sara, na-agụ.",
+   "presentation": "Step 1: Tebụl ngwaa. Draw Figure 1 with only the first column and fill the rest together.\nịga: gara, na-aga, ga-aga, gaala\niri: riri, na-eri, ga-eri, riela\nide: dere, na-ede, ga-ede, deela\nịgụ: gụrụ, na-agụ, ga-agụ, gụọla\nịsa: sara, na-asa, ga-asa, saala\nAsk for the pattern of each column in one sentence.\n\nStep 2: Okwu oge na-achị. The word of time decides. Students complete:\nỤnyaahụ, Ada ... leta. (ide: dere)\nUgbu a, ha ... nri. (iri: na-eri)\nEchi, anyị ... ahịa. (ịga: ga-aga)\nObi ... akwụkwọ ahụ; ọ gwụla. (ịgụ: agụọla)\nRemind them: after a name the perfect takes a or e in front: Obi agụọla. After ọ it does not: Ọ gụọla.\n\nStep 3: Mee, emela. Give situations; students give both forms.\nThe floor is wet: Jiri nwayọ! Agbala ọsọ!\nSomebody writes on the wall: Dee n'akwụkwọ! Edela n'aja ụlọ!\nFood is not yet washed: Saa ya! Erila ya!\n\nStep 4: Ijikọ. Take two sentences: Mmiri na-ezo. Anyị nọ n'ụlọ. Join them with three words and compare the meaning.\nAnyị nọ n'ụlọ n'ihi na mmiri na-ezo. (reason)\nỌ bụrụ na mmiri ezoo, anyị ga-anọ n'ụlọ. (condition)\nMgbe mmiri na-ezo, anyị nọ n'ụlọ. (time)\n\nStep 5: Akụkọ gbajiri agbaji. Write a story with verbs in brackets; pairs repair it: Ụnyaahụ, Chidi (ịga) n'iyi. Ọ (ịhụ) azụ ukwu. Ọ (ịkpọ) enyi ya. Ugbu a, ha (iri) azụ ahụ. Echi, ha (ịlaghachi) n'iyi. The answer: gara, hụrụ, kpọrọ, na-eri, ga-alaghachi.\n\nBoard summary:\nOge gara aga: gara, riri, dere, gụrụ, sara\nUgbu a: na-aga, na-eri, na-ede, na-agụ, na-asa\nOge na-abịa: ga-aga, ga-eri, ga-ede, ga-agụ, ga-asa\nOge mmezu: gaala, riela, deela, gụọla, saala\nObi agụọla ya. Ọ gụọla ya. Agụọla m ya.\nNtịmiwu: gaa, rie, dee. Mgbochi: agala, erila, edela.\nIjikọ ahịrịokwu:\nn'ihi na (ihe kpatara), ọ bụrụ na (ọnọdụ), mgbe (oge)\nMgbe mmiri na-ezo, anyị nọ n'ụlọ.\nMgbe aha gasịrị, tinye a ma ọ bụ e: Obi eriela nri.\nOkwu oge na-enyere aka: ụnyaahụ, ugbu a, echi",
+   "evaluation": "1. Dee n'oge gara aga: Ha (ide) leta.\n2. Dee n'oge na-abịa: Nne m (ịzụ) ji echi.\n3. Dee n'oge mmezu: Ngozi (ịsa) efere.\n4. Dee mgbochi maka ngwaa iri.\n5. Mezue: Ọ bụrụ na ị ... akwụkwọ, ị ga-emeri. (ịgụ)\n6. Jikọọ jiri n'ihi na: Eze na-achị ọchị. O meriri.\nAnswers:\n1. Ha dere leta.\n2. Nne m ga-azụ ji echi.\n3. Ngozi asaala efere.\n4. Erila!\n5. gụọ.\n6. Eze na-achị ọchị n'ihi na o meriri.",
+   "conclusion": "Go back to the four corners with the forms of a new verb, ịzụ: zụrụ, na-azụ, ga-azụ, zụọla. This time the students call the forms themselves.",
+   "assignment": "1. Mee tebụl oge anọ maka ngwaa ndị a: ikwu, ịza, ịbịa.\n2. Dee akụkọ nke ahịrịokwu asatọ. Jiri oge gara aga ugboro anọ na oge na-abịa ugboro abụọ.\nAnswers:\n1. ikwu: kwuru, na-ekwu, ga-ekwu, kwuola; ịza: zara, na-aza, ga-aza, zaala; ịbịa: bịara, na-abịa, ga-abịa, bịala.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Ngwaa n'oge anọ (verbs in four times)",
+     "alt": "A table of five verbs in four times: yesterday, now, tomorrow and the perfect. For example ịga: gara, na-aga, ga-aga, gaala."
+    }
+   ]
+  },
+  {
+   "id": "j3-igbo-3-05",
+   "term": 3,
+   "week": 5,
+   "topic": "Nleghachi: Ọnụọgụgụ, Ego na Oge",
+   "subtopic": "Revision: numbers, money, days and clock time in daily tasks",
+   "minutes": 40,
+   "covers": [],
+   "objectives": "By the end of the lesson, students should be able to:\n1. read and write numbers up to 999,999 in Igbo.\n2. solve practical sums and say the answer in a sentence.\n3. work with market days and clock time.\n4. check an answer by a second way.",
+   "materials": "Chalkboard, Figure 1, number cards, a cardboard clock.",
+   "previous_knowledge": "Students know numbers up to otu nde, izu Igbo and elekere.",
+   "introduction": "Tell a story with a hole: \"Ngozi left home at ... on ... with ... naira and came back with ...\" Let the class fill in a time, a market day and two amounts. Ask, \"How much did she spend? When will that market be again?\" All parts of today are in this story.",
+   "presentation": "Step 1: Ịgụ na ide. Quick round with the cards: 48, 160, 507, 999, 1,020, 6,300, 15,075.\n48 = iri anọ na asatọ\n160 = otu narị na iri isii\n507 = narị ise na asaa\n1,020 = otu puku na iri abụọ\n6,300 = puku isii na narị atọ\n15,075 = puku iri na ise na iri asaa na ise\n\nStep 2: Ọrụ ego. Draw Figure 1, a price list invented for practice. Solve line by line.\nHalima buys 2 exercise books and 3 pens. 2 × 350 = 700; 3 × 100 = 300; 700 + 300 = 1,000. Ihe niile bụ otu puku naịra.\nShe pays with 2,000 naira. 2,000 − 1,000 = 1,000. Ego fọrọ ya bụ otu puku naịra.\nCheck: 1,000 + 1,000 = 2,000.\nA bag costs 4,500 naira. Chidi has 3,800. 4,500 − 3,800 = 700. Ọ chọrọ naịra narị asaa ọzọ.\n\nStep 3: Ụbọchị ahịa. Count on in fours.\nTaa bụ Orie. Kedu ụbọchị ọ ga-abụ mgbe ụbọchị itoolu gachara? 9 = 8 + 1. Eight days bring Orie back; one more is Afọ.\nTaa bụ Nkwọ. Kedu ụbọchị ọ bụ ụbọchị abụọ gara aga? Backwards: Afọ 1, Orie 2. Ọ bụ Orie.\n\nStep 4: Elekere. Set the clock and ask.\nUle malitere n'elekere itoolu, were awa abụọ na ọkara. Kedu mgbe ọ kwụsịrị? 9:00 + 2:30 = 11:30: elekere iri na otu na ọkara.\nNjem malitere n'elekere asatọ na nkeji iri abụọ, kwụsị n'elekere itoolu na nkeji iri. From 8:20 to 9:00 are 40 minutes, and 10 more: nkeji iri ise.\n\nStep 5: Ajụjụ nke gị. Groups write two tasks, one with money and one with time, solve them on the back and exchange. The answer counts only as a full Igbo sentence.\n\nBoard summary:\n160 = otu narị na iri isii\n507 = narị ise na asaa\n1,020 = otu puku na iri abụọ\n6,300 = puku isii na narị atọ\n15,075 = puku iri na ise na iri asaa na ise\nEgo: (2 × 350) + (3 × 100) = 1,000\n2,000 − 1,000 = 1,000 (ego fọrọ)\nIzu Igbo: Eke, Orie, Afọ, Nkwọ; aha na-alọta mgbe ụbọchị anọ gachara\n9:00 + awa abụọ na ọkara = 11:30\n8:20 ruo 9:10 = nkeji iri ise\nUsoro: gụọ ajụjụ; dee ihe ị maara; gbakọọ; lelee; dee azịza n'ahịrịokwu.\nOkwu ọhụrụ: ego fọrọ = change, money left; lelee = check",
+   "evaluation": "1. Dee 6,300 n'okwu.\n2. Dee n'akara: puku iri na abụọ na narị ise.\n3. Akwụkwọ abụọ bụ naịra 350 n'otu n'otu. Ego ole ka ha niile bụ?\n4. Taa bụ Eke. Kedu ụbọchị ọ ga-abụ mgbe ụbọchị ise gachara?\n5. Dee n'Igbo: 7:30\n6. Klaasị malitere n'elekere iri, kwụsị n'elekere iri na nkeji iri anọ. Nkeji ole ka o were?\nAnswers:\n1. Puku isii na narị atọ.\n2. 12,500.\n3. 2 × 350 = 700: naịra narị asaa.\n4. Orie (5 = 4 + 1).\n5. elekere asaa na ọkara.\n6. Nkeji iri anọ.",
+   "conclusion": "Tell the story of Ngozi once more with the numbers the class chose and let one student solve it on the board while the others whisper the steps.",
+   "assignment": "1. Dee n'okwu: 95; 240; 1,808; 20,016.\n2. Mama Uche rere oroma iri asatọ na naịra 50 n'otu n'otu. Ego ole ka o nwetara?\n3. Taa bụ Afọ. Kedu ụbọchị ọ ga-abụ mgbe ụbọchị iri gachara?\nAnswers:\n1. 95 = iri itoolu na ise; 240 = narị abụọ na iri anọ; 1,808 = otu puku na narị asatọ na asatọ; 20,016 = puku iri abụọ na iri na isii.\n2. 80 × 50 = 4,000: naịra puku anọ.\n3. Eke (10 = 8 + 2: Nkwọ, Eke).",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Ndepụta ọnụ ahịa (a price list for practice)",
+     "alt": "An invented price list of a shop: exercise book 350 naira, pen 100 naira, ruler 200 naira, bag 4,500 naira."
+    }
+   ]
+  },
+  {
+   "id": "j3-igbo-3-06",
+   "term": 3,
+   "week": 6,
+   "topic": "Nleghachi: Agụmagụ Ọdịnala",
+   "subtopic": "Revision: folktales, proverbs, riddles and idioms",
+   "minutes": 40,
+   "covers": [],
+   "objectives": "By the end of the lesson, students should be able to:\n1. tell the kinds of oral literature apart by their marks.\n2. complete and explain eight proverbs.\n3. answer riddles and explain idioms.\n4. draw the lesson from a short tale.",
+   "materials": "Chalkboard, Figure 1, the page \"Ilu m\", slips with half proverbs.",
+   "previous_knowledge": "Students know two tales of Mbe, eighteen proverbs, riddles and ten idioms.",
+   "introduction": "Say one line and let the class name the kind. \"Egbe bere, ugo bere.\" (ilu) \"Enwere m akụkọ m ga-akọrọ unu.\" (akụkọ ifo) \"Gwa m gwa m gwa m!\" (agwụgwa) \"Ọ gbara mbọ.\" (akpaalaokwu) Ask, \"Which word told you?\"",
+   "presentation": "Step 1: Otu na njirimara. Draw Figure 1 and fill the last column with examples of the class.\nakụkọ ifo: a tale told by mouth, animals speak, it ends with a lesson\nilu: a full sentence with deep meaning\nagwụgwa: a hidden question with an answer\nakpaalaokwu: a few words with a special meaning inside a sentence\nabụ ọdịnala: sung at work, play and feasts\n\nStep 2: Ilu asatọ. Give the first half; students write the second and one line of meaning.\nAka aja aja ... (na-ebute ọnụ mmanụ mmanụ: work brings food)\nOnye wetara ọjị ... (wetara ndụ: who welcomes brings goodwill)\nNwata kwọọ aka ... (o soro okenye rie nri: good conduct brings honour)\nỤkwa ruo oge ya ... (ọ daa: patience)\nOnye kwe ... (chi ya ekwe: determination)\nNkụ dị na mba ... (na-eghere mba nri: use what you have)\nOnye ajụjụ ... (anaghị efu ụzọ: ask)\nAwọ anaghị agba ọsọ ehihie ... (n'efu: everything has a cause)\n\nStep 3: Agwụgwa na akpaalaokwu. New riddles, made for this lesson:\nGwa m ihe na-aṅụ mmiri ma ọ naghị emeghe ọnụ. (Osisi: a tree)\nGwa m ihe ị na-ahụ n'enyo ma ị gaghị ejide ya. (Ihu gị: your own face in the mirror)\nIdioms: Who has isi ike? (a stubborn person) What does a football team do before the final? (Ọ na-agba mbọ.) Who is aka ochie in your street?\n\nStep 4: Akụkọ nkenke. Tell it once: \"Mbe na Nkịta kọrọ ubi. Nkịta sụrụ ahịhịa kwa ụbọchị. Mbe rahụrụ ụra. N'oge owuwe ihe ubi, Mbe wetara nnukwu nkata. Nkịta sịrị ya: 'Nkata gị buru ibu, mana ogu gị dị ọhụrụ.'\" It was written for this lesson. Ask: \"Gịnị ka Nkịta chọrọ ikwu?\" (Mbe arụghị ọrụ: a hoe that looks new was never used.) Which proverb fits? (Aka aja aja na-ebute ọnụ mmanụ mmanụ.)\n\nStep 5: Asọmpi ilu. The half proverbs lie on two tables. Two teams match them against the clock and then explain one each.\n\nBoard summary:\nAgụmagụ ọdịnala na njirimara ya:\nakụkọ ifo: anụmanụ na-ekwu okwu; ọ na-akụzi ihe\nilu: ahịrịokwu zuru ezu nwere nkọwa miri emi\nagwụgwa: ajụjụ zoro ezo na azịza ya\nakpaalaokwu: okwu ole na ole nwere nkọwa pụrụ iche\nabụ ọdịnala: a na-agụ ya n'ọrụ, n'egwuregwu na na mmemme\nIlu ị ga-ama:\nOnye kwe, chi ya ekwe.\nAka aja aja na-ebute ọnụ mmanụ mmanụ.\nOnye ajụjụ anaghị efu ụzọ.\nNkụ dị na mba na-eghere mba nri.\nAjụjụ ule ga-ajụ: Mezue ilu a. Kọwaa ilu a. Kedu ilu dabara?\nOkwu ọhụrụ: owuwe ihe ubi = harvest; nkata = basket; enyo = mirror",
+   "evaluation": "1. Kedu ụdị agụmagụ ọdịnala na-amalite na \"Gwa m gwa m gwa m\"?\n2. Mezue ilu a: Aka aja aja ...\n3. Kọwaa ilu a: Ụkwa ruo oge ya, ọ daa.\n4. Zaa agwụgwa a: Gwa m ihe na-aṅụ mmiri ma ọ naghị emeghe ọnụ.\n5. Gịnị ka akpaalaokwu \"anya ukwu\" pụtara?\n6. Kedu ọdịiche dị n'etiti ilu na akpaalaokwu?\nAnswers:\n1. Agwụgwa.\n2. na-ebute ọnụ mmanụ mmanụ.\n3. Ihe ọ bụla nwere oge ya; nwee ntachi obi.\n4. Osisi.\n5. Greed.\n6. Ilu bụ ahịrịokwu zuru ezu nke na-akụzi ihe; akpaalaokwu bụ okwu ole na ole dị n'ime ahịrịokwu.",
+   "conclusion": "Ask each student which proverb he or she takes along to senior secondary school, and why. Let five tell. The others write theirs on the first page of a new exercise book.",
+   "assignment": "1. Dee ilu iri n'eleghị akwụkwọ anya. Kọwaa ise n'ime ha.\n2. Kọọrọ onye nọ n'ụlọ gị akụkọ Mbe na Nkịta, tinye mmechi nke gị.\n3. Chepụta agwụgwa abụọ.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Agụmagụ ọdịnala ise (five kinds of oral literature)",
+     "alt": "A table with five kinds and their marks: folktale, animals speak; proverb, a sentence with deep meaning; riddle, a hidden question; idiom, a few words; traditional song. The column for examples is empty for the class."
+    }
+   ]
+  },
+  {
+   "id": "j3-igbo-3-07",
+   "term": 3,
+   "week": 7,
+   "topic": "Nleghachi: Agụmagụ Ederede",
+   "subtopic": "Revision: poetry, drama and prose with texts not seen before",
+   "minutes": 40,
+   "covers": [],
+   "objectives": "By the end of the lesson, students should be able to:\n1. tell poem, play and prose apart by their form.\n2. answer questions on an unknown short poem.\n3. name figures of speech in the text.\n4. use the right words of literature: nkebi, ihe nkiri, mgbanwe, isi okwu.",
+   "materials": "Chalkboard, the three short texts on cardboard.",
+   "previous_knowledge": "Students read three poems, three plays and three stories in junior school and know four figures of speech.",
+   "introduction": "Write three beginnings on the board and cover the rest: \"Anyanwụ, bilie!\" / \"NNE: (na-abata) Kedu onye ...\" / \"Otu ụbọchị, Musa gara ...\" Ask for each, \"Which kind of literature follows, and how do you know?\" (abụ: call and short line; ejije: name and brackets; iduuazị: full sentence that tells.)",
+   "presentation": "Step 1: Ngwa ọrụ. Collect the words of literature and their meaning: isiokwu (title, subject), nkebi (stanza, paragraph), ahịrị (line), ihe nkiri (scene), mkparịtaụka (dialogue), ndị e ji mee akụkọ (characters), esemokwu (conflict), mgbanwe (turning point), isi okwu or ozi (message).\n\nStep 2: Abụ a na-ahụbeghị. Tell the class how to meet an unknown poem: read twice, ask who speaks to whom, look for repeated words, then for figures of speech. The poem was written for this lesson.\nANYANWỤ\nAnyanwụ, i tetala!\nỊ na-achị ọchị n'elu ugwu.\nÌhè gị dị ka mmanụ\nN'elu mmiri dị jụụ.\n\nAnyanwụ, nye anyị ike,\nKa anyị rụọ ọrụ taa.\nMgbe mgbede ruru, laa nke ọma,\nLọta anyị echi.\nWork it out together: The speaker speaks to the sun. Mmemmadụ: i tetala; ị na-achị ọchị. Myiri: ìhè gị dị ka mmanụ. Repeated: Anyanwụ. Message: We are glad of the day and want to use it for work.\n\nStep 3: Ejije nkenke. Two read:\nMUSA: (na-achọ ihe) Pen m efuola! Ọ bụ gị were ya!\nNGOZI: Lelee n'azụ ntị gị, Musa.\nMUSA: (na-emetụ ntị ya) Ewoo! Ndo, Ngozi.\nAsk: Where was the pen? (N'azụ ntị ya.) What is the turning point? (Mgbe o metụrụ ntị ya aka.) Which part of speech is Ewoo? (Ntimkpu.) Message: Jụọ tupu ị ta mmadụ ụta. (Ask before you blame.)\n\nStep 4: Iduuazị. Students retell \"Àkwà Ọhụrụ\" or \"Nwa Akwụkwọ Ọhụrụ\" in four sentences, one for each: ebe na ndị, esemokwu, mgbanwe, mmechi. A good retelling does not count every detail.\n\nStep 5: Azịza zuru ezu. Compare two answers to \"Kedu mmemmadụ dị n'abụ a?\" Answer A: \"ọchị\". Answer B: \"Mmemmadụ dị n'ahịrị a: 'Ị na-achị ọchị n'elu ugwu', n'ihi na ọ bụ mmadụ na-achị ọchị.\" Answer B names, quotes and explains. Students improve one of their own answers in this way.\n\nBoard summary:\nAbụ: nkebi na ahịrị; okwu nka na nkwughachi\nEjije: ndị na-eme ejije, ihe nkiri, mkparịtaụka\nIduuazị: ahịrịokwu na nkebi; onye na-akọ akụkọ\nUsoro maka abụ ọhụrụ:\n1. Gụọ ya ugboro abụọ.\n2. Onye na-agwa onye okwu?\n3. Kedu okwu na-abịa ugboro ugboro?\n4. Kedu asụsụ nka dị na ya?\n5. Kedu ozi ya?\nAzịza zuru ezu: kpọọ aha ya, dee ahịrị ahụ, kọwaa ya.\nUsoro iji kọọ akụkọ: ebe na ndị, esemokwu, mgbanwe, mmechi\nOkwu ọhụrụ: ta ụta = blame; dị jụụ = calm; tetala = has woken up",
+   "evaluation": "1. Nkebi ole ka abụ \"Anyanwụ\" nwere?\n2. Onye ka onye na-ekwu okwu n'abụ ahụ na-agwa okwu?\n3. Kedu myiri dị n'abụ ahụ?\n4. Nye otu mmemmadụ dị n'abụ ahụ.\n5. Gịnị ka e ji amata ejije n'akwụkwọ?\n6. Gịnị bụ esemokwu na \"Àkwà Ọhụrụ\"?\nAnswers:\n1. Abụọ.\n2. Anyanwụ.\n3. Ìhè gị dị ka mmanụ n'elu mmiri dị jụụ.\n4. Otu ọ bụla: I tetala; Ị na-achị ọchị; laa nke ọma.\n5. Aha onye na-ekwu okwu dị n'ihu okwu ya; ihe a na-eme dị n'akara ngụchi (brackets).\n6. Obodo abụọ na-ese okwu banyere onye ga-edozi àkwà.",
+   "conclusion": "The class says the first stanza of \"Anyanwụ\" with a rising voice and the second with a falling one. Ask which poem, play or story of the three years they would give to a younger student first.",
+   "assignment": "1. Zaa n'ahịrịokwu atọ: Kedu ozi dị n'abụ \"Anyanwụ\"? Were otu ahịrị gosi ya.\n2. Dee mkparịtaụka nke ahịrị asatọ nwere esemokwu na mgbanwe.\n3. Kọọ otu akụkọ anyị gụrụ n'ahịrịokwu anọ."
+  },
+  {
+   "id": "j3-igbo-3-08",
+   "term": 3,
+   "week": 8,
+   "topic": "Nleghachi: Omenala Ndị Igbo",
+   "subtopic": "Revision: culture from the greeting to the festival",
+   "minutes": 40,
+   "covers": [],
+   "objectives": "By the end of the lesson, students should be able to:\n1. answer questions on eight themes of Igbo culture.\n2. put the steps of three customs in order.\n3. explain the value behind a custom.\n4. speak of the culture of others with respect.",
+   "materials": "Chalkboard, Figure 1, eight theme cards, twenty-four small question slips.",
+   "previous_knowledge": "Students have studied greetings, kola, festivals, names, dress, kinship, government, marriage, work and art.",
+   "introduction": "Say, \"A visitor from another country stays with you for one week. What will he see, hear, eat and wear?\" In two minutes each row collects words for one of the four. Write them around the word omenala. They are the harvest of three years.",
+   "presentation": "Step 1: Gịnị bụ omenala? Let students define: \"Omenala bụ ụzọ ndụ otu obodo: asụsụ ha, nri, ejiji, nkwenye na mmemme ha.\" (Culture is the way of life of a people: language, food, dress, beliefs and feasts.) Add: culture changes. What harms people is given up; what is good is kept.\n\nStep 2: Isi okwu asatọ. Draw Figure 1. Each group draws a card and has three minutes to write what it knows; then it teaches the class.\nekele, ọjị, izu na ahịa, aha, ejiji, ikwu na ibe, ọchịchị, nka na akaọrụ\nCorrect at once and add what is missing.\n\nStep 3: Usoro atọ. Mix the steps on the board; the class puts them in order.\nỌjị: iche ọjị, ile ọjị, ekele, ịwa ọjị, ike ọjị\nIri Ji: nkwado, ekele, iwa ji, oriri, egwu na mmanwụ\nAlụmdi na nwunye: ịkụ aka, ajụjụ, ime ego, ịgba nkwụ\nRemind the class that towns differ; in an answer one writes \"n'ọtụtụ obodo\" (in many towns).\n\nStep 4: Gịnị mere? A good answer gives the value behind the custom. Do three together.\nWhy is kola shown to all guests? Ọ na-egosi nnabata na eziokwu. (welcome and openness)\nWhy does a child greet first? Ọ na-egosi nsọpụrụ. (respect)\nWhy do age grades clean the road? Ọrụ ọnụ na-ewu obodo. (common work builds the town)\nThen each student writes one more pair of custom and value.\n\nStep 5: Omenala na ụwa taa. Discuss for five minutes: Which custom should stay? Which had to change? Bring examples such as equal schooling for girls and boys, and consent in marriage. Rule of the talk: nobody laughs at a town, a faith or a people. Students of other peoples compare one custom of their own.\n\nBoard summary:\nOmenala bụ ụzọ ndụ otu obodo: asụsụ, nri, ejiji, nkwenye na mmemme.\nUsoro ndị e kwesịrị ịma:\nỌjị: iche, ile, ekele, ịwa, ike\nIri Ji: nkwado, ekele, iwa ji, oriri, egwu\nAlụmdi na nwunye: ịkụ aka, ajụjụ, ime ego, ịgba nkwụ\nIzu Igbo: Eke, Orie, Afọ, Nkwọ\nUru omenala:\n1. Ọ na-ejikọta ndị mmadụ.\n2. Ọ na-akụzi nsọpụrụ.\n3. Ọ na-egosi onye anyị bụ.\nAzịza ọma: aha omenala + usoro ya + uru ya\nOkwu ọhụrụ: nkwenye = belief; uru = value, use; n'ọtụtụ obodo = in many towns",
+   "evaluation": "1. Gịnị bụ omenala?\n2. Depụta ụbọchị ahịa Igbo n'usoro.\n3. Hazie n'usoro: oriri, iwa ji, nkwado.\n4. Kedu ihe a na-eme na mbụ n'alụmdi na nwunye ọdịnala?\n5. Gịnị mere nwata ji ebu ụzọ ekele okenye?\n6. Nye uru abụọ omenala bara.\nAnswers:\n1. Ụzọ ndụ otu obodo: asụsụ, nri, ejiji, nkwenye na mmemme ha.\n2. Eke, Orie, Afọ, Nkwọ.\n3. nkwado, iwa ji, oriri.\n4. Ịkụ aka.\n5. Ọ na-egosi nsọpụrụ.\n6. Abụọ ọ bụla: ọ na-ejikọta ndị mmadụ; ọ na-akụzi nsọpụrụ; ọ na-egosi onye anyị bụ.",
+   "conclusion": "The twenty-four slips go round: each student draws one question and answers it to the neighbour. Questions that nobody can answer are taken home to a grandparent; the answers open the next lesson.",
+   "assignment": "1. Họrọ otu omenala. Dee nkebi atọ: ihe ọ bụ, usoro ya, uru ya.\n2. Jụọ onye okenye otu ajụjụ a na-azaghị na klaasị. Dee azịza ya.\n3. Dee otu ihe masịrị gị n'omenala ndị ọzọ nọ na Naịjirịa.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Isi okwu omenala asatọ (eight themes of culture)",
+     "alt": "A word web with OMENALA in the middle and eight themes: ekele, ọjị, izu na ahịa, aha, ejiji, ikwu na ibe, ọchịchị, nka na akaọrụ."
+    }
+   ],
+   "care": "Read this first: homes differ in what they keep of tradition and in faith. Let students describe, not judge, and let nobody laugh at a custom. If someone speaks of a custom that harms children, listen in private and follow the child protection rules."
+  },
+  {
+   "id": "j3-igbo-3-09",
+   "term": 3,
+   "week": 9,
+   "topic": "Nleghachi: Aghọtaazaa na Edemede",
+   "subtopic": "Revision: reading an unknown passage and planning a composition",
+   "minutes": 40,
+   "covers": [],
+   "objectives": "By the end of the lesson, students should be able to:\n1. answer six questions on an unknown passage in full sentences.\n2. write a summary in two sentences.\n3. choose the right plan for five kinds of composition.\n4. plan the time of a written paper.",
+   "materials": "Chalkboard, the passage on cardboard, Figure 1, a watch.",
+   "previous_knowledge": "Students know the steps of comprehension and summary and six kinds of written work.",
+   "introduction": "Give a task sheet in the air: \"Read all questions first, then do only number one.\" Name five small tasks, the first of which is \"Write your name\", and the last \"Go back to the instruction\". Many will do all five. Laugh together and say, \"The most expensive mistake in an examination is made before the first answer.\"",
+   "presentation": "Step 1: Oge ule. Teach the division of sixty minutes for a paper with three parts as an example: read everything 5, first part 15, second part 15, composition 20, check 5. 5 + 15 + 15 + 20 + 5 = 60. The real paper tells its own time and rules.\n\nStep 2: Aghọtaazaa. Students read alone for three minutes. The passage was written for this lesson.\nOBERE ỌBA AKWỤKWỌ\nMazị Okoro bụ onye na-arụzi igwe. N'ụlọ ọrụ ya, o nwere otu igbe akwụkwọ. Mgbe ụmụaka na-eche igwe ha, ha na-agụ akwụkwọ ndị ahụ.\nNa mbụ, e nwere akwụkwọ iri. Ndị mmadụ hụrụ ihe ọ na-eme, wetakwuo ndị ọzọ. Ugbu a, akwụkwọ narị abụọ dị ebe ahụ.\n\"Ana m arụzi igwe,\" ka Mazị Okoro na-ekwu, \"mana akwụkwọ na-arụzi uche.\"\n\nStep 3: Ịza ajụjụ. Do three together and show full sentences.\nGịnị bụ ọrụ Mazị Okoro? Mazị Okoro bụ onye na-arụzi igwe.\nAkwụkwọ ole ka o nwere na mbụ? O nwere akwụkwọ iri na mbụ.\nGịnị ka \"akwụkwọ na-arụzi uche\" pụtara? Akwụkwọ na-enye anyị amamihe, na-eme ka uche anyị dị mma.\nNchịkọta: Mazị Okoro na-enye ụmụaka akwụkwọ ka ha gụọ mgbe ha na-eche igwe ha. Ndị mmadụ nyeere ya aka, ọba akwụkwọ ahụ etoo.\n\nStep 4: Ụdị edemede. Draw Figure 1. Read a title; the class names the kind and the plan.\n\"Ụlọ Anyị\": edemede nkọwa. \"Mgbe M Furu Efu n'Ahịa\": edemede akụkọ. \"Otu E Si Esi Osikapa\": edemede usoro. \"Bọọlụ Ka Ịgụ Akwụkwọ Mma?\": edemede arụmụka. \"Leta Nye Onye Isi Ụlọ Akwụkwọ\": akwụkwọ ozi anamachọihe.\n\nStep 5: Nhazi n'ime nkeji ise. Each student chooses one title and makes only a plan in five minutes: kind, four or five key words for each paragraph, first sentence, last sentence. Partners judge: Does the plan answer the title? A text with a plan is written faster.\n\nBoard summary:\nTupu ịmalite: gụọ ajụjụ niile; kee oge.\n5 + 15 + 15 + 20 + 5 = 60 nkeji (ọmụmaatụ)\nAghọtaazaa: gụọ, gụọ ajụjụ, gụgharịa, zaa n'ahịrịokwu zuru ezu.\nNchịkọta: isi okwu nke nkebi ọ bụla n'okwu nke gị.\nỤdị edemede:\nnkọwa: gịnị ka ọ dị ka ya?\nakụkọ: gịnị mere, n'usoro?\nusoro: olee otu e si eme ya?\narụmụka: kedu akụkụ, gịnị mere?\nleta anamachọihe: adreesị abụọ, isiokwu\nNa ngwụcha: lelee akara, akara njikọ, kpọm.\nOkwu ọhụrụ: ọba akwụkwọ = library; igwe = bicycle, iron; kee = divide",
+   "evaluation": "1. Ebee ka igbe akwụkwọ ahụ dị?\n2. Kedu mgbe ụmụaka na-agụ akwụkwọ ahụ?\n3. Akwụkwọ ole dị ebe ahụ ugbu a?\n4. Kedu ihe mere akwụkwọ ahụ ji dị ọtụtụ?\n5. Kedu ụdị edemede \"Otu E Si Asa Akwa\" bụ?\n6. Adreesị ole dị na leta anamachọihe?\nAnswers:\n1. Ọ dị n'ụlọ ọrụ Mazị Okoro.\n2. Mgbe ha na-eche igwe ha.\n3. Akwụkwọ narị abụọ.\n4. Ndị mmadụ wetakwuru ndị ọzọ.\n5. Edemede usoro.\n6. Abụọ.",
+   "conclusion": "Each student says one sentence that begins with \"N'ule, m ga-ebu ụzọ ...\" (In the examination I shall first ...). Collect the three best on a sheet for the wall.",
+   "assignment": "1. Dee edemede zuru ezu site na nhazi gị n'ime nkeji iri abụọ.\n2. Dee ajụjụ atọ ọzọ banyere akụkọ Mazị Okoro na azịza ha.\n3. Dee nhazi maka isiokwu a: \"Ụbọchị Ọma N'ụlọ Akwụkwọ M\".",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Ụdị edemede na nhazi ha (kinds of composition and their plans)",
+     "alt": "A table with five kinds of writing, the question each answers and its plan: description, story, process, argument and formal letter."
+    }
+   ]
+  },
+  {
+   "id": "j3-igbo-3-10",
+   "term": 3,
+   "week": 10,
+   "topic": "Ule Nnwale",
+   "subtopic": "A practice paper of our own with marking guide, and farewell to junior Igbo",
+   "minutes": 40,
+   "covers": [],
+   "objectives": "By the end of the lesson, students should be able to:\n1. answer the short questions of a practice paper in eighteen minutes.\n2. mark a paper fairly with a guide.\n3. find out which topic still needs work.\n4. say in Igbo what they have learnt and thank others.",
+   "materials": "The practice paper on the board or on cardboard before the lesson, paper, a watch.",
+   "previous_knowledge": "Students have revised language, literature and culture for nine weeks.",
+   "introduction": "Say calmly, \"This is no real examination, and nobody fails. It is a mirror. It shows where the face is clean and where some soap is needed.\" Remind them of the rules: read everything, divide the time, no copying. All questions were written for this class.",
+   "presentation": "Step 1: Nkwadebe. Give two minutes to read Parts A and B. Students may ask what an instruction means, but not for an answer. Figure 1 shows the parts and the marks; the whole paper has 40 marks.\n\nStep 2: Ule ahụ. Students write Parts A and B for eighteen minutes in silence. Part C, the composition, is written at home without help, because the lesson is too short for it. Part A stands under Evaluation in this note.\nNkebi A: Asụsụ na omenala (akara 14): the seven questions of the evaluation, two marks each\nNkebi B: Agụmagụ (akara 10)\nGụọ ahịrị ndị a: \"Ikuku, nwayọ! Ị na-akụ aka n'ụzọ m, ị na-abụ abụ n'elu ụlọ. Olu gị dị ka ọjà.\" Zaa: (a) Onye ka a na-agwa okwu? (b) Dee otu mmemmadụ. (c) Dee myiri. (d) Mezue ilu: Ebe onye bi ... (e) Gịnị ka \"ịgba mbọ\" pụtara?\nNkebi C: Edemede (akara 16)\nHọrọ otu, dee ihe dị ka narị okwu: 1. Ụbọchị Mmemme n'Obodo Anyị. 2. Leta nye enyi gị nke na-akọ ihe ị mụtara n'Igbo.\n\nStep 3: Nzacha. Partners exchange. Go through Part A with the answers in this note and Part B with these: (a) ikuku (b) ị na-akụ aka n'ụzọ m, or ị na-abụ abụ (c) Olu gị dị ka ọjà (d) ka ọ na-awachi (e) to try hard. Two marks for each right answer, one when the answer is right but dots are missing. Part C is handed in at the next lesson; you mark it: content 6, plan 3, language 4, spelling and marks 3, together 16.\n\nStep 4: Enyo m. Each student writes two lines: \"Ihe m maara nke ọma: ...\" and \"Ihe m ga-amụ ọzọ: ...\" Go round and praise something true in each paper. Marks are not read out before the class.\n\nStep 5: Ekele. End the three years in Igbo. Students stand in a ring; each says one sentence: \"Amụtara m ...\", \"Daalụ, ..., maka ...\" or \"M ga- ... n'ụlọ akwụkwọ sinịọ.\" You answer with a proverb: \"Onye kwe, chi ya ekwe.\"\n\nBoard summary:\nUle Nnwale (akara 40)\nNkebi A: asụsụ na omenala, 7 × 2 = 14\nNkebi B: agụmagụ, 5 × 2 = 10\nNkebi C: edemede, 6 + 3 + 4 + 3 = 16\n14 + 10 + 16 = 40\nIwu ule:\n1. Gụọ ajụjụ niile.\n2. Kee oge.\n3. Dee n'ahịrịokwu zuru ezu.\n4. Tinye akara n'okpuru ị, ọ, ụ.\n5. Lelee ọrụ gị tupu i nyefee ya.\nMgbe ule gachara:\nIhe m maara nke ọma: ...\nIhe m ga-amụ ọzọ: ...\nOkwu ọhụrụ: ule nnwale = practice test; akara = mark, sign; nyefee = hand in\nOnye kwe, chi ya ekwe.",
+   "evaluation": "1. Kewaa okwu a n'ime nkejiokwu: akwụkwọ.\n2. Dezie: ada na eri nri na ulo\n3. Dee n'oge mmezu: Obi (ịbịa).\n4. Kedu nkejiasụsụ \"ngwa ngwa\" bụ?\n5. Dee 2,150 n'okwu.\n6. Jikọọ jiri n'ihi na: Ha nọ n'ụlọ. Mmiri na-ezo.\n7. Hazie usoro ọjị: ịwa ọjị, iche ọjị, ike ọjị, ekele, ile ọjị.\nAnswers:\n1. a-kwụ-kwọ.\n2. Ada na-eri nri n'ụlọ.\n3. Obi abịala.\n4. Nkwuwa.\n5. Puku abụọ na otu narị na iri ise.\n6. Ha nọ n'ụlọ n'ihi na mmiri na-ezo.\n7. iche ọjị, ile ọjị, ekele, ịwa ọjị, ike ọjị.",
+   "conclusion": "Thank the class: \"Ekelee m unu niile. Unu rụrụ ọrụ ọma.\" Encourage everybody, also those who take another language next year, to go on greeting, reading and writing in Igbo: Asụsụ anyị dị ndụ mgbe anyị na-asụ ya.",
+   "assignment": "1. Dee Nkebi C (edemede), rụọ ya naanị gị. Degharịakwa ajụjụ ndị na-agaghị nke ọma, tinye azịza ziri ezi.\n2. Gụọ otu akwụkwọ ma ọ bụ akụkọ Igbo n'oge ezumike, kọọ ya n'ahịrịokwu asatọ.\n3. Kụziere onye na-anaghị asụ Igbo okwu iri.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Nkebi ule nnwale na akara ha (parts and marks of the practice paper)",
+     "alt": "A table of the practice paper: Part A language and culture, 14 marks; Part B literature, 10 marks; Part C composition, 16 marks; all together 40."
+    }
+   ]
+  }
+ ]
+}
