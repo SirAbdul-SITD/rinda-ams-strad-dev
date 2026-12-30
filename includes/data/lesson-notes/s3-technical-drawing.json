@@ -1,0 +1,976 @@
+{
+ "level": "SS 3",
+ "subject": "Technical Drawing",
+ "names": [
+  "Technical Drawing",
+  "Technical Drawings",
+  "TD",
+  "T.D.",
+  "T/D",
+  "Tech. Drawing",
+  "Tech Drawing",
+  "Technical Draw."
+ ],
+ "notes": [
+  {
+   "id": "s3-technical-drawing-1-01",
+   "term": 1,
+   "week": 1,
+   "topic": "Freehand Drawing and Sketching",
+   "subtopic": "A sketch with sizes, taken from a real part",
+   "minutes": 80,
+   "covers": [
+    "Freehand Drawing and Sketching"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. draw straight lines, circles, ellipses and angles without instruments.\n2. sketch three views of a real part in good proportion.\n3. measure the part and write in all sizes.\n4. check a sketch by asking whether another person could make the part.",
+   "materials": "HB pencil, eraser, squared paper (or plain paper with ruled squares of 5 mm), steel rule, outside callipers if there are any, brackets, hinges, padlock hasps or sockets from the workshop.",
+   "previous_knowledge": "Students can draw views in first angle projection with instruments and put in dimensions.",
+   "introduction": "Tell this story: The bracket of the school water tank breaks on a Friday. The welder's shop is in town, the tank cannot be carried there, and no drawing board is at hand. \"What must be on one sheet of paper so that the welder can make the same bracket?\" Collect the answers: shape, sizes, thickness, holes, material, number of pieces.",
+   "presentation": "Step 1: Lines without a ruler. Students hold the pencil about 4 cm from the point and draw from the elbow, not from the fingers.\nStraight line: set two dots, look at the END dot, not at the pencil, and draw in strokes. Level lines from left to right, uprights from top to bottom.\nPractice for five minutes: ten level lines, ten uprights, about 10 mm apart.\n\nStep 2: Curves and angles. Draw Figure 1.\nCircle: sketch the square and its diagonals. Four points lie in the middles of the sides, four on the diagonals, about 7 tenths of the way from the centre to the corner. Join the eight points.\nEllipse: sketch the rhomb; the curve touches the middles of its sides.\nAngles: divide a right angle by eye into two parts (45°) or three parts (30° and 60°).\nReason for the 7 tenths: the diagonal of a square is 1.41 times its side, and 1 ÷ 1.41 = 0.71.\nEnd of the first period.\n\nStep 3: From the part to the sketch. Hold up an angle bracket, 80 mm long, 60 mm high, 50 mm wide, 10 mm thick. Students name the order; you write it on the board.\n1. Look first: turn the part and choose the front view that shows most, here the L-shape.\n2. Proportion: how often does the thickness go into the height? 60 ÷ 10 = 6 times. A sketch needs no scale, but proportion.\n3. Box each view with light lines: front view, view from the left on the right side, plan below.\n4. Put in centre lines, holes and hidden edges, then go over the outline.\n5. Now draw all dimension lines, still without numbers.\n6. Measure last, once for each line, and write the numbers in.\nDraw Figure 2 on ruled squares.\n\nStep 4: Pairs work. Each pair gets one part and has 20 minutes. One measures, the other writes; then they change. For a hole measure its diameter and the distance of its centre from two edges: distance to the near edge of the hole plus half the diameter.\nExample: near edge at 34 mm, hole 12 mm: 34 + 6 = 40 mm.\n\nStep 5: The test. Pairs exchange sketches without the parts and ask: which size is missing? Who finds a missing size writes it beside the sketch as a question.\n\nBoard summary:\nFreehand sketch: no instruments, but good proportion and all sizes\nStraight line: two dots, eye on the end dot\nCircle: square, diagonals, eight points; ellipse: rhomb, four points (Figure 1)\nOrder at a real part: 1 look, 2 proportion, 3 boxes, 4 details and outline, 5 dimension lines, 6 measure and write numbers (Figure 2)\nCentre of a hole = distance to its near edge + half the diameter\nBeside the views: name, material, number of pieces, who measured and when\nTest: could somebody make the part from the sketch alone?",
+   "evaluation": "1. Where do you look when you draw a straight line freehand?\n2. Which points of the square does a circle touch?\n3. A part is 90 mm long and 30 mm high. You sketch the height as four squares. How many squares long is the sketch?\n4. The near edge of a hole is 22 mm from the end; the hole is 16 mm wide. How far is the centre from the end?\n5. Why are the dimension lines drawn before measuring?\n6. Name three notes that stand beside the views.\nAnswers:\n1. At the end dot.\n2. The middles of its four sides.\n3. 90 ÷ 30 = 3; 3 × 4 = 12 squares.\n4. 22 + 8 = 30 mm.\n5. Then no size is forgotten.\n6. For example name of the part, material, number of pieces, who measured.",
+   "conclusion": "Choose two sketches. The class acts as the welder: \"Can I begin?\" Every question that still comes up shows a missing size.",
+   "assignment": "1. Sketch a door hinge, a padlock or a tap at home in two views and write in at least six sizes.\n2. Sketch five circles of about 40 mm with the square method and mark the best one.\n3. A plate is 120 mm × 40 mm with a hole in its centre. Which two sizes give the place of the centre?\nAnswers:\n3. 60 mm from the short side and 20 mm from the long side.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Aids for freehand curves and angles",
+     "alt": "1: a circle in a square; it touches the middles of the sides and cuts the diagonals about seven tenths of the way out. 2: an ellipse in a rhomb touches the middles of the four sides. 3: a right angle is divided by eye into 30, 45 and 60 degrees."
+    },
+    {
+     "n": 2,
+     "title": "Sketch with sizes on squared paper",
+     "alt": "Freehand sketch of an angle bracket on squared paper, 10 mm for each square: front view, view from the left and plan. All sizes are written: 80, 60, 50, thickness 10, holes of 12 and 10 mm. A note gives name, material and number."
+    }
+   ],
+   "care": "Read this first: Parts from the workshop can have sharp edges, rust or oil. Choose clean ones, file off burrs before the lesson and let students wash their hands afterwards. Heavy parts stay on the table."
+  },
+  {
+   "id": "s3-technical-drawing-1-02",
+   "term": 1,
+   "week": 2,
+   "topic": "Engineering Design and Working Drawing",
+   "subtopic": "From a need to a drawing that can be made",
+   "minutes": 80,
+   "covers": [
+    "Engineering Design and Working Drawing"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. list the steps of a design in order.\n2. write a design brief with measurable demands.\n3. choose between three ideas with a points table.\n4. draw a bent stand with its flat pattern and all sizes.",
+   "materials": "Drawing instruments, stiff card of about 60 mm × 230 mm for each pair, scissors, tape, an old phone or a piece of wood of the same size.",
+   "previous_knowledge": "Students can sketch a part with sizes and develop simple prisms.",
+   "introduction": "Lean a phone against a cup; it slides and falls flat. \"Aisha wants to follow a cooking video with both hands in the dough. What does she need?\" Students say \"a stand\". Ask back: \"You have named a solution. What is the need?\" (The phone must stand by itself so that she can see the screen.)",
+   "presentation": "Step 1: The way of a design. Draw Figure 1 and explain each box with the stand.\nNeed: the phone must stand by itself.\nBrief: what exactly must the thing do?\nResearch: measure phones, look at stands and bookrests.\nIdeas: at least three sketches. Choice: with reasons.\nWorking drawing: all sizes, material, number. Model and test: does it work? If not, go back; that is no shame but the normal way.\n\nStep 2: A brief can be tested. Compare two sentences: \"It must be good\" and \"It must hold a phone of 160 mm × 75 mm × 10 mm at about 70° and stay up when touched.\" Only the second can be tested. Students add: one piece, no sharp edges, cheap material, folds from a strip.\n\nStep 3: Three ideas and a choice. Draw Figure 2. Give 1 to 3 points for each demand.\nBent sheet: firm 2, cheap 3, easy to make 3, total 8.\nWood block: firm 3, cheap 2, easy 2, total 7.\nBent wire: firm 1, cheap 3, easy 1, total 5.\nThe sheet wins. Students may give other points, but they must give a reason for each.\nEnd of the first period.\n\nStep 4: Sums for the working drawing. The back is 90 mm long and leans at 70°. The leg makes 60° with the table.\nHeight of the top bend: 90 × sin 70° = 84.6 mm.\nLength of the leg: 84.6 ÷ sin 60° = 97.7 mm, about 98 mm.\nLength of the strip: 16 + 20 + 90 + 98 = 224 mm.\nWe neglect the thickness of the material, because the sheet is only about 1 mm thick. For thick plates that would be a fault.\n\nStep 5: The working drawing. Draw Figure 3 with the students: view from the side and flat pattern. Thin lines across the pattern are bending lines. Then the notes: strip of card or aluminium, 1 mm, 1 off, edges rounded.\n\nStep 6: Model and test. Pairs cut the strip, score the three lines, bend and test. The lip must hold the phone, the leg must not slide. The foot of the leg may be joined with the seat by a strip of tape. Each pair writes one improvement.\n\nBoard summary:\nDesign way: need, brief, research, ideas, choice, working drawing, model, test, product (Figure 1)\nBrief: demands that can be measured and tested\nChoice: points for each demand, with reasons (Figure 2)\nStand: back 90 mm at 70°, height 90 × sin 70° = 84.6 mm, leg 84.6 ÷ sin 60° = 98 mm\nStrip: 16 + 20 + 90 + 98 = 224 mm, 60 mm wide, three bends (Figure 3)\nA working drawing has all that is needed for making: views, sizes, material, number, finish",
+   "evaluation": "1. Which step comes between the ideas and the working drawing?\n2. Which is the better demand, \"strong\" or \"carries 5 kg\"? Why?\n3. Name four things that a working drawing must tell.\n4. A stand is bent from 15, 25, 80 and 85 mm. How long is the strip?\n5. What do the thin lines across the flat pattern mean?\n6. What happens when the test fails?\nAnswers:\n1. The choice.\n2. \"Carries 5 kg\", because it can be tested.\n3. For example shape, sizes, material, number of pieces, finish.\n4. 205 mm.\n5. Here the strip is bent.\n6. The designer goes back, changes the choice or the drawing and tests again.",
+   "conclusion": "Each pair stands its model on the table; at a sign all desks are tapped once. \"Whose phone still stands? What did that pair do differently?\"",
+   "assignment": "1. Write a brief with five testable demands for a rack that holds the shoes of a family of six.\n2. Sketch three ideas for the rack and choose one with a points table.\n3. The back of a stand is 100 mm long and leans at 65°; the leg makes 65° too. How high is the bend and how long is the leg?\nAnswers:\n3. Height 100 × sin 65° = 90.6 mm; the leg is 100 mm, because both angles are equal.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "The way of a design",
+     "alt": "Nine boxes joined by arrows: need, brief, research, ideas, choice, working drawing, model, test, product. A broken arrow leads from the test back to the choice, if the result is not good yet."
+    },
+    {
+     "n": 2,
+     "title": "Three ideas for a phone stand",
+     "alt": "Three sketches from the side, each with a phone leaning at 70 degrees. 1: a sheet bent three times. 2: a block of wood with a slanting slot. 3: a bent wire frame. Under each stand its good and bad points."
+    },
+    {
+     "n": 3,
+     "title": "Working drawing of the chosen stand",
+     "alt": "Left the bent sheet from the side: lip 16, seat 20, back 90 at 70 degrees and a leg of 98 mm at 60 degrees. Right the flat pattern, 60 mm wide and 224 mm long, with three thin bending lines."
+    }
+   ],
+   "care": "Read this first: Use card or very thin soft sheet with rounded corners. If metal is cut, the teacher does it with tin snips and gloves. Scissors are handed over with the handle first."
+  },
+  {
+   "id": "s3-technical-drawing-1-03",
+   "term": 1,
+   "week": 3,
+   "topic": "Screw Threads",
+   "subtopic": "Words, forms and how threads are drawn",
+   "minutes": 80,
+   "covers": [
+    "Screw Threads, Fasteners and Devices"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. name crest, root, pitch, major and minor diameter of a thread.\n2. match four thread forms with their uses.\n3. draw an outside and an inside thread in the simplified way.\n4. calculate the drill for a metric hole and the way of a nut.",
+   "materials": "Drawing instruments, bolts and nuts of several sizes, a G-clamp or a vice, a paper strip, a long bolt with chalk marks.",
+   "previous_knowledge": "Students know the helix from SS 2: rise and turn at the same time. They can hatch a section.",
+   "introduction": "Give every bench a bolt. Students roll it once over paper with a little pencil dust or ink on it: slanting lines appear. \"Count the crests on 20 mm. Whose bolt has the most?\" Bench by bench compare the numbers: threads differ, so they need names and signs.",
+   "presentation": "Step 1: Words. Draw Figure 1, large.\nCrest: top of the thread. Root: bottom.\nPitch: distance from crest to crest along the axis.\nMajor diameter: over the crests; it gives the bolt its name. Minor diameter: over the roots.\nFlanks: the sides; in a metric thread they make 60°.\nM12 means: metric thread, major diameter 12 mm. Its usual pitch is 1.75 mm.\nStudents measure the pitch of their bolt over ten threads and divide by ten.\n\nStep 2: Forms and their work. Draw Figure 2.\nV-thread: much friction, holds by itself, so for bolts and nuts.\nSquare thread: little friction, for moving loads in jacks and vices.\nTrapezoidal thread: nearly as easy to turn, stronger at the root and easier to cut, so for the long screws of lathes.\nButtress thread: takes a big force in ONE direction, for example in quick vices.\nShow the G-clamp: which form is it?\n\nStep 3: Sums. A nut on M12 is turned 8 times: it moves 8 × 1.75 = 14 mm.\nA bolt with M10 (pitch 1.5 mm) is to go into a plate. The hole is drilled smaller, then the thread is cut with a tap. Rule: drill = major diameter minus pitch: 10 - 1.5 = 8.5 mm.\nEnd of the first period.\n\nStep 4: How to draw it. Nobody draws every crest; a sign is enough. Draw Figure 3 line by line.\nOutside thread: major diameter thick, minor diameter a thin line on each side, thick line where the thread ends. View on the end: thick circle, inside it three quarters of a thin circle.\nInside thread in section: the drilled hole thick, the major diameter thin OUTSIDE it. View on the end: thick circle, outside it three quarters of a thin circle. Hatching crosses the thin line and stops at the thick one. The drill leaves a cone of 120° at the bottom.\nLearn it so: the thick line is the one your finger can touch.\n\nStep 5: Students' work. Draw M20 bolt end, 60 mm long, 40 mm threaded, and a threaded hole M20, 30 mm deep in a drilled hole of 40 mm. For the drawing take the minor diameter as 0.85 × 20 = 17 mm. You check three things: thin and thick, three quarters circle, hatching.\n\nBoard summary:\nCrest, root, pitch, major and minor diameter, flank (Figure 1)\nM12: metric thread, 12 mm over the crests; angle 60°\nForms: V bolts, square jacks, trapezoidal lathe screws, buttress force in one direction (Figure 2)\nWay of a nut = turns × pitch: 8 × 1.75 = 14 mm\nDrill for a thread = major diameter - pitch: M10: 10 - 1.5 = 8.5 mm\nDrawing (Figure 3): thick where the finger touches; outside thread: thin line inside; inside thread: thin line outside; end view three quarters of a thin circle\nHatching ends at the thick line",
+   "evaluation": "1. What is the pitch of a thread?\n2. What does M16 mean?\n3. Which form would you choose for a bench vice and why?\n4. Pitch 2 mm: how far does the nut move in 9 turns?\n5. M16 has a pitch of 2 mm. Which drill is needed before cutting the inside thread?\n6. Up to which line does the hatching go at a threaded hole?\nAnswers:\n1. The distance from one crest to the next along the axis.\n2. Metric thread with a major diameter of 16 mm.\n3. Square (or trapezoidal), because it moves loads with little friction.\n4. 18 mm.\n5. 16 - 2 = 14 mm.\n6. Up to the thick line of the drilled hole.",
+   "conclusion": "Call out \"outside\" or \"inside\"; students show with a finger circle whether the thin line lies inside or outside the thick one.",
+   "assignment": "1. Draw the end of a bolt M24, 50 mm long with 35 mm thread, in two views. Take 0.85 × 24 for the minor diameter.\n2. Find four threads at home (bottle top, jar lid, tap, bicycle) and say what each is for.\n3. A clamp has a pitch of 3 mm. How many turns close a gap of 24 mm?\nAnswers:\n1. Minor diameter 20.4 mm.\n3. 8 turns.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Words of a screw thread",
+     "alt": "Cut through the upper half of a bolt with a metric thread. Labels show crest, root, pitch from crest to crest, the angle of 60 degrees between the flanks, and half of the major and of the minor diameter down to the axis."
+    },
+    {
+     "n": 2,
+     "title": "Four thread forms",
+     "alt": "Four cut profiles. V-thread with 60 degrees for bolts and nuts; square thread for jacks and vices; trapezoidal thread with 30 degrees for lathe screws; buttress thread, one steep and one slanting side, for force in one direction."
+    },
+    {
+     "n": 3,
+     "title": "How threads are drawn",
+     "alt": "Above a bolt end: the outline is thick, the root is a thin line, from the end three quarters of a thin circle. Below a threaded hole in section: the drilled hole is thick, the thread outside it a thin line; hatching runs up to the thick line."
+    }
+   ]
+  },
+  {
+   "id": "s3-technical-drawing-1-04",
+   "term": 1,
+   "week": 4,
+   "topic": "Fasteners",
+   "subtopic": "Bolts, nuts, screws and locking devices",
+   "minutes": 80,
+   "covers": [
+    "Screw Threads, Fasteners and Devices"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. draw a six-sided bolt head in three views from the diameter.\n2. draw a section through two plates held by a bolt.\n3. find the length of a bolt for a joint.\n4. compare five fasteners and three locking devices.",
+   "materials": "Drawing instruments, A4 paper, bolts with nuts and washers, a spring washer, a split pin, two pieces of flat wood with a hole.",
+   "previous_knowledge": "Students know the words of the thread and draw threads with thick and thin lines.",
+   "introduction": "Shake a loosely bolted wooden joint in front of the class until the nut falls off. \"This was a chair. What if it had been the wheel of an okada?\" Pass the nut round. \"Today we draw joints that hold, and we find out how a nut is kept from running away.\"",
+   "presentation": "Step 1: One size gives all. For drawing, the parts of a bolt follow from its diameter d. For d = 20 mm:\nWidth across flats 1.5 d = 30 mm. Height of head 0.7 d = 14 mm. Height of nut 0.8 d = 16 mm. Washer 0.15 d = 3 mm thick, 2 d = 40 mm wide. Hole 1.1 d = 22 mm.\nThese are drawing rules; for buying, the tables count.\n\nStep 2: The head. Draw Figure 1 in this order.\n1. Plan: circle of 30 mm; round it a hexagon with the 60° set square.\n2. Uprights from the corners into the front view; three faces are seen, the middle one twice as wide as each outer one.\n3. Height 14 mm; draw the flat arcs of the bevel.\n4. View from the side: only two faces, 30 mm wide.\nAcross the corners: 30 ÷ cos 30° = 34.6 mm.\n\nStep 3: Two plates held together. Plates of 22 mm each. Draw Figure 2 from the inside to the outside: axis, bolt, head, plates, washer, nut.\nBolt, washer and nut lie in the cutting plane but are NOT hatched: they are solid parts and are easier to see that way. The two plates are hatched in opposite directions. Between bolt and plate there is a small gap, because the hole is wider.\nLength of the bolt: 22 + 22 + 3 + 16 = 63 mm; it must stand out a little, about 0.5 d = 10 mm: 63 + 10 = 73 mm. In the shop take the next longer size.\nEnd of the first period.\n\nStep 4: Which one where? Draw Figure 3.\nStud: thread at both ends, stays in the engine block when the cover comes off.\nCountersunk screw: lies level with the surface, as in hinges.\nCheese head: head stands above the plate, turned with a screwdriver.\nSocket head: takes a six-sided key, needs little room.\nSet screw: no head, presses a pulley on its shaft.\n\nStep 5: Locking. Shaking loosens a nut. Friction: a second nut pressed against the first, or a spring washer that keeps pushing. A real stop: castle nut with a split pin through the bolt; the nut cannot turn even when it is loose. Therefore the pin is used where lives depend on it, for example at wheels and steering. A split pin is used once and then replaced.\nStudents lock the shaken joint from the beginning of the lesson and test it again.\n\nBoard summary:\nDrawing rules for diameter d: across flats 1.5 d, head 0.7 d, nut 0.8 d, washer 2 d wide and 0.15 d thick, hole 1.1 d\nHead: begin with the plan, circle and hexagon (Figure 1)\nAcross corners = across flats ÷ cos 30°\nSection: bolts, nuts, washers are not hatched; plates in opposite directions (Figure 2)\nLength = plates + washer + nut + about 0.5 d\nScrews: stud, countersunk, cheese head, socket head, set screw (Figure 3)\nLocking: second nut, spring washer, castle nut with split pin",
+   "evaluation": "1. How wide across the flats is the head for d = 16 mm in a drawing?\n2. How many faces of a six-sided head are seen in the wider view?\n3. Two plates of 15 mm, d = 12 mm, washer 2 mm, nut 10 mm, 6 mm to stand out. How long is the bolt?\n4. Which parts in the section are not hatched?\n5. Where would you use a countersunk screw?\n6. Which locking device is safest and why?\nAnswers:\n1. 1.5 × 16 = 24 mm.\n2. Three.\n3. 15 + 15 + 2 + 10 + 6 = 48 mm.\n4. Bolt, nut and washer.\n5. Where the head must not stand out, for example at a hinge.\n6. Castle nut with split pin, because the pin stops the nut even when it is loose.",
+   "conclusion": "Name a place: wheel of a bicycle, hinge of a door, cover of an engine, fan pulley. Students name the fastener.",
+   "assignment": "1. Draw a joint of two plates of 16 mm with a bolt of d = 16 mm, washer and nut in section and plan, scale 1:1.\n2. Calculate the length of the bolt for task 1 with the drawing rules.\n3. Look at a bicycle and write down three nuts and how each is locked.\nAnswers:\n2. 16 + 16 + 2.4 + 12.8 + 8 = 55.2 mm; about 55 mm.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Six-sided bolt head in three views",
+     "alt": "Bolt with d = 20 mm. The plan is a hexagon round a circle of 30 mm. From it uprights give the view with three faces, 34.6 mm wide. The view from the side shows two faces and is 30 mm wide. The head is 14 mm high. Flat arcs show the bevelled corners."
+    },
+    {
+     "n": 2,
+     "title": "Two plates held by bolt, washer and nut",
+     "alt": "Section through two plates of 22 mm. The plates are hatched in opposite directions. Bolt, washer and nut are not hatched, although the plane runs through them. The bolt measures 73 mm under the head and stands out a little beyond the nut."
+    },
+    {
+     "n": 3,
+     "title": "More fasteners and three locking devices",
+     "alt": "Above: stud with thread at both ends, countersunk screw, cheese head screw, socket head screw and headless set screw. Below: a nut locked by a second nut, by a spring washer and by a split pin through a castle nut."
+    }
+   ],
+   "care": "Read this first: The loosely bolted joint must be small, so that a falling part hurts nobody. Never show the topic on a vehicle that students stand beside or under."
+  },
+  {
+   "id": "s3-technical-drawing-1-05",
+   "term": 1,
+   "week": 5,
+   "topic": "Fasteners",
+   "subtopic": "Keys, rivets and welds",
+   "minutes": 80,
+   "covers": [
+    "Screw Threads, Fasteners and Devices"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. tell joints that can be opened from joints that cannot.\n2. draw a key between a shaft and a hub.\n3. draw a riveted lap joint from the rivet diameter.\n4. read and draw three welding signs.",
+   "materials": "Drawing instruments, A4 paper, an old pulley or gear with a key slot if possible, a bucket or belt with rivets, a welded piece.",
+   "previous_knowledge": "Students can draw bolts in section and know which parts are not hatched.",
+   "introduction": "Lay a pot with a riveted handle, a bolted bench leg and a welded hinge on the table, or draw them. \"Which of these can you take apart with a spanner and put together again? Which only with a saw?\" Students sort and give a name to both groups.",
+   "presentation": "Step 1: Two groups. Joints that can be opened: bolts, screws, keys, pins. Fixed joints: rivets, welds, solder, glue. Why use a fixed joint at all? It is light, cheap, tight and cannot shake loose. Why a loose one? For repair.\n\nStep 2: Key. A pulley on a smooth shaft would slip. A key fills a slot, half in the shaft and half in the hub; so both must turn together. Drawing rule for a shaft with diameter D: width of the key D ÷ 4, thickness D ÷ 6.\nFor D = 40 mm: width 10 mm, thickness 6.7 mm.\nDraw Figure 1. In the cut ACROSS the shaft, the shaft is hatched. In the cut ALONG the axis, shaft and key are not hatched. Students explain the rule in their own words: solid round parts are not hatched along their axis.\n\nStep 3: Riveted joint. A hot or soft rivet is put through both plates and its end is hammered to a second head. Plates of 8 mm, rivet d = 12 mm.\nHead: diameter 1.6 d = 19.2 mm, height 0.7 d = 8.4 mm.\nPitch, from rivet to rivet: 3 d = 36 mm. Rivet to the edge: 1.5 d = 18 mm.\nLap: 18 + 18 = 36 mm.\nDraw Figure 2. The hidden edge of the lower plate is broken. The rivet is not hatched.\nQuestion: what happens when the rivet sits too near the edge? (The plate tears out.)\nEnd of the first period.\n\nStep 4: Welds. The welder melts the edges and adds metal. Drawing every weld bead would take long, so there are signs. Draw Figure 3.\nArrow: points to the joint. Reference line: carries the sign.\nFillet weld, sign triangle: two plates at right angles.\nSquare butt weld, two strokes: thin plates end to end.\nV butt weld, V: thicker plates with bevelled edges, so that the weld goes through the whole thickness.\nA number beside the triangle gives the size of the weld in mm.\n\nStep 5: Practice. Students draw a T-joint of two plates of 10 mm with a fillet weld of 6 mm on both sides, once as section with the welds in black and once with the sign only. Walk round and look: does the arrow touch the joint? Ask one student to act as a welder and read the drawing aloud.\nSafety word: nobody looks into a welding arc without a mask; the light burns the eyes even from a distance.\n\nBoard summary:\nCan be opened: bolts, screws, keys, pins. Fixed: rivets, welds, solder, glue\nKey: width D ÷ 4, thickness D ÷ 6; half in the shaft, half in the hub (Figure 1)\nShafts, keys, rivets: not hatched along the axis\nRivet with diameter d: head 1.6 d wide and 0.7 d high, pitch 3 d, edge 1.5 d (Figure 2)\nWeld sign: arrow, reference line, sign (Figure 3)\nTriangle = fillet weld; two strokes = square butt; V = V butt weld\nNever look into a welding arc without a mask",
+   "evaluation": "1. Name two joints that can be opened and two fixed joints.\n2. What is the work of a key?\n3. Give width and thickness of a key for a shaft of 60 mm by the drawing rule.\n4. Rivets of 10 mm: what are the pitch and the distance to the edge?\n5. Which sign belongs to a weld in a corner?\n6. Why are thick plates bevelled before a butt weld?\nAnswers:\n1. For example bolt and key; rivet and weld.\n2. Shaft and wheel must turn together.\n3. 15 mm and 10 mm.\n4. 30 mm and 15 mm.\n5. The triangle.\n6. So that the weld goes through the whole thickness.",
+   "conclusion": "Quick round: you draw a sign or a detail on the board, students call the name and one example of use.",
+   "assignment": "1. Draw a hub of 80 mm on a shaft of 48 mm with a key, cut across the shaft.\n2. Draw a lap joint with three rivets of 8 mm in section and plan.\n3. Look at a gate or a window protector and sketch two welded places with the right sign.\nAnswers:\n1. Key 12 mm wide and 8 mm thick.\n2. Head 12.8 mm wide, pitch 24 mm, edge 12 mm.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Key between shaft and hub",
+     "alt": "Left a cut across: shaft of 40 mm, hub hatched the other way, between them a key 10 mm wide and 6.7 mm thick, half in the shaft and half in the hub. Right a cut along the axis: only the hub is hatched."
+    },
+    {
+     "n": 2,
+     "title": "Riveted lap joint",
+     "alt": "Left the section through two plates of 8 mm that lie over each other, with a round-headed rivet of 12 mm. Right the plan with two rivets: 36 mm from rivet to rivet, 18 mm from the rivet to the edge."
+    },
+    {
+     "n": 3,
+     "title": "Three welds and their signs",
+     "alt": "Above three joints in section with the weld in black: fillet weld in a corner, square butt weld between straight edges, V butt weld between bevelled edges. Below the arrow, the reference line and the sign for each: triangle, two strokes, V."
+    }
+   ],
+   "care": "Read this first: Do not weld or rivet hot in this lesson. Nobody looks at a welding arc without a proper mask, also not from a distance. A visit to a welder needs permission and a safe place to stand."
+  },
+  {
+   "id": "s3-technical-drawing-1-06",
+   "term": 1,
+   "week": 6,
+   "topic": "Sections and Sectional Views",
+   "subtopic": "Offset, revolved, removed and part sections",
+   "minutes": 80,
+   "covers": [
+    "Sections and Sectional Views"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. draw an offset section with its cutting line.\n2. explain revolved, removed and part sections with one use for each.\n3. name the parts that are not hatched when they are cut lengthwise.\n4. draw a section through ribs correctly.",
+   "materials": "Drawing instruments, A4 paper, a piece of yam or soap with a table knife for the teacher, a card model with three holes, a hoe or cutlass handle.",
+   "previous_knowledge": "Students can draw full and half sections and hatch at 45°.",
+   "introduction": "Write on the board: \"Three holes, one knife cut.\" Show the card model with three holes that do not lie in one line. \"A straight cut meets only some of them. May the cut have a corner?\" Students vote and give reasons.",
+   "presentation": "Step 1: Offset section. Yes, it may. Draw the plan of Figure 1: plate 100 mm × 42 mm × 18 mm, two holes of 14 mm near the back edge, one hole of 20 mm near the front.\nThe cutting line runs through the first hole, turns at 90°, passes through the large hole, turns again and meets the last one. Thick short strokes stand at the ends and at every turn; arrows and letters show the direction of view.\nNow the section: three holes side by side, as if they lay in one line. The turns do NOT show as edges, because the plate has none there.\n\nStep 2: Sections that save a view. Draw Figure 2, one part after the other.\nRevolved: the shape of an arm, a spoke or a handle is turned by 90° and drawn into the view itself.\nRemoved: the section is drawn beside or below the view, with letters. Here it shows the depth of a key slot. It may have a larger scale.\nPart section: only a small piece is broken open. Its border is a thin irregular line, never an outline or a centre line.\nAsk for each: which whole view did we save?\nEnd of the first period.\n\nStep 3: What is not hatched. Some parts lie in the cutting plane and are still drawn as if they were whole: shafts, bolts, nuts, rivets, keys, pins, balls, spokes and ribs. Reasons: they are solid, so the cut would show nothing new, and white parts are seen at once between hatched ones.\nIf the same shaft is cut ACROSS, it is hatched.\n\nStep 4: Ribs. A thin plate that makes a part stiff is a rib. Draw both halves of Figure 3. Left: the rib gets an outline and no hatching. Right: everything is hatched, and the reader believes in a solid cone. The welder would use many times the metal.\n\nStep 5: Exercise. A block of 90 mm × 40 mm × 20 mm has a hole of 10 mm at 15 mm from the left end and 10 mm from the back edge, and a hole of 16 mm at 60 mm from the left end and 26 mm from the back edge. Students draw plan, cutting line with one turn, and section. Walk round and look first at the cutting line.\nRight section: from the left 10 mm hatched, hole of 10 mm, 32 mm hatched, hole of 16 mm, 22 mm hatched. Check: 10 + 10 + 32 + 16 + 22 = 90 mm.\n\nBoard summary:\nOffset section: the cutting line turns at right angles to meet several details; no line in the section at the turns (Figure 1)\nRevolved section: turned into the view, for arms and handles\nRemoved section: drawn beside the view with letters (Figure 2)\nPart section: a small piece broken open, thin irregular border\nNot hatched when cut lengthwise: shafts, bolts, nuts, rivets, keys, pins, balls, spokes, ribs\nRibs: outline yes, hatching no (Figure 3)\nCut across, all of them are hatched",
+   "evaluation": "1. When is an offset section better than a straight one?\n2. How are the turns of the cutting line shown in the section?\n3. Which section would you choose for the handle of a cutlass?\n4. What is the border of a part section?\n5. Name five parts that are not hatched lengthwise.\n6. What wrong idea does the reader get when ribs are hatched?\nAnswers:\n1. When the details do not lie in one line.\n2. Not at all; no line is drawn.\n3. A revolved (or removed) section.\n4. A thin irregular line.\n5. For example shaft, bolt, nut, rivet, key.\n6. That the part is solid, like a cone.",
+   "conclusion": "Cut the yam or the soap with a step in it and lay the two pieces side by side: students see that the cut may turn a corner. The yam goes back to the kitchen.",
+   "assignment": "1. Draw a wheel spoke of oval shape, 30 mm × 16 mm, with a revolved section.\n2. Draw a shaft of 30 mm with a hole of 8 mm across it, once with a part section and once with a removed section.\n3. Write the rule for hatching ribs and give the reason.\nAnswers:\n3. Ribs that are cut lengthwise are outlined but not hatched, because the part would look solid.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Offset section",
+     "alt": "Below the plan of a plate with two small holes at the back and a large hole in front. The cutting line A-A turns twice at right angles, so that it meets all three. Above the section: all three holes stand side by side, without a line at the turns."
+    },
+    {
+     "n": 2,
+     "title": "Three sections that save space",
+     "alt": "1: the oval section of an arm is turned and drawn in a gap of the arm. 2: the section A-A of a shaft with a key slot is taken out and drawn below. 3: only a small piece of a shaft is broken open; an irregular thin line is its border."
+    },
+    {
+     "n": 3,
+     "title": "Ribs in a section",
+     "alt": "A tube on a base plate with two thin ribs, cut through the middle of the ribs. Left the ribs are outlined but not hatched, so tube and plate keep their shape. Right everything is hatched and the part looks solid like a cone."
+    }
+   ],
+   "care": "Read this first: Only the teacher cuts the yam or the soap, on a firm board. Keep yam that will be eaten clean and away from chalk."
+  },
+  {
+   "id": "s3-technical-drawing-1-07",
+   "term": 1,
+   "week": 7,
+   "topic": "Engineering Working Drawings",
+   "subtopic": "Limits, fits and surface signs",
+   "minutes": 80,
+   "covers": [
+    "Engineering Working Drawings"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. explain why no part can be made exactly to size.\n2. calculate limits, tolerance and clearance.\n3. tell clearance, transition and interference fit apart.\n4. read a shaft drawing with fit and surface signs.",
+   "materials": "Drawing instruments, steel rule, callipers if there are any, five bottle tops or coins of the same kind, a pen with its cap, a small table of tolerances on the board.",
+   "previous_knowledge": "Students can dimension a shaft and subtract decimals with three places.",
+   "introduction": "Five students measure the same table with the same ruler to the nearest millimetre and write the result on hidden slips. Read out the slips; usually they differ. \"Same table, same ruler, five answers. How can a factory in Kano make a shaft for a hole that was bored in Nnewi?\"",
+   "presentation": "Step 1: Limits. No machine works exactly. So the drawing gives two limits.\nExample: 40 ± 0.2 mm. Upper limit 40.2 mm, lower limit 39.8 mm.\nTolerance = upper limit minus lower limit = 0.4 mm.\nA part with 39.9 mm is good, one with 40.3 mm is not. Is 40.3 mm lost? (No, it can be cut down. 39.7 mm is lost.)\nSmall tolerance means dear work. Rule of a good designer: as rough as possible, as fine as needed.\n\nStep 2: Three fits. Two parts go together. Students give examples:\nClearance fit: the shaft is always smaller; it turns or slides. Pen and cap, axle in a bearing.\nInterference fit: the shaft is always bigger; it is pressed in and stays. Bush in its housing.\nTransition fit: between them; it may be a little loose or a little tight. Pins that fix a position.\n\nStep 3: Signs. Ø25 H7 is a hole, Ø25 g6 a shaft: capital letters for holes, small letters for shafts. The letter tells where the tolerance lies, the number how fine it is. The makers look in tables. Draw Figure 1 and read it in thousandths of a millimetre.\nH7: 0 to +21. So the hole is between 25.000 and 25.021 mm.\ng6: -20 to -7. The shaft is between 24.980 and 24.993 mm.\nSmallest clearance: 25.000 - 24.993 = 0.007 mm.\nLargest clearance: 25.021 - 24.980 = 0.041 mm.\nEnd of the first period.\n\nStep 4: The other two. Students calculate in pairs.\np6: +22 to +35. Least overlap: 25.022 - 25.021 = 0.001 mm. Most: 25.035 - 25.000 = 0.035 mm.\nk6: +2 to +15. Largest clearance 0.021 - 0.002 = 0.019 mm; largest overlap 0.015 mm. So it may go either way.\nThe hole always stays H7; only the shaft is changed. That saves costly tools for boring.\n\nStep 5: On the drawing. Draw Figure 2. Behind the diameter stands the fit. The tick with a bar means: this surface is cut by a machine. The number gives the roughness in thousandths of a millimetre: 1.6 is smooth, for places that turn in a bearing; 6.3 is rougher, enough for the collar. A surface without a sign stays as it comes from the store, if no general note says otherwise.\nStudents read the drawing aloud from left to right.\n\nBoard summary:\nTolerance = upper limit - lower limit; 40 ± 0.2: from 39.8 to 40.2 mm, tolerance 0.4 mm\nClearance fit: shaft always smaller; interference fit: shaft always bigger; transition fit: either way\nCapital letter = hole, small letter = shaft (Figure 1)\n25 H7/g6: smallest clearance 0.007 mm, largest 0.041 mm\n25 H7/p6: overlap 0.001 to 0.035 mm\nMachining sign: tick with bar; the number is the roughness in thousandths of a millimetre; 1.6 is smoother than 6.3 (Figure 2)\nDo not ask for finer work than needed: it is dear",
+   "evaluation": "1. What is the tolerance of 60 ± 0.15 mm?\n2. Is a part of 60.10 mm good under question 1?\n3. Is 30 h6 a hole or a shaft?\n4. A hole is 20.00 to 20.05 mm, a shaft 19.92 to 19.97 mm. Find the smallest and the largest clearance.\n5. Which fit is right for a bush that must stay in its housing?\n6. Which surface is smoother, 0.8 or 3.2?\nAnswers:\n1. 0.30 mm.\n2. Yes, it lies between 59.85 and 60.15 mm.\n3. A shaft, because the letter is small.\n4. 20.00 - 19.97 = 0.03 mm; 20.05 - 19.92 = 0.13 mm.\n5. An interference fit.\n6. 0.8.",
+   "conclusion": "Hold up pairs: pen and cap, cork and bottle, drawer and cupboard, nail and wood. Students show loose with open hands and tight with a fist.",
+   "assignment": "1. A hole is 50.000 to 50.025 mm. Shaft A is 49.950 to 49.975 mm, shaft B 50.026 to 50.042 mm. Name each fit and find the smallest and the largest clearance or overlap.\n2. Draw the shaft of Figure 2 at scale 1:1 with all sizes and signs.\n3. Why is a very small tolerance not always better?\nAnswers:\n1. A: clearance fit, 0.025 to 0.075 mm. B: interference fit, 0.001 to 0.042 mm.\n3. It takes finer machines, more time and more rejected parts, so it costs more.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Tolerance zones of three fits, 25 mm",
+     "alt": "Boxes over a zero line at 25.000 mm. The hole H7 reaches from 0 to plus 21 thousandths. The shaft g6 lies below it, k6 overlaps with it, p6 lies above it. So the fits are clearance, transition and interference."
+    },
+    {
+     "n": 2,
+     "title": "Shaft with limits and surface signs",
+     "alt": "A shaft with a collar of 44 mm diameter and 12 mm width. Both ends have 30 mm diameter with the fit g6. Signs like a tick with a bar stand on the surfaces: 1.6 on the bearing places, 6.3 on the collar."
+    }
+   ]
+  },
+  {
+   "id": "s3-technical-drawing-1-08",
+   "term": 1,
+   "week": 8,
+   "topic": "Engineering Working Drawings",
+   "subtopic": "From detail drawings to an assembly: a bearing",
+   "minutes": 80,
+   "covers": [
+    "Engineering Working Drawings"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. tell a detail drawing from an assembly drawing.\n2. put three given parts together in one section.\n3. hatch neighbouring parts correctly.\n4. make a parts list with numbers.",
+   "materials": "Drawing instruments, A3 paper or two A4 sheets, a ballpoint pen that can be taken apart, coloured pencils.",
+   "previous_knowledge": "Students can read limits and fits and know which parts are not hatched.",
+   "introduction": "Take a pen apart and lay the parts in a row. \"Detail: every part alone, with all sizes, for the one who makes it. Assembly: all parts in place, for the one who puts it together.\" Ask a student to assemble the pen without talking; the class says the order. Now do the same on paper.",
+   "presentation": "Step 1: Read the details. Draw Figure 1 or hand out copies.\nPart 1, body: 88 mm wide, 50 mm high, bore Ø28 H7.\nPart 2, bush: outside Ø28 p6, inside Ø20 H7, 55 mm long with a collar Ø38, 5 mm thick.\nPart 3, shaft: Ø20 g6, collar Ø30, 8 mm thick, 62 mm long under the collar.\nQuestions: which size of part 1 belongs to which size of part 2? (28 and 28.) Which fits are they? (H7/p6 is pressed in and stays; H7/g6 can turn.) Why a bush at all? (Bronze runs well against steel; when it is worn, only the bush is changed, not the body.)\n\nStep 2: Think before drawing. In which order are the parts put together? Body first, the bush pressed in from above until its collar sits on the body, then the shaft from above until its collar sits on the bush.\nHeights from the ground of the body: body 50; bush 50 + 5 = 55; collar of the shaft from 55 to 55 + 8 = 63.\nThe shaft is 62 long under the collar: 62 - 55 = 7 mm stand out below.\nEnd of the first period.\n\nStep 3: Draw the assembly. Begin Figure 2 at scale 1:1 (on the board 5:1).\n1. Common centre line.\n2. Body with thin lines, bore 28.\n3. Bush: from 0 to 55, collar on top.\n4. Shaft: from -7 to 55, collar 55 to 63. Rub out what lies behind it.\n5. Go over all outlines.\n6. Hatch: body at 45° to one side, bush to the OTHER side and narrower. The shaft is not hatched.\nWhere two surfaces touch there is only ONE line. That is the commonest fault: two lines side by side would mean a gap.\n\nStep 4: Numbers and list. Each part gets a number in a circle; the line to it ends with a dot inside the part. The numbers stand in a row, not all over the sheet. The parts list grows upwards from the title block, so that later parts can be added.\nIn an assembly only main sizes and fits are written, not every size again.\n\nStep 5: Test with five questions. How many parts? How is part 2 held? Which part turns? What must be taken out first? What is the total height? (From -7 to 63: 70 mm.)\n\nBoard summary:\nDetail drawing: one part, all sizes, for making. Assembly drawing: all parts in place, for putting together\nOrder: common axis, housing, bush, shaft, outlines, hatching, numbers, list\nNeighbouring parts are hatched in opposite directions; the shaft is not hatched (Figure 2)\nTwo surfaces that touch give one line\nØ28 H7/p6 holds the bush; Ø20 H7/g6 lets the shaft turn (Figure 1)\nShaft: 62 - 55 = 7 mm stand out below; total height 70 mm\nParts list: number, name, material, off",
+   "evaluation": "1. Who works mainly with a detail drawing and who with an assembly drawing?\n2. Why has the bearing a bush of bronze?\n3. How are body and bush told apart in the section?\n4. The bush is made 58 mm long instead of 55. How far does the shaft now stand out below?\n5. How many lines are drawn where the collar of the bush sits on the body?\n6. What does \"off\" mean in the parts list?\nAnswers:\n1. The maker of the part; the fitter who puts the parts together.\n2. It runs well against steel and can be changed cheaply when it is worn.\n3. By hatching in opposite directions.\n4. 62 - 58 = 4 mm.\n5. One.\n6. How many pieces of this part are needed.",
+   "conclusion": "Students colour the three parts of their drawing with three pencils. Where a colour has no clear border, a line is wrong.",
+   "assignment": "1. Finish the assembly at scale 1:1 with parts list and title block.\n2. Draw the plan of the assembled bearing; the foot of the body is 88 mm × 60 mm.\n3. A pin of 10 mm diameter with a head of 16 mm × 4 mm goes through two plates of 12 mm. It is 30 mm long under the head. Draw the assembly in section. How much stands out?\nAnswers:\n3. 30 - 24 = 6 mm.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Three detail drawings",
+     "alt": "1: section of a cast body, 88 mm wide and 50 mm high, with a bore of 28 mm. 2: section of a bronze bush with collar, outside 28 mm, bore 20 mm, 55 mm long. 3: shaft of 20 mm with a collar of 30 mm, 62 mm to the collar."
+    },
+    {
+     "n": 2,
+     "title": "Assembly of the bearing with parts list",
+     "alt": "The three parts put together in section. The body is hatched one way, the bush the other way, the shaft is not hatched. Its collar rests on the bush and its end stands out 7 mm below. Numbers in circles lead to the parts list."
+    }
+   ]
+  },
+  {
+   "id": "s3-technical-drawing-1-09",
+   "term": 1,
+   "week": 9,
+   "topic": "Cams",
+   "subtopic": "Displacement diagram and disc cam",
+   "minutes": 80,
+   "covers": [],
+   "objectives": "By the end of the lesson, students should be able to:\n1. describe how a cam turns rotation into up-and-down movement.\n2. draw a displacement diagram with rise, rest and fall.\n3. construct a disc cam from the diagram.\n4. read the lift for a given angle.",
+   "materials": "Drawing instruments with protractor, stiff card, a drawing pin, scissors, an egg-shaped card disc prepared by the teacher.",
+   "previous_knowledge": "Students know loci and mechanisms from SS 2.",
+   "introduction": "Pin the egg-shaped disc on a board and hold a pencil on its rim so that it can move only up and down. Turn the disc slowly. \"Watch the pencil, not the disc. What does it do in one turn?\" (It rises and falls.) Then turn a round disc about its centre: the pencil rests. \"So the shape contains the order of the movement.\"",
+   "presentation": "Step 1: Words. Cam: turning disc with a special shape. Follower: the part that is moved by it. Lift: the way of the follower. Base circle: smallest circle of the cam round its centre. Cams open the valves of engines and move the needle bars of some sewing machines.\n\nStep 2: The order of movement. The follower shall:\nrise 24 mm evenly from 0° to 120°,\nrest from 120° to 180°,\nfall 24 mm smoothly from 180° to 360°.\nDraw Figure 1. Length 144 mm for 360°, so 30° = 12 mm. Height 24 mm.\nRise: a straight line, because equal angles give equal lifts: 24 ÷ 4 = 6 mm for each 30°. Lifts: 6, 12, 18, 24.\nRest: a level line.\nFall: a smooth wave. Draw a half circle of 24 mm diameter at the side, divide it into six equal parts and carry the points across. Lifts: 22.4, 18, 12, 6, 1.6, 0.\nSuch a wave starts and stops gently; the straight rise begins with a jerk, so real machines round its corners.\nEnd of the first period.\n\nStep 3: From the diagram to the cam. Base circle: radius 25 mm. Point follower on the centre line. Cam turns clockwise. Draw Figure 2.\n1. Base circle and twelve rays, 30° apart.\n2. Number the rays AGAINST the turning, here anticlockwise from the top. Reason: with a clockwise turn ray 30 arrives under the follower first, then ray 60.\n3. On each ray mark 25 mm plus the lift: 25, 31, 37, 43, 49, 49, 49, 47.4, 43, 37, 31, 26.6.\n4. Join the points with a smooth curve. From 120° to 180° it is an arc of a circle with radius 49 mm.\nYou take the lifts with the dividers straight from the diagram.\n\nStep 4: Reading. Largest radius minus smallest radius = 49 - 25 = 24 mm = lift. The cam makes 60 turns in a minute, so one turn in 1 second. Rest: 60° of 360°, that is 1/6 of a second.\n\nStep 5: Card test. Students cut the cam from card, pin it at the centre, turn it and compare lift and order with the diagram.\n\nBoard summary:\nCam: turns; follower: goes up and down; lift: its way\nDisplacement diagram: angle along, lift up (Figure 1)\nEven rise: straight line; rest: level line; smooth fall: wave from a half circle\nCam (Figure 2): base circle 25 mm, rays every 30°, numbered against the turning, radius = 25 mm + lift\nLargest radius - smallest radius = lift: 49 - 25 = 24 mm\nRest = arc of a circle round the centre\nThe cam makes one turn: the follower rises, rests and falls once",
+   "evaluation": "1. What is the base circle?\n2. Which line in the diagram shows rest?\n3. Why are the rays numbered against the turning?\n4. Base circle radius 30 mm, lift 18 mm at 90°. How long is the ray at 90°?\n5. A follower rises 40 mm evenly over 150°. What is its lift after 60°?\n6. What shape has the cam where the follower rests?\nAnswers:\n1. The smallest circle of the cam round its centre of turning.\n2. A level line.\n3. So that they pass under the follower in the right order.\n4. 48 mm.\n5. 40 × 60 ÷ 150 = 16 mm.\n6. An arc of a circle round the centre.",
+   "conclusion": "One student turns the card cam, another moves a hand up and down as the follower should; the class calls \"rise\", \"rest\", \"fall\".",
+   "assignment": "1. Draw displacement diagram and cam: base circle radius 20 mm, even rise of 18 mm from 0° to 90°, rest to 180°, even fall from 180° to 360°. Clockwise turning.\n2. List the radii of task 1 for every 30°.\n3. Where could a cam help in a toy or a machine at school? Sketch your idea.\nAnswers:\n2. 20, 26, 32, 38, 38, 38, 38, 35, 32, 29, 26, 23 mm.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Displacement diagram",
+     "alt": "A rectangle 24 mm high with twelve parts of 30 degrees. The red line rises straight to 24 mm at 120 degrees, stays level until 180 degrees and falls in a soft wave to 0 at 360 degrees."
+    },
+    {
+     "n": 2,
+     "title": "The cam drawn from the diagram",
+     "alt": "A base circle of 25 mm radius with twelve rays. On each ray the lift from the diagram is added outwards. The curve goes from 25 mm at 0 degrees to 49 mm between 120 and 180 degrees and back. A pointed follower stands on top; the cam turns clockwise."
+    }
+   ]
+  },
+  {
+   "id": "s3-technical-drawing-1-10",
+   "term": 1,
+   "week": 10,
+   "topic": "Engineering Working Drawings",
+   "subtopic": "Reading and drawing an assembly: a screw jack",
+   "minutes": 80,
+   "covers": [
+    "Engineering Working Drawings"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. name the parts of a screw jack and their work.\n2. read an assembly drawing in a fixed order.\n3. draw one part out of the assembly as a detail.\n4. calculate the lift of a screw.",
+   "materials": "Drawing instruments, A4 paper, a car jack or G-clamp if there is one, the drawings of this term.",
+   "previous_knowledge": "Students can assemble parts from details; they know the square thread.",
+   "introduction": "Read out: \"A lorry has a flat tyre on the road to Lokoja. One woman lifts more than a tonne with one hand.\" Ask: \"What stands between her hand and the lorry?\" Students describe a jack. Then the turn of the task: last time we built an assembly out of details, today we take one apart with our eyes.",
+   "presentation": "Step 1: Read the whole. Draw Figure 1, or prepare it before the lesson. Read in a fixed order:\n1. Title block: what is it? A small screw jack, scale, sizes in mm.\n2. Views: one section on the axis is enough, because the jack is round.\n3. Parts list: 1 body, 2 nut, 3 screw, 4 tommy bar, 5 cap.\n4. Hatching: each direction is another part.\n5. Movement: which part turns, which slides, which rests?\n\nStep 2: Follow the force. The load presses on the cap (5). The cap rests loosely on the screw (3), so it stands still while the screw turns. The screw presses on the threads of the nut (2). The collar of the nut presses on the body (1), and the wide foot spreads the force over the ground. The tommy bar (4) goes through the head of the screw and gives a long lever.\nAsk: why is the nut of bronze and separate? (Less friction, and only the nut is changed when it wears out.) Why does the jack not run back? (The slope of the thread is small and friction holds it.)\n\nStep 3: Sums. Pitch 6 mm: one full turn lifts 6 mm. For 45 mm: 45 ÷ 6 = 7.5 turns.\nThe hand goes round a circle of radius 200 mm while the load rises 6 mm: way of the hand = 2 × 3.14 × 200 = 1256 mm; 1256 ÷ 6 = 209. In theory the force grows 209 times; friction takes much of it.\nEnd of the first period.\n\nStep 4: Take out a part. We draw the nut alone. Draw Figure 2.\n1. Find ALL surfaces of part 2: follow its hatching.\n2. Take the sizes from the assembly with the dividers and turn them with the scale.\n3. Choose views: section and plan.\n4. Now the lines appear that the screw had covered: the edges of the bore.\n5. Hatch again, put in all sizes: Ø60, Ø42, 8, 42 and the thread: square, Ø30, pitch 6.\n\nStep 5: Students' own detail. Each student draws the cap (5) or the screw (3) as a detail. Sizes: cap 56 mm wide below, 48 mm above, 12 mm high. Screw: head Ø48 × 24 mm with a cross hole of 12 mm, thread Ø30 × 66 mm, on top a pin Ø16 × 6 mm. Total length of the screw: 66 + 24 + 6 = 96 mm. The screw is an outside view, not a section.\n\nStep 6: Safety talk. A jack stands on firm level ground, wheels are blocked, and nobody ever puts a part of the body under a load that only a jack holds.\n\nBoard summary:\nReading order: title block, views, parts list, hatching, movement\nWay of the force: cap, screw, nut, body, ground (Figure 1)\nOne turn lifts by one pitch: 45 mm need 45 ÷ 6 = 7.5 turns\nDetail out of an assembly: follow the hatching, take the sizes, choose views, add covered edges, dimension (Figure 2)\nHidden behind the screw: the edges of the bore\nNut: Ø60, Ø42, 42 mm high, square thread Ø30, pitch 6\nNever go under a load that only a jack holds",
+   "evaluation": "1. In which order do you read an assembly drawing?\n2. Why does the cap not turn with the screw?\n3. How far does the load rise in 5 turns with a pitch of 8 mm?\n4. How do you find all parts of the nut in the section?\n5. Which edges must be added when the nut is drawn alone?\n6. Why has the body a wide foot?\nAnswers:\n1. Title block, views, parts list, hatching, movement.\n2. It lies loosely on the pin of the screw and the load holds it still.\n3. 40 mm.\n4. By following the same hatching.\n5. The edges of the bore, which the screw had covered.\n6. It spreads the force over the ground and the jack stands firmly.",
+   "conclusion": "Students close their books and explain the way of the force with their hands on an imaginary jack, one part each.",
+   "assignment": "1. Finish the detail of the screw at scale 1:1 with all sizes.\n2. How many turns lift a load by 54 mm with a pitch of 6 mm?\n3. Write a parts list for a G-clamp with at least four parts and suitable materials.\nAnswers:\n2. 9 turns.\n3. For example body, cast steel; screw, steel; bar, steel; pad, steel.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Screw jack in section",
+     "alt": "A hollow cast body on a wide foot carries a bronze nut with collar. In the nut stands a screw with a square thread. Its head has a cross hole with a tommy bar; on top sits a loose cap. Body and nut are hatched in opposite directions, screw and bar are not."
+    },
+    {
+     "n": 2,
+     "title": "Detail drawing of the nut",
+     "alt": "Section and plan of part 2: collar of 60 mm diameter and 8 mm thickness, body of 42 mm, total height 42 mm, square thread 30 mm with a pitch of 6 mm."
+    }
+   ],
+   "care": "Read this first: Do not lift a vehicle with a jack in front of the class. A jack is shown unloaded on the table. Nobody ever puts a part of the body under a load that only a jack holds."
+  },
+  {
+   "id": "s3-technical-drawing-2-01",
+   "term": 2,
+   "week": 1,
+   "topic": "Building Drawing",
+   "subtopic": "Location plan and site plan",
+   "minutes": 80,
+   "covers": [],
+   "objectives": "By the end of the lesson, students should be able to:\n1. tell a location plan from a site plan.\n2. draw a site plan to the scale 1:200.\n3. place house, septic tank, soakaway and well sensibly on a plot.\n4. calculate how much of a plot is built on.",
+   "materials": "Drawing instruments, A4 paper, measuring tape or a marked rope of 30 m, pegs, a sketch of the way from the school gate to the market.",
+   "previous_knowledge": "From junior classes students know kinds of building drawings and a simple plan of two rooms. They can use scales.",
+   "introduction": "Ask a student to describe the way to his or her home to a visitor who has never been in the town. The class draws while listening. Compare: school, junctions, a big tree, the north. \"You have just drawn a location plan. Would a builder know from it where to dig?\" (No.) \"Then he needs a second plan.\"",
+   "presentation": "Step 1: Two plans. Draw Figure 1.\nLocation plan: shows WHERE the plot lies, with roads, neighbours and known places. Small scale, for example 1:2500 or 1:1250. The plot is marked.\nSite plan: shows WHAT stands where on the plot. Scale 1:200 or 1:500. It has boundaries, house, distances, gate, drains and north arrow.\nQuestion: what does 1 cm mean in the scale 1:2500? (2500 cm = 25 m.)\n\nStep 2: Reading Figure 1. In which direction does the site look at Mission Road? (South.) On which side of Udo Street is it? (East side, second plot from the corner.) Which known places help the visitor? (School, market, health centre.)\n\nStep 3: Rules for placing. Collect reasons before you give the rule.\nDistance to the street and to the neighbours: light, air, way for a fire engine. The planning office of the area says how much it must be; ask there.\nSeptic tank and soakaway: behind the house, where a lorry can still empty them.\nWell: as far as possible from any soakaway and higher up the slope, because dirty water travels through the ground.\nLonger walls look to the north and the south, so that the low morning and evening sun does not shine into the rooms.\nEnd of the first period.\n\nStep 4: Draw the site plan. Plot 18 m × 30 m, house 9.00 m × 8.85 m. Draw Figure 2. Scale 1:200: 1 m = 5 mm.\n1. Boundary: 90 mm × 150 mm.\n2. Distances: street 6 m = 30 mm; left side 3 m = 15 mm.\n3. House: 45 mm × 44 mm. What is left on the right? 18 - 3 - 9 = 6 m, enough for a car. At the back: 30 - 6 - 8.85 = 15.15 m.\n4. Septic tank, soakaway, pipes as broken lines, well, gate.\n5. Dimensions in m, north arrow, scale, title.\n\nStep 5: Sums. House 9.00 × 8.85 = 79.65 m². Plot 18 × 30 = 540 m². Share: 79.65 ÷ 540 × 100 = 14.75%, about 15%.\nWell to soakaway: 14.5 m to the side and 26.4 m along, so √(14.5² + 26.4²) = 30.1 m. A common rule asks for at least 30 m. Ask the health office of the area which distance is required.\n\nStep 6: Outdoors for ten minutes, or as homework. Groups peg out the corners of a rectangle 9 m × 6 m on the field. Test of the right angle: 3 m on one side, 4 m on the other, 5 m across.\n\nBoard summary:\nLocation plan: where the plot lies; roads, known places, north; 1:2500 or 1:1250 (Figure 1)\nSite plan: what stands where on the plot; 1:200 or 1:500 (Figure 2)\nIt shows boundaries, house, distances, gate, drains, well, north arrow, scale\nWell at least 30 m from the soakaway and higher up\n1:200: 1 m = 5 mm; 18 m × 30 m = 90 mm × 150 mm\nShare built on = area of house ÷ area of plot × 100 = 79.65 ÷ 540 × 100 = about 15%\nRight angle on the ground: 3 m, 4 m, 5 m",
+   "evaluation": "1. Which plan shows the way from the market to the plot?\n2. How long is a boundary of 24 m in the scale 1:200?\n3. Why must a well not lie near a soakaway?\n4. A house of 120 m² stands on a plot of 600 m². What share is built on?\n5. Name five things on a site plan.\n6. How do builders test a right angle with a tape?\nAnswers:\n1. The location plan.\n2. 120 mm.\n3. Dirty water travels through the ground and spoils the well.\n4. 20%.\n5. For example boundaries, house, distances, gate, north arrow.\n6. With sides of 3 m, 4 m and 5 m.",
+   "conclusion": "Say a detail: \"junction\", \"septic tank\", \"distance to the neighbour\", \"hospital\". Students point to the left for location plan and to the right for site plan.",
+   "assignment": "1. Draw a site plan at 1:200: plot 15 m × 30 m, house 9 m × 12 m, 6 m from the street, equal distances left and right. Add gate, septic tank, soakaway and north arrow.\n2. Calculate the share that is built on.\n3. Draw a location plan of your home with at least four known places.\nAnswers:\n1. Left and right (15 - 9) ÷ 2 = 3 m; back 30 - 6 - 12 = 12 m.\n2. 108 ÷ 450 × 100 = 24%.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Location plan",
+     "alt": "Plan of a neighbourhood: Mission Road runs from left to right, Udo Street goes up from it. The site is filled with colour. School, market, health centre and the other plots show where it lies. An arrow points to the north."
+    },
+    {
+     "n": 2,
+     "title": "Site plan",
+     "alt": "Plot of 18 by 30 m with a house of 9.00 by 8.85 m. Distances: 6 m to the street, 3 m to the left and 6 m to the right boundary, 15.15 m to the back. Septic tank and soakaway lie at the back left, the well at the front right, 30.1 m from the soakaway."
+    }
+   ],
+   "care": "Read this first: Peg out only on the school field, away from the road. Pegs are taken out at the end so that nobody falls over them. Nobody leans over an open well or steps on the cover of a soakaway."
+  },
+  {
+   "id": "s3-technical-drawing-2-02",
+   "term": 2,
+   "week": 2,
+   "topic": "Building Drawing",
+   "subtopic": "Foundations and ground floor",
+   "minutes": 80,
+   "covers": [],
+   "objectives": "By the end of the lesson, students should be able to:\n1. choose a foundation for a given soil and load.\n2. draw a stepped foundation on a slope.\n3. draw a section through ground floor and outside wall.\n4. explain how damp is kept out of the house.",
+   "materials": "Drawing instruments, A4 paper, a tray of dry sand and a tray of wet sand, a small brick, a piece of flat wood, a sponge, water.",
+   "previous_knowledge": "Students know the strip foundation under a wall from junior secondary school.",
+   "introduction": "Press the brick on its small end into the sand, then lay the wood under it and press again with the same force. \"Same brick, same hand. Why does it stay up now?\" (The force is spread over a larger surface.) Then the wet sand: \"And here? What would you build under a house on such ground?\"",
+   "presentation": "Step 1: Other foundations. Draw Figure 1.\nStrip: under walls on firm ground; the usual one.\nPad: under a single column.\nRaft: one strong slab under the whole house, when the ground is soft; it spreads the load.\nPiles: long legs of concrete, when firm ground lies deep below.\nSum: a column presses with 180 kN. The soil may carry 150 kN on each square metre. Area of the pad = 180 ÷ 150 = 1.2 m²; a pad of 1.1 m × 1.1 m = 1.21 m² is enough.\n\nStep 2: On a slope. If the bottom of a trench followed the slope, the wall would slide. If the whole trench were level, one end would be very deep. So the foundation goes down in steps, and every part of it is level.\nDraw Figure 2. Rules:\nheight of a step = whole courses of blocks, here one course = 225 mm;\nthe upper strip overlaps the lower one by at least twice the step: 2 × 225 = 450 mm, and never less than 300 mm.\nSum: the ground falls 900 mm along the wall. Number of steps: 900 ÷ 225 = 4.\nEnd of the first period.\n\nStep 3: Ground floor at the outside wall. Draw Figure 3 from below to above, as the builder works.\n1. Hardcore, 200 mm of broken stone or blocks, rammed: it stops water from rising.\n2. Sand, 50 mm, so that stones do not pierce the sheet.\n3. Damp-proof sheet of strong plastic.\n4. Concrete slab, 100 mm.\n5. Floor finish, 50 mm.\nIn the wall lies the damp-proof course, at the same height as the sheet and joined with it, 150 mm above the ground outside. Rain splashes up; therefore not lower.\nDip a corner of the sponge into water and let students watch how the water climbs. \"This is what the wall does without a damp-proof course.\"\nHeight of the finished floor above the ground: 150 + 100 + 50 = 300 mm.\n\nStep 4: Drawing exercise. Students draw Figure 3 at scale 1:10 on A4. The wall is 22.5 mm wide, the slab 10 mm thick, the hardcore 20 mm. Labels stand in a row on one side; leader lines do not cross. Go round and ask each student: \"Which way would water take in your drawing?\"\n\nStep 5: Faults to find. Say each sentence; students correct it. \"The sheet lies under the hardcore.\" \"The damp-proof course is at ground level.\" \"The steps of the foundation slope a little.\" (Sheet above hardcore and sand; 150 mm above ground; steps are level.)\n\nBoard summary:\nFoundation spreads the load: area = load ÷ what the soil may carry; 180 ÷ 150 = 1.2 m²\nStrip under walls, pad under a column, raft on soft ground, piles down to firm ground (Figure 1)\nSlope: level steps, each one or more block courses high; overlap at least twice the step (Figure 2)\nGround floor from below: hardcore 200, sand 50, damp-proof sheet, slab 100, finish 50 mm (Figure 3)\nDamp-proof course: at least 150 mm above the ground and joined with the sheet",
+   "evaluation": "1. Which foundation suits a house on soft, wet ground?\n2. A column brings 300 kN, the soil may carry 200 kN on each m². What area is needed?\n3. Why is the bottom of a stepped foundation level?\n4. The step is 225 mm high. How long must the overlap be?\n5. Name the layers of the ground floor from below to above.\n6. What is the damp-proof course for and where does it lie?\nAnswers:\n1. A raft (or piles, if firm ground is deep).\n2. 1.5 m².\n3. So that the wall cannot slide down the slope.\n4. At least 450 mm.\n5. Hardcore, sand, damp-proof sheet, concrete slab, floor finish.\n6. It stops water from climbing in the wall; at least 150 mm above the ground.",
+   "conclusion": "Six students are the layers of the floor. The class calls them into the right order from below to above.",
+   "assignment": "1. Draw the section of Figure 3 at 1:10 with a hardcore of 250 mm and a slab of 125 mm.\n2. How high does the finished floor of task 1 lie above the ground if the sheet stays 150 mm above it and the finish is 50 mm?\n3. Look at the foot of an old wall near your home. Sketch signs of damp and write a likely reason.\nAnswers:\n2. 150 + 125 + 50 = 325 mm.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Pad, raft and pile foundation",
+     "alt": "1: a pad of concrete under a single column. 2: a raft, one slab under the whole house with thicker edges, for soft soil. 3: piles that carry the load through soft soil down to firm ground."
+    },
+    {
+     "n": 2,
+     "title": "Stepped foundation on a slope",
+     "alt": "The ground falls to the right. The concrete strip, 225 mm thick, goes down in two steps of 225 mm, the height of one block course. At each step the upper strip overlaps the lower one by 450 mm, twice the step. The block courses stay level."
+    },
+    {
+     "n": 3,
+     "title": "Ground floor at the outside wall",
+     "alt": "Section. From top to bottom: floor finish 50 mm, concrete slab 100 mm, damp-proof sheet, sand 50 mm, hardcore 200 mm. The sheet joins the damp-proof course in the wall, which lies 150 mm above the ground outside."
+    }
+   ],
+   "care": "Read this first: The drawings teach the principle. A real foundation is designed and checked by an engineer who knows the soil. Students do not climb into trenches: the sides can fall in."
+  },
+  {
+   "id": "s3-technical-drawing-2-03",
+   "term": 2,
+   "week": 3,
+   "topic": "Building Drawing",
+   "subtopic": "Walls, windows and doors",
+   "minutes": 80,
+   "covers": [],
+   "objectives": "By the end of the lesson, students should be able to:\n1. draw a wall of blocks in stretcher bond.\n2. draw a window opening with sill and lintel in elevation and section.\n3. draw doors and windows in elevation.\n4. calculate the number of blocks for a wall.",
+   "materials": "Drawing instruments, A4 paper, matchboxes or small wooden blocks, a ruler as lintel, measuring tape.",
+   "previous_knowledge": "Students can draw foundation and ground floor in section.",
+   "introduction": "Two groups build a wall from 20 matchboxes: group A sets every joint above a joint, group B over the middle of the box below. Then press lightly on the top corner of each wall. \"Which wall splits, and along which line?\"",
+   "presentation": "Step 1: Bond. Draw Figure 1. A sandcrete block shows a face of 450 mm × 225 mm. The usual bond of a wall that is one block thick is the stretcher bond: each upright joint stands over the middle of the block below. The load of one block goes to two below, then to three. At a corner the blocks of the two walls run through in turn.\n\nStep 2: How many blocks? One block covers 0.45 × 0.225 = 0.101 m². So 1 m² needs about 10 blocks.\nWall 6.0 m × 2.7 m = 16.2 m². Window 1.5 × 1.2 = 1.8 m². Door 0.9 × 2.1 = 1.89 m².\nWall without openings: 16.2 - 1.8 - 1.89 = 12.51 m². Blocks: 12.51 × 10 = 125.1. With 5% for breaking: about 131 or 132 blocks.\nStudents calculate their classroom wall after measuring it with steps or tape.\nEnd of the first period.\n\nStep 3: Opening in a wall. Take one box out of wall B: the boxes above begin to fall. Lay the ruler over the gap: a lintel. Draw Figure 2.\nLintel: concrete with steel in the lower part, one course high (225 mm). It rests on the wall at both sides, here 200 mm. Length: 1500 + 2 × 200 = 1900 mm.\nSill: slopes outwards and stands out from the wall, so that rain drips off.\nHeights: sill 900 mm above the floor, head 2100 mm. The same head height for windows and doors gives a quiet front.\nCeiling at 2700 mm.\nAsk: why does the steel lie in the LOWER part of the lintel? (Bend an eraser with a pencil line on it: below it is pulled apart, and concrete is weak against pulling.)\n\nStep 4: Doors and windows from the front. Draw Figure 3.\nFlush door: smooth sheets on a light frame. On which side are the hinges? The elevation alone does not show it; the plan does, or a note beside the door.\nPanelled door: frame of thick wood with thin panels.\nLouvred window: glass blades that turn; much air, but easy to break into, so there are often bars.\nUsual sizes: main door 900 mm or 1200 mm wide, bathroom door 750 mm, all 2100 mm high.\n\nStep 5: Practice. Students draw a wall 3600 mm × 2700 mm in elevation at 1:20 with a window of 1200 mm × 1200 mm in the middle, sill at 900 mm, lintel resting 150 mm at each side.\nCheck: left and right of the window (3600 - 1200) ÷ 2 = 1200 mm = 60 mm on paper. Lintel 1200 + 300 = 1500 mm = 75 mm.\n\nBoard summary:\nStretcher bond: joint over the middle of the block below (Figure 1)\nBlock face 450 mm × 225 mm; about 10 blocks for 1 m²\nBlocks = (wall - openings) × 10 + 5%\nLintel carries the wall over an opening; steel in the lower part; length = opening + 2 × bearing: 1500 + 2 × 200 = 1900 mm (Figure 2)\nSill slopes outwards; sill at 900 mm, head at 2100 mm\nDoors: flush, panelled; window: louvred (Figure 3)",
+   "evaluation": "1. Why must joints not stand above each other?\n2. How many blocks does a wall of 8 m² need, without extra?\n3. An opening is 1200 mm wide, the lintel rests 150 mm on each side. How long is the lintel?\n4. Why does a sill slope outwards?\n5. In which part of the lintel is the steel and why?\n6. A wall is 4 m × 2.7 m with a door of 0.9 m × 2.1 m. Find the area to be built.\nAnswers:\n1. The wall would split along the straight joint.\n2. About 80.\n3. 1500 mm.\n4. So that rain runs away from the wall.\n5. In the lower part, because the lintel is pulled apart there when it bends.\n6. 10.8 - 1.89 = 8.91 m².",
+   "conclusion": "Students close their eyes and count from memory: doors, windows and lintels in this classroom. Then open and check. Who had the head heights right?",
+   "assignment": "1. Finish the elevation of step 5 and add a section through the window.\n2. How many blocks are needed for a wall of 9 m × 2.7 m with two windows of 1.5 m × 1.2 m and a door of 0.9 m × 2.1 m? Add 5%.\n3. Measure a door and a window at home and draw both at 1:20.\nAnswers:\n2. 24.3 - 3.6 - 1.89 = 18.81 m²; 188 blocks; with 5% about 198.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Blocks in bond",
+     "alt": "Left five courses of blocks of 450 by 225 mm. Each upright joint stands over the middle of the block below. Right a corner from above: one block runs through, the next begins beside it."
+    },
+    {
+     "n": 2,
+     "title": "Window opening with sill and lintel",
+     "alt": "Front view and section. The opening is 1500 mm wide and 1200 mm high. Its sill is 900 mm above the floor. A concrete lintel of 225 mm height lies over it and rests 200 mm on the wall at each side. Its head lies at 2100 mm, the ceiling at 2700 mm."
+    },
+    {
+     "n": 3,
+     "title": "Two doors and a window from the front",
+     "alt": "Flush door with a smooth face; panelled door with four panels, both 900 by 2100 mm in a frame; louvred window with eight glass blades, 1200 mm wide."
+    }
+   ],
+   "care": "Read this first: Sizes are examples for drawing. A real lintel is designed by a builder or engineer. No visit to a site without permission, helmet and closed shoes."
+  },
+  {
+   "id": "s3-technical-drawing-2-04",
+   "term": 2,
+   "week": 4,
+   "topic": "Building Drawing",
+   "subtopic": "Roofs",
+   "minutes": 80,
+   "covers": [],
+   "objectives": "By the end of the lesson, students should be able to:\n1. name four kinds of roof and one advantage of each.\n2. calculate rise and rafter length from span and pitch.\n3. draw a king post truss with its parts.\n4. draw the eaves of a roof in section.",
+   "materials": "Drawing instruments, A4 paper, folded card for model roofs, sticks and string or drinking straws and pins, a cup of water.",
+   "previous_knowledge": "Students know walls, lintels and ceiling heights. They can use sine, cosine and tangent.",
+   "introduction": "Guessing game: \"I am the fifth wall of the house. I work hardest when nobody goes outside. When I am too flat, I drink; when I am too steep, I am dear.\" (Roof.) Pour a little water over a flat card and over a folded card and let students describe the difference.",
+   "presentation": "Step 1: Kinds. Draw Figure 1 and let students fold each from card.\nFlat roof: one can walk on it and use it, but it needs good sealing; it still has a small fall for the water.\nLean-to roof: one slope, for kitchens and verandas beside a higher wall.\nGable roof: two slopes, simple rafters, good air space; the wall at the end is a triangle.\nHip roof: slopes on all four sides, stands well against wind, needs more cutting.\n\nStep 2: Pitch. Pitch is the angle between roof and level line. For a gable roof with span S and pitch p:\nrise = half the span × tan p; rafter = half the span ÷ cos p.\nExample: S = 6.00 m, p = 30°.\nRise = 3 × tan 30° = 3 × 0.577 = 1.73 m.\nRafter = 3 ÷ cos 30° = 3 ÷ 0.866 = 3.46 m, without the overhang.\nTry: S = 8 m, p = 25°. (Rise 4 × 0.4663 = 1.87 m; rafter 4 ÷ 0.9063 = 4.41 m.)\n\nStep 3: Truss. Hold two sticks as a roof and press on the top: the feet slide apart. Tie them with string: they stand. The string is the tie beam. Draw Figure 2.\nTie beam: holds the feet together; it is pulled.\nRafters: pressed. King post: carries the middle of the tie beam; it is pulled. Struts: hold the rafters in their middles; pressed.\nAll parts form triangles, because a triangle cannot be pushed out of shape.\nDraw it at 1:50: span 120 mm, rise 34.6 mm.\nEnd of the first period.\n\nStep 4: Eaves. Where roof and wall meet, a detail at 1:10 is needed. Draw Figure 3 in the order of building:\nwall; wall plate, fixed to the wall with straps; rafter with a small notch that sits on the plate; purlins across the rafters; roof sheet on the purlins; fascia board at the ends of the rafters; soffit below; ceiling.\nAsk what each part would let in if it were missing. (Fascia and soffit: birds, bats, rain. Straps: the wind lifts the roof.)\nIn a storm the wind does not only press on a roof, it also sucks it upwards. Therefore straps and good nails.\n\nStep 5: Drawing. Students draw the truss at 1:50 and choose one detail: ridge or eaves. Check three things: pitch with the protractor, centre lines of the timbers meet in one point, thickness of the timbers to scale.\n\nBoard summary:\nRoofs: flat, lean-to, gable, hip (Figure 1)\nPitch = angle to the level line\nRise = half span × tan pitch; rafter = half span ÷ cos pitch\nSpan 6 m, 30°: rise 1.73 m, rafter 3.46 m\nKing post truss: tie beam and king post are pulled, rafters and struts are pressed (Figure 2)\nEaves: wall plate, rafter, purlin, sheet, fascia, soffit, ceiling (Figure 3)\nStraps hold the roof against wind that sucks upwards\nAll timbers of a truss form triangles",
+   "evaluation": "1. Which roof has slopes on all four sides?\n2. The span is 10 m, the pitch 20°. Find the rise. (tan 20° = 0.364)\n3. Which part stops the feet of the rafters from sliding apart?\n4. What do purlins carry?\n5. Why are trusses made of triangles?\n6. Why is the wall plate tied to the wall with straps?\nAnswers:\n1. The hip roof.\n2. 5 × 0.364 = 1.82 m.\n3. The tie beam.\n4. The roof sheets.\n5. A triangle keeps its shape.\n6. Wind can suck the roof upwards.",
+   "conclusion": "Students build one truss from straws and pins at each desk and press on the ridge. The truss that keeps its shape is explained by its builder: \"pulled, pressed, pulled ...\"",
+   "assignment": "1. Draw a king post truss at 1:50 for a span of 7 m and a pitch of 25°.\n2. Calculate rise and rafter for task 1. (tan 25° = 0.466, cos 25° = 0.906)\n3. Sketch three roofs on your way home, name the kind and the material.\nAnswers:\n2. Rise 3.5 × 0.466 = 1.63 m; rafter 3.5 ÷ 0.906 = 3.86 m.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Four roofs",
+     "alt": "Four small houses: flat roof, lean-to roof with one slope, gable roof with two slopes and a triangular wall at the end, hip roof with slopes on all four sides."
+    },
+    {
+     "n": 2,
+     "title": "King post truss",
+     "alt": "Roof frame of 6 m span and 30 degrees pitch: two rafters of 3.46 m, tie beam below, king post of 1.73 m in the middle and two struts from its foot to the middles of the rafters."
+    },
+    {
+     "n": 3,
+     "title": "Eaves in section",
+     "alt": "The wall carries the wall plate, on it lies the rafter with a slope of 20 degrees. Purlins across the rafters carry the roof sheet. At the lower end the fascia board closes the rafters, below it the soffit. The ceiling hangs at the height of the plate."
+    }
+   ],
+   "care": "Read this first: Students do not climb on roofs or ladders for the sketches; they look from the ground. A real roof is designed for the wind of the place by an expert."
+  },
+  {
+   "id": "s3-technical-drawing-2-05",
+   "term": 2,
+   "week": 5,
+   "topic": "Building Drawing",
+   "subtopic": "Stairs",
+   "minutes": 80,
+   "covers": [],
+   "objectives": "By the end of the lesson, students should be able to:\n1. name the parts of a staircase.\n2. calculate risers and goings for a given height.\n3. draw a flight of stairs in section.\n4. draw three kinds of stairs in plan.",
+   "materials": "Drawing instruments, A4 paper, measuring tape, the steps of the school block, or a pile of equal books as steps.",
+   "previous_knowledge": "Students can divide a line into equal parts and draw sections.",
+   "introduction": "Tell the class: \"On one staircase in a village hall nearly everybody stumbles, always at the same step. The step is only 2 cm higher than the others.\" Let two students walk up a pile of books with one step that differs. \"The foot remembers the step before. So what is the first rule for stairs?\" (All steps equal.)",
+   "presentation": "Step 1: Words. Draw Figure 1 or stand at a real stair.\nTread: where the foot stands. Riser: the upright face.\nGoing: level distance from riser to riser.\nNosing: front edge of a tread. Flight: a row of steps without a break. Landing: level place between flights.\nWaist: thickness of the concrete under the steps. Handrail and balusters: against falling.\n\nStep 2: Rules. Riser for houses about 150 to 190 mm, going at least 250 mm. For comfort: 2 × riser + going = about 600 mm; between 550 and 700 mm is usable. Reason: it is about the length of a step of an adult.\nAll risers in one flight are equal. The headroom above the line of nosings is at least 2.0 m. The gaps between balusters are so narrow that the head of a small child does not fit through, not more than 100 mm.\nLocal rules may ask for more; an architect checks them.\n\nStep 3: Sums. Height from floor to floor 2700 mm.\nWanted riser about 180 mm: 2700 ÷ 180 = 15 risers.\nGoings: always one less than risers, because the last tread is the upper floor: 14.\nLength of the flight: 14 × 250 = 3500 mm.\nTest: 2 × 180 + 250 = 610 mm. Good.\nIf the division does not come out even, change the riser, never leave a rest step. Example: 3000 ÷ 180 = 16.7; take 17 risers: 3000 ÷ 17 = 176.5 mm.\nEnd of the first period.\n\nStep 4: Drawing the flight. Draw Figure 2 at 1:25 (on the board 1:5).\n1. Two floor lines, 108 mm apart.\n2. Divide the height into 15 equal parts with a slanting line and parallels; do not measure 7.2 mm fifteen times.\n3. Upright lines: 14 goings of 10 mm.\n4. Go over the steps from below to above.\n5. Waist: a line parallel to the line of nosings, 150 mm below the inner corners.\n6. Handrail 900 mm above the nosings.\nPitch: tan = 180 ÷ 250 = 0.72, so 35.8°.\n\nStep 5: In plan. Draw Figure 3.\nStraight flight: simple, needs a long room.\nDog-leg stair: two flights side by side with a landing; it fits into a short hall and a fall is shorter.\nQuarter turn: goes round a corner.\nThe arrow always points UP. Plans often show only the lower part and a break line.\nStudents write under each: which one for a school block with two floors? (Dog-leg, wide, with handrails on both sides.)\n\nBoard summary:\nTread, riser, going, nosing, flight, landing, waist, handrail, baluster (Figure 1)\nAll risers equal; 2 × riser + going = about 600 mm (550 to 700)\nNumber of risers = height ÷ riser; goings = risers - 1\n2700 ÷ 180 = 15 risers; 14 × 250 = 3500 mm; pitch 35.8° (Figure 2)\nHeadroom at least 2.0 m; gaps between balusters not more than 100 mm\nKinds: straight, dog-leg, quarter turn; arrow points up (Figure 3)\nNever leave a rest step",
+   "evaluation": "1. What is the difference between tread and riser?\n2. Height 2880 mm, riser 180 mm. How many risers and how many goings?\n3. How long is the flight of question 2 with goings of 260 mm?\n4. Test the comfort of riser 170 mm and going 280 mm.\n5. Why must all risers be equal?\n6. What does the arrow in the plan of a stair show?\nAnswers:\n1. On the tread the foot stands; the riser is the upright face.\n2. 16 risers, 15 goings.\n3. 15 × 260 = 3900 mm.\n4. 340 + 280 = 620 mm, good.\n5. The foot expects the same height; a different step makes people stumble.\n6. The way up.",
+   "conclusion": "Measure one riser and one going of a school stair (or of the door step and a book) and test: twice the riser plus going. Is our stair comfortable?",
+   "assignment": "1. Height 3060 mm, riser 170 mm, going 280 mm. Find risers, goings, length and comfort number.\n2. Draw the flight of task 1 in section at 1:25.\n3. Find a stair near your home, measure it and write what you would improve.\nAnswers:\n1. 18 risers, 17 goings, 4760 mm, 340 + 280 = 620 mm.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Words of a staircase",
+     "alt": "Four concrete steps in section with labels: going 250 mm, riser 180 mm, tread, waist, baluster and handrail. A broken line touches the front edges of the steps."
+    },
+    {
+     "n": 2,
+     "title": "Fifteen risers between two floors",
+     "alt": "The floor height of 2700 mm is divided into 15 equal parts of 180 mm. Fourteen goings of 250 mm give a length of 3500 mm. Level lines from the divided height give the treads."
+    },
+    {
+     "n": 3,
+     "title": "Three stairs in plan",
+     "alt": "Straight flight; dog-leg stair with two flights side by side and a landing where you turn round; quarter-turn stair with a landing in the corner. Red arrows point upwards."
+    }
+   ],
+   "care": "Read this first: Measure the school stair when nobody else uses it, with two students at a time. The pile of books for the first test is low and stands against a wall; one student holds the hand of the other."
+  },
+  {
+   "id": "s3-technical-drawing-2-06",
+   "term": 2,
+   "week": 6,
+   "topic": "Building Drawing",
+   "subtopic": "Floor plan of a two-bedroom bungalow",
+   "minutes": 80,
+   "covers": [],
+   "objectives": "By the end of the lesson, students should be able to:\n1. arrange the rooms of a small house from a list of needs.\n2. draw a floor plan to scale in a sensible order.\n3. calculate room sizes with wall thicknesses.\n4. put in doors, windows, dimensions and cutting line.",
+   "materials": "Drawing instruments, A3 or A4 paper, squared paper, paper rectangles with the names of rooms, tape.",
+   "previous_knowledge": "Students can draw walls, doors and windows and read the plan of two rooms.",
+   "introduction": "Give each group six paper rectangles: living room, bedroom 1, bedroom 2, kitchen, bath, lobby. \"The Bello family has four members and gets visitors on most evenings. Lay the rooms so that nobody walks through a bedroom to reach the bath.\" After five minutes groups look at each other's solution.",
+   "presentation": "Step 1: What makes a good plan? Collect from the groups:\nvisitors come from the front door straight into the living room;\nbedrooms and bath are reached from a lobby;\nkitchen and bath lie side by side, so that pipes are short;\nevery room has a window to the outside, better two on different sides for moving air;\nthe kitchen has its own door outside.\n\nStep 2: Read the plan. Draw Figure 1, or show a prepared large copy. Students answer: Which room is largest? How many doors lead to the lobby? (Four: both bedrooms, bath and kitchen.) How does one get from the living room into the lobby? (Through an opening of 1.20 m without a door.)\nArea of the living room: 4.80 × 3.90 = 18.72 m². Bedroom 1: 3.60 × 3.90 = 14.04 m².\n\nStep 3: Sums with walls. Outer walls 225 mm, inner walls 150 mm.\nAlong the front: 225 + 4800 + 150 + 3600 + 225 = 9000 mm.\nAlong the back: 225 + 3000 + 150 + 1650 + 150 + 3600 + 225 = 9000 mm.\nFrom front to back: 225 + 3900 + 150 + 1200 + 150 + 3000 + 225 = 8850 mm.\nTwo ways, one result: this check comes before the first line.\nEnd of the first period.\n\nStep 4: Order of drawing. Draw Figure 2. Scale 1:100 on A4, 1:50 on A3.\n1. All walls as thin double lines, outer walls first.\n2. Mark the openings: doors 900 mm, bath 750 mm, windows 1500, 1200 and 600 mm.\n3. Rub out the lines in the openings; draw doors with quarter circles; two lines and a middle line for windows.\n4. Make the cut walls thick or fill them.\n5. Names and sizes of rooms, chains of dimensions outside: one for openings, one for rooms, one for the whole.\n6. Cutting line A-A, north arrow, title, scale.\nWhy are walls thick? The plan is a level section about 1 m above the floor. What is cut is thick; what lies below, like steps and basins, is thin.\n\nStep 5: Work. Students begin the plan at 1:100. In 1:100 the wall of 225 mm is 2.25 mm wide, the inner wall 1.5 mm. Go round and check the outside size of 90 mm × 88.5 mm first. Whoever is ready adds bed, table and basin with thin lines to see if they fit.\n\nBoard summary:\nGood plan: living room near the entrance, bedrooms and bath from a lobby, kitchen beside bath, a window in every room\nA floor plan is a level section about 1 m above the floor (Figure 1)\nOutside size = rooms + walls: 225 + 4800 + 150 + 3600 + 225 = 9000 mm\nOrder: walls thin, openings, doors and windows, thick lines, names and dimensions, cutting line, north, title (Figure 2)\nDoors: quarter circle; windows: double line with a middle line\nThree chains of dimensions: openings, rooms, whole",
+   "evaluation": "1. Why should a bath not open into the kitchen?\n2. At what height is the house cut for a floor plan?\n3. Two rooms of 3.60 m and 4.20 m lie side by side; outer walls 225 mm, inner wall 150 mm. How long is the house outside?\n4. How long is this house on paper at 1:100?\n5. Find the area of bedroom 2 (3.60 m × 3.00 m).\n6. What do you draw first, walls or doors?\nAnswers:\n1. For cleanliness and smell.\n2. About 1 m above the floor.\n3. 225 + 3600 + 150 + 4200 + 225 = 8400 mm.\n4. 84 mm.\n5. 10.80 m².\n6. The walls.",
+   "conclusion": "One student walks with a finger through the plan on the board: \"I am a visitor\", \"I am the cook with a full basket\", \"I get up at night.\" The class calls \"stop\" when the way is bad.",
+   "assignment": "1. Finish the plan of the bungalow at 1:100 with all dimensions.\n2. Add the areas of all rooms. (Lobby 8.55 m × 1.20 m, bath 1.65 m × 3.00 m, kitchen 3.00 m × 3.00 m)\n3. Design a plan for one room, kitchen and bath for a single teacher, at most 40 m² outside.\nAnswers:\n2. 18.72 + 14.04 + 9.00 + 4.95 + 10.80 + 10.26 = 67.77 m².",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Floor plan of a bungalow",
+     "alt": "Outside 9.00 by 8.85 m. In front living room and bedroom 1, behind them a lobby from side to side, at the back kitchen, bath and bedroom 2. Outer walls are 225 mm, inner walls 150 mm thick. Doors are drawn with quarter circles. A cutting line A-A runs through living room, lobby and kitchen."
+    },
+    {
+     "n": 2,
+     "title": "Order of drawing a floor plan",
+     "alt": "1: all walls as thin double lines. 2: places of doors and windows marked. 3: doors and windows drawn, walls thick or filled."
+    }
+   ]
+  },
+  {
+   "id": "s3-technical-drawing-2-07",
+   "term": 2,
+   "week": 7,
+   "topic": "Building Drawing",
+   "subtopic": "Elevation and section from the floor plan",
+   "minutes": 80,
+   "covers": [],
+   "objectives": "By the end of the lesson, students should be able to:\n1. carry widths from the plan to the front elevation.\n2. draw the front elevation of the bungalow.\n3. draw section A-A with foundation, floor, walls and roof.\n4. calculate the height and the area of a gable roof.",
+   "materials": "Drawing instruments, the floor plan of last week, A4 or A3 paper, a shoe box with cut windows, a card roof.",
+   "previous_knowledge": "Students have drawn the floor plan of the bungalow and know foundation, floor, walls and roof.",
+   "introduction": "Cut the shoe box model (without roof) from top to bottom along a line, before the lesson, and show both halves. \"Last week we took off the roof and looked down. Which two views are still missing before the builder can start?\" (From outside, and cut from top to bottom.)",
+   "presentation": "Step 1: Front elevation. Put the plan above, the front to you, and drop uprights from every corner and opening. Draw Figure 1.\n1. Ground line; floor 0.30 m higher, with steps at the door.\n2. Uprights of the walls: 9.00 m apart.\n3. Heights: sills 0.90 m, heads 2.10 m, ceiling 2.70 m above the floor.\n4. Windows and door in their places from the plan: window 0.70 to 2.20 m, door 3.30 to 4.20 m, window 6.20 to 7.70 m from the left corner.\n5. Roof: from the front we see a rectangle, because the slope falls towards us.\nSay it clearly: an elevation shows no rooms and no hidden walls.\n\nStep 2: Height of the roof. Pitch 20°. Half the depth: 8.85 ÷ 2 = 4.425 m.\nRise: 4.425 × tan 20° = 4.425 × 0.364 = 1.61 m.\nHighest point: 0.30 + 2.70 + 1.61 + 0.15 (thickness of the roof) = 4.76 m above the ground.\nEnd of the first period.\n\nStep 3: Section A-A. Where does the line run in the plan? Through living room, lobby and kitchen; the arrows look to the west. So the front of the house is on the left of the section. Draw Figure 2.\n1. Uprights for the four walls. From front to back: 225, 3900, 150, 1200, 150, 3000, 225 mm.\n2. Ground, floor slab, ceiling line at 2.70 m.\n3. Foundations: 675 mm × 225 mm under the outer walls, 450 mm wide under the inner walls.\n4. Roof: 20° from the wall heads, overhang 0.60 m, ridge in the middle.\n5. What is seen behind the cut, thin: windows and door in the west wall.\nEverything cut is thick or hatched, everything behind is thin.\n\nStep 4: Compare. Which size do we read from which drawing? Width of a room: plan. Height of a sill: elevation or section. Depth of the foundation: section only. Position of the door: plan and elevation. All must agree. A builder finds a window at 6.20 m in the plan and at 6.50 m in the elevation. What now? (Stop and ask the person who made the drawing.)\n\nStep 5: Roof area. Slope length from ridge to the edge: (4.425 + 0.60) ÷ cos 20° = 5.025 ÷ 0.940 = 5.35 m.\nLength of the roof with 0.30 m overhang at each end: 9.60 m.\nBoth slopes: 2 × 5.35 × 9.60 = 102.7 m². With 10% for laps: about 113 m² of sheets.\n\nBoard summary:\nElevation: view from outside; widths from the plan, heights: floor 0.30, sill 0.90, head 2.10, ceiling 2.70 m (Figure 1)\nSection: cut from top to bottom along A-A; shows foundation, floor, walls, ceiling, roof (Figure 2)\nCut parts thick, parts behind thin\nRise = half depth × tan pitch = 4.425 × 0.364 = 1.61 m\nSlope length = (half depth + overhang) ÷ cos pitch\nPlan, elevation and section must agree in every size\nHighest point: 0.30 + 2.70 + 1.61 + 0.15 = 4.76 m",
+   "evaluation": "1. Why does the roof look like a rectangle in the front elevation?\n2. Which drawing shows the depth of the foundation?\n3. A house is 8 m deep, pitch 30°. Find the rise. (tan 30° = 0.577)\n4. In which direction do the arrows of A-A look?\n5. The floor is 0.45 m above the ground, the window head 2.10 m above the floor. How high is the head above the ground?\n6. What does a builder do when plan and elevation do not agree?\nAnswers:\n1. The slope falls towards the viewer.\n2. The section.\n3. 4 × 0.577 = 2.31 m.\n4. To the west.\n5. 2.55 m.\n6. He or she stops and asks the person who made the drawing.",
+   "conclusion": "Three corners of the room stand for plan, elevation and section. Call a size, for example \"thickness of the floor slab\"; students point to the drawing that shows it.",
+   "assignment": "1. Draw the front elevation and section A-A at 1:100.\n2. Draw the elevation from the west with its two windows and the kitchen door.\n3. A gable roof has slopes of 4.20 m and a length of 11 m. How many square metres of sheet are needed with 10% for laps?\nAnswers:\n2. From the front corner: window 1.40 to 2.90 m, lobby window 4.575 to 5.175 m, door 7.325 to 8.225 m; the gable triangle is seen.\n3. 2 × 4.20 × 11 = 92.4 m²; with 10% about 101.6 m².",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Front elevation of the bungalow",
+     "alt": "Seen from the south: wall 9 m long, door between two windows whose heads all lie at 2.10 m, two steps up to the door, above a wide roof surface with sheet lines. The highest point is 4.76 m above the ground."
+    },
+    {
+     "n": 2,
+     "title": "Section A-A through the bungalow",
+     "alt": "Cut from the front to the back, seen towards the west. Four walls stand on concrete strips; windows and the back door are seen on the far wall; between them living room, lobby and kitchen. Floor slab 0.30 m above the ground, ceiling at 2.70 m, roof with 20 degrees and overhang of 0.60 m."
+    }
+   ]
+  },
+  {
+   "id": "s3-technical-drawing-2-08",
+   "term": 2,
+   "week": 8,
+   "topic": "Blue Print Reading",
+   "subtopic": "Reading drawings on site and in the workshop",
+   "minutes": 80,
+   "covers": [
+    "Blue Print Reading",
+    "Reading for construction and Production Industries"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. read a drawing in a fixed order.\n2. name the signs of eight materials.\n3. take sizes, numbers and materials out of a building drawing and a workshop card.\n4. find a contradiction and write a clear question about it.",
+   "materials": "Copies of an old building drawing if there are any, or the board drawings, ruler, notebooks, small cards with questions.",
+   "previous_knowledge": "Students have drawn plans, elevations, sections and details themselves.",
+   "introduction": "Write on the board: \"2 D2 LH 800 × 2100\". Say: \"A carpenter earns money when he reads this correctly and loses money when he does not. What does it say?\" Let students guess part by part: 2 pieces, door number 2, hinges on the left hand, width 800 mm, height 2100 mm.",
+   "presentation": "Step 1: The name. Long ago copies had white lines on blue paper, hence \"blueprint\". Today most copies are black on white, but people still say blueprint for any copy of a working drawing. The builder and the machinist have only the copy. They cannot ask the paper.\n\nStep 2: Seven steps of reading.\n1. Title block: what, for whom, number, date, scale.\n2. Change table: is this the NEWEST copy? An old copy is dangerous.\n3. Notes: units, materials, finish.\n4. Views: which are there?\n5. Main sizes.\n6. Details, signs and tables.\n7. Questions: what is missing or does not agree?\nRule: read written sizes, never measure from a copy. Paper stretches and copies are often made smaller.\n\nStep 3: Signs. Draw Figure 1. Cover the names and ask. Signs save words, but offices differ a little; so a good set has a sheet that explains its signs.\nEnd of the first period.\n\nStep 4: Reading a building drawing. Draw Figure 2 or give out copies. Questions in pairs, answers with the place where they were found:\nWhat is it? (Shop with store, scale 1:100.) Outside size? (6000 × 4950 mm.)\nHow many doors and which sizes? (D1 2400 × 2400, D2 800 × 2100.)\nWhat is the area of the shop room? (5.55 × 2.85 = 15.8 m².)\nWhich window belongs to the store? (W2.) How deep is the store? (1.50 m.)\nCheck the depth: 225 + 2850 + 150 + 1500 + 225 = 4950 mm. It agrees.\nWhat can this drawing NOT tell? (Heights of sills, roof, foundation.) So a section must be asked for.\n\nStep 5: Reading in production. Write this workshop card on the board:\n\"SPACER, drawing 114, mild steel, 50 off. Outside Ø40, length 25 ± 0.1, bore Ø20 H7, edges 1 × 45°, bore roughness 1.6.\"\nStudents answer: how many pieces? Longest length allowed? (25.1 mm.) Which surface needs most care? (The bore.) How much bar is needed, if 3 mm are lost at each cut? (50 × (25 + 3) = 1400 mm.) What tool checks the bore? (A plug gauge or an inside micrometer.)\n\nStep 6: Write a question. The card says length 25, the picture says 28. A good question names drawing, place and both sizes: \"Drawing 114, spacer: the note says length 25, the view 28. Which is right?\" Never guess.\n\nBoard summary:\nBlueprint: copy of a working drawing; once white on blue, now mostly black on white\nOrder: title block, newest change, notes, views, main sizes, details and tables, questions\nRead written sizes; never measure from a copy\nMaterial signs (Figure 1)\nTables list doors (D) and windows (W) with sizes and numbers (Figure 2)\nWorkshop card: name, material, off, sizes with limits, surface signs\nLimits: 25 ± 0.1 means 24.9 to 25.1 mm\nWhen two sizes do not agree: stop, write a clear question, wait for the answer",
+   "evaluation": "1. What do you read first on a drawing?\n2. Why must nobody measure sizes from a copy?\n3. Which sign has dots and small triangles?\n4. A schedule says \"W3, 1500 × 1200, 6\". What must be ordered?\n5. A pin has the length 60 ± 0.2 mm. Give both limits.\n6. Two sizes on a drawing do not agree. What do you do?\nAnswers:\n1. The title block.\n2. Paper stretches and copies are often made at another size.\n3. Concrete.\n4. Six windows, 1500 mm wide and 1200 mm high.\n5. 59.8 mm and 60.2 mm.\n6. Stop, write a clear question to the drawing office and wait for the answer.",
+   "conclusion": "Card race: ten questions about Figure 2 hang on the board; each row sends one reader at a time. Only answers with the place in the drawing count.",
+   "assignment": "1. Write a schedule for all doors and windows of the bungalow: number, width, height, off. Take a height of 1200 mm for the large windows and 600 mm for the small ones.\n2. Write a workshop card for a washer: outside 40 mm, hole 22 mm, thickness 3 mm, 200 pieces, steel.\n3. Look at a drawing or a manual at a building site, tailor or mechanic, with permission. Write five things you could read.\nAnswers:\n1. Doors: 900 × 2100, 5 off (main, two of the kitchen, both bedrooms); 750 × 2100, 1 off (bath). Windows: 1500 × 1200, 5 off (living room 2, bedroom 1 2, bedroom 2 1); 1200 × 1200, 1 off (kitchen); 600 × 600, 2 off (lobby, bath).",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Signs for materials in sections",
+     "alt": "Eight boxes: brickwork single slanting lines, concrete dots and small triangles, blockwork crossed lines, sawn wood wavy grain, hardcore stones, soil short strokes under a line, glass two thin lines, metal narrow slanting lines."
+    },
+    {
+     "n": 2,
+     "title": "Drawing of a shop with schedule",
+     "alt": "Floor plan of a shop of 6000 by 4950 mm outside with a sales room in front and a store behind. Doors D1 and D2 and windows W1 and W2 are listed with their sizes in a table beside the plan."
+    }
+   ],
+   "care": "Read this first: Visit a building site or a workshop only with permission and with an adult. Students stay behind the fence line, wear closed shoes and touch no machine."
+  },
+  {
+   "id": "s3-technical-drawing-2-09",
+   "term": 2,
+   "week": 9,
+   "topic": "Computer Aided Drawing (CAD)",
+   "subtopic": "Points, commands and layers",
+   "minutes": 80,
+   "covers": [
+    "Computer Aided Drawing(CAD)"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. explain advantages and limits of CAD.\n2. give points by coordinates in three ways.\n3. explain six commands by before and after.\n4. write a list of commands that draws a given part.",
+   "materials": "Squared paper, ruler, compasses, one computer or phone with any drawing program if there is one; the lesson works without a computer.",
+   "previous_knowledge": "Students know coordinates from mathematics and can draw parts by hand.",
+   "introduction": "Game \"human plotter\": one student at the board may move the chalk only on command. The class calls: \"Go to 20, 20. Line to 100, 20.\" After five commands everyone sees what a computer needs: exact points and exact words. A command such as \"a bit to the right\" is refused.",
+   "presentation": "Step 1: Why CAD? Computer aided drawing means drawing with a program on a computer. Good: quick changes, exact sizes, copies by the hundred, sending a drawing to another town in seconds, parts used again. Not good: it needs power, a machine and training; and it draws a wrong idea just as neatly as a right one. The program does not think for the draughtsman. All rules of line types, views and dimensions stay the same.\n\nStep 2: Points. Draw Figure 1.\nAbsolute: distance from the origin, x first, then y. A 20,20; B 100,20.\nRelative: from the last point. From A to B: 80 to the right, 0 up. Many programs write @80,0.\nPolar: length and angle from the last point. From B to C: 30 at 90°.\nThe angle is counted anticlockwise from the right.\nWork out C to D: C 100,50 and D 60,70. Relative: -40,20. Length √(40² + 20²) = 44.7 mm. Angle: tan = 20 ÷ 40 = 0.5, so 26.6° above the left direction, that is 180° - 26.6° = 153.4°.\nStudents write the way D to E in two ways. (-40,-20; 44.7 at 206.6°.)\nEnd of the first period.\n\nStep 3: Commands. Besides line, circle and arc there are commands that change what is there. Draw Figure 2 and let students describe each with hands or paper.\nOffset: parallel line, for walls: offset 225 mm. Trim: cuts off. Fillet: rounds a corner with a given radius. Mirror: half a part is enough. Array: six holes on a circle at once. Scale: larger or smaller.\nHow long would you need by hand for the six holes? Here: draw one, array 6.\n\nStep 4: Layers. Think of clear sheets on top of each other: walls, doors, dimensions, pipes. Each layer can be switched off. The plumber prints walls and pipes, without the furniture. Each layer has its colour and line type.\nSave every few minutes and under a clear name with date: bungalow-plan-03.\n\nStep 5: Write the commands. Part: plate 80 mm × 50 mm, corners rounded with 10 mm, hole of 20 mm in the middle. With the lower left corner at 0,0:\n1. Line 0,0 to 80,0 to 80,50 to 0,50 to 0,0 (or rectangle 80 × 50).\n2. Fillet, radius 10, four corners.\n3. Circle, centre 40,25, radius 10.\n4. Layer \"centre lines\": line 25,25 to 55,25 and line 40,10 to 40,40.\n5. Layer \"dimensions\": 80, 50, R10, Ø20.\nPartners draw each other's list on squared paper exactly as written. Errors show at once. If there is a computer, one pair enters the list while the others watch.\n\nBoard summary:\nCAD: drawing with a computer program; quick changes, exact, easy to copy and send; needs power, training and a clear idea\nAbsolute point: x,y from the origin; relative: from the last point; polar: length and angle (Figure 1)\nC 100,50 to D 60,70: relative -40,20; polar 44.7 at 153.4°\nCommands: line, circle, arc; offset, trim, fillet, mirror, array, scale (Figure 2)\nLayers: walls, doors, dimensions, pipes; each can be switched off\nSave often under a clear name\nDrawing rules stay the same as by hand",
+   "evaluation": "1. Give two advantages and two limits of CAD.\n2. From point 30,40 you go 50 to the right and 10 down. Give the new point.\n3. A line runs from 10,10 to 40,50. How long is it?\n4. Which command draws the inner side of a wall?\n5. Which command saves work with eight equal holes on a circle?\n6. What are layers for?\nAnswers:\n1. For example quick changes and exact copies; needs power and training.\n2. 80,30.\n3. √(30² + 40²) = 50.\n4. Offset.\n5. Array.\n6. To separate kinds of lines, so that each can be shown, hidden or printed alone.",
+   "conclusion": "Second round of \"human plotter\", now with a secret shape: the class writes five commands and the plotter must recognise the shape (a house, an arrow, a letter) before the last one.",
+   "assignment": "1. Write absolute points for a rectangle 60 mm × 40 mm whose lower left corner is 15,10.\n2. Write a list of commands for a washer: outside 40 mm, hole 22 mm, centre 50,50.\n3. Give the way from 0,0 to 60,80 as length and angle.\nAnswers:\n1. 15,10; 75,10; 75,50; 15,50.\n2. Circle, centre 50,50, radius 20; circle, centre 50,50, radius 11; centre lines; dimensions.\n3. Length 100; tan = 80 ÷ 60 = 1.333, angle 53.1°.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Points on the screen",
+     "alt": "A grid with x to the right and y upwards. The house shape has the corners A 20,20; B 100,20; C 100,50; D 60,70 and E 20,50."
+    },
+    {
+     "n": 2,
+     "title": "Six commands, before and after",
+     "alt": "Offset gives a parallel line, trim cuts off what is too much, fillet rounds a corner, mirror makes the other half, array repeats round a circle, scale makes it larger. New lines are red."
+    }
+   ]
+  },
+  {
+   "id": "s3-technical-drawing-2-10",
+   "term": 2,
+   "week": 10,
+   "topic": "Drawing as a Business",
+   "subtopic": "Studio, copies, sales and training",
+   "minutes": 80,
+   "covers": [
+    "Blue Print Reproduction Services",
+    "Drawing Equipments and Materials Merchandising",
+    "Computer Aided Drawing and Training Services",
+    "List of Minimum Equipment, Instruments and Materials"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. plan a small drawing studio with its minimum equipment.\n2. explain how drawings are copied, folded and filed.\n3. calculate price, cost and profit of small orders.\n4. describe how drawing skills can be sold as service or training.",
+   "materials": "Drawing instruments, A4 paper, one A3 sheet, a price list from a stationery shop or invented prices, a folder.",
+   "previous_knowledge": "Students can produce working drawings by hand and know what CAD does.",
+   "introduction": "Role play: Ngozi comes to a studio and says, \"My sketch of a kiosk is on this cement bag. I need three copies by Friday for the planning office.\" Two students are the studio. What must they ask before they name a price? Write the questions on the board: sizes, scale, sheets, copies, date, who pays when.",
+   "presentation": "Step 1: What can be sold? Drawings by hand or CAD; copies and scans; paper and instruments; training. Draw Figure 1: a studio of 6.00 m × 4.95 m. Ask why each thing stands where it stands: tables under the windows for even light, counter near the door so that customers do not walk to the drawings, shelves away from sun and damp.\n\nStep 2: Minimum list. Students first make their own list, then compare.\nHand work: drawing board with T-square, set squares 45° and 60°, compasses, dividers, protractor, scales, pencils 2H, H and HB, pens, eraser, shield, French curves, templates, tape, paper A4 to A1.\nComputer work: computer, drawing program with a proper licence, printer, back-up power, storage for a second copy of all files.\nRoom: tables, stools, lamp, shelves, flat drawers or tubes, fire extinguisher, first aid box.\n\nStep 3: Copies. Old way: light-sensitive paper gave white lines on blue; later came papers with dark lines, developed in ammonia vapour, which needs good air. Today: photocopier, scanner, large printer.\nThe original stays in the studio. Copies are folded to A4 with the title block in front. Each copy gets number, date and stamp \"newest issue\".\nPaper: each A size is half of the one before. From one A1 sheet come 2 A2, 4 A3 or 8 A4.\nEnd of the first period.\n\nStep 4: The way of an order. Draw Figure 2. Which box saves the most trouble? (The check by a second person, before printing.) The price is agreed BEFORE the work and written on paper with name, date and part payment.\n\nStep 5: Price of an order. We use invented prices; in class work with prices of your town.\nKiosk drawing: 6 hours of work at ₦1,500 = ₦9,000; paper and print ₦1,200; three copies at ₦300 = ₦900; power and rent share ₦1,400. Cost: ₦12,500.\nProfit 20%: ₦2,500. Price: ₦15,000.\nSelling instruments: 10 sets bought at ₦2,400 each = ₦24,000 and transport ₦1,000; cost of one set ₦2,500. Sold at ₦3,000: profit ₦500 a set, 20% of the cost.\nTraining: 8 learners pay ₦10,000 each = ₦80,000; costs ₦56,000; left ₦24,000.\n\nStep 6: Honest work. Only registered professionals may sign drawings that the planning office asks for; the studio prepares, the professional checks and signs. Never copy another person's design and sell it as your own. Never change a date or a stamp.\n\nBoard summary:\nServices: drawing by hand and CAD, copying, sale of instruments and paper, training (Figure 1)\nMinimum equipment: board, T-square, set squares, compasses, dividers, protractor, scales, pencils, pens, eraser, curves, paper; computer, program, printer, back-up power\nCopies: original stays; copies numbered, dated, folded to A4 with the title block in front\n1 A1 = 2 A2 = 4 A3 = 8 A4\nOrder: measure, sketch and price, draw, check, print, hand over (Figure 2)\nPrice = work + material + share of rent and power + profit\nSigning belongs to registered professionals",
+   "evaluation": "1. Name three services of a drawing studio.\n2. Which four instruments would you buy first and why?\n3. How many A4 sheets have the size of one A2 sheet?\n4. Work costs ₦8,000, material ₦1,500, other costs ₦500. Which price gives 25% profit?\n5. Why is a drawing checked by a second person?\n6. Who may sign drawings for the planning office?\nAnswers:\n1. For example drawing, copying, selling instruments, training.\n2. For example board, T-square, set squares, compasses; most lines and circles need them.\n3. Four.\n4. 10,000 + 2,500 = ₦12,500.\n5. The one who drew it easily overlooks his or her own faults.\n6. A registered professional.",
+   "conclusion": "Each group says in one sentence what its studio would be known for in the town. The class chooses the sentence that would bring them through the door.",
+   "assignment": "1. Draw a plan of a studio of 4 m × 5 m at 1:50 with tables, counter, shelves and door.\n2. A dealer buys 24 boards at ₦5,000 and pays ₦12,000 for transport. At what price must one board be sold for 20% profit on the cost?\n3. Write a one-page plan for a CAD training of five Saturdays: topics, number of learners, needs.\n4. Ask in a copy shop which paper sizes it can print. Note them.\nAnswers:\n2. Cost of one board (120,000 + 12,000) ÷ 24 = ₦5,500; price ₦6,600.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Plan of a small drawing studio",
+     "alt": "Room of 6.00 by 4.95 m: two drawing tables under the windows, a computer place, a printer at the side wall, shelves for paper and pens, a counter near the door."
+    },
+    {
+     "n": 2,
+     "title": "The way of an order",
+     "alt": "Six boxes joined by arrows: order and measuring, sketch and price, drawing by hand or CAD, check by a second person, print or copy, fold, number and hand over. A broken line leads back from the check to the drawing."
+    }
+   ],
+   "care": "Read this first: The prices are invented: use prices of your town. Rules for planning permission and for signing drawings differ from place to place; ask at the planning office. Old copying papers with ammonia are not used in class."
+  },
+  {
+   "id": "s3-technical-drawing-3-01",
+   "term": 3,
+   "week": 1,
+   "topic": "Revision: Plane Geometry",
+   "subtopic": "Tangents, joining arcs and scales in one drawing",
+   "minutes": 80,
+   "covers": [],
+   "objectives": "By the end of the lesson, students should be able to:\n1. analyse an outline before drawing it.\n2. construct the outside tangent of two circles.\n3. find the centre of an arc that joins two circles.\n4. draw the gasket at full size and at the scale 1:2.",
+   "materials": "Drawing instruments, A4 paper, a bicycle chain or a belt on two wheels, squared paper, a card gasket from an old tap or engine if possible.",
+   "previous_knowledge": "Students learnt tangents and joining arcs in SS 1 and SS 2; this lesson joins them to a complete task.",
+   "introduction": "Two-minute sprint: students write down everything they still know about the word \"tangent\", without speaking. Then count how many wrote this one sentence: \"At the touching point the tangent makes 90° with the radius.\" It opens almost every task of today.",
+   "presentation": "Step 1: Read before you draw. Draw Figure 1 as a rough sketch on the board. Students take it apart: which circles are given with centre and radius? (R40, R20, Ø36, Ø18.) Which line has to be constructed? (The tangent above.) Which arc has no given centre? (R50.) Always draw in this order: centre lines, known circles, constructed lines, constructed arcs, outline.\n\nStep 2: The outside tangent. Draw the upper half of Figure 2.\n1. Circle about A with radius 40 - 20 = 20 mm.\n2. Half circle over AB; it cuts the small circle in K.\n3. AK produced meets the big circle in T₁.\n4. The parallel to AT₁ through B gives T₂. Join T₁ and T₂.\nWhy does it work? The angle at K is 90° (angle in a half circle), so KB is a tangent to the small circle; the wanted tangent is KB pushed outwards by 20 mm.\nCheck by sum: T₁T₂ = √(90² - 20²) = 87.7 mm. Students measure their line.\nEnd of the first period.\n\nStep 3: The hollow arc. Circles that touch from OUTSIDE: distance of centres = sum of the radii.\nFrom A: 40 + 50 = 90 mm. From B: 20 + 50 = 70 mm. The two arcs cut in C. The lines CA and CB show the touching points S₁ and S₂. Draw the arc only between them.\nAsk: what would change if the big arc went round both circles like a belt? (Then the difference is taken: 50 - 40 and 50 - 20. Here it is not possible with 50, because 10 + 30 is less than 90.)\n\nStep 4: Finish. Holes, outline, dimensions as in Figure 1. Construction lines stay thin; they show the way and bring marks.\n\nStep 5: Scales, five quick sums on the board.\n90 mm at 1:2 is 45 mm. 90 mm at 2:1 is 180 mm. A line of 36 mm at 1:5 is 180 mm in truth. 4.5 m at 1:50 is 90 mm. A plan shows 6 m as 120 mm: 6000 ÷ 120 = 50, scale 1:50.\nRemember: the number written in the drawing is always the true size.\n\nBoard summary:\nOrder: centre lines, known circles, constructions, outline, dimensions\nTangent and radius meet at 90°\nOutside tangent: circle with the difference of the radii, half circle over AB, parallel radii (Figure 2)\nLength = √(90² - 20²) = 87.7 mm\nHollow joining arc: centre at R₁ + r and R₂ + r: 90 and 70 mm\nArc round the outside: r - R₁ and r - R₂\nTouching points lie on the lines between the centres\nScale 1:2 half size, 2:1 double size; written sizes are true sizes",
+   "evaluation": "1. Which angle do tangent and radius make?\n2. Two circles of 35 and 15 mm radius have outside tangents. Which radius has the helping circle?\n3. An arc of 30 mm joins circles of 25 and 10 mm from outside. Which distances give its centre?\n4. Where does the touching point of two circles lie?\n5. Centres 65 mm apart, radii 35 and 10 mm. How long is the outside tangent?\n6. A wall of 7.2 m is drawn at 1:50. How long is it on paper?\nAnswers:\n1. 90°.\n2. 20 mm.\n3. 55 mm and 40 mm.\n4. On the line through both centres.\n5. √(65² - 25²) = 60 mm.\n6. 144 mm.",
+   "conclusion": "Partners exchange drawings and mark with a pencil dot the two places where arc and circle meet. A visible corner there means: touching point not used.",
+   "assignment": "1. Draw the gasket at 1:2 on squared paper.\n2. Draw two pulleys of 60 mm and 40 mm diameter, 100 mm apart, with an open belt.\n3. Calculate the straight part of the belt in task 2.\n4. Two circles of 20 mm radius lie 80 mm apart. Join them below with an arc of 40 mm radius from outside.\nAnswers:\n3. √(100² - 10²) = 99.5 mm.\n4. Centre 60 mm from both centres.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "The gasket",
+     "alt": "A flat plate round two holes: left part of a circle with radius 40, right with radius 20, centres 90 mm apart. A straight line joins them above, a hollow arc of radius 50 below. Holes of 36 and 18 mm."
+    },
+    {
+     "n": 2,
+     "title": "Tangent and joining arc of the gasket",
+     "alt": "Above: the small circle of radius 20 about A and the half circle over AB give K; AK leads to the touching point T1, the parallel through B to T2. Below: arcs of 90 about A and 70 about B cut in C, the centre of the red arc of radius 50."
+    }
+   ]
+  },
+  {
+   "id": "s3-technical-drawing-3-02",
+   "term": 3,
+   "week": 2,
+   "topic": "Revision: Ellipse and Loci",
+   "subtopic": "An arch and a path between wall and tank",
+   "minutes": 80,
+   "covers": [],
+   "objectives": "By the end of the lesson, students should be able to:\n1. construct half an ellipse as an arch.\n2. find the foci and draw a normal.\n3. construct points with equal distance from a line and a circle.\n4. explain a locus in words before drawing it.",
+   "materials": "Drawing instruments, A4 paper, string and two pins, a tin, chalk, the yard or free floor.",
+   "previous_knowledge": "Students know the ellipse, the parabola and loci from SS 1 and SS 2.",
+   "introduction": "Go outside or push the desks back. A chalk line is the wall, a tin the tank. Ten students stand so that each has the same way to the wall and to the tin (to its edge, not its middle). The others look: \"On what line do they stand?\" Mark the feet with chalk. \"It is not straight. Today we draw it.\"",
+   "presentation": "Step 1: Question 1. \"An arch over a gate has the shape of half an ellipse, 120 cm wide and 40 cm high. Draw it on A4 paper to a suitable scale.\" Let students try 1:5 and 1:20 in their heads; 1:10 fits best: 120 cm become 120 mm. So the drawing in mm has half axes of 60 and 40 mm.\n\nStep 2: Construct. Draw Figure 1.\n1. Half circles with 60 and 40 mm about the middle.\n2. Rays every 30°.\n3. From the large circle upright lines, from the small circle level lines. They meet in points of the ellipse.\n4. Join them with a smooth curve; near the ends the curve is almost upright.\nNumbers for the ray of 60°: 60 × cos 60° = 30 mm to the side, 40 × sin 60° = 34.6 mm up.\n\nStep 3: Foci and normal. The joints between the stones of an arch stand at right angles to the curve, so we need normals.\nFoci: distance from the middle √(60² - 40²) = √2000 = 44.7 mm. With compasses: radius 60 from the top of the arch cuts the base line in F₁ and F₂.\nNormal at P: join P with both foci and halve the angle. Tangent: at right angles to the normal.\nCheck: PF₁ + PF₂ = 120 mm. Measure it.\nEnd of the first period.\n\nStep 4: Question 2. \"A straight wall and a round tank of 20 mm radius, whose centre is 50 mm from the wall. Draw the path that is everywhere equally far from wall and tank.\" First in words: distance to the wall = d; distance to the edge of the tank = d too; so distance to its CENTRE = d + 20.\nDraw Figure 2 with the students:\n1. Nearest point V: the gap is 50 - 20 = 30 mm, so V lies 15 mm from the wall.\n2. Parallel lines to the wall at d = 20, 30, 40, 50 mm.\n3. From the centre arcs with 40, 50, 60, 70 mm. Where arc and line with the same d meet, there is a point.\n4. Smooth curve.\nAt d = 30 the point lies √(50² - 20²) = 45.8 mm to the side of the centre line, because it is 50 - 30 = 20 mm lower than the centre.\n\nStep 5: Which known curve is it? Move the wall 20 mm down in your mind: then every point is equally far from this line and from the centre. That is a parabola.\n\nBoard summary:\nHalf ellipse: two half circles 60 and 40, rays, upright and level lines (Figure 1)\nFoci: √(60² - 40²) = 44.7 mm from the middle; PF₁ + PF₂ = 120 mm\nNormal halves the angle at P between the lines to the foci; the tangent is at 90° to it\nLocus: say the rule first, then draw\nEqual distance to wall and tank: line at d and arc with d + 20 (Figure 2)\nNearest point: half of the gap, 15 mm\nThe path is a parabola",
+   "evaluation": "1. How long is PF₁ + PF₂ for an ellipse 100 mm long?\n2. Half axes 50 and 30 mm: how far are the foci from the middle?\n3. What does the normal do with the angle between the lines to the foci?\n4. A tank of 15 mm radius has its centre 45 mm from a wall. How far from the wall is the nearest point of the path?\n5. Which radius belongs to the line d = 25 mm for the tank of question 4?\n6. Why do we halve the gap at V?\nAnswers:\n1. 100 mm.\n2. √(2500 - 900) = 40 mm.\n3. It halves it.\n4. (45 - 15) ÷ 2 = 15 mm.\n5. 25 + 15 = 40 mm.\n6. V must be equally far from wall and tank.",
+   "conclusion": "Back to the ten chalk marks: students stretch a string from a mark to the wall and to the edge of the tin. How well did our feet draw the parabola?",
+   "assignment": "1. Draw half an ellipse 100 mm wide and 35 mm high with foci and the normals at two points.\n2. Calculate the distance of the foci for task 1.\n3. Draw the path that is equally far from two circles of 20 mm and 10 mm radius with centres 70 mm apart. Find at least five points.\nAnswers:\n2. √(50² - 35²) = 35.7 mm.\n3. On the line of centres: gap 70 - 30 = 40 mm, so the first point lies 20 mm from both edges; others with radii 20 + d and 10 + d.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Arch in the shape of half an ellipse",
+     "alt": "Two half circles of 60 and 40 mm radius with rays every 30 degrees. Upright lines from the large and level lines from the small circle meet in points of the ellipse. The red normal at P halves the angle between the lines to the foci, 44.7 mm from the middle."
+    },
+    {
+     "n": 2,
+     "title": "Points between a wall and a round tank",
+     "alt": "A straight wall and a circle of radius 20 mm, centre 50 mm above it. The red curve has everywhere the same distance to wall and circle. At a distance of 30 mm the radius from the centre is 30 plus 20 mm. The lowest point V lies 15 mm above the wall."
+    }
+   ]
+  },
+  {
+   "id": "s3-technical-drawing-3-03",
+   "term": 3,
+   "week": 3,
+   "topic": "Revision: Solid Geometry",
+   "subtopic": "True length, inclination and true shape of a section",
+   "minutes": 80,
+   "covers": [],
+   "objectives": "By the end of the lesson, students should be able to:\n1. find the true length and the angle of a line from its two pictures.\n2. check a drawn result by calculation.\n3. draw the section of a prism that stands with one edge in front.\n4. construct the true shape of the section.",
+   "materials": "Drawing instruments, A4 paper, a book half opened as two planes, a pencil or straw, a square prism of card, clay or soap and a table knife for the teacher.",
+   "previous_knowledge": "Students know elevation, plan and the turning method, and they can cut solids.",
+   "introduction": "Hold a straw slanting in front of the half opened book. \"Shadow on the upright page: this long. Shadow on the level page: that long.\" A student holds the ruler to both. \"And the straw itself?\" It is longer than each shadow. \"Whoever orders a stay wire by its picture in the plan, orders it too short.\"",
+   "presentation": "Step 1: Question 1. \"End A of a line is 10 mm above the level plane and 15 mm in front of the upright plane; B is 50 mm above and 45 mm in front. The projectors are 40 mm apart. Find the true length and the angle to the level plane.\"\nDraw XY and both pictures: a' 10 up, a 15 down; b' 50 up, b 45 down.\n\nStep 2: Turn the plan. Draw Figure 1.\n1. Plan length ab: √(40² + 30²) = 50 mm. Measure it.\n2. Turn ab about a until it is parallel to XY.\n3. Carry the end up to the height of b'. The height does not change while turning.\n4. The new elevation is the true length; its angle to the level line is the true angle.\nCheck: √(50² + 40²) = 64.0 mm; tan of the angle = 40 ÷ 50 = 0.8, so 38.7°.\nStudents find the angle to the upright plane themselves, by turning the elevation: depth difference 30 mm, sin = 30 ÷ 64.0 = 0.469, so 27.9°.\nEnd of the first period.\n\nStep 3: Question 2. \"A square prism, side 40 mm, height 75 mm, stands so that a diagonal of its base is parallel to XY. A plane at 45° cuts the axis 40 mm above the base. Draw elevation, plan and the true shape of the section.\"\nFirst the plan: the square stands on its corner. Diagonal: 40 × √2 = 56.6 mm.\nElevation: three upright edges, 28.3 mm apart. The cut goes from 40 - 28.3 = 11.7 mm on the left to 68.3 mm on the right.\n\nStep 4: True shape. Draw Figure 2. The plane is seen as a line in the elevation. Look at it at right angles.\nLength along the cut: 56.6 × √2 = 80.0 mm.\nWidth across: from the plan, front corner to back corner, 56.6 mm.\nSo it is a rhomb with diagonals of 80.0 and 56.6 mm. Its sides: √(40² + 28.3²) = 49.0 mm.\nCut the soap in the same way and lay the section on the drawing.\n\nStep 5: Rule for both questions. A length is true only where the line is parallel to the plane of the picture. If it is not, we turn the line or we look from a new direction.\n\nBoard summary:\nPlan length √(40² + 30²) = 50 mm; true length √(50² + 40²) = 64.0 mm\nTurning: plan parallel to XY, heights stay the same (Figure 1)\nAngle to the level plane: tan = height difference ÷ plan length = 40 ÷ 50, 38.7°\nAngle to the upright plane: sin = depth difference ÷ true length = 30 ÷ 64.0, 27.9°\nSection: length from the cutting line, width from the plan\nPrism on edge cut at 45°: rhomb 80.0 mm × 56.6 mm (Figure 2)\nTrue only when parallel to the picture plane",
+   "evaluation": "1. When does the plan show the true length of a line?\n2. Plan length 60 mm, height difference 25 mm. Find the true length.\n3. What stays the same when the plan is turned?\n4. From which view do you take the width of the section?\n5. A square has sides of 30 mm. How long is its diagonal?\n6. What shape has the section when the same prism is cut level?\nAnswers:\n1. When the line is level.\n2. √(3600 + 625) = 65 mm.\n3. Its length and the heights of the ends.\n4. From the plan.\n5. 42.4 mm.\n6. A square with sides of 40 mm.",
+   "conclusion": "Each student writes one sentence that begins \"I must not measure ... in ..., because ...\". Read five of them aloud.",
+   "assignment": "1. A line has A 20 mm above and 10 mm in front, B 55 mm above and 40 mm in front, projectors 60 mm apart. Find the true length by turning.\n2. Check task 1 by calculation.\n3. Draw the prism of question 2 with a cut at 30° through the same point and its true shape.\nAnswers:\n2. Plan length √(60² + 30²) = 67.1 mm; true length √(67.1² + 35²) = 75.7 mm.\n3. Rhomb: 56.6 ÷ cos 30° = 65.3 mm long, 56.6 mm wide.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "True length by turning the plan",
+     "alt": "Elevation rises from 10 to 50 mm, the plan of 50 mm goes from 15 to 45 mm in front. The plan is turned about a until it is parallel to XY; the end is carried up to the height of b. The red line shows the true length of 64.0 mm and the angle of 38.7 degrees."
+    },
+    {
+     "n": 2,
+     "title": "Square prism on edge, cut at 45°",
+     "alt": "Elevation and plan of a square prism with sides of 40 mm, turned so that its diagonal is parallel to XY. The cut at 45 degrees goes through the axis at 40 mm. Its true shape is a rhomb with diagonals of 56.6 and 80.0 mm."
+    }
+   ],
+   "care": "Read this first: Only the teacher cuts the prism, on a firm board and away from the body."
+  },
+  {
+   "id": "s3-technical-drawing-3-04",
+   "term": 3,
+   "week": 4,
+   "topic": "Revision: Development and Intersection",
+   "subtopic": "Rain pipe outlet and square duct",
+   "minutes": 80,
+   "covers": [],
+   "objectives": "By the end of the lesson, students should be able to:\n1. choose the right method for a development.\n2. develop a cylinder that is cut in two ways.\n3. find the joint line of a duct and a pipe.\n4. test a pattern before cutting metal.",
+   "materials": "Drawing instruments, A4 paper, stiff paper, scissors, tape, a tin with a paper label, a paper square tube.",
+   "previous_knowledge": "Students can develop prisms, cylinders, pyramids and cones and find joints with cutting planes.",
+   "introduction": "Hold up five things one after another: a tin label, a paper cone from the groundnut seller, a carton, a lamp shade in the form of a cut cone, a football. \"Parallel lines, radial lines, triangles, or impossible?\" Students show 1, 2, 3 or 4 fingers. (Label and carton 1, cone and shade 2, football 4.)",
+   "presentation": "Step 1: Question 1. \"A rain pipe outlet has 42 mm diameter and is 60 mm high. On the left half the top is level; on the right half it falls at 45°. Draw the development, seam on the left.\"\nCircumference: 3.14 × 42 = 131.9 mm, about 132 mm. Twelve parts: 132 ÷ 12 = 11 mm.\n\nStep 2: Heights and pattern. Draw Figure 1. Radius 21 mm.\nGenerators 0, 1, 2, 3 stand in the level half: 60 mm.\nGenerator 4 lies 21 × cos 60° = 10.5 mm to the right of the axis: 60 - 10.5 = 49.5 mm.\nGenerator 5: 21 × cos 30° = 18.2 mm, height 41.8 mm. Generator 6: 60 - 21 = 39 mm.\nThen the same backwards. Join 3 to 9 with a smooth curve; 0 to 3 and 9 to 12 are straight lines.\nQuestion: where has the pattern a corner? (At 3 and 9, where the two cuts meet.)\nEnd of the first period.\n\nStep 3: Question 2. \"A level duct with a square section, 30 mm × 30 mm, stands on its edge and enters an upright pipe of 60 mm diameter. The axes meet. Draw plan and elevation with the joint.\"\nDraw Figure 2 without the joint. Diagonal of the duct: 30 × √2 = 42.4 mm.\nWhat is known at once? The upper and lower edges meet the outer line of the pipe, 30 mm from the axis. The front edge lies 21.2 mm in front; in the plan it meets the circle √(30² - 21.2²) = 21.2 mm from the axis.\n\nStep 4: Points between. Take an upright cutting plane 10.6 mm in front of the axis.\nIt cuts the pipe in the plan at p, √(30² - 10.6²) = 28.1 mm from the axis.\nIt cuts the duct in two level lines, 10.6 mm above and below the axis.\nUprights from p meet these lines in P and Q. One more plane at 16 mm makes the curve better.\nIn the plan the joint is part of the circle. Nothing new has to be drawn there.\n\nStep 5: Tests before cutting. Is the pattern as long as the circumference? Have the two edges at the seam the same height? Is there a lap of about 6 mm? Do lines have the true length? Half the class cuts Figure 1 from paper and rolls it; the other half checks with the elevation.\n\nBoard summary:\nParallel lines: prism, cylinder; radial lines: pyramid, cone; triangles: all others; a ball has no exact pattern\nOutlet: 3.14 × 42 = 132 mm; 12 parts of 11 mm (Figure 1)\nHeights: 60, 60, 60, 60, 49.5, 41.8, 39 mm, then backwards\nJoint of duct and pipe: known points first, then cutting planes (Figure 2)\nPlane 10.6 mm in front: P and Q, 28.1 mm from the axis\nTest: length, equal seam edges, lap, true lengths; roll a paper model first",
+   "evaluation": "1. Which method is used for a cone?\n2. How long is the pattern of a pipe of 70 mm diameter? (3.14)\n3. Why have generators 0 and 12 the same height?\n4. Which points of a joint do you look for first?\n5. How far from the axis does an upright plane 18 mm in front cut a pipe of 30 mm radius?\n6. Name two tests of a pattern before cutting.\nAnswers:\n1. Radial lines.\n2. 219.8 mm, about 220 mm.\n3. They are the same line, the seam.\n4. Those on the outer edges, which need no cutting plane.\n5. √(900 - 324) = 24 mm.\n6. For example length equal to the circumference, equal edges at the seam.",
+   "conclusion": "The rolled paper outlets are placed on the elevation. A model that rocks or gapes gets a slip with one sentence: \"My generator number ... is wrong because ...\"",
+   "assignment": "1. Draw the development of a pipe of 42 mm diameter, 70 mm high, whose whole top falls at 30°. Take the 70 mm on the longest side.\n2. Give the length of the shortest generator in task 1. (tan 30° = 0.577)\n3. Draw the joint of Figure 2 for a duct of 20 mm × 20 mm.\nAnswers:\n2. 70 - 42 × 0.577 = 45.8 mm.\n3. Diagonal 28.3 mm; the front edge meets the pipe √(30² - 14.1²) = 26.5 mm from the axis.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Rain pipe outlet and its development",
+     "alt": "Cylinder of 42 mm diameter, 60 mm high on the left half; on the right half the top falls at 45 degrees. The development is 132 mm long with twelve parts; its edge is level at both ends and dips to 39 mm in the middle."
+    },
+    {
+     "n": 2,
+     "title": "Square duct on edge enters a round pipe",
+     "alt": "Front view and plan. A duct with a square section of 30 mm stands on its edge and enters an upright pipe of 60 mm. One upright cut, drawn blue, gives the points P and Q. The red joint line is slightly curved and meets the front edge of the duct."
+    }
+   ],
+   "care": "Read this first: Students cut paper only. Tins and sheet metal have sharp edges and stay in the hand of the teacher."
+  },
+  {
+   "id": "s3-technical-drawing-3-05",
+   "term": 3,
+   "week": 5,
+   "topic": "Revision: Pictorial Drawing",
+   "subtopic": "From three views to an isometric picture",
+   "minutes": 80,
+   "covers": [],
+   "objectives": "By the end of the lesson, students should be able to:\n1. read three views and describe the part in words.\n2. draw the part in isometric projection inside a crate.\n3. draw circles and arcs as ellipse arcs.\n4. compare isometric and oblique drawing.",
+   "materials": "Drawing instruments, A4 paper or isometric paper, clay, soap or a carved block as model, a matchbox.",
+   "previous_knowledge": "Students have drawn isometric and oblique pictures in all three classes and know the sign of the first angle projection.",
+   "introduction": "Back-to-back game: one student sees three views on a card and describes the part; the partner, back turned, sketches it. After three minutes compare. \"Which words helped, which confused?\" Collect good words: base, upright plate, slot, hollow, flush.",
+   "presentation": "Step 1: Read the views. Draw Figure 1. Students ask the views, not the teacher:\nHow big is the crate? 80 mm long, 50 mm deep, 60 mm high.\nWhat does the L in the view from the left say? (Base 15 mm thick and an upright plate 15 mm thick at the back.)\nWhere is the slot of 20 mm × 20 mm? (In the front edge of the base, in the middle.)\nWhat is the broken line in the left view at the height of 44 mm? (The lowest point of the hollow: 60 - 16 = 44 mm.)\nA part is understood when each line in each view has found its surface.\n\nStep 2: Choose the position. Which corner comes to the front? The one from which most can be seen: here front and left side, so that slot, hollow and L-shape are visible.\n\nStep 3: Draw. Draw Figure 2 in five stages.\n1. Crate 80 × 50 × 60 with thin lines, axes at 30°, 30° and upright.\n2. Base: 15 mm high.\n3. Upright plate: 15 mm thick at the back.\n4. Slot: from the middle of the front edge 10 mm to each side, 20 mm deep.\n5. Hollow: see step 4. Then go over the visible edges.\nEnd of the first period.\n\nStep 4: The hollow. The half circle R16 lies in the front face of the plate, its centre in the middle of the upper edge. Mark on the edge 16 mm to each side, and 16 mm straight down. More points with ordinates: 8 mm to the side of the centre the curve is √(16² - 8²) = 13.9 mm deep. Transfer lengths only along the axes. Then push the arc 15 mm to the back; only the part that is seen through the opening is drawn.\nCommon fault: a compass circle in an isometric face. A circle there is always an ellipse.\n\nStep 5: The same part in oblique drawing. Discuss, then sketch by hand: the front face stays true, so the hollow is drawn with compasses; the depth goes back at 45°, in half size: 50 mm becomes 25 mm.\nWhen oblique, when isometric? Oblique for many circles in one direction; isometric for a natural picture. Students name parts for each.\n\nStep 6: Time check. In a test about 25 minutes are enough for such a task: 5 to read, 3 for the crate, 12 to draw, 5 to finish.\n\nBoard summary:\nRead first: crate, thickness, slots, hollows; each line belongs to a surface (Figure 1)\nChoose the corner that shows most\nIsometric: axes 30°, 30°, upright; measure only along the axes\nOrder: crate, big blocks, slots, curves, outline (Figure 2)\nCircle becomes an ellipse; points with ordinates: √(16² - 8²) = 13.9 mm\nOblique: front face true, depth at 45°, half size\nMany circles in one direction: oblique; natural picture: isometric\nPush the hollow back by the thickness, draw only what is seen",
+   "evaluation": "1. How large must the crate for a part of 70 mm × 45 mm × 30 mm be?\n2. What does the L-shape in the left view show?\n3. May you measure along a slanting edge in an isometric drawing?\n4. A hollow has a radius of 20 mm. How deep is it 12 mm beside the centre?\n5. How long is a depth of 36 mm in a cabinet drawing?\n6. Which drawing would you choose for a pulley with five circles and why?\nAnswers:\n1. 70 mm × 45 mm × 30 mm.\n2. A base and an upright plate at the back.\n3. No, only along the three axes.\n4. √(400 - 144) = 16 mm.\n5. 18 mm.\n6. Oblique, because the circles in the front face can be drawn with compasses.",
+   "conclusion": "Repeat the back-to-back game with a new card, now with the words of the lesson. Is the sketch better than the first one?",
+   "assignment": "1. Draw the support in cabinet oblique with all dimensions.\n2. Draw an isometric picture of a staircase of three steps: width 60 mm, each step 20 mm high and 25 mm deep.\n3. Write the size of the crate for task 2.\nAnswers:\n3. 60 mm wide, 75 mm deep, 60 mm high.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Three views of a support",
+     "alt": "First angle projection. Front view 80 by 60 mm with a hollow half circle of radius 16 at the top; view from the left like an L with 15 mm thickness; plan 80 by 50 mm with a slot of 20 by 20 mm in the front edge."
+    },
+    {
+     "n": 2,
+     "title": "Isometric drawing of the support",
+     "alt": "The support stands inside its thin crate of 80 by 50 by 60 mm. The base has a slot in front, the upright plate at the back has a hollow half circle at the top, drawn as an ellipse arc."
+    }
+   ]
+  },
+  {
+   "id": "s3-technical-drawing-3-06",
+   "term": 3,
+   "week": 6,
+   "topic": "Revision: Orthographic Projection",
+   "subtopic": "From the picture to the views in third angle projection",
+   "minutes": 80,
+   "covers": [],
+   "objectives": "By the end of the lesson, students should be able to:\n1. compare first and third angle projection.\n2. choose the front view and the number of views.\n3. draw plan, front view and view from the right of a block.\n4. dimension the views without repeating a size.",
+   "materials": "Drawing instruments, A4 paper, a glass box or folded clear plastic, a block of clay or wood, chalk.",
+   "previous_knowledge": "Students usually draw in first angle projection; they saw the third angle in SS 1.",
+   "introduction": "Put a carton over a block and ask: \"The object is in a glass box. I look from above and draw on the lid what I see. When I unfold the box, where is the lid?\" (Above.) Unfold a paper box to show it. \"So in one kind of projection the plan is above. In the kind we use most, it is below. How does a reader know which one it is?\" (By the sign.)",
+   "presentation": "Step 1: Compare. First angle: the object stands before the plane; the plan comes BELOW, the view from the left on the RIGHT. Third angle: the plane is between the eye and the object; each view stands on the side from which one looks: plan ABOVE, view from the right on the RIGHT.\nThe views themselves are equal; only their places change. Never mix both in one drawing. Draw the sign beside the title.\n\nStep 2: Read the picture. Draw Figure 1.\nBase 90 mm × 50 mm × 20 mm. Hole of 16 mm, centre 15 mm from the left end and in the middle of the depth, right through the base.\nRaised part: 30 mm deep, in the middle of the depth, so 10 mm remain in front and behind. It begins 30 mm from the left end, has a level top of 30 mm and falls from there to the right edge.\nAngle of the slope: it falls 30 mm over 30 mm, so 45°.\nWhich is the best front view? The one that shows step and slope.\nEnd of the first period.\n\nStep 3: Draw the views. Draw Figure 2.\n1. Space: 90 + gap + 50 mm along, 50 + gap + 50 mm up. On A4 at 1:1 it fits with gaps of 25 mm.\n2. Front view: base, step, level top from 30 to 60 mm, slope to the right edge.\n3. Plan ABOVE it: rectangle 90 × 50; raised part from 30 to 90 mm, 10 to 40 mm deep; a line at 60 mm, where the level top ends; circle of 16 mm.\n4. View from the right on the RIGHT: heights from the front view, widths from the plan. Base 50 × 20, above it 30 × 30.\n5. Hidden edges of the hole broken in both upright views.\nAsk: is the slope seen in its true shape in any view? (No. True length √(30² + 30²) = 42.4 mm, seen only in the front view as a line.)\n\nStep 4: Dimensions. Each size once, where the shape is seen best: hole in the plan, heights in the front view, depth 50 in the plan, 30 of the raised part in the side view. Small dimensions near the view, the total outside.\n\nStep 5: Change of places. Students sketch in 5 minutes the same three views in first angle projection. What moves? (The plan goes below; the view from the RIGHT goes to the LEFT.) What does not change? (The front view.)\n\nBoard summary:\nFirst angle: plan below, view from the left on the right\nThird angle: plan above, view from the right on the right\nDraw the sign; never mix the two\nFront view shows most of the shape (Figure 1)\nHeights come from the front view, widths from the plan (Figure 2)\nHidden edges broken, centre lines through holes\nEach size once, where the shape is seen best\n45° slope: 30 mm along and 30 mm down, true length √(30² + 30²) = 42.4 mm",
+   "evaluation": "1. Where does the plan lie in third angle projection?\n2. Where does the view from the left lie in first angle projection?\n3. A slope falls 20 mm over 48 mm. How long is it in truth?\n4. How are the edges of the hole drawn in the front view and why?\n5. The raised part is 24 mm deep in the middle of a base of 50 mm. How much remains on each side?\n6. Which mark tells the reader the kind of projection?\nAnswers:\n1. Above the front view.\n2. On the right.\n3. √(400 + 2304) = 52 mm.\n4. Broken, because they are hidden inside the block.\n5. 13 mm.\n6. The sign with the cut cone and two circles.",
+   "conclusion": "Call \"first\" or \"third\" and name a view; students point where it stands on the board. Wrong hands turn round once and try again.",
+   "assignment": "1. Draw the guide block in first angle projection with front view, plan and view from the left.\n2. Compare the view from the left with the view from the right: which lines differ, which surfaces differ?\n3. Take a matchbox half open and draw three views in third angle projection at 1:1 with sizes.\nAnswers:\n2. No line differs: both show 50 mm × 20 mm and above it 30 mm × 30 mm. From the left the upper rectangle is the upright face, from the right it is the slope.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Guide block",
+     "alt": "Isometric picture. Base 90 by 50 by 20 mm with a hole of 16 mm in the left part. On it a raised part, 30 mm deep and 30 mm high, with a level top of 30 mm and a slope that falls to the right edge. An arrow marks the front."
+    },
+    {
+     "n": 2,
+     "title": "The guide block in third angle projection",
+     "alt": "Plan above the front view, view from the right on the right side. Front view: step, level top and slope. Hidden edges of the hole are broken. Thin lines join the views. Below the note stands the sign of third angle projection."
+    }
+   ]
+  },
+  {
+   "id": "s3-technical-drawing-3-07",
+   "term": 3,
+   "week": 7,
+   "topic": "Revision: Sections and Fasteners",
+   "subtopic": "Find the faults, then draw it right",
+   "minutes": 80,
+   "covers": [],
+   "objectives": "By the end of the lesson, students should be able to:\n1. find faults in a sectional drawing and give the rule.\n2. draw a correct section of a flanged bush.\n3. choose bolts and drills by calculation.\n4. repeat the drawing rules for threads, bolts, keys and rivets.",
+   "materials": "Drawing instruments, A4 paper, red pencils, drawings of the first term, a cut piece of pipe or a bush.",
+   "previous_knowledge": "Students drew sections of all kinds, threads, bolts, keys and rivets in the first term.",
+   "introduction": "\"Today you are the examiner.\" Give each pair a red pencil. On the board is a drawing that an apprentice handed in this morning. \"He was sure of a full mark. How many faults do you find in three minutes, silently?\"",
+   "presentation": "Step 1: The faulty drawing. Draw Figure 1 before the lesson. It is a bush with a flange, cut along its axis. Pairs write letter, fault and rule. Then collect:\nA and B: the two halves are hatched in different directions. Rule: one part, one direction, everywhere.\nC: the hole in the flange is drawn with broken lines and hatched. Rule: the cut goes through the hole, so its edges are full lines and the hole stays white.\nD: the upper and lower edge of the bore are missing. Rule: what is seen BEHIND the cut is drawn too.\nE: the centre line is missing. Rule: every round part has one.\n\nStep 2: Draw it right. Draw Figure 2 with the students.\nSizes: flange Ø80 × 12, body Ø50, bore Ø30, height 60, four holes Ø10 on a circle Ø64.\nSums: wall of the body (50 - 30) ÷ 2 = 10 mm. Centre of a hole: 64 ÷ 2 = 32 mm from the axis. Material between hole and rim: 40 - 32 - 5 = 3 mm.\nIs 3 mm wise? (It is thin; a designer would make the flange larger or the holes smaller.)\nBeside it the view from below: the outer edge of the body, Ø50, is hidden behind the flange and therefore broken.\nEnd of the first period.\n\nStep 3: Bolts for the flange. The flange is screwed to a plate of 15 mm with M8 (pitch 1.25 mm).\nLength of the bolt without washer: 12 + 15 + nut 0.8 × 8 = 6.4, and 4 mm to stand out: 37.4 mm. Take 40 mm.\nWidth across flats in the drawing: 1.5 × 8 = 12 mm.\nIf the plate has a thread instead of a nut: drill 8 - 1.25 = 6.75 mm, about 6.8 mm.\n\nStep 4: Quick revision in groups. Each group explains one sign or rule at the board in one minute, with a sketch:\n1. outside thread; 2. inside thread in section; 3. key D ÷ 4 and D ÷ 6; 4. rivet 1.6 d, 3 d, 1.5 d; 5. fillet weld sign; 6. ribs in a section.\nThe class asks one question to each group.\n\nStep 5: Own faults. Students take one of their drawings of the first term and mark in red what they would change now. Three volunteers tell their fault and the rule. A person who finds the own faults needs no examiner.\n\nBoard summary:\nOne part, one direction of hatching\nHoles stay white; edges in the cut are full lines\nDraw what is seen behind the cut\nEvery round part has a centre line\nNot hatched lengthwise: shafts, bolts, nuts, keys, rivets, ribs\nCorrect section of the bush (Figure 2)\nBolt length = parts + nut + about 0.5 d\nDrill for a thread = diameter - pitch: M8: 8 - 1.25 = 6.75 mm\nKey D ÷ 4 wide, D ÷ 6 thick; rivet head 1.6 d, pitch 3 d, edge 1.5 d",
+   "evaluation": "1. Why must both halves of the bush be hatched in the same direction?\n2. Which lines behind the cut were forgotten in Figure 1?\n3. A flange is Ø100, the holes Ø12 lie on a circle of Ø80. How much material is left to the rim?\n4. Which drill is needed for M12 with a pitch of 1.75 mm?\n5. Find width and thickness of a key for a shaft of 36 mm.\n6. Name four parts that are not hatched lengthwise.\nAnswers:\n1. They are the same piece.\n2. The upper and lower edge of the bore.\n3. 50 - 40 - 6 = 4 mm.\n4. 10.25 mm.\n5. 9 mm and 6 mm.\n6. For example shaft, bolt, key, rivet.",
+   "conclusion": "Marks for the apprentice: the class agrees on marks out of ten for Figure 1 and gives one friendly sentence of advice.",
+   "assignment": "1. Draw the bush in half section with the view from below.\n2. Draw a faulty section of your own with four faults; your partner finds them next time. Write the solution on the back.\n3. Two plates of 10 mm and 14 mm are joined with M10: nut 8 mm, washer 1.5 mm, 5 mm to stand out. How long is the bolt?\nAnswers:\n3. 10 + 14 + 1.5 + 8 + 5 = 38.5 mm; take 40 mm.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Section of a flanged bush with five faults",
+     "alt": "A flanged bush cut along its axis. Letters A to E point to places with faults: hatching to one side and to the other side, broken lines at the hole in the flange, the upper end of the bore, the middle of the bore."
+    },
+    {
+     "n": 2,
+     "title": "The bush drawn correctly",
+     "alt": "Section with all visible edges, one direction of hatching, white holes and centre lines. Beside it the view from below with a flange of 80 mm and four holes of 10 mm on a circle of 64 mm."
+    }
+   ]
+  },
+  {
+   "id": "s3-technical-drawing-3-08",
+   "term": 3,
+   "week": 8,
+   "topic": "Revision: Assembly Drawing",
+   "subtopic": "A roller fork from its details",
+   "minutes": 80,
+   "covers": [],
+   "objectives": "By the end of the lesson, students should be able to:\n1. read details and find sizes that belong together.\n2. calculate play and pin length.\n3. draw the assembly in section with parts list.\n4. mark an assembly drawing with a marking scheme.",
+   "materials": "Drawing instruments, A3 paper or two A4 sheets, a castor wheel, trolley wheel or a model of card, straw and a cotton reel.",
+   "previous_knowledge": "Students assembled the bearing and read the screw jack in the first term.",
+   "introduction": "Let a cotton reel run on a pencil between two card cheeks. \"What keeps the reel in the middle? What keeps the pencil from walking out? What would happen if the reel were exactly as wide as the gap?\" The three answers (cheeks, head and split pin, it would stick) are already the plan of the drawing.",
+   "presentation": "Step 1: Read the details. Draw Figure 1.\n1 fork: base 80 mm × 12 mm, two cheeks 12 mm thick, gap 40 mm, top at 60 mm, holes Ø16 at a height of 45 mm.\n2 roller: Ø60, 38 mm long, bore Ø16.\n3 pin: Ø16, 77 mm under the head; head Ø26 × 6.\n4 washer: Ø32 × 3. 5 split pin.\nWhich sizes belong together? Three times Ø16. Gap 40 and roller 38.\n\nStep 2: Sums before drawing.\nSide play of the roller: 40 - 38 = 2 mm, 1 mm at each side.\nSpace under the roller: 45 - 30 - 12 = 3 mm. If this were less than nothing, the roller could not turn.\nHighest point: 45 + 30 = 75 mm above the ground.\nOutside width of the cheeks: 40 + 2 × 12 = 64 mm. Pin: 64 + washer 3 + end 10 = 77 mm. It agrees.\nEnd of the first period.\n\nStep 3: Draw the assembly. Draw Figure 2 at 1:1; give 25 minutes.\n1. Ground line, middle line, axis of the pin at 45 mm.\n2. Fork with thin lines.\n3. Roller between the cheeks, 1 mm free at each side.\n4. Pin from the left with its head against the cheek; rub out the lines behind it.\n5. Washer, then split pin.\n6. Outlines; hatching: fork one way, roller the other way; pin, washer and split pin not hatched.\n7. Main sizes 80 and 75, numbers in circles, parts list:\n5 split pin, steel, 1; 4 washer, steel, 1; 3 pin, steel, 1; 2 roller, cast iron, 1; 1 fork, steel, 1.\n\nStep 4: Mark it. Pairs exchange. Marks: axis and place of the parts 4; fork 4; roller 3; pin with head and end 3; washer and split pin 2; hatching 3; sizes 2; numbers and list 3; line work 1. Total 25.\nWhoever takes a mark away writes the rule beside it.\n\nStep 5: Talk about the function. The roller squeaks: where is oil needed? (Between pin and roller.) The roller must be changed: say the order. (Split pin out, washer off, pull the pin to the left, lift the roller out.) A reader who can say this has understood the assembly.\n\nBoard summary:\nFirst find sizes that belong together, then calculate, then draw\nSide play 40 - 38 = 2 mm; space below 45 - 30 - 12 = 3 mm\nPin 64 + 3 + 10 = 77 mm\nOrder: axes, fork, roller, pin, washer, split pin, outlines, hatching, numbers, list (Figure 2)\nFork and roller hatched in opposite directions; pin not hatched\nTaking apart: split pin, washer, pin, roller\nParts list: number, name, material, off\nHighest point 45 + 30 = 75 mm",
+   "evaluation": "1. Which parts have the size 16 mm in common?\n2. How much side play has a roller of 45 mm in a gap of 48 mm?\n3. A roller of Ø70 has its axis 50 mm above the ground; the base is 12 mm thick. How much space is below it?\n4. Which part must be taken out first to change the roller?\n5. Why is the pin not hatched?\n6. The cheeks are made 15 mm thick instead of 12. How long must the pin be under the head?\nAnswers:\n1. Fork (holes), roller (bore) and pin.\n2. 3 mm.\n3. 50 - 35 - 12 = 3 mm.\n4. The split pin.\n5. It is a solid round part cut along its axis.\n6. 40 + 30 + 3 + 10 = 83 mm.",
+   "conclusion": "One student gives commands from the parts list, another takes the reel model apart and builds it again. The class checks the order.",
+   "assignment": "1. Finish the assembly with title block and parts list on a clean sheet.\n2. Draw the view from the left of the assembled fork; the fork is 40 mm deep.\n3. Sketch another way to hold the pin without a split pin.\nAnswers:\n3. For example a thread with nut and locknut, or a bolt with a spring washer.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Details of a roller fork",
+     "alt": "1: fork in section, base 80 by 12 mm, two cheeks of 12 mm with a gap of 40 mm, holes of 16 mm at 45 mm height. 2: roller of 60 mm diameter and 38 mm length. 3: pin of 16 mm, 77 mm long under the head of 26 mm. Washer and split pin are named."
+    },
+    {
+     "n": 2,
+     "title": "Assembly of the roller fork",
+     "alt": "Section along the pin. The fork is hatched one way, the roller the other way. The pin goes through both cheeks and the roller and is not hatched. Outside the right cheek sit washer and split pin. The highest point of the roller is 75 mm above the ground."
+    }
+   ]
+  },
+  {
+   "id": "s3-technical-drawing-3-09",
+   "term": 3,
+   "week": 9,
+   "topic": "Revision: Building Drawing",
+   "subtopic": "A gate house: plan, section and quantities",
+   "minutes": 80,
+   "covers": [],
+   "objectives": "By the end of the lesson, students should be able to:\n1. draw plan and section of a small building.\n2. calculate the fall of a lean-to roof.\n3. calculate floor area, blocks and roof sheets.\n4. name the faults that cost most on site.",
+   "materials": "Drawing instruments, A4 paper, measuring tape, the gate house of the school or a kiosk as example.",
+   "previous_knowledge": "Students drew a bungalow in the second term: plan, elevation, section.",
+   "introduction": "Read the letter: \"Dear students, our guard sits in the sun and in the rain. Please draw us a small house beside the gate, not more than 3 m × 2.4 m. He must see the road and the yard. The rain must not run to the front, where visitors stand. The head teacher.\" Students underline the demands and turn each into a line on the drawing.",
+   "presentation": "Step 1: From the letter to the plan. Draw Figure 1.\nOutside 3000 mm × 2400 mm, walls 225 mm. Door 900 mm in front. Windows: 1200 mm at the back to the yard, 1000 mm at the side to the road.\nInside: 3000 - 450 = 2550 mm and 2400 - 450 = 1950 mm.\nFloor area: 2.55 × 1.95 = 4.97 m².\nDoes a table of 1000 mm × 600 mm fit, and does the door open freely? Students draw both in thin lines.\n\nStep 2: The roof. One slope of 10° that falls to the BACK. Front wall 2.70 m.\nFall: 2.40 × tan 10° = 2.40 × 0.176 = 0.42 m. Back wall: 2.70 - 0.42 = 2.28 m.\nWindow head 2.10 m: it still fits under the back wall, with 0.18 m left. A lintel of one course (0.225 m) does NOT fit there. What now? (Lower the head to 2.00 m, or cast the lintel together with a ring of concrete on the wall.) Such a question must be solved on paper, not on the scaffold.\nEnd of the first period.\n\nStep 3: The section. Draw Figure 2 at 1:50. The cutting line goes through the back window and the front wall.\nOrder: ground line, floor 0.15 m higher, walls, foundations 675 mm × 225 mm, window with sill 0.90 m, roof with 0.40 m overhang at front and back, side window behind the cut, sizes.\nAt 1:50 the front wall is 54 mm high, the back wall 45.6 mm, the depth 48 mm.\n\nStep 4: Quantities.\nFront wall 3.00 × 2.70 = 8.10 m². Back wall 3.00 × 2.28 = 6.84 m².\nSide walls: middle height (2.70 + 2.28) ÷ 2 = 2.49 m; 2 × 1.95 × 2.49 = 9.71 m².\nTogether 24.65 m². Openings: door 0.9 × 2.1 = 1.89, windows 1.2 × 1.2 = 1.44 and 1.0 × 1.2 = 1.20, together 4.53 m².\nTo build: 24.65 - 4.53 = 20.12 m², about 201 blocks above the floor, with 5% about 211.\nRoof: slope (2.40 + 0.80) ÷ cos 10° = 3.20 ÷ 0.985 = 3.25 m; width 3.00 + 2 × 0.30 = 3.60 m; area 3.25 × 3.60 = 11.7 m².\n\nStep 5: Faults that cost money. Students rank them: no north arrow; door drawn to open against the table; plan 3.00 m and section 3.10 m; no scale; damp-proof course forgotten. Let two groups defend different answers.\n\nBoard summary:\nDemands first, then the plan (Figure 1)\nInside = outside - 2 walls: 3000 - 450 = 2550 mm\nFall of a lean-to roof = depth × tan pitch: 2.40 × 0.176 = 0.42 m\nBack wall 2.70 - 0.42 = 2.28 m (Figure 2)\nSide wall with slanting top: middle height × length\nBlocks: (walls - openings) × 10 + 5%\nRoof length = (depth + overhangs) ÷ cos pitch\nPlan and section must agree in every size; ask before you build",
+   "evaluation": "1. A room is 3600 mm wide outside with walls of 225 mm. How wide is it inside?\n2. Depth 3.00 m, pitch 10°. How much does the roof fall? (tan 10° = 0.176)\n3. Why does the roof of the gate house fall to the back?\n4. A side wall is 2.8 m high in front and 2.4 m at the back, 2.0 m long. Find its area.\n5. How long is 2.70 m at 1:50?\n6. Which parts of the building are seen only in the section?\nAnswers:\n1. 3150 mm.\n2. 0.53 m.\n3. So that rain does not run down on the visitors in front.\n4. 2.6 × 2.0 = 5.2 m².\n5. 54 mm.\n6. For example foundation, thickness of the floor, slope and thickness of the roof.",
+   "conclusion": "Groups write a short answer to the letter: \"Dear head teacher, your guard will have ...\" with three facts from the drawing.",
+   "assignment": "1. Draw plan and section of the gate house at 1:50 with all sizes.\n2. Draw the front elevation. What of the roof is seen from the front?\n3. Calculate the blocks for a wall of 5 m × 2.7 m with one window of 1.5 m × 1.2 m, with 5% extra.\nAnswers:\n2. The front edge of the roof as a narrow strip, 3.60 m long.\n3. 13.5 - 1.8 = 11.7 m²; 117 blocks; with 5% about 123.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Plan of a gate house",
+     "alt": "Room of 3000 by 2400 mm outside with walls of 225 mm. A door of 900 mm in the front wall, a window of 1200 mm in the back wall and a window of 1000 mm in the left wall."
+    },
+    {
+     "n": 2,
+     "title": "Section through the gate house",
+     "alt": "Front wall 2.70 m high on the left, back wall 2.28 m on the right, both on concrete strips. The roof falls at 10 degrees to the back. The back window is cut, the side window is seen behind. Floor 0.15 m above the ground."
+    }
+   ],
+   "care": "Read this first: The gate house is a drawing exercise. If the school wants to build it, a builder and the planning office must check foundation, lintel and roof first."
+  },
+  {
+   "id": "s3-technical-drawing-3-10",
+   "term": 3,
+   "week": 10,
+   "topic": "Practice Paper",
+   "subtopic": "A full practice paper with time plan and marking",
+   "minutes": 80,
+   "covers": [],
+   "objectives": "By the end of the lesson, students should be able to:\n1. plan the time of a paper by marks.\n2. answer short questions from the whole course.\n3. solve a drawing question under time pressure.\n4. mark an answer with a scheme and plan the last revision.",
+   "materials": "Drawing instruments, clean A4 paper, a clock, the questions on the board or copied.",
+   "previous_knowledge": "Students have revised all parts of the course this term.",
+   "introduction": "Write only \"80 minutes\" on the board and let students guess what most people lose marks for: hard questions or missing time? Then ask the class to tell from their own tests. The questions of today were written for this lesson; they show the way of working, not what will come in an examination.",
+   "presentation": "Step 1: Time plan, 5 minutes. Section A: 10 short questions, 20 marks, 15 minutes. Section B: one drawing question, 30 marks, 35 minutes. Marking and talk: 25 minutes.\nRule: time follows marks. Read all questions first, begin with the one you know best, leave 3 minutes to check title, sizes and line types. Sharpen before the start.\n\nStep 2: Section A. Dictate or write:\n1. Which line type is a centre line?\n2. An arc of 25 mm touches a circle of 40 mm from outside. How far apart are the centres?\n3. What is the sum of the distances from a point of an ellipse to its foci, if the long axis is 90 mm?\n4. Plan length 80 mm, height difference 60 mm: true length?\n5. Which method develops a pyramid?\n6. Where does the view from the right lie in third angle projection?\n7. What is the tolerance of 32 ± 0.05 mm?\n8. Drill for M16 with a pitch of 2 mm?\n9. Height 2880 mm, 16 risers: how high is one?\n10. What is offset in CAD?\nAnswers for marking, 2 marks each: 1 thin, long and short strokes; 2 65 mm; 3 90 mm; 4 100 mm; 5 radial lines; 6 on the right; 7 0.10 mm; 8 14 mm; 9 180 mm; 10 a parallel line at a given distance.\nEnd of the first period.\n\nStep 3: Section B. Draw Figure 1 on the board. The question: \"The figure shows two views of a lug in first angle projection. Draw it in isometric projection, full size, with the round end to be seen clearly. Hidden edges are not needed.\"\nStudents work alone and in silence. After 10, 20 and 30 minutes say what a good candidate has now: crate; blocks; curves and outline.\n\nStep 4: Marking. Draw Figure 2 or uncover it. Scheme, 30 marks:\naxes at 30° and crate 80 × 44 × 62: 5; base 14 thick: 4; lug 18 thick at the right end: 5; round top R22 as ellipse, 4 or more points: 6; hole Ø20 as ellipse with centre at 40 mm: 5; tangent edges: 2; line work and title: 3.\nPartners mark with a pencil. A mark that is taken away needs a reason.\nCheck of the height: 40 + 22 = 62 mm.\n\nStep 5: Last plan. Each student writes three lines: \"Sure: ... Shaky: ... I practise on Monday, Wednesday, Friday: ...\" Short practice on many days helps more than one long night.\n\nBoard summary:\nTime follows marks: 20 marks in 15 minutes, 30 marks in 35 minutes\nRead everything first, begin with the best question\n3 minutes at the end for title, sizes, line types\nIsometric order: crate, blocks, curves, outline (Figure 2)\nHeight of the lug: 40 + 22 = 62 mm\nConstruction lines stay thin and visible: they bring marks\nMark your own drawings with a scheme\nRevise a little on many days, with pencil in hand, not only by reading\nBegin each day with the topic you like least",
+   "evaluation": "1. A paper has 100 marks and 150 minutes. How many minutes are there for a question of 20 marks?\n2. What do you do in the last minutes of a paper?\n3. What is drawn first in an isometric drawing?\n4. How deep is the arc R22 below the top at 11 mm beside the centre?\n5. Why are construction lines not rubbed out?\nAnswers:\n1. 30 minutes.\n2. Check title, sizes, line types and forgotten parts.\n3. The crate.\n4. √(22² - 11²) = 19.1 mm high above the centre, so 22 - 19.1 = 2.9 mm below the top.\n5. They show the method and can bring marks.",
+   "conclusion": "Every student says one drawing word that was foreign in SS 1 and is easy now. End with a word of thanks for three years of sharp pencils.",
+   "assignment": "1. Repeat your weakest topic with one full drawing in 30 minutes, clock on the table.\n2. Draw the lug as plan, front view and view from the left with all sizes.\n3. Write ten short questions with answers for a friend, one from each part of the course.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Views for the drawing question",
+     "alt": "Front view and view from the left in first angle projection. Base 80 by 44 by 14 mm; at the right end an upright lug, 18 mm thick, with a round top of radius 22 and a hole of 20 mm, centre 40 mm above the ground."
+    },
+    {
+     "n": 2,
+     "title": "Solution of the drawing question",
+     "alt": "Isometric drawing: level base, at its right end the upright lug with a round top and a round hole, all circles as ellipses."
+    }
+   ],
+   "care": "Read this first: These are own practice questions, not past examination questions, and the marks are an example. Please check the time and the parts of the paper in the present syllabus of the examination body."
+  }
+ ]
+}
