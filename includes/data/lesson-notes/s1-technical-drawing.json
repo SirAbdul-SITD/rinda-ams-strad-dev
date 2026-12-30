@@ -1,0 +1,955 @@
+{
+ "level": "SS 1",
+ "subject": "Technical Drawing",
+ "names": [
+  "Technical Drawing",
+  "Technical Drawings",
+  "TD",
+  "T.D.",
+  "T/D",
+  "Tech. Drawing",
+  "Tech Drawing",
+  "Technical Draw."
+ ],
+ "notes": [
+  {
+   "id": "s1-technical-drawing-1-01",
+   "term": 1,
+   "week": 1,
+   "topic": "Introduction to Technical Drawing",
+   "subtopic": "Meaning, kinds of drawing and the people who use them",
+   "minutes": 80,
+   "covers": [],
+   "objectives": "By the end of the lesson, students should be able to:\n1. define technical drawing and tell it apart from artistic drawing.\n2. describe four kinds of technical drawing.\n3. explain why a working drawing needs more than one view.\n4. name occupations that make or read technical drawings and state why the subject is useful.",
+   "materials": "Two small blocks or folded card models of a stepped block (60 × 30 × 40 mm), plain paper, pencils, rulers; if there is one, an old building plan or the drawing of a machine part.",
+   "previous_knowledge": "In JSS students used drawing instruments, drew plane figures and simple views in Basic Technology.",
+   "introduction": "Two students sit back to back. One holds the stepped block, hidden from the class, and describes it in words for two minutes. The other draws what he or she hears. Show block and drawing together. The class laughs, then thinks: \"How would a factory in another country make this block if we could only send words?\"",
+   "presentation": "Step 1: Meaning. Technical drawing is the making of exact drawings with lines, symbols, figures and notes that follow agreed rules, so that everybody who knows the rules sees the same object. It is called the language of engineers and builders. An artist draws what he feels and how a thing looks; two artists may draw one chair in two ways. A draughtsperson draws what a thing is: its shape, sizes and material. Two draughtspersons must arrive at the same information.\nAsk: \"Is a portrait a technical drawing? Is the plan of a kitchen?\" (No. Yes.)\n\nStep 2: One block, two drawings. Draw Figure 1. The left side shows the block as the eye likes it, all in one picture. The right side shows three flat views: from the front, from the left end and from above. Let students find the 60, the 40, the 30, the 20 and the 15 in the picture. Ask: \"Which size can you measure without doubt on the right?\" (Every one.) In a picture some faces lie slanting, so they lose their true shape. Each flat view keeps two of the three directions true. That is why one view is not enough and three are normal.\n\nStep 3: Kinds of drawing. Write them with one example each.\nFreehand sketch: first idea, no instruments.\nPictorial drawing: shows the object as a solid, for customers and beginners.\nWorking drawing: flat views with all sizes, material and notes, for the maker. A detail drawing shows one part; an assembly drawing shows how the parts fit together.\nDiagram: uses symbols, for example an electric circuit.\nStudents sort these: plan of a bungalow, circuit of a torch, a carpenter's idea on a scrap of wood, picture of a chair in an advertisement.\nEnd of the first period.\n\nStep 4: From idea to product. Tell the way of a school desk: the designer sketches it; the draughtsperson makes the working drawing; the quantity of wood is worked out from it; carpenter and welder make the parts; the inspector measures the parts and compares them with the drawing. One wrong figure on the paper becomes hundreds of wrong desks. Ask for people who read drawings in your town: architect, builder, civil and mechanical engineer, surveyor, electrician, welder, furniture maker, tailor with a pattern, town planner.\n\nStep 5: Try it. Each student gets five minutes to sketch the three flat views of a matchbox or duster, freehand, and writes the sizes on them. Partners exchange sketches and check: Is every size there? Is a size missing without which the thing cannot be made? The missing size is the usual fault. Praise clear sketches, not beautiful ones.\n\nBoard summary:\nTechnical drawing: exact drawing with lines, symbols, figures and notes that follow agreed rules. It is the language of industry\nArtistic drawing shows feeling and appearance; technical drawing shows true shape and size\nKinds: freehand sketch, pictorial drawing, working drawing (detail and assembly), diagram\nWorking drawing: flat views from the front, the end and above, with all sizes\nUsers: architect, builder, engineer, surveyor, electrician, welder, furniture maker\nWhy we learn it: to make things exactly, to read plans, to think in three dimensions, and as a base for engineering, building and design courses\nDrawing: a stepped block as picture and working drawing (Figure 1)",
+   "evaluation": "1. What is technical drawing?\n2. Give two differences between artistic and technical drawing.\n3. Name the kind of drawing: (a) symbols of a torch circuit, (b) flat views with all sizes, (c) first idea without instruments.\n4. Look at Figure 1. How high is the lower step, and how long is the whole block?\n5. Why does a working drawing usually have more than one view?\n6. Name four occupations that use technical drawings.\nAnswers:\n1. The making of exact drawings with lines, symbols, figures and notes by agreed rules, so that all readers see the same object.\n2. For example: artistic drawing shows feeling, technical drawing true shape and size; the artist is free, the draughtsperson follows rules.\n3. (a) diagram (b) working drawing (c) freehand sketch\n4. 15 mm and 60 mm.\n5. One flat view shows only two of the three directions (length, width, height).\n6. Any four: architect, builder, engineer, surveyor, electrician, welder, furniture maker.",
+   "conclusion": "Repeat the opening game with a new object, but the describer may now call out the three views with sizes. Compare both results: agreed rules made the message clear.",
+   "assignment": "1. Find three things at home that were surely made from a drawing. Say for each who needed the drawing.\n2. Sketch the front, end and top view of a bar of soap or a small box and write on its three sizes.\n3. Write five sentences: \"A mistake in a drawing is expensive.\" Use the school desk or another example.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "The same block as picture and as working drawing",
+     "alt": "Left, a stepped block as an isometric picture. Right, the working drawing of the same block: front view 60 by 40 with a step 15 high and an upright 20 wide, end view 30 wide and 40 high, and plan, with dimensions in millimetres."
+    }
+   ]
+  },
+  {
+   "id": "s1-technical-drawing-1-02",
+   "term": 1,
+   "week": 2,
+   "topic": "Drawing Instruments and Materials",
+   "subtopic": "Minimum equipment, paper sizes and testing of instruments",
+   "minutes": 80,
+   "covers": [],
+   "objectives": "By the end of the lesson, students should be able to:\n1. list the minimum equipment for a student of technical drawing and state the use of each item.\n2. choose pencils of the right grade for thin lines, outlines and lettering.\n3. calculate paper sizes from A0 to A4.\n4. test a ruler edge, a T-square and a set square and explain the result.",
+   "materials": "Drawing board, T-square, 45° and 60° set squares, compasses, dividers, protractor, scale rule, pencils 2H, H and HB, eraser, clips or tape, sandpaper on a strip of wood; old newspaper for folding.",
+   "previous_knowledge": "In JSS 1 students named and used the instruments; in JSS 3 they calculated with ratios.",
+   "introduction": "Hold up a set square whose corner was rubbed against a wall (or a card copy cut at 88 degrees). \"This looks all right. A student used it for a whole year, and none of his rectangles ever closed. Whose fault was it?\" Let the class argue. Today they learn to ask an instrument whether it tells the truth.",
+   "presentation": "Step 1: What each student needs. Build the list with the class: item, use, one word on care.\nDrawing board with a straight working edge; T-square for horizontal lines; set squares 45° and 60° for vertical and sloping lines; compasses for circles and arcs; dividers to carry distances; protractor for angles; ruler or scale rule for lengths; pencils, eraser, sharpener or knife, sandpaper; clips or tape; paper; a duster. In a shared kit two students need one board. Left-handed students hold the T-square head on the right edge of the board.\n\nStep 2: Pencils. H means hard, B means black (soft). The higher the number, the harder or the softer. 2H gives thin grey construction lines, H gives firm outlines, HB is good for lettering and sketching. A soft pencil smears, a very hard one cuts the paper. Sharpen to a cone for letters and to a chisel edge for long lines. The lead of the compasses has the same grade as the pencil and is as long as the needle.\nStudents draw three lines of 100 mm with 2H, H and HB and rub one finger across them.\n\nStep 3: Paper sizes. Draw Figure 1. A0 has an area of about 1 square metre. Cut it across the long side into halves: A1; again: A2, and so on. Students fold a sheet of newspaper four times and count the fields.\nShort side of the next size = long side ÷ 2, and the old short side becomes the long side. A0 is 1189 × 841. A1: 841 × 594, because 1189 ÷ 2 is 594 (halves of a millimetre are dropped). A2: 594 × 420. A3: 420 × 297. A4: 297 × 210.\nHow many A4 sheets come out of one A0? 2 × 2 × 2 × 2 = 16. If paper weighs 80 g per square metre, one A4 sheet weighs 80 ÷ 16 = 5 g.\nEnd of the first period.\n\nStep 4: Testing a straight edge. Draw a line along the T-square, turn the blade over end for end, and draw again through the same two end points. One line: the edge is straight. A narrow eye between two lines: it is bent.\n\nStep 5: Testing a set square. Draw Figure 2. Set the square on the T-square and draw the upright edge. Turn the square over like the page of a book, slide it to the same foot point and draw again. One line: the angle is 90°. If the lines open, the gap is twice the error. Example: at a height of 150 mm the lines are about 5 mm apart. This is an angle of 2° between the lines, so the set square is wrong by 1°. Every group tests two set squares and writes \"true\" or \"wrong by ...\" on a slip.\n\nStep 6: Care. Wipe instruments with a dry cloth, keep them flat, away from sun and heat, never cut along the drawing edge of a T-square, never use dividers as a tool. Compass points are sharp: hand them over with the point closed.\n\nBoard summary:\nMinimum equipment: board, T-square, set squares 45° and 60°, compasses, dividers, protractor, ruler or scale rule, pencils 2H, H, HB, eraser, sandpaper, clips or tape, paper\n2H: construction lines. H: outlines. HB: lettering and sketches\nPaper: each size is half of the one before. A0 1189 × 841, A1 841 × 594, A2 594 × 420, A3 420 × 297, A4 297 × 210 mm\nA0 has an area of about 1 m² and gives 16 sheets A4\nTest of a straight edge: draw, turn end for end, draw again\nTest of a set square: draw the upright, turn over, draw again. One line = true. Gap = twice the error (Figure 2)\nCare: clean, flat, cool, no cutting along the T-square",
+   "evaluation": "1. Which instrument carries a distance from one place to another?\n2. Which pencil do you take for (a) construction lines, (b) outlines?\n3. A2 is 594 × 420 mm. Work out A3 from it.\n4. How many A4 sheets have the area of one A2 sheet?\n5. The two lines of the set square test open by 3°. How large is the error of the set square?\n6. Why must you not cut paper along the blade of the T-square?\nAnswers:\n1. Dividers.\n2. (a) 2H (b) H\n3. 594 ÷ 2 = 297, so A3 is 420 × 297 mm.\n4. 2 × 2 = 4.\n5. 3 ÷ 2 = 1.5 degrees.\n6. The knife nicks the edge, and every later line gets a bump.",
+   "conclusion": "Collect the slips. \"How many of our set squares told the truth?\" Mark the wrong ones with paint or tape; they may still serve for shading and sketching.",
+   "assignment": "1. Write your own list of drawing equipment in three columns: I have, I can share, I must get. Put the most important missing item first.\n2. A5 is half of A4. Work out its two sides.\n3. A pack has 500 sheets of A4 paper of 80 g per square metre. What does it weigh in kilograms?\n4. Describe in your own words how to test the 45° angle of a set square with the same trick of turning over.\nAnswers:\n2. 210 × 148 mm.\n3. 500 × 5 = 2500 g, that is 2.5 kg.\n4. Place the square with its 45° corner on the T-square, draw the sloping edge, draw the same angle from the other side: the two lines must meet at 90°.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Paper sizes: every sheet is half of the one before",
+     "alt": "A sheet A0 cut again and again into halves: A1, A2, A3, A4 and A5. Below a table with the long and short sides in millimetres."
+    },
+    {
+     "n": 2,
+     "title": "Testing the right angle of a set square",
+     "alt": "Two pictures. A set square stands on the T-square, a line is drawn, the set square is turned over and a second line is drawn. Left, both lines are one: the square is true. Right, the lines open like a V: the gap is twice the error."
+    }
+   ],
+   "care": "Read this first: Compasses and dividers have sharp points. They stay closed or lie flat when not in use, are handed over with the point towards the giver, and are never carried open. Count them at the end. Blades for sharpening are used by the teacher only."
+  },
+  {
+   "id": "s1-technical-drawing-1-03",
+   "term": 1,
+   "week": 3,
+   "topic": "Board Practice",
+   "subtopic": "Sheet layout and the use of lines",
+   "minutes": 80,
+   "covers": [],
+   "objectives": "By the end of the lesson, students should be able to:\n1. fix a sheet and draw border and title block to given sizes.\n2. state the appearance and use of four kinds of line.\n3. draw a flanged bush with the correct lines.\n4. calculate where a view starts so that it stands in the middle of the space.",
+   "materials": "Board, T-square, set squares, A3 or A4 paper, tape or clips, pencils 2H and H, dusters.",
+   "previous_knowledge": "Students can choose pencils and test set squares; in JSS 1 they met border, title block and types of lines.",
+   "introduction": "Draw two rectangles of equal size on the board, one inside the other a little to the left. Ask: \"This is a picture frame. What disturbs you?\" (The picture is not in the middle; the border is uneven.) A client sees the sheet before he reads the drawing. Order on the sheet shows order in the head.",
+   "presentation": "Step 1: Fix the paper. Head of the T-square against the working edge. Lay the sheet with its lower edge a little above the blade, turn it until the upper edge is level with the blade, smooth it from the middle and fix the four corners. From now on the sheet stays; the T-square moves.\n\nStep 2: Border and title block. Draw Figure 1 for A3. Margins: left 20 mm for filing, the other three 10 mm.\nWidth of the drawing space = 420 - 20 - 10 = 390 mm.\nHeight = 297 - 10 - 10 = 277 mm.\nThe title block, 150 × 40 mm, stands in the bottom right corner, so that a folded sheet still shows it. It gives title, name and class, date, scale, and the symbol of projection. For A4 lying: 297 - 30 = 267 and 210 - 20 = 190 mm. Students draw border and block on their sheet: first thin with 2H, then the border firmly with H.\n\nStep 3: Lines speak. Draw Figure 2 and ask what each line says.\nA, thick and continuous: \"I am an edge that you can see.\"\nB, thin short dashes: \"I am an edge behind the material.\" Dashes are about 3 mm, gaps about 1 mm; the first dash touches the outline, and dashes meet at corners.\nC, thin long dash and dot: \"I am a centre line; there is nothing to touch here.\" It runs a little beyond the outline.\nD, thin and continuous: dimension, extension and hatching lines.\nA thick line is twice as wide as a thin one, for example 0.7 and 0.35 mm. If two lines fall on the same place, the visible outline wins, then the hidden edge, then the centre line.\nEnd of the first period.\n\nStep 4: Place the view. The bush of Figure 2 is 100 mm wide and 62 mm high. On A3 we use the free space of 390 × 237 mm above the title block (277 - 40 = 237).\nLeft and right: 390 - 100 = 290; 290 ÷ 2 = 145 mm.\nAbove and below: 237 - 62 = 175; 175 ÷ 2 = 87.5 mm.\nOn A4 lying (267 × 150 above the block): 267 - 100 = 167, half is 83.5 mm; 150 - 62 = 88, half is 44 mm.\n\nStep 5: Draw the bush, 25 minutes. Order of work, and write it on the board: centre lines first; then light outline boxes; then the hidden holes; last the thick lines from top to bottom and from left to right, so that the hand does not smear.\nSizes: base 100 × 25, upper part 40 wide and 37 high in the middle, large hole 20 wide right through, two small holes 10 wide with centres 35 mm from the middle. Walk round: are all outlines equally thick? Do centre lines pass beyond the edge?\n\nBoard summary:\nA3 border: left 20 mm, other sides 10 mm. Drawing space 390 × 277 mm\nTitle block bottom right, 150 × 40 mm: title, name, class, date, scale, projection symbol\nThick continuous line: visible edges\nThin short dashes: hidden edges\nThin long dash and dot: centre lines\nThin continuous line: dimension, extension and hatching lines\nThick : thin = 2 : 1. Where lines coincide: visible before hidden before centre\nMiddle of the sheet: (space - view) ÷ 2 on both sides\nOrder: centre lines, light boxes, hidden lines, thick outlines\nDrawing: flanged bush (Figure 2)",
+   "evaluation": "1. Why is the left margin wider than the others?\n2. Where does the title block stand, and why there?\n3. Which line shows the axis of a round hole?\n4. A hidden edge and a centre line fall on the same place. Which one is drawn?\n5. A view is 130 mm wide. The space is 390 mm. How much space stays on each side?\n6. How far are the centres of the two small holes of the bush from each other?\nAnswers:\n1. For punching and filing the sheet.\n2. Bottom right, so that it can be read when the sheet is folded.\n3. The thin line of long dashes and dots.\n4. The hidden edge.\n5. 390 - 130 = 260; 260 ÷ 2 = 130 mm.\n6. 35 + 35 = 70 mm.",
+   "conclusion": "Hang up four sheets. The class stands two metres away and says which sheet speaks most clearly, and why: contrast of lines, clean border, view in the middle.",
+   "assignment": "1. Finish the drawing of the bush and fill in the title block.\n2. A view of 80 × 50 mm shall stand in the middle of a space of 267 × 150 mm. Calculate the four distances.\n3. Draw a line of 100 mm in each of the four kinds of line, 15 mm apart, and write the use beside it.\nAnswers:\n2. Left and right (267 - 80) ÷ 2 = 93.5 mm; above and below (150 - 50) ÷ 2 = 50 mm.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Layout of an A3 sheet",
+     "alt": "An A3 sheet of 420 by 297 millimetres with a margin of 20 mm on the left and 10 mm on the other sides. The drawing space is 390 by 277 mm. The title block, 150 by 40 mm, stands in the bottom right corner."
+    },
+    {
+     "n": 2,
+     "title": "Four lines on one drawing",
+     "alt": "Front view of a flanged bush. A: thick continuous outline. B: thin short dashes for the edges of the holes. C: thin long dash and dot for the centre lines. D: thin continuous dimension line. Below, the four lines with their uses."
+    }
+   ]
+  },
+  {
+   "id": "s1-technical-drawing-1-04",
+   "term": 1,
+   "week": 4,
+   "topic": "Lettering and Numerals",
+   "subtopic": "Single stroke letters, guide lines and spacing",
+   "minutes": 80,
+   "covers": [],
+   "objectives": "By the end of the lesson, students should be able to:\n1. rule guide lines for letters of a given height.\n2. write upright and sloping single stroke letters with the right order of strokes.\n3. space letters by equal areas and not by equal gaps.\n4. calculate heights and the number of lines on a sheet.",
+   "materials": "Board and T-square, HB and 2H pencils, plain or squared paper, chalk; a doctor's scribble written by you as a joke.",
+   "previous_knowledge": "Students can draw a border and a title block with thin and thick lines.",
+   "introduction": "Write a dimension on the board so carelessly that nobody knows whether it is 71, 11 or 77. \"A welder cuts the bar. Which length does he take?\" One student cuts 11 cm of string, one 71, one 77. Hold them up side by side: the drawing was perfect, but the bar goes to the scrap heap.",
+   "presentation": "Step 1: Rules of good lettering. Letters on a drawing are simple, open and all of one height. They are made of single strokes, that is, the line is as wide as the pencil makes it, without shading or tails. No mixing of joined handwriting and printed letters. Capitals are used for titles and most notes. Letters stand upright or slope at about 75° to the line; one drawing uses one kind only.\n\nStep 2: Heights. Common heights are 3.5 mm for dimensions and notes, 5 mm for subtitles, 7 mm for titles. The height of the capital is called h. Small letters such as a and e are 7/10 of h high. The line is about 1/10 of h thick. The space between two words is about 6/10 of h.\nExample for h = 7 mm: small letters 7 × 0.7 = 4.9, about 5 mm; line 0.7 mm; word space 7 × 0.6 = 4.2, about 4 mm.\n\nStep 3: Guide lines and strokes. Rule two very thin lines 7 mm apart with 2H; for small letters a third line. They stay on the drawing. Draw the first two rows of Figure 1 in the air and then on paper. Straight letters: uprights go down first, then the cross strokes from left to right. Round letters: O is made of a left half and a right half, not of one circle. Each student writes the row L T E H A V and the row O C D P R twice. Correct the grip: the pencil is pulled, never pushed.\nThen numerals: 1 2 3 4 5 6 7 8 9 0. The 1 is a plain stroke, the 7 has no bar in the middle, 6 and 9 must be open. Fractions have a horizontal bar and are twice as high as a numeral.\nEnd of the first period.\n\nStep 4: Spacing. Draw Figure 2. In the upper word every gap has the same width; big white holes appear beside L, A, V and T. In the lower word the white area between letters looks equal: A and V move together, straight neighbours such as I and N keep more distance. The eye is the judge, not the ruler. Students write LAVATION, then NIGERIA, and mark with a small cross the largest hole that they see.\n\nStep 5: Planning a text. A note field is 60 mm high. Letters are 5 mm high with 3 mm between the lines. How many lines fit? Each line needs 5 + 3 = 8 mm; the last one needs no gap. (60 + 3) ÷ 8 = 7.9, so 7 lines.\nTo put a title in the middle, write it lightly on scrap paper, measure it and halve the rest: space 150 mm, title 84 mm: 150 - 84 = 66; 66 ÷ 2 = 33 mm on both sides.\n\nStep 6: Practice. Fill the title block of last week's sheet: title 7 mm, name and scale 3.5 mm. Partners give marks out of 10: equal height 4, clear numerals 3, spacing 3.\n\nBoard summary:\nSingle stroke letters: simple, open, of one height, upright or sloping at 75°\nHeights: 3.5 mm notes and dimensions, 5 mm subtitles, 7 mm titles\nSmall letters 7/10 h; thickness of line 1/10 h; space between words 6/10 h\nGuide lines: very thin, 2H, always used\nStrokes: down first, then left to right; round letters in two halves, left before right (Figure 1)\nSpacing: equal white areas, not equal gaps (Figure 2). A, V, T, L stand closer; I, N, H wider\nTitle in the middle: (space - title) ÷ 2",
+   "evaluation": "1. What does single stroke mean?\n2. How high are the small letters if the capitals are 5 mm high?\n3. In which order do you draw the strokes of the letter E?\n4. Why do A and V stand closer together than I and N?\n5. Letters are 7 mm high with 4 mm between the lines. How many lines fit in 62 mm?\n6. A title is 96 mm long, the title block 150 mm. How far from the left side of the block does it start?\nAnswers:\n1. The letter line is only as wide as one stroke of the pencil, without shading.\n2. 5 × 0.7 = 3.5 mm.\n3. The upright, then the top, the middle and the bottom bar.\n4. Their slanting sides leave large white areas; the areas between letters should look equal.\n5. (62 + 4) ÷ 11 = 6 lines.\n6. (150 - 96) ÷ 2 = 27 mm.",
+   "conclusion": "Dictate three numbers: 71, 6.9 and 108. Students write them 5 mm high, exchange papers and read them out at arm's length. Every number misread is written again.",
+   "assignment": "1. Write the complete alphabet in capitals, 7 mm high, upright, between guide lines.\n2. Write the same alphabet once more with a slope of 75° (45° and 60° set squares help: 45 + 30 = 75).\n3. Letter this sentence 5 mm high with good spacing: ALL DIMENSIONS IN MILLIMETRES.\n4. Calculate the small letter height, line thickness and word space for h = 10 mm.\nAnswers:\n4. 7 mm, 1 mm, 6 mm.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Single stroke letters and the order of strokes",
+     "alt": "Three rows between guide lines. L, T, E, H, A and V with numbers for the order of straight strokes; O, C, D, P and R with left stroke before right stroke; the word Plate upright and sloping at 75 degrees, small letters seven tenths of the height."
+    },
+    {
+     "n": 2,
+     "title": "Spacing of letters",
+     "alt": "The word LAVATION twice. Above with equal gaps between the letters: holes appear beside L, A, V and T. Below the letters A, V and T stand closer and the straight letters wider; the word looks even."
+    }
+   ]
+  },
+  {
+   "id": "s1-technical-drawing-1-05",
+   "term": 1,
+   "week": 5,
+   "topic": "Dimensioning",
+   "subtopic": "Rules, common mistakes and placing from datum edges",
+   "minutes": 80,
+   "covers": [],
+   "objectives": "By the end of the lesson, students should be able to:\n1. name the parts of a dimension and state the rules of dimensioning.\n2. find and correct mistakes in a dimensioned drawing.\n3. dimension lengths, holes, arcs and corners from datum edges.\n4. explain why chains of dimensions add up errors.",
+   "materials": "Board instruments, paper, pencils 2H and H, a card plate 90 × 60 mm with two holes.",
+   "previous_knowledge": "Students know the thin continuous line and can letter numerals 3.5 mm high; in JSS 2 they dimensioned a simple plate.",
+   "introduction": "Give two groups the same shape cut from paper and ask each group to write all the sizes that a tinsmith needs, and none that he does not need. Compare: one group has eleven sizes, the other seven. \"Which tinsmith will be faster? Which one can make a mistake?\"",
+   "presentation": "Step 1: Parts of a dimension. The dimension line is thin, runs parallel to the edge and stands about 10 mm away from it. Two extension lines lead from the object; they begin with a small gap of 1 to 2 mm and run 2 mm beyond the dimension line. Slim filled arrowheads about 3 mm long touch the extension lines. The number stands above the line, or in a gap of the line, and is read from the bottom or from the right side of the sheet.\n\nStep 2: Find the mistakes. Draw Figure 1 without the letters. Groups get five minutes to find six faults.\na: \"mm\" is written after a number. We write once on the sheet: ALL DIMENSIONS IN MILLIMETRES.\nb: the length 90 is given twice. If one is changed later, the drawing lies.\nc: a centre line is used as a dimension line. A centre line may only serve as an extension line.\nd: a full hole gets its diameter Ø, not a radius.\ne: the short dimension stands outside the long one, so lines cross.\nf: sizes are missing: the radius of the corner and the place of the large hole.\n\nStep 3: The plate, correct. Draw Figure 2. Left edge and bottom edge are the datum edges: all places are measured from them. Short dimensions stand near the plate, long ones outside. Holes get Ø and a leader that points to the centre. Rounded corners get R. Read all sizes aloud together: 90 × 60; small hole Ø14 at 20 and 20; large hole Ø20 at 60 and 30; corner R15.\nCount: a maker needs 2 + 3 + 3 + 1 = 9 sizes, no more and no less.\nEnd of the first period.\n\nStep 4: The use of datum edges. Think of five holes, each 20 mm from the next, marked one after the other (chain). A worker makes an error of 0.5 mm each time in the same direction. The fifth hole is wrong by 5 × 0.5 = 2.5 mm. When every hole is measured from the same edge, each one is wrong by 0.5 mm at most. So: chain dimensions only where the gap between neighbours matters, parallel dimensions from a datum for accurate work.\n\nStep 5: Special cases on the board. Angle: an arc with arrows and the number of degrees. Small space: arrows from outside, number beside it. Square bar: a small square sign before the number. Equal holes: 4 × Ø8. Symmetry: a centre line and the total size are enough.\n\nStep 6: Practice, 20 minutes. Students draw the plate full size and dimension it. Then a partner covers the drawing and reads only the sizes: can he sketch the plate from them? If yes, the dimensions are complete.\n\nBoard summary:\nParts: dimension line, extension lines, arrowheads, number\nRules: thin lines; first line about 10 mm from the outline; short dimensions inside, long ones outside; no lines crossing\nEvery size once, no size missing, no size that must be worked out\nNo mm after numbers; one note on the sheet\nHole: Ø. Arc and rounded corner: R. Equal holes: 4 × Ø8\nA centre line is never a dimension line\nDatum edge: the edge from which all places are measured. Errors do not add up\nChain of 5 with 0.5 mm error each: 5 × 0.5 = 2.5 mm\nDrawing: the plate with nine sizes (Figure 2)",
+   "evaluation": "1. Name the four parts of a dimension.\n2. What do Ø and R before a number mean?\n3. Why do short dimensions stand nearer to the object than long ones?\n4. What is a datum edge?\n5. Six holes are marked in a chain, each time 0.2 mm too far. How wrong is the sixth?\n6. Look at Figure 2. How far apart are the two hole centres in the direction of the length, and in height?\nAnswers:\n1. Dimension line, extension lines, arrowheads, number.\n2. Diameter; radius.\n3. So that extension lines and dimension lines do not cross.\n4. A straight finished edge from which all positions are measured.\n5. 6 × 0.2 = 1.2 mm.\n6. 60 - 20 = 40 mm; 30 - 20 = 10 mm.",
+   "conclusion": "Point again at Figure 1, letter by letter; the class calls out the rule and not the mistake: \"One size, once!\" \"Diameter for a hole!\"",
+   "assignment": "1. Draw a door plate 120 × 80 mm with four holes Ø8, centres 15 mm from the edges, and dimension it.\n2. Dimension the flanged bush of week 3.\n3. A chain of dimensions reads 25, 30, 18, 27 and the total length is 105. Is there a mistake? Show it.\nAnswers:\n1. Sizes needed: 120, 80, 15 (from both datum edges), distances 90 and 50 to the other holes, 4 × Ø8.\n3. Yes: 25 + 30 + 18 + 27 = 100, not 105.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "A plate dimensioned badly",
+     "alt": "A plate of 90 by 60 with a rounded corner and two holes. Letters a to f stand at six mistakes: millimetres written after a number, the same length given twice, a centre line used as dimension line, a hole given as a radius, a short dimension outside a long one so that lines cross, and missing sizes."
+    },
+    {
+     "n": 2,
+     "title": "The plate dimensioned well",
+     "alt": "The same plate: lengths 20, 60 and 90 below it from the left edge, heights 20, 30 and 60 on the left from the bottom edge, short dimensions inside and long ones outside, holes Ø14 and Ø20, corner R15."
+    }
+   ]
+  },
+  {
+   "id": "s1-technical-drawing-1-06",
+   "term": 1,
+   "week": 6,
+   "topic": "Scales",
+   "subtopic": "Representative fraction and the plain scale",
+   "minutes": 80,
+   "covers": [],
+   "objectives": "By the end of the lesson, students should be able to:\n1. calculate a representative fraction from a drawing and its object.\n2. calculate the length of a scale for a given greatest distance.\n3. construct a plain scale of 1:40 to read metres and decimetres.\n4. take lengths off a plain scale with dividers.",
+   "materials": "Drawing instruments, dividers, strips of stiff paper 180 × 30 mm, tape measure.",
+   "previous_knowledge": "In JSS 3 students calculated drawing lengths and drew a plain scale 1:50. They can divide a line into equal parts.",
+   "introduction": "Show a drawing strip without telling the scale: a line of 117.5 mm with the words \"wall of the shop\". \"How long is the wall? You may not calculate, and you may not ask me.\" Nobody can say. Lay a finished paper scale beside it: 4.7 m can simply be read. \"Today everybody makes such a ruler.\"",
+   "presentation": "Step 1: Representative fraction. RF = length on the drawing ÷ true length, both in the same unit.\nExample 1. A bench 1.2 m long is drawn 30 mm long. 1.2 m = 1200 mm. RF = 30/1200 = 1/40, scale 1:40.\nExample 2. On a town plan 4 cm stand for 1 km. 1 km = 100,000 cm. RF = 4/100,000 = 1/25,000.\nExample 3. A pin 8 mm long is drawn 40 mm long: 40/8 = 5/1, scale 5:1, enlarged.\n\nStep 2: Choosing. Draw Figure 1. A wall of 6 m: 6000 ÷ 20 = 300 mm at 1:20, 6000 ÷ 40 = 150 mm at 1:40, 6000 ÷ 50 = 120 mm at 1:50, 6000 ÷ 100 = 60 mm at 1:100. For A4 (drawing space 267 mm long) 1:20 is too large; 1:40 shows more than 1:50, but 1:50 is easier because 1 m is 20 mm. Common scales are 1:5, 1:10, 1:20, 1:50, 1:100. A scale such as 1:40 needs its own ruler, the plain scale.\n\nStep 3: Calculate the plain scale. It shall be 1:40, read metres and decimetres and go up to 6 m.\nLength = 6000 ÷ 40 = 150 mm.\n1 m = 1000 ÷ 40 = 25 mm.\n1 dm = 100 ÷ 40 = 2.5 mm.\nEnd of the first period.\n\nStep 4: Construct it. Draw Figure 2 step by step; students work along.\n1. Draw a line 150 mm long and divide it into 6 equal parts of 25 mm. (Any length can be divided with a sloping line and parallels.)\n2. Draw a second line 5 mm above it and close the bar.\n3. Divide the first part into 10 equal parts of 2.5 mm.\n4. Write 0 at the end of the first part, not at the beginning. Metres 1, 2, 3, 4, 5 go to the right, decimetres 5 and 10 to the left.\n5. Fill parts in turn, so that the eye finds them, and letter PLAIN SCALE 1:40.\n\nStep 5: Reading and setting. For 4.7 m put one point of the dividers on 4 and the other on the seventh small line left of zero. Check: 4.7 m = 4700 mm; 4700 ÷ 40 = 117.5 mm. The zero stands inside so that metres and decimetres can be taken in one move.\nStudents set 2.3 m, 5.9 m and 0.8 m; partners check with a ruler: 57.5 mm, 147.5 mm, 20 mm.\n\nStep 6: Use it. Cut out the paper scale and measure a wall plan that you have drawn at 1:40: a rectangle of 95 × 72.5 mm. Read: 3.8 m × 2.9 m. Check: 95 × 40 = 3800 mm.\n\nBoard summary:\nRF = length on the drawing ÷ true length (same unit)\n1.2 m drawn as 30 mm: 30/1200 = 1/40, scale 1:40\nLength of a scale = greatest true length × RF\nPlain scale: reads two units next to each other, such as metres and decimetres\nPlain scale 1:40 up to 6 m: length 6000 ÷ 40 = 150 mm; 1 m = 25 mm; 1 dm = 2.5 mm\nZero stands after the first part: metres to the right, decimetres to the left\n4.7 m = from 4 on the right to 7 on the left = 117.5 mm (Figure 2)",
+   "evaluation": "1. What is a representative fraction?\n2. A gate 3 m wide is drawn 60 mm wide. Find the scale.\n3. How long must a plain scale 1:20 be to read up to 3 m?\n4. Why does the zero not stand at the left end of a plain scale?\n5. How long is 3.6 m on the scale 1:40?\n6. On a map 1:25,000 two villages are 70 mm apart. How many kilometres is that?\nAnswers:\n1. The ratio of a length on the drawing to the true length, written as a fraction, in the same unit.\n2. 60/3000 = 1/50, scale 1:50.\n3. 3000 ÷ 20 = 150 mm.\n4. So that whole units and small parts can be taken with the dividers in one move.\n5. 3600 ÷ 40 = 90 mm.\n6. 70 × 25,000 = 1,750,000 mm = 1.75 km.",
+   "conclusion": "Return to the strip of the opening. Everybody lays his or her own paper scale on the 117.5 mm line and calls out the length of the shop wall.",
+   "assignment": "1. Construct a plain scale 1:20 to read metres and decimetres up to 3 m. Mark 2.4 m on it.\n2. Measure one room at home. Draw its floor plan at 1:40 with your paper scale.\n3. A drawing shows 5 cm for 2 m. Find the scale.\nAnswers:\n1. Length 150 mm; 1 m = 50 mm; 1 dm = 5 mm; 2.4 m = 120 mm.\n3. 50/2000 = 1/40, scale 1:40.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "A wall of 6 m at four scales",
+     "alt": "Four bars: at 1 to 20 the wall is 300 mm long, at 1 to 40 150 mm, at 1 to 50 120 mm and at 1 to 100 60 mm."
+    },
+    {
+     "n": 2,
+     "title": "A plain scale to read metres and decimetres",
+     "alt": "A bar of 150 mm in six equal parts of 1 metre. The first part is divided into ten decimetres; the zero stands after it, metres count to the right, decimetres to the left. A red arrow from 4 m to 7 dm shows 4.7 m."
+    }
+   ]
+  },
+  {
+   "id": "s1-technical-drawing-1-07",
+   "term": 1,
+   "week": 7,
+   "topic": "Scales",
+   "subtopic": "The diagonal scale",
+   "minutes": 80,
+   "covers": [],
+   "objectives": "By the end of the lesson, students should be able to:\n1. explain how a diagonal divides a very small length into ten equal parts.\n2. calculate the measures of a diagonal scale.\n3. construct a diagonal scale 1:25 to read metres, decimetres and centimetres.\n4. set and read lengths of three units on it.",
+   "materials": "Drawing instruments, sharp 2H pencil, dividers, A4 paper; a sheet of ruled paper with ten equal spaces for the demonstration.",
+   "previous_knowledge": "Students can construct a plain scale and know that similar triangles have sides in equal ratio.",
+   "introduction": "\"Divide this line into ten equal parts.\" You draw a line 4 mm long on the board. The class protests: the chalk alone is as thick as one part. \"I can do it with one single slanting line.\" Rule ten equal spaces on the board and draw one diagonal through them. Who sees the ten parts?",
+   "presentation": "Step 1: The trick. Draw Figure 1. AB is the small length, enlarged here. Above it stand ten equal rows. The diagonal goes from the top corner on the left to B. In row 3 it has moved 3/10 of the way, in row 7 it has moved 7/10. The reason: the small triangle in the corner and the big one have the same angles, so their sides are in the same ratio.\nIf AB is 4 mm long, row 3 gives 4 × 0.3 = 1.2 mm and row 7 gives 4 × 0.7 = 2.8 mm. We never divide 4 mm by hand; the rows do it for us.\n\nStep 2: The use of the diagonal scale. A plain scale reads two units, for example metres and decimetres. A diagonal scale reads three: metres, decimetres and centimetres. It is needed for plans of rooms and for maps, and it is printed on some rulers.\n\nStep 3: Calculate. Scale 1:25, to read up to 5 m, down to 1 cm.\nLength = 5000 ÷ 25 = 200 mm.\n1 m = 1000 ÷ 25 = 40 mm. 1 dm = 100 ÷ 25 = 4 mm. 1 cm = 10 ÷ 25 = 0.4 mm, too small to draw; the diagonals will show it.\nEnd of the first period.\n\nStep 4: Construct. Draw Figure 2 with the class.\n1. Draw a line 200 mm long and divide it into five parts of 40 mm.\n2. Rule ten equal rows above it, each 5 mm high, total height 50 mm.\n3. Raise uprights at the five divisions. Number them from the second one: 0, 1, 2, 3, 4.\n4. Divide the first part, left of zero, into ten parts of 4 mm at the bottom and also at the top.\n5. Join the first mark at the bottom (zero) to the next mark at the top (1), then 1 to 2, 2 to 3, and so on. All these lines are parallel.\n6. Number the rows 0 to 10 at the side. Letter: DIAGONAL SCALE 1:25.\n\nStep 5: Read 3.47 m. Metres: upright 3. Decimetres: slanting line 4. Centimetres: go up to row 7. Put one point of the dividers in row 7 on the upright 3, the other in the same row on slanting line 4. Rule: both points always stand in the same row.\nCheck: 3470 ÷ 25 = 138.8 mm. Measure it: between 138 and 139 mm.\nStudents set 2.36 m, 4.05 m and 0.82 m. Lengths to check: 94.4 mm, 162 mm, 32.8 mm.\n\nStep 6: Turn it round. You draw a line of 110 mm on the board sheet. What is it in reality? 110 × 25 = 2750 mm = 2.75 m. Students take the line between the dividers and slide it from row to row until both points meet a line. They find: 2 m, 7 dm, row 5.\n\nBoard summary:\nDiagonal scale: reads three units, such as metres, decimetres and centimetres\nPrinciple (Figure 1): in row n of ten the diagonal cuts off n/10 of the small length\nScale 1:25 up to 5 m: length 5000 ÷ 25 = 200 mm; 1 m = 40 mm; 1 dm = 4 mm; ten rows for the centimetres\nBottom mark 0 is joined to top mark 1, 1 to 2, and so on\nReading 3.47 m: upright 3, slanting line 4, row 7 (Figure 2)\nBoth points of the dividers stand in the same row\nCheck: 3470 ÷ 25 = 138.8 mm",
+   "evaluation": "1. How many units does a diagonal scale read?\n2. The small length is 5 mm. What length is cut off in row 6 of ten?\n3. How long is 4.32 m on the scale 1:25?\n4. In which row and between which lines do you set 1.58 m?\n5. Why must both points of the dividers stand in the same row?\n6. A line of 65 mm is drawn at 1:25. What is its true length?\nAnswers:\n1. Three.\n2. 5 × 0.6 = 3 mm.\n3. 4320 ÷ 25 = 172.8 mm.\n4. Row 8, from upright 1 to slanting line 5.\n5. Every row stands for another number of centimetres; the slanting line has moved on in each row.\n6. 65 × 25 = 1625 mm = 1.625 m, about 1.63 m.",
+   "conclusion": "Quick duel: two students at the board figure; you call a length, they point to the row, the upright and the slanting line. The faster right answer stays.",
+   "assignment": "1. Construct a diagonal scale 1:50 to read metres, decimetres and centimetres up to 8 m. Mark 6.38 m.\n2. Set 3.04 m and 0.67 m on your scale 1:25 and write down the measured lengths in millimetres.\n3. Explain Figure 1 in five sentences to a student who was absent.\nAnswers:\n1. Length 8000 ÷ 50 = 160 mm; 1 m = 20 mm; 1 dm = 2 mm; 6.38 m = 127.6 mm.\n2. 121.6 mm and 26.8 mm.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "How a diagonal divides a small length into ten",
+     "alt": "A rectangle with ten equal rows and one diagonal. In row 3 the piece from the upright side to the diagonal is three tenths of the base AB, in row 7 seven tenths."
+    },
+    {
+     "n": 2,
+     "title": "A diagonal scale 1:25 with 3.47 m marked",
+     "alt": "A scale 200 mm long for 5 metres with ten rows. Metres are read to the right of zero, decimetres to the left, centimetres in the rows. The red line in row 7 runs from 3 m to the slanting line of 4 decimetres: 3.47 m."
+    }
+   ]
+  },
+  {
+   "id": "s1-technical-drawing-1-08",
+   "term": 1,
+   "week": 8,
+   "topic": "Lines and Angles",
+   "subtopic": "Copying, trisecting and bisecting in difficult places",
+   "minutes": 80,
+   "covers": [],
+   "objectives": "By the end of the lesson, students should be able to:\n1. copy a given angle with ruler and compasses.\n2. erect a perpendicular at the end of a line.\n3. divide a right angle into three equal parts.\n4. bisect an angle whose vertex lies off the paper.",
+   "materials": "Compasses, straight edge, set squares, protractor for checking only, sharp 2H pencil, board compasses with chalk.",
+   "previous_knowledge": "In JSS 2 students bisected lines and angles, drew perpendiculars and parallels and constructed 60°, 90° and 75°.",
+   "introduction": "Five-minute start: \"Without a protractor, construct 45° and 75°.\" While they work, write the question of the day: \"What will you do if the line ends at the edge of the paper, or if the corner of the angle lies somewhere under your neighbour's desk?\"",
+   "presentation": "Step 1: Construction and measuring. In a construction only straight edge and compasses are used, and all construction arcs stay visible, thin and sharp. They are the proof. The protractor comes at the end, as judge.\n\nStep 2: Copy an angle. Draw Figure 1.\n1. An arc about B with any radius cuts the two arms in P and Q.\n2. Draw a new line from E. The same radius about E gives S on the line and a long arc.\n3. Take PQ between the compasses. An arc about S with this radius cuts the long arc in T.\n4. Join ET. Triangles BPQ and EST have three equal sides, so the angles are equal.\nEvery student draws an angle of his own, copies it and checks it with the protractor.\n\nStep 3: Right angle at the end of a line. Draw the left part of Figure 2. The line AB cannot be made longer beyond A, so the usual method has no room.\n1. Choose any point O above the line, not straight above A.\n2. The circle about O through A cuts the line again in B.\n3. Draw BO and lengthen it to meet the circle at C. BC is a diameter.\n4. CA stands at 90° to AB, because the angle in a semicircle is a right angle.\nEnd of the first period.\n\nStep 4: Trisect a right angle. Draw the right part of Figure 2.\n1. An arc about O cuts the arms in P and Q.\n2. With the same radius, an arc about P gives S and an arc about Q gives R.\n3. OR and OS divide 90° into three times 30°.\nReason: P, S and O form a triangle with equal sides, so angle POS is 60° and 90 - 60 = 30. Warn the class: this trick works for the right angle; there is no ruler and compasses method for every angle.\nFrom these pieces come many angles by halving: 15°, 22.5° (half of 45°), 37.5° (half of 75°), 105° = 60° + 45°.\n\nStep 5: The vertex off the paper. Draw Figure 3. Two lines run together but do not meet on the sheet.\n1. Draw a parallel to each line on its inner side at the same distance, here 20 mm. The distance is chosen so large that the parallels meet on the paper, at V.\n2. Bisect the angle at V.\n3. This bisector is also the bisector of the first angle, for every point on it has the same distance from both lines.\nTwo set squares slide quickly along each other for the parallels.\n\nStep 6: Practice. Each student does Step 5 with two lines of his or her own and tests the result: from any point on the bisector the shortest distances to both given lines must be equal within 1 mm.\n\nBoard summary:\nConstruction: straight edge and compasses only; thin arcs stay visible\nCopy an angle: arc about B gives P, Q; same arc about E gives S; carry PQ from S to T; join ET (Figure 1)\n90° at the end A: circle about O through A cuts the line in B; diameter from B gives C; CA ⟂ AB\n90° in three parts: same radius from P and Q gives S and R; each part is 30° (Figure 2)\nVertex off the paper: parallels at equal distance on the inside meet at V; bisect the angle at V (Figure 3)\nUseful angles: 15 = half of 30; 22.5 = half of 45; 105 = 60 + 45",
+   "evaluation": "1. Which two tools may be used in a geometric construction?\n2. When you copy an angle, which distance do you carry with the compasses in the last step?\n3. Why is the angle at A in Figure 2 a right angle?\n4. Into which angles do OR and OS divide the right angle?\n5. How do you construct 22.5°?\n6. What is special about every point on the bisector of an angle?\nAnswers:\n1. Straight edge and compasses.\n2. The distance PQ between the two cuts on the arms.\n3. It is an angle in a semicircle; BC is a diameter.\n4. Three angles of 30°.\n5. Construct 90°, bisect it (45°), and bisect one half again.\n6. It has the same distance from both arms.",
+   "conclusion": "Four students each explain one construction with chalk in one minute, without a word written on the board; the class names the method.",
+   "assignment": "1. Construct a right angle at the end of a line of 80 mm and divide it into three equal parts.\n2. Construct 105° and 37.5°. Check with a protractor.\n3. Draw two lines that would meet about 5 cm beyond the paper and bisect their angle.\nAnswers:\n2. 105 = 60 + 45; 37.5 is half of 75.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Copying an angle with compasses",
+     "alt": "Two pictures. 1: an arc about B cuts the arms in P and Q. 2: the same arc about E cuts the new line in S; the distance PQ, carried from S, cuts the arc in T; ET is the second arm."
+    },
+    {
+     "n": 2,
+     "title": "A right angle at the end of a line, and a right angle in three equal parts",
+     "alt": "1: a circle about O through A cuts the line in B; the diameter from B gives C; CA is at right angles to AB. 2: an arc about O gives P and Q; the same radius from P gives S and from Q gives R; OR and OS divide the right angle into three angles of 30 degrees."
+    },
+    {
+     "n": 3,
+     "title": "Bisecting an angle whose vertex lies off the paper",
+     "alt": "Two given lines run together but meet beyond the edge of the paper. Two thin lines parallel to them, 20 mm inside, meet at V on the paper. The bisector of the angle at V, drawn in red, also bisects the angle of the given lines."
+    }
+   ]
+  },
+  {
+   "id": "s1-technical-drawing-1-09",
+   "term": 1,
+   "week": 9,
+   "topic": "Triangles",
+   "subtopic": "Construction from altitude, vertical angle and hypotenuse",
+   "minutes": 80,
+   "covers": [],
+   "objectives": "By the end of the lesson, students should be able to:\n1. construct a triangle from its altitude and two base angles.\n2. construct a triangle from its base, vertical angle and altitude.\n3. construct a right-angled triangle from its hypotenuse and one side.\n4. check results by calculation.",
+   "materials": "Drawing instruments; three sticks or strips of card; a strip of card with a corner of 50° cut from it.",
+   "previous_knowledge": "Students can copy angles and draw perpendiculars. They know the triangles from three sides (JSS 2) and that angles of a triangle add up to 180°.",
+   "introduction": "A roofer says: \"The roof is 5 m high. One side rises at 60°, the other at 45°. How wide is the house?\" Nobody gave him the base. In JSS 2 you always got a base. Ask who can start at the top instead of at the bottom.",
+   "presentation": "Step 1: Words. The altitude is the shortest distance from a corner to the opposite side. The vertical angle is the angle opposite the base. The hypotenuse is the longest side of a right-angled triangle, opposite the right angle. Before every construction make a rough sketch by hand and mark on it what is given. The sketch tells you where to begin.\n\nStep 2: Altitude and base angles. Given: altitude 50 mm, base angles 60° and 45°. Draw Figure 1.\n1. Draw a base line of any length and a parallel to it 50 mm above.\n2. Choose C on the upper line and draw the altitude CD.\n3. At C the angle between the altitude and the side is 90 - 60 = 30° on the left and 90 - 45 = 45° on the right. Set these off; the sides reach the base line at A and B.\n4. Measure: AB is about 79 mm.\nCheck: AD = 50 ÷ tan 60°, about 28.9 mm; DB = 50 mm; together 78.9 mm. The roofer's house, at 1:100, is about 7.9 m wide.\n\nStep 3: Hypotenuse and one side. Given: hypotenuse 75 mm, side 45 mm. Draw Figure 2.\n1. Draw AB = 75 mm and bisect it at O.\n2. Draw the semicircle about O through A and B. Every point on it sees AB under a right angle.\n3. An arc of 45 mm about A cuts it at C. Join AC and BC.\nCheck with Pythagoras: 75 × 75 = 5625; 45 × 45 = 2025; 5625 - 2025 = 3600; √3600 = 60. BC is 60 mm.\nEnd of the first period.\n\nStep 4: A new idea. Pin two needles 60 mm apart on a board (or hold two pencils) and slide the card corner of 50° between them. The corner travels on an arc of a circle. So all points that see the base under the same angle lie on one arc.\n\nStep 5: Base, vertical angle and altitude. Given: AB = 60 mm, vertical angle 50°, altitude 60 mm. Draw Figure 3.\n1. Draw AB. At A and at B set off an angle of 90 - 50 = 40° upwards. The two lines meet at O.\n2. Draw the arc about O through A and B. The vertex lies on it.\n3. Draw a parallel to AB, 60 mm above. It cuts the arc at C and C₁.\n4. Join C to A and B. Triangle ABC₁ is the mirror image, so it is not a new solution.\nMeasure the angle at C: 50°. AC is about 77 mm, BC about 61 mm.\nWhy 40°? The angle AOB at the centre is twice the angle at C, 100°. The triangle AOB has two equal sides, so each base angle is (180 - 100) ÷ 2 = 40°.\n\nStep 6: A case without an answer. Ask: \"What if the altitude were 70 mm?\" The highest point of the arc is only about 64 mm above AB; the parallel misses the arc. No such triangle exists. A good draughtsperson says so.\n\nBoard summary:\nFirst a rough sketch with the given parts\nAltitude and base angles: two parallels at the altitude; at C angles 90 - 60 = 30° and 90 - 45 = 45° (Figure 1)\nBase, vertical angle v and altitude: at A and B set off 90 - v; the lines meet at O; arc about O; parallel at the altitude cuts it at C (Figure 3)\nHypotenuse and a side: semicircle on the hypotenuse, arc with the side (Figure 2)\nCheck: 75² - 45² = 5625 - 2025 = 3600, √3600 = 60 mm\nAll points that see a line under the same angle lie on an arc of a circle",
+   "evaluation": "1. What is the altitude of a triangle?\n2. A triangle has a base angle of 70°. Which angle does the altitude make with that side at the top?\n3. The vertical angle is 65°. Which angle do you set off at the ends of the base to find O?\n4. Construct a right-angled triangle with hypotenuse 65 mm and one side 25 mm. Measure the third side.\n5. Why does the construction of Step 5 give two points, C and C₁?\n6. Two students get different base lengths in Step 2. Give one likely mistake.\nAnswers:\n1. The shortest (perpendicular) distance from a corner to the opposite side.\n2. 90 - 70 = 20°.\n3. 90 - 65 = 25°.\n4. 60 mm, because 65² - 25² = 4225 - 625 = 3600.\n5. The parallel cuts the arc twice; the second triangle is the mirror image.\n6. For example: angles set off from the base line instead of the altitude, or the parallel is not exactly 50 mm away.",
+   "conclusion": "Call out givens; students answer only \"sketch, semicircle\", \"sketch, parallels\" or \"sketch, arc\": hypotenuse 80 and side 48; altitude 40 and angles 50° and 70°; base 70, vertical angle 45°, altitude 60.",
+   "assignment": "1. Construct a triangle with altitude 45 mm and base angles 75° and 60°. Measure the base.\n2. Construct a triangle with base 70 mm, vertical angle 60° and altitude 50 mm. Measure the sides.\n3. A ladder 5 m long stands 3 m from a wall. Draw it at 1:50 with the semicircle method and find how high it reaches.\nAnswers:\n1. About 38 mm (12.1 + 26.0).\n2. About 80 mm and 51 mm.\n3. 4 m (80 mm on the drawing).",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Triangle from its altitude and two base angles",
+     "alt": "Two parallel lines 50 mm apart. The altitude CD of 50 mm, the angle of 60 degrees at A and of 45 degrees at B; the base comes out as about 79 mm."
+    },
+    {
+     "n": 2,
+     "title": "Right-angled triangle from hypotenuse and one side",
+     "alt": "A semicircle on AB, 75 mm. An arc of 45 mm about A cuts it in C. The angle at C is a right angle; BC measures 60 mm."
+    },
+    {
+     "n": 3,
+     "title": "Triangle from base, vertical angle and altitude",
+     "alt": "Base AB 60 mm. Lines at 40 degrees from A and B meet at O; the arc about O through A and B holds every point with an angle of 50 degrees. The parallel 60 mm above the base cuts the arc in C and C1. Triangle ABC is shaded."
+    }
+   ]
+  },
+  {
+   "id": "s1-technical-drawing-1-10",
+   "term": 1,
+   "week": 10,
+   "topic": "Quadrilaterals",
+   "subtopic": "Constructions from diagonals and from four sides",
+   "minutes": 80,
+   "covers": [],
+   "objectives": "By the end of the lesson, students should be able to:\n1. construct a square from its diagonal and a rectangle from its diagonal and one side.\n2. construct a trapezium from its four sides.\n3. construct a quadrilateral from four sides and one angle.\n4. explain why four sides alone do not fix a quadrilateral.",
+   "materials": "Drawing instruments; four strips of card joined with paper pins at the corners (sides 7, 5, 4.5 and 5.5 cm).",
+   "previous_knowledge": "Students know the six special quadrilaterals and can construct triangles from three sides and from the hypotenuse.",
+   "introduction": "Hold up the frame of four strips. Push one corner: the shape changes from fat to flat, yet no strip got longer. Push a triangle of three strips: it stays. \"How many facts fix a triangle? Three. How many fix this wobbling frame?\" Let them guess, then lock the frame with a fifth strip: five.",
+   "presentation": "Step 1: Diagonals. Revise with quick sketches. Square: diagonals equal, they halve each other at 90°. Rectangle: equal, they halve each other, not at 90°. Rhombus: not equal, halve each other at 90°. Whoever knows the diagonals can start from the inside.\n\nStep 2: Square, diagonal 60 mm. Draw the left part of Figure 1.\n1. Draw AC = 60 mm and its perpendicular bisector; they cross at O.\n2. The circle about O with radius 30 mm cuts the bisector at B and D.\n3. Join A, B, C, D.\nCheck: side = √(30² + 30²) = √1800, about 42.4 mm.\n\nStep 3: Rectangle, diagonal 70 mm, one side 56 mm. Draw the right part of Figure 1.\n1. Draw EG = 70 mm, find its middle O and draw the circle with radius 35 mm.\n2. An arc of 56 mm about E gives H above; an arc of 56 mm about G gives F below.\n3. Join E, F, G, H. All four corners are angles in a semicircle, so they are right angles.\nCheck: 70 × 70 - 56 × 56 = 4900 - 3136 = 1764; √1764 = 42 mm. Measure the other side.\nEnd of the first period.\n\nStep 4: Trapezium from four sides. Given: parallel sides AB = 80 mm and CD = 45 mm, the other sides BC = 40 mm and AD = 38 mm. Draw Figure 2.\nThe trick: push side AD to the right by 45 mm. It lands on a point E of AB, and a triangle remains.\n1. On AB = 80 mm mark AE = 45 mm. Rest EB = 80 - 45 = 35 mm.\n2. Construct triangle EBC with EC = 38 mm and BC = 40 mm.\n3. An arc of 45 mm about C and an arc of 38 mm about A meet at D. Join D to A and C.\nAECD is a parallelogram, so CD is parallel to AB. Check the parallel with T-square or set squares. Its distance from AB measures about 35 mm.\n\nStep 5: Four sides and one angle. Given: AB = 70, BC = 50, CD = 45, DA = 55 mm and angle A = 75°. Draw Figure 3.\n1. Draw AB and set off 75° at A. Mark D at 55 mm.\n2. An arc of 45 mm about D and an arc of 50 mm about B meet at C.\nTwo crossings are possible; take the one away from A. Check: the diagonal AC measures about 77 mm.\nTake the strip frame again: only when the angle at A is held fixed does the frame stand still. Four sides and one more fact make five.\n\nStep 6: Practice. Groups choose: fast ones construct a rhombus with diagonals 80 and 60 mm and calculate the side: √(40² + 30²) = √2500 = 50 mm. Others repeat the trapezium with their own numbers. Which four lengths fail? If EC + BC is not longer than EB, the triangle does not close.\n\nBoard summary:\nFive facts fix a quadrilateral; four sides alone do not\nSquare from its diagonal: perpendicular bisector and circle about O (Figure 1)\nRectangle from diagonal and side: circle on the diagonal, arcs of the side from both ends\n70² - 56² = 1764, √1764 = 42 mm\nTrapezium from four sides: AE = CD; triangle EBC first; then D with two arcs (Figure 2)\nFour sides and one angle: angle, D on the arm, then arcs from D and B (Figure 3)\nRhombus from diagonals 80 and 60: side = √(40² + 30²) = 50 mm\nAlways check one length that was not given",
+   "evaluation": "1. How many facts fix a triangle, and how many a quadrilateral?\n2. Which quadrilaterals have equal diagonals?\n3. The diagonal of a square is 80 mm. How long is the radius of the circle, and about how long is the side?\n4. A rectangle has a diagonal of 65 mm and a side of 60 mm. Find the other side.\n5. A trapezium has parallel sides of 90 and 50 mm. How long is EB, the base of the triangle that you draw first?\n6. Why are the corners of the rectangle in Figure 1 right angles?\nAnswers:\n1. Three; five.\n2. Square and rectangle.\n3. 40 mm; √3200, about 56.6 mm.\n4. 65² - 60² = 4225 - 3600 = 625; √625 = 25 mm.\n5. 90 - 50 = 40 mm.\n6. They are angles in a semicircle.",
+   "conclusion": "Ask three students to lock the wobbling frame in three ways: with a diagonal, with a fixed angle, with a second fixed length between two sides. Each time: \"This is the fifth fact.\"",
+   "assignment": "1. Construct a rhombus with diagonals 70 and 50 mm. Measure the side.\n2. Construct a trapezium with parallel sides 75 and 40 mm, the other sides 42 and 36 mm.\n3. Construct a quadrilateral with AB = 60, BC = 45, CD = 50, DA = 40 mm and angle A = 80°. Measure the diagonal BD.\nAnswers:\n1. √(35² + 25²) = √1850, about 43 mm.\n2. Begin with a triangle of sides 35, 42 and 36 mm.\n3. About 66 mm.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "A square and a rectangle from their diagonals",
+     "alt": "1: on the diagonal AC of 60 mm a circle and the perpendicular bisector give B and D; ABCD is a square with sides of about 42.4 mm. 2: a circle on the diagonal EG of 70 mm; arcs of 56 mm from E and G give H and F of the rectangle."
+    },
+    {
+     "n": 2,
+     "title": "Trapezium from its four sides",
+     "alt": "1: on AB, 80 mm long, AE is 45 mm. Over the rest EB, 35 mm, stands a triangle with sides 38 and 40 mm; its top is C. 2: arcs of 45 mm from C and 38 mm from A meet at D; ABCD is the trapezium."
+    },
+    {
+     "n": 3,
+     "title": "Quadrilateral from four sides and one angle",
+     "alt": "Quadrilateral ABCD with AB 70, BC 50, CD 45 and DA 55 mm and an angle of 75 degrees at A. Arcs from B and D cross at C. The broken diagonal AC is used as a check."
+    }
+   ]
+  },
+  {
+   "id": "s1-technical-drawing-2-01",
+   "term": 2,
+   "week": 1,
+   "topic": "Polygons",
+   "subtopic": "Regular polygons on a given side",
+   "minutes": 80,
+   "covers": [],
+   "objectives": "By the end of the lesson, students should be able to:\n1. calculate the interior angle of a regular polygon.\n2. construct a regular pentagon on a given side with compasses.\n3. construct a regular heptagon on a given side with a divided semicircle.\n4. construct a regular octagon with the 45° set square.",
+   "materials": "Drawing instruments, protractor for checking, a bolt with a six-sided head, tiles or card cut as regular polygons.",
+   "previous_knowledge": "In JSS 2 students drew a hexagon, an octagon and a pentagon inside a circle.",
+   "introduction": "Lay three equal squares round one point: a gap stays. Four squares close it. Now try with regular pentagons of card: three leave a slit, a fourth does not fit in. \"Every regular polygon has its own angle. If a carpenter gives you only the length of one side, can you still find that angle?\"",
+   "presentation": "Step 1: The angle. A regular polygon has equal sides and equal angles. Walk along its sides: at every corner you turn by the exterior angle, and after n corners you have turned 360° once.\nExterior angle = 360 ÷ n. Interior angle = 180 - exterior angle.\nPentagon: 360 ÷ 5 = 72, 180 - 72 = 108°. Hexagon: 60 and 120°. Octagon: 360 ÷ 8 = 45, 180 - 45 = 135°. Heptagon: 360 ÷ 7 is about 51.4, so 128.6°. That last angle cannot be set with set squares, so we need a trick.\n\nStep 2: Pentagon on AB = 40 mm. Draw Figure 1, first part.\n1. Draw AB. Erect BF at 90° to it, BF = AB.\n2. Bisect AB at M. The arc about M through F cuts AB produced at E.\n3. AE is the diagonal of the pentagon. Measure it: about 65 mm (64.7).\nSecond part:\n4. Arcs with radius AE from A and from B meet at D, the top.\n5. Arcs with radius AB from A, B and D give G and C. Join A, B, C, D, G.\nCheck with the protractor: 108° at every corner. The construction is exact; a wrong angle shows careless arcs.\nEnd of the first period.\n\nStep 3: Octagon on AB = 25 mm. Interior angle 135° = 90° + 45°. Draw Figure 2.\nAt A and B draw lines at 45° outwards, each 25 mm long; from their ends uprights of 25 mm; again 45° inwards, 25 mm; close the top. The set square does all the work.\n\nStep 4: Heptagon on AB = 34 mm. Draw Figure 3.\n1. Lengthen AB to the left. Draw the semicircle about A with radius AB.\n2. Divide the semicircle into as many parts as the polygon has sides: 7. Use the dividers and try, or the protractor: 180 ÷ 7 is about 25.7°.\n3. Count from the far left end: 1, 2. Point 2 is always the next corner, whatever the number of sides.\nWhy? The angle between the lengthened line and A2 is 2 × 180 ÷ 7 = 360 ÷ 7: the exterior angle.\n4. The perpendicular bisectors of AB and of A2 meet at O.\n5. Draw the circle about O through A and step AB round it. It must close after seven steps. If it does not, the division of the semicircle was not even; correct point 2, not the last side.\n\nStep 5: Compare. Three groups each draw one polygon with a side of 30 mm and exchange. The judge measures only two things: are all sides 30 mm, and does the last side close?\n\nBoard summary:\nExterior angle = 360° ÷ n; interior angle = 180° - exterior angle\nPentagon 108°, hexagon 120°, heptagon about 128.6°, octagon 135°\nPentagon on AB: BF upright = AB; arc about the middle M through F gives E; AE is the diagonal; arcs with AE and AB (Figure 1)\nAny polygon on AB: semicircle about A, divided into n equal parts; A2 is the next side; bisectors of AB and A2 meet at O; circle and stepping (Figure 3)\nOctagon on AB: 45° set square, eight equal sides (Figure 2)\nCheck: the last side must close and equal AB",
+   "evaluation": "1. Calculate the interior angle of a regular polygon with 9 sides.\n2. In the pentagon construction, which line of the polygon has the length AE?\n3. Into how many parts do you divide the semicircle for a polygon with 10 sides?\n4. Which point of the semicircle is always joined to A?\n5. Which set square is used for the octagon, and why?\n6. A polygon has an interior angle of 150°. How many sides has it?\nAnswers:\n1. 360 ÷ 9 = 40; 180 - 40 = 140°.\n2. The diagonal.\n3. 10.\n4. Point 2, counted from the end away from B.\n5. The 45° set square, because the exterior angle is 360 ÷ 8 = 45°.\n6. 180 - 150 = 30; 360 ÷ 30 = 12 sides.",
+   "conclusion": "Return to the card pentagons: 3 × 108 = 324°, so a slit of 36° stays. Ask which regular polygons close round a point: triangle, square and hexagon, because 60, 90 and 120 divide 360 evenly.",
+   "assignment": "1. Construct a regular pentagon with a side of 35 mm. Measure its diagonal.\n2. Construct a regular nonagon (9 sides) with a side of 25 mm by the semicircle method.\n3. Construct a regular octagon with a side of 30 mm. Measure the distance between two opposite sides.\nAnswers:\n1. About 57 mm.\n3. About 72 mm.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Regular pentagon on a given side",
+     "alt": "1: FB is upright on AB and as long as AB; the arc about the middle M through F cuts AB produced in E. 2: arcs with radius AE from A and B meet in D; arcs with radius AB give C and G. The pentagon has sides of 40 mm."
+    },
+    {
+     "n": 2,
+     "title": "Regular octagon on a given side with the 45° set square",
+     "alt": "On AB, 25 mm, lines at 45 degrees go out to both sides, each 25 mm long. Then come upright sides, sloping sides and the top. Broken lines show the upright and level guide lines."
+    },
+    {
+     "n": 3,
+     "title": "Regular heptagon on a given side",
+     "alt": "A semicircle about A with radius AB is divided into seven equal parts. The line from A to point 2 is the next side. The bisectors of AB and A2 meet at O; the circle about O passes through all seven corners."
+    }
+   ]
+  },
+  {
+   "id": "s1-technical-drawing-2-02",
+   "term": 2,
+   "week": 2,
+   "topic": "Polygons",
+   "subtopic": "Polygons in and round a circle, and the general method",
+   "minutes": 80,
+   "covers": [],
+   "objectives": "By the end of the lesson, students should be able to:\n1. construct hexagons from the distance across corners and across flats.\n2. construct a regular octagon in a given square.\n3. use the general method for a polygon in a given circle.\n4. test how exact the general method is.",
+   "materials": "Drawing instruments; a nut and a spanner, or a drawing of them; card square 60 × 60 mm and scissors.",
+   "previous_knowledge": "Students can construct polygons on a given side and know that the radius fits six times into a circle.",
+   "introduction": "Hold a nut and a spanner. \"The spanner says 24. Which distance on the nut is 24 mm: from corner to corner or from side to side?\" Try it: the jaws hold the flat sides. \"If the draughtsman takes the wrong distance, no spanner in the shop will fit.\"",
+   "presentation": "Step 1: Two hexagons. Draw Figure 1.\nAcross corners 64 mm: draw a circle of radius 32 mm; step the radius round it and join the points.\nAcross flats 50 mm: draw a circle of diameter 50 mm; draw two upright tangents with the set square and four sloping tangents with the 60° set square on the T-square. The hexagon lies round the circle.\nThe two distances belong together: across corners = across flats ÷ cos 30°. 50 ÷ 0.866 is about 57.7 mm. Let students measure this in their drawing. For the spanner of 24 mm: 24 ÷ 0.866 is about 27.7 mm.\n\nStep 2: Octagon in a square of 60 mm. Draw Figure 2.\n1. Draw the square ABCD and both diagonals; they meet at O.\n2. Draw an arc about each corner through O. The radius is half the diagonal, about 42.4 mm. Each arc cuts two sides.\n3. Join the eight points in order.\nCheck: 60 - 42.4 = 17.6 mm stay at each corner; one side is 60 - 2 × 17.6 = 24.8 mm. Measure two neighbouring sides: they must be equal. A carpenter uses this to turn a square post into an eight-sided one. Students may cut it from card.\nEnd of the first period.\n\nStep 3: The general method. Draw Figure 3. Wanted: a regular heptagon in a circle of 70 mm diameter.\n1. Draw the diameter AB and divide it into 7 equal parts (sloping line and parallels). Number from A.\n2. Arcs of radius AB from A and from B meet at P.\n3. The line from P through mark 2 is lengthened to cut the circle on the far side at C.\n4. AC is one side. Step it round the circle.\nIt is always mark 2, whatever the number of sides.\n\nStep 4: Testing the method. Be honest with the class: this method is exact for 3, 4 and 6 sides only. For the others it is a very good approximation. For 7 sides the angle at the centre comes out as 51.5° instead of 51.4°, and after six steps the last side is about 0.3 mm too short, less than the thickness of a blunt pencil line. For 12 sides the angle is 30.5° instead of 30°, and stepping it round leaves an error of about 3 mm. So: up to about eight sides use it; for more sides divide the angle of 360° or bisect a simpler polygon.\n\nStep 5: Choose the method. Give cases and let groups answer with method and reason:\nbolt head 30 mm across flats (circle of 30 mm, tangents with 60°);\ntable top with eight sides from a square board (arcs from the corners);\nclock face with 12 marks (step the radius from two diameters at right angles);\nroad sign with five sides in a circle (general method).\nThen every student draws one of the four full size or to scale.\n\nBoard summary:\nHexagon across corners: circle with that diameter, step the radius\nHexagon across flats: circle with that diameter, six tangents with the 60° set square (Figure 1)\nAcross corners = across flats ÷ cos 30°: 50 ÷ 0.866 = about 57.7 mm\nOctagon in a square: arcs about the corners through the middle O (Figure 2)\nGeneral method: divide the diameter into n parts; P with arcs of the whole diameter; line P2 cuts the circle at C; AC is a side (Figure 3)\nExact for 3, 4 and 6 sides, nearly exact up to about 8\nSpanner sizes are measured across flats",
+   "evaluation": "1. A spanner of 36 mm fits a nut. What does 36 mm mean?\n2. A hexagon is drawn in a circle of radius 28 mm. How long is one side?\n3. How large is the radius of the arcs for an octagon in a square of side 80 mm?\n4. Through which mark does the line from P always go?\n5. For which polygons is the general method exact?\n6. How can you find the corners of a regular polygon with 12 sides without the general method?\nAnswers:\n1. The distance between two opposite flat sides.\n2. 28 mm.\n3. Half the diagonal, about 56.6 mm.\n4. Mark 2.\n5. For 3, 4 and 6 sides.\n6. Step the radius round the circle, starting from the ends of two diameters at right angles (or bisect the arcs of a hexagon).",
+   "conclusion": "Pass the nut round. Each student says one of the two distances and how a draughtsman would draw the nut from it.",
+   "assignment": "1. Draw a nut of 36 mm across flats with a hole of 20 mm diameter. Measure the distance across corners.\n2. Construct a regular octagon in a square of side 80 mm. Measure its side.\n3. Draw a regular pentagon in a circle of 80 mm diameter with the general method and test all five angles with the protractor.\nAnswers:\n1. About 41.6 mm.\n2. About 33 mm.\n3. All angles about 108°.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Hexagon inside and outside a circle",
+     "alt": "1: a circle of radius 32 mm; the radius fits six times as a chord; opposite corners are 64 mm apart. 2: a circle of diameter 50 mm with six tangents drawn with the 60 degree set square; opposite sides are 50 mm apart."
+    },
+    {
+     "n": 2,
+     "title": "Octagon in a square",
+     "alt": "A square ABCD of side 60 mm with both diagonals meeting at O. Arcs from the four corners through O cut the sides in eight points, the corners of the octagon."
+    },
+    {
+     "n": 3,
+     "title": "General method for a polygon in a circle, here with seven sides",
+     "alt": "The diameter AB is divided into seven parts. Arcs with radius AB from A and B meet at P. The line from P through mark 2 cuts the circle at C; AC is stepped round the circle as the side of the heptagon."
+    }
+   ],
+   "care": "Read this first: Card is cut with scissors, or with a knife by the teacher only, on a board and away from the fingers. Compass points stay closed when not in use. Collect and count all sharp tools before the class leaves."
+  },
+  {
+   "id": "s1-technical-drawing-2-03",
+   "term": 2,
+   "week": 3,
+   "topic": "Circles",
+   "subtopic": "Lost centre, escribed circle and circle in a sector",
+   "minutes": 80,
+   "covers": [],
+   "objectives": "By the end of the lesson, students should be able to:\n1. find the centre of an arc or a broken round plate.\n2. construct the escribed circle of a triangle.\n3. construct a circle that touches the two sides and the arc of a sector.\n4. explain which loci are used in each construction.",
+   "materials": "Drawing instruments, a broken plate or a lid with its shape copied on card and torn, coins.",
+   "previous_knowledge": "In JSS 2 students drew the circles through and inside a triangle. In Mathematics they met the locus of points at equal distance from two points and from two lines.",
+   "introduction": "Show the torn piece of a round card. \"Archaeologists dug this out: a piece of an old bowl. A potter shall make a new one of the same size. How large was the bowl?\" Let students guess the diameter in centimetres and write the guesses on the board.",
+   "presentation": "Step 1: Two rules behind everything today.\nA. All points with equal distance from two points A and B lie on the perpendicular bisector of AB.\nB. All points with equal distance from two lines lie on the bisector of their angle.\nThe centre of a circle has equal distance from points on the circle and from tangents. So we look for it with A or with B.\n\nStep 2: The broken plate. Draw Figure 1.\n1. Mark three points A, B, C on the round edge, as far apart as possible.\n2. Draw the perpendicular bisectors of AB and BC. They meet at O.\n3. Put the compasses on O and test all three points; then complete the circle.\nWhich rule? Rule A twice. The class does it with the torn card and compares with the guesses. If points stand close together, a small error of the pencil moves O a long way: show it.\n\nStep 3: Escribed circle. Draw Figure 2. A triangle has one circle inside; it also has three circles outside, each touching one side and the lengthened other two. Given: AB = 50, BC = 40, CA = 45 mm.\n1. Draw the triangle and lengthen AB beyond B and AC beyond C.\n2. Bisect the outer angles at B and at C. The bisectors meet at I.\n3. The perpendicular from I to AB produced meets it at T. IT is the radius: about 31 mm.\n4. Draw the circle. It touches BC in one point only.\nTest: the line AI must halve the angle at A. Which rule? Rule B.\nEnd of the first period.\n\nStep 4: Circle in a sector. Draw Figure 3. Think of a round window in a fan-shaped wall: angle 60°, radius 75 mm.\n1. Draw the sector and its middle line OM.\n2. The new circle touches the arc at M. So both have the same tangent there. Draw it at right angles to OM and lengthen one side of the sector to meet it at X.\n3. The circle touches XM and XO. Its centre lies on the bisector of the angle at X and on OM: point I.\n4. IM is the radius. Draw the circle.\nMeasure: 25 mm. Check: in a sector of 60° the angle between OM and a side is 30°, and sin 30° = 1/2. So OI is twice the radius r. OM = 2r + r = 3r = 75 mm, r = 25 mm.\n\nStep 5: Practice in three levels. Level 1: draw round a coin or lid, forget the centre, find it. Level 2: escribed circle for a triangle of 60, 50 and 40 mm, touching the side of 40 mm. Level 3: circle in a sector of 90° with radius 80 mm. Walk round and ask one question at each desk: \"Rule A or rule B?\"\n\nBoard summary:\nRule A: equal distance from two points = perpendicular bisector\nRule B: equal distance from two lines = bisector of the angle\nLost centre: three points on the arc, two perpendicular bisectors meet at O (Figure 1)\nEscribed circle: touches one side of a triangle from outside and the other two lengthened; bisect two outer angles, they meet at I; perpendicular IT is the radius (Figure 2)\nCircle in a sector: tangent at the middle M of the arc meets a side at X; bisect angle X; centre I on OM (Figure 3)\nSector of 60°, radius 75: r = 75 ÷ 3 = 25 mm",
+   "evaluation": "1. How many points on an arc do you need to find its centre?\n2. Why should these points stand far apart?\n3. How many escribed circles has a triangle?\n4. Which angles do you bisect for the escribed circle that touches BC?\n5. In a sector of 60° the radius is 90 mm. Find the radius of the circle inside it.\n6. Which rule, A or B, gives the centre of the circle inside a triangle?\nAnswers:\n1. Three.\n2. A small error then moves the centre only a little.\n3. Three.\n4. The outer angles at B and C.\n5. 90 ÷ 3 = 30 mm.\n6. Rule B.",
+   "conclusion": "Read out the guesses for the bowl. Who was nearest? The construction needed three points and two minutes. Students name one more use: a worn wheel, an arch, the curve of a road.",
+   "assignment": "1. Draw round a cup. Find the centre with three points and measure the diameter.\n2. Construct a triangle with sides 60, 50 and 40 mm and the escribed circle that touches the side of 40 mm. Measure its radius.\n3. Construct the circle in a sector of 60° with radius 60 mm. Calculate first.\nAnswers:\n2. About 28 mm.\n3. 60 ÷ 3 = 20 mm.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Finding the centre of a broken plate",
+     "alt": "A piece of a round plate. Three points A, B and C stand on its edge. The perpendicular bisectors of AB and BC meet at O, the centre; the lost part of the circle is a broken line."
+    },
+    {
+     "n": 2,
+     "title": "Escribed circle of a triangle",
+     "alt": "Triangle ABC with sides AB 50, BC 40 and CA 45 mm. AB and AC are lengthened. The bisectors of the two outer angles at B and C meet at I. The circle about I touches BC from outside and the two lengthened sides; IT is its radius, about 31 mm."
+    },
+    {
+     "n": 3,
+     "title": "Circle in a sector",
+     "alt": "A sector of 60 degrees with radius 75 mm and its middle line OM. The tangent at M and the lengthened side meet at X. The bisector of the angle at X cuts OM at I, the centre of the circle that touches both sides and the arc. Its radius is 25 mm."
+    }
+   ]
+  },
+  {
+   "id": "s1-technical-drawing-2-04",
+   "term": 2,
+   "week": 4,
+   "topic": "Tangents",
+   "subtopic": "Tangents from a point and common tangents of two circles",
+   "minutes": 80,
+   "covers": [],
+   "objectives": "By the end of the lesson, students should be able to:\n1. state two properties of a tangent.\n2. construct the tangents from a point to a circle.\n3. construct the common tangents outside two circles and those that cross.\n4. calculate the length of a tangent and compare it with the drawing.",
+   "materials": "Drawing instruments; two round tins or lids of different size, string; a bicycle if there is one.",
+   "previous_knowledge": "Students know the angle in a semicircle and can find centres. In JSS 2 they drew a tangent at a point of the circle.",
+   "introduction": "Two students hold two tins flat against the board; a third lays a string tightly round both. \"Which parts of the string are straight and which are round? Where exactly does straight become round?\" Cross the string like the figure 8 and ask again. A belt on two pulleys asks the same question.",
+   "presentation": "Step 1: Properties. A tangent touches a circle in one point only. The radius to that point stands at 90° to the tangent. From this follows everything today. A line that is laid \"by eye\" against a circle is not a construction; the point of contact must be found first.\n\nStep 2: From a point P. Radius 20 mm, OP = 70 mm. Draw Figure 1.\n1. Join OP and bisect it at M.\n2. The circle about M through O and P cuts the given circle at T and S.\n3. PT and PS are the tangents.\nReason: the angle at T is an angle in a semicircle over OP, so it is 90°.\nCheck: PT = √(70² - 20²) = √4500, about 67.1 mm. Both tangents are equal. Students measure.\nEnd of the first period.\n\nStep 3: The open belt. Circles A with radius 30 and B with radius 15 mm, AB = 80 mm. Draw Figure 2.\nThe idea: let the small circle shrink to a point. If both radii lose 15 mm, circle B becomes the point B, and circle A gets radius 30 - 15 = 15 mm. A tangent from a point to a circle is known already!\n1. About A draw a helping circle of radius 15 mm.\n2. The semicircle on AB cuts it at N. (BN is the tangent to the helping circle.)\n3. Lengthen AN to the given circle: T. Draw BU parallel to AT on the same side.\n4. TU is the common tangent. The second one lies below in the same way.\nCheck: TU = BN = √(80² - 15²) = √6175, about 78.6 mm.\n\nStep 4: The crossed belt. Draw Figure 3. Now the small circle shrinks and the large one grows by the same amount: the helping circle has radius 30 + 15 = 45 mm. N is found as before; AN cuts the given circle at T; BU is parallel to AN but on the opposite side.\nCheck: TU = √(80² - 45²) = √4375, about 66.1 mm.\nWith a crossed belt the pulleys turn in opposite directions, with an open belt in the same direction.\n\nStep 5: Practice. Half of the class draws the open belt, half the crossed belt, with radii 35 and 20 mm and centres 90 mm apart. Partners then compare the tangents: outside 88.7 mm, crossing 71.2 mm. Line in the arcs of the belt first and then the straight parts: a line joins an arc smoothly only if the arc ends exactly at the point of contact.\n\nBoard summary:\nTangent: touches the circle in one point; the radius to this point is at 90° to it\nFrom P: circle on OP as diameter cuts the given circle at T and S (Figure 1)\nLength: √(OP² - radius²). √(70² - 20²) = 67.1 mm\nCommon tangents outside (open belt): helping circle with the difference of the radii, 30 - 15 = 15 (Figure 2)\nCrossing tangents (crossed belt): helping circle with the sum, 30 + 15 = 45 (Figure 3)\nFind N on the semicircle over AB; A, N and T lie on one line; BU is parallel to AT\nLengths: √(80² - 15²) = 78.6 mm; √(80² - 45²) = 66.1 mm",
+   "evaluation": "1. What angle does a tangent make with the radius at the point of contact?\n2. A point is 65 mm from the centre of a circle of radius 25 mm. Calculate the length of the tangent.\n3. Which radius has the helping circle for an open belt on pulleys of radius 40 and 25 mm?\n4. Which radius has it for a crossed belt on the same pulleys?\n5. How do two pulleys turn with a crossed belt?\n6. Why must the points of contact be found before you line in the drawing?\nAnswers:\n1. 90°.\n2. √(65² - 25²) = √3600 = 60 mm.\n3. 40 - 25 = 15 mm.\n4. 40 + 25 = 65 mm.\n5. In opposite directions.\n6. The arc must end and the straight line begin exactly there, or a corner is seen.",
+   "conclusion": "Lay the string round the tins again. Students mark with chalk where they now expect the points of contact, lift the string and test with a set square between radius and string.",
+   "assignment": "1. Construct the tangents to a circle of radius 25 mm from a point 75 mm from its centre. Measure and calculate their length.\n2. Draw the open belt for two equal pulleys of radius 20 mm, centres 70 mm apart. Why is no helping circle needed?\n3. Draw a chain round a front wheel of 90 mm radius and a back wheel of 40 mm radius, centres 400 mm apart, at the scale 1:5.\nAnswers:\n1. √(75² - 25²) = √5000, about 70.7 mm.\n2. The difference of the radii is 0; the tangents are parallel to the line of centres.\n3. On paper: radii 18 and 8 mm, centres 80 mm; helping circle 10 mm.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Tangents from a point to a circle",
+     "alt": "Circle about O with radius 20 mm and a point P at 70 mm. The circle on OP as diameter, with middle M, cuts the first circle in T and S. PT and PS are the tangents, at right angles to the radii."
+    },
+    {
+     "n": 2,
+     "title": "Open belt: common tangents outside",
+     "alt": "Circles about A with radius 30 mm and about B with radius 15 mm, centres 80 mm apart. A helping circle of radius 15 mm about A and the circle on AB meet at N. The radius AN lengthened gives T; BU is parallel to AT; TU is the tangent."
+    },
+    {
+     "n": 3,
+     "title": "Crossed belt: common tangents that cross",
+     "alt": "The same two circles. The helping circle about A has the radius 45 mm. It meets the circle on AB at N. AN cuts the first circle at T; BU is parallel to AN on the other side; TU crosses the line of centres."
+    }
+   ]
+  },
+  {
+   "id": "s1-technical-drawing-2-05",
+   "term": 2,
+   "week": 5,
+   "topic": "Tangency",
+   "subtopic": "Arcs that join lines, and an arc that joins a circle and a line",
+   "minutes": 80,
+   "covers": [],
+   "objectives": "By the end of the lesson, students should be able to:\n1. explain how the centre of a joining arc is found.\n2. join two lines at any angle with an arc of given radius.\n3. join a circle and a straight line with an arc.\n4. join two parallel lines with an S curve.",
+   "materials": "Drawing instruments, a coin, card with a sharp corner and card with a rounded corner.",
+   "previous_knowledge": "Students can draw parallels, tangents and points of contact. In JSS 2 they rounded off a right angle.",
+   "introduction": "Pass round a card with sharp corners and one with rounded corners; look at a phone, a table top, a ruler. \"Why does the maker spend work on taking the corner away?\" (It does not hurt or break, it looks better, water and dirt run off.) \"And how does he know where the curve must begin?\"",
+   "presentation": "Step 1: The rolling coin. Push a coin into the corner of two rulers. It touches both. Mark its centre: how far is it from each ruler? One radius. Turn the angle of the rulers: still one radius. This is the whole secret. The centre of a joining arc is found with parallels at a distance R; the points of contact are found with perpendiculars from the centre.\n\nStep 2: Sharp and wide corners. R = 15 mm. Draw Figure 1.\n1. Draw parallels to both lines on the inside, 15 mm away. They meet at C.\n2. Perpendiculars from C to the lines give the points of contact T and S.\n3. The arc about C goes from S to T. Rub out or leave thin what stands beyond.\nCompare: in the 60° corner the arc begins about 26 mm from the corner, in the 115° corner about 10 mm. The sharper the corner, the more is cut away. Every student does both.\nCommon fault: the arc is drawn before T and S are marked, and it runs past them.\nEnd of the first period.\n\nStep 3: Circle and line. A ball of radius 20 mm hangs above a line; an arc of 12 mm shall join them. Draw Figure 2.\n1. Parallel to the line at 12 mm.\n2. The centre C is also 12 mm outside the circle, so 20 + 12 = 32 mm from O. Draw an arc of 32 mm about O. It cuts the parallel at C.\n3. The perpendicular from C gives T on the line. The line OC gives S on the circle.\nSay it in chorus: \"Two circles touch on the line of their centres.\"\n\nStep 4: The S curve. A road runs level, then has to go on 40 mm higher, 70 mm further. Draw Figure 3.\n1. Join A and B and halve AB at M. (Here both arcs are equal.)\n2. Bisect AM and MB at right angles.\n3. The perpendicular at A meets the first bisector at C; the perpendicular at B meets the second bisector at D.\n4. Arcs about C from A to M, about D from M to B. C, M and D lie on one line: the arcs meet without a corner.\nMeasure the radius. Check: 70² + 40² = 6500, divided by 4 × 40 = 160, gives about 40.6 mm.\nUses: a road with two bends, the neck of a pipe, the edge of a shelf.\n\nStep 5: Lining in. Order for smooth joints: mark contact points with small ticks; draw the arcs thick first, from contact point to contact point; then the straight lines. It is easier to lead a straight line into an arc than an arc into a line. Students finish one of the three drawings with thick outline and leave the construction thin.\n\nBoard summary:\nCentre of a joining arc: distance R from both lines, found with two parallels at R\nPoints of contact: perpendiculars from the centre to the lines (Figure 1)\nArc touching a line and a circle from outside: parallel at R, and arc with radius of circle + R about O; 20 + 12 = 32 (Figure 2)\nTwo circles touch on the line joining their centres\nS curve between parallels: AB halved at M; bisectors of AM and MB meet the perpendiculars at A and B (Figure 3)\nLining in: contact points, then arcs, then straight lines",
+   "evaluation": "1. How far is the centre of a joining arc of radius 18 mm from each of the two lines?\n2. How do you find the points where the arc begins and ends on straight lines?\n3. An arc of 10 mm shall touch a circle of radius 25 mm from outside. How far apart are the centres?\n4. On which line does the point of contact of two circles lie?\n5. Which corner loses more by an arc of 15 mm, one of 60° or one of 115°?\n6. Why do we line in arcs before straight lines?\nAnswers:\n1. 18 mm.\n2. Perpendiculars from the centre to the lines.\n3. 25 + 10 = 35 mm.\n4. On the line joining the two centres.\n5. The corner of 60°.\n6. It is easier to lead a straight line into an arc without a step.",
+   "conclusion": "Students close one eye and look along their finished curve, nose close to the paper. A corner that the eye does not see from above can be seen from the side.",
+   "assignment": "1. Draw a triangle with sides of 80 mm and round off its three corners with R = 12 mm. How far from each corner does the arc begin?\n2. Join two parallel lines 30 mm apart with an S curve; the ends are 60 mm apart in the direction of the lines. Calculate the radius with the formula of Step 4 and compare.\n3. Draw a hook or a door handle that contains one joining arc and mark centre and contact points.\nAnswers:\n1. About 21 mm.\n2. (3600 + 900) ÷ 120 = 37.5 mm.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "An arc of 15 mm in a sharp and in a wide corner",
+     "alt": "Parallels to both sides at a distance of 15 mm meet at C. Perpendiculars from C give the points of contact T and S. The arc about C joins the two sides without a corner. 1 shows an angle of 60 degrees, 2 an angle of 115 degrees."
+    },
+    {
+     "n": 2,
+     "title": "An arc that touches a circle and a line",
+     "alt": "Circle about O with radius 20 mm, line below it. A parallel 12 mm above the line and an arc of 32 mm about O meet at C. The arc of 12 mm about C touches the line at T and the circle at S, which lies on OC."
+    },
+    {
+     "n": 3,
+     "title": "S curve between two parallel lines",
+     "alt": "Two parallel lines 40 mm apart end at A and B, 70 mm further on. AB is halved at M. The bisectors of AM and MB meet the perpendiculars at A and B in C and D. Two equal arcs of about 41 mm join the lines in a smooth S."
+    }
+   ]
+  },
+  {
+   "id": "s1-technical-drawing-2-06",
+   "term": 2,
+   "week": 6,
+   "topic": "Tangency",
+   "subtopic": "Arcs that touch two circles",
+   "minutes": 80,
+   "covers": [],
+   "objectives": "By the end of the lesson, students should be able to:\n1. decide whether radii are added or subtracted.\n2. draw an arc that touches two circles from outside.\n3. draw an arc that encloses two circles.\n4. draw an arc that encloses one circle and touches the other from outside.",
+   "materials": "Drawing instruments; three coins or lids of different size, a large ring (roll of tape).",
+   "previous_knowledge": "Students know that touching circles have their point of contact on the line of centres and that the distance from outside is the sum of the radii.",
+   "introduction": "Put two coins beside each other so that they touch, then lay one small coin inside the ring of a roll of tape so that it touches from inside. \"Measure from centre to centre. In which case do we add the radii, in which do we subtract?\" Two students measure and call out the numbers.",
+   "presentation": "Step 1: The rule. Outside contact: distance of centres = sum of the radii. Inside contact: distance = difference of the radii. Write it large. The word \"encloses\" or \"inside\" means subtract.\nFor the whole lesson: circle A has radius 20 mm, circle B has radius 15 mm, AB = 70 mm.\n\nStep 2: Outside both, R = 40 mm. Draw Figure 1.\n1. Distances: 40 + 20 = 60 mm from A, 40 + 15 = 55 mm from B.\n2. Arcs of 60 mm about A and 55 mm about B meet at C.\n3. CA cuts circle A at S; CB cuts circle B at T.\n4. Draw the arc of 40 mm about C from S to T.\nThe students do it and test: does the arc touch without crossing? The arc bends towards the line of centres like a saddle. Machine parts have such hollow curves where a sharp corner would crack.\n\nStep 3: The smallest possible radius. If R is too small, the two helping arcs do not meet. The smallest possible arc has a diameter equal to the gap between the circles: 70 - 20 - 15 = 35 mm, so R must be at least 17.5 mm. Ask: \"Try R = 15.\" 35 + 30 = 65, less than 70: no point C.\nEnd of the first period.\n\nStep 4: Around both, R = 75 mm. Draw Figure 2.\n1. Distances: 75 - 20 = 55 mm from A, 75 - 15 = 60 mm from B.\n2. The arcs meet at C.\n3. Now lengthen CA beyond A to the circle: S. Lengthen CB beyond B: T. The contact points lie on the far side.\n4. Draw the arc from S to T. It arches over both circles like a lid.\nThis is the outline of an egg-shaped plate or of a chain guard.\n\nStep 5: One inside, one outside, R = 50 mm. Draw Figure 3. The arc encloses A and touches B from outside.\nDistances: 50 - 20 = 30 mm from A, 50 + 15 = 65 mm from B. The arcs meet at C. S lies on CA lengthened, T on CB between C and B.\n\nStep 6: Practice with a table. Students copy and fill in the distances first, then draw one row.\nCircles of 25 and 10 mm radius, centres 60 mm apart: outside, R = 30: 55 and 40. Around both, R = 60: 35 and 50. Around the large one, outside the small one, R = 45: 20 and 55.\nRule for a good drawing: write both sums on the sheet before you open the compasses.\n\nBoard summary:\nOutside contact: add the radii. Inside contact (arc encloses the circle): subtract\nCircles 20 and 15 mm, centres 70 mm apart\nOutside both, R = 40: 60 from A, 55 from B (Figure 1)\nAround both, R = 75: 55 from A, 60 from B (Figure 2)\nAround A, outside B, R = 50: 30 from A, 65 from B (Figure 3)\nPoints of contact lie on the lines from C through the centres; for an enclosed circle on the far side\nIf the helping arcs do not meet, R is too small",
+   "evaluation": "1. An arc of 35 mm touches a circle of 15 mm radius from outside. How far apart are the centres?\n2. An arc of 80 mm encloses a circle of 25 mm radius. How far apart are the centres?\n3. Where is the point of contact when the arc encloses the circle?\n4. Circles of radius 30 and 20 mm, arc outside both with R = 45. Give the two distances.\n5. Circles of 10 and 12 mm radius have centres 60 mm apart. What is the smallest R of an arc that touches both from outside?\n6. The helping arcs do not meet. What do you do?\nAnswers:\n1. 35 + 15 = 50 mm.\n2. 80 - 25 = 55 mm.\n3. On the line of centres, on the far side of the circle seen from the centre of the arc.\n4. 45 + 30 = 75 mm and 45 + 20 = 65 mm.\n5. (60 - 10 - 12) ÷ 2 = 19 mm.\n6. Check the sums first; if they are right, R is too small for this distance.",
+   "conclusion": "Hand signals: you describe a case (\"arc of 60 around a circle of 20\"), students cross their arms for minus or make a plus with two fingers, and one says the number.",
+   "assignment": "1. Circles of radius 25 and 15 mm have centres 80 mm apart. Join them above with an arc of 50 mm outside both and below with an arc of 90 mm around both.\n2. Write the distances for Task 1 before drawing.\n3. Look for an object with a hollow joining curve (spanner, bottle, bone of a chicken). Sketch it and mark where the arc begins and ends.\nAnswers:\n2. Above 75 and 65 mm; below 65 and 75 mm.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Arc of 40 mm that touches two circles from outside",
+     "alt": "Circles of radius 20 mm about A and 15 mm about B, centres 70 mm apart. Arcs of 60 mm from A and 55 mm from B meet at C. The arc of 40 mm about C touches the circles at S and T on the lines CA and CB."
+    },
+    {
+     "n": 2,
+     "title": "Arc of 75 mm that holds two circles inside",
+     "alt": "The same circles. Arcs of 55 mm from A and 60 mm from B meet at C below. The arc of 75 mm about C goes over both circles and touches them at S and T, where the lines CA and CB, lengthened, cut the circles."
+    },
+    {
+     "n": 3,
+     "title": "Arc of 50 mm with one circle inside and one outside",
+     "alt": "The same circles. Arcs of 30 mm from A and 65 mm from B meet at C. The arc of 50 mm about C encloses the large circle, touching it at S, and touches the small circle from outside at T."
+    }
+   ]
+  },
+  {
+   "id": "s1-technical-drawing-2-07",
+   "term": 2,
+   "week": 7,
+   "topic": "Tangency",
+   "subtopic": "Drawing project: a connecting link",
+   "minutes": 80,
+   "covers": [],
+   "objectives": "By the end of the lesson, students should be able to:\n1. read a dimensioned drawing and tell known arcs from joining arcs.\n2. plan the order of work for a drawing with several arcs.\n3. draw the link full size with correct contact points.\n4. judge a drawing with a list of points.",
+   "materials": "A4 paper fixed on boards, drawing instruments with sharp compasses, HB and 2H pencils; one finished drawing made by you.",
+   "previous_knowledge": "Students can find centres of arcs, common tangents and points of contact.",
+   "introduction": "Hang up your finished drawing, covered. Uncover it for ten seconds. \"Describe it.\" Someone will say \"a big eye, a small eye, a belly and a straight back\". \"And where do you put the compasses first?\" Many point to the hollow curve at the top. That is the last arc, not the first.",
+   "presentation": "Step 1: Read the drawing. Draw Figure 1 or hang up the sheet. Ask in turn: Which centres are given? (The two holes, 80 mm apart.) Which circles can be drawn at once? (Ø24 and R24 on the left, Ø16 and R16 on the right.) Which arc has a radius but no centre? (R60.) Which line has no size at all? (The lower straight edge; it is a common tangent.)\nAn arc whose centre is given is a known arc. An arc whose centre must be found is a joining arc. Careful: Ø24 is a diameter, R24 a radius.\n\nStep 2: The sums. Write them on the sheet.\nJoining arc outside both eyes: 60 + 24 = 84 mm from the left centre, 60 + 16 = 76 mm from the right centre.\nTangent below: helping circle 24 - 16 = 8 mm. Length of the tangent √(80² - 8²) = √6336, about 79.6 mm.\nSize of the whole: 24 + 80 + 16 = 120 mm long, 48 mm high. On A4 lying with 267 mm of width: (267 - 120) ÷ 2 = 73.5 mm from the left border to the left edge of the link.\n\nStep 3: Known parts. Draw Figure 2 stage by stage. Stage 1: centre lines, thin; four circles, thin. The compass point must stand exactly in the crossing.\nEnd of the first period.\n\nStep 4: Joining parts. Stage 2: arcs of 84 and 76 mm meet at C. The lines from C to the two centres give S and T. For the lower edge draw the helping circle of 8 mm about the left centre, find N with the semicircle over the line of centres, and draw the parallel radii; they give U and V. Do not draw the tangent by eye.\n\nStep 5: Lining in and dimensions. Stage 3: thick arcs from contact point to contact point: R60 from S to T, R16 from T round the right end to V, R24 from U round the left end to S; then the straight line from U to V; then the two holes. Leave the construction thin and visible. Dimension: 80, R24, R16, R60, Ø24, Ø16. The lower edge gets no dimension. Fill the title block: LINK, scale 1:1.\n\nStep 6: Judge. Exchange sheets and give points: centres and sizes right (within 0.5 mm) 6; contact points marked 4; smooth joints 4; line thickness 3; dimensions 3. Total 20. The judge writes one praise and one hint.\n\nBoard summary:\nKnown arc: centre is given. Joining arc: centre must be found\nLink: eyes R24 with Ø24 and R16 with Ø16, centres 80 mm apart (Figure 1)\nArc R60 outside both: 60 + 24 = 84 and 60 + 16 = 76 mm\nTangent below: helping circle 24 - 16 = 8 mm\nOrder (Figure 2): centre lines, known circles, centre C, contact points S, T, U, V, thick arcs, thick straight line, dimensions\nTotal length 24 + 80 + 16 = 120 mm\nMarks out of 20: sizes 6, contact points 4, joints 4, lines 3, dimensions 3",
+   "evaluation": "1. What is the difference between a known arc and a joining arc?\n2. Why is 84 mm used and not 36 mm?\n3. How thick is the material round the left hole (from hole to edge)?\n4. Which edge of the link has no dimension, and why?\n5. The radius R60 is changed to R50. Give the two new helping distances.\n6. In which order do you line in the outline?\nAnswers:\n1. The centre of a known arc is given; the centre of a joining arc has to be constructed.\n2. The arc touches the eye from outside, so the radii are added: 60 + 24.\n3. 24 - 12 = 12 mm.\n4. The lower straight edge; it is fixed as the common tangent of the two circles.\n5. 50 + 24 = 74 and 50 + 16 = 66 mm.\n6. Arcs from contact point to contact point first, straight line afterwards.",
+   "conclusion": "Ask again the question of the opening: \"Where do you put the compasses first, and where last?\" Collect the best sheets for the notice board.",
+   "assignment": "1. Draw the link again with a second arc of 100 mm around both eyes on the lower side in place of the straight edge. Write the helping distances first.\n2. List all sizes that a blacksmith needs to make the link, and the thickness, which the drawing does not show. Suggest a sensible thickness.\n3. Design a bottle opener or a hanger with two holes and one joining arc. Sketch it with sizes.\nAnswers:\n1. 100 - 24 = 76 and 100 - 16 = 84 mm.\n2. 80, R24, R16, R60, Ø24, Ø16 and the thickness, for example 10 mm.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Connecting link",
+     "alt": "A link with a large eye, outside radius 24 mm and hole of 24 mm, and a small eye, outside radius 16 mm and hole of 16 mm. The holes are 80 mm apart. Above, an arc of 60 mm joins the eyes, below, a straight tangent."
+    },
+    {
+     "n": 2,
+     "title": "The link in three stages",
+     "alt": "1: centre lines and the four known circles. 2: arcs of 84 mm and 76 mm give the centre C; the lines of centres give the contact points S and T; perpendicular radii give U and V. 3: thick outline, arcs first and then the straight line."
+    }
+   ]
+  },
+  {
+   "id": "s1-technical-drawing-2-08",
+   "term": 2,
+   "week": 8,
+   "topic": "Similar Figures",
+   "subtopic": "Enlarging and reducing by sides and by area",
+   "minutes": 80,
+   "covers": [],
+   "objectives": "By the end of the lesson, students should be able to:\n1. tell a change of sides from a change of area.\n2. enlarge a figure in a given ratio of its sides from one corner.\n3. calculate the side of a figure whose area is changed in a given ratio.\n4. construct that side with a semicircle.",
+   "materials": "Drawing instruments, squared paper, two square cards of 40 mm and one of 80 mm, scissors.",
+   "previous_knowledge": "In JSS 2 students enlarged figures from a point. In Mathematics they know that areas grow with the square of the sides.",
+   "introduction": "A trader says: \"My new tray is twice as large, so I made each side twice as long.\" Lay the 40 mm cards on the 80 mm card. How many fit? Four! He paid for four times the metal. \"How long should the side be if he wants only twice the area?\" Take guesses: 60? 50? 57?",
+   "presentation": "Step 1: Two ratios. Similar figures have equal angles and sides in the same ratio.\nIf sides grow in the ratio 4 : 3, areas grow in the ratio 4² : 3² = 16 : 9.\nTest with squares: 30 mm gives 900 mm², 40 mm gives 1600 mm²; 1600/900 = 16/9.\nSo a question must say which one it means. \"Enlarge in the ratio 4 : 3\" means the sides, unless the word area is there.\n\nStep 2: Ratio of sides from a corner. Draw Figure 1. Pentagon ABCDE with AB = 45 mm shall be enlarged in the ratio 4 : 3.\n1. Divide AB into 3 equal parts of 15 mm and add a fourth on AB produced: B₁. AB₁ = 60 mm.\n2. Draw rays from A through C, D and E.\n3. Draw B₁C₁ parallel to BC, C₁D₁ parallel to CD, D₁E₁ parallel to DE.\nMeasure one pair of sides and divide: the answer must be 4/3, about 1.33. To reduce in the ratio 2 : 3 go to mark 2, inside the figure.\nEvery student draws a four-sided figure of his or her own with one side of 45 mm and does the same.\nEnd of the first period.\n\nStep 3: Ratio of areas by calculation. The trader's tray: side 40 mm on the drawing, area to be 2 times as large.\nNew side² = 40² × 2 = 3200; new side = √3200, about 56.6 mm.\nRule: new side = old side × √(ratio of areas).\nFor half the area: 40² ÷ 2 = 800; √800 is about 28.3 mm.\n\nStep 4: The same by construction. Draw Figure 2.\n1. On a line mark AX = 40 mm (old side) and XB = 40 × 2 = 80 mm.\n2. Bisect AB at M and draw the semicircle.\n3. The perpendicular at X meets it at Y. XY is the new side, 56.6 mm.\nReason: triangles AXY and YXB are similar, so AX : XY = XY : XB, and XY² = 40 × 80 = 3200.\nFor the ratio 3 : 2 take XB = 40 × 3/2 = 60 mm: XY² = 2400, XY is about 49 mm.\n\nStep 5: Put both together. To enlarge the pentagon of Figure 1 to twice its area, construct the new side for AB = 45 mm: XB = 90 mm, XY = √4050, about 63.6 mm. Lay this off from A as AB₁ and draw the parallels as in Step 2.\nGroups do it with a triangle of base 40 and height 30 mm, area 600 mm². The new triangle has a base of 56.6 and a height of 42.4 mm: 56.6 × 42.4 ÷ 2 is about 1200 mm². It works.\n\nBoard summary:\nSimilar figures: equal angles, sides in one ratio\nSides in the ratio a : b give areas in the ratio a² : b²\nSides 4 : 3 give areas 16 : 9\nEnlarging from corner A: rays from A, mark AB₁, parallels to the sides (Figure 1)\nNew side for a change of area = old side × √(ratio of areas)\nTwice the area: √(40 × 80) = √3200 = about 56.6 mm\nConstruction: old side and old side × ratio on one line, semicircle, perpendicular (Figure 2)\nTwice the sides = four times the area",
+   "evaluation": "1. The sides of a figure are enlarged in the ratio 5 : 2. In which ratio does the area grow?\n2. A side of 60 mm is reduced in the ratio 2 : 3. How long is it now?\n3. A square of side 50 mm shall get twice the area. Calculate the new side.\n4. In Figure 2, which two lengths are laid on the line for four times the area of a figure with side 30 mm?\n5. What is the new side in question 4?\n6. Which lines are parallel in Figure 1?\nAnswers:\n1. 25 : 4.\n2. 60 × 2/3 = 40 mm.\n3. √5000, about 70.7 mm.\n4. 30 mm and 30 × 4 = 120 mm.\n5. √(30 × 120) = √3600 = 60 mm.\n6. Each side of the large figure and the matching side of the small one.",
+   "conclusion": "Go back to the guesses for the trader. Cut a square of 57 mm and compare it with two squares of 40 mm: cut the second one along its diagonals and lay the four triangles round the first. It fits.",
+   "assignment": "1. Draw a quadrilateral with AB = 60 mm and reduce it in the ratio 3 : 4 from A.\n2. Construct the side of a square that has 1.5 times the area of a square of 50 mm. Check by calculation.\n3. A village plan is copied so that every length is halved. How many times smaller is its area?\nAnswers:\n1. AB₁ = 45 mm.\n2. √3750, about 61.2 mm.\n3. Four times smaller.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Enlarging a figure in the ratio 4 : 3 from a corner",
+     "alt": "Pentagon ABCDE with AB 45 mm. AB is divided into 3 parts and a fourth is added: B1. Rays run from A through C, D and E. From B1 every side is drawn parallel to the side of the first figure."
+    },
+    {
+     "n": 2,
+     "title": "The new side for twice the area",
+     "alt": "A line of 40 mm and 80 mm together with a semicircle over it. The upright at the point between the two pieces reaches the semicircle at Y; XY measures 56.6 mm and is the side of the figure with twice the area."
+    }
+   ]
+  },
+  {
+   "id": "s1-technical-drawing-2-09",
+   "term": 2,
+   "week": 9,
+   "topic": "Equal Areas",
+   "subtopic": "Changing a figure into another of the same area",
+   "minutes": 80,
+   "covers": [],
+   "objectives": "By the end of the lesson, students should be able to:\n1. explain why triangles with equal base and height have equal areas.\n2. change a quadrilateral and a pentagon into triangles of equal area.\n3. change a rectangle into a square of equal area.\n4. check areas by calculation.",
+   "materials": "Drawing instruments with good set squares, squared paper, a paper strip with two long parallel edges.",
+   "previous_knowledge": "Students know the areas of rectangle and triangle and the semicircle construction of last week.",
+   "introduction": "Two brothers inherit plots: one a rectangle of 64 m by 25 m, the other a square of 40 m by 40 m. \"Unfair!\" cries one; \"the long one has far more fence, so it is larger.\" Half the class votes. Then calculate: 64 × 25 = 1600, 40 × 40 = 1600. \"Can one plot be turned into the other without a single sum?\"",
+   "presentation": "Step 1: The sliding top. Draw a base on one edge of the paper strip and a point on the other edge; join them to a triangle. Slide the point along the edge. The triangle leans more and more, but base and height stay the same. Area = base × height ÷ 2 stays the same. Remember: the top of a triangle may move along a line parallel to the base; the area does not change.\n\nStep 2: Quadrilateral to triangle. Draw Figure 1. AB = 60 mm.\n1. Draw the diagonal DB. It cuts off the triangle DBC.\n2. Slide its top C along a parallel to DB until it lies on AB produced: E.\n3. Triangle DBE is as large as DBC. So triangle AED is as large as ABCD.\nCheck in the figure: D is 50 mm above AB and AE measures 95 mm. Area = 95 × 50 ÷ 2 = 2375 mm².\nThe quadrilateral in two parts: triangle ABD = 60 × 50 ÷ 2 = 1500 mm²; the rest DBC is then 2375 - 1500 = 875 mm². Students who like proof measure DB (70.7 mm) and the height of C over it (24.7 mm) and get about the same.\n\nStep 3: Practice. Students draw any quadrilateral and do the same. Then they calculate both areas and compare; a difference of 2% is good drawing.\nEnd of the first period.\n\nStep 4: Pentagon to triangle. Draw Figure 2. Do the trick twice: on the right with C (parallel to DB, gives F) and on the left with E (parallel to DA, gives G). Triangle GFD has the area of the pentagon.\nCheck: GF measures 86.4 mm, the height is 50 mm: 86.4 × 50 ÷ 2 = 2160 mm².\nWith every trick a figure loses one corner. So any polygon can be brought down to a triangle. Surveyors did this with crooked fields.\n\nStep 5: Rectangle to square. Draw Figure 3, the brothers' plots at 1:1000 with the rectangle 64 × 25 mm.\n1. Lengthen AB by the short side: BE = 25 mm.\n2. Bisect AE at M; draw the semicircle.\n3. Lengthen the short side BC to meet it at X. BX is the side of the square: 40 mm.\nReason, from last week: BX² = 64 × 25 = 1600, and √1600 = 40.\n\nStep 6: The chain. How do you change a triangle into a square? First into a rectangle: same base, half the height. Then into the square. Example: base 90 mm, height 80 mm. Rectangle 90 × 40 = 3600 mm². Square of side √3600 = 60 mm. Fast students construct it.\n\nBoard summary:\nA triangle keeps its area when its top moves along a parallel to the base\nQuadrilateral to triangle: diagonal DB; parallel to it through C meets AB produced at E; triangle AED (Figure 1)\nPentagon to triangle: the same on both sides, giving F and G (Figure 2)\nEach step takes away one corner\nRectangle to square: long and short side on one line, semicircle, perpendicular BX (Figure 3)\nBX² = 64 × 25 = 1600, BX = 40 mm\nTriangle to rectangle: same base, half the height",
+   "evaluation": "1. Why does a triangle keep its area when its top slides along a parallel to the base?\n2. In Figure 1, which line must be parallel to DB?\n3. A triangle has a base of 80 mm and a height of 45 mm. Give the sides of a rectangle of equal area on the same base.\n4. A rectangle is 36 mm by 64 mm. Calculate the side of the square of equal area.\n5. How many times must you use the trick of Step 2 to change a hexagon into a triangle?\n6. Do two figures of equal area have equal borders? Use the brothers' plots.\nAnswers:\n1. Base and height stay the same.\n2. The line from C to E.\n3. 80 mm and 22.5 mm.\n4. √(36 × 64) = √2304 = 48 mm.\n5. Three times (6 to 5, 5 to 4, 4 to 3 corners).\n6. No. 2 × (64 + 25) = 178 m and 4 × 40 = 160 m.",
+   "conclusion": "The two brothers appear again: one student defends the rectangle, one the square. The class ends the quarrel with Figure 3 and with the sum of the fences.",
+   "assignment": "1. Draw a quadrilateral with sides of your choice, change it into a triangle and compare the areas.\n2. Change a rectangle of 80 × 45 mm into a square. Calculate the side first.\n3. Change a triangle with a base of 70 mm and a height of 60 mm into a rectangle and then into a square. Measure the side of the square.\nAnswers:\n2. √3600 = 60 mm.\n3. Rectangle 70 × 30 mm; √2100, about 45.8 mm.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "From quadrilateral to triangle of equal area",
+     "alt": "Quadrilateral ABCD. Through C a line parallel to the diagonal DB meets AB produced at E. Triangle AED has the same area as the quadrilateral, 2375 square millimetres."
+    },
+    {
+     "n": 2,
+     "title": "From pentagon to triangle of equal area",
+     "alt": "Pentagon ABCDE. A parallel to DA through E gives G and a parallel to DB through C gives F on the line AB. Triangle GFD has the same area as the pentagon."
+    },
+    {
+     "n": 3,
+     "title": "From rectangle to square of equal area",
+     "alt": "Rectangle 64 by 25 mm. The short side is turned down to E. The semicircle on AE and the lengthened side meet at X. BX is 40 mm, the side of the square of equal area."
+    }
+   ]
+  },
+  {
+   "id": "s1-technical-drawing-2-10",
+   "term": 2,
+   "week": 10,
+   "topic": "The Ellipse",
+   "subtopic": "Rectangle method, paper strip, foci, normal and tangent",
+   "minutes": 80,
+   "covers": [],
+   "objectives": "By the end of the lesson, students should be able to:\n1. name the parts of an ellipse.\n2. construct an ellipse by the rectangle method and with a paper strip.\n3. find the foci of an ellipse.\n4. draw the normal and the tangent at a point of the ellipse.",
+   "materials": "Drawing instruments, strips of stiff paper 80 × 10 mm, a tumbler with some water, a torch if there is one.",
+   "previous_knowledge": "In JSS 3 students drew the ellipse with two circles and with two pins and a thread.",
+   "introduction": "Tilt a tumbler half full of water and look at the edge of the water. Upright it is a circle, tilted an oval. Cut an orange straight and slanting: the same. \"A circle seen from the side becomes this curve. Tonight's soup plate, the lid of a pot in a picture, the wheel of a lorry in an advertisement: all are ellipses.\"",
+   "presentation": "Step 1: Words. The long axis AB is called the major axis, the short axis CD the minor axis. They halve each other at 90°. On the major axis lie two special points, the foci F₁ and F₂. For every point P of the ellipse the sum PF₁ + PF₂ is the same: it is equal to the major axis. (That is why the thread of JSS 3 worked.)\n\nStep 2: Rectangle method. Major axis 100 mm, minor axis 60 mm. Draw Figure 1.\n1. Draw the rectangle 100 × 60 mm and both axes.\n2. Divide the half axis on the left, 50 mm, into 5 equal parts and number them from A to the middle: 1 to 4.\n3. Divide the half side above A, 30 mm, into 5 equal parts and number them from A upwards.\n4. Join C to the marks on the side. Join D to the marks on the axis and lengthen.\n5. Line C1 and line D1 cross in a point of the ellipse, C2 and D2 in the next, and so on.\n6. Carry the points to the other three quarters: same distance from the axes.\n7. Join them freehand with one light swinging line, then thick. No corners at A and B: the curve is round there.\nEnd of the first period.\n\nStep 3: The paper strip. Draw Figure 2. It is the quickest method and needs no construction lines.\nOn the edge of a strip mark P, then S at 30 mm (half the minor axis) and R at 50 mm (half the major axis), both measured from P. Keep S on the major axis and R on the minor axis; mark the paper at P. Move the strip a little, mark again. Twelve points in two minutes. Every student does one ellipse over the drawing of Step 2: both must agree.\n\nStep 4: The foci. Take half the major axis, 50 mm, in the compasses. An arc about C cuts the major axis at F₁ and F₂.\nCheck: distance from the middle = √(50² - 30²) = √1600 = 40 mm.\n\nStep 5: Normal and tangent. Draw Figure 3. Take a point P on the curve.\n1. Join P to F₁ and F₂.\n2. Bisect the angle F₁PF₂. The bisector is the normal.\n3. The perpendicular to the normal at P is the tangent.\nCheck the rule of the foci on the figure: PF₁ = 74 mm, PF₂ = 26 mm, together 100 mm.\nWhere is it used? The stones of an elliptical arch are cut along normals. In a mirror of this shape light from one focus is reflected to the other.\n\nStep 6: Compare methods. Ask which method you would choose for a table top of 1.5 m (pins and thread), for a small neat drawing (rectangle or two circles), for a quick check (strip).\n\nBoard summary:\nMajor axis AB = 100, minor axis CD = 60 mm, at right angles\nRectangle method: divide half axis and half side into the same number of parts; C to the side marks, D through the axis marks; equal numbers cross on the ellipse (Figure 1)\nPaper strip: PR = half major axis, PS = half minor axis; S on the major, R on the minor axis (Figure 2)\nFoci: arc of half the major axis about C; √(50² - 30²) = 40 mm from the middle\nPF₁ + PF₂ = major axis\nNormal: bisector of angle F₁PF₂. Tangent: at right angles to it (Figure 3)",
+   "evaluation": "1. What are the two axes of an ellipse called?\n2. An ellipse has axes of 130 and 50 mm. How far are the foci from the middle?\n3. Into how many parts is the half side divided if the half axis has 6 parts?\n4. The strip for an ellipse of 80 × 50 mm: give the distances PS and PR.\n5. A point P is 62 mm from one focus. The major axis is 100 mm. How far is it from the other focus?\n6. How do you find the tangent at P?\nAnswers:\n1. Major axis and minor axis.\n2. √(65² - 25²) = √3600 = 60 mm.\n3. Six.\n4. PS = 25 mm, PR = 40 mm.\n5. 100 - 62 = 38 mm.\n6. Join P to the foci, bisect the angle (normal) and draw the perpendicular to the normal at P.",
+   "conclusion": "Students hold up their curves. The class looks for three illnesses: pointed ends, flat sides, bumps. The healthiest ellipse goes on the wall.",
+   "assignment": "1. Draw an ellipse of 120 × 80 mm by the rectangle method with 6 parts.\n2. Find its foci and draw normal and tangent at a point 40 mm from the minor axis.\n3. Draw an ellipse of 90 × 50 mm with a paper strip and write down the two marks.\nAnswers:\n2. Foci √(60² - 40²) = √2000, about 44.7 mm from the middle.\n3. PS = 25 mm, PR = 45 mm.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Ellipse by the rectangle method",
+     "alt": "A rectangle of 100 by 60 mm with its axes. The left half of the long axis and half of the left side are divided into five equal parts. Lines from C to the marks on the side and from D through the marks on the axis cross on the ellipse."
+    },
+    {
+     "n": 2,
+     "title": "Ellipse with a paper strip (trammel)",
+     "alt": "A strip of paper with marks P, S and R; PR is 50 mm and PS 30 mm. S lies on the long axis, R on the short axis; P then lies on the ellipse."
+    },
+    {
+     "n": 3,
+     "title": "Foci, normal and tangent of an ellipse",
+     "alt": "The arc of 50 mm about C cuts the long axis in the foci F1 and F2, 40 mm from the middle. The normal at P halves the angle F1 P F2; the tangent stands at right angles to it."
+    }
+   ]
+  },
+  {
+   "id": "s1-technical-drawing-3-01",
+   "term": 3,
+   "week": 1,
+   "topic": "Isometric Drawing",
+   "subtopic": "Crates, offsets and sloping faces",
+   "minutes": 80,
+   "covers": [],
+   "objectives": "By the end of the lesson, students should be able to:\n1. state the three directions of isometric axes and what may be measured on them.\n2. draw a prism with a six-sided base by the crate method.\n3. draw a sloping face from its end points.\n4. explain why a sloping line does not show its true length.",
+   "materials": "Drawing instruments with the 60° set square, a bolt head or six-sided pencil box, a wooden wedge or folded card model.",
+   "previous_knowledge": "In JSS 3 students drew boxes, stepped blocks and a block with a sloping top in isometric. They can draw hexagons.",
+   "introduction": "Hold a six-sided pencil so that the class sees its cut end. \"Draw this end in isometric. All its sides are equal, so I measure six equal lines, yes?\" Let one student try it on the board with equal sides at 30°. The result is no hexagon that anybody would buy. \"What went wrong?\"",
+   "presentation": "Step 1: The law of isometric drawing. The three axes stand 120° apart: one upright, two at 30° to the level line. True lengths may be measured only along these axes or parallel to them. Such lines are isometric lines. All others are non-isometric lines: never measure on them, never set off an angle with the protractor. They are found from their end points. The student at the board broke this law.\n\nStep 2: A hexagon in a crate. Draw Figure 1, first part. A regular hexagon with sides of 30 mm is put in a rectangle: length 60 mm (corner to corner), width 30 × √3, about 52 mm.\nThe corners lie on the edges of the crate: along the long side 15, 30 and 15 mm; along the short side halfway, 26 mm. These distances are parallel to the axes, so they may be carried over.\n\nStep 3: The prism, 35 mm high. Second part of Figure 1.\n1. Draw the isometric box 60 × 52 × 35 mm very lightly.\n2. Mark 15, 30, 15 on the two long edges of the top and 26 on the short edges.\n3. Join the six points: the top face.\n4. Drop uprights of 35 mm from the corners that can be seen; join their feet.\n5. Line in what is visible. The far edges are left out: in isometric we usually draw no hidden edges.\nNow measure the six sides of the top in the drawing: they are not equal on paper. In reality they are.\nEnd of the first period.\n\nStep 4: A sloping face. Draw Figure 2. The block is 80 × 40 × 50 mm. The slope starts 20 mm from the left end at a height of 15 mm and ends at the top 45 mm from the left end.\n1. Box of 80 × 40 × 50.\n2. On the front face go 20 mm along, 15 mm up: first end point. On the top edge go 45 mm along: second end point.\n3. Do the same at the back, or draw 40 mm lines parallel to the depth.\n4. Join and line in.\n\nStep 5: The length of the slope. True length: along 45 - 20 = 25 mm, up 50 - 15 = 35 mm; √(25² + 35²) = √1850, about 43 mm. Measured on the isometric drawing it is about 52 mm. A slope that leans the other way would come out too short. So write the end points as dimensions, never the length of the slanting line.\n\nStep 6: Practice. Each student picks one: (a) the hexagonal prism lying down on one side face, (b) a wedge 60 mm long, 30 mm wide, 40 mm high at one end and 0 at the other. Help with one question: \"Which box does it live in?\"\n\nBoard summary:\nIsometric axes: one upright, two at 30° to the level line\nMeasure only on lines parallel to the axes (isometric lines)\nOther lines and curves: find their end points or some of their points\nCrate method: draw the box in which the solid fits, mark offsets, join\nHexagon of side 30: crate 60 × 52, offsets 15, 30, 15 and 26 mm (Figure 1)\nSloping face: end points 20 along and 15 up, 45 along at the top (Figure 2)\nTrue length √(25² + 35²) = 43 mm; on the drawing about 52 mm\nHidden edges are usually left out",
+   "evaluation": "1. At which angle to the level line do the two receding axes stand?\n2. What is a non-isometric line, and how is it drawn?\n3. A regular hexagon has sides of 24 mm. Give the size of its crate.\n4. Where on the long side of that crate do the corners lie?\n5. Why may you not use a protractor to set off the slope in an isometric drawing?\n6. A slope goes 30 mm along and 40 mm up. What is its true length?\nAnswers:\n1. 30°.\n2. A line not parallel to one of the axes; its two end points are found by measuring parallel to the axes, then joined.\n3. 48 mm × 24 × √3, about 41.6 mm.\n4. At 12 mm and 36 mm from the end (pieces of 12, 24 and 12 mm).\n5. Angles are changed in isometric; a right angle appears as 60° or 120°.\n6. √(30² + 40²) = 50 mm.",
+   "conclusion": "Call the student of the opening back to the board. With the crate the hexagon now succeeds. The class states the law in one sentence.",
+   "assignment": "1. Draw a six-sided pencil box in isometric: side of the hexagon 25 mm, height 70 mm, standing upright.\n2. Draw in isometric a house model: box 60 × 40 × 30 mm with a pointed roof, ridge 20 mm above the walls along the middle.\n3. Write down the offsets that you used in Task 1.\nAnswers:\n3. Crate 50 × 43.3 mm; offsets 12.5, 25, 12.5 and 21.7 mm.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Hexagonal prism drawn in a crate",
+     "alt": "1: plan of a regular hexagon with sides of 30 mm inside a rectangle of 60 by 52 mm; the corners lie 15, 30 and 15 mm along the long side and 26 mm up the short side. 2: the same distances laid off on an isometric box 35 mm high give the prism."
+    },
+    {
+     "n": 2,
+     "title": "A sloping face from its end points",
+     "alt": "1: an isometric box of 80 by 40 by 50 mm; the end points of the sloping edge are found 20 mm along and 15 mm up, and 45 mm along at the top. 2: the points are joined and the finished block with a sloping face is lined in."
+    }
+   ]
+  },
+  {
+   "id": "s1-technical-drawing-3-02",
+   "term": 3,
+   "week": 2,
+   "topic": "Isometric Drawing",
+   "subtopic": "Circles on three faces and rounded parts",
+   "minutes": 80,
+   "covers": [],
+   "objectives": "By the end of the lesson, students should be able to:\n1. draw an isometric circle on the top, front and side face of a cube.\n2. tell the direction of the long axis on each face.\n3. draw a rounded end and the depth of a hole by moving centres.\n4. draw a bracket with a rounded upright in isometric.",
+   "materials": "Drawing instruments, a card cube with a circle drawn on three faces, a tin.",
+   "previous_knowledge": "In JSS 3 students drew the isometric circle with four centres on one face. They can use a crate.",
+   "introduction": "Show the card cube from the edge. \"Three equal circles. How many of them look round?\" None. \"Do the ovals lean the same way?\" Students draw the three leanings in the air with a flat hand. Then turn the cube slowly and watch one circle open and close.",
+   "presentation": "Step 1: Three faces, three leanings. Draw Figure 1. Every isometric circle lies in a rhombus, the picture of the square round it, and touches the middle of its four sides. The long axis of the oval follows the long diagonal of the rhombus: level on the top face, rising to the right on the front face shown here, rising to the left on the side face. If an oval on the top of a tin leans, it is wrong; you see it at once.\n\nStep 2: Four centres, now on the front face. Draw Figure 2, part 1. The circle has a diameter of 40 mm.\n1. Draw the rhombus with sides of 40 mm: two upright sides, two sides at 30°.\n2. P and Q are the corners with the wide angle (120°). Join each to the middle of its two opposite sides.\n3. These lines cross in S and T.\n4. Large arcs about P and Q, small arcs about S and T, from middle to middle.\nThe large radius is 40 × 0.866 = 34.6 mm. Students draw it on the front face and then, without help, on the side face.\nThis four-centre oval is not a perfect ellipse, but good enough for a drawing by hand.\nEnd of the first period.\n\nStep 3: Half circles. A rounded end needs only the arcs that belong to it. For the top of the upright in Figure 2, part 2, draw the rhombus of the full circle Ø40 lightly and use its upper half.\n\nStep 4: Moving the centres. The upright is 12 mm thick. For the back edge we do not start again: we move every centre 12 mm along the depth axis and repeat the arc with the same radius. Then a short line at 30°, touching both arcs, closes the shape on the right shoulder. In the same way the far rim of the hole is found; a piece of it is seen because the hole is wide and the plate thin.\nAsk: \"When do we see nothing of the far rim?\" (When the hole is deep and narrow.)\n\nStep 5: The bracket. Students draw it full size: base 70 × 40 × 12 mm; upright 12 mm thick at the back edge, 40 mm wide in the middle of the length; centre of the arch 45 mm above the bottom, radius 20 mm; hole Ø20.\nOrder: box of the base; box of the upright, 40 wide and 65 high in all; centre lines on the front face of the upright; arcs front; arcs back; hole; lines in.\nTotal height: 45 + 20 = 65 mm.\n\nStep 6: Quick control. Three questions for every sheet: Do the arcs meet the straight sides without a corner? Does the hole lean like the arch? Are the back arcs moved exactly 12 mm along 30°?\n\nBoard summary:\nA circle in isometric is an oval in a rhombus; it touches the middle of the four sides\nLong axis: level on the top face, along the long diagonal on front and side face (Figure 1)\nFour centres: wide corners P and Q for the large arcs, crossing points S and T for the small ones (Figure 2)\nLarge radius = diameter × 0.866\nRounded end: only half of the arcs\nThickness or depth: move the centres along the depth axis and repeat the arcs\nBracket: base 70 × 40 × 12, upright 12 thick, R20, hole Ø20, total height 65 mm",
+   "evaluation": "1. Into which figure does the square round a circle change in isometric?\n2. How does the long axis lie on the top face?\n3. Which corners of the rhombus are centres of the large arcs?\n4. How large is the large radius for a circle of 60 mm diameter?\n5. How do you draw the back edge of a rounded plate that is 15 mm thick?\n6. A student draws the top of a tin with the long axis leaning to the right. What do you tell him?\nAnswers:\n1. A rhombus.\n2. Level.\n3. The two corners with the angle of 120°.\n4. 60 × 0.866 = about 52 mm.\n5. Move all centres 15 mm along the depth axis and repeat the arcs with the same radii.\n6. On a level face the long axis must be level.",
+   "conclusion": "Put the tin on the table, then on its side. Students show with a hand the direction of the long axis each time, before you say it.",
+   "assignment": "1. Draw a cube of 50 mm edge in isometric with a circle on all three visible faces.\n2. Finish the bracket and dimension it.\n3. Draw a round tin lying on its side: diameter 40 mm, length 60 mm.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Isometric circles on three faces of a cube",
+     "alt": "A cube with one isometric circle on each visible face. Each touches the middle of the four edges. The long axis is level on the top face, rises steeply to the right on the front face and to the left on the side face."
+    },
+    {
+     "n": 2,
+     "title": "From the isometric circle to a rounded bracket",
+     "alt": "1: a rhombus of 40 mm side with four arcs: P and Q are the centres of the large arcs, S and T of the small ones. 2: a bracket with a base and an upright with a rounded top and a round hole."
+    }
+   ]
+  },
+  {
+   "id": "s1-technical-drawing-3-03",
+   "term": 3,
+   "week": 3,
+   "topic": "Isometric Projection",
+   "subtopic": "The isometric scale and the sphere",
+   "minutes": 80,
+   "covers": [],
+   "objectives": "By the end of the lesson, students should be able to:\n1. explain the difference between isometric drawing and isometric projection.\n2. construct an isometric scale.\n3. calculate isometric lengths with the factor 0.816.\n4. draw a sphere resting on a block in isometric projection.",
+   "materials": "Drawing instruments, A4 paper, a card cube, a ball or an orange, a book.",
+   "previous_knowledge": "Students draw solids in isometric with true lengths along the axes.",
+   "introduction": "Hold the card cube so that one corner points at the eye of a student in the first row. \"Close one eye and hold up a ruler. How long does the edge seem?\" The edges lean away from the eye and look shorter than they are. \"But we always drew them full size! Have we been lying?\" A little, and today we find out how much.",
+   "presentation": "Step 1: Drawing and projection. If we look at a cube exactly along the line through two opposite corners, all edges look equally shortened: to about 82% of their length, exactly the factor √2/√3 = 0.816. A picture with this shortening is an isometric projection. An isometric drawing uses the true lengths; it has the same shape, but is 1 ÷ 0.816 = about 1.22 times as large. For boxes and brackets nobody minds. The difference matters when a sphere is in the picture.\n\nStep 2: The isometric scale. Draw Figure 1.\n1. From a point draw one line at 45° and one at 30° to a level line.\n2. Mark true millimetres on the 45° line: 10, 20, 30 and so on.\n3. Drop uprights to the 30° line. The marks there are the isometric lengths.\nReason: cos 45° ÷ cos 30° = 0.7071 ÷ 0.8660 = 0.8165, about 0.816.\nRead together: true 60 gives about 49 mm, true 80 gives about 65 mm.\nCheck: 60 × 0.816 = 48.96; 80 × 0.816 = 65.28.\nEvery student makes the scale on the edge of a strip of paper up to 100 mm.\nEnd of the first period.\n\nStep 3: The outline of a sphere. Turn the ball. \"Does it ever look like an oval?\" Never. From every side the outline is a circle with its true radius. So in an isometric projection the ball keeps its true radius, while the block under it is drawn with the isometric scale. If we use true lengths for the block, the ball would look too small, and we would have to enlarge its radius 1.22 times.\n\nStep 4: Ball on a block. Block 60 × 60 × 20 mm, ball of radius 20 mm on the middle of the top. Draw Figure 2.\n1. Isometric lengths: 60 × 0.816 = 48.96, about 49 mm; 20 × 0.816 = 16.32, about 16.3 mm.\n2. Draw the block 49 × 49 × 16.3.\n3. The diagonals of the top face give its middle: the point of contact.\n4. Go up from there by the isometric length of the radius, 16.3 mm. Here is the centre.\n5. Draw the circle with the TRUE radius, 20 mm.\nThe circle reaches below the point of contact: 20 - 16.3 = 3.7 mm. So the point of contact is hidden behind the ball. Many students draw the ball standing on that point like a coin; that is the typical fault.\n\nStep 5: Practice. Groups draw a ball of radius 15 mm on a round disc of 60 mm diameter and 10 mm height, all with the isometric scale. Values to check: 60 → 49 mm, 10 → 8.2 mm, centre 12.2 mm above the point of contact, circle of 15 mm.\n\nBoard summary:\nIsometric projection: all lengths along the axes × 0.816\nIsometric drawing: true lengths; same shape, about 1.22 times larger\nIsometric scale: true lengths on a 45° line, dropped to a 30° line (Figure 1)\nFactor: cos 45° ÷ cos 30° = 0.816\n60 mm → 49 mm; 20 mm → 16.3 mm\nA sphere is always drawn as a circle with its true radius\nBall on a block (Figure 2): centre above the point of contact by radius × 0.816; the point of contact is hidden",
+   "evaluation": "1. By which factor are lengths shortened in an isometric projection?\n2. How long is an edge of 75 mm in isometric projection?\n3. Which two angles are used to construct the isometric scale?\n4. With which radius do you draw a sphere of 50 mm diameter in isometric projection?\n5. How far is the centre of that sphere drawn above the point where it touches the block?\n6. When do you need the isometric scale?\nAnswers:\n1. 0.816 (about 82%).\n2. 75 × 0.816 = 61.2 mm.\n3. 45° and 30°.\n4. 25 mm.\n5. 25 × 0.816 = 20.4 mm.\n6. When a sphere is drawn together with other solids, or when a true projection is asked for.",
+   "conclusion": "Answer the opening question: \"Have we been lying?\" Students complete the sentence: \"An isometric drawing is right in shape and wrong only in ...\" (size).",
+   "assignment": "1. Make a table of isometric lengths for 10, 25, 40, 55 and 90 mm.\n2. Draw in isometric projection a ball of 40 mm diameter on a cube of 50 mm edge.\n3. Explain to a friend in four sentences why a ball never looks oval.\nAnswers:\n1. 8.2, 20.4, 32.6, 44.9 and 73.4 mm.\n2. Edge 40.8 mm; centre 16.3 mm above the middle of the top; radius 20 mm.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Constructing the isometric scale",
+     "alt": "From one point two lines rise at 45 and at 30 degrees. True millimetres 0 to 90 are marked on the 45 degree line and carried straight down to the 30 degree line, where they become shorter: 100 becomes about 82."
+    },
+    {
+     "n": 2,
+     "title": "Ball on a block in isometric projection",
+     "alt": "A square block, drawn with the isometric scale, carries a ball. The point of contact is the middle of the top face. The centre stands 16.3 mm above it, but the ball is drawn with its true radius of 20 mm and covers the point of contact."
+    }
+   ]
+  },
+  {
+   "id": "s1-technical-drawing-3-04",
+   "term": 3,
+   "week": 4,
+   "topic": "Oblique Drawing",
+   "subtopic": "Best position, a shaft bracket and circles on receding faces",
+   "minutes": 80,
+   "covers": [],
+   "objectives": "By the end of the lesson, students should be able to:\n1. choose the best front face for an oblique drawing.\n2. tell cavalier from cabinet drawing.\n3. draw a bracket with arcs and a hole in cabinet drawing.\n4. plot a circle on a receding face with ordinates.",
+   "materials": "Drawing instruments with the 45° set square, a tin, a bracket or hinge from a door.",
+   "previous_knowledge": "In JSS 3 students drew cubes and a block with a hole in cavalier and cabinet. They can move centres along an axis.",
+   "introduction": "Give the tin to a student: \"You have one minute for a picture of this tin that shows it is round.\" He draws an oval, corrects it, draws again. Turn the tin so that its bottom faces him: \"And now with compasses.\" Two circles and two lines, ten seconds. The object did not change. What changed?",
+   "presentation": "Step 1: Oblique drawing in short. The front face is drawn true: true lengths, true angles, true circles. The third direction goes back at 45°. Cavalier: depth in full length; it looks too deep. Cabinet: depth in half; it looks natural. Today we use cabinet with 45°.\n\nStep 2: Choose the front. Draw Figure 1. A roller Ø40, 60 mm long. In part 1 the round end is in front: compasses. In part 2 it stands at the side: an oval that must be plotted point by point.\nTwo rules. 1: put the face with circles and curves in front. 2: if there are none, put the longest side level in front, so that the drawing does not look too deep.\nTest: Which face goes in front for a gear wheel, a letter box, a ruler, a clock?\n\nStep 3: The shaft bracket. Draw Figure 2. Front: base 80 × 15 mm; arch of R22 about a centre 40 mm above the bottom; hole Ø24. True depth 40 mm, drawn 40 ÷ 2 = 20 mm.\n1. Draw the front face complete, with compasses, as in a flat view.\n2. From every visible corner draw a line at 45°, 20 mm long.\n3. Move the centre along 45° by 20 mm. About the new centre repeat the arch R22 and the hole R12.\n4. Draw the common tangent at 45° that touches both arches at the top left.\n5. Line in. Of the back hole only the piece that shows through the front hole is drawn.\nTotal height of the bracket: 40 + 22 = 62 mm. Wall round the hole: 22 - 12 = 10 mm.\nEnd of the first period.\n\nStep 4: When a circle must go to the side. Draw Figure 3. A circle of Ø60 on the receding face, cabinet.\n1. Draw the true circle beside it. Divide its level diameter into steps of 10 mm and draw upright lines, the ordinates.\n2. Calculate or measure the half ordinates. In the middle 30 mm; at 10 mm from the middle √(900 - 100) = √800 = 28.3 mm; at 20 mm √(900 - 400) = √500 = 22.4 mm; at 30 mm 0.\n3. On the side face the diameter lies along 45°, and its steps are halved: 5 mm. The upright direction stays true: 28.3 and 22.4 mm up and down.\n4. Join the points freehand in one swing.\nThis method of ordinates works for every curve, also a crooked one, and also in isometric.\n\nStep 5: Practice. All draw the bracket. Those who finish add an oil hole: a circle Ø10 on the right end of the base. This end is 15 mm high, so 2.5 mm stay above and below the hole. They plot it with ordinates every 2.5 mm.\n\nBoard summary:\nOblique drawing: front face true, depth at 45°\nCavalier: full depth. Cabinet: half depth\nBest position: circles and curves in front (Figure 1)\nShaft bracket (Figure 2): draw the front, lines at 45°, move the centre by 40 ÷ 2 = 20 mm, repeat the arcs, tangent at 45°\nCircle on the receding face: ordinates (Figure 3)\nØ60: half ordinates 30, 28.3 and 22.4 mm at 0, 10 and 20 mm from the middle; steps of 10 become 5 mm in cabinet\nThe method of ordinates works for every curve",
+   "evaluation": "1. Which face of an object do you put in front in an oblique drawing?\n2. A box is 70 mm deep. How long do you draw its depth in cabinet and in cavalier?\n3. Why is a cavalier drawing seldom used for customers?\n4. The bracket is made 60 mm deep. How far do you move the centre in cabinet?\n5. A circle has a radius of 25 mm. Calculate the half ordinate 15 mm from the middle.\n6. On the receding face in cabinet, which steps are drawn for ordinates 8 mm apart?\nAnswers:\n1. The face with circles, arcs or most detail.\n2. 35 mm; 70 mm.\n3. It looks deeper than the object is.\n4. 30 mm.\n5. √(25² - 15²) = √400 = 20 mm.\n6. 4 mm.",
+   "conclusion": "Ask the student with the tin for the drawing once more, this time in ten seconds. The class answers what had changed: not the object, but the choice of the front.",
+   "assignment": "1. Draw a wheel in cabinet: Ø70, 20 mm thick, hole Ø20.\n2. Calculate the half ordinates of a circle Ø80 at 0, 10, 20, 30 and 40 mm from the middle.\n3. Look at five pictures or things at home and write which face you would put in front, with one reason.\nAnswers:\n2. 40, 38.7, 34.6, 26.5 and 0 mm.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "The same roller in two positions",
+     "alt": "A roller 40 mm thick and 60 mm long in cabinet drawing. 1: the round end is in front and is a true circle. 2: the round end is on the receding side and becomes an oval that has to be plotted."
+    },
+    {
+     "n": 2,
+     "title": "Shaft bracket in cabinet drawing",
+     "alt": "The front face with its arch of 22 mm radius and hole of 24 mm is drawn true. All points and centres move back at 45 degrees by 20 mm, half of the true depth of 40 mm."
+    },
+    {
+     "n": 3,
+     "title": "A circle on the receding face by ordinates",
+     "alt": "Left: a true circle of 60 mm with ordinates every 10 mm; their half lengths are 30, 28.3 and 22.4 mm. Right: on the receding face the steps are 5 mm, the heights stay the same; the points give an oval."
+    }
+   ]
+  },
+  {
+   "id": "s1-technical-drawing-3-05",
+   "term": 3,
+   "week": 5,
+   "topic": "Orthographic Projection",
+   "subtopic": "Planes, quadrants, first and third angle",
+   "minutes": 80,
+   "covers": [],
+   "objectives": "By the end of the lesson, students should be able to:\n1. name the planes of projection and the four quadrants.\n2. explain how the planes are opened to one sheet.\n3. place views correctly in first and in third angle projection.\n4. state when a line is seen in its true length.",
+   "materials": "A card folded once (two planes) and a second card slit into it to make four quadrants, a small box, a pencil, a torch or the sun.",
+   "previous_knowledge": "In JSS 3 students drew three views in first and third angle by rule. Now they learn where the rule comes from.",
+   "introduction": "Hold a box in front of the wall and let the torch shine straight at it: a shadow on the wall. Shine from above: a shadow on the table. \"Two shadows, two messages. How do I get the wall and the table on one flat sheet of paper?\" Somebody will show it with a folded exercise book.",
+   "presentation": "Step 1: Two planes. The wall is the vertical plane VP, the table is the horizontal plane HP. They meet in the line XY. We look straight at VP and get the front view; straight down on HP and get the plan. \"Straight\" means that all lines of sight are parallel and stand at right angles to the plane. That is what the word orthographic tells us.\n\nStep 2: Four quadrants. Draw Figure 1 and show it with the slit cards. First quadrant: in front of VP, above HP. Second: behind VP, above HP. Third: behind VP, below HP. Fourth: in front of VP, below HP.\nNow open the cards: HP turns down in front until it is flat with VP. In the first quadrant the plan lands below the front view, in the third above it. In the second and fourth both views land on top of each other and cannot be read. So only first and third angle are used.\n\nStep 3: First angle step by step. Draw Figure 2. The object stands between the eye and the plane; each view falls on the plane behind the object. The front view goes to VP; the plan goes to HP below. After opening, points of the plan lie exactly under the same points of the front view: the broken lines prove it.\nStudents do it with box and folded card, trace round the box on both planes and open the card.\nEnd of the first period.\n\nStep 4: Third angle and the end view. Now think of the planes as glass standing between eye and object. The plan is seen on the glass above, so it is drawn above. A third plane at the side takes the end view. Draw Figure 3. First angle: what you see from the left is drawn on the right. Third angle: what you see from the left is drawn on the left. The shape of a view is the same in both; only its place changes. The symbol, a cut cone with two circles, tells the reader which system is used, and one sheet never mixes both.\n\nStep 5: The pencil test. Hold a 60 mm pencil parallel to wall and table: front view 60, plan 60. Hold it upright: front view 60, plan only a point. Hold it parallel to the wall but rising at 30°: the front view shows 60 mm and the true angle; the plan is shorter: 60 × cos 30° = 60 × 0.866, about 52 mm.\nRule: a line shows its true length only on a plane to which it is parallel. The same holds for the shape of a face.\n\nStep 6: Practice. Students sketch both arrangements for a stepped block of 40 × 35 × 40 mm like the one in Figure 2 and write the name of each view under it.\n\nBoard summary:\nVP: vertical plane, takes the front view. HP: horizontal plane, takes the plan. They meet in XY\nOrthographic: parallel lines of sight at right angles to the plane\nQuadrants: 1st in front of VP and above HP; 2nd behind, above; 3rd behind, below; 4th in front, below (Figure 1)\n2nd and 4th are not used: the views would overlap\nFirst angle: eye, object, plane; plan below, view from the left on the right (Figure 2)\nThird angle: eye, plane, object; plan above, view from the left on the left (Figure 3)\nTrue length: only on a plane parallel to the line\n60 mm pencil at 30° to HP: plan 60 × 0.866, about 52 mm",
+   "evaluation": "1. Which plane takes the plan?\n2. In which quadrant does an object stand that is behind VP and below HP?\n3. Why are the second and fourth quadrants not used?\n4. In first angle, where do you draw the view from the left?\n5. A rod 80 mm long is parallel to VP and makes 60° with HP. How long is its plan?\n6. What does the symbol with the cut cone tell the reader?\nAnswers:\n1. The horizontal plane HP.\n2. The third.\n3. After opening, plan and front view fall on each other.\n4. On the right of the front view.\n5. 80 × cos 60° = 80 × 0.5 = 40 mm.\n6. Whether the views are in first or in third angle projection.",
+   "conclusion": "Four corners of the room are the four quadrants. You call \"Behind the wall, under the table!\" and students point to the right corner. Then \"Which system? The plan is above!\" (Third angle.)",
+   "assignment": "1. Make the slit card model of the four quadrants and label VP, HP and XY.\n2. Draw the front view and the plan of a box of 50 × 30 × 20 mm in first angle, then in third angle.\n3. A stick of 100 mm is parallel to HP and makes 45° with VP. Which view shows the true length, and how long is the other one?\nAnswers:\n3. The plan shows 100 mm; the front view shows 100 × 0.707 = about 71 mm.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "The two planes and four quadrants",
+     "alt": "The upright plane VP and the level plane HP cross in the line XY. In front of VP and above HP lies the first quadrant, behind VP and above HP the second, behind and below the third, in front and below the fourth."
+    },
+    {
+     "n": 2,
+     "title": "First angle: the block, its views and the opened planes",
+     "alt": "Left: a block stands in front of the upright plane and above the level plane; its front view falls on the upright plane, its plan on the level plane. Right: the level plane is turned down, and the plan lies below the front view."
+    },
+    {
+     "n": 3,
+     "title": "Places of the views and symbols of the two systems",
+     "alt": "First angle: the plan stands below the front view and the view from the left on the right side. Third angle: the plan stands above and the view from the left on the left side. Below each the symbol, a cut cone with its two circles."
+    }
+   ]
+  },
+  {
+   "id": "s1-technical-drawing-3-06",
+   "term": 3,
+   "week": 6,
+   "topic": "Orthographic Projection",
+   "subtopic": "First angle: a bracket with hole and slot",
+   "minutes": 80,
+   "covers": [],
+   "objectives": "By the end of the lesson, students should be able to:\n1. choose the front view of an object.\n2. plan the layout of three views on a sheet.\n3. draw three views of a bracket in first angle with hidden and centre lines.\n4. use a 45° line to carry depths from plan to end view.",
+   "materials": "Boards with A4 sheets, drawing instruments; a model of the bracket from card, soap or soft wood, or Figure 1 on the board.",
+   "previous_knowledge": "Students know the places of the views in first angle and the lines for hidden edges and axes.",
+   "introduction": "Hide the model in a bag. Two students feel it with their hands and answer only yes or no; the class asks: \"Is there a hole? Does the hole go right through? Is the slot at the front?\" After ten questions sketch what the class knows. \"Our three views must answer all of these questions without a bag.\"",
+   "presentation": "Step 1: Read the object. Draw Figure 1. Base 80 × 50 × 15 mm with a slot 24 mm wide and 20 mm deep at the front edge. At the back an upright, 15 mm thick, total height 55 mm. Hole Ø20 through the upright, centre 35 mm above the bottom and in the middle of the length.\nFront view: the side that shows most of the shape with the fewest hidden lines. Here the arrow looks at the hole and the open side of the slot.\n\nStep 2: Layout. First angle: front view top left, plan below it, view from the left on the right side. Gap between the views 20 mm.\nWidth: 80 + 20 + 50 = 150 mm. Height: 55 + 20 + 50 = 125 mm.\nFree space on A4 lying, above the title block: 267 × 150 mm.\nLeft margin (267 - 150) ÷ 2 = 58.5 mm, top margin (150 - 125) ÷ 2 = 12.5 mm.\nEnd of the first period.\n\nStep 3: Front view and plan. Draw Figure 2 part by part. All three views grow together; nobody finishes one view first.\n1. Light boxes: 80 × 55 and below it 80 × 50.\n2. Centre lines of the hole; circle Ø20 in the front view.\n3. Front view: a line 15 mm above the bottom (top of the base); slot: two uprights 24 mm apart, up to that line.\n4. Plan: upright = a strip of 15 mm along the upper edge, because the back of the object lies nearest to XY. Slot: 24 wide, 20 deep at the lower edge.\n5. Project the hole down: in the plan it is hidden. Two broken lines 20 mm apart, only inside the strip of the upright.\n\nStep 4: The end view with the 45° line. Draw a line at 45° from the corner between the views. Level lines from the plan go to it, turn, and rise into the end view. They carry the depths 15, 30 and 50 mm. Heights 15 and 55 come level from the front view.\nIn the view from the left the back of the object is on the left, so the upright stands on the left.\nHidden there: the hole (two level broken lines, 25 and 45 mm above the bottom) and the bottom of the slot (one upright broken line, 30 mm from the back).\nWhy 25 and 45? 35 - 10 = 25, 35 + 10 = 45.\n\nStep 5: Line in and dimension. Circles, then level lines from top to bottom, then uprights from left to right. Dimension each size once: 80 and 50, 55 and 15, thickness 15, slot 24 × 20, hole Ø20 with its place 35 and 40. Write FIRST ANGLE or draw the symbol.\n\nStep 6: Check in pairs. The partner asks the ten questions of the game; the drawing must answer.\n\nBoard summary:\nFront view: shows most of the shape, fewest hidden lines\nFirst angle: plan below, view from the left on the right (Figure 2)\nLayout: 80 + 20 + 50 = 150 wide, 55 + 20 + 50 = 125 high\nOrder: light boxes, centre lines, circles, details in all views together, lining in, dimensions\n45° line: carries depths from the plan to the end view\nHidden: hole in plan and end view, bottom of the slot in the end view\nBracket: base 80 × 50 × 15, upright 15 thick and 55 high, hole Ø20, slot 24 × 20 (Figure 1)",
+   "evaluation": "1. How do you choose the front view?\n2. Which sizes does the 45° line carry?\n3. In the plan of the bracket, which lines are broken lines?\n4. How high above the bottom are the two broken lines of the hole in the end view?\n5. The gap between the views is made 25 mm. How wide are the three views together now?\n6. Why does the upright stand at the upper edge of the plan in first angle?\nAnswers:\n1. It should show most of the shape and as few hidden edges as possible.\n2. The depths.\n3. The two edges of the hole through the upright.\n4. 25 mm and 45 mm.\n5. 80 + 25 + 50 = 155 mm.\n6. The upright is at the back, and the back of the object lies nearest to the line XY.",
+   "conclusion": "Take the model out of the bag at last. Turn it to the front, from the left, from above; each time students point to the view on their sheets that shows it.",
+   "assignment": "1. Finish the sheet with title block and dimensions.\n2. Draw the bracket again with the slot moved to the left end of the front edge. Which views change?\n3. Sketch the view from the right. What is different from the view from the left?\nAnswers:\n2. All three: front view, plan and the end view, where the slot is now open and seen.\n3. The upright stands on the right; it is the mirror image, with the same hidden lines.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Bracket with hole and slot",
+     "alt": "Isometric picture of a bracket: base 80 by 50 by 15 mm with a slot 24 mm wide and 20 mm deep at the front; at the back an upright 15 mm thick, 55 mm high in all, with a hole of 20 mm diameter. An arrow shows the direction of the front view."
+    },
+    {
+     "n": 2,
+     "title": "The bracket in first angle projection",
+     "alt": "Front view at the top left, plan below it, end view from the left on the right. Projection lines run from the plan to a line at 45 degrees and up to the end view and carry the depths 15, 30 and 50 mm. Broken lines show the hidden hole and slot."
+    }
+   ]
+  },
+  {
+   "id": "s1-technical-drawing-3-07",
+   "term": 3,
+   "week": 7,
+   "topic": "Orthographic Projection",
+   "subtopic": "Third angle: a wedge block with a groove",
+   "minutes": 80,
+   "covers": [],
+   "objectives": "By the end of the lesson, students should be able to:\n1. arrange three views in third angle projection.\n2. project the points where a groove cuts a sloping face.\n3. find the true length of a sloping edge in the right view.\n4. change a drawing from first to third angle.",
+   "materials": "Drawing instruments, A4 sheets, a block cut from soap, yam or card like Figure 1, a knife only for the teacher.",
+   "previous_knowledge": "Students can draw three views in first angle with the 45° line.",
+   "introduction": "Put two unlabelled sheets side by side, last week's bracket in first angle and the same views in third angle. \"One of these two makers builds the thing upside down in his head. Which sheet is wrong?\" None! Only a sign is missing. A drawing without the symbol of projection is like a number without a unit.",
+   "presentation": "Step 1: The places of the views. Third angle: the glass stands between eye and object. Plan above the front view. View from the left on the left, view from the right on the right. Memory help: a view stands on the side from which you look. In first angle it stands on the other side.\n\nStep 2: Read the object. Draw Figure 1. Block 70 × 40 × 40 mm. The left end is only 15 mm high; from there a face slopes up to the full height at 40 mm from the left. A groove, 14 mm wide and 12 mm deep, runs along the middle of the top.\nBottom of the groove: 40 - 12 = 28 mm above the ground. Side walls of the block beside the groove: (40 - 14) ÷ 2 = 13 mm each.\n\nStep 3: Front view first. Draw Figure 2, the lower right part: rectangle 70 × 40; the sloping line from a height of 15 mm at the left edge to the top edge 40 mm from the left. The bottom of the groove lies behind the front wall: a broken line at a height of 28 mm. It starts at the sloping line.\nEnd of the first period.\n\nStep 4: View from the left. It stands on the left. Outline 40 × 40; groove 14 wide and 12 deep, open at the top. The level line at 15 mm is the lower edge of the sloping face. Heights come over from the front view.\n\nStep 5: Plan above. Rectangle 70 × 40. The upper edge of the slope is a line across at 40 mm from the left, that is 30 mm from the right end, but broken by the groove. Where does the groove end on the slope? This is the point of the lesson: take the point where the broken line at 28 mm meets the sloping line and project it up into the plan.\nCheck by calculation: the slope rises 40 - 15 = 25 mm over 40 mm. To reach 28 mm it must rise 28 - 15 = 13 mm. 13 ÷ 25 × 40 = 20.8 mm from the left. In the plan the groove runs from there to the right end.\nStudents first guess the shape in the plan, then project; compare.\n\nStep 6: True length. The sloping edge is parallel to VP, so the front view shows its true length: √(40² + 25²) = √2225, about 47 mm. In the plan it measures only 40 mm, from the left only 25 mm. The true shape of the whole sloping face is 47 mm × 40 mm with the groove cut in; none of the three views shows it. Ask who would need it (the person who covers it with a sheet of metal).\n\nBoard summary:\nThird angle: plan above, view from the left on the left; a view stands on the side from which you look (Figure 2)\nBlock 70 × 40 × 40, slope from 15 to 40 mm high over 40 mm, groove 14 × 12 (Figure 1)\nBottom of the groove 28 mm high: broken line in the front view\nEnd of the groove on the slope: project the point from the front view; 13 ÷ 25 × 40 = 20.8 mm from the left\nTrue length of the slope: front view, √(40² + 25²) = 47 mm\nFirst to third angle: the views stay the same, their places change, the symbol changes",
+   "evaluation": "1. Where does the view from the right stand in third angle projection?\n2. Why is the bottom of the groove a broken line in the front view?\n3. Which view shows the true length of the sloping edge, and why?\n4. The groove is made only 7 mm deep. How high is its bottom, and how far from the left end does it leave the slope?\n5. A drawing in first angle shall be changed to third angle. What must be done with the plan?\n6. Is the sloping face seen in its true shape in the plan? Give the reason.\nAnswers:\n1. On the right of the front view.\n2. It lies behind the front wall of the groove.\n3. The front view, because the edge is parallel to the vertical plane.\n4. 40 - 7 = 33 mm; (33 - 15) ÷ 25 × 40 = 28.8 mm.\n5. It is moved from below to above the front view, without turning it.\n6. No, the face is not parallel to the horizontal plane; the plan shows 40 mm in place of 47 mm.",
+   "conclusion": "Show the two sheets of the opening again. Two students draw the correct symbol on each. The class says the memory help aloud.",
+   "assignment": "1. Draw last week's bracket in third angle with plan, front view and view from the left.\n2. Draw the wedge block without the groove but with a hole Ø12 straight down through the flat top part, 15 mm from the right end, in three views, third angle.\n3. Calculate the true length of a slope that rises 30 mm over 40 mm.\nAnswers:\n3. √(40² + 30²) = 50 mm.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Wedge block with a groove",
+     "alt": "Isometric picture of a block 70 by 40 by 40 mm. A sloping face falls from a height of 40 to 15 mm at the left end. A groove 14 mm wide and 12 mm deep runs along the top and cuts into the sloping face."
+    },
+    {
+     "n": 2,
+     "title": "The wedge block in third angle projection",
+     "alt": "The plan stands above the front view and the view from the left on its left side. The sloping line in the front view, drawn in red, shows the true length of 47 mm. The bottom of the groove is a hidden line in the front view."
+    }
+   ],
+   "care": "Read this first: Only the teacher cuts the model from soap or yam, on a board and before the lesson. The knife is locked away at once. If a card model does the job, use card."
+  },
+  {
+   "id": "s1-technical-drawing-3-08",
+   "term": 3,
+   "week": 8,
+   "topic": "Reading Drawings",
+   "subtopic": "Finding the missing view and the solid",
+   "minutes": 80,
+   "covers": [],
+   "objectives": "By the end of the lesson, students should be able to:\n1. read shapes from two given views by numbering corners.\n2. draw the missing third view.\n3. draw the solid in isometric from its views.\n4. show that two views may fit more than one solid.",
+   "materials": "Drawing instruments, soap or yam cubes and a knife for the teacher, or plasticine or clay for the students, Figure 1 on the board.",
+   "previous_knowledge": "Students can draw three views in both systems and isometric solids with sloping faces.",
+   "introduction": "Draw one square on the board. \"This is the front view. What is the object?\" (A cube, a book, a box, a round tin!) Draw a second square below: \"And this is the plan. Now it is clear?\" Most say: a cube. Take a wedge out of your bag and hold it in both directions. Silence. Then questions.",
+   "presentation": "Step 1: One view is a riddle. Leave the two squares on the board. Ask only for ideas: which bodies give a square from the front and a square from above? Let students shape them in clay. Keep the results; we come back in Step 6.\n\nStep 2: Two given views. Draw Figure 1 (first angle). Read it in sentences. Front view: 60 mm long, a low step of 20 mm on the left, an upright 25 mm wide and 45 mm high on the right. View from the left: 40 mm deep; the outline has a sloping edge; there is one level line at 20 mm.\nAsk: \"What does a line in a view mean?\" Three answers: the edge between two faces, a face seen on its edge, or the outline of a round surface.\n\nStep 3: Number the corners. Every corner of the front view is an edge that runs back. So it carries two numbers, front corner first. Corners 1 and 2 on the left edge at a height of 20 mm, corners 3 and 4 where the step meets the upright, corners 5 and 6 at the top. In the view from the left the front is on the right. The top edge ends 20 mm before the front: corner 5 lies 20 mm back, corner 3 right at the front. So the front face of the upright leans back from 3 to 5.\nEnd of the first period.\n\nStep 4: The missing plan. Draw Figure 2, left side. Project the lengths down from the front view: 0, 35 and 60 mm. (60 - 25 = 35.) Carry the depths: 0, 20 and 40 mm.\nOutline 60 × 40. A line across at 35 mm: upright begins. On the upright a level line at a depth of 20 mm: the upper edge of the leaning face. Write the numbers; 4 and 6 fall on one point, because 6 stands straight above 4.\n\nStep 5: The solid. Figure 2, right side. Draw the isometric crate 60 × 40 × 45. Lay in the step, then the points 3, 4, 5, 6, then the same edges at the right end, then join. The leaning edge from 3 to 5 is not parallel to an axis: end points only. Its true length: √(20² + 25²) = √1025, about 32 mm. Which view shows it? (The view from the left.)\n\nStep 6: Back to the squares. Now draw Figure 3. Cube, wedge and quarter round block all give a square from the front and from above. The view from the side decides: square, triangle, quarter circle. Compare with the clay models of Step 1. Rule for the draughtsman: draw as many views as are needed so that only one solid is possible.\n\nBoard summary:\nOne view shows two directions; two views may still fit several solids (Figure 3)\nA line in a view is: an edge between faces, a face seen on its edge, or the outline of a curved surface\nMethod: read sizes, number the corners, project lengths and depths, draw the third view, check with the solid\nMissing plan (Figure 2): outline 60 × 40, line at 60 - 25 = 35 mm, line on the upright at a depth of 20 mm\nSolid: crate 60 × 40 × 45, points by offsets, join\nLeaning edge: true length √(20² + 25²) = 32 mm, seen in the view from the left (Figure 1)",
+   "evaluation": "1. Give three meanings of a line in a view.\n2. In first angle, on which side is the front of the object in the view from the left?\n3. The upright of the block is made 30 mm wide. Where is the line across the plan now?\n4. What are the front view and the plan of a round tin that stands upright?\n5. Which third view tells the cube from the wedge?\n6. Name a solid whose three views are three equal circles.\nAnswers:\n1. An edge between two faces, a face seen on its edge, the outline of a curved surface.\n2. On the right side, away from the front view.\n3. At 60 - 30 = 30 mm from the left end.\n4. A rectangle and a circle.\n5. The view from the side.\n6. A sphere.",
+   "conclusion": "Riddle round: one student thinks of a solid and draws one view; the others may ask for one more view of their choice, then guess.",
+   "assignment": "1. A solid has this front view: rectangle 50 mm long and 30 mm high with an upright line in the middle. Its plan is an L: the left half is 30 mm deep, the right half has only the back 15 mm. Sketch the solid and the view from the left.\n2. Draw the block of Figure 1 with the leaning face changed into an upright one, three views and isometric.\n3. Find three solids whose plan is a circle and write their front views.\nAnswers:\n1. An L-shaped block, 30 mm high everywhere. View from the left: a square of 30 × 30 mm with a hidden upright line 15 mm from the front.\n3. For example cylinder (rectangle), cone (triangle), sphere (circle).",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Two given views in first angle",
+     "alt": "Front view: a step 20 mm high and 60 mm long with an upright 25 mm wide and 45 mm high on the right. View from the left, on the right side: 40 mm deep, with a sloping edge from a height of 20 mm at the front to 45 mm. Red numbers name corners."
+    },
+    {
+     "n": 2,
+     "title": "The missing plan and the solid",
+     "alt": "Left: plan of 60 by 40 mm with a line 25 mm from the right end and a short line across the upright, halfway. Right: the solid in isometric with a low step and an upright whose front face slopes back. The numbers of the corners agree in both."
+    },
+    {
+     "n": 3,
+     "title": "Three solids with the same front view and the same plan",
+     "alt": "Above: a square as front view and a square as plan. Below: a cube, a wedge and a quarter round block. All three fit the two views; only the view from the side tells them apart."
+    }
+   ],
+   "care": "Read this first: If models are cut from yam or soap, the teacher cuts them. Students shape clay or plasticine. Hands are washed afterwards, and food used as a model is not eaten."
+  },
+  {
+   "id": "s1-technical-drawing-3-09",
+   "term": 3,
+   "week": 9,
+   "topic": "Freehand Drawing and Sketching",
+   "subtopic": "Proportion, sketches of real objects and exploded sketches",
+   "minutes": 80,
+   "covers": [],
+   "objectives": "By the end of the lesson, students should be able to:\n1. estimate proportions with a unit.\n2. sketch an object in stages from boxes to finished outline.\n3. make an exploded sketch of parts along one axis.\n4. add notes and sizes to a sketch so that somebody can work from it.",
+   "materials": "HB pencils, plain and squared paper, erasers; a padlock, a bolt with nut and washer, a tap or a hinge.",
+   "previous_knowledge": "In JSS 1 students sketched lines, circles, boxes and a mallet. They know isometric directions and views.",
+   "introduction": "Tell: \"The mechanic in Nnewi needs a part. The dealer in Kano is on the phone. No drawing board, only a pencil and the back of a receipt. Five minutes later a photograph of the sketch arrives in Kano, and the right part goes on the bus.\" Ask what must be on that receipt. Keep the list on the board: shape, sizes, material, number of pieces.",
+   "presentation": "Step 1: What a technical sketch is. It is made without instruments, but not without order. It follows the rules: views in their places, line types, dimensions. It has no scale, but it has proportion: if a thing is twice as long as wide, it is so in the sketch.\nWarm-up, three minutes: ten level lines from left to right with the eye on the end point, ten uprights, five circles in light squares.\n\nStep 2: Proportion with a unit. Hold the pencil at arm's length, close one eye, and mark with the thumb the width of the keyhole plate or another short part. This is one unit. How often does it fit into the width, how often into the height? For the padlock: body about 7 units wide and 6 high; bow about 5 units high above it.\nPartners measure the same object separately and compare. A difference of one unit in seven is too much.\n\nStep 3: The padlock in three stages. Draw Figure 1.\n1. Boxes and centre line, very thin. Look only at proportion. Mistakes are corrected now, not later.\n2. Curves: half circles of the bow in their square, uprights, keyhole.\n3. Outline thick, construction left thin.\nEvery student sketches the padlock or another object from the table. No rulers; an eraser is allowed only in stage 1.\nEnd of the first period.\n\nStep 4: Exploded sketch. Unscrew bolt, washer and nut and lay them on the table in a row. Draw Figure 2. In an exploded sketch all parts lie on one axis, in the order in which they are put together, with gaps between them. It shows a mechanic how to assemble, and it needs hardly any words.\nOrder of drawing: the axis at 30°; light boxes for the parts; ovals of the round parts all leaning the same way; six-sided head and nut; thick outline.\nProportions that people use for sketching a bolt of diameter d: head about 0.7 d thick, nut about 0.8 d thick, both about 1.5 d across the flats. For d = 12 mm: 12 × 0.7 = 8.4 mm, 12 × 0.8 = 9.6 mm, 12 × 1.5 = 18 mm. They are for sketches only, not for ordering.\n\nStep 5: Make it useful. Add to the sketch: name of the part, number of pieces, material, sizes measured with a ruler, date and your name. Sketch the front view and the plan of the plate with its hole freehand on squared paper beside it.\n\nStep 6: Post test. Exchange sketches with another row. They choose the right object from the table by the sketch alone. Whoever is not understood asks what was missing.\n\nBoard summary:\nTechnical sketch: freehand, no scale, but right proportion, rules as in a drawing\nUnit method: compare all parts with one short length\nStages: 1 boxes and centre line, thin; 2 curves; 3 thick outline (Figure 1)\nExploded sketch: parts on one axis, in order of assembly, with gaps (Figure 2)\nBolt of diameter d for sketches: head 0.7 d thick, nut 0.8 d thick, 1.5 d across flats\nd = 12: 8.4, 9.6 and 18 mm\nNotes on a sketch: name, number, material, sizes, date",
+   "evaluation": "1. What does a technical sketch keep although it has no scale?\n2. In which stage are mistakes of proportion corrected?\n3. What is an exploded sketch used for?\n4. Sketch proportions for a bolt of 20 mm: give head thickness and width across flats.\n5. In which order do the parts lie in Figure 2, from the bolt outwards?\n6. Name four pieces of information that make a sketch useful for a maker.\nAnswers:\n1. The proportions of the object.\n2. In the first stage, with thin boxes.\n3. To show the parts of a thing and the order of putting them together.\n4. 20 × 0.7 = 14 mm and 20 × 1.5 = 30 mm.\n5. Bolt, plate, washer, nut.\n6. Any four: name, number of pieces, material, sizes, date, name of the person.",
+   "conclusion": "Return to the list for the receipt. The class compares it with today's sketches and adds what was forgotten.",
+   "assignment": "1. Sketch a kitchen object (kettle, spoon, stool) in three stages. Leave stage 1 visible.\n2. Make an exploded sketch of a biro: cap, tube, refill, end plug.\n3. Sketch the front view and plan of your school desk with its main sizes.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "A padlock sketched in three stages",
+     "alt": "1: a box of about 7 by 6 units with a square above it and a centre line, all thin. 2: half circles of the bow, uprights and keyhole. 3: the visible outline drawn thick."
+    },
+    {
+     "n": 2,
+     "title": "Exploded sketch of a bolted plate",
+     "alt": "Along one axis lie, from the lower left to the upper right, a bolt with six-sided head and threaded end, a square plate with a hole, a round washer and a six-sided nut, in the order in which they are put together."
+    }
+   ]
+  },
+  {
+   "id": "s1-technical-drawing-3-10",
+   "term": 3,
+   "week": 10,
+   "topic": "Year Project",
+   "subtopic": "A complete working drawing: the pen block",
+   "minutes": 80,
+   "covers": [],
+   "objectives": "By the end of the lesson, students should be able to:\n1. plan and draw a complete sheet with three views in third angle.\n2. dimension the drawing so that a carpenter can work from it.\n3. check a drawing with a list before handing it in.\n4. calculate the material needed.",
+   "materials": "A4 sheets, drawing instruments, a block of wood or soap as model, the list of marks copied on the board.",
+   "previous_knowledge": "The whole year: layout, lines, lettering, dimensioning, constructions, isometric and orthographic drawing.",
+   "introduction": "Put your own untidy bunch of pens on the table. They roll away. \"I need a block for three pens and a ruler. The carpenter in town starts tomorrow morning and he can only read, not guess.\" The class dictates what the block must have; write it down as a list of wishes: three holes, a groove, stands firmly, not too heavy.",
+   "presentation": "Step 1: From wish to sizes. Draw Figure 1 as a picture of the idea. Block 100 × 50 × 40 mm, hardwood. Three holes Ø12, 30 mm deep, in a row, 15 mm behind the front edge, centres at 20, 50 and 80 mm from the left. Groove for a ruler 6 mm wide, 15 mm deep, its front side 34 mm behind the front edge.\nTest the sizes before drawing. Under the holes: 40 - 30 = 10 mm of wood. In front of a hole: 15 - 6 = 9 mm. Between hole and groove: 34 - 21 = 13 mm. Behind the groove: 50 - 34 - 6 = 10 mm. Nothing is thinner than 9 mm: safe.\n\nStep 2: Layout. Third angle, scale 1:1. Front view 100 × 40; plan above 100 × 50; view from the right on the right side 50 × 40. Gap of 24 mm between front view and plan, 32 mm to the end view.\nWidth: 100 + 32 + 50 = 182 mm of 267 mm. Height: 40 + 24 + 50 = 114 mm of 150 mm above the title block. It fits.\nEnd of the first period.\n\nStep 3: Draw. Figure 2 shows the finished sheet; draw it on the board only as far as the class has worked.\n1. Border, title block, light boxes of the three views.\n2. Centre lines; three circles in the plan.\n3. Hidden lines: in the front view the holes and the bottom of the groove (25 mm above the ground, because 40 - 15 = 25); in the end view one hole hides the others.\n4. The groove in the end view is open: thick lines.\n5. Line in, dimension, letter.\nA drill leaves a small cone at the bottom of a hole; at this level we draw the bottom flat.\n\nStep 4: Check before you hand in. Read the list aloud, each student ticks: Are the views in the right places? Symbol? Every size once: 100, 50, 40; 3 × Ø12, 30 deep; 20, 30, 30 and 15; groove 6, 15 and 34? Hidden lines and centre lines? Title, scale, name, material?\n\nStep 5: Marks and material. Marks out of 40: layout and border 5; three correct views 15; hidden and centre lines 5; dimensions 8; lettering and title block 4; cleanness 3.\nMaterial: block 10 × 5 × 4 = 200 cm³. Fast students subtract the holes, 3 × 3.14 × 0.6² × 3 = about 10.2 cm³, and the groove, 10 × 0.6 × 1.5 = 9 cm³: 200 - 10.2 - 9 = 180.8 cm³. With 0.7 g per cm³ the block weighs about 127 g.\n\nBoard summary:\nPen block (Figure 1): 100 × 50 × 40 mm, hardwood; 3 holes Ø12, 30 deep; groove 6 × 15\nTest of sizes: 40 - 30 = 10, 15 - 6 = 9, 34 - 21 = 13 mm of wood remain\nThird angle: plan above, view from the right on the right (Figure 2)\nTotal: 182 mm wide, 114 mm high, scale 1:1 on A4\nOrder: border, boxes, centre lines, circles, hidden lines, outline, dimensions, lettering\nCheck: views, symbol, every size once, hidden and centre lines, title block\nMarks: layout 5, views 15, hidden and centre lines 5, dimensions 8, lettering 4, cleanness 3 = 40",
+   "evaluation": "1. How much wood stays under each hole?\n2. Which view stands above the front view in third angle?\n3. Why is the bottom of the groove a broken line in the front view?\n4. How far is the third hole from the right end of the block?\n5. Which size is missing: 100, 50, 40, 3 × Ø12, 20, 30, 30, 15, groove 6 wide and 34 from the front?\n6. A joiner wants the block of the same wood at twice every length. How many times heavier will it be?\nAnswers:\n1. 10 mm.\n2. The plan.\n3. It lies inside the block, behind the front face.\n4. 100 - 80 = 20 mm.\n5. The depths: holes 30 deep and groove 15 deep.\n6. 2 × 2 × 2 = 8 times.",
+   "conclusion": "Exhibition: all sheets lie on the tables. Each student writes a marks list for one sheet of another student and one sentence of praise. The best drawing goes to the carpenter.",
+   "assignment": "1. Finish the sheet, or draw it again if you have fewer than 20 marks.\n2. Design your own useful thing for a desk (stand for a phone, box for chalk) with sketch, three views and sizes.\n3. Holiday revision: write one page on each of the three terms with one construction that you can now do and could not do before.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "The pen block as a picture",
+     "alt": "Isometric picture of a block 100 by 50 by 40 mm with three round holes for pens and a narrow groove along the back for a ruler."
+    },
+    {
+     "n": 2,
+     "title": "Finished sheet: pen block in third angle",
+     "alt": "An A4 sheet with border and title block. Front view 100 by 40 mm with three hidden holes and the hidden bottom of the groove; plan above it with three circles and the groove; end view from the right with the groove 6 mm wide and 15 mm deep."
+    }
+   ]
+  }
+ ]
+}
