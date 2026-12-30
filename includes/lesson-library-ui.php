@@ -421,7 +421,7 @@ if (!function_exists('lib_ui_post')) {
             . ($n ? '<div class="rows">' . implode('', $rows) . '</div>' : '<div class="block-body"><p class="mb-0">Try one word of the topic, or look under the class.</p></div>') . '</section>';
     }
 
-    /** The text of one part as HTML: steps, numbered lines, the board summary in a frame. $figs: what stands after a line (lib_fig_places). */
+    /** The text of one part as HTML: steps (bold: the number and its title, when it has a short one), numbered lines, the board summary in a frame. $figs: what stands after a line (lib_fig_places). */
     function lib_ui_text(string $text, array $figs = []): string
     {
         $h = $board = '';
@@ -435,7 +435,7 @@ if (!function_exists('lib_ui_post')) {
                 $h .= $in ? '</div>' : '';
                 $h .= '<div class="lib-board"><h4>' . asg_h($m[1]) . '</h4>' . ($m[2] !== '' ? '<p>' . asg_h($m[2]) . '</p>' : '');
                 $in = true;
-            } elseif (preg_match('/^(Step \d+:[^.?!]{0,120}[.?!]?)\s*(.*)$/u', $line, $m)) {
+            } elseif (preg_match('/^(Step \d+:(?:.{1,75}?(?:(?<=\p{L}{3})[.?!](?=\s)|[.?!][\")”]?(?=\s+[^\s\p{Ll}]|\s*$)|$))?)\s*(.*)$/u', $line, $m)) {
                 $h .= ($in ? '</div>' : '') . '<p class="lib-step"><strong>' . asg_h($m[1]) . '</strong> ' . asg_h($m[2]) . '</p>';
                 $in = false;
             } elseif (preg_match('/^Answers?:\s*(.*)$/iu', $line, $m)) {
