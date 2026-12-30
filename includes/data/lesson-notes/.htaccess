@@ -1,0 +1,8 @@
+# The ready-made lesson notes hold the answers too: only the school's own pages read them, nobody opens the files by their address.
+<IfModule mod_authz_core.c>
+  Require all denied
+</IfModule>
+<IfModule !mod_authz_core.c>
+  Order allow,deny
+  Deny from all
+</IfModule>

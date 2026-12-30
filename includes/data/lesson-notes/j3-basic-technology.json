@@ -1,0 +1,911 @@
+{
+ "level": "JSS 3",
+ "subject": "Basic Technology",
+ "names": [
+  "Basic Technology",
+  "Basic Tech",
+  "Basic Tech.",
+  "B. Tech",
+  "B.Tech",
+  "Introductory Technology",
+  "Intro Tech",
+  "Intro. Tech",
+  "Technology",
+  "BTE"
+ ],
+ "notes": [
+  {
+   "id": "j3-basic-technology-1-01",
+   "term": 1,
+   "week": 1,
+   "topic": "Processing of Timber",
+   "subtopic": "Felling trees and sawing logs into boards",
+   "minutes": 40,
+   "covers": [
+    "Processing of Materials (a) Timber"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. explain when and how a tree is felled.\n2. define conversion of timber.\n3. compare plain sawing with quarter sawing.\n4. calculate how much of a log becomes useful boards.",
+   "materials": "A short round branch or a yam tuber, a knife for the teacher, chalk, small pieces of plank whose end grain can be seen, Figure 1.",
+   "previous_knowledge": "Students know the parts of a tree trunk (bark, sapwood, heartwood, pith, growth rings, rays) from JSS 1 and the saws of a workshop from JSS 2.",
+   "introduction": "Hold up a yam or a round branch and ask, \"I want flat pieces with straight edges from this round thing. How shall I cut, and what will be thrown away?\" Two students show their cuts with chalk lines on the end. Tell the class that every sawmill answers the same question many times a day.",
+   "presentation": "Step 1: From forest to sawmill. Write the chain on the board and explain each word: felling, trimming, cross-cutting, hauling, sawing.\nFelling means cutting down a tree. A tree is felled when it is mature: a young tree has too much soft sapwood, and an over-old one may be rotten in the heart. The dry season is best. The tree holds less water, and lorries do not sink into the forest road.\nThe feller first clears a way to escape. He cuts a wedge (the undercut) on the side to which the tree must fall. Then he saws from the opposite side, a little higher. Nobody may stand nearer than about two tree lengths. After felling, branches are trimmed off and the trunk is cross-cut into logs.\nAsk, \"What must be done after felling, so that our grandchildren also have timber?\" (Plant new trees, obey the forest rules.)\n\nStep 2: Conversion. Conversion is the sawing of logs into planks, boards and other market sizes. Draw Figure 1 on the board. Two methods are common.\n\nStep 3: Plain sawing. All cuts are parallel, from one side of the log to the other. It is quick and cheap, wastes little, and gives wide boards. But in most boards the growth rings lie flat or curved across the face. Such boards shrink unequally and cup, that is, they bend like a shallow dish.\n\nStep 4: Quarter sawing. The log is first cut into four quarters. Each quarter is then sawn so that the growth rings stand nearly upright to the face of the board. These boards stay flat, wear evenly and often show beautiful rays. But the work takes longer, more wood is wasted, and the boards are narrower. Hand round the pieces of plank. Students look at the end grain and say \"plain\" or \"quarter\".\n\nStep 5: How much do we get? Work the example with the class.\nA log is 4 m long and 0.6 m in diameter. Radius = 0.3 m.\nVolume of log = 3.14 × 0.3 × 0.3 × 4 = 1.13 m³.\nThe mill cuts 16 boards, each 4 m × 0.3 m × 0.025 m.\nVolume of one board = 0.03 m³. Volume of 16 boards = 16 × 0.03 = 0.48 m³.\nUseful part = 0.48 ÷ 1.13 × 100 = about 42%.\nAsk where the rest went: slabs with bark, edges and sawdust. A good mill sells them for fuel, chipboard, poultry litter and mushroom growing.\n\nBoard summary:\nFelling is the cutting down of mature trees, best in the dry season.\nSteps: felling, trimming, cross-cutting, hauling, sawing.\nConversion is the sawing of logs into boards and other market sizes.\nPlain sawing: parallel cuts through the whole log. Quick, cheap, little waste, wide boards; the boards cup easily.\nQuarter sawing: the log is cut into quarters first; the rings stand nearly upright to the face. Boards stay flat; slow, more waste, narrow boards.\nUseful part of a log = volume of boards ÷ volume of log × 100.\nExample: 0.48 ÷ 1.13 × 100 = about 42%.\nFor each tree that is felled, plant new ones.\nDrawing: two ways of sawing a log (Figure 1).",
+   "evaluation": "1. Give two reasons why trees are felled in the dry season.\n2. On which side of the tree is the undercut made?\n3. Define conversion of timber.\n4. State one advantage and one disadvantage of plain sawing.\n5. Which method would you choose for a table top that must stay flat? Why?\n6. A log of 2 m³ gives 0.9 m³ of boards. What percentage is useful?\nAnswers:\n1. The tree holds less water; forest roads are dry and firm.\n2. On the side to which the tree must fall.\n3. The sawing of logs into planks, boards and other market sizes.\n4. Advantage: quick, cheap, little waste or wide boards. Disadvantage: boards cup easily.\n5. Quarter sawing, because the rings stand nearly upright and the board does not cup.\n6. 0.9 ÷ 2 × 100 = 45%.",
+   "conclusion": "Return to the round branch. One student draws the cuts of plain sawing on one end with chalk; another draws quarter sawing on the other end. The class checks with Figure 1.",
+   "assignment": "1. Copy Figure 1 and write one use for the waste of each method.\n2. A log is 3 m long and 0.4 m in diameter. Calculate its volume (π = 3.14).\n3. If 40% of this log becomes boards, how many cubic metres of boards are there?\n4. Write four safety rules for people who fell trees.\nAnswers:\n2. 3.14 × 0.2 × 0.2 × 3 = 0.3768, about 0.38 m³.\n3. 0.4 × 0.3768 = about 0.15 m³.\n4. For example: clear an escape way, wear a helmet, keep others two tree lengths away, do not fell in strong wind.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Two ways of sawing a log",
+     "alt": "Two log ends with growth rings. Left: seven parallel cuts, plain sawing. Right: the log is cut into four quarters and each quarter into boards. Under them the end of a board: the rings lie flat on the left and stand upright on the right."
+    }
+   ]
+  },
+  {
+   "id": "j3-basic-technology-1-02",
+   "term": 1,
+   "week": 2,
+   "topic": "Processing of Timber",
+   "subtopic": "Seasoning, defects and preservation",
+   "minutes": 80,
+   "covers": [
+    "Processing of Materials (a) Timber"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. define seasoning and give reasons for it.\n2. describe natural seasoning and kiln seasoning.\n3. calculate the moisture content of a piece of wood.\n4. recognise and draw common defects of timber.\n5. name preservatives and ways of applying them.",
+   "materials": "Three small pieces of fresh wood of about the same size, a kitchen or laboratory balance, a bowl of water, thin sticks, strips of paper, an old warped board if there is one.",
+   "previous_knowledge": "Students can describe felling and the two ways of sawing a log.",
+   "introduction": "Tell this story. Mr Danladi bought cheap boards that came straight from the sawmill and made a door. It fitted perfectly in the rainy season. In January there was a gap as wide as a finger, and the door no longer closed. Ask, \"Who stole the wood?\" Collect ideas. Nobody did: the water left, and the wood shrank.",
+   "presentation": "Step 1: What is seasoning? Fresh wood may carry a great deal of water. Seasoning is the controlled drying of timber until its moisture fits the place where it will be used. Reasons: seasoned wood is lighter and stronger, it shrinks and twists less later, takes glue, nails and paint better, and is not easily attacked by fungi.\n\nStep 2: Natural (air) seasoning. Draw Figure 1 on the board. Boards are stacked on supports, clear of the ground. Thin strips, called stickers, lie between the layers, exactly above one another, so that air can pass. A roof keeps off sun and rain, the sides stay open, and the ends are painted because they dry fastest and split. It is cheap and needs little skill, but takes months, needs much space, and cannot dry the wood below the dampness of the air.\n\nStep 3: Kiln seasoning. The boards go on a trolley into a closed chamber. Heat, steam and fans are controlled. It takes only days or a few weeks, kills insects and reaches any dryness that is wanted. But the kiln is expensive, needs power and skill, and drying too fast splits the wood.\n\nStep 4: Moisture content. Write the formula and work the example.\nMoisture content = (wet mass - dry mass) ÷ dry mass × 100.\nA sample weighs 480 g wet. After full drying it weighs 400 g.\n(480 - 400) ÷ 400 × 100 = 80 ÷ 400 × 100 = 20%.\nPoint out that we divide by the dry mass, not by the wet mass. For furniture inside a house about 10% to 15% is usual.\nPractical: groups weigh a piece of fresh wood today, write name and mass on it, keep it on a dry shelf and weigh it every week. Wash hands afterwards.\nEnd of the first period.\n\nStep 5: Defects. A defect is a fault that lowers the strength or the beauty of timber. Draw Figure 2. Students twist and bend strips of paper to show the shapes.\nFrom growth: knots (where a branch began) and shakes (cracks between or across the rings).\nFrom drying: cupping (bent across the width), bowing (bent along the length), twisting (like a propeller) and end splits.\nFrom enemies: rot by fungi, holes by beetles and termites.\n\nStep 6: Preservation. Seasoning takes water out; preservation puts protection in. A preservative is a substance that makes wood poisonous or unpleasant for insects and fungi. Kinds: tar oils such as creosote (poles, fences), water-borne salts (roof timber) and preservatives in spirit or oil (furniture). Ways: brushing, spraying, dipping, and pressure treatment, which drives the liquid deepest. Safety: gloves, nose mask, fresh air, no food near, and never use treated wood for cooking fires, because the smoke is poisonous.\n\nBoard summary:\nSeasoning is the controlled drying of timber. Seasoned wood is lighter, stronger, shrinks less, and takes glue and paint well.\nNatural seasoning: stack with stickers, roof, open sides. Cheap but slow.\nKiln seasoning: heat, steam and fans in a chamber. Fast but expensive.\nMoisture content = (wet mass - dry mass) ÷ dry mass × 100.\nExample: (480 - 400) ÷ 400 × 100 = 20%.\nDefects of growth: knots, shakes. Defects of drying: cupping, bowing, twisting, end splits. Enemies: fungi, beetles, termites.\nPreservatives: tar oils, water-borne salts, preservatives in spirit or oil.\nMethods: brushing, spraying, dipping, pressure treatment.\nTreated wood is never burnt in a cooking fire.\nDrawings: Figures 1 and 2.",
+   "evaluation": "1. Define seasoning.\n2. Why are stickers put between the boards?\n3. State two advantages of kiln seasoning over natural seasoning.\n4. A piece of wood weighs 690 g wet and 600 g dry. Calculate its moisture content.\n5. What is the difference between cupping and bowing?\n6. Which method drives a preservative deepest into the wood?\n7. Why must treated wood not be used for cooking?\nAnswers:\n1. The controlled drying of timber until its moisture fits the place of use.\n2. So that air can pass between the boards and dry them evenly.\n3. Any two: faster, kills insects, reaches any dryness, does not depend on the weather.\n4. (690 - 600) ÷ 600 × 100 = 90 ÷ 600 × 100 = 15%.\n5. Cupping is a bend across the width, bowing a bend along the length.\n6. Pressure treatment.\n7. The preservative gives off poisonous smoke.",
+   "conclusion": "Ask the class to write one sentence of advice to Mr Danladi. (Buy seasoned wood, or season the boards before making the door.) Hear four sentences.",
+   "assignment": "1. A board weighs 5.75 kg wet and 5 kg dry. Find the moisture content.\n2. Draw a stack for air seasoning and label four parts.\n3. Look at doors, windows and furniture at home. Name two defects that you find and say what may have caused each.\n4. A wood sample has a dry mass of 200 g and a moisture content of 30%. What was its wet mass?\nAnswers:\n1. 0.75 ÷ 5 × 100 = 15%.\n4. 30% of 200 g = 60 g; wet mass = 260 g.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Stack for natural seasoning",
+     "alt": "Five layers of boards lie on three supports clear of the ground. Small strips, the stickers, stand exactly above one another between the layers. A sloping roof covers the stack, arrows show the air, and the ends of the boards are painted."
+    },
+    {
+     "n": 2,
+     "title": "Defects from drying",
+     "alt": "Four boards. Cupping: bent across the width. Bowing: bent along the length. Twisting: one end is turned like a propeller. End splits: cracks run into the board from its end."
+    }
+   ],
+   "care": "Read this first: Wood preservatives are poisonous. Only describe them and do not bring them to class. Students wash their hands after handling the wood samples."
+  },
+  {
+   "id": "j3-basic-technology-1-03",
+   "term": 1,
+   "week": 3,
+   "topic": "Processing of Metals",
+   "subtopic": "From ore to metal",
+   "minutes": 40,
+   "covers": [
+    "(b) Metals"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. define ore, flux and slag.\n2. describe how iron is made in a blast furnace.\n3. explain how iron is turned into steel.\n4. state how aluminium is obtained and why metals are recycled.",
+   "materials": "A piece of laterite or another brownish-red stone, a nail, an aluminium drinks can, Figure 1.",
+   "previous_knowledge": "Students know ferrous and non-ferrous metals and the amount of carbon in mild steel, tool steel and cast iron.",
+   "introduction": "Put a red-brown stone beside a shining nail. Say, \"These two are relatives. One is the grandmother of the other.\" Let students guess how a stone can become a nail. Write their ideas in a corner of the board and compare at the end.",
+   "presentation": "Step 1: Words we need. Very few metals, such as gold, are found pure. Most lie in the ground joined to oxygen or other elements.\nOre: rock that contains enough metal to be worth mining. Iron ore is mined, for example, around Itakpe in Kogi State. Tin ore comes from the Jos Plateau. The ore of aluminium is bauxite.\nBefore smelting, the ore is crushed, washed and separated from useless earth.\n\nStep 2: The blast furnace. Draw Figure 1 on the board. It is a tall steel tower lined with heat-resisting bricks. From the top go in three solids, together called the charge.\nIron ore: gives the iron.\nCoke: made from coal. It burns, gives the heat and takes the oxygen away from the ore.\nLimestone: the flux. A flux joins with the impurities so that they become liquid and flow off.\nNear the bottom hot air is blown in; this is the blast. The temperature there rises to more than 1500 °C.\n\nStep 3: What happens inside. Let students follow with the finger. The coke burns in the hot air. The gas that is formed (carbon monoxide) rises, meets the ore and removes its oxygen. Liquid iron runs down and collects at the bottom. The limestone joins with sand and other dirt to form slag. Slag is lighter than iron, so it floats on top, as oil floats on water. Ask, \"Which outlet must be higher, that for slag or that for iron?\" (Slag.) The liquid iron is let out at the lower hole. It is called pig iron. It has about 4% carbon, so it is hard but breaks easily.\n\nStep 4: From iron to steel. Steel needs less carbon. In a steel furnace pure oxygen is blown through or on the liquid iron. The oxygen burns away most of the carbon and other impurities. Scrap iron is added too. Then small amounts of other metals are mixed in. Chromium and nickel give stainless steel. Many small works in Nigeria melt only scrap, in electric furnaces, and roll it into rods for building.\n\nStep 5: Aluminium and recycling. Bauxite is first cleaned with chemicals to give a white powder, alumina. A very strong electric current then separates the aluminium from the oxygen. This takes much electricity. Melting an old can needs only about one twentieth of that energy. Ask, \"What does a scrap collector save for the country?\" (Ore, energy, money, clean surroundings.)\n\nBoard summary:\nAn ore is rock that contains enough metal to be worth mining.\nIron ore gives iron; bauxite gives aluminium.\nBlast furnace, put in at the top: iron ore, coke, limestone. Blown in below: hot air.\nCoke gives heat and removes oxygen from the ore.\nLimestone is the flux: it joins with impurities to form slag.\nSlag floats on the liquid iron and is let out higher up.\nPig iron has about 4% carbon and is brittle.\nSteel: oxygen burns away most of the carbon. Chromium and nickel make stainless steel.\nAluminium is separated by a strong electric current.\nRecycling saves ore, energy and money.\nDrawing: blast furnace (Figure 1).",
+   "evaluation": "1. What is an ore?\n2. Name the three solids that are fed into a blast furnace.\n3. State two duties of the coke.\n4. Why does slag float on the liquid iron?\n5. How is pig iron changed into steel?\n6. Why is it cheaper to recycle aluminium than to make it from bauxite?\nAnswers:\n1. Rock that contains enough metal to be worth mining.\n2. Iron ore, coke and limestone.\n3. It gives heat, and it removes oxygen from the ore.\n4. It is lighter (less dense) than iron.\n5. Oxygen is blown in and burns away most of the carbon; scrap and other metals are added.\n6. Melting old aluminium needs only a small part of the energy.",
+   "conclusion": "Read the ideas in the corner of the board. The class corrects them. One student then tells the way from the red stone to the nail in five sentences: mining, furnace, steel, rolling, shaping.",
+   "assignment": "1. Draw the blast furnace and label what goes in and what comes out.\n2. Make a list of ten metal things at home and mark those that a scrap collector would buy.\n3. A steelworks needs 1.6 tonnes of ore for 1 tonne of iron. How much ore is needed for 250 tonnes of iron?\nAnswers:\n3. 1.6 × 250 = 400 tonnes.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "A blast furnace",
+     "alt": "A tall furnace cut open. Iron ore, coke and limestone go in at the top, hot air is blown in near the bottom from both sides. Slag floats on the liquid iron and leaves through the higher outlet; iron leaves through the lower outlet."
+    }
+   ]
+  },
+  {
+   "id": "j3-basic-technology-1-04",
+   "term": 1,
+   "week": 4,
+   "topic": "Processing of Metals",
+   "subtopic": "Shaping metals and heat treatment",
+   "minutes": 40,
+   "covers": [
+    "(b) Metals"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. describe casting, forging, rolling, extrusion and wire drawing.\n2. choose a process for a given product.\n3. define annealing, hardening and tempering.\n4. explain why a chisel is tempered.",
+   "materials": "Modelling clay or stiff dough, a round pencil, a bottle cap as mould, a paper clip or soft wire for each group, an aluminium can, a nail.",
+   "previous_knowledge": "Students can explain how iron, steel and aluminium are obtained from ores.",
+   "introduction": "Give each group a paper clip. Straighten it and bend the same place to and fro. Count the bends. It becomes harder to bend and then snaps after perhaps ten to twenty bends. Ask, \"Did the metal become weaker or stiffer before it broke?\" Today's work explains how metal can be shaped without breaking.",
+   "presentation": "Step 1: Liquid or solid? Metal can be shaped in two ways. We can melt it and pour it, or push it into shape while it is solid, hot or cold. Draw Figure 1 on the board and let the groups copy every process with clay.\n\nStep 2: Casting. Molten metal is poured into a hollow form, the mould, and becomes solid there. A wooden pattern pressed into damp moulding sand makes the hollow. Good for difficult shapes: engine blocks, pots, machine beds. The metal heads of Ife and Benin were cast with wax models many centuries ago. Clay practice: press clay into the bottle cap and take it out.\n\nStep 3: Pushing solid metal.\nForging: hot metal is hammered or pressed. The blacksmith's hoe, spanners and axles are forged. The metal becomes tough.\nRolling: metal passes between two turning rollers, which make it thinner and longer. Sheets, bars and rails are rolled. Clay practice: use the pencil.\nExtrusion: a ram pushes hot metal through a shaped hole, the die, as toothpaste comes out of the tube. Aluminium window frames are made in this way.\nWire drawing: a rod is pulled through smaller and smaller holes until it is thin wire.\nRemember the difference: in extrusion the metal is pushed, in drawing it is pulled.\n\nStep 4: Why does cold metal break? Cold bending makes metal harder and more brittle. This is called work hardening; the paper clip showed it. Heat can make the metal soft again.\n\nStep 5: Heat treatment. This is controlled heating and cooling that changes the properties of a metal without changing its shape.\nAnnealing: heat, then cool very slowly, for example in ash or sand. The metal becomes soft and easy to work.\nHardening: heat high carbon steel until it is bright red, then cool it quickly in water or oil. It becomes very hard, but brittle like glass.\nTempering: heat the hardened steel again, but only to about 200 °C to 300 °C, and cool it. It loses a little hardness and becomes tough.\nAsk, \"Why does a chisel need both hardening and tempering?\" (The edge must stay sharp, but must not chip under the mallet.)\nOnly the teacher or a trained smith heats metal, with goggles, tongs, gloves and leather apron.\n\nBoard summary:\nCasting: molten metal is poured into a mould. Engine blocks, pots.\nForging: hot metal is hammered or pressed. Hoes, spanners.\nRolling: metal passes between rollers. Sheets, bars, rails.\nExtrusion: metal is pushed through a die. Window frames.\nWire drawing: metal is pulled through a die. Wires, cables.\nWork hardening: metal becomes harder and more brittle when it is bent cold.\nHeat treatment is controlled heating and cooling to change properties.\nAnnealing: heat, cool slowly; soft.\nHardening: heat, cool quickly; hard and brittle.\nTempering: reheat a little, cool; tough.\nDrawing: four ways of shaping metal (Figure 1).",
+   "evaluation": "1. What is a mould?\n2. State the difference between extrusion and wire drawing.\n3. Which process suits each product? (a) roofing sheet (b) engine block (c) electric wire (d) aluminium window frame\n4. What is work hardening?\n5. How is steel annealed?\n6. Why must a hardened chisel be tempered?\nAnswers:\n1. A hollow form into which molten metal is poured.\n2. In extrusion the metal is pushed through the die, in wire drawing it is pulled.\n3. (a) rolling (b) casting (c) wire drawing (d) extrusion\n4. Metal becomes harder and more brittle when it is shaped cold.\n5. It is heated and then cooled very slowly.\n6. To take away brittleness, so that the edge does not chip.",
+   "conclusion": "Play \"Which process?\" Call out a product; students answer with a hand sign: pouring (casting), fist blow (forging), turning hands (rolling), pushing palm (extrusion), pulling (drawing).",
+   "assignment": "1. Visit or ask a blacksmith or welder with an adult. Write down which processes of today he or she uses.\n2. Draw and name the process that you would use for a railway line and for a cooking pot.\n3. A bar 2 m long and 20 mm thick is rolled to a thickness of 5 mm. The width stays the same. How long is it now?\nAnswers:\n2. Rolling for the railway line; casting for the pot.\n3. The thickness is 4 times smaller, so the length is 4 times greater: 8 m.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Four ways of shaping metal",
+     "alt": "Casting: molten metal runs into a hollow in a sand mould. Rolling: a thick bar becomes thin between two rollers. Extrusion: a ram pushes metal through a die. Wire drawing: a rod is pulled through a die and becomes thinner."
+    }
+   ],
+   "care": "Read this first: Students shape only clay and wire. Heating and quenching steel is shown only by a trained smith, with goggles and gloves, never by students."
+  },
+  {
+   "id": "j3-basic-technology-1-05",
+   "term": 1,
+   "week": 5,
+   "topic": "Processing of Clay and Ceramics",
+   "subtopic": "From the clay pit to the kiln",
+   "minutes": 80,
+   "covers": [
+    "(c) Clay, Ceramics and Glass"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. list in order the stages of making a clay product.\n2. describe five methods of shaping clay.\n3. explain why clay must dry slowly before firing.\n4. calculate the shrinkage of clay in per cent.\n5. make and mark a test tile.",
+   "materials": "Clay from a stream bank or a potter, a sieve or old net, water, old newspaper or sacks, a bottle as roller, two flat sticks 10 mm thick, rulers, knives, a broken pot, Figures 1 and 2.",
+   "previous_knowledge": "Students know clay products and their uses, the word glaze, and the properties of ceramics.",
+   "introduction": "Show a broken piece of an old clay pot. Ask, \"If I put this piece in water for a week, does it become mud again? And a pot that was only dried in the sun?\" Take votes. The fired piece stays hard for thousands of years. \"What did the fire do that the sun could not?\"",
+   "presentation": "Step 1: Preparing the clay. Clay is dug from a pit; this is called winning. It lies in the open for some time so that sun and rain break the lumps. It is crushed, soaked, sieved to take out stones and roots, and dried until it can be formed. Then it is wedged: cut, thrown down and kneaded like bread dough, to press out air. An air bubble grows in the fire and may burst the pot. A little fine sand or crushed old pottery, called grog, may be added so that it cracks less.\n\nStep 2: Shaping. Write the list on the board and show each method with a lump of clay.\nPinching: press a ball between thumb and fingers.\nCoiling: lay rolls of clay in rings on one another and smooth them.\nSlab work: roll flat sheets and join them, for tiles and boxes.\nThrowing: shape the clay on a turning wheel.\nSlip casting: use a plaster mould, for sinks and cups in factories.\nBricks and roof tiles are pressed or pushed through a die.\n\nStep 3: Slip casting. Draw Figure 1. Slip is clay mixed with much water until it flows like cream. It is poured into a dry plaster mould. The plaster sucks in water, and a firm layer of clay builds up on the wall. The rest is poured out. The layer shrinks a little, comes away from the mould and is taken out.\n\nStep 4: Make a test tile. Groups cover the desk with newspaper, roll the clay between the two sticks, and cut a tile 120 mm × 50 mm. They scratch a line exactly 100 mm long and their names. The tiles dry in the shade. Tell students not to put them in the sun: the outside would dry and shrink first and crack. Clean up with a wet cloth, because dry clay dust harms the lungs. Wash hands.\nEnd of the first period.\n\nStep 5: Drying and firing. Draw Figure 2. Clay is first plastic (soft), then leather hard (firm, can still be carved), then bone dry. Bone-dry clay still goes soft in water. In the kiln, an oven for ceramics, heat drives out the last water. Above about 600 °C the clay changes for ever. It can never become mud again. The first firing is the biscuit firing; the ware is hard but has pores. Then it is dipped in glaze and fired again (glost firing). The glaze melts to a glassy, waterproof coat.\n\nStep 6: Shrinkage. Clay loses water and becomes smaller.\nShrinkage = (first length - last length) ÷ first length × 100.\nExample: a line of 100 mm measures 92 mm after drying: (100 - 92) ÷ 100 × 100 = 8%.\nA potter wants a dried tile 230 mm long. With 8% shrinkage the wet tile must be 230 ÷ 0.92 = 250 mm long.\nNext week the groups measure their lines and calculate their own shrinkage.\n\nBoard summary:\nOrder: winning, weathering, crushing, soaking and sieving, wedging, shaping, drying, biscuit firing, glazing, glost firing.\nWedging presses out air and makes the clay even.\nShaping: pinching, coiling, slab work, throwing, slip casting.\nSlip is liquid clay. The plaster mould sucks in water, and a clay wall is left.\nDry in the shade and slowly; fast drying causes cracks.\nBone-dry clay becomes mud again in water; fired clay does not.\nGlaze makes the ware smooth and waterproof.\nShrinkage = (first length - last length) ÷ first length × 100.\nExample: (100 - 92) ÷ 100 × 100 = 8%.\nDrawings: Figures 1 and 2.",
+   "evaluation": "1. Why is clay wedged?\n2. Which shaping method uses a turning wheel?\n3. What does the plaster mould do in slip casting?\n4. Why must clay ware dry slowly?\n5. State the difference between bone-dry clay and fired clay.\n6. A line of 150 mm on wet clay measures 138 mm after drying. Calculate the shrinkage.\n7. Put in order: glazing, winning, drying, wedging, biscuit firing, shaping, glost firing.\nAnswers:\n1. To press out air bubbles and make the clay even.\n2. Throwing.\n3. It sucks in water, so that a firm clay layer builds up on its wall.\n4. If the outside dries and shrinks first, the ware cracks.\n5. Bone-dry clay becomes soft in water; fired clay stays hard.\n6. (150 - 138) ÷ 150 × 100 = 12 ÷ 150 × 100 = 8%.\n7. Winning, wedging, shaping, drying, biscuit firing, glazing, glost firing.",
+   "conclusion": "Come back to the broken pot. Ask, \"What did the fire do?\" A student answers with the words for ever, 600 °C and mud. Groups put their test tiles on the drying shelf.",
+   "assignment": "1. Draw the three stages of slip casting and write a sentence under each.\n2. A brick maker wants dried bricks 184 mm long. The clay shrinks by 8%. How long must the wet brick be?\n3. Find out from a potter or an older relative how pots were fired in your area. Write six sentences.\n4. Measure your test tile on three days. Make a table of day and length.\nAnswers:\n2. 184 ÷ 0.92 = 200 mm.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Slip casting of a cup",
+     "alt": "Three pictures, cut open. 1: slip is poured into a plaster mould. 2: arrows show water that goes from the clay into the plaster; a clay wall is left inside. 3: the finished clay cup without the mould."
+    },
+    {
+     "n": 2,
+     "title": "From soft clay to glazed ware",
+     "alt": "Five boxes from top to bottom: plastic, leather hard, bone dry, biscuit ware, glazed ware. Words at the arrows say what happens: drying in the shade, first firing above 600 degrees, glazing and second firing."
+    }
+   ],
+   "care": "Read this first: Take clay only from a safe place, never from a deep pit or a steep bank, and do not send students there alone. Keep clay damp so that no dust is breathed in. No firing by students. All wash their hands."
+  },
+  {
+   "id": "j3-basic-technology-1-06",
+   "term": 1,
+   "week": 6,
+   "topic": "Processing of Glass",
+   "subtopic": "Melting and shaping glass",
+   "minutes": 40,
+   "covers": [
+    "(c) Clay, Ceramics and Glass"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. name the raw materials of glass and the work of each.\n2. describe how a bottle is made by blowing.\n3. explain how flat window glass is made.\n4. give the reason for annealing glass.",
+   "materials": "Clean dry sand, a glass bottle, a balloon, a clear plastic bottle, honey or thick syrup in a spoon, Figure 1.",
+   "previous_knowledge": "Students know kinds of glass and their uses, and the meaning of annealing from the lesson on metals.",
+   "introduction": "Blow a balloon inside the cut-off lower part of a plastic bottle, so that it presses against the wall. Ask, \"What shape has the balloon now?\" (The shape of the bottle.) \"Millions of bottles are born in this way. But what is the balloon made of?\"",
+   "presentation": "Step 1: Raw materials. Write the table on the board.\nSilica sand: the main part; it forms the glass.\nSoda ash: lowers the melting temperature and so saves fuel.\nLimestone: makes the glass hard, so that water does not attack it.\nCullet (broken old glass): melts early, saves raw material and energy.\nA little metal oxide gives colour: iron makes green, cobalt makes blue.\nAsk, \"Why does a glassworks buy our broken bottles?\"\n\nStep 2: Melting. The materials are weighed, mixed and melted in a furnace at about 1500 °C. Let the syrup run slowly from the spoon. Glass has no sharp melting point. When it is very hot it flows like water. As it cools it becomes like syrup, then like dough, then hard. In the dough state it can be blown, pressed, drawn or rolled.\n\nStep 3: Blowing a bottle. Draw Figure 1 on the board and tell the story of each picture.\n1. A hot lump of glass, the gob, drops into the first mould.\n2. Air is blown in. A small thick bottle with a finished neck is formed; it is called a parison.\n3. The parison goes into the second mould, which has the final shape.\n4. Air blows it against the walls of the mould. The mould opens, and the bottle is taken out.\nA craftsman can do the same with a long iron pipe and his breath. Plates, tiles and thick dishes are pressed: a plunger pushes the soft glass into a mould.\n\nStep 4: Window glass. Liquid glass flows on to a bath of molten tin. It floats and spreads out flat, as oil does on water. So both sides become smooth without polishing. It moves on as an endless sheet, cools and is cut. This is float glass. This method made large, cheap panes possible.\n\nStep 5: Annealing. The outside of a new bottle cools faster than the inside. This pulls at the glass and leaves strain in it. Such a bottle may crack on a table without being touched. So the ware passes slowly through a long oven, the lehr, where its temperature falls little by little. Ask how this resembles the annealing of steel. (Slow cooling, less strain.)\nSafety: never heat bottles in a fire. Sweep broken glass with brush and pan and wrap it in thick paper before you throw it away.\n\nBoard summary:\nRaw materials: silica sand (forms glass), soda ash (lowers the melting temperature), limestone (makes it hard), cullet (saves energy).\nThe mixture melts at about 1500 °C.\nGlass becomes soft little by little; in the dough state it is shaped.\nBlowing: gob, parison, final mould, bottle.\nPressing: a plunger pushes soft glass into a mould. Plates.\nFloat process: liquid glass spreads flat on molten tin. Windows.\nAnnealing is slow cooling in a lehr; it removes strain, so that the glass does not crack by itself.\nIron gives green glass, cobalt gives blue glass.\nDrawing: how a bottle is blown (Figure 1).",
+   "evaluation": "1. Name the main raw material of glass.\n2. What is the work of soda ash?\n3. What is cullet, and why is it used?\n4. What is a parison?\n5. Why is float glass flat on both sides?\n6. What may happen to a bottle that was not annealed?\nAnswers:\n1. Silica sand.\n2. It lowers the melting temperature.\n3. Broken old glass; it melts early and saves raw material and energy.\n4. A small thick bottle that is blown to the final shape in a second mould.\n5. The liquid glass spreads out on molten tin and becomes level.\n6. It may crack by itself because of the strain in it.",
+   "conclusion": "Let students retell the life of a bottle, one sentence each: sand, furnace, gob, parison, bottle, lehr, shop, cullet, furnace. The last word shows that the way is a circle.",
+   "assignment": "1. Copy Figure 1 and write one sentence under each picture.\n2. A mixture of 1,000 kg contains 60% sand, 15% soda ash, 10% limestone and the rest cullet. Calculate the mass of each.\n3. Give three reasons why old bottles should be collected.\nAnswers:\n2. Sand 600 kg, soda ash 150 kg, limestone 100 kg, cullet 150 kg (15%).\n3. For example: saves sand and energy, fewer cuts and accidents, cleaner surroundings, income for collectors.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "How a glass bottle is blown",
+     "alt": "Four stages, cut open. 1: a lump of hot glass drops into the first mould. 2: air blows it to a small thick bottle, the parison. 3: in the second mould air presses it against the walls. 4: the finished bottle."
+    }
+   ],
+   "care": "Read this first: Do not melt, cut or break glass in class. Show one whole bottle yourself, and clear away broken glass with a brush, never with the hands."
+  },
+  {
+   "id": "j3-basic-technology-1-07",
+   "term": 1,
+   "week": 7,
+   "topic": "Processing of Plastics",
+   "subtopic": "Moulding and forming plastics",
+   "minutes": 40,
+   "covers": [
+    "(d) Plastics and Rubber"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. describe injection, compression, blow and extrusion moulding.\n2. draw a simple diagram of an injection moulding machine.\n3. find out from a product how it was made.\n4. choose a process for thermoplastics and for thermosetting plastics.",
+   "materials": "A plastic bucket or basin with a small round mark under it, a pen cap, a water bottle, a piece of PVC pipe, a plug or pot handle of hard plastic, a clean plastic syringe without needle, soft dough.",
+   "previous_knowledge": "Students can tell thermoplastics from thermosetting plastics, and know extrusion of metals and blowing of glass.",
+   "introduction": "Let students turn over a plastic bucket or basin and feel the small rough point in the middle of the bottom. Ask, \"It has a navel! Why?\" Keep the guesses. By the end of the lesson the class will read plastic things as a detective reads footprints.",
+   "presentation": "Step 1: Raw plastic. Plastics leave the chemical factory as small grains, called granules, or as powder. Colour and other materials are mixed in. Heat and pressure give the shape.\n\nStep 2: Injection moulding. Draw Figure 1 on the board. Granules fall from the hopper into a heated barrel. A turning screw pushes them forward, and they melt. The screw presses the soft plastic through a nozzle into a cold closed mould. It hardens there within seconds. The mould opens and the product falls out. The place where the plastic went in leaves a small mark. That is the navel of the bucket! Show it with the syringe: fill it with soft dough and press. Products: buckets, chairs, pen caps, combs.\n\nStep 3: Extrusion and blow moulding.\nExtrusion: the same screw pushes plastic without stopping through a shaped die. Products of endless length come out: pipes, rods, cable covers, film for bags.\nBlow moulding: a soft tube of plastic is held in a mould, and air blows it against the walls. Products are hollow with a narrow neck: water bottles, kegs. A fine line on the side shows where the two halves of the mould met. Ask which process of last week was nearly the same. (Blowing glass bottles.)\n\nStep 4: Compression moulding. Draw Figure 2. A measured heap of thermosetting powder lies in the lower half of a hot mould. The upper half presses it down. The powder softens, fills the mould and then sets hard for ever under heat. Products: plugs, switches, pot handles, melamine plates. Ask, \"Can a spoiled plug be put back into the hopper?\" (No, a thermosetting plastic does not melt again.) A spoiled bucket can be ground and melted again.\n\nStep 5: Plastic detectives. Groups examine the things on the table and name the process with a proof. Bucket: navel, so injection. Pipe: the same shape all along, so extrusion. Bottle: hollow, seam on the side, so blow moulding. Plug: hard, does not soften, so compression.\nRemind students that melting plastic at home is forbidden. Its fumes are poisonous, and hot plastic sticks to the skin and burns deeply.\n\nBoard summary:\nRaw plastic is sold as granules or powder. Heat and pressure give the shape.\nInjection moulding: a screw presses melted plastic into a cold mould. Buckets, chairs, combs. Sign: a small mark.\nExtrusion: plastic is pushed through a die without stopping. Pipes, cable covers, film.\nBlow moulding: air presses a soft tube against the mould. Bottles, kegs. Sign: a fine seam.\nCompression moulding: thermosetting powder is pressed in a hot mould and sets for ever. Plugs, pot handles.\nThermoplastic waste can be ground, melted and used again; thermosetting waste cannot.\nNever melt or burn plastic at home.\nDrawings: Figures 1 and 2.",
+   "evaluation": "1. What are granules?\n2. Name the parts through which plastic passes in an injection moulding machine, from the hopper to the product.\n3. Which process makes a long pipe?\n4. How can you see that a bottle was blow moulded?\n5. Why is compression moulding used for plugs and pot handles?\n6. Why can a cracked bucket be recycled, but not a broken plug?\nAnswers:\n1. Small grains of raw plastic.\n2. Hopper, heated barrel with screw, nozzle, mould.\n3. Extrusion.\n4. It is hollow and has a fine seam on the side.\n5. They are of thermosetting plastic, which must harden under heat in the mould.\n6. The bucket is a thermoplastic and melts again; the plug is a thermosetting plastic and does not.",
+   "conclusion": "Show the bucket once more. A student explains its \"navel\" to the class in two sentences. Let two others name something in their bags and its process.",
+   "assignment": "1. Find eight plastic things at home. Make a table: thing, process, sign that proves it.\n2. Draw Figure 1 from memory and label five parts.\n3. A machine makes one bowl in 12 seconds. How many bowls does it make in one hour? How many in a working day of 8 hours?\nAnswers:\n3. 3600 ÷ 12 = 300 bowls in one hour; 300 × 8 = 2,400 in a day.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Injection moulding machine",
+     "alt": "A machine cut open. Granules fall from the hopper into a heated barrel. A screw turns and pushes the soft plastic through a nozzle into a closed cold mould in the shape of a bowl."
+    },
+    {
+     "n": 2,
+     "title": "Compression moulding",
+     "alt": "A mould in two halves. Left: the mould is open and a heap of powder lies in the hot lower half. Right: the upper half has pressed the powder into the shape of a dish, which sets hard."
+    }
+   ]
+  },
+  {
+   "id": "j3-basic-technology-1-08",
+   "term": 1,
+   "week": 8,
+   "topic": "Processing of Rubber",
+   "subtopic": "From latex to tyre",
+   "minutes": 40,
+   "covers": [
+    "(d) Plastics and Rubber"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. describe how latex is tapped and turned into rubber sheets.\n2. explain mastication, compounding and vulcanization.\n3. name the main parts of a tyre.\n4. calculate the yield of dry rubber from latex.",
+   "materials": "A rubber band, an eraser, a piece of old tyre or tube, a cup of evaporated milk with some lime juice or vinegar, a spoon, Figures 1 and 2.",
+   "previous_knowledge": "Students know uses of rubber and that heating with sulphur makes it stronger.",
+   "introduction": "Stir lime juice into a little evaporated milk. It becomes lumpy at once. Ask, \"What has the acid done?\" (It has made the milk clot.) \"In the rubber plantations of Edo, Delta and Cross River States the same trick turns a white juice into a tyre.\"",
+   "presentation": "Step 1: Tapping. Latex is the milky juice in the bark of the rubber tree. Draw Figure 1. Early in the morning, when the juice flows well, the tapper cuts a thin sloping strip from the bark. He does not cut too deep, because the living layer under the bark must not be hurt. Latex runs along the cut and a spout into a cup. The same tree can be tapped for many years.\n\nStep 2: From latex to sheet. Write the steps.\n1. Sieve the latex to remove leaves and dirt.\n2. Add clean water and a little weak acid, for example formic acid. The rubber clots; this is called coagulation. Compare it with the milk.\n3. Roll the soft lump between rollers to press out water and make a ribbed sheet.\n4. Dry the sheet in warm smoke. It turns brown, and the smoke protects it from mould.\nOnly trained workers use the acid, with gloves and goggles.\n\nStep 3: How much rubber? About one third of fresh latex is rubber; the rest is mostly water. Work a sum with 30%.\nA tapper collects 60 kg of latex. Dry rubber = 30 ÷ 100 × 60 = 18 kg. Loss = 60 - 18 = 42 kg, mostly water.\n\nStep 4: In the factory. Raw rubber is sticky when warm and hard when cold. Three jobs make it useful.\nMastication: heavy rollers knead the rubber until it is soft, like chewing.\nCompounding: other materials are mixed in. Sulphur is for vulcanization, carbon black makes it strong and black, oils keep it soft.\nVulcanization: the shaped article is heated in a mould to about 150 °C. Sulphur ties the long chains of the rubber together. It now springs back and no longer melts.\nPull the rubber band: it returns to its length because of these ties.\n\nStep 5: Parts of a tyre. Draw Figure 2, a cut through a tyre. The tread is the thick outer part with grooves; it grips the road, and the grooves lead rain water away. Steel belts under it keep it flat. Layers of cord (plies) give strength. The side wall bends over bumps. The bead has a ring of steel wire and holds the tyre on the rim. Ask, \"Why is a bald tyre dangerous in the rain?\" (No grooves, so water stays between tyre and road, and the car slides.) Old tyres can be retreaded or cut up for mats and shoe soles. They must never be burnt.\n\nBoard summary:\nLatex is the milky juice of the rubber tree. About one third of it is rubber.\nTapping: a thin sloping cut in the bark; latex runs into a cup.\nSieve, add weak acid (coagulation), roll into sheets, dry in smoke.\nMastication: kneading rubber until it is soft.\nCompounding: mixing in sulphur, carbon black and oils.\nVulcanization: heating with sulphur to about 150 °C in a mould; rubber becomes strong and elastic.\nYield example: 30% of 60 kg = 18 kg dry rubber.\nParts of a tyre: tread, steel belts, plies, side wall, bead.\nA bald tyre slides on a wet road.\nDrawings: Figures 1 and 2.",
+   "evaluation": "1. What is latex?\n2. Why must the tapper not cut too deep?\n3. What makes latex clot?\n4. State the difference between mastication and compounding.\n5. What are two changes in rubber after vulcanization?\n6. Which part of the tyre grips the road, and which part holds it on the rim?\n7. How much dry rubber is in 45 kg of latex with 30% rubber?\nAnswers:\n1. The milky juice of the rubber tree.\n2. The living layer under the bark would be hurt.\n3. A weak acid, for example formic acid.\n4. Mastication kneads the rubber until it is soft; compounding mixes other materials into it.\n5. It is stronger and more elastic, and it no longer becomes sticky or melts.\n6. The tread; the bead.\n7. 30 ÷ 100 × 45 = 13.5 kg.",
+   "conclusion": "Write five words in mixed order on the board: vulcanization, tapping, rolling, coagulation, compounding. The class puts them in the right order by calling them out. (Tapping, coagulation, rolling, compounding, vulcanization.)",
+   "assignment": "1. Draw a cut through a tyre and label five parts.\n2. A farm collects 250 kg of latex in a day with 32% rubber. Calculate the dry rubber.\n3. List five ways of using an old tyre or tube again without burning it.\nAnswers:\n2. 32 ÷ 100 × 250 = 80 kg.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Tapping a rubber tree",
+     "alt": "Part of the trunk of a rubber tree. A thin strip of bark has been taken off above a sloping cut. Latex runs along the cut to a spout and drops into a cup."
+    },
+    {
+     "n": 2,
+     "title": "A cut through a tyre",
+     "alt": "The section of a tyre on its rim. The thick tread with grooves is at the top, steel belts lie under it, plies of cord run round from bead to bead, side walls at both sides. A ring of steel wire is in each bead on the rim."
+    }
+   ]
+  },
+  {
+   "id": "j3-basic-technology-1-09",
+   "term": 1,
+   "week": 9,
+   "topic": "Scales and Scale Drawing",
+   "subtopic": "Meaning, kinds and calculation of scales",
+   "minutes": 40,
+   "covers": [
+    "Scales and Scale Drawing"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. define scale and representative fraction.\n2. tell full size, reducing and enlarging scales apart.\n3. calculate drawing lengths and true lengths.\n4. choose a suitable scale for a drawing.",
+   "materials": "Metre rule or tape measure, rulers, a map or a drawing with a scale, Figure 1.",
+   "previous_knowledge": "Students can enlarge and reduce plane figures in a given ratio (JSS 2) and write the title block with the word SCALE.",
+   "introduction": "Ask a student to measure the classroom door with the tape: about 2 m high. Then say, \"Draw this door in your notebook, full size.\" Laughter. \"And now draw the thickness of a hair so that I can read it from my table.\" One thing is too large for the paper, one is too small. What do we need?",
+   "presentation": "Step 1: Meaning. Scale is the ratio of a length on the drawing to the same length on the real object, both in the same unit.\nScale = length on the drawing : true length.\n1:50 means that 1 mm on the drawing stands for 50 mm in reality. Written as a fraction, 1/50, it is called the representative fraction (RF).\n\nStep 2: Three kinds.\nFull size 1:1. The drawing is as large as the object. Example: a spanner, a key.\nReducing scale, such as 1:2, 1:5, 1:10, 1:20, 1:50, 1:100. The drawing is smaller. Examples: furniture 1:5 or 1:10, houses 1:50 or 1:100.\nEnlarging scale, such as 2:1, 5:1, 10:1. The drawing is larger. Example: parts of a watch.\nRule to remember: the first number belongs to the drawing.\n\nStep 3: The two sums. Write 1:n.\nLength on the drawing = true length ÷ n.\nTrue length = length on the drawing × n.\nFirst change metres to millimetres: 1 m = 1000 mm.\nExample 1. A wall is 6 m long. Scale 1:50. 6 m = 6000 mm. 6000 ÷ 50 = 120 mm on the paper.\nExample 2. On a plan 1:100 a room measures 45 mm. True length = 45 × 100 = 4500 mm = 4.5 m.\nExample 3. A screw is 6 mm long. Scale 5:1. Drawing = 6 × 5 = 30 mm.\nExample 4. A table 1.2 m long is drawn 60 mm long. Scale = 60 : 1200 = 1 : 20.\n\nStep 4: One door, three scales. Draw Figure 1 on the board. A door is 2000 mm high and 800 mm wide.\n1:20 gives 100 mm × 40 mm. 1:50 gives 40 mm × 16 mm. 1:100 gives 20 mm × 8 mm.\nAsk, \"Which door is the largest in reality?\" (All are the same door.) \"Is 1:20 a larger or a smaller drawing than 1:100?\" (Larger. The bigger the second number, the smaller the drawing.) The dimensions written beside a drawing are always the true ones, whatever the scale.\n\nStep 5: Choosing. A hall is 20 m × 12 m. The space on A4 is 277 mm × 170 mm. At 1:50 it would be 400 mm × 240 mm: too large. At 1:100 it is 200 mm × 120 mm: it fits and leaves room for dimensions. So 1:100 is right. At 1:200 it would be 100 mm × 60 mm: it fits, but it is needlessly small.\n\nBoard summary:\nScale = length on the drawing : true length, in the same unit.\nThe fraction, such as 1/50, is the representative fraction (RF).\nFull size 1:1. Reducing scales: 1:2, 1:5, 1:10, 1:20, 1:50, 1:100. Enlarging scales: 2:1, 5:1, 10:1.\nDrawing length = true length ÷ n. True length = drawing length × n.\n6 m at 1:50: 6000 ÷ 50 = 120 mm.\n45 mm at 1:100: 45 × 100 = 4500 mm = 4.5 m.\nDimensions on a drawing are always the true sizes.\nChoose the largest scale that fits the paper and leaves room for dimensions.\nDrawing: a door at three scales (Figure 1).",
+   "evaluation": "1. What does 1:20 mean?\n2. Is 10:1 a reducing or an enlarging scale?\n3. A path is 25 m long. How long is it on a drawing at 1:200?\n4. A line of 84 mm is measured on a plan at 1:50. What is the true length in metres?\n5. A cupboard 1.8 m high is drawn 90 mm high. Find the scale.\n6. A drawing at 1:10 shows a stool. The stool is 450 mm high. What number is written on the dimension line?\nAnswers:\n1. 1 unit on the drawing stands for 20 equal units in reality.\n2. Enlarging.\n3. 25,000 ÷ 200 = 125 mm.\n4. 84 × 50 = 4200 mm = 4.2 m.\n5. 90 : 1800 = 1:20.\n6. 450.",
+   "conclusion": "Oral quiz: you say a true length and a scale, and students write the drawing length in the air. 2 m at 1:20 (100 mm), 3 m at 1:100 (30 mm), 500 mm at 1:5 (100 mm), 4 mm at 10:1 (40 mm).",
+   "assignment": "1. Complete: (a) 7.5 m at 1:50 = ... mm; (b) 32 mm at 1:200 = ... m; (c) 9 mm at 4:1 = ... mm.\n2. Measure a table at home. Choose a scale so that its top fits in your notebook, and draw it.\n3. A football field is 100 m × 64 m. Which of the scales 1:200, 1:500 and 1:1000 is best for A4 paper? Show the sums.\nAnswers:\n1. (a) 150 (b) 6.4 (c) 36\n3. 1:200 gives 500 mm × 320 mm, too large. 1:500 gives 200 mm × 128 mm, which fits. 1:1000 gives 100 mm × 64 mm, needlessly small. Best: 1:500.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "One door at three scales",
+     "alt": "The same door drawn three times on one ground line. At 1:20 it is 100 mm high and 40 mm wide, at 1:50 it is 40 mm by 16 mm, at 1:100 it is 20 mm by 8 mm."
+    }
+   ]
+  },
+  {
+   "id": "j3-basic-technology-1-10",
+   "term": 1,
+   "week": 10,
+   "topic": "Scales and Scale Drawing",
+   "subtopic": "Constructing a plain scale and drawing a room to scale",
+   "minutes": 80,
+   "covers": [
+    "Scales and Scale Drawing"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. construct a plain scale to read metres and tenths of a metre.\n2. read and set off lengths with a plain scale.\n3. measure a room and record the sizes on a sketch.\n4. draw the room to scale and find unknown lengths from the drawing.",
+   "materials": "Drawing instruments, A4 paper with border and title block, strips of stiff paper, tape measure or knotted string with marks at every metre, chalk.",
+   "previous_knowledge": "Students can calculate with scales and divide a line into equal parts with a slanting line.",
+   "introduction": "Tell students, \"A mason on the site has your plan at 1:50, but no calculator. He wants to know how long this wall is. How can the drawing tell him without a sum?\" Show a strip of paper with marks and let one student lay it on a drawing: the strip itself gives the metres. Today everybody makes such a strip.",
+   "presentation": "Step 1: Plan of the plain scale. A plain scale is a line divided into main units and one unit divided again. We make one with RF 1:50 that is 5 m long and shows metres and tenths of a metre.\nLength on paper = 5000 ÷ 50 = 100 mm. One metre = 1000 ÷ 50 = 20 mm. One tenth of a metre = 2 mm.\n\nStep 2: Construction. Draw Figure 1 on the board, much larger.\n1. Draw a line 100 mm long and divide it into 5 equal parts of 20 mm.\n2. Complete a thin box 5 mm high.\n3. Divide only the first part, on the left, into 10 equal parts, using a slanting line.\n4. Write 0 at the end of the first part, not at the end of the line. To the right write 1, 2, 3, 4 (metres). To the left write 5 and 10 (tenths).\n5. Write \"Scale 1:50, metres and tenths\".\n\nStep 3: Reading. To take off 3.6 m, put one point of the dividers on 3 and the other on the sixth mark left of 0. The zero stands inside the scale so that whole metres and tenths are read in one step. Students take off 2.4 m, 1.8 m and 4.5 m, and check: 2.4 m must be 48 mm on the ruler, 1.8 m is 36 mm, 4.5 m is 90 mm. They copy the scale on a paper strip and keep it for the plans of next term.\nEnd of the first period.\n\nStep 4: Measure. Measure the classroom. One student sketches freehand, two hold the tape, one calls the numbers, and one writes them down. Measure length, width, doors, windows and their distance from the corner. Measure a diagonal too. If that is not possible, use a store of 8 m × 6 m with a door 1 m wide, 1 m from corner A.\n\nStep 5: Draw to scale. Draw Figure 2 on the board.\nScale 1:100, so 8 m becomes 80 mm and 6 m becomes 60 mm. Draw the rectangle ABCD with T-square and set square. Mark the door: it begins 10 mm from A and is 10 mm wide. Write the true sizes 8 m and 6 m on the dimension lines.\n\nStep 6: Let the drawing calculate. A cable shall run on the ceiling from corner A straight to corner C. Measure AC on the drawing: 100 mm. True length = 100 × 100 = 10,000 mm = 10 m. Check with Pythagoras: 8 × 8 + 6 × 6 = 64 + 36 = 100, and the square root of 100 is 10. Then compare the measured diagonal of your own room with the drawing. A difference of 1 mm on the paper means 100 mm in the room.\n\nBoard summary:\nA plain scale is a divided line from which true lengths are read directly.\nRF 1:50, 5 m long: 100 mm; 1 m = 20 mm; 0.1 m = 2 mm.\nOnly the first main part is divided into tenths. Zero stands at its right end.\n3.6 m: from 3 on the right to the sixth mark left of 0.\nScale drawing of a room: 1. sketch 2. measure 3. choose a scale 4. calculate 5. draw 6. write the true sizes.\nRoom 8 m × 6 m at 1:100: 80 mm × 60 mm.\nDiagonal on the drawing 100 mm; true length 10 m.\nAn error of 1 mm at 1:100 is an error of 100 mm in reality.\nDrawings: Figures 1 and 2.",
+   "evaluation": "1. What is a plain scale?\n2. How long on paper is a plain scale of RF 1:20 that shows up to 3 m?\n3. Why does the zero stand at the end of the first part and not at the end of the line?\n4. Construct a plain scale of RF 1:50 to read up to 4 m, in metres and tenths.\n5. A room 5 m × 4 m is drawn at 1:50. Give the sizes on paper.\n6. The distance between two trees on a plan at 1:200 is 65 mm. How far apart are they?\nAnswers:\n1. A divided line on which true lengths can be read directly from a drawing.\n2. 3000 ÷ 20 = 150 mm.\n3. So that whole units and tenths can be taken off in one step.\n4. Check: line 80 mm, four parts of 20 mm, the first part divided into ten parts of 2 mm, zero at the right end of the first part.\n5. 100 mm × 80 mm.\n6. 65 × 200 = 13,000 mm = 13 m.",
+   "conclusion": "Each student draws a line of 64 mm. Partners exchange their paper scales and read the line at 1:50. Both must find 3.2 m. Remind them that a scale of 1:50 cannot be used on a drawing at 1:100; let someone say what would happen. (The readings would be only half as large as the true lengths.)",
+   "assignment": "1. Construct a plain scale of RF 1:100 to read up to 12 m. Show metres and, in the first main part of 2 m, half metres.\n2. Measure your bedroom or another room at home, and draw it at 1:50 with door and windows.\n3. A rectangular farm is 120 m × 90 m. Draw it at 1:1000 and find the length of the path from corner to corner.\nAnswers:\n1. Check: the line is 120 mm long, 1 m = 10 mm, main parts of 20 mm, half metres of 5 mm.\n3. 120 mm × 90 mm on paper; the diagonal measures 150 mm, so the path is 150 m.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "A plain scale for 1:50",
+     "alt": "A divided line with five equal parts. The first part on the left is divided into tenths. The zero stands at the end of the first part; to the right come 1, 2, 3 and 4 metres. A red arrow shows how 3.6 m is taken off, from 3 to the sixth mark left of zero."
+    },
+    {
+     "n": 2,
+     "title": "A room drawn to scale",
+     "alt": "A room ABCD seen from above, 8 m long and 6 m wide. A door 1 m wide begins 1 m from corner A. The diagonal from A to C is a broken red line; it is 10 m long."
+    }
+   ]
+  },
+  {
+   "id": "j3-basic-technology-2-01",
+   "term": 2,
+   "week": 1,
+   "topic": "Isometric Drawing",
+   "subtopic": "Isometric axes and the drawing of a box",
+   "minutes": 80,
+   "covers": [
+    "Isometric Drawing"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. define pictorial drawing and isometric drawing.\n2. name the three isometric axes and their angles.\n3. calculate the layout of an isometric drawing.\n4. draw and dimension a rectangular block in isometric.",
+   "materials": "Drawing instruments with the 30°/60° set square, A4 paper with border and title block, a chalk box, a matchbox for each group.",
+   "previous_knowledge": "Students can draw lines at 30° with the set square, lay out a sheet and dimension a plate.",
+   "introduction": "Send one student outside with only a plan of a chalk box, a simple rectangle. When he returns ask, \"What object did I draw?\" He may say book, door or table. Now show a drawing with three faces. He knows at once. Ask, \"Which drawing would help a customer who has never learnt to read a plan?\"",
+   "presentation": "Step 1: Meaning. A pictorial drawing shows length, width and height of an object in one picture, so that anyone can understand it. In this term we learn three kinds: isometric, oblique and perspective. Isometric means \"equal measure\". All three directions are measured with the same full scale.\n\nStep 2: The axes. Hold the chalk box so that one corner points to the class. Draw Figure 1, left side. From the lowest corner O three edges start: one goes straight up, one to the right at 30° to the horizontal, one to the left at 30°. These are the isometric axes. The two slanting axes make 120° with each other, and each makes 60° with the upright axis.\nRules: upright edges stay upright. Edges of length and width go along the 30° lines. Parallel edges stay parallel. Lengths are measured only along the axes or parallel to them.\n\nStep 3: Layout. The block is 60 mm long, 40 mm wide and 30 mm high.\nWidth of the drawing = (60 + 40) × 0.866 = 86.6 mm, about 87 mm.\nHeight of the drawing = (60 + 40) ÷ 2 + 30 = 80 mm.\nSpace above the title block: 277 mm × 170 mm. Lower margin = (170 - 80) ÷ 2 = 45 mm. O lies 40 × 0.866 = about 35 mm to the right of the left edge of the drawing, so its distance from the border is (277 - 87) ÷ 2 + 35 = 130 mm.\nExplain that 0.866 is the cosine of 30°. Students may use it as a fixed number.\nEnd of the first period.\n\nStep 4: Drawing. Draw the right side of Figure 1 in stages; students follow.\n1. Mark O. With T-square and set square draw thin lines at 30° to the right and to the left, and a vertical line.\n2. Set off 60 mm to the right, 40 mm to the left and 30 mm upwards.\n3. Draw verticals at both ends and mark 30 mm on them.\n4. Join the tops. These lines are parallel to the first ones.\n5. Draw the two back lines of the top face: from the left top parallel to the right axis, from the right top parallel to the left axis. They meet in one point. If they do not, a line is not parallel.\n6. Darken the nine visible edges. Hidden edges are not drawn.\n\nStep 5: Dimensions. Extension lines and dimension lines run parallel to the axes. Write 60, 40 and 30. Go round with this question: \"Show me a line that is parallel to this edge.\" Every edge has at least one partner.\n\nStep 6: A common mistake. Draw a block with angles of 45°. It looks as if it falls over. Lay the set square on it and let students find the fault.\n\nBoard summary:\nA pictorial drawing shows three faces of an object in one picture.\nIsometric drawing: three axes; one vertical, two at 30° to the horizontal; the same scale on all.\nOn the paper the two slanting axes make 120° with each other.\nMeasure only along the axes or parallel to them.\nWidth of the drawing = (length + width) × 0.866. Height = (length + width) ÷ 2 + height.\nBlock 60 × 40 × 30: drawing about 87 mm wide and 80 mm high.\nSteps: O, three axes, set off the sizes, verticals, top face, darken nine edges.\nHidden edges are left out.\nDimension lines are parallel to the axes.\nDrawing: isometric axes and block (Figure 1).",
+   "evaluation": "1. What does the word isometric mean?\n2. At what angle to the horizontal are length and width drawn?\n3. How many edges of a rectangular block are visible in an isometric drawing?\n4. A block is 80 mm long, 60 mm wide and 40 mm high. How wide and how high is its isometric drawing?\n5. Draw an isometric cube of side 40 mm.\n6. Name two rules for dimensioning an isometric drawing.\nAnswers:\n1. Equal measure: the same scale is used on the three axes.\n2. 30°.\n3. Nine.\n4. Width (80 + 60) × 0.866 = about 121 mm; height 140 ÷ 2 + 40 = 110 mm.\n5. Check: angles of 30°, all nine edges 40 mm, back lines meet in one point.\n6. For example: extension and dimension lines run parallel to the axes; the true sizes are written.",
+   "conclusion": "Collect three drawings and hold them up without names. The class checks each with three questions: Are uprights upright? Are the angles 30°? Do the back lines meet?",
+   "assignment": "1. Draw in isometric a block 70 mm × 50 mm × 20 mm and dimension it.\n2. Measure a carton or tin box at home and draw it in isometric at 1:5.\n3. Calculate width and height of the isometric drawing of a cube of side 50 mm.\nAnswers:\n3. Width 100 × 0.866 = about 87 mm; height 100 ÷ 2 + 50 = 100 mm.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Isometric axes and a block",
+     "alt": "Left: from the corner O one axis goes straight up, one to the right and one to the left, both at 30 degrees to the horizontal. Right: a block 60 mm long, 40 mm wide and 30 mm high in isometric with its dimensions."
+    }
+   ]
+  },
+  {
+   "id": "j3-basic-technology-2-02",
+   "term": 2,
+   "week": 2,
+   "topic": "Isometric Drawing",
+   "subtopic": "Stepped blocks and sloping faces",
+   "minutes": 80,
+   "covers": [
+    "Isometric Drawing"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. use the box method for shaped blocks.\n2. draw a stepped block in isometric.\n3. tell isometric lines from non-isometric lines.\n4. draw a block with a sloping face from its end points.",
+   "materials": "Drawing instruments, A4 paper, a bar of soap or a large piece of yam cut to a step and to a slope, knife for the teacher, matchboxes.",
+   "previous_knowledge": "Students can draw a rectangular block in isometric.",
+   "introduction": "Put a whole bar of soap on the table and say, \"In this block a staircase is hidden. Can you see it?\" Cut out one corner piece in front of the class. The step appears. \"A carver first has the full block and then takes away. We draw in the same way.\"",
+   "presentation": "Step 1: The box method. Every shaped block fits into a box. First draw the box with thin lines. Then mark on its edges where something is cut off. Then draw the new edges parallel to the axes. At the end darken only what is left.\n\nStep 2: Stepped block. Draw Figure 1 on the board. Length 80 mm, width 40 mm, full height 50 mm. The base is 20 mm high. The high part at the back end is 30 mm long.\nLayout: width of the drawing (80 + 40) × 0.866 = about 104 mm; height 120 ÷ 2 + 50 = 110 mm.\n1. Draw the thin box 80 × 40 × 50 from corner O.\n2. On the front vertical edge mark 20 mm upwards. On the right-hand base line the low part measures 80 - 30 = 50 mm; mark it.\n3. From these marks draw the step on the front face: 50 mm along at the height of 20 mm, then 30 mm straight up.\n4. From every new corner draw a line of 40 mm parallel to the left axis.\n5. Join their ends. Darken the solid and leave the box thin.\nAsk how many faces we see. (Five: front, end, two level faces, and the upright face of the step.)\n\nStep 3: Class practice. A block 60 × 40 × 40 has a slot cut out of its top, 20 mm wide and 20 mm deep, in the middle of the length. Students draw the box, mark 20, 20, 20 along the length and 20 downwards, and finish it alone. Pairs compare.\nEnd of the first period.\n\nStep 4: Non-isometric lines. Cut a slope on the soap. Ask, \"Is this edge parallel to one of the three axes?\" No. A line that is not parallel to an axis is a non-isometric line. Its length on the drawing is not true, and its angle is not true either. So we never set it off with a ruler or protractor. We find its two end points along the axes and join them.\n\nStep 5: Block with a sloping top. Draw Figure 2. Length 70 mm, width 40 mm, height 20 mm at the near end and 50 mm at the far end.\n1. Draw the box 70 × 40 × 50.\n2. Mark 20 mm on the vertical edge at O and on the edge at the left.\n3. Join these points with the top corners at the far end. The two sloping lines are parallel to each other.\n4. Darken.\nNow measure. The true length of the slope is √(70² + 30²) = √5800 = about 76 mm. On the drawing it is longer, about 89 mm. This proves the rule: do not measure on non-isometric lines.\n\nStep 6: Check each other. Partners exchange sheets and mark one correct and one wrong line with a soft pencil. They give a reason.\n\nBoard summary:\nBox method: 1. draw the thin box 2. mark the cuts 3. draw new edges parallel to the axes 4. darken what is left.\nIsometric line: parallel to an axis; its length can be measured.\nNon-isometric line: not parallel to an axis; its length and angle on the drawing are not true.\nDraw a non-isometric line by joining its two end points.\nStepped block 80 × 40 × 50: base 20 high, high part 30 long.\nSloping block 70 × 40, heights 20 and 50: true slope about 76 mm, on the drawing about 89 mm.\nParallel edges stay parallel also when they slope.\nDrawings: Figures 1 and 2.",
+   "evaluation": "1. List the four steps of the box method.\n2. What is a non-isometric line?\n3. How is a non-isometric line drawn?\n4. A block is 90 mm long and has a step 35 mm long at one end. How long is the other part?\n5. Draw in isometric a stepped block 60 × 40 × 40 whose base is 15 mm high and whose high part is 20 mm long.\n6. Why should you leave the thin box on the drawing?\nAnswers:\n1. Thin box, mark the cuts, draw new edges parallel to the axes, darken what is left.\n2. A line that is not parallel to any isometric axis.\n3. Find its two end points along the axes and join them.\n4. 90 - 35 = 55 mm.\n5. Check: box correct; step at 15 mm; low part 40 mm long; all new edges parallel.\n6. It shows how the drawing was made and helps to check it.",
+   "conclusion": "Hold up the soap with step and slope. Point to edges quickly. The class calls \"isometric\" or \"non-isometric\".",
+   "assignment": "1. Draw a small staircase of three equal steps in isometric. Each step is 20 mm high and 20 mm deep, and the stairs are 50 mm wide.\n2. Draw a block 60 × 40 × 40 with a sloping top that falls from 40 mm to 15 mm along the length.\n3. Find an object at home with a sloping face and sketch it in isometric freehand.\nAnswers:\n1. Check: box 60 mm long, 50 mm wide, 60 mm high; all lines are isometric.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "A stepped block from its box",
+     "alt": "A block in isometric, 80 mm long, 40 mm wide and 50 mm high. The low part is 20 mm high, the high part at the far end is 30 mm long. Thin broken lines show the box from which the step was cut."
+    },
+    {
+     "n": 2,
+     "title": "A block with a sloping top",
+     "alt": "A block 70 mm long and 40 mm wide in isometric. It is 20 mm high at the near end and 50 mm high at the far end. The two sloping edges are red; they are parallel to each other but to no axis."
+    }
+   ]
+  },
+  {
+   "id": "j3-basic-technology-2-03",
+   "term": 2,
+   "week": 3,
+   "topic": "The Ellipse",
+   "subtopic": "Constructing an ellipse with two circles and with a string",
+   "minutes": 80,
+   "covers": [],
+   "objectives": "By the end of the lesson, students should be able to:\n1. define ellipse, major axis, minor axis and focus.\n2. construct an ellipse with two concentric circles.\n3. find the foci and draw an ellipse with a string.\n4. name uses of the ellipse in technology.",
+   "materials": "Compasses, set squares, drawing paper, a cup or tin, a torch if available, two pins, thick cardboard, thread, a peg and rope for the school ground.",
+   "previous_knowledge": "Students can divide a circle into 12 parts, bisect lines and draw smooth curves freehand.",
+   "introduction": "Show the opening of a cup from directly above: a circle. Turn it slowly away until only a line is left. Ask, \"What was the shape on the way?\" Trace with a finger in the air. \"A circle that is seen from the side is an ellipse. Without it we cannot draw a wheel, a bucket or a coin in a picture.\"",
+   "presentation": "Step 1: Words. An ellipse is a closed curve on which the sum of the distances from two fixed points is always the same. Each of the fixed points is a focus (plural: foci). The longest line through the centre is the major axis, the shortest is the minor axis. They cross at right angles in the middle.\nUses: dish ends of tanks, some gears and cams, arches, table tops, and every round thing in a pictorial drawing.\n\nStep 2: Method of two circles. Major axis AB = 100 mm, minor axis CD = 60 mm. Draw Figure 1 on the board.\n1. Draw the two axes at right angles through O.\n2. With centre O draw one circle with radius 50 mm and one with radius 30 mm.\n3. Divide the circles into 12 equal parts with the 30°/60° set square. Each ray cuts both circles.\n4. From the point on the large circle draw a vertical line towards the major axis.\n5. From the point on the small circle, on the same ray, draw a horizontal line outwards.\n6. The two lines meet in a point of the ellipse.\n7. Do the same on all rays, then join the 12 points with a smooth curve.\nCheck one point: on the 30° ray the distance from the minor axis is 50 × cos 30° = 43.3 mm and from the major axis 30 × sin 30° = 15 mm. Let students measure theirs.\n\nStep 3: Draw the curve. Turn the paper so that the hand lies inside the curve. The ends at A and B are round, never pointed. Go round and correct corners.\nEnd of the first period.\n\nStep 4: Finding the foci. Set the compasses to half the major axis, 50 mm. With centre C (the end of the minor axis) cut the major axis in F₁ and F₂. These are the foci. Distance from O by calculation: √(50² - 30²) = √1600 = 40 mm.\n\nStep 5: String method. Draw Figure 2. Lay the paper on cardboard and put pins in F₁ and F₂. Tie a thread so that its length between the pins is 100 mm, equal to the major axis. Stretch it with the pencil point and move round. The pencil draws the ellipse, because the two distances together always stay 100 mm. Compare with the first ellipse: at C the parts are 50 + 50, at A they are 10 + 90.\nA gardener does this with pegs and rope. Example: bed 5 m × 3 m, foci 2 m from the centre, rope 5 m between the pegs.\n\nStep 6: Compare. The method of two circles is exact on paper and needs no pins. The string method is quick and good for large work, but the thread stretches.\n\nBoard summary:\nAn ellipse is a closed curve; for each of its points the sum of the distances from two foci is the same.\nMajor axis: longest line through the centre. Minor axis: shortest. They cross at right angles.\nTwo circles: radii are half the major and half the minor axis; 12 rays; vertical lines from the large circle, horizontal lines from the small circle; join the crossing points.\nFoci: radius half the major axis, centre at the end of the minor axis, cut the major axis.\nAB = 100 mm, CD = 60 mm: foci 40 mm from the centre.\nString method: pins in the foci, thread as long as the major axis.\nUses: tank ends, arches, table tops, round things in pictures.\nDrawings: Figures 1 and 2.",
+   "evaluation": "1. Define the major axis of an ellipse.\n2. An ellipse has axes of 120 mm and 80 mm. Which radii have the two circles?\n3. From which circle do the vertical lines start?\n4. How is a focus found with compasses?\n5. An ellipse has axes of 130 mm and 50 mm. How far are the foci from the centre?\n6. Construct an ellipse with axes of 80 mm and 50 mm by the method of two circles.\nAnswers:\n1. The longest line through the centre of the ellipse, from end to end.\n2. 60 mm and 40 mm.\n3. From the large circle.\n4. Set the compasses to half the major axis; from one end of the minor axis cut the major axis.\n5. √(65² - 25²) = √3600 = 60 mm.\n6. Check: circles of 40 mm and 25 mm radius, 12 points, smooth curve, rounded ends.",
+   "conclusion": "Hold the cup in five positions. For each, students show with their hands how long the minor axis has become. In which position is it equal to the major axis? (Seen from directly above: a circle.)",
+   "assignment": "1. Construct an ellipse with axes of 110 mm and 70 mm by the method of two circles.\n2. Draw an ellipse with two pins and a thread. The pins are 60 mm apart, and the thread is 100 mm between the pins. How long are the axes? Measure, then check by calculation.\n3. List five elliptical shapes that you see from your seat or on the way home.\nAnswers:\n2. Major axis 100 mm; half the minor axis = √(50² - 30²) = 40 mm, so the minor axis is 80 mm.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Ellipse by the method of two circles",
+     "alt": "Two circles with the same centre O, radii 50 mm and 30 mm, and twelve rays. From each point on the large circle a red vertical line, from each point on the small circle a red level line. They meet in the points of the ellipse with the axes AB and CD."
+    },
+    {
+     "n": 2,
+     "title": "Ellipse with two pins and a thread",
+     "alt": "Two pins stand in the foci F1 and F2, each 40 mm from the centre. A red thread goes from one pin round the pencil point to the other pin. The pencil draws the ellipse."
+    }
+   ]
+  },
+  {
+   "id": "j3-basic-technology-2-04",
+   "term": 2,
+   "week": 4,
+   "topic": "Isometric Drawing",
+   "subtopic": "Circles and cylinders in isometric",
+   "minutes": 80,
+   "covers": [
+    "Isometric Drawing"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. explain why a circle looks like an ellipse in isometric.\n2. draw an isometric circle with four centres.\n3. draw a cylinder in isometric.\n4. place an isometric circle on each of the three faces of a cube.",
+   "materials": "Compasses, 30°/60° set square, paper, a cube of cardboard with a circle on three faces, a milk tin.",
+   "previous_knowledge": "Students can draw isometric blocks and construct an ellipse.",
+   "introduction": "Show the cardboard cube with one corner towards the class. \"Three circles were drawn with the same bottle cap. Do you see circles?\" Students draw in the air what they see. Three ellipses lean in three directions. Ask, \"Must we find twelve points for each one? There is a quicker way, with four strokes of the compasses.\"",
+   "presentation": "Step 1: Circle in a square. A circle of 60 mm diameter fits exactly into a square of 60 mm and touches the middle of every side. In isometric the square becomes a rhombus with sides of 60 mm. The circle becomes an ellipse that touches the middles of the four sides.\n\nStep 2: Method of four centres, top face. Draw Figure 1 on the board, large.\n1. Draw the rhombus ABCD: sides of 60 mm at 30° to the horizontal. A is the lowest corner, C the highest, B on the right and D on the left. The wide angles of 120° are at A and C.\n2. Mark the middles of the sides: E on AB, F on BC, G on CD, H on DA.\n3. Join C with E and with H. Join A with F and with G. (Each wide corner is joined with the middles of the two opposite sides.)\n4. These lines cross in two points, P on the right and Q on the left. Now we have four centres: A, C, P and Q.\n5. With centre C and radius CE draw the arc from H to E. With centre A and radius AF draw the arc from F to G.\n6. With centre P and radius PE draw the small arc from E to F. With centre Q and radius QG draw the small arc from G to H.\nThe four arcs must run into one another without a corner. If they do not, check the middles of the sides.\n\nStep 3: How good is it? The curve is not a perfect ellipse, but so close that workshops use it. Its long axis is longer than the diameter: for 60 mm it is about 70 mm. So never measure a diameter along the long axis. Measure it parallel to the isometric axes.\nEnd of the first period.\n\nStep 4: Three faces. For the upright faces the same method is used; only the rhombus stands. Find the two wide angles first. On the right face they lie at the top left and bottom right corner, on the left face at the top right and bottom left corner. Students draw a cube of 60 mm in isometric, and an isometric circle on each face.\n\nStep 5: Cylinder. Draw Figure 2. Diameter 50 mm, height 70 mm, standing.\n1. Draw an isometric circle of 50 mm for the top.\n2. Move the centres 70 mm straight down and draw only the front half of the curve for the bottom. Moving the centres saves a second construction.\n3. Draw two vertical lines that touch both curves at the left and right ends (tangents).\n4. Add the centre lines and darken.\nCompare it with the milk tin. The back half of the lower curve is hidden, so it is not drawn.\n\nStep 6: Correct. Show a wrong cylinder: straight bottom edge, pointed ends. Groups name faults.\n\nBoard summary:\nIn isometric a square becomes a rhombus and a circle becomes an ellipse.\nMethod of four centres:\n1. Rhombus with sides equal to the diameter.\n2. Middles of the sides E, F, G, H.\n3. Join each 120° corner with the middles of the two opposite sides.\n4. The corners give the centres of the two large arcs, the crossing points P and Q those of the two small arcs.\nThe curve touches the middle of each side.\nCylinder: top curve; move the centres down by the height; front half of the bottom curve; two tangents.\nNever measure the diameter along the long axis.\nDrawings: Figures 1 and 2.",
+   "evaluation": "1. What does a square become in isometric?\n2. Where does the isometric circle touch the rhombus?\n3. Which corners of the rhombus are joined with the middles of the opposite sides?\n4. How many arcs, and of how many different radii, make the curve?\n5. Why is only half of the lower curve of a standing cylinder drawn?\n6. Draw an isometric circle of 40 mm diameter on the top face of a cube.\nAnswers:\n1. A rhombus.\n2. At the middle of each side.\n3. The two corners with the wide angle of 120°.\n4. Four arcs with two different radii.\n5. The back half is hidden behind the cylinder.\n6. Check: rhombus sides 40 mm, four centres, no corners where the arcs meet.",
+   "conclusion": "Ask students to close their eyes and listen to the steps of the method read in the wrong order. They raise a hand where the order breaks. Repeat the right order together.",
+   "assignment": "1. Draw a cube of side 50 mm in isometric with an isometric circle of 50 mm on each visible face.\n2. Draw a tin of 40 mm diameter and 60 mm height in isometric.\n3. A round table top has a diameter of 80 mm on the drawing. Which side must the rhombus have, and what is its smallest angle?\nAnswers:\n3. 80 mm; 60°.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Isometric circle with four centres",
+     "alt": "A rhombus ABCD with sides of 60 mm; the wide angles are at A below and C above. Lines from A and C to the middles E, F, G, H of the opposite sides cross in P and Q. Two large arcs have the centres A and C, two small arcs the centres P and Q; together they look like an ellipse."
+    },
+    {
+     "n": 2,
+     "title": "A cylinder in isometric",
+     "alt": "A standing cylinder of 50 mm diameter and 70 mm height. The top is an isometric circle in a broken rhombus. Arrows show how the centres move down by 70 mm for the lower curve, of which only the front half is drawn. Two upright tangents join the curves."
+    }
+   ]
+  },
+  {
+   "id": "j3-basic-technology-2-05",
+   "term": 2,
+   "week": 5,
+   "topic": "Oblique Drawing",
+   "subtopic": "Cavalier and cabinet drawings",
+   "minutes": 80,
+   "covers": [
+    "Oblique Drawing"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. define oblique drawing.\n2. tell cavalier drawing from cabinet drawing.\n3. draw a block with a round hole in cabinet oblique.\n4. choose the best face for the front.",
+   "materials": "Drawing instruments with the 45° set square, paper, a tin, a small box, a disc of cardboard.",
+   "previous_knowledge": "Students can draw blocks and circles in isometric.",
+   "introduction": "Give the class one minute to draw a tin that lies on its side with the round face towards them. Most will draw a true circle and slanting lines behind it. Say, \"You have used a method that has a name, and you have used it without a teacher. Today we give it rules.\"",
+   "presentation": "Step 1: Meaning. An oblique drawing is a pictorial drawing in which the front face is drawn in its true shape and size. The depth is drawn with parallel slanting lines, usually at 45°. The great advantage: circles, arcs and angles on the front face stay as they are, and compasses can be used.\n\nStep 2: Two kinds. Draw Figure 1 on the board: a cube of 40 mm, twice.\nCavalier: the depth has its full length, 40 mm. All sizes are true, but the cube looks too deep, like a long box.\nCabinet: the depth is halved, 20 mm. It looks natural. Cabinet makers used it for furniture; that is where the name comes from.\nIn both drawings write the true size, 40, at the slanting edge, because a dimension always tells the real length.\n\nStep 3: Compare with isometric. Isometric: no face has its true shape. Oblique: the front face has its true shape. Isometric uses 30° twice, oblique usually 45° once.\nClass practice: draw a box 70 mm long, 30 mm high and 40 mm deep in cabinet oblique. Depth on the drawing = 40 ÷ 2 = 20 mm. Partners check: front rectangle 70 × 30, slanting lines at 45° and 20 mm long.\nEnd of the first period.\n\nStep 4: Block with a hole. Draw Figure 2. The block is 60 mm long, 50 mm high and 40 mm deep. A round hole of 30 mm diameter goes through it from front to back.\n1. Draw the front face 60 × 50, with centre lines. The centre of the hole is 30 mm from the side and 25 mm from the bottom.\n2. Draw the circle with radius 15 mm.\n3. From the corners draw lines at 45° to the right and upwards, 20 mm long (cabinet).\n4. Join their ends.\n5. What do we see through the hole? The far edge is a circle of the same size. Its centre is moved 20 mm along the 45° line. Draw only the part of it that is seen inside the front circle.\n6. Darken and dimension: 60, 50, 40 and Ø30.\n\nStep 5: Which face in front? Two rules. First, the face with circles or the most difficult shape goes to the front. Second, the longest side goes along the front, or the object looks too deep. If the rules disagree, the first one is stronger. Practise: a tin (round face in front), a bench (long side in front), a hinge with holes (face with the holes in front), a clock (dial in front).\n\nStep 6: Work alone. Students draw a wheel: outer diameter 60 mm, hole 20 mm, thickness 30 mm, cabinet. The back circle has its centre 15 mm along the 45° line. Two tangents at 45° join the outer circles.\n\nBoard summary:\nOblique drawing: the front face has its true shape; depth lines slant, usually at 45°.\nCavalier: depth in full length; looks too deep.\nCabinet: depth halved; looks natural.\nTrue sizes are written on the dimension lines in both.\nAdvantage: circles on the front face are drawn with compasses.\nBlock 60 × 50 × 40 in cabinet: depth on the drawing 40 ÷ 2 = 20 mm.\nFar edge of a hole: same radius, centre moved along the 45° line.\nChoice of front: 1. the face with circles or difficult shapes 2. the longest side.\nDrawings: Figures 1 and 2.",
+   "evaluation": "1. Define oblique drawing.\n2. State the difference between cavalier and cabinet.\n3. A box is 90 mm deep. How long is its depth line in cabinet? Which number is written on it?\n4. Why is a wheel easier to draw in oblique than in isometric?\n5. Which face of a wall clock would you put in front?\n6. Draw a cube of side 50 mm in cabinet oblique.\nAnswers:\n1. A pictorial drawing in which the front face is drawn in its true shape and the depth with parallel slanting lines.\n2. Cavalier shows the depth in full length, cabinet in half length.\n3. 45 mm; the number 90.\n4. Its circles stay circles and are drawn with compasses.\n5. The dial, because it is round.\n6. Check: front square 50 mm, depth lines 45° and 25 mm long.",
+   "conclusion": "Put the first tin drawings beside the new ones. Students say one thing they did right by feeling and one thing that they do better now.",
+   "assignment": "1. Draw a matchbox at 2:1 in cabinet oblique and dimension it.\n2. Draw a pipe with outer diameter 50 mm, inner diameter 30 mm and length 60 mm in cabinet oblique.\n3. Draw the first letter of your name as a block letter 60 mm high and 20 mm deep in cavalier.\nAnswers:\n2. Check: front circles of 25 mm and 15 mm radius; depth line 30 mm; two tangents.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "One cube in cavalier and in cabinet",
+     "alt": "Two oblique drawings of a cube of 40 mm. The front square is the same. In the cavalier drawing the slanting depth lines are 40 mm long and the cube looks too deep; in the cabinet drawing they are 20 mm long. In both the number 40 is written."
+    },
+    {
+     "n": 2,
+     "title": "Block with a round hole in cabinet",
+     "alt": "A block 60 mm long, 50 mm high and 40 mm deep in cabinet oblique. The front is true to size with a circle of 30 mm diameter in the middle. Inside the circle a part of the far edge of the hole is seen, moved along the 45 degree line."
+    }
+   ]
+  },
+  {
+   "id": "j3-basic-technology-2-06",
+   "term": 2,
+   "week": 6,
+   "topic": "Orthographic Projection",
+   "subtopic": "Three views in first angle",
+   "minutes": 80,
+   "covers": [
+    "Orthographic Projection"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. define orthographic projection.\n2. name front view, end view and plan.\n3. place the views in first angle projection.\n4. draw three views of a stepped block with projection lines.\n5. draw the symbol of first angle projection.",
+   "materials": "Drawing instruments, A4 paper, a stepped block of wood, soap or stacked chalk boxes, a transparent box or a cardboard folded into three planes, torch if available.",
+   "previous_knowledge": "Students can draw stepped blocks in isometric, and know outlines, projection lines and layout.",
+   "introduction": "Read out an order. \"Please make me ten pieces like this picture.\" Hold up an isometric drawing with one side turned away. Ask, \"Can the carpenter be sure what the back or the left looks like?\" A picture is good for customers. A workshop needs drawings without doubt.",
+   "presentation": "Step 1: Meaning. Orthographic projection shows an object in several flat views. Each view is seen exactly at right angles to one face. Each has only two dimensions.\nFront view (front elevation): length and height.\nEnd view (side elevation): width and height.\nPlan (top view): length and width.\nLet a student look at the block from in front, from the left and from above, each time with one eye closed, and tell the outline.\n\nStep 2: Planes. Fold a cardboard into a corner with a back wall, a side wall and a floor. Put the block inside. Shine the torch from the front: the shadow on the back wall is the front view. From the left: the shadow on the right wall is the end view. From above: the shadow on the floor is the plan. Now open the corner flat. The three pictures lie on one sheet.\n\nStep 3: First angle. The object stands between the eye and the plane. So every view lands on the far side. The view from above lies below the front view. The view from the left lies to the right of the front view. Draw Figure 1 on the board: the block at the top, its three views below.\nEnd of the first period.\n\nStep 4: Sizes and layout. Length 60 mm, width 40 mm, height 50 mm. The base is 20 mm high, and the high part at the right end is 20 mm long. Gap between the views 30 mm.\nWidth needed = 60 + 30 + 40 = 130 mm. Height needed = 50 + 30 + 40 = 120 mm.\nLeft margin = (277 - 130) ÷ 2 = 73.5 mm. Lower margin = (170 - 120) ÷ 2 = 25 mm.\n\nStep 5: Drawing the views together.\n1. Draw thin rectangles for all three views. Heights go across from front view to end view with the T-square. Lengths go down from front view to plan with the set square.\n2. Widths go from the plan to the end view with the 45° line, called the mitre line. Lead the edges of the plan to the right to the mitre line and from there straight up.\n3. Draw the step in the front view: 20 mm high, 40 mm long, then up to 50 mm.\n4. The edge of the step is seen in the plan as a line 40 mm from the left. In the end view it is a line at the height of 20 mm.\n5. Darken the outlines, leave the projection lines thin, and write the names of the views.\n\nStep 6: Symbol. So that a reader knows the system, the symbol of a cut cone is put near the title block. In first angle the two circles stand to the right of the side view. See Figure 1, on the right.\n\nBoard summary:\nOrthographic projection shows an object in flat views, each seen at right angles.\nFront view: length and height. End view: width and height. Plan: length and width.\nFirst angle: the object is between the eye and the plane. The plan lies below the front view. The view from the left lies on the right.\nThe views stand exactly in line with one another.\nHeights go across, lengths go down, widths go round over the 45° line.\nBlock 60 × 40 × 50 with a gap of 30 mm needs 130 mm × 120 mm.\nOutlines thick, projection lines thin. No perspective, no shading.\nSymbol: a cut cone in two views.\nDrawing: block and its views (Figure 1).",
+   "evaluation": "1. Which two dimensions are seen in the plan?\n2. Where does the plan lie in first angle projection?\n3. Where is the view from the left placed in first angle?\n4. What is the 45° line used for?\n5. A block is 70 mm long, 50 mm wide and 40 mm high. Give the size of each view.\n6. Draw the three views of a matchbox-shaped block 60 × 40 × 20 mm in first angle.\nAnswers:\n1. Length and width.\n2. Below the front view.\n3. On the right of the front view.\n4. To carry the widths from the plan to the end view.\n5. Front view 70 × 40; end view 50 × 40; plan 70 × 50.\n6. Check: front 60 × 20, end view 40 × 20 on the right, plan 60 × 40 below, all in line.",
+   "conclusion": "Quick game: you call \"from above\", \"from the front\" or \"from the left\". Students show with the notebook where on the board this view lies in first angle.",
+   "assignment": "1. Draw three views in first angle of a stepped block 80 × 40 × 50 whose base is 20 mm high and whose high part at the right end is 30 mm long.\n2. Choose an object at home, measure it and sketch its three views freehand with dimensions.\n3. Calculate the layout for a block 90 × 50 × 40 with a gap of 25 mm on 277 mm × 170 mm.\nAnswers:\n3. Width 90 + 25 + 50 = 165 mm, left margin 56 mm. Height 40 + 25 + 50 = 115 mm, lower margin 27.5 mm.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "A stepped block and its views in first angle",
+     "alt": "Above: a stepped block 60 mm long, 40 mm wide and 50 mm high in isometric with arrows from the front, the left and above. Below: front view, to the right of it the view from the left, under it the plan. Thin lines and a 45 degree line join the views. The symbol of first angle projection stands at the right."
+    }
+   ]
+  },
+  {
+   "id": "j3-basic-technology-2-07",
+   "term": 2,
+   "week": 7,
+   "topic": "Orthographic Projection",
+   "subtopic": "Third angle projection and hidden lines",
+   "minutes": 80,
+   "covers": [
+    "Orthographic Projection"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. place the views in third angle projection.\n2. state the differences between first and third angle.\n3. show hidden edges with broken lines.\n4. draw three views of a block with a hole in third angle.",
+   "materials": "Drawing instruments, paper, a clear plastic box or bottle with flat sides, marker or chalk, a block or potato with a round hole.",
+   "previous_knowledge": "Students can draw three views in first angle and know the thin broken line for hidden edges.",
+   "introduction": "Put a small block inside a clear box. Close one eye and trace the block on the lid with a marker, just as you see it from above. Trace the front as well. Ask, \"Now the plane is a window between me and the block. When I open the lid, where does the view from above go?\" It opens upwards.",
+   "presentation": "Step 1: Third angle. Here the plane stands between the eye and the object. The view stays on the side from which we look. So the view from above lies above the front view, and the view from the left lies on the left. Draw Figure 1 on the board. It has the stepped block of last week. All three views are the same as before. Only their places have changed.\n\nStep 2: Compare the two systems. Write the table with the class.\nFirst angle: eye, object, plane. Plan below. Left view on the right.\nThird angle: eye, plane, object. Plan above. Left view on the left.\nBoth are correct. But never mix them on one sheet, and always put the symbol. In the symbol of third angle the circles stand to the left of the side view.\n\nStep 3: Class practice. Draw the front view of the stepped block in the middle of the board. Two teams receive paper cut-outs of the plan and the left view. Team 1 pins them in first angle, team 2 in third angle. The class judges.\nEnd of the first period.\n\nStep 4: Hidden edges. Hold up the block with the hole. From the front the hole cannot be seen, but it is there. Edges that lie behind material are drawn with thin broken lines. Rules: dashes of about 3 mm with gaps of 1 mm. A broken line begins and ends with a dash that touches the outline. If a visible edge and a hidden edge fall together, the visible one is drawn. A round hole also gets centre lines.\n\nStep 5: Block with a hole. Draw Figure 2. Length 60 mm, width 50 mm, height 40 mm. A hole of 20 mm diameter goes from the top to the bottom, exactly in the middle.\n1. Third angle: plan above, front view below it, left view on the left.\n2. Plan: rectangle 60 × 50. The centre of the hole is 30 mm from the left and 25 mm from the front edge. Draw the circle first.\n3. Lead the left and right side of the circle down to the front view: two broken lines, 30 - 10 = 20 mm and 30 + 10 = 40 mm from the left edge.\n4. End view: broken lines 25 - 10 = 15 mm and 25 + 10 = 35 mm from the edge.\n5. Centre lines through all views. Darken. Add the symbol.\nAsk, \"Which view tells you that the hole is round and not square?\" (Only the plan.) So one view alone is never enough.\n\nStep 6: Blind hole. What changes if the hole is only 25 mm deep? The broken lines go down 25 mm from the top, and a broken line closes the bottom. Students add this as a small sketch.\n\nBoard summary:\nThird angle: the plane is between the eye and the object. The plan lies above the front view, the left view on the left.\nFirst angle: the object is between the eye and the plane. The plan lies below, the left view on the right.\nThe views are the same; only their places differ. Never mix the systems. Always add the symbol.\nHidden edges: thin broken lines, dashes about 3 mm, gaps 1 mm.\nA visible edge goes before a hidden edge.\nRound holes get centre lines.\nBlock 60 × 50 × 40 with hole Ø20: broken lines at 20 mm and 40 mm in the front view, at 15 mm and 35 mm in the end view.\nDrawings: Figures 1 and 2.",
+   "evaluation": "1. Where does the plan lie in third angle projection?\n2. In which system does the view from the left stand on the right?\n3. Why is a symbol put on the drawing?\n4. How are hidden edges drawn?\n5. A hole of 30 mm diameter goes vertically through the middle of a block 80 mm long. How far from the left edge are the broken lines in the front view?\n6. Which line is drawn if a visible and a hidden edge fall together?\nAnswers:\n1. Above the front view.\n2. First angle.\n3. So that the reader knows whether first or third angle was used.\n4. With thin broken lines.\n5. 40 - 15 = 25 mm and 40 + 15 = 55 mm.\n6. The visible edge.",
+   "conclusion": "Two students stand as \"front view\" and \"plan\". On the call \"first angle\" the plan kneels in front of the front view; on \"third angle\" it stands up behind on a step. The class corrects.",
+   "assignment": "1. Draw in third angle a block 70 × 40 × 40 with a hole of 20 mm diameter from top to bottom in the middle.\n2. Draw the same block in first angle on a second sheet.\n3. Make a table with three differences between the two systems.\nAnswers:\n1. Check: plan above; broken lines at 25 mm and 45 mm in the front view, at 10 mm and 30 mm in the end view.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "The stepped block in third angle",
+     "alt": "The three views of the stepped block. The plan stands above the front view and the view from the left stands on the left of it. The symbol of third angle projection is at the right: the circles stand to the left of the cone."
+    },
+    {
+     "n": 2,
+     "title": "Block with a hole in third angle",
+     "alt": "A block 60 mm by 50 mm by 40 mm. The plan above shows a circle of 20 mm diameter in the middle. The front view below it and the left view show the hole as two broken lines with a centre line between them."
+    }
+   ]
+  },
+  {
+   "id": "j3-basic-technology-2-08",
+   "term": 2,
+   "week": 8,
+   "topic": "Orthographic Projection",
+   "subtopic": "Reading views and drawing the solid",
+   "minutes": 80,
+   "covers": [
+    "Orthographic Projection"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. explain what each line in a view can mean.\n2. dimension three views without repeating a size.\n3. find the shape of a solid from three views.\n4. draw the solid in isometric from its views.",
+   "materials": "Drawing instruments, paper, about ten small cubes (sugar cubes, dice or cut yam), cardboard as a screen.",
+   "previous_knowledge": "Students can draw views in first and third angle, and shaped blocks in isometric.",
+   "introduction": "Build a small solid from cubes behind a screen. Say only what you see: \"From the front an L. From the left an L. From above a rectangle.\" Groups build with their cubes. Lift the screen and compare. Ask, \"Was my information enough? Which view helped you most?\"",
+   "presentation": "Step 1: What can a line mean? Draw a rectangle with a line across. A line in a view can be an edge between two faces, or a face that is seen from its thin side. To find out which, look at the other views on the same level. \"One view asks the question, another view answers.\"\n\nStep 2: Channel block. Draw Figure 1 on the board: three views in first angle. Do not show the solid yet. Length 60 mm, width 40 mm, height 40 mm; a slot 20 mm wide and 20 mm deep. Read it with the class.\nFront view: the shape of a U. So something has been cut out of the top.\nPlan: two lines from front to back. So the slot goes through the full width.\nEnd view: a rectangle with a broken line at the height of 20 mm. This is the floor of the slot, hidden behind the side wall.\nStudents describe the solid in words and check with the picture beside the views.\n\nStep 3: Dimensions. Rules: write each size once; put it where the shape is best seen; keep dimensions outside the views, small ones nearer. For the channel block we need: length 60, height 40, slot 20 wide, 20 deep and 20 from the left (front view), and width 40 (plan). That is six numbers. Ask, \"Must I write that the right wall is 20 mm thick?\" (No, 60 - 20 - 20 = 20.)\nEnd of the first period.\n\nStep 4: Puzzle. Draw Figure 2: three views of a solid made of cubes of 20 mm. Do not give the answer. Students work in this order.\n1. Read the full sizes: 60 mm long, 40 mm wide, 40 mm high. Draw the isometric box thin.\n2. Front view: only the first column is two cubes high.\n3. End view: the high part stands at the back.\n4. Plan: the small square is at the left, behind.\nSo there is a layer of 3 × 2 = 6 cubes, and one more cube on top at the left, behind. Together 7 cubes.\n\nStep 5: Draw the solid. Cut the box down to what the views say, and darken. Then show Figure 3 and let students compare. Volume = 7 × 20 × 20 × 20 = 56,000 mm³ = 56 cm³. Check the answer backwards: look at the solid from the front, from the left and from above. Do we get the three views again?\n\nStep 6: Partner puzzle. Every student builds a solid from at most eight cubes, draws the three views, and gives them to a partner. The partner builds it. If the solids differ, find the wrong line together.\n\nBoard summary:\nA line in a view is an edge, or a face seen from its thin side.\nRead all views together. What one view hides, another shows.\nA broken line means: the edge lies behind.\nOrder: 1. full sizes and box 2. front view 3. end view 4. plan 5. draw the solid 6. check by looking back.\nDimensions: each size once, outside the view, where the shape is best seen.\nChannel block: length 60, width 40, height 40, slot 20 × 20: six numbers are enough.\nPuzzle solid: 7 cubes of 20 mm; volume 56 cm³.\nDrawings: Figures 1, 2 and 3.",
+   "evaluation": "1. State two things that a line in a view can mean.\n2. In Figure 1, why is the line in the end view broken?\n3. Which view of the channel block shows best that a slot was cut out?\n4. Why is each size written only once?\n5. A solid has the same circle as front view and as end view, and also a circle as plan. What is it?\n6. A solid has a rectangle as front view and as end view, and a circle as plan. What is it?\nAnswers:\n1. An edge between two faces, or a face seen from its thin side.\n2. The floor of the slot lies behind the side wall.\n3. The front view.\n4. To keep the drawing clear and to avoid sizes that contradict one another.\n5. A ball (sphere).\n6. A standing cylinder.",
+   "conclusion": "Riddle round: students describe a solid by its three views, and the others guess. Start with: \"Triangle from the front, triangle from the side, square with diagonals from above.\" (Square pyramid.)",
+   "assignment": "1. Draw Figure 2 at full size in first angle and dimension it.\n2. A solid of cubes has the heights 2, 2, 1 in the back row and 1, 1, 1 in the front row, from left to right. How many cubes has it? Draw its front view.\n3. Draw the channel block in isometric at 1:1.\nAnswers:\n2. 2 + 2 + 1 + 1 + 1 + 1 = 8 cubes. Front view: two columns 2 cubes high and one column 1 cube high, with a line between the lower and upper cubes of the two high columns.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Channel block: three views and the solid",
+     "alt": "First angle views of a block 60 mm long, 40 mm wide and 40 mm high with a slot 20 mm wide and 20 mm deep. The front view is a U, the plan has two lines, the end view a broken line. At the lower right the solid in isometric."
+    },
+    {
+     "n": 2,
+     "title": "Puzzle: three views of a solid made of cubes",
+     "alt": "First angle views. The front view and the end view both have the shape of an L; the plan is a rectangle with a small square at the back on the left."
+    },
+    {
+     "n": 3,
+     "title": "Solution of the puzzle",
+     "alt": "The solid in isometric: a layer of three by two cubes and one more cube on top of the cube at the back on the left."
+    }
+   ]
+  },
+  {
+   "id": "j3-basic-technology-2-09",
+   "term": 2,
+   "week": 9,
+   "topic": "One-point Perspective Drawing",
+   "subtopic": "Eye level, vanishing point and a room in perspective",
+   "minutes": 80,
+   "covers": [
+    "One-point Perspective Drawing"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. define perspective drawing and its main terms.\n2. explain how the position of a box changes its picture.\n3. draw boxes below and above the eye level in one-point perspective.\n4. draw the inside of a room in one-point perspective.",
+   "materials": "Drawing instruments, long ruler, paper, a carton, string and gum or a pin for the board.",
+   "previous_knowledge": "Students know isometric and oblique drawing; many have seen that a straight road seems to become narrower far away.",
+   "introduction": "Take the class to the corridor or the door and look along a wall, a fence or a row of windows. Ask, \"Which window is really larger, the first or the last?\" Both are equal. \"Which one takes more place in your eye?\" Measure with a pencil held at arm's length. Back in class, say that isometric drawing does not show this, but the eye and the camera do.",
+   "presentation": "Step 1: Meaning. A perspective drawing shows objects as the eye sees them: things that are farther away look smaller, and parallel lines that go away from us seem to meet. In one-point perspective all lines that go straight away meet in a single point.\n\nStep 2: Terms. Draw Figure 1 on the board.\nEye level (horizon): the horizontal line at the height of our eyes.\nVanishing point (VP): the point on the eye level where the lines that go away meet.\nFront face: stands parallel to the picture; it keeps its true shape.\nGuide lines: thin lines from the corners of the front face to VP.\nFix a string at VP on the board and stretch it to the corners.\n\nStep 3: Three boxes. In Figure 1 the three boxes are of equal size.\nBox A stands below the eye level on the left: we see its top and its right side.\nBox B stands below the eye level on the right: we see its top and its left side.\nBox C hangs above the eye level, straight in the middle: we see its front and its underside.\nLet a student hold the carton in the three positions to prove it. Rule: we always see the side that is turned towards VP.\nSteps for a box: front face, guide lines from the visible corners, choose the depth, draw the back edges parallel to the front edges, darken, rub out the rest.\nStudents draw box A: front face 50 mm × 30 mm, eye level 70 mm above its base, VP 80 mm to the right of its right side.\nEnd of the first period.\n\nStep 4: Inside a room. Draw Figure 2 in stages.\n1. Front frame 160 mm × 100 mm. This is the cut through the room.\n2. Eye level 50 mm above the floor line, VP in the middle.\n3. Join the four corners to VP with thin lines.\n4. Choose the far wall: a rectangle whose corners lie on the four lines. Here it is 64 mm × 40 mm, that is 0.4 of the frame. All four corners must lie on the lines, or the room is crooked.\n5. Darken the four lines between frame and far wall. Now we see floor, ceiling and two side walls.\n\nStep 5: Door, window, table. A door in the left wall: its upright edges stay upright, its upper edge goes to VP. A window in the right wall: upper and lower edge go to VP. A picture on the far wall is a simple rectangle, because that wall is parallel to us. Tiles on the floor: divide the front edge into equal parts and join the points to VP. Each line is level, upright, or goes to VP.\n\nStep 6: Use. Isometric can be measured, but looks a little stiff. Perspective looks natural, but cannot be measured. Architects use it to show a client how a room will look; the builder still needs plan and elevation.\n\nBoard summary:\nPerspective drawing shows objects as the eye sees them; far things look smaller.\nEye level: horizontal line at the height of the eyes. Vanishing point VP: point where lines that go away meet.\nIn one-point perspective there are three kinds of lines: level, upright, and lines to VP.\nBelow the eye level we see the top of a box; above it we see the underside. We see the side that faces VP.\nRoom: frame, eye level, VP, lines from the corners, far wall, doors and windows.\nPerspective is good for showing, not for measuring.\nDrawings: Figures 1 and 2.",
+   "evaluation": "1. Define vanishing point.\n2. What is the eye level?\n3. A box stands below the eye level, to the right of VP. Which faces do we see besides the front?\n4. Which lines of a door in the side wall go to VP?\n5. State one advantage and one disadvantage of perspective compared with isometric drawing.\n6. Draw a box with a front face of 40 mm × 30 mm above the eye level, with VP on the left.\nAnswers:\n1. The point on the eye level in which lines that go straight away seem to meet.\n2. The horizontal line at the height of our eyes.\n3. The top and the left side.\n4. The upper and the lower edge.\n5. It looks natural; it cannot be measured.\n6. Check: guide lines meet in VP; underside and left side are visible; back edges parallel to the front edges.",
+   "conclusion": "Hold a long ruler on two finished drawings and extend the lines that go away. Do they meet in one point? Praise the sheets that pass this test.",
+   "assignment": "1. Draw your own room in one-point perspective with bed, door and window.\n2. Draw a street with houses of equal height on both sides and VP in the middle.\n3. Look for a photograph of a road, a corridor or a hall, lay a ruler on it and find the vanishing point. Sketch what you found.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Three equal boxes in one-point perspective",
+     "alt": "A red line, the eye level, with the vanishing point VP in the middle. Box A below on the left shows its top and right side, box B below on the right shows its top and left side, box C above shows its underside. Broken guide lines run from the corners to VP."
+    },
+    {
+     "n": 2,
+     "title": "The inside of a room",
+     "alt": "A room in one-point perspective. Lines from the four corners of the frame run to the vanishing point VP in the middle and end at the far wall. A door in the left wall, a window in the right wall and the lines of the floor tiles follow the same rule; a picture hangs on the far wall."
+    }
+   ]
+  },
+  {
+   "id": "j3-basic-technology-2-10",
+   "term": 2,
+   "week": 10,
+   "topic": "Drawing of Plans and Blue-Print",
+   "subtopic": "Kinds of building drawings and their symbols",
+   "minutes": 40,
+   "covers": [
+    "Drawing of Plans and Blue-Print"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. explain what a building plan and a blueprint are.\n2. name five kinds of building drawings and their use.\n3. draw common symbols of building plans.\n4. read sizes and distances from a site plan.",
+   "materials": "Rulers, paper, a real house plan if a parent or builder can lend one, chalk, Figures 1 and 2.",
+   "previous_knowledge": "Students can use reducing scales and draw plan and elevation of simple solids.",
+   "introduction": "Say, \"Take the roof off this classroom, and cut the walls at the height of my chest. Now fly above it like a bird. What do you see?\" Let a student draw it on the board: walls, gaps for the doors, tables. \"This is a floor plan, and you have just invented it.\"",
+   "presentation": "Step 1: Plan and blueprint. A building plan is a drawing to scale that tells the builder the shape, sizes and position of a building and its parts. A blueprint was once a copy of such a plan: white lines on blue paper, made with light and chemicals. Today copies are printed in black or colour, but the name has remained for a finished, exact plan. Plans must be approved by the town planning office before building starts. Ask why. (Safety, distance to neighbours, roads and drains.)\n\nStep 2: Kinds of drawings. Write the list and let students guess the question that each answers.\nLocation plan: where is the plot in the town? Scale about 1:2500.\nSite plan: where does the house stand on the plot? 1:200 or 1:500.\nFloor plan: how are rooms, doors and windows arranged? 1:100 or 1:50.\nElevation: how does the house look from outside, from front, back or side? 1:100 or 1:50.\nSection: what is inside walls, floor and roof when we cut from top to bottom? 1:50 or 1:20.\n\nStep 3: Symbols. Nobody writes \"here is a door\" in every opening. Draw Figure 1 on the board. Explain each: wall (two thick lines, often hatched), door (a line and a quarter circle that shows how it opens), window (thin lines in the wall), stairs (parallel lines with an arrow that points up), WC, wash basin, bed. Students copy the signs. Look at the classroom: does its door open inwards or outwards? Draw it correctly.\n\nStep 4: Read a site plan. Draw Figure 2. The plot is 30 m long and 18 m wide. On a scale of 1:200 this is 150 mm × 90 mm.\nThe house is 12 m × 9 m. It stands 6 m from the road and 4.5 m from both side fences: 4.5 + 9 + 4.5 = 18 m.\nBehind the house remain 30 - 6 - 12 = 12 m for the yard and the septic tank.\nArea of the plot = 30 × 18 = 540 m². Area of the house = 12 × 9 = 108 m².\nPart that is built on = 108 ÷ 540 × 100 = 20%.\nThe arrow shows north. It helps to place bedrooms away from the hot afternoon sun in the west, and to catch the wind.\nThe well is near the road, the septic tank in the opposite corner at the back. They stand as far apart as possible, so that dirty water cannot reach the well. Ask students to find both on the plan.\n\nBoard summary:\nA building plan is a drawing to scale for the builder. A blueprint was a copy with white lines on blue paper; the name is still used for a finished plan.\nLocation plan: plot in the town. Site plan: house on the plot. Floor plan: rooms, doors, windows. Elevation: outside view. Section: cut from top to bottom.\nFloor plans are usually drawn at 1:100 or 1:50, site plans at 1:200 or 1:500.\nA floor plan is seen from above after a level cut through the walls.\nExample: plot 540 m², house 108 m², built on 20%.\nPlans are approved by the planning office before work begins.\nDrawings: symbols (Figure 1) and site plan (Figure 2).",
+   "evaluation": "1. What is a blueprint?\n2. Which drawing shows the position of a house on its plot?\n3. What does the quarter circle at a door tell?\n4. Name the drawing that shows the thickness of floor and roof.\n5. On a site plan at 1:200 a fence measures 125 mm. How long is it in reality?\n6. A plot is 600 m², and the house covers 150 m². What percentage is built on?\nAnswers:\n1. A copy of a plan with white lines on blue paper; today a finished, exact plan.\n2. The site plan.\n3. To which side, and how far, the door opens.\n4. The section.\n5. 125 × 200 = 25,000 mm = 25 m.\n6. 150 ÷ 600 × 100 = 25%.",
+   "conclusion": "Draw symbols quickly on the board one after another; the class calls the names. Finish with one symbol of your own invention, and let students say why a plan may use only symbols that everybody knows.",
+   "assignment": "1. Draw a site plan of your home or school at a scale that you choose. Show north, road, buildings, trees and well.\n2. Copy the symbols of Figure 1 and add two that you think are needed, with a note that explains them.\n3. A plot 40 m × 25 m is drawn at 1:500. Give its size on paper and its true area.\nAnswers:\n3. 80 mm × 50 mm; 1000 m².",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Nine symbols of building plans",
+     "alt": "Symbols with their names: wall with hatching, door with a quarter circle, window, stairs with an arrow, WC, wash basin, bed, table with chairs, and the north arrow."
+    },
+    {
+     "n": 2,
+     "title": "Site plan of a house",
+     "alt": "A plot 30 m long and 18 m wide beside a road. The house of 12 m by 9 m stands 6 m from the road and 4.5 m from the side fences; 12 m remain behind it. The well is near the road, the septic tank in the opposite corner at the back. An arrow shows north."
+    }
+   ]
+  },
+  {
+   "id": "j3-basic-technology-3-01",
+   "term": 3,
+   "week": 1,
+   "topic": "Drawing of Plans and Blue-Print",
+   "subtopic": "Floor plan and elevation of a two-room house",
+   "minutes": 80,
+   "covers": [
+    "Drawing of Plans and Blue-Print"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. calculate the outer sizes of a house from room sizes and wall thickness.\n2. draw a floor plan at 1:50 with doors, windows and dimensions.\n3. draw a front elevation in line with the plan.\n4. calculate floor area and the number of tiles.",
+   "materials": "Drawing instruments, A4 paper with border and title block, tape measure, the paper scale 1:50 of first term, chalk, Figures 1 and 2.",
+   "previous_knowledge": "Students know kinds of building drawings, symbols, and calculation with scales.",
+   "introduction": "Draw a plan of a house on the floor or in the school yard with chalk lines or sticks, at full size: a room 4 m × 3.6 m. Let eight students stand in it with two desks as bed and table. Ask, \"Would you like to live here? Is there space to open the door?\" A plan lets us find out before the first block is laid.",
+   "presentation": "Step 1: The task. Mrs Effiong wants a small house for a caretaker: a living room 4000 mm × 3600 mm and a bedroom 3000 mm × 3600 mm side by side. All walls are 225 mm thick (one block). Building drawings give sizes in millimetres, without writing mm.\n\nStep 2: Outer sizes. Add from left to right.\nLength = 225 + 4000 + 225 + 3000 + 225 = 7675.\nWidth = 225 + 3600 + 225 = 4050.\nAt 1:50: 7675 ÷ 50 = 153.5 mm and 4050 ÷ 50 = 81 mm. Wall thickness 225 ÷ 50 = 4.5 mm.\nLayout: left margin (277 - 153.5) ÷ 2 = about 62 mm, lower margin (170 - 81) ÷ 2 = 44.5 mm.\n\nStep 3: Draw the plan. Draw Figure 1 on the board while the students work.\n1. Thin outer rectangle 153.5 mm × 81 mm.\n2. Second lines 4.5 mm inside, and the inner wall between the rooms.\n3. Mark the openings. In the front wall of the living room from left to right: wall 500, door 900, wall 700, window 1200, wall 700. Check: 500 + 900 + 700 + 1200 + 700 = 4000. In the bedroom: 900, window 1200, 900 = 3000.\n4. A door of 900 joins the two rooms.\n5. Draw the symbols, darken and hatch the walls, write the names of the rooms.\n6. Dimensions: one line for the openings, one line for the whole length.\nEnd of the first period.\n\nStep 4: Front elevation. Draw Figure 2. Every upright line comes from the plan. Lay the T-square and set square on the plan and lead the outer walls, the door and the windows up to a new ground line. Then add the heights:\nfloor 300 above the ground, door 2100 high, windows 1200 high with the upper edge level with the door, wall up to 2700 above the floor, roof 1200 high with an overhang of 600 at each side.\nAsk, \"Why is the floor higher than the ground?\" (Rain water stays outside.) \"Why does the roof stand out over the wall?\" (Shade, and dry walls.)\n\nStep 5: Area and tiles.\nLiving room 4 × 3.6 = 14.4 m². Bedroom 3 × 3.6 = 10.8 m². Together 25.2 m².\nOne floor tile is 0.4 m × 0.4 m = 0.16 m². Number = 25.2 ÷ 0.16 = 157.5, so at least 158 tiles. A builder buys about one tenth more for cutting and breakage: about 174.\n\nStep 6: Improve it. The caretaker has no kitchen, toilet or veranda. Groups propose where these may be added, and sketch it freehand. They must think of doors, light, smoke and pipes.\n\nBoard summary:\nOuter length = all room lengths + all wall thicknesses: 225 + 4000 + 225 + 3000 + 225 = 7675.\nOuter width: 225 + 3600 + 225 = 4050.\nOn paper at 1:50: 153.5 mm × 81 mm.\nOrder of a floor plan: outer walls, inner walls, openings, symbols, names, dimensions.\nThe openings and pieces of wall must add up to the length of the room.\nElevation: upright lines come from the plan; heights are added.\nFloor area = 14.4 + 10.8 = 25.2 m². Tiles of 0.16 m²: 158 and about one tenth more.\nDrawings: Figures 1 and 2.",
+   "evaluation": "1. Two rooms of 3500 and 2800 lie side by side. The walls are 225 thick. Calculate the outer length.\n2. How long is this house on a drawing at 1:50?\n3. A wall is 3600 long inside. A window of 1500 stands in the middle. How long are the pieces of wall on both sides?\n4. From where do the upright lines of the elevation come?\n5. Why does the roof overhang the walls?\n6. A room is 4.5 m × 4 m. How many tiles of 0.16 m² are needed, without waste?\nAnswers:\n1. 225 + 3500 + 225 + 2800 + 225 = 6975 mm.\n2. 6975 ÷ 50 = 139.5 mm.\n3. (3600 - 1500) ÷ 2 = 1050 mm.\n4. From the plan.\n5. To give shade and to keep rain off the walls.\n6. 18 ÷ 0.16 = 112.5, so 113 tiles.",
+   "conclusion": "Exhibition: four plans are fixed on the wall. A student plays the builder and asks one question to each plan, for example, \"How wide is this door?\" A good plan answers without its owner.",
+   "assignment": "1. Draw the back elevation of the house. Put one window of 1200 in the middle of the back wall of each room.\n2. Design a small shop with one room of 3000 × 3600 at 1:50, with a wide door and one window. Calculate the outer sizes first.\n3. The walls of the living room are painted inside. They are 2.7 m high. Find the area without taking off door and windows.\nAnswers:\n2. Outer sizes 3450 × 4050; on paper 69 mm × 81 mm.\n3. Perimeter 2 × (4 + 3.6) = 15.2 m; area 15.2 × 2.7 = 41.04 m².",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Floor plan of the two-room house",
+     "alt": "A floor plan with hatched walls. The living room of 4000 by 3600 is on the left, the bedroom of 3000 by 3600 on the right, with a door between them. The front wall below has a door and a window in the living room and a window in the bedroom. The openings are dimensioned; the whole house is 7675 by 4050."
+    },
+    {
+     "n": 2,
+     "title": "Front elevation of the house",
+     "alt": "The house from the front. A door with two steps and a window belong to the living room, a second window to the bedroom. The upper edges of door and windows are level. The floor lies 300 mm above the ground, the wall is 2700 mm high, and the roof stands out at both sides."
+    }
+   ]
+  },
+  {
+   "id": "j3-basic-technology-3-02",
+   "term": 3,
+   "week": 2,
+   "topic": "Building Construction",
+   "subtopic": "Setting out a building and laying its foundation",
+   "minutes": 40,
+   "covers": [],
+   "objectives": "By the end of the lesson, students should be able to:\n1. list the stages of building a house in order.\n2. set out a right angle with the 3-4-5 method.\n3. check a rectangle by its diagonals.\n4. label the parts of a strip foundation.",
+   "materials": "Three pegs or stones, a rope with knots at every metre (12 m), tape measure, line, chalk, Figures 1 and 2.",
+   "previous_knowledge": "Students have drawn the plan of a two-room house and know materials for the parts of a house.",
+   "introduction": "Two masons are asked to mark a corner of a house on the open field. One uses his eye, the other a rope with 12 knots. Ask the class whom they would hire. Then say, \"In Figure 1 you will see why a rope can be better than an eye.\"",
+   "presentation": "Step 1: Order of work. Write the stages on the board and let students put wrong cards in order: approved plan, clearing the site, setting out, digging the trenches, foundation, walls, lintels, roof, doors and windows, plastering, wiring and pipes, floor finish, painting. Say that some works overlap. For example, pipes are laid before the floor is closed.\n\nStep 2: Setting out means marking the lines of the building from the plan on the ground. Pegs and cords are used. Boards on pegs, called profile boards, stand outside the trenches. They keep the marks of wall and trench while the digging goes on.\n\nStep 3: The 3-4-5 method. Draw Figure 1. A triangle with sides 3 m, 4 m and 5 m has a right angle, because 3 × 3 + 4 × 4 = 9 + 16 = 25 = 5 × 5. Go outside or to a free corner.\n1. Stretch the front line and mark corner A.\n2. Measure 4 m along the line from A to B.\n3. One student holds the rope at A and swings 3 m, another holds it at B and swings 5 m.\n4. Where the marks 3 m and 5 m meet is C. The angle at A is 90°.\nCheck with a sheet of paper as right angle, or with the corner of a book.\n\nStep 4: Check with diagonals. When all four corners are marked, both diagonals must be equal. For the house of last week (7.675 m × 4.05 m) each must be √(7.675² + 4.05²) = √75.31 = 8.68 m. If one is longer, the figure is a parallelogram, and the pegs must be moved.\n\nStep 5: The foundation. It carries the load of the house and spreads it on firm ground. Draw Figure 2 and explain from below upwards: firm subsoil, concrete strip, block wall, hardcore filling, floor slab, damp-proof course, wall. Common sizes for a small house: wall 225 mm, strip 675 mm wide (three times the wall) and 225 mm thick. The trench goes down through the loose topsoil, often about 900 mm.\nConcrete for 10 m of trench = 10 × 0.675 × 0.225 = about 1.52 m³.\nOther types: a raft, one slab under the whole house, on weak soil; piles, long columns, for tall buildings and swamps.\nAsk, \"What happens if one end of the strip lies on rubbish?\" (It sinks, and the walls crack.) Never go into a deep trench whose sides are loose.\n\nBoard summary:\nOrder: plan, clearing, setting out, digging, foundation, walls, lintels, roof, doors and windows, plaster, services, finish.\nSetting out: marking the lines of the building on the ground with pegs, cords and profile boards.\n3-4-5 method: sides of 3 m, 4 m and 5 m give a right angle.\nA rectangle is right when both diagonals are equal.\nFoundation: spreads the load of the house on firm ground.\nStrip foundation: concrete strip under each wall; three times as wide as the wall.\nRaft: one slab under the whole house. Piles: long columns down to firm ground.\nDamp-proof course: keeps ground water from rising in the wall.\nDrawings: Figures 1 and 2.",
+   "evaluation": "1. What is setting out?\n2. Why does the 3-4-5 triangle help the builder?\n3. What does it mean when the diagonals of a marked rectangle are not equal?\n4. State the work of a foundation.\n5. Which type of foundation suits a small house on weak soil?\n6. Calculate the concrete for 20 m of strip, 0.6 m wide and 0.2 m thick.\nAnswers:\n1. Marking the lines of the building from the plan on the ground.\n2. It gives an exact right angle without a large instrument.\n3. The corners are not right angles; the pegs must be moved.\n4. It carries the load of the building and spreads it on firm ground.\n5. A raft.\n6. 20 × 0.6 × 0.2 = 2.4 m³.",
+   "conclusion": "Ask again whom they would hire. Then let one group show the rope trick on the class floor with 30 cm, 40 cm and 50 cm.",
+   "assignment": "1. Draw a strip foundation and label six parts.\n2. A builder uses 6 m and 8 m instead of 3 m and 4 m. How long must the third side be?\n3. Calculate the diagonal of a rectangle 9 m × 12 m.\n4. Watch a building site from outside the fence with an adult. Write down which stages you see.\nAnswers:\n2. √(36 + 64) = 10 m.\n3. √(81 + 144) = 15 m.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "A right angle with 3, 4 and 5 metres",
+     "alt": "A triangle on the ground with pegs at A, B and C. AB on the front line is 4 m, AC is 3 m and BC is 5 m. Broken arcs round A and B cross at C. The angle at A is a right angle."
+    },
+    {
+     "n": 2,
+     "title": "Section through a strip foundation",
+     "alt": "A cut through the foot of a wall. A concrete strip 675 mm wide and 225 mm thick lies on firm subsoil. On it stands the block wall of 225 mm. On the right the floor slab lies on hardcore; a black damp-proof course crosses the wall above the ground."
+    }
+   ],
+   "care": "Read this first: Set out the building on open school ground, not at a building site. Keep students away from open trenches, and collect the pegs and rope after the lesson so that nobody trips."
+  },
+  {
+   "id": "j3-basic-technology-3-03",
+   "term": 3,
+   "week": 3,
+   "topic": "Woodwork Projects",
+   "subtopic": "Joints in wood",
+   "minutes": 40,
+   "covers": [
+    "Woodwork Projects."
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. explain why joints are needed in wood.\n2. recognise and draw six common wood joints.\n3. match joints with their uses.\n4. describe the steps of cutting a cross halving joint.",
+   "materials": "Pieces of soft wood, thick cardboard or yam, a broken chair or stool, try square, marking gauge, tenon saw, chisel, mallet, Figure 1.",
+   "previous_knowledge": "Students know hand tools for wood and ways of joining materials with nails, screws and glue.",
+   "introduction": "Put your two hands together, fingertips against fingertips, and let a student pull them apart. It is easy. Now lock the fingers between one another and let him try again. \"What has changed?\" The hands hold because they grip into each other. A carpenter does the same with wood.",
+   "presentation": "Step 1: Why joints? Wood is not wide or long enough, and frames have corners. A joint should be strong, look good, and offer a large surface for glue. A good joint holds even before the glue is dry.\n\nStep 2: Six joints. Draw Figure 1 on the board. Explain each and pass round models of wood, cardboard or yam.\nButt joint: the end of one piece is set against the other. Easy, but weak; needs nails, screws or corner pieces. Boxes, simple frames.\nHalving joint: half of the thickness is taken from both pieces, so that they lie flush. Frames, doors of cupboards.\nHousing joint: the end of a board stands in a groove across another board. Shelves, book racks.\nMortise and tenon: a tongue (tenon) fits into a hole (mortise). Very strong. Chairs, tables, doors, windows.\nDovetail: tails shaped like the tail of a dove hold between pins; cannot be pulled out in one direction. Drawers, good boxes.\nTongue and groove: long edges are joined to make wide surfaces. Floors, ceilings, panels.\nLet students look at the broken chair: which joint was used, and where did it fail?\n\nStep 3: Fractions of the thickness. Rules of the workshop: in halving, each piece loses 1/2 of its thickness. A tenon is 1/3 of the thickness of the rail. A housing is about 1/3 of the thickness deep.\nExample: rail 24 mm thick. Halving: cut away 24 ÷ 2 = 12 mm. Tenon: 24 ÷ 3 = 8 mm thick.\n\nStep 4: Cutting a cross halving joint. Show it with two pieces 40 mm wide and 20 mm thick, held in a vice.\n1. Mark the middle and the width of the other piece (40 mm) with try square and marking knife.\n2. Mark half the thickness (10 mm) on both edges with the marking gauge.\n3. Saw down to the line on the waste side of the marks.\n4. Chisel out the waste from both sides towards the middle.\n5. Test the fit; it should need only a light push. Shave thin if tight.\n6. Glue, press with a clamp, check with the try square.\nSafety: both hands behind the edge of the chisel, work fixed in the vice, mallet and not hammer on the chisel.\n\nStep 5: Choose. Ask for the joint and the reason: a drawer front (dovetail: is pulled each day), a shelf (housing: carries weight), a chair leg and rail (mortise and tenon), a ceiling (tongue and groove).\n\nBoard summary:\nA wood joint holds two pieces together by their shape, with or without glue.\n1. Butt: simple, weak. Boxes.\n2. Halving: half the thickness from each piece. Frames.\n3. Housing: board in a groove. Shelves.\n4. Mortise and tenon: tongue in a hole, very strong. Chairs, doors.\n5. Dovetail: cannot be pulled out in one direction. Drawers.\n6. Tongue and groove: makes wide surfaces. Floors, ceilings.\nTenon = 1/3 of the thickness. Halving = 1/2 of the thickness.\nCutting: mark, gauge, saw on the waste side, chisel, test, glue, clamp.\nDrawing: six joints (Figure 1).",
+   "evaluation": "1. State two qualities of a good joint.\n2. Which joint is weakest?\n3. Why is a dovetail joint used for drawers?\n4. A rail is 30 mm thick. How thick should the tenon be?\n5. On which side of the line do we saw?\n6. Name the joint for (a) a shelf in a cupboard (b) a floor of narrow boards (c) a chair.\nAnswers:\n1. Any two: strong, neat, large glue surface, holds by its shape.\n2. The butt joint.\n3. It cannot be pulled apart in the direction in which the drawer is pulled.\n4. 30 ÷ 3 = 10 mm.\n5. On the waste side.\n6. (a) housing (b) tongue and groove (c) mortise and tenon",
+   "conclusion": "Students show the six joints with their hands and fingers as you call them. Let them invent the best sign for the dovetail.",
+   "assignment": "1. Draw the halving joint and the mortise and tenon joint apart and together.\n2. Find four joints in the furniture at home. Name each, and say whether it is still tight.\n3. Two pieces 36 mm thick are joined by halving. How much is cut from each? How thick is the finished crossing?\nAnswers:\n3. 18 mm from each; the crossing is 36 mm thick.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Six joints in wood",
+     "alt": "Six drawings. Butt: one end against another piece. Cross halving: two pieces with half their thickness cut out. Housing: a board above a groove. Mortise and tenon: a tongue in front of a hole. Dovetail: spreading tails above their sockets. Tongue and groove: two long edges that fit into each other."
+    }
+   ],
+   "care": "Read this first: Saws and chisels cut deeply. Fix all work in a vice, let one group at a time cut, and keep both hands behind the edge. Without a vice, use cardboard or yam models made by you."
+  },
+  {
+   "id": "j3-basic-technology-3-04",
+   "term": 3,
+   "week": 4,
+   "topic": "Woodwork Projects",
+   "subtopic": "Designing and making a desk book rack",
+   "minutes": 80,
+   "covers": [
+    "Woodwork Projects."
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. follow the steps from a need to a finished product.\n2. read a working drawing and prepare a cutting list.\n3. calculate the board and the cost for a small project.\n4. make a book rack, or a model of it, safely and neatly.",
+   "materials": "One board of planed soft wood about 1200 × 160 × 15 mm for each group (or thick carton for a model), steel rule, try square, marking gauge, tenon saw, 12 mm chisel, mallet, screwdriver, 4 screws, wood glue, sandpaper, varnish, brush.",
+   "previous_knowledge": "Students know wood joints, tools, and drawing of plans to scale.",
+   "introduction": "Let eleven books stand on the table without a support. They fall over like a queue of sleepy people. Ask, \"What do we need? For whom? How large? What may it cost?\" Write the four questions on the board. A good project begins with them and not with the saw.",
+   "presentation": "Step 1: From need to product. Write the chain: need, ideas (sketches), choice, working drawing, cutting list and cost, making, testing. Each group sketches one idea for a rack in three minutes. Then all agree on the simple form of Figure 1, so that the class can work together.\n\nStep 2: Working drawing. Draw Figure 1 on the board. The rack has a base 400 × 160 × 15 mm and two ends 180 × 160 × 15 mm. The ends stand in housings, grooves 15 mm wide and 5 mm deep. The housings are cut 20 mm from each end of the base.\nHeight of the rack = 15 - 5 + 180 = 190 mm.\nSpace for books = 400 - 2 × 20 - 2 × 15 = 330 mm.\nBooks 30 mm thick: 330 ÷ 30 = 11 books. The need is met.\n\nStep 3: Cutting list. Write the table.\nPart, number, length, width, thickness: base, 1, 400, 160, 15; end, 2, 180, 160, 15.\nLength needed = 400 + 2 × 180 = 760 mm. For three pieces we add 10 mm each for sawing and smoothing: 760 + 30 = 790 mm. So a board of 1200 mm is enough, and 410 mm remain.\nCost: ask for the price of wood, screws, glue and varnish in your area today. Example with imagined prices: board ₦2,400, screws ₦200, share of glue and varnish ₦700, together ₦3,300. A price for sale must also contain the work and a profit.\nEnd of the first period.\n\nStep 4: Making. The groups work at benches; you go round.\n1. Check that one edge and one end of the board are straight and square.\n2. Mark out the three pieces with steel rule, try square and knife.\n3. Saw on the waste side and smooth the ends.\n4. Mark the housings on the base, 20 mm from each end, 15 mm wide, 5 mm deep.\n5. Saw the two sides of each housing down to the gauge line and chisel out the waste.\n6. Round the upper corners of the ends with file and sandpaper.\n7. Test the fit without glue. Correct.\n8. Glue, press, check with the try square, and put two screws through the base into each end. Drill small holes for them first, so that the wood does not split.\n9. Sandpaper along the grain, dust off, and varnish twice in fresh air.\nIf tools are few, groups change places: marking, sawing, chiselling, sanding. A school without tools makes the model from carton at 1:2.\n\nStep 5: Testing. Fill the rack and push it lightly. Does it stand firm? Is it square? Are the corners smooth? Give marks: right sizes 5, joints 5, finish 5, safety and order 5. Total 20.\n\nStep 6: Clean up. Brush tools and benches, count the tools, close the glue, wash hands.\n\nBoard summary:\nSteps of a project: need, ideas, choice, working drawing, cutting list and cost, making, testing.\nBook rack: base 400 × 160 × 15; two ends 180 × 160 × 15; housings 15 wide and 5 deep, 20 mm from the ends.\nHeight 15 - 5 + 180 = 190 mm. Space for books 330 mm.\nBoard needed: 400 + 2 × 180 + 3 × 10 = 790 mm.\nOrder: mark out, saw, housings, round corners, test, glue and screw, sand, varnish.\nSand along the grain. Drill before you screw.\nDrawing: book rack (Figure 1).",
+   "evaluation": "1. Put in order: testing, need, making, working drawing, ideas.\n2. What does a cutting list show?\n3. Why do we add 10 mm to each piece?\n4. A base is 500 mm long. The ends are 15 mm thick and stand 25 mm from each end of the base. How much space remains for books?\n5. Why are small holes drilled before the screws go in?\n6. In which direction is wood sanded?\nAnswers:\n1. Need, ideas, working drawing, making, testing.\n2. The parts with their number, length, width and thickness.\n3. For the loss by sawing and smoothing.\n4. 500 - 2 × 25 - 2 × 15 = 420 mm.\n5. So that the wood does not split.\n6. Along the grain.",
+   "conclusion": "Each group shows its rack and says one thing that is good and one thing that it would change. A maker who can judge his or her own work learns twice.",
+   "assignment": "1. Design a small stool, 300 mm high, with sketch and cutting list.\n2. A group makes 5 racks. How much board is needed, in metres? Use 790 mm for each.\n3. Write a report on your project: aim, materials, tools, steps, test, improvement.\nAnswers:\n2. 5 × 790 = 3950 mm = 3.95 m.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Desk book rack",
+     "alt": "A book rack in isometric: a base of 400 by 160 by 15 mm with two upright ends of 180 by 160 by 15 mm, rounded at the top; the whole is 190 mm high. Below a detail: the end stands 5 mm deep in a groove of the base, 20 mm from the edge, with a screw from below."
+    }
+   ],
+   "care": "Read this first: Count the tools before and after the lesson. Let only as many groups use saws and chisels as you can watch. Varnish outside or at open windows, far from any flame."
+  },
+  {
+   "id": "j3-basic-technology-3-05",
+   "term": 3,
+   "week": 5,
+   "topic": "Metalwork Projects",
+   "subtopic": "A tray from sheet metal",
+   "minutes": 80,
+   "covers": [
+    "Metalwork Projects"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. explain what a development is.\n2. calculate the size of sheet for an open tray.\n3. draw the development of a tray with hems and tabs.\n4. make the tray, or a model of it, with safe methods.",
+   "materials": "Thick paper or carton for every student, one piece of thin aluminium or tinplate 280 × 200 mm for each group, steel rule, scriber, try square, tin snips, mallet, wooden block, file, leather gloves, small rivets or soldering set, Figures 1 and 2.",
+   "previous_knowledge": "Students know metalwork tools, nets of solids from Mathematics, and planning of a project.",
+   "introduction": "Open an empty milk carton or biscuit packet at its seams in front of the class and lay it flat. Ask, \"Where was the bottom? Where were the sides? What are these small flaps for?\" The packet tells how a tray must be cut.",
+   "presentation": "Step 1: Development. The development of an object is its whole surface laid out flat. Sheet metal work begins with it: draw flat, cut out, fold up. Tanks, buckets, dustpans and air ducts are made so.\n\nStep 2: The task. A tray for screws: bottom 200 mm × 120 mm, height 30 mm. The upper edge is folded over by 10 mm. This fold is called a hem. It makes the edge stiff and covers the sharp side. Tabs of 10 mm on the long sides are bent round the corners and hold the short sides.\n\nStep 3: Size of the sheet. On each side we need 30 mm for the wall and 10 mm for the hem.\nLength = 200 + 2 × 30 + 2 × 10 = 280 mm.\nWidth = 120 + 2 × 30 + 2 × 10 = 200 mm.\nArea of sheet = 280 × 200 = 56,000 mm² = 560 cm².\n\nStep 4: Draw the development. Draw Figure 1 on the board. Full lines are cut, broken lines are folded.\n1. Rectangle 280 × 200.\n2. Lines 10 mm inside all edges (hem) and 40 mm inside all edges (bottom).\n3. In each corner mark the tab, 10 mm wide, beside the long side.\n4. Hatch the waste in the corners. It is cut away.\nEvery student draws it at 1:2 on thick paper, cuts it out, folds it and glues the tabs. So mistakes cost paper and not metal.\nEnd of the first period.\n\nStep 5: Work in metal. Gloves are worn, because the edges of sheet cut like knives.\n1. Lay the paper pattern on the sheet and scratch the lines with the scriber. On aluminium use a soft pencil for fold lines, for a scratch may crack in the fold.\n2. Cut with tin snips along the outer lines and take out the corners. Do not close the snips fully, or the cut becomes ragged.\n3. File the sharp edges.\n4. Fold the hems over a straight edge with the mallet and press them flat. Close them inwards.\n5. Fold the two short sides up over a wooden block, then the long sides.\n6. Bend the tabs round the corners. They lie on the short sides.\n7. Fix every tab with one rivet, or solder it next week if the sheet is tinplate; common solder does not hold on aluminium.\n\nStep 6: Test. Look at Figure 2. The tray must stand flat without rocking, its corners must be square, and no sharp edge may be felt. Measure length, width and height; a difference of 1 mm is good work. Collect all cuttings in a tin for the scrap collector. Nobody sweeps them with bare hands.\n\nBoard summary:\nA development is the whole surface of an object laid out flat.\nHem: edge folded over; it makes the edge stiff and safe.\nTab: small flap that joins two sides.\nSheet for a tray = bottom + 2 × height + 2 × hem.\nLength 200 + 60 + 20 = 280 mm; width 120 + 60 + 20 = 200 mm.\nFull lines: cut. Broken lines: fold.\nOrder: paper pattern, mark out, cut, file, hems, short sides, long sides, tabs, rivet or solder, test.\nSafety: gloves, no loose cuttings on the floor.\nDrawings: Figures 1 and 2.",
+   "evaluation": "1. What is a development?\n2. Give two reasons for a hem.\n3. Why is a paper pattern made first?\n4. A tray has a bottom of 150 mm × 100 mm, a height of 25 mm and a hem of 8 mm. Calculate the size of the sheet.\n5. What do broken lines on a development mean?\n6. Which tool cuts thin sheet metal?\nAnswers:\n1. The whole surface of an object laid out flat.\n2. It makes the edge stiff, and it covers the sharp side.\n3. Mistakes are found early and cost only paper.\n4. Length 150 + 50 + 16 = 216 mm; width 100 + 50 + 16 = 166 mm.\n5. Fold here.\n6. Tin snips.",
+   "conclusion": "Put the paper trays of the class into one another. Those that do not fit are measured, and the owner finds the wrong line. End with the question, \"How could the milk carton be made with less waste?\"",
+   "assignment": "1. Draw at 1:2 the development of an open box, bottom 160 mm × 100 mm, height 40 mm, hem 10 mm.\n2. Calculate the size of the sheet for this box.\n3. Look at home for three things of folded sheet metal. Sketch how the edge is made safe.\nAnswers:\n2. Length 160 + 80 + 20 = 260 mm; width 100 + 80 + 20 = 200 mm.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Development of the tray",
+     "alt": "A sheet of 280 by 200 mm laid flat. In the middle the bottom of 200 by 120 mm, round it four sides 30 mm high with a hem of 10 mm. Tabs of 10 mm stand at the ends of the long sides. The corners are hatched because they are cut away."
+    },
+    {
+     "n": 2,
+     "title": "The finished tray",
+     "alt": "An open tray in isometric, 200 mm long, 120 mm wide and 30 mm high. The tabs of the long sides are bent round the corners and fixed with rivets on the short side. The upper edge has a hem."
+    }
+   ],
+   "care": "Read this first: Cut sheet metal has edges like knives. Do the metal part only with leather gloves for each worker; otherwise let the class make the tray from thick paper."
+  },
+  {
+   "id": "j3-basic-technology-3-06",
+   "term": 3,
+   "week": 6,
+   "topic": "Soldering and Brazing",
+   "subtopic": "Joining metals with a molten filler",
+   "minutes": 80,
+   "covers": [
+    "Soldering and Brazing"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. define soldering, brazing, solder and flux.\n2. compare soft soldering with brazing.\n3. describe the steps of a good soldered joint.\n4. tell a good joint from a dry joint.\n5. state safety rules for hot work.",
+   "materials": "Soldering iron (electric, or a copper bit heated over charcoal), solder, flux (rosin), two copper wires, sandpaper, wet sponge or cloth, goggles, an old circuit board, candle wax and two matchsticks for a model, Figures 1 and 2.",
+   "previous_knowledge": "Students have made a tray of sheet metal and know permanent and temporary joints.",
+   "introduction": "Pass round an old circuit board. Turn it over. Ask, \"What are these small shining hills?\" There may be hundreds. \"Each of them holds a part and lets electricity through. If only one is bad, the radio is silent.\" Today we learn how such a hill is made.",
+   "presentation": "Step 1: Meaning. In soldering and brazing two metal parts are joined by a different metal, the filler, that melts at a lower temperature. The parts themselves do not melt. In welding they do melt.\nModel: drop wax between two matchsticks. The wood does not melt, the wax joins.\n\nStep 2: Compare. Write the table.\nSoft soldering: filler is solder, a mixture mainly of tin. Melts at about 180 °C to 230 °C. Tool: soldering iron. Weak joint, good for electrical wires, circuit boards, tins.\nBrazing: filler is brass or a silver alloy. Melts above 450 °C, brass at about 900 °C. Tool: gas torch. Strong joint, good for bicycle frames, pipes, cutting tips of tools.\nThe hotter the filler melts, the stronger the joint, but the more the parts may bend or lose hardness.\n\nStep 3: Flux. Every metal in air has a thin skin of oxide. Solder does not hold on it; it runs together in a ball, as water does on a greasy plate. Flux is a substance that removes this skin and keeps air away while the joint is hot. Rosin is used for electrical work, zinc chloride for sheet metal, borax for brazing. Active fluxes must be washed off afterwards because they eat the metal.\nEnd of the first period.\n\nStep 4: Making a joint. Draw Figure 1 and show the work, or let trained students help.\n1. Clean both parts with sandpaper until they shine.\n2. Fix them so that they cannot move. Twist wires together.\n3. Heat the iron, wipe its tip on the wet sponge, and put a little solder on it. This is called tinning.\n4. Put on flux.\n5. Lay the tip on the joint and heat the parts, not the solder.\n6. Touch the joint, not the iron, with the solder. It flows into the gap by itself.\n7. Take away first the solder, then the iron. Do not move or blow on the joint until it is solid.\nThe gap should be narrow. The liquid creeps into a narrow gap by itself; this is capillary action, known from the wick of a lamp.\n\nStep 5: Judge. Draw Figure 2. A good joint is smooth and shining, and the solder runs out flat to the edge. A dry joint looks like a ball that only sits on top. It breaks easily and carries current badly. Causes: dirt, too little heat, movement. Remedy: clean, flux, heat again.\n\nStep 6: Safety. The iron stands in its holder; never test it with the hand. Goggles and fresh air; do not breathe in the smoke of the flux. Many old solders contain lead, a poison: buy lead-free solder, never eat at the bench, and wash the hands. Unplug before you repair anything. Brazing with gas is only for trained persons. If somebody is burnt, cool the place at once under clean running water for about 20 minutes.\n\nBoard summary:\nSoldering and brazing join metal parts with a molten filler; the parts do not melt.\nSoft soldering: solder (mainly tin), about 180 °C to 230 °C, soldering iron. Wires, circuit boards.\nBrazing: brass or silver alloy, above 450 °C, torch. Bicycle frames, pipes. Stronger.\nFlux removes the oxide skin and keeps air away. Rosin, zinc chloride, borax.\nSteps: clean, fix, tin the iron, flux, heat the parts, add solder, leave it still.\nCapillary action draws the filler into a narrow gap.\nGood joint: smooth, shining, flat edge. Dry joint: a ball that does not hold.\nSafety: holder, goggles, fresh air, lead-free solder, wash hands.\nDrawings: Figures 1 and 2.",
+   "evaluation": "1. What is the difference between soldering and welding?\n2. State two differences between soft soldering and brazing.\n3. What are two jobs of the flux?\n4. Why do we touch the joint and not the iron with the solder?\n5. How do you recognise a dry joint?\n6. Which method would you use for (a) a bicycle frame (b) a radio wire?\n7. Why must hands be washed after soldering?\nAnswers:\n1. In soldering only the filler melts; in welding the parts themselves melt.\n2. Any two: temperature, filler, tool, strength, use.\n3. It removes the oxide skin and keeps air away from the hot joint.\n4. The solder must melt on the hot parts, or it will not hold on them.\n5. It looks dull or like a ball, does not flow out to the edge, and breaks easily.\n6. (a) brazing (b) soft soldering\n7. Solder and flux may contain poisonous substances such as lead.",
+   "conclusion": "Groups finish the sentence, \"A good joint needs ...\", each with one word that has not been used: cleanness, heat, flux, patience, a narrow gap. Hands are washed before the break.",
+   "assignment": "1. Draw a good joint and a dry joint, and write two causes of the dry one.\n2. Make a table of soldering, brazing and welding with the columns: what melts, temperature, use.\n3. A solder contains 99% tin. How many grams of tin are in 250 g of it?\nAnswers:\n3. 0.99 × 250 = 247.5 g.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Soldering two wires",
+     "alt": "Four pictures. 1: the bare wire ends are cleaned. 2: they are twisted together and flux is put on. 3: the hot iron touches the wires from below and solder is held against them from above. 4: a smooth covering of solder joins the wires."
+    },
+    {
+     "n": 2,
+     "title": "A good joint and a dry joint",
+     "alt": "Two cuts through a wire in a circuit board. Left: the solder runs out flat on the copper all round the wire. Right: the solder is a ball which hardly touches the copper."
+    }
+   ],
+   "care": "Read this first: Do the hot work yourself, or let only trained students do it, near an open window with lead-free solder and water for burns ready. Students practise with the wax model. No gas torch in class."
+  },
+  {
+   "id": "j3-basic-technology-3-07",
+   "term": 3,
+   "week": 7,
+   "topic": "Machine Motions",
+   "subtopic": "Kinds of motion and how machines change them",
+   "minutes": 40,
+   "covers": [
+    "Machine Motions"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. define and recognise four kinds of motion in machines.\n2. explain the crank and slider, the cam, the rack and pinion and the screw.\n3. calculate the stroke of a crank and the lift of a cam.\n4. build a cardboard model of a mechanism.",
+   "materials": "A bicycle turned upside down, a swing or string with a stone, scissors, a syringe or bicycle pump, a G-clamp or bottle with screw cap, cardboard, two pins, Figures 1 and 2.",
+   "previous_knowledge": "Students know levers, belts, chains and gears, which pass on turning motion.",
+   "introduction": "Let four students act without words: a grinding stone, a drawer that is pulled out, a hand saw, a swing. The class describes only how each moves: round and round, straight on, to and fro in a line, to and fro in a curve. \"You have just found all the motions of machines.\"",
+   "presentation": "Step 1: Four motions. Draw Figure 1 on the board and add the names.\nRotary motion: round an axis in one direction. Wheel, fan, drill, clock hand.\nLinear motion: in a straight line in one direction. Lift, conveyor belt, drawer.\nReciprocating motion: to and fro in a straight line. Hand saw, piston, needle of a sewing machine.\nOscillating motion: to and fro in a curve. Swing, pendulum, wiper of a car.\nStudents find one more example of each in the room.\n\nStep 2: Why change motion? Motors and engines give one motion, but the work often needs another. The motor of a sewing machine turns; the needle must go up and down. A part that changes motion is called a mechanism.\n\nStep 3: Four mechanisms. Draw Figure 2.\nCrank and slider: a crank turns, and a connecting rod pushes a slider to and fro. It works in both directions. In a car engine the piston turns the crank; in an air compressor the crank moves the piston. Stroke (distance of the slider) = 2 × radius of the crank. Radius 40 mm: stroke 2 × 40 = 80 mm.\nCam and follower: a cam is a turning disc that is not round. The follower rests on it and rises and falls. Lift = longest distance from the axis - shortest distance. 35 mm - 20 mm = 15 mm. It opens the valves of an engine.\nRack and pinion: a gear rolls on a straight toothed bar. Rotary becomes linear motion. Steering of cars, feed of the drilling machine.\nScrew and nut: one turn moves the nut by one pitch. The pitch is the distance from one thread to the next. Pitch 5 mm, 10 turns: 50 mm. Vice, car jack, G-clamp.\nTurn the G-clamp slowly and count.\n\nStep 4: Model. Groups cut a cardboard disc of 60 mm radius, pin it in its middle on a board, fix a strip of 200 mm with a pin 40 mm from the centre, and lead the other end between two strips. Turn the disc: the end moves to and fro by 80 mm. Measure it.\n\nStep 5: Read a machine. Turn the sewing machine or bicycle in mind and trace the motion. Bicycle: feet go round with the crank (rotary), chain runs straight between the wheels (linear), rear wheel turns (rotary), brake lever swings (oscillating).\n\nBoard summary:\nRotary: round an axis. Linear: straight in one direction. Reciprocating: to and fro in a line. Oscillating: to and fro in a curve.\nA mechanism passes on or changes motion.\nCrank and slider: rotary to reciprocating, or the other way round. Stroke = 2 × crank radius. 2 × 40 = 80 mm.\nCam and follower: rotary to up and down. Lift = longest - shortest radius. 35 - 20 = 15 mm.\nRack and pinion: rotary to linear. Steering.\nScrew and nut: rotary to linear. Distance = pitch × turns. 5 × 10 = 50 mm.\nDrawings: Figures 1 and 2.",
+   "evaluation": "1. Name the motion of (a) a ceiling fan (b) a hand saw (c) a swing (d) a parcel on a conveyor belt.\n2. What is a mechanism?\n3. A crank has a radius of 55 mm. Calculate the stroke.\n4. A cam measures 42 mm at its longest and 30 mm at its shortest radius. Find the lift.\n5. A vice has a screw with a pitch of 4 mm. How many turns close it by 60 mm?\n6. Which mechanism opens the valves of an engine?\nAnswers:\n1. (a) rotary (b) reciprocating (c) oscillating (d) linear\n2. A part of a machine that passes on or changes motion.\n3. 2 × 55 = 110 mm.\n4. 42 - 30 = 12 mm.\n5. 60 ÷ 4 = 15 turns.\n6. The cam and follower.",
+   "conclusion": "Repeat the acting of the beginning, but now the actors show a pair: one is the crank, the other the piston. The class names both motions.",
+   "assignment": "1. Find eight machines or tools and write the motion of each.\n2. Draw the crank and slider at the two ends of the stroke for a crank of 30 mm. How long is the stroke?\n3. A car jack has a pitch of 3 mm. How high does it lift with 40 turns?\nAnswers:\n2. 60 mm.\n3. 3 × 40 = 120 mm.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Four kinds of motion",
+     "alt": "Rotary: a wheel turns round its axis. Linear: a box moves straight on a conveyor belt. Reciprocating: a piston moves to and fro in a line. Oscillating: a pendulum swings to and fro in a curve."
+    },
+    {
+     "n": 2,
+     "title": "Four mechanisms that change motion",
+     "alt": "Crank and slider: a turning crank moves a slider to and fro. Cam and follower: a disc that is not round lifts a rod. Rack and pinion: a small gear moves a toothed bar. Screw and nut: a turning screw moves a nut along."
+    }
+   ]
+  },
+  {
+   "id": "j3-basic-technology-3-08",
+   "term": 3,
+   "week": 8,
+   "topic": "Rotary Motion",
+   "subtopic": "Speed of turning parts, shafts and bearings",
+   "minutes": 80,
+   "covers": [
+    "Rotary Motion"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. define revolution and rotational speed.\n2. calculate rotational speed in revolutions per minute.\n3. calculate the distance and the rim speed of a wheel.\n4. explain the work of shafts, bearings, lubrication and flywheels.",
+   "materials": "A bicycle, chalk or a strip of paper, a watch with seconds, tape measure, a round pencil or marbles, a tin lid, a book, a ball bearing from a scrap wheel if available, Figures 1 and 2.",
+   "previous_knowledge": "Students know kinds of motion and the circumference of a circle.",
+   "introduction": "Turn the bicycle upside down and tie a strip of paper to a spoke of the rear wheel. One student turns the pedal gently, one keeps the time, and the class counts how often the strip passes the frame in 20 seconds. Keep fingers away from chain and spokes. Write the number on the board; we shall need it.",
+   "presentation": "Step 1: Words. Rotary motion is turning round an axis. One full turn is a revolution. Rotational speed is the number of revolutions in a unit of time, usually revolutions per minute (rpm).\nrpm = number of revolutions ÷ time in seconds × 60.\nWith the class: 30 turns in 20 seconds give 30 ÷ 20 × 60 = 90 rpm. Then use your own number.\n\nStep 2: How far does a wheel roll? In one revolution a wheel moves on by its circumference. Draw Figure 1.\nCircumference = π × diameter. For a wheel of 0.7 m: 22/7 × 0.7 = 2.2 m.\nIn 50 revolutions: 50 × 2.2 = 110 m.\nTest it: mark the tyre with chalk, roll the bicycle, and measure between two chalk marks on the ground.\n\nStep 3: Rim speed. This is how fast a point on the rim moves.\nRim speed = π × diameter × revolutions per second.\nA grinding wheel of 0.15 m diameter turns at 2800 rpm. Revolutions per second = 2800 ÷ 60 = 46.67. Speed = 3.14 × 0.15 × 46.67 = about 22 m/s. That is about 79 km/h. Ask, \"What if a piece breaks off?\" So the guard and goggles are not a joke. For this reason too a wheel must never run faster than the number printed on it.\nEnd of the first period.\n\nStep 4: Shafts and bearings. A shaft is a round bar that turns and carries wheels, pulleys or gears. A bearing holds the shaft and lets it turn easily. Experiment: push a book over the table; then put round pencils under it. Rolling needs much less force than sliding. Draw Figure 2.\nPlain bearing: the shaft slides in a smooth sleeve, often of bronze. Simple, cheap, quiet; needs much oil. Crankshaft of an engine, sugar cane press.\nBall or roller bearing: steel balls or rollers run between two rings. Little friction, but dearer and spoiled by dust. Bicycle hub, electric motor, fan.\n\nStep 5: Lubrication. Oil or grease forms a thin film between moving parts. It reduces friction, heat and wear, and keeps rust away. Oil flows, so it suits fast parts and chains. Grease stays, so it suits bearings that are filled once. A dry bearing squeals, becomes hot, and is worn out.\n\nStep 6: Flywheel. This is a heavy wheel on a shaft. Once it turns, it is hard to stop, so it carries the machine over weak moments and makes the running even. Examples: engine, treadle sewing machine, punching press. Show it with the bicycle wheel: with the hand away it still turns for a long time. The heavier the rim, the longer.\n\nBoard summary:\nRevolution: one full turn. Rotational speed: revolutions per minute (rpm).\nrpm = revolutions ÷ seconds × 60. 30 ÷ 20 × 60 = 90 rpm.\nA wheel rolls its circumference in one revolution: π × d = 22/7 × 0.7 = 2.2 m.\nRim speed = π × d × revolutions per second. 3.14 × 0.15 × 46.67 = about 22 m/s.\nShaft: turning bar that carries wheels. Bearing: holds the shaft and reduces friction.\nPlain bearing: sliding, cheap, needs much oil. Ball bearing: rolling, little friction.\nOil and grease reduce friction, heat, wear and rust.\nFlywheel: heavy wheel that keeps the motion even.\nDrawings: Figures 1 and 2.",
+   "evaluation": "1. What does rpm mean?\n2. A fan makes 75 revolutions in 15 seconds. Calculate its speed in rpm.\n3. A wheel has a diameter of 0.35 m. How far does it roll in 20 revolutions? (π = 22/7)\n4. Why does a ball bearing need less force than a plain bearing?\n5. State three uses of lubricating oil.\n6. What is the work of a flywheel?\n7. Why must a grinding wheel not run faster than the speed printed on it?\nAnswers:\n1. Revolutions per minute.\n2. 75 ÷ 15 × 60 = 300 rpm.\n3. 22/7 × 0.35 = 1.1 m; 1.1 × 20 = 22 m.\n4. Balls roll, and rolling friction is smaller than sliding friction.\n5. Any three: reduces friction, heat and wear, keeps rust away.\n6. It stores energy of motion and keeps the machine running evenly.\n7. It may burst, and the pieces fly off very fast.",
+   "conclusion": "Compare the number of the introduction with your calculation. Ask, \"How far would the bicycle have travelled in these 20 seconds?\" Students multiply the revolutions by 2.2 m, or by the measured circumference.",
+   "assignment": "1. Count the revolutions of a hand or machine in 30 seconds with an adult beside you, and calculate the rpm. Do not touch turning parts.\n2. A bicycle wheel has a circumference of 2 m and turns at 150 rpm. How many metres does it go in one minute? How many kilometres in one hour?\n3. Draw a ball bearing and label four parts.\nAnswers:\n2. 150 × 2 = 300 m in a minute; 300 × 60 = 18,000 m = 18 km in one hour.\n3. Outer ring, inner ring, balls, shaft (or cage).",
+   "figures": [
+    {
+     "n": 1,
+     "title": "One revolution of a wheel",
+     "alt": "A wheel of 0.7 m diameter with a chalk mark at the bottom rolls to the right. After one revolution the mark is at the bottom again; the wheel has moved 2.2 m, the length of its circumference."
+    },
+    {
+     "n": 2,
+     "title": "Two kinds of bearings",
+     "alt": "Left: a plain bearing; the shaft turns in a bronze sleeve inside a body. Right: a ball bearing; nine steel balls run between an outer ring and an inner ring that sits on the shaft."
+    }
+   ],
+   "care": "Read this first: Fingers, hair and loose clothes must stay away from the turning wheel and chain. Turn the pedal gently, and let one student only stand near the bicycle."
+  },
+  {
+   "id": "j3-basic-technology-3-09",
+   "term": 3,
+   "week": 9,
+   "topic": "Motor Vehicle Engine",
+   "subtopic": "Main parts and the four strokes of a petrol engine",
+   "minutes": 80,
+   "covers": [
+    "Machine Motions"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. name the main parts of a petrol engine and their work.\n2. describe the four strokes in order.\n3. state the position of the valves in each stroke.\n4. compare petrol and diesel engines.\n5. calculate the number of power strokes.",
+   "materials": "An old piston, spark plug or valve from a mechanic's scrap, a clean plastic syringe without needle, cardboard model of crank and slider from week 7, Figures 1 and 2.",
+   "previous_knowledge": "Students know the crank and slider, cams, flywheel and lubrication.",
+   "introduction": "Close the outlet of the syringe with a finger and press the piston quickly. \"What do you feel?\" (It pushes back.) \"Now imagine that the air in it suddenly becomes as hot as fire. What would the piston do?\" It would shoot out. This happens in a car engine many times in each second.",
+   "presentation": "Step 1: What is an engine? A petrol engine changes the heat of burning fuel into motion. The fuel burns inside the cylinder, so it is called an internal combustion engine. The piston moves to and fro; the crankshaft makes this into rotary motion. Remind the class of the crank and slider.\n\nStep 2: Parts. Draw Figure 1 on the board. Explain from top to bottom.\nSpark plug: lights the mixture of petrol and air.\nInlet valve: lets the mixture in. Exhaust valve: lets burnt gas out. Both are opened by cams.\nCylinder: the smooth tube in which the piston moves.\nPiston: receives the push of the gas. Piston rings keep the gas in and the oil out.\nConnecting rod: joins piston and crank.\nCrankshaft: turns. The flywheel sits at its end.\nSump: tank for the engine oil at the bottom.\nPass round the scrap parts. Students find each on the figure.\nEnd of the first period.\n\nStep 3: The four strokes. A stroke is one movement of the piston from one end to the other. Draw Figure 2.\n1. Intake: the piston goes down. The inlet valve is open, the exhaust valve closed. Mixture of petrol and air is sucked in.\n2. Compression: the piston goes up. Both valves are closed. The mixture is pressed together and becomes hot. 500 cm³ is pressed into 50 cm³, one tenth.\n3. Power: just before the top, the spark lights the mixture. The hot gas pushes the piston down. Both valves are closed. Only this stroke gives work.\n4. Exhaust: the piston goes up. The exhaust valve is open. Burnt gas is pushed out.\nThen it begins again. Let the class do it with their arms and say, \"Suck, squeeze, bang, blow.\" This short form is easy to remember.\n\nStep 4: Counting. Four strokes are two turns of the crankshaft. So each cylinder gives one power stroke in two revolutions.\nAt 3000 rpm: 3000 ÷ 2 = 1500 power strokes per minute in one cylinder. In four cylinders: 4 × 1500 = 6000.\nAsk, \"What carries the piston through the three strokes without power?\" (The flywheel, and the other cylinders.)\n\nStep 5: Petrol and diesel. The diesel engine sucks in only air. It presses it much harder, so that the air becomes very hot. Then diesel oil is sprayed in and lights by itself, without a spark plug. It uses less fuel and is strong at low speed: lorries, tractors, generators. The petrol engine is lighter, quieter and cheaper: cars, motorcycles.\n\nStep 6: Danger. Exhaust gas contains carbon monoxide. It has no colour and no smell, and it kills. Never run a car or generator inside a house, a shop or near an open window. Never fill in petrol while the engine is running or near a flame.\n\nBoard summary:\nA petrol engine changes the heat of fuel into motion inside a cylinder.\nParts: spark plug, inlet valve, exhaust valve, cylinder, piston with rings, connecting rod, crankshaft, flywheel, sump.\nFour strokes:\n1. Intake: piston down, inlet open.\n2. Compression: piston up, both valves closed.\n3. Power: spark, piston down, both valves closed.\n4. Exhaust: piston up, exhaust open.\nFour strokes = two turns of the crankshaft = one power stroke.\nPower strokes per minute = rpm ÷ 2 × number of cylinders. 3000 ÷ 2 × 4 = 6000.\nDiesel engine: sucks in air only, no spark plug.\nNever run an engine in a closed room: carbon monoxide kills.\nDrawings: Figures 1 and 2.",
+   "evaluation": "1. What is a stroke?\n2. Name the four strokes in order.\n3. In which strokes are both valves closed?\n4. State the work of piston rings and of the connecting rod.\n5. An engine with 4 cylinders runs at 2400 rpm. How many power strokes are there per minute?\n6. State two differences between petrol and diesel engines.\n7. Why is it deadly to run a generator inside a shop?\nAnswers:\n1. One movement of the piston from one end of the cylinder to the other.\n2. Intake, compression, power, exhaust.\n3. Compression and power.\n4. The rings keep gas in and oil out; the rod joins the piston to the crankshaft.\n5. 2400 ÷ 2 × 4 = 4800.\n6. Any two: spark plug or none; mixture or air only; petrol or diesel oil; lower or higher compression.\n7. The exhaust gas contains carbon monoxide, a poison without smell.",
+   "conclusion": "Four students stand in a row as four cylinders, each in a different stroke. On your signal each moves on by one stroke. At every signal one of them shouts \"Power!\" Ask why the engine runs so evenly.",
+   "assignment": "1. Draw the power stroke with labels for six parts.\n2. Make a table of the four strokes: movement of the piston, inlet valve, exhaust valve, what happens.\n3. A motorcycle with one cylinder runs at 5000 rpm. How many power strokes are there in one minute?\n4. Write a warning poster of five lines about generators and exhaust gas.\nAnswers:\n3. 5000 ÷ 2 = 2500.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Parts of a petrol engine",
+     "alt": "One cylinder cut open. At the top the spark plug between inlet valve and exhaust valve. In the cylinder the piston with rings, joined by the connecting rod to the crankshaft in the crankcase. Engine oil lies in the sump below."
+    },
+    {
+     "n": 2,
+     "title": "The four strokes",
+     "alt": "Four cylinders side by side. 1 intake: piston moves down, inlet valve open. 2 compression: piston moves up, both valves closed. 3 power: a spark, piston is pushed down, both valves closed. 4 exhaust: piston moves up, exhaust valve open."
+    }
+   ],
+   "care": "Read this first: Do not start an engine or open petrol in the lesson. Bring only clean, cold scrap parts without sharp edges."
+  },
+  {
+   "id": "j3-basic-technology-3-10",
+   "term": 3,
+   "week": 10,
+   "topic": "Motor Vehicle Systems",
+   "subtopic": "From the engine to the wheels, and daily care",
+   "minutes": 40,
+   "covers": [
+    "Rotary Motion"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. name the main systems of a motor vehicle and their work.\n2. follow the rotary motion from engine to wheels.\n3. calculate the speed of the wheels.\n4. list daily checks of a careful driver.",
+   "materials": "A toy car or a parked car of a teacher (handbrake on, engine off and cold), Figure 1, chalk.",
+   "previous_knowledge": "Students know the four-stroke engine, gear ratio, hydraulic brakes and rotary motion.",
+   "introduction": "Tell this riddle. \"I have a stomach for petrol, a heart that beats a thousand times, veins full of water and oil, eyes that shine at night, and four round feet. Who am I?\" When the class shouts the answer, ask which part of the car each word means.",
+   "presentation": "Step 1: Systems. A vehicle is a team of systems. Build up the table with the class; students compare it with the human body.\nFuel system: tank, pump, injectors or carburettor; brings fuel to the engine.\nIgnition system: battery, coil, spark plugs; lights the mixture.\nCooling system: radiator, water pump, fan; carries heat away.\nLubrication system: sump, oil pump, filter; oils moving parts.\nTransmission system: clutch, gearbox, propeller shaft, differential, axles; carries rotary motion to the wheels.\nSteering system: wheel, rack and pinion or steering box; gives direction.\nBraking system: pedal, pipes with liquid, discs or drums; stops the vehicle.\nSuspension system: springs and shock absorbers; holds the wheels on the road and gives comfort.\n\nStep 2: Follow the motion. Draw Figure 1 on the board: a vehicle with the engine in front and drive at the rear wheels.\nEngine: gives rotary motion.\nClutch: joins the engine to the gearbox or separates them while the gear is changed.\nGearbox: changes speed and turning force.\nPropeller shaft: carries the motion to the back.\nDifferential: turns it through a right angle to the two half shafts, and lets the outer wheel run faster in a bend.\nProve it: two students walk arm in arm round a corner. The outer one must take larger steps. Many small cars have engine and drive in front; then there is no propeller shaft.\n\nStep 3: Wheel speed. The engine runs at 3000 rpm. The gearbox reduces 2:1, the final drive 4:1.\nTotal ratio = 2 × 4 = 8. Wheels = 3000 ÷ 8 = 375 rpm.\nWith a tyre circumference of 1.9 m the car goes 375 × 1.9 = 712.5 m in a minute. In one hour 712.5 × 60 = 42,750 m, which is about 43 km/h.\n\nStep 4: Daily care. Look at the parked car or draw it. Before starting check: oil (dipstick), water in the radiator (never open a hot radiator, for the steam burns), brake fluid, tyres (pressure, grooves, nails), lights, wipers, leaks under the car. Safety belt on before the engine starts. Ask which system each check belongs to.\n\nStep 5: Fault finding. Say a sign; students name the system. The needle for heat is in the red (cooling). The pedal goes down to the floor (braking). The car pulls to one side (tyres or steering). Blue smoke (lubrication: oil is burning).\n\nBoard summary:\nSystems of a vehicle: fuel, ignition, cooling, lubrication, transmission, steering, braking, suspension.\nWay of the motion: engine, clutch, gearbox, propeller shaft, differential, half shafts, wheels.\nClutch: joins or separates engine and gearbox.\nDifferential: turns the motion through 90° and lets the outer wheel run faster in a bend.\nWheel rpm = engine rpm ÷ total gear ratio. 3000 ÷ (2 × 4) = 375 rpm.\nDaily checks: oil, water, brake fluid, tyres, lights, wipers, leaks.\nNever open a hot radiator.\nDrawing: drive of a vehicle (Figure 1).",
+   "evaluation": "1. Name four systems of a motor vehicle.\n2. Put in order: gearbox, wheels, engine, propeller shaft, clutch, differential.\n3. What is the clutch for?\n4. Why does a vehicle need a differential?\n5. An engine runs at 2400 rpm. The gearbox ratio is 1.5:1, the final drive 4:1. Find the speed of the wheels.\n6. Why must a hot radiator not be opened?\nAnswers:\n1. Any four from the board.\n2. Engine, clutch, gearbox, propeller shaft, differential, wheels.\n3. It joins the engine to the gearbox, or separates them for a change of gear.\n4. In a bend the outer wheel must turn faster than the inner one.\n5. Total ratio 6; 2400 ÷ 6 = 400 rpm.\n6. Hot steam and water shoot out and burn.",
+   "conclusion": "Read the riddle again. This time students answer with systems: stomach (fuel), heart (engine), veins (cooling and lubrication), eyes (electrical lights), feet (wheels). Close the year by asking which topic of Basic Technology each student would like to learn as a trade.",
+   "assignment": "1. Draw Figure 1 from memory and describe the way of the motion in six sentences.\n2. Ask a driver or mechanic which three faults occur most often and how they can be avoided. Report to the class.\n3. In first gear the total ratio of a car is 14:1. The engine runs at 2100 rpm. Find the wheel speed.\nAnswers:\n3. 2100 ÷ 14 = 150 rpm.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "From the engine to the rear wheels",
+     "alt": "A vehicle seen from above, front on the left. Engine, clutch and gearbox stand in a line. The propeller shaft leads to the differential, from which two half shafts turn the rear wheels."
+    }
+   ],
+   "care": "Read this first: Use a parked car on level ground, engine cold and off, key removed and handbrake on. Nobody goes under the car, and only the teacher opens the bonnet."
+  }
+ ]
+}

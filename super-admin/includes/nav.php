@@ -8,6 +8,7 @@
  * belong to an item, so the right item is highlighted on them.
  */
 require_once __DIR__ . '/../../includes/online-classes.php';
+require_once __DIR__ . '/../../includes/lesson-library-on.php';
 require_once __DIR__ . '/../../includes/setup-guide.php';
 $setupGuide = ($GLOBALS['pdo'] ?? null) instanceof PDO && setup_guide_on($GLOBALS['pdo']); // only at a new school
 $locked = empty($GLOBALS['is_owner']); // system pages: main super admin account only
@@ -150,6 +151,7 @@ return [
             ['heading' => 'Teaching'],
             ['label' => 'Lesson notes', 'href' => 'lms/lesson-notes.php', 'icon' => 'book',
              'match' => ['lms/courses.php', 'lms/course-details.php', 'lms/chat.php']],
+            ...lib_menu($GLOBALS['pdo'] ?? null, 'lms/lesson-library.php'),
             ['label' => 'Scheme of work', 'href' => 'lms/scheme.php', 'icon' => 'calendar'],
             ['label' => 'Curriculum', 'href' => 'lms/curriculum.php', 'icon' => 'layers',
              'match' => ['lms/nigerian-curriculum.php', 'lms/view-plan.php', 'lms/view-content.php']],
@@ -235,6 +237,7 @@ return [
             ['label' => 'Notifications', 'href' => 'settings/notifications.php', 'icon' => 'bell'],
             ['label' => 'Promotions', 'href' => 'settings/promotions.php', 'icon' => 'trending-up'],
             ['label' => 'Email design', 'href' => 'settings/email-design.php', 'icon' => 'mail'],
+            ['label' => 'Lesson notes', 'href' => 'settings/lesson-notes.php', 'icon' => 'book'],
             ['label' => 'AI drafting', 'href' => 'settings/ai.php', 'icon' => 'zap', 'locked' => $locked],
             ['label' => 'SMS & WhatsApp', 'href' => 'settings/messaging.php', 'icon' => 'message-square', 'locked' => $locked],
             ['heading' => 'Access'],

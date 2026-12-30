@@ -2002,3 +2002,28 @@ CREATE TABLE IF NOT EXISTS practice_subjects (
   subjects TEXT NOT NULL,
   saved_at DATETIME NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+-- Ready-made lesson notes: which ones fit a subject of the school, and which lesson notes began as one (the same tables as in includes/lesson-library.php). The lesson notes themselves are not changed.
+
+CREATE TABLE IF NOT EXISTS lesson_library_choices (
+  teacher_id INT NOT NULL,
+  subject_id INT NOT NULL,
+  file VARCHAR(60) NOT NULL,
+  chosen_by INT NULL,
+  updated_at DATETIME NOT NULL,
+  PRIMARY KEY (teacher_id, subject_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+CREATE TABLE IF NOT EXISTS lesson_note_origins (
+  note_id INT NOT NULL PRIMARY KEY,
+  library_id VARCHAR(80) NOT NULL,
+  text_mark CHAR(32) NOT NULL,
+  made_at DATETIME NOT NULL,
+  no_figures TINYINT NOT NULL DEFAULT 0
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+-- 1: the teacher took the diagrams of the ready-made note off this lesson note.
+SET @rinda_has_column := (SELECT COUNT(*) FROM information_schema.COLUMNS
+  WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'lesson_note_origins' AND COLUMN_NAME = 'no_figures');
+SET @rinda_sql := IF(@rinda_has_column = 0, 'ALTER TABLE lesson_note_origins ADD COLUMN no_figures TINYINT NOT NULL DEFAULT 0', 'SELECT 1');
+PREPARE rinda_stmt FROM @rinda_sql;
+EXECUTE rinda_stmt;
+DEALLOCATE PREPARE rinda_stmt;

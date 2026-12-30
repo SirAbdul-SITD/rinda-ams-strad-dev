@@ -4,6 +4,7 @@
  * Addresses are written from the staffs/ folder.
  */
 require_once __DIR__ . '/../includes/online-classes.php';
+require_once __DIR__ . '/../includes/lesson-library-on.php';
 return [
     'home' => 'academics/index.php',
 
@@ -62,6 +63,7 @@ return [
         'learning' => ['label' => 'E-learning', 'icon' => 'book-open', 'menu' => [
             ['heading' => 'Teaching'],
             ['label' => 'Lesson notes', 'href' => 'academics/lesson-notes.php', 'icon' => 'book'],
+            ...lib_menu($GLOBALS['pdo'] ?? null, 'academics/lesson-library.php'),
             ['label' => 'Scheme of work', 'href' => 'academics/scheme.php', 'icon' => 'calendar'],
             ['label' => 'Curriculum', 'href' => 'academics/curriculum.php', 'icon' => 'layers',
              'match' => ['academics/nigerian-curriculum.php', 'academics/view-plan.php', 'academics/view-content.php', 'curriculum/',

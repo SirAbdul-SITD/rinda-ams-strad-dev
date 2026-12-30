@@ -1316,6 +1316,15 @@ CREATE TABLE `lesson_materials` (
   KEY `idx_order` (`order`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
+CREATE TABLE `lesson_library_choices` (
+  `teacher_id` int(11) NOT NULL,
+  `subject_id` int(11) NOT NULL,
+  `file` varchar(60) NOT NULL,
+  `chosen_by` int(11) DEFAULT NULL,
+  `updated_at` datetime NOT NULL,
+  PRIMARY KEY (`teacher_id`,`subject_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
 CREATE TABLE `lesson_note_drafts` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `draft_key` char(32) NOT NULL,
@@ -1331,6 +1340,15 @@ CREATE TABLE `lesson_note_drafts` (
   PRIMARY KEY (`id`),
   UNIQUE KEY `uq_key` (`draft_key`),
   KEY `idx_teacher` (`teacher_id`,`state`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+CREATE TABLE `lesson_note_origins` (
+  `note_id` int(11) NOT NULL,
+  `library_id` varchar(80) NOT NULL,
+  `text_mark` char(32) NOT NULL,
+  `made_at` datetime NOT NULL,
+  `no_figures` tinyint(4) NOT NULL DEFAULT 0,
+  PRIMARY KEY (`note_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE `lesson_note_reviewers` (

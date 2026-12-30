@@ -1,0 +1,872 @@
+{
+ "level": "JSS 3",
+ "subject": "Mathematics",
+ "names": [
+  "Mathematics",
+  "General Mathematics",
+  "Maths",
+  "Math"
+ ],
+ "notes": [
+  {
+   "id": "j3-maths-1-01",
+   "term": 1,
+   "week": 1,
+   "topic": "Whole Numbers",
+   "subtopic": "From words to number sentences: sum, difference, product, quotient",
+   "minutes": 80,
+   "covers": [
+    "Whole numbers"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. translate sum, difference, product and quotient into signs\n2. write a word statement as one number sentence with brackets\n3. work out number sentences with whole numbers and fractions\n4. find an unknown number from a word statement",
+   "materials": "Word cards (sum, difference, product, quotient, square, half of, more than, less than), sign cards, slips with sentences",
+   "previous_knowledge": "Students know the order of operations, can work with fractions and can solve simple equations.",
+   "introduction": "Dictate: \"Three times five plus two.\" Let half of the class answer 17 and ask who can defend 21. Write 3 × 5 + 2 and 3 × (5 + 2). \"Same words, two answers! In the BECE one unclear reading can cost the marks. Today we learn to read like a lawyer.\"",
+   "presentation": "Step 1: The four key words.\nSum: the result of adding. Sum of 8 and 5: 8 + 5\nDifference: larger number minus smaller number. Difference between 8 and 5: 8 - 5\nProduct: the result of multiplying: 8 × 5\nQuotient: the result of dividing, in the order spoken. Quotient of 40 and 5: 40 ÷ 5\nOthers: square of 7: 7²; half of 18: 1/2 × 18; 6 more than 9: 9 + 6; 6 less than 9: 9 - 6.\nPlay with cards: one student holds up a word, another the sign.\nCommon mistake: \"6 less than 9\" written as 6 - 9. The number after \"than\" comes first.\n\nStep 2: Brackets do the work of the voice. What belongs together goes into brackets.\nExample 1: the product of 6 and the sum of 9 and 4.\n6 × (9 + 4) = 6 × 13 = 78\nExample 2: the sum of 9 and the product of 6 and 4.\n9 + 6 × 4 = 9 + 24 = 33\nExample 3: divide the difference between 53 and 17 by 4.\n(53 - 17) ÷ 4 = 36 ÷ 4 = 9\nLet students underline the main word (product, sum, divide) before they write. The main word shows the last operation to be done.\nEnd of the first period.\n\nStep 3: Longer statements. Example 4: from the square of 15 subtract the product of 12 and 11.\n15² - 12 × 11 = 225 - 132 = 93\nExample 5: find the positive difference between 45 and 78, and add half of 26.\n(78 - 45) + 1/2 × 26 = 33 + 13 = 46\n\nStep 4: With fractions. Example 6: find the product of 2/3 and the sum of 3/4 and 1/2.\n3/4 + 1/2 = 5/4\n2/3 × 5/4 = 10/12 = 5/6\nExample 7: a farmer sells 3/5 of her 240 eggs in the morning and 1/4 of the rest at noon. How many remain?\nMorning: 3/5 × 240 = 144, rest 240 - 144 = 96\nNoon: 1/4 × 96 = 24, rest 96 - 24 = 72 eggs\nPoint to the words \"of the rest\". A quarter of 240 would be wrong.\n\nStep 5: The unknown number. Example 8: when the sum of a number and 14 is multiplied by 3, the result is 75. Find the number.\n3(n + 14) = 75\nn + 14 = 25\nn = 11\nCheck: 3 × (11 + 14) = 3 × 25 = 75.\nRelay: teams draw a slip, one member writes the sentence, the next works it out, the third reads the sentence back in words. Slips: the quotient of 84 and the difference between 10 and 3 (12); 5 less than the product of 8 and 9 (67).\n\nBoard summary:\nSum: +. Difference: larger - smaller. Product: ×. Quotient: ÷ in the order spoken.\n6 less than 9 means 9 - 6.\nPut together in brackets what belongs together. The main word gives the last operation.\nProduct of 6 and the sum of 9 and 4: 6 × (9 + 4) = 78\nSum of 9 and the product of 6 and 4: 9 + 6 × 4 = 33\nFrom the square of 15 subtract the product of 12 and 11: 225 - 132 = 93\n\"Of the rest\": first find what is left.\nUnknown number: 3(n + 14) = 75\nn + 14 = 25\nn = 11",
+   "evaluation": "1. Write as a number sentence and work out: the product of 7 and the difference between 20 and 8.\n2. Work out: the sum of the squares of 6 and 8.\n3. Work out: the square of the sum of 6 and 8.\n4. Work out: 9 less than the quotient of 96 and 4.\n5. Work out: three quarters of the sum of 25 and 39.\n6. The product of a number and 6, increased by 5, is 59. Find the number.\nAnswers:\n1. 7 × (20 - 8) = 84\n2. 36 + 64 = 100\n3. 14² = 196\n4. 96 ÷ 4 - 9 = 15\n5. 3/4 × 64 = 48\n6. 6n + 5 = 59, n = 9",
+   "conclusion": "Compare numbers 2 and 3 of the test: only the order of the words \"sum\" and \"square\" changed. Let a student explain in one sentence how the main word tells the last operation.",
+   "assignment": "1. Work out: (a) the difference between the product of 13 and 7 and the square of 9 (b) the quotient of 144 and the sum of 5 and 7.\n2. From the sum of 2 1/2 and 1 3/4 subtract 3 1/8.\n3. Dele spent 2/5 of ₦6,000 on books and 1/3 of the rest on transport. How much had he left?\n4. I think of a number, take away 8 and divide the result by 5. I get 9. What was the number?\nAnswers:\n1. (a) 91 - 81 = 10 (b) 144 ÷ 12 = 12\n2. 4 1/4 - 3 1/8 = 1 1/8\n3. Rest 3,600; transport 1,200; left ₦2,400\n4. (n - 8)/5 = 9, n = 53"
+  },
+  {
+   "id": "j3-maths-1-02",
+   "term": 1,
+   "week": 2,
+   "topic": "Proportion and Rates",
+   "subtopic": "Direct and inverse proportion; choosing the right method",
+   "minutes": 80,
+   "covers": [
+    "Whole numbers"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. tell direct proportion from inverse proportion\n2. solve problems by first finding the value of one\n3. solve problems on people and time, speed and time\n4. calculate with rates such as km per litre and naira per hour",
+   "materials": "24 bottle tops for each group, squared paper, rulers",
+   "previous_knowledge": "Students can simplify ratios and read a straight-line graph.",
+   "introduction": "Two questions, answered at once and without paper: \"One egg boils in 8 minutes. How long do 5 eggs take in the same pot?\" and \"5 students fetch the water for a school party in 40 minutes. How long would 10 students take?\" Many say 40 and 80. (8 minutes and 20 minutes.) \"Before you calculate, ask what really happens.\"",
+   "presentation": "Step 1: Direct proportion. If one quantity is doubled and the other is doubled too, they are in direct proportion. Their quotient stays the same.\nA motorcycle travels 105 km on 3 litres of petrol. One litre: 105 ÷ 3 = 35 km. So 2 litres give 70 km and 6 litres 210 km. Draw Figure 1: the graph is a straight line from the origin.\nExample 1: 7 m of cloth cost ₦10,500. What do 12 m cost?\n1 m costs 10,500 ÷ 7 = ₦1,500\n12 m cost 12 × 1,500 = ₦18,000\nWe went over the value of one. This is called the unitary method.\n\nStep 2: Inverse proportion. If one quantity is doubled and the other becomes half, they are in inverse proportion. Their product stays the same.\nGroups lay 24 bottle tops as \"work\". 4 workers need 6 days, because 4 × 6 = 24 days of work. Lay them again for 8 workers: 24 ÷ 8 = 3 days. Draw Figure 2.\nExample 2: 9 people weed a farm in 8 days. How long would 6 people need at the same speed?\nWork: 9 × 8 = 72 days for one person\n6 people: 72 ÷ 6 = 12 days\nAsk: \"Is it sensible that the answer is more than 8?\" (Yes, there are fewer people.)\nEnd of the first period.\n\nStep 3: Decide first. Let students say \"direct\", \"inverse\" or \"neither\":\nnumber of loaves and their cost (direct)\nspeed and time for the same road (inverse)\nage and height of a person (neither)\nnumber of cows and the days a store of feed will last (inverse)\nCommon mistake: dividing and multiplying before thinking. Always write \"more people, less time\" or \"more cloth, more money\" beside the sum.\n\nStep 4: Speed and time. Example 3: a bus needs 4 hours for a road at 60 km/h. How long does it take at 80 km/h?\nDistance = 60 × 4 = 240 km\nTime = 240 ÷ 80 = 3 hours\n\nStep 5: Rates. A rate compares quantities of different kinds, for example naira per hour.\nExample 4: Ini earns ₦7,200 for 6 hours. Rate: 7,200 ÷ 6 = ₦1,200 per hour. For 9 hours: 9 × 1,200 = ₦10,800.\nExample 5: a tap fills 15 litres in 45 seconds. How long does it take to fill 60 litres?\n60 is 4 times 15, so the time is 4 × 45 = 180 seconds = 3 minutes.\n\nStep 6: Food store. Example 6: food in a camp is enough for 50 people for 18 days. 10 more people arrive on the first day. How long will it last?\n50 × 18 = 900 daily portions\n900 ÷ 60 = 15 days\nLet each student write one direct and one inverse problem and exchange them with a neighbour.\n\nBoard summary:\nDirect proportion: both grow in the same way; the quotient stays the same; the graph is a straight line through the origin.\n7 m cost ₦10,500: 1 m costs ₦1,500; 12 m cost ₦18,000\nInverse proportion: one grows, the other falls; the product stays the same.\n9 people, 8 days: 9 × 8 = 72; 6 people: 72 ÷ 6 = 12 days\nSame road: 60 km/h for 4 h = 240 km; at 80 km/h: 240 ÷ 80 = 3 h\nRate: ₦7,200 for 6 hours = ₦1,200 per hour\nFirst decide: direct, inverse or neither. Then calculate the value of one.",
+   "evaluation": "1. 5 pens cost ₦750. What do 8 pens cost?\n2. 12 workers build a wall in 10 days. How long would 15 workers need?\n3. A car uses 9 litres for 108 km. How far does it go with 20 litres?\n4. A cyclist needs 3 hours at 16 km/h. How long does he need at 12 km/h?\n5. Is the number of pupils sharing a bag of oranges and the share of each pupil direct or inverse proportion?\n6. A typist types 270 words in 6 minutes. What is the rate per minute?\nAnswers:\n1. ₦1,200\n2. 120 ÷ 15 = 8 days\n3. 12 × 20 = 240 km\n4. 48 ÷ 12 = 4 hours\n5. Inverse\n6. 45 words per minute",
+   "conclusion": "Go back to the two questions of the beginning. Why was the first one not a proportion at all? (The eggs boil at the same time.) Let the class repeat: \"Think first, then calculate.\"",
+   "assignment": "1. 15 bags of cement cost ₦120,000. Find the cost of 22 bags.\n2. A water tank lasts 8 cows for 15 days. How long would it last 12 cows?\n3. 6 machines pack 900 bottles in one hour. How many bottles do 10 machines pack in one hour?\n4. A journey takes 5 hours at 72 km/h. At what speed must one drive to need 4 hours?\nAnswers:\n1. ₦8,000 each; ₦176,000\n2. 120 ÷ 12 = 10 days\n3. 1,500\n4. 360 ÷ 4 = 90 km/h",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Direct proportion: petrol and distance",
+     "alt": "A straight line from the origin through 1 litre and 35 km, 2 litres and 70 km, 3 litres and 105 km, 6 litres and 210 km."
+    },
+    {
+     "n": 2,
+     "title": "Inverse proportion: 24 days of work",
+     "alt": "Two rectangles of 24 squares: 4 workers for 6 days and 8 workers for 3 days."
+    }
+   ]
+  },
+  {
+   "id": "j3-maths-1-03",
+   "term": 1,
+   "week": 3,
+   "topic": "Compound Interest",
+   "subtopic": "Growth and depreciation year by year",
+   "minutes": 80,
+   "covers": [
+    "Whole numbers"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. explain the difference between simple and compound interest\n2. calculate compound interest year by year\n3. use the formula for the amount\n4. calculate the value of something that loses value every year",
+   "materials": "Bottle tops or beans, a large table on the board, squared paper",
+   "previous_knowledge": "Students can calculate simple interest and find a percentage of an amount.",
+   "introduction": "Put one bean on a desk. \"Every day the number of beans doubles. How many are there after 10 days?\" Let students guess, then double aloud: 1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 1,024. \"The new beans also grow. Money can grow in the same way, and a debt too.\"",
+   "presentation": "Step 1: Two ways of growing. Simple interest is always calculated on the first principal. With compound interest the interest of each year is added to the principal, and the next interest is calculated on the larger sum. We say: interest on interest.\nExample 1: ₦50,000 at 10% per annum for 3 years, compound.\nYear 1: interest 10% of 50,000 = 5,000; amount 55,000\nYear 2: interest 10% of 55,000 = 5,500; amount 60,500\nYear 3: interest 10% of 60,500 = 6,050; amount 66,550\nCompound interest = 66,550 - 50,000 = ₦16,550\nSimple interest would be 3 × 5,000 = ₦15,000.\nAsk: \"Where do the extra ₦1,550 come from?\" (From interest on the interest.)\n\nStep 2: The picture. Draw Figure 1. It shows ₦100 thousand at 20% for 5 years. With simple interest the points lie on a straight line; with compound interest the line bends upwards more and more. After 5 years: 200 thousand and about 249 thousand.\nEnd of the first period.\n\nStep 3: The formula. An increase of 10% means multiplying by 1.1. Three years: multiply by 1.1 three times.\n50,000 × 1.1 × 1.1 × 1.1 = 66,550\nA = P(1 + R/100)ⁿ\nP principal, R rate per cent per annum, n number of years, A amount.\nExample 2: ₦80,000 at 5% per annum compound interest for 2 years.\nA = 80,000 × 1.05² = 80,000 × 1.1025 = ₦88,200\nInterest = 88,200 - 80,000 = ₦8,200\nCommon mistake: giving the amount when the question asks for the interest. Read the last line of the question again.\n\nStep 4: Depreciation. Machines, phones and cars lose value every year. This loss is called depreciation. We subtract each time.\nExample 3: a generator costs ₦400,000 and loses 20% of its value every year. What is it worth after 2 years?\nAfter year 1: 400,000 - 80,000 = 320,000\nAfter year 2: 320,000 - 64,000 = ₦256,000\nOr: 400,000 × 0.8² = 400,000 × 0.64 = ₦256,000\nAsk: \"Why is it not 40% less, ₦240,000?\" (The second 20% is taken from a smaller value.)\n\nStep 5: Growth of numbers. The same method works for people and animals. Example 4: a fish pond has 5,000 fish and the number grows by 8% a year. After 2 years: 5,000 × 1.08² = 5,000 × 1.1664 = 5,832 fish.\n\nStep 6: Table work. Groups make the table for a loan of ₦20,000 at 30% per year that nobody pays back for 3 years: 26,000; 33,800; 43,940. Discuss what this teaches about borrowing.\n\nBoard summary:\nSimple interest: always on the first principal.\nCompound interest: interest is added each year and earns interest too.\n₦50,000 at 10% for 3 years:\nYear 1: 55,000\nYear 2: 60,500\nYear 3: 66,550\nCompound interest = 66,550 - 50,000 = ₦16,550\nA = P(1 + R/100)ⁿ (P principal, R rate per cent per annum, n number of years)\n80,000 × 1.05² = ₦88,200, interest ₦8,200\nDepreciation: loss of value each year.\n400,000 × 0.8² = ₦256,000\nInterest = amount - principal",
+   "evaluation": "1. What does \"interest on interest\" mean?\n2. Find the amount of ₦30,000 at 10% compound interest for 2 years.\n3. Find the compound interest in number 2.\n4. How much is it more than the simple interest for the same time?\n5. A phone worth ₦120,000 loses 25% of its value each year. Find its value after 2 years.\n6. By which number do you multiply for an increase of 6%?\nAnswers:\n1. The interest of one year is added to the principal and earns interest in the next year.\n2. ₦36,300\n3. ₦6,300\n4. Simple interest ₦6,000, so ₦300 more\n5. 90,000, then ₦67,500\n6. 1.06",
+   "conclusion": "Ask: \"Is compound interest your friend or your enemy?\" Let two students answer, one for a saver and one for a borrower. Conclude: a friend of those who save early, a danger for those who pay back late.",
+   "assignment": "1. Find the compound interest on ₦60,000 at 5% per annum for 2 years.\n2. Find the amount of ₦200,000 at 10% per annum compound interest for 3 years.\n3. A town of 40,000 people grows by 5% every year. How many people live there after 2 years?\n4. A motorcycle bought for ₦600,000 loses 10% of its value each year. Find its value after 3 years.\nAnswers:\n1. 66,150 - 60,000 = ₦6,150\n2. ₦266,200\n3. 44,100\n4. 540,000; 486,000; ₦437,400",
+   "figures": [
+    {
+     "n": 1,
+     "title": "₦100 thousand at 20% for 5 years",
+     "alt": "Two graphs that begin at 100 thousand naira. Simple interest is a straight broken line up to 200. Compound interest bends upwards through 120, 144, 172.8 and 207.4 to 248.8."
+    }
+   ]
+  },
+  {
+   "id": "j3-maths-1-04",
+   "term": 1,
+   "week": 4,
+   "topic": "Rational and Non-rational Numbers",
+   "subtopic": "Telling them apart; square roots between whole numbers",
+   "minutes": 80,
+   "covers": [
+    "Rational and non-rational numbers"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. define a rational and a non-rational number\n2. write whole numbers, terminating and recurring decimals as fractions\n3. decide whether a number is rational or not\n4. find the approximate value of a square root that is not a whole number",
+   "materials": "Squared paper, rulers, a round tin and thread, number cards (3, -2, 0.7, 0.333..., √9, √2, π)",
+   "previous_knowledge": "Students can change fractions into decimals and find the square roots of perfect squares.",
+   "introduction": "Let each student draw a square with sides of 10 cm and measure the diagonal: about 14.1 cm. \"Is it exactly 14.1? Who has 14.14?\" Say: \"You can measure it better and better, but no fraction will ever hit it exactly. We have met a new kind of number.\"",
+   "presentation": "Step 1: Rational numbers. A number is rational if it can be written as a fraction a/b, where a and b are integers and b is not 0. (\"Ratio\" is hidden in the word.)\n5 = 5/1\n-3 = -3/1\n0.7 = 7/10\n2 1/4 = 9/4\n0.333... = 1/3\nWhole numbers, integers, fractions, decimals that end and decimals that repeat are all rational.\n\nStep 2: A recurring decimal as a fraction. Example 1: write 0.4444... as a fraction.\nLet x = 0.4444...\n10x = 4.4444...\nSubtract: 9x = 4\nx = 4/9\nExample 2: 0.272727... Two digits repeat, so multiply by 100.\n100x = 27.2727...\n99x = 27\nx = 27/99 = 3/11\n\nStep 3: Non-rational numbers. A number that cannot be written as a fraction of integers is non-rational, or irrational. Its decimal never ends and never repeats a fixed group.\n√2 = 1.41421...\n√3 = 1.73205...\nπ = 3.14159...\n22/7 is rational: it is only close to π (22/7 = 3.1428...).\nDraw Figure 1 and show that such numbers still have a fixed place on the number line.\nCareful: a root sign alone proves nothing. √9 = 3, √0.25 = 0.5 and √(4/9) = 2/3 are rational. The root of a whole number is rational only if the number is a perfect square.\nLet students sort the cards into two groups. (Non-rational: √2 and π.)\nEnd of the first period.\n\nStep 4: Between which numbers? Example 3: √20. 16 < 20 < 25, so √20 lies between 4 and 5. 20 is nearer to 16, so we expect a little less than 4.5.\n4.4² = 19.36\n4.5² = 20.25\nSo √20 is between 4.4 and 4.5.\n4.47² = 19.9809\n4.48² = 20.0704\n√20 = 4.47 to 2 decimal places.\n\nStep 5: A quicker way. Guess, divide, take the average. For √20 guess 4.5.\n20 ÷ 4.5 = 4.444...\nAverage: (4.5 + 4.444) ÷ 2 = 4.472\nOne round is already very good. Let students find √7 with the guess 2.6: 7 ÷ 2.6 = 2.692; average 2.646.\n\nStep 6: The diagonal. Draw Figure 2. The square with the side 1 has the area 1. The square on its diagonal has the area 2, as counting the triangles shows (2 triangles in the small square, 4 in the large one). So the diagonal is √2, and for a side of 10 cm it is 10 × 1.414 = 14.14 cm.\n\nBoard summary:\nRational number: can be written as a/b with integers a and b, b not 0. Examples: 5, -3, 0.7, 2 1/4, 0.333...\nNon-rational number: cannot be written as such a fraction; its decimal never ends and never repeats. Examples: √2, √3, √20, π\n22/7 and 3.14 are rational and only close to π.\n√9 = 3 is rational because 9 is a perfect square.\n0.4444...: 10x - x = 4, 9x = 4, x = 4/9\n0.2727...: 99x = 27, x = 3/11\n√20: between 4 and 5; 4.47² = 19.98, 4.48² = 20.07; √20 = 4.47 (2 d.p.)",
+   "evaluation": "1. Which are rational: 0.6, √16, √5, -7, π?\n2. Write 1.25 as a fraction.\n3. Write 0.7777... as a fraction.\n4. Between which two whole numbers does √55 lie?\n5. Find √12 to 1 decimal place by trial.\n6. True or false: every decimal that never ends is non-rational. Give a reason.\nAnswers:\n1. 0.6, √16 and -7\n2. 5/4\n3. 7/9\n4. 7 and 8\n5. 3.5 (3.4² = 11.56, 3.5² = 12.25; √12 = 3.46)\n6. False: 0.333... never ends but it is 1/3.",
+   "conclusion": "Call six numbers quickly (0, √49, √50, 3/8, 0.121212..., π) and let students stand for non-rational and sit for rational. (Only √50 and π.) Ask one student to give the definition without the book.",
+   "assignment": "1. Sort: 2.5, √8, √64, 0.1666..., √(1/4), π/2.\n2. Write as fractions: (a) 0.35 (b) 0.555... (c) 0.363636...\n3. Find √30 to 2 decimal places.\n4. A square garden has an area of 90 m². Find its side to the nearest tenth of a metre.\nAnswers:\n1. Rational: 2.5, √64, 0.1666..., √(1/4). Non-rational: √8, π/2\n2. (a) 7/20 (b) 5/9 (c) 4/11\n3. 5.48\n4. 9.5 m",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Non-rational numbers on the number line",
+     "alt": "Number line from 0 to 4 with tenths. √2 stands at about 1.41, √3 at 1.73, √5 at 2.24 and π at 3.14."
+    },
+    {
+     "n": 2,
+     "title": "The diagonal of a square with side 1",
+     "alt": "A square of side 1 is cut by its diagonal into 2 equal triangles. The square on the diagonal consists of 4 such triangles and has the area 2, so the diagonal is √2."
+    }
+   ]
+  },
+  {
+   "id": "j3-maths-1-05",
+   "term": 1,
+   "week": 5,
+   "topic": "Base Two Numbers",
+   "subtopic": "Addition and subtraction of longer numbers",
+   "minutes": 80,
+   "covers": [
+    "Addition of numbers in base 2 numerals.",
+    "Subtraction of numbers in base 2 numerals."
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. add three or more numbers in base two\n2. subtract in base two when several zeros must be borrowed over\n3. find a missing number in a base two sum\n4. check results by changing to base ten",
+   "materials": "20 broomstick pieces for each group, rubber bands, column paper",
+   "previous_knowledge": "Students can count in base two, change between base two and base ten and add two short base two numbers.",
+   "introduction": "Quick warm-up in pairs: one says a number from 1 to 15, the other shows it with four fingers of the right hand as switches for 8, 4, 2 and 1. Then ask: \"If I show 1111₂ and add one more, what must happen?\" All fingers go down and a new place is needed: 10000₂.",
+   "presentation": "Step 1: The facts for adding.\n1 + 1 = 10₂ (write 0, carry 1)\n1 + 1 + 1 = 11₂ (write 1, carry 1)\n1 + 1 + 1 + 1 = 100₂ (write 0, carry 10)\nThe last fact is new. When three numbers are added, a column can hold four ones. Lay four sticks: they make two bundles of 2 and then one bundle of 4.\n\nStep 2: Three numbers. Example 1: 1101₂ + 111₂ + 1011₂\n   1101\n    111\n+  1011\n 11111\nUnits: 1 + 1 + 1 = 11, write 1 carry 1.\nTwos: 0 + 1 + 1 + carry 1 = 11, write 1 carry 1.\nFours: 1 + 1 + 0 + carry 1 = 11, write 1 carry 1.\nEights: 1 + 0 + 1 + carry 1 = 11, write 11.\nAnswer: 11111₂. Check: 13 + 7 + 11 = 31 and 11111₂ = 16 + 8 + 4 + 2 + 1 = 31.\nIf the carries become heavy, add two numbers first and then the third.\nCommon mistake: writing a 2 or a 3 in a column. These digits do not exist in base two.\nEnd of the first period.\n\nStep 3: Subtraction with borrowing. One unit borrowed from the next place is worth 2 in this place.\nExample 2: 10110₂ - 1011₂\n  10110\n-  1011\n   1011\nUnits: 0 - 1 is not possible. Borrow from the twos: 2 - 1 = 1.\nTwos: the 1 has become 0. Borrow from the fours: 2 - 1 = 1.\nFours: the 1 has become 0, and 0 - 0 = 0.\nEights: 0 - 1. Borrow from the sixteens: 2 - 1 = 1.\nAnswer: 1011₂. Check: 22 - 11 = 11.\n\nStep 4: Borrowing over zeros. Example 3: 10000₂ - 111₂. Nothing can be borrowed before the first 1. The 1 in the sixteens is opened: every zero on the way becomes 1 and the last place gets 2.\n10000 becomes 1 1 1 2 in the places 8, 4, 2, 1. Now subtract 0 1 1 1:\n1 - 0 = 1, 1 - 1 = 0, 1 - 1 = 0, 2 - 1 = 1\nAnswer: 1001₂. Check: 16 - 7 = 9.\nShow it with the sticks: open the large bundle step by step, as in Figure 1.\n\nStep 5: Missing numbers. Example 4: find n if n + 1101₂ = 11010₂.\nn = 11010₂ - 1101₂ = 1101₂\nCheck: 26 - 13 = 13.\nExample 5: 1110₂ + 101₂ - 1001₂. First 1110₂ + 101₂ = 10011₂, then 10011₂ - 1001₂ = 1010₂.\nCheck: 14 + 5 - 9 = 10.\nStudents work 1011₂ + 110₂ + 11₂ (10100₂; 11 + 6 + 3 = 20) and check it alone.\n\nBoard summary:\n1 + 1 = 10₂; 1 + 1 + 1 = 11₂; 1 + 1 + 1 + 1 = 100₂\n1101₂ + 111₂ + 1011₂ = 11111₂ (13 + 7 + 11 = 31)\nIn subtraction a borrowed 1 is worth 2 in the next lower place.\n10110₂ - 1011₂ = 1011₂ (22 - 11 = 11)\nBorrowing over zeros: the zeros on the way become 1, the last place gets 2.\n10000₂ - 111₂ = 1001₂ (16 - 7 = 9)\nMissing number: n + 1101₂ = 11010₂\nn = 11010₂ - 1101₂ = 1101₂\nAlways check in base ten.",
+   "evaluation": "1. 1011₂ + 1110₂\n2. 110₂ + 101₂ + 111₂\n3. 11001₂ - 1010₂\n4. 100000₂ - 1₂\n5. Find m if m - 101₂ = 1100₂.\n6. 1111₂ + 1₂ - 100₂\nAnswers:\n1. 11001₂ (11 + 14 = 25)\n2. 10010₂ (6 + 5 + 7 = 18)\n3. 1111₂ (25 - 10 = 15)\n4. 11111₂ (32 - 1 = 31)\n5. 10001₂ (12 + 5 = 17)\n6. 1100₂ (15 + 1 - 4 = 12)",
+   "conclusion": "Ask what 10000000₂ - 1₂ must be without any working. (1111111₂, seven ones; 128 - 1 = 127.) Let a student explain the pattern with the sticks.",
+   "assignment": "1. Work out: (a) 10101₂ + 1111₂ (b) 101₂ + 110₂ + 1001₂ + 11₂.\n2. Work out: (a) 11100₂ - 1101₂ (b) 100010₂ - 10111₂.\n3. Find n: 10110₂ + n = 100101₂.\n4. Three crates hold 1101₂, 1010₂ and 10001₂ mangoes. How many mangoes are there altogether? Answer in base two and in base ten.\nAnswers:\n1. (a) 100100₂ (21 + 15 = 36) (b) 10111₂ (5 + 6 + 9 + 3 = 23)\n2. (a) 1111₂ (28 - 13 = 15) (b) 1011₂ (34 - 23 = 11)\n3. 1111₂ (37 - 22 = 15)\n4. 101000₂ = 40",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Opening the first 1 of 10000₂",
+     "alt": "Table with the places 16, 8, 4, 2 and 1. The 16 is opened into two 8s, one 8 into two 4s, one 4 into two 2s and one 2 into two units. The last line is 0, 1, 1, 1, 2."
+    }
+   ]
+  },
+  {
+   "id": "j3-maths-1-06",
+   "term": 1,
+   "week": 6,
+   "topic": "Base Two Numbers",
+   "subtopic": "Multiplication of longer numbers; mixed operations",
+   "minutes": 80,
+   "covers": [
+    "Multiplication of numbers in bases 2 numerals."
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. multiply base two numbers of up to four digits\n2. find the square of a base two number\n3. work out expressions with multiplication, addition and subtraction in base two\n4. check a product by changing to base ten",
+   "materials": "Column paper, cards with base two numbers, chalk in two colours",
+   "previous_knowledge": "Students know the multiplication facts of base two and can add and subtract in base two.",
+   "introduction": "Write 1101 × 1011 on the board twice. \"On the left I mean ordinary numbers, on the right base two. Which one can you finish first?\" Two volunteers start at the same time. The one in base two only copies and shifts, the other has long numbers to add. (Base ten: 1,113,111.) \"Copy, shift, add: that is the whole secret, and a computer works in just this way.\"",
+   "presentation": "Step 1: Copy and shift. In base two we multiply only by 0 or 1. So each row is either the number itself or nothing. Each new digit moves the row one place to the left.\n101₂ × 110₂: the last digit is 0, so no row there; the twos digit gives 1010; the fours digit gives 10100.\n1010 + 10100 = 11110\nAnswer: 11110₂. Check: 5 × 6 = 30.\n\nStep 2: Four digits by three. Example 1: 1101₂ × 101₂\n     1101\n×     101\n     1101\n+  110100\n  1000001\nAdding the rows: units 1; twos 0; fours 1 + 1 = 10, write 0 carry 1; eights 1 + 0 + 1 = 10, write 0 carry 1; sixteens 1 + 1 = 10, write 0 carry 1; thirty-twos 1 + 1 = 10, write 10.\nCheck: 13 × 5 = 65 and 1000001₂ = 64 + 1 = 65.\nWrite one digit in each column of the paper. Most errors come from columns that are not straight.\nEnd of the first period.\n\nStep 3: Three rows. Example 2: 1101₂ × 1011₂. The rows are 1101, 11010 and 1101000.\nAdd two rows first:\n1101 + 11010 = 100111\n100111 + 1101000 = 10001111\nAnswer: 10001111₂. Check: 13 × 11 = 143 and 128 + 8 + 4 + 2 + 1 = 143.\n\nStep 4: Squares. (101₂)² means 101₂ × 101₂, not 101₂ × 2.\n101 + 10100 = 11001\nAnswer: 11001₂. Check: 5² = 25.\nLet students find (110₂)² = 100100₂ and check: 6² = 36.\n\nStep 5: Mixed operations. The order is as in base ten: brackets, then multiplication, then addition and subtraction.\nExample 3: 111₂ × 11₂ + 101₂\n111₂ × 11₂ = 10101₂\n10101₂ + 101₂ = 11010₂\nCheck: 7 × 3 + 5 = 26.\nExample 4: (1011₂ - 110₂) × 100₂\n1011₂ - 110₂ = 101₂\n101₂ × 100₂ = 10100₂\nCheck: (11 - 6) × 4 = 20.\n\nStep 6: Problem. A room has 1100₂ rows of tiles with 1001₂ tiles in each row. How many tiles is that?\n1100₂ × 1001₂: the rows are 1100 and 1100000.\nSum: 1101100₂. Check: 12 × 9 = 108 and 64 + 32 + 8 + 4 = 108.\nPairs exchange cards with two numbers, multiply and check each other's result in base ten.\n\nBoard summary:\nMultiplying in base two: copy the number for each 1, nothing for each 0, move each row one place to the left, then add.\n1101₂ × 101₂: rows 1101 and 110100; sum 1000001₂ (13 × 5 = 65)\n1101₂ × 1011₂: rows 1101, 11010, 1101000; sum 10001111₂ (13 × 11 = 143)\nWith three rows add two rows first.\nSquare: (101₂)² = 101₂ × 101₂ = 11001₂ (5² = 25)\nOrder of work: brackets, multiplication, addition and subtraction.\n111₂ × 11₂ + 101₂ = 10101₂ + 101₂ = 11010₂ (7 × 3 + 5 = 26)",
+   "evaluation": "1. 1010₂ × 11₂\n2. 1110₂ × 101₂\n3. 1011₂ × 110₂\n4. (111₂)²\n5. 101₂ × 11₂ - 110₂\n6. (100₂ + 11₂) × 10₂\nAnswers:\n1. 11110₂ (10 × 3 = 30)\n2. 1000110₂ (14 × 5 = 70)\n3. 1000010₂ (11 × 6 = 66)\n4. 110001₂ (49)\n5. 1001₂ (15 - 6 = 9)\n6. 1110₂ (7 × 2 = 14)",
+   "conclusion": "Write 1001₂ × 1000₂ and ask for the answer in three seconds. (1001000₂: three zeros are added.) Let a student say why this is so easy.",
+   "assignment": "1. Work out: (a) 1100₂ × 11₂ (b) 1011₂ × 101₂ (c) 1111₂ × 111₂.\n2. Find (1001₂)².\n3. Work out: (a) 110₂ × 101₂ + 11₂ (b) (1101₂ - 1000₂) × 110₂.\n4. A carton holds 1100₂ tins, and a shop has 1010₂ cartons. How many tins are there? Give the answer in base two and in base ten.\nAnswers:\n1. (a) 100100₂ (36) (b) 110111₂ (55) (c) 1101001₂ (105)\n2. 1010001₂ (81)\n3. (a) 100001₂ (33) (b) 11110₂ (30)\n4. 1111000₂ = 120"
+  },
+  {
+   "id": "j3-maths-1-07",
+   "term": 1,
+   "week": 7,
+   "topic": "Base Two Numbers",
+   "subtopic": "Division in base two; base two in computers",
+   "minutes": 80,
+   "covers": [
+    "Division of numbers in base 2 numerals"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. divide a base two number by a base two number without and with a remainder\n2. check a division by multiplication\n3. explain why computers use base two\n4. read a number from a row of lamps that are on or off",
+   "materials": "Column paper, eight cards (white on one side, dark on the other), 27 bottle tops",
+   "previous_knowledge": "Students can subtract and multiply in base two.",
+   "introduction": "Share 27 bottle tops among 3 students in the class by dealing them out: 9 each. Write it beside the same fact in base two: 11011₂ ÷ 11₂ = 1001₂. \"Nobody counted differently. Only the writing is different. Can we find 1001₂ without going through base ten?\"",
+   "presentation": "Step 1: Long division. It is easier than in base ten, because there is only one question: \"Does it go in, yes or no?\" Yes gives 1, no gives 0.\nExample 1: 11011₂ ÷ 11₂. Draw Figure 1 and explain each line.\n11 into 1: no. 11 into 11: yes, write 1. 11 - 11 = 0.\nBring down 0: 11 into 0: no, write 0.\nBring down 1: 11 into 1: no, write 0.\nBring down 1: 11 into 11: yes, write 1. Nothing is left.\nAnswer: 1001₂. Check: 1001₂ × 11₂ = 11011₂, or 27 ÷ 3 = 9.\nCommon mistake: forgetting the zeros in the answer. After the first 1, every digit that is brought down gives one digit in the answer.\n\nStep 2: A longer divisor. Example 2: 110111₂ ÷ 101₂\n101 into 110: yes, write 1. 110 - 101 = 1\nBring down 1: 11. 101 into 11: no, write 0.\nBring down 1: 111. 101 into 111: yes, write 1. 111 - 101 = 10\nBring down 1: 101. 101 into 101: yes, write 1. Nothing is left.\nAnswer: 1011₂. Check: 55 ÷ 5 = 11.\n\nStep 3: With a remainder. Example 3: 11101₂ ÷ 101₂\n101 into 111: yes, 1; 111 - 101 = 10\nBring down 0: 100. No, 0.\nBring down 1: 1001. Yes, 1; 1001 - 101 = 100\nAnswer: 101₂ remainder 100₂. Check: 29 ÷ 5 = 5 remainder 4.\nThe remainder must be smaller than the divisor.\nEnd of the first period.\n\nStep 4: Why computers use base two. Inside a computer there are a great many tiny switches, often billions. A switch knows only two states, off and on. Off is written 0, on is written 1. One such digit is called a bit, and eight bits together are called a byte.\nLet eight students stand in a row with cards. Their places are worth 128, 64, 32, 16, 8, 4, 2 and 1. White means on, dark means off. Draw Figure 2.\nOn are 64, 8, 4 and 1: 01001101₂ = 77\nLet the row show 5 (00000101) and 200 (11001000).\nAsk: \"What is the largest number eight bits can show?\" (All on: 255.)\n\nStep 5: Letters too. A computer stores letters as numbers. In our own class code A is 1, B is 2, C is 3 and so on, with five bits. The message 00011 00001 00010 is 3, 1, 2: CAB. Students code a short word of three letters and a neighbour reads it. Older machines read such patterns from cards with punched holes: a hole for 1, no hole for 0.\n\nBoard summary:\nDivision in base two: ask \"Does it go in?\" Yes: write 1 and subtract. No: write 0. Bring down the next digit.\n11011₂ ÷ 11₂ = 1001₂ (27 ÷ 3 = 9)\n110111₂ ÷ 101₂ = 1011₂ (55 ÷ 5 = 11)\n11101₂ ÷ 101₂ = 101₂ remainder 100₂ (29 ÷ 5 = 5 remainder 4)\nCheck: answer × divisor + remainder = first number\nA computer works with switches: off = 0, on = 1.\nBit: one base two digit. Byte: 8 bits.\nPlaces in a byte: 128, 64, 32, 16, 8, 4, 2, 1\n01001101₂ = 64 + 8 + 4 + 1 = 77",
+   "evaluation": "1. 1100₂ ÷ 11₂\n2. 100011₂ ÷ 111₂\n3. 1000010₂ ÷ 110₂\n4. 10111₂ ÷ 100₂ (with remainder)\n5. What is a bit?\n6. Which number do the lamps 00110010 show (1 = on)?\nAnswers:\n1. 100₂ (12 ÷ 3 = 4)\n2. 101₂ (35 ÷ 7 = 5)\n3. 1011₂ (66 ÷ 6 = 11)\n4. 101₂ remainder 11₂ (23 ÷ 4 = 5 remainder 3)\n5. One digit in base two, 0 or 1\n6. 32 + 16 + 2 = 50",
+   "conclusion": "Let the row of eight students show the age of the class captain and the number of the present month. Ask the class to say in one sentence why base two suits a machine better than base ten.",
+   "assignment": "1. Work out and check: (a) 10010₂ ÷ 11₂ (b) 101101₂ ÷ 1001₂ (c) 1001110₂ ÷ 1101₂.\n2. Work out with remainder: 11111₂ ÷ 110₂.\n3. Write 100 as a byte (eight bits).\n4. Write your first name's first three letters in the class code with five bits each.\nAnswers:\n1. (a) 110₂ (18 ÷ 3 = 6) (b) 101₂ (45 ÷ 9 = 5) (c) 110₂ (78 ÷ 13 = 6)\n2. 101₂ remainder 1₂ (31 ÷ 6 = 5 remainder 1)\n3. 01100100\n4. Example: ADA is 00001 00100 00001.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "11011₂ ÷ 11₂ by long division",
+     "alt": "Long division in base two. 11 goes into the first 11; the next two digits brought down give 0 and 0; then 11 goes into 11 again. The answer is 1001 and nothing is left."
+    },
+    {
+     "n": 2,
+     "title": "Eight lamps show a number",
+     "alt": "Eight lamps in a row with the values 128, 64, 32, 16, 8, 4, 2 and 1. The lamps for 64, 8, 4 and 1 are on (1), the others are off (0). Together 77."
+    }
+   ]
+  },
+  {
+   "id": "j3-maths-1-08",
+   "term": 1,
+   "week": 8,
+   "topic": "Factorization",
+   "subtopic": "Common factors with powers; grouping four terms",
+   "minutes": 80,
+   "covers": [
+    "Factorization"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. take out the highest common factor of terms with powers\n2. take out a common bracket\n3. factorise four terms by grouping\n4. use factorization in number work and in formulas",
+   "materials": "Rectangles cut from paper with areas ax, ay, bx, by; cards with terms",
+   "previous_knowledge": "Students can expand brackets and take out a simple common factor such as 6x + 15 = 3(2x + 5).",
+   "introduction": "Give four students the cards ax, ay, bx and by. \"Stand in pairs so that each pair has something in common.\" Some pair by a and b, others by x and y. Both are right! \"Two ways of pairing, and in the end one and the same answer. Let us see why.\"",
+   "presentation": "Step 1: Common factors with powers. From each letter that is in all terms, take the smallest power.\nExample 1: 12x³y - 18x²y²\nNumbers: HCF of 12 and 18 is 6. Letters: x² and y.\n= 6x²y(2x - 3y)\nCheck: 6x²y × 2x = 12x³y and 6x²y × 3y = 18x²y².\nExample 2: 5p³ + 15p² - 5p = 5p(p² + 3p - 1)\nAsk: \"Why is there a 1 in the bracket?\" (5p ÷ 5p = 1.)\n\nStep 2: A bracket can be the common factor.\n3(m + n) + k(m + n): both terms contain (m + n).\n= (m + n)(3 + k)\nCompare: 3 oranges + k oranges = (3 + k) oranges.\nExample 3: x(a - 2) - 4(a - 2) = (a - 2)(x - 4)\nEnd of the first period.\n\nStep 3: Four terms by grouping. Put the paper rectangles together as in Figure 1. The large rectangle is a + b long and x + y wide.\nax + ay + bx + by\n= a(x + y) + b(x + y)\n= (x + y)(a + b)\nThree moves: make two pairs, take out the common factor of each pair, take out the common bracket.\nExample 4: 3a + 6b + ac + 2bc\n= 3(a + 2b) + c(a + 2b)\n= (a + 2b)(3 + c)\n\nStep 4: Signs in the second pair. Example 5: xy - 5x - 2y + 10\n= x(y - 5) - 2(y - 5)\n= (y - 5)(x - 2)\nIn the second pair take out -2, so that the bracket becomes the same: -2 × (-5) = +10.\nCommon mistake: writing -2(y + 5). Expand to see that this gives -10.\nExample 6: the pairs do not fit at first: 2ax + 3by + 2ay + 3bx. Change the order:\n= 2ax + 2ay + 3bx + 3by\n= 2a(x + y) + 3b(x + y)\n= (x + y)(2a + 3b)\n\nStep 5: Use. Example 7: find 37 × 46 + 37 × 54.\n= 37 × (46 + 54) = 37 × 100 = 3,700\nExample 8: the surface area of a closed cylinder is 2πrh + 2πr² = 2πr(h + r). For r = 7 cm and h = 13 cm:\n2 × 22/7 × 7 × 20 = 880 cm²\nOne short sum instead of two long ones.\n\nStep 6: Practice. Card groups factorise mn + 4m + 3n + 12 ((n + 4)(m + 3)) and check it by expanding.\n\nBoard summary:\nCommon factor: HCF of the numbers, smallest power of each common letter.\n12x³y - 18x²y² = 6x²y(2x - 3y)\n5p³ + 15p² - 5p = 5p(p² + 3p - 1)\nCommon bracket: 3(m + n) + k(m + n) = (m + n)(3 + k)\nGrouping four terms:\nax + ay + bx + by = a(x + y) + b(x + y) = (x + y)(a + b)\nxy - 5x - 2y + 10 = x(y - 5) - 2(y - 5) = (y - 5)(x - 2)\nIf the pairs do not fit, change the order of the terms.\nCheck by expanding.\n2πrh + 2πr² = 2πr(h + r)",
+   "evaluation": "1. Factorise 8a²b + 20ab².\n2. Factorise 9y³ - 6y².\n3. Factorise 7(c + d) - e(c + d).\n4. Factorise pq + 3p + 2q + 6.\n5. Factorise am - an - bm + bn.\n6. Use factorization to find 6.4 × 87 + 6.4 × 13.\nAnswers:\n1. 4ab(2a + 5b)\n2. 3y²(3y - 2)\n3. (c + d)(7 - e)\n4. (q + 3)(p + 2)\n5. (m - n)(a - b)\n6. 6.4 × 100 = 640",
+   "conclusion": "Call back the four students with ax, ay, bx and by. Let them pair in the other way, x(a + b) + y(a + b), and show that the answer is again (a + b)(x + y).",
+   "assignment": "1. Factorise: (a) 14x²y - 21xy (b) 10k³ + 5k² - 15k (c) x(b + 4) + 6(b + 4).\n2. Factorise by grouping: (a) 2c + 2d + cm + dm (b) xy + 7x - 3y - 21 (c) 6ap + 9b + 9a + 6bp.\n3. Factorise πR² - πr² as far as you can with a common factor.\n4. Work out without a calculator: 125 × 38 - 125 × 30.\nAnswers:\n1. (a) 7xy(2x - 3) (b) 5k(2k² + k - 3) (c) (b + 4)(x + 6)\n2. (a) (c + d)(2 + m) (b) (y + 7)(x - 3) (c) 3(a + b)(2p + 3)\n3. π(R² - r²)\n4. 125 × 8 = 1,000",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Four rectangles make one",
+     "alt": "A rectangle with the length a + b and the width x + y, cut into four rectangles with the areas ax, bx, ay and by."
+    }
+   ]
+  },
+  {
+   "id": "j3-maths-1-09",
+   "term": 1,
+   "week": 9,
+   "topic": "Factorization",
+   "subtopic": "Difference of two squares; perfect squares",
+   "minutes": 80,
+   "covers": [
+    "Factorization"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. expand (a + b)(a - b) and explain why the middle terms vanish\n2. factorise the difference of two squares\n3. factorise a perfect square with three terms\n4. use both to calculate quickly",
+   "materials": "Paper squares of side 10 cm, scissors, rulers",
+   "previous_knowledge": "Students can expand two brackets and know the perfect squares up to 20².",
+   "introduction": "Contest: \"I calculate 99 × 101 faster than your calculator.\" Write 10,000 - 1 = 9,999. Do 48 × 52 as well: 2,500 - 4 = 2,496. Let students check by long multiplication. \"The trick is one line of algebra, and you will own it today.\"",
+   "presentation": "Step 1: What happens to the middle terms.\n(a + b)(a - b) = a² - ab + ab - b² = a² - b²\nThe two middle terms are opposite and vanish. So a difference of two squares can be written as a product:\na² - b² = (a + b)(a - b)\n\nStep 2: Seeing it. Each student cuts a small square of side b = 4 cm out of the corner of the large square with side a = 10 cm. What remains has the area a² - b² = 100 - 16 = 84 cm². Now cut the rest as in Figure 1 and move the piece: a rectangle appears with the sides a + b = 14 cm and a - b = 6 cm. 14 × 6 = 84.\n\nStep 3: Factorising. Ask three questions: Are there two terms? Is there a minus between them? Is each a square?\nExample 1: x² - 49 = x² - 7² = (x + 7)(x - 7)\nExample 2: 25y² - 16 = (5y)² - 4² = (5y + 4)(5y - 4)\nExample 3: 9m² - 64n² = (3m + 8n)(3m - 8n)\nExample 4: 2x² - 50. First take out the common factor.\n= 2(x² - 25) = 2(x + 5)(x - 5)\nCommon mistakes: x² + 49 cannot be factorised in this way (it is a sum), and 25y² is the square of 5y, not of 25y.\nEnd of the first period.\n\nStep 4: Calculating quickly.\nExample 5: 53² - 47² = (53 + 47)(53 - 47) = 100 × 6 = 600\nExample 6: 98 × 102 = (100 - 2)(100 + 2) = 10,000 - 4 = 9,996\nExample 7: a round ring has the outer radius 10 cm and the inner radius 4 cm. Its area is π × 10² - π × 4² = π(10 + 4)(10 - 4) = 22/7 × 14 × 6 = 264 cm².\n\nStep 5: Perfect squares. Expand both and compare:\n(a + b)² = a² + 2ab + b²\n(a - b)² = a² - 2ab + b²\nExample 8: x² + 10x + 25. First and last terms are squares, x² and 5². The middle term is 2 × x × 5 = 10x. So it is (x + 5)².\nExample 9: 4y² - 12y + 9 = (2y)² - 2 × 2y × 3 + 3² = (2y - 3)²\nExample 10: which number must be added to x² + 8x to make a perfect square? Half of 8 is 4, and 4² = 16: x² + 8x + 16 = (x + 4)².\n\nStep 6: Sort the cards. Groups decide for each: difference of two squares, perfect square or neither: x² - 81, x² + 6x + 9, x² + 4, y² - 14y + 49, x² + 5x + 9. (Difference; square; neither; square; neither, because 2 × x × 3 = 6x.)\n\nBoard summary:\na² - b² = (a + b)(a - b)\nx² - 49 = (x + 7)(x - 7)\n25y² - 16 = (5y + 4)(5y - 4)\n2x² - 50 = 2(x² - 25) = 2(x + 5)(x - 5)\n53² - 47² = 100 × 6 = 600\n98 × 102 = 100² - 2² = 9,996\nPerfect squares:\n(a + b)² = a² + 2ab + b²\n(a - b)² = a² - 2ab + b²\nx² + 10x + 25 = (x + 5)²\n4y² - 12y + 9 = (2y - 3)²\nTo complete x² + 8x: add (8 ÷ 2)² = 16.\nA sum of two squares such as x² + 49 cannot be factorised in this way.",
+   "evaluation": "1. Factorise x² - 36.\n2. Factorise 49a² - 1.\n3. Factorise 3x² - 27.\n4. Factorise x² - 6x + 9.\n5. Use factors to find 76² - 24².\n6. What must be added to x² + 12x to make a perfect square?\nAnswers:\n1. (x + 6)(x - 6)\n2. (7a + 1)(7a - 1)\n3. 3(x + 3)(x - 3)\n4. (x - 3)²\n5. 100 × 52 = 5,200\n6. 36",
+   "conclusion": "Now let the class win the contest: 95 × 105 and 29 × 31. (10,000 - 25 = 9,975 and 900 - 1 = 899.) Ask which condition the two numbers must meet for the trick. (They lie at the same distance from a round number.)",
+   "assignment": "1. Factorise: (a) y² - 100 (b) 16x² - 9y² (c) 5a² - 20.\n2. Factorise: (a) x² + 14x + 49 (b) 9k² - 30k + 25.\n3. Work out with factors: (a) 65² - 35² (b) 203 × 197.\n4. A square field of side 80 m has a square pond of side 20 m in it. Use factors to find the area of the land.\nAnswers:\n1. (a) (y + 10)(y - 10) (b) (4x + 3y)(4x - 3y) (c) 5(a + 2)(a - 2)\n2. (a) (x + 7)² (b) (3k - 5)²\n3. (a) 100 × 30 = 3,000 (b) 40,000 - 9 = 39,991\n4. 100 × 60 = 6,000 m²",
+   "figures": [
+    {
+     "n": 1,
+     "title": "a² − b² cut and laid as a rectangle",
+     "alt": "Left: a large square of side a without a small square of side b in the corner. The strip below, b high and a − b long, is turned and joined to the right end. Right: a rectangle with the length a + b and the width a − b."
+    }
+   ]
+  },
+  {
+   "id": "j3-maths-1-10",
+   "term": 1,
+   "week": 10,
+   "topic": "Factorization",
+   "subtopic": "Quadratic expressions of the form x² + bx + c",
+   "minutes": 80,
+   "covers": [
+    "Factorization"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. find two numbers with a given sum and a given product\n2. factorise a quadratic expression with positive or negative terms\n3. take out a common factor before factorising\n4. choose the right method of factorization for an expression",
+   "materials": "Cards with pairs of numbers, paper with empty 2 by 2 boxes",
+   "previous_knowledge": "Students can expand two brackets and can factorise by grouping and as a difference of two squares.",
+   "introduction": "Secret numbers: \"I have two numbers. Their sum is 9 and their product is 20. Who are they?\" (4 and 5.) \"Sum 2, product -15?\" (5 and -3.) \"Sum -7, product 12?\" (-3 and -4.) Give three more to pairs. \"This little game is the whole art of today's topic.\"",
+   "presentation": "Step 1: Where sum and product come from. Expand:\n(x + 4)(x + 5) = x² + 5x + 4x + 20 = x² + 9x + 20\nThe middle number 9 is the sum of 4 and 5, the last number 20 is their product.\nSo to factorise x² + bx + c, find two numbers whose sum is b and whose product is c.\n\nStep 2: All terms positive. Example 1: x² + 8x + 15\nPairs with the product 15: 1 and 15 (sum 16), 3 and 5 (sum 8). Take 3 and 5.\nx² + 8x + 15 = (x + 3)(x + 5)\nTeach the habit of writing the pairs in a list. It is faster than guessing.\n\nStep 3: Reading the signs.\nLast number positive, middle positive: both numbers are positive.\nLast number positive, middle negative: both numbers are negative.\nLast number negative: one is positive and one negative; the one that is larger when you leave out the signs has the sign of the middle term.\nExample 2: x² - 9x + 14. Product 14, sum -9: -2 and -7.\n= (x - 2)(x - 7)\nExample 3: x² + 2x - 15. Product -15, sum 2: 5 and -3.\n= (x + 5)(x - 3)\nDraw Figure 1, the box for Example 3. The four fields are x², -3x, 5x and -15; together x² + 2x - 15.\nExample 4: x² - 4x - 12. Product -12, sum -4: 2 and -6.\n= (x + 2)(x - 6)\nCommon mistake: taking the right numbers with the signs changed. Expand to check: 5x - 3x = +2x.\nEnd of the first period.\n\nStep 4: First the common factor. Example 5: 2x² + 14x + 24\n= 2(x² + 7x + 12)\n= 2(x + 3)(x + 4)\n\nStep 5: Which method? Teach the questions in this order:\n1. Is there a common factor? Take it out.\n2. Two terms, both squares, with a minus? Difference of two squares.\n3. Three terms? Sum and product.\n4. Four terms? Grouping.\nDecide and factorise with the class:\n3x² - 12 (common factor, then difference of squares): 3(x + 2)(x - 2)\ny² + y - 6 (three terms): (y + 3)(y - 2)\nab + 2a + 5b + 10 (four terms): (b + 2)(a + 5)\n\nStep 6: Factor bingo. Students write six products of their choice such as (x + 1)(x + 6) from a list of ten on the board. Call expanded forms, for example x² + 7x + 6. The first with three in a row explains the three.\n\nBoard summary:\nx² + bx + c = (x + p)(x + q) with p + q = b and p × q = c\nx² + 8x + 15 = (x + 3)(x + 5)\nx² - 9x + 14 = (x - 2)(x - 7)\nx² + 2x - 15 = (x + 5)(x - 3)\nx² - 4x - 12 = (x + 2)(x - 6)\nSigns: c positive: both numbers have the sign of b. c negative: different signs.\n2x² + 14x + 24 = 2(x² + 7x + 12) = 2(x + 3)(x + 4)\nChoose the method: common factor first; two squares with minus; three terms: sum and product; four terms: grouping.\nCheck by expanding.",
+   "evaluation": "1. Find two numbers with the sum 11 and the product 24.\n2. Factorise x² + 6x + 8.\n3. Factorise x² - 10x + 21.\n4. Factorise x² + 3x - 18.\n5. Factorise y² - y - 20.\n6. Factorise 3x² + 15x + 18.\nAnswers:\n1. 3 and 8\n2. (x + 2)(x + 4)\n3. (x - 3)(x - 7)\n4. (x + 6)(x - 3)\n5. (y + 4)(y - 5)\n6. 3(x² + 5x + 6) = 3(x + 2)(x + 3)",
+   "conclusion": "Play secret numbers once more with a new rule: students must answer with the brackets. \"Sum -1, product -30?\" ((x + 5)(x - 6).) Remind them that every factorization can be tested in half a minute.",
+   "assignment": "1. Factorise: (a) x² + 13x + 36 (b) x² - 8x + 12 (c) x² + 4x - 32.\n2. Factorise: (a) x² - 5x - 24 (b) m² - 2m + 1 (c) 2x² - 6x - 20.\n3. The area of a rectangle is x² + 9x + 14 and its length is x + 7. Find its width.\n4. Correct the mistake: x² - x - 6 = (x + 3)(x - 2).\nAnswers:\n1. (a) (x + 4)(x + 9) (b) (x - 2)(x - 6) (c) (x + 8)(x - 4)\n2. (a) (x + 3)(x - 8) (b) (m - 1)² (c) 2(x + 2)(x - 5)\n3. x + 2\n4. (x - 3)(x + 2); the given product is x² + x - 6.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "The box for x² + 2x − 15",
+     "alt": "A box with x and −3 above and x and 5 at the side. The fields are x², −3x, 5x and −15."
+    }
+   ]
+  },
+  {
+   "id": "j3-maths-2-01",
+   "term": 2,
+   "week": 1,
+   "topic": "Simple Equations Involving Fractions",
+   "subtopic": "Clearing fractions with the LCM",
+   "minutes": 80,
+   "covers": [
+    "Simple equations involving fractions"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. clear the fractions of an equation with the LCM of the denominators\n2. solve equations in which the unknown is part of a fraction\n3. solve equations with two terms on top of a fraction\n4. check the solution",
+   "materials": "A paper strip folded into 6 parts, coloured chalk, slips with equations",
+   "previous_knowledge": "Students can solve equations with brackets and can find the LCM of numbers.",
+   "introduction": "Riddle: \"I gave half of my groundnuts to Ngozi and a third of them to Sule. I gave away 10 altogether. How many had I at first?\" Let students guess and test (12). \"Guessing works for 10. Would it work for 385?\" Write x/2 + x/3 = 10 and circle the two fraction lines: \"These two lines are the only thing that disturbs us, so let us remove them.\"",
+   "presentation": "Step 1: One fraction. The opposite of dividing by 5 is multiplying by 5.\nExample 1: 2x/5 = 8\nMultiply both sides by 5: 2x = 40\nx = 20\nExample 2: x/4 + 3 = 9\nSubtract 3: x/4 = 6\nx = 24\n\nStep 2: Several fractions. Draw Figure 1 for the riddle: 5 of 6 equal parts are 10, so one part is 2 and all 6 parts are 12. With algebra:\nx/2 + x/3 = 10\nThe LCM of 2 and 3 is 6. Multiply every term by 6:\n6 × x/2 + 6 × x/3 = 6 × 10\n3x + 2x = 60\n5x = 60\nx = 12\nCheck: 12/2 + 12/3 = 6 + 4 = 10.\nCommon mistake: forgetting to multiply the 10, because it has no fraction. Every term means every term.\nExample 3: 3x/4 - 5 = x/2 + 1. LCM 4:\n3x - 20 = 2x + 4\nx = 24\nCheck: 18 - 5 = 13 and 12 + 1 = 13.\nEnd of the first period.\n\nStep 3: Two terms on top. Put the top into brackets before multiplying.\nExample 4: (x + 1)/2 - (x - 2)/5 = 3. LCM 10:\n5(x + 1) - 2(x - 2) = 30\n5x + 5 - 2x + 4 = 30\n3x + 9 = 30\n3x = 21\nx = 7\nCheck: 8/2 - 5/5 = 4 - 1 = 3.\nAsk which sign students would lose without the brackets. (-2 × -2 = +4.)\n\nStep 4: One fraction equals another. Multiply by both denominators, or multiply crosswise:\nExample 5: (2x - 1)/3 = (x + 4)/2\n2(2x - 1) = 3(x + 4)\n4x - 2 = 3x + 12\nx = 14\nCheck: 27/3 = 9 and 18/2 = 9.\nWarn: crosswise multiplication is allowed only if there is one single fraction on each side.\n\nStep 5: Practice in rows. The first student clears the fractions, the next expands, the third solves, the fourth checks.\nx/3 + x/5 = 16 gives 5x + 3x = 240, x = 30\n(x - 1)/4 = (x + 3)/6 gives 3x - 3 = 2x + 6, x = 9\n\nBoard summary:\nTo solve an equation with fractions:\n1. Find the LCM of all denominators.\n2. Multiply every term by it.\n3. Remove brackets, collect like terms, solve.\n4. Check in the first equation.\nx/2 + x/3 = 10\n3x + 2x = 60\nx = 12\n(x + 1)/2 - (x - 2)/5 = 3\n5(x + 1) - 2(x - 2) = 30\n3x + 9 = 30\nx = 7\nOne fraction on each side: multiply crosswise.\n(2x - 1)/3 = (x + 4)/2\n4x - 2 = 3x + 12\nx = 14",
+   "evaluation": "1. 3x/7 = 6\n2. x/5 - 2 = 4\n3. x/4 + x/6 = 5\n4. (x + 3)/4 + (x - 1)/2 = 7\n5. (3x + 1)/5 = (x + 5)/3\n6. y/2 - y/5 = 9\nAnswers:\n1. x = 14\n2. x = 30\n3. 3x + 2x = 60, x = 12\n4. x + 3 + 2x - 2 = 28, x = 9\n5. 9x + 3 = 5x + 25, x = 5.5\n6. 3y = 90, y = 30",
+   "conclusion": "Let one student read the four steps while another shows them on x/2 + x/7 = 9 (7x + 2x = 126, x = 14). Ask the class which step is forgotten most often in a test.",
+   "assignment": "1. Solve: (a) 5x/6 = 20 (b) x/3 - x/8 = 5 (c) 2x/3 + 1 = x/2 + 4.\n2. Solve: (a) (x + 2)/3 - (x - 3)/4 = 2 (b) (4x - 3)/5 = (2x + 1)/3.\n3. Musa solved x/2 + x/4 = 6 and wrote 2x + x = 6. Find his mistake and the right answer.\nAnswers:\n1. (a) 24 (b) 24 (c) 18\n2. (a) 4x + 8 - 3x + 9 = 24, x = 7 (b) 12x - 9 = 10x + 5, x = 7\n3. He did not multiply 6 by 4: 3x = 24, x = 8.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "x/2 + x/3 = 10 on a strip",
+     "alt": "A strip in six equal parts. Three parts are x/2, two parts are x/3; these five parts are 10, so each part is 2 and the whole strip is 12."
+    }
+   ]
+  },
+  {
+   "id": "j3-maths-2-02",
+   "term": 2,
+   "week": 2,
+   "topic": "Simple Equations Involving Fractions",
+   "subtopic": "Word problems; the unknown below the line",
+   "minutes": 80,
+   "covers": [
+    "Simple equations involving fractions"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. form an equation with fractions from a word problem\n2. solve equations in which the unknown is in the denominator\n3. solve problems on parts of a whole, journeys and sharing\n4. check the answer in the story",
+   "materials": "A stick or broom handle marked in 12 equal parts, slips with word problems",
+   "previous_knowledge": "Students can clear the fractions of an equation and solve word problems with a letter.",
+   "introduction": "Hold a marked stick upright in a bucket or box: \"One quarter of this pole is in the mud, one third is in the water, and 5 parts look out. How long is the whole pole?\" Let students try to answer by looking at the parts. \"On a real river we cannot see the lower parts. Then only an equation can help.\"",
+   "presentation": "Step 1: Parts of a whole. Draw Figure 1.\nExample 1: a quarter of a pole is in the mud, a third is in the water, and 5 m are above the water. How long is the pole?\nLet its length be x metres.\nx/4 + x/3 + 5 = x\nMultiply by 12: 3x + 4x + 60 = 12x\n60 = 5x\nx = 12\nThe pole is 12 m long. Test: 3 m + 4 m + 5 m = 12 m.\nThe key idea: all parts together make the whole.\n\nStep 2: Numbers. Example 2: one third of a number is 4 more than one quarter of it. Find the number.\nx/3 = x/4 + 4\nMultiply by 12: 4x = 3x + 48\nx = 48. Test: 16 and 12.\nAsk: \"On which side must the 4 stand?\" (On the side of the smaller part, so that both sides are equal.)\n\nStep 3: The unknown below the line. Multiply by the unknown to bring it up.\nExample 3: 18/x = 3/2\nMultiply crosswise: 36 = 3x\nx = 12\nExample 4: 6/x + 3/2 = 3\n6/x = 3/2\n12 = 3x\nx = 4. Check: 6/4 + 3/2 = 1.5 + 1.5 = 3.\nThe unknown in a denominator can never be 0.\nEnd of the first period.\n\nStep 4: Journeys. Time = distance ÷ speed.\nExample 5: Laraba walks to the farm at 4 km/h and comes back on the same road at 6 km/h. She walks for 2 1/2 hours altogether. How far is the farm?\nLet the distance be d km. Time there d/4, time back d/6.\nd/4 + d/6 = 5/2\nMultiply by 12: 3d + 2d = 30\nd = 6\nThe farm is 6 km away. Test: 6/4 + 6/6 = 1.5 + 1 = 2.5 hours.\nCommon mistake: using the average speed 5 km/h. She walks longer at the slow speed, so the average is less than 5.\n\nStep 5: A fraction as the unknown. Example 6: the top of a fraction is 3 less than the bottom. If 1 is added to both, the fraction becomes 2/3. Find the fraction.\nBottom x, top x - 3.\n(x - 2)/(x + 1) = 2/3\n3(x - 2) = 2(x + 1)\n3x - 6 = 2x + 2\nx = 8\nThe fraction is 5/8. Test: 6/9 = 2/3.\n\nStep 6: Equation market. Each group writes the equation, not the solution, for two slips: \"Half of a sum of money and ₦200 make three quarters of it\" (x/2 + 200 = 3x/4, x = 800); \"₦6,000 shared equally among some workers gives ₦750 for each\" (6,000/n = 750, n = 8). Then groups solve them.\n\nBoard summary:\nLet the whole be x. All parts together make the whole.\nPole: x/4 + x/3 + 5 = x\n3x + 4x + 60 = 12x\nx = 12 m\nUnknown below the line: multiply by it, or crosswise.\n18/x = 3/2\n36 = 3x\nx = 12\nJourney: time = distance/speed\nd/4 + d/6 = 5/2\n3d + 2d = 30\nd = 6 km\nThe unknown below the line can never be 0.\nWrite what the letter stands for and test every answer in the story.",
+   "evaluation": "1. Solve 20/x = 5.\n2. Solve 9/x = 3/4.\n3. Two fifths of a number is 14. Find the number.\n4. A tank is 1/3 full. When 60 litres are added it is 1/2 full. How much does it hold?\n5. One half of a class are girls from town, one third are boys from town, and 7 students come from villages. How many students are there?\n6. A man drives to a town at 60 km/h and back at 40 km/h in 5 hours altogether. How far is the town?\nAnswers:\n1. x = 4\n2. x = 12\n3. 35\n4. x/3 + 60 = x/2, 360 litres\n5. x/2 + x/3 + 7 = x, 42 students\n6. d/60 + d/40 = 5, 2d + 3d = 600, 120 km",
+   "conclusion": "Put the marked stick in the bucket again and let the class count: 3 parts mud, 4 parts water, 5 parts air, 12 in all. Ask one student to say how the picture and the equation belong together.",
+   "assignment": "1. Solve: (a) 15/x = 5/3 (b) 8/x + 1 = 5 (c) 12/(x + 1) = 3.\n2. The difference between half of a number and two sevenths of it is 9. Find the number.\n3. Ladi spent 1/4 of her money on food and 2/5 on cloth. She has ₦2,800 left. How much had she at first?\n4. The bottom of a fraction is 5 more than the top. If 2 is taken away from both, the fraction becomes 1/2. Find it.\nAnswers:\n1. (a) 9 (b) 2 (c) 3\n2. x/2 - 2x/7 = 9, 3x = 126, x = 42\n3. 7/20 of the money is ₦2,800: ₦8,000\n4. (x - 2)/(x + 3) = 1/2, x = 7, the fraction is 7/12.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "The pole in the river",
+     "alt": "An upright pole of length x. The lowest quarter is in the mud, a third is in the water and 5 m are above the water."
+    }
+   ]
+  },
+  {
+   "id": "j3-maths-2-03",
+   "term": 2,
+   "week": 3,
+   "topic": "Formulas",
+   "subtopic": "Substitution and change of subject",
+   "minutes": 80,
+   "covers": [],
+   "objectives": "By the end of the lesson, students should be able to:\n1. substitute numbers into a formula\n2. explain what the subject of a formula is\n3. change the subject of a formula in one or two steps\n4. use a changed formula in a problem",
+   "materials": "Cards with operations (+ 32, × 9, ÷ 5) and their opposites, a chart of known formulas",
+   "previous_knowledge": "Students can solve equations with fractions and know formulas for area, simple interest and speed.",
+   "introduction": "Think-of-a-number: \"Double your number and add 6. Tell me the result and I tell you your number.\" A student says 20. \"It was 7!\" Let the class discover the way back: subtract 6, then divide by 2. \"I turned the formula round. Today you learn to do this with any formula.\"",
+   "presentation": "Step 1: Formula and subject. A formula is a rule written with letters. In A = lb the letter A stands alone on one side: it is the subject. The others are given, A is found.\nExample 1: v = u + at. Find v if u = 5, a = 3 and t = 4.\nv = 5 + 3 × 4 = 17\nExample 2: temperature in degrees Fahrenheit: F = 9C/5 + 32. For C = 25:\nF = 9 × 25/5 + 32 = 45 + 32 = 77\n\nStep 2: The way back. Draw Figure 1. Forwards: C is multiplied by 9, divided by 5, then 32 is added. Backwards, with opposite operations in the opposite order: subtract 32, multiply by 5, divide by 9.\nC = 5(F - 32)/9\nTest with F = 77: 5 × 45/9 = 25. Correct.\nCompare with dressing: socks first, then shoes. To undress, shoes first, then socks.\n\nStep 3: Changing the subject like an equation. Treat the wanted letter as the unknown and all other letters as numbers. Beside each line write what you do.\nExample 3: make t the subject of v = u + at.\nSubtract u: v - u = at\nDivide by a: t = (v - u)/a\nExample 4: make h the subject of A = 1/2 × bh.\nMultiply by 2: 2A = bh\nDivide by b: h = 2A/b\nCommon mistake: writing h = A/(2b), because two steps were done at once in the head. One line, one operation.\nEnd of the first period.\n\nStep 4: Brackets, fractions and squares.\nExample 5: P = 2(l + b); make l the subject.\nDivide by 2: P/2 = l + b\nSubtract b: l = P/2 - b\nExample 6: I = PRT/100; make R the subject.\n100I = PRT\nR = 100I/(PT)\nExample 7: V = πr²h; make r the subject.\nV/(πh) = r²\nr = √(V/(πh))\nA square is undone by a square root, at the very end.\n\nStep 5: Using it. Example 8: a rectangle has a perimeter of 46 cm and a breadth of 8 cm. Find its length.\nl = 46/2 - 8 = 23 - 8 = 15 cm\nExample 9: the interest on ₦60,000 in 3 years is ₦10,800. Find the rate.\nR = 100 × 10,800/(60,000 × 3) = 6\nThe rate is 6% per annum.\n\nStep 6: Partner work. One student writes a formula with three letters, for example y = mx + c, and chooses a letter. The other makes it the subject (x = (y - c)/m). Both test it with small numbers: m = 2, x = 5, c = 3 gives y = 13, and (13 - 3)/2 = 5.\n\nBoard summary:\nA formula is a rule written with letters. The subject stands alone on one side.\nChanging the subject: use opposite operations in the opposite order, one in each line.\nv = u + at\nv - u = at\nt = (v - u)/a\nA = 1/2 × bh gives h = 2A/b\nP = 2(l + b) gives l = P/2 - b\nI = PRT/100 gives R = 100I/(PT)\nV = πr²h gives r = √(V/(πh))\nF = 9C/5 + 32 gives C = 5(F - 32)/9\nTest the new formula with numbers.",
+   "evaluation": "1. Find y = 3x² - 4 for x = 5.\n2. Name the subject of s = d/t.\n3. Make x the subject of y = x + 7.\n4. Make d the subject of s = d/t.\n5. Make b the subject of a = 4b - c.\n6. Use C = 5(F - 32)/9 to change 104 degrees Fahrenheit to degrees Celsius.\nAnswers:\n1. 71\n2. s\n3. x = y - 7\n4. d = st\n5. b = (a + c)/4\n6. 5 × 72/9 = 40",
+   "conclusion": "Repeat the number trick with a new rule given by a student, for example \"multiply by 3 and take away 5\", and let the class write the way back as a formula: n = (r + 5)/3.",
+   "assignment": "1. Find A = (a + b)h/2 for a = 7, b = 11 and h = 6.\n2. Make the letter in brackets the subject: (a) C = 2πr (r) (b) y = mx + c (c) (c) T = (p + q)/3 (p) (d) A = s² (s).\n3. Make h the subject of A = (a + b)h/2 and find h for A = 60, a = 9, b = 15.\n4. A taxi costs F = 500 + 200k naira for k kilometres. Make k the subject and find how far one can ride for ₦2,900.\nAnswers:\n1. 54\n2. (a) r = C/(2π) (b) c = y - mx (c) p = 3T - q (d) s = √A\n3. h = 2A/(a + b) = 120/24 = 5\n4. k = (F - 500)/200 = 12 km",
+   "figures": [
+    {
+     "n": 1,
+     "title": "The way to F and the way back to C",
+     "alt": "Above: C, times 9, divided by 5, plus 32 gives F. Below, from right to left: F, minus 32, times 5, divided by 9 gives C."
+    }
+   ]
+  },
+  {
+   "id": "j3-maths-2-04",
+   "term": 2,
+   "week": 4,
+   "topic": "Simultaneous Linear Equations",
+   "subtopic": "Solving by graph",
+   "minutes": 80,
+   "covers": [
+    "Simultaneous linear equations"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. explain what simultaneous equations are\n2. draw the graphs of two linear equations on the same axes\n3. read the solution from the point where the lines meet\n4. recognise a pair of equations that has no solution",
+   "materials": "Graph or squared paper, long rulers, pencils of two colours",
+   "previous_knowledge": "Students can make a table of values and draw the graph of a linear equation.",
+   "introduction": "Write x + y = 5 and ask for pairs that fit. The list grows: 1 and 4, 2 and 3, 0 and 5, 6 and -1. \"One equation with two unknowns has more answers than we can write.\" Now add: \"And the second number is 1 less than twice the first.\" Only one pair survives. \"Which?\" (2 and 3.)",
+   "presentation": "Step 1: Two conditions at the same time. Simultaneous means happening at the same time. Two equations with the same two unknowns are simultaneous if we look for the pair of numbers that fits both.\nx + y = 5\ny = 2x - 1\nThe pair x = 2, y = 3 fits: 2 + 3 = 5 and 2 × 2 - 1 = 3.\n\nStep 2: Tables. Every line is the picture of all pairs that fit one equation.\nFor x + y = 5 write y = 5 - x:\nx: 0 | 2 | 4\ny: 5 | 3 | 1\nFor y = 2x - 1:\nx: 0 | 2 | 3\ny: -1 | 3 | 5\nThree points for each line are enough; the third is the check.\n\nStep 3: Draw both lines on the same axes. Compare with Figure 1. The only point on both lines is their meeting point (2, 3). So x = 2 and y = 3.\nRules: use the same scale all the time, draw thin lines right across the paper, write the equation on each line, and write the answer as x = ..., y = ...\nAlways test the answer in both equations.\nEnd of the first period.\n\nStep 4: Class work. Example 2: solve y = x + 3 and x + y = 1 by graph.\ny = x + 3: x = -3, 0, 2 gives y = 0, 3, 5\ny = 1 - x: x = -2, 0, 3 gives y = 3, 1, -2\nThe lines meet at (-1, 2).\nTest: -1 + 3 = 2 and -1 + 2 = 1.\nCommon mistake: reading the coordinates in the wrong order. First x (left or right), then y.\nIf the meeting point is not on a corner of the squares, we read it to one decimal place. The answer from a graph is then approximate. Next week we shall find exact answers with algebra.\n\nStep 5: When there is no answer. Draw y = x + 2 and y = x - 1 on one pair of axes (Figure 2). For every x the first line is 3 higher than the second. The lines are parallel and never meet: there is no solution.\nAsk: \"What about y = x + 2 and 2y = 2x + 4?\" (Both are the same line. Every point of it is a solution.)\n\nStep 6: From life. Example 3: we count in hundreds of naira. Phone plan A costs 1 to start and 1 for each hour: y = x + 1. Plan B has no starting fee but costs 2 for each hour: y = 2x. Draw both for x from 0 to 3. They meet at (1, 2): for 1 hour both cost ₦200. For more than an hour plan A is cheaper.\n\nBoard summary:\nSimultaneous equations: two equations that must be true for the same x and y.\nSolving by graph: make a table for each equation, draw both lines on the same axes, read the point where they meet, test it in both equations.\nx + y = 5: (0, 5), (2, 3), (4, 1)\ny = 2x - 1: (0, -1), (2, 3), (3, 5)\nMeeting point (2, 3): x = 2, y = 3\ny = x + 3 and x + y = 1 meet at (-1, 2).\nParallel lines never meet: no solution, for example y = x + 2 and y = x - 1.",
+   "evaluation": "1. What does \"simultaneous\" mean?\n2. Which pair solves x + y = 7 and x - y = 1: (5, 2), (4, 3) or (3, 4)?\n3. Complete for y = 4 - x: x = 0, 1, 4.\n4. Two lines meet at (3, -2). Write the solution.\n5. Do y = 3x + 1 and y = 3x - 4 have a solution? Give a reason.\n6. Solve by graph: y = x + 1 and x + y = 5.\nAnswers:\n1. Happening (being true) at the same time\n2. (4, 3)\n3. y = 4, 3, 0\n4. x = 3, y = -2\n5. No, the lines are parallel.\n6. x = 2, y = 3",
+   "conclusion": "Let two students stretch two strings over the axes on the board and move them so that they meet at a point the class calls, for example (1, 4), and then so that they never meet.",
+   "assignment": "1. Solve by graph: y = 2x and x + y = 6.\n2. Solve by graph: y = x - 2 and y = 4 - x.\n3. Solve by graph: x + y = 3 and y = 2x + 6.\n4. Test without a graph whether (4, 1) solves both 2x + y = 9 and x - 3y = 1.\nAnswers:\n1. x = 2, y = 4\n2. x = 3, y = 1\n3. x = -1, y = 4\n4. 8 + 1 = 9 and 4 - 3 = 1: yes",
+   "figures": [
+    {
+     "n": 1,
+     "title": "x + y = 5 and y = 2x − 1",
+     "alt": "Two straight lines on one pair of axes. The falling line x + y = 5 and the rising line y = 2x − 1 meet at the point (2, 3)."
+    },
+    {
+     "n": 2,
+     "title": "Parallel lines: no solution",
+     "alt": "The lines y = x + 2 and y = x − 1 rise side by side at the same distance and never meet."
+    }
+   ]
+  },
+  {
+   "id": "j3-maths-2-05",
+   "term": 2,
+   "week": 5,
+   "topic": "Simultaneous Linear Equations",
+   "subtopic": "Elimination and substitution",
+   "minutes": 80,
+   "covers": [
+    "Simultaneous linear equations"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. solve simultaneous equations by elimination\n2. multiply an equation to make coefficients equal\n3. solve simultaneous equations by substitution\n4. choose the shorter method and check the solution",
+   "materials": "Coloured chalk, slips with pairs of equations, envelopes marked x and y",
+   "previous_knowledge": "Students can solve simultaneous equations by graph and can work with negative terms.",
+   "introduction": "Market talk: \"2 mangoes and 1 orange cost ₦500. 2 mangoes and 3 oranges cost ₦900.\" Ask: \"Why is the second basket ₦400 dearer?\" (It has 2 more oranges.) \"So what does one orange cost?\" (₦200, and a mango ₦150.) \"You have just eliminated the mangoes.\" Eliminate means remove.",
+   "presentation": "Step 1: Elimination by subtracting. The same term stands in both equations.\nExample 1:\n4x + 3y = 17 (1)\n4x + y = 11 (2)\nSubtract (2) from (1): 2y = 6, so y = 3\nPut y = 3 into (2): 4x + 3 = 11, so x = 2\nCheck in (1): 8 + 9 = 17.\nNumber the equations and say in every line what you do with them.\n\nStep 2: Elimination by adding. If the equal terms have different signs, add.\nExample 2:\n3x + 2y = 19 (1)\n5x - 2y = 5 (2)\nAdd: 8x = 24, so x = 3\nPut into (1): 9 + 2y = 19, so y = 5\nCheck in (2): 15 - 10 = 5.\nMemory help: same signs, subtract; different signs, add.\n\nStep 3: Make the terms equal first. Example 3:\n2x + 3y = 12 (1)\n5x - y = 13 (2)\nMultiply (2) by 3: 15x - 3y = 39 (3)\nAdd (1) and (3): 17x = 51, so x = 3\nPut into (2): 15 - y = 13, so y = 2\nCommon mistake: multiplying only the left side. The 13 must become 39.\nExample 4: 3x + 4y = 10 (1) and 2x + 5y = 9 (2). Both must be multiplied.\n(1) × 2: 6x + 8y = 20\n(2) × 3: 6x + 15y = 27\nSubtract the first line from the second: 7y = 7, y = 1\nThen 3x + 4 = 10, x = 2\nEnd of the first period.\n\nStep 4: Substitution. If one letter already stands alone, put its value into the other equation. Show it with envelopes: the envelope y contains 2x - 3.\nExample 5: y = 2x - 3 (1) and 3x + 2y = 22 (2)\n3x + 2(2x - 3) = 22\n3x + 4x - 6 = 22\n7x = 28\nx = 4\ny = 2 × 4 - 3 = 5\nCheck in (2): 12 + 10 = 22.\nThe brackets are important: both 2x and -3 are multiplied by 2.\n\nStep 5: Which method? Decide with hands: left hand elimination, right hand substitution.\nx + 2y = 8 and x - 2y = 4 (elimination; add: x = 6, y = 1)\nx = 3y and 2x + y = 14 (substitution: 7y = 14, y = 2, x = 6)\nBoth methods always give the same answer. The better method is the one with less work.\n\nBoard summary:\nElimination: remove one letter.\nSame signs: subtract. Different signs: add.\n3x + 2y = 19 (1)\n5x - 2y = 5 (2)\n(1) + (2): 8x = 24, x = 3; then y = 5\nIf no terms are equal, multiply first:\n2x + 3y = 12 (1)\n5x - y = 13 (2)\n(2) × 3: 15x - 3y = 39 (3)\n(1) + (3): 17x = 51, x = 3, y = 2\nSubstitution: put the value of one letter into the other equation, with brackets.\ny = 2x - 3 and 3x + 2y = 22\n3x + 2(2x - 3) = 22\nx = 4, y = 5\nCheck in both equations.",
+   "evaluation": "Solve:\n1. x + y = 12, x - y = 4\n2. 5x + 2y = 16, 3x + 2y = 12\n3. 2x + y = 7, 3x - 2y = 7\n4. y = x + 1, 2x + 3y = 18\n5. 2x + 3y = 13, 3x + 2y = 12\nAnswers:\n1. x = 8, y = 4\n2. x = 2, y = 3\n3. x = 3, y = 1\n4. x = 3, y = 4\n5. x = 2, y = 3",
+   "conclusion": "Return to the mangoes and oranges and let one student write the two equations (2m + r = 500, 2m + 3r = 900) and say which letter was eliminated and how.",
+   "assignment": "Solve and check:\n1. 3a + b = 11, a - b = 1\n2. 4x - 3y = 1, 4x + y = 13\n3. 2p + 5q = 16, 3p - q = 7\n4. x = 2y - 1, 3x + 4y = 27\n5. 5x + 3y = 1, 2x + 4y = -8\nAnswers:\n1. a = 3, b = 2\n2. x = 2.5, y = 3 (subtract: 4y = 12)\n3. p = 3, q = 2\n4. x = 5, y = 3\n5. x = 2, y = -3"
+  },
+  {
+   "id": "j3-maths-2-06",
+   "term": 2,
+   "week": 6,
+   "topic": "Simultaneous Linear Equations",
+   "subtopic": "Word problems with two unknowns",
+   "minutes": 80,
+   "covers": [
+    "Simultaneous linear equations"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. choose two letters for two unknown quantities\n2. write two equations from a word problem\n3. solve them and answer in words\n4. check the answer against both sentences of the story",
+   "materials": "Two receipts written by the teacher, real or drawn exercise books and pens, slips with problems",
+   "previous_knowledge": "Students can solve simultaneous equations by elimination and by substitution.",
+   "introduction": "Show two receipts with the single prices torn off. Receipt 1: 2 exercise books and 3 pens, total ₦1,050. Receipt 2: 4 exercise books and 1 pen, total ₦1,350. \"The shopkeeper has forgotten the prices. Can the two totals give them back?\" Ask why one receipt alone would not be enough. (Many prices would fit.)",
+   "presentation": "Step 1: Prices. Draw Figure 1 and write one equation for each receipt.\nExample 1: let an exercise book cost ₦b and a pen ₦p.\n2b + 3p = 1,050 (1)\n4b + p = 1,350 (2)\n(2) × 3: 12b + 3p = 4,050 (3)\n(3) - (1): 10b = 3,000, so b = 300\nFrom (2): p = 1,350 - 1,200 = 150\nAn exercise book costs ₦300 and a pen ₦150.\nTest in the story: 600 + 450 = 1,050 and 1,200 + 150 = 1,350.\nSay clearly: \"b is the price of a book, not the book.\"\n\nStep 2: A plan. Two unknowns need two sentences. Look for the two facts in the text and underline each in its own colour. One often tells about numbers, the other about money.\nExample 2: 200 people came to a school play. Adults paid ₦500, children ₦200. The school received ₦70,000. How many adults and how many children came?\na + c = 200 (1)\n500a + 200c = 70,000 (2)\n(1) × 200: 200a + 200c = 40,000 (3)\n(2) - (3): 300a = 30,000, so a = 100 and c = 100\n100 adults and 100 children. Test: 50,000 + 20,000 = 70,000.\nEnd of the first period.\n\nStep 3: Ages. Example 3: a father is now four times as old as his son. In 5 years he will be three times as old. How old are they?\nFather f, son s.\nf = 4s (1)\nf + 5 = 3(s + 5) (2)\nSubstitute: 4s + 5 = 3s + 15\ns = 10, f = 40\nTest: in 5 years 45 and 15, and 3 × 15 = 45.\n\nStep 4: Digits. A two-digit number with the digits t and u has the value 10t + u. For 36: 10 × 3 + 6.\nExample 4: the digits of a two-digit number add up to 9. If the digits change places, the number becomes 27 larger. Find it.\nt + u = 9 (1)\n10u + t = 10t + u + 27, so 9u - 9t = 27 and u - t = 3 (2)\nAdd (1) and (2): 2u = 12, u = 6, t = 3\nThe number is 36. Test: 63 - 36 = 27.\nCommon mistake: writing tu for the number. In algebra tu means t × u.\n\nStep 5: Group work. Each group takes a slip, writes the two equations and gives them to another group to solve.\nSlip A: the sum of two numbers is 31 and their difference is 7 (19 and 12).\nSlip B: the perimeter of a rectangle is 38 cm and it is 5 cm longer than it is wide (12 cm and 7 cm).\nSlip C: 3 bags of maize and 2 bags of beans weigh 190 kg; 1 bag of maize and 2 bags of beans weigh 90 kg (maize 50 kg, beans 20 kg).\n\nBoard summary:\n1. Name the two unknowns with letters and say what they stand for.\n2. Find two facts and write two equations.\n3. Solve. 4. Answer in words. 5. Test in the story.\n2b + 3p = 1,050 and 4b + p = 1,350\nb = 300, p = 150\nPeople and money: a + c = 200 and 500a + 200c = 70,000\na = 100, c = 100\nAges: f = 4s and f + 5 = 3(s + 5)\ns = 10, f = 40\nTwo-digit number: 10t + u",
+   "evaluation": "1. Write two equations: \"The sum of two numbers is 20. One is 6 more than the other.\"\n2. Solve number 1.\n3. 3 oranges and 2 mangoes cost ₦700; 1 orange and 2 mangoes cost ₦500. Find the price of each.\n4. A box has 25 notes of ₦100 and ₦200 with a total value of ₦4,000. How many of each are there?\n5. A mother is 25 years older than her daughter. Together they are 47. How old are they?\nAnswers:\n1. x + y = 20, x - y = 6 (or x = y + 6)\n2. 13 and 7\n3. Orange ₦100, mango ₦200\n4. x + y = 25, 100x + 200y = 4,000: 10 notes of ₦100 and 15 of ₦200\n5. 36 and 11",
+   "conclusion": "Ask: \"How many equations would we need for three unknown prices?\" (Three.) Let students name the moment in the work at which most of them were unsure, and repeat the plan at that point.",
+   "assignment": "1. The sum of two numbers is 54 and their difference is 16. Find them.\n2. 5 tins of milk and 2 packets of sugar cost ₦4,700; 3 tins of milk and 4 packets of sugar cost ₦4,500. Find the price of a tin and of a packet.\n3. A farmer has goats and chickens. He counts 30 heads and 84 legs. How many goats and how many chickens has he?\n4. Four years ago Ada was three times as old as Obi. Now their ages add up to 32. How old are they now?\nAnswers:\n1. 35 and 19\n2. Tin ₦700, packet ₦600\n3. g + c = 30, 4g + 2c = 84: 12 goats and 18 chickens\n4. Ages 4 years ago add up to 24: 18 and 6; now Ada 22, Obi 10",
+   "figures": [
+    {
+     "n": 1,
+     "title": "The two receipts",
+     "alt": "Line 1: two exercise books and three pens cost 1,050 naira. Line 2: four exercise books and one pen cost 1,350 naira."
+    }
+   ]
+  },
+  {
+   "id": "j3-maths-2-07",
+   "term": 2,
+   "week": 7,
+   "topic": "Similar Shapes",
+   "subtopic": "Equal angles, equal ratio of sides, scale factor",
+   "minutes": 80,
+   "covers": [
+    "Similar Shapes"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. say when two shapes are similar\n2. test two polygons for similarity\n3. find the scale factor and missing sides\n4. enlarge a simple shape with a given scale factor",
+   "materials": "Squared paper, two photographs or drawings of the same object in different sizes, paper rectangles, rulers",
+   "previous_knowledge": "Students can work with ratios and with scale drawings.",
+   "introduction": "Hold up three drawings of the same house: small, large, and one that is only stretched sideways. \"Which two belong to the same house?\" The class chooses the first two. \"Why not the third? It also has a door and a roof.\" Because its shape has changed, not only its size.",
+   "presentation": "Step 1: What similar means. In daily life \"similar\" means a little alike. In mathematics it means: the same shape, but perhaps another size. Two shapes are similar if\ntheir corresponding angles are equal, and\nthe ratios of their corresponding sides are all equal.\nThis ratio is the scale factor.\n\nStep 2: Testing. Draw Figure 1.\nRectangle A: 4 cm by 3 cm. Rectangle B: 8 cm by 6 cm. Rectangle C: 8 cm by 4 cm.\nA and B: 8/4 = 2 and 6/3 = 2. Equal ratios and right angles: similar, scale factor 2.\nA and C: 8/4 = 2, but 4/3 is not 2. Not similar.\nBoth conditions are needed. A square of side 5 cm and a rhombus of side 5 cm have equal ratios but different angles. A square and a long rectangle have equal angles but different ratios. Neither pair is similar.\nAsk: \"Are all squares similar?\" (Yes.) \"All circles?\" (Yes.) \"All rectangles?\" (No.)\n\nStep 3: Missing sides. Example 1: a photograph 10 cm wide and 15 cm high is enlarged to a width of 12 cm. How high does it become?\nScale factor = new length/old length = 12/10 = 1.2\nHeight = 15 × 1.2 = 18 cm\nExample 2: two similar triangles have the sides 6 cm, 8 cm, 9 cm and 9 cm, 12 cm, x (in the same order).\nScale factor = 9/6 = 1.5; check 12/8 = 1.5\nx = 9 × 1.5 = 13.5 cm\nCommon mistake: adding instead of multiplying (6 + 3 = 9, so 9 + 3 = 12). Adding the same length to every side changes the shape.\nEnd of the first period.\n\nStep 4: Enlarging a shape. On squared paper students draw the triangle P(1, 1), Q(3, 1), R(1, 2). Multiply every coordinate by 2: P'(2, 2), Q'(6, 2), R'(2, 4). Draw Figure 2. The lines from the origin O through P, Q and R go through P', Q' and R'. O is the centre of enlargement.\nMeasure: PQ = 2 units, P'Q' = 4 units. All sides are twice as long, all angles are the same.\nA scale factor between 0 and 1, such as 1/2, makes the shape smaller.\n\nStep 5: Writing it down. The order of the letters shows which corners belong together. If triangle ABC is similar to triangle PQR, then A belongs to P, B to Q and C to R, so\nAB/PQ = BC/QR = AC/PR\nPractice: ABC is similar to PQR, AB = 5 cm, BC = 7 cm, PQ = 15 cm. Find QR. (Factor 3; 21 cm.)\n\nStep 6: Hunt. Groups measure exercise books, tables, windows or tins and look for two similar rectangles. They must prove it with ratios.\n\nBoard summary:\nSimilar shapes have the same shape. Corresponding angles are equal and corresponding sides have the same ratio.\nScale factor = new length/old length\n4 × 3 and 8 × 6: 8/4 = 6/3 = 2, similar\n4 × 3 and 8 × 4: 8/4 is not equal to 4/3, not similar\nAll squares are similar. All circles are similar.\nMissing side = old side × scale factor: 15 × 1.2 = 18 cm\nFactor greater than 1: larger. Factor between 0 and 1: smaller.\nABC similar to PQR: AB/PQ = BC/QR = AC/PR",
+   "evaluation": "1. Which two conditions must similar polygons meet?\n2. Are rectangles of 6 cm by 4 cm and 9 cm by 6 cm similar?\n3. Are rectangles of 5 cm by 3 cm and 10 cm by 5 cm similar?\n4. Two similar triangles have corresponding sides of 4 cm and 10 cm. Find the scale factor.\n5. In number 4 another side of the small triangle is 6 cm. Find the corresponding side.\n6. A flag of 90 cm by 60 cm is drawn 12 cm long. How wide is the drawing?\nAnswers:\n1. Equal corresponding angles and equal ratios of corresponding sides\n2. Yes, both ratios are 1.5.\n3. No, 2 and 5/3\n4. 2.5\n5. 15 cm\n6. 8 cm",
+   "conclusion": "Look at the three houses again. Let a student say in the new language why the third is different. (Its angles in the roof and its ratios of height and width have changed.)",
+   "assignment": "1. A rectangle is 7 cm by 4 cm. Give the sides of two rectangles that are similar to it.\n2. Triangles ABC and DEF are similar. AB = 8 cm, BC = 10 cm, AC = 12 cm and DE = 6 cm. Find EF and DF.\n3. Draw the shape with corners (1, 1), (3, 1), (3, 2), (1, 2) and enlarge it from the origin with the scale factor 3. Write the new corners.\n4. Explain with numbers why a picture of 10 cm by 15 cm cannot be enlarged to exactly 20 cm by 25 cm without cutting.\nAnswers:\n1. For example 14 cm by 8 cm and 3.5 cm by 2 cm\n2. Factor 3/4: EF = 7.5 cm, DF = 9 cm\n3. (3, 3), (9, 3), (9, 6), (3, 6)\n4. 20/10 = 2 but 25/15 = 1.67; the ratios differ.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Which rectangles are similar?",
+     "alt": "Rectangle A is 4 cm by 3 cm, B is 8 cm by 6 cm and C is 8 cm by 4 cm. A and B are similar, C is not similar to A."
+    },
+    {
+     "n": 2,
+     "title": "Enlargement from O with the scale factor 2",
+     "alt": "Triangle PQR with the corners (1, 1), (3, 1), (1, 2) and the enlarged triangle with the corners (2, 2), (6, 2), (2, 4). Broken lines from the origin run through corresponding corners."
+    }
+   ]
+  },
+  {
+   "id": "j3-maths-2-08",
+   "term": 2,
+   "week": 8,
+   "topic": "Similar Shapes",
+   "subtopic": "Similar triangles: finding lengths and heights",
+   "minutes": 80,
+   "covers": [
+    "Similar Shapes"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. show that two triangles are similar with their angles\n2. find lengths in a triangle cut by a line parallel to one side\n3. find lengths when two lines cross between parallel lines\n4. measure a height with the help of shadows",
+   "materials": "A straight stick of 1 m, measuring tape or knotted string, protractors, squared paper",
+   "previous_knowledge": "Students know when shapes are similar and know the angles between parallel lines.",
+   "introduction": "Ask: \"The mast of the school flag is too high to climb. Who can measure it with a one-metre stick and the sun?\" Collect ideas. A student may say: \"Compare the shadows.\" Let the class guess the height of the mast and write the guesses on the board. They will be tested outside.",
+   "presentation": "Step 1: Two angles are enough. For triangles, equal angles alone make similarity sure. And if two angles are equal, the third must be equal too, because the sum is 180°. Let half of the class draw a triangle with 50° and 60° on a base of 4 cm and the other half on a base of 6 cm. Measure the other sides and divide: every ratio is about 1.5.\n\nStep 2: A line parallel to one side. Draw Figure 1. DE is parallel to BC.\nAngle A belongs to both triangles. Angle ADE = angle ABC (corresponding angles). So triangle ADE is similar to triangle ABC.\nExample 1: AD = 4 cm, DB = 2 cm, DE = 6 cm, AE = 5 cm. Find BC and AC.\nAB = 4 + 2 = 6 cm\nScale factor = AB/AD = 6/4 = 1.5\nBC = 6 × 1.5 = 9 cm\nAC = 5 × 1.5 = 7.5 cm, so EC = 2.5 cm\nCommon mistake: using DB in place of AB (2/4). The large triangle has the side AB.\nEnd of the first period.\n\nStep 3: Crossing lines. Draw Figure 2. AB is parallel to CD, and AD and BC cross at O.\nAngle OAB = angle ODC and angle OBA = angle OCD (alternate angles). The triangles OAB and ODC are similar: A belongs to D, B belongs to C.\nExample 2: AB = 6 cm, CD = 9 cm, OA = 4 cm, OB = 5 cm.\nFactor = CD/AB = 9/6 = 1.5\nOD = 4 × 1.5 = 6 cm\nOC = 5 × 1.5 = 7.5 cm\n\nStep 4: Shadows. At the same time the sun's rays reach the stick and the tree at the same angle, and both stand upright. The two triangles are similar (Figure 3).\nExample 3: a stick of 1.5 m has a shadow of 2 m. At the same moment a tree has a shadow of 12 m. How high is the tree?\nFactor = 12/2 = 6\nHeight = 1.5 × 6 = 9 m\n\nStep 5: Outside. Groups measure the shadow of the stick and of the mast within a few minutes and calculate the height.\nAsk: \"Why within a few minutes?\" (The sun moves and the shadows change.)\nSafety: do not look into the sun and stay away from the road. If there is no sun, use the numbers: stick 1 m, shadow 0.8 m, shadow of the mast 5.6 m. (Factor 7, height 7 m.)\nCompare with the guesses on the board.\n\nBoard summary:\nTwo triangles are similar if two angles of one are equal to two angles of the other.\nDE parallel to BC: triangle ADE is similar to triangle ABC.\nAD/AB = AE/AC = DE/BC\nAD = 4, DB = 2, DE = 6: factor 6/4 = 1.5; BC = 9 cm\nTwo lines that cross between parallel lines make similar triangles (alternate angles).\nShadows at the same time: height of tree/height of stick = shadow of tree/shadow of stick\nStick 1.5 m, shadow 2 m; tree shadow 12 m: factor 6, height 9 m",
+   "evaluation": "1. Triangle 1 has the angles 40° and 75°. Triangle 2 has 75° and 65°. Are they similar?\n2. In Figure 1 let AD = 3 cm, DB = 6 cm and DE = 4 cm. Find BC.\n3. In Figure 2 let AB = 5 cm, CD = 10 cm and OA = 3 cm. Find OD.\n4. A pole of 2 m has a shadow of 1.6 m. A house has a shadow of 4.8 m at the same time. How high is the house?\n5. Why must both shadows be measured at the same time?\nAnswers:\n1. Yes, the third angle of triangle 1 is 65°.\n2. Factor 9/3 = 3, BC = 12 cm\n3. Factor 2, OD = 6 cm\n4. Factor 3, 6 m\n5. The angle of the sun's rays changes during the day.",
+   "conclusion": "Announce the best guess of the mast. Let one student explain the method to somebody who was absent, using only the words \"stick\", \"shadow\", \"same angle\" and \"times\".",
+   "assignment": "1. In triangle ABC a line DE parallel to BC meets AB at D and AC at E. AD = 5 cm, AB = 8 cm, BC = 12 cm. Find DE.\n2. A child 1.2 m tall stands 3 m from the foot of a lamp post, and the end of her shadow is 5 m from the foot of the post. How high is the lamp?\n3. Two triangles have the angles 90° and 35° each. Their longest sides are 10 cm and 25 cm. A short side of the smaller one is 5.7 cm. Find the corresponding side of the larger one.\n4. Measure the height of a tree or house near your home with a stick and shadows. Write all measurements.\nAnswers:\n1. 12 × 5/8 = 7.5 cm\n2. Her shadow is 2 m long; factor 5/2; height 3 m\n3. 5.7 × 2.5 = 14.25 cm\n4. Check that both shadows were measured at the same time.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "DE is parallel to BC",
+     "alt": "Triangle ABC with D on AB and E on AC. AD is 4 cm, DB 2 cm, AE 5 cm and DE 6 cm. BC and EC are asked."
+    },
+    {
+     "n": 2,
+     "title": "Two lines cross between parallel lines",
+     "alt": "AB, 6 cm, is parallel to CD, 9 cm. The lines AD and BC cross at O. OA is 4 cm and OB is 5 cm. OC and OD are asked."
+    },
+    {
+     "n": 3,
+     "title": "Shadows of a tree and a stick",
+     "alt": "A tree with a shadow of 12 m and an upright stick of 1.5 m with a shadow of 2 m. The rays of the sun, broken lines, make the same angle with the ground."
+    }
+   ]
+  },
+  {
+   "id": "j3-maths-2-09",
+   "term": 2,
+   "week": 9,
+   "topic": "Similar Shapes",
+   "subtopic": "Areas and volumes of similar shapes",
+   "minutes": 80,
+   "covers": [
+    "Similar Shapes"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. explain why areas grow with the square of the scale factor\n2. find areas of similar shapes\n3. find volumes of similar solids\n4. find the scale factor from two areas or two volumes",
+   "materials": "Squared paper, 9 equal paper squares, 8 equal cubes, boxes or pieces of soap for each group",
+   "previous_knowledge": "Students can find the scale factor of similar shapes, areas and volumes.",
+   "introduction": "Ask: \"A small square piece of moi-moi of side 5 cm costs ₦200. The seller offers a piece twice as long and twice as wide, equally thick, for ₦400. Is this a fair price for her?\" Many say yes. Let a student lay small squares on the big one: four fit. \"She gives four pieces for the price of two!\"",
+   "presentation": "Step 1: Areas. Draw squares with the sides 1, 2 and 3 on squared paper and count: 1, 4 and 9 small squares. Draw Figure 1.\nSide × 2: area × 4 = 2²\nSide × 3: area × 9 = 3²\nIf the scale factor is k, the area is multiplied by k². This holds for all similar shapes, because every shape can be thought of as made of tiny squares.\nExample 1: a triangle has an area of 12 cm². A similar triangle has sides 5 times as long. Its area is 12 × 5² = 300 cm².\n\nStep 2: Volumes. Build a cube with the side 2 from small cubes: 8 cubes are needed. Draw Figure 2.\nSide × 2: volume × 8 = 2³\nSide × 3: volume × 27 = 3³\nThe volume is multiplied by k³.\nExample 2: two similar tins are 10 cm and 15 cm high. The label of the small tin has an area of 240 cm², and the tin holds 400 cm³. Find both for the large tin.\nk = 15/10 = 1.5\nLabel: 240 × 1.5² = 240 × 2.25 = 540 cm²\nVolume: 400 × 1.5³ = 400 × 3.375 = 1,350 cm³\nCommon mistake: multiplying everything by 1.5. Lengths k, areas k², volumes k³.\nEnd of the first period.\n\nStep 3: Backwards. From areas to lengths take the square root, from volumes to lengths the cube root.\nExample 3: two similar fields have areas of 16 hectares and 25 hectares. The ratio of their sides is √16 : √25 = 4 : 5. If one side of the small field is 480 m, the same side of the large one is 480 × 5/4 = 600 m.\nExample 4: the volumes of two similar bottles are 8 cm³ and 27 cm³. The ratio of their heights is 2 : 3, because 2³ = 8 and 3³ = 27.\n\nStep 4: Maps. Example 5: the scale of a map is 1 cm to 0.5 km. A square of 1 cm² on the map is 0.5 × 0.5 = 0.25 km² in reality. A forest that covers 12 cm² on the map has an area of 12 × 0.25 = 3 km².\n\nStep 5: Everyday thinking. Discuss in groups:\nA pot twice as high, wide and deep holds 8 times as much soup.\nA sheet of paper with sides twice as long needs 4 times as much paper.\nIs a large yam, 3 times as long and thick as a small one, worth 3 times the price? (It has 27 times the volume.)\nEach group makes one question about soap, cups or cloth for the next group.\n\nBoard summary:\nSimilar shapes with the scale factor k:\nlengths are multiplied by k\nareas are multiplied by k²\nvolumes are multiplied by k³\nk = 3: lengths × 3, areas × 9, volumes × 27\nTins 10 cm and 15 cm high: k = 1.5\nlabel 240 × 1.5² = 540 cm²\nvolume 400 × 1.5³ = 1,350 cm³\nBackwards: areas 16 : 25 gives lengths 4 : 5\nvolumes 8 : 27 gives lengths 2 : 3\nMap 1 cm to 0.5 km: 1 cm² stands for 0.25 km²",
+   "evaluation": "1. The scale factor is 4. By what number is the area multiplied?\n2. The scale factor is 10. By what number is the volume multiplied?\n3. A photograph of 60 cm² is enlarged so that its sides are 3 times as long. Find the new area.\n4. Two similar cups are 6 cm and 12 cm high. The small one holds 90 cm³. How much does the large one hold?\n5. The areas of two similar shapes are in the ratio 9 : 49. Find the ratio of their sides.\n6. On a map 1 cm stands for 2 km. What area does 5 cm² stand for?\nAnswers:\n1. 16\n2. 1,000\n3. 540 cm²\n4. 90 × 8 = 720 cm³\n5. 3 : 7\n6. 5 × 4 = 20 km²",
+   "conclusion": "Return to the moi-moi: what is a fair price for the large piece if the price follows the amount? (₦800.) And if it is also twice as thick? (₦1,600.) Ask why a trader should know this lesson.",
+   "assignment": "1. Two similar triangles have bases of 6 cm and 15 cm. The small one has an area of 24 cm². Find the area of the large one.\n2. A model of a water tank is made with the scale 1 : 20. The model holds 2 litres. How many litres does the real tank hold?\n3. Two similar boxes have volumes of 64 cm³ and 125 cm³. The height of the small one is 8 cm. Find the height of the large one.\n4. Draw a rectangle of 2 cm by 1 cm and an enlargement with the factor 3. Show by counting that the area is 9 times as large.\nAnswers:\n1. k = 2.5; 24 × 6.25 = 150 cm²\n2. 2 × 20³ = 16,000 litres\n3. 4 : 5, so 10 cm\n4. 2 cm² and 18 cm²",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Areas grow with the square",
+     "alt": "Squares with the sides 1, 2 and 3 on squared paper. They consist of 1, 4 and 9 small squares."
+    },
+    {
+     "n": 2,
+     "title": "Volumes grow with the cube",
+     "alt": "A cube with the edge 1 and a cube with the edge 2, which is made of 8 small cubes."
+    }
+   ]
+  },
+  {
+   "id": "j3-maths-2-10",
+   "term": 2,
+   "week": 10,
+   "topic": "Pythagoras' Rule",
+   "subtopic": "The sides of a right-angled triangle",
+   "minutes": 80,
+   "covers": [],
+   "objectives": "By the end of the lesson, students should be able to:\n1. state Pythagoras' rule and name the hypotenuse\n2. find the hypotenuse from the two shorter sides\n3. find a shorter side\n4. test whether a triangle has a right angle and solve problems",
+   "materials": "A string with 12 equal knots, squared paper, scissors, rulers, set squares",
+   "previous_knowledge": "Students can find squares and square roots and know the right-angled triangle.",
+   "introduction": "Take the string with 12 equal parts tied in a ring. Three students stretch it to a triangle with 3, 4 and 5 parts. Hold a set square into the largest corner: it fits exactly. \"Builders in many lands have used such a rope to lay out a square corner. Why does it work with 3, 4 and 5, but not with 4, 4 and 4?\"",
+   "presentation": "Step 1: The rule. The longest side of a right-angled triangle lies opposite the right angle. It is called the hypotenuse. Draw Figure 1 on squared paper and count the squares on the three sides: 9, 16 and 25.\n9 + 16 = 25\nPythagoras' rule: in a right-angled triangle the square on the hypotenuse is equal to the sum of the squares on the other two sides.\nc² = a² + b², where c is the hypotenuse\nThe rule is named after Pythagoras, a Greek scholar, but it was known in other lands too.\n\nStep 2: Finding the hypotenuse.\nExample 1: the shorter sides are 5 cm and 12 cm.\nc² = 5² + 12² = 25 + 144 = 169\nc = √169 = 13 cm\nCommon mistake: adding first and squaring later: 5 + 12 = 17. Three sticks of 5, 12 and 17 would not even make a triangle.\n\nStep 3: Finding a shorter side. Now subtract.\nExample 2: the hypotenuse is 17 cm and one side is 8 cm.\nb² = 17² - 8² = 289 - 64 = 225\nb = 15 cm\nAsk before each problem: \"Is the hypotenuse given or wanted?\" Wanted: add. Given: subtract.\nExample 3: sides 4 cm and 6 cm. c² = 16 + 36 = 52, c = √52 = 7.2 cm (1 d.p.)\nEnd of the first period.\n\nStep 4: Problems. Always make a sketch and find the right angle.\nExample 4: a ladder 6.5 m long leans against a wall. Its foot is 2.5 m from the wall. How high does it reach? Draw Figure 2.\nh² = 6.5² - 2.5² = 42.25 - 6.25 = 36\nh = 6 m\nExample 5: an isosceles triangle has two sides of 10 cm and a base of 12 cm. Find its height and area. Draw Figure 3. The height cuts the base into halves of 6 cm.\nh² = 10² - 6² = 100 - 36 = 64, h = 8 cm\nArea = 1/2 × 12 × 8 = 48 cm²\n\nStep 5: Is it a right angle? If the sides fit the rule, the triangle has a right angle; if not, it has none.\n6, 8, 10: 36 + 64 = 100 = 10². Yes.\n6, 8, 11: 36 + 64 = 100, but 11² = 121. No.\nWhole numbers that fit are called Pythagorean triples: 3, 4, 5; 5, 12, 13; 8, 15, 17; 7, 24, 25; and all their multiples, such as 9, 12, 15.\n\nStep 6: Check the room. Groups measure 30 cm along one edge of a table or wall and 40 cm along the other from the same corner. If the corner is square, the distance between the marks is 50 cm.\n\nBoard summary:\nHypotenuse: the longest side, opposite the right angle\nPythagoras' rule: c² = a² + b²\nHypotenuse wanted: add. 5² + 12² = 169, c = 13 cm\nShorter side wanted: subtract. 17² - 8² = 225, b = 15 cm\nLadder: h² = 6.5² - 2.5² = 36, h = 6 m\nIsosceles triangle 10, 10, 12: h² = 10² - 6² = 64, h = 8 cm\nTest: 6² + 8² = 10², right-angled; 6² + 8² is not 11², not right-angled\nTriples: 3, 4, 5; 5, 12, 13; 8, 15, 17; 7, 24, 25",
+   "evaluation": "1. Find the hypotenuse if the other sides are 9 cm and 12 cm.\n2. The hypotenuse is 25 cm and one side is 7 cm. Find the third side.\n3. Is a triangle with sides 5 cm, 6 cm and 8 cm right-angled?\n4. Find the diagonal of a rectangle of 24 cm by 10 cm.\n5. A boy walks 8 m north and then 15 m east. How far is he from the start?\n6. Find the diagonal of a square of side 3 cm to 1 decimal place.\nAnswers:\n1. 15 cm\n2. 24 cm\n3. No: 25 + 36 = 61, but 8² = 64\n4. 26 cm\n5. 17 m\n6. √18 = 4.2 cm",
+   "conclusion": "Take the knotted string again and ask how a farmer can use it to mark the corner of a poultry house. Then let the class make a string triangle with 6, 8 and 10 parts in their minds and say which corner is the right angle.",
+   "assignment": "1. Find the third side: (a) shorter sides 12 cm and 16 cm (b) hypotenuse 29 cm, one side 20 cm.\n2. A ladder of 5 m reaches a window 4.8 m above the ground. How far is its foot from the wall?\n3. A wire goes from the top of a mast 15 m high to a peg on the ground 8 m from its foot. How long is the wire?\n4. Find the area of an equilateral triangle of side 6 cm to 1 decimal place.\nAnswers:\n1. (a) 20 cm (b) 21 cm\n2. 1.4 m\n3. 17 m\n4. h = √27 = 5.2 cm; area = 15.6 cm²",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Squares on the sides of a right-angled triangle",
+     "alt": "A triangle with the sides 3, 4 and 5 and a right angle between 3 and 4. The squares on its sides consist of 9, 16 and 25 small squares."
+    },
+    {
+     "n": 2,
+     "title": "The ladder on the wall",
+     "alt": "A ladder of 6.5 m leans against a wall. Its foot is 2.5 m from the wall. It reaches the height h. The wall and the ground make a right angle."
+    },
+    {
+     "n": 3,
+     "title": "Height of an isosceles triangle",
+     "alt": "Triangle ABC with two sides of 10 cm and the base 12 cm. The height h meets the base at a right angle and cuts it into two pieces of 6 cm."
+    }
+   ]
+  },
+  {
+   "id": "j3-maths-3-01",
+   "term": 3,
+   "week": 1,
+   "topic": "Trigonometry",
+   "subtopic": "Sine, cosine and tangent of an acute angle",
+   "minutes": 80,
+   "covers": [
+    "Trigonometry"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. name the hypotenuse, the opposite and the adjacent side for a given angle\n2. define sine, cosine and tangent as ratios of sides\n3. write the three ratios for a triangle with known sides\n4. find a side with a given ratio",
+   "materials": "Protractors, rulers, squared paper, a table with some values of sine, cosine and tangent",
+   "previous_knowledge": "Students know similar triangles and Pythagoras' rule.",
+   "introduction": "Give each row a different base length: 4 cm, 6 cm, 8 cm. Everybody draws a right-angled triangle with an angle of 30° at the left end of the base. \"Divide the upright side by the sloping side.\" One after another they call: 0.5, 0.5, 0.5. \"Different triangles, one answer! Which part of the triangle decides the answer?\" (The angle.)",
+   "presentation": "Step 1: Names of the sides. Draw Figure 1 and show the sides for the angle marked at A.\nHypotenuse (hyp): opposite the right angle, the longest side\nOpposite (opp): the side that faces the angle\nAdjacent (adj): the side next to the angle that is not the hypotenuse\nTurn to the angle at the other end of the hypotenuse: opposite and adjacent change places, the hypotenuse stays.\n\nStep 2: Why the ratios are fixed. All right-angled triangles with an angle of 30° have equal angles, so they are similar. In similar triangles the ratios of the sides are equal. Draw Figure 2: 2/4 = 3/6 = 4/8 = 0.5. So the ratio belongs to the angle, not to the size of the triangle, and it gets its own name.\nsine: sin A = opp/hyp\ncosine: cos A = adj/hyp\ntangent: tan A = opp/adj\nMemory word: SOH CAH TOA. Let students write a funny sentence with these first letters.\nEnd of the first period.\n\nStep 3: Writing the ratios. Example 1: the sides are 6 cm, 8 cm and 10 cm; angle A is opposite the side of 6 cm.\nsin A = 6/10 = 0.6\ncos A = 8/10 = 0.8\ntan A = 6/8 = 0.75\nExample 2: opp = 5 cm, adj = 12 cm. The hypotenuse is missing. Pythagoras: √(25 + 144) = 13 cm.\nsin A = 5/13, cos A = 12/13, tan A = 5/12\nCommon mistake: hyp/opp in place of opp/hyp. Sine and cosine of an acute angle are always less than 1.\n\nStep 4: Tables. The values for all angles have been worked out and stand in tables and calculators. Some of them:\nAngle: 20° | 30° | 40° | 50° | 60°\nsin: 0.342 | 0.500 | 0.643 | 0.766 | 0.866\ncos: 0.940 | 0.866 | 0.766 | 0.643 | 0.500\ntan: 0.364 | 0.577 | 0.839 | 1.192 | 1.732\nAsk: \"What happens to the sine when the angle grows?\" (It grows.) \"And the cosine?\" (It falls.) \"Where do you find sin 40° again?\" (cos 50°; 40 + 50 = 90.)\n\nStep 5: Finding a side. Example 3: hypotenuse 12 cm, angle 40°. Find the opposite side x.\nopp and hyp belong to the sine.\nsin 40° = x/12\nx = 12 × 0.643 = 7.7 cm (1 d.p.)\nExample 4: adjacent side 9 cm, angle 50°. Find the opposite side y.\ntan 50° = y/9\ny = 9 × 1.192 = 10.7 cm (1 d.p.)\nPairs find the adjacent side for hypotenuse 15 cm and 60° (15 × 0.5 = 7.5 cm).\n\nBoard summary:\nIn a right-angled triangle with the angle A:\nhyp: opposite the right angle; opp: faces A; adj: next to A\nsin A = opp/hyp\ncos A = adj/hyp\ntan A = opp/adj\nSOH CAH TOA\nSides 6, 8, 10 with A opposite 6: sin A = 0.6, cos A = 0.8, tan A = 0.75\nThe ratios depend only on the angle.\nFinding a side: name the two sides, choose the ratio, solve.\nsin 40° = x/12\nx = 12 × 0.643 = 7.7 cm",
+   "evaluation": "1. Which side of a right-angled triangle is the hypotenuse?\n2. A right-angled triangle has the sides 9 cm, 12 cm and 15 cm. A is opposite the side of 9 cm. Find sin A, cos A and tan A.\n3. opp = 8 cm and hyp = 17 cm. Find cos A.\n4. Find the side opposite 30° if the hypotenuse is 18 cm.\n5. The adjacent side is 10 cm and the angle 20°. Find the opposite side (tan 20° = 0.364).\n6. Can sin A be 1.3? Give a reason.\nAnswers:\n1. The side opposite the right angle, the longest side\n2. 9/15 = 0.6, 12/15 = 0.8, 9/12 = 0.75\n3. adj = 15 cm, cos A = 15/17\n4. 18 × 0.5 = 9 cm\n5. 3.6 cm\n6. No, the opposite side is shorter than the hypotenuse.",
+   "conclusion": "Point to sides of a large triangle on the board and to one of its two acute angles; the class calls \"opp\", \"adj\" or \"hyp\". Change the angle suddenly and see who notices that two names must change.",
+   "assignment": "1. A right-angled triangle has the shorter sides 7 cm and 24 cm. Find the hypotenuse and the three ratios of the angle opposite 7 cm.\n2. Find the opposite side: hypotenuse 20 cm, angle 50° (sin 50° = 0.766).\n3. Find the adjacent side: hypotenuse 25 cm, angle 40° (cos 40° = 0.766).\n4. Draw a right-angled triangle with an angle of 45°. Measure and calculate tan 45°. Explain the result.\nAnswers:\n1. 25 cm; 7/25, 24/25, 7/24\n2. 15.3 cm\n3. 19.2 cm (19.15)\n4. tan 45° = 1, because the two shorter sides are equal.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Names of the sides for the angle A",
+     "alt": "A right-angled triangle. The angle A is at the lower left. The hypotenuse is the sloping side, the adjacent side is the base next to A, the opposite side is the upright side facing A."
+    },
+    {
+     "n": 2,
+     "title": "Three triangles with an angle of 30°",
+     "alt": "Three similar right-angled triangles with an angle of 30°. Opposite side and hypotenuse are 2 and 4, 3 and 6, 4 and 8. The quotient is always 0.5."
+    }
+   ]
+  },
+  {
+   "id": "j3-maths-3-02",
+   "term": 3,
+   "week": 2,
+   "topic": "Trigonometry",
+   "subtopic": "Using sine, cosine and tangent: ladders, heights and distances",
+   "minutes": 80,
+   "covers": [
+    "Trigonometry"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. draw a sketch and choose the right ratio for a problem\n2. find heights and distances with sine, cosine and tangent\n3. use angles of elevation and depression\n4. find an angle from two sides",
+   "materials": "A ruler leaning on a pile of books as a ladder, protractor, table of values",
+   "previous_knowledge": "Students can write sine, cosine and tangent and know angles of elevation and depression.",
+   "introduction": "Lean a ruler against a pile of books and make it steeper and flatter. \"When does the ladder reach higher? When does it slip?\" Say: \"A ladder stands safely at about 75° with the ground. If it is 5 m long, how high does it reach?\" The books show the triangle; trigonometry gives the number.",
+   "presentation": "Step 1: A plan for every problem.\n1. Sketch the triangle and mark the right angle.\n2. Write what is given and what is wanted beside the sides.\n3. Name the sides: opp, adj, hyp.\n4. Choose the ratio with exactly these two sides.\n5. Calculate, round, answer in words.\n\nStep 2: The ladder. Example 1: a ladder of 5 m makes 75° with the ground. How high does it reach? (sin 75° = 0.966) Draw Figure 1.\nGiven: hyp. Wanted: opp. So sine.\nsin 75° = h/5\nh = 5 × 0.966 = 4.83 m\nHow far is the foot from the wall? Wanted: adj, so cosine (cos 75° = 0.259).\nd = 5 × 0.259 = 1.3 m (1 d.p.)\nCheck with Pythagoras: 4.83² + 1.295² is about 25 = 5².\n\nStep 3: Elevation. Example 2: from a point 25 m from the foot of a palm tree the angle of elevation of its top is 40°. How high is the tree? (tan 40° = 0.839) Draw Figure 2.\nGiven: adj. Wanted: opp. So tangent.\nh = 25 × 0.839 = 21.0 m (1 d.p.)\nCompare with last year: there we needed a scale drawing. Now one line is enough and the answer is more exact.\nEnd of the first period.\n\nStep 4: Depression, with the unknown below the line. Example 3: from the top of a tower 30 m high the angle of depression of a car is 20°. How far is the car from the foot of the tower? (tan 20° = 0.364) Draw Figure 3.\nThe angle at the car is also 20° (alternate angles).\ntan 20° = 30/d\nd = 30/0.364 = 82.4 m (1 d.p.)\nCommon mistake: d = 30 × 0.364 = 10.9 m. A look at the sketch helps: for a small angle the distance must be much larger than the height.\n\nStep 5: Finding an angle. Example 4: a ramp for a wheelchair is 4 m long and rises 0.5 m. Which angle does it make with the ground?\nsin A = 0.5/4 = 0.125\nWe look for the angle whose sine is 0.125: sin 7° = 0.122, sin 8° = 0.139. So A is about 7°.\nOn a calculator the key is sin⁻¹.\n\nStep 6: Practice in pairs. A kite string is 60 m long, straight, and makes 50° with the ground. How high is the kite above the hand? (60 × 0.766 = 46.0 m.) One partner sketches and names, the other calculates.\n\nBoard summary:\nSketch, right angle, name the sides, choose the ratio, calculate, answer.\nhyp and opp: sine. hyp and adj: cosine. opp and adj: tangent.\nLadder 5 m, 75°: h = 5 × sin 75° = 5 × 0.966 = 4.83 m\nTree, 25 m away, elevation 40°: h = 25 × tan 40° = 25 × 0.839 = 21.0 m\nTower 30 m, depression 20°:\ntan 20° = 30/d\nd = 30/0.364 = 82.4 m\nThe angle of depression is equal to the angle of elevation from the other end.\nAngle wanted: sin A = 0.5/4 = 0.125, A is about 7°.",
+   "evaluation": "Use sin 30° = 0.5, cos 60° = 0.5, tan 50° = 1.192, sin 75° = 0.966, tan 30° = 0.577.\n1. A ladder of 8 m makes 75° with the ground. How high does it reach?\n2. A plank 6 m long makes 30° with the ground. How high is its upper end?\n3. From a point 12 m from a wall the angle of elevation of its top is 50°. How high is the wall?\n4. A rope of 10 m from the top of a pole makes 60° with the ground. How far is the peg from the pole?\n5. From a cliff 45 m high the angle of depression of a boat is 30°. How far away is the boat from the foot of the cliff?\nAnswers:\n1. 7.7 m (7.73)\n2. 3 m\n3. 14.3 m\n4. 5 m\n5. 45/0.577 = 78.0 m",
+   "conclusion": "Read three short stories without numbers (a ladder and the height, a tree with its shadow, a rope and the distance of the peg) and let the class answer only with \"sine\", \"cosine\" or \"tangent\". (Sine, tangent, cosine.)",
+   "assignment": "Use sin 40° = 0.643, tan 35° = 0.700, cos 25° = 0.906, tan 60° = 1.732.\n1. A boy flies a kite with 50 m of straight string at 40° to the ground. How high is the kite above his hand?\n2. The shadow of a mast is 18 m long when the sun stands at 35°. How high is the mast?\n3. A roof beam of 7 m makes 25° with the horizontal. How far does it reach horizontally?\n4. From the top of a building 26 m high a gate is seen at an angle of depression of 60°. How far is the gate from the building?\nAnswers:\n1. 32.2 m (32.15)\n2. 12.6 m\n3. 6.3 m\n4. 26/1.732 = 15.0 m",
+   "figures": [
+    {
+     "n": 1,
+     "title": "The ladder at 75°",
+     "alt": "A ladder of 5 m leans against a wall and makes 75° with the ground. h is the height it reaches, d the distance of its foot from the wall."
+    },
+    {
+     "n": 2,
+     "title": "Height of the palm tree",
+     "alt": "From a point on the ground 25 m from the foot of a palm tree the line to its top makes 40° with the ground. h is the height of the tree."
+    },
+    {
+     "n": 3,
+     "title": "Angle of depression from the tower",
+     "alt": "From the top of a tower of 30 m the line of sight to a car goes 20° below the horizontal. The angle at the car is also 20°. d is the distance of the car."
+    }
+   ]
+  },
+  {
+   "id": "j3-maths-3-03",
+   "term": 3,
+   "week": 3,
+   "topic": "Area of Plane Figures",
+   "subtopic": "Triangles and quadrilaterals; mixed and shaded figures",
+   "minutes": 80,
+   "covers": [
+    "Area of plane figures"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. use the area formulas of triangles, parallelograms, trapeziums, rhombuses and kites\n2. find a missing length when the area is known\n3. split a figure into parts or subtract parts\n4. solve problems with land and cost",
+   "materials": "Paper shapes, scissors, squared paper, rulers",
+   "previous_knowledge": "Students know the area of a rectangle and a triangle and can solve simple equations.",
+   "introduction": "Cut a paper kite along both diagonals and turn the four pieces until they form a rectangle. \"How long and how wide is it?\" (As long as one diagonal and half as wide as the other.) \"You have just invented a formula that many people only learn by heart.\"",
+   "presentation": "Step 1: Five formulas. Draw Figure 1 and repeat how each formula comes from the rectangle.\nTriangle: A = 1/2 × b × h\nParallelogram: A = b × h\nTrapezium: A = 1/2 × (a + b) × h\nRhombus and kite: A = 1/2 × product of the diagonals\nExample 1: trapezium with parallel sides 9 cm and 15 cm, height 8 cm.\nA = 1/2 × (9 + 15) × 8 = 1/2 × 24 × 8 = 96 cm²\nExample 2: rhombus with diagonals of 10 cm and 14 cm.\nA = 1/2 × 10 × 14 = 70 cm²\nThe height always stands at right angles to the base. A sloping side is not the height.\n\nStep 2: Backwards. Example 3: a triangle has an area of 54 cm² and a base of 12 cm. Find its height.\n1/2 × 12 × h = 54\n6h = 54\nh = 9 cm\nExample 4: a trapezium of 60 cm² has a height of 5 cm and one parallel side of 8 cm. Find the other side a.\n1/2 × (a + 8) × 5 = 60\n5(a + 8) = 120\na + 8 = 24\na = 16 cm\nEnd of the first period.\n\nStep 3: Put parts together. Example 5: the end wall of a house is a rectangle 8 m wide and 3 m high with a triangle of height 2 m on top (Figure 2). There is a door of 1 m by 2 m in it. Find the area to be painted.\nRectangle: 8 × 3 = 24 m²\nTriangle: 1/2 × 8 × 2 = 8 m²\nDoor: 1 × 2 = 2 m²\nArea = 24 + 8 - 2 = 30 m²\nIf 1 litre of paint covers 10 m², 3 litres are needed for one coat.\n\nStep 4: Take parts away. Example 6: a garden 20 m by 12 m has a path 1 m wide all round on the outside (Figure 3). Find the area of the path.\nOuter rectangle: 20 + 2 = 22 m by 12 + 2 = 14 m\n22 × 14 = 308 m²\nGarden: 20 × 12 = 240 m²\nPath: 308 - 240 = 68 m²\nCommon mistake: adding 1 m and not 2 m. The path is on both sides.\nAt ₦3,500 for 1 m² the path costs 68 × 3,500 = ₦238,000.\n\nStep 5: Land. 1 hectare = 10,000 m².\nExample 7: a farm has the shape of a parallelogram with base 250 m and height 160 m.\nA = 250 × 160 = 40,000 m² = 4 hectares\nGroups cut a paper of 20 cm by 30 cm into any three figures, calculate the areas and check that they add up to 600 cm².\n\nBoard summary:\nTriangle: A = 1/2 × b × h\nParallelogram: A = b × h\nTrapezium: A = 1/2 × (a + b) × h\nRhombus, kite: A = 1/2 × d × e (d and e are the diagonals)\nTrapezium 9 cm, 15 cm, h = 8 cm: 1/2 × 24 × 8 = 96 cm²\nHeight wanted: 1/2 × 12 × h = 54\n6h = 54\nh = 9 cm\nMixed figure: add the parts, subtract the holes.\nHouse wall: 24 + 8 - 2 = 30 m²\nPath of width 1 m outside a garden of 20 m by 12 m: 22 × 14 - 20 × 12 = 68 m²\n1 hectare = 10,000 m²",
+   "evaluation": "1. Find the area of a triangle with base 18 cm and height 7 cm.\n2. Find the area of a trapezium with parallel sides 6 cm and 10 cm and height 4.5 cm.\n3. A kite has diagonals of 16 cm and 9 cm. Find its area.\n4. A parallelogram has an area of 91 cm² and a base of 13 cm. Find its height.\n5. A square cloth of side 50 cm has a square hole of side 20 cm. Find the area of the cloth.\n6. A rectangular field is 300 m by 150 m. How many hectares is it?\nAnswers:\n1. 63 cm²\n2. 36 cm²\n3. 72 cm²\n4. 7 cm\n5. 2,500 - 400 = 2,100 cm²\n6. 45,000 m² = 4.5 hectares",
+   "conclusion": "Call a formula, for example \"half times the product of the diagonals\"; students draw the figure in the air. Then ask: \"When do we add areas and when do we subtract?\" and let the wall and the path be the examples.",
+   "assignment": "1. The area of a triangle is 45 cm² and its height is 6 cm. Find its base.\n2. A trapezium has an area of 84 m², a height of 7 m and one parallel side of 10 m. Find the other one.\n3. A room 6 m by 4.5 m has a mat of 3 m by 2 m on the floor. What area of the floor is not covered?\n4. A path 2 m wide runs round the outside of a square pond of side 15 m. Find its area and its cost at ₦4,000 for 1 m².\nAnswers:\n1. 15 cm\n2. 14 m\n3. 27 - 6 = 21 m²\n4. 19² - 15² = 361 - 225 = 136 m²; ₦544,000",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Area formulas",
+     "alt": "Triangle: 1/2 × b × h. Parallelogram: b × h. Trapezium: 1/2 × (a + b) × h. Rhombus and kite with the diagonals d and e: 1/2 × d × e."
+    },
+    {
+     "n": 2,
+     "title": "End wall of a house",
+     "alt": "A rectangle 8 m wide and 3 m high with a triangle of height 2 m on top. In the rectangle there is a door 1 m wide and 2 m high."
+    },
+    {
+     "n": 3,
+     "title": "Path round a garden",
+     "alt": "A garden of 20 m by 12 m with a hatched path of 1 m all round it. The outer rectangle is 22 m by 14 m."
+    }
+   ]
+  },
+  {
+   "id": "j3-maths-3-04",
+   "term": 3,
+   "week": 4,
+   "topic": "Area of Plane Figures",
+   "subtopic": "Circle, ring, sector and figures with round parts",
+   "minutes": 80,
+   "covers": [
+    "Area of plane figures"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. find the area of a circle, a semicircle and a quarter circle\n2. find the area of a ring\n3. find the area of a sector and the length of its arc\n4. solve problems with round parts and with cost",
+   "materials": "Round plates or lids, thread, paper circles, rulers, protractors",
+   "previous_knowledge": "Students know the formulas C = 2πr and A = πr² and can factorise a difference of two squares.",
+   "introduction": "Fold a paper circle once, twice, three times. \"What part of the circle do you hold now?\" (1/2, 1/4, 1/8.) \"And what angle has the point?\" (180°, 90°, 45°.) \"So the angle tells the part. With this one idea you can find the area of any slice.\"",
+   "presentation": "Step 1: Parts of a circle. Take π = 22/7 in this lesson.\nExample 1: a circle with r = 14 cm.\nA = 22/7 × 14 × 14 = 616 cm²\nSemicircle: 616 ÷ 2 = 308 cm²\nQuarter circle: 616 ÷ 4 = 154 cm²\nThe distance round the semicircle is half the circumference and the diameter:\n1/2 × 2 × 22/7 × 14 + 28 = 44 + 28 = 72 cm\nCommon mistake: forgetting the straight side.\n\nStep 2: Sector. Draw Figure 1. A sector with the angle x° is the part x/360 of the circle.\nArea of sector = x/360 × πr²\nLength of arc = x/360 × 2πr\nExample 2: r = 21 cm, angle 60°.\n60/360 = 1/6\nArea = 1/6 × 22/7 × 21 × 21 = 231 cm²\nArc = 1/6 × 2 × 22/7 × 21 = 22 cm\nEnd of the first period.\n\nStep 3: Ring. Draw Figure 2. The area between two circles with the same centre is the difference of their areas.\nExample 3: outer radius 10.5 cm, inner radius 3.5 cm.\nA = πR² - πr² = π(R² - r²) = π(R + r)(R - r)\n= 22/7 × 14 × 7 = 308 cm²\nWarn: do not subtract the radii first and then square: 22/7 × 7² is a different and wrong area.\n\nStep 4: Figures with round parts. Example 4: a sports field is a rectangle of 100 m by 70 m with a semicircle at each short end (Figure 3). The two semicircles together make one circle with the diameter 70 m, so r = 35 m.\nRectangle: 100 × 70 = 7,000 m²\nCircle: 22/7 × 35 × 35 = 3,850 m²\nArea = 10,850 m²\nOnce round: 2 × 100 + 22/7 × 70 = 200 + 220 = 420 m\n\nStep 5: Shaded parts. Example 5: from a square metal sheet of side 14 cm the largest possible circle is cut. How much is left over?\nThe radius is 7 cm.\nSquare: 14 × 14 = 196 cm²\nCircle: 22/7 × 7 × 7 = 154 cm²\nLeft over: 196 - 154 = 42 cm²\nAs part of the sheet: 42/196 = 3/14.\n\nStep 6: Cost. Example 6: a round flower bed with r = 3.5 m is covered with good soil at ₦800 for 1 m².\nA = 22/7 × 3.5 × 3.5 = 38.5 m², cost 38.5 × 800 = ₦30,800.\nGroups measure a round lid with thread and ruler and calculate its area.\n\nBoard summary:\nCircle: A = πr², C = 2πr\nSector with the angle x°: A = x/360 × πr², arc = x/360 × 2πr\nr = 21 cm, 60°: A = 1/6 × 22/7 × 21 × 21 = 231 cm², arc = 22 cm\nRing: A = πR² - πr² = π(R + r)(R - r)\nR = 10.5 cm, r = 3.5 cm: 22/7 × 14 × 7 = 308 cm²\nField: rectangle 100 m × 70 m and two semicircles (r = 35 m):\n7,000 + 3,850 = 10,850 m²\nShaded part: whole figure - part cut out: 196 - 154 = 42 cm²",
+   "evaluation": "Take π = 22/7.\n1. Find the area of a semicircle with radius 7 cm.\n2. Find the area of a sector with r = 14 cm and the angle 90°.\n3. Find the length of the arc in number 2.\n4. Find the area of a ring with R = 9 cm and r = 5 cm.\n5. A round table has a radius of 0.7 m. Find its area.\n6. Which part of a circle is a sector of 72°?\nAnswers:\n1. 77 cm²\n2. 154 cm²\n3. 22 cm\n4. 22/7 × 14 × 4 = 176 cm²\n5. 1.54 m²\n6. 1/5",
+   "conclusion": "Hold up the folded circle again. Students say the angle, the part and the formula for its area. Ask who can explain with the ring why R² - r² is not the same as (R - r)².",
+   "assignment": "Take π = 22/7.\n1. Find the area and the arc of a sector with r = 10.5 cm and the angle 120°.\n2. A round pond with a radius of 10 m has a path 4 m wide round it. Find the area of the path.\n3. A window is a rectangle 1.4 m wide and 2 m high with a semicircle on top. Find its area.\n4. Four quarter circles of radius 7 cm are cut from the corners of a square of side 14 cm. What area remains?\nAnswers:\n1. 115.5 cm²; 22 cm\n2. R = 14: 22/7 × 24 × 4 = 301.7 m² (1 d.p.)\n3. 2.8 + 0.77 = 3.57 m²\n4. 196 - 154 = 42 cm²",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Sector of 60°",
+     "alt": "A sector with the radius 21 cm and the angle 60°. Its arc is 22 cm long. The rest of the circle is broken."
+    },
+    {
+     "n": 2,
+     "title": "A ring",
+     "alt": "Two circles with the same centre. The outer radius R is 10.5 cm, the inner radius r is 3.5 cm. The coloured part between them is the ring."
+    },
+    {
+     "n": 3,
+     "title": "Sports field with round ends",
+     "alt": "A rectangle of 100 m by 70 m with a semicircle at each short end. The diameter of the semicircles is 70 m."
+    }
+   ]
+  },
+  {
+   "id": "j3-maths-3-05",
+   "term": 3,
+   "week": 5,
+   "topic": "Construction",
+   "subtopic": "Copying an angle; angles of 120° and 135°; parallelogram and trapezium",
+   "minutes": 80,
+   "covers": [
+    "Construction"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. copy a given angle with ruler and compasses\n2. construct angles of 120° and 135°\n3. construct a parallelogram and a trapezium from given measurements\n4. check a construction by measuring and by reasoning",
+   "materials": "Rulers, compasses, sharp pencils, protractors for checking only",
+   "previous_knowledge": "Students can construct 60°, 90°, 45° and 30°, bisect angles and construct triangles.",
+   "introduction": "Draw an angle on the board without giving its size. \"Copy this angle exactly into your book. You may use a ruler and compasses, but no protractor.\" Let them think. \"Two arcs and one measured opening are enough. A tailor copies a pattern in the same way.\"",
+   "presentation": "Step 1: Workshop rules. Rough sketch first. A sharp pencil, thin lines, all arcs stay. Hold the compasses at the top, never at the pencil arm. The point is sharp: it touches only paper.\n\nStep 2: Copying an angle. Given: an angle at A. Draw Figure 1.\n1. Draw a line and mark the point P on it.\n2. With centre A draw an arc that cuts both arms at B and C.\n3. With the same opening and centre P draw a long arc. It cuts the line at Q.\n4. Open the compasses from B to C.\n5. With this opening and centre Q cut the long arc at R.\n6. Join PR. Angle QPR is equal to the angle at A.\nReason: the triangles ABC and PQR have three equal sides, so their angles are equal. Check with the protractor.\n\nStep 3: 120° and 135°.\n120°: draw an arc round O that cuts the line at A. Step the same opening along the arc twice: from A to B (60°) and from B to C (120°). Join OC.\n135°: this is 90° + 45°. Construct 90° at O and bisect the right angle on the other side (Figure 2). The new line makes 45° with the left part of the line and 180 - 45 = 135° with the right part.\nAsk: \"How would you get 150°?\" (180 - 30: construct 30° on the other side.) \"And 22 1/2°?\" (Bisect 45°.)\nEnd of the first period.\n\nStep 4: Parallelogram. Example 1: construct ABCD with AB = 7 cm, AD = 4 cm and angle A = 60°. Draw Figure 3.\n1. Draw AB = 7 cm.\n2. Construct 60° at A and mark D on the arm, 4 cm from A.\n3. With centre D and radius 7 cm draw an arc; with centre B and radius 4 cm draw a second arc. They cross at C.\n4. Join DC and BC.\nReason: opposite sides are equal, so it is a parallelogram. Check: angle B should be 120°.\nMeasure the diagonal AC (about 9.6 cm).\n\nStep 5: Trapezium. Example 2: construct PQRS with PQ = 8 cm, PS = 4 cm, SR = 5 cm, angle P = 90° and SR parallel to PQ.\nConstruct 90° at P and mark S, 4 cm up. At S construct another right angle; the new line is parallel to PQ. Mark R, 5 cm from S. Join RQ and measure it.\nQR = 5 cm, because 8 - 5 = 3 and 3² + 4² = 5².\n\nStep 6: Partner check. Students measure each other's figures and write the error beside each length. Within 1 mm and 1° is good work.\n\nBoard summary:\nCopy an angle: equal arcs round A and P; take the opening BC; carry it to the second arc from Q; join P to R.\n120°: step the opening twice along the arc (60° + 60°).\n135° = 90° + 45°: bisect the right angle on the other side of the upright line.\n150° = 180° - 30°\nParallelogram ABCD with AB = 7 cm, AD = 4 cm, A = 60°:\ndraw AB, construct 60°, mark D; arcs of 7 cm from D and 4 cm from B give C.\nTrapezium: construct right angles at P and S to get parallel sides.\nLeave all arcs. Check by measuring.",
+   "evaluation": "1. Which opening of the compasses do you carry over when you copy an angle?\n2. How many times do you step the opening along the arc to get 120°?\n3. Which two angles together make 135°?\n4. Construct an angle of 150°.\n5. Construct a rhombus with sides of 5 cm and one angle of 60°. Measure the shorter diagonal.\n6. In a parallelogram angle A is constructed as 45°. How large is angle B?\nAnswers:\n1. The opening from B to C, the points where the arc cuts the two arms\n2. Twice\n3. 90° and 45°\n4. Construct 30° on the other side of the point (180° - 30°) or 90° + 60°.\n5. 5 cm\n6. 135°",
+   "conclusion": "Put a list on the board: 15°, 30°, 45°, 60°, 75°, 90°, 105°, 120°, 135°, 150°. Let students say how each can be built from 60° and 90° by halving, adding or taking away.",
+   "assignment": "1. Construct an angle of 75° (60° + 15°) and bisect it.\n2. Construct a rectangle of 8 cm by 5 cm with ruler and compasses only and measure its diagonals.\n3. Construct a triangle ABC with AB = 6 cm, angle A = 120° and AC = 4 cm. Measure BC.\n4. Construct a parallelogram with sides of 6 cm and 5 cm and one angle of 135°.\nAnswers:\n1. Check: 75° and 37 1/2°\n2. About 9.4 cm each\n3. About 8.7 cm\n4. The other angles are 45°, 135° and 45°.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Copying an angle",
+     "alt": "Left: the given angle A with an arc that cuts the arms at B and C. Right: an equal arc round P cuts the line at Q. The opening BC carried over from Q gives R. The line PR makes the same angle."
+    },
+    {
+     "n": 2,
+     "title": "Angle of 135°",
+     "alt": "A right angle at O made with equal arcs from A and B that meet at C. The left right angle is halved with arcs from B and D that meet at E. The angle from OA to OE is 135°."
+    },
+    {
+     "n": 3,
+     "title": "Parallelogram ABCD",
+     "alt": "AB is 7 cm, AD is 4 cm and the angle at A is 60°. An arc of 7 cm from D and an arc of 4 cm from B cross at C."
+    }
+   ]
+  },
+  {
+   "id": "j3-maths-3-06",
+   "term": 3,
+   "week": 6,
+   "topic": "Measures of Central Tendency",
+   "subtopic": "Mean, median, mode and range of a list",
+   "minutes": 80,
+   "covers": [
+    "Measure of central tendency"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. calculate the mean of a set of numbers\n2. find the median of an odd and of an even number of values\n3. find the mode and the range\n4. find a missing value when the mean is known",
+   "materials": "Stones or bottle tops, ten students of different heights, number cards",
+   "previous_knowledge": "Students can arrange numbers in order and read a frequency table.",
+   "introduction": "Give five students 2, 7, 4, 6 and 1 bottle tops. \"Share them so that everybody has the same number, but nobody may bring new ones.\" They put them together and get 4 each. \"This fair share has a name: the mean. Newspapers and coaches use it every day.\"",
+   "presentation": "Step 1: Why one number? \"How do JSS 3 students score?\" Nobody wants to hear 45 marks. We look for one value that stands in the middle and speaks for all. Such a value is called a measure of central tendency, or an average. There are three.\n\nStep 2: Mean. The mean is the sum of all values divided by their number. Draw Figure 1: the high columns give to the low ones until all are level.\nExample 1: 2, 7, 4, 6, 1\nSum = 20, number of values = 5, mean = 20/5 = 4\nExample 2: the marks 12, 15, 9, 18, 14, 10\nSum = 78, mean = 78/6 = 13\nThe mean need not be one of the values. A mean of 2.4 children in a family is correct, although nobody has 2.4 children.\n\nStep 3: Median. The median is the middle value when all are arranged in order. Let seven students stand in order of height; the fourth is the median. Draw Figure 2.\nExample 3: 8, 3, 11, 5, 7. In order: 3, 5, 7, 8, 11. Median = 7.\nExample 4: 9, 4, 12, 6, 7, 15. In order: 4, 6, 7, 9, 12, 15. Two values stand in the middle: median = (7 + 9)/2 = 8.\nCommon mistake: taking the middle of the list as it was given, without putting it in order.\nEnd of the first period.\n\nStep 4: Mode and range. The mode is the value that occurs most often.\nExample 5: shoe sizes 38, 40, 39, 40, 41, 40, 38. Mode = 40.\nThere can be two modes, or none if every value occurs once.\nThe range tells how far the values are spread: largest - smallest = 41 - 38 = 3. The range is not an average.\n\nStep 5: Working backwards. Example 6: the mean of five numbers is 12. Four of them are 9, 14, 10 and 16. Find the fifth.\nSum of all five = 5 × 12 = 60\nSum of the four = 49\nFifth number = 60 - 49 = 11\nExample 7: the mean mark of 10 girls is 64 and of 15 boys is 59. The mean of the class is not the middle of 64 and 59, because there are more boys.\nTotal = 10 × 64 + 15 × 59 = 640 + 885 = 1,525\nMean = 1,525/25 = 61\n\nStep 6: Human data. Ask ten students how many minutes they walk to school. The class finds the mean, the median, the mode and the range and says what each tells.\n\nBoard summary:\nMean = sum of all values/number of values\n12, 15, 9, 18, 14, 10: mean = 78/6 = 13\nMedian: the middle value in order. With an even number of values: the mean of the two middle values.\n3, 5, 7, 8, 11: median 7\n4, 6, 7, 9, 12, 15: median (7 + 9)/2 = 8\nMode: the value that occurs most often. 38, 40, 39, 40, 41, 40, 38: mode 40\nRange = largest value - smallest value = 41 - 38 = 3\nSum = mean × number of values\nMean of five numbers 12: sum 60; four of them add up to 49; the fifth is 11.",
+   "evaluation": "Use the numbers 6, 9, 4, 6, 10, 7 for numbers 1 to 4.\n1. Find the mean.\n2. Find the median.\n3. Find the mode.\n4. Find the range.\n5. The mean of 4 numbers is 15. Three of them are 12, 18 and 13. Find the fourth.\n6. Which average do we find by putting the values in order?\nAnswers:\n1. 42/6 = 7\n2. In order 4, 6, 6, 7, 9, 10: 6.5\n3. 6\n4. 6\n5. 60 - 43 = 17\n6. The median",
+   "conclusion": "Let each student explain one word to a neighbour with bottle tops or fingers: mean (level out), median (middle in order), mode (most often), range (from end to end).",
+   "assignment": "1. Find the mean, median, mode and range of 23, 18, 25, 18, 21, 27.\n2. The mean age of 8 players is 14 years. A coach of 41 joins them. Find the new mean age.\n3. The numbers 5, 8, x and 12 stand in order and have the median 9. Find x and the mean.\n4. A trader earned ₦4,000, ₦5,500, ₦3,500, ₦6,000 and ₦4,000 on five days. Find the mean and the median.\nAnswers:\n1. Mean 132/6 = 22; median 22; mode 18; range 9\n2. (112 + 41)/9 = 17\n3. (8 + x)/2 = 9, x = 10; mean 35/4 = 8.75\n4. Mean ₦4,600; median ₦4,000",
+   "figures": [
+    {
+     "n": 1,
+     "title": "The mean levels everything out",
+     "alt": "Columns of 2, 7, 4, 6 and 1 bottle tops. A broken line at 4 is the mean. The 5 tops above the line fill the 5 empty places below it."
+    },
+    {
+     "n": 2,
+     "title": "The median is in the middle",
+     "alt": "Seven students in order of height. The fourth is the median: three are shorter and three are taller."
+    }
+   ]
+  },
+  {
+   "id": "j3-maths-3-07",
+   "term": 3,
+   "week": 7,
+   "topic": "Measures of Central Tendency",
+   "subtopic": "Averages from a frequency table; choosing the best average",
+   "minutes": 80,
+   "covers": [
+    "Measure of central tendency"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. calculate the mean from a frequency table\n2. find the median and the mode from a frequency table\n3. say how one very large value changes the averages\n4. choose a suitable average and give a reason",
+   "materials": "Large frequency table on the board, 20 small number cards, squared paper",
+   "previous_knowledge": "Students can find the mean, median and mode of a short list.",
+   "introduction": "Story: \"Four workers in a workshop earn ₦80,000 each a month, the owner earns ₦580,000. A notice says: average pay in our workshop is ₦180,000! Is the notice a lie?\" Let students calculate: 900,000/5 = 180,000. \"The sum is right, yet nobody feels it is true. Which average would be fairer?\"",
+   "presentation": "Step 1: Why a table? The goals of a school team in 20 matches:\n1 0 2 1 3 1 2 0 1 3\n2 1 4 2 0 3 1 5 2 3\nLet students make the frequency table and compare it with the first two columns of Figure 1.\nGoals x: 0 | 1 | 2 | 3 | 4 | 5\nMatches f: 3 | 6 | 5 | 4 | 1 | 1\n\nStep 2: Mean. The value 1 occurs 6 times, so it gives 6 × 1 = 6 goals. We add a column fx.\nfx: 0 | 6 | 10 | 12 | 4 | 5\nSum of f = 20 matches\nSum of fx = 37 goals\nMean = sum of fx/sum of f = 37/20 = 1.85 goals per match\nCommon mistakes: dividing by 6 because there are six lines in the table, and adding the x-values only. Ask: \"How many matches were played?\" (20, not 6.)\n\nStep 3: Mode and median. The mode is the value with the largest frequency: 1 goal (6 matches). It is not the frequency 6.\nMedian: with 20 values the middle lies between the 10th and the 11th. Count through the table: 3 values are 0, then up to the 9th are 1, from the 10th to the 14th are 2. Both the 10th and the 11th are 2, so the median is 2.\nShow mean, median and mode in Figure 2.\nEnd of the first period.\n\nStep 4: Which average? Return to the workshop: 80,000, 80,000, 80,000, 80,000, 580,000.\nMean 180,000; median 80,000; mode 80,000.\nOne very large value pulls the mean up. The median does not move. So the median tells more about the pay of a usual worker.\nMean: uses all values; good if no value is far away from the others.\nMedian: good for pay, prices, ages with a few very large or small values.\nMode: good for sizes and favourites, also for things that are not numbers (favourite colour).\n\nStep 5: Decide. Groups choose and give a reason:\nA shoe trader wants to know which size to order most. (Mode)\nA teacher compares two classes in the same test. (Mean)\nA town reports the usual income of a family. (Median)\n\nStep 6: A second table. Number of children in 25 families: 1 child: 3; 2: 6; 3: 8; 4: 5; 5: 3. Sum of fx = 3 + 12 + 24 + 20 + 15 = 74. Mean = 74/25 = 2.96. Mode 3. The median is the 13th value: 3 (values 10 to 17 are 3).\n\nBoard summary:\nMean from a table = sum of fx/sum of f\nx: 0, 1, 2, 3, 4, 5\nf: 3, 6, 5, 4, 1, 1 (sum 20)\nfx: 0, 6, 10, 12, 4, 5 (sum 37)\nMean = 37/20 = 1.85\nMode = value with the largest frequency = 1\nMedian: 10th and 11th value, both 2, so the median is 2.\nA very large value pulls up the mean but not the median.\nMean: uses all values. Median: for data with a few extreme values. Mode: for the most common size or favourite.",
+   "evaluation": "Marks of 10 students: mark 3: 2 students; mark 4: 3; mark 5: 4; mark 8: 1.\n1. What is the sum of f?\n2. Find the sum of fx.\n3. Find the mean mark.\n4. Find the mode.\n5. Find the median.\n6. Which average would you use for the favourite food of a class? Why?\nAnswers:\n1. 10\n2. 6 + 12 + 20 + 8 = 46\n3. 4.6\n4. 5\n5. 5th value 4, 6th value 5: 4.5\n6. The mode, because foods are not numbers.",
+   "conclusion": "Ask the class to correct the notice of the workshop in one honest sentence. For example: \"Most of our workers earn ₦80,000 a month.\"",
+   "assignment": "1. A cube with the numbers 1 to 6 was thrown 30 times. 1: 4; 2: 6; 3: 5; 4: 7; 5: 3; 6: 5. Find the mean, the mode and the median.\n2. The mean of the table x: 2, 3, 4 with f: 5, n, 5 is 3 for every n. Test this for n = 2 and n = 10 and explain it.\n3. Seven houses in a street cost 4, 5, 5, 6, 6, 7 and 65 million naira. Find the mean and the median. Which one describes the street better?\nAnswers:\n1. Sum of fx = 4 + 12 + 15 + 28 + 15 + 30 = 104, mean 3.47 (2 d.p.); mode 4; median: 15th value 3, 16th value 4: 3.5\n2. n = 2: 36/12 = 3; n = 10: 60/20 = 3. The values 2 and 4 lie at the same distance from 3 and occur equally often.\n3. Mean 98/7 = 14 million; median 6 million, which describes the street better",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Frequency table with the column fx",
+     "alt": "Goals 0 to 5 with the frequencies 3, 6, 5, 4, 1, 1 and the products 0, 6, 10, 12, 4, 5. The sums are 20 and 37."
+    },
+    {
+     "n": 2,
+     "title": "Mode, median and mean of the goals",
+     "alt": "Bar chart of the goals in 20 matches with the heights 3, 6, 5, 4, 1 and 1. The highest bar stands at 1, the mode. The median is 2, the mean 1.85."
+    }
+   ]
+  },
+  {
+   "id": "j3-maths-3-08",
+   "term": 3,
+   "week": 8,
+   "topic": "Data Presentation",
+   "subtopic": "Choosing, drawing and reading charts",
+   "minutes": 80,
+   "covers": [
+    "Data presentation"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. choose a suitable chart for given data\n2. draw a line graph and describe the change it shows\n3. calculate and draw a pie chart, and calculate back from its angles\n4. draw conclusions from a chart and give reasons",
+   "materials": "Squared paper, compasses, protractors, rulers, old calendars or papers with charts if available",
+   "previous_knowledge": "Students can draw bar charts, dual bar charts and simple pie charts and can find averages.",
+   "introduction": "Describe three wishes and let students call the chart they would use: \"I want to see how the rain changes from month to month.\" \"I want to see which part of our farm carries yam.\" \"I want to compare the marks of two classes.\" (Line graph, pie chart, dual bar chart.) \"Good. A wrong chart hides the answer, the right chart shouts it.\"",
+   "presentation": "Step 1: Which chart for what?\nBar chart: compare separate things (crops, days, classes)\nPie chart: shares of a whole\nLine graph: change with time\nPictogram: simple numbers for quick reading\nTable: when exact numbers are needed\n\nStep 2: Line graph. Example figures for the rain at a school in the south in six months (in mm):\nApr 90 | May 140 | Jun 190 | Jul 220 | Aug 130 | Sep 210\nDraw the axes: months at equal distances, rainfall from 0 to 250, 1 cm for 50 mm. Plot the points, join neighbours with straight lines, write a title. Compare with Figure 1.\nAsk: Which month was the wettest? (July.) Between which two months did the rain rise most? (August to September, 80 mm more.) What happened in August? (The rain became less for a while; many people in the south call this the August break.) Mean of the six months: 980/6 = 163 mm (nearest mm).\nEnd of the first period.\n\nStep 3: Pie chart. A farm of 40 hectares: yam 14, maize 12, cassava 9, rest for grazing 5.\nOne hectare: 360 ÷ 40 = 9°\nYam: 14 × 9 = 126°\nMaize: 12 × 9 = 108°\nCassava: 9 × 9 = 81°\nGrazing: 5 × 9 = 45°\nCheck: 126 + 108 + 81 + 45 = 360\nStudents draw it and compare with Figure 2.\nPercentages: yam 14/40 = 35%, maize 30%, cassava 22.5%, grazing 12.5%.\n\nStep 4: Calculating back. Example: in another pie chart of 72 people the sector \"trader\" has 150° and the sector \"farmer\" 110°. The rest are teachers.\n1 person has 360 ÷ 72 = 5°\nTraders: 150 ÷ 5 = 30\nFarmers: 110 ÷ 5 = 22\nTeachers: 72 - 30 - 22 = 20, angle 100°\nCommon mistake: reading degrees as numbers of people.\n\nStep 5: Careful conclusions. Look at the rainfall graph again. Which sentences can be proved with it?\n\"July had more rain than May.\" (Yes.)\n\"It rained every day in July.\" (No, the graph does not show days.)\n\"October will be dry.\" (No, the graph says nothing about October.)\nTell students: say only what the data show, and use words such as \"about\" for values between the points.\n\nStep 6: Group work. Each group gets a small set of data from the school (absent students in a week, colours of bags, height of a seedling), chooses a chart, draws it and writes two true sentences under it.\n\nBoard summary:\nBar chart: compare. Pie chart: shares of a whole. Line graph: change with time. Pictogram: quick picture with a key.\nA line graph needs equal steps on both axes, labels, units and a title.\nPie chart: angle = amount/total × 360°\nFarm of 40 hectares, 1 hectare = 9°: yam 126°, maize 108°, cassava 81°, grazing 45°\nBack: number = angle/360 × total\n150° of 72 people: 150/360 × 72 = 30 people\nSay only what the data show.",
+   "evaluation": "1. Which chart is best for the temperature of a sick person measured every 4 hours?\n2. Which chart shows best how a family spends its money?\n3. 60 students chose a sport; 25 chose football. Find the angle in a pie chart.\n4. A sector of 48° stands for 8 books. How many books are there altogether?\n5. In the rainfall graph, how much more rain fell in June than in April?\n6. Write one thing the rainfall graph cannot tell us.\nAnswers:\n1. A line graph\n2. A pie chart\n3. 150°\n4. 60\n5. 100 mm\n6. For example: on how many days it rained; the rain in other months",
+   "conclusion": "Let two groups show their charts. The class answers three questions about each: Is the chart suitable? Is it complete (title, labels, scale or key)? Are the two sentences true?",
+   "assignment": "1. A baby's mass was 3 kg at birth and 4.5, 5.5, 6.5, 7 and 7.5 kg after 1, 2, 3, 4 and 5 months. Draw a line graph. In which month was the gain largest?\n2. A family uses 200 litres of water a day: bathing 80, washing 60, cooking 25, cleaning 35. Calculate the angles and draw a pie chart.\n3. A pie chart shows 90 vehicles. The sector for cars has 160°. How many cars are there?\n4. Find or draw a chart about your village or street and write two sentences that it proves.\nAnswers:\n1. In the first month (1.5 kg)\n2. 1 litre has 1.8°: 144°, 108°, 45°, 63°\n3. 40\n4. Check that the chart really shows it.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Line graph: rainfall in six months",
+     "alt": "Points joined by lines: April 90 mm, May 140, June 190, July 220, August 130 and September 210."
+    },
+    {
+     "n": 2,
+     "title": "Pie chart: use of a farm of 40 hectares",
+     "alt": "A circle with four sectors: yam 126°, maize 108°, cassava 81° and grazing 45°."
+    }
+   ]
+  },
+  {
+   "id": "j3-maths-3-09",
+   "term": 3,
+   "week": 9,
+   "topic": "Preparing for the BECE",
+   "subtopic": "Number and algebra: planning, working and checking",
+   "minutes": 80,
+   "covers": [],
+   "objectives": "By the end of the lesson, students should be able to:\n1. plan the time and the order of work in an examination\n2. use rough checks and substitution to find wrong options\n3. solve mixed problems on number, money, base two and algebra\n4. set out working so that every step can be marked",
+   "materials": "A clock, five problem cards for each group, slips of paper marked A, B, C, D for each student",
+   "previous_knowledge": "Students have finished the work of JSS 3 on number and algebra.",
+   "introduction": "Write 19.8 × 5.1 = ? with four options: A 10.098, B 100.98, C 1,009.8, D 99. \"Ten seconds, no calculation on paper!\" Students hold up a letter. (20 × 5 = 100 leaves B and D; the last digit of 198 × 51 is 8, so B.) \"You used your head before your pen. That is today's skill.\"",
+   "presentation": "Step 1: Before you write.\nRead all the instructions and the number of questions to be answered.\nDivide the time. If there are 60 questions in 60 minutes, one minute each; leave a hard one and mark it to come back.\nBring a pencil, ruler, eraser, compasses, protractor and set square.\nNever leave the hall early: use the time to check.\n\nStep 2: Questions with options. Teach three tools.\nEstimate: 19.8 × 5.1 is about 100.\nPut the options in: which is a solution of 3x - 7 = x + 5: A 4, B 5, C 6, D 12? Test C: 18 - 7 = 11 and 6 + 5 = 11. So C.\nCross out what is impossible: a discount cannot make a price larger; an answer in base two cannot contain a 2.\nShow with A, B, C, D slips. Example 1: 1011₂ + 110₂ is A 1121₂, B 10001₂, C 1101₂, D 10011₂. (A is impossible; 11 + 6 = 17, so B.)\n\nStep 3: Questions with full working. Marks are given for steps, so show them.\nExample 2: a trader bought 40 plates for ₦18,000. Four broke. She sold the rest at ₦600 each. Find the profit per cent.\nPlates sold = 40 - 4 = 36\nSelling price = 36 × 600 = ₦21,600\nProfit = 21,600 - 18,000 = ₦3,600\nProfit per cent = 3,600/18,000 × 100% = 20%\nEven if the last line is wrong, the lines before it earn marks.\nEnd of the first period.\n\nStep 4: Algebra with a check. Example 3: factorise x² - 3x - 10 and solve (x + 1)/4 + x/3 = 2.\nProduct -10, sum -3: -5 and 2. So (x - 5)(x + 2).\nMultiply by 12: 3(x + 1) + 4x = 24\n7x + 3 = 24\nx = 3\nCheck: 4/4 + 3/3 = 2. Correct.\nExample 4: solve 2x + y = 11 and x - y = 1.\nAdd: 3x = 12, x = 4, y = 3. Check: 8 + 3 = 11.\n\nStep 5: Card race. Groups solve five cards in 15 minutes and write full working.\nCard 1: write 0.00407 in standard form. (4.07 × 10⁻³)\nCard 2: find the compound interest on ₦20,000 at 10% for 2 years. (₦4,200)\nCard 3: 12 people finish a job in 15 days. How long do 20 people need? (9 days)\nCard 4: find the value of 101₂ × 11₂ in base two. (1111₂)\nCard 5: make r the subject of A = 4πr². (r = √(A/(4π)))\nOne group explains each card. Ask: \"Where could a mark be lost?\" (Units, naira sign, base sign, missing working.)\n\nStep 6: Learn from mistakes. Each student writes three lines in the book: \"My usual mistake\", \"The right way\", \"How I check\". Read some without names.\n\nBoard summary:\nBefore: read the instructions, divide the time, begin with what you know.\nOptions: estimate, put the options in, cross out the impossible.\nWorking: one step in each line, units, answer in words.\nProfit % = profit/cost price × 100% = 3,600/18,000 × 100% = 20%\nx² - 3x - 10 = (x - 5)(x + 2)\n(x + 1)/4 + x/3 = 2\n3(x + 1) + 4x = 24\nx = 3\n2x + y = 11 and x - y = 1: add, 3x = 12, x = 4, y = 3\nCheck: put the answer back. Never leave early.",
+   "evaluation": "1. Without working on paper: is 0.49 × 612 nearer to 30, 300 or 3,000?\n2. Which of 4, 6 and 8 is a solution of 5x - 9 = 3x + 7?\n3. Simplify 3/4 + 5/6 - 1/2.\n4. Factorise 2x² - 18.\n5. Find 11010₂ - 111₂ and check in base ten.\n6. Find the simple interest on ₦45,000 for 2 years at 8% per annum.\n7. Solve 3x + 2y = 16 and x + 2y = 8.\nAnswers:\n1. 300\n2. 8\n3. 13/12 = 1 1/12\n4. 2(x + 3)(x - 3)\n5. 10011₂ (26 - 7 = 19)\n6. ₦7,200\n7. x = 4, y = 2",
+   "conclusion": "Ask for one good habit from each row (reading twice, estimating, writing units, checking). Tell the class: \"An examination does not ask whether you know everything. It asks whether you can show what you know.\"",
+   "assignment": "Work in 40 minutes with full working.\n1. Write 5,080,000 in standard form.\n2. Share ₦36,000 in the ratio 2 : 3 : 4.\n3. Solve (2x - 1)/5 = (x + 3)/4.\n4. The square of a number increased by 11 is 75. Find the positive number.\n5. A radio is sold for ₦23,000 at a profit of 15%. Find its cost price.\nAnswers:\n1. 5.08 × 10⁶\n2. ₦8,000, ₦12,000, ₦16,000\n3. 8x - 4 = 5x + 15, 3x = 19, x = 19/3 = 6 1/3\n4. 8\n5. ₦20,000"
+  },
+  {
+   "id": "j3-maths-3-10",
+   "term": 3,
+   "week": 10,
+   "topic": "Preparing for the BECE",
+   "subtopic": "Geometry, measurement, statistics and chance: from sketch to answer",
+   "minutes": 80,
+   "covers": [],
+   "objectives": "By the end of the lesson, students should be able to:\n1. turn a question in words into a labelled sketch\n2. choose the right rule for a problem on angles, lengths or areas\n3. solve mixed problems on geometry, statistics and probability\n4. judge whether an answer is sensible",
+   "materials": "Rulers, compasses, protractors, paper for sketches, question cards for a quiz with four teams",
+   "previous_knowledge": "Students have finished the work on angles, similar shapes, Pythagoras' rule, trigonometry, area and statistics.",
+   "introduction": "Read slowly: \"A goat is tied to one corner of a square house, outside, with a rope shorter than the wall. What shape can it graze?\" Forbid any answer before a sketch. When students draw it, they see at once: three quarters of a circle. \"One small sketch did what ten clever words could not do.\"",
+   "presentation": "Step 1: Sketch and label. Rules: read once and draw; read again and write every number into the sketch; put a letter on what is wanted. A sketch needs no scale, but a right angle must look like one.\nDraw Figure 1 for the goat. The house is 8 m by 8 m, the rope 7 m long.\nArea = 3/4 × 22/7 × 7 × 7 = 115.5 m²\n\nStep 2: Which rule? Let the class make this list:\nAngles only: angle sum of a triangle (180°), quadrilateral (360°), polygon, parallel lines\nRight angle and sides only: Pythagoras' rule\nRight angle, side and angle: sine, cosine, tangent\nSame shape, different size: ratio of sides\nSurface: area formulas\n\nStep 3: Two rules in one problem. Example 1: in Figure 2 ABCD is a trapezium with right angles at A and D. AB = 15 cm, DC = 9 cm and AD = 8 cm. Find BC and the area.\nDraw CE at right angles to AB. AE = 9 cm, EB = 15 - 9 = 6 cm, CE = 8 cm.\nBC² = 6² + 8² = 36 + 64 = 100\nBC = 10 cm\nArea = 1/2 × (15 + 9) × 8 = 96 cm²\nExample 2: find angle B. tan B = 8/6 = 1.333, so B is about 53°.\nAsk if this is sensible: the upright side is longer than the base EB, so the angle must be more than 45°. Yes.\nEnd of the first period.\n\nStep 4: Statistics and chance. Example 3: the ages of 5 cousins are 7, 10, 10, 13 and 15. A sixth cousin joins and the mean becomes 12. How old is she?\nSum of six = 6 × 12 = 72; sum of five = 55; she is 17.\nExample 4: a bag holds 6 red, 4 blue and some green balls. P(red) = 2/5. How many balls are green?\n6 balls are 2/5 of all, so there are 6 ÷ 2 × 5 = 15 balls.\nGreen: 15 - 6 - 4 = 5\n\nStep 5: Team quiz. Four teams, one minute for each card, one point for the sketch or rule and one for the answer.\n1. Each exterior angle of a regular polygon is 40°. How many sides has it? (9)\n2. The bearing of A from B is 200°. Find the bearing of B from A. (020°)\n3. Shadows: a stick of 1 m has 1.5 m, a mast has 12 m. How high is the mast? (8 m)\n4. Find the volume of a cylinder with r = 7 cm and h = 5 cm. (770 cm³)\n5. The scale factor of two similar shapes is 3. The small area is 10 cm². Find the large one. (90 cm²)\n6. Two angles of a triangle are 47° and 86°. Find the third. (47°, so it is isosceles)\n\nStep 6: Is it sensible? Read wrong answers and let students say why they cannot be right: a triangle with angles of 100° and 95°; sin A = 1.6; a hypotenuse shorter than another side; a probability of 5/4; a mean larger than the largest value.\n\nBoard summary:\n1. Read and sketch. 2. Label. 3. Choose the rule. 4. Calculate. 5. Is it sensible? Units?\nRight angle with sides: Pythagoras. Right angle with an angle: sine, cosine, tangent.\nTrapezium AB = 15, DC = 9, AD = 8: EB = 6\nBC² = 6² + 8² = 100, BC = 10 cm\nArea = 1/2 × (15 + 9) × 8 = 96 cm²\nMean of six ages 12: sum 72; five ages sum 55; the sixth is 17.\nP(red) = 2/5 and 6 red: 15 balls in all\nImpossible: sine greater than 1, probability greater than 1, angle sum of a triangle other than 180°",
+   "evaluation": "1. The angles of a quadrilateral are 2x, 3x, 90° and 120°. Find x.\n2. A rectangle has a diagonal of 13 cm and a width of 5 cm. Find its area.\n3. A straight wire 10 m long runs from a peg to the top of a pole and makes 60° with the ground. How high is the pole? (sin 60° = 0.866)\n4. Find the median of 14, 9, 11, 20, 9, 17.\n5. A cube with the numbers 1 to 6 is thrown. Find the probability of a multiple of 3.\n6. Find the area of a circle with a diameter of 28 cm (π = 22/7).\nAnswers:\n1. 5x = 150, x = 30°\n2. Length 12 cm, area 60 cm²\n3. 8.7 m (8.66)\n4. 9, 9, 11, 14, 17, 20: 12.5\n5. 2/6 = 1/3\n6. 616 cm²",
+   "conclusion": "Repeat the five steps with five fingers: sketch, label, rule, calculate, sensible. Wish the class well: \"You have worked through three years of mathematics. Trust your sketches, show your steps and check your answers.\"",
+   "assignment": "Work in 40 minutes with a sketch for each number.\n1. Each interior angle of a regular polygon is 144°. How many sides has it?\n2. A man walks 9 km due west and then 12 km due north. How far is he from the start?\n3. A path 1.5 m wide runs round the inside of a rectangular garden of 20 m by 13 m. Find the area of the path.\n4. In triangle ABC a line PQ is parallel to BC. AP = 6 cm, PB = 3 cm, BC = 12 cm. Find PQ.\n5. The pie chart of 120 students shows 105° for \"reading\". How many students is that?\nAnswers:\n1. Exterior 36°, 10 sides\n2. 15 km\n3. 260 - 17 × 10 = 90 m²\n4. 12 × 6/9 = 8 cm\n5. 35",
+   "figures": [
+    {
+     "n": 1,
+     "title": "The goat at the corner of the house",
+     "alt": "A square house seen from above. The rope of 7 m is tied to one outer corner. The goat can graze three quarters of a circle."
+    },
+    {
+     "n": 2,
+     "title": "Trapezium ABCD with the height CE",
+     "alt": "AB is 15 cm, DC 9 cm and AD 8 cm. There are right angles at A and D. CE stands at right angles to AB and cuts it into 9 cm and 6 cm. BC is asked."
+    }
+   ]
+  }
+ ]
+}

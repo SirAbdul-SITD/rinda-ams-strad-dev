@@ -12,6 +12,7 @@ require_once __DIR__ . '/form-tools.php';
 require_once __DIR__ . '/curriculum-arabic.php';
 require_once __DIR__ . '/lesson-note-draft.php';
 require_once __DIR__ . '/lesson-note-queue.php';
+require_once __DIR__ . '/lesson-library-form.php';
 
 if (!function_exists('ln_ui_post')) {
     function ln_ui_csrf(): string
@@ -157,6 +158,9 @@ if (!function_exists('ln_ui_post')) {
                 if (!ln_ui_owner($v, $note)) {
                     throw new RuntimeException('Only the teacher who wrote it can do that.');
                 }
+                if ($a === 'submit') {
+                    lib_may_send($pdo, $note, $id);
+                }
                 ln_set_status($pdo, $note, $a === 'submit' ? 'submitted' : 'draft');
                 if ($a === 'submit') {
                     ln_tell_ask($pdo, $id);
@@ -164,11 +168,23 @@ if (!function_exists('ln_ui_post')) {
                 ln_ui_flash($a === 'submit' ? 'Sent for approval.' : 'Withdrawn. It is a draft again.');
                 ln_ui_go($back);
             }
+            if ($a === 'figures_off' || $a === 'figures_on') {
+                if (!ln_ui_owner($v, $note)) {
+                    throw new RuntimeException('Only the teacher who wrote it can do that.');
+                }
+                if (!lib_figures_of($pdo, $id)['figures']) {
+                    throw new RuntimeException('This note has no diagrams.');
+                }
+                lib_figures_set($pdo, $id, $a === 'figures_on');
+                ln_ui_flash($a === 'figures_on' ? 'The diagrams are back.' : 'The diagrams are off this note. You can put them back here.');
+                ln_ui_go($back);
+            }
             if ($a === 'delete') {
                 if (!ln_ui_owner($v, $note) && !ln_ui_admin($v)) {
                     throw new RuntimeException('You cannot delete this note.');
                 }
                 ln_delete($pdo, $note, ln_ui_admin($v));
+                lib_origin_gone($pdo, $id);
                 if (ln_ui_admin($v) && !($v['kind'] === 'admin' && (int) $note['teacher_id'] === (int) $v['id'])) {
                     ln_tell_deleted($pdo, $note, (string) ($v['name'] ?? ''));
                 }
@@ -183,7 +199,7 @@ if (!function_exists('ln_ui_post')) {
                 if (!ln_ui_can_review($v, $note)) {
                     throw new RuntimeException('You cannot review this note.');
                 }
-                if (is_string($_POST['seen'] ?? null) && $_POST['seen'] !== lnd_mark($note) . $note['status']) {
+                if (is_string($_POST['seen'] ?? null) && $_POST['seen'] !== lnd_mark($note) . $note['status'] . (lib_figures_of($pdo, $id)['off'] ? '-plain' : '')) {
                     throw new RuntimeException($note['status'] === 'draft' ? 'The teacher took this note back. It is not waiting any more.' : ($note['status'] === 'submitted' ? 'The teacher changed this note after you opened it. Please read it again.'
                         : LN_STATUSES[$note['status']] . ' by ' . ($note['reviewer_name'] ?: 'someone else') . ' after you opened it. Nothing was changed.'));
                 }
@@ -203,7 +219,7 @@ if (!function_exists('ln_ui_post')) {
             ln_ui_flash('Something went wrong. Please try again.', 'danger');
         } catch (RuntimeException $e) {
             if ($a === 'save' || $a === 'save_submit') {
-                $_SESSION['ln_draft'] = array_intersect_key($_POST, array_flip(array_merge(['subject_id', 'term', 'week', 'topic', 'subtopic', 'duration'], array_keys(LN_SECTIONS))));
+                $_SESSION['ln_draft'] = array_intersect_key($_POST, array_flip(array_merge(['subject_id', 'term', 'week', 'topic', 'subtopic', 'duration', 'library_id'], array_keys(LN_SECTIONS))));
             }
             ln_ui_flash($e->getMessage(), 'danger');
         }
@@ -408,12 +424,15 @@ if (!function_exists('ln_ui_post')) {
             $tabs['week'] = 'Weekly check';
             $tabs['reviewers'] = 'Who can approve';
         }
+        if (lib_open($GLOBALS['pdo'] ?? null)) {
+            $tabs = array_slice($tabs, 0, 1, true) + ['library' => 'Ready-made notes'] + $tabs;
+        }
         if (count($tabs) < 2) {
             return '';
         }
         $h = '<ul class="nav nav-tabs mb-3">';
         foreach ($tabs as $k => $label) {
-            $h .= '<li class="nav-item"><a class="nav-link' . ($k === $tab ? ' active' : '') . '" href="' . asg_h($v['self'] . '?tab=' . $k) . '">' . asg_h($label) . '</a></li>';
+            $h .= '<li class="nav-item"><a class="nav-link' . ($k === $tab ? ' active' : '') . '" href="' . asg_h($k === 'library' ? 'lesson-library.php' : $v['notes'] . '?tab=' . $k) . '">' . asg_h($label) . '</a></li>';
         }
         return $h . '</ul>';
     }
@@ -446,6 +465,7 @@ if (!function_exists('ln_ui_post')) {
         }
         [$rows, $pager] = lnq_page(ln_list($pdo, $f));
         $showTeacher = $tab !== 'mine';
+        $care = lib_care_which($pdo, array_column($rows, 'id'));
         ob_start(); ?>
 <div class="container-fluid">
   <div class="row justify-content-center"><div class="col-12">
@@ -472,14 +492,14 @@ if (!function_exists('ln_ui_post')) {
       <div class="col-8 col-md-4 mb-2"><input name="q" value="<?= asg_h($q) ?>" class="form-control form-control-sm" placeholder="Search topic" aria-label="Search"></div>
       <div class="col-4 col-md-2 mb-2"><button class="btn btn-sm btn-outline-primary btn-block">Show</button></div>
     </form>
-    <div class="card shadow-sm mb-4" id="lnList"><div class="list-group list-group-flush">
+    <?= $care ? lib_care_css() : '' ?><div class="card shadow-sm mb-4" id="lnList"><div class="list-group list-group-flush">
       <?php foreach ($rows as $r): ?>
         <a class="list-group-item list-group-item-action" href="<?= asg_h($v['self'] . '?id=' . (int) $r['id']) ?>">
           <div class="d-flex flex-wrap align-items-center">
             <span class="fe fe-file-text fe-24 text-muted mr-3"></span>
             <div class="mr-auto" style="min-width:0;flex:1 1 240px">
               <strong><?= asg_h($r['topic']) ?></strong><?= $r['subtopic'] && !cur_broken($r['subtopic']) ? ' <span class="text-muted">– ' . asg_h($r['subtopic']) . '</span>' : '' ?>
-              <div class="small text-muted"><?= asg_h($r['subject'] . ' · ' . $r['class'] . ' · Term ' . (int) $r['term'] . ', week ' . (int) $r['week'] . ($r['session'] ? ' · ' . $r['session'] : '') . ($showTeacher ? ' · ' . ($r['teacher'] ?: 'Unknown teacher') : '')) ?></div>
+              <div class="small text-muted"><?= asg_h($r['subject'] . ' · ' . $r['class'] . ' · Term ' . (int) $r['term'] . ', week ' . (int) $r['week'] . ($r['session'] ? ' · ' . $r['session'] : '') . ($showTeacher ? ' · ' . ($r['teacher'] ?: 'Unknown teacher') : '')) ?></div><?= lib_care_sign(isset($care[(int) $r['id']])) ?>
             </div>
             <div class="mt-2 mt-md-0"><?= ln_ui_badge($r['status']) ?></div>
           </div>
@@ -511,6 +531,14 @@ if (!function_exists('ln_ui_post')) {
             }
         }
         $subjects = asg_subjects($pdo, (int) $v['id']);
+        $lib = lib_form_open($pdo, $v, $n, $d, $open['draft'], $subjects);
+        $val = $lib['fields'] + $val;
+        $figs = $n ? lib_figures_of($pdo, (int) $n['id']) : ['figures' => [], 'off' => false];
+        $fixed = $figs['figures'] !== [];
+        if (!$fixed && $lib['id'] !== '') {
+            $figs['figures'] = lib_figures(lib_note($lib['id']));
+        }
+        $careId = ($n ? lib_origin_id($pdo, (int) $n['id']) : '') ?: $lib['id'];
         // Scheme topics for the teacher's subjects, so choosing a week fills the topic.
         $scheme = [];
         if ($subjects) {
@@ -530,14 +558,16 @@ if (!function_exists('ln_ui_post')) {
     <div class="d-flex align-items-center my-3"><h2 class="page-title mb-0 mr-auto"><?= $n ? 'Edit lesson note' : 'New lesson note' ?></h2><a class="btn btn-outline-secondary" href="<?= asg_h($back) ?>">Cancel</a></div>
     <?= ln_ui_flash() ?>
     <?= $d ? '' : $open['banner'] ?>
+    <?= $lib['banner'] ?>
     <?php if ($n && $n['status'] === 'returned' && $n['review_comment']): ?>
       <div class="alert alert-danger"><strong>Returned by <?= asg_h($n['reviewer_name'] ?: 'the school') ?>:</strong> <?= nl2br(asg_h($n['review_comment'])) ?></div>
     <?php endif; ?>
     <?php if (!$subjects): ?><div class="alert alert-warning">You have no subjects or class yet. Ask the school office to add you to a subject or a class.</div><?php endif; ?>
     <?php if ($broken): ?><div class="alert alert-info">Some Arabic lines below came from the curriculum with damaged letters. They are not shown when the note is read or printed. Please replace them with your own words.</div><?php endif; ?>
+    <?= lib_care_form($careId, lib_note($careId)['care'] ?? '', $n !== null) ?>
     <form method="post" class="card shadow-sm" id="lnForm" data-guard="<?= $d ? 'unsaved' : '' ?>" action="<?= asg_h($v['self']) ?>">
       <input type="hidden" name="csrf_token" value="<?= asg_h(ln_ui_csrf()) ?>">
-      <input type="hidden" name="id" value="<?= $n ? (int) $n['id'] : '' ?>"><?= lnd_ui_hidden($open) ?>
+      <input type="hidden" name="id" value="<?= $n ? (int) $n['id'] : '' ?>"><?= lnd_ui_hidden($open) ?><input type="hidden" name="library_id" value="<?= asg_h($lib['id']) ?>">
       <div class="card-body">
         <div class="form-row">
           <div class="form-group col-md-6"><label for="lnSubject">Subject and class</label>
@@ -550,6 +580,7 @@ if (!function_exists('ln_ui_post')) {
             <select class="custom-select" id="lnWeek" name="week" required><option value="">Choose…</option><?php for ($w = 1; $w <= LN_WEEKS; $w++): ?><option value="<?= $w ?>"<?= (int) ($val['week'] ?? 0) === $w ? ' selected' : '' ?>>Week <?= $w ?></option><?php endfor; ?></select></div>
         </div>
         <div id="lnSchemeHint" class="small text-muted mb-2" hidden></div>
+        <?= $n || !$subjects ? '' : lib_form_box($pdo) ?>
         <div class="form-row">
           <div class="form-group col-md-6"><label for="lnTopic">Topic</label><input class="form-control" id="lnTopic" name="topic" maxlength="255" required value="<?= asg_h($val['topic'] ?? '') ?>"></div>
           <div class="form-group col-md-4"><label for="lnSub">Sub-topic <span class="text-muted small">(optional)</span></label><input class="form-control" id="lnSub" name="subtopic" maxlength="255" value="<?= asg_h($val['subtopic'] ?? '') ?>"></div>
@@ -565,7 +596,9 @@ if (!function_exists('ln_ui_post')) {
         <?php endif; ?>
         <?php foreach (LN_SECTIONS as $k => [$label, $ph]): ?>
           <div class="form-group"><label for="ln_<?= $k ?>"><?= asg_h($label) ?><?= in_array($k, ['objectives', 'presentation'], true) ? '' : ' <span class="text-muted small">(optional)</span>' ?></label>
-            <textarea class="form-control" id="ln_<?= $k ?>" name="<?= $k ?>" rows="<?= $k === 'presentation' ? 8 : 3 ?>" placeholder="<?= asg_h($ph) ?>"><?= asg_h($val[$k] ?? '') ?></textarea></div>
+            <?php if ($k === 'presentation'): ?><div class="lib-figs-by<?= $figs['figures'] ? ' has-figs' : '' ?>"><?php endif; ?>
+            <textarea class="form-control" id="ln_<?= $k ?>" name="<?= $k ?>" rows="<?= $k === 'presentation' ? 8 : 3 ?>" placeholder="<?= asg_h($ph) ?>"><?= asg_h($val[$k] ?? '') ?></textarea><?php if ($k === 'presentation'): ?>
+            <?= lib_fig_form($figs['figures'], $fixed && $figs['off'], $fixed) ?></div><?php endif; ?></div>
         <?php endforeach; ?>
       </div>
       <div class="card-footer form-actions is-sticky"><?= lnd_ui_sign() ?>
@@ -599,7 +632,7 @@ function lnReady() {
     hint.hidden = !r;
     if (r) {
       hint.textContent = 'Scheme of work for this week: ' + r[0] + (r[1] ? ' – ' + r[1] : '');
-      if (fill && !topic.value.trim()) topic.value = r[0];
+      if (fill && !topic.value.trim()) topic.value = topic.dataset.auto = r[0];
     }
   }
   [s, t, w].forEach(function (el) { el.addEventListener('change', function () { look(true); }); });
@@ -621,6 +654,7 @@ function lnReady() {
       .then(function (r) { return r.json().catch(function () { return {ok: false, error: 'The server sent back something unexpected. Please try again.'}; }); })
       .then(function (d) {
         if (!d.ok) { say(d.error || 'Drafting failed. Please try again.', true); return; }
+        document.getElementById('lnForm').elements.library_id.value = '';
         keys.forEach(function (k) { if (typeof d.sections[k] === 'string') document.getElementById('ln_' + k).value = d.sections[k]; });
         document.getElementById('lnForm').dispatchEvent(new Event('input', {bubbles: true}));
         say('Draft filled in. Read it through and correct anything before you save.');
@@ -639,11 +673,12 @@ function lnReady() {
         $id = (int) $n['id'];
         $owner = ln_ui_owner($v, $n);
         $canReview = ln_ui_can_review($v, $n);
-        $seen = lnd_mark($n) . $n['status'];
+        $mark = lnd_mark($n) . $n['status'];
         $left = $canReview ? lnq_ids($pdo, $v) : [];
         $changes = lnd_ui_on_note($pdo, $v, $n);
         $csrf = ln_ui_csrf();
         $hid = '<input type="hidden" name="csrf_token" value="' . asg_h($csrf) . '"><input type="hidden" name="id" value="' . $id . '">';
+        $from = $canReview && lib_on($pdo) ? lib_origin($pdo, $n) : '';
         $broken = false;
         foreach (['subtopic', ...array_keys(LN_SECTIONS)] as $k) { // only for reading; what is saved stays as it is
             if (ln_ui_broken((string) $n[$k])) {
@@ -651,6 +686,10 @@ function lnReady() {
                 $n[$k] = cur_clean((string) $n[$k]);
             }
         }
+        $figs = lib_figures_of($pdo, $id);
+        $seen = $mark . ($figs['off'] ? '-plain' : ''); // the diagrams taken off or put back count as a change too
+        $care = lib_care_of($pdo, $id);
+        $places = $figs['off'] ? [] : lib_fig_places($n, $figs['figures']);
         ob_start(); ?>
 <style>@media print{.sidebar-left,.topnav,.ln-noprint,.alert{display:none!important}.main-content{margin:0!important;padding:0!important}.card{box-shadow:none!important;border:0!important}}</style>
 <div class="container-fluid">
@@ -672,10 +711,12 @@ function lnReady() {
     <?= ln_ui_flash() . $changes . lnd_ui_script($v) ?>
     <?= $canReview ? lnq_css() . lnq_strip($v, $n, $left) : '' ?>
     <?php if ($broken): ?><div class="alert alert-info">Arabic lines that came from the curriculum with damaged letters are not shown here.<?= $owner ? ' Edit the note to write them in your own words.' : '' ?></div><?php endif; ?>
+    <?= $care !== '' ? lib_care_css() . lib_care_html($care) : '' ?>
     <div class="card shadow-sm mb-4"><div class="card-body">
       <div class="d-flex flex-wrap align-items-start mb-3">
         <div class="mr-auto"><h3 class="h4 mb-1"><?= asg_h($n['topic']) ?></h3>
-          <?php if ($n['subtopic']): ?><div class="text-muted"><?= asg_h($n['subtopic']) ?></div><?php endif; ?></div>
+          <?php if ($n['subtopic']): ?><div class="text-muted"><?= asg_h($n['subtopic']) ?></div><?php endif; ?>
+          <?php if ($from !== ''): ?><div class="small text-muted ln-noprint" id="lnFrom"><span class="fe fe-copy mr-1" aria-hidden="true"></span>From Rinda's ready-made notes, <?= $from === 'same' ? 'not changed' : 'changed by the teacher' ?></div><?php endif; ?></div>
         <div class="ln-noprint"><?= ln_ui_badge($n['status']) ?></div>
       </div>
       <table class="table table-sm table-borderless small mb-3" style="max-width:640px">
@@ -683,9 +724,10 @@ function lnReady() {
         <tr><th class="pl-0">Term / week</th><td>Term <?= (int) $n['term'] ?>, week <?= (int) $n['week'] ?><?= $n['session'] ? ' (' . asg_h($n['session']) . ')' : '' ?></td><th>Duration</th><td><?= asg_h($n['duration'] ?: '–') ?></td></tr>
         <tr><th class="pl-0">Teacher</th><td colspan="3"><?= asg_h($n['teacher'] ?: '–') ?></td></tr>
       </table>
-      <?php foreach (LN_SECTIONS as $k => [$label]): if (trim((string) $n[$k]) === '') continue; ?>
+      <?= $owner && $figs['figures'] ? lib_fig_kit() . lib_fig_switch(count($figs['figures']), $figs['off'], $hid) : ($places ? lib_fig_kit() : '') ?>
+      <?php foreach (LN_SECTIONS as $k => [$label]): if (trim((string) $n[$k]) === '' && empty($places[$k])) continue; ?>
         <h4 class="h6 text-uppercase text-muted mt-3 mb-1"><?= asg_h($label) ?></h4>
-        <div style="white-space:pre-wrap"><?= asg_h($n[$k]) ?></div>
+        <?= lib_fig_text((string) $n[$k], $places[$k] ?? []) . "\n" ?>
       <?php endforeach; ?>
       <?php if ($n['reviewed_at']): ?>
         <hr><div class="small"><strong><?= $n['status'] === 'approved' ? 'Approved' : ($n['status'] === 'returned' ? 'Returned' : 'Last reviewed') ?></strong> by <?= asg_h($n['reviewer_name'] ?: 'the school') ?> on <?= asg_h(date('j M Y', strtotime((string) $n['reviewed_at']))) ?>
@@ -763,6 +805,9 @@ function lnReady() {
         require_once __DIR__ . '/scheme-form.php';
         if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['ln_action'] ?? '') === 'scheme_weeks') {
             scheme_answer($pdo, $v); // the page's own script
+        }
+        if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['ln_action'] ?? '') === 'scheme_library') {
+            lib_scheme_post($pdo, $v);
         }
         if ($_SERVER['REQUEST_METHOD'] !== 'POST' || !in_array($_POST['ln_action'] ?? '', ['scheme_save', 'scheme_copy'], true)) {
             return;
@@ -924,6 +969,7 @@ function lnReady() {
     </form>
     <?php if ($broken): ?><div class="alert alert-info">Some Arabic lines in this scheme came from the curriculum with damaged letters. They are not printed.<?= $canEdit ? ' Please replace them with your own words.' : '' ?></div><?php endif; ?>
     <?php if ($subject): ?>
+      <?= $canEdit ? lib_scheme_html($pdo, $v, $subject, $term, $weeks) : '' ?>
       <div class="row">
         <div class="<?= $canEdit ? 'col-lg-8' : 'col-12' ?> mb-4">
           <?php if ($canEdit): ?><?= scheme_form_html($v, $subject, $term, $weeks, $term === (int) $curTerm ? ln_current_week($pdo, $session, $term) : 0) ?>

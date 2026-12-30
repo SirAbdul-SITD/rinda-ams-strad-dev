@@ -1,0 +1,876 @@
+{
+ "level": "JSS 3",
+ "subject": "Computer Studies",
+ "names": [
+  "Computer Studies",
+  "Information Technology",
+  "Information Technology (IT)",
+  "ICT",
+  "IT",
+  "Computer Science",
+  "Computer",
+  "Computer Studies (ICT)",
+  "Computer Studies/ICT",
+  "Information and Communication Technology",
+  "Computer & IT",
+  "Computer Education"
+ ],
+ "notes": [
+  {
+   "id": "j3-computer-studies-1-01",
+   "term": 1,
+   "week": 1,
+   "topic": "Computer Viruses",
+   "subtopic": "Meaning and kinds of viruses and other malware",
+   "minutes": 40,
+   "covers": [
+    "Computer Viruses"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. define malware and computer virus.\n2. describe six kinds of malware.\n3. compare a computer virus with a germ.\n4. name the damage that malware does.",
+   "materials": "Six cards with the names of malware kinds, six cards with descriptions, chalk. No computer is needed.",
+   "previous_knowledge": "Students know software, files and the safety of data (JSS 2).",
+   "introduction": "Read this short report. \"On Monday the bursar opened a file called FREE_MONEY that a friend had given her. On Tuesday the fee lists had strange names. On Wednesday they were gone.\" Ask, \"Who was in the office? Was the door broken?\" Nobody came in, and still there was a thief. He was hidden in a file.",
+   "presentation": "Step 1: Malware. Programs do what their writers want. Most writers want to help us. Malware, short for malicious software, is any program that is written to do harm, to steal or to spy. A computer virus is the best known kind, and many people call every malware a virus.\n\nStep 2: What is a virus? A computer virus is a program that hides in another file or program, copies itself and passes to other files and computers when that file is opened. Write the three marks on the board: it hides, it copies itself, it needs somebody to open it. Compare with a germ: both need a host, both multiply, both pass on, and both can stay unseen for some time. The difference: a computer virus is written by a person and cannot make people sick.\n\nStep 3: The family. Draw Figure 1 on the board and explain with pictures from daily life.\nVirus: like a germ in food; you must \"eat\" it, that is, open the file.\nWorm: travels alone through a network, from computer to computer, and makes it slow.\nTrojan horse: a gift with a thief inside; it looks like a game or a useful program.\nSpyware: somebody who looks over your shoulder and writes down passwords.\nRansomware: locks your files and asks for money for the key.\nAdware: throws advertisements on the screen all the time.\n\nStep 4: Matching game. Twelve students take the cards. Each kind looks for its description. The class checks. Then read three cases. \"A free game sends all passwords to a stranger.\" Trojan horse with spyware. \"All photos are locked, and a note asks for money.\" Ransomware. \"The network of a bank is flooded, though nobody opened a file.\" Worm.\n\nStep 5: Damage. Collect with the class: files deleted, changed or locked; computer slow; passwords and money stolen; private pictures sent out; work of days lost. Phones and tablets are computers too and can catch malware. Hardware is rarely harmed, but without data the machine is of little use. To write or spread malware is a crime in Nigeria and in most countries.\n\nBoard summary:\nMalware (malicious software): any program written to do harm, to steal or to spy.\nComputer virus: a program that hides in another file, copies itself and spreads when the file is opened.\nKinds of malware:\n1. Virus: hides in files\n2. Worm: travels alone through networks\n3. Trojan horse: looks useful, does harm\n4. Spyware: watches and steals data\n5. Ransomware: locks files, asks for money\n6. Adware: shows unwanted advertisements\nLike a germ: needs a host, multiplies, passes on, hides.\nUnlike a germ: written by a person; does not make people sick.\nDamage: files deleted or locked, slow computer, stolen passwords and money, loss of time.\nWriting or spreading malware is a crime.",
+   "evaluation": "1. What does malware mean?\n2. Define computer virus.\n3. What is the main difference between a virus and a worm?\n4. A program looks like a calendar but sends your passwords to a stranger. What kind of malware is it?\n5. State four kinds of damage done by malware.\n6. Can a student catch malaria from a computer virus? Explain.\nAnswers:\n1. Malicious software: any program written to do harm, to steal or to spy.\n2. A program that hides in another file, copies itself and spreads when the file is opened.\n3. A virus needs a file that somebody opens; a worm travels alone through networks.\n4. A Trojan horse, which also works as spyware.\n5. Any four: files deleted, changed or locked; slow computer; stolen passwords or money; private data sent out; lost time.\n6. No; a computer virus is only a program and works only in computers.",
+   "conclusion": "Go back to the bursar. Students say which kind of malware it probably was and at which moment it came in: when the file was opened.",
+   "assignment": "1. Make a table with the six kinds, how each works, and a comparison from daily life of your own.\n2. Write a story of eight sentences: \"The day the worm came to our school\".\n3. Ask two people whether their phone or computer ever had malware. What happened?\n4. Draw a poster with the three marks of a virus.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Six kinds of malware",
+     "alt": "A table of virus, worm, Trojan horse, spyware, ransomware and adware, each with a picture from daily life and what it does."
+    }
+   ]
+  },
+  {
+   "id": "j3-computer-studies-1-02",
+   "term": 1,
+   "week": 2,
+   "topic": "Computer Viruses",
+   "subtopic": "How malware spreads and the signs of infection",
+   "minutes": 40,
+   "covers": [
+    "Computer Viruses"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. name six ways by which malware enters a computer.\n2. show by a game and by numbers how fast it spreads.\n3. state seven signs of an infected computer.\n4. tell a sign of malware from another fault.",
+   "materials": "Slips of paper for all students (one with a small cross on it), a watch, squared paper.",
+   "previous_knowledge": "Students know the kinds of malware.",
+   "introduction": "Give each student a folded slip. \"Do not show it. Now swap slips with three people, one after the other, and write their names on yours.\" After two minutes ask the one with the cross to stand, then all who swapped with him or her, then all who swapped with those. Soon half of the class stands. \"One file was enough.\"",
+   "presentation": "Step 1: The doors. Draw Figure 1 on the board. Ask for each door, \"Who opens it?\" In most cases the user.\nAttachments and links in messages and e-mails.\nFlash drives and memory cards that went from hand to hand.\nDownloads from unknown pages, above all \"free\" copies of paid software.\nApps from outside the official store.\nNetworks: an infected computer attacks its neighbours.\nOld software with holes that were never closed by an update.\n\nStep 2: How fast? Let one infected computer pass the virus to 2 others every hour. After each hour the number is three times as large.\nStart 1; after 1 hour 3; after 2 hours 9; after 3 hours 27; after 4 hours 81; after 5 hours 243.\nStudents calculate the row themselves by × 3. Draw Figure 2 on the board. Ask, \"When is it cheapest to stop it?\" At the beginning. After five hours all computers of a large college may be infected.\n\nStep 3: Signs. A doctor looks for signs, and so do we.\nThe computer is suddenly much slower, although nothing new was installed.\nFiles disappear, change their names or cannot be opened.\nStrange messages or windows appear.\nPrograms start or stop by themselves.\nThe storage fills up without reason.\nThe antivirus program is switched off and cannot be switched on.\nFriends get messages that you never sent.\nThe battery and the data of a phone are used up very fast.\n\nStep 4: Sign or not? One sign is no proof. Read the cases; students answer \"malware possible\" or \"other cause\".\na) The screen is dark, and the cable is loose. Other cause.\nb) All documents have the new ending .locked. Malware.\nc) The computer is slow, and forty windows are open. Other cause first: close windows.\nd) Your cousin thanks you for a link that you did not send. Malware or a stolen password.\nRule: look for the simple cause first, then scan.\n\nStep 5: First aid. If you suspect malware: stop working, take the computer off the network, do not put your flash drive into another machine, tell the teacher or technician, and do not pay money to anybody who locks files. Paying does not make sure that the files come back.\n\nBoard summary:\nWays malware enters:\n1. Attachments and links in messages\n2. Flash drives and memory cards\n3. Downloads from unknown pages, pirated software\n4. Apps from outside the official store\n5. Networks\n6. Old software without updates\nSpeed: if each computer infects 2 others every hour:\n1, 3, 9, 27, 81, 243\nSigns of infection:\n1. Suddenly very slow\n2. Files missing, renamed or locked\n3. Strange messages and windows\n4. Programs start or stop alone\n5. Storage full without reason\n6. Antivirus switched off\n7. Messages sent that you did not write\nOne sign is no proof. Look for the simple cause first, then scan.\nFirst aid: stop, leave the network, do not use the flash drive elsewhere, tell the technician, do not pay.",
+   "evaluation": "1. Name four ways by which malware enters a computer.\n2. Why are pirated programs dangerous?\n3. A worm starts on 1 computer, and every infected computer infects 1 other each hour. How many are infected after 4 hours?\n4. State four signs of an infected computer.\n5. The computer does not start at all, and there is no light. Is this a sign of a virus? What do you check first?\n6. Why should you take a suspected computer off the network?\nAnswers:\n1. Any four: attachments and links, flash drives, downloads, apps from outside the store, networks, old software.\n2. Nobody knows who changed them; malware is often hidden inside.\n3. The number doubles: 1, 2, 4, 8, 16. So 16 computers.\n4. Any four: slow, files missing or locked, strange messages, programs start alone, storage full, antivirus off, messages you did not write.\n5. Probably not; check power, cable and switch first.\n6. So that the malware cannot travel to the other computers.",
+   "conclusion": "Play the slip game once more, but now half of the class are \"protected\" and refuse every swap. Compare how many stand at the end.",
+   "assignment": "1. Continue the row 1, 3, 9 ... until more than 5,000 computers are infected. After how many hours is it?\n2. Draw a picture of a house with six doors for malware and write on each door who opens it.\n3. Invent three cases like those in Step 4 with answers.\n4. Explain to a younger child in five sentences why not to put every flash drive into a computer.\nAnswers:\n1. 243, 729, 2,187, 6,561: after 8 hours.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Six doors for malware",
+     "alt": "A computer in the middle. Six arrows lead to it from boxes: attachments and links, flash drives, downloads and pirated software, apps from other sources, network, old software without updates."
+    },
+    {
+     "n": 2,
+     "title": "Spread of a virus in five hours",
+     "alt": "A bar chart with 1, 3, 9, 27, 81 and 243 infected computers after 0 to 5 hours. The bars grow faster and faster."
+    }
+   ]
+  },
+  {
+   "id": "j3-computer-studies-1-03",
+   "term": 1,
+   "week": 3,
+   "topic": "Computer Viruses",
+   "subtopic": "Protection, scanning and backup: a practical lesson",
+   "minutes": 80,
+   "covers": [
+    "Computer Viruses"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. explain what an antivirus program does.\n2. state eight rules of protection.\n3. scan a flash drive on a computer or act the scan with paper files.\n4. make a plan for backup copies.",
+   "materials": "A computer with an antivirus program and a flash drive if there are any; ten paper cards as \"files\", three of them with a short secret mark such as QX7 in the text; three envelopes.",
+   "previous_knowledge": "Students know how malware enters and its signs.",
+   "introduction": "Draw a house on the board. \"How does a careful family protect it?\" Students call: a lock, a guard, a dog, a fence, do not open for strangers, keep the papers of the house at grandmother's place. Write each idea down. \"At the end of the lesson we shall find every one of these on a computer.\"",
+   "presentation": "Step 1: Antivirus. An antivirus program is a utility program that finds, stops and removes malware. It knows the marks of many thousands of malware programs, called signatures, and compares every file with its list. It also watches programs that behave strangely. New malware appears every day, so the list must be brought up to date often. An old list is a guard who does not know the new thieves.\n\nStep 2: Scan. To scan means to search files for malware. A quick scan looks at the places where malware usually hides; a full scan looks at all files and takes long. A suspicious file is put into quarantine: a locked place where it cannot run. Then it is cleaned or deleted.\n\nStep 3: Eight rules. Draw Figure 1 on the board and discuss each rule with the ideas from the house.\n1 Use one good antivirus program and update it. 2 Update the operating system and apps. 3 Open no unexpected attachments or links. 4 Scan flash drives before use. 5 Install only from the official source. 6 Use strong passwords, a different one for each service. 7 Keep the firewall on; it is a guard between computer and network. 8 Make backups.\nEnd of the first period.\n\nStep 4: Practice. With a computer: put in the flash drive, open the antivirus program, choose scan, choose the drive, start, read the report (files checked, threats found), remove the drive safely. Each group notes the three numbers. Teacher: use a clean drive; never bring real malware into the room, not even as a test.\nWithout a computer: the ten cards are files. The list of signatures on the board says QX7. A group reads every card and looks for the mark. Three cards go into the envelope \"quarantine\". Then add a card with the new mark ZZ4. Nobody finds it, because it is not on the list. Update the list and scan again.\n\nStep 5: Backup. A backup is a second copy of data, kept in another place. A good plan is 3-2-1: 3 copies, on 2 kinds of storage, 1 of them outside the house. Draw Figure 2 on the board. Example: the marks of a class are on the laptop, on an external drive in the office and in cloud storage. A drive that is always connected is no safe backup, because ransomware locks it too.\n\nStep 6: How long? A full scan checks 90,000 files at 50 files a second: 90,000 ÷ 50 = 1,800 seconds, and 1,800 ÷ 60 = 30 minutes. Good time: the lunch break.\n\nBoard summary:\nAntivirus program: a utility program that finds, stops and removes malware.\nSignature: the mark by which malware is known. The list must be updated.\nScan: searching files for malware. Quarantine: a locked place for suspicious files.\nEight rules:\n1. Antivirus, updated\n2. Update system and apps\n3. No unexpected attachments or links\n4. Scan flash drives\n5. Install only from official sources\n6. Strong, different passwords\n7. Firewall on\n8. Backups\nBackup: a second copy of data in another place.\n3-2-1 plan: 3 copies, 2 kinds of storage, 1 outside the house\nTime of a scan = files ÷ files in a second\n90,000 ÷ 50 = 1,800 s; 1,800 ÷ 60 = 30 min",
+   "evaluation": "1. What does an antivirus program do?\n2. Why must it be updated often?\n3. What is quarantine on a computer?\n4. State five rules of protection against malware.\n5. Explain the 3-2-1 plan.\n6. A scan checks 40 files a second. How many minutes does it need for 60,000 files?\n7. Why is an external drive that is always connected not a safe backup?\nAnswers:\n1. It finds, stops and removes malware.\n2. New malware appears every day, and its marks must be on the list.\n3. A locked place where a suspicious file cannot run.\n4. Any five of the eight rules.\n5. Three copies of the data, on two kinds of storage, one of them outside the house.\n6. 60,000 ÷ 40 = 1,500 s; 1,500 ÷ 60 = 25 minutes.\n7. Ransomware or lightning can reach it at the same time as the computer.",
+   "conclusion": "Match the house with the computer: lock = password, guard at the gate = firewall, dog = antivirus, no strangers = no unknown links, papers at grandmother's = backup.",
+   "assignment": "1. Write a protection plan for a cyber cafe with six rules for customers.\n2. Make a backup plan for the photos and documents of your family, or for the paper records of the school.\n3. A folder has 24,000 files. The scan started at 10:15 and checks 20 files a second. When is it finished?\n4. Explain why a computer with antivirus can still become infected. Give two reasons.\nAnswers:\n3. 24,000 ÷ 20 = 1,200 s; 1,200 ÷ 60 = 20 minutes; finished at 10:35.\n4. For example: the list is old, the malware is new, or the user allows a dangerous program to run.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Eight rules that protect a computer",
+     "alt": "A computer behind a shield. Around it eight numbered rules: antivirus, updates, no unknown attachments, scanning flash drives, official sources, strong passwords, firewall, backups."
+    },
+    {
+     "n": 2,
+     "title": "The 3-2-1 plan for backups",
+     "alt": "Copy 1 on the laptop and copy 2 on an external drive are in the house; copy 3 is outside, in the cloud or in another house."
+    }
+   ],
+   "care": "Read this first: never use a real virus to show how scanning works; the cards are enough. Try cleaning and restoring only on files made for the lesson, and make a backup before you begin."
+  },
+  {
+   "id": "j3-computer-studies-1-04",
+   "term": 1,
+   "week": 4,
+   "topic": "Internet",
+   "subtopic": "Computer networks and how data travels in packets",
+   "minutes": 40,
+   "covers": [
+    "Internet"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. distinguish between LAN and WAN.\n2. name the parts of a school network and their work.\n3. explain packet and router.\n4. act out how a message travels in packets.",
+   "materials": "A sentence written on eight numbered strips of paper, chalk, five students as routers.",
+   "previous_knowledge": "Students know that the internet is a network of networks (JSS 2).",
+   "introduction": "Cut a sentence into eight strips before the class, mix them and give them to eight students. \"Send this letter to the last row by eight different ways.\" The strips arrive in the wrong order. \"Can the last row still read it?\" Yes, because there is a number on every strip. \"In this way every page of the internet comes to you.\"",
+   "presentation": "Step 1: Kinds of networks. A LAN (local area network) joins computers in one place, such as a school, an office or a home. A WAN (wide area network) covers towns, countries or continents; a bank joins its branches by a WAN. The internet is the largest WAN. Between them stands the network of one city, called MAN (metropolitan area network). Ask, \"Which one joins the computers of our school? Which one joins the campuses of a university in two states?\"\n\nStep 2: Inside a school network. Draw Figure 1 on the board.\nSwitch: joins the computers of a LAN by cable and passes data to the right one.\nAccess point: joins phones and laptops by radio (Wi-Fi).\nServer: a strong computer that gives services to others, such as files, printing or web pages.\nClients: the computers that use the services.\nRouter: the gate between the LAN and the internet.\nGive each part to a student, who says, \"I am the ..., I ...\".\n\nStep 3: Why networks? Share one printer, share files, share one internet line, talk to each other, keep backups in one place. Dangers: malware spreads, one fault can stop many, strangers may get in.\n\nStep 4: Packets. Data does not travel in one piece. It is cut into small pieces called packets. Every packet carries the address of the sender, the address of the receiver and its number. Draw Figure 2 on the board. Routers read the address and pass each packet on to the next free way. At the end the packets are put in order again. If one is lost, it is asked for again. The address of a device in the network is a number, the IP address. The rules by which computers talk are called protocols.\n\nStep 5: Act it. Five students are routers. They pass the eight strips to the last row, each to a different neighbour. Let one router \"break down\": the strips take another way. Tear away strip 5: the receiver calls, \"Number 5 is missing!\", and it is sent again.\nWork it out: a photo of 3 MB is sent in packets of 1,500 bytes. With 1 MB counted as 1,000,000 bytes: 3,000,000 ÷ 1,500 = 2,000 packets.\n\nBoard summary:\nLAN: local area network, in one place (school, office).\nMAN: network of one city.\nWAN: wide area network, over towns and countries. The internet is the largest.\nParts:\nSwitch: joins computers by cable\nAccess point: joins devices by Wi-Fi\nServer: gives services to other computers\nClient: uses the services\nRouter: joins the LAN to the internet\nUses: sharing printers, files and the internet line; talking; backup.\nPacket: a small piece of data with sender, receiver and number.\nRouters pass packets on, often by different ways.\nThe receiver puts them in order and asks again for lost ones.\nIP address: number of a device in the network.\nProtocol: rules by which computers talk.\n3,000,000 bytes ÷ 1,500 = 2,000 packets",
+   "evaluation": "1. What do LAN and WAN stand for?\n2. Which kind of network is it: (a) ten computers in a cyber cafe (b) the branches of a bank in twelve states?\n3. What is the work of a router?\n4. What three things does a packet carry besides the data?\n5. Why does the message still arrive if one line is broken?\n6. How many packets of 1,500 bytes are needed for 600,000 bytes?\nAnswers:\n1. Local area network and wide area network.\n2. (a) LAN (b) WAN.\n3. It joins networks and passes packets on towards the right address.\n4. Address of the sender, address of the receiver, number of the packet.\n5. The routers send the packets by another way.\n6. 600,000 ÷ 1,500 = 400 packets.",
+   "conclusion": "The eight students read the sentence in the right order aloud. Then ask three who were routers what they had to read: only the address, not the letter.",
+   "assignment": "1. Draw a network for a small clinic: three computers, a printer, a server, a router. Label the parts.\n2. Write a sentence, cut it into six numbered packets with sender and receiver, and let someone at home put it together.\n3. Compare packets with parcels in a motor park: two similarities and one difference.\n4. A song has 4,500,000 bytes. How many packets of 1,500 bytes is that?\nAnswers:\n4. 4,500,000 ÷ 1,500 = 3,000 packets.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "The network of a school",
+     "alt": "A router stands between the internet and a switch. Cables run from the switch to a server, two computers, a printer and an access point. A phone is joined to the access point by radio."
+    },
+    {
+     "n": 2,
+     "title": "Packets take different ways",
+     "alt": "Six routers between sender and receiver, joined by many lines. Packets 1 and 3 go the upper way, packet 2 the lower way. All arrive at the receiver."
+    }
+   ]
+  },
+  {
+   "id": "j3-computer-studies-1-05",
+   "term": 1,
+   "week": 5,
+   "topic": "Internet",
+   "subtopic": "Ways to connect to the internet; speed and data plans",
+   "minutes": 40,
+   "covers": [
+    "Internet"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. describe five ways of connecting to the internet.\n2. explain bandwidth and the unit Mbps.\n3. calculate the time of a download.\n4. choose a connection for a given place.",
+   "materials": "A narrow and a wide funnel or two bottles with different necks, water, a bowl, chalk.",
+   "previous_knowledge": "Students know networks, bits and bytes.",
+   "introduction": "Fill two bottles, one with a narrow and one with a wide neck. Turn both over the bowl at the same time. Which is empty first? \"Same water, different neck,\" say. \"One school loads a film in two minutes, another needs a whole night. The film is the same. What is different?\"",
+   "presentation": "Step 1: Bandwidth. Bandwidth is the amount of data that a connection can carry in one second. It is the neck of the bottle. The unit is bits per second. 1 Mbps (megabit per second) is one million bits in one second. Write b small for bit and B large for byte: 8 bits are 1 byte. This small letter confuses many buyers.\n\nStep 2: Five ways. Draw Figure 1 on the board.\nMobile data: by radio from the nearest mast. The G stands for generation: 2G for calls and text, 3G, 4G and 5G each much faster than the one before.\nFibre: light runs through thin glass threads; very fast and steady.\nFixed radio link: an antenna on the roof looks at a mast; common for schools and offices.\nSatellite: for places without masts and cables; a dish or flat antenna needs a free view of the sky.\nWi-Fi: joins your phone to a router in the same building. Wi-Fi is not the internet itself, only the last few metres. Ask, \"Can you have full Wi-Fi and no internet?\" Yes, if the line of the router is dead.\n\nStep 3: How long does it take? Time = size in megabits ÷ speed in Mbps. For these sums count 1 MB = 8 megabits.\nExample 1: a file of 50 MB at 10 Mbps. 50 × 8 = 400 megabits; 400 ÷ 10 = 40 seconds.\nExample 2: the same file at 2 Mbps: 400 ÷ 2 = 200 seconds, or 3 minutes 20 seconds.\nIn true life it takes longer, because many people share the line.\n\nStep 4: Which one fits? Groups choose and give a reason: a school with 300 students in Enugu town; a clinic in a village without any mast; a trader who travels between markets; a bank in Kaduna. They look at speed, price, power, distance and number of users.\n\nStep 5: Data plan. A plan gives for example 10 GB for 30 days. How much is that a day? With 1 GB = 1,024 MB: 10 × 1,024 ÷ 30 = 341 MB a day, rounded. Tips to save data: load films over Wi-Fi, switch off automatic play, let apps update only over Wi-Fi, save pages to read them later. Slow internet has many causes: far from the mast, many users, walls, an old device, malware.\n\nBoard summary:\nBandwidth: the amount of data a connection can carry in one second.\nUnit: Mbps, megabits per second. 8 bits (b) = 1 byte (B)\nWays to connect:\n1. Mobile data (3G, 4G, 5G)\n2. Fibre: light in glass threads\n3. Fixed radio link\n4. Satellite\n5. Wi-Fi: from the router to the device in one building\nTime = size in megabits ÷ speed in Mbps\n50 MB × 8 = 400 megabits\n400 ÷ 10 = 40 s\n400 ÷ 2 = 200 s\nChoosing: speed, price, power, distance, number of users.\nSave data: films over Wi-Fi, no automatic play, updates over Wi-Fi.",
+   "evaluation": "1. What is bandwidth?\n2. What is the difference between Mb and MB?\n3. Which connection suits a village without a mast?\n4. How long does a file of 30 MB take at 8 Mbps?\n5. Your phone shows full Wi-Fi, but no page opens. What may be wrong?\n6. Give two tips for saving data.\nAnswers:\n1. The amount of data that a connection can carry in one second.\n2. Mb is megabit, MB is megabyte; 1 MB = 8 Mb.\n3. Satellite.\n4. 30 × 8 = 240 megabits; 240 ÷ 8 = 30 seconds.\n5. The router itself has no connection to the internet.\n6. Any two: films over Wi-Fi, no automatic play, updates only over Wi-Fi, save pages for later.",
+   "conclusion": "Hold up the two bottles. Students say which is fibre and which is an old mobile connection, and what the water stands for.",
+   "assignment": "1. Ask three people how they connect to the internet, what they like and what troubles them. Make a table.\n2. How long does a film of 700 MB take at (a) 20 Mbps (b) 4 Mbps?\n3. A plan has 5 GB for 7 days. How many MB is that a day?\n4. Explain to a parent the sentence: \"Wi-Fi is not the internet.\"\nAnswers:\n2. 700 × 8 = 5,600 megabits. (a) 280 s = 4 min 40 s (b) 1,400 s = 23 min 20 s.\n3. 5 × 1,024 ÷ 7 = 731 MB, rounded.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Five ways to connect",
+     "alt": "Five rows with pictures: mobile data from a mast to a phone, fibre with light in glass threads, a fixed radio link from a mast to an antenna on a roof, a satellite and a dish, and Wi-Fi from a router to a laptop."
+    }
+   ]
+  },
+  {
+   "id": "j3-computer-studies-1-06",
+   "term": 1,
+   "week": 6,
+   "topic": "Internet",
+   "subtopic": "Working together online: cloud storage, shared documents and video meetings",
+   "minutes": 40,
+   "covers": [
+    "Internet"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. explain cloud storage and state three advantages and three risks.\n2. describe how several people work on one document.\n3. list rules for a video meeting.\n4. choose the right online tool for a task.",
+   "materials": "A large sheet of paper, four pens of different colours, chalk; a phone or computer with internet only if the school has one.",
+   "previous_knowledge": "Students know e-mail, services of the internet and networks.",
+   "introduction": "Put one large sheet on the table. Four students with four colours write a story together, all at the same time, one sentence each and then a second one. After two minutes read it aloud. \"Who wrote what?\" The colours tell. \"Now imagine that one writer sits in Yola, one in Warri, one in Accra and one at home in bed.\"",
+   "presentation": "Step 1: The cloud. Cloud storage is space on computers of a firm, reached over the internet, where we keep our files. The \"cloud\" is not in the sky; it stands in large halls full of servers. Draw Figure 1 on the board. From any device with the internet the owner can reach the same file with a password.\nGood: files are not lost with the phone; they can be opened everywhere; they can be shared.\nRisks: without the internet we may not reach them; a weak password opens all; the firm may end the service or ask for more money. So secret papers need care, and a second copy stays at home.\n\nStep 2: Shared documents. One document lies in the cloud, and several people open it. Everybody sees the changes at once, each writer with a colour or a name. The owner decides the rights: view only, comment, or edit. A list of older versions brings back what was deleted by mistake. Repeat the game with the sheet and give rights: one may only look, one may write comments at the edge, two may write.\n\nStep 3: Video meetings. Many people see and hear each other. Doctors talk with a hospital far away, a class listens to a teacher in another state, families meet at a naming ceremony. Rules: come on time; quiet room and light from the front; switch off the microphone when you do not speak; raise a hand; no recording without asking; use only the invitation of people you know; look behind you: what does the camera show?\n\nStep 4: Which tool? Read the tasks; students answer.\nSend a signed letter to an office: e-mail with attachment.\nWrite a group project: shared document.\nKeep photos when the phone is full: cloud storage.\nAsk a quick question: chat.\nTalk to a doctor in another town: video call.\nAsk twenty people the same questions: online form.\n\nStep 5: Services of offices. Many offices now work online: registration for examinations, payment of fees and bills, booking of tickets, forms of government. Always use the true address of the office and keep the number of the payment. If you go through a cyber cafe, sign out at the end and never let the browser keep your password.\n\nBoard summary:\nCloud storage: space on the computers of a firm, reached over the internet, where we keep files.\nAdvantages: safe if the phone is lost; reached from everywhere; easy to share.\nRisks: no internet, no file; weak password; firm may change its service.\nShared document: several people work on one file at the same time.\nRights: view, comment, edit\nOlder versions can be brought back.\nRules for video meetings: on time, quiet place, microphone off when not speaking, raise a hand, no recording without asking.\nRight tool:\nletter with papers: e-mail\ngroup project: shared document\nmany photos: cloud storage\nquick question: chat\nmany people, same questions: online form\nIn a cyber cafe: sign out, never save passwords.",
+   "evaluation": "1. What is cloud storage?\n2. State two advantages and two risks of cloud storage.\n3. What is the difference between the rights \"view\" and \"edit\"?\n4. Name three rules for a video meeting.\n5. Which online tool do you use to write a report with four friends in different towns?\n6. What must you do before you leave a computer in a cyber cafe?\nAnswers:\n1. Space on the computers of a firm, reached over the internet, where we keep files.\n2. For example: safe if the phone is lost, reached from everywhere; no file without internet, weak password opens all.\n3. View: only look; edit: change the document.\n4. Any three: on time, quiet place, microphone off, raise a hand, no recording without asking.\n5. A shared document.\n6. Sign out of all accounts and make sure that no password was saved.",
+   "conclusion": "Look again at the coloured sheet. Ask for one advantage of writing together and one quarrel that may come. How could the right \"comment\" settle it?",
+   "assignment": "1. Plan a group project of four students: who writes which part, who may edit, when do you meet?\n2. Write six rules for a class that has a lesson by video.\n3. A cloud service gives 15 GB free. Photos have 3 MB each, and 1 GB is 1,024 MB. How many photos fit?\n4. Ask at a shop, bank or office which service can now be done online and what people find difficult.\nAnswers:\n3. 15 × 1,024 = 15,360 MB; 15,360 ÷ 3 = 5,120 photos.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "One file in the cloud, three devices",
+     "alt": "A cloud with a document stands for the servers of a firm. Arrows in both directions join it to a phone in Yola, an office computer in Warri and a laptop in Accra."
+    }
+   ]
+  },
+  {
+   "id": "j3-computer-studies-1-07",
+   "term": 1,
+   "week": 7,
+   "topic": "Internet",
+   "subtopic": "Cybercrime, phishing and the digital footprint",
+   "minutes": 40,
+   "covers": [
+    "Internet"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. define cybercrime and name five kinds.\n2. find six warning signs in a false message.\n3. explain digital footprint.\n4. state what a victim should do.",
+   "materials": "The false message of Figure 1 on the board or on a sheet, footprints cut out of paper or drawn with chalk.",
+   "previous_knowledge": "Students know malware and online services.",
+   "introduction": "Say in a warm voice, \"Good news! Your number has won a car in our lottery. To receive it, send only ₦5,000 and your PIN in the next ten minutes.\" Ask, \"Who has got such a message, or knows someone who has?\" Let two tell briefly. \"Today we learn to read it like a detective.\"",
+   "presentation": "Step 1: Meaning. Cybercrime is a crime that is committed with a computer, a phone or over a network. Nigeria has a law against it, the Cybercrimes Act of 2015. Kinds: phishing (false messages that fish for passwords and PINs), false shops and lotteries, breaking into accounts (hacking), stealing somebody's identity, spreading malware, threatening or shaming people (cyberbullying), sharing private pictures. In Nigeria the slang word for internet fraud is \"Yahoo-Yahoo\". It is no clever business but theft: old people lose their savings, honest Nigerians lose trust abroad, and offenders go to prison.\n\nStep 2: The detective. Draw Figure 1 on the board. Students find the signs before you write the numbers: 1 strange sender, 2 no name, 3 fear, 4 hurry, 5 link that is not the address of the bank, 6 asks for PIN. Spelling mistakes are a further sign, but clever thieves write without mistakes.\nThe golden rule: no bank, office or teacher asks for PIN, password or one-time code (OTP) by message or call. Whoever asks is a thief.\n\nStep 3: Three tests. Stop: take a breath. Check: ask the true bank by the number on your card or at the counter, never by the number in the message. Tell: show it to an adult. Try the tests on two cases. \"Your cousin writes from a new number and needs money at once.\" Call the old number. \"A page sells new phones for a tenth of the price, payment first.\" Do not buy.\n\nStep 4: Digital footprint. Everything we do online leaves traces: posts, comments, photos, places, searches. Together they are our digital footprint. Lay the paper feet across the floor; on each stands one trace of an invented student, Tari: birthday, school uniform in a photo, \"We travel on Friday\", an insult to a teacher. What does a thief learn? What does an employer think in ten years? A deleted post may live on as a copy. Before posting ask: Is it true? Is it kind? May my grandmother see it?\n\nStep 5: If it has happened. Tell a trusted adult at once; nobody should be ashamed. Block the card or account at the bank, change passwords, keep the messages as proof, report to the police. Do not answer the thief and do not pay a blackmailer.\n\nBoard summary:\nCybercrime: a crime committed with a computer, a phone or over a network.\nKinds: phishing, false shops and lotteries, hacking, identity theft, malware, cyberbullying.\nPhishing: false messages that fish for passwords and PINs.\nWarning signs:\n1. Strange sender\n2. No name\n3. Fear\n4. Hurry\n5. False link\n6. Asks for PIN, password or code\nGolden rule: nobody honest asks for your PIN, password or OTP.\nStop, check, tell.\nDigital footprint: all traces that we leave online.\nBefore posting: Is it true? Is it kind? May everybody see it, also in ten years?\nIf it happens: tell an adult, call the bank, change passwords, keep proof, report to the police.",
+   "evaluation": "1. What is cybercrime?\n2. What is phishing?\n3. State four warning signs of a false message.\n4. Somebody calls, says he is from the bank and asks for the code that was just sent to you. What do you do?\n5. What is a digital footprint?\n6. Why should you not write online that your whole family is travelling on Friday?\nAnswers:\n1. A crime committed with a computer, a phone or over a network.\n2. Sending false messages to get passwords, PINs and other secrets.\n3. Any four: strange sender, no name, fear, hurry, false link, asks for PIN or code.\n4. End the call, give no code, tell an adult and ask the bank by its true number.\n5. All traces that a person leaves online.\n6. Thieves learn that the house will be empty.",
+   "conclusion": "Read the lottery message of the beginning again. The class calls \"Stop!\" at every warning sign and says which one it is.",
+   "assignment": "1. Write a false message about a scholarship with four warning signs. Your neighbour must find them.\n2. Make a small card \"Stop, check, tell\" for a grandparent, with the golden rule in your own language.\n3. Draw your own digital footprint: which traces have you or your family left this week?\n4. Write a letter of ten sentences to a friend who wants to join \"quick money\" on the internet.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "A false message with six warning signs",
+     "alt": "A phone with an invented message. Numbers show the warning signs: strange sender, no name, fear, hurry, false link, asks for PIN."
+    }
+   ],
+   "care": "Read this first: a student or a family may have been cheated, threatened or shamed online, or a relative may be involved. Ask for no names and no private stories, and say whom one can speak to alone."
+  },
+  {
+   "id": "j3-computer-studies-1-08",
+   "term": 1,
+   "week": 8,
+   "topic": "Digital Divide",
+   "subtopic": "Meaning, kinds and causes of the digital divide",
+   "minutes": 40,
+   "covers": [
+    "Digital Divide"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. define digital divide.\n2. describe the three levels of the divide: access, skill and use.\n3. state six causes with examples from Nigeria.\n4. compare two students by calculation.",
+   "materials": "A rope or chalk line, cards for the steps of the game, chalk.",
+   "previous_knowledge": "Students know ways of connecting to the internet and its services.",
+   "introduction": "All students stand on a line at the back. Read sentences: \"One step forward if there is electricity at your home on most days.\" \"If somebody at home has a smartphone.\" \"If you have used a computer this month.\" Let students play invented persons whose cards you give out, so that nobody has to show the poverty of the family. After six sentences look at the room. \"The race has not begun, and some are already at the door.\"",
+   "presentation": "Step 1: Meaning. The digital divide is the gap between people who have computers and the internet and can use them, and people who have not or cannot. It exists between countries, between town and village, rich and poor, young and old, men and women, and also for people with disabilities.\n\nStep 2: Three levels. Draw Figure 1 on the board as stairs.\nAccess: Is there a device, power, network, money for data?\nSkill: Can the person read, type, search and stay safe?\nUse: Does it bring real gain, such as learning, health, work, trade?\nAsk, \"Bala has a new phone but uses it only for films. On which step does he stand?\" On the first; he needs skill and useful aims to climb. So the gift of a computer alone does not close the divide.\n\nStep 3: Causes. Groups collect causes; bring them together in a list.\nNo or little electricity.\nNo network: masts and cables follow the money, so villages wait longest.\nCost of devices and data compared with income.\nFew computers and trained teachers in schools.\nPeople who cannot read, or do not know the language of the pages.\nAge and fear of new things; customs that keep girls away from machines.\nDisability: a blind person needs a program that reads aloud (screen reader).\nLet students give an example for each cause from their area without naming persons.\n\nStep 4: A comparison. Halima in the city has internet at home and uses it 2 hours a day for learning. Terna in a village can go to a centre 10 km away once a week for 2 hours. In a term of 13 weeks: Halima 2 × 7 × 13 = 182 hours; Terna 2 × 13 = 26 hours. 182 ÷ 26 = 7. Halima has seven times as much time. Then ask, \"Is Terna less clever?\" Certainly not. The divide is about chances, not about brains.\n\nStep 5: First thoughts. Which of the causes could a student change? A village? The government? Mark the causes S, V or G. We go on with this in the next lesson.\n\nBoard summary:\nDigital divide: the gap between people who have computers and the internet and can use them, and people who have not or cannot.\nIt exists between countries, town and village, rich and poor, young and old, men and women.\nThree levels:\n1. Access: device, power, network, money\n2. Skill: reading, typing, searching, safety\n3. Use: real gain for learning, work, health, trade\nCauses:\n1. Lack of electricity\n2. No network in rural areas\n3. High cost of devices and data\n4. Few computers and trained teachers\n5. People who cannot read\n6. Age, fear, customs\n7. Disability without helping tools\nThe divide is about chances, not about brains.",
+   "evaluation": "1. What is the digital divide?\n2. Name the three levels of the digital divide.\n3. State four causes of the digital divide in Nigeria.\n4. A school gets 20 computers, but nobody can teach with them. Which level is missing?\n5. How does a screen reader help to close the divide?\n6. Student A is online 3 hours a week, student B 45 minutes. How many times as long is A online?\nAnswers:\n1. The gap between people who have computers and the internet and can use them, and people who have not or cannot.\n2. Access, skill, use.\n3. Any four: lack of electricity, no network, high cost, few computers and trained teachers, people who cannot read, age and fear, customs, disability.\n4. Skill.\n5. It reads the screen aloud, so that blind people can use a computer.\n6. 3 hours = 180 minutes; 180 ÷ 45 = 4 times.",
+   "conclusion": "Look again at the places where the invented persons stand. Each may name one thing that would let him or her take a step forward.",
+   "assignment": "1. Ask an older person how a letter, news and money travelled when he or she was young. Who was left out at that time?\n2. Draw the three stairs and write under each step two things that are missing in your area and two that are there.\n3. Write a short talk between a grandmother and a grandchild about a phone. Show skill and patience.\n4. Data for a month costs ₦3,000 in this example. What share is it of an income of (a) ₦30,000 (b) ₦300,000?\nAnswers:\n4. (a) 3,000 ÷ 30,000 × 100 = 10% (b) 1%.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Three steps of the digital divide",
+     "alt": "Stairs with three steps. Step 1 access: device, power, network, money. Step 2 skill: read, type, search, be safe. Step 3 use: learning, work, health, trade. One person stands on the first step, one with raised arms on the third."
+    }
+   ],
+   "care": "Read this first: having no phone or computer is no shame. Do not ask who owns what at home; use the invented persons of the note only."
+  },
+  {
+   "id": "j3-computer-studies-1-09",
+   "term": 1,
+   "week": 9,
+   "topic": "Digital Divide",
+   "subtopic": "Effects and ways of bridging the divide: a class survey",
+   "minutes": 80,
+   "covers": [
+    "Digital Divide"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. state five effects of the digital divide.\n2. carry out a small survey without names and present the result in a bar chart.\n3. match ways of bridging the divide with its causes.\n4. write a plan for one action of the class.",
+   "materials": "Small slips of paper without names, a box, squared paper, rulers, coloured pencils.",
+   "previous_knowledge": "Students know the three levels and the causes of the digital divide.",
+   "introduction": "Write on the board: \"The form can only be filled in online. Closing date: Friday.\" Under it: \"Village of Ekpe, no network, Wednesday evening.\" Ask, \"Two days are left. What will happen to Ini, who has the best marks of her village?\" Let the class feel the clock tick for a moment.",
+   "presentation": "Step 1: Effects. Collect with the class and write in two columns.\nFor persons: missed jobs, forms and scholarships; longer ways and higher costs; less knowledge; dependence on others who fill in forms and may cheat.\nFor the country: villages stay behind, firms find too few skilled workers, services reach only a part of the people, young people move to the cities.\n\nStep 2: Plan the survey. A survey asks many people the same questions. Rules: short clear questions, no names, nobody must answer, nobody laughs. Our question: \"Which of these did you use in the last seven days?\" 1 smartphone, 2 internet, 3 computer, 4 none. A person may tick more than one. Students write the ticks on slips and put them into the box.\n\nStep 3: Count. Two students read, two make tallies on the board. An example class of 40 students: smartphone 26, internet 20, computer 6, none 12. In percent: 26 ÷ 40 × 100 = 65%; 20 ÷ 40 × 100 = 50%; 6 ÷ 40 × 100 = 15%; 12 ÷ 40 × 100 = 30%.\nEnd of the first period.\n\nStep 4: Draw it. Draw Figure 1 on the board as a pattern. Every student draws the chart for our own class on squared paper: axes, equal scale, bars of equal width, title. Then ask, \"What does the chart show? What does it not show?\" It does not show how long, how well and for what the internet was used. If the percentages come to more than 100 together, that is no mistake: one student may tick several things.\n\nStep 5: Bridges. Draw Figure 2 on the board. Which measure helps which cause? Discuss who can do it: government, firms, schools, places of worship, families, students. Good examples that already exist in Nigeria: community computer centres, solar panels on schools, free examinations training by radio, screen readers, clubs where students teach others. Ask, \"Which one costs nothing?\" Teaching a neighbour.\n\nStep 6: Our action. Groups write a plan on one page: aim, who is helped, what is needed, who does what, when, how we know that it worked. Example: \"Three students show five market women how to check a payment message. Two Saturdays, one phone. Success: each woman can do it alone.\" Vote for one plan that the class will really carry out, with a teacher present.\n\nBoard summary:\nEffects of the digital divide:\n1. Missed jobs, forms, scholarships\n2. Less knowledge\n3. Higher costs and longer ways\n4. Villages stay behind\n5. Firms lack skilled workers\nSurvey: the same questions to many people; no names; nobody is forced.\nPercentage = number ÷ all × 100\n26 ÷ 40 × 100 = 65%\nWays to bridge the divide:\n1. Power and solar panels for schools\n2. Masts, cables and satellites for rural areas\n3. Cheaper devices and data\n4. Computer centres in communities\n5. Training of teachers and adults\n6. Pages in Nigerian languages, spoken content\n7. Helping tools for people with disabilities\n8. Teaching a neighbour",
+   "evaluation": "1. State four effects of the digital divide.\n2. Why should a survey about phones be without names?\n3. In a class of 50 students 35 used the internet last week. How many percent is that?\n4. Why can the percentages of our survey be more than 100 together?\n5. Match a measure: (a) no electricity (b) grandparents are afraid of phones (c) no network in the village.\n6. What does a chart of the survey not tell us?\nAnswers:\n1. Any four: missed jobs and forms, less knowledge, higher costs, villages stay behind, firms lack skilled workers.\n2. So that nobody is ashamed and all answer honestly.\n3. 35 ÷ 50 × 100 = 70%.\n4. A student may tick more than one answer.\n5. (a) solar panels (b) training by patient helpers (c) masts, cables or satellite.\n6. How long, how well and for what people use the devices.",
+   "conclusion": "Return to Ini and the closing date. Each group names one bridge that would have helped her in time. Agree on the day when the action of the class begins.",
+   "assignment": "1. Ask five people outside school the survey question. Draw a bar chart and write two sentences about it.\n2. Write a letter to your local government: \"Three things that would bring our village online\".\n3. Of 80 homes in a street, 52 have a smartphone and 18 a computer. Find both percentages.\n4. Teach somebody one skill with a phone or a computer. Write what was hard to explain.\nAnswers:\n3. 52 ÷ 80 × 100 = 65%; 18 ÷ 80 × 100 = 22.5%.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "What 40 students used in the last week (example)",
+     "alt": "A bar chart: smartphone 26, internet 20, computer 6, none 12 students."
+    },
+    {
+     "n": 2,
+     "title": "Causes and bridges",
+     "alt": "A table with six causes of the digital divide and the measure that helps against each, for example no electricity and solar panels."
+    }
+   ],
+   "care": "Read this first: the slips carry no names, and nobody has to answer. Do not guess whose slip it is and compare no families, because the result can show who is poor."
+  },
+  {
+   "id": "j3-computer-studies-1-10",
+   "term": 1,
+   "week": 10,
+   "topic": "Careers in Computing",
+   "subtopic": "Computer professionals and their work",
+   "minutes": 40,
+   "covers": [
+    "Computer carrier Opportunities"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. name ten careers that work with computers.\n2. describe the work of six computer professionals.\n3. match a task with the right professional.\n4. name fields outside computing that need computer skills.",
+   "materials": "Cards with tasks (Step 3), chalk, two chairs for the interview.",
+   "previous_knowledge": "Students know hardware, software, networks, programs and safety online.",
+   "introduction": "Write on the board: \"We built one app for paying school fees.\" Ask, \"How many people were needed, and who were they?\" Students guess. Someone planned it, someone drew the screens, someone wrote the program, someone keeps the data, someone teaches the bursars, someone runs when it fails. The row on the board becomes long.",
+   "presentation": "Step 1: Meaning. A career is the work for which a person trains and in which he or she grows over many years. Computing offers careers for people who like to draw, to calculate, to repair, to explain or to organise. It is open to men and women, also to people with disabilities.\n\nStep 2: Who does what? Explain each line with an example.\nSystems analyst: studies how an office works and plans a computer system for it.\nProgrammer (software developer): writes and tests programs.\nDatabase administrator: keeps large amounts of data in order and safe.\nNetwork engineer: builds and repairs networks.\nComputer engineer or technician: builds, installs and repairs machines.\nWeb designer or developer: makes websites.\nGraphic designer: makes posters, labels, pictures.\nCybersecurity expert: protects against attacks.\nData analyst: finds meaning in numbers.\nComputer operator: enters data and runs the machines day by day.\nComputer teacher or trainer: teaches others.\nDraw Figure 1 on the board. Each student chooses the line on the left that fits best and reads the career on the right.\n\nStep 3: Who must come? Read the tasks; students call the career.\n\"The printer makes strange noises and stops.\" Technician.\n\"The hospital wants to change from paper cards to a computer system. Where shall we begin?\" Systems analyst.\n\"Somebody tried to enter our accounts at night.\" Cybersecurity expert.\n\"The new branch in Sokoto must be connected.\" Network engineer.\n\"Which goods are sold best on Fridays?\" Data analyst.\n\nStep 4: Interview. Two chairs, a reporter and a professional. Five questions: What do you do in a day? What do you like? What is hard? What did you learn for it? What is your advice? Three pairs act. The class may add one question.\n\nStep 5: Computers in other careers. Hardly any career is without computers now. The doctor reads pictures on a screen, the farmer sends a drone, the architect draws houses with a program, the journalist writes, films and cuts, the tailor sells online, the bank clerk works with a database. New careers come and old ones change: when typewriters left the offices, typists learnt word processing. So the most important skill is to go on learning.\n\nBoard summary:\nCareer: the work for which a person trains and in which he or she grows over many years.\nComputer professionals:\n1. Systems analyst: studies an office and plans the system\n2. Programmer: writes and tests programs\n3. Database administrator: keeps data in order and safe\n4. Network engineer: builds networks\n5. Computer engineer, technician: builds and repairs machines\n6. Web designer: makes websites\n7. Graphic designer: posters, labels, pictures\n8. Cybersecurity expert: protects against attacks\n9. Data analyst: finds meaning in numbers\n10. Computer operator: enters data\n11. Computer teacher: teaches others\nOthers who need computer skills: doctors, farmers, architects, journalists, traders, bankers.",
+   "evaluation": "1. What is a career?\n2. Name six careers in computing.\n3. What is the difference between a systems analyst and a programmer?\n4. Who should be called when (a) the network of a school fails (b) a firm needs a logo?\n5. How do computers help an architect?\n6. Why must a computer professional go on learning?\nAnswers:\n1. The work for which a person trains and in which he or she grows over many years.\n2. Any six from the board.\n3. The analyst studies the office and plans the system; the programmer writes the program.\n4. (a) network engineer (b) graphic designer.\n5. He or she draws, changes and shows plans of houses with a program.\n6. Machines and programs change all the time.",
+   "conclusion": "Return to the app for school fees. The class writes a professional beside every work that was guessed at the beginning.",
+   "assignment": "1. Choose two careers from the list and compare them: work, tools, what you like and dislike.\n2. Interview a person who works with a computer (cafe, bank, clinic, school office) with the five questions.\n3. Write a job advertisement for a computer technician in your school: tasks, skills, how to apply.\n4. Which career fits a student who (a) likes drawing (b) likes riddles and logic (c) likes explaining? Give reasons.\nAnswers:\n4. For example (a) graphic or web designer (b) programmer or cybersecurity expert (c) computer teacher or trainer.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "What do I like, and which career fits?",
+     "alt": "Nine pairs of boxes: who likes to draw may become a graphic or web designer, who likes riddles a programmer, who likes to repair a technician, and so on to computer teacher for those who like to explain."
+    }
+   ]
+  },
+  {
+   "id": "j3-computer-studies-2-01",
+   "term": 2,
+   "week": 1,
+   "topic": "Careers in Computing",
+   "subtopic": "Skills, training and the first steps to a career",
+   "minutes": 40,
+   "covers": [
+    "Computer carrier Opportunities"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. name skills and qualities that a computer professional needs.\n2. describe the way from JSS 3 to a computer career.\n3. state the work of two professional bodies.\n4. plan first steps and small honest earnings.",
+   "materials": "Exercise books, chalk, a small bag with folded slips (skills).",
+   "previous_knowledge": "Students know careers in computing.",
+   "introduction": "\"Two people want to repair your phone,\" say. \"The first knows everything about phones, but he came two hours late and laughs at your question. The second must look up one step, but he comes on time, explains the price and gives back every screw. Whom do you call next time?\" Write the reasons on the board.",
+   "presentation": "Step 1: Two kinds of skills. Skills of the trade: typing, using programs, writing code, repairing, English and Mathematics. Skills with people (soft skills): honesty, keeping time, patience, clear speech, working in a team, going on learning. Students draw slips from the bag, for example \"keeps secrets\" or \"can count bits\", and place them in the right column. \"Keeps secrets\" is most important for those who see the data of others.\n\nStep 2: The way. Draw Figure 1 on the board. After JSS 3 a student chooses subjects. For computing Mathematics is needed almost everywhere, with English, Computer Studies or Data Processing, and Physics for engineering. There is more than one way.\nSenior school, then university: Computer Science, Software or Computer Engineering, Cybersecurity, Information Technology.\nPolytechnic: National Diploma (ND) and Higher National Diploma (HND).\nTechnical college, apprenticeship or a training centre: repair, networks, graphics.\nCertificates of the industry can be added at every age.\nAll ways need practice: small programs, designs, repaired machines. A collection of own works is called a portfolio.\n\nStep 3: Professional bodies. The Nigeria Computer Society (NCS) brings people of the profession together. The Computer Professionals Registration Council of Nigeria (CPN) registers professionals and sets rules for the work. Doctors and engineers have such bodies too. Ask why: customers must be able to trust.\n\nStep 4: Small earnings now. With permission of parents a student can type and print for others, design invitations, teach older people, make price lists for shops. Work it out: Zainab types 12 pages at ₦200: ₦2,400. Paper, ink and power cost ₦50 a page: 12 × 50 = ₦600. She keeps 2,400 - 600 = ₦1,800. Honest rules: name the price before the work, keep the date, keep papers of others secret, never help to forge a certificate or a result.\n\nStep 5: My plan. Every student writes three lines: a career that interests me; a skill that I have; a skill that I will practise in the next holiday. Two or three read aloud if they like.\n\nBoard summary:\nSkills of the trade: typing, programs, coding, repair, Mathematics, English.\nSkills with people: honesty, time, patience, clear speech, teamwork, learning.\nWays to a career:\n1. Senior school → university (Computer Science, Engineering, Cybersecurity)\n2. Senior school → polytechnic (ND, HND)\n3. Technical college, apprenticeship, training centre\nHelpful subjects: Mathematics, English, Computer Studies or Data Processing, Physics.\nPortfolio: a collection of own works.\nNCS: Nigeria Computer Society, brings professionals together.\nCPN: Computer Professionals Registration Council of Nigeria, registers them and sets rules.\nSmall earnings: typing, design, teaching, price lists.\n12 pages × ₦200 = ₦2,400; costs ₦600; left ₦1,800\nHonest rules: price first, on time, keep secrets, never forge.",
+   "evaluation": "1. Name two skills of the trade and two skills with people.\n2. Which school subject is needed for almost all computer careers?\n3. Name two ways to a computer career after senior school.\n4. What is the work of the CPN?\n5. What is a portfolio?\n6. Emeka designs 15 invitations at ₦350 each and spends ₦1,650. How much is left?\n7. Why must a computer technician be able to keep secrets?\nAnswers:\n1. For example typing and repairing; honesty and keeping time.\n2. Mathematics.\n3. University and polytechnic (or a training centre).\n4. It registers computer professionals and sets rules for their work.\n5. A collection of a person's own works that shows what he or she can do.\n6. 15 × 350 = 5,250; 5,250 - 1,650 = ₦3,600.\n7. He or she sees private letters, pictures and passwords of customers.",
+   "conclusion": "Ask again for the two people with the phone. The class draws the \"perfect\" third technician on the board, with words round the figure for both kinds of skills.",
+   "assignment": "1. Write a plan for a holiday of four weeks in which you learn one computer skill, also if there is no computer at home.\n2. Ask a professional or a student of a higher school how he or she started. Write six sentences.\n3. Make a list of five works that could go into your portfolio.\n4. Someone offers you money to change the marks on a result sheet. Write what you answer and why.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Ways from JSS 3 to a computer career",
+     "alt": "From JSS 3 one way leads through senior school to university or polytechnic, another through technical college or apprenticeship to a training centre and certificates. All lead to a computer career."
+    }
+   ]
+  },
+  {
+   "id": "j3-computer-studies-2-02",
+   "term": 2,
+   "week": 2,
+   "topic": "Database",
+   "subtopic": "Meaning of database; table, record and field",
+   "minutes": 40,
+   "covers": [
+    "Database"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. define database and database management system.\n2. identify field, record and table.\n3. compare a paper file with a database.\n4. name six places where databases are used.",
+   "materials": "A class register or attendance book, ten library or index cards made from paper, chalk.",
+   "previous_knowledge": "Students know data, information and files.",
+   "introduction": "Hand the class register to a student. \"Find the phone number of Musa's father.\" That takes some seconds. \"Now find all students who were born in May.\" The student turns page after page. Stop the watch after one minute. \"A bank has millions of customers. How does the clerk find one of them before you have sat down?\"",
+   "presentation": "Step 1: Meaning. A database is an organised collection of related data, kept in such a way that it can be found, changed and used easily. \"Organised\" is the important word: a heap of papers holds data but is no database. A register, a phone book, a dictionary and a box with cards are databases on paper.\n\nStep 2: The parts. Draw Figure 1 on the board.\nTable: data about one kind of thing, for example STUDENTS, in rows and columns.\nField: one column; one kind of data about everybody, such as Town.\nRecord: one row; all data about one person or thing.\nIn one box of the table stands one value, such as Kano.\nLet students point: \"Show the field Class. Show the record of Ngozi. What is the value of Town in record 3?\"\nThen build from small to large: characters make a value, values make a record, records make a table, tables make a database.\n\nStep 3: DBMS. A database management system (DBMS) is the software with which we create, fill, search and protect a database. Examples: Microsoft Access, LibreOffice Base, MySQL, Oracle. The database is the store with goods, the DBMS is the storekeeper: nobody takes from the shelf himself.\n\nStep 4: Paper or computer? Make a table with the class. A paper file is cheap, needs no power and is easy to begin. A database searches in seconds, sorts anew at any time, lets many people use the data, takes little room, gives reports. But it needs power, training and backup, and a careless user can spoil much with one key.\n\nStep 5: Where? Collect: school (students, fees), bank (accounts), hospital (patients), library (books), phone company (numbers), airline and bus firm (seats), police (vehicles), examination bodies (candidates), shop (goods). For three of them name two fields. Hospital: name, blood group. Shop: article, price.\n\nStep 6: Live database. Eight students come forward. Call: \"Record 4, step forward!\" \"Field: month of birth!\" All eight say only their month. \"Records with month of birth May!\" Those step out. The class has just asked a question to a database.\n\nBoard summary:\nDatabase: an organised collection of related data that can be found, changed and used easily.\nTable: data about one kind of thing in rows and columns.\nField: a column, one kind of data (for example Town).\nRecord: a row, all data about one person or thing.\nFrom small to large: characters → value → record → table → database\nDBMS (database management system): software to create, fill, search and protect a database. Examples: Access, LibreOffice Base, MySQL.\nAdvantages over paper:\n1. Quick search\n2. Easy sorting\n3. Many users\n4. Little room\n5. Reports\nNeeds: power, training, backup.\nUsed in: schools, banks, hospitals, libraries, phone companies, shops, police.",
+   "evaluation": "1. What is a database?\n2. What is the difference between a field and a record?\n3. What does DBMS mean? Give two examples.\n4. A table has 45 students and the columns ID, Name, Class, Town. How many records and how many fields has it?\n5. State three advantages of a database over a paper file.\n6. Name four fields for a table about the patients of a clinic.\nAnswers:\n1. An organised collection of related data that can be found, changed and used easily.\n2. A field is a column with one kind of data; a record is a row with all data about one person or thing.\n3. Database management system; for example Access and MySQL.\n4. 45 records and 4 fields.\n5. Any three: quick search, easy sorting, many users, little room, reports.\n6. For example card number, name, date of birth, blood group.",
+   "conclusion": "Give back the register. Students say what is the table, a record and a field in it, and what the clerk of the bank does that the register cannot do.",
+   "assignment": "1. Make a table on paper with five records about members of your family or friends: name, year of birth, town, favourite food.\n2. Write the names of six fields for a table about motorcycles that are registered in a state.\n3. Look for three databases on paper in your surroundings. Write what is a record in each.\n4. Explain with the storekeeper what a DBMS does.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Table, field and record",
+     "alt": "A table STUDENTS with ID, Name, Class and Town and four records: 101 Ada, JSS 3 A, Enugu; 102 Musa, JSS 3 B, Kano; 103 Ngozi, JSS 3 A, Jos; 104 Tunde, JSS 3 C, Ibadan. The column Town is marked as a field, the row of Ngozi as a record."
+    }
+   ]
+  },
+  {
+   "id": "j3-computer-studies-2-03",
+   "term": 2,
+   "week": 3,
+   "topic": "Database",
+   "subtopic": "Designing a table: data types and the primary key",
+   "minutes": 80,
+   "covers": [
+    "Database"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. choose the right data type for each field.\n2. explain primary key and give good examples.\n3. design a table for a given purpose.\n4. create the table on a computer or on ruled paper and enter five records.",
+   "materials": "Computer with a database program if there is one; ruled paper, rulers, pencils; ten paper cards with false entries (Step 2).",
+   "previous_knowledge": "Students know table, field and record.",
+   "introduction": "Write on the board: \"Mr Sani took the book.\" Say, \"In our school are three men named Mr Sani. The librarian writes to all three. Two are angry.\" Ask, \"How can the librarian make sure that every reader is found without mistake?\" Someone will say: a number.",
+   "presentation": "Step 1: First think, then type. Before a table is made we answer four questions: What is it for? About what is each record? Which fields are needed? Which kind of data stands in each field? Fields that nobody uses only cost work. A field should hold one thing only: Surname and First name in two fields, so that both can be sorted.\n\nStep 2: Data types. The data type tells the program what may stand in a field.\nText (short text): names, words, also phone numbers.\nNumber: for counting and calculating.\nDate: birthdays, days of a loan.\nCurrency: amounts of money.\nYes/No: only two answers, for example paid or not.\nAsk, \"Why is a phone number text?\" Nobody adds phone numbers, and as a number 0803 would lose its first 0. Show the cards with false entries: \"Age: twelve\", \"Date of birth: 31/02/2012\", \"Paid: perhaps\". The right data type would refuse them.\n\nStep 3: Primary key. A primary key is a field whose value is different for every record, so that each record can be found without mistake. A name is no good key, since two people can have the same name; age and class are worse. Good: admission number, account number, number plate. It may not be empty and may not appear twice.\nEnd of the first period.\n\nStep 4: The design. Draw Figure 1 on the board. It is the plan of a table for the school library. Go through every line: name of the field, type, example. Field size limits the number of characters; for BookID five are enough. Let students say which field is the key and why Copies is a number but BookID is text.\n\nStep 5: Make it. With a computer: start the database program, choose a new empty database and give it a name, open a new table in design view, type the fields and choose the types, set the primary key, save the table as BOOKS, open it and enter five records. The program saves each record when you leave it. Without a computer: rule the table on paper, write the types under the field names, and enter five invented books. A neighbour plays the program and refuses every wrong entry with the words \"wrong type\" or \"key twice\".\n\nStep 6: Practice. Groups design a table for one of these: goats of a farm, players of a school team, customers of a tailor. At least five fields, with types and key. Compare on the board.\n\nBoard summary:\nBefore making a table: What is it for? What is a record? Which fields? Which types?\nData types:\nText: names, words, phone numbers\nNumber: counting, calculating\nDate: birthdays, loans\nCurrency: money\nYes/No: paid or not\nPrimary key: a field whose value is different for every record; never empty, never twice. Examples: admission number, account number, BookID.\nA name is no good key: two people can have the same name.\nTable BOOKS:\nBookID, text, primary key\nTitle, text\nSubject, text\nYear, number\nCopies, number\nBought on, date\nOn loan, yes/no\nSteps on the computer: new database → new table → fields and types → key → save → enter records",
+   "evaluation": "1. Which data type suits (a) date of admission (b) school fee (c) surname (d) \"has a laptop\"?\n2. Why is a phone number stored as text?\n3. What is a primary key?\n4. Why is the field Class not a good primary key for a table of students?\n5. Which entry is wrong, and why: Year of birth 2012, Copies \"many\", Paid Yes?\n6. Name five fields and the key for a table about the cars of a transport firm.\nAnswers:\n1. (a) date (b) currency (c) text (d) yes/no.\n2. Nobody calculates with it, and as a number it would lose the 0 at the beginning.\n3. A field whose value is different for every record, so that each can be found without mistake.\n4. Many students are in the same class, so the value appears many times.\n5. Copies \"many\", because the field is a number.\n6. For example number plate (key), type, seats, driver, date of last service.",
+   "conclusion": "Return to the three men named Mr Sani. The class designs in one minute the smallest table that ends the trouble: ReaderID, Name, Phone.",
+   "assignment": "1. Design a table for the patients of a small clinic with seven fields, types and key.\n2. Enter six invented records in your table and test every entry against its type.\n3. Which of these can be a primary key for people: favourite colour, phone number, number of the identity card, village? Give reasons.\n4. Find the mistakes in this design: field \"Name and age\", type number; field \"Price\", type date; no key.\nAnswers:\n3. The number of the identity card is best, since nobody else has it. A phone number can change or be shared; colour and village are the same for many.\n4. Name and age are two fields, and a name is text; Price should be currency; a key such as ArticleID is missing.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Design of the table BOOKS",
+     "alt": "Seven fields with type and example: BookID as text and primary key, Title, Subject, Year, Copies, Bought on as a date, On loan as yes or no."
+    }
+   ]
+  },
+  {
+   "id": "j3-computer-studies-2-04",
+   "term": 2,
+   "week": 4,
+   "topic": "Database",
+   "subtopic": "Sorting, filtering and queries",
+   "minutes": 80,
+   "covers": [
+    "Database"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. sort records in ascending and descending order.\n2. explain query and filter.\n3. write simple conditions with =, <, > and with AND and OR.\n4. find the result of a query in a small table.",
+   "materials": "Computer with the table BOOKS if there is one; six large cards for each group, each with one record of Figure 1.",
+   "previous_knowledge": "Students can design a table and enter records.",
+   "introduction": "Give each of six students one book card. \"Line up by the title from A to Z!\" Then, \"Now by the number of copies, the smallest first!\" Then, \"Only the science books, one step forward!\" The class watches how the same cards move three times. \"Nothing was written anew. We only asked differently.\"",
+   "presentation": "Step 1: The table. Draw Figure 1 on the board. Read some records so that everybody knows the table. The titles are invented.\n\nStep 2: Sorting. Sorting is putting records in order by one field. Ascending: A to Z, small to large, old to new. Descending: Z to A, large to small. Whole records move, never only one column; otherwise each title would get the wrong number. Sort by Copies ascending: B04 (1), B02 (2), B05 (3), B01 (4), B03 (5), B06 (6). Groups lay their cards by Title ascending: Cells and Plants, Fair Shares, Maths Puzzles, Our Soil, Rivers of Home, The Drummer.\n\nStep 3: Query. A query is a question to the database. The answer is a list of all records that meet a condition. A filter does the same for a moment and hides the others; a query can be saved and used again tomorrow. Conditions:\nSubject = \"Science\" gives B03 and B05.\nCopies < 3 gives B02 and B04.\nYear > 2019 gives B02, B04 and B05.\nAsk before each answer, \"Which cards step forward?\"\nEnd of the first period.\n\nStep 4: Two conditions. Draw Figure 2 on the board. AND: both conditions must be true; the list gets shorter. OR: at least one must be true; the list gets longer.\nSubject = \"Story\" AND Year > 2020: only B04. B01 is a story but from 2019.\nSubject = \"Maths\" OR Subject = \"Science\": B02, B03, B05, B06.\nIn daily speech we say \"all maths and science books\" and mean OR. Let students feel the trap: no book is maths and science at the same time, so AND would give an empty list.\n\nStep 5: Do it. With a computer: open BOOKS, click into a column and choose sort; then create a query, choose the table and the fields Title and Copies, write < 3 in the row for criteria under Copies, run it, save it as FewCopies. Change a record to 2 copies and run it again: the new answer comes by itself. Without a computer: one group is the DBMS with the six cards, another writes queries on slips. The DBMS lays out the answer. Then change the roles.\n\nStep 6: Use. Which readers have kept a book too long? Which students have not paid? Which goods must be bought? Every one of these questions is a query.\n\nBoard summary:\nSorting: putting records in order by one field.\nAscending: A to Z, small to large. Descending: Z to A, large to small.\nWhole records move together.\nQuery: a question to the database; the answer is all records that meet a condition.\nFilter: shows them for a moment and hides the others.\nConditions:\n= equal, < smaller than, > larger than\nSubject = \"Science\": B03, B05\nCopies < 3: B02, B04\nAND: both conditions must be true\nStory AND Year > 2020: B04\nOR: at least one condition must be true\nMaths OR Science: B02, B03, B05, B06\nSteps: new query → choose table and fields → write the condition → run → save",
+   "evaluation": "1. What does \"descending\" mean for numbers?\n2. Why must whole records move when a table is sorted?\n3. What is a query?\n4. Use Figure 1: which books answer the condition Copies > 4?\n5. Which books answer Subject = \"Science\" AND Year > 2019?\n6. Which books answer Year < 2018 OR Copies = 1?\n7. A school wants a list of all girls of JSS 3. Write the condition.\nAnswers:\n1. From the largest to the smallest.\n2. Otherwise the data of one record would be mixed with those of another.\n3. A question to the database; the answer is the records that meet a condition.\n4. B03 and B06.\n5. B05.\n6. B06 (2017) and B04 (1 copy).\n7. Sex = \"F\" AND Class = \"JSS 3\".",
+   "conclusion": "Six new students take the cards. The class calls two last queries, one with AND and one with OR, and checks that nobody steps forward by mistake.",
+   "assignment": "1. Sort the books of Figure 1 by Year, descending. Write the BookIDs.\n2. Write three queries for a table of patients (Name, Age, Town, Illness) and say who would need each.\n3. Make ten cards with records about foods (name, kind, price). Try two queries with somebody at home.\n4. Explain with an example why \"and\" in daily speech can mean OR in a query.\nAnswers:\n1. B04 (2022), B02 (2021), B05 (2020), B01 (2019), B03 (2018), B06 (2017).",
+   "figures": [
+    {
+     "n": 1,
+     "title": "The table BOOKS",
+     "alt": "Six invented books: B01 Rivers of Home, Story, 2019, 4 copies; B02 Maths Puzzles, Maths, 2021, 2; B03 Our Soil, Science, 2018, 5; B04 The Drummer, Story, 2022, 1; B05 Cells and Plants, Science, 2020, 3; B06 Fair Shares, Maths, 2017, 6."
+    },
+    {
+     "n": 2,
+     "title": "Two conditions with AND and OR",
+     "alt": "Left two circles that overlap, Story and Year larger than 2020: AND gives only the middle, B04. Right two circles, Maths with B02 and B06 and Science with B03 and B05: OR gives all four."
+    }
+   ]
+  },
+  {
+   "id": "j3-computer-studies-2-05",
+   "term": 2,
+   "week": 5,
+   "topic": "Database",
+   "subtopic": "Linked tables, forms, reports and data privacy",
+   "minutes": 40,
+   "covers": [
+    "Database"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. explain why data is divided into linked tables.\n2. follow a link from one table to another.\n3. distinguish between form and report.\n4. state five duties of people who keep personal data.",
+   "materials": "Two sheets of paper with the tables of Figure 1, string, chalk.",
+   "previous_knowledge": "Students know primary key, sorting and queries.",
+   "introduction": "Write one line on the board and copy it three times: \"S02, Musa Bello, JSS 3 A, 12 Hill Road, Jos, book B04\". \"Musa borrows many books,\" say. \"So we write all this for each book. Now Musa moves to another street.\" Groan. \"In how many places must we change it, and what happens if we forget one?\"",
+   "presentation": "Step 1: Two tables are better than one. If the same data stands in many places, it costs work and room and soon does not agree. So each thing gets its own table: STUDENTS holds every student once, LOANS holds every loan. Draw Figure 1 on the board. The field StudentID stands in both. In STUDENTS it is the primary key; in LOANS it points to the student and is called a foreign key. Such linked tables are a relational database.\n\nStep 2: Follow the link. Hang the two sheets on the wall and stretch the string. Questions: Who has borrowed B04? LOANS says S02; STUDENTS says Musa Bello. How many loans has Musa? Two. Which class is the reader of loan L3 in? S01, Ada Obi, JSS 3 B. One address changes: how many places must be corrected now? One.\nOne student can have many loans, but every loan belongs to one student: a one-to-many link. Ask for another example: one class, many students.\n\nStep 3: Form and report. Draw Figure 2 on the board. A form is a page on the screen for entering and showing one record at a time; it is easy for the clerk and prevents mistakes. A report is a neat list or summary for reading and printing, with title, date and totals. Data goes in through forms and comes out through queries and reports. \"Which one does the principal get before the meeting?\" The report.\n\nStep 4: Privacy. A database about people holds their secrets: address, illness, marks, debts. Nigeria protects such personal data by a law, the Data Protection Act of 2023. Duties of all who keep data: collect only what is needed and say what for; ask for consent; keep it correct; lock it with passwords, so that each person sees only what the work needs; do not pass it on; delete it when it is no longer needed. Every person may ask what is stored about him or her.\n\nStep 5: Decide. Students answer allowed or not allowed: A clerk sells phone numbers of parents. Not allowed. A nurse reads the card of her patient. Allowed. A clerk looks up the illness of a neighbour out of curiosity. Not allowed. The school sends results to the parents. Allowed.\n\nBoard summary:\nRelational database: several tables that are linked by keys.\nWhy: each fact is written once, less work, fewer mistakes.\nPrimary key: StudentID in STUDENTS\nForeign key: StudentID in LOANS, points to the student\nOne-to-many link: one student, many loans.\nForm: a page on the screen for entering and showing one record.\nReport: a neat list or summary for reading and printing.\nDuties with personal data:\n1. Collect only what is needed\n2. Say what for and ask for consent\n3. Keep it correct\n4. Protect it with passwords\n5. Do not pass it on\n6. Delete it when not needed\nNigeria has a law for this, the Data Protection Act of 2023.",
+   "evaluation": "1. Why is a student's address not written into every loan?\n2. What is a foreign key?\n3. Use Figure 1: in which class is the reader who has borrowed book B02?\n4. What is the difference between a form and a report?\n5. State three duties of people who keep personal data.\n6. A friend works in a phone shop and offers you the number of a singer from the database. What is wrong with this?\nAnswers:\n1. It would be written many times, and after a change some entries would be wrong.\n2. A field that points to the primary key of another table.\n3. B02 is in loan L4, reader S03, Ngozi Eze, JSS 3 A.\n4. A form is for entering and showing single records on the screen; a report is a neat list or summary for reading and printing.\n5. Any three of the six duties on the board.\n6. Personal data may be used only for its purpose; passing it on without consent is against the law and the trust of the customer.",
+   "conclusion": "Musa moves again. A student corrects the address in one place, and the class follows the string and shows that both loans now lead to the right street.",
+   "assignment": "1. Design two linked tables for a clinic: PATIENTS and VISITS. Name four fields in each and the key that links them.\n2. Draw a form for entering a new student.\n3. Write a report on paper: list of loans with title, date and the total number.\n4. Think of a form that you or your parents filled in. Which fields were needed, and which were not?",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Two linked tables",
+     "alt": "STUDENTS with S01 Ada Obi, S02 Musa Bello and S03 Ngozi Eze. LOANS with L1 S02 B04, L2 S02 B01, L3 S01 B06 and L4 S03 B02. A line joins the field StudentID of both tables, one to many."
+    },
+    {
+     "n": 2,
+     "title": "A form and a report",
+     "alt": "Left a window New student with boxes for ID, name, class and address and a Save button. Right a printed list of four loans with title, date and total."
+    }
+   ]
+  },
+  {
+   "id": "j3-computer-studies-2-06",
+   "term": 2,
+   "week": 6,
+   "topic": "Spreadsheet Packages",
+   "subtopic": "Meaning, examples, uses and the window",
+   "minutes": 40,
+   "covers": [
+    "Spreadsheet Packages"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. define spreadsheet package and name four examples.\n2. state six uses of spreadsheets.\n3. name the parts of a spreadsheet window.\n4. compare a paper account sheet with a spreadsheet.",
+   "materials": "A large sheet of paper ruled as a table with a shop list (four goods), rubber, chalk; a computer with a spreadsheet if there is one.",
+   "previous_knowledge": "Students know application software and tables.",
+   "introduction": "Put the paper list on the wall: rice, beans, oil, sugar with amounts and prices, and the total below. \"The price of rice goes up,\" say, and change one number. \"What else is wrong now?\" The amount for rice and the total. Let a student rub out and calculate again. \"Now the price of oil goes up ...\" Groan again. \"There is a paper that calculates again by itself.\"",
+   "presentation": "Step 1: Meaning. A spreadsheet package is application software for entering, calculating, comparing and showing data, mostly numbers, in rows and columns. When one number changes, all results that depend on it change at once. The first one for small computers came out in 1979 and was called VisiCalc; many offices bought a computer only for it.\n\nStep 2: Examples. Microsoft Excel, LibreOffice Calc, Google Sheets, WPS Spreadsheets, and in the past Lotus 1-2-3. The lessons fit all of them, since the basic ideas are the same.\n\nStep 3: Uses. Students call out, and the teacher completes: result sheets and averages in schools; budgets and accounts; payroll, that is the list of wages; stock lists of shops; charts; scientific measurements; tables of a football league; plans \"What if?\": What if the price of fuel rises by a tenth?\n\nStep 4: The window. Draw Figure 1 on the board. Some parts are known from the word processor: title bar, ribbon or menu with tools, scroll bars. New are:\nName box: shows the address of the chosen cell.\nFormula bar: shows what really stands in the cell.\nColumn letters at the top, row numbers at the left.\nActive cell: the chosen cell, with a thick frame; what we type goes there.\nSheet tabs at the bottom: a file, called workbook, can hold several worksheets, like pages of a book.\nWith a computer: students start the program from the menu and find each part. Without: groups label a copy of the drawing, and one points while the others name.\n\nStep 5: Paper or spreadsheet? Good: quick and exact calculation, results change by themselves, sorting, charts, easy correction, copies. Weak: a wrong number gives a wrong result very neatly; power and training are needed. Write the old saying of computing on the board: garbage in, garbage out. If Hajara types 5,000 in place of 500, the machine does not wonder. The user must check whether a result is possible.\n\nBoard summary:\nSpreadsheet package: application software for entering, calculating, comparing and showing data in rows and columns.\nExamples: Excel, LibreOffice Calc, Google Sheets, Lotus 1-2-3.\nUses:\n1. Result sheets\n2. Budgets and accounts\n3. Payroll (wages)\n4. Stock lists\n5. Charts\n6. Plans: What if ...?\nParts of the window: title bar, ribbon, name box, formula bar, column letters, row numbers, active cell, sheet tabs, scroll bars.\nWorkbook: the file. Worksheet: one page of it.\nAdvantages: quick, exact, results change by themselves, easy correction, charts.\nWeak: wrong data gives wrong results (garbage in, garbage out).",
+   "evaluation": "1. What is a spreadsheet package?\n2. Name three spreadsheet packages.\n3. State four uses of a spreadsheet.\n4. What does the name box show?\n5. What is the difference between a workbook and a worksheet?\n6. Explain \"garbage in, garbage out\" with an example.\nAnswers:\n1. Application software for entering, calculating, comparing and showing data in rows and columns.\n2. Any three: Excel, LibreOffice Calc, Google Sheets, WPS Spreadsheets, Lotus 1-2-3.\n3. Any four: result sheets, budgets, payroll, stock lists, charts, plans.\n4. The address of the active cell.\n5. A workbook is the whole file; a worksheet is one page of it.\n6. Wrong data gives wrong results, for example a mark of 95 typed as 59 gives a wrong average.",
+   "conclusion": "Return to the paper list on the wall. Which three numbers would a spreadsheet have changed by itself, and which one must still be typed by a person?",
+   "assignment": "1. Draw a spreadsheet window and label seven parts.\n2. Ask in a shop, school office or bank what a spreadsheet is used for there.\n3. Make a paper sheet for the costs of a birthday party with five things, amount, price and total. Change one price and count how many numbers you must correct.\n4. Write four sentences: \"Why the bursar likes the spreadsheet\".",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Window of a spreadsheet",
+     "alt": "A window with the workbook TuckShop. Labels: ribbon, name box with B2, formula bar with 40, column letters, row numbers, active cell B2 with a thick frame, sheet tabs."
+    }
+   ]
+  },
+  {
+   "id": "j3-computer-studies-2-07",
+   "term": 2,
+   "week": 7,
+   "topic": "Worksheets",
+   "subtopic": "Rows, columns, cells, addresses and ranges",
+   "minutes": 40,
+   "covers": [
+    "Spreadsheet Packages",
+    "Worksheets"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. define worksheet, row, column and cell.\n2. give the address of a cell and find a cell by its address.\n3. name a range and count its cells.\n4. move in a worksheet with the keyboard.",
+   "materials": "Chalk grid on the floor or the rows of desks, squared paper, coloured pencil.",
+   "previous_knowledge": "Students know the spreadsheet window.",
+   "introduction": "Treat the classroom as a map. Columns of desks are A, B, C, D from the left, rows are 1, 2, 3 from the front. Whisper to a student, \"Bring this chalk to C2.\" Then call, \"B1, please stand up! D3, clap your hands!\" After some calls students give the orders. \"You have just used addresses like a spreadsheet.\"",
+   "presentation": "Step 1: Words. A worksheet is a page of rows and columns. A column runs from top to bottom and has a letter. A row runs from left to right and has a number. A cell is the box where a column and a row meet. After Z come the columns AA, AB, AC and so on. A modern worksheet has 16,384 columns and 1,048,576 rows, much more than anybody fills.\n\nStep 2: Address. The cell address, or cell reference, is the column letter followed by the row number: B3, not 3B. Draw Figure 1 on the board. Ask, \"What stands in A3? In which cell stands 45? What is the address of the active cell?\" Remember it with a street: first the name of the street, then the number of the house.\n\nStep 3: Range. A range is a group of cells that lie together as a rectangle. It is written with the first and the last cell and a colon between: B2:C4. Read it \"B2 to C4\". The number of its cells is rows × columns: 3 rows × 2 columns = 6 cells. More examples: A1:A5 is part of a column, 5 cells. A1:D1 is part of a row, 4 cells. How many cells has B2:D6? 5 rows × 3 columns = 15.\n\nStep 4: Move. With a computer, click into a cell and try: arrow keys, one cell; Enter, one down; Tab, one to the right; Ctrl + Home, back to A1; Page Down, one screen down. Choose a range: press the mouse button on the first cell and pull to the last, or hold Shift and use the arrows. Without a computer: a student is the pointer on the chalk grid. The class calls \"Tab, Tab, Enter, right arrow\", and he or she moves.\n\nStep 5: Secret picture. On squared paper students draw a grid A to H and 1 to 8. The teacher reads ranges, and they shade: B2:G2, B3:B6, G3:G6, C6:F6, D4:E4. Who sees it? Then draw Figure 2 on the board so that everybody can check. It is a face like a box with one long eye, or a television. Pairs make their own picture and read the ranges to another pair.\n\nBoard summary:\nWorksheet: a page of rows and columns.\nColumn: from top to bottom, has a letter.\nRow: from left to right, has a number.\nCell: the box where a column and a row meet.\nCell address: column letter + row number, for example B3.\nActive cell: the chosen cell with a thick frame.\nRange: a group of cells that form a rectangle, for example B2:C4.\nNumber of cells = rows × columns\nB2:C4: 3 × 2 = 6 cells\nB2:D6: 5 × 3 = 15 cells\nKeys: arrows, one cell; Enter, down; Tab, right; Ctrl + Home, to A1\nAfter column Z come AA, AB, AC ...",
+   "evaluation": "1. What is a cell?\n2. Write the address of the cell in column F and row 12.\n3. How many cells has the range A1:B10?\n4. Which key moves the pointer one cell to the right?\n5. You are in C5 and press Enter twice and Tab once. Where are you, if each key moves just one cell?\n6. Write the range that has the corners C3 and E7, and count its cells.\nAnswers:\n1. The box where a column and a row meet.\n2. F12.\n3. 10 rows × 2 columns = 20 cells.\n4. Tab (or the right arrow).\n5. D7.\n6. C3:E7; 5 rows × 3 columns = 15 cells.",
+   "conclusion": "Last round on the chalk map: the teacher calls ranges such as A1:B2, and all students in the range stand up. The class counts whether the number is rows × columns.",
+   "assignment": "1. Make a secret picture in a grid of 10 by 10 and write its ranges on a separate paper.\n2. How many cells have the ranges (a) D1:D25 (b) A3:E3 (c) B5:F14?\n3. Draw a worksheet of 4 columns and 5 rows and write your timetable of one day into it. Give the address of three lessons.\n4. Explain to a younger pupil the difference between row and column with an example from a market.\nAnswers:\n2. (a) 25 (b) 5 (c) 10 × 5 = 50.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Cells, active cell and range",
+     "alt": "A worksheet with Crop, Bags and Price: Maize 30, 120; Yam 18, 250; Beans 45, 90. B3 has a thick frame, the range B2:C4 is shaded."
+    },
+    {
+     "n": 2,
+     "title": "The secret picture",
+     "alt": "A grid from A to H and 1 to 8. The ranges B2:G2, B3:B6, G3:G6, C6:F6 and D4:E4 are shaded and look like a box with one long eye."
+    }
+   ]
+  },
+  {
+   "id": "j3-computer-studies-2-08",
+   "term": 2,
+   "week": 8,
+   "topic": "Worksheets",
+   "subtopic": "Entering, correcting and saving data",
+   "minutes": 80,
+   "covers": [
+    "Worksheets"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. distinguish between label, value and formula.\n2. enter a stock list in a worksheet.\n3. correct, copy and move data and insert a row.\n4. fill a series and save the workbook.",
+   "materials": "Computers with a spreadsheet, or squared paper and pencil for every student, ruler, rubber.",
+   "previous_knowledge": "Students can name cells and ranges.",
+   "introduction": "Write two lines on the board: \"0805\" and \"=5+3\". \"I type both into a spreadsheet. What will I see?\" Students guess. The answers are 805 and 8. \"The program thinks about what we type. So we must know how it thinks.\"",
+   "presentation": "Step 1: Three kinds of entries.\nLabel: words, such as Biro or Price. Labels stand at the left of the cell.\nValue: numbers, dates, money. Values stand at the right, and the program can calculate with them.\nFormula: begins with the sign = and gives a result.\nType 40 pieces and the program takes it as a label, because there are letters in it; it cannot calculate with it. So write 40 alone and put the word \"Quantity\" at the head. A phone number needs an apostrophe before it: '0805, then the 0 stays.\n\nStep 2: Enter the list. Draw Figure 1 on the board. Students type it, or write it into squared paper with letters and numbers for columns and rows. Click A1, type Item, press Tab, type Quantity, Tab, Price (₦), Enter. Then the goods. Check afterwards: read the numbers to a neighbour, who compares.\nIf a word does not fit, make the column wider: pull the line between the column letters. A row of # signs means that the number is too long for the cell; the number is not lost.\n\nStep 3: Correct. Before Enter: Backspace, or Esc to give up. Afterwards: click the cell and type the new entry; the old one disappears. To change only a part, press F2 or double-click, or use the formula bar. Delete empties a cell. Undo (Ctrl + Z) takes the last step back. Task: 12 rulers become 15, then back with undo.\nEnd of the first period.\n\nStep 4: Insert, move, copy. Insert a row: right-click on row number 4, choose insert; a new empty row appears, and the rows below move down. Enter Sharpener, 20, 70. Delete the row again in the same way. Copy: choose a range, Ctrl + C, click the target, Ctrl + V. Move: Ctrl + X in place of Ctrl + C. On paper: cut the table between rows 3 and 4 and put a strip in.\n\nStep 5: Fill a series. Draw Figure 2 on the board. The small square at the corner of the active cell is the fill handle. Type Monday, pull the handle down, and the program writes Tuesday, Wednesday and so on. With numbers give two examples: 5 and 10, choose both, pull: 15, 20, 25. With only one number it often just copies. Students write what comes after \"Jan\" and after 100 and 90.\n\nStep 6: Save. Ctrl + S, choose the folder, name TuckShop. Excel adds .xlsx, LibreOffice .ods. Use names that say what is inside, and save every ten minutes. Close and open the file again to see that all is there.\n\nBoard summary:\nLabel: words; stands at the left.\nValue: number, date, money; stands at the right.\nFormula: begins with =\nWrite only the number in a cell, not \"40 pieces\".\nRow of # signs: the column is too narrow.\nCorrect: type anew, or F2 to change a part; Delete empties; Ctrl + Z undoes.\nInsert a row: right-click on the row number → insert\nCopy: Ctrl + C, Ctrl + V. Move: Ctrl + X, Ctrl + V\nFill handle: small square at the corner of the cell; pull to fill a series.\n5, 10 → 15, 20, 25\nSave: Ctrl + S, a clear name, every ten minutes.\nEndings: .xlsx (Excel), .ods (LibreOffice)",
+   "evaluation": "1. Is it a label, a value or a formula: (a) Biro (b) 150 (c) =B2*C2 (d) 25 kg?\n2. Where do numbers stand in a cell if nothing is changed?\n3. What does a row of # signs mean?\n4. Which keys undo the last step?\n5. You type 3 and 6 in two cells, choose both and pull the fill handle over three more cells. What appears?\n6. Why should you write 40 and not \"40 pieces\" into a cell?\nAnswers:\n1. (a) label (b) value (c) formula (d) label.\n2. At the right side of the cell.\n3. The column is too narrow for the number.\n4. Ctrl + Z.\n5. 9, 12, 15.\n6. With letters it becomes a label, and the program cannot calculate with it.",
+   "conclusion": "Ask again about 0805. A student shows, on the board or on the computer, what must be typed so that the 0 stays. The class repeats the three kinds of entries with one example each.",
+   "assignment": "1. Rule a worksheet for the stock of your kitchen with six things: Item, Quantity, Unit, Price.\n2. Write what the fill handle makes from (a) Tuesday (b) 10, 20 (c) 2, 4 (d) January, four cells more each time.\n3. Explain why \"Item\" is typed at the head of a column and not beside every article.\n4. Find three wrong entries: A2 \"Biro\", B2 \"forty\", C2 \"₦100 each\", D2 \"=B2*C2\", E2 \"12/13/2027\" for a date written day/month/year.\nAnswers:\n2. (a) Wednesday, Thursday, Friday, Saturday (b) 30, 40, 50, 60 (c) 6, 8, 10, 12 (d) February, March, April, May.\n4. B2 (a word in place of a number), C2 (letters in a number cell), E2 (there is no month 13).",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Stock list of the tuck shop",
+     "alt": "A worksheet: Biro 40, 100; Pencil 25, 50; Eraser 30, 80; Ruler 12, 150; Exercise book 60, 300. Words stand at the left, numbers at the right of the cells."
+    },
+    {
+     "n": 2,
+     "title": "Filling a series with the fill handle",
+     "alt": "Left a cell with Monday and a small square at its corner; a red arrow shows that it is pulled down. Right the result: Monday, Tuesday, Wednesday, Thursday."
+    }
+   ]
+  },
+  {
+   "id": "j3-computer-studies-2-09",
+   "term": 2,
+   "week": 9,
+   "topic": "Worksheets",
+   "subtopic": "Formulas: calculating with cell addresses",
+   "minutes": 80,
+   "covers": [
+    "Worksheets"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. write formulas with +, -, *, / and brackets.\n2. use the order of operations.\n3. explain why addresses are better than numbers in a formula.\n4. calculate a stock list and find mistakes in formulas.",
+   "materials": "Computers with the workbook TuckShop, or squared paper with the list, calculator for checking.",
+   "previous_knowledge": "Students can enter data and know cell addresses.",
+   "introduction": "Play \"living formula\". Three students hold sheets: A 6, B 4 and C with \"= A + B\". C says, \"Ten!\" Change the sheet of A to 9 without a word. Look at C. He must say, \"Thirteen!\" at once. Change B. \"C never holds a number of its own. C holds an order.\"",
+   "presentation": "Step 1: What a formula is. A formula is an order to calculate. It begins with = and stands in the cell where the result is to appear. The signs are + and -, then * for times, / for divided by and ^ for a power, since the keyboard has no × and no ÷. The cell shows the result; the formula bar shows the formula.\n\nStep 2: Addresses, not numbers. Draw Figure 1 on the board. In D2 we could type =40*100. It gives 4,000, but if the price changes, the result stays old. So we type =B2*C2: quantity times price, wherever they are. Students do it: click D2, type =, click B2, type *, click C2, press Enter.\nD2: =B2*C2 gives 40 × 100 = 4,000\nD3: =B3*C3 gives 25 × 50 = 1,250\nD4: 30 × 80 = 2,400; D5: 12 × 150 = 1,800; D6: 60 × 300 = 18,000\nTotal in D7: =D2+D3+D4+D5+D6 gives 27,450.\n\nStep 3: What if? Change C6 from 300 to 350. D6 becomes 21,000 and D7 30,450. Nobody calculated. On paper: a student plays each formula cell and calls the new number.\nEnd of the first period.\n\nStep 4: Order. The program keeps the rules of Mathematics: brackets first, then powers, then * and /, then + and -. Let A1 hold 10, B1 4 and C1 2.\n=A1+B1*C1 gives 10 + 4 × 2 = 18\n=(A1+B1)*C1 gives (10 + 4) × 2 = 28\n=A1/C1-B1 gives 10 ÷ 2 - 4 = 1\nAverage of two marks: =(B2+C2)/2 with brackets. Without brackets only C2 is divided. Try 60 and 80: with brackets 70, without 100.\n\nStep 5: Doctor of formulas. Write sick formulas; students heal them.\nB2*C2 : the = is missing, so it is a label.\n=B2xC2 : use *.\n=2B*C2 : the address is B2.\n=(B2+C2/2 : the second bracket is missing.\n=D2+D3 in cell D3 : the cell uses itself (circular reference).\nError messages: #DIV/0! means division by zero or by an empty cell. #VALUE! means that there is a word where a number is needed. #NAME? means a word the program does not know.\n\nStep 6: Practice. A farm sells tomatoes: B2 kilograms 45, C2 price 700, D2 costs 9,500. Write the formulas for income in E2 and profit in F2. E2: =B2*C2 gives 31,500; F2: =E2-D2 gives 22,000.\n\nBoard summary:\nFormula: an order to calculate; begins with =\nSigns: + and -, * for times, / for divided by, ^ for a power\nUse addresses, not numbers: =B2*C2. If a number changes, the result changes too.\nStock list: D2 =B2*C2 = 4,000\nTotal: D7 =D2+D3+D4+D5+D6 = 27,450\nOrder: brackets, powers, * and /, + and -\nA1 = 10, B1 = 4, C1 = 2:\n=A1+B1*C1 gives 18\n=(A1+B1)*C1 gives 28\nAverage: =(B2+C2)/2\nErrors:\n#DIV/0! division by zero\n#VALUE! word in place of a number\n#NAME? unknown word",
+   "evaluation": "1. With which sign does every formula begin?\n2. Write a formula that multiplies the cells B5 and C5.\n3. Why is =B2*C2 better than =40*100?\n4. A1 holds 20, B1 holds 6, C1 holds 3. What do (a) =A1-B1*C1 and (b) =(A1-B1)*C1 give?\n5. What is wrong with =(A1+B1/2 ?\n6. What does #DIV/0! mean?\n7. Cells B2, B3 and B4 hold three marks. Write a formula for the average.\nAnswers:\n1. With the sign =.\n2. =B5*C5\n3. When a quantity or price changes, the result changes by itself.\n4. (a) 20 - 18 = 2 (b) 14 × 3 = 42.\n5. The closing bracket is missing.\n6. A number was divided by zero or by an empty cell.\n7. =(B2+B3+B4)/3",
+   "conclusion": "The three students of the living formula come back. This time C holds \"= A * B - 5\". The class gives numbers to A and B and checks C.",
+   "assignment": "1. Write a worksheet for a bus trip: B1 students 48, B2 fare 1,200, B3 cost of the bus 45,000. Give the formulas for income and what is left, and the results.\n2. A1 = 12, B1 = 5, C1 = 2. Work out (a) =A1+B1*C1 (b) =(A1+B1)*C1 (c) =A1/C1+B1 (d) =A1-B1-C1.\n3. Write formulas for the area and the perimeter of a farm with length in B1 and width in B2.\n4. Invent five sick formulas for your neighbour and write the cure on the back.\nAnswers:\n1. Income =B1*B2 gives 57,600; left: =B1*B2-B3 gives 12,600.\n2. (a) 22 (b) 34 (c) 11 (d) 5.\n3. Area =B1*B2; perimeter =2*(B1+B2).",
+   "figures": [
+    {
+     "n": 1,
+     "title": "The formula in D2",
+     "alt": "A worksheet. The formula bar shows =B2*C2 for cell D2. Values: 4,000, 1,250, 2,400, 1,800 and 18,000, total 27,450. The cells B2 and C2 are shaded."
+    }
+   ]
+  },
+  {
+   "id": "j3-computer-studies-2-10",
+   "term": 2,
+   "week": 10,
+   "topic": "Worksheets",
+   "subtopic": "Functions: SUM, AVERAGE, MAX, MIN and COUNT",
+   "minutes": 80,
+   "covers": [
+    "Worksheets"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. explain function, name and argument.\n2. use SUM, AVERAGE, MAX, MIN and COUNT with ranges.\n3. complete a mark sheet with functions.\n4. decide between a formula and a function.",
+   "materials": "Computers with a spreadsheet, or squared paper with the mark sheet, calculators; marks are invented.",
+   "previous_knowledge": "Students can write formulas and name ranges.",
+   "introduction": "Write on the board: =B2+B3+B4+B5+B6+B7+B8+B9+B10 ... and go on until the class protests. \"This school has 600 students. Who types the formula with 600 addresses?\" Nobody. \"Then we need a short word for a long order.\"",
+   "presentation": "Step 1: What a function is. A function is a ready-made formula with a name. It has three parts: the sign =, the name, and in brackets the cells it works on, called the argument. =SUM(B2:B601) adds 600 cells. Mind the colon: B2:B601 means from B2 to B601. A comma means single cells: =SUM(B2,B5) adds only two.\n\nStep 2: Five friends. Write them with a question each.\nSUM: how much together?\nAVERAGE: how much on average?\nMAX: which is the largest?\nMIN: which is the smallest?\nCOUNT: how many cells hold numbers?\n\nStep 3: By hand first. Draw Figure 1 on the board without the results in rows 7 to 9 and in column E. Exam marks of five students: 50, 41, 30, 47, 23. Students find with their heads: sum 191, average 191 ÷ 5 = 38.2, largest 50, smallest 23, count 5. Now they know what the program must show.\nEnd of the first period.\n\nStep 4: In the worksheet. Students enter names and marks. Column E is the total: E2 =SUM(B2:D2). For Ada 16 + 18 + 50 = 84. In the same way Bello 67, Chidi 50, Dayo 79, Efe 40.\nUnder the exam column: D7 =AVERAGE(D2:D6) gives 38.2; D8 =MAX(D2:D6) gives 50; D9 =MIN(D2:D6) gives 23.\nAverage of the totals: =AVERAGE(E2:E6), that is 320 ÷ 5 = 64.\nWay: click the target cell, type =SUM( , pull the mouse over the range, close the bracket, press Enter. Without a computer: each student is a function. Hold up the name, and the \"function\" answers for the range that the class calls.\n\nStep 5: Traps.\nThe range must not hold the result cell itself. =SUM(D2:D7) in D7 is a circular reference.\nAn empty cell is not counted by AVERAGE, but a 0 is. Marks 10, 20 and empty: average 15. Marks 10, 20 and 0: average 10. So ask: Was the student absent, or did he get 0?\nIf the average is higher than the largest mark, something is wrong. Always estimate.\n\nStep 6: Formula or function? Difference of two cells: formula. Sum of fifty cells: function. Both together are possible: =MAX(D2:D6)-MIN(D2:D6) gives the range of the marks, 50 - 23 = 27. Students write a function for: the total pay of workers in C2:C15; the coldest day in B2:B31; the number of marks entered in D2:D41.\n\nBoard summary:\nFunction: a ready-made formula with a name.\n=SUM(B2:B6): sign =, name, range in brackets (argument)\nSUM: adds\nAVERAGE: finds the mean\nMAX: largest number\nMIN: smallest number\nCOUNT: how many cells hold numbers\nMarks 50, 41, 30, 47, 23 in D2:D6:\n=SUM(D2:D6) gives 191\n=AVERAGE(D2:D6) gives 38.2\n=MAX(D2:D6) gives 50\n=MIN(D2:D6) gives 23\n=COUNT(D2:D6) gives 5\nB2:B6 means from B2 to B6; B2,B6 means only two cells.\nEmpty cells are not counted; 0 is counted.\nNever put the result cell inside the range.",
+   "evaluation": "1. What is a function?\n2. Write a function that adds the cells C3 to C20.\n3. Which function finds the best mark in E2:E41?\n4. The cells A1:A4 hold 12, 8, 15 and 5. What do SUM, AVERAGE, MAX and COUNT give?\n5. What is wrong with =AVERAGE(B2-B10)?\n6. Marks are 30, 0 and 60. What is the average, and what would it be if the 0 were an empty cell?\nAnswers:\n1. A ready-made formula with a name, for example SUM.\n2. =SUM(C3:C20)\n3. =MAX(E2:E41)\n4. 40; 10; 15; 4.\n5. The range needs a colon: =AVERAGE(B2:B10).\n6. 90 ÷ 3 = 30; with an empty cell 90 ÷ 2 = 45.",
+   "conclusion": "Speed round: the teacher asks a question from school life, \"Who is the shortest? How many came? What did all pay together?\", and the class calls the function: MIN, COUNT, SUM.",
+   "assignment": "1. A trader sold for 4,200, 3,800, 5,100, 2,900 and 6,000 naira from Monday to Friday (B2:B6). Write the functions for total, average, best and weakest day and the results.\n2. Make a mark sheet for five invented students with two tests and an examination. Show which function stands in which cell.\n3. Write a function that adds B2:B10 and D2:D10 together. Hint: a comma stands between two ranges.\n4. Explain to a friend why AVERAGE and COUNT treat an empty cell in the same way.\nAnswers:\n1. =SUM(B2:B6) gives 22,000; =AVERAGE(B2:B6) gives 4,400; =MAX(B2:B6) gives 6,000; =MIN(B2:B6) gives 2,900.\n3. =SUM(B2:B10,D2:D10)",
+   "figures": [
+    {
+     "n": 1,
+     "title": "A mark sheet with functions",
+     "alt": "A worksheet with five students, two tests, exam and total: Ada 84, Bello 67, Chidi 50, Dayo 79, Efe 40. Below the exam marks: average 38.2, highest 50, lowest 23. The formula bar shows =AVERAGE(D2:D6), and D2:D6 is shaded."
+    }
+   ]
+  },
+  {
+   "id": "j3-computer-studies-3-01",
+   "term": 3,
+   "week": 1,
+   "topic": "Worksheets",
+   "subtopic": "Copying formulas: relative and absolute addresses",
+   "minutes": 80,
+   "covers": [
+    "Worksheets"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. copy a formula with the fill handle.\n2. explain relative and absolute cell address.\n3. write an absolute address with the dollar signs.\n4. complete a table with one fixed rate.",
+   "materials": "Computers with a spreadsheet, or squared paper; two paper arrows, a pin, chalk.",
+   "previous_knowledge": "Students can write formulas and functions.",
+   "introduction": "Give an order to a student in the first row: \"Greet the person on your right.\" The next student gets the same order, and the next. \"The order was the same, but everybody greeted somebody else. Why?\" Because \"on your right\" depends on where you stand. \"Now: everybody greet the head girl!\" This time all greet the same person. \"A spreadsheet knows both kinds of orders.\"",
+   "presentation": "Step 1: Copy instead of typing. In the stock list D2 holds =B2*C2. Nobody types the formula for sixty goods. Click D2 and pull the fill handle down. In D3 the program writes =B3*C3, in D4 =B4*C4. It has changed the row numbers by itself.\n\nStep 2: Relative address. The program does not remember \"B2\" but \"two cells to the left of me\". An address that changes when the formula is copied is a relative address. Copy down: the row number changes. Copy to the right: the letter changes. Practise: E2 holds =C2+D2. What stands in E7 after copying down? =C7+D7. What stands in F2 after copying to the right? =D2+E2.\n\nStep 3: Where it goes wrong. Draw Figure 1 on the board. A savings club pays a bonus to its members. The rate, 5%, stands only once, in B1. C4 shall be savings times rate: =B4*B1. For Ada this gives 5% of 20,000, that is 1,000. Good. Now copy down: C5 becomes =B5*B2. But B2 is empty, so the result is 0. The program has moved the rate too. Let students find the mistake before you say it.\nEnd of the first period.\n\nStep 4: The pin. An absolute address stays the same when the formula is copied. We \"pin\" it with two dollar signs: one before the column letter, one before the row number. Draw Figure 2 on the board and write the formula of C4 exactly as it stands there. The sign has nothing to do with money. After copying down, B4 has changed to B5, B6, B7, but the pinned address is the same in each cell. In many programs the key F4 sets the signs when the pointer stands in the address.\nResults: Ada 20,000: 1,000; Bello 34,000: 1,700; Chidi 12,500: 625; Dayo 48,000: 2,400.\n\nStep 5: Why put the rate in a cell? The club changes the rate to 6%. Change only B1. New: 1,200, 2,040, 750, 2,880. If 5% had been written in every formula, each would have to be changed, and one would be forgotten.\n\nStep 6: Practice. With a computer: enter the table, copy, change the rate, look into C6 with the formula bar. Without: students write the formulas of C4 to C7 on squared paper, and one student plays the fill handle at the board. Second task: prices in B4:B8 are to be changed from dollars into naira; the exchange rate stands in B1. Which address gets the pin? B1.\n\nBoard summary:\nFill handle: copies a formula to the next cells.\nRelative address: changes when the formula is copied.\nD2 =B2*C2, copied down: D3 =B3*C3\nCopy down: row number changes. Copy to the right: letter changes.\nAbsolute address: stays the same when the formula is copied.\nIt has a dollar sign before the letter and before the number (see Figure 2). Key F4 sets the signs.\nUse it when all rows need one cell, for example a rate in B1.\nExample, rate 5% in B1:\nAda 20,000: bonus 1,000\nBello 34,000: bonus 1,700\nChidi 12,500: bonus 625\nDayo 48,000: bonus 2,400\nWrite a rate only once, in its own cell. If it changes, all results change.",
+   "evaluation": "1. What is a relative address?\n2. D3 holds =B3-C3. What stands in D8 after copying down?\n3. What happens to the letter when a formula is copied to the right?\n4. When do we need an absolute address?\n5. How is the address B1 pinned?\n6. The rate in B1 is 8%, and Ngozi saved 45,000. What is her bonus?\n7. Why should the rate not be typed into every formula?\nAnswers:\n1. An address that changes when the formula is copied.\n2. =B8-C8\n3. It changes to the next letter.\n4. When all copied formulas must use the same cell, for example a rate.\n5. With a dollar sign before B and another before 1.\n6. 45,000 × 8 ÷ 100 = 3,600.\n7. If the rate changes, every formula must be corrected; with one cell only one number changes.",
+   "conclusion": "Play the greeting again. The teacher calls \"relative\" or \"absolute\", and the students greet the right neighbour or the head girl.",
+   "assignment": "1. F2 holds =D2*E2. Write the formulas of F3, F4 and F10 after copying down.\n2. Rule a worksheet: rate of discount in B1 (10%), five prices in B4:B8. Write the results of the discount for the prices 500, 1,200, 750, 3,000 and 2,400.\n3. Explain with an example from daily life of your own the difference between relative and absolute.\n4. What stands in H5 if G2 holds =E2+F2 and is copied to H5?\nAnswers:\n1. F3 =D3*E3, F4 =D4*E4, F10 =D10*E10.\n2. 50, 120, 75, 300, 240.\n4. One column to the right and three rows down: =F5+G5.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Copied without a pin: the rate moves away",
+     "alt": "A worksheet with the rate 5% in B1. The formulas in C4 to C7 are B4 times B1, then B5 times B2, B6 times B3 and B7 times B4; the last three are marked wrong."
+    },
+    {
+     "n": 2,
+     "title": "The pinned address",
+     "alt": "The same worksheet. All four formulas in C4 to C7 end with the address B1 with a dollar sign before the letter and before the number, so the rate stays in place. Results 1,000, 1,700, 625 and 2,400."
+    }
+   ]
+  },
+  {
+   "id": "j3-computer-studies-3-02",
+   "term": 3,
+   "week": 2,
+   "topic": "Worksheets",
+   "subtopic": "Formatting, sorting and printing a worksheet",
+   "minutes": 80,
+   "covers": [
+    "Worksheets"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. format numbers, headings, columns and borders.\n2. sort a table without mixing its records.\n3. prepare a worksheet for printing.\n4. judge a worksheet by six rules.",
+   "materials": "Computers with a workbook, or two copies of the same table on paper, one untidy and one neat; ruler, coloured pencils.",
+   "previous_knowledge": "Students can enter data, write formulas and copy them.",
+   "introduction": "Hang up two result lists with the same numbers. The first has no heading, narrow columns, numbers with one, three or no decimals. The second is clear. \"Find the best student in list one!\" Count the seconds. \"And in list two!\" The numbers are the same. What helped the eye?",
+   "presentation": "Step 1: Format. Formatting changes the look of data, not the data itself. Draw Figure 1 on the board and compare the table before and after. Let students name the differences: title over the table, bold heads, thousands with commas, two decimals or none, equal alignment, borders, total set apart.\n\nStep 2: Number formats. The same value can be shown in several ways. 0.25 as a percentage is 25%. 1234.5 with comma and two decimals is 1,234.50; as money ₦1,234.50. Attention: a rounded view is not a rounded value. The cell shows 38, but it may hold 38.2 and calculates with 38.2. Dates: 05/06/2027 means 5 June in Nigeria, but 6 May in the United States; the format \"05 Jun 2027\" leaves no doubt.\n\nStep 3: Do it. Choose the title and make it larger; merge and centre it over the columns. Choose the heads: bold and a light colour. Choose the amounts: comma style, no decimals. Set borders. Freeze the head row, so that it stays when you scroll down a long list. Without a computer: students format the untidy copy with ruler and pencil and write beside each change the name of the command.\nEnd of the first period.\n\nStep 4: Sort. Choose the whole table, not only one column, then Data, Sort, choose the column and the order. Example: goods by value, largest first: Exercise book 18,000; Biro 4,000; Eraser 2,400; Ruler 1,800; Pencil 1,250. Danger: if only the column with names is chosen, the names change places and the numbers stay; then the pencil suddenly costs as much as a book. If that happens: Ctrl + Z at once. The row with the total does not belong to the range.\n\nStep 5: Print. Look at the print preview first. Set the print area, so that only the table is printed. Upright paper (portrait) for long lists, paper on its side (landscape) for wide tables. \"Fit to one page wide\" keeps the last column from falling on a page of its own. Repeat the head row on each page. Add page number and date. Count: 300 names, 45 rows on a page: 300 ÷ 45 = 6.67, so 7 pages. One test page saves paper.\n\nStep 6: Judge. Groups exchange sheets and check six rules: title, heads with units, equal decimals, right order, total easy to see, no more than two colours.\n\nBoard summary:\nFormatting: changes the look of data, not the data.\nNumber formats: comma 1,234; decimals 1,234.50; percentage 0.25 = 25%; money; date.\nA rounded view is not a rounded value.\nTable: title, bold heads, right columns, borders, total set apart, head row frozen.\nSorting: choose the whole table → Data → Sort → column and order.\nNever sort one column alone; leave the total out.\nPrinting:\n1. Print preview\n2. Print area\n3. Portrait or landscape\n4. Fit to page width\n5. Head row on each page\n6. Page number and date\nPages = rows ÷ rows on a page, rounded up\n300 ÷ 45 = 6.67, so 7 pages",
+   "evaluation": "1. What does formatting change, and what does it not change?\n2. How is 0.08 shown as a percentage?\n3. Why must the whole table be chosen before sorting?\n4. Which paper direction suits a table with 14 narrow columns?\n5. A list has 180 rows, and 40 rows fit on a page. How many pages are printed?\n6. What is the print preview good for?\n7. A cell shows 13 but holds 12.6. What does the program use to calculate?\nAnswers:\n1. It changes the look, not the data itself.\n2. 8%.\n3. Otherwise the names move away from their numbers and the records are mixed.\n4. Landscape, on its side.\n5. 180 ÷ 40 = 4.5, so 5 pages.\n6. We see mistakes before paper and ink are used.\n7. 12.6.",
+   "conclusion": "The two result lists again: each student names one change, and a \"secretary\" at the board writes it as a command. In this way list one becomes list two.",
+   "assignment": "1. Take a table from a newspaper, a wall chart or an invoice. Write three good and two weak points of its format.\n2. Write these numbers with comma and two decimals: 4500, 12.5, 1000000, 0.756.\n3. Sort these towns by the number (invented visitors): Jos 340, Calabar 512, Lokoja 98, Bauchi 405, descending.\n4. Draw a neat worksheet for a school sports day: teams, gold, silver, bronze, total.\nAnswers:\n2. 4,500.00; 12.50; 1,000,000.00; 0.76.\n3. Calabar 512, Bauchi 405, Jos 340, Lokoja 98.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "The same table before and after formatting",
+     "alt": "Left a table without title, with a cut word and numbers of different form. Right the same data with title, bold heads, commas, equal alignment and the total set apart by a thick line."
+    }
+   ]
+  },
+  {
+   "id": "j3-computer-studies-3-03",
+   "term": 3,
+   "week": 3,
+   "topic": "Worksheets",
+   "subtopic": "The IF function and the result sheet of a class",
+   "minutes": 80,
+   "covers": [
+    "Worksheets"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. explain condition, value if true and value if false.\n2. write an IF function for pass or fail.\n3. count results with COUNTIF.\n4. build a small result sheet and test it.",
+   "materials": "Computers with a spreadsheet, or squared paper with the table of Figure 2; calculators; invented marks.",
+   "previous_knowledge": "Students know flow charts with decisions (JSS 2), formulas and functions.",
+   "introduction": "Two students stand at the door as \"gatekeepers\" with one order: \"If a person wears brown shoes, say Welcome, otherwise say Good morning.\" Five others walk through. The class checks each answer. \"The gatekeeper did not think long. He tested one thing, and there were only two answers. This is the IF function.\"",
+   "presentation": "Step 1: Three parts. =IF(E2>=50,\"Pass\",\"Fail\") reads: if the number in E2 is at least 50, write Pass, otherwise write Fail. The first part is the condition, the second the value if it is true, the third the value if it is false. Commas stand between them, and words stand in quotation marks. Draw Figure 1 on the board and compare with the diamond of the flow chart.\n\nStep 2: Signs of comparison. = equal; > larger; < smaller; >= at least; <= at most; <> not equal. The border needs care: with >50 a student with exactly 50 fails, with >=50 he passes. Test always three numbers: one below, the border, one above: 49, 50, 51.\n\nStep 3: By hand. Draw Figure 2 on the board without the last column. Students are the program and write the result for each: Ada 84 Pass, Bello 67 Pass, Chidi 50 Pass, Dayo 79 Pass, Efe 40 Fail.\nEnd of the first period.\n\nStep 4: In the worksheet. Enter in F2: =IF(E2>=50,\"Pass\",\"Fail\") and pull the fill handle down to F6. Compare with the results by hand. Then count: =COUNTIF(F2:F6,\"Pass\") counts the cells that hold the word Pass: 4. Pass rate: 4 ÷ 5 × 100 = 80%.\nChange the examination mark of Efe from 23 to 33: his total becomes 50. Which cells change by themselves? E6, F6, the average and the count.\n\nStep 5: Other uses. Shop: =IF(B2<10,\"Order\",\"Enough\") warns when fewer than ten pieces are left. Library: =IF(D2>14,\"Late\",\"In time\"). Discount: whoever buys for 5,000 or more pays 10% less: =IF(D2>=5000,D2*0.9,D2). For 6,000 this gives 5,400, for 4,000 it gives 4,000. Notice that numbers and formulas stand without quotation marks.\nFor quick students: one IF can stand inside another. =IF(E2>=70,\"A\",IF(E2>=50,\"C\",\"F\")) gives A for Ada and Dayo, C for Bello and Chidi, F for Efe.\n\nStep 6: Fair use. A result sheet decides about people. Check every mark twice against the paper, let a second person read, protect the file with a password, show each student only his or her own result, and remember that \"Fail\" speaks about a test and not about a person.\n\nBoard summary:\nIF function: tests a condition and gives one of two results.\n=IF(condition, value if true, value if false)\n=IF(E2>=50,\"Pass\",\"Fail\")\nWords stand in quotation marks, numbers and formulas do not.\nSigns: = equal, > larger, < smaller, >= at least, <= at most, <> not equal\nTest the border: 49 Fail, 50 Pass, 51 Pass\nCOUNTIF counts the cells that meet a condition:\n=COUNTIF(F2:F6,\"Pass\") gives 4\nPass rate: 4 ÷ 5 × 100 = 80%\nOther uses:\n=IF(B2<10,\"Order\",\"Enough\")\n=IF(D2>=5000,D2*0.9,D2)\nCheck marks twice and keep results secret.",
+   "evaluation": "1. Name the three parts of an IF function.\n2. What does =IF(A1>10,\"Big\",\"Small\") show if A1 holds (a) 12 (b) 10?\n3. Write an IF function that shows \"Adult\" if B2 is at least 18, otherwise \"Child\".\n4. What does =COUNTIF(F2:F41,\"Fail\") do?\n5. D2 holds 8,000. What does =IF(D2>=5000,D2*0.9,D2) give?\n6. In a class 27 of 36 students pass. What is the pass rate?\n7. Why do we test the number on the border?\nAnswers:\n1. Condition, value if true, value if false.\n2. (a) Big (b) Small.\n3. =IF(B2>=18,\"Adult\",\"Child\")\n4. It counts how many cells in F2 to F41 hold the word Fail.\n5. 8,000 × 0.9 = 7,200.\n6. 27 ÷ 36 × 100 = 75%.\n7. There > and >= give different results, and mistakes happen most often.",
+   "conclusion": "New orders for the gatekeepers: the class writes them as IF functions on the board, for example \"If the bag is open, say Close it, otherwise say Thank you.\"",
+   "assignment": "1. Write IF functions for: (a) temperature in B2 above 37.5: \"Fever\", otherwise \"Normal\" (b) stock in C2 equal to 0: \"Sold out\", otherwise \"On sale\".\n2. Draw the flow chart for the discount in Step 5.\n3. Give the grade of the nested IF function for the totals 70, 69, 50 and 12.\n4. Plan a result sheet for a quiz of six teams with three rounds: heads, formulas and one IF function.\nAnswers:\n1. (a) =IF(B2>37.5,\"Fever\",\"Normal\") (b) =IF(C2=0,\"Sold out\",\"On sale\")\n3. A, C, C, F.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "The IF function as a decision",
+     "alt": "Above stands the function that writes Pass if E2 is at least 50, otherwise Fail. Below a diamond with the condition; the arrow for true leads to Pass, the arrow for false to Fail."
+    },
+    {
+     "n": 2,
+     "title": "Result sheet with an IF function",
+     "alt": "A worksheet with the marks of five students. Totals 84, 67, 50, 79 and 40 give Pass, Pass, Pass, Pass and Fail. The formula bar shows the IF function of F2."
+    }
+   ]
+  },
+  {
+   "id": "j3-computer-studies-3-04",
+   "term": 3,
+   "week": 4,
+   "topic": "Graphs",
+   "subtopic": "Kinds of graphs and when to use them",
+   "minutes": 40,
+   "covers": [
+    "Graphs"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. define graph and data series.\n2. name four kinds of graphs and their use.\n3. choose the right graph for given data.\n4. name the parts of a graph.",
+   "materials": "Squared paper, string, coloured chalk, a newspaper with a graph if there is one.",
+   "previous_knowledge": "Students know charts from Mathematics and worksheets.",
+   "introduction": "Read aloud quickly: \"In January 12 babies were born in the clinic, in February 15, in March 14, in April 19, in May 22.\" Ask, \"Is it growing? In which month did it fall?\" Few can answer. Then draw five quick bars on the board and ask again. Everybody answers in two seconds.",
+   "presentation": "Step 1: Meaning. A graph, or chart, is a picture of numbers. The eye finds the largest, the smallest and the change faster in a picture than in a table. A data series is a row of numbers that belong together, for example the births of five months. In a spreadsheet the graph is made from the cells and changes when the cells change.\n\nStep 2: Four kinds. Draw Figure 1 on the board and let students say what each shows.\nColumn chart (upright bars) and bar chart (lying bars): compare things. Which class collected the most? Lying bars leave room for long names.\nLine graph: change with time. How did the temperature go in the week?\nPie chart: parts of a whole. How is the money divided? Not more than about six parts, and all parts together must be 100%.\nScatter graph: do two numbers belong together? For example hours of study and marks; every student is a dot.\n\nStep 3: Parts. Point in the column chart: title, horizontal axis (x-axis, categories), vertical axis (y-axis, values), scale, names of the axes with units, legend (explains colours if there are two or more series), bars. A graph without title and units is a riddle.\n\nStep 4: Choose. Read the data; students hold up fingers: 1 column, 2 line, 3 pie, 4 scatter.\nRainfall in Enugu from January to December. 1 or 2: both are used; the line shows the change.\nHow a family divides its income of a month. 3.\nGoals of six football teams. 1.\nHeight and weight of thirty students. 4.\nPrice of cement on the first of each month. 2.\nIs a line right for the goals of six teams? No: between two teams there is nothing; a line would say that the values pass from one to the other.\n\nStep 5: Live graph. Ask four questions of taste: \"Who likes yam, rice, beans, plantain best?\" Students stand in four straight rows from the same line on the floor with equal distance. They are a column chart. Now all join hands in a circle in the same order. Strings from the middle to the borders make a pie chart. If 10 of 40 like rice, the angle is 10 ÷ 40 × 360 = 90°.\n\nBoard summary:\nGraph (chart): a picture of numbers.\nData series: numbers that belong together.\nKinds and uses:\n1. Column or bar chart: compares things\n2. Line graph: shows change with time\n3. Pie chart: shows parts of a whole\n4. Scatter graph: shows if two numbers belong together\nParts of a graph: title, x-axis (categories), y-axis (values), scale, names of the axes with units, legend.\nLegend: explains the colours of the series.\nAngle in a pie chart = part ÷ whole × 360\n10 ÷ 40 × 360 = 90°\nA graph in a spreadsheet changes when the cells change.",
+   "evaluation": "1. What is a graph?\n2. Which graph shows best how the price of rice changed in twelve months?\n3. Which graph shows how a student divides 24 hours of the day?\n4. What is the legend of a graph for?\n5. Why is a line graph wrong for the number of students in five different schools?\n6. In a class of 30 students 6 come by bicycle. What is their angle in a pie chart?\nAnswers:\n1. A picture of numbers.\n2. A line graph.\n3. A pie chart.\n4. It explains which colour or pattern belongs to which data series.\n5. There is no change from one school to the next; schools are separate things and need columns.\n6. 6 ÷ 30 × 360 = 72°.",
+   "conclusion": "The numbers of the clinic are read again. The class decides: which kind of graph, which title, which names for the two axes?",
+   "assignment": "1. Look for a graph in a newspaper, book or poster. Name its kind, title, axes and units.\n2. Choose a graph for each and give the reason: (a) votes for four candidates (b) weight of a baby in twelve months (c) use of water in a house.\n3. Draw a column chart of the births in the clinic: 12, 15, 14, 19, 22.\n4. In a pie chart rent has 108°. How many percent of the income is that?\nAnswers:\n2. (a) column chart, or pie chart as parts of all votes (b) line graph (c) pie chart.\n4. 108 ÷ 360 × 100 = 30%.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Four kinds of graphs",
+     "alt": "A column chart that compares things, a line graph for change with time, a pie chart for parts of a whole and a scatter graph with dots for two numbers that belong together."
+    }
+   ]
+  },
+  {
+   "id": "j3-computer-studies-3-05",
+   "term": 3,
+   "week": 5,
+   "topic": "Graphs",
+   "subtopic": "Making and improving a chart with a spreadsheet",
+   "minutes": 80,
+   "covers": [
+    "Graphs"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. arrange data for a chart.\n2. make a column chart step by step.\n3. add title, names of the axes and values.\n4. make a pie chart by hand with calculated angles.",
+   "materials": "Computers with a spreadsheet, or squared paper, ruler, compasses, protractor, coloured pencils.",
+   "previous_knowledge": "Students can choose the right kind of graph and use worksheets.",
+   "introduction": "Show a drawing without words: five bars, nothing else. \"What a beautiful graph,\" say. \"Tell me what it means.\" Every student invents another answer: goals, rain, goats, money. \"All of you may be right. So what is missing?\"",
+   "presentation": "Step 1: Data first. A chart is only as good as its cells. In A1:B6 stand: Day, Sales (₦); Mon 3,000; Tue 4,500; Wed 2,500; Thu 5,000; Fri 6,500. Names in the first column, numbers in the second, heads in the first row, no empty rows between, no total inside the range: with the total 21,500 one giant bar would press the others flat.\n\nStep 2: Make it. Draw Figure 1 on the board; its numbers are the steps.\n1 Choose the cells A1:B6. 2 Click Insert, then Chart. 3 Choose the kind: column. 4 Write the title and the names of the axes. 5 Move and size it; look if it tells the truth.\nWith a computer: groups do it while one student reads the steps. Without: students draw axes on squared paper, 1 cm for ₦1,000, equal bars with equal gaps, and check each other with the ruler: Friday 6.5 cm.\n\nStep 3: Improve it. Title that says what, where, when: \"Sales of the tuck shop, week 3\". Names of axes: Day, Sales in naira. Values over the bars if there are few. Remove what does not help: shadow, 3D, loud colours. In a 3D chart the bars at the back look smaller than they are.\nEnd of the first period.\n\nStep 4: The living chart. Change Wednesday from 2,500 to 4,000 in the cell. The bar grows at once. On paper it must be drawn anew; that is the difference. Ask, \"What happens if somebody sorts the table by sales?\" The bars change places too.\n\nStep 5: A pie chart by hand. The money of a school club, ₦40,000: food 16,000, transport 10,000, prizes 8,000, paper 6,000. Angle = part ÷ whole × 360.\nFood: 16,000 ÷ 40,000 × 360 = 144°\nTransport: 10,000 ÷ 40,000 × 360 = 90°\nPrizes: 8,000 ÷ 40,000 × 360 = 72°\nPaper: 6,000 ÷ 40,000 × 360 = 54°\nCheck: 144 + 90 + 72 + 54 = 360°. Draw a circle, start at the top, measure each angle with the protractor. Draw Figure 2 on the board when all have finished. In the spreadsheet: choose the cells, Insert, Pie; the program calculates the angles, but only the user knows whether a pie makes sense.\n\nStep 6: Into the report. Copy the chart (Ctrl + C) and paste it into the word processor under a sentence that says what it shows: \"On Friday the shop sold most, more than twice as much as on Wednesday.\" A chart without a sentence leaves the reader alone.\n\nBoard summary:\nData for a chart: names in the first column, numbers beside them, heads above, no empty rows, no total.\nSteps:\n1. Choose the cells\n2. Insert → Chart\n3. Choose the kind\n4. Title and names of the axes\n5. Move, size, check\nA good title says what, where and when.\nAvoid 3D, shadows and loud colours.\nIf a cell changes, the chart changes.\nPie chart: angle = part ÷ whole × 360\nFood 16,000 of 40,000: 144°\nTransport 10,000: 90°\nPrizes 8,000: 72°\nPaper 6,000: 54°\nTogether 360°\nWrite one sentence under each chart that says what it shows.",
+   "evaluation": "1. Which cells are chosen for the chart of the lesson?\n2. Why must the total not be in the range of the chart?\n3. Name three things that make a chart easy to understand.\n4. What happens to the chart when a number in the worksheet is changed?\n5. Find the angle for ₦9,000 of ₦36,000 in a pie chart.\n6. On squared paper 1 cm stands for ₦500. How high is the bar for ₦3,500?\n7. Write one sentence that tells what Figure 1 shows.\nAnswers:\n1. A1:B6.\n2. It would make one giant bar, and the others would look flat.\n3. Title, names of the axes with units, values or a clear scale.\n4. The chart changes by itself.\n5. 9,000 ÷ 36,000 × 360 = 90°.\n6. 3,500 ÷ 500 = 7 cm.\n7. For example: the shop sold least on Wednesday and most on Friday.",
+   "conclusion": "Take the five nameless bars of the beginning. The class agrees on data, title and axes, and a student writes them. Now all give the same answer.",
+   "assignment": "1. Draw a column chart of the shoes, books or cups in five homes. Give title, axes and values.\n2. A farm of 60 hectares has 30 with maize, 15 with cassava, 10 with yam and 5 with vegetables. Find the angles and draw the pie chart.\n3. Write the five steps for making a chart as a flow chart.\n4. Explain why a bar chart with 3D effect may cheat the eye.\nAnswers:\n2. 180°, 90°, 60°, 30°.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "From the cells to the chart",
+     "alt": "Left the cells A1:B6 with days and sales. Numbers show the steps: 1 choose the cells, 2 Insert, Chart, 3 column, 4 title and names of the axes, 5 size and check. Right the finished column chart: Friday is highest, Wednesday lowest."
+    },
+    {
+     "n": 2,
+     "title": "The money of a school club",
+     "alt": "A pie chart: food 144 degrees, transport 90, prizes 72 and paper 54 degrees, starting at the top, clockwise."
+    }
+   ]
+  },
+  {
+   "id": "j3-computer-studies-3-06",
+   "term": 3,
+   "week": 6,
+   "topic": "Graphs",
+   "subtopic": "Reading graphs and finding misleading ones",
+   "minutes": 40,
+   "covers": [
+    "Graphs"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. read values, highest, lowest and change from a graph.\n2. calculate a rise or fall in percent.\n3. find four tricks of misleading graphs.\n4. write two true sentences about a graph.",
+   "materials": "The two graphs of Figure 1 on paper or on the board, ruler.",
+   "previous_knowledge": "Students can make charts and know their parts.",
+   "introduction": "Draw only the two bars of the left chart of Figure 1, without any numbers. \"Which of the two schools is much better?\" Nearly all say school B. \"By how much?\" Many say, three times. Now write the numbers under it: 92 and 96. Silence. \"Nobody has lied with a number. And still you were led astray. How?\"",
+   "presentation": "Step 1: Four questions for every graph. What does it show (title)? What do the axes and units mean? Where does the scale begin, and are its steps equal? What can I really see: highest, lowest, rise, fall? Only after that we ask why.\n\nStep 2: The cut axis. Draw Figure 1 on the board, both halves. Both show 92 and 96 passes of 100 students. On the left the axis begins at 90, so bar B is three times as high as A: 6 steps against 2. On the right it begins at 0, and the bars are nearly equal. The true difference is 4 students. Rule: bars start at 0. For line graphs a cut axis can be right, for example for body temperature, but it must be marked clearly.\n\nStep 3: Read a line. Draw Figure 2 on the board: visitors of a school library in six months. Ask: How many in March? 50. When were most there? In May, 80. When did the number fall? From March to April, from 50 to 45, and from May to June, from 80 to 60. Where is the line steepest? Between April and May. Rise in percent from January (40) to May (80): 40 ÷ 40 × 100 = 100%, so it doubled. Fall from May to June: 20 ÷ 80 × 100 = 25%.\nNow \"why?\": perhaps examinations in May. The graph does not say it. We must ask the librarian.\n\nStep 4: Three more tricks.\nLeaving out: only the good months are shown.\nPictures: a sack that is twice as high is also twice as wide, so it looks four times as large.\nPercent without number: \"50% more accidents\" may mean 3 in place of 2.\nStudents invent an example for each.\n\nStep 5: True sentences. Write three sentences about Figure 2; students say true, false or not known.\n\"In February 55 came.\" True.\n\"The library got new books in May.\" Not known.\n\"The number rose every month.\" False.\nThen pairs write two true sentences and one false one for their neighbours.\n\nBoard summary:\nReading a graph:\n1. Title: what is shown?\n2. Axes and units\n3. Scale: where does it begin? Equal steps?\n4. Highest, lowest, rise, fall\n5. Only then: why?\nChange in percent = change ÷ old value × 100\n40 to 80: 40 ÷ 40 × 100 = 100% rise\n80 to 60: 20 ÷ 80 × 100 = 25% fall\nTricks of misleading graphs:\n1. Axis of a bar chart does not begin at 0\n2. Months or data are left out\n3. Pictures that grow in height and width\n4. Percent without the numbers\nA graph shows what happened, not why.",
+   "evaluation": "1. Where should the axis of a bar chart begin?\n2. Use Figure 2: how many visitors came in April?\n3. By how many visitors did the number rise from April to May?\n4. The price of a book goes from ₦800 to ₦1,000. What is the rise in percent?\n5. \"Twice as many cases of malaria!\" Which question do you ask before you are afraid?\n6. Why does a picture of a sack drawn twice as high and twice as wide mislead?\nAnswers:\n1. At 0.\n2. 45.\n3. 80 - 45 = 35.\n4. 200 ÷ 800 × 100 = 25%.\n5. How many cases were there before and how many now, and in which time?\n6. Its area is four times as large, although the number only doubled.",
+   "conclusion": "Return to the two schools. Each student writes a fair headline for the right half of the figure. Read some aloud: \"Both schools do well\".",
+   "assignment": "1. Draw a line graph of the pupils present in a week: Mon 38, Tue 40, Wed 35, Thu 39, Fri 30. Write two true sentences.\n2. Draw two bar charts for the numbers 45 and 50: one fair, one misleading. Say what the trick is.\n3. Sales fall from 250 to 200 loaves. What is the fall in percent?\n4. Look for a graph or an advert with numbers and test it with the first four points of the list on the board.\nAnswers:\n3. 50 ÷ 250 × 100 = 20%.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "The same numbers, two pictures",
+     "alt": "Both charts show 92 passes in school A and 96 in school B. On the left the axis starts at 90 and bar B is three times as high. On the right it starts at 0 and the bars are nearly equal."
+    },
+    {
+     "n": 2,
+     "title": "Visitors of a school library",
+     "alt": "A line graph: January 40, February 55, March 50, April 45, May 80, June 60 visitors."
+    }
+   ]
+  },
+  {
+   "id": "j3-computer-studies-3-07",
+   "term": 3,
+   "week": 7,
+   "topic": "Spreadsheet Project",
+   "subtopic": "A workbook for the tuck shop: from data to report",
+   "minutes": 80,
+   "covers": [
+    "Spreadsheet Packages",
+    "Worksheets",
+    "Graphs"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. plan a workbook for a real task.\n2. build a sales sheet with formulas, a function and an IF function.\n3. make a chart and write a short report.\n4. present the work and check it by a list.",
+   "materials": "Computers with a spreadsheet for groups, or squared paper, rulers, coloured pencils, calculators; a list of goods of the school shop.",
+   "previous_knowledge": "Students know formulas, functions, IF and charts.",
+   "introduction": "\"The principal has a question,\" say, and read a letter: \"Dear class, does our tuck shop earn money? Which goods should we buy more of, and which not at all? Please answer on one page by the end of the lesson.\" Ask, \"Which data do we need before we can say one word?\"",
+   "presentation": "Step 1: Plan. Write the way of the project: question, data, calculation, chart, answer. A good workbook begins on paper. For each article we need: number sold, buying price, selling price. From these we calculate sales, profit and advice. Groups of four divide the work: data, formulas, chart, report.\n\nStep 2: Build the sheet. Draw Figure 1 on the board with rows 1 and 2 only. Students enter the goods and prices. Formulas in row 2:\nE2 sales: =B2*D2\nF2 profit: =B2*(D2-C2)\nG2 advice: =IF(F2>=1000,\"more\",\"less\")\nCopy them down to row 6. Total in F7: =SUM(F2:F6).\n\nStep 3: Check by hand. Biscuit: 60 × 150 = 9,000; profit 60 × (150 - 120) = 1,800.\nBiro: 50 × 100 = 5,000; 50 × 20 = 1,000.\nPencil: 20 × 60 = 1,200; 20 × 10 = 200.\nWater: 90 × 100 = 9,000; 90 × 40 = 3,600.\nChin-chin: 40 × 200 = 8,000; 40 × 50 = 2,000.\nTotal profit: 1,800 + 1,000 + 200 + 3,600 + 2,000 = ₦8,600. If the program says something else, look for a wrong price or a wrong bracket.\nEnd of the first period.\n\nStep 4: Chart. Which kind answers \"Which goods earn most?\" A bar chart of the profit. The names are in A2:A6, the profit is in F2:F6. To choose two columns that do not lie side by side, hold Ctrl while you mark the second. Draw Figure 2 on the board after the groups have tried. On paper: 1 cm for ₦400, so water gets 9 cm.\n\nStep 5: Report. Five sentences: the question, where the data comes from, the main result, a surprise, the advice. Example: \"We looked at the sales of one week. The shop earned ₦8,600. Water brings most, 3,600 ÷ 8,600 × 100 = 41.9% of the profit. Pencils bring little, but students need them in class. We should buy more water and keep a few pencils.\" Discuss: the formula said \"less\" for pencils, yet people decided otherwise. A program gives numbers; we give reasons.\n\nStep 6: Present and check. Each group has two minutes. The class checks: clear title? right formulas? sum checked? suitable chart? answer to the question? Then save the workbook under a clear name and make a backup copy.\n\nBoard summary:\nWay of a project: question → data → calculation → chart → answer\nTuck shop sheet:\nA article, B number sold, C buying price, D selling price\nE sales =B2*D2\nF profit =B2*(D2-C2)\nG advice =IF(F2>=1000,\"more\",\"less\")\nTotal profit =SUM(F2:F6) gives 8,600\nCheck one row by hand:\nBiscuit: 60 × (150 - 120) = 1,800\nShare of water: 3,600 ÷ 8,600 × 100 = 41.9%\nReport: question, source of data, main result, surprise, advice.\nThe program gives numbers; people give reasons.\nCheck list: title, formulas, sum, chart, answer, backup.",
+   "evaluation": "1. Name the five stations of the project.\n2. Why does the formula for profit need brackets?\n3. Which formula gives the total number of articles sold in B2:B6?\n4. An article is bought for ₦250 and sold for ₦320. What is the profit on 30 pieces?\n5. What does =IF(F2>=1000,\"more\",\"less\") show for a profit of 950?\n6. Why did the class still keep the pencils?\nAnswers:\n1. Question, data, calculation, chart, answer.\n2. First the difference of the prices must be found, then it is multiplied by the number.\n3. =SUM(B2:B6)\n4. 30 × (320 - 250) = 30 × 70 = ₦2,100.\n5. less\n6. Students need them in class; usefulness is a reason that the formula does not know.",
+   "conclusion": "One student reads the letter of the principal again, and three groups each answer one of its questions in a single sentence.",
+   "assignment": "1. Make a sheet of the same kind for a food seller in your street with four foods. Use true or estimated prices.\n2. Next week the shop sells 100 packs of water with the same prices. Find the new profit for water and for the whole shop.\n3. Write the letter back to the principal (eight sentences).\n4. Think of another question that a school could answer with a workbook. Name the columns.\nAnswers:\n2. Water: 100 × 40 = ₦4,000; whole shop: 8,600 + 400 = ₦9,000.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "The workbook of the tuck shop",
+     "alt": "A worksheet with article, number sold, buying price, selling price, sales, profit and advice for biscuit, biro, pencil, water and chin-chin; total profit 8,600. The formula bar shows B2 times the difference of D2 and C2."
+    },
+    {
+     "n": 2,
+     "title": "Profit of the five articles",
+     "alt": "Bars from longest to shortest: water 3,600, chin-chin 2,000, biscuit 1,800, biro 1,000, pencil 200 naira."
+    }
+   ]
+  },
+  {
+   "id": "j3-computer-studies-3-08",
+   "term": 3,
+   "week": 8,
+   "topic": "New Technologies",
+   "subtopic": "Artificial intelligence, robots and smart things",
+   "minutes": 40,
+   "covers": [],
+   "objectives": "By the end of the lesson, students should be able to:\n1. define artificial intelligence and robot.\n2. explain in simple steps how a machine learns from examples.\n3. name six uses and four dangers.\n4. state rules for honest use in school.",
+   "materials": "Twelve small drawings or real leaves in two kinds (six of each), chalk.",
+   "previous_knowledge": "Students know programs, algorithms, data and careers in computing.",
+   "introduction": "Play \"Person or machine?\" One student sits behind the open door with a card of fixed answers, another answers freely. The class asks both three questions and guesses who has the card. \"Fixed answers are soon found out. But newer programs answer freely and even make jokes. How do they do it?\"",
+   "presentation": "Step 1: Meaning. Artificial intelligence (AI) is the ability of computer programs to do tasks for which people need intelligence, such as understanding speech, recognising pictures, translating or giving advice. An ordinary program follows rules that a person has written. Many AI programs find their rules themselves in a large number of examples. A robot is a machine that senses, decides by its program and moves. Not every AI is a robot: the translator in a phone has no arms. Not every robot has AI.\n\nStep 2: How a machine learns. Play it. One student is the machine and does not know the names of two leaves. Show six examples and say each time \"mango\" or \"neem\". Then show a new leaf: the machine guesses. Draw Figure 1 on the board: examples, training, model, new case, answer. Now train another student with wrong names. The answers are wrong. The machine has learnt exactly what it was given. If the examples show only one group of people, the program works badly for others; this is called bias. Wash hands if you used real leaves.\n\nStep 3: Where do we meet it? Phone that understands speech, maps that show the quickest road, banks that notice strange payments, programs that see signs of illness in pictures, farmers who photograph a sick leaf, translation between languages, chat programs that write texts. Smart things joined to the internet, for example a pump that starts when the soil is dry, form the \"internet of things\".\n\nStep 4: Good and harm. Good: quick, does not tire, works in dangerous places, helps people with disabilities. Dangers: it can be wrong and still sound sure; false pictures and voices (deepfakes); private data is collected; some jobs change or disappear; people stop thinking themselves. Ask, \"Who answers for it if a program gives a sick child the wrong dose?\" Always people: those who made it and those who used it. So a health worker must check.\n\nStep 5: In school. Rules: ask your teacher if it is allowed; never hand in as your own what a program wrote; check facts in a book; give no names, addresses or photos to it; use it to explain and to practise, not to skip the thinking. Two cases: Kemi lets a program write her essay. Uche lets it ask him ten quiz questions. Who learns?\n\nBoard summary:\nArtificial intelligence (AI): ability of computer programs to do tasks for which people need intelligence.\nRobot: a machine that senses, decides by its program and moves.\nLearning from examples:\nexamples → training → model → new case → answer\nWrong or one-sided examples give wrong answers (bias).\nUses: speech, translation, maps, banks, medicine, farming, chat programs.\nInternet of things: devices joined to the internet, for example a pump that senses dry soil.\nGood: quick, does not tire, works in danger.\nDangers: errors that sound sure, false pictures, loss of privacy, changed jobs.\nPeople stay responsible.\nIn school: ask, be honest, check facts, give no private data.",
+   "evaluation": "1. What is artificial intelligence?\n2. What is the difference between a robot and a translation program?\n3. How does a machine learn to tell two kinds of leaves apart?\n4. Name three uses of AI in Nigeria or elsewhere.\n5. State two dangers of AI.\n6. A chat program says that a certain plant cures malaria. What do you do?\nAnswers:\n1. The ability of computer programs to do tasks for which people need intelligence.\n2. A robot has a body that senses and moves; a translation program only works with words.\n3. It gets many examples with names, finds what is common, and uses it for new leaves.\n4. Any three: speech, translation, maps, banks, medicine, farming, chat programs.\n5. Any two: errors, false pictures, loss of privacy, changed jobs, less own thinking.\n6. Do not believe or follow it; ask a health worker, since the program can be wrong.",
+   "conclusion": "Finish with a vote on three sentences: \"AI is always right.\" \"A person must check.\" \"AI can do my homework, and I shall still learn.\" Students give a reason for each no.",
+   "assignment": "1. Teach someone at home the leaf game with stones or beans of two kinds. How many examples were needed?\n2. Write what a robot could do on a farm, in a hospital and in a school, and what it should not do.\n3. Make a table of four jobs: what a machine could take over, and what needs a human being.\n4. Write five rules for the honest use of AI for your class.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "How a machine learns from examples",
+     "alt": "Six leaves with their names, mango or neem, are the examples. Training makes a model from them. A new leaf goes into the model, and the answer is neem."
+    }
+   ],
+   "care": "Read this first: students type no names, photos, marks or secrets into an AI program, and use one only with your leave and by its age rules. Its answers can be wrong; check them before the class."
+  },
+  {
+   "id": "j3-computer-studies-3-09",
+   "term": 3,
+   "week": 9,
+   "topic": "Computer Care",
+   "subtopic": "Finding faults step by step and routine maintenance",
+   "minutes": 40,
+   "covers": [],
+   "objectives": "By the end of the lesson, students should be able to:\n1. define troubleshooting and maintenance.\n2. follow a chart when a computer does not start.\n3. name six common faults with first checks.\n4. state what a user must leave to a technician.",
+   "materials": "Chalk, a torch or radio with empty or wrongly placed batteries, a soft dry cloth, a brush; a computer that is switched off and unplugged, if there is one.",
+   "previous_knowledge": "Students know the parts of a computer, safety rules and signs of malware.",
+   "introduction": "Take a torch that does not shine. \"It is broken, throw it away!\" say. Students protest. Let them give orders: \"Look at the switch. Open it. The battery lies the wrong way round.\" The torch shines. \"You asked, you tested one thing after the other, and you found it. A computer is repaired in exactly the same way.\"",
+   "presentation": "Step 1: Two words. Maintenance is regular care, so that a machine works well for a long time. Troubleshooting is finding the cause of a fault step by step and removing it. Good maintenance makes troubleshooting rare.\n\nStep 2: Rules for the detective. What exactly do you see and hear? What was changed last? Simple causes first: power, cable, switch. Change only one thing at a time, then test. Write down what you did. Restart: it helps surprisingly often.\n\nStep 3: The computer does not start. Draw Figure 1 on the board. Read it aloud with a student who answers yes or no from the desk of an invented computer. Play three cases: a) there is no power in the room; b) the light burns, but the monitor cable hangs loose; c) light and picture are there, but only an error message appears. In case c write the message down word for word and call the technician.\n\nStep 4: Common faults. Give the fault, students name the first check.\nPrinter does not print: on? paper? ink? cable or Wi-Fi? right printer chosen?\nNo sound: volume, speaker switch, cable.\nMouse does not move: cable or battery, clean the lens, another port.\nKeyboard writes only capitals: Caps Lock.\nProgram hangs: wait, then close it with the task manager (Ctrl + Shift + Esc in Windows), then restart.\nComputer very slow: too many programs, storage full, malware.\nIt becomes hot and loud: dust in the openings, no room for air.\n\nStep 5: Care plan. Every day: dry hands, no food, shut down in the right way. Every week: wipe screen and keys with a soft cloth when the power is off, dust, scan. Every month: updates, delete useless files, test the backup. Twice a year: a technician cleans the inside.\nLeave to the technician: opening the power supply (dangerous voltage even when it is unplugged), burning smell, water in the machine, swollen battery. In such cases switch off at the socket if this is safe, keep away and tell an adult.\n\nBoard summary:\nMaintenance: regular care, so that a machine works well for long.\nTroubleshooting: finding the cause of a fault step by step.\nRules:\n1. What do I see and hear?\n2. What was changed last?\n3. Simple causes first: power, cable, switch\n4. Change one thing at a time\n5. Write it down\n6. Restart\nFirst checks:\nPrinter: power, paper, ink, cable\nNo sound: volume, cable\nOnly capitals: Caps Lock\nSlow: too many programs, full storage, malware\nHot and loud: dust, no room for air\nCare: daily shut down; weekly clean and scan; monthly updates and backup.\nTechnician: power supply, burning smell, water, swollen battery.",
+   "evaluation": "1. What is troubleshooting?\n2. What do you check first if a computer shows no light at all?\n3. Why should you change only one thing at a time?\n4. Everything you type appears in capital letters. What is the cause?\n5. Name three works of weekly or monthly maintenance.\n6. A laptop battery is swollen. What do you do?\nAnswers:\n1. Finding the cause of a fault step by step and removing it.\n2. Power in the room, plug, cable and switch.\n3. Otherwise you do not know which change removed the fault.\n4. Caps Lock is on.\n5. Any three: clean screen and keys, scan, updates, delete useless files, test the backup.\n6. Do not press or charge it; switch off if safe, keep away and tell an adult or technician.",
+   "conclusion": "One student thinks of a fault, the class may ask ten questions that are answered with yes or no. Can they find it?",
+   "assignment": "1. Draw a flow chart for \"The radio does not play\" with three questions.\n2. Make a care calendar for the computers of a school or for a family phone.\n3. Ask a repairer of phones or computers: which three faults are the most common, and how can they be prevented?\n4. A repair costs ₦45,000, a used computer of the same kind ₦60,000. Give two reasons for repair and two for replacing.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "The computer does not start",
+     "alt": "A flow chart with three questions. No light: check power, plug and switch. No picture: check cable and brightness of the monitor. An error message: write it down and ask the technician. Otherwise the computer works."
+    }
+   ],
+   "care": "Read this first: pull out the plug before cleaning and let no student open a computer or its power supply. A swollen or hot battery is not touched, pressed or charged; an adult takes it out of use and calls a technician."
+  },
+  {
+   "id": "j3-computer-studies-3-10",
+   "term": 3,
+   "week": 10,
+   "topic": "Revision for the BECE",
+   "subtopic": "Mixed practice: viruses, internet, database, spreadsheet and graphs",
+   "minutes": 80,
+   "covers": [
+    "Computer Viruses",
+    "Internet",
+    "Digital Divide",
+    "Database",
+    "Spreadsheet Packages",
+    "Worksheets",
+    "Graphs"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. answer objective questions and give reasons.\n2. work out the results of formulas without a computer.\n3. write full answers to theory questions.\n4. find weak points and plan the last weeks.",
+   "materials": "Exercise books, squared paper, cards with key words of the year, a watch.",
+   "previous_knowledge": "Students have treated all topics of the class.",
+   "introduction": "\"Chain of words\": the first student says a word from this year, for example record. The next must say a word that belongs to it and why: \"Field, because both are parts of a table.\" Who finds none within five seconds sits down. Go once through the class.",
+   "presentation": "Step 1: Objective questions. Write them on the board. Students write letters first, then discuss.\n1. Which malware travels through networks without help? A Trojan horse B worm C adware D spyware\n2. A row in a database table is a A field B key C record D report\n3. The gap between people with and without use of computers and the internet is the A LAN B bandwidth C digital divide D backup\n4. The cell in column D, row 7 is A 7D B D:7 C D7 D 7-D\n5. The best graph for parts of a whole is a A line graph B pie chart C scatter graph D table\n6. Which is not a spreadsheet package? A Excel B LibreOffice Calc C MySQL D Lotus 1-2-3\nAnswers: 1 B, 2 C, 3 C, 4 C, 5 B, 6 C, because MySQL is a DBMS. For each wrong letter ask, \"What is it, then?\"\n\nStep 2: Be the computer. Draw Figure 1 on the board. Students work out what stands in column D and in row 6.\nD2 =B2*C2: 12 × 250 = 3,000; D3: 8 × 400 = 3,200; D4: 20 × 90 = 1,800; D5: 5 × 1,000 = 5,000\nD6 =SUM(D2:D5): 13,000\n=AVERAGE(D2:D5): 3,250; =MAX(D2:D5): 5,000; =COUNT(D2:D5): 4\n=IF(D6>10000,\"Good week\",\"Weak week\"): Good week\nEnd of the first period.\n\nStep 3: Theory. \"State three ways to protect a computer against viruses and explain each.\" (6 marks) One mark for naming, one for explaining. Full: \"Scan flash drives before use, because malware is often carried on them.\" Students write the other two. The neighbour marks: Is there a \"because\"?\nWatch the verb: list = only names; define = exact meaning; differentiate = both sides; explain = with reason or example.\n\nStep 4: A query on paper. Table PATIENTS: P1 Aisha, 34, Kano; P2 Obi, 12, Enugu; P3 Tunde, 45, Kano; P4 Mary, 9, Kano. Town = \"Kano\" AND Age < 18: P4. Town = \"Enugu\" OR Age > 40: P2, P3. The key is the patient number.\n\nStep 5: Sums. A file of 60 MB at 12 Mbps: 60 × 8 ÷ 12 = 40 s. A pie chart, 15 of 60 students: 15 ÷ 60 × 360 = 90°. The number of cells in B2:E9: 8 × 4 = 32.\n\nStep 6: Traffic light. Write the eight topics of the board. Every student puts green (I can), yellow (nearly) or red (not yet) beside each. Partners with different colours help each other. Plan: red topics first, 30 minutes a day, on the last day only a short look and early to bed.\n\nBoard summary:\nTopics: careers, viruses, internet, digital divide, database, spreadsheet packages, worksheets, graphs\nVerbs:\nlist: names only\ndefine: exact meaning\ndifferentiate: both sides\nexplain: with reason or example\nRemember:\nvirus needs an opened file, worm travels alone\nfield = column, record = row, key = different for each record\nAND: both conditions; OR: at least one\nformula begins with =; range B2:E9\ncolumn: compare; line: time; pie: parts of a whole\nTime of a download = MB × 8 ÷ Mbps\n60 × 8 ÷ 12 = 40 s\nAngle = part ÷ whole × 360\nCells of a range = rows × columns\nIn the examination: read twice, mark the verb, share the time, check.",
+   "evaluation": "1. Differentiate between a virus and a worm.\n2. State two causes of the digital divide and one remedy for each.\n3. Define primary key and give an example.\n4. A2 holds 15, B2 holds 4, C2 holds 3. What does =A2-B2*C2 give?\n5. Write a function for the average of the cells D2 to D31.\n6. Which graph suits the temperature of a patient in seven days, and why?\n7. Name two careers in computing and the work of each.\nAnswers:\n1. A virus spreads when an infected file is opened; a worm needs no help and passes from computer to computer in a network.\n2. For example no electricity: solar panels; no skill: training.\n3. A field whose value is different for every record, for example the admission number.\n4. 15 - 12 = 3.\n5. =AVERAGE(D2:D31)\n6. A line graph, because it shows the change with time.\n7. For example programmer: writes programs; network engineer: builds and repairs networks.",
+   "conclusion": "The chain of words goes round a second time, now backwards. Those who had to sit down begin. At the end every student says one topic that has turned from red to yellow.",
+   "assignment": "1. Write ten questions with answers on cards, at least one from each topic. Use them with a partner.\n2. Write a full answer: \"Explain four advantages of a computer database over a paper file.\" (8 marks)\n3. Work out: A1 = 8, B1 = 5, C1 = 2: (a) =(A1+B1)*C1 (b) =A1+B1*C1 (c) =MAX(A1:C1) (d) =IF(A1>B1,A1,B1).\n4. Make your own plan for the last two weeks with days, topics and breaks.\nAnswers:\n2. For example quick search, because the program finds a record in seconds; sorting by any field; many users at the same time; little room, because thousands of records fit on one drive. One mark for each point, one for each explanation.\n3. (a) 26 (b) 18 (c) 8 (d) 8.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Worksheet for practice",
+     "alt": "A worksheet with rice 12 portions at 250, beans 8 at 400, gari 20 at 90 and yam 5 at 1,000. The cells D2 to D6 hold a question mark."
+    }
+   ]
+  }
+ ]
+}
