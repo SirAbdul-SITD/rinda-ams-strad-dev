@@ -1,0 +1,910 @@
+{
+ "level": "JSS 3",
+ "subject": "Physical and Health Education",
+ "names": [
+  "Physical and Health Education",
+  "Physical & Health Education",
+  "Physical Health Education",
+  "P.H.E.",
+  "PHE",
+  "P.H.E",
+  "Physical Education",
+  "P.E.",
+  "PE",
+  "Health Education",
+  "Phy. & Health Edu."
+ ],
+ "notes": [
+  {
+   "id": "j3-physical-and-health-education-1-01",
+   "term": 1,
+   "week": 1,
+   "topic": "Physical Fitness and Body Conditioning",
+   "subtopic": "Principles of training and a six-week programme",
+   "minutes": 40,
+   "covers": [
+    "Physical fitness and body conditioning programme"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. explain five principles of training.\n2. apply the principles to examples from sport.\n3. calculate the steps of a six-week programme.\n4. draw up a programme for one personal goal.",
+   "materials": "Chalkboard with a chart of Figure 1, notebooks, a stopwatch or watch.",
+   "previous_knowledge": "In JSS 1 students learned the parts of fitness, the FITT rule and how to count the pulse.",
+   "introduction": "Tell two stories. Musa ran 5 km on the first day of the holidays, could not walk on the second and never ran again. Ene ran 10 minutes, then a little more each week, and after six weeks she won the house race. Ask, \"Both were willing. What did Ene know that Musa did not?\"",
+   "presentation": "Step 1: Programme. A fitness programme is a written plan of exercise for some weeks with a goal, days, exercises and a way to measure progress. Body conditioning is the regular exercise that brings the whole body into good shape. A plan works only if it follows the principles of training.\n\nStep 2: Five principles. Explain each and ask for an example.\nOverload: the body becomes fitter only when it does a little more than it is used to.\nProgression: the load rises in small steps. Many trainers add about one tenth, or a few minutes, each week.\nSpecificity: you improve what you train. Skipping helps the legs and the heart, not the arms of a wrestler.\nRecovery: muscles grow stronger while they rest. After a hard day comes an easy day, and at night 8 to 10 hours of sleep.\nReversibility: use it or lose it. After some weeks without training the fitness goes down again.\nAsk, \"Which principle did Musa break?\" (Progression and recovery.)\n\nStep 3: Ene's plan. Copy Figure 1. She runs on three days: Monday, Wednesday and Saturday. In week 1 each run lasts 10 minutes. Each week she adds 2 minutes.\nWeek 1: 10 minutes. Week 6: 10 + 5 × 2 = 20 minutes.\nRunning in week 1: 3 × 10 = 30 minutes. In week 6: 3 × 20 = 60 minutes.\nOn two other days she does strength exercises: squats, press-ups against the wall, plank. She runs so that she can still talk.\n\nStep 4: From goal to plan. Work through one goal with the class: \"Bola wants to do 12 full press-ups. She can do 4 now.\" Ask for days (three, never two hard days in a row), type (press-ups and plank: specificity), start (3 rounds of 3) and progress (one more in each round every week). When does she reach 3 rounds of 8? 8 - 3 = 5 steps later, in week 6. Then she tests herself: 12 in one go.\n\nStep 5: My plan. Each student writes one goal that can be measured, the days, the exercise, the start and the weekly step, and the day of the test. Partners check: Is the step small? Is there rest? A student who is ill, or has asthma, sickle cell disease or a heart problem, makes the plan with a health worker and the teacher.\n\nBoard summary:\nFitness programme: a written plan of exercise with goal, days, exercises and tests.\nPrinciples of training:\noverload: do a little more than usual\nprogression: raise the load in small steps\nspecificity: you improve what you train\nrecovery: rest lets the muscles grow stronger\nreversibility: fitness is lost when training stops\nExample (Figure 1): 10 minutes in week 1, 2 minutes more each week\nweek 6: 10 + 5 × 2 = 20 minutes\nA plan needs: a goal that can be measured, days, type, start, weekly step, test day.\nWith an illness: ask a health worker first.",
+   "evaluation": "1. What is a fitness programme?\n2. Which principle says that the load must rise in small steps?\n3. A footballer breaks his leg and cannot train for two months. Why is he slower afterwards? Name the principle.\n4. Why should two hard days not follow each other?\n5. Kofi skips for 6 minutes in week 1 and adds 1 minute each week. How long does he skip in week 8?\n6. Is \"I want to be fit\" a good goal? Improve it.\nAnswers:\n1. A written plan of exercise for some weeks with goal, days, exercises and a way to measure progress.\n2. Progression.\n3. Reversibility: fitness goes down when training stops.\n4. The muscles need rest to recover and grow stronger.\n5. 6 + 7 × 1 = 13 minutes.\n6. It cannot be measured. Better, for example: I want to run 15 minutes without a stop in six weeks.",
+   "conclusion": "Name a principle; students answer with a gesture: overload (lift a heavy bag), progression (climb stairs), specificity (point to one muscle), recovery (sleep), reversibility (slide down).",
+   "assignment": "1. Follow your plan for two weeks and tick each training day.\n2. Make a six-week table for a person who starts with 8 minutes and adds 2 minutes each week.\n3. Find one example of specificity in the training of a goalkeeper and explain it.\nAnswers:\n2. 8, 10, 12, 14, 16, 18 minutes.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Six weeks of running: small steps",
+     "alt": "Six bars like stairs: 10 minutes in week 1, then 12, 14, 16, 18 and 20 minutes in week 6."
+    }
+   ]
+  },
+  {
+   "id": "j3-physical-and-health-education-1-02",
+   "term": 1,
+   "week": 2,
+   "topic": "Physical Fitness and Body Conditioning",
+   "subtopic": "Fitness tests, records and comparing with yourself",
+   "minutes": 80,
+   "covers": [
+    "Physical fitness and body conditioning programme"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. carry out three fitness tests with the right method.\n2. record results in a table without mistakes.\n3. calculate a mean and an improvement.\n4. explain why results are compared with one's own earlier results.",
+   "materials": "A low bench or strong box, a ruler of 30 cm, tape, step about 30 cm high, watch, mats or wrappers, record cards.",
+   "previous_knowledge": "Students can count the pulse and know the principles of training.",
+   "introduction": "Write on the board: \"I feel fitter.\" Ask how a doctor, a banker or a tailor would react. They would ask: How much? Measured with what? Compared with when? \"A feeling is good, a number is better. Today you become scientists of your own body.\"",
+   "presentation": "Step 1: Rules for a fair test. A test must be done in the same way each time: same place, same time of day, same shoes, same warm-up, same words. Three trials are allowed where strength or stretch is measured. Nobody laughs at a result; the card belongs to the student. Those who are ill or in pain keep time and write. All warm up for six minutes.\n\nStep 2: Sit and reach. It measures how far the back and the back of the legs can stretch. Draw Figure 1. Sit with straight knees and bare feet flat against the box. The ruler lies on the box; its 15 cm mark is at the edge with the feet. Push both hands slowly forward along the ruler, hold for two seconds, do not jerk. Reaching just to the toes is 15 cm. The best of three counts.\n\nStep 3: Curl-ups in one minute. They measure how long the belly muscles can work. Lie on the back, knees bent, hands on the thighs. Curl up until the fingers touch the knees, then lie back. The partner counts aloud. Do not pull at the neck. Stop when the form is lost.\nEnd of the first period.\n\nStep 4: Step test. It shows how well heart and lungs work. Step up and down on a step of about 30 cm for three minutes: up, up, down, down, 24 times each minute. The teacher beats the time. Then sit down at once. After exactly one minute of rest count the pulse for 15 seconds and multiply by 4. The lower this number, the faster the heart recovers. Stop at once with dizziness or pain in the chest, and tell the teacher.\n\nStep 5: Working with results. Figure 2 shows Amina's pulse after the step test in six months: 132, 128, 124, 120, 116, 112. Ask: Is a falling line good or bad here? (Good.) Improvement = 132 - 112 = 20 beats.\nMean of three groups' curl-ups, for example 22, 27 and 26: (22 + 27 + 26) ÷ 3 = 75 ÷ 3 = 25.\nBodies grow at different speeds at this age. So compare June with January of the same person, not Amina with Chuka.\n\nStep 6: Record card. Rule the columns: date, sit and reach, curl-ups, pulse after the step test, how I felt. Students enter today's values and set one aim for the next test in eight weeks.\n\nBoard summary:\nFair test: same place, time, shoes, warm-up and method.\nSit and reach (Figure 1): stretch of back and legs, in cm; best of three.\nCurl-ups in one minute: endurance of the belly muscles.\nStep test: 3 minutes, 24 times a minute, one minute of rest, then pulse × 4. A lower pulse is better.\nImprovement = later value compared with the first value\nAmina (Figure 2): 132 - 112 = 20 beats lower\nMean = sum ÷ number: 75 ÷ 3 = 25\nCompare yourself with yourself, because bodies grow at different speeds.\nStop when you feel dizziness or pain in the chest.",
+   "evaluation": "1. Name two things that must stay the same in a fair test.\n2. What does the sit-and-reach test measure?\n3. Pulse in 15 seconds after the step test: 29 beats. What is it for one minute?\n4. Hassan's pulse after the test was 136 in January and 121 in June. Is he fitter? By how much did it change?\n5. Find the mean of 18, 24, 21 and 25 curl-ups.\n6. Why should we not compare a small student with a tall one?\nAnswers:\n1. Any two: place, time of day, shoes, warm-up, method.\n2. How far the back and the back of the legs can stretch.\n3. 29 × 4 = 116 beats a minute.\n4. Yes; it fell by 136 - 121 = 15 beats, so his heart recovers faster.\n5. (18 + 24 + 21 + 25) ÷ 4 = 88 ÷ 4 = 22.\n6. Bodies grow at different speeds; a fair comparison is with one's own earlier result.",
+   "conclusion": "Students fold the record card and put it into an envelope with the date of the next test. Slow walking, two stretches for legs and back, then everybody drinks water.",
+   "assignment": "1. Draw a line graph of these pulse values after the step test: 140, 134, 131, 126, 124.\n2. Teach a person at home the curl-up with the right form and count for one minute. Write the number and the date.\n3. Design a fair test for balance. Write what you need, the method and how you record it.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Sit and reach",
+     "alt": "A student sits with straight legs, the feet flat against a box. The hands slide forward along a ruler on the box. The 15 cm mark of the ruler is at the feet."
+    },
+    {
+     "n": 2,
+     "title": "Amina's pulse after the step test",
+     "alt": "A line graph from January to June. The pulse falls from 132 to 128, 124, 120, 116 and 112 beats a minute. The scale begins at 100."
+    }
+   ],
+   "care": "Read this first: ask in private who has asthma, sickle cell disease, heart trouble or is ill; these students keep time and do not do the step test. Results belong to the student and are not read out."
+  },
+  {
+   "id": "j3-physical-and-health-education-1-03",
+   "term": 1,
+   "week": 3,
+   "topic": "Physical Fitness and Body Conditioning",
+   "subtopic": "Training methods: continuous, interval, fartlek and resistance",
+   "minutes": 80,
+   "covers": [
+    "Physical fitness and body conditioning programme"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. describe four methods of training.\n2. read a graph of the pulse during training.\n3. choose a method that suits a sport.\n4. take part safely in interval and fartlek training.",
+   "materials": "Field or yard, cones or bottles, watch, whistle, ropes, plastic bottles filled with sand or water (about 1 kg).",
+   "previous_knowledge": "Students know the principles of training and have tested their fitness.",
+   "introduction": "Draw two lines on the board: a calm hill and a saw with teeth. Say, \"Both lines show the heart of an athlete in training. One runs marathons, one plays football. Who is who?\" Let students explain their guess. They will check it at the end of step 2.",
+   "presentation": "Step 1: Continuous training. The athlete works at one steady speed without a stop, for 15 minutes or more: running, cycling, swimming, quick walking. You can still talk. It trains the heart, the lungs and endurance. Good for long distance runners and for everybody's health.\n\nStep 2: Interval training. Work and rest take turns. Example: run 100 m fast, walk back for 60 seconds, six times. The rest is planned, neither too long nor too short. It trains speed and the power to recover quickly. Good for sprinters, football, basketball. Draw Figure 1 and let students read it: in continuous training the pulse stays near 140; in interval training it goes up in the work and down in the rest. The football player is the saw.\n\nStep 3: Practice 1. After the warm-up mark two lines 60 m apart. Groups run six times 60 m at about three quarters of full speed, with 60 seconds of slow walking after each run. Distance of the runs: 6 × 60 m = 360 m. After the last run count the pulse. Drink water. Stop if anyone feels ill.\nEnd of the first period.\n\nStep 4: Fartlek. The Swedish word means \"speed play\". The runner changes speed by feeling and by the land: jog to the mango tree, sprint to the gate, walk to the well, run uphill. No watch is needed. It trains endurance and speed together and is fun.\nPractice 2: ten minutes round the field. The leader of each group calls the next change: jog, stride, walk, sideways, sprint 20 m. The leader changes every two minutes, so there are 10 ÷ 2 = 5 leaders.\n\nStep 5: Resistance training. Muscles work against a weight. At your age your own body is the best weight: squats, press-ups, step-ups, plank. Light bottles of about 1 kg can be added. Do 2 or 3 sets of 10 to 12 slow, clean movements with a day of rest between. Very heavy weights are not for growing bodies without a trained coach. Never hold the breath: breathe out when you push.\nPractice 3: two sets of 10 squats and 10 bottle lifts to shoulder height.\n\nStep 6: Choose. Groups match: 1500 m runner, sprinter, footballer, wrestler, grandmother who wants to stay healthy. Reasons are more important than the word. Circuit training from JSS 1 is added as a fifth method.\n\nBoard summary:\nContinuous: steady speed, no stop, 15 minutes or more; for endurance.\nInterval: work and rest by turns, e.g. 6 × 100 m with 60 s rest; for speed and quick recovery.\nFartlek (\"speed play\"): the speed changes by feeling and land; for endurance and speed.\nResistance: muscles work against a weight; own body first, 2 or 3 sets of 10 to 12.\nCircuit: stations with different exercises.\nPulse (Figure 1): steady in continuous training, up and down in interval training.\nSafety: warm up, water, no very heavy weights, breathe out when you push, stop when ill.",
+   "evaluation": "1. Which method uses one steady speed without a stop?\n2. How does the pulse behave in interval training?\n3. What does the word fartlek mean?\n4. A runner does 8 × 200 m. How many metres does he run fast?\n5. Why do young people begin resistance training with their own body weight?\n6. Which method would you choose for a long distance runner? Give a reason.\nAnswers:\n1. Continuous training.\n2. It goes up during the work and down during the rest.\n3. Speed play.\n4. 8 × 200 m = 1,600 m.\n5. Bones and muscles are still growing; one's own body is heavy enough and safer.\n6. Mostly continuous training, because it trains heart, lungs and endurance (specificity).",
+   "conclusion": "Walk one slow round. Let each student name the method that was hardest and the part of the body that felt it. Stretch calves, thighs and shoulders for 15 seconds each.",
+   "assignment": "1. Plan a fartlek run of ten minutes on a way near your home. Use at least five marks such as trees or corners.\n2. Write a week with two different methods and enough rest for a football player.\n3. Draw the pulse lines of a person who (a) dances for 20 minutes without a stop (b) sprints four times with rests.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "The pulse in two kinds of training",
+     "alt": "Two graphs. Continuous training: the pulse rises to about 140 and stays there. Interval training: the pulse goes up to about 170 in each of six runs and down to about 125 in each rest."
+    }
+   ],
+   "care": "Read this first: ask in private who is ill or has asthma, sickle cell disease or heart trouble. Teach in the cool part of the day with water and shade ready. Nobody is forced to finish a run."
+  },
+  {
+   "id": "j3-physical-and-health-education-1-04",
+   "term": 1,
+   "week": 4,
+   "topic": "Recreation, Leisure and Dance",
+   "subtopic": "Organising a recreation day for the community",
+   "minutes": 40,
+   "covers": [
+    "Recreation, Leisure and Dance Activities"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. state why communities need recreation.\n2. name people and agencies that offer recreation.\n3. plan a recreation day with committee, programme and safety.\n4. work out a timetable without overlapping.",
+   "materials": "Chalkboard, large paper, small cards with activities, chart of Figure 1.",
+   "previous_knowledge": "Students know kinds of recreation, traditional games, and how to plan a hike.",
+   "introduction": "Ask, \"When did your street last play together, old and young?\" Some will remember a festival, many will remember nothing. Say, \"Next month the school will invite the neighbours for one afternoon of play. The head teacher asks this class for a plan by the end of the lesson.\"",
+   "presentation": "Step 1: Why together? Recreation is activity we choose freely in our leisure time, for joy and refreshment. When a community plays together, neighbours learn to know each other, young people have a better place than the street corner, old people move and feel less alone, traditional games stay alive, and small quarrels lose their heat.\n\nStep 2: Who offers recreation? Collect: families, schools, clubs, town unions, mosques and churches, youth organisations such as Scouts and Guides, the sports council of the State, the local government, hotels and private centres. Ask which of them exist here and what they ask for. Places: school field, park, community hall, beach, village square.\n\nStep 3: The committee. One person cannot do it alone. Groups of five take one task each and write three points in five minutes.\nProgramme: which activities, who leads them?\nPlace and equipment: field, shade, water, toilets, balls, ropes, drums.\nInvitation: who is invited, how, in which languages?\nMoney: what must be paid, what can be borrowed?\nSafety and first aid: helpers, box, telephone numbers, lost children, crossing the road.\n\nStep 4: Activities for all. A good day has something for every age and for people with disabilities: sack race and tug of war, ayo and draughts in the shade, quiet dancing for older guests, a ball game with mixed teams, storytelling. No betting, no alcohol. Teams are mixed, so that nobody plays street against street in anger.\n\nStep 5: The timetable. Copy Figure 1. The day lasts from 3:00 to 6:00 p.m., that is 3 hours or 180 minutes. Opening 15 minutes, games in groups 60, rest with water 15, mixed ball game 45, dance for all 30, thanks and cleaning 15. Add: 15 + 60 + 15 + 45 + 30 + 15 = 180 minutes. It fits. Ask: \"At what time does the dance begin?\" (3:00 + 15 + 60 + 15 + 45 minutes = 5:15 p.m.) Why is the ball game before the dance and not at noon? (It is cooler; after the dance people go home happy.)\n\nStep 6: After the day. Return what was borrowed, clean the field, thank the helpers, and write what was good and what must change.\n\nBoard summary:\nRecreation: activity chosen freely in leisure time, for joy and refreshment.\nCommunity recreation: brings neighbours together, keeps young people busy, helps old people, keeps traditional games alive.\nOffered by families, schools, clubs, youth organisations, religious groups, sports councils, local government, private centres.\nCommittee: programme; place and equipment; invitation; money; safety and first aid.\nActivities for all ages and abilities; no betting, no alcohol.\nTimetable (Figure 1): 15 + 60 + 15 + 45 + 30 + 15 = 180 minutes = 3 hours\nAfterwards: clean, return, thank, write down what to improve.",
+   "evaluation": "1. Give three reasons why a community should play together.\n2. Name three groups or agencies that offer recreation in Nigeria.\n3. Which five tasks does the committee share?\n4. An afternoon has activities of 20, 40, 15, 50 and 25 minutes. How long is it in hours and minutes?\n5. Name two activities for old people and one for a person who uses a wheelchair.\n6. Why must there be a first-aid helper?\nAnswers:\n1. Any three: neighbours meet, young people are busy, old people move, traditional games stay alive, quarrels cool down.\n2. Any three: schools, clubs, youth organisations, town unions, religious groups, sports council, local government.\n3. Programme; place and equipment; invitation; money; safety and first aid.\n4. 20 + 40 + 15 + 50 + 25 = 150 minutes = 2 hours 30 minutes.\n5. For example dancing, ayo or storytelling; ayo, draughts or throwing at a target.\n6. In play small injuries happen, and help must come at once.",
+   "conclusion": "The five groups read their best point. The class votes whether to send the plan to the head teacher. Appoint two students to write it out neatly.",
+   "assignment": "1. Interview an old person: \"What did people play here when you were young?\" Describe one game.\n2. Write an invitation of five sentences for the recreation day.\n3. Make a timetable for a recreation afternoon of 2 hours with at least four parts.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Timetable of the recreation day",
+     "alt": "A column from 3:00 to 6:00 p.m. in true proportion: opening 15 minutes, games in groups 60, rest with water 15, mixed ball game 45, dance for all 30, thanks and cleaning 15."
+    }
+   ],
+   "care": "Read this first: no betting and no alcohol on such a day. Agree on the plan with the head, check the ground, and put adults at the road, the water and the first-aid box before anybody is invited."
+  },
+  {
+   "id": "j3-physical-and-health-education-1-05",
+   "term": 1,
+   "week": 5,
+   "topic": "Recreation, Leisure and Dance",
+   "subtopic": "Aerobic dance: a routine of 32 counts",
+   "minutes": 80,
+   "covers": [
+    "Recreation, Leisure and Dance Activities"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. explain what aerobic dance is and what it does for the body.\n2. perform the march, step-touch, knee lift and grapevine.\n3. combine four steps to a routine of 32 counts.\n4. lead a small group with clear signals.",
+   "materials": "Even floor or shaded yard, drum, bottle or music with a steady beat, water, watch.",
+   "previous_knowledge": "In JSS 1 students learned steps of eight counts, in JSS 2 dance formations.",
+   "introduction": "Let the class sit and clap a steady beat. One student marches on the spot, the next joins, then the next, until everybody moves. Ask after two minutes, \"Who needs breath? You have just trained your heart, and nobody called it training.\"",
+   "presentation": "Step 1: Meaning. Aerobic means \"with oxygen\". In aerobic exercise the body works at medium effort for a longer time, and the lungs bring all the oxygen that the muscles need. Aerobic dance is a series of simple dance steps to music, done without long stops. It strengthens heart and lungs, uses energy, trains the sense for rhythm and lifts the mood. In low-impact steps one foot is always on the ground; in high-impact steps both leave it, as in jumping. Beginners and heavy people begin with low impact.\n\nStep 2: Warm-up, five minutes. March on the spot, roll the shoulders, circle arms and ankles, slow side steps. Check the floor: dry, no stones. No slippers with open heels.\n\nStep 3: Four steps. Draw Figure 1, show each step slowly and count aloud. Each takes 4 counts or a multiple of it.\nMarch: lift the knees in turn on the spot.\nStep-touch: step to the side, bring the other foot beside it and touch the floor.\nKnee lift: step, lift the other knee to hip height; arms pull down.\nGrapevine: step to the right, cross the left foot behind, step to the right, close. Draw Figure 2 for the feet.\nLand softly, knees always a little bent, back straight.\nEnd of the first period.\n\nStep 4: The routine. Put the steps into a block of 32 counts.\nMarch: 8 counts\nStep-touch, right, left, right, left: 8 counts\nKnee lift, four times: 8 counts\nGrapevine right 4, grapevine left 4: 8 counts\n8 + 8 + 8 + 8 = 32 counts\nAt 128 beats a minute one block lasts 32 ÷ 128 = 0.25 of a minute = 15 seconds. Four blocks take one minute. Dance the block slowly, then in tempo, then with arms. After three minutes check with the talk test: you should be able to speak, but not to sing.\n\nStep 5: Leading. In groups of six each member leads one minute. A leader faces the group, calls the next step two counts before the change, shows the direction with the arm and smiles. Groups may replace one step by a step from a Nigerian dance they know.\n\nStep 6: Cool-down, five minutes. Smaller steps, then walking, then stretches for calves, front of the thighs and back. Count the pulse and drink water.\n\nBoard summary:\nAerobic: with oxygen; medium effort for a longer time.\nAerobic dance: simple dance steps to music without long stops.\nGood for heart, lungs, use of energy, rhythm and mood.\nLow impact: one foot always on the ground. High impact: both feet leave it.\nSteps (Figure 1): march, step-touch, knee lift, grapevine.\nGrapevine (Figure 2): side, behind, side, close.\nRoutine: 8 + 8 + 8 + 8 = 32 counts\nAt 128 beats a minute: 32 ÷ 128 of a minute = 15 seconds\nOrder of the lesson: warm-up, routine, cool-down.\nLand softly, knees a little bent.",
+   "evaluation": "1. What does aerobic mean?\n2. Name three good effects of aerobic dance.\n3. What is the difference between low impact and high impact?\n4. Describe the four movements of the grapevine to the right.\n5. The beat is 120 a minute. How long does a block of 32 counts last in seconds?\n6. When should the leader call the next step?\nAnswers:\n1. With oxygen.\n2. Any three: stronger heart and lungs, uses energy, sense for rhythm, better mood.\n3. Low impact: one foot stays on the ground. High impact: both feet leave the ground.\n4. Step right, cross the left foot behind, step right, close the left foot.\n5. 32 ÷ 120 of a minute × 60 = 16 seconds.\n6. About two counts before the change.",
+   "conclusion": "All groups dance their blocks at the same time to one drum. On a sign the drum becomes slower and slower until everybody stands still. Ask for one word: How do you feel?",
+   "assignment": "1. Practise the routine at home for ten minutes on three days and teach it to one person.\n2. Invent a second block of 32 counts. Write steps and counts in a table.\n3. Compare aerobic dance and running: write two things they have in common and two differences.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Four steps of the routine",
+     "alt": "Four dancers: march with a high knee on the spot; step-touch to the side; knee lift with the arms pulling down; grapevine to the side with crossed legs and open arms."
+    },
+    {
+     "n": 2,
+     "title": "Footprints of the grapevine to the right",
+     "alt": "Five rows seen from above. Start: feet together. 1: the right foot steps to the right. 2: the left foot crosses behind the right. 3: the right foot steps to the right. 4: the left foot closes."
+    }
+   ]
+  },
+  {
+   "id": "j3-physical-and-health-education-1-06",
+   "term": 1,
+   "week": 6,
+   "topic": "Track and Field",
+   "subtopic": "Hurdles: rhythm and clearance",
+   "minutes": 80,
+   "covers": [
+    "Track and Field"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. describe hurdle races and the distances between hurdles.\n2. demonstrate the lead leg and the trail leg.\n3. run over low hurdles with an equal number of steps.\n4. state rules and safety points for hurdling.",
+   "materials": "Low hurdles made from cartons, or sticks laid loosely on blocks (15 to 40 cm high), tape measure, chalk or ash, whistle.",
+   "previous_knowledge": "Students can start and sprint and have done the scissors jump.",
+   "introduction": "Lay five sticks on the ground, 6 m apart. Two students run over them. One makes many small steps before each stick, the other runs on without a change. Ask, \"Who will win when the sticks become fences? Hurdling is not jumping. It is sprinting with a rhythm.\"",
+   "presentation": "Step 1: The race. A hurdle is a light frame that falls forward when it is hit. Races for adults: 100 m for women, 110 m for men, 400 m for both; each has 10 hurdles. Draw Figure 1 for the 100 m: 13 m to the first hurdle, 8.5 m between hurdles, 10.5 m from the last hurdle to the finish. Check: 13 + 9 × 8.5 + 10.5 = 13 + 76.5 + 10.5 = 100 m. In the 110 m the hurdles are higher and stand 9.14 m apart. Between the hurdles the runner takes three steps, so the same leg leads each time.\n\nStep 2: Clearance. Draw Figure 2 and explain.\nTake-off: push off well before the hurdle, about two thirds of the way in front and one third behind it.\nLead leg: the knee goes up first, then the foot shoots forward.\nOver the hurdle: the body leans forward, the opposite arm reaches to the lead foot, the head stays low. The runner passes the bar as closely as possible.\nTrail leg: knee and foot turn out to the side and come through under the armpit.\nLanding: on the ball of the lead foot, then run on at once.\n\nStep 3: Practice without running. Walk beside the end of a hurdle. Lift only the trail leg over it, ten times. Then sit on the grass in the hurdle position and reach for the front foot, without force. Change legs.\nEnd of the first period.\n\nStep 4: Find the rhythm. Set four lanes with five hurdles of 20 cm at different distances: 5 m, 5.5 m, 6 m and 6.5 m. Students try the lanes until they can run three steps between hurdles: land, one, two, three, over. Nobody is forced to a higher hurdle.\n\nStep 5: Whole run. Course of 60 m with 5 hurdles: 12 m to the first, then 8 m between them for good runners, 16 m to the finish. 12 + 4 × 8 + 16 = 60 m. Weaker runners use the short lanes. Two run together; the others watch one point only: lean, lead leg or landing.\n\nStep 6: Rules and safety. A runner must stay in his or her own lane, go over each hurdle, never pass foot or leg beside it, and never knock hurdles down on purpose. To touch a hurdle by accident is no fault. Always run in the direction in which the hurdles fall, never against it. The ground is dry and free of stones.\n\nBoard summary:\nHurdling: sprinting with a rhythm over 10 hurdles.\n100 m for women: 13 + 9 × 8.5 + 10.5 = 100 m (Figure 1)\nMen: 110 m. Both: 400 m.\nBetween hurdles: three steps, same lead leg.\nClearance (Figure 2): take-off early; lead knee up, foot forward; lean, opposite arm; trail leg out to the side and through; land on the ball of the foot and run on.\nRules: own lane, over every hurdle, no leg beside it, do not knock down on purpose.\nSafety: low hurdles first, dry ground, run only in the direction in which hurdles fall.",
+   "evaluation": "1. How many hurdles has a 100 m hurdle race?\n2. How many steps does a good hurdler take between two hurdles in the short races?\n3. What does the trail leg do?\n4. Why does the runner lean forward over the hurdle?\n5. A school race has 12 m to the first of 6 hurdles, 7 m between them and 13 m to the finish. How long is it?\n6. Is a runner disqualified who touches a hurdle by accident?\nAnswers:\n1. Ten.\n2. Three.\n3. It turns out to the side, passes over the hurdle and comes through under the armpit.\n4. To pass closely over the bar and come to the ground quickly.\n5. 12 + 5 × 7 + 13 = 60 m.\n6. No, only when it is done on purpose or another rule is broken.",
+   "conclusion": "Run once more over the sticks of the beginning, now with the rhythm \"land, one, two, three\". The class speaks the rhythm. Cool down with slow walking and a stretch of the thighs. Put the hurdles away.",
+   "assignment": "1. Practise the trail leg at home, walking over a low rope or stick, ten times on each side.\n2. Draw the plan of a 50 m race with 4 hurdles. Choose the distances and check that the sum is right.\n3. Explain in four sentences why hurdling is sprinting and not jumping.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "The ten hurdles of the 100 m hurdles",
+     "alt": "A straight line of 100 m with ten hurdles: 13 m from the start to the first hurdle, 8.5 m between hurdles and 10.5 m from the last hurdle to the finish."
+    },
+    {
+     "n": 2,
+     "title": "Hurdle clearance in three pictures",
+     "alt": "Take-off: the body leans forward, one knee goes up. Over the hurdle: the lead leg is stretched forward, the trail leg is bent out to the side and follows, the trunk leans forward. Landing on the lead leg while the other knee comes forward."
+    }
+   ],
+   "care": "Read this first: use light things that fall at a touch, never fixed bars. Students run only in the direction in which the hurdles fall, on dry ground without stones, and nobody is forced to a higher hurdle."
+  },
+  {
+   "id": "j3-physical-and-health-education-1-07",
+   "term": 1,
+   "week": 7,
+   "topic": "Track and Field",
+   "subtopic": "Lanes, staggered starts and officials",
+   "minutes": 40,
+   "covers": [
+    "Track and Field"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. explain why runners start at different places in races with bends.\n2. calculate a stagger with the formula for the circle.\n3. name six track officials and their work.\n4. decide simple cases by the rules of running in lanes.",
+   "materials": "Rope of 5 m, two students as markers, chalkboard, calculator if there is one, chart of Figure 1.",
+   "previous_knowledge": "From JSS 1 students know the standard track of 400 m and the relay. In Mathematics they learned the circumference of a circle.",
+   "introduction": "Six students stand in a line, arm in arm, and turn like the hand of a clock round the first one. The first hardly moves, the last must run. \"All turned through the same angle. Who had the longest way? Now think of eight runners in a bend.\"",
+   "presentation": "Step 1: The problem. A standard track has two straights and two bends (half circles). One round in lane 1 is 400 m. The runner in lane 2 has the same straights but a wider bend, so the way is longer. To be fair this runner starts farther forward. This difference is called the stagger.\n\nStep 2: Calculate. The two bends together make one full circle, C = 2πr. When the radius grows by the width of a lane, 1.22 m, the circle grows by 2 × 3.142 × 1.22 m = 7.67 m. So for a whole round each outer lane starts about 7.67 m farther forward than the lane inside it. (For lane 2 it is a little less, 7.04 m, because lane 1 is measured 30 cm from the inner edge and the other lanes only 20 cm.) Draw Figure 1.\nIn the 200 m there is only one bend. The stagger is half: 7.67 ÷ 2 = 3.835 m, about 3.8 m.\nIn the 100 m there is no bend, so there is no stagger.\nStudents calculate a school track with lanes 1 m wide: 2 × 3.142 × 1 = 6.28 m for one round.\n\nStep 3: Rules. In races up to 400 m each runner stays in his or her own lane from start to finish. In the 800 m the runners leave their lanes after the first bend. Who starts before the gun makes a false start and is out of the race (in school races we often give one warning). Who runs on the line on the inside of a bend gains metres and can be disqualified. The finish counts when the trunk reaches the line, not head, arm or foot.\n\nStep 4: Officials. Give name and work.\nReferee: watches over the rules and decides protests.\nStarter: starts the race; the recaller calls back a false start.\nTimekeepers: take the times. Finish judges: decide the places; at big meetings a photo finish camera helps.\nUmpires: stand along the track and watch lanes, hurdles and the take-over zones.\nLap scorer: counts rounds in long races and rings the bell for the last one.\nAnnouncer and recorder: tell and write the results.\n\nStep 5: You are the referee. Cases: 1 Bayo's foot is over the line first, but Sule's chest is first. (Sule wins.) 2 In the 200 m Uche runs five steps on the inner line of the bend. (Disqualified.) 3 Ada stumbles into the next lane on the straight, hurts nobody and gains nothing. (No penalty.)\n\nBoard summary:\nStagger: the distance by which a runner in an outer lane starts farther forward, because the outer bend is longer.\nWhole round: 2 × 3.142 × 1.22 m = 7.67 m for each lane (lane 2: 7.04 m)\n200 m (one bend): about half, 3.8 m\n100 m: no stagger\nRules: own lane up to 400 m; false start: out; the trunk decides the finish.\nOfficials: referee, starter and recaller, timekeepers, finish judges, umpires, lap scorer, recorder, announcer.\nDrawing: Figure 1.",
+   "evaluation": "1. What is a stagger?\n2. Why is there no stagger in the 100 m?\n3. Lanes of a village track are 1.1 m wide. Calculate the stagger for one full round (π = 3.142).\n4. Which part of the body decides the finish?\n5. What is the work of the umpires?\n6. In the 400 m a runner leaves her lane on the bend and runs inside for 10 m. What is the decision?\nAnswers:\n1. The distance by which a runner in an outer lane starts farther forward.\n2. There is no bend; all ways are equally long.\n3. 2 × 3.142 × 1.1 = 6.91 m.\n4. The trunk.\n5. They stand along the track and watch lanes, hurdles and take-over zones.\n6. She is disqualified, because she has shortened her way.",
+   "conclusion": "Repeat the living clock hand, now with a stagger: each student starts one step ahead of the inner neighbour. They arrive nearly together. Ask one to explain it with the word \"circumference\".",
+   "assignment": "1. Calculate the stagger for one round if a lane is 1.25 m wide.\n2. Mark on a drawing of the track where the 100 m, 200 m and 400 m start in lane 1 (all end at the same finish line).\n3. List the officials you need for the inter-house sports of your school and one task for each.\nAnswers:\n1. 2 × 3.142 × 1.25 = 7.855 m, about 7.86 m.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Staggered start of the 400 m",
+     "alt": "One bend of the track with four lanes. The finish line is straight. The start line of lane 1 is at the finish line; the start lines of lanes 2, 3 and 4 are farther and farther forward in the bend."
+    }
+   ]
+  },
+  {
+   "id": "j3-physical-and-health-education-1-08",
+   "term": 1,
+   "week": 8,
+   "topic": "Track and Field",
+   "subtopic": "The triple jump: hop, step and jump",
+   "minutes": 80,
+   "covers": [
+    "Track and Field"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. name the parts of the triple jump in the right order.\n2. state which foot lands in each part.\n3. perform the hop, step and jump with a short run.\n4. measure a jump and state three fouls.",
+   "materials": "Long jump pit with loose sand, rake, tape measure, chalk or ash, three flat tyres or drawn rings, a plank as take-off board.",
+   "previous_knowledge": "In JSS 1 students learned the long jump with its phases and how it is measured.",
+   "introduction": "Draw a stream with two stones on the ground. The banks are far apart. \"You may touch the stones once each, the first with the same foot that you took off from. Who gets across?\" Let some try. Their path is right, right, left, both: the triple jump.",
+   "presentation": "Step 1: Meaning. The triple jump is a field event with three jumps joined together: hop, step and jump. The athlete runs up, takes off from the board and must not stop between the parts. Draw Figure 1.\nHop: take off and land on the same foot.\nStep: land on the other foot.\nJump: take off from this foot and land in the sand with both feet.\nFor a right-footed jumper: right, right, left, both. For a left-footed jumper: left, left, right, both.\n\nStep 2: How the parts share the distance. Beginners make a giant hop and have no strength left. Better are nearly equal parts. Example for 10 m: hop 3.5 m, step 3 m, jump 3.5 m: 3.5 + 3 + 3.5 = 10 m. The hop is flat and long, not high. In all parts the trunk is upright, arms help, and the foot lands flat and is pulled back under the body.\n\nStep 3: Learn it standing. On grass: five hops on the right leg, five on the left. Then long steps from foot to foot. Then slowly together: the class calls \"same, other, both\". Place three rings 1.5 m apart: ring 1 same foot, ring 2 other foot, then sand with both feet. Only two tries in a row, then rest; the triple jump loads knees and ankles strongly.\nEnd of the first period.\n\nStep 4: With a run. Bring the board near the pit: 5 m for beginners, 7 m or more for good jumpers. In big competitions it is 11 m or more for women and 13 m or more for men. Run up 5 to 7 steps, take off and jump. Listen to the sound of the feet: ta, ta, ta. Equal beats mean equal parts. The next one starts only when the pit is raked and the teacher lifts the hand.\n\nStep 5: Measure and judge. Measure as in the long jump: from the nearest mark in the sand to the edge of the board, at a right angle. It is a foul if the jumper steps over the board, lands with the wrong foot order, or walks back through the pit. In competitions there are three trials, and the best eight get three more. If the free leg touches the ground by accident, it is not a foul.\n\nStep 6: Class competition. Each student has two trials. The recorder writes them, and the class finds the best jump. Example: 6.85 m, foul, 7.10 m: 7.10 m counts.\n\nBoard summary:\nTriple jump: hop, step and jump without a stop (Figure 1).\nRight-footed: right, right, left, both feet.\nLeft-footed: left, left, right, both feet.\nHop: same foot. Step: other foot. Jump: both feet in the sand.\nNearly equal parts, e.g. 3.5 + 3 + 3.5 = 10 m\nHop flat, trunk upright, arms help.\nMeasuring: nearest mark in the sand to the board, at a right angle.\nFouls: over the board, wrong order of feet, walking back through the pit.\nSafety: loose sand, warm-up, few repeats, one jumper at a time.",
+   "evaluation": "1. Write the three parts of the triple jump in order.\n2. A jumper takes off with the left foot. With which foot does she land after the hop and after the step?\n3. Why should the hop not be too high?\n4. The parts of a jump measure 3.40 m, 2.75 m and 3.65 m. How long is the whole jump?\n5. Name two fouls.\n6. Why must beginners not make too many jumps in one lesson?\nAnswers:\n1. Hop, step, jump.\n2. After the hop on the left foot, after the step on the right foot.\n3. A high hop takes the speed away and lets the body fall hard, so the step becomes short.\n4. 3.40 + 2.75 + 3.65 = 9.80 m.\n5. Any two: stepping over the board, wrong order of feet, walking back through the pit.\n6. Landing on one leg loads knees and ankles strongly.",
+   "conclusion": "The class claps the rhythm of three equal beats while the best jumper shows one last jump in slow walking form. Rake the pit together. Stretch calves and thighs. Wash hands after work with the sand.",
+   "assignment": "1. Practise the order \"same, other, both\" on soft ground without a run, five times.\n2. Draw the footprints of a left-footed jumper and label the parts.\n3. A jump of 9 m has a hop of 3.3 m and a step of 2.6 m. How long is the last part?\nAnswers:\n3. 9 - 3.3 - 2.6 = 3.1 m.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "The triple jump of a right-footed jumper",
+     "alt": "From the board: hop, landing on the right foot after 3.5 m; step, landing on the left foot after 3 m more; jump, landing with both feet in the sand after another 3.5 m; together 10 m."
+    }
+   ],
+   "care": "Read this first: check the sand for stones and glass and loosen it. The triple jump loads knees and ankles strongly: few tries, one jumper at a time, and students with pain in the legs or back measure and record."
+  },
+  {
+   "id": "j3-physical-and-health-education-1-09",
+   "term": 1,
+   "week": 9,
+   "topic": "Track and Field",
+   "subtopic": "Throwing the discus",
+   "minutes": 80,
+   "covers": [
+    "Track and Field"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. describe the discus, the circle and the sector.\n2. hold and release a discus or ring correctly.\n3. perform a standing throw in three phases.\n4. follow the safety rules for throws.",
+   "materials": "Discuses or old bicycle tyres, rubber rings or flat pieces of wood with smooth edges, chalk, rope for the sector, tape, flags.",
+   "previous_knowledge": "In JSS 2 students learned the shot put from standing and the rules of the circle.",
+   "introduction": "Throw a paper plate upright; it falls. Throw it flat with a spin; it sails. Ask, \"What changed? Not the plate, not the wind.\" The spin keeps it steady, as it keeps a top upright. \"Today your first finger must learn to give this spin.\"",
+   "presentation": "Step 1: Things and measures. The discus is a round flat plate with a metal rim. Women throw 1 kg, men 2 kg, students of your age 1 kg or less. It is thrown from a circle of 2.50 m (the shot circle is 2.135 m) into a sector. Draw Figure 1. In competitions a high net cage stands round the circle. The ancient Greeks already threw the discus at their games.\n\nStep 2: Safety first. Nobody stands in front of or beside a thrower. Waiting students stand at least 10 m behind the circle. One group throws, on a call all fetch together. Never throw back. A wet discus is dried. Nobody turns round with a discus today; we throw from standing.\n\nStep 3: The grip. Draw Figure 2. The hand lies flat on the plate. The first joints of the four fingers hold the rim, a little apart. The thumb lies on top and does not press. The plate is not gripped like a cup; it stays on the hand when the arm swings, because the swing pushes it outwards. Practice: swing the arm softly forward and back; then roll the discus along the ground like a wheel. It must leave the hand over the first finger. Seen from above, the plate of a right-hander turns with the clock.\nEnd of the first period.\n\nStep 4: The standing throw, right-hander. Draw Figure 3.\n1. Stand sideways, left shoulder to the sector, feet wide, weight on the bent right leg. Swing the discus back at shoulder height; the trunk turns with it.\n2. Turn the right foot, knee and hip to the front. The arm stays behind, long, like the end of a rope.\n3. Push up from both legs, chest to the front, let the discus go at shoulder height over the first finger, and look after it. The plate rises at an angle of about 35 to 40 degrees.\nLeft-handers do the same the other way round.\n\nStep 5: Practice. First with rings or tyres, then with the discus. Five throws each in groups. Mark the best with a flag. The partner watches one point: hip before arm?\n\nStep 6: Rules. The throw is measured from the nearest mark of the landing to the inner edge of the circle. Foul: stepping on the rim or in front of it, leaving the circle before the discus has landed or not through the back half, landing outside the sector.\n\nBoard summary:\nDiscus: flat round plate; women 1 kg, men 2 kg.\nCircle 2.50 m across, sector of about 35° (Figure 1).\nGrip (Figure 2): first joints of the fingers over the rim, thumb flat on top.\nIt leaves the hand over the first finger; the spin keeps it steady.\nStanding throw (Figure 3): 1 wind up, weight on the back leg; 2 hip turns first, arm long and behind; 3 push up, release at shoulder height.\nFouls: stepping on or over the rim, leaving too early or to the front, landing outside the sector.\nSafety: all others 10 m behind, fetch together on a call, never throw back.",
+   "evaluation": "1. How wide is the discus circle?\n2. Over which finger does the discus leave the hand?\n3. Why is the spin important?\n4. What moves first in the throw, the hip or the arm?\n5. Name two fouls in the discus.\n6. Why do all students fetch the discuses together on a call?\nAnswers:\n1. 2.50 m.\n2. Over the first finger.\n3. It keeps the discus steady in the air, so that it sails and does not tumble.\n4. The hip.\n5. Any two: stepping on or over the rim, leaving the circle to the front or too early, landing outside the sector.\n6. So that nobody is hit while others are still throwing.",
+   "conclusion": "Three students throw a last time while the class names the phase aloud: \"wind, hip, release\". Count the implements, clean them and lock them away.",
+   "assignment": "1. Practise the release with a flat ring or a plastic lid on an empty field with a partner standing behind you.\n2. Compare shot put and discus: weight, circle, grip, way of the implement.\n3. A thrower reaches 18.40 m, 19.15 m and 18.95 m. Which counts, and how far is it better than the worst?\nAnswers:\n3. 19.15 m; 19.15 - 18.40 = 0.75 m.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Circle, cage and sector for the discus",
+     "alt": "Seen from above: a circle of 2.50 m with a net cage on three sides, open to the front, and a landing sector of about 35 degrees. The throw is measured from the nearest mark to the inner edge of the circle."
+    },
+    {
+     "n": 2,
+     "title": "The grip of the discus, seen from above",
+     "alt": "A hand lies flat on the discus. The first joints of the four fingers, a little apart, hold the rim, the thumb lies flat on top. An arrow shows that the discus turns with the clock."
+    },
+    {
+     "n": 3,
+     "title": "The standing throw of a right-hander",
+     "alt": "1: the discus is swung back, the weight is on the bent back leg. 2: hip and knee turn to the front, the arm is still behind. 3: legs and body are stretched, the discus leaves the hand at shoulder height."
+    }
+   ],
+   "care": "Read this first: a discus can kill. Begin with rings or tyres. All others stand 10 m behind the thrower, nobody turns round with the discus, and all fetch together on your call only."
+  },
+  {
+   "id": "j3-physical-and-health-education-1-10",
+   "term": 1,
+   "week": 10,
+   "topic": "Track and Field",
+   "subtopic": "Throwing the javelin",
+   "minutes": 80,
+   "covers": [
+    "Track and Field"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. name the parts of the javelin and two grips.\n2. throw a light ball or soft stick with a high elbow.\n3. perform the throw from standing and after five steps.\n4. state how a javelin throw is judged and measured.",
+   "materials": "Small balls, maize cobs or sticks of about 80 cm with a cloth ball at the end, one real javelin for showing if the school has one, rope, chalk, tape.",
+   "previous_knowledge": "Students can throw balls in handball and know the sector rules of shot and discus.",
+   "introduction": "Ask who has seen a hunter with a spear, in a film or at a festival. \"What must fly in front, tip or tail? What happens if you throw it with a bent wrist?\" Let one student throw a stick with a soft end. It turns over. \"A spear forgives nothing. Let us learn why it flies straight.\"",
+   "presentation": "Step 1: The javelin. Draw Figure 1. Parts: metal head with tip, shaft, cord grip in the middle. Men's javelin 800 g, women's 600 g; lighter ones for the young. A javelin is carried upright with the tip down, never on the shoulder. When it stands in the ground, first look behind you, then pull it out with one hand near the ground while the other hand covers the end. In this lesson students throw balls and soft sticks. Only the teacher, or a trained athlete under his or her eye, uses the real one.\n\nStep 2: Grips. The javelin lies slanting across the palm. In grip 1 the thumb and the first finger hold the back edge of the cord. In grip 2 the thumb and the middle finger hold it, and the first finger lies along the shaft. The hand is relaxed, palm up.\n\nStep 3: Throw from standing. Right-hander: stand sideways, left foot in front, arm long behind, palm up, tip beside the eyebrow. The right hip turns forward, then the chest, then the elbow passes high and close to the ear, and at last the hand. It is a whip, not a push. The left leg stays firm like a post. The object flies up at about 35 degrees. Practise with balls against a wall, then for distance.\nEnd of the first period.\n\nStep 4: Five steps. Draw Figure 2. Begin with a few walking steps, javelin beside the head. Then draw the arm back on two steps, make the cross step, in which the right foot passes in front of the left so that the legs run ahead of the trunk, plant the left foot and throw. Follow with one step of the right foot to stop before the line. Rhythm: \"back, back, cross, plant, throw\". First without an object, then with a soft stick.\n\nStep 5: Rules. The runway is 4 m wide. The throw is made from behind a curved line and must land in the sector. The tip must touch the ground first, but the javelin need not stick. The athlete may not turn the back to the sector fully or throw with a swing like a discus. The thrower leaves the runway only after the landing and behind the line. The distance is measured from the first mark of the tip to the inner edge of the curved line. The distance is written down to the lower centimetre.\n\nStep 6: Class competition. Lanes 5 m apart, everybody throws in the same direction on a call, everybody fetches on a call. Three throws, best counts. Teams of five add their best throws, for example 21 + 18 + 24 + 19 + 23 = 105 m.\n\nBoard summary:\nJavelin (Figure 1): head with tip, shaft, cord grip. Men 800 g, women 600 g.\nGrips: thumb and first finger, or thumb and middle finger, behind the cord; palm up.\nThrow: hip, chest, elbow, hand, like a whip. Elbow high beside the ear. Front leg firm.\nFive steps (Figure 2): back, back, cross, plant, throw.\nRules: throw from behind the curved line, tip touches first, land in the sector, leave behind the line.\nSafety: carry it upright with the tip down; throw and fetch on a call; look behind you before you pull it out.",
+   "evaluation": "1. Name the three parts of a javelin.\n2. How is a javelin carried safely?\n3. In which order do hip, hand, elbow and chest move in the throw?\n4. What is the cross step good for?\n5. Must the javelin stick in the ground to be counted?\n6. Team A throws 22, 17, 25 and 20 m, team B 19, 24, 23 and 21 m. Which team wins when all throws are added?\nAnswers:\n1. Head with tip, shaft, cord grip.\n2. Upright, with the tip down.\n3. Hip, chest, elbow, hand.\n4. The legs run ahead of the trunk, so that the body is stretched like a bow before the throw.\n5. No, but the tip must touch the ground first and inside the sector.\n6. A: 84 m; B: 87 m. Team B wins.",
+   "conclusion": "Go through the rhythm once more in slow motion. Then name one event of this term, and students show its first movement: hurdles, triple jump, discus, javelin.",
+   "assignment": "1. Throw a small ball against a wall 20 times with a high elbow. Ask someone to watch the elbow.\n2. Make a table of shot, discus and javelin: weight for women, place of throwing, movement (push, sling, whip).\n3. Write five safety rules for a throwing field on a poster.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Parts of the javelin",
+     "alt": "A javelin lying flat. From left to right: tip, metal head, cord grip in the middle, shaft, tail."
+    },
+    {
+     "n": 2,
+     "title": "The five steps before the throw",
+     "alt": "Five athletes in a row, all looking to the right. 1 and 2: the arm with the javelin goes back. 3: cross step, the back leg passes in front. 4: the front leg is planted, the body leans back. 5: the arm throws over the shoulder."
+    }
+   ],
+   "care": "Read this first: students throw only balls and soft sticks. Keep the real javelin in your own hand and lock it away afterwards. All throw in one direction and fetch on your call."
+  },
+  {
+   "id": "j3-physical-and-health-education-2-01",
+   "term": 2,
+   "week": 1,
+   "topic": "Combined Events",
+   "subtopic": "Decathlon, heptathlon and pentathlon",
+   "minutes": 40,
+   "covers": [
+    "Group/ Combined Events"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. define combined events.\n2. list the events of the decathlon and the heptathlon.\n3. explain why points are used instead of places.\n4. calculate a total and compare two athletes.",
+   "materials": "Chart of Figure 1, slips with the names of the ten events, chalkboard.",
+   "previous_knowledge": "Students know sprints, hurdles, jumps and throws.",
+   "introduction": "Ask, \"Who is the best student: the one with 95 in Mathematics and 30 in everything else, or the one with 70 in all subjects?\" Students answer for the report card, where all subjects are added. \"In athletics there is an examination with ten subjects in two days. Its winner is often called the greatest athlete of the Games.\"",
+   "presentation": "Step 1: Meaning. A combined event is a competition in which one athlete takes part in several track and field events. The results are changed into points, and the points are added. The names come from Greek numbers: penta is five, hepta is seven, deca is ten.\n\nStep 2: The programmes. Draw Figure 1 on the board. Say the events aloud together.\nDecathlon (men), ten events. Day 1: 100 m, long jump, shot put, high jump, 400 m. Day 2: 110 m hurdles, discus, pole vault, javelin, 1500 m.\nHeptathlon (women), seven events. Day 1: 100 m hurdles, high jump, shot put, 200 m. Day 2: long jump, javelin, 800 m.\nPentathlon: five events; used in halls and for young athletes.\nCount together: how many of the ten are runs, jumps and throws? Runs 4 (100 m, 400 m, 110 m hurdles, 1500 m), jumps 3, throws 3: 4 + 3 + 3 = 10.\n\nStep 3: Why points? We cannot add seconds and metres. A table made by the world body of athletics gives points for each result: the better the result, the more points. So a small lead in one event cannot decide everything, and nobody needs to win a single event to win the whole. Example of a heptathlon with points:\nAisha: 900, 780, 650, 820, 760, 600, 790\nSum: 900 + 780 + 650 + 820 + 760 + 600 + 790 = 5,300\nNgozi: 820, 800, 740, 790, 800, 710, 800\nSum: 820 + 800 + 740 + 790 + 800 + 710 + 800 = 5,460\nNgozi wins by 5,460 - 5,300 = 160 points. In how many events was Aisha better? (Only two: the 100 m hurdles and the 200 m.)\n\nStep 4: Rules. In a combined event the athletes get only three trials in the long jump and in each throw. Whoever does not start in one event is out of the competition. There is a rest of at least 30 minutes between events. The last run is often the most exciting, because everybody knows the points and can see who must beat whom.\n\nStep 5: What it teaches. All-round training protects from doing one movement too often, helps to find one's talent, and teaches patience: after a bad event you must begin the next one with a clear head. Mix the ten slips. Two groups race to put them into the right day.\n\nBoard summary:\nCombined event: one athlete, several track and field events, points are added.\nPentathlon: 5 events. Heptathlon: 7 (women). Decathlon: 10 (men).\nDecathlon, day 1: 100 m, long jump, shot put, high jump, 400 m\nday 2: 110 m hurdles, discus, pole vault, javelin, 1500 m\nHeptathlon, day 1: 100 m hurdles, high jump, shot put, 200 m\nday 2: long jump, javelin, 800 m\nPoints: a table changes each result into points; seconds and metres cannot be added.\nWinner: the highest total.\nOnly three trials in long jump and throws; who misses an event is out.",
+   "evaluation": "1. What is a combined event?\n2. How many events has a heptathlon?\n3. Name the five events of the first day of the decathlon.\n4. Why are results changed into points?\n5. An athlete has 640, 710, 580, 695 and 625 points in a pentathlon. Find the total.\n6. Can an athlete win the heptathlon without winning any single event? Explain.\nAnswers:\n1. A competition in which one athlete takes part in several track and field events and the points are added.\n2. Seven.\n3. 100 m, long jump, shot put, high jump, 400 m.\n4. Seconds and metres cannot be added; points can.\n5. 640 + 710 + 580 + 695 + 625 = 3,250 points.\n6. Yes. Only the total counts; good results in all events can give the highest sum.",
+   "conclusion": "Two students stand back to back. Say an event; each jumps to the left for day 1 or to the right for day 2 of the decathlon. End with the 1500 m, always the last.",
+   "assignment": "1. Learn the events of the decathlon in the right order and write them from memory.\n2. Musa has 2,480 points after four events of a pentathlon, Bello 2,555. In the last event Musa gets 690 and Bello 610. Who wins and by how many points?\n3. Which three events would you choose for a \"triathlon of our school\"? Give reasons.\nAnswers:\n2. Musa: 2,480 + 690 = 3,170; Bello: 2,555 + 610 = 3,165. Musa wins by 5 points.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Programme of the decathlon and the heptathlon",
+     "alt": "A table. Decathlon, day 1: 100 m, long jump, shot put, high jump, 400 m; day 2: 110 m hurdles, discus, pole vault, javelin, 1500 m. Heptathlon, day 1: 100 m hurdles, high jump, shot put, 200 m; day 2: long jump, javelin, 800 m."
+    }
+   ]
+  },
+  {
+   "id": "j3-physical-and-health-education-2-02",
+   "term": 2,
+   "week": 2,
+   "topic": "Combined Events",
+   "subtopic": "A class pentathlon with our own points table",
+   "minutes": 80,
+   "covers": [
+    "Group/ Combined Events"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. take part in five events in one lesson.\n2. change results into points with a simple table.\n3. add points for a person and for a group.\n4. serve as timekeeper, measurer or recorder.",
+   "materials": "Watches, tape, balls, two cones or bottles for each lane, whistle, score cards, five boards or cartons with the names of the stations, water.",
+   "previous_knowledge": "Students know combined events and the skills of the single events.",
+   "introduction": "Hang the five station boards round the field before the class arrives. Hand out the score cards and say only, \"You are now at the national games. You are the athletes, the officials and the press. In 80 minutes we shall know the best group of all-rounders.\"",
+   "presentation": "Step 1: Order. Warm up together for eight minutes. Make four groups of equal size and strength. Each group starts at another station and moves on at the whistle in the order of Figure 1. In every group two students are officials at each station; they change, so that everybody helps and everybody competes. The 600 m is run by all at the end.\n\nStep 2: Stations and points. Draw the table of Figure 2 on the board.\n1. Sprint 60 m: 100 points for 8.0 s; for each 0.1 s more, 2 points less.\n2. Standing long jump: the points are the centimetres divided by 2.\n3. Ball throw: 2 points for each metre.\n4. Shuttle run 4 × 10 m: 100 points for 10.0 s; for each 0.1 s more, 2 points less.\n5. Run of 600 m: 100 points for 2:00 minutes; for each second more, 1 point less.\nNobody gets less than 10 points for an event that is finished.\n\nStep 3: An example. Work it out line by line.\nTunde: 60 m in 9.2 s. 9.2 - 8.0 = 1.2 s = 12 tenths; 12 × 2 = 24; 100 - 24 = 76 points.\nJump 1.80 m = 180 cm; 180 ÷ 2 = 90 points.\nThrow 34 m; 34 × 2 = 68 points.\nShuttle 11.5 s: 15 tenths; 15 × 2 = 30; 100 - 30 = 70 points.\n600 m in 2:25: 25 seconds more; 100 - 25 = 75 points.\nTotal: 76 + 90 + 68 + 70 + 75 = 379 points.\nEnd of the first period.\n\nStep 4: Competition. Stations 1 to 4, about six minutes each. Two trials in jump and throw, one in the runs. The throwing direction leads away from all other groups. The recorder writes the result first, the points later. Those who may not run do the throw and work as officials; their group average is made with the events they have done.\n\nStep 5: The last run. All start together over 600 m, or in two heats if the class is large. Say: \"Begin slower than you wish.\" Afterwards everybody walks for three minutes and drinks.\n\nStep 6: Result. Each student adds the points; the neighbour checks. Group result = sum of all members ÷ number of members. Example: 1,842 points of 6 students: 1,842 ÷ 6 = 307. Praise three people: the best total, the most even results and the most careful official.\n\nBoard summary:\nClass pentathlon (Figure 1): 60 m, standing long jump, ball throw, shuttle run, 600 m.\nPoints (Figure 2):\n60 m: 100 at 8.0 s, 2 less for each 0.1 s\nstanding jump: cm ÷ 2\nball throw: metres × 2\nshuttle run: 100 at 10.0 s, 2 less for each 0.1 s\n600 m: 100 at 2:00, 1 less for each second\nExample: 76 + 90 + 68 + 70 + 75 = 379 points\nGroup result = sum of the points ÷ number of students\nOfficials: starter, timekeeper, measurer, recorder.",
+   "evaluation": "1. Mary runs 60 m in 9.0 s. How many points does she get?\n2. A standing jump measures 1.64 m. How many points is that?\n3. How many points does a throw of 27.5 m give?\n4. Sani needs 2:38 for 600 m. How many points?\n5. Five students of a group have 310, 285, 342, 298 and 330 points. Find the group result.\n6. Why does the group result use the average and not the sum?\nAnswers:\n1. 9.0 - 8.0 = 10 tenths; 10 × 2 = 20; 100 - 20 = 80 points.\n2. 164 ÷ 2 = 82 points.\n3. 27.5 × 2 = 55 points.\n4. 100 - 38 = 62 points.\n5. 310 + 285 + 342 + 298 + 330 = 1,565; 1,565 ÷ 5 = 313 points.\n6. Groups may have different numbers of members; the average is fair.",
+   "conclusion": "Sit in a circle and cool down with four stretches. Each student tells the group in which event the body felt strongest and which event needs training, using the result and not only the feeling.",
+   "assignment": "1. Draw a bar chart of your five results in points. Mark the highest and the lowest.\n2. Ada: 60 m 8.8 s, jump 1.72 m, throw 31 m, shuttle 11.2 s, 600 m 2:31. Calculate her total.\n3. Suggest one new event for the next class pentathlon with a fair rule for points.\nAnswers:\n2. 84 + 86 + 62 + 76 + 69 = 377 points.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Stations of the class pentathlon",
+     "alt": "A field from above with four stations: 1 sprint 60 m, 2 standing long jump, 3 ball throw away from the others, 4 shuttle run 4 times 10 m. Arrows lead from station to station. The 600 m run goes round the field."
+    },
+    {
+     "n": 2,
+     "title": "Points table with an example",
+     "alt": "A table with event, rule, result of Tunde and points: 60 m 9.2 s, 76; standing jump 180 cm, 90; ball throw 34 m, 68; shuttle run 11.5 s, 70; 600 m 2:25, 75; total 379."
+    }
+   ],
+   "care": "Read this first: ask in private who may not run. Let the ball throw lead away from all other groups, have water and shade ready, and let students walk in the last run if they feel ill."
+  },
+  {
+   "id": "j3-physical-and-health-education-2-03",
+   "term": 2,
+   "week": 3,
+   "topic": "Nigerian Sports Heroes",
+   "subtopic": "People and teams who made history",
+   "minutes": 40,
+   "covers": [
+    "Nigerian Sports Heroes"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. define sports hero.\n2. name five Nigerian sports heroes of the past and their sport.\n3. put six great moments of Nigerian sport in order of time.\n4. explain what a record and a title are.",
+   "materials": "Strips of paper with names, sports and years, chart of Figure 1, a radio or an old microphone for the reporter game.",
+   "previous_knowledge": "Students know the sports of this and the last years.",
+   "introduction": "Give a short live report in the voice of a radio reporter: \"It is June 1994. Nigeria plays its first World Cup. The ball comes low from the right, number nine is there, and it is in the net! He holds the net with both hands and weeps for joy.\" Ask, \"Who can tell what happened there, or ask at home tonight?\"",
+   "presentation": "Step 1: What is a hero? A sports hero is a person who has done something great in sport by courage, hard work and fair play, and whose example helps others. Being famous is not enough. A title is the right to be called champion; a record is the best result ever measured.\n\nStep 2: Heroes of the past. Put name, sport and deed on the board.\nNojim Maiyegun (1941 to 2024), boxing. In 1964 he won bronze in Tokyo, the first Olympic medal for Nigeria.\nHogan \"Kid\" Bassey (1932 to 1998), boxing. In 1957 he became the first Nigerian world champion (featherweight).\nDick Tiger (1929 to 1971), boxing. World champion in two weight classes, middleweight and light heavyweight, in the 1960s.\nRashidi Yekini (1963 to 2012), football. In 1994 he scored Nigeria's first goal at a World Cup. He was African Footballer of the Year 1993.\nStephen Keshi (1962 to 2016), football. He was captain when Nigeria won the Africa Cup of Nations in 1994 and coach when it won again in 2013.\nSamuel Okwaraji, a lawyer and footballer, collapsed and died in 1989 while playing for Nigeria in Lagos. He is remembered for his love of the country.\n\nStep 3: Great moments. Draw Figure 1 and read it from top to bottom.\n1964: first Olympic medal, bronze in boxing, in Tokyo.\n1980: Nigeria wins the Africa Cup of Nations at home in Lagos.\n1996: gold in men's football and in the women's long jump at the Olympic Games in Atlanta.\n2000: the men's 4 × 400 m relay comes second in Sydney; years later it receives the gold medal, because a runner of the first team had broken the doping rules.\n2013: Africa Cup of Nations for the third time.\n2022: a Nigerian woman sets a world record in the 100 m hurdles.\nThe women's football team has won the African title more often than any other team, and Nigerian para powerlifters have won many gold medals at the Paralympic Games.\nTask: the class finds out the names of the winners of 1996 and 2022 and adds them.\n\nStep 4: Match. Eighteen students get strips with name, sport or deed. They walk round without speaking until each set of three stands together. Each set reports in one sentence.\n\nBoard summary:\nSports hero: a person who has done something great in sport by courage, work and fair play and is an example.\nNojim Maiyegun: boxing, first Olympic medal (bronze) 1964\nHogan Bassey: boxing, world champion 1957\nDick Tiger: boxing, world champion in two classes\nRashidi Yekini: football, first Nigerian World Cup goal 1994\nStephen Keshi: football, Africa Cup as captain 1994 and coach 2013\nSamuel Okwaraji: football, died playing for Nigeria 1989\nGreat moments (Figure 1): 1964, 1980, 1996, 2000, 2013, 2022.\nTitle: the right to be called champion. Record: best result ever measured.",
+   "evaluation": "1. What makes a person a sports hero and not only famous?\n2. In which sport did Dick Tiger become world champion?\n3. Who scored Nigeria's first goal at a World Cup, and in which year?\n4. Which two gold medals did Nigeria win at the Olympic Games of 1996?\n5. What is the difference between a title and a record?\n6. Why did the relay team of 2000 receive gold only years later?\nAnswers:\n1. Great deeds by courage, hard work and fair play, and an example for others.\n2. Boxing.\n3. Rashidi Yekini, 1994.\n4. Men's football and women's long jump.\n5. A title is the right to be called champion; a record is the best result ever measured.\n6. A runner of the first team had broken the doping rules, so the medal was taken away and given to Nigeria.",
+   "conclusion": "Two students play reporter and hero. The reporter asks three questions; the class guesses who the hero is. Remind them that behind each name stand years of training nobody saw.",
+   "assignment": "1. Ask at home about the World Cup of 1994 or the Olympic Games of 1996. Write five sentences on what people remember.\n2. Find out the names of the winners of 1996 (long jump) and 2022 (100 m hurdles) and their home States.\n3. Make a table of five heroes: name, sport, deed, year.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Great moments of Nigerian sport",
+     "alt": "A time line in true distance from 1964 to 2022: 1964 first Olympic medal, bronze in boxing; 1980 Africa Cup of Nations; 1996 Olympic gold in men's football and women's long jump; 2000 relay gold; 2013 third Africa Cup; 2022 world record in the 100 m hurdles."
+    }
+   ]
+  },
+  {
+   "id": "j3-physical-and-health-education-2-04",
+   "term": 2,
+   "week": 4,
+   "topic": "Nigerian Sports Heroes",
+   "subtopic": "What we learn from heroes; writing a profile",
+   "minutes": 40,
+   "covers": [
+    "Nigerian Sports Heroes"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. name six qualities of sports heroes with an example.\n2. discuss how a country should treat its heroes.\n3. write a profile of a sportsperson in five parts.\n4. name a local person who serves sport.",
+   "materials": "Chart of Figure 1, paper, pencils, results of the interviews from the last homework.",
+   "previous_knowledge": "Students know great Nigerian names and moments of sport.",
+   "introduction": "Read this diary: \"Up at five. Ran on the sand road. School. Sold oranges for my mother. Trained till dark. Knee hurts. Lost again on Saturday. Up at five.\" Ask, \"Is this the diary of a champion?\" Let the class discuss. \"It could be the diary of any of them, some years before you heard the name.\"",
+   "presentation": "Step 1: Qualities. Write six words; the class finds the example from the last lesson or from their own sport.\nDiscipline: training also when nobody looks.\nCourage: standing up to a stronger opponent, or against wrong advice.\nEndurance: going on after a defeat. Boxers like Dick Tiger lost fights before they won titles.\nTeam spirit: a scorer needs ten others.\nFair play: a medal won with drugs is taken away.\nLove of country: Samuel Okwaraji was a trained lawyer who lived abroad, yet he came home to play for Nigeria.\nAsk: \"Which quality is the hardest for you?\" Students write it down for themselves.\n\nStep 2: Heroes are human. Even great athletes make mistakes, and some were poor or lonely in their last years. Discuss in groups, then collect: What does a country owe its heroes? Honour while they live, fair pay, medical care, a second job after sport, names of streets and stadiums, a place in schoolbooks. And what do heroes owe the young? Truth, a clean life in sport, time for beginners.\n\nStep 3: A second plan. Only very few live from sport, and a career on the field ends early, often about the age of 35. An injury can end it in one minute. So clever athletes finish school and learn a second trade: coach, physiotherapist, teacher, journalist, businesswoman.\n\nStep 4: The profile. A profile is a short written picture of a person. Draw Figure 1 with the five parts and give the model:\n\"1 Rashidi Yekini, footballer, 1963 to 2012. 2 He grew up in Kaduna and played for Nigerian clubs before he went abroad. 3 He became the striker who scored Nigeria's first World Cup goal in 1994. 4 He was shy off the field but fearless before the goal. 5 From him I learn to work quietly and let the result speak.\"\nRules: only facts that you can prove, dates checked, no gossip, own words.\n\nStep 5: Heroes next door. Who marks the field, washes the shirts, trains children without pay, or was a good runner in the State? The class chooses one local person and agrees on five questions for an interview.\n\nBoard summary:\nQualities of heroes: discipline, courage, endurance, team spirit, fair play, love of country.\nHeroes are human; look at the deed and at the example.\nA country owes its heroes: honour, fair pay, medical care, help with a second job.\nA career in sport ends early: finish school and learn a second trade.\nProfile: a short written picture of a person.\nFive parts (Figure 1):\n1. name, sport, years\n2. early life\n3. great deeds with dates\n4. character\n5. what I learn\nOnly facts that can be proved; own words; no gossip.",
+   "evaluation": "1. Name four qualities of a sports hero.\n2. Why should an athlete learn a second trade?\n3. What is a profile?\n4. Which five parts has our profile?\n5. Give two things that a country owes its sports heroes.\n6. Which of these belongs in a profile: (a) date of a victory (b) a rumour about the family (c) what I learn from the person?\nAnswers:\n1. Any four: discipline, courage, endurance, team spirit, fair play, love of country.\n2. Few live from sport, the career ends early, and an injury can end it at once.\n3. A short written picture of a person.\n4. Name, sport and years; early life; great deeds; character; what I learn.\n5. Any two: honour, fair pay, medical care, help with a second job.\n6. (a) and (c).",
+   "conclusion": "Three students read one sentence of a profile without the name; the class guesses. Finish with the diary of the beginning and let one student add the last line that the champion might write today.",
+   "assignment": "1. Interview the local person chosen by the class, or someone else who serves sport, and write a profile in the five parts.\n2. Write a letter of six sentences to a sports hero of the past. Ask two questions.\n3. Discuss at home and write: \"Should schools close early for a big match?\" One reason for and one against.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Layout of a profile",
+     "alt": "A page with five parts: 1 name, sport and years at the top; 2 early life; 3 great deeds with dates; 4 character; 5 what I learn."
+    }
+   ]
+  },
+  {
+   "id": "j3-physical-and-health-education-2-05",
+   "term": 2,
+   "week": 5,
+   "topic": "Ball Games: Football",
+   "subtopic": "Restarts: throw-in, corner kick, free kick and penalty",
+   "minutes": 80,
+   "covers": [
+    "Ball Games"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. name five ways of restarting a football match.\n2. take a legal throw-in.\n3. perform a corner kick with a simple plan.\n4. apply the rule of distance at free kicks.",
+   "materials": "Footballs, cones, a goal or two sticks, chalk or ash, whistle, bibs or headbands in two colours.",
+   "previous_knowledge": "In JSS 1 students learned the field, passing, dribbling, shooting, fouls and offside.",
+   "introduction": "Tell this scene: Last minute, 0:0. The ball rolls over the goal line, last touched by a defender. Eleven tired players look at each other. The other team already knows who runs where. \"Many goals are scored after a ball that lay still. Today we learn to use the still ball.\"",
+   "presentation": "Step 1: When does play stop? The ball is out only when the whole ball has crossed the whole line. Then the game begins again with a restart.\nOver the touch line: throw-in for the team that did not touch it last.\nOver the goal line, last touched by an attacker: goal kick; by a defender: corner kick.\nAfter a foul: direct free kick (a goal can be scored at once), indirect free kick (another player must touch the ball first; the referee holds one arm up), or penalty kick, when the foul with a direct free kick was made by a defender inside the penalty area of the defender's team.\nDraw a small field and let students point to the place of each restart.\n\nStep 2: Throw-in. Draw Figure 1. Face the field; both feet on the ground, on or behind the line; the ball in both hands, from behind and over the head. It is a foul throw when a foot is lifted or one hand throws. The other team stands at least 2 m away. No goal can be scored directly from it, and there is no offside from it. Pairs throw to the partner's feet and chest, 8 m apart, ten times; the partner is the judge.\n\nStep 3: Free kick and wall. Opponents stand at least 9.15 m from the ball. That is about ten big steps; pace it out. The goalkeeper sets a wall for the near corner and guards the far one. A practice: kicker passes sideways, the second player shoots.\nEnd of the first period.\n\nStep 4: Corner kick. The ball lies in the small quarter circle. Draw Figure 2. Plan A: a high ball to the space before the far post. Plan B: a short pass to a near player, who crosses. Three attackers start at the edge of the penalty area and run at a sign: one to the near post, one to the middle, one to the far post. Defenders go with their player and stay between player and goal. For heading, use the forehead and keep the eyes open; practise with a light ball and few repeats. Each group of ten tries four corners for each side.\n\nStep 5: Penalty kick. The ball lies 11 m from the goal line. Only the goalkeeper stands before the kicker, with a foot on the line; all others stay outside the penalty area and the arc and at least 9.15 m away. Decide the corner before the run, look at the ball, kick with the inside of the foot. Everybody takes one.\n\nStep 6: Game with a rule. Two teams play 2 × 6 minutes on a small field. A goal after a restart counts double. Example: 1 goal from play and 2 after corners give 1 + 2 × 2 = 5 points. Referees are two students. Each team names afterwards the plan that worked. Cool down.\n\nBoard summary:\nThe whole ball must cross the whole line.\nRestarts: kick-off, throw-in, goal kick, corner kick, free kick, penalty kick.\nThrow-in (Figure 1): face the field, both feet on the ground, both hands, from behind over the head; others 2 m away.\nDirect free kick: a goal can be scored at once.\nIndirect free kick: another player must touch the ball first; the referee holds one arm up.\nDistance at free kicks and corners: 9.15 m\nPenalty kick: 11 m from the goal line, after a foul by a defender in front of his or her own goal, inside the penalty area.\nCorner plan (Figure 2): near post, middle, far post.",
+   "evaluation": "1. When is the ball out of play?\n2. Which restart follows if an attacker sends the ball over the goal line beside the goal?\n3. Name two mistakes that make a foul throw.\n4. How do you recognise an indirect free kick?\n5. From which distance is a penalty kicked?\n6. In our game goals after restarts count double. A team has 2 goals from play and 3 after restarts. How many points?\nAnswers:\n1. When the whole ball has crossed the whole goal line or touch line, or when the referee stops the game.\n2. A goal kick.\n3. Any two: a foot is lifted, only one hand is used, the ball does not come from behind over the head, standing in the field.\n4. The referee holds one arm up, and another player must touch the ball before a goal counts.\n5. 11 m.\n6. 2 + 3 × 2 = 8 points.",
+   "conclusion": "Quick quiz with whistle and arms: show a situation, the class shouts the restart and points to the place. Collect balls and cones.",
+   "assignment": "1. Draw a corner plan of your own with three runners and label the runs.\n2. Watch or remember a match and count the restarts in ten minutes. Which kind was the most frequent?\n3. Explain in five sentences to a young child what a throw-in is.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "The throw-in",
+     "alt": "1: the player stands behind the touch line with both feet on the ground and holds the ball with both hands behind the head. 2: the ball leaves the hands over the head; both feet are still on the ground."
+    },
+    {
+     "n": 2,
+     "title": "Two plans for a corner kick",
+     "alt": "Half of a penalty area side of the field from above. Plan A: a high ball from the corner to the far post. Plan B: a short pass to a near player. Three attackers run from the edge of the penalty area to the near post, the middle and the far post."
+    }
+   ]
+  },
+  {
+   "id": "j3-physical-and-health-education-2-06",
+   "term": 2,
+   "week": 6,
+   "topic": "Ball Games: Basketball",
+   "subtopic": "Lay-up, rules of time and steps, and zone defence",
+   "minutes": 80,
+   "covers": [
+    "Ball Games"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. perform the lay-up with the right rhythm.\n2. explain travelling, double dribble and the rules of time.\n3. calculate the score of a game from the kinds of baskets.\n4. take a place in a 2-1-2 zone defence.",
+   "materials": "Basketballs or other balls that bounce, a ring or a basket without bottom on a pole or wall, cones, chalk, whistle.",
+   "previous_knowledge": "In JSS 2 students learned the court, dribbling, passing and the set shot.",
+   "introduction": "Let one student shoot from 5 m and another walk to the ring and drop the ball in from below. \"Which shot is easier?\" The nearest one. \"Then why does not everybody do it? Because five people stand in the way, and because your feet must obey a rule.\"",
+   "presentation": "Step 1: The lay-up. It is a shot from close by after a run. Draw Figure 1. Right-hander, coming from the right side:\n1. Pick up the ball after the last bounce while the right foot lands: long step.\n2. Left foot: shorter step, take-off.\n3. Right knee up, jump high, right hand lifts the ball softly against the board, at the upper corner of the small square.\nRhythm: \"right, left, up\". From the left side everything is the other way round.\nLearn it without a ball, then with a ball in the hand from three steps away, then after one bounce, then from a dribble. Two lines: one shoots, one catches the ball, then change lines.\n\nStep 2: Rules for the feet and hands. Travelling: more than two steps with the ball in the hands. Double dribble: dribbling again after holding the ball, or with two hands at once. The other team gets a throw-in. Personal foul: hitting, pushing or holding. After five personal fouls a player must leave the game.\nEnd of the first period.\n\nStep 3: Rules of time (international). A game has 4 periods of 10 minutes. A team must shoot within 24 seconds. It has 8 seconds to bring the ball over the centre line. An attacker may stay only 3 seconds in the restricted area under the ring. The throw-in must be made within 5 seconds. Say, \"Numbers 24, 8, 5, 3 keep the game fast.\"\n\nStep 4: Points. Basket from outside the three-point line (6.75 m): 3; other baskets: 2; free throw: 1. Example: 4 three-point shots, 13 other baskets, 9 free throws: 4 × 3 + 13 × 2 + 9 × 1 = 12 + 26 + 9 = 47 points. A foul during a missed two-point shot gives two free throws.\n\nStep 5: Defence. Man to man: each guards one opponent, stands between this opponent and the ring, arms wide, knees bent, small side steps. Zone: each guards a part of the court. Draw Figure 2, the zone 2-1-2: two in front, one in the middle, two near the ring. When the ball moves, all five move. Good against teams that run to the ring, weak against good shooters from far. Walk through it with a slow passing attack.\n\nStep 6: Game. Half court, 5 against 5, four minutes each, change. A basket after a lay-up gives one point more. The next team gives the scorer, the timekeeper and two referees. Balls that roll away are stopped before anyone jumps, so that nobody lands on a ball.\n\nBoard summary:\nLay-up of a right-hander (Figure 1): right, left, up; ball softly against the board.\nTravelling: more than two steps with the ball. Double dribble: dribbling again after holding, or with two hands.\nFive personal fouls: out of the game.\nTime: 4 × 10 minutes; 24 s to shoot; 8 s over the centre line; 5 s for the throw-in; 3 s under the ring\nPoints: 3 from behind the 6.75 m line, 2 for other baskets, 1 for a free throw\nExample: 4 × 3 + 13 × 2 + 9 = 47 points\nDefence: man to man or zone 2-1-2 (Figure 2).",
+   "evaluation": "1. What is the rhythm of the feet in a right-handed lay-up?\n2. What is travelling?\n3. How long may an attacker stay in the restricted area under the ring?\n4. A team makes 6 three-point shots, 15 other baskets and 11 free throws. How many points?\n5. Where do the five players stand in a 2-1-2 zone?\n6. What is the difference between man-to-man and zone defence?\nAnswers:\n1. Right, left, up.\n2. More than two steps with the ball in the hands.\n3. 3 seconds.\n4. 6 × 3 + 15 × 2 + 11 = 18 + 30 + 11 = 59 points.\n5. Two in front, one in the middle, two near the ring.\n6. Man to man: each guards one opponent. Zone: each guards a part of the court.",
+   "conclusion": "Form a circle. Say a number; the class says the rule: 24, 8, 5, 3, 10, 2. Finish with the rhythm \"right, left, up\" in slow motion and stretch calves and shoulders.",
+   "assignment": "1. Practise the lay-up steps at home without a ball, ten times on each side.\n2. A team scored 53 points: 5 three-point shots, 8 free throws and the rest with two-point baskets. How many two-point baskets?\n3. Draw a half court and mark the places of a 1-3-1 zone. Where are its weak places?\nAnswers:\n2. 5 × 3 = 15; 53 - 15 - 8 = 30; 30 ÷ 2 = 15 baskets.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "The lay-up of a right-handed player",
+     "alt": "1: long step on the right foot with the ball in both hands. 2: shorter step on the left foot, take-off. 3: the right knee goes up and the right hand lifts the ball against the board above the ring."
+    },
+    {
+     "n": 2,
+     "title": "The zone defence 2-1-2",
+     "alt": "Half of a basketball court from above. Defenders 1 and 2 stand in front, 3 in the middle of the restricted area, 4 and 5 at both sides near the ring. An attacker with the ball stands far in front."
+    }
+   ]
+  },
+  {
+   "id": "j3-physical-and-health-education-2-07",
+   "term": 2,
+   "week": 7,
+   "topic": "Ball Games: Hockey",
+   "subtopic": "The field, the stick, push pass, stop and dribble",
+   "minutes": 80,
+   "covers": [
+    "Ball Games"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. describe the hockey field and the length of the game.\n2. hold the stick and use only its flat side.\n3. push, stop and dribble the ball.\n4. state five rules that keep players safe.",
+   "materials": "Hockey sticks, or strong curved sticks with smooth ends, hockey balls or tennis balls, cones, whistle, shin guards or thick socks with cardboard.",
+   "previous_knowledge": "Students know football as a team game with goals and a goalkeeper.",
+   "introduction": "Ask two students to move a tennis ball to the wall with a broom and with a curved stick. The rest watch: With which can you turn? With which can you stop? \"A curved stick, a ball and two goals: more is not needed for a game that is played all over the world. It is called hockey.\"",
+   "presentation": "Step 1: The game. Draw Figure 1. Two teams of 11 play on a field of 91.40 m × 55.00 m. A match has 4 quarters of 15 minutes, 4 × 15 = 60 minutes. The aim is to send the ball into the other goal, which is 3.66 m wide and 2.14 m high. A goal counts only when an attacker has touched the ball inside the shooting circle, the half round area before the goal. The stick has a flat side on the left and a round side on the right. There are no left-handed sticks.\n\nStep 2: Safety. Only the flat side may touch the ball. Do not lift the stick above the shoulder when others are near. Do not lift the ball at a player. No player except the goalkeeper may touch the ball with foot or body. Never run into or hook another stick. Shin guards on; those who wait stand behind the line.\n\nStep 3: Grip and stance. Draw Figure 2. The left hand holds the top of the stick, the right hand about 30 cm lower. The left hand turns the stick, the right hand guides it. Knees bent, back low, ball in front of the right foot.\n\nStep 4: Push pass and stop. Push: the stick stands behind the ball and touches it already; weight on the right foot, step on the left, push the ball along the ground without a back swing. There is no loud sound. Stop: hold the stick still, lean the handle a little forward, give way softly like a net. Pairs push and stop at 6 m, then 10 m, 20 times.\nEnd of the first period.\n\nStep 5: Dribble. The ball stays in contact or close to the stick, right in front. Eyes up at every third step. Way 1: straight to the cone and back. Way 2: slalom round five cones, turning the stick over the ball to pull it from left to right (Indian dribble, slow at first).\nAttack 3 against 1: three pass in a triangle against one defender, 90 seconds, then change.\n\nStep 6: Small game. 6 against 6 on a field of 40 m × 25 m, two times 6 minutes, only push passes, no hitting. After a foul the other team gets a free hit; opponents stay 5 m away. Explain the penalty corner in one sentence: after a foul in the shooting circle one attacker pushes the ball from the back line to a team mate outside the circle, who starts the shot. Cool down. Wash hands.\n\nBoard summary:\nHockey: 11 players a team, field 91.40 m × 55.00 m, 4 × 15 = 60 minutes.\nGoal: 3.66 m wide, 2.14 m high. It counts only when an attacker touched the ball inside the shooting circle (Figure 1).\nStick: only the flat side may be used.\nGrip (Figure 2): left hand on top, right hand about 30 cm lower.\nPush pass: stick at the ball, no back swing.\nStop: still stick, soft hands.\nDribble: ball close, eyes up.\nSafety: stick below the shoulder, ball on the ground, no foot, 5 m distance at a free hit, shin guards.",
+   "evaluation": "1. How many players has a hockey team on the field?\n2. Which side of the stick may be used?\n3. From where must a shot come so that the goal counts?\n4. Which hand is at the top of the stick?\n5. What is the difference between a push and a hit?\n6. A field of 40 m × 25 m is used for the small game. What is its area?\nAnswers:\n1. Eleven, one of them usually a goalkeeper.\n2. Only the flat side.\n3. From inside the shooting circle.\n4. The left hand.\n5. In a push the stick already touches the ball and there is no back swing; a hit has a swing.\n6. 40 × 25 = 1,000 m².",
+   "conclusion": "Relay of two teams: dribble round a cone and hand the ball to the next with a clean push. The team without a fault wins, not the fastest. Collect and count the sticks and balls.",
+   "assignment": "1. Draw the hockey field with centre line, shooting circles and goals.\n2. Compare hockey and football in a table: players, time, goal, use of the feet.\n3. Practise 30 pushes against a low wall with a curved stick and a soft ball, away from windows and small children.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "The hockey field",
+     "alt": "A field of 91.40 m by 55.00 m from above with centre line, two lines at 22.90 m, a goal in the middle of each back line and a half round shooting circle before each goal."
+    },
+    {
+     "n": 2,
+     "title": "Grip, stance and the two sides of the stick",
+     "alt": "Left: a player with bent knees and low back holds the stick with the left hand on top and the right hand about 30 cm lower; the ball lies in front of the right foot. Right: the stick cut across: a ball at the flat side is marked with a tick, a ball at the round side with a cross."
+    }
+   ],
+   "care": "Read this first: count the sticks out and in. No stick is lifted above the shoulder, only push passes are played, and those who wait stand behind the line. Without shin guards use a soft ball."
+  },
+  {
+   "id": "j3-physical-and-health-education-2-08",
+   "term": 2,
+   "week": 8,
+   "topic": "Contact Games: Judo",
+   "subtopic": "Bowing, falling safely, grip and hold",
+   "minutes": 80,
+   "covers": [
+    "Contact Games"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. explain what judo is and its two main ideas.\n2. fall backwards and sideways without injury.\n3. take the basic grip and unbalance a partner without throwing.\n4. name three ways to win by ippon.",
+   "materials": "Mats, or a bed of deep sand or dry grass covered with sacks or wrappers and at least 3 m from any wall, strong shirts or jackets, belts or cloth strips.",
+   "previous_knowledge": "In JSS 1 students learned stances and safe holds of wrestling and the forward roll.",
+   "introduction": "Let a student lean with full weight against a closed door that you suddenly, but gently, open a little. The body tips forward. \"Who pushed? Nobody. The door gave way.\" Judo means \"the gentle way\". A small person can win by giving way at the right moment.",
+   "presentation": "Step 1: Meaning. Judo is a contact sport from Japan. A teacher named Jigoro Kano founded it in 1882. Its two main ideas are: best use of energy, and welfare for both, that is, partners help each other to become better. The clothes are a strong white or blue suit and a belt; its colour shows the grade. Fighters bow before and after, because without the partner there is no practice. Hitting and kicking are not allowed.\n\nStep 2: Safety rules. No shoes, watches, rings or hard clips. Nails short. Partners of about equal weight. To tap twice with the hand means \"stop\"; the partner lets go at once. Beginners in school do not throw each other and never touch the neck. Students with pain in neck, back or joints work as judges.\n\nStep 3: Falling. Draw Figure 1. Falling is the first lesson of judo and useful in daily life.\nBackwards: squat, cross the arms before the chest, look at your belt (chin on the chest), roll over a round back and beat the mat with both arms, palms down, about 45 degrees from the body. The head never touches the mat.\nSideways: from squatting slide one leg across, fall on the side, beat with the arm of that side.\nTen times each, first from sitting, then from squatting. Only who does it well tries it from standing on a soft mat.\nEnd of the first period.\n\nStep 4: Grip and balance. Right-hander: the right hand holds the collar of the partner, the left hand the sleeve. Draw Figure 2. Walk together with small sliding steps, never crossing the feet. Now one pulls softly forward, then to the side. When does the partner have to make a step? At this moment the balance is lost. This is the heart of every throw; today we stop there.\n\nStep 5: Scarf hold. The partner lies on the back. Sit beside the chest, one arm under the shoulder and round it, not round the neck, the other hand holds the sleeve, legs wide. Hold for 20 seconds while the partner tries to turn out. The partner taps if it is too much. Change after two trials.\n\nStep 6: Contest rules. A match lasts 4 minutes. A full point, ippon, ends it at once. It is given for a) a throw with force and speed, largely on the back, b) a hold of 20 seconds, c) giving up by tapping. Pushing out of the mat, holding without attacking or anything dangerous brings a penalty called shido. Bow, thank the partner, and shake out arms and legs.\n\nBoard summary:\nJudo: \"the gentle way\", a contact sport from Japan, founded by Jigoro Kano in 1882.\nIdeas: best use of energy; welfare for both.\nRespect: bow before and after. No hitting, no kicking.\nTap twice = stop at once.\nFalling backwards (Figure 1): squat, chin on the chest, round back, beat with both arms; the head stays off the mat.\nGrip (Figure 2): one hand at the collar, one at the sleeve; sliding steps.\nIppon (full point): clean throw on the back, hold of 20 seconds, giving up.\nShido: a penalty.\nSchool rules: no throws, no neck holds, equal weight, soft ground.",
+   "evaluation": "1. What does the word judo mean?\n2. Who founded judo?\n3. Why do we put the chin on the chest when we fall backwards?\n4. What do you do when your partner taps twice?\n5. Name the three ways to win by ippon.\n6. A hold began at 10:04:15 and ended at 10:04:33. Was it long enough for an ippon?\nAnswers:\n1. The gentle way.\n2. Jigoro Kano.\n3. So that the head does not hit the ground.\n4. Let go at once.\n5. A clean throw largely on the back, a hold of 20 seconds, giving up by tapping.\n6. No, it lasted 33 - 15 = 18 seconds.",
+   "conclusion": "Stand in two lines and bow. Each student thanks the partner for one thing done carefully. Air the sacks or mats, wash hands and feet.",
+   "assignment": "1. Practise falling backwards from sitting on a soft bed or thick grass, ten times, with the chin on the chest.\n2. Compare judo and traditional wrestling: clothes, holds, how one wins, signs of respect.\n3. Explain in four sentences where safe falling can help you outside sport.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Falling backwards safely",
+     "alt": "1: the student squats with arms in front and the chin on the chest. 2: the body rolls back over a round back. 3: the arms, about 45 degrees from the body, beat the mat; the head stays off the mat and the legs point up."
+    },
+    {
+     "n": 2,
+     "title": "The basic grip",
+     "alt": "Two students in judo suits face each other. Each holds the collar of the partner with one hand and the sleeve with the other."
+    }
+   ],
+   "care": "Read this first: no throws, no holds on the neck, girls with girls and boys with boys of about the same weight, on soft ground only. Have you not learned the falls and holds yourself? Then teach stance, bow and rules only."
+  },
+  {
+   "id": "j3-physical-and-health-education-2-09",
+   "term": 2,
+   "week": 9,
+   "topic": "Contact Games: Boxing and Taekwondo",
+   "subtopic": "Stance, straight punch and front kick without contact",
+   "minutes": 80,
+   "covers": [
+    "Contact Games"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. describe boxing and taekwondo and how points are won.\n2. take the basic stance with a guard.\n3. perform jab, cross and front kick in the air.\n4. explain why students practise without contact.",
+   "materials": "Even ground, chalk marks 3 m apart, paper sheets as targets held to the side, whistle, picture chart of the figures.",
+   "previous_knowledge": "Students know wrestling and judo and the rules for contact sports.",
+   "introduction": "Two students stand 3 m apart. One punches in the air, the other moves the head as if hit. The class laughs. \"This is how film fighters earn money without a black eye. We train today in the same way: clean technique, no contact, no pain.\"",
+   "presentation": "Step 1: Safety contract. All say it: \"I hit air, never people. I keep 3 metres. When the whistle blows, I freeze.\" Blows to the head can injure the brain, even when there is no wound. Therefore there is no fight and no touching in school. Real contact is only for a club with a trained coach, medical check, gloves, mouth guard and head guard. A person who uses it to frighten others is excluded.\n\nStep 2: Boxing. Two boxers fight with gloved fists in a square ring with ropes. They may hit only the front and sides of the head and body above the belt. Not allowed: hitting below the belt, on the back or the back of the head, holding, hitting a person who is down. In amateur boxing a match has 3 rounds of 3 minutes, and judges give points for clean hits. The referee counts when a boxer is down; at ten the fight is over. Nigeria's world champions Hogan Bassey and Dick Tiger were known for good defence and long training.\n\nStep 3: Stance and punches. Draw Figure 1. Right-hander: left foot in front, feet as wide as the shoulders, right heel up, knees soft, fists beside the chin, elbows close, chin down.\nJab: the left fist goes straight out and comes straight back.\nCross: the right hip and heel turn, the right fist goes straight out and back.\nCount \"one\" for the jab, \"two\" for the cross. Three rounds of one minute with one minute of rest. After each punch the hand returns to the chin.\nEnd of the first period.\n\nStep 4: Taekwondo. It comes from Korea. The name means the way of foot and hand. It is an Olympic sport, also for athletes with disabilities. Kicks and punches to the trunk protector and kicks to the head guard give points: a punch 1, a kick to the trunk 2, a kick to the head 3; turning kicks give more. Three rounds are fought, and who wins two rounds wins the match.\n\nStep 5: Front kick. Draw Figure 2.\n1. Guard: hands up, weight on the front leg.\n2. Lift the knee of the back leg to hip height.\n3. Stretch the lower leg forward, toes pulled back, so that the ball of the foot would hit.\n4. Pull it back at once and put it down.\nTen slow kicks on each side, holding a wall at first. Then at a sheet of paper that a partner holds far out to the side. Height does not matter; balance does.\n\nStep 6: Compare and cool down. Groups fill in: what may touch what, how points are won, what protects. End with loose arms, slow breathing and stretching of thighs and shoulders.\n\nBoard summary:\nBoxing: gloved fists; targets are the front and sides of head and body above the belt; 3 × 3 minutes for amateurs.\nStance (Figure 1): one foot in front, knees soft, fists at the chin.\nJab: straight punch of the front hand. Cross: straight punch of the back hand with a turn of the hip.\nTaekwondo: from Korea, \"way of foot and hand\".\nPoints: punch 1, kick to the trunk 2, kick to the head 3.\nFront kick (Figure 2): guard, knee up, stretch, back.\nSchool rule: no contact. Blows to the head can injure the brain.\nProtection in clubs: gloves, mouth guard, head guard, trunk protector.",
+   "evaluation": "1. Why is there no contact in our school lesson?\n2. Which parts of the body may a boxer hit?\n3. What is the difference between a jab and a cross?\n4. From which country does taekwondo come?\n5. A taekwondo fighter lands 3 punches, 4 kicks to the trunk and 1 kick to the head. How many points?\n6. Name the four parts of the front kick.\nAnswers:\n1. Blows, above all to the head, can injure; contact needs a coach, protection and a medical check.\n2. The front and sides of the head and of the body above the belt.\n3. Jab: front hand; cross: back hand with a turn of the hip.\n4. Korea.\n5. 3 × 1 + 4 × 2 + 1 × 3 = 3 + 8 + 3 = 14 points.\n6. Guard, knee up, stretch, back.",
+   "conclusion": "All freeze in the guard; walk round and correct three details: chin, elbows, heel. Ask, \"Who is stronger: the one who hits, or the one who could and does not?\" Let two students answer.",
+   "assignment": "1. Practise jab and cross in the air before a mirror or a wall at a safe distance: 3 rounds of one minute.\n2. Make a table for wrestling, judo, boxing and taekwondo: hands, feet, how one wins, protection.\n3. Write a short poster text: \"Sport skills are not for street fights\". Give two reasons.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Guard, jab and cross of a right-hander",
+     "alt": "Three boxers without an opponent, looking to the right. Guard: fists at the chin, one foot in front. Jab: the front arm is stretched. Cross: the back arm is stretched, the body leans forward and the back heel is up."
+    },
+    {
+     "n": 2,
+     "title": "The front kick in four parts",
+     "alt": "1 guard with both feet on the ground; 2 the knee of the back leg goes up to hip height; 3 the lower leg is stretched forward with the toes pulled back; 4 the lower leg comes back."
+    }
+   ],
+   "care": "Read this first: no contact at all, no sparring, 3 m between students, and stop the lesson if the rule is broken. Blows to the head can injure the brain. Say clearly that these skills are not for quarrels."
+  },
+  {
+   "id": "j3-physical-and-health-education-2-10",
+   "term": 2,
+   "week": 10,
+   "topic": "Non-Contact Games: Badminton",
+   "subtopic": "Court, grip, service, clear, drop and smash",
+   "minutes": 80,
+   "covers": [
+    "Non-Contact Games"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. define non-contact games and give examples.\n2. name the lines and measurements of the badminton court.\n3. serve and play the overhead clear.\n4. tell the clear, the drop and the smash by their flight.",
+   "materials": "Rackets and shuttlecocks, or bats cut from strong cardboard and shuttles made from a cork and feathers or a plastic bottle top with paper, rope as net, chalk.",
+   "previous_knowledge": "In JSS 2 students learned table tennis and tennis.",
+   "introduction": "Throw a tennis ball and a shuttlecock with the same force. The ball flies far, the shuttle stops as if it met a wall and falls. \"Who holds it back?\" The air. \"The fastest strokes of all racket sports are played with this small thing, and yet it lands like a feather.\"",
+   "presentation": "Step 1: Non-contact games. In a non-contact game the opponents do not touch each other; a net, a line or turns keep them apart. Examples: badminton, tennis, table tennis, volleyball, swimming, gymnastics, athletics. Badminton is played by two (singles) or four (doubles). The shuttle must not touch the ground.\n\nStep 2: The court. Draw Figure 1. Length 13.40 m, width 6.10 m for doubles and 5.18 m for singles. The net is 1.55 m high at the posts and 1.524 m in the middle. The short service line is 1.98 m from the net. Area for doubles: 13.40 × 6.10 = 81.74 m².\n\nStep 3: Grip and ready position. Hold the racket as if you shake hands with it, loose fingers. Stand in the middle of your half, knees bent, racket head up. After each stroke return to the middle.\nService: always diagonal into the opposite service court. Both feet on the ground, the shuttle is hit below 1.15 m, about the lowest rib of a grown person, with the racket moving upwards. In singles the server stands on the right when the server's score is even (0, 2, 4), on the left when it is odd.\nPractice: pairs serve ten times each into a chalk square.\nEnd of the first period.\n\nStep 4: Three strokes over the head. Draw Figure 2.\nClear: high and far to the back line. It gives time.\nDrop: softly, just over the net. It surprises.\nSmash: hard and steeply down. It finishes the rally.\nAll three begin alike: turn sideways, racket behind the head, elbow high, hit the shuttle in front of and above the head with a turn of the forearm. Because they look alike, the opponent cannot guess. Practise the clear first: throw the shuttle high for your partner, then rally with clears.\n\nStep 5: Rules. Each rally gives a point, no matter who served. From January 2027 the world body plays games to 15 points with a lead of 2; at 20 all the next point wins. Before that a game went to 21, and some competitions still use this, so ask the organiser. Two won games win the match. Faults: shuttle outside the lines, in or under the net, touching the net, hitting twice. A shuttle on the line is in.\n\nStep 6: Tournament. Groups of four play each against each on half courts to 7 points. Number of matches for 4 players: 3 + 2 + 1 = 6. Two play, one is umpire, one counts aloud. End with shaking hands over the net and stretching the forearm and shoulder.\n\nBoard summary:\nNon-contact game: opponents do not touch each other (badminton, tennis, volleyball, swimming).\nCourt (Figure 1): 13.40 m × 6.10 m, singles 5.18 m wide; net 1.55 m at the posts.\nService: diagonal, both feet on the ground, hit below 1.15 m. Even score: from the right. Odd score: from the left.\nStrokes (Figure 2): clear, high and far; drop, soft and short; smash, hard and steep.\nEvery rally gives a point. A game goes to 15 with a lead of 2 (until 2026: 21); best of three games.\nFaults: outside, into the net, touching the net, hitting twice.\nFour players, each against each: 3 + 2 + 1 = 6 matches.",
+   "evaluation": "1. What is a non-contact game? Give two examples besides badminton.\n2. How wide is the badminton court for singles?\n3. Your score is 8 in singles. From which side do you serve?\n4. Which stroke sends the shuttle high to the back line?\n5. Why do clear, drop and smash begin with the same movement?\n6. Five players play each against each. How many matches are there?\nAnswers:\n1. A game in which the opponents do not touch each other, for example tennis, table tennis, volleyball.\n2. 5.18 m.\n3. From the right, because 8 is even.\n4. The clear.\n5. So that the opponent cannot guess which one comes.\n6. 4 + 3 + 2 + 1 = 10 matches.",
+   "conclusion": "Show a flight with your hand: high arc, short soft arc, steep line. The class calls clear, drop or smash. Collect rackets and take down the net.",
+   "assignment": "1. Make a shuttle from a bottle top or cork and paper and test how it flies.\n2. Draw the court with singles and doubles lines and shade the service court for a server on the right side.\n3. Compare badminton and tennis: ball, bounce, net, service.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "The badminton court",
+     "alt": "A court of 13.40 m by 6.10 m from above with the net in the middle and the service courts on both sides. An arrow shows a service from the right service court diagonally over the net."
+    },
+    {
+     "n": 2,
+     "title": "Flight of clear, drop and smash",
+     "alt": "Seen from the side, a player on the left hits the shuttle over the net. The clear flies high to the back line, the drop falls just behind the net, the smash goes steeply down."
+    }
+   ]
+  },
+  {
+   "id": "j3-physical-and-health-education-3-01",
+   "term": 3,
+   "week": 1,
+   "topic": "Non-Contact Games: Gymnastics",
+   "subtopic": "Cartwheel, partner balances and a sequence",
+   "minutes": 80,
+   "covers": [
+    "Non-Contact Games"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. perform a cartwheel or its first stage in good order.\n2. hold two partner balances safely.\n3. join five movements into a sequence.\n4. judge a sequence with a simple mark sheet.",
+   "materials": "Mats, or grass without stones, chalk lines or ropes on the ground, a drum or phone for the beat, mark sheets.",
+   "previous_knowledge": "In JSS 1 students learned the stork stand, the front scale and the forward roll.",
+   "introduction": "Roll a bicycle rim or a tyre slowly past the class. \"It has no legs, yet it travels, because one part after another touches the ground.\" Turn the rim again and count the touches aloud: hand, hand, foot, foot. \"Who wants to be the wheel today?\"",
+   "presentation": "Step 1: Warm-up. Run lightly, circle the arms, make circles with the wrists for one minute, step wide from side to side. Then ten times: put both hands on the ground and lift the hips a little with a small hop, arms straight. The wrists carry us today.\n\nStep 2: The cartwheel. Draw Figure 1. It goes along a line. For a person who starts with the left foot:\n1. Stand facing along the line, arms high, step forward on the left foot.\n2. Left hand on the line, then right hand, fingers to the side; swing the right leg up.\n3. Hips over the hands, legs wide open, arms straight, look at the hands.\n4. Right foot lands, then the left foot; stand up sideways.\nRhythm: hand, hand, foot, foot.\nThree stages; each student stays where it is safe. Stage A: hands on the ground, hop with both feet from one side of a rope to the other. Stage B: small cartwheel with bent hips round a half circle. Stage C: full cartwheel on the line.\nOne at a time; the next begins when the mat is free. The helper stands at the back of the turning student and holds the hips; girls help girls and boys help boys.\nEnd of the first period.\n\nStep 3: Partner balances. Draw Figure 2. Partners of about equal size.\nLean-out: toes near each other, hold each other's wrists, straight arms, both lean back slowly like the two sides of a roof turned round. If one lets go, both fall: so nobody lets go.\nBack chair: back to back, arms hooked, walk the feet forward and sit down in the air, then stand up again by pushing against each other.\nHold each for five seconds. Nobody stands on the back, neck or shoulders of another person. No towers.\n\nStep 4: The sequence. A sequence is a row of movements that flow into each other without a stop. Ours has five parts: start position, balance, turn or jump, roll or cartwheel, partner balance as the end. Groups of four have ten minutes. Good: change between high and low, slow and fast; use the whole mat; begin and end still.\n\nStep 5: Show and mark. Two groups are judges. Marks: technique 4, flow 3, being together 3, in all 10. Three judges give 7, 8 and 6. Mean: (7 + 8 + 6) ÷ 3 = 21 ÷ 3 = 7. Every judge says one thing that was good before the mark. Cool down with slow stretching of wrists, shoulders and the back of the legs.\n\nBoard summary:\nCartwheel (Figure 1): sideways turn over the hands along a line. Rhythm: hand, hand, foot, foot. Arms straight, legs wide, look at the hands.\nPartner balances (Figure 2): lean-out, back chair. Hold 5 seconds; never let go.\nSequence: movements that flow into each other.\nFive parts: start position, balance, turn or jump, roll or cartwheel, partner balance.\nMarks: technique 4, flow 3, together 3 = 10\nMean of 7, 8 and 6: 21 ÷ 3 = 7\nSafety: soft ground, one at a time, helper, no towers, nobody stands on neck or back.",
+   "evaluation": "1. In which order do hands and feet touch the ground in a cartwheel?\n2. Why must the arms be straight?\n3. What is a sequence?\n4. Why may partners in the lean-out not let go?\n5. Three judges give 9, 7 and 8 marks. Find the mean.\n6. Name two safety rules for partner balances.\nAnswers:\n1. Hand, hand, foot, foot.\n2. Straight arms carry the body; bent arms give way and the head may hit the ground.\n3. A row of movements that flow into each other without a stop.\n4. Each holds the balance of the other; if one lets go, both fall.\n5. (9 + 7 + 8) ÷ 3 = 24 ÷ 3 = 8 marks.\n6. Any two: equal size, soft ground, hold wrists, no standing on neck or back, no towers.",
+   "conclusion": "All make one large wheel: standing in a circle, one after the other lifts the arms and lowers them, so that a wave runs round. Fold the mats and wash the hands.",
+   "assignment": "1. Draw four stick figures of the cartwheel and write \"hand\" or \"foot\" under each touch.\n2. Invent a sequence of five parts without a cartwheel for a small room. Write it as a list.\n3. Explain to someone at home why human towers are dangerous.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "The cartwheel",
+     "alt": "Four pictures from left to right. 1: step forward with arms high. 2: the hands go to the ground one after the other. 3: upside down with straight arms and wide open legs. 4: one foot after the other lands."
+    },
+    {
+     "n": 2,
+     "title": "Two partner balances",
+     "alt": "Lean-out: two partners stand toe to toe, hold each other's wrists and lean back with straight arms. Back chair: two partners back to back with bent knees, as if sitting on a chair."
+    }
+   ],
+   "care": "Read this first: use mats or soft grass and support only if you know how. Students with trouble in neck, back or wrists do not turn. No towers, and nobody is forced to do the full cartwheel."
+  },
+  {
+   "id": "j3-physical-and-health-education-3-02",
+   "term": 3,
+   "week": 2,
+   "topic": "Non-Contact Games: Swimming",
+   "subtopic": "Floating, front crawl on land and rules of the water",
+   "minutes": 80,
+   "covers": [
+    "Non-Contact Games"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. explain why a body floats.\n2. show the arm, leg and breathing movement of the front crawl on land.\n3. name the four swimming strokes used in races.\n4. state seven rules of water safety.",
+   "materials": "Benches or low walls, a basin of clean water, a plastic bottle with a lid, a ball of clay, a watch.",
+   "previous_knowledge": "Students know the rules shout, reach, throw and do not go from first aid.",
+   "introduction": "Push an empty closed bottle under the water of the basin and let go. It jumps up. Put a ball of clay on the water: it sinks. Press the same clay into a little boat: it swims. \"Same clay, different shape. Which shape should you make in the water?\"",
+   "presentation": "Step 1: Why we float. Water pushes a body upwards; this push is called upthrust. A large, flat body with air in the lungs floats better. Fear makes us sit upright, wave the arms out of the water and sink. Draw Figure 1. Floating on the back: ears in the water, look to the sky, belly up, arms and legs spread, breathe calmly. Practise on the ground or on a bench: tight belly, long neck, ten calm breaths.\n\nStep 2: The strokes. In races there are four: front crawl (used in freestyle), backstroke, breaststroke and butterfly. The front crawl is the fastest. A competition pool is 50 m or 25 m long. How many lengths of a 50 m pool make 400 m? 400 ÷ 50 = 8 lengths.\n\nStep 3: Front crawl on land. Draw Figure 2.\nLegs: lie on the belly on a bench, legs straight, kick from the hip, small and quick, feet loose. 3 × 30 seconds.\nArms: stand bent forward. One arm reaches far to the front, pulls back under the body to the thigh, comes out with a high elbow, and reaches again. The arms work in turn like a mill.\nBreathing: breathe out under water, turn the head to the side when the arm comes out, breathe in quickly, turn back. Do not lift the head to the front.\nPut arms and breathing together: breathe after every third pull, so the side changes. Count \"one, two, breathe\".\nEnd of the first period.\n\nStep 4: Breathing in the basin. Every student who tries it gets fresh clean water in a washed basin; where water is scarce, one volunteer shows it and the others do it in the air. Breathe in, put mouth and nose into the water, breathe out slowly for five seconds, lift the face. Nobody holds another person's head. Those with an ear infection, open wounds or epilepsy only watch and count.\n\nStep 5: Rules of the water. We learn in water only in a real pool with a trained teacher and with leave from the parents. Seven rules:\n1. Swim only where a lifeguard or trained adult watches.\n2. Never alone.\n3. Never in unknown, flowing or muddy water, and not in floods.\n4. No jumping head first into shallow water: it can break the neck.\n5. No pushing or holding under.\n6. Not during thunder.\n7. Wear a life jacket in every boat.\nPonds and slow streams can also give bilharzia. In trouble: turn on the back, float, wave one arm and call.\n\nStep 6: Station round. Groups change every three minutes: leg kick, arm pull, floating position, and rules quiz with \"safe\" or \"not safe\". Give four cases, for example: \"Musa swims in the river, his small brother watches.\" Not safe, a child cannot rescue him.\n\nBoard summary:\nUpthrust: the push of water that carries a body.\nFloating on the back (Figure 1): ears in the water, belly up, arms and legs spread, calm breathing.\nFour strokes: front crawl, backstroke, breaststroke, butterfly.\nFront crawl (Figure 2):\nlegs: quick small kicks from the hip\narms: reach, pull, high elbow\nbreathing: out under water, in at the side\n400 m in a 50 m pool: 400 ÷ 50 = 8 lengths\nWater safety: trained adult, never alone, no unknown or flowing water, no head-first jump into shallow water, no pushing, not during thunder, life jacket in boats.\nIn trouble: float on the back, wave, call.",
+   "evaluation": "1. What is upthrust?\n2. Why does a frightened person who stands upright in the water sink?\n3. Name the four strokes used in races.\n4. Where does the kick of the front crawl come from?\n5. How many lengths of a 25 m pool make 200 m?\n6. A friend wants to dive head first into a brown river. Give two reasons against it.\nAnswers:\n1. The upward push of water on a body.\n2. Little of the body lies in the water when the arms are lifted out, and the person loses breath; a flat body floats better.\n3. Front crawl, backstroke, breaststroke, butterfly.\n4. From the hip.\n5. 200 ÷ 25 = 8 lengths.\n6. Any two: the depth and stones cannot be seen, the neck can break, the current can carry the person away, no lifeguard, bilharzia.",
+   "conclusion": "Lie on the back in floating position with closed eyes for one minute; breathe with the belly. Then each group calls out one rule of the water. Pour the basin water on the plants.",
+   "assignment": "1. Practise the kick of the front crawl on a bed or bench: 3 × 30 seconds with 30 seconds of rest.\n2. List all places with deep water near your home, also wells and gutters, and write how each could be made safer.\n3. Design a warning sign for a river bank with a picture and at most five words.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Floating and sinking",
+     "alt": "Left: a person lies flat on the back at the surface with ears in the water; arrows show the upthrust of the water. Right: a person stands upright in the water, waves the arms and sinks."
+    },
+    {
+     "n": 2,
+     "title": "The arm movement of the front crawl on land",
+     "alt": "A student stands bent forward. 1: one arm reaches far to the front. 2: it pulls back under the body. 3: it comes out with a high elbow and swings to the front, while the other arm is in front."
+    }
+   ],
+   "care": "Read this first: this is a lesson on land. Take nobody to a river, pond or pool without a lifeguard, consent of the parents and the leave of the head. Students with epilepsy or ear trouble do not use the basin."
+  },
+  {
+   "id": "j3-physical-and-health-education-3-03",
+   "term": 3,
+   "week": 3,
+   "topic": "Personal Health",
+   "subtopic": "Using medicines safely and judging health messages",
+   "minutes": 40,
+   "covers": [
+    "Personal, School and Community Health I"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. define medicine and name its forms.\n2. read the label of a medicine.\n3. state six rules for safe use of medicines.\n4. test a health message with four questions.",
+   "materials": "Empty, clean medicine packets without tablets, chart of Figure 1.",
+   "previous_knowledge": "Students know that antibiotics work only against bacteria and that hands and body must be kept clean.",
+   "introduction": "Read this message aloud as if it came to your phone: \"Drink this leaf water three days, it cures every sickness, doctors hide it, send it to ten people!\" Ask who would send it on. \"Three things in it should make an alarm bell ring. At the end of the lesson you can name them.\"",
+   "presentation": "Step 1: What is a medicine? A medicine is a substance that is used to prevent, treat or find out a disease. Forms: tablet, capsule, syrup, injection, ointment, drops, inhaler. Every medicine can also harm: a wrong dose, a wrong person or a wrong mixture turns it into poison. Self-medication means taking medicine without advice from a trained health worker.\n\nStep 2: The label. Draw Figure 1 and pass round the empty packets. Find: name of the medicine; strength, for example 500 mg; how to take it; batch number; date of making and expiry date; maker; registration number of NAFDAC, the agency that controls food and drugs in Nigeria. A number alone is not proof, because fakes copy it. Buy only from a registered pharmacy or a licensed shop, not from hawkers in buses or markets. Look also for a broken seal, spelling mistakes, and a changed colour.\nExample: \"1 tablet, 3 times daily, for 5 days\": 1 × 3 × 5 = 15 tablets. If the packet holds 12, some are missing. 12 ÷ 3 = 4 days only.\n\nStep 3: Six rules.\n1. Take medicine only when a health worker says so.\n2. Follow dose, time and number of days, also when you feel better.\n3. Never share medicine or use that of another person.\n4. Never use it after the expiry date.\n5. Tell the health worker about allergies, pregnancy and other medicines, also herbs.\n6. Keep it dry, cool, in its packet and out of the reach of children.\nStrong pain medicines and cough syrups with codeine, taken without need, make people dependent and can stop the breathing. Old medicines go back to a pharmacy or clinic, not into the gutter or fire. After a wrong dose go to a hospital at once and take the packet along.\n\nStep 4: Judging messages. Four questions: Who says it? What is the proof? What does the sender gain? What do trained people say? Warning signs: \"cures everything\", \"secret\", \"send it on\", \"only today\". Pairs test the message of the beginning and find the three alarm bells: cures every sickness, doctors hide it, send it on.\n\nBoard summary:\nMedicine: a substance used to prevent, treat or find out a disease.\nSelf-medication: taking medicine without advice from a trained health worker.\nLabel (Figure 1): name, strength, how to take it, batch number, expiry date, maker, NAFDAC number\n1 tablet × 3 times × 5 days = 15 tablets\nRules: advice first; right dose, time and days; never share; never after expiry; tell about allergies and other medicines; keep dry and away from children\nAfter a wrong dose: hospital at once, take the packet.\nHealth message, four questions: Who says it? What proof? Who gains? What do trained people say?",
+   "evaluation": "1. What is self-medication?\n2. Name four things that you find on the label of a medicine.\n3. \"2 tablets, 2 times daily, for 7 days.\" How many tablets are needed?\n4. Why should you not share your medicine with a friend who has the same pain?\n5. What do you do when a child has swallowed tablets?\n6. Give two warning signs of a false health message.\nAnswers:\n1. Taking medicine without advice from a trained health worker.\n2. Any four: name, strength, how to take it, batch number, date of making, expiry date, maker, NAFDAC number.\n3. 2 × 2 × 7 = 28 tablets.\n4. The cause, the right dose and allergies may be different; it can harm.\n5. Take the child to a hospital at once with the packet.\n6. Any two: cures everything, secret, only today, send it on, no source.",
+   "conclusion": "Each row makes one true and kind health message of at most ten words. The class tests it with the four questions. Collect all packets and wash the hands.",
+   "assignment": "1. With an adult, look at the medicines at home without opening them. Count those that have passed the expiry date and suggest what to do with them.\n2. \"1 capsule every 8 hours for 7 days.\" Work out the number of capsules.\n3. Write four sentences to a younger child: why tablets are not sweets.\nAnswers:\n2. 24 ÷ 8 = 3 capsules a day; 3 × 7 = 21 capsules.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "What the label of a medicine tells",
+     "alt": "A medicine label: name and strength 500 mg; how to take it, 1 tablet 3 times daily for 5 days; batch number; date of making 01/2030; expiry 12/2032; NAFDAC registration number; maker. Lines explain the parts."
+    }
+   ],
+   "care": "Read this first: bring only empty packets, no tablets. A student may live with a person who misuses medicines. Ask for no stories from home, and name the nurse or counsellor to whom one can speak alone."
+  },
+  {
+   "id": "j3-physical-and-health-education-3-04",
+   "term": 3,
+   "week": 4,
+   "topic": "School Health",
+   "subtopic": "Health appraisal, screening tests and referral",
+   "minutes": 40,
+   "covers": [
+    "Personal, School and Community Health I"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. define health appraisal, screening and referral.\n2. name five things that are checked at school.\n3. carry out a simple sight test and record it.\n4. calculate the percentage of students who need referral.",
+   "materials": "A sight chart drawn with chalk or on cardboard (Figure 1), measuring tape, clean card to cover one eye, record sheet.",
+   "previous_knowledge": "In JSS 1 students learned the five parts of the school health programme.",
+   "introduction": "Write a sentence in very small letters on the board and ask the last row to read it. Some lean forward and press the eyes together. \"Perhaps this student is called lazy, but only needs a pair of glasses. How can a school find that out?\"",
+   "presentation": "Step 1: Words. Health appraisal means finding out the state of health of students by watching, asking and testing. It has three ways: daily observation by the teacher; screening tests; examination by a doctor or nurse. Screening is a quick, simple test of many people who seem healthy, to find those who need a closer look. Referral means sending a person to a place where more can be done. Screening finds a doubt; only a trained health worker says what the illness is.\n\nStep 2: What is checked? Sight; hearing (somebody whispers numbers behind the student's back); height and weight, which show growth; teeth and gums; skin and hair; posture; vaccination card. Signs that a teacher or friend can notice: often tired, holds the book very near, turns one ear, coughs for more than two weeks, stays away often, suddenly sad.\n\nStep 3: The sight test. Draw Figure 1. The chart hangs in good light at eye level, 6 m away. The student covers one eye with a clean card, without pressing, and shows with three fingers in which direction the open side of the letter E points. Begin at the top. Then the other eye. Those who have glasses wear them.\nThe result is written like this: 6/6 means the eye reads at 6 m what a healthy eye reads at 6 m. 6/12 means it reads at 6 m only what a healthy eye still reads at 12 m. So 6/12 is weaker than 6/6. Our home-made chart cannot give exact numbers, but it shows who sees less than the others, and these students are referred.\n\nStep 4: Privacy. Results belong to the student, the parents and the health worker. They are not read aloud, and nobody laughs. A weak eye, thin body or skin disease is no shame. Parents agree before tests are made.\n\nStep 5: Record and act. Draw Figure 2, the way from test to help. Example: 240 students are screened; 30 see badly. 30/240 × 100 = 12.5%. Of these, 24 went to the clinic: 24/30 × 100 = 80%. What should happen with the other 6? The school asks the parents again; perhaps the money or the way is the problem. Until then these students sit in front.\nThree volunteers are tested in private behind a screen or in a corner while the others draw.\n\nBoard summary:\nHealth appraisal: finding out the state of health of students by watching, asking and testing.\nThree ways: daily observation, screening, medical examination.\nScreening: a quick, simple test of many people to find those who need a closer look.\nReferral: sending a person to a place where more can be done.\nChecked: sight, hearing, height and weight, teeth, skin, posture, vaccination card\nSight test (Figure 1): 6 m, good light, one eye covered. 6/12 is weaker than 6/6.\nWay (Figure 2): watch, test, tell the parents, clinic, follow up\n30 of 240: 30/240 × 100 = 12.5%\nResults are private.",
+   "evaluation": "1. What is screening?\n2. Name three ways of health appraisal.\n3. Name two signs that a student may see badly.\n4. Which eye sees better, 6/6 or 6/12?\n5. Of 180 students, 27 did not hear the whisper test well. What per cent is that?\n6. Why should results not be read aloud in class?\nAnswers:\n1. A quick, simple test of many people who seem healthy, to find those who need a closer look.\n2. Daily observation, screening tests, medical examination.\n3. Any two: holds the book very near, presses the eyes together, copies wrongly from the board, headache after reading.\n4. 6/6.\n5. 27/180 × 100 = 15%.\n6. Health is private; reading aloud can shame a student and lead to mockery.",
+   "conclusion": "Three students play teacher, parent and student after a test: \"Your daughter should have her eyes checked.\" The class judges whether it was said kindly and clearly.",
+   "assignment": "1. Make a small E chart for home and test, with their leave, how far away two family members can read the same line.\n2. Draw up a record sheet for a school health check with seven columns.\n3. A school screened 320 students and referred 40. What per cent is that? If 32 went to the clinic, what per cent of the referred is that?\nAnswers:\n3. 40/320 × 100 = 12.5%; 32/40 × 100 = 80%.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "The sight test",
+     "alt": "A chart with the letter E in four sizes and in different directions hangs at eye level. A student stands 6 m away, covers one eye with a clean card and points with the other hand."
+    },
+    {
+     "n": 2,
+     "title": "From the test to help",
+     "alt": "A chain of five boxes: watch in class, screening test, tell the parents in private, health centre, follow up: did it help?"
+    }
+   ],
+   "care": "Read this first: ask the parents before you test anybody. Test one student at a time apart from the class, read no result aloud, and give no name to an illness. That is the work of the clinic."
+  },
+  {
+   "id": "j3-physical-and-health-education-3-05",
+   "term": 3,
+   "week": 5,
+   "topic": "Community Health",
+   "subtopic": "Safe water, good toilets and control of vectors",
+   "minutes": 40,
+   "covers": [
+    "Personal, School and Community Health II"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. name three ways of making water safe at home.\n2. explain the parts of a ventilated improved pit latrine.\n3. define vector and name five vectors with their diseases.\n4. plan the control of vectors in a street.",
+   "materials": "Chart of Figure 1, clear bottle, clean cloth, some muddy water, empty tins.",
+   "previous_knowledge": "Students know refuse disposal, the workers of community health and the levels of care.",
+   "introduction": "Show two bottles: one with clear water, one with muddy water filtered through a cloth. \"Which one would you drink?\" After the answers say, \"The clear one comes from a well beside a latrine. It has no colour and no smell and could send the whole family to hospital.\"",
+   "presentation": "Step 1: Safe water. Water is safe when it contains no harmful germs or poisons. Clear water is not always safe. At home: let it settle and filter it through a clean cloth; then kill the germs in one of these ways: boil it until it bubbles strongly for at least one minute and let it cool covered; or use water treatment tablets or solution exactly as the packet says; or use a good water filter. Keep it in a covered container with a narrow neck or a tap, and take it out with a clean cup with a handle.\nHow much? A person needs at least about 20 litres a day for drinking, cooking and washing. A family of 7: 7 × 20 = 140 litres. With jerrycans of 25 litres: 140 ÷ 25 = 5.6, so 6 jerrycans.\n\nStep 2: Toilets. Open defecation means passing stool in the bush, in gutters or beside water. Flies, rain and feet carry it back to food and water. One solution without piped water is the ventilated improved pit latrine, VIP. Draw Figure 1.\nPit: at least 30 m away from any well and downhill from it, its bottom well above the water in the ground.\nSlab: covers the pit, easy to wash.\nHouse: rather dark inside, gives privacy.\nVent pipe: dark, higher than the roof. The sun and wind draw air through the hole, down and up the pipe. So the smell goes out above.\nFly screen on top: flies in the pit fly to the light at the top of the pipe and cannot get out.\nBeside it: water and soap.\n\nStep 3: Vectors. A vector is an animal that carries a pathogen from one host to another. Write a table with the class:\nAnopheles mosquito: malaria. Aedes mosquito: yellow fever. Housefly: carries germs of diarrhoea to food. Black fly: river blindness. Tsetse fly: sleeping sickness. Rats spread Lassa fever with their urine and droppings.\n\nStep 4: Control. Take away water, food and shelter. Mosquitoes: empty tins, tyres and pots each week, because the way from egg to adult takes about 7 to 14 days; treated nets; screens. Flies: covered food, closed latrines, covered bins. Rats: grain in closed containers, holes shut, no refuse near the house. Chemicals are the work of trained adults. Groups of five plan one street: who, what, which day. The best plan is the one that can still be kept after three months.\n\nBoard summary:\nSafe water has no harmful germs or poisons. Clear is not always safe.\nAt home: filter, then boil, or treat as the packet says; keep it covered.\nNeed: about 20 litres a person a day; 7 × 20 = 140 litres\nVIP latrine (Figure 1): pit, washable slab, dark house, vent pipe higher than the roof, fly screen; 30 m from a well and downhill from it\nVector: an animal that carries a pathogen from one host to another.\nAnopheles: malaria. Aedes: yellow fever. Housefly: diarrhoea. Black fly: river blindness. Tsetse fly: sleeping sickness. Rat: Lassa fever.\nControl: take away water, food and shelter; empty containers every week.",
+   "evaluation": "1. Why is clear water not always safe?\n2. What is the use of the fly screen on the vent pipe?\n3. What is a vector?\n4. Which vector carries river blindness?\n5. Why should tins and pots be emptied once a week?\n6. How many litres does a family of 9 need at 20 litres a person a day?\nAnswers:\n1. Germs and many poisons cannot be seen.\n2. Flies that fly to the light at the top cannot get out of the pipe.\n3. An animal that carries a pathogen from one host to another.\n4. The black fly.\n5. So that eggs and larvae of mosquitoes cannot grow into adults.\n6. 9 × 20 = 180 litres.",
+   "conclusion": "Game \"one week\": the class names in turn the tasks of a street from Monday to Sunday against mosquitoes, flies and rats. Wash hands after touching the tins.",
+   "assignment": "1. Walk round your house with an adult, count containers with standing water and empty them. Note the number.\n2. Draw a VIP latrine from memory with five labels and arrows for the air.\n3. A bucket holds 15 litres. How many buckets does a family of 6 need a day at 20 litres each?\nAnswers:\n3. 6 × 20 = 120 litres; 120 ÷ 15 = 8 buckets.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Ventilated improved pit latrine",
+     "alt": "A latrine cut open: a pit in the ground covered by a slab with a hole, a small dark house, and a vent pipe from the pit to above the roof with a fly screen on top. Arrows show the air going down through the hole and up the pipe."
+    }
+   ],
+   "care": "Read this first: some homes have no toilet or clean water. Ask nobody about it and let no one laugh. The muddy water is for looking only; pour it away and wash hands. Students handle no chemicals against insects or rats."
+  },
+  {
+   "id": "j3-physical-and-health-education-3-06",
+   "term": 3,
+   "week": 6,
+   "topic": "Pathogens and Diseases",
+   "subtopic": "Important communicable diseases in Nigeria: signs, spread, prevention",
+   "minutes": 80,
+   "covers": [
+    "Pathogens, diseases and their prevention"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. group diseases by the way they spread.\n2. describe signs and prevention of seven diseases.\n3. state danger signs that need a hospital at once.\n4. use the words incubation period and carrier correctly.",
+   "materials": "Seven case cards, chart of Figure 1, chalkboard.",
+   "previous_knowledge": "In JSS 1 students learned the five kinds of pathogens and the chain of infection.",
+   "introduction": "Say, \"I give you three patients; you are the detectives. Halima shivers and is hot every second day. Obi has stools like rice water since the morning. Kemi has coughed for four weeks and becomes thin.\" Let the class guess. \"Detectives do not only name the thief. They ask by which door he came in.\"",
+   "presentation": "Step 1: Four doors. Draw Figure 1. Diseases of one door are fought in the same way.\nWater and food: cholera, typhoid fever.\nAir and droplets: tuberculosis, measles, meningitis.\nInsects: malaria, yellow fever.\nAnimals such as rats: Lassa fever.\nTwo words: the incubation period is the time from infection to the first signs. A carrier has the pathogen and can pass it on but feels healthy.\n\nStep 2: Water and food.\nCholera, a bacterium: sudden watery stools like rice water, vomiting, cramps. A person can lose litres of water and die within hours. Give salt-sugar solution or ORS at once and go to a health centre. Prevention: safe water, toilets, washing hands, hot covered food.\nTyphoid fever, a bacterium: fever that rises over days, headache, pain in the belly, weakness. It needs a test, not a guess. Prevention: as for cholera; there is a vaccine.\n\nStep 3: Air and droplets.\nTuberculosis (TB), a bacterium: cough of two weeks or more, sweating at night, loss of weight, sometimes blood. Testing and treatment are free at many public health centres. Treatment takes months and must be finished. Prevention: early test, open windows, covering the mouth, BCG vaccine for babies.\nMeasles, a virus: high fever, red eyes, running nose, then a rash from the face downwards. Very infectious. Prevention: vaccine.\nMeningitis: fever, strong headache, stiff neck, light hurts the eyes. More frequent in the hot, dry season in the north. An emergency. Prevention: vaccine, airy rooms, not too many sleepers in one room.\nEnd of the first period.\n\nStep 4: Insects and rats.\nMalaria, a protozoon carried by the female Anopheles mosquito: fever, shivering, headache, vomiting. Test first, then the full treatment. Prevention: sleeping under a treated net each night, no standing water; vaccine for small children where it is offered.\nLassa fever, a virus carried by a rat: fever, weakness, sore throat, later bleeding. Prevention: food in closed containers, no rats in the house, no eating of rats, no contact with body fluids of patients.\n\nStep 5: Danger signs. At once to a hospital: a stiff neck with fever; fits; cannot drink or vomits everything; very sleepy or confused; breathing with difficulty; bleeding; many watery stools with sunken eyes. Nobody waits to see whether it passes by itself.\n\nStep 6: Detective work. Seven groups draw a case card. Each writes: name, door, two signs, two ways of prevention, danger sign. Two minutes of report each. Then a sum: in a street with 60 homes, 45 use nets. 45/60 × 100 = 75%. How many more homes must use nets to reach 90%? 90% of 60 = 54; 54 - 45 = 9 homes.\nRemind all: signs of many diseases are alike. We never name an illness of a classmate; a health worker tests.\n\nBoard summary:\nFour doors (Figure 1):\nWater and food: cholera (rice-water stools), typhoid (rising fever)\nAir and droplets: tuberculosis (cough of 2 weeks or more), measles (rash, red eyes), meningitis (stiff neck)\nInsects: malaria (fever, shivering), yellow fever\nRats: Lassa fever (fever, later bleeding)\nIncubation period: time from infection to the first signs\nCarrier: has the pathogen, feels healthy, can pass it on\nPrevention: safe water, toilets, soap, covered food, open windows, nets, vaccines, early test, full treatment\nDanger signs: stiff neck, fits, cannot drink, very sleepy, hard breathing, bleeding, sunken eyes. Go to hospital at once.",
+   "evaluation": "1. Name one disease for each of the four doors.\n2. What is the first help for a person with cholera on the way to the health centre?\n3. Which sign lasts two weeks or longer in tuberculosis?\n4. What is an incubation period?\n5. Why is a carrier dangerous for others?\n6. Name four danger signs.\n7. 50 homes in a street; 32 use nets. What per cent is that?\nAnswers:\n1. For example cholera, measles, malaria, Lassa fever.\n2. Salt-sugar solution or ORS, small sips again and again.\n3. A cough.\n4. The time from infection to the first signs.\n5. The carrier feels healthy and passes the pathogen on without knowing.\n6. Any four: stiff neck with fever, fits, cannot drink, very sleepy or confused, hard breathing, bleeding, sunken eyes.\n7. 32/50 × 100 = 64%.",
+   "conclusion": "Come back to Halima, Obi and Kemi: malaria, cholera and tuberculosis are possible; each must be tested. The class says one sentence of advice to each patient.",
+   "assignment": "1. Make a table of the seven diseases: pathogen, way of spread, two signs, prevention.\n2. Ask an older person which disease was feared most in their childhood and what was done against it. Write five sentences.\n3. Write a radio message of 30 seconds against cholera in the rainy season.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Four doors by which diseases come",
+     "alt": "A table. Water and food: cholera, typhoid; safe water, toilets, soap, covered food. Air and droplets: tuberculosis, measles, meningitis; vaccines, open windows, cover the mouth. Insects: malaria, yellow fever; nets, no standing water. Rats: Lassa fever; closed food containers, clean house."
+    }
+   ],
+   "care": "Read this first: never name the illness of a student or a family, and do not let the class guess who is ill. Send a student with a danger sign to hospital at once and tell the parents."
+  },
+  {
+   "id": "j3-physical-and-health-education-3-07",
+   "term": 3,
+   "week": 7,
+   "topic": "Pathogens and Diseases",
+   "subtopic": "Outbreaks, types of immunity and immunisation",
+   "minutes": 40,
+   "covers": [
+    "Pathogens, diseases and their prevention"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. distinguish endemic, epidemic and pandemic.\n2. read a graph of an outbreak.\n3. explain four ways of getting immunity.\n4. give reasons for immunisation and for the cold chain.",
+   "materials": "Chart of Figures 1 and 2, small paper slips, a child's vaccination card if a family lends one.",
+   "previous_knowledge": "Students know the chain of infection and important diseases.",
+   "introduction": "Whisper a word to one student: \"Pass it to two people in ten seconds, and they do the same.\" After half a minute all who know it stand up. \"It began with one. Now think of measles. How do we stop such a wave before it reaches the last row?\"",
+   "presentation": "Step 1: Three words. Endemic: a disease is always present in an area at about the same level, like malaria in Nigeria. Epidemic: many more cases than usual in an area in a short time, like cholera after a flood. A small, local epidemic is also called an outbreak. Pandemic: an epidemic over many countries and continents, like COVID-19, which was declared one in March 2020.\n\nStep 2: Reading an outbreak. Draw Figure 1. Cases of measles in a village in seven weeks: 1, 3, 7, 12, 9, 4, 2. Highest week: the fourth, 12 cases. Sum: 1 + 3 + 7 + 12 + 9 + 4 + 2 = 38. The village has 760 people: 38/760 × 100 = 5% fell ill. In the third week a team came to vaccinate. Why did the number still rise for a week? Some were already infected, because measles shows its signs only after about 10 to 14 days, and a vaccine also needs time to work.\nIn an outbreak: report to the health centre at once; the sick stay apart from others; trace those who had contact; vaccinate; tell the truth without panic and without blaming a family or tribe. Isolation: keeping sick people apart. Quarantine: keeping healthy people who had contact apart until it is clear whether they are infected.\n\nStep 3: Immunity. Immunity is the power of the body to resist a disease. Draw Figure 2.\nActive: the body makes its own antibodies. It takes days or weeks but lasts long.\na) naturally, after an illness, for example measles\nb) by a vaccine\nPassive: the body receives ready-made antibodies. It works at once but lasts only weeks or months.\na) naturally, from mother to baby before birth and in breast milk\nb) by an injection of antibodies, for example tetanus antiserum after a dirty wound\n\nStep 4: Immunisation. It means giving a vaccine so that the body becomes immune. Babies in Nigeria get vaccines from birth on against tuberculosis, polio, hepatitis B, diphtheria, tetanus, whooping cough, measles, yellow fever and others. Plans change, so the health centre and the card decide. Some vaccines need several doses. Mild fever or a sore arm for a day or two is common. Vaccines must stay cold, usually between 2 °C and 8 °C, from the factory to the child. This is the cold chain. If it breaks, the vaccine no longer protects. Which stations has it? Factory, aeroplane, cold store, cool box, health centre.\n\nBoard summary:\nEndemic: always present at about the same level (malaria)\nEpidemic: many more cases than usual in a short time\nPandemic: over many countries and continents (COVID-19)\nOutbreak (Figure 1): 38 cases of 760 people = 5%\nIsolation: the sick apart. Quarantine: healthy contacts apart.\nImmunity (Figure 2):\nactive, own antibodies, lasts long: after an illness, by a vaccine\npassive, ready-made antibodies, short: from the mother, by injection\nImmunisation: giving a vaccine so that the body becomes immune\nCold chain: vaccines kept at 2 °C to 8 °C from factory to child",
+   "evaluation": "1. What is the difference between an epidemic and a pandemic?\n2. Malaria is present in Nigeria all the time. Which word describes this?\n3. Which kind of immunity does a baby get from its mother?\n4. Why does active immunity last longer than passive immunity?\n5. In a school of 450, 27 students fall ill. What per cent is that?\n6. What is the cold chain?\nAnswers:\n1. An epidemic hits one area; a pandemic goes over many countries and continents.\n2. Endemic.\n3. Natural passive immunity.\n4. In active immunity the body has learned to make its own antibodies; in passive immunity the borrowed ones break down.\n5. 27/450 × 100 = 6%.\n6. Keeping vaccines cold from the factory to the child.",
+   "conclusion": "Play the whisper game again, but half of the class wear a paper slip \"vaccinated\" and do not pass the word on. Compare how many know it now. The students explain the difference.",
+   "assignment": "1. Ask to see your own vaccination card at home. Write down which diseases you are protected against, or whom you can ask if it is lost.\n2. Draw a graph for these cases per week: 2, 5, 11, 8, 4. Give the total and the highest week.\n3. Write a short talk with a parent who fears the vaccination of a baby. Be polite and use two facts.\nAnswers:\n2. Total 2 + 5 + 11 + 8 + 4 = 30 cases; highest: week 3.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "An outbreak in a village",
+     "alt": "A bar chart of new cases in seven weeks: 1, 3, 7, 12, 9, 4, 2. The highest bar is in week 4."
+    },
+    {
+     "n": 2,
+     "title": "Four ways of getting immunity",
+     "alt": "A tree. Immunity is active, with own antibodies, long lasting: after an illness or by a vaccine; or passive, with ready-made antibodies, short: from the mother or by an injection."
+    }
+   ],
+   "care": "Read this first: a family may have lost someone in an outbreak or may fear vaccines. Blame no family, tribe or faith. Answer calmly with facts, and send questions about one child to the health centre."
+  },
+  {
+   "id": "j3-physical-and-health-education-3-08",
+   "term": 3,
+   "week": 8,
+   "topic": "Pathogens and Diseases",
+   "subtopic": "Sexually transmitted infections, HIV and AIDS",
+   "minutes": 40,
+   "covers": [
+    "Pathogens, diseases and their prevention"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. define sexually transmitted infection and give four examples.\n2. explain the difference between HIV and AIDS.\n3. state how HIV is passed on and how it is not.\n4. name ways of protection and places of help.",
+   "materials": "Statement cards \"passes on\" and \"does not pass on\", a box for questions without names, chart of Figure 1.",
+   "previous_knowledge": "Students know pathogens, immunity and carriers.",
+   "introduction": "Hold up the question box. \"Each of you writes one question about infections, or only the word 'nothing', so that all are writing. Nobody writes a name. I read some at the end.\" Set the rule for this lesson: we speak with respect, tell no private stories, and nobody has to speak about themselves.",
+   "presentation": "Step 1: Meaning. A sexually transmitted infection, STI, passes mainly from person to person by sexual contact. Examples: gonorrhoea, syphilis and chlamydia, caused by bacteria; genital herpes, HPV and HIV, caused by viruses. Hepatitis B passes on in the same way and by blood. Signs can be unusual discharge, sores, itching or pain when passing urine. Very often there are no signs, so only a test gives an answer. Untreated infections can harm the womb or the testicles, lead to childlessness, and hurt a baby. Those caused by bacteria can be cured with the right medicine from a clinic. Treating oneself in secret makes it worse.\n\nStep 2: HIV and AIDS. HIV means human immunodeficiency virus. It destroys white blood cells that defend the body. AIDS means acquired immune deficiency syndrome; it is the late stage, when the body can no longer fight other infections. A person can live with HIV for years without signs. There is no cure yet, but medicines taken daily, called antiretroviral drugs, keep the virus down. With them people live long, work and have healthy children, and when the virus can no longer be found in the blood they do not pass it on by sexual contact.\n\nStep 3: Ways. Sort the cards with Figure 1.\nHIV passes on: by sexual contact without protection; by blood, for example shared needles or blades and blood that was not tested; from mother to child during pregnancy, birth or breastfeeding, when the mother has no treatment.\nIt does not pass on: by shaking hands, hugging, sharing a plate, a toilet, a desk, a swimming pool, by coughing or by mosquitoes.\n\nStep 4: Protection. Waiting with sexual relations is the surest protection at your age. Later in life: one faithful partner, tests for both before a relationship or marriage, and condoms. Never share needles, blades or clippers that are not cleaned and disinfected. HPV and hepatitis B can be prevented by vaccines. After contact with blood go to a clinic within hours: treatment can prevent an HIV infection if it begins within 72 hours.\n\nStep 5: Respect and help. Nobody may force or press another person to sexual contact, with words, gifts or marks. If it happens, the person who was hurt is never guilty. Tell a trusted adult and go to a hospital as quickly as possible. People with HIV have the same right to school, work and friendship. Their results are private. Then read some questions from the box; answer only what you know surely and find out the rest from a health worker.\n\nBoard summary:\nSTI: an infection that passes mainly by sexual contact.\nBacteria: gonorrhoea, syphilis, chlamydia (can be cured)\nViruses: herpes, HPV, HIV\nOften there are no signs; only a test shows it.\nHIV: virus that destroys the defence cells. AIDS: late stage of the infection.\nNo cure yet; daily medicines let people live long.\nPasses on: sexual contact without protection, blood, mother to child without treatment\nDoes not pass on: handshake, hugging, plate, toilet, mosquito (Figure 1)\nProtection: waiting, later faithfulness, tests and condoms; no shared needles or blades; vaccines against HPV and hepatitis B\nHelp: trusted adult, clinic; after contact with blood within 72 hours",
+   "evaluation": "1. What is the difference between HIV and AIDS?\n2. Name three ways in which HIV passes on.\n3. Can you get HIV from sharing a desk? Why?\n4. Why is a test better than looking for signs?\n5. Which STIs can be cured, those from bacteria or HIV?\n6. What would you say to a class that does not want to sit beside a person with HIV?\nAnswers:\n1. HIV is the virus; AIDS is the late stage, when the defence of the body has broken down.\n2. Sexual contact without protection, blood, mother to child.\n3. No. It passes on only by certain body fluids, not by touching things.\n4. Many infected people have no signs.\n5. Those caused by bacteria.\n6. HIV does not pass on by sitting together, and everybody has a right to school and friendship.",
+   "conclusion": "Read two true sentences and one false one; the class shows thumbs up or down. Say where the nearest clinic is and that asking for help is a sign of courage.",
+   "assignment": "1. Write a letter of eight sentences from a student with HIV to the new class: what do I wish from you?\n2. Make a table \"true or false\" with five statements and the reasons.\n3. Find out where in your area people can be tested and write the address and the opening hours.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "How HIV passes on and how it does not",
+     "alt": "A table with two columns. Passes on: sexual contact without protection, shared needles and blades, blood that was not tested, from mother to child without treatment. Does not pass on: shaking hands, hugging, sharing a plate, desk or toilet, coughing, mosquito bites."
+    }
+   ],
+   "care": "Read this first: tell the head, and where it is the custom the parents, before the lesson. A student may live with HIV or have been abused. Ask for no private stories, keep secrets, and get help at once if one speaks to you."
+  },
+  {
+   "id": "j3-physical-and-health-education-3-09",
+   "term": 3,
+   "week": 9,
+   "topic": "Family Health",
+   "subtopic": "Parts of family health, care in pregnancy and planning a family",
+   "minutes": 40,
+   "covers": [
+    "Family Health"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. define family health and list its parts.\n2. state what is done at antenatal visits.\n3. explain why spacing of births protects mother and child.\n4. name danger signs in pregnancy.",
+   "materials": "Chart of Figure 1, a tape measure, small stones or bottle tops as counters.",
+   "previous_knowledge": "Students know types of families from Social Studies and health centres from JSS 2.",
+   "introduction": "Put 20 bottle tops on a table: the money of a family for one week. Let students share it out for food, school, rent, medicine and water, first for a family of four, then for a family of ten. \"Did love become smaller? No. But the share did. Family health asks how all can be well.\"",
+   "presentation": "Step 1: Meaning. Family health is the state in which all members of a family are well in body, mind and relations, and the care that keeps them so. Parts: health of mothers; health of babies and children; planning a family; good food; clean home and safe water; health of old people; a good relationship without violence. The family is the first school of health: here we learn to wash, eat, rest and speak with each other.\n\nStep 2: Care in pregnancy. A pregnancy lasts about 40 weeks from the first day of the last monthly flow. Antenatal care is the care of mother and unborn child before birth. The World Health Organization advises at least eight contacts. Draw Figure 1: in week 12, 20, 26, 30, 34, 36, 38 and 40. Count: how many weeks between the first and the second visit? 20 - 12 = 8. Why are the visits closer at the end? Problems then come faster and birth is near.\nAt the visits: blood pressure, weight, blood test for lack of iron, tests for HIV, syphilis and hepatitis B, urine test, position and heartbeat of the child; tablets with iron and folic acid; medicine and a treated net against malaria; tetanus vaccine; advice on food, rest and birth.\nA pregnant woman needs no alcohol, no smoke, no medicine without advice, and no heavy loads.\n\nStep 3: Danger signs. Bleeding, strong headache or unclear sight, swollen face and hands, fits, fever, strong pain in the belly, water breaks too early, the child moves less. Go to a hospital at once, by day or night. A family should know beforehand: which hospital, who drives, who pays, who watches the children, who can give blood. Birth is safest with a trained midwife or doctor.\n\nStep 4: Planning a family. Family planning means that a couple decides how many children to have and when. After a birth the body of the mother needs at least two years before the next pregnancy begins, to grow strong again. The baby gets milk and attention. Very early pregnancy, before the age of 18, is dangerous for girl and child and often ends schooling. Adults get advice about the methods at a health centre. Discuss with care: families have different customs and beliefs. We compare reasons, we do not judge anybody's family.\nExample: a child is born in March 2030. With two years before the next pregnancy and nine months of pregnancy the next birth is not before December 2032.\n\nStep 5: Everybody has a task. Fathers, brothers and sisters help: fetch water, cook, go along to the clinic, speak kindly. Pairs find four tasks for a boy or girl of 14.\n\nBoard summary:\nFamily health: all members are well in body, mind and relations, and the care that keeps them so.\nParts: mothers, babies and children, planning, food, clean home and water, old people, no violence\nAntenatal care: care of mother and unborn child before birth\nAt least 8 contacts (Figure 1): weeks 12, 20, 26, 30, 34, 36, 38, 40\nChecks: blood pressure, weight, blood, urine, child; iron and folic acid, net, tetanus vaccine\nDanger signs: bleeding, strong headache, swollen face, fits, fever, strong pain. Hospital at once.\nFamily planning: a couple decides how many children and when.\nSpacing: at least 2 years after a birth before the next pregnancy",
+   "evaluation": "1. Name four parts of family health.\n2. What is antenatal care?\n3. Name three things that are checked or given at antenatal visits.\n4. Name three danger signs in pregnancy.\n5. Give two reasons for spacing births.\n6. A woman is in week 27 and has been to all contacts so far. How many has she had, and in which week is the next?\nAnswers:\n1. Any four: mothers, babies and children, planning, food, clean home and water, old people, no violence.\n2. The care of mother and unborn child before birth.\n3. Any three: blood pressure, weight, blood and urine tests, position and heartbeat of the child, iron and folic acid, net, tetanus vaccine.\n4. Any three: bleeding, strong headache, swollen face and hands, fits, fever, strong pain, less movement of the child.\n5. The mother grows strong again; the baby gets milk, care and attention; the money is enough for all.\n6. Three (weeks 12, 20 and 26); the next is in week 30.",
+   "conclusion": "Each student ends the sentence \"A healthy family is one in which ...\". Collect five endings on the board and let the class find the part of family health to which each belongs.",
+   "assignment": "1. Write an emergency plan for a birth with five lines: hospital, driver, phone number, money, helper.\n2. List the tasks at home for one week and who does them. Suggest one fairer division.\n3. A child is born in June 2031. With two years before the next pregnancy and nine months of pregnancy, when is the earliest next birth?\nAnswers:\n3. June 2033 plus nine months: March 2034.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Antenatal contacts",
+     "alt": "A line from week 0 to week 40 with eight numbered points at weeks 12, 20, 26, 30, 34, 36, 38 and 40."
+    }
+   ],
+   "care": "Read this first: tell the head before the lesson. Families and faiths think differently about planning, so give facts and judge nobody. A student may be pregnant, a parent, or have lost a mother or a baby."
+  },
+  {
+   "id": "j3-physical-and-health-education-3-10",
+   "term": 3,
+   "week": 10,
+   "topic": "Family Health",
+   "subtopic": "Care of the baby and the young child",
+   "minutes": 80,
+   "covers": [
+    "Family Health"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. explain feeding of a child in the first two years.\n2. read a growth chart.\n3. prepare salt-sugar solution correctly.\n4. state danger signs and safety rules for small children.",
+   "materials": "Clean bottle or jug that holds 1 litre, clean drinking water, sugar, salt, level teaspoon, cup and spoon, soap, chart of Figures 1 and 2.",
+   "previous_knowledge": "Students know antenatal care, vaccines and cholera.",
+   "introduction": "Let the class guess: a baby weighs 3.2 kg at birth. How heavy is it at five months, and at one year? A healthy baby has about twice the weight at five months and three times at one year: 3.2 × 2 = 6.4 kg and 3.2 × 3 = 9.6 kg. \"Nobody in this room grew as fast this year. What does such a builder need?\"",
+   "presentation": "Step 1: Feeding. Put the baby to the breast in the first hour after birth. The first thick, yellow milk, colostrum, is full of antibodies; it must not be thrown away. In the first six months: only breast milk, no water, no pap, because the milk contains all food and water, is clean and costs nothing. From six months on: soft, thick food as well, such as pap with beans, egg, fish or groundnut, mashed vegetables and fruit, and breast milk up to two years or longer. Mothers who cannot breastfeed or who live with HIV follow the advice of the clinic.\n\nStep 2: Growth. Draw Figure 1. A child is weighed each month and the weight is marked on the chart. The direction of the line is more important than one point. Line A rises: good. Line B goes flat from the sixth month: warning, go to the clinic. Line B in numbers: month 6: 6.8 kg, month 8: 6.8 kg, growth 6.8 - 6.8 = 0 kg in two months. Causes: too little food, illness, worms.\n\nStep 3: Vaccines. The card says when to come: at birth, in the first weeks, and again in the first and second year. A child with a light cold may usually be vaccinated; the nurse decides. Keep the card with the birth certificate.\nEnd of the first period.\n\nStep 4: Diarrhoea and salt-sugar solution. A baby dries out quickly: sunken eyes, dry mouth, little urine, skin that goes back slowly after a pinch. Best is a packet of ORS with zinc from the health centre. If there is none, make the solution of Figure 2. Wash hands. Take 1 litre of boiled and cooled water, 6 level teaspoons of sugar, half a level teaspoon of salt; stir; taste: not saltier than tears. Too much salt is dangerous. Give small sips with cup and spoon after each stool; go on with breastfeeding and food. Throw the rest away after 24 hours. Each group makes only half a litre: 3 level teaspoons of sugar and a quarter of a teaspoon of salt.\n\nStep 5: Danger signs. Cannot drink or suck, vomits everything, fits, very sleepy, fast or hard breathing, chest drawn in, fever in a baby under three months, blood in the stool, sunken eyes. To the hospital at once; keep the child warm and go on with sips if it can drink.\n\nStep 6: Safe home and warm heart. Babies sleep on the back, on a firm bed, under a treated net, without pillows. Small things, kerosene, medicines, knives and hot pots stay out of reach; buckets of water are emptied; no child stays alone near water or fire. Never shake a baby: this can injure the brain. Children also need speech, song, play and comfort. Pairs invent a safe game for a child of one year.\n\nBoard summary:\nFirst hour: breast, with colostrum. First 6 months: only breast milk. From 6 months: soft mixed food too; breast milk up to 2 years or longer.\nWeight: about twice at 5 months, three times at 1 year. 3.2 kg, 6.4 kg, 9.6 kg\nGrowth chart (Figure 1): a rising line is good; a flat line is a warning.\nVaccines: follow the card.\nSalt-sugar solution (Figure 2): 1 litre of clean water, 6 level teaspoons of sugar, half a level teaspoon of salt; new every 24 hours\nDanger signs: cannot drink, fits, very sleepy, hard breathing, blood in the stool, sunken eyes. Hospital at once.\nSafety: sleep on the back under a net; small and hot things out of reach; never shake a baby.",
+   "evaluation": "1. How long should a baby get only breast milk?\n2. Why should colostrum not be thrown away?\n3. What does a flat line on the growth chart mean?\n4. Write the recipe for 1 litre of salt-sugar solution.\n5. A baby weighed 3.0 kg at birth. About how heavy should it be at one year?\n6. Name four danger signs in a small child.\nAnswers:\n1. For the first six months.\n2. It is full of antibodies that protect the baby.\n3. The child does not gain weight; go to the clinic.\n4. 1 litre of clean water, 6 level teaspoons of sugar, half a level teaspoon of salt.\n5. 3.0 × 3 = 9.0 kg.\n6. Any four: cannot drink, vomits everything, fits, very sleepy, hard or fast breathing, fever in a very young baby, blood in the stool, sunken eyes.",
+   "conclusion": "Each group shows one step of the solution without words; the class says it. Look back at three years: every student names one skill from Physical and Health Education to be used for a whole life.",
+   "assignment": "1. Write a leaflet of six lines, \"The first year of a baby\", for young parents.\n2. Draw a growth line with these weights: month 0: 3.0 kg, 2: 4.8 kg, 4: 6.2 kg, 6: 7.2 kg, 8: 7.9 kg, 10: 8.5 kg, 12: 9.0 kg. Is it rising all the time?\n3. Look round your home from the height of a child of one year. List five dangers and how to remove them.\nAnswers:\n2. Yes, every weight is higher than the one before.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Growth chart of two children",
+     "alt": "Weight in kg against age in months. Line A rises from 3.2 kg to 9.6 kg at 12 months. Line B rises to 6.8 kg at 6 months and is still at 6.8 kg at 8 months: it is flat."
+    },
+    {
+     "n": 2,
+     "title": "Salt-sugar solution",
+     "alt": "A jug with 1 litre of clean, boiled and cooled water, six level teaspoons of sugar and one teaspoon that is only half full of salt."
+    }
+   ],
+   "care": "Read this first: measure the salt yourself; too much is dangerous for a baby. A student may have lost a little brother or sister, or already care for a child. Speak kindly and blame no family."
+  }
+ ]
+}
