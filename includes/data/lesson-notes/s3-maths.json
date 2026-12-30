@@ -1,0 +1,803 @@
+{
+ "level": "SS 3",
+ "subject": "Mathematics",
+ "names": [
+  "Mathematics",
+  "General Mathematics",
+  "Maths",
+  "Math"
+ ],
+ "notes": [
+  {
+   "id": "s3-maths-1-01",
+   "term": 1,
+   "week": 1,
+   "topic": "Surds",
+   "subtopic": "Rational and irrational numbers; simplifying, adding and multiplying surds",
+   "minutes": 80,
+   "covers": [
+    "Surds"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. tell a surd from a rational number\n2. write a surd in its simplest form\n3. add and subtract like surds\n4. multiply surds and expand brackets with surds",
+   "materials": "Squared paper, scissors, chalkboard",
+   "previous_knowledge": "Students know square roots, the laws of indices and the expansion of brackets.",
+   "introduction": "Write √9, √10, √16 and √0.25 and ask for exact values. Three are easy: 3, 4 and 0.5. For √10 somebody says 3.16. \"Square it.\" (9.9856.) Somebody else offers 3.1623. \"Square it again.\" It never becomes exactly 10. \"There is only one exact way to write this number: √10. We shall learn to calculate with it as it stands.\"",
+   "presentation": "Step 1: What is a surd? A rational number can be written as a fraction of whole numbers: 0.5, 7, 0.333... An irrational number cannot; its decimals never end and never repeat. A surd is a root that is irrational: √2, √10, ³√5. √49 is not a surd, because it is 7.\nQuick sorting by hands up: √20, √25, √(4/9), √8. (Surd, not, not, surd.)\n\nStep 2: The rules. For positive a and b:\n√a × √b = √(ab) and √a ÷ √b = √(a/b)\nDraw Figure 1: a square of area 8 is made of four squares of area 2. Its side is √8 and also √2 + √2, so √8 = 2√2.\nBut √(a + b) is not √a + √b. Test: √(9 + 16) = 5, while 3 + 4 = 7. This is the most common mistake with surds.\n\nStep 3: Simplest form. Take out the largest square factor.\n√72 = √(36 × 2) = 6√2\n√75 = √(25 × 3) = 5√3\n4√27 = 4 × 3√3 = 12√3\nBackwards: 5√3 = √(25 × 3) = √75\nAsk what happens if a student starts with 72 = 9 × 8. (3√8 is right but not simplest; go on to 3 × 2√2.)\nEnd of the first period.\n\nStep 4: Adding and subtracting. Only like surds can be joined, as 5x + 3x = 8x.\nExample 1: √50 + √18 − √8\n= 5√2 + 3√2 − 2√2\n= 6√2\n√2 + √3 stays as it is.\n\nStep 5: Multiplying. Example 2: √12 × √15 = √180 = √(36 × 5) = 6√5\nExample 3: 2√3 × 5√6 = 10√18 = 10 × 3√2 = 30√2\nExample 4: (3 + √2)(4 − √2)\n= 12 − 3√2 + 4√2 − 2\n= 10 + √2\nExample 5: (√5 − 2)² = 5 − 4√5 + 4 = 9 − 4√5\nCommon mistake: (√5 − 2)² = 5 − 4.\n\nStep 6: Practice with a check. Pairs simplify √45 + √20 and (√7 + 1)(√7 − 1), then test with 2.236 for √5. (5√5 = 11.18 and 6.71 + 4.47 = 11.18; the product is 6, a rational number. We need this next time.)\n\nBoard summary:\nRational: can be written as a fraction. Surd: a root that is irrational, for example √2.\n√a × √b = √(ab); √a ÷ √b = √(a/b)\n√(a + b) is NOT √a + √b.\nSimplest form: take out the largest square factor. √72 = √(36 × 2) = 6√2\nLike surds are added like x-terms: √50 + √18 − √8 = 5√2 + 3√2 − 2√2 = 6√2\n√12 × √15 = √180 = 6√5\n(3 + √2)(4 − √2) = 12 + √2 − 2 = 10 + √2\n(√5 − 2)² = 9 − 4√5\n(√7 + 1)(√7 − 1) = 7 − 1 = 6",
+   "evaluation": "1. Which of these are surds: √36, √15, √(1/4), √50?\n2. Simplify √98.\n3. Write 3√5 as the root of one number.\n4. Simplify √48 − √12 + √3.\n5. Simplify √6 × √10.\n6. Expand and simplify (2 + √3)(5 − √3).\n7. Expand (√2 + 3)².\nAnswers:\n1. √15 and √50\n2. 7√2\n3. √45\n4. 4√3 − 2√3 + √3 = 3√3\n5. √60 = 2√15\n6. 10 − 2√3 + 5√3 − 3 = 7 + 3√3\n7. 11 + 6√2",
+   "conclusion": "Let students finish: \"I can add surds only if ...\", \"A surd is in its simplest form when ...\".",
+   "assignment": "1. Simplify (a) √200 (b) 2√45 (c) √108 − √27.\n2. A rectangle is √18 cm long and √8 cm wide. Find its area and its perimeter in simplest form.\n3. Expand and simplify (a) (√3 + √2)² (b) (2√5 − 1)(√5 + 3).\n4. Which is greater, 4√3 or 5√2? Decide without decimals.\nAnswers:\n1. (a) 10√2 (b) 6√5 (c) 6√3 − 3√3 = 3√3\n2. √144 = 12 cm²; 2(3√2 + 2√2) = 10√2 cm\n3. (a) 5 + 2√6 (b) 10 + 6√5 − √5 − 3 = 7 + 5√5\n4. 4√3 = √48 and 5√2 = √50, so 5√2 is greater",
+   "figures": [
+    {
+     "n": 1,
+     "title": "√8 = 2√2",
+     "alt": "A square of area 8 made of four squares of area 2. Each small side is √2, the side of the whole square is √8 = 2√2."
+    }
+   ]
+  },
+  {
+   "id": "s3-maths-1-02",
+   "term": 1,
+   "week": 2,
+   "topic": "Surds",
+   "subtopic": "Rationalising the denominator; equal surds, equations and exact lengths",
+   "minutes": 80,
+   "covers": [
+    "Surds"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. rationalise a denominator with one term\n2. rationalise a denominator with two terms by using the conjugate\n3. find a and b when a + b√n is given\n4. solve simple equations with roots and give exact lengths in triangles",
+   "materials": "Chalkboard, ruler and compasses for an equilateral triangle",
+   "previous_knowledge": "Students can simplify, add and multiply surds and know the exact ratios of 30°, 45° and 60°.",
+   "introduction": "\"Without a calculator: what is 1 ÷ 1.4142? And what is 1.4142 ÷ 2?\" The second one is easy (0.7071), the first is long division with many figures. \"Both are the same number, 1/√2 and √2/2. Today we move the root out of the denominator, so that hard divisions become easy ones.\"",
+   "presentation": "Step 1: One term below. Multiply numerator and denominator by the same root; the value does not change.\nExample 1: 6/√3 = 6√3/(√3 × √3) = 6√3/3 = 2√3\nExample 2: 5/(2√5) = 5√5/(2 × 5) = √5/2 (multiply only by √5, not by 2√5)\nExample 3: √(2/3) = √2/√3 = √6/3\n\nStep 2: Two terms below. Remember (√7 + 1)(√7 − 1) = 6. The expressions 3 − √5 and 3 + √5 are conjugates; their product has no root: 9 − 5 = 4.\nExample 4: 4/(3 − √5)\n= 4(3 + √5)/[(3 − √5)(3 + √5)]\n= 4(3 + √5)/4\n= 3 + √5\nExample 5: (√3 + 1)/(√3 − 1)\n= (√3 + 1)²/[(√3 − 1)(√3 + 1)]\n= (3 + 2√3 + 1)/(3 − 1)\n= (4 + 2√3)/2 = 2 + √3\nCommon mistake: multiplying by √3 only; then a root remains in the denominator.\nEnd of the first period.\n\nStep 3: Comparing. If a + b√2 = c + d√2 with rational a, b, c, d, then a = c and b = d.\nExample 6: write (3 + √2)/(1 + √2) in the form a + b√2.\n= (3 + √2)(√2 − 1)/[(√2 + 1)(√2 − 1)]\n= (3√2 − 3 + 2 − √2)/1\n= −1 + 2√2, so a = −1 and b = 2\n\nStep 4: Equations with roots. Keep the root alone, square both sides and test the results.\nExample 7: √(x + 5) = x − 1\nx + 5 = x² − 2x + 1\nx² − 3x − 4 = 0\n(x − 4)(x + 1) = 0\nx = 4: √9 = 3 and 4 − 1 = 3, correct\nx = −1: √4 = 2 but −1 − 1 = −2, wrong\nThe solution is x = 4. Squaring can bring in a false root; the test is part of the answer.\n\nStep 5: Exact lengths. Draw Figure 1, an equilateral triangle of side 4 cm.\nh² = 4² − 2² = 12, h = √12 = 2√3 cm\nArea = 1/2 × 4 × 2√3 = 4√3 cm²\nExample 8: from a point 20 m from a wall the angle of elevation of its top is 30°. The height is 20 × tan 30° = 20/√3 = 20√3/3 m. Ask for a rough value (20 × 1.732 ÷ 3 = 11.5 m).\n\nStep 6: Groups work: rationalise 10/√5, 2/(√3 + 1) and find the height of an equilateral triangle of side 6 cm. (2√5, √3 − 1, 3√3 cm)\n\nBoard summary:\nTo rationalise = to remove the root from the denominator without changing the value.\n6/√3 = 6√3/3 = 2√3\nConjugates: a + √b and a − √b; their product a² − b has no root.\n4/(3 − √5) = 4(3 + √5)/(9 − 5) = 3 + √5\n(√3 + 1)/(√3 − 1) = 2 + √3\nIf a + b√2 = c + d√2, then a = c and b = d (rational numbers).\nRoot equation: isolate the root, square, solve, TEST.\n√(x + 5) = x − 1: x² − 3x − 4 = 0, x = 4 (reject −1)\nEquilateral triangle, side 4: height 2√3, area 4√3",
+   "evaluation": "1. Rationalise 12/√6.\n2. Rationalise 3/(4√3).\n3. Write the conjugate of 5 − √2 and the product of both.\n4. Rationalise 6/(√7 − 2).\n5. Write (1 + √5)/(3 − √5) in the form a + b√5.\n6. Solve √(2x + 3) = x.\nAnswers:\n1. 12√6/6 = 2√6\n2. 3√3/12 = √3/4\n3. 5 + √2; 25 − 2 = 23\n4. 6(√7 + 2)/3 = 4 + 2√7\n5. (1 + √5)(3 + √5)/4 = (8 + 4√5)/4 = 2 + √5\n6. x² − 2x − 3 = 0; x = 3 (x = −1 fails the test)",
+   "conclusion": "Go back to 1 ÷ 1.4142. Ask: \"Which form would you like to calculate by hand, and why do we still accept both as correct?\"",
+   "assignment": "1. Rationalise (a) 15/√5 (b) √2/(√6 − √2).\n2. Simplify 1/(√2 + 1) + 1/(√2 − 1).\n3. Find p and q if (4 + √3)/(2 − √3) = p + q√3.\n4. The diagonal of a square is 10 cm. Find its side in the form a√2 and its area.\n5. Solve √(x + 7) = x + 1.\nAnswers:\n1. (a) 3√5 (b) √2(√6 + √2)/4 = (2√3 + 2)/4 = (√3 + 1)/2\n2. (√2 − 1) + (√2 + 1) = 2√2\n3. (4 + √3)(2 + √3)/1 = 11 + 6√3; p = 11, q = 6\n4. s = 10/√2 = 5√2 cm; area 50 cm²\n5. x² + x − 6 = 0; x = 2 (x = −3 fails)",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Equilateral triangle with side 4 cm",
+     "alt": "Triangle ABC with all sides 4 cm. The height from C cuts AB into two parts of 2 cm; its length is 2√3 cm."
+    }
+   ]
+  },
+  {
+   "id": "s3-maths-1-03",
+   "term": 1,
+   "week": 3,
+   "topic": "Logarithms",
+   "subtopic": "The laws of logarithms",
+   "minutes": 80,
+   "covers": [
+    "Logarithm"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. prove the three laws of logarithms from the laws of indices\n2. simplify and evaluate expressions without tables\n3. express a logarithm in terms of given logarithms\n4. avoid the usual wrong rules",
+   "materials": "Chalkboard, cards with correct and wrong statements about logarithms",
+   "previous_knowledge": "Students can change between index form and logarithm form and have calculated with four-figure tables in SS 1 and SS 2.",
+   "introduction": "Dictate: 2⁵ = 32, 2³ = 8, 2⁸ = 256. \"What are the three logarithms to base 2?\" (5, 3, 8.) \"32 × 8 = 256 and 5 + 3 = 8. For two years you have added logarithms when you multiplied. Today you shall find out why this was allowed.\"",
+   "presentation": "Step 1: The product law. Let logₐ M = x and logₐ N = y. Then M = aˣ and N = aʸ.\nMN = aˣ × aʸ = aˣ⁺ʸ\nIn logarithm form: logₐ (MN) = x + y\nSo logₐ (MN) = logₐ M + logₐ N\n\nStep 2: The other two laws. Students try the same way for M ÷ N and for Mⁿ:\nM/N = aˣ⁻ʸ, so logₐ (M/N) = logₐ M − logₐ N\nMⁿ = (aˣ)ⁿ = aⁿˣ, so logₐ Mⁿ = n logₐ M\nRemember also: logₐ a = 1, logₐ 1 = 0, and logₐ (1/N) = −logₐ N.\n\nStep 3: Evaluating without tables.\nExample 1: log₂ 48 − log₂ 3 = log₂ (48/3) = log₂ 16 = 4\nExample 2: log 8 + 2 log 5 − log 2\n= log 8 + log 25 − log 2 (first bring in the power)\n= log (8 × 25 ÷ 2)\n= log 100 = 2\nExample 3: log 27/log 9 = 3 log 3/(2 log 3) = 3/2\nCommon mistake in example 3: writing log (27/9) = log 3. A quotient of two logarithms is not the logarithm of a quotient.\nEnd of the first period.\n\nStep 4: Using given values. log 2 = 0.3010 and log 3 = 0.4771.\nlog 12 = log (2² × 3) = 2 × 0.3010 + 0.4771 = 1.0791\nlog 5 = log (10/2) = 1 − 0.3010 = 0.6990\nlog 45 = log (3² × 5) = 0.9542 + 0.6990 = 1.6532\nlog 0.6 = log (6/10) = 0.3010 + 0.4771 − 1 = −0.2219, in table form 1̄.7781\nAsk: \"From log 2 and log 3 alone, can we find log 7?\" (No, 7 cannot be built from 2, 3 and 10.)\n\nStep 5: Expanding and joining. Example 4: log (x²y/z) = 2 log x + log y − log z\nExample 5: write as one logarithm: 3 log a − 1/2 log b = log (a³/√b)\n\nStep 6: True or false game. Show the cards; students stand for \"true\" and sit for \"false\" and give a reason.\nlog (a + b) = log a + log b (false; try a = b = 1)\nlog 6 = log 2 + log 3 (true)\nlog a² = (log a)² (false)\nlog 20 = 2 log 10 (false; log 20 = 1 + log 2)\n\nBoard summary:\nlogₐ (MN) = logₐ M + logₐ N\nlogₐ (M/N) = logₐ M − logₐ N\nlogₐ Mⁿ = n logₐ M\nlogₐ a = 1; logₐ 1 = 0\nProof of the first: M = aˣ, N = aʸ, MN = aˣ⁺ʸ\nlog₂ 48 − log₂ 3 = log₂ 16 = 4\nlog 8 + 2 log 5 − log 2 = log 100 = 2\nlog 27/log 9 = 3 log 3/(2 log 3) = 3/2\nlog 12 = 2 log 2 + log 3 = 1.0791; log 5 = 1 − log 2 = 0.6990\nThere is no law for log (a + b).",
+   "evaluation": "1. Evaluate log₆ 4 + log₆ 9.\n2. Evaluate log 50 + log 20.\n3. Evaluate log₃ 54 − log₃ 2.\n4. Simplify log 32/log 8.\n5. Given log 2 = 0.3010 and log 3 = 0.4771, find log 18.\n6. Write 2 log x + log y as one logarithm.\nAnswers:\n1. log₆ 36 = 2\n2. log 1,000 = 3\n3. log₃ 27 = 3\n4. 5 log 2/(3 log 2) = 5/3\n5. 0.3010 + 2 × 0.4771 = 1.2552\n6. log (x²y)",
+   "conclusion": "Let one student give the reason for the product law in a single sentence. (Logarithms are indices, and indices are added when powers are multiplied.)",
+   "assignment": "1. Evaluate (a) log₅ 75 − log₅ 3 (b) 2 log 4 + log 25 − 2 log 2.\n2. Given log 2 = 0.3010 and log 7 = 0.8451, find (a) log 28 (b) log 3.5 (c) log 70.\n3. Simplify (log √8)/(log 8).\n4. If log x = m and log y = n, write log (100x³/y) in terms of m and n.\nAnswers:\n1. (a) log₅ 25 = 2 (b) log (16 × 25 ÷ 4) = log 100 = 2\n2. (a) 0.6020 + 0.8451 = 1.4471 (b) 0.8451 − 0.3010 = 0.5441 (c) 1.8451\n3. 1/2\n4. 2 + 3m − n"
+  },
+  {
+   "id": "s3-maths-1-04",
+   "term": 1,
+   "week": 4,
+   "topic": "Logarithms",
+   "subtopic": "Index and logarithm equations; change of base; growth problems",
+   "minutes": 80,
+   "covers": [
+    "Logarithm"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. solve index equations with equal bases and with logarithms\n2. solve logarithm equations and test the results\n3. change the base of a logarithm\n4. use logarithms to find how long a growth takes",
+   "materials": "Four-figure tables or calculators, graph paper",
+   "previous_knowledge": "Students know the laws of indices and of logarithms and quadratic equations.",
+   "introduction": "Tell a story: \"A pond has one water lily leaf. Every week the number of leaves doubles: 2, 4, 8, ... The owner wants to know when there will be 1,000 leaves.\" Let students count weeks on their fingers (512 after 9 weeks, 1,024 after 10). \"And if it grew by 10% each week? Fingers will not help us. We need to bring the unknown down from the index.\"",
+   "presentation": "Step 1: Equal bases. If the bases are equal, the indices are equal.\nExample 1: 5²ˣ⁻¹ = 125 = 5³, so 2x − 1 = 3, x = 2\nExample 2: 8ˣ = 4ˣ⁺¹: 2³ˣ = 2²ˣ⁺², 3x = 2x + 2, x = 2\nCommon mistake: \"cancelling\" 8 and 4. Write both with the base 2 first.\n\nStep 2: Hidden quadratic. Example 3: 2²ˣ − 5 × 2ˣ + 4 = 0. Let y = 2ˣ; then 2²ˣ = y².\ny² − 5y + 4 = 0\n(y − 1)(y − 4) = 0\n2ˣ = 1 gives x = 0; 2ˣ = 4 gives x = 2\n\nStep 3: Bases that do not fit. Take logarithms on both sides.\nExample 4: 3ˣ = 20\nx log 3 = log 20\nx = log 20/log 3 = 1.3010/0.4771 = 2.727\nCheck: 3² = 9 and 3³ = 27, so x lies between 2 and 3. Warn once more: 1.3010 ÷ 0.4771 is a division, not a subtraction.\nEnd of the first period.\n\nStep 4: Change of base. Look at example 4 again: x = log₃ 20 = log 20/log 3. In general\nlogₐ N = log N/log a, with any common base on the right side.\nlog₈ 32 = log₂ 32/log₂ 8 = 5/3\nWhen base and number change places, the logarithm becomes its reciprocal: log₃ 9 = 2 and log₉ 3 = 1/2.\nFigure 1 shows y = 2ˣ and y = log₂ x. Each is the mirror image of the other in the line y = x: what one does, the other undoes. The curve of log₂ x exists only for x greater than 0.\n\nStep 5: Logarithm equations. Example 5: log₂ x + log₂ (x − 2) = 3\nlog₂ [x(x − 2)] = 3\nx² − 2x = 2³ = 8\nx² − 2x − 8 = 0\n(x − 4)(x + 2) = 0\nx = 4 (x = −2 must be rejected: no logarithm of a negative number)\n\nStep 6: Growth. Example 6: a sum of money grows by 10% every year. After how many years has it doubled?\n1.1ⁿ = 2\nn = log 2/log 1.1 = 0.3010/0.0414 = 7.27\nIt has more than doubled after 8 full years. The lily of the introduction: 1.1ⁿ = 1,000 gives n = 3/0.0414 = 72.5 weeks. Compare with 10 weeks when it doubles.\n\nBoard summary:\nEqual bases: aˣ = aʸ gives x = y. 5²ˣ⁻¹ = 5³: x = 2\nHidden quadratic: put y = 2ˣ.\nDifferent bases: take logarithms. 3ˣ = 20: x = log 20 ÷ log 3 = 2.727\nChange of base: logₐ N = log N/log a\nlog₈ 32 = 5/3\nLogarithm equation: join to one logarithm, change to index form, solve, test.\nlog₂ x + log₂ (x − 2) = 3: x² − 2x − 8 = 0, x = 4\nA logarithm exists only for positive numbers.\nGrowth: 1.1ⁿ = 2, n = 0.3010/0.0414 = 7.27, so 8 full years",
+   "evaluation": "1. Solve 3ˣ⁺¹ = 81.\n2. Solve 9ˣ = 27.\n3. Solve 2ˣ = 7, to 2 decimal places.\n4. Find log₄ 32 without tables.\n5. Solve log₃ (2x + 1) = 2.\n6. Solve log x + log (x − 3) = 1.\nAnswers:\n1. x + 1 = 4, x = 3\n2. 2x = 3, x = 3/2\n3. 0.8451/0.3010 = 2.81\n4. 5/2\n5. 2x + 1 = 9, x = 4\n6. x² − 3x − 10 = 0, x = 5 (reject −2)",
+   "conclusion": "Ask: \"Name the three signs that tell you which way to go.\" (Can both sides have the same base? Is there a square of the same power? If neither, take logarithms.)",
+   "assignment": "1. Solve 3²ˣ − 10 × 3ˣ + 9 = 0.\n2. Solve 4ˣ = 50, to 2 decimal places.\n3. Solve log₂ (x + 6) − log₂ x = 2.\n4. The number of bacteria in a dish grows by 8% every hour. After how many hours has it trebled? (log 3 = 0.4771, log 1.08 = 0.0334)\nAnswers:\n1. y = 3ˣ: (y − 1)(y − 9) = 0; x = 0 or 2\n2. 1.6990/0.6021 = 2.82\n3. (x + 6)/x = 4, x = 2\n4. 0.4771/0.0334 = 14.3 hours",
+   "figures": [
+    {
+     "n": 1,
+     "title": "y = 2ˣ and y = log₂ x",
+     "alt": "Two rising curves that are mirror images in the broken line y = x. The points (0, 1), (1, 2) and (2, 4) of the first curve match (1, 0), (2, 1) and (4, 2) of the second."
+    }
+   ]
+  },
+  {
+   "id": "s3-maths-1-05",
+   "term": 1,
+   "week": 5,
+   "topic": "Matrices",
+   "subtopic": "Meaning and order; addition, scalar multiplication and matrix multiplication",
+   "minutes": 80,
+   "covers": [
+    "Matrices and determinants"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. state the order of a matrix and name its elements\n2. add and subtract matrices and multiply a matrix by a number\n3. multiply two matrices row by column\n4. use matrices for tables from daily life",
+   "materials": "Chalkboard, a sales table on cardboard",
+   "previous_knowledge": "Students can calculate with directed numbers and read tables.",
+   "introduction": "Hang up a table: two shops, Ejule and Garko, sell bread, milk and eggs. Ejule: 20, 15, 30. Garko: 25, 10, 40. \"If I rub out the names and keep only the numbers in their places, we still know what each number means. Such a block of numbers is called a matrix. Banks, telephones and computer pictures are full of them.\"",
+   "presentation": "Step 1: Words. A matrix is a rectangle of numbers in rows and columns. In this note we type a matrix row by row: A = [2 1; 4 3] has the first row 2 1 and the second row 4 3. On the board write it in large brackets as in Figure 1.\nOrder = number of rows × number of columns. The sales table is 2 × 3. A is a square matrix of order 2 × 2.\nTwo matrices are equal if they have the same order and the same number in every place.\nSpecial ones: zero matrix [0 0; 0 0]; identity I = [1 0; 0 1].\n\nStep 2: Adding and subtracting. Same order only; place by place.\nB = [5 −2; 1 6]\nA + B = [2+5 1-2; 4+1 3+6] = [7 −1; 5 9]\nThe use: Monday's sales + Tuesday's sales.\n\nStep 3: Times a number. Every element is multiplied.\n3A = [6 3; 12 9]\nA − 2B = [2-10 1+4; 4-2 3-12] = [−8 5; 2 −9]\nCommon mistake: multiplying only the first row.\nEnd of the first period.\n\nStep 4: Matrix × matrix. Story: prices are bread ₦900, milk ₦400, eggs ₦150. Ejule takes\n20 × 900 + 15 × 400 + 30 × 150 = 18,000 + 6,000 + 4,500 = ₦28,500\nGarko: 25 × 900 + 10 × 400 + 40 × 150 = 22,500 + 4,000 + 6,000 = ₦32,500\nWe went along a row of the first matrix and down the column of prices. That is matrix multiplication: row × column.\n[20 15 30; 25 10 40] times the column [900; 400; 150] = [28,500; 32,500]\nOrder: (2 × 3) times (3 × 1) gives 2 × 1. The inner numbers must agree; the outer ones give the order of the product.\n\nStep 5: Two square matrices. Figure 2 shows how the element in row 1, column 1 of AB is found.\nAB = [2×5+1×1 2×(−2)+1×6; 4×5+3×1 4×(−2)+3×6] = [11 2; 23 10]\nNow turn them round:\nBA = [5×2-2×4 5×1-2×3; 1×2+6×4 1×1+6×3] = [2 −1; 26 19]\nAB is not equal to BA. With matrices the order of the factors matters.\nCommon mistake: multiplying place by place.\n\nStep 6: Pairs check that AI = A and IA = A, and find A² = A × A. ([8 5; 20 13]) They explain why [1 2 3] times A cannot be worked out (1 × 3 and 2 × 2; 3 is not 2).\n\nBoard summary:\nMatrix: rectangle of numbers. Order = rows × columns.\nA = [2 1; 4 3], B = [5 −2; 1 6] (first row; second row)\nAdd or subtract place by place, same order only: A + B = [7 −1; 5 9]\nNumber × matrix: every element: 3A = [6 3; 12 9]\nMatrix × matrix: row × column, then add.\n(m × n) times (n × p) gives m × p.\nAB = [11 2; 23 10]; BA = [2 −1; 26 19]; AB is not BA\nIdentity I = [1 0; 0 1]: AI = IA = A",
+   "evaluation": "P = [3 −1; 2 4] and Q = [1 5; 0 −2].\n1. State the order of the matrix [7 0 2; 1 4 9].\n2. Find P + Q.\n3. Find 2P − Q.\n4. Find PQ.\n5. Find QP.\n6. Find x and y if [x 3; 5 y] = [8 3; 5 −1].\nAnswers:\n1. 2 × 3\n2. [4 4; 2 2]\n3. [5 −7; 4 10]\n4. [3 17; 2 2]\n5. [13 19; −4 −8]\n6. x = 8, y = −1",
+   "conclusion": "Return to the sales table. Ask what the sum of the two numbers 28,500 and 32,500 means, and what a column of the first matrix tells the supplier of the shops.",
+   "assignment": "1. M = [4 1; −2 3]. Find M² and M² − 7M.\n2. Find a and b if [2 a; 1 3] times the column [4; 2] = [14; b].\n3. A canteen sells 30 plates of rice, 20 of beans and 45 drinks on Monday and 25, 30 and 50 on Tuesday. Rice costs ₦800, beans ₦600, a drink ₦300. Write two matrices and find the income of each day by multiplication.\n4. Find a pair of 2 × 2 matrices, not zero matrices, whose product is the zero matrix.\nAnswers:\n1. M² = [14 7; −14 7]; M² − 7M = [−14 0; 0 −14]\n2. 8 + 2a = 14, a = 3; b = 4 + 6 = 10\n3. [30 20 45; 25 30 50] times [800; 600; 300] = [49,500; 53,000]\n4. For example [1 0; 0 0] times [0 0; 0 1]",
+   "figures": [
+    {
+     "n": 1,
+     "title": "A matrix in large brackets",
+     "alt": "The matrix A with 2 and 1 in the first row, 4 and 3 in the second row. Rows run across, columns run down. Its order is 2 × 2."
+    },
+    {
+     "n": 2,
+     "title": "Row times column",
+     "alt": "Row 1 of A (2, 1) and column 1 of B (5, 1) are shaded. 2 × 5 + 1 × 1 = 11 is written in row 1, column 1 of AB."
+    }
+   ]
+  },
+  {
+   "id": "s3-maths-1-06",
+   "term": 1,
+   "week": 6,
+   "topic": "Matrices",
+   "subtopic": "Determinants, inverse and simultaneous equations",
+   "minutes": 80,
+   "covers": [
+    "Matrices and determinants"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. calculate the determinant of a 2 × 2 and of a 3 × 3 matrix\n2. recognise a singular matrix\n3. find the inverse of a 2 × 2 matrix and check it\n4. solve two simultaneous equations with matrices",
+   "materials": "Chalkboard, coloured chalk for the two diagonals",
+   "previous_knowledge": "Students can multiply matrices and solve simultaneous equations by elimination.",
+   "introduction": "Write 5x = 20 and ask how it is solved. \"Multiply by 1/5, the inverse of 5.\" Then write 2x + y = 7 and 4x + 3y = 17. \"I can pack these two equations into a single one: AX = B, with a matrix A. If only A had an inverse, one multiplication would finish the work.\"",
+   "presentation": "Step 1: Determinant of a 2 × 2 matrix. For A = [a b; c d] (first row a b, second row c d) the determinant is\ndet A = ad − bc (Figure 1, left)\nA = [2 1; 4 3]: det A = 2 × 3 − 1 × 4 = 2\n[3 −2; 5 4]: 12 − (−10) = 22\nIf det A = 0, the matrix is singular: [6 3; 4 2] has 12 − 12 = 0.\nCommon mistake: a sign lost when b or c is negative.\n\nStep 2: Inverse. A⁻¹ is the matrix with A⁻¹A = AA⁻¹ = I. For 2 × 2: exchange a and d, change the signs of b and c, and divide by the determinant:\nA⁻¹ = 1/(ad − bc) × [d −b; −c a]\nFor A = [2 1; 4 3]: A⁻¹ = 1/2 × [3 −1; −4 2]\nCheck: 1/2 × [3 −1; −4 2] times [2 1; 4 3] = 1/2 × [2 0; 0 2] = I\nA singular matrix has no inverse, because we cannot divide by 0.\nEnd of the first period.\n\nStep 3: Simultaneous equations. 2x + y = 7 and 4x + 3y = 17 mean\n[2 1; 4 3] times [x; y] = [7; 17]\nMultiply both sides from the left by A⁻¹:\n[x; y] = 1/2 × [3 −1; −4 2] times [7; 17]\n= 1/2 × [21-17; −28+34]\n= 1/2 × [4; 6] = [2; 3]\nx = 2, y = 3. Check: 4 + 3 = 7 and 8 + 9 = 17.\nIf the determinant is 0, the two lines are parallel or the same, and there is no single solution.\n\nStep 4: Determinant of a 3 × 3 matrix. Go along the first row with the signs + − +. For each element cover its row and its column and take the 2 × 2 determinant that is left (Figure 1, right).\nD = [1 2 3; 0 4 1; 2 −1 5]\ndet D = 1 × (4 × 5 − 1 × (−1)) − 2 × (0 × 5 − 1 × 2) + 3 × (0 × (−1) − 4 × 2)\n= 1 × 21 − 2 × (−2) + 3 × (−8)\n= 21 + 4 − 24 = 1\nCommon mistake: forgetting the minus sign in front of the second element.\n\nStep 5: Practice. Row A finds the inverse of [5 3; 3 2], row B solves 5x + 3y = 1 and 3x + 2y = 0 with it. (Inverse [2 −3; −3 5]; x = 2, y = −3.) Then all find k if [k 6; 2 4] is singular (4k − 12 = 0, k = 3).\n\nBoard summary:\nA = [a b; c d]: det A = ad − bc\ndet A = 0: singular, no inverse\nA⁻¹ = 1/(ad − bc) × [d −b; −c a]\n[2 1; 4 3]: det 2, inverse 1/2 × [3 −1; −4 2]\n2x + y = 7, 4x + 3y = 17: [x; y] = 1/2 × [3 −1; −4 2] times [7; 17] = [2; 3]\nThe inverse stands on the left of the column [7; 17].\n3 × 3: first row with the signs + − + times the small determinants\ndet [1 2 3; 0 4 1; 2 −1 5] = 21 + 4 − 24 = 1",
+   "evaluation": "1. Find the determinant of [7 2; 5 3].\n2. Find the determinant of [−1 4; −2 6].\n3. Is [8 4; 6 3] singular? Give a reason.\n4. Find the inverse of [4 1; 7 2].\n5. Solve 3x + 2y = 12 and x + 2y = 8 with matrices.\n6. Find the determinant of [2 0 1; 1 3 −1; 4 2 5].\nAnswers:\n1. 21 − 10 = 11\n2. −6 + 8 = 2\n3. Yes; 24 − 24 = 0\n4. det = 1; [2 −1; −7 4]\n5. det = 4; [x; y] = 1/4 × [2 −2; −1 3] times [12; 8] = 1/4 × [8; 12]; x = 2, y = 3\n6. 2 × (15 + 2) − 0 + 1 × (2 − 12) = 34 − 10 = 24",
+   "conclusion": "Compare the matrix method with elimination on the board. Which one is shorter for a single pair of equations? Which one is better if the right-hand sides change every day and A stays the same? (The inverse is calculated only once.)",
+   "assignment": "1. For which values of x is [x 3; 12 x] singular?\n2. Find the inverse of [3 −5; 2 −3] and check it by multiplication.\n3. Solve with matrices: 4x − 3y = 18 and 2x + 5y = −4.\n4. Three exercise books and two pens cost ₦1,900; five exercise books and four pens cost ₦3,300. Find the price of each with matrices.\nAnswers:\n1. x² − 36 = 0, x = 6 or −6\n2. det = −9 + 10 = 1; [−3 5; −2 3]\n3. det = 26; 1/26 × [5 3; −2 4] times [18; −4] = 1/26 × [78; −52]; x = 3, y = −2\n4. det = 2; 1/2 × [4 −2; −5 3] times [1,900; 3,300] = 1/2 × [1,000; 400]; book ₦500, pen ₦200",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Determinants",
+     "alt": "Left: a 2 × 2 matrix with the diagonal from a to d and the diagonal from b to c. Right: a 3 × 3 matrix. For the element 1 its row and column are struck out and the 2 × 2 block 4, 1, −1, 5 is left. The signs over the first row are plus, minus, plus."
+    }
+   ]
+  },
+  {
+   "id": "s3-maths-1-07",
+   "term": 1,
+   "week": 7,
+   "topic": "Arithmetic of Finance",
+   "subtopic": "Simple interest, compound interest and depreciation",
+   "minutes": 80,
+   "covers": [
+    "Arithmetic of finance"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. calculate simple and compound interest and compare them\n2. use the formula A = P(1 + r/100)ⁿ also for half-yearly payment of interest\n3. calculate the value of a thing after depreciation\n4. find the time a sum needs to grow to a given amount",
+   "materials": "Calculators or four-figure tables, chalkboard, graph paper",
+   "previous_knowledge": "Students can work with percentages, indices, logarithms and geometric progressions.",
+   "introduction": "\"Two banks offer you 10% a year for ₦100,000. Bank A pays the interest out each year. Bank B leaves it in the account. After 10 years, is there a difference?\" Let students vote. (Bank A: ₦100,000 of interest in all; Bank B: about ₦159,000.) \"Interest on interest is quiet, but strong: for you when you save, against you when you borrow.\"",
+   "presentation": "Step 1: Simple interest. It is always calculated on the first sum, the principal P.\nI = PRT/100, amount A = P + I\nExample 1: P = ₦200,000, R = 10% a year, T = 3 years.\nI = 200,000 × 10 × 3/100 = ₦60,000, A = ₦260,000\n\nStep 2: Compound interest. At the end of each year the interest joins the principal.\nYear 1: 200,000 + 20,000 = 220,000\nYear 2: 220,000 + 22,000 = 242,000\nYear 3: 242,000 + 24,200 = 266,200\nCompound interest = 266,200 − 200,000 = ₦66,200, that is ₦6,200 more than simple interest.\nEach year we multiply by 1.1; it is a G.P. So\nA = P(1 + r/100)ⁿ = 200,000 × 1.1³ = ₦266,200\nDraw Figure 1: the straight line of simple and the rising curve of compound interest.\nCommon mistake: adding 10% of the FIRST sum each year and calling it compound interest.\n\nStep 3: Interest paid more than once a year. 8% a year paid half-yearly means 4% every half-year. For 2 years there are 4 periods.\n₦50,000 grows to 50,000 × 1.04⁴ = 50,000 × 1.16986 = ₦58,493\nEnd of the first period.\n\nStep 4: Depreciation. Machines and cars lose value. If the value falls by r% each year: V = P(1 − r/100)ⁿ\nExample 2: a car bought for ₦4,000,000 loses 15% of its value every year. After 2 years:\n4,000,000 × 0.85² = 4,000,000 × 0.7225 = ₦2,890,000\nIt has not lost 30%, because the second 15% is taken from the smaller value. (Inflation is calculated like compound interest: if prices rise by 20% a year, a bag that costs ₦50,000 costs 50,000 × 1.2² = ₦72,000 after 2 years.)\n\nStep 5: Finding the time. Example 3: in how many years will ₦150,000 become ₦240,000 at 12% compound interest?\n1.12ⁿ = 240,000/150,000 = 1.6\nn = log 1.6/log 1.12 = 0.2041/0.0492 = 4.15\nAfter 4 years it is not yet enough, so 5 full years are needed.\n\nStep 6: Talk about borrowing. A lender asks for \"only 10% a month\". On ₦20,000 for 12 months with compound interest: 20,000 × 1.1¹² = 20,000 × 3.138, about ₦62,800, more than three times the loan. Advice: always ask for the rate per YEAR, for all fees and for the total to be repaid, and get it in writing.\n\nBoard summary:\nSimple interest: I = PRT/100, always on the first principal\nCompound interest: A = P(1 + r/100)ⁿ; interest = A − P\n₦200,000 at 10% for 3 years: simple ₦60,000; compound 200,000 × 1.1³ − 200,000 = ₦66,200\nHalf-yearly: half of the rate, twice the number of periods\nDepreciation: V = P(1 − r/100)ⁿ\n₦4,000,000, 15% a year, 2 years: 4,000,000 × 0.85² = ₦2,890,000\nTime: n = log (A/P) ÷ log (1 + r/100)\n1.12ⁿ = 1.6: n = 4.15, so 5 full years",
+   "evaluation": "1. Find the simple interest on ₦80,000 for 3 years at 5% a year.\n2. Find the compound interest on the same sum, time and rate.\n3. A refrigerator costs ₦300,000 and loses 10% of its value every year. Find its value after 3 years.\n4. ₦60,000 is invested at 6% a year, compounded half-yearly, for 1 year. Find the amount.\n5. At what rate of simple interest does ₦40,000 earn ₦12,000 in 4 years?\n6. After how many full years does a sum double at 20% compound interest? (log 2 = 0.3010, log 1.2 = 0.0792)\nAnswers:\n1. ₦12,000\n2. 80,000 × 1.05³ = 92,610; ₦12,610\n3. 300,000 × 0.9³ = ₦218,700\n4. 60,000 × 1.03² = ₦63,654\n5. R = 100 × 12,000/(40,000 × 4) = 7.5%\n6. 0.3010/0.0792 = 3.8, so 4 years",
+   "conclusion": "Let the class write one rule for savers and one rule for borrowers in their own words.",
+   "assignment": "1. A machine is bought for ₦1,200,000 and depreciates at 20% a year. Find its value after 4 years.\n2. The difference between compound and simple interest on a sum for 2 years at 10% is ₦500. Find the sum.\n3. ₦250,000 grows to ₦302,500 in 2 years at compound interest. Find the rate.\n4. The population of a town is 48,000 and grows by 3% a year. Find it after 5 years, to the nearest hundred.\nAnswers:\n1. 1,200,000 × 0.8⁴ = ₦491,520\n2. 0.21P − 0.20P = 0.01P = 500, P = ₦50,000\n3. (1 + r/100)² = 1.21, 1 + r/100 = 1.1, r = 10%\n4. 48,000 × 1.03⁵ = 55,645, about 55,600",
+   "figures": [
+    {
+     "n": 1,
+     "title": "₦100,000 at 10% for 10 years",
+     "alt": "A straight broken line rises to 200,000 naira after 10 years (simple interest). A curve rises more and more steeply to 259,374 naira (compound interest). The money axis begins at 100,000."
+    }
+   ],
+   "care": "Read this first: Use the invented amounts of the note only. Ask nobody what his or her family earns, saves or owes."
+  },
+  {
+   "id": "s3-maths-1-08",
+   "term": 1,
+   "week": 8,
+   "topic": "Arithmetic of Finance",
+   "subtopic": "Annuities and the repayment of loans (amortisation)",
+   "minutes": 80,
+   "covers": [
+    "Arithmetic of finance"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. explain an annuity and draw its time line\n2. calculate the amount of an annuity and its present value\n3. calculate the equal yearly payment that repays a loan\n4. complete a repayment table",
+   "materials": "Calculators or tables, chalkboard, a loan card (example made by the teacher)",
+   "previous_knowledge": "Students know compound interest and the sum of a G.P.",
+   "introduction": "\"Aunty Kemi puts ₦50,000 into a savings scheme at the end of every year for 4 years at 10%. Do all four payments earn the same interest?\" (No: the first one works for 3 years, the last one not at all.) \"What is in the account after the last payment: more or less than ₦200,000?\"",
+   "presentation": "Step 1: Annuity. Equal payments at equal intervals form an annuity: rent, school fees savings, loan repayments, a pension. Draw the time line of Figure 1 with the payments at the ENDS of the years.\n\nStep 2: Amount of an annuity. Let every payment grow to the end of year 4:\n1st: 50,000 × 1.1³ = 66,550\n2nd: 50,000 × 1.1² = 60,500\n3rd: 50,000 × 1.1 = 55,000\n4th: 50,000\nTotal = ₦232,050\nThis is a G.P. with first term R (the payment) and ratio 1 + i, where i is the rate as a decimal:\nS = R[(1 + i)ⁿ − 1]/i\nS = 50,000 × (1.4641 − 1)/0.1 = 50,000 × 4.641 = ₦232,050\n\nStep 3: Present value. How much must one put down TODAY to have the same? Divide by 1.1 for every year:\nPV = S/(1 + i)ⁿ, or PV = R[1 − (1 + i)⁻ⁿ]/i\nHere PV = 232,050/1.4641 = ₦158,493\nIn words: at 10% a single ₦158,493 today is worth the same as four yearly payments of ₦50,000.\nCommon mistake: using 4 years of interest for the last payment.\nEnd of the first period.\n\nStep 4: Repaying a loan. A loan L repaid by n equal payments R is an annuity whose present value is L:\nR = L × i/[1 − (1 + i)⁻ⁿ]\nExample: a carpenter borrows ₦331,000 at 10% a year and repays it in 3 equal yearly payments.\n1.1⁻³ = 1/1.331 = 0.751315\nR = 331,000 × 0.1/(1 − 0.751315) = 33,100/0.248685 = ₦133,100\n\nStep 5: Repayment table (amortisation). Fill Figure 2 line by line with the class.\nYear 1: interest 10% of 331,000 = 33,100; the rest, 133,100 − 33,100 = 100,000, reduces the debt to 231,000\nYear 2: interest 23,100; 110,000 off the debt; 121,000 left\nYear 3: interest 12,100; 121,000 off the debt; 0 left\nAsk: \"What happens to the interest part, and what to the other part?\" (Interest falls, repayment grows, the sum stays 133,100.)\nTotal paid = 3 × 133,100 = ₦399,300; interest in all = 399,300 − 331,000 = ₦68,300\n\nStep 6: Before you sign. Students write three questions a borrower should ask: the rate per year, the total to be repaid, what happens when one payment is late.\n\nBoard summary:\nAnnuity: equal payments at equal intervals, here at the end of every year\ni = rate as a decimal, n = number of payments, R = payment\nAmount: S = R[(1 + i)ⁿ − 1]/i\n₦50,000 a year, 4 years, 10%: S = 50,000 × 4.641 = ₦232,050\nPresent value: PV = S/(1 + i)ⁿ = ₦158,493\nLoan: R = L × i/[1 − (1 + i)⁻ⁿ]\n₦331,000 at 10% in 3 payments: R = ₦133,100\nTable: interest = rate × debt; repayment = R − interest; new debt = old debt − repayment\nTotal interest = ₦68,300",
+   "evaluation": "1. What is an annuity? Give one example.\n2. Find the amount of 3 yearly payments of ₦10,000 at 10%, made at the end of each year.\n3. Find the present value of the annuity in question 2, to the nearest naira.\n4. A debt is ₦500,000 at 12% a year. The yearly payment is ₦180,000. How much of the first payment is interest and how much reduces the debt?\n5. What is the debt after the first payment in question 4, and how much interest is due in the second year?\n6. Why does the interest part become smaller every year?\nAnswers:\n1. Equal payments at equal intervals, for example yearly rent\n2. 12,100 + 11,000 + 10,000 = ₦33,100\n3. 33,100/1.331 = ₦24,869\n4. Interest ₦60,000; ₦120,000 reduces the debt\n5. ₦380,000; ₦45,600\n6. It is calculated on the debt that is left, and this falls.",
+   "conclusion": "Point to the time line. A student explains with it why the first payment is multiplied by 1.1³ and not by 1.1⁴.",
+   "assignment": "1. A trader saves ₦20,000 at the end of every year for 6 years at 5%. Find the amount. (1.05⁶ = 1.3401)\n2. A loan of ₦210,000 at 10% is repaid in 2 equal yearly payments. Find the payment and make the repayment table.\n3. A cooperative wants to have ₦662,000 after 3 years. What equal sum must it pay in at the end of each year at 10%?\n4. Ask an adult which regular payments the family makes. Write three of them with their interval. (No amounts are needed.)\nAnswers:\n1. 20,000 × 0.3401/0.05 = ₦136,040\n2. R = 210,000 × 0.1/(1 − 1/1.21) = 21,000/0.173554 = ₦121,000; year 1: interest 21,000, repayment 100,000, debt 110,000; year 2: interest 11,000, repayment 110,000, debt 0\n3. S = R × 3.31, R = 662,000/3.31 = ₦200,000\n4. Answers vary, for example rent yearly, school fees every term, electricity monthly.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Four payments grow to the end of year 4",
+     "alt": "A time line from 0 to 4 years with payments of 50,000 naira at the ends of years 1, 2, 3 and 4. At the end of year 4 they have grown to 66,550, 60,500, 55,000 and 50,000 naira, together 232,050."
+    },
+    {
+     "n": 2,
+     "title": "Repayment table (amounts in naira)",
+     "alt": "Three yearly payments of 133,100 naira pay back 331,000 naira at 10%. The interest falls from 33,100 to 23,100 and 12,100; the debt falls to 231,000, 121,000 and 0."
+    }
+   ],
+   "care": "Read this first: Some families have hard debts. Use invented loans only and ask nobody about borrowing at home. Warn students of loan offers by phone that ask for a fee, a PIN or their contacts."
+  },
+  {
+   "id": "s3-maths-1-09",
+   "term": 1,
+   "week": 9,
+   "topic": "Capital Market",
+   "subtopic": "Shares, dividends and bonds; linear and quadratic equations in finance",
+   "minutes": 80,
+   "covers": [
+    "Application of Linear and quadratic equations to the capital market, etc."
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. explain share, dividend, bond and yield\n2. calculate the cost of shares, the dividend and the yield\n3. solve investment problems with linear equations\n4. solve price and profit problems with quadratic equations",
+   "materials": "Chalkboard, a share list with invented names and prices made by the teacher, graph paper",
+   "previous_knowledge": "Students can calculate percentages and interest and can solve linear and quadratic equations.",
+   "introduction": "Divide the class into a \"company\" that needs ₦1,000,000 for a new oven and 20 \"savers\". \"How can the bakery get the money?\" Collect: ask a bank; sell pieces of the business; ask many people for a loan against a written promise. \"The second is called selling shares, the third issuing bonds. The place for both is the capital market.\"",
+   "presentation": "Step 1: Words. A share is a small part of a company. The holder may get a part of the profit, the dividend. The nominal (face) value is printed on the share; the market price changes from day to day.\nA bond or debenture is a loan to a government or company with a fixed interest on the face value.\nYield = income of a year/price paid × 100%\n\nStep 2: Shares. Example 1: Mrs Danladi buys 4,000 shares of face value ₦1 at the market price of ₦12.50. The dividend is 80 kobo a share.\nCost = 4,000 × 12.50 = ₦50,000\nDividend = 4,000 × 0.80 = ₦3,200\nYield = 3,200/50,000 × 100% = 6.4%\nCommon mistake: calculating the yield on the face value.\nIf she sells at ₦14, the gain is 4,000 × 1.50 = ₦6,000 before charges; at ₦10 the loss is ₦10,000.\nExample 2: a bond of face value ₦100,000 pays 12% and is bought for ₦96,000. Income ₦12,000 a year, yield 12,000/96,000 × 100% = 12.5%.\n\nStep 3: A linear equation. Example 3: a club invests ₦500,000, partly in bonds at 12% and partly in shares that yield 8%. The income of the year is ₦52,000. How much is in bonds?\nLet x be the sum in bonds; 500,000 − x is in shares.\n0.12x + 0.08(500,000 − x) = 52,000\n0.04x + 40,000 = 52,000\nx = 300,000\n₦300,000 in bonds and ₦200,000 in shares.\nEnd of the first period.\n\nStep 4: A quadratic equation from prices. Example 4: an investor buys shares for ₦60,000. If each share had cost ₦5 less, she would have got 400 more. Find the price.\nLet the price be p. 60,000/(p − 5) − 60,000/p = 400\nMultiply by p(p − 5): 300,000 = 400p(p − 5)\np² − 5p − 750 = 0\n(p − 30)(p + 25) = 0, p = ₦30\nCheck: 60,000/30 = 2,000 and 60,000/25 = 2,400.\n\nStep 5: A quadratic profit function. Example 5: the daily profit of a small factory, in thousands of naira, is P = −x² + 40x − 300 when x units are made. Draw Figure 1.\nNo profit, no loss: x² − 40x + 300 = 0, (x − 10)(x − 30) = 0. The break-even points are 10 and 30 units.\nGreatest profit: halfway, at x = 20: P = −400 + 800 − 300 = 100, that is ₦100,000.\nAsk why making 40 units is a bad idea. (P = −300: a loss.)\n\nStep 6: Good sense. Share prices fall as well as rise. Nobody can honestly promise a high and safe profit in a short time; such offers are usually fraud. Put money only where a licensed dealer and written papers stand behind it, and never money that is needed for food or fees.\n\nBoard summary:\nShare: part of a company; dividend: part of the profit for each share\nBond (debenture): loan with fixed interest on the face value\nYield = yearly income ÷ price paid × 100%\n4,000 shares at ₦12.50: cost ₦50,000; dividend ₦3,200; yield 6.4%\nBond ₦100,000 at 12% bought for ₦96,000: yield 12.5%\nTwo investments: 0.12x + 0.08(500,000 − x) = 52,000, x = ₦300,000\nPrice: 60,000/(p − 5) − 60,000/p = 400, p² − 5p − 750 = 0, p = ₦30\nProfit P = −x² + 40x − 300: break-even at 10 and 30, greatest at 20",
+   "evaluation": "1. What is the difference between a share and a bond?\n2. Find the cost of 2,500 shares at ₦8.40.\n3. A dividend of 60 kobo is paid on each of the 2,500 shares. Find the dividend and the yield, to 1 decimal place.\n4. ₦200,000 is invested, x naira at 10% and the rest at 6%. The income is ₦15,000. Find x.\n5. A profit function is P = −x² + 14x − 40. Find the break-even points and the x of the greatest profit.\n6. A bond of face value ₦50,000 pays 9%. Find the income of a year.\nAnswers:\n1. A share is a part of the company with a changing dividend; a bond is a loan with fixed interest.\n2. ₦21,000\n3. ₦1,500; 1,500/21,000 × 100% = 7.1%\n4. 0.10x + 0.06(200,000 − x) = 15,000, 0.04x = 3,000, x = ₦75,000\n5. (x − 4)(x − 10) = 0: 4 and 10; x = 7\n6. ₦4,500",
+   "conclusion": "The \"bakery\" decides: shares or bonds? Two students name one advantage of each for the company and one for the saver.",
+   "assignment": "1. Mr Etim buys 6,000 shares at ₦5.20 and sells them at ₦6.10. He pays charges of ₦900 in all. Find his gain and the gain per cent on the purchase price, to 1 decimal place.\n2. How many shares at ₦16 must one buy to receive ₦9,000 when the dividend is ₦1.20 a share, and what do they cost?\n3. A group shares the cost of an investment of ₦240,000 equally. If there were 4 members more, each would pay ₦2,000 less. How many members are there?\n4. The income from selling x bags is I = 60x − x² and the cost is C = 20x + 175 (thousand naira). Find the break-even points and the greatest profit.\nAnswers:\n1. 6,000 × 0.90 − 900 = ₦4,500; 4,500/31,200 × 100% = 14.4%\n2. 9,000/1.20 = 7,500 shares; ₦120,000\n3. 240,000/n − 240,000/(n + 4) = 2,000, n² + 4n − 480 = 0, (n − 20)(n + 24) = 0, 20 members\n4. P = −x² + 40x − 175 = −(x − 5)(x − 35): 5 and 35 bags; at x = 20: 225 thousand naira",
+   "figures": [
+    {
+     "n": 1,
+     "title": "P = −x² + 40x − 300",
+     "alt": "An arch-shaped curve that cuts the x-axis at 10 and 30 and has its highest point at (20, 100). Between 10 and 30 units there is a profit, outside a loss."
+    }
+   ],
+   "care": "Read this first: The shares and bonds are invented. Recommend no real company or scheme. Say that prices can fall and that a promise of a high, sure and quick profit is a sign of fraud."
+  },
+  {
+   "id": "s3-maths-1-10",
+   "term": 1,
+   "week": 10,
+   "topic": "Trigonometry",
+   "subtopic": "Graphs of trigonometric ratios",
+   "minutes": 80,
+   "covers": [
+    "Trigonometry Graphs of Trigonometric Ratios"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. draw the graphs of y = sin x, y = cos x and y = tan x and state their main properties\n2. describe how a and c change the graph of y = a sin x + c\n3. draw y = a sin x + b cos x from a table of values\n4. solve trigonometric equations with the graph",
+   "materials": "Graph paper, tables or calculators, long string for a wave",
+   "previous_knowledge": "Students know sine and cosine of angles from 0° to 360° and the graphs of sin x and cos x (SS 1).",
+   "introduction": "Two students hold a rope and one of them swings it slowly up and down. \"What shape runs along the rope?\" Name everyday things that rise and fall again and again: the height of a point on a turning wheel, the length of the day in a year, a swing. \"They all follow the curve of sine.\"",
+   "presentation": "Step 1: Three graphs. Draw y = sin x and y = cos x freehand for 0° to 360° as revision. Both lie between −1 and 1 (amplitude 1) and repeat after 360° (period 360°).\ny = tan x is different (Figure 1): tan 45° = 1, tan 135° = −1; it has no value at 90° and 270°, where the curve comes closer and closer to the upright broken lines. Its period is 180°.\n\nStep 2: Stretching and shifting. Ask for the values of 2 sin x at 0°, 90°, 180°, 270° (0, 2, 0, −2). The amplitude becomes 2.\ny = 1 + 2 sin x: every point 1 higher: 1, 3, 1, −1. In y = a sin x + c the amplitude is a, the middle line is y = c.\nCommon mistake: sin 2x is not 2 sin x. sin 2x keeps the height 1 but has two waves in 360°.\nEnd of the first period.\n\nStep 3: Table for a combined function. y = 3 sin x + 2 cos x for x from 0° to 360°, every 30°. Example of one column: x = 30°: 3 × 0.5 + 2 × 0.866 = 1.5 + 1.73 = 3.23\nx: 0, 30, 60, 90, 120, 150, 180\ny: 2.0, 3.2, 3.6, 3.0, 1.6, −0.2, −2.0\nx: 210, 240, 270, 300, 330, 360\ny: −3.2, −3.6, −3.0, −1.6, 0.2, 2.0\nLet rows calculate two columns each. The second half is the first half with the other sign; that is a check.\n\nStep 4: Drawing. Scale: 2 cm to 60° on the x-axis, 1 cm to 1 unit on the y-axis. Join with a smooth curve (Figure 2). Greatest value about 3.6 at x = 56°, least value about −3.6 at 236°.\n\nStep 5: Solving equations with it.\n(a) 3 sin x + 2 cos x = 0: where the curve cuts the x-axis: x = 146° and 326°\n(b) 3 sin x + 2 cos x = 1: draw the line y = 1: x = 130° and 342°\n(c) For which x is y greater than 3? Between 22° and 90°.\nReadings within 3° are good. A check of (a): 3 sin x = −2 cos x means tan x = −2/3, so x = 180° − 33.7° = 146.3°.\n\nStep 6: Students finish the graph and read: the value of y at 100° (about 2.6) and the x for y = −2 (180° and about 293°).\n\nBoard summary:\nsin x and cos x: amplitude 1, period 360°\ntan x: no value at 90° and 270°, period 180°\ny = a sin x + c: amplitude a, middle line y = c\ny = 3 sin x + 2 cos x\nx: 0, 60, 90, 120, 180, 240, 270, 300, 360\ny: 2.0, 3.6, 3.0, 1.6, −2.0, −3.6, −3.0, −1.6, 2.0\nGreatest value 3.6 near 56°, least −3.6 near 236°\n3 sin x + 2 cos x = 0: x = 146° or 326°\n3 sin x + 2 cos x = 1: draw y = 1; x = 130° or 342°\nGive angles to the nearest 2° or 3° from the graph.",
+   "evaluation": "1. State the amplitude and the period of y = 4 cos x.\n2. What are the greatest and the least value of y = 2 + 3 sin x?\n3. For which angles between 0° and 360° has tan x no value?\n4. Calculate y = 2 sin x − cos x for x = 0°, 90° and 180°.\n5. From the graph of y = 3 sin x + 2 cos x: how many solutions has 3 sin x + 2 cos x = 4? Why?\n6. Which line do you draw on this graph to solve 3 sin x + 2 cos x = −1.5?\nAnswers:\n1. Amplitude 4, period 360°\n2. 5 and −1\n3. 90° and 270°\n4. −1, 2, 1\n5. None; the greatest value is about 3.6\n6. y = −1.5",
+   "conclusion": "Ask three students to describe one graph each with their arms and with the words \"amplitude\", \"period\" and \"no value\"; the class names the function.",
+   "assignment": "1. Complete a table for y = 1 + 2 cos x, x from 0° to 360° in steps of 30°, and draw the graph.\n2. Use your graph to solve (a) 1 + 2 cos x = 0 (b) 1 + 2 cos x = 2.\n3. Draw y = 2 sin x − cos x for 0° to 180° in steps of 30° and find its greatest value and the x for which y = 0.\nAnswers:\n1. 3, 2.73, 2, 1, 0, −0.73, −1, −0.73, 0, 1, 2, 2.73, 3\n2. (a) 120° and 240° (b) 60° and 300°\n3. −1, 0.13, 1.23, 2, 2.23, 1.87, 1; greatest about 2.24 near 117°; y = 0 near 27°",
+   "figures": [
+    {
+     "n": 1,
+     "title": "y = tan x",
+     "alt": "Three rising branches from 0° to 360°. The curve cuts the x-axis at 0°, 180° and 360° and comes closer and closer to the broken upright lines at 90° and 270°."
+    },
+    {
+     "n": 2,
+     "title": "y = 3 sin x + 2 cos x",
+     "alt": "A wave from (0°, 2) up to about 3.6 at 56°, down to about −3.6 at 236° and back to 2 at 360°. The line y = 1 cuts it at two points."
+    }
+   ]
+  },
+  {
+   "id": "s3-maths-2-01",
+   "term": 2,
+   "week": 1,
+   "topic": "Mensuration",
+   "subtopic": "Surface area and volume of spheres, hemispheres and hollow bodies",
+   "minutes": 80,
+   "covers": [
+    "Surface Area and volume of sphere"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. calculate the surface area and volume of a sphere and of a hemisphere\n2. find the radius when the surface area or the volume is known\n3. solve problems on melting, hollow bodies and rising water\n4. explain how surface and volume change when the radius is doubled",
+   "materials": "An orange, a knife for the teacher, paper, a glass jar with water, a stone or ball that sinks, string",
+   "previous_knowledge": "Students know the formulas for cylinder, cone and sphere from SS 1.",
+   "introduction": "Draw four circles round an orange on paper, each as large as the orange cut in half. Peel the orange and lay the small pieces of peel in the circles. They fill the four circles almost exactly. \"What have we just measured?\" (The surface: 4 × πr².) If the orange is to be eaten afterwards, wash hands and knife first.",
+   "presentation": "Step 1: Formulas. For a sphere of radius r:\nSurface area = 4πr² (four circles of peel)\nVolume = 4/3 πr³\nExample 1: r = 7 cm, π = 22/7\nSurface = 4 × 22/7 × 7² = 616 cm²\nVolume = 4/3 × 22/7 × 7³ = 1,437 cm³ (nearest cm³)\nA ball just fits into a cylinder of height 2r (Figure 1). The cylinder has the volume πr² × 2r = 2πr³, so the ball fills 2/3 of it.\nCommon mistakes: diameter in place of radius; r² in the volume.\n\nStep 2: Hemisphere. Curved surface = 2πr²; a solid hemisphere also has a flat circle: total surface = 3πr²; volume = 2/3 πr³.\nExample 2: solid wooden hemisphere, r = 7 cm:\ntotal surface = 3 × 22/7 × 49 = 462 cm²\nA bowl without a lid has only 2πr² outside: 308 cm².\n\nStep 3: Backwards. Example 3: a sphere has a surface of 5,544 cm². Find r.\n4 × 22/7 × r² = 5,544\nr² = 5,544 × 7/88 = 441, r = 21 cm\nExample 4: the volume is 36π cm³: 4/3 r³ = 36, r³ = 27, r = 3 cm\nEnd of the first period.\n\nStep 4: Melting. The volume stays the same, the surface does not.\nExample 5: a metal sphere of radius 6 cm is melted into cones of radius 3 cm and height 4 cm. How many?\nSphere: 4/3 π × 216 = 288π\nCone: 1/3 π × 9 × 4 = 12π\nNumber = 288π ÷ 12π = 24\nKeep π in the working; it cancels.\n\nStep 5: Hollow bodies and water. Example 6: a hollow ball has an outer radius of 5 cm and an inner radius of 4 cm. Volume of the material = 4/3 π(5³ − 4³) = 4/3 × 22/7 × 61 = 256 cm³.\n(Not 4/3 π × 1³!)\nExample 7: a ball of radius 3 cm sinks in a cylindrical jar of radius 6 cm. How much does the water rise?\n36π = π × 6² × h, h = 1 cm\nShow it with the jar: mark the level, let the stone down on a string, mark again.\n\nStep 6: Scale. Ask: \"The radius is doubled. What happens?\" Surface: 2² = 4 times; volume: 2³ = 8 times. So one orange of 8 cm width has as much inside as eight oranges of 4 cm, but the peel of only four.\n\nBoard summary:\nSphere: surface = 4πr²; volume = 4/3 πr³\nHemisphere: curved 2πr²; total (solid) 3πr²; volume 2/3 πr³\nr = 7 cm: surface 616 cm², volume 1,437 cm³\nSurface 5,544 cm²: r² = 441, r = 21 cm\nMelting: volumes are equal. 288π ÷ 12π = 24 cones\nHollow ball: 4/3 π(R³ − r³); R = 5, r = 4: 256 cm³\nRising water: volume of the ball = πR²h of the jar\nRadius × 2: surface × 4, volume × 8",
+   "evaluation": "Take π = 22/7.\n1. Find the surface area of a sphere of radius 3.5 cm.\n2. Find the volume of a sphere of radius 2.1 cm, to 1 decimal place.\n3. A solid hemisphere has a radius of 21 cm. Find its total surface area.\n4. The volume of a sphere is 288π cm³. Find its radius.\n5. How many balls of radius 1 cm can be made from a metal sphere of radius 5 cm?\n6. The radius of a balloon grows to 3 times its size. How many times does its volume grow?\nAnswers:\n1. 154 cm²\n2. 38.8 cm³\n3. 4,158 cm²\n4. r³ = 216, r = 6 cm\n5. 125\n6. 27 times",
+   "conclusion": "Ask who can now explain the orange experiment as a formula, and which of today's problems keep the volume and which keep the surface.",
+   "assignment": "Take π = 22/7.\n1. A water tank is a cylinder 4 m long with a hemisphere at each end, all with radius 0.7 m. Find its volume in m³ and in litres, to 3 significant figures.\n2. A hemispherical bowl has an inner radius of 10.5 cm. How many litres does it hold, to 2 decimal places?\n3. A solid metal cylinder of radius 4 cm and height 18 cm is melted into a sphere. Find the radius of the sphere.\n4. A sphere and a cube have the same surface area of 616 cm². Which has the greater volume?\nAnswers:\n1. Cylinder 6.16 m³, both hemispheres together one sphere 1.437 m³; 7.60 m³ = 7,600 litres\n2. 2/3 × 22/7 × 1,157.625 = 2,425.5 cm³ = 2.43 litres\n3. 288π = 4/3 πr³, r³ = 216, r = 6 cm\n4. Sphere 1,437 cm³; cube: edge √(616/6) = 10.13 cm, volume 1,040 cm³; the sphere",
+   "figures": [
+    {
+     "n": 1,
+     "title": "A ball that just fits into a cylinder",
+     "alt": "A sphere of radius r inside a cylinder with the same radius and the height 2r. The volumes are in the ratio 2 to 3."
+    }
+   ],
+   "care": "Read this first: If a fruit is cut to show a half sphere, only the teacher uses the knife, on a firm table and away from the students."
+  },
+  {
+   "id": "s3-maths-2-02",
+   "term": 2,
+   "week": 2,
+   "topic": "Longitude and Latitude",
+   "subtopic": "Positions on the earth; distances along a meridian and along the equator",
+   "minutes": 80,
+   "covers": [
+    "Longitude and latitude"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. describe the position of a place by its latitude and longitude\n2. tell great circles from small circles\n3. find the angle between two places on one meridian or on the equator\n4. calculate distances along great circles",
+   "materials": "A round fruit or ball, two rubber bands, a biro, a globe or world map if the school has one",
+   "previous_knowledge": "Students can calculate the length of an arc and the parts of a circle.",
+   "introduction": "Mark a dot on a round fruit and ask: \"How would you tell a friend on the telephone where this dot is?\" On a flat board we count right and up. On a ball there is no corner to start from. \"Sailors solved this with two sets of circles.\" Lay a rubber band round the middle of the fruit: the equator.",
+   "presentation": "Step 1: The net. Draw Figure 1.\nThe equator is the circle halfway between the poles: latitude 0°. Parallels of latitude run parallel to it, up to 90° N and 90° S at the poles.\nMeridians run from pole to pole. The one through Greenwich in England is longitude 0°; we count to 180° east and 180° west.\nA place is written latitude first: (7° N, 4° E) lies in south-west Nigeria. Nigeria lies roughly between 4° N and 14° N and between 3° E and 15° E. Students name the quarter for (30° S, 25° E): south of the equator, east of Greenwich.\n\nStep 2: Great and small circles. A great circle has the centre of the earth as its centre and the radius R of the earth; it is the largest circle that can be drawn. The equator and every pair of opposite meridians are great circles. All parallels except the equator are small circles. The shortest way between two places on the surface lies on a great circle.\nWe take R = 6,400 km and π = 22/7; the real earth is not a perfect ball.\n\nStep 3: Angle at the centre. Same meridian: both latitudes on the same side of the equator: subtract; on different sides: add.\nA(40° N, 10° E) and B(15° S, 10° E): 40° + 15° = 55°\nC(62° N) and D(20° N): 62° − 20° = 42°\nOn the equator do the same with longitudes: one east, one west: add. If the sum is more than 180°, take it from 360°.\nCommon mistake: subtracting always.\nEnd of the first period.\n\nStep 4: Distance along a meridian. Draw Figure 2, the earth cut along the meridian of A and B.\nArc = θ/360 × 2πR\nAB = 55/360 × 2 × 22/7 × 6,400 = 6,150 km (3 s.f.)\n\nStep 5: Distance along the equator. Example 2: P(0°, 15° W) and Q(0°, 50° E).\nθ = 15° + 50° = 65°\nPQ = 65/360 × 2 × 22/7 × 6,400 = 7,260 km (3 s.f.)\nUseful check: the whole circle is about 40,230 km, and 1° is about 112 km. 65 × 112 = 7,280.\n\nStep 6: Backwards. Example 3: a ship sails 2,240 km due north from (10° S, 20° W). Where is it?\nθ = 2,240 × 360/(2 × 22/7 × 6,400) = 20.0°\nIt crosses the equator: 20° − 10° = 10° N. Position (10° N, 20° W)\nPairs repeat this with 3,360 km due south from (10° S, 20° W). (30.1°, about 40° S)\n\nBoard summary:\nLatitude: angle north or south of the equator (0° to 90°)\nLongitude: angle east or west of the Greenwich meridian (0° to 180°)\nPosition: (latitude, longitude), for example (7° N, 4° E)\nGreat circle: radius R; equator and meridians. Small circle: other parallels.\nSame meridian: same side subtract latitudes, different sides add.\nOn the equator: the same rule with longitudes\nDistance on a great circle = θ/360 × 2πR, R = 6,400 km\n(40° N, 10° E) to (15° S, 10° E): θ = 55°, 6,150 km\n(0°, 15° W) to (0°, 50° E): θ = 65°, 7,260 km\n1° on a great circle is about 112 km.",
+   "evaluation": "Take R = 6,400 km and π = 22/7. Distances to 3 significant figures.\n1. What is a great circle? Name one.\n2. Find the angle between (35° N, 80° W) and (12° S, 80° W).\n3. Find the distance between the places in question 2 along the meridian.\n4. Two places on the equator have longitudes 100° E and 130° W. Find the smaller angle between them.\n5. Find the shortest distance between the places in question 4.\n6. How far is the North Pole from (30° N, 5° E)?\nAnswers:\n1. A circle on the sphere with the same centre and radius as the earth; the equator\n2. 47°\n3. 47/360 × 40,229 = 5,250 km\n4. 230°; 360° − 230° = 130°\n5. 130/360 × 40,229 = 14,500 km\n6. 60/360 × 40,229 = 6,700 km",
+   "conclusion": "Turn the fruit so that Africa would face the class. Students come and put a finger on (0°, 0°), on a point at 30° N, and on the opposite end of the diameter from (0°, 0°), which is (0°, 180°).",
+   "assignment": "1. Sketch a globe and mark A(50° N, 20° W) and B(50° S, 20° W). Find the distance AB along the meridian.\n2. An aeroplane flies 4,480 km due south from (25° N, 15° E). Find its new position, to the nearest degree.\n3. Two places on the same meridian are 3,350 km apart. One is at 8° N. Find the two possible latitudes of the other, to the nearest degree.\n4. Find from an atlas or a map in school the latitude and longitude of your state capital, to the nearest degree.\nAnswers:\n1. 100/360 × 40,229 = 11,200 km\n2. θ = 40.1°: 15° S, (15° S, 15° E)\n3. θ = 30.0°: 38° N or 22° S\n4. Answers vary; between about 4° N and 14° N and between 3° E and 15° E.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Parallels and meridians",
+     "alt": "A globe with the equator (red), the Greenwich meridian (blue), other parallels and meridians every 30° (grey), the North Pole and the place (7° N, 4° E)."
+    },
+    {
+     "n": 2,
+     "title": "The earth cut along the meridian of A and B",
+     "alt": "A circle with centre C. The radius to A makes 40° with the equator upwards, the radius to B 15° downwards. The arc AB belongs to 55°."
+    }
+   ]
+  },
+  {
+   "id": "s3-maths-2-03",
+   "term": 2,
+   "week": 3,
+   "topic": "Longitude and Latitude",
+   "subtopic": "Distances along a parallel; nautical miles, speed and local time",
+   "minutes": 80,
+   "covers": [
+    "Longitude and latitude"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. find the radius of a parallel of latitude\n2. calculate the distance between two places on the same parallel\n3. compare it with the way over the pole\n4. solve problems with speed, nautical miles and local time",
+   "materials": "Round fruit, knife for the teacher, string, tables or calculators",
+   "previous_knowledge": "Students know positions, great circles and distances along a meridian and the equator.",
+   "introduction": "Cut a round fruit across the middle and again near the top. Hold both rings up. \"Both are circles of 360°. A small insect walks once round each. Which walk is shorter?\" (The upper one.) \"So 10° of longitude is not everywhere the same number of kilometres. What decides?\"",
+   "presentation": "Step 1: Radius of a parallel. Draw Figure 1. A lies on latitude α, C is the centre of the earth, M the centre of the parallel. CA = R, and the angle at A in triangle CMA equals α (alternate angles). So\nr = R cos α\nAt the equator cos 0° = 1, r = R; at 60° r is half of R; at the pole it is 0.\nCommon mistake: R sin α. Test with the equator: sin 0° = 0 would make it vanish.\n\nStep 2: Distance along the parallel. With the difference of longitudes θ:\ndistance = θ/360 × 2πR cos α\nExample 1: A(52° N, 18° W) and B(52° N, 37° E).\nθ = 18° + 37° = 55°\nr = 6,400 × cos 52° = 6,400 × 0.6157 = 3,940 km\nAB = 55/360 × 2 × 22/7 × 3,940 = 3,780 km (3 s.f.)\n\nStep 3: Backwards. Example 2: an aircraft flies 2,000 km due west from (60° N, 20° E).\nr = 6,400 × 0.5 = 3,200 km\nθ = 2,000 × 360/(2 × 22/7 × 3,200) = 35.8°\n20° E − 35.8° = 15.8° W. New position (60° N, 15.8° W).\nEnd of the first period.\n\nStep 4: Is it the shortest way? Example 3: X(60° N, 40° E) and Y(60° N, 140° W). θ = 180°.\nAlong the parallel: 180/360 × 2 × 22/7 × 3,200 = 10,100 km\nOver the North Pole, a great circle (Figure 2): from 60° up to 90° and down again: 30° + 30° = 60°\n60/360 × 2 × 22/7 × 6,400 = 6,700 km\nThe way over the pole is much shorter. That is why long flights in the north often pass near the pole.\n\nStep 5: Nautical miles and knots. One minute of arc on a great circle is 1 nautical mile, so 1° = 60 nautical miles. 1 knot = 1 nautical mile per hour.\nOn a meridian: 55° = 55 × 60 = 3,300 nautical miles\nOn a parallel: 55 × 60 × cos 52° = 2,030 nautical miles (3 s.f.)\nAt 450 knots example 1 takes 2,030 ÷ 450 = 4.5 hours.\n\nStep 6: Local time. The earth turns 360° in 24 hours, 15° in 1 hour, 1° in 4 minutes. Places farther east see the sun earlier; their clocks are ahead.\nExample 4: P at 15° E and Q at 60° E. The difference 45° = 3 hours. When it is 10 a.m. local time at P, it is 1 p.m. at Q.\nClocks of a whole country follow one zone; Nigeria uses the time of longitude 15° E, 1 hour ahead of Greenwich.\n\nBoard summary:\nRadius of the parallel of latitude α: r = R cos α\nDistance along a parallel = θ/360 × 2πR cos α, θ = difference of longitudes\n(52° N, 18° W) to (52° N, 37° E): r = 3,940 km, θ = 55°, 3,780 km\nThe shortest way is on a great circle. For places 180° apart at 60° N: 10,100 km along the parallel, 6,700 km over the pole\n1° on a great circle = 60 nautical miles; on a parallel 60 cos α\n1 knot = 1 nautical mile per hour\n15° of longitude = 1 hour; 1° = 4 minutes; east is ahead",
+   "evaluation": "Take R = 6,400 km, π = 22/7. Distances to 3 significant figures.\n1. Find the radius of the parallel 40° N.\n2. Find the distance along the parallel from (40° N, 20° E) to (40° N, 70° E).\n3. Find the distance in question 2 in nautical miles.\n4. Two places on latitude 35° S have longitudes 25° W and 45° E. Find their distance along the parallel.\n5. It is 6 p.m. local time at longitude 30° E. What is the local time at 30° W?\n6. A ship covers 10° along a meridian in 25 hours. Find its speed in knots.\nAnswers:\n1. 6,400 × 0.7660 = 4,900 km\n2. θ = 50°: 4,280 km\n3. 50 × 60 × 0.7660 = 2,300 nautical miles\n4. θ = 70°, r = 5,243 km: 6,410 km\n5. 60° = 4 hours; 2 p.m.\n6. 600 ÷ 25 = 24 knots",
+   "conclusion": "Hold up the two rings of fruit again. The class formulates: \"The nearer to the pole, the ... the parallel, because its radius is R times the ... of the latitude.\" (Shorter, cosine.)",
+   "assignment": "1. Find the distance along the parallel between (48° N, 12° W) and (48° N, 60° E).\n2. A town lies at (30° N, 30° E). An aircraft flies from it due east for 6 hours at 800 km/h. Find its new longitude, to the nearest degree.\n3. Two places on latitude 70° N lie 180° apart in longitude. Find the distance (a) along the parallel (b) over the pole.\n4. At which latitude is the parallel half as long as the equator? Show your working.\nAnswers:\n1. θ = 72°, r = 4,282 km: 5,380 km\n2. 4,800 km; r = 5,543 km; θ = 4,800 × 360/(2 × 22/7 × 5,543) = 49.6°; 79.6° E, about 80° E\n3. (a) r = 2,189 km: 6,880 km (b) 40°: 4,470 km\n4. cos α = 1/2, α = 60° N or 60° S",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Radius of a parallel of latitude",
+     "alt": "The earth cut through both poles. C is its centre, A a place on latitude α, M the centre of the parallel. In the right-angled triangle CMA the side CA is R, MA is r and the angle at A is α."
+    },
+    {
+     "n": 2,
+     "title": "From X to Y over the North Pole",
+     "alt": "The earth cut along the meridians of X and Y. Both places lie 30° from the pole, so the arc over the pole belongs to 60°. The broken line shows the plane of the parallel 60° N."
+    }
+   ]
+  },
+  {
+   "id": "s3-maths-2-04",
+   "term": 2,
+   "week": 4,
+   "topic": "Coordinate Geometry",
+   "subtopic": "Distance, midpoint, gradient and the equation of a straight line",
+   "minutes": 80,
+   "covers": [
+    "Coordinates geometry of straight lines"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. calculate the distance between two points and the midpoint\n2. calculate the gradient of a line and explain its sign\n3. write the equation of a line from a point and the gradient or from two points\n4. find the intercepts of a line and draw it",
+   "materials": "Graph paper, ruler, a street plan with squares drawn on the board",
+   "previous_knowledge": "Students can plot points, use Pythagoras' theorem and find the gradient of a line.",
+   "introduction": "Draw squares on the board as a street plan: the school at (1, 2), the clinic at (7, 10), one unit 100 m. \"A keke must follow the streets, a bird may fly straight. How far does each travel?\" The keke: 6 + 8 = 14 units, 1,400 m. For the bird students look for a right-angled triangle: 10 units, 1,000 m.",
+   "presentation": "Step 1: Distance. Draw Figure 1 with A(1, 2) and B(7, 10).\nAB² = (x₂ − x₁)² + (y₂ − y₁)²\nAB = √[(7 − 1)² + (10 − 2)²] = √(36 + 64) = 10\nDifferences may be negative; squaring removes the sign. For P(−2, 3) and Q(4, −5): √(6² + (−8)²) = 10 as well.\n\nStep 2: Midpoint. The mean of the x-values and the mean of the y-values:\nM = ((x₁ + x₂)/2, (y₁ + y₂)/2) = (4, 6)\nBackwards: M(4, 6) is the midpoint of A(1, 2) and B: B = (2 × 4 − 1, 2 × 6 − 2) = (7, 10).\nCommon mistake: subtracting in the midpoint.\n\nStep 3: Gradient. m = (y₂ − y₁)/(x₂ − x₁) = 8/6 = 4/3\nThree points lie on one line if the gradients between them are equal. Test (1, 2), (4, 6), (7, 10): 4/3 and 4/3. Yes.\nIf the line makes the angle θ with the x-axis, m = tan θ; here θ = 53.1°.\nEnd of the first period.\n\nStep 4: Equation of a line. A point (x, y) lies on the line through A when its gradient from A is m:\n(y − y₁)/(x − x₁) = m, or y − y₁ = m(x − x₁)\nExample 1: m = 4/3 through A(1, 2):\ny − 2 = 4/3(x − 1)\n3y − 6 = 4x − 4\n4x − 3y + 2 = 0\nCheck with B: 28 − 30 + 2 = 0.\nForms to know: y = mx + c (gradient m, y-intercept c); ax + by + c = 0 (general form).\nFrom 4x − 3y + 2 = 0: 3y = 4x + 2, y = 4/3 x + 2/3. The gradient is 4/3, not 4.\n\nStep 5: Intercepts. Example 2: 3x + 4y = 12\nx-axis: put y = 0: x = 4, point (4, 0)\ny-axis: put x = 0: y = 3, point (0, 3)\nDraw the line through both (Figure 2). With the axes it makes a triangle of area 1/2 × 4 × 3 = 6 square units, and the piece between the axes is √(4² + 3²) = 5 units long.\nLevel lines have the equation y = k, upright lines x = k.\n\nStep 6: Practice. Groups find the equation of the line through (2, −1) and (5, 8): m = 9/3 = 3, y + 1 = 3(x − 2), y = 3x − 7. They check with the second point.\n\nBoard summary:\nA(x₁, y₁), B(x₂, y₂)\nDistance AB = √[(x₂ − x₁)² + (y₂ − y₁)²]\nMidpoint = ((x₁ + x₂)/2, (y₁ + y₂)/2)\nGradient m = (y₂ − y₁)/(x₂ − x₁) = tan θ\nA(1, 2), B(7, 10): AB = 10, midpoint (4, 6), m = 4/3\nLine: y − y₁ = m(x − x₁); y = mx + c; ax + by + c = 0\nm = 4/3 through (1, 2): 4x − 3y + 2 = 0\nx-intercept: put y = 0; y-intercept: put x = 0\n3x + 4y = 12 cuts the axes at (4, 0) and (0, 3).",
+   "evaluation": "1. Find the distance between (2, 1) and (14, 6).\n2. Find the midpoint of (−3, 8) and (5, 2).\n3. Find the gradient of the line through (0, 7) and (4, −1).\n4. State the gradient and the y-intercept of 2y = 5x − 6.\n5. Find the equation of the line through (3, 1) with gradient 2.\n6. Where does 5x − 2y = 20 cut the axes?\nAnswers:\n1. √(144 + 25) = 13\n2. (1, 5)\n3. −8/4 = −2\n4. 5/2 and −3\n5. y − 1 = 2(x − 3), y = 2x − 5\n6. (4, 0) and (0, −10)",
+   "conclusion": "Let a student explain the difference between \"distance\", \"midpoint\" and \"gradient\" with the plan of the introduction (how far, where halfway, how steep).",
+   "assignment": "1. Show that the triangle with vertices (1, 1), (5, 4) and (8, 0) is isosceles and right-angled.\n2. M(2, −1) is the midpoint of AB and A is (−3, 4). Find B.\n3. Find the equation of the line through (−1, 5) and (3, −3) and its intercepts.\n4. The points (2, 3), (5, k) and (8, 15) lie on a line. Find k.\nAnswers:\n1. Sides √(16 + 9) = 5, √(9 + 16) = 5, √(49 + 1) = √50; 25 + 25 = 50\n2. (7, −6)\n3. m = −2, y = −2x + 3; (1.5, 0) and (0, 3)\n4. m = 12/6 = 2, k = 9",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Distance from A(1, 2) to B(7, 10)",
+     "alt": "A line from A(1, 2) to B(7, 10) with its midpoint M(4, 6). A right-angled triangle below it has the sides 6 and 8, so AB is 10."
+    },
+    {
+     "n": 2,
+     "title": "The line 3x + 4y = 12",
+     "alt": "A falling line that cuts the y-axis at (0, 3) and the x-axis at (4, 0). The shaded triangle between the line and the axes has the area 6."
+    }
+   ]
+  },
+  {
+   "id": "s3-maths-2-05",
+   "term": 2,
+   "week": 5,
+   "topic": "Coordinate Geometry",
+   "subtopic": "Parallel and perpendicular lines; angle between two lines; intersection",
+   "minutes": 80,
+   "covers": [
+    "Coordinates geometry of straight lines"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. decide whether two lines are parallel, perpendicular or neither\n2. find the equation of a line parallel or perpendicular to a given line\n3. calculate the acute angle between two lines\n4. find the point where two lines meet and use it in figures",
+   "materials": "Graph paper, ruler, protractor, a sheet with a corner of 90°",
+   "previous_knowledge": "Students can find gradients and equations of lines and solve simultaneous equations.",
+   "introduction": "On squared paper students draw a line that goes 2 right and 1 up from the origin. They lay the corner of a sheet of paper at the origin and draw the line at a right angle. \"Count its squares.\" (1 to the left and 2 up.) \"Write both gradients.\" (1/2 and −2.) \"What do you get if you multiply them?\" (−1.)",
+   "presentation": "Step 1: Parallel lines have equal gradients: m₁ = m₂.\nExample 1: the line through (2, 5) parallel to y = 3x − 4:\ny − 5 = 3(x − 2), y = 3x − 1\nAre 2x + 3y = 6 and 4x + 6y = 5 parallel? Gradients −2/3 and −4/6 = −2/3. Yes.\n\nStep 2: Perpendicular lines: m₁ × m₂ = −1, or m₂ = −1/m₁. Turn the fraction over AND change the sign.\n3/4 becomes −4/3; −2 becomes 1/2.\nExample 2: the line through (3, 1) perpendicular to 3x + 2y = 8:\ngradient of the given line: −3/2; wanted: 2/3\ny − 1 = 2/3(x − 3), 2x − 3y − 3 = 0\nCommon mistake: changing only the sign.\n\nStep 3: Perpendicular bisector. Example 3: of A(1, 2) and B(7, 10).\nMidpoint (4, 6), gradient of AB 4/3, so the wanted gradient is −3/4.\ny − 6 = −3/4(x − 4)\n3x + 4y = 36\nEvery point on it is equally far from A and B. Test (0, 9): distances √(1 + 49) and √(49 + 1). Equal.\nEnd of the first period.\n\nStep 4: Angle between two lines. If the angles with the x-axis are θ₁ and θ₂, the angle between the lines is their difference, and\ntan α = (m₂ − m₁)/(1 + m₁m₂)\nExample 4: y = 1/3 x + 1 and y = 2x − 4 (Figure 1)\ntan α = (2 − 1/3)/(1 + 2 × 1/3) = (5/3)/(5/3) = 1, α = 45°\nIf the result is negative, leave out the sign: we want the acute angle. If 1 + m₁m₂ = 0, the lines are perpendicular.\n\nStep 5: Intersection. Solve the two equations together. In example 4:\n1/3 x + 1 = 2x − 4\nx + 3 = 6x − 12\nx = 3, y = 2. They meet at (3, 2).\n\nStep 6: Figures. P(1, 1), Q(5, 3), R(3, 7), S(−1, 5) (Figure 2). What kind of quadrilateral?\nPQ: gradient 2/4 = 1/2, length √20; QR: 4/(−2) = −2, √20; RS: −2/(−4) = 1/2, √20; SP: −4/2 = −2, √20\nAll sides equal and neighbours perpendicular (1/2 × (−2) = −1): a square. Its area is √20 × √20 = 20 square units.\nAsk which facts would prove only a parallelogram (opposite gradients equal).\n\nBoard summary:\nParallel: m₁ = m₂. Perpendicular: m₁ × m₂ = −1\nPerpendicular to gradient 3/4: gradient −4/3\nThrough (3, 1) perpendicular to 3x + 2y = 8: 2x − 3y − 3 = 0\nPerpendicular bisector: midpoint and perpendicular gradient. For A(1, 2), B(7, 10): 3x + 4y = 36\nAngle between lines: tan α = (m₂ − m₁)/(1 + m₁m₂)\nm₁ = 1/3, m₂ = 2: tan α = 1, α = 45°\nIntersection: solve both equations together.\nFigures: use gradients for parallel and right angles, distances for equal sides.",
+   "evaluation": "1. State the gradient of a line perpendicular to y = 5x + 2.\n2. Are 3x − y = 4 and 6x − 2y = 7 parallel, perpendicular or neither?\n3. Find the equation of the line through (1, 4) parallel to y = −2x + 3.\n4. Find the equation of the line through (0, 2) perpendicular to y = 1/4 x.\n5. Find the point where x + y = 7 and 2x − y = 5 meet.\n6. Find the acute angle between lines with gradients 3 and 1/2.\nAnswers:\n1. −1/5\n2. Parallel, both have the gradient 3\n3. y = −2x + 6\n4. y = −4x + 2\n5. (4, 3)\n6. tan α = (5/2)/(5/2) = 1, 45°",
+   "conclusion": "Say two gradients; the class answers \"parallel\", \"perpendicular\" or \"neither\": 2 and −1/2; 3 and 1/3; 0.5 and 1/2; −4 and 1/4.",
+   "assignment": "1. Find the equation of the perpendicular bisector of the line joining (2, 1) and (6, 9).\n2. Show that (0, 0), (4, 2), (3, 4) and (−1, 2) are the vertices of a rectangle and find its area.\n3. Find k if 2x + ky = 5 is perpendicular to 3x − y = 1.\n4. Find the angle between y = 4x + 1 and y = x, to the nearest degree.\nAnswers:\n1. Midpoint (4, 5), gradient −1/2: x + 2y = 14\n2. Gradients 1/2, −2, 1/2, −2; opposite sides √20 and √5; area √20 × √5 = 10\n3. −2/k × 3 = −1, k = 6\n4. tan α = 3/5, 31°",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Angle between two lines",
+     "alt": "The lines y = 1/3 x + 1 and y = 2x − 4 meet at (3, 2). The acute angle between them is 45°."
+    },
+    {
+     "n": 2,
+     "title": "The quadrilateral PQRS",
+     "alt": "A tilted square with the vertices P(1, 1), Q(5, 3), R(3, 7) and S(−1, 5) on squared paper."
+    }
+   ]
+  },
+  {
+   "id": "s3-maths-2-06",
+   "term": 2,
+   "week": 6,
+   "topic": "Introductory Calculus",
+   "subtopic": "Differentiation from first principles; the power rule",
+   "minutes": 80,
+   "covers": [
+    "Differentiation of Algebraic fractions"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. explain the gradient of a curve as a limit\n2. differentiate simple functions from first principles\n3. use the power rule for polynomials, negative and fractional indices\n4. find the gradient of a curve at a given point",
+   "materials": "Graph paper, ruler, a piece of string",
+   "previous_knowledge": "Students know the gradient of a line, the tangent to a curve (SS 2) and the laws of indices.",
+   "introduction": "\"A bus covers 120 km in 2 hours. What is its speed?\" (60 km/h.) \"Did the needle show 60 all the time?\" (No.) \"How can I find the speed at exactly 10 o'clock, when in one moment the bus covers no distance at all in no time at all? 0/0 tells us nothing.\" Collect the idea: take a very short time.",
+   "presentation": "Step 1: From the chord to the tangent. Draw y = x² and the point P(1, 1) (Figure 1). Take a second point Q a little farther on, at x = 1 + h. The gradient of the chord PQ is\n[(1 + h)² − 1]/h = (2h + h²)/h = 2 + h\nLet students fill a table: h = 1: 3; h = 0.5: 2.5; h = 0.1: 2.1; h = 0.01: 2.01. The chord turns into the tangent, and its gradient comes as near to 2 as we like. We say: the limit is 2 as h tends to 0.\n\nStep 2: For any x. From first principles:\ndy/dx = limit of [f(x + h) − f(x)]/h as h tends to 0\nFor y = x²: [(x + h)² − x²]/h = (2xh + h²)/h = 2x + h, so dy/dx = 2x\nFor y = x³: (3x²h + 3xh² + h³)/h = 3x² + 3xh + h², so dy/dx = 3x²\ndy/dx is read \"dee y by dee x\" and called the derivative. It gives the gradient at every x.\nCommon mistake: putting h = 0 before dividing by h.\n\nStep 3: An algebraic fraction. y = 1/x:\n[1/(x + h) − 1/x]/h = [x − (x + h)]/[h x(x + h)] = −1/[x(x + h)], so dy/dx = −1/x²\nEnd of the first period.\n\nStep 4: The pattern. x² gives 2x, x³ gives 3x², x⁻¹ gives −x⁻². The power rule:\nif y = axⁿ, then dy/dx = naxⁿ⁻¹\n\"Bring the index down in front and make the index one less.\" It holds for negative and fractional n too.\nA constant has the derivative 0 (level line); 7x gives 7. Sums are differentiated term by term.\nExample 1: y = 3x⁴ − 5x² + 2x − 7\ndy/dx = 12x³ − 10x + 2\n\nStep 5: Rewrite first. Example 2: y = 4/x² + 6√x = 4x⁻² + 6x^(1/2)\ndy/dx = −8x⁻³ + 3x^(−1/2) = −8/x³ + 3/√x\nExample 3: y = (x³ + 5x)/x = x² + 5, so dy/dx = 2x\nExample 4: y = (x + 2)(x − 6) = x² − 4x − 12, so dy/dx = 2x − 4\n\nStep 6: Gradient at a point. Example 5: y = x² − 4x + 1 at x = 3: dy/dx = 2x − 4 = 2. Where is the gradient 0? 2x − 4 = 0, x = 2, the lowest point.\nLet students check with the tangent from SS 2: y = 1/2 x² at x = 2 gives dy/dx = x = 2.\n\nBoard summary:\nGradient of the curve = limit of the gradient of the chord as h tends to 0\ndy/dx = limit of [f(x + h) − f(x)]/h\ny = x²: (2xh + h²)/h = 2x + h, dy/dx = 2x\ny = 1/x: dy/dx = −1/x²\nPower rule: y = axⁿ, dy/dx = naxⁿ⁻¹\nConstant: 0. Sums: term by term.\ny = 3x⁴ − 5x² + 2x − 7: dy/dx = 12x³ − 10x + 2\nWrite roots and fractions as powers first: 4/x² = 4x⁻², √x = x^(1/2)\nGradient at a point: put the value of x into dy/dx.",
+   "evaluation": "1. Differentiate y = 5x³.\n2. Differentiate y = x⁴ − 3x² + 8x + 9.\n3. Differentiate y = 6/x.\n4. Differentiate y = (2x + 1)(x − 3).\n5. Find the gradient of y = x² + 5x at x = −1.\n6. Differentiate y = 3x² from first principles.\nAnswers:\n1. 15x²\n2. 4x³ − 6x + 8\n3. −6/x²\n4. y = 2x² − 5x − 3; 4x − 5\n5. 2x + 5 = 3\n6. [3(x + h)² − 3x²]/h = 6x + 3h; as h tends to 0: 6x",
+   "conclusion": "Return to the bus. \"To find the speed at 10 o'clock, what plays the part of h?\" (A very short time after 10 o'clock.)",
+   "assignment": "1. Differentiate (a) y = 2x⁵ − x³/3 (b) y = 8√x (c) y = (x² − 4)/x.\n2. Find the gradient of y = x³ − 2x at the points where x = 0, 1 and 2.\n3. At which point of y = x² − 6x + 5 is the gradient equal to 4?\n4. Differentiate y = x² + 3x from first principles.\nAnswers:\n1. (a) 10x⁴ − x² (b) 4/√x (c) y = x − 4/x; 1 + 4/x²\n2. 3x² − 2: −2, 1, 10\n3. 2x − 6 = 4, x = 5, y = 0: (5, 0)\n4. (2xh + h² + 3h)/h = 2x + h + 3; 2x + 3",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Chords become the tangent at P(1, 1)",
+     "alt": "The curve y = x² with two broken chords from P(1, 1) to points Q on the curve. The nearer Q lies to P, the nearer the chord comes to the tangent, which has the gradient 2."
+    }
+   ]
+  },
+  {
+   "id": "s3-maths-2-07",
+   "term": 2,
+   "week": 7,
+   "topic": "Introductory Calculus",
+   "subtopic": "Product rule, quotient rule and chain rule",
+   "minutes": 80,
+   "covers": [
+    "Differentiation of Algebraic fractions"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. differentiate a function of a function with the chain rule\n2. differentiate a product\n3. differentiate an algebraic fraction with the quotient rule\n4. choose the shortest correct way",
+   "materials": "Chalkboard, cards with functions to be sorted",
+   "previous_knowledge": "Students can use the power rule and simplify algebraic fractions.",
+   "introduction": "Write y = (2x − 5)⁴ and ask for dy/dx. Many will say 4(2x − 5)³. Test the idea with a case that can be expanded: (2x − 5)² = 4x² − 20x + 25 has the derivative 8x − 20 = 4(2x − 5), not 2(2x − 5). \"Where does the extra 2 come from?\" (From the inside.)",
+   "presentation": "Step 1: Chain rule. If y depends on u and u depends on x, then dy/dx = dy/du × du/dx. In words: differentiate the outside, keep the inside, multiply by the derivative of the inside.\nExample 1: y = (2x − 5)⁴. Let u = 2x − 5; y = u⁴.\ndy/du = 4u³, du/dx = 2\ndy/dx = 8(2x − 5)³\nExample 2: y = 1/(x² + 1) = (x² + 1)⁻¹\ndy/dx = −(x² + 1)⁻² × 2x = −2x/(x² + 1)²\nExample 3: y = √(3x + 1) = (3x + 1)^(1/2)\ndy/dx = 1/2 × (3x + 1)^(−1/2) × 3 = 3/[2√(3x + 1)]\n\nStep 2: Product rule. y = uv: dy/dx = u dv/dx + v du/dx\nShow with x² × x³ = x⁵ that multiplying the two derivatives is wrong: 2x × 3x² = 6x³, but the derivative is 5x⁴. With the rule: x² × 3x² + x³ × 2x = 5x⁴.\nExample 4: y = x²(x + 3)⁵: u = x², v = (x + 3)⁵\ndy/dx = x² × 5(x + 3)⁴ + (x + 3)⁵ × 2x\n= x(x + 3)⁴[5x + 2(x + 3)]\n= x(x + 3)⁴(7x + 6)\nEnd of the first period.\n\nStep 3: Quotient rule for algebraic fractions. y = u/v:\ndy/dx = (v du/dx − u dv/dx)/v²\nSay it as a sentence: \"bottom times derivative of top, minus top times derivative of bottom, over bottom squared\". The order matters because of the minus sign.\nExample 5: y = (3x + 1)/(x − 2)\ndu/dx = 3, dv/dx = 1\ndy/dx = [3(x − 2) − (3x + 1)]/(x − 2)²\n= (3x − 6 − 3x − 1)/(x − 2)²\n= −7/(x − 2)²\nCommon mistake: forgetting the brackets, so that +1 stands in place of −1.\nExample 6: y = x²/(x + 1)\ndy/dx = [2x(x + 1) − x²]/(x + 1)² = (x² + 2x)/(x + 1)²\n\nStep 4: Which way? Hand out the cards. Students sort: power rule after simplifying, chain, product, quotient.\n(x² + 3x)/x: simplify first (x + 3, derivative 1)\n5/(x − 4): chain rule with (x − 4)⁻¹\n(2x + 3)/(x + 5): quotient rule\nx(4 − x)³: product and chain rule\n\nStep 5: Gradient at a point. Example 7: y = (3x + 1)/(x − 2) at x = 3: dy/dx = −7/1 = −7. As (x − 2)² is never negative, the curve falls everywhere; at x = 2 it has no value.\n\nBoard summary:\nChain rule: dy/dx = dy/du × du/dx\ny = (2x − 5)⁴: dy/dx = 8(2x − 5)³\ny = 1/(x² + 1): dy/dx = −2x/(x² + 1)²\nProduct rule: y = uv, dy/dx = u dv/dx + v du/dx\nQuotient rule: y = u/v, dy/dx = (v du/dx − u dv/dx)/v²\ny = (3x + 1)/(x − 2): dy/dx = [3(x − 2) − (3x + 1)]/(x − 2)² = −7/(x − 2)²\ny = x²/(x + 1): dy/dx = (x² + 2x)/(x + 1)²\nSimplify or expand first if that is quick.",
+   "evaluation": "1. Differentiate y = (4x + 3)⁵.\n2. Differentiate y = 1/(2x − 1).\n3. Differentiate y = x³(2x + 1).\n4. Differentiate y = (x + 4)/(x − 1).\n5. Differentiate y = 2x/(x² + 3).\n6. Find the gradient of y = (x + 4)/(x − 1) at x = 2.\nAnswers:\n1. 20(4x + 3)⁴\n2. −2/(2x − 1)²\n3. 8x³ + 3x²\n4. [(x − 1) − (x + 4)]/(x − 1)² = −5/(x − 1)²\n5. [2(x² + 3) − 4x²]/(x² + 3)² = (6 − 2x²)/(x² + 3)²\n6. −5",
+   "conclusion": "Three students say one rule each in words without looking at the board; the others give a function to which it fits.",
+   "assignment": "1. Differentiate (a) y = (5 − 2x)³ (b) y = √(x² + 9).\n2. Differentiate y = (x² − 1)(3x + 2) with the product rule and check by expanding.\n3. Differentiate (a) y = (5x − 2)/(2x + 3) (b) y = (x² + 1)/(x − 3).\n4. For which values of x is the gradient of y = x²/(x + 1) equal to 0?\nAnswers:\n1. (a) −6(5 − 2x)² (b) x/√(x² + 9)\n2. 3(x² − 1) + 2x(3x + 2) = 9x² + 4x − 3\n3. (a) 19/(2x + 3)² (b) (x² − 6x − 1)/(x − 3)²\n4. x² + 2x = 0: x = 0 or −2"
+  },
+  {
+   "id": "s3-maths-2-08",
+   "term": 2,
+   "week": 8,
+   "topic": "Introductory Calculus",
+   "subtopic": "Uses of differentiation: tangents, greatest and least values, motion",
+   "minutes": 80,
+   "covers": [
+    "Differentiation of Algebraic fractions"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. find the equation of a tangent to a curve\n2. find stationary points and decide between maximum and minimum\n3. solve problems on greatest and least values\n4. find velocity and acceleration from the distance",
+   "materials": "A square sheet of paper of side 12 cm for each group, scissors, ruler, dry sand or beans",
+   "previous_knowledge": "Students can differentiate and know the equation of a line with a given gradient.",
+   "introduction": "Every group gets a square sheet, 12 cm by 12 cm. \"Cut equal squares from the four corners and fold up the sides to make an open box. Which group makes the box that holds most?\" Let them choose freely and compare the boxes by filling them with beans. Write the sizes of the corner squares and the winners on the board. \"Later we calculate the best size.\"",
+   "presentation": "Step 1: Tangent. Example 1: y = x² − 3x + 4 at x = 3.\ny = 9 − 9 + 4 = 4; dy/dx = 2x − 3 = 3\nTangent: y − 4 = 3(x − 3), y = 3x − 5\n\nStep 2: Stationary points. Where dy/dx = 0 the tangent is level. Example 2: y = x³ − 3x² − 9x + 5\ndy/dx = 3x² − 6x − 9 = 3(x − 3)(x + 1) = 0\nx = 3 or x = −1\ny(3) = 27 − 27 − 27 + 5 = −22; y(−1) = −1 − 3 + 9 + 5 = 10\nPoints (−1, 10) and (3, −22). See Figure 1.\n\nStep 3: Maximum or minimum? Differentiate again: d²y/dx² = 6x − 6\nx = −1: −12, negative: maximum\nx = 3: 12, positive: minimum\nOr test the sign of dy/dx on both sides: + 0 − is a top, − 0 + is a bottom.\nCommon mistake: \"positive means maximum\".\nEnd of the first period.\n\nStep 4: The box. Let x cm be the side of the corner squares (Figure 2). The base is 12 − 2x, the height x.\nV = x(12 − 2x)² = 144x − 48x² + 4x³\ndV/dx = 144 − 96x + 12x² = 12(x − 2)(x − 6)\nx = 6 leaves no base, so x = 2.\nd²V/dx² = −96 + 24x = −48 at x = 2, negative: maximum\nV = 2 × 8² = 128 cm³\nCompare with the winners of the introduction.\nSteps for such problems: write the quantity with ONE letter, differentiate, put 0, test, answer in words.\n\nStep 5: Motion. If s is the distance after t seconds, then velocity v = ds/dt and acceleration a = dv/dt.\nExample 3: s = t³ − 6t² + 9t (metres)\nv = 3t² − 12t + 9 = 3(t − 1)(t − 3)\na = 6t − 12\nAt rest when v = 0: t = 1 s and t = 3 s. After 4 s: v = 48 − 48 + 9 = 9 m/s and a = 12 m/s².\n\nStep 6: Quick task. The sum of two numbers is 20. Which two have the greatest product? P = x(20 − x), dP/dx = 20 − 2x = 0, x = 10: 10 and 10, product 100.\n\nBoard summary:\nTangent at x = a: gradient = dy/dx at a; y − y₁ = m(x − x₁)\nStationary point: dy/dx = 0\nd²y/dx² negative: maximum; positive: minimum\ny = x³ − 3x² − 9x + 5: maximum (−1, 10), minimum (3, −22)\nBox from a 12 cm square: V = x(12 − 2x)², dV/dx = 12(x − 2)(x − 6), x = 2 cm, V = 128 cm³\nVelocity v = ds/dt; acceleration a = dv/dt\ns = t³ − 6t² + 9t: v = 3t² − 12t + 9, at rest at t = 1 and t = 3",
+   "evaluation": "1. Find the equation of the tangent to y = x² + 2x at x = 1.\n2. Find the stationary point of y = x² − 8x + 3 and say what kind it is.\n3. Find the stationary points of y = x³ − 12x.\n4. Which of the points in question 3 is a maximum?\n5. s = 5t² + 2t (metres). Find the velocity after 3 seconds and the acceleration.\n6. The profit from x items is P = 60x − 3x². For which x is it greatest, and how great is it?\nAnswers:\n1. y = 3, gradient 4: y = 4x − 1\n2. 2x − 8 = 0: (4, −13), minimum\n3. 3x² − 12 = 0: (2, −16) and (−2, 16)\n4. (−2, 16), because d²y/dx² = 6x = −12 is negative\n5. v = 10t + 2 = 32 m/s; a = 10 m/s²\n6. 60 − 6x = 0, x = 10, P = 300",
+   "conclusion": "Ask the winning group to compare its corner square with 2 cm. \"Would trying have been enough?\" (It comes near; the derivative gives the exact answer and the reason.)",
+   "assignment": "1. Find the stationary points of y = 2x³ − 9x² + 12x and say which is a maximum.\n2. A farmer has 80 m of fence for a rectangular pen. One side is a long wall and needs no fence. Find the sides of the pen with the greatest area.\n3. A stone thrown up has the height h = 30t − 5t² metres after t seconds. Find its greatest height and the time until it is back on the ground.\n4. Find the equation of the tangent to y = 6/x at x = 2.\nAnswers:\n1. 6(x − 1)(x − 2) = 0: (1, 5) maximum, (2, 4) minimum\n2. Width x, length 80 − 2x: A = 80x − 2x², x = 20; 20 m by 40 m, 800 m²\n3. 30 − 10t = 0, t = 3, h = 45 m; back after 6 s\n4. y = 3, gradient −6/4 = −3/2: y = −3/2 x + 6",
+   "figures": [
+    {
+     "n": 1,
+     "title": "y = x³ − 3x² − 9x + 5",
+     "alt": "A curve that rises to its maximum at (−1, 10), falls to its minimum at (3, −22) and rises again. At both points the tangent is level."
+    },
+    {
+     "n": 2,
+     "title": "Net of the open box",
+     "alt": "A square of side 12 cm with a small square of side x cut from each corner. The middle square with the side 12 − 2x is the base of the box, the four strips are its sides with the height x."
+    }
+   ]
+  },
+  {
+   "id": "s3-maths-2-09",
+   "term": 2,
+   "week": 9,
+   "topic": "Introductory Calculus",
+   "subtopic": "Integration as the reverse of differentiation",
+   "minutes": 80,
+   "covers": [
+    "Integration of simple Algebraic functions"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. explain integration as the reverse of differentiation\n2. integrate sums of powers of x\n3. find the constant of integration from a given point\n4. find distance from velocity",
+   "materials": "Chalkboard, cards with functions and their derivatives (pairs)",
+   "previous_knowledge": "Students can differentiate powers and sums and know the laws of indices.",
+   "introduction": "Play a matching game. Half of the class holds cards with functions, the other half cards with derivatives; partners find each other: x² and 2x, x³ and 3x², 5x and 5. One card 2x is left over with three partners: x² + 1, x² − 4 and x² + 7. \"Who is the right partner?\" (All of them.) \"Going backwards, something is lost: the constant.\"",
+   "presentation": "Step 1: The reverse rule. Differentiating axⁿ: multiply by the index, then make the index 1 less. Backwards: make the index 1 more, then divide by the new index.\n∫ axⁿ dx = axⁿ⁺¹/(n + 1) + c, for every n except −1\nThe sign ∫ is read \"the integral of\"; dx names the letter. The constant c stands for the number that got lost.\nExample 1: ∫ 6x² dx = 6x³/3 + c = 2x³ + c\nCheck by differentiating: 6x². Always check in this way.\n\nStep 2: Sums, term by term.\nExample 2: ∫ (3x² − 4x + 5) dx = x³ − 2x² + 5x + c\nA number k gives kx, because k = kx⁰.\nExample 3: ∫ (x³ + x)/x dx = ∫ (x² + 1) dx = x³/3 + x + c. Simplify first; one must not integrate numerator and denominator separately.\nExample 4: ∫ (x + 1)(x − 3) dx = ∫ (x² − 2x − 3) dx = x³/3 − x² − 3x + c\n\nStep 3: Negative and fractional indices.\nExample 5: ∫ 8/x³ dx = ∫ 8x⁻³ dx = 8x⁻²/(−2) + c = −4/x² + c\nExample 6: ∫ √x dx = ∫ x^(1/2) dx = x^(3/2) ÷ 3/2 + c = 2/3 x^(3/2) + c\nCommon mistake: −3 + 1 = −4.\nEnd of the first period.\n\nStep 4: Finding c. Many curves have the gradient 2x: y = x² + c. Figure 1 shows some of them; all are parallel in the sense that at each x they have the same steepness. One given point picks out one curve.\nExample 7: dy/dx = 2x and the curve passes through (2, 7).\ny = x² + c\n7 = 4 + c, c = 3\ny = x² + 3\nExample 8: dy/dx = 6x² − 4x + 1, y = 5 when x = 1.\ny = 2x³ − 2x² + x + c\n5 = 2 − 2 + 1 + c, c = 4\ny = 2x³ − 2x² + x + 4\n\nStep 5: Motion. Velocity is the derivative of distance, so distance is the integral of velocity.\nExample 9: v = 6t + 4 (m/s) and s = 0 when t = 0.\ns = 3t² + 4t + c, c = 0\nAfter 5 seconds: s = 75 + 20 = 95 m\n\nStep 6: Exchange. Each student writes a function with three terms, differentiates it and gives only the derivative and one point to the neighbour, who finds the function.\n\nBoard summary:\nIntegration is the reverse of differentiation.\n∫ axⁿ dx = axⁿ⁺¹/(n + 1) + c (n not equal to −1)\nIndex up by 1, divide by the new index, add c.\n∫ (3x² − 4x + 5) dx = x³ − 2x² + 5x + c\n∫ 8x⁻³ dx = −4x⁻² + c = −4/x² + c\n∫ x^(1/2) dx = 2/3 x^(3/2) + c\nSimplify or expand before you integrate.\nc is found from a given point: dy/dx = 2x through (2, 7): y = x² + 3\nDistance = ∫ v dt; velocity = ∫ a dt\nCheck by differentiating.",
+   "evaluation": "Integrate:\n1. 4x³\n2. 6x² + 2x − 9\n3. (x − 2)²\n4. 10/x²\n5. The gradient of a curve is 3x² + 2 and it passes through (1, 8). Find its equation.\n6. v = 4t − 1 and s = 3 when t = 0. Find s when t = 2.\nAnswers:\n1. x⁴ + c\n2. 2x³ + x² − 9x + c\n3. x³/3 − 2x² + 4x + c\n4. −10/x + c\n5. y = x³ + 2x + c, 8 = 3 + c, y = x³ + 2x + 5\n6. s = 2t² − t + 3 = 9",
+   "conclusion": "Ask: \"Which three things does a teacher look for in your answer?\" (Index raised, divided by the new index, + c.)",
+   "assignment": "1. Integrate (a) x⁵ − 3x² + 4 (b) (2x + 1)(2x − 1) (c) (x⁴ + 2x)/x³.\n2. Integrate 9√x.\n3. The gradient of a curve is 8 − 2x and its greatest value of y is 20. Find its equation.\n4. A stone falls with v = 10t m/s. How far does it fall in the first 3 seconds?\nAnswers:\n1. (a) x⁶/6 − x³ + 4x + c (b) 4x³/3 − x + c (c) x²/2 − 2/x + c\n2. 6x^(3/2) + c\n3. y = 8x − x² + c; greatest at x = 4: 16 + c = 20, y = 8x − x² + 4\n4. s = 5t² = 45 m",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Curves y = x² + c",
+     "alt": "Three equal U-shaped curves above each other for c = −2, 0 and 3. At x = 1 all have the same gradient 2. Only the curve with c = 3 passes through (2, 7)."
+    }
+   ]
+  },
+  {
+   "id": "s3-maths-2-10",
+   "term": 2,
+   "week": 10,
+   "topic": "Introductory Calculus",
+   "subtopic": "Definite integrals and the area under a curve",
+   "minutes": 80,
+   "covers": [
+    "Integration of simple Algebraic functions"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. evaluate a definite integral\n2. find the area between a curve and the x-axis\n3. deal with areas below the x-axis\n4. find the area between a curve and a straight line",
+   "materials": "Graph paper, coloured pencils, scissors",
+   "previous_knowledge": "Students can integrate polynomials and draw quadratic graphs.",
+   "introduction": "Give each group graph paper with the curve y = 4x − x² from x = 0 to x = 4 (1 cm to 1 unit). \"How many square centimetres are under the curve?\" They count whole squares and guess the parts. Write the results on the board; most lie near 10 or 11. \"In ten minutes we shall know it exactly.\"",
+   "presentation": "Step 1: The definite integral. With limits a (below) and b (above):\n∫ from a to b of f(x) dx = F(b) − F(a), where F is an integral of f\nWe write [F(x)] with the limits beside the bracket. The constant c disappears, because it is subtracted from itself.\nExample 1: ∫ from 1 to 3 of (2x + 1) dx = [x² + x] from 1 to 3\n= (9 + 3) − (1 + 1) = 10\nCommon mistake: F(a) − F(b), and signs lost when F(a) is negative. Use brackets.\n\nStep 2: Area. If the curve lies above the x-axis from a to b, the definite integral is the area under it. Reason in short: a thin strip at x has the height y and the width dx, the area y dx; the integral adds all the strips.\nExample 2: y = 4x − x² from 0 to 4 (Figure 1)\n[2x² − x³/3] from 0 to 4 = 32 − 64/3 = 32/3 = 10.7 square units\nCompare with the counted squares. Another check: a triangle or rectangle. Example 1 is a trapezium with the sides 3 and 7 and the width 2: (3 + 7)/2 × 2 = 10.\nEnd of the first period.\n\nStep 3: Below the axis. Example 3: y = x² − 4x + 3 from 0 to 3 (Figure 2). It cuts the axis at 1 and 3.\nF(x) = x³/3 − 2x² + 3x\nFrom 0 to 1: 1/3 − 2 + 3 = 4/3\nFrom 1 to 3: (9 − 18 + 9) − 4/3 = −4/3\nA negative integral means that the area lies below the axis; the area itself is 4/3.\nTotal area = 4/3 + 4/3 = 8/3 square units.\nThe integral from 0 to 3 in one step gives 0. That is why we first find where the curve cuts the axis and sketch it.\n\nStep 4: Between a curve and a line. Example 4: y = 4x − x² and y = x (Figure 3).\nThey meet where 4x − x² = x, x² − 3x = 0, x = 0 and x = 3.\nArea = ∫ from 0 to 3 of (upper − lower) dx\n= ∫ from 0 to 3 of (3x − x²) dx\n= [3x²/2 − x³/3] from 0 to 3\n= 27/2 − 9 = 4.5 square units\n\nStep 5: Meaning. Under a velocity-time graph the area is the distance. Example 5: v = 3t² m/s from t = 0 to t = 2: distance = [t³] from 0 to 2 = 8 m.\nStudents work in pairs: area under y = x² from 0 to 3. (9 square units.) They compare it with the triangle under the straight line to (3, 9): 13.5.\n\nBoard summary:\n∫ from a to b of f(x) dx = F(b) − F(a)\n∫ from 1 to 3 of (2x + 1) dx = [x² + x] = 12 − 2 = 10\nArea under a curve above the x-axis = definite integral\ny = 4x − x² from 0 to 4: 32 − 64/3 = 32/3\nBelow the axis the integral is negative; the area is its positive value. Split at the points where the curve cuts the axis.\ny = x² − 4x + 3 from 0 to 3: 4/3 + 4/3 = 8/3\nBetween two graphs: find the meeting points, integrate upper − lower\ny = 4x − x² and y = x: 27/2 − 9 = 4.5\nArea under a velocity-time graph = distance",
+   "evaluation": "1. Evaluate ∫ from 0 to 2 of 3x² dx.\n2. Evaluate ∫ from 1 to 4 of (2x − 3) dx.\n3. Find the area under y = x² + 1 from x = 0 to x = 3.\n4. Find the area enclosed by y = 6x − x² and the x-axis.\n5. What does a negative definite integral tell you about the curve?\n6. v = 6t − t² m/s. Find the distance covered from t = 0 to t = 3.\nAnswers:\n1. 8\n2. [x² − 3x]: 4 − (−2) = 6\n3. 9 + 3 = 12 square units\n4. From 0 to 6: 108 − 72 = 36 square units\n5. That (more of) the area lies below the x-axis\n6. 27 − 9 = 18 m",
+   "conclusion": "Compare the best counted value of the introduction with 32/3. Let a student explain why the constant c is not needed today.",
+   "assignment": "1. Evaluate (a) ∫ from −1 to 2 of (x² + 2) dx (b) ∫ from 1 to 2 of 4/x² dx.\n2. Find the area enclosed by y = x² − 9 and the x-axis.\n3. Find the area between y = x² and y = 2x.\n4. Find the area between y = x² − 2x, the x-axis and the lines x = 0 and x = 3. Draw a sketch first.\nAnswers:\n1. (a) (8/3 + 4) − (−1/3 − 2) = 9 (b) [−4/x]: −2 + 4 = 2\n2. The integral from −3 to 3 is −36; area 36 square units\n3. x = 0 and 2: 4 − 8/3 = 4/3 square units\n4. From 0 to 2: −4/3; from 2 to 3: 4/3; area 8/3 square units",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Area under y = 4x − x²",
+     "alt": "An arch from (0, 0) over its top (2, 4) to (4, 0) on squared paper. The area between the curve and the x-axis is shaded: 32/3 square units."
+    },
+    {
+     "n": 2,
+     "title": "y = x² − 4x + 3 from 0 to 3",
+     "alt": "A U-shaped curve through (0, 3), (1, 0), (2, −1) and (3, 0). The area from 0 to 1 lies above the x-axis, the hatched area from 1 to 3 below it. Each is 4/3."
+    },
+    {
+     "n": 3,
+     "title": "Area between y = 4x − x² and y = x",
+     "alt": "The arch and the line y = x meet at (0, 0) and (3, 3). The shaded area between them is 4.5 square units."
+    }
+   ]
+  },
+  {
+   "id": "s3-maths-3-01",
+   "term": 3,
+   "week": 1,
+   "topic": "Revision 1",
+   "subtopic": "Number work, bases and everyday money",
+   "minutes": 80,
+   "covers": [],
+   "objectives": "By the end of the lesson, students should be able to:\n1. calculate with mixed numbers, decimals and standard form without a calculator\n2. convert between bases and find an unknown base\n3. solve problems on ratio, percentage, profit, discount and hire purchase\n4. check an answer by estimation",
+   "materials": "Chalkboard, question slips for four groups, exercise books for a personal list of mistakes",
+   "previous_knowledge": "Students have met all these topics from JSS 1 to SS 3.",
+   "introduction": "Start a \"mistake market\". Write 0.3 × 0.2 = 0.6, 1/2 + 1/3 = 2/5 and \"20% off, then 20% off again = 40% off\" on the board. Students buy each mistake by explaining it. (0.06; 5/6; 36% off.) \"Marks are lost less by hard topics than by small slips. In this term each of you keeps a list of personal slips.\"",
+   "presentation": "Step 1: Fractions and brackets. Question 1: simplify (2 1/3 + 1 1/2) ÷ (3 1/4 − 1 1/3).\nFirst bracket: 7/3 + 3/2 = 14/6 + 9/6 = 23/6\nSecond bracket: 13/4 − 4/3 = 39/12 − 16/12 = 23/12\n23/6 ÷ 23/12 = 23/6 × 12/23 = 2\nTip: change mixed numbers to improper fractions first; never multiply out what may cancel.\n\nStep 2: Standard form. Question 2: evaluate (0.0048 × 350)/0.021.\n= (4.8 × 10⁻³ × 3.5 × 10²)/(2.1 × 10⁻²)\n= (16.8/2.1) × 10⁻³⁺²⁺²\n= 8 × 10¹ = 80\nEstimate: 0.005 × 350 is nearly 1.8, and 1.8 ÷ 0.02 is 90. Good.\n\nStep 3: Bases. Question 3: (a) 243₅ + 134₅\n3 + 4 = 7 = 1 five and 2; write 2, carry 1\n4 + 3 + 1 = 8 = 1 five and 3; write 3, carry 1\n2 + 1 + 1 = 4\nSum: 432₅. Check in base ten: 73 + 44 = 117, and 4 × 25 + 3 × 5 + 2 = 117.\n(b) 35 in base x is 23 in base ten: 3x + 5 = 23, x = 6.\nEnd of the first period.\n\nStep 4: Ratio and percentage. Question 4: share ₦91,000 among three heirs in the ratio 1/2 : 1/3 : 1/4.\nMultiply by 12: 6 : 4 : 3, together 13 parts. One part = ₦7,000.\nShares: ₦42,000, ₦28,000, ₦21,000. The sum is ₦91,000.\nQuestion 5: a trader buys a fan for ₦12,000. What price must she mark if she wants to give 10% discount and still gain 12.5%?\nSelling price = 12,000 × 1.125 = ₦13,500\nThis is 90% of the marked price M: 0.9M = 13,500, M = ₦15,000\nCommon mistake: adding 22.5% to ₦12,000. The two percentages belong to different sums.\n\nStep 5: Hire purchase. Question 6: a freezer costs ₦180,000 cash, or a deposit of 20% and 12 monthly payments of ₦13,800.\nDeposit = ₦36,000; payments = 12 × 13,800 = ₦165,600\nTotal = ₦201,600, extra = ₦21,600\nExtra per cent of the cash price = 21,600/180,000 × 100% = 12%\n\nStep 6: Group circuit. Four groups solve questions 1 to 4 of the evaluation, one each, then teach their solution to another group. The teacher only asks \"Why?\" and \"How do you check it?\"\n\nBoard summary:\nMixed numbers: change to improper fractions first.\nStandard form: A × 10ⁿ, A from 1 up to less than 10; add and subtract the indices.\nBase n: carry groups of n. 243₅ + 134₅ = 432₅\nUnknown base: 35 in base x = 3x + 5\nRatio with fractions: multiply by the LCM. 1/2 : 1/3 : 1/4 = 6 : 4 : 3\nGain or loss per cent: of the COST price. Discount: of the MARKED price.\n0.9M = 12,000 × 1.125, M = ₦15,000\nHire purchase: total = deposit + all payments; extra = total − cash price\nEstimate before you calculate.",
+   "evaluation": "1. Simplify 5 1/4 − 2 2/3 × 1 1/8.\n2. Evaluate (3.6 × 10⁴)/(4.5 × 10⁻²) in standard form.\n3. Calculate 312₄ − 123₄ in base four.\n4. A radio sold at ₦22,000 brings a gain of 10%. Find the cost price.\n5. After a discount of 15% a bag costs ₦10,200. Find the marked price.\n6. A car uses 12 litres of petrol for 150 km. How many litres does it need for 400 km?\nAnswers:\n1. Multiply first: 8/3 × 9/8 = 3; 5 1/4 − 3 = 2 1/4\n2. 3.6/4.5 = 0.8; 0.8 × 10⁶ = 8 × 10⁵\n3. 123₄: 2 − 3 borrow 4: 6 − 3 = 3; 0 − 2 borrow 4: 4 − 2 = 2; 2 − 1 = 1; result 123₄ (check: 54 − 27 = 27)\n4. 110% = 22,000, 1% = 200, 100% = ₦20,000\n5. 85% = 10,200, 1% = 120, 100% = ₦12,000\n6. 12/150 × 400 = 32 litres",
+   "conclusion": "Each student writes two entries into the personal list of mistakes, with the wrong line and the right line beside it.",
+   "assignment": "1. Simplify (4 1/2 − 1 2/3)/(2 5/6 + 1 5/12).\n2. Convert 1101101₂ to base ten and 109 in base ten to base eight.\n3. Three partners put ₦300,000, ₦450,000 and ₦750,000 into a business. The profit of ₦240,000 is shared in the ratio of their capital. Find the shares.\n4. A price rises by 25%. By what percentage must the new price fall to come back to the old one?\nAnswers:\n1. Numerator 9/2 − 5/3 = 17/6; denominator 17/6 + 17/12 = 51/12 = 17/4; 17/6 × 4/17 = 2/3\n2. 64 + 32 + 8 + 4 + 1 = 109; 109 = 1 × 64 + 5 × 8 + 5, so 155 in base eight\n3. Ratio 2 : 3 : 5, one part ₦24,000: ₦48,000, ₦72,000, ₦120,000\n4. From 125 back to 100: 25/125 × 100% = 20%"
+  },
+  {
+   "id": "s3-maths-3-02",
+   "term": 3,
+   "week": 2,
+   "topic": "Revision 2",
+   "subtopic": "Indices, logarithms, surds, sets and modular arithmetic",
+   "minutes": 80,
+   "covers": [],
+   "objectives": "By the end of the lesson, students should be able to:\n1. simplify expressions with indices, logarithms and surds\n2. solve index equations\n3. solve a three-set problem with a Venn diagram\n4. calculate in a given modulus",
+   "materials": "Chalkboard, coloured chalk, slips with one expression each",
+   "previous_knowledge": "Students know the laws of indices and logarithms, surds, sets and modular arithmetic from SS 1 to SS 3.",
+   "introduction": "Play \"family names\": write 8, 9, 16, 25, 27, 32, 64, 81, 125, 128, 243, 625 on the board. Students call each number as a power of a prime as fast as they can (2³, 3², 2⁴, ...). \"Whoever knows these twelve numbers by heart solves half of all index questions at sight.\"",
+   "presentation": "Step 1: Indices. Question 1: evaluate 27^(2/3) times 16^(−3/4).\nThe denominator of the index is the root, the numerator the power: (³√27)² = 9\n16^(−3/4) = 1/(⁴√16)³ = 1/8\nProduct: 9/8\nQuestion 2: solve 4ˣ⁺¹ = 8ˣ⁻¹.\n2²ˣ⁺² = 2³ˣ⁻³, 2x + 2 = 3x − 3, x = 5\nCheck: 4⁶ = 4,096 and 8⁴ = 4,096.\n\nStep 2: Logarithms. Question 3: simplify log₅ 12.5 + log₅ 2 − log₃ (1/9).\nlog₅ 25 − (−2) = 2 + 2 = 4\nQuestion 4: log x = 2 log 6 − log 4 + 1. Find x.\nlog x = log 36 − log 4 + log 10 = log (36/4 × 10) = log 90, x = 90\nTip: write 1 as log 10 before you join.\n\nStep 3: Surds. Question 5: simplify (√75 − √12)/√3 and 3/(√6 − √3).\n(5√3 − 2√3)/√3 = 3√3/√3 = 3\n3(√6 + √3)/(6 − 3) = √6 + √3\nEnd of the first period.\n\nStep 4: Three sets. Question 6: of 60 candidates, 32 chose Mathematics club (M), 28 Press club (P), 26 Chess club (C); 12 chose M and P, 10 P and C, 11 M and C, and 5 all three. How many chose (a) none (b) exactly one club?\nAlways fill from the middle outwards (Figure 1): all three 5; M and P only 12 − 5 = 7; P and C only 10 − 5 = 5; M and C only 11 − 5 = 6.\nM only: 32 − (7 + 6 + 5) = 14; P only: 28 − (7 + 5 + 5) = 11; C only: 26 − (6 + 5 + 5) = 10\nTogether: 14 + 11 + 10 + 7 + 5 + 6 + 5 = 58\n(a) 60 − 58 = 2 (b) 14 + 11 + 10 = 35\nCommon mistake: writing 12 into the region \"M and P only\".\n\nStep 5: Modular arithmetic. Question 7: today is Thursday. Which day is it in 80 days? 80 = 11 × 7 + 3, so 3 days on: Sunday.\nQuestion 8: solve 5x ≡ 3 (mod 7). Try 0 to 6: 5 × 2 = 10 ≡ 3, x = 2.\n\nStep 6: Relay. Each row gets five slips. One student simplifies the first, passes the chalk, and so on. A mistake may be corrected only by the next runner.\n\nBoard summary:\na^(m/n) = (ⁿ√a)ᵐ; a⁻ⁿ = 1/aⁿ\n27^(2/3) = 9; 16^(−3/4) = 1/8\nEqual bases first: 4ˣ⁺¹ = 8ˣ⁻¹ becomes 2²ˣ⁺² = 2³ˣ⁻³, x = 5\nlog M + log N = log MN; log M − log N = log (M/N); 1 = log 10\nRationalise with the conjugate: 3/(√6 − √3) = √6 + √3\nVenn diagram: begin with the middle. \"M and P\" contains \"all three\".\nOnly M = 32 − (7 + 6 + 5) = 14; none = 60 − 58 = 2\nmod 7: 80 ≡ 3",
+   "evaluation": "1. Evaluate 32^(3/5) divided by 9^(3/2).\n2. Solve 9ˣ = 3ˣ⁺⁴.\n3. Simplify log₂ 40 − log₂ 5.\n4. Simplify √80 − √45 + √5.\n5. In a class of 45, 30 students speak Hausa, 25 speak English at home and 4 neither. How many speak both?\n6. Calculate 4 × 6 + 5 (mod 9).\nAnswers:\n1. (⁵√32)³ = 8; (√9)³ = 27; 8/27\n2. 3²ˣ = 3ˣ⁺⁴, 2x = x + 4, x = 4\n3. log₂ 8 = 3\n4. 4√5 − 3√5 + √5 = 2√5\n5. 45 − 4 = 41 speak at least one; 30 + 25 − 41 = 14\n6. 29 = 27 + 2, so 2",
+   "conclusion": "Ask: \"Which of the topics today would you choose first in an examination, and which one do you still avoid?\" Students mark the second one for home study.",
+   "assignment": "1. Simplify (x³y⁻²)² ÷ (x⁴y⁻⁵).\n2. Solve log₃ (x + 7) − log₃ (x − 1) = 2.\n3. Write (2 + √3)/(2 − √3) in the form a + b√3.\n4. In a survey of 100 homes, 48 have a radio (R), 60 a television (T), 35 a generator (G); 25 have R and T, 18 T and G, 12 R and G; 8 have none. How many have all three?\nAnswers:\n1. x⁶y⁻⁴ ÷ (x⁴y⁻⁵) = x²y\n2. (x + 7)/(x − 1) = 9, x + 7 = 9x − 9, 8x = 16, x = 2\n3. (2 + √3)²/(4 − 3) = 7 + 4√3\n4. 92 = 48 + 60 + 35 − 25 − 18 − 12 + x = 88 + x, x = 4",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Clubs of 60 candidates",
+     "alt": "Three circles M, P and C. M only 14, P only 11, C only 10; M and P only 7, P and C only 5, M and C only 6; all three 5; outside 2."
+    }
+   ]
+  },
+  {
+   "id": "s3-maths-3-03",
+   "term": 3,
+   "week": 3,
+   "topic": "Revision 3",
+   "subtopic": "Algebraic expressions, formulae and variation",
+   "minutes": 80,
+   "covers": [],
+   "objectives": "By the end of the lesson, students should be able to:\n1. factorise four kinds of expressions\n2. simplify algebraic fractions\n3. change the subject of a formula with roots, squares and repeated letters\n4. solve problems on joint and partial variation",
+   "materials": "Chalkboard, cards with 12 expressions for sorting",
+   "previous_knowledge": "Students have learnt factorisation, algebraic fractions, formulae and variation in JSS 3 to SS 2.",
+   "introduction": "Hand out the cards. Without calculating, groups sort them into four heaps: common factor, grouping, difference of two squares, three-term quadratic. The first correct sorting wins. \"Seeing what kind of question it is saves more time than writing fast.\"",
+   "presentation": "Step 1: Factorising. Order of questions to ask: common factor? two squares? three terms? four terms?\nQuestion 1: 6x² − x − 12. Product 6 × (−12) = −72, sum −1: the numbers are −9 and 8.\n6x² − 9x + 8x − 12 = 3x(2x − 3) + 4(2x − 3) = (2x − 3)(3x + 4)\nQuestion 2: 2ax − 6ay − bx + 3by = 2a(x − 3y) − b(x − 3y) = (x − 3y)(2a − b)\nQuestion 3: 18m² − 50 = 2(9m² − 25) = 2(3m + 5)(3m − 5). The common factor 2 is what many forget.\n\nStep 2: Fractions. Question 4: simplify (x² − 9)/(x² − x − 6) × (2x + 4)/(x + 3).\n= (x − 3)(x + 3)/[(x − 3)(x + 2)] × 2(x + 2)/(x + 3) = 2\nTest with x = 4: 7/6 × 12/7 = 2.\n\nStep 3: Change of subject. Question 5: make l the subject of T = 2π√(l/g).\nT/2π = √(l/g)\nT²/4π² = l/g\nl = gT²/4π²\nQuestion 6: make x the subject of y = (ax + b)/(x − c).\ny(x − c) = ax + b\nxy − ax = b + cy (all terms with x on one side)\nx(y − a) = b + cy\nx = (b + cy)/(y − a)\nRule: work backwards from the outside towards the letter; if the letter occurs twice, collect and factorise.\nEnd of the first period.\n\nStep 4: Joint variation. Question 7: y varies directly as the square of x and inversely as z. y = 12 when x = 4 and z = 2. Find y when x = 6 and z = 9.\ny = kx²/z\n12 = 16k/2, k = 1.5\ny = 1.5 × 36/9 = 6\nAlways three lines: the law, the constant, the new value.\n\nStep 5: Partial variation. Question 8: the cost of printing a school magazine is partly constant and partly varies as the number of copies. 50 copies cost ₦65,000 and 80 copies ₦95,000. Find the cost of 120 copies.\nC = a + bn\na + 50b = 65,000 and a + 80b = 95,000\n30b = 30,000, b = 1,000, a = 15,000\nC = 15,000 + 120 × 1,000 = ₦135,000\nCommon mistake: C = kn. Doubling the copies does not double the cost.\n\nStep 6: Pairs. Student A writes an expanded product of two brackets, student B factorises it; then they change. Three rounds each.\n\nBoard summary:\nFactorise: 1. common factor 2. difference of two squares 3. three terms 4. grouping\n6x² − x − 12 = (2x − 3)(3x + 4)\n2ax − 6ay − bx + 3by = (x − 3y)(2a − b)\n18m² − 50 = 2(3m + 5)(3m − 5)\nT = 2π√(l/g): l = gT²/4π²\nLetter twice: collect, factorise, divide.\nJoint: y = kx²/z. Partial: C = a + bn (two unknown constants, two equations)\nC = 15,000 + 1,000n; 120 copies cost ₦135,000\nTest with a simple number.",
+   "evaluation": "1. Factorise 5x² + 13x − 6.\n2. Factorise 3a² − 12b².\n3. Simplify (x² − 4x + 4)/(x² − 4).\n4. Make r the subject of V = 4/3 πr³.\n5. Make t the subject of p = (t + 2)/(t − 3).\n6. x varies inversely as the square root of y; x = 6 when y = 16. Find y when x = 8.\nAnswers:\n1. 5x² + 15x − 2x − 6 = (x + 3)(5x − 2)\n2. 3(a + 2b)(a − 2b)\n3. (x − 2)²/[(x + 2)(x − 2)] = (x − 2)/(x + 2)\n4. r³ = 3V/4π, r = ³√(3V/4π)\n5. pt − 3p = t + 2, t(p − 1) = 3p + 2, t = (3p + 2)/(p − 1)\n6. x = k/√y, k = 6 × 4 = 24; √y = 24/8 = 3, y = 9",
+   "conclusion": "Each group puts one of the cards on the board and tells the class by which sign they recognised its type.",
+   "assignment": "1. Factorise (a) 12y² − 5y − 3 (b) x² − y² + 4x + 4y.\n2. Express 3/(x − 2) − 2/(x + 1) + 1/2 as one fraction with the denominator 2(x − 2)(x + 1).\n3. Make v the subject of 1/f = 1/u + 1/v.\n4. The time a journey takes is partly constant (loading) and partly varies as the distance. 60 km take 2 hours, 150 km take 3 1/2 hours. How long do 240 km take?\nAnswers:\n1. (a) (4y − 3)(3y + 1) (b) (x + y)(x − y + 4)\n2. [6(x + 1) − 4(x − 2) + (x² − x − 2)]/[2(x − 2)(x + 1)] = (x² + x + 12)/[2(x − 2)(x + 1)]\n3. 1/v = 1/f − 1/u = (u − f)/(fu), v = fu/(u − f)\n4. a + 60b = 2, a + 150b = 3.5: b = 1/60, a = 1; 1 + 4 = 5 hours"
+  },
+  {
+   "id": "s3-maths-3-04",
+   "term": 3,
+   "week": 4,
+   "topic": "Revision 4",
+   "subtopic": "Equations, graphs and progressions",
+   "minutes": 80,
+   "covers": [],
+   "objectives": "By the end of the lesson, students should be able to:\n1. solve linear, quadratic and simultaneous equations by a suitable method\n2. solve equations with a graph\n3. solve problems on arithmetic and geometric progressions",
+   "materials": "Graph paper, ruler, chalkboard",
+   "previous_knowledge": "Students have solved all these kinds of equations and know A.P. and G.P. from SS 2.",
+   "introduction": "Write five equations on the board and give one minute: students write beside each only the METHOD they would use. 3x − 7 = 11; x² = 49; x² − 5x + 6 = 0; x² − 5x + 1 = 0; x + y = 8 with xy = 15. (Balance; root with ±; factors; formula; substitution.) Compare: \"Choosing is the first mark.\"",
+   "presentation": "Step 1: Quadratic equations. Question 1: 2x² − 7x − 4 = 0.\n(2x + 1)(x − 4) = 0, x = −1/2 or 4\nQuestion 2: x² − 5x + 1 = 0, to 2 decimal places.\nx = (5 ± √21)/2 = (5 ± 4.583)/2 = 4.79 or 0.21\nTip: \"to 2 decimal places\" in a question is a hint that factors will not work.\n\nStep 2: Simultaneous equations. Question 3: x − y = 2 and x² + y² = 34.\nx = y + 2\n(y + 2)² + y² = 34\n2y² + 4y − 30 = 0\ny² + 2y − 15 = 0\n(y − 3)(y + 5) = 0\ny = 3, x = 5 or y = −5, x = −3\n\nStep 3: Graph. Question 4: draw y = 6 + x − x² for x from −3 to 4 and solve with it (a) 6 + x − x² = 0 (b) 6 + x − x² = x + 2.\nx: −3, −2, −1, 0, 1, 2, 3, 4\ny: −6, 0, 4, 6, 6, 4, 0, −6\nThe curve is an arch, because x² has a minus sign (Figure 1). Greatest value 6.25 at x = 0.5.\n(a) y = 0: x = −2 and x = 3\n(b) draw the line y = x + 2: it meets the curve at x = −2 and x = 2\nCommon mistake: −x² for x = −3 written as +9. It is −9.\nEnd of the first period.\n\nStep 4: A.P. Question 5: the 3rd term is 11 and the 8th term is 31. Find the sum of the first 20 terms.\na + 2d = 11, a + 7d = 31, so 5d = 20, d = 4, a = 3\nS₂₀ = 20/2 × [2 × 3 + 19 × 4] = 10 × 82 = 820\n\nStep 5: G.P. Question 6: the 2nd term is 6 and the 5th term is 162. Find the sum of the first 6 terms.\nar = 6, ar⁴ = 162, so r³ = 27, r = 3, a = 2\nS₆ = 2(3⁶ − 1)/(3 − 1) = 729 − 1 = 728\n\nStep 6: Word problem in groups. Question 7: a number of students share 60 mangoes equally. If there were 3 students fewer, each would get 1 mango more. How many students are there?\n60/(n − 3) − 60/n = 1\n180 = n² − 3n\nn² − 3n − 180 = 0\n(n − 15)(n + 12) = 0, n = 15\nCheck: 60/15 = 4 and 60/12 = 5.\n\nBoard summary:\nQuadratic: factors if they are quick, else x = [−b ± √(b² − 4ac)]/2a\nOne linear, one quadratic: substitute from the linear equation; write pairs.\nGraph: y = 6 + x − x²; roots −2 and 3; with y = x + 2: x = −2 and 2\nA.P.: Tₙ = a + (n − 1)d; Sₙ = n/2 × [2a + (n − 1)d]; subtract the equations\nG.P.: Tₙ = arⁿ⁻¹; Sₙ = a(rⁿ − 1)/(r − 1); divide the equations\n3rd term 11, 8th term 31: d = 4, a = 3, S₂₀ = 820\n2nd term 6, 5th term 162: r = 3, a = 2, S₆ = 728",
+   "evaluation": "1. Solve (2x − 1)/3 = (x + 4)/2.\n2. Solve 3x² + 5x = 2.\n3. Solve 2x + y = 1 and x − 3y = 11.\n4. Use Question 4: for which x is 6 + x − x² greater than 0?\n5. Find the sum of all odd numbers from 1 to 99.\n6. The first term of a G.P. is 48 and the sum to infinity is 96. Find the common ratio.\nAnswers:\n1. 4x − 2 = 3x + 12, x = 14\n2. (3x − 1)(x + 2) = 0, x = 1/3 or −2\n3. From the first y = 1 − 2x; x − 3 + 6x = 11, x = 2, y = −3\n4. −2 < x < 3\n5. 50 terms: 50/2 × (1 + 99) = 2,500\n6. 48/(1 − r) = 96, 1 − r = 1/2, r = 1/2",
+   "conclusion": "Repeat the one-minute choice of the introduction with five new equations from the students themselves.",
+   "assignment": "1. Solve x² + 4x − 7 = 0, to 2 decimal places.\n2. Draw y = x² − 2x − 5 for x from −2 to 4 and use it to solve x² − 2x − 5 = 0 and x² − 3x − 4 = 0.\n3. Three numbers in A.P. have the sum 27 and the product 504. Find them.\n4. A two-digit number is 4 times the sum of its digits. If 27 is added, the digits change places. Find the number.\nAnswers:\n1. x = −2 ± √11 = −2 ± 3.317: 1.32 or −5.32\n2. y: 3, −2, −5, −6, −5, −2, 3; x = −1.4 and 3.4; for the second draw y = x − 1: x = −1 and 4\n3. 9 − d, 9, 9 + d: 9(81 − d²) = 504, d² = 25; 4, 9, 14\n4. 10a + b = 4(a + b) gives b = 2a; 10a + b + 27 = 10b + a gives b − a = 3; a = 3, b = 6: 36",
+   "figures": [
+    {
+     "n": 1,
+     "title": "y = 6 + x − x² and y = x + 2",
+     "alt": "An arch through (−3, −6), (−2, 0), (0, 6), (1, 6), (3, 0) and (4, −6). The rising line y = x + 2 meets it at (−2, 0) and (2, 4)."
+    }
+   ]
+  },
+  {
+   "id": "s3-maths-3-05",
+   "term": 3,
+   "week": 5,
+   "topic": "Revision 5",
+   "subtopic": "Inequalities and linear programming",
+   "minutes": 80,
+   "covers": [],
+   "objectives": "By the end of the lesson, students should be able to:\n1. solve linear inequalities and show the solution on a number line\n2. solve a simple quadratic inequality with a sketch\n3. turn a story into inequalities\n4. find the best solution at the corners of the region",
+   "materials": "Graph paper, ruler, coloured pencils",
+   "previous_knowledge": "Students can solve inequalities in one variable and draw regions for inequalities in two variables.",
+   "introduction": "Ask for sentences from daily life with \"at least\" and \"at most\": a bus carries at most 14 passengers; one must be at least 18 to vote; a pot of rice needs at least 3 cups of water. Students translate each into a sign. Note who mixes up ≤ and ≥ and repeat with new sentences until the class is sure.",
+   "presentation": "Step 1: One variable. Question 1: solve 2(3 − x) < x + 9.\n6 − 2x < x + 9\n−3x < 3\nx > −1 (divided by a negative number: sign turned)\nQuestion 2: (x + 1)/2 − (x − 2)/3 ≥ 1\nTimes 6: 3(x + 1) − 2(x − 2) ≥ 6\n3x + 3 − 2x + 4 ≥ 6\nx ≥ −1\nCommon mistake: −2 × (−2) written as −4.\n\nStep 2: A quadratic inequality. Question 3: x² − x − 6 < 0. The curve y = (x − 3)(x + 2) is a U that cuts the x-axis at −2 and 3. It is below the axis between them, so −2 < x < 3. For x² − x − 6 > 0 the answer is x < −2 or x > 3. Always make the small sketch.\nEnd of the first period.\n\nStep 3: From story to signs. Question 4: Farmer Terver has 8 hectares for maize (x) and beans (y). Maize needs 2 days of work a hectare, beans 4 days; he has 24 days. He needs at least 2 hectares of maize for his family. The gain is ₦40,000 on a hectare of maize and ₦60,000 on beans.\nLand: x + y ≤ 8\nWork: 2x + 4y ≤ 24, or x + 2y ≤ 12\nFamily: x ≥ 2, and also y ≥ 0\nGain: P = 40,000x + 60,000y\nLet students say in words what each line means.\n\nStep 4: The graph. Draw the lines x + y = 8 through (8, 0) and (0, 8); x + 2y = 12 through (12, 0) and (0, 6); x = 2. Test (3, 1) in every inequality, then shade the common region (Figure 1).\nCorners: (2, 0), (8, 0), (2, 5), and x + y = 8 with x + 2y = 12: y = 4, x = 4: (4, 4)\n\nStep 5: The best corner.\n(2, 0): ₦80,000\n(8, 0): ₦320,000\n(4, 4): 160,000 + 240,000 = ₦400,000\n(2, 5): 80,000 + 300,000 = ₦380,000\nHe should plant 4 hectares of each. At this corner both the land and the days are fully used.\nAnother way: slide a ruler parallel to 40x + 60y = 240 away from the origin; the last corner it touches is the best one.\n\nStep 6: What if? Groups change one fact and look again: beans bring ₦90,000 a hectare. (P at (2, 5) = 80,000 + 450,000 = ₦530,000; at (4, 4) = ₦520,000. Now (2, 5) is best.) So the best plan depends on the prices.\n\nBoard summary:\nDividing by a negative number turns the sign.\n2(3 − x) < x + 9: x > −1\nx² − x − 6 < 0: sketch the U; between the roots: −2 < x < 3\nLinear programming:\n1. letters for the unknowns 2. inequalities from the story 3. lines and common region 4. corners 5. value at each corner 6. answer in words\nx + y ≤ 8, x + 2y ≤ 12, x ≥ 2, y ≥ 0\nCorners (2, 0), (8, 0), (4, 4), (2, 5)\nP = 40,000x + 60,000y: greatest ₦400,000 at (4, 4)",
+   "evaluation": "1. Solve 7 − 3x ≥ 1.\n2. List the integers with −4 ≤ 3x − 1 < 8.\n3. Solve x² − 4 > 0.\n4. Write as inequalities: \"Ada buys x pens at ₦200 and y books at ₦500 with at most ₦5,000, and at least twice as many pens as books.\"\n5. Find the corner where x + 3y = 9 and 2x + y = 8 meet.\n6. The corners of a region are (1, 1), (6, 1), (4, 5) and (1, 4). Find the least and the greatest value of 3x + 2y.\nAnswers:\n1. −3x ≥ −6, x ≤ 2\n2. −3 ≤ 3x < 9, −1 ≤ x < 3: −1, 0, 1, 2\n3. x < −2 or x > 2\n4. 200x + 500y ≤ 5,000; x ≥ 2y; x ≥ 0, y ≥ 0\n5. From the second y = 8 − 2x; x + 24 − 6x = 9, x = 3, y = 2\n6. 5, 20, 22, 11: least 5, greatest 22",
+   "conclusion": "Students name the step of linear programming that costs them most time and exchange one practical tip for it.",
+   "assignment": "1. Solve 3(x + 2) − 5(x − 1) > 1 and show the solution on a number line.\n2. A school hires small buses (18 seats, ₦30,000) and large buses (30 seats, ₦40,000) for 180 students. At most 7 buses can park. Let x be the number of small and y of large buses. Write the inequalities, draw the region and find the cheapest choice.\n3. Solve 5 + 4x − x² > 0.\n4. Give two inequalities whose common solution is empty.\nAnswers:\n1. 3x + 6 − 5x + 5 > 1, −2x > −10, x < 5\n2. 18x + 30y ≥ 180 (3x + 5y ≥ 30), x + y ≤ 7, x ≥ 0, y ≥ 0; corners (0, 6), (0, 7), (2.5, 4.5); cost at (0, 6) ₦240,000, at (0, 7) ₦280,000, at (2.5, 4.5) ₦255,000: 6 large buses\n3. (5 − x)(1 + x) > 0, an arch: −1 < x < 5\n4. For example x > 4 and x < 1",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Terver's farm",
+     "alt": "The shaded region between the lines x = 2, x + y = 8, x + 2y = 12 and the x-axis has the corners (2, 0), (8, 0), (4, 4) and (2, 5). One unit is one hectare."
+    }
+   ]
+  },
+  {
+   "id": "s3-maths-3-06",
+   "term": 3,
+   "week": 6,
+   "topic": "Revision 6",
+   "subtopic": "Mensuration of plane shapes and solids",
+   "minutes": 80,
+   "covers": [],
+   "objectives": "By the end of the lesson, students should be able to:\n1. calculate arcs, sectors and segments\n2. calculate surface areas and volumes of prisms, cones and bodies made of several parts\n3. use the ratios of similar shapes and solids\n4. keep units and formulas under control",
+   "materials": "Chalkboard, a paper sector, a milk tin, four-figure tables",
+   "previous_knowledge": "Students know the formulas of plane shapes and solids from JSS 1 to SS 3.",
+   "introduction": "Draw a three-column table on the board: length, area, volume. Call out formulas and units: 2πr, πr²h, 4πr², 1/2 (a + b)h, cm³, litre, hectare. Students point to the column. \"Look at the powers: one length, two lengths multiplied, three lengths multiplied. A formula with r² can never be a volume, unless a height stands beside it.\"",
+   "presentation": "Take π = 22/7.\nStep 1: Sector and cone. Question 1: a sector has the radius 21 cm and the angle 120°. Find its perimeter and area.\nArc = 120/360 × 2 × 22/7 × 21 = 44 cm\nPerimeter = 44 + 21 + 21 = 86 cm (the two radii belong to it)\nArea = 120/360 × 22/7 × 21² = 462 cm²\nQuestion 2: the sector is bent into a cone. Find the radius and the height of the cone.\nThe arc becomes the circle of the base: 2πr = 44, r = 7 cm\nThe radius of the sector becomes the slant height: l = 21\nh = √(21² − 7²) = √392 = 14√2 = 19.8 cm\n\nStep 2: Segment. Question 3: a chord makes an angle of 90° at the centre of a circle of radius 14 cm. Find the area of the minor segment.\nSector = 1/4 × 22/7 × 196 = 154 cm²; triangle = 1/2 × 14 × 14 = 98 cm²\nSegment = 154 − 98 = 56 cm²\nEnd of the first period.\n\nStep 3: A body with several parts. Question 4: a grain store is a cylinder of radius 3.5 m and height 10 m with a cone of height 1.2 m as its roof (Figure 1). Find its volume and the area of the roof.\nCylinder: 22/7 × 3.5² × 10 = 385 m³\nCone: 1/3 × 22/7 × 3.5² × 1.2 = 15.4 m³\nTotal: 400.4 m³\nSlant height: l = √(3.5² + 1.2²) = √13.69 = 3.7 m\nRoof = πrl = 22/7 × 3.5 × 3.7 = 40.7 m²\nCommon mistake: adding the circles between the parts to the surface; they are inside.\n\nStep 4: Prism. Question 5: a water trough 2 m long has a trapezium as cross-section, 50 cm wide at the top, 30 cm at the bottom, 24 cm deep. How many litres does it hold?\nCross-section = 1/2 × (50 + 30) × 24 = 960 cm²\nVolume = 960 × 200 = 192,000 cm³ = 192 litres\nFirst bring all lengths to one unit.\n\nStep 5: Similar solids. If lengths are as a : b, areas are as a² : b² and volumes as a³ : b³.\nQuestion 6: two similar tins are 6 cm and 9 cm high. The small one holds 160 cm³. What does the large one hold?\nRatio of lengths 2 : 3, of volumes 8 : 27\n160 × 27/8 = 540 cm³\nAsk for the ratio of the areas of their labels (4 : 9).\n\nStep 6: Students write their own formula sheet of one page from memory, then compare with a neighbour and complete it.\n\nBoard summary:\nArc = θ/360 × 2πr; sector = θ/360 × πr²; perimeter of a sector = arc + 2r\nSegment = sector − triangle\nSector to cone: arc = 2πr of the base, radius of the sector = slant height\nCone: V = 1/3 πr²h, curved surface = πrl, l² = r² + h²\nPrism: cross-section × length\nTrapezium: 1/2 (a + b)h\nBodies of parts: add volumes; for the surface count only what can be touched outside.\nSimilar: lengths a : b, areas a² : b², volumes a³ : b³\n1 litre = 1,000 cm³; 1 m³ = 1,000 litres; 1 hectare = 10,000 m²",
+   "evaluation": "Take π = 22/7.\n1. Find the area of a sector of radius 7 cm and angle 90°.\n2. The parallel sides of a trapezium are 9 cm and 15 cm and its area is 96 cm². Find its height.\n3. A closed cylinder has radius 7 cm and height 13 cm. Find its total surface area.\n4. A pipe 70 cm long has an outer radius of 5 cm and an inner radius of 4 cm. Find the volume of its material.\n5. Two similar plots have lengths in the ratio 3 : 5. The smaller has an area of 180 m². Find the area of the larger.\n6. A cone has a volume of 462 cm³ and a radius of 7 cm. Find its height.\nAnswers:\n1. 1/4 × 22/7 × 49 = 38.5 cm²\n2. 1/2 × 24 × h = 96, h = 8 cm\n3. 2 × 22/7 × 7 × (7 + 13) = 44 × 20 = 880 cm²\n4. 22/7 × (25 − 16) × 70 = 1,980 cm³\n5. 180 × 25/9 = 500 m²\n6. 1/3 × 22/7 × 49 × h = 462, 154h = 1,386, h = 9 cm",
+   "conclusion": "Read three wrong solutions aloud, such as \"volume = 86 cm²\" or \"roof = πrh\", and let the class name the slip.",
+   "assignment": "Take π = 22/7.\n1. A chord of a circle of radius 10 cm makes an angle of 60° at the centre. Find the length of the chord and the area of the minor segment, to 3 significant figures. (√3 = 1.732)\n2. A rectangular tank 2.5 m by 1.6 m contains 6,000 litres of water. How deep is the water?\n3. A solid is a cone of radius 6 cm and height 8 cm standing on a hemisphere of the same radius. Find its volume and its total surface area in terms of π.\n4. A model of a hall is made to the scale 1 : 50. The floor of the model has an area of 480 cm². Find the area of the real floor in m².\nAnswers:\n1. 10 cm (equilateral triangle); 60/360 × 22/7 × 100 − 1/4 × 1.732 × 100 = 52.38 − 43.30 = 9.08 cm²\n2. 6 m³ ÷ 4 m² = 1.5 m\n3. V = 1/3 π × 36 × 8 + 2/3 π × 216 = 96π + 144π = 240π cm³; surface = π × 6 × 10 + 2π × 36 = 132π cm²\n4. 480 × 2,500 = 1,200,000 cm² = 120 m²",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Grain store",
+     "alt": "A cylinder of radius 3.5 m and height 10 m with a flat cone of height 1.2 m as its roof. The slant height of the roof is 3.7 m."
+    }
+   ]
+  },
+  {
+   "id": "s3-maths-3-07",
+   "term": 3,
+   "week": 7,
+   "topic": "Revision 7",
+   "subtopic": "Angles, polygons, circle theorems, similar triangles and loci",
+   "minutes": 80,
+   "covers": [],
+   "objectives": "By the end of the lesson, students should be able to:\n1. calculate angles of polygons\n2. solve a circle problem with several theorems and give the reasons\n3. use similar triangles and the intercept theorem\n4. construct a triangle and two loci with ruler and compasses",
+   "materials": "Pair of compasses, ruler, protractor, plain paper",
+   "previous_knowledge": "Students know the theorems of plane geometry from JSS 3 to SS 2 and the basic constructions of SS 1.",
+   "introduction": "\"Reason or no reason?\" Say an angle fact and a student names the reason in the short form that is written in brackets: vertically opposite angles, alternate angles, base angles of an isosceles triangle, angle in a semicircle, angles in the same segment, opposite angles of a cyclic quadrilateral. Give one point for the right word and none for \"because it looks equal\".",
+   "presentation": "Step 1: Polygons. The exterior angles of every convex polygon add up to 360°; the interior angles to (n − 2) × 180°.\nQuestion 1: each interior angle of a regular polygon is 156°. How many sides has it?\nExterior angle = 180° − 156° = 24°; n = 360/24 = 15\nQuestion 2: the angles of a pentagon are x, x + 10°, x + 20°, x + 30° and 2x. Find x.\n6x + 60° = 540°, x = 80°\n\nStep 2: A circle with a tangent. Question 3 (Figure 1): AB is a diameter of a circle with centre O. The tangent at C meets AB produced at T. Angle BAC = 32°. Find angles ABC, BCT, CTB and AOC.\nAngle ACB = 90° (angle in a semicircle)\nAngle ABC = 180° − 90° − 32° = 58° (angles of a triangle)\nAngle BCT = 32° (alternate segment)\nAngle CTB = 58° − 32° = 26° (exterior angle ABC of triangle BCT)\nAngle AOC = 2 × 58° = 116° (angle at the centre)\nSecond way as a check: angle OCT = 90° (radius and tangent), angle COT = 180° − 116° = 64°, so angle CTO = 26°.\nTip: write every angle you find into the sketch at once.\nEnd of the first period.\n\nStep 3: Similar triangles. Question 4: in triangle ABC, X lies on AB and Y on AC with XY parallel to BC. AX = 4 cm, XB = 6 cm, BC = 15 cm. Find XY.\nTriangles AXY and ABC have equal angles, so\nXY/BC = AX/AB = 4/10\nXY = 15 × 4/10 = 6 cm\nCommon mistake: 4/6 in place of 4/10. The side of the large triangle is AB = 10 cm.\nThe areas are in the ratio 4² : 10² = 4 : 25.\n\nStep 4: Construction and loci. Question 5: construct triangle ABC with AB = 8 cm, angle ABC = 60° and BC = 6 cm. Then find the point P that is equally far from the lines BA and BC and 5 cm from B. The steps for Figure 2:\nAB with the ruler; 60° at B with compasses; 6 cm on this arm; join AC and measure it (7.2 cm).\nEqually far from the lines BA and BC: the bisector of angle ABC.\n5 cm from B: the arc round B with radius 5 cm.\nP is where both meet.\nRuler and compasses only; leave all arcs visible, they bring the marks.\n\nStep 5: Check by calculation. AC² = 8² + 6² − 2 × 8 × 6 × 0.5 = 52, AC = 7.21 cm. Students compare with their drawings; 1 mm difference is acceptable.\n\nBoard summary:\nInterior angles: (n − 2) × 180°; exterior angles: 360° in all\nRegular, interior 156°: exterior 24°, n = 15\nDiameter: 90° at the circumference. Tangent: 90° to the radius. Tangent and chord: angle in the alternate segment.\nAngle BAC = 32°: ABC = 58°, BCT = 32°, CTB = 26°, AOC = 116°\nXY parallel to BC: AX/AB = AY/AC = XY/BC\nAreas of similar shapes: square of the ratio of the sides\nEqually far from two lines: angle bisector. Equally far from two points: perpendicular bisector. Fixed distance from a point: circle.\nWrite the reason after every step.",
+   "evaluation": "1. Find the sum of the interior angles of an octagon.\n2. Each exterior angle of a regular polygon is 40°. Find the number of sides and an interior angle.\n3. ABCD is a cyclic quadrilateral with AB = AC and angle BAC = 44°. Find angle ADC.\n4. PA and PB are tangents to a circle with centre O, and angle APB = 48°. Find angle AOB and the angle ACB on the major arc.\n5. A stick 1.5 m high has a shadow of 2 m, a tree at the same time a shadow of 12 m. Find the height of the tree.\n6. What is the locus of a point that is always 3 cm from a given line AB (without ends)?\nAnswers:\n1. 6 × 180° = 1,080°\n2. 360/40 = 9 sides; 140°\n3. Angle ABC = (180° − 44°) ÷ 2 = 68° (isosceles); angle ADC = 112° (opposite angles, cyclic quadrilateral)\n4. 180° − 48° = 132°; 66° (angle at the centre)\n5. h/12 = 1.5/2, h = 9 m\n6. Two lines parallel to AB, one on each side, 3 cm from it",
+   "conclusion": "Let the class make one sentence for each theorem of the day that begins with \"If ...\" and ends with \"then ...\".",
+   "assignment": "1. Four angles of a hexagon are 100°, 110°, 130° and 140°. The other two are equal. Find them.\n2. In a circle with centre O the chord AB is 16 cm long and 6 cm from O. Find the radius and the angle AOB, to the nearest degree.\n3. Construct triangle PQR with PQ = 7 cm, PR = 6 cm and angle QPR = 45°. Construct the circle through P, Q and R.\n4. In triangle ABC, X on AB and Y on AC, XY is parallel to BC, AX = 3 cm, XB = 2 cm. The area of triangle ABC is 50 cm². Find the area of the trapezium XBCY.\nAnswers:\n1. 720° − 480° = 240°; 120° each\n2. r = √(64 + 36) = 10 cm; tan (half angle) = 8/6, half angle 53.1°, angle AOB = 106°\n3. The perpendicular bisectors of two sides meet at the centre; the radius is about 3.6 cm.\n4. Triangle AXY = 50 × 9/25 = 18 cm²; trapezium 32 cm²",
+   "figures": [
+    {
+     "n": 1,
+     "title": "A diameter and a tangent",
+     "alt": "AB is a diameter of the circle with centre O and is produced to T. TC is a tangent at C. Angle BAC is 32°, the angle at T is asked for."
+    },
+    {
+     "n": 2,
+     "title": "Construction of triangle ABC and the point P",
+     "alt": "AB = 8 cm, 60° at B made with compasses, BC = 6 cm. The bisector of angle B and the arc of radius 5 cm round B meet at P. All compass marks are visible."
+    }
+   ]
+  },
+  {
+   "id": "s3-maths-3-08",
+   "term": 3,
+   "week": 8,
+   "topic": "Revision 8",
+   "subtopic": "Trigonometry, heights and distances, bearings and the earth",
+   "minutes": 80,
+   "covers": [],
+   "objectives": "By the end of the lesson, students should be able to:\n1. find trigonometric ratios without tables\n2. solve problems on elevation and depression\n3. choose between the sine rule and the cosine rule\n4. solve a problem on bearings and one on latitude",
+   "materials": "Four-figure tables or calculators, ruler, chalkboard",
+   "previous_knowledge": "Students know trigonometric ratios, the sine and cosine rules, bearings, latitude and longitude.",
+   "introduction": "Draw a decision tree on the board together with the class. First question: \"Is there a right angle?\" Yes: SOH CAH TOA or Pythagoras. No: \"Do I know a side and its opposite angle?\" Yes: sine rule. No: cosine rule. Read out six short problems; students point to the end of the branch. \"This little tree decides more marks than any formula.\"",
+   "presentation": "Step 1: Ratios without tables. Question 1: sin θ = 5/13 and θ is obtuse. Find cos θ and tan θ.\nTriangle 5, 12, 13. In the second quadrant only sine is positive: cos θ = −12/13, tan θ = −5/12\nQuestion 2: evaluate sin 60° × cos 30° + tan² 45° − sin 30° × cos 60°.\n√3/2 × √3/2 + 1 − 1/2 × 1/2 = 3/4 + 1 − 1/4 = 3/2\nQuestion 3: solve sin x = −0.5 for x from 0° to 360°. sin 30° = 0.5; sine is negative in the 3rd and 4th quadrants: x = 180° + 30° = 210° and x = 360° − 30° = 330°.\n\nStep 2: Depression. Question 4: from the top of a building 40 m high the angles of depression of two cars on the same side, in line with the building, are 45° and 30° (Figure 1). How far are the cars apart?\nNear car: d₁ = 40/tan 45° = 40 m\nFar car: d₂ = 40/tan 30° = 40√3 = 69.3 m\nDistance = 29.3 m\nCommon mistake: placing the angles at the wall of the building.\nEnd of the first period.\n\nStep 3: Which rule? Question 5: the sides of a triangle are 5 cm, 6 cm and 7 cm. Find its largest angle and its area.\nThree sides: cosine rule. cos θ = (25 + 36 − 49)/(2 × 5 × 6) = 12/60 = 0.2\nθ = 78.5°\nArea = 1/2 × 5 × 6 × sin 78.5° = 14.7 cm²\n\nStep 4: Bearings. Question 6: two boats leave a jetty J. A goes 12 km on a bearing of 035°, B goes 9 km on 125°. Find AB and the bearing of B from A.\nAngle AJB = 125° − 35° = 90°\nAB = √(12² + 9²) = 15 km\ntan JAB = 9/12, angle JAB = 36.9°\nBearing of J from A = 215°; bearing of B from A = 215° − 36.9° = 178.1°\nAlways draw a north line at the point after \"from\".\n\nStep 5: The earth. Question 7: two places lie on latitude 60° N, one at 30° W, one at 15° E. Find their distance along the parallel (R = 6,400 km, π = 22/7).\nθ = 45°, r = 6,400 × cos 60° = 3,200 km\nDistance = 45/360 × 2 × 22/7 × 3,200 = 2,510 km (3 s.f.)\n\nStep 6: Pairs explain question 4 or question 6 to each other with closed notebooks, only with the sketch.\n\nBoard summary:\nRight angle: SOH CAH TOA. Side with opposite angle: sine rule. Otherwise: cosine rule.\nSigns: 1st quadrant all positive, 2nd sine, 3rd tangent, 4th cosine\nsin θ = 5/13, θ obtuse: cos θ = −12/13, tan θ = −5/12\nsin x = −0.5: x = 210°, 330°\nDepression: measured down from the horizontal; equal to the elevation from below\nTwo cars: 40√3 − 40 = 29.3 m\nSides 5, 6, 7: cos θ = 0.2, θ = 78.5°, area 14.7 cm²\nBack bearing ± 180°\nParallel: r = R cos α",
+   "evaluation": "1. tan θ = 3/4 and θ is acute. Find sin θ + cos θ.\n2. Solve cos x = 0.5 for x from 0° to 360°.\n3. A mast 24 m high is held by a rope from its top to a point on level ground 10 m from its foot. How long is the rope, and which angle does it make with the ground?\n4. In triangle ABC, A = 48°, B = 77° and c = 15 cm. Find a.\n5. The bearing of Q from P is 312°. Find the bearing of P from Q.\n6. Find the local time difference between longitudes 20° W and 55° E.\nAnswers:\n1. 3/5 + 4/5 = 7/5\n2. 60° and 300°\n3. √(576 + 100) = 26 m; tan θ = 2.4, 67.4°\n4. C = 55°; a = 15 sin 48° ÷ sin 55° = 13.6 cm\n5. 312° − 180° = 132°\n6. 75° ÷ 15° = 5 hours",
+   "conclusion": "Return to the decision tree. Three students complete it with a tiny example at each end.",
+   "assignment": "1. Without tables, show that sin² 60° + cos² 60° = 1 and evaluate (tan 60° − tan 30°)².\n2. From two points on level ground, 50 m apart and in line with a tower, the angles of elevation of its top are 28° and 40°. Find its height.\n3. A plane flies 300 km on a bearing of 060° and then 200 km on 170°. How far is it from its starting point?\n4. Two sides of a triangular garden are 30 m and 22 m and its area is 264 m². Find the two possible angles between these sides.\nAnswers:\n1. 3/4 + 1/4 = 1; (√3 − 1/√3)² = (2/√3)² = 4/3\n2. h/tan 28° − h/tan 40° = 50; h(1.8807 − 1.1918) = 50; h = 72.6 m\n3. Angle at the turning point = 240° − 170° = 70°; d² = 90,000 + 40,000 − 120,000 × 0.3420 = 88,960; d = 298 km\n4. 1/2 × 30 × 22 × sin θ = 264, sin θ = 0.8, θ = 53.1° or 126.9°",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Two angles of depression",
+     "alt": "A building 40 m high. From its top the angle of depression of the near car is 45°, of the far car 30°, both measured down from the horizontal broken line. The cars are 40 m and 69.3 m from the building."
+    }
+   ]
+  },
+  {
+   "id": "s3-maths-3-09",
+   "term": 3,
+   "week": 9,
+   "topic": "Revision 9",
+   "subtopic": "Statistics and probability",
+   "minutes": 80,
+   "covers": [],
+   "objectives": "By the end of the lesson, students should be able to:\n1. read and calculate a pie chart\n2. find the mean, median and standard deviation of grouped data\n3. calculate probabilities with and without replacement\n4. explain what an average and a spread tell us",
+   "materials": "Graph paper, protractor, compasses, four-figure tables, chalkboard",
+   "previous_knowledge": "Students know charts, averages, cumulative frequency, dispersion and probability from SS 1 and SS 2.",
+   "introduction": "Tell the class: \"In a report I read: the average river here is 1 metre deep, so everybody can walk through it.\" Ask what is wrong. (The mean hides the deep places; one needs the spread or the greatest value.) \"Statistics does not lie, but it can be asked the wrong question.\"",
+   "presentation": "Step 1: Pie chart. Question 1: Figure 1 shows how a family spends ₦180,000 a month: food 120°, rent 90°, school 75°, transport 45°, savings 30°. Find the money for food and for school, and the percentage for rent.\n1° = 180,000/360 = ₦500\nFood: 120 × 500 = ₦60,000; school: 75 × 500 = ₦37,500\nRent: 90/360 × 100% = 25%\n\nStep 2: Grouped data. Question 2: the waiting times of 40 patients in minutes.\nClass: 1-5, 6-10, 11-15, 16-20, 21-25\nf: 4, 9, 14, 8, 5\nClass mark x: 3, 8, 13, 18, 23\nAssumed mean A = 13: d: −10, −5, 0, 5, 10\nfd: −40, −45, 0, 40, 50; sum 5\nMean = 13 + 5/40 = 13.1 minutes\n\nStep 3: Standard deviation.\nfd²: 400, 225, 0, 200, 500; sum 1,325\nVariance = 1,325/40 − (5/40)² = 33.125 − 0.016 = 33.11\nStandard deviation = √33.11 = 5.75 minutes\nCommon mistake: (fd)² in place of f × d².\nEnd of the first period.\n\nStep 4: Median. Half of 40 is 20. Cumulative frequencies: 4, 13, 27, 35, 40. The 20th value is in the class 11-15.\nMedian = 10.5 + (20 − 13)/14 × 5 = 10.5 + 2.5 = 13.0 minutes\nWith an ogive: plot against 5.5, 10.5, 15.5, 20.5, 25.5 and read at 20.\n\nStep 5: Probability. Question 3: a box holds 4 red, 5 green and 3 blue pens. Two are taken without replacement. Find the probability that they have (a) the same colour (b) different colours (c) at least one is red.\n(a) 4/12 × 3/11 + 5/12 × 4/11 + 3/12 × 2/11 = (12 + 20 + 6)/132 = 38/132 = 19/66\n(b) 1 − 19/66 = 47/66\n(c) no red: 8/12 × 7/11 = 56/132 = 14/33; at least one: 1 − 14/33 = 19/33\n\"At least one\" always calls for \"1 − none\".\n\nStep 6: Groups invent one question each about the family of Figure 1 or the patients, with a full solution, and test it on another group.\n\nBoard summary:\nPie chart: angle = share × 360°; 1° = total/360\nMean with assumed mean: A + sum of fd ÷ n = 13 + 5/40 = 13.1\nVariance = (sum of fd²)/n − [(sum of fd)/n]²; standard deviation = √variance = 5.75\nMedian = L + (n/2 − F)/f × c = 10.5 + 7/14 × 5 = 13.0\nWithout replacement: the second fraction changes.\nSame colour: add the products for every colour = 19/66\nDifferent = 1 − same; at least one = 1 − none\nProbabilities are never greater than 1.",
+   "evaluation": "1. In a pie chart 54 students are shown by 108°. How many students are there in all?\n2. Find the mean, median and mode of 3, 8, 5, 3, 6.\n3. Find the standard deviation of 2, 4, 6, 8, 10, to 2 decimal places.\n4. A bag has 6 white and 4 black buttons. Two are drawn with replacement. Find P(one of each colour).\n5. P(A) = 0.5, P(B) = 0.4, A and B independent. Find P(A or B).\n6. 30 men have a mean age of 40 years, 20 women of 35. Find the mean age of all.\nAnswers:\n1. 54 × 360/108 = 180\n2. Mean 25/5 = 5; in order 3, 3, 5, 6, 8: median 5; mode 3\n3. Mean 6; variance (16 + 4 + 0 + 4 + 16)/5 = 8; √8 = 2.83\n4. 2 × 6/10 × 4/10 = 48/100 = 12/25\n5. 0.5 + 0.4 − 0.5 × 0.4 = 0.7\n6. (1,200 + 700)/50 = 38 years",
+   "conclusion": "Ask for one sentence each: \"The mean tells ..., the median tells ..., the standard deviation tells ...\".",
+   "assignment": "1. Marks of 50 students: 1-10: 3; 11-20: 10; 21-30: 17; 31-40: 14; 41-50: 6. Find the mean with A = 25.5 and the median, to 1 decimal place.\n2. From your figures in number 1, estimate how many students have more than 35 marks.\n3. The numbers 5, 8, x, 11 and 14 have the mean 9.2. Find x and the variance.\n4. A student passes Test 1 with probability 0.7. If she passes, she passes Test 2 with 0.8, otherwise with 0.5. Find the probability that she passes exactly one test.\nAnswers:\n1. d: −20, −10, 0, 10, 20; fd: −60, −100, 0, 140, 120, sum 100; mean 25.5 + 2 = 27.5; median 20.5 + (25 − 13)/17 × 10 = 27.6\n2. 35 is 4.5 marks above 30.5, so 5.5/10 of 14 = 7.7, plus 6: about 14\n3. 38 + x = 46, x = 8; squares of the distances: 17.64, 1.44, 1.44, 3.24, 23.04, sum 46.8; variance 9.36\n4. 0.7 × 0.2 + 0.3 × 0.5 = 0.14 + 0.15 = 0.29",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Monthly spending of a family: ₦180,000",
+     "alt": "A pie chart: food 120°, rent 90°, school 75°, transport 45° and savings 30°."
+    }
+   ]
+  },
+  {
+   "id": "s3-maths-3-10",
+   "term": 3,
+   "week": 10,
+   "topic": "Revision 10",
+   "subtopic": "Matrices, finance, coordinates and calculus; working under examination conditions",
+   "minutes": 80,
+   "covers": [],
+   "objectives": "By the end of the lesson, students should be able to:\n1. solve short questions on matrices, finance, coordinate geometry and calculus\n2. plan the time for a paper\n3. show working so that marks are kept even after a slip\n4. check answers in the last minutes",
+   "materials": "A clock or watch, one question sheet on the board, plain paper, the personal lists of mistakes from this term",
+   "previous_knowledge": "Students have revised the older topics; matrices, finance, coordinates and calculus are the topics of SS 3.",
+   "introduction": "\"A paper has 150 minutes and 10 questions. How long for each?\" (15 minutes.) \"Wrong!\" Let the class find out why: reading at the start, checking at the end. 150 − 10 − 15 = 125 minutes, about 12 minutes for each. \"Today we practise the subject and the clock together. (Your own paper may have other times; read its first page.)\"",
+   "presentation": "Step 1: Rules for the paper. Read all questions first and mark the easy ones. Begin with the best one. Write the number of the question, the formula, the numbers put in, the result with its unit. One line, one step. If a part does not work after 3 minutes, leave space and go on. Never erase a half solution without a better one; cross it out with one line.\n\nStep 2: Matrices and finance. Question 1: solve 3x + y = 9 and 5x + 2y = 16 with matrices.\ndet = 3 × 2 − 1 × 5 = 1\n[x; y] = [2 −1; −5 3] times [9; 16] = [18-16; −45+48] = [2; 3]\nQuestion 2: a machine costs ₦800,000 and loses 25% of its value each year. After how many full years is it worth less than ₦300,000?\n0.75ⁿ < 0.375. 0.75² = 0.5625; 0.75³ = 0.421875; 0.75⁴ = 0.316406. After 4 years (₦253,125).\n\nStep 3: Coordinates. Question 3: A(−2, 1), B(4, 9). Find the length of AB and the equation of the perpendicular bisector.\nAB = √(6² + 8²) = 10; midpoint (1, 5); gradient of AB = 4/3, of the bisector −3/4\ny − 5 = −3/4(x − 1), 3x + 4y = 23\nEnd of the first period.\n\nStep 4: Calculus. Question 4: y = x³ − 6x² + 9x + 1. Find the stationary points and the area under the curve from x = 0 to x = 3.\ndy/dx = 3x² − 12x + 9 = 3(x − 1)(x − 3)\nx = 1, y = 5; x = 3, y = 1\nd²y/dx² = 6x − 12: −6 at x = 1, maximum (1, 5); 6 at x = 3, minimum (3, 1)\nArea = [x⁴/4 − 2x³ + 9x²/2 + x] from 0 to 3\n= 81/4 − 54 + 81/2 + 3 = 9.75 square units\nFigure 1 shows the curve and the area. Check by eye: a rectangle 3 wide and between 3 and 4 high.\n\nStep 5: Clock practice. Put questions 1 to 6 of the evaluation on the board. 25 minutes, silence, no help. Then neighbours exchange papers and mark with the solutions: one mark for the method, one for the result.\n\nStep 6: The last minutes. Go through the personal lists of mistakes. Everybody writes three checks for the last ten minutes: signs, units, \"Have I answered the question that was asked?\"\n\nBoard summary:\nPlan: read all, easy first, watch the clock, keep time for checking.\nShow: formula, numbers, result, unit.\nMatrix method: [x; y] = A⁻¹ times the right-hand column\nFalling value: V = P(1 − r/100)ⁿ\nPerpendicular bisector: midpoint, gradient −1/m\nA(−2, 1), B(4, 9): 3x + 4y = 23\nStationary point: dy/dx = 0; second derivative negative: maximum\ny = x³ − 6x² + 9x + 1: maximum (1, 5), minimum (3, 1); area from 0 to 3: 9.75\nCheck: signs, units, the question itself",
+   "evaluation": "1. Find the inverse of [5 2; 7 3].\n2. Find the compound interest on ₦400,000 for 2 years at 5%.\n3. Find the equation of the line through (2, 3) perpendicular to y = 2x + 1.\n4. Differentiate y = x²/(x − 1).\n5. Evaluate ∫ from 1 to 2 of (3x² + 2x) dx.\n6. ₦90,000 is spent on shares at ₦15. The dividend is 90 kobo a share. Find the dividend and the yield.\nAnswers:\n1. det = 15 − 14 = 1; [3 −2; −7 5]\n2. 400,000 × 1.05² = 441,000; interest ₦41,000\n3. Gradient −1/2: y − 3 = −1/2(x − 2), x + 2y = 8\n4. [2x(x − 1) − x²]/(x − 1)² = (x² − 2x)/(x − 1)²\n5. [x³ + x²] from 1 to 2 = 12 − 2 = 10\n6. 6,000 shares; 6,000 × 0.90 = ₦5,400; 5,400/90,000 × 100% = 6%",
+   "conclusion": "Collect one good piece of advice from each row and end with a calm word: sleep, food and a sharp pencil are part of the preparation; so is asking for help when the worry becomes too great.",
+   "assignment": "Work these in one sitting of 40 minutes, then mark them yourself.\n1. Find the determinant of [2 1 0; 3 −1 4; 1 2 −2] and say whether the matrix is singular.\n2. The points A(1, 1), B(7, 3) and C(5, 9) form a triangle. Show that it is isosceles and right-angled and find its area.\n3. An open tank with a square base must hold 32 m³. Let the side of the base be x m. Show that the surface is S = x² + 128/x and find the x that needs the least metal.\n4. Find the area enclosed by the curve y = x² − 5x + 4 and the x-axis.\nAnswers:\n1. 2(2 − 8) − 1(−6 − 4) + 0 = −12 + 10 = −2; not singular\n2. AB² = 40, BC² = 4 + 36 = 40, AC² = 16 + 64 = 80; AB = BC and 40 + 40 = 80, right angle at B; area 1/2 × 40 = 20 square units\n3. Height 32/x²; S = x² + 4x × 32/x² = x² + 128/x; dS/dx = 2x − 128/x² = 0, x³ = 64, x = 4 m (height 2 m, S = 48 m²)\n4. Cuts at 1 and 4; [x³/3 − 5x²/2 + 4x] from 1 to 4 = −8/3 − 11/6 = −4.5; area 4.5 square units",
+   "figures": [
+    {
+     "n": 1,
+     "title": "y = x³ − 6x² + 9x + 1",
+     "alt": "A curve from (0, 1) to its maximum (1, 5), down to its minimum (3, 1) and up to (4, 5). The area under it from x = 0 to x = 3 is shaded: 9.75 square units."
+    }
+   ]
+  }
+ ]
+}
