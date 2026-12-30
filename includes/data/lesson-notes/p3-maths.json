@@ -1,0 +1,872 @@
+{
+ "level": "Primary 3",
+ "subject": "Mathematics",
+ "names": [
+  "Mathematics",
+  "General Mathematics",
+  "Maths",
+  "Math"
+ ],
+ "notes": [
+  {
+   "id": "p3-maths-1-01",
+   "term": 1,
+   "week": 1,
+   "topic": "Whole numbers up to 999",
+   "subtopic": "Counting in ones, tens and hundreds",
+   "minutes": 35,
+   "covers": [
+    "Whole numbers up to 999"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. count forwards and backwards in ones between any two numbers up to 999\n2. count in tens and in hundreds up to 999\n3. fill in missing numbers in a row of numbers",
+   "materials": "About 300 broom sticks or straws, rubber bands or thread, number cards, chalkboard.",
+   "previous_knowledge": "Pupils can count, read and write numbers up to 200.",
+   "introduction": "Shake a big bunch of loose broom sticks and drop it on the table. Ask, \"How many sticks are here? Who wants to count them one by one?\" Let one pupil begin while the class watches for a few seconds. Then say, \"This is slow, and we may lose count. Today we shall learn quick ways to count many things.\"",
+   "presentation": "Step 1: Make tens and hundreds. Give every group some sticks. They count ten sticks and tie them. This is one ten. Then they put ten small bundles together. Count aloud: \"Ten, twenty, thirty, ... ninety, one hundred.\" Tie the ten tens into one big bundle. Say, \"Ten ones make one ten. Ten tens make one hundred.\"\nStep 2: Count in hundreds. Hold up one big bundle after the other. The class counts: 100, 200, 300. Go on without sticks, with a clap for every hundred: 400, 500, 600, 700, 800, 900.\nStep 3: Count on in ones. Put 2 big bundles, 9 small bundles and 7 loose sticks on the table. That is 297. Add one stick at a time and count: 298, 299. Ask, \"One more stick. What do we have now?\" The 10 loose sticks make a new ten, and the 10 tens make a new hundred. So after 299 comes 300. Go on: 301, 302, 303. Now go back: 303, 302, 301, 300, 299, 298, 297.\nStep 4: Count on in tens. Start at 270 and add a small bundle each time: 280, 290, 300, 310, 320, 330. Then start at 465: 475, 485, 495, 505, 515. Ask, \"Which digit stays the same?\" The last digit, 5, stays the same. Draw Figure 1 on the board and let pupils read each row with you.\nStep 5: Missing numbers. Write 698, 699, ____, 701. Ask, \"What comes after 699?\" (700) Write 540, 550, ____, 570. Ask, \"Are we counting in ones, tens or hundreds?\" (Tens, so the number is 560.) Teach pupils to look first at two numbers that stand side by side. They tell us the size of the step.\nThe biggest number we use this year is 999. One more makes 1,000, one thousand.\nBoard summary:\n10 ones = 1 ten\n10 tens = 1 hundred\nCounting in ones: 297, 298, 299, 300, 301, 302\nCounting in tens: 270, 280, 290, 300, 310, 320\nCounting in hundreds: 300, 400, 500, 600, 700, 800\nCounting back in ones: 303, 302, 301, 300, 299\nAfter 99 comes 100. After 299 comes 300. After 699 comes 700.\nTo find a missing number:\n1. Look at two numbers side by side.\n2. Find the step: ones, tens or hundreds.\n3. Count on with the same step.\n540, 550, 560, 570 (step of ten)",
+   "evaluation": "1. Count aloud from 395 to 404.\n2. What number comes just after 599?\n3. What number comes just before 800?\n4. Fill in the missing numbers: 430, 440, ____, 460, ____.\n5. Fill in the missing numbers: 250, 350, ____, 550, ____.\n6. Count back in ones and write the next three numbers: 902, 901, ____, ____, ____.\nAnswers:\n1. 395, 396, 397, 398, 399, 400, 401, 402, 403, 404\n2. 600\n3. 799\n4. 450 and 470\n5. 450 and 650\n6. 900, 899, 898",
+   "conclusion": "Let the whole class stand and count in tens from 400 to 500, sitting down one row at a time. Remind pupils that after ...99 we always reach a new hundred.",
+   "assignment": "1. Write the numbers from 788 to 802.\n2. Count in tens from 610 to 700 and write the numbers.\n3. Count in hundreds from 125 to 925 and write the numbers.\n4. Tie or heap small sticks, seeds or stones at home in tens. How many tens and how many ones do you have?\nAnswers:\n1. 788, 789, 790, 791, 792, 793, 794, 795, 796, 797, 798, 799, 800, 801, 802\n2. 610, 620, 630, 640, 650, 660, 670, 680, 690, 700\n3. 125, 225, 325, 425, 525, 625, 725, 825, 925\n4. Pupil's own count",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Three ways to count on",
+     "alt": "Three rows of boxes with arrows. In ones: 297 to 302. In tens: 270 to 320. In hundreds: 300 to 800."
+    }
+   ]
+  },
+  {
+   "id": "p3-maths-1-02",
+   "term": 1,
+   "week": 2,
+   "topic": "Whole numbers up to 999",
+   "subtopic": "Reading and writing numbers in figures and in words",
+   "minutes": 35,
+   "covers": [
+    "Whole numbers up to 999"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. read any number up to 999 aloud\n2. write numbers up to 999 in words\n3. write numbers in figures when they hear or read them",
+   "materials": "Number cards: white cards 1 to 9, longer cards 10, 20 ... 90, and still longer cards 100, 200 ... 900, cut from old cartons.",
+   "previous_knowledge": "Pupils can count up to 999 in ones, tens and hundreds.",
+   "introduction": "Whisper a number, 316, to a pupil in the front row. Each pupil whispers it to the next. The last one writes it on the board. Is it still 316, or has it changed to 360 or 3016? Say, \"A number must be heard well, read well and written well. That is our work today.\"",
+   "presentation": "Step 1: Building a number with cards. Lay the card 400 on the table. Put the card 50 on it, on the right side. Then put the card 7 on top. The cards now show 457. Lift them one by one so that pupils see 400, 50 and 7 again. Draw Figure 1. Say, \"Four hundred and fifty-seven.\" Let pupils build and read 283 and 619.\nStep 2: Reading. First read the hundreds, then say \"and\", then read the other two digits together.\nWrite and read: 128, 340, 575, 911.\n128 is one hundred and twenty-eight. 340 is three hundred and forty. 911 is nine hundred and eleven.\nStep 3: Take care with zero. Write 604. Ask, \"How many tens?\" None. So we say \"six hundred and four\". Write 640 beside it. It is \"six hundred and forty\". Read both again and again. Then 700: only \"seven hundred\".\nStep 4: Writing in words. Spell the hard words together and let pupils write them in the air: eight, twelve, fifteen, forty, ninety. Note that \"forty\" has no letter u. When a number like 21 to 99 has two words, we join them with a short line: twenty-one, sixty-three, ninety-nine.\nWrite with the class:\n263 = two hundred and sixty-three\n815 = eight hundred and fifteen\nStep 5: From words to figures. Say, \"Five hundred and nine.\" Many pupils will write 5009. Show the cards: 500 and 9. There are no tens, so we put 0 in the tens place: 509. Then call \"Three hundred and seventy\" (370) and \"Nine hundred and ninety-nine\" (999). Pupils write on slates or paper and hold them up.\nBoard summary:\nRead the hundreds first, say \"and\", then read the rest.\n457 = 400 + 50 + 7 = four hundred and fifty-seven\n604 = six hundred and four\n640 = six hundred and forty\n815 = eight hundred and fifteen\n999 = nine hundred and ninety-nine\nZero keeps an empty place: five hundred and nine = 509, not 5009.\nLearn to spell:\n11 eleven, 12 twelve, 13 thirteen, 15 fifteen, 18 eighteen\n20 twenty, 30 thirty, 40 forty, 50 fifty\n60 sixty, 70 seventy, 80 eighty, 90 ninety",
+   "evaluation": "1. Read aloud: 236, 805, 470.\n2. Write 348 in words.\n3. Write 902 in words.\n4. Write in figures: seven hundred and sixteen.\n5. Write in figures: two hundred and three.\n6. Write in figures: five hundred and eighty.\nAnswers:\n1. Two hundred and thirty-six; eight hundred and five; four hundred and seventy\n2. Three hundred and forty-eight\n3. Nine hundred and two\n4. 716\n5. 203\n6. 580",
+   "conclusion": "Play the whisper game once more with 703. This time the last pupil must write it in figures and in words. Praise the row that brings it through unchanged.",
+   "assignment": "1. Write in words: 195; 420; 608.\n2. Write in figures: four hundred and twelve; eight hundred and one; six hundred and ninety.\n3. Which one is three hundred and five: 3005, 350 or 305?\n4. Look for two numbers between 100 and 999 at home or on the road, for example on a house, a shop or a carton. Write them in figures and in words.\nAnswers:\n1. One hundred and ninety-five; four hundred and twenty; six hundred and eight\n2. 412; 801; 690\n3. 305\n4. Pupil's own numbers",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Building 457 with number cards",
+     "alt": "Left: a long card 400, a shorter card 50 and a small card 7. Right: the cards lie on each other and show 457."
+    }
+   ]
+  },
+  {
+   "id": "p3-maths-1-03",
+   "term": 1,
+   "week": 3,
+   "topic": "Whole numbers up to 999",
+   "subtopic": "Place value: hundreds, tens and units",
+   "minutes": 35,
+   "covers": [
+    "Whole numbers up to 999"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. name the hundreds, tens and units digits of a number\n2. state the value of each digit in a number up to 999\n3. write a number as hundreds + tens + units",
+   "materials": "Bundles of 100 and of 10 sticks, loose sticks, a simple abacus (three sticks fixed in clay or in a carton, with bottle tops that have a hole), chalkboard.",
+   "previous_knowledge": "Pupils can read and write numbers up to 999 in figures and in words.",
+   "introduction": "Call three pupils to the front. Give the first a card with 2, the second a card with 4, the third a card with 3. They stand as 243. \"Read it!\" Now let the first and the last change places. The class reads 342. Ask, \"The same three cards! Why is it not the same number?\" Take answers and say that in a number the place matters.",
+   "presentation": "Step 1: Three houses. Draw three columns and write H, T, U on top: hundreds, tens, units (ones). Say, \"Every digit lives in a house. The house tells us how much the digit is worth.\"\nStep 2: Show 243. Pupils bring 2 big bundles, 4 small bundles and 3 loose sticks. Draw Figure 1: a big square stands for 100, a long rod stands for 10 and a small square stands for 1. Write 2 under H, 4 under T, 3 under U.\nThe 2 is worth 200. The 4 is worth 40. The 3 is worth 3.\n200 + 40 + 3 = 243\nStep 3: The abacus. Show the abacus with 5 rings on H, none on T and 6 on U, as in Figure 2. Ask, \"What number is it?\" 506. Ask, \"Why do we write the 0?\" The 0 says that there are no tens. Without it we would read 56. Pupils show 360 and 124 on the abacus.\nStep 4: Same digit, other value. Write 777. Ask what each 7 is worth: 700, 70 and 7. Then point at the 8 in 85, 832 and 418. The class answers: 80, 800, 8. Pupils say the full sentence, \"The 8 is in the tens place, so its value is 80.\"\nStep 5: Long form. Write 658 = 600 + 50 + 8. Let pupils do 419 and 730 on their own. 419 = 400 + 10 + 9 and 730 = 700 + 30. Go backwards: 300 + 60 + 2 = 362 and 900 + 4 = 904. Some pupils will write 94 for the last one. Put 9 rings on H and 4 on U to show the empty tens place.\nBoard summary:\nH = hundreds, T = tens, U = units\nIn 243:\n2 is in the hundreds place. Its value is 200.\n4 is in the tens place. Its value is 40.\n3 is in the units place. Its value is 3.\n243 = 200 + 40 + 3\nIn 506 there are no tens. The 0 keeps the place.\nIn 777 the digits are worth 700, 70 and 7.\nLong form:\n658 = 600 + 50 + 8\n419 = 400 + 10 + 9\n730 = 700 + 30\n904 = 900 + 4",
+   "evaluation": "1. Which digit is in the tens place in 582?\n2. What is the value of 6 in 614?\n3. What is the value of 9 in 239?\n4. Write 473 in long form.\n5. What number is 800 + 20 + 5?\n6. What number is 600 + 7?\nAnswers:\n1. 8\n2. 600\n3. 9\n4. 400 + 70 + 3\n5. 825\n6. 607",
+   "conclusion": "Call a number such as 352. Three pupils show it with their fingers: the first shows the hundreds, the second the tens, the third the units. Repeat with 205. The pupil in the middle shows a closed fist for zero.",
+   "assignment": "1. Write the value of 4 in each number: 45; 432; 204.\n2. Write in long form: 916; 350; 708.\n3. Write the numbers: 500 + 30 + 1; 200 + 90; 700 + 6.\n4. Use the digits 1, 6 and 9. Write the biggest and the smallest number you can make with all three.\nAnswers:\n1. 40; 400; 4\n2. 900 + 10 + 6; 300 + 50; 700 + 8\n3. 531; 290; 706\n4. 961 and 169",
+   "figures": [
+    {
+     "n": 1,
+     "title": "243 in hundreds, tens and units",
+     "alt": "Two big squares of 100, four long rods of 10 and three small squares of 1."
+    },
+    {
+     "n": 2,
+     "title": "506 on the abacus",
+     "alt": "An abacus with 5 rings on H, no ring on T and 6 rings on U."
+    }
+   ]
+  },
+  {
+   "id": "p3-maths-1-04",
+   "term": 1,
+   "week": 4,
+   "topic": "Whole numbers up to 999",
+   "subtopic": "Comparing and arranging numbers",
+   "minutes": 35,
+   "covers": [
+    "Whole numbers up to 999"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. say which of two numbers up to 999 is greater and which is less\n2. use the signs >, < and = correctly\n3. arrange three or four numbers from the smallest to the biggest and from the biggest to the smallest",
+   "materials": "Number cards from 100 to 999, sticks in bundles, chalkboard.",
+   "previous_knowledge": "Pupils know the value of hundreds, tens and units.",
+   "introduction": "Tell this story: \"Zainab picked 324 groundnuts. Tobi picked 342 groundnuts. Each one says, 'I picked more!'\" Ask, \"Who is right? Do we have to count all the groundnuts again?\" Let the pupils vote by raising hands. Say that the digits will tell us.",
+   "presentation": "Step 1: Look at the hundreds first. Write 324 and 342. Draw Figure 1. Both numbers have 3 hundreds, so the hundreds do not help. Go to the tens: 2 tens and 4 tens. 4 tens is more. So 342 is greater. Tobi is right.\nStep 2: The signs. Write 342 > 324 and read, \"342 is greater than 324.\" Turn it round: 324 < 342, \"324 is less than 342.\" Say, \"The open, wide side of the sign looks at the greater number. The point looks at the smaller number.\" If both numbers are the same we write =, as in 150 = 150.\nStep 3: Practise in the right order: hundreds, then tens, then units.\n518 and 581: hundreds are equal, 1 ten is less than 8 tens. 518 < 581\n706 and 699: 7 hundreds is more than 6 hundreds. 706 > 699. Ask, \"But 699 has two nines. Does that help it?\" No. The hundreds decide.\n433 and 437: hundreds and tens are equal, 3 units is less than 7 units. 433 < 437\n98 and 102: 98 has no hundreds. 98 < 102\nStep 4: Living number line. Give the cards 265, 652, 256 and 526 to four pupils. The class tells them where to stand, from the smallest to the biggest. First find the numbers with the fewest hundreds: 265 and 256. 256 has fewer tens. Then comes 526, and 652 is last.\n256, 265, 526, 652\nNow the four pupils turn the row round: 652, 526, 265, 256. This is from the biggest to the smallest.\nStep 5: Work in twos. Each pupil writes a number with three digits. The two pupils put the right sign between them and read the sentence aloud. They do this three times.\nBoard summary:\n> means \"is greater than\"\n< means \"is less than\"\n= means \"is equal to\"\nThe open side of the sign looks at the greater number.\nHow to compare two numbers:\n1. Compare the hundreds.\n2. If they are equal, compare the tens.\n3. If they are equal too, compare the units.\n342 > 324\n518 < 581\n706 > 699\n433 < 437\nFrom smallest to biggest: 256, 265, 526, 652\nFrom biggest to smallest: 652, 526, 265, 256",
+   "evaluation": "1. Which is greater: 408 or 480?\n2. Put > or <: 615 ____ 516.\n3. Put > or <: 209 ____ 290.\n4. Put >, < or =: 99 ____ 101.\n5. Arrange from the smallest to the biggest: 734, 473, 743, 347.\n6. Arrange from the biggest to the smallest: 160, 106, 610, 601.\nAnswers:\n1. 480\n2. 615 > 516\n3. 209 < 290\n4. 99 < 101\n5. 347, 473, 734, 743\n6. 610, 601, 160, 106",
+   "conclusion": "Play \"Guess my number\". Think of a number between 100 and 200. Pupils guess; you say only \"greater\" or \"less\" until they find it. Remind them to look at the hundreds first.",
+   "assignment": "1. Put > or <: 351 ____ 315; 870 ____ 807; 499 ____ 500.\n2. Arrange from the smallest to the biggest: 812, 218, 182, 821.\n3. Write two numbers that are greater than 650 but less than 655.\n4. A goat costs more points than a hen in a game. The points are 125 and 152. How many points does the goat cost?\nAnswers:\n1. 351 > 315; 870 > 807; 499 < 500\n2. 182, 218, 812, 821\n3. Any two of 651, 652, 653, 654\n4. 152",
+   "figures": [
+    {
+     "n": 1,
+     "title": "324 and 342",
+     "alt": "Blocks for both numbers. Both have three big squares. 324 has two rods and four small squares, 342 has four rods and two small squares."
+    }
+   ]
+  },
+  {
+   "id": "p3-maths-1-05",
+   "term": 1,
+   "week": 5,
+   "topic": "Number patterns",
+   "subtopic": "Odd and even numbers; counting in twos, fives and tens",
+   "minutes": 35,
+   "covers": [
+    "Whole numbers up to 999"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. tell whether a number up to 999 is odd or even\n2. count in twos and in fives\n3. find the rule of a simple number pattern and continue it",
+   "materials": "Bottle tops or seeds (20 for each pair), a number chart from 1 to 50, coloured chalk.",
+   "previous_knowledge": "Pupils can count in ones, tens and hundreds and can compare numbers.",
+   "introduction": "Call seven pupils to the front and say, \"Hold hands in twos!\" One pupil has no partner. Send for one more pupil and say it again. Now everybody has a partner. Ask, \"Why did it work with 8 pupils and not with 7?\"",
+   "presentation": "Step 1: Partners for bottle tops. Each pair of pupils counts 6 bottle tops and sets them in twos. Nothing is left. Then they take 7. One is left alone. Draw Figure 1. Say, \"A number that goes into twos with none left is an even number. A number that leaves one alone is an odd number.\" Pupils test 4, 5, 9 and 10. 4 and 10 are even; 5 and 9 are odd.\nStep 2: See it on the chart. Draw the number chart in Figure 2. Start at 2 and count in twos: 2, 4, 6, 8, 10, 12. Shade these numbers. Ask, \"What do you see?\" The shaded numbers make straight columns. Every even number ends in 2, 4, 6, 8 or 0. The odd numbers end in 1, 3, 5, 7 or 9.\nStep 3: Big numbers. We need not count 358 bottle tops. Look only at the last digit. 358 ends in 8, so it is even. 421 ends in 1, so it is odd. Ask about 700 (even), 645 (odd) and 903 (odd). Warn pupils: the first digits do not matter.\nStep 4: Counting in fives. Pupils hold up one hand after the other: 5, 10, 15, 20, 25, 30, 35, 40. Put a ring round these numbers on the chart. They all end in 5 or 0.\nStep 5: What is the rule? Write 3, 6, 9, 12, ____. Ask, \"What do we do to get from 3 to 6? From 6 to 9?\" Add 3. So the next number is 15. Do 115, 120, 125, ____ (add 5; the next is 130) and 40, 36, 32, ____ (take away 4; the next is 28). Say, \"First find the rule. Test it on two steps. Then go on.\"\nBoard summary:\nEven numbers can be put in twos with none left. They end in 0, 2, 4, 6 or 8.\nOdd numbers leave one alone. They end in 1, 3, 5, 7 or 9.\nLook only at the last digit:\n358 is even. 421 is odd. 700 is even.\nCounting in twos: 2, 4, 6, 8, 10, 12\nCounting in fives: 5, 10, 15, 20, 25, 30\nA number pattern has a rule.\n3, 6, 9, 12, 15: the rule is add 3\n115, 120, 125, 130: the rule is add 5\n40, 36, 32, 28: the rule is take away 4",
+   "evaluation": "1. Is 14 odd or even?\n2. Is 567 odd or even? How do you know?\n3. Which of these are even: 23, 48, 90, 71, 106?\n4. Count in fives from 70 to 100.\n5. Write the next two numbers: 8, 12, 16, 20, ____, ____.\n6. Write the next two numbers: 30, 27, 24, ____, ____.\nAnswers:\n1. Even\n2. Odd, because the last digit is 7\n3. 48, 90 and 106\n4. 70, 75, 80, 85, 90, 95, 100\n5. 24, 28\n6. 21, 18",
+   "conclusion": "Call numbers quickly. For an even number pupils clap twice; for an odd number they clap once: 12, 35, 80, 247, 316. End by asking, \"Is the number of pupils present today odd or even?\"",
+   "assignment": "1. Write all the odd numbers between 40 and 50.\n2. Write odd or even beside each: 64; 135; 902; 777.\n3. Continue: 210, 220, 230, ____, ____.\n4. Continue: 50, 45, 40, ____, ____.\n5. Make your own number pattern with five numbers. Write the rule under it.\nAnswers:\n1. 41, 43, 45, 47, 49\n2. Even; odd; even; odd\n3. 240, 250\n4. 35, 30\n5. Pupil's own pattern",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Even and odd",
+     "alt": "Six bottle tops make three pairs and none is left. Seven make three pairs and one is left alone."
+    },
+    {
+     "n": 2,
+     "title": "Number chart from 1 to 50",
+     "alt": "A chart with ten numbers in each row. The even numbers are shaded and make five straight columns. The numbers 5, 10, 15 up to 50 have a ring."
+    }
+   ]
+  },
+  {
+   "id": "p3-maths-1-06",
+   "term": 1,
+   "week": 6,
+   "topic": "Addition",
+   "subtopic": "Adding numbers up to 999 with one carrying",
+   "minutes": 35,
+   "covers": [
+    "Addition"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. write an addition in columns under H, T and U\n2. add two numbers without carrying\n3. add two numbers with carrying from the units or from the tens",
+   "materials": "Bundles of 100 and 10 sticks, loose sticks, rubber bands, chalkboard.",
+   "previous_knowledge": "Pupils know the value of hundreds, tens and units and the addition facts up to 9 + 9.",
+   "introduction": "Play \"Make ten\". You call a number and the class calls the partner that makes ten with it: 7 (3), 4 (6), 8 (2), 1 (9), 5 (5). Go faster and faster. Then ask, \"And 8 + 5?\" Show that 8 takes 2 from the 5 to make ten, and 3 are left: 13. Say, \"Making tens will help us with big numbers too.\"",
+   "presentation": "Step 1: Without carrying. Write 234 + 152. Put units under units, tens under tens, hundreds under hundreds. Start from the units.\nUnits: 4 + 2 = 6\nTens: 3 + 5 = 8\nHundreds: 2 + 1 = 3\n234 + 152 = 386\nStep 2: Why we carry. Two pupils bring sticks for 47 and 38. Put the loose sticks together: 7 + 8 = 15. Ask, \"Can we tie a ten?\" Yes. Tie 10 sticks. Now there is 1 new ten and 5 units. Count the tens: 4 + 3 + 1 = 8. So 47 + 38 = 85. The new ten has moved to the tens. We call this carrying.\nStep 3: Carrying a ten. Work 247 + 128 on the board as in Figure 1.\nUnits: 7 + 8 = 15. Write 5 under units. Carry 1 ten and write a small 1 over the tens.\nTens: 4 + 2 + 1 = 7. Write 7.\nHundreds: 2 + 1 = 3. Write 3.\n247 + 128 = 375\nAsk, \"Where is the small 1 from?\" It is one ten made from the units.\nStep 4: Carrying a hundred. Work 463 + 275.\nUnits: 3 + 5 = 8.\nTens: 6 + 7 = 13 tens. That is 1 hundred and 3 tens. Write 3, carry 1 hundred.\nHundreds: 4 + 2 + 1 = 7.\n463 + 275 = 738\nStep 5: On their own. Pupils do 316 + 157 and 582 + 64 in their books while you go round. Look for two mistakes: the small 1 is forgotten, or 64 stands under the hundreds. 316 + 157 = 473 and 582 + 64 = 646.\nBoard summary:\nThe answer of an addition is the sum.\n1. Write units under units, tens under tens, hundreds under hundreds.\n2. Add the units first, then the tens, then the hundreds.\n3. If a column makes 10 or more, write the units digit and carry 1 to the next column on the left.\n247 + 128\nUnits: 7 + 8 = 15, write 5, carry 1\nTens: 4 + 2 + 1 = 7\nHundreds: 2 + 1 = 3\n247 + 128 = 375\n463 + 275 = 738\nDo not forget to add the 1 you carried!",
+   "evaluation": "1. 321 + 465\n2. 56 + 37\n3. 438 + 126\n4. 254 + 392\n5. 607 + 85\n6. Musa has 135 stamps. Ife has 148 stamps. How many stamps do they have together?\nAnswers:\n1. 786\n2. 93\n3. 564\n4. 646\n5. 692\n6. 135 + 148 = 283 stamps",
+   "conclusion": "Let a pupil explain 438 + 126 to the class with the sticks or on the board. Everybody repeats, \"Ten units make one ten. Ten tens make one hundred.\"",
+   "assignment": "1. 512 + 274\n2. 329 + 246\n3. 183 + 554\n4. 78 + 415\n5. There are 218 mango trees and 146 orange trees on a farm. How many trees is that?\nAnswers:\n1. 786\n2. 575\n3. 737\n4. 493\n5. 218 + 146 = 364 trees",
+   "figures": [
+    {
+     "n": 1,
+     "title": "247 + 128 in columns",
+     "alt": "The numbers stand under H, T and U. A small 1 is written over the tens. The sum is 375."
+    }
+   ]
+  },
+  {
+   "id": "p3-maths-1-07",
+   "term": 1,
+   "week": 7,
+   "topic": "Addition",
+   "subtopic": "Adding with two carryings; adding three numbers",
+   "minutes": 35,
+   "covers": [
+    "Addition"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. add two numbers with carrying from the units and from the tens\n2. add three numbers up to a sum of 999\n3. check an addition by changing the order",
+   "materials": "Chalkboard, small cards with additions on one side, bottle tops for pupils who still need them.",
+   "previous_knowledge": "Pupils can add numbers up to 999 with one carrying.",
+   "introduction": "Write this wrong sum on the board: 268 + 157 = 315. Say, \"Chike did this sum last night. He was in a hurry. Can you find what he forgot?\" Let pupils talk in twos for one minute. Do not give the answer yet. Say, \"We shall do it slowly and help Chike.\"",
+   "presentation": "Step 1: Two carryings. Set out 268 + 157 as in Figure 1.\nUnits: 8 + 7 = 15. Write 5, carry 1 ten.\nTens: 6 + 5 + 1 = 12. Write 2, carry 1 hundred.\nHundreds: 2 + 1 + 1 = 4. Write 4.\n268 + 157 = 425\nNow go back to Chike. He wrote 315. He forgot both small ones: 6 + 5 = 11 and 2 + 1 = 3. Say, \"The carried 1 is small, but it is worth a ten or a hundred.\"\nStep 2: Zero in the answer. Work 376 + 528.\nUnits: 6 + 8 = 14. Write 4, carry 1.\nTens: 7 + 2 + 1 = 10. Write 0, carry 1.\nHundreds: 3 + 5 + 1 = 9.\n376 + 528 = 904\nAsk, \"May we leave out the 0?\" No. Then the answer would be 94, and that is less than 376!\nStep 3: Three numbers. Work 145 + 238 + 71. Write all three under each other. The 71 has no hundreds.\nUnits: 5 + 8 + 1 = 14. Write 4, carry 1.\nTens: 4 + 3 + 7 + 1 = 15. Write 5, carry 1.\nHundreds: 1 + 2 + 1 = 4.\n145 + 238 + 71 = 454\nShow a trick: look for numbers that make ten. In 6 + 9 + 4 first add 6 + 4 = 10, then 10 + 9 = 19.\nStep 4: Check. Add again from the bottom to the top. 157 + 268 is also 425. When we change the order, the sum stays the same. If the two answers are different, one of them has a mistake.\nStep 5: Card race. Every pair takes a card, does the sum, checks it by changing the order and brings it to you. Use 189 + 235 (424), 467 + 365 (832), 126 + 87 + 204 (417) and 596 + 108 (704).\nBoard summary:\nSometimes we carry two times.\n268 + 157\nUnits: 8 + 7 = 15, write 5, carry 1\nTens: 6 + 5 + 1 = 12, write 2, carry 1\nHundreds: 2 + 1 + 1 = 4\n268 + 157 = 425\nDo not leave out a zero: 376 + 528 = 904\nThree numbers: write them all under each other and add each column.\n145 + 238 + 71 = 454\nLook for tens: 6 + 9 + 4 = 6 + 4 + 9 = 19\nCheck by adding in another order. The sum stays the same.",
+   "evaluation": "1. 379 + 246\n2. 485 + 217\n3. 158 + 94\n4. 213 + 156 + 324\n5. 137 + 48 + 265\n6. A trader sold 175 oranges in the morning, 86 in the afternoon and 120 in the evening. How many oranges did she sell that day?\nAnswers:\n1. 625\n2. 702\n3. 252\n4. 693\n5. 450\n6. 175 + 86 + 120 = 381 oranges",
+   "conclusion": "Ask, \"What are the two things Chike must remember?\" Straight columns, and the small ones that were carried. Let pupils say one kind sentence to a friend whose sum was wrong at first and is right now.",
+   "assignment": "1. 287 + 336\n2. 699 + 201\n3. 164 + 275 + 83\n4. Find the mistake and correct it: 456 + 278 = 624.\nAnswers:\n1. 623\n2. 900\n3. 522\n4. The carried ones were forgotten. The right answer is 734.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "268 + 157 in columns",
+     "alt": "The sum in columns with a small 1 over the tens and a small 1 over the hundreds. The answer is 425."
+    }
+   ]
+  },
+  {
+   "id": "p3-maths-1-08",
+   "term": 1,
+   "week": 8,
+   "topic": "Subtraction",
+   "subtopic": "Taking away with one renaming",
+   "minutes": 35,
+   "covers": [
+    "Subtraction"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. subtract without renaming in columns\n2. change one ten into ten units, or one hundred into ten tens\n3. subtract numbers up to 999 with one renaming",
+   "materials": "Bundles of 100 and 10 sticks, loose sticks, chalkboard.",
+   "previous_knowledge": "Pupils can add in columns and know that 10 units make 1 ten and 10 tens make 1 hundred.",
+   "introduction": "Say, \"I have a ₦10 note and three ₦1 coins. That is ₦13. I want to give my friend ₦5. I have only three coins. What can I do?\" A pupil will say, \"Change the note!\" Play it with cardboard money or bottle tops. After changing there are 13 coins, and 13 − 5 = 8. Say, \"In subtraction we also change a ten into ten ones.\"",
+   "presentation": "Step 1: Without renaming. Write 586 − 243 in columns. The bigger number stands on top. Start from the units.\nUnits: 6 − 3 = 3\nTens: 8 − 4 = 4\nHundreds: 5 − 2 = 3\n586 − 243 = 343\nStep 2: Open a bundle. Show 52 sticks: 5 small bundles and 2 loose sticks. Ask a pupil to take away 27. There are only 2 loose sticks. \"Open one bundle!\" Now there are 4 bundles and 12 loose sticks. 12 − 7 = 5 and 4 − 2 = 2 tens. So 52 − 27 = 25. We have the same 52 sticks as before; we only changed one ten into ten units. This is called renaming.\nStep 3: Renaming a ten. Work 374 − 128 as in Figure 1.\nUnits: 4 − 8 cannot be done. Take 1 ten from the 7 tens. Cross out 7 and write 6. The 4 units become 14.\n14 − 8 = 6\nTens: 6 − 2 = 4\nHundreds: 3 − 1 = 2\n374 − 128 = 246\nWarn pupils: never turn the column round and say 8 − 4. We take the lower number from the upper number.\nStep 4: Renaming a hundred. Work 628 − 354.\nUnits: 8 − 4 = 4\nTens: 2 − 5 cannot be done. Take 1 hundred from the 6 hundreds; 5 are left. 1 hundred is 10 tens, so there are 12 tens.\n12 − 5 = 7\nHundreds: 5 − 3 = 2\n628 − 354 = 274\nStep 5: Check by adding. The answer and the number we took away together make the top number: 246 + 128 = 374. Correct! Pupils do 463 − 217 and 539 − 285 and check them. The answers are 246 and 254.\nBoard summary:\nWrite the bigger number on top. Start from the units.\nIf the top digit is too small, rename:\n1 ten = 10 units\n1 hundred = 10 tens\n374 − 128\nUnits: 4 is too small. Take 1 ten: 14 − 8 = 6\nTens: 6 − 2 = 4\nHundreds: 3 − 1 = 2\n374 − 128 = 246\n628 − 354 = 274\nNever turn a column round.\nCheck by adding: 246 + 128 = 374",
+   "evaluation": "1. 697 − 452\n2. 81 − 36\n3. 572 − 248\n4. 845 − 163\n5. 390 − 175\n6. A farmer had 264 yams. He sold 129. How many yams are left?\nAnswers:\n1. 245\n2. 45\n3. 324\n4. 682\n5. 215\n6. 264 − 129 = 135 yams",
+   "conclusion": "Ask, \"Did the sticks become fewer when we opened a bundle?\" No, only the way we count them changed. Let pupils show with their hands how one ten opens into ten fingers.",
+   "assignment": "1. 758 − 326\n2. 483 − 159\n3. 917 − 456\n4. 650 − 318\n5. Check your answer to question 2 by adding.\nAnswers:\n1. 432\n2. 324\n3. 461\n4. 332\n5. 324 + 159 = 483",
+   "figures": [
+    {
+     "n": 1,
+     "title": "374 − 128 in columns",
+     "alt": "In the top number the 7 is crossed out and a 6 stands above it; the 4 is crossed out and 14 stands above it. The answer is 246."
+    }
+   ]
+  },
+  {
+   "id": "p3-maths-1-09",
+   "term": 1,
+   "week": 9,
+   "topic": "Subtraction",
+   "subtopic": "Taking away with two renamings and with zeros",
+   "minutes": 35,
+   "covers": [
+    "Subtraction"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. subtract numbers up to 999 with two renamings\n2. subtract from numbers that have a zero, such as 403 and 700\n3. check a subtraction by adding",
+   "materials": "Bundles of 100 and 10 sticks, loose sticks, chalkboard, cards with the digits 0 to 9.",
+   "previous_knowledge": "Pupils can subtract with one renaming and can check by adding.",
+   "introduction": "Draw a ladder with 300 on the lowest step. Tell the class: \"A lizard sits on step 403. It wants to go down 157 steps to its hole. On which step is the hole? The lizard wants to know before it runs!\" Let a few pupils guess. Write the guesses at the side of the board and promise to look at them again.",
+   "presentation": "Step 1: Two renamings. Work 532 − 278 slowly.\nUnits: 2 − 8 cannot be done. Take 1 ten from the 3 tens; 2 tens are left. 12 − 8 = 4.\nTens: 2 − 7 cannot be done. Take 1 hundred from the 5 hundreds; 4 are left. 12 − 7 = 5.\nHundreds: 4 − 2 = 2.\n532 − 278 = 254\nCheck: 254 + 278 = 532.\nStep 2: No tens to take. Now help the lizard: 403 − 157. Show 4 big bundles and 3 loose sticks. Units: 3 − 7 cannot be done, and there is no small bundle to open. Ask, \"Where can we get a ten?\" From a big bundle. Open 1 hundred: it gives 10 small bundles, and 3 hundreds are left. Open 1 of the 10 small bundles: 9 tens are left, and there are 13 units. Follow the steps in Figure 1.\n400 + 3 = 300 + 90 + 13\nUnits: 13 − 7 = 6\nTens: 9 − 5 = 4\nHundreds: 3 − 1 = 2\n403 − 157 = 246\nThe hole is on step 246. Whose guess was nearest?\nStep 3: Two zeros. Work 700 − 364. Rename 7 hundreds as 6 hundreds, 9 tens and 10 units. Ask pupils to add them up: 600 + 90 + 10 = 700. Good, nothing is lost.\nUnits: 10 − 4 = 6\nTens: 9 − 6 = 3\nHundreds: 6 − 3 = 3\n700 − 364 = 336\nStep 4: Another way with small steps. From 364 count up to 700: 364 to 370 is 6, 370 to 400 is 30, 400 to 700 is 300. Together 6 + 30 + 300 = 336. The answer is the same. Pupils may use this way to check.\nStep 5: Own work. Pupils do 621 − 385 (236) and 505 − 128 (377) in their books and check them by adding.\nBoard summary:\n532 − 278\nUnits: 12 − 8 = 4\nTens: 12 − 7 = 5\nHundreds: 4 − 2 = 2\n532 − 278 = 254\nIf there are no tens, open a hundred:\n403 = 3 hundreds, 9 tens, 13 units\n403 − 157 = 246\n700 = 6 hundreds, 9 tens, 10 units\n700 − 364 = 336\nCheck by adding: 336 + 364 = 700\nCounting up is another way:\n364 to 370 is 6\n370 to 400 is 30\n400 to 700 is 300\n6 + 30 + 300 = 336",
+   "evaluation": "1. 643 − 287\n2. 914 − 568\n3. 306 − 149\n4. 800 − 425\n5. 500 − 73\n6. Write 600 as hundreds, tens and units so that there are 10 units.\nAnswers:\n1. 356\n2. 346\n3. 157\n4. 375\n5. 427\n6. 5 hundreds, 9 tens and 10 units",
+   "conclusion": "Ask pupils to close their eyes and see the big bundle opening into ten small bundles, and one small bundle opening into ten sticks. Then ask, \"How many tens are still tied?\" (9)",
+   "assignment": "1. 752 − 396\n2. 408 − 239\n3. 900 − 651\n4. Do question 3 again by counting up from 651 to 900.\nAnswers:\n1. 356\n2. 169\n3. 249\n4. 9 + 40 + 200 = 249",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Opening a hundred and a ten in 403",
+     "alt": "A table with H, T and U. At first 4, 0, 3. After opening one hundred 3, 10, 3. After opening one ten 3, 9, 13."
+    }
+   ]
+  },
+  {
+   "id": "p3-maths-1-10",
+   "term": 1,
+   "week": 10,
+   "topic": "Addition and subtraction",
+   "subtopic": "Story sums: do we add or take away?",
+   "minutes": 35,
+   "covers": [
+    "Addition",
+    "Subtraction"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. decide whether a story sum needs addition or subtraction\n2. draw a simple bar picture for a story sum\n3. solve story sums and write the answer as a full sentence",
+   "materials": "Strips of paper or cardboard of different lengths, chalkboard.",
+   "previous_knowledge": "Pupils can add and subtract numbers up to 999.",
+   "introduction": "Act a short play. Two pupils carry books. The first has 6, the second has 9. Put all the books on one table. Ask, \"What sum did we just play?\" (6 + 9 = 15) Then the second pupil gives away 4 of his 9 books. \"And now?\" (9 − 4 = 5) Say, \"Every story sum is a small play. See the play in your head first, and the sum becomes easy.\"",
+   "presentation": "Step 1: Four questions to ask. Write them on the board: What do I know? What do I want to find? Do I add or take away? Does my answer make sense?\nStep 2: Putting together. \"In a school there are 248 girls and 235 boys. How many pupils are there?\" We know the two parts and we want the whole. Draw the first bar in Figure 1. We add.\n248 + 235 = 483\nAnswer: There are 483 pupils in the school.\nStep 3: Finding a part. \"Mrs Bello baked 360 buns. She sold 285. How many buns are left?\" We know the whole and one part. Draw the second bar in Figure 1. We take away.\n360 − 285 = 75\nAnswer: 75 buns are left. Ask, \"Can the answer be more than 360?\" No, she cannot have more buns than she baked.\nStep 4: How many more? \"Hauwa has 142 beads. Ngozi has 118 beads. How many more beads does Hauwa have?\" Lay two paper strips side by side, one longer than the other. The part that sticks out is the difference. Draw Figure 2.\n142 − 118 = 24\nAnswer: Hauwa has 24 more beads. Take care: the word \"more\" is in the question, but we subtract! So do not only hunt for words. Look at the picture.\nStep 5: Make your own. Write 125 + 75 on the board. Each pair makes a story for it, about fish, buses, chairs or anything they like. Two pairs tell their stories and the class gives the answer, 200. Then do the same with 90 − 35, which is 55.\nBoard summary:\nHow to solve a story sum:\n1. Read it two times.\n2. Draw a bar.\n3. Add or subtract.\n4. Write the answer in a sentence.\nWe add to find the whole: 248 + 235 = 483\nWe subtract to find a part that is left: 360 − 285 = 75\nWe subtract to find how many more: 142 − 118 = 24\nwhole = part + part\npart = whole − other part\nAlways ask: does my answer make sense?",
+   "evaluation": "1. A bus carried 58 people in the morning and 67 in the evening. How many people is that?\n2. A tank held 500 litres of water. 230 litres were used. How many litres are left?\n3. Emeka is 131 cm tall. His sister is 109 cm tall. How many centimetres taller is Emeka?\n4. A shop had 175 pencils and got 250 more. How many pencils does the shop have now?\n5. There are 320 seats in a hall. 274 people are sitting. How many seats are empty?\nAnswers:\n1. 58 + 67 = 125 people\n2. 500 − 230 = 270 litres\n3. 131 − 109 = 22 cm\n4. 175 + 250 = 425 pencils\n5. 320 − 274 = 46 seats",
+   "conclusion": "Read one more story: \"Sade had some sweets. She ate 5 and 12 are left. How many did she have at first?\" Let pupils draw the bar before they answer. (5 + 12 = 17)",
+   "assignment": "1. A poultry farm has 416 hens and 57 cocks. How many birds is that?\n2. A book has 200 pages. Yusuf has read 84 pages. How many pages must he still read?\n3. A blue rope is 95 m long and a red rope is 128 m long. How much longer is the red rope?\n4. Write a story for 300 − 120 and solve it.\nAnswers:\n1. 416 + 57 = 473 birds\n2. 200 − 84 = 116 pages\n3. 128 − 95 = 33 m\n4. Pupil's own story; the answer is 180",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Two bar pictures",
+     "alt": "Above: a bar with the parts girls 248 and boys 235; the whole is asked. Below: a bar of 360 with the part sold 285; the part that is left is asked."
+    },
+    {
+     "n": 2,
+     "title": "How many more?",
+     "alt": "Two strips beginning at the same line. The strip for Hauwa, 142, is longer than the strip for Ngozi, 118. The part that sticks out is 24."
+    }
+   ]
+  },
+  {
+   "id": "p3-maths-2-01",
+   "term": 2,
+   "week": 1,
+   "topic": "Multiplication",
+   "subtopic": "Equal groups; the tables of 2, 3, 4 and 5",
+   "minutes": 35,
+   "covers": [
+    "Multiplication"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. write equal groups as an addition and as a multiplication\n2. say the multiplication tables of 2, 3, 4 and 5\n3. solve simple story sums with these tables",
+   "materials": "Bottle tops or seeds, small tins or drawn circles, chalkboard.",
+   "previous_knowledge": "Pupils can count in twos, fives and tens and can add several numbers.",
+   "introduction": "Ask four pupils to stand and raise both hands. \"How many hands?\" Count in twos: 2, 4, 6, 8. Then four pupils raise one hand each with all fingers open. \"How many fingers?\" Count in fives: 5, 10, 15, 20. Say, \"All groups have the same size. For equal groups there is a short way of writing, and we call it multiplication.\"",
+   "presentation": "Step 1: Equal groups. Draw Figure 1: 4 plates with 3 akara on each plate. Ask, \"How many plates? How many on each plate? How many altogether?\"\n3 + 3 + 3 + 3 = 12\nShort way: 4 × 3 = 12. Read, \"Four threes are twelve\" or \"4 times 3 equals 12.\"\nThe sign × says \"times\". The answer of a multiplication is called the product.\nStep 2: Only equal groups! Draw plates with 3, 3 and 5 akara. Ask, \"May we write 3 × 3?\" No, one plate is different. We must add: 3 + 3 + 5 = 11.\nStep 3: Turn it round. Set 2 rows of 5 bottle tops. That is 2 × 5 = 10. Now look from the side: 5 rows of 2, 5 × 2 = 10. The product is the same. So if you know 2 × 5, you know 5 × 2 as well. This cuts the work of learning in two.\nStep 4: Build the tables. Pupils lay groups of 3 bottle tops and count: 3, 6, 9, 12, 15, 18, 21, 24, 27, 30. Write 1 × 3 = 3, 2 × 3 = 6 and so on up to 10 × 3 = 30. The class says the table with you, first loudly, then softly. In the same way fill the tables of 2, 4 and 5. Show a help for 4: double the table of 2. 2 × 6 = 12, so 4 × 6 = 24.\nStep 5: Story sums. \"One keke has 3 wheels. How many wheels do 7 kekes have?\" There are 7 equal groups of 3: 7 × 3 = 21 wheels. \"A biro costs ₦50 in our class shop. What do 5 biros cost?\" 5 × 5 tens = 25 tens, so ₦250.\nBoard summary:\nMultiplication is a short way to add equal groups.\n3 + 3 + 3 + 3 = 4 × 3 = 12\nThe answer is the product.\nThe order does not change the product: 2 × 5 = 5 × 2 = 10\nTable of 2: 2, 4, 6, 8, 10, 12, 14, 16, 18, 20\nTable of 3: 3, 6, 9, 12, 15, 18, 21, 24, 27, 30\nTable of 4: 4, 8, 12, 16, 20, 24, 28, 32, 36, 40\nTable of 5: 5, 10, 15, 20, 25, 30, 35, 40, 45, 50\n4 is double 2: 2 × 6 = 12, so 4 × 6 = 24\n7 kekes have 7 × 3 = 21 wheels.",
+   "evaluation": "1. Write 5 + 5 + 5 + 5 as a multiplication and give the product.\n2. 6 × 3\n3. 8 × 2\n4. 7 × 4\n5. 9 × 5\n6. A table has 4 legs. How many legs do 9 tables have?\nAnswers:\n1. 4 × 5 = 20\n2. 18\n3. 16\n4. 28\n5. 45\n6. 9 × 4 = 36 legs",
+   "conclusion": "Point at pupils in turn round the class; each says the next number of the table of 3, then of 4. Tell them to say one table every morning on the way to school.",
+   "assignment": "1. Draw 5 circles with 4 dots in each. Write the multiplication and the product.\n2. 8 × 3; 6 × 5; 9 × 2\n3. If 6 × 4 = 24, what is 4 × 6?\n4. A hen has 2 legs and a goat has 4 legs. How many legs do 5 hens and 5 goats have?\nAnswers:\n1. 5 × 4 = 20\n2. 24; 30; 18\n3. 24\n4. 10 + 20 = 30 legs",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Four plates with three akara each",
+     "alt": "Four plates beside each other. On every plate lie three akara, twelve altogether."
+    }
+   ]
+  },
+  {
+   "id": "p3-maths-2-02",
+   "term": 2,
+   "week": 2,
+   "topic": "Multiplication",
+   "subtopic": "The tables of 6 and 7",
+   "minutes": 35,
+   "covers": [
+    "Multiplication"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. build the tables of 6 and 7 by breaking a hard fact into two easy facts\n2. say the tables of 6 and 7\n3. use these tables in story sums",
+   "materials": "Bottle tops, old cartons cut into cards, a string or stick to divide the rows, chalkboard.",
+   "previous_knowledge": "Pupils know the tables of 2, 3, 4 and 5.",
+   "introduction": "Ask, \"How many days does one week have?\" (7) \"How many days do two weeks have?\" (14) \"And how many days are there in 6 weeks?\" Let pupils think. Some may count on their fingers. Say, \"At the end of this lesson you will know it at once.\"",
+   "presentation": "Step 1: What we know already. Write the table of 6 without answers. Ask, \"Which ones do you know from the tables of 2, 3, 4 and 5?\" Turn them round: 2 × 6 = 12, 3 × 6 = 18, 4 × 6 = 24, 5 × 6 = 30. Add 1 × 6 = 6 and 10 × 6 = 60. Only four are new: 6 × 6, 7 × 6, 8 × 6 and 9 × 6.\nStep 2: Break a hard one into two easy ones. Draw 7 rows of 6 dots as in Figure 1. Put a string under the fifth row. Above the string there are 5 × 6 = 30. Under it there are 2 × 6 = 12.\n30 + 12 = 42, so 7 × 6 = 42.\nLet pupils do 6 × 6 in the same way: 30 + 6 = 36. Then 8 × 6: 30 + 18 = 48. For 9 × 6 go back from ten: 60 − 6 = 54.\nStep 3: The table of 7. The class now helps with every line. We know 2 × 7 = 14, 3 × 7 = 21, 4 × 7 = 28, 5 × 7 = 35 and also 6 × 7 = 42 from the table of 6. New ones:\n7 × 7 = 35 + 14 = 49\n8 × 7 = 35 + 21 = 56\n9 × 7 = 70 − 7 = 63\n10 × 7 = 70\nFor 8 × 7 give this help: 5, 6, 7, 8 stand in order, and 56 = 7 × 8.\nStep 4: Learn it. Say each table together two times. Then rub out some answers and say it again. Rub out more. At the end pupils say the table from an empty board.\nStep 5: Story sums. \"How many days are in 6 weeks?\" 6 × 7 = 42 days. \"A pack holds 6 bottles of water. How many bottles are in 8 packs?\" 8 × 6 = 48 bottles. Let pupils say which number is the group and how many groups there are.\nBoard summary:\nTable of 6: 6, 12, 18, 24, 30, 36, 42, 48, 54, 60\nTable of 7: 7, 14, 21, 28, 35, 42, 49, 56, 63, 70\nIf you forget a fact, break it into two easy ones:\n7 × 6 = 5 × 6 + 2 × 6 = 30 + 12 = 42\n8 × 7 = 5 × 7 + 3 × 7 = 35 + 21 = 56\nFor 9 times, go back from 10 times:\n9 × 6 = 60 − 6 = 54\n9 × 7 = 70 − 7 = 63\n1 week has 7 days. 6 weeks have 6 × 7 = 42 days.",
+   "evaluation": "1. 6 × 6\n2. 4 × 7\n3. 7 × 7\n4. 9 × 6\n5. Show how to find 8 × 6 from 5 × 6.\n6. How many days are there in 5 weeks?\nAnswers:\n1. 36\n2. 28\n3. 49\n4. 54\n5. 5 × 6 = 30, 3 × 6 = 18, 30 + 18 = 48\n6. 5 × 7 = 35 days",
+   "conclusion": "Play \"Missing answer\". Write 6, 12, ____, 24, 30, ____, 42 and let pupils call the missing numbers (18 and 36). Do the same with the table of 7.",
+   "assignment": "1. Write the table of 6 and the table of 7 from 1 to 10.\n2. 3 × 7; 7 × 6; 8 × 7\n3. An insect has 6 legs. How many legs do 9 insects have?\n4. A farmer plants 7 rows of maize with 10 plants in each row. How many plants is that?\nAnswers:\n1. As on the board\n2. 21; 42; 56\n3. 9 × 6 = 54 legs\n4. 7 × 10 = 70 plants",
+   "figures": [
+    {
+     "n": 1,
+     "title": "7 × 6 in two easy parts",
+     "alt": "Seven rows of six dots. A broken line lies under the fifth row. Above it are 5 times 6, 30 dots; under it 2 times 6, 12 dots."
+    }
+   ]
+  },
+  {
+   "id": "p3-maths-2-03",
+   "term": 2,
+   "week": 3,
+   "topic": "Multiplication",
+   "subtopic": "The tables of 8, 9 and 10; the table square",
+   "minutes": 35,
+   "covers": [
+    "Multiplication"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. say the tables of 8, 9 and 10\n2. use a finger trick for the table of 9\n3. find any product up to 10 × 10 on the table square",
+   "materials": "A large table square on cardboard (Figure 2) with the numbers 1 to 10 across the top and down the side, chalkboard.",
+   "previous_knowledge": "Pupils know the tables of 2 to 7.",
+   "introduction": "Say, \"I know a trick. Give me any number from 1 to 10. I will tell you 9 times that number with my fingers, faster than you can write it.\" Do it for 4 (36) and 7 (63) with your hands held up. Pupils will want to know the secret. Say, \"First we work, then I tell you.\"",
+   "presentation": "Step 1: The table of 10. Ten groups of sticks: 10, 20, 30 and so on. 3 × 10 = 30, 8 × 10 = 80. We write the number and put 0 behind it, because the units have become tens.\nStep 2: The table of 8. It is double the table of 4. Ask, \"4 × 3?\" (12) \"Then 8 × 3 is two times 12.\" (24)\n4 × 6 = 24, so 8 × 6 = 48\n4 × 7 = 28, so 8 × 7 = 56\n4 × 8 = 32, so 8 × 8 = 64\nWrite the whole table with the class and say it together.\nStep 3: The secret of the table of 9. Hold both hands in front of you, palms towards your face. The fingers are 1 to 10 from the left. For 4 × 9 bend finger number 4. Draw Figure 1. On the left of the bent finger there are 3 fingers: 3 tens. On the right there are 6: 6 units. So 4 × 9 = 36. Pupils try 7 × 9: 6 fingers and 3 fingers, 63.\nNow look at the answers: 18, 27, 36, 45, 54, 63. Ask, \"Add the two digits of each. What do you get?\" Always 9! With this you can test an answer. Can 8 × 9 be 74? 7 + 4 = 11, so no. It is 72.\nStep 4: The table square. Show Figure 2. To find 8 × 6, put one finger on 8 at the side and one on 6 at the top. Move them until they meet at 48. Pupils find 9 × 8 (72) and 3 × 10 (30). Let them see that 6 × 8 is also 48.\nStep 5: Quick fire. Two teams. You call a fact, for example 8 × 5 or 9 × 9. The first right answer brings a point. Keep it friendly: each pupil answers only once.\nBoard summary:\nTable of 8: 8, 16, 24, 32, 40, 48, 56, 64, 72, 80\nTable of 9: 9, 18, 27, 36, 45, 54, 63, 72, 81, 90\nTable of 10: 10, 20, 30, 40, 50, 60, 70, 80, 90, 100\n8 is double 4: 4 × 7 = 28, so 8 × 7 = 56\nIn the table of 9 up to 90 the digits of every answer add up to 9:\n4 × 9 = 36 and 3 + 6 = 9\nFor 10 times put a 0 behind the number: 8 × 10 = 80\nOn the table square the product stands where the row and the column meet: 8 × 6 = 48",
+   "evaluation": "1. 8 × 4\n2. 9 × 9\n3. 7 × 10\n4. 6 × 9\n5. 8 × 8\n6. Which finger do you bend for 5 × 9, and what is the answer?\n7. A hall has 9 rows with 8 chairs in each row. How many chairs are there?\nAnswers:\n1. 32\n2. 81\n3. 70\n4. 54\n5. 64\n6. Finger number 5; there are 4 fingers on the left and 5 on the right, so 45\n7. 9 × 8 = 72 chairs",
+   "conclusion": "Now a pupil comes forward and does the finger trick for the class, while another checks on the table square. Remind them that the trick works only for the table of 9.",
+   "assignment": "1. Write the table of 8 and the table of 9.\n2. 8 × 9; 3 × 8; 9 × 7\n3. An octopus has 8 arms. How many arms do 6 octopuses have?\n4. Which is greater: 8 × 7 or 9 × 6?\nAnswers:\n1. As on the board\n2. 72; 24; 63\n3. 6 × 8 = 48 arms\n4. 8 × 7 = 56 is greater than 9 × 6 = 54",
+   "figures": [
+    {
+     "n": 1,
+     "title": "4 × 9 with the fingers",
+     "alt": "Two hands with the fingers numbered 1 to 10 from the left. Finger 4 is bent. There are 3 fingers on its left and 6 on its right: 36."
+    },
+    {
+     "n": 2,
+     "title": "Table square up to 10 × 10",
+     "alt": "A square table with 1 to 10 at the top and at the side. Row 8 and column 6 are shaded and meet at 48."
+    }
+   ]
+  },
+  {
+   "id": "p3-maths-2-04",
+   "term": 2,
+   "week": 4,
+   "topic": "Multiplication",
+   "subtopic": "Multiplying a two-digit number by a one-digit number",
+   "minutes": 35,
+   "covers": [
+    "Multiplication"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. break a two-digit number into tens and units to multiply it\n2. multiply a two-digit number by a one-digit number in columns\n3. solve story sums with this multiplication",
+   "materials": "Bundles of ten sticks and loose sticks, chalkboard.",
+   "previous_knowledge": "Pupils know the tables up to 10 × 10 and can carry in addition.",
+   "introduction": "Tell the class: \"Our school buys 4 boxes of chalk. There are 23 pieces left in each box. The headmistress asks, 'How many pieces do we have?' The table of 23 is not on our chart. What shall we do?\" Take ideas. Someone may add 23 four times. Say that this is right, and that there is a shorter way.",
+   "presentation": "Step 1: With bundles. Show 23 as 2 bundles and 3 loose sticks. Make 4 such groups. Count the bundles: 4 × 2 tens = 8 tens = 80. Count the loose sticks: 4 × 3 = 12. Together 80 + 12 = 92.\nDraw Figure 1. It shows the same: 23 is broken into 20 and 3.\n4 × 20 = 80\n4 × 3 = 12\n4 × 23 = 92\nStep 2: In columns without carrying. Work 32 × 3.\nUnits: 3 × 2 = 6\nTens: 3 × 3 = 9\n32 × 3 = 96\nAsk, \"What is the 9 worth?\" It is 9 tens, 90.\nStep 3: In columns with carrying. Work 46 × 3 as in Figure 2.\nUnits: 3 × 6 = 18. Write 8 under units, carry 1 ten.\nTens: 3 × 4 = 12, and 12 + 1 = 13. Write 3 under tens and 1 under hundreds.\n46 × 3 = 138\nSay it like a song: \"Multiply first, then add what you carried.\"\nStep 4: A bigger carry. Work 27 × 8.\nUnits: 8 × 7 = 56. Write 6, carry 5.\nTens: 8 × 2 = 16, and 16 + 5 = 21.\n27 × 8 = 216\nAsk, \"Does it make sense?\" 27 is nearly 30, and 8 × 30 = 240. 216 is a little less. Good.\nStep 5: Story sum. \"A bus takes 18 pupils on every trip. How many pupils can go in 5 trips?\" 18 × 5: 5 × 8 = 40, write 0, carry 4. 5 × 1 = 5, and 5 + 4 = 9. 90 pupils can go. Then pupils do 53 × 4 (212) and 19 × 6 (114) in their books.\nBoard summary:\nBreak the number into tens and units:\n4 × 23 = 4 × 20 + 4 × 3 = 80 + 12 = 92\nIn columns:\n1. Multiply the units. Write the units digit and carry the tens.\n2. Multiply the tens.\n3. Add what you carried.\n46 × 3\nUnits: 3 × 6 = 18, write 8, carry 1\nTens: 3 × 4 = 12, 12 + 1 = 13\n46 × 3 = 138\n27 × 8 = 216\nMultiply first, then add what you carried.",
+   "evaluation": "1. 21 × 4\n2. 34 × 2\n3. 25 × 3\n4. 48 × 5\n5. 67 × 6\n6. One tray holds 30 eggs. How many eggs are on 7 trays?\nAnswers:\n1. 84\n2. 68\n3. 75\n4. 240\n5. 402\n6. 30 × 7 = 210 eggs",
+   "conclusion": "Come back to the chalk: how many pieces are in the 4 boxes? (92) Ask one pupil to show the way with bundles and another in columns, side by side. Both get the same answer.",
+   "assignment": "1. 43 × 2\n2. 36 × 4\n3. 59 × 7\n4. 80 × 6\n5. A carton holds 24 tins of milk. How many tins are in 9 cartons?\nAnswers:\n1. 86\n2. 144\n3. 413\n4. 480\n5. 24 × 9 = 216 tins",
+   "figures": [
+    {
+     "n": 1,
+     "title": "4 × 23 in two parts",
+     "alt": "A rectangle with the side 4, cut into a part 20 long and a part 3 long. The parts are 80 and 12, together 92."
+    },
+    {
+     "n": 2,
+     "title": "46 × 3 in columns",
+     "alt": "46 with 3 under the units. A small 1 stands over the tens. The product is 138."
+    }
+   ]
+  },
+  {
+   "id": "p3-maths-2-05",
+   "term": 2,
+   "week": 5,
+   "topic": "Division",
+   "subtopic": "Sharing equally and making equal groups",
+   "minutes": 35,
+   "covers": [
+    "Division"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. share a number of things equally and write the division sentence\n2. find how many equal groups can be made\n3. show a division as jumps on a number line",
+   "materials": "24 bottle tops or seeds for each group, small tins or drawn circles, chalkboard.",
+   "previous_knowledge": "Pupils know equal groups and the multiplication tables up to 10 × 10.",
+   "introduction": "Put 12 groundnuts (or bottle tops) on the table and call three pupils. Give the first 6, the second 4 and the third 2. Watch the faces! Ask, \"Is this fair? Who can share them so that nobody is angry?\" Let one pupil share them again. Each gets 4. Say, \"Equal sharing has a name in Mathematics: division.\"",
+   "presentation": "Step 1: Sharing. Each group puts 12 bottle tops into 3 tins, one at a time, round and round, until all are gone. There are 4 in each tin. Draw the upper part of Figure 1. Write\n12 ÷ 3 = 4\nRead, \"12 divided by 3 equals 4.\" The sign ÷ means \"divided by\". Here 3 tells how many people share, and 4 is what each one gets.\nStep 2: Making groups. Now say, \"I have 12 bottle tops again. I put 3 into every bag. How many bags can I fill?\" Pupils take away 3 at a time: one bag, two bags, three bags, four bags. Draw the lower part of Figure 1.\n12 ÷ 3 = 4\nThe sentence is the same, but now 3 is the number in each group and 4 is how many groups we get.\nStep 3: Jumping back. Draw Figure 2. A frog sits on 20 and jumps back 5 each time: 15, 10, 5, 0. Count the jumps: 4. So 20 ÷ 5 = 4. We can also write it as taking away again and again:\n20 − 5 − 5 − 5 − 5 = 0\nStep 4: Practice with things. Groups use the seeds to find 18 ÷ 6 (3), 16 ÷ 4 (4), 24 ÷ 3 (8) and 10 ÷ 2 (5). One pupil says the story: \"18 seeds shared by 6 birds. Each bird gets 3.\" Another writes the sentence.\nStep 5: Special ones. Ask, \"Share 7 oranges among 7 children. How many does each get?\" 7 ÷ 7 = 1. \"Give 7 oranges to 1 child.\" 7 ÷ 1 = 7. Pupils say what they notice: a number divided by itself is 1; a number divided by 1 stays the same.\nBoard summary:\nDivision means sharing equally or making equal groups.\nSharing: 12 bottle tops for 3 children, each gets 4.\nGrouping: 12 bottle tops, 3 in each bag, 4 bags.\nBoth are written 12 ÷ 3 = 4\n÷ is read \"divided by\"\nJumping back: 20, 15, 10, 5, 0 is 4 jumps of 5, so 20 ÷ 5 = 4\n20 − 5 − 5 − 5 − 5 = 0\nA number divided by itself is 1: 7 ÷ 7 = 1\nA number divided by 1 stays the same: 7 ÷ 1 = 7",
+   "evaluation": "1. Share 15 sweets equally among 5 children. How many does each child get? Write the division sentence.\n2. 14 socks are put together in twos. How many pairs are there?\n3. How many jumps of 3 bring you from 21 back to 0?\n4. 16 ÷ 8\n5. 9 ÷ 9\n6. 6 ÷ 1\nAnswers:\n1. 3 sweets; 15 ÷ 5 = 3\n2. 7 pairs\n3. 7 jumps\n4. 2\n5. 1\n6. 6",
+   "conclusion": "Ask eight pupils to stand in groups of 2, then in groups of 4. Each time the class says the sentence: 8 ÷ 2 = 4 and 8 ÷ 4 = 2. End with the word of the day: fair shares.",
+   "assignment": "1. Draw 20 dots and put a ring round every 4. How many rings are there? Write the division.\n2. 18 ÷ 3; 25 ÷ 5; 12 ÷ 2\n3. 30 pupils sit on benches. There are 6 on every bench. How many benches are there?\n4. At home, share some beans or stones equally between two people. Write what you did as a division.\nAnswers:\n1. 5 rings; 20 ÷ 4 = 5\n2. 6; 5; 6\n3. 30 ÷ 6 = 5 benches\n4. Pupil's own division by 2",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Two stories for 12 ÷ 3",
+     "alt": "Above: twelve bottle tops shared into three tins, four in each tin. Below: twelve bottle tops in bags of three, four bags."
+    },
+    {
+     "n": 2,
+     "title": "Jumping back from 20 in fives",
+     "alt": "Number line from 0 to 20. Four curved arrows of 5 lead from 20 to 15, 10, 5 and 0."
+    }
+   ]
+  },
+  {
+   "id": "p3-maths-2-06",
+   "term": 2,
+   "week": 6,
+   "topic": "Division",
+   "subtopic": "Using the tables to divide; dividing two-digit numbers",
+   "minutes": 35,
+   "covers": [
+    "Division"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. find a division answer from a multiplication table\n2. write the four number sentences of a fact family\n3. divide a two-digit number by a one-digit number, with no remainder",
+   "materials": "Triangle cards from cardboard, bundles of ten sticks and loose sticks, chalkboard.",
+   "previous_knowledge": "Pupils know the tables up to 10 × 10 and know division as sharing.",
+   "introduction": "Hold up a triangle card with 42 at the top and 6 and 7 at the bottom corners. Cover the 7 with your thumb. Ask, \"Which number is under my thumb?\" Pupils think \"6 times what is 42?\" Do the same with 24, 3 and 8. Say, \"If you know your tables, you can divide already.\"",
+   "presentation": "Step 1: Think of the table. Write 35 ÷ 5. Say, \"Five times what makes 35?\" 7 × 5 = 35, so 35 ÷ 5 = 7. Do 48 ÷ 8 (6), 27 ÷ 3 (9) and 54 ÷ 9 (6) in the same way.\nStep 2: A family of facts. Draw Figure 1. Three numbers make one family with four sentences:\n6 × 7 = 42\n7 × 6 = 42\n42 ÷ 6 = 7\n42 ÷ 7 = 6\nEach pair makes a triangle card for 3, 8 and 24 and writes the four sentences. Ask, \"Which number stands at the top?\" Always the biggest one, the product.\nStep 3: Numbers outside the table. \"69 sticks are shared among 3 pupils.\" Show 6 bundles and 9 loose sticks. Each pupil gets 2 bundles and 3 sticks.\nTens: 6 ÷ 3 = 2\nUnits: 9 ÷ 3 = 3\n69 ÷ 3 = 23\nStep 4: Opening a bundle. \"72 sticks are shared among 4 pupils.\" Show 7 bundles and 2 loose sticks. Work it as in Figure 2.\nTens: 7 ÷ 4 gives 1 for each and 3 bundles are left.\nOpen the 3 bundles: 30 sticks. With the 2 loose ones there are 32.\nUnits: 32 ÷ 4 = 8\n72 ÷ 4 = 18\nSay, \"In division we begin with the tens, not with the units.\"\nStep 5: Check by multiplying. 18 × 4: 4 × 8 = 32, write 2, carry 3; 4 × 1 = 4, and 4 + 3 = 7. That makes 72. Right! Pupils do 65 ÷ 5 (13) and 96 ÷ 6 (16) and check them.\nStep 6: Story sum. \"A tailor has 51 buttons. She sews 3 on every dress. How many dresses can she finish?\" 51 ÷ 3 = 17 dresses.\nBoard summary:\nDivision is the opposite of multiplication.\nTo find 35 ÷ 5 think: what times 5 is 35? 7 × 5 = 35, so 35 ÷ 5 = 7\nFact family of 6, 7 and 42:\n6 × 7 = 42\n7 × 6 = 42\n42 ÷ 6 = 7\n42 ÷ 7 = 6\nTwo-digit numbers: divide the tens first, then the units.\n72 ÷ 4\nTens: 7 ÷ 4 gives 1, and 3 tens are left\n3 tens and 2 units make 32 units\nUnits: 32 ÷ 4 = 8\n72 ÷ 4 = 18\nCheck: 18 × 4 = 72",
+   "evaluation": "1. 63 ÷ 7\n2. 40 ÷ 8\n3. Write the four sentences of the family 4, 9 and 36.\n4. 84 ÷ 2\n5. 75 ÷ 3\n6. 78 pupils are put into 6 equal teams. How many pupils are in each team?\nAnswers:\n1. 9\n2. 5\n3. 4 × 9 = 36; 9 × 4 = 36; 36 ÷ 4 = 9; 36 ÷ 9 = 4\n4. 42\n5. 25\n6. 78 ÷ 6 = 13 pupils",
+   "conclusion": "Hold up five triangle cards one after the other with one corner covered. The class calls the hidden number. Remind them: a division sum can always be checked by multiplying.",
+   "assignment": "1. 56 ÷ 8; 81 ÷ 9; 28 ÷ 4\n2. 93 ÷ 3\n3. 64 ÷ 4\n4. 90 minutes are shared equally among 5 groups in a school play. How many minutes does each group get?\nAnswers:\n1. 7; 9; 7\n2. 31\n3. 16\n4. 90 ÷ 5 = 18 minutes",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Triangle card for 6, 7 and 42",
+     "alt": "A triangle with 42 at the top and 6 and 7 at the bottom corners. A times sign stands between 6 and 7, division signs between 42 and the other two."
+    },
+    {
+     "n": 2,
+     "title": "72 ÷ 4 step by step",
+     "alt": "The division written down: 1 ten for each, 4 tens used, 3 tens and 2 units make 32, 8 units for each, none left. The answer is 18."
+    }
+   ]
+  },
+  {
+   "id": "p3-maths-2-07",
+   "term": 2,
+   "week": 7,
+   "topic": "Fractions",
+   "subtopic": "Halves, thirds, quarters and fifths of a whole",
+   "minutes": 35,
+   "covers": [
+    "Fractions"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. say what a fraction is and why the parts must be equal\n2. read and write fractions such as 1/2, 1/3, 3/4 and 2/5\n3. shade a given fraction of a shape",
+   "materials": "Paper strips and paper circles, one orange or a loaf of bread (or a paper loaf), a knife for the teacher only, coloured pencils or charcoal.",
+   "previous_knowledge": "Pupils know 1/2 and 1/4 from Primary 2 and can share equally.",
+   "introduction": "Cut a paper loaf of bread into two parts, one very big and one very small. Offer the small part to a pupil and say, \"Here is your half!\" Wait for the class to protest. Ask, \"Why is this not a half?\" Pupils will say that the parts are not equal. Say, \"You have just found the most important rule about fractions.\"",
+   "presentation": "Step 1: Equal parts. Draw Figure 1. One circle is cut into 4 equal parts, the other into 4 parts that are not equal. Only in the first one is each part a quarter. A fraction tells us about equal parts of a whole.\nStep 2: Naming the parts. Pupils fold paper strips.\n2 equal parts: each is one half, 1/2\n3 equal parts: each is one third, 1/3\n4 equal parts: each is one quarter, 1/4\n5 equal parts: each is one fifth, 1/5\nFolding into 3 needs care: bend the strip like the letter S and move it until the three parts fit. Ask, \"How many thirds make the whole?\" (3) \"How many fifths?\" (5)\nStep 3: Two numbers in a fraction. Draw a strip with 4 equal parts and shade 3. Write 3/4. The lower number says how many equal parts the whole has. It is the denominator. The upper number says how many parts we take. It is the numerator. Read \"three quarters\". Ask, \"Which part is not shaded?\" 1/4. Together 3/4 and 1/4 make the whole, 4/4 = 1.\nStep 4: Read the pictures. Draw Figure 2. For every shape ask two questions: \"How many equal parts? How many are shaded?\" The answers are 1/2, 2/3, 2/5 and 5/6. Let pupils say also what is not shaded: 1/2, 1/3, 3/5 and 1/6.\nStep 5: Pupils draw. They draw a rectangle 10 cm long, divide it into 5 parts of 2 cm and shade 3/5. Then they draw a square, divide it into 4 equal parts in their own way and shade 1/4. Compare the squares: some cut from corner to corner, some down and across. Both are right.\nBoard summary:\nA fraction is a part of a whole. The parts must be equal.\n2 equal parts: halves, 1/2\n3 equal parts: thirds, 1/3\n4 equal parts: quarters, 1/4\n5 equal parts: fifths, 1/5\nIn 3/4:\n3 is the numerator. It says how many parts we take.\n4 is the denominator. It says how many equal parts the whole has.\n3/4 is read \"three quarters\".\n3/4 shaded and 1/4 not shaded make the whole: 4/4 = 1\nIn the same way 2/2 = 1, 3/3 = 1 and 5/5 = 1.",
+   "evaluation": "1. What must be true of the parts when we write a fraction?\n2. Write in figures: two thirds.\n3. Write 4/5 in words.\n4. In 3/8, which number is the denominator?\n5. A cake is cut into 6 equal parts. Ada eats 1 part. What fraction does she eat, and what fraction is left?\n6. Draw a rectangle and shade 2/3 of it.\nAnswers:\n1. They must be equal.\n2. 2/3\n3. Four fifths\n4. 8\n5. She eats 1/6; 5/6 is left\n6. A rectangle with 3 equal parts, 2 of them shaded",
+   "conclusion": "Hold up a folded paper with some parts shaded and let the class call the fraction. If you used real bread, share it out in equal parts at the end, after everyone has washed hands.",
+   "assignment": "1. Draw a strip with 5 equal parts and shade 4/5.\n2. What fraction of a week is one day?\n3. Write in figures: one quarter; three fifths; five sixths.\n4. How many quarters make one whole? How many make a half?\nAnswers:\n1. 4 of 5 equal parts shaded\n2. 1/7\n3. 1/4; 3/5; 5/6\n4. 4 quarters; 2 quarters",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Equal parts and parts that are not equal",
+     "alt": "Two circles. The left one is cut into four equal parts. The right one is cut by three straight lines into four parts of different size."
+    },
+    {
+     "n": 2,
+     "title": "What fraction is shaded?",
+     "alt": "A: a circle in 2 equal parts, 1 shaded. B: a triangle in 3 equal parts, 2 shaded. C: a rectangle in 5 equal parts, 2 shaded. D: a rectangle in 6 equal parts, 5 shaded."
+    }
+   ]
+  },
+  {
+   "id": "p3-maths-2-08",
+   "term": 2,
+   "week": 8,
+   "topic": "Fractions",
+   "subtopic": "A fraction of a group of things",
+   "minutes": 35,
+   "covers": [
+    "Fractions"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. find 1/2, 1/3, 1/4 or 1/5 of a group of things by sharing\n2. find fractions such as 2/3 or 3/4 of a group\n3. solve simple story sums with a fraction of a group",
+   "materials": "24 bottle tops or seeds for each group, chalkboard.",
+   "previous_knowledge": "Pupils know fractions of one whole and can divide with the tables.",
+   "introduction": "Put 12 bottle tops on the table and say, \"In the last lesson we cut one loaf. Today there is nothing to cut. Can I still take a quarter of these?\" Let pupils talk in pairs. One pair comes and shows its idea on the table.",
+   "presentation": "Step 1: One part of a group. Find 1/4 of 12. Say, \"The denominator is 4, so make 4 equal groups.\" Pupils share 12 bottle tops into 4 groups. There are 3 in each. Draw Figure 1.\n1/4 of 12 = 12 ÷ 4 = 3\nDo the same with 1/2 of 12: 12 ÷ 2 = 6, and 1/3 of 12: 12 ÷ 3 = 4.\nStep 2: What do we see? 1/2 of 12 is 6, 1/3 is 4, 1/4 is 3. Ask, \"Why does the answer become smaller when the lower number becomes bigger?\" Because the same 12 things are shared into more groups.\nStep 3: More than one part. Find 3/4 of 12. One quarter is 3. We need three quarters: 3 × 3 = 9. Look at Figure 1 again: three of the four groups are shaded, 9 bottle tops.\nSay, \"Divide by the lower number. Multiply by the upper number.\"\nFind 2/3 of 15:\n15 ÷ 3 = 5\n5 × 2 = 10\n2/3 of 15 = 10\nStep 4: Do it with seeds. Each group finds 2/5 of 20 (8), 3/4 of 24 (18) and 1/6 of 18 (3). One pupil lays the groups, one writes, one checks. Change the jobs each time.\nStep 5: Story sums. \"There are 28 pupils in a class. 1/4 of them wear sandals. How many wear sandals?\" 28 ÷ 4 = 7 pupils. \"How many do not?\" 28 − 7 = 21 pupils. \"Baba Audu has 30 goats. 2/5 of them are white. How many are white?\" 30 ÷ 5 = 6 and 6 × 2 = 12 goats.\nBoard summary:\nA fraction of a group:\n1. Divide by the denominator (lower number). This gives one part.\n2. Multiply by the numerator (upper number).\n1/4 of 12 = 12 ÷ 4 = 3\n3/4 of 12: 12 ÷ 4 = 3, 3 × 3 = 9\n2/3 of 15: 15 ÷ 3 = 5, 5 × 2 = 10\nMore parts, smaller share:\n1/2 of 12 = 6\n1/3 of 12 = 4\n1/4 of 12 = 3\nIn a class of 28, 1/4 wear sandals: 28 ÷ 4 = 7 pupils.",
+   "evaluation": "1. Find 1/2 of 18.\n2. Find 1/5 of 35.\n3. Find 1/3 of 27.\n4. Find 2/3 of 9.\n5. Find 3/4 of 20.\n6. There are 16 eggs in a bowl. 1/4 of them are broken. How many eggs are broken, and how many are whole?\nAnswers:\n1. 9\n2. 7\n3. 9\n4. 6\n5. 15\n6. 4 are broken and 12 are whole",
+   "conclusion": "Ask 12 pupils to stand up. The class tells 1/3 of them to sit down (4). Then 1/2 of the 8 who still stand sit down (4). Ask how many are left standing (4). Everybody claps.",
+   "assignment": "1. Find 1/4 of 32; 1/2 of 50.\n2. Find 2/5 of 10.\n3. Find 5/6 of 12.\n4. Mama Chidi had 21 oranges. She gave 1/3 of them to her neighbour. How many did she give away? How many were left?\nAnswers:\n1. 8; 25\n2. 4\n3. 10\n4. She gave away 7; 14 were left",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Quarters of 12 bottle tops",
+     "alt": "Twelve bottle tops in four equal groups of three. Every group is one quarter. Three of the four groups are shaded: nine bottle tops."
+    }
+   ]
+  },
+  {
+   "id": "p3-maths-2-09",
+   "term": 2,
+   "week": 9,
+   "topic": "Fractions",
+   "subtopic": "Comparing fractions of the same whole",
+   "minutes": 35,
+   "covers": [
+    "Fractions"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. compare fractions that have the same lower number\n2. compare fractions that have 1 as the upper number\n3. show that 1/2 and 2/4 are the same amount",
+   "materials": "Five paper strips of the same length for each group, scissors, coloured pencils, chalkboard.",
+   "previous_knowledge": "Pupils can name, read and shade fractions of a whole.",
+   "introduction": "Tell this story: \"Three friends have three sticks of sugar cane, all of the same length. Sani cuts his into 2 equal pieces, Bisi into 3 and Uche into 5. Each eats one piece. Who eats the longest piece?\" Let pupils stand under the name they choose: Sani on the left, Bisi in the middle, Uche on the right. Say, \"We shall test it with paper.\"",
+   "presentation": "Step 1: Make strips. Every group has five strips of the same length. The first stays whole. They fold and mark the others in 2, 3, 4 and 5 equal parts and lay them under each other. Draw Figure 1 on the board.\nStep 2: One piece from each. Shade the first piece of every strip. Look: 1/2 is longer than 1/3, 1/3 is longer than 1/4, 1/4 is longer than 1/5. So\n1/2 > 1/3 > 1/4 > 1/5\nSani eats the longest piece. Ask, \"But 5 is more than 2! Why is 1/5 smaller?\" The same cane is cut into more pieces, so each piece is smaller.\nStep 3: Same kind of pieces. Take only the strip with fifths. Compare 2/5 and 4/5. All pieces have the same size, so we only count: 2 pieces are less than 4 pieces. 2/5 < 4/5. Pupils compare 3/4 and 1/4, 1/3 and 2/3, and 3/5 and 5/5. The last one is the whole strip.\nStep 4: The same amount with two names. Put the strip with halves above the strip with quarters. Shade 1/2 on one and 2/4 on the other, as in Figure 2. They end at the same place! So 1/2 = 2/4. Ask, \"If I eat 2 quarters and you eat 1 half of the same bread, who eats more?\" Nobody. It is equal.\nStep 5: The whole must be the same. Draw a very big circle and a small one and shade 1/2 of each. Ask, \"Are the halves the same?\" No, because the wholes are different. We may compare fractions only when they are parts of the same whole or of wholes of the same size.\nBoard summary:\nSame lower number: the pieces are equal, so compare the upper numbers.\n2/5 < 4/5\n3/4 > 1/4\nUpper number 1: more pieces make smaller pieces.\n1/2 > 1/3 > 1/4 > 1/5\nSame amount, two names:\n1/2 = 2/4\nA whole can be written 2/2, 3/3, 4/4 or 5/5.\nWe compare fractions only when the whole is the same.\nExample: three friends eat one piece each of the same sugar cane. The one who gets 1/2 eats more than the one who gets 1/3 or 1/5.",
+   "evaluation": "1. Put > or <: 1/3 ____ 1/5.\n2. Put > or <: 3/5 ____ 2/5.\n3. Which is the smallest: 1/4, 1/2 or 1/3?\n4. How many quarters are the same as one half?\n5. Arrange from the smallest to the biggest: 4/5, 1/5, 3/5.\n6. Ola says, \"1/4 is more than 1/2, because 4 is more than 2.\" Is he right? Why?\nAnswers:\n1. 1/3 > 1/5\n2. 3/5 > 2/5\n3. 1/4\n4. 2\n5. 1/5, 3/5, 4/5\n6. No. A whole cut into 4 parts has smaller pieces than a whole cut into 2 parts.",
+   "conclusion": "Ask the pupils who stood under Bisi or Uche in the beginning what they think now. Let one of them explain with the strips why Sani has the longest piece.",
+   "assignment": "1. Put > or <: 1/2 ____ 1/4; 1/6 ____ 1/3; 2/3 ____ 1/3.\n2. Fold a paper in 8 equal parts. How many eighths make one half?\n3. Which would you rather have: 1/3 or 1/4 of a big water melon? Why?\n4. Arrange from the biggest to the smallest: 1/5, 1/2, 1/4.\nAnswers:\n1. 1/2 > 1/4; 1/6 < 1/3; 2/3 > 1/3\n2. 4\n3. 1/3 is more, because the pieces are bigger\n4. 1/2, 1/4, 1/5",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Five strips of the same length",
+     "alt": "A whole strip and under it the same strip in 2, 3, 4 and 5 equal parts. The first piece of each is shaded and becomes shorter from 1/2 to 1/5."
+    },
+    {
+     "n": 2,
+     "title": "One half and two quarters",
+     "alt": "Two strips of the same length. On the upper one 1/2 is shaded, on the lower one 2/4. The shaded parts end at the same line."
+    }
+   ]
+  },
+  {
+   "id": "p3-maths-2-10",
+   "term": 2,
+   "week": 10,
+   "topic": "Open sentences",
+   "subtopic": "Finding the missing number",
+   "minutes": 35,
+   "covers": [
+    "Open Sentences"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. say what an open sentence is\n2. find the missing number in addition and subtraction sentences\n3. find the missing number in simple multiplication sentences",
+   "materials": "Number cards 0 to 30, a card with an empty box, a number line from 0 to 20 drawn on the floor or board.",
+   "previous_knowledge": "Pupils can add, subtract and multiply and know the opposite of each.",
+   "introduction": "Draw a number line on the floor. A pupil stands on 6, jumps some steps forward with closed lips and stops on 15. Ask, \"How far did she jump? She has not told us.\" Pupils count the steps: 9. Say, \"In Mathematics we write an empty box for what we do not know yet.\"",
+   "presentation": "Step 1: Three kinds of sentences. Write 5 + 4 = 9 (true), 5 + 4 = 10 (false) and 5 + [ ] = 9. Ask, \"Is the last one true or false?\" We cannot say before the box is filled. It is an open sentence. When we put the right number into the box, the sentence becomes true. Here it is 4.\nStep 2: The jump. Write the jump from the beginning: 6 + [ ] = 15. Draw Figure 1. From 6 to 15 are 9 steps, so the box is 9. The quick way is the opposite: 15 − 6 = 9. Test it: 6 + 9 = 15. True!\nDo [ ] + 8 = 20. Think: \"Something and 8 make 20.\" 20 − 8 = 12. Test: 12 + 8 = 20.\nStep 3: Taking away. There are two kinds, so look with care.\n17 − [ ] = 11: \"17 take away something leaves 11.\" 17 − 11 = 6. Test: 17 − 6 = 11.\n[ ] − 5 = 13: \"I took 5 from a number and 13 are left.\" Put the 5 back: 13 + 5 = 18. Test: 18 − 5 = 13.\nAsk, \"Why did we add in the second one?\" We wanted the number at the start, and it is the biggest.\nStep 4: The number machine. Draw Figure 2. A number goes in, the machine always does the same thing, and a number comes out. This machine multiplies by 4. When 3 goes in, 12 comes out. What goes in when 20 comes out? 4 × [ ] = 20. Think of the table of 4: the box is 5. The quick way is 20 ÷ 4 = 5. Then pupils do 7 × [ ] = 28 (4) and [ ] × 6 = 54 (9).\nStep 5: Swap. Each pupil writes one open sentence with numbers up to 30 and gives it to a friend. The friend fills the box and tests it. If the sentence is not true, both look for the mistake together.\nBoard summary:\nAn open sentence has an empty box for a number we do not know.\nWe fill the box so that the sentence is true.\n6 + [ ] = 15: 15 − 6 = 9, the box is 9\n17 − [ ] = 11: 17 − 11 = 6, the box is 6\n[ ] − 5 = 13: 13 + 5 = 18, the box is 18\n4 × [ ] = 20: 20 ÷ 4 = 5, the box is 5\nAlways test: put the number into the box and read the sentence.\n6 + 9 = 15 is true.",
+   "evaluation": "1. Which one is an open sentence: 7 + 2 = 9 or 7 + [ ] = 12?\n2. 8 + [ ] = 14\n3. [ ] + 7 = 25\n4. 19 − [ ] = 10\n5. [ ] − 6 = 9\n6. 5 × [ ] = 40\n7. Amina had some biscuits. She ate 4, and 11 are left. Write an open sentence and find how many she had.\nAnswers:\n1. 7 + [ ] = 12\n2. 6\n3. 18\n4. 9\n5. 15\n6. 8\n7. [ ] − 4 = 11; she had 15 biscuits",
+   "conclusion": "Play the number machine without a drawing. You are the machine \"add 10\". A pupil says 7; you say 17. After three turns the class must find out what the machine does. Then a pupil may be the machine.",
+   "assignment": "1. 13 + [ ] = 21\n2. [ ] − 8 = 12\n3. 24 − [ ] = 15\n4. [ ] × 3 = 27\n5. Make an open sentence whose box is 7.\nAnswers:\n1. 8\n2. 20\n3. 9\n4. 9\n5. Pupil's own sentence, for example 3 + [ ] = 10",
+   "figures": [
+    {
+     "n": 1,
+     "title": "The hidden jump from 6 to 15",
+     "alt": "Number line from 0 to 20 with a mark for every number. A curved arrow with a question mark goes from 6 to 15."
+    },
+    {
+     "n": 2,
+     "title": "The number machine \"times 4\"",
+     "alt": "Above: 3 goes into a machine marked times 4, and 12 comes out. Below: a number with a question mark goes in, and 20 comes out."
+    }
+   ]
+  },
+  {
+   "id": "p3-maths-3-01",
+   "term": 3,
+   "week": 1,
+   "topic": "Money",
+   "subtopic": "Our notes and coins; making amounts of money",
+   "minutes": 35,
+   "covers": [
+    "Money"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. name the naira notes we use and arrange them by value\n2. make a given amount up to ₦900 with notes in more than one way\n3. change a bigger note into smaller notes of the same value",
+   "materials": "Play money cut from paper: many pieces marked ₦5, ₦10, ₦20, ₦50, ₦100, ₦200 and ₦500, a small box for the class bank.",
+   "previous_knowledge": "Pupils can add and subtract numbers up to 999 and count in fives, tens and hundreds.",
+   "introduction": "Hold up two closed hands. \"In this hand I have one paper. In that hand I have four papers. Which hand is richer?\" Open them: one play note of ₦200 and four play notes of ₦20. Let pupils work out that four times ₦20 is only ₦80. Say, \"Do not count the papers. Read the number on them.\"",
+   "presentation": "Step 1: The notes. The money of Nigeria is the naira. We write ₦ in front of the number. Our notes are ₦5, ₦10, ₦20, ₦50, ₦100, ₦200, ₦500 and ₦1,000. Hold up the play notes and let pupils say the values. Mix them and let a pupil put them in order from the smallest to the biggest. There are coins too. One naira has 100 kobo, but we do not see coins often in the market.\nStep 2: How much is it? Always begin with the biggest note. Lay out one ₦200, one ₦100, one ₦50 and two ₦20, as in Figure 1. Count on: 200, 300, 350, 370, 390. It is ₦390. Lay out ₦500, ₦100, ₦10 and ₦5. Pupils count: 500, 600, 610, 615.\nStep 3: Many ways. Ask for ₦150. One pupil brings ₦100 + ₦50. Another brings ₦50 + ₦50 + ₦50. A third brings ₦100 + ₦20 + ₦20 + ₦10. Write all of them on the board. Ask, \"Which way needs the fewest notes?\" The first one, with 2 notes. To use few notes, take the biggest note that fits first.\nStep 4: The class bank. One pupil is the banker. The others come with a big note and say, \"Please change this for me.\" The class checks that the value stays the same.\n₦100 = 2 × ₦50\n₦100 = 5 × ₦20\n₦100 = 10 × ₦10\n₦500 = 5 × ₦100\n₦200 = 4 × ₦50\nStep 5: Care of money. Ask, \"What do we do so that notes last long?\" Keep them flat and dry. Do not write on them, squeeze them or tear them. Pupils also say what they do when they find money in the class: they bring it to the teacher.\nBoard summary:\nThe money of Nigeria is the naira, ₦.\nNotes: ₦5, ₦10, ₦20, ₦50, ₦100, ₦200, ₦500, ₦1,000\n₦1 = 100 kobo\nTo count money, begin with the biggest note:\n₦200 + ₦100 + ₦50 + ₦20 + ₦20 = ₦390\n₦150 = ₦100 + ₦50 (2 notes)\n₦150 = ₦50 + ₦50 + ₦50 (3 notes)\nChanging notes:\n₦100 = 2 × ₦50 = 5 × ₦20 = 10 × ₦10\n₦200 = 4 × ₦50\n₦500 = 5 × ₦100\nKeep notes clean, flat and dry.",
+   "evaluation": "1. Write these notes from the smallest to the biggest: ₦50, ₦5, ₦500, ₦20.\n2. How much is ₦500 + ₦200 + ₦20?\n3. How much are three ₦100 notes and four ₦10 notes?\n4. How many ₦50 notes make ₦100?\n5. Make ₦270 with as few notes as you can.\n6. How many ₦20 notes make ₦200?\nAnswers:\n1. ₦5, ₦20, ₦50, ₦500\n2. ₦720\n3. ₦340\n4. 2\n5. ₦200 + ₦50 + ₦20 (3 notes)\n6. 10",
+   "conclusion": "Show five play notes for five seconds and hide them. Pupils write the amount. Do it twice with other notes. Collect all the play money for the next lesson.",
+   "assignment": "1. How much is ₦200 + ₦200 + ₦50 + ₦10 + ₦5?\n2. Show two ways to make ₦80 with notes.\n3. Change ₦500 into notes so that you have ₦200 notes and one ₦100 note.\n4. Halima has seven ₦50 notes. How much money does she have?\nAnswers:\n1. ₦465\n2. For example ₦50 + ₦20 + ₦10 and ₦20 + ₦20 + ₦20 + ₦20\n3. ₦200 + ₦200 + ₦100\n4. 7 × ₦50 = ₦350",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Counting ₦390 in play money",
+     "alt": "Play notes of 200, 100, 50, 20 and 20 naira. Under them stands the count so far: 200, 300, 350, 370 and 390."
+    }
+   ]
+  },
+  {
+   "id": "p3-maths-3-02",
+   "term": 3,
+   "week": 2,
+   "topic": "Money",
+   "subtopic": "Buying, selling and giving change",
+   "minutes": 35,
+   "covers": [
+    "Money"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. find the total cost of two or three things\n2. work out the change from ₦500 or ₦1,000\n3. find the cost of several things of the same price",
+   "materials": "The play money of the last lesson, empty packets and tins, price tags with small numbers.",
+   "previous_knowledge": "Pupils can make amounts with notes and can add, subtract and multiply.",
+   "introduction": "Tell this short story: \"Danjuma bought a ruler for ₦150. He gave a ₦200 note and ran home. At home his mother asked, 'Where is the change?' Danjuma had forgotten it!\" Ask, \"How much was it?\" (₦50) Say, \"A good buyer knows the change before the seller gives it.\"",
+   "presentation": "Step 1: Open the class shop. Put the price tags in place. These prices are only for our game: pencil ₦50, biro ₦80, eraser ₦30, exercise book ₦220, ruler ₦150, sharpener ₦60. Draw Figure 1 on the board.\nStep 2: The total. A pupil buys an exercise book and a biro. We want to know both together, so we add.\n₦220 + ₦80 = ₦300\nAnother pupil buys a ruler, a pencil and an eraser.\n₦150 + ₦50 + ₦30 = ₦230\nStep 3: The change. The second pupil pays with ₦500. The change is what is left.\n₦500 − ₦230 = ₦270\nShow how sellers count up: from 230 to 250 is 20, from 250 to 300 is 50, from 300 to 500 is 200. 20 + 50 + 200 = 270. Pupils lay this change in play money: ₦20, ₦50, ₦200.\nStep 4: Many of the same. \"What do 4 pencils cost?\" Four equal groups of ₦50: 4 × ₦50 = ₦200. \"What do 3 biros cost?\" 3 × ₦80 = ₦240. \"I have ₦180. How many erasers can I buy?\" ₦180 ÷ ₦30 = 6 erasers. Remind them: 6 × 30 = 180.\nStep 5: Do I have enough? Bola has ₦300. She wants a ruler and three sharpeners. 3 × ₦60 = ₦180 and ₦150 + ₦180 = ₦330. She needs ₦30 more. Ask, \"What can Bola do?\" She can buy only two sharpeners: ₦150 + ₦120 = ₦270.\nStep 6: Shopping in turns. In groups of four, two are sellers and two are buyers. Every buyer buys two things, says the total, pays and counts the change. Then they change places.\nBoard summary:\nTotal = all the prices added together\nChange = money paid − total\nExample: ruler ₦150, pencil ₦50, eraser ₦30\nTotal = ₦150 + ₦50 + ₦30 = ₦230\nPaid = ₦500\nChange = ₦500 − ₦230 = ₦270\nCount up to check: 230 + 20 + 50 + 200 = 500\nSeveral things of one price: 4 pencils at ₦50 cost 4 × ₦50 = ₦200\nHow many can I buy? ₦180 ÷ ₦30 = 6 erasers\nBefore you leave the shop: check the total and count the change.",
+   "evaluation": "Use the prices of the class shop: pencil ₦50, biro ₦80, eraser ₦30, exercise book ₦220, ruler ₦150, sharpener ₦60.\n1. What do an exercise book and a ruler cost together?\n2. What do 5 biros cost?\n3. Ladi buys a biro and a sharpener and pays with ₦200. What is her change?\n4. How many pencils can you buy with ₦350?\n5. You have ₦500. Can you buy two exercise books and an eraser? What is left?\nAnswers:\n1. ₦220 + ₦150 = ₦370\n2. 5 × ₦80 = ₦400\n3. ₦80 + ₦60 = ₦140; ₦200 − ₦140 = ₦60\n4. ₦350 ÷ ₦50 = 7 pencils\n5. Yes. ₦440 + ₦30 = ₦470; ₦30 is left",
+   "conclusion": "Ask Danjuma's question again with new numbers: the ruler is ₦150 and he pays with ₦500. (₦350) Pupils also say what an honest buyer does when the seller gives too much change: he gives it back.",
+   "assignment": "1. Find the total: ₦130 + ₦75 + ₦210.\n2. A drink costs ₦350 in our game. What is the change from ₦1,000 if you buy two?\n3. What do 6 sharpeners at ₦60 cost?\n4. Play shop at home with someone. Write down one thing you bought, what you paid and the change.\nAnswers:\n1. ₦415\n2. 2 × ₦350 = ₦700; ₦1,000 − ₦700 = ₦300\n3. ₦360\n4. Pupil's own work",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Our class shop",
+     "alt": "Six things with price tags: pencil 50 naira, biro 80 naira, eraser 30 naira, exercise book 220 naira, ruler 150 naira, sharpener 60 naira."
+    }
+   ]
+  },
+  {
+   "id": "p3-maths-3-03",
+   "term": 3,
+   "week": 3,
+   "topic": "Length I",
+   "subtopic": "Measuring with hand spans, metres and centimetres",
+   "minutes": 35,
+   "covers": [
+    "Length I"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. explain why we measure with the same units\n2. measure lines and small things in centimetres with a ruler\n3. choose the metre or the centimetre for a length",
+   "materials": "Rulers with centimetres (or paper strips marked from a ruler), a stick or string of exactly one metre, pencils, chalkboard.",
+   "previous_knowledge": "Pupils can say longer, shorter and equal and can count up to 999.",
+   "introduction": "Ask the tallest and the smallest pupil to measure your table with their hand spans. Show how: open the hand and measure from the thumb to the small finger. Write both answers, for example 7 and 9. Ask, \"Is the table growing? Why do we get two answers?\" The hands are different.",
+   "presentation": "Step 1: One measure for all. If every tailor used his own hand, clothes would not fit. So people agreed on units that are the same everywhere. For small things we use the centimetre, cm. For long things we use the metre, m. A finger nail of a child is about 1 cm wide. A big step of the teacher is nearly 1 m.\nStep 2: The metre stick. Show the string or stick of one metre. Three pupils find things that are longer than 1 m, shorter than 1 m and about 1 m. Measure the length of the classroom together. Lay the stick again and again, end to end, and mark each end with chalk. Write \"about ____ m\".\nStep 3: The ruler. Draw Figure 1. Teach the three rules: begin at 0, not at 1 and not at the edge of the wood; keep the ruler along the line; read the number at the end of the thing. The pencil in the figure is 7 cm long. Ask, \"What if I begin at 2 and end at 9?\" It is still 7 cm, because 9 − 2 = 7.\nStep 4: Measure. Pupils measure the width of their exercise book, a biro and one finger. If the end falls between two marks, take the nearer number and say \"about\". They write a list: thing, my guess, my measure. A guess before measuring trains the eye.\nStep 5: Draw. Pupils put a dot, place the 0 of the ruler at it and draw lines of 5 cm, 8 cm and 12 cm. They change books and a friend measures the lines.\nStep 6: Which unit? Call out things and let pupils answer \"metre\" or \"centimetre\": a pencil (cm), the school field (m), a spoon (cm), the height of a palm tree (m), a needle (cm).\nBoard summary:\nWe measure length to know how long, wide, high or far something is.\nHand spans are different, so we use units that are the same for everybody.\nShort things: centimetre (cm)\nLong things: metre (m)\nHow to use a ruler:\n1. Put 0 at the beginning.\n2. Keep the ruler along the line.\n3. Read the number at the end.\nThe pencil in the picture is 7 cm long.\nA thing from 2 to 9 on the ruler is 9 − 2 = 7 cm long.\nIf the end is between two marks, take the nearer one and say \"about\".",
+   "evaluation": "1. Why do hand spans not give the same answer for everybody?\n2. Which unit do you use for the length of a football field?\n3. Which unit do you use for the length of a biro?\n4. A stick begins at 0 and ends at 11 on the ruler. How long is it?\n5. A leaf begins at 3 and ends at 10 on the ruler. How long is it?\n6. Draw a line of 6 cm.\nAnswers:\n1. Because people's hands are not the same size\n2. Metre\n3. Centimetre\n4. 11 cm\n5. 7 cm\n6. Measure the line; it must be 6 cm long",
+   "conclusion": "Let three pupils read their lists. Whose guess was nearest to the measure? Tell the class that carpenters, tailors and bricklayers train their eyes in the same way.",
+   "assignment": "1. Draw lines of 4 cm, 9 cm and 13 cm and write the length beside each.\n2. Write m or cm: height of a door; length of your thumb; distance from the class to the gate; width of a book.\n3. Find how many hand spans your sleeping mat or bed is long. Let a grown-up measure it too. Write both numbers.\nAnswers:\n1. Check with a ruler\n2. m; cm; m; cm\n3. Pupil's own numbers; the grown-up needs fewer hand spans",
+   "figures": [
+    {
+     "n": 1,
+     "title": "A pencil on the ruler",
+     "alt": "A ruler from 0 to 10 cm. The pencil above it begins at 0 and ends at 7."
+    }
+   ]
+  },
+  {
+   "id": "p3-maths-3-04",
+   "term": 3,
+   "week": 4,
+   "topic": "Length II",
+   "subtopic": "Metres and centimetres together; adding and taking away lengths",
+   "minutes": 35,
+   "covers": [
+    "Length II"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. change metres to centimetres and centimetres to metres and centimetres\n2. add and subtract lengths\n3. find the distance round a simple shape by adding its sides",
+   "materials": "A string or paper strip of one metre marked in centimetres, rulers, a long rope, chalkboard.",
+   "previous_knowledge": "Pupils can measure in centimetres and in metres.",
+   "introduction": "Ask a pupil who is willing to stand against the wall and mark the height with chalk. Measure with the one-metre stick. The mark is above the end of the stick! Ask, \"More than 1 metre, but not 2 metres. How shall we write it?\" Take ideas and go on to the lesson.",
+   "presentation": "Step 1: One hundred centimetres. Unroll the marked strip of one metre. Pupils count along it in tens: 10, 20, 30, ... 100. So 1 m = 100 cm. Now measure the rest of the pupil's height above the metre, for example 24 cm. The pupil is 1 m 24 cm tall. That is 100 cm + 24 cm = 124 cm. Draw Figure 1.\nStep 2: Change the units.\n3 m = 300 cm\n2 m 45 cm = 200 cm + 45 cm = 245 cm\n1 m 8 cm = 100 cm + 8 cm = 108 cm\nMany pupils will write 18 cm for the last one. Show that the strip alone is already 100 cm long. Go back: 372 cm = 300 cm + 72 cm = 3 m 72 cm.\nStep 3: Adding. \"A tailor joins a cloth of 85 cm and a cloth of 60 cm. How long is it?\" 85 cm + 60 cm = 145 cm = 1 m 45 cm. \"A rope of 24 m and a rope of 19 m are tied end to end. How long are they together, if we do not count the knot?\" 24 m + 19 m = 43 m. We add m to m and cm to cm only.\nStep 4: Taking away. \"A bamboo is 350 cm long. Ali cuts off 125 cm. What is left?\" 350 cm − 125 cm = 225 cm = 2 m 25 cm.\nStep 5: Once round. Draw the garden bed of Figure 2 with the sides 5 m, 3 m, 5 m and 3 m. An ant walks once round it. How far does it walk? 5 + 3 + 5 + 3 = 16 m. Then pupils measure the four sides of their exercise book, add them and compare with a neighbour.\nBoard summary:\n1 m = 100 cm\n2 m = 200 cm\n2 m 45 cm = 200 cm + 45 cm = 245 cm\n1 m 8 cm = 108 cm\n372 cm = 3 m 72 cm\nAdd m to m and cm to cm.\n85 cm + 60 cm = 145 cm = 1 m 45 cm\n350 cm − 125 cm = 225 cm = 2 m 25 cm\nDistance round a shape: add all the sides.\n5 m + 3 m + 5 m + 3 m = 16 m",
+   "evaluation": "1. How many centimetres are in 4 m?\n2. Change 1 m 36 cm to centimetres.\n3. Change 508 cm to metres and centimetres.\n4. 47 cm + 38 cm\n5. 200 cm − 65 cm\n6. A piece of paper has the sides 8 cm, 6 cm, 8 cm and 6 cm. How far is it once round the paper?\nAnswers:\n1. 400 cm\n2. 136 cm\n3. 5 m 8 cm\n4. 85 cm\n5. 135 cm\n6. 28 cm",
+   "conclusion": "Measure two more pupils quickly and let the class say each height in two ways, for example 1 m 31 cm and 131 cm. Remind them that everybody grows at a different speed, and that is good.",
+   "assignment": "1. Change to centimetres: 6 m; 3 m 20 cm; 2 m 5 cm.\n2. Change to metres and centimetres: 190 cm; 415 cm.\n3. A ribbon is 150 cm long. Joy uses 95 cm for her hair. How much ribbon is left?\n4. A path has three parts: 125 m, 80 m and 210 m. How long is the whole path?\nAnswers:\n1. 600 cm; 320 cm; 205 cm\n2. 1 m 90 cm; 4 m 15 cm\n3. 55 cm\n4. 125 + 80 + 210 = 415 m",
+   "figures": [
+    {
+     "n": 1,
+     "title": "A pupil who is 1 m 24 cm tall",
+     "alt": "A pupil stands beside a stick of one metre. The head is 24 cm above the end of the stick."
+    },
+    {
+     "n": 2,
+     "title": "Once round the garden bed",
+     "alt": "A garden bed with two long sides of 5 m and two short sides of 3 m. All the way round is 16 m."
+    }
+   ],
+   "care": "Read this first: Measure only pupils who are willing, and allow no remarks about anybody's height. You may measure a door or a broom instead."
+  },
+  {
+   "id": "p3-maths-3-05",
+   "term": 3,
+   "week": 5,
+   "topic": "Time",
+   "subtopic": "Reading the clock in steps of five minutes",
+   "minutes": 35,
+   "covers": [
+    "Time"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. tell the hour hand from the minute hand\n2. read the clock at the hour, half past, quarter past and quarter to\n3. read the clock in steps of five minutes",
+   "materials": "A cardboard clock with two hands that can turn, for each group a paper plate or a drawn clock with two sticks as hands.",
+   "previous_knowledge": "Pupils can read the full hours on the clock and can count in fives.",
+   "introduction": "Set the cardboard clock to 8:00 and say, \"The school bell rings.\" Then turn the long hand to 2 and move the short hand only a little. \"Now Ife runs through the gate. Is it still 8 o'clock? How many minutes late is she?\" Take a few guesses and do not judge them. Say, \"The short hand has hardly moved, but the long hand knows the answer. At the end of the lesson you will know it too.\" (10 minutes)",
+   "presentation": "Step 1: Two hands. The short thick hand is the hour hand. The long hand is the minute hand. While the long hand goes once round, the short hand moves only from one number to the next. That is one hour, and 1 hour = 60 minutes. Turn the hands and show it.\nStep 2: The minutes. The clock has 12 numbers. From one number to the next are 5 minutes. Touch the numbers and count with the class, starting at 1: 5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55, 60. Draw Figure 1 with the minutes written outside.\nStep 3: Four important places of the long hand. Draw Figure 2.\nAt 12: o'clock. The short hand is right on the number: 3 o'clock.\nAt 3: 15 minutes, quarter past. Quarter past 3 is 3:15.\nAt 6: 30 minutes, half past. Half past 3 is 3:30.\nAt 9: 45 minutes. 15 minutes are still missing to the full hour, so we say quarter to. Quarter to 4 is 3:45.\nAsk, \"Where is the short hand at half past 3?\" In the middle between 3 and 4, because half of the hour is over.\nStep 4: Every five minutes. Set the clock to 8:20. First look at the short hand. It has passed 8. Then look at the long hand. It is on 4: 5, 10, 15, 20. We say 8:20 or 20 minutes past 8. Then set 10:50. The long hand is on 10. It is 50 minutes past 10, or 10 minutes to 11.\nStep 5: Groups set their clocks. Call 7:00, 1:30, 5:15, 9:45, 6:10 and 2:35. All groups hold up their clocks at the same moment. Go round and look at the short hand: at 9:45 it must be near 10.\nBoard summary:\nShort hand: hours. Long hand: minutes.\n1 hour = 60 minutes\nFrom one number to the next the long hand needs 5 minutes.\nLong hand on 12: o'clock, 3:00\nLong hand on 3: quarter past, 3:15\nLong hand on 6: half past, 3:30\nLong hand on 9: quarter to 4, 3:45\nLong hand on 4: 20 minutes past, 8:20\nLong hand on 10: 50 minutes past 10, or 10 minutes to 11\nRead the short hand first, then the long hand.",
+   "evaluation": "1. Which hand shows the hours?\n2. How many minutes are in one hour?\n3. The long hand is on 7. How many minutes is that?\n4. Write in figures: half past 9.\n5. Write in figures: quarter to 6.\n6. The short hand is a little after 2 and the long hand is on 2. What time is it?\nAnswers:\n1. The short hand\n2. 60\n3. 35 minutes\n4. 9:30\n5. 5:45\n6. 2:10",
+   "conclusion": "Ask, \"What time is it now?\" Let a pupil set the cardboard clock to it. Then name things of the day, for example the end of school or the evening meal, and let the class say the time.",
+   "assignment": "1. Draw three clocks that show 4:00, 11:30 and 7:15.\n2. Write in figures: quarter past 8; quarter to 1; 25 minutes past 3.\n3. How many minutes are in half an hour? In a quarter of an hour?\n4. Write what you do at 7 o'clock in the morning, at 12 o'clock and at 7 o'clock in the evening.\nAnswers:\n1. 4:00: long hand on 12, short hand on 4; 11:30: long hand on 6, short hand between 11 and 12; 7:15: long hand on 3, short hand a little after 7\n2. 8:15; 12:45; 3:25\n3. 30; 15\n4. Pupil's own answers",
+   "figures": [
+    {
+     "n": 1,
+     "title": "The minutes on the clock",
+     "alt": "A clock face. Outside the numbers 1 to 12 stand the minutes 5, 10, 15 up to 60. The hands show 8:20."
+    },
+    {
+     "n": 2,
+     "title": "Four important places of the long hand",
+     "alt": "Four clocks: 3 o'clock, quarter past 3, half past 3 and quarter to 4. The short hand moves slowly from 3 towards 4."
+    }
+   ]
+  },
+  {
+   "id": "p3-maths-3-06",
+   "term": 3,
+   "week": 6,
+   "topic": "Time",
+   "subtopic": "Days, weeks and months; reading a calendar",
+   "minutes": 35,
+   "covers": [
+    "Time"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. name the days of the week and the months of the year in order\n2. say how many days a week, a month and a year have\n3. read dates and count days on a calendar",
+   "materials": "A calendar of this year, the calendar page of Figure 1 drawn on cardboard, 12 cards with the names of the months.",
+   "previous_knowledge": "Pupils know the table of 7 and can read the clock.",
+   "introduction": "Tell this story: \"Two friends want to visit their grandmother together. Musa says, 'We go on Friday.' Chidi says, 'Good, on Friday.' Musa waits at the park on Friday the 5th, but Chidi comes on Friday the 12th!\" Ask, \"What did they forget to say?\" (the date) Say, \"Today we learn to find every day of the year on one sheet of paper.\"",
+   "presentation": "Step 1: The week. Say the seven days in order and clap for each: Sunday, Monday, Tuesday, Wednesday, Thursday, Friday, Saturday. Ask, \"What day is today? What was yesterday? What will tomorrow be? What day comes 3 days after Friday?\" (Monday)\nStep 2: The months. Twelve pupils hold the month cards and stand in order from January to December. Ask, \"Who stands after March? Who stands before August? Which one is number 10?\" (April, July, October) 12 months make one year.\nStep 3: How many days? Show the trick with the knuckles. Close your fist and touch the first knuckle: January, 31 days. Touch the hollow beside it: February, the short month. Next knuckle: March, 31. Hollow: April, 30. Go on to July on the last knuckle. Then begin again on the first knuckle with August. Every knuckle month has 31 days. The hollow months have 30 days, only February has 28 days, and 29 days in a leap year. A leap year comes about every four years. A year has 365 days, a leap year 366.\nStep 4: Read the calendar. Draw Figure 1, a page for June. The columns are the days of the week, the numbers are the dates. Ask, \"On which day is the 10th?\" (Wednesday) \"Which dates are Fridays?\" (5, 12, 19, 26) Look at the steps from one Friday to the next: always 7 days.\nStep 5: Count the days. \"Today is 9 June. The school sports day is on 23 June. How many days must we wait?\" 23 − 9 = 14 days. How many weeks is that? 14 ÷ 7 = 2 weeks. \"A village festival begins on 18 June and is on for 3 days.\" The days are 18, 19 and 20 June. Show that here we count the first day too.\nBoard summary:\n1 week = 7 days\n1 year = 12 months\n1 year = 365 days (leap year: 366 days)\n31 days: January, March, May, July, August, October, December\n30 days: April, June, September, November\n28 days: February (29 days in a leap year)\nOn a calendar the columns show the days of the week and the numbers show the dates.\nOne week later is 7 days more: Friday 5, Friday 12, Friday 19, Friday 26 June\nFrom 9 June to 23 June: 23 − 9 = 14 days = 2 weeks",
+   "evaluation": "1. How many days are in a week?\n2. Which month comes just before September?\n3. How many days does November have?\n4. Use the calendar of Figure 1. On which day is 25 June?\n5. Use the calendar of Figure 1. Write the dates of all the Mondays.\n6. How many days are there from 4 June to 20 June?\n7. How many days are in 3 weeks?\nAnswers:\n1. 7\n2. August\n3. 30\n4. Thursday\n5. 1, 8, 15, 22 and 29 June\n6. 20 − 4 = 16 days\n7. 21",
+   "conclusion": "Find today's date on the real calendar with the class and write it on the board in full, with the day, the date and the month. Let pupils count the days to the next public holiday or to the end of term.",
+   "assignment": "1. Write the names of the months that have 30 days.\n2. Today is Tuesday. What day will it be in 5 days?\n3. Ade is 9 years old. His sister is 24 months old. How many years old is she?\n4. Ask at home on which day of the week and in which month you were born. Write it down.\nAnswers:\n1. April, June, September, November\n2. Sunday\n3. 2 years\n4. Pupil's own answer",
+   "figures": [
+    {
+     "n": 1,
+     "title": "A calendar page for June",
+     "alt": "A calendar page with the days Sunday to Saturday at the top. June begins on a Monday and has 30 days; the last day is a Tuesday."
+    }
+   ],
+   "care": "Read this first: In the last homework question some pupils may not know their day of birth or may not live with their parents. Accept any answer and do not read it out before the class."
+  },
+  {
+   "id": "p3-maths-3-07",
+   "term": 3,
+   "week": 7,
+   "topic": "Weight",
+   "subtopic": "Heavier and lighter; the kilogram",
+   "minutes": 35,
+   "covers": [
+    "Weight"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. compare two things by hand and on a simple balance and say which is heavier\n2. read weights in kilograms on a picture of a scale\n3. add and subtract weights in kilograms",
+   "materials": "A stick about 60 cm long, string, two equal small bags or tins, stones, a book, a packet of 1 kg (salt, sugar or a bag filled with sand to 1 kg).",
+   "previous_knowledge": "Pupils can use the words big and small and can add and subtract.",
+   "introduction": "Ask, \"Who has played on a see-saw? What happens when a small child sits on one side and a big boy on the other?\" Two pupils show it with their arms: one side goes down, the other goes up. Say, \"The heavier side goes down. We shall build a small see-saw for things.\"",
+   "presentation": "Step 1: Feel it. A pupil closes the eyes and holds a stone in one hand and a book in the other. \"Which one is heavier?\" Try three pairs of things. Sometimes it is hard to feel. So we need a tool.\nStep 2: Build a balance. Tie a string round the middle of the stick so that it hangs level. Hang a small bag at each end, at the same distance from the middle. Put the stone in one bag and the book in the other. Draw Figure 1. The heavier side goes down. If the stick stays level, both weigh the same. Pupils test pencil and spoon, orange and stone.\nStep 3: The kilogram. Pass round the packet of 1 kg so that every hand feels it. We measure weight in kilograms, kg. Things that are very light, like a biro or a letter, are measured in grams, g. 1,000 g make 1 kg. Ask pupils to find something that is lighter than 1 kg, about 1 kg and heavier than 1 kg. Two packets of half a kilogram weigh as much as one packet of 1 kg: 1/2 kg + 1/2 kg = 1 kg.\nStep 4: Read a scale. Draw Figure 2. The hand of the market scale shows how many kilograms lie in the pan. The yam weighs 4 kg. Say, \"Look straight at the hand and read the number it points to. Between 4 and 5 there is a small line for four and a half.\"\nStep 5: Sums with kilograms. \"A bag of rice weighs 25 kg and a bag of beans weighs 18 kg. What do they weigh together?\" 25 kg + 18 kg = 43 kg. \"A goat weighed 21 kg. Now it weighs 30 kg. How much has it gained?\" 30 kg − 21 kg = 9 kg. \"One box of nails weighs 6 kg. What do 4 boxes weigh?\" 4 × 6 kg = 24 kg.\nSafety: pupils lift only small things. Two people carry a heavy load, and nothing heavy is put on the head for fun.\nBoard summary:\nWeight tells how heavy a thing is.\nOn a balance the heavier side goes down. If it stays level, both sides weigh the same.\nWe measure weight in kilograms (kg).\nVery light things are measured in grams (g).\n1,000 g = 1 kg\n1/2 kg + 1/2 kg = 1 kg\nOn a scale, read the number to which the hand points.\n25 kg + 18 kg = 43 kg\n30 kg − 21 kg = 9 kg\n4 × 6 kg = 24 kg",
+   "evaluation": "1. What does the heavier side of a balance do?\n2. Which unit do we use for the weight of a goat?\n3. Which is heavier: 9 kg or 12 kg?\n4. 34 kg + 27 kg\n5. 50 kg − 16 kg\n6. Three bags of cement weigh 50 kg each. What do they weigh together?\nAnswers:\n1. It goes down.\n2. Kilogram (kg)\n3. 12 kg\n4. 61 kg\n5. 34 kg\n6. 3 × 50 kg = 150 kg",
+   "conclusion": "Bring three things that pupils have not tested. The class guesses the order from the lightest to the heaviest, and two pupils check it on the balance.",
+   "assignment": "1. Write three things at home that are lighter than 1 kg and three things that are heavier than 1 kg.\n2. 45 kg + 38 kg\n3. 72 kg − 29 kg\n4. A basket of tomatoes weighs 14 kg. The empty basket weighs 2 kg. What do the tomatoes weigh?\nAnswers:\n1. For example lighter: a spoon, a cup, a slipper; heavier: a bucket of water, a chair, a bag of rice\n2. 83 kg\n3. 43 kg\n4. 12 kg",
+   "figures": [
+    {
+     "n": 1,
+     "title": "A balance made from a stick",
+     "alt": "A stick hangs from a string at its middle. The bag with the stone on the left is low, the bag with the book on the right is high. The stone is heavier."
+    },
+    {
+     "n": 2,
+     "title": "A market scale shows 4 kg",
+     "alt": "A round scale with the numbers 0 to 9 and a pan under it. A yam lies in the pan. The hand points to 4."
+    }
+   ]
+  },
+  {
+   "id": "p3-maths-3-08",
+   "term": 3,
+   "week": 8,
+   "topic": "Capacity",
+   "subtopic": "How much a container holds; the litre",
+   "minutes": 35,
+   "covers": [
+    "Capacity"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. compare what two containers hold by pouring\n2. use the litre, the half litre and the quarter litre\n3. solve simple sums with litres",
+   "materials": "Containers of many shapes, a 1 litre bottle, cups, a bucket, water (or dry sand), a funnel made from the top of a cut bottle, a tray or basin to catch the water.",
+   "previous_knowledge": "Pupils know 1/2 and 1/4 and can add, subtract and divide.",
+   "introduction": "Show a bucket and a cup. Ask, \"How many cups of water will fill this bucket?\" Every pupil writes a number on a small paper and keeps it. Say, \"We shall find out at the end who was near.\"",
+   "presentation": "Step 1: Full and empty. The amount that a container holds when it is full is its capacity. A drum has a big capacity, a spoon has a small one. Show three containers and let pupils put them in order by looking.\nStep 2: Test by pouring. Fill the first container with water and pour it into the second one. If water runs over, the first holds more. If there is still room, the second holds more. Work over a basin so that no water is lost. Test the order the class gave in Step 1. Shape can trick the eye, so pouring is better than guessing.\nStep 3: The litre. Ask, \"Your cup or my cup?\" Cups are different, so we need one unit for all. It is the litre. Show the 1 litre bottle. Count how many of your cups fill it, for example 4. Then one cup holds a quarter of a litre. Draw Figure 1.\n4 cups of a quarter litre = 1 litre\n2 cups = half a litre\n2 half litres = 1 litre\nStep 4: What do we measure in litres? Pupils name liquids: water, palm oil, kerosene, milk, petrol. Say clearly that kerosene, petrol and bleach must never be kept in drink bottles, because a child could drink them.\nStep 5: Sums. \"A water drum holds 90 litres. A family uses 55 litres. How much is left?\" 90 − 55 = 35 litres. \"A bucket holds 10 litres. How many buckets fill a drum of 90 litres?\" 90 ÷ 10 = 9 buckets. \"Mama Titi sells 3 bottles of palm oil of 5 litres each. How much oil is that?\" 3 × 5 = 15 litres.\nStep 6: Back to the bucket. Pupils fill the bucket with the cup and count together. Whose paper was nearest? Give the water to the school garden and wipe the floor so that nobody slips.\nBoard summary:\nCapacity is the amount a container holds when it is full.\nTo compare two containers, pour from one into the other.\nWe measure liquids in litres.\n2 half litres = 1 litre\n4 quarter litres = 1 litre\n1/2 litre + 1/2 litre = 1 litre\n90 litres − 55 litres = 35 litres\n90 litres ÷ 10 litres = 9 buckets\n3 × 5 litres = 15 litres\nNever put kerosene, petrol or bleach into a drink bottle.",
+   "evaluation": "1. What is capacity?\n2. I fill container A and pour it into container B. The water runs over. Which one holds more?\n3. How many half litres make 1 litre?\n4. How many quarter litres make half a litre?\n5. 36 litres + 48 litres\n6. A tank holds 200 litres. 75 litres are used. How much water is left?\nAnswers:\n1. The amount a container holds when it is full\n2. A\n3. 2\n4. 2\n5. 84 litres\n6. 125 litres",
+   "conclusion": "Ask three pupils to finish the sentence \"I learnt today that ...\" Remind the class that clean water is precious and that we do not waste it when we measure.",
+   "assignment": "1. Write three containers at home that hold more than 1 litre and three that hold less.\n2. How many half litres are in 3 litres?\n3. A keg holds 25 litres. How much do 4 kegs hold?\n4. 40 litres of milk are put into kegs of 5 litres. How many kegs are filled?\nAnswers:\n1. For example more: bucket, drum, keg; less: cup, spoon, small bottle\n2. 6\n3. 100 litres\n4. 8 kegs",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Four quarters make one litre",
+     "alt": "Four cups, each with a quarter litre of water, and an arrow to a bottle that is filled to its mark of 1 litre."
+    }
+   ],
+   "care": "Read this first: Cut the bottle for the funnel yourself and tape the sharp edge. Use only clean containers that never held kerosene, bleach or farm chemicals, and wipe up water at once."
+  },
+  {
+   "id": "p3-maths-3-09",
+   "term": 3,
+   "week": 9,
+   "topic": "Symmetry",
+   "subtopic": "Folding, matching halves and drawing the missing half",
+   "minutes": 35,
+   "covers": [
+    "Symmetry"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. test by folding whether a shape or picture has two matching halves\n2. draw the line of symmetry on a picture\n3. draw the missing half of a simple shape on squared paper",
+   "materials": "Paper, scissors, leaves from the school compound, squared paper (or lines drawn with a ruler), a small mirror if there is one.",
+   "previous_knowledge": "Pupils know simple shapes and can fold paper into halves.",
+   "introduction": "Fold a sheet of paper, draw half a heart or half a pot along the fold and cut it out with the paper still folded. Before you open it, ask, \"What will it be?\" Open it slowly. Ask, \"How did I make both sides exactly the same?\"",
+   "presentation": "Step 1: Matching halves. Open and close the cut-out. One half covers the other exactly. We say the shape has symmetry. The fold is the line of symmetry. If you hold a mirror on the fold, the mirror shows the other half.\nStep 2: Look around us. Draw Figure 1. The butterfly, the pot and the T-shirt have a line of symmetry down the middle. The broken line shows it. The cup with one handle and the flag on a pole have none that goes down the middle. Ask, \"Why not the cup?\" There is a handle on one side only. Then let pupils find things in the room: a door frame, a chair seen from the front, a leaf. For a leaf we say \"nearly\", because living things are not perfect.\nStep 3: Fold and cut. Every pupil folds a paper, draws half of a shape at the fold, cuts and opens. They draw a broken line along the fold. Cut away from the fingers, sit down while you cut, and pass the scissors with the handle first. If there are few scissors, pupils tear the paper with care.\nStep 4: The wrong fold. Give a paper rectangle. Fold it down the middle: it matches. Fold it from corner to corner: the corners stick out. That slanting line is not a line of symmetry of the rectangle. So we always test and do not only guess.\nStep 5: The missing half. Draw Figure 2, left side only. The broken line is the mirror. Count squares: a corner that is 3 squares to the left of the line must have a partner 3 squares to the right, in the same row. Mark all the partner corners with dots first and join them with a ruler. Pupils copy the half shape and finish it.\nBoard summary:\nA shape has symmetry if it can be folded so that one half covers the other exactly.\nThe fold is the line of symmetry. We draw it as a broken line.\nWith a line of symmetry: butterfly, pot, T-shirt, heart\nWithout one down the middle: a cup with one handle, a flag on a pole\nTo draw the missing half:\n1. Count the squares from each corner to the line.\n2. Put a partner dot the same number of squares away on the other side, in the same row.\n3. Join the dots.\nAlways test by folding.",
+   "evaluation": "1. What do we call the line where two matching halves meet?\n2. How can you test whether a paper shape has symmetry?\n3. Does the letter A have a line of symmetry? Where is it?\n4. Does the letter F have a line of symmetry?\n5. A corner is 4 squares to the left of the line of symmetry. Where is its partner?\n6. Is the line from corner to corner a line of symmetry of a long rectangle?\nAnswers:\n1. Line of symmetry\n2. Fold it and see whether one half covers the other exactly\n3. Yes, straight down the middle\n4. No\n5. 4 squares to the right of the line, in the same row\n6. No",
+   "conclusion": "Hang the best cut-outs on a string or put them on the wall. Pupils walk past and point to the line of symmetry of each. Collect the scissors and count them. Pick up all the paper pieces.",
+   "assignment": "1. Write the capital letters H, M, L, W and G. Which of them have a line of symmetry?\n2. Find a leaf, fold it along the middle and write whether the halves match.\n3. Draw half a house on squared paper beside a broken line. Finish the other half.\n4. Draw one thing that has no line of symmetry.\nAnswers:\n1. H, M and W\n2. Most leaves match nearly, not perfectly\n3. Check that both halves have the same number of squares\n4. For example a key or the letter F",
+   "figures": [
+    {
+     "n": 1,
+     "title": "With and without a line of symmetry",
+     "alt": "Butterfly, pot and T-shirt have a broken line down the middle; both halves match. A cup with one handle and a flag on a pole have no such line."
+    },
+    {
+     "n": 2,
+     "title": "Drawing the missing half",
+     "alt": "On squared paper beside a broken line: first only the left half of a house, then the whole house. Every corner has a partner the same number of squares away on the other side."
+    }
+   ],
+   "care": "Read this first: Count the scissors before and after the lesson. Pupils sit while they cut, and those without scissors tear the paper."
+  },
+  {
+   "id": "p3-maths-3-10",
+   "term": 3,
+   "week": 10,
+   "topic": "Pictograms",
+   "subtopic": "Reading and drawing a pictogram",
+   "minutes": 35,
+   "covers": [
+    "Pictograms"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. read a pictogram with the help of its key\n2. answer questions such as how many, how many more and which has the most\n3. draw a pictogram from a simple table",
+   "materials": "Small paper circles or bottle tops, a large sheet or the chalkboard, coloured chalk.",
+   "previous_knowledge": "Pupils can count, compare numbers and use the tables of 2 and 5.",
+   "introduction": "Ask every pupil to choose the best way to spend a free afternoon: football, stories, drawing or singing. Each one draws a small face on a piece of paper and sticks it (or lays it) in the row of the choice. Step back and ask, \"Which row is the longest? What does the picture tell us without any number?\"",
+   "presentation": "Step 1: What a pictogram is. Information shown with small pictures is a pictogram. The class picture of faces is one. Every pictogram has a title, rows with names, and a key. The key tells how many things one picture stands for. In our class picture 1 face stands for 1 pupil.\nStep 2: Read a pictogram. Draw Figure 1. It shows how many oranges four pupils picked. Key: 1 orange stands for 2 oranges. Ask first, \"What does the key say?\" Then read the rows.\nAda: 4 pictures, 4 × 2 = 8 oranges\nBala: 6 pictures, 6 × 2 = 12 oranges\nChi: 3 pictures, 3 × 2 = 6 oranges\nDayo: 2 pictures and a half, 5 oranges, because half a picture stands for 1\nStep 3: Ask questions. Who picked the most? (Bala) Who picked the fewest? (Dayo) How many more does Bala have than Chi? 12 − 6 = 6. How many oranges are there altogether? 8 + 12 + 6 + 5 = 31. Warn pupils: count the pictures, but do not forget the key. Bala has 6 pictures, not 6 oranges.\nStep 4: Draw one. Write this table: trees in our village: mango 20, orange 15, pawpaw 10, coconut 25. Ask, \"Shall we draw 25 small trees for coconut?\" That is too much work. Let 1 picture stand for 5 trees.\nMango: 20 ÷ 5 = 4 pictures\nOrange: 15 ÷ 5 = 3 pictures\nPawpaw: 10 ÷ 5 = 2 pictures\nCoconut: 25 ÷ 5 = 5 pictures\nDraw Figure 2 together. All pictures have the same size and stand straight under each other, or the rows cannot be compared.\nStep 5: Check the drawing. Pupils look for the title, the names, the key and equal pictures. A neighbour reads the pictogram back into numbers. If the numbers are the same as in the table, it is right.\nBoard summary:\nA pictogram shows information with small pictures.\nIt has:\n1. a title\n2. a name for every row\n3. a key that says what one picture stands for\nKey: 1 picture = 2 oranges\nBala: 6 pictures = 6 × 2 = 12 oranges\nHalf a picture = 1 orange\nTo draw a pictogram, choose a key and divide:\nKey: 1 picture = 5 trees\nMango 20: 20 ÷ 5 = 4 pictures\nAll pictures have the same size and stand in straight columns.",
+   "evaluation": "1. What does the key of a pictogram tell us?\n2. Key: 1 ball = 2 pupils. A row has 7 balls. How many pupils is that?\n3. Key: 1 book = 10 books. How many pictures do you draw for 60 books?\n4. Look at Figure 2. Which tree is there the most?\n5. Look at Figure 2. How many more mango trees than pawpaw trees are there?\n6. Look at Figure 2. How many trees are there altogether?\nAnswers:\n1. How many things one picture stands for\n2. 14 pupils\n3. 6 pictures\n4. Coconut\n5. 20 − 10 = 10\n6. 20 + 15 + 10 + 25 = 70 trees",
+   "conclusion": "Return to the picture of faces from the beginning. Let pupils give it a title and a key and say two sentences about it.",
+   "assignment": "1. Draw a pictogram of eggs laid in four days: Monday 6, Tuesday 10, Wednesday 4, Thursday 8. Key: 1 egg stands for 2 eggs.\n2. On which day were the most eggs laid?\n3. How many eggs were laid altogether?\n4. In another pictogram 1 cup stands for 4 cups. What does half a picture stand for?\nAnswers:\n1. Monday 3 pictures, Tuesday 5, Wednesday 2, Thursday 4, with a title and the key\n2. Tuesday\n3. 28 eggs\n4. 2 cups",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Pictogram: oranges picked by four pupils",
+     "alt": "Rows of oranges: Ada 4 pictures, Bala 6, Chi 3, Dayo 2 and a half. Key: one picture stands for 2 oranges."
+    },
+    {
+     "n": 2,
+     "title": "Pictogram: trees in our village",
+     "alt": "Rows of small trees: mango 4 pictures, orange 3, pawpaw 2, coconut 5. Key: one picture stands for 5 trees."
+    }
+   ]
+  }
+ ]
+}
