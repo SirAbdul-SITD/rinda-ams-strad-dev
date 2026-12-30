@@ -54,7 +54,7 @@ try {
 
         // Column exists, use both penalty_type_id and type
         $stmt = $pdo->prepare("INSERT INTO penalties (staff_id, penalty_type_id, type, date, amount, description) VALUES (?, ?, ?, ?, ?, ?)");
-        $stmt->execute([$staff_id, $type_id, $type_name, $date, $amount, $description]);
+        $stmt->execute([$staff_id, $type_id, mb_substr((string) $type_name, 0, 50), $date, $amount, $description]);
     }
 
     hr_record_notice($pdo, [$staff_id], 'A penalty was added to your record: ' . $penalty_type['type_name'] . ', ' . date('j M Y', strtotime($date)) . '.', 'p' . $pdo->lastInsertId());

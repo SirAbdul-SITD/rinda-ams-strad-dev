@@ -103,7 +103,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 $me = '';
 try {
-    $st = $pdo->prepare('SELECT email FROM users WHERE id = ?');
+    $st = $pdo->prepare('SELECT email FROM super_admin WHERE id = ?');
     $st->execute([(int) $user_id]);
     $me = (string) ($st->fetchColumn() ?: '');
 } catch (Throwable $e) {
