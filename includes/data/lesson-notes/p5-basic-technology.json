@@ -1,0 +1,875 @@
+{
+ "level": "Primary 5",
+ "subject": "Basic Technology",
+ "names": [
+  "Basic Technology",
+  "Basic Tech",
+  "Basic Tech.",
+  "B. Tech",
+  "B.Tech",
+  "Introductory Technology",
+  "Intro Tech",
+  "Intro. Tech",
+  "Technology",
+  "BTE"
+ ],
+ "notes": [
+  {
+   "id": "p5-basic-technology-1-01",
+   "term": 1,
+   "week": 1,
+   "topic": "Materials and Maintenance",
+   "subtopic": "Properties of materials: why each part has its own material",
+   "minutes": 40,
+   "covers": [
+    "Materials and Maintenance"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. explain the word property.\n2. describe materials with the words hard, flexible, transparent and waterproof.\n3. test materials and give a reason for choosing one.",
+   "materials": "For each group: a nail with a blunt tip held by the teacher or a coin, small pieces of wood, plastic, metal, glazed tile or stone, rubber from an old slipper, clear plastic, cloth; a cup of water; a pot with a lid.",
+   "previous_knowledge": "Pupils have worked with paper, sticks, wire and foil in Primary 4 and tested which materials bend and tear.",
+   "introduction": "Read this order from a shop that got everything wrong: \"One pair of glass shoes, one paper bucket, one wooden window pane, one rubber hammer for nails.\" Pupils laugh and correct each line. Ask: \"How did you know? Which word tells what is wrong?\" Collect words such as breaks, soaks, too soft.",
+   "presentation": "Step 1: The word property. Say: \"You described how a material is and what it can do. That is a property.\" Write four pairs and give an example for each word.\nhard or soft: stone is hard, foam is soft\nflexible or stiff: rubber is flexible (it bends and comes back), a tile is stiff\ntransparent or opaque: clear plastic is transparent (we can see through it), wood is opaque\nwaterproof or absorbent: plastic is waterproof, cloth is absorbent (it soaks up water)\n\nStep 2: The scratch test. Show it once. Rub a coin firmly over each piece, three times. If a mark stays, the material is softer than the coin. Groups test wood, plastic, rubber, metal and tile. They put them in order from soft to hard. The usual result is that rubber and plastic mark easily, wood is dented, metal shows a thin line, and the tile is not scratched. (A grey mark on the tile comes from the coin and can be wiped off.)\n\nStep 3: The other tests. Groups bend each piece gently, hold it before the window, and put one drop of water on it. They write their results in a table with the four properties as heads. Compare the tables of two groups. If they differ, repeat the test together. A result that cannot be repeated is not yet a good result.\n\nStep 4: One thing, many materials. Draw Figure 1 on the board. Ask: \"Why is this pot not made of one material?\" The body is metal, because metal lets heat pass quickly to the food. The handles are covered with hard plastic or wood, because heat passes slowly through them. The window in the lid is glass that stands heat, because we can look in without lifting the lid.\n\nStep 5: Decide. Pairs choose a material for each job and name the property: a car tyre (rubber: flexible, waterproof, grips), a cutting board (wood: hard, but does not blunt the knife quickly), a towel (cotton cloth: absorbent), a bus window (glass or clear plastic: transparent). Wash and dry the hands.\n\nBoard summary:\nProperties of materials\nA property tells how a material is and what it can do.\nhard: stone, tile, metal; soft: foam\nflexible: rubber, cloth; stiff: tile, wood\ntransparent: glass, clear plastic; opaque: wood, metal\nwaterproof: plastic, metal, glass; absorbent: cloth, paper\nScratch test: the harder material leaves a mark on the softer one.\nA cooking pot:\nbody of metal: heat passes quickly\nhandle of wood or plastic: heat passes slowly\nlid with glass: we can look in\nWe choose a material by its properties, its price and how long it will last.",
+   "evaluation": "1. What is a property of a material?\n2. What does transparent mean? Give an example.\n3. Which property must the material of a towel have?\n4. A coin leaves a mark on wood. Which of the two is harder?\n5. Why is the handle of a pot not made of bare metal?\n6. Name one property that makes rubber good for tyres.\nAnswers:\n1. It tells how the material is and what it can do\n2. We can see through it; for example glass or clear plastic\n3. It must be absorbent (soak up water)\n4. The coin\n5. Heat passes quickly through metal, so the hand would be burnt\n6. It is flexible (also: waterproof, grips the road)",
+   "conclusion": "\"I spy\" with properties: \"I see something hard, transparent and stiff.\" The pupil who finds the window gives the next riddle. Three riddles, then read the board summary together.",
+   "assignment": "1. Choose three things in the kitchen. Write the material, one property and the reason why it was chosen.\n2. Which material would you take for a school bag that is used in the rainy season? Give two properties it must have.\n3. Write the opposite: hard, flexible, transparent, waterproof.\nAnswers:\n2. For example strong cloth with a waterproof layer, or plastic cloth: waterproof and flexible (also hard to tear).\n3. Soft, stiff, opaque, absorbent.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "One pot, three materials",
+     "alt": "A cooking pot. The body is metal, the handles and the knob are hard plastic or wood, and the lid has a glass window."
+    }
+   ]
+  },
+  {
+   "id": "p5-basic-technology-1-02",
+   "term": 1,
+   "week": 2,
+   "topic": "Materials and Maintenance",
+   "subtopic": "Wood and metal: from the forest and from the ground",
+   "minutes": 40,
+   "covers": [
+    "Materials and Maintenance"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. tell how wood and metal come to the workshop.\n2. compare wood and metal in five points.\n3. choose wood or metal for a given job.",
+   "materials": "A piece of wood with clear rings or grain, a nail, a spoon, a key, an aluminium pot or foil, a magnet, a cup of warm water, a wooden stick or spoon.",
+   "previous_knowledge": "Pupils know the word property and four pairs of properties.",
+   "introduction": "Put a metal spoon and a wooden stick together in the cup of warm (not hot) water. While they wait, tell pupils: \"Two friends stand in the same warm river.\" After one minute a pupil feels both ends. Ask: \"Which friend is warmer at the head, and why?\"",
+   "presentation": "Step 1: Two journeys. Draw Figure 1 on the board. Follow the first row. A tree is cut down in the forest. Its trunk is now called a log. In the sawmill the log is cut into planks. The planks dry, and a carpenter makes a door. Good carpenters use dry wood, because wet wood shrinks and bends later. Then follow the second row. Iron is in a stone called ore. The ore is melted in a very hot furnace. The iron flows out and is made into bars. From bars people make nails, rods and gates.\n\nStep 2: Know some kinds. Hardwoods such as mahogany and iroko grow slowly and are heavy and strong. They are used for doors and furniture. Lighter woods are used for boxes and ceilings. Among the metals: iron and steel are strong and heavy, and they rust. Aluminium is light and does not rust; we find it in pots and window frames. Copper lets electricity pass very well; it is inside wires.\n\nStep 3: Test with the magnet. Hold the magnet to nail, spoon, key, pot and wood. Iron and most steel are attracted. (Some shiny steel spoons are not.) Aluminium, copper and wood are not. So the magnet helps scrap buyers to sort metals.\n\nStep 4: Compare. Fill a table with the class. Wood: comes from trees, can burn, floats in most cases, heat passes slowly, insects and water can spoil it. Metal: comes from ore, does not burn in a kitchen fire, sinks, heat passes quickly, iron can rust. Both are strong. Both can be repaired.\n\nStep 5: Choose. Groups decide and give a reason. The pole of a street lamp (metal: strong, not eaten by termites). The handle of a cutlass (wood: comfortable, heat passes slowly). A cooking pot (metal: heat passes quickly). A school desk (wood on a metal frame: comfortable and strong). Say: \"Each tree that we cut must be replaced by young trees. Old metal can be melted and used again.\"\n\nBoard summary:\nWood and metal\nWood: tree, log, planks, dry the planks, door\nMetal: ore, furnace, bars, nails and gates\nHardwoods: mahogany, iroko (doors, furniture)\nIron and steel: strong, magnetic, can rust\nAluminium: light, does not rust (pots, window frames)\nCopper: lets electricity pass well (wires)\nWood: can burn, heat passes slowly, insects can eat it\nMetal: heat passes quickly, iron rusts, can be melted again\nWe plant new trees and collect old metal.",
+   "evaluation": "1. What is the trunk of a tree called when it is cut down?\n2. In what do we find iron in the ground?\n3. Why must planks be dry before a carpenter uses them?\n4. Which metal is used inside electric wires?\n5. Why is aluminium good for window frames?\n6. Give one difference between wood and metal.\nAnswers:\n1. A log\n2. In a stone called ore\n3. Wet wood shrinks and bends later\n4. Copper\n5. It is light and does not rust\n6. For example: wood can burn, metal does not burn in a kitchen fire; or heat passes slowly through wood and quickly through metal",
+   "conclusion": "Say a product: gate, stool, foil, axe handle, wire, ceiling. Pupils knock on the desk for wood and click with the tongue for metal. Two pupils tell one journey each without looking at the board.",
+   "assignment": "1. Find three things that are made of wood and metal together. Write why each part has its material.\n2. Draw the way from the tree to a stool in four pictures.\n3. Ask a carpenter or an adult at home the names of two woods used in your area.\nAnswers:\n1. For example hoe: metal blade, strong and can be sharpened; wooden handle, light and comfortable.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Two journeys: wood and iron",
+     "alt": "First row: tree, log, planks, door. Second row: iron ore, furnace, bars, nails. Arrows join the pictures."
+    }
+   ]
+  },
+  {
+   "id": "p5-basic-technology-1-03",
+   "term": 1,
+   "week": 3,
+   "topic": "Materials and Maintenance",
+   "subtopic": "Plastic, rubber, glass, clay and cement in our houses",
+   "minutes": 40,
+   "covers": [
+    "Materials and Maintenance"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. name the materials used for the parts of a house.\n2. state one good point and one problem of plastic, rubber, glass and fired clay.\n3. explain how to handle broken glass and plastic waste.",
+   "materials": "A plastic bottle, a rubber band or slipper, a clear glass jar (held by the teacher only), a piece of a clay pot or a brick, a small piece of cement block, a drop of water.",
+   "previous_knowledge": "Pupils know properties of materials and have compared wood and metal.",
+   "introduction": "Draw a simple house on the board without any label and say: \"I am a house. I have a hat, a mouth and two eyes. What are they made of?\" Pupils answer: the roof, the door, the windows. Let them guess the materials.",
+   "presentation": "Step 1: A house is a collection of materials. Draw Figure 1 on the board and add the names one by one with the class. Roof: metal sheets, because they keep out rain. Door: wood. Windows: glass, because light comes in. Walls: blocks of sand and cement. Water tank and pipes: plastic, because it does not rust. Ask: \"Which materials do you see in the houses of our area?\" Mud and fired bricks are good materials too. Thick mud walls keep a room cool.\n\nStep 2: Four materials close up. Pass round the plastic, rubber and clay. Show the glass yourself.\nPlastic is made in factories, mostly from crude oil. It is light, waterproof and cheap. It becomes soft when hot, and it does not rot.\nRubber comes from the white juice (latex) of the rubber tree or from factories. It is flexible and keeps water out. It gets hard and cracks when it is old and lies in the sun.\nGlass is made from sand that is melted with other things in a very hot furnace. It is hard, smooth and transparent. It is brittle, that means it breaks and does not bend.\nFired clay is soft clay that was shaped, dried and burnt in a kiln. It stands heat and does not rot. It is brittle too.\n\nStep 3: Brittle or tough? Put a drop of water on the brick and on the bottle. The brick soaks it up. Explain that a glass bottle and a plastic bottle can both hold water, but only one survives a fall. A material that does not break easily is tough.\n\nStep 4: A problem and an answer. Plastic does not rot. Bags block gutters and animals swallow them. Burning plastic gives poisonous smoke, so we never burn it. We use it again, or bring it to collectors. For broken glass: do not touch, call an adult. The adult sweeps it up, wraps it in thick paper and writes \"glass\" on it.\n\nStep 5: Material detectives. Pairs get two minutes to find five materials in the classroom and to write \"part, material, reason\". Four pairs read out one line each.\n\nBoard summary:\nMaterials in a house\nRoof: metal sheets. Door: wood. Window: glass.\nWall: cement blocks, bricks or mud. Tank and pipes: plastic.\nPlastic: light, waterproof; becomes soft when hot, does not rot\nRubber: flexible, waterproof; cracks when old\nGlass: hard, transparent; brittle\nFired clay: stands heat, does not rot; brittle\nBrittle: breaks and does not bend\nTough: does not break easily\nWe never burn plastic, because the smoke is poisonous.\nBroken glass: do not touch it, call an adult.",
+   "evaluation": "1. From which natural material is glass made?\n2. What does brittle mean?\n3. Why are water pipes often made of plastic and not of iron?\n4. Give one good point and one problem of plastic.\n5. What must be done with clay so that it stays hard in water?\n6. Why must plastic not be burnt?\nAnswers:\n1. Sand\n2. It breaks and does not bend\n3. Plastic does not rust\n4. For example good: light, waterproof, cheap; problem: it does not rot, or becomes soft when hot\n5. It must be burnt (fired) in a kiln\n6. The smoke is poisonous",
+   "conclusion": "Point to the parts of the drawn house. The class says part, material and reason in one sentence: \"The window is made of glass because light can come in.\" Correct gently and read the summary.",
+   "assignment": "1. Draw your own house or the house of a friend and label five materials.\n2. Collect three ideas for using an empty plastic bottle again.\n3. Write \"brittle\", \"flexible\" or \"tough\" for: a clay plate, a rubber band, a plastic bucket.\nAnswers:\n2. For example a funnel, a watering bottle with holes in the lid, a pot for seedlings.\n3. Clay plate: brittle. Rubber band: flexible. Plastic bucket: tough.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Materials of a house",
+     "alt": "A house with a roof of metal sheets, walls of cement blocks, a wooden door, glass windows, and beside it a plastic tank on a stand with a plastic pipe."
+    }
+   ],
+   "care": "Read this first: Only you hold the glass jar. Choose pieces of clay and cement without sharp edges, and burn no plastic to show the smoke."
+  },
+  {
+   "id": "p5-basic-technology-1-04",
+   "term": 1,
+   "week": 4,
+   "topic": "Materials and Maintenance",
+   "subtopic": "What maintenance is and why it saves money",
+   "minutes": 40,
+   "covers": [
+    "Materials and Maintenance"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. explain the words maintenance and repair.\n2. name five maintenance jobs and give an example for each.\n3. calculate what is saved by good maintenance.",
+   "materials": "A squeaking hinge or a rusty padlock (or a drawing), a drop of oil on a rag, a screw and a screwdriver in the teacher's hands, a dirty and a clean ruler, a broom.",
+   "previous_knowledge": "Pupils know materials and some of their weak points.",
+   "introduction": "Tell the story of two brothers. \"Musa and Haruna each got the same new bicycle. After one year Musa's bicycle still runs like new. Haruna's stands in the rain, the chain is red with rust and one brake is gone. They had the same bicycle. What did they not have?\" Pupils give answers. Write: the same care.",
+   "presentation": "Step 1: Two words. Maintenance is the regular care that keeps a thing in good order. Repair is what we do when it is already broken. Ask pupils to sort: sweeping the floor (maintenance), sewing a torn bag (repair), oiling a hinge (maintenance), putting in a new window pane (repair). Good maintenance means fewer repairs.\n\nStep 2: Five jobs. Draw Figure 1 on the board. Explain each job and let pupils name a second example.\nClean: dirt holds water and scratches. Wipe the fan blades, wash the bicycle.\nOil: oil lets parts slide and keeps water off iron. Oil hinges, locks and chains.\nTighten: screws and nuts become loose when a thing shakes. Tighten the legs of a desk.\nReplace: change a small worn part before it spoils a big part. Change brake pads or a washer in the tap.\nProtect: paint, cover and store in a dry place. Paint the gate, keep tools under a roof.\n\nStep 3: Show it. Open and close the hinge or padlock. Everybody listens. Put on a drop of oil, move it to and fro, and listen again. Then show how a loose screw is turned: to the right to tighten, to the left to loosen. An adult does it; pupils make the movement with the hand and say \"right, tight; left, loose\".\n\nStep 4: Does it pay? Work the sum on the board. Oil and a rag for the school pump cost ₦1,500 each term. \"How much is that in one year?\" 3 × ₦1,500 = ₦4,500. A new pump part would cost ₦60,000. \"How much does the school save if the part does not break this year?\" ₦60,000 − ₦4,500 = ₦55,500. Prices change, but the idea stays: small care is cheaper than big repair.\n\nStep 5: Whose job is it? Collect what pupils can do themselves: sweep, wipe, put back, report a fault early. Reporting is important. Say the sentence together: \"Please, sir or ma, the screw of my desk is loose.\"\n\nBoard summary:\nMaintenance\nMaintenance: regular care that keeps a thing in good order\nRepair: work on a thing that is broken\nFive maintenance jobs:\n1. Clean: wipe off dust and dirt\n2. Oil: hinges, locks, chains\n3. Tighten: loose screws and nuts\n4. Replace: change small worn parts early\n5. Protect: paint, cover, store in a dry place\nScrews: right to tighten, left to loosen\nWhy we maintain: things last longer, are safe, work well and cost less.\nPupils clean, put things back and report faults early.",
+   "evaluation": "1. What is maintenance?\n2. Is putting a new pane in a broken window maintenance or repair?\n3. Name three maintenance jobs.\n4. Why do we oil a hinge?\n5. Oil costs ₦800 a month. How much is it for 12 months?\n6. You see a loose screw at your desk. What do you do?\nAnswers:\n1. Regular care that keeps a thing in good order\n2. Repair\n3. Any three: clean, oil, tighten, replace, protect\n4. So that it slides easily and does not rust\n5. ₦9,600 (12 × 800)\n6. I tell the teacher at once, and do not play with it",
+   "conclusion": "Pupils mime the five jobs in the order you call them. Go back to the brothers: two pupils tell Haruna what he must do from today.",
+   "assignment": "1. Choose one thing at home (bicycle, door, fan, stove). Write which of the five jobs it needs and how often.\n2. A family spends ₦2,000 every three months on care of its generator. How much is that in a year?\n3. Find one thing at school that needs repair and tell the class teacher.\nAnswers:\n2. A year has 12 months, that is 4 times three months: 4 × ₦2,000 = ₦8,000.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Five maintenance jobs",
+     "alt": "Five pictures: a cloth that cleans, an oil can with a drop, a spanner that tightens a nut, a broken bulb that is replaced, and a gate that is half painted."
+    }
+   ]
+  },
+  {
+   "id": "p5-basic-technology-1-05",
+   "term": 1,
+   "week": 5,
+   "topic": "Materials and Maintenance",
+   "subtopic": "Rust and rot: two enemies of materials",
+   "minutes": 40,
+   "covers": [
+    "Materials and Maintenance"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. state what iron needs in order to rust.\n2. describe a test with three nails.\n3. explain how paint, oil and dry storage protect metal and wood.",
+   "materials": "Three equal clean iron nails, sandpaper, a little cooking oil or grease, paint or nail varnish (dried the day before), three saucers with damp cotton wool or cloth, a rusty nail in a closed clear bag, a piece of rotten or insect-eaten wood. Set up the test five days before the lesson, and set up a second one in the lesson.",
+   "previous_knowledge": "Pupils know the five maintenance jobs.",
+   "introduction": "Pass round the closed bag with the rusty nail. Ask: \"What colour is it? What happens to your finger if you rub an old gate?\" Then say: \"This red-brown powder was once strong iron. Who stole the strength?\" Do not open the bag.",
+   "presentation": "Step 1: Set up the test together. Clean three nails with sandpaper. Nail A stays plain. Nail B is rubbed with oil. Nail C was painted yesterday and is dry. Put each on damp cloth in its own saucer. Ask: \"What is the same for all three?\" (Kind of nail, damp cloth, time, place.) \"What is different?\" (Only the cover.) So it is a fair test. Each pupil writes a guess.\n\nStep 2: Look at the result. Bring the saucers that have stood for five days. Draw Figure 1 on the board. A has red-brown spots. B and C have none or very few. Ask why. Rust forms when iron, water and air come together. Oil and paint are like a raincoat. They keep water and air away from the iron.\n\nStep 3: Rust eats. Rust is soft and falls off. Then new iron lies bare, and the rust goes on. A thin sheet gets holes, a bolt breaks. So we act early: brush off the rust, sand the place, paint it. Aluminium, plastic and glass do not rust. Tetanus germs from soil can enter through a deep cut from a dirty or rusty thing, so a person with such a cut goes to the clinic.\n\nStep 4: Rot and insects. Show the spoiled wood. Damp wood is eaten by tiny fungi. We call this rot. Termites eat wood too, also dry wood. Protection: keep wood dry and off the ground, paint or varnish it, treat posts before they go into the soil, and look for the earth tunnels of termites on walls.\n\nStep 5: Give advice. Pairs read a case and answer with a reason. \"Mr Obi leaves his cutlass in the wet grass.\" (Wipe it, dry it, oil it, hang it up.) \"The legs of the bench stand in a puddle.\" (Move it, put the legs on stones, paint them.) \"The paint on the gate has a scratch.\" (Sand and paint it soon, before rust begins.) Wash the hands.\n\nBoard summary:\nRust and rot\nRust: red-brown powder on iron. Iron + water + air make rust.\nOur test after five days on damp cloth:\nnail A, plain: rust\nnail B, oiled: no or very little rust\nnail C, painted: no or very little rust\nOil and paint keep water and air away.\nRot: damp wood is eaten by tiny fungi. Termites eat wood too.\nProtection:\nmetal: dry it, oil it, paint it\nwood: keep it dry and off the ground, varnish or paint it\nAluminium, plastic and glass do not rust.",
+   "evaluation": "1. Which three things together make rust?\n2. Why did nail B hardly rust?\n3. What was the only difference between the three nails?\n4. Name one metal that does not rust.\n5. How can we protect a wooden bench that stands outside?\n6. What should be done when the paint of an iron gate has a scratch?\nAnswers:\n1. Iron, water and air\n2. The oil kept water and air away from the iron\n3. The cover: none, oil or paint\n4. Aluminium (also copper)\n5. Varnish or paint it and keep its legs off the wet ground\n6. Sand the place and paint it soon",
+   "conclusion": "Compare the results with the guesses. How many guessed right? One pupil plays the nail and says why it is happy or unhappy: \"I am nail C. My coat keeps me dry.\"",
+   "assignment": "1. Write three iron things at home and how each is protected from rust.\n2. Look at the new test in class for five days. Write each day what you see on nail A.\n3. Why does a nail rust more slowly in a dry room than outside in the rainy season?\nAnswers:\n3. In the dry room there is very little water, and rust needs water, air and iron.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "The test with three nails",
+     "alt": "Three saucers with damp cloth. Nail A is plain and has rust spots. Nail B has a cover of oil and nail C is painted; both have no rust or very little."
+    }
+   ],
+   "care": "Read this first: Prepare three nails five days before the lesson. Handle the rusty nail only in its closed bag. A pupil with a deep cut from a rusty thing must see a clinic."
+  },
+  {
+   "id": "p5-basic-technology-1-06",
+   "term": 1,
+   "week": 6,
+   "topic": "Materials and Maintenance",
+   "subtopic": "A maintenance chart and small repairs in class",
+   "minutes": 40,
+   "covers": [
+    "Materials and Maintenance"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. inspect the classroom and record faults.\n2. fill in a maintenance chart with task, time and person.\n3. carry out one simple maintenance job safely.",
+   "materials": "A large sheet for the chart, ruler, dusters, brooms, a bowl with soapy water, cloths, paste and strong paper strips for book repair, dry rags; a screwdriver for the teacher.",
+   "previous_knowledge": "Pupils can name the five maintenance jobs and know what spoils wood and metal.",
+   "introduction": "Play inspector. Put on a serious face, take a notebook and write \"Desk 4: chewing gum, 1 loose leg. Window: one hook missing.\" Ask: \"Shall I write a bad report about us, or shall we put things right before the inspector comes?\"",
+   "presentation": "Step 1: Inspect. Divide the class into five teams: desks and chairs, doors and windows, floor and walls, books, board and tools. Each team looks for four minutes and writes on a slip: what is in order, what is dirty, what is loose, what is broken. Nobody climbs on furniture, and nobody touches sockets, wires or broken glass. Such faults are only reported.\n\nStep 2: Sort the faults. Collect the slips. Write two lists: \"We can do it\" (dust, dirt, torn book cover, bin too full) and \"An adult must do it\" (loose hinge, socket, broken pane, wobbling fan). Say why the second list needs trained people.\n\nStep 3: Make the chart. Draw Figure 1 on the board. It has four columns: What? Which job? How often? Who? Read the lines with the class. Floor: sweep, every day, the row of the day. Board: wipe, after each lesson, the monitor. Desks: wipe with a damp cloth, every Friday, all. Hinges: oil, once each term, the caretaker. Books: check covers, once each month, the book team. Pupils copy it on the large sheet and write real names in the last column.\n\nStep 4: Do it. Each team does one job now, for eight minutes. The book team mends a cover: lay the torn edges together, put a paper strip with thin paste over the tear, press it with a cloth and leave it under a weight. The desk team wipes with a damp, not wet, cloth and dries at once, because wood does not like water. The teacher tightens one loose screw while a team watches from the side.\n\nStep 5: Check. The teams walk round and look at the work of another team. \"What is better than before? What must we do again next week?\" Hang the chart beside the door. A chart helps only if somebody ticks it when the job is done. Everybody washes hands with soap.\n\nBoard summary:\nA maintenance chart\nA chart tells what must be done, how often and by whom.\nFloor: sweep, every day\nBoard: wipe, after each lesson\nDesks: wipe with a damp cloth, every Friday\nBooks: check covers, every month\nHinges: oil, every term, by the caretaker\nSteps: inspect, write down, plan, do, check, tick\nWe can do: sweep, wipe, mend book covers, empty the bin\nAn adult must do: sockets, fans, windows, loose hinges\nReport faults early. Never climb on furniture.",
+   "evaluation": "1. What are the four columns of our maintenance chart?\n2. Name two jobs that pupils can do.\n3. Name two faults that only an adult may repair.\n4. Why do we use a damp cloth and not a very wet one for a wooden desk?\n5. A job is done every week. How often is it done in a term of 12 weeks?\n6. Put in order: do, check, inspect, plan.\nAnswers:\n1. What, which job, how often, who\n2. Any two: sweep, wipe, mend book covers, empty the bin\n3. Any two: socket, fan, window pane, loose hinge\n4. Water makes wood swell and rot\n5. 12 times\n6. Inspect, plan, do, check",
+   "conclusion": "Each team says one sentence: \"We found ..., we did ..., next we need ...\" Two pupils sign the chart as chart keepers for this month.",
+   "assignment": "1. Make a maintenance chart for your home with four lines. Ask your family to help you with the last column.\n2. Repair one torn book of your own with a paper strip and paste.\n3. Write three faults at home that must be left to a trained person.\nAnswers:\n3. For example a broken socket, a leaking gas hose, a broken window pane, a noisy fan.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Maintenance chart of the class",
+     "alt": "A table with four columns: what, which job, how often, who. Lines for floor, board, desks, books and hinges."
+    }
+   ],
+   "care": "Read this first: Pupils do not climb on furniture and do not touch sockets, fans, broken glass or loose windows. They only report such faults."
+  },
+  {
+   "id": "p5-basic-technology-1-07",
+   "term": 1,
+   "week": 7,
+   "topic": "Drawing Instruments",
+   "subtopic": "Names, uses and care of drawing instruments",
+   "minutes": 40,
+   "covers": [
+    "Drawing Instruments"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. name eight drawing instruments and materials.\n2. state the use of each.\n3. describe how to keep them in good order.",
+   "materials": "A mathematical set, a drawing board or a flat board, a T-square or two wooden strips joined in the shape of a T, paper, masking tape or clips, pencil, eraser, sharpener, a clean cloth.",
+   "previous_knowledge": "Pupils have drawn with ruler and pencil and have used a folded corner tester.",
+   "introduction": "Show two drawings of the same box: one drawn by free hand in a hurry, one drawn with instruments. Say: \"Two builders get these drawings. Which builder will phone you ten times with questions?\" Ask what the second drawing has that the first has not: straight lines, right corners, sizes.",
+   "presentation": "Step 1: Why instruments? A technical drawing is a language for makers. It must say the same to a welder in Aba and to a carpenter in Sokoto. That is why lines are straight and sizes are true. For this we need instruments.\n\nStep 2: Meet them. Draw Figure 1 on the board. Hold up each one, say its name, let the class repeat, and show its use in one movement.\nDrawing board: a smooth flat board on which the paper is fixed.\nT-square: its head slides along the left edge of the board. It guides level lines.\nSet squares: two triangles. They guide upright and slanting lines.\nRuler: measures lengths.\nPencil: draws. Eraser: removes wrong lines.\nCompasses: draw circles and arcs.\nProtractor: measures angles.\nClips or tape hold the paper.\n\nStep 3: Try the board. Fix a sheet on the board with tape. Press the head of the T-square to the left edge and draw a level line. Slide it down and draw another one. Two pupils do the same. Ask: \"Why are the lines level with each other each time?\" Because the head always lies on the same straight edge.\n\nStep 4: Match game. Say a job; pupils name the instrument. \"I want a circle for a wheel.\" (Compasses.) \"How wide is this angle?\" (Protractor.) \"I need a line of 7 cm.\" (Ruler and pencil.) \"An upright line on the level line.\" (Set square with the T-square.)\n\nStep 5: Care. Ask what spoils the instruments. Then make rules with reasons. Wipe set squares and ruler with a clean, dry cloth, because pencil dust makes the paper dirty. Never cut along the edge of a ruler or T-square, because a nick makes every line bad. Keep the compasses closed with the point covered. Do not leave plastic things in the hot sun; they bend. Put everything back into its case and count.\n\nBoard summary:\nDrawing instruments\nDrawing board: holds the paper flat\nT-square: level lines\nSet squares: upright and slanting lines\nRuler: measures and draws lengths\nCompasses: circles and arcs\nProtractor: measures angles\nPencil and eraser: draw and correct\nClips or tape: hold the paper\nCare:\n1. Clean hands and clean instruments.\n2. Do not cut along the edges.\n3. Close the compasses and cover the point.\n4. Keep plastic out of the hot sun.\n5. Put everything back in its case.\nA technical drawing tells makers the true shape and size.",
+   "evaluation": "1. Which instrument draws circles?\n2. What is the protractor used for?\n3. Along which edge of the board does the head of the T-square slide?\n4. Why must we not cut along a ruler?\n5. What happens to plastic set squares in the hot sun?\n6. Why do makers use technical drawings?\nAnswers:\n1. The compasses\n2. To measure angles\n3. The left edge\n4. The knife makes nicks in the edge, and then the lines are not straight\n5. They bend and are no longer true\n6. They show the true shape and size, so that every maker understands the same",
+   "conclusion": "Lay the instruments under a cloth. A pupil feels one, names it by touch (not the compasses) and tells its use. End with the five rules of care.",
+   "assignment": "1. Draw four instruments and write the use beside each.\n2. Clean your ruler and pencil case. Write what you found in it that does not belong there.\n3. Which instruments do you need to draw a square with a circle inside?\nAnswers:\n3. Pencil, ruler, set square and compasses (T-square and board if there is one).",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Drawing instruments",
+     "alt": "Drawing board with paper and T-square, two set squares, ruler, pencil, eraser, compasses and protractor, each with its name."
+    }
+   ]
+  },
+  {
+   "id": "p5-basic-technology-1-08",
+   "term": 1,
+   "week": 8,
+   "topic": "Drawing Instruments",
+   "subtopic": "Pencils and the kinds of lines in a drawing",
+   "minutes": 40,
+   "covers": [
+    "Drawing Instruments"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. explain the pencil grades H, HB and B.\n2. draw four kinds of lines and state their uses.\n3. write a size on a drawing with a dimension line.",
+   "materials": "Pencils (HB, if possible also 2H and 2B), sharpener, ruler, plain paper, a matchbox or small box.",
+   "previous_knowledge": "Pupils can name the drawing instruments.",
+   "introduction": "Write one word on the board very lightly and one word very thickly. Ask: \"I did not change the chalk. What did I change?\" (The pressure.) Then let pupils look at the end of their pencils for letters and numbers. \"What does your pencil call itself?\"",
+   "presentation": "Step 1: Grades. The letters tell how hard the core is. H stands for hard: thin, light lines. B stands for black: soft core, dark, thick lines. HB lies in the middle and is good for most work. 2H is harder than H. 2B is softer and blacker than B. Pupils draw one line with each pencil that is there and rub with a finger. The soft one smears.\n\nStep 2: Point and hold. Sharpen the pencil to a long, even point. Pull the pencil along the ruler from left to right, leaning a little in the direction in which you draw, and turn it slowly between the fingers, so that the point stays even. Do not push the pencil; it tears the paper.\n\nStep 3: Four kinds of lines. Draw Figure 1 on the board. Explain what each line says.\nThick full line: the edges that we can see.\nThin full line: help lines and dimension lines.\nBroken line: edges that are hidden behind something.\nChain line, long and short in turn: the middle of a thing, called the centre line.\nPupils draw each line 10 cm long, with even strokes and even gaps, and write its name beside it.\n\nStep 4: Write a size. Draw Figure 2 on the board. It shows the top of a box, 50 mm long and 35 mm wide. In technical drawing sizes are given in millimetres. Beside the edge, a little away from it, stands a thin line with an arrow head at each end. The number stands above the middle. Change to centimetres with the class: 50 mm = 5 cm, 35 mm = 3 cm 5 mm. The arrows touch two short thin lines that show where the size begins and ends.\n\nStep 5: Draw and dimension. Pupils do not draw round the box. They measure a matchbox in mm, draw its largest face with thick lines in true size and put in two dimension lines. Neighbours check: is the number right, are the arrows neat, is the edge thicker than the dimension line?\n\nBoard summary:\nPencils and lines\nH: hard, thin light lines\nHB: in the middle, for most work\nB: soft and black, thick lines\nKinds of lines:\n1. Thick full line: edges that we see\n2. Thin full line: help lines and dimensions\n3. Broken line: hidden edges\n4. Chain line: centre line\nDimension: a size written on a drawing. Sizes are in millimetres (mm).\n10 mm = 1 cm; 50 mm = 5 cm\nA dimension line is thin, has two arrow heads and stands a little away from the edge.",
+   "evaluation": "1. What does the letter H on a pencil tell us?\n2. Which pencil gives a blacker line, 2B or 2H?\n3. Which line shows a hidden edge?\n4. Write 7 cm 5 mm in millimetres.\n5. Which line is thicker, the edge of the object or the dimension line?\n6. For what do we use a chain line?\nAnswers:\n1. The core is hard and gives thin, light lines\n2. 2B\n3. The broken line\n4. 75 mm\n5. The edge of the object\n6. For the middle of a thing (centre line)",
+   "conclusion": "Draw a line of one kind in the air with two strokes and gaps; pupils name it and its use. Collect three good drawings and let the class say what makes them good.",
+   "assignment": "1. Draw the four kinds of lines, each 8 cm long, and write their uses.\n2. Measure an envelope or a small book in millimetres. Draw a rectangle with these sizes (if it fits) and write the dimensions.\n3. Change to mm: 4 cm, 12 cm, 9 cm 2 mm.\nAnswers:\n3. 40 mm, 120 mm, 92 mm",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Four kinds of lines",
+     "alt": "A thick full line for edges that we see, a thin full line for help lines and dimensions, a broken line for hidden edges and a chain line for the middle of a thing."
+    },
+    {
+     "n": 2,
+     "title": "A rectangle with its sizes",
+     "alt": "The top of a box drawn with thick lines. Thin dimension lines with arrow heads show 50 mm above and 35 mm at the side."
+    }
+   ]
+  },
+  {
+   "id": "p5-basic-technology-1-09",
+   "term": 1,
+   "week": 9,
+   "topic": "Drawing Instruments",
+   "subtopic": "Set squares: upright, slanting and parallel lines",
+   "minutes": 40,
+   "covers": [
+    "Drawing Instruments"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. name the angles of the two set squares.\n2. draw a line at a right angle to another with a set square.\n3. draw parallel lines by sliding a set square along a ruler.",
+   "materials": "Set squares (or large ones made of card by the teacher), ruler, pencil, plain paper, a folded corner tester for pupils without set squares.",
+   "previous_knowledge": "Pupils know the kinds of lines and can write a dimension.",
+   "introduction": "Ask pupils to look at the lines of their exercise books and at a ladder or railway line drawn on the board. \"What do these lines never do, however long they are?\" (They never meet.) \"Which friends of ours can draw such lines quickly?\" Hold up the set squares.",
+   "presentation": "Step 1: Two triangles. Draw Figure 1 on the board. Both set squares have one square corner, 90°. The first has 45° and 45° at the other corners. The second has 60° and 30°. Pupils lay two equal corners of their set squares on each other and compare. Check: 90 + 45 + 45 = 180 and 90 + 60 + 30 = 180. In each triangle the three angles together make 180°.\n\nStep 2: Upright lines. Pupils draw a level line 10 cm long. Lay the ruler along it, just below the line. Stand the set square on the ruler with its square corner. Draw along the upright edge. Now the two lines make a right angle. Mark it with a small square. We say: the lines are perpendicular.\n\nStep 3: Parallel lines. Draw Figure 2 on the board. Lines that keep the same distance and never meet are parallel. Do it slowly.\n1. Lay one edge of the set square where the first line shall be. Draw line 1.\n2. Put the ruler against another edge of the set square. Hold the ruler still with one hand.\n3. Slide the set square along the ruler. It must not turn.\n4. Draw line 2, then slide again for line 3.\nCommon mistake: the ruler moves. Remedy: spread the fingers and press the ruler, not the set square.\n\nStep 4: Useful angles. With the set squares we draw angles of 30°, 45°, 60° and 90° without a protractor. Pupils draw a level line and on it one line at 45° and one at 60°. Ask: \"Where do we see 45°?\" (The fold of a square, the corner of a picture frame.)\n\nStep 5: Make a pattern. Pupils draw two groups of parallel lines, the first level, the second at 60° to it. They slide the set square in equal steps of 1 cm along the ruler. They shade every second field. It looks like a woven mat. Equal steps make an even pattern.\n\nBoard summary:\nSet squares\nFirst set square: 90°, 45°, 45°\nSecond set square: 90°, 60°, 30°\nThe three angles of a triangle together make 180°.\nPerpendicular lines meet at a right angle (90°).\nParallel lines keep the same distance and never meet.\nTo draw parallel lines:\n1. Draw line 1 along the set square.\n2. Put the ruler against another edge.\n3. Hold the ruler, slide the set square.\n4. Draw line 2.\nWith set squares we can draw 30°, 45°, 60° and 90°.",
+   "evaluation": "1. What are the angles of the first set square?\n2. Which angle do both set squares have?\n3. What are parallel lines?\n4. What are two lines called that meet at a right angle?\n5. When you draw parallel lines, what must not move?\n6. A triangle has angles of 90° and 30°. How large is the third angle?\nAnswers:\n1. 90°, 45° and 45°\n2. 90°\n3. Lines that keep the same distance and never meet\n4. Perpendicular\n5. The ruler\n6. 60° (180 − 90 − 30)",
+   "conclusion": "Pupils show with their arms: parallel, perpendicular, 45°. Then each row names one place in the room with parallel lines and one with perpendicular lines.",
+   "assignment": "1. Draw five parallel lines, 1 cm apart and 8 cm long. Work as in Figure 2.\n2. Draw a rectangle 9 cm by 6 cm with set square and ruler. Mark the right angles.\n3. Write three things in your street that have parallel lines.\nAnswers:\n3. For example the rails of a gate, the edges of the road, roof sheets, electricity wires.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "The two set squares",
+     "alt": "Two triangles with a square corner. The first has angles of 90°, 45° and 45°. The second has angles of 90°, 60° and 30°."
+    },
+    {
+     "n": 2,
+     "title": "Drawing parallel lines",
+     "alt": "A ruler stands still on the left. A set square leans on it and slides down. Along its upper edge the parallel lines 1, 2 and 3 are drawn."
+    }
+   ]
+  },
+  {
+   "id": "p5-basic-technology-1-10",
+   "term": 1,
+   "week": 10,
+   "topic": "Drawing Instruments",
+   "subtopic": "Compasses: circles and patterns",
+   "minutes": 40,
+   "covers": [
+    "Drawing Instruments"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. name the parts of a pair of compasses.\n2. set the compasses to a given radius and draw a circle.\n3. draw a flower with six petals.",
+   "materials": "Compasses for each pair (or a card strip with holes 1 cm apart, with a pencil point at one end and another pencil in a hole), ruler, sharp pencil, paper, a folded sheet to lay under.",
+   "previous_knowledge": "Pupils know the words radius and diameter and can use set squares.",
+   "introduction": "Give a pupil a piece of string and chalk. Ask: \"Draw me a perfect circle on the floor with these. Your friend may help.\" One holds the string end still, the other walks round with the chalk. Ask: \"Which part of the circle was the string?\" (The radius.)",
+   "presentation": "Step 1: Parts and safety. Draw Figure 1 on the board. The compasses have a knob to hold, two legs, a steel point and a pencil. The point is sharp. Rules: it points to the paper, never to a person; pass the compasses closed with the knob first; lay a folded sheet under the paper, so that the point grips and the desk is not scratched.\n\nStep 2: Set the radius. Put the steel point on the 0 mark of the ruler and open the legs until the pencil stands at 4 cm. Now the radius is 4 cm. The diameter is 2 × 4 cm = 8 cm. Check that the pencil and the steel point are level when the compasses are closed.\n\nStep 3: Draw. Mark the centre with a small cross. Put the point on it. Hold only the knob between thumb and finger, lean the compasses a little in the direction in which you turn, and draw the circle in one go. If the legs open while you draw, the screw is too loose; ask the teacher. Pupils draw circles with radii of 2 cm, 3 cm and 4 cm round the same centre. It looks like a target.\n\nStep 4: The flower. Draw Figure 2 on the board.\n1. Draw a circle with a radius of 4 cm. Do not change the compasses any more.\n2. Put the point anywhere on the circle and draw an arc through the centre, from edge to edge.\n3. Put the point where the arc cuts the circle and draw the next arc.\n4. Go on round the circle. After six arcs you are back at the start.\nAsk: \"Why exactly six?\" The radius fits six times round the circle as a straight step. If the pattern does not close, the compasses have moved a little.\n\nStep 5: Use. Where do makers need circles? Pupils name them: wheels, lids, plates, buttons, round windows, the bottom of a bucket. They shade the petals and write the radius below with \"R 40\", which means a radius of 40 mm.\n\nBoard summary:\nCompasses\nParts: knob, two legs, steel point, pencil\nWe set the radius on the ruler.\nDiameter = 2 × radius\nRadius 4 cm: diameter 8 cm\nDrawing a circle:\n1. Mark the centre.\n2. Set the radius.\n3. Hold only the knob and turn.\nFlower with six petals: keep the same radius and step six times round the circle.\nR 40 means a radius of 40 mm.\nSafety: the point is sharp. Close the compasses and pass them with the knob first.",
+   "evaluation": "1. Name the parts of a pair of compasses.\n2. The radius is 5 cm. How long is the diameter?\n3. A plate has a diameter of 24 cm. To which radius do you set the compasses for its true size?\n4. Where do we hold the compasses when we draw?\n5. How many steps with the radius go round the circle?\n6. How do you pass compasses to a friend?\nAnswers:\n1. Knob, two legs, steel point, pencil\n2. 10 cm\n3. 12 cm (24 ÷ 2)\n4. At the knob\n5. Six\n6. Closed and with the knob first",
+   "conclusion": "Exhibition: pupils lay their flowers on the desks and walk round with hands behind the back. Choose the pattern that closes best. Compasses are closed, counted and put back.",
+   "assignment": "1. Draw three circles round one centre with radii of 25 mm, 35 mm and 45 mm. If you have no compasses, use a strip of card and two pencils.\n2. Make a new pattern from circles and colour it.\n3. Write the diameter for each radius: 3 cm, 7 cm, 4 cm 5 mm.\nAnswers:\n3. 6 cm, 14 cm, 9 cm",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Setting the compasses to 4 cm",
+     "alt": "Compasses with knob, two legs, steel point and pencil stand on a ruler. The steel point is at 0 and the pencil at 4, so the radius is 4 cm."
+    },
+    {
+     "n": 2,
+     "title": "A flower with six petals",
+     "alt": "Left: a circle with one arc through the centre; the compasses stand on the circle. Right: six arcs with the same radius make a flower with six petals."
+    }
+   ],
+   "care": "Read this first: The compasses have a sharp point. Give them out closed, count them, and let pupils who play with them use the strip of card instead."
+  },
+  {
+   "id": "p5-basic-technology-2-01",
+   "term": 2,
+   "week": 1,
+   "topic": "Drawing Instruments",
+   "subtopic": "A working drawing for a small notice board",
+   "minutes": 40,
+   "covers": [
+    "Drawing Instruments"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. explain what a working drawing must show.\n2. change real sizes to drawing sizes with 1 cm for 10 cm.\n3. make a working drawing of a notice board.",
+   "materials": "Ruler, set square, pencil, eraser, plain paper, a tape measure, compasses.",
+   "previous_knowledge": "Pupils can draw lines, circles and rectangles with instruments and write dimensions.",
+   "introduction": "Role play. A teacher phones a carpenter: \"Please make me a notice board. Not too big, not too small.\" The carpenter asks: \"How long? How high? Where are the holes?\" Let two pupils go on with the call. Ask: \"What should the teacher have sent?\"",
+   "presentation": "Step 1: What a working drawing shows. A working drawing is a drawing from which somebody can make the thing. It shows the shape, all sizes, the place of holes, the material and a title. Pupils say what was missing in the phone call.\n\nStep 2: Too large for the paper. Our notice board shall be 120 cm long and 80 cm high. Ask: \"Does that fit in your book?\" So we make everything smaller in the same way. We draw 1 cm for every 10 cm. This is called a scale. Work it out together:\nlength: 120 ÷ 10 = 12, so draw 12 cm\nheight: 80 ÷ 10 = 8, so draw 8 cm\nframe: 10 cm wide, 10 ÷ 10 = 1, so draw 1 cm\nOn the drawing we still write the real sizes, 120 cm and 80 cm.\n\nStep 3: Draw. Draw Figure 1 on the board and let pupils follow with instruments.\n1. A thin line 12 cm long, upright lines at both ends with the set square, 8 cm high. Close the rectangle.\n2. A second rectangle inside, 1 cm from every edge. Calculate its size: 12 − 1 − 1 = 10 cm and 8 − 1 − 1 = 6 cm.\n3. Holes for hanging: two small circles in the middle of the upper frame, each 2 cm from the end in the drawing. Ask: \"How far is it on the real board?\" (2 × 10 cm = 20 cm.)\n4. Go over the visible edges with a darker pencil. Put in the dimension lines, thin.\n\nStep 4: Title. Below the drawing pupils write: Notice board; Scale: 1 cm for 10 cm; Material: soft board and wooden frame; Drawn by: ...; Date: ... Without the title nobody knows how large the real thing is.\n\nStep 5: Check by reading. Pairs exchange drawings. One plays the carpenter and asks: \"How long is the real board? How wide is the frame? Where are the holes?\" The drawing must answer. If it does not, the partner adds what is missing.\n\nBoard summary:\nA working drawing\nFrom a working drawing somebody can make the thing. It shows\n1. the shape\n2. all sizes\n3. holes and joints\n4. the material\n5. the title and the scale\nScale: 1 cm for 10 cm\nReal 120 cm: draw 120 ÷ 10 = 12 cm\nReal 80 cm: draw 80 ÷ 10 = 8 cm\nDrawing 2 cm: real 2 × 10 = 20 cm\nWe write the real sizes on the drawing.\nTitle: Notice board, scale, material, name, date\nEdges: thick lines. Dimension lines: thin lines.",
+   "evaluation": "1. What is a working drawing?\n2. The scale is 1 cm for 10 cm. A door is 200 cm high. How long do you draw it?\n3. On the same drawing a shelf is 9 cm long. How long is the real shelf?\n4. Which sizes do we write on the drawing, the real ones or the small ones?\n5. Name three things that stand in the title.\n6. The frame is 1 cm wide in the drawing. How wide is it on the real board?\nAnswers:\n1. A drawing from which somebody can make the thing\n2. 20 cm\n3. 90 cm\n4. The real ones\n5. Any three: name of the thing, scale, material, name of the drawer, date\n6. 10 cm",
+   "conclusion": "Repeat the phone call from the beginning. Now the teacher has the drawing in the hand and answers every question of the carpenter from it. The class listens for mistakes.",
+   "assignment": "1. Make a drawing of a table top 100 cm by 60 cm with the scale 1 cm for 10 cm. Write the dimensions and the title.\n2. Measure your desk top and calculate its drawing sizes for the same scale.\n3. Change to real sizes: 5 cm, 11 cm, 6 cm 5 mm in a drawing with 1 cm for 10 cm.\nAnswers:\n1. The rectangle is 10 cm by 6 cm.\n3. 50 cm, 110 cm, 65 cm",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Working drawing of a notice board",
+     "alt": "A rectangle 120 cm long and 80 cm high with a frame 10 cm wide and two holes in the upper frame, 20 cm from the ends. Below stands the title: Notice board, 1 cm for 10 cm, board and wood, all sizes in cm."
+    }
+   ]
+  },
+  {
+   "id": "p5-basic-technology-2-02",
+   "term": 2,
+   "week": 2,
+   "topic": "Basic Motor Vehicle Parts (Internal)",
+   "subtopic": "The driver's place: controls inside a car",
+   "minutes": 40,
+   "covers": [
+    "Basic Motor Vehicle Parts (Internal)"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. name eight controls inside a car.\n2. state what each control does.\n3. put the driver's actions for starting and stopping in order.",
+   "materials": "A parked car of a member of staff with the key taken out, or the drawing on the board; a plate or lid as steering wheel, three sheets of paper as pedals, a stick as gear lever, two chairs.",
+   "previous_knowledge": "Pupils know the outside parts of a car and the lamps at the back from Primary 4.",
+   "introduction": "Put two chairs in front of the class as a car. A pupil sits down with a plate as steering wheel and \"drives\". Ask the class: \"What do the hands do? What do the feet do? What do the eyes do?\" Collect the answers in three columns.",
+   "presentation": "Step 1: Inside and outside. In Primary 4 we looked at the car from outside. Now we sit inside. In Nigeria vehicles keep to the right side of the road and the steering wheel is on the left side of the car. Pupils never sit alone in a car and never play with the controls, because a car can roll away.\n\nStep 2: The controls for the feet. Draw Figure 1 on the board. From left to right there are three pedals in a car with hand gears.\nClutch: cuts the engine off from the wheels for a moment, so that the driver can change the gear.\nBrake: slows and stops the car.\nAccelerator: gives the engine more fuel, so the car goes faster.\nTeach the letters C, B, A from left to right. A car with automatic gears has no clutch pedal, only brake and accelerator.\n\nStep 3: The controls for the hands. Steering wheel: turns the front wheels to the left or right. Gear lever: chooses the gear, low for starting and climbing, high for quick driving, R for going back. Hand brake: holds the parked car. Horn: warns others. Key or start button: starts the engine. Indicator lever: makes the orange lamps blink.\n\nStep 4: What the eyes read. Behind the steering wheel is the dashboard with instruments. The speedometer shows the speed in kilometres per hour (km/h). The fuel gauge shows how much fuel is left. Red warning lamps say \"stop and look\". The inside mirror shows what comes from behind.\n\nStep 5: Drive on chairs. Lay the three papers on the floor. A pupil sits on the chair; the class gives the orders in the right order: seat belt on, look in the mirrors, start the engine, press the clutch, put in first gear, indicator, hand brake off, clutch slowly up and accelerator a little down. For stopping: foot off the accelerator, press the brake, at the end the clutch, hand brake on, engine off. Two more pupils try. The class shouts \"Stop!\" at each mistake.\n\nBoard summary:\nThe driver's place\nFeet, from left to right:\nClutch: for changing the gear\nBrake: slows and stops the car\nAccelerator: makes the car go faster\nHands:\nsteering wheel: turns the front wheels\ngear lever: chooses the gear\nhand brake: holds the parked car\nhorn: warns others\nEyes:\nspeedometer: speed in km/h\nfuel gauge: how much fuel is left\nwarning lamps, mirrors\nAn automatic car has no clutch pedal.\nChildren never play in a car.",
+   "evaluation": "1. Which pedal stops the car?\n2. Which pedal stands on the left in a car with hand gears?\n3. What does the speedometer show?\n4. What is the hand brake for?\n5. What does the steering wheel turn?\n6. Which pedal is missing in a car with automatic gears?\nAnswers:\n1. The brake pedal\n2. The clutch\n3. The speed of the car in km/h\n4. It holds the parked car so that it does not roll away\n5. The front wheels\n6. The clutch pedal",
+   "conclusion": "Quick game \"Hands, feet or eyes?\" Call a part: horn, brake pedal, fuel gauge, gear lever. Pupils lift their hands, stamp or point to their eyes, and one says what the part does.",
+   "assignment": "1. Draw a dashboard with a speedometer that shows 60 km/h.\n2. Write the three pedals in the right order and what each does.\n3. Ask a driver: \"What do you check before you drive off?\" Write three answers.\nAnswers:\n2. Clutch: for changing gear. Brake: slows and stops. Accelerator: faster.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "The driver's place",
+     "alt": "Steering wheel with horn, indicator lever, dashboard with speedometer and fuel gauge. Below three pedals from left to right: clutch, brake, accelerator. On the right gear lever and hand brake."
+    }
+   ]
+  },
+  {
+   "id": "p5-basic-technology-2-03",
+   "term": 2,
+   "week": 3,
+   "topic": "Basic Motor Vehicle Parts (Internal)",
+   "subtopic": "Under the bonnet",
+   "minutes": 40,
+   "covers": [
+    "Basic Motor Vehicle Parts (Internal)"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. name seven parts under the bonnet of a car.\n2. state the work of five of these parts.\n3. explain why the engine needs cooling and oil.",
+   "materials": "A parked car with a cold engine and the bonnet opened and secured by its driver, or the drawing; a cup of water, a little cooking oil in a saucer, paper towel.",
+   "previous_knowledge": "Pupils know the driver's controls.",
+   "introduction": "Rub your palms together fast for ten seconds and let pupils do the same. \"What do you feel?\" (Heat.) Now put a drop of oil between your palms and rub again. \"And now?\" (They slide, less heat.) Say: \"An engine has both problems: it gets hot, and its parts rub. Let us see how it is helped.\"",
+   "presentation": "Step 1: Safety first. Only the driver opens the bonnet. The engine is off and cold, and the key is out. Pupils stand with their hands behind the back. Parts can burn, moving belts can catch fingers and sleeves, and the battery holds strong acid. In class draw Figure 1 on the board.\n\nStep 2: The parts. In the figure we look from above; the front of the car is at the top. Go from front to back.\nRadiator: hot water from the engine flows through thin tubes and is cooled by the air.\nFan: pulls air through the radiator.\nEngine: burns fuel and makes the power that moves the car.\nBattery: gives electricity for starting and for the lamps when the engine is off.\nAir filter: holds back dust, so that clean air enters the engine.\nFan belt: a rubber belt. The engine turns it, and it turns other parts such as the alternator, the machine that charges the battery.\nDipstick: a long thin rod that shows how much oil is in the engine.\nTell pupils that the places differ from car to car. Some cars even have the engine at the back.\n\nStep 3: Hot and cooled. Ask: \"Why does steam come out of some cars on a long hill?\" The cooling water is too hot or there is too little of it. A driver must never open the radiator cap when it is hot. Boiling water shoots out. The driver stops, switches off and waits until the engine is cold.\n\nStep 4: Oil for the engine. Oil runs between the moving metal parts. They slide, wear less and stay cooler. Without oil an engine is destroyed within a short time.\n\nStep 5: Work of the parts. Seven pupils get a name on a paper and stand like the parts in the figure. The class asks: \"Who are you and what do you do?\" Pupils answer in the I-form: \"I am the battery. I give electricity for starting.\" Exchange the pupils once.\n\nBoard summary:\nUnder the bonnet\nEngine: burns fuel and gives power\nRadiator: cools the hot water of the engine\nFan: pulls air through the radiator\nBattery: gives electricity for starting\nAir filter: holds back dust\nFan belt: carries the turning from the engine to other parts\nAlternator: charges the battery\nDipstick: shows the level of the oil\nOil lets the parts slide and keeps them cooler.\nWater in the radiator carries heat away.\nSafety: only with an adult, engine off and cold, hands away. Never open a hot radiator.",
+   "evaluation": "1. What does the engine do?\n2. Which part cools the water?\n3. What does the battery give?\n4. Why does an engine need oil?\n5. Why must nobody open a hot radiator?\n6. What does the air filter hold back?\nAnswers:\n1. It burns fuel and gives the power that moves the car\n2. The radiator (with the fan)\n3. Electricity for starting and for the lamps when the engine is off\n4. So that its moving parts slide, wear less and do not get too hot\n5. Boiling water shoots out and burns\n6. Dust",
+   "conclusion": "Wipe the names out of the figure, but leave the shapes. Pupils come and write one name each. The next pupil says the work of the part.",
+   "assignment": "1. Copy the figure and label it without looking at your notes. Then correct it.\n2. Match in full sentences: radiator, battery, air filter; dust, cooling, starting.\n3. Which part of a car is like (a) the heart, (b) the nose with its hairs? Give a reason.\nAnswers:\n2. The radiator is for cooling. The battery is for starting. The air filter holds back dust.\n3. (a) The engine, because it keeps everything going. (b) The air filter, because it holds back dust from the air. (Accept good reasons.)",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Under the bonnet, seen from above",
+     "alt": "The front of the car is at the top. Radiator, then fan, then engine. Battery on the right, air filter on the left, alternator with the fan belt at the front left, and the ring of the dipstick beside the engine."
+    }
+   ],
+   "care": "Read this first: Open a bonnet only when the engine is off and cold. The driver opens it, pupils keep their hands behind the back. Nobody opens the radiator or touches the battery."
+  },
+  {
+   "id": "p5-basic-technology-2-04",
+   "term": 2,
+   "week": 4,
+   "topic": "Basic Motor Vehicle Parts (Internal)",
+   "subtopic": "From fuel to turning wheels",
+   "minutes": 40,
+   "covers": [
+    "Basic Motor Vehicle Parts (Internal)"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. describe in simple steps how fuel makes a piston move.\n2. name the parts that carry the turning from the engine to the wheels.\n3. explain why a car has several gears.",
+   "materials": "An empty plastic bottle, a paper ball that sits loosely in its neck, a bicycle pedal or a drawing of a leg on a pedal, two lids of different size with a rubber band.",
+   "previous_knowledge": "Pupils know the parts under the bonnet.",
+   "introduction": "Lay the plastic bottle on the table with the paper ball loosely in the neck, pointing away from all faces. Press the bottle hard with a quick hand. The ball flies out. Ask: \"What pushed the ball?\" (The air that was squeezed.) \"What else could make such a push, again and again, many times in a second?\"",
+   "presentation": "Step 1: The push. An engine has strong round tubes, the cylinders. A small car usually has three or four. In each cylinder a metal piece, the piston, slides up and down like a tight cork. In a petrol engine fuel is mixed with air and goes in. A spark plug makes a spark, and the mixture burns very fast. The hot gas pushes the piston down.\n\nStep 2: From up and down to round and round. Draw Figure 1 on the board. The piston is joined by a rod to the crankshaft. Ask a pupil to press the bicycle pedal down with the hand. The leg goes up and down, but the wheel turns round. The rod and the crankshaft do the same. So the up and down of the pistons becomes a turning.\n\nStep 3: The way to the wheels. Draw Figure 2 on the board. Follow it with the finger: engine, clutch, gearbox, shaft, axle, wheels. In the figure the rear wheels are driven. In many small cars the front wheels are driven, and the way is shorter. The clutch joins the engine to the gearbox or cuts it off. The gearbox changes speed and force. The shafts carry the turning.\n\nStep 4: Why gears? Use the two lids with the rubber band. When the small lid drives the large one, the large one turns slowly but strongly. When the large one drives the small one, the small one turns quickly but with less force. A car needs a strong slow turning to start and to climb a hill: first gear. On a level road it needs a quick turning: fourth or fifth gear. Bicycle riders with gears know this feeling.\n\nStep 5: Say it as a chain. Ten pupils stand in a row and pass a movement along: fuel and air, spark, push, piston, rod, crankshaft, clutch, gearbox, shaft, wheels. Each says his or her word and nudges the next. Then the chain breaks: the clutch pupil steps back. \"What happens to the wheels?\" They get no more turning, although the engine still runs.\n\nBoard summary:\nFrom fuel to turning wheels\n1. Fuel and air enter the cylinder.\n2. The spark plug lights the mixture.\n3. The hot gas pushes the piston down.\n4. The rod turns the crankshaft.\n5. Clutch, gearbox and shaft carry the turning to the axle and the wheels.\nPiston: goes up and down\nCrankshaft: turns round\nClutch: joins the engine to the gearbox or cuts it off\nLow gear: slow and strong, for starting and hills\nHigh gear: quick, for the level road\nSome cars drive the rear wheels, many small cars the front wheels.",
+   "evaluation": "1. What pushes the piston down?\n2. What lights the mixture of fuel and air?\n3. Which part changes the up and down movement into turning?\n4. Put in order: gearbox, wheels, engine, clutch, shaft.\n5. Which gear does a driver use on a steep hill, a low or a high one? Why?\n6. What happens to the wheels when the clutch is pressed while the engine runs?\nAnswers:\n1. The hot gas of the burning fuel\n2. The spark of the spark plug\n3. The crankshaft (with the rod)\n4. Engine, clutch, gearbox, shaft, wheels\n5. A low gear, because it gives a slow but strong turning\n6. They get no more turning from the engine",
+   "conclusion": "One pupil is the piston and goes up and down, another turns the arms as crankshaft, a third stamps as wheel. The class tells the five steps while they move.",
+   "assignment": "1. Write the five steps from fuel to wheels in your own words.\n2. Draw a bicycle pedal, a leg and the chain wheel. Show with arrows what goes up and down and what turns.\n3. Ask a driver or rider when he uses the first gear. Write the answer.\nAnswers:\n3. For starting and on steep hills.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "From up and down to round and round",
+     "alt": "One cylinder cut open, two times. Left: a spark, burning gas pushes the piston down. Right: the piston is down and the rod has turned the crankshaft."
+    },
+    {
+     "n": 2,
+     "title": "The way to the wheels",
+     "alt": "A car from above, front on the left. The turning goes from the engine through clutch, gearbox and shaft to the axle and the rear wheels."
+    }
+   ]
+  },
+  {
+   "id": "p5-basic-technology-2-05",
+   "term": 2,
+   "week": 5,
+   "topic": "Basic Motor Vehicle Parts (Internal)",
+   "subtopic": "Parts under the car: brakes, springs, exhaust and tank",
+   "minutes": 40,
+   "covers": [
+    "Basic Motor Vehicle Parts (Internal)"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. name five parts below the body of a car.\n2. state the work of brakes, springs and exhaust.\n3. say which faults of these parts are dangerous.",
+   "materials": "A turning wheel (a toy or an upside-down bicycle), two pieces of cloth or wood as brake pads, a spring from a biro, a small tray on a sponge with a cup of water, a drawing of a car from the side.",
+   "previous_knowledge": "Pupils know how the turning goes from the engine to the wheels.",
+   "introduction": "Carry a full cup of water on a flat tray over the floor with hard steps: it spills. Put the tray on a thick sponge and walk again: it spills less. Ask: \"What would passengers say in a car without sponges on a rough road?\" Lead to the word springs.",
+   "presentation": "Step 1: Look below. No pupil ever lies or crawls under a real car. A car can slip from its jack and crush a person. Mechanics use strong stands or a pit. We look under the car with a drawing. Draw Figure 1 on the board. The body is drawn as if we could see through it.\n\nStep 2: The brakes. Turn the wheel and press the two cloths against its sides. It stops. \"Feel the cloth!\" (It is warm.) In a car, two hard pads press on a metal disc that turns with the wheel. Rubbing slows the wheel. The foot pushes the pedal, and a special liquid in thin pipes carries the push to all four wheels. Old pads are thin and must be changed. If the brake makes a scraping noise, the driver goes to the mechanic on the same day.\n\nStep 3: Springs and shock absorbers. Press the spring of the biro and let go. Springs let the wheels go up and down over holes while the body stays quiet. Alone they would swing for a long time, so shock absorbers stop the swinging.\n\nStep 4: Fuel tank and exhaust. The tank holds the petrol or diesel. In most cars it is far from the hot engine. The exhaust pipe takes the burnt gas to the back. The silencer, a thick box in the pipe, makes the noise small. Exhaust gas is poisonous. An engine must never run in a closed garage, and nobody sleeps in a car with a running engine.\n\nStep 5: Dangerous or not? Read the faults. Pupils show one finger for \"repair soon\" or five fingers for \"stop the car now\". The brake pedal goes down to the floor. (Stop now: no brake.) Petrol drips from the tank. (Stop now: it can catch fire.) The silencer has a hole and the car is loud. (Repair at once if gas comes into the car, else soon.) The car swings long after a bump. (Repair soon: shock absorbers.) Ask each time for the reason.\n\nBoard summary:\nParts under the car\nBrakes: pads press on a disc and slow the wheel by rubbing\nBrake liquid: carries the push of the foot to the wheels\nSprings: let the wheels go up and down over bumps\nShock absorbers: stop the swinging\nFuel tank: holds petrol or diesel\nExhaust pipe: takes burnt gas to the back\nSilencer: makes the noise small\nDanger:\n1. A soft brake pedal: stop, do not drive.\n2. Petrol drips: stop, no fire near.\n3. Exhaust gas is poisonous: never run an engine in a closed garage.\nChildren never go under a car.",
+   "evaluation": "1. How do brake pads stop a wheel?\n2. What carries the push of the foot to the wheels?\n3. What are the springs for?\n4. What does the silencer do?\n5. Why must an engine not run in a closed garage?\n6. Petrol drips from the tank. What must the driver do?\nAnswers:\n1. They press on the disc; the rubbing slows it\n2. The brake liquid in thin pipes\n3. They let the wheels go up and down over bumps, so the body stays quiet\n4. It makes the noise of the engine small\n5. The exhaust gas is poisonous\n6. Stop, switch off, keep fire away and call a mechanic",
+   "conclusion": "Say a noise or a feeling: scraping, loud engine, swinging, smell of petrol. Pupils name the part and what the driver should do.",
+   "assignment": "1. Draw the car from the side and put in the engine, tank, exhaust pipe, silencer and brakes.\n2. Why does a bicycle rider feel bumps more than a car passenger? Write two sentences.\n3. Find springs at home or at school. Write three places.\nAnswers:\n2. Most bicycles have no springs or only one under the saddle; a car has springs at all wheels and soft seats.\n3. For example biro, mattress, clothes peg, door lock, stapler.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Parts that we do not see",
+     "alt": "A car from the side, drawn as if we could see through it. Engine in front, springs and brakes at the wheels, fuel tank near the back, exhaust pipe with silencer below."
+    }
+   ],
+   "care": "Read this first: No pupil goes or looks under a real car, also not for a moment. Use the drawing."
+  },
+  {
+   "id": "p5-basic-technology-2-06",
+   "term": 2,
+   "week": 6,
+   "topic": "Basic Motor Vehicle Parts (Internal)",
+   "subtopic": "The daily car check",
+   "minutes": 40,
+   "covers": [
+    "Basic Motor Vehicle Parts (Internal)",
+    "Materials and Maintenance"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. name five things that a driver checks before a journey.\n2. read the oil level on a drawing of a dipstick.\n3. explain what three red warning lamps mean.",
+   "materials": "A strip of card as dipstick with two marks (MIN and MAX), a jar with dark water (to play engine oil), a cloth, a coin, the drawing of tyres; a parked car with its driver if possible.",
+   "previous_knowledge": "Pupils know maintenance jobs and the parts of a car.",
+   "introduction": "Read a short report. \"On Friday Mr Bala left Jos in a hurry. After one hour the engine boiled. After two hours he had a flat tyre, and the spare tyre was flat too. He came home on Saturday.\" Ask: \"Which five minutes did he try to save?\"",
+   "presentation": "Step 1: Five points. Write the word WALTO with the class and fill it in. W: water in the radiator (engine cold). A: air in the tyres, also in the spare tyre. L: lamps, all of them. T: tread, the pattern of the tyres. O: oil. An adult does the check, and a child can help with the lamps: \"Left lamp works, right lamp works!\"\n\nStep 2: Read the oil. Dip the card strip into the dark water, take it out and read. Then draw Figure 1 on the board. The driver pulls out the dipstick, wipes it, puts it in fully and pulls it out again. The oil must end between MIN and MAX. Below MIN: add oil. Above MAX: too much, let some out. Pupils read the three sticks: A is too low, B is right, C is too high. Ask: \"Why does he wipe the stick first?\" Because oil splashes on it while the car drives, and the first reading would be wrong.\n\nStep 3: Look at the tyres. Air: a tyre with too little air is flat at the bottom, gets hot and can burst. Tread: the grooves carry rain water away. Put the coin into a groove on the tyre or in the drawing. If the grooves are nearly gone, the tyre is smooth and slides on a wet road. Such a tyre must be changed.\n\nStep 4: Red lamps on the dashboard. Draw Figure 2 on the board. When the key is turned, the lamps light up for a moment as a test. Then they must go out. If one stays on during driving, it warns. Oil can: too little oil pressure, stop the engine at once. Battery: it is not charged. Thermometer: the engine is too hot, stop and let it cool.\n\nStep 5: Play the check. Pairs act driver and helper. The driver says each letter of WALTO and what he does, the helper answers \"in order\" or names a fault. The class decides: drive or do not drive?\n\nBoard summary:\nThe daily car check: WALTO\nW: Water in the radiator (engine cold)\nA: Air in the tyres, also the spare\nL: Lamps\nT: Tread of the tyres\nO: Oil\nDipstick: wipe, dip, read\nbetween MIN and MAX: right\nbelow MIN: add oil\nabove MAX: too much\nA smooth tyre slides on a wet road.\nRed lamps:\noil can: stop the engine at once\nbattery: the battery is not charged\nthermometer: the engine is too hot\nFive minutes of checking save hours on the road.",
+   "evaluation": "1. What do the letters W, A, L, T and O stand for?\n2. Between which two marks must the oil end?\n3. Why does the driver wipe the dipstick first?\n4. Why is a smooth tyre dangerous in the rain?\n5. The red oil lamp lights up while driving. What must the driver do?\n6. When may the radiator be opened?\nAnswers:\n1. Water, air, lamps, tread, oil\n2. Between MIN and MAX\n3. Oil has splashed on it, so the first reading would be wrong\n4. It has no grooves to carry the water away, so the car slides\n5. Stop and switch off the engine at once\n6. Only when the engine is cold",
+   "conclusion": "The class writes three lines of advice to Mr Bala. Read them aloud. Then everybody says WALTO with a movement for each letter.",
+   "assignment": "1. Make a check card with WALTO for a driver whom you know. Write one short line for each letter.\n2. Which of the five points of WALTO also fits a bicycle? What else must be checked on a bicycle?\n3. Draw a dipstick that shows the right level and one that shows too little.\nAnswers:\n2. Air, lamps and tread; also the brakes, the chain and the bell.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Reading the oil on the dipstick",
+     "alt": "Three dipsticks with the marks MIN and MAX. On A the oil ends below MIN, on B between the marks, on C above MAX."
+    },
+    {
+     "n": 2,
+     "title": "Three red warning lamps",
+     "alt": "An oil can with a drop: stop at once. A battery with minus and plus: not charged. A thermometer over waves: the engine is too hot."
+    }
+   ]
+  },
+  {
+   "id": "p5-basic-technology-2-07",
+   "term": 2,
+   "week": 7,
+   "topic": "Energy Conversion",
+   "subtopic": "Energy changes its form",
+   "minutes": 40,
+   "covers": [
+    "Energy Conversion"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. explain what energy conversion means.\n2. follow energy through a chain of changes.\n3. write energy chains with arrows.",
+   "materials": "A ball, a drum or tin with a stick, a coin or button, a piece of cloth, a whistle, chalk; strips of paper with the names of forms of energy.",
+   "previous_knowledge": "Pupils can name forms of energy: heat, light, sound, moving, electrical, chemical and stored energy.",
+   "introduction": "Rub a coin or metal button on a piece of cloth twenty times quickly and let a pupil touch it. \"Where did the heat come from? There was no fire.\" Say: \"Energy has changed its clothes. Today we follow it like detectives.\"",
+   "presentation": "Step 1: The idea. Energy is not made from nothing and does not vanish. It changes from one form to another. Such a change is called energy conversion. Rubbing the coin: moving energy became heat energy. Beating the drum: moving energy of the stick became sound energy.\n\nStep 2: How to write it. We use an arrow. It means \"changes into\".\nDrum: moving energy → sound energy\nCoin: moving energy → heat energy\nWhistle: moving energy of the air → sound energy\nPupils read them aloud: \"Moving energy changes into sound energy.\"\n\nStep 3: A long chain. Draw Figure 1 on the board. Tell the story. The sun gives light. The yam plant uses the light to grow and stores the energy as chemical energy in the yam. Chidi eats the yam. His muscles change the chemical energy into moving energy. He kicks the ball. The ball hits a tin, and we hear sound. Ask at every arrow: \"Which form was it before, which is it now?\" Then ask: \"So who really kicked the ball?\" (In the end, the sun!)\n\nStep 4: Try it. Pupils jump on the spot fifteen times. \"What do you feel?\" They are warm and breathe faster. The body changes the energy of food into moving energy and into heat. A part of the energy nearly always becomes heat, even if we do not want it.\n\nStep 5: Make chains. Give six pupils the paper strips. Call a story, and they stand in the right order with arrows made by pointing arms. A wood fire under a pot: chemical energy → heat energy (and light). A mango falls: stored energy → moving energy → sound. A hand torch: chemical energy of the battery → electrical energy → light energy. The class writes the three chains.\n\nBoard summary:\nEnergy conversion\nEnergy does not vanish. It changes from one form to another. This change is called energy conversion.\nThe arrow means \"changes into\".\nDrum: moving energy → sound energy\nRubbing hands: moving energy → heat energy\nWood fire: chemical energy → heat energy and light energy\nFalling mango: stored energy → moving energy → sound energy\nTorch: chemical energy → electrical energy → light energy\nLong chain: sun, yam plant, Chidi, ball\nlight energy → chemical energy → moving energy\nIn most changes a part of the energy becomes heat.",
+   "evaluation": "1. What is energy conversion?\n2. Into which form does moving energy change when we rub our hands?\n3. Write the energy change of a drum with an arrow.\n4. Which form of energy is stored in a yam?\n5. Complete: torch: chemical energy → ... → light energy\n6. Why do we get warm when we run?\nAnswers:\n1. The change of energy from one form to another\n2. Heat energy\n3. Moving energy → sound energy\n4. Chemical energy\n5. Electrical energy\n6. The body changes the energy of food not only into moving energy but also into heat",
+   "conclusion": "One pupil says \"I am light energy from the sun.\" The next continues the chain with a plant, and so on, until a sound is made. How long can the chain of the class become?",
+   "assignment": "1. Write energy chains for: a candle, a goat that eats grass and runs, a bell.\n2. Draw one of the chains in pictures with arrows.\n3. Look at home for one thing that gets warm although it is not made for heating. Write what it is.\nAnswers:\n1. Candle: chemical energy → light energy and heat energy. Goat: chemical energy of the grass → moving energy (and heat). Bell: moving energy → sound energy.\n3. For example a phone while it charges, a bulb, a television, a bicycle brake.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Who kicked the ball?",
+     "alt": "A chain with arrows: the sun gives light energy; the yam plant stores chemical energy; Chidi eats the yam; he kicks the ball, moving energy; the ball hits a tin, sound energy."
+    }
+   ]
+  },
+  {
+   "id": "p5-basic-technology-2-08",
+   "term": 2,
+   "week": 8,
+   "topic": "Energy Conversion",
+   "subtopic": "Machines at home that change energy",
+   "minutes": 40,
+   "covers": [
+    "Energy Conversion"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. name the energy that goes into a machine and the energy that comes out.\n2. sort home machines by the energy they give.\n3. tell useful energy from energy that is lost.",
+   "materials": "Drawings or real things: fan, electric iron, bulb, radio, phone, blender, gas cooker, solar lamp; paper cards IN and OUT; chalk.",
+   "previous_knowledge": "Pupils can write energy chains with arrows.",
+   "introduction": "Draw a big empty box on the board with an arrow going in and an arrow coming out. Say: \"This is a secret machine. Electrical energy goes in. Wind comes out. What is in the box?\" (A fan.) Pupils think of two more secrets for the class.",
+   "presentation": "Step 1: The box picture. Every machine takes in one form of energy and gives out another. We write IN on the left and OUT on the right. It cannot give out energy if nothing goes in. Ask: \"Can a fan turn for ever without a socket or battery?\" No. A machine that works without any energy does not exist, whatever a seller may say.\n\nStep 2: Read the table. Draw Figure 1 on the board. Cover the right column and let pupils say what comes out. Fan: electrical energy in, moving energy out. Iron: heat. Bulb: light. Radio: sound. Gas cooker: chemical energy in, heat out. Generator: chemical energy of petrol in, electrical energy out. Solar panel: light in, electrical energy out. Microphone: sound in, electrical energy out.\n\nStep 3: Useful and lost. Hold the hand near a lamp that has burned for a while, without touching. It is warm. We wanted light, but some of the energy became heat. The heat of a lamp is lost for us. Lost does not mean that it has vanished. It warms the air. Let pupils name the useful and the lost energy: blender (useful: moving; lost: sound and heat), generator (useful: electrical; lost: heat and sound), electric iron (useful: heat; almost nothing is lost, only the heat into the air).\n\nStep 4: A phone does many things. Groups list all energy forms of a phone. When charging: electrical → chemical energy in the battery. When used: chemical → electrical → light of the screen, sound of the loudspeaker, shaking when it vibrates, and heat.\n\nStep 5: Quiz with cards. Two pupils hold IN and OUT. Call a machine. One pupil from each team walks to the right card and says the form of energy. Teams get a point for each right answer. Use: solar lamp, grinding mill, television, charcoal stove, electric bell, car.\n\nBoard summary:\nMachines that change energy\nMachine: energy IN → energy OUT\nFan: electrical → moving\nElectric iron: electrical → heat\nBulb: electrical → light (and heat)\nRadio: electrical → sound\nGas cooker: chemical → heat\nGenerator: chemical → electrical (and heat, sound)\nSolar panel: light → electrical\nUseful energy: the form that we want\nLost energy: a form that we do not want, often heat or noise\nNo machine works without energy from outside.",
+   "evaluation": "1. Which form of energy goes into a fan and which comes out?\n2. What does a solar panel change?\n3. Name a machine that changes electrical energy into heat.\n4. What is the useful energy of a blender? Name one form that is lost.\n5. A seller says: \"This lamp needs no battery, no socket and no sun.\" Do you believe him? Why?\n6. Write the change in a phone battery while it is charged.\nAnswers:\n1. Electrical energy goes in, moving energy comes out\n2. Light energy into electrical energy\n3. For example electric iron, kettle, electric cooker\n4. Useful: moving energy; lost: sound or heat\n5. No. No machine gives energy when no energy goes in\n6. Electrical energy → chemical energy",
+   "conclusion": "Return to the secret box. Three pupils give new riddles in the form \"In goes ..., out comes ...\" The class finds the machine and writes the arrow.",
+   "assignment": "1. Make a table with IN and OUT for five machines at home.\n2. Which machine at home gives the most noise? Is the noise useful or lost energy?\n3. Think of a machine that you would like to invent. Draw it as a box with the energy that goes in and comes out.\nAnswers:\n2. For example the generator or the blender; the noise is lost energy.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Energy in, energy out",
+     "alt": "Eight machines. Fan: electrical in, moving out. Iron: electrical, heat. Bulb: electrical, light and heat. Radio: electrical, sound. Gas cooker: chemical, heat. Generator: chemical, electrical. Solar panel: light, electrical. Microphone: sound, electrical."
+    }
+   ]
+  },
+  {
+   "id": "p5-basic-technology-2-09",
+   "term": 2,
+   "week": 9,
+   "topic": "Energy Conversion",
+   "subtopic": "We build a car that runs on air",
+   "minutes": 40,
+   "covers": [
+    "Energy Conversion"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. build a model car driven by a balloon.\n2. explain the energy change in the model.\n3. measure and compare the distance of three runs.",
+   "materials": "For each group: a small flat carton or piece of thick card about 15 cm by 8 cm, two drinking straws, two thin sticks with blunt ends, four bottle lids or card circles of equal size (holes made by the teacher), a balloon, a short tube (wide straw), a rubber band or thread, sticky tape, a measuring tape; a balloon pump if there is one.",
+   "previous_knowledge": "Pupils built a rolling model in Primary 4 and know energy conversion.",
+   "introduction": "Blow up a balloon, hold it shut and ask: \"What is in it, only air or also energy?\" Let it go away from the faces. It hisses and flies round the room. Ask: \"Where did the energy come from? Where did it go?\"",
+   "presentation": "Step 1: Think first. My muscles blew the balloon up. The stretched rubber and the pressed air store the energy. When the opening is free, the rubber presses the air out to the back, and the air pushes the balloon forward. If the balloon sits on a car, the car must roll. Write the chain: stored energy → moving energy (and a little sound).\n\nStep 2: Study the plan. Draw Figure 1 on the board. Name the parts: body, straws as bearings, axles, wheels, balloon, tube. The tube points straight to the back. Ask: \"To which side does the air go? To which side does the car go?\" They go to opposite sides.\n\nStep 3: Build in groups. Give each pupil a job.\n1. Tape the straws across the bottom, level with each other.\n2. Put the axles through and fix the wheels so that they turn freely.\n3. Push the tube into the neck of the balloon and wind the rubber band tightly round it.\n4. Tape the tube on the body so that it sticks out at the back and stays open.\nOnly one pupil of a group blows into the tube, for the health of all. Broken balloons go into the bin at once, because small children can choke on them.\n\nStep 4: Test. Blow up the balloon, press the tube shut with a finger, put the car behind the start line, let go. Measure the distance in cm from the line to the front of the car. Each group makes three runs and writes them down. Example: 140 cm, 155 cm, 170 cm. Work out the average: 140 + 155 + 170 = 465, and 465 ÷ 3 = 155 cm.\n\nStep 5: Improve. (If the time is short, do this step in the next lesson.) Which car went furthest and why? Compare weight, wheels that rub, tube that points to one side, size of the balloon. Each group changes one thing only and runs again. If two things are changed at the same time, nobody knows which one helped.\n\nBoard summary:\nThe balloon car\nParts: body, straws, axles, wheels, balloon, tube\nEnergy: stored energy in the stretched balloon and the pressed air → moving energy of the car (and sound)\nThe air goes out to the back, the car goes forward.\nTest: three runs, then the average\nExample: 140 cm, 155 cm, 170 cm\n140 + 155 + 170 = 465\n465 ÷ 3 = 155 cm\nTo improve: make the car light, let the wheels turn freely, point the tube straight back. Change only one thing at a time.\nPieces of balloons go into the bin.",
+   "evaluation": "1. Where is the energy stored before the car starts?\n2. To which side does the air go, and to which side does the car go?\n3. Write the energy change of the balloon car.\n4. Three runs: 90 cm, 120 cm, 120 cm. What is the average?\n5. Why do we change only one thing at a time?\n6. Why must pieces of a balloon not lie on the floor?\nAnswers:\n1. In the stretched balloon and the pressed air\n2. The air goes to the back, the car goes forward\n3. Stored energy → moving energy (and a little sound)\n4. 110 cm (330 ÷ 3)\n5. So that we know which change has helped\n6. Small children or animals can choke on them",
+   "conclusion": "Hold a final race. The winners explain their car in three sentences: weight, wheels, tube. Collect all pieces, count the balloons and wash the hands.",
+   "assignment": "1. Draw your car and show with arrows the way of the air and the way of the car.\n2. Three runs of another car: 200 cm, 180 cm, 220 cm. Find the average.\n3. Name another thing that moves forward because it pushes something backward.\nAnswers:\n2. 200 + 180 + 220 = 600, 600 ÷ 3 = 200 cm\n3. For example a swimmer, a canoe with a paddle, a ship with a propeller, a jet aeroplane.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "The balloon car",
+     "alt": "A flat body on wheels. A balloon lies on it; its tube points to the back. The air goes out to the back and the car goes forward."
+    }
+   ],
+   "care": "Read this first: Only one pupil blows into each tube. A pupil who is allergic to rubber does not touch the balloon. Collect all pieces of broken balloons at once."
+  },
+  {
+   "id": "p5-basic-technology-2-10",
+   "term": 2,
+   "week": 10,
+   "topic": "Energy Conversion",
+   "subtopic": "How electricity is made and how much of it we waste",
+   "minutes": 40,
+   "covers": [
+    "Energy Conversion"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. describe the way from the water behind a dam to the bulb at home.\n2. name three other ways of making electricity.\n3. compare an old bulb with an LED bulb.",
+   "materials": "The small water wheel from Primary 4 or a paper windmill, a drawing of a dam, ten counters or bottle tops for each pair, chalk.",
+   "previous_knowledge": "Pupils know useful and lost energy and that generators give electrical energy.",
+   "introduction": "Stand beside the switch and say: \"When I press here, something happens far away. How far?\" Let pupils guess where their electricity begins. Tell them that the way may be several hundred kilometres long, and that they will walk it in ten minutes.",
+   "presentation": "Step 1: From dam to bulb. Draw Figure 1 on the board and walk along it. A dam holds back a river, so a deep lake grows. The high water has stored energy. It rushes down through a pipe: moving energy. It pushes the blades of a large wheel, the turbine. The turbine turns the generator. The generator changes moving energy into electrical energy. Thick wires on tall towers carry it over the country. A transformer near our street makes the strong electricity weaker for houses. At home the bulb changes it into light. In Nigeria there are such stations at Kainji, Jebba and Shiroro.\n\nStep 2: Other ways. The generator does not mind who turns it. In a gas power station burning gas makes the turbine turn. Most of Nigeria's electricity comes from gas. Wind turns wind turbines. A small generator at home burns petrol or diesel. Only the solar panel has nothing that turns: light changes directly into electrical energy.\n\nStep 3: Write the chains.\nDam: stored energy → moving energy → electrical energy\nGas: chemical energy → heat energy → moving energy → electrical energy\nSolar: light energy → electrical energy\n\nStep 4: What becomes light? Give each pair ten bottle tops. They stand for ten parts of the energy that goes into a bulb. Draw Figure 2 on the board. In an old bulb with a hot wire only about 1 part becomes light and about 9 parts become heat. In an LED bulb about 4 parts become light. Pairs lay the tops in two heaps for each bulb. Ask: \"Which bulb gives the same light with less electricity?\" (LED.)\n\nStep 5: A sum. An old bulb of 60 watts and an LED bulb of 9 watts are about equally bright. The watt tells how much electricity a thing uses in the same time. How much less does the LED use? 60 − 9 = 51 watts less. For five bulbs in a house: 5 × 51 = 255 watts less. That is enough for about four fans of 60 watts, because 4 × 60 = 240.\n\nBoard summary:\nHow electricity is made\nDam: high water, pipe, turbine, generator, wires, house\nstored energy → moving energy → electrical energy\nTurbine: a wheel with blades\nGenerator: changes moving energy into electrical energy\nTransformer: makes the strong electricity weaker for houses\nOther ways: gas, wind, petrol or diesel generator, solar panel\nDams in Nigeria: Kainji, Jebba, Shiroro\nOf 10 parts of energy\nold bulb: about 1 part light, 9 parts heat\nLED bulb: about 4 parts light, 6 parts heat\nLED bulbs save electricity: 60 watts and 9 watts give about the same light.",
+   "evaluation": "1. What does the turbine do?\n2. Which machine changes moving energy into electrical energy?\n3. Name two dams in Nigeria that make electricity.\n4. Write the energy change of a solar panel.\n5. Of 10 parts of energy, about how many become light in an old bulb?\n6. A bulb of 60 watts is replaced by one of 9 watts. How many watts less is that for 3 bulbs?\nAnswers:\n1. It is turned by the water (or gas or wind) and turns the generator\n2. The generator\n3. Any two: Kainji, Jebba, Shiroro\n4. Light energy → electrical energy\n5. About 1 part\n6. 153 watts (3 × 51)",
+   "conclusion": "Eight pupils stand in a line as lake, pipe, turbine, generator, wires, transformer, switch and bulb. The energy \"runs\" from hand to hand. When the switch pupil lets go, the bulb pupil sits down.",
+   "assignment": "1. Draw the way from dam to bulb and write the parts.\n2. Count the bulbs at home and find out how many are LED bulbs.\n3. Why can a dam make less electricity at the end of a long dry season?\nAnswers:\n3. There is less water in the lake, so less stored energy, and less water can run through the turbine.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "From the dam to the bulb",
+     "alt": "A lake behind a dam. Water runs down a pipe and turns the turbine, the turbine turns the generator. Wires lead over a tower and a transformer to a house with a bulb."
+    },
+    {
+     "n": 2,
+     "title": "What becomes light?",
+     "alt": "Two rows of ten boxes. Old bulb: about 1 box light, 9 boxes heat. LED bulb: about 4 boxes light, 6 boxes heat."
+    }
+   ]
+  },
+  {
+   "id": "p5-basic-technology-3-01",
+   "term": 3,
+   "week": 1,
+   "topic": "Heat and Temperature",
+   "subtopic": "Hot, warm, cold: heat is not the same as temperature",
+   "minutes": 40,
+   "covers": [
+    "Heat and Temperature"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. explain the difference between heat and temperature.\n2. show by a test that our hands are not a safe measure.\n3. name five sources and five uses of heat.",
+   "materials": "Three bowls: cold water, room-warm water, warm water (not hot; the teacher tests it first), a towel, a small cup and a large pot or drawings of them.",
+   "previous_knowledge": "Pupils know that heat is a form of energy and that machines give heat.",
+   "introduction": "Ask two pupils who came in from the sun and two who sat in the shade: \"Is this room warm or cool?\" They may give different answers. Ask: \"Who is right? Can the same room be warm and cool?\"",
+   "presentation": "Step 1: The three-bowl test. Put the bowls in a row, room-warm water in the middle. One pupil holds the left hand in the cold water and the right hand in the warm water and counts to thirty. Then both hands go into the middle bowl. Ask: \"What does the left hand say? And the right one?\" The left hand feels warm water, the right hand feels cool water. It is the same water! So our skin only compares. We need an instrument.\n\nStep 2: Temperature. Temperature tells how hot or cold a thing is. We measure it with a thermometer in degrees Celsius. We write °C. Give some values to remember: ice melts at 0 °C, a cool harmattan morning may have 15 °C, a warm room 30 °C, the healthy body has about 37 °C, water boils at 100 °C.\n\nStep 3: Heat. Heat is energy that goes from a hot thing to a colder thing. Never the other way by itself. Draw Figure 1 on the board. Two pots stand on equal fires for the same time. Both get the same heat. After five minutes the small pot is at 80 °C, the large pot only at 40 °C. Ask: \"Why?\" In the large pot the same heat must warm much more water. So equal heat does not mean equal temperature.\n\nStep 4: The other way round. Think of a cup and a bucket, both with water of 60 °C. The temperature is equal. \"Which one can warm a baby's bath?\" The bucket, because it holds more heat energy. The cup is cold again soon.\n\nStep 5: Sources and uses. Pupils collect sources: sun, fire, electricity, rubbing, our body. Uses: cooking, ironing, drying crops, killing germs in water, melting metal. Say each time what gets hotter. End with the rule: never test hot things with the hand. Hold the hand near, not on it, or ask an adult.\n\nBoard summary:\nHeat and temperature\nTemperature: how hot or cold a thing is. We measure it in degrees Celsius (°C) with a thermometer.\nHeat: energy that goes from a hot thing to a colder thing\nOur skin only compares, so it can be wrong.\nRemember:\nice melts: 0 °C\nwarm room: 30 °C\nhealthy body: about 37 °C\nwater boils: 100 °C\nSame heat, more water: lower temperature\nSame temperature, more water: more heat energy\nSources of heat: sun, fire, electricity, rubbing, body\nUses: cooking, ironing, drying, killing germs, melting metal",
+   "evaluation": "1. What does temperature tell us?\n2. In which unit do we measure temperature?\n3. At which temperature does water boil?\n4. In which direction does heat go: from cold to hot or from hot to cold?\n5. A cup and a bucket hold water of 60 °C. Which holds more heat energy?\n6. Why can we not trust our hands to measure temperature?\nAnswers:\n1. How hot or cold a thing is\n2. In degrees Celsius (°C)\n3. At 100 °C\n4. From hot to cold\n5. The bucket\n6. The skin only compares with what it felt before",
+   "conclusion": "Call a value; pupils name the thing: 0, 100, 37, 30. Then two pupils explain to each other the difference between heat and temperature, using the word \"bucket\".",
+   "assignment": "1. Write three sources of heat at home and what each is used for.\n2. Put in order from cold to hot: boiling water, ice, healthy body, warm room.\n3. Somebody pours half of the hot soup into a second bowl. Does the temperature change at that moment? Has each bowl still the same heat energy as the pot had?\nAnswers:\n2. Ice, warm room, healthy body, boiling water\n3. The temperature is still nearly the same. Each bowl has only about half of the heat energy.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Same heat, different temperature",
+     "alt": "A small pot with little water and a large pot with much water stand on equal fires. After five minutes the small pot has 80 °C and the large one 40 °C."
+    }
+   ],
+   "care": "Read this first: Test the warm water with your own elbow before pupils put their hands in. It must be as warm as a baby's bath, not hot."
+  },
+  {
+   "id": "p5-basic-technology-3-02",
+   "term": 3,
+   "week": 2,
+   "topic": "Heat and Temperature",
+   "subtopic": "The thermometer: parts, reading and care",
+   "minutes": 40,
+   "covers": [
+    "Heat and Temperature"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. name the parts of a thermometer.\n2. read a thermometer with a scale in steps of 2 °C.\n3. handle a thermometer safely.",
+   "materials": "A thermometer (alcohol, or a digital one) if the school has one, a strip of card with a scale from 0 to 50 and a red ribbon or paper strip that can be moved, a cup of cool and a cup of warm water.",
+   "previous_knowledge": "Pupils know that temperature is measured in °C.",
+   "introduction": "Hide the card thermometer behind your back and say: \"My friend has no mouth and no hands. When he is warm, he grows. When he is cold, he shrinks. He tells the nurse if you may go to school today.\" Pupils guess.",
+   "presentation": "Step 1: Parts. Draw Figure 1 on the board. The bulb is the small round end that holds the liquid. The liquid is red alcohol in school thermometers. The tube is very narrow. The scale has numbers and small lines. Explain how it works: when the liquid gets warm, it needs more room and climbs up the narrow tube. When it cools, it goes down.\n\nStep 2: Understand the scale. In the figure there are 5 small spaces between 20 and 30. The difference is 10 degrees. So each small space is 10 ÷ 5 = 2 °C. The liquid stands 3 small spaces above 20: 20 + 3 × 2 = 26 °C. Always find out first what one small space means.\n\nStep 3: Practise with the card. Move the ribbon; pupils read: 30, 24, 38, 12 °C. Then a pupil gives a number and another pupil sets it. Draw Figure 2 on the board. Pairs read the four thermometers. A shows 18 °C, B 34 °C, C 6 °C and D 42 °C. Ask: \"Which could be a hot afternoon in Sokoto?\" (D.) \"Which could be water in a fridge?\" (C.)\n\nStep 4: Measure well. Show the four rules, with the real thermometer if there is one.\n1. Hold it at the top, not at the bulb, because the hand would warm it.\n2. Put the bulb right into the water or keep it in the air in the shade.\n3. Wait until the liquid stands still.\n4. Read with the eye at the level of the liquid.\nMeasure the cool and the warm water. Write both and the difference, for example 38 °C − 24 °C = 14 °C.\n\nStep 5: The doctor's thermometer. It only shows from about 35 to 42 °C, because a body is never much colder or hotter. About 37 °C is healthy. 38 °C or more is fever, and the child needs help from an adult. Glass can break. Nobody shakes a thermometer near a table. Very old ones have silver mercury inside. It is poisonous. If one breaks, nobody touches the silver drops. All leave the room, and an adult deals with it.\n\nBoard summary:\nThe thermometer\nParts: bulb, liquid, narrow tube, scale\nWarm liquid needs more room and climbs. Cold liquid goes down.\nReading: 5 small spaces for 10 °C, so 1 space = 2 °C\nExample: 3 spaces above 20: 20 + 6 = 26 °C\nRules:\n1. Hold it at the top.\n2. Bulb into the water, or in the shade for air.\n3. Wait.\n4. Read with the eye at the level of the liquid.\nHealthy body: about 37 °C. Fever: 38 °C or more.\nNever touch a broken thermometer.",
+   "evaluation": "1. What is the lower end of a thermometer called?\n2. Why does the liquid climb when it gets warm?\n3. There are 5 spaces between 30 and 40. How much is one space?\n4. The liquid stands 4 of these spaces above 30. What is the temperature?\n5. Why do we not hold the thermometer at the bulb?\n6. Morning 22 °C, afternoon 35 °C. What is the difference?\nAnswers:\n1. The bulb\n2. Warm liquid needs more room\n3. 2 °C (10 ÷ 5)\n4. 38 °C (30 + 8)\n5. The warm hand would change the reading\n6. 13 °C",
+   "conclusion": "Play \"human thermometer\". The class crouches at 0 °C and stands with arms up at 50 °C. Call temperatures and situations: fridge, harmattan morning, noon in March. The class moves to the right height.",
+   "assignment": "1. Draw a thermometer from 0 to 50 °C with a small line for every 2 °C. Show 28 °C.\n2. Temperatures of a week: 29, 31, 30, 33, 32 °C. Which day was the warmest? Find the average.\n3. Write two reasons why a thermometer in the sun does not show the temperature of the air.\nAnswers:\n2. The fourth day; 29 + 31 + 30 + 33 + 32 = 155, 155 ÷ 5 = 31 °C\n3. The sun heats the glass and the liquid directly, so it shows too much; the frame or wall behind it is heated too.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Parts of a thermometer",
+     "alt": "A thermometer from 0 to 50 °C with bulb, liquid, narrow tube and scale. There are five small spaces for every 10 degrees. The liquid stands three small spaces above 20, at 26 °C."
+    },
+    {
+     "n": 2,
+     "title": "Four thermometers to read",
+     "alt": "Four thermometers with a scale from 0 to 50 °C in steps of 2 °C. A stands at 18, B at 34, C at 6 and D at 42."
+    }
+   ],
+   "care": "Read this first: Use no thermometer with silver mercury. If one breaks, take all pupils out, open the windows and do not sweep the drops. Let nobody put a school thermometer in the mouth."
+  },
+  {
+   "id": "p5-basic-technology-3-03",
+   "term": 3,
+   "week": 3,
+   "topic": "Heat and Temperature",
+   "subtopic": "How heat travels",
+   "minutes": 40,
+   "covers": [
+    "Heat and Temperature"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. name and explain three ways in which heat travels.\n2. sort examples into conduction, convection and radiation.\n3. tell good conductors of heat from bad ones.",
+   "materials": "A cup of hot water handled by the teacher only, a metal spoon, a wooden spoon, a plastic spoon, a little margarine or shea butter, three beans; a thin paper spiral on a thread, a candle for the teacher.",
+   "previous_knowledge": "Pupils know that heat goes from hot to cold and can read a thermometer.",
+   "introduction": "Whisper a message from pupil to pupil through a row, then let one pupil carry a second message on foot, then shout a third message across the room. Ask: \"In how many ways did my messages travel?\" Three. Heat has three ways too.",
+   "presentation": "Step 1: Hand to hand, conduction. Fix a bean with a little margarine at the top end of each spoon. Stand the spoons in the hot water. The bean on the metal spoon falls first. Heat goes through the spoon from part to part, although the spoon stays where it is. This is conduction. Metals are good conductors of heat. Wood, plastic, cloth and air are bad conductors. They are called insulators.\n\nStep 2: The carrier, convection. Warm water and warm air are lighter than cold and rise. Cold water or air sinks and takes the place. So the stuff itself moves and carries the heat. The teacher holds the paper spiral high above the small flame, at least 30 cm. It turns in the rising warm air. Put the flame out. That is why hot air leaves through openings high in a wall, and why the freezing part is at the top in many fridges.\n\nStep 3: The shout, radiation. Heat rays go through empty space without any carrier. So the heat of the sun reaches the earth. Hold your hand beside a hot pot, not touching: you feel its rays. Dark, dull things take in heat rays well. White and shiny things throw them back. \"Which shirt is cooler at noon, black or white?\" (White.)\n\nStep 4: All three at one pot. Draw Figure 1 on the board. Pupils point: the spoon handle gets hot (conduction), the water goes round (convection), the hand beside the fire feels warm (radiation).\n\nStep 5: Sort. Read examples; pupils show one finger for conduction, two for convection, three for radiation. A hot spoon in the soup (1). Drying pepper in the sun (3). Steam and smoke rise (2). An iron on a shirt (1). Warm face beside the bread oven (3). Warm air under a metal roof goes out through the gap at the top (2).\n\nBoard summary:\nHow heat travels\n1. Conduction: heat goes through a thing from part to part. Example: metal spoon in hot soup\n2. Convection: warm water or air rises and carries the heat. Example: water in a pot\n3. Radiation: heat rays go through space. Example: heat of the sun\nGood conductors: metals\nBad conductors (insulators): wood, plastic, cloth, air\nDark, dull things take in heat rays well.\nWhite and shiny things throw them back.\nPot handles are of wood or plastic, so that the hand is not burnt.",
+   "evaluation": "1. Name the three ways in which heat travels.\n2. How does the heat of the sun reach us?\n3. Which bean falls first: on the metal, the wooden or the plastic spoon? Why?\n4. What does warm air do: rise or sink?\n5. What is an insulator? Give an example.\n6. Why are fuel tanks often painted white or silver?\nAnswers:\n1. Conduction, convection, radiation\n2. By radiation\n3. On the metal spoon, because metal is a good conductor of heat\n4. It rises\n5. A bad conductor of heat, for example wood, plastic, cloth or air\n6. White and shiny things throw back heat rays, so the fuel stays cooler",
+   "conclusion": "Repeat the message game with the new names: a row passes \"conduction\", a runner carries \"convection\", a caller shouts \"radiation\". Each says one example.",
+   "assignment": "1. Draw a pot on a fire and show the three ways of heat with arrows of three kinds.\n2. Write two things at home that are good conductors of heat and two insulators.\n3. Why does a room with a metal roof get cooler when it has a ceiling?\nAnswers:\n3. The air between roof and ceiling is a bad conductor, and the ceiling stops the heat rays of the hot roof.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Three ways of heat at one pot",
+     "alt": "A pot of water on a fire. 1 conduction: heat goes up the handle of the spoon. 2 convection: warm water rises in the middle and sinks at the sides. 3 radiation: heat rays go from the fire to a hand."
+    }
+   ],
+   "care": "Read this first: You alone handle hot water and the candle. Hold the paper spiral at least 30 cm above the flame, keep water ready, and put the flame out before you go on."
+  },
+  {
+   "id": "p5-basic-technology-3-04",
+   "term": 3,
+   "week": 4,
+   "topic": "Heat and Temperature",
+   "subtopic": "Things grow when they get warm",
+   "minutes": 40,
+   "covers": [
+    "Heat and Temperature"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. state what happens to most things when they are heated and cooled.\n2. show expansion with water or air.\n3. explain gaps in bridges and loose wires.",
+   "materials": "A small clear bottle with coloured cool water, a transparent straw, clay or dough to close the neck, a bowl with warm water, a marker, a clean empty plastic bottle and a balloon; a jar with a tight metal lid.",
+   "previous_knowledge": "Pupils know that the liquid in a thermometer climbs when it is warm.",
+   "introduction": "Give a pupil the jar with the tight lid. It does not open. Ask for ideas without force. Hold the lid for a minute under warm water, dry it, and open it. Ask: \"What did the warm water do to the lid?\"",
+   "presentation": "Step 1: Two words. Most things get a little bigger when they get warm. We say they expand. When they get cold they get smaller. They contract. The metal lid expanded more than the glass and became loose. We hardly see it, because the change is small, but it is strong.\n\nStep 2: See a liquid expand. Fill the small bottle to the brim with coloured cool water. Put in the straw and close the neck round it tightly with clay. Mark the level in the straw. Stand the bottle in the warm water. Draw Figure 1 on the board. After some minutes the water climbs in the straw. Let pupils mark the new level. Now put the bottle into cool water. It goes down. \"Which instrument have we built?\" (A simple thermometer.)\n\nStep 3: See air expand. Pull a balloon over the neck of the empty plastic bottle. It hangs down. Hold the bottle in the warm water. The balloon stands up and fills a little, although nobody blew into it. Air expands much more than water, and water more than metal.\n\nStep 4: What builders and engineers do. Draw Figure 2 on the board. A long bridge is longer on a hot afternoon than on a cold night. So a small gap is left between its parts. Without the gap it would bend or break. Electricity wires hang a little loose. If they were tight at noon, they would tear in a cold night. Concrete floors get joints. Tins and bottles are not filled quite to the top.\n\nStep 5: Be careful. Boiling water poured into a cold thick glass can break it: the inside expands at once, the outside does not yet. A closed tin or spray can near a fire can burst, because the gas inside expands. So: never put closed cans or bottles into a fire. Pupils repeat the rule with the reason.\n\nBoard summary:\nThings grow when they get warm\nExpand: get bigger when warm\nContract: get smaller when cold\nAir expands more than water, and water more than metal.\nOur test: coloured water climbs in the straw when it is warm and goes down when it is cool. A thermometer works in this way.\nIn daily life:\n1. Bridges have gaps.\n2. Electricity wires hang a little loose.\n3. Concrete floors have joints.\n4. Bottles are not filled quite to the top.\nSafety: never put a closed can or bottle into a fire. It can burst.",
+   "evaluation": "1. What does expand mean?\n2. What happens to the water in the straw when the bottle stands in cool water?\n3. Which expands more, air or metal?\n4. Why do bridges have small gaps?\n5. Why do electricity wires hang a little loose?\n6. Why must a closed spray can never be put into a fire?\nAnswers:\n1. To get bigger (when warm)\n2. It goes down, because it contracts\n3. Air\n4. The bridge gets longer in the heat and needs room\n5. They contract in the cold and would tear if they were tight\n6. The gas in it expands and the can bursts",
+   "conclusion": "Pupils stand close together as parts of a bridge. \"Morning, cool!\" They stand still. \"Noon, hot!\" All spread their elbows. Without a gap they push each other; with a gap it works. Wipe the tables dry.",
+   "assignment": "1. Look for gaps or joints in a floor, a walkway or a bridge near you. Draw what you see.\n2. A metal gate is hard to open at noon and easy to open in the morning. Explain.\n3. Write \"expands\" or \"contracts\": hot air in a tyre, a wire at night, milk that is put into the fridge.\nAnswers:\n2. At noon the hot metal has expanded and touches the frame; in the cool morning it has contracted.\n3. Hot air in a tyre expands. The wire contracts. The milk contracts a little.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Warm water needs more room",
+     "alt": "A bottle with coloured water, a straw and a clay stopper, two times. Before, the water stands low in the straw. When the bottle stands in warm water, it has climbed to a new, higher mark."
+    },
+    {
+     "n": 2,
+     "title": "The gap in a bridge",
+     "alt": "A bridge with two parts on a support. In the cool night the gap between the parts is wide. On a hot afternoon the parts are longer and the gap is narrow."
+    }
+   ],
+   "care": "Read this first: Test the warm water yourself; it must not burn. Pour no hot water into cold glass and heat no closed can. A pupil who is allergic to rubber does not touch the balloon."
+  },
+  {
+   "id": "p5-basic-technology-3-05",
+   "term": 3,
+   "week": 5,
+   "topic": "Heat and Temperature",
+   "subtopic": "We build a food warmer",
+   "minutes": 40,
+   "covers": [
+    "Heat and Temperature"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. explain how insulating materials keep food warm or cold.\n2. build a simple food warmer.\n3. read a graph of falling temperature.",
+   "materials": "For each group: a carton or basket with lid, dry grass, old cloth, crumpled paper or rice husk, two equal small tins or jars with lids, a cloth; warm water poured by the teacher; a thermometer if there is one; paper, ruler.",
+   "previous_knowledge": "Pupils know conduction, convection, radiation and the word insulator.",
+   "introduction": "Ask: \"Father and Mother come home at eight, but the food is ready at five. We have no power for a second heating. How can the rice stay warm for three hours?\" Pupils tell what their families do: cloth round the pot, a cooler, a covered basket.",
+   "presentation": "Step 1: The enemies. Hot food loses heat in three ways: through the wall of the pot by conduction, by air that streams along it, and by heat rays. We must block all three. The best helper is air that cannot move. Dry grass, cloth, crumpled paper and foam are full of small pockets of air. Air is a bad conductor, and in small pockets it cannot stream.\n\nStep 2: Study the plan. Draw Figure 1 on the board. Outside is a basket or carton. Inside is a layer of dry grass or cloth, as thick as a hand, below, at the sides and on top. The pot stands in the middle and has a lid. A cloth or cushion covers everything.\n\nStep 3: Build. Each group puts a layer into the bottom of its carton, stands one tin in the middle, fills the sides and prepares the cover. The teacher pours the same amount of warm water into both tins of a group. One tin goes into the warmer, the other stands on the table. Close and wait at least twenty minutes, or open the tins at the end of the school day. The hot pot itself is only handled by an adult.\n\nStep 4: Read the graph. While you wait, draw Figure 2 on the board. It shows a test of another class with hot water of 80 °C. Ask: \"What was the temperature after 40 minutes in the open tin?\" (50 °C.) \"And in the warmer?\" (70 °C.) \"How many degrees did each lose in 60 minutes?\" Open: 80 − 42 = 38 °C. Warmer: 80 − 66 = 14 °C. Then open your own tins and compare by thermometer, or by touching the outside of both tins with the hand.\n\nStep 5: Warm and cold. Ask: \"Would the warmer melt ice more quickly?\" No. It lets heat pass slowly in both directions. So it keeps cold drinks cold too. The vacuum flask does the same with an empty space between two walls. For health: food that shall be kept for long must be really hot, above 60 °C, or cold in the fridge. Lukewarm food is a good place for germs.\n\nBoard summary:\nThe food warmer\nHot food loses heat by conduction, convection and radiation.\nInsulators with pockets of still air hold the heat back: dry grass, cloth, crumpled paper, foam.\nPlan: basket, thick layer on all sides, pot with lid in the middle, cover on top\nTest of a class (start 80 °C):\nafter 60 minutes open: 42 °C, lost 38 °C\nafter 60 minutes in the warmer: 66 °C, lost 14 °C\nThe warmer also keeps cold things cold, because heat passes slowly in both directions.\nFood that is kept must be hot (above 60 °C) or cold in a fridge.",
+   "evaluation": "1. Name three materials that hold heat back.\n2. Why is still air a good insulator?\n3. Where must the insulating layer lie?\n4. A tin cools from 80 °C to 42 °C. How many degrees did it lose?\n5. Why does a cooler keep ice cold?\n6. Why should food not stand lukewarm for a long time?\nAnswers:\n1. Any three: dry grass, cloth, crumpled paper, foam, rice husk\n2. It is a bad conductor of heat and does not carry heat away when it cannot move\n3. On all sides: below, at the sides and on top\n4. 38 °C\n5. Its walls let heat pass only slowly, so little heat gets in\n6. Germs grow quickly in lukewarm food",
+   "conclusion": "Each group reports the difference between its two tins. Which filling was the best? Pupils say one sentence to the parents: \"Your rice is warm because ...\" Pour the water on the plants.",
+   "assignment": "1. Test at home with cold water: wrap one bottle in cloth, leave one bare. Which one is cooler after two hours?\n2. Draw a cooler box cut open and label the wall, the ice and the air.\n3. A pot is at 90 °C at 1 o'clock and at 72 °C at 2 o'clock. How many degrees did it lose?\nAnswers:\n1. The wrapped bottle.\n3. 18 °C",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Plan of the food warmer",
+     "alt": "A basket cut open. A pot with lid stands in the middle. Dry grass lies below, at the sides and on top. A cloth or cushion covers everything."
+    },
+    {
+     "n": 2,
+     "title": "How two tins cool down",
+     "alt": "Graph of temperature against time. Both tins start at 80 °C. In the warmer: 75, 70 and 66 °C after 20, 40 and 60 minutes. Open tin: 62, 50 and 42 °C."
+    }
+   ],
+   "care": "Read this first: You alone pour the water. For the test by pupils warm water that does not burn is enough. The 80 °C in the graph are the values of another class."
+  },
+  {
+   "id": "p5-basic-technology-3-06",
+   "term": 3,
+   "week": 6,
+   "topic": "Basic Electricity",
+   "subtopic": "Where electricity comes from, what it does and how it can hurt",
+   "minutes": 40,
+   "covers": [
+    "Basic Electricity"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. name four sources of electricity.\n2. group appliances by the work that electricity does in them.\n3. spot electrical dangers and state the safe action.",
+   "materials": "A comb or plastic ruler, dry hair or cloth, tiny pieces of paper, a used closed battery, a plug that is not connected, drawings of appliances.",
+   "previous_knowledge": "Pupils know how electricity is made in power stations and that it can be changed into other forms.",
+   "introduction": "Rub a dry plastic comb quickly on dry cloth or hair and hold it over tiny pieces of paper. They jump up. Ask: \"What pulled them? Is it magic?\" No. Rubbing made a very small amount of electricity, which stays on the comb. (It works best in dry weather.)",
+   "presentation": "Step 1: Resting and flowing. The electricity on the comb rests. It is called static electricity. Lightning is the same thing in giant size. The electricity in our wires flows. We call it electric current. It works for us only when it can flow.\n\nStep 2: Sources. Write four with the class. Batteries and cells: small, safe to hold, for torch and radio. The mains: electricity from power stations that comes to the sockets. A generator of the school or home. Solar panels, often with a large battery for the night. Torch cells have 1.5 volts. The mains in Nigeria has about 230 volts. The volt tells how strongly electricity is pushed. The mains can kill.\n\nStep 3: What it does. Groups sort appliances into four fields: heat (iron, kettle), light (bulb), movement (fan, blender, pump), sound and pictures (radio, television). One pupil finds an appliance that belongs in two fields, such as a hair dryer: heat and movement.\n\nStep 4: Danger pictures. Draw Figure 1 on the board. Pupils tell what is wrong and what to do.\nA: many plugs in one socket. The wires get too hot and can start a fire. Use one plug for one socket.\nB: a cable with bare copper. Do not touch it. Tell an adult, who switches off first.\nC: a wet hand at a switch. Water lets electricity pass into the body. Dry the hands first.\nD: a kite near electricity wires. Never fly kites there and never climb poles.\n\nStep 5: If somebody is held by the current. This is for adults, but children must know it. Do not touch the person. Your body would get the shock too. Shout for help. An adult switches off at the main switch or pulls the plug. Then the person needs a doctor. Two pupils practise the call: \"Help! Switch off the electricity! Do not touch him!\"\n\nBoard summary:\nBasic electricity\nStatic electricity rests (rubbed comb). Current flows (wires).\nSources: cells and batteries, mains, generator, solar panel\nCell of a torch: 1.5 volts. Mains: about 230 volts, it can kill.\nElectricity gives heat, light, movement, sound and pictures.\nSafety:\n1. One plug for one socket.\n2. Do not touch bare wires. Tell an adult.\n3. Dry hands before you use a switch.\n4. No kites and no climbing near electricity wires.\n5. If somebody gets a shock: do not touch the person, shout for help, an adult switches off.",
+   "evaluation": "1. Name four sources of electricity.\n2. What is the difference between static electricity and current?\n3. Into which form does a fan change electricity?\n4. Why must too many plugs not be put in one socket?\n5. Your friend holds a wire and cannot let go. What do you do?\n6. How many volts has a torch cell?\nAnswers:\n1. Cells and batteries, mains, generator, solar panel\n2. Static electricity rests, current flows\n3. Moving energy (movement)\n4. The wires get too hot and can start a fire\n5. I do not touch my friend, I shout for help, and an adult switches off\n6. 1.5 volts",
+   "conclusion": "Pupils close their eyes. You say a sentence: \"I pull the plug by the cable.\" \"I dry my hands first.\" Pupils raise a hand for each wrong action. Discuss the ones on which they did not agree: a plug is held at the plug, never at the cable.",
+   "assignment": "1. List six appliances and write what electricity does in them.\n2. Make a danger sign for a place near you where wires or sockets are not safe, and tell an adult about it.\n3. Four torch cells are put in a row. How many volts do they have together?\nAnswers:\n3. 6 volts (4 × 1.5)",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Four dangers",
+     "alt": "A: a socket board with too many plugs smokes. B: a cable with bare copper wires. C: a wet hand near a switch. D: a kite in the electricity wires."
+    }
+   ],
+   "care": "Read this first: Use no live socket and no real bare cable, only the drawing and a plug that is not connected. Pupils never pull a person away from a wire; they shout for an adult. Tell them clearly to try out none of the dangers."
+  },
+  {
+   "id": "p5-basic-technology-3-07",
+   "term": 3,
+   "week": 7,
+   "topic": "Basic Electricity",
+   "subtopic": "The torch: a circuit in a tube",
+   "minutes": 40,
+   "covers": [
+    "Basic Electricity"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. name the parts of a torch.\n2. trace the way of the current through a torch.\n3. find the fault in a torch that does not shine.",
+   "materials": "A torch with two cells that can be opened, a piece of paper, fresh and used cells, for each group if possible: a cell of 1.5 V, a torch bulb, two pieces of insulated wire with bare ends, tape.",
+   "previous_knowledge": "Pupils know sources of electricity and that a current works for us only when it can flow.",
+   "introduction": "Take the torch out of your bag and press the switch. It does not shine (you have turned one cell the wrong way before). Say: \"It worked yesterday! Who can be my torch doctor?\" Write the guesses on the board: bulb, cells, switch, contact.",
+   "presentation": "Step 1: Open it. Unscrew the torch slowly and lay the parts in a row. Draw Figure 1 on the board. Parts: case, two cells, bulb, reflector (the shiny cup), glass, switch, metal strip, spring. Ask what each is for. The reflector sends the light forward. The glass keeps dust out. The spring presses the cells together.\n\nStep 2: The cell. Each cell has a small metal knob at one end, the plus pole (+), and a flat metal bottom, the minus pole (−). In the torch the plus of one cell touches the minus of the other. Then their volts add up: 1.5 + 1.5 = 3 volts. If one cell is turned round, they work against each other and the bulb stays dark. Let a pupil find my fault.\n\nStep 3: The way of the current. Follow it with the finger in the figure: from the plus pole through the bulb, along the metal strip, through the switch, to the spring and into the minus pole, and through the cells back to the start. The way is a closed ring. We call it a circuit. The switch is a small bridge in the ring. If it is open, the ring is broken and nothing flows. Show it: put a small piece of paper between the two cells. The torch is dark, because paper does not let current pass.\n\nStep 4: Do it. Groups light a bulb with one cell and two wires, without the case. Touch the side of the bulb's metal and the point at its bottom with the two wires. Which touches give light? Never join plus and minus directly with a wire. The wire and the cell get hot.\n\nStep 5: Fault finding. Write the order of the torch doctor. Are the cells the right way round? Are they empty? Try new ones. Are the contacts dirty or rusty? Clean them. Is the bulb loose or burnt out? Does the switch close? Always change one thing, then test. Take empty cells out of a torch, because they leak and spoil it. Never burn or open them.\n\nBoard summary:\nThe torch\nParts: case, cells, bulb, reflector, glass, switch, metal strip, spring\nPlus pole (+): metal knob. Minus pole (−): flat bottom.\nTwo cells in a row: 1.5 + 1.5 = 3 volts\nCircuit: plus pole, bulb, metal strip, switch, spring, minus pole, cells\nThe current flows only when the circuit is closed.\nThe switch opens and closes the circuit.\nIf it does not shine, check:\n1. cells the right way round\n2. cells empty\n3. contacts dirty\n4. bulb loose or burnt out\n5. switch\nTake empty cells out. Never burn or open them.",
+   "evaluation": "1. What is the reflector for?\n2. Which pole of a cell is at the metal knob?\n3. How many volts have three torch cells in a row?\n4. What does a switch do?\n5. Why does the torch stay dark when paper lies between the cells?\n6. Name three faults that make a torch dark.\nAnswers:\n1. It sends the light forward\n2. The plus pole\n3. 4.5 volts (3 × 1.5)\n4. It opens and closes the circuit\n5. Paper does not let current pass, so the circuit is broken\n6. Any three: cell the wrong way round, empty cells, dirty contacts, loose or burnt-out bulb, switch that does not close",
+   "conclusion": "Each group is given one card with a fault. It acts the torch doctor and the patient. The class names the remedy. Put the torch together again and let it shine on the word \"circuit\".",
+   "assignment": "1. Draw a torch cut open and mark the way of the current with arrows.\n2. Look at a remote control or toy at home. How many cells does it have, and how many volts together?\n3. Explain in two sentences why a torch with a loose bulb does not shine.\nAnswers:\n2. Number of cells × 1.5 volts, if they are common 1.5 V cells in a row.\n3. The bulb does not touch the contact, so the circuit is open. No current can flow.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "A torch cut open",
+     "alt": "Two cells in a row, plus to minus, press on the bulb. A metal strip with the switch leads from the bulb back to the spring at the other end. In front are reflector and glass."
+    }
+   ],
+   "care": "Read this first: Use only cells of 1.5 V, never a socket or a car battery. If a wire or cell gets hot, open the circuit at once. Collect used cells; do not burn them."
+  },
+  {
+   "id": "p5-basic-technology-3-08",
+   "term": 3,
+   "week": 8,
+   "topic": "Basic Electricity",
+   "subtopic": "Circuit signs and a circuit with two bulbs",
+   "minutes": 40,
+   "covers": [
+    "Basic Electricity"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. draw the signs for cell, switch, bulb and wire.\n2. read and draw a simple circuit diagram.\n3. compare two bulbs in one ring with two bulbs in two rings.",
+   "materials": "For groups if possible: two cells, two torch bulbs, wires, a paper clip, a piece of thick card with two drawing pins in it (prepared by the teacher) for a switch; else chalk and string for acting.",
+   "previous_knowledge": "Pupils know the parts of a torch and that a circuit must be closed.",
+   "introduction": "Draw a wonderful but slow picture of a torch bulb on the board, with glass, screw and shine. Stop half way. \"We need twenty bulbs for the plan of a school. Do we have the time?\" Ask how map makers solve this. (They use signs.)",
+   "presentation": "Step 1: Four signs. Draw Figure 1 on the board. The cell: one long thin line for plus and one short thick line for minus. The bulb: a circle with a cross. The switch: a small arm that is up when it is open and level when it is closed. The wire: a straight line with square corners. Pupils draw each sign three times. All over the world electricians understand them.\n\nStep 2: Make a switch. The teacher has pushed two drawing pins into thick card, about 3 cm apart, and covered the points with tape so that nobody is pricked. Bend the paper clip round one pin so that it can turn. When it touches the other pin, the switch is closed. Use it in a circuit with a cell and a bulb.\n\nStep 3: From picture to diagram. Draw a circuit with cell, open switch and bulb as a rectangle. Ask: \"Does the bulb shine?\" (No, the switch is open.) A pupil comes and changes one line so that it shines.\n\nStep 4: Two bulbs. Draw Figure 2 on the board. In circuit A both bulbs sit in one ring, one behind the other. This is called series. The current must go through both. They shine weakly. If one is taken out, the ring is broken and the other goes dark too. In circuit B each bulb has its own way to the cell. This is called parallel. Both shine brightly. If one is taken out, the other still shines. Let groups test it, or act it: pupils walk along a string circuit as current, and a \"bulb\" sits down.\n\nStep 5: Decide. \"Which way are the lamps in our homes joined?\" (Parallel.) How do we know? If the kitchen lamp burns out, the bedroom lamp still works. Some chains of small party lamps are in series: if one lamp fails, the whole chain may be dark. All our tests use cells of 1.5 volts. Nobody tries this with a socket.\n\nBoard summary:\nCircuit signs\ncell: long thin line (+), short thick line (−)\nbulb: circle with a cross\nswitch: open arm or closed arm\nwire: straight line\nSeries: all bulbs in one ring\nthey shine weakly; if one fails, all go dark\nParallel: each bulb has its own way to the cell\nthey shine brightly; if one fails, the others still shine\nThe lamps in houses are joined in parallel.\nWe test only with cells, never with a socket.\n(Draw circuits A and B.)",
+   "evaluation": "1. Draw the sign for a bulb and the sign for a cell.\n2. Which line in the sign of a cell stands for plus?\n3. What are bulbs called that sit one behind the other in one ring?\n4. In a parallel circuit one of two bulbs burns out. What does the other do?\n5. Why are the lamps in a house joined in parallel?\n6. The switch in a diagram is open. Does current flow?\nAnswers:\n1. Bulb: circle with a cross. Cell: one long thin line and one short thick line side by side.\n2. The long thin line\n3. Series\n4. It goes on shining\n5. So that the others still work when one fails, and each can be switched by itself\n6. No, the circuit is broken",
+   "conclusion": "Show a sign with your arms or on a card; pupils call its name. Then ask three pupils to finish the sentence: \"I would join the lamps of our school in ... because ...\"",
+   "assignment": "1. Draw the diagram of a circuit with two cells, a closed switch and one bulb.\n2. Draw two bulbs in parallel. Mark a place for a switch that turns off only one of them.\n3. Count at home how many lamps can be switched one by one. What does this tell you about the circuit?\nAnswers:\n2. The switch must stand in the branch of that bulb, not in the wire that both share.\n3. They are joined in parallel.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Circuit signs",
+     "alt": "The signs for a cell (short thick line minus, long thin line plus), a bulb (circle with a cross), an open switch, a closed switch and a wire."
+    },
+    {
+     "n": 2,
+     "title": "Two bulbs in two kinds of circuits",
+     "alt": "A: two bulbs one behind the other in one ring with a cell. B: two bulbs in two separate branches, each joined to the same cell."
+    }
+   ],
+   "care": "Read this first: Use only cells of 1.5 V, never a socket or a car battery. Cover the points of the drawing pins with tape, and count pins and clips at the end."
+  },
+  {
+   "id": "p5-basic-technology-3-09",
+   "term": 3,
+   "week": 9,
+   "topic": "Magnetism",
+   "subtopic": "Poles, strength and direction of a magnet",
+   "minutes": 40,
+   "covers": [
+    "Magnetism"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. find the poles of a magnet with pins or clips.\n2. test whether the force of a magnet passes through materials.\n3. use a hanging magnet to find north and south.",
+   "materials": "A bar magnet for the teacher and, if possible, small magnets from old loudspeakers for groups; paper clips or small nails, thread, paper, card, a thin wooden ruler, a cup of water, a piece of foil.",
+   "previous_knowledge": "Pupils sorted metals with a magnet in first term and learnt in Primary 4 Basic Science that equal poles push and unequal poles pull each other.",
+   "introduction": "Drop a paper clip into a cup of water. Say: \"I will take it out without wet fingers and without pouring out the water.\" Let pupils suggest ways. Then pull it up along the outside of the cup with the magnet.",
+   "presentation": "Step 1: What it pulls. Remind pupils: magnets pull iron and steel, and also nickel and cobalt. They do not pull wood, plastic, aluminium or copper. Let one pupil test five things as a quick check.\n\nStep 2: Where is it strong? Lay the bar magnet into a heap of clips and lift it. Draw Figure 1 on the board. Most clips hang at the two ends, hardly any in the middle. The ends are called poles, the north pole (N) and the south pole (S). Each magnet has two poles. If you break a magnet, each piece has two poles again.\n\nStep 3: Through materials. Ask: \"Does the force go through paper?\" Put paper between the magnet and a clip: the clip holds. Try card, the thin ruler, foil and your water cup. The force goes through all of them. Then count: how many sheets of paper can lie between until the clip falls? Groups put in five sheets each time and write the number. The thicker the layer, the weaker the pull.\n\nStep 4: Compare two magnets. How can we find out which magnet is stronger? Collect ideas. A fair way: hang clips on the pole, one below the other, and count the longest chain. Example: magnet X holds 4 clips, magnet Y holds 7. Y is stronger. The large magnet is not always the strong one.\n\nStep 5: The guide. Hang the bar magnet by a thread tied round its middle, far from iron things. Let it swing until it rests. Draw Figure 2 on the board. One end points to the north: this is the north pole. The other end points to the south. Turn it and let go: it comes back. Explain that the earth itself acts like a giant magnet. The needle of a compass is a small, light magnet. With a compass sailors, pilots and hunters find their way at night and in fog. Check with the sun: it rises in the east.\n\nBoard summary:\nMagnetism\nMagnets pull iron, steel, nickel and cobalt.\nThe force is strongest at the two ends, the poles: north pole (N) and south pole (S).\nA broken magnet has two poles in each piece.\nThe force goes through paper, card, wood, water and foil. A thicker layer makes it weaker.\nStronger magnet: holds the longer chain of clips\nA hanging magnet turns until it points north and south, because the earth is like a giant magnet.\nCompass: a small magnet needle that shows north",
+   "evaluation": "1. Where is a bar magnet strongest?\n2. Which of these does a magnet pull: copper wire, steel pin, aluminium foil?\n3. A bar magnet breaks in the middle. How many poles has each piece?\n4. Magnet X holds 4 clips in a chain, magnet Y holds 7. Which is stronger?\n5. To which directions does a hanging bar magnet point?\n6. What is inside a compass?\nAnswers:\n1. At its two ends, the poles\n2. The steel pin\n3. Two, a north pole and a south pole\n4. Y\n5. North and south\n6. A small magnet needle that can turn",
+   "conclusion": "Pupils turn on the spot and stop when they face north, as the magnet shows it. Then they point to south, east and west. Count the clips back into the box.",
+   "assignment": "1. Write how you would find a needle that has fallen into sand.\n2. Draw a bar magnet with clips and show where most of them hang.\n3. Musa stands facing north. What is behind him, on his right and on his left?\nAnswers:\n1. Move a magnet slowly through or over the sand; the steel needle is pulled to it.\n3. Behind him south, on his right east, on his left west.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Where the magnet is strong",
+     "alt": "A bar magnet with the poles N and S. Long chains of paper clips hang at both ends, hardly any clips hang near the middle."
+    },
+    {
+     "n": 2,
+     "title": "A hanging magnet shows north",
+     "alt": "A bar magnet hangs by a thread round its middle. Its N end points to the north, its S end to the south."
+    }
+   ]
+  },
+  {
+   "id": "p5-basic-technology-3-10",
+   "term": 3,
+   "week": 10,
+   "topic": "Magnetism",
+   "subtopic": "Using and making magnets",
+   "minutes": 40,
+   "covers": [
+    "Magnetism"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. name six uses of magnets.\n2. make a magnet by stroking a needle or nail.\n3. explain an electromagnet in simple words.",
+   "materials": "A strong magnet, large blunt needles or steel nails, paper clips; for the teacher an iron nail about 8 cm long, 1 m of thin insulated copper wire with bare ends, one 1.5 V cell; a fridge magnet or a magnet from a bag clasp.",
+   "previous_knowledge": "Pupils know the poles of a magnet and how to compare the strength of magnets.",
+   "introduction": "Ask: \"How many magnets do you have at home?\" Most will say none. Read hints: \"It closes the fridge door. It sits in the loudspeaker of the radio and of the phone. It turns the fan. It closes some handbags.\" Ask again. The number grows.",
+   "presentation": "Step 1: Magnets at work. Collect uses with the class. Holding: fridge door, bag clasp, notes on a metal board. Sorting: large magnets pull steel out of scrap. Finding the way: compass. Sound: loudspeakers. Movement: electric motors in fans, pumps and blenders. Generators in power stations need magnets too. So without magnets there would be hardly any electricity in our homes.\n\nStep 2: Make one by stroking. Draw Figure 1 on the board. Test the needle first: it does not pull a clip. Now stroke it with one pole of the magnet from one end to the other. Lift the magnet high at the end and go back through the air. Always the same pole, always the same direction, about forty times. Test again: it pulls a small clip. Pairs do it with nails or blunt needles, points away from faces. Rubbing to and fro does not work well, because the way back spoils the work.\n\nStep 3: A magnet that can be switched off. This is the teacher's test. Draw Figure 2 on the board. Wind the insulated wire closely round the iron nail, about forty turns, all in one direction. Join the ends to the cell. The nail pulls clips. Take one end away: the clips fall. Such a magnet is an electromagnet. More turns make it stronger. Join it only for some seconds, because wire and cell get warm.\n\nStep 4: Why is that useful? Ask: \"How does a crane in a scrap yard let the iron fall again?\" The driver switches the current off. A usual magnet, called a permanent magnet, cannot do that. Electric bells and some door locks work with electromagnets.\n\nStep 5: Take care of magnets. They lose strength when they fall, when they are hammered and when they get very hot. Keep them away from phones, bank cards and watches. Very small strong magnets must never be put in the mouth. If somebody swallows one, he or she must go to hospital at once.\n\nBoard summary:\nUsing and making magnets\nUses: fridge door, bag clasp, compass, loudspeaker, electric motor, generator, sorting scrap\nMaking a magnet: stroke a steel needle with one pole, always in the same direction, about 40 times\nElectromagnet: insulated wire round an iron nail, joined to a cell\ncurrent on: magnet; current off: no magnet\nMore turns make it stronger.\nPermanent magnet: a magnet that keeps its force\nCare: do not drop, hammer or heat magnets. Keep them away from phones and bank cards.\nNever put a magnet in the mouth.",
+   "evaluation": "1. Name three uses of magnets.\n2. How must the strokes go when you make a magnet?\n3. What is an electromagnet?\n4. What happens to the clips when the current is switched off?\n5. How can an electromagnet be made stronger?\n6. What must be done when a child has swallowed a magnet?\nAnswers:\n1. Any three: fridge door, bag clasp, compass, loudspeaker, motor, generator, sorting scrap\n2. Always with the same pole and in the same direction, back through the air\n3. Wire wound round an iron nail, which is a magnet while current flows\n4. They fall down\n5. By more turns of wire\n6. The child must go to hospital at once",
+   "conclusion": "Pupils test how many clips their own magnets hold and write the best result on the board. End the year with a round: \"The thing I built this year and am proud of is ...\"",
+   "assignment": "1. Look for five magnets at home or in the street. Write where they are and what they do.\n2. Which kind of magnet would you use for a crane in a scrap yard, and why?\n3. Write four rules for the care of magnets on a small card.\nAnswers:\n2. An electromagnet, because it can be switched off to let the iron fall.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Making a magnet by stroking",
+     "alt": "The N pole of a magnet strokes a steel needle from one end to the other. A broken arrow shows the way back high through the air."
+    },
+    {
+     "n": 2,
+     "title": "An electromagnet",
+     "alt": "Insulated wire is wound round an iron nail and joined to both ends of a cell. Paper clips hang at the point of the nail."
+    }
+   ],
+   "care": "Read this first: The electromagnet is your test; join the wire for some seconds only. Count small magnets before and after the lesson. If one may have been swallowed, the pupil goes to hospital at once."
+  }
+ ]
+}
