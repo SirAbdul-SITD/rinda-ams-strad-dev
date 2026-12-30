@@ -555,6 +555,8 @@ if (!function_exists('lib_ui_post')) {
 .lib-note section{margin-top:1.5rem}.lib-note h3{margin:0 0 .5rem;font-size:1.0625rem;line-height:1.4}.lib-note section p{margin:0 0 .5rem;line-height:1.6;overflow-wrap:anywhere}
 .lib-note .lib-step{margin-top:.875rem}.lib-note .lib-li{display:flex;gap:.5rem}.lib-li>span:first-child{flex:0 0 1.5rem}.lib-li>span:last-child{flex:1 1 0;min-width:0}
 .lib-board{margin:1rem 0;padding:1rem 1.25rem .625rem;border:1px solid var(--border-2);border-radius:var(--r-lg);background:var(--surface-2)}.lib-board h4{margin:0 0 .5rem;font-size:1rem}
+/* a line that begins in Arabic runs from the right, every other line from the left */
+.lib-note h2,.lib-note section p,.lib-note .lib-li>span,.lib-note figcaption{unicode-bidi:plaintext;text-align:start}
 .lib-foot{margin:1.5rem 0 0;padding-top:.75rem;border-top:1px solid var(--border);color:var(--text-2);font-size:.875rem}
 .lib-near{display:flex;justify-content:space-between;gap:.5rem;max-width:780px;margin-bottom:1.5rem}
 .lib-win{width:min(28rem,calc(100vw - 2rem));padding:1.5rem;border:1px solid var(--border);border-radius:var(--r-xl);background:var(--surface);color:var(--text)}.lib-win::backdrop{background:var(--scrim,rgba(10,12,16,.5))}
