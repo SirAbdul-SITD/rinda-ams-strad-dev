@@ -9,10 +9,15 @@ SEQ,APX,SUR,LOG,QUA,FRA,SIM,INE,LGC,BEA,PRO,CHO,GRA,CON,PRB,CEN,DIS,HIS,CUM=[[o]
 B='By the end of the lesson, students should be able to:\n'
 K='s2-maths-2025-'
 # ---------- kept
-for o,t,w,c in [('1-04',1,1,SEQ),('1-05',1,2,SEQ),('1-06',1,3,SEQ),('1-07',1,4,SEQ),('1-03',1,5,APX),('1-08',1,10,QUA),('1-09',1,11,QUA),
+for o,t,w,c in [('1-04',1,1,SEQ),('1-05',1,2,SEQ),('1-06',1,3,SEQ),('1-07',1,4,SEQ),('1-03',1,5,APX),('1-08',1,10,QUA),
   ('2-05',2,1,FRA),('2-06',2,2,FRA),('1-10',2,3,SIM),('2-01',2,4,SIM),('2-02',2,5,GRA),('2-03',2,6,INE),('2-04',2,7,INE),('2-08',2,11,CHO),
   ('2-09',3,1,CHO),('2-10',3,2,CHO),('3-01',3,3,CHO),('3-05',3,6,CEN+HIS),('3-06',3,7,CEN+HIS),('3-07',3,8,CUM),('3-08',3,9,DIS),('3-09',3,10,PRB),('3-10',3,11,PRB)]:
     Y.keep('s2-maths-'+o,t,w,c)
+
+Y.adapt('s2-maths-1-09',1,11,QUA,{ # SS 1 uses 168 and 84: other numbers here
+ 'presentation':[('the product of two consecutive even numbers is 168. Find them.','the product of two consecutive odd numbers is 195. Find them.'),('n(n + 2) = 168','n(n + 2) = 195'),('n² + 2n − 168 = 0\n(n + 14)(n − 12) = 0\nn = 12 or n = −14\nHere both roots are possible: 12 and 14, or −14 and −12.','n² + 2n − 195 = 0\n(n + 15)(n − 13) = 0\nn = 13 or n = −15\nHere both roots are possible: 13 and 15, or −15 and −13.')],
+ 'evaluation':[('Its area is 84 cm².','Its area is 104 cm².'),('w² + 5w − 84 = 0, w = 7: 12 cm and 7 cm','w² + 5w − 104 = 0, w = 8: 13 cm and 8 cm')]})
+assert 13*15==195 and 8*13==104 and (-15)**2+2*(-15)-195==0
 
 # ---------- 1-06 surds 1
 Y.new(1,6,SUR,dict(topic='Surds',subtopic='Rational and irrational numbers; rules, simplest form, adding and multiplying',minutes=80,

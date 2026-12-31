@@ -48,7 +48,7 @@ def check(Y):
             for m in re.finditer(r'(?<![\d+−×/=] )(?<![\d/])(₦?\d+(?: (?:kg|cm|m|L))?(?: [+−×] ₦?\d+(?: (?:kg|cm|m|L))?(?!/))+) = (₦?\d+(?: (?:kg|cm|m|L)\b)?)(?! [+−×])',v):
                 c+=1
                 if ev(m[1])!=ev(m[2]):print('  !! SUM',i,k,m[0])
-        for b in(' the own',' an own','—','–'):
+        for b in(' the own ',' an own ','—','–'):
             for k,v in n.items():
                 if isinstance(v,str) and b in v:print('  !!',i,k,b)
     print(c,'sums right')

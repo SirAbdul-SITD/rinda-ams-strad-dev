@@ -143,7 +143,7 @@ Answers:
 # 3-08 songs and poems
 Y.adapt(b+'3-04',3,8,[SONG,LIT],{'subtopic':'Rhyme, beat and pictures made with words',
  'objectives':[('3. recite a short poem with a good beat and with actions\n4. write two lines that rhyme','3. recite a short poem and sing a short song with a good beat\n4. tell what a simile and a personification are and give an example of each')],
- 'presentation':[cut('3-04','presentation','Step 5: Recite with actions.','Board summary:','''Step 5: Pictures made with words. A poet paints with words. Such pictures are called figures of speech. Learn two of them.
+ 'presentation':[cut('3-04','presentation','Step 5: Recite with actions.','Board summary:','''Step 5: Pictures made with words. A poet paints with words. Such pictures are called figures of speech.
 Simile: we say that one thing is like another. We use like or as. "The kite is like a bird." "Her hands were as cold as ice."
 Personification: we speak of a thing or an animal as if it were a person. Ask, "What does the kite want in the second verse?" (It wants to fly and to play with the birds.) "Can paper want something?" (No, but in the poem the kite is alive like a child.)
 Pupils finish: "The moon is like ____." "The wind ____ at my window." (Example: The moon is like a white plate. The wind knocks at my window.)

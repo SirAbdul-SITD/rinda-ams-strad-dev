@@ -55,7 +55,7 @@ E: 11 + 14 = ___|25
 20 + 10 = ___|30
 There are 13 boys and 12 girls on the field. How many children are there?|13 + 12 = 25, so 25 children
 Where do we begin, with the tens or with the units?|With the units
-C: Play "Human sum". Two pupils with bundles and three pupils with loose sticks stand in front. Two more bundles and one loose stick join them. The class says the sum: 23 + 21 = 44. "That is even more than 40, and we can do it!"
+C: Play "Human sum". Two pupils with bundles and three pupils with loose sticks stand in front. One more bundle and one loose stick join them. The class says the sum: 23 + 11 = 34. "And we did not open one bundle!"
 A: 10 + 15 = ___|25
 23 + 14 = ___|37
 32 + 5 = ___|37

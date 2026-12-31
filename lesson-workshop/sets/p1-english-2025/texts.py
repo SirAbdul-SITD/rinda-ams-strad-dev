@@ -60,7 +60,7 @@ The drum goes boom.
 S: Question and answer. Ask, "What says moo?" Help pupils to the whole sentence: "The cow says moo." Ask, "What goes tick-tock?" "The clock goes tick-tock." Then pupils ask each other in pairs.
 S: A small rhyme. Say it two times with a steady beat. Then pupils say it line by line and do the actions.
 "The cow says moo, the hen says cluck,
-A big old bus goes chug, chug, chug!
+Beep, beep, beep goes the big old truck!
 The clock goes tick, the clock goes tock,
 And on the door we knock, knock, knock!"
 S: What does the sound tell me? Some sounds tell us to do something. "The school bell goes ding-dong. What do we do?" (We go to the line or to class.) "A car goes beep, beep! What do we do?" (We stop and stay away from the road.) "Somebody goes knock-knock at home. What do we do?" (We call a grown-up. A child does not open the door alone.)
@@ -93,7 +93,7 @@ S: Four shapes. Draw the four shapes of Figure 2 one by one on the board, very b
 The plate is a circle. It is round.
 The window is a square.
 The door is a rectangle.
-The flag is a triangle.
+This flag is a triangle.
 S: Shape walk. Pupils walk round the room with a partner. Call, "Find a circle!" They put a hand near it, do not pull it, and say, "It is a circle." Go on with square, rectangle and triangle. Look for the lid of a pot, a clock, a book, the board, a slice of watermelon, a road sign.
 S: Tell me more. Hold up a red cup. "It is a cup." (Yes, but which cup?) "It is a red cup." (Better!) "It is a small red cup." Now everybody can find it. Pupils say it after you with other things: "a big blue bag", "a long green leaf", "a small black stone". The word for the size comes first, then the colour, then the name.
 S: The lost-and-found shop. Put eight things on a table. A customer says, "I have lost my ... It is big. It is yellow. It is round." The shopkeeper finds it and asks, "Is this your ...?" Change the shopkeeper after three customers.
@@ -170,7 +170,7 @@ p-l-u-s: plus, the sign + in our sums
 l-a-m-p: lamp
 t-e-n-t: tent, a small house of cloth
 For the teacher: some pupils put a small sound between the two ("firog"), or lose the last one ("lam"). Say the word slowly and tap the sounds. Do not laugh.
-S: Read and do. Write these words. Pupils read them and act: clap, jump, stand, swim, drink, stop, spin. At "stop" all stand still. Then ask, "Where do you hear two sounds side by side, at the front or at the end?" (The word "stand" has them in both places.)
+S: Read and do. Write these words. Pupils read them and act: clap, jump, stand, swim, drink, stop, spin. At "stop" all stand still. Then ask, "Where do you hear two sounds side by side, at the front or at the end?" (The words "stand" and "drink" have them in both places.)
 S: Read the text. Read it to the class, then together, then in rows.
 "Sam has a lamp in his tent.
 A frog jumps in. Plop!

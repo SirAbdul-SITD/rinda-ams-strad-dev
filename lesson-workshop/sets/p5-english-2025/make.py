@@ -171,7 +171,7 @@ Step 4: The future. Actions that are still to come have three forms.
 will + base form, for a promise or something that we expect: I will help you. It will be hot in March.
 am, is, are + going to + base form, for a plan: We are going to paint the fence on Saturday.
 will be + verb + -ing, for an action that will be going on at a time in the future: At ten tomorrow we shall be writing a test. This time next week I will be travelling to Yola.
-After will comes the base form or be, never "will goes" or "will be go".
+After will comes the base form or be, never "will goes" or "will be go". After I and we, shall is also right: we shall write.
 
 Step 5: The table. Draw Figure 2 with empty boxes and fill it with the class. Then groups do the same with "fry" and "she". (she fries, she is frying; she fried, she was frying; she will fry, she will be frying)
 
@@ -230,7 +230,7 @@ Time, when? The results came yesterday. We shall eat soon.
 Place, where? The hens are sleeping outside. I looked everywhere.
 Frequency, how often? Danjuma sometimes sings. He never shouts.
 Degree, how much? The tea is too sweet. The bucket is almost full.
-Each row makes one new sentence for each kind.
+Each row of pupils takes one kind and makes a new sentence for it.
 
 Step 3: Where does it stand? Many adverbs stand at the end: "He closed the lid carefully." But adverbs of frequency stand before the main verb: "Zainab often helps me." "I have never seen snow." After am, is, are, was and were they come behind: "Peter is always hungry."
 Pupils put the word in: (usually) We eat at two. (We usually eat at two.) (never) The tap is dry. (The tap is never dry.)
@@ -587,7 +587,7 @@ Step 4: The register of social media. These are services on phones and computers
 profile: the page that tells who somebody is; post: what somebody shares
 caption: the words with a picture; comment: an answer that others can read
 follower: a person who sees all that somebody shares; to share: to send it on
-offline: not connected; online: connected
+offline: not connected; online: connected; to upload: to put a picture or text online
 Say, "Many of these services are not open to children under 13. Even with the phone of an adult we keep three rules: ask a parent first; never share address, school, phone number or password; tell an adult at once if a message frightens us or asks for a secret."
 
 Step 5: Sorting. Give out the 18 cards: niece, spouse, ancestor, guardian, sibling, in-laws; whistle, coach, draw, spectator, relay, trophy; caption, follower, profile, comment, password, upload. Pupils read and put them under the right heading. Then find the stranger: "referee, opponent, caption, substitute". (caption)
@@ -617,7 +617,7 @@ Answers:
 3. A game in which both sides have the same score.
 4. Social media.
 5. umpire
-6. Example: The spectators cheered when the runner fell and got up again.
+6. Example: The spectators cheered when the runner got up again after a fall.
 7. Any two: address, school, phone number, password.''',
 'conclusion':'Say one word; pupils stand up for sports, fold their arms for family and tap the desk like a keyboard for social media: coach, niece, comment, trophy, spouse, follower. Ask each row for one safety rule.',
 'assignment':'''1. Sort: opponent, grandchild, profile, relay, upload, stepbrother.
@@ -638,7 +638,7 @@ Y.new(3,8,['Registers'],{'topic':'Registers II','subtopic':'Words of the court a
 'materials':'Figure 1 on the board, two short texts on the board, ten small sheets of paper as play shares.',
 'previous_knowledge':'Pupils know what a register is and have learnt words about banking.',
 'introduction':'''Read slowly: "All rise! The court is in session." Let the whole class stand up, then sit. Ask, "Who has just come in?" (the judge) "Why do people stand up?" (to show respect for the law) Then hold up a play share: "And who would like to own a small piece of a bakery?"''',
-'presentation':'''Step 1: In the courtroom. Draw Figure 1, a room seen from above. Point to each place and let pupils read.
+'presentation':'''Step 1: In the courtroom. Draw Figure 1, a room seen from above. Real rooms can differ. Point to each place and let pupils read.
 judge: the person who leads the court and decides
 registrar: the officer who calls the cases and keeps the papers
 lawyer: a person who knows the law and speaks for one side
@@ -763,7 +763,7 @@ Answers:
 2. It is shorter and gives only the main points.
 3. So that we use our own words and do not copy.
 4. Example: The market woman was very tired when she got to her house.
-5. Not quite, because "only" is lost. Better: "No more than two pupils were not there."
+5. Not quite, because "only" is lost. Better: "Just two pupils were missing."
 6. 1998 (and bridge)''',
 'conclusion':'Say a proverb: "Many hands make light work." Pupils tell it in their own words. (If many people help, the work is easy.) Let pupils bring a proverb of their language and say in English what it means. That is also a paraphrase.',
 'assignment':'''1. Paraphrase: (a) My uncle purchased a used bicycle. (b) The path was so narrow that we walked one behind the other. (c) Although he was ill, he completed his work.
@@ -774,6 +774,10 @@ Answers:
 2. (b)'''})
 
 Y.keep('p5-english-3-02',3,10,['Letters of congratulation and sympathy'])
-Y.adapt('p5-english-3-07',3,11,['Debates'],{'previous_knowledge':'Pupils know polite phrases for the telephone and can join ideas with because, although and so.'})
+Y.adapt('p5-english-3-07',3,11,['Debates'],{'previous_knowledge':'Pupils know polite phrases for the telephone and can join ideas with because, although and so.',
+ 'presentation':[('The chairman opens the debate, calls the speakers and keeps order. A girl can be the chairman too; some people say chairperson.','The chairman (or chairperson) opens the debate, calls the speakers and keeps order.'),
+  ('Tell pupils that a debater may have to speak for a side that he or she does not agree with in private. That is good practice.','A debater may have to speak for a side that he or she does not agree with.'),
+  ('The rest listen and write down one good point','The rest write down one good point'),
+  ('While they count, listeners read the good points that they noted.','Meanwhile listeners read the good points they noted.')]})
 Y.save()
 exec(open('/work/ln/tmp/p5-english-2025/figs.py').read())

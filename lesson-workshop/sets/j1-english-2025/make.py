@@ -162,7 +162,7 @@ Answers:
 5. Although it rained, we played the match. (Or: It rained but we played the match.)
 6. A word or short sound that shows a sudden feeling: Ouch!
 7. Hurray! We have won the cup. (Also accept an exclamation mark at the end.)""",
-'conclusion':[('add conjunction and preposition, and let the class give one example of each.','add conjunction, preposition and interjection, and let the class give one example of each. With the pronoun, they have now met all eight.')],
+'conclusion':[('add conjunction and preposition, and let the class give one example of each.','add conjunction, preposition and interjection, and let the class give one example of each. Together with the pronoun, that makes all eight parts of speech.')],
 'assignment':[('3. Write five sentences that tell where things are in your classroom. Underline each preposition.','3. Write five sentences that tell where things are in your classroom. Underline each preposition.\n4. Add a fitting interjection and punctuate: (a) ____ I have found my ring (b) ____ my finger is bleeding (c) ____ the exam is over'),
 ('(c) at (d) on','(c) at (d) on\n4. Examples: (a) Hurray! I have found my ring. (b) Ouch! My finger is bleeding. (c) Phew! The exam is over.')]})
 Y.new(2,8,[CV],{'topic':'Conversation on Various Issues: Money and Safety','subtopic':'Taking turns, giving reasons and using the right register','minutes':40,
@@ -239,7 +239,7 @@ Y.new(2,9,[LQ],{'topic':'Literal, Inferential and Critical Questions','subtopic'
 4. answer a critical question with an opinion and a reason""",
 'materials':'The passage below on the board or on a cardboard sheet, Figure 1.',
 'previous_knowledge':'Students can find exact facts in a passage and answer in full sentences.',
-'introduction':"""Walk in, put a wet umbrella (or a wet cloth) on the table, wipe your face and say nothing. Ask three questions: "What did I put on the table?" "What is the weather like outside?" "Was it wise of me to put a wet thing on the books?" Point out that the eyes answered the first, the brain answered the second and their own judgement answered the third.""",
+'introduction':"""Walk in, put a wet umbrella (or a wet cloth) on a pile of old exercise books, wipe your face and say nothing. Ask three questions: "What did I put on the books?" "What is the weather like outside?" "Was it wise of me to put a wet thing on the books?" Point out that the eyes answered the first, the brain answered the second and their own judgement answered the third.""",
 'presentation':"""Step 1: Three kinds of questions. Draw Figure 1.
 Literal: the answer stands on the lines. We can point to it. "What was the name of the boy?"
 Inferential: the answer stands between the lines. The writer gives clues and we work it out. "How did the boy feel?"
@@ -573,7 +573,7 @@ for t,f in(('The leader','lblue'),('(of the dancers)','lgrey'),('wears','lblue')
     if t=='wears':b=x+w/2
     if t[0]=='(':c=x+w/2
     x+=w+6
-F.curvearrow([(a,66),((a+b)/2,30),(b,66)]);F.text((a+b)/2,24,'one leader: wears',bold=True)
+F.curvearrow([(a,66),((a+b)/2,30),(b,66)]);F.text((a+b)/2,10,'one leader: wears',bold=True)
 F.text(a,122,'true subject');F.text(b,122,'verb');F.text(c,142,'cover this part')
 S.add(I+'2-01',1,F,'Which word does the verb listen to?','The sentence The leader (of the dancers) wears a red cap. An arrow goes from the true subject, The leader, over the words in brackets to the verb wears.')
 F=Figure()

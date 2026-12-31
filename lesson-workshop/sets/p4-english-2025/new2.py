@@ -96,7 +96,7 @@ Drill the last part of "stomach ache": we say "ake". The ch in "stomach" is a k 
 Step 4: Read a report. Pupils read it silently, then aloud.
 "On Friday our school had its sports day. The blue team and the green team ran a relay. Amara was the captain of the green team. In the last race she fell and got a wound on her knee. The referee blew his whistle.
 Nurse Halima came at once. She washed the wound with clean water and put a bandage on it. 'You are not a weak girl,' she said, 'but today you are my patient. You must rest.'
-The match of the boys ended 2-2. It was a draw. In the evening Amara got a medal, because her team had won three races."
+The boys' match ended 2-2. It was a draw. In the evening Amara got a medal, because her team had won three races."
 
 Step 5: Talk about it. "Who was the patient?" (Amara) "What did the nurse use?" (clean water and a bandage) "How do we know that the match had no winner?" (It ended 2-2. It was a draw.) Pupils come out, point to one word in the report and put it under Sports or Health.
 
@@ -208,7 +208,7 @@ N[2,11]=(['Homophones and homographs'],{
 'presentation':'''Step 1: Homophones. Homophones are words that sound the same but have different spellings and different meanings. Hold up a card. Pupils tell the meaning, then you show its partner.
 one: the number 1; won: came first in a race
 four: the number 4; for: This is for you.
-eight: the number 8; ate: past of eat
+eight: the number 8; ate: past of eat (Some people say "et". Here we say it like "eight".)
 road: we walk on it; rode: past of ride
 blue: a colour; blew: past of blow
 tail: a dog has one; tale: a story
