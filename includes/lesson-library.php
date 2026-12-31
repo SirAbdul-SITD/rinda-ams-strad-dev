@@ -4,6 +4,8 @@
  *
  * Files: includes/data/lesson-notes/<level>-<subject>.json, level p1 to p6, j1 to j3, s1 to s3, about 30 notes each:
  *   {level, subject, names: [what schools call the subject], notes: [{id, term, week, topic, subtopic, minutes, covers, objectives, ...}]}
+ * A subject with a new curriculum may have a second file beside the first, <level>-<subject>-2025.json with "curriculum": "2025". Both stay;
+ * Settings > Lesson notes says which one comes first (lib_new).
  * index.json has only what a list needs; includes/lesson-library-index.php makes it. A page reads the index and at most one file,
  * and the drawings of that one, <level>-<subject>.figures.json (lesson-library-figures.php).
  * A note may have "care", a sentence to read before the lesson (lesson-library-care.php).
@@ -39,8 +41,14 @@ if (!function_exists('lib_index')) {
         return lib_id_parts($id) ? $id : '';
     }
 
+    /** '2025' or '' (the older curriculum, or the only one there is). The name of the file counts too: an index may not say it. */
+    function lib_curriculum(string $key, $said): string
+    {
+        return $said === '2025' || substr($key, -5) === '-2025' ? '2025' : '';
+    }
+
     /**
-     * One file, checked: ['key', 'level', 'subject', 'names', 'notes' => [id => note], 'wrong' => [what was left out]], or null with the reason in $why.
+     * One file, checked: ['key', 'level', 'subject', 'curriculum', 'names', 'notes' => [id => note], 'wrong' => [what was left out]], or null with the reason in $why.
      */
     function lib_file(string $key, ?string &$why = null): ?array
     {
@@ -97,10 +105,10 @@ if (!function_exists('lib_index')) {
             return null;
         }
         uasort($notes, static fn($a, $b) => [$a['term'], $a['week']] <=> [$b['term'], $b['week']]);
-        return $done[$key] = ['key' => $key, 'level' => $level, 'subject' => $subject, 'names' => $names, 'notes' => $notes, 'wrong' => $wrong];
+        return $done[$key] = ['key' => $key, 'level' => $level, 'subject' => $subject, 'curriculum' => lib_curriculum($key, $d['curriculum'] ?? ''), 'names' => $names, 'notes' => $notes, 'wrong' => $wrong];
     }
 
-    /** What the index says: [file key => ['level', 'subject', 'names', 'notes' => [id => [term, week, topic, subtopic, number of figures, has "care"]]]], by class and subject. */
+    /** What the index says: [file key => ['level', 'subject', 'curriculum', 'names', 'notes' => [id => [term, week, topic, subtopic, number of figures, has "care"]]]], by class and subject. */
     function lib_index(): array
     {
         static $out = null;
@@ -126,7 +134,7 @@ if (!function_exists('lib_index')) {
                 }
             }
             if ($notes) {
-                $out[$key] = ['level' => substr($key, 0, 2), 'subject' => $f['subject'], 'names' => array_filter($f['names'], 'is_string'), 'notes' => $notes];
+                $out[$key] = ['level' => substr($key, 0, 2), 'subject' => $f['subject'], 'curriculum' => lib_curriculum($key, $f['curriculum'] ?? ''), 'names' => array_filter($f['names'], 'is_string'), 'notes' => $notes];
             }
         }
         $order = array_flip(array_keys(LIB_LEVELS));
@@ -162,7 +170,7 @@ if (!function_exists('lib_index')) {
             $figs = lib_figures_count($f, $said);
             $notes = array_map(static fn($n) => [$n['id'], $n['term'], $n['week'], $n['topic'], $n['subtopic'], $figs[$n['id']]], array_values($f['notes']));
             $care = array_keys(array_filter($f['notes'], static fn($n) => $n['care'] !== '')); // beside the notes: an older version takes only notes of 5 or 6 parts
-            $lines[] = json_encode($key) . ':' . json_encode(['subject' => $f['subject'], 'names' => $f['names'], 'notes' => $notes] + ($care ? ['care' => $care] : []), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+            $lines[] = json_encode($key) . ':' . json_encode(['subject' => $f['subject'], 'names' => $f['names'], 'notes' => $notes] + ($care ? ['care' => $care] : []) + ($f['curriculum'] !== '' ? ['curriculum' => $f['curriculum']] : []), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
         }
         return "{\"files\":{\n" . implode(",\n", $lines) . "\n}}\n";
     }
@@ -181,11 +189,26 @@ if (!function_exists('lib_index')) {
         return array_intersect_key($note, ['topic' => 1, 'subtopic' => 1, 'duration' => 1] + LN_SECTIONS);
     }
 
-    /** "Mathematics, JSS 1" */
-    function lib_label(string $key): string
+    /** The file with the same class and subject for the other curriculum, or ''. */
+    function lib_other(string $key): string
+    {
+        $all = lib_index();
+        $other = substr($key, -5) === '-2025' ? substr($key, 0, -5) : "$key-2025";
+        return isset($all[$key], $all[$other]) && $all[$key]['curriculum'] !== $all[$other]['curriculum'] ? $other : '';
+    }
+
+    /** "2025 curriculum" or "Older curriculum" where there are both; else ''. */
+    function lib_version(string $key): string
+    {
+        return lib_other($key) === '' ? '' : (lib_index()[$key]['curriculum'] !== '' ? '2025 curriculum' : 'Older curriculum');
+    }
+
+    /** "Mathematics, JSS 1", and where there are two versions "Mathematics, JSS 1 (2025 curriculum)" */
+    function lib_label(string $key, bool $version = true): string
     {
         $f = lib_index()[$key] ?? null;
-        return $f ? $f['subject'] . ', ' . LIB_LEVELS[$f['level']] : '';
+        $which = $version ? lib_version($key) : '';
+        return $f ? $f['subject'] . ', ' . LIB_LEVELS[$f['level']] . ($which !== '' ? " ($which)" : '') : '';
     }
 
     // ------------------------------------------------------------ the school's own names
@@ -247,36 +270,47 @@ if (!function_exists('lib_index')) {
         return preg_replace('/[^\p{L}\p{N}]+/u', '', $s) ?? '';
     }
 
-    /** The file for a class and a subject, by their names, or '' when that is not certain. */
-    function lib_match(string $class, string $subject): string
+    /** The file for a class and a subject, by their names, or '' when that is not certain. $new: the 2025 curriculum where there is one for it. */
+    function lib_match(string $class, string $subject, bool $new = false): string
     {
         $level = lib_level($class);
         $want = lib_name($subject);
         if ($level === '' || $want === '') {
             return '';
         }
-        static $by = null; // [level][name] => ['main' => files with this subject, 'also' => files that know it as another name]
+        static $by = null; // [level][name] => ['main' => files with this subject, 'also' => files that know it as another name], and 'main 2025', 'also 2025' for a 2025 file that has no older one
         if ($by === null) {
             $by = [];
             foreach (lib_index() as $key => $f) {
+                if ($f['curriculum'] !== '' && lib_other($key) !== '') { // found through the older one, which has the same names
+                    continue;
+                }
+                $alone = $f['curriculum'] !== '' ? ' 2025' : ''; // apart, so that it never hides an older file of the same name
                 $main = lib_name($f['subject']);
-                $by[$f['level']][$main]['main'][] = $key;
+                $by[$f['level']][$main]["main$alone"][] = $key;
                 foreach (array_unique(array_map('lib_name', $f['names'])) as $name) {
                     if ($name !== $main) {
-                        $by[$f['level']][$name]['also'][] = $key;
+                        $by[$f['level']][$name]["also$alone"][] = $key;
                     }
                 }
             }
         }
-        $hits = $by[$level][$want]['main'] ?? $by[$level][$want]['also'] ?? [];
-        return count($hits) === 1 ? $hits[0] : '';
+        $hits = [];
+        foreach ($new ? ['main 2025', 'main', 'also 2025', 'also'] : ['main', 'also', 'main 2025', 'also 2025'] as $k) {
+            if ($hits = $by[$level][$want][$k] ?? []) {
+                break;
+            }
+        }
+        $hit = count($hits) === 1 ? $hits[0] : '';
+        return $new ? lib_other($hit) ?: $hit : $hit;
     }
 
-    /** Which note covers an item of the national curriculum: [lib_name(item) => note id]. */
+    /** Which note covers an item of the national curriculum, the older one: [lib_name(item) => note id]. */
     function lib_covers(string $level, string $subject): array
     {
         $out = [];
-        foreach (lib_file(lib_match($level, $subject))['notes'] ?? [] as $id => $n) {
+        $f = lib_file(lib_match($level, $subject));
+        foreach ($f && $f['curriculum'] === '' ? $f['notes'] : [] as $id => $n) {
             foreach ($n['covers'] as $c) {
                 $out[lib_name($c)] ??= $id;
             }
@@ -356,11 +390,19 @@ if (!function_exists('lib_index')) {
     function lib_files_for(PDO $pdo, array $subjects, int $teacherId): array
     {
         $chosen = lib_choices($pdo, $teacherId);
+        $new = lib_setting($pdo, 'lib_new');
         $out = [];
         foreach ($subjects as $s) {
-            $out[(int) $s['id']] = $chosen[(int) $s['id']] ?? lib_match((string) $s['class'], (string) $s['subject']);
+            $out[(int) $s['id']] = $chosen[(int) $s['id']] ?? lib_match((string) $s['class'], (string) $s['subject'], $new);
         }
         return $out;
+    }
+
+    /** The subjects a file is for, from lib_files_for(); when it is for none, those that have its other version. */
+    function lib_fits(array $files, string $key): array
+    {
+        $other = lib_other($key);
+        return array_keys($files, $key, true) ?: ($other !== '' ? array_keys($files, $other, true) : []);
     }
 
     /** A mark of what a note says. Spaces, the week and the minutes do not count. */

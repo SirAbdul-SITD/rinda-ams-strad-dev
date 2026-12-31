@@ -1,9 +1,10 @@
 <?php
 /**
  * Is the library of ready-made lesson notes open at this school? Small, because every menu asks.
- * Settings > Lesson notes keeps two switches in app_settings; without a row both are on.
+ * Settings > Lesson notes keeps three switches in app_settings; without a row the first two are on and the third is off.
  *   lib_on     the library is there for the school
  *   lib_as_is  teachers may use a ready-made note without changing it
+ *   lib_new    where there are notes for the old and for the 2025 curriculum, those of 2025 come first
  */
 require_once __DIR__ . '/table-make.php';
 
@@ -16,12 +17,12 @@ if (!function_exists('lib_setting')) {
         if ($all === null || $again) {
             $all = [];
             try {
-                $all = $pdo->query("SELECT name, value FROM app_settings WHERE name IN ('lib_on', 'lib_as_is')")->fetchAll(PDO::FETCH_KEY_PAIR);
+                $all = $pdo->query("SELECT name, value FROM app_settings WHERE name IN ('lib_on', 'lib_as_is', 'lib_new')")->fetchAll(PDO::FETCH_KEY_PAIR);
             } catch (Throwable $e) {
-                // no table yet: nothing was switched off
+                // no table yet: nothing was switched
             }
         }
-        return ($all[$name] ?? '1') !== '0';
+        return ($all[$name] ?? ($name === 'lib_new' ? '0' : '1')) !== '0';
     }
 
     function lib_setting_set(PDO $pdo, string $name, bool $on): void

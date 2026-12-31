@@ -32,7 +32,7 @@ if (!function_exists('lib_form_open')) {
         $subject = $num('subject_id', PHP_INT_MAX, 0);
         $mine = array_map('intval', array_column($subjects, 'id'));
         if (!in_array($subject, $mine, true)) {
-            $fits = array_keys(lib_files_for($pdo, $subjects, (int) $v['id']), $note['file'], true);
+            $fits = lib_fits(lib_files_for($pdo, $subjects, (int) $v['id']), $note['file']);
             $subject = count($fits) === 1 ? $fits[0] : 0;
         }
         $term = $num('term', 3, $note['term']);
@@ -93,7 +93,7 @@ document.addEventListener('DOMContentLoaded', function () {
     if (shown !== s.value) { list(d); shown = s.value; }
     var hit = d.notes.filter(function (x) { return x[1] === +t.value && x[2] === +w.value; })[0];
     pick.hidden = false; pick.value = hit ? hit[0] : '';
-    say.textContent = hit ? 'There is one for this week:' : w.value ? 'There is none for this week. You can take another one of ' + d.label + ':' : 'Choose the week, or take a note of ' + d.label + ' here:';
+    say.textContent = hit ? 'There is one for this week' + (d.version ? ' (' + d.version + ')' : '') + ':' : w.value ? 'There is none for this week. You can take another one of ' + d.label + ':' : 'Choose the week, or take a note of ' + d.label + ' here:';
     buttons();
   }
   function look() {
