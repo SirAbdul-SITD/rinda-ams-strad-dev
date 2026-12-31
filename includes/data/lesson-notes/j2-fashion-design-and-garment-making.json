@@ -1,0 +1,853 @@
+{
+ "level": "JSS 2",
+ "subject": "Fashion Design and Garment Making",
+ "names": [
+  "Fashion Design and Garment Making",
+  "Fashion Design & Garment Making",
+  "Fashion Design",
+  "Garment Making",
+  "Garment"
+ ],
+ "notes": [
+  {
+   "id": "j2-fashion-design-and-garment-making-1-01",
+   "term": 1,
+   "week": 1,
+   "topic": "Basic Safety Tools in Handling Sewing",
+   "subtopic": "Tools that protect fingers, eyes and younger children",
+   "minutes": 40,
+   "covers": [],
+   "objectives": "By the end of the lesson, students should be able to:\n1. name six safety tools of the sewing room and say what each one prevents.\n2. use a thimble and store pins and needles safely.\n3. show the safe place of the hands at a sewing machine.\n4. draw a safety card for the sewing room.",
+   "materials": "Thimbles, a pincushion, a magnet, a tin with a lid for broken needles, a scissor sheath of thick card, a finger guard of strong tape and card, safety goggles if there are any, needles and pins (counted), card, pencils, a covered sewing machine without thread.",
+   "previous_knowledge": "From JSS 1 students know how to pass scissors, count needles and treat a prick.",
+   "introduction": "Put five things on a tray: thimble, pincushion, magnet, tin, sheath. \"Last year we learned rules for our hands. This year we use a machine, and rules need helpers. Which accident does each of these helpers stop?\" Collect guesses; do not correct them yet.",
+   "presentation": "Step 1: Six helpers. Draw Figure 1 on the board and let students match the things on the tray.\nThimble: a cap of metal or leather on the middle finger that pushes the needle. The eye of the needle cannot enter the finger.\nPincushion: holds pins and needles by their points, so none lies loose on the table or stands between the lips.\nMagnet: finds steel pins on the floor. Feel with the magnet, never with the hand.\nTin with a lid: for broken and bent needles, also the smallest piece. When the tin is full, the teacher closes it with tape.\nScissor sheath: a cover for closed blades.\nFinger guard: a stiff ring or a strip of card that keeps the finger away from a blade or a needle.\n\nStep 2: Use the helpers. In pairs students push a threaded needle five times through four layers of cloth, first with the bare finger, then with the thimble. \"Which finger is happier?\" Each pair then fills the pincushion: all heads up, all points hidden. One student drops three counted pins on a sheet of paper and collects them with the magnet.\n\nStep 3: Hands at the machine. Stand at the covered machine without thread; the power is off. Show it, then students show it at their desks on a drawn machine.\nLeft hand flat, to the left of the foot, at least a hand's width from the needle.\nRight hand in front of the foot, guiding, never pushing under the foot.\nLong hair, scarf ends, cords and wide sleeves are tied back or tucked away.\nFoot off the pedal, or hand off the wheel, before we touch thread or needle.\nOne person sews. Nobody talks to the sewer or bumps the table.\nA needle may break and fly: look at the edge of the foot from a normal distance, not with the nose at the needle. Whoever has goggles wears them for thick cloth.\n\nStep 4: What would have helped? Read three cases; groups name the helper and the rule.\n1. A small brother steps on a pin at home. (Pincushion, magnet, counting.)\n2. A pair of scissors cuts through a school bag. (Sheath, closed blades.)\n3. The thread is pulled out while the foot still stands on the pedal. (Foot off, power off.)\nEnd with the safety card: each group draws one rule large, in one picture and at most six words.\n\nBoard summary:\nSafety tools (Figure 1)\n1. Thimble: protects the finger that pushes the needle\n2. Pincushion: keeps points hidden\n3. Magnet: finds steel pins\n4. Tin with a lid: for broken needles\n5. Scissor sheath: covers the blades\n6. Finger guard: keeps the finger from the blade\nAt the machine:\n1. Hands flat, a hand's width from the needle\n2. Hair, scarf and sleeves out of the way\n3. Foot off the pedal before touching thread or needle\n4. One person sews, nobody bumps the table\n5. Power off when we stop, clean or change something\nCount needles and pins out and in.",
+   "evaluation": "1. Which finger usually wears the thimble, and why?\n2. Why is a magnet better than the hand for finding pins?\n3. What is put into the tin with the lid?\n4. How far from the needle do the hands stay?\n5. What must happen before you touch the needle of an electric machine?\nAnswers:\n1. The middle finger of the sewing hand, because it pushes the needle through the cloth.\n2. The hand could be pricked; the magnet draws the steel pins to it.\n3. Broken and bent needles and pins, also the small pieces.\n4. At least a hand's width.\n5. The foot is off the pedal and the power is off.",
+   "conclusion": "All stand up. Name an accident; the class calls the helper. Count the needles and pins aloud and hang up the best safety cards beside the machine.",
+   "assignment": "1. Make a sheath of card for a pair of scissors. Draw round the closed scissors first and add 1 cm on every side.\n2. Write a list of three places at home where pins or needles could lie, and one idea for each.\n3. Explain to a younger child in two sentences why needles are never put in the mouth.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Six safety tools",
+     "alt": "1 a thimble with dots, against which a needle rests. 2 a pincushion with four pins, points hidden. 3 a magnet holding three pins. 4 a tin with lid for broken needles. 5 scissors with the blades in a sheath. 6 a finger with a stiff guard."
+    }
+   ],
+   "care": "Read this first: count needles and pins before and after. Magnet and tin stay with you. The machine is covered, without thread and without power in this lesson. Nobody tests a blade or a point with the finger."
+  },
+  {
+   "id": "j2-fashion-design-and-garment-making-1-02",
+   "term": 1,
+   "week": 2,
+   "topic": "Threading the Sewing Machine",
+   "subtopic": "The way of the upper thread",
+   "minutes": 80,
+   "covers": [],
+   "objectives": "By the end of the lesson, students should be able to:\n1. name the stations of the upper thread in the right order.\n2. explain why the foot is lifted and the take-up lever stands high.\n3. thread a card board correctly and then the machine with the teacher beside them.\n4. find threading mistakes and correct them.",
+   "materials": "One machine, thread of a bright colour, needle, small scissors; for each pair a threading board of thick card (20 cm by 30 cm) with six paper clips or cut slits and a hole as needle eye, 60 cm of wool or thick thread; six name cards.",
+   "previous_knowledge": "Students know the parts of the machine from JSS 1 and the safe place of the hands.",
+   "introduction": "Pull a thread from the spool straight to the needle. \"It is much shorter this way. Why does the maker send the thread on such a long journey?\" Let students guess, then pull the thread once through the closed discs: now it runs under a light brake.",
+   "presentation": "Step 1: Why the long way. The thread must come evenly, neither loose nor stretched. Every station has one task. If one is left out, the machine answers with loops, knots or a broken thread.\n\nStep 2: The six stations. Draw Figure 1 on the board. Point, name, repeat.\n1. Spool pin: holds the spool.\n2. Thread guide: leads the thread, so that it does not jump about.\n3. Tension discs: two small plates with a spring; they brake the thread.\n4. Take-up lever: moves up and down and pulls each stitch tight.\n5. Guide at the needle bar: keeps the thread close to the needle.\n6. Eye of the needle.\nTwo things come first. The foot is lifted, because only then the discs are open and the thread can slip between them. The take-up lever stands at its highest point, because then the first stitch does not pull the thread out again. The order is: power off, foot up, lever up, thread.\n\nStep 3: The threading board. Figure 2 shows the board. Pairs lead the wool through the clips. One says the station, the other threads; then change. Then the test: one looks away, the partner makes one mistake, the other finds it. Walk round and ask, \"What would the machine do now?\"\nEnd of the first period.\n\nStep 4: Into the needle. The needle has a long groove on one side. The thread goes into the eye from the side of the groove; on many machines this is from front to back, on others from left to right. The manual or the teacher shows it. Cut the thread at a slant with sharp scissors, do not lick it, pass 2 cm through and draw it out to 10 cm. Lay it back under the foot.\n\nStep 5: One at the machine. The others go on with the boards. The power is off. Each student in turn threads the real machine beside the teacher and says the six stations aloud. The next student looks on from one step away and is the checker with the six cards. Pull the thread gently with the foot up: it runs easily. Lower the foot and pull again: now it is held. This shows that the thread lies between the discs.\n\nStep 6: Three mistakes. Show them on a board and let the class find the cure.\nThe thread slides although the foot is down: it lies beside the discs. Thread again with the foot up.\nThe thread jumps out of the needle at the first stitch: the end was too short or the lever stood low.\nBig loops lie under the cloth: a station was left out, very often the discs or the lever.\n\nBoard summary:\nThreading the upper thread (Figure 1)\nFirst: power off, foot up, take-up lever at the highest point\n1 spool pin\n2 thread guide\n3 tension discs\n4 take-up lever\n5 guide at the needle bar\n6 eye of the needle, from the side of the long groove\nLeave 10 cm of thread and lay it back under the foot.\nTest: foot up, thread runs easily; foot down, thread is held.\nLoops under the cloth: a station was left out. Thread again.",
+   "evaluation": "1. Write the six stations in order.\n2. Why is the foot lifted before threading?\n3. Why must the take-up lever stand high?\n4. What do the tension discs do?\n5. From which side is the needle threaded?\n6. With the foot down the thread still slides easily. What is wrong?\nAnswers:\n1. Spool pin, thread guide, tension discs, take-up lever, guide at the needle bar, eye of the needle.\n2. The discs are open then and the thread can slip between them.\n3. So that the first stitch does not pull the thread out of the needle.\n4. They brake the thread, so that it comes evenly.\n5. From the side of the long groove.\n6. The thread does not lie between the discs; thread again with the foot up.",
+   "conclusion": "Six students take the name cards and stand in line as the thread's journey. A seventh walks along them with the wool. The class checks the order. Cover the machine.",
+   "assignment": "1. Draw the way of the thread and write the six names.\n2. Make up a sentence whose words begin with the letters s, g, d, l, b, n (spool, guide, discs, lever, bar, needle), to remember the order.\n3. Write what may happen if the thread misses the take-up lever.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "The six stations of the upper thread",
+     "alt": "A machine with a red thread from 1 the spool pin through 2 the thread guide, 3 the tension discs, 4 the take-up lever and 5 the guide at the needle bar to 6 the eye of the needle."
+    },
+    {
+     "n": 2,
+     "title": "The threading board",
+     "alt": "A card of 20 cm by 30 cm with five clips or pins and a hole as needle eye. A thick blue thread runs through all six stations from the spool pin to the eye."
+    }
+   ],
+   "care": "Read this first: power off and plug out while students thread. Only one student stands at the machine beside you; the next one watches from one step away. The others work with the card boards at their desks."
+  },
+  {
+   "id": "j2-fashion-design-and-garment-making-1-03",
+   "term": 1,
+   "week": 3,
+   "topic": "Threading the Sewing Machine",
+   "subtopic": "The bobbin, the lower thread and a balanced stitch",
+   "minutes": 80,
+   "covers": [],
+   "objectives": "By the end of the lesson, students should be able to:\n1. wind a bobbin evenly and put it into its case.\n2. bring up the lower thread.\n3. set a stitch length that suits the cloth and calculate stitches.\n4. read a seam and say whether the tension is right.",
+   "materials": "One machine, two threads of different colours, bobbins, bobbin case if the machine has one, double strips of cotton 10 cm by 20 cm, ruler; for each pair a pencil and 1 m of wool to practise winding, two cords of different colours.",
+   "previous_knowledge": "Students can thread the upper thread and know the safety rules at the machine.",
+   "introduction": "Show a strip sewn with blue thread above and red thread below. Turn it over. \"One needle, one spool on top. Where does the red thread come from?\" Open the slide plate and show the bobbin.",
+   "presentation": "Step 1: Two threads make one stitch. Take the two cords and let two students cross them once and pull: they hold each other. The machine does the same inside the cloth, stitch after stitch. This is the lockstitch. The upper thread comes from the spool, the lower thread from the bobbin.\n\nStep 2: Wind the bobbin. Power off while you prepare. Loosen the stop-motion screw in the hand wheel, so that the needle stands still. Lead the thread through its guide to the bobbin, turn it round by hand a few times, set the bobbin on the winder and wind. The layers must lie flat and even, and the bobbin is filled only to just below its edge. Tighten the screw again. At the desks pairs practise the same with wool on a pencil: \"Even like a mat, not like a hill.\"\n\nStep 3: Into the case. Draw Figure 1 on the board. Lay the bobbin into the case, draw the thread into the slit and under the flat spring, leave 10 cm hanging. Pull: it must run with a light brake. Put the case in until it clicks. Machines differ; the manual shows which way the bobbin turns.\nBring the thread up: hold the end of the upper thread, turn the hand wheel once towards you, pull. A loop of the lower thread comes up. Lay both ends back under the foot.\nEnd of the first period.\n\nStep 4: Stitch length. The regulator sets it.\nFine cotton: about 2 mm. School cotton: 2.5 mm. Thick cloth: 3 mm. Machine tacking: 4 mm or more.\nCalculate for a seam of 10 cm = 100 mm.\n2.5 mm: 100 ÷ 2.5 = 40 stitches.\n4 mm: 100 ÷ 4 = 25 stitches.\nShort stitches hold more firmly, long ones are quickly undone.\n\nStep 5: Read the seam. Always sew a test strip of the same cloth first. Draw Figure 2.\nGood: the threads meet inside the two layers. Both sides look alike.\nUpper thread too tight: it lies straight on top and pulls the lower thread up. Turn the tension to a smaller number.\nUpper thread too loose: its loops lie below. First thread again, then turn to a higher number.\nTurn only a little, sew again, compare.\n\nStep 6: One at the machine. Each student in turn brings up the lower thread and sews one test line of 10 cm beside the teacher. The others judge three test strips made by the teacher and write A, B or C: good, too tight, too loose. Then all count the stitches in 5 cm of a seam and find the length. With 20 stitches in 50 mm it is 50 ÷ 20 = 2.5 mm.\n\nBoard summary:\nLower thread: wind the bobbin evenly, just below its edge; put it into the case; thread under the spring; 10 cm out (Figure 1)\nBring up: hold the upper thread, turn the wheel once towards you, pull the loop\nStitch length: fine 2 mm, school cotton 2.5 mm, thick 3 mm, tacking 4 mm\nStitches = length of seam ÷ stitch length\n100 mm ÷ 2.5 mm = 40 stitches\nTension (Figure 2)\nGood: threads meet inside the cloth\nLower thread on top: upper thread too tight\nLoops below: upper thread too loose or wrongly threaded\nAlways sew a test strip first.",
+   "evaluation": "1. From where does the lower thread come?\n2. Why do we loosen the stop-motion screw before winding?\n3. How many stitches of 2 mm are in a seam of 30 cm?\n4. Loops lie under the cloth. What do you do first?\n5. Where do the two threads meet in a good stitch?\n6. A student counts 25 stitches in 10 cm. How long is one stitch?\nAnswers:\n1. From the bobbin under the needle plate.\n2. So that the needle stands still while the bobbin turns.\n3. 300 ÷ 2 = 150 stitches.\n4. Thread the upper thread again; only then change the tension.\n5. Inside the cloth, between the two layers.\n6. 100 ÷ 25 = 4 mm.",
+   "conclusion": "Hold up a test strip, front and back. The class shows with the thumb: up for too loose above, down for too tight, flat hand for good. Clear away and cover the machine.",
+   "assignment": "1. Draw the three seams of Figure 2 and write the cure under each.\n2. How many stitches of 2.5 mm are in a side seam of 27 cm?\n3. Look at a seam in an old piece of cloth at home. Count the stitches in 5 cm and work out the length of one stitch.\nAnswers:\n2. 270 ÷ 2.5 = 108 stitches.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Winding the bobbin and putting it into its case",
+     "alt": "Left: a bobbin with even layers of red thread, filled to just below its edge. Right: the bobbin lies in its case. The thread passes through a slit, runs under a flat spring and hangs out for 10 cm."
+    },
+    {
+     "n": 2,
+     "title": "Three seams, cut through",
+     "alt": "Good: upper and lower thread meet inside the two layers. Upper thread too tight: it lies straight on top and pulls the lower thread up. Upper thread too loose: its loops hang below the cloth."
+    }
+   ],
+   "care": "Read this first: one student at a time at the machine, you stand beside and keep a hand near the switch. Show with power off how the needle moves. Hair, scarf ends and sleeves are tucked away. Fingers stay off the needle area when the wheel turns."
+  },
+  {
+   "id": "j2-fashion-design-and-garment-making-1-04",
+   "term": 1,
+   "week": 4,
+   "topic": "Techniques and Skills in Sewing",
+   "subtopic": "Straight lines, corners and curves",
+   "minutes": 80,
+   "covers": [],
+   "objectives": "By the end of the lesson, students should be able to:\n1. sew a straight line at an even distance from the edge.\n2. turn a corner with the needle in the cloth.\n3. follow a curve slowly and stop on a mark.\n4. judge a practice sheet with a scale of points.",
+   "materials": "One machine with an old needle, squared or ruled paper, for each student a practice sheet to draw, tape or a strip of card for the guide line, double cotton 20 cm by 20 cm, chalk, ruler, a round lid, needles and thread for hand sewing (counted).",
+   "previous_knowledge": "Students can thread the machine, bring up the lower thread and set the stitch length.",
+   "introduction": "Draw a road on the board with a straight part, a sharp corner and a bend. \"How does a driver go round the corner, and how round the bend?\" Slowly, looking ahead, not at the bonnet. Our needle drives too.",
+   "presentation": "Step 1: Draw the road. Each student draws the practice sheet of Figure 1 on paper: A a straight line of 15 cm, B a square with sides of 8 cm, C a wave drawn along a round lid, D a spiral. Mark a stop at the end of each road. The distance between two roads is at least 1.5 cm.\n\nStep 2: Eyes and hands. We look at the edge of the cloth or at the guide line, not at the needle. A strip of tape stuck 1.5 cm to the right of the needle is a guide: the edge of the cloth runs along it, and the seam is 1.5 cm wide without measuring. The hands lie flat and only steer. The feed dog moves the cloth. Who pulls bends the needle.\n\nStep 3: The corner. Draw Figure 2.\n1. Stop exactly at the corner; turn the wheel by hand for the last stitches.\n2. The needle stays down in the cloth.\n3. Lift the foot.\n4. Turn the cloth on the needle.\n5. Lower the foot and go on.\nAll do it at the desk with a pencil as needle: point down on the corner, turn the paper, go on.\nEnd of the first period.\n\nStep 4: Curves. In a wide bend we steer all the time in small movements. In a narrow bend we stop with the needle down, lift the foot, turn a little, lower it, sew two or three stitches, and again. A shorter stitch of 2 mm makes a curve smoother.\n\nStep 5: Drive. One student at a time sews road A and the corner of B on paper without thread, beside the teacher. The holes show everything. Who stays on the line gets thread and double cloth. Begin 1 cm inside, sew three stitches back and forward again to fasten, and do the same at the end.\nThe others sew the same roads by hand on cloth with small backstitches: 10 cm straight, one corner, one curve along the lid. The skill of eye and hand is the same.\n\nStep 6: Points. Partners judge the sheet or cloth.\nStraight line stays within 2 mm: 2 points.\nCorner is sharp: 2 points.\nCurve is round, without angles: 2 points.\nBeginning and end are fastened: 2 points.\nThreads are cut off, sheet is clean: 2 points.\nTogether 10 points. Say one good thing first, then one thing to practise. Compare only with the last sheet of the same student.\n\nBoard summary:\nPractice sheet (Figure 1): straight line, square, wave, spiral\nLook at the guide line, not at the needle.\nHands steer, the feed dog moves the cloth.\nSeam 1.5 cm: tape 1.5 cm to the right of the needle\nCorner (Figure 2): stop, needle down, foot up, turn, foot down, go on\nWide bend: steer all the time\nNarrow bend: stop often, needle down, turn a little\nCurve: stitch of 2 mm\nFasten: three stitches back at the beginning and at the end\nJudge: line, corner, curve, ends, cleanness, 2 points each, together 10",
+   "evaluation": "1. Where do you look while you sew a straight seam?\n2. Put in order: turn the cloth, foot up, needle down, foot down.\n3. Why must nobody pull the cloth?\n4. Which stitch length suits a narrow curve?\n5. How is the beginning of a seam fastened?\n6. A student gets 2, 1, 2, 2 and 1 points. What is the total, and how many are missing to 10?\nAnswers:\n1. At the edge of the cloth and the guide line, not at the needle.\n2. Needle down, foot up, turn the cloth, foot down.\n3. The feed dog moves it; pulling bends or breaks the needle.\n4. A short one, about 2 mm.\n5. With about three stitches forward, back and forward again.\n6. 2 + 1 + 2 + 2 + 1 = 8 points; 2 are missing.",
+   "conclusion": "Lay all sheets on the tables; walk past them for one minute in silence. Each names one road that looks well driven, without a name. Count the needles.",
+   "assignment": "1. Draw a new practice sheet with a star of five corners and a big letter S.\n2. Write the five movements at a corner in the right order.\n3. Name two things in your room with a curved seam and say where they are used.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "The practice sheet: four roads",
+     "alt": "A straight line of 15 cm, B a square with sides of 8 cm, C a wave, D a spiral. All roads are broken lines; a short red line marks the stop at the end of each road."
+    },
+    {
+     "n": 2,
+     "title": "Turning a corner",
+     "alt": "Four pictures. The needle stays down at the corner as a red dot. The foot is lifted, the cloth is turned on the needle, the foot is lowered and the seam goes on along the next side."
+    }
+   ],
+   "care": "Read this first: machine only one at a time beside you, paper without thread first. An old needle can break: normal distance, no bent heads near the needle, goggles if you have them. The others sew by hand; count needles."
+  },
+  {
+   "id": "j2-fashion-design-and-garment-making-1-05",
+   "term": 1,
+   "week": 5,
+   "topic": "Techniques and Skills in Sewing",
+   "subtopic": "More temporary stitches, and stitches that join",
+   "minutes": 80,
+   "covers": [],
+   "objectives": "By the end of the lesson, students should be able to:\n1. sew diagonal tacking and slip basting.\n2. mark a line on two layers with thread.\n3. join two folded edges with the ladder stitch and two finished edges with oversewing.\n4. choose the right stitch for a task.",
+   "materials": "For each student two pieces of cotton 15 cm by 15 cm, needle, five pins (counted), tacking thread of another colour, sewing thread, chalk, ruler, small scissors, a small cushion or cloth ball with an open seam.",
+   "previous_knowledge": "Students know pinning, tacking, running stitch and backstitch from JSS 1.",
+   "introduction": "Show the cushion with the open seam. \"The filling is inside. A machine can no longer reach the seam. How can I close it so that nobody sees the thread?\" The answer comes in step 4.",
+   "presentation": "Step 1: Temporary or for good. Temporary stitches hold or mark until the real seam is sewn; then they are pulled out. They have a bright colour and only a knot at the start. Stitches that join stay for good, are small and are fastened at both ends. Name both kinds that you know.\n\nStep 2: Three temporary stitches. Draw Figure 1 on the board. Show each one, then all sew 10 cm.\n1. Diagonal tacking: small stitches of 1 cm lie across below, and long slanting threads show above. It keeps two layers flat, for example cloth and lining.\n2. Slip basting: fold one edge under and lay it on the line of the other piece. Take a small stitch in the flat cloth, then slide the needle 1 cm through the fold. Checks and stripes can be matched from the right side.\n3. Thread marking: sew along the chalk line through both layers with loose loops, pull the layers 1 cm apart and cut the threads between them. Both pieces now carry the same line in small tufts, right and left alike.\nEnd of the first period.\n\nStep 3: Oversewing joins. Draw Figure 2. Lay two finished edges, hem on hem, exactly together. The needle goes through both edges close to the rim, always from the back to the front, 2 to 3 mm apart. Open the piece: the edges lie side by side. Lace, tapes and the sides of a small bag are joined in this way.\n\nStep 4: The ladder stitch. This is the answer to our cushion. Lay two folded edges side by side. Run the needle 5 mm inside the first fold, cross straight over, run 5 mm inside the second fold, cross back. The threads look like the steps of a ladder. After five steps pull gently: the ladder closes and the thread disappears. Fasten with two tiny stitches in the fold. Sew 8 cm on your two pieces.\n\nStep 5: Which stitch? Read the tasks; students answer with the name and the reason.\nA lining must not slip while we sew: diagonal tacking.\nStripes must meet at the seam: slip basting.\nThe pocket place must be the same on left and right: thread marking.\nA doll is filled and must be closed: ladder stitch.\nA strip of lace is joined to a hemmed edge: oversewing.\nA trouser seam has burst: backstitch by hand, or the machine, because it must bear a pull.\nTake out the tacking: cut the thread every few stitches and pull out short pieces. Never tear a long thread, it can pull the cloth.\n\nBoard summary:\nTemporary stitches: hold or mark, are taken out again (Figure 1)\nDiagonal tacking: keeps layers flat\nSlip basting: from the right side, stripes meet\nThread marking: same line on two layers; cut the loops between them\nJoining stitches: stay (Figure 2)\nOversewing: joins two finished edges, stitches 2 to 3 mm apart\nLadder stitch: joins two folds, 5 mm in each fold, thread cannot be seen\nBackstitch or machine: for seams that bear a pull\nRemove tacking: cut into short pieces, then pull.",
+   "evaluation": "1. State two differences between temporary and joining stitches.\n2. Which stitch gives the same line on two layers?\n3. Where does the thread run in a ladder stitch?\n4. Which stitch joins two finished edges side by side?\n5. Why do we cut a long tacking thread before we pull it out?\n6. Which stitch would you use to close a filled cushion, and why?\nAnswers:\n1. Temporary stitches are long, bright and taken out; joining stitches are small, fastened at both ends and stay.\n2. Thread marking.\n3. Inside the folds, crossing straight from one fold to the other.\n4. Oversewing.\n5. A long thread can stick and pull or tear the cloth.\n6. Ladder stitch, because it closes from outside and cannot be seen.",
+   "conclusion": "Close the cushion before the class with five ladder stitches and pull. Students say what they see. Count needles and pins.",
+   "assignment": "1. Draw the ladder stitch before and after pulling.\n2. Make a table with five stitches and one use for each.\n3. Which stitch would you use to join a torn strap to a school bag again? Give a reason.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Three temporary stitches",
+     "alt": "Diagonal tacking: slanting red threads on the cloth, joined below. Slip basting: a folded edge lies on the flat cloth, the stripes of both meet, the thread runs in the fold. Thread marking: two layers pulled apart, the threads between them cut, tufts stay in both."
+    },
+    {
+     "n": 2,
+     "title": "Two stitches that join",
+     "alt": "Left, oversewing: slanting stitches go over two edges that lie together; opened, the two pieces lie side by side. Right, ladder stitch: the thread runs hidden in one fold, crosses straight, runs in the other fold; pulled, it cannot be seen."
+    }
+   ],
+   "care": "Read this first: count needles and pins. In thread marking two layers are pulled apart and cut with small scissors: fingers away from the gap. Look for lost pins before the cushion is closed."
+  },
+  {
+   "id": "j2-fashion-design-and-garment-making-1-06",
+   "term": 1,
+   "week": 6,
+   "topic": "Techniques and Skills in Sewing",
+   "subtopic": "Neatening stitches, and darning a small hole",
+   "minutes": 80,
+   "covers": [],
+   "objectives": "By the end of the lesson, students should be able to:\n1. sew loop stitch and buttonhole stitch and tell them apart.\n2. choose a neatening stitch for a raw edge.\n3. darn a small hole with threads that go over and under.\n4. decide whether a hole should be darned or patched.",
+   "materials": "For each student cotton 12 cm by 12 cm with one raw edge, a piece of old knitted or loosely woven cloth with a hole of 1 cm, needle (counted), stitching thread in two colours, small scissors, a small ball, lid or smooth calabash piece to hold under the hole, a paper strip model for weaving.",
+   "previous_knowledge": "Students know overcasting from JSS 1 and have seen how the threads of woven cloth cross.",
+   "introduction": "Show a sock or an old cloth with a small hole. \"Throw it away, or five minutes of work?\" Then show an edge that has frayed in the wash. Both troubles have one cause: threads that lost their hold.",
+   "presentation": "Step 1: Neatening. A cut edge frays because the outer threads have nothing to hold them. Neatening stitches lie round the edge like a fence. Overcasting is known: slanting stitches over the edge. Today two stronger fences follow.\n\nStep 2: Loop stitch. Draw Figure 1 on the board. Work from left to right, edge towards you. Bring the thread out at the edge. Put the needle in 5 mm above the edge and 5 mm further on, point down; the thread lies under the point. Pull: a loop forms, and the thread lies along the edge. All sew 8 cm. The stitch is used for blankets, felt and patches.\n\nStep 3: Buttonhole stitch. It looks like loop stitch but the stitches stand close together, and at the edge each makes a small knot. Hold the needle in the cloth, lay the thread from the eye round under the point, pull upwards. Row by row the knots make a hard rim. It is used for buttonholes and hooks. All sew 3 cm with stitches 3 mm long.\nEnd of the first period.\n\nStep 4: Darn a hole. Darning means weaving new threads into a hole. Draw Figure 2. Lay the smooth lid under the hole.\n1. Cut off only loose ends; do not make the hole larger.\n2. Sew rows of small running stitches up and down, beginning 1 cm beside the hole. Over the hole the threads lie side by side like the strings of a guitar. Do not pull tight; leave a tiny loop at each turn.\n3. Now weave across: over one thread, under the next. In the following row change: under, over.\n4. Push the rows together until the hole is closed, and end 1 cm beside the hole.\nThe thread should have the colour and the thickness of the cloth. There is no knot, because a knot presses in a sock.\n\nStep 5: Darn or patch? Decide together.\nHole smaller than about 2 cm, cloth around it firm: darn.\nLarger hole or a tear at the knee: patch.\nCloth thin everywhere: use it for cleaning.\nCalculate: a pair of socks costs 600 naira. Thread for one darn costs about 20 naira. Four darned holes cost 4 × 20 = 80 naira, so 600 − 80 = 520 naira are saved. The prices are examples.\nNobody needs to show a hole of his or her clothes; we use the pieces from the box.\n\nBoard summary:\nNeatening: stitches that stop an edge from fraying (Figure 1)\nOvercasting: slanting, quick\nLoop stitch: 5 mm apart, thread along the edge; blankets, felt, patches\nButtonhole stitch: close together with a knot at the edge; buttonholes, hooks\nDarning: weaving new threads into a hole (Figure 2)\n1. Lid under the hole, cut loose ends\n2. Rows up and down, 1 cm beyond the hole\n3. Weave across: over, under; next row change\n4. Push together\nNo knots, do not pull tight\nDarn up to about 2 cm; larger holes get a patch.",
+   "evaluation": "1. Why does a cut edge fray?\n2. How does buttonhole stitch differ from loop stitch?\n3. Why do the rows of a darn begin 1 cm beside the hole?\n4. The first cross row went over, under, over. How does the next one begin?\n5. Darn or patch: a hole of 6 cm at the knee?\n6. Three darned holes cost 20 naira each; a new pair of socks costs 600 naira. How much is saved?\nAnswers:\n1. The outer threads have nothing that holds them.\n2. The stitches stand close together, and each makes a knot at the edge.\n3. There the cloth is still firm and can hold the new threads.\n4. Under, then over.\n5. Patch.\n6. 3 × 20 = 60; 600 − 60 = 540 naira.",
+   "conclusion": "Hold the darned pieces against the window: do the crossing threads look like weaving? Praise a flat darn more than a quick one. Count the needles.",
+   "assignment": "1. Weave a darn of paper strips, five up and five across, and stick it into your notebook.\n2. Draw loop stitch and buttonhole stitch beside each other.\n3. Ask an older person how torn clothes were mended in his or her childhood. Write three sentences.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Three neatening stitches",
+     "alt": "Overcasting: slanting stitches over the edge. Loop stitch: upright stitches 5 mm apart, the thread runs along the edge. Buttonhole stitch: upright stitches close together, each with a small knot at the edge."
+    },
+    {
+     "n": 2,
+     "title": "Darning a hole",
+     "alt": "Left: rows of stitches run up and down and lie as straight threads over the round hole. Right: red threads are woven across, over and under in turn, until the hole is closed."
+    }
+   ],
+   "care": "Read this first: the needle comes up through the hole towards the hand, so a lid lies under it. Nobody has to show a hole in his or her clothes; use cloth from the box. Count needles."
+  },
+  {
+   "id": "j2-fashion-design-and-garment-making-1-07",
+   "term": 1,
+   "week": 7,
+   "topic": "Techniques and Skills in Sewing",
+   "subtopic": "Decorative stitches and a border that fits",
+   "minutes": 80,
+   "covers": [],
+   "objectives": "By the end of the lesson, students should be able to:\n1. sew stem stitch, chain stitch, satin stitch and French knot.\n2. choose a stitch for a line, an area or a dot.\n3. space the motifs of a border by calculation.\n4. finish one motif neatly on both sides.",
+   "materials": "For each student plain cotton 20 cm by 20 cm, embroidery thread or two threads of sewing cotton, a needle with a larger eye (counted), pencil or chalk, a coin or button to draw round, ruler, squared paper; a small hoop if there are any.",
+   "previous_knowledge": "Students can join and neaten edges and know running stitch and backstitch.",
+   "introduction": "Show a plain napkin and one with a small border. \"Same cloth, same size. Why would you pay more for the second?\" Work of the hand gives value. Many Nigerian caps and gowns live from their embroidery.",
+   "presentation": "Step 1: Four stitches. Draw Figure 1 on the board and show each stitch large with a cord.\nStem stitch, for stalks and curved lines: work from left to right, each stitch goes half its length back beside the last one, thread always on the same side.\nChain stitch, for thick lines: come up, hold a loop with the thumb, go down in the same hole, come up inside the loop 5 mm further on.\nSatin stitch, for small areas: threads lie side by side, close, all in one direction, not longer than about 1 cm.\nFrench knot, for dots: come up, wind the thread twice round the needle, go down close beside the first hole and hold the thread tight until the knot sits.\n\nStep 2: Practise. Each student sews 5 cm of stem stitch, 5 cm of chain stitch, a small leaf in satin stitch and three knots. Short threads of about 40 cm do not tangle. The back is judged as well: no long threads that jump from place to place, no thick knots.\n\nStep 3: Design a motif. On squared paper draw a motif that fits into a square of 4 cm: a leaf, a star, a drum, a fish. Few lines are better than many. Write a stitch at each part: line, area or dot.\nEnd of the first period.\n\nStep 4: Let it fit. A border is 50 cm long. We want 5 motifs, each 4 cm wide, with equal gaps, also at both ends. Draw Figure 2.\nMotifs: 5 × 4 = 20 cm.\nLeft for gaps: 50 − 20 = 30 cm.\nGaps: with 5 motifs there are 6 gaps, one more than motifs.\nOne gap: 30 ÷ 6 = 5 cm.\nCheck: 5 × 4 + 6 × 5 = 20 + 30 = 50 cm.\nPairs try it with 60 cm, 6 motifs of 3 cm: motifs 18 cm, left 42 cm, 7 gaps, each 42 ÷ 7 = 6 cm.\n\nStep 5: Sew one motif. Transfer the drawing lightly with pencil. Lines first, then areas, dots last. In a hoop the cloth is tight like a drum; without a hoop hold it over two fingers. Fasten the end by sliding it under four stitches on the back. Partners check: Does the motif stay inside 4 cm? Is the back tidy? Which part do you like best?\n\nBoard summary:\nDecorative stitches (Figure 1)\nStem stitch: thin and curved lines\nChain stitch: thick lines\nSatin stitch: small areas, stitches up to about 1 cm\nFrench knot: dots\nThread about 40 cm; begin and end without thick knots\nBorder (Figure 2): number of gaps = number of motifs + 1\n50 cm, 5 motifs of 4 cm:\n5 × 4 = 20 cm\n50 − 20 = 30 cm\n30 ÷ 6 = 5 cm for each gap\nOrder: lines, areas, dots",
+   "evaluation": "1. Which stitch would you choose for the stalk of a flower, a small leaf and the eye of a fish?\n2. How many gaps are there with 8 motifs if a gap lies at both ends?\n3. A border of 40 cm has 4 motifs of 5 cm. How wide is one gap?\n4. Why should a satin stitch not be longer than about 1 cm?\n5. Why is the thread not longer than about 40 cm?\n6. How do you fasten the end of an embroidery thread?\nAnswers:\n1. Stem stitch, satin stitch, French knot.\n2. 9 gaps.\n3. 4 × 5 = 20 cm; 40 − 20 = 20 cm; 20 ÷ 5 = 4 cm.\n4. Long threads hang loose and catch on things.\n5. A longer thread tangles and becomes rough.\n6. Slide it under about four stitches on the back and cut it off.",
+   "conclusion": "Lay five motifs of different students in one line with gaps of 5 cm: a class border appears. Count the needles.",
+   "assignment": "1. A towel is 45 cm wide. It gets 3 motifs of 5 cm with equal gaps, also at the ends. How wide is one gap? Draw the border.\n2. Draw a motif from a pattern of your region and write the stitches at its parts.\n3. Finish the French knots on your practice cloth, or draw the four stitches if you cannot sew at home.\nAnswers:\n1. 3 × 5 = 15 cm; 45 − 15 = 30 cm; 4 gaps; 30 ÷ 4 = 7.5 cm.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Four decorative stitches",
+     "alt": "Stem stitch: slanting stitches beside each other like a rope. Chain stitch: a row of loops. Satin stitch: close parallel threads fill a leaf. French knot: small round knots."
+    },
+    {
+     "n": 2,
+     "title": "Spacing a border",
+     "alt": "A border 50 cm long with five stars, each 4 cm wide, and six gaps of 5 cm, also at both ends."
+    }
+   ],
+   "care": "Read this first: long threads pull the needle towards the face of the neighbour. Threads of 40 cm, seats at arm's length. Count the needles, they have larger eyes and are easily lost in thick cloth."
+  },
+  {
+   "id": "j2-fashion-design-and-garment-making-1-08",
+   "term": 1,
+   "week": 8,
+   "topic": "Hands-on Practice",
+   "subtopic": "A bed sheet: measuring, calculating, hemming",
+   "minutes": 80,
+   "covers": [],
+   "objectives": "By the end of the lesson, students should be able to:\n1. measure a mattress and calculate the size of a sheet.\n2. add hems and find the cloth to buy.\n3. sew a double hem on a corner sample.\n4. plan the spacing of a border for the sheet.",
+   "materials": "A mattress or a table with a box as model, tape measure, for the class one piece of sheeting at least 170 cm wide, pins (counted), chalk, thread, one machine; for each pair cotton 20 cm by 20 cm, needles (counted), gauge, squared paper.",
+   "previous_knowledge": "Students can sew a double hem from JSS 1, sew straight at the machine and space a border.",
+   "introduction": "Lay a cloth on the model that is as wide as the mattress and no wider. Pull at it: it slips off. \"What has this sheet forgotten?\" The sides, the part that is tucked in, and the hems.",
+   "presentation": "Step 1: Three measures. Measure with two students: length, width and thickness of the mattress. Our example: length 190 cm, width 90 cm, thickness 15 cm. We tuck in 20 cm on each side. Draw Figure 1 on the board.\n\nStep 2: Finished size. The sheet lies on top, goes down on both sides and is tucked under on both sides.\nWidth: 90 + 2 × 15 + 2 × 20 = 90 + 30 + 40 = 160 cm.\nLength: 190 + 2 × 15 + 2 × 20 = 190 + 30 + 40 = 260 cm.\n\nStep 3: Cut size. Now the hems.\nSide hems: 2 cm on each side: 160 + 2 × 2 = 164 cm.\nTop hem 8 cm, wide and firm; lower hem 3 cm: 260 + 8 + 3 = 271 cm.\nEach hem includes a first fold of 1 cm. Buy 2.75 m: 275 − 271 = 4 cm are left for straightening. Sheeting must be at least 164 cm wide. If the cloth is narrower, two pieces are joined with an enclosed seam, and the seam is calculated too. Groups calculate a second sheet: mattress 180 cm by 75 cm, thickness 10 cm, tuck 20 cm, same hems. Width 75 + 20 + 40 = 135, cut 139 cm. Length 180 + 20 + 40 = 240, cut 251 cm.\nEnd of the first period.\n\nStep 4: Hem the sample. Pairs sew the corner of a sheet with the piece of 20 cm.\n1. Side hem first: fold 1 cm, then 1 cm, pin, sew close to the inner fold.\n2. Then the lower hem: fold 1 cm, then 2 cm, over the side hem.\n3. Sew the open end of the hem shut with small stitches.\nThis order hides the raw ends in the corner. By hand use a hemming stitch or small backstitches.\n\nStep 5: The class sheet. The teacher and one student at a time work at the machine: long straight hems are the best practice after the paper roads. Two others carry the cloth, so that its weight does not pull at the needle. Do not remove pins while the machine runs. All sew at least 20 cm in the course of the week.\n\nStep 6: A border for the top. The top edge is 160 cm wide. We want 10 motifs of 5 cm. Motifs: 10 × 5 = 50 cm. Left: 160 − 50 = 110 cm. Gaps: 11, each 110 ÷ 11 = 10 cm. The border lies above the wide hem, where the sheet is folded back. Each group sews one motif when the hems are finished. The sheet can go to the sick bay or to a hostel.\n\nBoard summary:\nBed sheet (Figure 1), mattress 190 × 90 × 15 cm, tuck 20 cm\nFinished width: 90 + 2 × 15 + 2 × 20 = 160 cm\nFinished length: 190 + 2 × 15 + 2 × 20 = 260 cm\nCut width: 160 + 2 × 2 = 164 cm\nCut length: 260 + 8 + 3 = 271 cm; buy 2.75 m\nOrder: side hems, then lower and top hem, close the ends\nBorder: 160 − 10 × 5 = 110 cm; 110 ÷ 11 = 10 cm for each gap",
+   "evaluation": "1. Which three measures of the mattress do we need?\n2. A mattress is 120 cm wide and 20 cm thick; the tuck is 20 cm. How wide is the finished sheet?\n3. How wide must this sheet be cut with side hems of 2 cm?\n4. Which hems are sewn first, and why?\n5. Why do two helpers carry the cloth at the machine?\n6. How many gaps has a border with 10 motifs if there is a gap at both ends?\nAnswers:\n1. Length, width and thickness.\n2. 120 + 2 × 20 + 2 × 20 = 200 cm.\n3. 200 + 4 = 204 cm.\n4. The side hems, because then the lower and top hems cover their ends.\n5. The weight of the cloth would pull at the needle and bend or break it.\n6. 11 gaps.",
+   "conclusion": "Lay the class sheet, pinned or finished, on the model and tuck it in. \"Does it slip now?\" Pull gently. Count pins and needles.",
+   "assignment": "1. Measure a mattress at home, or take 190 cm by 140 cm by 20 cm, and calculate finished and cut size (tuck 20 cm, same hems).\n2. Sheeting costs 1,800 naira a metre. What do 2.75 m cost? (The price is an example.)\n3. Draw the corner of a hem in three steps.\nAnswers:\n1. For 190 by 140 by 20: width 140 + 40 + 40 = 220, cut 224 cm; length 190 + 40 + 40 = 270, cut 281 cm.\n2. 2.75 × 1,800 = 4,950 naira.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "How large must the sheet be?",
+     "alt": "Above: the mattress, 90 cm wide and 15 cm thick, with the sheet over it, down both sides and 20 cm under it: 160 cm. Below: the flat sheet, 271 cm by 164 cm, with top hem 8 cm, lower hem 3 cm, side hems 2 cm and the place of the mattress."
+    }
+   ],
+   "care": "Read this first: heavy cloth pulls at the needle and can break it. Two helpers carry the sheet, one student sews, you stand beside. No pin runs under the foot. Use a clean mattress or a table as model, nobody's bed at home is discussed."
+  },
+  {
+   "id": "j2-fashion-design-and-garment-making-1-09",
+   "term": 1,
+   "week": 9,
+   "topic": "Hands-on Practice",
+   "subtopic": "A simple top 1: pattern, laying and cutting",
+   "minutes": 80,
+   "covers": [],
+   "objectives": "By the end of the lesson, students should be able to:\n1. draft the pattern of a T-shaped top from a size chart.\n2. check whether the head fits through the neck opening.\n3. calculate width and length of the cloth.\n4. lay, cut and mark front and back.",
+   "materials": "For each group of four: paper 60 cm by 50 cm, long ruler, set square, pencil, tape measure, 50 cm of light cotton 115 cm wide (prewashed), pins (counted), chalk, cloth scissors, envelope.",
+   "previous_knowledge": "Students drafted a small bodice in JSS 1 and know fold, straight thread and seam allowance.",
+   "introduction": "Hold a T-shirt or buba flat against the board and draw round it. \"It looks like a letter T. How many different pieces do we need?\" Two, and they differ only at the neck.",
+   "presentation": "Step 1: Size and ease. The top is for a child of about eight years with a chest of 64 cm. It should be wide and airy, so we add 16 cm: 64 + 16 = 80 cm. The pattern shows a quarter: 80 ÷ 4 = 20 cm. We use the chart, so nobody in class is measured.\n\nStep 2: Draft the half pattern. Draw Figure 1. All follow with ruler and set square.\n1. A is the corner. From A straight down 44 cm: C, the length. This line is the middle and lies on the fold.\n2. From A to the right 26 cm: E, the end of the sleeve. This line is shoulder and sleeve in one.\n3. From E down 17 cm: the depth of the sleeve.\n4. From C to the right 20 cm, and straight up: the side of the body.\n5. Where sleeve and side meet, round the corner off with a curve of about 3 cm.\n6. Neck: from A to the right 11 cm. Down from A: 9 cm for the front, 3 cm for the back. Draw both curves.\nTrace the back on a second sheet with the higher neck.\n\nStep 3: Does the head fit? A child of this size has a head of about 52 to 53 cm round. The curves measure: front 31.5 cm, back 24 cm, together 55.5 cm. This is more than 53 cm, so the top goes on without a slit. Every neck without an opening must be tested like this.\nEnd of the first period.\n\nStep 4: Add and calculate. Allowance: 1.5 cm at shoulder, side and sleeve seam; sleeve end 2 cm; lower hem 3 cm; neck nothing, because it gets a bias strip.\nWidth of one piece opened: 2 × 26 = 52 cm, and 2 × 2 = 4 cm for the sleeve hems: 56 cm.\nFront and back side by side: 2 × 56 = 112 cm. On cloth of 115 cm 3 cm are left.\nLength: 1.5 + 44 + 3 = 48.5 cm. We buy 50 cm.\n\nStep 5: Lay and cut. Draw Figure 2. For two pieces side by side we need two folds: fold both selvedges to the middle, right side inside. Each double part is now about 28 cm wide, enough for half a piece. Lay the front on one fold and the back on the other. Arrows along the straight thread. Check aloud: fold on fold, two different necks, allowances drawn, prints upright. Then cut. Snip the middle of both necks 3 mm deep, and mark hem and seam lines on the wrong side.\n\nStep 6: Strips for the neck. Cut from another cloth on the bias, 3 cm wide: one strip of 34 cm for the front and one of 27 cm for the back. Put all into the envelope with the name of the group.\n\nBoard summary:\nTop for chest 64 cm: 64 + 16 = 80 cm; a quarter is 20 cm\nHalf pattern (Figure 1): length 44, half width 20, sleeve end 26 from the middle, sleeve depth 17\nNeck: 11 cm wide; front 9 cm deep, back 3 cm deep\nNeck round 31.5 + 24 = 55.5 cm; head about 53 cm: it fits\nAllowances: seams 1.5, sleeve end 2, lower hem 3, neck 0\nCloth (Figure 2): 2 × 56 = 112 cm wide; 1.5 + 44 + 3 = 48.5 cm long; buy 50 cm\nCheck fold, necks, arrows and allowances, then cut.",
+   "evaluation": "1. What is ease, and how much did we add?\n2. In what do front and back differ?\n3. The neck of a top measures 50 cm, the head 53 cm. What must be done?\n4. Why does the neck get no allowance?\n5. A longer top has 50 cm instead of 44 cm. How long is each piece cut?\n6. How wide are front and back together, and how much is left on 115 cm?\nAnswers:\n1. Extra width for comfort and movement; 16 cm.\n2. Only in the depth of the neck: front 9 cm, back 3 cm.\n3. The neck must be made larger or get a slit with a fastener.\n4. A bias strip is folded round its edge.\n5. 1.5 + 50 + 3 = 54.5 cm.\n6. 2 × 56 = 112 cm; 3 cm are left.",
+   "conclusion": "Hold front and back against each other: sides and sleeves must match, only the necks differ. Close the envelopes, count pins and scissors.",
+   "assignment": "1. Draw the half pattern on squared paper, one square for 2 cm, and write in all measures.\n2. The chest is 68 cm and the ease 16 cm. How wide is a quarter?\n3. Light cotton costs 1,600 naira a metre. What does the cloth for one top cost? (The price is an example.)\nAnswers:\n2. 68 + 16 = 84; 84 ÷ 4 = 21 cm.\n3. 0.5 × 1,600 = 800 naira.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Half pattern of the T-shaped top",
+     "alt": "From the middle: neck 11 cm, sleeve end 26 cm, body 20 cm wide. Sleeve depth 17 cm, length 44 cm. The front neck is 9 cm deep, the back neck, a broken red line, 3 cm. The middle lies on the fold."
+    },
+    {
+     "n": 2,
+     "title": "The cutting plan",
+     "alt": "The cloth is folded so that both selvedges meet in the middle; it lies double and 57.5 cm wide. The half front lies on the left fold, the half back on the right fold. The arrows run along the straight thread."
+    }
+   ],
+   "care": "Read this first: we work with a chart, nobody is measured. One student cuts, one keeps the pins. Check fold and neck of each group yourself before the first cut. Count scissors and pins."
+  },
+  {
+   "id": "j2-fashion-design-and-garment-making-1-10",
+   "term": 1,
+   "week": 10,
+   "topic": "Hands-on Practice",
+   "subtopic": "A simple top 2: sewing and finishing",
+   "minutes": 80,
+   "covers": [],
+   "objectives": "By the end of the lesson, students should be able to:\n1. put the pieces together in the right order.\n2. bind a neck edge with a bias strip.\n3. clip a curved seam without cutting the stitches.\n4. judge the top and name one thing to improve.",
+   "materials": "The cut tops of the groups with strips, pins, needles (counted), thread, small scissors, one machine, an iron used only by the teacher or with the teacher beside the student, a coat hanger, judging sheet.",
+   "previous_knowledge": "Students have cut a top, can sew an open seam, overcast edges and sew a double hem.",
+   "introduction": "Mix up six cards: \"hem\", \"shoulders\", \"press\", \"neck\", \"sides\", \"sleeve ends\". \"Which card must come before the others?\" Groups lay an order and defend it. Then work begins.",
+   "presentation": "Step 1: Plan the order. Draw Figure 1 on the board and compare with the cards. A rule helps: work flat as long as possible, and close the sides late.\n\nStep 2: Shoulders. Lay front on back, right sides inside, neck middles together. Pin and tack from the sleeve end to the neck, sew at 1.5 cm on the machine or with small backstitches. Overcast the edges and press the seam open. The teacher irons, or one student with the teacher beside.\n\nStep 3: The neck. Join the two strips at the ends with a slanting seam. Lay the strip on the right side of the neck, edge on edge, one join at a shoulder. Pin without stretching. At the end lay the strip 1 cm over its beginning and cut off the rest. Sew 7 mm from the edge. Snip the edge every 2 cm, only 4 mm deep. Fold the strip over the edge to the inside, turn under 7 mm and hem it down by hand. A strip that is pulled too tight makes the neck stand up.\nEnd of the first period.\n\nStep 4: Sleeve ends and sides. Hem the sleeve ends now, while the work still lies flat: 1 cm and again 1 cm. Then lay the top with the right side inside and pin from the sleeve end round the corner down to the lower edge. Tack, sew at 1.5 cm in one go. Sew the corner under the arm twice, because it bears the most pull. Snip into the curve three or four times and stop 2 mm before the stitches; without these cuts the corner pulls. Overcast.\n\nStep 5: Lower hem. Fold 1 cm, then 2 cm, pin, sew. Pull out all tacking threads, cut off ends, press. Search the top for pins with fingers and magnet, inside and outside.\n\nStep 6: Judge. Hang the top on the hanger. Each point gets 0, 1 or 2.\n1. Shoulders and sides are straight.\n2. The neck lies flat.\n3. The corner under the arm does not pull.\n4. The hems are even.\n5. The inside is neat and free of pins.\nThe best mark is 10. The group writes one sentence: \"Next time we will ...\". Because the work took many hands, the mark belongs to the group. Tops can be given to a children's home or a younger class.\n\nBoard summary:\nOrder (Figure 1)\n1. Shoulders, overcast, press open\n2. Bind the neck with the bias strip\n3. Hem the sleeve ends\n4. Sew sleeve and side in one seam, corner twice\n5. Clip the curve, stop 2 mm before the stitches; overcast\n6. Lower hem 1 cm + 2 cm, press, search for pins\nRule: work flat as long as possible.\nNeck strip: do not stretch; sew 7 mm from the edge; fold over; hem by hand\nJudge: seams, neck, corner, hems, inside; 5 × 2 = 10 points",
+   "evaluation": "1. Why are the sleeve ends hemmed before the sides are closed?\n2. Why is the corner under the arm sewn twice?\n3. How deep may you clip the curve?\n4. What happens if the bias strip is pulled tight?\n5. What is the last check before the top is given away?\n6. A group gets 2, 1, 2, 2 and 2 points. What is its mark out of 10?\nAnswers:\n1. The work still lies flat and is easier to sew.\n2. It bears the most pull.\n3. Up to 2 mm before the stitches.\n4. The neck puckers and stands up.\n5. Searching it for pins and needles inside and outside.\n6. 9 out of 10.",
+   "conclusion": "Show all hangers side by side. Each group names the hardest step and how it was solved. Look back on the term: from the thimble to a garment. Count needles, pins and scissors.",
+   "assignment": "1. Write the six steps of the top as a card for a friend who was absent.\n2. Draw the top with a border or a pocket of your design.\n3. Calculate the cost: cloth 800 naira, thread 150 naira, strip 100 naira. For what price would you sell it if the work should bring 700 naira? (Prices are examples.)\nAnswers:\n3. 800 + 150 + 100 = 1,050 naira; 1,050 + 700 = 1,750 naira.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "The order of work",
+     "alt": "1 shoulders joined, red. 2 the work lies open, the neck is bound with a blue strip. 3 hems at the sleeve ends. 4 sleeve and side in one red seam. 5 the curve under the arm enlarged, with cuts that end before the seam. 6 lower hem and finished top."
+    }
+   ],
+   "care": "Read this first: the iron is used by you, or by one student with you beside. Clip curves with small scissors, away from the other hand. Search each top for pins by hand and with a magnet before anybody puts it on."
+  },
+  {
+   "id": "j2-fashion-design-and-garment-making-2-01",
+   "term": 2,
+   "week": 1,
+   "topic": "Identification of Different Types of Fabric",
+   "subtopic": "Naming a fabric with eyes, fingers and a drop of water",
+   "minutes": 80,
+   "covers": [],
+   "objectives": "By the end of the lesson, students should be able to:\n1. name the marks of seven common fabrics.\n2. test a sample by looking, feeling, crushing and with a drop of water.\n3. use a key of questions to name a fabric.\n4. explain what a blend is and why the label has the last word.",
+   "materials": "For each group a tray with numbered samples 8 cm by 8 cm (cotton, linen if there is any, wool, silk or satin, polyester, nylon, rayon, a blend), a cup of water with a straw or teaspoon, a magnifying glass, a pin (counted), a table to fill in, some garment labels cut from old clothes.",
+   "previous_knowledge": "From JSS 1 students know plant, animal and artificial fibres and have counted threads.",
+   "introduction": "Hold up two white pieces that look alike, cotton and polyester. \"A customer wants a cool school shirt. The seller says both are cotton. Whom do we believe?\" We ask the cloth itself.",
+   "presentation": "Step 1: Four safe tests. We never burn cloth: some fabrics melt, drip and stick to the skin. Show each test once.\nLook: shine, hairs, even or uneven threads.\nFeel: cool or warm, smooth or rough, stiff or soft.\nCrush: press the sample in the fist while you count slowly to ten, open, look at the creases.\nDrop: put one drop of water on it. Does it soak in at once, slowly, or does it stand like a pearl?\n\nStep 2: What to expect. Explain with samples.\nCotton: dull, soft, creases, drinks the drop quickly.\nLinen: cool, thick and thin threads, creases sharply.\nWool: hairy, warm, springs back, the drop stands at first.\nSilk: fine soft shine, smooth, light and strong.\nRayon: soft, falls in fine folds, creases, drinks quickly, weak when wet.\nPolyester: hardly creases, dries fast, often takes the drop slowly.\nNylon: very smooth, light, strong, takes in very little water.\nA finish such as starch or wax can change the answer, so one test is never enough.\n\nStep 3: The key. Draw Figure 1 on the board. We begin at the top and answer yes or no until we reach a name. Do one sample together, aloud.\nEnd of the first period.\n\nStep 4: Groups test. Each group gets eight numbered samples and fills in the table: number, look, feel, crush, drop, our name for it. One tests, one writes, one holds the key, one asks, \"Are we sure?\" Then two groups compare. Where they differ, both repeat the test; nobody votes.\n\nStep 5: Blends and labels. A blend is made of two or more kinds of fibre, for example 65 percent polyester and 35 percent cotton. It takes something from both: it creases less than cotton and is cooler than pure polyester. Fingers cannot find such numbers. A label can: read three labels from the box. Calculate: a shirt weighs 200 g and the label says 35 percent cotton. 200 × 35 ÷ 100 = 70 g of cotton; the other 130 g are polyester.\n\nStep 6: What is it good for? Groups choose a fabric for a school shirt, a raincoat, a head tie with soft folds and a blanket, and give the reason from the tests, not from habit.\n\nBoard summary:\nSafe tests: look, feel, crush, drop of water. Never burn cloth.\nCotton: dull, creases, drinks quickly\nLinen: cool, uneven threads, sharp creases\nWool: hairy, springs back, drop stands at first\nSilk: soft shine, smooth, light\nRayon: soft folds, creases, drinks quickly\nPolyester: hardly creases, dries fast\nNylon: very smooth, strong, takes very little water\nUse the key (Figure 1) and at least two tests.\nBlend: two or more kinds of fibre together\n65 percent polyester, 35 percent cotton: in 200 g are 70 g of cotton\nThe label has the last word.",
+   "evaluation": "1. Name the four safe tests.\n2. Why do we not test cloth with fire?\n3. A sample is dull, creases strongly and drinks the drop at once. Which plant fibre is likely?\n4. Which two fabrics hardly crease and take in little water?\n5. What is a blend?\n6. A garment of 300 g is 40 percent cotton. How many grams of cotton are in it?\nAnswers:\n1. Look, feel, crush, drop of water.\n2. Some fabrics melt, drip and burn the skin, and clothes can catch fire.\n3. Cotton (or linen, if the threads are uneven and the cloth is cool).\n4. Polyester and nylon.\n5. A fabric made of two or more kinds of fibre.\n6. 300 × 40 ÷ 100 = 120 g.",
+   "conclusion": "Open the envelope with the true names of the samples. Each group names one sample that deceived it and says why. Collect the pins.",
+   "assignment": "1. Test three pieces of cloth at home with look, feel and crush. Write a table.\n2. Copy the key and lead one sample through it.\n3. A cloth of 250 g has 60 percent cotton. How many grams are not cotton?\nAnswers:\n3. 40 percent are not cotton: 250 × 40 ÷ 100 = 100 g.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "A key for seven fabrics",
+     "alt": "Questions with yes and no. The drop soaks in quickly: thick and thin threads, linen; if not, soft folds and weak when wet, rayon, otherwise cotton. The drop stays: hairy and springs back, wool; fine soft shine and creases, silk; otherwise polyester or nylon."
+    }
+   ],
+   "care": "Read this first: no fabric is burnt, not even as a show; melting drops stick to the skin and burn deeply. Labels come from old clothes in your box. Do not read the label on a student's clothes or judge what someone wears."
+  },
+  {
+   "id": "j2-fashion-design-and-garment-making-2-02",
+   "term": 2,
+   "week": 2,
+   "topic": "Sketching of Simple Styles in Garment Making",
+   "subtopic": "Pinafore and dungaree",
+   "minutes": 80,
+   "covers": [],
+   "objectives": "By the end of the lesson, students should be able to:\n1. name the parts of a pinafore and of a dungaree.\n2. sketch both flat, with a middle line and equal halves.\n3. show pockets, buttons and stitching lines in a sketch.\n4. write a short label that a tailor can work from.",
+   "materials": "Squared paper, pencil, ruler, eraser, colour pencils, a picture or a real pinafore and dungaree if there is one, thin paper for tracing.",
+   "previous_knowledge": "Students can sketch a blouse in six steps with a middle line and a box.",
+   "introduction": "Draw a bib with two straps on the board. \"What comes below it? You decide which garment this becomes.\" If a skirt follows it is a pinafore, if trouser legs follow it is a dungaree.",
+   "presentation": "Step 1: Two relatives. Draw Figure 1 on the board and name the parts.\nPinafore: a dress without sleeves, worn over a blouse or shirt. Parts: straps, bib or bodice, waistband, skirt.\nDungaree: trousers with a bib and straps. Parts: straps with buckles or buttons, bib with a pocket, waistband, side opening, legs. Workers wear it because the bib protects the clothes below.\nBoys and girls, adults and children can wear these garments. Ask, \"Where would you put a pocket so that a pencil does not fall out?\"\n\nStep 2: Measures of the sketch. A sketch is small, but its parts keep their share. We use 1 square for 0.5 cm.\nPinafore, 9 cm high: bib 3 cm, waistband 0.5 cm, skirt 5.5 cm. Check: 3 + 0.5 + 5.5 = 9 cm.\nDungaree, 12 cm high: bib 3 cm, waistband 0.5 cm, legs 8.5 cm. Check: 3 + 0.5 + 8.5 = 12 cm.\n\nStep 3: Sketch the pinafore. Draw Figure 2 step by step; all follow.\n1. Middle line of 9 cm.\n2. Waistband: 2 cm to each side, 0.5 cm high.\n3. Bib: 1.5 cm to each side, 3 cm high, straps above it.\n4. Skirt: from the waistband slanting out to 3.5 cm on each side.\n5. Pocket, buttons, stitching lines.\n6. Strong outline; rub out the help lines.\nEnd of the first period.\n\nStep 4: Sketch the dungaree. Middle line, waistband and bib as before. The seat is 2.5 cm to each side. The legs begin 3 cm below the waistband; there the middle line ends in a small V. Each leg is 2 cm wide at the foot. Draw the side opening with two buttons and the bib pocket. Straps cross at the back: make a small back view beside it.\n\nStep 5: Lines that speak. In a flat sketch every line has a meaning.\nStrong line: outline.\nThin line: a seam or an edge.\nBroken line: visible stitching.\nSmall circle: button. Circle with a line: buttonhole or stud.\nPartners exchange sketches. Can the partner point to every seam without asking?\n\nStep 6: Label it. Write beside the sketch: name, for whom, fabric, colour, fasteners, one special thing. Example: \"Pinafore for a school choir, dark blue cotton blend, two buttons at the straps, large patch pocket.\" Then change one thing only, for example the pocket or the length, on tracing paper. That gives a second style in three minutes.\n\nBoard summary:\nPinafore: bib, straps, waistband and skirt; worn over a blouse or shirt\nDungaree: bib, straps, waistband and trouser legs (Figure 1)\nSketch of the pinafore (Figure 2)\n1. Middle line 9 cm\n2. Waistband 2 cm to each side\n3. Bib 1.5 cm to each side, straps\n4. Skirt out to 3.5 cm on each side\n5. Pocket, buttons, stitching\n6. Strong outline\nStrong line: outline. Thin line: seam. Broken line: stitching. Small circle: button.\nLabel: name, for whom, fabric, colour, fasteners, special thing",
+   "evaluation": "1. What have pinafore and dungaree in common, and what is different?\n2. Name four parts of a dungaree.\n3. What does a broken line mean in a flat sketch?\n4. Why do we begin with a middle line?\n5. A sketch of a pinafore is 12 cm high: bib 4 cm, waistband 0.5 cm. How long is the skirt?\n6. Name four things that stand on the label.\nAnswers:\n1. Both have a bib, straps and a waistband; the pinafore has a skirt, the dungaree trouser legs.\n2. Any four: straps, bib, pocket, waistband, side opening, legs.\n3. Visible stitching.\n4. Both halves become equal.\n5. 12 − 4 − 0.5 = 7.5 cm.\n6. Any four: name, for whom, fabric, colour, fasteners, special thing.",
+   "conclusion": "Gallery of one minute: sketches lie on the desks, each student puts a pencil dot beside one line that speaks clearly.",
+   "assignment": "1. Draw a dungaree for a gardener with three useful pockets and label it.\n2. Draw the back view of your pinafore.\n3. Write which garment you would choose for painting in class, and why.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Pinafore and dungaree",
+     "alt": "Two flat sketches. Both have straps with buttons, a bib and a waistband. The pinafore on the left has a skirt with a pocket, the dungaree on the right has trouser legs, a bib pocket and a side opening with two buttons."
+    },
+    {
+     "n": 2,
+     "title": "A pinafore in six steps",
+     "alt": "1 a middle line of 9 cm. 2 the waistband on it. 3 bib and straps above. 4 the skirt slanting out below. 5 pocket, buttons and stitching lines. 6 the strong outline without help lines."
+    }
+   ]
+  },
+  {
+   "id": "j2-fashion-design-and-garment-making-2-03",
+   "term": 2,
+   "week": 3,
+   "topic": "Sketching of Simple Styles in Garment Making",
+   "subtopic": "Shirt with collar and pyjamas",
+   "minutes": 80,
+   "covers": [],
+   "objectives": "By the end of the lesson, students should be able to:\n1. draw a shirt collar with stand and points in the right order.\n2. sketch a shirt with collar, front band, pocket and cuffs.\n3. sketch pyjamas with elastic or cord at the waist.\n4. compare two sketches with a list.",
+   "materials": "Squared paper, pencil, ruler, eraser, a folded shirt as model, colour pencils, a paper collar cut from a strip.",
+   "previous_knowledge": "Students can draw bib, waistband and legs on a middle line.",
+   "introduction": "Lay a paper strip round the neck of a bottle and fold the upper part down. \"This is a shirt collar: something that stands and something that falls.\" Many drawings fail here, so we begin with the collar.",
+   "presentation": "Step 1: Collar first. Draw Figure 1 and let all follow three times.\n1. A short middle line; a flat curve of 3 cm for the back of the neck.\n2. The stand: two short lines that meet at the middle in front, like a small V.\n3. The falling part: from the top of the neck a slanting line outwards to the point, then back to the middle.\nMirror it on the other side. The points lie at the same height. Between them sits the first button.\n\nStep 2: The shirt. Draw Figure 2 step by step.\nBox: 8 cm wide, 10 cm high, middle line. Shoulders fall 1 cm to the sides.\nLong sleeves hang beside the body and end in cuffs 1 cm high.\nFront band: two thin lines, 0.5 cm to each side of the middle line. Buttons sit on the middle line, not beside it, with equal distances. From the first button to the last we have 8 cm and 5 buttons: there are 4 spaces, 8 ÷ 4 = 2 cm.\nPocket on the left side of the wearer; in the drawing this is the right side.\nBroken lines show the stitching at collar, cuffs and hem.\nEnd of the first period.\n\nStep 3: Pyjamas. Clothes for sleeping are wide, soft and without hard parts. Ask, \"What would disturb you when you turn round in bed?\" The jacket has a simple neck or a soft collar, large buttons and wide sleeves. The trousers are straight and have elastic or a cord in a casing. Elastic is drawn as short lines close together below the waist. The jacket is 9 cm long in our sketch, the trousers 13 cm. For small children we draw elastic, not a cord.\n\nStep 4: Print and stripes. Stripes run straight along the front, and slanting with the sleeve, because each piece has a straight thread of its kind. Draw stripes lightly on one half of the jacket. A print with animals or stars stands upright everywhere.\n\nStep 5: Check the list. Partners check each other with yes or no.\n1. Are both halves equal?\n2. Do the collar points lie at the same height?\n3. Do the buttons sit on the middle line, with equal spaces?\n4. Are cuffs, pocket and stitching shown?\n5. Could a tailor see what the neck looks like?\nEach \"no\" is repaired at once. Write the label: name, for whom, fabric, fasteners.\n\nBoard summary:\nShirt collar (Figure 1): 1 back of the neck 2 stand 3 falling part with points\nShirt (Figure 2): box 8 cm by 10 cm, shoulders, sleeves with cuffs, front band, buttons, pocket\nButtons sit on the middle line.\n5 buttons have 4 spaces: 8 ÷ 4 = 2 cm\nPyjamas: wide, soft, large buttons, elastic or cord in the trousers\nSmall children: elastic, no cord\nStripes follow the straight thread of each piece.\nCheck: halves, collar points, buttons, details, neck",
+   "evaluation": "1. Which two parts has a shirt collar?\n2. Where do the buttons of a shirt sit?\n3. There are 6 buttons over 10 cm. How large is each space?\n4. Name three features of good pyjamas.\n5. How do we show elastic in a sketch?\n6. Why do stripes on a sleeve often slant in the drawing?\nAnswers:\n1. The stand and the falling part.\n2. On the middle line of the front.\n3. 6 buttons have 5 spaces: 10 ÷ 5 = 2 cm.\n4. Any three: wide, soft, nothing hard, easy to close, simple neck, elastic.\n5. With short lines close together below the waist.\n6. They follow the straight thread of the sleeve, and the sleeve hangs at a slant.",
+   "conclusion": "Cover the board. Dictate the collar in three sentences; all draw it from memory and compare with Figure 1.",
+   "assignment": "1. Draw a shirt with short sleeves and another collar or neck.\n2. Draw pyjamas for a small child with a friendly print and label them.\n3. Work out the spaces for 7 buttons over 12 cm.\nAnswers:\n3. 7 buttons have 6 spaces: 12 ÷ 6 = 2 cm.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "The shirt collar in four pictures",
+     "alt": "1 a flat curve of 3 cm for the back of the neck on a middle line. 2 two lines meet in front like a small V, the stand. 3 the falling part with its point on one side. 4 the same on the other side, and the first button."
+    },
+    {
+     "n": 2,
+     "title": "Shirt with collar, and pyjamas",
+     "alt": "Left a flat sketch of a shirt with collar, front band with five buttons on the middle line, pocket, long sleeves with cuffs. Right pyjamas: a wide jacket with three large buttons and trousers with elastic at the waist."
+    }
+   ]
+  },
+  {
+   "id": "j2-fashion-design-and-garment-making-2-04",
+   "term": 2,
+   "week": 4,
+   "topic": "Disposal or Arrangement of Fullness",
+   "subtopic": "Darts, tucks and pleats",
+   "minutes": 80,
+   "covers": [],
+   "objectives": "By the end of the lesson, students should be able to:\n1. explain what fullness is and why it must be arranged.\n2. sew a dart that ends in a fine point.\n3. fold tucks and pleats exactly.\n4. calculate the width of cloth for pleats and tucks.",
+   "materials": "For each student a strip of paper 40 cm by 10 cm, cotton 20 cm by 20 cm, ruler, chalk, five pins and a needle (counted), thread, scissors; a paper skirt or a cone for showing.",
+   "previous_knowledge": "Students can mark, tack, backstitch and draw flat sketches.",
+   "introduction": "Lay a flat sheet of paper round a ball. It stands off in folds. \"The body is round, cloth is flat. Where do we put what is too much?\" This too much is called fullness. We may take it away in a planned way or make it a decoration.",
+   "presentation": "Step 1: Three ways to fold. Draw Figure 1 on the board.\nDart: a fold that is wide at one end and runs out to a point. It gives a hollow shape, for example at the waist or elbow.\nTuck: a narrow fold of equal width that is sewn along its whole length. It decorates and shortens; if it is let out, a child's dress grows with the child.\nPleat: a fold of equal width that is held only at the upper edge. Below it opens and gives room for walking.\n\nStep 2: Sew a dart. Mark on the wrong side of the cloth: at the edge two points 3 cm apart, in the middle between them a line of 9 cm down to the point. Join the points; this is a narrow triangle. Fold on the middle line, right sides inside, so that the slanting lines lie on each other. Pin, tack, and backstitch from the wide end to the point. The last three stitches run almost along the fold. Do not sew back at the point, because it becomes thick; tie the ends with a knot. Press the dart to one side.\nHow much narrower is the edge? By 3 cm, the width of the dart.\n\nStep 3: Tucks. A tuck of 1 cm takes 2 cm of cloth, because it is double. For 4 tucks of 1 cm we need 4 × 2 = 8 cm more. Fold one tuck, pin, and sew 1 cm from the fold with running stitches.\nEnd of the first period.\n\nStep 4: Pleats in paper. Fold the strip by marks: 3 cm shows, 3 cm goes back, 3 cm comes forward again. Each pleat of 3 cm takes 3 × 3 = 9 cm if the pleats touch each other. Let students measure the strip before and after: with 4 touching pleats 36 cm become 12 cm.\n\nStep 5: Calculate a skirt. The skirt part shall be 60 cm wide after pleating and have 10 pleats. Each pleat hides 2 × 3 = 6 cm.\nHidden: 10 × 6 = 60 cm.\nCloth: 60 + 60 = 120 cm, and 2 × 1.5 = 3 cm for the seams, together 123 cm.\nPairs calculate: 50 cm wide, 8 pleats, each hides 4 cm. 8 × 4 = 32; 50 + 32 = 82 cm; with seams 85 cm.\n\nStep 6: Pleats in cloth. Mark the lines with chalk 3 cm apart, fold, pin with the pins across, tack along the upper edge and once more 5 cm lower. Only then sew the upper edge. The tacking stays in until the pleats are pressed by the teacher.\n\nBoard summary:\nFullness: cloth that is more than the shape needs (Figure 1)\nDart: fold that ends in a point; shapes\nTuck: narrow fold sewn along its whole length; decorates, can be let out\nPleat: fold held only at the upper edge; gives room\nDart 3 cm wide: the edge becomes 3 cm narrower\nTuck of 1 cm takes 2 cm\nPleat of 3 cm hides 6 cm\nCloth = finished width + hidden cloth + seams\n60 + 10 × 6 + 3 = 123 cm\nSew a dart from the wide end to the point, tie the ends.",
+   "evaluation": "1. What does fullness mean in sewing?\n2. What is the difference between a tuck and a pleat?\n3. In which direction is a dart sewn?\n4. How much cloth do 5 tucks of 2 cm take?\n5. A finished width of 40 cm has 5 pleats, each hides 6 cm. How wide is the cloth without seams?\n6. Why is the end of a dart tied and not sewn back?\nAnswers:\n1. Cloth that is more than the shape needs and must be arranged.\n2. A tuck is sewn along its whole length, a pleat only at the upper edge.\n3. From the wide end to the point.\n4. 5 × 4 = 20 cm.\n5. 40 + 5 × 6 = 70 cm.\n6. Sewing back makes the point thick.",
+   "conclusion": "Show a sewn dart over the fist: the flat cloth has become a hollow. Name three places in the room or on the drawing where folds arrange fullness. Count needles and pins.",
+   "assignment": "1. Fold a paper strip of 45 cm into 5 touching pleats of 3 cm. How wide is it now? Measure and calculate.\n2. Draw dart, tuck and pleat and write one use for each.\n3. A curtain shall be 120 cm wide after pleating and have 12 pleats, each hides 10 cm. How wide must the cloth be without seams?\nAnswers:\n1. 5 × 9 = 45 cm of paper becomes 5 × 3 = 15 cm.\n3. 120 + 12 × 10 = 240 cm.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Dart, tuck and pleat",
+     "alt": "A dart is a triangle, 3 cm wide at the edge, that ends in a point. Tucks are narrow folds sewn along their whole length. Pleats are held by stitches above and open below. Seen from the edge, a touching pleat of 3 cm lies in three layers."
+    }
+   ],
+   "care": "Read this first: many pins lie in pleated cloth. Pin across the fold, count at the start and at the end. Only you press the pleats with the iron."
+  },
+  {
+   "id": "j2-fashion-design-and-garment-making-2-05",
+   "term": 2,
+   "week": 5,
+   "topic": "Disposal or Arrangement of Fullness",
+   "subtopic": "Gathers and honeycomb smocking",
+   "minutes": 80,
+   "covers": [],
+   "objectives": "By the end of the lesson, students should be able to:\n1. gather a strip evenly to a given width.\n2. sew it to a plain edge without lumps.\n3. mark a grid of dots and sew honeycomb smocking.\n4. choose gathers, pleats or smocking for a garment.",
+   "materials": "For each student a strip of thin cotton 30 cm by 10 cm, a plain piece of cotton 15 cm by 10 cm, a square of cotton 15 cm by 12 cm, strong thread, embroidery thread, needle and five pins (counted), ruler, pencil, gauge.",
+   "previous_knowledge": "Students know darts, tucks and pleats and can calculate hidden cloth.",
+   "introduction": "Pull a string through a paper bag and draw it together. \"No fold is measured, and yet everything finds its place.\" This soft way is called gathering. Then show a smocked piece that stretches like a honeycomb.",
+   "presentation": "Step 1: What gathers do. Gathers are many tiny folds on a thread. Skirts, sleeves and baby dresses use them where cloth shall be soft and wide. As a rule thin cloth is gathered to one half, thick cloth less. Our strip of 30 cm shall become 15 cm: 30 ÷ 15 = 2, twice as wide as before.\n\nStep 2: Gather. Draw Figure 1 on the board.\n1. Sew two rows of small running stitches, 5 mm and 10 mm from the edge. Leave long ends.\n2. Mark the middle of the strip and the middle of the plain edge.\n3. Pull both threads together from one end, push the cloth along, then from the other end.\n4. Wind the threads round a pin like an eight.\n5. Spread the folds with the needle until each half measures the same.\n\nStep 3: Join. Lay the gathered strip on the plain edge, right sides inside, middle on middle, ends on ends. Pin with the pins across. Tack, then sew between the two rows, with the gathered side up, so that you see every fold. Take out the lower row. Press only the seam, never the gathers flat.\nEnd of the first period.\n\nStep 4: The grid. Smocking holds gathers with visible stitches. For honeycomb smocking we mark dots on the right side with a sharp pencil: 1 cm apart in the row, and the rows 1 cm apart. A piece with 11 dots in a row and 6 rows has 11 × 6 = 66 dots. Draw Figure 2. Keep the dots tiny, because they stay on the cloth.\n\nStep 5: Sew the honeycomb. Work from left to right with two rows at a time.\n1. Come up at dot 1 of the upper row.\n2. Take a tiny stitch at dot 2 and again at dot 1, pull them together, sew once more over the place. This is a cell point.\n3. Slide the needle inside the fold down to dot 2 of the lower row and come up there.\n4. Take dot 3 and dot 2 of the lower row together.\n5. Slide up again to dot 3 of the upper row and join it with dot 4.\nSo the needle climbs up and down, and the thread between the rows is never seen. The next pair of rows begins below. Do not pull the sliding thread, or the piece will not stretch. Measure the width before and after, and write both numbers down.\n\nStep 6: Choose. Which way suits? A school skirt with sharp lines: pleats. The top of a baby dress: gathers. A child's dress that must stretch across the chest: smocking. A trouser waist at the back: darts.\n\nBoard summary:\nGathers: many tiny folds on a thread (Figure 1)\nTwo rows, 5 mm and 10 mm from the edge; mark the middle; pull both threads; spread evenly; sew between the rows\n30 cm gathered to 15 cm: 30 ÷ 15 = 2 times the width\nHoneycomb smocking (Figure 2)\nGrid of dots, 1 cm apart\nJoin dots 1 and 2 above, slide down, join dots 2 and 3 below, slide up, join dots 3 and 4\nThe thread between the rows runs inside the fold; do not pull it.\nSmocking is decorative and stretches.",
+   "evaluation": "1. Why do we sew two rows for gathering and not one?\n2. An edge of 25 cm gets a frill twice as wide. How long is the strip without seams?\n3. Why is the middle marked on both pieces?\n4. Which side lies up while you sew gathers to a plain edge?\n5. How many dots has a grid with 9 dots in a row and 7 rows?\n6. What happens if the sliding thread of a honeycomb is pulled tight?\nAnswers:\n1. The folds lie more evenly, and if one thread breaks the other holds.\n2. 2 × 25 = 50 cm.\n3. So that the fullness is spread equally on both halves.\n4. The gathered side.\n5. 9 × 7 = 63 dots.\n6. The piece cannot stretch any more.",
+   "conclusion": "Stretch the smocked pieces gently: the cells open and close. Three students read their two widths; the class says whose piece became narrowest. Count needles and pins.",
+   "assignment": "1. A frill for a pillow edge of 60 cm is twice as wide. How many strips of 40 cm must be joined, without counting the seams?\n2. Draw the way of the needle over eight dots in two rows.\n3. Compare pleats and gathers in three sentences.\nAnswers:\n1. 2 × 60 = 120 cm; 120 ÷ 40 = 3 strips.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Gathering in four steps",
+     "alt": "1 two rows of stitches 5 mm and 10 mm from the edge of a strip of 30 cm. 2 the middle is marked, both threads are pulled and wound round a pin. 3 the folds are spread and pinned to the band across the edge. 4 the seam; the strip is now 15 cm wide."
+    },
+    {
+     "n": 2,
+     "title": "Honeycomb smocking",
+     "alt": "Above a grid of dots. In the upper row dots 1 and 2, 3 and 4 and so on are joined, in the lower row dots 2 and 3, 4 and 5; broken blue lines show the hidden thread between the rows. Below the finished six-sided cells."
+    }
+   ],
+   "care": "Read this first: strong thread cuts into fingers when it is pulled hard; pull slowly from both ends. Count needles and pins, and look between the folds for lost pins."
+  },
+  {
+   "id": "j2-fashion-design-and-garment-making-2-06",
+   "term": 2,
+   "week": 6,
+   "topic": "Disposal or Arrangement of Fullness",
+   "subtopic": "A baby dress 1: safe design, pattern and cutting",
+   "minutes": 80,
+   "covers": [],
+   "objectives": "By the end of the lesson, students should be able to:\n1. name five rules for safe baby clothes.\n2. calculate the gathered width and the length of each piece.\n3. draw the cutting plan for the dress.\n4. cut and mark all pieces.",
+   "materials": "For each group of four 50 cm of soft cotton 115 cm wide (prewashed), paper, ruler, set square, pencil, chalk, pins (counted), cloth scissors, two flat buttons of about 1.5 cm, envelope, a baby doll or a rolled towel as model.",
+   "previous_knowledge": "Students can gather a strip to one half and know allowances and layout.",
+   "introduction": "Lay a coat with a hood cord, small loose buttons and a rough seam beside a soft baby dress. \"Which one would you put on a baby, and what frightens you about the other?\" Write the worries on the board: they become our rules.",
+   "presentation": "Step 1: Rules for baby clothes. Agree on five.\n1. Soft, washable cotton; no rough seams at the neck.\n2. No cords, ribbons or loops round the neck, because a baby can be strangled.\n3. Buttons sit so firmly that nobody can pull them off, because a baby swallows small things. No beads.\n4. Wide openings, easy to put on.\n5. No pin, not one, stays in the dress.\n\nStep 2: The design. The dress fits a baby of about nine months. A band lies round the chest, a gathered skirt hangs on it in front and at the back, two straps go over the shoulders and button at the back. Draw Figure 1 with the pieces.\n\nStep 3: Calculate. The chart gives a chest of 46 cm. We add 8 cm of ease: 46 + 8 = 54 cm round the band.\nBand: front and back each 54 ÷ 2 = 27 cm. Cut length 27 + 2 × 1.5 = 30 cm. The band is 5 cm high and double: 2 × 5 + 2 × 1.5 = 13 cm. Cut 2 strips 30 cm by 13 cm.\nSkirt: twice as wide as the band: 2 × 27 = 54 cm; with seams 54 + 3 = 57 cm. Length 28 cm, upper seam 1.5 cm, hem 4 cm: 28 + 1.5 + 4 = 33.5 cm. Cut 2 pieces 57 cm by 33.5 cm.\nStraps: 3 cm wide and double, seams 1 cm: 2 × 3 + 2 × 1 = 8 cm. Length 30 cm. Cut 2 strips.\nEnd of the first period.\n\nStep 4: Cutting plan. Draw Figure 2. All pieces are rectangles, so they fit well.\nLower row: the two skirt pieces side by side, 2 × 57 = 114 cm; on 115 cm this is just enough.\nUpper row: the two bands beside each other, 2 × 30 = 60 cm; then the two straps one above the other, 30 cm wide and 2 × 8 = 16 cm high. Together 60 + 30 = 90 cm.\nHeight: 33.5 + 16 = 49.5 cm. We buy 50 cm.\nSelvedges are firm and may lie at the side seams.\n\nStep 5: Draw and cut. Draw the rectangles with chalk directly on the wrong side of the single cloth, with the set square, no curves needed. One reads the plan, one draws, one checks each measure, one keeps the pins. Then cut along the lines. Write the name on each piece with chalk or a paper label: F for front, B for back, S for strap.\n\nStep 6: Mark. Middle of each skirt edge and each band edge with a notch of 3 mm. On the bands mark the place of the straps: 6 cm from the middle to each side, on the front and on the back. Check: 6 + 6 = 12 cm between the straps.\n\nBoard summary:\nSafe: soft cotton, no cords at the neck, firm buttons, wide opening, no pins left\nDress for about nine months, chest 46 + 8 = 54 cm (Figure 1)\nBand: 2 pieces 30 × 13 cm\nSkirt: 2 pieces 57 × 33.5 cm, gathered from 54 to 27 cm\nStraps: 2 pieces 30 × 8 cm\nPlan (Figure 2): 2 × 57 = 114 cm on 115 cm; 33.5 + 16 = 49.5 cm; buy 50 cm\nMark the middle of all edges and the straps 6 cm from the middle.",
+   "evaluation": "1. Name three rules for safe baby clothes.\n2. Why is a ribbon round the neck dangerous?\n3. A band is 60 cm round. How long is each half cut with seams of 1.5 cm?\n4. How wide is the skirt piece for a finished half of 30 cm if it is gathered to one half? Add the seams.\n5. Why is the band cut 13 cm high although it is only 5 cm high later?\n6. How much is left beside the two skirt pieces on cloth of 115 cm?\nAnswers:\n1. Any three: soft washable cotton, no cords at the neck, firm buttons and no beads, wide opening, no pins left.\n2. It can tighten and the baby cannot breathe.\n3. 60 ÷ 2 = 30; 30 + 3 = 33 cm.\n4. 2 × 30 = 60; 60 + 3 = 63 cm.\n5. It is double, and seams are added: 2 × 5 + 3 = 13 cm.\n6. 115 − 114 = 1 cm.",
+   "conclusion": "Lay the pieces on the table as a flat dress and hold the doll beside it. \"What must happen first?\" Close the envelopes; count pins and scissors.",
+   "assignment": "1. Draw the cutting plan on squared paper, 1 square for 5 cm, as well as it can be done.\n2. Change the skirt length from 28 cm to 32 cm. How much cloth is needed now?\n3. Write a short warning for a shop that sells baby clothes: two sentences.\nAnswers:\n2. 4 cm more: 49.5 + 4 = 53.5 cm.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "The pieces of the baby dress",
+     "alt": "Left the small dress with straps, band and gathered skirt. Right the pieces: two bands 30 cm by 13 cm, two straps 30 cm by 8 cm, two skirt pieces 57 cm by 33.5 cm. Below the sums for the measures."
+    },
+    {
+     "n": 2,
+     "title": "The cutting plan of the baby dress",
+     "alt": "On a cloth 115 cm wide and 50 cm high lie, below, the two skirt pieces side by side; above, the two bands and the two straps one over the other. Arrows show the straight thread."
+    }
+   ],
+   "care": "Read this first: clothes can harm a baby: no cords, ribbons or beads. Speak of accidents calmly; a student may have lost a small brother or sister. Use a doll or a towel as model, not a baby. Count pins and scissors."
+  },
+  {
+   "id": "j2-fashion-design-and-garment-making-2-07",
+   "term": 2,
+   "week": 7,
+   "topic": "Disposal or Arrangement of Fullness",
+   "subtopic": "A baby dress 2: sewing and testing",
+   "minutes": 80,
+   "covers": [],
+   "objectives": "By the end of the lesson, students should be able to:\n1. sew the dress in a sensible order.\n2. spread the gathers evenly between two notches.\n3. make straps and sew buttons on very firmly.\n4. test the dress for safety.",
+   "materials": "Cut pieces of the last lesson, needles and pins (counted), strong thread, small scissors, one machine, iron used by the teacher, two buttons for each group, a baby doll or a rolled towel 54 cm round, a spring balance or a bag of 1 kg if there is one.",
+   "previous_knowledge": "Students have the pieces of the baby dress, can gather, and can sew a button.",
+   "introduction": "Hold up one skirt piece of 57 cm and one band of 30 cm. \"This wide thing must go into this narrow thing. Who tells the other students how?\" A student repeats gathering in his or her words.",
+   "presentation": "Step 1: Share the work. Four students, four stations: skirt, bands, straps, control. After each step the control looks before the next step begins. Draw Figure 1 on the board.\n\nStep 2: Straps. Fold each strap along its length, right side inside, sew 1 cm from the long edge and across one short end. Cut the corner, turn it with the blunt end of a pencil, let the teacher press it. The finished strap is 3 cm wide.\n\nStep 3: Skirt to band. Gather the upper edge of both skirt pieces with two rows of stitches to 30 cm, seams included. Lay the band on it, right sides inside, middle on middle. The gathers begin 1.5 cm beside the ends, so the side seams stay flat. Pin, tack, sew at 1.5 cm. Fold the band up, away from the skirt. Do this for front and back.\nEnd of the first period.\n\nStep 4: Close the sides. Lay front and back together, right sides inside, seam on seam. Sew each side from the top of the band to the lower edge at 1.5 cm and overcast. The band is still open to its full height.\n\nStep 5: Finish the band. Turn the free edge of the band 1.5 cm to the wrong side. Fold the band in the middle to the inside, so that it covers the seam. Slide the open ends of the straps 1.5 cm deep under the inner edge of the front band at the marks; let the straps run up behind the band. Pin and hem the inner edge by hand. Sew each strap twice, also at the upper edge of the band, in a small square.\n\nStep 6: Hem and buttons. Hem below: 1 cm, then 3 cm. Lay the straps over the shoulders of the doll. Mark the buttonholes 1.5 cm from the strap ends; the teacher cuts them, students sew buttonhole stitch round them. Sew the buttons at the back band through both layers, eight times, with a small shank, and fasten the thread three times.\n\nLast comes the safety test. The control does it aloud: pull each button strongly for ten seconds; feel all seams; search for pins with magnet and fingers; no loose threads longer than 5 mm; wash before use. Only a dress that passes everything may be given away. A wide band slips on over the shoulders.\n\nBoard summary:\nOrder (Figure 1)\n1. Straps: sew, turn, press\n2. Gather each skirt piece to the band, sew at 1.5 cm\n3. Close the sides\n4. Fold the band inside, put the straps in, hem\n5. Lower hem 1 cm + 3 cm\n6. Buttonholes and buttons\nGathers begin beside the side seam, middle on middle.\nThe straps lie 6 cm from the middle and are sewn twice.\nButton: eight times through, shank, fasten three times\nSafety test: pull the buttons, feel the seams, search for pins, no loose threads, wash",
+   "evaluation": "1. Why do the gathers begin 1.5 cm beside the ends?\n2. What covers the seam between band and skirt?\n3. How wide is the hem altogether, and how is it folded?\n4. How is a button for a baby dress sewn on?\n5. Name three points of the safety test.\n6. Who may cut the buttonholes in our class?\nAnswers:\n1. So that the side seams stay flat.\n2. The inner half of the band.\n3. 4 cm: first 1 cm, then 3 cm.\n4. Eight times through both layers, with a shank, fastened three times.\n5. Any three: pull the buttons, feel the seams, search for pins, cut loose threads, wash.\n6. The teacher.",
+   "conclusion": "Put the dress on the doll or towel. The control of each group reads the test aloud and says \"passed\" or \"to be repaired\". Count needles, pins and scissors.",
+   "assignment": "1. Write the order of work in six short sentences.\n2. Draw the dress and add one safe decoration, for example a row of chain stitch.\n3. Calculate the cost: cloth 50 cm at 1,800 naira a metre, two buttons at 40 naira each, thread 120 naira. (Prices are examples.)\nAnswers:\n3. 0.5 × 1,800 = 900; 2 × 40 = 80; 900 + 80 + 120 = 1,100 naira.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Sewing the baby dress",
+     "alt": "1 a strap is sewn, turned and pressed, 3 cm wide. 2 the gathered skirt is sewn to the band. 3 both sides are closed, red. 4 the band is folded inside, the straps are set in. 5 the lower hem. 6 the back with two buttons at the band."
+    }
+   ],
+   "care": "Read this first: you do the safety test of each dress yourself: buttons, pins, loose threads. A dress that fails is not given to a baby. Only you cut buttonholes and use the iron; the machine one at a time beside you."
+  },
+  {
+   "id": "j2-fashion-design-and-garment-making-2-08",
+   "term": 2,
+   "week": 8,
+   "topic": "Garment Features",
+   "subtopic": "Collars, cuffs, pockets, belts and capes",
+   "minutes": 40,
+   "covers": [],
+   "objectives": "By the end of the lesson, students should be able to:\n1. name eight garment features and point them out on a drawing.\n2. say whether a feature is useful, decorative or both.\n3. tell four collars apart.\n4. design one garment with three features that fit together.",
+   "materials": "Paper models of a flat collar, a standing collar, a sailor collar and a patch pocket, a paper belt, drawings of garments, pencil, squared paper.",
+   "previous_knowledge": "Students can sketch shirts, pinafores and pyjamas.",
+   "introduction": "Draw the same plain dress three times. Add a collar to the first, two pockets to the second, a belt to the third. \"Same dress, three characters.\" The parts that make the difference are called garment features.",
+   "presentation": "Step 1: What features do. A garment feature is a part added to the basic shape. Ask of each one: does it work, does it decorate, or both? A pocket carries, a cuff closes the sleeve, a belt holds, a cape keeps off rain and wind, a collar frames the face.\n\nStep 2: Four collars. Lay the paper models round a bottle neck and draw Figure 1.\nPeter Pan collar: flat on the shoulders, with round ends.\nSailor collar: flat, V in front, a square falling on the back.\nStanding collar: a narrow band that stands up, as on many kaftans.\nShirt collar: a stand and a falling part with points.\nThe straighter the lower edge of a collar, the more it stands; the rounder, the flatter it lies. Let students test it with a straight and a round paper strip.\n\nStep 3: More features. Go on with the drawing.\nCuff: a band at the end of the sleeve, with button or turned up.\nPatch pocket: a piece sewn on from outside. In-seam pocket: a bag hidden in the side seam.\nBelt and waistband: a belt is loose and can be taken off, a waistband is sewn on.\nCape: a wide piece that falls from the neck over shoulders and arms, without sleeves.\n\nStep 4: Choose well. Three questions help the designer.\n1. Who wears it, and what for? A cook needs no wide cuffs near the fire. A baby gets no belt or cord at the neck.\n2. Does the fabric suit? A standing collar needs gum stay, a cape needs cloth that falls well.\n3. Is it too much? One feature speaks, others support it.\nGroups get a card, for example \"nurse\", \"farmer\", \"drummer in the school band\", choose three features and defend them. Each student then sketches the front with the three features and marks each with W for works or D for decorates.\n\nBoard summary:\nGarment feature: a part added to the basic shape; it works, decorates or does both\nCollars (Figure 1)\n1 Peter Pan: flat, round ends\n2 Sailor: flat, square at the back\n3 Standing: narrow band\n4 Shirt collar: stand and falling part\n5 Cuff: end of the sleeve\n6 Patch pocket and in-seam pocket\n7 Belt: loose; waistband: sewn on\n8 Cape: falls from the neck, no sleeves\nStraight lower edge: collar stands. Round lower edge: collar lies flat.\nChoose by wearer, use and fabric. One feature leads, others support.",
+   "evaluation": "1. What is a garment feature?\n2. Which collar has a square part on the back?\n3. What is the difference between a belt and a waistband?\n4. Which pocket cannot be seen from outside, and where does it lie?\n5. Why does a cook need narrow sleeves without wide cuffs?\n6. How must the lower edge be cut if a collar shall lie flat?\nAnswers:\n1. A part added to the basic shape that works or decorates or both.\n2. The sailor collar.\n3. A belt is loose and can be taken off; a waistband is sewn on.\n4. The in-seam pocket; it lies in the side seam.\n5. Wide cuffs could catch fire or hang into the food.\n6. Round, like the neck.",
+   "conclusion": "Describe a feature in one sentence without its name; the class guesses. Finish with the sentence: \"A good feature has a reason.\"",
+   "assignment": "1. Find five garment features in a street, a picture or a newspaper and draw them small.\n2. Design a jacket for a photographer with three features. Mark each with W or D.\n3. Explain why a patch pocket is easier to sew than an in-seam pocket, or why you think it is not.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Eight garment features",
+     "alt": "1 Peter Pan collar, flat with round ends. 2 sailor collar with a V in front. 3 standing collar, a narrow band. 4 shirt collar with points. 5 cuff at a sleeve. 6 a patch pocket outside and an in-seam pocket inside. 7 belt with buckle. 8 cape without sleeves."
+    }
+   ]
+  },
+  {
+   "id": "j2-fashion-design-and-garment-making-2-09",
+   "term": 2,
+   "week": 9,
+   "topic": "Sewing More Advanced Garment",
+   "subtopic": "A patch pocket and a flat collar",
+   "minutes": 80,
+   "covers": [],
+   "objectives": "By the end of the lesson, students should be able to:\n1. calculate, cut and prepare a patch pocket.\n2. sew it on so that the corners hold.\n3. draft a flat collar from the neck of a bodice pattern.\n4. sew and turn a collar with a smooth edge.",
+   "materials": "For each pair cotton 13 cm by 16.5 cm for the pocket and 20 cm by 20 cm as \"garment\", card 10 cm by 12 cm, the child's bodice pattern of JSS 1 (chest 56) in paper, paper, two pieces of firm cotton 25 cm by 25 cm for each group, needles and pins (counted), scissors, thread, one machine, iron used by the teacher.",
+   "previous_knowledge": "Students know garment features and have drafted the small bodice in JSS 1.",
+   "introduction": "Show a pocket whose upper corner has torn off. \"How did this happen, and what would you do differently?\" The hand goes in there a hundred times. A simple garment becomes better work through such small things.",
+   "presentation": "Step 1: Plan the pocket. Finished size 10 cm wide, 12 cm high.\nWidth: 10 + 2 × 1.5 = 13 cm.\nHeight: 12 + 1.5 below + 3 for the hem above = 16.5 cm.\nDraw Figure 1 on the board.\n\nStep 2: Prepare it. First the upper hem: 1 cm, then 2 cm, sew. Lay the card on the wrong side and fold the side allowances and the lower one over it; the teacher presses, or students crease with the back of a spoon. Take the card out and tack the folds.\n\nStep 3: Sew it on. Lay the ruler on the \"garment\" and mark two points at the same height. Pin the pocket, tack, sew close to the edge along three sides, 2 mm from the fold. The opening above stays open! At both upper corners sew a small triangle or go back three stitches: here the pull is greatest. On stripes the lines of pocket and garment meet.\nEnd of the first period.\n\nStep 4: Draft the collar. Draw Figure 2. Lay front and back bodice pattern together at the shoulders, neck points touching; at the armhole end let them overlap 1 cm. This small overlap makes the collar roll and hides its seam. Trace the neck from centre back to centre front. The two neck curves measured 5.5 cm and 8.5 cm: 5.5 + 8.5 = 14 cm for half a collar. Mark 5 cm out from the neck at many places and join the marks; round off the front end. Add 1 cm all round, but no seam at the centre back: it lies on the fold. Cut two pieces: upper and under collar.\n\nStep 5: Sew the collar. Groups work, one student at a time at the machine beside the teacher or all by hand.\n1. Lay the two pieces right sides inside, sew the outer edge at 1 cm. The neck edge stays open.\n2. Trim the seam to 5 mm and snip the curve every centimetre, not through the stitches.\n3. Turn it, roll the seam between finger and thumb a little to the under side, tack, press.\n4. Tack the neck edges together. In a dress it now lies between the neck and the bias strip and is sewn in with it.\n\nStep 6: Judge. Pocket: straight, corners strong, opening lies flat. Collar: both ends equally round, no points in the curve, seam not seen from above. Lay the left end on the right end: if they match, the work is good.\n\nBoard summary:\nPatch pocket 10 × 12 cm (Figure 1)\nCut: 10 + 3 = 13 cm; 12 + 1.5 + 3 = 16.5 cm\nUpper hem, fold round the card, tack, sew three sides, strengthen the upper corners\nFlat collar (Figure 2)\nShoulders together, overlap 1 cm at the armhole end\nHalf neck: 5.5 + 8.5 = 14 cm; collar 5 cm wide\nTwo pieces: upper and under collar, centre back on the fold\nSew the outer edge, trim to 5 mm, snip, turn, roll the seam under, press\nThe collar lies between neck and bias strip.",
+   "evaluation": "1. A pocket is 12 cm wide and 14 cm high. What size is cut with the same allowances?\n2. Why are the upper corners sewn more firmly?\n3. Which edge of the pocket is not sewn on?\n4. Why do the shoulders overlap a little when a flat collar is drafted?\n5. Why is the curve snipped before turning?\n6. The half neck is 15.5 cm. How long is the neck edge of the whole collar?\nAnswers:\n1. 12 + 3 = 15 cm wide; 14 + 4.5 = 18.5 cm high.\n2. The hand pulls there each time.\n3. The upper edge, the opening.\n4. The collar rolls a little and hides its seam.\n5. The edge can spread out, and the curve becomes smooth.\n6. 2 × 15.5 = 31 cm.",
+   "conclusion": "Put a pencil, a ruler and a hand into the pockets: do the corners hold? Lay the collars on the paper bodice. Count needles, pins and scissors.",
+   "assignment": "1. Draw three shapes for a patch pocket and write the cut size for one of them.\n2. Write the four steps of the collar in your words.\n3. Cut a paper collar 7 cm wide for the same neck. How does it change the look?",
+   "figures": [
+    {
+     "n": 1,
+     "title": "The patch pocket",
+     "alt": "Left the cut piece, 13 cm by 16.5 cm, with the finished size of 10 cm by 12 cm as a broken line and 3 cm hem above. Right the pocket sewn on along three sides, open above, with small triangles of stitches at the upper corners."
+    },
+    {
+     "n": 2,
+     "title": "Drafting a flat collar",
+     "alt": "The front bodice pattern lies below, the back pattern above it; the neck points touch, the shoulders overlap by 1 cm at the armhole. The collar, 5 cm wide, runs along the neck of 14 cm from the centre back to a round end at the centre front."
+    }
+   ],
+   "care": "Read this first: at thick corners the needle can break. Sew them slowly by hand wheel, one student beside you. Trim and snip curves away from the hand. Only you use the iron. Count needles, pins and scissors."
+  },
+  {
+   "id": "j2-fashion-design-and-garment-making-2-10",
+   "term": 2,
+   "week": 10,
+   "topic": "Drafting Pattern for Gown",
+   "subtopic": "The first four blocks: bodice and skirt",
+   "minutes": 80,
+   "covers": [],
+   "objectives": "By the end of the lesson, students should be able to:\n1. explain what a block is and name the five blocks of a gown.\n2. calculate quarter widths from a size chart.\n3. draft back and front bodice and one skirt block.\n4. check that parts which meet have the same length.",
+   "materials": "For each group large paper (two sheets 60 cm by 60 cm), long ruler, set square, tape measure, pencil, eraser, scissors, the size chart on the board; squared paper for each student.",
+   "previous_knowledge": "Students drafted a bodice for a small child in JSS 1 and can calculate ease and quarters.",
+   "introduction": "Show the envelope with last year's bodice for a small child. \"This grew into a waistcoat. What do we need if it shall become a gown for an older child?\" More length, a skirt and sleeves: five blocks.",
+   "presentation": "Step 1: Five blocks, one chart. A block is a basic pattern without seams and without style. The gown needs back bodice, front bodice, back skirt, front skirt and sleeve. Today we draft four, next term the sleeve. Our chart, invented for practice: neck 32, chest 72, waist 62, hip 78, shoulder 11, back length 32.5 cm. We work with the chart, so nobody's numbers are needed.\n\nStep 2: Quarters. We draw a quarter each time and add ease first.\nChest: 72 + 6 = 78; 78 ÷ 4 = 19.5 cm.\nWaist: 62 + 4 = 66; 66 ÷ 4 = 16.5 cm.\nHip: 78 + 4 = 82; 82 ÷ 4 = 20.5 cm.\n\nStep 3: Back bodice. Draw Figure 1 on the board; a jigsaw of tasks: one measures, one draws, one reads, one checks.\n1. A is the corner. Down from A: B 1.5 cm, D 17 cm (chest line), C 34 cm (waist: 1.5 cm + back length 32.5 cm).\n2. From A to the right 5.5 cm: N. Curve from N to B: the back neck.\n3. S lies 16 cm to the right and 3 cm down. Join N and S: the shoulder, about 11 cm.\n4. From D to the right 19.5 cm: E. From C to the right 16.5 cm: W. Join E and W: the side.\n5. Armhole: from S down, 15 cm from the middle line at half height, then a round curve to E.\n\nStep 4: Front bodice. Trace the back and change two things. The neck goes down 7.5 cm instead of 1.5 cm. The armhole is cut 1 cm deeper: 14 cm from the middle line.\nTest: back neck 6 cm and front neck 10.4 cm, together 16.4 cm; the whole neck is 2 × 16.4 = 32.8 cm. The chart says 32 cm, so it fits. Armhole: back 16.5 cm, front 17.7 cm, together 34.2 cm. Write this number down for the sleeve.\nEnd of the first period.\n\nStep 5: Skirt block. Draw Figure 2.\n1. Corner A. From A 1 cm down: B, the waist at the middle. From B down 16 cm: H, the hip line. From B down 50 cm: C, the hem.\n2. From A to the right 16.5 cm: W, the waist at the side. Curve from W to B.\n3. From H to the right 20.5 cm: K. Draw the side from W in a soft curve to K, and from K straight down to the hem.\nFront and back skirt are alike in our simple block; mark one F and one B.\n\nStep 6: What meets must match. Check with the tape: waist of the bodice 16.5 cm, waist of the skirt about 16.5 cm; both side seams of the bodice alike; both shoulders alike. Correct before you cut. Write on each piece: name, size, \"no seams added\", fold line. Keep the blocks in a labelled envelope.\n\nBoard summary:\nBlock: basic pattern without seams and style\nGown: back bodice, front bodice, back skirt, front skirt, sleeve\nChart: neck 32, chest 72, waist 62, hip 78, shoulder 11, back length 32.5 cm\nQuarters: chest 19.5, waist 16.5, hip 20.5 cm\nBodice (Figure 1): neck 5.5 wide; back 1.5 deep, front 7.5 deep; shoulder point 16 across, 3 down; chest line 17; waist 34\nArmhole 16.5 + 17.7 = 34.2 cm\nSkirt (Figure 2): hip line 16 cm below the waist, length 50 cm\nCheck: waist on waist, side on side, shoulder on shoulder",
+   "evaluation": "1. Name the five blocks of a gown.\n2. What is not included in a block?\n3. The hip is 82 cm and the ease 4 cm. How wide is a quarter?\n4. In which two places does the front bodice differ from the back?\n5. Why must bodice and skirt have the same waist measure?\n6. The half neck measures 15 cm on a draft; the chart says 32 cm. What do you do?\nAnswers:\n1. Back bodice, front bodice, back skirt, front skirt, sleeve.\n2. Seam allowances and style.\n3. 82 + 4 = 86; 86 ÷ 4 = 21.5 cm.\n4. The front neck is deeper and the front armhole is cut deeper.\n5. They are sewn together there.\n6. The whole neck is only 30 cm, too tight; make the neck a little wider or deeper.",
+   "conclusion": "Lay the four blocks on the floor, bodice above skirt. \"What is still missing?\" The sleeve, first lesson of next term. Look back on the term in one sentence each.",
+   "assignment": "1. Draw the back bodice on squared paper, one square for 1 cm or for 2 cm, with all letters.\n2. Calculate the quarters for chest 76, waist 64 and hip 82 cm with the same ease.\n3. Write down which edges of the five blocks must have the same length.\nAnswers:\n2. (76 + 6) ÷ 4 = 20.5 cm; (64 + 4) ÷ 4 = 17 cm; (82 + 4) ÷ 4 = 21.5 cm.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Bodice blocks for chest 72",
+     "alt": "Half of the back with the letters A, B, N, S, D, E, C and W: chest line at 17 cm, 19.5 cm wide; waist at 34 cm, 16.5 cm wide. Red broken lines show the front: neck 7.5 cm deep and an armhole cut 1 cm deeper."
+    },
+    {
+     "n": 2,
+     "title": "The skirt block",
+     "alt": "A quarter of the skirt: waist 16.5 cm, the middle 1 cm lower than the side; hip line 16 cm below the waist, 20.5 cm wide; length 50 cm; the side runs in a soft curve to the hip and then straight down."
+    }
+   ],
+   "care": "Read this first: the numbers in the chart are invented for practice. Do not measure students for it and do not compare anybody with it. Stop remarks about bodies at once."
+  },
+  {
+   "id": "j2-fashion-design-and-garment-making-3-01",
+   "term": 3,
+   "week": 1,
+   "topic": "Drafting Pattern for Gown",
+   "subtopic": "The sleeve block, and from five blocks to a gown",
+   "minutes": 80,
+   "covers": [],
+   "objectives": "By the end of the lesson, students should be able to:\n1. draft a sleeve block that fits the armhole.\n2. compare the sleeve cap with the armhole and explain ease.\n3. choose a style and add seams to the five blocks.\n4. calculate the cloth for a gown with short sleeves.",
+   "materials": "The four blocks of last term, large paper, long ruler, set square, tape measure, pencil, scissors, brown paper, squared paper, the size chart on the board.",
+   "previous_knowledge": "Students have drafted bodice and skirt blocks for chest 72 and wrote down the armhole: 34.2 cm.",
+   "introduction": "Roll a rectangle of paper round a student's pencil case like a tube and hold it at the armhole of the paper bodice. \"Why does it stand off like a pipe?\" The top must be a hill, not a straight line. The hill is called the sleeve cap.",
+   "presentation": "Step 1: Numbers of the sleeve. Chart for our practice size: arm length 46 cm, wrist with ease 18 cm. Width of the sleeve at its widest place: 26 cm, half of it 13 cm. Height of the cap: 11 cm.\n\nStep 2: Draft the sleeve. Draw Figure 1 on the board; groups follow.\n1. A line of 46 cm straight down: T at the top, H at the hand. This is the middle and the straight thread.\n2. From T down 11 cm: the width line. On it 13 cm to each side: B at the back, F in front.\n3. Join T with B and T with F by thin slanting lines. Each measures about 17 cm; together 34 cm, nearly the armhole.\n4. Draw the cap round these lines: above them near the top, below them near B and F. The front is hollowed a little more. Mark the front with one notch, the back with two.\n5. At H 9 cm to each side. Join with B and F.\n\nStep 3: Compare. Measure the curved cap with the tape on its edge: about 36 cm. The armhole has 34.2 cm. The cap is about 2 cm longer. This is ease: it is held in with tiny gathers when the sleeve is sewn, and the sleeve gets a round top. A cap that is shorter than the armhole cannot be sewn in.\nEnd of the first period.\n\nStep 4: Five blocks, one gown. Lay all five blocks on the floor and draw Figure 2. Our style: a gown with a seam at the waist, short sleeves of 18 cm from T, and an opening at the centre back. Trace the blocks on brown paper; the blocks themselves stay whole. Now add:\nShoulder, side, sleeve and waist seams 1.5 cm. Neck and armhole 1 cm. Skirt hem 4 cm, sleeve hem 3 cm. Centre back 2 cm for the fastening; centre front on the fold.\n\nStep 5: Calculate the cloth. The cloth of 115 cm is folded in half: 115 ÷ 2 = 57.5 cm double.\nSkirt: front 20.5 + 1.5 = 22 cm, back 20.5 + 1.5 + 2 = 24 cm, side by side 46 cm. Length 50 + 1.5 + 4 = 55.5 cm.\nBodice: also beside each other. Length 34 + 1.5 + 1.5 = 37 cm.\nSleeve: 18 + 1 + 3 = 22 cm.\nTogether: 55.5 + 37 + 22 = 114.5 cm. We would buy 1.20 m.\n\nStep 6: Write on every piece. Name, size, how often it is cut, straight thread, fold, notches. Count: how many cloth pieces will there be? Front bodice 1, back bodice 2, front skirt 1, back skirt 2, sleeves 2: together 8.\n\nBoard summary:\nSleeve block (Figure 1): length 46, width 26, cap 11 cm high, wrist 18 cm\nSlanting lines 17 + 17 = 34 cm, armhole 34.2 cm\nCap curve about 36 cm: about 2 cm of ease, held in\nFront one notch, back two notches\nFrom blocks to a gown (Figure 2): trace, choose the style, add seams\nSeams 1.5; neck and armhole 1; skirt hem 4; sleeve hem 3; centre back 2 cm\nCloth: 55.5 + 37 + 22 = 114.5 cm; buy 1.20 m\nPieces: 1 + 2 + 1 + 2 + 2 = 8",
+   "evaluation": "1. What is the round top of a sleeve called?\n2. Why is the cap longer than the armhole?\n3. The armhole is 36 cm, a cap curve 35 cm. Is the sleeve right? Give the reason.\n4. How do we tell front and back of a sleeve apart?\n5. A skirt of 55 cm gets 1.5 cm at the waist and a hem of 4 cm. How long is it cut?\n6. Which line of the gown lies on the fold, and why not the centre back?\nAnswers:\n1. The sleeve cap.\n2. The extra length is held in and gives the sleeve a round top.\n3. No, the cap is shorter than the armhole; it should be a little longer.\n4. One notch in front, two at the back; the front is more hollow.\n5. 55 + 1.5 + 4 = 60.5 cm.\n6. The centre front; at the centre back the gown needs an opening.",
+   "conclusion": "Set the paper sleeve into the paper bodice with sticky tape. It stands like an arm. Each group names one edge that must match another.",
+   "assignment": "1. Draw the sleeve block on squared paper, one square for 2 cm.\n2. The gown gets long sleeves of 46 cm instead of 18 cm. How much longer must the cloth be?\n3. Make a list of the pieces with \"cut 1 on the fold\" or \"cut 2\".\nAnswers:\n2. 46 − 18 = 28 cm longer.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "The sleeve block",
+     "alt": "A sleeve with the points T at the top, B at the back, F in front and H at the hand. Length 46 cm, cap 11 cm high, 13 cm to each side, 9 cm to each side at the hand. Two notches at the back, one in front."
+    },
+    {
+     "n": 2,
+     "title": "From five blocks to one gown",
+     "alt": "Left the five blocks: front and back bodice, front and back skirt, sleeve. An arrow leads to a gown with short sleeves and a seam at the waist."
+    }
+   ]
+  },
+  {
+   "id": "j2-fashion-design-and-garment-making-3-02",
+   "term": 3,
+   "week": 2,
+   "topic": "Transferring Patterns onto Fabrics and Assemble",
+   "subtopic": "Tracing wheel, carbon paper, shears, and joining the pieces",
+   "minutes": 80,
+   "covers": [],
+   "objectives": "By the end of the lesson, students should be able to:\n1. pin a pattern on cloth and check it before cutting.\n2. transfer marks with tracing wheel and dressmaker's carbon, or with chalk and pins.\n3. cut with shears without lifting the cloth.\n4. put the pieces of a gown together in the right order.",
+   "materials": "For each group a pattern piece (front bodice of the practice size), a double piece of cotton 30 cm by 45 cm, pins (counted), weights such as clean stones, cloth shears, tracing wheel and dressmaker's carbon if there are any, chalk, ruler, cardboard to protect the table; five paper blocks at quarter size, sticky tape.",
+   "previous_knowledge": "Students have five blocks with seams added and know the plan for a gown.",
+   "introduction": "Show two cloth pieces, one with marks and one without. \"Which one can be sewn by a person who has never seen the pattern?\" The marks are a letter from the cutter to the sewer.",
+   "presentation": "Step 1: Prepare and lay. The cloth is washed, dry, pressed and flat. Fold it with the right side inside. Lay the pattern so that its arrow has the same distance from the selvedge at both ends. Measure both: 12 cm above and 12 cm below is straight; 12 cm and 10 cm is slanting. Pin inside the cutting line, with the pins lying flat, first the fold and the corners, then the sides. Stones can hold it as well.\n\nStep 2: Cut with shears. Shears are long scissors with a bent handle; the lower blade glides along the table and the cloth is hardly lifted. The free hand lies flat beside the line. Open wide, cut long, stop before the tip closes at a corner. Do not turn the cloth: walk round the table. One student cuts, nobody pushes.\n\nStep 3: Transfer the marks. Draw Figure 1 on the board. Put cardboard on the table. Lay dressmaker's carbon with its coloured side on the wrong sides of both layers: one sheet below, one above. Roll the tracing wheel along ruler and seam line. Light pressure is enough. Test on a remnant first, because some colours do not wash out. Never use office carbon, it stains.\nWithout wheel: push a pin through line and both layers, mark both sides of the pin with chalk, join the dots with the ruler.\nTransfer seam lines, waist, notches, pocket places, middle lines.\nEnd of the first period.\n\nStep 4: Which edge meets which? Groups lay out the small paper gown at quarter size and draw Figure 2. Name the pairs: shoulder with shoulder, side with side, cap with armhole, waist with waist. Notch meets notch.\n\nStep 5: Assemble in order. Tape the paper gown together while one reads.\n1. Shoulders of the bodice.\n2. Sleeves into the armholes, while the work is flat.\n3. Side seam and sleeve seam in one go.\n4. Side seams of the skirt.\n5. Bodice to skirt at the waist, side seam on side seam.\n6. Opening at the back, neck, hems.\nAfter each step the reader asks, \"Right side inside? Notches together?\" Pieces that were joined wrongly are taken apart; nobody is laughed at, a paper model is there for mistakes.\n\nStep 6: Tack before you sew. In real cloth each seam is pinned, tacked, tried on a dummy or measured, and only then sewn. Each student tacks one side seam of the cut bodice on the marked lines. Look from the other side: do the stitches meet the line there too?\n\nBoard summary:\nLay: right side inside; arrow equally far from the selvedge above and below\nPins flat, inside the cutting line\nShears: lower blade stays on the table, free hand flat, walk round the table\nMarks (Figure 1): dressmaker's carbon and tracing wheel, or pin and chalk; on the wrong side; test first\nJoining (Figure 2)\n1. Shoulders 2. Sleeves into the armholes\n3. Side and sleeve seam 4. Skirt sides\n5. Bodice to skirt 6. Opening, neck, hems\nPin, tack, test, then sew.",
+   "evaluation": "1. How do you check that a pattern lies straight on the cloth?\n2. Why does the lower blade of the shears stay on the table?\n3. On which side of the cloth do the marks belong?\n4. Which edge meets the cap of the sleeve?\n5. Put in order: bodice to skirt, shoulders, hems, sleeves.\n6. How can you transfer a line without a tracing wheel?\nAnswers:\n1. The arrow has the same distance from the selvedge at both ends.\n2. The cloth is hardly lifted, and both layers are cut alike.\n3. On the wrong side.\n4. The armhole.\n5. Shoulders, sleeves, bodice to skirt, hems.\n6. Push pins through both layers along the line, mark them with chalk and join the dots.",
+   "conclusion": "Mix the five paper blocks of one group. Another group lays the gown in one minute. Count needles, pins and shears.",
+   "assignment": "1. Write a check list with six questions for the moment before cutting.\n2. Draw the five pieces and colour edges that meet in the same colour.\n3. The arrow is 15 cm from the selvedge above and 13.5 cm below. By how much must the lower end be moved, and in which direction?\nAnswers:\n3. 15 − 13.5 = 1.5 cm away from the selvedge.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Marking two layers at once",
+     "alt": "A tracing wheel with teeth rolls over the pattern. Below lie, drawn apart: carbon with the colour down, two layers of cloth, carbon with the colour up, cardboard."
+    },
+    {
+     "n": 2,
+     "title": "Which edge meets which?",
+     "alt": "The five pieces with coloured edges. Red shoulder meets red shoulder, blue sleeve cap meets the blue armhole, green sides meet green sides, black broken waist lines meet."
+    }
+   ],
+   "care": "Read this first: shears are heavy; they lie closed in the middle of the table and are carried by you. The tracing wheel has sharp teeth, never roll it on the skin. Cardboard lies below. Count pins, shears and wheels."
+  },
+  {
+   "id": "j2-fashion-design-and-garment-making-3-03",
+   "term": 3,
+   "week": 3,
+   "topic": "Sewing More Advanced Garment",
+   "subtopic": "Four-gore skirt and flared skirt",
+   "minutes": 80,
+   "covers": [],
+   "objectives": "By the end of the lesson, students should be able to:\n1. draft one gore of a four-gore skirt.\n2. save cloth by turning every second gore.\n3. calculate the waist radius of a half-circle skirt.\n4. compare the width of two hems.",
+   "materials": "Squared paper, large paper, long ruler, string, pencil, drawing pin with a cork (kept by the teacher), scissors, sticky tape, tape measure, thin cloth or tissue paper for the model.",
+   "previous_knowledge": "Students know the skirt block and the size chart (waist 62, hip 78) and can calculate ease.",
+   "introduction": "Let two paper skirts swing on a string, one straight, one flared. \"Both have the same waist. Where does the movement come from?\" The hem is wider. Today we make width without gathers.",
+   "presentation": "Step 1: What a gore is. A gore is a long panel that is narrow at the waist and wide at the hem. Four equal gores sewn together make a skirt: two in front, two at the back.\n\nStep 2: Draft one gore. Draw Figure 1 on the board.\nWaist: 62 + 2 = 64 cm; one gore 64 ÷ 4 = 16 cm.\nHip: 78 + 4 = 82 cm; one gore 82 ÷ 4 = 20.5 cm, 16 cm below the waist.\nHem: 30 cm; length 50 cm.\nDraw the middle line of 50 cm, the straight thread. Mark 8 cm to each side at the waist and 15 cm at the hem. Join the points. Measure at the hip line: about 20.5 cm, so it fits. Add 1.5 cm at the sides and the waist, 3 cm at the hem. Cut length: 50 + 1.5 + 3 = 54.5 cm.\nHem of the whole skirt: 4 × 30 = 120 cm.\n\nStep 3: Turn and save. With seams one gore is 30 + 3 = 33 cm wide at the hem. If all stand upright, four need 4 × 33 = 132 cm, more than 115 cm, so a second row is needed: 2 × 54.5 = 109 cm of cloth. If every second gore stands on its head, all four fit into one row, and 54.5 cm are enough. This works only if the cloth has no pattern with an upper and a lower end.\nEnd of the first period.\n\nStep 4: The half circle. A flared skirt can be cut from half a circle. It has only one seam, where the two straight edges meet; the opening is left there. Draw Figure 2.\nWaist: 62 + 1 = 63 cm. Half circle = 3.14 × radius. Radius: 63 ÷ 3.14 = 20.06, about 20 cm.\nLength 35 cm: the hem has the radius 20 + 35 = 55 cm.\nWidth of the cloth: with a narrow hem of 1.5 cm the radius is 56.5 cm, and 2 × 56.5 = 113 cm. It fits on 115 cm. Put the centre 1.5 cm below the edge of the cloth: the straight edges need this for the seam.\nAt the waist we cut 1.5 cm nearer to the centre, because the seam needs cloth: 20 − 1.5 = 18.5 cm.\n\nStep 5: Draw with a string. Make the model at quarter size: waist radius 5 cm, hem radius 13.75 cm. Tie a pencil to a string, hold the other end at the middle of the long edge of the paper and draw both half circles. Cut, bend into a skirt, tape the seam.\n\nStep 6: Compare. Hem of the half circle: 3.14 × 55 = 172.7 cm. The four-gore skirt has 120 cm. It swings more. Its hem stretches where the threads run slanting; let such a skirt hang for a day before hemming. Which one suits a school uniform, which one a dance?\n\nBoard summary:\nGore: panel, narrow at the waist, wide at the hem (Figure 1)\nWaist 64 ÷ 4 = 16 cm; hip 82 ÷ 4 = 20.5 cm; hem 30 cm; length 50 cm\nFour hems: 4 × 30 = 120 cm\nEvery second gore turned round: one row of 54.5 cm is enough\nHalf-circle skirt (Figure 2)\nRadius of the waist = waist ÷ 3.14: 63 ÷ 3.14, about 20 cm\nHem radius: 20 + 35 = 55 cm\nHem: 3.14 × 55 = 172.7 cm\nCut the waist at 18.5 cm; let the skirt hang before hemming.",
+   "evaluation": "1. What is a gore?\n2. The waist with ease is 68 cm. How wide is each of four gores at the waist?\n3. When may gores not be turned round?\n4. Find the waist radius of a half-circle skirt for a waist of 78.5 cm.\n5. Why is the waist cut 1.5 cm nearer to the centre?\n6. Which of our two skirts has the wider hem, and by how much?\nAnswers:\n1. A long panel of a skirt, narrow at the waist and wide at the hem.\n2. 68 ÷ 4 = 17 cm.\n3. When the cloth has a pattern with an upper and a lower end.\n4. 78.5 ÷ 3.14 = 25 cm.\n5. The seam needs cloth there.\n6. The half circle: 172.7 − 120 = 52.7 cm wider.",
+   "conclusion": "All model skirts hang on one string. Blow gently: which one moves first? Each group names one advantage of its skirt.",
+   "assignment": "1. Draw a six-gore skirt flat and write how wide each gore is at a waist of 66 cm.\n2. A half-circle skirt has the waist radius 20 cm and is 45 cm long. What is the hem radius? How wide must the cloth be without a hem?\n3. Write two sentences for a customer: when would you advise gores, when a half circle?\nAnswers:\n1. 66 ÷ 6 = 11 cm.\n2. 20 + 45 = 65 cm; 2 × 65 = 130 cm.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "One gore, and four gores on the cloth",
+     "alt": "Left one gore: waist 16 cm, hip 20.5 cm, hem 30 cm, length 50 cm. Right a cloth 115 cm wide and 54.5 cm long with four gores in one row; the second and fourth are turned upside down."
+    },
+    {
+     "n": 2,
+     "title": "The half-circle skirt",
+     "alt": "On a cloth 115 cm wide lies a half ring. From the centre 20 cm to the waist seam and 35 cm more to the hem, red broken lines. The cutting lines lie at 18.5 cm and 56.5 cm."
+    }
+   ],
+   "care": "Read this first: drawing pins stay with you; the pencil and string are held at the paper by hand or with a cork. Nobody swings a string near faces. Skirts are for everyone who sews them, no jokes about who wears what."
+  },
+  {
+   "id": "j2-fashion-design-and-garment-making-3-04",
+   "term": 3,
+   "week": 4,
+   "topic": "Sewing More Advanced Garment",
+   "subtopic": "Puff, cap and flared sleeves; a flared blouse",
+   "minutes": 80,
+   "covers": [],
+   "objectives": "By the end of the lesson, students should be able to:\n1. describe puff sleeve, cap sleeve and flared sleeve.\n2. change a sleeve pattern by cutting and spreading.\n3. draft a flared blouse from the bodice block.\n4. sew a small sample of gathered cap or test it in paper.",
+   "materials": "For each pair the sleeve block at half size in paper (13 cm wide, 9 cm long for the short sleeve), thin paper, scissors, glue, ruler, pencil, coloured pencil; thin cotton 25 cm by 15 cm, needle and pins (counted), thread.",
+   "previous_knowledge": "Students have a sleeve block, know ease and gathers and the skirt with a wide hem.",
+   "introduction": "Draw one plain sleeve pattern and three finished sleeves. \"All three come from this one pattern. What must have happened to it?\" It was cut open and spread, at the top, at the bottom, or it was shortened.",
+   "presentation": "Step 1: Three sleeves. Draw Figure 1 on the board.\nPuff sleeve: short, gathered at the cap or at the hem or at both; it stands like a small balloon.\nCap sleeve: covers only the shoulder and does not go round the arm.\nFlared sleeve: smooth at the armhole, wide at the hem.\n\nStep 2: Cut and spread. We work at half size. The real short sleeve is 26 cm wide and 18 cm long. Draw three lines from the cap to the hem, at equal distances, so that four strips appear. Number them 1 to 4.\nPuff: cut all lines through. Lay the strips on new paper with gaps of 3 cm (1.5 cm at half size). There are 3 gaps: 3 × 3 = 9 cm more, 26 + 9 = 35 cm. Draw the cap 2 cm higher in the middle, so that the puff has height. Cap and hem are gathered back to the old width; the hem gets a narrow band.\nFlared: cut the lines from the hem up to 2 mm below the cap. Spread only the hem, 4 cm in each gap (2 cm at half size): 3 × 4 = 12 cm, 26 + 12 = 38 cm. The cap keeps its length, so it still fits the armhole.\nCap sleeve: use only the top of the pattern, about 6 cm from the highest point, and round the ends off.\n\nStep 3: Paste and check. Pairs paste one puff and one flared sleeve into the notebook. Colour the gaps: the coloured parts are the new width.\nEnd of the first period.\n\nStep 4: The flared blouse. Draw Figure 2. Trace the front bodice block and make it longer: 34 + 16 = 50 cm from A. At the chest line the quarter stays 19.5 cm. At the hem we go out to 28 cm. Join E with the new hem point in a straight line. The hem rises a little at the side, so that the corner is square. The whole hem: 4 × 28 = 112 cm; the chest has 4 × 19.5 = 78 cm. The blouse falls loosely from the chest and needs no fastening at the waist. The neck of the block is too small for the head, so leave an opening at the back neck. Change the back in the same way.\n\nStep 5: A cloth sample. Each student cuts a hill shape from cotton, 25 cm wide, by the teacher's card. Sew two gathering rows round the top and draw it in to 14 cm. Spread most of the gathers in the middle, few at the ends. Pin it to a strip of 14 cm and tack. \n\nStep 6: Which sleeve for whom? A tailor thinks of use. Someone who cooks or works at a machine needs no wide hem at the arm. A cap sleeve lets air in on hot days.\n\nBoard summary:\nPuff sleeve: gathered at cap or hem; cap sleeve: covers only the shoulder; flared sleeve: wide hem (Figure 1)\nCut and spread\nPuff: cut through, 3 gaps of 3 cm: 26 + 9 = 35 cm; cap 2 cm higher\nFlared: cut from the hem to the cap, 3 gaps of 4 cm: 26 + 12 = 38 cm; cap stays\nCap sleeve: only the upper 6 cm\nFlared blouse (Figure 2): length 34 + 16 = 50 cm; chest 19.5 cm, hem 28 cm\nWhole hem 4 × 28 = 112 cm\nGathers: most in the middle of the cap, few at the ends",
+   "evaluation": "1. Which sleeve does not go round the arm?\n2. Why are the cuts for a flared sleeve not made through the cap?\n3. A sleeve of 28 cm is cut into five strips with gaps of 2 cm. How wide is it now?\n4. Why is the cap of a puff sleeve drawn higher?\n5. How much longer than the block is our flared blouse?\n6. For which work are wide sleeve hems not suitable? Give the reason.\nAnswers:\n1. The cap sleeve.\n2. The cap must keep its length, so that it fits the armhole.\n3. Five strips have 4 gaps: 4 × 2 = 8; 28 + 8 = 36 cm.\n4. The puff needs cloth for its height.\n5. 16 cm.\n6. For example cooking or machine work: the hem could catch fire or be caught in the machine.",
+   "conclusion": "Hold the paper sleeves to the paper bodice: puff on one side, flare on the other. \"What was one pattern this morning?\" Count needles and pins.",
+   "assignment": "1. Draw a blouse with a puff sleeve on one side and a flared sleeve on the other and name both.\n2. Spread a paper sleeve of 20 cm with 3 gaps of 5 cm at the hem. How wide is the hem?\n3. Describe in four sentences how you make a wide sleeve from a narrow pattern.\nAnswers:\n2. 20 + 3 × 5 = 35 cm.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Cut and spread: three sleeves",
+     "alt": "Above the plain pattern in four strips, 26 cm wide; for the puff the strips lie apart, 35 cm, with a higher cap; for the flare they spread only at the hem, 38 cm. Below the finished puff sleeve, cap sleeve and flared sleeve."
+    },
+    {
+     "n": 2,
+     "title": "From the block to a flared blouse",
+     "alt": "Left the front block in blue, 34 cm long; the new part in green makes it 50 cm long and 28 cm wide at the hem, while the chest line stays 19.5 cm. Right the finished blouse, falling loosely."
+    }
+   ],
+   "care": "Read this first: count needles and pins; many pins sit in the gathered cap. Remind the class that wide sleeves are kept away from fire and moving machines."
+  },
+  {
+   "id": "j2-fashion-design-and-garment-making-3-05",
+   "term": 3,
+   "week": 5,
+   "topic": "User Friendly Software for Sketching in Fashion Design",
+   "subtopic": "Choosing a program and drawing on a figure",
+   "minutes": 80,
+   "covers": [],
+   "objectives": "By the end of the lesson, students should be able to:\n1. state five features of a user friendly sketching program.\n2. compare two programs with a table of points.\n3. draw a garment over a figure outline on separate layers.\n4. save the work in the right file form.",
+   "materials": "A computer, tablet or phone with one or two drawing programs, if there are any; for all others see-through paper, a figure outline on card, pencils, colour pencils, paper clips; the comparison table on the board.",
+   "previous_knowledge": "From JSS 1 students know canvas, tools, layers, fill and undo, and how to mirror half a gown.",
+   "introduction": "Draw two doors: one with a clear handle, one with twelve buttons and no sign. \"Both open. Which one is friendly?\" A program is a door as well.",
+   "presentation": "Step 1: What makes it friendly. Collect answers and order them.\n1. The tools have clear pictures and can be found quickly.\n2. It has layers and undo.\n3. It runs on the device we have, also without internet.\n4. It costs nothing or little, without surprises later.\n5. It saves files that others can open.\nAnd for us: it can be used without giving name, age or address.\n\nStep 2: Compare. Give 0, 1 or 2 points for each feature. Work out an example on the board: program A gets 2, 2, 1, 2, 1; program B gets 1, 2, 2, 0, 2. A: 2 + 2 + 1 + 2 + 1 = 8. B: 1 + 2 + 2 + 0 + 2 = 7. A leads by one point. But if the school has no internet and A needs it, B is the better choice. Points help us to think; they do not decide alone. Examples of programs are Sketchbook, Krita and Inkscape. Teacher and school choose what is put on a device.\n\nStep 3: Two kinds of drawing. In a painting program a line is made of tiny dots, called pixels. If we enlarge it much, the edge looks like stairs. In a vector program a line is kept as points and curves and stays sharp at every size. Sketches with soft colour: painting program. Patterns and logos: vector program. We need this in two weeks.\nEnd of the first period.\n\nStep 4: Draw over a figure. Draw Figure 1 on the board. The figure outline is a help, like a coat hanger; it shows where shoulders, waist, knees and feet are.\nLayer 1: the figure, pale.\nLayer 2: the outline of the garment. Begin at the neck and shoulders. The cloth does not stick to the body; leave a little air.\nLayer 3: colour.\nLayer 4: details and shadows, for example buttons, pocket, folds.\nOn paper: outline card below, a sheet for each layer above, held with two clips. We all use the same neutral outline; nobody draws a classmate.\n\nStep 5: Colour and folds. Fill with one main colour. A fold is a line that begins where the cloth is held, at the waist or shoulder, and runs out softly. Put a darker tone of the same colour beside it. Three folds are enough. Change the colour once: layer 3 only, all lines stay.\n\nStep 6: Save it. Save the working file of the program, because it keeps the layers. For showing, export a picture, for example PNG. Vector drawings are saved as SVG. Name: garment, idea, number, as in dress-pocket-2. The number grows with each version; the old one stays.\n\nBoard summary:\nUser friendly: clear tools, layers and undo, runs on our device, low cost, files others can open; no private data needed\nCompare with points 0, 1, 2; then ask what matters most\nPainting program: pixels, soft colour. Vector program: points and curves, sharp at every size\nLayers (Figure 1)\n1 figure, pale\n2 outline of the garment\n3 colour\n4 details and shadows\nFolds begin where the cloth is held.\nSave: working file with layers; PNG to show; SVG for vector drawings",
+   "evaluation": "1. State three features of a user friendly program.\n2. Program C gets 2, 1, 2, 2 and 0 points. What is its total?\n3. Which kind of program keeps lines sharp when they are enlarged?\n4. On which layer do you work if only the colour shall change?\n5. Where do folds begin?\n6. Why do we keep the working file as well as the picture?\nAnswers:\n1. Any three: clear tools, layers and undo, runs on our device, low cost, common file forms, no private data.\n2. 2 + 1 + 2 + 2 + 0 = 7 points.\n3. A vector program.\n4. On layer 3, the colour layer.\n5. Where the cloth is held, for example at the waist or shoulder.\n6. It keeps the layers, so we can go on changing the work.",
+   "conclusion": "Three groups lay their sheets on top of each other, layer by layer, and hold them against the window. The class names each layer.",
+   "assignment": "1. Draw a garment on two see-through sheets: outline and colour. Make a second colour sheet.\n2. Write down what a program should not ask from a student.\n3. Fill in the points table for two programs, two pens or two notebooks.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "A gown drawn on four layers",
+     "alt": "The same pale figure four times. 1 only the figure. 2 the outline of a gown over it. 3 the gown filled with colour. 4 buttons, waist line, folds and a pocket are added."
+    }
+   ],
+   "care": "Read this first: students open no account and give no name, photo or phone number. Use programs that school or you have put on the device. The figure is a neutral outline; no student is drawn or compared with it."
+  },
+  {
+   "id": "j2-fashion-design-and-garment-making-3-06",
+   "term": 3,
+   "week": 6,
+   "topic": "Creating Digital Mood Boards",
+   "subtopic": "Collecting an idea in pictures, colours and words",
+   "minutes": 80,
+   "covers": [],
+   "objectives": "By the end of the lesson, students should be able to:\n1. explain what a mood board is and what it is for.\n2. choose a theme, a palette of four or five colours and key words.\n3. arrange a board, on a device or on card, with one clear centre.\n4. use pictures fairly and name their source.",
+   "materials": "Computer, tablet or phone with a slide or drawing program if there is one; for all others card of A3 size, old magazines, cloth scraps, leaves, colour pencils, glue, paper scissors; an example board made by the teacher.",
+   "previous_knowledge": "Students can sketch, work with layers, name fabrics and save files.",
+   "introduction": "Close your eyes: \"Harmattan morning.\" What colour do you see? What does the cloth on your skin feel like? Write six answers on the board. \"From these words a collection could grow. How do we show them to somebody who was not here?\"",
+   "presentation": "Step 1: What a mood board is. It is a page with pictures, colours, cloth and words that shows the feeling of an idea before anything is drawn or cut. It helps the designer to decide, and customer and team to see the same thing. It is not a sketch and not a price list.\n\nStep 2: Theme and words. Groups choose a theme from their surroundings: harmattan morning, fish market, rain on the roof, drums at the festival, the school garden. Write three key words. For \"fish market\": silver, wet, lively. Whatever does not fit the words stays outside.\n\nStep 3: Palette. Take four or five colours from the theme. One leads, two support, one or two give small accents. A share that often works is 60, 30 and 10 percent. On a board of 200 squares this means 120, 60 and 20 squares. On a device the colour picker takes a colour from a photo; on paper compare with colour pencils.\nEnd of the first period.\n\nStep 4: Collect fairly. Best are our photos and drawings: water, bark, roofs, baskets, cloth. Photos of people only with their permission; we do not need faces. Pictures from the internet or magazines belong to somebody. Use pictures that are free to use, and write the source small beside each one. A design of another person is not shown as our idea.\n\nStep 5: Arrange. Draw Figure 1 on the board. Lay everything out before you glue or save.\n1. One large picture carries the theme; it takes about a third of the page.\n2. Smaller pictures stand round it and overlap a little or keep equal gaps.\n3. The palette stands in a row.\n4. Two or three fabrics, real or as photos: how do they feel, how do they fall?\n5. Key words, few and large.\n6. Leave empty space, so that the eye can rest.\nOn a device: insert picture, change its size at the corner so that it is not pulled out of shape, bring to front, send to back. Save as moodboard-fishmarket-1.\n\nStep 6: Walk and talk. Boards lie on the tables. Visitors write one word on a slip: what do they feel? The makers compare the slips with their key words. If the words are far apart, one thing is changed. Then each student draws one small garment that would grow from this board and names the part of the board it comes from.\n\nBoard summary:\nMood board: a page of pictures, colours, fabrics and words that shows the feeling of an idea (Figure 1)\nUse: decide, agree with customer and team\n1. Theme and three key words\n2. Palette of four or five colours: 60, 30, 10 percent\n3. Pictures: your own first; free ones with their source\n4. One large picture, smaller ones round it\n5. Fabrics, words, empty space\nRemarks and slips: do visitors feel what the key words say?\nFile name: moodboard-fishmarket-1, a new number for each version",
+   "evaluation": "1. What is a mood board?\n2. Name four things that belong on it.\n3. A board has 150 squares. How many get the leading colour at 60 percent?\n4. Why does one picture stand out in size?\n5. What must stand beside a picture taken from somebody else?\n6. How do you find out whether your board works?\nAnswers:\n1. A page of pictures, colours, fabrics and words that shows the feeling of an idea.\n2. Any four: pictures, palette, fabrics, key words, theme or title.\n3. 150 × 60 ÷ 100 = 90 squares.\n4. It gives the eye a start and carries the theme.\n5. Its source.\n6. Visitors write one word, and we compare it with the key words.",
+   "conclusion": "Each group reads its three key words without the theme; the others point to the right board. Finish with one sentence: \"Our next garment will be ...\".",
+   "assignment": "1. Make a small mood board of the size of a notebook page for the theme \"evening after rain\".\n2. Take the palette of a place near your home: four colours with their share in percent. The shares must make 100.\n3. Write what is unfair about copying a design, and what is fair about being inspired by it.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "A mood board: fish market",
+     "alt": "A large picture of fish over a basket, two small pictures of waves and a market roof, a row of five colours, three fabrics satin, net and cotton, the words silver, wet, lively, and empty space at the right."
+    }
+   ],
+   "care": "Read this first: use school devices or your photos; let nobody search the internet alone. Only free pictures with their source, and no photos of people without permission. Paper scissors only."
+  },
+  {
+   "id": "j2-fashion-design-and-garment-making-3-07",
+   "term": 3,
+   "week": 7,
+   "topic": "Working with Digital Pattern Drafting Software",
+   "subtopic": "Page, grid and curves in Inkscape",
+   "minutes": 80,
+   "covers": [],
+   "objectives": "By the end of the lesson, students should be able to:\n1. explain why patterns are drawn with a vector program.\n2. set page, unit and grid.\n3. draw a pocket with straight lines and one curve by points.\n4. check the size of the drawing and save it.",
+   "materials": "A computer with Inkscape, if there is one; for all others squared paper with squares of 5 mm or 1 cm, ruler, pencil, coloured pencil, a bent wire or a flexible strip to show the curve, points list on the board.",
+   "previous_knowledge": "Students know pixels and points from the lesson on sketching software and have sewn a pocket of 10 cm by 12 cm.",
+   "introduction": "Show a pocket pattern that a printer made 9 cm wide instead of 10 cm. \"One centimetre. Does it matter?\" On a collar or an armhole it does. A sketch may be nearly right, a pattern must be exactly right.",
+   "presentation": "Step 1: Why this program. Inkscape is a free vector program. It keeps lines as points and curves, so measures stay exact at each size, and we can type them in. Many tailoring firms use special pattern programs; the ideas are the same: points, lines, curves, seam line, print.\n\nStep 2: Prepare the page. Draw Figure 1 on the board and find the parts.\n1. In the document settings choose A4, upright, unit cm or mm.\n2. Switch on the grid with a distance of 1 cm (10 mm).\n3. Switch on snapping: the points jump exactly to the crossings of the grid.\nPaper version: squared paper; one centimetre on paper is one centimetre of the pattern. \"Snapping\" means that points lie only on crossings.\n\nStep 3: Straight lines. Take the pen tool, also called Bezier tool. Each click sets a corner point; a click on the first point closes the shape. We draw the finished pocket of 10 cm by 12 cm. Read the points aloud: first across, then down.\n(0, 0), (10, 0), (10, 9), (0, 9), back to (0, 0).\nThe part from 9 to 12 is still missing: there comes the curve.\nEnd of the first period.\n\nStep 4: The curve. A Bezier curve has two end points and two handles. The curve leaves a point in the direction of its handle; the longer the handle, the stronger it pulls. Show it with the wire. Draw Figure 2. The lowest point of the pocket is (5, 12). From (10, 9) the handle points straight down, and at (5, 12) it lies level. So side and curve meet without an angle. On paper draw the handles in colour, 1.5 to 2.5 cm long, and let the curve hug them.\nIn the program use the node tool to pull points and handles until the curve pleases.\n\nStep 5: Seams and words. Around the seam line comes the cutting line: 1.5 cm at the sides and below, 3 cm above. Width: 10 + 3 = 13 cm. Height: 12 + 1.5 + 3 = 16.5 cm. Both numbers are known from sewing. The program can draw such a parallel line; it is called offset. Put the seam line on one layer, the cutting line on another, words and the arrow of the straight thread on a third.\n\nStep 6: Check and save. Select the shape and read width and height in the bar above: 10 cm and 12 cm for the seam line. If the number is wrong, correct it now and not in the cloth. Save as SVG, the working file. For printing later also save a PDF. Name: pocket-round-1. The paper groups check with ruler and partner: one reads the points, the other puts a finger on them.\n\nBoard summary:\nVector program: lines are points and curves; measures stay exact\nPage A4, unit cm, grid 1 cm, snapping on (Figure 1)\nPen or Bezier tool: click for corners; close at the first point\nPocket: (0, 0), (10, 0), (10, 9), curve to (5, 12), curve to (0, 9)\nBezier curve: two end points, two handles; long handle pulls more (Figure 2)\nHandles in one line with the side: no angle\nCutting line (offset): 13 cm × 16.5 cm\nCheck width and height, save SVG, print from PDF",
+   "evaluation": "1. Why is a painting program less suitable for patterns?\n2. What does snapping do?\n3. Which tool draws lines and curves from points?\n4. What does a longer handle change?\n5. Which points come first if a rectangle of 6 cm by 4 cm starts at (0, 0) and is written across, then down?\n6. What is an offset?\nAnswers:\n1. It works with pixels; lines become rough when enlarged, and exact measures are difficult.\n2. It pulls the points exactly to the crossings of the grid.\n3. The pen or Bezier tool.\n4. It pulls the curve more strongly in its direction.\n5. (0, 0), (6, 0), (6, 4), (0, 4).\n6. A parallel line at a fixed distance, for example the cutting line round the seam line.",
+   "conclusion": "Points game: you call five points, all draw them on squared paper and hold up the shape. Whose shape has a slip? Find the wrong point together.",
+   "assignment": "1. Write the points of a pocket 8 cm wide and 10 cm high with a pointed lower edge, 2 cm up at the sides.\n2. Draw on squared paper two curves between the same end points, one with short and one with long handles.\n3. A shape is 13 cm wide on the screen and 6.5 cm on paper. At how many percent was it printed?\nAnswers:\n1. For example (0, 0), (8, 0), (8, 8), (4, 10), (0, 8).\n3. 6.5 ÷ 13 = 0.5, that is 50 percent.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "The window of the pattern program",
+     "alt": "Left the tools select, node, shape, pen and text. Above the measures W 10 cm and H 12 cm. In the middle a page with a grid of 1 cm and a pocket with red points on the crossings. Right three layers: seam line, cut line, words."
+    },
+    {
+     "n": 2,
+     "title": "The pocket by points",
+     "alt": "A grid with the points (0, 0), (10, 0), (10, 9), (5, 12) and (0, 9). The sides are straight; two blue curves meet at the lowest point. Red handles lie straight below the side points and level at the lowest point."
+    }
+   ],
+   "care": "Read this first: installing a program is your or the school's task. No accounts, no private data. If there is no computer, the paper version has the same aim and the same marks."
+  },
+  {
+   "id": "j2-fashion-design-and-garment-making-3-08",
+   "term": 3,
+   "week": 8,
+   "topic": "Drafting a Simple A-Line Dress Pattern",
+   "subtopic": "Half a dress on the grid, mirrored and checked",
+   "minutes": 80,
+   "covers": [],
+   "objectives": "By the end of the lesson, students should be able to:\n1. describe the shape of an A-line dress.\n2. read a list of points and draw half the front on a grid.\n3. change the front into the back.\n4. check neck opening, width and side seam before cutting.",
+   "materials": "A computer with Inkscape if there is one; for all others squared paper (one square of 5 mm for 2 cm), ruler, pencil, coloured pencil, eraser, tape measure or a strip of paper for measuring curves; points list on the board.",
+   "previous_knowledge": "Students know grid, points, Bezier handles and offset, and the size chart idea with ease.",
+   "introduction": "Draw a large letter A and put a neck and two armholes on it. \"This is one of the simplest dresses: narrow above, wide below, no seam at the waist.\" It needs two pieces, front and back.",
+   "presentation": "Step 1: Size. The dress is for a child with a chest of 64 cm. Ease 8 cm: 64 + 8 = 72 cm; a quarter is 72 ÷ 4 = 18 cm. Length 60 cm. We draw half of the front; the middle line lies at 0, and all numbers go to the right and down.\n\nStep 2: The points. Draw Figure 1 on the board and dictate. First number across, second number down.\nN (6, 0) neck point at the shoulder\nS (11, 2) end of the shoulder\nU (18, 16) under the arm\nH (25, 58.6) hem at the side\nM (0, 60) hem at the middle\nF (0, 7) front neck\nIn the program place guides at these numbers. On paper use the scale 5 mm for 2 cm: 60 cm become 30 squares, and 30 × 5 = 150 mm = 15 cm.\n\nStep 3: Join them. Straight: N to S, U to H, M to F. Curved: F to N, the neck; S to U, the armhole, hollowed to 10 cm from the middle; H to M, the hem. The hem rises 60 − 58.6 = 1.4 cm at the side. Why? The slanting side is longer than the middle would be at this place; without the curve the dress would hang down at the sides.\nEnd of the first period.\n\nStep 4: The back. Copy the front and change only the neck: F moves up to B (0, 2). Everything else stays.\nDoes the head fit? Front neck half 10.3 cm, back neck half 6.8 cm: 10.3 + 6.8 = 17.1; whole 2 × 17.1 = 34.2 cm. A head of about 53 cm does not pass. So the back gets a slit of 12 cm at the middle: both edges together 24 cm, 34.2 + 24 = 58.2 cm. Now it fits. A button with a loop closes the slit.\n\nStep 5: Mirror and add. In the program: copy the half, flip it, join the halves. On paper: fold line on the fold. Then the offset: 1 cm for seams at shoulder, side, armhole and neck; 3 cm at the hem; nothing at the fold. Half piece with allowances: width 25 + 1 = 26 cm, height 1 + 60 + 3 = 64 cm. Write on it: A-LINE DRESS, FRONT, cut 1 on the fold, size chest 64, seams added.\n\nStep 6: Check before anybody cuts. Read the list; answer with numbers.\n1. Quarter at the chest line 18 cm?\n2. Are both side seams equally long? About 43 cm in front and at the back.\n3. Are both shoulders equally long? About 5.4 cm.\n4. Is the hem wide enough for walking? 4 × 25 = 100 cm.\n5. Neck with slit larger than the head?\nSave as aline-front-1 and aline-back-1.\n\nBoard summary:\nA-line dress: narrow above, wide below, no waist seam (Figure 1)\nChest 64 + 8 = 72; quarter 18 cm; length 60 cm\nPoints: F (0, 7), N (6, 0), S (11, 2), U (18, 16), H (25, 58.6), M (0, 60)\nBack: only the neck changes, B (0, 2)\nNeck 34.2 cm, slit 2 × 12 = 24 cm, together 58.2 cm; head about 53 cm: fits\nAllowances: 1 cm; hem 3 cm; fold 0\nHalf piece: 26 cm × 64 cm\nHem 4 × 25 = 100 cm\nCheck chest, sides, shoulders, hem, neck.",
+   "evaluation": "1. Why is this dress called A-line?\n2. What does the point S (11, 2) tell you?\n3. In which point do front and back differ?\n4. Why does the hem rise at the side?\n5. A neck measures 36 cm; the head 54 cm. How long must a slit be at least?\n6. The point H is moved to (27, 58.6). How wide is the whole hem now, about?\nAnswers:\n1. It is narrow above and wide below, like the letter A.\n2. It lies 11 cm from the middle and 2 cm down: the end of the shoulder.\n3. In the depth of the neck: F (0, 7) and B (0, 2).\n4. So that the slanting side does not hang lower than the middle.\n5. 54 − 36 = 18; 18 ÷ 2 = 9 cm.\n6. 4 × 27 = 108 cm.",
+   "conclusion": "One student reads a point, another finds it on the board drawing with a finger. The class says: hit or missed? Keep the drawings; next week they are printed.",
+   "assignment": "1. Draw the back on squared paper with all points.\n2. Change three points so that the dress becomes a long top of 45 cm. Which points move?\n3. Design a pocket or a collar for the dress and write its points or measures.\nAnswers:\n2. M moves to (0, 45), H moves up along the side line and becomes nearer to the middle; the hem curve goes with them.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "The A-line dress by points",
+     "alt": "A grid with one square for 2 cm. Points of the half front: F (0, 7), N (6, 0), S (11, 2), U (18, 16), H (25, 58.6), M (0, 60). A red broken line shows the higher back neck from B (0, 2)."
+    }
+   ]
+  },
+  {
+   "id": "j2-fashion-design-and-garment-making-3-09",
+   "term": 3,
+   "week": 9,
+   "topic": "How to Print and Assemble the A-Line Dress Pattern",
+   "subtopic": "Test square, tiles and joining marks",
+   "minutes": 80,
+   "covers": [],
+   "objectives": "By the end of the lesson, students should be able to:\n1. explain why a pattern must be printed at 100 percent.\n2. check a print with a test square.\n3. calculate how many A4 pages a pattern needs.\n4. join the pages exactly and cut the pattern out.",
+   "materials": "Printed pages of the dress if a printer is there; otherwise the teacher's 6 pages drawn by hand on A4 with frame and marks (enlarged from the squared drawing); ruler, scissors, sticky tape or glue, pencil, a large table or clean floor.",
+   "previous_knowledge": "Students have the half front of the A-line dress, 26 cm by 64 cm with allowances.",
+   "introduction": "Hold an A4 sheet against a piece of string of 64 cm. \"Our dress is longer than the paper. The printer knows only this size. What now?\" We print it in pieces like floor tiles.",
+   "presentation": "Step 1: Real size. A pattern must come out at 100 percent, also called actual size. Many printers make a page smaller, \"to fit the page\". Calculate what happens at 95 percent: 18 × 95 ÷ 100 = 17.1 cm at the quarter chest. Four quarters: 4 × 17.1 = 68.4 cm instead of 72 cm. The dress would be 3.6 cm too tight.\n\nStep 2: The test square. Draw a square of 5 cm on the first page. Print only this page, measure with a ruler. 5 cm wide and 5 cm high: go on. 4.8 cm: stop, change the setting to 100 percent, print again. Never repair a wrong print by adding a bit at the edge.\n\nStep 3: How many tiles? Draw Figure 1 on the board. A4 is 21 cm by 29.7 cm. The printer leaves an edge free, so we use a frame of 19 cm by 27 cm on each page.\nAcross: 26 ÷ 19 is more than 1, so 2 columns: 2 × 19 = 38 cm.\nDown: 64 ÷ 27 is more than 2, so 3 rows: 3 × 27 = 81 cm.\nPages: 2 × 3 = 6 for the half front, 6 for the half back, together 12.\nPages are named like seats: row 1, 2, 3 and column A, B: 1A, 1B, 2A, 2B, 3A, 3B. In the program the page is saved as PDF, and many PDF readers print it as a \"poster\" or in tiles.\nEnd of the first period.\n\nStep 4: Join the pages. Draw Figure 2.\n1. Lay all pages out in order; do not cut yet.\n2. Cut off the right edge of page 1A along the frame. Lay it on the left frame line of 1B.\n3. The half diamonds at the edge must form whole diamonds with the same number. Tape first in the middle, then at the ends.\n4. Join each row first, then the rows with each other.\n5. Ruler across the joint: does the side seam run on without a step?\n\nStep 5: Measure again. After taping check the whole: middle line from F to M 60 − 7 = 53 cm; quarter at the chest 18 cm; height with allowances 64 cm. A small error at each joint adds up: with 2 joints of 2 mm the piece is already 4 mm wrong.\n\nStep 6: Cut and store. Cut along the outer line with paper scissors. Compare the front with the back at side and shoulder. Write name, size, date and number of pieces. Then plan the cloth of 115 cm: opened, one piece needs 2 × 26 = 52 cm; front and back side by side 104 cm. So 65 cm of cloth are enough. Roll the pattern, do not fold it; sharp folds change the lines.\n\nBoard summary:\nPrint at 100 percent, actual size, not \"fit to page\"\nTest square: 5 cm × 5 cm, measure before printing the rest\nA4 with frame: 19 cm × 27 cm (Figure 1)\nHalf front 26 cm × 64 cm: 2 columns × 3 rows = 6 pages; front and back 12 pages\nJoin (Figure 2): lay out, cut one edge, frame on frame, diamonds match, rows first\nCheck after taping: middle 53 cm, chest 18 cm, height 64 cm\nFront and back on cloth: 2 × 52 = 104 cm wide, 65 cm long\nStore rolled, with name and size.",
+   "evaluation": "1. What does the test square show?\n2. A line of 20 cm is printed at 90 percent. How long is it on paper?\n3. A pattern is 36 cm wide and 80 cm high. How many frames of 19 cm by 27 cm does it need?\n4. What must the marks at the edges form?\n5. Which is joined first, the rows or the whole sheet?\n6. The test square measures 4.5 cm. What do you do?\nAnswers:\n1. Whether the print has the right size.\n2. 20 × 90 ÷ 100 = 18 cm.\n3. 2 columns (38 cm) and 3 rows (81 cm): 6 pages.\n4. Whole diamonds with the same number.\n5. The pages of each row, then the rows with each other.\n6. Stop, set the printer to 100 percent and print the test page again.",
+   "conclusion": "Two groups lay their finished patterns on each other. Where do they differ, and at which joint did it happen? Collect the best one for next year.",
+   "assignment": "1. Draw the tile plan for a pattern of 50 cm by 100 cm and count the pages.\n2. The quarter chest of 18 cm is printed at 97 percent. How wide is it?\n3. Write a short instruction for a cousin who prints a pattern for the first time: four sentences.\nAnswers:\n1. 50 cm needs 3 columns (57 cm), 100 cm needs 4 rows (108 cm): 3 × 4 = 12 pages.\n2. 18 × 97 ÷ 100 = 17.46 cm, about 17.5 cm.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Six pages for half the dress",
+     "alt": "Two columns A and B and three rows 1 to 3 of frames, 19 cm by 27 cm each, with the half front of the dress across them. Red diamonds mark the joints. The inner line is the seam, the outer line the cutting line."
+    },
+    {
+     "n": 2,
+     "title": "Joining the pages",
+     "alt": "1 a test square of 5 cm is measured with a ruler. 2 the right edge of page 1A is cut off along the frame. 3 page 1A lies on the frame of 1B, half diamonds form a whole one, tape holds them. 4 a line runs across the joint without a step."
+    }
+   ],
+   "care": "Read this first: check cables so that nobody falls over them, and use the printer yourself. Students cut paper with paper scissors on the table, not kneeling among moving feet."
+  },
+  {
+   "id": "j2-fashion-design-and-garment-making-3-10",
+   "term": 3,
+   "week": 10,
+   "topic": "Building up the Digital Portfolio",
+   "subtopic": "From many files to one good story; looking back on the year",
+   "minutes": 80,
+   "covers": [],
+   "objectives": "By the end of the lesson, students should be able to:\n1. choose the best works by fixed questions.\n2. order them into a portfolio with sections.\n3. write captions that show process and learning.\n4. present the portfolio in one minute and give kind, useful feedback.",
+   "materials": "The students' works, sketches, samples and patterns of the year, their folders or files, card sheets A4, string or a ring, pencil, glue, a device with a slide program if there is one, slips of paper.",
+   "previous_knowledge": "From JSS 1 students know a portfolio page, good photos and clear file names.",
+   "introduction": "Lay thirty things in a heap on the table: samples, sketches, patterns. \"A visitor has two minutes. What do we show?\" Not everything. A portfolio is a choice.",
+   "presentation": "Step 1: From collecting to choosing. Last year we made single pages. This year we build a whole. Each student lists at least ten works and asks four questions of each.\n1. Does it show a skill that no other piece shows?\n2. Is it cleanly finished or honestly explained?\n3. Do I like to talk about it?\n4. Do I have a sketch, a step and a result of it?\nKeep the five to seven strongest. One piece that went wrong may stay, if the caption tells what was learnt.\n\nStep 2: Order it. Draw Figure 1 on the board. A portfolio is like a house with rooms.\nStart: name (first name or initials), class, one sentence about what I like to make.\nRoom 1, ideas: mood board and sketches.\nRoom 2, techniques: stitches, darts, smocking, pocket, collar.\nRoom 3, garments: top, baby dress, skirts.\nRoom 4, digital: pocket on the grid, A-line pattern.\nEnd: what I want to learn next.\nOn a device each room is a group of slides or a folder, and the start page has a link to each. On paper each room gets a coloured tab at the edge.\n\nStep 3: Captions. A good caption answers three things in two or three sentences: what, how, learnt. Example: \"Patch pocket, 10 cm by 12 cm. I folded the edges over a card and strengthened the corners. Next time I will tack before I sew, because the left side slipped.\" If a work was made by a group, name the part you did.\nEnd of the first period.\n\nStep 4: Build it. All work on their pages: one large picture or the real sample, small step pictures, caption, measures. Use the same place for the title on each page and at most two kinds of letters. Files have names such as garment-top-3; the folder is copied to a second place, so that nothing is lost.\nBefore anything goes online: only with the agreement of parents and school; no faces, full names, addresses, phone numbers, school badge or place on the picture. A portfolio in a folder is just as good.\n\nStep 5: One minute. In groups of four each student presents in one minute: my strongest work, my hardest step, my next aim. The listeners write a slip with \"I like ..., because ...\" and \"I would like to see more ...\". Remarks are about the work, never about the person.\n\nStep 6: Look back. The class draws the road of the year on the board: thimble and threading; stitches; bed sheet and top; fabrics and sketches; fullness and baby dress; blocks, sleeve, skirts; screen, print, portfolio. Each student puts a mark on the best station and a question mark on the hardest. Write a letter of three sentences to yourself for the beginning of JSS 3.\n\nBoard summary:\nPortfolio: a choice of works that tells what I can do and how I learn\nChoose five to seven works with four questions: skill, finish, joy, steps\nOrder (Figure 1): start; ideas; techniques; garments; digital; next aim\nCaption: what, how, learnt\nSame place for titles, at most two kinds of letters\nClear file names and a copy in a second place\nOnline only with parents and school; no faces, full names, addresses, badge\nFeedback: \"I like ..., because ...\" and \"I would like to see more ...\"",
+   "evaluation": "1. Why does a portfolio not show everything?\n2. Which three things does a good caption answer?\n3. May a work that went wrong be shown? Explain.\n4. Name the sections of our portfolio.\n5. What should you do with your files so that they are not lost?\n6. Turn \"Your collar is ugly\" into useful feedback.\nAnswers:\n1. A visitor has little time; a choice shows the strongest works and different skills.\n2. What it is, how it was made, what was learnt.\n3. Yes, if the caption explains honestly what was learnt from it.\n4. Start, ideas, techniques, garments, digital, next aim.\n5. Give them clear names and copy the folder to a second place.\n6. For example: \"I like the round ends. I would like to see a smoother curve; you could snip the seam more often.\"",
+   "conclusion": "Hang or show the start pages. Read three letters to JSS 3, if the writers agree. Return the tools, count them for the last time this year and thank the needle keepers.",
+   "assignment": "1. Finish the captions of three works.\n2. Show the portfolio to one adult and one younger child. Write down one question each of them asked.\n3. Plan one garment or useful thing for the holidays: sketch, material, first three steps. Sew only if an adult at home agrees.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "The house of the portfolio",
+     "alt": "From the start page with name and class arrows lead to four rooms: 1 ideas, 2 techniques, 3 garments, 4 digital. At the end stands the next aim. Each page has a picture, steps and a caption."
+    }
+   ],
+   "care": "Read this first: a portfolio goes online only with the agreement of parents and school, without faces, full names, school badge or addresses. Letters to oneself are private: nobody has to read them aloud."
+  }
+ ]
+}
