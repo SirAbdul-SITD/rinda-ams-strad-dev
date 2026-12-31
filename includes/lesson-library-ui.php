@@ -553,7 +553,7 @@ if (!function_exists('lib_ui_post')) {
 .lib-bar{display:flex;flex-wrap:wrap;gap:.5rem;margin:0 0 1rem}
 .lib-note{max-width:780px;padding:1.5rem 2rem 1.25rem}.lib-note h2{margin:.25rem 0 0;font-size:1.5rem;line-height:1.3;overflow-wrap:anywhere}.lib-over{margin:0;color:var(--text-2);font-size:.875rem}.lib-sub{margin:.25rem 0 0;color:var(--text-2);font-size:1.0625rem}
 .lib-note section{margin-top:1.5rem}.lib-note h3{margin:0 0 .5rem;font-size:1.0625rem;line-height:1.4}.lib-note section p{margin:0 0 .5rem;line-height:1.6;overflow-wrap:anywhere}
-.lib-note .lib-step{margin-top:.875rem}.lib-note .lib-li{display:flex;gap:.5rem}.lib-li>span:first-child{flex:0 0 1.5rem}.lib-li>span:last-child{flex:1 1 0;min-width:0}
+.lib-note .lib-step{margin-top:.875rem}.lib-note .lib-li{display:flex;gap:.5rem}.lib-li>span:first-child{flex:0 0 auto;min-width:1.75rem;white-space:nowrap}.lib-li>span:last-child{flex:1 1 0;min-width:0}
 .lib-board{margin:1rem 0;padding:1rem 1.25rem .625rem;border:1px solid var(--border-2);border-radius:var(--r-lg);background:var(--surface-2)}.lib-board h4{margin:0 0 .5rem;font-size:1rem}
 /* a line that begins in Arabic runs from the right, every other line from the left */
 .lib-note h2,.lib-note section p,.lib-note .lib-li>span,.lib-note figcaption{unicode-bidi:plaintext;text-align:start}
