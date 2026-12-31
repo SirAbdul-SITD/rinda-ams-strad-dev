@@ -61,7 +61,7 @@ if (!function_exists('lib_ui_post')) {
         foreach (lib_index()[$file]['notes'] ?? [] as $nid => $n) {
             $notes[] = [$nid, ...$n];
         }
-        $say(['ok' => true, 'label' => lib_label($file), 'notes' => $notes]);
+        $say(['ok' => true, 'label' => lib_label($file), 'version' => lib_version($file), 'notes' => $notes]);
     }
 
     /** Every form of these pages. */
@@ -257,6 +257,29 @@ if (!function_exists('lib_ui_post')) {
         return $n . ' note' . ($n === 1 ? '' : 's');
     }
 
+    /** "30 notes", and where there are two versions "2025 curriculum · 33 notes" */
+    function lib_ui_count(string $file): string
+    {
+        $which = lib_version($file);
+        return ($which !== '' ? "$which · " : '') . lib_ui_notes(count(lib_index()[$file]['notes']));
+    }
+
+    /** Both versions side by side, where there are two; the other one is one tap away. $to: [address, words behind the name] for a file. Nothing is remembered by it (lib_ui_chooser does that). */
+    function lib_ui_versions(string $file, callable $to): string
+    {
+        $both = array_filter([$file, lib_other($file)]);
+        if (count($both) < 2) {
+            return '';
+        }
+        rsort($both); // 2025 first
+        $h = '<nav class="chips lib-chips lib-noprint" aria-label="Curriculum">';
+        foreach ($both as $key) {
+            [$url, $more] = $to($key);
+            $h .= '<a class="chip"' . ($key === $file ? ' aria-current="true"' : '') . ' href="' . asg_h($url) . '">' . lib_version($key) . $more . '</a>';
+        }
+        return $h . '</nav>';
+    }
+
     /** First the teacher's own subjects, then every class. Management: every class, then the subjects without notes. */
     function lib_ui_start(array $v, array $subjects, array $files): string
     {
@@ -266,7 +289,7 @@ if (!function_exists('lib_ui_post')) {
         $none = 0;
         foreach ($subjects as $id => $s) {
             if (($files[$id] ?? '') !== '') {
-                $own .= lib_ui_row(lib_ui_url(['subject' => $id]), $s['subject'], $s['class'] . ' · ' . lib_ui_notes(count($all[$files[$id]]['notes'])));
+                $own .= lib_ui_row(lib_ui_url(['subject' => $id]), $s['subject'], $s['class'] . ' · ' . lib_ui_count($files[$id]));
             } else {
                 $none++;
                 $without .= lib_ui_row(lib_ui_url(['subject' => $id]), $s['subject'], $s['class'] . ' · choose which notes fit');
@@ -286,7 +309,7 @@ if (!function_exists('lib_ui_post')) {
         if ($level !== '') {
             $h .= '<div class="rows">';
             foreach ($all as $key => $f) {
-                $h .= $f['level'] === $level ? lib_ui_row(lib_ui_url(['file' => $key]), $f['subject'], lib_ui_notes(count($f['notes']))) : '';
+                $h .= $f['level'] === $level ? lib_ui_row(lib_ui_url(['file' => $key]), $f['subject'], lib_ui_count($key)) : '';
             }
             $h .= '</div>';
         }
@@ -311,9 +334,9 @@ if (!function_exists('lib_ui_post')) {
         $have = $subject && $v['kind'] === 'staff' ? lib_have($pdo, (int) $v['id'])[$subject['id']][$term] ?? [] : [];
         $notes = array_filter($f['notes'], static fn($n) => $n[0] === $term);
         $whole = !empty($_GET['whole']) && $subject && $v['kind'] === 'staff';
-        $h .= '<section class="block"><header class="block-head"><div><h2>' . asg_h(lib_label($file)) . '</h2>' . ($subject && $name !== lib_label($file) ? '<p>For ' . asg_h($name) . '</p>' : '') . '</div>'
+        $h .= '<section class="block"><header class="block-head"><div><h2>' . asg_h(lib_label($file)) . '</h2>' . ($subject && $name !== lib_label($file, false) ? '<p>For ' . asg_h($name) . '</p>' : '') . '</div>'
             . ($subject && $v['kind'] === 'staff' && !$whole ? '<a class="btn btn-secondary" href="' . asg_h(lib_ui_url($keep + ['term' => $term, 'whole' => 1])) . '"><span class="fe fe-plus mr-1" aria-hidden="true"></span>Add the whole term</a>' : '') . '</header>'
-            . '<div class="block-body"><nav class="chips lib-chips" aria-label="Term">';
+            . '<div class="block-body">' . lib_ui_versions($file, static fn($k) => [lib_ui_url(['file' => $k, 'term' => $term, 'whole' => $whole ? 1 : 0] + $keep), '']) . '<nav class="chips lib-chips" aria-label="Term">';
         foreach ($terms as $t) {
             $h .= '<a class="chip"' . ($t === $term ? ' aria-current="true"' : '') . ' href="' . asg_h(lib_ui_url($keep + ['term' => $t, 'whole' => $whole ? 1 : 0])) . '">' . LIB_TERMS[$t] . '</a>';
         }
@@ -336,7 +359,7 @@ if (!function_exists('lib_ui_post')) {
     {
         $by = [];
         foreach (lib_index() as $key => $f) {
-            $by[$f['level']][$key] = $f['subject'];
+            $by[$f['level']][$key] = lib_label($key);
         }
         $mine = lib_level($subject['class']);
         if (isset($by[$mine])) { // the class is known: its subjects first
@@ -347,7 +370,7 @@ if (!function_exists('lib_ui_post')) {
         foreach ($by as $level => $list) {
             $h .= '<optgroup label="' . LIB_LEVELS[$level] . '">';
             foreach ($list as $key => $name) {
-                $h .= '<option value="' . $key . '"' . ($key === $file ? ' selected' : '') . '>' . asg_h($name . ', ' . LIB_LEVELS[$level]) . '</option>';
+                $h .= '<option value="' . $key . '"' . ($key === $file ? ' selected' : '') . '>' . asg_h($name) . '</option>';
             }
             $h .= '</optgroup>';
         }
@@ -456,7 +479,7 @@ if (!function_exists('lib_ui_post')) {
         $staff = $v['kind'] === 'staff';
         $subjects = $staff ? lib_ui_subjects($pdo, $v) : [];
         if ($staff && !$subject) {
-            $fits = array_keys(lib_ui_files($pdo, $v), $n['file'], true);
+            $fits = lib_fits(lib_ui_files($pdo, $v), $n['file']);
             $subject = count($fits) === 1 ? $subjects[$fits[0]] : null;
         }
         $sid = $subject['id'] ?? 0;
@@ -470,7 +493,11 @@ if (!function_exists('lib_ui_post')) {
         };
         $back = lib_ui_url(($sid && lib_ui_files($pdo, $v)[$sid] === $n['file'] ? ['subject' => $sid] : ['subject' => $sid, 'file' => $n['file']]) + ['term' => $n['term']]);
         $asIs = lib_setting($pdo, 'lib_as_is');
-        $h = '<p class="lib-back lib-noprint"><a href="' . asg_h($back) . '"><span class="fe fe-arrow-left mr-1" aria-hidden="true"></span>' . asg_h(lib_label($n['file'])) . '</a></p><div class="lib-bar lib-noprint">';
+        $h = '<p class="lib-back lib-noprint"><a href="' . asg_h($back) . '"><span class="fe fe-arrow-left mr-1" aria-hidden="true"></span>' . asg_h(lib_label($n['file'])) . '</a></p>'
+            . lib_ui_versions($n['file'], static function (string $k) use ($n, $sid): array { // the same week, or all weeks when it has no such week
+                $id = $k . substr($n['id'], strlen($n['file']));
+                return isset(lib_index()[$k]['notes'][$id]) ? [lib_ui_url(['id' => $id, 'subject' => $sid]), ''] : [lib_ui_url(['subject' => $sid, 'file' => $k, 'term' => $n['term']]), ': all weeks'];
+            }) . '<div class="lib-bar lib-noprint">';
         if ($staff && $subjects) {
             $h .= '<a class="btn btn-primary" href="' . asg_h($v['notes'] . '?' . http_build_query(['new' => 1, 'library' => $n['id']] + ($sid ? ['subject_id' => $sid] : []))) . '"><span class="fe fe-edit-2 mr-1" aria-hidden="true"></span>Use and edit</a>'
                 . ($asIs ? '<button type="button" class="btn btn-secondary" id="libUseOpen">Use as it is</button>' : '');
@@ -543,7 +570,7 @@ if (!function_exists('lib_ui_post')) {
 .lib-find{display:flex;gap:.5rem;margin:0 0 1rem}.lib-find input[type=search]{flex:1 1 0;min-width:0;max-width:28rem;min-height:44px}.lib .btn{min-height:44px;display:inline-flex;align-items:center;justify-content:center}
 .lib-back{margin:0 0 .5rem}.lib-back a{display:inline-flex;align-items:center;min-height:44px}
 .lib .rows small{display:block;color:var(--text-2);font-size:.875rem}.lib .rows>*{min-height:52px;flex-wrap:nowrap}.lib .row-main{flex:1 1 0;min-width:0;overflow-wrap:anywhere}.lib .rows .fe-chevron-right{color:var(--text-3)}
-.lib-chips{flex-wrap:wrap!important;margin:0 0 .25rem!important;padding:0!important;overflow:visible!important}.lib-chips .chip{min-height:44px}
+.lib-chips{flex-wrap:wrap!important;margin:0 0 .25rem!important;padding:0!important;overflow:visible!important}.lib-chips .chip{min-height:44px}.lib-chips+.lib-chips,.lib-chips+.lib-bar{margin-top:.75rem!important}
 .lib-week{flex:0 0 4.25rem;font-weight:500;color:var(--text-2)}.lib .rows .lib-has{color:var(--ok-text)}
 .lib-tick{display:flex;align-items:flex-start;gap:.75rem;margin:0;padding:.75rem 1.5rem;border-top:1px solid var(--border);cursor:pointer}.lib-tick input[type=checkbox]{flex:none;width:22px;height:22px;margin:.0625rem 0 0;accent-color:var(--accent)}.lib .lib-tick .lib-has{color:var(--warn-text)}
 .lib-lead{margin:0;padding:.25rem 1.5rem 1rem;color:var(--text-2)}

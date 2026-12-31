@@ -716,7 +716,7 @@ function lnReady() {
       <div class="d-flex flex-wrap align-items-start mb-3">
         <div class="mr-auto"><h3 class="h4 mb-1" dir="auto"><?= asg_h($n['topic']) ?></h3>
           <?php if ($n['subtopic']): ?><div class="text-muted"><?= asg_h($n['subtopic']) ?></div><?php endif; ?>
-          <?php if ($from !== ''): ?><div class="small text-muted ln-noprint" id="lnFrom"><span class="fe fe-copy mr-1" aria-hidden="true"></span>From Rinda's ready-made notes, <?= $from === 'same' ? 'not changed' : 'changed by the teacher' ?></div><?php endif; ?></div>
+          <?php if ($from !== ''): ?><div class="small text-muted ln-noprint" id="lnFrom"><span class="fe fe-copy mr-1" aria-hidden="true"></span>From Rinda's ready-made notes<?= ($which = lib_version(lib_id_parts(lib_origin_id($pdo, $id))[0] ?? '')) !== '' ? " ($which)" : '' ?>, <?= $from === 'same' ? 'not changed' : 'changed by the teacher' ?></div><?php endif; ?></div>
         <div class="ln-noprint"><?= ln_ui_badge($n['status']) ?></div>
       </div>
       <table class="table table-sm table-borderless small mb-3" style="max-width:640px">
