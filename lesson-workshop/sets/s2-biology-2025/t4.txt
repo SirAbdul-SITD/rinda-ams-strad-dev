@@ -270,7 +270,7 @@ Answers:
 [conc]Take the flower and the mango again. One student holds the flower, another the fruit; the class calls the pairs: ovule and seed, ovary and fruit, ovary wall and flesh.
 [assi]1. Draw an opened cowpea and label five parts.
 2. Collect four fruits; write type, way of dispersal and the feature that helps.
-3. Test 20 seeds of a store at home on a wet cloth and give the percentage. If only 60% grow, how many must be planted to expect 300 plants?
+3. At home test 20 seeds from a store on a wet cloth and give the percentage. If only 60% grow, how many must be planted to expect 300 plants?
 4. Why do seedlings under a mango tree seldom grow large?
 Answers:
 3. 300 ÷ 0.6 = 500 seeds.
@@ -285,7 +285,7 @@ sub: Size, sampling, growth curves and limits
 3. calculate the change and the growth rate of a population.
 4. describe the S-shaped growth curve.
 5. discuss human population growth with respect.
-[mat]String frames of 1 m × 1 m, pegs, graph paper, a sheet of newspaper, 128 seeds or stones for the class.
+[mat]String frames of 1 m × 1 m, pegs, graph paper, a sheet of newspaper and 127 seeds or stones for each group.
 [prev]Students know habitat and community from SS 1, means and graphs, and how plants and animals reproduce.
 [intro]Tell a story: "One water hyacinth lies on a pond. The covered area doubles every week. After 10 weeks the pond is full. After how many weeks was it half full?" Many say five. The answer is nine. "Growth that doubles surprises us. We learn today to see it early."
 [pres]Step 1: Terms. A population is all organisms of one species in one place at one time: the tilapia of a pond. Density = number ÷ area. 450 fowls on 1.5 hectares: 450 ÷ 1.5 = 300 fowls per hectare.
@@ -297,7 +297,7 @@ Step 3: Change and rate. A village has 2,000 people. In one year 70 are born, 20
 Change = (70 + 20) - (25 + 15) = 50. Growth rate = 50 ÷ 2,000 × 100 = 2.5% a year.
 End of the first period.
 
-Step 4: The curve. Groups lay seeds: 1, 2, 4, 8, 16, 32, 64: at each step the number doubles. With the table full, it cannot go on. Draw Figure 2 on the board.
+Step 4: The curve. Groups lay seeds on a sheet of newspaper: 1, 2, 4, 8, 16, 32, 64: at each step the number doubles. When the newspaper is full, it cannot go on. Draw Figure 2 on the board.
 Lag phase: few parents, slow.
 Log phase: food and space for all, very fast.
 Slowing phase: food, space, oxygen become scarce, waste and disease increase.
@@ -372,7 +372,7 @@ Step 4: Control.
 Cultural: rotation, clean field, healthy seed, resistant kinds.
 Physical: hand picking, traps, nets, airtight store.
 Biological: natural enemies. A small wasp ended the plague of the cassava mealybug in West Africa.
-Chemical: fast, but costs money, kills bees, leaves residues; pests become resistant. Only trained adults spray, with mask and gloves; wait the days on the label.
+Chemical: fast, but costs money, kills bees, leaves residues; pests become resistant. Only trained adults spray, with mask and gloves; wait as many days before harvest as the label says.
 Integrated control joins several methods, chemicals last. No spray cures a virus.
 
 Step 5: Problem solving. Case: Mrs Danladi stores cowpea in open sacks. After three months a sample of 200 seeds has 50 with holes.
@@ -426,11 +426,11 @@ care: Read this first: some students may have lost someone in an outbreak or may
 [mat]Cards for five links of the chain, squared paper with a map of an invented village, seeds or bottle tops as patients, clean water, sugar, salt, spoon.
 [prev]Students know micro-organisms and common diseases from SS 1, white blood cells, and how infection spreads in a simulation.
 [intro]Read a message: "Monday, market day in Gidan Ruwa. By Wednesday 3 people have watery diarrhoea, by Thursday 11, by Friday 26. The nurse has one motorcycle and one day." Ask, "Where should she ride first: to the patients, to the market or to the well?" Take a vote and keep the numbers.
-[pres]Step 1: The chain. A communicable disease passes from one host to another. Students hold five cards in a row: pathogen, source, way out, road, new host. Take away one card, and the chain falls. For each link name a measure: medicine kills the pathogen; a sick person rests apart; a toilet closes the way out; clean water, nets and fresh air close the road; vaccine and good food strengthen the host.
+[pres]Step 1: The chain. A communicable disease passes from one host to another. Students hold five cards in a row: pathogen, source, way out, road (transmission), new host. Take away one card, and the chain falls. For each link name a measure: medicine kills the pathogen; a sick person rests apart; a toilet closes the way out; clean water, nets and fresh air close the road; vaccine and good food strengthen the host.
 
 Step 2: Four diseases.
 Cholera: bacterium; water and food with faeces; watery diarrhoea, quick loss of water; safe water, toilets, quick treatment.
-Tuberculosis: bacterium; air from coughing; cough for two weeks or more, night sweats, loss of weight; test, six months or more of medicine without a gap, fresh air, BCG for babies.
+Tuberculosis: bacterium; air from coughing; cough for two weeks or more, night sweats, loss of weight; test, usually six months of medicine without a gap, fresh air, BCG for babies.
 Measles: virus; air; fever, red eyes, rash; vaccine.
 Meningitis: often a bacterium; droplets, in crowded rooms in the dry season; fever, stiff neck; hospital at once, vaccine.
 While help is on the way for diarrhoea, give a drink: ORS from the packet, or 1 litre of clean water with 6 level teaspoons of sugar and half a level teaspoon of salt.
@@ -471,7 +471,7 @@ Answers:
 [conc]Repeat the vote about the nurse. Students explain with the numbers why the well is the right place, while the sick get ORS at the same time.
 [assi]1. Write the plan of your group as a letter to the principal.
 2. Make a card for your family: signs of danger in diarrhoea (sunken eyes, no urine, very weak) and what to do.
-3. A disease begins with 2 patients and doubles every 3 days. How many new patients are there on day 12?
+3. On day 0 a disease has 2 new patients, and the number of new patients doubles every 3 days. How many new patients are there on day 12?
 4. Someone says, "I am healthy, so I need no vaccine." Answer in three sentences.
 Answers:
 3. Day 3: 4, day 6: 8, day 9: 16, day 12: 32.
@@ -552,7 +552,7 @@ sub: Resources, parks and reserves, and solving a conflict over a forest
 [mat]Map of Nigeria or Figure 1, cards with names of parks and states, 100 beans or stones for each group as fish, role cards (farmer, hunter, ranger, trader, student).
 [prev]Students know waste, deforestation and conservation from SS 1, population growth, and the six steps of problem solving.
 [pres]Step 1: Resources. A natural resource is something from nature that people use. Renewable: grows or flows again if we do not take too much (forest, fish, water, soil only very slowly). Non-renewable: is used up (oil, gas, coal, tin). Students sort ten examples.
-Sustainable use takes no more than grows again. Play with 100 beans as fish: each year half as many as are left are born, but the pond holds at most 100. Group A catches 30 a year: 70 left, + 35 = 105, so 100 again. Group B catches 50: 50 + 25 = 75; next year 25 left + 12 = 37; then nothing to catch. Who eats more fish in five years? (A: 5 × 30 = 150. B: 50 + 50 + 37 = 137, and the pond is empty.)
+Sustainable use takes no more than grows again. Play with 100 beans as fish: each year the fish that are left bring half their number of young, but the pond holds at most 100. Group A catches 30 a year: 70 left, + 35 = 105, so 100 again. Group B catches 50: 50 + 25 = 75; next year 25 left + 12 = 37; then nothing to catch. Who eats more fish in five years? (A: 5 × 30 = 150. B: 50 + 50 + 37 = 137, and the pond is empty.)
 
 Step 2: Ways of protection. In place (in situ): parks and reserves, the whole food web lives on. Away (ex situ): zoo, botanical garden, seed bank.
 National park: federal; no hunting or farming; visitors and research. Game reserve: usually a state; hunting only by licence or not at all. Forest reserve: felling only by permit.
@@ -596,7 +596,7 @@ Answers:
 6. To see whether the answer works before it is used everywhere.
 [assi]1. Mark five national parks on an outline map of Nigeria.
 2. Solve with the six steps: people of a village quarrel over one borehole in the dry season.
-3. A pond has 200 fish; each year a quarter as many as are left after the catch are born. The pond holds at most 200. Is a catch of 40 a year sustainable? And 60?
+3. A pond has 200 fish; after the catch the fish that are left bring a quarter of their number of young each year. The pond holds at most 200. Is a catch of 40 a year sustainable? And 60?
 Answers:
 2. Answers differ; look for facts (litres a day, number of homes), at least three possible answers, a trial and a measure.
 3. 160 + 40 = 200: yes. 140 + 35 = 175: no, the number falls.

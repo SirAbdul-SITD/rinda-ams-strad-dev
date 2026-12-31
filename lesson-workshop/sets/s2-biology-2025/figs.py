@@ -8,6 +8,9 @@ def copy(i,n,old,m):
     k=old.rsplit('-',2)[0];g=json.load(open(f'/work/ln/out/{k}.figures.json'))[f'{old}-{m}'];nn=[x for x in json.load(open(f'/work/ln/out/{k}.json'))['notes'] if x['id']==old][0]
     f=[x for x in nn['figures'] if x['n']==m][0];S.add('s2-biology-2025-'+i,n,g,f['title'],f['alt'])
 copy('2-09',3,'s3-biology-1-05',1);copy('3-03',1,'s2-biology-3-09',2);copy('3-03',2,'s2-biology-3-10',1);copy('3-03',3,'s2-biology-3-10',2);copy('3-04',3,'s3-biology-2-04',2);copy('3-06',2,'s2-biology-3-06',1)
+# 3-04 pollen tube: the old drawing without the third dot, which nobody names
+_g=json.load(open('/work/ln/out/s3-biology.figures.json'))['s3-biology-2-03-1'];_d='<circle cx="255" cy="190" r="2.6" fill="#222" stroke="none"/>';assert _g.count(_d)==1
+_f=[x for n in json.load(open('/work/ln/out/s3-biology.json'))['notes'] if n['id']=='s3-biology-2-03' for x in n['figures'] if x['n']==1][0];S.add('s2-biology-2025-3-04',1,_g.replace(_d,''),_f['title'],_f['alt'])
 # 1-01
 F=Figure();F.seed('bean');add('1-01',1,F,'A bean seed from outside and opened','Left, the outside of the seed with testa, hilum and micropyle. Right, the opened seed with cotyledon, radicle and plumule.')
 # 1-02 microscope
@@ -115,7 +118,7 @@ F.path('M264 256 C300 262 330 250 350 268',w=9);F.path('M262 256 C300 262 330 25
 T(F,192,118,'1  RUMEN',bold=True);T(F,192,138,'bacteria break\ndown cellulose',size=13) if 0 else T(F,192,146,'bacteria break\ndown cellulose',size=13)
 T(F,88,130,'2',bold=True,size=16);T(F,106,208,'3',bold=True,size=16);T(F,196,248,'4',bold=True,size=16)
 F.arrow(100,62,56,29,stroke='red',w=2.6);T(F,96,18,'cud back to the mouth',anchor='start',color='red',size=13)
-T(F,4,64,'oesophagus',anchor='start',size=13)
+T(F,0,80,'oesophagus',anchor='start',size=13)
 T(F,346,290,'to the small intestine',size=13,anchor='end')
 T(F,300,50,'2  reticulum:\nmakes the cud',anchor='start',size=13);T(F,300,96,'3  omasum:\ntakes back water',anchor='start',size=13);T(F,300,142,'4  abomasum:\nacid and pepsin',anchor='start',size=13)
 add('1-08',3,F,'The stomach of a goat','Four chambers. The oesophagus leads to 1, the large rumen with bacteria that break down cellulose, and 2, the reticulum, which sends the cud back to the mouth. Then 3, the omasum, takes back water, and 4, the abomasum, has acid and pepsin and leads to the small intestine.')
@@ -201,4 +204,6 @@ for k,(p,m) in enumerate((('AS','AA'),('AS','AS'),('AS','SS'))):
     for n,(q,c) in enumerate(sorted(R.items())):T(F,x0+s,y0+2*s+18+n*18,f"{q}  {c} in 4",size=14)
 T(F,200,226,'blue: gametes of the father; red: gametes of the mother',size=13)
 add('3-11',1,F,'Three couples and the genotypes of their children','Three crosses with four fields each. AS and AA: AA 2 in 4, AS 2 in 4. AS and AS: AA 1 in 4, AS 2 in 4, SS 1 in 4. AS and SS: AS 2 in 4, SS 2 in 4.')
+k='s2-biology-2025-2-11-1';assert S.figs[k].count('gut (ileum)')==1  # bile enters the duodenum, not the ileum
+S.figs[k]=S.figs[k].replace('gut (ileum)','small intestine')
 S.save()

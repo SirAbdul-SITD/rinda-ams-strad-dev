@@ -7,7 +7,9 @@ def box(F,x,y,w,h,t,fill='lblue',**k):F.rect(x-w/2,y-h/2,w,h,r=6,fill=fill);T(F,
 # 1-02 signs
 F=Figure()
 for x,y,t in((100,70,'catches fire easily'),(300,70,'poison'),(100,240,'eats skin and metal'),(300,240,'germs or blood')):
-    F.polygon([(x,y-62),(x+62,y),(x,y+62),(x-62,y)],fill='white',stroke='red',w=3.5);T(F,x,y+82,t,bold=True)
+    if t[:5]=='germs':F.polygon([(x,y-66),(x+72,y+59),(x-72,y+59)],fill='#f7dc7a',w=5)
+    else:F.polygon([(x,y-62),(x+62,y),(x,y+62),(x-62,y)],fill='white',stroke='red',w=3.5)
+    T(F,x,y+82,t,bold=True)
 F.path('M100 100 C74 98 74 74 86 62 C88 70 92 72 94 70 C92 54 98 44 108 36 C106 50 124 60 124 80 C124 94 114 100 100 100 Z',fill='mgrey');F.line(80,107,120,107,w=3)
 F.path('M100 97 C90 95 91 84 100 76 C108 84 110 95 100 97 Z',fill='white',w=1.5)
 x,y=300,62;F.line(270,82,330,104,w=5);F.line(330,82,270,104,w=5);F.circle(x,y-2,21,fill='white',w=2.2);F.rect(x-11,y+15,22,14,r=4,fill='white',sw=2.2);F.circle(x-8,y-1,5.5,fill='ink');F.circle(x+8,y-1,5.5,fill='ink');F.polygon([(x,y+6),(x-3,y+12),(x+3,y+12)],fill='ink',w=1)
@@ -17,12 +19,12 @@ with F.at(82,216,1,-28):F.path('M-7 -26 L7 -26 L7 0 C7 6 -7 6 -7 0 Z',fill='whit
 F.path('M74 252 L60 252 M130 246 L112 246 C110 236 104 234 101 240 C98 248 92 248 90 244 C86 238 80 240 80 246 L64 246 C58 246 58 256 64 258 L112 262 L130 262',fill='white',w=2.2)
 for a,b in((95,226),(98,233),(93,232)):F.path(f'M{a} {b} C{a-3} {b+5} {a+3} {b+5} {a} {b} Z',fill='ink',w=1.5)
 F.path('M88 236 C86 230 90 228 88 222 M108 232 C106 226 110 224 108 218',w=1.5)
-x,y=300,244
+x,y=300,262
 for a in(90,210,330):
-    p=pol(x,y,17,a);F.arc(p[0],p[1],17,a-140,a+140,w=5)
-    F.circle(*pol(x,y,34,a),4.5,fill='white',stroke='white',w=2)
-F.circle(x,y,12,w=2.4);F.circle(x,y,4,fill='white',w=2)
-add('1-02',1,F,'Four warning signs','Four red diamonds. A flame: catches fire easily. A skull with crossed bones: poison. Liquid from a tube that eats into a hand: corrosive. Three joined open rings: germs or blood.')
+    p=pol(x,y,14,a);F.arc(p[0],p[1],14,a-140,a+140,w=4.5)
+    F.circle(*pol(x,y,28,a),4,fill='#f7dc7a',stroke='#f7dc7a',w=2)
+F.circle(x,y,10,w=2.2);F.circle(x,y,3.5,fill='#f7dc7a',w=2)
+add('1-02',1,F,'Four warning signs','Three red diamonds and a triangle. Diamonds: a flame, catches fire easily; a skull with crossed bones, poison; liquid from a tube that eats into a hand, corrosive. Triangle with three joined open rings: germs or blood.')
 # 1-03 plan of the room
 F=Figure();F.rect(40,20,320,210,sw=4)
 F.line(300,230,346,230,w=6,stroke='white');F.line(300,230,300,192,w=2.4);F.path('M300 192 C326 192 346 210 346 230',dash=True,w=1.3)

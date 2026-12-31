@@ -4,7 +4,7 @@ def box(F,x,y,w,h,t,f='lblue',**k):F.rect(x,y,w,h,5,fill=f);F.text(x+w/2,y+h/2,t
 def bottle(F,x,y,f='white',h=34,w=20):F.path(f'M{x-w/2} {y} L{x-w/2} {y-h*.62} L{x-w/5} {y-h*.82} L{x-w/5} {y-h} L{x+w/5} {y-h} L{x+w/5} {y-h*.82} L{x+w/2} {y-h*.62} L{x+w/2} {y} Z',fill=f,w=1.5)
 # hazards store
 F=Figure();F.rect(12,30,214,250,sw=2.6)
-for i,(y,t,f,c) in enumerate(((92,'harmless salts, chalk','white',5),(155,'alkalis','lgreen',4),(218,'oxidisers','lgrey',3))):
+for i,(y,t,f,c) in enumerate(((92,'metals, harmless salts','white',5),(155,'alkalis','lgreen',4),(218,'oxidisers','lgrey',3))):
     F.line(12,y,226,y,w=2.6);[bottle(F,34+j*26,y-1,f) for j in range(c)]
     if i==0:F.text(120,46,t)
     else:F.text(120,y-48,t)
@@ -13,16 +13,16 @@ F.rect(262,30,124,104,fill='lred',sw=3);F.line(324,56,324,134,w=2);F.text(324,43
 F.rect(262,176,124,104,fill='lgrey',sw=3);[bottle(F,x,276,'white',44,22) for x in(282,310,338)];F.rect(361,220,14,12,fill='ink');F.arc(368,220,5,0,180,w=2);F.text(324,198,'poisons: locked,\nwith a list',halo=False);
 F.text(120,16,'open shelves',bold=True);F.text(324,16,'closed cupboards',bold=True)
 F.text(200,300,'dry, airy, locked room; no heat, no flame')
-add('1-03',1,F,'A safe chemical store','Left open shelves: harmless salts and chalk on top, alkalis below, then oxidisers, acids lowest in a tray. Right a closed metal cupboard for flammable liquids and a locked cupboard with a list for poisons.')
+add('1-03',1,F,'A safe chemical store','Left open shelves: metals and harmless salts on top, alkalis below, then oxidisers, acids lowest in a tray. Right a closed metal cupboard for flammable liquids and a locked cupboard with a list for poisons.')
 F=Figure();box(F,120,10,160,30,'chemical waste','lgrey',bold=True)
-Q=(('broken glass?','strong marked box'),('poisonous salt, oil\nor solvent?','labelled waste container,\nlicensed collector'),('dilute acid or alkali?','neutralise first,\nthen drain with water'),('harmless solution?','drain with much water'))
+Q=(('broken glass?','strong marked box'),('poisonous salt, oil\nor solvent?','labelled waste container,\nlicensed collector'),('dilute acid or alkali?','neutralise first,\nthen drain with water'),('harmless solution?','drain with plenty\nof water'))
 y=62;F.polyline([(120,25),(95,25),(95,50)]);F.arrow(95,48,95,60)
 for i,(q,a) in enumerate(Q):
     box(F,14,y,162,42,q,'lblue');F.arrow(176,y+21,216,y+21);F.text(196,y+9,'yes',color='green');box(F,218,y,170,42,a,'lgreen')
     if i<3:F.arrow(95,y+42,95,y+64);F.text(110,y+53,'no',color='red')
     y+=66
 F.arrow(95,y-24,95,y-4);F.text(110,y-14,'no',color='red');box(F,14,y-2,374,30,'not sure: keep it closed and labelled, ask the teacher','lred')
-add('1-03',2,F,'Where does the chemical waste go?','Questions from top to bottom. Broken glass goes into a strong marked box; poisonous salts, oil and solvents into a labelled container; dilute acid or alkali is neutralised and then goes down the drain; harmless solutions go down the drain with much water. If not sure, ask the teacher.')
+add('1-03',2,F,'Where does the chemical waste go?','Questions from top to bottom. Broken glass goes into a strong marked box; poisonous salts, oil and solvents into a labelled container; dilute acid or alkali is neutralised and then goes down the drain; harmless solutions go down the drain with plenty of water. If not sure, ask the teacher.')
 # plasma
 F=Figure();import random;random.seed(4)
 F.rect(14,34,170,130,sw=2);F.rect(216,34,170,130,sw=2);F.text(99,18,'gas',bold=True);F.text(301,18,'plasma',bold=True)
@@ -35,8 +35,8 @@ add('1-08',3,F,'From gas to plasma','Left a gas: whole atoms, far apart. Right a
 F=Figure();P,H_,O_=(200,40),(80,200),(320,200)
 F.seg(P,H_);F.seg(P,O_);F.seg(H_,O_,stroke='red',dash=True,w=2.6)
 for (x,y),t,f in((P,'carbon\n3 g','lgrey'),(H_,'hydrogen\n1 g','lblue'),(O_,'oxygen\n8 g','lred')):F.circle(x,y,40,fill=f);F.text(x,y,t,halo=False,bold=True)
-F.text(108,112,'methane\nCH₄',anchor='end');F.text(292,112,'carbon dioxide\nCO₂',anchor='start');F.text(200,184,'water, H₂O',color='red');F.text(200,226,'foretold 1 : 8\nfound 2 : 16 = 1 : 8',color='red')
-add('2-04',2,F,'The law of reciprocal proportions','A triangle. 3 g of carbon combine with 1 g of hydrogen in methane and with 8 g of oxygen in carbon dioxide. The broken side foretells water: hydrogen to oxygen 1 to 8, as it is found.')
+F.text(108,112,'methane\nCH₄',anchor='end');F.text(292,112,'carbon dioxide\nCO₂',anchor='start');F.text(200,184,'water, H₂O',color='red');F.text(200,226,'predicted 1 : 8\nfound 2 : 16 = 1 : 8',color='red')
+add('2-04',2,F,'The law of reciprocal proportions','A triangle. 3 g of carbon combine with 1 g of hydrogen in methane and with 8 g of oxygen in carbon dioxide. The broken side predicts water: hydrogen to oxygen 1 to 8, as it is found.')
 # equilibrium I
 F=Figure();A=F.axes((0,5),(0,60),1,10,h=220,x=48,w=300,xlabel='Round',ylabel='Number of beans')
 L=beans(60,0,5);A.join(list(enumerate(a for a,b in L)),stroke='blue',w=2.6);A.join(list(enumerate(b for a,b in L)),stroke='red',w=2.6,dash=True)
@@ -71,7 +71,7 @@ add('3-09',3,F,'Two gases from coke','A little air blown through red-hot coke gi
 F=Figure();A=F.axes((0,120),(0,60),20,10,h=230,x=56,w=300,xlabel='Number of boxes',ylabel='Thousand naira')
 A.join([(0,12),(120,48)],stroke='red',w=2.4,dash=True);A.join([(0,0),(120,60)],stroke='blue',w=2.6)
 F.dot(*A.p(60,30),5);A.text(88,21,'break-even:\n60 boxes');A.text(96,55,'sales',color='blue');A.text(108,40,'cost',color='red')
-F.text(200,308,'left of the point: loss; right of it: gain')
+F.text(200,308,'left of the point: loss; right of it: profit')
 add('3-11',1,F,'Break-even point of the chalk business','Two straight lines. Cost starts at 12 thousand naira and rises to 48 thousand at 120 boxes. Sales start at 0 and rise to 60 thousand. They cross at 60 boxes and 30 thousand naira.')
 F=Figure();F.table([['Heading','Question to answer'],['1. Need','Who lacks what?'],['2. Product','What do we make, how good is it?'],['3. Chemistry and safety','Which reaction, which danger?'],['4. Costs','Fixed cost, cost for one, price?'],['5. Customers','Who buys, where, how many?'],['6. Rules','Label, registration, waste?']],widths=[1,1.45],align='start')
 add('3-11',2,F,'Business plan on one page','A table with six headings and a question for each: need, product, chemistry and safety, costs, customers, rules.')

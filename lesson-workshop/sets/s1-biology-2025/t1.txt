@@ -29,7 +29,7 @@ End of the first period.
 
 Step 4: After the work. Return tools clean, put waste where the teacher says, wipe the bench, turn off taps and burners, wash hands with soap. Ask why hand washing is the last step and not the first: everything touched before it may be dirty.
 
-Step 5: Warning signs. Draw Figure 1 on the board and let students look for the signs on the containers without opening them. Flame: catches fire easily; keep from heat. Skull: poison; do not swallow or breathe in. Liquid that eats into a hand: corrosive; wear gloves and goggles. Three joined rings: living danger such as blood or germs; do not touch.
+Step 5: Warning signs. Draw Figure 1 on the board and let students look for the signs on the containers without opening them. Flame: catches fire easily; keep from heat. Skull: poison; do not swallow or breathe in. Liquid that eats into a hand: corrosive; wear gloves and goggles. Three joined rings, usually in a yellow triangle: living danger such as blood or germs; do not touch.
 
 Step 6: Read the story twice. "Ngozi came late and did not hear the instructions. She pushed her bag between the stools, licked her finger to turn the page and opened the jar of mould to smell it. When she cut her thumb she hid it." Groups find the broken rules (2, 3, 5, 6 and 10) and give the reason for each.
 
@@ -200,12 +200,12 @@ Camera and phone: photographs of specimens, video of moving animals.
 Microscope with a camera: a cell on a screen for the whole class.
 Sensor (data logger): measures temperature, light or pulse all day without sleeping.
 Computer with a spreadsheet: tables, means and graphs.
-Database: a large ordered store, for example of plants or of base orders in DNA.
+Database: a large ordered store, for example of all plants of a country or of cases of a disease.
 Drone or satellite: pictures of forests and floods from above.
 
 Step 2: What is a digital picture? Draw Figure 1 on the board. A screen shows a picture as many small squares, the pixels. Few large squares show only a rough shape; many small squares show details. Pairs draw a leaf on squared paper by filling whole squares only, first with squares of 2 cm, then of half a centimetre. So a picture can be made larger on the screen without showing anything new. In a scientific photograph a ruler or coin lies beside the specimen, because the viewer must know the size.
 
-Step 3: A model that moves. A model is a simple copy of a real thing or process. Amoeba is a living being of one cell that creeps by pushing out a part of its body. Each group draws it on 12 slips, on each slip a little further and with the pushed-out part longer, clips them and flips with the thumb: the Amoeba creeps. This is how a computer animation works. Ask, "What does the model not show?" Real size, water, enzymes, chance. A model helps us to think, but we test it with nature.
+Step 3: A model that moves. A model is a simple copy of a real thing or process. Amoeba is a living being of one cell that creeps by pushing out a part of its body. Each group draws it on 12 slips, on each slip a little further and with the pushed-out part longer, clips them and flips with the thumb: the Amoeba creeps. This is how a computer animation works. Ask, "What does the model not show?" Real size, the water, the food, chance. A model helps us to think, but we test it with nature.
 End of the first period.
 
 Step 4: Data in rows and columns. Each student measures one leaf of the same plant in centimetres. Draw Figure 2 on the board. In a spreadsheet each box, a cell, has an address, a letter and a number, like a seat: B3. In the example the lengths are 6, 8, 7, 9 and 10 cm.
@@ -232,7 +232,7 @@ Answers:
 1. Information and communication technology.
 2. Any three, for example: camera, picture of an insect; spreadsheet, mean and graph; sensor, temperature all day.
 3. Each square has only one colour, so everything smaller than the square is lost.
-4. For example its real size, the water around it, the enzymes or its food.
+4. For example its real size, the water around it or its food.
 5. (12 + 15 + 13 + 16) ÷ 4 = 56 ÷ 4 = 14 mm.
 6. So that the viewer knows the real size.
 [conc]Return to the beetle in Yola. In turn students say which tool is used at each step and what could go wrong (picture not sharp, no ruler, wrong answer believed).

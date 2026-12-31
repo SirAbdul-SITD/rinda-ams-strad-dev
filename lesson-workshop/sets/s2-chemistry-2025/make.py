@@ -30,7 +30,7 @@ Minerals: ions such as Ca²⁺ for bones and Fe²⁺ for blood.
 Vitamins in tiny amounts; and water.
 In the body glucose is slowly oxidised: C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O, and energy is given out.
 
-Step 3: Practical, test for starch. Each group puts one drop of iodine tincture on yam, bread, egg white and salt. Foretell first, then write a table. Blue-black shows starch: yam and bread. Egg white and salt only turn yellow-brown. The pieces go into the waste; nobody eats them. Wash hands.
+Step 3: Practical, test for starch. Each group puts one drop of iodine tincture on yam, bread, egg white and salt. Predict first, then write a table. Blue-black shows starch: yam and bread. Egg white and salt only turn yellow-brown. The pieces go into the waste; nobody eats them. Wash hands.
 End of the first period.
 
 Step 4: Additives. An additive is a substance put into food in a small amount for a special purpose. Draw Figure 2 on the board, an invented label. Students find each kind on their own packets:
@@ -44,7 +44,7 @@ Show it cold with vinegar in a cup.
 Step 5: Hazards. The amount decides. Example: a limit is 5 mg of a sweetener for each kg of body mass in a day. For a student of 50 kg: 50 × 5 = 250 mg. One bottle of drink contains 40 mg, so 250 ÷ 40 = 6.25: the seventh bottle is over the limit.
 Even salt harms: too much raises the blood pressure.
 Forbidden in food, but sometimes found: potassium bromate in bread, insecticide on beans, cloth dye in palm oil, and calcium carbide to ripen fruit: CaC₂ + 2H₂O → Ca(OH)₂ + C₂H₂. The carbide often contains poisonous arsenic.
-Read the label: list of contents, NAFDAC number, last date of use.
+Read the label: list of contents, NAFDAC number, expiry date.
 
 Board summary:
 Chemical substance: fixed composition, characteristic properties; natural or made.
@@ -54,11 +54,11 @@ Starch + iodine: blue-black.
 Additive: put into food in a small amount for a purpose.
 Kinds: preservative, antioxidant, colour, sweetener, flavour, emulsifier, raising agent.
 2NaHCO₃ → Na₂CO₃ + H₂O + CO₂.
-The amount decides about harm: 50 kg × 5 mg = 250 mg a day.
+The amount decides whether it harms: 50 kg × 5 mg = 250 mg a day.
 Forbidden: potassium bromate, insecticides, cloth dyes, calcium carbide for fruit.
 Check: contents, NAFDAC number, date.""",
 'evaluation':"""1. Is table salt a chemical substance? Give a reason.
-2. Which element is found in proteins, but not in fats?
+2. Which element is found in every protein, but not in fats?
 3. How do you test bread for starch, and what do you see?
 4. Match the additive with its use: (a) sodium benzoate (b) vitamin E (c) baking soda; it gives gas, it stops germs, it stops fat from going rancid.
 5. A packet holds 70 g of noodles with 1.5% salt. How much salt is in it?
@@ -70,7 +70,7 @@ Answers:
 4. (a) Stops germs (b) stops fat from going rancid (c) gives gas.
 5. 70 × 1.5 ÷ 100 = 1.05 g.
 6. It often contains poisonous arsenic, and it is forbidden.""",
-'conclusion':'Read the list of the beginning again. This time students answer with the job of each substance in the food. One student completes: "A chemical in food is harmful when ..." (it is forbidden, or the amount is too large).',
+'conclusion':'Read the list from the beginning of the lesson again. This time students answer with the job of each substance in the food. One student completes: "A chemical in food is harmful when ..." (it is forbidden, or the amount is too large).',
 'assignment':"""1. Copy the contents from one food packet at home. Name two additives and their purposes.
 2. The limit of the sweetener in step 5 is 5 mg for each kg. How many tablets of 50 mg may a person of 40 kg take in a day at most?
 3. 120 g of a snack contain 2.5% salt. What mass is that? A person should not take more than about 5 g in a day. Comment.
@@ -80,7 +80,7 @@ Answers:
 3. 120 × 2.5 ÷ 100 = 3.0 g; more than half of the amount for a day in one snack.
 4. Every food consists of chemical substances such as water, starch and protein; the writer means "without additives"."""},
 care='Read this first: Iodine tincture stains and is poisonous; the tested food goes into the waste. Ask about food allergies before packets or eggs are handed round, and let nobody taste anything.')
-Y.adapt(B+'1-01',1,2,[PT],{
+Y.adapt(B+'1-01',1,2,[PT],{'materials':[('copper wire','copper wire, iron nail')],
 'objectives':[('4. name typical properties of transition metals.','4. name typical properties of transition metals.\n5. place the lanthanides and actinides and name uses.')],
 'presentation':[(' Tell the story briefly. In 1869',' In 1869'),(' "Periodic" means that similar properties come back after regular intervals.',''),
  ('f-block: two long rows, usually printed below the table.\n','f-block: two long rows, printed below the table to save space. The lanthanides (57 lanthanum to 71 lutetium) are soft, shiny metals, mostly with ions 3+, very alike; neodymium makes strong magnets in loudspeakers. The actinides (89 actinium to 103 lawrencium) are all radioactive; uranium is the fuel of nuclear power stations.\n'),
@@ -107,19 +107,19 @@ eq(.56/22.4,.025);eq(1.10/.025,44);eq(.025*2,.05);eq(1.10/.05,22);eq(9/180/.25,.
 Y.new(1,7,[MV],{'topic':'Mass-Volume Relationship','subtopic':'Relative density of gases (vapour density) and molality','minutes':80,
 'objectives':O+"""1. define the relative density (vapour density) of a gas
 2. calculate molar mass from relative density and the other way round
-3. foretell whether a gas rises or sinks in air
+3. predict whether a gas rises or sinks in air
 4. define molality and calculate it
 5. distinguish molality from molarity""",
 'materials':'Two equal thin plastic bags, a ruler as a balance, thread, baking soda, vinegar, a bottle, table salt, a kitchen balance if available, calculators',
 'previous_knowledge':'Students know the mole, the molar volume 22.4 dm³ at s.t.p. and concentration in mol/dm³.',
-'introduction':'Tell two short news items. "In Jos a balloon with helium flew away from a birthday party. In Warri cooking gas from a leaking cylinder collected on the kitchen floor and took fire from a stove at the other end." Ask: "Both are gases. Why does one climb and the other creep?"',
+'introduction':'Tell two short news items. "In Jos a balloon with helium flew away from a birthday party. In Warri cooking gas from a leaking cylinder collected on the kitchen floor and caught fire from a stove at the other end." Ask: "Both are gases. Why does one climb and the other creep?"',
 'presentation':"""Step 1: Weigh equal volumes. Avogadro: equal volumes of gases at the same temperature and pressure contain equal numbers of molecules. So the masses of equal volumes compare the masses of the molecules.
 Relative density (vapour density) = mass of a volume of the gas ÷ mass of the same volume of hydrogen, at the same temperature and pressure. It has no unit.
 
 Step 2: The link with molar mass. One mole of hydrogen, H₂, has 2 g. So
 relative density = M ÷ 2, or M = 2 × relative density.
 CO₂: 44 ÷ 2 = 22. NH₃: 17 ÷ 2 = 8.5. Air: 29 ÷ 2 = 14.5 (29 is an average).
-Draw Figure 1 on the board. Gases left of the air line rise, gases right of it sink. Cooking gas is mainly propane, C₃H₈: 44 ÷ 2 = 22. It sinks and creeps along the floor.
+Draw Figure 1 on the board. Gases left of the air line rise, gases right of it sink. Cooking gas is a mixture of propane, C₃H₈ (44 ÷ 2 = 22), and butane, C₄H₁₀ (58 ÷ 2 = 29). It sinks and creeps along the floor.
 Demonstration: hang two equal open bags on the ends of a balanced ruler. Pour carbon dioxide from the bottle with baking soda and vinegar into one bag, without the liquid. This side goes down slowly.
 
 Step 3: Find the molar mass. Example 1: 560 cm³ of a gas at s.t.p. have a mass of 1.10 g.
@@ -152,15 +152,15 @@ Molarity = moles of solute ÷ dm³ of solution (mol/dm³).
 3. 224 cm³ of a gas at s.t.p. have a mass of 0.32 g. Find its molar mass and relative density.
 4. What is the difference between molarity and molality?
 5. 10.1 g of KNO₃ (101 g/mol) are dissolved in 400 g of water. Calculate the molality.
-6. Why should a room with a gas leak be aired near the floor when cooking gas is used?
+6. Why does cooking gas from a leak collect near the floor?
 Answers:
 1. The mass of a volume of the gas divided by the mass of the same volume of hydrogen at the same temperature and pressure.
 2. (a) 64 ÷ 2 = 32 (b) 16 ÷ 2 = 8. SO₂ sinks.
 3. n = 0.224 ÷ 22.4 = 0.010 mol; M = 0.32 ÷ 0.010 = 32 g/mol; relative density 16.
 4. Molarity: moles in 1 dm³ of solution; molality: moles in 1 kg of solvent.
 5. 0.10 ÷ 0.400 = 0.25 mol/kg.
-6. Propane has a relative density of 22, more than air (14.5), so it collects at the floor.""",
-'conclusion':'Go back to Jos and Warri: two students explain the news with the numbers 2 (helium, 4 ÷ 2) and 22 (propane) against 14.5. The class repeats: molarity, dm³ of solution; molality, kg of solvent.',
+6. Propane (22) and butane (29) have a higher relative density than air (14.5), so the gas collects at the floor.""",
+'conclusion':'Go back to Jos and Warri: two students explain the news with the numbers 2 (helium, 4 ÷ 2) and 22 and 29 (propane and butane) against 14.5. The class repeats: molarity, dm³ of solution; molality, kg of solvent.',
 'assignment':"""1. Order by relative density: Cl₂, N₂, CO₂, He. Which ones rise in air?
 2. A compound has the empirical formula CH and the relative density 39. Find its molecular formula.
 3. What mass of NaCl is needed for a 0.40 mol/kg solution with 500 g of water?
@@ -230,7 +230,7 @@ Steep means fast, flatter means slower, level means finished: the marble is used
 Step 2: Collision theory. Particles must collide before they can react, but only effective collisions count: the particles have at least a minimum energy, the activation energy, and hit each other in the right position. The rate depends on the number of effective collisions per second. It falls with time, because fewer particles are left.
 
 Step 3: Fair tests in groups. Each group changes one thing with egg shell and vinegar and times the strong bubbling.
-A: vinegar pure, and with the same volume of water. B: big pieces and powder. C: cold and hand-warm vinegar.
+A: undiluted vinegar, and with the same volume of water. B: big pieces and powder. C: cold and hand-warm vinegar.
 Explanations:
 Concentration (gases: pressure): more particles in the same space, more collisions.
 Surface area: only particles on the surface can be hit; powder has far more surface.
@@ -268,11 +268,11 @@ Y.adapt('s1-chemistry-3-08',2,4,[WA],{'topic':'Water','subtopic':'Hardness of wa
 'materials':'Bottles with rain water, water from a well or borehole, and water shaken with a spoon of gypsum; soap flakes dissolved in warm water, a dropper, equal clear bottles, washing soda, a kettle with a crust if available',
 'previous_knowledge':'Students know solubility, ions, precipitation and the mole.',
 'introduction':'Bring a kettle with a white crust or draw one. "Mrs Danladi fills this kettle in Gombe from a borehole. Nobody ever put a stone into it. How did half a cup of stone get inside?" Students propose; write the words water, stone, heat on the board.',
-'presentation':"""Step 1: What it is. Hard water does not easily form lather with soap. It contains dissolved calcium or magnesium ions from rocks. Soap is mainly sodium stearate. The ions join the stearate to a grey, insoluble scum:
+'presentation':"""Step 1: What it is. Hard water does not easily form lather with soap. It contains dissolved calcium or magnesium ions from rocks. Soap is mainly sodium stearate. The ions join with the stearate and form a grey, insoluble scum:
 Ca²⁺(aq) + 2St⁻(aq) → CaSt₂(s) (St = stearate).
 Lather comes only when these ions are used up. Soft water lathers at once.
 
-Step 2: The way into the water. Rain takes up carbon dioxide from air and soil. It slowly dissolves limestone:
+Step 2: How the ions get into the water. Rain takes up carbon dioxide from air and soil. It slowly dissolves limestone:
 CaCO₃ + H₂O + CO₂ → Ca(HCO₃)₂.
 Gypsum, CaSO₄·2H₂O, dissolves slightly in water without help.
 Temporary hardness comes from the hydrogencarbonates of calcium and magnesium and is removed by boiling. Permanent hardness comes from their sulphates and chlorides; boiling does not remove it.
@@ -329,7 +329,7 @@ Answers:
 5. 0.020 mol, two for each Ca²⁺."""},
 care='Read this first: Boiling is done by the teacher. Washing soda irritates skin and eyes: use a spoon and rinse splashes. Nobody drinks the samples.')
 eq(.81/162,.005)
-Y.adapt(B+'2-05',2,5,[AI],{'subtopic':'Composition of air, noble gases, liquid air, flames and air pollution',
+Y.adapt(B+'2-05',2,5,[AI],{'materials':[('candle for the introduction (teacher)','candle, matches and a tray (teacher)')],'subtopic':'Composition of air, noble gases, liquid air, flames and air pollution',
 'objectives':[('5. name air pollutants, their sources and effects.','5. describe the zones of a candle flame.\n6. name air pollutants, their sources and effects.')],
 'presentation':[('A candle under a glass is a bad measurement: the air is warmed and escapes, and the flame goes out while some oxygen is still there.','A candle under a glass measures badly: warm air escapes, and the flame goes out while oxygen is still there.'),
  (' Water vapour changes from day to day: much in Calabar in the rains, little in Sokoto in the harmattan.',' Water vapour varies.'),
@@ -353,7 +353,7 @@ Y.adapt(B+'2-06',2,6,[HY],{'materials':[('the cards of week 1','the element card
 K('2-07',2,7,OX)
 Y.adapt(B+'2-08',2,8,[HL],{'subtopic':'Chlorine and its compounds; comparing the halogens; interhalogen compounds',
 'objectives':[('4. describe the test for chlorides, bromides and iodides.','4. describe the test for chlorides, bromides and iodides.\n5. explain what interhalogen compounds are, with examples.')],
-'presentation':[('Uses: treatment of water, bleach, PVC, insect killers, hydrochloric acid.','Uses: treatment of water, bleach, PVC, insect killers, hydrochloric acid.\nInterhalogen compounds: two different halogens join: I₂ + Cl₂ → 2ICl; Cl₂ + 3F₂ → 2ClF₃; Br₂ + 5F₂ → 2BrF₅. The larger atom stands in the middle. Except for fluorine they are more reactive than the halogens themselves, because the bond between unlike atoms is polar and weaker. They serve in special factories, for example iodine monochloride to measure how unsaturated an oil is.'),
+'presentation':[('Uses: treatment of water, bleach, PVC, insect killers, hydrochloric acid.','Uses: treatment of water, bleach, PVC, insect killers, hydrochloric acid.\nInterhalogen compounds: two different halogens join: I₂ + Cl₂ → 2ICl; Cl₂ + 3F₂ → 2ClF₃; Br₂ + 5F₂ → 2BrF₅. In the last two the larger atom stands in the middle. They are more reactive than the halogens themselves (except fluorine), because the bond between unlike atoms is polar and weaker. They serve in special factories, for example iodine monochloride to measure how unsaturated an oil is.'),
  ('Uses of chlorine: water','Interhalogen compounds: ICl, ClF₃, BrF₅; the bond is polar and reactive.\nUses of chlorine: water')],
 'evaluation':[('6. Why may bleach never be mixed with an acid cleaner?\n','6. Why may bleach never be mixed with an acid cleaner?\n7. What is an interhalogen compound? Write the equation for iodine monochloride.\n'),('6. Poisonous chlorine gas is set free.','6. Poisonous chlorine gas is set free.\n7. A compound of two different halogens; I₂ + Cl₂ → 2ICl.')]})
 K('2-09',2,9,NI);K('2-10',2,10,NI);K('3-01',2,11,SU)
@@ -389,7 +389,7 @@ End of the first period.
 Step 4: Two cells of every day. Draw Figure 2 on the board.
 Dry cell: the zinc can is the anode; a carbon rod in a black mixture of manganese(IV) oxide and carbon is the cathode; the paste contains ammonium chloride. About 1.5 V; four in a row give 6 V. It cannot be charged again: a primary cell. Manganese(IV) oxide removes the hydrogen that would stop the current.
 Lead-acid accumulator: anode Pb, cathode PbO₂, electrolyte sulphuric acid; about 2 V, so a car battery of 12 V has six cells.
-Use: Pb + PbO₂ + 2H₂SO₄ → 2PbSO₄ + 2H₂O. The acid gets thinner; its density tells how full the battery is. Charging turns the reaction round: a secondary cell. That is why it stores the current of solar panels.
+Use: Pb + PbO₂ + 2H₂SO₄ → 2PbSO₄ + 2H₂O. The acid gets thinner; its density tells how full the battery is. Charging turns the reaction round: a secondary cell. That is why it can store energy from solar panels.
 
 Step 5: Used batteries. They contain acid, lead and other harmful metals. Do not open, burn or melt them. A battery that is being charged gives off hydrogen, which explodes with air: open windows, no flame. Each group writes one rule for the generator room of the school. The fruit goes into the waste. Wash hands.
 
@@ -414,7 +414,7 @@ Answers:
 4. Charge would pile up in the solutions and the current would stop.
 5. 6 ÷ 1.5 = 4 cells.
 6. Sulphuric acid is used up and water is formed, so the density falls.""",
-'conclusion':'Hold up the torch battery again. A student corrects the question of the beginning: nothing burns, but zinc is oxidised, and the electrons take the way through the lamp. The class names anode, cathode and electrolyte.',
+'conclusion':'Hold up the torch battery again. A student corrects the question from the beginning: nothing burns, but zinc is oxidised, and the electrons travel through the wire and the lamp. The class names anode, cathode and electrolyte.',
 'assignment':"""1. Draw a cell of iron and copper in their sulphate solutions, with salt bridge and direction of the electrons.
 2. Calculate the e.m.f. of (a) Fe and Cu (b) Al and Ag (c) Sn and Cu.
 3. Make a table to compare the dry cell and the lead-acid cell: anode, cathode, electrolyte, volts, can it be charged?
@@ -432,9 +432,9 @@ Y.adapt('s3-chemistry-1-03',3,8,[HC],{'topic':'Hydrocarbons','subtopic':'Aliphat
 3. explain why benzene prefers substitution to addition.
 4. write equations for three reactions of benzene.
 5. name uses and dangers of aromatic compounds.""",
-'materials':'Six bottle tops and twelve sticks for each group, a closed packet of mothballs, three cards with the names hexane, ethene and benzene. Benzene itself is never used in school.',
+'materials':'Twelve bottle tops (six for carbon, six for hydrogen) and fifteen sticks for each group, a closed packet of mothballs, three cards with the names hexane, ethene and benzene. Benzene itself is never used in school.',
 'previous_knowledge':'Students know alkanes, alkenes and alkynes, homologous series, substitution, addition and the test with bromine water.',
-'introduction':'Give each group six bottle tops for carbon atoms. "A liquid from coal tar has the formula C₆H₆. Join six carbon atoms, each with four bonds, and only six hydrogen atoms. You have three minutes." Collect chains and rings; praise every model that gives four bonds to each carbon.',
+'introduction':'Give each group its bottle tops and sticks. "A liquid from coal tar has the formula C₆H₆. Join six carbon atoms, each with four bonds, and only six hydrogen atoms. You have three minutes." Collect chains and rings; praise every model that gives four bonds to each carbon.',
 'presentation':"""Step 1: Two families. Aliphatic hydrocarbons have open chains, or rings that behave like chains: alkanes, alkenes, alkynes. Aromatic hydrocarbons contain a benzene ring. Draw Figure 1 on the board. The name comes from the smell of the first ones, but many are poisonous.
 Ask students to place butane, ethyne and methylbenzene.
 
@@ -459,7 +459,7 @@ adds hydrogen only with difficulty (benzene);
 substitution by chlorine in sunlight (hexane).
 
 Step 5: Uses and dangers. Sources: coal tar and petroleum. Methylbenzene, C₆H₅CH₃: solvent for paint and glue. Phenol, C₆H₅OH: disinfectants, plastics. Nitrobenzene: starting point of dyes. Naphthalene, C₁₀H₈, two joined rings: mothballs.
-Benzene vapour causes cancer of the blood. Petrol contains a little of it: do not breathe petrol vapour and do not wash hands with petrol. Sniffing glue destroys the brain. Mothballs are poisonous and not for food stores.
+Benzene vapour can cause cancer of the blood. Petrol contains a little of it: do not breathe petrol vapour and do not wash hands with petrol. Sniffing glue damages the brain. Mothballs are poisonous and not for food stores.
 
 Board summary:
 Aliphatic: chains or rings without benzene ring (alkanes, alkenes, alkynes). Aromatic: with a benzene ring.
@@ -469,20 +469,20 @@ Substitution (typical): C₆H₆ + Br₂ → C₆H₅Br + HBr; C₆H₆ + HNO₃
 Addition (hard): C₆H₆ + 3H₂ → C₆H₁₂.
 Burns with much soot: 92.3% carbon.
 Methylbenzene C₆H₅CH₃: solvent; phenol C₆H₅OH: disinfectants; naphthalene C₁₀H₈: mothballs.
-Benzene vapour causes cancer; petrol contains a little benzene.""",
-'evaluation':"""1. Sort into aliphatic and aromatic: propene, naphthalene, pentane, phenol.
+Benzene vapour can cause cancer; petrol contains a little benzene.""",
+'evaluation':"""1. Sort these compounds into aliphatic and aromatic: propene, naphthalene, pentane, phenol.
 2. What shows that benzene has no ordinary double bonds? Give two facts.
 3. What does the circle in the hexagon mean?
 4. Write the equation for benzene with bromine and name the kind of reaction.
 5. Why does benzene need strong conditions for addition?
-6. Why should a mechanic not wash his hands with petrol?
+6. Why should mechanics not wash their hands with petrol?
 Answers:
 1. Aliphatic: propene, pentane; aromatic: naphthalene, phenol.
 2. All six bonds have the same length; bromine water keeps its colour.
 3. Six electrons that are shared by the whole ring.
 4. C₆H₆ + Br₂ → C₆H₅Br + HBr; substitution.
 5. Addition destroys the stable ring of delocalised electrons.
-6. Petrol contains some benzene, whose vapour causes cancer, and it harms the skin.""",
+6. Petrol contains some benzene, whose vapour can cause cancer, and it harms the skin.""",
 'conclusion':'Each group changes its bottle top model into a flat ring with one hydrogen for each carbon and lays a thread as a circle inside. One student says in one sentence why this circle makes benzene different from ethene.',
 'assignment':"""1. Make a table for hexane, ethene and benzene: formula, bonds, typical reaction, bromine water.
 2. Calculate the percentage of carbon in methylbenzene, C₇H₈, and compare it with benzene.
@@ -509,7 +509,7 @@ Y.new(3,10,[RE],{'topic':'Renewable and Non-Renewable Energy','subtopic':'Fuels 
 
 Step 2: What a chemist sees. Most fuels store energy; when they burn, stronger bonds are formed and heat is given out.
 Natural gas: CH₄ + 2O₂ → CO₂ + 2H₂O.
-Cooking gas, mainly propane: C₃H₈ + 5O₂ → 3CO₂ + 4H₂O.
+Propane, a part of cooking gas: C₃H₈ + 5O₂ → 3CO₂ + 4H₂O.
 Bioethanol from cassava or sugar cane: C₂H₅OH + 3O₂ → 2CO₂ + 3H₂O.
 Hydrogen: 2H₂ + O₂ → 2H₂O.
 
@@ -599,7 +599,7 @@ Step 5: Plan and rehearse. Each group fills in: title, product, experiment, post
 Board summary:
 Stand: product, one-minute experiment, poster, speaker. Safe, true, simple.
 Zobo paper: natural indicator; acid red, neutral unchanged, alkaline greenish to blue-grey.
-Cost of one = total cost ÷ number: 900 ÷ 60 = ₦15; gain 60 × 25 − 900 = ₦600.
+Cost of one = total cost ÷ number: 900 ÷ 60 = ₦15; profit 60 × 25 − 900 = ₦600.
 Ideas: alum water, starch glue, crystals, fruit battery, soap test.
 Not allowed: open fire, strong acids, oxidisers, tasting.
 Careers: pharmacist, water chemist, food technologist, soil scientist, forensic chemist, laboratory technologist, petroleum engineer, teacher.
@@ -608,7 +608,7 @@ Subjects: Chemistry, Mathematics, English, Physics or Biology.""",
 2. What colour does zobo paper show with (a) lime juice (b) ash water? Why?
 3. Explain to a visitor in two sentences why alum clears muddy water.
 4. Name four careers that need chemistry and one task of each.
-5. A group makes 80 cups of glue. Starch costs ₦400, cups ₦800. What does one cup cost, and what is the gain if all are sold at ₦40?
+5. A group makes 80 cups of glue. Starch costs ₦400, cups ₦800. What does one cup cost, and what is the profit if all are sold at ₦40?
 6. Give two experiments that are not allowed at the fair and the reason.
 Answers:
 1. Product, one-minute experiment, poster, speaker.
@@ -617,7 +617,7 @@ Answers:
 4. For example pharmacist (mixes and checks medicines), water chemist (tests water), food technologist (keeps food safe), forensic chemist (tests traces for the police).
 5. 1,200 ÷ 80 = ₦15; 80 × 40 − 1,200 = ₦2,000.
 6. For example open fire (burns, fire in the hall); strong acid (burns skin and eyes).""",
-'conclusion':'The visitor from the gate comes back; a new pair convinces him in one minute with a strip of zobo paper. Then look back at the whole year: each row names one equation it could not have written in SS 1 and one career that uses it.',
+'conclusion':'The visitor from the gate comes back; a new pair convinces this visitor in one minute with a strip of zobo paper. Then look back at the whole year: each row names one equation it could not have written in SS 1 and one career that uses it.',
 'assignment':"""1. Finish the plan of your stand on one page, with a list of materials and costs.
 2. Test five liquids at home with zobo paper, for example lime juice, soap water, rain water. Write a table. Do not test cleaners or bleach.
 3. Ask an adult who works with chemistry three questions about the job and write down the answers.
@@ -625,5 +625,6 @@ Answers:
 Answers:
 2. Lime juice red (acid), soap water greenish (alkaline), rain water nearly unchanged."""},
 care='Read this first: The teacher pours the hot water. Zobo stains clothes; the liquid of this experiment is not drunk. Ash water irritates the eyes. Check every stand yourself before visitors come.')
+Y.care[K2+'2-08']='Read this first: Chlorine is never made in class. Keep the bleach bottle closed and never mix bleach with acid or toilet cleaner. Anyone who breathes in such a gas must go into fresh air at once and get medical help.'
 Y.save()
 exec(open('/work/ln/tmp/s2-chemistry-2025/figs.py',encoding='utf-8').read())

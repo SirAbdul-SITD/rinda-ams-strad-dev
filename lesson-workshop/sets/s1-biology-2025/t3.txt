@@ -137,7 +137,7 @@ sub: Pollution of air, water, soil and by noise: effects and control
 3. interpret a graph of oxygen in a dirty stream.
 4. calculate how a poison builds up in a food chain.
 5. suggest control measures at home, at school and by law.
-[mat]Two white saucers or cards with a thin film of oil or petroleum jelly (one set for a day beside a road or kitchen, one in a clean closed room), three clear jars with clean water, soapy water and soil water, graph paper, a drum or tin.
+[mat]Two white saucers or cards with a thin film of oil or petroleum jelly (left for one day, one beside a road or kitchen and one in a clean closed room), three clear jars with clean water, soapy water and soil water, graph paper, a drum or tin.
 [prev]Students know food chains, decomposers, compost and the factors of a habitat in water.
 [intro]Beat the tin loudly for ten seconds while a student tries to read a sentence aloud. Then show the two saucers. "The first thing you heard, the second you can see. Name something harmful in our surroundings that you can neither hear nor see." Keep the list for Step 2.
 [pres]Step 1: Terms. Pollution is the release of substances or energy into the surroundings in amounts that harm living things. What does the harm is the pollutant. Kinds: air, water, soil and noise pollution. Some pollutants rot (biodegradable: peelings, dung, paper). Others stay for many years (non-biodegradable: most plastics, glass, lead).
@@ -199,7 +199,7 @@ sub: Waste management, deforestation and the protection of nature
 3. place the ways of dealing with waste in the right order.
 4. explain causes and effects of deforestation.
 5. suggest ways to protect trees, soil and wild animals.
-[mat]Waste of the class or school of one day in a sack, old newspapers, gloves or nylon bags for the hands, a kitchen or spring balance (or a simple balance made of a stick and two bowls), two trays of soil, one covered with leaves, a tin with holes, two cups.
+[mat]Waste of the class or school of one day in a sack (look through it beforehand and take out blades, needles and broken glass), old newspapers, gloves or nylon bags for the hands, a kitchen or spring balance (or a simple balance made of a stick and two bowls), two trays of soil, one covered with leaves, a tin with holes, two cups.
 [prev]Students know pollution, compost and the layers of a forest.
 [intro]Empty the sack on old newspapers. "This is one day of our school. Who can find something here that is not waste?" Volunteers with covered hands pick out paper with an empty side, peelings, bottles. "Waste is often a good thing in the wrong place."
 [pres]Step 1: Meaning. Conservation is the wise use and protection of nature, so that it lasts for people and other living things of today and tomorrow. Reasons: food, clean water, medicine, wood, work, and because other species also have a place on earth.
@@ -270,7 +270,7 @@ care: Read this first: some students may live with HIV or have lost a relative. 
 [mat]Cards with names of six diseases, six causes and six ways of spread; chalk dust or flour; map of Nigeria if there is one.
 [prev]Students know the groups of micro-organisms, vectors, pathogens and useful microbes.
 [intro]Before the lesson rub a little flour on your palm. Shake hands with one student, who shakes hands with the next, and so on for five students. Then ask everyone to look at the palms. "Did you see it leave my hand? Some germs travel like this, but others need a mosquito, a rat, water or blood. If we know the road, we can close it."
-[pres]Step 1: Words. A communicable disease passes from one living being to another. The pathogen causes it; the host carries it; the time from infection to the first signs is the incubation period. Draw Figure 1 on the board: four roads by which pathogens travel.
+[pres]Step 1: Words. A communicable disease passes from one living being to another. The pathogen causes it; the host carries it; the time from infection to the first signs is the incubation period. Draw Figure 1 on the board: four roads (modes of transmission) by which pathogens travel.
 
 Step 2: Malaria and typhoid fever.
 Malaria. Cause: Plasmodium, a protozoan. Road: bite of an infected female Anopheles mosquito, mostly at night. Signs after about one to four weeks: fever, shivering, sweating, headache, weakness. Dangerous for small children and pregnant women. Break the chain: treated net, drained water, quick test and the full course of tablets.
@@ -331,7 +331,7 @@ care: Read this first: genotype is a private matter. Do not ask any student for 
 4. show with two coins what "one in four" means for AS parents.
 5. correct another person politely.
 [mat]Two coins or two bottle tops marked A on one side and S on the other for each pair, eight cards with the beliefs of Step 3, chalkboard, paper.
-[prev]Students know meiosis, respiration, micro-organisms and how common diseases spread.
+[prev]Students know meiosis, micro-organisms and how common diseases spread, and from junior school photosynthesis and respiration.
 [intro]Write four sentences: "Plants breathe out oxygen, so they do not respire." "All bacteria are harmful." "Cold rain causes malaria." "The mother decides whether a baby is a boy or a girl." Students stand up for true and sit for false. Count each time and write the number. "The number of believers does not make a sentence true. What does?" (Evidence.)
 [pres]Step 1: Meaning. A misconception is a wrong idea that many people hold because it seems to fit what they see. People are not stupid when they have one; scientists had many. It becomes dangerous when a sick child is not brought to a clinic, or a person is mocked or attacked.
 

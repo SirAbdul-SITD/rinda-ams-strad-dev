@@ -22,7 +22,7 @@ Y.new(1,3,[HA],{'topic':'Chemical Hazards','subtopic':'Kinds of hazard, storing 
 'materials':'Ten small cards with names of chemicals, large paper, a plastic tray, vinegar, baking soda, dry sand, a cloth, two empty washed containers with their labels',
 'previous_knowledge':'Students know the laboratory safety rules and can read hazard symbols.',
 'introduction':'Tell a short story. "In a school store in Lokoja the bottles stood in the order of the alphabet: acid beside aluminium powder, kerosene beside the oxidiser for the oxygen experiment. Everything was tidy. Why did the inspector lock the room at once?" Students whisper one reason to a neighbour; keep the answers for step 3.',
-'presentation':"""Step 1: Kinds of hazard. A hazard is the harm that a substance can do. Risk is how likely this harm is. Acid in a closed bottle on a low shelf is as hazardous as acid in an open cup, but the risk is much smaller. We cannot take away the hazard; we can make the risk small.
+'presentation':"""Step 1: Kinds of hazard. A hazard is anything that can cause harm, for example a chemical that burns the skin. Risk is how likely the harm is. Acid in a closed bottle on a low shelf is as hazardous as acid in an open cup, but the risk is much smaller. We cannot take away the hazard; we can make the risk small.
 Physical hazards: flammable (kerosene, ethanol), oxidising, which makes a fire stronger (potassium nitrate), explosive, gas under pressure.
 Health hazards: poisonous, corrosive (caustic soda, sulphuric acid), irritating. Chemicals enter through the nose, mouth, skin and eyes.
 Environmental hazards: kills fish and plants (insecticide, engine oil).
@@ -33,6 +33,7 @@ Step 2: The label. It tells the name, the hazard symbol, the date of opening and
 Step 3: Storing. Groups place ten cards in a drawn store: hydrochloric acid, sulphuric acid, caustic soda, kerosene, ethanol, potassium nitrate, common salt, lead nitrate, zinc, chalk. Then draw Figure 1 on the board and compare. Rules:
 Store by kind of danger, not by the alphabet.
 Flammable liquids: closed metal cupboard, away from heat and from oxidisers.
+Metals and harmless salts: top shelf, dry.
 Acids: lowest shelf, in a tray, away from alkalis and metals.
 Poisons: locked, with a list.
 Heavy bottles low, nothing above eye level, room dry, airy and locked.
@@ -42,22 +43,22 @@ Step 4: A spill. Practise the drill with a little vinegar on a tray:
 1. Warn the others and call the teacher.
 2. Move away; no flame; open the windows.
 3. The teacher, with goggles and gloves, covers the spill with dry sand. Baking soda is added to a small spill of dilute acid until no more bubbles come: NaHCO₃ + HCl → NaCl + H₂O + CO₂.
-4. Sweep up, wash the place with much water, wash hands.
+4. Sweep up, wash the place with plenty of water, wash hands.
 On skin or in eyes use only running water, for at least 20 minutes, never baking soda.
 
 Step 5: Disposal. Draw Figure 2 on the board. Hold up the cards again; for each one the class follows the arrows.
-Drain with much water: only small amounts of harmless solutions, such as salt water, or dilute acid that has been neutralised.
+Drain with plenty of water: only small amounts of harmless solutions, such as salt water, or dilute acid that has been neutralised.
 Labelled waste container: lead, mercury and copper salts, oil and solvents, each kind apart, until a licensed collector takes them.
 Strong marked box: broken glass.
 Never pour chemicals into a gutter or stream, and never bury or burn them. The best way is to make little waste: use small amounts.
 
 Board summary:
-Hazard: the harm a substance can do. Risk: how likely the harm is.
+Hazard: anything that can cause harm. Risk: how likely the harm is.
 Kinds: physical (flammable, oxidising, explosive); health (poisonous, corrosive, irritating); environmental (kills fish and plants).
 Label: name, symbol, date, first aid.
 Store by kind of danger: flammables away from heat and oxidisers; acids low and away from alkalis and metals; poisons locked.
 Spill: warn, move away, sand, wash. Skin or eyes: running water for 20 minutes.
-Disposal: harmless solutions down the drain with much water; poisonous salts, oil and solvents into labelled containers; glass into a strong box.
+Disposal: harmless solutions down the drain with plenty of water; poisonous salts, oil and solvents into labelled containers; glass into a strong box.
 Never: gutter, stream, burning, burying.""",
 'evaluation':"""1. What is the difference between hazard and risk?
 2. Name the kind of hazard: (a) ethanol catches fire (b) insecticide kills fish (c) caustic soda burns the skin.
@@ -66,21 +67,21 @@ Never: gutter, stream, burning, burying.""",
 5. A student spills dilute hydrochloric acid on the bench. Put in order: wash with water, warn the others, add baking soda.
 6. How would you dispose of (a) a lead nitrate solution (b) common salt solution (c) a broken beaker?
 Answers:
-1. Hazard is the harm a substance can do; risk is how likely it is that this harm happens.
+1. A hazard is anything that can cause harm; risk is how likely it is that this harm happens.
 2. (a) Physical (b) environmental (c) health.
 3. Kerosene is flammable and potassium nitrate is an oxidiser that makes a fire much stronger.
 4. On the lowest shelf; in a tray; away from alkalis and metals (also: closed and labelled).
 5. Warn the others, add baking soda (the teacher), wash with water.
-6. (a) Into a labelled waste container (b) down the drain with much water (c) into a strong marked box.""",
+6. (a) Into a labelled waste container (b) down the drain with plenty of water (c) into a strong marked box.""",
 'conclusion':'Return to the store in Lokoja. Three students name one dangerous pair of neighbours each and say where the bottles should stand. All repeat: by danger, not by alphabet.',
 'assignment':"""1. With an adult, look at the places where bleach, kerosene and insecticide are kept at home. Do not open anything. Draw the place and mark one thing to improve.
 2. Make a label for a bottle of dilute sulphuric acid.
 3. Group the hazards of (a) engine oil (b) a gas cylinder.
-4. A neighbour burns old insecticide bottles behind the house. Write two sentences to him.
+4. A neighbour burns old insecticide bottles behind the house. Write two sentences of advice to the neighbour.
 Answers:
-2. Name, symbol for corrosive, date, "Splash: rinse with much running water, call the teacher".
+2. Name, symbol for corrosive, date, "Splash: rinse with plenty of running water, call the teacher".
 3. (a) Environmental, also flammable and harmful to the skin (b) physical: flammable gas under pressure.
-4. The smoke is poisonous and rests reach soil and water; keep the bottles closed and give them to a collector, never use them for food."""},
+4. The smoke is poisonous and what is left gets into soil and water; keep the bottles closed and give them to a collector, never use them for food."""},
 care='Read this first: Use only vinegar for the spill drill. A real spill of strong acid or a poison is for trained adults: get the class out first. Do not let students open or sort real chemicals.')
 K('1-03',1,4,CI);K('1-04',1,5,EL)
 Y.adapt(B+'1-05',1,6,[SE],{
@@ -94,8 +95,8 @@ Y.adapt(B+'1-07',1,8,[PA],{'subtopic':'Atoms, molecules and ions; kinetic theory
  (' The smell of the orange spreads by diffusion.',''),(' This hidden heat is called latent heat.',' It is called latent heat.'),(' On a high mountain the air pressure is lower and water boils below 100 °C, so beans take longer to cook.',''),
  (' Students draw a triangle with solid, liquid and gas at the corners and write all six names on the arrows. Draw Figure 2 on the board to check it.',""" Students write the six names on a triangle solid, liquid, gas. Draw Figure 2 on the board to check it.
 
-Step 6: Plasma, the fourth state. At many thousands of degrees, or when a strong current passes through a thin gas, atoms lose electrons. The mixture of positive ions and free electrons is a plasma. Draw Figure 3 on the board. Like a gas it has no fixed shape or volume, but it conducts electricity and often glows. Examples: the sun, lightning, the light inside a neon tube.""")
- ,('Condensation and freezing give out heat.','Condensation and freezing give out heat.\nPlasma: very hot or electrically excited gas of positive ions and free electrons; conducts electricity; sun, lightning, neon tube.')],
+Step 6: Plasma, the fourth state. At many thousands of degrees, or when a strong current passes through a thin gas, atoms lose electrons. The mixture of positive ions and free electrons is a plasma. Draw Figure 3 on the board. Like a gas it has no fixed shape or volume, but it conducts electricity and often glows. Examples: the sun, lightning, the glowing gas in a neon tube.""")
+ ,('Condensation and freezing give out heat.','Condensation and freezing give out heat.\nPlasma: very hot or electrically excited gas of positive ions and free electrons; conducts electricity; sun, lightning, glowing gas in a neon tube.')],
 'evaluation':[('(c) 23 minutes?\n','(c) 23 minutes?\n7. How does a plasma differ from a gas? Give one example of a plasma.\n'),('6. (a) Solid and liquid (b) liquid (c) gas.','6. (a) Solid and liquid (b) liquid (c) gas.\n7. It contains positive ions and free electrons and conducts electricity; for example the sun or lightning.')]})
 K('1-08',1,9,AT);K('1-09',1,10,AT);K('1-10',1,11,AT)
 # ================= TERM 2
@@ -113,7 +114,7 @@ Y.adapt(B+'2-04',2,4,[CO],{'topic':'Chemical Combination','subtopic':'The four l
  ('Example 3: Carbon forms two oxides. CO: 12 g of carbon with 16 g of oxygen. CO₂: 12 g of carbon with 32 g of oxygen. For the same mass of carbon the masses of oxygen are 16 : 32 = 1 : 2.\nExample 4: Oxide X','Example 3: Oxide X'),
  ('\nShow it with seeds: one dark with one light, one dark with two light.',''),
  ('Step 4: Atoms explain all. Atoms are not made or destroyed, only rearranged: conservation of mass. Every molecule of a compound has the same formula: constant composition. Whole atoms combine, never halves: simple ratios. Students explain one law each to their neighbour with seeds. Collect the materials and wash hands.',"""Step 4: Reciprocal proportions. Law: the masses of two elements A and B that each combine with the same mass of a third element C are in the ratio in which A and B combine with each other, or in a simple multiple of it.
-Example 4: Draw Figure 2 on the board. In methane 3 g of carbon hold 1 g of hydrogen; in carbon dioxide 3 g of carbon hold 8 g of oxygen. Foretell the ratio of hydrogen to oxygen in water: 1 : 8. Test it: H₂O has 2 g of hydrogen with 16 g of oxygen, 2 : 16 = 1 : 8. The law holds.
+Example 4: Draw Figure 2 on the board. In methane 3 g of carbon hold 1 g of hydrogen; in carbon dioxide 3 g of carbon hold 8 g of oxygen. Predict the ratio of hydrogen to oxygen in water: 1 : 8. Test it: H₂O has 2 g of hydrogen with 16 g of oxygen, 2 : 16 = 1 : 8. The law holds.
 
 Step 5: Atoms explain all. Atoms are only rearranged: conservation of mass. Every molecule of a compound has the same formula: constant composition. Whole atoms combine, never halves: simple ratios. Show it with seeds. Wash hands."""),
  ('\nReason: whole atoms are rearranged in fixed numbers.',''),
@@ -218,7 +219,7 @@ Y.adapt('s2-chemistry-1-10',3,4,[EQ],{'topic':'Chemical Equilibrium','subtopic':
 4. write and calculate an equilibrium constant Kc.""",
 'materials':'Empty fertiliser bag or its picture, a price board drawn on paper, calculators or tables',
 'previous_knowledge':"Students know dynamic equilibrium, Le Chatelier's principle and the mole.",
-'introduction':'Play a market. "Bakery A sells 90 loaves out of 100, but bakes only once a week. Bakery B sells 15 out of 100, puts the other 85 back into the oven of tomorrow and bakes every ten minutes. Who sells more bread in a year?" Let students vote. Tell them that a chemist who makes fertiliser has exactly this problem.',
+'introduction':'Play a market. "Bakery A sells 90 loaves out of 100, but bakes only once a week. Bakery B sells 15 out of 100, keeps the other 85 for the next round and bakes every ten minutes. Who sells more bread in a year?" Let students vote. Tell them that a chemist who makes fertiliser has exactly this problem.',
 'presentation':"""Step 1: Two questions. A factory asks: how much product is in the equilibrium (yield), and how soon do we get it (speed)? As a rule, heat makes a reaction faster. But in an exothermic reaction heat also shifts the equilibrium to the left and lowers the yield. The manager must find a middle way, a compromise.
 
 Step 2: The Haber process for ammonia.
@@ -330,11 +331,11 @@ Y.new(3,11,[EN],{'topic':'Entrepreneurship in Chemistry','subtopic':'Ideas for a
 'objectives':O+"""1. explain what an entrepreneur does
 2. name five small businesses that use chemistry and the chemistry behind them
 3. describe how board chalk is made and write the equation for the setting of plaster
-4. calculate cost, gain and the break-even number of a product
+4. calculate cost, profit and the break-even number of a product
 5. write the headings of a simple business plan""",
 'materials':'Plaster of Paris (P.O.P., about 10 spoons), water, a plastic cup, a stick, drinking straws or a small rubber or card mould, a little oil, newspaper, dust mask for the teacher, calculators, squared paper',
 'previous_knowledge':'Students know salts, water of crystallisation, balancing of equations and chemical industries.',
-'introduction':'Hold up a piece of chalk. "I pay for a box of this every month. Who in this town makes it? What would he need: a factory, or a bucket?" Take guesses about the price of the powder in one stick. "Today we look at chemistry with the eyes of somebody who wants to earn a living."',
+'introduction':'Hold up a piece of chalk. "I pay for a box of this every month. Who in this town makes it? What would that person need: a factory, or a bucket?" Take guesses about the price of the powder in one stick. "Today we look at chemistry with the eyes of somebody who wants to earn a living."',
 'presentation':"""Step 1: The entrepreneur. An entrepreneur sees a need, makes or finds a product that meets it, and takes the risk of the business. Chemistry helps to make a product that is good, safe and always the same.
 Ideas, with the chemistry in them:
 board chalk: plaster takes up water and sets;
@@ -347,7 +348,7 @@ Groups add one local need and one product.
 Step 2: Making chalk. The teacher shows it, with mask and goggles. Oil the mould lightly. Put 3 spoons of water into the cup, sprinkle in 5 spoons of plaster of Paris, stir for half a minute and pour quickly. After about 20 minutes the sticks are hard; after a day in the sun they are dry. The cup gets warm: the reaction gives out heat. Equation:
 (CaSO₄)₂·H₂O + 3H₂O → 2CaSO₄·2H₂O
 plaster of Paris + water → gypsum.
-29 g of plaster take up only 5.4 g of water. We add more so that the mixture can be poured; the rest dries off. Quality test: write, wipe, drop from the table. Pour no rest into the sink; it sets in the pipe.
+29 g of plaster take up only 5.4 g of water. We add more so that the mixture can be poured; the rest dries off. Quality test: write, wipe, drop from the table. Do not pour leftover plaster into the sink; it sets in the pipe.
 End of the first period.
 
 Step 3: Costs. The prices are examples; students ask for real ones later.
@@ -355,9 +356,9 @@ Fixed cost, paid once: moulds and tools ₦12,000.
 Cost for each box: plaster ₦180, box ₦70, water, transport and labour ₦50; together ₦300.
 Selling price ₦500, so each box brings 500 − 300 = ₦200.
 
-Step 4: Break-even. How many boxes pay back the fixed cost? 12,000 ÷ 200 = 60 boxes. Draw Figure 1 on the board: cost = 12,000 + 300 × number, sales = 500 × number. The lines cross at 60 boxes and ₦30,000. Below 60 there is a loss, above it a gain.
-For 100 boxes: gain = 100 × 200 − 12,000 = ₦8,000.
-Ask: "What happens if the price of plaster rises?" (Less gain for each box, more boxes needed.)
+Step 4: Break-even. How many boxes pay back the fixed cost? 12,000 ÷ 200 = 60 boxes. Draw Figure 1 on the board: cost = 12,000 + 300 × number, sales = 500 × number. The lines cross at 60 boxes and ₦30,000. Below 60 there is a loss, above it a profit.
+For 100 boxes: profit = 100 × 200 − 12,000 = ₦8,000.
+Ask: "What happens if the price of plaster rises?" (Less profit for each box, more boxes needed.)
 
 Step 5: The plan. Draw Figure 2 on the board. Each group fills it in for its product in two minutes and reads it out. Honest rules: correct mass, clear label, protection for workers, no waste into gutters. Soap, creams, food and drinks need registration with NAFDAC before they are sold; ask the authorities first. Nobody starts with caustic soda or strong acids without training.
 
@@ -365,15 +366,15 @@ Board summary:
 Entrepreneur: sees a need, meets it with a product and takes the risk.
 Ideas: chalk, soap, tie-dye, candles, table water.
 Chalk: (CaSO₄)₂·H₂O + 3H₂O → 2CaSO₄·2H₂O; heat is given out.
-Gain for one box = selling price − cost for one box = 500 − 300 = ₦200.
-Break-even number = fixed cost ÷ gain for one box = 12,000 ÷ 200 = 60.
+Profit on one box, before the fixed cost, = selling price − cost for one box = 500 − 300 = ₦200.
+Break-even number = fixed cost ÷ profit on one box = 12,000 ÷ 200 = 60.
 100 boxes: 100 × 200 − 12,000 = ₦8,000.
 Plan: need, product, chemistry and safety, costs, customers, rules.""",
 'evaluation':"""1. What does an entrepreneur do?
 2. Name three small businesses that use chemistry and the chemistry behind each.
 3. Write the equation for the setting of plaster of Paris.
 4. A candle business has a fixed cost of ₦9,000. A packet costs ₦400 to make and is sold for ₦650. Find the break-even number.
-5. What is the gain of this business when 80 packets are sold?
+5. What is the profit of this business when 80 packets are sold?
 6. Why must soap makers know the right amount of alkali?
 Answers:
 1. Sees a need, meets it with a product and takes the risk of the business.
@@ -384,7 +385,7 @@ Answers:
 6. Too much alkali attacks the skin; too little leaves fat in the soap.""",
 'conclusion':'Take the first chalk stick out of the mould and write "60" on the board with it, or with bought chalk if yours is still soft. Look back over the year: three students each name the topic of this year that could help a business most, and why.',
 'assignment':"""1. Ask a maker or seller of soap, candles, chalk or dyed cloth about raw materials, one difficulty and one rule of quality. Write ten lines.
-2. A tie-dye group has a fixed cost of ₦15,000. One scarf costs ₦450 to make and is sold for ₦700. Calculate the break-even number and the gain for 90 scarves.
+2. A tie-dye group has a fixed cost of ₦15,000. One scarf costs ₦450 to make and is sold for ₦700. Calculate the break-even number and the profit for 90 scarves.
 3. Write a one-page plan for your own product with the six headings.
 4. Plaster of Paris is kept in an open bag in the rainy season. Why is it useless after some weeks?
 Answers:

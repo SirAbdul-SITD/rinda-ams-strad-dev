@@ -68,10 +68,10 @@ add('3-10',1,F,'Heat from 1 g of four fuels','Bar chart in kJ for 1 g: hydrogen 
 F=Figure();F.line(6,112,394,112,w=2.4,stroke='green')
 F.path('M96 112 L96 232 L292 232 L292 112 C270 52 118 52 96 112 Z',fill='white',w=2.6);F.path('M97 142 L291 142 L291 231 L97 231 Z',fill='lgrey',stroke='none');F.line(97,142,291,142,w=1.6)
 F.path('M96 112 L96 232 L292 232 L292 112 C270 52 118 52 96 112 Z',w=2.6)
-F.rect(16,84,48,40,3,fill='lgrey');F.path('M46 124 L95 210 M64 112 L95 170',w=2.4);F.rect(330,120,54,44,3,fill='lgrey');F.path('M292 214 L340 164 M292 194 L330 154',w=2.4)
+F.rect(16,84,48,40,3,fill='lgrey');F.path('M46 124 L95 210 M64 112 L95 170',w=2.4);F.rect(330,98,54,44,3,fill='lgrey');F.path('M292 214 L342 142 M292 190 L330 135',w=2.4)
 F.polyline([(194,67),(194,34),(300,34)],w=3);F.arrow(300,34,334,34,w=3)
 F.text(364,34,'stove',bold=True);F.text(194,100,'biogas:\nCH₄ and CO₂',halo=False,bold=True);F.text(194,188,'dung, waste, water;\nbacteria, no air',halo=False)
-F.text(50,62,'dung and\nwater in');F.text(348,232,'slurry out:\nfertiliser')
+F.text(50,62,'dung and\nwater in');F.text(357,74,'slurry out:\nfertiliser')
 F.text(194,250,'closed tank in the ground')
 add('3-10',2,F,'A biogas plant cut open','Dung and water enter at the left into a closed tank in the ground. Bacteria without air make biogas, methane and carbon dioxide, which collects under the dome and goes through a pipe to a stove. Slurry leaves at the right as fertiliser.')
 # stand

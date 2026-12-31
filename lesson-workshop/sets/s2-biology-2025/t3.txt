@@ -10,7 +10,7 @@ sub: Glycolysis, the Krebs cycle, and respiration without oxygen
 [mat]Baker's yeast, sugar, warm water, two equal bottles, two balloons, chalk of two colours, 6 stones or bottle tops for each group; dough with and without yeast if a baker nearby can help.
 [prev]Students know glucose as a product of photosynthesis and of digestion, enzymes, and the mitochondrion.
 [intro]Hold up a matchstick and a groundnut. "Both contain energy. If I light the match, all its energy comes out in a few seconds as heat and light. If your cells did that with the groundnut, you would burn. How do cells take the energy out without a fire?" (In many small steps, each with its own enzyme.)
-[pres]Step 1: Meaning. Cellular respiration is the breakdown of food, mainly glucose, by enzymes in living cells to set energy free. Part of the energy is stored in ATP (adenosine triphosphate). A cell pays with ATP for movement, growth, active transport and nerve messages. The rest becomes heat. Breathing is something else: it only moves air.
+[pres]Step 1: Meaning. Cellular respiration is the breakdown of food, mainly glucose, by enzymes in living cells to release energy. Part of the energy is stored in ATP (adenosine triphosphate). A cell pays with ATP for movement, growth, active transport and nerve messages. The rest becomes heat. Breathing is something else: it only moves air.
 
 Step 2: Aerobic respiration, with oxygen.
 C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O + energy.
@@ -33,7 +33,7 @@ Step 5: Uses. Bread: the gas lifts the dough; baking drives off the alcohol. Ogi
 Compare on the board: oxygen, place, products, ATP.
 
 Board summary:
-Respiration: breakdown of food in living cells to set energy free. ATP carries the energy.
+Respiration: breakdown of food in living cells to release energy. ATP carries the energy.
 Aerobic: C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O + energy.
 1 Glycolysis: cytoplasm; glucose → 2 pyruvic acid; 2 ATP
 2 Krebs cycle: matrix; CO₂ and hydrogen leave
@@ -55,7 +55,7 @@ Answers:
 4. Yeast gives ethanol, muscle lactic acid; yeast gives carbon dioxide, muscle does not.
 5. The extra oxygen needed after hard work to deal with the lactic acid.
 6. 30 ÷ 2 = 15 times.
-[conc]Light no match, but let students complete: "A fire sets energy free all at once; a cell ...". Then six students stand as carbon atoms and leave the "mitochondrion" as CO₂.
+[conc]Light no match, but let students complete: "A fire releases energy all at once; a cell ...". Then six students stand as carbon atoms and leave the "mitochondrion" as CO₂.
 [assi]1. Make a table that compares aerobic and anaerobic respiration under oxygen, place, products and ATP.
 2. Two doughs rise in a warm and in a cold place. After one hour one has risen from 4 cm to 10 cm, the other from 4 cm to 6 cm. Which stood warm? Calculate the rise of each in per cent.
 3. Explain why roots in flooded soil die although there is sugar in them.
@@ -399,7 +399,7 @@ Cirrhosis: scars after years of alcohol or hepatitis.
 Kidney failure: face and feet swell, urea collects. Causes: untreated high blood pressure and diabetes, misuse of pain tablets, unknown mixtures, creams with mercury.
 Dialysis cleans the blood through a thin membrane: urea and extra salts diffuse into a fluid, cells and proteins stay. A transplant gives a healthy kidney.
 Protection: vaccine, clean water, own blade, no alcohol abuse, right dose of medicines, little salt, enough water, blood pressure and sugar checked.
-Example: a pain tablet has 500 mg; the paper allows an adult at most 4,000 mg in a day: 4,000 ÷ 500 = 8 tablets. Two brands with the same substance are added together, and children need less. Ask a pharmacist.
+Example: the leaflet of a paracetamol tablet of 500 mg sets 4,000 mg in a day as the limit that no adult may pass: 4,000 ÷ 500 = 8 tablets. More can destroy the liver. Two brands with the same substance are added together; children need less, and other medicines have other limits. Ask a pharmacist.
 
 Board summary:
 Homeostasis: conditions inside the body stay nearly constant.

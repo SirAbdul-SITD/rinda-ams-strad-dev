@@ -215,9 +215,9 @@ End of the first period.
 Step 4: Simulation. A simulation imitates a process with a model in order to see what may happen. Rules: 40 beans are 40 people. White: can catch the illness. Dark: ill. Red: vaccinated.
 Round 0: 39 white, 1 dark in the bag. In each round every bean that is dark at the start "meets" two others: draw two, change a white one for a dark one, put both back, then draw for the next dark bean. Count the dark ones after each round.
 Example without vaccine: 1, 3, 8, 19, 32, 38. Play again with 24 red beans in place of white ones. Example: 1, 2, 3, 5, 6, 7.
-Draw Figure 2 on the board and add the class results. Questions: When is the rise steepest? Why does it slow down? (Few white ones are left.) Why are also some of the not vaccinated safe in the second game? Each group gets other numbers, because chance plays a part; so we repeat and take the mean.
+Draw Figure 2 on the board and add the class results. Questions: When is the rise steepest? Why does it slow down? (Few white ones are left.) Why are some people without a vaccine also safe in the second game? Each group gets different numbers, because chance plays a part; so we repeat and take the mean.
 
-Step 5: Uses and limits. Computer programs do this thousands of times: spread of a disease, growth of a fish population, the heart, a flight through a cell. Good: quick, cheap, no danger, no animal harmed, time can run fast. Limits: the result is only as good as the rules. Our people meet exactly two others and never recover; real people do not behave so. A simulation must be compared with real data. Wash hands if the beans are to be cooked or keep them for the next class.
+Step 5: Uses and limits. Computer programs do this thousands of times: spread of a disease, growth of a fish population, the beating of a heart. Good: quick, cheap, no danger, no animal harmed, time can run fast. Limits: the result is only as good as the rules. Our people meet exactly two others and never recover; real people do not behave so. A simulation must be compared with real data. Wash hands if the beans are to be cooked or keep them for the next class.
 
 Board summary:
 Frequency table, mean = total ÷ number, mode = most frequent, range = largest - smallest.

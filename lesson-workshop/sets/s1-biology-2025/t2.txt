@@ -146,5 +146,11 @@ top: Habitats in Water
 sub: Fresh water and marsh
 [prev]Students can define habitat and name ecological factors, and can explain osmosis.
 [pres~]<<Fresh water has very little salt, less than about 0.5 g in each 1,000 g of water.
->>>Fresh water has very little salt, less than about 0.5 g in each 1,000 g of water. The sea has about 35 g; in an estuary, where a river meets the sea, the water is in between (brackish).
+>>>Fresh water has very little salt, less than about 0.5 g in each 1,000 g of water. The sea has about 35 g; river mouths (estuaries) are in between (brackish).
+<<raise it until it appears again and read once more
+>>>raise it until it appears and read again
+<<Animals: toads, snails, herons,
+>>>Animals: frogs, snails, herons,
+<<toads have moist skin and webbed feet
+>>>frogs have moist skin and webbed feet
 [conc]Complete a three-column table on the board (pond, stream, marsh) for depth and oxygen, one plant and one animal, with each row answered by a different part of the class.

@@ -27,7 +27,7 @@ keep = old lesson word for word, adapt = old lesson with changes, new = written 
 | 2-11 | adapt 3-10 | Surface tension, capillarity, viscosity, flow | Fluids at Rest and in Motion |
 | 3-01 | adapt 3-01 | Charging, electroscope, electrophorus | Electric Charge |
 | 3-02 | new | Fields; gravitational field | Description and Property of Fields; Gravitational Field |
-| 3-03 | keep 3-02 | Electric field, lightning | Electric Field |
+| 3-03 | keep 3-02 | Electric field, lightning | Electric Field; Electric Charge |
 | 3-04 | keep 3-03 | Current, cells | Electric Field; Physics and Chemistry |
 | 3-05 | keep 3-04 | Ohm's law | Electric Field |
 | 3-06 | keep 3-05 | Series and parallel | Electric Field |

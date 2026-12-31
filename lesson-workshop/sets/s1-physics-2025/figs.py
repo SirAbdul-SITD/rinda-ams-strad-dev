@@ -32,14 +32,14 @@ add('1-03',2,F,'Zero error of a spring balance','Three empty spring balances. Th
 N_,f_,_=old('s1-physics-2-07');add('2-05',2,f_['s1-physics-2-07-1'],N_['figures'][0]['title'],N_['figures'][0]['alt'])
 # 2-08
 F=Figure();G0=100
-F.rect(0,G0,400,150,fill='#ead9b8',stroke='none',sw=0)
+F.rect(0,G0,396,150,fill='#ead9b8',stroke='none',sw=0)
 F.path('M110 112 C110 60 270 60 270 112 L270 225 L110 225 Z',fill='white',w=3.4)
 F.polygon([(112,150),(268,150),(268,223),(112,223)],fill='#a98a5b',stroke='none');F.text(190,186,'slurry',halo=False);F.text(190,104,'gas',halo=False)
 for x,y in((140,172),(232,168),(160,208),(226,206)):F.circle(x,y,4,fill='white',w=1.2)
-F.polygon([(46,72),(82,72),(128,196),(112,205)],fill='#a98a5b',w=2.4);F.polygon([(268,196),(300,120),(352,120),(352,138),(312,138),(268,216)],fill='#a98a5b',w=2.4)
-F.line(0,G0,56,G0,w=2);F.line(93,G0,114,G0,w=2);F.line(266,G0,400,G0,w=2) if 0 else (F.line(266,G0,400,G0,w=2))
-F.line(190,73,190,34,w=3);F.line(190,34,330,34,w=3);F.rect(236,27,16,14,fill='red');F.line(330,34,330,60,w=3);F.rect(310,72,42,22,fill='grey');F.path('M322 72 C318 62 328 58 331 50 C336 58 344 62 340 72 Z',fill='#ffb84d',w=1.4)
-F.arrow(64,40,64,66,stroke='red',w=2.6);F.text(62,18,'dung and\nwater in');F.text(244,14,'valve');F.text(374,82,'stove');F.arrow(352,129,384,129,stroke='red',w=2.6);F.text(336,162,'manure out');F.label('soil keeps\nit warm',88,214,46,234) if 0 else F.text(50,226,'soil keeps\nthe warmth');F.text(190,130,'dome',halo=False) if 0 else None
+F.polygon([(46,72),(82,72),(128,196),(112,205)],fill='#a98a5b',w=2.4);F.polygon([(268,196),(292,97),(316,97),(268,216)],fill='#a98a5b',w=2.4)
+F.line(0,G0,56,G0,w=2);F.line(93,G0,114,G0,w=2);F.line(266,G0,292,G0,w=2);F.line(316,G0,396,G0,w=2)
+F.line(190,73,190,34,w=3);F.line(190,34,340,34,w=3);F.rect(236,27,16,14,fill='red');F.line(340,34,340,89,w=3);F.line(340,89,348,89,w=3);F.rect(348,78,40,22,fill='grey');F.path('M359 78 C355 68 365 64 368 56 C373 64 381 68 377 78 Z',fill='#ffb84d',w=1.4)
+F.arrow(64,40,64,66,stroke='red',w=2.6);F.text(62,18,'dung and\nwater in');F.text(244,14,'valve');F.text(368,114,'stove');F.arrow(309,92,309,70,stroke='red',w=2.6);F.text(298,54,'manure out',size=13);F.label('soil keeps\nit warm',88,214,46,234) if 0 else F.text(50,226,'soil keeps\nthe warmth');F.text(190,130,'dome',halo=False) if 0 else None
 add('2-08',1,F,'A biogas plant cut open','A closed tank in the ground. Dung and water go in on the left through a slanting pipe. Gas bubbles rise from the slurry and collect under the dome. A pipe with a valve leads the gas to a stove. Used slurry leaves on the right as manure.')
 F=Figure();F.cycle(['grass and\nmaize','cow','dung','biogas and\nslurry','flame and\nmanure'])
 add('2-08',2,F,'The way of the carbon goes round','A circle of five stations: grass and maize, cow, dung, biogas and slurry, flame and manure. From the flame and the manure the way leads back to the plants.')
@@ -110,10 +110,10 @@ F=Figure();F.rect(110,80,190,16,fill='grey');F.rect(300,72,10,32,fill='grey');F.
 xs=[130+i*14 for i in range(11)]
 for x in xs:F.path(f'M{x} 100 C{x-6} 94 {x+2} 80 {x+8} 76',stroke='#b06a2a',w=3)
 F.path(f'M{xs[0]} 100 L{xs[0]} 190',stroke='#b06a2a',w=2.4);F.path(f'M{xs[-1]+8} 76 L{xs[-1]+8} 60 L340 60 L340 190',stroke='#b06a2a',w=2.4)
-F.component('switch',(xs[0],190),(230,190),'switch');F.component('cell',(230,190),(340,190),'cell')
+F.component('closed',(xs[0],190),(230,190),'switch closed');F.component('cell',(230,190),(340,190),'cell')
 for i,(x,y) in enumerate(((83,91),(102,98),(72,108))):F.path(f'M{x} {y} L{x} {y+18} C{x} {y+26} {x+10} {y+26} {x+10} {y+18} L{x+10} {y+4} C{x+10} {y-1} {x+3} {y-1} {x+3} {y+4} L{x+3} {y+16}',w=1.6)
 F.text(60,166,'paper clips');F.label('iron nail',116,88,70,50);F.label('coil',200,76,200,40)
-add('3-07',3,F,'An electromagnet from a nail','Insulated wire is wound round an iron nail and joined to a switch and a cell. The point of the nail holds three paper clips.')
+add('3-07',3,F,'An electromagnet from a nail','Insulated wire is wound round an iron nail and joined to a closed switch and a cell. The point of the nail holds three paper clips.')
 # 3-08
 F=Figure();F.rect(20,60,86,90,fill='mred');F.text(63,105,'N',halo=False,bold=True,size=24);F.rect(294,60,86,90,fill='mblue');F.text(337,105,'S',halo=False,bold=True,size=24)
 for y in(74,136):F.arrow(110,y,290,y,stroke='grey',w=1.6)
@@ -144,14 +144,14 @@ th=32;F.polygon([pol(200,125,28,90-th),pol(200,125,5,-th),pol(200,125,5,180-th)]
 F.line(200,125,200,92,dash=True,w=1.4);F.text(188,102,'0',size=13)
 F.path('M176 178 L176 210 L60 210',stroke='#b06a2a',w=2.4);F.path('M224 178 L224 210 L340 210',stroke='#b06a2a',w=2.4);F.text(100,226,'to the circuit');F.text(304,226,'to the circuit');F.label('coil',224,76,290,46);F.label('compass',168,140,54,136);F.label('match box',286,100,322,116)
 add('3-09',2,F,'A current detector','A match box from above with a coil of wire round it. A compass lies in the box below the coil. Its needle has turned away from the zero direction, which runs along the wires.')
-F=Figure();A=F.axes((0,200),(0,50),50,10,h=200,xlabel='Current (mA)',ylabel='Angle (°)');k=tan(radians(40))/200;A.plot(lambda x:degrees(atan(x*k)),0,200)
-for m,q in((0,0),(50,12),(100,23),(150,32),(200,40)):A.point(m,q,'')
-i28=tan(radians(28))/k;A.line((0,28),(i28,28));A.line((i28,28),(i28,0));A.text(38,31.5,'28°');A.text(158,6,'about 125 mA')
-add('3-09',3,F,'Calibration curve of the detector','Angle against current. The curve passes through 0 and 0, 50 mA and 12°, 100 mA and 23°, 150 mA and 32°, 200 mA and 40°, and gets flatter. An angle of 28° belongs to about 125 mA.')
+F=Figure();A=F.axes((0,20),(0,50),5,10,h=200,xlabel='Current (mA)',ylabel='Angle (°)');k=tan(radians(40))/20;A.plot(lambda x:degrees(atan(x*k)),0,20)
+for m,q in((0,0),(5,12),(10,23),(15,32),(20,40)):A.point(m,q,'')
+i28=tan(radians(28))/k;A.line((0,28),(i28,28));A.line((i28,28),(i28,0));A.text(3.8,31.5,'28°');A.text(16,6,'about 12.5 mA')
+add('3-09',3,F,'Calibration curve of the detector','Angle against current. The curve passes through 0 and 0, 5 mA and 12°, 10 mA and 23°, 15 mA and 32°, 20 mA and 40°, and gets flatter. An angle of 28° belongs to about 12.5 mA.')
 # 3-10
 F=Figure();rows=[['','A','B','C'],['1','I (A)','V (V)','R (Ω)']]+[[str(i+2),f'{I_[i]:.2f}',f'{V_[i]:.1f}',f'{R_[i]:.1f}'] for i in range(5)]+[['7','','mean','12.1']]
 F.table(rows,widths=[.4,1,1,1],w=300,y=44,fills={(2,3):'lred',(7,3):'lgreen'},firstcol=True);F.text(200,14,'cell C2 holds  =B2/A2',bold=True,color='red');F.text(200,32,'cell C7 holds  =AVERAGE(C2:C6)',bold=True,color='green')
-add('3-10',1,F,'The measurements in a spreadsheet','Columns A, B and C hold current, p.d. and resistance in rows 2 to 6: 0.10 and 1.2 give 12.0; 0.20 and 2.5 give 12.5; 0.31 and 3.6 give 11.6; 0.40 and 4.9 give 12.2; 0.50 and 6.0 give 12.0. The mean in C7 is 12.1.')
+add('3-10',1,F,'The measurements in a spreadsheet','Columns A, B and C hold current, p.d. and resistance in rows 2 to 6: 0.10 and 1.2 give 12.0; 0.20 and 2.5 give 12.5; 0.31 and 3.6 give 11.6; 0.40 and 4.9 give 12.3; 0.50 and 6.0 give 12.0. The mean in C7 is 12.1.')
 F=Figure();A=F.axes((0,.6),(0,8),.1,2,h=210,xlabel='I (A)',ylabel='V (V)');A.plot(lambda x:12*x,0,.6)
 for i,v in zip(I_,V_):A.point(i,v,'')
 A.point(.13,3.6,'typed wrongly','n');A.text(.43,2.2,'slope = 6.0 ÷ 0.50\n= 12 Ω')
