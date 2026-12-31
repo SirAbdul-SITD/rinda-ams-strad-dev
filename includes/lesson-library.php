@@ -278,23 +278,29 @@ if (!function_exists('lib_index')) {
         if ($level === '' || $want === '') {
             return '';
         }
-        static $by = null; // [level][name] => ['main' => files with this subject, 'also' => files that know it as another name]
+        static $by = null; // [level][name] => ['main' => files with this subject, 'also' => files that know it as another name], and 'main 2025', 'also 2025' for a 2025 file that has no older one
         if ($by === null) {
             $by = [];
             foreach (lib_index() as $key => $f) {
                 if ($f['curriculum'] !== '' && lib_other($key) !== '') { // found through the older one, which has the same names
                     continue;
                 }
+                $alone = $f['curriculum'] !== '' ? ' 2025' : ''; // apart, so that it never hides an older file of the same name
                 $main = lib_name($f['subject']);
-                $by[$f['level']][$main]['main'][] = $key;
+                $by[$f['level']][$main]["main$alone"][] = $key;
                 foreach (array_unique(array_map('lib_name', $f['names'])) as $name) {
                     if ($name !== $main) {
-                        $by[$f['level']][$name]['also'][] = $key;
+                        $by[$f['level']][$name]["also$alone"][] = $key;
                     }
                 }
             }
         }
-        $hits = $by[$level][$want]['main'] ?? $by[$level][$want]['also'] ?? [];
+        $hits = [];
+        foreach ($new ? ['main 2025', 'main', 'also 2025', 'also'] : ['main', 'also', 'main 2025', 'also 2025'] as $k) {
+            if ($hits = $by[$level][$want][$k] ?? []) {
+                break;
+            }
+        }
         $hit = count($hits) === 1 ? $hits[0] : '';
         return $new ? lib_other($hit) ?: $hit : $hit;
     }
