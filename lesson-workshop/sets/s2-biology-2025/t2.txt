@@ -1,0 +1,283 @@
+=== adapt s1-biology-1-10 1 5
+cov: Nutrition: Plants
+top: Nutrition in Plants
+sub: Photosynthesis, its light and dark stage, and mineral nutrition
+[obj]1. define photosynthesis and write its balanced equation.
+2. describe the light stage and the dark stage.
+3. test a leaf for starch and explain the control.
+4. name six mineral elements with their use and signs of lack.
+5. state factors that limit the rate of photosynthesis.
+[mat]Potted plant or balsam kept in the dark for two days, then in the sun for some hours with a strip of black paper clipped over a leaf; methylated spirit, iodine solution, hot water bath, white plate, forceps; leaves with yellow colour from the garden.
+[prev]Students know chloroplasts, diffusion through stomata and active transport from SS 1.
+[intro]Put a spoon of sugar, a glass of water and an "empty" glass on the table. "This leaf makes the sugar from the other two. Everyone sees the water. What is in the empty glass?" (Air with a little carbon dioxide, about 4 parts in 10,000.) "A mango tree lifts tonnes of wood out of this glass."
+[pres]Step 1: Meaning. Photosynthesis is the process by which green plants make sugar from carbon dioxide and water, with light energy that chlorophyll traps; oxygen is given off.
+6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂ (light, chlorophyll).
+Students check the oxygen atoms: 12 + 6 = 18 on the left; 6 + 12 = 18 on the right.
+The leaf suits this work: broad and thin, many chloroplasts in the palisade layer near the light, stomata for gases, veins that bring water and carry sugar away.
+
+Step 2: Two stages. Draw Figure 1 on the board.
+Light stage, in the grana: chlorophyll traps light. The energy splits water into hydrogen and oxygen (photolysis) and makes ATP, the energy carrier of cells. Oxygen leaves.
+Dark stage (Calvin cycle), in the stroma: hydrogen and ATP turn carbon dioxide into sugar in many steps with enzymes. It needs no light itself, but it needs the products of the light stage, so it runs mostly by day.
+The sugar is respired, stored as starch, built into cellulose, or joined with minerals to make protein.
+
+Step 3: Starch test. The plant was in the dark first: this takes away old starch. The teacher takes the leaf with the paper strip.
+1. Boil it for one minute: kills the cells.
+2. Put out all flames. Stand it in methylated spirit in the hot water bath: removes chlorophyll.
+3. Rinse in warm water: makes it soft.
+4. Spread it on the plate and drop iodine solution on it.
+Result: blue-black where light fell, brown under the strip. Conclusion: a leaf needs light to make starch. The uncovered part is the control. Spirit burns easily: never over a flame. Wash hands.
+End of the first period.
+
+Step 4: Minerals. Sugar alone does not build a plant. Roots take in ions, mostly by active transport. In water culture seedlings grow in solutions of which each lacks one element. Draw Figure 2 on the board.
+Nitrogen: protein, chlorophyll; small plant, old leaves yellow.
+Phosphorus: ATP, roots; poor roots, dark or purple leaves.
+Potassium: water balance, enzymes; brown leaf edges.
+Calcium: cell walls; young tips die.
+Magnesium: in chlorophyll; yellow between the veins of old leaves.
+Iron: needed to make chlorophyll; young leaves yellow.
+Elements needed in very small amounts, such as iron, zinc and boron, are trace elements. Students compare the yellow garden leaves: old or young, whole leaf or only between the veins?
+
+Step 5: What limits the speed? Light, carbon dioxide, temperature, water and chlorophyll. The factor that is in shortest supply limits the rate. At noon in the open, light is plenty, and carbon dioxide limits; under a thick mango tree, light limits. More fertilizer helps neither.
+
+Board summary:
+Photosynthesis: 6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂ (light, chlorophyll).
+Light stage (grana): water is split, ATP made, oxygen leaves.
+Dark stage (stroma): carbon dioxide + hydrogen + ATP → sugar.
+Starch test: boil, warm spirit, rinse, iodine; blue-black = starch.
+Minerals: N protein; P ATP, roots; K water balance; Ca cell walls; Mg in chlorophyll; Fe to make chlorophyll.
+Yellow old leaves: nitrogen. Yellow young leaves: iron.
+Trace elements: needed in very small amounts.
+Limiting factor: the one in shortest supply sets the speed.
+[eval]1. Where in the chloroplast does (a) the light stage (b) the dark stage take place?
+2. What does the light stage give to the dark stage?
+3. Why is the plant kept in the dark before the starch test?
+4. Part of a leaf was under black paper. Which colour does iodine give there, and why?
+5. The youngest leaves of a pepper plant are yellow, the old ones green. Which element is probably missing?
+6. A plant in bright light stands in still, closed air. Which factor will soon limit photosynthesis?
+Answers:
+1. (a) grana (b) stroma.
+2. Hydrogen and ATP.
+3. So that it uses up its old starch, and all starch found later is new.
+4. Brown (the colour of iodine), because without light no starch was made.
+5. Iron.
+6. Carbon dioxide.
+[conc]Return to the empty glass. One student tells the way of a carbon atom from the air through stoma, chloroplast and sugar to the wood of the mango tree.
+[assi]1. Draw a table of the six elements: use, sign of lack.
+2. Why would a farmer cut some branches of a thick shade tree over his cocoa seedlings, but not all?
+3. Three seedlings have the same light. The first gets all minerals and weighs 12 g after six weeks, the second lacks nitrogen and weighs 5 g, the third lacks potassium and weighs 8 g. Calculate the mass of the second and the third in per cent of the first.
+Answers:
+2. More light raises photosynthesis; but young cocoa suffers from full sun and dry air, so some shade is left.
+3. 5 ÷ 12 × 100 = about 42%; 8 ÷ 12 × 100 = about 67%.
+
+=== adapt s1-biology-2-07 1 6
+cov: Animal Nutrition: Balanced Diet
+top: Balanced Diet
+sub: Food substances, food tests and deficiency diseases
+[obj]1. group food substances by their work in the body.
+2. test foods for starch, reducing sugar, protein and fat.
+3. explain why the balanced diet differs from person to person.
+4. match deficiency diseases with the missing substance and local foods that prevent them.
+5. calculate the energy of a meal.
+[mat]Small samples: cassava, ripe banana, milk or bean paste, melon seed (egusi); iodine solution, Benedict's solution, sodium hydroxide and copper sulphate solution, brown paper, test tubes or small bottles, hot water bath, droppers, eye protection.
+[prev]Students know the use of iodine from the starch test and that enzymes build and break substances.
+[intro]Say, "Two boys eat until they are full three times a day. One eats garri with a little pepper soup every time. After a year his friend has grown 5 cm, he 1 cm. His stomach was never empty. What was?" Collect answers and keep the word "full" on the board with a question mark.
+[pres]Step 1: Seven food substances in three jobs.
+Energy: carbohydrates (units: simple sugars; yam, rice, garri) and fats and oils (units: fatty acids and glycerol; palm oil, groundnut).
+Building and repair: proteins (units: amino acids; beans, fish, egg, milk).
+Protection and control: vitamins and mineral salts.
+Water carries substances and cools. Roughage (cellulose) keeps food moving.
+Carbohydrates and fats consist of carbon, hydrogen and oxygen; proteins also have nitrogen. Vitamins B and C dissolve in water; A, D, E and K in fat.
+
+Step 2: Four tests. Groups test each sample. Draw Figure 1 on the board and fill a table with test, observation, conclusion.
+Starch: iodine solution; brown to blue-black.
+Reducing sugar: equal volume of Benedict's solution, heat in the water bath; blue to green, orange or brick-red.
+Protein: sodium hydroxide solution, then drops of copper sulphate solution; violet (Biuret test).
+Fat: rub on brown paper, let it dry; a spot that lets light through stays.
+Expected: cassava starch; ripe banana starch and sugar; milk protein, sugar and some fat; egusi protein and fat.
+Safety: sodium hydroxide burns skin and eyes; wear eye protection, rinse splashes at once with much water, taste nothing, wash hands.
+End of the first period.
+
+Step 3: Balanced diet. It holds all seven substances in the right amounts for one person. The needs depend on age, work, body size, pregnancy and illness. A growing student needs more protein for each kilogram than an old person; a bricklayer more energy than a clerk; a pregnant woman more iron, calcium and folic acid.
+A cheap plate: rice, beans, ugu leaves, a little palm oil, one orange. Students name the work of each.
+
+Step 4: When something is missing. Students match in pairs.
+Protein and energy: marasmus (very thin); protein: kwashiorkor (swollen feet and belly, thin hair); beans, fish, egg.
+Vitamin A: night blindness; palm oil, carrots, green leaves.
+Vitamin B₁: beriberi; beans, unpolished rice.
+Vitamin C: scurvy, bleeding gums; orange, guava, tomato.
+Vitamin D or calcium: rickets, soft bent bones; sunlight on the skin, small fish with bones, milk.
+Iron: anaemia; liver, beans, leaves. Iodine: goitre; iodised salt.
+A swollen child needs a clinic, not blame. Too much food without work leads to overweight, a risk for heart and blood sugar.
+
+Step 5: Energy. Carbohydrate and protein give about 17 kJ for each gram, fat about 38 kJ.
+Moi-moi with pap: 45 g carbohydrate, 18 g protein, 9 g fat.
+45 × 17 = 765; 18 × 17 = 306; 9 × 38 = 342; total 765 + 306 + 342 = 1,413 kJ.
+
+Board summary:
+Energy: carbohydrates, fats. Building: proteins. Protection: vitamins, mineral salts. Also water and roughage.
+Tests:
+Starch: iodine, blue-black
+Reducing sugar: Benedict's, heat, brick-red
+Protein: sodium hydroxide + copper sulphate, violet
+Fat: spot on paper
+Balanced diet: all substances in the right amounts for age, work and health.
+Lack: protein kwashiorkor; A night blindness; B₁ beriberi; C scurvy; D rickets; iron anaemia; iodine goitre.
+Energy: 17 kJ/g carbohydrate and protein, 38 kJ/g fat.
+Moi-moi and pap: 765 + 306 + 342 = 1,413 kJ.
+[eval]1. Name the food substances whose main work is (a) energy (b) building.
+2. A food turns violet with sodium hydroxide and copper sulphate and leaves a spot on paper. What does it contain?
+3. Why is the reducing sugar test heated in a water bath and not in a flame?
+4. Name the missing substance: (a) goitre (b) bleeding gums (c) night blindness.
+5. State two reasons why two people may need different diets.
+6. Calculate the energy of 50 g carbohydrate, 10 g protein and 12 g fat.
+Answers:
+1. (a) carbohydrates and fats (b) proteins.
+2. Protein and fat.
+3. The water bath heats gently, so the liquid does not shoot out of the tube.
+4. (a) iodine (b) vitamin C (c) vitamin A.
+5. Any two: age, work, body size, pregnancy, illness.
+6. 50 × 17 = 850; 10 × 17 = 170; 12 × 38 = 456; total 1,476 kJ.
+[conc]Return to the word "full?". Students finish: "He was full, but his body lacked ..., because ...". Then the class adds two cheap foods to his garri.
+[assi]1. Plan three meals for one day for yourself with foods of your market. Mark the work of each food: E, B or P.
+2. Find out from an adult how garri can be made into a better meal at little cost. Give three ways.
+3. Akara: 100 g have 20 g carbohydrate, 12 g protein and 15 g fat. Find the energy in 100 g and in 150 g.
+4. Why does boiling vegetables for a long time in much water that is poured away lower their vitamin C?
+Answers:
+2. For example with beans, groundnuts, milk, fish, egg or vegetable soup.
+3. 20 × 17 = 340; 12 × 17 = 204; 15 × 38 = 570; total 1,114 kJ; in 150 g 1,114 × 1.5 = 1,671 kJ.
+4. Vitamin C dissolves in the water and is also destroyed by long heating.
+
+=== adapt s1-biology-2-08 1 7
+cov: Heterotrophic Nutrition
+top: Heterotrophic Nutrition
+sub: Modes of feeding, teeth and the first enzyme
+[obj]1. describe four modes of heterotrophic nutrition with examples.
+2. state the types, structure and work of mammalian teeth.
+3. read and write dental formulae.
+4. relate teeth to the diet of an animal.
+5. explain with a simple test what an enzyme in saliva does.
+[mat]Lower jaw or skull of a goat or dog if available, or Figure 1; a mushroom, a stem with dodder or a drawing, a clean dry cracker or piece of bread for each volunteer, mirror.
+[prev]Students know the food substances and the starch test.
+[intro]Give a riddle: "I have no mouth, no stomach and no teeth, yet I ate this whole log. Who am I?" (A fungus.) "And I drink soup all day without a spoon and live inside your brother." (A tapeworm.) "Animals and fungi all need ready-made food, but they get it in very different ways."
+[pres]Step 1: Modes of nutrition. Heterotrophs cannot make their food from carbon dioxide and water.
+Holozoic: solid or liquid food is taken in, digested inside, absorbed; most animals.
+Saprophytic: enzymes are poured on dead matter outside the body and the dissolved food is absorbed; mushroom, bread mould, many bacteria.
+Parasitic: food is taken from a living host, which is harmed; tick, hookworm, dodder on a hedge.
+Symbiotic (mutualistic): both partners gain; protozoa in the gut of a termite digest its wood.
+The pitcher plant is green and photosynthesises, but gets extra nitrogen from insects.
+
+Step 2: The steps of holozoic feeding: ingestion (taking in), digestion, absorption, assimilation (use in the cells), egestion.
+
+Step 3: Teeth. Draw Figure 1 on the board. Mammals have teeth of different shapes.
+Incisor: chisel; cuts. Canine: point; holds and tears. Premolar and molar: broad with cusps; crush and grind.
+Section, Figure 2: crown with enamel, the hardest substance of the body; dentine under it; pulp cavity with blood vessels and nerves; root in the jaw, held by cement.
+Human beings have 20 milk teeth, later 32 permanent teeth.
+End of the first period.
+
+Step 4: Dental formula. It counts the teeth of one half: upper over lower. Order: incisors, canines, premolars, molars.
+Human being: i 2/2, c 1/1, pm 2/2, m 3/3; (8 + 8) × 2 = 32.
+Cat: i 3/3, c 1/1, pm 3/2, m 1/1; upper 3 + 1 + 3 + 1 = 8, lower 3 + 1 + 2 + 1 = 7; (8 + 7) × 2 = 30.
+Goat: i 0/3, c 0/1, pm 3/3, m 3/3; upper 6, lower 10; (6 + 10) × 2 = 32.
+Groups show which formula belongs to a flesh eater. The cat has long canines and sharp cheek teeth (carnassials) that pass each other like scissors. The goat has a hard pad instead of upper front teeth, a toothless gap (diastema) in which the tongue moves the grass, and flat ridged cheek teeth. Human teeth are of a general shape: we eat both.
+
+Step 5: The first enzyme. Two volunteers with clean hands chew a cracker for two minutes without swallowing. It begins to taste slightly sweet. Teeth only make small pieces, but saliva contains an enzyme, amylase, a protein that changes starch to maltose, a sugar. Small pieces have a large surface, so the enzyme works faster. Saprophytes and spiders send enzymes out of the body for the same reason.
+
+Step 6: Care. Bacteria change sugar on the teeth to acid, which dissolves enamel. Brush in the morning and before sleep with fluoride toothpaste or a clean chewing stick, eat fewer sweets, do not open bottles with the teeth, see a dentist early.
+
+Board summary:
+Modes: holozoic (most animals), saprophytic (mushroom), parasitic (tick, dodder), symbiotic (protozoa in termites).
+Steps: ingestion, digestion, absorption, assimilation, egestion.
+Incisor cuts, canine tears, premolar and molar grind.
+Tooth: enamel, dentine, pulp cavity, cement; crown, root.
+Human being: i 2/2 c 1/1 pm 2/2 m 3/3 = 32
+Cat: i 3/3 c 1/1 pm 3/2 m 1/1 = 30
+Goat: i 0/3 c 0/1 pm 3/3 m 3/3 = 32
+Plant eater: diastema, ridged cheek teeth. Flesh eater: long canines, carnassials.
+Salivary amylase: starch → maltose.
+[eval]1. Name the mode of nutrition of (a) tick (b) mushroom (c) lizard.
+2. What is the difference between ingestion and digestion?
+3. Which tissue of a tooth holds nerves and blood vessels?
+4. An animal has i 1/1, c 0/0, pm 1/1, m 3/3. Calculate the number of teeth. Is it a flesh eater?
+5. Why has a goat a diastema?
+6. Why does a cracker taste sweet after long chewing?
+Answers:
+1. (a) parasitic (b) saprophytic (c) holozoic.
+2. Ingestion is taking food into the body; digestion breaks it down to small soluble molecules.
+3. The pulp (in the pulp cavity).
+4. (5 + 5) × 2 = 20; no, it has no canines, so it is probably a gnawing plant eater.
+5. The tongue can move and turn the plants there before they are ground.
+6. Amylase in the saliva changes some of the starch to maltose, a sugar.
+[conc]Hold up the jaw or Figure 1. Point to a tooth: the class makes the movement (cut, tear, grind) and names an animal in which this tooth is large.
+[assi]1. Count your teeth with a mirror and write your dental formula today.
+2. Draw a section of a molar and label seven parts.
+3. The formula of a pig is i 3/3, c 1/1, pm 4/4, m 3/3. Calculate the total. Which diet do you expect?
+4. Compare a mushroom and a hookworm: one likeness and two differences in feeding.
+Answers:
+3. (11 + 11) × 2 = 44; mixed diet, for it has all types of teeth.
+4. Likeness: both live on ready-made food. Differences: dead matter, living host; enzymes poured out and food absorbed, blood sucked with a mouth.
+
+=== adapt s1-biology-2-09 1 8
+cov: Digestive System
+top: Digestive System
+sub: Human gut, its enzymes, absorption, and the guts of other animals
+[obj]1. label the human alimentary canal.
+2. state juices, enzymes and products of digestion in each part.
+3. explain how the ileum suits absorption.
+4. compare the guts of five animals and relate them to their food.
+5. state causes and prevention of common disorders.
+[mat]Board drawing or chart of Figure 1, a stocking and an orange, cooking oil, water and liquid soap in two clear bottles, washed tripe if the market has it.
+[prev]Students know ingestion to egestion, teeth and the action of salivary amylase.
+[intro]Put some oil and water in both bottles and soap only in the second. Shake. In the first the oil soon floats again; in the second it stays in fine drops. "Your body has its own soap for oil. It is green and bitter, and the butcher takes care not to break the bag that holds it. What is it?" (Bile.)
+[pres]Step 1: The way. Draw Figure 1 on the board. Mouth, pharynx, oesophagus, stomach, duodenum, ileum, colon, rectum, anus. Liver, gall bladder and pancreas send juices, but food does not pass through them. Muscle waves push the food on (peristalsis): push the orange through the stocking.
+
+Step 2: Juices and enzymes. Digestion turns large insoluble molecules into small soluble ones.
+Mouth: salivary amylase; starch to maltose.
+Stomach: hydrochloric acid kills many germs; pepsin; protein to peptones.
+Duodenum: bile breaks fat into fine drops (emulsifies) and is not an enzyme. Pancreatic juice: amylase, starch to maltose; trypsin, protein to peptides; lipase, fat to fatty acids and glycerol.
+Ileum: maltase, sucrase and lactase make simple sugars; peptidase makes amino acids.
+Follow a plate of beans and yam with oil: students call where each part of it is changed.
+
+Step 3: Absorption. Draw Figure 2 on the board. The ileum is long, folded, and carries millions of villi. Each villus has a wall one cell thick, many capillaries and a lacteal. Sugars and amino acids go into the blood and by the hepatic portal vein to the liver. Fat goes mainly into the lacteals. The colon takes back water; the rest is egested.
+End of the first period.
+
+Step 4: Animals compared. Fill the table.
+Hydra: one opening, a simple sac; water fleas.
+Earthworm: straight tube, crop stores, gizzard grinds; soil with dead leaves.
+Grasshopper: mandibles, crop, gizzard, midgut with pouches (caeca); leaves.
+Fowl: no teeth; crop stores and softens, gizzard with small stones grinds, two caeca; grain.
+Goat: Draw Figure 3 on the board. Four chambers. Rumen: bacteria and protozoa break down cellulose, which no mammal can do alone. Reticulum: cud goes back to the mouth and is chewed again. Omasum: takes back water. Abomasum: true stomach with acid and pepsin.
+A tube with two openings is better than a sac: food moves one way, and each part does one job. Rabbits also eat plants, but their bacteria live in a large caecum. Plant eaters have long guts, flesh eaters short ones, for meat is easy to digest. Example: sheep, body 1 m, gut 25 m, ratio 25 : 1; cat, body 0.5 m, gut 2 m, ratio 4 : 1 (class values).
+
+Step 5: Disorders. Constipation: roughage, water, movement. Diarrhoea: salt-sugar solution at once, clean hands. Peptic ulcer: pain in the stomach; often a bacterium or misuse of pain tablets; see a doctor. After touching tripe everybody washes the hands.
+
+Board summary:
+Way: mouth, oesophagus, stomach, duodenum, ileum, colon, rectum, anus.
+Mouth: amylase, starch → maltose
+Stomach: acid, pepsin, protein → peptones
+Duodenum: bile (emulsifies fat); amylase, trypsin, lipase
+Ileum: maltase, sucrase, lactase, peptidase
+End products: simple sugars, amino acids, fatty acids and glycerol.
+Ileum: long, folded, villi, thin wall, capillaries, lacteals.
+Crop stores, gizzard grinds (earthworm, grasshopper, fowl).
+Ruminant: rumen (bacteria), reticulum (cud), omasum (water), abomasum (acid, pepsin).
+[eval]1. In which part of the gut does digestion of (a) starch (b) protein begin?
+2. What does lipase make from fat?
+3. State three features of the ileum that help absorption.
+4. What replaces teeth in a fowl?
+5. Why can a goat live on grass but a human being cannot?
+6. A snake has a body of 1.5 m and a gut of 2.1 m. Find the ratio of gut to body.
+Answers:
+1. (a) mouth (b) stomach.
+2. Fatty acids and glycerol.
+3. Any three: great length, folds, villi, wall one cell thick, many capillaries, lacteals.
+4. The gizzard with strong muscles and small stones.
+5. Microbes in its rumen break down cellulose; human beings have no such chamber and no enzyme for cellulose.
+6. 2.1 ÷ 1.5 = 1.4, ratio 1.4 : 1.
+[conc]Show the two bottles again. A student names what stands for bile and in which part of the gut it works. Then the class walks in thought from the mouth to the anus and back.
+[assi]1. Draw the human alimentary canal and label ten parts.
+2. Make a table: part, juice, enzyme, food, product.
+3. Trace a mouthful of grass in a goat through eight stations.
+4. A patient has no pancreatic juice. Which foods are badly digested, and why?
+Answers:
+3. Mouth, rumen, reticulum, mouth again, omasum, abomasum, small intestine, large intestine.
+4. All three groups suffer, fat most of all, because lipase comes almost only from the pancreas; starch and protein lose amylase and trypsin.

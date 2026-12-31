@@ -1,0 +1,243 @@
+=== new 1 2
+cov: Laboratory Safety Rules
+top: Laboratory Safety Rules
+sub: Rules for the biology laboratory and the reason for each
+[obj]1. explain what a laboratory is and why it needs rules.
+2. state ten safety rules for biology practicals.
+3. give the reason for each rule.
+4. recognise four warning signs and say what to do.
+5. find broken rules in a story.
+[mat]Empty household containers with warning signs (bleach, insecticide, methylated spirit), a blunt table knife, a closed jar with old bread mould, strips of paper, a stone or tin to serve as a "blade" in the acting game.
+[prev]Students know what biology is and have watched seeds, plants and small animals in the first lesson.
+[intro]Act without a word for one minute: come in, eat groundnuts at the bench, sniff deeply at a closed bottle, pick up a "blade" by the wrong end and walk out without washing your hands. Ask, "How many times could I have been hurt?" Write the number each group gives, but do not comment yet.
+[pres]Step 1: Meaning. A laboratory is a room, or any place, fitted for practical science. Your own classroom becomes a laboratory when we cut a stem or watch a snail in it. In biology four things can hurt us: sharp tools, chemicals, fire, and living things (germs, moulds, stings, thorns, animals that bite). A rule is a lesson that somebody else paid for.
+
+Step 2: Before the work.
+1. Enter only when the teacher is there. Reason: nobody else can help quickly.
+2. Read or hear the whole instruction first. Reason: a surprise in the middle causes accidents.
+3. Put bags under the bench and tie back hair and loose clothes. Reason: people stumble, and hair catches fire.
+4. Cover cuts with a plaster. Reason: germs enter through broken skin.
+
+Step 3: During the work.
+5. Never eat, drink or taste. Reason: a clean-looking bench may carry germs or poison.
+6. Do not sniff at bottles or cultures. Reason: vapour harms the lungs, and spores of mould cause allergy.
+7. Cut away from the fingers, on a board, with one person at the board. Pass a blade by its handle. Reason: hands heal slowly.
+8. Keep methylated spirit far from every flame. Reason: its vapour burns before you see it.
+9. Handle animals gently and for a short time. Reason: a frightened animal bites, and it feels pain.
+10. Tell the teacher of every cut, spill or broken glass, however small. Reason: hidden injuries become worse.
+End of the first period.
+
+Step 4: After the work. Return tools clean, put waste where the teacher says, wipe the bench, turn off taps and burners, wash hands with soap. Ask why hand washing is the last step and not the first: everything touched before it may be dirty.
+
+Step 5: Warning signs. Draw Figure 1 on the board and let students look for the signs on the containers without opening them. Flame: catches fire easily; keep from heat. Skull: poison; do not swallow or breathe in. Liquid that eats into a hand: corrosive; wear gloves and goggles. Three joined rings: living danger such as blood or germs; do not touch.
+
+Step 6: Read the story twice. "Ngozi came late and did not hear the instructions. She pushed her bag between the stools, licked her finger to turn the page and opened the jar of mould to smell it. When she cut her thumb she hid it." Groups find the broken rules (2, 3, 5, 6 and 10) and give the reason for each.
+
+Board summary:
+Laboratory: a place for practical science. Dangers in biology: sharp tools, chemicals, fire, living things.
+Before: enter with the teacher; hear all instructions; bags away; hair tied; cuts covered.
+During: no eating or tasting; no sniffing; cut away from the fingers; spirit far from flames; gentle with animals; report every accident.
+After: clean tools, safe waste, wipe the bench, taps and burners off, wash hands with soap.
+Signs: flame = catches fire; skull = poison; eaten hand = corrosive; three rings = germs or blood.
+Every rule has a reason: it stops one kind of harm.
+[eval]1. What is a laboratory?
+2. Give the reason for each rule: (a) cover cuts (b) no eating (c) tie back hair.
+3. How should a blade be passed to another person?
+4. A bottle carries the sign of a flame. Where should it not stand?
+5. What does the sign with three joined rings warn of?
+6. Why must even a small cut be reported?
+Answers:
+1. A room or place fitted for practical science.
+2. (a) Germs can enter through broken skin. (b) Germs or poison on hands and bench could be swallowed. (c) Hair can catch fire or fall into chemicals.
+3. By its handle, with the sharp edge away from both people.
+4. Near a flame, a hot plate or strong sun.
+5. Living danger: germs, blood or other infected material.
+6. Germs may have entered; it can be cleaned at once before it becomes worse.
+[conc]Repeat the silent act of the beginning. This time students call "Stop!" at every wrong step and give the rule. Compare with the numbers they guessed. The class then signs one sheet with its ten rules for the wall.
+[assi]1. Write the three rules that you find most important for your own classroom, each with its reason.
+2. Look at containers at home without opening them. Draw two warning signs and write what each means.
+3. A student says, "Germs are too small to hurt me, so I need not wash my hands." Answer in three sentences.
+Answers:
+3. For example: germs are small, but they multiply in the body. They reach the mouth with the hands. Soap and water take them off.
+
+=== new 1 3
+cov: Safety Procedures in the Laboratory
+top: Safety Procedures in the Laboratory
+sub: Safety equipment, emergencies and first aid
+care: Read this first: this lesson teaches first steps only, not medical treatment. Practise with water and a doll or a healthy volunteer, never with real injuries. Know the nearest clinic and keep a charged phone and a first aid box ready.
+[obj]1. name safety equipment and say when it is used.
+2. follow the order stop, warn, help, report in an emergency.
+3. give first aid for a cut, a burn, a splash in the eye and a person who has fainted.
+4. act correctly when a culture or a chemical is spilled.
+5. draw a safety plan of the room.
+[mat]First aid box (or its list), clean cloth, soap, bucket of clean water, bucket of dry sand, cup, old towel, a watch, cards with six accidents.
+[prev]Students know the safety rules of the laboratory and four warning signs.
+[intro]Say, "The rule was kept, and still the beaker fell. Now there is glass on the floor, spirit on the bench and a flame two metres away. You have five seconds. What do you do first?" Let three students answer at once. The answers will differ. "That is why we fix the order today, while nothing is burning."
+[pres]Step 1: Things that keep us safe. Show or draw each one and let students say when it is used.
+Goggles: eyes, when liquids are heated or splash. Gloves: hands, for corrosive liquids and blood. Coat or apron: skin and clothes.
+Bucket of dry sand and a thick wet towel or fire blanket: small fires. Clean running water, or a full bucket and a cup: burns and splashes.
+First aid box: plasters, sterile gauze, bandage, scissors, tweezers, gloves, soap, a list of its contents and the telephone number of the clinic.
+Draw Figure 1 on the board. Every student must be able to point to the two ways out, the sand, the water and the box.
+
+Step 2: Four words. STOP: everybody stops work, flames out if this is safe. WARN: call the teacher; move others away. HELP: first aid. REPORT: write in the accident book the date, name, what happened and what was done, so that it does not happen again.
+
+Step 3: First aid. Pairs practise on a healthy partner with clean water and cloth.
+Cut: helper wears gloves; wash with clean water; press clean gauze on it for about ten minutes; cover. A deep cut or one that goes on bleeding needs a clinic. Leave glass that is stuck deep; do not pull it out.
+Burn: cool at once under cool running water for about 20 minutes. No ice, palm oil, toothpaste or egg. Cover loosely with a clean cloth.
+Splash in the eye: rinse with clean water from the nose outward for at least 15 minutes, eyelids open; then go to a clinic.
+Fainting: lay the person flat, raise the legs, open the window. If the person does not wake within about a minute or does not breathe normally, call for medical help at once.
+End of the first period.
+
+Step 4: Fire. Small fire: cover with sand or the wet towel, after the teacher has turned off gas or electricity. Water must not be thrown on burning spirit, oil or electrical things. If it is larger than a bucket, everybody walks out, the door is closed, and names are counted outside. Clothes on fire: stop, drop, roll.
+
+Step 5: Spills in biology. Culture or blood: nobody touches it; the teacher, with gloves, covers it with paper, pours bleach solution on it, waits about 20 minutes and collects it. Broken glass is swept with brush and pan, never with the hand.
+
+Step 6: Drill. Draw a card. The group has two minutes to act out the four words. The class watches: was the order kept?
+
+Board summary:
+Safety equipment: goggles, gloves, coat, sand bucket, wet towel or fire blanket, clean water, first aid box.
+Emergency: 1 STOP 2 WARN 3 HELP 4 REPORT.
+Cut: wash, press about 10 minutes, cover.
+Burn: cool water about 20 minutes; no ice, oil or toothpaste.
+Eye: rinse at least 15 minutes, then clinic.
+Fainting: lie flat, legs up, fresh air.
+Fire: sand or wet towel for a small one; no water on spirit, oil or electricity; large fire: walk out, close the door, count.
+Spill of germs: do not touch; bleach solution by the teacher.
+Accident book: date, name, event, help given.
+[eval]1. Put in order: help, report, stop, warn.
+2. How long is a burn cooled, and with what?
+3. Why must water not be thrown on burning spirit?
+4. A drop of bleach splashes into Halima's eye. State the first aid.
+5. Who cleans up a spilled culture, and how?
+6. A tap gives 3 litres in one minute. How much water flows while a burn is cooled for 20 minutes?
+Answers:
+1. Stop, warn, help, report.
+2. About 20 minutes, with cool running water.
+3. The spirit is not put out well by a little water, which can spread it with its flames.
+4. Rinse at once with clean water from the nose outward for at least 15 minutes with the eyelids open, then go to a clinic.
+5. The teacher, with gloves: paper over it, bleach solution, about 20 minutes, then collect.
+6. 3 × 20 = 60 litres.
+[conc]Go back to the falling beaker. The class says the first five seconds together: "Stop. Warn. Flame out if it is safe. Everybody back." One student enters the drill in the accident book as an example.
+[assi]1. Draw a plan of your classroom or home from above. Mark two ways out, water, and a place for a first aid box.
+2. Write a list of eight things for a first aid box and the use of each.
+3. Uncle Festus puts toothpaste on a burn. Explain politely what is better and why.
+Answers:
+3. Cool running water for about 20 minutes takes the heat out and lessens the damage; toothpaste keeps heat and dirt in the wound and must be scraped off later.
+
+=== new 1 4
+cov: Laboratory Equipment
+top: Laboratory Equipment
+sub: Names, uses and care of the tools of a biologist
+[obj]1. name twelve tools used in biology and state their uses.
+2. use a hand lens correctly.
+3. choose the right tool for a task.
+4. state how tools are cleaned and stored.
+5. make two tools from cheap materials.
+[mat]Hand lens, tweezers, dropper, clear jars with lids, ruler, watch, old newspapers, two boards, thin net or curtain cloth, a wire hanger, two drinking straws, sticky tape, a leaf, a dead insect; slides, petri dish and microscope if the school has them.
+[prev]Students know safety rules and what to do in an emergency.
+[intro]Play "the wrong tool". Hold up a cutlass and say, "I want to look at the leg of an ant." Hold up a spoon: "I want to measure the height of a palm tree." Students laugh and name better tools. "A tool is right only for its task. Today you choose for eight tasks."
+[pres]Step 1: Tools for looking.
+Hand lens: makes small things look about 5 to 10 times larger. Microscope: for things too small for the lens, such as cells. Slide and cover slip: thin pieces of glass that hold the specimen for the microscope. White tile or plate: a clean background.
+Practise the lens: hold it close to your eye, then bring the leaf nearer until it is sharp. Most beginners hold it far away, like a detective in a film, and see little. Never look at the sun through a lens.
+
+Step 2: Tools for collecting. Draw Figure 1 on the board.
+Sweep net: insects in the grass. Pooter: small insects are sucked into a bottle; a piece of cloth over the mouth tube keeps them out of the mouth. Specimen jar with holes in the lid: live animals for a short time. Plant press: two boards with newspaper that dry leaves flat. Trowel: soil and roots.
+
+Step 3: Tools for handling and measuring.
+Forceps (tweezers): hold small things. Scalpel or blade: cuts, only in the hand of the teacher. Mounted needle: spreads parts. Dropper: gives drops. Petri dish: a flat dish with a lid for seeds or cultures. Measuring cylinder, balance, thermometer, stop watch, ruler: volume, mass, temperature, time, length.
+Always read with the eye level with the mark and write the unit.
+End of the first period.
+
+Step 4: Eight tasks. Pairs write the tool: 1 count the legs of a tick (hand lens), 2 catch ants without crushing them (pooter), 3 dry a hibiscus leaf (press), 4 add iodine to yam (dropper), 5 see a cheek cell (microscope), 6 let ten beans germinate (petri dish or a plate with wet cloth), 7 pick up a pollen sac (forceps), 8 find out how warm a compost heap is (thermometer).
+
+Step 5: Care. Glass: wash with soap, rinse, dry upside down; a cracked glass is thrown away in a safe box. Metal: dry at once, a thin film of oil against rust. Lens: wipe with a soft clean cloth, not with a finger; keep it in a bag. Microscope: carry it with two hands, one under the base; cover it against dust. Balance: always from zero, never overloaded. Every shelf has a list, and tools are counted before and after each lesson.
+
+Step 6: Make a tool. Group 1 bends the wire hanger to a ring and ties the net on it. Group 2 makes a pooter from a jar and two straws: tape a piece of cloth over the lower end of the straw you suck. Group 3 ties newspaper between two boards. Others test them outside for five minutes, let every animal go again and wash hands.
+
+Board summary:
+Looking: hand lens (5 to 10 times), microscope (cells), slide and cover slip, white tile.
+Collecting: sweep net (insects in grass), pooter (small insects), specimen jar, plant press (dry leaves), trowel (soil).
+Handling: forceps, blade (teacher), mounted needle, dropper, petri dish.
+Measuring: ruler, balance, thermometer, measuring cylinder, stop watch.
+Hand lens: close to the eye, move the object until it is sharp.
+Care: wash and dry glass; oil metal; soft cloth for lenses; two hands for a microscope; balance from zero; count tools before and after.
+Drawing: tools for collecting (Figure 1).
+[eval]1. State the use of (a) a pooter (b) a plant press (c) forceps.
+2. How do you hold a hand lens?
+3. Which tool shows (a) an onion cell (b) the hairs on a leaf?
+4. Why is a piece of cloth put into a pooter?
+5. State one way to care for (a) metal tools (b) lenses (c) a microscope.
+6. An insect 6 mm long is seen through a lens that magnifies 5 times. How long does it seem to be?
+Answers:
+1. (a) collects small insects (b) dries plants flat (c) holds small things.
+2. Close to the eye; then the object is moved until it is sharp.
+3. (a) microscope (b) hand lens.
+4. So that insects are not sucked into the mouth.
+5. (a) dry at once and oil thinly (b) wipe with a soft clean cloth (c) carry with two hands, or cover against dust.
+6. 6 × 5 = 30 mm.
+[conc]Hold up each tool for two seconds. Students answer with the verb only: "holds", "sucks", "dries", "measures". Count the tools back into the box together.
+[assi]1. Make one tool of the lesson or another one at home and write how you use it.
+2. Make a table of six tools: name, use, care, cheap substitute.
+3. A class owns 10 hand lenses. After the lesson 8 are in the box. Write two sentences on what should be done and how it is prevented next time.
+Answers:
+2. For example: beaker, clear jar; petri dish, two saucers; dropper, drinking straw closed with the finger.
+3. Look for the missing two before anyone leaves and write it in the list. Next time number the lenses and let one student in each group sign for them.
+
+=== new 1 5
+cov: Introduction to ICT in Biology
+top: Introduction to ICT in Biology
+sub: Tools, pictures and models, and data
+[obj]1. explain ICT and name six tools that biologists use.
+2. explain how a digital picture is built from small squares.
+3. use a moving model and state what a model can and cannot show.
+4. enter measurements in a table with rows and columns and calculate the mean.
+5. state rules for honest and safe use.
+[mat]Exercise books, squared paper or paper ruled in squares, pencil, ruler, 12 small paper slips of the same size and a clip for each group, leaves of one plant. No computer or internet is needed. If a phone or laptop is there, the teacher may show one photograph and one spreadsheet.
+[prev]Students know the tools of a biologist and have used phones, radio or computers in daily life.
+[intro]Ask, "How many of you have a camera at home, even inside a phone?" Then: "A farmer finds a strange beetle in his store in Yola. The expert sits in Ibadan. Fifty years ago the beetle went by post and came back after weeks. What can he do today before lunch?" Collect the steps: photograph, send, ask, search, answer.
+[pres]Step 1: Meaning and tools. ICT means information and communication technology: electronic tools that collect, store, work on and send information. In biology:
+Camera and phone: photographs of specimens, video of moving animals.
+Microscope with a camera: a cell on a screen for the whole class.
+Sensor (data logger): measures temperature, light or pulse all day without sleeping.
+Computer with a spreadsheet: tables, means and graphs.
+Database: a large ordered store, for example of plants or of base orders in DNA.
+Drone or satellite: pictures of forests and floods from above.
+
+Step 2: What is a digital picture? Draw Figure 1 on the board. A screen shows a picture as many small squares, the pixels. Few large squares show only a rough shape; many small squares show details. Pairs draw a leaf on squared paper by filling whole squares only, first with squares of 2 cm, then of half a centimetre. So a picture can be made larger on the screen without showing anything new. In a scientific photograph a ruler or coin lies beside the specimen, because the viewer must know the size.
+
+Step 3: A model that moves. A model is a simple copy of a real thing or process. Amoeba is a living being of one cell that creeps by pushing out a part of its body. Each group draws it on 12 slips, on each slip a little further and with the pushed-out part longer, clips them and flips with the thumb: the Amoeba creeps. This is how a computer animation works. Ask, "What does the model not show?" Real size, water, enzymes, chance. A model helps us to think, but we test it with nature.
+End of the first period.
+
+Step 4: Data in rows and columns. Each student measures one leaf of the same plant in centimetres. Draw Figure 2 on the board. In a spreadsheet each box, a cell, has an address, a letter and a number, like a seat: B3. In the example the lengths are 6, 8, 7, 9 and 10 cm.
+Mean = (6 + 8 + 7 + 9 + 10) ÷ 5 = 40 ÷ 5 = 8 cm.
+The computer does this with =AVERAGE(B2:B6). If B4 is typed as 70 instead of 7, the mean becomes 103 ÷ 5 = 20.6 cm. Let students say what is wrong: the machine is fast, but it believes every mistake. Groups do the same on paper with their own leaves.
+
+Step 5: Use it well. Write only what you measured. Say from whom a picture comes. Ask before you photograph a person, and never share pictures of sick people. Do not trust the first answer you find; compare two sources. Keep a copy of your data on paper. Charge the phone before field work.
+
+Board summary:
+ICT: electronic tools that collect, store, work on and send information.
+Tools: camera, microscope with camera, sensor, computer, database, drone or satellite.
+Pixels: small squares that make up a digital picture; more and smaller squares show more detail. Put a ruler beside the specimen.
+Model: a simple copy of a thing or process. It helps us to think but does not show everything.
+Spreadsheet: table with columns A, B, C and rows 1, 2, 3; the box B3 is in column B, row 3.
+Mean = sum ÷ number: 40 ÷ 5 = 8 cm.
+Rules: true data, name the source, ask before taking pictures of people, compare sources, keep a copy.
+[eval]1. What does ICT stand for?
+2. Name three ICT tools and one use of each in biology.
+3. Why does a picture made of few large squares show little detail?
+4. State one thing that the flip book of Amoeba does not show.
+5. Lengths of four roots are 12, 15, 13 and 16 mm. Calculate the mean.
+6. Why should a ruler lie beside a specimen in a photograph?
+Answers:
+1. Information and communication technology.
+2. Any three, for example: camera, picture of an insect; spreadsheet, mean and graph; sensor, temperature all day.
+3. Each square has only one colour, so everything smaller than the square is lost.
+4. For example its real size, the water around it, the enzymes or its food.
+5. (12 + 15 + 13 + 16) ÷ 4 = 56 ÷ 4 = 14 mm.
+6. So that the viewer knows the real size.
+[conc]Return to the beetle in Yola. In turn students say which tool is used at each step and what could go wrong (picture not sharp, no ruler, wrong answer believed).
+[assi]1. Measure ten leaves or ten bean seeds at home. Write a table with rows and columns on paper and calculate the mean.
+2. Make a flip book with 12 slips that shows a seed that germinates.
+3. Mrs Bello finds a photo online with the words "This leaf cures every illness". Write three questions she should ask before she believes it.
+Answers:
+3. For example: Who says so, and does this person know medicine? Was it tested on many people with a comparison group? Does a second, independent source say the same?

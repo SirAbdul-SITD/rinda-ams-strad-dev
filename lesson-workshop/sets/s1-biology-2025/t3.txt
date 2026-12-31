@@ -1,0 +1,517 @@
+=== new 3 1
+cov: Basic Agricultural Practices
+top: Basic Agricultural Practices
+sub: Preparing land, planting, irrigation, keeping animals and controlling pests
+[obj]1. describe how land is prepared and give the biological reason for each step.
+2. calculate the number of plants on a plot from the spacing.
+3. compare three ways of irrigation.
+4. state five needs of farm animals.
+5. suggest methods of pest control that harm nature least.
+[mat]Hoe or strong stick, string with knots at 60 cm and 20 cm, cowpea seeds, three clear cups with soil and seeds planted at three depths a week before (2 to 3 cm, 10 cm, on the surface), two bottles, one with a pin hole in the lid.
+[prev]Students know food chains and energy flow, and that plants need light, air, water and minerals.
+[intro]Show the three cups. "Same seed, same soil, same water. One seed grew, one is lost under the soil, and one was eaten by ants. The farmer changed only one thing. What was it?" (The depth.) "Behind every practice on a farm stands a piece of biology. We look for it today."
+[pres]Step 1: Preparing the land. Ask "Why?" after each step.
+Clearing: weeds compete for light, water and minerals. Cut plants are left as mulch or composted; burning kills soil life and lets rain wash the soil away.
+Tilling with hoe or plough: roots and soil organisms get air, and water sinks in. Too much tilling destroys the crumbs of the soil.
+Ridges and heaps: drained, loose soil for yam and cassava. On a slope they run across, so that water does not carry soil down.
+
+Step 2: Planting. Use healthy, tested seed. Depth: about two to three times the thickness of the seed; too deep, and the food in the seed is used up before the shoot reaches the light. Spacing: too close, and plants compete; too wide, and weeds win. Draw Figure 1 on the board.
+Cowpea stands 60 cm between rows and 20 cm in the row. One plant needs 0.6 × 0.2 = 0.12 m². A plot of 10 m by 6 m = 60 m² holds 60 ÷ 0.12 = 500 plants.
+Mark one square metre outside with the knotted string.
+Crop rotation: cowpea after maize. Bacteria in the nodules of cowpea add nitrogen, and pests of maize find nothing to eat.
+
+Step 3: Irrigation. This is giving water to crops when rain is not enough.
+Watering can: cheap, much work, good for beds. Furrows: water runs between the ridges; simple, but much evaporates. Drip: small holes give drops at each root; saves water, costs more at first.
+Turn both bottles upside down over soil for one minute: the open one floods it, the one with the pin hole wets one spot. Water in the cool of morning or evening. Too much water drives air out of the soil, and roots suffocate.
+End of the first period.
+
+Step 4: Keeping animals. Animal husbandry is the care and breeding of farm animals. Five needs: clean water; the right food (goats and cattle digest grass, fowls and pigs need grain and protein); a dry, airy house with enough space; freedom from disease (vaccination, clean floor, sick animals kept apart); freedom from fear and pain. Breeding: the farmer lets the best animals have young. Links help both sides: animals eat crop remains, and their dung feeds the soil.
+
+Step 5: Pests. A pest is an organism that damages crops, stores or animals. Begin with the mildest way.
+Cultural: clean field, rotation, early planting, resistant varieties.
+Physical: hand picking, nets, scarecrows, closed tins.
+Biological: natural enemies, such as ladybirds that eat aphids.
+Chemical: last step, by a trained adult with protective clothes; it can also kill bees and enter food chains.
+Groups choose methods for weevils in beans, birds in rice and caterpillars on okra. Wash hands after the soil work.
+
+Board summary:
+Clearing: less competition. Tilling: air and water for roots. Ridges: loose, drained soil; across the slope.
+Planting depth: two to three times the thickness of the seed.
+Plants on a plot = area ÷ area of one plant: 60 ÷ 0.12 = 500 cowpeas.
+Rotation: cowpea brings nitrogen; pests lose their food.
+Irrigation: watering can, furrow, drip (saves most water).
+Farm animals need: clean water, right food, dry house and space, health care, no fear or pain.
+Pest control: cultural, physical, biological, chemical last.
+[eval]1. Give the biological reason for (a) weeding (b) tilling.
+2. Why should seeds not be planted very deep?
+3. Tomatoes stand 50 cm by 50 cm. How many fit on 20 m²?
+4. State one advantage and one disadvantage of drip irrigation.
+5. Name four needs of farm animals.
+6. Name one cultural and one biological method of pest control.
+Answers:
+1. (a) Weeds compete with the crop for light, water and minerals. (b) Air and water reach the roots and soil organisms.
+2. The food in the seed may be used up before the shoot reaches the light.
+3. 0.5 × 0.5 = 0.25 m²; 20 ÷ 0.25 = 80 plants.
+4. Saves water; costs more at first (or holes may block).
+5. Any four: clean water, right food, dry house and space, health care, freedom from fear and pain.
+6. Cultural: rotation, clean field, early planting or resistant varieties. Biological: ladybirds against aphids (or another natural enemy).
+[conc]Point again to the three cups. Students explain each with the words food, light and enemy. Then each names one practice seen on a farm and its reason.
+[assi]1. Visit a farm or garden. List five practices and write the biological reason beside each.
+2. Okra is planted 60 cm by 30 cm. How many plants stand on a bed of 9 m²?
+3. A farmer keeps 40 fowls in a small, wet room without windows. Name three dangers and three improvements.
+Answers:
+2. 0.6 × 0.3 = 0.18 m²; 9 ÷ 0.18 = 50 plants.
+3. Dangers: diseases spread, bad air, fighting and stress. Improvements: more space, windows with wire, dry litter changed often.
+
+=== new 3 2
+cov: Organic Manure Production
+top: Organic Manure Production
+sub: Kinds of manure, how compost is made by living things, and its use
+[obj]1. define organic manure and name its kinds.
+2. describe how a compost heap is built.
+3. explain the work of decomposers with a temperature graph.
+4. state the signs of a good and a bad heap and what to do.
+5. calculate the manure needed for a plot.
+[mat]Dry leaves, green leaves and kitchen peelings, some garden soil, dung if there is any, water, a stick, spades, gloves or nylon bags for the hands, a little finished compost.
+[prev]Students know decomposers and the return of minerals to the soil, and the needs of crops.
+[intro]Put two handfuls on paper: fresh peelings and dark finished compost. "Both came from the same kitchen, one of them three months ago. It does not smell, it is dark, it crumbles. Nobody cooked it. Who did the work, and what was their wage?" (Bacteria, fungi and small animals; their wage was food.)
+[pres]Step 1: Meaning and kinds. Organic manure is plant or animal matter that is added to the soil to feed crops and improve the soil.
+Farmyard manure: dung and urine of animals with litter, well rotted.
+Compost: rotted mixture of plant remains and dung.
+Green manure: a young crop, often a legume such as mucuna, that is dug in while green.
+
+Step 2: Building the heap. Go to a shady place near the garden, not near a well. Draw Figure 1 on the board. The heap is about 1 m high and 1 m wide.
+Bottom: coarse stalks, so that air enters from below.
+Then layers of about 15 to 20 cm each, again and again: dry brown matter (dead leaves, straw), green matter (weeds without seeds, peelings), a thin layer of dung or old compost, a thin layer of soil.
+Sprinkle each layer until it is as damp as a squeezed cloth. Cover with soil, grass or palm leaves. Push in a stick as a "thermometer".
+Do not add: plastic, glass, metal, meat, oil, sick plants, faeces of people, dogs or cats.
+Everybody wears gloves and washes hands with soap afterwards.
+End of the first period.
+
+Step 3: What happens inside. Bacteria and fungi feed on the heap and respire. They need food, water and oxygen, and they give out heat. Draw Figure 2 on the board. In our example the heap warms from 28 °C to 60 °C in six days and cools slowly to about 30 °C after six weeks. The great heat kills many germs and weed seeds. Later worms, beetles and millipedes break up the rest. Ask why the graph falls: the easy food is used up. Turn the heap every two weeks to bring air in and the outside to the inside. After about three months the compost is dark and crumbly and smells of forest soil.
+
+Step 4: Heap doctor. Read a case; groups answer.
+It smells like bad eggs: too wet, no air; turn it and add dry leaves.
+Nothing happens: too dry or no green matter; water it, add green leaves or dung.
+Flies: food remains lie open; cover them with soil.
+
+Step 5: Use. Spread the compost on the bed and mix it into the top soil before planting, or put it in a ring round the plant. It feeds crops slowly, holds water, makes clay looser and sand firmer, and feeds soil organisms. Mineral fertilizer acts faster but does not build the soil. Fresh dung burns roots and carries germs, so it must rot first.
+A bed 8 m long and 1.5 m wide has 12 m². At 3 kg for each m²: 12 × 3 = 36 kg. A heap shrinks to about half: for 36 kg of compost the class needs about 72 kg of raw matter.
+
+Board summary:
+Organic manure: plant or animal matter that feeds crops and improves soil.
+Kinds: farmyard manure, compost, green manure.
+Heap: coarse stalks, then layers of brown matter, green matter, dung, soil; damp; covered.
+Not in the heap: plastic, glass, metal, meat, oil, sick plants, faeces of people and pets.
+Decomposers need food, water, oxygen. They respire and give out heat (about 60 °C); heat kills germs and weed seeds.
+Turn every two weeks; ready after about three months: dark, crumbly, smells of forest soil.
+Use: feeds slowly, holds water, loosens clay, feeds soil life.
+12 m² × 3 kg = 36 kg.
+[eval]1. Define organic manure and name two kinds.
+2. Why are coarse stalks put at the bottom of the heap?
+3. Why does the heap become hot?
+4. A heap smells of bad eggs. Give the cause and the remedy.
+5. Name three things that must not go into the heap.
+6. A bed of 15 m² gets 2 kg of compost for each m². How much is needed?
+Answers:
+1. Plant or animal matter that feeds crops and improves the soil; any two of farmyard manure, compost, green manure.
+2. So that air can enter from below.
+3. Bacteria and fungi respire and give out heat.
+4. It is too wet and has no air; turn it and add dry leaves.
+5. Any three: plastic, glass, metal, meat, oil, sick plants, faeces of people, dogs or cats.
+6. 15 × 2 = 30 kg.
+[conc]Feel the stick of the heap with the palm of the hand in every biology lesson of the next weeks and keep a list: cold, warm, hot. Choose two students each week as heap doctors.
+[assi]1. Build a small heap at home in a corner or in an old sack with holes, or draw one with labels.
+2. Read the graph of Figure 2: on which day was the heap hottest, and by how many degrees had it warmed since the first day?
+3. Write three reasons for a farmer in your area to compost weeds instead of burning them.
+Answers:
+2. On day 6; 60 - 28 = 32 °C.
+3. For example: minerals go back to the soil, humus holds water, no smoke, it saves money for fertilizer.
+
+=== adapt s2-biology-3-02 3 3
+cov: Pollution
+top: Pollution
+sub: Pollution of air, water, soil and by noise: effects and control
+[obj]1. define pollution and pollutant and name four kinds of pollution.
+2. state sources and effects of pollutants of air, water and soil and of noise.
+3. interpret a graph of oxygen in a dirty stream.
+4. calculate how a poison builds up in a food chain.
+5. suggest control measures at home, at school and by law.
+[mat]Two white saucers or cards with a thin film of oil or petroleum jelly (one set for a day beside a road or kitchen, one in a clean closed room), three clear jars with clean water, soapy water and soil water, graph paper, a drum or tin.
+[prev]Students know food chains, decomposers, compost and the factors of a habitat in water.
+[intro]Beat the tin loudly for ten seconds while a student tries to read a sentence aloud. Then show the two saucers. "The first thing you heard, the second you can see. Name something harmful in our surroundings that you can neither hear nor see." Keep the list for Step 2.
+[pres]Step 1: Terms. Pollution is the release of substances or energy into the surroundings in amounts that harm living things. What does the harm is the pollutant. Kinds: air, water, soil and noise pollution. Some pollutants rot (biodegradable: peelings, dung, paper). Others stay for many years (non-biodegradable: most plastics, glass, lead).
+
+Step 2: Air. Students bring examples; add source and effect.
+Smoke and soot: bush burning, firewood, old lorries, gas flares; cough, asthma, black leaves that trap less light.
+Carbon monoxide: engines and coal pots in closed rooms; it joins haemoglobin, so the blood carries too little oxygen. It has no smell and can kill. Never run a generator or burn charcoal where people sleep.
+Sulphur dioxide: burning coal and heavy oil; hurts lungs, makes rain acid.
+Carbon dioxide from burning fuel is not poisonous in small amounts, but it keeps heat in and warms the climate of the earth.
+
+Step 3: Water. Show the three jars: "Which would you drink?" Even the clear one may hold germs that no eye can see. Sewage, waste of abattoirs and food firms feed bacteria. The bacteria multiply and use up the oxygen dissolved in the water. Draw Figure 1 on the board. At the outlet of an abattoir the stream has 7 mg of oxygen in a litre, 2 km below only 1 mg, and only after 10 km again 7 mg. Ask where fish cannot live, and what brings the oxygen back (air, moving water, water plants). Fertilizer washed into a lake makes algae grow thick; when they die and rot, oxygen falls as well. Oil on water keeps out air and light and coats gills and feathers. Germs in dirty water bring cholera and typhoid.
+End of the first period.
+
+Step 4: Soil and noise. Oil spills, battery acid, waste metal and too much pesticide kill soil organisms, and crops fail. Plastic bags stop water and roots, block drains and are eaten by goats. Noise is unwanted or harmful sound: loudspeakers, generators, traffic. It disturbs sleep and learning, raises blood pressure and slowly destroys hearing.
+Poison in the food chain: some poisons are not broken down and stay in the body. Draw Figure 2 on the board. Water plants 0.02 mg in each kg, small fish 0.3, large fish 1.5, fish eagle 12.
+From plant to eagle: 12 ÷ 0.02 = 600 times. The last link suffers most.
+
+Step 5: Control. Groups write one rule each for home, school, town and government.
+Home and school: sort waste, compost peelings, reuse bags, smokeless stove, turn the volume down, no burning of plastics.
+Town and industry: treat sewage and waste water before it goes into a river, filters in chimneys, bins and collection.
+Government: laws, inspection, fines, clean energy. In Nigeria NESREA enforces environmental standards.
+Pour the jars out away from the well and wash hands.
+
+Board summary:
+Pollution: release of substances or energy in amounts that harm living things.
+Air: smoke, carbon monoxide (blocks haemoglobin), sulphur dioxide (acid rain), carbon dioxide (warmer climate).
+Water: sewage, fertilizer, oil, germs. Waste feeds bacteria → they use up oxygen → fish die.
+Soil: oil, battery acid, plastics, pesticides.
+Noise: harms sleep, learning, blood pressure, hearing.
+Biodegradable: rots. Non-biodegradable: stays for years.
+Poison in a food chain becomes stronger at each step: 12 ÷ 0.02 = 600 times.
+Control: less waste, reuse, treat waste water, clean energy, quiet hours, laws.
+[eval]1. Define pollution and name its four kinds.
+2. Why must charcoal never burn in a closed bedroom?
+3. Use Figure 1: how much oxygen is in the stream 4 km below the outlet?
+4. How does abattoir waste kill fish although it is not a poison?
+5. State two effects of noise.
+6. In a chain a poison is 0.05 mg per kg in water plants and 4 mg per kg in a heron. How many times stronger is it?
+Answers:
+1. The release of substances or energy into the surroundings in amounts that harm living things; air, water, soil, noise.
+2. It gives off carbon monoxide, which joins haemoglobin and can kill sleeping people without a smell.
+3. 2 mg per litre.
+4. It feeds bacteria, which use up the oxygen in the water.
+5. Any two: disturbs sleep, disturbs learning, raises blood pressure, damages hearing.
+6. 4 ÷ 0.05 = 80 times.
+[conc]Go back to the list of the beginning. For each harmful thing the class calls its kind (air, water, soil, noise) and one person who can change it.
+[assi]1. Walk round your street. List five sources of pollution, the kind, and one measure against each.
+2. Plot this graph: distance from an outlet 0, 1, 2, 3, 5, 8 km; oxygen 6, 3, 2, 3, 5, 6 mg per litre. Between which distances is the oxygen below 4 mg per litre?
+3. Write a letter of five sentences to a neighbour who burns plastic every evening.
+Answers:
+2. From somewhat less than 1 km to about 4 km below the outlet.
+
+=== new 3 4
+cov: Conservation
+top: Conservation
+sub: Waste management, deforestation and the protection of nature
+[obj]1. define conservation and give reasons for it.
+2. sort waste and calculate percentages.
+3. place the ways of dealing with waste in the right order.
+4. explain causes and effects of deforestation.
+5. suggest ways to protect trees, soil and wild animals.
+[mat]Waste of the class or school of one day in a sack, old newspapers, gloves or nylon bags for the hands, a kitchen or spring balance (or a simple balance made of a stick and two bowls), two trays of soil, one covered with leaves, a tin with holes, two cups.
+[prev]Students know pollution, compost and the layers of a forest.
+[intro]Empty the sack on old newspapers. "This is one day of our school. Who can find something here that is not waste?" Volunteers with covered hands pick out paper with an empty side, peelings, bottles. "Waste is often a good thing in the wrong place."
+[pres]Step 1: Meaning. Conservation is the wise use and protection of nature, so that it lasts for people and other living things of today and tomorrow. Reasons: food, clean water, medicine, wood, work, and because other species also have a place on earth.
+
+Step 2: Waste. Volunteers with gloves sort the heap and weigh it. In our example a school has 5 kg: peelings and leaves 3 kg, paper 1.2 kg, plastic 0.5 kg, metal and glass 0.3 kg.
+Peelings: 3 ÷ 5 × 100 = 60%. Paper 24%, plastic 10%, metal and glass 6%.
+Draw Figure 1 on the board. Ask, "How much of this must really go to the dump?" Peelings become compost, so more than half has a better place at once.
+
+Step 3: Five steps, best first.
+1. Refuse and reduce: take no nylon bag for one loaf.
+2. Reuse: bottle as a watering can, paper on both sides.
+3. Recycle: factories melt metal, glass and some plastics; collectors buy them.
+4. Compost what rots.
+5. Dispose safely: a covered pit or controlled dump, far from wells and houses. Never burn plastics; the smoke is poisonous. Batteries and old medicines are kept apart. Wash hands after sorting.
+End of the first period.
+
+Step 4: Deforestation. This is the removal of forest faster than it grows again. Causes: farms, timber, firewood and charcoal, roads, towns, bush fires. Pour the same amount of water through the tin on both trays held at a slope. From the bare soil much muddy water runs off, from the covered one little and nearly clear water. Draw Figure 2 on the board. Without trees rain hits the soil, floods rise, springs dry up, animals lose their homes, less carbon dioxide is taken in, and in the north the desert spreads.
+A forest of 800 hectares loses 5% each year.
+After one year: 5 ÷ 100 × 800 = 40, 800 - 40 = 760 hectares.
+After two years: 5 ÷ 100 × 760 = 38, 760 - 38 = 722 hectares.
+
+Step 5: Protection. Groups choose one and tell how a school can help.
+Trees: plant two for each one cut and water them for the first two dry seasons; fruit trees and shelter belts; better stoves and gas so that less wood burns.
+Soil: cover crops, terraces, no overgrazing.
+Wild animals: reserves and parks, no hunting in the breeding season, no trade in rare animals.
+People near a forest need another income, or a law stays only paper: bee keeping, snails, mushrooms, guiding visitors.
+Vote for one plan which the class can begin this week, with a name and a date beside it.
+
+Board summary:
+Conservation: wise use and protection of nature so that it lasts.
+Waste: 1 refuse and reduce, 2 reuse, 3 recycle, 4 compost, 5 dispose safely. Never burn plastics.
+Example of 5 kg: peelings 60%, paper 24%, plastic 10%, metal and glass 6%.
+Deforestation: forest is removed faster than it grows again.
+Causes: farms, timber, firewood, roads, fire.
+Effects: erosion, floods, dry springs, loss of animals, more carbon dioxide, desert.
+Forest of 800 ha minus 5%: 760 ha, then 722 ha.
+Protection: plant and water trees, better stoves, cover crops, reserves, laws, other income.
+[eval]1. What is conservation?
+2. Put in order, best first: recycle, dispose, reduce, reuse, compost.
+3. Of 8 kg of waste 2 kg are paper. What percentage is that?
+4. State three effects of deforestation.
+5. Why is less water lost from the tray with leaves?
+6. A forest of 600 hectares loses 10% in a year. How many hectares are left?
+Answers:
+1. The wise use and protection of nature so that it lasts for the present and the future.
+2. Reduce, reuse, recycle, compost, dispose.
+3. 2 ÷ 8 × 100 = 25%.
+4. Any three: erosion, floods, dry springs, loss of animals and plants, more carbon dioxide in the air, spread of desert.
+5. The leaves break the force of the drops and hold the water back, so it has time to sink in.
+6. 600 - 60 = 540 hectares.
+[conc]Put the sorted waste where it belongs together: peelings on the heap, paper in the box, bottles in the sack, the rest in the bin. "What is left?" Compare with the full sack of the beginning.
+[assi]1. Weigh or count the waste of your home for one day in four groups. Calculate the percentages.
+2. Ask an older person which trees, animals or streams were here 40 years ago. Write five sentences.
+3. Use the example of the forest of 800 hectares. How many hectares are left after the third year, if 5% is lost again?
+Answers:
+3. 5 ÷ 100 × 722 = 36.1; 722 - 36.1 = 685.9 hectares, about 686.
+
+=== new 3 7
+cov: Common Diseases and Mode of Transmission
+top: Common Diseases and How They Spread
+sub: Malaria, typhoid, Lassa fever, coronavirus disease, HIV infection and diseases from animals
+care: Read this first: some students may live with HIV or have lost a relative. Ask nobody about it, use no names, and correct mockery kindly. The lesson does not replace a health worker; fever needs a test at a clinic.
+[obj]1. name the cause of six diseases common in Nigeria.
+2. describe how each passes from one host to the next.
+3. state important signs and explain why a test is needed.
+4. state one way to break each chain.
+5. define zoonosis with examples.
+[mat]Cards with names of six diseases, six causes and six ways of spread; chalk dust or flour; map of Nigeria if there is one.
+[prev]Students know the groups of micro-organisms, vectors, pathogens and useful microbes.
+[intro]Before the lesson rub a little flour on your palm. Shake hands with one student, who shakes hands with the next, and so on for five students. Then ask everyone to look at the palms. "Did you see it leave my hand? Some germs travel like this, but others need a mosquito, a rat, water or blood. If we know the road, we can close it."
+[pres]Step 1: Words. A communicable disease passes from one living being to another. The pathogen causes it; the host carries it; the time from infection to the first signs is the incubation period. Draw Figure 1 on the board: four roads by which pathogens travel.
+
+Step 2: Malaria and typhoid fever.
+Malaria. Cause: Plasmodium, a protozoan. Road: bite of an infected female Anopheles mosquito, mostly at night. Signs after about one to four weeks: fever, shivering, sweating, headache, weakness. Dangerous for small children and pregnant women. Break the chain: treated net, drained water, quick test and the full course of tablets.
+Typhoid fever. Cause: a bacterium (Salmonella Typhi). Road: from faeces to mouth by water, food, flies and unwashed hands. Signs: fever that rises slowly over days, headache, pain in the belly. Break the chain: toilet, safe water, soap, fruit washed; antibiotic only from a clinic.
+Fever alone does not tell malaria from typhoid. Only a laboratory test does.
+
+Step 3: Lassa fever. Cause: a virus, first found in Lassa in Borno State. Road: food or things with urine or droppings of the multimammate rat; later blood and other fluids of a sick person. Signs after 2 to 21 days: slowly rising fever, weakness, sore throat; in severe cases bleeding. Many people have only mild signs. Break the chain: grain in closed containers, clean house, no rat meat; report a suspected case at once.
+End of the first period.
+
+Step 4: Coronavirus disease (COVID-19). Cause: a virus. Road: droplets and very fine particles from breath, cough and speech. Signs: fever, cough, tiredness, loss of smell; many have few signs and still pass it on. Break the chain: fresh air, mask and distance in an outbreak, washed hands, vaccination, stay at home when ill.
+
+Step 5: HIV infection. Cause: the human immunodeficiency virus. It attacks white blood cells (CD4 cells) that lead the defence of the body. Road: unprotected sex, infected blood on blades and needles, from mother to child. It does not pass by greeting, eating together, toilets, sweat or mosquitoes. Without treatment AIDS follows after years: the body can no longer fight other infections. A test tells. There is no cure yet, but daily medicine keeps a person healthy for a long life, and treated people whose virus can no longer be found in tests do not pass it on by sex. Break the chain: abstinence or faithfulness of tested partners, condoms, new blades, tests and treatment in pregnancy.
+
+Step 6: Diseases from animals (zoonoses). Rabies: virus in the saliva of a sick dog; once signs begin it nearly always kills. After a bite: wash the wound with soap and running water for 15 minutes and go for the vaccine the same day. Vaccinate dogs. Others: Lassa fever, bird flu, tuberculosis from raw milk.
+
+Board summary:
+Disease: cause; road
+Malaria: Plasmodium; Anopheles mosquito
+Typhoid: bacterium; faeces, water, food, hands
+Lassa fever: virus; rat urine and droppings, then body fluids
+COVID-19: virus; droplets and fine particles
+HIV infection: virus; sex, blood, mother to child; not by daily contact
+Rabies: virus; bite of a sick dog
+Zoonosis: a disease that passes from animals to people.
+Incubation period: from infection to the first signs.
+Fever needs a test, not a guess.
+Dog bite: soap and water 15 minutes, vaccine the same day.
+[eval]1. Name the cause of (a) malaria (b) typhoid (c) Lassa fever.
+2. By which three roads does HIV pass?
+3. Why is a blood test better than guessing between malaria and typhoid?
+4. State two ways to keep Lassa fever out of a house.
+5. What is a zoonosis? Give two examples.
+6. A dog bites Emeka at 4 p.m. What should be done at once, and what on the same day?
+Answers:
+1. (a) Plasmodium, a protozoan (b) a bacterium (c) a virus.
+2. Unprotected sex, infected blood, from mother to child.
+3. Both begin with fever, but they have different causes and need different medicines.
+4. Any two: food in closed containers, clean house, holes closed, refuse away, no rat meat.
+5. A disease that passes from animals to people; rabies, Lassa fever, bird flu (any two).
+6. At once: wash the wound with soap and running water for 15 minutes. The same day: go to a clinic for the vaccine.
+[conc]Give out the cards. Three students with cards that belong together (disease, cause, road) find each other without speaking. A fourth says how to close the road.
+[assi]1. Make a table of the six diseases: cause, road, two signs, one way of prevention.
+2. Inspect your home for one sign of each: rats, mosquitoes, open food. Write what you will change.
+3. Someone says, "I will not sit beside Bola, her mother has HIV." Write a kind and correct answer in three sentences.
+4. Of 60 patients with fever a laboratory finds malaria in 27. What percentage have malaria? What does this say about treating every fever as malaria?
+Answers:
+3. For example: HIV does not pass by sitting, playing or eating together. Her mother can live well with medicine. Bola needs friends.
+4. 27 ÷ 60 × 100 = 45%. More than half would get a medicine that does not treat their illness.
+
+=== new 3 9
+cov: Misconceptions in Biology
+top: Misconceptions in Biology
+sub: Wrong beliefs and how to test and correct them
+care: Read this first: genotype is a private matter. Do not ask any student for a genotype or an illness in the family. Speak kindly of people with sickle cell disorder and albinism. Correct the belief; never shame the person who holds it.
+[obj]1. explain what a misconception is and why it can harm.
+2. correct eight common wrong beliefs with a reason.
+3. test a belief in three steps.
+4. show with two coins what "one in four" means for AS parents.
+5. correct another person politely.
+[mat]Two coins or two bottle tops marked A on one side and S on the other for each pair, eight cards with the beliefs of Step 3, chalkboard, paper.
+[prev]Students know meiosis, respiration, micro-organisms and how common diseases spread.
+[intro]Write four sentences: "Plants breathe out oxygen, so they do not respire." "All bacteria are harmful." "Cold rain causes malaria." "The mother decides whether a baby is a boy or a girl." Students stand up for true and sit for false. Count each time and write the number. "The number of believers does not make a sentence true. What does?" (Evidence.)
+[pres]Step 1: Meaning. A misconception is a wrong idea that many people hold because it seems to fit what they see. People are not stupid when they have one; scientists had many. It becomes dangerous when a sick child is not brought to a clinic, or a person is mocked or attacked.
+
+Step 2: Three questions that test a belief.
+1. What would we see if it were true?
+2. Has anybody looked, with a comparison group?
+3. What else could explain it?
+Try "Cold rain causes malaria". If it were true, people in cold countries with much rain would have most malaria. They have hardly any. What else? Rain leaves pools, and mosquitoes breed there. So people saw something real but drew the wrong line.
+
+Step 3: Correct eight beliefs. Groups take cards; each gives the reason.
+Plants respire only at night: living cells respire day and night; by day photosynthesis hides it.
+All microbes are harmful: most are not; they make yoghurt, rot leaves, live in our gut.
+The mother decides the sex: every ovum has an X; the sperm brings X (girl) or Y (boy).
+Mosquitoes pass HIV: the virus does not live on in the mosquito.
+Antibiotics cure a cold: a cold is caused by viruses.
+Albinism is a curse: the body makes little or no melanin; it is inherited and not catching.
+Blood group and genotype are the same: groups are A, B, AB, O; haemoglobin genotypes are AA, AS, SS, also AC and SC.
+Convulsion is always caused by spirits: high fever, malaria or epilepsy can cause it; go to a hospital at once.
+End of the first period.
+
+Step 4: "We have one child with sickle cell disorder, so the next three are safe." Draw Figure 1 on the board. Each parent with AS gives A or S. Each child has the chance 1 in 4 for AA, 2 in 4 for AS, 1 in 4 for SS. A person with AS is a healthy carrier; a person with SS has the disorder and needs regular care.
+Pairs toss both coins 20 times and tally. Example: AA 4, AS 11, SS 5; 5 ÷ 20 = 25%. Then look at the order: sometimes SS comes twice in a row, sometimes not in eight tosses. The coins do not remember the last toss, and neither do genes. So the chance is 1 in 4 for every child again. People who plan to marry can take a test at a good laboratory and talk with a counsellor.
+
+Step 5: Correct with respect. Bad: "That is nonsense!" Better: "Many people say so. What did you see? May I show you what happens?" Pairs practise with an aunt who puts a spoon into the mouth of a child in a fit. Say: nothing into the mouth; turn the child on the side; protect the head; go to the hospital. Say too, "I do not know, let us find out", when it is true.
+
+Board summary:
+Misconception: a wrong idea that seems to fit what we see.
+Test: 1 What would we see? 2 Was it compared? 3 What else explains it?
+Plants respire day and night.
+Most microbes are harmless or useful.
+Sperm with X: girl; with Y: boy.
+HIV does not pass by mosquitoes. Antibiotics do not act on viruses.
+Albinism: little or no melanin, inherited, not catching.
+Blood groups: A, B, AB, O. Genotypes: AA, AS, SS, AC, SC.
+AS × AS: each child AA 1/4, AS 1/2, SS 1/4, every time again.
+Correct the idea, respect the person.
+[eval]1. What is a misconception?
+2. Why does rain seem to cause malaria?
+3. Correct: "Plants respire only at night."
+4. Which gamete decides whether a child is a boy or a girl? Explain.
+5. Both parents are AS. Their first two children are SS. What is the chance that the third is SS?
+6. Write the difference between blood group and genotype with one example each.
+Answers:
+1. A wrong idea that many people hold because it seems to fit what they see.
+2. Rain leaves pools in which mosquitoes breed, and the mosquitoes carry the parasite.
+3. All living cells respire day and night; by day photosynthesis is faster and hides it.
+4. The sperm: it carries X (girl) or Y (boy), while every ovum carries X.
+5. 1 in 4 (25%), as for every child.
+6. The blood group (for example O) depends on marks on the red cells; the genotype (for example AS) names the kinds of haemoglobin.
+[conc]Read the four sentences of the beginning again. Students stand or sit; compare the numbers. Each one names one belief he or she has changed today and the evidence.
+[assi]1. Collect two beliefs about health or nature at home. Test each with the three questions.
+2. Toss two marked coins 40 times. Record AA, AS and SS and calculate the percentages. Compare with 25, 50 and 25.
+3. Father has AA, mother has AS. Which genotypes can the children have, and with what chance? Can a child be SS?
+Answers:
+2. They will be near these values but seldom exactly the same, because chance decides each toss.
+3. AA 1/2, AS 1/2. No, because the father gives only A.
+
+=== new 3 10
+cov: Introduction to Bioethics
+top: Introduction to Bioethics
+sub: Right and wrong in the study and use of life
+care: Read this first: listen to all views, also those of faith and family, and let students disagree politely. No student has to tell about an illness, a test or a family matter. If somebody reports abuse, follow the child protection rule of the school.
+[obj]1. define bioethics.
+2. explain four principles: respect, do good, do no harm, fairness.
+3. use five questions to judge a case.
+4. discuss simple cases with reasons.
+5. state rules for the treatment of animals and plants in the school laboratory.
+[mat]Case cards, a board with two ends marked "agree" and "disagree", paper; a snail or millipede in a jar with leaves (optional).
+[prev]Students know diseases, tests and vaccines, conservation and the rules of an honest report.
+[intro]Tell this: "In a class two friends weigh 40 snails for a project. In the evening one snail lies crushed. Kemi says, 'It is only a snail, write 40.' Usman says, 'Write 39 and say why, and let us make a better box.'" Ask, "Which two different questions of right and wrong are hidden here?" (Truth in science and care for a living thing.)
+[pres]Step 1: Meaning. Ethics asks what is right and wrong and why. Bioethics asks this about life: medicine, research, animals, plants and the environment. Science tells us what we can do; bioethics asks what we should do. Law, faith and custom also guide people. In class we give reasons that others can weigh.
+
+Step 2: Four principles. Write each with an example.
+Respect: people decide freely about their own body after they have understood what will be done. This is informed consent. Private results stay private.
+Do good: the work should help somebody.
+Do no harm: danger and pain are avoided or kept as small as possible.
+Fairness: poor and rich, women and men, all peoples share the benefit and the risk.
+
+Step 3: Five questions. Draw Figure 1 on the board. Who is touched by it? Do they know and agree? Whom does it help? Whom can it harm, and is there a milder way? Is it fair and honest?
+Try them on this: "A teacher wants to test the blood group of all students in front of the class." Useful, but: Did students and parents agree? Is the blade new for each? Who sees the result? Better: learn with cards, and leave real tests to a clinic.
+End of the first period.
+
+Step 4: Cases. Groups of five take one card for eight minutes and answer the five questions; then half of the class may question them.
+A. A company tests a new malaria medicine in a village. The people get a bag of rice and are told, "It is a vitamin." (No consent, they are deceived; a new drug must be explained, watched and approved by an ethics committee.)
+B. A girl learns at the clinic that a friend's test was positive. She tells two others. (Privacy is broken; harm to the friend. What can she do now?)
+C. A club wants to catch 100 butterflies and pin them for a show. (Would photographs or drawings do? Rare kinds must not be caught.)
+D. A hospital has one bed with oxygen and two patients. (Doctors judge by need and chance of help, not by money or tribe. Honest people find this hard.)
+Remind them: in some cases good people come to different answers. Bad answers are those without reasons.
+
+Step 5: Rules for our own work. The class agrees on them and writes them down.
+Look at animals alive, for a short time, and set them free where they were found. Replace animals by drawings or models, reduce the number, and make their life easier: replace, reduce, refine. Take only the plants we need. Ask people before we measure, photograph or question them. Write true results, also when they do not please us. Wash hands after handling the snail.
+
+Board summary:
+Bioethics: the study of right and wrong in dealing with life.
+Principles: respect (informed consent, privacy), do good, do no harm, fairness.
+Informed consent: a person agrees freely after understanding what will be done and what can go wrong.
+Five questions: 1 Who is touched? 2 Do they know and agree? 3 Whom does it help? 4 Whom can it harm, is there a milder way? 5 Is it fair and honest?
+Animals: replace, reduce, refine.
+Research on people needs an explanation, free consent and an ethics committee.
+[eval]1. What does bioethics study?
+2. Name the four principles.
+3. What is informed consent?
+4. Which principle is broken when a nurse talks about a patient in the market?
+5. What do replace, reduce and refine mean for work with animals?
+6. A student invents ten measurements because it rains. Whom may this harm? Give one answer.
+Answers:
+1. What is right and wrong in dealing with life: medicine, research, animals, plants and the environment.
+2. Respect, do good, do no harm, fairness.
+3. Free agreement of a person who has understood what will be done and what can go wrong.
+4. Respect (privacy).
+5. Use something else instead of animals; use fewer; cause less pain and fear.
+6. For example: people who trust the false result, classmates who work with it, or the student's own good name.
+[conc]Read the story of the snails again. Students walk to "agree" or "disagree" for the sentence "It is only a snail", and three on each side give a reason. Nobody is laughed at.
+[assi]1. Write the rules of our class for work with living things as a small poster.
+2. A shop offers a free test and says, "Sign here, do not read it." Write three questions you would ask before you sign.
+3. Judge with the five questions: "A farmer uses strong poison against rats beside the village well." Write one or two sentences for each question.
+Answers:
+2. For example: What is tested and why? What can go wrong? Who will see my result? Can I say no?
+3. People, pets and soil life are touched; neighbours were not asked; it helps his store; it can poison water and children, and traps or closed bins are milder; it is not fair to those who drink there.
+
+=== new 3 11
+cov: Applications of Biology in Society
+top: Applications of Biology in Society
+sub: How the biology of this year serves medicine, farming, industry and nature
+[obj]1. state three applications of biology in medicine, farming, industry and the care of nature.
+2. link each application with a fact learnt this year.
+3. explain one product step by step.
+4. calculate the gain from an improved crop.
+5. name jobs that need biology.
+[mat]Four stations with things or drawings: (1) empty tablet pack, plaster; (2) maize cob, cowpea with nodules; (3) bread, garri, yoghurt cup, soap powder packet; (4) seedling, bottle of clear water. Large sheets, markers.
+[prev]Students have learnt this year about cells, classification, ecology, farming, micro-organisms, diseases and conservation.
+[intro]Put bread, a plaster and a seedling on the table. "Each of these is here because somebody once asked a biological question. Which question?" Take one guess for each, for example: What makes dough rise? What makes a wound go bad? What does a seed need?
+[pres]Step 1: The map of uses. Draw Figure 1 on the board. Biology does not stay in the notebook: it is applied when knowledge is used to solve a problem. We follow four roads.
+
+Step 2: Tour of the stations. Groups spend six minutes at each and complete two columns: "What do people do?" and "Which fact of this year is behind it?"
+Medicine: vaccines (the body makes antibodies and remembers); antibiotics (some fungi stop bacteria); tests of blood and sputum (microscope, shapes of bacteria); drips that are isotonic with blood (osmosis).
+Farming: improved seeds (parents are chosen, meiosis mixes characters); rotation with legumes (nitrogen-fixing bacteria); biological control (food webs); compost (decomposers).
+Industry: bread and yoghurt (microbes); garri (fermenting and roasting make cassava safer); washing powder with enzymes that break down stains; preserved fish (osmosis); insulin made by bacteria.
+Nature: cleaning of waste water by microbes; reserves; planting of trees; tests of water.
+End of the first period.
+
+Step 3: One product in detail. Follow cassava to garri and stop at each step for the biology.
+Peel and wash: soil and germs are removed.
+Grate: cells break open, and an enzyme of the plant meets the substances that hold cyanide; they are split.
+Ferment in a sack for two to three days: bacteria make acid, the mash turns sour, and more poison is lost.
+Press: water leaves with dissolved poison.
+Sieve and roast: heat drives off the rest and the water. Dry food keeps, because microbes need water.
+A step that is cut short can make people ill. So a good factory knows its biology.
+
+Step 4: What is it worth? Two farmers plant one hectare of maize each. The old seed gives 1,500 kg, the improved seed 2,400 kg (example values).
+Gain = 2,400 - 1,500 = 900 kg. Percentage = 900 ÷ 1,500 × 100 = 60% more.
+But the improved seed costs money and must often be bought again, and old kinds may be lost. Ask who should keep the old seeds: seed banks and careful farmers. Every application has a gain, a price and a risk.
+
+Step 5: Work with biology. Students name a job for each road: nurse, doctor, laboratory scientist, pharmacist; farmer, vet, plant breeder; baker, food technologist, brewer of vinegar; forester, ranger, water inspector, teacher. Two students say which job draws them and what they must learn for it.
+
+Board summary:
+Application: knowledge used to solve a problem.
+Medicine: vaccines, antibiotics, blood tests, isotonic drips.
+Farming: improved seeds, legumes in rotation, natural enemies, compost.
+Industry: bread, yoghurt, garri, washing powder with enzymes, insulin from bacteria.
+Nature: clean water by microbes, reserves, tree planting.
+Garri: peel, grate, ferment, press, sieve, roast; each step removes poison or water.
+Percentage gain = gain ÷ old yield × 100: 900 ÷ 1,500 × 100 = 60%.
+Every application has a gain, a price and a risk.
+[eval]1. What is meant by an application of biology?
+2. State one application each in medicine, farming and industry.
+3. Which fact of this year explains (a) salted fish (b) cowpea after maize (c) a drip that is isotonic?
+4. Why is cassava fermented and roasted before it is eaten as garri?
+5. Cowpea yield rises from 600 kg to 750 kg. Find the percentage gain.
+6. Give one gain and one risk of improved seeds.
+Answers:
+1. The use of biological knowledge to solve a problem.
+2. For example: vaccines; compost or improved seeds; bread or yoghurt.
+3. (a) Osmosis draws water out of bacteria. (b) Bacteria in its nodules fix nitrogen. (c) Blood cells would burst or shrink in a solution of another strength.
+4. To remove the substances that hold cyanide; roasting also dries it, so that it keeps.
+5. 150 ÷ 600 × 100 = 25%.
+6. Gain: higher yield or resistance to disease. Risk: cost each year, or old kinds are lost.
+[conc]Each student writes on a slip the one lesson of this year that will be most useful at home, with a reason. Read ten slips aloud and place them on the four roads of Figure 1.
+[assi]1. Choose one product in your home (soap powder, tablets, pap, vegetable oil). Write five sentences on the biology behind it.
+2. Interview a person whose work needs biology. Note the work, what he or she had to learn, and one problem that biology solves there.
+3. A baker uses 5 g of yeast for 500 g of flour. How much yeast does he need for 8 kg?
+Answers:
+3. 8 kg = 8,000 g; 8,000 ÷ 500 = 16; 16 × 5 = 80 g.

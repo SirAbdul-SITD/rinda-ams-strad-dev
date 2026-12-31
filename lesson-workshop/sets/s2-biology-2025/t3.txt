@@ -1,0 +1,433 @@
+=== adapt s1-biology-2-01 1 10
+cov: Cellular Respiration
+top: Cellular Respiration
+sub: Glycolysis, the Krebs cycle, and respiration without oxygen
+[obj]1. define cellular respiration and ATP.
+2. outline glycolysis, the Krebs cycle and the electron transport chain with their places.
+3. compare aerobic and anaerobic respiration.
+4. explain oxygen debt.
+5. show that yeast gives off a gas and state uses of fermentation.
+[mat]Baker's yeast, sugar, warm water, two equal bottles, two balloons, chalk of two colours, 6 stones or bottle tops for each group; dough with and without yeast if a baker nearby can help.
+[prev]Students know glucose as a product of photosynthesis and of digestion, enzymes, and the mitochondrion.
+[intro]Hold up a matchstick and a groundnut. "Both contain energy. If I light the match, all its energy comes out in a few seconds as heat and light. If your cells did that with the groundnut, you would burn. How do cells take the energy out without a fire?" (In many small steps, each with its own enzyme.)
+[pres]Step 1: Meaning. Cellular respiration is the breakdown of food, mainly glucose, by enzymes in living cells to set energy free. Part of the energy is stored in ATP (adenosine triphosphate). A cell pays with ATP for movement, growth, active transport and nerve messages. The rest becomes heat. Breathing is something else: it only moves air.
+
+Step 2: Aerobic respiration, with oxygen.
+C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O + energy.
+Draw Figure 1 on the board. Groups lay 6 tops as the 6 carbon atoms of glucose and move them along.
+1. Glycolysis, in the cytoplasm. No oxygen is needed. One glucose (6 C) is split into two pyruvic acid (3 C each). Net gain: 2 ATP; hydrogen is taken off. Lay two threes.
+2. Link and Krebs cycle, in the matrix of the mitochondrion. Each pyruvic acid loses one CO₂ and becomes acetyl coenzyme A (2 C). This joins a 4 C acid to form citric acid (6 C). In the cycle two CO₂ leave, hydrogen is taken off, and the 4 C acid is there again for the next turn. Two turns for each glucose. Now all 6 carbon atoms have left as CO₂: 2 + 4 = 6. Students remove the tops one by one.
+3. Electron transport chain, on the inner membrane (cristae). Hydrogen is passed from carrier to carrier and at last joins oxygen: water. Most ATP is made here.
+Many school books give 38 ATP for one glucose; newer measurements about 30 to 32.
+Without oxygen steps 2 and 3 stop, for nothing takes up the hydrogen.
+End of the first period.
+
+Step 3: Anaerobic respiration, without oxygen. Glucose is broken down only partly, so only 2 ATP are gained.
+Yeast and many plant cells: C₆H₁₂O₆ → 2C₂H₅OH + 2CO₂ + energy (ethanol and carbon dioxide).
+Muscle in very hard work: glucose → lactic acid + energy. No CO₂ is given off in this step.
+Case: Aisha runs 400 m. Lungs and heart cannot bring oxygen fast enough at the end. Her leg muscles make lactic acid and tire. After the race she goes on breathing deeply for some minutes. The extra oxygen that is needed to deal with the lactic acid is the oxygen debt.
+
+Step 4: Yeast at work. Bottle A: warm water, two spoons of sugar, one spoon of yeast. Bottle B: the same without sugar. Balloon on each. After about 30 minutes A's balloon stands up; B's hardly changes. The gas is carbon dioxide; it would turn lime water milky. Ask, "Why warm and not hot water?" Heat denatures the enzymes and kills yeast.
+
+Step 5: Uses. Bread: the gas lifts the dough; baking drives off the alcohol. Ogi, yoghurt, cassava for garri: acid of bacteria. Vinegar and alcohol. Biogas from dung in a closed tank.
+Compare on the board: oxygen, place, products, ATP.
+
+Board summary:
+Respiration: breakdown of food in living cells to set energy free. ATP carries the energy.
+Aerobic: C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O + energy.
+1 Glycolysis: cytoplasm; glucose → 2 pyruvic acid; 2 ATP
+2 Krebs cycle: matrix; CO₂ and hydrogen leave
+3 Electron transport chain: cristae; hydrogen + oxygen → water; most ATP
+Anaerobic: 2 ATP
+Yeast: ethanol + CO₂. Muscle: lactic acid.
+Oxygen debt: extra oxygen needed after hard work to deal with lactic acid.
+Uses of fermentation: bread, ogi, yoghurt, garri, biogas.
+[eval]1. Where in the cell take place (a) glycolysis (b) the Krebs cycle (c) the electron transport chain?
+2. How many carbon atoms has (a) glucose (b) pyruvic acid?
+3. What is the work of oxygen in aerobic respiration?
+4. Write two differences between respiration in yeast without oxygen and in muscle without oxygen.
+5. What is oxygen debt?
+6. Aerobic respiration gives about 30 ATP, anaerobic 2 ATP from one glucose. How many times more is this?
+Answers:
+1. (a) cytoplasm (b) matrix of the mitochondrion (c) inner membrane (cristae).
+2. (a) 6 (b) 3.
+3. It takes up the hydrogen at the end of the chain, and water is formed.
+4. Yeast gives ethanol, muscle lactic acid; yeast gives carbon dioxide, muscle does not.
+5. The extra oxygen needed after hard work to deal with the lactic acid.
+6. 30 ÷ 2 = 15 times.
+[conc]Light no match, but let students complete: "A fire sets energy free all at once; a cell ...". Then six students stand as carbon atoms and leave the "mitochondrion" as CO₂.
+[assi]1. Make a table that compares aerobic and anaerobic respiration under oxygen, place, products and ATP.
+2. Two doughs rise in a warm and in a cold place. After one hour one has risen from 4 cm to 10 cm, the other from 4 cm to 6 cm. Which stood warm? Calculate the rise of each in per cent.
+3. Explain why roots in flooded soil die although there is sugar in them.
+Answers:
+2. The first: 6 ÷ 4 × 100 = 150%; the second: 2 ÷ 4 × 100 = 50%.
+3. There is little oxygen in flooded soil. Anaerobic respiration gives too little ATP, and the ethanol made is poisonous to the cells.
+
+=== adapt s2-biology-2-02 1 11
+cov: Respiratory System: Animals
+top: Respiratory System: Animals
+[prev]Students know cellular respiration and that oxygen moves by diffusion.
+[pres~]<<Step 1: The way of the air. Students touch each place they can reach:
+>>>Step 1: Organs and the way of the air. A respiratory surface is large, thin and moist. An earthworm uses its skin, an insect fine air tubes (tracheae), a fish gills, a mammal lungs. Students touch each place they can reach:
+<<Pairs count breaths for one minute at rest without forcing.
+>>>Pairs count their breaths for one minute at rest.
+
+=== adapt s2-biology-2-03 2 1
+cov: Respiratory System: Plants
+top: Respiratory System: Plants
+[prev]Students know photosynthesis, osmosis, cellular respiration and the features of a respiratory surface.
+[pres~]<<Red mangrove and white mangrove, studied in SS 1, take in air through special roots.
+>>>Mangroves on muddy coasts take in air through special roots that stand above the mud.
+
+=== adapt s2-biology-1-10 2 5
+cov: Transport System
+top: Transport System: Plants
+sub: Water, transpiration and translocation
+[prev]Students know osmosis and active transport and that a dicotyledon has its vascular bundles in a ring.
+
+=== adapt s2-biology-2-05 2 6
+cov: Excretory System | Homeostasis Organs
+top: Excretory System: the Kidney
+sub: The mammalian kidney and how urine is formed
+[prev]Students know from SS 1 what excretion is and the excretory organs of some animals, and from this term the blood and its vessels.
+
+=== adapt s3-biology-1-03 2 7
+cov: Endocrine System: Animals
+top: Endocrine System: Animals
+sub: Glands, hormones and their effects
+care: Read this first: a student or a relative may have diabetes, goitre or another hormone illness. Use no names and allow no mockery. The lesson explains the illness; tests and medicines belong to a clinic.
+[obj]1. define hormone, endocrine gland and target organ.
+2. locate six endocrine glands and state the work of their hormones.
+3. explain with a feedback loop how the body keeps blood sugar steady.
+4. describe effects of too little or too much of a hormone.
+5. compare hormones with nerves.
+[mat]Outline of a person on the board, name cards of glands and hormones, whistle, sealed envelope with the word "grow", graph paper.
+[prev]Students know that blood carries hormones, and the first and second coiled tubule of the kidney.
+[intro]Blow the whistle: everyone lifts a hand at once. Then pass the sealed envelope from hand to hand through all rows; only Tola may open it. "Two ways to send a message. Which was fast? Which went to everybody but was understood by one?" The whistle is like a nerve, the envelope like a hormone.
+[pres]Step 1: Meaning. A hormone is a chemical messenger from an endocrine gland. The gland has no duct; the hormone goes straight into the blood, reaches all organs, but only its target organ can "open the envelope". Glands with a duct, such as salivary and sweat glands, are exocrine. The pancreas is both.
+Hormones help in homeostasis: keeping conditions inside the body nearly constant.
+
+Step 2: The glands. Draw Figure 1 on the board. Students fix the cards.
+Pituitary, under the brain: growth hormone; ADH, which makes the kidney take back more water; hormones that direct other glands. So it is called the master gland.
+Thyroid, in the neck: thyroxine; speed of metabolism, growth; needs iodine.
+Adrenals, on the kidneys: adrenaline; prepares for fight or flight: heart and breathing faster, more sugar in the blood, less blood to the gut.
+Pancreas (islets of Langerhans): insulin and glucagon.
+Ovaries: oestrogen, progesterone. Testes: testosterone; they bring the changes of puberty and control reproduction.
+
+Step 3: Too little and too much.
+Growth hormone in a child: too little, very short; too much, very tall.
+Thyroxine: too little in a baby, body and mind grow slowly; in an adult tiredness, feeling cold; too much, loss of weight, restless, fast pulse. Without iodine the gland swells (goitre); iodised salt prevents it.
+ADH: too little, litres of thin urine (diabetes insipidus).
+A clinic can treat most of these conditions.
+End of the first period.
+
+Step 4: Feedback. Draw Figure 2 on the board. After a plate of eba blood glucose rises above the normal level of about 70 to 100 mg in 100 ml. The islets give out insulin; cells take in glucose, the liver stores it as glycogen; the level falls, and insulin falls too. Before the next meal, or after a long walk, it drops; glucagon lets the liver change glycogen back to glucose. The result switches off its own cause: negative feedback, like a tank with a float.
+In diabetes mellitus the body makes too little insulin or its cells do not answer well. Signs: great thirst, much urine, glucose in the urine, tiredness, loss of weight. It is not catching. Injections or tablets, suitable food and movement keep people well.
+
+Step 5: Read a curve. Two people drink the same amount of glucose. mg in 100 ml after 0, 1, 2, 3 hours: Hauwa 80, 130, 105, 82; Pius 150, 260, 230, 190. Pairs plot both lines. Rise in the first hour: 130 - 80 = 50; 260 - 150 = 110. Who should see a doctor, and which hormone acts badly? (Pius; insulin.)
+
+Step 6: Nerves and hormones. Nerves: electrical, very fast, short, to one place. Hormones: chemical, by the blood, slower, longer, often to many organs.
+
+Board summary:
+Hormone: chemical messenger from a ductless gland, carried by the blood to a target organ.
+Pituitary: growth hormone, ADH, directs other glands
+Thyroid: thyroxine; metabolism, growth
+Adrenals: adrenaline; fight or flight
+Pancreas: insulin, glucagon; blood sugar
+Ovaries: oestrogen, progesterone. Testes: testosterone
+Sugar high → insulin → glycogen stored → sugar falls.
+Sugar low → glucagon → glycogen to glucose → sugar rises.
+Negative feedback: the result stops its own cause.
+Diabetes mellitus: too little insulin, or cells do not answer.
+[eval]1. What is the difference between an endocrine and an exocrine gland? Give one example of each.
+2. Which gland makes (a) ADH (b) thyroxine (c) testosterone?
+3. Why does a goitre develop, and how is it prevented?
+4. State three effects of adrenaline.
+5. What does insulin do to blood sugar, and how?
+6. Give two differences between nervous and hormonal messages.
+Answers:
+1. Endocrine: no duct, hormone into the blood, e.g. thyroid. Exocrine: with a duct, e.g. salivary or sweat gland.
+2. (a) pituitary (b) thyroid (c) testes.
+3. The thyroid lacks iodine for thyroxine and swells; iodised salt or sea fish prevents it.
+4. Any three: faster heart, faster breathing, more sugar in the blood, more blood to muscles, less to the gut.
+5. It lowers it: cells take in glucose, and the liver stores it as glycogen.
+6. Any two: electrical, chemical; fast, slower; short, longer; one place, many organs.
+[conc]Pass the envelope once more. Each student who holds it names a gland and its hormone. The last one opens it and says why nobody else did.
+[assi]1. Draw the outline of a body with six glands and one hormone for each.
+2. Plot the values of Hauwa and Pius. After how many hours is Hauwa nearly back at her first value?
+3. Explain why a footballer's mouth is dry and his heart fast before the whistle blows.
+4. Insulin is a protein. Why is it injected and not swallowed?
+Answers:
+2. After 3 hours (82 against 80).
+3. Adrenaline makes the heart faster and sends less blood to the gut and its glands, so less saliva flows.
+4. Pepsin and trypsin would digest it in the gut.
+
+=== adapt s3-biology-1-04 2 8
+cov: Plant Hormones
+top: Plant Hormones
+sub: Kinds, effects and uses
+[obj]1. name five groups of plant hormones with one effect of each.
+2. explain how a shoot bends to light and a root grows down.
+3. interpret experiments with the shoot tip.
+4. describe uses in nursery, field and store.
+5. explain why calcium carbide must not touch food.
+[mat]Two pots with bean or guinea corn seedlings, one kept five days in a carton with a window at one side; two similar basil (scent leaf) or pepper plants, one with the top bud pinched off two weeks before; a ripe and a green mango or plantain.
+[prev]Students know animal hormones as chemical messengers.
+[intro]Set the two scent leaf plants side by side: one tall and thin, one short and bushy. "Twins from one packet. Two weeks ago I took one centimetre from the top of this one, nothing else. Why did it grow six side branches?" Keep the question until Step 4.
+[pres]Step 1: Meaning. A plant has no nerves and no blood. Hormones, also called growth substances, are made in tips, young leaves, seeds and fruits. Very small amounts move through the tissues and change growth, slowly, in hours to weeks.
+
+Step 2: Five groups.
+Auxins: from the tips; make cells longer; hold back side buds; start roots on cuttings.
+Gibberellins: long stems; wake sleeping seeds; larger fruits.
+Cytokinins: cell division; keep leaves young.
+Ethylene (ethene), a gas: ripens fruits, loosens old leaves.
+Abscisic acid: keeps seeds and buds asleep; closes stomata in drought.
+
+Step 3: Bending. Show the pot from the carton: the shoots lean to the window. Auxin collects on the shaded side; there the cells grow longer, so the shoot bends to the light (positive phototropism). In a root laid flat, auxin collects on the lower side; in roots much auxin slows growth, the upper side grows faster, and the root bends down (positive geotropism). Ask how each helps the plant: light for leaves, water for roots.
+Then draw Figure 1 on the board: light from the right, four seedlings. Students explain. A, whole, bends. B, tip cut off, hardly grows and does not bend: the source of auxin is gone. C, cap on the tip, grows straight: the tip did not see the light. D, ring round the lower part, bends: that part need not see it. Conclusion: the tip senses, the part below bends.
+End of the first period.
+
+Step 4: Top bud and side buds. Auxin from the top bud holds back the side buds: apical dominance. When the top is pinched off, side buds grow. So we pinch pepper, trim hedges and cut the tops of young cocoa and tea. This answers the question of the scent leaf.
+
+Step 5: In nursery, field and store.
+Cuttings of hibiscus or orange root faster when dipped in auxin powder.
+2,4-D, an artificial auxin, makes broad-leaved weeds grow themselves to death; maize and rice, which are grasses, suffer little. Only trained adults spray it.
+Gibberellin helps sleeping seeds to germinate; brewers use it for malt.
+Ripening: a ripe fruit gives off ethylene. Lay the green mango with the ripe one in a paper bag and the other green fruit alone; compare after four days. In a store ripe fruits are taken out, or they ripen all.
+Calcium carbide is used by some traders. It gives off acetylene, which acts like ethylene, but it may carry arsenic and phosphorus compounds and it burns skin and eyes. It is forbidden for food. Buy fruit from people you know, and wash it.
+
+Step 6: Compare with animals. Alike: chemical, tiny amounts, act away from their place. Different: no glands, no blood; one hormone has many effects, mostly on growth. Wash hands after work with soil.
+
+Board summary:
+Plant hormones: substances made in small amounts that control growth.
+Auxin: longer cells, bending, apical dominance, roots on cuttings
+Gibberellin: long stems, wakes seeds
+Cytokinin: cell division
+Ethylene: gas, ripens fruits
+Abscisic acid: sleep of seeds and buds, closes stomata
+Shoot: auxin on the shaded side → bends to light. Root: auxin below slows growth → bends down.
+The tip senses the light, the part below bends.
+Uses: cuttings, weed killer, pinching, malt, ripening.
+Never calcium carbide on food.
+[eval]1. Which hormone (a) ripens fruit (b) keeps seeds asleep (c) causes cell division?
+2. On which side of a bending shoot is most auxin, and what does it do there?
+3. What do seedlings C and D of Figure 1 prove together?
+4. Why does a pepper plant become bushy after its top is pinched off?
+5. State two uses of plant hormones in farming.
+6. Give two reasons against calcium carbide on fruit.
+Answers:
+1. (a) ethylene (b) abscisic acid (c) cytokinin.
+2. On the shaded side; it makes the cells there longer.
+3. The tip senses the light (C); the lower part bends without seeing it (D).
+4. The auxin of the top bud is gone, so side buds are no longer held back.
+5. Any two: rooting of cuttings, weed control, waking seeds, ripening, fruit set.
+6. Any two: may contain arsenic and phosphorus compounds; burns skin and eyes; forbidden for food.
+[conc]Turn the pot of leaning seedlings by half a circle and set it back at the window. Students draw how it will look in three days and hang the drawings beside it.
+[assi]1. Copy the table of five hormones and add where each is made or used.
+2. Watch the fruits in the two bags for a week and write a report with a result and a conclusion.
+3. Yam tubers of a farmer sprout too early in the store. Which hormone do they have too little of? Why should no ripe fruit be kept beside them?
+Answers:
+3. Abscisic acid is falling. Ripe fruit gives off ethylene, which can disturb the store and spoil other fruits near it; yams need a cool, airy place.
+
+=== adapt s3-biology-1-06 2 9
+cov: Nervous Systems
+top: Nervous System
+sub: Neurones, the brain, the spinal cord and the reflex
+care: Read this first: epilepsy, stroke and drug problems may be known in a family. Speak with respect, name nobody and correct the belief that epilepsy is a curse or catching. Do not test reflexes by hitting; use the blinking and ruler tests only.
+[obj]1. outline the divisions of the nervous system.
+2. compare sensory, relay and motor neurones.
+3. trace a reflex arc.
+4. state the work of four parts of the brain.
+5. measure reaction time with a falling ruler.
+6. state ways to protect the brain.
+[mat]30 cm ruler for each pair, long string as an axon, activity cards, table of square roots or a calculator, torch or a hand to shade the eyes.
+[prev]Students know hormones as slow messengers and the skull and backbone in outline.
+[intro]Let pairs look at each other's pupils. One closes both eyes under the hands for ten seconds and opens them towards the window. The partner sees the black pupil shrink. "Did you order it to do so? Can you forbid it?" No. "Something in you decided faster than you."
+[pres]Step 1: The system. Central nervous system (CNS): brain and spinal cord. Peripheral system: nerves to all parts, 12 pairs from the brain, 31 pairs from the cord. One part obeys our will (muscles); the autonomic part works heart, gut and glands without it: sympathetic nerves prepare for action, parasympathetic nerves for rest.
+
+Step 2: Neurones. Draw Figure 1 on the board. A neurone is a nerve cell: cell body with nucleus, dendrites that receive, a long axon that sends on. A fatty myelin sheath makes many axons fast.
+Sensory neurone: receptor to CNS. Relay neurone: inside the CNS. Motor neurone: CNS to a muscle or gland (effector).
+The message is an electrical impulse, up to about 100 metres in a second. Between two neurones lies a gap, the synapse. A chemical, the transmitter, is set free, crosses the gap and starts a new impulse. It passes one way only.
+
+Step 3: Reflex. A reflex is a quick, automatic response that is not learnt. Draw Figure 2 on the board.
+receptor in the skin → sensory neurone → relay neurone in the spinal cord → motor neurone → biceps muscle.
+The hand leaves the hot pot before the brain feels pain, because the way through the cord is short. Other reflexes: blinking, narrow pupils, sneezing. A conditioned reflex is learnt by repetition: the mouth waters when a spoon rattles in the kitchen.
+End of the first period.
+
+Step 4: The brain. Draw Figure 3 on the board.
+Cerebrum: thinking, memory, speech, will, senses; the left half controls the right side of the body.
+Cerebellum: balance and smooth movement.
+Medulla oblongata: heartbeat, breathing, swallowing.
+Hypothalamus: temperature, hunger, thirst; leads the pituitary gland.
+Read cards; students call the part: balancing a tray on the head (cerebellum), learning a poem (cerebrum), breathing in sleep (medulla), shivering (hypothalamus).
+
+Step 5: Reaction time. A holds a ruler at the top, B's open fingers are at 0 cm. A lets go without warning, B catches. d is the distance in metres.
+Time t = √(2d ÷ 10). For d = 0.18 m: 2 × 0.18 ÷ 10 = 0.036; √0.036 = about 0.19 s.
+Five trials, mean distance. Catching is a voluntary action: the brain decides, so it takes longer than a reflex. A motorcycle at 15 m per second goes 15 × 0.19 = about 2.9 m in this time.
+
+Step 6: Care. Wear a helmet and a seat belt, sleep enough. Alcohol slows impulses, abused drugs disturb memory and mood and make dependent. Epilepsy is an illness, not a curse and not catching: protect the head, put nothing into the mouth, turn the person on the side afterwards. If a fit lasts more than five minutes or it is the first, get medical help at once.
+
+Board summary:
+CNS: brain and spinal cord. Peripheral: 12 + 31 pairs of nerves.
+Sensory neurone: receptor → CNS. Relay: inside the CNS. Motor: CNS → effector.
+Synapse: gap crossed by a chemical transmitter, one way.
+Reflex arc: receptor → sensory → relay → motor → effector; fast, not learnt.
+Cerebrum: thought, memory, will. Cerebellum: balance. Medulla: breathing, heartbeat. Hypothalamus: temperature, hunger, thirst.
+Reaction time: t = √(2d ÷ 10).
+Protect the brain: helmet, belt, sleep, no drugs.
+[eval]1. Name the two parts of the central nervous system.
+2. Which neurone carries messages (a) to the CNS (b) from the CNS?
+3. How does an impulse pass a synapse?
+4. Arrange: effector, relay neurone, receptor, motor neurone, sensory neurone.
+5. Which part of the brain is damaged if a person thinks clearly but cannot walk straight?
+6. A ruler falls 0.20 m. Find the reaction time.
+Answers:
+1. Brain and spinal cord.
+2. (a) sensory (b) motor.
+3. A transmitter is set free, crosses the gap by diffusion and starts an impulse in the next neurone.
+4. Receptor, sensory neurone, relay neurone, motor neurone, effector.
+5. The cerebellum.
+6. 2 × 0.20 ÷ 10 = 0.04; √0.04 = 0.2 s.
+[conc]Repeat the pupil test. This time the partner speaks the reflex arc while it happens: light, receptor in the eye, sensory neurone, brain, motor neurone, muscle of the iris.
+[assi]1. Draw a reflex arc for a bare foot on a thorn and name each part.
+2. Measure five falls of the ruler for two people at home and compare the means.
+3. Musa says, "I drive better after a little gin; I feel so awake." Answer with the words impulse, brain and reaction time.
+Answers:
+1. Receptor in the skin of the foot, sensory neurone, relay neurone in the spinal cord, motor neurone, muscle that lifts the leg.
+3. Alcohol slows impulses and the work of the brain, so the reaction time is longer; he only feels better because judgement is weakened too.
+
+=== adapt s1-biology-2-05 2 10
+cov: Supporting Systems: Animals
+top: Supporting System: Animals
+sub: Types of skeleton, bones, joints and muscles
+[obj]1. describe three types of skeleton with examples.
+2. name the parts and bones of the human skeleton.
+3. compare the groups of vertebrae.
+4. describe four movable joints.
+5. explain how two muscles work a joint.
+[mat]Balloon filled with water, crab or snail shell, washed bones of goat or fowl (vertebra, thigh bone), two strips of carton, a pin and two strings for a model of the arm.
+[prev]Students know blood, nerves and how a motor neurone reaches a muscle.
+[intro]Ask two students to stand up from a chair without leaning forward and without using the hands. It hardly works. "Your muscles are strong enough. What is missing?" The weight must come over the feet: bones are levers, and levers need the right position.
+[pres]Step 1: Three kinds of skeleton. A skeleton gives support, shape and protection and lets muscles pull on something.
+Hydrostatic: fluid under pressure; earthworm, sea anemone. Press the water balloon.
+Exoskeleton: outside, of chitin; insects, crabs, spiders. Light and strong, but it cannot grow and must be shed.
+Endoskeleton: inside, of cartilage and bone; vertebrates. It lives, grows and heals.
+Bone has living cells between fibres of protein and salts of calcium; protein makes it tough, calcium hard. Red marrow makes blood cells.
+
+Step 2: Human skeleton. Draw Figure 1 or show it, students feel each bone. 206 bones.
+Axial skeleton (80): skull, vertebral column, 12 pairs of ribs, sternum.
+Appendicular skeleton (126): girdles and limbs. Pectoral girdle: scapula, clavicle. Arm: humerus, radius, ulna, 8 carpals, 5 metacarpals, 14 phalanges. Pelvic girdle: ilium, ischium, pubis. Leg: femur, patella, tibia, fibula, 7 tarsals, 5 metatarsals, 14 phalanges.
+Count one arm from humerus to fingers: 1 + 2 + 8 + 5 + 14 = 30.
+
+Step 3: Vertebrae. Draw Figure 2 on the board and compare it with the real one: centrum, neural canal for the spinal cord, neural spine, transverse processes.
+Cervical 7: small, holes for vessels; atlas (nodding) and axis (turning). Thoracic 12: long spine, carry ribs. Lumbar 5: large, carry most weight. Sacral 5: fused, joined to the pelvis. Caudal 4: small, usually fused. Together 33. Discs of cartilage between them soften shocks.
+End of the first period.
+
+Step 4: Joints. A joint is a place where bones meet. Fixed: skull. Movable:
+Ball and socket: all directions; shoulder, hip.
+Hinge: one plane; elbow, knee.
+Pivot: turning; atlas on axis.
+Gliding: small sliding; wrist, ankle.
+Groups find each in a dance step, a football kick or drumming. In a synovial joint, cartilage covers the bone ends, fluid reduces rubbing, ligaments hold bone to bone.
+
+Step 5: Muscles. A muscle can pull but not push. So two work against each other (antagonistic). Draw Figure 3 on the board and use the carton arm. Bend: biceps (flexor) contracts, triceps relaxes. Straighten: triceps (extensor) contracts, biceps relaxes. Tendons fix muscle to bone. The biceps is fixed close to the elbow: a small shortening moves the hand far, but the muscle needs much force.
+Care: lift with bent knees and a straight back, carry bags on both shoulders, eat calcium and protein, move daily. A broken bone is held still and taken to a hospital. Wash hands after touching bones.
+
+Board summary:
+Skeletons: hydrostatic (earthworm), exoskeleton (insect), endoskeleton (vertebrates).
+Bone: living cells, protein fibres, calcium salts.
+206 bones: axial 80 (skull, vertebral column, ribs, sternum), appendicular 126 (girdles, limbs).
+Vertebrae: cervical 7, thoracic 12, lumbar 5, sacral 5, caudal 4 = 33.
+Joints: ball and socket (hip), hinge (knee), pivot (neck), gliding (wrist), fixed (skull).
+Ligament: bone to bone. Tendon: muscle to bone. Synovial fluid: less rubbing.
+Antagonistic muscles: biceps bends, triceps straightens the arm.
+[eval]1. State one advantage and one disadvantage of an exoskeleton.
+2. Name the bones of the upper arm, the lower arm and the thigh.
+3. Which vertebrae (a) carry ribs (b) carry most weight?
+4. Name the type of joint used when you (a) swing the arm in a circle (b) kick a ball with the knee (c) shake the head for no.
+5. Why does every joint need at least two muscles?
+6. What is the work of (a) synovial fluid (b) a ligament?
+Answers:
+1. Advantage: light, strong, protects all round. Disadvantage: does not grow, must be shed.
+2. Humerus; radius and ulna; femur.
+3. (a) thoracic (b) lumbar.
+4. (a) ball and socket (b) hinge (c) pivot.
+5. A muscle can only pull; the second pulls the bone back.
+6. (a) lessens rubbing in the joint (b) holds bone to bone.
+[conc]Stand up from the chair again, now leaning forward. Students name three joints and one pair of muscles that worked.
+[assi]1. Build the model arm from carton and string and mark biceps and triceps.
+2. Draw a lumbar and a cervical vertebra side by side from the text or a bone and give two differences.
+3. How many carpals and tarsals has a person altogether?
+4. A student carries a bag of 9 kg on one shoulder every day. Explain what this may do to the vertebral column and give two better ways.
+Answers:
+3. 2 × 8 + 2 × 7 = 30.
+4. The column bends to one side and its muscles pull unevenly, so the back hurts. Use both shoulders; carry less.
+
+=== adapt s2-biology-1-06 2 11
+cov: Homeostasis Organs | Excretory System
+top: Homeostasis: the Liver and Kidney Health
+sub: Work of the liver, urine as a health check, diseases and their prevention
+care: Read this first: relatives of students may have hepatitis, kidney failure or an alcohol problem. Use no names. Hepatitis B does not pass by eating or sitting together. Yellow eyes, swollen feet or blood in urine need a clinic, not a class diagnosis.
+[obj]1. define homeostasis and name five organs that serve it.
+2. describe the blood supply of the liver.
+3. state seven functions of the liver.
+4. explain what sugar, protein or blood in urine may mean.
+5. state how liver and kidneys are damaged and protected.
+[mat]Chart of Figure 1, three cards marked glucose, amino acid and alcohol, three cups of coloured water marked X, Y, Z, a bucket with a hole and a jug.
+[prev]Students know how the kidney forms urine and how insulin and glucagon control blood sugar.
+[intro]Let one student pour water into the bucket with the hole while another tries to keep the water at the chalk mark, now faster, now slower. "The level hardly moves, yet water runs in and out all the time. Your blood is like this. Who stands at the jug?" (Organs of homeostasis.)
+[pres]Step 1: Homeostasis. It is the keeping of conditions inside the body nearly constant: water, salts, sugar, temperature, waste. Kidneys: water, salts, urea. Liver: sugar, amino acids, poisons. Pancreas: insulin and glucagon. Lungs: carbon dioxide. Skin: heat, by sweat and by wide or narrow blood vessels.
+
+Step 2: The liver. It is the largest organ inside the body, dark red, under the diaphragm, more to the right. Draw Figure 1 on the board. The hepatic artery brings oxygen; the hepatic portal vein brings food from the gut; the hepatic vein leads to the heart. So everything we swallow and absorb into the blood passes the liver first. Bile leaves by the bile duct; the gall bladder stores it.
+
+Step 3: Seven functions. Move the three cards through the figure.
+1. Stores extra glucose as glycogen and gives it back.
+2. Takes the nitrogen part from extra amino acids (deamination) and makes urea, which the kidneys remove.
+3. Makes harmful substances such as alcohol harmless (detoxication).
+4. Makes bile.
+5. Makes proteins of the plasma, for example for clotting.
+6. Breaks down old red blood cells.
+7. Stores iron and vitamins A, D and B₁₂.
+The work also gives heat.
+End of the first period.
+
+Step 4: Urine tells. Show the cups. "Play samples, only coloured water. The laboratory reports: X nothing unusual; Y glucose; Z protein." Healthy tubules take all glucose back, so Y may mean diabetes. Protein is too large for the filter, so Z may mean a damaged glomerulus. Blood may mean an infection, a stone or bilharzia. One test alone is not proof; it is repeated.
+
+Step 5: Damage and protection.
+Hepatitis: inflamed liver, often from viruses. A and E come with dirty water and food; B and C with blood, B also by sex and from mother to baby at birth. There is a vaccine against B. Signs: yellow eyes, dark urine, tiredness; some people have none.
+Cirrhosis: scars after years of alcohol or hepatitis.
+Kidney failure: face and feet swell, urea collects. Causes: untreated high blood pressure and diabetes, misuse of pain tablets, unknown mixtures, creams with mercury.
+Dialysis cleans the blood through a thin membrane: urea and extra salts diffuse into a fluid, cells and proteins stay. A transplant gives a healthy kidney.
+Protection: vaccine, clean water, own blade, no alcohol abuse, right dose of medicines, little salt, enough water, blood pressure and sugar checked.
+Example: a pain tablet has 500 mg; the paper allows an adult at most 4,000 mg in a day: 4,000 ÷ 500 = 8 tablets. Two brands with the same substance are added together, and children need less. Ask a pharmacist.
+
+Board summary:
+Homeostasis: conditions inside the body stay nearly constant.
+Organs: kidneys, liver, pancreas, lungs, skin.
+Liver: hepatic artery (oxygen), hepatic portal vein (food), hepatic vein (away).
+Functions: glycogen, urea, detoxication, bile, plasma proteins, old red cells, stores iron and vitamins.
+Urine: glucose (diabetes?), protein (filter damaged?), blood (infection, stone, bilharzia?).
+Hepatitis B: blood, sex, birth; vaccine. Hepatitis A and E: dirty water and food.
+Kidney failure: high blood pressure, diabetes, misuse of tablets, mercury creams.
+Dialysis: diffusion through a thin membrane.
+[eval]1. Define homeostasis.
+2. Which vessel brings digested food to the liver?
+3. State four functions of the liver.
+4. Why is there no protein in the urine of a healthy person?
+5. How can hepatitis B be prevented? Give two ways.
+6. By which process does urea leave the blood in dialysis?
+Answers:
+1. The keeping of conditions inside the body nearly constant.
+2. The hepatic portal vein.
+3. Any four of the seven functions on the board.
+4. Protein molecules are too large to pass the filter of the glomerulus.
+5. Any two: vaccine, no shared blades or needles, tested blood, safe behaviour in sexual life, vaccine for the newborn baby.
+6. Diffusion.
+[conc]Play the bucket again. The class calls which organ acts: too much sugar (pancreas, liver), too much water (kidneys), too hot (skin).
+[assi]1. Draw the liver with its vessels and show the direction of the blood.
+2. Make a table of five organs of homeostasis: what each keeps constant and how.
+3. A patient passes urine with glucose 0.5 g in 100 g and drinks 5 litres a day. Which illness should be tested for, and why is he so thirsty?
+4. Why can a person live with one kidney, but not without a liver?
+Answers:
+3. Diabetes mellitus. Glucose in the urine takes much water with it, so the body lacks water.
+4. One healthy kidney can do the work of both; the liver is a single organ, and nothing else can do its many tasks.

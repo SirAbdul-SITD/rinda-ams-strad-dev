@@ -1,0 +1,42 @@
+# Basic Science and Technology, Primary 5: school year for the curriculum of 2025 (p5-basic-science-2025)
+33 lessons of 40 minutes for the 27 official topics. s = p5-basic-science, t = p5-basic-technology.
+## Term 1: our environment and our bones
+1. Changes in the environment (keep s 1-01)
+2. Erosion (keep s 1-02)
+3. Flooding (keep s 1-03)
+4. Air pollution (adapt s 1-09: now only air, with the dust test)
+5. Water pollution (new)
+6. Soil pollution (new)
+7. Noise pollution (new)
+8. Kinds of waste; the burying test (keep s 1-05)
+9. What to do with waste (keep s 1-06)
+10. The skeleton (keep s 2-01)
+11. Healthy bones (keep s 2-02)
+## Term 2: joints, plants, acids, electricity, magnets
+1. Joints (keep s 2-03)
+2. The parts of a plant and their work (new)
+3. The flower (keep s 2-05)
+4. Pollination (keep s 2-06)
+5. From flower to fruit and seed (keep s 2-07)
+6. Acids and bases at home (keep s 3-04)
+7. The zobo test; uses of acids and bases (adapt s 3-05)
+8. A simple circuit (keep s 3-08)
+9. Circuit signs; two bulbs (adapt t 3-08)
+10. Magnetism (adapt t 3-09, with like and unlike poles)
+11. Drawing instruments: names, uses, care (adapt t 1-07)
+## Term 3: drawing, levers, the car, drones
+1. Lines, right angles, parallel lines, circles (adapt t 1-09, joined with t 1-10)
+2. Three classes of levers (new)
+3. The place of the driver (keep t 2-02)
+4. Under the bonnet (keep t 2-03)
+5. What a drone is; kinds, products, remote control (new; joins two topics)
+6. Outside and inside parts; paper model (new)
+7. How a drone stays in the air (new)
+8. Drone technology: sensors and finding the way (new)
+9. Benefits of drones (new)
+10. Checks before a flight and maintenance (new; joins two topics)
+11. Safety and privacy (new)
+## Why this order
+The four kinds of pollution before waste, so that the class knows why waste matters; bones before joints; the whole plant before the flower; a circuit before the circuit with two bulbs; drawing before the paper model; parts of a drone before its forces, sensors, uses and checks. All drone lessons use a paper model only. An adult needs permission for a real drone.
+## Old lessons left out (they stay in the old sets)
+s: 1-04, 1-07, 1-08, 1-10, 2-04, 2-08 to 2-10, 3-01 to 3-03 (rocks are in Primary 4 now), 3-06, 3-07, 3-09, 3-10. t: 1-01 to 1-06, 1-08, 1-10 (partly used), 2-01, 2-04 to 2-10, 3-01 to 3-07, 3-10.

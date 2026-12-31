@@ -1,0 +1,249 @@
+=== new 1 1
+cov: Basic Laboratory Techniques
+top: Basic Laboratory Techniques
+sub: Measuring, collecting, dissecting, preserving and drawing
+[obj]1. measure length, volume and mass and give the mean of three readings.
+2. collect plants and small animals without harming the place.
+3. dissect a soaked bean seed and name its parts.
+4. preserve a plant in a press and write its label.
+5. make a drawing of a specimen by the rules.
+[mat]Soaked bean seeds (since yesterday), dry beans, ruler, measuring cylinder or a bottle with a scale made with a syringe, water, needle or thorn, hand lens, two boards or heavy books, old newspapers, string, paper, pencil; blade only for the teacher.
+[prev]Students know laboratory safety, the common tools of the biologist and their care from SS 1.
+[intro]Send three students to the same table with a ruler and let each whisper its length to you. Write the three numbers. They differ by some millimetres. "One table, three lengths. Who made a mistake?" Perhaps nobody. "A technique is a way of working that makes our results come close to the truth. Today we train five."
+[pres]Step 1: Measuring. Choose the tool: ruler for a leaf, measuring cylinder for a liquid, balance for mass. Eye level with the mark; read the lower edge of the curved water surface; begin at zero, not at the end of a worn ruler. Take three readings and the mean. Leaf length 11.8, 12.1 and 12.1 cm: 36.0 ÷ 3 = 12.0 cm.
+Volume of a thing without regular shape: water stands at 50 cm³; ten dry beans go in; it rises to 54 cm³. One bean: (54 - 50) ÷ 10 = 0.4 cm³. Groups repeat it.
+
+Step 2: Collecting. Rules: ask the owner; take one plant of a kind and only where there are many; leave rare ones; never touch unknown caterpillars, snakes or scorpions. Turn stones over and lay them back. Note at once: date, place, habitat, collector. A specimen without a label is worth little. Animals go back after the lesson.
+
+Step 3: Dissecting. To dissect is to open a specimen in order to see its parts. Rule: outside first, then layer by layer, with as little cutting as possible. Draw Figure 1 on the board. Each pair has a soaked bean.
+1. Look at the outside: scar (hilum) and the tiny hole beside it (micropyle). Press gently; a drop comes out of the hole.
+2. Peel off the seed coat (testa) with the finger nail.
+3. Open the two seed leaves (cotyledons) like a book.
+4. Find with the lens the young root (radicle) and the young shoot (plumule).
+Lay the parts on paper in the same order and write the names. We dissect plants; for animals we use drawings and models, so no animal has to die for a lesson.
+End of the first period.
+
+Step 4: Preserving. Dead things rot because microbes and enzymes work in them. Take away water, add a substance that stops microbes, or cool.
+Plants: spread one leafy twig flat between newspapers, boards on both sides, tie firmly, a stone on top; change the paper every day until dry, about one week. Glue it on card. Label: name, family, place, habitat, date, collector. A collection of dried plants is a herbarium.
+Hard insects found dead: dry them in the shade in a box with a mothball.
+Soft specimens: jar with 70% alcohol, for example 70 cm³ of pure alcohol made up to 100 cm³ with water. It burns easily, so the teacher does it, far from flames.
+
+Step 5: Drawing. Draw the opened bean: sharp pencil, clean single lines, no shading, large, true proportions; ruled label lines that do not cross; title; magnification.
+Example: bean 1.5 cm, drawing 9 cm: 9 ÷ 1.5 = × 6. Partners check each other's work with this list. Wash hands and tools.
+
+Board summary:
+Measuring: right tool, eye level, zero, three readings, mean.
+Volume by displacement: (new level - old level) ÷ number.
+Collecting: ask, take little, label at once, set animals free.
+Dissecting: outside first, layer by layer. Bean: testa, hilum, micropyle, cotyledons, radicle, plumule.
+Preserving stops microbes: drying (press, herbarium), 70% alcohol, cooling.
+Label: name, place, habitat, date, collector.
+Drawing: clean lines, no shading, ruled labels, title, magnification = drawing ÷ real length.
+[eval]1. Why do we take three readings and not one?
+2. Water rises from 30 to 36 cm³ when 12 seeds are added. Find the volume of one seed.
+3. Name four parts of a bean seed.
+4. State five facts that belong on the label of a specimen.
+5. How does a press preserve a leaf?
+6. A leaf of 8 cm is drawn 12 cm long. Find the magnification.
+Answers:
+1. Every reading has a small error; the mean is nearer to the truth, and a gross mistake is noticed.
+2. 6 ÷ 12 = 0.5 cm³.
+3. Any four: testa, hilum, micropyle, cotyledon, radicle, plumule.
+4. Name, place, habitat, date, collector.
+5. The paper takes the water away, and microbes cannot live without water.
+6. 12 ÷ 8 = × 1.5.
+[conc]Measure the table of the beginning again, three times with care, and calculate the mean. Compare the spread of the readings with that of the first round. Then check the string of each press together.
+[assi]1. Press three leaves of different trees and make a label for each.
+2. Open a soaked groundnut in the same way and draw what you see with title and magnification.
+3. A jar label says: "Beetle, Monday." Write what is missing and why it matters.
+Answers:
+2. Two cotyledons with radicle and plumule between them at one end, as in the bean.
+3. Name of the kind, place, habitat, full date and collector. Without them nobody can find the kind again or compare.
+
+=== new 1 2
+cov: Microscopy and Staining Techniques
+top: Microscopy and Staining Techniques
+sub: Parts and care of the light microscope, slides and stains
+[obj]1. label the parts of a light microscope and state their functions.
+2. focus a specimen in the right order.
+3. prepare a wet mount and stain it.
+4. choose a stain for starch, nuclei and wood.
+5. calculate total magnification and the size of a cell.
+[mat]Light microscope if there is one; else Figure 1, a hand lens, a clear plastic sheet with a drop of water as a lens. Slides and cover slips or clear plastic pieces, dropper, needle, yam, iodine solution, blotting or toilet paper, waterleaf plant.
+[prev]Students know cell structure from SS 1, the onion slide, and the techniques of the last lesson.
+[intro]Lay a clear plastic sheet on a line of small print and put one drop of water on it. Every student looks through the drop. "The letters have grown. One drop of water is a lens. A microscope is two sets of lenses, one above the other, and a lamp."
+[pres]Step 1: Parts. Draw Figure 1 on the board. Point and name, students repeat the function.
+Eyepiece: lens near the eye, usually × 10. Body tube: holds the lenses apart. Nosepiece: turns the objectives. Objectives: × 4 (or × 5), × 10 and × 40.
+Stage with clips: holds the slide. Diaphragm: lets in more or less light. Mirror or lamp: gives light.
+Coarse knob: moves the tube or stage quickly. Fine knob: makes the picture sharp. Arm and base: for carrying.
+
+Step 2: Focusing. Students say the order with hand movements.
+1. Turn the lowest objective in. 2. Set the mirror until the field is bright; never catch the sun directly. 3. Lay the slide on the stage. 4. Look from the side and bring the lens close to the slide. 5. Look through the eyepiece and move them apart until the picture is sharp. 6. For high power turn the nosepiece and use only the fine knob.
+Why apart and not together? The objective could break the slide.
+The picture stands upside down and is changed left to right: if the specimen moves to the right, you see it go left.
+
+Step 3: Care. Two hands, one under the base. Lens paper or soft clean cloth only. No drop on the lens. Leave the lowest objective in place, no slide on the stage, cover on.
+End of the first period.
+
+Step 4: A stained slide. Most cells are nearly colourless. A stain is a dye that is taken up more by some parts than by others.
+Iodine solution: starch blue-black; nucleus yellow-brown.
+Methylene blue: nuclei and bacteria blue.
+Eosin: cytoplasm pink.
+Safranin: wood (lignin) red.
+Work: scrape a little yam into a drop of water on the slide, spread it with the needle. Lower the cover slip slowly at a slant, so that no air is caught. Put one drop of iodine at one edge and hold paper at the opposite edge: the stain is drawn across. Oval grains turn blue-black. An air bubble is round with a thick black rim; do not draw it. Iodine stains skin and clothes: wash hands.
+
+Step 5: How large is it? Total magnification = eyepiece × objective: 10 × 4 = 40; 10 × 10 = 100; 10 × 40 = 400.
+Size of a cell: measure the field of view with a clear ruler under low power, say 4.5 mm at × 40. At × 100 the field is 40 ÷ 100 of this: 4.5 × 40 ÷ 100 = 1.8 mm. Draw Figure 2 on the board: six cells fit across the field. Length of one cell = 1.8 ÷ 6 = 0.3 mm = 300 micrometres.
+The higher the power, the smaller the field and the darker the picture.
+
+Board summary:
+Microscope: eyepiece, nosepiece with objectives, stage, diaphragm, mirror or lamp, coarse and fine knob, arm, base.
+Focus: low power first, bring lens and slide close, look, move apart; high power only with the fine knob.
+Care: two hands, soft cloth, dry lenses, low power, cover.
+Wet mount: drop, specimen, cover slip at a slant, stain at one edge, paper at the other.
+Stains: iodine (starch blue-black), methylene blue (nuclei, bacteria), eosin (cytoplasm), safranin (wood).
+Total magnification = eyepiece × objective.
+Cell length = width of the field ÷ number of cells across: 1.8 ÷ 6 = 0.3 mm.
+[eval]1. State the function of (a) the diaphragm (b) the stage (c) the fine knob.
+2. Why do we begin with the lowest objective?
+3. What does an air bubble look like?
+4. Name a stain for (a) starch (b) nuclei.
+5. An eyepiece × 10 is used with an objective × 40. Find the total magnification.
+6. Eight cells fit across a field of 1.6 mm. Find the length of one cell in micrometres.
+Answers:
+1. (a) controls the amount of light (b) holds the slide (c) makes the picture sharp.
+2. Its field is large, so the specimen is found easily, and the lens is far from the slide.
+3. Round with a thick dark rim.
+4. (a) iodine solution (b) methylene blue (iodine is also accepted).
+5. 10 × 40 = 400.
+6. 1.6 ÷ 8 = 0.2 mm = 200 micrometres.
+[conc]Cover the labels of Figure 1. One student plays the microscope with arms and head; others touch the "stage", the "nosepiece" and say the function.
+[assi]1. Draw the microscope from memory and label ten parts.
+2. Make a water drop lens at home and draw a letter, a grain of salt and a grain of sand as you see them.
+3. At × 40 a field is 4 mm wide. How wide is it at × 400?
+4. Musa sees nothing but darkness. Write three things he should check.
+Answers:
+3. 4 × 40 ÷ 400 = 0.4 mm.
+4. Is the objective clicked in? Is the diaphragm open? Is the mirror turned to the light (or the lamp on)? Is the specimen over the hole?
+
+=== new 1 3
+cov: Introduction to Scientific Research | Science Competitions and Extracurricular Activities
+top: Scientific Research and Science Competitions
+sub: From a question to a report, a fair, a club and a quiz
+[obj]1. turn an observation into a question that can be tested.
+2. write a plan with variables, a control and enough specimens.
+3. calculate means and draw a conclusion from them.
+4. present a project on a board and answer the questions of judges.
+5. plan a science club meeting and a fair quiz.
+[mat]Large card or three old cartons, markers, rulers, watch with seconds, paper slips; two groups of five waterleaf plants if a real project is running. No internet needed.
+[prev]Students know the scientific method and the parts of a report from SS 1, and how to measure with three readings.
+[intro]Say, "Mama Ebere throws the water in which she washed rice on her waterleaf. Her neighbour throws it into the gutter. Mama Ebere's plants look better." Ask, "Is it the water, the soil, the sun or Mama Ebere?" Write all answers. "Research begins where people stop guessing."
+[pres]Step 1: The question. Research is a planned search for new and reliable knowledge. A good question names what is changed and what is measured, and we can answer it in our time with our means. Improve these with the class: "Why are plants green?" (too large) becomes "Do leaves in the shade have a larger area than leaves in the sun?"
+Ours: Does water from washed rice make waterleaf grow taller than plain water? Ask first: what is already known? People, books, older reports.
+
+Step 2: The plan. Fill it in on the board.
+Hypothesis: plants with rice water grow taller.
+We change (independent variable): kind of water. We measure (dependent variable): height after four weeks. We keep the same: soil, size of tin, light, amount of water, age of cuttings.
+Control: plants with plain water. Number: five plants in each group, because one plant proves nothing. Chance decides which tin goes to which group.
+Safety and respect: nobody and no animal is harmed; people are asked for consent.
+A logbook records every day, also failures.
+
+Step 3: Data and conclusion. Example heights in cm.
+Rice water: 21, 24, 22, 25, 23; sum 115; mean 115 ÷ 5 = 23.
+Plain water: 18, 20, 17, 21, 19; sum 95; mean 95 ÷ 5 = 19.
+Difference 4 cm; 4 ÷ 19 × 100 = about 21% taller. The two groups hardly overlap. Conclusion: in our test plants with rice water grew taller. We do not yet know whether this is so for other crops. A result against the hypothesis is just as valuable. Then follows the report: title, aim, method, results, discussion, conclusion.
+End of the first period.
+
+Step 4: The fair. At a science fair students show their projects and judges ask. Draw Figure 1 on the board. A board that stands has three parts: left question and plan, middle title and results, right conclusion and next step; logbook and objects lie in front.
+Groups make a sketch of such a board for the rice water project in ten minutes. Then one student explains it in two minutes, and two judges ask: What did you change? Why five plants? What went wrong? What did you do yourself?
+Judges give 0 to 5 for each: question, fair test, data, explanation, own work. The highest mark is 5 × 5 = 25.
+
+Step 5: Clubs and quizzes. A JETS or science club meets every week or two: a chairperson, a secretary, a plan for the term. Ideas without money: tree nursery, bird count, health talk for younger classes, repair corner, visit to a farm, debate.
+Quiz: two teams, ten questions on slips, 30 seconds each, a time keeper and a judge with the answers in writing. Play five now: 1 stain for starch, 2 number of chromosomes in a human gamete, 3 a control, 4 the organelle of respiration, 5 total magnification of 10 × 10. Rule: respect the judge, thank the other team. Competitions reward learning; copying a project or buying it is cheating.
+
+Board summary:
+Research: planned search for new, reliable knowledge.
+Steps: observation, question, what is known, hypothesis, plan, data, conclusion, report.
+Independent variable: what I change. Dependent: what I measure. Control: for comparison.
+Enough specimens, chance decides the groups, logbook.
+Means: 115 ÷ 5 = 23 cm; 95 ÷ 5 = 19 cm; about 21% taller.
+Project board: question and plan, results, conclusion and next step.
+Judges: question, fair test, data, explanation, own work: 5 × 5 = 25.
+Club: regular meetings, plan, tasks for all. Quiz: clear rules, written answers, fair play.
+[eval]1. Improve this question so that it can be tested: "Is fertilizer good?"
+2. In a test of light on the height of maize seedlings name the independent and the dependent variable.
+3. Why are five plants in each group better than one?
+4. Heights are 12, 15, 11, 14 and 13 cm. Calculate the mean.
+5. Name four things that belong on a project board.
+6. A judge asks, "What went wrong?" Why should you answer honestly?
+Answers:
+1. For example: "Does 5 g of NPK make okra plants taller after four weeks than no fertilizer?"
+2. Independent: light. Dependent: height of the seedlings.
+3. Single plants differ by chance; a mean of several is more reliable.
+4. 65 ÷ 5 = 13 cm.
+5. Any four: title or question, plan, results as table or graph, conclusion, next step, names.
+6. Every project has faults; to know them shows that you did the work and can improve it.
+[conc]Answers to the quiz: iodine solution, 23, the set for comparison, mitochondrion, 100. Each group then hands in one question that it could test before the end of term.
+[assi]1. Write a plan of one page for your group's question with variables, control, number of specimens and dangers.
+2. Write five quiz questions with answers from last year's biology.
+3. Design a programme for a club meeting of 60 minutes with times.
+Answers:
+3. For example: welcome 5, report of the bird count 15, experiment 25, quiz 10, tasks for next time 5: together 60 minutes.
+
+=== new 1 4
+cov: Biological Data Analysis and Simulation Tools
+top: Biological Data Analysis and Simulation
+sub: Tables, graphs, spreadsheets and a simulation with beans
+[obj]1. order raw data in a frequency table and find mean, mode and range.
+2. choose the right graph for a set of data.
+3. write simple spreadsheet formulas.
+4. carry out a simulation of an infection with beans.
+5. state uses and limits of simulations.
+[mat]For each group: 40 white and some dark and red beans (or paper balls in three colours), a bag; graph paper or squared paper, ruler; 20 cowpea pods if in season. No computer is needed.
+[prev]Students can plan a fair test, calculate means and read graphs.
+[intro]Write 20 numbers at random over the whole board: 13, 12, 14, 13, 11, 15, 13, 12, 14, 13, 10, 14, 13, 16, 12, 13, 11, 14, 15, 12. "These are the seeds in 20 cowpea pods. What do you see?" Mostly chaos. "Data are like clothes in a heap: useful only when they are sorted."
+[pres]Step 1: Order. Students tally the numbers.
+Seeds: 10, 11, 12, 13, 14, 15, 16. Pods: 1, 2, 4, 6, 4, 2, 1; together 20.
+Total seeds: 10 + 22 + 48 + 78 + 56 + 30 + 16 = 260. Mean = 260 ÷ 20 = 13. Mode (most frequent) = 13. Range = 16 - 10 = 6.
+Draw Figure 1 on the board. Most pods lie near the middle and few at the ends; many living things vary like this.
+
+Step 2: Which graph? Bar chart: groups that stand apart (blood groups, kinds of trees). Histogram: measurements in classes (heights). Line graph: change with time, temperature or distance; what we change goes on the horizontal axis. Pie chart: parts of a whole. Each graph has a title, names and units on the axes, an even scale. Give four cases; students call the graph: growth of a seedling (line), waste in per cent (pie), heights of 100 students in classes of 5 cm (histogram), number of insects by order (bar).
+
+Step 3: The spreadsheet. A computer does the same quickly. Column A holds the number of seeds, column B the pods, rows 2 to 8. In C2 stands =A2*B2, copied down to C8. Total seeds: =SUM(C2:C8). Mean: =SUM(C2:C8)/SUM(B2:B8). Students follow the formulas by hand on paper. The machine calculates; the human being checks whether the result makes sense: could the mean ever be 31?
+End of the first period.
+
+Step 4: Simulation. A simulation imitates a process with a model in order to see what may happen. Rules: 40 beans are 40 people. White: can catch the illness. Dark: ill. Red: vaccinated.
+Round 0: 39 white, 1 dark in the bag. In each round every bean that is dark at the start "meets" two others: draw two, change a white one for a dark one, put both back, then draw for the next dark bean. Count the dark ones after each round.
+Example without vaccine: 1, 3, 8, 19, 32, 38. Play again with 24 red beans in place of white ones. Example: 1, 2, 3, 5, 6, 7.
+Draw Figure 2 on the board and add the class results. Questions: When is the rise steepest? Why does it slow down? (Few white ones are left.) Why are also some of the not vaccinated safe in the second game? Each group gets other numbers, because chance plays a part; so we repeat and take the mean.
+
+Step 5: Uses and limits. Computer programs do this thousands of times: spread of a disease, growth of a fish population, the heart, a flight through a cell. Good: quick, cheap, no danger, no animal harmed, time can run fast. Limits: the result is only as good as the rules. Our people meet exactly two others and never recover; real people do not behave so. A simulation must be compared with real data. Wash hands if the beans are to be cooked or keep them for the next class.
+
+Board summary:
+Frequency table, mean = total ÷ number, mode = most frequent, range = largest - smallest.
+Cowpea: 260 ÷ 20 = 13 seeds; mode 13; range 6.
+Bar chart: separate groups. Histogram: classes. Line graph: change. Pie chart: parts of a whole.
+Spreadsheet: =SUM(C2:C8), =A2*B2; check whether the result makes sense.
+Simulation: a model that imitates a process to see what may happen.
+Infection game: without vaccine nearly all fall ill; with many vaccinated the illness spreads slowly.
+Limits: rules are simple; compare with real data.
+[eval]1. Find the mean, mode and range of 4, 6, 5, 6, 9.
+2. Which graph fits (a) pulse during ten minutes after running (b) number of pupils in each blood group?
+3. What does =SUM(B2:B8) do?
+4. What is a simulation?
+5. Use Figure 2: how many more people were ill in round 3 without vaccine than with it?
+6. State one advantage and one limit of a simulation.
+Answers:
+1. Sum 30, mean 30 ÷ 5 = 6; mode 6; range 9 - 4 = 5.
+2. (a) line graph (b) bar chart.
+3. It adds all numbers in the boxes B2 to B8.
+4. The imitation of a process with a model to see what may happen.
+5. 19 - 5 = 14.
+6. Advantage: quick, cheap, no danger. Limit: it is only as good as its rules.
+[conc]Look once more at the 20 loose numbers and at Figure 1. A student says in one sentence what the graph shows that the heap of numbers hid.
+[assi]1. Count the leaflets, petals or seeds of 20 specimens of one kind. Make a frequency table, a bar chart and find the mean.
+2. Change one rule of the infection game (each ill person meets three others, or ill people stay at home after one round). Predict what happens; test it with stones or beans if you can.
+3. A table gives the ages of patients: 14, 15, 15, 16, 150. Which number is doubtful, and what should be done?
+Answers:
+2. With three meetings the illness spreads faster; with staying at home it spreads slower or dies out.
+3. 150; no person is that old. Look it up in the first notes (perhaps 15 or 50) and do not just invent a value.

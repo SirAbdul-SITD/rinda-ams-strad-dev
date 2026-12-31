@@ -1,0 +1,150 @@
+=== new 2 4
+cov: Scientific Collaboration and Communication
+top: Scientific Collaboration and Communication
+sub: Team work, the written report and sharing results
+[obj]1. explain why scientists work in teams and share results.
+2. give each member of a team a clear task.
+3. write a report of an experiment under six headings.
+4. compare and combine the results of several groups.
+5. present results clearly and ask fair questions.
+[mat]Notes of the osmosis experiment with yam or potato strips from last week, ruler, large sheets (backs of old calendars), markers or charcoal, watch. No computer is needed.
+[prev]Students have measured strips of yam or potato in water and in salt solution and can calculate percentage change.
+[intro]Whisper this sentence to the first student: "Three of the five blue eggs hatched on Tuesday after the rain." It travels by whisper from ear to ear through ten students. The last one says it aloud. Compare. "What was lost on the way? A scientist's result also travels. How do we make sure that it arrives whole?" (In writing, with numbers, so that others can check.)
+[pres]Step 1: Why together? One person cannot watch, measure, time and write at once. Different people know different things: a doctor, a statistician and a village health worker see more than three doctors. Others check our work and find our mistakes. When a result is shared, nobody must begin again from nothing.
+
+Step 2: Tasks in a team. Every member has a task and says it aloud:
+Leader: keeps the plan and the time. Materials officer: brings and returns things. Measurer: measures, a second person repeats it. Recorder: writes at once, in ink, also what went wrong. Speaker: reports. Safety officer: watches rules.
+Good manners: listen to the end, criticise the idea and not the person, share the work and the praise. Names of all who worked stand on the report.
+
+Step 3: The report. Take the yam strips. Draw Figure 1 on the board and fill the headings with the class.
+Title: What does salt solution do to strips of yam?
+Aim: to find out how the length changes in water and in salt solution.
+Materials and method: short numbered steps that a stranger can repeat, with amounts and time.
+Results: table or graph, only what was seen.
+Discussion: what it means; what may have gone wrong.
+Conclusion: one or two sentences that answer the aim.
+The style is plain and exact. "The strip was left for 30 minutes" is better than "we left it for some time".
+End of the first period.
+
+Step 4: Put results together. Four groups began with strips of 50 mm and left them in water. Lengths after 30 minutes: 53, 52, 54, 53 mm.
+Mean = (53 + 52 + 54 + 53) ÷ 4 = 212 ÷ 4 = 53 mm. Change = 3 ÷ 50 × 100 = 6% longer.
+A fifth group reports 46 mm. "Do we rub it out?" No. We ask first. The recorder had mixed up the cups: the strip came from the salt. The value is kept in the notes with the reason, and the group repeats the test. Changing or inventing a number is cheating, because others build on it.
+
+Step 5: Sharing. Scientists speak at meetings, write articles that other experts check before printing (peer review), and explain their work to the public. Groups make a poster in ten minutes: title as a question, one table or drawing, three short sentences, names. Letters must be readable from three metres. Then half of the class stands beside the posters for two minutes and the other half asks. Useful questions: How often did you repeat it? What was your control? What would you do next? Speak to the people, not to the paper.
+
+Board summary:
+Team work: more eyes, different knowledge, mistakes are found.
+Tasks: leader, materials, measurer, recorder, speaker, safety.
+Report: title, aim, materials and method, results, discussion, conclusion.
+Results say what was seen; the discussion says what it means.
+Mean of groups: 212 ÷ 4 = 53 mm; 3 ÷ 50 × 100 = 6% longer.
+A strange result is not rubbed out: check, note the reason, repeat.
+Peer review: other experts check a report before it is printed.
+Poster: question as title, one table or drawing, few words, large letters, names.
+[eval]1. Give two reasons why scientists work in teams.
+2. Name the six parts of a report in order.
+3. Under which heading does this belong: "Water entered the cells by osmosis, so the strip became longer"?
+4. What is peer review?
+5. Three groups measured 47, 45 and 46 mm for strips of 50 mm in salt solution. Find the mean and the percentage change.
+6. A recorder changes a number so that it fits. Why is this wrong?
+Answers:
+1. Any two: several tasks at once, different knowledge, mistakes are found, work goes faster.
+2. Title, aim, materials and method, results, discussion, conclusion.
+3. Discussion.
+4. Other experts check a report before it is printed.
+5. 138 ÷ 3 = 46 mm; 4 ÷ 50 × 100 = 8% shorter.
+6. The report is no longer true, and other people who trust it draw wrong conclusions.
+[conc]Whisper a new sentence, but now the first student may write it down and pass the paper. It arrives whole. Each student completes: "Next time, my team should ...".
+[assi]1. Write the full report of the yam or potato experiment in your notebook, about one page, under the six headings.
+2. Improve this sentence of a method: "We put some salt in water and waited."
+3. Explain an experiment of this term to someone at home in one minute. Write down one question that the person asked.
+Answers:
+2. For example: "We dissolved two level spoons of salt in one cup of water, laid the strip in it and measured it after 30 minutes."
+
+=== adapt s1-biology-2-02 2 5
+cov: Cell Structure and Functions
+top: Cell Growth and Division
+sub: Excretion, growth and mitosis
+[prev]Students know the parts of the cell, and from junior school that living cells respire and give out carbon dioxide and water.
+
+=== adapt s3-biology-2-07 2 6
+cov: Cell Structure and Functions
+top: Cell Division: Meiosis
+sub: How gametes are formed, compared with mitosis
+[obj]1. explain why gametes need half the number of chromosomes.
+2. use the words homologous pair, haploid and diploid.
+3. describe the two divisions of meiosis with a drawing.
+4. state four differences between mitosis and meiosis.
+5. calculate chromosome numbers in body cells, gametes and zygotes.
+[mat]For each group: paper strips in two colours (two long and two short of each colour), clips, a large sheet with circles drawn as cells, chalk of two colours.
+[prev]Students can describe the four stages of mitosis and know that chromosomes lie in the nucleus.
+[intro]Write on the board: "Mother: 46 chromosomes. Father: 46 chromosomes. Child: 46 chromosomes." Ask, "What is wrong with this addition?" Let the class argue for a minute. If whole sets were added, the child would have 92 and the grandchild 184. "Somewhere the number must be halved. We shall find the place."
+[pres]Step 1: Pairs. A chromosome is a long thread of DNA with protein. In a body cell the chromosomes lie in pairs of the same size and shape, one from the mother and one from the father: homologous pairs. A cell with full pairs is diploid (2n), a cell with only one of each pair is haploid (n). Human beings: 2n = 46, n = 23. Onion: 2n = 16, n = 8. Goat: 2n = 60, n = 30.
+Every group lays two pairs of strips into the first circle: 2n = 4, one colour for each parent.
+
+Step 2: Where and why. Meiosis takes place only in reproductive organs: testes and ovaries of animals, anthers and ovules of flowers. It halves the number, so that fertilisation brings it back: n + n = 2n, for example 23 + 23 = 46.
+
+Step 3: First division. Before it begins, the DNA is copied; double each strip and hold the halves (chromatids) with a clip. Draw Figure 1 on the board and move the strips along with it.
+Prophase I: homologous partners lie side by side and exchange pieces. This is crossing over; let students swap two short ends of paper.
+Metaphase I: the pairs, not single chromosomes, stand at the middle.
+Anaphase I: the partners separate and go to opposite poles. Each chromosome still has two chromatids.
+Telophase I: two cells, each with one chromosome of every pair. The number is now halved.
+End of the first period.
+
+Step 4: Second division. It is like mitosis, without a new copying of DNA. Chromosomes line up (metaphase II), the chromatids separate (anaphase II), and two cells become four. Open the clips and lay the strips into four circles. Each has two strips, one long and one short: n = 2. Compare the circles: the colours are mixed differently, because partners separate by chance and pieces were exchanged. This is why brothers and sisters differ.
+
+Step 5: Compare with mitosis. Students fill the table.
+Divisions: one; two.
+Cells formed: two; four.
+Number of chromosomes: same as the parent cell; half.
+Pairing and crossing over: no; yes.
+Cells: alike; different.
+Place and use: body cells, growth and repair; reproductive organs, gametes.
+Then calculate. A plant has 24 chromosomes in a leaf cell. Pollen nucleus: 24 ÷ 2 = 12. Zygote: 12 + 12 = 24. A root cell after mitosis: 24.
+
+Board summary:
+Homologous pair: two chromosomes of the same size and shape, one from each parent.
+Diploid (2n): full pairs; body cells. Haploid (n): one of each pair; gametes.
+Human beings: 2n = 46, n = 23.
+Meiosis: two divisions, one copying of DNA, four haploid cells.
+First division: partners pair, cross over and separate; the number is halved.
+Second division: chromatids separate.
+Mitosis; meiosis:
+one division; two divisions
+two cells; four cells
+same number; half the number
+cells alike; cells different
+growth and repair; gametes
+Fertilisation: n + n = 2n.
+Drawing: meiosis in four steps (Figure 1).
+[eval]1. What is a homologous pair?
+2. In which organs of (a) an animal (b) a flower does meiosis take place?
+3. What separates in (a) the first division (b) the second division?
+4. State three differences between mitosis and meiosis.
+5. A cell of a rabbit has 44 chromosomes. How many are in (a) an ovum (b) a skin cell (c) the zygote?
+6. Give one reason why the four cells of meiosis are not alike.
+Answers:
+1. Two chromosomes of the same size and shape, one from the mother and one from the father.
+2. (a) testes and ovaries (b) anthers and ovules.
+3. (a) the homologous partners (b) the chromatids.
+4. Any three: one division, two divisions; two cells, four cells; same number, half the number; cells alike, cells different; body cells, reproductive organs; no crossing over, crossing over.
+5. (a) 22 (b) 44 (c) 44.
+6. Crossing over exchanges pieces, or the partners of each pair separate by chance.
+[conc]Return to the wrong addition on the board. A student corrects it with the paper strips: 23 + 23 = 46. The class says in which organ the halving took place.
+[assi]1. Draw meiosis for a cell with 2n = 4 in four pictures and use two colours or two kinds of line.
+2. A mango tree has 40 chromosomes in a leaf cell. Give the number in a pollen nucleus and in the zygote.
+3. How many cells are there after (a) three mitotic divisions of one cell (b) one complete meiosis?
+4. Explain what would happen over the generations if gametes were made by mitosis.
+Answers:
+2. 20; 20 + 20 = 40.
+3. (a) 2 × 2 × 2 = 8 (b) 4.
+4. The number of chromosomes would double in every generation, and the cells could not work normally.
+
+=== adapt s1-biology-3-08 2 8
+cov: Basic Ecological Concepts
+top: Habitats in Water
+sub: Fresh water and marsh
+[prev]Students can define habitat and name ecological factors, and can explain osmosis.
+[pres~]<<Fresh water has very little salt, less than about 0.5 g in each 1,000 g of water.
+>>>Fresh water has very little salt, less than about 0.5 g in each 1,000 g of water. The sea has about 35 g; in an estuary, where a river meets the sea, the water is in between (brackish).
+[conc]Complete a three-column table on the board (pond, stream, marsh) for depth and oxygen, one plant and one animal, with each row answered by a different part of the class.

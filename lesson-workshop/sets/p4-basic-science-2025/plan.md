@@ -1,0 +1,41 @@
+# Basic Science and Technology, Primary 4: school year for the curriculum of 2025 (p4-basic-science-2025)
+32 lessons of 40 minutes for the 12 official topics. Week 11 is used in terms 2 and 3. s = p4-basic-science, t = p4-basic-technology.
+## Term 1: our environment
+1. Changes by nature and by people (keep s 1-01)
+2. Temporary and permanent changes (keep s 1-02)
+3. Seasons in Nigeria (keep s 1-04; the dry season is needed for leaf fall)
+4. From seed to plant (keep s 1-05)
+5. Leaf fall, buds and flowers (new)
+6. From flower to ripe fruit (new)
+7. How animals grow (keep s 1-07)
+8. Butterfly and frog (keep s 1-08)
+9. How we grow (keep s 1-09)
+10. Properties of water (keep s 3-01)
+## Term 2: water, our body, rocks, light
+1. Ice, water, vapour (keep s 3-02)
+2. Evaporation and condensation (keep s 3-05)
+3. The water cycle (keep s 3-06)
+4. Safe water (adapt s 3-04)
+5. The mouth (keep s 2-07)
+6. The teeth: kinds and work (keep s 2-08)
+7. Care of the teeth (keep s 2-09)
+8. Rocks: looking and testing (new)
+9. Three kinds of rocks and their uses (adapt p5 s 3-01)
+10. Light: sources, uses, straight lines, shadows (new)
+11. Reflection (new)
+## Term 3: electricity, making things, machines, vehicles
+1. Two kinds of electricity; static electricity (new)
+2. Current electricity: sources, uses, safety (new)
+3. Paper: square, triangle, middle of a circle (adapt t 1-09)
+4. Paper: a cube from a net (adapt t 2-02)
+5. Wood: frames and the strong triangle (adapt t 2-04)
+6. Metal: shapes from wire (keep t 2-06)
+7. The lever (new)
+8. Three families of vehicles (keep t 2-08)
+9. Outside parts of a car (adapt t 3-01)
+10. The bicycle (adapt t 3-02)
+11. A model vehicle that rolls (adapt t 3-03)
+## Why this order
+Seasons before leaf fall; the bud before the fruit; melting before the water cycle, the cycle before safe water; straight lines of light before reflection; static before current electricity; the middle of a circle and the strong frame before the bicycle and the model; the circuit, levers by class and the inside of the car wait for Primary 5.
+## Old lessons left out (they stay in the old sets)
+s: day and night 1-03, needs of plants 1-06, weather 1-10 to 2-03, safety 2-04 to 2-06, food 2-10, dissolving 3-03, measuring liquids 3-07 and 3-08, materials 3-09 (not on the list of 2025), magnets 3-10 (Primary 5 now). t: technology and safety 1-01 to 1-08, puzzle and solids 1-10, 2-01, 2-03, stool 2-05, tray 2-07, wheels 2-09, water and air vehicles 2-10, passengers 3-04, energy 3-05 to 3-10.

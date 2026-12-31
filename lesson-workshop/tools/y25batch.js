@@ -12,7 +12,7 @@ Steps for each set: plan.md; make.py with y25.py; new figures looked at with Rea
 const check = (gs, r) => `${base}
 You are a strict subject editor and experienced Nigerian head teacher. Colleagues built these 2025 versions: ${gs.flatMap(g => g.sets.map(s => s + '-2025')).join(', ')}. For each set: compare the plan with the official topics in /work/newcur/cmp/<set>.json (nothing missing, sensible order); read EVERY new and adapted lesson completely (field "same" is absent) and the kept ones for words that are no longer true at their new place; look at every new or changed figure with Read; work every sum and answer yourself, with Python where possible. Look for wrong facts, second right answers, wrong level, unnatural English, figure and text that disagree, unsafe practicals, examples that are the same as in the class the lesson came from, lessons that repeat each other, presentations over 600 words. Repair in the set's make.py or its text files AND run it again, so that out/ is the result of the script. End: check.py PROBLEMS 0. Look up doubtful facts with WebSearch (ToolSearch select:WebSearch, standard mode, general questions). Reports of the builders: ${JSON.stringify(r)}`
 const out = await parallel(args.groups.map(g => async () => {
-  const r = await parallel(g.map(x => () => agent(build(x), { label: 'build:' + x.sets.join('+'), phase: 'Build', schema: W })))
+  const r = await parallel(g.map(x => async () => x.built ? { sets: x.sets, report: x.built } : agent(build(x), { label: 'build:' + x.sets.join('+'), phase: 'Build', schema: W })))
   const c = await agent(check(g, r), { label: 'check:' + g.flatMap(x => x.sets).join('+').slice(0, 60), phase: 'Check', schema: C })
   return { r, c }
 }))

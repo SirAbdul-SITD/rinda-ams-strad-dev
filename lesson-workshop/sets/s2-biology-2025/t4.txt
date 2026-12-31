@@ -1,0 +1,729 @@
+=== adapt s1-biology-2-06 3 1
+cov: Supporting Systems: Plants
+top: Supporting System: Plants
+sub: Turgid cells and strengthening tissues
+[obj]1. explain the two ways in which plants are supported.
+2. describe five tissues and their share in support.
+3. locate these tissues in sections of stem and root.
+4. show by a model why a hollow stem resists bending.
+5. name useful products of strengthening tissues.
+[mat]Two strips of pawpaw leaf stalk or waterleaf stem, one in water and one in strong salt solution for an hour; onion or spinach leaf stalk, guava or pear flesh, piece of raffia or palm fibre, wood, two sheets of paper, tape, a small book, blade for the teacher only.
+[prev]Students know xylem and phloem, osmosis, and the skeletons of animals.
+[intro]Hold up the two strips by one end. The strip from the water stands stiff, the strip from the salt solution hangs like a shoelace. "Same plant, same length, same age. Neither has a bone. What did the salt take away?" (Water; the cells lost their pressure.)
+[pres]Step 1: Two ways to stand. Water pressure: full (turgid) cells press on each other like filled balloons in a net. Herbs, leaves and young tips stand mainly in this way. Thick walls: cells with extra cellulose or lignin stay firm even without water. Trees stand mainly in this way. Ask which way a) a lettuce leaf and b) an iroko trunk uses most.
+
+Step 2: Five tissues. Draw a table and fill it with the class.
+Parenchyma: living, thin walls; in cortex and pith; firm when turgid.
+Collenchyma: living, corners thickened with cellulose; under the skin of young stems and in leaf stalks; bends and can still grow.
+Sclerenchyma: dead, walls full of lignin; long fibres and short stone cells; stiff.
+Xylem: dead hollow vessels with lignin; carries water and forms wood.
+Phloem: living sieve tubes for food; some fibres among them.
+Test with the hands: pull a string from the onion or spinach stalk; rub guava flesh between two fingers and feel the hard grains (stone cells); try to tear the raffia.
+
+Step 3: Where do they lie? The teacher cuts thin slices across a stem; groups look with a lens. Draw Figure 1 on the board. Stem of a dicotyledon from outside: epidermis, collenchyma, cortex, ring of vascular bundles (phloem, cambium, xylem), pith.
+Draw Figure 2 on the board. Root: root hair layer, cortex, endodermis, pericycle, xylem as a star in the centre, phloem between its arms.
+In a stem of maize or bamboo the bundles are scattered.
+End of the first period.
+
+Step 4: The paper stem. Two sheets of paper have the same mass. Fold one to a flat strip, roll the other to a tube and close it with tape. Lay each across a gap of 20 cm between two desks and put coins or bottle tops on the middle until it bends. Example: strip 3 tops, tube 36 tops; 36 ÷ 3 = 12 times as many. Same material, other place: material far from the centre resists bending best. A stem is bent by wind, so its strong tissue lies near the outside. A root is pulled, so it is built like a rope with the strength in the centre. Compare with a hollow long bone.
+
+Step 5: Growing thicker. In trees the cambium divides each year: new xylem inside (wood), new phloem outside. Old wood in the middle fills with other substances, carries no more water and only supports (heartwood).
+Other helps: buttress roots of silk cotton trees, prop roots of maize, tendrils of melon, twining stems of yam.
+
+Step 6: Uses. Timber for roofs and doors, raffia and jute for bags and mats, coir for brushes, wood pulp for paper. Every use needs a tree planted again.
+
+Board summary:
+Support by turgid cells: herbs, leaves, young parts.
+Support by thick walls: woody parts.
+Parenchyma: living, thin walls, firm when full of water
+Collenchyma: living, thick corners, can bend and grow
+Sclerenchyma: dead, lignin; fibres and stone cells
+Xylem: dead, lignin; water, wood
+Phloem: living; food; some fibres
+Stem: strong tissue near the outside, resists bending.
+Root: xylem in the centre, resists pulling.
+Cambium makes new wood each year. Heartwood only supports.
+Other helps: buttress roots, prop roots, tendrils.
+Drawings: Figure 1 stem, Figure 2 root.
+[eval]1. Name the two ways in which plants are supported, each with an example.
+2. Which supporting tissue is living, bends and can still grow?
+3. What are the hard grains in guava flesh?
+4. Why is the strong tissue of a stem near the outside?
+5. State two differences between a stem and a root of a dicotyledon in section.
+6. A paper strip carries 4 coins and a tube of the same paper 30. How many times stronger is the tube?
+Answers:
+1. Turgid cells: lettuce, waterleaf. Thick walls: iroko, mango tree.
+2. Collenchyma.
+3. Stone cells (sclerenchyma).
+4. There it resists bending by the wind best.
+5. Any two: bundles in a ring, xylem as a star in the centre; pith present, usually none; collenchyma present, absent; no root hairs, root hairs.
+6. 30 ÷ 4 = 7.5 times.
+[conc]Put the limp strip from the salt into plain water and look at it at the end of the lesson. Students predict and explain whether it becomes stiff again.
+[assi]1. Find one plant with each: buttress or prop roots, tendrils, twining stem. Draw and name them.
+2. Draw the stem of a dicotyledon in section and colour the tissues that support it.
+3. Why does a cut flower droop in the sun but a dry broom stick does not?
+4. A bamboo pole and a solid stick of the same wood mass and length are loaded. Which bends less? Explain.
+Answers:
+3. The flower stalk depends on turgid cells, which lose water; the stick has walls with lignin.
+4. The hollow bamboo, because its material lies far from the centre.
+
+=== adapt s3-biology-2-01 3 2
+cov: Reproductive System: Animals
+top: Reproductive System: Human Beings
+sub: Organs, gametes, the monthly cycle and fertilisation
+care: Read this first: use scientific words, ask nobody about private life, allow no jokes about bodies. Let shy students write questions. If a student reports abuse or fear, listen, promise no secrecy you cannot keep and follow the child protection rule of the school.
+[obj]1. name the male and female reproductive organs and their work.
+2. compare sperm and ovum.
+3. describe the monthly cycle and its hormones.
+4. outline fertilisation and the way of the embryo to the uterus.
+5. state facts that protect health and dignity.
+[mat]Charts of Figure 1 and Figure 2, string of 28 beads or bottle tops (5 red, 23 of another colour, one of them marked), slips of paper, a box.
+[prev]Students know meiosis from SS 1 and hormones from last term.
+[intro]Draw a dot on the board with the tip of the chalk. "Each of us began smaller than this dot, about a tenth of a millimetre. In that cell lay the plan for eyes, voice and hands." Pause. Then agree on rules together: correct words, respect, no private questions. The question box goes round; everybody drops a slip, written or empty.
+[pres]Step 1: The male organs. Draw Figure 1 on the board, upper part first.
+Testes in the scrotum: make sperms and testosterone; it is about 2 °C cooler there than inside the body, which sperms need.
+Epididymis: stores sperms until they are ripe. Sperm duct: leads them on.
+Seminal vesicles and prostate gland: add fluid; sperms and fluid are semen.
+Urethra in the penis: way out for urine and, at another time, semen.
+
+Step 2: The female organs.
+Ovaries: ova ripen; oestrogen and progesterone are made.
+Oviducts: cilia carry the ovum; fertilisation takes place here.
+Uterus: muscular; its lining feeds the young embryo.
+Cervix: neck of the uterus. Vagina: way for sperms and for birth.
+
+Step 3: Two gametes. Students compare.
+Ovum: about 0.1 mm, round, with food, cannot move itself; usually one a month.
+Sperm: about 0.05 mm with its tail, little food, swims; millions each day.
+Same in both: 23 chromosomes after meiosis.
+End of the first period.
+
+Step 4: The monthly cycle. Draw Figure 2 on the board and move along the string of beads. The model has 28 days; 21 to 35 are normal, and in the first years it is often irregular.
+Red beads, days 1 to 5: the lining leaves with some blood (menstruation).
+Days 6 to 13: FSH makes a follicle grow; its oestrogen builds a new lining.
+Marked bead, about day 14: LH causes ovulation.
+Days 15 to 28: the yellow body (corpus luteum) makes progesterone, which keeps the lining. Without an embryo it stops, and the next menstruation begins.
+Ovulation lies about 14 days before the next menstruation. In a cycle of 32 days: 32 - 14 = day 18. Illness, travel and worry shift the day, so counting is not safe protection against pregnancy.
+
+Step 5: Fertilisation. After sexual intercourse sperms swim through cervix and uterus into the oviducts. One enters the ovum; the outer layer changes at once and keeps the others out. 23 + 23 = 46: the zygote is the first cell of a new human being. It divides on its way and settles in the lining after about a week (implantation). The embryo now sends a hormone, the yellow body goes on working, and no menstruation comes. The placenta will bring food and oxygen; a pregnancy lasts about 38 weeks from fertilisation.
+
+Step 6: Health and dignity. Menstruation is healthy, not dirty. Clean pads and water let girls stay at school. Waiting with sexual relations protects from early pregnancy and infections. Nobody may touch another person's body without free consent, and a child cannot give it. Trusted adults and clinics help. Answer suitable slips; hand the others to the counsellor.
+
+Board summary:
+Male: testes, epididymis, sperm duct, seminal vesicles, prostate gland, urethra.
+Female: ovaries, oviducts, uterus, cervix, vagina.
+Sperm: small, swims, millions. Ovum: large, with food, usually one a month. Each 23 chromosomes.
+Cycle of 28 days: 1 to 5 menstruation; 6 to 13 FSH, oestrogen, new lining; about 14 LH, ovulation; 15 to 28 progesterone keeps the lining.
+Ovulation is about 14 days before the next menstruation.
+Fertilisation in the oviduct: 23 + 23 = 46.
+Implantation in the uterus after about a week.
+[eval]1. State the work of (a) the testes (b) the epididymis (c) the oviducts.
+2. Give two differences between an ovum and a sperm.
+3. Which hormone (a) makes the follicle grow (b) causes ovulation?
+4. On which day is ovulation likely in a cycle of 26 days?
+5. What is implantation?
+6. How does one ovum keep out further sperms?
+Answers:
+1. (a) make sperms and testosterone (b) stores sperms until they are ripe (c) carry the ovum; place of fertilisation.
+2. Any two: large, small; food, little food; cannot swim, swims; usually one a month, millions a day.
+3. (a) FSH (b) LH.
+4. 26 - 14 = day 12.
+5. The embryo settles in the lining of the uterus.
+6. Its outer layer changes as soon as one sperm has entered.
+[conc]Cover the labels of Figure 1; students name five organs on call. End with one sentence for all: "The body deserves correct words, care and respect."
+[assi]1. Draw the female organs from the front and mark where fertilisation and implantation take place.
+2. Set out the cycle as a strip of 28 boxes and shade menstruation and ovulation.
+3. A cycle lasts 33 days and menstruation began on 1 March. When is ovulation likely, and when does the next menstruation begin?
+Answers:
+3. Ovulation on day 33 - 14 = 19, that is 19 March. The next menstruation begins 33 days after 1 March: 3 April.
+
+=== adapt s2-biology-3-09 3 3
+cov: Reproductive System: Plants
+top: Reproductive System: Plants
+sub: Flower, ovary, placentation and pollination
+[obj]1. name the four whorls of a flower and their work.
+2. tell superior from inferior ovary and four types of placentation.
+3. define self-pollination and cross-pollination.
+4. compare insect-pollinated and wind-pollinated flowers.
+5. draw a half flower with magnification.
+[mat]For each group a hibiscus or another large flower, grass flowers or a maize tassel, cut tomato, bean pod and pawpaw, clear sticky tape, black paper, white paper, hand lens; blade for the teacher.
+[prev]Students know flowers in outline, meiosis in anthers and ovules, and the dissecting rule "outside first, layer by layer".
+[pres]Step 1: Four whorls. The parts stand in rings on the receptacle.
+Calyx (sepals): protects the bud. Corolla (petals): attracts insects.
+Androecium (stamens): filament and anther; makes pollen. In hibiscus the filaments form a tube.
+Gynoecium (carpels): stigma, style and ovary with ovules.
+Stamens and carpels are the essential organs. Bisexual flowers have both (hibiscus); unisexual only one. Monoecious: male and female flowers on one plant (maize). Dioecious: on two plants (date palm, most pawpaw).
+Regular flowers can be cut into like halves in many ways (hibiscus), irregular only in one (cowpea).
+
+Step 2: The ovary. Superior: it stands above the other parts (hibiscus, tomato). Inferior: it is sunk below them (guava, melon; dry sepals sit at the top of the fruit).
+Placentation is the way in which ovules are fixed. Draw Figure 1 on the board beside the cut fruits. Marginal: bean. Axile: tomato, okra. Parietal: pawpaw. Free-central: waterleaf.
+
+Step 3: Half flower. The teacher cuts a flower lengthwise. Students draw large, without shading, with ruled labels. Flower 6 cm, drawing 15 cm: 15 ÷ 6 = × 2.5.
+End of the first period.
+
+Step 4: Pollination is the transfer of pollen from an anther to a stigma of the same kind of plant. Touch the hibiscus anther with tape and stick it on black paper; shake the grass flower over another. One powder sticks, the other flies.
+Draw Figure 2 on the board.
+Self-pollination: within one plant; sure, but the young vary little.
+Cross-pollination: between two plants of one kind; more variation, but an agent is needed.
+Plants avoid selfing by separate sexes, by anthers and stigma ripe at different times, by a stigma above the anthers, or because their own pollen does not grow.
+
+Step 5: Insect or wind? Draw Figure 3 on the board. Read off the pairs.
+Petals large and coloured; small and green.
+Scent and nectar; none.
+Little sticky pollen; much light dry pollen.
+Anthers fixed inside; anthers hang and swing.
+Stigma small and sticky; large and feathery.
+Bats visit baobab flowers, sunbirds red tubes. Farmers pollinate melon by hand. Do not spray open flowers: bees die.
+
+Step 6: Read a test. A plant bears 60 buds under fine net bags and 60 open ones. Fruits: 9 and 45.
+Under net: 9 ÷ 60 × 100 = 15%. Open: 45 ÷ 60 × 100 = 75%.
+Visitors raise the fruit set five times. Some fruit forms by selfing. Wash hands.
+
+Board summary:
+Calyx protects, corolla attracts, androecium makes pollen, gynoecium holds ovules.
+Monoecious: both sexes on one plant (maize). Dioecious: on two plants (date palm).
+Ovary: superior (hibiscus), inferior (guava).
+Placentation: marginal (bean), axile (tomato), parietal (pawpaw), free-central (waterleaf).
+Pollination: pollen from anther to stigma of the same kind of plant.
+Self: one plant, little variation. Cross: two plants, more variation, needs an agent.
+Insect flower: large petals, scent, nectar, sticky pollen.
+Wind flower: small, green, much dry pollen, hanging anthers, feathery stigma.
+Fruit set = fruits ÷ flowers × 100.
+[eval]1. Name the four whorls from outside to inside.
+2. What type of placentation has (a) okra (b) bean (c) pawpaw?
+3. How can you see on a guava that its ovary was inferior?
+4. State one advantage and one disadvantage of cross-pollination.
+5. A flower is small and green with feathery stigmas. Which agent pollinates it?
+6. 80 flowers give 28 fruits. Find the fruit set in per cent.
+Answers:
+1. Calyx, corolla, androecium, gynoecium.
+2. (a) axile (b) marginal (c) parietal.
+3. The dry sepals sit at the top of the fruit, above the ovary.
+4. Advantage: more variation. Disadvantage: needs an agent, or much pollen is lost.
+5. The wind.
+6. 28 ÷ 80 × 100 = 35%.
+[assi]1. Draw a half flower with ten labels and the magnification.
+2. Watch one flowering plant for 20 minutes in the morning and count its visitors by kind.
+3. Ten pawpaw trees of a farmer flower; seven never bear fruit. Explain a likely reason.
+4. Melon under a closed insect net gives no fruit. Give two answers to the problem.
+Answers:
+3. Pawpaw is mostly dioecious; these seven trees are probably male.
+4. Open the net while the plants flower, bring bees in, or pollinate by hand (any two).
+
+=== adapt s3-biology-2-03 3 4
+cov: Reproductive System: Plants
+top: Fertilisation, Seeds and Fruits
+sub: From the pollen tube to the fruit and its journey
+[obj]1. describe the pollen tube and double fertilisation.
+2. state what the parts of a flower become.
+3. compare the seeds of cowpea and guinea corn.
+4. group fruits and name their way of dispersal.
+5. test the conditions of germination and calculate percentages.
+[mat]Soaked cowpea and guinea corn or maize grains, hand lens, three tins with cotton wool and cowpeas set up four days earlier (A wet, B dry, C under boiled cooled water with a layer of oil), orange, mango, dry okra, tridax or another hairy fruit, a hooked fruit; blade for the teacher.
+[prev]Students know the parts of the flower and pollination, and the parts of a bean seed.
+[intro]Put a mango and a cowpea pod beside a hibiscus flower. "Last week a flower, now this. Petals and stamens are gone. Which part of the flower grew and which part died?" Students point on the flower; note the guesses and test them in Step 2.
+[pres]Step 1: To the egg cell. Draw Figure 1 on the board. A pollen grain on the stigma swells and sends a tube down the style. In it travel two male nuclei. The tube enters the ovule by the micropyle and reaches the embryo sac.
+Double fertilisation, a mark of flowering plants:
+male nucleus + egg cell → zygote (2n) → embryo;
+male nucleus + two polar nuclei → endosperm (3n), food store.
+Onion, n = 8: embryo 8 + 8 = 16, endosperm 8 + 8 + 8 = 24 chromosomes.
+
+Step 2: What becomes of what?
+Ovule → seed. Its coats → testa. Zygote → embryo. Ovary → fruit. Ovary wall → pericarp. Petals, stamens, style → wither.
+Check the guesses of the beginning.
+
+Step 3: Two seeds. Pairs open a cowpea: testa, two thick cotyledons with the food, radicle, plumule; no endosperm is left. A grain of guinea corn is a whole fruit with one seed: food in the endosperm, one cotyledon, embryo at the side.
+
+Step 4: Germination. Look at the tins, 20 seeds in each. A: 18 grew; 18 ÷ 20 × 100 = 90%. B: 0. C: 0. Seeds need water, oxygen, a suitable temperature and a living embryo. Draw Figure 2 on the board. In epigeal germination the cotyledons rise above the soil (bean, cowpea); in hypogeal germination they stay below (maize, guinea corn).
+End of the first period.
+
+Step 5: Fruits. A fruit is a ripe ovary with its seeds. Pericarp: epicarp, mesocarp, endocarp. The teacher cuts; groups sort.
+Fleshy: drupe with a stone (mango), berry (tomato, guava), hesperidium (orange).
+Dry, opening: legume (cowpea), capsule (okra).
+Dry, closed: caryopsis (guinea corn, maize), achene (tridax), nut (cashew nut).
+A false fruit grows also from other parts of the flower or stalk: cashew "apple".
+
+Step 6: The journey. Draw Figure 3 on the board. Wind: hairs and wings. Water: fibres with air (coconut). Animals: hooks, or sweet flesh with hard seeds. Explosion: the dry pod twists. Seeds that travel escape crowding and find new places. Blow a tridax fruit across the room and measure: 1.8 m, 2.6 m, 2.2 m; mean 6.6 ÷ 3 = 2.2 m. Wash hands.
+
+Board summary:
+Pollen tube: stigma, style, micropyle, embryo sac.
+Male nucleus + egg cell → zygote (2n). Male nucleus + 2 polar nuclei → endosperm (3n).
+Ovule → seed; ovary → fruit; ovary wall → pericarp.
+Cowpea: two cotyledons hold the food. Guinea corn: endosperm holds the food.
+Germination needs water, oxygen, suitable temperature, living embryo.
+Epigeal: cotyledons above the soil. Hypogeal: below.
+Fleshy: drupe, berry, hesperidium. Dry: legume, capsule (open); caryopsis, achene, nut (closed).
+Dispersal: wind, water, animals, explosion.
+[eval]1. Which two fusions take place in double fertilisation?
+2. What becomes of (a) the ovule (b) the ovary wall?
+3. A plant has n = 9. How many chromosomes has its endosperm?
+4. Why did no seed grow in tin C?
+5. Name the type of (a) orange (b) okra (c) cowpea pod.
+6. Of 40 seeds 34 germinate. Find the percentage.
+Answers:
+1. Male nucleus with egg cell; male nucleus with two polar nuclei.
+2. (a) seed (b) pericarp (fruit wall).
+3. 9 + 9 + 9 = 27.
+4. There was no oxygen.
+5. (a) hesperidium (a kind of berry) (b) capsule (c) legume.
+6. 34 ÷ 40 × 100 = 85%.
+[conc]Take the flower and the mango again. One student holds the flower, another the fruit; the class calls the pairs: ovule and seed, ovary and fruit, ovary wall and flesh.
+[assi]1. Draw an opened cowpea and label five parts.
+2. Collect four fruits; write type, way of dispersal and the feature that helps.
+3. Test 20 seeds of a store at home on a wet cloth and give the percentage. If only 60% grow, how many must be planted to expect 300 plants?
+4. Why do seedlings under a mango tree seldom grow large?
+Answers:
+3. 300 ÷ 0.6 = 500 seeds.
+4. They lack light, water and minerals beside the big tree, and pests of the mother tree are near.
+
+=== adapt s3-biology-1-09 3 5
+cov: Population Growth
+top: Population Growth
+sub: Size, sampling, growth curves and limits
+[obj]1. define population, density, birth rate and death rate.
+2. estimate a population with quadrats.
+3. calculate the change and the growth rate of a population.
+4. describe the S-shaped growth curve.
+5. discuss human population growth with respect.
+[mat]String frames of 1 m × 1 m, pegs, graph paper, a sheet of newspaper, 128 seeds or stones for the class.
+[prev]Students know habitat and community from SS 1, means and graphs, and how plants and animals reproduce.
+[intro]Tell a story: "One water hyacinth lies on a pond. The covered area doubles every week. After 10 weeks the pond is full. After how many weeks was it half full?" Many say five. The answer is nine. "Growth that doubles surprises us. We learn today to see it early."
+[pres]Step 1: Terms. A population is all organisms of one species in one place at one time: the tilapia of a pond. Density = number ÷ area. 450 fowls on 1.5 hectares: 450 ÷ 1.5 = 300 fowls per hectare.
+Births and arrivals (immigration) add; deaths and departures (emigration) take away.
+
+Step 2: Count a part, calculate the whole. Draw Figure 1 on the board. Frames are laid at random, not where plants are thickest. Example, touch-me-not in eight frames of 1 m²: 2, 5, 0, 3, 6, 1, 4, 3. Sum 24; mean 24 ÷ 8 = 3 per m². Field 900 m²: 3 × 900 = 2,700 plants. Groups do it outside for ten minutes with another weed. Look out for snakes and thorns; wash hands. For moving animals people mark some, set them free and see how many marked ones are in the next catch.
+
+Step 3: Change and rate. A village has 2,000 people. In one year 70 are born, 20 move in, 25 die, 15 move away.
+Change = (70 + 20) - (25 + 15) = 50. Growth rate = 50 ÷ 2,000 × 100 = 2.5% a year.
+End of the first period.
+
+Step 4: The curve. Groups lay seeds: 1, 2, 4, 8, 16, 32, 64: at each step the number doubles. With the table full, it cannot go on. Draw Figure 2 on the board.
+Lag phase: few parents, slow.
+Log phase: food and space for all, very fast.
+Slowing phase: food, space, oxygen become scarce, waste and disease increase.
+Stationary phase: births equal deaths. The place holds as many as it can feed for long, its carrying capacity.
+If food is destroyed, numbers fall (decline).
+
+Step 5: What limits growth? Groups name limits for locusts, for bacteria in milk and for goats on an island: food, water, space, enemies, disease, waste, weather. Some act more strongly when the population is dense (disease, food), others at any density (drought, flood).
+
+Step 6: Human beings. World population passed 8 billion in 2022. A town that grows needs more water, farms, classrooms, clinics and jobs. Example: a primary school with 600 pupils grows by 5% a year: after one year 600 × 1.05 = 630, after two years 630 × 1.05 = 661.5, about 662. With 40 pupils in a class: 662 ÷ 40 = 16.55, so 17 rooms, and not 15 as today. Health care lowers the deaths of children; schooling, above all of girls, and family planning let parents choose the number and spacing of children. Speak with respect about large and small families: people are not a pest but hands and minds, and good planning matters.
+
+Board summary:
+Population: all organisms of one species in one place at one time.
+Density = number ÷ area.
+Quadrats: mean per m² × area: 3 × 900 = 2,700.
+Change = (births + immigrants) - (deaths + emigrants).
+Growth rate = change ÷ population × 100: 50 ÷ 2,000 × 100 = 2.5%.
+Curve: lag, log, slowing, stationary phase, sometimes decline.
+Carrying capacity: number that a place can feed for long.
+Limits: food, water, space, enemies, disease, waste, weather.
+Human growth needs planning: water, food, schools, health care, jobs.
+[eval]1. Define population.
+2. In four frames of 1 m² stand 6, 2, 5 and 3 plants. Estimate the number on 500 m².
+3. A town of 5,000 people gains 200 by births and 60 by arrivals and loses 90 by deaths and 50 by departures. Find the change and the growth rate.
+4. In which phase is growth fastest, and why?
+5. What is carrying capacity?
+6. Name two limits that become stronger when a population is dense.
+Answers:
+1. All organisms of one species that live in one place at one time.
+2. Sum 16; 16 ÷ 4 = 4; 4 × 500 = 2,000 plants.
+3. 260 - 140 = 120; 120 ÷ 5,000 × 100 = 2.4%.
+4. The log phase; there are many parents and enough food and space.
+5. The number of organisms that a place can support for a long time.
+6. Any two: food, space, disease, waste.
+[conc]Return to the pond. A student draws the water hyacinth for weeks 7, 8, 9 and 10 as parts of a square: one eighth, a quarter, half, full. "When should the village have begun to clear it?"
+[assi]1. Plot the number of bacteria: hours 0, 1, 2, 3, 4, 5, 6; millions 2, 3, 8, 24, 60, 72, 72. Mark the phases.
+2. Lay five frames of string near your home and estimate one weed on the plot.
+3. A family has two children, each child later two children, and so on. Another has four. Compare the numbers of great-grandchildren.
+Answers:
+1. Lag 0 to 1 hour, log about 1 to 4 hours, slowing 4 to 5 hours, stationary from 5 hours.
+3. 2 × 2 × 2 = 8; 4 × 4 × 4 = 64.
+
+=== adapt s2-biology-3-05 3 6
+cov: Control of Pests and Diseases of Plants | Problem Solving in Biology
+top: Control of Pests and Diseases of Plants
+sub: Know the enemy, then choose the method
+[obj]1. define pest, pathogen and symptom.
+2. group pests by their way of feeding.
+3. state cause, sign and control of five plant diseases.
+4. compare four groups of control methods.
+5. solve a farm problem in six steps and calculate loss and gain.
+[mat]Leaves with holes, curled leaves with aphids, a bored maize stem, beans with weevil holes, diseased leaves in clear closed bags, hand lens, white paper, two sound tomatoes and one rotten one, pin, two clean bags.
+[prev]Students know food chains, micro-organisms and population growth.
+[pres]Step 1: Words. Pest: an organism that damages crops in field or store so much that the farmer loses. Pathogen: an organism that causes a disease. Symptom: the sign that we see. Not every sick plant has a germ; lack of nitrogen makes leaves yellow too.
+
+Step 2: Damage tells the pest. Draw Figure 1 on the board and compare the specimens.
+Chewing: grasshopper, armyworm; holes, eaten edges.
+Sucking: aphid, whitefly, mealybug; curled yellow leaves; some carry viruses.
+Boring: maize stem borer, bean weevil; tunnels, round holes.
+Others: quelea birds, rats, grasscutters, nematodes.
+The stem borer goes from egg to larva, pupa and moth. The larva lives hidden in the stalk, so old stalks are removed after harvest.
+
+Step 3: Five diseases. Draw Figure 2 on the board.
+Cassava mosaic: virus; pale pattern, twisted leaves; whitefly, cuttings. Healthy cuttings, resistant kinds.
+Groundnut rosette: virus; short bushy plants; aphids. Early, close planting.
+Rice blast: fungus; leaf spots with grey centre. Resistant kinds, fungicide on seed.
+Black pod of cocoa: Phytophthora, a fungus-like organism; black rot in wet weather. Pick sick pods, prune for air.
+Root knot of tomato: nematodes; swollen roots. Rotation.
+Disease comes only when three things meet: a plant that can be attacked, the pathogen, suitable weather.
+End of the first period.
+
+Step 4: Control.
+Cultural: rotation, clean field, healthy seed, resistant kinds.
+Physical: hand picking, traps, nets, airtight store.
+Biological: natural enemies. A small wasp ended the plague of the cassava mealybug in West Africa.
+Chemical: fast, but costs money, kills bees, leaves residues; pests become resistant. Only trained adults spray, with mask and gloves; wait the days on the label.
+Integrated control joins several methods, chemicals last. No spray cures a virus.
+
+Step 5: Problem solving. Case: Mrs Danladi stores cowpea in open sacks. After three months a sample of 200 seeds has 50 with holes.
+1. State the problem: 50 ÷ 200 × 100 = 25% are damaged.
+2. Facts: weevils breed in the store and need air.
+3. Possible answers: chemical, sun drying, airtight drums, selling at once.
+4. Compare cost, safety, effect.
+5. Choose and try: half in tight drums, half as before.
+6. Look at the result and decide. After three months the drum has 6 damaged seeds in 200: 3%.
+From 600 kg she saves 25% - 3% = 22%: 0.22 × 600 = 132 kg.
+
+Step 6: Rot test. Prick one tomato with a clean pin, one with a pin from the rotten fruit; close both bags, look for five days, bury them unopened. Wash hands.
+
+Board summary:
+Pest damages crops; pathogen causes disease; symptom is the sign.
+Chewing: holes (armyworm). Sucking: curled leaves (aphid). Boring: tunnels (stem borer, weevil).
+Cassava mosaic: virus, whitefly. Rosette: virus, aphids. Rice blast: fungus. Black pod: Phytophthora. Root knot: nematode.
+Control: cultural, physical, biological, chemical last = integrated control.
+Problem solving: 1 state the problem 2 collect facts 3 list answers 4 compare 5 try with a control 6 judge.
+[eval]1. What is the difference between a pest and a pathogen?
+2. A leaf is curled and yellow with small green insects under it. How do they feed?
+3. Name the cause and one control of cassava mosaic.
+4. Give one advantage and one disadvantage of chemical control.
+5. Name the six steps of problem solving.
+6. A farmer expects 900 kg of rice and gets 765 kg. Find the loss in per cent.
+Answers:
+1. A pest damages crops, for example by feeding; a pathogen lives in or on the plant and causes a disease.
+2. They suck sap (aphids).
+3. A virus; healthy cuttings, resistant kinds, control of whiteflies or removal of sick plants.
+4. Advantage: fast. Disadvantage: cost, kills useful insects, residues or resistance.
+5. State the problem, collect facts, list answers, compare, try with a control, judge the result.
+6. Loss 135 kg; 135 ÷ 900 × 100 = 15%.
+[conc]Name a symptom; one side of the class calls the culprit, the other a control measure that needs no chemical.
+[assi]1. Walk through a garden. Record three damaged plants with symptom, likely cause and first advice.
+2. Solve with the six steps: birds eat the ripening rice of your neighbour.
+3. A farmer uses the same insecticide for years, and it works less and less. Explain.
+Answers:
+2. The facts, answers and choice will differ; the trial needs a part of the field without the new measure, and the loss is measured in both.
+3. A few insects are resistant; they survive and breed until most are resistant. Natural enemies have died too.
+
+=== new 3 7
+cov: Communicable Diseases | Environmental and Public Health Initiative | Problem Solving in Biology
+top: Communicable Diseases and Public Health
+sub: Outbreak, vaccination and what a community can do
+care: Read this first: some students may have lost someone in an outbreak or may live with tuberculosis, HIV or hepatitis. Name nobody, allow no blame of a family, street or people. Suspected cases go to a health centre at once.
+[obj]1. describe the chain of infection with its links.
+2. compare four diseases by cause, spread, signs and prevention.
+3. trace the source of an outbreak from data.
+4. explain vaccination and the protection of a whole community.
+5. plan a public health action for the school.
+[mat]Cards for five links of the chain, squared paper with a map of an invented village, seeds or bottle tops as patients, clean water, sugar, salt, spoon.
+[prev]Students know micro-organisms and common diseases from SS 1, white blood cells, and how infection spreads in a simulation.
+[intro]Read a message: "Monday, market day in Gidan Ruwa. By Wednesday 3 people have watery diarrhoea, by Thursday 11, by Friday 26. The nurse has one motorcycle and one day." Ask, "Where should she ride first: to the patients, to the market or to the well?" Take a vote and keep the numbers.
+[pres]Step 1: The chain. A communicable disease passes from one host to another. Students hold five cards in a row: pathogen, source, way out, road, new host. Take away one card, and the chain falls. For each link name a measure: medicine kills the pathogen; a sick person rests apart; a toilet closes the way out; clean water, nets and fresh air close the road; vaccine and good food strengthen the host.
+
+Step 2: Four diseases.
+Cholera: bacterium; water and food with faeces; watery diarrhoea, quick loss of water; safe water, toilets, quick treatment.
+Tuberculosis: bacterium; air from coughing; cough for two weeks or more, night sweats, loss of weight; test, six months or more of medicine without a gap, fresh air, BCG for babies.
+Measles: virus; air; fever, red eyes, rash; vaccine.
+Meningitis: often a bacterium; droplets, in crowded rooms in the dry season; fever, stiff neck; hospital at once, vaccine.
+While help is on the way for diarrhoea, give a drink: ORS from the packet, or 1 litre of clean water with 6 level teaspoons of sugar and half a level teaspoon of salt.
+
+Step 3: Trace the outbreak. Draw Figure 1 on the board: houses, two wells, dots for the sick. Of 40 people who drink from well A 24 are ill, of 50 from well B 2.
+A: 24 ÷ 40 × 100 = 60%. B: 2 ÷ 50 × 100 = 4%. Well A is 15 times as risky. Both groups went to the same market, so food there is unlikely. A look shows a toilet 8 m from well A. The nurse closes the well, treats the water and brings ORS. One question stays: why were two B people ill? (They drank at a friend's house near A.)
+End of the first period.
+
+Step 4: Vaccination. A vaccine holds a weak, dead or partial pathogen, or the plan for a part of it. White blood cells make antibodies and remember. When most people are vaccinated, the disease finds no new host, and babies who are too young are protected too.
+In a school of 500 pupils 425 are vaccinated against measles: 425 ÷ 500 × 100 = 85%. About 95% are needed: 0.95 × 500 = 475. So 475 - 425 = 50 more. Mild fever or a sore arm for a day or two is common; serious reactions are very rare. Questions belong to a nurse, not to a rumour.
+
+Step 5: Public health is the care for the health of a whole community. Who acts? Homes; health workers; local government (water, waste, drains); the Nigeria Centre for Disease Control and Prevention, which watches outbreaks; the World Health Organization, which joins countries. Good programmes: vaccination days, treated nets, deworming, clean-up days, toilets instead of open fields.
+
+Step 6: Our plan. Groups choose one problem of the school (stagnant water, no soap, flies, dust) and fill in: goal, tasks, names, date, cost, how we measure success. Example: soap at the toilets; count the days with soap before and after.
+
+Board summary:
+Chain: pathogen, source, way out, road, new host. Break one link.
+Cholera: bacterium, water. Tuberculosis: bacterium, air. Measles: virus, air. Meningitis: often a bacterium, droplets.
+Tracing: compare the per cent of ill people in each group. Well A 60%, well B 4%.
+Vaccine: teaches white blood cells; they remember.
+If most are vaccinated, the weak are protected too. Measles: about 95%.
+Public health: health of the whole community.
+ORS at home: 1 litre clean water, 6 level teaspoons sugar, half a level teaspoon salt.
+Plan: goal, tasks, names, date, cost, measure.
+[eval]1. Name the five links of the chain of infection.
+2. How does (a) cholera (b) tuberculosis spread?
+3. Of 30 people who ate rice 18 fell ill, of 60 who did not 3. Calculate both percentages. What do you suspect?
+4. How does a vaccine protect?
+5. Why must tuberculosis medicine be taken to the end?
+6. What is the task of the Nigeria Centre for Disease Control and Prevention?
+Answers:
+1. Pathogen, source, way out, road, new host.
+2. (a) by water and food with faeces (b) by air from coughing.
+3. 60% and 5%; the rice is the likely source.
+4. It lets white blood cells make antibodies and remember the pathogen, without the disease.
+5. Otherwise some bacteria survive, the illness comes back, and the bacteria may become resistant.
+6. It watches for outbreaks and leads the fight against them.
+[conc]Repeat the vote about the nurse. Students explain with the numbers why the well is the right place, while the sick get ORS at the same time.
+[assi]1. Write the plan of your group as a letter to the principal.
+2. Make a card for your family: signs of danger in diarrhoea (sunken eyes, no urine, very weak) and what to do.
+3. A disease begins with 2 patients and doubles every 3 days. How many new patients are there on day 12?
+4. Someone says, "I am healthy, so I need no vaccine." Answer in three sentences.
+Answers:
+3. Day 3: 4, day 6: 8, day 9: 16, day 12: 32.
+4. For example: a vaccine works before you are ill. Even healthy people can fall ill and pass the germ on. It also protects babies and weak people near you.
+
+=== new 3 8
+cov: Physical Hazards
+top: Physical Hazards
+sub: Heat, noise, radiation, electricity, falls and water: harm to the body and prevention
+care: Read this first: a student may have scars from burns or have lost someone in fire, flood or on the road. Do not ask. First aid here is a first step only; every serious case goes to a hospital. Never try electricity or fire in class.
+[obj]1. define hazard and risk and name six physical hazards.
+2. explain how each harms cells or organs.
+3. give the first help for burns, heat stroke and electric shock.
+4. calculate safe times for loud sound.
+5. inspect a place and suggest protection.
+[mat]Two bottles of water with thermometer, one wrapped in black cloth and one in white (set in the sun before the lesson), a boiled and a raw egg or a picture, paper for a checklist, clean water, cloth.
+[prev]Students know homeostasis, proteins and enzymes, nerves, skin as an organ of cooling, and noise as pollution.
+[intro]Show the raw and the boiled egg white. "Can I make the boiled one clear again by cooling it?" No. "Protein in our body behaves in the same way. That is why a fever of 42 °C, a pot of hot oil or a live wire is not a small matter. Today's dangers have no germ."
+[pres]Step 1: Two words. A hazard is anything that can cause harm. The risk is the chance that it really does so, and how bad it would be. A deep well is a hazard; with a wall and lid the risk is small. Physical hazards harm by energy or force. Others are chemical (acid) and biological (germs). Students sort: loud generator, bleach, wet floor, mosquito.
+
+Step 2: Heat. Above about 42 °C proteins and enzymes in the body change shape and stop working. Read the two bottles: the black one is warmer. Dark cloth takes up more heat.
+Burn: skin cells die, plasma leaks out, germs enter. First help: cool with clean running water for 20 minutes; no oil, toothpaste, egg or ice; cover loosely with a clean cloth.
+Heat stroke: hot, confused, often no sweat. Bring to the shade, wet and fan the person, send for help at once.
+Fire: out, stay low, call for help; water never on burning oil.
+
+Step 3: Noise. The fine hair cells of the inner ear die and do not grow again. A common rule: 85 decibels is allowed for 8 hours; for every 3 decibels more the time is halved.
+88: 4 hours. 91: 2 hours. 94: 1 hour. 97: 30 minutes. 100: 15 minutes.
+Draw Figure 1 on the board. Ringing ears after a party are a warning.
+End of the first period.
+
+Step 4: Radiation. Ultraviolet light of the sun damages DNA; people with albinism have little melanin and need hat, long sleeves and shade most. X-rays and rays of radioactive substances pass through the body and can change genes. Doctors use small doses when the benefit is larger; staff stand behind a lead shield. Never look into the sun or a welding arc: the light burns the cells of the eye.
+
+Step 5: Electricity, force and water. Nerves and the heart work with tiny electrical signals. Current from the mains disturbs them: muscles cramp, the hand cannot let go, the heart may stop. Wet skin lets more current through. First help: do not touch the person; switch off, or push the wire away with dry wood while standing on something dry; call for help; if there is no breath, a trained person begins resuscitation.
+Stay far away from a fallen power line.
+Falls, road accidents and heavy loads break bones and injure the brain: helmet, seat belt, dry floor, ladder held by a second person. In drowning water stops gas exchange in the lungs, and the brain suffers within minutes. Throw a rope or a jerrycan, do not jump in untrained. Never walk through flood water.
+
+Step 6: Inspection. Draw Figure 2 on the board: harm × chance, each from 1 to 3. Groups walk for eight minutes and give points: open well 3 × 2 = 6, wet step 2 × 3 = 6, loose poster 1 × 1 = 1. The highest number is dealt with first. Best order of protection: remove the hazard, put a barrier, warn, protective clothing.
+
+Board summary:
+Hazard: can cause harm. Risk: chance and size of the harm.
+Physical hazards: heat, noise, radiation, electricity, falls and force, water.
+Heat above about 42 °C changes proteins. Burn: 20 minutes of running water, clean cloth.
+Noise: 85 decibels 8 hours; +3 decibels, half the time.
+Ultraviolet light and X-rays damage DNA: shade, clothes, lead shield.
+Electric shock: do not touch, switch off first.
+Drowning: throw something that floats.
+Risk points = harm × chance. Remove, barrier, warning, clothing.
+[eval]1. What is the difference between hazard and risk?
+2. Why can very high body temperature kill cells?
+3. Musa's hand is burned by hot oil. State what to do and one thing not to do.
+4. A mill has 91 decibels. How long may a worker stay without ear protection in a day?
+5. Why is wet skin dangerous near electricity?
+6. A hazard has harm 3 and chance 3, another harm 2 and chance 2. Which is treated first?
+Answers:
+1. A hazard can cause harm; the risk is the chance that it does and how bad it would be.
+2. Proteins and enzymes change their shape and no longer work.
+3. Cool with clean running water for 20 minutes and cover with a clean cloth; no oil, toothpaste, egg or ice.
+4. 2 hours.
+5. It lets more current pass into the body.
+6. The first: 3 × 3 = 9 against 2 × 2 = 4.
+[conc]Every group reads its highest number and names the one measure that removes the hazard, and who must be told. The list goes to the principal the same day.
+[assi]1. Inspect your home with the same table: at least five hazards with points and a measure for each.
+2. By the rule of Step 3, for how long is 103 decibels allowed?
+3. A roofer works from 11 a.m. to 3 p.m. in a black shirt without a hat and drinks little. Name three dangers and three changes.
+Answers:
+2. Half of 15 minutes: 7.5 minutes.
+3. Heat stroke, damage by ultraviolet light, fall from the roof. Work early or late, light long clothes and hat, much water, a rope or a second person.
+
+=== adapt s2-biology-3-04 3 9
+cov: Conservation of Natural Resources | Problem Solving in Biology
+top: Conservation of Natural Resources
+sub: Resources, parks and reserves, and solving a conflict over a forest
+[obj]1. distinguish renewable from non-renewable resources.
+2. name parks, reserves and other ways of protection.
+3. name endangered animals and causes of their loss.
+4. calculate whether a use is sustainable.
+5. work out an answer to a conservation problem in six steps.
+[mat]Map of Nigeria or Figure 1, cards with names of parks and states, 100 beans or stones for each group as fish, role cards (farmer, hunter, ranger, trader, student).
+[prev]Students know waste, deforestation and conservation from SS 1, population growth, and the six steps of problem solving.
+[pres]Step 1: Resources. A natural resource is something from nature that people use. Renewable: grows or flows again if we do not take too much (forest, fish, water, soil only very slowly). Non-renewable: is used up (oil, gas, coal, tin). Students sort ten examples.
+Sustainable use takes no more than grows again. Play with 100 beans as fish: each year half as many as are left are born, but the pond holds at most 100. Group A catches 30 a year: 70 left, + 35 = 105, so 100 again. Group B catches 50: 50 + 25 = 75; next year 25 left + 12 = 37; then nothing to catch. Who eats more fish in five years? (A: 5 × 30 = 150. B: 50 + 50 + 37 = 137, and the pond is empty.)
+
+Step 2: Ways of protection. In place (in situ): parks and reserves, the whole food web lives on. Away (ex situ): zoo, botanical garden, seed bank.
+National park: federal; no hunting or farming; visitors and research. Game reserve: usually a state; hunting only by licence or not at all. Forest reserve: felling only by permit.
+
+Step 3: Map. Draw Figure 1 on the board. Students place the cards: Kainji Lake, Old Oyo, Okomu, Cross River, Gashaka Gumti (the largest), Kamuku, Chad Basin; Yankari Game Reserve in Bauchi State. More parks have been added in recent years.
+End of the first period.
+
+Step 4: In danger. A species is endangered when so few are left that it may die out. In Nigeria: Cross River gorilla, chimpanzee, drill, elephant, lion, pangolin, manatee. Causes: loss of habitat, poaching, trade in ivory, scales and skins, poison, fire. A slow breeder suffers most. 24 females, one young each in 4 years: 24 ÷ 4 = 6 a year. If 9 a year are killed, the group shrinks by at least 3.
+Protectors: National Park Service and its rangers, state forestry departments, conservation societies, communities with sacred groves, and CITES, an agreement of nations that controls trade in rare species.
+
+Step 5: Solve a problem. Case: the people of a village beside a forest reserve cut trees for charcoal; the stream now dries up in February. Role cards; six steps on the board.
+1. State the problem without blame: trees and stream shrink, people need money.
+2. Facts: 300 bags of charcoal a month; no other work in the dry season.
+3. Answers: ban, more rangers, fast-growing trees for fuel, bees, better stoves, guides.
+4. Compare: cost, who gains, who loses, how soon.
+5. Choose and try for one year in one part.
+6. Measure: trees counted in plots, water in February, income.
+Groups present in two minutes. Ask each time, "Who loses, and what do you offer them?" A law alone seldom works; a share in the gain does.
+
+Board summary:
+Renewable: grows again (forest, fish). Non-renewable: is used up (oil, coal).
+Sustainable use: take no more than grows again.
+In situ: parks, reserves. Ex situ: zoo, botanical garden, seed bank.
+Parks: Kainji Lake, Old Oyo, Okomu, Cross River, Gashaka Gumti, Kamuku, Chad Basin. Game reserve: Yankari.
+Endangered: Cross River gorilla, elephant, lion, pangolin, manatee.
+Causes: habitat loss, poaching, trade, poison, fire.
+CITES controls trade in rare species.
+Problem solving: state, facts, answers, compare, try, measure.
+[eval]1. Give two renewable and two non-renewable resources.
+2. State one difference between a national park and a game reserve.
+3. In which state is (a) Okomu National Park (b) Yankari Game Reserve?
+4. What does ex situ mean? Give an example.
+5. A group has 45 females with one young each in 5 years; 12 animals are killed a year. Does it grow or shrink?
+6. Why is a trial measured in step 6?
+Answers:
+1. For example: forest, fish; oil, coal.
+2. A park is federal, a game reserve usually belongs to a state; hunting is forbidden in a park, controlled in a reserve.
+3. (a) Edo (b) Bauchi.
+4. Protection away from the natural home: zoo, botanical garden, seed bank.
+5. 45 ÷ 5 = 9 young a year; 12 are killed, so it shrinks by at least 3 a year.
+6. To see whether the answer works before it is used everywhere.
+[assi]1. Mark five national parks on an outline map of Nigeria.
+2. Solve with the six steps: people of a village quarrel over one borehole in the dry season.
+3. A pond has 200 fish; each year a quarter as many as are left after the catch are born. The pond holds at most 200. Is a catch of 40 a year sustainable? And 60?
+Answers:
+2. Answers differ; look for facts (litres a day, number of homes), at least three possible answers, a trial and a measure.
+3. 160 + 40 = 200: yes. 140 + 35 = 175: no, the number falls.
+
+=== new 3 10
+cov: Science in Media and Misinformation
+top: Science in Media and Misinformation
+sub: How to check a health or nature message
+care: Read this first: families may believe or have shared a false message, or may have been harmed by a false cure. Judge the message, not the person, and do not name products or people. Nobody stops a medicine because of this lesson.
+[obj]1. distinguish misinformation from disinformation and from opinion.
+2. check a message with six questions.
+3. explain why "it helped my uncle" is weak evidence.
+4. detect a misleading graph and a misleading percentage.
+5. write a short, true science message for the public.
+[mat]Four message cards written by the teacher (Step 3), newspaper or radio report if available, ruler, paper. No phone is needed.
+[prev]Students know fair tests, means, controls, viruses and bacteria, and vaccination.
+[intro]Read in the voice of a newsreader: "Doctors shocked! Drink from this root and malaria is gone in one night. They do not want you to know! Send this to ten people." Ask, "How did you feel? Which word made you feel it?" List shocked, secret, one night, ten people. "A message that hurries you does not want you to think."
+[pres]Step 1: Words. Science reaches us by radio, newspaper, posters, phone and talk in the bus. Misinformation: false, but the sender believes it. Disinformation: false on purpose, for money or power. Opinion: a view, which nobody can measure. Fact: can be checked. Students judge: "Mango is the best fruit" (opinion). "Mango has vitamin C" (fact). "Mango cures HIV" (false; there is no cure yet).
+
+Step 2: Six questions. Draw Figure 1 on the board.
+Who says it, and does this person know the field?
+What is the evidence: a story or a test with a control?
+How many people were tested?
+What do others say: a clinic, a textbook, a second good source?
+Who earns by it?
+When was it: is it old, or a picture from another place?
+If two answers are missing: do not pass it on. Stop, check, then share.
+
+Step 3: Cards. Groups check for six minutes and report.
+1. "Hot water with salt kills the flu virus in the throat." (No good test; the virus is inside cells. A warm drink only soothes.)
+2. "My uncle took the tea, and his cold went after five days." (Colds go by themselves in about a week. One person, no control.)
+3. "In towns with more mobile phones more people have diabetes, so phones cause it." (Two things that rise together need not cause each other. In towns people also move less and eat differently.)
+4. "New vaccine in the paper: tested on 20,000 people, half got salt water; the paper names the hospital." (Better: large, with control, a source that can be checked.)
+End of the first period.
+
+Step 4: Numbers that trick. "The new drink doubles the risk of illness!" Before: 1 in 10,000. Now: 2 in 10,000. It has doubled, yet 9,998 of 10,000 stay well. Always ask, "Double of what?"
+Draw Figure 2 on the board. The same two yields, 50 and 52 bags, look quite different when the axis begins at 48 instead of 0. Real difference: 2 ÷ 50 × 100 = 4%.
+"8 of 10 nurses like our soap": who was asked, and by whom?
+
+Step 5: Speak well. A good science message says what is known, how we know it, what is not yet known, and what to do. Scientists change their advice when better evidence comes; that is a strength.
+Write a radio text of 40 to 60 words on one theme: handwashing, treated nets, antibiotics, snake bite. Example: "A fever may be malaria, but it may also be something else. Only a test can tell. Go to the clinic within a day, above all with a small child. Take all tablets that you are given, also when you feel better. Never use the tablets of another person." Read it aloud; the class checks with the six questions.
+
+Step 6: Correct others kindly. Say the true thing first, then the reason, then the false thing once at most. Never laugh. Private talk helps more than shaming in front of all.
+
+Board summary:
+Misinformation: false, spread in good faith. Disinformation: false on purpose.
+Fact: can be checked. Opinion: a view.
+Six questions: Who? What evidence? How many? What do others say? Who earns? When?
+A story of one person is weak evidence: no control.
+Two things that rise together need not cause each other.
+Percentages: "Double of what?" Graph: where does the axis begin?
+Good message: known, how known, unknown, what to do.
+Stop, check, then share.
+[eval]1. What is the difference between misinformation and disinformation?
+2. Name four of the six questions.
+3. Why is one healed person no proof for a medicine?
+4. The risk rises from 2 in 100,000 to 3 in 100,000. A headline says "50% more danger". Is it true, and what is missing?
+5. Ice cream sales and drowning rise in the same months. Does ice cream cause drowning?
+6. Name two signs of a message that you should not trust.
+Answers:
+1. The sender of misinformation believes it; disinformation is spread false on purpose.
+2. Any four: Who? What evidence? How many? What do others say? Who earns? When?
+3. He may have become well by himself; there is no control group and only one person.
+4. True, 1 ÷ 2 × 100 = 50%, but the risk itself stays very small: 1 more in 100,000.
+5. No; hot weather raises both.
+6. Any two: secret, shock, "send to ten people", cure for everything, no source, something to buy.
+[conc]Read the first message again. The class answers the six questions in chorus with "we do not know" where nothing is said, and counts. Then a student says what one should really do with a fever.
+[assi]1. Bring one message about health or nature that you have heard. Check it with the six questions.
+2. Rewrite a frightening headline of your own invention so that it is true and calm.
+3. A graph shows pupils who passed: 60 last year, 63 this year. Draw it twice, with the axis from 0 and from 58. Which is fairer? Give the rise in per cent.
+Answers:
+3. The axis from 0 is fairer for bars; 3 ÷ 60 × 100 = 5%.
+
+=== new 3 11
+cov: Ethical Issues in Biological Research
+top: Ethical Issues in Biological Research
+sub: Consent, animals, changed genes, cloning and genetic tests
+care: Read this first: genotype, tests and illness are private. Ask nobody. Views on faith, family and life differ; let each be spoken politely and do not give your own view as the only one. Speak of people with sickle cell disorder with respect.
+[obj]1. state rules for research with people and with animals.
+2. explain changed genes, cloning and stem cells in simple words.
+3. weigh gain against risk in three cases.
+4. calculate the chances of genotypes for a couple.
+5. give reasons for a view and answer another view politely.
+[mat]Case cards, two marked coins (A and S), a sheet with two columns "for" and "against" for each group.
+[prev]Students know the four principles of bioethics and the cross of two AS parents from SS 1, research plans, and how to check a message.
+[intro]Tell: "A scientist finds a cheap medicine that saves 95 of 100 patients. She tested it on prisoners who were not told. Should the world use it? Should she get a prize?" Students first answer in writing, one line each. "Two different questions, perhaps two different answers. We need rules before the work, not after."
+[pres]Step 1: People in research. Rules grew out of real wrongs, when sick or poor people were used without their knowledge. Today an ethics committee must agree before the work begins. Informed consent: free, after an explanation in the person's language, and one may stop at any time without loss. For a child the parents agree, and the child is asked too. Results are private. The people who carry the risk should also share the gain. Try the case of the beginning: which rules were broken?
+
+Step 2: Animals. New medicines are often tested in animals first. For: many lives were saved. Against: animals feel pain. Three Rs: replace (cells, computer models), reduce (fewer animals), refine (less pain).
+
+Step 3: Changed genes. A gene is a piece of DNA that carries one piece of information. In genetic modification a gene is put into another organism or altered.
+Bacteria with the human gene for insulin make it for people with diabetes.
+Cowpea with a bacterial gene kills the pod borer; farmers in Nigeria may plant it. For: less spray, more yield. Questions: safety of food, effect on other insects, price of seed, can the farmer keep seed? Each new plant is tested before permission; people differ on how much proof is enough.
+End of the first period.
+
+Step 4: Cloning and stem cells. A clone has the same genes as its parent. Cassava cuttings are clones, known for ages. In 1996 a sheep, Dolly, was cloned from a body cell of an adult sheep; 277 attempts gave one lamb. Copying human beings is forbidden in many countries: danger for the child, and a person is no copy.
+Stem cells can still become other kinds of cells. From bone marrow they can heal some blood diseases. If they come from embryos, many people object, because they see a human life there.
+
+Step 5: Genetic tests. Draw Figure 1 on the board. Ada and Femi are invented people. He has AS, she has AA: children AA 1/2, AS 1/2, none SS. Two AS parents: each child AA 1/4, AS 1/2, SS 1/4. AS and SS: AS 1/2, SS 1/2.
+The chance is the same for every child. Questions: Who may know the result? May an employer ask? Should a faith community demand the test? What help do couples and people with SS get? A test gives knowledge, the decision stays with the people; a counsellor explains.
+
+Step 6: Debate. Three teams take insulin bacteria, borer-proof cowpea, tests before marriage. Fill in for, against, who gains, who carries the risk, which rule we want. Speak two minutes; the next team must first repeat fairly what it heard, then answer. "Because it is so" is no reason.
+
+Board summary:
+Research on people: ethics committee, informed consent, right to stop, privacy, fair share of the gain.
+Animals: replace, reduce, refine.
+Genetic modification: a gene is put in or altered. Insulin from bacteria; cowpea against the pod borer.
+Clone: same genes as the parent. Stem cells can become other cells.
+Genotypes: AA × AS: 1/2 AA, 1/2 AS. AS × AS: 1/4 AA, 1/2 AS, 1/4 SS. AS × SS: 1/2 AS, 1/2 SS.
+Test results are private. Weigh: who gains, who carries the risk?
+[eval]1. State three rules for research with people.
+2. What do the three Rs mean?
+3. Give one argument for and one question about borer-proof cowpea.
+4. Why are all plants from cuttings of one cassava plant alike in their genes?
+5. A father has AS, a mother SS. Which genotypes can the children have, and with what chance?
+6. A company wants the genotype of every person who asks for work. Judge this in two sentences.
+Answers:
+1. Any three: ethics committee, informed consent, right to stop, privacy, fair share, special care for children.
+2. Replace animals, reduce their number, refine the work so that there is less pain.
+3. For: less spraying or higher yield. Question: effect on other insects, price of seed, safety, right to keep seed.
+4. They grow by mitosis from one parent, so they are clones.
+5. AS 1/2, SS 1/2 for each child.
+6. For example: genotype is private and says nothing about how well a person can work. The demand could shut people out unfairly.
+[conc]Students read their line from the beginning again and may change it. Ask two who changed and two who did not for the reason. End: "Good science needs good questions and good conscience."
+[assi]1. Write half a page on one of the three debate cases: two reasons for, two against, your own view.
+2. Toss the two coins of an AS × AS couple 40 times. Compare with the expected numbers of AA, AS and SS.
+3. Write an explanation of four sentences for a person who is asked to join a test of a new cough syrup.
+Answers:
+2. Expected: 10 AA, 20 AS, 10 SS; real numbers differ by chance.
+3. It should say what is tested, what may go wrong, that taking part is free and can be stopped at any time, and who sees the results.
