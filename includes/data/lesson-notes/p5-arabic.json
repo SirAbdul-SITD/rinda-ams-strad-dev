@@ -1,0 +1,842 @@
+{
+ "level": "Primary 5",
+ "subject": "Arabic",
+ "names": [
+  "Arabic",
+  "Arabic Language",
+  "Arabic Studies",
+  "Arabic Lang",
+  "اللغة العربية"
+ ],
+ "notes": [
+  {
+   "id": "p5-arabic-1-01",
+   "term": 1,
+   "week": 1,
+   "topic": "الِاتِّجَاهَاتُ الْأَرْبَعَةُ",
+   "subtopic": "The four directions: north, south, east and west",
+   "minutes": 40,
+   "covers": [
+    "ي أؿ المدرس سيلة شفةية ليعرؼ قدرة معرااة\" للمفردات.",
+    "يخابر المدرس مقدرة الالاميذ على قراةة المفردات قراةة حيحة."
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. name the four directions in Arabic\n2. read the four words aloud\n3. point to each direction on a drawing\n4. tell in which direction the sun rises and sets",
+   "materials": "Figure 1, four paper cards with the Arabic words, chalk, something to fix the cards to the walls.",
+   "previous_knowledge": "Pupils know north, south, east and west in English from Social Studies. They can read Arabic words with al-.",
+   "introduction": "Ask everybody to point to the place where the sun came up this morning. Hands go in many directions. Say, \"The sun does not lose its way, but we do. Today four Arabic words help us to find the place of everything.\" If you are not sure where the east is, look at the sun before school on the day of the lesson.",
+   "presentation": "Step 1: The sun shows the way. Stand with the class so that all face the side where the sun rises. Say, \"In front of us is the east. Behind us is the west.\" Pupils stretch both arms to the sides. \"My left hand shows the north, my right hand shows the south.\" We never look straight into the sun; it hurts the eyes.\n\nStep 2: Four words. Hold up a card, say the word three times, and let the class repeat.\nnorth, ash-shamālu: الشَّمَالُ\nsouth, al-janūbu: الْجَنُوبُ\neast, ash-sharqu: الشَّرْقُ\nwest, al-gharbu: الْغَرْبُ\nIn ash-shamāl and ash-sharq the l of al- is silent and we hear a double sh. In al-janūb and al-gharb we hear the l. Say gh at the back of the mouth, softly, as when we gargle.\n\nStep 3: Draw the cross. Draw Figure 1. On most maps north is at the top. Write the words at the four ends. Pupils come out, point to an arrow and read the word.\n\nStep 4: The sun in Arabic. Say the two sentences and move your hand in a high bow from east to west.\nتُشْرِقُ الشَّمْسُ مِنَ الشَّرْقِ.‏\nتَغْرُبُ الشَّمْسُ فِي الْغَرْبِ.‏\nThe sun rises from the east. The sun sets in the west. Let pupils listen for the brothers: tushriqu and sharq, taghrubu and gharb.\n\nStep 5: Four walls. Fix each card to its real wall. Call a direction in Arabic; pupils turn on the spot and point. Then one pupil calls. Finally take the cards down and play without them.\n\nBoard summary:\nThe four directions, al-ittijāhātu l-arbaʿatu:\nالِاتِّجَاهَاتُ الْأَرْبَعَةُ\nnorth, ash-shamālu: الشَّمَالُ\nsouth, al-janūbu: الْجَنُوبُ\neast, ash-sharqu: الشَّرْقُ\nwest, al-gharbu: الْغَرْبُ\nThe sun rises from the east.\nتُشْرِقُ الشَّمْسُ مِنَ الشَّرْقِ.‏\nThe sun sets in the west.\nتَغْرُبُ الشَّمْسُ فِي الْغَرْبِ.‏\nOn most maps north is at the top, south below, east at the right and west at the left.\nWhen I face the east, the west is behind me, the north is at my left and the south at my right.\nI never look straight into the sun.",
+   "evaluation": "1. What is north in Arabic?\n2. What does this word mean? الْغَرْبُ\n3. Read this word aloud: الْجَنُوبُ\n4. From which direction does the sun rise? Say the Arabic word.\n5. You face the east. Which direction is behind you?\n6. In which two of the four words is the l of al- silent?\nAnswers:\n1. الشَّمَالُ\n2. West\n3. al-janūbu\n4. الشَّرْقُ\n5. The west: الْغَرْبُ\n6. ash-shamāl and ash-sharq",
+   "conclusion": "All stand with closed eyes. Say \"ash-shamāl\"; everybody points. Open the eyes: do all arms point to the same wall? Do it with two more directions.",
+   "assignment": "1. Draw the cross of Figure 1 and write the four Arabic words at the right ends.\n2. Find out which direction the door of your house faces. Say it in Arabic.\n3. Fill in the missing word: تَغْرُبُ الشَّمْسُ فِي ____.‏\nAnswers:\n3. الْغَرْبِ",
+   "figures": [
+    {
+     "n": 1,
+     "title": "The four directions",
+     "alt": "A cross with four arrows and Arabic words: north at the top, south at the bottom, east at the right and west at the left. The rising sun stands on the side of the east."
+    }
+   ],
+   "care": "Read this first: Nobody looks straight into the sun, not even for a moment and not through dark glasses. Find the east before school by yourself."
+  },
+  {
+   "id": "p5-arabic-1-02",
+   "term": 1,
+   "week": 2,
+   "topic": "حِوَارٌ: أَيْنَ الشَّرْقُ؟",
+   "subtopic": "A dialogue about the four directions",
+   "minutes": 40,
+   "covers": [
+    "يطالب المدرس الالاميذ ةإجراة ا وار الت يط عت ا ةات الأرةعة ..",
+    "يطالب المدرس الالاميذ ةإعادة ما مااسامعوه منو."
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. ask where a direction is\n2. answer with behind us, on the left, on the right\n3. say a dialogue of eight lines with a partner\n4. praise somebody in Arabic",
+   "materials": "Figure 1, the four direction cards, a small paper sun.",
+   "previous_knowledge": "Pupils know the four directions, \"ayna\", yamīn and yasār.",
+   "introduction": "Tell this: \"Adam and his sister Maryam go to the farm with their mother early in the morning. Adam looks round. Trees here, trees there. 'Where is north?' he asks. Maryam has no phone and no compass. But she has something in the sky.\" Ask, \"What is it?\"",
+   "presentation": "Step 1: Three helpers. Say, repeat, show with the arms.\nbehind us, khalfanā: خَلْفَنَا\non the left, ʿala l-yasāri: عَلَى الْيَسَارِ\non the right, ʿala l-yamīni: عَلَى الْيَمِينِ\nPupils know khalfa, behind. The -nā at the end says \"us\".\n\nStep 2: Listen to the talk. Draw Figure 1. Fix the paper sun to the east wall and face it. Read with two voices. Then ask in English, \"What shows Maryam the east? Where is the north?\" (the morning sun; on the left)\nآدَمُ: يَا مَرْيَمُ، أَيْنَ الشَّرْقُ؟\nمَرْيَمُ: الشَّمْسُ هُنَاكَ. هٰذَا هُوَ الشَّرْقُ.‏\nآدَمُ: وَأَيْنَ الْغَرْبُ؟\nمَرْيَمُ: الْغَرْبُ خَلْفَنَا.‏\nآدَمُ: وَأَيْنَ الشَّمَالُ؟\nمَرْيَمُ: الشَّمَالُ عَلَى الْيَسَارِ.‏\nآدَمُ: وَالْجَنُوبُ عَلَى الْيَمِينِ!‏\nمَرْيَمُ: نَعَمْ، أَحْسَنْتَ يَا آدَمُ!‏\n\nStep 3: What does it mean? Go through the lines. Maryam says, \"The sun is there. This is the east.\" Adam finds the last direction himself. aḥsanta means \"well done\" to a boy; to a girl we say:\nwell done, aḥsanti: أَحْسَنْتِ\n\nStep 4: Repeat and point. Read line by line. The class repeats and points at the same time: to the sun, over the shoulder, to the left, to the right. Then boys ask and girls answer, then the other way round.\n\nStep 5: In pairs. Partners stand side by side and face the paper sun. They say the talk with their own names and point. After two minutes they change parts. Three pairs show it. Now ask, \"It is evening and we face the setting sun. Which direction is in front of us?\" (the west; then the east is behind us and the north at our right)\n\nBoard summary:\nWhere is the east?\nأَيْنَ الشَّرْقُ؟\nThe sun is there. This is the east. (in the morning)\nالشَّمْسُ هُنَاكَ. هٰذَا هُوَ الشَّرْقُ.‏\nThe west is behind us.\nالْغَرْبُ خَلْفَنَا.‏\nThe north is on the left.\nالشَّمَالُ عَلَى الْيَسَارِ.‏\nThe south is on the right.\nالْجَنُوبُ عَلَى الْيَمِينِ.‏\nWell done! (to a boy, to a girl)\nأَحْسَنْتَ! / أَحْسَنْتِ!‏\nThis is right when we face the morning sun.\nIn the evening the sun is in the west. When we face it, the east is behind us.\nWe may look towards the sun, but never straight into it.",
+   "evaluation": "1. Ask in Arabic: Where is the north?\n2. What does khalfanā mean?\n3. What does this sentence mean? الشَّمَالُ عَلَى الْيَسَارِ.‏\n4. How does Maryam know where the east is?\n5. You face the morning sun. Say in Arabic where the west is.\n6. Praise a girl in Arabic.\nAnswers:\n1. أَيْنَ الشَّمَالُ؟\n2. Behind us\n3. The north is on the left.\n4. The morning sun is there.\n5. الْغَرْبُ خَلْفَنَا.‏\n6. أَحْسَنْتِ!‏",
+   "conclusion": "Carry the paper sun to another wall and say, \"Now the sun is here, it is morning.\" The class turns to the new sun and says where west, north and south are. Bring the sun back to its real place at the end.",
+   "assignment": "1. Copy the talk of Adam and Maryam. Read it with somebody at home.\n2. Go outside in the morning with an adult. Find the east and point to the other three directions.\n3. Put the words in order: الْيَمِينِ ، الْجَنُوبُ ، عَلَى\nAnswers:\n3. الْجَنُوبُ عَلَى الْيَمِينِ.‏",
+   "figures": [
+    {
+     "n": 1,
+     "title": "We face the morning sun",
+     "alt": "Adam and Maryam from behind. They face the rising sun. Arabic words show the directions: the east in front, the west behind, the north at their left and the south at their right."
+    }
+   ],
+   "care": "Read this first: Practise with a paper sun. Outside, children only turn towards the light and never look straight into the sun."
+  },
+  {
+   "id": "p5-arabic-1-03",
+   "term": 1,
+   "week": 3,
+   "topic": "أَسْمَعُ وَأَكْتُبُ: ب ت ث",
+   "subtopic": "I hear and write: b, t and th in a word",
+   "minutes": 40,
+   "covers": [
+    "يطالب المدرس الالاميذ على كااةةة ةعض الأ وات العرةية في لاؿ التلمة لافي لاسطةا لافي آخرىا فى كراساة\".",
+    "ي أؿ المدرس سيلة شفةية ليعرؼ قدرة الالاميذ على لعادة ما اسامعوه."
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. hear if a sound is at the beginning, in the middle or at the end of a word\n2. write bā, tā and thā in these three places\n3. write four words with the right number of dots\n4. read nine words aloud",
+   "materials": "Figure 1, slates or exercise books, chalk.",
+   "previous_knowledge": "Pupils know the letter family with one body and different dots. They can read short words.",
+   "introduction": "Teach a game with the body. \"I say an English word. Where do you hear the b? At the beginning: touch your head. In the middle: touch your belly. At the end: touch your feet.\" Say \"ball\", \"table\", \"tub\", \"rabbit\", \"crab\", \"bird\". Then say, \"Now we let our ears do this in Arabic.\"",
+   "presentation": "Step 1: Hear the b. Say each word two times. Pupils touch head, belly or feet.\na door, bābun: بَابٌ\nmilk, labanun: لَبَنٌ\na dog, kalbun: كَلْبٌ\nIn bāb the b comes two times, first and last: head and feet. In kalb it is last. (We think of the word without its small ending -un.)\n\nStep 2: Three places, three shapes. Draw Figure 1. Show how the letter looks in each place.\nat the beginning: بـ\nin the middle: ـبـ\nat the end: ـب\nAt the beginning and in the middle only a small tooth is left, with its dot. At the end the letter has its whole long bowl. If the letter before does not join, as in bāb, the last letter stands alone.\n\nStep 3: Its two brothers. The same body has other dots.\ntā has two dots above. Dates, a book, a house:\nتَمْرٌ ، كِتَابٌ ، بَيْتٌ\nthā has three dots above. A garment, a triangle, a talk:\nثَوْبٌ ، مُثَلَّثٌ ، حَدِيثٌ\nSay tamrun, kitābun, baytun, thawbun, muthallathun, ḥadīthun. Pupils show with the body where t and th are. In muthallath th comes two times.\n\nStep 4: From the ear to the hand. Write a word slowly on the board: first the bodies from right to left without lifting the chalk, then the dots, then the small signs. Pupils write it in the air, then in the book.\nلَبَنٌ\nThen dictate these. Say each word three times; after that show it for checking.\nكَلْبٌ ، تَمْرٌ ، بَيْتٌ\nGo round: is the dot below or above? Are there two or three?\n\nStep 5: Dot doctor. Write three words without the dots of today's letters. Pupils say the right word and \"heal\" it: kalb without its dot, tamr without its dots, thawb without the dots of th.\n\nBoard summary:\nI hear the sound. I find its place. I write the shape.\nbā, one dot below: بـ ، ـبـ ، ـب\nbeginning: a door بَابٌ\nmiddle: milk لَبَنٌ\nend: a dog كَلْبٌ\ntā, two dots above: تـ ، ـتـ ، ـت\nbeginning: dates تَمْرٌ\nmiddle: a book كِتَابٌ\nend: a house بَيْتٌ\nthā, three dots above: ثـ ، ـثـ ، ـث\nbeginning: a garment ثَوْبٌ\nmiddle: a triangle مُثَلَّثٌ\nend: a talk حَدِيثٌ\nFirst we write the bodies from right to left. Then we set the dots, and last the small signs.\nAt the beginning and in the middle there is a small tooth. At the end there is a long bowl.",
+   "evaluation": "1. Where do you hear the b in labanun: at the beginning, in the middle or at the end?\n2. What does this word mean? تَمْرٌ\n3. Write tā as it looks at the beginning of a word.\n4. How many dots has thā, and where are they?\n5. Write the word that the teacher says: kalbun.\n6. In which word is the t at the end? كِتَابٌ ، بَيْتٌ\nAnswers:\n1. In the middle\n2. Dates\n3. تـ\n4. Three dots, above\n5. كَلْبٌ\n6. بَيْتٌ",
+   "conclusion": "Say the nine words once more in mixed order for the body game: head, belly, feet. For muthallath pupils must touch two places. End with \"aḥsantum!\", which means \"well done, all of you\".",
+   "assignment": "1. Write each of the nine words two times.\n2. Draw a door, a dog and a house. Write the Arabic word below each.\n3. Which letter do we need? (a) the sound in the middle of kitābun, after the i (b) the sound in the middle of labanun\nAnswers:\n3. (a), then (b):\nت\nب",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Three letters in three places",
+     "alt": "A table read from right to left: beginning, middle, end. First row bā: door, milk, dog. Second row tā: dates, book, house. Third row thā: garment, triangle, a talk. Each box shows the shape of the letter."
+    }
+   ]
+  },
+  {
+   "id": "p5-arabic-1-04",
+   "term": 1,
+   "week": 4,
+   "topic": "اِذْهَبْ إِلَى الْيَمِينِ",
+   "subtopic": "Go to the right: showing the way",
+   "minutes": 40,
+   "covers": [
+    "يطالب المدرس الالاميذ ةإعادة ما مااسامعوه منو.",
+    "ي أؿ المدرس سيلة شفةية ليعرؼ قدرة معرااة\" للمفردات."
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. tell somebody to go right, left, forward or back in Arabic\n2. do what they hear\n3. use the right word for a boy and for a girl\n4. lead a partner through a small course",
+   "materials": "Free space in the classroom or yard, chairs or bags as a course, Figure 1.",
+   "previous_knowledge": "Pupils know yamīn, yasār and \"qif\" from the traffic light in Primary 4.",
+   "introduction": "Walk to the door, but turn wrong again and again: to the window, to the board, to a desk. Say sadly, \"I want to go to the door. Who can lead me? But only in Arabic!\" Collect what they already know: yamīn, yasār, qif.",
+   "presentation": "Step 1: The word for go. There is one word for a boy and one for a girl.\ngo! (to a boy), idhhab: اِذْهَبْ\ngo! (to a girl), idhhabī: اِذْهَبِي\nThe dh has the tongue between the teeth. Say the word to single pupils; each one walks two steps on hearing the right form. If the form is wrong, the pupil stays and smiles.\n\nStep 2: Four ways. Say each piece with a big arm movement.\nto the right, ila l-yamīni: إِلَى الْيَمِينِ\nto the left, ila l-yasāri: إِلَى الْيَسَارِ\nforward, straight on, ila l-amāmi: إِلَى الْأَمَامِ\nback, ila l-khalfi: إِلَى الْخَلْفِ\nTurn your back to the class when you show right and left, so that your right hand is on their right side too.\n\nStep 3: Put them together. Draw Figure 1, four arrows round a child seen from behind. Read and act.\nاِذْهَبْ إِلَى الْأَمَامِ.‏\nاِذْهَبْ إِلَى الْيَمِينِ.‏\nاِذْهَبِي إِلَى الْيَسَارِ.‏\nقِفْ!‏\nGo forward. Go to the right. Go to the left (to a girl). Stop! To a girl we say:\nstop! qifī: قِفِي\n\nStep 4: Repeat and send on. Pupils sit in groups of four. The first whispers a command to the second, the second repeats it to the third, and so on. The last one gets up and does it. Did the command come home whole?\n\nStep 5: Lead your friend. Lay a course with bags and chairs. One pupil walks slowly with open eyes and does only what the partner says: idhhab ila l-amāmi ... qif ... idhhab ila l-yamīni ... Take turns. Nobody runs and nobody walks with covered eyes. Turning is seen from the walker: his or her right hand counts, not that of the speaker.\n\nBoard summary:\ngo! idhhab / idhhabī: اِذْهَبْ / اِذْهَبِي\nstop! qif / qifī: قِفْ / قِفِي\nto the right, ila l-yamīni: إِلَى الْيَمِينِ\nto the left, ila l-yasāri: إِلَى الْيَسَارِ\nforward, ila l-amāmi: إِلَى الْأَمَامِ\nback, ila l-khalfi: إِلَى الْخَلْفِ\nGo forward. (to a boy)\nاِذْهَبْ إِلَى الْأَمَامِ.‏\nGo to the left. (to a girl)\nاِذْهَبِي إِلَى الْيَسَارِ.‏\nFor a girl the command ends in a long ī.\nWhen I show somebody the way, I think of his or her right hand and not of mine.\nI speak slowly, and I add \"please\":\nمِنْ فَضْلِكَ / مِنْ فَضْلِكِ",
+   "evaluation": "1. What does ila l-amāmi mean?\n2. Say to a boy in Arabic: Go to the right.\n3. Say to a girl in Arabic: Stop!\n4. What does this sentence mean? اِذْهَبِي إِلَى الْيَسَارِ.‏\n5. Is the command in question 4 for a boy or for a girl?\n6. A friend stands face to face with you. Whose right hand counts when you show the friend the way?\nAnswers:\n1. Forward, straight on\n2. اِذْهَبْ إِلَى الْيَمِينِ.‏\n3. قِفِي!‏\n4. Go to the left.\n5. For a girl\n6. The right hand of the friend",
+   "conclusion": "Now the class leads you to the door with Arabic commands. At the door say, \"shukran, aḥsantum!\"",
+   "assignment": "1. Copy the four ways with their meanings. Draw an arrow beside each.\n2. Lead somebody at home from the door to a chair with Arabic commands.\n3. Change it for a girl: اِذْهَبْ إِلَى الْخَلْفِ.‏\nAnswers:\n3. اِذْهَبِي إِلَى الْخَلْفِ.‏",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Four ways to go",
+     "alt": "A child seen from behind with four arrows and Arabic words: forward, back, to the right and to the left. Right is the right hand of the child."
+    }
+   ],
+   "care": "Read this first: Children walk slowly and with open eyes. Clear the way of bags and sharp corners. A child who cannot walk leads the partner or moves a toy."
+  },
+  {
+   "id": "p5-arabic-1-05",
+   "term": 1,
+   "week": 5,
+   "topic": "الْأَعْدَادُ مِنْ ٣١ إِلَى ٤٩",
+   "subtopic": "Number words from 31 to 49",
+   "minutes": 40,
+   "covers": [
+    "يطالب المدرس الالاميذ ةتااةة ةعض الأعداد العرةية فى كراساة\".",
+    "ي أؿ المدرس سيلة شفةية ليعرؼ قدرة معرااة\" للمفردات."
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. say the numbers from 31 to 49 in Arabic\n2. build a number word from its ones and its ten\n3. write five of the number words\n4. match words and Arabic figures",
+   "materials": "Number strips, two rows of cards (ones and tens), Figure 1.",
+   "previous_knowledge": "Pupils can say and write 21 to 29 in words and know the tens to one hundred.",
+   "introduction": "Put 34 seeds on a table: three heaps of ten and four single ones. Ask, \"How many?\" Then ask, \"In English I say thirty-four, first the ten. Who remembers what an Arabic speaker says first?\" (the four) Let one pupil say 24 in Arabic as a proof.",
+   "presentation": "Step 1: The rule that we know. Say 24 and then change only the ten.\n24 ٢٤ أَرْبَعَةٌ وَعِشْرُونَ\n34 ٣٤ أَرْبَعَةٌ وَثَلَاثُونَ\n44 ٤٤ أَرْبَعَةٌ وَأَرْبَعُونَ\narbaʿatun wa ʿishrūna, arbaʿatun wa thalāthūna, arbaʿatun wa arbaʿūna. \"Four and twenty, four and thirty, four and forty.\"\n\nStep 2: Build it with cards. Draw Figure 1. Lay a card with the ones at the right, a card with \"wa\" and a card with the ten at the left. Pupils read from the right.\n35: خَمْسَةٌ وَثَلَاثُونَ\n41: وَاحِدٌ وَأَرْبَعُونَ\nNote: from 31 on the first word for one is again wāḥid. The word for two is ithnān:\n32: اِثْنَانِ وَثَلَاثُونَ\n\nStep 3: Count together. Clap for each number from 31 to 39. In fast counting we leave out the last endings: wāḥid wa thalāthūn, ithnān wa thalāthūn, thalātha wa thalāthūn ... Stop before 40 and wait: a new ten begins, arbaʿūn. Go on to 49 with stamping feet.\n\nStep 4: Listen for the trap. Three and four can be mixed up. Say a number, pupils write the Arabic figures.\nثَلَاثَةٌ وَأَرْبَعُونَ\nأَرْبَعَةٌ وَثَلَاثُونَ\nThe first is 43, ٤٣ , the second is 34, ٣٤ . \"The ones come first in the ear, but they stand at the right in the figures.\"\n\nStep 5: Write number words. Write slowly for all to copy:\nسَبْعَةٌ وَثَلَاثُونَ\nThe wa is written close to the ten, with no gap. Then pupils write 38 and 46 alone and compare with a partner.\nثَمَانِيَةٌ وَثَلَاثُونَ\nسِتَّةٌ وَأَرْبَعُونَ\n\nBoard summary:\nFirst the ones, then wa, then the ten.\n30 ٣٠ ثَلَاثُونَ\n31 ٣١ وَاحِدٌ وَثَلَاثُونَ\n32 ٣٢ اِثْنَانِ وَثَلَاثُونَ\n33 ٣٣ ثَلَاثَةٌ وَثَلَاثُونَ\n35 ٣٥ خَمْسَةٌ وَثَلَاثُونَ\n39 ٣٩ تِسْعَةٌ وَثَلَاثُونَ\n40 ٤٠ أَرْبَعُونَ\n41 ٤١ وَاحِدٌ وَأَرْبَعُونَ\n44 ٤٤ أَرْبَعَةٌ وَأَرْبَعُونَ\n46 ٤٦ سِتَّةٌ وَأَرْبَعُونَ\n48 ٤٨ ثَمَانِيَةٌ وَأَرْبَعُونَ\n49 ٤٩ تِسْعَةٌ وَأَرْبَعُونَ\nTake care: 34 and 43 sound alike. I listen to the last word: it tells me the ten.\nThe small word wa, \"and\", is written together with the word after it.",
+   "evaluation": "1. Which number is this? خَمْسَةٌ وَأَرْبَعُونَ\n2. Say 31 in Arabic.\n3. Write 39 as a word.\n4. Which do we say first in Arabic, the ones or the ten?\n5. Write in Arabic figures: ثَلَاثَةٌ وَأَرْبَعُونَ\n6. Which number comes after 39? Say it in Arabic.\nAnswers:\n1. 45\n2. وَاحِدٌ وَثَلَاثُونَ\n3. تِسْعَةٌ وَثَلَاثُونَ\n4. The ones\n5. ٤٣\n6. أَرْبَعُونَ",
+   "conclusion": "Nine pupils hold a ones card, two pupils hold the tens. Call an English number: the right pair steps forward and says it in Arabic, the ones pupil first.",
+   "assignment": "1. Copy the numbers 31 to 35 as figures and words.\n2. Write as words: 36 and 42.\n3. Which numbers are these? (a) sabʿa wa arbaʿūn (b) thamāniya wa thalāthūn\nAnswers:\n2. 36 سِتَّةٌ وَثَلَاثُونَ\n42 اِثْنَانِ وَأَرْبَعُونَ\n3. (a) 47 (b) 38",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Cards for a number word",
+     "alt": "Two rows of cards read from the right: five, and, thirty give 35; one, and, forty give 41. Below each row stands the whole Arabic number word."
+    }
+   ]
+  },
+  {
+   "id": "p5-arabic-1-06",
+   "term": 1,
+   "week": 6,
+   "topic": "أَمَاكِنُ فِي الْمَدِينَةِ",
+   "subtopic": "Places in the town",
+   "minutes": 40,
+   "covers": [
+    "ي أؿ المدرس سيلة شفةية ليعرؼ قدرة معرااة\" للمفردات.",
+    "يخابر المدرس مقدرة الالاميذ على قراةة المفردات قراةة حيحة."
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. name six places of a town in Arabic\n2. read the six words with al-\n3. say where they go\n4. tell what people do in each place",
+   "materials": "Figure 1, six large cards with the place names, a small bag.",
+   "previous_knowledge": "Pupils know madrasa and bayt, and can say \"adhhabu ila\", I go to.",
+   "introduction": "Put a card with a drawn book, a tomato, a bandage and a pen in a bag. Pupils draw one after the other and say where people need or get this thing. Then ask, \"Who can tell the shortest story: Mother leaves the house in the morning. Where does she go?\"",
+   "presentation": "Step 1: Six places. Draw Figure 1. Say each word three times while you point.\nthe market, as-sūqu: السُّوقُ\nthe hospital, al-mustashfā: الْمُسْتَشْفَى\nthe mosque, al-masjidu: الْمَسْجِدُ\nthe church, al-kanīsatu: الْكَنِيسَةُ\nthe library, al-maktabatu: الْمَكْتَبَةُ\nthe farm, al-mazraʿatu: الْمَزْرَعَةُ\nThe word al-mustashfā ends with a long ā that is written with a yā without dots.\n\nStep 2: A secret of place words. Write four words. Ask, \"What do you see at the beginning?\"\nمَدْرَسَةٌ ، مَسْجِدٌ ، مَكْتَبَةٌ ، مَزْرَعَةٌ\nAll begin with ma-. Many Arabic words for places do. In madrasa people learn, darasa; in maktaba there are books, kitāb. When you meet a new word with ma-, it is good to ask, \"Is it a place?\"\n\nStep 3: What do people do there? Say an action in English; pupils answer with the place in Arabic. \"We buy yams.\" \"A nurse washes a wound.\" \"We read quietly.\" \"Muslims pray.\" \"Christians pray.\" \"Maize grows.\" Speak of mosque and church with the same respect.\n\nStep 4: I go to ... The piece is already known.\nأَذْهَبُ إِلَى السُّوقِ.‏\nأَذْهَبُ إِلَى الْمَكْتَبَةِ.‏\nI go to the market. I go to the library. After ila the word ends in -i. Only al-mustashfā keeps its long ā:\nأَذْهَبُ إِلَى الْمُسْتَشْفَى.‏\n\nStep 5: Town walk. Fix the six cards in the room. Pupils walk quietly from card to card. When you clap, everybody stops at the nearest card, reads it, and says to a neighbour, \"adhhabu ila ...\" with that place. Play five rounds.\n\nBoard summary:\nPlaces in the town, amākinu fi l-madīnati:\nأَمَاكِنُ فِي الْمَدِينَةِ\nthe market, as-sūqu: السُّوقُ\nthe hospital, al-mustashfā: الْمُسْتَشْفَى\nthe mosque, al-masjidu: الْمَسْجِدُ\nthe church, al-kanīsatu: الْكَنِيسَةُ\nthe library, al-maktabatu: الْمَكْتَبَةُ\nthe farm, al-mazraʿatu: الْمَزْرَعَةُ\nI go to the market.\nأَذْهَبُ إِلَى السُّوقِ.‏\nI go to the hospital.\nأَذْهَبُ إِلَى الْمُسْتَشْفَى.‏\nMany words for places begin with ma-:\nمَدْرَسَةٌ ، مَسْجِدٌ ، مَكْتَبَةٌ\nWe buy at the market. Nurses and doctors help us in the hospital. We read in the library and we are quiet there.",
+   "evaluation": "1. What is the market in Arabic?\n2. What does this word mean? الْمَكْتَبَةُ\n3. Where do we go when somebody is badly hurt? Say it in Arabic.\n4. Say in Arabic: I go to the farm.\n5. How do many Arabic words for places begin?\n6. Read this word aloud: الْكَنِيسَةُ\nAnswers:\n1. السُّوقُ\n2. The library\n3. الْمُسْتَشْفَى\n4. أَذْهَبُ إِلَى الْمَزْرَعَةِ.‏\n5. With ma-\n6. al-kanīsatu",
+   "conclusion": "Say, \"I hear fish, tomatoes and loud voices!\" The class answers, \"as-sūq!\" Let three pupils describe a place with sounds or smells only.",
+   "assignment": "1. Copy the six places with their meanings.\n2. Write two true sentences with \"adhhabu ila\".\n3. Which word is not a place? مَزْرَعَةٌ ، تَمْرٌ ، سُوقٌ\nAnswers:\n3. تَمْرٌ (dates)",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Six places in the town",
+     "alt": "Six pictures from right to left with Arabic words: market, hospital, mosque; church, library with bookshelves, farm."
+    }
+   ],
+   "care": "Read this first: Speak of mosque and church with the same respect. No child has to say where or whether the family prays."
+  },
+  {
+   "id": "p5-arabic-1-07",
+   "term": 1,
+   "week": 7,
+   "topic": "أَسْمَعُ وَأَكْتُبُ: ج ح خ",
+   "subtopic": "I hear and write: j, ḥ and kh in a word",
+   "minutes": 40,
+   "covers": [
+    "يطالب المدرس الالاميذ على كااةةة ةعض الأ وات العرةية في لاؿ التلمة لافي لاسطةا لافي آخرىا فى كراساة\".",
+    "يخابر المدرس مقدرة الالاميذ على النطق ال لي\" ةالنص المخاار."
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. tell the sounds j, ḥ and kh apart in words\n2. write the three letters at the beginning, in the middle and at the end\n3. read nine words clearly\n4. write three words from dictation",
+   "materials": "Figure 1, three small paper circles as dots, slates or books.",
+   "previous_knowledge": "Pupils can write bā, tā and thā in the three places of a word. They know the sounds ḥ and kh.",
+   "introduction": "Draw one hook on the board, like an open mouth with a long belly, and no dot. Hold a paper dot into the belly, above it, then take it away. Pupils say the sound each time: j, kh, ḥ. Ask, \"One dot travels and the sound changes. Who can be faster than the dot?\"",
+   "presentation": "Step 1: Three sounds. Pupils hold a hand before the mouth.\njīm, j as in \"jam\": ج\nḥā, a strong breath from deep in the throat: ح\nkhā, rough, at the back of the mouth: خ\nSay pairs and let them show the dot with a finger: below the hand for j, above for kh, a closed fist for ḥ.\n\nStep 2: Beginning, middle, end. Draw Figure 1 and read the words row by row.\nj: a camel, a tree, a tower\nجَمَلٌ ، شَجَرَةٌ ، بُرْجٌ\nḥ: a horse, a sea, salt\nحِصَانٌ ، بَحْرٌ ، مِلْحٌ\nkh: bread, a palm tree, a watermelon\nخُبْزٌ ، نَخْلَةٌ ، بِطِّيخٌ\nSay jamalun, shajaratun, burjun; ḥiṣānun, baḥrun, milḥun; khubzun, nakhlatun, biṭṭīkhun.\n\nStep 3: Look at the shapes. At the beginning and in the middle the hook is short, and the line runs on to the left. At the end the great belly comes out below the line.\nجـ ، ـجـ ، ـج\nAfter r in burj the letter stands alone, because r does not hold hands to its left:\nج\n\nStep 4: Write together. Say the word, pupils say the first sound and its place, then they write.\nجَمَلٌ\nبَحْرٌ\nمِلْحٌ\nThe belly of the last letter hangs under the line, like a hammock between two trees. Check: jamal has its dot in the belly, baḥr has only the dot of b, milḥ has no dot at all.\n\nStep 5: Clear or not clear? Partners sit face to face. One reads a word from the board, the other points to it. If the wrong word is pointed to, the reader tries to make the sound clearer. Then they change. This shows both how well they speak and how well they listen.\n\nBoard summary:\njīm, one dot in the belly: جـ ، ـجـ ، ـج\na camel جَمَلٌ\na tree شَجَرَةٌ\na tower بُرْجٌ\nḥā, no dot: حـ ، ـحـ ، ـح\na horse حِصَانٌ\nthe sea بَحْرٌ\nsalt مِلْحٌ\nkhā, one dot above: خـ ، ـخـ ، ـخ\nbread خُبْزٌ\na palm tree نَخْلَةٌ\na watermelon بِطِّيخٌ\nAt the beginning and in the middle we write a short hook. At the end the big belly hangs under the line.\nThe dot makes the sound: below is j, above is kh, no dot is ḥ.\nbaḥrun means \"a sea\". The sea is al-baḥru.",
+   "evaluation": "1. Which of the three letters has no dot?\n2. What does this word mean? خُبْزٌ\n3. Where is the sound ḥ in milḥun: beginning, middle or end?\n4. Write khā as it looks at the beginning of a word.\n5. Write the word that the teacher says: jamalun.\n6. Which word has j in the middle? بُرْجٌ ، شَجَرَةٌ\nAnswers:\n1. ḥā: ح\n2. Bread\n3. At the end\n4. خـ\n5. جَمَلٌ\n6. شَجَرَةٌ",
+   "conclusion": "The dot game once more, now with words: draw the hook at the beginning of \"-amal\", put the dot in, and pupils read jamal. Clean the board together and count today's new words on the fingers.",
+   "assignment": "1. Write each of the nine words two times.\n2. Draw a palm tree and a camel and write the words below.\n3. Set the dots: which letter needs one so that the word means \"bread\"? حُبْزٌ\nAnswers:\n3. The first letter needs a dot above: خُبْزٌ",
+   "figures": [
+    {
+     "n": 1,
+     "title": "The hook with and without a dot",
+     "alt": "A table read from right to left: beginning, middle, end. Row jīm: camel, tree, tower. Row ḥā: horse, sea, salt. Row khā: bread, palm tree, watermelon. Each box shows the shape of the letter."
+    }
+   ]
+  },
+  {
+   "id": "p5-arabic-1-08",
+   "term": 1,
+   "week": 8,
+   "topic": "السُّوقُ شَمَالَ الْمَدْرَسَةِ",
+   "subtopic": "Reading sentences: The market is north of the school",
+   "minutes": 40,
+   "covers": [
+    "يخابر المدرس مقدرة الالاميذ على قراةة ا م\" المخاارة \"",
+    "يطالب المدرس الالاميذ ةإجراة ا وار الت يط عت ا ةات الأرةعة .."
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. say north of, south of, east of and west of in Arabic\n2. read four sentences about a town plan\n3. find a place on the plan from a sentence\n4. answer a question with \"where\"",
+   "materials": "Figure 1 on the board, small papers with the names of places, stones or bottle tops.",
+   "previous_knowledge": "Pupils know the four directions and six places of the town.",
+   "introduction": "Draw a small square in the middle of the board: \"This is our school.\" Ask, \"Which places lie round our school? What do you pass when you come from home?\" Set a dot for each on the board. Say, \"Without words for directions our plan is only dots. Let us give it words.\"",
+   "presentation": "Step 1: From the noun to the place. Say the two forms, first alone, then before a place.\nthe north, ash-shamālu: الشَّمَالُ\nnorth of the school, shamāla l-madrasati: شَمَالَ الْمَدْرَسَةِ\nIn front of the place there is no al- and the word ends in -a. The same with the others:\nجَنُوبَ ، شَرْقَ ، غَرْبَ\njanūba, south of; sharqa, east of; gharba, west of.\n\nStep 2: Read the plan. Draw Figure 1. North is at the top. Read each sentence, and a pupil lays a finger on the place.\nالسُّوقُ شَمَالَ الْمَدْرَسَةِ.‏\nالْمُسْتَشْفَى جَنُوبَ الْمَدْرَسَةِ.‏\nالْمَزْرَعَةُ شَرْقَ الْمَدْرَسَةِ.‏\nالْمَكْتَبَةُ غَرْبَ الْمَدْرَسَةِ.‏\nThe market is north of the school. The hospital is south of the school. The farm is east of the school. The library is west of the school.\n\nStep 3: Read alone. Cover the plan. Pupils read a sentence and show with the arm where the place is: up for north, down for south, right for east, left for west. Rows, pairs and single pupils read.\n\nStep 4: Ask with ayna. Uncover the plan. Partners ask and answer.\nأَيْنَ السُّوقُ؟\nالسُّوقُ شَمَالَ الْمَدْرَسَةِ.‏\nThen a small puzzle: \"The market is north of the school. Where is the school, seen from the market?\" (south of it)\nالْمَدْرَسَةُ جَنُوبَ السُّوقِ.‏\n\nStep 5: Our own plan. Pupils draw a square for the school and set stones round it on the desk. One says a sentence with a new place, for example the river or the house of Musa, and the other lays the stone. They look whether north is at the top each time.\n\nBoard summary:\nnorth of the school: شَمَالَ الْمَدْرَسَةِ\nsouth of the school: جَنُوبَ الْمَدْرَسَةِ\neast of the school: شَرْقَ الْمَدْرَسَةِ\nwest of the school: غَرْبَ الْمَدْرَسَةِ\nThe market is north of the school.\nالسُّوقُ شَمَالَ الْمَدْرَسَةِ.‏\nThe farm is east of the school.\nالْمَزْرَعَةُ شَرْقَ الْمَدْرَسَةِ.‏\nWhere is the hospital?\nأَيْنَ الْمُسْتَشْفَى؟\nThe hospital is south of the school.\nالْمُسْتَشْفَى جَنُوبَ الْمَدْرَسَةِ.‏\nBefore I read a plan, I ask: where is north?\nIf the market is north of the school, then the school is south of the market.\n\"The north\" is ash-shamālu. \"North of\" is shamāla, without al-.",
+   "evaluation": "1. What does this sentence mean? الْمَكْتَبَةُ غَرْبَ الْمَدْرَسَةِ.‏\n2. Look at Figure 1. Where is the market? Answer in Arabic.\n3. Which place is south of the school in Figure 1?\n4. Fill in the direction for Figure 1: الْمَزْرَعَةُ _‏___ الْمَدْرَسَةِ.‏\n5. Ask in Arabic: Where is the library?\n6. The river is east of the farm. Where is the farm, seen from the river?\nAnswers:\n1. The library is west of the school.\n2. السُّوقُ شَمَالَ الْمَدْرَسَةِ.‏\n3. The hospital: الْمُسْتَشْفَى\n4. شَرْقَ\n5. أَيْنَ الْمَكْتَبَةُ؟\n6. West of the river",
+   "conclusion": "Rub out the four places from the plan, one after another. The class says each time the whole sentence for the place that is gone.",
+   "assignment": "1. Copy the four sentences of the plan.\n2. Draw a plan with your house in the middle and two places round it. Write a sentence for each.\n3. Write in Arabic: The mosque is north of the market.\nAnswers:\n3. الْمَسْجِدُ شَمَالَ السُّوقِ.‏",
+   "figures": [
+    {
+     "n": 1,
+     "title": "A plan round the school",
+     "alt": "A plan with the school in the middle. The market is above it in the north, the hospital below in the south, the farm at the right in the east, the library at the left in the west. An arrow with N shows north."
+    }
+   ]
+  },
+  {
+   "id": "p5-arabic-1-09",
+   "term": 1,
+   "week": 9,
+   "topic": "حِوَارٌ: أَيْنَ الْمَكْتَبَةُ؟",
+   "subtopic": "A dialogue: a traveller asks for the way",
+   "minutes": 40,
+   "covers": [
+    "يطالب المدرس الالاميذ ةإجراة ا وار الت يط عت ا ةات الأرةعة ..",
+    "يخابر المدرس مقدرة الالاميذ على النطق ال لي\" ةالنص المخاار.",
+    "يطالب المدرس الالاميذ ةإعادة ما مااسامعوه منو."
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. ask politely for a place in the town\n2. explain the way in two steps with \"then\"\n3. say if a place is near or far\n4. act the dialogue with clear sounds",
+   "materials": "Figure 1, a bag for the traveller, chalk for two streets on the floor.",
+   "previous_knowledge": "Pupils can say \"go to the right\" and know the places of the town and the four directions.",
+   "introduction": "Play a traveller with a bag. Go to a pupil and ask without a greeting and in a rough voice, \"Hey! Library! Where?\" The class laughs. Ask, \"Would you like to help such a person? What is missing?\" (a greeting, please, a friendly voice)",
+   "presentation": "Step 1: Three new words. Say, repeat, act.\nthen, thumma: ثُمَّ\nnear, qarībun: قَرِيبٌ / قَرِيبَةٌ\nfar, baʿīdun: بَعِيدٌ / بَعِيدَةٌ\nFor near hold the hands close together, for far stretch the arms. Al-maktaba ends in the round tā, so it is qarība or baʿīda.\n\nStep 2: Listen to the talk. Draw Figure 1. Zaynab stands with her father at the door of the shop. A woman asks her. Read with two voices.\nالْمُسَافِرَةُ: صَبَاحُ الْخَيْرِ. أَيْنَ الْمَكْتَبَةُ مِنْ فَضْلِكِ؟\nزَيْنَبُ: صَبَاحُ النُّورِ. الْمَكْتَبَةُ فِي الشَّمَالِ.‏\nالْمُسَافِرَةُ: هَلِ الْمَكْتَبَةُ بَعِيدَةٌ؟\nزَيْنَبُ: لَا، هِيَ قَرِيبَةٌ. اِذْهَبِي إِلَى الْأَمَامِ.‏\nالْمُسَافِرَةُ: ثُمَّ؟\nزَيْنَبُ: ثُمَّ اذْهَبِي إِلَى الْيَمِينِ.‏\nالْمُسَافِرَةُ: شُكْرًا يَا بِنْتِي.‏\nزَيْنَبُ: عَفْوًا. مَعَ السَّلَامَةِ!‏\nal-musāfira is the traveller; bintī means \"my girl\" or \"my daughter\".\n\nStep 3: Follow the way. A pupil moves a finger on Figure 1 while you read again: north, straight on, then to the right. Ask, \"Is the library near or far? In which direction does it lie?\"\n\nStep 4: Speak it clearly. The class repeats line by line. Two places need care: the heavy ḍ in faḍliki and the ʿayn in baʿīda. \"thumma\" has a long, doubled m. After thumma the i of idhhabī is not heard: thumma dhhabī.\n\nStep 5: Play it. Draw two streets on the floor. In groups of three pupils are traveller, child and father or mother. If the traveller is a man, the child says \"idhhab\". Change the place: market, hospital, mosque, church. Say clearly, \"A child tells the way only with an adult of the family near, and never goes along with a stranger or into a car.\"\n\nBoard summary:\nWhere is the library, please? (to a girl)\nأَيْنَ الْمَكْتَبَةُ مِنْ فَضْلِكِ؟\nThe library is in the north.\nالْمَكْتَبَةُ فِي الشَّمَالِ.‏\nIs the library far?\nهَلِ الْمَكْتَبَةُ بَعِيدَةٌ؟\nNo, it is near.\nلَا، هِيَ قَرِيبَةٌ.‏\nGo straight on. (to a woman)\nاِذْهَبِي إِلَى الْأَمَامِ.‏\nThen go to the right.\nثُمَّ اذْهَبِي إِلَى الْيَمِينِ.‏\nthen, thumma: ثُمَّ\nnear, qarībun: قَرِيبٌ / قَرِيبَةٌ\nfar, baʿīdun: بَعِيدٌ / بَعِيدَةٌ\nFirst we greet, then we ask, and at the end we say thank you.\nI never go along with a stranger.",
+   "evaluation": "1. Which place does the traveller look for?\n2. What does thumma mean?\n3. Say in Arabic: No, it is near. (the library)\n4. What does this question mean? هَلِ الْمَكْتَبَةُ بَعِيدَةٌ؟\n5. Tell a man in Arabic: Go straight on.\n6. A stranger asks you to come along and show the way. What do you do?\nAnswers:\n1. The library\n2. Then\n3. لَا، هِيَ قَرِيبَةٌ.‏\n4. Is the library far?\n5. اِذْهَبْ إِلَى الْأَمَامِ.‏\n6. I do not go along. I stay with my adult or run to an adult whom I know.",
+   "conclusion": "Ask the rough question of the beginning again. This time the class teaches you, line by line, how to ask politely in Arabic.",
+   "assignment": "1. Copy the talk or the part of one person.\n2. Change the talk: the traveller looks for the market. Write the first question.\n3. Near or far? Answer in Arabic for your own house and the school.\nAnswers:\n2. أَيْنَ السُّوقُ مِنْ فَضْلِكِ؟\n3. For example: الْمَدْرَسَةُ قَرِيبَةٌ.‏",
+   "figures": [
+    {
+     "n": 1,
+     "title": "The way to the library",
+     "alt": "A street plan with north at the top. Zaynab stands with her father near the shop. A broken blue line goes straight on to the north, 1, and then to the right, 2, to the library."
+    }
+   ],
+   "care": "Read this first: Say it more than once: a child tells the way only with an adult of the family near, never goes along with a stranger and never gets into a car."
+  },
+  {
+   "id": "p5-arabic-1-10",
+   "term": 1,
+   "week": 10,
+   "topic": "نَصٌّ: مَدِينَتِي",
+   "subtopic": "Reading a text: my town",
+   "minutes": 40,
+   "covers": [
+    "يخابر المدرس مقدرة الالاميذ على النطق ال لي\" ةالنص المخاار.",
+    "يخابر المدرس مقدرة الالاميذ على قراةة ا م\" المخاارة \"",
+    "ي أؿ المدرس سيلة شفةية ليعرؼ قدرة الالاميذ على لعادة ما اسامعوه."
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. read a text of six sentences aloud\n2. tell the text again in English\n3. answer questions about the text\n4. say three sentences about their own town or village",
+   "materials": "Figure 1, the text on the board, sentence strips.",
+   "previous_knowledge": "Pupils know places, directions, near and far. They stop at a full stop and leave out the last ending.",
+   "introduction": "Ask, \"Close your eyes. You fly like a bird over our town. What do you see below you?\" Pupils name three things each in small groups. Say, \"Ibrahim did this too. Then he wrote six sentences in Arabic about his town.\"",
+   "presentation": "Step 1: Words for the text. Say and repeat.\na town, madīnatun: مَدِينَةٌ\nmy town, madīnatī: مَدِينَتِي\nthe river, an-nahru: النَّهْرُ\nnear to, qarībun min: قَرِيبٌ مِنْ\nIn madīna the round tā is at the end. When -ī, my, joins, the tā opens: madīnatī.\n\nStep 2: Listen first. Draw Figure 1. Books are closed. Read the whole text slowly, two times, and point to the picture.\nهٰذِهِ مَدِينَتِي.‏\nمَدِينَتِي كَبِيرَةٌ وَجَمِيلَةٌ.‏\nبَيْتِي قَرِيبٌ مِنَ الْمَدْرَسَةِ.‏\nالسُّوقُ فِي الشَّمَالِ، وَالنَّهْرُ فِي الْجَنُوبِ.‏\nفِي الْمَدِينَةِ مَسْجِدٌ وَكَنِيسَةٌ.‏\nأُحِبُّ مَدِينَتِي.‏\n\nStep 3: What did you hear? Ask in English, \"Is the town big or small? What is near Ibrahim's house? Where is the river?\" (big; the school; in the south) Then give the meaning: This is my town. My town is big and beautiful. My house is near the school. The market is in the north and the river is in the south. In the town there are a mosque and a church. I love my town.\n\nStep 4: Read aloud. Read sentence by sentence; the class repeats with the same rests. At the full stop leave out the last ending: jamīla, madrasa, janūb. At the comma rest only a little. Then groups read, then five single pupils. The listeners show a thumb when every word was clear.\n\nStep 5: My own town or village. Give out the sentence strips in mixed order; a group lays them in the order of the text. Then each pupil says three sentences about the real place where the school stands. A village is qarya:\nهٰذِهِ قَرْيَتِي.‏\n\nBoard summary:\nمَدِينَتِي\nهٰذِهِ مَدِينَتِي.‏\nمَدِينَتِي كَبِيرَةٌ وَجَمِيلَةٌ.‏\nبَيْتِي قَرِيبٌ مِنَ الْمَدْرَسَةِ.‏\nالسُّوقُ فِي الشَّمَالِ، وَالنَّهْرُ فِي الْجَنُوبِ.‏\nفِي الْمَدِينَةِ مَسْجِدٌ وَكَنِيسَةٌ.‏\nأُحِبُّ مَدِينَتِي.‏\nThis is my town. My town is big and beautiful. My house is near the school.\nThe market is in the north, and the river is in the south.\nIn the town there are a mosque and a church. I love my town.\na town, madīnatun: مَدِينَةٌ\na village, qaryatun: قَرْيَةٌ\nthe river, an-nahru: النَّهْرُ\nnear to, qarībun min: قَرِيبٌ مِنْ\nAt a comma I rest a little. At a full stop I stop and breathe.",
+   "evaluation": "1. What does madīnatī mean?\n2. Is Ibrahim's town big or small? Say the Arabic word.\n3. Where is the market in the text?\n4. What is in the south of the town? Say it in Arabic.\n5. Read this sentence and tell its meaning: أُحِبُّ مَدِينَتِي.‏\n6. Say in Arabic: This is my village.\nAnswers:\n1. My town\n2. Big: كَبِيرَةٌ\n3. In the north\n4. The river: النَّهْرُ\n5. uḥibbu madīnatī: I love my town.\n6. هٰذِهِ قَرْيَتِي.‏",
+   "conclusion": "The whole class reads the text as one choir, every group one sentence, the last sentence all together. Look back on the term: which was the most useful Arabic word?",
+   "assignment": "1. Copy the text and draw a picture of it.\n2. Write three sentences about your own town or village.\n3. Fill in the word from the text: بَيْتِي _‏___ مِنَ الْمَدْرَسَةِ.‏\nAnswers:\n3. قَرِيبٌ",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Ibrahim's town",
+     "alt": "A town with north at the top: the market in the north, the river in the south, a mosque, a church, and Ibrahim's house beside the school. All places have Arabic names."
+    }
+   ]
+  },
+  {
+   "id": "p5-arabic-2-01",
+   "term": 2,
+   "week": 1,
+   "topic": "أَيْنَ الْكَنْزُ؟",
+   "subtopic": "Listen and find the treasure",
+   "minutes": 40,
+   "covers": [
+    "ي أؿ المدرس سيلة شفةية ليعرؼ قدرة الالاميذ على لعادة ما اسامعوه.",
+    "يطالب المدرس الالاميذ ةإعادة ما مااسامعوه منو."
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. follow a route of four commands that they hear\n2. repeat a command exactly\n3. draw the way on a grid of squares\n4. tell in Arabic where the treasure is",
+   "materials": "A grid of squares for each pair (exercise books with squares help), a pencil, a small box with a \"treasure\" such as a paper star, Figure 1.",
+   "previous_knowledge": "Pupils know the four directions, \"go\" and the numbers to ten.",
+   "introduction": "Hold up a closed box, shake it at your ear and put it back. \"Somebody hid a kanz, a treasure, in this land.\" Show the grid on the board. \"The way to it is not written anywhere. It is only spoken, and it is spoken in Arabic. Who has ears for it?\"",
+   "presentation": "Step 1: Words of the treasure. Say and repeat.\na treasure, kanzun: كَنْزٌ\nI hear, asmaʿu: أَسْمَعُ\ngo to the north, idhhab ila sh-shamāli: اِذْهَبْ إِلَى الشَّمَالِ\ngo to the east, idhhab ila sh-sharqi: اِذْهَبْ إِلَى الشَّرْقِ\nAfter ila the direction ends in -i.\n\nStep 2: Do one way together. Draw Figure 1 without the line. The way begins at the house. North is at the top. After each direction a number tells how many squares we go.\nاِذْهَبْ إِلَى الشَّمَالِ: ثَلَاثَةٌ.‏\nاِذْهَبْ إِلَى الشَّرْقِ: أَرْبَعَةٌ.‏\nاِذْهَبْ إِلَى الْجَنُوبِ: اِثْنَانِ.‏\nاِذْهَبْ إِلَى الشَّرْقِ: وَاحِدٌ.‏\nSay one command, wait, and let a pupil draw the line. Three up, four to the right, two down, one to the right. There is the treasure!\n\nStep 3: Listen first, then draw. Pupils make a grid of six by six squares and set a house in the square at the bottom left. Read this new way. Each command is said two times. Pencils rest while you speak.\nnorth: thalātha; east: ithnān; north: ithnān; east: thalātha\nThe way ends in the top corner at the right. Check it with raised hands.\n\nStep 4: Repeat the way. Say a command only once. A pupil repeats it word for word, and the class judges. Then a pupil tells the way backwards: \"We came from the house to the north. How do we go home?\" (first to the south)\n\nStep 5: Hide your own treasure. Partners sit back to back. One draws a route in secret and describes it aloud, the other draws what he or she hears. Then they compare. If the lines differ, they find the command where they lost each other. Then they change.\n\nBoard summary:\na treasure, kanzun: كَنْزٌ\nWhere is the treasure?\nأَيْنَ الْكَنْزُ؟\nGo to the north. (to a boy, to a girl)\nاِذْهَبْ إِلَى الشَّمَالِ. / اِذْهَبِي إِلَى الشَّمَالِ.‏\nGo to the south.\nاِذْهَبْ إِلَى الْجَنُوبِ.‏\nGo to the east.\nاِذْهَبْ إِلَى الشَّرْقِ.‏\nGo to the west.\nاِذْهَبْ إِلَى الْغَرْبِ.‏\nThe treasure is in the east.\nالْكَنْزُ فِي الشَّرْقِ.‏\nOn the grid: north is up, south is down, east is right, west is left.\nA good listener waits until the sentence is finished. Then he or she repeats it quietly and only then draws.",
+   "evaluation": "1. What does kanzun mean?\n2. The teacher says \"idhhab ila l-gharbi: thalātha\". What do you draw?\n3. Say in Arabic to a boy: Go to the south.\n4. In Figure 1, how many squares do we go to the north at the beginning?\n5. You went to the east. In which direction do you go to come back?\n6. What does this question mean? أَيْنَ الْكَنْزُ؟\nAnswers:\n1. A treasure\n2. A line of three squares to the left\n3. اِذْهَبْ إِلَى الْجَنُوبِ.‏\n4. Three\n5. To the west\n6. Where is the treasure?",
+   "conclusion": "Open the box and let one pupil look in and describe the \"treasure\" in English without naming it. Say, \"The real treasure is an ear that brings home every word.\"",
+   "assignment": "1. Draw a grid of five by five squares with a route to a treasure. Write the four directions of your route in Arabic.\n2. Describe your route to somebody at home, in Arabic or in English. The person draws it.\n3. Write in Arabic: The treasure is in the west.\nAnswers:\n3. الْكَنْزُ فِي الْغَرْبِ.‏",
+   "figures": [
+    {
+     "n": 1,
+     "title": "The way to the treasure",
+     "alt": "A grid of squares with Arabic directions on its sides. A line leads from a house at the bottom left: three squares north, four east, two south, one east. There is a star, the treasure."
+    }
+   ]
+  },
+  {
+   "id": "p5-arabic-2-02",
+   "term": 2,
+   "week": 2,
+   "topic": "أَسْمَعُ وَأَكْتُبُ: س ش ص ض",
+   "subtopic": "I hear and write: s, sh, ṣ and ḍ in a word",
+   "minutes": 40,
+   "covers": [
+    "يطالب المدرس الالاميذ على كااةةة ةعض الأ وات العرةية في لاؿ التلمة لافي لاسطةا لافي آخرىا فى كراساة\".",
+    "يخابر المدرس مقدرة الالاميذ على النطق ال لي\" ةالنص المخاار."
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. hear if a word has light s, sh, heavy ṣ or heavy ḍ\n2. write the four letters in the three places of a word\n3. read eight words clearly\n4. write three words from dictation",
+   "materials": "Figure 1, four corner cards with the letters, slates or books.",
+   "previous_knowledge": "Pupils can write bā, tā, thā, jīm, ḥā and khā in the three places. They know heavy and light sounds.",
+   "introduction": "Whisper \"ssss\" like air from a tyre, then \"shhh\" like a mother with a sleeping baby. Ask, \"Which sound is a snake? Which one asks for quiet?\" Say \"sa\" with a smile and \"ṣa\" with a round, dark mouth. \"One of them is light like a feather, the other heavy like a stone.\"",
+   "presentation": "Step 1: Four corners. Fix one card in each corner of the room and say each sound.\nsīn: س\nshīn: ش\nṣād: ص\nḍād: ض\nSay a word; pupils point to the corner whose sound they hear. Take samak, shams, ṣundūq, ḍifdaʿ first. With shams they point to two corners, first sh, then s.\n\nStep 2: Read the words. Draw Figure 1. Two words belong to each letter.\nsīn: fish, the sun: سَمَكٌ ، شَمْسٌ\nshīn: a saw, a ram: مِنْشَارٌ ، كَبْشٌ\nṣād: a box, a shirt: صُنْدُوقٌ ، قَمِيصٌ\nḍād: a frog, eggs: ضِفْدَعٌ ، بَيْضٌ\nSay samakun, shamsun; minshārun, kabshun; ṣundūqun, qamīṣun; ḍifdaʿun, bayḍun.\n\nStep 3: Teeth and eyes. Show how the letters are built. Sīn and shīn have three small teeth. Ṣād and ḍād have a long eye and one small tooth. At the end each of the four gets a deep bowl below the line.\nسـ ، ـسـ ، ـس\nصـ ، ـصـ ، ـص\nShīn has three dots above, ḍād has one. Ask, \"What happens if I forget the three teeth?\" (Nobody can read the letter.)\n\nStep 4: Write together. First write one word slowly on the board and let pupils count the teeth.\nشَمْسٌ\nThen dictate three words. Say each three times; the last time stretch the sound.\nسَمَكٌ\nكَبْشٌ\nقَمِيصٌ\nPupils exchange books and check with the board: teeth, eye, dots.\n\nStep 5: Light or heavy? Say \"sa, ṣa, da, ḍa\" and mix them. Pupils lift a hand like a feather for light, press it down like a stone for heavy. Then five pupils read two words each from the board as clearly as they can. Help kindly: for ṣ and ḍ the back of the tongue goes up.\n\nBoard summary:\nsīn, three teeth, no dot: سـ ، ـسـ ، ـس\nfish سَمَكٌ\nthe sun شَمْسٌ\nshīn, three teeth, three dots: شـ ، ـشـ ، ـش\na saw مِنْشَارٌ\na ram كَبْشٌ\nṣād, a long eye, no dot: صـ ، ـصـ ، ـص\na box صُنْدُوقٌ\na shirt قَمِيصٌ\nḍād, a long eye, one dot: ضـ ، ـضـ ، ـض\na frog ضِفْدَعٌ\neggs بَيْضٌ\nIn shams I hear sh at the beginning and s at the end.\nsīn and shīn are light. ṣād and ḍād are heavy: the back of the tongue goes up and the sound is dark.\nAt the end of a word all four letters get a deep bowl below the line.",
+   "evaluation": "1. Where is the sound s in samakun?\n2. What does this word mean? قَمِيصٌ\n3. Which two letters have a long eye?\n4. Write shīn as it looks at the beginning of a word.\n5. Write the word that the teacher says: shamsun.\n6. Which word means eggs? بَيْضٌ ، كَبْشٌ\nAnswers:\n1. At the beginning\n2. A shirt\n3. ص ، ض\n4. شـ\n5. شَمْسٌ\n6. بَيْضٌ",
+   "conclusion": "Say, \"The frog eats no eggs, the ram wears no shirt.\" Pupils make more funny sentences with today's words in English and say the Arabic words in them.",
+   "assignment": "1. Write each of the eight words two times.\n2. Draw the sun, a fish and a box. Write the words below.\n3. In which word is ṣ at the beginning and in which is it at the end? قَمِيصٌ ، صُنْدُوقٌ\nAnswers:\n3. At the beginning in ṣundūq, at the end in qamīṣ",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Teeth and eyes",
+     "alt": "A table read from right to left: beginning, middle, end. Sīn: fish, sun. Shīn: saw, ram. Ṣād: box, shirt. Ḍād: frog, eggs. Where there is no word the box shows only the shape of the letter."
+    }
+   ]
+  },
+  {
+   "id": "p5-arabic-2-03",
+   "term": 2,
+   "week": 3,
+   "topic": "السَّمَاءُ وَالْأَرْضُ",
+   "subtopic": "Sky and earth: words for nature",
+   "minutes": 40,
+   "covers": [
+    "ي أؿ المدرس سيلة شفةية ليعرؼ قدرة معرااة\" للمفردات.",
+    "يخابر المدرس مقدرة الالاميذ على قراةة المفردات قراةة حيحة."
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. name eight things of nature in Arabic\n2. sort the words into sky and earth\n3. read three sentences with \"in\"\n4. answer riddles with an Arabic word",
+   "materials": "Figure 1, word cards, a view from the window or a short walk in the school yard.",
+   "previous_knowledge": "Pupils know shams, baḥr and shajara from writing words, and \"fī\".",
+   "introduction": "Stand at the window or in the yard with the class. \"Look up for ten breaths, then look down for ten breaths. Say nothing.\" Then ask, \"What was above you? What was below you?\" Say, \"The sky, the earth and the trees were there long before the first car and the first phone. They have names in Arabic too.\"",
+   "presentation": "Step 1: Up in the sky. Draw Figure 1 from top to bottom. Say each word, the class repeats.\nthe sky, as-samāʾu: السَّمَاءُ\nthe sun, ash-shamsu: الشَّمْسُ\nthe moon, al-qamaru: الْقَمَرُ\na star, najmun: نَجْمٌ\nWe do not see the sun and the bright stars at the same time; the figure shows day at the right and night at the left.\n\nStep 2: Down on the earth. Go on.\nthe earth, al-arḍu: الْأَرْضُ\na mountain, jabalun: جَبَلٌ\na river, nahrun: نَهْرٌ\na tree, shajaratun: شَجَرَةٌ\njabal is a mountain or a hill. Let pupils name a hill or a river of your state.\n\nStep 3: Read three sentences. Pupils find the two nature words in each.\nالْقَمَرُ فِي السَّمَاءِ.‏\nالسَّمَكُ فِي النَّهْرِ.‏\nالشَّجَرَةُ عَلَى الْجَبَلِ.‏\nThe moon is in the sky. The fish is in the river. The tree is on the mountain. After fī and ʿalā the word ends in -i.\n\nStep 4: Riddles. Read them in English; the answer is Arabic.\n\"I am round at one time and thin at another, and I shine at night.\" (al-qamar)\n\"I run all day and never leave my bed.\" (nahr)\n\"I stand still. People climb me and I do not feel it.\" (jabal)\n\"I drink with my feet and hold up my green hands.\" (shajara)\nLet pupils invent one more in groups.\n\nStep 5: Up or down? Mix the word cards. A pupil draws a card and reads it aloud. The class stretches up for a word of the sky and bends down for a word of the earth. Then partners hide a card and guess it with hal: \"hal huwa najm?\" \"naʿam!\"\n\nBoard summary:\nالسَّمَاءُ وَالْأَرْضُ\nsky and earth, as-samāʾu wa l-arḍu\nIn the sky:\nthe sun, ash-shamsu: الشَّمْسُ\nthe moon, al-qamaru: الْقَمَرُ\na star, najmun: نَجْمٌ\nOn the earth:\na mountain, jabalun: جَبَلٌ\na river, nahrun: نَهْرٌ\na tree, shajaratun: شَجَرَةٌ\nThe moon is in the sky.\nالْقَمَرُ فِي السَّمَاءِ.‏\nThe fish is in the river.\nالسَّمَكُ فِي النَّهْرِ.‏\nThe tree is on the mountain.\nالشَّجَرَةُ عَلَى الْجَبَلِ.‏\nTrees give us shade, fruit and wood. We throw no rubbish into a river: people and animals need its water.\nWe look at the moon and the stars as long as we like, but never straight into the sun.",
+   "evaluation": "1. What is the moon in Arabic?\n2. What does this word mean? نَهْرٌ\n3. Name in Arabic one thing in the sky and one thing on the earth.\n4. What does this sentence mean? الشَّجَرَةُ عَلَى الْجَبَلِ.‏\n5. Solve the riddle in Arabic: I stand still and people climb me.\n6. Why do we not throw rubbish into a river?\nAnswers:\n1. الْقَمَرُ\n2. A river\n3. For example: نَجْمٌ ، جَبَلٌ\n4. The tree is on the mountain.\n5. جَبَلٌ\n6. People and animals need clean water.",
+   "conclusion": "All draw a big moon in the air with one finger, then a river along the floor. Say the word at the end of each drawing.",
+   "assignment": "1. Copy the words and the three sentences.\n2. Look at the sky tonight. Draw what you see and write one Arabic word.\n3. Fill in the word: السَّمَكُ فِي ____.‏\nAnswers:\n3. النَّهْرِ",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Sky and earth",
+     "alt": "Above is the sky, by day at the right with the sun, by night at the left with a crescent moon and stars. Below is the earth with a mountain, a tree and a river. All have Arabic names. Not to scale."
+    }
+   ],
+   "care": "Read this first: No child climbs, goes to a river or looks straight into the sun for this lesson. Look at the night sky only with an adult."
+  },
+  {
+   "id": "p5-arabic-2-04",
+   "term": 2,
+   "week": 4,
+   "topic": "الْأَوَّلُ وَالثَّانِي وَالثَّالِثُ",
+   "subtopic": "First, second, third: the houses in the street",
+   "minutes": 40,
+   "covers": [
+    "ي أؿ المدرس سيلة شفةية ليعرؼ قدرة معرااة\" للمفردات.",
+    "يخابر المدرس مقدرة الالاميذ على قراةة المفردات قراةة حيحة.",
+    "يطالب المدرس الالاميذ ةإعادة ما مااسامعوه منو."
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. say first to fifth in Arabic\n2. find the third or the fourth house in a row\n3. read three sentences about a street\n4. hear the number inside three of the words",
+   "materials": "Five boxes as houses, Figure 1, five number cards.",
+   "previous_knowledge": "Pupils can count in Arabic and show the way to the right and to the left.",
+   "introduction": "Tell this: \"Hadiza brings a letter to her aunt. 'It is the third house,' says her mother. Hadiza counts from the left. The street begins at the right! A big dog looks out of the wrong house.\" Ask, \"What did Hadiza forget to ask?\" (where to begin to count)",
+   "presentation": "Step 1: Five in a row. Five pupils stand in a line. Touch the air above each one and say the word. The class repeats.\nthe first, al-awwalu: الْأَوَّلُ\nthe second, ath-thānī: الثَّانِي\nthe third, ath-thālithu: الثَّالِثُ\nthe fourth, ar-rābiʿu: الرَّابِعُ\nthe fifth, al-khāmisu: الْخَامِسُ\nSay, \"Counting tells how many. These words tell which place.\"\n\nStep 2: The number inside. Write pairs and let pupils find the same letters.\nثَلَاثَةٌ ، الثَّالِثُ\nأَرْبَعَةٌ ، الرَّابِعُ\nخَمْسَةٌ ، الْخَامِسُ\nTh, l, th are in both; r, b, ʿ are in both; kh, m, s are in both. The first is special: awwal does not sound like wāḥid. In English \"first\" is special too.\n\nStep 3: The street. Draw Figure 1. We count from the right. bayt is a house.\nthe first house, al-baytu l-awwalu: الْبَيْتُ الْأَوَّلُ\nthe second house, al-baytu th-thānī: الْبَيْتُ الثَّانِي\nRead and point:\nالْبَيْتُ الْأَوَّلُ كَبِيرٌ.‏\nالْبَيْتُ الثَّانِي صَغِيرٌ.‏\nبَيْتِي هُوَ الْبَيْتُ الثَّالِثُ.‏\nThe first house is big. The second house is small. My house is the third house. Say the sentences once more; pupils repeat them exactly.\n\nStep 4: Letters for the street. Put up five boxes as houses. Say, \"al-baytu r-rābiʿu\"; a pupil puts a paper letter into the right box. The others say \"aḥsanta\" or \"aḥsanti\". Then pupils give the orders.\n\nStep 5: Who lives where? Write five names on slips and lay one into each box. Ask in English, \"Where does Musa live?\" Pupils look and answer in Arabic, \"al-baytu l-khāmisu!\" Then move the slips; now pupils ask and answer in pairs. Finally count the street from the other end. \"Does Musa still live in the fifth house?\" (no, now it is the first) So we always say where we begin.\n\nBoard summary:\nthe first, al-awwalu: الْأَوَّلُ\nthe second, ath-thānī: الثَّانِي\nthe third, ath-thālithu: الثَّالِثُ\nthe fourth, ar-rābiʿu: الرَّابِعُ\nthe fifth, al-khāmisu: الْخَامِسُ\nThe first house is big.\nالْبَيْتُ الْأَوَّلُ كَبِيرٌ.‏\nThe second house is small.\nالْبَيْتُ الثَّانِي صَغِيرٌ.‏\nMy house is the third house.\nبَيْتِي هُوَ الْبَيْتُ الثَّالِثُ.‏\nThree hides in third: ثَلَاثَةٌ ، الثَّالِثُ\nCounting tells how many things there are. Words such as first and second tell the place in the row.\nWhen I look for a house, I ask at which end I begin to count.",
+   "evaluation": "1. What does ath-thānī mean?\n2. Which house is this? الْبَيْتُ الْخَامِسُ\n3. Say in Arabic: the fourth house.\n4. Which number hides in ath-thālithu?\n5. Look at Figure 1. Is the first house big or small? Say it in Arabic.\n6. What does this sentence mean? بَيْتِي هُوَ الْبَيْتُ الثَّالِثُ.‏\nAnswers:\n1. The second\n2. The fifth house\n3. الْبَيْتُ الرَّابِعُ\n4. Three\n5. الْبَيْتُ الْأَوَّلُ كَبِيرٌ.‏\n6. My house is the third house.",
+   "conclusion": "Clap five times. After the claps ask, \"Which clap was the loud one?\" Make the third or the fourth clap loud. Pupils answer in Arabic.",
+   "assignment": "1. Copy the five words with their meanings.\n2. Draw a street with five houses. Colour the second and the fifth and write the Arabic words above them.\n3. Put in order, beginning with the first: ath-thālith, al-awwal, al-khāmis, ath-thānī, ar-rābiʿ\nAnswers:\n3. al-awwal, ath-thānī, ath-thālith, ar-rābiʿ, al-khāmis",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Five houses in a street",
+     "alt": "Five houses in a row with the Arabic figures one to five from right to left and the words first, second, third, fourth, fifth. The first house is big, the second is small."
+    }
+   ]
+  },
+  {
+   "id": "p5-arabic-2-05",
+   "term": 2,
+   "week": 5,
+   "topic": "الْأَعْدَادُ مِنْ ٥١ إِلَى ٧٩",
+   "subtopic": "Number words from 51 to 79",
+   "minutes": 40,
+   "covers": [
+    "يطالب المدرس الالاميذ ةتااةة ةعض الأعداد العرةية فى كراساة\".",
+    "ي أؿ المدرس سيلة شفةية ليعرؼ قدرة الالاميذ على لعادة ما اسامعوه."
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. say the numbers from 51 to 79 in Arabic\n2. write six of the number words\n3. read a number word and write its Arabic figures\n4. repeat a short row of numbers that they hear",
+   "materials": "Figure 1, small number slips in a tin, exercise books.",
+   "previous_knowledge": "Pupils can write the number words from 21 to 49.",
+   "introduction": "Do a quick chain: the first pupil says \"wāḥid wa arbaʿūn\", the next \"ithnān wa arbaʿūn\", and so on. Everybody stands. At 49 stop the chain with a raised hand: \"And now? What is the next ten?\" (khamsūn) \"Today we walk three new streets: the fifties, the sixties and the seventies.\"",
+   "presentation": "Step 1: Three tens. Repeat them and listen for the number inside.\n50 ٥٠ خَمْسُونَ\n60 ٦٠ سِتُّونَ\n70 ٧٠ سَبْعُونَ\nkhamsūna has five in it, sittūna six, sabʿūna seven. In sittūna the t is doubled.\n\nStep 2: The street of the fifties. Draw Figure 1. Each house has a number of ones; the street has the ten. Read the houses from the right.\n51 ٥١ وَاحِدٌ وَخَمْسُونَ\n52 ٥٢ اِثْنَانِ وَخَمْسُونَ\n55 ٥٥ خَمْسَةٌ وَخَمْسُونَ\nPupils go on alone: 53, 54, 56. Then walk into the next streets: 61 is wāḥidun wa sittūna, 71 is wāḥidun wa sabʿūna.\n\nStep 3: Same ones, other ten. Say one number, and pupils change only the last word.\nسِتَّةٌ وَخَمْسُونَ\nسِتَّةٌ وَسِتُّونَ\nسِتَّةٌ وَسَبْعُونَ\n56, 66, 76. Do the same with nine: 59, 69, 79.\n\nStep 4: Repeat the row. Say three numbers in Arabic, only once. A pupil repeats them; the class writes the figures. Begin easily, then mix.\n\"thalātha wa khamsūn, arbaʿa wa sittūn, thamāniya wa sabʿūn\": 53, 64, 78\nPraise a pupil who says, \"Once more, please.\" It is better to ask than to guess.\n\nStep 5: The number tin. Each pupil draws a slip with a number from 51 to 79, writes the word, and gives slip and book to a partner. The partner reads the word and compares it with the slip. Watch three things: is there wa? Is it joined to the ten? Is the doubled t of sitta and sittūna marked?\n\nBoard summary:\n50 ٥٠ خَمْسُونَ\n60 ٦٠ سِتُّونَ\n70 ٧٠ سَبْعُونَ\n51 ٥١ وَاحِدٌ وَخَمْسُونَ\n53 ٥٣ ثَلَاثَةٌ وَخَمْسُونَ\n57 ٥٧ سَبْعَةٌ وَخَمْسُونَ\n62 ٦٢ اِثْنَانِ وَسِتُّونَ\n64 ٦٤ أَرْبَعَةٌ وَسِتُّونَ\n68 ٦٨ ثَمَانِيَةٌ وَسِتُّونَ\n71 ٧١ وَاحِدٌ وَسَبْعُونَ\n75 ٧٥ خَمْسَةٌ وَسَبْعُونَ\n79 ٧٩ تِسْعَةٌ وَسَبْعُونَ\nThe ones tell the house. The ten tells the street.\nOnes first, then wa, then the ten: seven and fifty is 57.\nFive hides in fifty, six in sixty, seven in seventy.\nIn sitta, six, and in sittūna, sixty, the t has a shadda.",
+   "evaluation": "1. Which number is this? سَبْعَةٌ وَسِتُّونَ\n2. Say 58 in Arabic.\n3. Write 72 as a word.\n4. Write in Arabic figures: تِسْعَةٌ وَخَمْسُونَ\n5. Which ten comes after khamsūn?\n6. Repeat the row that you hear: arbaʿa wa khamsūn, wāḥid wa sabʿūn.\nAnswers:\n1. 67\n2. ثَمَانِيَةٌ وَخَمْسُونَ\n3. اِثْنَانِ وَسَبْعُونَ\n4. ٥٩\n5. sittūn: سِتُّونَ\n6. The pupil repeats both numbers in the right order: 54, 71.",
+   "conclusion": "The chain of the beginning again, from 51 in steps as fast as a drum beat. At each new ten all jump one step to the left, into the next street.",
+   "assignment": "1. Copy the board and read it aloud.\n2. Write as words: 54, 66 and 73.\n3. Ask an adult for a number between 51 and 79 and say it in Arabic.\nAnswers:\n2. 54 أَرْبَعَةٌ وَخَمْسُونَ\n66 سِتَّةٌ وَسِتُّونَ\n73 ثَلَاثَةٌ وَسَبْعُونَ",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Three streets of numbers",
+     "alt": "Three streets with signs in Arabic: fifty, sixty, seventy. In each street stand the first five houses, numbered in Arabic figures from right to left: 51 to 55, 61 to 65, 71 to 75."
+    }
+   ]
+  },
+  {
+   "id": "p5-arabic-2-06",
+   "term": 2,
+   "week": 6,
+   "topic": "أَسْمَعُ وَأَكْتُبُ: ط ظ ع غ",
+   "subtopic": "I hear and write: ṭ, ẓ, ʿayn and gh in a word",
+   "minutes": 40,
+   "covers": [
+    "يطالب المدرس الالاميذ على كااةةة ةعض الأ وات العرةية في لاؿ التلمة لافي لاسطةا لافي آخرىا فى كراساة\".",
+    "يخابر المدرس مقدرة الالاميذ على النطق ال لي\" ةالنص المخاار."
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. hear ṭ, ẓ, ʿayn and gh in words\n2. write ʿayn and ghayn in their very different shapes\n3. write ṭā and ẓā with their tall stick\n4. read eleven words clearly",
+   "materials": "Figure 1, clay or wet sand if there is some, slates or books.",
+   "previous_knowledge": "Pupils can write ten letters in the three places of a word. They know the four sounds.",
+   "introduction": "Draw four forms on the board without a word: the head of ʿayn alone, the short one for the beginning, the small knot of the middle, the knot with a tail of the end. Say, \"Here are four children with four different faces. Guess: how many letters is this?\" Collect guesses. \"It is only one letter! It changes its clothes in every place.\"",
+   "presentation": "Step 1: Ear work. Say each word two times. Pupils say which of the four sounds they hear and where.\na drum, ṭablun: طَبْلٌ\nan envelope, ẓarfun: ظَرْفٌ\nan eye, ʿaynun: عَيْنٌ\na crow, ghurābun: غُرَابٌ\nIn all four words the sound is at the beginning. Then say shāriʿun, a street: where is the ʿayn? (at the end)\n\nStep 2: Two easy ones. Draw Figure 1. Ṭā and ẓā look nearly the same in every place: an eye with a tall stick. Ẓā has one dot.\na drum, a duck, a comb: طَبْلٌ ، بَطَّةٌ ، مِشْطٌ\nan envelope, glasses: ظَرْفٌ ، نَظَّارَةٌ\nWrite the eye first, then the stick from top to bottom.\n\nStep 3: One letter, four faces. Now ʿayn. Write the shapes large and let pupils follow with a finger in the air.\nat the beginning: عـ\nin the middle: ـعـ\nat the end after a joining letter: ـع\nat the end alone: ع\nan eye, a fox, a finger, a street:\nعَيْنٌ ، ثَعْلَبٌ ، إِصْبَعٌ ، شَارِعٌ\nGhayn is the same with one dot above: a crow, a ladle.\nغُرَابٌ ، مِغْرَفَةٌ\n\nStep 4: Shape it, write it. With clay or wet sand pupils form the four faces of ʿayn. Those without sand draw them as large as the page. Wash hands after clay or sand. Then dictate, each word three times:\nعَيْنٌ\nثَعْلَبٌ\nبَطَّةٌ\nLook at the middle of thaʿlab: the ʿayn is a small closed knot, not an open hook.\n\nStep 5: Read clearly. Groups read one line each. Listen for two things: gh is soft and comes from the back of the mouth, not a hard g; ʿayn is pressed deep in the throat and must not get lost. Say \"ʿayn\" and \"ayn\" one after the other and let pupils tell the difference.\n\nBoard summary:\nṭā, an eye with a tall stick: طـ ، ـطـ ، ـط\na drum طَبْلٌ\na duck بَطَّةٌ\na comb مِشْطٌ\nẓā, the same with one dot: ظـ ، ـظـ ، ـظ\nan envelope ظَرْفٌ\nglasses نَظَّارَةٌ\nʿayn, four faces: عـ ، ـعـ ، ـع ، ع\nan eye عَيْنٌ\na fox ثَعْلَبٌ\na finger إِصْبَعٌ\na street شَارِعٌ\nghayn, the same with one dot above: غـ ، ـغـ ، ـغ ، غ\na crow غُرَابٌ\na ladle مِغْرَفَةٌ\nIn the middle ʿayn is a small closed knot. At the beginning it is an open hook.\nWrite the eye of ṭā first and then its stick.",
+   "evaluation": "1. Which sound is at the beginning of the word for a drum?\n2. What does this word mean? عَيْنٌ\n3. Write ʿayn as it looks in the middle of a word.\n4. What is the difference between ṭā and ẓā on paper?\n5. Write the word that the teacher says: baṭṭatun.\n6. In which word is ʿayn at the end? ثَعْلَبٌ ، شَارِعٌ\nAnswers:\n1. ṭ (ṭā)\n2. An eye\n3. ـعـ\n4. Ẓā has a dot above, ṭā has none.\n5. بَطَّةٌ\n6. شَارِعٌ",
+   "conclusion": "\"Which face?\" Show with your arm a hook, a knot or a long tail. Pupils call \"beginning\", \"middle\" or \"end\" and name a word with ʿayn in this place.",
+   "assignment": "1. Write the four faces of ʿayn five times each.\n2. Write each word of the board one time and draw two of the things.\n3. Which letter has the dot: the one in \"a crow\" or the one in \"an eye\"?\nAnswers:\n3. The one in \"a crow\", ghayn: غُرَابٌ",
+   "figures": [
+    {
+     "n": 1,
+     "title": "The tall stick and the letter with four faces",
+     "alt": "A table read from right to left: beginning, middle, end. Ṭā: drum, duck, comb. Ẓā: envelope, glasses. ʿAyn: eye, fox, finger. Ghayn: crow, ladle. The last box shows ʿayn alone at the end of the word for street."
+    }
+   ],
+   "care": "Read this first: Use clean sand or clay. All wash their hands with soap afterwards and nobody rubs the eyes."
+  },
+  {
+   "id": "p5-arabic-2-07",
+   "term": 2,
+   "week": 7,
+   "topic": "حِوَارٌ حَوْلَ خَرِيطَةِ نَيْجِيرِيَا",
+   "subtopic": "A dialogue at the map of Nigeria",
+   "minutes": 40,
+   "covers": [
+    "يطالب المدرس الالاميذ ةإجراة ا وار الت يط عت ا ةات الأرةعة ..",
+    "يخابر المدرس مقدرة الالاميذ على النطق ال لي\" ةالنص المخاار."
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. tell in Arabic in which part of Nigeria five towns lie\n2. name what lies north, south, east and west of Nigeria\n3. ask and answer eight lines at the map\n4. read names of places in Arabic letters",
+   "materials": "A map of Nigeria if there is one, Figure 1, a pointer.",
+   "previous_knowledge": "Pupils can say \"in the north\" and \"north of the school\" and know the names Kano and Abuja in Arabic.",
+   "introduction": "Draw the outline of Nigeria on the board, turned upside down. Wait. Somebody will protest. Ask, \"What is wrong? How do you know?\" Then turn it the right way round. \"So this map has a top. What is there?\" (the north)",
+   "presentation": "Step 1: The country. Say, repeat, find it on the map.\na map, kharīṭatun: خَرِيطَةٌ\nNigeria, Nayjīriyā: نَيْجِيرِيَا\nin the middle, fi l-wasaṭi: فِي الْوَسَطِ\nPoint to the middle, north, south, east and west; the class says \"fi l-wasaṭ\", \"fi sh-shamāl\" and so on.\n\nStep 2: Five towns. Draw Figure 1. Read the names in Arabic letters.\nكَانُو ، كَالَابَارُ ، يُولَا ، إِلُورِنُ ، أَبُوجَا\nKano, Calabar, Yola, Ilorin, Abuja. Ask in English, \"Which one is in the south?\" The figure shows only these five; many more towns lie in each part. We go by the map here: Ilorin lies in the west and Yola in the east, whatever the names of the political zones are.\n\nStep 3: Listen to the talk. The teacher asks, Salim answers at the map. Read with two voices.\nالْمُعَلِّمَةُ: أَيْنَ كَانُو يَا سَالِمُ؟\nسَالِمٌ: كَانُو فِي الشَّمَالِ.‏\nالْمُعَلِّمَةُ: وَأَيْنَ كَالَابَارُ؟\nسَالِمٌ: كَالَابَارُ فِي الْجَنُوبِ.‏\nالْمُعَلِّمَةُ: وَأَبُوجَا؟\nسَالِمٌ: أَبُوجَا فِي الْوَسَطِ.‏\nالْمُعَلِّمَةُ: أَحْسَنْتَ يَا سَالِمُ!‏\nسَالِمٌ: شُكْرًا.‏\nThe class repeats each line, then half asks and half answers.\n\nStep 4: What lies round Nigeria? Now use the words without al-.\nالنَّيْجَرُ شَمَالَ نَيْجِيرِيَا.‏\nالْكَامِيرُونُ شَرْقَ نَيْجِيرِيَا.‏\nبِنِينُ غَرْبَ نَيْجِيرِيَا.‏\nالْبَحْرُ جَنُوبَ نَيْجِيرِيَا.‏\nNiger is north of Nigeria. Cameroon is east of Nigeria. Benin is west of Nigeria. The sea is south of Nigeria. Say that Benin here is the country, not Benin City in Edo State.\n\nStep 5: At the map. Pairs come to the board. One asks \"ayna ...?\" and points nowhere; the other finds the place and answers. Then add your own town: in which part of Nigeria are we?\nنَحْنُ فِي ...‏\nnaḥnu fī ... means \"we are in ...\".\n\nBoard summary:\nthe map of Nigeria, kharīṭatu Nayjīriyā: خَرِيطَةُ نَيْجِيرِيَا\nKano is in the north.\nكَانُو فِي الشَّمَالِ.‏\nCalabar is in the south.\nكَالَابَارُ فِي الْجَنُوبِ.‏\nYola is in the east.\nيُولَا فِي الشَّرْقِ.‏\nIlorin is in the west.\nإِلُورِنُ فِي الْغَرْبِ.‏\nAbuja is in the middle.\nأَبُوجَا فِي الْوَسَطِ.‏\nNiger is north of Nigeria.\nالنَّيْجَرُ شَمَالَ نَيْجِيرِيَا.‏\nCameroon is east of Nigeria.\nالْكَامِيرُونُ شَرْقَ نَيْجِيرِيَا.‏\nBenin is west of Nigeria.\nبِنِينُ غَرْبَ نَيْجِيرِيَا.‏\nThe sea is south of Nigeria.\nالْبَحْرُ جَنُوبَ نَيْجِيرِيَا.‏\n\"In the north\" means inside the country. \"North of\" means outside it, on that side.",
+   "evaluation": "1. In which part of Nigeria is Kano? Answer in Arabic.\n2. What does fi l-wasaṭi mean?\n3. Ask in Arabic: Where is Calabar?\n4. What does this sentence mean? الْبَحْرُ جَنُوبَ نَيْجِيرِيَا.‏\n5. Which country is east of Nigeria?\n6. Read this name: يُولَا\nAnswers:\n1. كَانُو فِي الشَّمَالِ.‏\n2. In the middle\n3. أَيْنَ كَالَابَارُ؟\n4. The sea is south of Nigeria.\n5. Cameroon: الْكَامِيرُونُ\n6. Yola (Yūlā)",
+   "conclusion": "The classroom becomes Nigeria: the wall towards the north is Kano, the opposite wall Calabar. Five pupils stand for the five towns. The class greets each town in Arabic and says where it lies.",
+   "assignment": "1. Copy the outline of Figure 1 and set the five towns.\n2. Write two of the sentences from the board.\n3. Say to somebody at home in Arabic in which part of Nigeria you live.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Nigeria and its neighbours",
+     "alt": "A map of Nigeria with five towns in Arabic letters: Kano in the north, Calabar in the south, Yola in the east, Ilorin in the west, Abuja in the middle. Outside: Niger in the north, Cameroon in the east, the sea in the south, Benin in the west."
+    }
+   ]
+  },
+  {
+   "id": "p5-arabic-2-08",
+   "term": 2,
+   "week": 8,
+   "topic": "الْأَشْكَالُ",
+   "subtopic": "Shapes: circle, square, triangle and rectangle",
+   "minutes": 40,
+   "covers": [
+    "ي أؿ المدرس سيلة شفةية ليعرؼ قدرة معرااة\" للمفردات.",
+    "يخابر المدرس مقدرة الالاميذ على قراةة المفردات قراةة حيحة."
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. name four shapes in Arabic\n2. find the shapes in the classroom and on the way\n3. read sentences about shapes\n4. draw what an Arabic sentence tells",
+   "materials": "Paper shapes, Figure 1, ruler, a cup to draw round.",
+   "previous_knowledge": "Pupils know the shapes from Mathematics, the words for big and small, and hādhā and hādhihi.",
+   "introduction": "Draw a house on the board without a word: a square body, a triangle for the roof, a rectangle for the door, a circle for the sun. Pupils name the shapes in English. Say, \"A painter needs these four. So does a builder, a tailor and a mathematician. And today we need them in Arabic.\"",
+   "presentation": "Step 1: Four shapes. Hold up a paper shape and say its name.\na circle, dāʾiratun: دَائِرَةٌ\na square, murabbaʿun: مُرَبَّعٌ\na triangle, muthallathun: مُثَلَّثٌ\na rectangle, mustaṭīlun: مُسْتَطِيلٌ\nThree of them begin with mu-. Pupils draw each shape in the air while they repeat.\n\nStep 2: Numbers in the names. Listen: murabbaʿ and arbaʿa, muthallath and thalātha.\nأَرْبَعَةٌ ، مُرَبَّعٌ\nثَلَاثَةٌ ، مُثَلَّثٌ\nAsk, \"How many sides does a square have? How many does a triangle have?\" The names tell it.\n\nStep 3: This is ... Draw Figure 1. dāʾira has the round tā, so it takes hādhihi.\nهٰذِهِ دَائِرَةٌ.‏\nهٰذَا مُرَبَّعٌ.‏\nهٰذَا مُثَلَّثٌ.‏\nهٰذَا مُسْتَطِيلٌ.‏\nThen add big or small:\nهٰذِهِ دَائِرَةٌ كَبِيرَةٌ.‏\nهٰذَا مُرَبَّعٌ صَغِيرٌ.‏\nThis is a big circle. This is a small square.\n\nStep 4: Shape hunt. Pupils go through the room in pairs for three minutes and look: the window, the board, a coin, a bottle top, a bicycle frame on the way to school. They come back and report in English and Arabic: \"The board, mustaṭīl!\"\n\nStep 5: Draw what you hear. Say slowly: \"murabbaʿ kabīr\", then \"muthallath ʿala l-murabbaʿ\", then \"dāʾira fi s-samāʾ\". Pupils draw a big square, a triangle on the square and a circle in the sky. What is it? (a house and the sun) Let a pupil give the next picture.\n\nBoard summary:\nShapes, al-ashkālu: الْأَشْكَالُ\na circle, dāʾiratun: دَائِرَةٌ\na square, murabbaʿun: مُرَبَّعٌ\na triangle, muthallathun: مُثَلَّثٌ\na rectangle, mustaṭīlun: مُسْتَطِيلٌ\nThis is a big circle.\nهٰذِهِ دَائِرَةٌ كَبِيرَةٌ.‏\nThis is a small square.\nهٰذَا مُرَبَّعٌ صَغِيرٌ.‏\nThis is a triangle.\nهٰذَا مُثَلَّثٌ.‏\nFour hides in the word for a square: أَرْبَعَةٌ ، مُرَبَّعٌ\nThree hides in the word for a triangle: ثَلَاثَةٌ ، مُثَلَّثٌ\nA square has four equal sides and four right angles. A rectangle also has four right angles, and its opposite sides are equal. A circle has no corner.",
+   "evaluation": "1. What is a triangle in Arabic?\n2. What does this word mean? مُسْتَطِيلٌ\n3. Which shape has no corner? Say it in Arabic.\n4. Which number hides in the word for a square?\n5. Say in Arabic: This is a big circle.\n6. Name one thing in the classroom that is a rectangle.\nAnswers:\n1. مُثَلَّثٌ\n2. A rectangle\n3. دَائِرَةٌ\n4. Four\n5. هٰذِهِ دَائِرَةٌ كَبِيرَةٌ.‏\n6. For example the board, the door or a page of a book",
+   "conclusion": "Hide a paper shape in a bag. A pupil puts a hand in, feels it, and says its name in Arabic. Show it. Was the hand right?",
+   "assignment": "1. Draw the four shapes and write their Arabic names.\n2. Make a picture of at least five shapes. Write how many of each you used.\n3. Fill in hādhā or hādhihi in Arabic: ‏____ مُثَلَّثٌ.‏\nAnswers:\n3. هٰذَا",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Four shapes",
+     "alt": "Four shapes with Arabic names from right to left: circle, square; triangle, rectangle."
+    }
+   ],
+   "care": "Read this first: Pupils walk calmly on the shape hunt and stay in the room. Shapes on the road are looked for only on the usual way to school, never from the middle of the street."
+  },
+  {
+   "id": "p5-arabic-2-09",
+   "term": 2,
+   "week": 9,
+   "topic": "قِصَّةٌ: أَرْبَعَةُ طُيُورٍ",
+   "subtopic": "A story to hear and tell again: four birds",
+   "minutes": 40,
+   "covers": [
+    "ي أؿ المدرس سيلة شفةية ليعرؼ قدرة الالاميذ على لعادة ما اسامعوه.",
+    "يطالب المدرس الالاميذ ةإعادة ما مااسامعوه منو."
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. listen to a short story and understand it\n2. put the pictures or sentences in order\n3. answer questions about the story\n4. tell the story again with Arabic key words",
+   "materials": "Figure 1, four paper birds with numbers, a branch or a drawn tree.",
+   "previous_knowledge": "Pupils know the four directions, first to fourth, morning and evening.",
+   "introduction": "Hang four paper birds on a drawn tree. Say nothing and take them away one by one: one to the window, one to the door, one to the board, one to the back wall. Ask, \"Where did they go, and why? Will they come back?\" Let the class guess before the story begins.",
+   "presentation": "Step 1: Helping words. Give only the words that pupils need to follow the story.\nbirds, ṭuyūrun: طُيُورٌ\nit flies, yaṭīru: يَطِيرُ\nthey come back (the birds), tarjiʿu: تَرْجِعُ\nthe tree, ash-shajaratu: الشَّجَرَةُ\nAct yaṭīru with wings and tarjiʿu with a big bow home.\n\nStep 2: Hear the story. It is our own story. Read it slowly two times. The second time move the paper birds.\nعَلَى الشَّجَرَةِ أَرْبَعَةُ طُيُورٍ.‏\nفِي الصَّبَاحِ يَطِيرُ الْأَوَّلُ إِلَى الشَّمَالِ.‏\nيَطِيرُ الثَّانِي إِلَى الْجَنُوبِ.‏\nيَطِيرُ الثَّالِثُ إِلَى الشَّرْقِ.‏\nوَيَطِيرُ الرَّابِعُ إِلَى الْغَرْبِ.‏\nفِي الْمَسَاءِ تَرْجِعُ الطُّيُورُ إِلَى الشَّجَرَةِ.‏\n\nStep 3: Understand it. Ask in English, \"How many birds sit on the tree? When do they fly away? Which one flies to the east? What happens in the evening?\" Then give the meaning: On the tree there are four birds. In the morning the first flies to the north. The second flies to the south. The third flies to the east. And the fourth flies to the west. In the evening the birds come back to the tree.\n\nStep 4: Repeat with wings. Say a sentence. Pupils repeat it and fly on the spot in the right direction. Draw Figure 1; a pupil shows the way of each bird with a finger while the class says \"al-awwal\", \"ath-thānī\" ...\n\nStep 5: Tell it again. Groups of five: four are birds, one is the storyteller. The teller uses Arabic for the numbers and directions and English for the rest, if needed. Each bird adds one English sentence: what did it see there? Say at the end, \"The way goes far, but home is one place.\"\n\nBoard summary:\nقِصَّةٌ: أَرْبَعَةُ طُيُورٍ\nعَلَى الشَّجَرَةِ أَرْبَعَةُ طُيُورٍ.‏\nفِي الصَّبَاحِ يَطِيرُ الْأَوَّلُ إِلَى الشَّمَالِ.‏\nيَطِيرُ الثَّانِي إِلَى الْجَنُوبِ.‏\nيَطِيرُ الثَّالِثُ إِلَى الشَّرْقِ.‏\nوَيَطِيرُ الرَّابِعُ إِلَى الْغَرْبِ.‏\nفِي الْمَسَاءِ تَرْجِعُ الطُّيُورُ إِلَى الشَّجَرَةِ.‏\nOn the tree there are four birds. In the morning the first flies to the north, the second to the south, the third to the east and the fourth to the west. In the evening the birds come back to the tree.\nbirds, ṭuyūrun: طُيُورٌ\nit flies, yaṭīru: يَطِيرُ\nthey come back, tarjiʿu: تَرْجِعُ\nFirst I listen. Then I put the story in order. Then I tell it.",
+   "evaluation": "1. How many birds are in the story? Say the number in Arabic.\n2. Where does the first bird fly?\n3. Which bird flies to the west? Say it in Arabic.\n4. What does yaṭīru mean?\n5. When do the birds come back?\n6. Put in order as in the story: to the east, to the north, to the south\nAnswers:\n1. arbaʿa: أَرْبَعَةٌ\n2. To the north\n3. The fourth: الرَّابِعُ\n4. It flies\n5. In the evening: فِي الْمَسَاءِ\n6. To the north, to the south, to the east",
+   "conclusion": "Each group sends one bird back to the drawn tree. The bird says \"anā l-awwal\", \"anā th-thānī\" ... and one Arabic word that it brings home.",
+   "assignment": "1. Copy the story and draw the tree with the four ways.\n2. Tell the story to somebody at home with your hands and the Arabic words.\n3. Fill in the word: يَطِيرُ الثَّالِثُ إِلَى ____.‏\nAnswers:\n3. الشَّرْقِ",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Where the four birds fly",
+     "alt": "A tree in the middle and four arrows with birds. Bird 1 flies up to the north, bird 2 down to the south, bird 3 right to the east, bird 4 left to the west. The directions stand there in Arabic."
+    }
+   ]
+  },
+  {
+   "id": "p5-arabic-2-10",
+   "term": 2,
+   "week": 10,
+   "topic": "نَصٌّ: بَيْتُ جَدِّي",
+   "subtopic": "Reading a text: my grandfather's house",
+   "minutes": 40,
+   "covers": [
+    "يخابر المدرس مقدرة الالاميذ على قراةة ا م\" المخاارة \"",
+    "يخابر المدرس مقدرة الالاميذ على النطق ال لي\" ةالنص المخاار.",
+    "ي أؿ المدرس سيلة شفةية ليعرؼ قدرة الالاميذ على لعادة ما اسامعوه."
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. read a text of six sentences aloud\n2. answer questions about it with one Arabic word\n3. draw a plan from the text\n4. say what is in front of, behind and near a house",
+   "materials": "Figure 1, the text on the board, drawing paper.",
+   "previous_knowledge": "Pupils know the words for nature, in front of, behind and near. They have read a text about a town.",
+   "introduction": "Bring a drawing of a house that you began and did not finish. \"I wanted to draw the house of my grandfather, but I have forgotten where the tree was. Luckily somebody wrote it down in Arabic. Can you read it and help me to finish the picture?\"",
+   "presentation": "Step 1: Words before the text. Say and repeat.\nmy grandfather, jaddī: جَدِّي\nthe house of my grandfather, baytu jaddī: بَيْتُ جَدِّي\nI see, arā: أَرَى\nthe stars, an-nujūmu: النُّجُومُ\nOne star is najm, many stars are nujūm. Pupils compare the letters: n, j, m stay.\n\nStep 2: Read with me. Read each sentence, and the class repeats it.\nبَيْتُ جَدِّي فِي قَرْيَةٍ صَغِيرَةٍ.‏\nأَمَامَ الْبَيْتِ شَجَرَةٌ كَبِيرَةٌ.‏\nخَلْفَ الْبَيْتِ مَزْرَعَةٌ.‏\nالنَّهْرُ قَرِيبٌ مِنَ الْبَيْتِ.‏\nفِي اللَّيْلِ أَرَى الْقَمَرَ وَالنُّجُومَ.‏\nأُحِبُّ بَيْتَ جَدِّي.‏\n\nStep 3: Finish the picture. Pupils read a sentence silently and tell you what to draw and where. Tree in front, farm behind, river near by, moon and stars above. Compare with Figure 1. Then give the meaning: My grandfather's house is in a small village. In front of the house is a big tree. Behind the house is a farm. The river is near the house. At night I see the moon and the stars. I love my grandfather's house.\n\nStep 4: One word is enough. Ask short questions; the answer is one Arabic word from the text.\nمَاذَا أَمَامَ الْبَيْتِ؟\nمَاذَا خَلْفَ الْبَيْتِ؟\nWhat is in front of the house? (shajara) What is behind the house? (mazraʿa) Go on in English: \"What is near the house?\" (an-nahr)\n\nStep 5: Read for the ear. Read the text once more like a calm evening. Pupils practise in pairs: one reads, one listens with closed eyes and sees the picture. The listener tells which sentence was the clearest. Then four pupils read to the class.\n\nBoard summary:\nبَيْتُ جَدِّي\nبَيْتُ جَدِّي فِي قَرْيَةٍ صَغِيرَةٍ.‏\nأَمَامَ الْبَيْتِ شَجَرَةٌ كَبِيرَةٌ.‏\nخَلْفَ الْبَيْتِ مَزْرَعَةٌ.‏\nالنَّهْرُ قَرِيبٌ مِنَ الْبَيْتِ.‏\nفِي اللَّيْلِ أَرَى الْقَمَرَ وَالنُّجُومَ.‏\nأُحِبُّ بَيْتَ جَدِّي.‏\nMy grandfather's house is in a small village. In front of the house is a big tree. Behind the house is a farm. The river is near the house.\nAt night I see the moon and the stars. I love my grandfather's house.\nmy grandfather, jaddī: جَدِّي\nI see, arā: أَرَى\na star, the stars: نَجْمٌ ، النُّجُومُ\nAt night the air of a village is often dark and clear. There we see more stars than in a bright town.",
+   "evaluation": "1. Where is the house of the grandfather?\n2. What is in front of the house? Say one Arabic word.\n3. What does this sentence mean? خَلْفَ الْبَيْتِ مَزْرَعَةٌ.‏\n4. What does the child see at night?\n5. Say in Arabic: The river is near the house.\n6. Read the last sentence of the text aloud.\nAnswers:\n1. In a small village\n2. شَجَرَةٌ\n3. Behind the house is a farm.\n4. The moon and the stars\n5. النَّهْرُ قَرِيبٌ مِنَ الْبَيْتِ.‏\n6. uḥibbu bayta jaddī",
+   "conclusion": "Turn the board drawing into a memory game: rub out one thing while the pupils close their eyes. \"What is missing?\" The answer comes in Arabic.",
+   "assignment": "1. Copy the text and read it three times aloud.\n2. Draw a house that you like, with two things round it. Write one Arabic sentence with amāma or khalfa.\n3. Fill in the word: أَمَامَ الْبَيْتِ شَجَرَةٌ ____.‏\nAnswers:\n3. كَبِيرَةٌ",
+   "figures": [
+    {
+     "n": 1,
+     "title": "The grandfather's house at night",
+     "alt": "A small house at night with a crescent moon and stars above it. In front of it a big tree, behind it a farm with maize, and a river near by. The things have Arabic names."
+    }
+   ],
+   "care": "Read this first: Some children have lost a grandparent or do not know one. They may choose the house of another person whom they like."
+  },
+  {
+   "id": "p5-arabic-3-01",
+   "term": 3,
+   "week": 1,
+   "topic": "أَسْمَعُ وَأَكْتُبُ: ف ق ك ل",
+   "subtopic": "I hear and write: f, q, k and l in a word",
+   "minutes": 40,
+   "covers": [
+    "يطالب المدرس الالاميذ على كااةةة ةعض الأ وات العرةية في لاؿ التلمة لافي لاسطةا لافي آخرىا فى كراساة\".",
+    "يخابر المدرس مقدرة الالاميذ على النطق ال لي\" ةالنص المخاار."
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. hear f, q, k and l in words and find their place\n2. write the four letters in the three places of a word\n3. tell k and q apart in reading and writing\n4. write three words from dictation",
+   "materials": "Figure 1, letter cards, slates or books, a tin for word slips.",
+   "previous_knowledge": "Pupils can write many letters at the beginning, in the middle and at the end. They know k and the deep q.",
+   "introduction": "Say, \"An elephant has a nose and a dog has a nose.\" Then say it with Arabic words in it: \"A fīl has an anf and a kalb has an anf.\" Pupils guess fīl from your long arm before the face and anf from the finger on the nose. \"Which sound do fīl and anf share? Where is it in each word?\"",
+   "presentation": "Step 1: Hear them. Say the word two times. Pupils show with one, two or three fingers: beginning, middle or end.\nan elephant, fīlun: فِيلٌ\na nose, anfun: أَنْفٌ\na pen, qalamun: قَلَمٌ\na cow, baqaratun: بَقَرَةٌ\nIn fīl f is first and l is last. In qalam q is first and l is in the middle. One word can train two sounds.\n\nStep 2: Fā and qāf. Draw Figure 1. Both have a round head. Fā has one dot and lies on the line. Qāf has two dots, and at the end its bowl hangs deep.\nفـ ، ـفـ ، ـف\nقـ ، ـقـ ، ـق\nan elephant, a ship, a nose: فِيلٌ ، سَفِينَةٌ ، أَنْفٌ\na pen, a cow, a plate: قَلَمٌ ، بَقَرَةٌ ، طَبَقٌ\n\nStep 3: Kāf and lām. Kāf has a slanting arm at the beginning and in the middle; at the end it stands upright with a small sign inside. Lām is a tall stick; at the end it gets a hook below the line.\nكـ ، ـكـ ، ـك\nلـ ، ـلـ ، ـل\na dog, a desk, fish: كَلْبٌ ، مَكْتَبٌ ، سَمَكٌ\nmilk, a pen, a camel: لَبَنٌ ، قَلَمٌ ، جَمَلٌ\n\nStep 4: Dictation in three rounds. Round one: only listen. Round two: write. Round three: compare and correct.\nفِيلٌ\nمَكْتَبٌ\nطَبَقٌ\nA pupil who finishes early writes a fourth word of his or her own choice.\n\nStep 5: k or q? Say kalb and qalb. A dog is kalb, a heart is qalb. Write both. Then read slowly from the word list; pupils hold up the card with kāf or with qāf. Ask three pupils to read \"qalam, kalb, baqara, samak\" as clearly as they can. For q the back of the tongue closes deep in the throat.\n\nBoard summary:\nfā, one dot: فـ ، ـفـ ، ـف\nan elephant فِيلٌ\na ship سَفِينَةٌ\na nose أَنْفٌ\nqāf, two dots: قـ ، ـقـ ، ـق\na pen قَلَمٌ\na cow بَقَرَةٌ\na plate طَبَقٌ\nkāf: كـ ، ـكـ ، ـك\na dog كَلْبٌ\na desk مَكْتَبٌ\nfish سَمَكٌ\nlām: لـ ، ـلـ ، ـل\nmilk لَبَنٌ\na pen قَلَمٌ\na camel جَمَلٌ\nIn the middle fā and qāf look alike. Only the dots tell which one it is: one dot for f, two dots for q.\nk is light and in front. q is deep: kalb is a dog, qalb is a heart.",
+   "evaluation": "1. Where is the sound f in anfun?\n2. What does this word mean? طَبَقٌ\n3. How many dots has qāf?\n4. Write kāf as it looks at the beginning of a word.\n5. Write the word that the teacher says: fīlun.\n6. Which word means a dog? قَلْبٌ ، كَلْبٌ\nAnswers:\n1. At the end\n2. A plate\n3. Two, above\n4. كـ\n5. فِيلٌ\n6. كَلْبٌ",
+   "conclusion": "Draw slips from a tin: each has one of today's words. The pupil reads it silently and acts it; the class says the word and tells which of the four letters are in it.",
+   "assignment": "1. Write each of the twelve words one time.\n2. Draw the elephant with its long nose. Write fīl beside its body.\n3. Which letter is at the end of each word? (a) samak (b) jamal (c) ṭabaq\nAnswers:\n3. (a) kāf (b) lām (c) qāf",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Four letters in three places",
+     "alt": "A table read from right to left: beginning, middle, end. Fā: elephant, ship, nose. Qāf: pen, cow, plate. Kāf: dog, desk, fish. Lām: milk, pen, camel. Each box shows the shape of the letter."
+    }
+   ]
+  },
+  {
+   "id": "p5-arabic-3-02",
+   "term": 3,
+   "week": 2,
+   "topic": "النَّاسُ وَأَعْمَالُهُمْ",
+   "subtopic": "People at work in our town",
+   "minutes": 40,
+   "covers": [
+    "ي أؿ المدرس سيلة شفةية ليعرؼ قدرة معرااة\" للمفردات.",
+    "يخابر المدرس مقدرة الالاميذ على قراةة المفردات قراةة حيحة."
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. name six jobs in Arabic\n2. use the form for a man and for a woman\n3. say who works in which place\n4. show respect for every honest work",
+   "materials": "Figure 1, simple things such as a ruler, a spoon, a hoe or a picture of it, a needle case without a needle.",
+   "previous_knowledge": "Pupils know muʿallim and sāʾiq with their forms for women, and places of the town.",
+   "introduction": "Ask, \"Who worked for your breakfast this morning?\" Collect: the farmer grew the beans, the baker baked the bread, the trader sold them, the driver brought them, somebody at home cooked. Write a chain of names on the board. \"If one of them stays in bed, what is missing on the table?\"",
+   "presentation": "Step 1: Six jobs. Draw Figure 1. Say the word and act the work. The class repeats and acts.\na farmer, muzāriʿun: مُزَارِعٌ\na doctor, ṭabībun: طَبِيبٌ\na tailor, khayyāṭun: خَيَّاطٌ\na carpenter, najjārun: نَجَّارٌ\na baker, khabbāzun: خَبَّازٌ\na trader, tājirun: تَاجِرٌ\nkhayyāṭ, najjār and khabbāz are built alike: the second letter is doubled and a long ā follows. Clap once at the doubled letter.\n\nStep 2: Women do it too. The round tā at the end makes the word for a woman.\nطَبِيبٌ / طَبِيبَةٌ\nتَاجِرٌ / تَاجِرَةٌ\nخَيَّاطٌ / خَيَّاطَةٌ\nSay a word for a man; pupils answer with the word for a woman. Ask whether they know a man or a woman with this work, without speaking about money.\n\nStep 3: Words that are relatives. Put two words side by side. Which letters do they share?\nخُبْزٌ ، خَبَّازٌ\nمَزْرَعَةٌ ، مُزَارِعٌ\nBread and baker share kh, b, z. Farm and farmer share z, r, ʿ. \"Whoever knows one word has already half of the other.\"\n\nStep 4: Who works where? Read the sentences.\nالْمُزَارِعُ فِي الْمَزْرَعَةِ.‏\nالطَّبِيبَةُ فِي الْمُسْتَشْفَى.‏\nالتَّاجِرَةُ فِي السُّوقِ.‏\nThe farmer is on the farm. The doctor, a woman, is in the hospital. The trader, a woman, is at the market.\n\nStep 5: Guess my work. A pupil acts one of the jobs without a word. The class asks with \"hal anta ...?\" to a boy or \"hal anti ...?\" to a girl:\nهَلْ أَنْتَ نَجَّارٌ؟\nهَلْ أَنْتِ خَبَّازَةٌ؟\nThe pupil answers naʿam or lā. After each job ask, \"Why do we need this person?\"\n\nBoard summary:\na farmer, muzāriʿun: مُزَارِعٌ / مُزَارِعَةٌ\na doctor, ṭabībun: طَبِيبٌ / طَبِيبَةٌ\na tailor, khayyāṭun: خَيَّاطٌ / خَيَّاطَةٌ\na carpenter, najjārun: نَجَّارٌ / نَجَّارَةٌ\na baker, khabbāzun: خَبَّازٌ / خَبَّازَةٌ\na trader, tājirun: تَاجِرٌ / تَاجِرَةٌ\nThe farmer is on the farm.\nالْمُزَارِعُ فِي الْمَزْرَعَةِ.‏\nThe doctor (a woman) is in the hospital.\nالطَّبِيبَةُ فِي الْمُسْتَشْفَى.‏\nAre you a carpenter? (to a boy or a man)\nهَلْ أَنْتَ نَجَّارٌ؟\nbread and baker: خُبْزٌ ، خَبَّازٌ\nEvery honest work helps somebody. Nobody can do everything alone, so we need each other and thank each other.",
+   "evaluation": "1. What is a farmer in Arabic?\n2. What does this word mean? نَجَّارٌ\n3. Change it for a woman: طَبِيبٌ\n4. Who works with bread? Say the Arabic word.\n5. What does this sentence mean? التَّاجِرَةُ فِي السُّوقِ.‏\n6. Ask a girl in Arabic: Are you a tailor?\nAnswers:\n1. مُزَارِعٌ\n2. A carpenter\n3. طَبِيبَةٌ\n4. خَبَّازٌ\n5. The trader (a woman) is at the market.\n6. هَلْ أَنْتِ خَيَّاطَةٌ؟",
+   "conclusion": "Make the breakfast chain once more, now in Arabic: muzāriʿ, khabbāz, tājir, sāʾiq. The chain of pupils claps hands from one to the next.",
+   "assignment": "1. Copy the six jobs with both forms.\n2. Draw one person at work and write one Arabic sentence with fī.\n3. Match the person and the place:\n(a) خَبَّازٌ (b) طَبِيبٌ (c) مُزَارِعٌ\nhospital, farm, bakery\nAnswers:\n3. (a) bakery (b) hospital (c) farm",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Six people at work",
+     "alt": "Six persons from right to left with Arabic words: a farmer with a hoe, a doctor (a woman) with medicine, a tailor with scissors; a carpenter with a hammer, a baker with bread, a trader (a woman) with a basket."
+    }
+   ],
+   "care": "Read this first: Bring no needle, knife or saw. Respect every honest work, ask no child about the income of the family, and do not laugh at a parent without work."
+  },
+  {
+   "id": "p5-arabic-3-03",
+   "term": 3,
+   "week": 3,
+   "topic": "الْأَعْدَادُ مِنْ ٨١ إِلَى ٩٩",
+   "subtopic": "Number words from 81 to 99",
+   "minutes": 40,
+   "covers": [
+    "يطالب المدرس الالاميذ ةتااةة ةعض الأعداد العرةية فى كراساة\".",
+    "ي أؿ المدرس سيلة شفةية ليعرؼ قدرة معرااة\" للمفردات."
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. say the numbers from 81 to 99 in Arabic\n2. write four of the number words\n3. tell which number comes before and after\n4. find a mistake in a number word",
+   "materials": "Figure 1, number cards, a soft ball.",
+   "previous_knowledge": "Pupils can build number words up to 79 with ones, wa and ten.",
+   "introduction": "Say, \"Mama sold 98 oranges. Look what the clerk wrote on the bill.\" Write it on the board:\nتِسْعَةٌ وَثَمَانُونَ\n\"Is Mama happy?\" Give the class one minute. (The clerk wrote 89; nine oranges are missing.) \"Today we go to the last street before one hundred, and nobody will cheat us there.\"",
+   "presentation": "Step 1: The last two tens. Say, repeat, compare with the ones.\n80 ٨٠ ثَمَانُونَ\n90 ٩٠ تِسْعُونَ\nthamāniya hides in thamānūna, tisʿa hides in tisʿūna.\n\nStep 2: Build them. Pupils know the way. Ask for each number and write what they say.\n81 ٨١ وَاحِدٌ وَثَمَانُونَ\n85 ٨٥ خَمْسَةٌ وَثَمَانُونَ\n88 ٨٨ ثَمَانِيَةٌ وَثَمَانُونَ\n93 ٩٣ ثَلَاثَةٌ وَتِسْعُونَ\n99 ٩٩ تِسْعَةٌ وَتِسْعُونَ\nIn 88 and 99 the same number speaks two times, once as ones and once as ten.\n\nStep 3: Mirror numbers. Draw Figure 1. 89 and 98 are like two faces in a mirror.\nتِسْعَةٌ وَثَمَانُونَ\nثَمَانِيَةٌ وَتِسْعُونَ\nThe first is 89, ٨٩ . The second is 98, ٩٨ . Ask, \"Which word shows the ten?\" (the last one, with -ūn) Let pupils try 84 and 48, 91 and 19 in figures only.\n\nStep 4: Before and after. Throw the ball and say a number. The catcher says the number after it, then throws the ball back and calls a new number. In round two we say the number before it. Between 89 and 90, and at 99, wait a little longer. After 99 comes miʾa, one hundred:\nمِائَةٌ\n\nStep 5: Find the mistake. Write these three lines. One word is wrong in each. Pupils find it in pairs and write it right.\n86: سِتَّةٌ وَتِسْعُونَ\n97: سَبْعَةٌ وَثَمَانُونَ\n92: ثَلَاثَةٌ وَتِسْعُونَ\nRight are: sitta wa thamānūn, sabʿa wa tisʿūn, ithnān wa tisʿūn. Everybody writes the three right words into the book.\n\nBoard summary:\n80 ٨٠ ثَمَانُونَ\n81 ٨١ وَاحِدٌ وَثَمَانُونَ\n82 ٨٢ اِثْنَانِ وَثَمَانُونَ\n86 ٨٦ سِتَّةٌ وَثَمَانُونَ\n89 ٨٩ تِسْعَةٌ وَثَمَانُونَ\n90 ٩٠ تِسْعُونَ\n92 ٩٢ اِثْنَانِ وَتِسْعُونَ\n94 ٩٤ أَرْبَعَةٌ وَتِسْعُونَ\n97 ٩٧ سَبْعَةٌ وَتِسْعُونَ\n98 ٩٨ ثَمَانِيَةٌ وَتِسْعُونَ\n99 ٩٩ تِسْعَةٌ وَتِسْعُونَ\n100 ١٠٠ مِائَةٌ\nThe last word tells the ten: thamānūn is eighty, tisʿūn is ninety.\n89 is nine and eighty. 98 is eight and ninety.\nAfter 89 comes 90. After 99 comes 100. Now I can say every number from 21 to 100 in Arabic.",
+   "evaluation": "1. Which number is this? خَمْسَةٌ وَتِسْعُونَ\n2. Say 83 in Arabic.\n3. Write 98 as a word.\n4. Which number comes before 90? Say it in Arabic.\n5. Write in Arabic figures: سِتَّةٌ وَثَمَانُونَ\n6. Which number comes after 99?\nAnswers:\n1. 95\n2. ثَلَاثَةٌ وَثَمَانُونَ\n3. ثَمَانِيَةٌ وَتِسْعُونَ\n4. تِسْعَةٌ وَثَمَانُونَ\n5. ٨٦\n6. One hundred: مِائَةٌ",
+   "conclusion": "Go back to Mama's oranges. A pupil writes the right word on the bill. All count from 95 to 100 together, whispering at first and loud at the end.",
+   "assignment": "1. Write as words: 84, 87 and 91.\n2. Write the numbers from 88 to 93 in Arabic figures.\n3. Which two of these are mirror numbers? 78, 98, 87\nAnswers:\n1. 84 أَرْبَعَةٌ وَثَمَانُونَ\n87 سَبْعَةٌ وَثَمَانُونَ\n91 وَاحِدٌ وَتِسْعُونَ\n2. ٨٨ ، ٨٩ ، ٩٠ ، ٩١ ، ٩٢ ، ٩٣\n3. 78 and 87",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Two mirror numbers",
+     "alt": "Two cards beside a broken line like a mirror. Right: 89 in Arabic figures with the words nine and eighty. Left: 98 with the words eight and ninety."
+    }
+   ]
+  },
+  {
+   "id": "p5-arabic-3-04",
+   "term": 3,
+   "week": 4,
+   "topic": "حِوَارٌ: أَيْنَ تَعْمَلُ؟",
+   "subtopic": "An interview: Where do you work?",
+   "minutes": 40,
+   "covers": [
+    "يطالب المدرس الالاميذ ةإعادة ما مااسامعوه منو.",
+    "ي أؿ المدرس سيلة شفةية ليعرؼ قدرة معرااة\" للمفردات.",
+    "يخابر المدرس مقدرة الالاميذ على النطق ال لي\" ةالنص المخاار."
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. ask a person about his or her work in Arabic\n2. understand and give a short answer\n3. speak in an interview with a clear voice\n4. thank a visitor politely",
+   "materials": "A stick or a rolled paper as a microphone, Figure 1, things for the jobs.",
+   "previous_knowledge": "Pupils know six jobs and the places of the town.",
+   "introduction": "Roll a paper into a microphone and speak like a person on the radio: \"Good morning, dear listeners! Today we are in Primary 5.\" Hold it to a pupil: \"What do you do?\" Then ask the class, \"What does a good reporter do? What does he or she never do?\" (listens, asks kindly; does not interrupt)",
+   "presentation": "Step 1: Questions of a reporter. To a man, then to a woman.\nWhere do you work? ayna taʿmalu? أَيْنَ تَعْمَلُ؟\nWhere do you work? ayna taʿmalīna? أَيْنَ تَعْمَلِينَ؟\nWhat is your work? mā ʿamaluka? مَا عَمَلُكَ؟\nWhat is your work? mā ʿamaluki? مَا عَمَلُكِ؟\nThe answer begins with:\nI work, aʿmalu: أَعْمَلُ\nListen: ʿamal and aʿmalu are relatives. The ʿayn must be heard.\n\nStep 2: Listen to the interview. Draw Figure 1. Halima asks a baker. Read with two voices.\nحَلِيمَةُ: صَبَاحُ الْخَيْرِ. مَا عَمَلُكَ؟\nالْخَبَّازُ: صَبَاحُ النُّورِ. أَنَا خَبَّازٌ.‏\nحَلِيمَةُ: أَيْنَ تَعْمَلُ؟\nالْخَبَّازُ: أَعْمَلُ فِي الْمَخْبَزِ.‏\nحَلِيمَةُ: هَلْ تُحِبُّ عَمَلَكَ؟\nالْخَبَّازُ: نَعَمْ، أُحِبُّ عَمَلِي.‏\nحَلِيمَةُ: شُكْرًا جَزِيلًا.‏\nالْخَبَّازُ: عَفْوًا. مَعَ السَّلَامَةِ!‏\nal-makhbaz is the bakery, a place word with ma-. shukran jazīlan means \"thank you very much\".\n\nStep 3: What did we learn about him? Ask in English, \"What is his work? Where does he work? Does he like it?\" Pupils prove it with the Arabic line.\n\nStep 4: Repeat with a radio voice. The class repeats each line. A radio listener sees nothing, so every sound must be clear. Stand upright, breathe, look up, do not hurry. Record nothing; the ears of the class are the radio.\n\nStep 5: Our radio. In pairs one is the reporter and one a doctor, trader, tailor or farmer. They prepare for five minutes, then four pairs \"go on air\". A reporter asks a woman with taʿmalīna. The class listens and says afterwards in one English sentence what it learnt. For a real interview pupils speak only with grown-ups whom their family or the school knows.\n\nBoard summary:\nWhat is your work? (to a man, to a woman)\nمَا عَمَلُكَ؟ / مَا عَمَلُكِ؟\nI am a baker.\nأَنَا خَبَّازٌ.‏\nWhere do you work? (to a man, to a woman)\nأَيْنَ تَعْمَلُ؟ / أَيْنَ تَعْمَلِينَ؟\nI work in the bakery.\nأَعْمَلُ فِي الْمَخْبَزِ.‏\nDo you like your work?\nهَلْ تُحِبُّ عَمَلَكَ؟\nYes, I like my work.\nنَعَمْ، أُحِبُّ عَمَلِي.‏\nThank you very much.\nشُكْرًا جَزِيلًا.‏\nA good reporter greets, asks one question at a time, listens to the end and says thank you.\nWe speak clearly, because on the radio nobody can see us.",
+   "evaluation": "1. What does aʿmalu mean?\n2. Ask a woman in Arabic: Where do you work?\n3. Where does the baker in the talk work?\n4. What does this question mean? هَلْ تُحِبُّ عَمَلَكَ؟\n5. You are a doctor. Answer in Arabic: مَا عَمَلُكَ؟\n6. How do we say \"thank you very much\"?\nAnswers:\n1. I work\n2. أَيْنَ تَعْمَلِينَ؟\n3. In the bakery\n4. Do you like your work?\n5. أَنَا طَبِيبٌ. / أَنَا طَبِيبَةٌ.‏\n6. شُكْرًا جَزِيلًا",
+   "conclusion": "Take the paper microphone and say goodbye to the listeners in Arabic. Each row adds one word: shukran, maʿa s-salāma, ila l-liqāʾ (see you again).",
+   "assignment": "1. Copy the interview or the part of one person.\n2. Ask a grown-up of your family about his or her work. Tell it in one Arabic sentence with \"yaʿmalu fī\" (he works in) or \"taʿmalu fī\" (she works in).\n3. Write for a farmer: I work on the farm.\nAnswers:\n3. أَعْمَلُ فِي الْمَزْرَعَةِ.‏",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Halima asks a baker",
+     "alt": "Halima at the right holds a microphone and asks in Arabic: where do you work? The baker at the left, with a white hat beside his bread, answers: I work in the bakery."
+    }
+   ],
+   "care": "Read this first: Children interview only adults whom their family or the school knows, with an adult near. Make no recordings."
+  },
+  {
+   "id": "p5-arabic-3-05",
+   "term": 3,
+   "week": 5,
+   "topic": "أَسْمَعُ وَأَكْتُبُ: م ن ه ي",
+   "subtopic": "I hear and write: m, n, h and y in a word",
+   "minutes": 40,
+   "covers": [
+    "يطالب المدرس الالاميذ على كااةةة ةعض الأ وات العرةية في لاؿ التلمة لافي لاسطةا لافي آخرىا فى كراساة\".",
+    "يخابر المدرس مقدرة الالاميذ على قراةة المفردات قراةة حيحة."
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. find m, n, h and y by ear in a word\n2. write the four letters in the three places\n3. read eleven words\n4. write a word from its picture",
+   "materials": "Figure 1, small picture cards of today's words, slates or books.",
+   "previous_knowledge": "Pupils can write most of the joining letters in the three places of a word.",
+   "introduction": "Hum \"mmm\" with closed lips, then \"nnn\", and hold the nose for a moment at each: the sound stops! \"Two sounds travel through the nose. Which two?\" Breathe on your hand: \"hhh\". \"This one is only breath. And the last one, y, we say when we call: yā!\"",
+   "presentation": "Step 1: Where is it? Read the words slowly. Pupils write 1, 2 or 3 on the slate for beginning, middle or end.\nm in bananas, the moon, a pen: مَوْزٌ ، قَمَرٌ ، قَلَمٌ\nn in a river, a girl, an eye: نَهْرٌ ، بِنْتٌ ، عَيْنٌ\nAnswers: 1, 2, 3 both times. So these words are good to remember: each letter walks through the whole word.\n\nStep 2: Mīm and nūn. Draw Figure 1. Mīm is a small round knot; at the end its tail falls down. Nūn has a tooth with one dot above; at the end it is a deep bowl with the dot in the middle.\nمـ ، ـمـ ، ـم\nنـ ، ـنـ ، ـن\n\nStep 3: Hā and yā. Hā changes most: two eyes at the beginning, a kind of eight in the middle, a small loop at the end. Yā has a tooth with two dots below; at the end it is a swan with two dots below.\nهـ ، ـهـ ، ـه\nيـ ، ـيـ ، ـي\na crescent moon, a river, a face: هِلَالٌ ، نَهْرٌ ، وَجْهٌ\na hand, a house, a chair: يَدٌ ، بَيْتٌ ، كُرْسِيٌّ\nhilāl is the thin new moon, wajh is the face.\n\nStep 4: From the picture to the word. No dictation today! Hold up a picture without a word. Pupils say the word silently, count its sounds on the fingers and write it.\nقَمَرٌ\nبِنْتٌ\nيَدٌ\nCompare. Whoever has forgotten a dot sets it now.\n\nStep 5: Which place is missing? Write three lines on the board: _ ahr, qa _ ar, waj _ . Pupils say the missing sound and its place and write the letter in its right shape: nūn at the beginning, mīm in the middle, hā at the end.\n\nBoard summary:\nmīm: مـ ، ـمـ ، ـم\nbananas مَوْزٌ\nthe moon قَمَرٌ\na pen قَلَمٌ\nnūn, one dot above: نـ ، ـنـ ، ـن\na river نَهْرٌ\na girl بِنْتٌ\nan eye عَيْنٌ\nhā: هـ ، ـهـ ، ـه\na crescent moon هِلَالٌ\na river نَهْرٌ\na face وَجْهٌ\nyā, two dots below: يـ ، ـيـ ، ـي\na hand يَدٌ\na house بَيْتٌ\na chair كُرْسِيٌّ\nnūn and yā have a tooth like bā. The dots tell which one it is.\nA moon is qamarun. A crescent is hilālun.\nNow I can write all the letters that hold hands on both sides.",
+   "evaluation": "1. Where is the sound m in qalamun?\n2. What does this word mean? يَدٌ\n3. Write nūn as it looks at the end of a word.\n4. Which letter has two dots below?\n5. Write the word for a girl.\n6. In which word is h at the beginning? نَهْرٌ ، هِلَالٌ\nAnswers:\n1. At the end\n2. A hand\n3. ـن\n4. yā: ي\n5. بِنْتٌ\n6. هِلَالٌ",
+   "conclusion": "Hold up a picture card for only two seconds. Pupils write the first letter of the word in the air, as large as they can.",
+   "assignment": "1. Write each word of the board one time.\n2. Draw the moon and a crescent and write the right word below each.\n3. Which letter is in the middle of both words? بِنْتٌ ، عِنَبٌ (grapes)\nAnswers:\n3. nūn: ـنـ",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Four more letters in three places",
+     "alt": "A table read from right to left: beginning, middle, end. Mīm: bananas, moon, pen. Nūn: river, girl, eye. Hā: crescent moon, river, face. Yā: hand, house, chair. Each box shows the shape of the letter."
+    }
+   ]
+  },
+  {
+   "id": "p5-arabic-3-06",
+   "term": 3,
+   "week": 6,
+   "topic": "سِتَّةُ حُرُوفٍ لَا تُمْسِكُ الْيَدَ",
+   "subtopic": "Six letters that let go: alif, d, dh, r, z and w",
+   "minutes": 40,
+   "covers": [
+    "يطالب المدرس الالاميذ على كااةةة ةعض الأ وات العرةية في لاؿ التلمة لافي لاسطةا لافي آخرىا فى كراساة\".",
+    "ي أؿ المدرس سيلة شفةية ليعرؼ قدرة الالاميذ على لعادة ما اسامعوه."
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. name the six letters that do not join to the letter after them\n2. write words in which the line breaks\n3. tell where a word breaks into parts\n4. write four words from dictation",
+   "materials": "Figure 1, letter cards, a rope or a long scarf, slates.",
+   "previous_knowledge": "Pupils know from Primary 2 that some letters do not hold the next one. They can write the joining letters in three places.",
+   "introduction": "Seven pupils stand in a row and hold hands from right to left. Whisper to two of them, \"Give your left neighbour no hand.\" The row falls into parts. Ask, \"How many parts has the word now? Is it still one word?\" (yes, they still stand close together)",
+   "presentation": "Step 1: The six. Hold up the cards.\nalif, dāl, dhāl: ا ، د ، ذ\nrā, zāy, wāw: ر ، ز ، و\nEach of them takes the hand of the letter at its right, but gives none to the left. So they have only two shapes: alone, and joined to the letter before.\nد ، ـد\n\nStep 2: Words with d and dh. Draw Figure 1.\na lesson, a school, a boy: دَرْسٌ ، مَدْرَسَةٌ ، وَلَدٌ\nmaize, a fly: ذُرَةٌ ، ذُبَابَةٌ\nIn dars nobody holds hands: d lets go, r lets go, s stands alone. In madrasa we find three parts: mad, r, sa.\n\nStep 3: Words with r, z, w and alif.\na head, a tree, the moon: رَأْسٌ ، شَجَرَةٌ ، قَمَرٌ\noil, carrots, bread: زَيْتٌ ، جَزَرٌ ، خُبْزٌ\na boy, bananas, a bucket: وَلَدٌ ، مَوْزٌ ، دَلْوٌ\na lion, a book: أَسَدٌ ، كِتَابٌ\nr and z sink a little under the line, d and dh sit on the line. In dalw, a bucket, wāw is at the end.\n\nStep 4: Where does the word break? Write a word large. Pupils draw a small stroke at each break and say how many parts there are.\nوَلَدٌ\nكِتَابٌ\nجَزَرٌ\nwalad: w lets go, then l and d are joined. So walad has two parts. kitāb: k, t and alif are joined, b is alone: two parts. jazar: j and z are joined, r is alone: two parts.\n\nStep 5: Dictation. Say each word three times. Remind pupils to leave only a tiny gap after a letter that lets go; a large gap would begin a new word.\nدَرْسٌ\nوَلَدٌ\nزَيْتٌ\nخُبْزٌ\nPartners check with the board: is any letter tied that should be free?\n\nBoard summary:\nSix letters let go. They join to the letter before, but never to the letter after:\nا ، د ، ذ ، ر ، ز ، و\na lesson دَرْسٌ\na school مَدْرَسَةٌ\nmaize ذُرَةٌ\na head رَأْسٌ\na tree شَجَرَةٌ\noil زَيْتٌ\ncarrots جَزَرٌ\na boy وَلَدٌ\na bucket دَلْوٌ\na lion أَسَدٌ\nTwo shapes are enough:\nد ، ـد\nو ، ـو\nAfter these letters there is a tiny gap, but the word goes on.\ndars has three letters, and nobody holds hands. walad has two parts. kitāb has two parts.\nr and z sink under the line. d and dh sit on the line.",
+   "evaluation": "1. Name the six letters that let go.\n2. How many parts has this word? وَلَدٌ\n3. What does this word mean? ذُرَةٌ\n4. Which letters sink a little under the line: d and dh, or r and z?\n5. Write the word that the teacher says: darsun.\n6. Does the letter r hold the hand of the letter after it?\nAnswers:\n1. alif, dāl, dhāl, rā, zāy, wāw\n2. Two\n3. Maize\n4. r and z\n5. دَرْسٌ\n6. No",
+   "conclusion": "Make \"living words\": pupils with letter cards stand in a row for dars, walad and kitāb and hold hands only where the letters join. The class looks along the row and reads.",
+   "assignment": "1. Copy the ten words. Draw a small stroke at each break.\n2. Look for the six letters in your own name in Arabic. How many are there?\n3. Write the word for a school and say after which letters it breaks.\nAnswers:\n3. مَدْرَسَةٌ breaks after dāl and after rā.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Where the word breaks",
+     "alt": "Four rows from right to left: picture, Arabic word, and its parts in boxes. Lesson: three boxes. Boy: two boxes. Book: two boxes. School: three boxes."
+    }
+   ]
+  },
+  {
+   "id": "p5-arabic-3-07",
+   "term": 3,
+   "week": 7,
+   "topic": "نَصٌّ: بِطَاقَةٌ مِنْ كَانُو",
+   "subtopic": "Reading a text: a card from Kano",
+   "minutes": 40,
+   "covers": [
+    "يخابر المدرس مقدرة الالاميذ على النطق ال لي\" ةالنص المخاار.",
+    "يخابر المدرس مقدرة الالاميذ على قراةة ا م\" المخاارة \""
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. read a short card aloud with a friendly voice\n2. find out who wrote it and to whom\n3. answer questions about the text\n4. write a card of three Arabic sentences",
+   "materials": "Figure 1, a stiff paper for each pupil, coloured pencils if there are some.",
+   "previous_knowledge": "Pupils can read short texts. They know the words for town, market, near and \"how are you\".",
+   "introduction": "Take a card out of an envelope and hold it to your heart. \"Yusuf has got mail! It is not a bill and not homework. It has a picture in front and only a few lines at the back.\" Ask, \"What do people write on such a card? What is too long for it?\"",
+   "presentation": "Step 1: Words of the card. Say and repeat.\na card, biṭāqatun: بِطَاقَةٌ\nmy uncle (the brother of my father), ʿammī: عَمِّي\ntomorrow, ghadan: غَدًا\nI come back, arjiʿu: أَرْجِعُ\nyour friend, ṣadīquka: صَدِيقُكَ\n\nStep 2: Look before you read. Draw Figure 1. Without reading, ask, \"Where is the name of the person who gets the card? Where is the name of the writer?\" (at the top; at the bottom) The first line and the last line tell it.\n\nStep 3: Read the card. Read it, then line by line with the class.\nيَا صَدِيقِي يُوسُفُ،\nكَيْفَ حَالُكَ؟ أَنَا بِخَيْرٍ.‏\nأَنَا فِي كَانُو مَعَ عَمِّي.‏\nالْمَدِينَةُ كَبِيرَةٌ وَجَمِيلَةٌ.‏\nبَيْتُ عَمِّي قَرِيبٌ مِنَ السُّوقِ.‏\nأَرْجِعُ غَدًا.‏\nصَدِيقُكَ مُوسَى\nMy friend Yusuf, how are you? I am well. I am in Kano with my uncle. The town is big and beautiful. My uncle's house is near the market. I come back tomorrow. Your friend Musa.\n\nStep 4: Read with a friendly voice. A card speaks to somebody. At the question the voice goes up, at each full stop it rests. Half the class reads and thinks of a good friend; the other half answers after each line with one English word of joy, for example \"Great!\" Then five pupils read alone.\n\nStep 5: Write a card. Give each pupil a stiff paper. In front they draw a place. At the back they write three sentences and use the text as help:\nأَنَا فِي ...‏\nالْقَرْيَةُ جَمِيلَةٌ.‏\nأَرْجِعُ غَدًا.‏\nA girl signs for a friend:\nyour friend, ṣadīqatuka to a boy, ṣadīqatuki to a girl.\nPupils read their cards to each other and give them as a present.\n\nBoard summary:\nبِطَاقَةٌ مِنْ كَانُو\nيَا صَدِيقِي يُوسُفُ،\nكَيْفَ حَالُكَ؟ أَنَا بِخَيْرٍ.‏\nأَنَا فِي كَانُو مَعَ عَمِّي.‏\nالْمَدِينَةُ كَبِيرَةٌ وَجَمِيلَةٌ.‏\nبَيْتُ عَمِّي قَرِيبٌ مِنَ السُّوقِ.‏\nأَرْجِعُ غَدًا.‏\nصَدِيقُكَ مُوسَى\nI am in Kano with my uncle. The town is big and beautiful.\nMy uncle's house is near the market. I come back tomorrow.\na card, biṭāqatun: بِطَاقَةٌ\nmy uncle, ʿammī: عَمِّي\ntomorrow, ghadan: غَدًا\nI come back, arjiʿu: أَرْجِعُ\nAt the top stands the friend who gets the card. At the bottom stands the friend who writes it.",
+   "evaluation": "1. Who wrote the card, and who gets it?\n2. In which town is Musa?\n3. What does ghadan mean?\n4. What is near the house of the uncle? Say it in Arabic.\n5. What does this sentence mean? أَنَا بِخَيْرٍ.‏\n6. Say in Arabic: I come back tomorrow.\nAnswers:\n1. Musa wrote it. Yusuf gets it.\n2. In Kano\n3. Tomorrow\n4. The market: السُّوقُ\n5. I am well.\n6. أَرْجِعُ غَدًا.‏",
+   "conclusion": "Three pupils bring their cards as post carriers: they greet, call the name of the friend and hand the card over. The friend says \"shukran\".",
+   "assignment": "1. Read the card three times aloud. Copy it neatly.\n2. Finish your own card and give it to somebody at home. Read it aloud and explain it.\n3. Fill in the word: بَيْتُ عَمِّي _‏___ مِنَ السُّوقِ.‏\nAnswers:\n3. قَرِيبٌ",
+   "figures": [
+    {
+     "n": 1,
+     "title": "The card from Musa",
+     "alt": "The back of a card with Arabic lines. At the top stands the name of the friend, Yusuf. Four sentences about Kano follow. At the bottom left stands the writer, Musa."
+    }
+   ],
+   "care": "Read this first: Cards carry first names only, no address and no phone number."
+  },
+  {
+   "id": "p5-arabic-3-08",
+   "term": 3,
+   "week": 8,
+   "topic": "أَلْغَازُ الْأَعْدَادِ",
+   "subtopic": "Number puzzles with words and figures",
+   "minutes": 40,
+   "covers": [
+    "يطالب المدرس الالاميذ ةتااةة ةعض الأعداد العرةية فى كراساة\".",
+    "ي أؿ المدرس سيلة شفةية ليعرؼ قدرة معرااة\" للمفردات."
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. read a number word on a price card\n2. put number words in order from small to big\n3. solve three puzzles on the chart of one hundred\n4. write the number word for an answer",
+   "materials": "Figure 1, twelve price cards with number words, a big chart of one hundred if there is time to make it.",
+   "previous_knowledge": "Pupils know all number words from 21 to 100 and the Arabic figures.",
+   "introduction": "Hang three price cards with words only on a shoe, a cup and a ball. \"The shop of today writes no figures. A customer has 60 naira. What can he or she buy?\" Pupils must read before they can shop. The prices are only for the game.",
+   "presentation": "Step 1: Price cards. naira is nayrā in Arabic. Pupils read each card and write the price in figures.\nخَمْسَةٌ وَأَرْبَعُونَ نَيْرَا\nثَمَانُونَ نَيْرَا\nوَاحِدٌ وَسِتُّونَ نَيْرَا\n45, 80 and 61 naira. With 60 naira only the first thing can be bought, and 15 naira are left.\n\nStep 2: From small to big. Draw these four words in a circle.\nسَبْعُونَ ، ثَلَاثَةٌ وَسِتُّونَ ، سِتَّةٌ وَثَلَاثُونَ ، تِسْعَةٌ وَسِتُّونَ\nPupils put them in order. Hint: look at the ten first, at the last word. If the tens are the same, look at the ones. The order is 36, 63, 69, 70.\n\nStep 3: The chart has a hole. Draw Figure 1, a piece of the chart of one hundred. It is read from the right, as Arabic is. Going one box to the left adds one; going one box down adds ten. Which numbers hide behind the three stars? The first star is left of 55, so it is 56:\nسِتَّةٌ وَخَمْسُونَ\nThe second is below 54, so it is 64. The third is above 75, so it is 65.\nأَرْبَعَةٌ وَسِتُّونَ\nخَمْسَةٌ وَسِتُّونَ\n\nStep 4: Who am I? Read a riddle, pupils write the word.\n\"I am ten more than twenty-eight.\" (38) \"I come just before ninety.\" (89) \"My ones and my ten are both seven.\" (77)\nثَمَانِيَةٌ وَثَلَاثُونَ\nتِسْعَةٌ وَثَمَانُونَ\nسَبْعَةٌ وَسَبْعُونَ\n\nStep 5: Puzzle makers. In pairs pupils write one riddle for a number from 21 to 100 and its word on the back. They hang it on the wall. For five minutes all walk quietly, solve, and check on the back. A pupil who finds a mistake tells the makers kindly.\n\nBoard summary:\nI read the last word first: it tells the ten.\n45 naira:\nخَمْسَةٌ وَأَرْبَعُونَ نَيْرَا\n80 naira:\nثَمَانُونَ نَيْرَا\nFrom small to big:\nسِتَّةٌ وَثَلَاثُونَ\nثَلَاثَةٌ وَسِتُّونَ\nتِسْعَةٌ وَسِتُّونَ\nسَبْعُونَ\n36, 63, 69, 70\nOn the chart in Arabic order:\none box to the left is one more, one box down is ten more.\n56 سِتَّةٌ وَخَمْسُونَ\n64 أَرْبَعَةٌ وَسِتُّونَ\n65 خَمْسَةٌ وَسِتُّونَ\nFirst I compare the tens. Only if they are the same do I compare the ones.\nThe prices in our shop are not real.",
+   "evaluation": "1. Read the price: خَمْسُونَ نَيْرَا\n2. Which number is bigger? أَرْبَعَةٌ وَخَمْسُونَ ، خَمْسَةٌ وَأَرْبَعُونَ\n3. I am ten more than 41. Which number am I? Say it in Arabic.\n4. On the chart, which number is just below 72?\n5. Write as a word: 77.\n6. Which part of the number word do we compare first?\nAnswers:\n1. 50 naira\n2. The first: 54 is bigger than 45.\n3. وَاحِدٌ وَخَمْسُونَ\n4. 82\n5. سَبْعَةٌ وَسَبْعُونَ\n6. The ten, the last word",
+   "conclusion": "Every pupil gets a number word on a slip. Without speaking the class builds a line from the smallest to the biggest number. Then the line reads itself aloud.",
+   "assignment": "1. Make three price cards with number words for things at home. Somebody guesses the figures.\n2. Put in order from small to big: 87, 78, 80, 69. Write the smallest as a word.\n3. Which number am I? I am just after 59.\nAnswers:\n2. 69, 78, 80, 87. The smallest: تِسْعَةٌ وَسِتُّونَ\n3. 60 سِتُّونَ",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Three numbers are hiding",
+     "alt": "A piece of the chart of one hundred in Arabic figures, read from the right: 52, 53, 54, 55 and a star; 62, 63, two stars, 66; 72 to 76. One box to the left is one more, one box down is ten more."
+    }
+   ]
+  },
+  {
+   "id": "p5-arabic-3-09",
+   "term": 3,
+   "week": 9,
+   "topic": "آخِرُ الْكَلِمَةِ",
+   "subtopic": "The end of the word: open t, round t and h",
+   "minutes": 40,
+   "covers": [
+    "يطالب المدرس الالاميذ على كااةةة ةعض الأ وات العرةية في لاؿ التلمة لافي لاسطةا لافي آخرىا فى كراساة\".",
+    "يخابر المدرس مقدرة الالاميذ على قراةة المفردات قراةة حيحة."
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. tell open tā, round tā and hā apart at the end of a word\n2. write the round tā in its two shapes\n3. read nine words and hear what happens when we stop\n4. choose the right ending in a gap",
+   "materials": "Figure 1, three cards with the endings, slates or books.",
+   "previous_knowledge": "Pupils meet the round tā every day and can write tā and hā in a word.",
+   "introduction": "Write three words and cover them except for the last letter. \"Three doors at the end of the street. They look nearly alike. Behind one we always hear t. Behind one we always hear h. And behind one we hear t only sometimes!\" Pupils bet with their fingers: one, two or three.",
+   "presentation": "Step 1: Three ends. Show and say.\nopen tā: ت\nround tā: ة\nhā: ه\nThe round tā stands only at the end of a word and has two dots above. Hā has no dots. Open tā is the long one that we know from bayt.\n\nStep 2: Stop and hear. Read each word two times: first with its full ending, then with a stop.\na house: بَيْتٌ\nbaytun, bayt: the t stays.\na cow: بَقَرَةٌ\nbaqaratun, baqara: the t is gone!\na face: وَجْهٌ\nwajhun, wajh: the h stays.\nSo the round tā speaks t when we read on, and it is silent when we stop. This is how we test a word.\n\nStep 3: Two shapes of the round tā. Draw Figure 1. After a letter that lets go it stands alone; after the others it is joined.\nalone: شَجَرَةٌ ، سَيَّارَةٌ ، جَدَّةٌ\njoined: حَقِيبَةٌ ، مَدِينَةٌ ، مَكْتَبَةٌ\nLet pupils look at the letter before it and explain: r, r, d let go; b, n, b hold hands.\n\nStep 4: Which door? Say a word with its full ending, then with a stop. Pupils show with the card or with the fingers which end it has, and write it.\nبِنْتٌ\nسَفِينَةٌ\nوَجْهٌ\nمَدْرَسَةٌ\nCheck the dots: two above the round tā, none on hā.\n\nStep 5: Add the ending. Write words without their last letter; pupils choose tā, round tā or hā: bay_ , ḥaqība_ , waj_ , sayyāra_ . They write the whole word and read it aloud in both ways. Ask, \"Why is it good to know this?\" (we write what we do not always hear)\n\nBoard summary:\nThree ends of a word:\nopen tā, always t: ت\na house بَيْتٌ\na girl بِنْتٌ\nhā, always h: ه\na face وَجْهٌ\nround tā, t only when we read on: ة\nalone, after a letter that lets go:\na tree شَجَرَةٌ\na car سَيَّارَةٌ\njoined, after the other letters: ـة\na bag حَقِيبَةٌ\na town مَدِينَةٌ\nThe test: I say the word and stop.\nbaytun, bayt: the t stays, so I write ت\nbaqaratun, baqara: the t is gone, so I write ة\nwajhun, wajh: the h stays, so I write ه\nThe round tā stands only at the end of a word. It has two dots.",
+   "evaluation": "1. What are the two shapes of the round tā?\n2. Read this word and stop: مَدِينَةٌ\n3. Which end has \"a face\": open tā, round tā or hā?\n4. Why does the round tā stand alone in the word for a tree?\n5. Write the word for a girl.\n6. How many dots has the round tā?\nAnswers:\n1. ة ، ـة\n2. madīna\n3. hā: وَجْهٌ\n4. The letter r before it lets go.\n5. بِنْتٌ\n6. Two, above",
+   "conclusion": "\"Stop and go\": read a word with the full ending while the class walks on the spot. When you raise the hand, all stand still and say the word as it sounds at a stop.",
+   "assignment": "1. Copy the words of the board under three headings: open tā, round tā, hā.\n2. Find three more words with the round tā in your book.\n3. Choose the right word for a ship: سَفِينَتٌ ، سَفِينَةٌ\nAnswers:\n3. سَفِينَةٌ",
+   "figures": [
+    {
+     "n": 1,
+     "title": "The two shapes of the round tā",
+     "alt": "Two columns with Arabic words. Right, the round tā alone: tree, car, grandmother. Left, the round tā joined: bag, town, library."
+    }
+   ]
+  },
+  {
+   "id": "p5-arabic-3-10",
+   "term": 3,
+   "week": 10,
+   "topic": "زَائِرٌ فِي مَدِينَتِنَا",
+   "subtopic": "A visitor in our town: a play to look back on the year",
+   "minutes": 40,
+   "covers": [
+    "يطالب المدرس الالاميذ ةإجراة ا وار الت يط عت ا ةات الأرةعة ..",
+    "ي أؿ المدرس سيلة شفةية ليعرؼ قدرة الالاميذ على لعادة ما اسامعوه.",
+    "يطالب المدرس الالاميذ ةإعادة ما مااسامعوه منو.",
+    "يخابر المدرس مقدرة الالاميذ على قراةة ا م\" المخاارة \""
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. play five short scenes in Arabic\n2. use the four directions in a talk\n3. read a plan and a number word aloud\n4. say what they learnt this year",
+   "materials": "Cards with places and directions, a bag, a paper microphone, a price card, Figure 1.",
+   "previous_knowledge": "Pupils have learnt directions, places, jobs, shapes, numbers to 100 and the writing of all sounds.",
+   "introduction": "Knock at the door from outside and come in with a bag and a hat. \"Marḥaban! I have come from far away. I know nobody and nothing here. Only one thing I know: Primary 5 speaks Arabic!\" Ask, \"Which stations shall we show to this visitor?\"",
+   "presentation": "Step 1: The plan of the play. Draw Figure 1 with five stations. Read the titles together. Each group of six gets one station and a card with its lines.\n\nStep 2: Read the lines. All read the lines together before the groups practise.\nStation 1, greeting:\nأَهْلًا وَسَهْلًا فِي مَدِينَتِنَا!‏\nStation 2, the directions:\nأَيْنَ السُّوقُ؟ السُّوقُ فِي الشَّمَالِ.‏\nStation 3, the way:\nاِذْهَبْ إِلَى الْأَمَامِ، ثُمَّ إِلَى الْيَمِينِ.‏\nStation 4, work:\nمَا عَمَلُكَ؟ أَنَا خَيَّاطٌ. أَعْمَلُ فِي السُّوقِ.‏\nStation 5, the house:\nبَيْتِي هُوَ الْبَيْتُ الثَّالِثُ. رَقْمُهُ خَمْسَةٌ وَثَلَاثُونَ.‏\nWelcome to our town! Where is the market? The market is in the north. Go straight on, then to the right. What is your work? I am a tailor. I work at the market. My house is the third house. Its number is thirty-five.\n\nStep 3: Practise. Groups have eight minutes. Everybody speaks at least one line. Go from group to group and help with three things: the silent l in ash-shamāl, the ʿayn in aʿmalu, and a short stop at the end of a sentence. A shy pupil may speak together with a friend.\n\nStep 4: The play. The visitor walks from station to station. The class that is not playing repeats the last line of each scene in a low voice. At station 3 the visitor really goes where he or she is sent. At the end the visitor says, \"I love your town\":\nأُحِبُّ مَدِينَتَكُمْ!‏\n\nStep 5: Look back. Ask, \"What can you do now that you could not do a year ago?\" Pupils tell a partner two things, then some tell the class. Write their words on the board. Say what you saw: who listened well, who helped others, who dared to speak.\n\nBoard summary:\nA visitor in our town:\nزَائِرٌ فِي مَدِينَتِنَا\nWelcome to our town!\nأَهْلًا وَسَهْلًا فِي مَدِينَتِنَا!‏\nWhere is the market? It is in the north.\nأَيْنَ السُّوقُ؟ السُّوقُ فِي الشَّمَالِ.‏\nGo straight on, then to the right.\nاِذْهَبْ إِلَى الْأَمَامِ، ثُمَّ إِلَى الْيَمِينِ.‏\nI am a tailor. I work at the market.\nأَنَا خَيَّاطٌ. أَعْمَلُ فِي السُّوقِ.‏\nMy house is the third house. Its number is thirty-five.\nبَيْتِي هُوَ الْبَيْتُ الثَّالِثُ. رَقْمُهُ خَمْسَةٌ وَثَلَاثُونَ.‏\nThis year I learnt to show the way, to write every sound at the beginning, in the middle and at the end of a word, and to write the numbers to one hundred as words.\nI listen first, I speak clearly, and I read a little every day.",
+   "evaluation": "1. Welcome a visitor to our town in Arabic.\n2. Name the four directions in Arabic.\n3. What does this sentence mean? أَعْمَلُ فِي السُّوقِ.‏\n4. What is the number of the house in the play?\n5. Tell a man in Arabic: Go straight on.\n6. Write the first and the last letter of kitābun as they look in the word.\nAnswers:\n1. أَهْلًا وَسَهْلًا فِي مَدِينَتِنَا!‏\n2. الشَّمَالُ ، الْجَنُوبُ ، الشَّرْقُ ، الْغَرْبُ\n3. I work at the market.\n4. 35\n5. اِذْهَبْ إِلَى الْأَمَامِ.‏\n6. كـ ، ب",
+   "conclusion": "The visitor thanks everybody and goes to the door. The class calls the way: right, left, forward, stop. At the door all say, \"maʿa s-salāma, ila l-liqāʾ!\"",
+   "assignment": "1. Copy the lines of your station and one other station.\n2. Show somebody at home one scene of the play.\n3. Make a small book for the holidays: one page for each of ten words that you like, with a picture and the Arabic word.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Five stations for the visitor",
+     "alt": "A path with five stations, numbered from the right: 1 a child greets, 2 a cross of four directions, 3 an arrow straight on and to the right, 4 a shirt of the tailor, 5 a house with the number thirty-five in Arabic words."
+    }
+   ]
+  }
+ ]
+}
