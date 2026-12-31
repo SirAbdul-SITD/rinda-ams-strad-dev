@@ -1,0 +1,1023 @@
+{
+ "level": "Primary 5",
+ "subject": "Mathematics",
+ "names": [
+  "Mathematics",
+  "General Mathematics",
+  "Maths",
+  "Math"
+ ],
+ "curriculum": "2025",
+ "notes": [
+  {
+   "id": "p5-maths-2025-1-01",
+   "term": 1,
+   "week": 1,
+   "topic": "Whole numbers",
+   "subtopic": "Reading, writing and ordering numbers up to one million",
+   "minutes": 40,
+   "covers": [
+    "Whole numbers 1",
+    "Whole numbers 2"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. read and write numbers up to 1,000,000 in figures and in words\n2. state the value of a digit in a six-digit number\n3. compare numbers and arrange them in order",
+   "materials": "Digit cards 0 to 9, a place value chart on cardboard, chalkboard.",
+   "previous_knowledge": "Pupils have met numbers up to one million in Primary 4 and can compare and order smaller numbers.",
+   "introduction": "Ask, \"If you counted one number every second without sleeping, how long would it take you to count to one million?\" Take guesses: an hour, a day, a year? Tell them that it takes between eleven and twelve days. Say, \"One million is a very big number. Today we make sure that we can read every number on the way to it.\"",
+   "presentation": "Step 1: Bigger places. Write 9,999 + 1 = 10,000 and count on in ten thousands: 20,000, 30,000 ... 90,000, 100,000. Then count in hundred thousands: 200,000 ... 900,000, 1,000,000. Every place is worth ten times the place on its right. 10 hundred thousands make 1 million.\nStep 2: Two groups of three. Draw Figure 1 and write 734,586 in it. The comma cuts the number into two groups. Read the left group first and say \"thousand\", then read the right group.\n734,586 = seven hundred and thirty-four thousand, five hundred and eighty-six\nPupils read 48,215 and 906,070. The second one is nine hundred and six thousand and seventy.\nStep 3: The value of a digit. In 734,586 the 7 is in the hundred thousands place. Its value is 700,000. The 3 is worth 30,000 and the 4 is worth 4,000. Ask for the value of 5, 8 and 6. (500, 80, 6)\n734,586 = 700,000 + 30,000 + 4,000 + 500 + 80 + 6\nStep 4: From words to figures. Say, \"Two hundred and five thousand and nineteen.\" Pupils first write the left group, 205, then a comma, then the right group. The right group must always have three digits: 019. So the number is 205,019. Many will write 205,19. Let the class find out what is missing.\nStep 5: Compare. The number with more digits is greater: 100,200 > 99,999. If the number of digits is equal, compare from the left until two digits are different.\n462,815 and 468,201: the hundred thousands are equal, the ten thousands are equal, 2 thousands are less than 8 thousands. So 462,815 < 468,201.\nPupils put these in ascending order: 350,400; 305,400; 354,000; 53,400.\n53,400; 305,400; 350,400; 354,000\nStep 6: Digit game. Six pupils draw one digit card each. They stand so that they make the greatest number, then the smallest. The class reads both.\nBoard summary:\nHTh = hundred thousands, TTh = ten thousands, Th = thousands, H = hundreds, T = tens, U = units\n734,586 = seven hundred and thirty-four thousand, five hundred and eighty-six\nValue of 7: 700,000. Value of 3: 30,000. Value of 4: 4,000\nExpanded form: 700,000 + 30,000 + 4,000 + 500 + 80 + 6\nThe group after the comma always has three digits: two hundred and five thousand and nineteen = 205,019\n10 hundred thousands = 1,000,000 (one million)\nTo compare: more digits means greater. With equal digits, compare from the left.\n100,200 > 99,999\n462,815 < 468,201",
+   "evaluation": "1. Write 608,240 in words.\n2. Write in figures: ninety-one thousand, three hundred and seven.\n3. What is the value of 6 in 264,130?\n4. Write 520,908 in expanded form.\n5. Put > or <: 89,999 ____ 100,000.\n6. Arrange in descending order: 712,650; 721,650; 127,650; 712,560.\nAnswers:\n1. Six hundred and eight thousand, two hundred and forty\n2. 91,307\n3. 60,000\n4. 500,000 + 20,000 + 900 + 8\n5. 89,999 < 100,000\n6. 721,650; 712,650; 712,560; 127,650",
+   "conclusion": "Write 1,000,000 on the board and ask, \"What number is one less?\" (999,999) Let the class read it in chorus. Repeat: read the left group, say thousand, read the right group.",
+   "assignment": "1. Write in words: 75,012; 430,600.\n2. Write in figures: three hundred and forty thousand and five; six hundred thousand, eight hundred and eighteen.\n3. What is the value of each 4 in 440,204?\n4. Use the digits 0, 2, 3, 5, 7 and 9 once each. Write the greatest and the smallest six-digit number.\nAnswers:\n1. Seventy-five thousand and twelve; four hundred and thirty thousand, six hundred\n2. 340,005; 600,818\n3. 400,000; 40,000; 4\n4. 975,320 and 203,579",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Place value chart with 734,586",
+     "alt": "A chart in two groups of three columns. Under thousands stand 7, 3 and 4, under ones 5, 8 and 6. A thick line marks the place of the comma."
+    }
+   ],
+   "from": "p5-maths-1-01"
+  },
+  {
+   "topic": "Mathematical symbols",
+   "subtopic": "Equal, not equal, smaller, greater, plus or minus",
+   "minutes": 40,
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. read and write the signs =, ≠, <, > and ±\n2. compare the values of two expressions and put the right sign between them\n3. find the lowest and the highest value that ± allows",
+   "materials": "Five large cards with the signs =, ≠, <, > and ±, small cards with expressions, a ruler, chalkboard.",
+   "previous_knowledge": "Pupils know the four operations and can compare numbers up to one million.",
+   "introduction": "Write on the board: \"I went to the shop and bought bread.\" Then write: 5 + 3 = 8. Ask, \"How many words has the first sentence? How many signs has the second one?\" Say, \"A sum is a sentence too. The signs are its words. If I put in the wrong sign, my sentence tells a lie.\" Write 5 + 3 = 9 and let the class protest.",
+   "presentation": "Step 1: Two kinds of signs. The signs +, −, × and ÷ tell us to do something. The signs =, ≠, < and > tell us how the left side and the right side compare. A group of numbers and signs such as 6 × 9 is called an expression. We work out its value first.\nStep 2: Equal or not equal. Draw Figure 1. When both pans carry the same value, the balance is level.\n6 × 9 = 54 and 50 + 4 = 54, so 6 × 9 = 50 + 4\n7 × 8 = 56, so 7 × 8 ≠ 54\nThe sign ≠ is read \"is not equal to\". It is the equal sign crossed out.\nLook at this chain: 5 + 3 = 8 × 2 = 16. Ask, \"Is it true?\" No, because 5 + 3 is not equal to 16. The sign = does not mean \"now comes the answer\". Write it in two lines: 5 + 3 = 8, then 8 × 2 = 16.\nStep 3: Smaller or greater. If two values are not equal, one of them is greater. The open side of the sign looks at the greater value.\n9 × 12 and 1,000 ÷ 8: the values are 108 and 125, so 9 × 12 < 1,000 ÷ 8\n3/4 and 2/3: 9/12 and 8/12, so 3/4 > 2/3\n0.6 and 0.58: 0.60 and 0.58, so 0.6 > 0.58\nPupils put in the sign: 15 × 4 and 120 ÷ 2 (both 60, =); 13 × 7 and 180 ÷ 2 (91 > 90); 4/5 and 3/4 (16/20 > 15/20).\nStep 4: Plus or minus. A machine fills bags of salt. On the bag we read 500 g ± 10 g. The sign ± is read \"plus or minus\". It tells how much more or less is allowed. Draw Figure 2.\nLowest: 500 − 10 = 490 g\nHighest: 500 + 10 = 510 g\nA bag of 493 g is good. A bag of 487 g is too light: 487 < 490. Ask about 510 g (just good) and 512 g (too heavy).\nStep 5: Living signs. Two pupils hold cards with expressions, a third one chooses the sign and stands between them. The class checks: 25 × 8 and 200 (=), 14 × 14 and 200 (196 < 200), 5/8 and 2/3 (15/24 < 16/24).\nStep 6: Fill the gap. Which whole numbers make 40 − n > 35 true? Try 0, 1, 2 and so on: 0, 1, 2, 3 and 4. With 5 we get 35, and 35 > 35 is false.\nBoard summary:\n= is equal to: 6 × 9 = 50 + 4\n≠ is not equal to: 7 × 8 ≠ 54\n< is less than: 9 × 12 < 1,000 ÷ 8 (108 and 125)\n> is greater than: 3/4 > 2/3 (9/12 and 8/12)\n± plus or minus: how much more or less is allowed\n500 g ± 10 g: from 490 g to 510 g\n1. Work out the left side.\n2. Work out the right side.\n3. Compare and write the sign. The open side looks at the greater value.\nThe sign = stands only between equal values.\nWrong: 5 + 3 = 8 × 2 = 16\nRight: 5 + 3 = 8; 8 × 2 = 16",
+   "evaluation": "1. How do we read the sign ≠?\n2. Put in =, < or >: 12 × 5 ____ 240 ÷ 4.\n3. Put in =, < or >: 7 × 11 ____ 9 × 9.\n4. Put in < or >: 5/6 ____ 3/4.\n5. True or false: 0.7 ≠ 0.70.\n6. A string must be 80 cm ± 2 cm long. What are the shortest and the longest length?\n7. Is a string of 77.5 cm good? Write your answer with a sign.\nAnswers:\n1. Is not equal to\n2. 60 = 60\n3. 77 < 81\n4. 10/12 > 9/12, so 5/6 > 3/4\n5. False, 0.7 = 0.70\n6. 78 cm and 82 cm\n7. No, 77.5 < 78",
+   "conclusion": "Hold up the five cards one after the other. For each card two pupils say a true sentence, for example \"Nine times nine is not equal to eighty\". Ask, \"Which sign belongs to the salt bag?\" (±)",
+   "assignment": "1. Put in =, < or >: (a) 16 × 6 ____ 100 (b) 144 ÷ 12 ____ 3 × 4 (c) 2/5 ____ 1/2 (d) 1.05 ____ 1.5\n2. Correct the chain: 20 − 4 = 16 ÷ 2 = 8.\n3. A tailor cuts pieces of 1.5 m ± 0.02 m. Which of these pieces are good: 1.49 m, 1.53 m, 1.52 m, 1.47 m?\n4. Which whole numbers make 6 × n < 30 true?\nAnswers:\n1. (a) 96 < 100 (b) 12 = 12 (c) 4/10 < 5/10 (d) 1.05 < 1.50\n2. 20 − 4 = 16; 16 ÷ 2 = 8\n3. From 1.48 m to 1.52 m, so 1.49 m and 1.52 m\n4. 0, 1, 2, 3 and 4",
+   "id": "p5-maths-2025-1-02",
+   "term": 1,
+   "week": 2,
+   "covers": [
+    "Mathematical symbols"
+   ],
+   "figures": [
+    {
+     "n": 1,
+     "title": "Equal and not equal on a balance",
+     "alt": "Two balances. Left: 6 times 9 and 50 plus 4 weigh the same, the beam is level, 6 × 9 = 50 + 4. Right: 7 times 8 is heavier than 54, the beam hangs down on the left, 7 × 8 ≠ 54."
+    },
+    {
+     "n": 2,
+     "title": "500 g ± 10 g on a number line",
+     "alt": "A number line from 480 to 520. The part from 490 to 510 is marked as good; on the left of it is too light, on the right too heavy. Arrows from 500 show minus 10 and plus 10."
+    }
+   ]
+  },
+  {
+   "id": "p5-maths-2025-1-03",
+   "term": 1,
+   "week": 3,
+   "topic": "Whole numbers",
+   "subtopic": "Prime numbers, factor trees, HCF and LCM",
+   "minutes": 40,
+   "covers": [
+    "Whole numbers 1"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. define a prime number and list the prime numbers up to 100\n2. write a number as a product of prime factors with a factor tree\n3. find the HCF and the LCM of two numbers from their prime factors",
+   "materials": "A chart of the numbers 1 to 100 for each pair, pencils, chalkboard.",
+   "previous_knowledge": "Pupils can list factors and multiples and know HCF and LCM from Primary 4.",
+   "introduction": "Give two riddles: \"I am a number between 20 and 30. I am in nobody's table except the tables of 1 and myself. Who am I?\" (23 or 29) \"I am even, and I have only two factors. Who am I?\" (2) Say, \"Such numbers are special. All other numbers are built from them, as a wall is built from blocks.\"",
+   "presentation": "Step 1: What is a prime number? Pupils list the factors of 7 (1, 7), 9 (1, 3, 9) and 13 (1, 13). A prime number has exactly two different factors: 1 and itself. 7 and 13 are prime. 9 has three factors, so it is not prime. 1 has only one factor, so 1 is not prime either.\nStep 2: The sieve. Every pair takes the chart 1 to 100. Cross out 1. Put a ring round 2 and cross out all other multiples of 2. Put a ring round 3 and cross out its other multiples. Do the same with 5 and 7. Put a ring round every number that is left. Ask, \"Why can we stop after 7?\" The next prime is 11, and 11 × 11 = 121 is not on the chart; smaller multiples of 11 are crossed out already. Compare with Figure 1. There are twenty-five primes up to 100: fifteen up to 50, and then 53, 59, 61, 67, 71, 73, 79, 83, 89 and 97.\nStep 3: Factor tree. Take 60. Write it as a product of any two factors, for example 6 × 10. Split again until all ends are prime. Draw Figure 2.\n60 = 2 × 3 × 2 × 5 = 2 × 2 × 3 × 5\nLet another pupil begin with 4 × 15. The ends are the same.\nStep 4: HCF. Write the prime factors of 24 and 60 under each other, equal ones below each other.\n24 = 2 × 2 × 2 × 3\n60 = 2 × 2 × 3 × 5\nBoth have 2, 2 and 3. HCF = 2 × 2 × 3 = 12. Check: 24 ÷ 12 = 2 and 60 ÷ 12 = 5.\nStep 5: LCM. The LCM must hold every factor of both numbers, but no more than needed. We need 2 three times (because of 24), 3 once and 5 once.\nLCM = 2 × 2 × 2 × 3 × 5 = 120\nCheck: 120 ÷ 24 = 5 and 120 ÷ 60 = 2.\nPupils do 18 and 30 in pairs: 18 = 2 × 3 × 3, 30 = 2 × 3 × 5, HCF = 6, LCM = 90.\nBoard summary:\nA prime number has exactly two different factors: 1 and itself.\n1 is not a prime number. 2 is the only even prime number.\nPrimes up to 100: 2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97\nFactor tree: split a number until all ends are prime.\n60 = 2 × 2 × 3 × 5\n24 = 2 × 2 × 2 × 3\nHCF: multiply the prime factors that both have.\nHCF of 24 and 60 = 2 × 2 × 3 = 12\nLCM: take each prime factor as many times as in the number that has it most often.\nLCM of 24 and 60 = 2 × 2 × 2 × 3 × 5 = 120",
+   "evaluation": "1. What is a prime number?\n2. Which of these are prime: 59, 63, 71, 87, 91?\n3. Write 36 as a product of prime factors.\n4. Write 84 as a product of prime factors.\n5. Find the HCF of 36 and 84.\n6. Find the LCM of 20 and 30.\nAnswers:\n1. A number with exactly two different factors, 1 and itself\n2. 59 and 71 (63 = 7 × 9, 87 = 3 × 29, 91 = 7 × 13)\n3. 2 × 2 × 3 × 3\n4. 2 × 2 × 3 × 7\n5. 2 × 2 × 3 = 12\n6. 20 = 2 × 2 × 5 and 30 = 2 × 3 × 5, so LCM = 2 × 2 × 3 × 5 = 60",
+   "conclusion": "Call a number up to 100. Pupils stand up if it is prime and stay seated if it is not: 11, 27, 57, 61, 83, 1, 2. Talk about 57: it looks prime, but it is 3 × 19.",
+   "assignment": "1. Draw factor trees for 48 and 70.\n2. Write all prime numbers between 60 and 90.\n3. Find the HCF and the LCM of 12 and 28.\n4. Two bells ring together now. One rings every 15 minutes, the other every 20 minutes. After how many minutes do they ring together again?\nAnswers:\n1. 48 = 2 × 2 × 2 × 2 × 3; 70 = 2 × 5 × 7\n2. 61, 67, 71, 73, 79, 83, 89\n3. HCF = 4; LCM = 84\n4. LCM of 15 and 20 = 60 minutes",
+   "figures": [
+    {
+     "n": 1,
+     "title": "The sieve up to 100",
+     "alt": "The numbers 1 to 100 in ten rows. The twenty-five prime numbers have a ring, all other numbers are crossed out."
+    },
+    {
+     "n": 2,
+     "title": "Factor tree of 60",
+     "alt": "60 splits into 6 and 10. 6 splits into 2 and 3, 10 splits into 2 and 5. The four ends are prime."
+    }
+   ],
+   "from": "p5-maths-1-02"
+  },
+  {
+   "id": "p5-maths-2025-1-04",
+   "term": 1,
+   "week": 4,
+   "topic": "Addition and subtraction",
+   "subtopic": "Numbers up to six digits; checking by rounding",
+   "minutes": 40,
+   "covers": [
+    "Addition and subtraction"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. add numbers with up to six digits\n2. subtract numbers with up to six digits, also from numbers with zeros\n3. check a result by rounding to the nearest thousand or ten thousand",
+   "materials": "Chalkboard, squared paper or lines drawn to keep digits in columns.",
+   "previous_knowledge": "Pupils can add and subtract four-digit numbers and can round to the nearest thousand.",
+   "introduction": "Write three results without telling how you got them: 48,350 + 21,790 = 70,140; 48,350 + 21,790 = 60,140; 48,350 + 21,790 = 266,250. Say, \"Two of them are wrong. Find them in half a minute without doing the sum!\" Let pupils explain. 48,000 and 22,000 make about 70,000, so only the first can be right.",
+   "presentation": "Step 1: Addition in columns. Set out 246,785 + 178,936 as in Figure 1. The commas must also stand under each other. Pupils say each line:\nUnits: 5 + 6 = 11, write 1, carry 1\nTens: 8 + 3 + 1 = 12, write 2, carry 1\nHundreds: 7 + 9 + 1 = 17, write 7, carry 1\nThousands: 6 + 8 + 1 = 15, write 5, carry 1\nTen thousands: 4 + 7 + 1 = 12, write 2, carry 1\nHundred thousands: 2 + 1 + 1 = 4\nSum = 425,721\nStep 2: Check by rounding. 246,785 is near 247,000 and 178,936 is near 179,000. 247,000 + 179,000 = 426,000. Our answer 425,721 is near it, so it is reasonable. Rounding does not prove that every digit is right, but it catches big mistakes.\nStep 3: Subtraction. A library had 305,240 books and gave 128,675 to new schools. How many are left?\nUnits: 10 − 5 = 5 (rename 1 ten; 3 tens are left)\nTens: 13 − 7 = 6 (rename 1 hundred; 1 hundred is left)\nHundreds: 11 − 6 = 5 (rename 1 thousand; 4 thousands are left)\nThousands: 14 − 8 = 6 (there are no ten thousands, so open 1 hundred thousand: 9 ten thousands are left)\nTen thousands: 9 − 2 = 7\nHundred thousands: 2 − 1 = 1\n305,240 − 128,675 = 176,565\nCheck: 176,565 + 128,675 = 305,240.\nStep 4: Several numbers. 45,200 + 7,865 + 120,048 = 173,113. Warn pupils to put 7,865 under the last four digits, not under the first ones.\nStep 5: A story with two steps. \"A town had 215,400 people. In five years 38,750 people moved in and 12,900 moved away. How many live there now?\" First add: 215,400 + 38,750 = 254,150. Then subtract: 254,150 − 12,900 = 241,250.\nBoard summary:\nWrite digits of the same place under each other. Start from the units.\n246,785 + 178,936 = 425,721\n305,240 − 128,675 = 176,565\nIf the next column has 0, open the column after it: 1 hundred thousand = 9 ten thousands and 10 thousands.\nTwo ways to check:\n1. Round first: 247,000 + 179,000 = 426,000, near 425,721\n2. Add back: 176,565 + 128,675 = 305,240\nStory with two steps:\n215,400 + 38,750 = 254,150\n254,150 − 12,900 = 241,250",
+   "evaluation": "1. 352,468 + 129,754\n2. 86,309 + 407,925\n3. 600,000 − 245,318\n4. 471,026 − 93,580\n5. Round 398,204 and 201,750 to the nearest thousand and estimate their sum.\n6. A factory made 125,600 bottles in May and 98,450 in June. How many more bottles did it make in May?\nAnswers:\n1. 482,222\n2. 494,234\n3. 354,682\n4. 377,446\n5. 398,000 + 202,000 = 600,000\n6. 125,600 − 98,450 = 27,150 bottles",
+   "conclusion": "Return to the wrong result 60,140 from the beginning. Ask what the pupil may have forgotten (the 1 carried to the ten thousands). For 266,250 the digits were not under each other. Praise pupils who check before they hand in.",
+   "assignment": "1. 518,047 + 264,985\n2. 700,300 − 418,756\n3. 34,900 + 250,075 + 8,460\n4. Mr Umar's farm produced 145,000 oranges. 18,350 were bad, and 97,800 were sold. How many good oranges are left?\nAnswers:\n1. 783,032\n2. 281,544\n3. 293,435\n4. 145,000 − 18,350 = 126,650; 126,650 − 97,800 = 28,850 oranges",
+   "figures": [
+    {
+     "n": 1,
+     "title": "246,785 + 178,936 in columns",
+     "alt": "The sum in six columns from HTh to U. A small carried 1 stands over every column except the units. The answer is 425,721."
+    }
+   ],
+   "same": "p5-maths-1-03"
+  },
+  {
+   "id": "p5-maths-2025-1-05",
+   "term": 1,
+   "week": 5,
+   "topic": "Multiplication",
+   "subtopic": "Multiplying by two- and three-digit numbers",
+   "minutes": 40,
+   "covers": [
+    "Multiplication"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. multiply a three- or four-digit number by a two-digit number\n2. multiply a three-digit number by a three-digit number\n3. estimate a product to check the answer",
+   "materials": "Squared paper or lined columns, multiplication table chart, chalkboard.",
+   "previous_knowledge": "Pupils can multiply by one-digit numbers and by numbers such as 14 and 35.",
+   "introduction": "Pose this problem: \"A school in Kano orders 136 boxes of chalk. In each box there are 144 pieces. The storekeeper says, 'That is about 20,000 pieces.' Is he right, and how did he know it so fast?\" Let pupils try with round numbers: 140 × 140 is a little less than 20,000. Then say, \"Now we want the exact number.\"",
+   "presentation": "Step 1: Break up the multiplier. For 236 × 47 we think 47 = 40 + 7. Draw Figure 1.\n236 × 40 = 9,440\n236 × 7 = 1,652\n9,440 + 1,652 = 11,092\nStep 2: The short way of writing. Do the same in columns.\n236 × 7: 7 × 6 = 42, write 2, carry 4; 7 × 3 + 4 = 25, write 5, carry 2; 7 × 2 + 2 = 16. First line 1,652.\n236 × 40: first write 0 in the units place, because we multiply by tens. Then 4 × 236 = 944. Second line 9,440.\nAdd: 1,652 + 9,440 = 11,092.\nAsk, \"What happens if we forget the 0?\" The second line would be worth only 4 times 236.\nStep 3: Three digits by three digits. Now the chalk: 144 × 136, with 136 = 100 + 30 + 6. Draw Figure 2.\n144 × 6 = 864\n144 × 30 = 4,320 (one 0 first)\n144 × 100 = 14,400 (two 0s first)\n864 + 4,320 + 14,400 = 19,584\nThere are 19,584 pieces of chalk. The storekeeper guessed well.\nStep 4: A zero in the multiplier. 325 × 204: 325 × 4 = 1,300; there are no tens, so that line can be left out; 325 × 200 = 65,000. Sum = 66,300. Warn pupils that the line for hundreds must still begin with two zeros.\nStep 5: Practice in pairs. One pupil estimates, the other calculates, then they change: 418 × 25 (400 × 25 = 10,000; exact 10,450) and 1,206 × 32 (1,200 × 30 = 36,000; exact 38,592).\nBoard summary:\nBreak up the multiplier:\n47 = 40 + 7\n136 = 100 + 30 + 6\n236 × 47\n236 × 7 = 1,652\n236 × 40 = 9,440\nProduct = 11,092\n144 × 136\n144 × 6 = 864\n144 × 30 = 4,320\n144 × 100 = 14,400\nProduct = 19,584\nThe line for tens begins with one 0, the line for hundreds with two 0s.\nCheck with round numbers: 140 × 140 = 19,600, near 19,584",
+   "evaluation": "1. 124 × 36\n2. 507 × 48\n3. 213 × 142\n4. 460 × 305\n5. Estimate 398 × 21 with round numbers.\n6. A machine fills 1,250 sachets of water in an hour. How many sachets does it fill in 24 hours?\nAnswers:\n1. 4,464\n2. 24,336\n3. 30,246\n4. 140,300\n5. 400 × 20 = 8,000\n6. 1,250 × 24 = 30,000 sachets",
+   "conclusion": "Ask three pupils to complete the sentence: \"When I multiply by hundreds, I first write ...\" Clear up the most common mistake you saw in the books, without naming the pupil.",
+   "assignment": "1. 342 × 53\n2. 175 × 128\n3. 609 × 407\n4. A hall has 28 rows with 36 seats in each row. How many people can sit in it when 15 seats are broken?\nAnswers:\n1. 18,126\n2. 22,400\n3. 247,863\n4. 28 × 36 = 1,008; 1,008 − 15 = 993 people",
+   "figures": [
+    {
+     "n": 1,
+     "title": "236 × 47 in two parts",
+     "alt": "A rectangle 236 long, cut into a part 40 high and a part 7 high. The parts are 9,440 and 1,652, together 11,092."
+    },
+    {
+     "n": 2,
+     "title": "144 × 136 in columns",
+     "alt": "Long multiplication with three lines: 864, 4,320 and 14,400. The line for tens ends in one 0, the line for hundreds in two 0s. The sum is 19,584."
+    }
+   ],
+   "same": "p5-maths-1-05"
+  },
+  {
+   "id": "p5-maths-2025-1-06",
+   "term": 1,
+   "week": 6,
+   "topic": "Square numbers and square roots",
+   "subtopic": "Squares up to 20 × 20 and their roots",
+   "minutes": 40,
+   "covers": [
+    "Multiplication"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. explain what a square number is and draw one\n2. find the squares of whole numbers up to 20\n3. find the square root of a square number up to 400",
+   "materials": "25 bottle tops for each group, squared paper, chalkboard.",
+   "previous_knowledge": "Pupils know the multiplication tables and can multiply two-digit numbers.",
+   "introduction": "Give each group 25 bottle tops. \"The bottle tops are soldiers. Set them in rows. The number of rows must be the same as the number of soldiers in each row.\" Groups find 5 rows of 5. \"Now I take away one soldier. Can you still do it with 24?\" They try and fail. Say, \"25 is a special number. Let us find its brothers.\"",
+   "presentation": "Step 1: Square numbers. Draw squares of dots with 1, 2, 3 and 4 dots in a row. Count: 1, 4, 9, 16. A number that we get when we multiply a whole number by itself is a square number. We write a small 2 up on the right.\n5 × 5 = 5² = 25, read \"five squared\"\nWarn pupils: 5² is not 5 × 2.\nStep 2: How squares grow. Draw Figure 1. From 1 to 4 we add 3 dots, from 4 to 9 we add 5, from 9 to 16 we add 7, from 16 to 25 we add 9. We always add the next odd number. Ask, \"What do we add to reach 36?\" (11)\n1 + 3 + 5 + 7 + 9 = 25\nStep 3: The list. The class builds the squares of 1 to 12 from the tables. Groups work out 13² to 20² by multiplication, two numbers for each group, and write them on the board. 13² = 169, 14² = 196, 15² = 225, 16² = 256, 17² = 289, 18² = 324, 19² = 361, 20² = 400.\nStep 4: Square root. Turn the question round: \"Which number times itself makes 49?\" 7 × 7 = 49, so 7 is the square root of 49. The sign is √.\n√49 = 7, √100 = 10, √1 = 1\nDraw Figure 2: a square garden of 81 square metres. How long is one side? √81 = 9, so 9 m.\nStep 5: Finding a bigger root. Find √324. We know 10² = 100 and 20² = 400, so the root is between 10 and 20. The last digit is 4. Only 2 × 2 = 4 and 8 × 8 = 64 end in 4. So the root is 12 or 18. 12² = 144 is too small. 18 × 18 = 324. √324 = 18. Pupils do √196 in the same way: 14 or 16; 14 × 14 = 196, so it is 14.\nBoard summary:\nA square number is a whole number multiplied by itself.\n5² = 5 × 5 = 25\nSquares: 1, 4, 9, 16, 25, 36, 49, 64, 81, 100, 121, 144\n13² = 169, 14² = 196, 15² = 225, 16² = 256\n17² = 289, 18² = 324, 19² = 361, 20² = 400\nAdding odd numbers makes squares: 1 + 3 + 5 + 7 + 9 = 25\nThe square root is the opposite: √49 = 7, because 7 × 7 = 49\nA square garden with an area of 81 m² has sides of √81 = 9 m.\nTo find √324: between 10 and 20, last digit 4, so 12 or 18. 18 × 18 = 324",
+   "evaluation": "1. Find 8².\n2. Find 15².\n3. Is 50 a square number? Give a reason.\n4. √64\n5. √225\n6. Find √289.\n7. 144 pupils stand in a square with equal rows. How many pupils are in one row?\nAnswers:\n1. 64\n2. 225\n3. No, because 7² = 49 and 8² = 64, and no whole number lies between 7 and 8\n4. 8\n5. 15\n6. 17\n7. √144 = 12 pupils",
+   "conclusion": "Quick round: you say \"squared\" or \"root\" with a number, pupils answer: 6 squared (36), root of 36 (6), 11 squared (121), root of 400 (20). Let pupils say in their own words how the two belong together.",
+   "assignment": "1. Find 12² and 19².\n2. √169; √81; √400\n3. Which square numbers lie between 200 and 300?\n4. Work out 1 + 3 + 5 + 7 + 9 + 11 + 13. Which number squared gives the same?\nAnswers:\n1. 144 and 361\n2. 13; 9; 20\n3. 225, 256, 289\n4. 49 = 7²",
+   "figures": [
+    {
+     "n": 1,
+     "title": "How square numbers grow",
+     "alt": "A square of 5 by 5 dots, divided by broken lines into corners of 1, 3, 5, 7 and 9 dots. Beside it the sums 1, 4, 9, 16 and 25."
+    },
+    {
+     "n": 2,
+     "title": "A square garden of 81 m²",
+     "alt": "A square with the area 81 square metres. Every side is the square root of 81, 9 metres."
+    }
+   ],
+   "same": "p5-maths-1-06"
+  },
+  {
+   "id": "p5-maths-2025-1-07",
+   "term": 1,
+   "week": 7,
+   "topic": "Division",
+   "subtopic": "Long division; what the remainder means",
+   "minutes": 40,
+   "covers": [
+    "Division"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. divide numbers with up to five digits by a two-digit number\n2. check a division by multiplying\n3. decide what to do with the remainder in a story sum",
+   "materials": "Chalkboard, multiplication table chart, scrap paper for small side calculations.",
+   "previous_knowledge": "Pupils can divide by one-digit numbers and by easy two-digit numbers.",
+   "introduction": "Ask, \"149 pupils are going on an excursion. One bus takes 45 pupils. How many buses must we order?\" Some will say 3, because 3 × 45 = 135. Ask, \"And the other 14 pupils? Shall they walk?\" Let the class argue and say that the lesson will settle it.",
+   "presentation": "Step 1: The four actions. Write at the side: divide, multiply, subtract, bring down. We repeat them until no digit is left.\nStep 2: Work 4,872 ÷ 24 as in Figure 1. First make a helping list: 24, 48, 72, 96, 120, 144, 168, 192, 216. These are 1 to 9 times 24.\n4 is less than 24, so take 48 hundreds.\n48 ÷ 24 = 2. Write 2 over the 8. 2 × 24 = 48. Subtract: 0.\nBring down 7. 7 is less than 24, so 24 goes 0 times. Write 0 over the 7!\nBring down 2. Now we have 72. 72 ÷ 24 = 3. Write 3. 3 × 24 = 72. Subtract: 0.\n4,872 ÷ 24 = 203\nAsk, \"What would the answer be without the 0?\" 23, and 23 × 24 is only 552. So every digit brought down needs a digit in the answer.\nStep 3: With a remainder. 9,150 ÷ 36.\n36 goes into 91 two times: 2 × 36 = 72, 91 − 72 = 19. Bring down 5: 195.\n36 goes into 195 five times: 5 × 36 = 180, 195 − 180 = 15. Bring down 0: 150.\n36 goes into 150 four times: 4 × 36 = 144, 150 − 144 = 6. Nothing is left to bring down.\n9,150 ÷ 36 = 254 remainder 6\nStep 4: Check. 254 × 36 = 9,144 and 9,144 + 6 = 9,150. Correct. The remainder 6 is smaller than 36, as it must be.\nStep 5: What to do with the remainder?\nBuses: 149 ÷ 45 = 3 remainder 14. The 14 pupils need a bus too, so 4 buses.\nEggs: 200 eggs are packed in trays of 30. 200 ÷ 30 = 6 remainder 20. Only 6 trays are full; 20 eggs are left.\nMoney: ₦500 is shared among 8 children. ₦500 ÷ 8 = ₦62.50. Money can be divided further.\nSo read the question again before you write the answer.\nBoard summary:\nLong division: divide, multiply, subtract, bring down. Repeat.\n4,872 ÷ 24 = 203\nIf the number is too small, write 0 in the answer and bring down the next digit.\n9,150 ÷ 36 = 254 remainder 6\nCheck: 254 × 36 = 9,144 and 9,144 + 6 = 9,150\nThe remainder is always smaller than the divisor.\nIn a story, think about the remainder:\nBuses for 149 pupils, 45 in each: 3 remainder 14, so 4 buses\n200 eggs in trays of 30: 6 full trays, 20 eggs left\n₦500 for 8 children: ₦62.50 each",
+   "evaluation": "1. 1,728 ÷ 32\n2. 8,652 ÷ 42\n3. 5,000 ÷ 27\n4. Check your answer to question 3 by multiplying.\n5. A tailor needs 4 m of cloth for one uniform. She has 150 m. How many uniforms can she make?\n6. 230 bottles are packed in crates of 24. How many crates are needed for all the bottles?\nAnswers:\n1. 54\n2. 206\n3. 185 remainder 5\n4. 185 × 27 = 4,995 and 4,995 + 5 = 5,000\n5. 150 ÷ 4 = 37 remainder 2, so 37 uniforms\n6. 230 ÷ 24 = 9 remainder 14, so 10 crates",
+   "conclusion": "Let four pupils stand for the four actions: divide, multiply, subtract, bring down. Work 750 ÷ 25 on the board; each pupil says his or her action when it is due. (30)",
+   "assignment": "1. 3,584 ÷ 28\n2. 12,240 ÷ 40\n3. 7,777 ÷ 35\n4. 1,000 biscuits are packed 16 in a packet. How many full packets are there and how many biscuits are left?\nAnswers:\n1. 128\n2. 306\n3. 222 remainder 7\n4. 62 full packets and 8 biscuits left",
+   "figures": [
+    {
+     "n": 1,
+     "title": "4,872 ÷ 24 step by step",
+     "alt": "Long division: 2 times 24 is 48; bring down 7 and write 0 in the answer; bring down 2, 72; 3 times 24 is 72; nothing is left. The answer is 203."
+    }
+   ],
+   "same": "p5-maths-1-07"
+  },
+  {
+   "id": "p5-maths-2025-1-08",
+   "term": 1,
+   "week": 8,
+   "topic": "Fractions",
+   "subtopic": "Adding and subtracting fractions and mixed numbers",
+   "minutes": 40,
+   "covers": [
+    "Addition and subtraction",
+    "Fractions"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. use the LCM of the denominators as the common denominator\n2. add mixed numbers with different denominators\n3. subtract mixed numbers, also when one whole must be changed into a fraction",
+   "materials": "Paper strips of equal length, coloured pencils, chalkboard.",
+   "previous_knowledge": "Pupils can find the LCM, make equivalent fractions and add simple fractions.",
+   "introduction": "Tell this story: \"Mother has 3/4 of a sack of beans. The neighbour brings 1/6 of a sack of the same size. Will all the beans go into one sack?\" Pupils vote yes or no. Ask, \"What makes it difficult to add quarters and sixths?\" The pieces have different sizes.",
+   "presentation": "Step 1: Pieces of the same size. The LCM of 4 and 6 is 12, so we change both into twelfths. Draw Figure 1.\n3/4 = 9/12 and 1/6 = 2/12\n9/12 + 2/12 = 11/12\nThe beans go into one sack, and 1/12 of the sack is still empty. Remind pupils that we never add the denominators.\nStep 2: Mixed numbers, adding. A cook uses 2 3/4 cups of rice today and 1 5/6 cups tomorrow. Add whole numbers and fractions on their own.\n2 + 1 = 3\n3/4 + 5/6 = 9/12 + 10/12 = 19/12 = 1 7/12\n3 + 1 7/12 = 4 7/12 cups\nAsk, \"Why do we not leave 3 19/12?\" Because 19/12 is more than one whole.\nStep 3: Mixed numbers, subtracting. 5 7/8 − 2 1/4.\n5 − 2 = 3\n7/8 − 1/4 = 7/8 − 2/8 = 5/8\nAnswer: 3 5/8\nStep 4: Changing one whole. 4 1/3 − 1 3/4. With twelfths: 4 4/12 − 1 9/12. From 4/12 we cannot take 9/12. So we open one whole: 4 4/12 = 3 + 12/12 + 4/12 = 3 16/12. Draw Figure 2.\n3 − 1 = 2\n16/12 − 9/12 = 7/12\nAnswer: 2 7/12\nAsk, \"Where have we done something like this before?\" In subtraction of whole numbers, when we opened a ten.\nStep 5: Own work. Pupils do 1 1/2 + 2 2/5 (3 9/10) and 6 − 2 3/8 (3 5/8). For the second one they first write 6 as 5 8/8.\nBoard summary:\nTo add or subtract fractions, first give them the same denominator. Use the LCM.\n3/4 + 1/6 = 9/12 + 2/12 = 11/12\nMixed numbers: work with the whole numbers and the fractions separately.\n2 3/4 + 1 5/6 = 3 + 19/12 = 4 7/12\n5 7/8 − 2 1/4 = 3 5/8\nIf the first fraction is too small, change one whole:\n4 1/3 − 1 3/4 = 4 4/12 − 1 9/12 = 3 16/12 − 1 9/12 = 2 7/12\n6 = 5 8/8\nGive the answer in its lowest terms.",
+   "evaluation": "1. 2/3 + 1/5\n2. 5/6 − 3/8\n3. 1 1/4 + 2 2/3\n4. 3 5/6 + 1 1/2\n5. 5 1/2 − 2 1/6\n6. 7 1/4 − 3 2/3\nAnswers:\n1. 13/15\n2. 11/24\n3. 3 11/12\n4. 5 1/3\n5. 3 1/3\n6. 3 7/12",
+   "conclusion": "Ask two pupils to explain to the class, one with a drawing and one with numbers, why 4 1/3 is the same as 3 16/12.",
+   "assignment": "1. 3/5 + 1/4\n2. 2 5/8 + 1 3/4\n3. 6 3/10 − 2 1/2\n4. A tailor had 8 m of cloth. She used 2 1/4 m for a shirt and 3 1/2 m for a gown. How much cloth is left?\nAnswers:\n1. 17/20\n2. 4 3/8\n3. 3 4/5\n4. 2 1/4 + 3 1/2 = 5 3/4; 8 − 5 3/4 = 2 1/4 m",
+   "figures": [
+    {
+     "n": 1,
+     "title": "3/4 + 1/6 in twelfths",
+     "alt": "A strip in twelve equal parts. Nine parts are 3/4, two hatched parts are 1/6, one part is empty."
+    },
+    {
+     "n": 2,
+     "title": "Changing one whole into twelfths",
+     "alt": "Above: four wholes and 4/12. Below: three wholes, one whole cut into 12/12, and 4/12. Both are the same amount."
+    }
+   ],
+   "same": "p5-maths-1-08"
+  },
+  {
+   "id": "p5-maths-2025-1-09",
+   "term": 1,
+   "week": 9,
+   "topic": "Fractions",
+   "subtopic": "Multiplying fractions",
+   "minutes": 40,
+   "covers": [
+    "Multiplication",
+    "Fractions"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. multiply a fraction by a whole number\n2. multiply two fractions and explain the result with a drawing\n3. solve story sums with a fraction of a fraction and a fraction of a quantity",
+   "materials": "Paper, rulers, coloured pencils, chalkboard.",
+   "previous_knowledge": "Pupils can reduce fractions, change improper fractions and find a fraction of a group.",
+   "introduction": "Ask, \"Does multiplication always make a number bigger?\" Most pupils will say yes. Write 6 × 3 = 18, 6 × 2 = 12, 6 × 1 = 6 and then 6 × 1/2 = ? Follow the row: 18, 12, 6 ... Pupils find 3. Say, \"Today we meet a multiplication that makes a number smaller.\"",
+   "presentation": "Step 1: Fraction times whole number. A big cup of tea needs 2/5 of a small tin of milk. How much milk is needed for 4 cups? 4 × 2/5 means 2/5 + 2/5 + 2/5 + 2/5.\n4 × 2/5 = 8/5 = 1 3/5 tins\nOnly the numerator is multiplied. The pieces stay fifths.\nStep 2: \"Of\" means times. 3/4 of 60 pupils like football. 3/4 × 60 = 180/4 = 45 pupils. Or first divide: 60 ÷ 4 = 15 and 15 × 3 = 45. Both ways give the same.\nStep 3: Fraction times fraction. Papa has a field. He plants 4/5 of it. On 2/3 of the planted part he plants maize. What fraction of the field is maize? Draw Figure 1. Cut the field into 5 strips and shade 4. Then cut it across into 3 equal rows and mark 2 of the rows inside the shaded part. The field now has 3 × 5 = 15 small parts, and 2 × 4 = 8 of them are maize.\n2/3 × 4/5 = 8/15\nSo the rule is: numerator times numerator, denominator times denominator.\nStep 4: Cancel first. 5/6 × 3/10. We could write 15/60 and reduce it to 1/4. It is easier to divide before multiplying: 5 and 10 by 5 give 1 and 2; 3 and 6 by 3 give 1 and 2.\n5/6 × 3/10 = 1/2 × 1/2 = 1/4\nWe may only cancel one number above with one number below.\nStep 5: Mixed numbers. Change them into improper fractions first. 2 1/2 × 1 1/5 = 5/2 × 6/5 = 30/10 = 3. Ask pupils to check that this makes sense: 2 1/2 times a bit more than 1 must be a bit more than 2 1/2. Yes.\nPupils then do 3/7 × 14 (6), 3/4 × 2/9 (1/6) and 1 1/3 × 3/8 (1/2).\nBoard summary:\nWhole number times fraction: multiply only the numerator.\n4 × 2/5 = 8/5 = 1 3/5\n\"Of\" means multiply: 3/4 of 60 = 3/4 × 60 = 45\nFraction times fraction: numerator × numerator, denominator × denominator\n2/3 × 4/5 = 8/15\nCancel before you multiply: divide one number above and one number below by the same number.\n5/6 × 3/10 = 1/2 × 1/2 = 1/4\nMixed numbers: change to improper fractions first.\n2 1/2 × 1 1/5 = 5/2 × 6/5 = 3",
+   "evaluation": "1. 5 × 3/8\n2. 2/3 of 48\n3. 1/2 × 3/5\n4. 4/9 × 3/8\n5. 2 1/4 × 2/3\n6. A bottle holds 3/4 litre of juice. Sikiru drinks 1/3 of it. How much juice does he drink?\nAnswers:\n1. 15/8 = 1 7/8\n2. 32\n3. 3/10\n4. 1/6\n5. 1 1/2\n6. 1/3 × 3/4 = 1/4 litre",
+   "conclusion": "Come back to the question from the beginning: when does multiplication make a number smaller? When we multiply it by a fraction less than 1, because we take only a part of it.",
+   "assignment": "1. 7 × 2/3\n2. 3/5 of 250\n3. 5/8 × 4/15\n4. 1 1/2 × 2 2/3\n5. 2/3 of a class of 36 pupils are girls. 1/4 of the girls play table tennis. How many girls play table tennis?\nAnswers:\n1. 14/3 = 4 2/3\n2. 150\n3. 1/6\n4. 4\n5. 24 girls; 24 ÷ 4 = 6 girls play table tennis",
+   "figures": [
+    {
+     "n": 1,
+     "title": "2/3 of 4/5 of a field",
+     "alt": "A field in five strips and three rows, 15 equal parts. Four strips are planted. Two of the three rows in them, 8 parts, are hatched: maize."
+    }
+   ],
+   "same": "p5-maths-1-09"
+  },
+  {
+   "id": "p5-maths-2025-1-10",
+   "term": 1,
+   "week": 10,
+   "topic": "Decimals",
+   "subtopic": "Thousandths; ordering, adding and subtracting decimals",
+   "minutes": 40,
+   "covers": [
+    "Addition and subtraction"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. read and write decimals with up to three places and state the value of each digit\n2. arrange decimals in order\n3. add and subtract decimals",
+   "materials": "Place value chart, a metre rule with millimetres, chalkboard.",
+   "previous_knowledge": "Pupils know tenths and hundredths and can add and subtract whole numbers in columns.",
+   "introduction": "Tell about a school race: \"Efe ran 60 metres in 9.35 seconds, Garba in 9.4 seconds and Kemi in 9.305 seconds. Garba shouts, 'My number is the shortest, so I am the first!'\" Ask, \"Who really won?\" Keep the answers on the board.",
+   "presentation": "Step 1: One more place. Show the metre rule. One millimetre is one of 1,000 equal parts of a metre: 1/1,000 m = 0.001 m. The third place after the point is for thousandths. Draw Figure 1 and write 4.275 in it.\n4 units, 2 tenths, 7 hundredths, 5 thousandths\n4.275 = 4 + 0.2 + 0.07 + 0.005, read \"four point two seven five\"\nDecimals and fractions: 0.275 = 275/1,000 and 0.009 = 9/1,000.\nStep 2: Zeros. Zeros at the end of a decimal do not change its value: 9.4 = 9.40 = 9.400. But a zero between the point and other digits does: 0.5 is not 0.05.\nStep 3: Who won the race? Give all numbers three places.\n9.35 = 9.350\n9.4 = 9.400\n9.305\nThe smallest time wins: 9.305 (Kemi), then 9.35 (Efe), then 9.4 (Garba). Ask, \"Why is the smallest number the best here?\" She needed the least time.\nStep 4: Adding. Points must stand under each other. A parcel of 2.75 kg and one of 1.386 kg: write 2.750.\n2.750 + 1.386 = 4.136 kg\nWe add as with whole numbers: 0 + 6 = 6; 5 + 8 = 13, write 3, carry 1; 7 + 3 + 1 = 11, write 1, carry 1; 2 + 1 + 1 = 4. The point of the answer stands under the other points.\nStep 5: Subtracting. From a rope of 6.2 m a piece of 3.485 m is cut off. Write 6.200 − 3.485.\n6.200 − 3.485 = 2.715 m\nCheck: 2.715 + 3.485 = 6.200. Common mistake: pupils write 6.2 under the last digits of 3.485. Ask them to say \"point under point\" every time.\nPupils then do 0.86 + 12.4 (13.26) and 10 − 4.37 (5.63).\nBoard summary:\nPlaces after the point: tenths, hundredths, thousandths\n4.275 = 4 + 0.2 + 0.07 + 0.005\n0.009 = 9/1,000\n1 mm = 0.001 m\nZeros at the end do not change the value: 9.4 = 9.40 = 9.400\nTo compare, give all numbers the same number of places:\n9.305 < 9.350 < 9.400\nTo add or subtract, write point under point and fill empty places with 0.\n2.750 + 1.386 = 4.136\n6.200 − 3.485 = 2.715\nThe point of the answer stands under the other points.",
+   "evaluation": "1. What is the value of 6 in 3.126?\n2. Write 48/1,000 as a decimal.\n3. Arrange in ascending order: 0.7, 0.07, 0.707, 0.77.\n4. 5.68 + 3.947\n5. 8 − 2.65\n6. A bag weighs 12.5 kg with books and 1.35 kg when it is empty. What do the books weigh?\nAnswers:\n1. 6 thousandths or 0.006\n2. 0.048\n3. 0.07, 0.7, 0.707, 0.77\n4. 9.627\n5. 5.35\n6. 12.5 − 1.35 = 11.15 kg",
+   "conclusion": "Ask Garba's question once more: \"Is the shortest number the smallest?\" No. Let pupils compare 0.5 and 0.499 as a last test (0.5 is greater).",
+   "assignment": "1. Write in figures: seven point zero four one.\n2. Arrange in descending order: 2.3, 2.03, 2.33, 2.303.\n3. 14.075 + 0.96\n4. 20.4 − 7.856\n5. Three pieces of ribbon are 1.2 m, 0.85 m and 2.375 m long. How long are they together?\nAnswers:\n1. 7.041\n2. 2.33, 2.303, 2.3, 2.03\n3. 15.035\n4. 12.544\n5. 4.425 m",
+   "figures": [
+    {
+     "n": 1,
+     "title": "4.275 in the place value chart",
+     "alt": "Four columns: units 4, then the decimal point, tenths 2, hundredths 7 and thousandths 5, with the values 4, 0.2, 0.07 and 0.005."
+    }
+   ],
+   "same": "p5-maths-1-10"
+  },
+  {
+   "topic": "Whole numbers and decimals",
+   "subtopic": "Millions and decimals in words and in figures",
+   "minutes": 40,
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. read and write whole numbers up to tens of millions in words and figures\n2. read and write decimals with up to three places in words and figures\n3. change a short form such as 3.4 million into full figures",
+   "materials": "Digit cards 0 to 9, three cards with the words million, thousand and point, a newspaper if there is one, chalkboard.",
+   "previous_knowledge": "Pupils can read numbers up to one million and know tenths, hundredths and thousandths.",
+   "introduction": "Write 27405316 without commas. Ask, \"Who can read it in one breath?\" Nobody can. Now put in the commas slowly: 27,405,316. Say, \"The commas are like steps in a staircase. With them even a very long number is easy.\" Ask where people meet such numbers. (people in a country, money for a road, votes)",
+   "presentation": "Step 1: The third group. Ten hundred thousands make 1 million. After 999,999 comes 1,000,000. The million is the first place of a new group. Draw Figure 1 and write 27,405,316 in it. Read each group as a number of its own and then say the name of the group.\n27 million, 405 thousand, 316\nIn words: twenty-seven million, four hundred and five thousand, three hundred and sixteen\nThe digit 2 is worth 20,000,000 and the digit 7 is worth 7,000,000.\nStep 2: Reading practice. Pupils read and say the value of the first digit.\n6,080,200: six million, eighty thousand, two hundred\n50,000,009: fifty million and nine\nStep 3: From words to figures. \"Eight million, forty-two thousand and seventy-five.\" Write the groups from left to right. Each group after the first one has three digits: 8, then 042, then 075. The number is 8,042,075. Ask, \"What would 8,42,75 be?\" No number at all. Zeros keep the places.\nPupils do \"thirteen million and six thousand\". (13,006,000)\nStep 4: Decimals in words. The part before the point is read as a whole number. After the point we say digit by digit.\n36.205: thirty-six point two zero five\n0.09: zero point zero nine\nNot \"thirty-six point two hundred and five\". But we may name the last place: 0.205 is 205 thousandths, and 0.09 is 9 hundredths.\nMoney is read in its own way: ₦1,250.75 is one thousand, two hundred and fifty naira, seventy-five kobo.\nFrom words to figures: \"four hundred and seven point zero one eight\" is 407.018. \"Six and thirty-one thousandths\" is 6.031, because the last digit must stand in the third place.\nStep 5: The short form. A newspaper writes \"3.4 million people\". Draw Figure 2. Between 3 million and 4 million there are ten steps. One step is 1,000,000 ÷ 10 = 100,000. So\n3.4 million = 3.4 × 1,000,000 = 3,400,000\n0.75 million = 750,000\n12,600,000 = 12.6 million\nStep 6: Number builders. Eight pupils hold digit cards and two hold commas. The class calls a number in words, and the pupils place themselves. Then one pupil with the card \"point\" joins, and the class calls a decimal.\nBoard summary:\nThree groups: millions, thousands, ones\n27,405,316 = twenty-seven million, four hundred and five thousand, three hundred and sixteen\nEvery group after the first has three digits:\neight million, forty-two thousand and seventy-five = 8,042,075\nDecimals: whole number, point, then digit by digit\n36.205 = thirty-six point two zero five\n0.205 = 205 thousandths\n6.031 = six and thirty-one thousandths\n₦1,250.75 = one thousand, two hundred and fifty naira, seventy-five kobo\nShort form: 3.4 million = 3,400,000\n0.75 million = 750,000",
+   "evaluation": "1. Write in words: 14,320,008.\n2. Write in figures: sixty million, five hundred and one thousand, two hundred.\n3. What is the value of 9 in 39,150,000?\n4. Write in words: 50.017.\n5. Write in figures: nine and four hundredths.\n6. Write 5.8 million in full figures.\n7. Which is greater: 2.5 million or 2,050,000?\nAnswers:\n1. Fourteen million, three hundred and twenty thousand and eight\n2. 60,501,200\n3. 9,000,000\n4. Fifty point zero one seven\n5. 9.04\n6. 5,800,000\n7. 2.5 million = 2,500,000 is greater",
+   "conclusion": "Read this news aloud and let pupils write only the numbers in full figures: \"A town planted 1.2 million trees. Three hundred and five thousand of them have died.\" (1,200,000 and 305,000) Ask which two mistakes happen most often. (missing zeros; reading decimals like whole numbers)",
+   "assignment": "1. Write in words: 7,200,450; 0.608.\n2. Write in figures: twenty million, three thousand and fifteen; eighty-one point three zero two.\n3. Write as a short form with the word million: 4,700,000; 900,000.\n4. Use the digits 1, 0, 4, 6, 8, 3 and 5 once each. Write the greatest and the smallest number with seven digits.\nAnswers:\n1. Seven million, two hundred thousand, four hundred and fifty; zero point six zero eight\n2. 20,003,015; 81.302\n3. 4.7 million; 0.9 million\n4. 8,654,310 and 1,034,568",
+   "id": "p5-maths-2025-1-11",
+   "term": 1,
+   "week": 11,
+   "covers": [
+    "Whole numbers 2"
+   ],
+   "figures": [
+    {
+     "n": 1,
+     "title": "27,405,316 in three groups",
+     "alt": "A place value chart. Under millions stand 2 and 7, under thousands 4, 0 and 5, under ones 3, 1 and 6. Thick lines mark the places of the commas."
+    },
+    {
+     "n": 2,
+     "title": "3.4 million on a number line",
+     "alt": "A line from 3 million to 4 million in ten steps of 100,000. An arrow points to the fourth step, 3.4 million, 3,400,000."
+    }
+   ]
+  },
+  {
+   "id": "p5-maths-2025-2-01",
+   "term": 2,
+   "week": 1,
+   "topic": "Decimals",
+   "subtopic": "Multiplying and dividing decimals by whole numbers, 10, 100 and 1,000",
+   "minutes": 40,
+   "covers": [
+    "Multiplication",
+    "Division"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. multiply and divide a decimal by 10, 100 and 1,000\n2. multiply a decimal by a whole number\n3. divide a decimal by a whole number",
+   "materials": "Digit cards and a big dot cut from cardboard, place value chart, chalkboard.",
+   "previous_knowledge": "Pupils know decimals up to thousandths and long multiplication and division.",
+   "introduction": "Write 3.6 on cards on the table. Say, \"One exercise book is 3.6 mm thick. How thick is a pile of 10 books? Of 100 books?\" Let a pupil measure a pile of ten books if you have them. The answers, 36 mm and 360 mm, have the same digits 3 and 6. Ask, \"What has changed?\"",
+   "presentation": "Step 1: Times 10, 100, 1,000. Every digit moves to a place that is worth more. Draw Figure 1.\n4.275 × 10 = 42.75 (one place)\n4.275 × 100 = 427.5 (two places)\n4.275 × 1,000 = 4,275 (three places)\nThe digits move to the left; the point stays between units and tenths. If places become empty, fill them with 0: 3.6 × 100 = 360.\nWarn pupils: adding a 0 behind a decimal does not multiply it. 3.60 is still 3.6.\nStep 2: Divided by 10, 100, 1,000. Now the digits move to the right.\n52.8 ÷ 10 = 5.28\n52.8 ÷ 100 = 0.528\n7 ÷ 1,000 = 0.007\nUse: 350 cm = 350 ÷ 100 = 3.5 m, and 2,400 g = 2,400 ÷ 1,000 = 2.4 kg.\nStep 3: Decimal times whole number. One litre of oil weighs 0.92 kg. What do 6 litres weigh? First leave out the point: 92 × 6 = 552. There were two places after the point, so the answer has two places: 5.52 kg.\nCheck by rounding: 0.92 is nearly 1 and 1 × 6 = 6. So 5.52 is reasonable; 55.2 is not.\nFor 3.45 × 24: 345 × 24 = 8,280, two places, 82.80 = 82.8.\nStep 4: Decimal divided by whole number. Four friends share 7.56 m of ribbon.\n7 ÷ 4 gives 1 and 3 are left. Now we cross the point, so write the point in the answer.\n35 tenths ÷ 4 gives 8 and 3 are left.\n36 hundredths ÷ 4 = 9.\n7.56 ÷ 4 = 1.89 m\nThen 4.5 ÷ 6: write 4.50. 4 ÷ 6 gives 0, point; 45 ÷ 6 gives 7 and 3 are left; 30 ÷ 6 = 5. Answer 0.75.\nStep 5: Pairs work out 1.25 × 8 (10) and 9.6 ÷ 5 (1.92) and check them by the opposite operation.\nBoard summary:\n× 10, × 100, × 1,000: digits move 1, 2, 3 places to the left.\n4.275 × 100 = 427.5\n÷ 10, ÷ 100, ÷ 1,000: digits move 1, 2, 3 places to the right.\n52.8 ÷ 100 = 0.528\nDecimal × whole number: multiply without the point, then give the answer the same number of decimal places.\n0.92 × 6 = 5.52\n3.45 × 24 = 82.80 = 82.8\nDecimal ÷ whole number: divide as usual. Write the point in the answer when you cross the point.\n7.56 ÷ 4 = 1.89\n4.5 ÷ 6 = 4.50 ÷ 6 = 0.75",
+   "evaluation": "1. 0.38 × 100\n2. 61.5 ÷ 1,000\n3. 2.7 × 8\n4. 1.36 × 15\n5. 9.24 ÷ 7\n6. 5.4 ÷ 8\n7. One tin of tomato weighs 0.45 kg. What do 12 tins weigh?\nAnswers:\n1. 38\n2. 0.0615\n3. 21.6\n4. 20.4\n5. 1.32\n6. 0.675\n7. 0.45 × 12 = 5.4 kg",
+   "conclusion": "Show 0.8 on the cards. Call \"times 10\", \"times 100\", \"divided by 10\" and let two pupils move the digits. The class says the new number each time.",
+   "assignment": "1. 7.09 × 1,000\n2. 6.25 × 16\n3. 14.4 ÷ 9\n4. 3 ÷ 8 (write 3.000)\n5. 25 equal tiles laid in a row are 7.5 m long. How long is one tile in metres and in centimetres?\nAnswers:\n1. 7,090\n2. 100\n3. 1.6\n4. 0.375\n5. 7.5 ÷ 25 = 0.3 m = 30 cm",
+   "figures": [
+    {
+     "n": 1,
+     "title": "The digits of 4.275 move",
+     "alt": "A place value chart with four rows: 4.275, 42.75, 427.5 and 4,275. In each row the digits stand one place further to the left; the point stays."
+    }
+   ],
+   "same": "p5-maths-2-01"
+  },
+  {
+   "id": "p5-maths-2025-2-02",
+   "term": 2,
+   "week": 2,
+   "topic": "Percentages",
+   "subtopic": "Per cent, fractions and decimals; percentage of a quantity",
+   "minutes": 40,
+   "covers": [
+    "Fractions"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. explain per cent as parts out of a hundred\n2. change between percentages, fractions and decimals\n3. find a percentage of a quantity",
+   "materials": "A square of 10 by 10 small squares for each pupil, coloured pencils, a newspaper or packet with a % sign.",
+   "previous_knowledge": "Pupils can multiply fractions and write hundredths as decimals.",
+   "introduction": "Say, \"Amaka scored 18 out of 20 in the test. Her brother scored 43 out of 50 in his. He says, 'I have 43 and you have only 18!'\" Ask, \"Is his result really better?\" Let some pupils give reasons. Say, \"To be fair we must compare both out of the same number. People have chosen the number 100.\"",
+   "presentation": "Step 1: Per cent. \"Per cent\" means \"out of a hundred\". The sign is %. Pupils shade 35 squares of their hundred square. Draw Figure 1. 35/100 of the square is shaded, 35%. Ask, \"How many per cent are not shaded?\" 65%. The whole square is 100%.\nStep 2: Percentage to fraction and decimal.\n35% = 35/100 = 0.35 = 7/20\n8% = 8/100 = 0.08 = 2/25\nAlways put the number over 100, then reduce.\nStep 3: Fraction to percentage. Make the denominator 100, or multiply by 100.\n18/20 = 90/100 = 90%\n43/50 = 86/100 = 86%\nSo Amaka's result is better. For 3/8 use the second way: 3/8 × 100 = 300/8 = 37.5, so 3/8 = 37.5%.\nLearn by heart: 1/2 = 50%, 1/4 = 25%, 3/4 = 75%, 1/5 = 20%, 1/10 = 10%.\nStep 4: Percentage of a quantity. In a school of 450 pupils, 60% are girls. How many girls are there?\n60/100 × 450 = 270 girls\nIn the head: 10% of 450 is 45, so 60% is 6 × 45 = 270. Ask, \"How many are boys?\" 40%, 180 pupils. Together 450. It is right.\nAnother: 15% of ₦2,000. 10% is ₦200, 5% is half of it, ₦100. Together ₦300.\nStep 5: One number as a percentage of another. 12 of 48 eggs are broken. 12/48 = 1/4 = 25%. Pairs do: 9 out of 36 (25%) and 14 out of 40 (35%).\nBoard summary:\nPer cent (%) means out of a hundred.\n35% = 35/100 = 0.35\nPercentage to fraction: put it over 100 and reduce. 8% = 8/100 = 2/25\nFraction to percentage: multiply by 100.\n18/20 = 90/100 = 90%\n3/8 × 100 = 37.5, so 3/8 = 37.5%\nLearn: 1/2 = 50%, 1/4 = 25%, 3/4 = 75%, 1/5 = 20%, 1/10 = 10%\nPercentage of a quantity: 60% of 450 = 60/100 × 450 = 270\nHelper: find 10% first. 10% of 450 = 45\nPart as a percentage of the whole: 12 of 48 = 12/48 = 25%\nThe whole is always 100%.",
+   "evaluation": "1. Write 45% as a fraction in its lowest terms.\n2. Write 6% as a decimal.\n3. Change 7/25 to a percentage.\n4. Find 20% of 350.\n5. Find 75% of 80 kg.\n6. A pupil was present on 57 of 60 school days. What percentage is that?\nAnswers:\n1. 9/20\n2. 0.06\n3. 28%\n4. 70\n5. 60 kg\n6. 57/60 = 19/20 = 95%",
+   "conclusion": "Call a fraction or a percentage, and pupils answer with the partner: 1/2 (50%), 25% (1/4), 1/10 (10%), 75% (3/4), 1 (100%). End with the brother and sister: whose result was better, and by how many marks out of a hundred? (Amaka, 90 and 86, so by 4)",
+   "assignment": "1. Write as fractions in lowest terms: 12%; 90%.\n2. Write as percentages: 11/20; 0.4; 5/8.\n3. Find 30% of ₦1,500.\n4. A farmer has 250 chickens. 14% of them are cocks. How many are cocks and how many are hens?\n5. Look for a % sign at home on a packet or in a newspaper. Write what it tells you.\nAnswers:\n1. 3/25; 9/10\n2. 55%; 40%; 62.5%\n3. ₦450\n4. 35 cocks and 215 hens\n5. Pupil's own finding",
+   "figures": [
+    {
+     "n": 1,
+     "title": "35 per cent of a square",
+     "alt": "A square of 100 small squares. 35 squares are shaded: three full rows and five squares of the fourth row."
+    }
+   ],
+   "same": "p5-maths-2-02"
+  },
+  {
+   "id": "p5-maths-2025-2-03",
+   "term": 2,
+   "week": 3,
+   "topic": "Ratio",
+   "subtopic": "Comparing by ratio; sharing in a given ratio",
+   "minutes": 40,
+   "covers": [
+    "Fractions"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. write a ratio of two quantities in the right order\n2. reduce a ratio to its lowest terms\n3. share a quantity in a given ratio",
+   "materials": "Beads, seeds or bottle tops in two colours, two cups, chalkboard.",
+   "previous_knowledge": "Pupils can reduce fractions and divide by whole numbers.",
+   "introduction": "Mix a drink in front of the class (or play it with empty cups): 1 cup of syrup and 4 cups of water. Ask, \"I want the same taste for a big party. I take 5 cups of syrup. How many cups of water do I need?\" Pupils try. (20) Say, \"The taste stays the same when the ratio stays the same.\"",
+   "presentation": "Step 1: What is a ratio? A ratio compares two quantities of the same kind. Syrup to water is 1 to 4. We write 1 : 4 and read \"one to four\". Lay a string of beads with 6 blue and 9 red ones. Draw Figure 1. Blue to red is 6 : 9. Ask, \"And red to blue?\" 9 : 6. The order of the words gives the order of the numbers.\nStep 2: Lowest terms. We may multiply or divide both numbers by the same number, as with fractions. 6 : 9, divide both by 3, gives 2 : 3. Look at the beads: for every 2 blue ones there are 3 red ones.\n20 : 35 = 4 : 7 (divide by 5)\nStep 3: Same unit first. Ratio of 40 cm to 2 m: we may not write 40 : 2. 2 m = 200 cm.\n40 : 200 = 1 : 5\nRatio of 45 minutes to 1 hour: 45 : 60 = 3 : 4.\nStep 4: Sharing. Bala worked 3 days on a farm and Tolu worked 2 days. They earned ₦10,000 together and share it in the ratio 3 : 2. Draw Figure 2.\nNumber of parts: 3 + 2 = 5\nOne part: ₦10,000 ÷ 5 = ₦2,000\nBala: 3 × ₦2,000 = ₦6,000\nTolu: 2 × ₦2,000 = ₦4,000\nCheck: ₦6,000 + ₦4,000 = ₦10,000\nAsk, \"What fraction of the money does Bala get?\" 3/5. Note that it is not 3/2 and not 3/10.\nStep 5: Find the missing number. Boys to girls is 4 : 5, and there are 20 boys. How many girls? 4 parts are 20, so one part is 5, and 5 parts are 25 girls. Pairs try: cement to sand is 1 : 6, 4 head pans of cement. How much sand? (24 head pans)\nBoard summary:\nA ratio compares two quantities of the same kind.\n6 blue and 9 red beads: blue : red = 6 : 9 = 2 : 3\nThe order matters. red : blue = 3 : 2\nDivide both numbers by the same number to reach the lowest terms.\nUse the same unit: 40 cm : 2 m = 40 : 200 = 1 : 5\nTo share ₦10,000 in the ratio 3 : 2:\n1. Add the parts: 3 + 2 = 5\n2. Find one part: ₦10,000 ÷ 5 = ₦2,000\n3. Multiply: ₦6,000 and ₦4,000\n4. Check that the shares add up to the whole.",
+   "evaluation": "1. A class has 16 boys and 24 girls. Write the ratio of boys to girls in its lowest terms.\n2. Reduce 45 : 30 to its lowest terms.\n3. Write the ratio of 50 g to 1 kg in its lowest terms.\n4. Share 28 mangoes in the ratio 3 : 4.\n5. Share ₦1,800 in the ratio 1 : 5.\n6. The ratio of goats to sheep is 2 : 7. There are 14 sheep. How many goats are there?\nAnswers:\n1. 2 : 3\n2. 3 : 2\n3. 50 : 1,000 = 1 : 20\n4. 12 and 16\n5. ₦300 and ₦1,500\n6. 4 goats",
+   "conclusion": "Let five pupils come out. The class arranges them so that sitting to standing is 2 : 3, then 1 : 4. Ask why 5 pupils cannot be split in the ratio 1 : 1.",
+   "assignment": "1. Reduce to lowest terms: 12 : 18; 100 : 75.\n2. Write the ratio of 20 minutes to 1 hour in its lowest terms.\n3. Share 54 biscuits in the ratio 4 : 5.\n4. For ogi, a cook mixes 1 cup of paste with 5 cups of water. How many cups of water does she need for 3 cups of paste?\nAnswers:\n1. 2 : 3; 4 : 3\n2. 20 : 60 = 1 : 3\n3. 24 and 30\n4. 15 cups",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Beads in the ratio 6 : 9",
+     "alt": "A string with 15 beads. Always two dark blue beads and three light red beads follow each other, three times."
+    },
+    {
+     "n": 2,
+     "title": "₦10,000 shared in the ratio 3 : 2",
+     "alt": "A bar of five equal parts of 2,000 naira. Bala has three parts, 6,000 naira; Tolu has two parts, 4,000 naira."
+    }
+   ],
+   "same": "p5-maths-2-03"
+  },
+  {
+   "id": "p5-maths-2025-2-04",
+   "term": 2,
+   "week": 4,
+   "topic": "Open sentences",
+   "subtopic": "Finding the unknown number in one and two steps",
+   "minutes": 40,
+   "covers": [
+    "Open sentences"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. use a letter for an unknown number\n2. solve open sentences with one operation by the opposite operation\n3. solve open sentences with two operations by working backwards",
+   "materials": "Cards with + 5, − 5, × 3, ÷ 3 and so on, chalkboard.",
+   "previous_knowledge": "Pupils can find a missing number in a box and know which operations are opposites.",
+   "introduction": "Do a trick: \"Think of a number up to 10. Double it. Add 6. Tell me only your result, and I tell you your number.\" A pupil says 20. You say 7. Do it three times. (Take away 6, then halve.) Ask, \"How do I do it?\" Do not give the secret away yet.",
+   "presentation": "Step 1: A letter in place of the box. In Primary 4 we wrote [ ] + 18 = 45. We can also use a letter: n + 18 = 45. n is the number we do not know yet. An open sentence is neither true nor false until we put a number for n.\nStep 2: Opposites. Adding and subtracting undo each other. Multiplying and dividing undo each other. Ask for the opposite of \"put on your shoes\" (take them off) and of \"times 4\" (divided by 4).\nn + 278 = 500: n = 500 − 278 = 222\nn − 145 = 360: n = 360 + 145 = 505\n12 × n = 180: n = 180 ÷ 12 = 15\nn ÷ 6 = 34: n = 34 × 6 = 204\nTest each one: 222 + 278 = 500. True.\nStep 3: The unknown at the end. Take care with 90 − n = 52 and 96 ÷ n = 8. Here the opposite does not help. Think: \"90 take away something leaves 52\", so n = 90 − 52 = 38. \"96 divided by something is 8\", so n = 96 ÷ 8 = 12.\nStep 4: Two steps. The trick was 2 × n + 6 = 20. Draw Figure 1. The upper way goes forward: times 2, then plus 6. The lower way goes back: take away 6, then divide by 2.\n20 − 6 = 14\n14 ÷ 2 = 7\nn = 7. Test: 2 × 7 + 6 = 20. True.\nAsk, \"Which one do we undo first?\" The last one. It is like shoes and socks: we put the socks on first but take the shoes off first.\nDo 5 × n − 8 = 37: 37 + 8 = 45, 45 ÷ 5 = 9, so n = 9.\nStep 5: From a story. \"Three equal bags of rice and a 4 kg bag of beans weigh 79 kg together. What does one bag of rice weigh?\" 3 × n + 4 = 79. 79 − 4 = 75, 75 ÷ 3 = 25. One bag weighs 25 kg. Then pupils prepare a trick of their own for a partner.\nBoard summary:\nA letter such as n can stand for an unknown number.\nUndo with the opposite operation:\nn + 278 = 500: n = 500 − 278 = 222\nn − 145 = 360: n = 360 + 145 = 505\n12 × n = 180: n = 180 ÷ 12 = 15\nn ÷ 6 = 34: n = 34 × 6 = 204\nTwo steps: undo the last step first.\n2 × n + 6 = 20\n20 − 6 = 14\n14 ÷ 2 = 7\nn = 7\nTest: 2 × 7 + 6 = 20\nAlways put the number back into the sentence to test it.",
+   "evaluation": "1. n + 365 = 812\n2. n − 96 = 154\n3. 15 × n = 135\n4. 72 − n = 29\n5. 4 × n + 9 = 41\n6. n ÷ 5 − 3 = 6\n7. Write an open sentence and solve it: I multiply a number by 6 and take away 10. The result is 50.\nAnswers:\n1. n = 447\n2. n = 250\n3. n = 9\n4. n = 43\n5. n = 8\n6. n = 45\n7. 6 × n − 10 = 50; n = 10",
+   "conclusion": "Now a pupil plays the magician with \"times 3, plus 1\". Classmates give results such as 13, 22 and 31, and the magician finds 4, 7 and 10. Ask the class to say the secret in one sentence.",
+   "assignment": "1. n ÷ 12 = 11\n2. 640 − n = 285\n3. 7 × n − 5 = 58\n4. n ÷ 4 + 6 = 11\n5. Five exercise books and a ruler for ₦150 cost ₦1,400 in a class shop. Write an open sentence and find the price of one exercise book.\nAnswers:\n1. n = 132\n2. n = 355\n3. n = 9\n4. n = 20\n5. 5 × n + 150 = 1,400; n = 250, so ₦250",
+   "figures": [
+    {
+     "n": 1,
+     "title": "There and back",
+     "alt": "Three circles. Forward: n = 7, times 2 gives 14, plus 6 gives 20. Back: 20 take away 6 gives 14, divided by 2 gives 7."
+    }
+   ],
+   "same": "p5-maths-2-04"
+  },
+  {
+   "id": "p5-maths-2025-2-05",
+   "term": 2,
+   "week": 5,
+   "topic": "Money",
+   "subtopic": "Discount and simple interest",
+   "minutes": 40,
+   "covers": [
+    "Money"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. calculate a discount and the new price\n2. explain principal, rate and simple interest\n3. calculate the simple interest and the amount for some years",
+   "materials": "Price tags, play money, chalkboard.",
+   "previous_knowledge": "Pupils can find a percentage of a quantity and know cost price and selling price.",
+   "introduction": "Show a tag with ₦4,000 crossed out and beside it \"10% off\". Ask, \"What must I pay? What does the shop want to tell me?\" Let pupils think aloud. Then say, \"Percentages help us at two places: in the shop and in the bank.\"",
+   "presentation": "Step 1: Discount. A discount is an amount that the seller takes off the marked price. Draw Figure 1.\n10% of ₦4,000 = 10/100 × ₦4,000 = ₦400\nNew price = ₦4,000 − ₦400 = ₦3,600\nAsk, \"How many per cent of the old price do I pay?\" 90%.\nStep 2: Another discount. Shoes are marked ₦12,500 with 20% off. 20/100 × ₦12,500 = ₦2,500. We pay ₦12,500 − ₦2,500 = ₦10,000. Warn pupils: \"20% off\" does not mean \"₦20 off\".\nStep 3: Why does a bank pay interest? When we keep money in a savings account, the bank may use it in the meantime and pays us for that. This payment is the interest. When we borrow money, we must pay interest ourselves. (Some people do not take or pay interest because of their faith. We respect that and learn only the calculation.) Three words:\nPrincipal: the money we save or borrow\nRate: how many per cent are paid for one year\nTime: the number of years\nStep 4: Calculate. Mrs Adeyemi saves ₦20,000 for 3 years at a rate of 5% a year.\nInterest for 1 year = 5/100 × ₦20,000 = ₦1,000\nInterest for 3 years = 3 × ₦1,000 = ₦3,000\nAmount = principal + interest = ₦20,000 + ₦3,000 = ₦23,000\nThis is called simple interest, because it is the same every year.\nStep 5: Borrowing. Mr Okon borrows ₦50,000 for 2 years at 8% a year. 8/100 × ₦50,000 = ₦4,000 for one year; ₦8,000 for two years. He pays back ₦58,000. Talk about it: before you borrow, find out what you must pay back and whether you can. Real banks have different rates, and they change.\nStep 6: In pairs: 15% off ₦6,000 (discount ₦900, price ₦5,100) and ₦8,000 saved for 4 years at 10% (interest ₦3,200, amount ₦11,200).\nBoard summary:\nDiscount: an amount taken off the marked price\n10% of ₦4,000 = ₦400\nNew price = ₦4,000 − ₦400 = ₦3,600\nPrincipal: money saved or borrowed\nRate: per cent for one year\nSimple interest for 1 year = rate/100 × principal\n₦20,000 at 5%: 5/100 × ₦20,000 = ₦1,000 a year\nFor 3 years: 3 × ₦1,000 = ₦3,000\nAmount = principal + interest\n₦20,000 + ₦3,000 = ₦23,000\nWho saves receives interest. Who borrows pays interest.\nSimple interest is the same every year.",
+   "evaluation": "1. Find a discount of 25% on ₦8,000.\n2. A dress is marked ₦7,500 with 10% off. What is the new price?\n3. What is the principal?\n4. Find the simple interest on ₦6,000 for 1 year at 5%.\n5. Find the simple interest on ₦30,000 for 2 years at 4%.\n6. Find the amount for question 5.\nAnswers:\n1. ₦2,000\n2. ₦7,500 − ₦750 = ₦6,750\n3. The money that is saved or borrowed\n4. ₦300\n5. ₦1,200 × 2 = ₦2,400\n6. ₦30,000 + ₦2,400 = ₦32,400",
+   "conclusion": "Two pupils play bank and customer. The customer saves ₦10,000 in play money at 10%. The class works out what the bank pays back after 2 years. (₦12,000)",
+   "assignment": "1. A book is marked ₦3,200 with 5% off. Find the discount and the new price.\n2. Find the simple interest on ₦15,000 for 3 years at 6%.\n3. Mama Bisi borrows ₦40,000 for 1 year at 12%. How much does she pay back?\n4. Shop A sells a ball for ₦5,000 with 20% off. Shop B sells the same ball for ₦4,200. Where is it cheaper, and by how much?\nAnswers:\n1. ₦160; ₦3,040\n2. ₦900 × 3 = ₦2,700\n3. ₦40,000 + ₦4,800 = ₦44,800\n4. Shop A sells it for ₦4,000, which is ₦200 cheaper",
+   "figures": [
+    {
+     "n": 1,
+     "title": "10% off ₦4,000",
+     "alt": "A bar in ten equal parts of 10 per cent. Nine parts, 3,600 naira, are paid; one part, 400 naira, is taken off."
+    }
+   ],
+   "same": "p5-maths-2-06",
+   "care": "Read this first: Some families do not take or pay interest because of their faith. Teach only the calculation, and do not ask pupils about loans, savings or debts at home."
+  },
+  {
+   "topic": "Money",
+   "subtopic": "Paying through the bank and by card",
+   "minutes": 40,
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. name four ways to pay and say when each one is useful\n2. add up the money on a pay-in slip\n3. work out the balance of an account after money has come in and gone out\n4. state three rules that keep a card safe",
+   "materials": "Play money cut from paper, a card cut from cardboard, Figure 1 and Figure 2 on the board, an old shop receipt if there is one.",
+   "previous_knowledge": "Pupils can calculate with naira and have learnt how a bank pays or takes interest.",
+   "introduction": "Say, \"Mr Ibe wants to buy a fridge for ₦240,000 in another town. He puts 240 notes of ₦1,000 into a bag and enters a bus.\" Ask, \"What can go wrong?\" (The bag gets lost, thieves come, he counts wrongly.) \"How could he pay without carrying the notes?\" Collect ideas: bank, phone, card.",
+   "presentation": "Step 1: Four ways to pay.\nCash: notes and coins from hand to hand. Good for small things in the market.\nDeposit at the bank: we fill in a pay-in slip, and the cashier adds the money to an account.\nTransfer: money goes from one account to another by phone or at the bank. No notes move.\nCard: the shop has a small machine, the POS terminal. The money goes from the buyer's account to the seller's account.\nStep 2: The pay-in slip. On the slip we count the notes of each kind. Mrs Etim pays in 10 notes of ₦1,000, 7 notes of ₦500 and 11 notes of ₦200.\n10 × ₦1,000 = ₦10,000\n7 × ₦500 = ₦3,500\n11 × ₦200 = ₦2,200\nTotal = ₦15,700\nPupils do 6 notes of ₦500 and 9 notes of ₦100. (₦3,000 + ₦900 = ₦3,900)\nStep 3: The record of an account. Draw Figure 1. Money that comes in is added. Money that goes out is subtracted. The number at the end of each line is the balance, the money that is there now. Cover the last column and let pupils find it line by line.\n₦52,000 + ₦16,500 = ₦68,500\n₦68,500 − ₦9,000 = ₦59,500\n₦59,500 − ₦50 = ₦59,450\n₦59,450 − ₦7,450 = ₦52,000\nThe bank may take a small charge for a transfer. The numbers here are made up; real charges differ and change.\nStep 4: Paying by card. Draw Figure 2. The seller types the amount, the buyer checks it, puts in the card and types the secret number, the PIN. A receipt comes out. Pupils check the sum: 2 × ₦2,350 + 3 × ₦850 + ₦1,200 = ₦4,700 + ₦2,550 + ₦1,200 = ₦8,450. Ask, \"Can she pay if her balance is ₦8,000?\" No. ₦8,450 − ₦8,000 = ₦450 is missing.\nStep 5: Safe with card and phone. Say the rules and let pupils give a reason for each.\n1. Never tell the PIN to anybody and cover the keys while typing.\n2. Look at the amount before you type the PIN, and keep the receipt.\n3. Check the name and the account number before a transfer. Money sent to a wrong account is hard to get back.\nChildren use a card only together with a parent.\nStep 6: Play shop. Groups have a seller, a buyer and a \"bank\" that keeps the record. The buyer starts with ₦20,000 and pays three times. All three compare the balance at the end.\nBoard summary:\nWays to pay: cash, deposit at the bank, transfer, card (POS)\nPay-in slip: number of notes × value, then add\n10 × ₦1,000 + 7 × ₦500 + 11 × ₦200 = ₦15,700\nBalance: the money that is in the account now\nMoney in: add. Money out and charges: subtract.\n₦52,000 + ₦16,500 = ₦68,500\n₦68,500 − ₦9,000 = ₦59,500\n₦59,500 − ₦50 = ₦59,450\n₦59,450 − ₦7,450 = ₦52,000\nBefore you pay by card: check the amount.\nPIN: a secret number. Tell it to nobody.\nKeep the receipt.",
+   "evaluation": "1. What does \"balance\" mean?\n2. Find the total: 8 notes of ₦1,000, 5 notes of ₦500 and 12 notes of ₦100.\n3. A balance is ₦34,200. Then ₦12,800 is paid in. What is the new balance?\n4. From ₦47,000 a transfer of ₦15,000 is made. The charge is ₦25. What is left?\n5. Bags cost ₦3,750 each. Uche buys 4 by card and has ₦16,000 in the account. How much is left?\n6. Give two rules that keep a card safe.\nAnswers:\n1. The money that is in the account now\n2. ₦8,000 + ₦2,500 + ₦1,200 = ₦11,700\n3. ₦47,000\n4. ₦47,000 − ₦15,000 − ₦25 = ₦31,975\n5. 4 × ₦3,750 = ₦15,000; ₦16,000 − ₦15,000 = ₦1,000\n6. For example: tell nobody the PIN; check the amount before typing it",
+   "conclusion": "Go back to Mr Ibe. Which way of paying would the class advise, and what must he check? (a transfer or a card; amount, name and account number) Collect the play money and tear up the play card.",
+   "assignment": "1. Find the total of 14 notes of ₦500, 9 notes of ₦200 and 6 notes of ₦50.\n2. Start with ₦25,000. Paid in: ₦8,400. Paid by card: ₦13,650. Transfer: ₦5,000 with a charge of ₦10. Write the balance after each line.\n3. A receipt shows 3 tins at ₦1,150 and 2 loaves at ₦900. The machine shows ₦5,520. Is it right?\n4. Ask an adult at home which way of paying he or she uses most, and why. Do not ask for any numbers.\nAnswers:\n1. ₦7,000 + ₦1,800 + ₦300 = ₦9,100\n2. ₦33,400; ₦19,750; ₦14,750; ₦14,740\n3. ₦3,450 + ₦1,800 = ₦5,250. The machine shows ₦270 too much.",
+   "id": "p5-maths-2025-2-06",
+   "term": 2,
+   "week": 6,
+   "covers": [
+    "Money"
+   ],
+   "figures": [
+    {
+     "n": 1,
+     "title": "The record of an account",
+     "alt": "A table with money in, money out and balance. Start 52,000 naira; deposit 16,500 in, balance 68,500; transfer 9,000 out, 59,500; charge 50 out, 59,450; card payment 7,450 out, 52,000."
+    },
+    {
+     "n": 2,
+     "title": "A card machine and its receipt",
+     "alt": "Left a POS terminal with the amount 8,450 naira, keys and a card in the slot. Right the receipt: 2 times 2,350 is 4,700; 3 times 850 is 2,550; 1 times 1,200 is 1,200; total 8,450, paid by card."
+    }
+   ],
+   "care": "Read this first: Use only play money and invented numbers. Do not ask about accounts, cards or money at home, and let nobody bring a real card. If a pupil knows the PIN of an adult, it stays unsaid."
+  },
+  {
+   "topic": "Money",
+   "subtopic": "Foreign money: from one currency to another",
+   "minutes": 40,
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. name the currency of Nigeria and of at least five other countries\n2. change foreign money into naira when the rate is given\n3. change naira into foreign money when the rate is given",
+   "materials": "Cards with names of countries and of currencies, play money, chalkboard.",
+   "previous_knowledge": "Pupils can multiply and divide by two-digit numbers and can calculate with prices in naira.",
+   "introduction": "Tell this story: \"Aminata from Dakar visits her cousin in Lagos. She wants to pay for groundnuts and gives the woman a note of 1,000 francs. The woman turns it round and round and says, 'My daughter, this is not money.' Aminata says, 'But it is!'\" Ask, \"Who is right?\" (Both. It is money, but not here.)",
+   "presentation": "Step 1: Each country has its money. The money that a country uses is its currency. Match the cards with the class.\nNigeria: naira (₦); Ghana: cedi; Benin, Niger, Senegal and Cameroon: CFA franc; Egypt: pound; Britain: pound (£); United States: dollar; Germany and France: euro (€); India: rupee; China: yuan\nAsk, \"Which two countries use the name pound?\" (Britain and Egypt) They are not the same money.\nStep 2: The exchange rate. It tells how many naira we pay for one unit of foreign money. It changes, often from day to day. For our sums we invent these rates:\n1 dollar = ₦1,400\n£1 = ₦1,900\n1 cedi = ₦130\n100 CFA francs = ₦250\nTell pupils that a real rate must be asked at a bank on the day.\nStep 3: Foreign money into naira. Draw Figure 1, a line with two scales. Above are dollars, below are naira. Each step to the right adds 1 dollar and ₦1,400. Pupils read off: 3 dollars are ₦4,200, 5 dollars are ₦7,000. For 25 dollars the line is too short, so we multiply.\n25 × ₦1,400 = ₦35,000\n£12 = 12 × ₦1,900 = ₦22,800\n60 cedis = 60 × ₦130 = ₦7,800\nStep 4: A rate for 100. CFA francs are counted in hundreds. Aminata has 800 francs left. 800 ÷ 100 = 8, so 8 × ₦250 = ₦2,000. Ask, \"And her note of 1,000 francs?\" 10 × ₦250 = ₦2,500.\nStep 5: Naira into foreign money. Now go from the lower scale to the upper one. How many times is ₦1,400 contained in ₦56,000?\n₦56,000 ÷ ₦1,400 = 560 ÷ 14 = 40 dollars\n₦28,500 ÷ ₦1,900 = 285 ÷ 19 = £15\n₦9,100 ÷ ₦130 = 910 ÷ 13 = 70 cedis\nCheck by multiplying: 40 × ₦1,400 = ₦56,000.\nBefore you calculate, ask: \"Do I expect a bigger or a smaller number?\" One dollar is worth many naira, so the number of naira is bigger.\nStep 6: The changing office. Put two tables together. A pupil is the officer, others come with play money and a wish: \"18 dollars into naira, please.\" (₦25,200) \"₦3,900 into cedis, please.\" (30 cedis) The class says \"multiply\" or \"divide\" before the officer begins.\nBoard summary:\nCurrency: the money that a country uses\nNigeria: naira; Ghana: cedi; Niger: CFA franc; Britain: pound; United States: dollar; Germany: euro\nExchange rate: how many naira we pay for one unit of foreign money. It changes.\nOur invented rates: 1 dollar = ₦1,400; £1 = ₦1,900; 1 cedi = ₦130; 100 CFA francs = ₦250\nForeign money into naira: multiply by the rate.\n25 dollars = 25 × ₦1,400 = ₦35,000\n800 CFA francs = 8 × ₦250 = ₦2,000\nNaira into foreign money: divide by the rate.\n₦56,000 ÷ ₦1,400 = 40 dollars\nCheck with the opposite operation.",
+   "evaluation": "Use the invented rates on the board.\n1. What is a currency?\n2. Which currency is used in Ghana, and which one in Niger?\n3. Change 15 dollars to naira.\n4. Change 600 CFA francs to naira.\n5. Change ₦19,000 to pounds.\n6. Change ₦6,500 to cedis.\n7. Do we multiply or divide when we change euros into naira?\nAnswers:\n1. The money that a country uses\n2. Cedi; CFA franc\n3. ₦21,000\n4. 6 × ₦250 = ₦1,500\n5. £10\n6. 6,500 ÷ 130 = 50 cedis\n7. Multiply",
+   "conclusion": "Play \"Big or small\". Name a change, for example \"₦14,000 into dollars\". Pupils stretch up if the new number is bigger and bend down if it is smaller. (Down: 10 dollars.) End with Aminata: how much are her 1,000 francs worth in our sums? (₦2,500)",
+   "assignment": "Use the rates of the lesson.\n1. Change 32 dollars to naira.\n2. Change ₦41,800 to pounds.\n3. Change 1,400 CFA francs to naira.\n4. A ball costs 6 dollars in one shop and ₦9,000 in another. Which is cheaper, and by how much in naira?\n5. On another day 1 dollar costs ₦1,450. How many naira more are 20 dollars worth then?\nAnswers:\n1. ₦44,800\n2. 418 ÷ 19 = £22\n3. 14 × ₦250 = ₦3,500\n4. 6 × ₦1,400 = ₦8,400, so the first ball is ₦600 cheaper\n5. 20 × ₦50 = ₦1,000",
+   "id": "p5-maths-2025-2-07",
+   "term": 2,
+   "week": 7,
+   "covers": [
+    "Money"
+   ],
+   "figures": [
+    {
+     "n": 1,
+     "title": "A line with two scales",
+     "alt": "One line. Above it the dollars 0 to 5, below it the naira: 0, 1,400, 2,800, 4,200, 5,600 and 7,000. The rate of 1,400 naira for a dollar is invented."
+    }
+   ]
+  },
+  {
+   "id": "p5-maths-2025-2-08",
+   "term": 2,
+   "week": 8,
+   "topic": "Data presentation",
+   "subtopic": "From raw data to a frequency table and a bar graph",
+   "minutes": 40,
+   "covers": [
+    "Basic statistics"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. put raw data into a frequency table with tally marks\n2. draw a bar graph from a frequency table with a suitable scale\n3. answer questions from the table and the graph",
+   "materials": "Squared paper or ruled lines, rulers, a question for the class survey, chalkboard.",
+   "previous_knowledge": "Pupils can use tally marks and can read simple bar graphs and pictograms.",
+   "introduction": "Write on the board quickly and without order: 2, 4, 3, 1, 3, 2, 5, 3, 0, 2 ... (use the 30 numbers of Step 1). Say, \"These are the numbers of brothers and sisters of 30 pupils in another class. Look for ten seconds!\" Cover them. \"How many have exactly 3?\" Nobody knows. Say, \"Numbers without order are like a heap of clothes. We need shelves.\"",
+   "presentation": "Step 1: Raw data. Facts that we collect are data. Before we arrange them they are raw data. Write:\n2, 4, 3, 1, 3, 2, 5, 3, 0, 2\n3, 2, 1, 4, 3, 2, 3, 1, 5, 3\n4, 2, 0, 3, 2, 4, 1, 2, 3, 3\nStep 2: Frequency table. Frequency tells how often something occurs. One pupil reads the numbers in order, another makes the tally marks, and a third crosses out what has been read. Draw Figure 1. In the first column stands the number of brothers and sisters.\n0: 2, 1: 4, 2: 8, 3: 10, 4: 4, 5: 2\nAdd the frequencies: 2 + 4 + 8 + 10 + 4 + 2 = 30. If the sum is not 30, something was left out.\nStep 3: The bar graph. Draw Figure 2 step by step. Two lines meet at a corner. Along the bottom write 0 to 5 brothers and sisters. Upwards write the number of pupils. The highest frequency is 10, so the scale 1 space for 2 pupils is good: 0, 2, 4, 6, 8, 10. All bars have the same width and the same gap. Do not forget the title and the names of the two lines.\nStep 4: What does it tell us? Ask: Which number occurs most often? (3) How many pupils have more than 3 brothers and sisters? 4 + 2 = 6. How many have fewer than 2? 2 + 4 = 6. What fraction has 3? 10/30 = 1/3. The table is good for exact numbers; the graph shows at one look what is much and what is little.\nStep 5: Our own class. Ask a question that hurts nobody, for example \"How many letters does your first name have?\" Each group collects the answers of its row, makes a table and starts a graph. Do not ask about money or parents.\nBoard summary:\nData are facts that we collect. Raw data are not yet arranged.\nFrequency: how often something occurs\nSteps:\n1. Collect the data.\n2. Make a tally for each number.\n3. Count the tally marks and write the frequency.\n4. Add the frequencies as a check.\n5. Draw the graph.\nA bar graph needs: a title, names on both lines, an even scale from 0, bars of the same width with equal gaps.\nBrothers and sisters of 30 pupils:\n0: 2, 1: 4, 2: 8, 3: 10, 4: 4, 5: 2\nSum: 30\nMost often: 3 (10 pupils)",
+   "evaluation": "Ages of 20 pupils: 10, 9, 11, 10, 10, 9, 12, 10, 11, 10, 9, 10, 11, 10, 9, 11, 10, 12, 10, 11.\n1. What does frequency mean?\n2. Make a frequency table of the ages.\n3. Which age occurs most often?\n4. How many pupils are older than 10?\n5. Draw a bar graph of the ages with the scale 1 space for 1 pupil.\n6. What fraction of the pupils is 9 years old?\nAnswers:\n1. How often something occurs\n2. 9: 4, 10: 9, 11: 5, 12: 2 (sum 20)\n3. 10\n4. 5 + 2 = 7\n5. Four bars with the heights 4, 9, 5 and 2, a title and names on both lines\n6. 4/20 = 1/5",
+   "conclusion": "Hang up two graphs of the groups. The class says one good thing about each and one thing that could be clearer, such as a missing title.",
+   "assignment": "1. Marks of 15 pupils out of 5: 3, 4, 2, 5, 4, 3, 4, 1, 5, 4, 3, 2, 4, 5, 3. Make a frequency table.\n2. Draw a bar graph for it.\n3. How many pupils have 4 marks or more?\n4. Why must all bars have the same width?\nAnswers:\n1. 1: 1, 2: 2, 3: 4, 4: 5, 5: 3 (sum 15)\n2. Bars with the heights 1, 2, 4, 5 and 3\n3. 5 + 3 = 8\n4. A wider bar would look like more, although the number is the same",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Frequency table with tally marks",
+     "alt": "Table of the number of brothers and sisters of 30 pupils: 0 two pupils, 1 four, 2 eight, 3 ten, 4 four, 5 two."
+    },
+    {
+     "n": 2,
+     "title": "Bar graph: brothers and sisters of 30 pupils",
+     "alt": "Six bars with the heights 2, 4, 8, 10, 4 and 2 for 0, 1, 2, 3, 4 and 5 brothers and sisters."
+    }
+   ],
+   "same": "p5-maths-3-08",
+   "care": "Read this first: Do not ask pupils about their own brothers and sisters, parents or money. Use the ready numbers and a harmless question such as the letters of a name."
+  },
+  {
+   "id": "p5-maths-2025-2-09",
+   "term": 2,
+   "week": 9,
+   "topic": "Mode and mean",
+   "subtopic": "One number that stands for many",
+   "minutes": 40,
+   "covers": [
+    "Basic statistics"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. find the mode of a set of data\n2. calculate the mean (average)\n3. use the mean to solve story sums",
+   "materials": "Bottle tops, five small tins or cups, chalkboard.",
+   "previous_knowledge": "Pupils can make a frequency table and can divide with decimals.",
+   "introduction": "Call five pupils and give them 2, 5, 3, 6 and 4 bottle tops. Ask, \"They want to have the same number each, but they must not get new ones. What can they do?\" The pupils give and take until each one has 4. Say, \"You have just found the mean without any sum.\"",
+   "presentation": "Step 1: Mode. The mode is the value that occurs most often. Shoe sizes in a group: 34, 35, 33, 35, 36, 35, 34. Size 35 occurs three times, so the mode is 35. Ask, \"Who needs the mode?\" A shoe seller: he buys most of this size. If two values occur most often, there are two modes.\nStep 2: Mean. Draw Figure 1 with the bottle tops of the five pupils. We put all together and share them out equally.\n2 + 5 + 3 + 6 + 4 = 20\n20 ÷ 5 = 4\nmean = sum of all values ÷ number of values\nShow the broken line in the figure. The parts above the line fill exactly the gaps under it.\nStep 3: Examples. The marks of Obi in 4 tests are 14, 17, 11 and 16.\n14 + 17 + 11 + 16 = 58\n58 ÷ 4 = 14.5\nHis mean mark is 14.5, although he never had 14.5. A mean need not be one of the values.\nStep 4: Do not forget zero. Goals of a team in 6 games: 2, 0, 3, 1, 0, 3. Sum 9. We divide by 6, not by 4, because games without a goal are also games. 9 ÷ 6 = 1.5 goals. Ask, \"Can a team score 1.5 goals in one game?\" No. The mean describes all the games together.\nStep 5: From the mean back to the sum. \"The mean weight of 5 yams is 3.2 kg. What do all weigh together?\" 5 × 3.2 = 16 kg. \"Bimbo has 12 and 15 marks. How many must she get in the third test for a mean of 14?\" 3 × 14 = 42, 42 − 12 − 15 = 15 marks.\nThen groups find mode and mean of 7, 4, 9, 4, 6 (mode 4, mean 6).\nBoard summary:\nMode: the value that occurs most often\n34, 35, 33, 35, 36, 35, 34: mode 35\nMean (average): sum of all values ÷ number of values\n2, 5, 3, 6, 4: sum 20, 20 ÷ 5 = 4, mean 4\n14, 17, 11, 16: sum 58, 58 ÷ 4 = 14.5\nCount the zeros too: 2, 0, 3, 1, 0, 3: sum 9, 9 ÷ 6 = 1.5\nThe mean lies between the smallest and the greatest value. It need not be one of the values.\nSum = mean × number of values\n5 yams with a mean of 3.2 kg: 5 × 3.2 = 16 kg",
+   "evaluation": "1. What is the mode?\n2. Find the mode of 8, 6, 9, 8, 7, 8, 6.\n3. Find the mean of 12, 18 and 15.\n4. Find the mean of 5, 0, 8, 7.\n5. Daily rain in millimetres: 10, 0, 25, 0, 15. Find the mean.\n6. The mean of 4 numbers is 9. What is their sum?\nAnswers:\n1. The value that occurs most often\n2. 8\n3. 45 ÷ 3 = 15\n4. 20 ÷ 4 = 5\n5. 50 ÷ 5 = 10 mm\n6. 4 × 9 = 36",
+   "conclusion": "Ask, \"A river has a mean depth of 1 metre. Is it safe to walk through it?\" No! In some places it can be much deeper. A mean does not tell everything.",
+   "assignment": "1. Find the mode and the mean of 3, 7, 5, 3, 2.\n2. A trader sold 24, 30, 18, 27 and 21 loaves on five days. Find the mean.\n3. The ages of 3 brothers have a mean of 11 years. Two are 8 and 12 years old. How old is the third?\n4. Write down for one week how many hours you sleep each night and find the mean. Round to one decimal place.\nAnswers:\n1. Mode 3, mean 4\n2. 120 ÷ 5 = 24 loaves\n3. 33 − 8 − 12 = 13 years\n4. Pupil's own numbers",
+   "figures": [
+    {
+     "n": 1,
+     "title": "The mean of 2, 5, 3, 6 and 4",
+     "alt": "Five columns of bottle tops with 2, 5, 3, 6 and 4. A broken line stands at 4. The three bottle tops above the line fill the three empty places below it."
+    }
+   ],
+   "same": "p5-maths-3-09"
+  },
+  {
+   "id": "p5-maths-2025-2-10",
+   "term": 2,
+   "week": 10,
+   "topic": "Chance",
+   "subtopic": "Tossing coins and throwing a die",
+   "minutes": 40,
+   "covers": [
+    "Basic statistics"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. name the possible results of tossing a coin and throwing a die\n2. use the words impossible, possible, certain, likely and unlikely\n3. record the results of an experiment and compare them with what we expect",
+   "materials": "Coins or bottle tops with one side marked, dice or cubes of cardboard, clay or wood with the numbers 1 to 6, chalkboard.",
+   "previous_knowledge": "Pupils can make tally marks and frequency tables and can write fractions.",
+   "introduction": "Two captains stand in front. Ask, \"Our two teams both want to kick off first. How does the referee decide?\" He tosses a coin. Do it with a real coin or a marked bottle top. Ask, \"Why does everybody accept it? Did anybody know the result before?\"",
+   "presentation": "Step 1: Words for chance. Read sentences; pupils say certain, possible or impossible.\n\"Tomorrow comes after today.\" (certain)\n\"It will rain this week.\" (possible)\n\"A goat will teach us English.\" (impossible)\nDraw Figure 1. Likely stands nearer to certain, unlikely nearer to impossible.\nStep 2: The coin. A coin can fall in two ways: head (H) or tail (T). Both are equally likely, if the coin is not bent. The chance of a head is 1 out of 2. We write 1/2.\nStep 3: The experiment. Each pair tosses the coin 20 times and makes a tally for H and T. Before they start, everybody writes a guess. Collect the results on the board and add them. Example: pair 1 has 12 H and 8 T, pair 2 has 9 H and 11 T. Ask, \"Why does not every pair have 10 and 10?\" Chance has no order in few throws. When we add all pairs, the heads come near to one half of all tosses.\nStep 4: The die. Draw Figure 2. A die (many: dice) has six faces with 1 to 6 dots. There are six results, and all are equally likely.\nChance of a 4: 1 out of 6, 1/6\nChance of an even number (2, 4, 6): 3 out of 6, 3/6 = 1/2\nChance of a number less than 3 (1, 2): 2 out of 6, 2/6 = 1/3\nChance of a 7: impossible, 0\nChance of a number from 1 to 6: certain, 1\nStep 5: A wrong idea. \"I have thrown three times without a 6. Now a 6 must come!\" Is it true? No. The die has no memory. In every throw the chance is again 1/6. For this reason nobody can be sure to win a game of chance, and we never play such games for money.\nBoard summary:\nImpossible: cannot happen. Certain: must happen.\nCoin: 2 equally likely results, head (H) and tail (T)\nChance of a head = 1/2\nDie: 6 equally likely results: 1, 2, 3, 4, 5, 6\nChance of a 4 = 1/6\nChance of an even number = 3/6 = 1/2\nChance of a number less than 3 = 2/6 = 1/3\nchance = number of results we want ÷ number of all results\nImpossible has the chance 0, certain has the chance 1.\nIn few throws the results may be far from what we expect. In many throws they come nearer to it.\nA coin and a die have no memory.",
+   "evaluation": "1. What are the possible results when a coin is tossed?\n2. What is the chance of throwing a 5 with a die?\n3. What is the chance of throwing an odd number with a die?\n4. Is it certain, possible or impossible to throw an 8 with one die?\n5. What is the chance of throwing a number greater than 4?\n6. A coin shows a head four times one after the other. What is the chance of a head in the next toss?\nAnswers:\n1. Head or tail\n2. 1/6\n3. 3/6 = 1/2\n4. Impossible\n5. 5 and 6, so 2/6 = 1/3\n6. 1/2",
+   "conclusion": "Count the results of the whole class once more. How many heads in how many tosses? Was the guess near to one half? Collect the coins and dice and count them. No small things are put into the mouth.",
+   "assignment": "1. Write one thing that is certain, one that is possible and one that is impossible.\n2. Toss a coin or a marked bottle top 30 times. Make a tally table and write the frequencies.\n3. A bag holds 3 red and 5 blue beads. You take one without looking. What is the chance that it is red?\n4. How many times would you expect a head in 200 tosses?\nAnswers:\n1. Pupil's own examples\n2. The two frequencies must add up to 30\n3. 3 out of 8, 3/8\n4. About 100 times",
+   "figures": [
+    {
+     "n": 1,
+     "title": "From impossible to certain",
+     "alt": "A line with five marks: impossible (0), unlikely, equal chance (1/2), likely and certain (1)."
+    },
+    {
+     "n": 2,
+     "title": "The six faces of a die",
+     "alt": "Six squares with 1, 2, 3, 4, 5 and 6 dots, the six results of throwing a die."
+    }
+   ],
+   "same": "p5-maths-3-10",
+   "care": "Read this first: Some families do not want dice or games of chance. Marked bottle tops and number cards serve as well. No prize and no money is ever played for."
+  },
+  {
+   "id": "p5-maths-2025-2-11",
+   "term": 2,
+   "week": 11,
+   "topic": "Plane shapes",
+   "subtopic": "Lines and angles; kinds of triangles and quadrilaterals",
+   "minutes": 40,
+   "covers": [
+    "Plane shapes"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. recognise parallel and perpendicular lines and right, acute and obtuse angles\n2. name triangles by their sides\n3. name the parallelogram, rhombus and trapezium and state their properties",
+   "materials": "Broom sticks, folded paper corners for testing right angles, cut-out shapes, rulers.",
+   "previous_knowledge": "Pupils know the sides, corners and symmetry of squares, rectangles and triangles.",
+   "introduction": "Let every pupil lay two broom sticks on the desk in any way. Walk round and point: \"These two will meet if we make them longer. These two will never meet. These two make a square corner.\" Say, \"With only two sticks you have made the most important lines of geometry.\"",
+   "presentation": "Step 1: Lines. Draw Figure 1. Parallel lines always keep the same distance and never meet, like the two long edges of a ruler. We mark them with small arrows. Perpendicular lines meet at a right angle, like the wall and the floor. We mark it with a small square. Pupils find two of each in the room.\nStep 2: Angles. Where two lines meet there is an angle. Test with the folded corner.\nRight angle: exactly as big as the paper corner, 90°\nAcute angle: smaller than a right angle\nObtuse angle: bigger than a right angle, but smaller than a straight line\nPupils show the three kinds with their arms.\nStep 3: Triangles by their sides. Draw Figure 2.\nEquilateral triangle: 3 equal sides\nIsosceles triangle: 2 equal sides\nScalene triangle: no equal sides\nA triangle with one right angle is a right-angled triangle. Pupils make each triangle with pieces of broom stick.\nStep 4: Quadrilaterals. A quadrilateral is a plane shape with 4 straight sides. Take 4 sticks: two long and two short, laid as a rectangle. Push the top to one side. The corners are no longer right angles. It is a parallelogram. Do it with 4 equal sticks: the pushed square is a rhombus. Draw Figure 3.\nParallelogram: opposite sides are parallel and equal\nRhombus: opposite sides are parallel, all 4 sides are equal\nTrapezium: only one pair of parallel sides\nAsk, \"Is a rectangle also a parallelogram?\" Yes, its opposite sides are parallel and equal. It is a special one with 4 right angles.\nStep 5: Shape detective. One pupil describes a shape without its name: \"It has 4 sides. Only two of them are parallel.\" The class names it. Then all draw the three quadrilaterals in their books and mark equal and parallel sides.\nBoard summary:\nParallel lines never meet. Perpendicular lines meet at a right angle.\nRight angle: 90°. Acute angle: smaller. Obtuse angle: bigger.\nTriangles:\nequilateral: 3 equal sides\nisosceles: 2 equal sides\nscalene: no equal sides\nright-angled: one right angle\nQuadrilaterals have 4 sides:\nparallelogram: opposite sides parallel and equal\nrhombus: 4 equal sides, opposite sides parallel\ntrapezium: one pair of parallel sides\nrectangle: a parallelogram with 4 right angles\nsquare: 4 equal sides and 4 right angles\nWe mark parallel sides with arrows and equal sides with short strokes.",
+   "evaluation": "1. What are parallel lines?\n2. Is an angle that is smaller than a right angle acute or obtuse?\n3. What do we call a triangle with 2 equal sides?\n4. Name the quadrilateral with only one pair of parallel sides.\n5. State one way in which a rhombus and a square are alike and one way in which they can be different.\n6. A triangle has the sides 5 cm, 7 cm and 9 cm. What kind of triangle is it?\nAnswers:\n1. Lines that always keep the same distance and never meet\n2. Acute\n3. Isosceles triangle\n4. Trapezium\n5. Both have 4 equal sides. A square always has right angles; a rhombus need not have them.\n6. Scalene",
+   "conclusion": "Lay a square with four equal sticks and push it slowly. Ask the class to call out when it is a square and when it is a rhombus without right angles. Collect the sticks.",
+   "assignment": "1. Draw a pair of parallel lines and a pair of perpendicular lines.\n2. Draw a parallelogram and a trapezium and mark the parallel sides.\n3. Which capital letters have parallel lines: E, L, N, V, H?\n4. What angle, right, acute or obtuse, do the hands of a clock make at 1 o'clock, at 3 o'clock and at 5 o'clock?\nAnswers:\n1. Check with a ruler and a paper corner\n2. Two pairs of parallel sides in the parallelogram, one pair in the trapezium\n3. E, N and H\n4. Acute (1 o'clock); right (3 o'clock); obtuse (5 o'clock)",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Lines and angles",
+     "alt": "Two parallel lines with arrow marks; two lines that meet at a right angle; an acute angle, a right angle and an obtuse angle."
+    },
+    {
+     "n": 2,
+     "title": "Three kinds of triangles",
+     "alt": "An equilateral triangle with strokes on 3 equal sides, an isosceles triangle with strokes on 2 equal sides and a scalene triangle with three different sides."
+    },
+    {
+     "n": 3,
+     "title": "Parallelogram, rhombus and trapezium",
+     "alt": "Arrows mark parallel sides and strokes mark equal sides. The parallelogram has two pairs of each, the rhombus has four equal sides, the trapezium has one pair of parallel sides."
+    }
+   ],
+   "same": "p5-maths-3-04"
+  },
+  {
+   "id": "p5-maths-2025-3-01",
+   "term": 3,
+   "week": 1,
+   "topic": "The circle",
+   "subtopic": "Parts of a circle; drawing and measuring circles",
+   "minutes": 40,
+   "covers": [
+    "Circles and their parts"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. name the centre, radius, diameter, chord and circumference of a circle\n2. use the rule diameter = 2 × radius\n3. draw a circle and show that the circumference is a little more than 3 times the diameter",
+   "materials": "Round tins, lids and plates of different sizes, string, rulers, compasses if there are any, a nail and chalk for the teacher.",
+   "previous_knowledge": "Pupils know the circle as a round plane shape with many lines of symmetry.",
+   "introduction": "Ask, \"Why are wheels round? Would a cart with square wheels be a good idea?\" Let pupils describe the ride. Roll a round tin and push a box beside it. Say, \"The secret is in the middle of the wheel. From there it is equally far to every point of the edge.\"",
+   "presentation": "Step 1: Draw a big circle on the board or on the ground with string. Hold one end of the string still and move the chalk at the other end round it. The still point is the centre. The string always has the same length. This length is the radius.\nStep 2: The parts. Draw Figure 1.\nCentre: the point in the middle\nCircumference: the curved line all round, the edge of the circle\nRadius: a straight line from the centre to the circumference\nChord: a straight line that joins two points of the circumference\nDiameter: a chord through the centre\nA diameter cuts the circle into two semicircles.\nPupils point to the parts on a lid with their fingers.\nStep 3: Radius and diameter. The diameter is made of two radii.\ndiameter = 2 × radius, radius = diameter ÷ 2\nRadius 6 cm: diameter 12 cm. Diameter 15 cm: radius 7.5 cm. Ask, \"Is there a chord longer than the diameter?\" No, the diameter is the longest one.\nStep 4: Draw circles. With compasses: open them to 4 cm on the ruler, put the point on the paper, hold only the top and turn. Without compasses: use a strip of cardboard with two holes 4 cm apart, a pin in one and a pencil in the other. Carry compasses and pins with the point down and never play with them. Pupils draw one radius and one diameter and write the lengths.\nStep 5: How long is the way round? Groups lay a string once round a tin, straighten it and measure it. They also measure the diameter of the tin. Draw Figure 2. Each group divides circumference by diameter, for example 22 cm ÷ 7 cm. All groups find a little more than 3, for small and for big tins. So\ncircumference is about 3 times the diameter, or more exactly 22/7 × diameter.\nFor a wheel with a diameter of 70 cm: 22/7 × 70 = 220 cm. In one turn it rolls 2 m 20 cm.\nBoard summary:\nAll points of the circumference are equally far from the centre.\nCentre: the point in the middle\nRadius: from the centre to the circumference\nDiameter: from one side to the other through the centre\nChord: joins two points of the circumference\nCircumference: the distance round the circle\nSemicircle: half of a circle\ndiameter = 2 × radius\nRadius 6 cm: diameter = 2 × 6 = 12 cm\nThe diameter is the longest chord.\nThe circumference is a little more than 3 times the diameter.\ncircumference = 22/7 × diameter (nearly)\nDiameter 70 cm: 22/7 × 70 = 220 cm",
+   "evaluation": "1. What do we call the line from the centre to the edge of a circle?\n2. The radius is 9 cm. Find the diameter.\n3. The diameter is 27 cm. Find the radius.\n4. What is a chord?\n5. How many semicircles make one circle?\n6. Find the circumference of a circle with a diameter of 14 cm. Use 22/7.\nAnswers:\n1. Radius\n2. 18 cm\n3. 13.5 cm\n4. A straight line that joins two points of the circumference\n5. 2\n6. 22/7 × 14 = 44 cm",
+   "conclusion": "Hold up a lid and let the class call the part you trace with your finger. Ask again why a wheel with its axle in the centre runs smoothly: the centre always keeps the same height above the ground.",
+   "assignment": "1. Draw a circle with a radius of 3 cm. Mark the centre, a radius, a diameter and a chord.\n2. Find the diameter for a radius of 11 cm and the radius for a diameter of 5 cm.\n3. Measure the way round a cup or tin with string and also its diameter. Divide the first by the second.\n4. A bicycle wheel has a diameter of 63 cm. How far does it roll in one turn? Use 22/7.\nAnswers:\n1. Check with a ruler: the diameter is 6 cm\n2. 22 cm; 2.5 cm\n3. A little more than 3\n4. 22/7 × 63 = 198 cm",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Parts of a circle",
+     "alt": "A circle with its centre, a radius from the centre to the edge, a diameter through the centre, a chord that does not go through the centre, and the circumference."
+    },
+    {
+     "n": 2,
+     "title": "Once round a tin",
+     "alt": "A tin seen from above and under it the string that went once round it, laid straight. It is as long as three diameters and a little more."
+    }
+   ],
+   "same": "p5-maths-3-05",
+   "care": "Read this first: Only you use the nail. Count compasses and pins before and after the lesson, and let pupils stay seated while they use them."
+  },
+  {
+   "topic": "Length",
+   "subtopic": "Perimeter of regular shapes and of circles",
+   "minutes": 40,
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. find the perimeter of a regular shape by multiplying\n2. find one side when the perimeter is known\n3. calculate the circumference of a circle from its diameter or radius\n4. find the perimeter of a half circle",
+   "materials": "Six sticks of equal length, string, a round plate or lid, compasses or string and chalk, chalkboard.",
+   "previous_knowledge": "Pupils know that perimeter is the distance round a shape, and they know the parts of a circle.",
+   "introduction": "Lay a triangle with three equal sticks, then a square with four. Ask, \"An ant walks once round each shape. Round which shape is the way longer?\" (the square) Give a pupil six sticks: \"Make a shape with six equal sides.\" Ask, \"How can I know the whole way when I measure only one stick?\"",
+   "presentation": "Step 1: Regular shapes. A shape with straight sides is regular when all its sides are equal and all its angles are equal. Draw Figure 1 and count the sides: equilateral triangle 3, square 4, regular pentagon 5, regular hexagon 6. The small strokes say that the sides are equal.\nStep 2: Multiply in place of adding. For the pentagon in the figure we could add 6 + 6 + 6 + 6 + 6. It is quicker to multiply.\nperimeter = number of sides × length of one side\nPentagon: P = 5 × 6 = 30 cm\nTriangle: P = 3 × 6 = 18 cm\nHexagon with a side of 8.5 cm: P = 6 × 8.5 = 51 cm\nStep 3: Backwards. A regular pentagon has a perimeter of 45 cm. How long is one side? 45 ÷ 5 = 9 cm. Pupils do: a square with 34 m. (34 ÷ 4 = 8.5 m)\nStep 4: From the hexagon to the circle. Draw Figure 2. The circle has a radius of 14 cm. The hexagon in it has six sides of 14 cm, so P = 6 × 14 = 84 cm. That is 3 times the diameter: 3 × 28 = 84. Ask, \"Is the way along the circle longer or shorter?\" Longer, because the circle goes round outside. So the circumference is a little more than 3 times the diameter. We use the number π (say \"pie\"), which is about 22/7 or 3.14.\ncircumference = π × diameter, C = π × d\nC = 22/7 × 28 = 22 × 4 = 88 cm\nStep 5: Three examples.\nA drum has a diameter of 49 cm: C = 22/7 × 49 = 22 × 7 = 154 cm\nA radius of 10.5 cm: first d = 2 × 10.5 = 21 cm, then C = 22/7 × 21 = 66 cm\nA diameter of 20 cm with π = 3.14: C = 3.14 × 20 = 62.8 cm\nTake 22/7 when the diameter can be divided by 7. Warn pupils: look whether the radius or the diameter is given.\nStep 6: Half a circle. A window has the form of a half circle with a straight side of 140 cm. Draw Figure 3. How long is the frame all round?\nCurved part: half of 22/7 × 140 = half of 440 = 220 cm\nStraight part: 140 cm\nP = 220 + 140 = 360 cm\nMany pupils forget the straight part. Walk round the shape with the finger.\nBoard summary:\nRegular shape: all sides equal and all angles equal\nPerimeter = number of sides × length of one side\nPentagon, side 6 cm: P = 5 × 6 = 30 cm\nOne side = perimeter ÷ number of sides: 45 ÷ 5 = 9 cm\nCircumference: the perimeter of a circle\nC = π × d, π is about 22/7 or 3.14\nd = 28 cm: C = 22/7 × 28 = 88 cm\nr = 10.5 cm: d = 21 cm, C = 66 cm\nHalf circle: half of the circumference + the diameter\nd = 140 cm: P = 220 + 140 = 360 cm",
+   "evaluation": "1. When is a shape with straight sides regular?\n2. Find the perimeter of a regular hexagon with a side of 7 cm.\n3. A regular pentagon has a perimeter of 60 cm. How long is one side?\n4. Find the circumference of a circle with a diameter of 77 cm. Use 22/7.\n5. Find the circumference of a circle with a radius of 5 cm. Use 3.14.\n6. Find the perimeter of a half circle with a diameter of 42 cm. Use 22/7.\nAnswers:\n1. When all its sides are equal and all its angles are equal\n2. 42 cm\n3. 12 cm\n4. 22/7 × 77 = 242 cm\n5. d = 10 cm; 3.14 × 10 = 31.4 cm\n6. Half of 132 = 66 cm; 66 + 42 = 108 cm",
+   "conclusion": "Lay the string round the plate and mark the end. Pupils first calculate, then measure. How near are they? Ask, \"Why is the string never exactly right?\" (The string stretches, and π is only about 22/7.)",
+   "assignment": "1. Find the perimeter of an equilateral triangle with a side of 12.5 cm.\n2. A regular hexagon has a perimeter of 75 m. Find one side.\n3. Find the circumference of a round table with a diameter of 56 cm. Use 22/7.\n4. A round well has a circumference of 132 cm. Find its diameter. (Divide by 22/7: multiply by 7 and divide by 22.)\n5. A goat is tied to a pole with a rope of 17.5 m. How far does it walk when it goes once round with the rope tight?\nAnswers:\n1. 37.5 cm\n2. 12.5 m\n3. 22/7 × 56 = 176 cm\n4. 132 × 7 ÷ 22 = 42 cm\n5. d = 35 m; 22/7 × 35 = 110 m",
+   "id": "p5-maths-2025-3-02",
+   "term": 3,
+   "week": 2,
+   "covers": [
+    "Length 1"
+   ],
+   "figures": [
+    {
+     "n": 1,
+     "title": "Four regular shapes",
+     "alt": "An equilateral triangle, a square, a regular pentagon and a regular hexagon. All sides are 6 cm long and have a small stroke."
+    },
+    {
+     "n": 2,
+     "title": "A hexagon in a circle",
+     "alt": "A circle with a radius of 14 cm and a regular hexagon inside with sides of 14 cm. The way round the hexagon is 84 cm, the way along the circle is a little longer, 88 cm."
+    },
+    {
+     "n": 3,
+     "title": "A window in the form of a half circle",
+     "alt": "A half circle with a straight side of 140 cm. The curved part is 220 cm long."
+    }
+   ]
+  },
+  {
+   "id": "p5-maths-2025-3-03",
+   "term": 3,
+   "week": 3,
+   "topic": "Length",
+   "subtopic": "Units of length; perimeter of joined shapes",
+   "minutes": 40,
+   "covers": [
+    "Length 2"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. change between mm, cm, m and km, also with decimals\n2. find missing sides of a shape made of rectangles\n3. calculate the perimeter of such a shape and use it in story sums",
+   "materials": "Tape measure or a string of known length, rulers, chalkboard.",
+   "previous_knowledge": "Pupils can calculate with decimals and know the perimeter of squares and rectangles.",
+   "introduction": "Ask, \"How far do you walk to school? In metres or in kilometres?\" Take some answers. Then: \"Fatima walks 850 m, and Dele walks 1.2 km. Dele says, 'My number is smaller, so my way is shorter.' What do you think?\" The class sees that the units must be the same first.",
+   "presentation": "Step 1: Units with decimals.\n10 mm = 1 cm; 100 cm = 1 m; 1,000 m = 1 km\nTo a smaller unit multiply, to a bigger unit divide.\n1.2 km = 1.2 × 1,000 m = 1,200 m\n850 m = 850 ÷ 1,000 km = 0.85 km\n3.75 m = 375 cm; 46 mm = 4.6 cm\nDele's way is 1,200 − 850 = 350 m longer.\nStep 2: Perimeter again. The perimeter is the distance all round a shape. Ask for the rules from Primary 4 and write them in a short way:\nRectangle: P = 2 × (l + b)\nSquare: P = 4 × s\nA playground is 45 m long and 28.5 m wide. P = 2 × (45 + 28.5) = 2 × 73.5 = 147 m.\nStep 3: Missing sides. Draw the L-shaped compound of Figure 1. Two sides have no number. Ask, \"How long is the side a?\" The whole length at the bottom is 12 m, the upper part is 7 m, so a = 12 − 7 = 5 m. The whole height is 9 m, the right side is 4 m, so b = 9 − 4 = 5 m.\nP = 12 + 4 + 5 + 5 + 7 + 9 = 42 m\nTeach a safe way: start at one corner, walk round with your finger and tick every side. An L-shape has 6 sides, so we must add 6 numbers.\nStep 4: Backwards. A rectangular garden has a perimeter of 60 m and a length of 18 m. How wide is it? Length and width together are half of 60 m, 30 m. 30 − 18 = 12 m. Test: 2 × (18 + 12) = 60.\nStep 5: Outside. If there is time, groups measure the classroom or a flower bed, make a sketch with the measures and calculate the perimeter. Or they solve this: a fence round a square field of side 85 m has three rows of wire. 4 × 85 = 340 m, 3 × 340 = 1,020 m = 1.02 km of wire.\nBoard summary:\n10 mm = 1 cm, 100 cm = 1 m, 1,000 m = 1 km\n1.2 km = 1,200 m; 850 m = 0.85 km; 46 mm = 4.6 cm\nPerimeter: distance all round a shape\nRectangle: P = 2 × (l + b)\nSquare: P = 4 × s\nShape made of rectangles: find the missing sides first, then add all sides.\na = 12 − 7 = 5 m\nb = 9 − 4 = 5 m\nP = 12 + 4 + 5 + 5 + 7 + 9 = 42 m\nWidth from the perimeter: P ÷ 2 − length\n60 ÷ 2 − 18 = 12 m",
+   "evaluation": "1. Change 3.4 km to metres.\n2. Change 275 cm to metres.\n3. Find the perimeter of a rectangle 16.5 m long and 9 m wide.\n4. The perimeter of a square is 52 cm. Find one side.\n5. A rectangle has a perimeter of 48 cm and a width of 9 cm. Find its length.\n6. Draw Figure 2. Find the missing side c and the perimeter.\nAnswers:\n1. 3,400 m\n2. 2.75 m\n3. 2 × (16.5 + 9) = 51 m\n4. 13 cm\n5. 48 ÷ 2 − 9 = 15 cm\n6. c = 10 − 4 = 6 cm; P = 10 + 3 + 6 + 5 + 4 + 8 = 36 cm",
+   "conclusion": "Ask, \"Why is the perimeter of the L-shape 42 m, the same as that of a full rectangle 12 m by 9 m?\" Let pupils push the two inner sides outwards in their mind: they fit exactly into the corner of the rectangle.",
+   "assignment": "1. Change: 0.6 km to m; 58 mm to cm; 4,250 m to km.\n2. Find the perimeter of a square with sides of 7.25 cm.\n3. A rectangular farm is 120 m long and 75 m wide. How many metres of wire are needed for a fence with two rows?\n4. Draw an L-shape of your own on squared paper, write the lengths and find its perimeter.\nAnswers:\n1. 600 m; 5.8 cm; 4.25 km\n2. 29 cm\n3. 2 × (120 + 75) = 390 m; 2 × 390 = 780 m\n4. Check that 6 sides were added",
+   "figures": [
+    {
+     "n": 1,
+     "title": "An L-shaped compound",
+     "alt": "An L-shape. Bottom 12 m, right side 4 m, then the unknown side a, the unknown side b going up, top 7 m and left side 9 m."
+    },
+    {
+     "n": 2,
+     "title": "Find side c and the perimeter",
+     "alt": "An L-shape. Bottom 10 cm, right side 3 cm, unknown side c, then 5 cm up, top 4 cm and left side 8 cm."
+    }
+   ],
+   "same": "p5-maths-2-07"
+  },
+  {
+   "id": "p5-maths-2025-3-04",
+   "term": 3,
+   "week": 4,
+   "topic": "Area",
+   "subtopic": "Right-angled triangles and shapes made of rectangles",
+   "minutes": 40,
+   "covers": [
+    "Area of a triangle"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. calculate the area of a right-angled triangle\n2. calculate the area of a shape made of rectangles\n3. use area in simple story sums",
+   "materials": "Rectangles cut from paper, scissors, squared paper, rulers.",
+   "previous_knowledge": "Pupils can find the area of squares and rectangles.",
+   "introduction": "Give each pair a paper rectangle. \"Cut it once from corner to corner. What do you have?\" Two triangles. \"Put one on the other. Turn it round. What do you notice?\" They are exactly the same. Say, \"With this one cut you have just found a new formula.\"",
+   "presentation": "Step 1: Remember. Area is the amount of surface inside a shape. Rectangle: A = l × b. A mat 3 m by 2 m covers 6 square metres, 6 m².\nStep 2: The right-angled triangle. Lay the two paper triangles together: they make the rectangle again. So one triangle is half of the rectangle. Draw Figure 1. Let pupils count: the rectangle has 6 × 4 = 24 squares, the triangle 12.\nArea of a right-angled triangle = 1/2 × base × height\nThe base and the height are the two sides that meet at the right angle. The long slanting side is not used.\nStep 3: Examples. Base 8 cm, height 5 cm: A = 1/2 × 8 × 5 = 20 cm². Base 7 m, height 9 m: A = 1/2 × 63 = 31.5 m². Write a triangle with sides 3 cm, 4 cm and 5 cm on the board, with the right angle between 3 and 4. Ask, \"Which two numbers do we need?\" 3 and 4: A = 6 cm².\nStep 4: Shapes made of rectangles. Draw the floor of Figure 2. Cut it into two rectangles with one broken line.\nRectangle 1: 6 × 9 = 54 m²\nRectangle 2: 6 × 4 = 24 m²\nTotal area = 54 + 24 = 78 m²\nShow the second way: take the big rectangle 12 × 9 = 108 m² and subtract the missing corner 6 × 5 = 30 m². 108 − 30 = 78 m². Both ways agree.\nStep 5: Story sum. A room is 5 m long and 4 m wide. How many square tiles of side 50 cm cover the floor? One tile: 0.5 × 0.5 = 0.25 m². Area of the floor: 20 m². 20 ÷ 0.25 = 80 tiles. Or: along 5 m lie 10 tiles, along 4 m lie 8 tiles, 10 × 8 = 80.\nBoard summary:\nRectangle: A = l × b. Square: A = s × s\nA right-angled triangle is half of a rectangle.\nA = 1/2 × base × height\nUse the two sides at the right angle, not the slanting side.\nBase 8 cm, height 5 cm: A = 1/2 × 8 × 5 = 20 cm²\nShape made of rectangles:\nWay 1: cut it into rectangles and add. 54 + 24 = 78 m²\nWay 2: take the big rectangle and subtract the missing part. 108 − 30 = 78 m²\nArea is measured in square units: cm², m²",
+   "evaluation": "1. Find the area of a rectangle 14 cm long and 6 cm wide.\n2. Find the area of a right-angled triangle with base 10 cm and height 7 cm.\n3. A right-angled triangle has the sides 6 cm, 8 cm and 10 cm. The right angle is between the sides of 6 cm and 8 cm. Find its area.\n4. An L-shape is made of a rectangle 5 m by 3 m and a rectangle 4 m by 2 m. Find its area.\n5. A flag is a rectangle 90 cm by 60 cm. It is cut from corner to corner. What is the area of one part?\nAnswers:\n1. 84 cm²\n2. 35 cm²\n3. 1/2 × 6 × 8 = 24 cm²\n4. 15 + 8 = 23 m²\n5. 1/2 × 90 × 60 = 2,700 cm²",
+   "conclusion": "Ask each pupil to show with two fingers of the left hand the base and with the right hand the height of a triangle on the board. Remind them: area in square units, perimeter in ordinary units.",
+   "assignment": "1. Find the area of a right-angled triangle with base 12 m and height 9 m.\n2. Draw a rectangle 6 cm by 5 cm. Draw one line from corner to corner and shade one triangle. Find its area.\n3. A cardboard of 20 cm by 15 cm loses a corner piece of 5 cm by 4 cm. What area is left?\n4. A wall is 6 m long and 3 m high. It has a door of 2 m by 1 m. What area must be painted?\nAnswers:\n1. 54 m²\n2. 15 cm²\n3. 300 − 20 = 280 cm²\n4. 18 − 2 = 16 m²",
+   "figures": [
+    {
+     "n": 1,
+     "title": "A right-angled triangle is half of a rectangle",
+     "alt": "A rectangle of 6 by 4 small squares, cut from corner to corner. The lower triangle is shaded. It has half of the 24 squares."
+    },
+    {
+     "n": 2,
+     "title": "A floor made of two rectangles",
+     "alt": "An L-shaped floor cut by a broken line into rectangle 1, 6 m by 9 m, and rectangle 2, 6 m by 4 m. The missing corner of the big rectangle is 6 m by 5 m."
+    }
+   ],
+   "same": "p5-maths-2-08"
+  },
+  {
+   "id": "p5-maths-2025-3-05",
+   "term": 3,
+   "week": 5,
+   "topic": "Volume",
+   "subtopic": "Volume of cubes and cuboids",
+   "minutes": 40,
+   "covers": [
+    "Volume"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. explain volume as the space a solid takes up\n2. find the volume of a solid by counting unit cubes\n3. calculate the volume of cubes and cuboids with a formula",
+   "materials": "Matchboxes, sugar cubes or cubes of clay or cardboard with edges of about 1 cm, small cartons, rulers.",
+   "previous_knowledge": "Pupils know cubes and cuboids and can calculate areas.",
+   "introduction": "Put a big stone into a glass that is full of water to the edge. (Let the water run into a plate.) Ask, \"Why did the water come out? The stone did not drink it!\" The stone needs space, and it pushed the water away. Say, \"Everything takes up space. Today we measure it.\"",
+   "presentation": "Step 1: Volume. The volume of a solid is the amount of space it takes up. For length we use a line of 1 cm, for area a square of 1 cm by 1 cm. For volume we use a cube with edges of 1 cm. It is one cubic centimetre, 1 cm³.\nStep 2: Build and count. Groups build a block 4 cubes long, 3 cubes wide and 2 cubes high. Draw Figure 1.\nOne row: 4 cubes\nOne layer: 3 rows of 4 = 12 cubes\nTwo layers: 2 × 12 = 24 cubes\nThe volume is 24 cm³ if every edge is 1 cm. Ask, \"Can you see all 24 cubes in the drawing?\" No, some are hidden. So we calculate and do not only count.\nStep 3: The formula. 24 = 4 × 3 × 2.\nVolume of a cuboid = length × breadth × height, V = l × b × h\nThe three measures must have the same unit.\nA carton is 30 cm long, 20 cm wide and 15 cm high (Figure 2).\nV = 30 × 20 × 15 = 9,000 cm³\nStep 4: The cube. All edges are equal: V = s × s × s. Edge 5 cm: V = 5 × 5 × 5 = 125 cm³. Pupils often write 5 × 3 = 15. Build it in the mind: one layer already has 25 cubes.\nStep 5: Bigger units. For a room or a tank we use cubic metres, m³. A cube with edges of 1 m is as big as a very large crate. A water tank 3 m by 2 m by 1.5 m: V = 3 × 2 × 1.5 = 9 m³. For 2 m by 50 cm by 40 cm first use one unit: 2 × 0.5 × 0.4 = 0.4 m³.\nStep 6: Backwards. A box has a volume of 240 cm³. It is 10 cm long and 6 cm wide. 10 × 6 = 60, 240 ÷ 60 = 4. It is 4 cm high. Then groups measure a matchbox or a carton to the nearest centimetre and calculate its volume.\nBoard summary:\nVolume is the space a solid takes up.\nUnits: cubic centimetre (cm³), cubic metre (m³)\n4 cubes in a row, 3 rows, 2 layers: 4 × 3 × 2 = 24 cubes\nCuboid: V = length × breadth × height\n30 cm × 20 cm × 15 cm = 9,000 cm³\nCube: V = s × s × s\nEdge 5 cm: V = 5 × 5 × 5 = 125 cm³\nAll three measures must have the same unit.\nHeight = volume ÷ (length × breadth)\n240 ÷ 60 = 4 cm",
+   "evaluation": "1. What is volume?\n2. A block is 5 cubes long, 2 cubes wide and 3 cubes high. How many cubes does it have?\n3. Find the volume of a cuboid 8 cm by 6 cm by 5 cm.\n4. Find the volume of a cube with edges of 4 cm.\n5. A store room is 6 m long, 4 m wide and 3 m high. Find its volume.\n6. A cuboid has a volume of 180 cm³, a length of 9 cm and a breadth of 5 cm. Find its height.\nAnswers:\n1. The space a solid takes up\n2. 30 cubes\n3. 240 cm³\n4. 64 cm³\n5. 72 m³\n6. 180 ÷ 45 = 4 cm",
+   "conclusion": "Hold up two boxes, one long and flat, one short and high. Pupils vote on which has the bigger volume; then two pupils measure and the class calculates. Mop up the water from the beginning so that nobody slips.",
+   "assignment": "1. Find the volume of a cuboid 12 cm by 10 cm by 7 cm.\n2. Find the volume of a cube with edges of 10 cm.\n3. How many cubes with edges of 1 cm fit into a box 6 cm by 5 cm by 4 cm?\n4. Measure a small box at home (soap, tea or matches) to the nearest centimetre and calculate its volume.\n5. A bigger one: how does the volume of a cube change when the edge grows from 2 cm to 4 cm?\nAnswers:\n1. 840 cm³\n2. 1,000 cm³\n3. 120\n4. Pupil's own measures\n5. From 8 cm³ to 64 cm³; it becomes 8 times as big",
+   "figures": [
+    {
+     "n": 1,
+     "title": "A block of unit cubes",
+     "alt": "A block 4 cubes long, 3 cubes wide and 2 cubes high. Not all of the 24 cubes can be seen."
+    },
+    {
+     "n": 2,
+     "title": "A carton",
+     "alt": "A cuboid 30 cm long, 20 cm wide and 15 cm high."
+    }
+   ],
+   "same": "p5-maths-2-09"
+  },
+  {
+   "id": "p5-maths-2025-3-06",
+   "term": 3,
+   "week": 6,
+   "topic": "Capacity",
+   "subtopic": "Capacity and volume; litres and cubic centimetres",
+   "minutes": 40,
+   "covers": [
+    "Capacity"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. state that 1 litre holds 1,000 cm³\n2. find the capacity of a box-shaped container in litres\n3. solve story sums about litres, centilitres and millilitres",
+   "materials": "An open box with edges of 10 cm made from strong carton and lined with a plastic bag, a 1 litre bottle of water, a funnel, a tray.",
+   "previous_knowledge": "Pupils can calculate the volume of a cuboid and know litres, centilitres and millilitres.",
+   "introduction": "Show the open cube of 10 cm and the full 1 litre bottle side by side. Ask, \"Will all the water go into the box? Will it run over? Or will there be empty space?\" Pupils show with thumbs what they expect. Pour slowly over the tray. It fits just to the edge. (With a handmade box it may be a little more or less.)",
+   "presentation": "Step 1: One litre in cubic centimetres. Pupils calculate the volume of the box: 10 × 10 × 10 = 1,000 cm³. So\n1 litre = 1,000 cm³\nWe know 1 litre = 1,000 ml, so 1 ml = 1 cm³. Draw Figure 1.\nVolume is the space that a thing takes up. Capacity is what a container can hold inside.\nStep 2: Units. 1 litre = 100 cl = 1,000 ml.\n2.5 litres = 2.5 × 1,000 ml = 2,500 ml\n75 cl = 75 ÷ 100 litre = 0.75 litre\n3,600 cm³ = 3,600 ÷ 1,000 = 3.6 litres\nStep 3: A water tank. A tank is 80 cm long, 50 cm wide and 60 cm high inside. Draw Figure 2.\nV = 80 × 50 × 60 = 240,000 cm³\n240,000 ÷ 1,000 = 240 litres\nAsk, \"How many buckets of 20 litres does it hold?\" 240 ÷ 20 = 12 buckets.\nStep 4: Only half full. If the water stands 30 cm high, the volume of the water is 80 × 50 × 30 = 120,000 cm³, 120 litres. The water has the length and the width of the tank, but its own height. Ask, \"How high does it stand with 80 litres?\" 80,000 ÷ (80 × 50) = 80,000 ÷ 4,000 = 20 cm.\nStep 5: Story sums in pairs.\nMedicine: a child takes 5 ml three times a day for 6 days. 5 × 3 × 6 = 90 ml. Is a bottle of 100 ml enough? Yes, 10 ml are left. Say that only a grown-up gives medicine.\nTap: a dripping tap loses 15 ml every minute. In one hour: 15 × 60 = 900 ml, nearly 1 litre. In a day: 900 × 24 = 21,600 ml = 21.6 litres. So a dripping tap should be repaired.\nBoard summary:\n1 litre = 100 cl = 1,000 ml\n1 litre = 1,000 cm³\n1 ml = 1 cm³\nA cube of 10 cm × 10 cm × 10 cm holds 1 litre.\nCapacity of a box-shaped container:\n1. V = l × b × h in cm³ (measure inside)\n2. Divide by 1,000 to get litres.\nTank 80 cm × 50 cm × 60 cm = 240,000 cm³ = 240 litres\n2.5 litres = 2,500 ml\n75 cl = 0.75 litre\n3,600 cm³ = 3.6 litres",
+   "evaluation": "1. How many cm³ are in 1 litre?\n2. Change 4.2 litres to millilitres.\n3. Change 5,500 cm³ to litres.\n4. A container is 40 cm long, 25 cm wide and 20 cm high inside. How many litres does it hold?\n5. How many cups of 250 ml can be filled from 3 litres?\n6. A tank holds 150 litres. It is filled with buckets of 12.5 litres. How many buckets are needed?\nAnswers:\n1. 1,000\n2. 4,200 ml\n3. 5.5 litres\n4. 40 × 25 × 20 = 20,000 cm³ = 20 litres\n5. 3,000 ÷ 250 = 12 cups\n6. 150 ÷ 12.5 = 12 buckets",
+   "conclusion": "Let three pupils explain in one sentence each: what is volume, what is capacity, how do they belong together? Use the water of the lesson for the plants, and wipe the floor.",
+   "assignment": "1. Change 850 ml to litres and 6 litres to cm³.\n2. A fish tank is 60 cm long, 30 cm wide and 40 cm high inside. How many litres of water fill it?\n3. A family drinks 2.4 litres of water a day. How many litres is that in a week?\n4. 1 litre of zobo is shared equally among 8 children. How many millilitres does each child get?\nAnswers:\n1. 0.85 litre; 6,000 cm³\n2. 72,000 cm³ = 72 litres\n3. 16.8 litres\n4. 125 ml",
+   "figures": [
+    {
+     "n": 1,
+     "title": "A cube of 10 cm holds one litre",
+     "alt": "An open cube with edges of 10 cm and a bottle of 1 litre. Both hold 1,000 cubic centimetres."
+    },
+    {
+     "n": 2,
+     "title": "The water tank",
+     "alt": "A tank in the form of a cuboid: 80 cm long, 50 cm wide and 60 cm high."
+    }
+   ],
+   "same": "p5-maths-2-10"
+  },
+  {
+   "id": "p5-maths-2025-3-07",
+   "term": 3,
+   "week": 7,
+   "topic": "Weight",
+   "subtopic": "Grams, kilograms and tonnes; reading a scale",
+   "minutes": 40,
+   "covers": [
+    "Weight"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. change between grams, kilograms and tonnes\n2. read a scale with small marks between the kilograms\n3. solve story sums about gross weight, net weight and loads",
+   "materials": "Empty packets and tins with their weight printed on them, a kitchen or market scale if there is one, chalkboard.",
+   "previous_knowledge": "Pupils know grams and kilograms and can calculate with decimals.",
+   "introduction": "Hold up an empty tin or packet and let a pupil read what is printed on it, for example \"Net weight 400 g\". Ask, \"Is that the weight of the milk, of the tin, or of both together?\" Collect opinions. Say, \"At the end of the lesson you can read every packet in the shop.\"",
+   "presentation": "Step 1: Three units. For light things we use grams, for ourselves and our bags kilograms, and for lorries and big loads tonnes.\n1,000 g = 1 kg\n1,000 kg = 1 tonne (1 t)\nPupils choose the unit: a letter (g), a goat (kg), a loaded lorry (t), an onion (g).\nStep 2: Change the units.\n2.35 kg = 2.35 × 1,000 g = 2,350 g\n85 g = 85 ÷ 1,000 kg = 0.085 kg\n3.2 t = 3,200 kg\n4,750 kg = 4.75 t\nPupils often write 85 g = 0.85 kg. Compare: 0.85 kg is 850 g, ten times as much.\nStep 3: Read the scale. Draw Figure 1. Between 2 and 3 there are ten small spaces. 1 kg = 1,000 g, so one space is 1,000 ÷ 10 = 100 g. The hand is 6 small spaces after 2. It shows 2 kg 600 g = 2.6 kg. Say, \"Before you read a scale, find out what one small space is worth.\"\nStep 4: Net and gross. Net weight is the weight of the goods only. Gross weight is goods and packing together.\ngross weight = net weight + packing\nA carton holds 24 tins of tomato. Each tin has 210 g of tomato, and each empty tin weighs 40 g. The empty carton weighs 500 g.\nNet weight: 24 × 210 g = 5,040 g = 5.04 kg\nEmpty tins: 24 × 40 g = 960 g\nGross weight: 5,040 + 960 + 500 = 6,500 g = 6.5 kg\nStep 5: Loads. \"A lorry may carry 5 tonnes. How many bags of cement of 50 kg is that?\" 5 t = 5,000 kg. 5,000 ÷ 50 = 100 bags. Ask, \"Why is it dangerous to load 150 bags?\" The brakes, the tyres and the bridge may not bear it.\nBoard summary:\n1,000 g = 1 kg\n1,000 kg = 1 tonne (t)\n2.35 kg = 2,350 g\n85 g = 0.085 kg\n4,750 kg = 4.75 t\nReading a scale: first find the value of one small space.\n10 small spaces for 1 kg: each is 100 g\nNet weight: the goods only\nGross weight = net weight + packing\n24 tins of 210 g: net weight 5,040 g = 5.04 kg\nWith tins and carton: gross weight 6,500 g = 6.5 kg\n5 t = 5,000 kg = 100 bags of 50 kg",
+   "evaluation": "1. Change 3.75 kg to grams.\n2. Change 6,250 kg to tonnes.\n3. Change 420 g to kilograms.\n4. A scale has 10 small spaces between 4 kg and 5 kg. The hand is 3 small spaces after 4. What does it show?\n5. A full gas bottle weighs 26.5 kg. The empty bottle weighs 14 kg. What is the net weight of the gas?\n6. How many packets of 250 g can be filled from 5 kg of salt?\nAnswers:\n1. 3,750 g\n2. 6.25 t\n3. 0.42 kg\n4. 4 kg 300 g = 4.3 kg\n5. 12.5 kg\n6. 5,000 ÷ 250 = 20 packets",
+   "conclusion": "Go back to the tin from the beginning: what does \"net weight\" mean? Each pupil names one thing that weighs some grams, some kilograms and some tonnes.",
+   "assignment": "1. Change: 0.4 kg to g; 7.05 t to kg; 1,860 g to kg.\n2. A box with 36 books weighs 19 kg. The empty box weighs 1 kg. What does one book weigh in grams?\n3. Find two packets at home and copy their net weight. Write both in kilograms.\n4. A lorry carries 80 bags of rice of 25 kg each and 40 bags of 50 kg each. How many tonnes is the load?\nAnswers:\n1. 400 g; 7,050 kg; 1.86 kg\n2. 18 kg ÷ 36 = 0.5 kg = 500 g\n3. Pupil's own finding\n4. 2,000 kg + 2,000 kg = 4,000 kg = 4 t",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Reading a scale with small marks",
+     "alt": "A round scale from 0 to 5 kg with ten small spaces for each kilogram. The hand stands 6 small spaces after 2."
+    }
+   ],
+   "same": "p5-maths-3-01"
+  },
+  {
+   "id": "p5-maths-2025-3-08",
+   "term": 3,
+   "week": 8,
+   "topic": "Time",
+   "subtopic": "The 24-hour clock and timetables",
+   "minutes": 40,
+   "covers": [
+    "Time and speed"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. change a time from a.m. and p.m. to the 24-hour clock and back\n2. read a timetable\n3. calculate how long a journey or an event lasts",
+   "materials": "A cardboard clock, a timetable written on a large sheet, chalkboard.",
+   "previous_knowledge": "Pupils can read the clock to the minute and know a.m. and p.m.",
+   "introduction": "Tell what happened to Mr Yakubu: \"His ticket for the night bus says 8 o'clock. He comes happily at 8 o'clock in the morning.\" Ask, \"What went wrong? How could the ticket be written so that nobody makes this mistake?\" Pupils suggest a.m. and p.m. Say that bus companies, airports and phones often use another way.",
+   "presentation": "Step 1: One day has 24 hours. The hour hand goes round two times a day, first from midnight to noon (a.m.), then from noon to midnight (p.m.). On the 24-hour clock we do not begin again after noon. We count on: 13, 14, 15 up to 24. Draw Figure 1. The 24 is midnight. There the next day begins, and the clock shows 00:00.\nStep 2: The rules. We write four digits, for example 08:15.\nMorning: keep the time and put a 0 before one digit. 7:05 a.m. = 07:05\nAfternoon and evening: add 12 to the hours. 3:20 p.m. = 15:20, 8:00 p.m. = 20:00\nTwo special times: noon, 12:00 p.m., is 12:00; midnight at the beginning of a day, 12:00 a.m., is 00:00. So 12:30 p.m. = 12:30 and 12:30 a.m. = 00:30.\nBack: take away 12 if the hours are more than 12. 18:45 = 6:45 p.m.\nStep 3: Mr Yakubu's bus leaves at 20:00. Now nobody can be wrong. Pupils change 9:40 p.m. (21:40), 5:15 a.m. (05:15), 14:05 (2:05 p.m.) and 23:59 (11:59 p.m.).\nStep 4: A timetable. Draw Figure 2. Ask, \"When does Bus B leave Ibadan? Which bus is the first to reach Lokoja?\" How long does Bus A need from Ibadan to Lokoja? From 07:30 to 14:15.\n07:30 to 14:30 is 7 hours. 14:15 is 15 minutes less. So it is 6 hours 45 minutes.\nAnother way: 07:30 to 08:00 is 30 min, 08:00 to 14:00 is 6 h, 14:00 to 14:15 is 15 min. Together 6 h 45 min.\nTell the class that the timetable is made up for this lesson.\nStep 5: Over midnight. A guard begins work at 21:30 and stops at 05:00. How long does he work? To midnight 2 h 30 min, after midnight 5 h. Together 7 h 30 min. In pairs, pupils write their own school day with 24-hour times and find how long they are in school.\nBoard summary:\nA day has 24 hours. The 24-hour clock counts from 00:00 (midnight) to 23:59.\na.m.: keep the hours. 7:05 a.m. = 07:05\np.m.: add 12 to the hours. 3:20 p.m. = 15:20\n12:30 p.m. = 12:30 and 12:30 a.m. = 00:30\nBack to p.m.: take away 12. 18:45 = 6:45 p.m.\nHow long? Go in steps to full hours.\n07:30 to 08:00 is 30 min\n08:00 to 14:00 is 6 h\n14:00 to 14:15 is 15 min\nTogether 6 h 45 min\nOver midnight: 21:30 to 00:00 is 2 h 30 min, 00:00 to 05:00 is 5 h, together 7 h 30 min",
+   "evaluation": "1. Write 4:10 p.m. in the 24-hour clock.\n2. Write 6:25 a.m. in the 24-hour clock.\n3. Write 22:50 with a.m. or p.m.\n4. A film begins at 16:40 and ends at 18:25. How long does it last?\n5. Use Figure 2. How long does Bus B need from Ibadan to Lokoja?\n6. A night bus leaves at 22:15 and arrives at 06:00. How long is the journey?\nAnswers:\n1. 16:10\n2. 06:25\n3. 10:50 p.m.\n4. 1 h 45 min\n5. From 09:00 to 15:30 is 6 h 30 min\n6. 1 h 45 min + 6 h = 7 h 45 min",
+   "conclusion": "Call times in the 24-hour clock. Pupils act what they do then: 06:00 (wash or pray), 08:00 (go to class), 13:30 (eat), 22:00 (sleep). Ask what time it is now in the 24-hour clock.",
+   "assignment": "1. Change to the 24-hour clock: 1:35 p.m.; 11:20 a.m.; 7:45 p.m.\n2. Change to a.m. or p.m.: 17:10; 03:30; 00:15.\n3. Lessons begin at 08:10 and end at 13:45. How long is that?\n4. A cook puts beans on the fire at 11:50. They need 1 h 35 min. When are they ready?\nAnswers:\n1. 13:35; 11:20; 19:45\n2. 5:10 p.m.; 3:30 a.m.; 12:15 a.m.\n3. 5 h 35 min\n4. 13:25",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Hours of the 24-hour clock",
+     "alt": "A dial with the hours 1 to 12 inside and the hours 13 to 24 outside. 13 stands beside 1, 15 beside 3, 20 beside 8, 24 beside 12."
+    },
+    {
+     "n": 2,
+     "title": "Timetable of two buses",
+     "alt": "Table: Bus A leaves Ibadan at 07:30, is in Ife at 09:00, in Akure at 10:45 and arrives in Lokoja at 14:15. Bus B: 09:00, 10:25, 12:10 and 15:30."
+    }
+   ],
+   "same": "p5-maths-3-02"
+  },
+  {
+   "topic": "Time and speed",
+   "subtopic": "How far in one hour? Speed, distance and time",
+   "minutes": 40,
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. explain what a speed such as 30 km/h means\n2. find the speed from distance and time\n3. find the distance and the time when the speed is known\n4. work out how long a journey takes from two clock times",
+   "materials": "A path of 30 m marked in the yard, a watch that shows seconds, chalkboard.",
+   "previous_knowledge": "Pupils can read the 24-hour clock, find how long a journey lasts and multiply and divide decimals.",
+   "introduction": "Ask, \"Which is faster, a tortoise or a snail? A horse or a goat? A keke or a bicycle?\" Then make it hard: \"Bus A drove 90 km in 3 hours. Bus B drove 80 km in 2 hours. Bus A went further. Was it faster?\" Let pupils vote and keep the result on the board.",
+   "presentation": "Step 1: What speed is. To compare fairly we ask how far each one goes in the same time, for example in one hour.\nBus A: 90 km in 3 hours. In 1 hour 90 ÷ 3 = 30 km.\nBus B: 80 km in 2 hours. In 1 hour 80 ÷ 2 = 40 km.\nBus B was faster. We write 40 km/h and read \"forty kilometres per hour\". Per hour means in every hour.\nspeed = distance ÷ time\nA bus stops and starts, so this is its average speed for the whole way.\nStep 2: Find the speed. A car travels 135 km in 3 hours: 135 ÷ 3 = 45 km/h. A girl runs 30 m in 6 seconds: 30 ÷ 6 = 5 m in each second, 5 m/s. The unit tells what was divided by what.\nStep 3: Find the distance. Draw Figure 1. A keke goes 30 km/h. After 1 hour it has gone 30 km, after 2 hours 60 km. After half an hour it has gone only half of 30 km, 15 km. How far does it go in 2 1/2 hours?\ndistance = speed × time = 30 × 2.5 = 75 km\nA walker goes 5 km/h. In 1 1/2 hours: 5 × 1.5 = 7.5 km.\nStep 4: Find the time. A trader must travel 160 km. Her lorry goes 40 km/h. How many times does 40 fit into 160?\ntime = distance ÷ speed = 160 ÷ 40 = 4 hours\nStep 5: With the clock. A family leaves Bauchi at 07:15 and arrives after 150 km at 09:45. From 07:15 to 09:15 is 2 hours, to 09:45 another 30 minutes: 2 h 30 min = 2.5 h.\n150 ÷ 2.5 = 1,500 ÷ 25 = 60 km/h\nWarn pupils: 2 h 30 min is not 2.3 h, because an hour has 60 minutes and not 100.\nAnd for less than an hour: a boat goes 12 km in 15 minutes. An hour has four times 15 minutes. 4 × 12 = 48 km/h.\nStep 6: Measure. In the yard two pupils walk 30 m, two run it. Others count the seconds. The class works out metres per second. (30 m in 25 s is 1.2 m/s.) Nobody runs against a wall. Say why speed matters on the road: a fast car needs a much longer way to stop, so drivers keep to the speed limit.\nBoard summary:\nSpeed tells how far something goes in one hour (km/h) or one second (m/s).\nspeed = distance ÷ time: 90 km in 3 h, 90 ÷ 3 = 30 km/h\ndistance = speed × time: 30 km/h for 2.5 h, 30 × 2.5 = 75 km\ntime = distance ÷ speed: 160 km at 40 km/h, 160 ÷ 40 = 4 h\n30 minutes = 0.5 h; 15 minutes = 0.25 h\n2 h 30 min = 2.5 h, not 2.3 h\n07:15 to 09:45 is 2 h 30 min\n150 km in 2.5 h: 150 ÷ 2.5 = 60 km/h",
+   "evaluation": "1. What does 50 km/h mean?\n2. A lorry goes 220 km in 4 hours. Find its speed.\n3. A cyclist goes 14 km/h for 3 hours. How far does he go?\n4. How long does a canoe need for 24 km at 6 km/h?\n5. A taxi leaves at 10:20 and arrives at 11:50 after 75 km. Find its speed.\n6. A horse runs 200 m in 16 s. Find its speed in m/s.\nAnswers:\n1. In one hour it goes 50 km\n2. 55 km/h\n3. 42 km\n4. 4 hours\n5. 1 h 30 min = 1.5 h; 75 ÷ 1.5 = 50 km/h\n6. 12.5 m/s",
+   "conclusion": "Go back to the vote: which bus was faster, and why? Then cover one word in \"speed = distance ÷ time\" and let pupils say how to find the others: 60 km/h and 2 h (120 km), 100 km at 50 km/h (2 h).",
+   "assignment": "1. A train goes 280 km in 4 hours. Find its speed.\n2. A motorcycle goes 36 km/h. How far does it go in 30 minutes, and how far in 2 1/2 hours?\n3. A bus leaves Jos at 13:40 and arrives at 17:10. It goes 60 km/h. How far is it?\n4. Which is faster: 100 m in 20 s or 60 m in 15 s?\nAnswers:\n1. 70 km/h\n2. 18 km; 90 km\n3. 3 h 30 min = 3.5 h; 60 × 3.5 = 210 km\n4. 100 m in 20 s: 5 m/s; the other is 4 m/s",
+   "id": "p5-maths-2025-3-09",
+   "term": 3,
+   "week": 9,
+   "covers": [
+    "Time and speed"
+   ],
+   "figures": [
+    {
+     "n": 1,
+     "title": "Two and a half hours at 30 km/h",
+     "alt": "A line with time above and distance below: half an hour 15 km, 1 hour 30 km, one and a half hours 45 km, 2 hours 60 km, two and a half hours 75 km."
+    }
+   ]
+  },
+  {
+   "id": "p5-maths-2025-3-10",
+   "term": 3,
+   "week": 10,
+   "topic": "Temperature",
+   "subtopic": "Degrees Celsius; reading a thermometer and a temperature graph",
+   "minutes": 40,
+   "covers": [
+    "Temperature"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. explain what temperature is and name its unit\n2. read a thermometer\n3. compare temperatures and find differences, also from a line graph",
+   "materials": "A wall thermometer if there is one, a thermometer drawn on cardboard with a red ribbon that can move, three bowls: cool water, lukewarm water and a mixture of both.",
+   "previous_knowledge": "Pupils can read scales and number lines and can subtract.",
+   "introduction": "Place three bowls on the table: cool water, lukewarm water (never hot) and in the middle a mixture of both. A pupil puts one hand into the cool and the other into the lukewarm water for half a minute, then both into the middle bowl. \"What do you feel?\" One hand says warm, the other says cool, in the same water! Say, \"Our skin can deceive us. We need an instrument.\"",
+   "presentation": "Step 1: Temperature tells how hot or cold something is. We measure it with a thermometer. The unit is the degree Celsius, °C. We read 28 °C as \"twenty-eight degrees Celsius\".\nStep 2: Temperatures to remember.\n0 °C: water freezes and becomes ice\nabout 37 °C: the body of a healthy person\n100 °C: water boils (at the level of the sea)\nAsk what the temperature in the classroom may be. On most days in Nigeria it is between 25 °C and 35 °C. In harmattan nights it can be much cooler, above all in the north and on the Jos Plateau.\nStep 3: Read the thermometer. Draw Figure 1. The long lines show 0, 10, 20 and so on. Between 30 and 40 there are ten small spaces, so one space is 1 °C. The liquid stands 4 spaces above 30: 34 °C. Look straight at the top of the liquid, not from above or below. Move the ribbon on the cardboard and let pupils read 19 °C, 27 °C and 41 °C.\nSafety: a real thermometer is thin glass. We do not shake it, bite it or put it into boiling water. If it breaks, pupils step back, touch nothing and tell the teacher.\nStep 4: Difference. In the morning it is 22 °C, at 2 o'clock 34 °C. 34 − 22 = 12. It is 12 °C warmer. In the evening it falls by 7 °C: 34 − 7 = 27 °C.\nStep 5: A temperature graph. Draw Figure 2. The line shows one day in a town. Ask, \"When was it hottest?\" (at 3 p.m., 35 °C) \"When was it coolest?\" (at 6 a.m., 23 °C) \"What was the difference?\" 35 − 23 = 12 °C. \"What does the line do after 3 p.m.?\" It goes down. A line that goes up means it becomes warmer. If the school has a thermometer, groups measure at the same hours tomorrow and draw their own graph.\nBoard summary:\nTemperature tells how hot or cold something is.\nInstrument: thermometer\nUnit: degree Celsius (°C)\n0 °C: water freezes\nabout 37 °C: a healthy body\n100 °C: water boils\nTo read: look straight at the top of the liquid and find the value of one small space.\nDifference: subtract the lower from the higher temperature.\n34 °C − 22 °C = 12 °C\nOn a temperature graph the line goes up when it gets warmer and down when it gets cooler.",
+   "evaluation": "1. Which instrument measures temperature?\n2. At what temperature does water freeze?\n3. The liquid stands 6 small spaces of 1 °C above 20 °C. What is the temperature?\n4. It is 24 °C at 7 a.m. and 33 °C at noon. By how many degrees has it risen?\n5. Use Figure 2. What was the temperature at 12 noon?\n6. Arrange from the coolest to the hottest: 37 °C, 9 °C, 100 °C, 28 °C.\nAnswers:\n1. A thermometer\n2. 0 °C\n3. 26 °C\n4. 9 °C\n5. 32 °C\n6. 9 °C, 28 °C, 37 °C, 100 °C",
+   "conclusion": "Ask, \"Why is a hand on the forehead not enough to tell whether somebody has a fever?\" Our skin can only compare. A clinic uses a thermometer. If somebody feels hot and sick, we tell a grown-up.",
+   "assignment": "1. Draw a thermometer from 0 °C to 50 °C and mark 18 °C and 43 °C.\n2. The temperature is 31 °C and falls by 8 °C in the night. What is it then?\n3. Draw a line graph: 6 a.m. 20 °C, 9 a.m. 25 °C, 12 noon 31 °C, 3 p.m. 33 °C, 6 p.m. 28 °C.\n4. Find the difference between the highest and the lowest temperature in question 3.\nAnswers:\n1. Check that one small space is 1 °C or 2 °C and the marks are right\n2. 23 °C\n3. The line rises until 3 p.m. and then falls\n4. 33 − 20 = 13 °C",
+   "figures": [
+    {
+     "n": 1,
+     "title": "A thermometer that shows 34 °C",
+     "alt": "A thermometer from 0 to 50 °C with a mark for every degree. The liquid stands 4 small spaces above 30."
+    },
+    {
+     "n": 2,
+     "title": "Temperature of one day",
+     "alt": "A line graph: 23 °C at 6 a.m., 28 at 9 a.m., 32 at 12 noon, 35 at 3 p.m., 31 at 6 p.m. and 27 at 9 p.m."
+    }
+   ],
+   "same": "p5-maths-3-03",
+   "care": "Read this first: Test the lukewarm water with your own elbow; it must never be hot. If a glass thermometer breaks, move the pupils away and let nobody touch the glass or the liquid."
+  },
+  {
+   "id": "p5-maths-2025-3-11",
+   "term": 3,
+   "week": 11,
+   "topic": "Structure of the earth",
+   "subtopic": "The earth as a ball; its lines, its layers and the volume of a ball",
+   "minutes": 40,
+   "covers": [
+    "Structure of the earth"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. describe the shape of the earth and tell a sphere from a circle\n2. name the poles, the axis, the equator and the two hemispheres on a globe\n3. name the layers of the earth and calculate with its measures\n4. find the volume of a ball with a formula",
+   "materials": "A globe, or a ball or round fruit such as an orange, a marker or string, a boiled egg or an avocado cut in half, chalkboard.",
+   "previous_knowledge": "Pupils know the sphere as a solid, the parts of a circle and the volume of a cuboid.",
+   "introduction": "Hold up a coin and a ball. \"Both are called round. What is the difference?\" (The coin is flat like a circle, the ball is round on all sides.) Then ask, \"If you walk and walk in one direction and cross the seas by ship, will you fall off the edge of the earth?\" Let pupils say what they think.",
+   "presentation": "Step 1: Shape. The earth is not flat like a plate. It has nearly the shape of a sphere, a ball, and is only a little flattened at the top and the bottom. We know it from pictures taken from space. Also, when a ship sails away, its lower part disappears first and its top last. On a ball there is no edge from which one could fall.\nStep 2: Mark the ball. Pupils draw on the ball or orange while you draw Figure 1.\nNorth Pole and South Pole: the two ends of the axis\nAxis: the line through the middle round which the earth turns\nEquator: the circle round the middle, equally far from both poles\nNorthern hemisphere and southern hemisphere: the two halves. Hemisphere means half of a sphere.\nAsk, \"Where is Nigeria?\" North of the equator, not far from it.\nStep 3: Inside the earth. Cut the egg or show the avocado. Draw Figure 2.\nCrust: the thin hard outside on which we live, like the shell\nMantle: the thick layer of very hot rock, like the white of the egg\nCore: the hottest part in the middle, like the yolk. It has an outer and an inner part.\nSay that the comparison is only a picture; nobody has ever been so deep.\nStep 4: Calculate with the earth. The distance from the centre to the surface, the radius, is about 6,400 km. How long is the diameter?\n2 × 6,400 = 12,800 km\nThe way round the equator is about 40,000 km. A car that drives 800 km every day would need 40,000 ÷ 800 = 50 days, if there were a road over the sea.\nWater covers about 7/10 of the surface. Land: 1 − 7/10 = 3/10, or 30%.\nStep 5: The volume of a ball. How much space does a ball take up? Draw Figure 3. Put a ball into a tin that is exactly as wide and as high as the ball. The ball takes up 2/3 of the space, and 1/3 stays empty. From this comes a formula with the radius r and π, which we use without proof:\nV = 4/3 × π × r × r × r\nA big ball has a radius of 21 cm. Use 22/7.\nV = 4/3 × 22/7 × 21 × 21 × 21\nCancel: 21 ÷ 3 = 7 and 21 ÷ 7 = 3.\nV = 4 × 22 × 7 × 3 × 21 = 38,808 cm³\nThat is nearly 39 litres. The earth is a ball too, so the same formula tells its volume; with r = 6,400 km the number is so big that we leave it to a calculator.\nBoard summary:\nThe earth has nearly the shape of a sphere.\nA circle is flat. A sphere is a solid, round on all sides.\nNorth Pole and South Pole: the ends of the axis\nAxis: the line round which the earth turns\nEquator: the circle round the middle of the earth\nHemisphere: half of a sphere. Nigeria lies in the northern hemisphere.\nLayers from outside to inside: crust, mantle, core\nRadius of the earth: about 6,400 km\nDiameter: 2 × 6,400 = 12,800 km (about)\nRound the equator: about 40,000 km\nWater covers about 7/10 of the surface, land about 3/10.\nVolume of a ball: V = 4/3 × π × r × r × r\nr = 21 cm: V = 4/3 × 22/7 × 21 × 21 × 21 = 38,808 cm³",
+   "evaluation": "1. Which solid has nearly the shape of the earth?\n2. State one difference between a circle and a sphere.\n3. What is the equator?\n4. In which hemisphere does Nigeria lie?\n5. Name the three main layers of the earth from outside to inside.\n6. A ship sails 500 km a day. How many days does it need for 40,000 km?\n7. Find the volume of a ball with a radius of 6 cm. Use 3.14.\nAnswers:\n1. The sphere\n2. A circle is flat; a sphere is a solid that is round on all sides\n3. The circle round the middle of the earth, equally far from both poles\n4. In the northern hemisphere\n5. Crust, mantle, core\n6. 40,000 ÷ 500 = 80 days\n7. 4/3 × 3.14 × 6 × 6 × 6 = 4 × 3.14 × 72 = 904.32 cm³",
+   "conclusion": "Turn the globe or ball slowly round its axis and let pupils call the names of the parts you touch. If a boiled egg was cut, wash hands and do not eat what many have touched.",
+   "assignment": "1. Draw the earth with the axis, the two poles and the equator and write the names.\n2. Name two solids and two plane shapes.\n3. A ball has a radius of 11 cm. Find its diameter. Then find the volume of a smaller ball with a radius of 3 cm. Use 3.14.\n4. An aeroplane flies 900 km in one hour. How far does it fly in 5 hours? How many kilometres are then left of 12,800 km?\nAnswers:\n1. Check that the equator lies in the middle between the poles\n2. For example sphere and cube; circle and square\n3. 22 cm; 4/3 × 3.14 × 3 × 3 × 3 = 4 × 3.14 × 9 = 113.04 cm³\n4. 4,500 km; 8,300 km",
+   "figures": [
+    {
+     "n": 1,
+     "title": "The earth as a sphere",
+     "alt": "A ball with a line, the axis, through the North Pole and the South Pole. The equator runs round the middle and divides the ball into the northern and the southern hemisphere."
+    },
+    {
+     "n": 2,
+     "title": "The layers of the earth",
+     "alt": "A cut through the earth. From outside to inside: the thin crust, the thick mantle, the outer core and the inner core. The crust is drawn thicker than it is."
+    },
+    {
+     "n": 3,
+     "title": "A ball in a tin",
+     "alt": "A ball with radius r stands in a tin that is as wide and as high as the ball, 2 times r. The ball takes up two thirds of the space."
+    }
+   ],
+   "from": "p5-maths-3-07"
+  }
+ ]
+}
