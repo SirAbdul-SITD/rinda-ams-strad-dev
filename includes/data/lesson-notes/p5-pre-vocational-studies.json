@@ -1,0 +1,890 @@
+{
+ "level": "Primary 5",
+ "subject": "Pre-vocational Studies",
+ "names": [
+  "Pre-vocational Studies",
+  "Prevocational Studies",
+  "Pre-Vocational Studies",
+  "Pre Vocational Studies"
+ ],
+ "notes": [
+  {
+   "id": "p5-pre-vocational-studies-1-01",
+   "term": 1,
+   "week": 1,
+   "topic": "Growing of Crops",
+   "subtopic": "Types of crops and the road from seed to sale",
+   "minutes": 40,
+   "covers": [],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. group crops by the part or product we use\n2. give two examples of each type of crop\n3. put the main steps of growing a crop in order\n4. choose a suitable crop for a purpose",
+   "materials": "Figures 1 and 2, clean samples or drawings: maize, beans, groundnut, yam, okra, orange, cotton, cocoa pod, palm fruit; slips of paper.",
+   "previous_knowledge": "Pupils know from Primary 4 that crop production is one branch of agriculture.",
+   "introduction": "Play \"Neighbours\". Lay three samples on the table: maize, rice, beans. Ask, \"Which one is not a close relative of the others?\" (Beans; maize and rice are grains of grasses.) Then lay down yam, cassava, okra. (Okra; the others grow under the ground.) Say, \"Farmers also sort crops into families. Today we meet eight of them.\"",
+   "presentation": "Step 1: Why we sort crops. A trader puts goods of one kind on one shelf. In the same way we sort crops by what we use. This helps us to plan: crops of one type often need similar care, similar stores and the same machines.\n\nStep 2: Eight types. Draw Figure 1 on the board. Read each row and let pupils add an example of their area.\nCereals are grains of grasses: maize, rice, guinea corn, millet.\nLegumes have seeds in pods: cowpea, groundnut, soya bean.\nRoots and tubers grow under the ground: cassava, yam, sweet potato.\nVegetables are leaves or soft fruits that we eat in soup and sauce: okra, tomato, ugu.\nFruits are mostly eaten raw: orange, mango, pawpaw.\nFibre crops give thread: cotton, kenaf.\nBeverage crops give drinks: cocoa, coffee, tea.\nOil crops give oil: oil palm, sesame. Groundnut and soya bean give oil as well, so one crop can stand in two groups.\n\nStep 3: Quick sorting. Each group draws six slips with names of crops and lays them under the right heading. If a group puts groundnut under legumes and another under oil crops, both explain. Both are right.\n\nStep 4: Three parts of the work. Draw Figure 2. The road of every crop has three stretches. Before planting we choose the place, clear it, prepare the soil and choose good seed. Then we plant. After planting come mulching, thinning, weeding, staking, feeding and protecting, until the crop is ripe and we harvest. After the harvest we process, preserve, store and sell. Ask, \"In which stretch does a farmer in Bida spend most days?\" (After planting, for this lasts for months.)\n\nStep 5: Which crop for whom? Read three wishes. \"I want to sell something within one term.\" (Leafy vegetables, okra.) \"I want food that can be kept for many months.\" (Maize, beans, rice, dry and well stored.) \"I want trees that give for many years.\" (Orange, oil palm, cocoa.) Pupils give a reason for each answer.\n\nBoard summary:\nTypes of crops\n1. Cereals: maize, rice, millet\n2. Legumes: cowpea, groundnut\n3. Roots and tubers: cassava, yam\n4. Vegetables: okra, tomato, ugu\n5. Fruits: orange, mango\n6. Fibre crops: cotton, kenaf\n7. Beverage crops: cocoa, coffee\n8. Oil crops: oil palm, sesame\nSome crops stand in two groups, for example groundnut.\nThe road of a crop\nBefore planting: choose the place, clear, prepare the soil, choose seed\nPlanting\nAfter planting: mulch, thin, weed, stake, feed, protect, harvest\nAfter the harvest: process, preserve, store, sell",
+   "evaluation": "1. What are cereals? Give two examples.\n2. To which group does cassava belong?\n3. Name one fibre crop and one beverage crop.\n4. Why can groundnut stand in two groups?\n5. Name three kinds of work after planting.\n6. What are the four kinds of work after the harvest?\nAnswers:\n1. Grains of grasses; any two: maize, rice, guinea corn, millet\n2. Roots and tubers\n3. Cotton or kenaf; cocoa, coffee or tea\n4. It is a legume, and it gives oil\n5. Any three: mulching, thinning, weeding, staking, feeding, protecting, harvesting\n6. Processing, preserving, storing, selling",
+   "conclusion": "Put the samples back into the bag. For each one a pupil says the type of crop and the next pupil says one thing that is made from it. When the bag is full, the class names the eight types once more.",
+   "assignment": "1. Make a table with the eight types and two examples in each. Try to find one example that is not on the board.\n2. Put in order: store, plant, clear the land, weed, harvest, choose seed.\n3. Which crop would you grow for a birthday drink, for a rope and for frying oil?\nAnswers:\n1. As on the board; new examples: wheat, soya bean, cocoyam, garden egg, guava, tea, coconut\n2. Clear the land, choose seed, plant, weed, harvest, store\n3. For example: cocoa or orange; kenaf; oil palm or groundnut",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Eight types of crops",
+     "alt": "A table with eight types of crops, what we use of them, and examples: cereals, legumes, roots and tubers, vegetables, fruits, fibre crops, beverage crops and oil crops."
+    },
+    {
+     "n": 2,
+     "title": "Three stretches of the road",
+     "alt": "Three boxes from left to right. Before planting: choose the place, clear, prepare the soil, choose seed. An arrow marks planting. After planting: mulch, thin, weed, stake, feed, protect, harvest. After the harvest: process, preserve, store, sell."
+    }
+   ]
+  },
+  {
+   "id": "p5-pre-vocational-studies-1-02",
+   "term": 1,
+   "week": 2,
+   "topic": "Growing of Crops",
+   "subtopic": "Okra from seed to pod",
+   "minutes": 40,
+   "covers": [],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. plant okra seeds at the right depth and distance\n2. name seven activities after planting\n3. say why each activity helps the crop\n4. calculate how many seeds a bed needs",
+   "materials": "Figures 1 and 2, okra seeds (not treated with chemicals), a prepared bed or large sacks with soil, a string with knots, a ruler, watering can, labels, soap.",
+   "previous_knowledge": "Pupils know the types of crops and the three stretches of the work.",
+   "introduction": "Write on the board a diary from a farm near Gboko: \"Day 1: planted. Day 5: small green loops. Day 20: too many, too close. Day 40: yellow flower, open for one day only. Day 60: first basket.\" Ask, \"Which crop has written this diary?\" Give the hints soup, slippery, green finger. (Okra.)",
+   "presentation": "Step 1: Get ready. Okra loves sun and warm loose soil. We leave the seeds in clean water overnight, so that they come up faster. The bed is dug and has old compost in it. The distances in our plan: 60 cm from row to row, 30 cm from plant to plant, two seeds in each hole.\n\nStep 2: How many seeds? A row is 3 m long. \"How many centimetres is that?\" 300 cm. 300 ÷ 30 = 10 spaces. The first hole stands at the beginning, so 10 + 1 = 11 holes. 11 × 2 = 22 seeds. Our bed has 2 rows: 22 × 2 = 44 seeds.\n\nStep 3: Plant. Stretch the string. At each knot pupils press a hole about 2 cm deep, as deep as the first joint of a small finger. They drop in two seeds, close the hole, press lightly and water softly. A label shows crop, date and group. All wash their hands. Seeds from a shop are sometimes coloured with poison against insects. Such seeds are only for an adult with gloves, and nobody eats seeds of the lesson.\n\nStep 4: Seven helps after planting. Draw Figure 1 on the board. Pupils read the work and find the reason.\nThinning: take out the weaker plant, so that the other one has room.\nWeeding: weeds steal water, light and plant food.\nMulching: dry grass keeps the soil damp.\nFeeding: compost or a little fertilizer makes strong plants; an adult gives the fertilizer.\nStaking: a stick holds a tall plant in the wind.\nProtecting: we look for pests every few days and pick them off with a stick or glove. Poison sprays are only for trained adults.\nHarvesting: we cut young soft pods every two days, because old pods are hard.\n\nStep 5: Read the calendar. Draw Figure 2. It shows the weeks of an okra bed. Ask, \"In which week do we thin?\" (Week 3.) \"When does the harvest begin?\" (Week 8.) \"How many weeks does the harvest last in our plan?\" (Weeks 8 to 12, that is 5 weeks.) The exact time depends on the kind of okra and the weather. A duty list says who waters and weeds in each week.\n\nBoard summary:\nGrowing okra\nPlace: sunny, loose soil with compost\nRows 60 cm apart, plants 30 cm apart, 2 seeds in each hole, 2 cm deep\nRow of 3 m: 300 ÷ 30 = 10 spaces, 11 holes, 11 × 2 = 22 seeds\nAfter planting:\n1. thinning: room for the stronger plant\n2. weeding: no thieves of water, light and food\n3. mulching: damp soil\n4. feeding: strong plants\n5. staking: support in the wind\n6. protecting: look for pests\n7. harvesting: young pods every two days\nFirst pods after about 2 months",
+   "evaluation": "1. How deep do we plant okra seeds?\n2. What is thinning?\n3. Why do we harvest okra every two days?\n4. Name two activities after planting that protect or support the plant.\n5. A row is 6 m long and the plants stand 30 cm apart. How many holes?\n6. How many seeds does this row of 21 holes need with 2 seeds in each hole?\nAnswers:\n1. About 2 cm\n2. Taking out the weaker plant, so that the other one has room\n3. Old pods become hard; young pods are soft\n4. For example: staking and looking for pests\n5. 600 ÷ 30 = 20 spaces, 20 + 1 = 21 holes\n6. 21 × 2 = 42 seeds",
+   "conclusion": "Go back to the diary from Gboko. Pupils say for each day what the farmer did or should have done, for example on day 20: thinning. Then the class signs the duty list.",
+   "assignment": "1. Begin an okra diary. Write the date and two sentences about our bed once a week.\n2. A row is 4.5 m long with holes every 30 cm. Work out the holes and the seeds (2 in each hole).\n3. Match: stake, mulch, thin with \"damp soil\", \"support\", \"room\".\nAnswers:\n1. Pupils' own work\n2. 450 ÷ 30 = 15 spaces, 16 holes, 32 seeds\n3. Stake: support; mulch: damp soil; thin: room",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Seven helps for the okra bed",
+     "alt": "Seven small pictures: thin, weed, mulch, feed, stake, protect and harvest. They show a weak plant crossed out, a weed pulled up, dry grass on the soil, compost, a stick, a look for insects, and two pods."
+    },
+    {
+     "n": 2,
+     "title": "Calendar of an okra bed (example)",
+     "alt": "A calendar of 12 weeks. Plant in week 1, thin in week 3, weed in weeks 3 and 6, mulch and feed in week 4, stake in week 6, protect from week 2 to 12, harvest from week 8 to 12."
+    }
+   ],
+   "care": "Read this first: Buy seed without chemicals: coloured seed may carry poison. You alone give fertilizer. Check the bed for snakes and glass. Okra hairs can itch: wear gloves. Hands are washed with soap."
+  },
+  {
+   "id": "p5-pre-vocational-studies-1-03",
+   "term": 1,
+   "week": 3,
+   "topic": "Growing of Crops",
+   "subtopic": "After the harvest: process, preserve, store, sell",
+   "minutes": 40,
+   "covers": [],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. explain the four kinds of work after the harvest\n2. dry sliced okra in a clean way\n3. work out how much a crop loses in weight\n4. say which crops need which store",
+   "materials": "Figures 1 and 2, fresh okra washed and sliced by the teacher, two clean trays or a clean mat, thin cloth or net, a kitchen balance if there is one, clean jars, soap and water.",
+   "previous_knowledge": "Pupils have planted okra and know the seven helps after planting.",
+   "introduction": "Tell the class: \"In September Mama Terna sold ten okra pods for a small coin, for everybody had okra. In February nobody had any, and her small jar was worth more than a full basket in September. What was in the jar?\" (Dry sliced okra.) \"She did not have more okra than others. She had more patience.\"",
+   "presentation": "Step 1: Four words. Explain them with the example of tomatoes. Processing changes a crop into another form: tomatoes become paste. Preservation stops food from spoiling: the paste is boiled and closed in clean jars by an adult. Storage keeps it in a safe place. Marketing brings it to the buyer. Say, \"Without this work a large part of a harvest can rot before anybody eats it.\"\n\nStep 2: Why drying works. Germs and mould need water, just as we do. When we take the water away, they cannot grow. Fresh okra is mostly water. This is why it is so light when it is dry.\n\nStep 3: Dry okra. Before the lesson you have washed and sliced the pods with a knife. Now pupils wash their hands with soap, dry them and spread the slices on the trays. No slice lies on another one. A thin cloth over the tray keeps flies and dust away. The tray stands on a table in sun and wind, not on the road or the ground. Draw Figure 1 on the board and compare. In the evening the tray comes in. Each day two pupils turn the slices with a clean spoon until they break when they are bent. This takes some days.\n\nStep 4: How much is left? Draw Figure 2. A class in Katsina-Ala dried 2,000 g of fresh okra. After five days it weighed 200 g. \"How much water went into the air?\" 2,000 - 200 = 1,800 g. \"What fraction is left?\" 200 out of 2,000 is 1/10. Then a sum: \"How much fresh okra do we need for 500 g of dry okra?\" 500 × 10 = 5,000 g = 5 kg.\n\nStep 5: The right store. Pupils join crop and store. Grain and beans: dry, in tight containers or bags on boards. Yams: a shady barn with much air. Onions: hung up, dry and airy. Dry okra: a clean closed jar with name and date. Leafy vegetables: cool, for a short time only. If something smells bad or has mould, it is thrown away and not given to children or animals.\n\nBoard summary:\nAfter the harvest\nProcessing: the crop gets another form (tomato becomes paste)\nPreservation: food is kept from spoiling\nStorage: food is kept in a safe place\nMarketing: food comes to the buyer\nDrying takes the water away. Germs and mould cannot grow.\nDrying okra: wash hands, spread thinly, cover, sun and wind, turn, take in at night, store in a closed jar\nExample: 2,000 g fresh become 200 g dry. Water lost: 1,800 g\nOne tenth is left.\nStores: grain dry and tight; yams airy in a barn; onions hung up\nMouldy food is thrown away.",
+   "evaluation": "1. What does processing mean? Give an example.\n2. Why does dry okra not spoil quickly?\n3. Why do we cover the tray with thin cloth?\n4. 3,000 g of fresh okra become 300 g of dry okra. How much water was lost?\n5. How should yams be stored?\n6. What do we do with mouldy food?\nAnswers:\n1. Changing a crop into another form, for example tomatoes into paste\n2. Germs and mould have no water and cannot grow\n3. To keep flies and dust away\n4. 3,000 - 300 = 2,700 g\n5. In a shady barn with much air\n6. We throw it away and do not give it to children or animals",
+   "conclusion": "One pupil plays Mama Terna in February and holds up the jar. The class asks her five questions about how she made it. She answers with the words processing, preserving, storing and marketing.",
+   "assignment": "1. Write the steps of drying okra in the right order.\n2. One tenth of the fresh weight is left after drying. How much dry okra comes from 8 kg of fresh okra?\n3. Name three dried foods sold in a market.\nAnswers:\n1. Wash hands, spread thinly, cover, put in sun and wind, turn, take in at night, store in a closed jar\n2. 8,000 ÷ 10 = 800 g\n3. For example: dried pepper, dried fish, dried okra, beans, maize",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Drying okra in a clean way",
+     "alt": "A tray with slices of okra side by side stands on a table in sun and wind. A thin cloth is stretched over it."
+    },
+    {
+     "n": 2,
+     "title": "Fresh and dry okra",
+     "alt": "A long bar of 2,000 g for fresh okra: 1,800 g of it is water. A short bar of 200 g, one tenth, is left as dry okra."
+    }
+   ],
+   "care": "Read this first: Wash and slice the okra yourself. Nobody eats it raw from the tray. Throw it away if it is slimy, smells or has mould. Pupils with a cold or wounds on the hands do not touch it."
+  },
+  {
+   "id": "p5-pre-vocational-studies-1-04",
+   "term": 1,
+   "week": 4,
+   "topic": "Weeds, Pests and Diseases Control",
+   "subtopic": "Weeds: meaning, problems and a count in one square metre",
+   "minutes": 40,
+   "covers": [],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. say what a weed is\n2. name four problems that weeds cause\n3. recognise three common weeds by their marks\n4. count weeds in a square metre and compare two beds",
+   "materials": "Figures 1 and 2, a string with four pegs for one square metre, old newspaper, gloves or small sticks, a notebook for each group, soap.",
+   "previous_knowledge": "Pupils know that weeding is one of the seven helps after planting.",
+   "introduction": "Ask, \"A beautiful maize plant grows in the middle of a bed of groundnuts. Nobody planted it. Is it a friend or a thief?\" Let two pupils argue, one on each side. Then say, \"The answer depends on the place.\"",
+   "presentation": "Step 1: What a weed is. Write: \"A weed is a plant that grows where it is not wanted.\" So even the maize among the groundnuts can be a weed, and a weed can be useful in another place: some weeds feed goats or cover bare ground.\n\nStep 2: What weeds do to a farmer. Write four problems and let pupils explain them. They take water, light and plant food. They give a home to pests and diseases. They make the harvest smaller and mix their seeds with the grain. They cost much time and money, because somebody has to pull them out. Some have thorns, itching hairs or poisonous juice.\n\nStep 3: Three faces. Draw Figure 1 on the board. We know a weed by leaf, stem and flower. Spear grass has long narrow leaves with sharp tips that push up from white creeping stems under the ground. Goat weed is a soft hairy plant with small pale purple or white flower heads. Nut grass looks like grass, but its stem has three edges, and small tubers hang on its roots. Ask, \"Which two come back when you only cut off the top?\" (Spear grass and nut grass, because parts live under the ground.)\n\nStep 4: Count in one square metre. Go to two places: a weeded bed and an unweeded edge. Check first with a stick for snakes. Each group lays the string square of 1 m by 1 m. Pupils count the plants that nobody sowed and write the number. They do not touch plants with thorns or milky juice.\n\nStep 5: Compare. Draw Figure 2 with the numbers of a class in Oyo: bed A, weeded, had 6 weeds; edge B, not weeded, had 54. \"How many more?\" 54 - 6 = 48. \"How many times as many?\" 54 ÷ 6 = 9 times. \"The whole edge has 10 square metres. About how many weeds stand there?\" 54 × 10 = 540. Groups work out the same with their numbers. Then the ways to fight weeds are collected: pull or hoe them early, before they have seeds; cover the soil with mulch; plant cover crops. Chemicals that kill weeds, called herbicides, are only for trained adults. All wash hands with soap.\n\nBoard summary:\nA weed is a plant that grows where it is not wanted.\nProblems of weeds:\n1. They take water, light and plant food.\n2. They house pests and diseases.\n3. They make the harvest smaller.\n4. They cost time and money.\nCommon weeds: spear grass, goat weed, nut grass\nSpear grass and nut grass come back from parts under the ground.\nOur count: weeded bed 6, unweeded edge 54 in one square metre. 54 ÷ 6 = 9 times as many\nControl: pull or hoe early, mulch, plant cover crops\nHerbicides are only for trained adults.",
+   "evaluation": "1. What is a weed?\n2. Name three problems that weeds cause.\n3. How can you recognise nut grass?\n4. Why should weeds be pulled before they have seeds?\n5. One square metre has 25 weeds. About how many are on 8 square metres?\n6. Who may use herbicides?\nAnswers:\n1. A plant that grows where it is not wanted\n2. Any three: they take water, light and food; they house pests; the harvest is smaller; they cost time and money\n3. Its stem has three edges and small tubers hang on its roots\n4. Otherwise the seeds fall and many new weeds grow\n5. 25 × 8 = 200\n6. Only trained adults",
+   "conclusion": "Go back to the maize among the groundnuts. The class now gives its judgement with a reason. One pupil says in one sentence when this maize would be a friend.",
+   "assignment": "1. Draw one weed that grows near your home. Mark leaf, stem and flower. Ask an adult for its local name.\n2. Bed C has 7 weeds and bed D has 42 in one square metre. How many times as many has D?\n3. Write three sentences to a farmer who wants to begin weeding \"next month\".\nAnswers:\n1. Pupils' own work\n2. 42 ÷ 7 = 6 times as many\n3. For example: Weed early. Weeds take the food of your crop. Later they have seeds and are more.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Three common weeds",
+     "alt": "Spear grass with long narrow leaves and a creeping stem under the ground; goat weed with soft leaves and small round flower heads; nut grass with a three-edged stem and tubers on its roots."
+    },
+    {
+     "n": 2,
+     "title": "Weeds in one square metre",
+     "alt": "Two squares of 1 m by 1 m from above. In the weeded one stand 6 small weeds, in the one that was not weeded stand 54."
+    }
+   ],
+   "care": "Read this first: Look over the ground with a stick for snakes, glass and scorpions. Closed shoes are worn. Some weeds burn or itch, so pupils only count. Hands are washed with soap."
+  },
+  {
+   "id": "p5-pre-vocational-studies-1-05",
+   "term": 1,
+   "week": 5,
+   "topic": "Weeds, Pests and Diseases Control",
+   "subtopic": "Pests of crops: how they feed and what they damage",
+   "minutes": 40,
+   "covers": [],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. say what a pest is\n2. name four ways in which pests damage crops\n3. match pests with the damage they do\n4. choose a control that does not harm people",
+   "materials": "Figure 1, leaves with old bite marks in a closed clear bag, a straw, a biscuit, a cup of water, cards with names of pests.",
+   "previous_knowledge": "Pupils know weeds and the problems they cause.",
+   "introduction": "Take four \"tools\": your teeth, a straw, a finger and a hand. Bite a biscuit, suck water with the straw, bore a finger into a paper, and grab a whole heap of slips from the table. Say, \"Pests eat in these four ways. If you know the mouth, you find the thief.\"",
+   "presentation": "Step 1: What a pest is. Write: \"A pest is an animal that harms crops, stored food or farm animals.\" It can be as small as a beetle or as big as a monkey. In its natural home the same animal may be useful, so we protect the crop and do not hunt animals for fun.\n\nStep 2: Four ways to eat. Draw Figure 1 on the board.\nBiting and chewing: caterpillars, grasshoppers and locusts leave holes and torn edges.\nSucking: aphids and mealybugs put a thin mouth into the plant and drink its juice. Leaves curl and turn yellow.\nBoring: weevils and stem borers live inside grain, tubers or stems. We see small round holes and powder.\nCarrying away or breaking down: quelea birds pick whole ears of guinea corn, fruit bats take ripe mangoes, monkeys and rodents break cobs.\nTermites are small, but they cut roots and stems near the ground, so that the plant falls.\n\nStep 3: Read the clues. Pass the closed bag round. Pupils say which way of eating they see. Then read out clues. \"The leaves are curled and sticky.\" (Sucking.) \"There is powder under the maize bag.\" (Boring.) \"Half the leaf is gone at the edge.\" (Biting.) \"The top of the guinea corn is empty.\" (Birds.)\n\nStep 4: Count the loss. \"A field gives 40 bags of guinea corn when it is guarded. This year quelea birds ate one quarter. How many bags are lost, and how many are left?\" 40 ÷ 4 = 10 bags lost, 40 - 10 = 30 bags left. \"A bag costs 30,000 naira in our example. What is the loss?\" 10 × 30,000 = 300,000 naira. Pupils understand why farmers guard their fields from early morning.\n\nStep 5: Defend with a clear head. Collect ways without poison and put them in the order in which a wise farmer tries them: keep the field clean and plant at the same time as the neighbours; pick off eggs and caterpillars; use nets, scarecrows and noise; store dry grain in tight containers; keep cats and close holes against rats. Chemicals come last and are only for trained adults with protective wear. Children never touch them or play near a sprayed field, and sprayed crops are not eaten before the waiting time on the label is over.\n\nBoard summary:\nA pest is an animal that harms crops, stored food or farm animals.\nHow pests damage crops:\n1. Biting: caterpillar, grasshopper, locust; holes and torn edges\n2. Sucking: aphid, mealybug; curled yellow leaves\n3. Boring: weevil, stem borer; small holes and powder\n4. Carrying away: quelea bird, fruit bat, monkey, rodent\nTermites cut roots and stems near the ground.\nControl without poison: clean field, picking off, nets, scarecrow, dry tight stores\nChemicals come last, only for trained adults.\nExample: 1/4 of 40 bags = 10 bags lost",
+   "evaluation": "1. What is a pest?\n2. Which pests leave curled yellow leaves?\n3. What are the signs of a boring pest?\n4. Name three larger animals that can be pests.\n5. A field should give 24 bags. Pests destroy one third. How many bags are left?\n6. Name three ways to control pests without poison.\nAnswers:\n1. An animal that harms crops, stored food or farm animals\n2. Sucking pests such as aphids and mealybugs\n3. Small round holes and powder\n4. Any three: quelea birds, fruit bats, monkeys, rodents\n5. 24 ÷ 3 = 8 lost, 24 - 8 = 16 bags left\n6. Any three: clean field, picking off, nets, scarecrow, noise, tight stores",
+   "conclusion": "Pupils draw a card with a pest and show only its way of eating with teeth, straw, finger or hand. The class guesses the group and names a pest that fits.",
+   "assignment": "1. Make a table: way of eating, one pest, sign on the crop.\n2. Look at leaves of three plants and draw the damage you find. Do not touch insects with bare hands.\n3. A store has 60 kg of beans. Weevils spoil one fifth. How many kg are spoiled and how many are good?\nAnswers:\n1. As on the board\n2. Pupils' own observation\n3. 60 ÷ 5 = 12 kg spoiled, 60 - 12 = 48 kg good",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Four ways in which pests damage crops",
+     "alt": "Four pictures: a caterpillar on a leaf with holes; small sucking aphids on a curled yellow leaf; maize grains with round holes, a weevil and powder; a full and an empty ear of guinea corn with a bird."
+    }
+   ],
+   "care": "Read this first: Children touch no insects with bare hands and never a pesticide or its bottle. Keep the leaves in a closed bag. Ask about allergies before you use the biscuit."
+  },
+  {
+   "id": "p5-pre-vocational-studies-1-06",
+   "term": 1,
+   "week": 6,
+   "topic": "Weeds, Pests and Diseases Control",
+   "subtopic": "Crop diseases: four hidden causes and how to stop them",
+   "minutes": 40,
+   "covers": [],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. name four causes of crop diseases\n2. tell a sign of each cause\n3. explain how diseases travel\n4. plan five measures against crop diseases",
+   "materials": "Figures 1 and 2, a piece of paper with twenty small squares, a clean and a spotted leaf in a closed bag.",
+   "previous_knowledge": "Pupils know weeds and pests.",
+   "introduction": "Sixteen pupils stand in four rows as a field of cassava. One plant in the middle lets its head hang: it is sick. At each clap every sick plant touches the arm of one healthy neighbour lightly, and this one lets the head hang, too. Count after each clap: 1, 2, 4, 8, 16. \"How many claps did the disease need for the whole field?\" (Four.)",
+   "presentation": "Step 1: Pest or disease? A pest is an animal that we can usually see. A disease makes the whole plant or a part of it sick; the cause is mostly too small for our eyes. A disease changes colour, shape or growth.\n\nStep 2: Four causes. Draw Figure 1 on the board and explain each row.\nFungi are tiny threads without green colour. They make spots, rust and rot, for example black pod of cocoa and rust on maize.\nBacteria are living things of one cell. They make plants wilt or get wet, bad smelling rot, for example bacterial wilt of tomato.\nViruses are even smaller. They live only inside living cells. Leaves become yellow and green like a mosaic and crumple, for example cassava mosaic.\nNematodes are tiny worms in the soil. They enter the roots, and swellings like beads appear. The plant looks thirsty although the soil is wet.\n\nStep 3: How they travel. Ask, \"Who carries the sick powder in a real field?\" Collect: wind and splashing rain, insects such as the whitefly, dirty tools, sick cuttings and seeds, soil on shoes. Pupils remember the field of cassava and say where a gap in the row could have stopped the disease.\n\nStep 4: Five measures. Draw Figure 2, the shield of the field. Healthy seed, seedlings and cuttings. A field free of weeds. Sick plants pulled out early and buried or burnt by an adult, not laid on the compost. Clean tools. Another crop next year, so that the germs find no food. Some kinds of cassava and maize resist diseases; farm advisers know them.\n\nStep 5: Decide with numbers. On the paper with twenty squares each square is a plant. Colour 3 of them as sick. \"What fraction is sick?\" 3/20. \"What do you do today?\" (Take out the 3.) \"One week later there are 6 sick plants, because nobody acted. In another week the number doubles again. How many then?\" 6 × 2 = 12. \"Which fraction of the twenty is this?\" 12/20 = 3/5. Acting early saves the field. After the lesson the bag with the sick leaf is thrown away closed, and all wash their hands.\n\nBoard summary:\nA crop disease makes a plant sick. Most causes are too small to be seen.\nCauses and signs:\nFungi: spots, rust, rot (black pod of cocoa)\nBacteria: wilting, wet rot (bacterial wilt of tomato)\nViruses: yellow and green crumpled leaves (cassava mosaic)\nNematodes: swellings on the roots\nDiseases travel with wind, rain, insects, dirty tools, sick cuttings and soil.\nFive measures: healthy seed and cuttings, no weeds, sick plants out early, clean tools, another crop next year\n3 sick of 20 = 3/20. Act early, before it is 12/20.",
+   "evaluation": "1. Name the four causes of crop diseases.\n2. Which cause makes swellings on the roots?\n3. What does a leaf look like that has a mosaic virus?\n4. Name three ways in which a disease travels.\n5. Why should a sick plant not be put on the compost?\n6. 5 of 25 tomato plants are sick. Write the fraction in its lowest form.\nAnswers:\n1. Fungi, bacteria, viruses, nematodes\n2. Nematodes\n3. Yellow and green in patches, and crumpled\n4. Any three: wind, rain, insects, dirty tools, sick cuttings, soil\n5. The germs can live on and come back to the field\n6. 5/25 = 1/5",
+   "conclusion": "Play the field of cassava once more. Now a farmer walks through the rows after the first clap and leads the two sick plants out. Clap again: nobody bends. The class explains which of the five measures this was.",
+   "assignment": "1. Make a table with cause, sign and example.\n2. Two plants are sick on Monday. The number doubles each week. How many are sick after 3 weeks if nobody acts?\n3. Write a sign for the entrance of a farm with two rules against diseases.\nAnswers:\n1. As on the board\n2. 2, 4, 8, 16: 16 plants\n3. For example: Clean your tools. Do not bring sick cuttings.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Four causes of crop diseases",
+     "alt": "A table with small drawings. Fungi: spots, rust and rot, black pod of cocoa. Bacteria: wilting and wet rot, bacterial wilt of tomato. Viruses: yellow and green crumpled leaves, cassava mosaic. Nematodes: swellings on the roots, root knots of okra."
+    },
+    {
+     "n": 2,
+     "title": "The shield of the field",
+     "alt": "A shield with five measures: healthy seed and cuttings, no weeds, sick plants out early, clean tools, another crop next year."
+    }
+   ],
+   "care": "Read this first: Only light touches on the arm in the game; whoever does not want to be touched is the counter. Keep the sick leaf in a closed bag and throw it away closed."
+  },
+  {
+   "id": "p5-pre-vocational-studies-1-07",
+   "term": 1,
+   "week": 7,
+   "topic": "Pests, Parasites and Diseases of Farm Animals",
+   "subtopic": "Unwanted guests: pests and parasites of farm animals",
+   "minutes": 40,
+   "covers": [],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. tell pest, parasite and disease apart\n2. name parasites that live on and in an animal\n3. say what harm each one does\n4. name three ways to keep parasites away",
+   "materials": "Figures 1 and 2, cards with louse, tick, mite, worm, tsetse fly, housefly; a sponge, a red-coloured cup of water.",
+   "previous_knowledge": "Pupils know pests and diseases of crops.",
+   "introduction": "Dip a corner of the sponge into the red water. It drinks and swells. Say, \"One tick is such a sponge. It drinks blood until it is many times bigger.\" Then ask, \"Fifty ticks sit on one young goat. What can happen to it?\" (It becomes weak and thin.)",
+   "presentation": "Step 1: Three words. Write them side by side. A pest is an animal that harms or disturbs farm animals, such as a biting fly or a rat that steals feed. A parasite is a small living thing that lives on or in another animal and takes its food from it. A disease is a state in which the body does not work well. Parasites are pests, too, and they often bring diseases. The animal on which a parasite lives is called the host.\n\nStep 2: Outside guests. Draw Figure 1 on the board. Lice live in feathers and hair, bite and make the animal restless. Ticks hold on to the skin, often at the ears, under the tail and between the legs, and drink blood. Mites are so small that we hardly see them; they dig into the skin and cause mange, which itches badly. Tsetse flies live in bushy places near water. They bite and can bring a disease of cattle and other animals that makes them weak and thin. Houseflies carry germs on their feet from dung to feed.\n\nStep 3: Inside guests. Worms live in the gut. They eat what the animal has eaten. Draw Figure 2 and follow the ring: worm in the gut, eggs in the dung, young worms on wet grass, the goat eats the grass. Ask, \"Where can the farmer break the ring?\" (Remove dung, do not let animals graze on the same wet place all the time, medicine from the vet.)\n\nStep 4: Look for them. Pupils say what a keeper checks once a week: ears, tail, legs, feathers under the wings, the dung. A child who helps looks and tells an adult. He or she does not pull off ticks with bare hands, because germs can enter small wounds.\n\nStep 5: Keep them out. Groups write three measures on a poster: a clean dry house with fresh litter; dung taken away often and kept covered; new animals kept apart for about 30 days; enough good feed; bush cut near the pen; medicine against ticks and worms given by the vet or a trained adult. Say, \"We never pour fuel, battery water or insect spray on an animal. It burns, poisons and hurts it.\"\n\nBoard summary:\nPest: an animal that harms or disturbs farm animals\nParasite: a small living thing that lives on or in another animal and takes food from it\nDisease: the body does not work well.\nHost: the animal on which a parasite lives\nOn the body: lice, ticks, mites\nIn the body: worms\nFlies: the tsetse fly bites and can bring a disease; the housefly carries germs.\nHarm: loss of blood, itching, weakness, loss of weight, diseases\nKeep out: clean dry house, dung away, new animals apart, good feed, vet's medicine\nDo not pull ticks with bare hands.",
+   "evaluation": "1. What is a parasite?\n2. What is a host?\n3. Name two parasites that live on the body and one that lives in it.\n4. What harm do ticks do?\n5. How do worms come into a goat?\n6. Name three ways to keep parasites away.\nAnswers:\n1. A small living thing that lives on or in another animal and takes its food from it\n2. The animal on which a parasite lives\n3. Any two: lice, ticks, mites; worms\n4. They drink blood, make the animal weak and can bring diseases\n5. The goat eats grass with young worms that came from eggs in dung\n6. Any three: clean dry house, dung removed, new animals apart, good feed, medicine from the vet",
+   "conclusion": "Pupils draw a card and stand at the left wall for \"on the body\", at the right wall for \"in the body\" or at the door for \"flies\". Each says one harm and one way to keep the guest out.",
+   "assignment": "1. Draw the ring of the worm with four stations.\n2. Write the name: \"I live in feathers.\" \"I dig into the skin and cause mange.\" \"I carry germs on my feet.\"\n3. Explain to a friend why a new goat first stays alone for about 30 days.\nAnswers:\n1. Worm in the gut, eggs in the dung, young worms on grass, goat eats grass\n2. Louse, mite, housefly\n3. It may have parasites or a disease; so the others do not catch it.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Pests and parasites (not to scale)",
+     "alt": "A table with drawings of a louse, a tick, a mite, a worm, a tsetse fly and a housefly, where each is found and what harm it does."
+    },
+    {
+     "n": 2,
+     "title": "How worms come back",
+     "alt": "Four stations in a ring: worm in the gut, eggs in the dung, young worms on wet grass, the goat eats the grass."
+    }
+   ],
+   "care": "Read this first: Use cards and the sponge, no live parasites. Children do not pull off ticks and give no medicine. After any contact with animals hands are washed with soap."
+  },
+  {
+   "id": "p5-pre-vocational-studies-1-08",
+   "term": 1,
+   "week": 8,
+   "topic": "Pests, Parasites and Diseases of Farm Animals",
+   "subtopic": "Four diseases of farm animals and their signs",
+   "minutes": 40,
+   "covers": [],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. name four common diseases of farm animals\n2. match each disease with its cause\n3. recognise signs of sickness\n4. say what to do when an animal is sick",
+   "materials": "Figure 1, slips with signs, chalk, a paper apron for the \"vet\".",
+   "previous_knowledge": "Pupils know the parasites that live on and in farm animals.",
+   "introduction": "Play \"Good morning, farm\". You are the keeper and walk round in the class. All pupils are healthy hens and pick, scratch and cluck. One pupil, chosen secretly before, stands still, hangs the wings and closes the eyes. \"Who sees it first?\" Say, \"A good keeper sees the quiet one.\"",
+   "presentation": "Step 1: Signs in general. An animal cannot speak, but it shows us that it is ill. It eats little, stands apart, breathes fast or coughs, has a rough coat or ruffled feathers, watery dung, runny eyes or nose, or it limps. We call such signs symptoms. Pupils write four of them.\n\nStep 2: Four diseases. Draw Figure 1 on the board and read it row by row.\nRingworm is caused by a fungus, not by a worm. Round bare patches with grey crusts appear on the skin of cattle, goats and other animals.\nScabies or mange is caused by mites. The skin itches, becomes thick and loses hair; the animal rubs itself on walls.\nTuberculosis is caused by bacteria. Cattle become thin over a long time and may cough.\nNewcastle disease is caused by a virus. It attacks chickens and other birds: they gasp, the dung is greenish, the neck may twist, and many birds die within a few days.\n\nStep 3: Which can reach people? Ringworm and some mites can pass from animals to people by touch. Tuberculosis of cattle can reach people through raw milk or by the breath. So we boil milk, wash hands after touching animals and do not cuddle an animal with sick skin. Newcastle disease is mainly a danger for birds. But bird flu, another disease that kills many birds, can reach people. So children never touch a sick or dead bird; they tell an adult.\n\nStep 4: What to do. Write four short orders and let pupils act them: separate, tell, wait, clean. Separate the sick animal from the others and give it water and shade. Tell an adult, who calls the vet, the animal doctor. Wait for the vet and do not try medicines of your own. Clean the pen, drinkers and shoes. An animal in pain gets quiet and gentle treatment.\n\nStep 5: The vet comes. A pupil puts on the paper apron. Others read slips: \"My hens gasp and have green dung.\" \"My calf has round bare patches.\" \"My goat rubs itself on the wall all day.\" \"My cow gets thinner every month and coughs.\" The vet names the disease that may be behind it and adds, \"I must examine the animal before I am sure.\"\n\nBoard summary:\nSymptoms are signs of a disease: little appetite, standing apart, coughing, rough coat, watery dung, limping\nFour diseases:\nRingworm: a fungus; round bare patches\nScabies or mange: mites; itching, thick skin, loss of hair\nTuberculosis: bacteria; slowly thinner, coughing\nNewcastle disease (birds): a virus; gasping, green dung, twisted neck, many die\nRingworm and tuberculosis can reach people: wash hands, boil milk.\nWhat to do: separate, tell, wait for the vet, clean\nOnly the vet can be sure which disease it is.",
+   "evaluation": "1. What are symptoms?\n2. What causes ringworm?\n3. Which disease kills many chickens within a few days?\n4. How does scabies show?\n5. Why do we boil milk?\n6. Say the four orders for a sick animal.\nAnswers:\n1. Signs of a disease\n2. A fungus\n3. Newcastle disease\n4. Itching, thick skin and loss of hair\n5. Germs such as those of tuberculosis can reach people through raw milk\n6. Separate, tell, wait for the vet, clean",
+   "conclusion": "Play \"Good morning, farm\" again. This time the keeper notices the quiet hen, and the class calls the four orders one after another. The hen gets water and shade.",
+   "assignment": "1. Make a table with the four diseases, the cause and one sign.\n2. True or false? Ringworm is a worm. Mange itches. Newcastle disease is a disease of cattle.\n3. Write what you would tell the vet on the telephone about a goat that does not eat. Use three sentences.\nAnswers:\n1. As on the board\n2. False, true, false\n3. For example: who calls and from where, what the goat shows, since when",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Four diseases of farm animals",
+     "alt": "A table with cause, animals and signs: ringworm, a fungus, round bare patches; scabies or mange, mites, itching and thick skin; tuberculosis, bacteria, slowly thinner and coughing; Newcastle disease, a virus, gasping, green dung and twisted neck."
+    }
+   ],
+   "care": "Read this first: Bring no sick animal and visit none. Ringworm can also be on people: name no pupil. If many birds die, keep children away and tell the vet or the farm office."
+  },
+  {
+   "id": "p5-pre-vocational-studies-1-09",
+   "term": 1,
+   "week": 9,
+   "topic": "Pests, Parasites and Diseases of Farm Animals",
+   "subtopic": "Medicine for animals and safe food for people",
+   "minutes": 40,
+   "covers": [],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. say who gives medicine to farm animals\n2. read the most important facts on a medicine label\n3. explain the waiting time before eggs, milk or meat are used\n4. name dangers of eating sick animals",
+   "materials": "Figures 1 and 2, a drawn label, a calendar page, chalk. No real medicine is used.",
+   "previous_knowledge": "Pupils know diseases of farm animals and what to do first.",
+   "introduction": "Tell the story: \"Ada's hens got medicine on Monday. On Tuesday the neighbour wants to buy the eggs. Ada says, 'Today I sell nothing. Come back next week.' The neighbour is angry.\" Ask, \"Is Ada unfriendly or wise?\" Collect opinions; the answer comes in Step 3.",
+   "presentation": "Step 1: Kinds of help. Vaccines are given to healthy animals and protect them before a disease comes, for example chickens against Newcastle disease. Medicines against parasites kill worms, ticks, lice or mites. Other medicines fight germs in a sick animal. Ask, \"Which kind must be given before the sickness?\" (The vaccine.)\n\nStep 2: Who gives it? The vet or a trained adult. He or she chooses the medicine, weighs the animal and works out the amount, called the dose. Too little does not help, and too much can kill. Draw Figure 1 on the board, an invented label. Pupils find: name, for which animal, dose, waiting time, last date. Do a sum the vet would do: \"1 ml for every 10 kg. The goat weighs 30 kg.\" 30 ÷ 10 = 3, so 3 ml. Children never open, mix or give medicines. They hold the notebook and write the date.\n\nStep 3: The waiting time. After treatment small amounts of medicine stay in eggs, milk and meat. People who eat them take in a medicine that they do not need. It may harm them, and germs can get used to it. So the label gives a number of days in which nothing is sold or eaten. Draw Figure 2. Ada's last dose was on 5 May, and the waiting time is 7 days. The days from 6 to 12 May are waiting days. \"On which day may she use the eggs again?\" (13 May.) Now we see that Ada is wise and honest.\n\nStep 4: Food from sick animals. The meat of a sick or dead animal can carry germs and worms. People may get fever, stomach pain, diarrhoea, tuberculosis or worms. Therefore an animal that died of a disease is never eaten or sold; adults bury it deep, away from wells. At a good slaughterhouse an officer looks at the meat and stamps it. At home meat is cooked until it is done in the middle, and milk is boiled.\n\nStep 5: Write it down. Pupils fill in a line for Ada's notebook: date, animal, illness, name of the medicine, dose, waiting time, \"may be sold from\". In pairs they work out the last box for a cow: last dose on 10 June, waiting time 14 days. Waiting days: 11 to 24 June. Milk may be sold from 25 June.\n\nBoard summary:\nVaccine: protects healthy animals before a disease comes\nMedicine: fights parasites or germs\nOnly the vet or a trained adult gives it. The amount is the dose.\nExample: 1 ml for each 10 kg; goat of 30 kg: 30 ÷ 10 = 3 ml\nWaiting time: days after the last dose in which eggs, milk and meat are not used\nExample: last dose 5 May, 7 days; from 13 May the eggs may be sold.\nEating sick animals can bring fever, diarrhoea, tuberculosis and worms.\nAn animal that died of a disease is never eaten. It is buried deep.\nCook meat well and boil milk.",
+   "evaluation": "1. What is the difference between a vaccine and other medicine?\n2. Who may give medicine to a farm animal?\n3. The dose is 1 ml for each 10 kg. How much for a sheep of 50 kg?\n4. What is the waiting time?\n5. The last dose was on 3 March and the waiting time is 5 days. From which day may the milk be sold?\n6. What happens to an animal that died of a disease?\nAnswers:\n1. A vaccine protects a healthy animal before a disease; other medicine fights parasites or germs when they are there\n2. The vet or a trained adult\n3. 50 ÷ 10 = 5 ml\n4. The days after the last dose in which eggs, milk and meat are not used\n5. Waiting days 4 to 8 March; from 9 March\n6. Adults bury it deep; it is never eaten or sold",
+   "conclusion": "Play the story again. The neighbour asks angrily, and Ada explains the waiting time in three friendly sentences. At the end the neighbour says, \"Thank you. I will tell others that your eggs are good.\"",
+   "assignment": "1. The last dose was on 14 July and the waiting time is 10 days. Write the waiting days and the first day of sale.\n2. Write three questions that a buyer may ask a seller of meat or milk.\n3. Draw a label of an animal medicine with four facts (invented).\nAnswers:\n1. 15 to 24 July; first day of sale 25 July\n2. For example: Is the milk boiled? Was the meat checked? Is it from today?\n3. For example: name, animal, dose, waiting time",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Label of a medicine (invented)",
+     "alt": "A bottle with an invented label. Lines point to the name, the animals, the dose of 1 ml for each 10 kg, the waiting time of 14 days for meat, and the last date."
+    },
+    {
+     "n": 2,
+     "title": "Waiting days for Ada's eggs",
+     "alt": "Calendar of 1 to 14 May. On the 5th is the last dose. The days 6 to 12 are marked wait. On 13 and 14 May it says sell."
+    }
+   ],
+   "care": "Read this first: Use only the drawn label, never real animal medicine. The doses and waiting times are examples for sums; the real label and the vet decide."
+  },
+  {
+   "id": "p5-pre-vocational-studies-1-10",
+   "term": 1,
+   "week": 10,
+   "topic": "Rearing of Farm Animals",
+   "subtopic": "What a farm animal needs: a balanced ration and more",
+   "minutes": 40,
+   "covers": [],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. name the four requirements for growing farm animals\n2. explain what a balanced ration is\n3. calculate feed for some days\n4. compare two animals and choose one to rear",
+   "materials": "Figures 1 and 2, clean samples of maize, groundnut cake, crushed shells and salt in closed bags, a cup, pencils.",
+   "previous_knowledge": "Pupils know diseases of farm animals and how to prevent them.",
+   "introduction": "Write a silly advertisement on the board: \"Hen for sale. Eats nothing, drinks nothing, never sick, lives in a tin.\" Ask, \"What is wrong?\" Pupils correct it line by line. Their corrections are the four requirements of today.",
+   "presentation": "Step 1: Four requirements. Every farm animal needs a balanced ration, clean water, medical care and a clean place to live. To these comes kindness: calm voices, no beating, enough room. A frightened animal eats less and grows slowly.\n\nStep 2: What a balanced ration is. A ration is the food of an animal for one day. It is balanced when it has all kinds of nutrients in the right amounts. Draw Figure 1 on the board, 10 kg of an example feed for hens: 6 kg maize for energy, 2 kg soya or groundnut cake for growth, 1 kg wheat bran for the gut, 1 kg shells, bone meal, salt and vitamins for strong bones and egg shells. \"What part is maize?\" 6/10 = 3/5. Say that real mixtures are made by people who have learnt it. Mouldy grain is never used, because it can poison animals.\n\nStep 3: Plan the feed. In our example one laying hen eats about 120 g a day. \"How much do 10 hens eat in a day?\" 10 × 120 = 1,200 g = 1.2 kg. \"And in 30 days?\" 1.2 × 30 = 36 kg. \"A bag holds 25 kg. Is one bag enough for the month?\" No, 36 - 25 = 11 kg are missing. Hens also drink about twice as much as they eat, more in the heat, so water stands ready the whole day.\n\nStep 4: Which animal shall we choose? Draw Figure 2, the comparison of hens and rabbits. Pupils ask four questions: Is there room? Can we get the feed nearby? What does it cost? Who cares for it at weekends and in the holidays? Say, \"An animal is not a toy. Whoever takes it must care for it every day.\" Families also think of their faith and customs.\n\nStep 5: Decide in groups. Each group is a family with a card: \"small yard, much grass nearby, little money\", or \"larger yard, a market for eggs, money for feed\". The groups choose hens or rabbits, or say \"not now\", and give two reasons. \"Not now\" is a good answer when nobody has time.\n\nBoard summary:\nA farm animal needs:\n1. a balanced ration\n2. clean water all day\n3. medical care\n4. a clean place with enough room\nand kind people\nA ration is the food for one day. It is balanced when it has all nutrients in the right amounts.\nExample for 10 kg hen feed: 6 kg maize, 2 kg soya or groundnut cake, 1 kg wheat bran, 1 kg shells, bone meal, salt, vitamins\nFeed for 10 hens: 10 × 120 g = 1,200 g = 1.2 kg a day; 30 days: 36 kg\nBefore we choose an animal we ask: room, feed, cost, time",
+   "evaluation": "1. Name the four requirements for growing farm animals.\n2. What is a ration?\n3. Which part of the feed gives most energy in our example?\n4. How much feed do 5 hens need in a day at 120 g each?\n5. Why must mouldy grain not be used as feed?\n6. Name two questions you ask before you choose an animal.\nAnswers:\n1. Balanced ration, clean water, medical care, a clean place with enough room\n2. The food of an animal for one day\n3. Maize\n4. 5 × 120 = 600 g\n5. It can poison the animals\n6. Any two: Is there room? Is feed nearby? What does it cost? Who has time every day?",
+   "conclusion": "Go back to the silly advertisement. The class writes an honest one together: \"Good home wanted for a hen. She needs ...\" with all four requirements and kindness.",
+   "assignment": "1. How much feed do 8 hens need in 10 days at 120 g a day?\n2. Copy the comparison of hens and rabbits and add goats as a third column.\n3. Write three sentences: \"I would choose ... because ...\" or \"I would not take an animal now because ...\"\nAnswers:\n1. 8 × 120 = 960 g; 960 × 10 = 9,600 g = 9.6 kg\n2. For example: shed; grass and leaves; milk, meat and young goats; daily care\n3. Pupils' own work",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Ten kilograms of hen feed (example)",
+     "alt": "A bar of 10 kg in four parts: 6 kg maize for energy, 2 kg soya or groundnut cake for growth, 1 kg wheat bran for the gut, 1 kg shells, bone meal, salt and vitamins for bones and egg shells."
+    },
+    {
+     "n": 2,
+     "title": "Hens or rabbits?",
+     "alt": "A table that compares hens and rabbits: home, feed, what they give, noise, and care every day for both."
+    }
+   ],
+   "care": "Read this first: Keep feed samples in closed bags: groundnut and dust can cause allergies. The feed mixture and the amounts are examples, not a recipe. Ask a farm adviser before you mix feed."
+  },
+  {
+   "id": "p5-pre-vocational-studies-2-01",
+   "term": 2,
+   "week": 1,
+   "topic": "Rearing of Farm Animals",
+   "subtopic": "From plan to pen: starting with ten hens",
+   "minutes": 40,
+   "covers": [],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. put the steps for rearing hens in order\n2. work out the floor and the equipment for ten hens\n3. make a timetable of daily care\n4. explain why young animals need extra care",
+   "materials": "Figures 1 and 2, chalk and a metre rule to mark a floor, slips with the steps, paper.",
+   "previous_knowledge": "Pupils know the four requirements and how to compare animals.",
+   "introduction": "Mark a square of 2 m by 2 m on the floor before the lesson. Ten pupils step into it and pretend to be hens. \"Can you turn? Can you spread your wings a little?\" Then you mark a square of 1 m by 1 m. \"And now?\" Let them try with much laughing. \"The first mistake of many beginners is a small house.\"",
+   "presentation": "Step 1: Six steps. Give out six slips in a wrong order. Pupils hang them up in the right one: 1 learn and plan, 2 build the house, 3 bring in the equipment, 4 buy healthy young birds, 5 feed, water and clean every day, 6 write records and sell. Draw Figure 1 on the board. Ask, \"Why does buying come only as number 4?\" (The birds need their home on the first day.)\n\nStep 2: The house. In our plan each hen has 0.4 square metres of floor. \"How much for 10 hens?\" 10 × 0.4 = 4 square metres. \"Which square is this?\" 2 m × 2 m. The floor is dry and covered with wood shavings. The walls are closed below and have wire above, so that fresh air comes in but no rat, snake or thief. The door faces away from strong rain.\n\nStep 3: The equipment. Ten hens need a long feeder where all can eat at the same time. With 10 cm for each hen that is 10 × 10 = 100 cm = 1 m. They also need two drinkers, perches to sleep on, and nest boxes in a dark quiet corner. One nest for five hens is enough: 10 ÷ 5 = 2 nests.\n\nStep 4: Buying and the first weeks. Healthy young birds are lively, have bright eyes, dry clean feathers and firm legs. We buy from a known seller who can show the vaccination card. Young chicks have no real feathers yet and need warmth, soft light and fine feed. An adult looks after lamps, because heat and litter can start a fire. Young birds are carried with both hands, never by one leg.\n\nStep 5: One day with hens. Draw Figure 2, the timetable. Groups fill a weekly list with invented names, so that boys and girls share every kind of work. Then they find the weak point: \"Who comes on Sunday and in the holidays?\" No plan is good without an answer to this. Add the last rule: after every visit to the pen we wash our hands with soap.\n\nBoard summary:\nSteps for rearing hens\n1. Learn and plan. 2. Build the house. 3. Bring in the equipment. 4. Buy healthy young birds. 5. Feed, water and clean every day. 6. Write records and sell.\nOur plan for 10 hens:\nFloor 10 × 0.4 = 4 square metres (2 m × 2 m)\nFeeder 10 × 10 cm = 1 m; 2 drinkers; 10 ÷ 5 = 2 nests; perches\nHealthy birds: lively, bright eyes, clean feathers, firm legs\nChicks need warmth and fine feed; an adult looks after the lamp.\nEvery day: water, feed, eggs, look at each bird, clean\nAfterwards wash hands with soap.",
+   "evaluation": "1. Which step comes before buying the birds: building the house or selling eggs?\n2. How much floor do 20 hens need in our plan?\n3. Name three signs of a healthy young bird.\n4. Why is the upper part of the wall made of wire?\n5. How long is the feeder for 15 hens with 10 cm each?\n6. Why does an adult look after the lamp for chicks?\nAnswers:\n1. Building the house\n2. 20 × 0.4 = 8 square metres\n3. Any three: lively, bright eyes, dry clean feathers, firm legs\n4. Fresh air comes in, but no rats, snakes or thieves\n5. 15 × 10 = 150 cm = 1.5 m\n6. Heat and litter can start a fire",
+   "conclusion": "The ten \"hens\" return to the large square. Each one says what it has got today: \"I have a perch\", \"I have a drinker\". If something is missing, the class calls it out.",
+   "assignment": "1. Work out floor, feeder and nests for 30 hens with the numbers of our plan.\n2. Write the six steps for rearing rabbits instead of hens. What changes in steps 2, 3 and 5?\n3. Draw a hen house from the side and label five parts.\nAnswers:\n1. Floor 30 × 0.4 = 12 square metres; feeder 30 × 10 cm = 3 m; nests 30 ÷ 5 = 6\n2. A hutch instead of a hen house; grass rack and heavy drinker; fresh leaves every day, no eggs\n3. For example: roof, wire, wall, door, perch, nest, litter",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Six steps for rearing hens",
+     "alt": "Six numbered boxes: 1 learn and plan, 2 build the house, 3 bring the equipment, 4 buy healthy young birds, 5 feed, water and clean daily, 6 write records and sell."
+    },
+    {
+     "n": 2,
+     "title": "A day with hens",
+     "alt": "A timetable: 7.00 fresh water, feed and a look at each bird; 13.00 check water, collect eggs; 16.00 feed, collect eggs, take out wet litter; 18.30 count the hens and close the door; Saturday clean the house."
+    }
+   ],
+   "care": "Read this first: The numbers are an example for sums; ask a farm adviser before you build. Lamps for chicks are only for adults. Hands are washed with soap after a visit to a pen."
+  },
+  {
+   "id": "p5-pre-vocational-studies-2-02",
+   "term": 2,
+   "week": 2,
+   "topic": "Record Keeping in Agriculture",
+   "subtopic": "The memory of the farm: inventory and diary",
+   "minutes": 40,
+   "covers": [],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. say what record keeping is\n2. give four reasons for keeping farm records\n3. fill in an inventory of the school garden\n4. write a short entry in a farm diary",
+   "materials": "Figures 1 and 2, exercise books, rulers, the tools of the school garden or pictures of them.",
+   "previous_knowledge": "Pupils have a plan for ten hens and an okra diary.",
+   "introduction": "Ask three questions quickly: \"What was the weather on the first day of school this term? How many hoes has our school? On which day did we plant?\" Most pupils do not know. Then open the okra diary and read the date. \"Who has the better memory, thirty heads or one book?\"",
+   "presentation": "Step 1: What a record is. Write: \"A record is written information that we keep for later.\" Record keeping means writing down what happens, in the right place and at the right time. A farmer who writes only once a year must guess, and guessing costs money.\n\nStep 2: Why farmers keep records. Let pupils find reasons in small cases. \"Which goat got medicine in March?\" (To care for animals well.) \"Did I gain or lose money?\" (To know profit and loss.) \"When did I plant last year?\" (To plan the next year.) \"The bank asks what I harvested.\" (To show others, for example when we ask for a loan.) \"Somebody took two rakes.\" (To find missing things.)\n\nStep 3: The inventory record. An inventory is a list of all things that a farm owns at a certain date: tools, seeds, animals, buildings. Draw Figure 1 on the board. Read the row of hoes: 8 at the start, 2 bought, 1 broken. \"How many now?\" 8 + 2 - 1 = 9. Pupils work out watering cans: 5 + 0 - 2 = 3, and rakes: 4 + 1 - 0 = 5. Then groups count the tools of the school and make a real inventory with date and signature.\n\nStep 4: The diary record. A farm diary tells day by day what was done, by whom, and what was special. Draw Figure 2. An entry is short: date, weather, work, remark. Nobody writes a novel. Together write the entry of today for the okra bed.\n\nStep 5: Rules of a good record. Read a bad entry: \"Last week or so we did something with fertilizer.\" Pupils improve it: \"6 June, cloudy, put one head pan of compost on bed 2, Musa and Joy.\" From this they find the rules: write on the same day, exactly, with date, clearly and honestly, and keep the book dry.\n\nBoard summary:\nA record is written information that we keep for later.\nReasons for farm records:\n1. to care for crops and animals well\n2. to know profit and loss\n3. to plan the next year\n4. to show others what we have done\n5. to find missing things\nInventory: a list of all things that a farm owns at a certain date\nNow = at the start + bought - broken or lost\nHoes: 8 + 2 - 1 = 9\nDiary: date, weather, work, remark\nRules: same day, exact, dated, clear, honest, book kept dry",
+   "evaluation": "1. What is a record?\n2. Give three reasons for keeping farm records.\n3. What does an inventory show?\n4. A farm had 12 baskets, bought 5 and lost 3. How many has it now?\n5. Which four things stand in a diary entry?\n6. What is wrong with the entry \"some eggs, some day\"?\nAnswers:\n1. Written information that we keep for later\n2. Any three of the five on the board\n3. All things that a farm owns at a certain date\n4. 12 + 5 - 3 = 14 baskets\n5. Date, weather, work, remark\n6. There is no date and no exact number",
+   "conclusion": "Ask the three questions of the introduction again. Pupils tell in which record each answer will stand from today on. The class chooses two record keepers for this month.",
+   "assignment": "1. Make an inventory of ten things in your school bag or on a shelf at home: thing, number, state.\n2. Write a diary entry for a day with rain on which weeds were pulled.\n3. A farm had 25 hens, bought 10, sold 6 and lost 1. How many are there now?\nAnswers:\n1. Pupils' own work\n2. For example: 9 June, rain in the morning, pulled weeds on bed 1, two plants fell and were staked\n3. 25 + 10 - 6 - 1 = 28 hens",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Inventory of a school farm",
+     "alt": "A table: hoes 8 at the start, 2 bought, 1 broken, 9 now; watering cans 5, 0, 2, 3 now; rakes 4, 1, 0, 5 now."
+    },
+    {
+     "n": 2,
+     "title": "Three days in a farm diary",
+     "alt": "A table with date, weather, work and remark: 4 June sunny, weeded bed 1; 5 June rain, cleaned the tools; 6 June cloudy, compost on bed 2."
+    }
+   ]
+  },
+  {
+   "id": "p5-pre-vocational-studies-2-03",
+   "term": 2,
+   "week": 3,
+   "topic": "Record Keeping in Agriculture",
+   "subtopic": "Egg record and sales record",
+   "minutes": 40,
+   "covers": [],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. fill in a record of eggs\n2. find total and average of a week\n3. fill in a sales record\n4. use a record to make a decision",
+   "materials": "Figures 1 and 2, ruler, exercise books, slips with numbers for a second week.",
+   "previous_knowledge": "Pupils can make an inventory and write a diary entry.",
+   "introduction": "Tell the riddle of Mr Okoro: \"I have ten hens. On Thursday something happened. Nobody told me, and I was not there, but my book told me.\" Ask, \"What can a book of eggs tell about a Thursday?\" Collect ideas. The book gives its answer in Step 2.",
+   "presentation": "Step 1: A record for animals. On an animal farm we write the number of animals, births and deaths, feed, medicine, and what the animals give. Today it is the egg record. The eggs are counted at the same time every day and written at once.\n\nStep 2: The book that spoke. Draw Figure 1 on the board: Monday 8, Tuesday 7, Wednesday 8, Thursday 3, Friday 5, Saturday 7, Sunday 4. Ask, \"What do you see on Thursday?\" (Only 3 eggs.) Pupils look for reasons: a dog frightened the hens, the drinker was empty, somebody took eggs, a hen is ill. Mr Okoro looked in his diary: \"Thursday: drinker found empty at noon.\" So one record explains the other.\n\nStep 3: Total and average. Add up: 8 + 7 + 8 + 3 + 5 + 7 + 4 = 42 eggs. \"How many were it on average each day?\" 42 ÷ 7 = 6 eggs. Average means: if every day had been equal. Groups get a slip with another week: 7, 9, 8, 8, 6, 9, 9. Total 56, average 56 ÷ 7 = 8. \"Was this week better?\" Yes, by 2 eggs a day.\n\nStep 4: The sales record. Draw Figure 2. It shows date, thing sold, amount, price for one and total. Row 1: 20 eggs at 150 naira. 20 × 150 = 3,000 naira. Row 2: 1 bag of manure at 800 naira. Row 3: 12 eggs at 150 naira, 1,800 naira. Together 3,000 + 800 + 1,800 = 5,600 naira. The prices are examples. Money that has not been paid yet is marked \"owes\", so that nobody forgets it.\n\nStep 5: Use it. A record that nobody reads is only paper. Feed cost 3,900 naira in this week. \"Is there a profit?\" 5,600 - 3,900 = 1,700 naira. Then groups decide: What would you change on this farm after reading the three books? Good answers: hang up a second drinker, check the water twice a day, sell manure more often.\n\nBoard summary:\nAnimal records: number of animals, births, deaths, feed, medicine, eggs or milk\nEgg record: 8, 7, 8, 3, 5, 7, 4\nTotal: 42 eggs\nAverage: 42 ÷ 7 = 6 eggs a day\nA sudden low number is a warning: look for the reason.\nSales record: date, thing sold, amount, price for one, total\n20 × 150 naira = 3,000 naira\nSales of the week: 3,000 + 800 + 1,800 = 5,600 naira\nProfit: 5,600 - 3,900 = 1,700 naira\nWe read our records and act on them.",
+   "evaluation": "1. Name four things that we write in animal records.\n2. What did the low number on Thursday tell Mr Okoro?\n3. Find the total and the average: 5, 6, 4, 7, 6, 8, 6.\n4. Which five columns has a sales record?\n5. A farmer sells 30 eggs at 150 naira. What does he or she write under total?\n6. Sales are 7,200 naira and costs 4,900 naira. Find the profit.\nAnswers:\n1. Any four: number of animals, births, deaths, feed, medicine, eggs or milk\n2. Something was wrong; the drinker was empty\n3. Total 42, average 42 ÷ 7 = 6\n4. Date, thing sold, amount, price for one, total\n5. 30 × 150 = 4,500 naira\n6. 7,200 - 4,900 = 2,300 naira",
+   "conclusion": "Mr Okoro asks the class, \"Do I still need to ask people what happened on my farm?\" Pupils answer with one example from each of the three books: diary, egg record, sales record.",
+   "assignment": "1. Find total and average of this week: 9, 8, 9, 10, 8, 9, 10.\n2. Make a sales record with three rows for a school garden and work out the total.\n3. On one day there are 2 eggs instead of 8. Write three questions that you would ask.\nAnswers:\n1. Total 63, average 63 ÷ 7 = 9\n2. Pupils' own work; total = sum of the three rows\n3. For example: Was there water? Were the hens frightened? Is a hen ill?",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Eggs of ten hens in one week",
+     "alt": "Seven bars: Monday 8, Tuesday 7, Wednesday 8, Thursday 3, Friday 5, Saturday 7, Sunday 4 eggs. Thursday is the lowest."
+    },
+    {
+     "n": 2,
+     "title": "Sales record of one week (prices in naira, example)",
+     "alt": "A table: 3 May, 20 eggs at 150 naira, 3,000 naira; 4 May, 1 bag of manure, 800 naira; 6 May, 12 eggs at 150 naira, 1,800 naira; together 5,600 naira."
+    }
+   ],
+   "care": "Read this first: If you count real eggs, hands are washed afterwards. Prices and numbers are examples; nobody is asked what the family earns."
+  },
+  {
+   "id": "p5-pre-vocational-studies-2-04",
+   "term": 2,
+   "week": 4,
+   "topic": "Family Relationship",
+   "subtopic": "What a family is; types, roles and duties",
+   "minutes": 40,
+   "covers": [],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. say what a family is\n2. describe three types of family\n3. name roles that family members can share\n4. speak with respect about every family",
+   "materials": "Figures 1 and 2, a bundle of thin sticks, slips with tasks, chalk.",
+   "previous_knowledge": "Pupils know from Primary 4 that Home Economics cares for people at home.",
+   "introduction": "Take one thin stick and break it. Then give the tied bundle to a strong pupil. It does not break. Ask, \"What holds the sticks together?\" (The string.) \"And what holds a family together?\" Take answers such as love, talking, helping. Nobody has to speak about home.",
+   "presentation": "Step 1: Meaning. Write: \"A family is a group of people who are related by birth, marriage or adoption or who care for one another as relatives.\" To adopt a child means to take it into the family for ever by law. Families differ in size, language and faith. None of them is \"wrong\".\n\nStep 2: Types. Draw Figure 1 on the board. A nuclear family is made up of parents and their children. An extended family also has grandparents, uncles, aunts and cousins, who often live together or nearby. In a single-parent family one parent brings up the children. In some homes there is more than one wife with the children of all; this is called a polygamous family. There are also children who live with grandparents or guardians. Use invented families for examples, never a pupil of the class.\n\nStep 3: Roles. A role is the part that a person plays in the group. Ask the class to read Figure 2, the duties of the Yohanna family. Father Yohanna cooks on Saturdays and repairs the tap. Mother Rifkatu drives a bus and pays the school fees. Grandmother Asabe tells stories and minds the baby. Daniel, 13, fetches water, and Mercy, 10, feeds the hens. Ask, \"Which of these tasks can only a man do? Which can only a woman do?\" (None of these.) People share by strength, time and age, not by being a boy or a girl.\n\nStep 4: Duties and rights of children. Children help with work that fits their age, listen, tell the truth and care for smaller ones. They also have a right to food, school, play, rest and safety. Say plainly, \"No duty in a family may hurt a child. If somebody at home hurts you or asks for something bad, tell a trusted adult, for example a teacher.\"\n\nStep 5: Fair or not fair? Read two plans. Plan A: Joy sweeps, cooks, washes and minds the baby; Emeka rests. Plan B: Joy sweeps and Emeka washes the plates; both fold the clothes. Pupils say which is fair and repair plan A. Pairs then act a short talk in which Emeka and Joy agree on plan B.\n\nBoard summary:\nA family is a group of people who are related by birth, marriage or adoption or who care for one another as relatives.\nTypes:\nNuclear family: parents and their children\nExtended family: with grandparents, uncles, aunts, cousins\nSingle-parent family: one parent and the children\nPolygamous family: a husband with more than one wife and their children\nSome children live with grandparents or guardians.\nRole: the part a person plays in the group\nWork is shared by strength, time and age, not by being a boy or a girl.\nChildren help, and they have a right to food, school, play, rest and safety.",
+   "evaluation": "1. What is a family?\n2. Who belongs to an extended family besides parents and children?\n3. What does adoption mean?\n4. What is a role?\n5. How should work at home be shared?\n6. Name two duties and two rights of a child.\nAnswers:\n1. A group of people related by birth, marriage or adoption or who care for one another as relatives\n2. Grandparents, uncles, aunts and cousins\n3. Taking a child into the family for ever by law\n4. The part a person plays in the group\n5. By strength, time and age, not by being a boy or a girl\n6. For example: helping and telling the truth; school and play",
+   "conclusion": "Tie the broken stick into the bundle again. It holds. Each row finishes the sentence, \"A family is strong when ...\" with a new idea.",
+   "assignment": "1. Make a fair plan for one week in an invented family with two adults and three children.\n2. Name the type: Mr Ade lives with his two sons. Mr and Mrs Bala live with one daughter. The Ekpos live with grandparents and an uncle.\n3. Write two sentences about why boys and girls should both learn to cook.\nAnswers:\n1. Pupils' own work; every person has tasks that fit the age\n2. Single-parent family; nuclear family; extended family\n3. For example: Everybody eats. Everybody can live alone one day.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Three types of family",
+     "alt": "Three groups of people: a nuclear family with two parents and two children, a single-parent family with one parent and two children, and an extended family with grandparents, parents, an uncle or aunt and children."
+    },
+    {
+     "n": 2,
+     "title": "Tasks in the Yohanna family (invented)",
+     "alt": "A table: Father Yohanna cooks on Saturday and repairs the tap; Mother Rifkatu drives a bus and pays the school fees; Grandmother Asabe tells stories and minds the baby; Daniel, 13, fetches water; Mercy, 10, feeds the hens."
+    }
+   ],
+   "care": "Read this first: Use only invented families. No child has to tell about home. If a child tells you of harm, listen in private, do not promise secrecy and follow the child protection rules of your school."
+  },
+  {
+   "id": "p5-pre-vocational-studies-2-05",
+   "term": 2,
+   "week": 5,
+   "topic": "Family Relationship",
+   "subtopic": "Family tree, life cycle and values of the Bako family",
+   "minutes": 40,
+   "covers": [],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. read relationships from a family tree\n2. work out ages in a family\n3. name the stages of the family life cycle\n4. explain three family values with an example",
+   "materials": "Figures 1 and 2, name cards of the Bako family, ruler.",
+   "previous_knowledge": "Pupils know types of families and roles.",
+   "introduction": "Say, \"Grandfather Bako is 70 today. The house is full. A small girl points at a man and asks, 'How is he related to me?' Nobody has a paper with the answer.\" Ask, \"What could we draw for her, so that she sees it at one look?\"",
+   "presentation": "Step 1: Read the tree. Draw Figure 1 on the board. In our drawing a double line joins husband and wife, and lines go down to the children. The first row is one generation, the next row is the next generation. Pupils find: Who are the children of Bako and Hajara? (Umar and Rahila.) Who is married to Rahila? (Musa.) Who are the cousins of Aisha? (Sani and Amina.) What is Umar to Amina? (Her uncle.) Other families have other names, languages and faiths, and every family deserves the same respect.\n\nStep 2: Live tree. Nine pupils take name cards and stand in three rows as in the drawing. The class asks, \"Aisha, who is your grandmother?\" The pupil points. Do four or five questions. The names are invented; nobody needs to draw a real family.\n\nStep 3: Ages. \"Bako is 70. He was 28 when Umar was born. How old is Umar?\" 70 - 28 = 42. \"Umar was 30 when Aisha was born. How old is she?\" 42 - 30 = 12. \"How much older is Bako than Aisha?\" 70 - 12 = 58 years.\n\nStep 4: The life cycle. A family changes like a year with its seasons. Draw Figure 2. Beginning: two people marry and start a home. Growing: children are born or adopted. School years: the children learn and need much money and time. Leaving: young adults go to work or start homes. Later years: the parents are older, rest more and may need help. Then a new family begins its first stage. Not every family goes through all stages in this order, and that is all right.\n\nStep 5: Values. A value is something that a family finds important and lives by. Write honesty, respect, hard work, sharing, forgiveness. Read cases and name the value. \"Umar gives back money he found.\" (Honesty.) \"Amina lets grandfather sit first.\" (Respect.) \"Sani broke a cup, says sorry, and Aisha is his friend again.\" (Forgiveness.) Pupils choose one value and act it in half a minute.\n\nBoard summary:\nA family tree shows how people are related. Each row is one generation.\nBako and Hajara: children Umar and Rahila\nUmar and Zainab: child Aisha\nRahila and Musa: children Sani and Amina\nAisha, Sani and Amina are cousins.\nAges: Bako 70, Umar 70 - 28 = 42, Aisha 42 - 30 = 12\nFamily life cycle: beginning, growing, school years, leaving, later years\nA value is something that a family finds important and lives by.\nFamily values: honesty, respect, hard work, sharing, forgiveness",
+   "evaluation": "1. What does each row of a family tree show?\n2. What is Rahila to Aisha?\n3. Name the five stages of the family life cycle.\n4. What is a value?\n5. Rahila is 38. She was 27 when Sani was born. How old is Sani?\n6. Which value fits: \"Amina shares her orange with Aisha\"?\nAnswers:\n1. One generation\n2. Her aunt\n3. Beginning, growing, school years, leaving, later years\n4. Something that a family finds important and lives by\n5. 38 - 27 = 11 years\n6. Sharing",
+   "conclusion": "Return to the small girl. The class explains to her in two sentences how Musa is related to Aisha: he is the husband of her aunt Rahila, so he is her uncle.",
+   "assignment": "1. Draw a family tree of an invented family with three generations and at least eight people.\n2. Write one example from daily life for respect and one for hard work.\n3. Grandmother Hajara is 66. She was 24 when Umar was born and 28 when Rahila was born. Check the ages of both.\nAnswers:\n1. Pupils' own work with one row for each generation\n2. For example: I greet first. I finish my work before I play.\n3. 66 - 24 = 42, 66 - 28 = 38",
+   "figures": [
+    {
+     "n": 1,
+     "title": "The family tree of Bako",
+     "alt": "Three rows. Bako and Hajara have the children Umar and Rahila. Umar is married to Zainab, their child is Aisha. Rahila is married to Musa, their children are Sani and Amina."
+    },
+    {
+     "n": 2,
+     "title": "The family life cycle",
+     "alt": "Five stages in a ring: beginning, two people; growing, children come; school years; leaving, own homes; later years, help and rest."
+    }
+   ],
+   "care": "Read this first: Work with the Bako family only. Some children have lost parents or do not know them; nobody draws the real family or tells about it if he or she does not want to."
+  },
+  {
+   "id": "p5-pre-vocational-studies-2-06",
+   "term": 2,
+   "week": 6,
+   "topic": "Conflict Resolution in the Family",
+   "subtopic": "What a conflict is and how it grows",
+   "minutes": 40,
+   "covers": [],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. say what a family conflict is\n2. name five causes of conflicts at home\n3. tell feelings and facts apart\n4. show how a small conflict grows or shrinks",
+   "materials": "Figures 1 and 2, a rope or cloth, slips with causes, chalk.",
+   "previous_knowledge": "Pupils know family roles and values.",
+   "introduction": "Two pupils hold the ends of a cloth. Each has a secret order on paper: \"You need the cloth to cover the pot.\" \"You need the cloth to clean the table.\" They pull. Stop them after a few seconds. Ask, \"Who is the bad person here?\" (Nobody. Both want something good.) \"What is happening between them?\"",
+   "presentation": "Step 1: Meaning. Write: \"A family conflict is a disagreement between people in a family who want or think different things.\" A conflict is normal; it happens in every home. It is not the same as a fight. A fight is what can come when a conflict is handled badly.\n\nStep 2: Causes. Draw Figure 1 on the board and read the five causes with an example for each.\nThings: two children want the same chair.\nWork: one does much, another little.\nMoney: there is not enough for all wishes.\nNot listening: a message was understood wrongly.\nUnfairness: one child is praised, the other one is always compared.\nTiredness, hunger and worry make every cause worse. Pupils add examples from stories or invented families, not from home.\n\nStep 3: Facts and feelings. Say two sentences: \"You took my pen.\" (A fact we can check.) \"I feel sad and angry.\" (A feeling.) Then a third one: \"You always steal, you are bad!\" This is an attack. It makes the other one angry, too. Pupils sort six sentences by raising one finger for a fact, two for a feeling, three for an attack.\n\nStep 4: The staircase. Draw Figure 2. A conflict can climb. Step 1: a disagreement. Step 2: loud voices. Step 3: insults. Step 4: pushing. Every step up makes the way down longer. Tell the story of Timi and Sele: Timi used Sele's ruler without asking. Pupils say what each of them could shout at every step. Then ask, \"On which step could they have stopped, and how?\" (On the first: \"Please ask me next time.\" \"Sorry, I will.\")\n\nStep 5: Down again. Practise three ways to go down one step. Breathe in slowly and count to five. Say, \"I need a short break, I will come back.\" Say, \"I want to understand you. Tell me again.\" The pairs try them with the cloth from the beginning. Say, \"When somebody is hit or threatened, children do not have to solve it. They go to a safe place and tell a trusted adult.\"\n\nBoard summary:\nA family conflict is a disagreement between people in a family who want or think different things.\nConflicts are normal. Hitting and insulting are not the way.\nCauses: things, work, money, not listening, unfairness\nTiredness, hunger and worry make them worse.\nFact: \"You took my pen.\" Feeling: \"I feel sad.\" Attack: \"You are bad!\"\nThe staircase: disagreement, loud voices, insults, pushing\nGoing down: breathe and count to five, take a short break, ask and listen\nIf somebody is hurt or threatened: go to a safe place and tell a trusted adult.",
+   "evaluation": "1. What is a family conflict?\n2. Name four causes of conflicts at home.\n3. Is a conflict the same as a fight? Explain.\n4. Fact, feeling or attack? \"You came home at seven o'clock.\"\n5. Change the attack \"You are lazy!\" into a feeling.\n6. Name two ways to go down the staircase.\nAnswers:\n1. A disagreement between people in a family who want or think different things\n2. Any four: things, work, money, not listening, unfairness\n3. No; a conflict is a disagreement; a fight can come when it is handled badly\n4. Fact\n5. For example: \"I feel tired when I wash the plates alone.\"\n6. Any two: breathe and count to five, take a break, ask and listen",
+   "conclusion": "The two pupils take the cloth again. Now they read their orders aloud to each other. The class finds an answer in which both get what they need, for example first cover the pot, then use a second cloth or wait.",
+   "assignment": "1. Write a short story of a small conflict between two invented cousins about a bicycle. Stop at step 2 of the staircase.\n2. Write two sentences each: a fact, a feeling. Topic: a lost book.\n3. Which of the five causes fits: \"Mother says bring the red bucket, and Kunle brings the red broom\"?\nAnswers:\n1. Pupils' own work\n2. For example: \"The book was on the table at noon.\" \"I feel worried.\"\n3. Not listening, a message understood wrongly",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Five causes",
+     "alt": "Five boxes with arrows to the box family conflict: things, work, money, not listening, unfairness."
+    },
+    {
+     "n": 2,
+     "title": "The staircase of a conflict",
+     "alt": "Four steps that rise: 1 disagreement, 2 loud voices, 3 insults, 4 pushing. A red arrow shows the climbing. Below: go down with breathing, a break, asking and listening."
+    }
+   ],
+   "care": "Read this first: Use invented cases, not quarrels from homes or the class. If a child speaks of violence, listen in private, do not promise secrecy and follow the child protection rules of your school."
+  },
+  {
+   "id": "p5-pre-vocational-studies-2-07",
+   "term": 2,
+   "week": 7,
+   "topic": "Conflict Resolution in the Family",
+   "subtopic": "Five steps to solve a conflict",
+   "minutes": 40,
+   "covers": [],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. name five steps for solving a conflict\n2. use a sentence that begins with \"I feel\"\n3. find an answer that is fair for both sides\n4. say when to ask an adult for help",
+   "materials": "Figures 1 and 2, role cards, an orange, a \"talking stick\" (a smooth stick or a pencil).",
+   "previous_knowledge": "Pupils know causes of conflicts and the staircase.",
+   "introduction": "Hold up one orange. \"Two sisters want it. There is only one. What is fair?\" Most will say, \"Cut it in half.\" Then tell the rest: \"One wants to drink the juice. The other one wants the peel for a cake.\" Ask, \"What would have been the best answer? What should they have asked first?\" (Why do you want it?)",
+   "presentation": "Step 1: Ask why. The orange teaches us the most important rule. What people say first is their wish. Behind the wish there is a reason. When we know both reasons, more answers are possible: one sister gets all the juice, the other one all the peel.\n\nStep 2: Five steps. Draw Figure 1 on the board. Read each step and practise the sentence.\n1. Stop and calm down. \"I need a minute.\"\n2. Tell: each says what happened and how it feels, without insults. \"I feel ... because ...\"\n3. Listen: the other one repeats it. \"You are sad because ...\"\n4. Look for answers: collect at least three, also funny ones.\n5. Agree and try. Shake hands or nod, and look after some days if it works.\n\nStep 3: The talking stick. Only the person who holds the stick speaks. The others listen. Show with one pupil how this feels. This old custom is known in many parts of the world. In many Nigerian families elders sit down with both sides and hear one after the other.\n\nStep 4: Three cases. Groups of four get a role card: two people in conflict, one helper, one watcher. Case A: Ngozi wants to read, and Obi wants loud music in the same room. Case B: Ibrahim has fed the goats all week, while his cousin forgot his days. Case C: Two children want to see different programmes at the same time. The groups go through the five steps. The watcher ticks each step. After some minutes two groups show their case. Ask, \"Is the answer fair for both? Can it really be done?\" Draw Figure 2 and compare three possible answers for case A.\n\nStep 5: Saying sorry, and limits. A good \"sorry\" has three parts: what I did, that I regret it, what I will do now. \"I broke your toy. I am sorry. I will help you to mend it.\" Some things children do not settle alone: hitting, threats, secrets that hurt, an adult who drinks too much. Then they go to a trusted adult, for example an aunt, a teacher or a counsellor. This is not telling tales; it is asking for help.\n\nBoard summary:\nFirst ask: Why do you want it?\nFive steps to solve a conflict:\n1. Stop and calm down.\n2. Tell what happened: \"I feel ... because ...\"\n3. Listen and repeat.\n4. Look for at least three answers.\n5. Agree, try it and check it later.\nA good answer is fair for both sides and can be done.\nOnly the one with the talking stick speaks.\nA good \"sorry\": what I did, that I regret it, what I will do now\nViolence and threats are not for children to solve: tell a trusted adult.",
+   "evaluation": "1. Which question did the two sisters forget?\n2. Name the five steps in the right order.\n3. Finish the sentence for a child whose drawing was torn: \"I feel ... because ...\"\n4. What is a talking stick for?\n5. What are the three parts of a good \"sorry\"?\n6. When should a child ask an adult for help?\nAnswers:\n1. Why do you want the orange?\n2. Stop, tell, listen, look for answers, agree and try\n3. For example: I feel sad because my drawing is torn.\n4. Only the person who holds it speaks; the others listen\n5. What I did, that I regret it, what I will do now\n6. When there is hitting, threats or something that hurts or frightens the child",
+   "conclusion": "Peel the orange. The class says the five steps, one for each piece that you lay on the plate. Then ask, \"Who should get the peel?\" All together: \"First ask why!\" The orange is shared after washing hands; nobody has to eat.",
+   "assignment": "1. Write a talk of eight lines in which two brothers solve a conflict about washing plates with the five steps.\n2. Find three fair answers: two sisters share a bed, one wants the light on to read, the other wants to sleep.\n3. Write a good \"sorry\" for a borrowed book that got wet.\nAnswers:\n1. Pupils' own work\n2. For example: read earlier; read in another room; a small light turned away for ten minutes\n3. For example: I let your book get wet. I am sorry. I will dry it and ask how I can make it good.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Five steps to solve a conflict",
+     "alt": "Five boxes from top to bottom: 1 stop, 2 tell, 3 listen, 4 look for answers, 5 agree and try, each with a sentence beside it."
+    },
+    {
+     "n": 2,
+     "title": "Three answers for case A",
+     "alt": "A table: music only is fair for Obi but not for Ngozi; first read, then music is fair for both and can be done; build a new room is fair for both but cannot be done."
+    }
+   ],
+   "care": "Read this first: Nobody plays a real quarrel. Violence is never settled by role play or by asking a child to forgive. Report such cases by the child protection rules of your school. Ask about allergy before you share the orange."
+  },
+  {
+   "id": "p5-pre-vocational-studies-2-08",
+   "term": 2,
+   "week": 8,
+   "topic": "Management of Personal and Family Resources",
+   "subtopic": "What resources are and what each can do",
+   "minutes": 40,
+   "covers": [],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. say what resources and resource management are\n2. tell personal from family resources\n3. name uses of six resources\n4. show how one resource can stand in for another",
+   "materials": "Figures 1 and 2, a stone, a cup of water, an empty purse, a watch or clock, slips of paper.",
+   "previous_knowledge": "Pupils know families and how to solve conflicts, for example about work and money.",
+   "introduction": "Tell an old fable in your own way: \"A crow found a jar. The water in it stood too low for its beak. It had no cup and no money. Only stones lay there. An hour later it was drinking.\" Ask, \"What did the crow have, besides stones?\" (Time, strength, an idea.)",
+   "presentation": "Step 1: Two meanings. Write: \"A resource is anything that we can use to reach a goal.\" Then: \"Resource management is planning and using resources so that we reach our goals without waste.\" The crow had few things, but it managed them well.\n\nStep 2: Personal or family? Draw Figure 1 on the board, two circles that overlap. Personal resources belong to one person: energy, time, skills, clothes, a school bag. Family resources are used by all: money for the home, the house, land, furniture, tools. In the middle stand things that can be both: a bicycle, a phone, books. Pupils write a slip and stick it into the right part. If somebody has few things to name, skills count as well: singing, running, making people laugh, speaking two languages.\n\nStep 3: Uses. For each resource the class finds a use. Energy: working, learning, playing. Time: study, rest, helping. Skills: earning, mending, teaching others. Money: food, rent, school, saving. House: shelter, a place to meet, sometimes a shop. Land: garden, fruit trees. Friends and neighbours are resources, too: advice and help.\n\nStep 4: Swap game. One resource can take the place of another. Draw Figure 2. \"A shelf costs 6,000 naira. The wood costs 2,000 naira, and Uncle Femi can build it in 3 hours. What does the family save?\" 6,000 - 2,000 = 4,000 naira. \"What did they use instead of the money?\" (Time and skill.) Groups look for more swaps: walk instead of paying for a tricycle, sew on a button instead of buying a shirt, ask a neighbour for a ladder instead of buying one.\n\nStep 5: Some resources come back, some do not. Ask, \"Which can you store for tomorrow?\" Money, food and water, yes. \"And yesterday's time?\" No. Time is equal for all: 24 hours. Energy comes back after sleep and food. Clean air, water and trees are resources of the whole community. Pupils finish the sentence, \"The resource that I want to use better is ...\" silently in the notebook.\n\nBoard summary:\nA resource is anything that we can use to reach a goal.\nResource management is planning and using resources so that we reach our goals without waste.\nPersonal resources: energy, time, skills, clothes, school bag\nFamily resources: money, house, land, furniture, tools\nBoth: bicycle, phone, books\nUses: money for food, rent, school and saving; time for study, rest and helping; land for a garden\nOne resource can take the place of another.\nShelf: 6,000 - 2,000 = 4,000 naira saved with time and skill\nLost time does not come back.",
+   "evaluation": "1. What is a resource?\n2. What is resource management?\n3. Name two personal and two family resources.\n4. Give three uses of money in a family.\n5. A bag costs 3,500 naira. Making it costs 900 naira for cloth. How much is saved, and which resources are used instead?\n6. Which resource can never be stored?\nAnswers:\n1. Anything that we can use to reach a goal\n2. Planning and using resources so that we reach our goals without waste\n3. For example: time, skills; money, house\n4. Any three: food, rent, school, saving, health\n5. 3,500 - 900 = 2,600 naira; time and skill\n6. Time",
+   "conclusion": "Put the stone, the cup, the empty purse and the watch in front of the class. Pupils tell for each one how it can be a resource. For the empty purse: a skill can fill it.",
+   "assignment": "1. Write a table with six resources and one use of each.\n2. Find two swaps in which a skill takes the place of money.\n3. Finish the story of the crow and name its three resources.\nAnswers:\n1. As in Step 3\n2. For example: cutting hair at home, mending a chair, growing vegetables\n3. It dropped stones into the jar until the water rose; stones, time (or strength) and an idea",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Personal and family resources",
+     "alt": "Two circles that overlap. Personal: energy, time, skills, clothes, school bag. Family: money, house, land, furniture, tools. In the middle, both: bicycle, phone, books."
+    },
+    {
+     "n": 2,
+     "title": "Buying or making a shelf",
+     "alt": "Two bars. Buying costs 6,000 naira. Making costs 2,000 naira for wood. The part of 4,000 naira that is saved is paid with 3 hours of time and with skill."
+    }
+   ],
+   "care": "Read this first: Do not ask what a family owns. Praise skills, time and ideas as much as things. Prices are examples."
+  },
+  {
+   "id": "p5-pre-vocational-studies-2-09",
+   "term": 2,
+   "week": 9,
+   "topic": "Management of Personal and Family Resources",
+   "subtopic": "Plan, do, check: guidelines for time and money",
+   "minutes": 40,
+   "covers": [],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. name five guidelines for managing resources\n2. make a time plan for an afternoon\n3. make a small budget with saving\n4. check a plan and improve it",
+   "materials": "Figures 1 and 2, exercise books, ruler, class play money or paper slips.",
+   "previous_knowledge": "Pupils know personal and family resources and their uses.",
+   "introduction": "Read two weeks of Bolu's diary. \"Week 1: Money on Monday, sweets on Monday, nothing left on Tuesday. Forgot homework, no time.\" \"Week 2: Bought a pen, saved some, homework before play.\" Ask, \"Has Bolu got more money or more hours in week 2?\" (No.) \"What is different?\"",
+   "presentation": "Step 1: Five guidelines. Write them and let pupils say an example.\n1. Set a goal: what do I want?\n2. Put needs before wants. A need is something we cannot live or learn without; a want is nice to have.\n3. Make a plan before you spend time or money.\n4. Use things with care, share and repair.\n5. Check at the end: did it work? What do I change?\nDraw Figure 1, the ring plan, do, check, improve.\n\nStep 2: Need or want? Call out things. Pupils stand for needs and sit for wants: food, a toy car, medicine, a third pair of trainers, an exercise book, ice cream, clean water. Talk about doubtful ones. A phone may be a need for a trader and a want for a child.\n\nStep 3: Plan an afternoon. From 14.00 to 20.00 there are 6 hours. \"What must be in it?\" Lunch and rest 1 hour, homework 1 hour, work at home 1 hour, play 2 hours, supper and washing 1 hour. 1 + 1 + 1 + 2 + 1 = 6 hours. Hard work comes when the head is fresh. Pupils draw a bar with six fields and write in their plan. Rest and play belong to a good plan.\n\nStep 4: Plan the money. A budget is a plan for money that comes in and goes out. Draw Figure 2, the budget of the Garba family for one week, an example with 20,000 naira: food 10,000, transport 3,000, light and water 2,500, school things 1,500, saving 2,000, other 1,000. Add up: 10,000 + 3,000 + 2,500 + 1,500 + 2,000 + 1,000 = 20,000 naira. \"Which part is saved?\" 2,000 out of 20,000 is 1/10. \"How long must they save for a table of 16,000 naira?\" 16,000 ÷ 2,000 = 8 weeks.\n\nStep 5: Something happens. Say, \"The zip of the school bag breaks. The repair costs 800 naira. Where does the money come from?\" (From \"other\"; 1,000 - 800 = 200 naira are left.) \"And if it costs 1,500 naira?\" Groups decide which wants can wait. Remind pupils that they do not tell the class how much money there is at home.\n\nBoard summary:\nGuidelines for managing resources:\n1. Set a goal.\n2. Needs before wants\n3. Make a plan.\n4. Use with care, share, repair.\n5. Check and improve.\nTime plan 14.00 to 20.00: 6 hours = rest 1, homework 1, work at home 1, play 2, supper and washing 1\nA budget is a plan for money that comes in and goes out.\nExample 20,000 naira: food 10,000, transport 3,000, light and water 2,500, school 1,500, saving 2,000, other 1,000\nSaved: 2,000 of 20,000 = 1/10\nTable of 16,000 naira: 16,000 ÷ 2,000 = 8 weeks",
+   "evaluation": "1. Name the five guidelines.\n2. What is the difference between a need and a want?\n3. What is a budget?\n4. A family has 15,000 naira and spends 13,200 naira. How much can it save?\n5. Ada saves 250 naira a week. How long does she need for a book of 2,000 naira?\n6. Why do rest and play belong to a time plan?\nAnswers:\n1. Set a goal, needs before wants, make a plan, use with care, check and improve\n2. A need is something we cannot live or learn without; a want is nice to have\n3. A plan for money that comes in and goes out\n4. 15,000 - 13,200 = 1,800 naira\n5. 2,000 ÷ 250 = 8 weeks\n6. Body and head need them; then we work better",
+   "conclusion": "Write Bolu's third week together: five short lines, one for each guideline. The class compares with week 1 and says which line helped Bolu most.",
+   "assignment": "1. Make a time plan for next Saturday from 8.00 to 14.00. The hours must add up to 6.\n2. Make a budget for 1,000 naira for a class drink with fruit: things, amounts, rest.\n3. Sort: rice, sweets, school fees, balloon, soap, soft drink.\nAnswers:\n1. Pupils' own work; the sum is 6 hours\n2. Pupils' own work; all parts together are 1,000 naira\n3. Needs: rice, school fees, soap. Wants: sweets, balloon, soft drink",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Plan, do, check, improve",
+     "alt": "Four words in a ring with arrows: plan, do, check, improve."
+    },
+    {
+     "n": 2,
+     "title": "Budget of the Garba family for one week (example)",
+     "alt": "Six bars in naira: food 10,000; transport 3,000; light and water 2,500; saving 2,000; school things 1,500; other 1,000. Together 20,000 naira."
+    }
+   ],
+   "care": "Read this first: Nobody tells how much money there is at home. The budget is an invented example; change the prices to those of your town."
+  },
+  {
+   "id": "p5-pre-vocational-studies-2-10",
+   "term": 2,
+   "week": 10,
+   "topic": "Sewing Tools and Equipment",
+   "subtopic": "Meaning, five classes and a tool for each job",
+   "minutes": 40,
+   "covers": [],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. say what sewing tools and equipment are\n2. sort sewing tools into five classes\n3. choose the right tool for a job\n4. estimate and measure lengths with a tape",
+   "materials": "Figures 1 and 2, tape measure, tailor's chalk, thread, thimble, blunt scissors, a cushion with pins that stays with the teacher, cloth scraps, five sheets of paper.",
+   "previous_knowledge": "Pupils know from Primary 4 the five families of Home Economics tools.",
+   "introduction": "Tell a detective story: \"In the night somebody shortened the curtain. The detective finds five traces: a white line, a blue thread, tiny bits of cloth, a row of small holes, and a smooth fold that is still warm.\" Ask, \"Which five tools were here?\" (Chalk, needle and thread, scissors, pins, iron.)",
+   "presentation": "Step 1: Meaning. Sewing tools are small things that we hold in the hand to make or mend articles of cloth. Sewing equipment is larger, for example the sewing machine, the ironing board and the cutting table. Tools do not make a tailor, but a tailor without good tools loses time and spoils cloth.\n\nStep 2: Five classes. Write the names on five sheets and hang them up. Draw Figure 1 on the board.\nMeasuring tools: tape measure, ruler.\nMarking tools: tailor's chalk, tracing wheel, which presses small dots along a line.\nCutting tools: big shears for cloth, small scissors for thread, pinking shears, which cut a zigzag edge that frays less.\nStitching tools: needle, thread, pins, thimble, machine.\nPressing tools: iron, ironing board, pressing cloth.\nPupils carry your samples or name cards to the right sheet. Needles, pins and shears stay with you.\n\nStep 3: Right tool, wrong tool. Read sentences. Pupils correct them. \"I measure my waist with a stiff ruler.\" (Tape, because it bends round the body.) \"I mark dark cloth with dark chalk.\" (Light chalk.) \"I cut paper with the good shears.\" (No, paper makes them blunt.) \"I push the needle through thick cloth with my bare finger.\" (Thimble.)\n\nStep 4: Guess and measure. In pairs pupils first guess and then measure with a tape three things: the width of the desk, the length of an exercise book, the length of a sleeve on a shirt that hangs on a hanger. They write guess, measure and difference. \"I guessed 55 cm and measured 60 cm. The difference is 60 - 55 = 5 cm.\" The pair with the smallest differences wins. We do not measure the body of a classmate without asking, and nobody has to be measured.\n\nStep 5: The order of work. Draw Figure 2 as a line of five fields: measure, mark, cut, stitch, press. Pupils write one tool under each. Ask, \"What happens if we cut before we mark?\" A saying of tailors in many countries is: measure twice, cut once.\n\nBoard summary:\nSewing tools are small things that we use by hand to make or mend articles of cloth. Sewing equipment is larger.\nFive classes:\n1. Measuring: tape measure, ruler\n2. Marking: tailor's chalk, tracing wheel\n3. Cutting: shears, small scissors, pinking shears\n4. Stitching: needle, thread, pins, thimble, sewing machine\n5. Pressing: iron, ironing board, pressing cloth\nOrder of work: measure, mark, cut, stitch, press\nMeasure twice, cut once.\nPaper makes cloth shears blunt.\nExample: guess 55 cm, measure 60 cm, difference 5 cm",
+   "evaluation": "1. What are sewing tools?\n2. Name the five classes of sewing tools.\n3. What is a thimble for?\n4. Why do we use a tape and not a ruler for the waist?\n5. What is special about pinking shears?\n6. Tola guessed 48 cm and measured 53 cm. What is the difference?\nAnswers:\n1. Small things that we use by hand to make or mend articles of cloth\n2. Measuring, marking, cutting, stitching, pressing\n3. It protects the finger that pushes the needle\n4. The tape bends round the body\n5. They cut a zigzag edge that frays less\n6. 53 - 48 = 5 cm",
+   "conclusion": "Read the detective story once more. The class puts the five traces into the order in which the person worked and names the class of each tool.",
+   "assignment": "1. Make a table with the five classes and two tools in each.\n2. Measure three things at home with a tape or ruler. Guess first. Write guess, measure and difference.\n3. Which tool do you need: to cut a loose thread, to mark a pocket, to smooth a seam?\nAnswers:\n1. As on the board\n2. Pupils' own work\n3. Small scissors, tailor's chalk, iron (used by an adult)",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Five classes of sewing tools",
+     "alt": "Five rows of small drawings. Measuring: tape, ruler. Marking: chalk, tracing wheel. Cutting: shears, pinking shears. Stitching: needle and thread, thimble, pins. Pressing: iron, ironing board."
+    },
+    {
+     "n": 2,
+     "title": "The order of work",
+     "alt": "Five boxes in a row: measure, mark, cut, stitch, press. Under each one is an empty box for a tool."
+    }
+   ],
+   "care": "Read this first: You keep needles, pins and shears and count them before and after. Nobody measures the body of a classmate without asking; use a shirt on a hanger."
+  },
+  {
+   "id": "p5-pre-vocational-studies-3-01",
+   "term": 3,
+   "week": 1,
+   "topic": "Sewing Tools and Equipment",
+   "subtopic": "Caring for sewing tools; practical: a stuffed pincushion",
+   "minutes": 40,
+   "covers": [],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. state six rules for the care of sewing tools\n2. explain why needles rust and what prevents it\n3. make a stuffed pincushion in the right order\n4. count pins and needles before and after work",
+   "materials": "Figures 1 and 2, for each pupil: a circle of cloth 16 cm wide cut by the teacher, clean dry cotton waste or cloth scraps, strong thread or a rubber band, a bottle cap or small lid, glue; a few pins and needles that stay with the teacher.",
+   "previous_knowledge": "Pupils know the five classes of sewing tools.",
+   "introduction": "Show a drawing of a drawer: needle, buttons, threads, chalk and scissors all in one knot. \"Madam Bose looks for a needle. She puts her hand in.\" Pupils draw in their breath. Ask, \"What will happen? What does this drawer need?\"",
+   "presentation": "Step 1: Rules of care. Draw Figure 1 on the board. For each tool there is one danger and one care. Needles and pins rust and get lost: keep them dry in a cushion and count them. Shears become blunt: only for cloth, close them, hang them up or keep them in a case. The tape stretches and tears: roll it up loosely, do not knot it. Chalk breaks: keep it in a small tin. The iron: let it cool standing, wipe it when it is cold, an adult does this. The machine: cover it against dust, an adult puts a little oil at the places named in its book.\n\nStep 2: Why needles rust. A needle is made of steel. Water and air together make steel rust. A rusty needle leaves brown spots and tears the cloth. So the filling of a pincushion must be dry. Ask, \"Would wet cotton be a good filling?\" (No.)\n\nStep 3: Make the cushion. Draw Figure 2 and show each move.\n1. Lay the cloth circle down with the good side below. Put a ball of cotton waste, as big as a lime, in the middle.\n2. Gather the edge all round with the fingers.\n3. Press the ball firm and tie the neck tightly with thread or a rubber band. The partner holds.\n4. Turn it over. Glue the neck into the bottle cap, so that the cushion stands.\nNo needle is needed for this work. While the glue dries, pupils write their names on the cap.\n\nStep 4: Test and count. You come round with five pins and stick them into each cushion. A firm cushion holds them upright. A soft one needs more filling. Then practise the counting rule: \"I took out five, I put in five.\" Take the pins out again and count them aloud with the class. If one is missing, nobody walks about until it is found; a magnet helps.\n\nStep 5: Tidy up. Threads and scraps go into a bag for the next filling. Tables are wiped so that no glue stays. Hands are washed. The finished cushions stand in a row, and each pupil says one rule of care.\n\nBoard summary:\nCare of sewing tools\nNeedles and pins: dry, in a cushion, counted\nShears: only for cloth, closed, in a case\nTape: rolled up loosely\nChalk: in a tin\nIron: cools standing; an adult wipes it when it is cold.\nMachine: covered; an adult oils it.\nSteel rusts when water and air come to it. The filling of a cushion must be dry.\nPincushion: lay down the circle, put in the ball, gather, press and tie, glue into the cap\nRule: five out, five in. A lost pin is looked for at once.",
+   "evaluation": "1. Why must the filling of a pincushion be dry?\n2. What do water and air do to steel?\n3. Why are cloth shears not used for paper?\n4. Put in order: tie, gather, put in the ball, glue into the cap.\n5. What do we do when a pin is missing?\n6. How should a tape measure be kept?\nAnswers:\n1. Damp filling makes needles rust\n2. They make it rust\n3. Paper makes them blunt\n4. Put in the ball, gather, tie, glue into the cap\n5. Nobody walks about; we look for it at once, for example with a magnet\n6. Rolled up loosely, without knots",
+   "conclusion": "Go back to the drawer of Madam Bose. Row by row the class puts one thing in order, until every tool has its place. \"Now she may put her hand in.\"",
+   "assignment": "1. Write six rules of care, one for each tool.\n2. Show the cushion at home and explain why it is not a toy. Write what you said.\n3. There were 25 pins. 7 are in the cloth and 15 in the cushion. How many are missing?\nAnswers:\n1. As on the board\n2. Pupils' own work, for example: Pins can hurt small children. The cushion stands high up.\n3. 7 + 15 = 22; 25 - 22 = 3 pins",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Care of six sewing tools",
+     "alt": "A table with tool, danger and care: needles and pins, shears, tape, chalk, iron and machine."
+    },
+    {
+     "n": 2,
+     "title": "Making a pincushion without sewing",
+     "alt": "Four pictures: 1 a ball of filling lies on a circle of cloth, 2 the edge is gathered, 3 the ball is pressed and the neck is tied, 4 the cushion is glued into a cap and holds pins."
+    }
+   ],
+   "care": "Read this first: You alone hold the pins and count five out, five in. Search for a lost pin before anybody moves. Use harmless glue and dry clean filling; cushions go home without pins."
+  },
+  {
+   "id": "p5-pre-vocational-studies-3-02",
+   "term": 3,
+   "week": 2,
+   "topic": "Cooking Tools and Equipment",
+   "subtopic": "What tools are made of and how to treat each",
+   "minutes": 40,
+   "covers": [],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. tell cooking tools from cooking equipment\n2. name five materials of cooking tools\n3. give the right care for each material\n4. state four rules for using cooking tools",
+   "materials": "Figures 1 and 2, a wooden spoon, a metal spoon, a plastic bowl, a clay pot or a piece of one, an enamel or steel pot, a cup, cards.",
+   "previous_knowledge": "Pupils know how to care for sewing tools.",
+   "introduction": "Line up the wooden spoon, the plastic bowl and the pot. Say, \"All three went to the doctor. The wooden spoon says, 'I was in water for two days and I swell.' The bowl says, 'I sat near the stove and my face melted.' The pot says, 'Somebody rubbed me with sand, and I am scratched.'\" Ask, \"What did their owner not know?\"",
+   "presentation": "Step 1: Tools and equipment. Cooking tools are small things that we use by hand to prepare, cook and serve food: spoon, knife, grater, sieve, pot. Cooking equipment is larger and does a big part of the work: cooker, oven, refrigerator, blender. Pupils call out things from an invented kitchen, and the class answers \"tool\" or \"equipment\".\n\nStep 2: Uses. Play \"Three uses\". Hold up the wooden spoon: stirring, tasting for the cook with a clean second spoon, serving. The bowl: washing rice, mixing dough, covering food. The pot: boiling, stewing, steaming. A good tool has many uses. A very special tool, such as an egg slicer, has only one. Ask, \"Which would you buy first with little money?\"\n\nStep 3: Five materials. Draw Figure 1 on the board and read each row.\nWood: does not get hot and does not scratch; do not soak, dry in air.\nSteel, iron and aluminium: get hot fast, strong; dry well, iron rusts.\nPlastic: light and cheap; keep away from heat, throw away when it has deep scratches.\nClay: keeps food warm; breaks, let it cool slowly.\nGlass and enamel: easy to clean; break or chip, do not use a chipped cup.\nPupils find the three patients of the introduction and give the right advice.\n\nStep 4: Seven looks. Draw Figure 2. Before we use a tool we look: clean, dry, whole, right for the job. During the work: handles inwards, dry cloth or pot holder, away from small children. The knife, the blender and the cooker are used by an adult or with an adult close by. An electric tool is never touched with wet hands.\n\nStep 5: Match game. Groups get cards with tools and cards with care. They lay pairs: wooden board with \"wash, rinse, dry standing\"; iron pan with \"dry at once, rub with a little oil\"; plastic bowl with \"away from the stove\"; clay pot with \"let it cool slowly\"; sieve with \"brush the holes from both sides\". One group explains its pairs to another.\n\nBoard summary:\nCooking tools are small and used by hand. Equipment is larger: cooker, oven, blender.\nMaterials and care:\nwood: not hot in the hand; do not soak, dry in air\nmetal: hot fast; dry well, iron rusts\nplastic: light; keep away from heat\nclay: keeps food warm; let it cool slowly\nglass and enamel: easy to clean; chipped things are thrown away\nBefore use: clean, dry, whole, right for the job\nDuring use: handles inwards, pot holder, away from small children\nKnife, blender and cooker only with an adult\nNever touch electric tools with wet hands.",
+   "evaluation": "1. What is the difference between a cooking tool and cooking equipment?\n2. Why should a wooden spoon not lie in water for long?\n3. Which material must be kept away from heat?\n4. What do we do with an iron pan after washing?\n5. What do we look for before we use a tool?\n6. Why do we not drink from a chipped glass?\nAnswers:\n1. A tool is small and used by hand; equipment is larger and does a big part of the work\n2. It swells and can crack\n3. Plastic\n4. Dry it at once and rub it with a little oil\n5. It must be clean, dry, whole and right for the job\n6. It can cut the lips, and small pieces can come off",
+   "conclusion": "The three patients come back, healthy. Each one says to its owner one sentence: \"Please never ..., please always ...\" The class adds the fourth patient, a clay pot.",
+   "assignment": "1. Make a table: five materials, one tool and one care for each.\n2. Look at three cooking tools at home with an adult. Write name, material and whether they are clean, dry and whole.\n3. Which one is equipment? Sieve, oven, ladle, refrigerator, grater.\nAnswers:\n1. As on the board, for example wood: spoon, do not soak\n2. Pupils' own work\n3. Oven and refrigerator",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Materials of cooking tools",
+     "alt": "A table: wood is not hot in the hand, do not soak; metal gets hot fast and is strong, dry well; plastic is light and cheap, keep away from heat; clay keeps food warm, cool slowly; glass and enamel are easy to clean, no chipped cups."
+    },
+    {
+     "n": 2,
+     "title": "Seven looks",
+     "alt": "Two check lists. Before I use it: clean, dry, whole, right for the job. While I use it: handles inwards, dry pot holder, small children away."
+    }
+   ],
+   "care": "Read this first: Show no sharp knife. Pots are cold and empty. Pupils touch no plugs. Broken glass or clay is picked up by you with a brush."
+  },
+  {
+   "id": "p5-pre-vocational-studies-3-03",
+   "term": 3,
+   "week": 3,
+   "topic": "Cooking Tools and Equipment",
+   "subtopic": "Cleaning agents; practical: scouring powder from eggshells",
+   "minutes": 40,
+   "covers": [],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. say what a cleaning agent is and name five\n2. make scouring powder from clean eggshells\n3. clean a stained spoon or lid and compare\n4. choose the right agent for a tool",
+   "materials": "Figure 1, eggshells that the teacher has washed, boiled for 10 minutes and dried, a mortar and pestle or a stone and a strong bag, a fine sieve, a clean jar with a label, liquid or bar soap, wet cloths, stained metal spoons or lids, soap for the hands.",
+   "previous_knowledge": "Pupils know materials of cooking tools and their care.",
+   "introduction": "Show a spoon with a dark tea or soot stain. Wipe it with a dry cloth, then with a wet one. \"Still dirty!\" Then put the bag of eggshells on the table. \"Yesterday this was waste. Today it shall make the spoon shine.\" Let pupils guess how.",
+   "presentation": "Step 1: Three ways to clean. A cleaning agent is something that helps to take dirt away. Some loosen fat: soap and liquid soap. Some rub: fine powder, a sponge, clean fine sand for the outside of black pots. Some are sour and take off spots: lime or lemon juice. Clean water carries all of it away. Bleach, caustic soda and toilet cleaner are strong chemicals. They do not belong on children's hands and are never mixed.\n\nStep 2: What we make. Draw Figure 1 on the board. Eggshell is softer than steel, so its fine powder rubs dirt off without deep scratches. You have boiled the shells before, because raw shells can carry germs. A pupil with an allergy to egg writes the label and does not touch the powder.\n\nStep 3: Make the powder. Groups work in turn.\n1. Put the dry shells into the mortar or bag and crush them.\n2. Pound until they are like flour. Keep the face away and do not blow, so that no dust gets into eyes and nose.\n3. Sieve. The coarse rest goes back into the mortar.\n4. Fill the fine powder into the dry jar.\n5. Write the label: \"Scouring powder, eggshell. Not food.\" with the date.\n\nStep 4: Test it like a scientist. Take two equal stained lids. Lid A gets soap and water, lid B gets soap, water and half a teaspoon of powder. Pupils rub each 30 times in small circles, rinse and compare. Ask, \"Why do we rub both the same number of times?\" (Only then is the test fair.) The powder is not for glass, plastic, painted or non-stick things, because it can scratch them or make them dull.\n\nStep 5: Which agent for what? Pairs decide: greasy plate (soap and warm water from an adult); black outside of an old iron pot (fine sand or powder); tea spot in a steel cup (powder or lime juice); drinking glass (soap only). Then all rinse well, dry the tools and wash their hands. The jar is kept away from the food shelf.\n\nBoard summary:\nA cleaning agent helps to take dirt away.\nSoap loosens fat. Powder rubs. Lime juice takes off spots. Water carries dirt away.\nScouring powder from eggshells:\n1. An adult boils and dries the shells.\n2. Crush and pound them.\n3. Sieve.\n4. Fill into a dry jar.\n5. Label: Not food\nUse: soap, water, half a teaspoon of powder, small circles, rinse\nNot for glass, plastic, painted or non-stick things\nStrong chemicals are only for adults and are never mixed.\nA fair test: the same stain, the same number of rubs",
+   "evaluation": "1. What is a cleaning agent?\n2. What does soap do to fat?\n3. Why must the eggshells be boiled first?\n4. Why did both lids get 30 rubs?\n5. Name two things that must not be cleaned with the powder.\n6. Why does the label say \"Not food\"?\nAnswers:\n1. Something that helps to take dirt away\n2. It loosens it\n3. Raw shells can carry germs\n4. To make the test fair\n5. Any two: glass, plastic, painted things, non-stick pans\n6. So that nobody takes the powder for salt or flour",
+   "conclusion": "Hold the shining spoon beside a stained one. Pupils explain to an imaginary visitor in three sentences what the powder is, how it was made and what it must not touch.",
+   "assignment": "1. Write the five steps for making scouring powder in your notebook.\n2. Choose the agent: oily plate, tea spot in a steel cup, drinking glass.\n3. Half a teaspoon is needed for one lid. How many teaspoons for 14 lids?\nAnswers:\n1. As on the board\n2. Soap; powder or lime juice; soap only\n3. 14 ÷ 2 = 7 teaspoons",
+   "figures": [
+    {
+     "n": 1,
+     "title": "From eggshell to scouring powder",
+     "alt": "Four pictures with arrows: boiled and dry eggshells, a mortar with pestle, a sieve with fine powder below, a closed jar with the label Not food."
+    }
+   ],
+   "care": "Read this first: Boil the shells for 10 minutes and dry them. Pupils allergic to egg do not touch them. Avoid dust: tie a cloth over nose and mouth. No bleach. Label the jar Not food and keep it away from food."
+  },
+  {
+   "id": "p5-pre-vocational-studies-3-04",
+   "term": 3,
+   "week": 4,
+   "topic": "Food Safety and Cooking Methods",
+   "subtopic": "How germs get into raw food, and why we cook",
+   "minutes": 40,
+   "covers": [],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. say what food safety means\n2. find six risks on the way of raw food\n3. keep raw meat apart from other food\n4. give four reasons for cooking food",
+   "materials": "Figure 1, two cutting boards or two pieces of cardboard, green chalk powder, a tomato, a cloth, water, soap.",
+   "previous_knowledge": "Pupils know clean cooking tools and cleaning agents.",
+   "introduction": "Rub a little chalk powder on a board; it stands for the germs of raw chicken. Put a \"washed\" tomato on the same board and lift it up. \"The tomato was clean a moment ago. Who put germs on it?\" (The board.) \"We cannot see real germs. That is why we need rules.\"",
+   "presentation": "Step 1: What food safety means. Write: \"Food safety means handling food in such a way that it does not make people sick.\" Food that carries germs or harmful things is called contaminated. It may look and smell quite normal.\n\nStep 2: Six risks. Draw Figure 1 on the board and follow the way of a chicken and some vegetables from the farm to the kitchen. Risk 1: dung or dirty water on vegetables. Risk 2: flies and dust in an open market. Risk 3: a hot day in a bag without cooling. Risk 4: dirty hands, long nails or an open wound of the cook. Risk 5: raw meat touches food that is eaten raw. Risk 6: rats, chemicals or insect spray in the store. For each risk pupils find a guard: wash with safe water, cover, buy last and cool quickly, wash hands and cover wounds, two boards, closed tins and chemicals in another place.\n\nStep 3: Two boards. Two pupils show it with the boards. One board is only for raw meat, the other for vegetables, fruit and bread. If there is only one, vegetables are cut first, then meat, and then the board is washed with soap and hot water by an adult. Raw meat stands at the bottom of the refrigerator, so that no drop falls on other food. After touching raw meat or eggs, hands are washed with soap at once, for about 20 seconds.\n\nStep 4: Why do we cook? Collect reasons and write them. Heat kills most germs. Cooked food is softer and easier to chew and digest: think of beans or yam. Cooking gives taste, smell and colour. Some foods lose harmful parts, for example red beans and cassava, which must be well prepared. Ask, \"Does heat repair rotten food?\" (No. Some poisons stay. Rotten food is thrown away.)\n\nStep 5: Food inspectors. Read three scenes. \"Mrs Etim buys fish first and then walks round the market for two hours.\" \"Garba cuts salad on the meat board.\" \"Sade tastes with a spoon and puts it back into the pot.\" Pupils name the risk and say it better. Remember also allergies: whoever cooks for others asks which foods they must not eat.\n\nBoard summary:\nFood safety means handling food in such a way that it does not make people sick.\nContaminated food carries germs or harmful things. It may look normal.\nRisks: dirty water, flies and dust, heat, dirty hands and wounds, raw meat on other food, rats and chemicals\nGuards: wash, cover, cool, clean hands, two boards, closed stores\nWhy we cook:\n1. Heat kills most germs.\n2. Food gets soft and easy to digest.\n3. It gets a better taste.\n4. Some harmful parts are destroyed.\nCooking does not make rotten food good.\nWe ask about allergies before we cook for others.",
+   "evaluation": "1. What does food safety mean?\n2. What is contaminated food?\n3. Name three risks for raw food.\n4. Why do we need two cutting boards?\n5. Give three reasons for cooking food.\n6. Can we cook meat that smells rotten and then eat it? Why?\nAnswers:\n1. Handling food in such a way that it does not make people sick\n2. Food that carries germs or harmful things\n3. Any three: dirty water, flies and dust, heat, dirty hands, raw meat on other food, rats, chemicals\n4. So that germs from raw meat do not come on food that is eaten raw\n5. Any three: heat kills germs, food gets soft, better taste, harmful parts are destroyed\n6. No; some poisons stay although it is cooked",
+   "conclusion": "Wash the board and the tomato in front of the class and lay the tomato on the second board. Pupils say step by step what you do and which risk it stops.",
+   "assignment": "1. Draw the way of one food from the market to the plate and mark two risks and their guards.\n2. Help at home to wash vegetables or fruit. Write what you did in the right order.\n3. Correct: \"I cut the chicken and then the onions with the same knife without washing it.\"\nAnswers:\n1. Pupils' own work\n2. For example: wash hands, take off bad parts, wash in clean water, lay on a clean plate\n3. Use another knife, or wash knife, board and hands with soap before the onions, or cut the onions first",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Six risks on the way of raw food",
+     "alt": "Six places with a risk below each: 1 farm, dung and dirty water; 2 market, flies and dust; 3 way home, heat; 4 hands of the cook, dirt and wounds; 5 board, raw meat on other food; 6 store, rats and chemicals."
+    }
+   ],
+   "care": "Read this first: Use chalk powder, no raw meat. The tomato with chalk is not eaten. Do not ask whose kitchen is clean. Diarrhoea with fever or blood needs a clinic."
+  },
+  {
+   "id": "p5-pre-vocational-studies-3-05",
+   "term": 3,
+   "week": 5,
+   "topic": "Food Safety and Cooking Methods",
+   "subtopic": "Cooking methods: good points and weak points",
+   "minutes": 40,
+   "covers": [],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. name six cooking methods\n2. give one merit and one demerit of each\n3. choose a method for a food and a person\n4. plan a simple meal and its safe work",
+   "materials": "Figures 1 and 2, cards with foods and methods, a clock, a pencil. If the school allows it: a covered pot that an adult uses in the school kitchen.",
+   "previous_knowledge": "Pupils know why we cook and how germs get into food.",
+   "introduction": "Write four orders on the board: \"Something light for a sick grandfather. Something quick for a hungry team. Something crisp for a feast. Something soft for a baby.\" Ask, \"All four want sweet potato. Will the cook make the same dish four times?\"",
+   "presentation": "Step 1: Two words. A merit is a good point. A demerit is a weak point. No method is the best for everything; a cook weighs both sides like a trader with a balance.\n\nStep 2: Six methods. Draw Figure 1 on the board. Read it slowly.\nBoiling: in much hot water. Easy; but some vitamins go into the water.\nSteaming: in the steam above the water. Keeps taste and vitamins; but takes longer.\nStewing: slowly in little liquid with a lid. Makes tough meat soft, the sauce is eaten; but needs much time.\nFrying: in hot oil. Quick and crisp; but much fat, and hot oil can burn people and start a fire.\nRoasting and grilling: over or beside dry heat. Good smell, little oil; but burns easily outside while it is raw inside.\nBaking: in the hot air of an oven. Even and brown; but needs an oven and much fuel.\nFor each one pupils name a Nigerian food, for example moin-moin for steaming, puff-puff for frying, boli for roasting, bread for baking.\n\nStep 3: Advice for four guests. Go back to the four orders. Grandfather: boiled or steamed. Team: boiled in small pieces, for small pieces cook faster. Feast: fried or baked. Baby: steamed and mashed without salt. Groups defend their choice with a merit.\n\nStep 4: Safety at the stove. Say which work a child may do: washing, peeling a boiled egg, laying the table, reading the clock, stirring cold things. An adult lights the fire, lifts pots, uses hot oil and sharp knives. Never pour water on burning oil; an adult covers the pan and turns off the heat. Anybody with a burn holds it under cool running water for about 20 minutes, and an adult gets help. No oil, toothpaste, egg or ice goes on it.\n\nStep 5: Plan a simple meal. Draw Figure 2, the plan of a lunch for four: sweet potato and vegetable egg sauce. The table says who does what and when. Lunch is at 13.00. The potatoes need 25 minutes and the sauce 15 minutes. \"When must the potatoes go on the fire at the latest?\" 25 minutes before 13.00 is 12.35. \"And the sauce?\" 12.45. If somebody may not eat egg, beans take its place. If your school has a kitchen, an adult cooks while pupils do their own parts.\n\nBoard summary:\nMerit: a good point. Demerit: a weak point\nBoiling: easy; vitamins go into the water\nSteaming: keeps vitamins; takes longer\nStewing: makes meat soft; needs much time\nFrying: quick and crisp; much fat, danger of burns\nRoasting, grilling: good smell, little oil; burns easily outside\nBaking: even and brown; needs an oven and much fuel\nSafety: an adult lights the fire, lifts pots, uses hot oil and sharp knives. Never pour water on burning oil.\nPlan: potatoes 25 minutes, sauce 15 minutes, lunch at 13.00: start at 12.35 and 12.45",
+   "evaluation": "1. What is a demerit?\n2. Which method keeps vitamins well?\n3. Give one merit and one demerit of frying.\n4. Which method makes tough meat soft in its sauce?\n5. Rice needs 20 minutes. Lunch is at 13.15. When must it be on the fire at the latest?\n6. What must nobody do when oil burns in a pan?\nAnswers:\n1. A weak point\n2. Steaming\n3. Merit: quick and crisp; demerit: much fat or danger of burns\n4. Stewing\n5. 12.55\n6. Pour water on it",
+   "conclusion": "Name a method and point to one half of the class for \"merit\" and to the other for \"demerit\". Each side calls its point. Finish with the four guests: every one gets the right dish.",
+   "assignment": "1. Make a table with six methods, one food, one merit and one demerit.\n2. Yam needs 30 minutes and stew 45 minutes. Supper is at 18.30. When does each start at the latest?\n3. Ask at home how one dish is cooked. Write the method and which work an adult does.\nAnswers:\n1. As in Figure 1\n2. Yam at 18.00, stew at 17.45\n3. Pupils' own work",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Six cooking methods",
+     "alt": "A table with merit and demerit: boiling, steaming, stewing, frying, roasting and grilling, baking."
+    },
+    {
+     "n": 2,
+     "title": "Plan for a simple lunch",
+     "alt": "A table: 12.10 wash and peel sweet potatoes; 12.35 potatoes on the fire for 25 minutes; 12.45 sauce for 15 minutes; 12.50 lay the table; 13.00 eat together. The adult does the peeling and the cooking."
+    }
+   ],
+   "care": "Read this first: Children light no fire and touch no hot oil, hot pot or sharp knife. An adult cooks. Ask about allergies, for example egg. Without a school kitchen the plan on paper is enough."
+  },
+  {
+   "id": "p5-pre-vocational-studies-3-06",
+   "term": 3,
+   "week": 6,
+   "topic": "Record Keeping in Home Economics",
+   "subtopic": "The books of the home: stock, recipe and money",
+   "minutes": 40,
+   "covers": [],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. say what record keeping in Home Economics is\n2. give four reasons for keeping records at home\n3. fill in a stock book for a store cupboard\n4. keep a simple money record with a balance",
+   "materials": "Figures 1 and 2, exercise books, ruler, six empty clean packets or tins as \"store cupboard\".",
+   "previous_knowledge": "Pupils know farm records and how to make a budget.",
+   "introduction": "Play \"What is in the cupboard?\" Show the six packets for ten seconds and cover them. Take one away secretly. Uncover. \"What is missing?\" After two rounds ask, \"Imagine sixty things and four weeks. Who still knows?\" (The one who wrote it down.)",
+   "presentation": "Step 1: Meaning. \"Record keeping in Home Economics is writing down facts about the work, things and money of the home or of a small business, so that we can use them later.\" Ask, \"Which records from the farm do we know?\" (Inventory, diary, egg record, sales record.) The home has books of the same kind.\n\nStep 2: Which books? Stock book: what is in the store. Recipe book: amounts and steps, so that a dish succeeds again. Money record: what came in and went out. Family book: dates of birthdays, vaccinations, repairs and important numbers. A tailor or baker adds an order book: who has ordered what, for which day, with which measurements. Private facts about people are not shown to others.\n\nStep 3: Reasons. Pupils complete sentences. \"With a stock book we do not buy ... (what we still have).\" \"Older food is used ... (first).\" \"With a money record we see where the money ... (goes).\" \"With an order book no customer is ... (forgotten).\"\n\nStep 4: Fill in the stock book. Draw Figure 1 on the board. Rice: 5 kg there, 10 kg bought, 9 kg used. \"How much is left?\" 5 + 10 - 9 = 6 kg. Beans: 3 + 4 - 5 = 2 kg. Salt: 2 packets + 0 - 1 = 1 packet. \"The family wants at least 4 kg of rice and 3 kg of beans in the house. What goes on the list for the market?\" (Beans.) Groups write a stock book for the six packets.\n\nStep 5: Money in, money out. Draw Figure 2. The class kitchen club begins with 2,000 naira. It sells fruit cups for 3,500 naira. It buys fruit for 1,800 naira and cups for 700 naira. After each line the balance is worked out: 2,000 + 3,500 = 5,500; 5,500 - 1,800 = 3,700; 3,700 - 700 = 3,000 naira. The balance is what is left. At the end somebody counts the cash box. If there are only 2,900 naira, 100 naira are missing, and the record tells where to look first. Two pupils always count together; that is fair to both.\n\nBoard summary:\nRecord keeping in Home Economics: writing down facts about the work, things and money of the home or a small business, to use them later\nBooks: stock book, recipe book, money record, family book, order book\nReasons: buy only what is needed, use older food first, see where money goes, forget no customer, repeat good work\nStock: left = there + bought - used\nRice: 5 + 10 - 9 = 6 kg\nMoney: balance = what is left\n2,000 + 3,500 - 1,800 - 700 = 3,000 naira\nWe write at once, with date, clearly and honestly.",
+   "evaluation": "1. What is record keeping in Home Economics?\n2. Name three books or records of a home.\n3. There were 6 tins, 4 were bought and 7 used. How many are left?\n4. What does \"balance\" mean in a money record?\n5. A club has 1,500 naira, takes in 2,400 naira and spends 1,900 naira. Find the balance.\n6. Why do two people count the cash box together?\nAnswers:\n1. Writing down facts about the work, things and money of the home or a small business, to use them later\n2. Any three: stock book, recipe book, money record, family book, order book\n3. 6 + 4 - 7 = 3 tins\n4. The money that is left\n5. 1,500 + 2,400 - 1,900 = 2,000 naira\n6. It is safer against mistakes and fair to both",
+   "conclusion": "Play the cupboard game once more, now with the stock book open. The missing packet is found at once. Ask, \"What was better, your eyes or your book?\" (Both together.)",
+   "assignment": "1. Keep a stock book for your school things for one week: pencils, pens, exercise books, rubber.\n2. Work out: flour 8 kg there, 5 kg bought, 11 kg used.\n3. Start a money record: begin with 1,000 naira, in 600 naira, out 450 naira, in 200 naira. Write the balance after each line.\nAnswers:\n1. Pupils' own work\n2. 8 + 5 - 11 = 2 kg\n3. 1,000; 1,600; 1,150; 1,350 naira",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Stock book for one month",
+     "alt": "A table: rice 5 kg there, 10 bought, 9 used, 6 kg left; beans 3 kg, 4, 5, 2 kg left; salt 2 packets, 0, 1, 1 packet left."
+    },
+    {
+     "n": 2,
+     "title": "Money record of the class kitchen club (naira)",
+     "alt": "A table with date, what, in, out and balance: begin 2,000; fruit cups sold, in 3,500, balance 5,500; fruit, out 1,800, balance 3,700; cups, out 700, balance 3,000."
+    }
+   ],
+   "care": "Read this first: Use the invented club and packets. Nobody tells about the money or the food store at home. Never collect real money without the leave of the head teacher."
+  },
+  {
+   "id": "p5-pre-vocational-studies-3-07",
+   "term": 3,
+   "week": 7,
+   "topic": "Market Home Economics Products",
+   "subtopic": "Costing and packaging",
+   "minutes": 40,
+   "covers": [],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. say what marketing and exhibition mean\n2. work out the cost of one article\n3. set a selling price with a fair profit\n4. choose a package that suits the article",
+   "materials": "Figures 1 and 2, a finished article such as a pincushion or a bookmark, paper, old newspaper, glue, string, a small box.",
+   "previous_knowledge": "Pupils can keep a money record and have made a pincushion.",
+   "introduction": "Hold up a pincushion. \"I sell this for 50 naira. Good business?\" Many say yes. \"Cloth, filling, thread, glue, lid and package cost 120 naira together.\" Silence. \"With each one I sell I lose money, and I have worked for nothing!\" Ask, \"Which sum should I have done first?\"",
+   "presentation": "Step 1: Two words. Marketing is all the work that brings a product to people who need it: finding out what they want, making it well, pricing, packing, showing and selling. An exhibition is a place and time where people show their products so that others can look, ask, order and buy. Home Economics products are for example aprons, cushions, bags, cakes, chin chin or soap. Services can be marketed too, such as braiding hair or decorating a hall.\n\nStep 2: Costing. Costing means working out all that we spend on an article. Draw Figure 1 on the board. For 10 pincushions: cloth 500 naira, filling 100, thread and glue 200, lids 200, packages 200. Together 500 + 100 + 200 + 200 + 200 = 1,200 naira. \"What does one cost?\" 1,200 ÷ 10 = 120 naira. Say that the price of the things, light, transport and packages all belong to it. What is given for nothing is written down as well.\n\nStep 3: The selling price. To the cost we add a profit for our work. One group adds 80 naira: 120 + 80 = 200 naira. All ten sold: 10 × 200 = 2,000 naira. Profit: 2,000 - 1,200 = 800 naira. \"What if we ask 600 naira?\" (Few will buy.) \"And 100 naira?\" (We lose 20 naira on each.) A fair price is above the cost and near the price of others for the same quality.\n\nStep 4: Packaging. A package protects, holds together, informs and makes the article look good. Pupils join: cake with a clean box with a lid; apron with a paper bag; cushion with an open box; soap with a paper band. Food is packed only in new clean material for food, never in printed newspaper, because ink and dirt can get on the food. Ask, \"Which package can be used again or rots?\" (Cloth bag, paper, leaf.) We avoid thin plastic where we can.\n\nStep 5: Fold a bag. Draw Figure 2 and fold with the class: lay a sheet across, fold both sides to the middle and glue, fold up the bottom and glue, open. When the glue is dry, the cushion goes in. Groups check: does it fit, does it hold, does it look clean?\n\nBoard summary:\nMarketing: all the work that brings a product to people who need it\nExhibition: a place and time where people show products, so that others can look, ask, order and buy\nCosting: working out all that we spend on an article\n10 cushions cost 1,200 naira; one costs 1,200 ÷ 10 = 120 naira\nSelling price = cost + profit: 120 + 80 = 200 naira\nProfit for ten: 2,000 - 1,200 = 800 naira\nA package protects, holds, informs and looks good.\nFood needs new clean material, never newspaper.",
+   "evaluation": "1. What is an exhibition?\n2. What does costing mean?\n3. 8 aprons cost 9,600 naira to make. What does one cost?\n4. The cost is 1,200 naira and the profit 400 naira. What is the selling price?\n5. Name the four jobs of a package.\n6. Why is food not packed in newspaper?\nAnswers:\n1. A place and time where people show their products so that others can look, ask, order and buy\n2. Working out all that we spend on an article\n3. 9,600 ÷ 8 = 1,200 naira\n4. 1,200 + 400 = 1,600 naira\n5. It protects, holds together, informs and makes the article look good\n6. Ink and dirt can get on the food",
+   "conclusion": "Hold up the pincushion again. \"What price do you give me now, and why?\" Three pupils answer with cost, profit and price in full sentences.",
+   "assignment": "1. 12 bookmarks cost: card 360 naira, ribbon 240 naira, bags 120 naira. Find the cost of one and a selling price with 40 naira profit.\n2. Design a package for a cake or for an apron and label it with its four jobs.\n3. A group sells 15 articles for 200 naira each. The total cost was 1,800 naira. Find the profit.\nAnswers:\n1. 360 + 240 + 120 = 720 naira; 720 ÷ 12 = 60 naira; 60 + 40 = 100 naira\n2. Pupils' own work\n3. 15 × 200 = 3,000 naira; 3,000 - 1,800 = 1,200 naira",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Costing (example)",
+     "alt": "A table: cloth 500, filling 100, thread and glue 200, lids 200, packages 200, together 1,200 naira; one costs 120 naira; with 80 naira profit the selling price is 200 naira."
+    },
+    {
+     "n": 2,
+     "title": "Folding a paper bag",
+     "alt": "Three pictures: 1 both sides of a sheet are folded over the middle and glued; 2 the bottom is folded up and glued; 3 the bag is opened at the top."
+    }
+   ],
+   "care": "Read this first: Costs and prices are examples. If real food is sold, ask the head teacher, cook and pack it with an adult, and write what is in it for people with allergies."
+  },
+  {
+   "id": "p5-pre-vocational-studies-3-08",
+   "term": 3,
+   "week": 8,
+   "topic": "Market Home Economics Products",
+   "subtopic": "Tagging, displaying and our class exhibition",
+   "minutes": 40,
+   "covers": [],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. write a tag with all important facts\n2. arrange a table so that buyers see everything\n3. speak to a visitor politely and honestly\n4. judge an exhibition with a check list",
+   "materials": "Figures 1 and 2, products made this year (pincushions without pins, bags, drawings, cards, dry okra in a jar), card, string, a punch or pencil for holes, clean cloths, boxes as steps.",
+   "previous_knowledge": "Pupils can work out cost and price and have folded a bag.",
+   "introduction": "Put a nice bag without any paper on the table. A visitor (a pupil) comes and asks nobody, looks, turns it round, shrugs and goes away. Ask, \"Why did the visitor not buy? The bag is good!\" (No name, no price, no facts, no greeting.)",
+   "presentation": "Step 1: The tag. A tag is a small card tied to a product. It speaks when the seller is busy. Draw Figure 1 on the board. A good tag has: name of the article, what it is made of, size, price, how to care for it, maker. For food: list of contents, date and a warning for allergies, for example \"contains groundnut and milk\". The words are short, true and easy to read. We write the group's name, not a child's address or telephone number.\n\nStep 2: Write it. Each group makes two tags. A partner group reads them with these questions: Do I know what it is? Do I know the price? Is anything promised that is not true? Then a hole is made and the tag is tied on, not pinned, so that nobody is pricked.\n\nStep 3: The display. Draw Figure 2. Rules for a table: a clean plain cloth; tall things at the back, small ones in front; boxes under the cloth make steps; similar things together; not too much on one table; the best piece in the middle; prices to the front; good light. Food stands covered and away from soap or glue. Let groups build it and stand back three steps to look.\n\nStep 4: Four roles. During the exhibition one greets and explains, one packs, one takes money and writes the record, one keeps the table tidy. After ten minutes they change. Practise a talk: \"Good morning, welcome. May I show you our pincushion? It is filled with cloth scraps. It costs 200 naira.\" If the visitor only looks: \"Thank you for coming.\" Never pull at people or speak badly of other tables.\n\nStep 5: The class exhibition. Half of the class sells, the other half visits with paper money, then change. Visitors fill in a check list from 1 to 5: tag, order, cleanliness, politeness. At the end each group counts the paper money and compares it with its record: a group sold 4 cushions for 200 naira and 3 cards for 100 naira, that is 800 + 300 = 1,100 naira. Then talk about one thing to do better.\n\nBoard summary:\nA tag is a small card tied to a product.\nFacts on a tag: name, material, size, price, care, maker\nFor food: contents, date, allergy warning\nRules for a display: clean cloth, tall things at the back, small ones in front, similar things together, not too much, prices to the front, food covered\nFour roles: greet and explain, pack, take money and write, keep tidy\nA good seller is polite and honest.\nOur sum: 4 × 200 + 3 × 100 = 800 + 300 = 1,100 naira\nAfter the exhibition: count, compare with the record, improve",
+   "evaluation": "1. What is a tag?\n2. Name four facts that a tag should have.\n3. What must also stand on a tag for food?\n4. Where do tall things stand on the table?\n5. What do you say when a visitor only looks and buys nothing?\n6. A group sells 5 bags for 150 naira and 6 cards for 100 naira. How much comes in?\nAnswers:\n1. A small card tied to a product with important facts about it\n2. Any four: name, material, size, price, care, maker\n3. Contents, date and a warning for allergies\n4. At the back\n5. For example: \"Thank you for coming.\"\n6. 5 × 150 + 6 × 100 = 750 + 600 = 1,350 naira",
+   "conclusion": "The visitor of the beginning comes again. Now the bag has a tag, stands in the middle and somebody greets. The visitor buys. The class names three things that made the difference.",
+   "assignment": "1. Make a tag for a jar of dry okra with five facts.\n2. Draw a display table from the front with at least six products and mark tall and small things.\n3. Write three rules for a visitor of an exhibition.\nAnswers:\n1. For example: Dry okra. Contents: okra only. 100 g. Dried in May. Keep dry. Group Green.\n2. Pupils' own work; tall at the back, small in front\n3. For example: Touch with care. Ask before you open. Thank the seller.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "A good tag",
+     "alt": "A tag on a string: pincushion; material cloth and cloth scraps; size 6 cm wide; price 200 naira; care keep dry; maker Group Blue, Primary 5."
+    },
+    {
+     "n": 2,
+     "title": "A display table from the front",
+     "alt": "A table with cloth and steps. Bags stand on the top step at the back, jars and a cushion on the middle step, two cushions and small cards in front."
+    }
+   ],
+   "care": "Read this first: Cushions are shown without pins. Tags carry no address or telephone number of a child. Real sales and real money only with the leave of the head teacher and with adults present."
+  },
+  {
+   "id": "p5-pre-vocational-studies-3-09",
+   "term": 3,
+   "week": 9,
+   "topic": "Kitchen Sanitation",
+   "subtopic": "Kinds of kitchens, layouts and why a kitchen must be clean",
+   "minutes": 40,
+   "covers": [],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. say what a kitchen is and name three kinds\n2. recognise four kitchen layouts\n3. measure a work triangle\n4. give four reasons for cleaning a kitchen",
+   "materials": "Figures 1 and 2, chalk, a string, a metre rule, three pupils' chairs as store, sink and cooker.",
+   "previous_knowledge": "Pupils know cooking methods, tools and food safety.",
+   "introduction": "Three chairs stand far apart in the room: \"store\", \"sink\", \"cooker\". A pupil makes a pretend soup and walks: tomatoes from the store, wash at the sink, to the cooker, back to the store for salt. The class counts the steps. Then move the chairs closer. \"How many now? What did we save?\"",
+   "presentation": "Step 1: Meaning and kinds. A kitchen is a place where food is stored, prepared and cooked. An outdoor kitchen stands in the yard under a roof or tree; smoke gets away, but rain and dust come in. An indoor kitchen with firewood or charcoal needs a chimney or large openings, for its smoke harms eyes and lungs. A charcoal fire never burns in a closed room: it makes a gas without smell that can kill. A modern kitchen has gas or electric equipment and running water. A mobile kitchen is found in a van or at a food stand. Every kind can be clean, and every kind can be dirty.\n\nStep 2: Four layouts. The layout is the way in which work places are arranged. Draw Figure 1 on the board: one wall, corridor (two walls facing each other), L-shape, U-shape. Pupils show each shape with their hands. \"Which one suits a very small room?\" (One wall.) \"Which gives most work space?\" (U-shape.)\n\nStep 3: The triangle. The lines between store, sink and cooker make the work triangle. Draw Figure 2. Lengths: 2 m, 1.5 m and 2.5 m. \"How long is it once round?\" 2 + 1.5 + 2.5 = 6 m. Compare: another kitchen has 4 m, 3 m and 5 m, together 12 m. \"A cook goes round 10 times. How many metres are saved in the first one?\" (12 - 6) × 10 = 60 m. With string and chairs groups build a triangle of about 6 m.\n\nStep 4: Why clean? Let pupils name what happens in a dirty kitchen and turn it into a reason: germs grow on food rests (we stay healthy); cockroaches, rats and flies come (no pests); fat on the floor makes people slip and fat at the stove can burn (no accidents); bad smell (it is pleasant to work); tools rust and break (things last longer).\n\nStep 5: Clean kitchen, small kitchen. Read the case of Mama Uche: her kitchen is small, with one wall and a stove in the yard. Each evening everything is washed, food is covered and waste is taken out. Next door is a large new kitchen with old food on the floor. Ask, \"In which would you like to eat?\" Say, \"Clean is not the same as rich.\" We do not ask about anybody's kitchen at home.\n\nBoard summary:\nA kitchen is a place where food is stored, prepared and cooked.\nKinds: outdoor kitchen, indoor kitchen with firewood or charcoal, modern kitchen, mobile kitchen\nSmoke harms eyes and lungs; it must get out. No charcoal fire in a closed room\nLayouts: one wall, corridor, L-shape, U-shape\nWork triangle: store, sink, cooker\n2 + 1.5 + 2.5 = 6 m; short ways save time and strength.\nWhy we clean the kitchen:\n1. We stay healthy.\n2. No pests come.\n3. Fewer accidents happen.\n4. It smells good and is pleasant.\n5. Tools last longer.\nClean is not the same as rich.",
+   "evaluation": "1. What is a kitchen?\n2. Name three kinds of kitchen.\n3. Which layout has work places along three walls?\n4. Which three places make the work triangle?\n5. A triangle has sides of 1.5 m, 2 m and 3 m. How long is it once round?\n6. Give three reasons for cleaning the kitchen.\nAnswers:\n1. A place where food is stored, prepared and cooked\n2. Any three: outdoor, indoor with firewood or charcoal, modern, mobile\n3. The U-shape\n4. Store, sink and cooker\n5. 1.5 + 2 + 3 = 6.5 m\n6. Any three: health, no pests, fewer accidents, good smell, tools last longer",
+   "conclusion": "The pretend cook makes the soup again in the new small triangle. The class counts the steps and compares with the first number.",
+   "assignment": "1. Draw one of the four layouts from above and mark store, sink and cooker. Join them with a triangle.\n2. Kitchen A has a triangle of 5 m, kitchen B of 9 m. A cook goes round 12 times. How many metres more is it in B?\n3. Write one good and one weak point of an outdoor kitchen.\nAnswers:\n1. Pupils' own work, compare Figures 1 and 2\n2. (9 - 5) × 12 = 48 m\n3. For example: smoke gets away; rain and dust come in",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Four kitchen layouts",
+     "alt": "Four rooms from above with work places in blue: along one wall; along two facing walls, the corridor; along two walls that meet, the L-shape; along three walls, the U-shape."
+    },
+    {
+     "n": 2,
+     "title": "The work triangle",
+     "alt": "A triangle between store, sink and cooker. The ways are 2 m, 1.5 m and 2.5 m long, together 6 m."
+    }
+   ],
+   "care": "Read this first: Do not ask how the kitchen at home looks. Clear the way before pupils walk with the string. No fire is lit in the lesson."
+  },
+  {
+   "id": "p5-pre-vocational-studies-3-10",
+   "term": 3,
+   "week": 10,
+   "topic": "Kitchen Sanitation",
+   "subtopic": "Cleaning in the right order and preventing kitchen accidents",
+   "minutes": 40,
+   "covers": [],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. name materials for cleaning a kitchen\n2. clean a surface in the right order\n3. name five kitchen accidents and their causes\n4. give a way to prevent each accident",
+   "materials": "Figures 1 and 2, two buckets with water, soap, cloths of two colours, a broom, a mop or floor cloth, a dust pan, a bin, gloves; the classroom is the practice kitchen.",
+   "previous_knowledge": "Pupils know kinds of kitchens, layouts and reasons for cleaning.",
+   "introduction": "Write a confused plan on the board: \"Mop the floor. Then wipe the shelves. Then sweep. Then wash the plates.\" Ask, \"What will the floor look like at the end?\" Pupils laugh. \"Cleaning has an order, like getting dressed: first the socks, then the shoes.\"",
+   "presentation": "Step 1: Materials. Lay them out and let pupils name the use: broom and dust pan for dry dirt, two buckets (one with soap, one for rinsing), cloths, mop, soap, sponge, bin with a lid, gloves. One colour of cloth is for tables, the other only for the floor. \"Why?\" (Dirt from the floor must not come on the table.) Strong disinfectants are used by adults only.\n\nStep 2: The right order. Draw Figure 1 on the board: from high to low, from dry to wet. Clear and cover food; take out waste; dust shelves; wash plates and tools; wipe tables and stove when it is cold; sweep; mop; wash cloths and hang them up; wash hands.\n\nStep 3: Our practice kitchen. The classroom is the kitchen today: desks are work tables, the window sill is the shelf, the board is the tiled wall. Groups get one job each and begin in the right order. Table group: wipe with soap in lines from one side to the other, rinse the cloth, wipe again, dry. Sweeping group: from the corners to the middle, broom low, so that no dust flies. Mopping group: walk backwards to the door. Put up a sign \"Wet floor\". Girls and boys do all jobs. Whoever coughs from dust chooses another job.\n\nStep 4: Five accidents. Draw Figure 2 and read cause and prevention. Burns and scalds: handles inwards, an adult lifts hot pots. Cuts: knives only with an adult, broken glass is swept up by an adult. Falls: wipe up spills at once, nothing on the floor. Poisoning: chemicals locked away, in their first bottle with label. Electric shock and fire: dry hands, no broken cables, nothing that burns near the stove; when it smells of gas, no light switch and no flame, open the windows, go out and call an adult.\n\nStep 5: Look back on the year. This is our last new lesson. Each group chooses one thing it learnt: okra, square metre, waiting time, egg record, conflict steps, cushion, scouring powder, price tag. It tells the class in two sentences how it will use it. Then all wash their hands and thank one another for the work.\n\nBoard summary:\nCleaning order: from high to low, from dry to wet\nClear food, take out waste, dust shelves, wash tools, wipe tables, sweep, mop, wash cloths, wash hands\nOne cloth for tables, another one for the floor\nAccidents and prevention:\nBurns: handles inwards; an adult lifts hot pots.\nCuts: knives only with an adult; glass is swept, not picked up.\nFalls: wipe up spills at once.\nPoisoning: chemicals locked away in their first bottle.\nElectric shock and fire: dry hands, no broken cables, no cloth near the stove\nSmell of gas: no switch, no flame, open windows, go out, call an adult.",
+   "evaluation": "1. In which order do we clean: floor, shelves, table?\n2. Why do we need different cloths for table and floor?\n3. Which comes first, sweeping or mopping? Why?\n4. Name four kitchen accidents.\n5. How can falls be prevented?\n6. What do you do when you smell gas?\nAnswers:\n1. Shelves, table, floor\n2. Dirt from the floor must not come on the table\n3. Sweeping; dry dirt is taken away first, otherwise it becomes mud\n4. Any four: burns or scalds, cuts, falls, poisoning, electric shock, fire\n5. Wipe up spills at once and leave nothing on the floor\n6. Touch no switch and make no flame, open the windows, go out and call an adult",
+   "conclusion": "Read the confused plan again. The class calls the right order, and one pupil writes the numbers beside the lines. Then look round the clean classroom: \"Is this kitchen ready for guests?\"",
+   "assignment": "1. Write a weekly cleaning plan for a kitchen for an invented family of four people, among them a boy and a girl of your age. Everybody has work.\n2. Draw a poster against one kitchen accident with one clear sentence.\n3. Match the cause: water on the floor, open bottle of kerosene in a drink bottle, pot handle over the edge.\nAnswers:\n1. Pupils' own work\n2. Pupils' own work\n3. Fall, poisoning, burn or scald",
+   "figures": [
+    {
+     "n": 1,
+     "title": "From high to low",
+     "alt": "Seven boxes from top to bottom: clear food and take out waste, dust the shelves, wash plates and tools, wipe tables and the cold stove, sweep the floor, mop the floor, wash cloths and hands. An arrow points from high to low."
+    },
+    {
+     "n": 2,
+     "title": "Five kitchen accidents",
+     "alt": "A table: burn or scald, handle over the edge, handles inwards; cut, knife or broken glass, an adult cuts and sweeps; fall, water on the floor, wipe up at once; poisoning, chemical in a drink bottle, lock it away with label; shock or fire, wet hands or bad cable, dry hands and repair."
+    }
+   ],
+   "care": "Read this first: Only soap and water, no disinfectant or bleach. Wet floors get a sign and nobody runs. You sweep up broken glass. Pupils with asthma or sore skin choose a job without dust or soap."
+  }
+ ]
+}
