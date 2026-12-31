@@ -1,0 +1,813 @@
+{
+ "level": "Primary 2",
+ "subject": "Yoruba",
+ "names": [
+  "Yoruba",
+  "Yoruba Language",
+  "Èdè Yorùbá",
+  "Yoruba Lang"
+ ],
+ "notes": [
+  {
+   "id": "p2-yoruba-1-01",
+   "term": 1,
+   "week": 1,
+   "topic": "Ìkíni: Ẹ kú iṣẹ́, ẹ káàbọ̀",
+   "subtopic": "Greetings for work, for coming and for feasts",
+   "minutes": 30,
+   "covers": [
+    "Ikini siwaju sii."
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. greet a person who works with \"Ẹ kú iṣẹ́\"\n2. welcome a person with \"Ẹ káàbọ̀\"\n3. greet people at home with \"Ẹ kú ilé\"\n4. answer these greetings",
+   "materials": "Figure 1 on the board, a broom, a bag, a chair for the acting games.",
+   "previous_knowledge": "Pupils know Ẹ káàárọ̀, Ẹ káàsán, Ẹ káalẹ́ and Ó dàbọ̀.",
+   "introduction": "Sweep the floor when the class sits down. Sweep and wipe your forehead. \"I am working so hard! What could you say to me?\" Pupils try words that they know. Then say, \"Yoruba has a greeting for nearly everything. It even has one for a person with a broom.\"",
+   "presentation": "Step 1: A greeting for work. Say, \"Ẹ kú iṣẹ́!\" Iṣẹ́ means work. We say it to a farmer, a driver, a cook, a teacher. The person answers, \"Ẹ ṣé.\" To a friend we say, \"Kú iṣẹ́!\" and hear, \"O ṣé.\" One pupil sweeps, the others walk past and greet.\nStep 2: Coming in. Go out with a bag and come back. The class says, \"Ẹ káàbọ̀!\" (Welcome!) You answer, \"Ẹ ṣé.\" To a friend: \"Káàbọ̀!\"\nThe person who comes in greets too: \"Ẹ kú ilé!\" It is for those who stayed at home, because ilé means house or home. They answer, \"Ẹ káàbọ̀!\"\nStep 3: A feast. On a feast day people say, \"Ẹ kú ọdún!\" The other person answers with the same words, \"Ẹ kú ọdún!\" Muslims and Christians use it, and also people who keep a feast of their town.\nStep 4: The key. Write \"Ẹ kú\" on the board. Hold up a broom, point to a house, show a dancing hand. Pupils finish: \"Ẹ kú iṣẹ́!\" \"Ẹ kú ilé!\" \"Ẹ kú ọdún!\" Say, \"Ẹ kú is a key. It opens many greetings.\"\nStep 5: Three pictures. Draw Figure 1. Ask at each picture, \"What do they say?\" Then groups of three act one picture. The class listens for \"ẹ\" when the person is older.\nRemind pupils that a small bow or a bend of the knees may go with the words, as each family does it.\nBoard summary:\nẸ kú iṣẹ́! (to a person who works)\nẸ káàbọ̀! (Welcome!)\nẸ kú ilé! (to people at home, when we come in)\nẸ kú ọdún! (on a feast day)\nẸ ṣé. (Thank you.)\nTo a friend: Kú iṣẹ́! Káàbọ̀! O ṣé.\niṣẹ́: work\nilé: house, home\nọdún: feast, year\n(Pupils copy the four greetings with your help and draw one of them.)",
+   "evaluation": "1. A man is building a wall. How do you greet him at his work?\n2. Your father comes home. What do you say to him?\n3. You come home. What do you say to those in the house?\n4. Your friend is washing plates. Greet him or her.\n5. Somebody says \"Ẹ káàbọ̀\" to you. What do you answer?\n6. What does iṣẹ́ mean?\nAnswers:\n1. Ẹ kú iṣẹ́!\n2. Ẹ káàbọ̀!\n3. Ẹ kú ilé!\n4. Kú iṣẹ́!\n5. Ẹ ṣé. (To a friend: O ṣé.)\n6. work",
+   "conclusion": "Pupils pick up paper from the floor for one minute. Walk round and greet each row: \"Ẹ kú iṣẹ́!\" They answer, \"Ẹ ṣé!\" In this way the class is clean and the greeting is learnt.",
+   "assignment": "1. Say \"Ẹ kú iṣẹ́\" to two people who work today.\n2. Say \"Ẹ kú ilé\" when you come home.\n3. Draw a person who works. Write \"Ẹ kú iṣẹ́!\" under the picture.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Three greetings",
+     "alt": "Picture 1: a boy greets a man who works with a hoe: Ẹ kú iṣẹ́; the man says Ẹ ṣé. Picture 2: a girl comes home with a bag and says Ẹ kú ilé; the woman says Ẹ káàbọ̀. Picture 3: a man and a woman greet on a feast day: Ẹ kú ọdún."
+    }
+   ]
+  },
+  {
+   "id": "p2-yoruba-1-02",
+   "term": 1,
+   "week": 2,
+   "topic": "Álífábẹ́ẹ̀tì: fáwẹ́lì méje",
+   "subtopic": "The alphabet again: all letters and the seven vowels",
+   "minutes": 30,
+   "covers": [
+    "Itesiwaju ninu kika alufabeeti"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. chant the 25 letters in order\n2. name the seven vowels\n3. tell which letter comes before and after another letter\n4. find the first letter of a word",
+   "materials": "25 letter cards, Figure 1 on the board, a string to hang the cards.",
+   "previous_knowledge": "Pupils met all 25 letters in Primary 1.",
+   "introduction": "Hang the letter cards on a string in a wrong order: y, a, m, b. Begin to chant and stop. \"Oh! The wind has mixed my washing line. Who can hang the letters in the right way?\" Pupils come out one by one.",
+   "presentation": "Step 1: The washing line. The class puts the cards in order and chants. Point to every card.\na b d e ẹ f g gb h i j k l m n o ọ p r s ṣ t u w y\n\"Lẹ́tà mélòó ni?\" (How many letters?) \"Lẹ́tà márùndínlọ́gbọ̀n ni.\" (There are 25 letters.) You say the big number and pupils repeat it.\nStep 2: The seven singers. Take seven cards out of the line: a, e, ẹ, i, o, ọ, u. They are called fáwẹ́lì (vowels). Say each one long. The mouth stays open and nothing stops the air. Pupils sing them on one tone like a choir.\nNow try b. The lips close first. So b is no fáwẹ́lì. The other 18 letters are called kọ́ńsónáǹtì (consonants).\nStep 3: Vowels in words. Draw Figure 1. Read the words. In six words the vowel stands at the beginning. The seventh word is iṣu. The u is at the end, because no word begins with u in the Yoruba of our school.\nStep 4: Neighbours. Point to a card and ask, \"What comes after it? What comes before it?\"\nAfter d comes e. Before b comes a. After g comes gb. Before ṣ comes s.\nPairs go on with their own questions. They may look at the line.\nStep 5: Sit in the vowel chair. Put seven chairs or seven circles on the floor, each with a vowel card. Say a word: \"Ẹja!\" Pupils walk to the chair of the first letter. Go on with adé, ilé, owó, ọmọ, ewé, ẹyin. For \"u\" call iṣu and ask for the last letter.\nBoard summary:\na b d e ẹ\nf g gb h i\nj k l m n\no ọ p r s\nṣ t u w y\nFáwẹ́lì méje (seven vowels): a e ẹ i o ọ u\nKọ́ńsónáǹtì (consonants): the other 18 letters\najá, ejò, ẹja, ilé, ológbò, ọsàn, iṣu\n(Pupils write the five rows and put a ring round each vowel.)",
+   "evaluation": "1. Say the alphabet with your group.\n2. How many fáwẹ́lì are there?\n3. Say the seven vowels.\n4. Which letter comes after g?\n5. Is b a vowel?\n6. What is the first letter of ọmọ?\nAnswers:\n1. The 25 letters as on the board\n2. Seven (méje)\n3. a, e, ẹ, i, o, ọ, u\n4. gb\n5. No, it is a consonant.\n6. ọ",
+   "conclusion": "Whisper a vowel into the ear of the first pupil in each row. The whisper goes from ear to ear, and the last pupil runs softly to touch the card. Hang the line on the wall, so that everybody sees it every day.",
+   "assignment": "1. Write the seven vowels two times.\n2. Write the letter that comes after: d, h, r.\n3. Write the first letter of adé, ilé and ẹyin.\nAnswers:\n2. e, i, s\n3. a, i, ẹ",
+   "figures": [
+    {
+     "n": 1,
+     "title": "The seven vowels",
+     "alt": "Seven cards, each with a vowel, a picture and a word: a ajá dog, e ejò snake, ẹ ẹja fish, i ilé house, o ológbò cat, ọ ọsàn orange, u iṣu yam. In iṣu the u stands at the end."
+    }
+   ]
+  },
+  {
+   "id": "p2-yoruba-1-03",
+   "term": 1,
+   "week": 3,
+   "topic": "Ìdílé: Ta ni ta?",
+   "subtopic": "The family: who is who",
+   "minutes": 30,
+   "covers": [
+    "Ojuse (ebi/idile)"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. name the people on a family picture\n2. say how many older and younger brothers and sisters they have\n3. tell the names for a boy or a man and for a girl or a woman",
+   "materials": "Figure 1 on the board, paper and crayons, stones for counting.",
+   "previous_knowledge": "Pupils know bàbá, ìyá, ọmọ, bàbá àgbà, ìyá àgbà, ẹ̀gbọ́n and àbúrò.",
+   "introduction": "Draw a tree without leaves. \"This is a special tree. It has no mangoes. People grow on it!\" Pupils look puzzled. Put the first two names at the top: bàbá àgbà and ìyá àgbà. \"Who comes under them?\"",
+   "presentation": "Step 1: The tree of people. Draw Figure 1. Go from the top to the bottom. Point and ask, \"Ta nìyí?\" (Who is this?)\nbàbá àgbà àti ìyá àgbà (grandfather and grandmother)\nbàbá àti ìyá (father and mother)\nBísí, Táíwò àti Kẹ́hìndé (the children)\nTeach the word òbí: a father or a mother is an òbí (parent).\nTáíwò and Kẹ́hìndé are ìbejì (twins). Yoruba families often give these two names to twins.\nStep 2: Boy or girl. Ẹ̀gbọ́n and àbúrò do not tell if it is a boy or a girl. We add a word when we want to say it.\nọkùnrin (boy, man)\nobìnrin (girl, woman)\nàbúrò ọkùnrin: younger brother\nàbúrò obìnrin: younger sister\nLook at the figure: Bísí is the ẹ̀gbọ́n obìnrin of the twins.\nStep 3: I have. Put your hand on your chest.\nMo ní ẹ̀gbọ́n kan. (I have one older brother or sister.)\nMo ní àbúrò méjì. (I have two younger brothers or sisters.)\nN kò ní àbúrò. (I have no younger brother or sister.)\nEvery pupil says one true sentence about his or her home. A cousin who lives with the family may be counted too.\nStep 4: Counting the family. Ask, \"Ènìyàn mélòó ni ó wà ní ilé rẹ?\" (How many people are in your home?) Pupils lay down one stone for each person, count and answer, \"Ènìyàn márùn-ún.\" (Five people.)\nA small home and a big home are both good. Do not ask why somebody is missing.\nStep 5: Guess who. Say, \"She is the mother of my mother. Who is she?\" (Ìyá àgbà) \"He is the son of my father and younger than I am.\" (Àbúrò ọkùnrin) Pupils make more riddles about the figure.\nBoard summary:\nìdílé: family\nòbí: parent\nẹ̀gbọ́n: older brother or sister\nàbúrò: younger brother or sister\nọkùnrin: boy, man\nobìnrin: girl, woman\nìbejì: twins\nMo ní ẹ̀gbọ́n kan. (I have one older brother or sister.)\nN kò ní àbúrò. (I have no younger brother or sister.)\n(Pupils draw their family and write bàbá, ìyá or another name under the persons.)",
+   "evaluation": "1. (Point to the grandmother in Figure 1.) Ta nìyí?\n2. What is a father or a mother called with one word?\n3. What does obìnrin mean?\n4. How do you say \"younger brother\" in Yoruba?\n5. Ènìyàn mélòó ni ó wà ní ilé rẹ?\n6. What are ìbejì?\nAnswers:\n1. Ìyá àgbà nìyí.\n2. òbí\n3. girl or woman\n4. àbúrò ọkùnrin\n5. The true number of the pupil, for example: Ènìyàn mẹ́fà\n6. Twins",
+   "conclusion": "Everybody who has an ẹ̀gbọ́n stands up. Everybody who has an àbúrò waves. At the end all hold hands: \"Kíláàsì wa ni ìdílé kan!\" (Our class is one family!)",
+   "assignment": "1. Finish your family picture at home.\n2. Say two sentences to somebody: \"Mo ní ...\" and \"N kò ní ...\"\n3. Ask an older person what his or her parents were called.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "A family tree",
+     "alt": "At the top bàbá àgbà and ìyá àgbà. Under them bàbá and ìyá. At the bottom their three children: Bísí, the oldest, and the twins Táíwò, a boy, and Kẹ́hìndé, a girl."
+    }
+   ],
+   "care": "Read this first: pupils live in many kinds of families. Accept each number and each drawing. Do not ask why somebody is missing. A pupil may use the family in Figure 1 in place of his or her own."
+  },
+  {
+   "id": "p2-yoruba-1-04",
+   "term": 1,
+   "week": 4,
+   "topic": "Ojúṣe wa ní ilé",
+   "subtopic": "What each of us does at home",
+   "minutes": 30,
+   "covers": [
+    "Ojuse (ebi/idile)"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. say what four people of a family do\n2. name two duties of a child at home\n3. answer \"Kí ni ojúṣe rẹ?\"",
+   "materials": "Figure 1 on the board, a broom, a cup, a cloth, a book for acting.",
+   "previous_knowledge": "Pupils know the names of the family and \"Mo gbá ilẹ̀\".",
+   "introduction": "Tell this: \"One morning nobody in the house wanted to do anything. No water, no food, no clean clothes. The dog looked for his bowl and the hen shouted at the door.\" Ask, \"What will happen to this family by the evening?\" Pupils tell what is missing.",
+   "presentation": "Step 1: A new word. Ojúṣe means duty, a work that somebody must do. In a good home everybody has an ojúṣe, big or small.\nStep 2: Look at the family. Draw Figure 1 and read under each picture. The small word \"ń\" shows that it is happening now.\nBàbá ń se oúnjẹ. (Father is cooking.)\nÌyá ń tún rédíò ṣe. (Mother is repairing the radio.)\nÌyá àgbà ń sọ ìtàn. (Grandmother is telling a story.)\nỌmọ ń gbá ilẹ̀. (The child is sweeping.)\nPupils say each sentence and act it. Ask, \"Can a father cook? Can a mother repair things?\" Yes. In one home it is so, in another home it is different. Everybody helps.\nStep 3: My duty. Teach the question and the answer.\nKí ni ojúṣe rẹ? (What is your duty?)\nMo ń gbá ilẹ̀. (I sweep the floor.)\nMo ń fọ àwo. (I wash plates.)\nMo ń bomi rin òdòdó. (I water the flowers.)\nMo ń tọ́jú ìwé mi. (I take care of my books.)\nBoys and girls say all four sentences.\nStep 4: Act and guess. One pupil acts a duty without words. The class asks, \"Kí ni ojúṣe rẹ?\" and guesses: \"O ń fọ àwo!\" (You are washing plates!)\nStep 5: Work that is right for a child. Pupils show thumbs up or down. Wash a plastic cup. (Up.) Carry a pot of hot soup. (Down.) Sweep the yard. (Up.) Light the stove alone. (Down.) Fire, hot water, sharp knives and heavy loads belong to grown-up people. A child also needs time to learn, to play and to sleep.\nBoard summary:\nojúṣe: duty\nKí ni ojúṣe rẹ? (What is your duty?)\nBàbá ń se oúnjẹ. (Father is cooking.)\nÌyá ń tún rédíò ṣe. (Mother is repairing the radio.)\nMo ń gbá ilẹ̀. (I sweep the floor.)\nMo ń fọ àwo. (I wash plates.)\nMo ń tọ́jú ìwé mi. (I take care of my books.)\n(Pupils copy two sentences that are true for them and draw one.)",
+   "evaluation": "1. What does ojúṣe mean?\n2. In Figure 1, who is cooking? Say it in Yoruba.\n3. What does \"Mo ń fọ àwo\" mean?\n4. Kí ni ojúṣe rẹ?\n5. Is it right for a child to light the stove alone?\n6. Act \"Mo ń bomi rin òdòdó.\"\nAnswers:\n1. Duty, a work that somebody must do\n2. Bàbá ń se oúnjẹ.\n3. I wash plates. (Or: I am washing plates.)\n4. A true sentence, for example: Mo ń gbá ilẹ̀.\n5. No\n6. The pupil acts watering flowers.",
+   "conclusion": "Give each row one small ojúṣe for the week: the board, the books, the floor, the plants. Each row says its sentence. When a row has done its work, the class calls, \"Ẹ kú iṣẹ́!\"",
+   "assignment": "1. Do one duty at home today and say it in Yoruba.\n2. Draw two people of your home at work.\n3. Ask somebody at home, \"Kí ni ojúṣe mi?\" (What is my duty?)",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Everybody helps",
+     "alt": "Four pictures. A father stirs a pot. A mother repairs a radio at a table. A grandmother tells two children a story. A child sweeps the floor."
+    }
+   ],
+   "care": "Read this first: speak only of small, safe duties. If a pupil seems tired, hurt or kept from school by work at home, do not ask before the class. Talk with the child alone and inform the head."
+  },
+  {
+   "id": "p2-yoruba-1-05",
+   "term": 1,
+   "week": 5,
+   "topic": "Lẹ́tà ńlá: A dé K",
+   "subtopic": "Writing big letters from A to K",
+   "minutes": 30,
+   "covers": [
+    "Itesiwaju ninu kiko alufabeeti"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. match big and small letters from A to K\n2. write the big letters A to K on lines\n3. begin a name with a big letter",
+   "materials": "Figure 1 and Figure 2 on the board, cards with big and small letters, sand or slates, lined paper.",
+   "previous_knowledge": "Pupils write all small letters.",
+   "introduction": "Write \"adé\" and \"Adé\" on the board. \"One of these is a crown. The other is a boy. How can I see it?\" Pupils look closely. \"The boy has put on a big letter like a big hat, because Adé is his name.\"",
+   "presentation": "Step 1: Big and small. Draw Figure 1. Every big letter stands beside its small one. Some look alike: K and k. Some look very different: A and a, D and d, G and g. Pupils find the pairs with cards.\nStep 2: The dot stays. Big Ẹ also has its dot. And the letter gb is a pair: at the beginning of a name only the g grows. We write Gb, as in Gbénga.\nStep 3: Straight letters. Use Figure 2 and speak as you write. Every big letter begins at the top line.\nA: down to the left, down to the right, a bridge in the middle.\nE: down, then three arms. Ẹ: the same and a dot below.\nF: down, then two arms.\nH: two posts and a bridge.\nI: one stick, with a short line at the top and at the bottom.\nK: a post, then an arm in and a leg out.\nPupils write each letter big in the air and then in the sand.\nStep 4: Round letters.\nB: down, then two bellies.\nD: down, then one big belly.\nG: a big open round, then a small step inside.\nJ: down and a hook to the left, but it stays on the line.\nPupils write three letters of each kind on paper. The other letters follow in a second writing time or at home.\nStep 5: Names. Write with the class: Adé, Bísí, Dúpẹ́, Emeka, Ẹ̀bùn, Fẹ́mi, Grace, Gbénga, Halima, Ìyábọ̀, Jídé, Kẹ́mi. Pupils find a name that begins like the name of somebody in the class.\nA name begins with a big letter. A sentence begins with a big letter too: \"Adé ní bọ́ọ̀lù.\" (Adé has a ball.)\nBoard summary:\nA a   B b   D d   E e   Ẹ ẹ   F f\nG g   Gb gb   H h   I i   J j   K k\nA name begins with a big letter:\nAdé, Bísí, Gbénga, Kẹ́mi\nA sentence begins with a big letter:\nAdé ní bọ́ọ̀lù. (Adé has a ball.)\n(Pupils write one row each of A, B, D and one row with three names.)",
+   "evaluation": "1. Show the small letter for G.\n2. Write A, D and K.\n3. What stays under the big Ẹ?\n4. Which is right for a name: bísí or Bísí?\n5. How do we write the beginning of the name Gbénga?\n6. Where does every big letter begin?\nAnswers:\n1. g\n2. The three letters as in Figure 2\n3. The dot\n4. Bísí\n5. With Gb: a big G and a small b\n6. At the top line",
+   "conclusion": "Pupils write the first letter of their own name big on a piece of paper. If the letter is not in the chart yet, they look it up on the wall or ask you. All hold up the papers and say their names.",
+   "assignment": "1. Write A B D E Ẹ F two times.\n2. Write G Gb H I J K two times.\n3. Write the names of two people at home. Begin with a big letter.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Big and small letters A to K",
+     "alt": "Cards with the big and the small letter side by side: A B D E Ẹ F G Gb H I J K."
+    },
+    {
+     "n": 2,
+     "title": "How to write the big letters A to K",
+     "alt": "The letters A B D E Ẹ F G H I J K on writing lines. Arrows and numbers show where each stroke begins and which way it goes."
+    }
+   ]
+  },
+  {
+   "id": "p2-yoruba-1-06",
+   "term": 1,
+   "week": 6,
+   "topic": "Nǹkan inú ilé ìdáná",
+   "subtopic": "Things in the kitchen",
+   "minutes": 30,
+   "covers": [
+    "Itesiwaju ninu didaruko nnkan"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. name seven things of the kitchen\n2. say what we do with three of them\n3. say two warnings for the kitchen",
+   "materials": "A spoon, a cup, a plate and a clean pot, Figure 1 on the board, a cloth.",
+   "previous_knowledge": "Pupils know \"Kí nìyí?\" and names of things in the classroom.",
+   "introduction": "Stir an empty pot, lift the spoon, taste and shut your eyes. \"Mmm! Ó dùn!\" (It is tasty!) \"What am I cooking? Where am I?\" Pupils guess the food and the room. \"We are in the ilé ìdáná, the kitchen.\"",
+   "presentation": "Step 1: Real things. Hold up each thing and ask, \"Kí nìyí?\"\nìkòkò (pot)\nàwo (plate)\nṣíbí (spoon)\nife (cup)\nPupils answer in a whole sentence: \"Ìkòkò nìyí.\" Let the things go round the class and be named by everybody.\nStep 2: Pictures only. Draw Figure 1 for the things that do not come to school:\nọ̀bẹ (knife)\nodó (mortar)\nsítóòfù (stove)\nPupils move the arms as if they pound yam for \"odó\" and turn a knob for \"sítóòfù\".\nStep 3: What we use it for. Say and act.\nA ń fi ṣíbí jẹun. (We eat with a spoon.)\nA ń fi ife mu omi. (We drink water with a cup.)\nA ń fi ọ̀bẹ gé iṣu. (We cut yam with a knife.)\nA ń fi odó gún iyán. (We make pounded yam with a mortar.)\nThen ask in a wrong way: \"A ń fi ọ̀bẹ mu omi?\" The class calls \"Rárá!\" and says the right sentence.\nStep 4: The careful kitchen. Teach three warnings with a serious face.\nIná gbóná! (The fire is hot!)\nỌ̀bẹ mú! (The knife is sharp!)\nṢọ́ra! (Be careful!)\nPupils pull back the hand and say the words. A child does not play near the stove and does not take a knife without a grown-up.\nStep 5: The cook is calling. One pupil is the cook with the pot. He or she calls, \"Jọ̀ọ́, fún mi ní ṣíbí!\" Another pupil brings it and says, \"Gbà.\" Go on with àwo and ife. In the end all pretend to eat.\nBoard summary:\nilé ìdáná: kitchen\nìkòkò: pot\nàwo: plate\nṣíbí: spoon\nife: cup\nọ̀bẹ: knife\nodó: mortar\nsítóòfù: stove\nA ń fi ṣíbí jẹun. (We eat with a spoon.)\nIná gbóná! (The fire is hot!)\nṢọ́ra! (Be careful!)\n(Pupils draw a pot, a plate and a spoon and write the names.)",
+   "evaluation": "1. (Hold up a plate.) Kí nìyí?\n2. What is the Yoruba word for cup?\n3. Kí ni a ń fi ọ̀bẹ ṣe? (What do we do with a knife?)\n4. What does \"Iná gbóná\" mean?\n5. What do we make with an odó?\n6. How do you say \"Be careful!\" in Yoruba?\nAnswers:\n1. Àwo nìyí.\n2. ife\n3. A ń fi ọ̀bẹ gé iṣu.\n4. The fire is hot.\n5. Pounded yam (iyán)\n6. Ṣọ́ra!",
+   "conclusion": "Cover the things with a cloth. Shake one under the cloth or knock on it. Pupils listen and call the name. Wash and pack the things together: \"Ẹ kú iṣẹ́!\"",
+   "assignment": "1. Find four things in the kitchen at home and say their Yoruba names.\n2. Ask at home, \"Ẹ jọ̀ọ́, ẹ fún mi ní ife.\" Then drink some water.\n3. Draw the kitchen. Put a red mark on the places where a child must be careful.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Things in the kitchen",
+     "alt": "Seven pictures with names: ìkòkò a pot, àwo a plate, ṣíbí a spoon, ife a cup, ọ̀bẹ a knife, odó a mortar with a pestle, sítóòfù a stove."
+    }
+   ],
+   "care": "Read this first: bring no knife, no stove and no fire to class; the drawing is enough. Use clean, unbreakable things and wash the spoon and the cup between two pupils."
+  },
+  {
+   "id": "p2-yoruba-1-07",
+   "term": 1,
+   "week": 7,
+   "topic": "Òǹkà 11 dé 20: ó lé, ó dín",
+   "subtopic": "How the numbers from 11 to 20 are made",
+   "minutes": 30,
+   "covers": [
+    "Onka Ookanla de aadota (11-50)"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. count from 11 to 20 without help\n2. explain with things that 11 to 14 are ten and some more\n3. explain with things that 15 to 19 are twenty with some missing",
+   "materials": "Twenty bottle tops for each group, Figure 1 on the board, number cards 11 to 20.",
+   "previous_knowledge": "Pupils have heard and said the numbers to 20 in Primary 1.",
+   "introduction": "Lay out twenty bottle tops in two rows of ten. Take one away and hide it. \"How many are there now? You may count them all. Or you may think: twenty, but one is missing!\" Tell pupils that Yoruba counts in this clever way.",
+   "presentation": "Step 1: Count and listen. Count from 1 to 20 with the class. Stop at 14 and at 15. \"The song changes here. Why?\"\nStep 2: Ten and more. Lay a row of ten. Add tops.\n11 mọ́kànlá: 10 and 1\n12 méjìlá: 10 and 2\n13 mẹ́tàlá: 10 and 3\n14 mẹ́rìnlá: 10 and 4\nPupils hear the small number in front and \"lá\" at the end.\nStep 3: Twenty and less. Lay two rows of ten: ogún. Now take tops away.\n19 mọ́kàndínlógún: 20 less 1\n18 méjìdínlógún: 20 less 2\n17 mẹ́tàdínlógún: 20 less 3\n16 mẹ́rìndínlógún: 20 less 4\n15 mẹ́ẹ̀ẹ́dógún: 20 less 5\nIn the middle stands \"dín\". It means: some are missing. Draw Figure 1 and let pupils count the empty boxes. In the row of 16 four boxes are empty, and we hear mẹ́rin, four, in mẹ́rìndínlógún.\nStep 4: Hands on. Each group lays ogún. Call, \"Méjìdínlógún!\" They take two away and count the rest: 18. Call, \"Mẹ́tàlá!\" They push one row aside and lay ten and three. For each number they show \"more\" with a thumb up and \"less\" with a thumb down.\nStep 5: Guess the number. Give out the number cards. Say, \"I am twenty, but three are missing.\" The pupil with 17 jumps up and calls, \"Mẹ́tàdínlógún!\" Say, \"I am ten and two more.\" The pupil with 12 calls, \"Méjìlá!\" Go on until every card has been called.\nBoard summary:\n10 and more (ó lé):\n11 mọ́kànlá, 12 méjìlá, 13 mẹ́tàlá, 14 mẹ́rìnlá\n20 and less (ó dín):\n15 mẹ́ẹ̀ẹ́dógún: 20 − 5\n16 mẹ́rìndínlógún: 20 − 4\n17 mẹ́tàdínlógún: 20 − 3\n18 méjìdínlógún: 20 − 2\n19 mọ́kàndínlógún: 20 − 1\n20 ogún\n(Pupils draw two rows of ten rings and cross out three. They write 17.)",
+   "evaluation": "1. Count from 11 to 20.\n2. (Show twenty tops less one.) Mélòó ni?\n3. Which number is mẹ́rìnlá?\n4. What does \"dín\" tell us?\n5. 20 less 4: say the number in Yoruba.\n6. Which is more, méjìlá or méjìdínlógún?\nAnswers:\n1. mọ́kànlá, méjìlá, mẹ́tàlá, mẹ́rìnlá, mẹ́ẹ̀ẹ́dógún, mẹ́rìndínlógún, mẹ́tàdínlógún, méjìdínlógún, mọ́kàndínlógún, ogún\n2. Mọ́kàndínlógún ni.\n3. 14\n4. Some are missing (less).\n5. mẹ́rìndínlógún (16)\n6. méjìdínlógún (18)",
+   "conclusion": "Twenty pupils stand in two rows. Call \"Dín méjì!\" Two sit down, and the class says how many still stand: \"Méjìdínlógún!\" They stand up again and another number is taken away.",
+   "assignment": "1. Count twenty stones or beans at home. Take four away. Say how many are left in Yoruba.\n2. Write the numbers for: méjìlá, mẹ́ẹ̀ẹ́dógún, mọ́kàndínlógún.\n3. Count from 1 to 20 for somebody at home.\nAnswers:\n1. mẹ́rìndínlógún (16)\n2. 12, 15, 19",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Twenty and less",
+     "alt": "Six frames with twenty boxes. 15 has five empty boxes, 16 four, 17 three, 18 two, 19 one, and 20 has none."
+    }
+   ]
+  },
+  {
+   "id": "p2-yoruba-1-08",
+   "term": 1,
+   "week": 8,
+   "topic": "Sílébù: b pẹ̀lú fáwẹ́lì",
+   "subtopic": "Reading syllables with b",
+   "minutes": 30,
+   "covers": [
+    "Kika silebu"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. join b with each of the seven vowels\n2. read bà, ba and bá with the right voice\n3. read ọba, abọ́ and ọbẹ̀",
+   "materials": "Figure 1 on the board, a big card with b, seven vowel cards, pictures of a king, a bowl and soup.",
+   "previous_knowledge": "Pupils know the seven vowels and have read ba and bàbá.",
+   "introduction": "Hold up the card b and try to sing it: \"b ... b ... b ...\" It will not sing. Then let a pupil bring the card a and push it to b: \"Baaaa!\" \"Now it sings! A consonant needs a friend. Its friend is a vowel.\"",
+   "presentation": "Step 1: One push of the voice. Say \"ba\". We say it in one push. Such a piece is called a sílébù (syllable). Clap bà-bá: two claps, two sílébù.\nStep 2: The wheel of b. Draw Figure 1. The letter b sits in the middle, the vowels sit around it. Go round with a stick:\nba be bẹ bi bo bọ bu\nRead it in order, then the other way round, then in any order. One pupil turns the stick and the class reads. Look for the dot: be and bẹ, bo and bọ.\nStep 3: Three voices. The mark tells how high we say the same piece.\nbà (low)   ba (middle)   bá (high)\nbẹ̀ (low)   bẹ (middle)   bẹ́ (high)\nPupils show the voice with the hand and read from the board. Then they read the marks without your help.\nStep 4: Two pieces make a word. Slide two cards together.\nbà + bá: bàbá (father)\nọ + ba: ọba (king)\na + bọ́: abọ́ (bowl)\nọ + bẹ̀: ọbẹ̀ (soup)\nFor you, teacher: use only the words of this list. Some other pieces put together make rude words.\nStep 5: Read a sentence. Write it large. Pupils read the sílébù, then the words, then the sentence.\nBàbá fẹ́ ọbẹ̀. (Father wants soup.)\nỌba ní abọ́. (The king has a bowl.)\nThree pupils act: a father who is hungry, a king with a crown and a cook with a bowl. The class reads the sentence that fits.\nBoard summary:\nsílébù: a piece of a word\nb + fáwẹ́lì: ba be bẹ bi bo bọ bu\nbà: low   ba: middle   bá: high\nbà-bá: bàbá (father)\nọ-ba: ọba (king)\na-bọ́: abọ́ (bowl)\nọ-bẹ̀: ọbẹ̀ (soup)\nBàbá fẹ́ ọbẹ̀. (Father wants soup.)\n(Pupils write ba be bẹ bi bo bọ bu and copy two words.)",
+   "evaluation": "1. Read: be, bẹ, bo, bọ.\n2. Which vowel makes ba into bi?\n3. How many sílébù has bàbá?\n4. Read: ọba.\n5. What is ọbẹ̀ in English?\n6. Read or say after me: Bàbá fẹ́ ọbẹ̀. What does father want?\nAnswers:\n1. The pupil reads the four pieces; for bẹ and bọ the mouth opens more.\n2. i takes the place of a.\n3. Two\n4. ọba, middle and middle\n5. soup\n6. Soup",
+   "conclusion": "Give each of seven groups one piece of the wheel. Point to them as if you lead a choir. Each group sings its piece: ba, be, bẹ, bi, bo, bọ, bu. End with a loud \"Bàbá!\"",
+   "assignment": "1. Write the seven pieces with b one more time.\n2. Read \"ọba\" and \"abọ́\" to somebody at home.\n3. Draw a bowl of soup and write ọbẹ̀ under it.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "The wheel of b",
+     "alt": "The letter b in the middle with seven lines to the vowels a, e, ẹ, i, o, ọ, u. At the side three pictures: ọba a king, ọbẹ̀ soup, abọ́ a bowl."
+    }
+   ]
+  },
+  {
+   "id": "p2-yoruba-1-09",
+   "term": 1,
+   "week": 9,
+   "topic": "Òwe kéékèèké",
+   "subtopic": "Three small proverbs",
+   "minutes": 30,
+   "covers": [
+    "Owe kekeke"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. say three short proverbs\n2. tell in simple words what each one teaches\n3. choose a proverb for a small story",
+   "materials": "Two pictures of Figure 1 on the board, a big light box, a stone or a ball.",
+   "previous_knowledge": "Pupils know ẹyin (egg), ọwọ́ (hand) and kan (one).",
+   "introduction": "Ask a pupil to lift a big light box onto the head with one hand only. The box slides. \"Who can help?\" With two hands or with a friend it is easy. \"The old people saw this too. They made one short sentence about it. We call such a sentence òwe.\"",
+   "presentation": "Step 1: The word òwe. An òwe is a short wise word of the elders. It shows a picture and teaches a lesson. Today we learn three small ones.\nStep 2: Words are eggs. Draw picture 1 of Figure 1. Ask, \"The egg has fallen. Can we put it together again?\" No. Say slowly:\nẸyin lọ̀rọ̀. (Words are eggs.)\nA bad word that has left the mouth does not come back. So we think before we speak. Pupils hold a make-believe egg in the hands with great care while they say the òwe.\nStep 3: One hand. Draw picture 2 of Figure 1.\nỌwọ́ kan kò gbé ẹrù dórí. (One hand does not lift a load onto the head.)\nẸrù means load. The òwe tells us: work together and help each other. Pupils first say it with one hand up, then with both hands on a make-believe load.\nStep 4: Patience.\nSùúrù ni baba ìwà. (Patience is the father of good character.)\nSùúrù means patience. A person who can wait does not fight and does not push. Pupils stand in a line, wait for their turn to touch the board and say, \"Sùúrù!\"\nStep 5: The òwe that fits. Tell each small story. Pupils call the òwe.\nEfe and Amina carry the long bench together. (Ọwọ́ kan kò gbé ẹrù dórí.)\nTolú is angry, but she closes her mouth and says no ugly word. (Ẹyin lọ̀rọ̀.)\nMusa waits quietly until the tap is free. (Sùúrù ni baba ìwà.)\nTeacher, good to know: in many Yoruba homes a child who says an òwe before elders says it with a respectful voice.\nBoard summary:\nòwe: a short wise word of the elders\n1. Ẹyin lọ̀rọ̀. (Words are eggs.)\nThink before you speak.\n2. Ọwọ́ kan kò gbé ẹrù dórí. (One hand does not lift a load onto the head.)\nHelp each other.\n3. Sùúrù ni baba ìwà. (Patience is the father of good character.)\nLearn to wait.\n(Pupils copy the òwe they like best and draw a picture for it.)",
+   "evaluation": "1. What is an òwe?\n2. Finish: \"Ẹyin ...\"\n3. What does \"Ọwọ́ kan kò gbé ẹrù dórí\" teach us?\n4. What does sùúrù mean?\n5. A boy pushes in the line. Which òwe can help him?\n6. Why is a word like an egg?\nAnswers:\n1. A short wise word of the elders\n2. Ẹyin lọ̀rọ̀.\n3. We work together and help each other.\n4. patience\n5. Sùúrù ni baba ìwà.\n6. When it has fallen we cannot put it back.",
+   "conclusion": "Three groups get one òwe each. When you show an egg with your hands, a load or a waiting line, the right group says its òwe. Tell pupils to listen for proverbs at home.",
+   "assignment": "1. Say one of the three òwe to somebody at home and tell what it means.\n2. Ask an older person for a short proverb in any language.\n3. Draw a picture for \"Ọwọ́ kan kò gbé ẹrù dórí\".",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Two pictures for two proverbs",
+     "alt": "Picture 1: an egg lies broken on the ground beside a girl, Ẹyin lọ̀rọ̀. Picture 2: two children carry one big load together, Ọwọ́ kan kò gbé ẹrù dórí."
+    }
+   ]
+  },
+  {
+   "id": "p2-yoruba-1-10",
+   "term": 1,
+   "week": 10,
+   "topic": "Eré ọmọdé: Bojúbojú",
+   "subtopic": "A children's game: hide and seek",
+   "minutes": 30,
+   "covers": [
+    "Ere Omode"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. play Bojúbojú by its rules\n2. use \"Ẹ fara pamọ́\", \"Ṣé kí n máa bọ̀?\" and \"Mo rí ...\"\n3. tell where a player hides with lẹ́yìn, lábẹ́ or nínú",
+   "materials": "A safe place with trees, benches or corners, a clean cloth, Figure 1 on the board.",
+   "previous_knowledge": "Pupils count to 20 and know lábẹ́ and nínú.",
+   "introduction": "Cover your face with your hands. \"Where am I? You cannot see me!\" Pupils laugh: \"We can see you!\" \"Then I need a better place.\" Ask who plays such a game at home and what it is called there.",
+   "presentation": "Step 1: The words of the game. Teach them in the classroom.\nDijú. (Close your eyes.)\nẸ fara pamọ́! (Hide!)\nṢé kí n máa bọ̀? (Shall I come?)\nRárá! (No!)  Bẹ́ẹ̀ ni! (Yes!)\nMo rí Adé! (I see Adé!)\nPupils practise the calls with loud and soft voices.\nStep 2: The hiding places. Draw Figure 1.\nAdé wà lẹ́yìn igi. (Adé is behind the tree.)\nBísí wà lábẹ́ tábìlì. (Bísí is under the table.)\nPupils put a hand behind the back and say, \"lẹ́yìn\".\nStep 3: The rules. Say them slowly and let pupils repeat them in English or Yoruba.\n1. One pupil is the seeker. He or she closes the eyes at the tree, which is called ilé, home, and counts to 20 in Yoruba.\n2. The others hide inside the lines that you showed them.\n3. The seeker asks, \"Ṣé kí n máa bọ̀?\" and goes when all call, \"Bẹ́ẹ̀ ni!\"\n4. If the seeker sees a player, he or she calls the name and the place: \"Mo rí Bísí lábẹ́ tábìlì!\"\n5. A player who runs to the tree first and touches it is free.\nTell pupils that children in other towns may play it in another way.\nStep 4: We play. Go out in groups of eight to ten. Each group plays two rounds. One pupil who does not want to run is the judge.\nKeep it safe: look at the place before the game. Nobody hides in a room with a lock, in a box, in a car, near a road, a well or a gutter. When you clap three times, all come back at once. Count the pupils.\nStep 5: Talk in the circle. Drink water, sit down and ask, \"Whom did you find? Where was he or she?\" Pupils answer with one sentence.\nBoard summary:\nEré: Bojúbojú (hide and seek)\nDijú. (Close your eyes.)\nẸ fara pamọ́! (Hide!)\nṢé kí n máa bọ̀? (Shall I come?)\nMo rí Adé! (I see Adé!)\nlẹ́yìn igi: behind the tree\nlábẹ́ tábìlì: under the table\nWe hide only in safe places.\n(Pupils draw a tree and a child who hides behind it.)",
+   "evaluation": "1. What does \"Dijú\" tell you to do?\n2. How far does the seeker count?\n3. How do we say \"behind the tree\"?\n4. You see your friend. What do you call?\n5. Name two places where nobody may hide.\n6. What do you do when the teacher claps three times?\nAnswers:\n1. Close your eyes.\n2. To 20 (ogún)\n3. lẹ́yìn igi\n4. Mo rí ... (the name)\n5. Two of: a locked room, a box, a car, near a road, a well or a gutter\n6. Come back at once",
+   "conclusion": "Play one very quiet round with a bottle top. A pupil closes the eyes, another hides the top. The finder says where it was: \"Ó wà lábẹ́ ìwé!\"",
+   "assignment": "1. Teach the calls of Bojúbojú to somebody at home.\n2. Draw where you would hide in a safe place.\n3. Ask an older person which game he or she liked as a child.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Bojúbojú",
+     "alt": "Adé stands behind a tree. Bísí sits under a table. A third child covers the eyes with the hands and asks: Ṣé kí n máa bọ̀?"
+    }
+   ],
+   "care": "Read this first: look at the place before the game and show the borders. Wells, gutters, roads, locked rooms, boxes and parked cars are forbidden places. Count the pupils before and after, and stay where you can see the whole place."
+  },
+  {
+   "id": "p2-yoruba-2-01",
+   "term": 2,
+   "week": 1,
+   "topic": "Ìtàkurọ̀sọ: Ní ọjà",
+   "subtopic": "A talk at the market",
+   "minutes": 30,
+   "covers": [
+    "Itesiwaju ninu ìtàkurọ̀sọ"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. ask for something with \"Mo fẹ́ ...\"\n2. ask for the price with \"Èló ni?\"\n3. take part in a talk between a buyer and a seller",
+   "materials": "Oranges or balls of paper, play money made of paper, a table, a head tie, Figure 1 on the board.",
+   "previous_knowledge": "Pupils know jọ̀ọ́, gbà, ẹ ṣé, the greetings of the day and the tens to 100.",
+   "introduction": "Lay some oranges on a table, put on the head tie and call like a seller, \"Ẹ wá ra ọsàn!\" (Come and buy oranges!) \"Where am I now? What do you hear and smell in such a place?\" Pupils tell about a market that they know.",
+   "presentation": "Step 1: Words for the market. Say them and act.\nọjà (market)\nrà (buy)\ntà (sell)\nowó (money)\nBísí ń ra ọsàn. (Bísí is buying oranges.) Ìyá ń ta ọsàn. (The woman is selling oranges.)\nStep 2: Two questions. The seller asks and the buyer asks.\nKí ni o fẹ́? (What do you want?)\nÈló ni? (How much is it?)\nPupils ask each other for a pencil, a book and a ball: \"Kí ni o fẹ́?\" \"Mo fẹ́ bọ́ọ̀lù.\"\nStep 3: The whole talk. Draw Figure 1. Speak both parts yourself with two voices. Then the class is Bísí and you are the seller.\nBísí: Ẹ káàsán, ìyá.\nÌyá: Káàsán, ọmọ mi. Kí ni o fẹ́?\nBísí: Mo fẹ́ ọsàn méjì. Èló ni?\nÌyá: Ọgọ́rùn-ún náírà ni.\nBísí: Owó nìyí.\nÌyá: Gbà. O ṣé, ọmọ mi.\nBísí: Ẹ ṣé, ìyá. Ó dàbọ̀.\nThe price, one hundred naira, is only for our play. Real prices change.\nNotice \"ìyá\": we may call an older woman ìyá to show respect, also when she is not our mother.\nStep 4: Our market. Make five stalls with books, pencils, cups, balls and oranges. Pupils go round with play money. The seller says a price in tens that he or she knows: mẹ́wàá, ogún, àádọ́ta. After three minutes sellers and buyers change.\nStep 5: An honest market. A seller gives back too much money. \"What do you do?\" Pupils answer: give it back and say so. \"What if a child is alone in a big market and cannot see the mother?\" The child stays at the place and tells a woman or a man at a stall.\nBoard summary:\nọjà: market\nrà: buy\ntà: sell\nowó: money\nKí ni o fẹ́? (What do you want?)\nMo fẹ́ ọsàn méjì. (I want two oranges.)\nÈló ni? (How much is it?)\nOwó nìyí. (Here is the money.)\nGbà. (Take it.)\n(Pupils copy the two questions and draw a stall.)",
+   "evaluation": "1. How do you ask for the price?\n2. The seller asks, \"Kí ni o fẹ́?\" You want a book. What do you answer?\n3. What is owó in English?\n4. What do you say when you pay?\n5. Which word means \"buy\", rà or tà?\n6. How do you greet the seller in the afternoon?\nAnswers:\n1. Èló ni?\n2. Mo fẹ́ ìwé.\n3. money\n4. Owó nìyí.\n5. rà\n6. Ẹ káàsán.",
+   "conclusion": "Close the market: each seller calls the last thing on the table, and the class answers what it is. Count the play money in tens together and pack it for another day.",
+   "assignment": "1. Play market with somebody at home. Use \"Èló ni?\"\n2. Greet a seller in Yoruba when you go to buy with a grown-up.\n3. Draw three things that you see in a market. Say their Yoruba names.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "At the market",
+     "alt": "Bísí stands before a table with oranges and holds money. She says: Mo fẹ́ ọsàn méjì. Èló ni? The seller answers: Ọgọ́rùn-ún náírà ni."
+    }
+   ],
+   "care": "Read this first: in the market game and in the talk after it, say that a child who is lost stays where people are and asks a trader or a police officer for help, and never goes away with a stranger. Do not ask who has little money at home. Use only play money."
+  },
+  {
+   "id": "p2-yoruba-2-02",
+   "term": 2,
+   "week": 2,
+   "topic": "Sílébù: d, f, gb, k pẹ̀lú fáwẹ́lì",
+   "subtopic": "Reading syllables with d, f, gb and k",
+   "minutes": 30,
+   "covers": [
+    "Kika silebu"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. read syllables with d, f, gb and k from a chart\n2. put two syllables together to a word\n3. read adé, ẹ̀fọ́, igbá and ọkọ̀\n4. read two short sentences",
+   "materials": "Figure 1 on the board or on a big paper, cards with syllables, pictures of a crown, green leaves, a calabash and a car.",
+   "previous_knowledge": "Pupils read ba be bẹ bi bo bọ bu and the words ọba and ọbẹ̀.",
+   "introduction": "Put the letter d in one hand of a pupil and the letter a in the hand of another. They walk to each other and shake hands. The class says the sound of the meeting: \"da!\" The next vowel comes and a new piece is born.",
+   "presentation": "Step 1: The chart. Draw Figure 1. The vowels stand at the top, four consonants stand at the side. In every box two letters meet. Read the row of d together:\nda de dẹ di do dọ du\nThen the rows of f, gb and k. Read slowly along the rows and then down the columns.\nStep 2: Find the box. Say \"fẹ\". A pupil goes with one finger from f and with the other from ẹ until the fingers meet. Go on with gba, ki, dọ, gbe. Pupils also ask each other.\nStep 3: Words from the boxes. Write the parts with their marks.\na + dé: adé (crown)\nẹ̀ + fọ́: ẹ̀fọ́ (green vegetable)\ni + gbá: igbá (calabash)\nọ + kọ̀: ọkọ̀ (vehicle, car)\nClap two times for each word. Read each word with the right voice: ẹ̀fọ́ goes from low to high, ọkọ̀ goes down.\nFor you, teacher: build only these words with the cards. Some other pieces put together are not good words for children.\nStep 4: One piece can be a word. Read and do it.\nkà (count, read): count on the fingers\nkí (greet): wave\ngbé (carry): lift something\nfò (jump): jump\nStep 5: Sentences. Pupils read piece by piece, then in one breath.\nAdé fẹ́ ẹ̀fọ́. (Adé wants green vegetables.)\nBàbá gbé igbá. (Father carried a calabash.)\nPupils read with a partner. One reads, the other follows with a finger. Then they change.\nBoard summary:\nda de dẹ di do dọ du\nfa fe fẹ fi fo fọ fu\ngba gbe gbẹ gbi gbo gbọ gbu\nka ke kẹ ki ko kọ ku\nadé: crown\nẹ̀fọ́: green vegetable\nigbá: calabash\nọkọ̀: vehicle\nAdé fẹ́ ẹ̀fọ́. (Adé wants green vegetables.)\n(Pupils copy two rows of the chart and the four words.)",
+   "evaluation": "1. Read: da, fẹ, gba, ki.\n2. Which two letters meet in \"kọ\"?\n3. Read the word: igbá.\n4. What does ọkọ̀ mean?\n5. How many sílébù has ẹ̀fọ́?\n6. Read or say after me: Bàbá gbé igbá. What did father carry?\nAnswers:\n1. The pupil reads the four pieces.\n2. k and ọ\n3. igbá, middle and high\n4. vehicle, car\n5. Two\n6. A calabash",
+   "conclusion": "Rub out one box of the chart after the other. The class still reads the whole row from memory: \"fa fe fẹ fi ...\" At the end the row is empty and everybody can still say it.",
+   "assignment": "1. Write the row of k and the row of f.\n2. Read \"adé\" and \"igbá\" to somebody at home.\n3. Draw a car and green leaves. Write ọkọ̀ and ẹ̀fọ́ under them.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "A chart of syllables",
+     "alt": "The vowels a, e, ẹ, i, o, ọ, u at the top and d, f, gb, k at the side. In each box both are joined, for example da, fẹ, gba, ku. Under the chart four pictures: adé a crown, ẹ̀fọ́ green leaves, igbá a calabash, ọkọ̀ a car."
+    }
+   ]
+  },
+  {
+   "id": "p2-yoruba-2-03",
+   "term": 2,
+   "week": 3,
+   "topic": "Òǹkà: 21 dé 30",
+   "subtopic": "Counting from 21 to 30",
+   "minutes": 30,
+   "covers": [
+    "Onka Ookanla de aadota (11-50)"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. count from 21 to 30 in Yoruba with the class\n2. tell which numbers are \"twenty and more\" and which are \"thirty and less\"\n3. show a number between 21 and 30 with bundles and sticks",
+   "materials": "Three bundles of ten sticks for each group, Figure 1 on the board, number cards 20 to 30.",
+   "previous_knowledge": "Pupils know 11 to 19 with \"more\" and \"less\", ogún (20) and ọgbọ̀n (30).",
+   "introduction": "Hold up a card with 24 and a card with 26. \"Two neighbours of 25 live on the same road. But one looks back to twenty, and the other already looks forward to thirty. Let us find out why.\"",
+   "presentation": "Step 1: Twenty and more. Lay two bundles and add single sticks. Pupils repeat.\n21 mọ́kànlélógún\n22 méjìlélógún\n23 mẹ́tàlélógún\n24 mẹ́rìnlélógún\nRemember the small part \"lé\": on top. One pupil lays the single sticks across the bundles, so that everybody can see how they lie on top.\nStep 2: Thirty and less. Lay three bundles: ọgbọ̀n. Open one bundle and take sticks away.\n29 mọ́kàndínlọ́gbọ̀n (30 less 1)\n28 méjìdínlọ́gbọ̀n (30 less 2)\n27 mẹ́tàdínlọ́gbọ̀n (30 less 3)\n26 mẹ́rìndínlọ́gbọ̀n (30 less 4)\n25 márùndínlọ́gbọ̀n (30 less 5)\n30 ọgbọ̀n\nThe part \"dín\" tells: some are missing. 25 has a second name, mẹ́ẹ̀ẹ́dọ́gbọ̀n. Many people and books use it, and it is just as right.\nStep 3: The road of numbers. Draw Figure 1. Walk with the finger from 20 to 30. From 21 to 24 the arrow comes from 20. From 25 to 29 the arrow comes back from 30. Pupils read the numbers and stretch an arm up for \"lé\" and down for \"dín\".\nStep 4: Sticks. Call a number: \"Mẹ́tàlélógún!\" Groups lay two bundles and three sticks. \"Méjìdínlọ́gbọ̀n!\" Groups lay three bundles, open one and take two sticks away. They count to check: 28. The groups look at each other's sticks and help where the number is wrong.\nStep 5: Change places. Eleven pupils hold the cards 20 to 30 and stand in a row. Call two numbers. These two change places. The class counts the row and finds what is wrong. Then they go back to their right places.\nBoard summary:\n20 ogún\n21 mọ́kànlélógún\n22 méjìlélógún\n23 mẹ́tàlélógún\n24 mẹ́rìnlélógún\n25 márùndínlọ́gbọ̀n or mẹ́ẹ̀ẹ́dọ́gbọ̀n\n26 mẹ́rìndínlọ́gbọ̀n\n27 mẹ́tàdínlọ́gbọ̀n\n28 méjìdínlọ́gbọ̀n\n29 mọ́kàndínlọ́gbọ̀n\n30 ọgbọ̀n\nlé: more, dín: less\n(Pupils copy the numbers. They may write the names of 21, 25 and 30 only.)",
+   "evaluation": "1. Count from 21 to 25.\n2. (Show two bundles and two sticks.) Mélòó ni?\n3. Which number is ọgbọ̀n?\n4. 30 less 1: say it in Yoruba.\n5. Do you hear lé or dín in the name of 23?\n6. Which number comes after mẹ́rìndínlọ́gbọ̀n?\nAnswers:\n1. mọ́kànlélógún, méjìlélógún, mẹ́tàlélógún, mẹ́rìnlélógún, márùndínlọ́gbọ̀n (or mẹ́ẹ̀ẹ́dọ́gbọ̀n)\n2. Méjìlélógún ni.\n3. 30\n4. mọ́kàndínlọ́gbọ̀n (29)\n5. lé\n6. mẹ́tàdínlọ́gbọ̀n (27)",
+   "conclusion": "Count from 20 to 30 while pupils pass a ball round. At 30 the pupil with the ball stands up and says one number that he or she likes. Begin again.",
+   "assignment": "1. Count from 20 to 30 with somebody at home.\n2. Lay 30 beans or stones and take three away. Say the number.\n3. Write as figures: méjìlélógún, márùndínlọ́gbọ̀n, mọ́kàndínlọ́gbọ̀n.\nAnswers:\n2. mẹ́tàdínlọ́gbọ̀n (27)\n3. 22, 25, 29",
+   "figures": [
+    {
+     "n": 1,
+     "title": "The road from 20 to 30",
+     "alt": "The numbers 20 to 30 with their Yoruba names under each other. An arrow goes down from 20 to 24 with the word lé, more. An arrow goes up from 30 to 25 with the word dín, less."
+    }
+   ]
+  },
+  {
+   "id": "p2-yoruba-2-04",
+   "term": 2,
+   "week": 4,
+   "topic": "Àwọn ẹranko",
+   "subtopic": "Animals: their names and what they do",
+   "minutes": 30,
+   "covers": [
+    "Itesiwaju ninu didaruko nnkan"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. name eight animals in Yoruba\n2. say what four of them are doing\n3. say if an animal is big or small",
+   "materials": "Figure 1 on the board, cards with the pictures, space to move.",
+   "previous_knowledge": "Pupils know ajá, ẹja, ẹyẹ and ológbò from the letter lessons.",
+   "introduction": "Make the sound of a goat behind the door. \"Who is there?\" Then the sound of a hen and of a dog. Pupils guess. \"A whole farm wants to come into our class today. Let us give every guest a Yoruba name.\"",
+   "presentation": "Step 1: Old friends and new ones. Draw Figure 1. Point, say and repeat.\najá (dog)\nológbò (cat)\nẹja (fish)\nẹyẹ (bird)\newúrẹ́ (goat)\nàgùntàn (sheep)\nmàlúù (cow)\nadìyẹ (hen, chicken)\nAsk, \"Kí ni orúkọ ẹranko yìí?\" (What is the name of this animal?) Pupils answer, \"Ewúrẹ́ ni.\"\nStep 2: Move like it. Call a name. Pupils move on the spot like the animal and make its sound. At \"Ẹ dúró!\" they stand still.\nStep 3: What the animals do. Say the sentence, pupils act and repeat.\nAjá ń sáré. (The dog is running.)\nẸyẹ ń fò. (The bird is flying.)\nOlógbò ń sùn. (The cat is sleeping.)\nEwúrẹ́ ń jẹ ewé. (The goat is eating leaves.)\nThen mix them: \"Màlúù ń fò?\" The class laughs and calls \"Rárá!\"\nStep 4: Big or small. Stretch your arms wide and then show a small space with two fingers.\nMàlúù tóbi. (A cow is big.)\nAdìyẹ kéré. (A hen is small.)\nName two animals. Pupils say which one is bigger: \"Màlúù tóbi ju ewúrẹ́ lọ.\" (A cow is bigger than a goat.) It is enough when they repeat this long sentence.\nStep 5: The riddle circle. One pupil thinks of an animal: \"I have feathers. I lay eggs. I do not live in the tree.\" The others answer in Yoruba: \"Adìyẹ ni!\"\nRemind pupils: do not tease animals and do not touch a dog that you do not know. Give a tied goat or dog water and shade.\nBoard summary:\najá: dog\nológbò: cat\newúrẹ́: goat\nàgùntàn: sheep\nmàlúù: cow\nadìyẹ: hen\nẹyẹ: bird\nẹja: fish\nAjá ń sáré. (The dog is running.)\nEwúrẹ́ ń jẹ ewé. (The goat is eating leaves.)\nMàlúù tóbi. (A cow is big.)\n(Pupils draw two animals and write their names.)",
+   "evaluation": "1. (Point to the sheep.) Kí ni orúkọ ẹranko yìí?\n2. What is a goat called in Yoruba?\n3. Say in Yoruba: The bird is flying.\n4. What does \"Ológbò ń sùn\" mean?\n5. Which one is big, màlúù or adìyẹ?\n6. May you touch a dog that you do not know?\nAnswers:\n1. Àgùntàn ni.\n2. ewúrẹ́\n3. Ẹyẹ ń fò.\n4. The cat is sleeping.\n5. màlúù\n6. No",
+   "conclusion": "Each row is one animal and goes back to its seats like that animal. Say goodbye to them by name: \"Ó dàbọ̀, ewúrẹ́! Ó dàbọ̀, ẹja!\"",
+   "assignment": "1. Look for two animals on your way home. Say their Yoruba names.\n2. Draw an animal and what it eats.\n3. Tell somebody at home one sentence about an animal in Yoruba.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Eight animals",
+     "alt": "Eight animals with their names: ajá dog, ológbò cat, ẹja fish, ẹyẹ bird, ewúrẹ́ goat, àgùntàn sheep, màlúù cow, adìyẹ hen. The pictures are not to scale."
+    }
+   ]
+  },
+  {
+   "id": "p2-yoruba-2-05",
+   "term": 2,
+   "week": 5,
+   "topic": "Lẹ́tà ńlá: L dé Y",
+   "subtopic": "Writing big letters from L to Y",
+   "minutes": 30,
+   "covers": [
+    "Itesiwaju ninu kiko alufabeeti"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. match big and small letters from L to Y\n2. write the big letters L to Y on lines\n3. write a short sentence that begins with a big letter",
+   "materials": "Figure 1 and Figure 2 on the board, cards with big and small letters, slates, lined paper.",
+   "previous_knowledge": "Pupils write the big letters A to K and know that names begin with a big letter.",
+   "introduction": "Play post office. Hold up three envelopes with the names \"musa\", \"ṣadé\" and \"wálé\". Sigh. \"The postman cannot work like this. What is missing on every name?\" Pupils find it: the big letter.",
+   "presentation": "Step 1: Twins and cousins. Draw Figure 1. O and o, P and p, S and s, U and u, W and w are like twins: the big one looks nearly like the small one. L and l, M and m, N and n, R and r, T and t, Y and y are like cousins: we must look more closely. Pupils sort the cards into two heaps.\nStep 2: The dots again. Ọ and Ṣ keep the dot below. Write Olú and Ọlá, Sani and Ṣadé. Pupils put a finger under the dot.\nStep 3: Write with straight lines. Use Figure 2. Begin at the top.\nL: down and to the right.\nM: a post, down to the middle, up, and a post.\nN: a post, a slanting line down, a second post.\nT: down, then a roof on top.\nW: down, up, down, up.\nY: two arms that meet, then one leg.\nStep 4: Write with round lines.\nO: one closed round. Ọ: the same and a dot.\nP: a post and one belly at the top.\nR: like P and then a leg.\nS: a snake with two turns. Ṣ: the same and a dot.\nU: a big cup.\nPupils write in the air, on slates and then six letters on paper. The rest is for a second writing time.\nStep 5: Mend the sentence. Write \"ọlá rí ẹyẹ.\" (Ọlá saw a bird.) Two things are important: the big letter at the beginning and the full stop at the end. A pupil mends it: \"Ọlá rí ẹyẹ.\" Do the same with \"títí ní ajá\" and \"musa jẹ iṣu\".\nTítí ní ajá. (Títí has a dog.)\nMusa jẹ iṣu. (Musa ate yam.)\nBoard summary:\nL l   M m   N n   O o   Ọ ọ   P p   R r\nS s   Ṣ ṣ   T t   U u   W w   Y y\nNames: Lékan, Musa, Ngozi, Olú, Ọlá, Péjú, Rónkẹ́, Sani, Ṣadé, Títí, Uche, Wálé, Yínká\nA sentence begins with a big letter and ends with a full stop.\nTítí ní ajá. (Títí has a dog.)\n(Pupils write one row each of L, M, O and R and copy the sentence.)",
+   "evaluation": "1. Show the small letter for R.\n2. Write M, S and Ṣ.\n3. What is the difference between O and Ọ?\n4. What stands at the end of a sentence?\n5. Mend it: wálé jẹ ẹja\n6. Read a name from the board that begins with P.\nAnswers:\n1. r\n2. The three letters as in Figure 2\n3. Ọ has a dot below.\n4. A full stop\n5. Wálé jẹ ẹja.\n6. Péjú",
+   "conclusion": "Pupils write their names on a strip of paper with a big letter at the beginning, fold it and post it into a box. The postman draws the strips and brings each letter to the right person: \"Gbà!\" \"O ṣé!\"",
+   "assignment": "1. Write L M N O Ọ P two times.\n2. Write R S Ṣ T U W Y two times.\n3. Copy \"Títí ní ajá.\" and draw a picture for it.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Big and small letters L to Y",
+     "alt": "Cards with the big and the small letter side by side: L M N O Ọ P R S Ṣ T U W Y."
+    },
+    {
+     "n": 2,
+     "title": "How to write the big letters L to Y",
+     "alt": "The letters L M N O Ọ P R S Ṣ T U W Y on writing lines. Arrows and numbers show where each stroke begins and which way it goes."
+    }
+   ]
+  },
+  {
+   "id": "p2-yoruba-2-06",
+   "term": 2,
+   "week": 6,
+   "topic": "Ìmọ́tótó àyíká: Kíláàsì, àgbàlá àti ilé",
+   "subtopic": "Keeping class, yard and home clean, day by day",
+   "minutes": 30,
+   "covers": [
+    "Imototo ayika"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. give three orders for a clean place in Yoruba\n2. read a duty chart with the five school days\n3. say why we cover water and use the toilet",
+   "materials": "Figure 1 on a big paper, name cards of five groups, a bowl with a cover, broom, bucket, water and soap.",
+   "previous_knowledge": "Pupils know the school days, \"Ó mọ́\", \"Ó dọ̀tí\" and the word ojúṣe.",
+   "introduction": "Show two cups of water, one with a cover and one open in the yard with a leaf and dust in it. \"Which one would you drink? What has happened to the other cup?\" Pupils tell where the dirt came from.",
+   "presentation": "Step 1: Good orders. Say the order, act it, and let pupils repeat. \"Ẹ\" is for many people.\nẸ gbá ilẹ̀. (Sweep the floor.)\nẸ bo omi. (Cover the water.)\nẸ da ìdọ̀tí sínú garawa. (Throw the dirt into the bucket.)\nẸ lo ilé ìgbọ̀nsẹ̀. (Use the toilet.)\nẸ fọ ọwọ́ yín. (Wash your hands.)\nStep 2: The reasons. Ask for each order what happens when nobody does it. Rats and flies come to waste. Dust and insects fall into open water. When people use the bush as a toilet, dirt from there gets into food and water and gives us a running stomach. So we use a toilet and never the bush or the gutter, and we wash our hands after the toilet.\nStep 3: Read the chart. Draw Figure 1. Every school day has one duty.\n\"Kí ni a ń ṣe ní Ọjọ́ Ajé?\" (What do we do on Monday?) \"A ń gbá ilẹ̀.\" (We sweep the floor.)\nAsk about the other days. Pupils follow the row with a finger.\nStep 4: Our plan. Make five groups. Each group chooses a day and puts its card on the chart. The group of today begins at once and works for five minutes. The others tell them in Yoruba what to do: \"Ẹ jọ̀ọ́, ẹ gbá ilẹ̀!\"\nPupils do not pick up glass, metal, medicine or needles. They call you. Wash hands with soap after the work.\nStep 5: At home. \"Where can we do the same?\" Pupils name places: the kitchen, the yard, the way to the tap. Each pupil chooses one small duty for the home and tells it to a partner.\nBoard summary:\nÌmọ́tótó àyíká (a clean place around us)\nẸ gbá ilẹ̀. (Sweep the floor.)\nẸ bo omi. (Cover the water.)\nẸ da ìdọ̀tí sínú garawa. (Throw the dirt into the bucket.)\nẸ lo ilé ìgbọ̀nsẹ̀. (Use the toilet.)\nẸ fọ ọwọ́ yín. (Wash your hands.)\nClean water and a clean place keep us well.\n(Pupils copy two orders and draw a cup with a cover.)",
+   "evaluation": "1. Tell the class in Yoruba to sweep the floor.\n2. What does \"Ẹ bo omi\" mean?\n3. Why do we cover water?\n4. Look at Figure 1. What do we do on Ọjọ́ Ẹtì?\n5. What do we do after the toilet?\n6. Name one thing that you must not pick up.\nAnswers:\n1. Ẹ gbá ilẹ̀.\n2. Cover the water.\n3. Dust, leaves and insects fall into open water.\n4. We water the flowers. (A ń bomi rin òdòdó.)\n5. We wash our hands with soap.\n6. One of: glass, metal, medicine, needles",
+   "conclusion": "Stand at the door and look back. \"Ó mọ́ tàbí ó dọ̀tí?\" \"Ó mọ́!\" Hang the chart on the wall. Every day one pupil reads who works today.",
+   "assignment": "1. Cover the drinking water at home with the help of a grown-up.\n2. Draw your own duty chart with three days.\n3. Say \"Ẹ fọ ọwọ́ yín\" to your family before the meal.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Our duty chart",
+     "alt": "A chart with five rows. Monday: we sweep the floor. Tuesday: we throw the dirt into the bucket. Wednesday: we cover the water. Thursday: we wipe the board. Friday: we water the flowers."
+    }
+   ],
+   "care": "Read this first: only soft, dry waste is for pupils. You remove glass, metal, needles, medicine and wet waste yourself. All wash their hands with soap after the work. Do not shame a pupil whose home has no toilet or little water."
+  },
+  {
+   "id": "p2-yoruba-2-07",
+   "term": 2,
+   "week": 7,
+   "topic": "Àlọ́ onítàn: Ìjàpá àti mángòrò",
+   "subtopic": "A story: Tortoise and the mangoes",
+   "minutes": 30,
+   "covers": [
+    "Alo onitan"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. answer the opening call of a Yoruba story\n2. put four pictures of the story in order\n3. say what Ìjàpá learnt\n4. join in with two lines of the story",
+   "materials": "Figure 1 on the board, a round basket or a bag as the shell of the tortoise, a mango or an orange.",
+   "previous_knowledge": "Pupils know jọ̀ọ́, ẹ ṣé, \"Mo fẹ́ ...\" and the word mángòrò.",
+   "introduction": "Let the class sit close together as in the evening. Say, \"Ààlọ́ o!\" and teach the answer, \"Ààlọ̀!\" Say, \"In many Yoruba homes a story begins like this. When you hear my call, your ears open.\" Call it three times, louder and softer.",
+   "presentation": "Step 1: Listen. Tell the story slowly with your face and hands. It is a new story, made for this lesson. Ìjàpá, the tortoise, is known from many old stories. He is clever, but he does not always behave well.\nOne hot day Ìjàpá was very hungry. High in a tree he saw ripe mangoes. But Ìjàpá cannot climb. Ọ̀bọ, the monkey, was sitting in the tree. Ìjàpá shouted, \"Fún mi ní mángòrò!\" Ọ̀bọ looked away and scratched his head. Ìjàpá shouted louder, \"Fún mi ní mángòrò!\" Ọ̀bọ went on eating.\nThen Ìgbín, the snail, came slowly along the path. \"Ìjàpá,\" she said softly, \"one small word is missing.\" Ìjàpá thought for a long time. Then he looked up and said, \"Jọ̀ọ́, Ọ̀bọ, fún mi ní mángòrò.\" Ọ̀bọ laughed and threw down three mangoes. \"O ṣé!\" called Ìjàpá. He gave one to Ìgbín, one to a small bird and ate one. It was the sweetest mango of his life.\nStep 2: Tell it together. Tell it once more. The class shouts the rough line, \"Fún mi ní mángòrò!\" and later says the kind line, \"Jọ̀ọ́, Ọ̀bọ, fún mi ní mángòrò.\"\nStep 3: The pictures. Draw Figure 1 and read:\n1. Ìjàpá rí mángòrò. (Tortoise saw mangoes.)\n2. Ó pariwo. (He shouted.)\n3. Ó sọ pé, \"Jọ̀ọ́.\" (He said, \"Please.\")\n4. Ó pín mángòrò. (He shared the mangoes.)\nStep 4: Talk about it. \"Why did Ọ̀bọ not answer first? Who helped Ìjàpá? What did he do with the three mangoes?\" Lesson: A kind word opens the hand of a friend.\nStep 5: Act it. One pupil is Ìjàpá with the basket on the back, one is Ọ̀bọ on a low, firm chair, one is Ìgbín, one is the bird. Several groups play it. Nobody climbs.\nBoard summary:\nÀàlọ́ o! Ààlọ̀!\nÌjàpá: tortoise\nỌ̀bọ: monkey\nÌgbín: snail\n1. Ìjàpá rí mángòrò. (Tortoise saw mangoes.)\n2. Ó pariwo. (He shouted.)\n3. Ó sọ pé, \"Jọ̀ọ́.\" (He said, \"Please.\")\n4. Ó pín mángòrò. (He shared the mangoes.)\n(Pupils draw the picture they like best.)",
+   "evaluation": "1. I call \"Ààlọ́ o!\" What do you answer?\n2. What did Ìjàpá want?\n3. Which word was missing?\n4. Who told Ìjàpá that a word was missing?\n5. How many mangoes did Ìjàpá give away?\n6. What does the story teach us?\nAnswers:\n1. Ààlọ̀!\n2. Mangoes\n3. Jọ̀ọ́ (please)\n4. Ìgbín, the snail\n5. Two\n6. Ask kindly and share. (Or the same in other words)",
+   "conclusion": "Ask, \"What would you like from Ọ̀bọ?\" Each pupil says one line: \"Jọ̀ọ́, Ọ̀bọ, fún mi ní ...\" The class answers for Ọ̀bọ: \"Gbà!\"",
+   "assignment": "1. Tell the story at home in any language. Say the two lines in Yoruba.\n2. Draw Ìjàpá and Ọ̀bọ.\n3. Ask an older person for a story about an animal.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Ìjàpá and the mangoes",
+     "alt": "Four pictures. 1: the tortoise thinks of a mango; a monkey sits in the mango tree. 2: the tortoise shouts Fún mi! 3: the snail is beside him and he says Jọ̀ọ́. 4: he shares the mangoes with the snail and a bird."
+    }
+   ]
+  },
+  {
+   "id": "p2-yoruba-2-08",
+   "term": 2,
+   "week": 8,
+   "topic": "Kíkọ sílébù",
+   "subtopic": "Writing syllables",
+   "minutes": 30,
+   "covers": [
+    "Kiko silebu"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. write a syllable that they hear\n2. put the tone mark on the vowel\n3. write the missing syllable of a word",
+   "materials": "Slates or paper, syllable cards, Figure 1 on the board, small stones.",
+   "previous_knowledge": "Pupils read syllables with b, d, f, gb and k and write all small letters.",
+   "introduction": "Say, \"My mouth is tired today. My chalk will speak.\" Write \"kí\" on the board and wave. Pupils read it and wave back. Write \"fò\". They jump. \"Now it is your turn: your pencil will speak!\"",
+   "presentation": "Step 1: Hear, say, write. Say \"ba\" slowly. Pupils say it, hear b and then a, write it in the air and then on the slate. Go on with ki, fẹ, do, gbe. Show the right answer each time. Pupils mend their work without shame.\nStep 2: The hat of the vowel. The vowel wears the tone mark like a hat. The consonant wears no hat. Write kà and kí and let pupils show the hat. Now dictate:\nbà (low): the mark goes down to the right\nbá (high): the mark goes up to the right\nba (middle): no mark\nPupils show the voice with the hand first and then write.\nStep 3: Hat and shoe. In fẹ́ the letter has a hat above and a dot below. The dot is a shoe that belongs to ẹ, and the mark is the hat that tells the voice. We write the letter first, then the shoe, then the hat. Practise: fẹ́, bọ́, kọ̀.\nStep 4: The missing piece. Draw Figure 1. Say the word for the picture and clap it. Which piece is missing? Pupils write it.\na __ : ajá (dog), the piece is já\n__ tà: bàtà (shoe), the piece is bà\nì __ : ìwé (book), the piece is wé\nọ __ : ọkọ̀ (car), the piece is kọ̀\ni __ : igi (tree), the piece is gi\nẹ __ : ẹja (fish), the piece is ja\nStep 5: Writing race of the snails. Pairs get five cards face down. They turn one, read it and write it as neatly as they can. The slowest and most beautiful writing gets the most praise. You look for three things: right letters, dot, tone mark.\nBoard summary:\nba be bẹ bi bo bọ bu\nbà: low, ba: middle, bá: high\nThe tone mark stands on the vowel.\nThe dot stands below ẹ, ọ and ṣ.\na-já: ajá (dog)\nbà-tà: bàtà (shoe)\nì-wé: ìwé (book)\nọ-kọ̀: ọkọ̀ (car)\n(Pupils write the four words, first in pieces and then together.)",
+   "evaluation": "1. Write: ki, fẹ, gbo.\n2. Write \"ba\" with the high voice.\n3. On which letter does the tone mark stand in \"kí\"?\n4. Write the missing piece: ì __ (book).\n5. Write the missing piece: __ tà (shoe).\n6. What do we write below the o in ọmọ?\nAnswers:\n1. ki, fẹ, gbo\n2. bá\n3. On the i, the vowel\n4. wé\n5. bà\n6. A dot",
+   "conclusion": "Pupils write one syllable with a finger in the open hand of a partner, who has closed eyes. The partner guesses it. After two turns they change.",
+   "assignment": "1. Write: ka ke kẹ ki ko kọ ku.\n2. Write bà, ba and bá and say them to somebody.\n3. Write the missing piece: a __ (dog), i __ (tree).\nAnswers:\n3. já; gi",
+   "figures": [
+    {
+     "n": 1,
+     "title": "The missing piece",
+     "alt": "Six pictures with a word on writing lines. One syllable of each word is missing, shown by a broken box: a and a box beside a dog, a box and tà beside a shoe, ì and a box beside a book, ọ and a box beside a car, i and a box beside a tree, ẹ and a box beside a fish."
+    }
+   ]
+  },
+  {
+   "id": "p2-yoruba-2-09",
+   "term": 2,
+   "week": 9,
+   "topic": "Òǹkà: 31 dé 40",
+   "subtopic": "Counting from 31 to 40",
+   "minutes": 30,
+   "covers": [
+    "Onka Ookanla de aadota (11-50)"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. count from 31 to 40 with the class\n2. build the name of a number with lé or dín\n3. find the number that comes before and after another number",
+   "materials": "Figure 1 on the board or on the floor with chalk, number cards 31 to 40, a stone for each group, four bundles of ten sticks.",
+   "previous_knowledge": "Pupils count to 30 and know what lé and dín tell.",
+   "introduction": "Whisper to the class: \"I know a secret. Whoever can count from 21 to 30 can also count from 31 to 40. Only one little piece changes.\" Say mọ́kànlélógún and mọ́kànlélọ́gbọ̀n one after the other. \"What did you hear?\"",
+   "presentation": "Step 1: Thirty and more. Lay three bundles and add sticks one by one.\n31 mọ́kànlélọ́gbọ̀n\n32 méjìlélọ́gbọ̀n\n33 mẹ́tàlélọ́gbọ̀n\n34 mẹ́rìnlélọ́gbọ̀n\nAt the end pupils hear ọgbọ̀n, thirty. Say one of the names. Pupils lift as many fingers above the head as there are sticks on top: for mẹ́tàlélọ́gbọ̀n three fingers.\nStep 2: Forty and less. Lay four bundles: ogójì. Take sticks away.\n35 márùndínlógójì (40 less 5)\n36 mẹ́rìndínlógójì (40 less 4)\n37 mẹ́tàdínlógójì (40 less 3)\n38 méjìdínlógójì (40 less 2)\n39 mọ́kàndínlógójì (40 less 1)\n40 ogójì\nStep 3: Build a name. Write three heaps of word pieces: méjì, mẹ́ta, mẹ́rin; lé, dín; ọgbọ̀n, ogójì. You say \"38\". Pupils think: near to forty, two are missing. They touch méjì, dín, ogójì and say it in one word: méjìdínlógójì. Do the same with 33 and 36.\nStep 4: The snail path. Draw Figure 1 on the board or big on the floor. A stone lies on 31. A pupil throws a bottle top: the open side up means one step, the closed side up means two steps. The group says the number it reaches in Yoruba. If nobody knows it, all count together from 31. The group that comes to ogójì claps for the others.\nStep 5: Before and after. Stand on a number. Ask, \"Which number comes after mẹ́tàlélọ́gbọ̀n?\" (mẹ́rìnlélọ́gbọ̀n) \"Which one comes before ogójì?\" (mọ́kàndínlógójì) Pupils ask their partners two questions.\nBoard summary:\n30 ọgbọ̀n\n31 mọ́kànlélọ́gbọ̀n\n32 méjìlélọ́gbọ̀n\n33 mẹ́tàlélọ́gbọ̀n\n34 mẹ́rìnlélọ́gbọ̀n\n35 márùndínlógójì\n36 mẹ́rìndínlógójì\n37 mẹ́tàdínlógójì\n38 méjìdínlógójì\n39 mọ́kàndínlógójì\n40 ogójì\n(Pupils write 31 to 40 as figures. They write lé beside 31 to 34 and dín beside 35 to 39.)",
+   "evaluation": "1. Count from 31 to 40 with your group.\n2. (Show three bundles and three sticks.) Mélòó ni?\n3. Which number is mẹ́rìndínlógójì?\n4. 40 less 1: say it in Yoruba.\n5. Which number comes after 31? Say it in Yoruba.\n6. What do you hear in 37, lé or dín?\nAnswers:\n1. As on the board\n2. Mẹ́tàlélọ́gbọ̀n ni.\n3. 36\n4. mọ́kàndínlógójì (39)\n5. méjìlélọ́gbọ̀n (32)\n6. dín",
+   "conclusion": "Count backwards very softly from 40 to 31, like a snail that creeps into its shell. At 31 everybody has the head on the arms. \"Ẹ dìde!\" wakes them up.",
+   "assignment": "1. Count from 31 to 40 for somebody at home.\n2. Write as figures: méjìlélọ́gbọ̀n, márùndínlógójì, ogójì.\n3. Draw 32 sticks: three bundles of ten and two more.\nAnswers:\n2. 32, 35, 40",
+   "figures": [
+    {
+     "n": 1,
+     "title": "The snail path from 31 to 40",
+     "alt": "A winding path with ten round stones numbered 31 to 40. A snail waits at 31. The stones 31 to 34 belong to ọgbọ̀n with lé, the stones 35 to 39 to ogójì with dín. At the end stands ogójì, 40."
+    }
+   ]
+  },
+  {
+   "id": "p2-yoruba-2-10",
+   "term": 2,
+   "week": 10,
+   "topic": "Kí ni o ń ṣe?",
+   "subtopic": "What are you doing?",
+   "minutes": 30,
+   "covers": [
+    "Itesiwaju sise nnkan"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. say eight actions with \"Mo ń ...\"\n2. ask \"Kí ni o ń ṣe?\" and answer\n3. say what another person is doing with \"Ó ń ...\"",
+   "materials": "Figure 1 on the board, eight picture cards, a cup, a book, a pencil.",
+   "previous_knowledge": "Pupils follow commands such as Dìde and Jókòó and know \"Mo ń gbá ilẹ̀\".",
+   "introduction": "Yawn, put your head on your hands and snore softly. Then wake up with a jump. \"What was I doing?\" Pupils laugh and tell. \"I shall do it again, and you say it to me in Yoruba, with Ẹ, because I am older: Ẹ ń sùn!\" (You are sleeping!)",
+   "presentation": "Step 1: Eight actions. Draw Figure 1. Act each one, say it, and let pupils join in.\nMo ń kàwé. (I am reading.)\nMo ń kọ̀wé. (I am writing.)\nMo ń kọrin. (I am singing.)\nMo ń sùn. (I am sleeping.)\nMo ń mu omi. (I am drinking water.)\nMo ń jẹun. (I am eating.)\nMo ń sáré. (I am running.)\nMo ń ṣeré. (I am playing.)\nHum the small \"ń\" with a high voice. It shows that the action goes on now.\nStep 2: Ask me. Teach the question: \"Kí ni o ń ṣe?\" (What are you doing?) One pupil acts, the class asks, the pupil answers, \"Mo ń kọrin.\"\nTo an older person we ask, \"Kí ni ẹ ń ṣe?\"\nStep 3: He or she. Point to a pupil or to a picture. \"Kí ni Bísí ń ṣe?\" \"Ó ń kàwé.\" The word \"ó\" means he or she. So we need no other word for a boy or a girl.\nStep 4: The frozen pictures. Pupils walk about. Call, \"Ẹ kọ̀wé!\" All stand like statues that write. Touch one statue and ask, \"Kí ni o ń ṣe?\" The statue comes to life and answers. Then call the next action.\nStep 5: We are doing. Put your arms round the air as if you hold the whole class. \"A ń kọrin.\" (We are singing.) Groups of four choose an action and do it together. The class asks, \"Kí ni ẹ ń ṣe?\" The group answers, \"A ń ...\"\nBoard summary:\nKí ni o ń ṣe? (What are you doing?)\nMo ń kàwé. (I am reading.)\nMo ń kọ̀wé. (I am writing.)\nMo ń kọrin. (I am singing.)\nMo ń sùn. (I am sleeping.)\nMo ń mu omi. (I am drinking water.)\nMo ń ṣeré. (I am playing.)\nmo: I, o: you, ó: he or she, a: we\n(Pupils copy two sentences and draw one action.)",
+   "evaluation": "1. (Read a book.) Kí ni mo ń ṣe? (What am I doing?)\n2. (Point to the child who sleeps in Figure 1.) Kí ni ó ń ṣe?\n3. Say in Yoruba: I am writing.\n4. What does \"Mo ń mu omi\" mean?\n5. How do you ask a friend, \"What are you doing?\"\n6. What does \"A ń ṣeré\" mean?\nAnswers:\n1. Ẹ ń kàwé.\n2. Ó ń sùn.\n3. Mo ń kọ̀wé.\n4. I am drinking water.\n5. Kí ni o ń ṣe?\n6. We are playing.",
+   "conclusion": "Mime the way through a day: sleep, eat, read, play, sleep. Pupils say each sentence. At the last \"Mo ń sùn\" the class is quite still.",
+   "assignment": "1. Look at three people at home. Say what each one is doing: \"Ó ń ...\"\n2. Ask somebody, \"Kí ni o ń ṣe?\" or, to an older person, \"Kí ni ẹ ń ṣe?\"\n3. Draw yourself. Write \"Mo ń ...\" and the word for what you are doing.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "What are they doing?",
+     "alt": "Eight children: one reads (ń kàwé), one writes (ń kọ̀wé), one sings (ń kọrin), one sleeps (ń sùn), one drinks water (ń mu omi), one eats (ń jẹun), one runs (ń sáré), one plays with a ball (ń ṣeré)."
+    }
+   ]
+  },
+  {
+   "id": "p2-yoruba-3-01",
+   "term": 3,
+   "week": 1,
+   "topic": "Ohùn mẹ́ta lórí ọ̀rọ̀",
+   "subtopic": "Three voices: one mark can change a word",
+   "minutes": 30,
+   "covers": [
+    "Itesiwaju ninu kika alufabeeti"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. read the seven vowels with a low, a middle and a high voice\n2. hear and show the voice of a word\n3. tell ìlú from ìlù, ọbẹ̀ from ọ̀bẹ and ọkọ̀ from ọkọ́",
+   "materials": "Figure 1 on the board, a small drum or a tin, word cards.",
+   "previous_knowledge": "Pupils know that à is low, a is middle and á is high.",
+   "introduction": "Beat a drum or a table and hum low, middle, high. Then ask for \"ìlù\" and hold your hand to your ear. Then ask for \"ìlú\" and point out of the window. \"Two words, the same letters! One is a drum and one is a town. Who can hear it?\"",
+   "presentation": "Step 1: Sing the vowels. Write three rows. Read them like a song, with the hand low, in the middle and high.\nà è ẹ̀ ì ò ọ̀ ù\na e ẹ i o ọ u\ná é ẹ́ í ó ọ́ ú\nOne half of the class sings the first row, the other half answers with the third row.\nStep 2: Three pairs. Draw Figure 1. Say both words of a pair and show the way of the voice.\nìlú (town): low, high\nìlù (drum): low, low\nọbẹ̀ (soup): middle, low\nọ̀bẹ (knife): low, middle\nọkọ̀ (vehicle): middle, low\nọkọ́ (hoe): middle, high\nDo one pair well before you go on. Say it, wait, and let pupils point to the right picture.\nStep 3: The drum speaks. Beat or hum only the voices, without the word: low, high. \"Is it ìlú or ìlù?\" (ìlú) Go on with the other pairs. Tell pupils that Yoruba drummers use the voices of the words too. That is why people say that the drum can talk.\nStep 4: Funny mistakes. \"I ate a hot ọ̀bẹ!\" Pupils call, \"Rárá! Ọbẹ̀!\" \"I went to town in an ọkọ́!\" \"Rárá! Ọkọ̀!\" \"I beat the ìlú!\" \"Rárá! Ìlù!\" Pupils laugh and learn that the marks are important.\nStep 5: Read the cards. Give out word cards. A pupil reads the card, the class shows the picture with the hands: beat a drum, cut, eat soup, drive, dig. If the voice is wrong, say the right word once more and go on.\nBoard summary:\nOhùn mẹ́ta (three voices):\nà: low   a: middle   á: high\nìlú: town\nìlù: drum\nọbẹ̀: soup\nọ̀bẹ: knife\nọkọ̀: vehicle\nọkọ́: hoe\nThe mark changes the word.\n(Pupils copy the three pairs and draw a small picture beside each word.)",
+   "evaluation": "1. Read: ò, o, ó.\n2. (Say ìlù.) Is it a town or a drum?\n3. Which word means soup: ọbẹ̀ or ọ̀bẹ?\n4. Show the voice of ìlú with your hand.\n5. What is ọkọ́ in English?\n6. What does the mark in á tell you?\nAnswers:\n1. low, middle, high\n2. A drum\n3. ọbẹ̀\n4. First low, then high\n5. hoe\n6. The voice is high.",
+   "conclusion": "Hum the voices of \"Ẹ káàárọ̀\" without words. Pupils guess the greeting. Then a pupil hums another greeting that all know.",
+   "assignment": "1. Read the three pairs to somebody at home.\n2. Draw a drum and a town. Write ìlù and ìlú under them.\n3. Write a, e and o with a high mark.\nAnswers:\n3. á, é, ó",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Three pairs of words",
+     "alt": "Three pairs with small lines that show the voice. ìlú town: low, high. ìlù drum: low, low. ọbẹ̀ soup: middle, low. ọ̀bẹ knife: low, middle. ọkọ̀ vehicle: middle, low. ọkọ́ hoe: middle, high."
+    }
+   ]
+  },
+  {
+   "id": "p2-yoruba-3-02",
+   "term": 3,
+   "week": 2,
+   "topic": "Fi ara rẹ sí ipò ọ̀rẹ́ rẹ",
+   "subtopic": "Putting ourselves in the place of a friend",
+   "minutes": 30,
+   "covers": [
+    "Ifira eni-sipo-omo lakeji"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. name four feelings in Yoruba with the help of a face\n2. say how a friend feels in a small story\n3. say or do one kind thing for a friend",
+   "materials": "Figure 1 on the board, a chalk drawing of two big shoes on the floor.",
+   "previous_knowledge": "Pupils know pẹ̀lẹ́, má bínú and \"Mo ń ran ọ̀rẹ́ mi lọ́wọ́\".",
+   "introduction": "Draw two big shoes on the floor with chalk. \"These are the shoes of a new child. She knows nobody here. Who wants to stand in her shoes for a moment?\" A pupil steps in. \"How does it feel?\" Let two or three pupils try it and answer in any language.",
+   "presentation": "Step 1: Four faces. Draw Figure 1. Make each face yourself and say:\nInú Adé dùn. (Adé is happy.)\nInú Bísí bàjẹ́. (Bísí is sad.)\nẸ̀rù ń ba Musa. (Musa is afraid.)\nTítí ń bínú. (Títí is angry.)\nPupils make the face and repeat. All four feelings are allowed. What we do with them is important: we do not beat and we do not shout ugly words.\nStep 2: Step into the shoes. Tell a small story. One pupil stands in the chalk shoes and tells how the child feels.\nThe ball of Chidi has burst. (Inú rẹ̀ bàjẹ́. He is sad.)\nAmina has got a new book. (Inú rẹ̀ dùn. She is happy.)\nA big dog barks at Efe. (Ẹ̀rù ń bà á. He is afraid.)\n\"Inú rẹ̀\" means his or her inside. In Yoruba joy and sadness live there.\nStep 3: What helps a friend. Ask, \"What would you like if it happened to you?\" Teach three kind lines.\nPẹ̀lẹ́. (I feel sorry for you.)\nMá sunkún. (Do not cry.)\nWá bá wa ṣeré. (Come and play with us.)\nPupils say them with a soft voice.\nStep 4: Two endings. A small boy falls and drops his food. First act a bad ending: the others laugh. Stop. \"How does he feel?\" Then act a good ending: one says \"Pẹ̀lẹ́\", one helps him up, one shares some food. Talk about the two endings.\nStep 5: The golden sentence. \"Do to a friend what you would like him or her to do to you.\" Pupils turn to a neighbour, look at him or her with a smile and say one kind line.\nTeacher, do not make a pupil act his or her own trouble before the class. Whoever wants to tell you something may come to you later.\nBoard summary:\nInú mi dùn. (I am happy.)\nInú mi bàjẹ́. (I am sad.)\nẸ̀rù ń bà mí. (I am afraid.)\nMo ń bínú. (I am angry.)\nPẹ̀lẹ́. (I feel sorry for you.)\nMá sunkún. (Do not cry.)\nWá bá wa ṣeré. (Come and play with us.)\nDo to a friend what you would like him or her to do to you.\n(Pupils draw the four faces and copy one kind line.)",
+   "evaluation": "1. (Point to the happy face.) How does Adé feel? Say it in Yoruba.\n2. What does \"Inú Bísí bàjẹ́\" mean?\n3. A new child stands alone at break. What can you say in Yoruba?\n4. A friend falls. What do you say?\n5. How would you feel if others laughed at you?\n6. What may we not do when we are angry?\nAnswers:\n1. Inú Adé dùn.\n2. Bísí is sad.\n3. Wá bá wa ṣeré.\n4. Pẹ̀lẹ́.\n5. The pupil's own feeling, for example: sad, angry\n6. Beat somebody or shout ugly words",
+   "conclusion": "Pupils stand in a circle. Each one gives a smile to the next, as if it were a present. At the end all say, \"Inú wa dùn!\" (We are happy!)",
+   "assignment": "1. Do one kind thing for somebody today. Tell the class about it.\n2. Draw a sad child and a friend who helps.\n3. Ask somebody at home, \"What makes you happy?\"",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Four feelings",
+     "alt": "Four faces: Adé smiles, happy; Bísí has a tear, sad; Musa has big eyes and an open mouth, afraid; Títí has low eyebrows, angry."
+    }
+   ],
+   "care": "Read this first: use made-up stories and no real case of the class. If a pupil cries or tells you about harm, stay calm, go on alone with the child later, promise no secret, and inform the head the same day."
+  },
+  {
+   "id": "p2-yoruba-3-03",
+   "term": 3,
+   "week": 3,
+   "topic": "Òǹkà: 41 dé 50",
+   "subtopic": "Counting from 41 to 50",
+   "minutes": 30,
+   "covers": [
+    "Onka Ookanla de aadota (11-50)"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. count from 41 to 50 with the class\n2. find missing numbers on a chart from 11 to 50\n3. say the tens from 10 to 50 without help",
+   "materials": "Figure 1 on the board, five bundles of ten sticks, number cards, bottle tops.",
+   "previous_knowledge": "Pupils count to 40 and know \"lé\" and \"dín\".",
+   "introduction": "Hide a card with 50 under a pupil's chair before the lesson. \"There is a treasure in this room. Its name is àádọ́ta. We can only find it if we count to it.\" Count the tens together: mẹ́wàá, ogún, ọgbọ̀n, ogójì, àádọ́ta. Now they may look for it.",
+   "presentation": "Step 1: Forty and more. Lay four bundles and add sticks.\n41 mọ́kànlélógójì\n42 méjìlélógójì\n43 mẹ́tàlélógójì\n44 mẹ́rìnlélógójì\nPupils tell which ten they hear at the end: ogójì, forty.\nStep 2: Fifty and less. Lay five bundles: àádọ́ta. Take sticks away.\n45 márùndínláàádọ́ta (50 less 5)\n46 mẹ́rìndínláàádọ́ta (50 less 4)\n47 mẹ́tàdínláàádọ́ta (50 less 3)\n48 méjìdínláàádọ́ta (50 less 2)\n49 mọ́kàndínláàádọ́ta (50 less 1)\n50 àádọ́ta\nThese names are long. Say them slowly in two parts, \"mọ́kàndín, láàádọ́ta\", and then in one.\nStep 3: One rule for all. Look back with the class. After a ten, the numbers with 1, 2, 3 and 4 have more: lé. The numbers with 5, 6, 7, 8 and 9 look at the next ten: dín. Test it with 23, 36 and 48. (lé, dín, dín)\nOnly 11 to 15 have a shorter form of their own, and so has 25 in its second name, mẹ́ẹ̀ẹ́dọ́gbọ̀n.\nStep 4: The chart with holes. Draw Figure 1. It goes from 11 to 50. Some numbers have run away. Pupils find them, say them and put them back: ogún (20), mẹ́rìnlélógún (24), mẹ́tàdínlọ́gbọ̀n (27), mọ́kànlélọ́gbọ̀n (31), mẹ́rìndínlógójì (36), méjìlélógójì (42) and mọ́kàndínláàádọ́ta (49).\nStep 5: Clap, stamp, jump. Count from 41 to 50. For lé pupils clap above the head, for dín they stamp softly, at àádọ́ta they jump. Then a pupil leads the round, once slowly and once fast.\nBoard summary:\n40 ogójì\n41 mọ́kànlélógójì\n42 méjìlélógójì\n43 mẹ́tàlélógójì\n44 mẹ́rìnlélógójì\n45 márùndínláàádọ́ta\n46 mẹ́rìndínláàádọ́ta\n47 mẹ́tàdínláàádọ́ta\n48 méjìdínláàádọ́ta\n49 mọ́kàndínláàádọ́ta\n50 àádọ́ta\n1, 2, 3, 4: lé (more)   5, 6, 7, 8, 9: dín (less)\n(Pupils write 41 to 50 as figures and copy the names of 41, 49 and 50.)",
+   "evaluation": "1. Count in tens from 10 to 50.\n2. (Show four bundles and one stick.) Mélòó ni?\n3. Which number is àádọ́ta?\n4. 50 less 2: say it in Yoruba.\n5. Do we hear lé or dín in the name of 44?\n6. Which number comes after mẹ́tàlélógójì?\nAnswers:\n1. mẹ́wàá, ogún, ọgbọ̀n, ogójì, àádọ́ta\n2. Mọ́kànlélógójì ni.\n3. 50\n4. méjìdínláàádọ́ta (48)\n5. lé\n6. mẹ́rìnlélógójì (44)",
+   "conclusion": "Count something real to 50: steps across the yard, claps or books. Everybody counts aloud and cheers at àádọ́ta. \"You can count to fifty in Yoruba now. That is a treasure nobody can take away.\"",
+   "assignment": "1. Count from 41 to 50 for somebody at home.\n2. Write the missing numbers: 41, 42, ___, 44, ___, 46.\n3. Write as figures: mọ́kànlélógójì, márùndínláàádọ́ta, àádọ́ta.\nAnswers:\n2. 43, 45\n3. 41, 45, 50",
+   "figures": [
+    {
+     "n": 1,
+     "title": "The chart with holes",
+     "alt": "A chart with the numbers 11 to 50 in four rows of ten. Seven boxes have a question mark in place of 20, 24, 27, 31, 36, 42 and 49."
+    }
+   ]
+  },
+  {
+   "id": "p2-yoruba-3-04",
+   "term": 3,
+   "week": 4,
+   "topic": "Èso àti àwọ̀",
+   "subtopic": "Fruits and colours",
+   "minutes": 30,
+   "covers": [
+    "Itesiwaju ninu didaruko nnkan"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. name five fruits in Yoruba\n2. name four colours\n3. say which fruit they like\n4. say why we wash fruit",
+   "materials": "One or two real fruits, water, coloured cloth or paper in red, black, white and green, Figure 1 on the board.",
+   "previous_knowledge": "Pupils know ọsàn, mángòrò, \"Mo fẹ́ ...\" and \"Mo fẹ́ràn ...\"",
+   "introduction": "Let a pupil close the eyes and smell a fruit. \"What is it?\" Let another feel its skin. \"Is it smooth or rough?\" The class may not help. Then show it and say, \"Èso ni!\" (It is a fruit!)",
+   "presentation": "Step 1: The fruit basket. Draw Figure 1 or show real fruits. Say each name three times.\nọsàn (orange)\nọ̀gẹ̀dẹ̀ (banana, plantain)\nmángòrò (mango)\nìbẹ́pẹ (pawpaw)\nọ̀pẹ̀yìnbó (pineapple)\nPupils act how they eat each fruit: peel, bite, scoop.\nStep 2: I like. Go round: \"Èso wo ni o fẹ́ràn?\" (Which fruit do you like?) \"Mo fẹ́ràn mángòrò.\" Pupils stand under the picture of the fruit they like best. Count each group in Yoruba and ask, \"Which group is the biggest?\"\nStep 3: Four colours. Hold up the cloths. \"Àwọ̀ wo nìyí?\" (Which colour is this?)\npupa (red)\ndúdú (black)\nfunfun (white)\nàwọ̀ ewé (green, the colour of leaves)\nPupils touch something of that colour in the room. For a ripe orange or pawpaw many people also say pupa. Yoruba uses this word for a wide family of warm colours.\nStep 4: Fruit and colour together. Say and point.\nTòmátò pupa (a red tomato)\nAṣọ funfun (a white cloth)\nÀpò dúdú (a black bag)\nThe colour comes after the thing. Pupils look round the room and make more: \"Bàtà dúdú!\" \"Ìwé pupa!\" The class looks for the thing and points to it.\nStep 5: Clean fruit. Before we eat a fruit we wash our hands and the fruit. Wash it in front of the class and let a grown-up cut it. Ask first if there is a child who must not eat this fruit. Skins and seeds go into the bucket.\nBoard summary:\nèso: fruit\nọsàn: orange\nọ̀gẹ̀dẹ̀: banana\nmángòrò: mango\nìbẹ́pẹ: pawpaw\nọ̀pẹ̀yìnbó: pineapple\nàwọ̀: colour\npupa: red\ndúdú: black\nfunfun: white\nàwọ̀ ewé: green\nMo fẹ́ràn mángòrò. (I like mango.)\n(Pupils draw two fruits, colour them and write the names.)",
+   "evaluation": "1. (Point to the pawpaw.) Kí nìyí?\n2. Èso wo ni o fẹ́ràn?\n3. What colour is dúdú?\n4. Say \"a white cloth\" in Yoruba.\n5. What must we do before we eat a fruit?\n6. What does èso mean?\nAnswers:\n1. Ìbẹ́pẹ nìyí.\n2. Mo fẹ́ràn ... (any fruit)\n3. black\n4. aṣọ funfun\n5. Wash our hands and the fruit\n6. fruit",
+   "conclusion": "Play \"Fruit basket\". Each pupil has the name of a fruit. When you call \"Ọsàn!\" all oranges stand up and sit down. When you call \"Èso!\" everybody stands up.",
+   "assignment": "1. Tell somebody at home, \"Mo fẹ́ràn ...\" with a fruit.\n2. Find something pupa, something dúdú and something funfun at home.\n3. Draw a basket with three fruits and write their names.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Fruits and colours",
+     "alt": "Five fruits with names: ọsàn orange, ọ̀gẹ̀dẹ̀ banana, mángòrò mango, ìbẹ́pẹ pawpaw, ọ̀pẹ̀yìnbó pineapple. Below four coloured boxes: pupa red, dúdú black, funfun white, àwọ̀ ewé green."
+    }
+   ],
+   "care": "Read this first: ask about allergies before anybody tastes fruit, and remember that a pupil may be fasting. Only a grown-up cuts the fruit. Give small pieces without stones and seeds, and let pupils sit while they eat."
+  },
+  {
+   "id": "p2-yoruba-3-05",
+   "term": 3,
+   "week": 5,
+   "topic": "Sílébù méjì di ọ̀rọ̀ kan",
+   "subtopic": "Two syllables make one word",
+   "minutes": 30,
+   "covers": [
+    "Kika silebu",
+    "Kiko silebu"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. break a short word into its syllables\n2. join two syllables to a word and read it\n3. write four words of two syllables",
+   "materials": "Syllable cards: i, lé, ì, wé, o, mi, à, ga, bà, tà, ẹ, ja; Figure 1 on the board, slates.",
+   "previous_knowledge": "Pupils read syllables with b, d, f, gb and k and write a syllable that they hear.",
+   "introduction": "Tear a big paper with the word \"bàtà\" into two pieces: bà and tà. \"Oh dear, my shoe is broken!\" A pupil mends it: he or she holds the pieces side by side and reads, \"Bàtà!\" \"Today we are the shoemakers of words.\"",
+   "presentation": "Step 1: Break the word. Say a word and clap. Pupils draw one line for each piece.\nilé: i-lé\nomi: o-mi\nbàtà: bà-tà\nSome pieces are only one vowel, such as i and o. Some are a consonant with a vowel, such as lé and mi. Both are whole sílébù.\nStep 2: Join the word. Give the cards to pupils. Call, \"Ìwé!\" The two pupils with ì and wé find each other, stand side by side and hold up the cards. The class reads. Go on with àga, ẹja, omi, ilé and bàtà.\nStep 3: The pieces that fit. Draw Figure 1. On the left is the first piece, on the right the second piece. Lines join them. Follow each line with the finger, read the word and find its picture:\nì + wé: ìwé (book)\no + mi: omi (water)\nà + ga: àga (chair)\nẹ + ja: ẹja (fish)\nStep 4: Write it. Dictate a word. Pupils clap it, say the first piece and write it, say the second piece and write it close beside it. There is no space inside a word. Dictate ilé, omi, àga, bàtà. Then check the marks and dots together.\nStep 5: A chain of words. Read the words in a sentence. Pupils know every piece.\nÌwé wà lórí àga. (The book is on the chair.)\nAdé rí ẹja. (Adé saw a fish.)\nLeave a small space between two words. Let pupils put a finger into the space.\nBoard summary:\ni-lé: ilé (house)\nì-wé: ìwé (book)\no-mi: omi (water)\nà-ga: àga (chair)\nẹ-ja: ẹja (fish)\nbà-tà: bàtà (shoe)\nÌwé wà lórí àga. (The book is on the chair.)\nNo space inside a word, a small space between two words.\n(Pupils copy the words and draw one of them.)",
+   "evaluation": "1. Clap \"omi\". How many sílébù?\n2. Join: à and ga. Read the word.\n3. Break \"ẹja\" into two pieces.\n4. Write: ilé.\n5. What is the first piece of bàtà?\n6. Read or say after me: Ìwé wà lórí àga. Where is the book?\nAnswers:\n1. Two\n2. àga (chair)\n3. ẹ-ja\n4. ilé with a high mark on the e\n5. bà\n6. On the chair",
+   "conclusion": "Give every pupil one card on the way out. They look for the partner whose card makes a word with their card, and go out hand in hand while they read it.",
+   "assignment": "1. Break into pieces: ajá, ìwé, igi.\n2. Join: ọ + mọ; ẹ + yẹ.\n3. Write \"Adé rí ẹja.\" and draw a picture.\nAnswers:\n1. a-já, ì-wé, i-gi\n2. ọmọ (child), ẹyẹ (bird)",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Join the pieces",
+     "alt": "On the left ì, o, à, ẹ. On the right mixed pieces beside pictures. Lines join ì with wé, a book; o with mi, water; à with ga, a chair; ẹ with ja, a fish."
+    }
+   ]
+  },
+  {
+   "id": "p2-yoruba-3-06",
+   "term": 3,
+   "week": 6,
+   "topic": "Ìtàkurọ̀sọ: Lórí fóònù",
+   "subtopic": "A talk on the telephone",
+   "minutes": 30,
+   "covers": [
+    "Itesiwaju ninu ìtàkurọ̀sọ"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. begin and end a telephone talk politely\n2. ask \"Ta ni ń sọ̀rọ̀?\" and answer with their name\n3. say what a child does not tell a stranger on the telephone",
+   "materials": "Two clean, empty tins without sharp edges or two pieces of wood as telephones, Figure 1 on the board.",
+   "previous_knowledge": "Pupils know greetings, \"Orúkọ mi ni ...\" and \"Kí ni o ń ṣe?\"",
+   "introduction": "Make the sound of a telephone and look for it in your bag. Take out a shoe, hold it to your ear and say, \"Hẹ́lò!\" Pupils laugh. \"It is only a shoe, but we can learn with it. What do people say when they pick up a telephone?\"",
+   "presentation": "Step 1: On the telephone we cannot see. Two pupils stand back to back. One smiles and waves, the other cannot see it. So on the telephone the words must do everything: we greet, say who we are and speak clearly.\nStep 2: New lines. Say and repeat.\nHẹ́lò! (Hello!)\nTa ni ń sọ̀rọ̀? (Who is speaking?)\nÈmi ni, Bọ́lá. (It is me, Bọ́lá.)\nṢé Títí wà nílé? (Is Títí at home?)\nẸ dúró, ẹ jọ̀ọ́. (Please wait.)\nStep 3: The whole talk. Draw Figure 1. Bọ́lá calls her aunt. Speak it, then share it out to two halves of the class.\nBọ́lá: Hẹ́lò! Ẹ káàsán, àǹtí.\nÀǹtí: Káàsán. Ta ni ń sọ̀rọ̀?\nBọ́lá: Èmi ni, Bọ́lá. Ṣé Títí wà nílé?\nÀǹtí: Bẹ́ẹ̀ ni. Ó ń kàwé.\nBọ́lá: Ẹ jọ̀ọ́, ẹ kí i fún mi. (Please greet her for me.)\nÀǹtí: Ó dáa. Ó dàbọ̀, Bọ́lá. (All right.)\nBọ́lá: Ẹ ṣé, àǹtí. Ó dàbọ̀.\nStep 4: Pairs back to back. Pupils take their tins and call each other. They use their own names and answer the question \"Kí ni o ń ṣe?\" with a true or a funny sentence. The caller greets first.\nStep 5: A safe call. Tell pupils: if you do not know the voice, do not tell your address, do not say that you are alone, and do not send pictures. Say, \"Ẹ dúró, ẹ jọ̀ọ́,\" and bring a grown-up. If the voice says bad things or frightens you, end the call and tell a grown-up. Every child should learn the telephone number of a parent by heart.\nBoard summary:\nLórí fóònù (on the telephone)\nHẹ́lò! Ẹ káàsán. (Hello! Good afternoon.)\nTa ni ń sọ̀rọ̀? (Who is speaking?)\nÈmi ni, Bọ́lá. (It is me, Bọ́lá.)\nṢé Títí wà nílé? (Is Títí at home?)\nBẹ́ẹ̀ ni. (Yes.) Rárá. (No.)\nẸ dúró, ẹ jọ̀ọ́. (Please wait.)\nÓ dàbọ̀. (Goodbye.)\n(Pupils copy three lines and draw two children with telephones.)",
+   "evaluation": "1. Somebody asks, \"Ta ni ń sọ̀rọ̀?\" What do you answer?\n2. How do you ask if Títí is at home?\n3. What is Títí doing in our talk?\n4. What do you say at the end of the call?\n5. A strange voice asks where you live. What do you do?\nAnswers:\n1. Èmi ni ... (the pupil's name)\n2. Ṣé Títí wà nílé?\n3. She is reading. (Ó ń kàwé.)\n4. Ó dàbọ̀.\n5. Do not tell it; say \"Ẹ dúró, ẹ jọ̀ọ́\" and bring a grown-up.",
+   "conclusion": "Ring once more with your voice. \"Hẹ́lò, kíláàsì mi!\" The class answers together: \"Hẹ́lò! Ẹ káàsán!\" Ask, \"Kí ni ẹ ń ṣe?\" and let them finish the talk with \"Ó dàbọ̀!\"",
+   "assignment": "1. Practise the talk with somebody at home. A shoe can be the telephone.\n2. Learn the number of a parent or another grown-up whom you trust.\n3. Greet a grandparent or an aunt in Yoruba on the telephone or in person.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Bọ́lá calls her aunt",
+     "alt": "Two rooms. Left: the girl Bọ́lá holds a telephone to her ear and says: Hẹ́lò! Ẹ káàsán, àǹtí. Right: the aunt with a telephone asks: Ta ni ń sọ̀rọ̀?"
+    }
+   ],
+   "care": "Read this first: keep Step 5 calm and do not frighten the pupils. If a child tells you about a call or a message that frightened him or her, listen, do not blame the child, and inform the parents and the head the same day."
+  },
+  {
+   "id": "p2-yoruba-3-07",
+   "term": 3,
+   "week": 7,
+   "topic": "Eré oníjó àti olórin: Òdòdó kékeré",
+   "subtopic": "Learning a little play with song and dance",
+   "minutes": 30,
+   "covers": [
+    "Ere onise onijolorin"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. name the four roles of the play\n2. say one line of the play clearly\n3. sing or speak the two calls with movement",
+   "materials": "Figure 1 on the board, a hat for the farmer, a yellow and a blue cloth, a drum or a tin.",
+   "previous_knowledge": "Pupils know mo, \"Mo ń ...\" and \"Ẹ ṣé\", and they have seen a flower grow.",
+   "introduction": "Roll yourself up small beside the table and do not move. Then stretch one finger, one hand, one arm and stand up with open hands. \"What was I?\" Pupils guess: a seed, a flower. \"Today a whole class becomes a garden.\"",
+   "presentation": "Step 1: The story of the play. It was made for this lesson. A farmer plants a seed. The seed is thirsty, and the rain comes. The seed is cold, and the sun comes. Then a flower stands in the garden and everybody dances. Tell it with your hands. Such a play with words, songs and dance has everything: acting, singing, dancing.\nStep 2: The roles. Draw Figure 1.\nàgbẹ̀ (farmer)\nòjò (rain)\noòrùn (sun)\nòdòdó (flower)\nPupils make one movement for each: dig, let the fingers rain, open the arms wide, grow slowly.\nStep 3: The lines. Say each line, pupils repeat it with the movement.\nÀgbẹ̀: Mo gbin irúgbìn kan. (I planted a seed.)\nÒdòdó: Òùngbẹ ń gbẹ mí. (I am thirsty.)\nÒjò: Mo ń rọ̀. Gba omi! (I am falling. Take water!)\nÒdòdó: Ẹ ṣé. Òtútù ń mú mi. (Thank you. I am cold.)\nOòrùn: Mo ń ràn. Dìde! (I am shining. Stand up!)\nÒdòdó: Ẹ wò mí! Mo ti dàgbà! (Look at me! I have grown!)\nStep 4: Song and dance. The class is the choir. It calls the rain and the sun. Beat the drum slowly for the rain and brightly for the sun. Use any easy tune.\nÒjò, rọ̀, rọ̀, rọ̀! (Rain, fall, fall, fall!)\nOòrùn, ràn, ràn, ràn! (Sun, shine, shine, shine!)\nAt the end all sing, \"Ẹ jẹ́ kí a jó!\" (Let us dance!) and dance on the spot.\nStep 5: First try. Four pupils play, the others are the choir. Then groups of six to eight share out the roles: one farmer, two or three for the rain, one sun, one or two flowers. Every group plays it once. Tell each group one thing that was good and one thing to practise.\nBoard summary:\nÒdòdó kékeré (the little flower)\nàgbẹ̀: farmer\nòjò: rain\noòrùn: sun\nòdòdó: flower\nÒjò, rọ̀, rọ̀, rọ̀! (Rain, fall!)\nOòrùn, ràn, ràn, ràn! (Sun, shine!)\nMo ti dàgbà! (I have grown!)\nẸ jẹ́ kí a jó! (Let us dance!)\n(Pupils copy their own line and draw their role.)",
+   "evaluation": "1. Who plants the seed? Say the Yoruba word.\n2. What is oòrùn in English?\n3. What does the choir sing to the rain?\n4. What does the flower say when it is thirsty?\n5. Show with your body how the flower grows.\n6. What does \"Ẹ jẹ́ kí a jó\" mean?\nAnswers:\n1. àgbẹ̀\n2. sun\n3. Òjò, rọ̀, rọ̀, rọ̀!\n4. Òùngbẹ ń gbẹ mí.\n5. The pupil begins small and stands up slowly.\n6. Let us dance!",
+   "conclusion": "All roll up as small seeds. Whisper, \"Òjò, rọ̀, rọ̀, rọ̀!\" and then, \"Oòrùn, ràn, ràn, ràn!\" The whole class grows up and claps. Tell pupils that they will show the play at the end of the term.",
+   "assignment": "1. Practise your line at home three times with a clear voice.\n2. Teach the two calls to somebody.\n3. Find something for your role that costs nothing: a hat, a cloth, a paper flower. Ask before you take it.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "The roles of our play",
+     "alt": "Four children in simple costumes: àgbẹ̀ the farmer with a hat and a hoe, òjò the rain with a cloud, oòrùn the sun with rays, òdòdó the flower with petals round the head."
+    }
+   ]
+  },
+  {
+   "id": "p2-yoruba-3-08",
+   "term": 3,
+   "week": 8,
+   "topic": "Eré ọmọdé: Ẹkùn mẹ́ran",
+   "subtopic": "A children's game: the leopard and the goat",
+   "minutes": 30,
+   "covers": [
+    "Ere Omode"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. play the circle game Ẹkùn mẹ́ran in a safe way\n2. use four Yoruba words of the game\n3. say why the friends of the goat must work together",
+   "materials": "An open, soft place without stones, Figure 1 on the board, a cloth for the leopard, a smooth stone for the quiet game.",
+   "previous_knowledge": "Pupils know names of animals, \"Sáré\" and \"Ẹ dúró\".",
+   "introduction": "Creep across the room on soft feet, look left and right and lick your lips. \"I am a big cat with spots. I am hungry. Who had better hide?\" Pupils guess: a leopard and a goat. \"Ẹkùn is coming, but the goat has many friends.\"",
+   "presentation": "Step 1: The words. Say, act and repeat.\nẹkùn (leopard)\newúrẹ́ (goat)\nSáré! (Run!)\nẸ di ọwọ́ mú! (Hold hands!)\nThe name Ẹkùn mẹ́ran speaks of a leopard that catches a goat.\nStep 2: The picture. Draw Figure 1. The friends make a circle and hold hands. The circle is the house of the goat. The goat is inside, the leopard is outside.\nStep 3: The rules.\n1. The leopard wants to come in and touch the goat.\n2. The friends hold hands and close the gate. They lift the arms for the goat and lower them for the leopard.\n3. The goat may run out and in again.\n4. When the leopard touches the goat with a flat hand, the round is over. Then two others play.\n5. Nobody pushes, pulls clothes or kicks. A round is not longer than one minute.\nChildren in other places have other rules. Pupils may tell how they play it.\nStep 4: We play. Make circles of ten to twelve. The class calls \"Sáré, ewúrẹ́, sáré!\" Watch that hands are held softly and that nobody falls on a chain of arms. A pupil who does not run calls out the start with \"Ó yá!\" (Go on!) and counts to 40 in Yoruba. When you call \"Ẹ dúró!\", all stand still.\nStep 5: A quiet game after it. Sit in a circle and wash hands after touching the ground. One pupil sits in the middle with closed eyes. A stone goes from hand to hand behind the backs. All ask, \"Òkúta dà?\" (Where is the stone?) The pupil opens the eyes and may guess three times: \"Títí ni ó mú un!\" (Títí has it!)\nTalk: Who saved the goat? The friends, because they held together. That is like \"Ọwọ́ kan kò gbé ẹrù dórí.\"\nBoard summary:\nEré: Ẹkùn mẹ́ran\nẹkùn: leopard\newúrẹ́: goat\nòkúta: stone\nSáré! (Run!)\nẸ di ọwọ́ mú! (Hold hands!)\nẸ dúró! (Stop!)\nÒkúta dà? (Where is the stone?)\nFriends who hold together are strong.\n(Pupils draw the circle with the goat inside and the leopard outside.)",
+   "evaluation": "1. What is ẹkùn in English?\n2. Where does the goat stand at the beginning?\n3. What do the friends do with their hands?\n4. How do we say \"Run!\" in Yoruba?\n5. Name one thing that nobody may do in the game.\n6. What does \"Òkúta dà?\" mean?\nAnswers:\n1. leopard\n2. Inside the circle\n3. They hold hands and close the gate.\n4. Sáré!\n5. One of: push, pull clothes, kick\n6. Where is the stone?",
+   "conclusion": "All leopards and goats shake hands: \"Ìwọ ni ọ̀rẹ́ mi!\" Pupils go back to class in a long chain, hand in hand, without letting go.",
+   "assignment": "1. Tell somebody at home how Ẹkùn mẹ́ran is played.\n2. Play \"Òkúta dà?\" with your family.\n3. Draw a leopard and a goat and write their Yoruba names.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "The circle of Ẹkùn mẹ́ran",
+     "alt": "Ten children stand in a circle and hold hands. The goat, ewúrẹ́, is in the middle. The leopard, ẹkùn, is outside."
+    }
+   ],
+   "care": "Read this first: play on soft ground without stones. Pupils hold hands loosely and nobody runs into the arms of the circle. Stop the round when it gets rough. Nobody is forced to play; let pupils drink water after the game."
+  },
+  {
+   "id": "p2-yoruba-3-09",
+   "term": 3,
+   "week": 9,
+   "topic": "Ìtàn kékeré: Adé àti ajá rẹ̀",
+   "subtopic": "Reading a little story: Adé and his dog",
+   "minutes": 30,
+   "covers": [
+    "Kika silebu"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. read or follow a story of five short sentences\n2. find a word of the story in the text\n3. answer three questions about the story\n4. put the sentences in order",
+   "materials": "Figure 1 on the board, five paper strips with the sentences, a pointer.",
+   "previous_knowledge": "Pupils read words of two syllables and know lábẹ́, sáré and ajá.",
+   "introduction": "Whistle for a dog and look under your table. \"Has anybody seen a dog? He is brown and his name is Bọ́bì.\" Pupils look round and laugh. \"Bọ́bì is hiding in our story today. Only a good reader can find him.\"",
+   "presentation": "Step 1: Look first. Draw Figure 1 without the sentences. \"What do you see in the first picture? What could happen next?\" Pupils tell the story in any language.\nStep 2: Hard words first. Read piece by piece.\na-já: ajá (dog)\nsá-ré: sáré (ran)\nlá-bẹ́: lábẹ́ (under)\nà-ga: àga (chair)\nSay with the class: \"Adé wá a\" (Adé looked for it) and \"Inú Adé dùn\" (Adé is happy).\nStep 3: Read the story. You read it once with the pointer. Then all read together. Then rows read one sentence each.\n1. Adé ní ajá kan. (Adé has a dog.)\n2. Ajá náà sáré. (The dog ran.)\n3. Adé wá a. (Adé looked for it.)\n4. Ajá wà lábẹ́ àga. (The dog is under the chair.)\n5. Inú Adé dùn. (Adé is happy.)\nPupils who cannot read a sentence yet say it after a friend and follow with the finger.\nStep 4: Find the word. \"Where is the word ajá? How many times do you see it?\" (Three times.) \"Find a word with ṣ.\" (There is none.) \"Find the name of the boy. Which letter does it begin with, and why is it big?\"\nStep 5: Mix the strips. Mix the five strips. Five pupils hold them. The class tells them where to stand. Then read the story once more. One pupil plays Adé, one plays the dog.\nBoard summary:\nAdé àti ajá rẹ̀ (Adé and his dog)\nAdé ní ajá kan. (Adé has a dog.)\nAjá náà sáré. (The dog ran.)\nAdé wá a. (Adé looked for it.)\nAjá wà lábẹ́ àga. (The dog is under the chair.)\nInú Adé dùn. (Adé is happy.)\n(Pupils copy two sentences and draw a picture for each.)",
+   "evaluation": "1. What does Adé have?\n2. What did the dog do?\n3. Níbo ni ajá wà? (Where is the dog?)\n4. How does Adé feel at the end?\n5. Read one sentence of the story.\n6. Which sentence comes first?\nAnswers:\n1. A dog (ajá)\n2. It ran. (Ó sáré.)\n3. Ó wà lábẹ́ àga.\n4. He is happy. (Inú rẹ̀ dùn.)\n5. The pupil reads any of the five sentences.\n6. Adé ní ajá kan.",
+   "conclusion": "Ask, \"What does Adé do next?\" Pupils make one more sentence with your help, for example \"Adé fún ajá ní omi.\" (Adé gave the dog water.) Write it under the story. Now the class has its own ending.",
+   "assignment": "1. Read the story to somebody at home.\n2. Draw where your dog, cat or toy could hide. Say it with lábẹ́, lórí or nínú.\n3. Write the word ajá three times with the right mark.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Adé and his dog",
+     "alt": "Five pictures. 1: Adé stands beside his dog. 2: the dog runs. 3: Adé looks for it. 4: the dog is under a chair. 5: Adé lifts his arms, happy, with the dog."
+    }
+   ]
+  },
+  {
+   "id": "p2-yoruba-3-10",
+   "term": 3,
+   "week": 10,
+   "topic": "Ọjọ́ eré wa",
+   "subtopic": "The day of our play",
+   "minutes": 30,
+   "covers": [
+    "Ere onise onijolorin"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. play their role in Òdòdó kékeré with voice and movement\n2. welcome and thank the guests in Yoruba\n3. say what they liked in the play of another group",
+   "materials": "Hat, cloths, paper flower, drum, benches for the guests, Figure 1 on the board.",
+   "previous_knowledge": "Pupils have learnt the lines, the two calls and the dance of Òdòdó kékeré.",
+   "introduction": "Hang the paper flower on the door with the words \"Eré wa ń bẹ̀rẹ̀!\" (Our play is beginning!) Speak like a person who opens a big show: \"Today there are no pupils here. There are only farmers, clouds, suns and flowers!\"",
+   "presentation": "Step 1: Warm the voice. Pupils stand and hum low, middle and high. They say \"Òjò, rọ̀!\" to the back wall. \"If the wall can hear you, the guests can hear you too.\" Nobody needs to shout.\nStep 2: The place. Draw Figure 1. Show where the players come in, where the flower grows, where rain and sun wait and where the choir and the guests sit. The players look at the guests when they speak. They do not turn their backs to them.\nStep 3: One quiet run. The group goes through the play once without costumes. Ask only three questions: Who comes first? Who comes next? What do we all sing at the end?\nÀgbẹ̀, then òdòdó, òjò, òdòdó, oòrùn, òdòdó, and at the end everybody.\nWhoever forgets a line looks at a friend, and the friend whispers it.\nStep 4: The show. Two pupils open it:\nẸ káàbọ̀! (Welcome!)\nOrúkọ eré wa ni Òdòdó kékeré. (The name of our play is The little flower.)\nThen each group plays. The choir calls the rain and the sun. After each group the guests clap: \"Ẹ kú iṣẹ́!\" At the end all players hold hands, bow and say:\nẸ ṣé! Ó dàbọ̀!\nStep 5: Good words. Sit in a circle. Each group hears one good thing from another group. Teach two sentences:\nMo fẹ́ràn òjò. (I liked the rain.)\nẸ ṣe dáadáa! (You did well!)\nPupils also tell what was hard and how they helped each other. Do not say that one group has won. Everybody has helped the flower to grow.\nBoard summary:\nỌjọ́ eré wa (the day of our play)\nẸ káàbọ̀! (Welcome!)\nOrúkọ eré wa ni Òdòdó kékeré. (The name of our play is The little flower.)\nẸ wò mí! (Look at me!)\nẸ kú iṣẹ́! (to people who have worked)\nẸ ṣe dáadáa! (You did well!)\nẸ ṣé! Ó dàbọ̀! (Thank you! Goodbye!)\n(Pupils draw the scene they liked best and write its name: òjò, oòrùn or òdòdó.)",
+   "evaluation": "1. How do we welcome the guests?\n2. Who comes first in the play?\n3. Where do the players look when they speak?\n4. What do we call when a group has played well?\n5. Say one line of your role.\n6. What do we say at the end?\nAnswers:\n1. Ẹ káàbọ̀!\n2. The farmer (àgbẹ̀)\n3. At the guests\n4. Ẹ ṣe dáadáa! (Or: Ẹ kú iṣẹ́!)\n5. Any line of the play, said clearly\n6. Ẹ ṣé! Ó dàbọ̀!",
+   "conclusion": "Thank every helper by name: \"Ẹ ṣé, ...\" Then look back on the year: greetings, family, numbers to 50, syllables, a story and a play. All say once more, \"Mo lè sọ Yorùbá!\"",
+   "assignment": "1. Play your role for your family.\n2. Draw the four roles of the play.\n3. Tell somebody which Yoruba word of this year you like best.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "The place of the play, seen from above",
+     "alt": "A plan. In the middle of the stage grows the flower, òdòdó. On the left waits the rain, òjò, on the right the sun, oòrùn. The farmer, àgbẹ̀, comes in from the left. In front sit the choir with the drum, the waiting group and two rows of guests."
+    }
+   ]
+  }
+ ]
+}
