@@ -1,0 +1,804 @@
+{
+ "level": "Primary 6",
+ "subject": "Yoruba",
+ "names": [
+  "Yoruba",
+  "Yoruba Language",
+  "Èdè Yorùbá",
+  "Yoruba Lang"
+ ],
+ "notes": [
+  {
+   "id": "p6-yoruba-1-01",
+   "term": 1,
+   "week": 1,
+   "topic": "Òǹkà: Láti 300 dé 400",
+   "subtopic": "Counting from 300 to 400",
+   "minutes": 40,
+   "covers": [
+    "Onka oodunrun de eedegbeta (300 - 500)"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. say the full tens from 300 to 400 in Yoruba\n2. write any number from 301 to 400 in words\n3. show that irinwó is twenty times twenty\n4. solve small sums up to 400 in Yoruba",
+   "materials": "Number cards, Figure 1 on the board, a sheet of squared paper if there is one.",
+   "previous_knowledge": "Pupils can count to 300 with igba ó lé and know ọ̀ọ́dúnrún.",
+   "introduction": "Write four numbers on the board: 100, 200, 300, 400. Point to the first three. The class says ọgọ́rùn-ún, igba, ọ̀ọ́dúnrún. At 400 stop and look puzzled. \"Three doors are open, one is locked. The key to the fourth door is the number twenty. Who can guess why?\"",
+   "presentation": "Step 1: The new engine. After 300 we build as before, only the first word changes. Read each line, then the class repeats:\n301 = 300 + 1: ọ̀ọ́dúnrún ó lé kan\n310 = 300 + 10: ọ̀ọ́dúnrún ó lé mẹ́wàá\n325 = 300 + 25: ọ̀ọ́dúnrún ó lé márùndínlọ́gbọ̀n\n350 = 300 + 50: ọ̀ọ́dúnrún ó lé àádọ́ta\nRemind pupils that the small number is worked out first: 25 = 30 − 5, márùndínlọ́gbọ̀n.\n\nStep 2: Full tens. Write the figures; pupils say the words before you write them:\n320: ọ̀ọ́dúnrún ó lé ogún\n330: ọ̀ọ́dúnrún ó lé ọgbọ̀n\n340: ọ̀ọ́dúnrún ó lé ogójì\n360: ọ̀ọ́dúnrún ó lé ọgọ́ta\n370: ọ̀ọ́dúnrún ó lé àádọ́rin\n380: ọ̀ọ́dúnrún ó lé ọgọ́rin\n390: ọ̀ọ́dúnrún ó lé àádọ́rùn-ún\n\nStep 3: The secret of irinwó. Draw Figure 1 on the board. It is a big square with twenty rows, and each row has twenty small squares. Count in twenties along the side: 20, 40, 60 ... How many are there in all? 20 × 20 = 400, irinwó. The old Yoruba way of counting is built on twenties. That is why 400 is an important number with a name of its own.\n\nStep 4: Step by step in writing. Work out two examples on the board:\nKọ 374 ní ọ̀rọ̀. 374 = 300 + 74. 74 = 70 + 4: mẹ́rìnléláàádọ́rin. So: ọ̀ọ́dúnrún ó lé mẹ́rìnléláàádọ́rin.\nKọ 398 ní ọ̀rọ̀. 398 = 300 + 98. 98 = 100 − 2: méjìdínlọ́gọ́rùn-ún. So: ọ̀ọ́dúnrún ó lé méjìdínlọ́gọ́rùn-ún.\nPupils write 316, 343 and 387 alone:\n316: ọ̀ọ́dúnrún ó lé mẹ́rìndínlógún\n343: ọ̀ọ́dúnrún ó lé mẹ́tàlélógójì\n387: ọ̀ọ́dúnrún ó lé mẹ́tàdínláàádọ́rùn-ún\n\nStep 5: The hunt for 400. Two teams stand at the board. One writes a number between 300 and 400, the other says it in Yoruba and then says how much is missing to irinwó. Example: 380. \"ọ̀ọ́dúnrún ó lé ọgọ́rin. Ó ku ogún.\" (Twenty are left.) 400 − 380 = 20. Every right answer lets the team take one step towards a line on the floor.\n\nBoard summary:\n300: ọ̀ọ́dúnrún\n301: ọ̀ọ́dúnrún ó lé kan\n310: ọ̀ọ́dúnrún ó lé mẹ́wàá\n325: ọ̀ọ́dúnrún ó lé márùndínlọ́gbọ̀n\n343: ọ̀ọ́dúnrún ó lé mẹ́tàlélógójì\n350: ọ̀ọ́dúnrún ó lé àádọ́ta\n374: ọ̀ọ́dúnrún ó lé mẹ́rìnléláàádọ́rin\n390: ọ̀ọ́dúnrún ó lé àádọ́rùn-ún\n398: ọ̀ọ́dúnrún ó lé méjìdínlọ́gọ́rùn-ún\n400: irinwó\n20 × 20 = 400. Ogún lọ́nà ogún jẹ́ irinwó.\n(Twenty times twenty is 400.)\nÓ ku ogún. (Twenty are left.)\n74 = 70 + 4, ṣùgbọ́n 98 = 100 − 2.\n(The small number is worked out first.)",
+   "evaluation": "1. Kí ni 400 ní Yorùbá?\n2. Kọ nọ́ńbà yìí: ọ̀ọ́dúnrún ó lé méjìlélọ́gọ́ta.\n3. Kọ nọ́ńbà yìí: ọ̀ọ́dúnrún ó lé mọ́kàndínlọ́gbọ̀n.\n4. Write 335 in Yoruba.\n5. How many rows of twenty make irinwó?\n6. Calculate and write in words: 250 + 130.\nAnswers:\n1. irinwó\n2. 362\n3. 329\n4. ọ̀ọ́dúnrún ó lé márùndínlógójì\n5. Twenty (ogún)\n6. 380: ọ̀ọ́dúnrún ó lé ọgọ́rin",
+   "conclusion": "Count in twenties from 300 to 400 in a chorus: ọ̀ọ́dúnrún, ọ̀ọ́dúnrún ó lé ogún, ọ̀ọ́dúnrún ó lé ogójì, ọ̀ọ́dúnrún ó lé ọgọ́ta, ọ̀ọ́dúnrún ó lé ọgọ́rin, irinwó. At irinwó everybody jumps once.",
+   "assignment": "1. Kọ ní ọ̀rọ̀: 304, 318, 352, 391.\n2. Kọ ní òǹkà: ọ̀ọ́dúnrún ó lé mẹ́tàlélọ́gbọ̀n; ọ̀ọ́dúnrún ó lé márùndínláàádọ́ta; ọ̀ọ́dúnrún ó lé mọ́kàndínlọ́gọ́rin.\n3. A hall has 400 chairs. 372 people sit. How many chairs are empty? Write both numbers in words.\nAnswers:\n1. ọ̀ọ́dúnrún ó lé mẹ́rin; ọ̀ọ́dúnrún ó lé méjìdínlógún; ọ̀ọ́dúnrún ó lé méjìléláàádọ́ta; ọ̀ọ́dúnrún ó lé mọ́kànléláàádọ́rùn-ún\n2. 333; 345; 379\n3. 400 − 372 = 28: méjìdínlọ́gbọ̀n; 372: ọ̀ọ́dúnrún ó lé méjìléláàádọ́rin",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Twenty times twenty is irinwó",
+     "alt": "A big square of twenty rows with twenty small squares each. The top row is coloured. Together they are 400, irinwó."
+    }
+   ]
+  },
+  {
+   "id": "p6-yoruba-1-02",
+   "term": 1,
+   "week": 2,
+   "topic": "Òǹkà: Láti 401 dé 500",
+   "subtopic": "Counting from 401 to 500",
+   "minutes": 40,
+   "covers": [
+    "Onka oodunrun de eedegbeta (300 - 500)"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. say the full tens from 400 to 500 in Yoruba\n2. explain ẹ̀ẹ́dẹ́gbẹ̀ta as 600 less 100\n3. read and write numbers from 401 to 500\n4. put numbers in order from small to big",
+   "materials": "Number cards, a paper note of ₦500 made by the pupils, Figure 1 on the board.",
+   "previous_knowledge": "Pupils can count to 400 and know irinwó as twenty times twenty.",
+   "introduction": "Hold up the paper note of ₦500. \"In English we need two words for this: five hundred. In Yoruba one long word is enough. It has a small sum hidden inside. Whoever finds the sum today will never forget the word.\"",
+   "presentation": "Step 1: Up from irinwó. Read and repeat:\n401: irinwó ó lé kan\n415: irinwó ó lé mẹ́ẹ̀ẹ́dógún\n420: irinwó ó lé ogún\n440: irinwó ó lé ogójì\n450: irinwó ó lé àádọ́ta\n465: irinwó ó lé márùndínláàádọ́rin\n480: irinwó ó lé ọgọ́rin\nAsk, \"What is new?\" (Only the first word.)\n\nStep 2: The hidden sum. Draw Figure 1 on the board: a wall of three blocks. Each block is igba, 200. Three blocks are 600, ẹgbẹ̀ta. We hear ẹ̀ta, three, in it. Now break off half of the last block, 100. What is left?\n600 − 100 = 500\nẸ̀ẹ́dẹ́gbẹ̀ta means that one hundred is missing from ẹgbẹ̀ta. Pupils say it in parts: ẹ̀ẹ́-dẹ́-gbẹ̀-ta. First slowly, then as one word.\n\nStep 3: The last steps before 500. Write with the class:\n490: irinwó ó lé àádọ́rùn-ún\n495: 95 = 100 − 5, márùndínlọ́gọ́rùn-ún. irinwó ó lé márùndínlọ́gọ́rùn-ún\n499: 99 = 100 − 1, mọ́kàndínlọ́gọ́rùn-ún. irinwó ó lé mọ́kàndínlọ́gọ́rùn-ún\n500: ẹ̀ẹ́dẹ́gbẹ̀ta\n\nStep 4: Words to figures. Read slowly, pupils write figures only:\nirinwó ó lé mẹ́tàdínlọ́gbọ̀n (427)\nirinwó ó lé mẹ́jọ (408)\nirinwó ó lé mẹ́tàléláàádọ́ta (453)\nirinwó ó lé mẹ́rìndínlọ́gọ́rin (476)\nThen they put the four numbers in order from small to big, \"láti kékeré dé ńlá\": 408, 427, 453, 476.\n\nStep 5: Five hundred pages. Every pair gets a thick book. One opens it anywhere and reads the page number in Yoruba, the other turns to a page that is bigger but not above 500. \"Ojú ìwé irinwó ó lé ogún.\" (page 420) The pair that comes closest to 500 in five turns wins. Without books, use cards.\n\nBoard summary:\n400: irinwó\n401: irinwó ó lé kan\n420: irinwó ó lé ogún\n450: irinwó ó lé àádọ́ta\n465: irinwó ó lé márùndínláàádọ́rin\n480: irinwó ó lé ọgọ́rin\n495: irinwó ó lé márùndínlọ́gọ́rùn-ún\n499: irinwó ó lé mọ́kàndínlọ́gọ́rùn-ún\n500: ẹ̀ẹ́dẹ́gbẹ̀ta\nigba lọ́nà mẹ́ta: 200 × 3 = 600: ẹgbẹ̀ta\n600 − 100 = 500: ẹ̀ẹ́dẹ́gbẹ̀ta\nláti kékeré dé ńlá: from small to big\n408, 427, 453, 476\nojú ìwé: page\nTò wọ́n! (Put them in order!)",
+   "evaluation": "1. Kí ni 500 ní Yorùbá?\n2. Which sum is hidden in this word?\n3. Kọ nọ́ńbà yìí: irinwó ó lé méjìdínlógójì.\n4. Write 472 in Yoruba.\n5. Tò wọ́n láti kékeré dé ńlá: 480, 408, 448, 418.\n6. How much is missing from irinwó ó lé àádọ́ta to ẹ̀ẹ́dẹ́gbẹ̀ta?\nAnswers:\n1. ẹ̀ẹ́dẹ́gbẹ̀ta\n2. 600 − 100 = 500\n3. 438\n4. irinwó ó lé méjìléláàádọ́rin\n5. 408, 418, 448, 480\n6. 50: àádọ́ta",
+   "conclusion": "Fold the note, put it away and let the class whisper its name three times. Ask one pupil to explain the hidden sum to a visitor who does not know Yoruba.",
+   "assignment": "1. Kọ ní ọ̀rọ̀: 403, 419, 444, 500.\n2. Kọ ní òǹkà: irinwó ó lé méjìlélọ́gbọ̀n; irinwó ó lé mọ́kànlélọ́gọ́ta; irinwó ó lé méjìdínláàádọ́rùn-ún.\n3. Mango trees stand in two gardens: 230 and 265. How many are there together? Write the number in Yoruba.\nAnswers:\n1. irinwó ó lé mẹ́ta; irinwó ó lé mọ́kàndínlógún; irinwó ó lé mẹ́rìnlélógójì; ẹ̀ẹ́dẹ́gbẹ̀ta\n2. 432; 461; 488\n3. 230 + 265 = 495: irinwó ó lé márùndínlọ́gọ́rùn-ún",
+   "figures": [
+    {
+     "n": 1,
+     "title": "The sum that hides in ẹ̀ẹ́dẹ́gbẹ̀ta",
+     "alt": "A wall of three blocks of 200, together 600, ẹgbẹ̀ta. Half of the last block, 100, is broken off. 500 is left, ẹ̀ẹ́dẹ́gbẹ̀ta."
+    }
+   ]
+  },
+  {
+   "id": "p6-yoruba-1-03",
+   "term": 1,
+   "week": 3,
+   "topic": "Àgbọ́yé: Ìròyìn Ojú Ọjọ́",
+   "subtopic": "Listening with understanding: the weather report",
+   "minutes": 40,
+   "covers": [
+    "Agboye"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. name five kinds of weather in Yoruba\n2. listen to a weather report and fill in a table\n3. say what advice the speaker gives\n4. present a short weather report of their own",
+   "materials": "The report of Step 3 (only the teacher sees it), Figure 1 on the board, a tin or a bottle as microphone.",
+   "previous_knowledge": "Pupils know the four questions for listening and the times of the day.",
+   "introduction": "Look out of the window for a long moment. Ask, \"Shall I need an umbrella on my way home?\" Pupils give their opinion and their reason. \"And how does the fisherman find out before he goes on the water?\" (He looks at the sky, and he listens to the radio.)",
+   "presentation": "Step 1: Words for the sky. Write, say and act:\noòrùn ń ràn (the sun is shining)\nòjò ń rọ̀ (it is raining)\natẹ́gùn ń fẹ́ (the wind is blowing)\nàrá ń sán (it is thundering)\nìkùukùu (cloud)\nOjú ọjọ́ is the weather, the face of the day. Ìròyìn is news.\n\nStep 2: Get ready to listen. Draw the table of Figure 1 on the board without the pictures: ní òwúrọ̀, ní ọ̀sán, ní ìrọ̀lẹ́, lọ́la. Pupils copy it. They will draw a small sign, not write a word. That is quicker.\n\nStep 3: The report. Speak like a person on the radio, twice:\n\"Ẹ káàárọ̀, ẹ̀yin olùgbọ́ wa. Èyí ni ìròyìn ojú ọjọ́. Ní òwúrọ̀, oòrùn máa ràn ní Ìbàdàn. Ní ọ̀sán, atẹ́gùn máa fẹ́. Ní ìrọ̀lẹ́, òjò ńlá máa rọ̀, àrá sì máa sán. Ẹ mú agboòrùn dání. Ẹ má dúró sí abẹ́ igi nígbà tí àrá bá ń sán. Lọ́la, ìkùukùu máa pọ̀, ṣùgbọ́n òjò kò ní rọ̀. Ẹ ṣé tí ẹ gbọ́ wa.\"\n(Good morning, dear listeners. This is the weather report. In the morning the sun will shine in Ìbàdàn. At noon the wind will blow. In the evening heavy rain will fall, and it will thunder. Take an umbrella along. Do not stand under a tree when it thunders. Tomorrow there will be many clouds, but it will not rain. Thank you for listening.)\n\nStep 4: Compare and answer. Fill in Figure 1 with the class. Then ask: Ìlú wo ni wọ́n sọ̀rọ̀ nípa rẹ̀? (Which town? Ìbàdàn.) Nígbà wo ni òjò máa rọ̀? (Ní ìrọ̀lẹ́.) Kí ni a gbọ́dọ̀ mú dání? (Agboòrùn.) Why not under a tree? (Lightning often strikes high trees. A strong building is the safe place. The umbrella is for the rain; when it thunders we go inside.)\n\nStep 5: On air. In groups of three pupils make a report for their own town: one for today, one for tomorrow, one for advice. Pattern: \"Ní ____, ____ máa ____.\" The listeners draw the signs. If the signs are right, the speakers were clear.\n\nBoard summary:\nÌròyìn ojú ọjọ́ (weather report)\nOòrùn ń ràn. (The sun is shining.)\nÒjò ń rọ̀. (It is raining.)\nAtẹ́gùn ń fẹ́. (The wind is blowing.)\nÀrá ń sán. (It is thundering.)\nìkùukùu: cloud\nNí òwúrọ̀, oòrùn máa ràn. (In the morning the sun will shine.)\nLọ́la, òjò kò ní rọ̀. (Tomorrow it will not rain.)\nẸ mú agboòrùn dání. (Take an umbrella along.)\nẸ má dúró sí abẹ́ igi nígbà tí àrá bá ń sán.\n(Do not stand under a tree when it thunders.)\nolùgbọ́: listener",
+   "evaluation": "1. Kí ni ìtumọ̀ \"ojú ọjọ́\"?\n2. Kí ni ó máa ṣẹlẹ̀ ní òwúrọ̀?\n3. Nígbà wo ni àrá máa sán?\n4. Ṣé òjò máa rọ̀ lọ́la?\n5. What should we not do when it thunders?\n6. Say in Yoruba: The wind is blowing.\nAnswers:\n1. the weather\n2. Oòrùn máa ràn. (The sun will shine.)\n3. Ní ìrọ̀lẹ́ (in the evening)\n4. Rárá, òjò kò ní rọ̀. (No, it will not rain.)\n5. Stand under a tree\n6. Atẹ́gùn ń fẹ́.",
+   "conclusion": "Say a sentence about the weather, some true for this moment, some false. Pupils answer \"Òótọ́ ni!\" (It is true!) or \"Irọ́ ni!\" (It is false!) and look out of the window.",
+   "assignment": "1. Watch the sky for three days. Draw a sign and write one Yoruba sentence for each day.\n2. Listen to a weather report on the radio or ask an older person how he or she knows that rain is coming.\n3. Write the opposite with kò ní: Òjò máa rọ̀. Oòrùn máa ràn.\nAnswers:\n3. Òjò kò ní rọ̀. Oòrùn kò ní ràn.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "The weather report in signs",
+     "alt": "A table with four fields: ní òwúrọ̀, sun; ní ọ̀sán, wind that blows past a tree; ní ìrọ̀lẹ́, heavy rain and lightning; lọ́la, clouds without rain."
+    }
+   ],
+   "care": "Read this first: with thunder all go inside a strong building, away from trees, fields and open sheds, and stay there about 30 minutes after the last thunder. No pupil goes out to watch the sky in a storm. Some fear storms: speak calmly."
+  },
+  {
+   "id": "p6-yoruba-1-04",
+   "term": 1,
+   "week": 4,
+   "topic": "Gbólóhùn Alákànpọ̀: Sì àti Ṣùgbọ́n",
+   "subtopic": "The compound sentence: and, but",
+   "minutes": 40,
+   "covers": [
+    "Gbolohun alakanpo"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. say what a compound sentence is\n2. join two simple sentences with sì\n3. join two simple sentences with ṣùgbọ́n and a comma\n4. explain why àti cannot join sentences",
+   "materials": "Two pieces of rope, Figure 1 on the board, strips with simple sentences.",
+   "previous_knowledge": "Pupils know gbólóhùn abọ́dé: one verb, one thought.",
+   "introduction": "Give one end of a rope to a pupil and one end of another rope to a second pupil. Ask them to pull a chair together with the two short ropes. It does not work until somebody ties a knot. Say, \"Two short sentences need a knot too. Today we learn two knots.\"",
+   "presentation": "Step 1: What it is. Write: \"Gbólóhùn alákànpọ̀ ni gbólóhùn abọ́dé méjì tí a so pọ̀.\" (A compound sentence is two simple sentences that we have joined.) If we untie the knot, both can stand alone.\n\nStep 2: The knot sì. Draw Figure 1 on the board. Sì means \"and\". It does not stand between the two sentences. It stands inside the second one, after the person:\nAdé jókòó. Ó jẹun. Adé jókòó, ó sì jẹun. (Adé sat down and ate.)\nMàmá ra ẹja. Ó sè é. Màmá ra ẹja, ó sì sè é. (Mother bought fish and cooked it.)\nWọ́n kọrin. Wọ́n jó. Wọ́n kọrin, wọ́n sì jó. (They sang and danced.)\nPupils tap on the desk at the place where sì comes: after ó, after wọ́n.\n\nStep 3: Àti is not for sentences. Àti joins two names or two things: Adé àti Bísí, ìwé àti pẹ́ńsù. \"Adé jókòó àti ó jẹun\" is English in Yoruba clothes. Write it, cross it out and write the right form.\n\nStep 4: The knot ṣùgbọ́n. It means \"but\" and stands between the two sentences. The comma stands before it. It ties things that pull in different ways:\nMo pè é, ṣùgbọ́n kò dáhùn. (I called him, but he did not answer.)\nỌsàn náà pupa, ṣùgbọ́n kò dùn. (The orange is red, but it is not sweet.)\nBàbá fẹ́ sùn, ṣùgbọ́n ariwo pọ̀. (Father wants to sleep, but there is much noise.)\n\nStep 5: Which knot. Give out the strips. Partners join and say why:\nÒjò rọ̀. Odò kún. (Òjò rọ̀, odò sì kún.) One thing leads on to the next.\nMo sáré. Ọkọ̀ ti lọ. (Mo sáré, ṣùgbọ́n ọkọ̀ ti lọ.) It is not what I hoped.\nKẹ́mi ga. Ó yára. (Kẹ́mi ga, ó sì yára.) Two things of the same kind.\nThen each pupil writes one sentence with each knot about this morning.\n\nBoard summary:\nGbólóhùn alákànpọ̀: gbólóhùn abọ́dé méjì tí a so pọ̀\n(two simple sentences that we have joined)\nsì (and) dúró lẹ́yìn olùwà kejì:\nAdé jókòó, ó sì jẹun.\nÒjò rọ̀, odò sì kún.\nṣùgbọ́n (but) dúró láàárín:\nMo pè é, ṣùgbọ́n kò dáhùn.\nMo sáré, ṣùgbọ́n ọkọ̀ ti lọ.\nàti ń so orúkọ pọ̀: Adé àti Bísí (joins names and things)\nFi ( , ) sí iwájú ṣùgbọ́n. (Put a comma before ṣùgbọ́n.)\nolùwà: the person or thing that does it",
+   "evaluation": "1. Kí ni gbólóhùn alákànpọ̀?\n2. So wọ́n pọ̀ pẹ̀lú sì: Bísí dìde. Ó kọrin.\n3. So wọ́n pọ̀ pẹ̀lú ṣùgbọ́n: Mo fẹ́ ra bàtà. Owó kò tó.\n4. Correct: Adé wẹ̀ àti ó jẹun.\n5. What does \"Ọsàn náà pupa, ṣùgbọ́n kò dùn\" mean?\n6. Which word joins two names?\nAnswers:\n1. Two simple sentences that are joined\n2. Bísí dìde, ó sì kọrin.\n3. Mo fẹ́ ra bàtà, ṣùgbọ́n owó kò tó.\n4. Adé wẹ̀, ó sì jẹun.\n5. The orange is red, but it is not sweet.\n6. àti",
+   "conclusion": "Say the first half of a sentence and show one fist for sì or two crossed arms for ṣùgbọ́n. The class finishes the sentence: \"Ajá náà kéré ...\" (ó sì dára; ṣùgbọ́n ó lágbára)",
+   "assignment": "1. Join with sì: Mo jí. Mo wẹ̀. / Wọ́n jókòó. Wọ́n kàwé.\n2. Join with ṣùgbọ́n: Ilé náà kéré. Ó mọ́. / Mo wá ọ. N kò rí ọ.\n3. Write four compound sentences about your last weekend.\nAnswers:\n1. Mo jí, mo sì wẹ̀. Wọ́n jókòó, wọ́n sì kàwé.\n2. Ilé náà kéré, ṣùgbọ́n ó mọ́. Mo wá ọ, ṣùgbọ́n n kò rí ọ.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Two knots: sì and ṣùgbọ́n",
+     "alt": "Above: Adé jókòó. Ó jẹun. becomes Adé jókòó, ó sì jẹun. The word sì stands after ó. Below: Mo pè é. Kò dáhùn. becomes Mo pè é, ṣùgbọ́n kò dáhùn. The word ṣùgbọ́n stands between."
+    }
+   ]
+  },
+  {
+   "id": "p6-yoruba-1-05",
+   "term": 1,
+   "week": 5,
+   "topic": "Ìrìnàjò Láyé Àtijọ́",
+   "subtopic": "Travelling in the past",
+   "minutes": 40,
+   "covers": [
+    "Ona irinàjo latijo ati lode oni."
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. name five ways of travelling in the past\n2. tell what travellers carried and why they went in groups\n3. calculate how many days a journey on foot took\n4. wish a traveller a good journey in Yoruba",
+   "materials": "Figure 1 on the board, a bundle on a stick, a small basket.",
+   "previous_knowledge": "Pupils know names of animals, towns and parts of the body.",
+   "introduction": "Tie a cloth to a bundle, put it on your head and walk slowly round the room. Wipe your forehead. \"I left home when the cock crowed. I still have two days to go. Who am I? Why do I not take a car?\" Pupils place you in the time before cars.",
+   "presentation": "Step 1: The words. Ìrìnàjò means journey. Hear ìrìn in it: walking. In the past (láyé àtijọ́) most journeys were just that. Draw Figure 1 on the board and name the ways:\nẹsẹ̀: Wọ́n ń fi ẹsẹ̀ rìn. (They went on foot.)\nẹṣin: Wọ́n ń gun ẹṣin. (They rode a horse.)\nkẹ́tẹ́kẹ́tẹ́ (donkey)\nràkúnmí (camel)\nọkọ̀ ojú omi (boat, canoe)\n\nStep 2: Who used what. Ask first, then explain. Most people walked and carried their load on the head (orí). A horse was dear; kings, chiefs and soldiers rode. Donkeys carried heavy loads for traders. Camels came through the dry lands of the north, because they can go for days without drinking. On the rivers and lagoons people used canoes with paddles or poles.\n\nStep 3: On the way. Traders walked together in a long line. Read and explain:\nWọ́n ń rìn papọ̀ nítorí ewu ọ̀nà. (They walked together because of the dangers of the way.)\nWọ́n ń sinmi lábẹ́ igi ńlá. (They rested under big trees.)\nWọ́n ń sùn ní ìlú tí ó wà ní ọ̀nà. (They slept in towns on the way.)\nA traveller carried water in a gourd, dry food such as roasted yam or gàrí, a knife and a cloth for the night.\n\nStep 4: How long it took. A trader with a load walks about 30 kilometres in a day. Calculate with the class:\n90 kilometres: 90 ÷ 30 = 3 days, ọjọ́ mẹ́ta.\n150 kilometres: 150 ÷ 30 = 5 days, ọjọ́ márùn-ún.\nA car needs two or three hours for this today. Ask, \"What did people see on foot that we miss in the car?\"\n\nStep 5: A good journey. Teach the wishes and act a farewell:\nỌ̀nà á dára o! (May the way be good!) That is what those at home say.\nẸ kú ìrìn o! (A greeting to somebody who is walking or travelling.)\nẸ káàbọ̀! (Welcome!)\nThree pupils are travellers, others are villagers on the way who offer water and ask, \"Níbo ni ẹ ti ń bọ̀?\" (Where do you come from?)\n\nBoard summary:\nÌrìnàjò láyé àtijọ́ (travelling in the past)\nWọ́n ń fi ẹsẹ̀ rìn. (on foot)\nWọ́n ń gun ẹṣin. (on a horse)\nkẹ́tẹ́kẹ́tẹ́: donkey; ràkúnmí: camel\nọkọ̀ ojú omi: boat\nWọ́n ń ru ẹrù lórí. (They carried loads on the head.)\nWọ́n ń rìn papọ̀ nítorí ewu ọ̀nà. (together, because of dangers)\n30 km ní ọjọ́ kan: 90 km jẹ́ ọjọ́ mẹ́ta.\n(30 km in one day: 90 km are three days.)\nỌ̀nà á dára o! (Good journey!)\nẸ kú ìrìn o! (to somebody on the way)",
+   "evaluation": "1. Kí ni ìtumọ̀ \"ìrìnàjò\"?\n2. Dárúkọ ẹranko mẹ́ta tí àwọn ènìyàn ń lò fún ìrìnàjò.\n3. Kí ló dé tí àwọn oníṣòwò fi ń rìn papọ̀? (Why did traders walk together?)\n4. A town is 120 kilometres away. How many days does the trader need?\n5. What do you say to a person who sets out on a journey?\n6. Name two things that a traveller carried.\nAnswers:\n1. journey\n2. Ẹṣin, kẹ́tẹ́kẹ́tẹ́, ràkúnmí (horse, donkey, camel)\n3. Nítorí ewu ọ̀nà (because of the dangers of the way)\n4. 120 ÷ 30 = 4 days, ọjọ́ mẹ́rin\n5. Ọ̀nà á dára o!\n6. For example: water in a gourd and dry food",
+   "conclusion": "Set down the bundle and rub your feet. Each pupil says one thing that he or she would find good and one that would be hard on such a journey. \"Ẹ káàbọ̀!\" the class calls at the end.",
+   "assignment": "1. Ask an old person how people travelled when he or she was young. Write four sentences.\n2. Draw one way of travelling and write a Yoruba sentence under it.\n3. Fill in: Ọba ń gun ____. Oníṣòwò ń ru ____ lórí. Apẹja ń wa ọkọ̀ ojú ____.\nAnswers:\n3. ẹṣin; ẹrù; omi",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Five ways of travelling in the past",
+     "alt": "Five pictures: people on foot with loads on the head, ẹsẹ̀; a horse, ẹṣin; a donkey with a load, kẹ́tẹ́kẹ́tẹ́; a camel, ràkúnmí; a man with a pole in a boat, ọkọ̀ ojú omi."
+    }
+   ]
+  },
+  {
+   "id": "p6-yoruba-1-06",
+   "term": 1,
+   "week": 6,
+   "topic": "Ìrìnàjò Lóde Òní",
+   "subtopic": "Travelling today",
+   "minutes": 40,
+   "covers": [
+    "Ona irinàjo latijo ati lode oni."
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. name seven vehicles in Yoruba\n2. compare travelling in the past and today in three points\n3. state five rules for safety on the way\n4. ask for the fare and the time at a motor park",
+   "materials": "Figure 1 on the board, chairs in rows as a bus, a belt.",
+   "previous_knowledge": "Pupils know five ways of travelling in the past and the numbers to 500.",
+   "introduction": "Set four chairs behind each other and shout like a conductor, \"Ìbàdàn! Ìbàdàn! Ó ku ẹnì kan!\" (One person is still missing!) Let four pupils get in. Ask the class, \"Which of our travellers from last week would believe this?\"",
+   "presentation": "Step 1: The vehicles. Ọkọ̀ is the word for a vehicle. The second word tells which one. Draw Figure 1 on the board and read:\nọkọ̀ ayọ́kẹ́lẹ́ (car)\nbọ́ọ̀sì (bus)\nkẹ̀kẹ́ (bicycle)\nalùpùpù (motorcycle)\nọkọ̀ ojú irin (train); irin is iron\nọkọ̀ ojú omi (ship, boat); omi is water\nọkọ̀ òfúrufú (aeroplane); òfúrufú is the air\nPupils find the family: which go on land (ní ilẹ̀), which on water (ní omi), which in the air (ní òfúrufú)?\n\nStep 2: Then and now. Fill in with the class:\nLáyé àtijọ́, ìrìnàjò pẹ́. (In the past a journey took long.)\nLóde òní, ìrìnàjò yára. (Today it is quick.)\nLáyé àtijọ́, ọ̀nà dákẹ́. (In the past the way was quiet.)\nLóde òní, ariwo àti èéfín pọ̀. (Today there is much noise and smoke.)\nSo not everything has become better. Let pupils add one more pair.\n\nStep 3: At the motor park. Ibùdókọ̀ is the place where vehicles stop. Read in pairs:\nÈrò: Ẹ káàárọ̀. Èló ni owó ọkọ̀ dé Ọ̀yọ́? (Good morning. How much is the fare to Ọ̀yọ́?)\nAwakọ̀: Náírà ẹ̀ẹ́dẹ́gbẹ̀ta ni. (The driver: It is 500 naira.)\nÈrò: Nígbà wo ni ọkọ̀ máa gbéra? (When will the bus set out?)\nAwakọ̀: Ní agogo mẹ́sàn-án. (At nine o'clock.)\nÈrò is the passenger. The price is only an example for our numbers.\n\nStep 4: Safe on the way. Write the rules, act each one with the chairs:\n1. Wo òsì, wo ọ̀tún, wo òsì, kí o tó kọjá. (Look left, right and left again before you cross.)\n2. De bẹ́líìtì rẹ. (Fasten your belt.)\n3. Dé akoto lórí alùpùpù. (Wear a helmet on a motorcycle.)\n4. Má yọ orí síta. (Do not put your head out.)\n5. Dúró kí ọkọ̀ dúró kí o tó sọ̀ kalẹ̀. (Wait until the vehicle has stopped before you get off.)\nIf a driver goes too fast, passengers may say politely, \"Ẹ jọ̀ọ́, ẹ rọra.\" (Please go gently.)\n\nStep 5: A journey in the classroom. The bus sets out. The driver calls the stops, the passengers buckle up, greet and get off properly. Everybody who forgets a rule walks one round.\n\nBoard summary:\nỌkọ̀ (vehicles)\nní ilẹ̀: ọkọ̀ ayọ́kẹ́lẹ́, bọ́ọ̀sì, kẹ̀kẹ́, alùpùpù, ọkọ̀ ojú irin\nní omi: ọkọ̀ ojú omi\nní òfúrufú: ọkọ̀ òfúrufú\nLáyé àtijọ́, ìrìnàjò pẹ́. Lóde òní, ìrìnàjò yára.\nèrò: passenger; awakọ̀: driver; ibùdókọ̀: motor park\nÈló ni owó ọkọ̀? (How much is the fare?)\nÀàbò (safety):\n1. Wo òsì, wo ọ̀tún, wo òsì.\n2. De bẹ́líìtì rẹ.\n3. Dé akoto lórí alùpùpù.\n4. Má yọ orí síta.\n5. Dúró kí ọkọ̀ dúró.",
+   "evaluation": "1. Kí ni Yorùbá fún \"aeroplane\"?\n2. Ọkọ̀ wo ni ó ń lọ ní omi?\n3. Kí ni ìtumọ̀ \"èrò\"?\n4. Finish: Láyé àtijọ́, ìrìnàjò pẹ́. Lóde òní, ____.\n5. Kí ni a gbọ́dọ̀ dé lórí alùpùpù?\n6. Where do we look before we cross the road?\nAnswers:\n1. Ọkọ̀ òfúrufú\n2. Ọkọ̀ ojú omi\n3. passenger\n4. ìrìnàjò yára\n5. Akoto (a helmet)\n6. Left, right and left again (òsì, ọ̀tún, òsì)",
+   "conclusion": "The conductor calls once more, but now each passenger pays with a word for a vehicle that nobody has said before. When there are no words left, the bus has arrived: \"Ẹ káàbọ̀!\"",
+   "assignment": "1. Write three sentences: how do you come to school, how long does it take, what do you see?\n2. Sort: ọkọ̀ òfúrufú, kẹ̀kẹ́, ọkọ̀ ojú omi, ọkọ̀ ojú irin into land, water, air.\n3. Draw a poster with one safety rule in Yoruba.\nAnswers:\n2. Land: kẹ̀kẹ́, ọkọ̀ ojú irin. Water: ọkọ̀ ojú omi. Air: ọkọ̀ òfúrufú.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Seven vehicles",
+     "alt": "Seven pictures: ọkọ̀ ayọ́kẹ́lẹ́, car; bọ́ọ̀sì, bus; kẹ̀kẹ́, bicycle; alùpùpù, motorcycle; ọkọ̀ ojú irin, train; ọkọ̀ ojú omi, ship; ọkọ̀ òfúrufú, aeroplane."
+    }
+   ],
+   "care": "Read this first: some pupils have lost somebody in a road accident. Speak of rules, not of accidents, and let nobody tell frightening stories. The vehicle is made of chairs; nobody practises on a real road. Pupils never travel or accept a lift alone without their parents knowing."
+  },
+  {
+   "id": "p6-yoruba-1-07",
+   "term": 1,
+   "week": 7,
+   "topic": "Àkàyé: Oyin, Òṣìṣẹ́ Kékeré",
+   "subtopic": "Reading comprehension: the bee, a little worker",
+   "minutes": 40,
+   "covers": [
+    "Akaye"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. read a Yoruba text that explains something\n2. find facts and mark key words\n3. answer questions in full sentences\n4. say how to behave near a bees' nest",
+   "materials": "The text on the board or cardboard, Figure 1 on the board, a flower.",
+   "previous_knowledge": "Pupils can read stories in Yoruba and know òdòdó, èso and àgbẹ̀.",
+   "introduction": "Let a pupil smell the flower. Ask, \"Who visits this flower more often than we do?\" Hum: \"Zzzzz!\" \"It is smaller than my thumbnail. Kings eat what it cooks. Who is it?\" The pupils call \"Oyin!\"",
+   "presentation": "Step 1: Two kinds of texts. A story tells what happened to somebody. The text of today does not tell a story, it explains. We read such a text with a pencil and look for facts. New words:\nkòkòrò (insect), oyin (bee; also honey)\nòṣìṣẹ́ (worker), ayaba (queen)\nòdòdó (flower), afárá oyin (honeycomb)\nta (to sting)\nAfárá is also the bridge. In Yoruba one word can live in two houses.\n\nStep 2: The text. Read once aloud. Then the class reads it line by line:\nKòkòrò oyin kéré, ṣùgbọ́n iṣẹ́ rẹ̀ pọ̀. Àwọn oyin máa ń gbé papọ̀ nínú ilé kan. Wọ́n pọ̀ gan-an, ṣùgbọ́n ayaba kan ṣoṣo ni wọ́n ní.\n(The bee is small, but its work is great. Bees live together in one house. They are very many, but they have only one queen.)\nÀwọn òṣìṣẹ́ máa ń fò láti òdòdó dé òdòdó. Wọ́n ń kó omi dídùn inú òdòdó lọ sí ilé. Omi yìí ni wọ́n fi ń ṣe oyin.\n(The workers fly from flower to flower. They carry the sweet juice of the flowers home. With it they make honey.)\nOyin ń ran àgbẹ̀ lọ́wọ́. Nígbà tí oyin bá lọ sí òdòdó, igi máa ń so èso dáadáa.\n(Bees help the farmer. When bees visit the flowers, the trees bear fruit well.)\nOyin kò fẹ́ ìjà. Ṣùgbọ́n ó máa ń ta ẹni tí ó bá da ilé rẹ̀ rú. Má sọ òkò sí ilé oyin.\n(The bee does not want to fight. But it stings the person who disturbs its house. Do not throw stones at a bees' nest.)\n\nStep 3: Facts with a pencil. Each paragraph answers one question. Draw Figure 1 on the board and join question and paragraph:\n1. Báwo ni wọ́n ṣe ń gbé? (How do they live?)\n2. Kí ni àwọn òṣìṣẹ́ ń ṣe? (What do the workers do?)\n3. Báwo ni oyin ṣe ń ran wá lọ́wọ́? (How do bees help us?)\n4. Kí ni a gbọ́dọ̀ ṣọ́ra fún? (What must we be careful about?)\n\nStep 4: The compound sentences in it. Pupils look for ṣùgbọ́n in the first paragraph. It stands there twice. They read both sentences aloud and say which two thoughts it joins.\n\nStep 5: Near a nest. Say what to do: stay calm, walk away slowly, throw nothing, tell an adult. If many bees attack, do not beat at them: run away fast, protect the face and go into a building or car and shut the door. If a bee stings, an adult takes the sting out quickly and puts something cool on the place. If the face swells or breathing is hard, or if there are many stings, the person must go to a clinic at once.\n\nBoard summary:\nOyin, òṣìṣẹ́ kékeré (the bee, a little worker)\nkòkòrò: insect; òṣìṣẹ́: worker; ayaba: queen\nòdòdó: flower; afárá oyin: honeycomb; ta: to sting\n1. Wọ́n ń gbé papọ̀. Wọ́n ní ayaba kan ṣoṣo.\n2. Àwọn òṣìṣẹ́ ń fò láti òdòdó dé òdòdó.\n3. Oyin ń ran àgbẹ̀ lọ́wọ́: igi ń so èso dáadáa.\n4. Oyin ń ta ẹni tí ó bá da ilé rẹ̀ rú.\nMá sọ òkò sí ilé oyin. (Do not throw stones at a bees' nest.)",
+   "evaluation": "1. Ayaba mélòó ni àwọn oyin ní nínú ilé kan?\n2. Kí ni àwọn òṣìṣẹ́ ń kó lọ sí ilé?\n3. Báwo ni oyin ṣe ń ran àgbẹ̀ lọ́wọ́?\n4. Ta ni oyin máa ń ta?\n5. What are the two meanings of \"afárá\"?\n6. How is this text different from a story?\nAnswers:\n1. Ọ̀kan ṣoṣo (only one)\n2. Omi dídùn inú òdòdó (the sweet juice of the flowers)\n3. Igi máa ń so èso dáadáa. (The trees bear fruit well.)\n4. Ẹni tí ó bá da ilé rẹ̀ rú (the person who disturbs its house)\n5. bridge; honeycomb\n6. It explains facts and does not tell what happened to somebody.",
+   "conclusion": "Each pupil says one fact that he or she did not know this morning. Begin with \"Mo kọ́ pé ...\" (I learnt that ...)",
+   "assignment": "1. Write four facts about the bee in Yoruba.\n2. Write four sentences that explain another animal: where it lives, what it eats, what it gives us.\n3. Join with ṣùgbọ́n: Oyin kéré. Iṣẹ́ rẹ̀ pọ̀.\nAnswers:\n2. For example: Ewúrẹ́ ń gbé ní ilé. Ó ń jẹ ewé. Ó ń fún wa ní wàrà. A fẹ́ràn rẹ̀.\n3. Oyin kéré, ṣùgbọ́n iṣẹ́ rẹ̀ pọ̀.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Four facts about the bee",
+     "alt": "A net with the bee, oyin, in the middle and four fields: 1 one house, one queen; 2 from flower to flower; 3 it helps the farmer; 4 throw no stones."
+    }
+   ],
+   "care": "Read this first: pupils never look for a nest or touch bees; a picture and a flower are enough. Ask quietly who reacts badly to stings. If many bees attack, run indoors and shut the door. A swollen face, hard breathing or many stings: to a clinic at once."
+  },
+  {
+   "id": "p6-yoruba-1-08",
+   "term": 1,
+   "week": 8,
+   "topic": "Kíka Ewì Kékeré: Odò Kékeré",
+   "subtopic": "Reading a short poem: Little River",
+   "minutes": 40,
+   "covers": [
+    "Kika ewi kekere"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. read a short Yoruba poem with rhythm and feeling\n2. find lines that begin in the same way\n3. tell who speaks in the poem and what it asks of us\n4. learn at least four lines by heart",
+   "materials": "The poem on the board, a blue cloth or a cup of water, Figure 1 on the board.",
+   "previous_knowledge": "Pupils have read the poems Òjò and Oòrùn àti Òṣùpá and know the word odò.",
+   "introduction": "Pour water slowly from one cup into another close to the ear of a pupil. \"What did the water say?\" Let several pupils answer. There is no wrong answer. \"A poet listens like this. Today a river answers a child.\"",
+   "presentation": "Step 1: Close your eyes. Read the poem aloud once, slowly and softly. It was written for this lesson. Pupils only listen. Ask, \"What did you see? Who spoke to whom?\"\nOdò kékeré, níbo ni o ń lọ? (Little river, where are you going?)\nMo ń lọ sí òkun, ọ̀rẹ́ mi. (I am going to the sea, my friend.)\nMo fún igi ní omi, (I gave the tree water,)\nmo fún ẹyẹ ní omi, (I gave the bird water,)\nmo fún ẹja ní ilé. (I gave the fish a home.)\nOdò kékeré, ṣé kò rẹ̀ ọ́? (Little river, are you not tired?)\nRárá, mo ń kọrin bí mo ṣe ń lọ. (No, I sing as I go.)\nMá da pàǹtírí sínú mi, (Do not throw rubbish into me,)\nkí n lè tún kọrin lọ́la. (so that I can sing again tomorrow.)\n\nStep 2: Two voices. Draw Figure 1 on the board. A child asks, the river answers. In a poem a river may speak. Half of the class is the child, the other half is the river. The child's voice goes up at the end, the river's voice flows on.\n\nStep 3: What the poet does. Let pupils find with chalk:\nLines that begin in the same way: Mo fún ..., mo fún ..., mo fún ... (àwítúnwí, repetition). It sounds like small waves that come one after another.\nTwo questions with a question mark. Which ones?\nShort lines (ìlà). We take a little breath after each one.\nCount them: the poem has nine lines.\n\nStep 4: What the river wants. Ask, \"Kí ni odò fún igi, ẹyẹ àti ẹja?\" (omi, omi, ilé) \"Kí ni odò ń bẹ̀ wá?\" (What does the river beg of us? Not to throw rubbish into it.) \"Why would the river stop singing?\" (It would be blocked and dirty.) Who knows such a stream near here?\n\nStep 5: By heart. Rub out one word in every line, then two, and let the class read the full poem each time. At the end only the first words stand. Three pairs speak it with movements: walking, giving, shaking the head, singing.\n\nBoard summary:\nEwì: Odò Kékeré\nOdò kékeré, níbo ni o ń lọ?\nMo ń lọ sí òkun, ọ̀rẹ́ mi.\nMo fún igi ní omi,\nmo fún ẹyẹ ní omi,\nmo fún ẹja ní ilé.\nOdò kékeré, ṣé kò rẹ̀ ọ́?\nRárá, mo ń kọrin bí mo ṣe ń lọ.\nMá da pàǹtírí sínú mi,\nkí n lè tún kọrin lọ́la.\nìlà: line; àwítúnwí: repetition; akéwì: poet\nẸ̀kọ́: Ẹ jẹ́ kí a tọ́jú odò wa. (Let us take care of our river.)",
+   "evaluation": "1. Níbo ni odò kékeré ń lọ?\n2. Kí ni odò fún ẹja?\n3. Which words are repeated three times?\n4. Ìlà mélòó ni ó wà nínú ewì náà?\n5. Kí ni odò kò fẹ́? (What does the river not want?)\n6. Say four lines by heart.\nAnswers:\n1. Sí òkun (to the sea)\n2. Ilé (a home)\n3. Mo fún (I gave)\n4. Mẹ́sàn-án (nine)\n5. Pàǹtírí (rubbish)\n6. Any four lines of the poem in the right order",
+   "conclusion": "Say the poem once in a whisper, like a river far away, and once a little louder, like a river that comes nearer. Then complete silence for five seconds. Ask what the class heard.",
+   "assignment": "1. Learn the whole poem and speak it to your family.\n2. Write two new lines that begin with Mo fún.\n3. Draw the river and write one line of the poem under the picture.\nAnswers:\n2. For example: Mo fún ewúrẹ́ ní omi, mo fún àgbẹ̀ ní ìrètí.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "The little river and the child",
+     "alt": "A child stands at a small river that flows to the sea, òkun. A tree, igi, a bird, ẹyẹ, and a fish, ẹja, live from its water."
+    }
+   ]
+  },
+  {
+   "id": "p6-yoruba-1-09",
+   "term": 1,
+   "week": 9,
+   "topic": "Lẹ́tà Àìgbagbẹ̀fẹ́: Àwọn Ẹ̀yà Rẹ̀",
+   "subtopic": "The formal letter: its parts",
+   "minutes": 40,
+   "covers": [
+    "Kiko leta aigbagbefe"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. say to whom we write a formal letter\n2. name its eight parts in order\n3. show three differences between a formal and an informal letter\n4. choose a heading that fits the reason for a letter",
+   "materials": "Figure 1 on the board, eight strips with the parts of the letter, the informal letter of Primary 5 if it is still there.",
+   "previous_knowledge": "Pupils can write an informal letter with three paragraphs and its answer.",
+   "introduction": "Put on a serious face, sit behind the table and let a pupil knock. \"I am the head of the school. Tell me your wish.\" The pupil speaks freely. Then ask the class, \"Did he or she say 'How far?' or 'Good morning, ma'?\" People speak in one way to a friend and in another way in an office. Letters do the same.",
+   "presentation": "Step 1: Who gets it. \"Lẹ́tà àìgbagbẹ̀fẹ́ ni lẹ́tà tí a ń kọ sí ọ́fíìsì tàbí ọ̀gá.\" (A formal letter is one that we write to an office or to a person in charge.) For example to the head of the school, to the chief of the town or to the library.\n\nStep 2: Eight parts. Draw Figure 1 on the board and read the numbers:\n1. Àdírẹ́sì mi (my address): at the top on the right\n2. Ọjọ́ (the date)\n3. Àdírẹ́sì ẹni tí a ń kọ ọ́ sí (the address of the receiver): on the left\n4. Ìkíni: Alàgbà, (greeting: Sir,) or, to a woman, Ìyáàfin, (Madam,)\n5. Àkọlé (heading) in big letters: it says the reason\n6. Ọ̀rọ̀ inú lẹ́tà (the message): short and clear\n7. Ìparí: Èmi ni tiyín ní tòótọ́, (end: Yours faithfully,)\n8. Orúkọ ní kíkún (the full name), with the signature above it\n\nStep 3: What is new. Pupils compare with the letter to a friend:\nGbẹ̀fẹ́: one address, no heading, jokes allowed, first name only\nÀìgbagbẹ̀fẹ́: two addresses, a heading, polite and short, full name\nAsk, \"Why does the office need a heading?\" (Many letters come in one day. The head sees at once what it is about.)\n\nStep 4: Headings. An àkọlé has only a few words. Match reason and heading:\nWe want to use the school field. ÌTỌRỌ PÁPÁ ÌṢERÉ\nThe tap in our street is broken. ÌRÒYÌN NÍPA Ẹ̀RỌ OMI\nI was ill and could not come. ÀLÀYÉ NÍPA ÀÌSÍ MI NÍ ILÉ-ÌWÉ\nCapital letters keep their marks and dots.\n\nStep 5: The living letter. Eight pupils hold the strips. The class sends each one to the right place: right, left, middle, bottom. Mix and repeat with others. Then rub out the words in Figure 1 and let pupils call the parts by number. Next term we write the whole letter.\n\nBoard summary:\nLẹ́tà àìgbagbẹ̀fẹ́: sí ọ́fíìsì tàbí ọ̀gá (to an office or a person in charge)\n1. Àdírẹ́sì mi (apá ọ̀tún)\n2. Ọjọ́\n3. Àdírẹ́sì ẹni tí a ń kọ ọ́ sí (apá òsì)\n4. Ìkíni: Alàgbà, tàbí Ìyáàfin,\n5. Àkọlé ní lẹ́tà ńlá (heading in capital letters)\n6. Ọ̀rọ̀ inú lẹ́tà\n7. Ìparí: Èmi ni tiyín ní tòótọ́,\n8. Ìbuwọ́lùwé àti orúkọ ní kíkún (signature and full name)\nLẹ́tà gbẹ̀fẹ́ ní àdírẹ́sì kan. Lẹ́tà àìgbagbẹ̀fẹ́ ní àdírẹ́sì méjì.\nÀpẹẹrẹ àkọlé: ÌTỌRỌ PÁPÁ ÌṢERÉ",
+   "evaluation": "1. Àwọn wo ni a ń kọ lẹ́tà àìgbagbẹ̀fẹ́ sí?\n2. Àdírẹ́sì mélòó ni ó wà nínú rẹ̀?\n3. On which side is the address of the receiver?\n4. Kí ni iṣẹ́ àkọlé?\n5. Which part comes directly after the greeting?\n6. Formal or informal: a letter to your cousin; a letter to the library?\nAnswers:\n1. Sí ọ́fíìsì tàbí ọ̀gá (to an office or a person in charge)\n2. Méjì (two)\n3. On the left (apá òsì)\n4. It says the reason for the letter in a few words.\n5. The heading (àkọlé)\n6. Informal (gbẹ̀fẹ́); formal (àìgbagbẹ̀fẹ́)",
+   "conclusion": "Hum while the class says the eight parts in order, each row one part. If a part is forgotten, the letter \"goes back to the sender\" and the class starts again.",
+   "assignment": "1. Draw the layout of a formal letter with eight numbers and names.\n2. Write a heading in Yoruba for: you ask for new books for the class library.\n3. Write the address of your school as it stands in the letter.\nAnswers:\n2. For example: ÌTỌRỌ ÌWÉ TUNTUN",
+   "figures": [
+    {
+     "n": 1,
+     "title": "The eight parts of a formal letter",
+     "alt": "A letter with numbers: 1 my address at the top right, 2 the date, 3 the address of the receiver on the left, 4 greeting, 5 heading in capital letters, 6 message, 7 polite end, 8 signature and full name."
+    }
+   ]
+  },
+  {
+   "id": "p6-yoruba-1-10",
+   "term": 1,
+   "week": 10,
+   "topic": "Ìtàndòwe: Èbù Iṣu àti Ilé Ọba",
+   "subtopic": "Proverbs with a story: seed yams and the king's house",
+   "minutes": 40,
+   "covers": [
+    "Itandowe (awon owe onitan)"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. say what ìtàndòwe is\n2. retell the stories behind two proverbs\n3. explain the lesson of each proverb\n4. find the proverb that fits a new situation",
+   "materials": "Beans or stones for counting, Figure 1 on the board.",
+   "previous_knowledge": "Pupils know proverbs from Primary 4 and 5 and the numbers to 500.",
+   "introduction": "Put a handful of beans on the table and say proudly, \"Here are two hundred beans.\" Let a pupil count them: there are only ten. Ask, \"What do I still have on my table besides ten beans?\" (a big lie) \"Remember this. A farmer will do the same in a minute.\"",
+   "presentation": "Step 1: Proverb and story. \"Ìtàndòwe ni òwe tí ó ní ìtàn lẹ́yìn rẹ̀.\" (It is a proverb that has a story behind it.) Whoever knows the story hears the whole story in one line. The two proverbs of today are old. The little scenes are told here in our words, and other homes may tell them in another way.\n\nStep 2: The hundred yams. New words: gbìn (to plant), èbù (a piece of yam for planting), irọ́ (lie). Tell with beans on the table:\nA farmer planted one hundred èbù. In the market he said loudly, \"I have planted two hundred!\" People praised him. At harvest he dug up his yams and began to eat. After one hundred yams his barn was empty. A neighbour asked, \"And where are the other hundred?\" The farmer had nothing left to eat but his lie.\nThe elders say:\nẸni tí ó gbin ọgọ́rùn-ún èbù, tí ó ní òun gbin igba, nígbà tí ó bá jẹ ọgọ́rùn-ún iṣu tán, yóò jẹ ọgọ́rùn-ún irọ́.\n(Whoever planted 100 and says that he planted 200 will eat 100 lies after he has eaten 100 yams.)\nCalculate: 200 − 100 = 100 lies.\n\nStep 3: The house that burnt. Tell:\nOne night the old house of the king burnt down. Nobody was hurt, but people wept: \"Our beautiful house is gone!\" Then all came together. Some brought wood, some brought clay, others carried water, carvers made new doors. When it was finished, it was more beautiful than before.\nThe elders say:\nIlé ọba tí ó jó, ẹwà ni ó bù sí i. (The king's house that burnt has become more beautiful.)\nThe lesson: after a loss something better can grow, if we work together.\n\nStep 4: Tell it back. Draw Figure 1 on the board. Each proverb has two pictures, before and after. Pairs choose one and tell its story in four or five sentences, in Yoruba as far as they can: Àgbẹ̀ kan gbin iṣu. Ó pa irọ́. Ilé ọba jó. Gbogbo ìlú ràn án lọ́wọ́.\n\nStep 5: Where does it fit. Read, pupils choose:\nTọ́pẹ́ says that he read ten books. He read two. (Ẹni tí ó gbin ọgọ́rùn-ún èbù ...)\nThe storm broke the school roof. The parents built a better one. (Ilé ọba tí ó jó ...)\nA team lost its first game, trained hard and is now the best. (Ilé ọba tí ó jó ...)\n\nBoard summary:\nÌtàndòwe: òwe tí ó ní ìtàn lẹ́yìn rẹ̀ (a proverb with a story)\n1. Ẹni tí ó gbin ọgọ́rùn-ún èbù, tí ó ní òun gbin igba, nígbà tí ó bá jẹ ọgọ́rùn-ún iṣu tán, yóò jẹ ọgọ́rùn-ún irọ́.\nẸ̀kọ́: Má pa irọ́. (Do not lie.)\n2. Ilé ọba tí ó jó, ẹwà ni ó bù sí i.\nẸ̀kọ́: Ohun rere lè jáde láti inú àdánù.\n(Good can come out of a loss.)\ngbìn: to plant; èbù: piece of yam for planting\nirọ́: lie; jó: to burn; ẹwà: beauty; àdánù: loss",
+   "evaluation": "1. Kí ni ìtàndòwe?\n2. Èbù mélòó ni àgbẹ̀ náà gbìn?\n3. Mélòó ni ó sọ pé òun gbìn?\n4. Kí ni ìtumọ̀ \"irọ́\"?\n5. Parí òwe yìí: Ilé ọba tí ó jó, ____.\n6. A shop burnt down, and the owner built a better one. Which proverb fits?\nAnswers:\n1. A proverb that has a story behind it\n2. Ọgọ́rùn-ún (100)\n3. Igba (200)\n4. lie\n5. ẹwà ni ó bù sí i\n6. Ilé ọba tí ó jó, ẹwà ni ó bù sí i.",
+   "conclusion": "Count the ten beans again, aloud and truthfully. Say, \"Ten true beans are more than two hundred false ones.\" Ask who has ever told a small lie that later grew.",
+   "assignment": "1. Write the story of the farmer in five sentences.\n2. Draw before and after for the king's house.\n3. Ask an elder: \"Is there a story behind a proverb that you know?\" Tell it in class.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Two proverbs, before and after",
+     "alt": "1 A farmer beside his small yam heaps; 2 the same farmer stands sadly before an empty plate; 3 a burnt house with smoke; 4 the new house of the king, more beautiful than before."
+    }
+   ]
+  },
+  {
+   "id": "p6-yoruba-2-01",
+   "term": 2,
+   "week": 1,
+   "topic": "Oge Ṣíṣe: Irun, Ìlẹ̀kẹ̀ àti Àwọ̀",
+   "subtopic": "Adornment: hair, beads and colours",
+   "minutes": 40,
+   "covers": [
+    "Oge sise ati imúra ni ile Yorubá"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. explain what oge ṣíṣe means\n2. name two Yoruba hairstyles and describe them\n3. name four things with which people adorn themselves\n4. tell harmless adornment from harmful adornment",
+   "materials": "Beads or seeds on a string, a comb, wool threads, Figure 1 on the board.",
+   "previous_knowledge": "Pupils know the parts of the body and words for clothes and colours.",
+   "introduction": "Lay a comb, a string of beads and a small mirror on the table and cover them with a cloth. A pupil feels one thing under the cloth and describes it; the class guesses. Ask, \"What have these three things to do with each other?\" (We use them when we want to look nice.)",
+   "presentation": "Step 1: What oge is. \"Oge ṣíṣe ni pé kí ènìyàn tọ́jú ara rẹ̀ kí ó lè dára.\" (Oge ṣíṣe means that people care for themselves so that they look good.) The first beauty costs almost nothing: ara mímọ́ (a clean body), irun mímọ́ (clean hair), aṣọ mímọ́ (clean clothes).\n\nStep 2: Hair. Irun dídì is plaited hair. Draw Figure 1 on the board and describe the two styles:\nṣùkú: all plaits run up to the top of the head and meet there, like a small basket.\nìpàkó ẹlẹ́dẹ̀: the plaits run from the front to the back of the neck. The name means \"back of a pig's head\". People in old times gave styles funny names.\nOnídìrí is the person who plaits hair for others. That is a real trade. With wool threads pupils plait one plait of three strands: òsì, ọ̀tún, àárín.\n\nStep 3: What we put on. Name and point:\nìlẹ̀kẹ̀ (beads): around the neck or the wrist, big ones also for kings and brides\nyẹtí (earring)\nòrùka (ring)\nlàálì (henna): a paste of leaves that colours hands and feet red-brown, often before a feast\nosùn (camwood): a red powder that people of old rubbed on the skin\n\nStep 4: Who adorns himself. Women and men! Men wear caps, rings and beads; a barber (onígbàjámọ̀) cuts their hair with care. Some families and faiths wear little or no adornment. That is also right. Nobody laughs at the hair, the skin or the clothes of another person.\n\nStep 5: Good or harmful. Pupils show thumbs up or down and say why:\nWe share one comb with the whole class. (Down: lice and skin illnesses move along.)\nWe wash our hair and oil it a little. (Up.)\nSomebody uses a cream to make the skin lighter. (Down: such creams can harm the skin and the body. Every skin colour is beautiful.)\nA plait is so tight that the head hurts. (Down: tell the hairdresser at once.)\nThen each pupil writes two sentences: \"Mo fẹ́ràn ____. Ó dára nítorí ____.\"\n\nBoard summary:\nOge ṣíṣe: kí ènìyàn tọ́jú ara rẹ̀ kí ó lè dára (caring for oneself to look good)\nara mímọ́, irun mímọ́, aṣọ mímọ́ (clean body, hair, clothes)\nIrun dídì (plaited hair):\nṣùkú: the plaits meet at the top\nìpàkó ẹlẹ́dẹ̀: the plaits run to the back\nonídìrí: hairdresser; onígbàjámọ̀: barber\nìlẹ̀kẹ̀: beads; yẹtí: earring; òrùka: ring\nlàálì: henna; osùn: camwood\nMá ya ẹlòmíràn ní kọ́ọ̀mù rẹ. (Do not lend your comb.)",
+   "evaluation": "1. Kí ni oge ṣíṣe?\n2. How do the plaits run in ṣùkú?\n3. What does the name ìpàkó ẹlẹ́dẹ̀ mean?\n4. Kí ni iṣẹ́ onídìrí?\n5. Dárúkọ ohun ọ̀ṣọ́ méjì. (ohun ọ̀ṣọ́: thing for adornment)\n6. Why do we not share a comb?\nAnswers:\n1. Caring for oneself in order to look good\n2. Up to the top of the head, where they meet\n3. Back of a pig's head\n4. He or she plaits hair. (Ó ń di irun.)\n5. Two of: ìlẹ̀kẹ̀, yẹtí, òrùka\n6. Lice and skin illnesses can move from one head to another.",
+   "conclusion": "Hold up the little mirror. Each pupil who looks into it says, \"Mo dára!\" (I am fine!) The class answers, \"Òótọ́ ni!\" (It is true!)",
+   "assignment": "1. Draw ṣùkú or ìpàkó ẹlẹ́dẹ̀ and write its name and one sentence.\n2. Ask an older woman or man for the name of another old hairstyle.\n3. Translate: clean hair; beads; earring.\nAnswers:\n3. irun mímọ́; ìlẹ̀kẹ̀; yẹtí",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Two hairstyles and three things we put on",
+     "alt": "Five pictures: ṣùkú, all plaits run up to the top of the head; ìpàkó ẹlẹ́dẹ̀, the plaits run from the front to the back of the neck; ìlẹ̀kẹ̀, beads; yẹtí, earrings; òrùka, a ring."
+    }
+   ],
+   "care": "Read this first: let nobody compare or mock hair, skin or clothes. Do not have pupils plait each other's hair (lice); use wool. Warn plainly against skin-lightening creams and against eye powders of unknown origin, which can contain poisonous lead."
+  },
+  {
+   "id": "p6-yoruba-2-02",
+   "term": 2,
+   "week": 2,
+   "topic": "Ìmúra: Aṣọ Tí Ó Yẹ",
+   "subtopic": "Dressing: the right clothes",
+   "minutes": 40,
+   "covers": [
+    "Oge sise ati imúra ni ile Yorubá"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. name the parts of a Yoruba outfit for women and men\n2. choose clothes for school, farm, rain and feast\n3. describe a person's clothes in four sentences\n4. put the steps of getting ready in order",
+   "materials": "Figure 1 on the board, cards with the names of the clothes, a wrapper or cloth if there is one.",
+   "previous_knowledge": "Pupils know wọ, dé, wé and the words for hair and beads.",
+   "introduction": "Come in with one thing that does not fit, for example a raincoat in sunshine or a cap back to front. Say nothing and begin to write the date. When somebody laughs, ask, \"Kí ló dé?\" (What is the matter?) \"What is wrong with my clothes?\"",
+   "presentation": "Step 1: The outfits. Draw Figure 1 on the board and let pupils read the names and find them in the picture:\nFor women: bùbá (blouse), ìró (wrapper), gèlè (head-tie), ìborùn (shawl)\nFor men: bùbá (loose shirt), ṣòkòtò (trousers), agbádá (wide gown over it), fìlà (cap)\nBùbá is in both lists. The two pieces ìró àti bùbá are said together, like shirt and trousers.\n\nStep 2: The verb must fit. From Primary 3 and 4 we know that Yoruba does not use one verb for all clothes. Complete aloud:\nÓ wọ bùbá. Ó wọ ṣòkòtò. (body and legs)\nÓ dé fìlà. (cap)\nÓ wé gèlè. (tie round the head)\nÓ ró ìró. (tie a wrapper round the body)\nÓ wọ bàtà. (shoes)\n\nStep 3: What is it for. Say the occasion, pupils choose and give a reason with nítorí:\nIlé-ìwé: aṣọ ilé-ìwé tí ó mọ́ (a clean school uniform)\nOko: aṣọ iṣẹ́ àti bàtà (work clothes and shoes), nítorí ẹ̀gún wà níbẹ̀ (because there are thorns)\nÒjò: ẹ̀wù òjò (raincoat)\nAyẹyẹ: aṣọ òkè, àdìrẹ tàbí àǹkárá\nAsk, \"Why not wear the agbádá on the farm?\" (It is wide, it catches on branches.)\n\nStep 4: Getting ready. Mix the sentences and let pupils order them:\n1. Mo wẹ̀. (I have a bath.)\n2. Mo fi ìpara pa ara. (I rub cream on my body.)\n3. Mo wọ aṣọ mímọ́. (I put on clean clothes.)\n4. Mo ya irun mi. (I comb my hair.)\n5. Mo wo dígí. (I look into the mirror.)\nIn the evening before: Mo lọ aṣọ mi. (I iron my clothes; only with an adult.)\n\nStep 5: The describing game. One pupil describes a person in Figure 1 or an invented person in four sentences, the others point or draw. Example: Obìnrin yìí wé gèlè pupa. Ó wọ bùbá. Ó ró ìró. Aṣọ rẹ̀ dára. End with this thought: clothes need not be new or dear. Clean, whole and right for the day is enough.\n\nBoard summary:\nObìnrin: bùbá, ìró, gèlè, ìborùn\nỌkùnrin: bùbá, ṣòkòtò, agbádá, fìlà\nwọ bùbá; wọ bàtà; dé fìlà; wé gèlè; ró ìró\nAṣọ tí ó yẹ (the right clothes):\nilé-ìwé: aṣọ ilé-ìwé\noko: aṣọ iṣẹ́ àti bàtà\nòjò: ẹ̀wù òjò\nayẹyẹ: aṣọ òkè, àdìrẹ, àǹkárá\nMo wẹ̀. Mo fi ìpara pa ara. Mo wọ aṣọ mímọ́. Mo ya irun mi. Mo wo dígí.\nyẹ: to be right, to suit; dígí: mirror\nAṣọ rẹ yẹ ọ́. (Your clothes suit you.)",
+   "evaluation": "1. Dárúkọ aṣọ mẹ́ta tí obìnrin ń wọ̀.\n2. Kí ni ọkùnrin ń dé sí orí?\n3. Fill in the verb: Màmá ____ gèlè. Bàbá ____ ṣòkòtò.\n4. Kí ló dé tí a fi ń wọ bàtà lọ sí oko?\n5. What does \"aṣọ tí ó yẹ\" mean?\n6. Which comes first: Mo wọ aṣọ, or Mo wẹ̀?\nAnswers:\n1. Three of: bùbá, ìró, gèlè, ìborùn\n2. Fìlà\n3. wé; wọ\n4. Nítorí ẹ̀gún wà níbẹ̀ (because there are thorns)\n5. the right clothes\n6. Mo wẹ̀.",
+   "conclusion": "Put right what was wrong with your clothes and ask, \"Ṣé ó yẹ mí báyìí?\" (Does it suit me now?) The class answers, \"Bẹ́ẹ̀ ni, ó yẹ yín!\"",
+   "assignment": "1. Draw yourself for a feast and label four things in Yoruba.\n2. Write in order what you do in the morning until you leave the house, five sentences.\n3. Describe the clothes of a person in your family in four sentences.\nAnswers:\n3. For example: Bàbá mi wọ agbádá. Ó dé fìlà. Bàtà rẹ̀ dúdú. Aṣọ náà yẹ ẹ́.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "A woman and a man in Yoruba dress",
+     "alt": "A woman with gèlè, head-tie; ìborùn, shawl over the shoulder; bùbá, blouse; ìró, wrapper. A man with fìlà, cap; agbádá, wide gown; ṣòkòtò, trousers."
+    }
+   ]
+  },
+  {
+   "id": "p6-yoruba-2-03",
+   "term": 2,
+   "week": 3,
+   "topic": "Gbólóhùn Alákànpọ̀: Tàbí, Àmọ́, Nítorí Náà",
+   "subtopic": "The compound sentence: or, but, therefore",
+   "minutes": 40,
+   "covers": [
+    "Gbolohun alakanpo"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. join sentences with tàbí, àmọ́ and nítorí náà\n2. choose the right joining word by its meaning\n3. find the joining word and the two parts in a sentence\n4. use four compound sentences in a short text",
+   "materials": "Four cards: sì, ṣùgbọ́n / àmọ́, tàbí, nítorí náà; Figure 1 on the board.",
+   "previous_knowledge": "Pupils can join sentences with sì and ṣùgbọ́n.",
+   "introduction": "Write \"Mo fẹ́ jẹun ...\" and stop. Ask four pupils to go on, each with another card: with sì, with àmọ́, with tàbí, with nítorí náà. \"One beginning, four different stories! The little word in the middle decides where the story goes.\"",
+   "presentation": "Step 1: Tàbí, a fork in the road. Tàbí means \"or\". We must choose:\nṢé o máa jẹ ẹ̀bà tàbí o máa jẹ iyán? (Will you eat ẹ̀bà or pounded yam?)\nA máa rìn, tàbí a máa wọ bọ́ọ̀sì. (We shall walk or take a bus.)\n\nStep 2: Àmọ́, the twin of ṣùgbọ́n. Both mean \"but\". Àmọ́ is short and people use it much in talk:\nMo gbọ́, àmọ́ kò yé mi. (I heard, but I did not understand.)\nLet pupils change three sentences of last term from ṣùgbọ́n to àmọ́. The meaning stays.\n\nStep 3: Nítorí náà, the arrow. It means \"therefore, so\". First stands the reason, then the result:\nÒjò ń rọ̀, nítorí náà mo mú agboòrùn. (It is raining, so I took an umbrella.)\nÓ rẹ Bísí, nítorí náà ó lọ sùn. (Bísí is tired, so she went to sleep.)\nCareful: nítorí alone means \"because\" and turns the order round: Mo mú agboòrùn nítorí òjò ń rọ̀.\n\nStep 4: The map of joining words. Draw Figure 1 on the board. Four signs: plus, two arrows against each other, a fork, one arrow forward. Read an example for each. Then the test: say a sentence, pupils show the sign with their hands.\nÓ ṣubú, àmọ́ kò sunkún. (against each other)\nẸbí wa pọ̀, nítorí náà a ń se oúnjẹ púpọ̀. (forward)\nṢé o máa kàwé tàbí o máa ṣeré? (fork)\nWọ́n dé, wọ́n sì jókòó. (plus)\n\nStep 5: Mend the text. The text on the board has only short sentences. Pairs join them so that it sounds better:\nÓ jẹ́ Àbámẹ́ta. Tádé jí. Ó wẹ̀. Ó fẹ́ lọ ṣeré. Òjò ń rọ̀. Ó dúró sí ilé. Ó ka ìwé.\nOne solution: Ó jẹ́ Àbámẹ́ta. Tádé jí, ó sì wẹ̀. Ó fẹ́ lọ ṣeré, àmọ́ òjò ń rọ̀. Nítorí náà ó dúró sí ilé, ó sì ka ìwé.\nNot every sentence must be joined. Short and long together sound best.\n\nBoard summary:\nsì (+): Wọ́n dé, wọ́n sì jókòó.\nṣùgbọ́n, àmọ́ (but): Mo gbọ́, àmọ́ kò yé mi.\ntàbí (or): A máa rìn, tàbí a máa wọ bọ́ọ̀sì.\nnítorí náà (so, therefore): Òjò ń rọ̀, nítorí náà mo mú agboòrùn.\nnítorí (because): Mo mú agboòrùn nítorí òjò ń rọ̀.\nÌdí, lẹ́yìn náà àbájáde: nítorí náà\n(first the reason, then the result)\nGbólóhùn kúkúrú àti gígùn dára papọ̀.\n(Short and long sentences go well together.)",
+   "evaluation": "1. Kí ni ìtumọ̀ \"tàbí\"?\n2. Which word is the twin of ṣùgbọ́n?\n3. So wọ́n pọ̀: Ebi ń pa mí. Mo jẹun.\n4. So wọ́n pọ̀: Mo pè é. Kò gbọ́.\n5. Finish: Ṣé o máa lọ tàbí ____?\n6. What is the difference between nítorí and nítorí náà?\nAnswers:\n1. or\n2. àmọ́\n3. Ebi ń pa mí, nítorí náà mo jẹun.\n4. Mo pè é, àmọ́ (ṣùgbọ́n) kò gbọ́.\n5. For example: o máa dúró\n6. After nítorí comes the reason; after nítorí náà comes the result.",
+   "conclusion": "Four corners of the room get the four cards. Say two short sentences. Pupils point to the corner that can join them and one says the whole sentence.",
+   "assignment": "1. Write one sentence of your own with each of sì, àmọ́, tàbí, nítorí náà.\n2. Fill in: Iná lọ, ____ a tan àtùpà. Ó wá, ____ kò dúró pẹ́.\n3. Turn round with nítorí: Ó ń ṣàìsàn, nítorí náà kò wá.\nAnswers:\n2. nítorí náà; àmọ́ (ṣùgbọ́n)\n3. Kò wá nítorí ó ń ṣàìsàn.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "The map of joining words",
+     "alt": "Four signs: plus for sì, and; two arrows against each other for ṣùgbọ́n and àmọ́, but; a fork for tàbí, or; one arrow forward for nítorí náà, therefore. Beside each stands an example."
+    }
+   ]
+  },
+  {
+   "id": "p6-yoruba-2-04",
+   "term": 2,
+   "week": 4,
+   "topic": "Ìbánisọ̀rọ̀ Láyé Àtijọ́",
+   "subtopic": "Communication in the past",
+   "minutes": 40,
+   "covers": [
+    "Awon ona ibara-eni-soro ibile ati ode oni"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. name four ways in which people sent news in the past\n2. explain the work of the town crier\n3. show how a talking drum follows the tones of a word\n4. perform an announcement as a town crier",
+   "materials": "A bell or a tin with a stick, three cups or tins with low, middle and high sound, Figure 1 on the board.",
+   "previous_knowledge": "Pupils know the instruments gángan and agogo and the three tones.",
+   "introduction": "Knock three times slowly and twice quickly on the table. Ask, \"What have I told you?\" Nobody knows. Agree on a meaning: three slow knocks \"Stand up\", two quick knocks \"Sit down\". Try it without speaking. \"Now a sound carries a message, and nobody has said a word.\"",
+   "presentation": "Step 1: No telephone. Ask, \"How did a village learn that the market would be moved to another day?\" Collect ideas. Then draw Figure 1 on the board and read:\n1. Akéde ń lu agogo. (The town crier beats a gong.)\n2. Onílù ń lu gángan. (The drummer beats the talking drum.)\n3. Ìránṣẹ́ ń jẹ́ iṣẹ́. (The messenger carries a message.)\n4. Àwọn ènìyàn ń sọ̀rọ̀ ní ọjà. (People talk in the market.)\n\nStep 2: The town crier. The king or the chiefs gave him the news. In the evening, when people were at home, he walked from quarter to quarter, beat the gong and called. He had to speak loudly, clearly and truthfully. An announcement has three parts: the call for attention, the news, the sender. Read:\n\"Kọ́ń-kọ́ń! Ẹ gbọ́ o, ará ìlú! (Listen, people of the town!) Ọ̀la ni a máa tún ọ̀nà ọjà ṣe. (Tomorrow we shall repair the road to the market.) Ọba ni ó ní kí n sọ fún yín.\" (The king told me to tell you.)\n\nStep 3: The drum that speaks. Yoruba is a language of tones. The gángan can go high, middle and low, so it can follow the tune of words. Use three cups. Pupils hum, then tap:\nọba: middle, middle\nilé: middle, high\nọjà: middle, low\nìwé: low, high\nOne pupil taps a pattern from the board, the others guess the word. Notice: adé and ilé sound the same on the drum. That is why drummers use whole sentences that people know.\n\nStep 4: The messenger. He learnt the message by heart. Play it: whisper a short sentence to the first pupil of a row, for example \"Ọjà máa bẹ̀rẹ̀ ní agogo mẹ́fà.\" It goes from ear to ear. What does the last one say? What can go wrong when news travels from mouth to mouth?\n\nStep 5: On the village square. Groups of three prepare an announcement with the three parts: a clean-up day, a lost goat, a football match. One beats, one calls, one answers questions of the villagers. The class checks: Did everybody hear it? Who? What? When?\n\nBoard summary:\nÌbánisọ̀rọ̀ láyé àtijọ́ (communication in the past)\n1. akéde àti agogo: town crier and gong\n2. onílù àti gángan: drummer and talking drum\n3. ìránṣẹ́: messenger\n4. ọ̀rọ̀ ẹnu ní ọjà: word of mouth in the market\nÌkéde (announcement): Ẹ gbọ́ o, ará ìlú! + ìròyìn + ta ni ó rán mi\nOhùn ìlù (tones on the drum):\nọba: àárín, àárín\nilé: àárín, òkè\nọjà: àárín, ìsàlẹ̀\nìwé: ìsàlẹ̀, òkè",
+   "evaluation": "1. Ta ni ó ń lu agogo láti kéde ìròyìn?\n2. Nígbà wo ni akéde ń rìn káàkiri ìlú? Kí ló dé?\n3. Why can the gángan \"speak\"?\n4. Which tones has ọjà?\n5. Kí ni iṣẹ́ ìránṣẹ́?\n6. Name the three parts of an announcement.\nAnswers:\n1. Akéde (the town crier)\n2. Ní ìrọ̀lẹ́, nítorí àwọn ènìyàn wà ní ilé (in the evening, because people were at home)\n3. It can sound high, middle and low like the tones of Yoruba.\n4. Middle, low\n5. He carries a message to another person or town. (Ó ń jẹ́ iṣẹ́.)\n6. The call for attention, the news, the sender",
+   "conclusion": "Knock three times slowly: all stand. Knock twice quickly: all sit. \"The message has arrived.\" Ask which old way of sending news is still alive today.",
+   "assignment": "1. Write an announcement for your school with the three parts.\n2. Find a word for each pattern: middle, high; low, high.\n3. Ask an old person how news of a birth or a feast came to the village in the past.\nAnswers:\n2. For example: middle, high: ilé, adé; low, high: ìwé, bàbá",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Four old ways of sending news",
+     "alt": "1 akéde, the town crier, beats a gong and calls; 2 onílù, the drummer, beats the talking drum; 3 ìránṣẹ́, the messenger, runs to a village; 4 two women talk in the market, ọjà."
+    }
+   ]
+  },
+  {
+   "id": "p6-yoruba-2-05",
+   "term": 2,
+   "week": 5,
+   "topic": "Ìbánisọ̀rọ̀ Lóde Òní",
+   "subtopic": "Communication today",
+   "minutes": 40,
+   "covers": [
+    "Awon ona ibara-eni-soro ibile ati ode oni"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. name six modern means of communication in Yoruba\n2. compare old and modern ways in a table\n3. begin and end a telephone call politely in Yoruba\n4. state four rules for safety with telephone and internet",
+   "materials": "Two toy telephones made of card, Figure 1 on the board.",
+   "previous_knowledge": "Pupils know the town crier, the drummer and the messenger.",
+   "introduction": "Beat the tin once and call, \"Ẹ gbọ́ o!\" Then hold up the card telephone, make \"Tíríríń!\" and ask, \"Which of the two can my sister in Kánò hear?\" Let pupils explain what has changed and what has stayed the same.",
+   "presentation": "Step 1: The means of today. Write, read and mime:\nfóònù (telephone), rédíò (radio), tẹlifíṣọ̀n (television)\nìwé ìròyìn (newspaper), lẹ́tà (letter), íńtánẹ́ẹ̀tì (internet)\nThe Yoruba name for the telephone is ẹ̀rọ ìbánisọ̀rọ̀, the machine for talking with somebody. Ẹ̀rọ is a machine; pupils know ẹ̀rọ ìránṣọ from last year.\n\nStep 2: Then and now. Draw Figure 1 on the board and compare the pairs:\nAkéde àti rédíò: one speaks, many hear.\nÌránṣẹ́ àti lẹ́tà: a message travels to one person.\nỌ̀rọ̀ ẹnu ní ọjà àti fóònù: two people speak and answer.\nLóde òní, ìròyìn ń yára. (Today news travels fast.) But false news (ìròyìn irọ́) travels fast too! Ask, \"Who has told it? Is it true? Does another good source say so?\"\n\nStep 3: A polite call. Two pupils stand back to back with the card telephones:\nFúnkẹ́: Ẹ káàsán o, mà. Èmi Fúnkẹ́ ni. (Good afternoon, ma. I am Fúnkẹ́.)\nÌyá Ṣadé: Ẹ̀n, Fúnkẹ́, ṣé dáadáa ni? (Yes, Fúnkẹ́, are you well?)\nFúnkẹ́: Dáadáa ni, mà. Ẹ jọ̀ọ́, ṣé Ṣadé wà nílé? (I am well. Please, is Ṣadé at home?)\nÌyá Ṣadé: Rárá, ó lọ sí ọjà. (No, she has gone to the market.)\nFúnkẹ́: Ẹ jọ̀ọ́, ẹ sọ fún un pé mo pè. Ẹ ṣé, mà. Ó dàbọ̀. (Please tell her that I called. Thank you. Goodbye.)\nOrder: greeting, name, reason, thanks, goodbye. Not too loud, not while others sleep, and never with food in the mouth.\n\nStep 4: Safe with telephone and internet. Read each rule and let pupils say why:\n1. Má sọ orúkọ kíkún tàbí àdírẹ́sì rẹ fún àlejò. (Do not tell a stranger your full name or address.)\n2. Má fi àwòrán rẹ ránṣẹ́ sí àlejò. (Do not send a stranger your picture.)\n3. Má lọ pàdé ẹni tí o kò mọ̀. (Do not go to meet somebody whom you do not know.)\n4. Sọ fún òbí rẹ bí ohun kan bá dẹ́rù bà ọ́. (Tell your parents if something frightens you.)\n\nStep 5: Is it all right. Read cases, pupils call \"Ó dára!\" or \"Kò dára!\": Dúpẹ́ calls her grandmother. A stranger asks Kẹ́mi for a picture. A message says: \"Send this to twenty people or something bad will happen.\" (Kò dára! It wants to frighten us. We do not pass it on.)\n\nBoard summary:\nÌbánisọ̀rọ̀ lóde òní (communication today)\nẹ̀rọ ìbánisọ̀rọ̀ (fóònù), rédíò, tẹlifíṣọ̀n\nìwé ìròyìn, lẹ́tà, íńtánẹ́ẹ̀tì\nLórí fóònù: 1. ìkíni 2. orúkọ 3. ìdí 4. ọpẹ́ 5. ó dàbọ̀\n(greeting, name, reason, thanks, goodbye)\nÀàbò (safety):\nMá sọ àdírẹ́sì rẹ fún àlejò.\nMá fi àwòrán rẹ ránṣẹ́ sí àlejò.\nMá lọ pàdé ẹni tí o kò mọ̀.\nSọ fún òbí rẹ. (Tell your parents.)\nìròyìn irọ́: false news\nÌròyìn yìí, ṣé òótọ́ ni? (Is this news true?)",
+   "evaluation": "1. Kí ni ẹ̀rọ ìbánisọ̀rọ̀?\n2. Dárúkọ ọ̀nà ìbánisọ̀rọ̀ òde òní mẹ́ta.\n3. What have the town crier and the radio in common?\n4. What do you say first on the telephone?\n5. Àlejò kan ní kí o fi àwòrán rẹ ránṣẹ́. Kí ni o máa ṣe?\n6. Kí ni ìtumọ̀ \"ìròyìn irọ́\"?\nAnswers:\n1. telephone (fóònù)\n2. Three of: fóònù, rédíò, tẹlifíṣọ̀n, ìwé ìròyìn, lẹ́tà, íńtánẹ́ẹ̀tì\n3. One speaks and many people hear.\n4. The greeting, then your name\n5. N kò ní fi ránṣẹ́, n óò sì sọ fún òbí mi. (I shall not send it, and I shall tell my parents.)\n6. false news",
+   "conclusion": "Everybody closes one hand like a telephone and calls the neighbour. One sentence each way, then \"Ó dàbọ̀!\" and the whole class hangs up at the same moment.",
+   "assignment": "1. Write a telephone talk of six lines. You call an uncle to thank him for a gift.\n2. Make a table with two columns: láyé àtijọ́, lóde òní. Write three pairs.\n3. Teach one safety rule to a younger child.\nAnswers:\n2. For example: akéde, rédíò; ìránṣẹ́, lẹ́tà; ọ̀rọ̀ ẹnu ní ọjà, fóònù",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Then and now: three pairs",
+     "alt": "Three pairs: akéde, the town crier, and rédíò; ìránṣẹ́, the messenger, and lẹ́tà, a letter; ọ̀rọ̀ ẹnu ní ọjà, talk in the market, and fóònù, the telephone."
+    }
+   ],
+   "care": "Read this first: many homes have no telephone or internet; the lesson works with card ones. If a pupil tells of a stranger who asks for pictures or a meeting, praise the child for telling, blame nobody, and inform the head and the parents the same day."
+  },
+  {
+   "id": "p6-yoruba-2-06",
+   "term": 2,
+   "week": 6,
+   "topic": "Kíkọ Lẹ́tà Àìgbagbẹ̀fẹ́",
+   "subtopic": "Writing a formal letter",
+   "minutes": 40,
+   "covers": [
+    "Kiko leta aigbagbefe"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. write the message of a formal letter in three short paragraphs\n2. use polite sentences for a request\n3. put all eight parts in their right places\n4. correct a letter with a checklist",
+   "materials": "Figure 1 on the board, paper, the strips from last term if they are still there.",
+   "previous_knowledge": "Pupils know the eight parts of a formal letter and headings.",
+   "introduction": "Say, \"The sixth class would like to have the sports field on Friday for a match against the fifth. Whom must we ask?\" (the head of the school) \"May we shout it across the yard?\" Pupils say why a letter is better: it can be read again, and it does not forget anything.",
+   "presentation": "Step 1: Warm up. Call the numbers 1 to 8 in mixed order. Pupils name the part and point to its place in the air: right, left, middle, bottom.\n\nStep 2: Read the model. Draw Figure 1 on the board. It was written for this lesson; the names are invented. The message has three short paragraphs:\nAlàgbà,\nÌTỌRỌ PÁPÁ ÌṢERÉ\nÈmi ni olórí ìdárayá kíláàsì kẹfà. (I am the sports leader of Class Six.)\nA ń tọrọ àyè láti lo pápá ìṣeré ní Ọjọ́ Ẹtì, láti agogo méjì dé agogo mẹ́ta. A fẹ́ gbá bọ́ọ̀lù pẹ̀lú kíláàsì karùn-ún. Olùkọ́ wa máa wà pẹ̀lú wa. (We ask for permission to use the sports field on Friday from two to three o'clock. We want to play football with Class Five. Our teacher will be with us.)\nA máa tọ́jú pápá náà dáadáa. A ń retí èsì yín. (We shall take good care of the field. We look forward to your answer.)\n\nStep 3: What each paragraph does. Paragraph one says who writes. Paragraph two says what, when and why. Paragraph three promises something and closes politely. Ask, \"Which information would the head miss if we left out the second paragraph?\"\n\nStep 4: Polite sentences. Pupils choose the better one of each pair and say why:\nẸ fún wa ní pápá! / A ń tọrọ àyè láti lo pápá. (the second: it asks)\nKọ sí wa kíákíá! / A ń retí èsì yín. (the second: it waits politely)\nHow are you? I miss you! / Alàgbà, (the second: this is not a friend)\nTo the head we say ẹ and yín, never o and rẹ.\n\nStep 5: Write. Choose one reason; everybody writes a full letter with eight parts:\nÌTỌRỌ ÌWÉ TUNTUN: books for the class library\nÌTỌRỌ IGI FÚN ỌGBÀ: young trees for the school garden\nThen partners check with eight ticks and a ninth question: Is there anything in it that does not belong there?\n\nBoard summary:\nAlàgbà,\nÌTỌRỌ PÁPÁ ÌṢERÉ\nÈmi ni olórí ìdárayá kíláàsì kẹfà. (who)\nA ń tọrọ àyè láti lo pápá ìṣeré ní Ọjọ́ Ẹtì. (what and when)\nA fẹ́ gbá bọ́ọ̀lù. (why)\nA máa tọ́jú pápá náà dáadáa. (promise)\nA ń retí èsì yín. (polite close)\nÈmi ni tiyín ní tòótọ́,\nìbuwọ́lùwé àti orúkọ ní kíkún\nA ń tọrọ àyè: We ask for permission\nèsì: answer; olórí: leader\nSí ọ̀gá, a ń lo ẹ àti yín. (To a person in charge we use ẹ and yín.)",
+   "evaluation": "1. Ta ni ó kọ lẹ́tà yìí?\n2. Kí ni wọ́n ń tọrọ?\n3. Ọjọ́ wo àti agogo mélòó ni wọ́n fẹ́ lò ó?\n4. Which paragraph says why they want it?\n5. Which sentence closes politely?\n6. Correct for a letter to the head: Mo ń retí èsì rẹ.\nAnswers:\n1. Olórí ìdárayá kíláàsì kẹfà (the sports leader of Class Six)\n2. Pápá ìṣeré (the sports field)\n3. Ọjọ́ Ẹtì, láti agogo méjì dé agogo mẹ́ta (Friday, from two to three)\n4. The second\n5. A ń retí èsì yín.\n6. Mo ń retí èsì yín.",
+   "conclusion": "Choose a letter that is really needed in the school, let the class improve it and hand it in. A letter that is truly sent teaches more than ten exercises.",
+   "assignment": "1. Write a clean copy of your letter with all eight parts.\n2. Write a short answer of the head: yes, with one condition.\n3. Translate: We ask for permission. We look forward to your answer.\nAnswers:\n2. For example: Ẹ lè lo pápá náà. Ẹ gbá a mọ́ lẹ́yìn eré. (You may use the field. Sweep it after the game.)\n3. A ń tọrọ àyè. A ń retí èsì yín.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "The model letter",
+     "alt": "A formal letter with two addresses, the date, Alàgbà, the heading ÌTỌRỌ PÁPÁ ÌṢERÉ, three short paragraphs, Èmi ni tiyín ní tòótọ́, a signature and the full name."
+    }
+   ]
+  },
+  {
+   "id": "p6-yoruba-2-07",
+   "term": 2,
+   "week": 7,
+   "topic": "Àṣìlò Oògùn: Lílo Oògùn Dáadáa",
+   "subtopic": "Drug abuse: using medicine rightly",
+   "minutes": 40,
+   "covers": [
+    "Asìlò oogun"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. explain lílò (use) and àṣìlò (wrong use) of medicine\n2. state five rules for taking medicine\n3. sort cases into right and wrong use\n4. tell what wrong use does to the body",
+   "materials": "Figure 1 on the board, an empty and clean medicine packet or a drawing of one.",
+   "previous_knowledge": "Pupils know words for illness, the body and the clinic.",
+   "introduction": "Hold up a hammer or draw one. \"With this I can build a chair. With this I can also break my finger. Is the hammer good or bad?\" (It depends on how we use it.) Put the empty packet beside it. \"The same is true of this.\"",
+   "presentation": "Step 1: Two words. Oògùn is medicine. Lílò is the use, àṣìlò is the wrong use. Ìlò oògùn dáadáa ń wo àìsàn sàn. (The right use of medicine heals an illness.) Àṣìlò oògùn ń pa ara lára. (Wrong use harms the body.) Àṣì- at the beginning tells us that something went wrong; àṣìṣe is a mistake.\n\nStep 2: What is wrong use. Àṣìlò happens when somebody\ntakes medicine without being ill or without a health worker\ntakes more than was ordered, or stops too early\ntakes medicine that belongs to another person\nuses things that are no medicine at all to change how he feels: smoke, glue, strong drink\nEven good medicine becomes dangerous in this way.\n\nStep 3: Five rules. Draw Figure 1 on the board and read:\n1. Lọ rí dókítà tàbí nọ́ọ̀sì. (Go and see a doctor or nurse.)\n2. Jẹ́ kí àgbàlagbà fún ọ ní oògùn. (Let an adult give you the medicine.)\n3. Lo iye tí wọ́n sọ. (Take the amount that they told you.)\n4. Lò ó ní àkókò rẹ̀. (Take it at its time.)\n5. Má lo oògùn ẹlòmíràn. (Do not take another person's medicine.)\nMedicines stand high up or locked away, so that small children cannot reach them. An expired one (tí àkókò rẹ̀ ti kọjá) goes back to the pharmacy or clinic.\n\nStep 4: What it does. Point to the parts of the body: orí (head) becomes dizzy, ọkàn (heart) beats wrongly, ẹ̀dọ̀ (liver) and kíndìnrín (kidneys) are damaged. Some people can no longer stop; that is an illness called addiction. A person who is addicted needs help, not insults.\n\nStep 5: Right or wrong. Read the cases. Pupils say \"Lílò dáadáa ni\" or \"Àṣìlò ni\" and give the reason:\n1. Nọ́ọ̀sì fún Bọ́lá ní oògùn ibà. Ó lò ó fún ọjọ́ mẹ́ta bí nọ́ọ̀sì ṣe sọ. (right)\n2. Orí ń fọ́ Tádé. Ó mu oògùn ìyá àgbà rẹ̀. (wrong: it belongs to somebody else)\n3. Ara Kẹ́mi yá lẹ́yìn ọjọ́ kan. Ó dá oògùn dúró. (wrong: she stopped too early)\n4. Ayọ̀ rí oògùn ní ilẹ̀. Ó sọ fún olùkọ́. (right: he touched nothing and told an adult)\n\nBoard summary:\noògùn: medicine; lílò: use; àṣìlò: wrong use\nÌlò oògùn dáadáa ń wo àìsàn sàn. (heals)\nÀṣìlò oògùn ń pa ara lára. (harms the body)\n1. Lọ rí dókítà tàbí nọ́ọ̀sì.\n2. Jẹ́ kí àgbàlagbà fún ọ ní oògùn.\n3. Lo iye tí wọ́n sọ.\n4. Lò ó ní àkókò rẹ̀.\n5. Má lo oògùn ẹlòmíràn.\nBí o bá rí oògùn ní ilẹ̀, má fọwọ́ kàn án. Sọ fún àgbàlagbà.\n(If you find medicine on the ground, do not touch it. Tell an adult.)",
+   "evaluation": "1. Kí ni ìtumọ̀ \"àṣìlò oògùn\"?\n2. Ta ni ó yẹ kí ó fún ọmọdé ní oògùn?\n3. Dúpẹ́ takes twice the ordered amount to get well faster. Right or wrong? Why?\n4. Kí ni o máa ṣe bí o bá rí oògùn ní ilẹ̀?\n5. Name two parts of the body that wrong use can damage.\n6. Kí ló dé tí a fi ń gbé oògùn sí ibi gíga?\nAnswers:\n1. wrong use of medicine\n2. Àgbàlagbà (an adult), as a health worker has ordered\n3. Wrong: too much medicine is dangerous.\n4. N kò ní fọwọ́ kàn án. N óò sọ fún àgbàlagbà. (I shall not touch it. I shall tell an adult.)\n5. Two of: head (brain), heart, liver, kidneys\n6. So that small children cannot reach it",
+   "conclusion": "Say the five rules with the fingers of one hand. Then make a fist: \"All five together protect me.\" Pupils say, \"Mo máa tọ́jú ara mi.\" (I shall take care of my body.)",
+   "assignment": "1. Make a small poster with two of the rules in Yoruba.\n2. Look with an adult where medicines are kept at home. Are they out of reach of small children?\n3. Fill in: Má lo oògùn ____. Lo iye tí wọ́n ____.\nAnswers:\n3. ẹlòmíràn; sọ",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Five rules for medicine",
+     "alt": "Five rules with pictures: a nurse with a child; an adult gives a spoon; the right number of spoons; a clock; a bottle crossed out, because we never take the medicine of others."
+    }
+   ],
+   "care": "Read this first: bring no real medicine. Name no drugs and explain no ways of misuse. Pupils may have a sick or addicted relative: ask nobody about home and speak of illness, not of bad people. Whoever has swallowed something wrong goes to a clinic at once, with the packet."
+  },
+  {
+   "id": "p6-yoruba-2-08",
+   "term": 2,
+   "week": 8,
+   "topic": "Àṣìlò Oògùn: Sọ Pé Rárá",
+   "subtopic": "Drug abuse: say no",
+   "minutes": 40,
+   "covers": [
+    "Asìlò oogun"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. say no in Yoruba clearly and without insulting\n2. name four ways out when friends press them\n3. tell whom they can ask for help\n4. act a scene in which somebody refuses",
+   "materials": "Figure 1 on the board, a closed paper bag with an unknown content (empty).",
+   "previous_knowledge": "Pupils know the difference between use and wrong use and the five rules.",
+   "introduction": "Put the closed paper bag on the table and whisper, \"Just try it! Everybody does. Or are you afraid?\" Wait. Ask the class, \"How did that feel? What did my voice want from you?\" Open the bag: it is empty. \"An empty bag and a clever voice. Today we train an answer.\"",
+   "presentation": "Step 1: Why people begin. Collect without naming anybody: they are curious; friends press them; they are sad or bored; they want to look big. Write: \"Ọ̀rẹ́ gidi kì í kó ọ sínú ewu.\" (A real friend does not lead you into danger.)\n\nStep 2: Four ways out. Draw Figure 1 on the board and practise each with voice and body:\n1. Sọ pé rárá. (Say no.) Stand straight, look at the other person, speak calmly: \"Rárá, n kò fẹ́.\"\n2. Sọ ìdí. (Give a reason.) \"Ó máa pa ara mi lára.\" (It will harm my body.)\n3. Sọ ohun mìíràn. (Suggest something else.) \"Jẹ́ kí a lọ gbá bọ́ọ̀lù.\" (Let us go and play football.)\n4. Kúrò níbẹ̀. (Go away from there.) Nobody has to stay and argue.\n\nStep 3: A talk to read. It was written for this lesson:\nJídé: Wá, tọ́ ọ wò! Díẹ̀ péré. (Come, taste it! Only a little.)\nWálé: Kí ni ó wà nínú rẹ̀? (What is in it?)\nJídé: Má béèrè. Ó máa mú kí o lágbára. (Do not ask. It will make you strong.)\nWálé: Rárá, n kò fẹ́. N kò mọ ohun tí ó jẹ́. (No, I do not want it. I do not know what it is.)\nJídé: Ṣé ẹ̀rù ń bà ọ́ ni? (Are you afraid?)\nWálé: Rárá. Mo fẹ́ràn ara mi. Mo ń lọ. (No. I care for myself. I am going.)\nAsk, \"Where does Wálé use the first way, where the second, where the fourth?\"\n\nStep 4: Whom I can tell. Pupils draw one hand and write on each finger a person: màmá tàbí bàbá, olùkọ́, nọ́ọ̀sì, àǹtí tàbí àbúrò bàbá, ìyá àgbà. If the first person does not listen, go to the next one. To tell is not to betray. It can save a friend.\n\nStep 5: Act it. Groups of three invent another scene: something is offered, somebody refuses, somebody helps. What is offered stays a closed empty bag. After each scene the class says which way out it has seen. Then the actor who offered the bag throws it away, so that no one stays the bad person.\n\nBoard summary:\nỌ̀rẹ́ gidi kì í kó ọ sínú ewu.\n(A real friend does not lead you into danger.)\nỌ̀nà mẹ́rin (four ways):\n1. Sọ pé rárá: \"Rárá, n kò fẹ́.\" (No, I do not want it.)\n2. Sọ ìdí: \"Ó máa pa ara mi lára.\" (Give a reason.)\n3. Sọ ohun mìíràn: \"Jẹ́ kí a lọ gbá bọ́ọ̀lù.\" (Suggest something else.)\n4. Kúrò níbẹ̀. (Go away from there.)\nSọ fún àgbàlagbà tí o gbẹ́kẹ̀ lé. (Tell an adult whom you trust.)\newu: danger; ìdí: reason; gbẹ́kẹ̀ lé: to trust",
+   "evaluation": "1. What does \"Rárá, n kò fẹ́\" mean?\n2. Dárúkọ ọ̀nà méjì láti kọ̀. (two ways of refusing)\n3. Kí ni Wálé sọ nígbà tí Jídé ní \"Ṣé ẹ̀rù ń bà ọ́ ni\"?\n4. Ta ni o lè sọ fún? Dárúkọ ènìyàn méjì.\n5. What does a real friend not do?\n6. Say in Yoruba: Let us go and play football.\nAnswers:\n1. No, I do not want it.\n2. Two of: say no, give a reason, suggest something else, go away\n3. Rárá. Mo fẹ́ràn ara mi. Mo ń lọ.\n4. Two adults whom the pupil trusts, for example màmá and olùkọ́\n5. Lead you into danger (kó ọ sínú ewu)\n6. Jẹ́ kí a lọ gbá bọ́ọ̀lù.",
+   "conclusion": "Say in your most tempting voice, \"Díẹ̀ péré ...!\" The class stands up straight and answers with one calm voice, \"Rárá, n kò fẹ́.\" Three times, each time calmer and clearer.",
+   "assignment": "1. Write a talk of six lines in which somebody refuses in a friendly but firm way.\n2. Finish your hand with the five persons and keep it.\n3. Match: ewu, ìdí, ọ̀rẹ́ with friend, danger, reason.\nAnswers:\n3. ewu: danger; ìdí: reason; ọ̀rẹ́: friend",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Four ways out",
+     "alt": "1 a girl says Rárá and holds up her hand before a boy who offers a closed bag; 2 she gives a reason, a bubble with a heart; 3 she points to a ball; 4 she walks away."
+    }
+   ],
+   "care": "Read this first: use only an empty bag, name no drugs. Do not ask who has tried something or who drinks at home. If a pupil tells you something, listen calmly, do not punish or spread it, and bring in the head or counsellor the same day."
+  },
+  {
+   "id": "p6-yoruba-2-09",
+   "term": 2,
+   "week": 9,
+   "topic": "Eré Onítàn: Aago Tí Ó Yára",
+   "subtopic": "Reading a play: The Fast Clock",
+   "minutes": 40,
+   "covers": [
+    "Kika iwe ere onitan kekere"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. read a play with several parts and stage directions\n2. explain what goes wrong in it and why it is funny\n3. tell how each person feels at the end\n4. read their part so that the listeners understand it",
+   "materials": "The play on the board or on paper, a paper clock, Figure 1 on the board.",
+   "previous_knowledge": "Pupils have read and written short plays and can tell the time in Yoruba.",
+   "introduction": "Set the paper clock to seven. Rush in, out of breath: \"We are late! We are late!\" Then ask, \"And what if the clock is wrong?\" Let pupils say what they would do if they stood before a locked school gate in the dark.",
+   "presentation": "Step 1: Before we read. The play is called Aago Tí Ó Yára. Aago is a clock, ó yára means it is fast. It was written for this class. Persons: Màmá, Bàbá, Dèjì, Ṣadé, ọdẹ (the night guard of the school). Words: jí (to wake up), pẹ́ (to be late), ṣókùnkùn (dark), géètì (gate).\n\nStep 2: The play. Read it to the class, then with five readers:\nÌran kìíní: ní ilé\n(Màmá ń sáré. Aago wà lórí tábìlì.) (Mother is running. A clock stands on the table.)\nMàmá: Ẹ jí! Ẹ jí! Agogo méje ti lù! (Wake up! It has struck seven!)\nDèjì: Áà! A ti pẹ́! Bàtà mi dà? (Oh! We are late! Where are my shoes?)\nṢadé: Màmá, ìta ṣì ṣókùnkùn. (Mother, it is still dark outside.)\nMàmá: Òjò ni ó fẹ́ rọ̀. Ẹ sáré! (It is going to rain. Run!)\n(Dèjì wọ bàtà Ṣadé. Wọ́n sáré jáde.) (Dèjì puts on Ṣadé's shoes. They run out.)\nÌran kejì: ní iwájú géètì ilé-ìwé\nDèjì: Kò sí ẹnì kankan níbí! (There is nobody here!)\nỌdẹ: Ta nìyẹn? Kí ni ẹ ń wá ní agogo márùn-ún? (Who is that? What are you looking for at five o'clock?)\nDèjì àti Ṣadé: Agogo márùn-ún?\nBàbá: (ó sáré dé) Ẹ padà wá sílé! Ọmọ ìkókó ti fi aago ṣeré! (He comes running. Come back home! The baby has played with the clock!)\nṢadé: Mo sọ fún yín! Ìta ṣì ṣókùnkùn. (I told you! It is still dark outside.)\n(Gbogbo wọn rẹ́rìn-ín.) (They all laugh.)\n\nStep 3: Look at the clocks. Draw Figure 1 on the board. What did the clock at home show? (Agogo méje.) What time was it really? (Agogo márùn-ún.) By how many hours was it fast? 7 − 5 = 2, wákàtí méjì.\n\nStep 4: Under the words. Ask, \"Who noticed the truth first?\" (Ṣadé) \"How?\" (She looked out.) \"Why did Màmá not listen?\" (She was in a hurry and was worried.) \"What is funny?\" (the shoes, the empty school) Everybody finds one sentence that must be read fast and one that must be read slowly.\n\nStep 5: Reading parts. Groups of five share the parts. Rules: read the brackets silently and do what they say; do not laugh before the listeners do; look up at the end of the sentence. Two groups perform.\n\nBoard summary:\nEré: Aago Tí Ó Yára (The Fast Clock)\nÀwọn òṣèré: Màmá, Bàbá, Dèjì, Ṣadé, ọdẹ\njí: to wake up; pẹ́: to be late; ṣókùnkùn: dark\ngéètì: gate; ọdẹ: guard, also hunter\nÌran kìíní: ní ilé. Aago fi agogo méje hàn. (The clock showed seven.)\nÌran kejì: ní géètì ilé-ìwé. Agogo márùn-ún ni! (It is five o'clock!)\n7 − 5 = 2: Aago náà fi wákàtí méjì yára. (two hours fast)\nṢadé wo ìta. (Ṣadé looked outside.)\nẸ̀kọ́: Gbọ́ ọ̀rọ̀ ọmọdé pẹ̀lú. (Listen to the word of a child too.)",
+   "evaluation": "1. Agogo mélòó ni aago fi hàn ní ilé?\n2. Agogo mélòó ni ó jẹ́ ní tòótọ́?\n3. Bàtà ta ni Dèjì wọ̀?\n4. How did Ṣadé know that something was wrong?\n5. Kí ló dé tí aago náà yára?\n6. What does the actor do with words in brackets?\nAnswers:\n1. Agogo méje (seven)\n2. Agogo márùn-ún (five)\n3. Bàtà Ṣadé\n4. It was still dark outside.\n5. The baby had played with it. (Ọmọ ìkókó ti fi aago ṣeré.)\n6. He or she does not read them aloud but does what they say.",
+   "conclusion": "Set the paper clock right. Ask, \"What would the third scene be? Breakfast? Sleep? Repairing the clock?\" Three quick ideas; next term we shall act the whole play.",
+   "assignment": "1. Write a third scene of five or six lines: the family is at home again.\n2. Learn your part by heart.\n3. Write what time it is: 5 o'clock, 7 o'clock, 10 o'clock.\nAnswers:\n3. Agogo márùn-ún, agogo méje, agogo mẹ́wàá",
+   "figures": [
+    {
+     "n": 1,
+     "title": "The two clocks of the play",
+     "alt": "Left scene one at home: the clock shows seven, Màmá calls and Dèjì hurries. Right scene two at the locked school gate: it is dark, the stars shine and the real time is five."
+    }
+   ],
+   "care": "Read this first: the play is a joke. Say plainly that children do not walk alone in the dark; they wait for an adult and look at the time again. Mock no pupil who often comes late: some have a long way or work at home first."
+  },
+  {
+   "id": "p6-yoruba-2-10",
+   "term": 2,
+   "week": 10,
+   "topic": "Àròkọ Aláríyànjiyàn: Ìdí Rẹ̀ àti Ìdí Òdì",
+   "subtopic": "The argument essay: reasons for and against",
+   "minutes": 40,
+   "covers": [
+    "Itesiwaju ninu aroko: Alariyanjiyan"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. explain what an argument essay is\n2. collect reasons for and against a question\n3. tell a reason from a mere feeling\n4. disagree politely in Yoruba",
+   "materials": "Two signs, Mo gbà and N kò gbà, for two sides of the room; Figure 1 on the board.",
+   "previous_knowledge": "Pupils can write narrative and descriptive texts and use nítorí and ṣùgbọ́n.",
+   "introduction": "Say, \"From tomorrow there is no homework any more!\" Wait for the noise. \"Some of you are happy, some look doubtful. Good. Go to the side of the room where you belong: Mo gbà, I agree. N kò gbà, I do not agree.\"",
+   "presentation": "Step 1: What it is. \"Àròkọ aláríyànjiyàn ń sọ èrò wa àti ìdí rẹ̀.\" (An argument essay tells our opinion and the reason for it.) Èrò is an opinion. Ìdí is a reason. The aim is not to shout louder but to think better.\n\nStep 2: The question. Write: \"Ṣé ó yẹ kí a máa ní iṣẹ́ àṣetiléwá lójoojúmọ́?\" (Should we have homework every day?) Iṣẹ́ àṣetiléwá is the work that one does at home and brings back.\n\nStep 3: Collect reasons. The two sides of the room talk among themselves and send their best reasons. Draw Figure 1 on the board, a pair of scales, and hang them in:\nMo gbà:\nÓ ń ràn wá lọ́wọ́ láti rántí ẹ̀kọ́. (It helps us to remember the lesson.)\nÀwọn òbí ń rí ohun tí a ń kọ́. (Parents see what we learn.)\nN kò gbà:\nÀwọn ọmọ kan ń ran òbí wọn lọ́wọ́ ní ìrọ̀lẹ́. (Some children help their parents in the evening.)\nỌmọdé nílò eré àti oorun. (Children need play and sleep.)\nEverybody may change sides when a reason convinces him or her. That is not a defeat, it is thinking.\n\nStep 4: Reason or feeling. Read each sentence. Pupils call \"Ìdí!\" or \"Kì í ṣe ìdí!\":\n\"Because I just do not like it.\" (no reason, a feeling)\n\"Because we forget half of it by the next day.\" (a reason)\n\"Because all clever people say so.\" (no reason; who says it, and why?)\n\"Because lamps are weak and it is bad to read in the dark.\" (a reason)\n\nStep 5: Disagree politely. Practise in pairs with the four sentences:\nMo gbà pẹ̀lú rẹ. (I agree with you.)\nN kò gbà, nítorí ... (I do not agree, because ...)\nÒótọ́ ni, ṣùgbọ́n ... (That is true, but ...)\nKí ni ìdí rẹ? (What is your reason?)\nOne speaks for a minute, the other must first repeat the reason before giving an answer. To elders we say pẹ̀lú yín. Nobody attacks the person, only the reason.\n\nBoard summary:\nÀròkọ aláríyànjiyàn ń sọ èrò wa àti ìdí rẹ̀.\n(It tells our opinion and the reason.)\nèrò: opinion; ìdí: reason\nÌbéèrè: Ṣé ó yẹ kí a máa ní iṣẹ́ àṣetiléwá lójoojúmọ́?\nMo gbà: Ó ń ràn wá lọ́wọ́ láti rántí ẹ̀kọ́.\nN kò gbà: Ọmọdé nílò eré àti oorun.\nMo gbà pẹ̀lú rẹ. (I agree with you.)\nÒótọ́ ni, ṣùgbọ́n ... (That is true, but ...)\nKí ni ìdí rẹ? (What is your reason?)\nMá bú ẹnikẹ́ni. (Insult nobody.)",
+   "evaluation": "1. Kí ni àròkọ aláríyànjiyàn ń sọ?\n2. Kí ni ìtumọ̀ \"ìdí\"?\n3. Give one reason for homework every day.\n4. Give one reason against it.\n5. Say in Yoruba: I do not agree, because ...\n6. Is this a reason? \"Because it is boring.\"\nAnswers:\n1. Our opinion and the reason for it\n2. reason\n3. For example: Ó ń ràn wá lọ́wọ́ láti rántí ẹ̀kọ́.\n4. For example: Ọmọdé nílò eré àti oorun.\n5. N kò gbà, nítorí ...\n6. No, it is a feeling.",
+   "conclusion": "Ask the question of the beginning again. Pupils walk to their side once more. Who stands in another place than before? Let one of them tell which reason has moved him or her.",
+   "assignment": "1. Write two reasons for and two against: \"Ṣé ó dára láti máa wo tẹlifíṣọ̀n lójoojúmọ́?\" (Is it good to watch television every day?)\n2. Ask two adults for their opinion on homework and write their reasons.\n3. Finish: Òótọ́ ni, ṣùgbọ́n ____.\nAnswers:\n1. For example, for: A ń gbọ́ ìròyìn. A ń kọ́ ohun tuntun. Against: Ó ń gba àkókò. Kò dára fún ojú bí a bá wò ó pẹ́.\n3. For example: Òótọ́ ni, ṣùgbọ́n a nílò àkókò láti ṣeré.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Two pans full of reasons",
+     "alt": "A pair of scales with the question of homework every day. On the left pan two reasons for it, Mo gbà; on the right pan two reasons against it, N kò gbà. The scales are level."
+    }
+   ]
+  },
+  {
+   "id": "p6-yoruba-3-01",
+   "term": 3,
+   "week": 1,
+   "topic": "Ìmọ̀ọ́ṣe Láti Ṣe Àṣeyọrí: Ètò fún Ọjọ́",
+   "subtopic": "Skills for success: a plan for the day",
+   "minutes": 40,
+   "covers": [
+    "Imoose lati se àseyorí"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. name four habits that help people to succeed\n2. make a plan for an afternoon with times in Yoruba\n3. put tasks in order: first what is important\n4. say what they do when the plan fails",
+   "materials": "Figure 1 on the board, a jar or cup with a few big stones and some sand.",
+   "previous_knowledge": "Pupils can tell the time in Yoruba and know the words for work at home.",
+   "introduction": "Fill the jar with sand and then try to put in the big stones. They do not fit. Empty it, put the stones in first and pour the sand over them. Everything fits! Ask, \"What are the big stones in your afternoon? What is the sand?\"",
+   "presentation": "Step 1: What success is. \"Àṣeyọrí ni pé kí ènìyàn ṣe ohun tí ó fẹ́ ṣe dáadáa.\" (Success means that a person does well what he or she wants to do.) It does not mean being richer than others. A good friend, a finished basket and a clean yard are successes too. Ìmọ̀ọ́ṣe is the skill, the know-how.\n\nStep 2: Four good habits. Write, read and act:\n1. Ṣe ètò. (Make a plan.)\n2. Bẹ̀rẹ̀ ní àkókò. (Begin in time.)\n3. Tẹ́tí sílẹ̀. (Listen well.)\n4. Parí ohun tí o bẹ̀rẹ̀. (Finish what you have begun.)\nPupils show with one to four fingers which habit is hardest for them. Nobody comments on others.\n\nStep 3: Read a plan. Draw Figure 1 on the board. It is the afternoon of Tósìn:\nAgogo méjì: oúnjẹ ọ̀sán (lunch)\nAgogo mẹ́ta: iṣẹ́ ilé (work in the house)\nAgogo mẹ́rin: iṣẹ́ àṣetiléwá (homework)\nAgogo márùn-ún: eré (play)\nAgogo méje: oúnjẹ alẹ́ (supper)\nAgogo mẹ́sàn-án: oorun (sleep)\nAsk: Agogo mélòó ni Tósìn ń ṣe iṣẹ́ àṣetiléwá? Kí ni ó ń ṣe ní agogo márùn-ún? Why does the homework stand before the play, while it is still light?\n\nStep 4: Important first. Give five tasks: fetch water, watch a film, learn for the test of tomorrow, play, feed the goat. Which are big stones (ohun pàtàkì)? Pairs put them in order and give a reason with nítorí. More than one order can be right.\n\nStep 5: My own plan. Each pupil writes a plan for today's afternoon with at least five times. Leave a gap: something always comes in between. If the plan fails, we do not give up; we ask \"What was too much?\" and change it. Teach the sentence: \"Mo máa gbìyànjú lẹ́ẹ̀kan sí i.\" (I shall try once more.)\n\nBoard summary:\nàṣeyọrí: success; ìmọ̀ọ́ṣe: skill; ètò: plan\n1. Ṣe ètò. (Make a plan.)\n2. Bẹ̀rẹ̀ ní àkókò. (Begin in time.)\n3. Tẹ́tí sílẹ̀. (Listen well.)\n4. Parí ohun tí o bẹ̀rẹ̀. (Finish what you began.)\nÈtò Tósìn:\n2: oúnjẹ ọ̀sán; 3: iṣẹ́ ilé; 4: iṣẹ́ àṣetiléwá\n5: eré; 7: oúnjẹ alẹ́; 9: oorun\nOhun pàtàkì ni àkọ́kọ́. (Important things first.)\nMo máa gbìyànjú lẹ́ẹ̀kan sí i. (I shall try once more.)",
+   "evaluation": "1. Kí ni ìtumọ̀ \"àṣeyọrí\"?\n2. Dárúkọ ìwà rere méjì tí ó ń ran ènìyàn lọ́wọ́ láti ṣe àṣeyọrí.\n3. Agogo mélòó ni Tósìn ń jẹ oúnjẹ alẹ́?\n4. Kí ni Tósìn ń ṣe ní agogo mẹ́rin?\n5. What do the big stones in the jar stand for?\n6. What can we do when a plan fails?\nAnswers:\n1. success\n2. Two of: Ṣe ètò. Bẹ̀rẹ̀ ní àkókò. Tẹ́tí sílẹ̀. Parí ohun tí o bẹ̀rẹ̀.\n3. Agogo méje\n4. Iṣẹ́ àṣetiléwá (homework)\n5. The important things\n6. Find out what was too much, change the plan and try once more",
+   "conclusion": "Each pupil puts one finger on the biggest stone in his or her plan and tells it to the neighbour. Tomorrow the neighbour asks, \"Ṣé o parí rẹ̀?\" (Did you finish it?)",
+   "assignment": "1. Try your plan today. Put a tick beside everything that worked.\n2. Write a plan for Saturday morning with four times.\n3. Translate: Begin in time. Finish what you have begun.\nAnswers:\n3. Bẹ̀rẹ̀ ní àkókò. Parí ohun tí o bẹ̀rẹ̀.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "The afternoon of Tósìn",
+     "alt": "Six fields with clocks: 2 lunch, 3 work in the house, 4 homework, 5 play, 7 supper, 9 sleep. The two evening fields are dark blue-grey."
+    }
+   ],
+   "care": "Read this first: some pupils must work or trade after school and cannot choose their hours. Do not blame them; plan with the time that they really have. If a child has no time at all to learn, eat or sleep, speak quietly with the head."
+  },
+  {
+   "id": "p6-yoruba-3-02",
+   "term": 3,
+   "week": 2,
+   "topic": "Ìmọ̀ọ́ṣe Láti Ṣe Àṣeyọrí: Díẹ̀díẹ̀",
+   "subtopic": "Skills for success: step by step",
+   "minutes": 40,
+   "covers": [
+    "Imoose lati se àseyorí"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. say an aim in one clear Yoruba sentence\n2. divide an aim into five small steps\n3. explain what we can learn from a mistake\n4. encourage another person in Yoruba",
+   "materials": "Figure 1 on the board, a sheet of paper for each pupil to fold.",
+   "previous_knowledge": "Pupils know the four habits and can make a plan for a day.",
+   "introduction": "Ask a strong pupil to jump from the floor onto the teacher's table. Stop him at once: \"Too high, and too dangerous!\" Then ask, \"And how do we get up to the next floor of a house every day without jumping?\" (by the stairs, step by step)",
+   "presentation": "Step 1: A clear aim. Ibi tí mo ń lọ is the place to which I am going. An aim is like this. Compare:\nMo fẹ́ dára sí i. (I want to be better.) At what? When? We cannot see it.\nMo fẹ́ ka ìwé kan parí ní oṣù yìí. (I want to finish reading a book this month.) This can be checked.\nPupils whisper such an aim to a partner.\n\nStep 2: The stairs. Draw Figure 1 on the board. Àìná wants to read a poem before the whole school. She is very shy. She builds five steps:\n1. Mo ka ewì náà ní ohùn kẹ́lẹ́. (I read the poem in a soft voice.)\n2. Mo kà á fún ọ̀rẹ́ mi. (I read it to my friend.)\n3. Mo kà á fún ẹbí mi. (I read it to my family.)\n4. Mo kà á ní kíláàsì. (I read it in class.)\n5. Mo kà á níwájú gbogbo ilé-ìwé. (I read it before the whole school.)\nAsk, \"Which step would frighten you most? Which one could she do today?\"\n\nStep 3: She slips. In class Àìná forgot two lines. She sat down and wanted to stop. What would you say to her? Collect, then write:\nMá bẹ̀rù. (Do not be afraid.)\nTún gbìyànjú. (Try again.)\nO ṣe dáadáa. (You did well.)\nA mistake shows us where we must practise. Àìná wrote the first word of every line on her hand card. The next day she knew the whole poem.\n\nStep 4: Ask for help. Clever people ask. Practise: \"Ẹ jọ̀ọ́, ẹ ràn mí lọ́wọ́.\" (Please help me; to an adult.) \"Jọ̀ọ́, ràn mí lọ́wọ́.\" (to a friend) \"Kò yé mi.\" (I did not understand.) These three sentences are no shame.\n\nStep 5: My stairs. Pupils fold a sheet of paper into five strips like stairs. On the top step they write their aim, below it the small steps in simple Yoruba or English. Under the lowest one they write the day on which they begin: Mo máa bẹ̀rẹ̀ ní ____. Whoever wishes shows the stairs to the neighbour, who answers with one of the sentences of Step 3.\n\nBoard summary:\nDíẹ̀díẹ̀ ni a ń gun àkàsọ̀. (Step by step we climb the stairs.)\nMo fẹ́ ka ìwé kan parí ní oṣù yìí. (a clear aim)\nÀkàsọ̀ Àìná:\n1. ní ohùn kẹ́lẹ́ (in a soft voice)\n2. fún ọ̀rẹ́ mi\n3. fún ẹbí mi\n4. ní kíláàsì\n5. níwájú gbogbo ilé-ìwé (before the whole school)\nMá bẹ̀rù. Tún gbìyànjú. O ṣe dáadáa.\nẸ jọ̀ọ́, ẹ ràn mí lọ́wọ́. (Please help me.)\nKò yé mi. (I did not understand.)",
+   "evaluation": "1. Kí ni Àìná fẹ́ ṣe?\n2. Àkàsọ̀ mélòó ni ó wà?\n3. Ta ni ó kọ́kọ́ kà á fún?\n4. What did Àìná do after she had forgotten two lines?\n5. How do you ask an adult for help?\n6. Clear or not clear: \"I want to write my name with all marks by Friday\"?\nAnswers:\n1. Ó fẹ́ ka ewì níwájú gbogbo ilé-ìwé. (She wants to read a poem before the whole school.)\n2. Márùn-ún (five)\n3. Ọ̀rẹ́ rẹ̀ (her friend)\n4. She wrote the first word of every line on a card and tried again.\n5. Ẹ jọ̀ọ́, ẹ ràn mí lọ́wọ́.\n6. Clear: we can check it.",
+   "conclusion": "All stand up and climb five steps on the spot while they count: ọ̀kan, méjì, mẹ́ta, mẹ́rin, márùn-ún. At the top they call, \"Mo ti dé!\" (I have arrived!)",
+   "assignment": "1. Do the first step of your stairs today and tell somebody at home.\n2. Write five small steps for this aim: I want to learn to cook rice (with an adult).\n3. Whom could you encourage tomorrow? Write the Yoruba sentence.\nAnswers:\n2. For example: watch an adult; wash the rice; measure the water; cook together; cook while the adult looks on\n3. For example: Tún gbìyànjú. O ṣe dáadáa.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "The stairs of Àìná",
+     "alt": "Stairs with five steps: 1 softly, 2 to my friend, 3 to my family, 4 in class, 5 before the whole school. The girl stands on the first step with a sheet and, at the end, on the fifth step with raised arms."
+    }
+   ]
+  },
+  {
+   "id": "p6-yoruba-3-03",
+   "term": 3,
+   "week": 3,
+   "topic": "Òǹkà Dé 500: Ìkórè Ọsàn",
+   "subtopic": "Numbers to 500 in use: the orange harvest",
+   "minutes": 40,
+   "covers": [
+    "Onka oodunrun de eedegbeta (300 - 500)"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. read a picture graph with a key\n2. say the results in Yoruba number words to 500\n3. work out sums and differences and answer in Yoruba\n4. invent a number question for others",
+   "materials": "Figure 1 on the board, number cards, a handful of seeds.",
+   "previous_knowledge": "Pupils can read and write the numbers to 500.",
+   "introduction": "Put five seeds on the table. \"Each seed is one hundred oranges. How many oranges lie here?\" (ẹ̀ẹ́dẹ́gbẹ̀ta) Break a seed in two or cover half of it. \"And now?\" (irinwó ó lé àádọ́ta) \"In this way a farmer can draw a whole harvest on a small piece of paper.\"",
+   "presentation": "Step 1: The key. Draw Figure 1 on the board. It shows the ìkórè, the harvest, of one farm in four weeks (ọ̀sẹ̀ mẹ́rin). One basket stands for 100 oranges, half a basket for 50. Without this key the picture has no meaning.\n\nStep 2: Read the rows. Count baskets, write the figure, say the word:\nỌ̀sẹ̀ kìíní: 2 baskets and a half, 250: igba ó lé àádọ́ta\nỌ̀sẹ̀ kejì: 3 baskets and a half, 350: ọ̀ọ́dúnrún ó lé àádọ́ta\nỌ̀sẹ̀ kẹta: 4 baskets and a half, 450: irinwó ó lé àádọ́ta\nỌ̀sẹ̀ kẹrin: 3 baskets, 300: ọ̀ọ́dúnrún\n\nStep 3: Compare. Ask in Yoruba, pupils answer in full sentences:\nỌ̀sẹ̀ wo ni ọsàn pọ̀ jù? (Ọ̀sẹ̀ kẹta.)\nỌ̀sẹ̀ wo ni ọsàn kéré jù? (Ọ̀sẹ̀ kìíní.)\nHow many more in week three than in week one? 450 − 250 = 200, igba.\nHow many are missing in week three to 500? 500 − 450 = 50, àádọ́ta.\n\nStep 4: The farmer sells. He sells 120 oranges from the harvest of week two and gives 30 to his neighbours. How many are left? Work step by step:\n350 − 120 = 230, igba ó lé ọgbọ̀n\n230 − 30 = 200, igba\nNow week four: 300 oranges and 145 from another farm. 300 + 145 = 445. Say it in parts: 400 and 45, márùndínláàádọ́ta. So: irinwó ó lé márùndínláàádọ́ta.\n\nStep 5: Your question. Pairs invent one question to Figure 1 and write it in Yoruba with \"mélòó\" (how many) or \"wo ni\" (which is). They exchange the questions and answer them. Read three good ones aloud. A question is good if the answer can be found in the picture.\n\nBoard summary:\nÌkórè ọsàn (the orange harvest)\nApẹ̀rẹ̀ kan = 100. Ìdajì apẹ̀rẹ̀ = 50.\n(One basket = 100. Half a basket = 50.)\nỌ̀sẹ̀ kìíní: 250, igba ó lé àádọ́ta\nỌ̀sẹ̀ kejì: 350, ọ̀ọ́dúnrún ó lé àádọ́ta\nỌ̀sẹ̀ kẹta: 450, irinwó ó lé àádọ́ta\nỌ̀sẹ̀ kẹrin: 300, ọ̀ọ́dúnrún\n450 − 250 = 200: igba\n300 + 145 = 445: irinwó ó lé márùndínláàádọ́ta\npọ̀ jù: the most; kéré jù: the least; ìdajì: half",
+   "evaluation": "1. Ọsàn mélòó ni àgbẹ̀ kó ní ọ̀sẹ̀ kejì?\n2. What does half a basket stand for?\n3. Ọ̀sẹ̀ wo ni ó ní ọ̀ọ́dúnrún ọsàn?\n4. Calculate and write in words: 260 + 150.\n5. How many baskets would we draw for 500 oranges?\n6. Kọ nọ́ńbà yìí: irinwó ó lé márùndínláàádọ́rùn-ún.\nAnswers:\n1. 350: ọ̀ọ́dúnrún ó lé àádọ́ta\n2. 50 oranges (àádọ́ta)\n3. Ọ̀sẹ̀ kẹrin (week four)\n4. 410: irinwó ó lé mẹ́wàá\n5. Five (márùn-ún)\n6. 485",
+   "conclusion": "Lay seeds on the table, whole and broken ones. The class calls the number of oranges in Yoruba, first slowly, then as fast as you can lay them.",
+   "assignment": "1. Draw a picture graph with a key of 100: mangoes 200, oranges 450, coconuts 150.\n2. Write in words: 175 + 225; 500 − 60.\n3. Write two questions with mélòó for your graph.\nAnswers:\n1. 2 pictures; 4 and a half; 1 and a half\n2. 400: irinwó; 440: irinwó ó lé ogójì\n3. For example: Ọsàn mélòó ni ó wà?",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Oranges in four weeks",
+     "alt": "A picture graph. One basket is 100, half a basket is 50. Week 1: two and a half baskets; week 2: three and a half; week 3: four and a half; week 4: three."
+    }
+   ]
+  },
+  {
+   "id": "p6-yoruba-3-04",
+   "term": 3,
+   "week": 4,
+   "topic": "Àkàyé: Ìdíje Ńlá",
+   "subtopic": "Reading comprehension: The Great Contest",
+   "minutes": 40,
+   "covers": [
+    "Akaye"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. read a story of several paragraphs without help\n2. answer questions whose answer stands between the lines\n3. find the meaning of a word from the sentence around it\n4. tell the main idea of the story in one sentence",
+   "materials": "The text on the board or on paper, Figure 1 on the board.",
+   "previous_knowledge": "Pupils can read an explaining text and mark facts; they know words for school life.",
+   "introduction": "Write one word on the board: ife (cup). Ask, \"Why would a person be happy without having won the cup?\" Collect two or three thoughts. \"Mọ́remí knows the answer. We shall ask her story.\"",
+   "presentation": "Step 1: Read on your own. Pupils read silently. Whoever meets an unknown word puts a small dot under it and reads on. The story was written for this class.\nIlé-ìwé wa ń ṣe ìdíje òǹkà. Mọ́remí àti Akin ni aṣojú kíláàsì kẹfà. Wọ́n ń kọ́ òǹkà papọ̀ lójoojúmọ́ fún ọ̀sẹ̀ méjì.\n(Our school is holding a number contest. Mọ́remí and Akin represent Class Six. They practise numbers together every day for two weeks.)\nNí ọjọ́ ìdíje, ọkàn Mọ́remí ń lù kìkì. Ìbéèrè tí ó kẹ́yìn dé: \"Kí ni irinwó dín ogún?\" Mọ́remí mọ̀ ọ́n, ṣùgbọ́n ó rí Akin. Akin ti gbé ọwọ́ sókè. Kò tíì dáhùn ìbéèrè kankan ní ọjọ́ náà. Mọ́remí rẹ́rìn-ín sí i, ó sì dákẹ́.\n(On the day of the contest Mọ́remí's heart was beating hard. The last question came: \"What is four hundred less twenty?\" Mọ́remí knew it, but she saw Akin. Akin had raised his hand. He had not yet answered any question that day. Mọ́remí smiled at him and kept quiet.)\nAkin dáhùn pé, \"ọ̀ọ́dúnrún ó lé ọgọ́rin!\" Òótọ́ ni. Gbogbo kíláàsì pàtẹ́wọ́. Kíláàsì kẹfà gba ipò kejì. Kíláàsì karùn-ún gba ife. Akin sọ fún Mọ́remí pé, \"O ṣé.\" Mọ́remí ní, \"Ọ̀rẹ́ mi, àwa méjèèjì ni ó borí.\"\n(Akin answered, \"380!\" It was right. The whole class clapped. Class Six took second place. Class Five won the cup. Akin said to Mọ́remí, \"Thank you.\" Mọ́remí said, \"My friend, we two have won.\")\n\nStep 2: The dots. Hear the unknown words. Do not translate at once. Let pupils read the sentence before and after and guess: aṣojú (representative), kẹ́yìn (to be last), dákẹ́ (to keep quiet), ipò (place), borí (to win).\n\nStep 3: Facts and check. Draw Figure 1 on the board. Ask: Ọ̀sẹ̀ mélòó ni wọ́n fi kọ́ òǹkà? Ipò wo ni kíláàsì kẹfà gbà? Check the number: 400 − 20 = 380.\n\nStep 4: Between the lines. Some answers do not stand there word by word:\nWhy did Mọ́remí keep quiet? (She wanted Akin to have his chance.)\nWhy did Akin say thank you? (He had noticed it.)\nWhat does she mean by \"we two have won\"? (Friendship and a brave answer are worth more to her than the cup.)\nPupils show the words that led them to the answer.\n\nStep 5: The main idea. Each group writes one sentence that fits the whole story, not only a part. Too narrow: \"Class Five won the cup.\" Too wide: \"Friends are good.\" Fitting, for example: \"Mọ́remí gives her friend the chance to answer, and both are happy.\"\n\nBoard summary:\nÌdíje Ńlá (The Great Contest)\nÀwọn ènìyàn: Mọ́remí àti Akin\nìdíje: contest; aṣojú: representative\nipò kejì: second place; ife: cup; borí: to win\nÌbéèrè tí ó kẹ́yìn: irinwó dín ogún\n400 − 20 = 380: ọ̀ọ́dúnrún ó lé ọgọ́rin\nMọ́remí mọ ìdáhùn, ṣùgbọ́n ó dákẹ́. (She knew the answer but kept quiet.)\n\"Àwa méjèèjì ni ó borí.\" (We two have won.)\nKókó ìtàn (main idea): Ọ̀rẹ́ rere ń ronú nípa ọ̀rẹ́ rẹ̀.\n(A good friend thinks of the friend.)",
+   "evaluation": "1. Àwọn wo ni aṣojú kíláàsì kẹfà?\n2. Kí ni ìbéèrè tí ó kẹ́yìn?\n3. Ta ni ó dáhùn?\n4. Kíláàsì wo ni ó gba ife?\n5. How do we know that Mọ́remí knew the answer?\n6. What does \"dákẹ́\" mean?\nAnswers:\n1. Mọ́remí àti Akin\n2. \"Kí ni irinwó dín ogún?\" (What is 400 less 20?)\n3. Akin\n4. Kíláàsì karùn-ún (Class Five)\n5. The text says: Mọ́remí mọ̀ ọ́n.\n6. to keep quiet",
+   "conclusion": "Ask the question of the beginning once more: \"Why can a person be happy without the cup?\" Each pupil thinks of a moment in which somebody gave him or her a chance.",
+   "assignment": "1. Write what Akin tells his mother in the evening, four sentences.\n2. Write three questions about the story, one of them between the lines.\n3. Use in a sentence: ipò, dákẹ́.\nAnswers:\n1. For example: Màmá, a gba ipò kejì! Mo dáhùn ìbéèrè tí ó kẹ́yìn. Mọ́remí ràn mí lọ́wọ́. Inú mi dùn.\n3. For example: Mo gba ipò kẹta. Ọmọ náà dákẹ́.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "The last question",
+     "alt": "Two tables. On the left Class Six: Mọ́remí smiles and Akin has raised his hand. On the right two pupils of Class Five. On the board stands 400 − 20 = ?. In the middle the cup, ife."
+    }
+   ]
+  },
+  {
+   "id": "p6-yoruba-3-05",
+   "term": 3,
+   "week": 5,
+   "topic": "Ìtàndòwe: Ìrìnàjò Ìjàpá àti Ilé Tí A Kọ́",
+   "subtopic": "Proverbs with a story: Tortoise's journey and the house we built",
+   "minutes": 40,
+   "covers": [
+    "Itandowe (awon owe onitan)"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. tell the short story behind the saying of Ìjàpá\n2. explain the proverb of the child and the house\n3. notice kọ́ (teach, learn) and kọ́ (build)\n4. use one of the proverbs in a small talk",
+   "materials": "Figure 1 on the board, a bundle on a stick.",
+   "previous_knowledge": "Pupils know ìtàndòwe with the seed yams and the king's house.",
+   "introduction": "Take the bundle and go to the door. Ask the class to call after you, \"Ìgbà wo ni ẹ máa padà?\" (When will you come back?) Answer proudly, \"When I feel like it!\" Ask, \"Was that a clever answer? Listen to what somebody else answered.\"",
+   "presentation": "Step 1: Tortoise sets out. Ìjàpá is the tortoise, the trickster of many Yoruba tales. Tell:\nÌjàpá packed his bundle and went on a journey. The neighbours asked in a friendly way when he would come back. He could have said \"Tomorrow\" or \"On market day\". But what did he answer?\nWọ́n ní, \"Ìjàpá, ìgbà wo ni o máa dé?\" Ó ní ó di ìgbà tí òun bá tẹ́.\n(They said, \"Tortoise, when will you come back?\" He said, not until he was disgraced.)\nTẹ́ means to lose one's good name.\n\nStep 2: What it means. People use this line for somebody who does not stop a bad habit although all warn him. He only stops when it ends badly. Ask, \"What would have been a wise answer?\" Examples to think about: a boy climbs on the roof again and again; a girl spends all the money of the class on sweets little by little. When should they turn back? (at the first warning)\n\nStep 3: The house. Draw Figure 1 on the board and tell this little scene, made for the lesson:\nA mother and a father worked for twenty years and built a house, stone upon stone. They were so busy that they forgot something: they taught their son nothing about work and money. When he was grown up, he needed money. He did not know how one earns it. So he sold the house.\nThe elders say:\nỌmọ tí a kò kọ́ ni yóò gbé ilé tí a kọ́ tà.\n(The child whom we did not teach will sell the house that we built.)\n\nStep 4: Two words, one sound. Write the proverb and circle kọ́ twice:\nkọ́ ọmọ: to teach a child\nkọ́ ilé: to build a house\nThe whole play of the proverb lies here. Who builds only walls and does not \"build\" the child loses both. Ask, \"What else can parents, teachers and older ones hand on to a child besides a house?\" (reading, a trade, honesty, how to save)\n\nStep 5: Speak with proverbs. Pairs choose one proverb and make a talk of four to six lines in which an elder says it. Example:\nBàbá àgbà: Dèjì, má ṣe bẹ́ẹ̀ mọ́. (Do not do that any more.)\nDèjì: Díẹ̀ sí i, Bàbá àgbà. (A little more.)\nBàbá àgbà: Ìjàpá ní ó di ìgbà tí òun bá tẹ́! (Tortoise said, not until he was disgraced!)\nDèjì: Ẹ má bínú. Mo ti dúró. (I am sorry. I have stopped.)\n\nBoard summary:\n1. Wọ́n ní, \"Ìjàpá, ìgbà wo ni o máa dé?\" Ó ní ó di ìgbà tí òun bá tẹ́.\n(Not until he was disgraced.)\nẸ̀kọ́: Gbọ́ ìkìlọ̀ àkọ́kọ́. (Listen to the first warning.)\n2. Ọmọ tí a kò kọ́ ni yóò gbé ilé tí a kọ́ tà.\nẸ̀kọ́: Ẹ̀kọ́ dára ju ilé lọ. (Learning is better than a house.)\nkọ́ ọmọ: to teach a child\nkọ́ ilé: to build a house\ntẹ́: to be disgraced; tà: to sell; ìkìlọ̀: warning",
+   "evaluation": "1. Ta ni ó lọ sí ìrìnàjò?\n2. Kí ni ó dáhùn nígbà tí wọ́n béèrè ìgbà tí ó máa dé?\n3. For which people do we use this saying?\n4. Parí òwe yìí: Ọmọ tí a kò kọ́ ni yóò ____.\n5. What are the two meanings of kọ́ in the proverb?\n6. Which proverb fits? A man lends his money to a cheat for the third time, although all warn him.\nAnswers:\n1. Ìjàpá (Tortoise)\n2. Ó di ìgbà tí òun bá tẹ́. (not until he was disgraced)\n3. For people who do not stop a bad habit although they are warned\n4. gbé ilé tí a kọ́ tà\n5. to teach; to build\n6. The saying of Ìjàpá",
+   "conclusion": "Take the bundle again. The class asks, \"Ìgbà wo ni ẹ máa padà?\" This time answer wisely, \"N óò padà lọ́la.\" (I shall come back tomorrow.) The class says, \"Ọ̀nà á dára o!\"",
+   "assignment": "1. Write your talk with a proverb neatly.\n2. Tell the story of the house at home and ask what your family thinks of it.\n3. Draw one of the two proverbs without words. Let somebody guess it.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Tortoise, the child and the house",
+     "alt": "1 Tortoise walks away with a bundle on a stick; 2 a mother teaches a child with a book; 3 a man builds a wall; 4 a grown-up son stands with money beside a house with the sign tà."
+    }
+   ]
+  },
+  {
+   "id": "p6-yoruba-3-06",
+   "term": 3,
+   "week": 6,
+   "topic": "Kíkọ Àròkọ Aláríyànjiyàn",
+   "subtopic": "Writing an argument essay",
+   "minutes": 40,
+   "covers": [
+    "Itesiwaju ninu aroko: Alariyanjiyan"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. build an argument essay from four paragraphs\n2. use signposts for reasons in Yoruba\n3. answer a reason of the other side\n4. write a short argument essay of their own",
+   "materials": "Figure 1 on the board, paper.",
+   "previous_knowledge": "Pupils can collect reasons for and against and disagree politely.",
+   "introduction": "Draw a table without legs: only the top. \"This is my opinion: Every class needs a garden. Does it stand?\" Add one leg, a second, a third. \"Each leg is a reason. Now we can put something on it.\" Pupils count the legs of a good argument: at least two, better three.",
+   "presentation": "Step 1: The question. \"Ṣé ó yẹ kí kíláàsì kọ̀ọ̀kan ní ọgbà?\" (Should every class have a garden?) Take a quick vote: Mo gbà, N kò gbà. Write one reason of each side on the board.\n\nStep 2: Read the model. It was written for this lesson. Draw Figure 1 on the board, the plan of the four paragraphs, and find each part in the text:\nỌgbà fún Kíláàsì Kọ̀ọ̀kan (A garden for every class)\nMo gbà pé ó yẹ kí kíláàsì kọ̀ọ̀kan ní ọgbà. (I believe that every class should have a garden.)\nÌdí kìíní ni pé a máa kọ́ bí ewébẹ̀ ṣe ń dàgbà. Ìdí kejì ni pé a máa rí ewébẹ̀ jẹ. (The first reason is that we shall learn how vegetables grow. The second reason is that we shall have vegetables to eat.)\nÀwọn kan sọ pé ọgbà ń gba àkókò. Òótọ́ ni, ṣùgbọ́n a lè pín iṣẹ́ náà. (Some say that a garden takes time. That is true, but we can share the work.)\nNí ìparí, ọgbà kékeré máa ran gbogbo wa lọ́wọ́. (In conclusion, a small garden will help us all.)\n\nStep 3: The bravest paragraph. It is the third one. Why does the writer tell us a reason against his own opinion? (He shows that he has listened, and he answers it.) Pattern: \"Àwọn kan sọ pé ____. Òótọ́ ni, ṣùgbọ́n ____.\" Practise with: \"A garden needs water.\"\n\nStep 4: Signposts. Pupils copy them; they are the bolts of the table:\nMo gbà pé ... (I believe that ...)\nÌdí kìíní ni pé ... (The first reason is that ...)\nÌdí kejì ni pé ... (The second reason is that ...)\nÀwọn kan sọ pé ... (Some say that ...)\nNí ìparí, ... (In conclusion, ...)\n\nStep 5: Write. Choose a question: Ṣé ó yẹ kí a máa wọ aṣọ ilé-ìwé? (Should we wear school uniform?) Ṣé ajá dára ju ológbò lọ nílé? (Is a dog better than a cat at home?) First four key words, then four paragraphs with two or three sentences each. Fast writers add a third reason. Partners ask at each reason: \"Kí ló dé?\" If there is no answer, the leg is still shaky.\n\nBoard summary:\nÀròkọ aláríyànjiyàn: ìpínrọ̀ mẹ́rin (four paragraphs)\n1. Èrò mi: Mo gbà pé ...\n2. Ìdí: Ìdí kìíní ni pé ... Ìdí kejì ni pé ...\n3. Èsì (reply): Àwọn kan sọ pé ... Òótọ́ ni, ṣùgbọ́n ...\n4. Ìparí: Ní ìparí, ...\nÀpẹẹrẹ (example):\nMo gbà pé ó yẹ kí kíláàsì kọ̀ọ̀kan ní ọgbà.\nA máa rí ewébẹ̀ jẹ.\nỌgbà ń gba àkókò, ṣùgbọ́n a lè pín iṣẹ́ náà.\nọgbà: garden; ewébẹ̀: vegetables; pín: to share",
+   "evaluation": "1. Ìpínrọ̀ mélòó ni ó wà nínú àròkọ náà?\n2. Kí ni ìdí kìíní nínú àpẹẹrẹ wa?\n3. Kí ni àwọn kan sọ nípa ọgbà?\n4. How does the writer answer them?\n5. With which words does the last paragraph begin?\n6. Why is it good to mention a reason of the other side?\nAnswers:\n1. Mẹ́rin (four)\n2. A máa kọ́ bí ewébẹ̀ ṣe ń dàgbà. (We shall learn how vegetables grow.)\n3. Ó ń gba àkókò. (It takes time.)\n4. We can share the work.\n5. Ní ìparí\n6. It shows that we have listened, and we can answer it.",
+   "conclusion": "Two pupils with different opinions read their third paragraphs. Vote on the question of the garden once more and compare with the first vote. Perhaps the class will really begin a small bed.",
+   "assignment": "1. Write the clean copy of your essay.\n2. Write a third reason for the class garden.\n3. Finish: Àwọn kan sọ pé omi kò tó. Òótọ́ ni, ṣùgbọ́n ____.\nAnswers:\n2. For example: Ìdí kẹta ni pé ọgbà máa jẹ́ kí ilé-ìwé wa lẹ́wà. (A garden will make our school beautiful.)\n3. For example: a lè lo omi òjò (we can use rainwater)",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Four paragraphs of an argument essay",
+     "alt": "Four boxes one below the other: 1 Èrò mi, my opinion; 2 Ìdí, two reasons; 3 Èsì, the reply to the other side; 4 Ìparí, the end. Each shows its beginning words."
+    }
+   ]
+  },
+  {
+   "id": "p6-yoruba-3-07",
+   "term": 3,
+   "week": 7,
+   "topic": "Ewì: Àlá Mi",
+   "subtopic": "Poem: My Dream",
+   "minutes": 40,
+   "covers": [
+    "Kika ewi kekere"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. read the poem Àlá Mi with the right pauses\n2. find two pictures in it that do not mean exactly what they say\n3. explain the last line in their own words\n4. write a stanza of three lines after the pattern",
+   "materials": "The poem on the board, Figure 1 on the board, paper.",
+   "previous_knowledge": "Pupils have read the poem Odò Kékeré and know ìlà and àwítúnwí.",
+   "introduction": "Turn off the light or let all close their eyes. \"It is night. You sleep. Suddenly you can fly. Where do you go first?\" After half a minute the pupils open their eyes and tell the neighbour one sentence.",
+   "presentation": "Step 1: The two dreams. Àlá is a dream. We have one kind while we sleep. The other kind we have with open eyes: what we would like to become or do one day. The poem of today, written for this class, plays with both.\n\nStep 2: Read it. First the teacher, then the class line by line, then all:\nMo lá àlá kan ní alẹ́: (I dreamt a dream at night:)\nmo di ẹyẹ, mo fò lọ. (I became a bird, I flew away.)\nMo rí ayé láti òkè, (I saw the world from above,)\nó kéré bí ọwọ́ mi. (it was as small as my hand.)\n\nMo lá àlá kan ní ọ̀sán, (I dreamt a dream by day,)\nojú mi là sílẹ̀: (my eyes were open:)\nmo di olùkọ́, mo di dókítà, (I became a teacher, I became a doctor,)\nmo di ẹni tí ó ń ran ayé lọ́wọ́. (I became one who helps the world.)\n\nÒwúrọ̀ dé. Mo jí. (Morning came. I woke up.)\nÀlá mi jí pẹ̀lú mi. (My dream woke up with me.)\n\nStep 3: Three stanzas. Ẹsẹ̀ is a foot, and in a poem it is also a stanza. Draw Figure 1 on the board: three pictures for three stanzas. Pupils count the lines: four, four, two. They read one stanza per group and make a full breath of silence between the stanzas.\n\nStep 4: Pictures in words. \"Ó kéré bí ọwọ́ mi\": the word bí means \"as, like\". The poet compares the world with a hand. Find: What does \"ojú mi là sílẹ̀\" tell us about the second dream? (It is a wish, not sleep.) Then the hardest question: \"How can a dream wake up?\" Let several pupils answer. For example: in the morning I still want it and begin to work for it. A poem allows more than one good answer.\n\nStep 5: Your stanza. Everybody writes three lines:\nMo lá àlá kan: (I dreamt a dream:)\nmo di ____, (I became ...)\nmo ____. (I ...)\nHelp words: awakọ̀ òfúrufú (pilot), àgbẹ̀ (farmer), olórin (singer), agbábọ́ọ̀lù (footballer), nọ́ọ̀sì (nurse). Example: Mo lá àlá kan: mo di àgbẹ̀, mo fún gbogbo ìlú ní oúnjẹ. Put the stanzas together; the class has made a long poem. All speak the last two lines of the model as the end.\n\nBoard summary:\nEwì: Àlá Mi\nMo lá àlá kan ní alẹ́:\nmo di ẹyẹ, mo fò lọ.\nMo rí ayé láti òkè,\nó kéré bí ọwọ́ mi.\n\nMo lá àlá kan ní ọ̀sán,\nojú mi là sílẹ̀:\nmo di olùkọ́, mo di dókítà,\nmo di ẹni tí ó ń ran ayé lọ́wọ́.\n\nÒwúrọ̀ dé. Mo jí.\nÀlá mi jí pẹ̀lú mi.\n\nẹsẹ̀: stanza; bí: as, like; di: to become\nlá àlá: to dream; jí: to wake up",
+   "evaluation": "1. Kí ni ọmọ náà di ní alẹ́?\n2. Báwo ni ayé ṣe rí láti òkè?\n3. Ẹsẹ̀ mélòó ni ewì yìí ní?\n4. How do we know that the second dream is not a dream in sleep?\n5. What does the small word bí do in line four?\n6. What can \"Àlá mi jí pẹ̀lú mi\" mean?\nAnswers:\n1. Ẹyẹ (a bird)\n2. Ó kéré bí ọwọ́ rẹ̀. (as small as the child's hand)\n3. Mẹ́ta (three)\n4. The eyes are open, and it is by day.\n5. It compares the world with a hand.\n6. For example: I still have the wish in the morning and begin to work for it.",
+   "conclusion": "Speak the poem once more, the first stanza softly, the second clearly, the last two lines very slowly. After \"pẹ̀lú mi\" all open their hands.",
+   "assignment": "1. Learn one stanza by heart.\n2. Write your stanza neatly and draw a picture for it.\n3. Make two comparisons with bí: Ó dùn bí ____. Ó funfun bí ____.\nAnswers:\n3. For example: Ó dùn bí oyin. (sweet as honey) Ó funfun bí òwú. (white as cotton)",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Three stanzas, three pictures",
+     "alt": "1 At night a big bird flies high above small houses; 2 by day a doctor and a teacher; 3 in the morning a girl raises her arms before the rising sun."
+    }
+   ]
+  },
+  {
+   "id": "p6-yoruba-3-08",
+   "term": 3,
+   "week": 8,
+   "topic": "Eré Onítàn: A Ń Ṣeré",
+   "subtopic": "The play: we perform",
+   "minutes": 40,
+   "covers": [
+    "Kika iwe ere onitan kekere"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. share the tasks for a performance\n2. speak loudly, slowly and to the audience\n3. perform the play Aago Tí Ó Yára with a third scene\n4. give helpful feedback in Yoruba",
+   "materials": "The play Aago Tí Ó Yára, a paper clock, two pairs of shoes, a torch, Figure 1 on the board.",
+   "previous_knowledge": "Pupils have read the play and written a third scene at home.",
+   "introduction": "Speak the line \"A ti pẹ́ ...\" very softly with your face to the wall. Ask, \"What did I do wrong?\" (too soft, turned away) Turn round and speak it once more, loudly: \"Áà! A ti pẹ́!\" \"This is the difference between reading and acting.\"",
+   "presentation": "Step 1: Not only actors. Write the tasks of a theatre and let pupils choose. Everybody has one:\nòṣèré (actor)\nolùdarí (director: says who comes and goes)\nolùránnilétí (the one who whispers forgotten lines)\nolùṣètò orí ìtàgé (cares for the stage and the things)\nolùkéde (announcer: greets the guests)\nòǹwòran (spectators: quiet, and they clap)\n\nStep 2: The stage. Draw Figure 1 on the board. Three rules of the stage:\n1. Kọjú sí àwọn òǹwòran. (Face the spectators.)\n2. Sọ̀rọ̀ sókè, má sáré. (Speak up, do not hurry.)\n3. Dúró kí ẹ̀rín parí. (Wait until the laughter is over.)\nTry them with one sentence from the back of the room: \"Ìta ṣì ṣókùnkùn!\"\n\nStep 3: The third scene. Two or three pupils read their scenes. The class chooses one or uses this:\nÌran kẹta: ní ilé\n(Gbogbo wọn jókòó. Bàbá mú aago dání.) (All sit. Father holds the clock.)\nMàmá: Ẹ má bínú, ẹ̀yin ọmọ mi. N kò wo ìta. (I am sorry, my children. I did not look outside.)\nBàbá: Mo ti tún aago náà ṣe. (I have put the clock right.)\nDèjì: Ṣé mo lè padà sùn? (May I go back to sleep?)\nṢadé: Rárá o! Agogo mẹ́fà ti lù. Ilé-ìwé ń dúró dè wá! (No! It has struck six. School is waiting for us!)\n\nStep 4: Rehearse and perform. One run without stopping, with the text in the hand. Then the performance: the announcer says, \"Ẹ káàbọ̀! Eré wa ni Aago Tí Ó Yára.\" The play begins. A class of more than thirty makes two or three casts; each plays one scene.\n\nStep 5: Kind and useful words. The spectators finish two sentences: \"Mo fẹ́ràn ____.\" (I liked ...) \"Nígbà mìíràn, ẹ ____.\" (Another time, ...) For example: Mo fẹ́ràn ohùn Dèjì. Nígbà mìíràn, ẹ sọ̀rọ̀ sókè sí i. (Next time speak louder.) First the praise, then the advice, never laughter about a person.\n\nBoard summary:\nEré wa: Aago Tí Ó Yára\nÌran kìíní: ní ilé. Ìran kejì: ní géètì. Ìran kẹta: ní ilé.\nòṣèré: actor; olùdarí: director\nolùkéde: announcer; òǹwòran: spectator\norí ìtàgé: on the stage\n1. Kọjú sí àwọn òǹwòran. (Face the spectators.)\n2. Sọ̀rọ̀ sókè, má sáré. (Speak up, do not hurry.)\n3. Dúró kí ẹ̀rín parí. (Wait until the laughter is over.)\nMo fẹ́ràn ohùn rẹ. (I like your voice.)\nNígbà mìíràn, ẹ sọ̀rọ̀ sókè sí i. (Next time, speak louder.)",
+   "evaluation": "1. Kí ni iṣẹ́ olùdarí?\n2. Kí ni iṣẹ́ olùkéde?\n3. Why must an actor wait when people laugh?\n4. Kí ni Bàbá ṣe sí aago ní ìran kẹta?\n5. Ta ni ó fẹ́ padà sùn?\n6. How do we begin when we give our opinion on a play?\nAnswers:\n1. The director says who comes and goes and leads the practice.\n2. The announcer greets the guests and names the play.\n3. Otherwise nobody hears the next words.\n4. Ó tún un ṣe. (He put it right.)\n5. Dèjì\n6. With something that we liked",
+   "conclusion": "All stand in a line, hold hands and bow. The spectators call, \"Ẹ kú iṣẹ́!\" (Well done!) Everybody puts one thing back in its place.",
+   "assignment": "1. Tell your family the play and act your part.\n2. Write an invitation to our play: what, when, where.\n3. Write two sentences about a pupil who did a good job behind the stage.\nAnswers:\n2. For example: A pè yín sí eré wa, Aago Tí Ó Yára, ní Ọjọ́bọ̀, agogo mẹ́wàá, ní kíláàsì kẹfà.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "The stage and the spectators",
+     "alt": "A stage, orí ìtàgé, with red curtains. Màmá, Bàbá with the clock, Ṣadé and Dèjì face the spectators, àwọn òǹwòran, whose heads we see from behind."
+    }
+   ]
+  },
+  {
+   "id": "p6-yoruba-3-09",
+   "term": 3,
+   "week": 9,
+   "topic": "Àgbọ́yé: Kíkọ Kókó Sílẹ̀",
+   "subtopic": "Listening: taking notes",
+   "minutes": 40,
+   "covers": [
+    "Agboye"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. listen to a short talk and write down key words\n2. tell the main points from examples\n3. repeat a talk from their notes in five sentences\n4. ask the speaker a polite question",
+   "materials": "The talk of Step 3 (only for the teacher), paper, Figure 1 on the board.",
+   "previous_knowledge": "Pupils can fill in a table while they listen and know the word kókó.",
+   "introduction": "Read a sentence of twenty words very fast and ask pupils to write all of it. They protest. \"Nobody can do that. A good listener writes little, but the right things.\" Hold up an empty sheet: \"Today we fish with a net. Water runs through, the fish stay.\"",
+   "presentation": "Step 1: What kókó is. Kókó ọ̀rọ̀ is the main point. A kókó is also a hard knot in wood: a firm point that stays. In a talk the main points often come after signposts. Pupils know them: Lákọ̀ọ́kọ́, Ìdí kìíní, Ìdí kejì, Ní ìparí. When we hear such a word, the pencil gets ready.\n\nStep 2: How to write. Draw Figure 1 on the board without the words: a title in the middle and three arms. Rules: only one to three words for each point; signs and small drawings are allowed; do not stop when you miss something.\n\nStep 3: The talk. It was written for this lesson. Read it twice, not too fast:\n\"Ẹ káàárọ̀, ẹ̀yin ọmọ mi. Lónìí mo fẹ́ sọ̀rọ̀ nípa oorun. Àwọn kan rò pé oorun ń fi àkókò ṣòfò. Kì í ṣe òótọ́. Ìdí kìíní tí oorun fi dára ni pé ara ń sinmi. Ẹsẹ̀ tí ó sáré ní ọ̀sán ń sinmi ní alẹ́. Ìdí kejì ni pé ọmọdé ń dàgbà nígbà tí ó bá ń sùn. Ìdí kẹta ni pé orí wa ń rántí ẹ̀kọ́ dáadáa. Ọmọ tí kò sùn dáadáa máa ń tòògbé ní kíláàsì. Ní ìparí, ẹ pa tẹlifíṣọ̀n, kí ẹ sì sùn ní àkókò.\"\n(Good morning, my children. Today I want to talk about sleep. Some think that sleep wastes time. That is not true. The first reason why sleep is good is that the body rests. The legs that ran by day rest at night. The second reason is that children grow while they sleep. The third reason is that our head remembers the lessons well. A child who has not slept well dozes in class. In conclusion, switch off the television and go to sleep in time.)\n\nStep 4: Compare the nets. Fill in Figure 1 with the class: in the middle oorun; three arms: ara ń sinmi, ọmọ ń dàgbà, orí ń rántí. Below: sùn ní àkókò! What about the legs that ran by day? (That is an example, not a main point.)\n\nStep 5: Tell it back and ask. With the notes in the hand, pairs repeat the talk in five sentences. Then questions to the speaker: \"Ẹ jọ̀ọ́, mo ní ìbéèrè kan.\" (Please, I have a question.) \"Wákàtí mélòó ni ó yẹ kí ọmọdé sùn?\" (How many hours should a child sleep?) Answer: children of this age need about nine to twelve hours.\n\nBoard summary:\nKókó ọ̀rọ̀: the main point\nÀkọlé: Oorun (sleep)\n1. Ara ń sinmi. (The body rests.)\n2. Ọmọdé ń dàgbà. (A child grows.)\n3. Orí ń rántí ẹ̀kọ́. (The head remembers lessons.)\nÌparí: Sùn ní àkókò! (Go to sleep in time!)\nKọ ọ̀rọ̀ díẹ̀, ọ̀rọ̀ pàtàkì. (Write few words, important ones.)\nẸ jọ̀ọ́, mo ní ìbéèrè kan. (Please, I have a question.)\nsinmi: to rest; tòògbé: to doze; àpẹẹrẹ: example\nWákàtí mẹ́sàn-án sí méjìlá (nine to twelve hours)",
+   "evaluation": "1. Kí ni kókó ọ̀rọ̀?\n2. Kí ni ọ̀rọ̀ náà dá lé lórí? (What was the talk about?)\n3. Dárúkọ ìdí méjì tí oorun fi dára.\n4. Main point or example: \"The legs that ran by day rest at night\"?\n5. Kí ni a gbọ́dọ̀ pa kí a tó sùn?\n6. How do you begin a polite question?\nAnswers:\n1. The main point of a talk\n2. Oorun (sleep)\n3. Two of: Ara ń sinmi. Ọmọdé ń dàgbà. Orí ń rántí ẹ̀kọ́.\n4. Example (àpẹẹrẹ)\n5. Tẹlifíṣọ̀n\n6. Ẹ jọ̀ọ́, mo ní ìbéèrè kan.",
+   "conclusion": "Turn the notes over. Say, \"Lákọ̀ọ́kọ́ ...\", \"Ìdí kejì ...\", \"Ìdí kẹta ...\", \"Ní ìparí ...\" The class completes each point from memory.",
+   "assignment": "1. Listen to a talk or the news on the radio, or to an adult who explains something. Write a title and three key words.\n2. Tell the talk about sleep at home from your notes.\n3. Write a net with three arms on the topic omi (water).\nAnswers:\n3. For example: a ń mu ún, a ń fi wẹ̀, igi ń dàgbà (we drink it, we wash with it, trees grow)",
+   "figures": [
+    {
+     "n": 1,
+     "title": "A net of notes",
+     "alt": "In the middle oorun, sleep, with a moon. Three arms: 1 ara ń sinmi, the body rests; 2 ọmọ ń dàgbà, a child grows; 3 orí ń rántí, the head remembers. An arrow leads to Sùn ní àkókò, sleep in time."
+    }
+   ],
+   "care": "Read this first: some pupils sleep little because of noise, heat, work or worry. Do not ask who sleeps badly before the class. If a child is always tired, speak with it alone and with the family or a health worker."
+  },
+  {
+   "id": "p6-yoruba-3-10",
+   "term": 3,
+   "week": 10,
+   "topic": "Ìdíje Ìkẹyìn àti Ó Dàbọ̀",
+   "subtopic": "The last quiz and goodbye",
+   "minutes": 40,
+   "covers": [
+    "Onka oodunrun de eedegbeta (300 - 500)",
+    "Gbolohun alakanpo",
+    "Itandowe (awon owe onitan)"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. use numbers, proverbs, letters and compound sentences in a quiz\n2. solve tasks together as a team\n3. say thank you and goodbye in Yoruba\n4. write what they will take along from six years",
+   "materials": "Figure 1 on the board, small stones as counters, paper for a letter.",
+   "previous_knowledge": "Pupils have learnt Yoruba through the primary school.",
+   "introduction": "Write \"ọ̀kan, méjì, mẹ́ta\" on the left of the board and \"irinwó ó lé mọ́kàndínlọ́gọ́rùn-ún\" on the right. \"There you began. Here you stand today. Before we say goodbye, we shall go once more along the whole way.\"",
+   "presentation": "Step 1: The way of six stops. Draw Figure 1 on the board. Four teams put a stone at Start. At each stop there is a task. Every team works on the same task for one minute. A right answer moves the stone to the stop. A wrong answer may be corrected together, then the stone moves too. All should arrive.\n\nStep 2: Stops 1 to 3.\nStop 1, Òǹkà: Write in words 356 and 428. (ọ̀ọ́dúnrún ó lé mẹ́rìndínlọ́gọ́ta; irinwó ó lé méjìdínlọ́gbọ̀n)\nStop 2, Gbólóhùn: Join: Òjò rọ̀. A kò lọ síta. (Òjò rọ̀, nítorí náà a kò lọ síta.)\nStop 3, Òwe: Finish: Ilé ọba tí ó jó, ... (ẹwà ni ó bù sí i.)\n\nStep 3: Stops 4 to 6.\nStop 4, Lẹ́tà: Which three things stand in a formal letter but not in a letter to a friend? (the second address, the heading, the full name with signature)\nStop 5, Àṣà: Act without words: akéde. Another team guesses. Then name two parts of a woman's outfit.\nStop 6, Ìmọ̀ọ́ṣe: Say to a friend who has failed: Do not be afraid. Try again. (Má bẹ̀rù. Tún gbìyànjú.)\n\nStep 4: Thank you. Teach the farewell. Pupils say each sentence to somebody else in the room:\nẸ ṣé tí ẹ kọ́ wa. (Thank you for teaching us.)\nO ṣé, ọ̀rẹ́ mi. (Thank you, my friend.)\nÓ dàbọ̀! (Goodbye, till we return.)\nỌ̀nà á dára! (May the way be good!)\n\nStep 5: A letter to myself. Each pupil writes four sentences on a small sheet, folds it and puts the date of next year on it. Pattern:\nMo mọ ____ dáadáa. (I know ... well.)\nMo rántí ọjọ́ tí a ____. (I remember the day when we ...)\nMo fẹ́ di ____. (I want to become ...)\nMo máa ____. (I shall ...)\nNobody has to read it aloud. They keep the letter at home and open it in one year.\n\nBoard summary:\nLáti ọ̀kan dé ẹ̀ẹ́dẹ́gbẹ̀ta! (from one to five hundred)\n356: ọ̀ọ́dúnrún ó lé mẹ́rìndínlọ́gọ́ta\n428: irinwó ó lé méjìdínlọ́gbọ̀n\nÒjò rọ̀, nítorí náà a kò lọ síta.\nIlé ọba tí ó jó, ẹwà ni ó bù sí i.\nMá bẹ̀rù. Tún gbìyànjú.\nẸ ṣé tí ẹ kọ́ wa. (Thank you for teaching us.)\nO ṣé, ọ̀rẹ́ mi.\nÓ dàbọ̀! (Goodbye!)\nMo mọ òwe dáadáa. (I know proverbs well.)\nMo fẹ́ di dókítà. (I want to become a doctor.)",
+   "evaluation": "1. Write in words: 390.\n2. Kọ nọ́ńbà yìí: irinwó ó lé àádọ́rin.\n3. So wọ́n pọ̀ pẹ̀lú sì: Akin dìde. Ó sọ̀rọ̀.\n4. Parí òwe: Ọmọ tí a kò kọ́ ni yóò ____.\n5. How do you thank a teacher in Yoruba?\n6. Kí ni ìtumọ̀ \"àṣeyọrí\"?\nAnswers:\n1. ọ̀ọ́dúnrún ó lé àádọ́rùn-ún\n2. 470\n3. Akin dìde, ó sì sọ̀rọ̀.\n4. gbé ilé tí a kọ́ tà\n5. Ẹ ṣé tí ẹ kọ́ wa.\n6. success",
+   "conclusion": "Form a circle. A small stone goes from hand to hand. Whoever holds it says one Yoruba word that he or she will never forget. At the end all call, \"Ó dàbọ̀! Ọ̀nà á dára!\"",
+   "assignment": "1. Put your letter in a safe place and write the date for opening it.\n2. Speak Yoruba with an older person for five minutes in the holidays. Write down three new words.\n3. Teach a younger child to count to ten or the first lines of Odò Kékeré.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "The way with six stops",
+     "alt": "A winding way from Ìbẹ̀rẹ̀, start, over six stops to a flag with Ó dàbọ̀: 1 Òǹkà, 2 Gbólóhùn, 3 Òwe, 4 Lẹ́tà, 5 Àṣà, 6 Ìmọ̀ọ́ṣe."
+    }
+   ]
+  }
+ ]
+}

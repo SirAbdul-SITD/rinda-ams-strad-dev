@@ -1,0 +1,807 @@
+{
+ "level": "Primary 6",
+ "subject": "Igbo",
+ "names": [
+  "Igbo",
+  "Igbo Language",
+  "Asụsụ Igbo",
+  "Igbo Lang",
+  "Asusu Igbo"
+ ],
+ "notes": [
+  {
+   "id": "p6-igbo-1-01",
+   "term": 1,
+   "week": 1,
+   "topic": "Ọnụọgụgụ: 401 Ruo 500",
+   "subtopic": "Numbers I: from four hundred and one to five hundred",
+   "minutes": 40,
+   "covers": [
+    "Ọnụọgụgụ 1 - 500"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. read and write numbers from 401 to 500 in Igbo words\n2. take a number apart into hundreds, tens and ones and put it together again\n3. count backwards from 500 to 490\n4. solve number riddles in Igbo",
+   "materials": "Paper cards 400, 10 to 90 and 1 to 9 in three sizes, Figure 1.",
+   "previous_knowledge": "Pupils can read and write numbers to 400 in Igbo, for example narị atọ na iri isii na ise (365).",
+   "introduction": "Say, \"I am thinking of a number. It is bigger than 499 and smaller than 501.\" When somebody has found 500, ask, \"What will it be called in Igbo? Think of narị abụọ, narị atọ, narị anọ.\" The class finds narị ise by itself. Praise the thinking, not the speed.",
+   "presentation": "Step 1: Kaadị atọ. (Three cards.) Draw Figure 1 on the board and lay the paper cards 400, 50 and 6 on the table. Push the 50 over the end of the 400 and the 6 over the end of the 50. Now you see 456. Read from left to right: narị anọ na iri ise na isii. The cards show why we say na two times: three parts, two joints.\n\nStep 2: Gụọ ha. (Read them.) Pupils read together, then alone.\n401 narị anọ na otu\n412 narị anọ na iri na abụọ\n420 narị anọ na iri abụọ\n437 narị anọ na iri atọ na asaa\n485 narị anọ na iri asatọ na ise\n500 narị ise\nAsk, \"Which two are easily mixed up?\" (412 and 420.) In 412 iri stands alone, then comes na abụọ. In 420 the abụọ belongs to iri.\n\nStep 3: Laa azụ. (Go backwards.) Count together from 500 to 490: narị ise, narị anọ na iri itoolu na itoolu, narị anọ na iri itoolu na asatọ, and so on to narị anọ na iri itoolu. Do it a second time with a clap after each number.\n\nStep 4: Dee ha. (Write them.) Dictate four numbers in Igbo; pupils write the figures: narị anọ na itoolu (409), narị anọ na iri isii (460), narị anọ na iri isii na isii (466), narị anọ na iri itoolu na atọ (493). Then the other way: write 418 and 474; pupils write the words narị anọ na iri na asatọ and narị anọ na iri asaa na anọ.\n\nStep 5: Abụ m ọnụọgụgụ. (I am a number.) Read the riddles. Pupils build the answer with cards.\n\"Enwere m narị anọ, iri atọ na otu abụọ.\" (I have four hundreds, three tens and two ones: 432.)\n\"Eso m narị anọ na iri asaa na itoolu.\" (I come after 479: 480.)\n\"Anọ m n'etiti 444 na 446.\" (I stand between 444 and 446: 445.)\nPairs make one riddle and ask the class.\n\nBoard summary:\nỌnụọgụgụ 401 ruo 500 (Numbers 401 to 500)\n400 = narị anọ\n401 = narị anọ na otu\n412 = narị anọ na iri na abụọ\n420 = narị anọ na iri abụọ\n437 = narị anọ na iri atọ na asaa\n456 = narị anọ na iri ise na isii\n485 = narị anọ na iri asatọ na ise\n499 = narị anọ na iri itoolu na itoolu\n500 = narị ise\n456 = 400 + 50 + 6: three parts, two times na\nLaa azụ (backwards): 500, 499, 498, 497\nAbụ m ọnụọgụgụ = I am a number\nn'etiti = between",
+   "evaluation": "1. Write in Igbo: 437.\n2. Write the figure: narị anọ na iri na itoolu.\n3. Write in Igbo: 460.\n4. Which number comes before narị ise?\n5. Take apart: 485 = ___ + ___ + ___.\n6. Riddle: \"Anọ m n'etiti 409 na 411.\" Which number am I? Answer in Igbo.\nAnswers:\n1. narị anọ na iri atọ na asaa\n2. 419\n3. narị anọ na iri isii\n4. narị anọ na iri itoolu na itoolu (499)\n5. 400 + 80 + 5\n6. narị anọ na iri (410)",
+   "conclusion": "Three pupils come forward with one card each and form a number. The class reads it. Then one of the three changes the card. After five numbers all count backwards from 500 to 495.",
+   "assignment": "1. Write in Igbo: (a) 404 (b) 415 (c) 451 (d) 498.\n2. Write the figures: (a) narị anọ na iri abụọ na asatọ (b) narị anọ na iri asaa (c) narị ise.\n3. Write two number riddles with \"Enwere m ...\" or \"Anọ m n'etiti ...\" and the answers.\nAnswers:\n1. (a) narị anọ na anọ (b) narị anọ na iri na ise (c) narị anọ na iri ise na otu (d) narị anọ na iri itoolu na asatọ\n2. (a) 428 (b) 470 (c) 500",
+   "figures": [
+    {
+     "n": 1,
+     "title": "456 = 400 + 50 + 6 (three cards make one number)",
+     "alt": "Three cards: 400 narị anọ, 50 iri ise, 6 isii. Pushed over one another they show 456. Below: narị anọ na iri ise na isii."
+    }
+   ]
+  },
+  {
+   "id": "p6-igbo-1-02",
+   "term": 1,
+   "week": 2,
+   "topic": "Ihe Ruuru Ụmụaka",
+   "subtopic": "The rights of children",
+   "minutes": 40,
+   "covers": [
+    "Orubere na ọrụ ụmụaka"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. explain what a right is\n2. name six rights of a child in Igbo\n3. tell a right from a wish\n4. say whom a child can ask for help when a right is broken",
+   "materials": "Six picture cards or drawings, Figure 1, slips of paper.",
+   "previous_knowledge": "Pupils know the words agwa ọma, nchekwa and ahụike and can say \"Achọrọ m\".",
+   "introduction": "Give a ball to one pupil and say, \"Only children with a blue pen may play today.\" Listen to the protest. Take the ball back and ask, \"Was that fair? Which things should every child get, whatever pen, language or money he or she has?\" Collect the answers on one side of the board.",
+   "presentation": "Step 1: Ihe ruuru mmadụ. (What is due to a person.) A right is something that belongs to every person because he or she is a person. Nobody has to earn it. In Igbo we can say \"ihe ruuru m\", what is due to me. A wish is different. I may wish for a new phone, but nobody owes it to me. Nigeria has a law about the rights of children.\n\nStep 2: Ihe isii. (Six things.) Draw Figure 1 on the board. Read each sentence: \"Nwa ọ bụla kwesịrị inwe ...\" (Every child should have ...)\naha (a name)\nnri na mmiri ọma (food and good water)\nagụmakwụkwọ (education)\nnlekọta ahụike (health care)\nnchekwa (safety)\noge egwuregwu (time to play)\nPupils say what goes wrong when each one is missing. Without a name written on paper, for example, a child may have trouble at school or at the clinic.\n\nStep 3: Ihe ruuru m ka ọ bụ ọchịchọ. (Right or wish.) Read; pupils stand up for a right and sit for a wish.\nto go to school (right)\na red bicycle (wish)\nto see a nurse when ill (right)\nsweets every day (wish)\nnot to be beaten or hurt (right)\nto say what one thinks, politely (right)\n\nStep 4: Nwa ọ bụla. (Every child.) Ask, \"For whom are these rights? For girls? For children who cannot walk? For children who speak another language?\" The class answers each time: \"Nwa ọ bụla!\" (Every child!) Read: \"Ụmụ nwoke na ụmụ nwaanyị hà nhata.\" (Boys and girls are equal.)\n\nStep 5: Onye ga-enyere m aka. (Who will help me.) \"If somebody takes a right from you or hurts you, it is not your fault. Tell somebody you trust: nne, nna, onye nkuzi, onye nọọsụ. If the first person does not help, tell another one. Go on until somebody helps.\" Nobody has to speak about himself or herself in class.\n\nBoard summary:\nIhe Ruuru Ụmụaka (The rights of children)\nIhe ruuru m = what is due to me, my right\nNwa ọ bụla kwesịrị inwe: = Every child should have:\n1. aha = a name\n2. nri na mmiri ọma = food and good water\n3. agụmakwụkwọ = education\n4. nlekọta ahụike = health care\n5. nchekwa = safety\n6. oge egwuregwu = time to play\nA right is for everybody. A wish is not a right.\nỤmụ nwoke na ụmụ nwaanyị hà nhata. = Boys and girls are equal.\nOnye ga-enyere m aka? nne, nna, onye nkuzi, onye nọọsụ\n= Who will help me? mother, father, teacher, nurse",
+   "evaluation": "1. What is a right?\n2. Name three rights of children in Igbo.\n3. Right or wish: a new watch?\n4. What does \"nchekwa\" mean?\n5. For whom are these rights?\n6. A child is hurt by somebody. Name two people whom the child can tell.\nAnswers:\n1. Something that belongs to every person and that nobody has to earn\n2. Any three: aha, nri na mmiri ọma, agụmakwụkwọ, nlekọta ahụike, nchekwa, oge egwuregwu\n3. A wish\n4. Safety\n5. For every child (nwa ọ bụla)\n6. For example: a parent, a teacher, a nurse",
+   "conclusion": "Look back at the list from the beginning. Pupils underline what is a right and put a ring round what is a wish. All say, \"Nwa ọ bụla kwesịrị nchekwa!\" (Every child deserves safety!)",
+   "assignment": "1. Choose three rights. Draw a picture for each and write the Igbo word.\n2. Match: (a) agụmakwụkwọ (b) nlekọta ahụike (c) aha with name, health care, education.\n3. Complete the sentence in two ways: Nwa ọ bụla kwesịrị inwe ___.\nAnswers:\n2. (a) education (b) health care (c) name\n3. For example: nri na mmiri ọma; oge egwuregwu",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Ihe ruuru nwa ọ bụla (what is due to every child)",
+     "alt": "Six numbered boxes: a name on a card, rice and a cup of water, a school, a clinic, a child beside a house, a child with a ball. Below each its Igbo word."
+    }
+   ],
+   "care": "Read this first: some pupils may lack one of these rights. Ask nobody about the home before the class. If a pupil tells you of harm, listen, stay calm, do not promise secrecy, and follow the child protection rules of your school."
+  },
+  {
+   "id": "p6-igbo-1-03",
+   "term": 1,
+   "week": 3,
+   "topic": "Aghọtaazaa: Ịnyịnya Igwe Obinna",
+   "subtopic": "Reading and understanding I: Obinna's bicycle",
+   "minutes": 40,
+   "covers": [
+    "Iji nkenke akụkọ ndị a họpụtara kuzie aghọtaazaa"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. read a short Igbo story with expression\n2. answer questions about facts in full Igbo sentences\n3. answer a question whose answer is not written in the text\n4. say the main thought of the story in one sentence",
+   "materials": "The story on cardboard, a bicycle or a drawing of one, Figure 1.",
+   "previous_knowledge": "Pupils have read stories of ten to fourteen sentences and find answers by looking for the line.",
+   "introduction": "Show an old, repaired thing: a mended bag, a chair with a new leg. \"How old is it, do you think? Who wanted to throw it away?\" Tell a true story about it in three sentences. Ask, \"When do you throw a thing away, and when do you repair it?\"",
+   "presentation": "Step 1: Okwu ọhụrụ. (New words.) Draw Figure 1 on the board and point.\nịnyịnya igwe = bicycle (\"horse of iron\")\nagbụ = chain; ọ gbajiri = it broke\nịrụzi = to repair; ịtụfu = to throw away\nna-egbuke egbuke = is shining\nihe ochie = an old thing\n\nStep 2: Gụọ akụkọ a. (Read this story.) First you, then the pupils in small parts.\nỊnyịnya Igwe Obinna\nObinna nwere otu ịnyịnya igwe ochie. (Obinna had an old bicycle.)\nOtu ụbọchị, agbụ ya gbajiri. (One day its chain broke.)\n\"Aga m atụfu ya,\" ka o kwuru. (\"I shall throw it away,\" he said.)\nMa nwanne ya Ọlanma sịrị: \"Mba! Ka anyị rụzie ya.\" (But his sister Ọlanma said, \"No! Let us repair it.\")\nHa gakwuuru Maazị Yakubu. Ọ na-arụzi ịnyịnya igwe. (They went to Mr Yakubu. He repairs bicycles.)\nMaazị Yakubu gosiri ha otu e si eme ya. (Mr Yakubu showed them how it is done.)\nObinna jidere ịnyịnya igwe ahụ. Ọlanma tinyere agbụ ọhụrụ. (Obinna held the bicycle. Ọlanma put on a new chain.)\nHa hichara ya. Ọ na-egbuke egbuke! (They cleaned it. It was shining!)\nN'echi ya, ụkwụ na-afụ agadi nwaanyị agbata obi ha ụfụ. (The next day the leg of the old woman next door was hurting.)\nO nweghị mmiri n'ụlọ. (She had no water in the house.)\nObinna ji ịnyịnya igwe ya butere ya mmiri. (Obinna brought her water with his bicycle.)\n\"Daalụ, nwa m!\" ka ọ sịrị. (\"Thank you, my child!\" she said.)\nObinna chịrị ọchị: \"Ihe ochie ka bara uru.\" (Obinna laughed, \"An old thing is still useful.\")\n\nStep 3: Azịza dị n'ahịrị. (The answer is in the line.) Gịnị gbajiri? (Agbụ ịnyịnya igwe gbajiri.) Onye tinyere agbụ ọhụrụ? (Ọ bụ Ọlanma.) Gịnị ka Obinna butere? (O butere mmiri.)\n\nStep 4: Azịza dị n'uche. (The answer is in the mind.) Ask, \"Is Ọlanma good with her hands? How do you know?\" (She put on the chain herself.) \"Did Obinna change?\" (First he wanted to throw the bicycle away, at the end he is proud of it.) Say, \"The text does not tell this. We join two lines and think.\"\n\nStep 5: Isi okwu. (The main thought.) Offer three sentences. Pupils choose and give a reason: (a) Water is heavy. (b) Repair what can still be useful. (c) Bicycles are old. (It is b.)\n\nBoard summary:\nỊnyịnya Igwe Obinna (Obinna's bicycle)\n1. Agbụ ya gbajiri. = Its chain broke.\n2. Ọlanma sịrị: \"Ka anyị rụzie ya.\" = Ọlanma said, \"Let us repair it.\"\n3. Maazị Yakubu gosiri ha otu e si eme ya. = Mr Yakubu showed them how it is done.\n4. Obinna butere agadi nwaanyị mmiri. = Obinna brought water to the old woman.\nIsi okwu (main thought): Ihe ochie ka bara uru. = An old thing is still useful.\nOkwu ọhụrụ: agbụ = chain; ịrụzi = to repair; ịtụfu = to throw away; agbata obi = neighbour\nTwo kinds of answers: in the line, or in the mind",
+   "evaluation": "1. Gịnị ka Obinna chọrọ ime mgbe agbụ gbajiri?\n2. Onye sịrị: \"Ka anyị rụzie ya\"?\n3. Kedu ọrụ Maazị Yakubu?\n4. Why could the old woman not fetch water herself?\n5. Which sentence is the main thought? Say it in Igbo.\n6. What do we learn about Maazị Yakubu? Think.\nAnswers:\n1. Ọ chọrọ ịtụfu ịnyịnya igwe ya. (to throw his bicycle away)\n2. Ọ bụ Ọlanma.\n3. Ọ na-arụzi ịnyịnya igwe.\n4. Her leg was hurting.\n5. Ihe ochie ka bara uru.\n6. For example: He is patient and shares what he knows.",
+   "conclusion": "Three pupils read the speeches of Obinna, Ọlanma and the old woman; one reads the rest. The class says the last sentence together. Remind cyclists to ride on the right, with working brakes and never with a heavy load on the handlebar.",
+   "assignment": "1. Write three Igbo sentences about a thing at home that is old but useful.\n2. Fill in: (a) Agbụ ya ___. (b) Ka anyị ___ ya. (c) Ihe ochie ka bara ___.\n3. Tell the story at home in four sentences.\nAnswers:\n2. (a) gbajiri (b) rụzie (c) uru",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Ịnyịnya igwe na agbụ ya (a bicycle and its chain)",
+     "alt": "A bicycle from the side. Lines show agbụ, the chain, and ụkwụ, a wheel. Below: ịnyịnya igwe, bicycle."
+    }
+   ]
+  },
+  {
+   "id": "p6-igbo-1-04",
+   "term": 1,
+   "week": 4,
+   "topic": "Ọjị: Osisi, Mkpụrụ na Nnabata",
+   "subtopic": "Kola nut I: the tree, the nut and the welcome",
+   "minutes": 40,
+   "covers": [
+    "Ọjị"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. describe the kola tree and its fruit in simple sentences\n2. say why ọjị is given to a guest\n3. name the persons and things that belong to the welcome\n4. speak with respect of a custom that differs from family to family",
+   "materials": "A closed kola nut or a drawing, a small plate, Figure 1.",
+   "previous_knowledge": "Pupils know ọbịa, nnọọ and that ọjị is one of the marks of Igbo culture.",
+   "introduction": "Hold a closed hand out to the class. \"In my hand is something small. It is not sweet. Few people like the taste the first time. Yet no big meeting in many Igbo towns begins without it. What can it be?\" Open the hand or show the drawing: ọjị.",
+   "presentation": "Step 1: Osisi ọjị. (The kola tree.) Draw Figure 1 on the board. Read the words from left to right.\nOsisi ọjị na-eto n'ebe mmiri na-ezo nke ọma. (The kola tree grows where much rain falls.)\nMkpụrụ ya na-adị n'ime okpokoro. (Its nuts lie in a shell, the pod.)\nỌ na-acha ọbara ọbara ma ọ bụ ọcha. (It is red or white.)\nỌjị na-elu ilu. (Kola nut is bitter.)\nExplain that kola keeps people awake, as strong tea does. So it is for adults, not for children.\n\nStep 2: Nnabata. (Welcome.) Ask, \"What does your family give a guest first?\" Hear water, a seat, food. In many Igbo homes the owner of the house brings ọjị on a plate. It says without words: \"Nnọọ. Obi dị anyị ụtọ na ị bịara.\" (Welcome. We are glad that you came.)\n\nStep 3: Ndị nọ ya na ihe dị ya. (Persons and things.) Write and practise.\nonye nwe ụlọ = the owner of the house\nọbịa = the guest\nokenye = the elder, who often says words of thanks and good wishes\nefere ọjị = the plate for the kola nut\nose ọjị = a spicy sauce that is eaten with it\nAfter the good wishes the people answer \"Ise!\" (So be it.)\n\nStep 4: Ihe ọjị pụtara. (What ọjị means.) Pupils complete the sentence \"Ọjị pụtara ...\" with three words: nnabata (welcome), udo (peace), nsọpụrụ (respect). Ask, \"Why can such a small thing carry such a big meaning?\" (It is given with the heart. Everybody gets a piece.)\n\nStep 5: Omenala dị iche iche. (Customs are different.) Say clearly, \"Not every Igbo family does it, and towns do it in different ways. In some families of faith other words are said or other food is given. A guest who does not eat kola says 'Daalụ' and may leave it.\" Other peoples of Nigeria also give kola to guests or at weddings. Ask who can tell about it.\n\nBoard summary:\nỌjị (Kola nut)\nOsisi ọjị na-eto n'ebe mmiri na-ezo nke ọma. = The kola tree grows where much rain falls.\nokpokoro = shell, pod; mkpụrụ = nut, seed\nỌjị na-elu ilu. = Kola nut is bitter.\nonye nwe ụlọ = owner of the house; ọbịa = guest\nefere ọjị = plate for the kola nut\nIhe ọjị pụtara (what it means):\nnnabata = welcome\nudo = peace\nnsọpụrụ = respect\n\"Nnọọ. Obi dị anyị ụtọ na ị bịara.\" = Welcome. We are glad that you came.\nỌjị bụ maka ndị okenye, ọ bụghị maka ụmụaka. = Kola is for adults, not for children.",
+   "evaluation": "1. Where does the kola tree grow well?\n2. What does \"Ọjị na-elu ilu\" mean?\n3. Who is \"onye nwe ụlọ\"?\n4. Name two things that ọjị stands for. Use Igbo.\n5. Why should children not eat it?\n6. What can a guest do who does not eat kola?\nAnswers:\n1. Where much rain falls\n2. Kola nut is bitter.\n3. The owner of the house\n4. Any two: nnabata, udo, nsọpụrụ\n5. It is bitter and strong and keeps one awake; it is for adults.\n6. He or she says \"Daalụ\" politely and leaves it.",
+   "conclusion": "A pupil comes in as a guest. The class stands up and says, \"Nnọọ. Obi dị anyị ụtọ na ị bịara.\" The guest answers \"Daalụnụ.\" No nut is needed for a warm welcome.",
+   "assignment": "1. Draw the pod with its nuts and label it in Igbo.\n2. Match: (a) efere ọjị (b) ọbịa (c) udo with peace, plate for kola, guest.\n3. Ask at home how your family welcomes a guest. Write two sentences in Igbo or English.\nAnswers:\n2. (a) plate for kola (b) guest (c) peace",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Ọjị: osisi, okpokoro, mkpụrụ (tree, pod, nut)",
+     "alt": "Three boxes: a tree, osisi; an open pod with three nuts, okpokoro; a red and a white nut, mkpụrụ."
+    }
+   ],
+   "care": "Read this first: pupils do not eat kola nut; it is for adults. Customs and faiths differ, so force no prayer or rite, and let nobody mock a family that uses kola or one that does not."
+  },
+  {
+   "id": "p6-igbo-1-05",
+   "term": 1,
+   "week": 5,
+   "topic": "Ilu: Oge, Udo na Nsọpụrụ",
+   "subtopic": "Proverbs I: time, peace and respect",
+   "minutes": 40,
+   "covers": [
+    "Ilu dị mfe"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. read four new Igbo proverbs with the right stops\n2. tell the picture in a proverb from its meaning\n3. match a proverb with a situation of daily life\n4. use one proverb in a short talk",
+   "materials": "Four cards with proverbs and four with situations, Figure 1.",
+   "previous_knowledge": "Pupils have learnt easy proverbs in Primary 3 and 4 and the opening \"Ndị okenye sị ...\"",
+   "introduction": "Hide a black cloth in the dark corner of a cupboard. Send one pupil to look for it with closed eyes, another with open eyes in the light. Ask, \"Who finds it sooner? When would you look for something black, by day or by night?\" Keep the answer. A proverb is made of it.",
+   "presentation": "Step 1: Cheta. (Remember.) Three pupils say a proverb they still know and its meaning. Then say, \"A proverb has a picture and a meaning. We look at the picture first.\"\n\nStep 2: Ilu anọ. (Four proverbs.) Read each one twice. Ask for the picture, then lead to the meaning.\n1. A na-achọ ewu ojii ka chi dị. (One looks for a black goat while it is still day.) Do your work in good time, before it becomes hard.\n2. Onye ji onye n'ala ji onwe ya. (He who holds another down on the ground holds himself down.) If you keep others low, you cannot move forward either.\n3. Ugwu bụ nkwanye nkwanye. (Respect is given and given back.) Respect others and they will respect you.\n4. Ngwere niile makpu amakpu, ma a maghị nke afọ na-afụ. (All lizards lie on their belly, but nobody knows which one has a belly ache.) You cannot see from outside how a person feels. Ask kindly.\n\nStep 3: Lee eserese. (Look at the pictures.) Draw Figure 1 on the board. Which proverb belongs to which picture? (A: 4, B: 1, C: 2.) Pupils say what they see and what is meant.\n\nStep 4: Ilu na ndụ. (Proverbs and life.) Read a situation. Groups hold up the number of the proverb and give a reason.\nSani begins to learn on the evening before the test. (1)\nA girl in the class has been silent for days. Nobody has asked her why. (4)\nTwo boys stop each other from getting any work done. (2)\nA pupil shouts at small ones and wonders why they do not greet him. (3)\n\nStep 5: Kwuo ilu. (Say a proverb.) Pairs prepare a talk of three sentences. One tells a trouble. The other answers with \"Ndị okenye sị na ...\" and a proverb, and explains it in English. Hear four pairs. Say that a young person uses a proverb politely and never to put an elder right in public.\n\nBoard summary:\nIlu (Proverbs)\n1. A na-achọ ewu ojii ka chi dị. = Look for the black goat while it is day. Do things in good time.\n2. Onye ji onye n'ala ji onwe ya. = Who holds another down holds himself down.\n3. Ugwu bụ nkwanye nkwanye. = Respect goes both ways.\n4. Ngwere niile makpu amakpu, ma a maghị nke afọ na-afụ. = We cannot see who is in pain. Ask kindly.\nOkwu ọhụrụ (new words):\nojii = black; ka chi dị = while it is day\nn'ala = on the ground; onwe ya = himself, herself\nugwu = respect; ngwere = lizard\nafọ na-afụ = the belly hurts\nIlu nwere eserese na nkọwa. = A proverb has a picture and a meaning.",
+   "evaluation": "1. Finish the proverb: A na-achọ ewu ojii ___.\n2. What does \"Ugwu bụ nkwanye nkwanye\" teach?\n3. Which animal is in the fourth proverb? Say it in Igbo.\n4. Which proverb fits? You put off cleaning until it is dark.\n5. Which proverb fits? A smiling friend tells you that he has been sad all week.\n6. Explain proverb 2 in your own words.\nAnswers:\n1. ka chi dị\n2. Respect others and they will respect you.\n3. ngwere (lizard)\n4. A na-achọ ewu ojii ka chi dị.\n5. Ngwere niile makpu amakpu, ma a maghị nke afọ na-afụ.\n6. For example: If I hold somebody back, I must stay there too and get nowhere.",
+   "conclusion": "Say the first half of a proverb; the class says the second half. Do it three times, softer each time. Then ask everybody to look at one classmate and ask, \"Kedu ka ị mere?\" (How are you?)",
+   "assignment": "1. Copy the four proverbs with their meanings and draw one picture.\n2. Which proverb? (a) Do your homework before it gets dark. (b) Greet others if you want to be greeted.\n3. Ask an older person for a proverb in the language of your home. Write its picture and its meaning.\nAnswers:\n2. (a) A na-achọ ewu ojii ka chi dị. (b) Ugwu bụ nkwanye nkwanye.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Eserese atọ, ilu atọ (three pictures, three proverbs)",
+     "alt": "A: four lizards that all lie on their belly. B: by day a child stands near a dark goat under the sun. C: one child kneels and holds another down on the ground."
+    }
+   ],
+   "care": "Read this first: proverb 2 is explained with the drawing only. Nobody holds another pupil down. If a pupil seems sad or in pain, speak with him or her alone after the lesson."
+  },
+  {
+   "id": "p6-igbo-1-06",
+   "term": 1,
+   "week": 6,
+   "topic": "Edemede Nduzi: Ebe M Bi",
+   "subtopic": "Guided composition I: the place where I live",
+   "minutes": 40,
+   "covers": [
+    "Edemede nduzi"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. use \"e nwere\" to say what there is in a place\n2. say where things lie with n'akụkụ, n'ihu and n'etiti\n3. draw a simple plan and write in Igbo words\n4. write a composition of nine sentences in three paragraphs",
+   "materials": "Sheets of paper, Figure 1, exercise books.",
+   "previous_knowledge": "Pupils can write eight sentences with beginning, middle and end and know n'ihu, n'azụ and n'akụkụ.",
+   "introduction": "Describe a way without a name: \"I go out at the gate. On my right somebody is frying. I pass a big tree. Then I hear a hammer.\" Ask, \"Where am I?\" The pupils know the neighbourhood of the school. \"You saw it although I only used words. That is what your text must do.\"",
+   "presentation": "Step 1: Okwu ebe. (Words for places.) Read and let pupils tell which they have near home.\nobodo = town; ogbe = quarter; okporo ụzọ = road\nụlọ akwụkwọ = school; ụlọ ọgwụ = clinic; ụlọ ahịa = shop\nahịa = market; iyi = stream; ubi = farm\nE nwere ahịa n'ebe m bi. (There is a market where I live.)\n\nStep 2: Map nta. (A small plan.) Draw Figure 1 on the board. Ask and answer:\nGịnị dị n'akụkụ ahịa? (What is beside the market? Ụlọ ọgwụ.)\nGịnị dị n'etiti ụlọ akwụkwọ na ụlọ Uche? (What is between the school and Uche's house? Osisi ukwu.)\nThen pupils draw a plan of their own quarter with four or five places. They write no house number.\n\nStep 3: Nlereanya. (A model.) Read the text and show the places on the plan.\nEbe M Bi (The place where I live)\nEbi m n'otu obodo nta. (I live in a small town.)\nỌ dị jụụ, ma ọ mara mma. (It is quiet, but beautiful.)\n\nE nwere ụlọ akwụkwọ n'akụkụ okporo ụzọ. (There is a school beside the road.)\nOsisi ukwu dị n'akụkụ ụlọ anyị. (A big tree is beside our house.)\nN'ahịa, ndị mmadụ na-ere ji na akwụkwọ nri. (In the market people sell yam and vegetables.)\nỤmụaka na-egwu egwu n'okpuru osisi. (Children play under the tree.)\n\nEbe a na-amasị m n'ihi na ndị agbata obi anyị nwere obi ọma. (I like this place because our neighbours are kind.)\nOtu ihe adịghị mma: ihe mkpofu dị n'ụzọ. (One thing is not good: there is rubbish on the road.)\nAchọrọ m inye aka ịza ya. (I want to help to sweep it.)\n\nStep 4: Nkebi atọ. (Three paragraphs.) Show that the model has three parts with a space between them: what kind of place it is; what one sees there; what I like and what could be better. Pupils write one key word for each part before they begin.\n\nStep 5: Dee ya. (Write it.) Pupils write nine sentences in twelve minutes. They look at their plan. Whoever has finished reads the text to a partner, who draws the place. If the drawing is right, the text is good.\n\nBoard summary:\nEdemede: Ebe M Bi (Composition: The place where I live)\nE nwere ... = There is, there are ...\nn'akụkụ = beside; n'ihu = in front of; n'etiti = between\nogbe = quarter; okporo ụzọ = road; iyi = stream; ụlọ ahịa = shop\nNkebi atọ (three paragraphs):\n1. Ebi m na ___. Ọ dị ___.\n2. E nwere ___ n'akụkụ ___. Ndị mmadụ na-___.\n3. Ebe a na-amasị m n'ihi na ___.\nAchọrọ m ___. = I want to ...\nn'ihi na = because\nndị agbata obi = neighbours\nLeave a space between the paragraphs.",
+   "evaluation": "1. What does \"E nwere ahịa n'ebe m bi\" mean?\n2. Say in Igbo: \"The tree is in front of the house.\"\n3. What does \"n'etiti\" mean?\n4. Which word means \"because\"?\n5. What stands in the third paragraph of the model?\n6. What must we not write about our house?\nAnswers:\n1. There is a market where I live.\n2. Osisi dị n'ihu ụlọ.\n3. Between\n4. n'ihi na\n5. What Uche likes, what is not good and what he wants to do\n6. The house number, the full address or a phone number",
+   "conclusion": "Hang up five plans. A writer reads his or her text; the class finds the plan that belongs to it. Ask what helped them most.",
+   "assignment": "1. Write your composition again neatly beside your plan.\n2. Fill in: (a) E ___ ụlọ ọgwụ n'obodo anyị. (b) Ụlọ akwụkwọ dị n'___ okporo ụzọ. (beside) (c) Ebe a na-amasị m n'___ na ọ dị jụụ.\n3. Write two Igbo sentences about what could be better where you live and what you can do.\nAnswers:\n2. (a) nwere (b) akụkụ (c) ihi",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Map nta: ebe Uche bi (a small plan of where Uche lives)",
+     "alt": "A plan with a road, okporo ụzọ. Above it stand from left to right ụlọ akwụkwọ, osisi ukwu and ụlọ Uche. Below it ahịa and beside it ụlọ ọgwụ."
+    }
+   ]
+  },
+  {
+   "id": "p6-igbo-1-07",
+   "term": 1,
+   "week": 7,
+   "topic": "Mkparịtaụka: Ibi n'Udo n'Ụlọ Akwụkwọ",
+   "subtopic": "Dialogue I: living in peace at school",
+   "minutes": 40,
+   "covers": [
+    "Mkparịtaụka (Ibi n’udo)"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. use Igbo phrases to agree and to disagree politely\n2. read a dialogue in which two groups want the same thing\n3. name the steps that lead to a peaceful answer\n4. make a dialogue of eight lines about another quarrel",
+   "materials": "The dialogue on the board, six phrase cards, Figure 1.",
+   "previous_knowledge": "Pupils know ndo, gbaghara m, biko and kwụsị and have acted short plays.",
+   "introduction": "Draw one orange on the board and two children. \"Both want the whole orange. What can happen?\" Pupils offer answers: fight, cut it, take turns. Then say, \"What if one wants only the juice and the other only the peel?\" Ask what the two forgot to do. (To ask each other.)",
+   "presentation": "Step 1: Okwu nke udo. (Words of peace.) Read with a calm voice. Pupils repeat with a partner.\nBiko, gee m ntị. (Please listen to me.)\nAna m ege gị ntị. (I am listening to you.)\nEkwere m. (I agree.)\nEkweghị m, n'ihi na ... (I do not agree, because ...)\nKedu ihe anyị ga-eme? (What shall we do?)\nKa anyị kparịta ụka. (Let us talk about it.)\n\nStep 2: Gụọ mkparịtaụka a. (Read this dialogue.) Two rows read against each other.\nOgige Bọọlụ (The ball field)\nZAINAB: Taa, ụmụ nwaanyị ga-agba bọọlụ ebe a. (Today the girls will play ball here.)\nCHIDI: Ekweghị m. Ụmụ nwoke na-agba bọọlụ ebe a kwa ụbọchị! (I do not agree. The boys play ball here every day!)\nZAINAB: Ọ bụ ya mere m ji ekwu okwu. Kedu mgbe anyị ga-agba nke anyị? (That is why I am talking. When shall we play ours?)\nCHIDI: Hmm. Echeghị m ya. (Hmm. I did not think of that.)\nZAINAB: Biko, ka anyị kparịta ụka. (Please, let us talk about it.)\nCHIDI: Anyị nwere ike ikesa ụbọchị. (We can share the days.)\nZAINAB: Ezi echiche! Mọnde na Wenezde bụ nke anyị. (Good idea! Monday and Wednesday are ours.)\nCHIDI: Tuzde na Tọọzde bụ nke anyị. Na Fraịde, anyị niile ga-agbakọ ọnụ! (Tuesday and Thursday are ours. On Friday we shall all play together!)\nZAINAB: Ekwere m! (I agree!)\n\nStep 3: Nzọụkwụ anọ. (Four steps.) Draw Figure 1 on the board. Pupils find the line of the dialogue for each step: say calmly what you want; listen to the other; look for ideas together; agree and keep to it. Ask, \"At which line does Chidi begin to listen?\" (Hmm. Echeghị m ya.)\n\nStep 4: Ihe na-ebibi udo. (What destroys peace.) Ask what would have happened if Zainab had said \"Ị bụ onye nzuzu!\" (You are a fool!) An insult ends the talk. So we speak about the thing, not against the person. Say also, \"Whoever is beaten or threatened does not bargain. He or she goes away and tells an adult.\"\n\nStep 5: Mee nke gị. (Make yours.) Pairs choose: one swing for two, a loud radio beside a pupil who reads, a borrowed ruler that broke. They write eight lines with at least three phrases of Step 1 and act them.\n\nBoard summary:\nIbi n'Udo (Living in peace)\nBiko, gee m ntị. = Please listen to me.\nAna m ege gị ntị. = I am listening to you.\nEkwere m. = I agree.\nEkweghị m, n'ihi na ... = I do not agree, because ...\nKedu ihe anyị ga-eme? = What shall we do?\nKa anyị kparịta ụka. = Let us talk about it.\nNzọụkwụ anọ (four steps):\n1. Kwuo ihe ị chọrọ. = Say what you want.\n2. Gee ntị. = Listen.\n3. Chọọ echiche. = Look for ideas.\n4. Kwekọrịta. = Agree together.\nikesa = to share; udo = peace",
+   "evaluation": "1. What does \"Ekweghị m\" mean?\n2. Say in Igbo: \"I am listening to you.\"\n3. What do Zainab and Chidi both want?\n4. How do they share the week?\n5. Name the four steps to a peaceful answer.\n6. When should you stop talking and go to an adult?\nAnswers:\n1. I do not agree.\n2. Ana m ege gị ntị.\n3. The ball field\n4. Girls on Monday and Wednesday, boys on Tuesday and Thursday, all on Friday\n5. Say what you want, listen, look for ideas, agree together.\n6. When somebody beats or threatens me",
+   "conclusion": "Two pairs act their dialogue. After each one the class shows with fingers, one to four, which steps it has seen. All say, \"Ka anyị kparịta ụka!\"",
+   "assignment": "1. Write your dialogue neatly with the names in front.\n2. Fill in: (a) Biko, gee m ___. (b) Ka anyị kparịta ___. (c) Ekweghị m, n'___ na ọ dị anya.\n3. Use one phrase of peace at home this week. Write what happened.\nAnswers:\n2. (a) ntị (b) ụka (c) ihi",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Nzọụkwụ anọ ruo udo (four steps to peace)",
+     "alt": "Four pictures of a girl and a boy: 1 she speaks, Kwuo ihe ị chọrọ. 2 an ear, Gee ntị. 3 a bulb for an idea, Chọọ echiche. 4 they reach out a hand, Kwekọrịta."
+    }
+   ]
+  },
+  {
+   "id": "p6-igbo-1-08",
+   "term": 1,
+   "week": 8,
+   "topic": "Nkenke Abụ: Anyanwụ",
+   "subtopic": "A short poem I: the sun",
+   "minutes": 40,
+   "covers": [
+    "Nkenke abụ"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. read a poem of eight lines with a fitting voice for each half\n2. find three places where the poet speaks of a thing as of a person\n3. explain how morning and noon differ in the poem\n4. write two lines about rain or wind in the same way",
+   "materials": "The poem on the board, a yellow paper circle, Figure 1.",
+   "previous_knowledge": "Pupils know the poems \"Ọnwa\" and \"Aka M\" and the times of the day.",
+   "introduction": "Let pupils stand still, eyes closed, and imagine: \"It is six in the morning. What do you hear? How does the air feel? Now it is one o'clock. What has changed on your skin?\" Collect words in two groups on the board, morning and noon.",
+   "presentation": "Step 1: Gụọ ya ugboro abụọ. (Read it two times.) Read the first four lines brightly and the last four slowly, as if you were hot. The poem was made for this lesson.\nAnyanwụ\nAnyanwụ ụtụtụ, nnọọ! (Morning sun, welcome!)\nỊ na-akpọte osisi na nnụnụ. (You wake the trees and the birds.)\nỌchịchịrị na-agba ọsọ, (Darkness runs away,)\nUbi na-achị ọchị. (The field laughs.)\nAnyanwụ ehihie, nwayọ, nwayọ! (Noon sun, gently, gently!)\nIsi na-ekpo m ọkụ. (My head is hot.)\nKa m nọdụ ala na ndò osisi (Let me sit down in the shade of a tree)\nRuo mgbe mgbede ga-abịa. (Until evening comes.)\n\nStep 2: Okwu na eserese. (Words and picture.) Draw Figure 1 on the board. Explain the new words with it: na-akpọte = wakes up; ọchịchịrị = darkness; ndò = shade (ndo with another tone means sorry). Pupils point to the line that fits each picture.\n\nStep 3: Ihe na-eme ka mmadụ. (Things that act like persons.) Ask, \"Can a field laugh? Can darkness run?\" The poet lets things do what only people do. Then we see them more strongly. Pupils find three places: the sun wakes the trees, darkness runs, the field laughs.\n\nStep 4: Olu abụọ. (Two voices.) Divide the class. The morning group stands and speaks with open arms. The noon group sits and wipes the forehead. Change over. Ask, \"In which line does the poet ask for something?\" (Lines 5 and 7.)\n\nStep 5: Dee ahịrị abụọ. (Write two lines.) Choose mmiri ozuzo (rain) or ifufe (wind). Help with doing words: na-agba egwu (dances), na-abụ abụ (sings), na-akụ aka n'ụzọ (knocks at the door). Example: \"Mmiri ozuzo na-agba egwu n'elu ụlọ.\" (The rain dances on the roof.) Pupils write two lines and read them with a voice that fits.\n\nBoard summary:\nAbụ: Anyanwụ (A poem: The sun)\nAnyanwụ ụtụtụ, nnọọ!\nỊ na-akpọte osisi na nnụnụ.\nỌchịchịrị na-agba ọsọ,\nUbi na-achị ọchị.\nAnyanwụ ehihie, nwayọ, nwayọ!\nIsi na-ekpo m ọkụ.\nKa m nọdụ ala na ndò osisi\nRuo mgbe mgbede ga-abịa.\nOkwu ọhụrụ (new words):\nna-akpọte = wakes up\nọchịchịrị = darkness\nndò = shade\nnwayọ = gently\nmgbede = evening\nIn a poem a thing may act like a person: the field laughs.\nỤtụtụ (morning): the poet is glad. Ehihie (noon): the poet is hot and asks for shade.",
+   "evaluation": "1. Whom does the poet greet in the first line?\n2. What does \"Ọchịchịrị na-agba ọsọ\" mean?\n3. Why does the poet want to sit under a tree?\n4. Name one thing in the poem that acts like a person.\n5. What is \"ndò\" in English?\n6. Say the first four lines by heart.\nAnswers:\n1. The morning sun\n2. Darkness runs away.\n3. The noon sun is hot; his or her head is hot.\n4. For example: the field laughs\n5. Shade\n6. Listen for clear words and a bright voice.",
+   "conclusion": "Hold up the yellow circle low, then high, then low on the other side. Pupils speak the lines that fit: morning, noon, and at the end softly, \"Ruo mgbe mgbede ga-abịa.\"",
+   "assignment": "1. Learn the whole poem by heart.\n2. Write your two lines about rain or wind neatly and draw a picture.\n3. Morning or noon? (a) Ubi na-achị ọchị. (b) Isi na-ekpo m ọkụ. (c) Ị na-akpọte osisi na nnụnụ.\nAnswers:\n3. (a) morning (b) noon (c) morning",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Anyanwụ ụtụtụ, anyanwụ ehihie (morning sun, noon sun)",
+     "alt": "Three pictures: in the morning sun, maize and a bird over a green field; at noon a sweating child under the sun; at noon a child in the shade of a tree, ndò osisi."
+    }
+   ]
+  },
+  {
+   "id": "p6-igbo-1-09",
+   "term": 1,
+   "week": 9,
+   "topic": "Ụzọ Ndị Igbo Si Achọ Mma: Ahụ na Uli",
+   "subtopic": "How the Igbo make themselves beautiful I: skin and uli",
+   "minutes": 40,
+   "covers": [
+    "Ụzọ ndị Igbo si achọ mma"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. name four things that were used for the beauty of the skin\n2. say what uli is and how it was used\n3. draw a pattern in the way of uli on paper\n4. explain why bleaching the skin is dangerous",
+   "materials": "Paper, black crayon or charcoal pencil, Figure 1.",
+   "previous_knowledge": "Pupils know ejiji, ihe olu, ịchafụ and the names of colours.",
+   "introduction": "Draw a curved line on the board, beside it three dots, then a spiral. \"Is this writing? Is it art? Many years ago you could have seen such signs in an Igbo town, but not on paper. Where do you think they were?\" (On the skin and on the walls of houses.)",
+   "presentation": "Step 1: Ịchọ mma. (Making oneself beautiful.) ịchọ mma = to adorn oneself, to seek beauty; mma = beauty; akpụkpọ ahụ = skin. People of all times have cared for their looks, for a feast, a wedding or simply to feel well. Ask what people do today before a feast.\n\nStep 2: Ihe anọ. (Four things.) Read and explain.\nude aki = cream from palm kernels: it makes the skin soft\nnzu = white chalk: used for white signs on the body\nuhie = red camwood powder: it gives the skin a red shine\nuli = the dark juice of plants: used for drawing on skin\nAll four come from nature round about the house. (In some places the names sound a little different.)\n\nStep 3: Uli. (Drawing with uli.) Tell the class: women above all were masters of uli. They drew with a thin stick or a small knife that did not cut. The lines were at first pale and then became dark. After some days they went away again. Uli was also painted on the walls of houses with coloured earth. Today artists still use such lines in their pictures.\n\nStep 4: Ka anyị see uli. (Let us draw in this way.) Draw Figure 1 on the board: a curved line, a spiral, dots, a row of small points, a leaf form. Much space stays empty; that is part of the beauty. Pupils make their own pattern on paper with at most three of these signs. We draw on paper only, for unknown juices and inks can hurt the skin.\n\nStep 5: Akpụkpọ ahụ gị mara mma. (Your skin is beautiful.) Say firmly, \"Dark skin and light skin are both beautiful. Creams that make the skin lighter can damage it badly. Nobody needs them.\" Pupils repeat: \"Akpụkpọ ahụ m mara mma.\" (My skin is beautiful.) Clean water, soap, some oil or cream and sleep are enough.\n\nBoard summary:\nỤzọ Ndị Igbo Si Achọ Mma (How the Igbo make themselves beautiful)\nịchọ mma = to adorn oneself\nakpụkpọ ahụ = skin\nude aki = cream from palm kernels\nnzu = white chalk\nuhie = red camwood powder\nuli = dark plant juice for drawing on the skin\nUli: Ndị nwaanyị ji ya ese ihe n'ahụ na n'ụlọ. = Women drew with it on the body and on houses.\nIt went away after some days.\nAkara uli (signs): curved line, spiral, dots, leaf\nAkpụkpọ ahụ m mara mma. = My skin is beautiful.\nDo not use creams that make the skin lighter.",
+   "evaluation": "1. What does \"ịchọ mma\" mean?\n2. What is nzu?\n3. What is uli made from?\n4. Where was uli drawn? Name two places.\n5. Did uli stay on the skin for ever?\n6. Why should nobody use creams that make the skin lighter?\nAnswers:\n1. To adorn oneself, to make oneself beautiful\n2. White chalk\n3. The dark juice of plants\n4. On the skin and on the walls of houses\n5. No, it went away after some days.\n6. They can damage the skin, and every skin is beautiful as it is.",
+   "conclusion": "Lay the pattern sheets beside one another as a long wall. Pupils walk past and say to one maker, \"Uli gị mara mma!\" (Your uli is beautiful!)",
+   "assignment": "1. Make a border for your exercise book with two uli signs.\n2. Match: (a) uhie (b) ude aki (c) akpụkpọ ahụ with skin, red camwood powder, palm kernel cream.\n3. Ask an older woman or man how people prepared for a feast when they were young. Write two sentences.\nAnswers:\n2. (a) red camwood powder (b) palm kernel cream (c) skin",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Akara n'ụdị uli (signs in the way of uli)",
+     "alt": "Dark signs on a light ground with much empty space: a curved line, three dots, a spiral, a leaf and a row of points."
+    }
+   ],
+   "care": "Read this first: draw on paper only, never on the skin with unknown juice or ink. Say firmly that every skin colour is beautiful and that bleaching creams are dangerous. Do not compare pupils."
+  },
+  {
+   "id": "p6-igbo-1-10",
+   "term": 1,
+   "week": 10,
+   "topic": "Ejije: Ebele na Ule Ya",
+   "subtopic": "A play I: Ebele and her test",
+   "minutes": 40,
+   "covers": [
+    "Ejije"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. read a play with four persons and stage instructions\n2. say which right of a child the play is about\n3. explain how the family finds an answer that is good for all\n4. act the play with a clear voice and fitting movements",
+   "materials": "The play on the board or copied, a basket with paper tomatoes, a book bag, Figure 1.",
+   "previous_knowledge": "Pupils know the rights of children and can read a written play with instructions in brackets.",
+   "introduction": "Put a book bag on one chair and a basket on another. Stand between them, look at your watch, look at the bag, look at the basket, sigh. Ask, \"What is this person's trouble? What would you do first?\" Say, \"In our play a girl stands just here.\"",
+   "presentation": "Step 1: Okwu ọhụrụ. (New words.) ule = test, examination; ịre tomato = to sell tomatoes; ọrụ hiri nne = the work is much; mgbe m lọtara = when I have come back; ruuru = is due to, is the right of.\n\nStep 2: Gụọ ejije. (Read the play.) Four pupils read; the class listens for the moment when the father changes his mind.\nNdị na-eme ejije: Ebele, Nna, Nne, Onye nkuzi\nNNA: (ji nkata) Ebele, taa ị gaghị aga ụlọ akwụkwọ. Ị ga-aga ere tomato. (with a basket: Ebele, today you will not go to school. You will go and sell tomatoes.)\nEBELE: Nna m, biko! Anyị nwere ule taa. (My father, please! We have a test today.)\nNNA: Ma onye ga-ere tomato? (But who will sell the tomatoes?)\nNNE: M ga-ere ha n'ụtụtụ a. (I shall sell them this morning.)\nONYE NKUZI: (abata) Ndewonụ! Ule ga-amalite ugbu a. Ebele, ị na-abịa? (comes in: Greetings! The test will begin now. Ebele, are you coming?)\nNNA: Onye nkuzi, ọrụ hiri nne n'ụlọ a. (Teacher, there is much work in this house.)\nONYE NKUZI: Ọ bụ eziokwu. Ma agụmakwụkwọ ruuru nwa ọ bụla. (That is true. But education is the right of every child.)\nEBELE: Nna m, mgbe m lọtara, m ga-enyere gị aka n'ubi. (My father, when I have come back I shall help you on the farm.)\nNNA: (chee echiche) Ọ dị mma. Gaa, nwa m! (thinks: It is all right. Go, my child!)\nEBELE: Daalụ, nna m! (gbara ọsọ gaa) (Thank you, my father! runs off)\nNNA NA NNE: Mee nke ọma! (Do well!)\n\nStep 3: Ghọta ya. (Understand it.) Draw Figure 1 on the board. Ask, \"Is the father a bad man?\" (No. He has a real worry.) \"What does each person give?\" (The mother sells, Ebele will help later, the teacher explains, the father lets her go.) \"Which right is it about?\" (Agụmakwụkwọ.)\n\nStep 4: Mee ejije. (Act the play.) Groups of four practise for eight minutes. The father thinks for three full seconds before he answers; the class must see it. Two groups play.\n\nStep 5: Ka anyị kwurịta ya. (Let us talk about it.) \"Is it wrong for children to help?\" (No, helping is good, but not in school time and not with work that is too heavy.) \"What could the family do next week so that the trouble does not come back?\" Collect ideas: sell in the afternoon, share the days, plan ahead.\n\nBoard summary:\nEjije: Ebele na Ule Ya (A play: Ebele and her test)\nNdị na-eme ejije: Ebele, Nna, Nne, Onye nkuzi\n1. Nna chọrọ ka Ebele ree tomato. = Father wants Ebele to sell tomatoes.\n2. Ebele nwere ule. = Ebele has a test.\n3. Nne ga-ere tomato n'ụtụtụ. = Mother will sell the tomatoes in the morning.\n4. Ebele ga-enye aka mgbe ọ lọtara. = Ebele will help when she has come back.\nAgụmakwụkwọ ruuru nwa ọ bụla. = Education is the right of every child.\nOkwu ọhụrụ: ule = test; ọrụ hiri nne = the work is much; mee nke ọma = do well",
+   "evaluation": "1. What does the father want Ebele to do?\n2. Gịnị ka Ebele nwere taa?\n3. Onye ga-ere tomato n'ụtụtụ?\n4. What does the teacher say about education?\n5. What does Ebele promise?\n6. When is it wrong to let a child work? Name one case.\nAnswers:\n1. To go and sell tomatoes\n2. O nwere ule. (a test)\n3. Ọ bụ nne ya. (her mother)\n4. It is the right of every child (Agụmakwụkwọ ruuru nwa ọ bụla).\n5. To help her father on the farm when she has come back\n6. For example: in school time, or when the work is too heavy or dangerous",
+   "conclusion": "All stand up, look at the door through which Ebele ran and call, \"Mee nke ọma!\" Ask three pupils for the sentence of the play that they will remember.",
+   "assignment": "1. Read the play at home with others.\n2. Who says it? (a) Mee nke ọma! (b) Ma onye ga-ere tomato? (c) Anyị nwere ule taa.\n3. Write what Ebele and her father say to each other in the evening: four lines in Igbo.\nAnswers:\n2. (a) Nna na Nne (b) Nna (c) Ebele",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Ndị na-eme ejije (the persons of the play)",
+     "alt": "Father with a basket of tomatoes says: Gaa ree tomato. Ebele with a school bag says: Anyị nwere ule taa! Beside them stand Nne and Onye nkuzi."
+    }
+   ],
+   "care": "Read this first: some pupils work to help their family. Speak of it with respect, do not blame parents, and talk alone with a pupil who often misses school because of work."
+  },
+  {
+   "id": "p6-igbo-2-01",
+   "term": 2,
+   "week": 1,
+   "topic": "Ọnụọgụgụ 1 Ruo 500: Tebụl Ụlọ Akwụkwọ",
+   "subtopic": "Numbers II: reading a school table to five hundred",
+   "minutes": 40,
+   "covers": [
+    "Ọnụọgụgụ 1 - 500"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. read a table and say its numbers in Igbo\n2. name the classes with nke mbụ to nke isii\n3. compare numbers with \"karịa\" and \"kacha\"\n4. add up a column step by step and say the total in Igbo",
+   "materials": "Figure 1 on the board, exercise books, number cards.",
+   "previous_knowledge": "Pupils can read and write all numbers from 1 to 500 and add in Igbo with gbakwunye and bụ.",
+   "introduction": "Ask, \"How many pupils are in our class today? Count in Igbo, one after the other!\" Each pupil says one number. Then ask, \"And how many are in the whole school? Must we call everybody into the yard to find out?\" (No, each class can count and somebody adds up.)",
+   "presentation": "Step 1: Nke mbụ ruo nke isii. (First to sixth.) Write and read: Praịmarị nke mbụ, nke abụọ, nke atọ, nke anọ, nke ise, nke isii. (Primary one to six.) For counting we say otu, but for the order we say nke mbụ, the first. The others are easy: nke and the number.\n\nStep 2: Gụọ tebụl. (Read the table.) Draw Figure 1 on the board. It belongs to an invented school. A pupil points, the class reads.\nPraịmarị nke mbụ: 90, iri itoolu\nPraịmarị nke abụọ: 85, iri asatọ na ise\nPraịmarị nke atọ: 88, iri asatọ na asatọ\nPraịmarị nke anọ: 80, iri asatọ\nPraịmarị nke ise: 82, iri asatọ na abụọ\nPraịmarị nke isii: 75, iri asaa na ise\n\nStep 3: Karịa na kacha. (More than, and most.) Read and let pupils find more examples.\nPraịmarị nke mbụ kacha nwee ọtụtụ ụmụ akwụkwọ. (Primary one has the most pupils.)\nIri asatọ na asatọ karịrị iri asatọ na ise. (88 is more than 85.)\nAsk, \"By how many?\" 88 − 85 = 3, atọ. \"What is the difference between the biggest and the smallest class?\" 90 − 75 = 15, iri na ise.\n\nStep 4: Ha niile. (All together.) Add step by step. The class says each result in Igbo.\n90 + 85 = 175: otu narị na iri asaa na ise\n175 + 88 = 263: narị abụọ na iri isii na atọ\n263 + 80 = 343: narị atọ na iri anọ na atọ\n343 + 82 = 425: narị anọ na iri abụọ na ise\n425 + 75 = 500: narị ise\n\"Ụlọ akwụkwọ a nwere ụmụ akwụkwọ narị ise.\" (This school has five hundred pupils.)\n\nStep 5: Jụọ ajụjụ. (Ask questions.) Pairs ask each other three questions about the table. Model: \"Mmadụ ole nọ na Praịmarị nke anọ?\" (How many are in Primary four?) \"Mmadụ iri asatọ.\" One question must need a sum, for example: \"How many are in Primary five and six together?\" 82 + 75 = 157, otu narị na iri ise na asaa.\n\nBoard summary:\nTebụl Ụlọ Akwụkwọ (A school table)\nnke mbụ = first; nke abụọ = second; nke atọ = third\nnke anọ = fourth; nke ise = fifth; nke isii = sixth\nPraịmarị nke mbụ: 90; nke abụọ: 85; nke atọ: 88\nnke anọ: 80; nke ise: 82; nke isii: 75\n90 + 85 + 88 + 80 + 82 + 75 = 500\nHa niile dị narị ise. = They are 500 all together.\n88 karịrị 85. = 88 is more than 85.\nkacha = most\nMmadụ ole nọ na Praịmarị nke anọ? Mmadụ iri asatọ.\n= How many are in Primary 4? 80 people.",
+   "evaluation": "1. How do we say \"the first\" and \"the sixth\" in Igbo?\n2. Mmadụ ole nọ na Praịmarị nke atọ? Answer in Igbo.\n3. Which class has the fewest pupils?\n4. Primary 1 and Primary 2 together: give the number in Igbo.\n5. Say in Igbo: \"90 is more than 80.\"\n6. Three pupils leave Primary 6. How many are left in it?\nAnswers:\n1. nke mbụ, nke isii\n2. Mmadụ iri asatọ na asatọ (88)\n3. Primary 6 (75)\n4. otu narị na iri asaa na ise (175)\n5. Iri itoolu karịrị iri asatọ.\n6. 75 − 3 = 72, iri asaa na abụọ",
+   "conclusion": "Six pupils stand in a line and call out their place: \"Abụ m nke mbụ! Abụ m nke abụọ!\" and so on. Mix them and let them find their places again.",
+   "assignment": "1. Make a table of the number of boys and girls in your class. Write each number also in Igbo words.\n2. In a library there are 120 Igbo books, 95 Hausa books and 215 English books. How many are they all together? Answer in Igbo.\n3. Write in order from the smallest: narị anọ na iri; narị anọ na iri anọ; narị anọ na anọ.\nAnswers:\n2. 120 + 95 + 215 = 430, narị anọ na iri atọ\n3. narị anọ na anọ (404), narị anọ na iri (410), narị anọ na iri anọ (440)",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Ụmụ akwụkwọ na Praịmarị isii (pupils in six classes)",
+     "alt": "A table of the classes: Primary 1 has 90 pupils, 2 has 85, 3 has 88, 4 has 80, 5 has 82 and 6 has 75, with the Igbo words. All together 500; the words are to be found."
+    }
+   ]
+  },
+  {
+   "id": "p6-igbo-2-02",
+   "term": 2,
+   "week": 2,
+   "topic": "Ọrụ Ụmụaka",
+   "subtopic": "The duties of children",
+   "minutes": 40,
+   "covers": [
+    "Orubere na ọrụ ụmụaka"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. name five duties of a child at home, at school and in the community\n2. join a right with the duty that goes with it\n3. tell a fitting task from a task that is too heavy or dangerous\n4. plan a day with time for learning, helping, playing and rest",
+   "materials": "Word cards in two colours, Figure 1, paper for a day plan.",
+   "previous_knowledge": "Pupils know six rights of a child and the sentence \"Nwa ọ bụla kwesịrị inwe ...\"",
+   "introduction": "Remind the class of the library box or the class broom. \"Everybody has the right to use it. Last week it lay about broken. Who has the duty to care for it?\" Let pupils finish: \"If all may use a thing, then all must ...\"",
+   "presentation": "Step 1: Ihe ruuru m na ọrụ m. (My right and my duty.) ihe ruuru m = what is due to me; ọrụ m = my work, my duty. A right and a duty are like two hands. I have the right to be heard, and I listen to others.\n\nStep 2: Aka abụọ. (Two hands.) Draw Figure 1 on the board. Read each pair.\nagụmakwụkwọ: Ana m agụ akwụkwọ nke ọma. (education: I study well.)\nmmiri ọma: Anaghị m emetọ iyi. (good water: I do not make the stream dirty.)\noge egwuregwu: Ana m ekwe ka ndị ọzọ gwuo egwu. (time to play: I let others play too.)\nnchekwa: Anaghị m emerụ onye ọ bụla ahụ. (safety: I hurt nobody.)\nSay clearly, \"A child who forgets a duty does not lose the right. A right stays.\"\n\nStep 3: N'ụlọ, n'ụlọ akwụkwọ, n'obodo. (At home, at school, in town.) Collect duties and bring them into Igbo.\nAna m edozi akwa ndina m. (I make my bed.)\nAna m asa efere. (I wash plates.)\nAna m abịa n'oge. (I come on time.)\nAna m elekọta akwụkwọ m. (I take care of my books.)\nAna m ekele ndị agbata obi. (I greet the neighbours.)\nBoys and girls do these things in the same way.\n\nStep 4: Ọrụ kwesịrị nwata. (Work that suits a child.) Read; pupils say \"O kwesịrị\" (it fits) or \"O kwesịghị\" (it does not fit) and give the reason.\nwashing plates after food (O kwesịrị)\ncarrying a bag of cement (O kwesịghị: too heavy)\nselling on a busy road during school time (O kwesịghị: danger, and school is missed)\nwatering the garden (O kwesịrị)\nspraying poison against insects (O kwesịghị: poison)\n\nStep 5: Atụmatụ ụbọchị m. (My day plan.) Pupils draw a line from six in the morning to nine in the evening and write in Igbo words: ụlọ akwụkwọ, inye aka, egwuregwu, ihe omume ụlọ (homework), nri, ụra. Partners check: is there time for all, also for play and rest?\n\nBoard summary:\nỌrụ Ụmụaka (The duties of children)\nihe ruuru m = my right; ọrụ m = my duty\nN'ụlọ: Ana m asa efere. = At home: I wash plates.\nN'ụlọ akwụkwọ: Ana m abịa n'oge. = At school: I come on time.\nN'obodo: Ana m ekele ndị agbata obi. = In town: I greet the neighbours.\nRight and duty:\nagụmakwụkwọ: Ana m agụ akwụkwọ nke ọma.\nmmiri ọma: Anaghị m emetọ iyi.\nnchekwa: Anaghị m emerụ onye ọ bụla ahụ.\nO kwesịrị = it fits; o kwesịghị = it does not fit\nWork for a child is not too heavy, not dangerous and not in school time.",
+   "evaluation": "1. What does \"ọrụ m\" mean?\n2. Name two duties at home. Use Igbo.\n3. Which duty belongs to the right to education?\n4. Fits or does not fit: a child carries a bag of cement?\n5. Does a child lose a right when he or she forgets a duty?\n6. Say in Igbo: \"I come on time.\"\nAnswers:\n1. My work, my duty\n2. For example: Ana m asa efere. Ana m edozi akwa ndina m.\n3. To study well (Ana m agụ akwụkwọ nke ọma.)\n4. It does not fit, it is too heavy (O kwesịghị).\n5. No, the right stays.\n6. Ana m abịa n'oge.",
+   "conclusion": "Pupils hold out the left hand and say a right, then the right hand and say the duty. They put the hands together. One pair after the other speaks aloud.",
+   "assignment": "1. Copy your day plan neatly and try it for three days.\n2. O kwesịrị or o kwesịghị? (a) ịza ụlọ (b) ibu ibu dị oke arọ (to carry a very heavy load) (c) ịgụrụ nwanne m akwụkwọ (to read to my brother or sister)\n3. Write two rights and the duty that goes with each.\nAnswers:\n2. (a) O kwesịrị (b) O kwesịghị (c) O kwesịrị",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Aka abụọ: ihe ruuru m na ọrụ m (two hands: right and duty)",
+     "alt": "Two hands. Left Ihe ruuru m, my right: agụmakwụkwọ, mmiri ọma. Right Ọrụ m, my duty: Ana m agụ akwụkwọ. Anaghị m emetọ iyi."
+    }
+   ],
+   "care": "Read this first: the duties are only work that is light, safe and outside school time. A pupil who tells of heavy or dangerous work needs your help after the lesson, not questions before the class."
+  },
+  {
+   "id": "p6-igbo-2-03",
+   "term": 2,
+   "week": 3,
+   "topic": "Aghọtaazaa: Enyi",
+   "subtopic": "Reading and understanding II: the elephant",
+   "minutes": 40,
+   "covers": [
+    "Aghọtaaza"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. read a text of facts with understanding\n2. put facts into a table with four headings\n3. answer questions in full Igbo sentences\n4. tell what is a fact in the text and what is only in tales",
+   "materials": "The text on the board, a tape or rope of three metres, Figure 1.",
+   "previous_knowledge": "Pupils have read the text about bees and know the tale of Mbe, Enyi and Enyi Mmiri.",
+   "introduction": "Lay a rope of three metres along the wall upwards, or measure it on the floor. \"An animal can be as high as this. If it stood here, its back would be near the ceiling. It has no hands, and yet it can pick up a fruit from the ground. How?\" (With its trunk. It is the elephant, enyi.)",
+   "presentation": "Step 1: Tupu ịgụ. (Before reading.) Ask, \"What do you want to know about the elephant?\" Write three questions of the pupils on the board. New words: kacha ibu = biggest; ntụ ntụ = grey; imi = nose, here the trunk; ọdụ enyi = tusk, ivory (ọdụ with another tone means tail); ogige = here: a protected park; iwu = law.\n\nStep 2: Gụọ ya. (Read it.) Silently first, then aloud, one sentence each.\nEnyi\nEnyi bụ anụmanụ kacha ibu n'elu ala. (The elephant is the biggest animal on land.)\nỌ na-acha ntụ ntụ. (It is grey.)\nO nwere ntị abụọ buru ibu na imi dị ogologo. (It has two big ears and a long nose.)\nO ji imi ya ewere nri. (It takes its food with its nose.)\nO ji ya etinye mmiri n'ọnụ. (With it, it puts water into its mouth.)\nEnyi na-ata ahịhịa, akwụkwọ osisi na mkpụrụ osisi. (The elephant eats grass, leaves and fruit.)\nỌ naghị eri anụ. (It does not eat meat.)\nỤmụ enyi na nne ha na-agakọ ọnụ. (Young elephants and their mothers walk together.)\nỤfọdụ ndị mmadụ na-egbu enyi n'ihi ọdụ ya. (Some people kill elephants because of the tusks.)\nYa mere, enyi fọdụrụ na Naịjirịa adịghị ọtụtụ. (So the elephants left in Nigeria are not many.)\nIwu na-echebe ha. (The law protects them.)\nỤfọdụ bi n'Ogige Yankari na Steeti Baụchị. (Some live in Yankari Park in Bauchi State.)\n\nStep 3: Tebụl ihe ndị mere eme. (A table of facts.) Draw Figure 1 on the board. Pupils read the labels, then fill a table with four headings: Ahụ (body), Nri (food), Ndụ (life), Nsogbu (trouble). For example, under Nri: ahịhịa, akwụkwọ osisi, mkpụrụ osisi.\n\nStep 4: Eziokwu ka ọ bụ akụkọ. (Fact or tale.) Read; pupils call \"eziokwu\" or \"akụkọ ifo\". \"The elephant takes food with its trunk.\" (eziokwu) \"The elephant pulled a rope against the hippopotamus because of Mbe.\" (akụkọ ifo) \"The elephant laughed at the tortoise.\" (akụkọ ifo) \"Elephants eat grass.\" (eziokwu)\n\nStep 5: Echiche gị. (Your thought.) Ask, \"Why should people protect the elephant?\" Lead to: \"Ka anyị chebe anụmanụ.\" (Let us protect animals.) Look again at the three questions of the beginning. Which were answered? Where could we find the others? (In a book, from somebody who has visited the park.)\n\nBoard summary:\nEnyi (The elephant)\nEnyi bụ anụmanụ kacha ibu n'elu ala. = The elephant is the biggest animal on land.\nỌ na-acha ntụ ntụ. = It is grey.\nO ji imi ya ewere nri. = It takes its food with its nose.\nỌ na-ata ahịhịa. Ọ naghị eri anụ. = It eats grass. It does not eat meat.\nEnyi fọdụrụ na Naịjirịa adịghị ọtụtụ. = The elephants left in Nigeria are not many.\nIwu na-echebe ha. = The law protects them.\nOkwu ọhụrụ: ntụ ntụ = grey; ọdụ enyi = tusk; iwu = law; ichebe = to protect\nEziokwu = fact; akụkọ ifo = tale",
+   "evaluation": "1. Kedu anụmanụ kacha ibu n'elu ala?\n2. Kedu agba enyi?\n3. Name two things that the elephant eats. Use Igbo.\n4. What does it do with its trunk? Name two things.\n5. Why are only few elephants left in Nigeria?\n6. Fact or tale: \"The elephant laughed at the tortoise.\"\nAnswers:\n1. Enyi bụ anụmanụ kacha ibu n'elu ala.\n2. Ọ na-acha ntụ ntụ. (grey)\n3. Any two: ahịhịa, akwụkwọ osisi, mkpụrụ osisi\n4. It takes food and puts water into its mouth.\n5. People have killed them because of their tusks.\n6. Tale (akụkọ ifo)",
+   "conclusion": "Pupils swing one arm in front of the nose like a trunk, pick up a pencil from the desk with it and say, \"O ji imi ya ewere nri.\" Then all read the first sentence of the text once more.",
+   "assignment": "1. Draw an elephant and write four Igbo words on its parts.\n2. Correct the false sentences: (a) Enyi na-eri anụ. (b) Enyi na-acha edo edo.\n3. Write four facts about an animal of your area in Igbo.\nAnswers:\n2. (a) Enyi anaghị eri anụ. (b) Enyi na-acha ntụ ntụ.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Akụkụ ahụ enyi (parts of the elephant)",
+     "alt": "An elephant from the side with four labels: ntị, ear; imi, the nose or trunk; ọdụ enyi, the tusk; ụkwụ, a leg."
+    }
+   ]
+  },
+  {
+   "id": "p6-igbo-2-04",
+   "term": 2,
+   "week": 4,
+   "topic": "Ịzụ na Ịṅụ Ọgwụ: Ọgwụ Kwesịrị Nlezi Anya",
+   "subtopic": "Medicine I: medicine needs care",
+   "minutes": 40,
+   "covers": [
+    "Ịzụ/ịṅụ ọgwụ agharaaghara"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. explain what it means to buy or take medicine carelessly\n2. read a packet and find name, amount and last date\n3. name five rules for safe medicine\n4. say in Igbo that only an adult gives medicine",
+   "materials": "A drawn or empty and clean medicine packet, Figure 1. No real medicine.",
+   "previous_knowledge": "Pupils know ọgwụ, dọkịta, onye nọọsụ and ụlọ ọgwụ from the play about the clinic in Primary 4.",
+   "introduction": "Show a key and a lock. \"One key opens one lock. Put a wrong key into it and it breaks. A medicine is like a key. Who knows which key fits which illness?\" (Dọkịta, onye nọọsụ, a trained seller in a pharmacy.)",
+   "presentation": "Step 1: Ihe agharaaghara pụtara. (What careless use means.) agharaaghara = without order, carelessly. ịzụ ọgwụ = to buy medicine; ịṅụ ọgwụ = to take medicine. A person who takes medicine without knowing the illness, takes too much of it, or swallows what a neighbour had left, uses it agharaaghara.\n\nStep 2: Ihe nwere ike ime. (What can happen.) Read and explain.\nỌrịa agaghị ala. (The illness will not go away.)\nỌgwụ karịrị akarị nwere ike igbu mmadụ. (Too much medicine can kill a person.)\nỌgwụ ochie nwere ike imerụ ahụ. (Old medicine can harm the body.)\n\nStep 3: Gụọ mkpọ ọgwụ. (Read the packet.) Draw Figure 1 on the board. Pupils find four things: aha ọgwụ (the name), ole (how much and how often), ụbọchị ngwụcha (the last date), nọmba NAFDAC (the number of the office that checks medicine in Nigeria). Today's date is on the board. A packet whose last date is over goes back to a pharmacy or to an adult; nobody takes it.\n\nStep 4: Iwu ise. (Five rules.) Read. Pupils say why each one matters.\n1. Gaa ụlọ ọgwụ mbụ. (Go to the clinic first.)\n2. Zụta ọgwụ n'ụlọ ahịa ọgwụ, ọ bụghị n'ụgbọala. (Buy medicine in a pharmacy, not in a bus.)\n3. Ṅụọ naanị ole dọkịta kwuru. (Take only as much as the doctor said.)\n4. Enyela onye ọzọ ọgwụ gị. (Do not give your medicine to another person.)\n5. Debe ọgwụ n'ebe ụmụaka anaghị eru. (Keep medicine where children do not reach.)\n\nStep 5: Ọ bụrụ na ... (If ...) Read a case; pupils answer.\nYour little sister finds red tablets and thinks they are sweets. (Take them away and call an adult at once. If she has swallowed one, an adult takes her and the packet to the clinic at once, even if she feels well.)\nYour head hurts and nobody is at home. (Drink water, lie down, wait for an adult or ask a trusted neighbour to call one. Take nothing.)\nAll repeat: \"Naanị onye okenye na-enye m ọgwụ.\" (Only an adult gives me medicine.)\n\nBoard summary:\nỊzụ na Ịṅụ Ọgwụ (Buying and taking medicine)\nagharaaghara = carelessly, without order\nMkpọ ọgwụ (the packet):\naha ọgwụ = name of the medicine\nole = how much\nụbọchị ngwụcha = last date\nnọmba NAFDAC = NAFDAC number\nIwu ise (five rules):\n1. Gaa ụlọ ọgwụ mbụ.\n2. Zụta ọgwụ n'ụlọ ahịa ọgwụ.\n3. Ṅụọ naanị ole dọkịta kwuru.\n4. Enyela onye ọzọ ọgwụ gị.\n5. Debe ọgwụ n'ebe ụmụaka anaghị eru.\nNaanị onye okenye na-enye m ọgwụ. = Only an adult gives me medicine.",
+   "evaluation": "1. What does \"ịṅụ ọgwụ agharaaghara\" mean?\n2. What is \"ụbọchị ngwụcha\"?\n3. Where should medicine be bought?\n4. Bola had the same cough last month and offers you the rest of the syrup. What do you say?\n5. What can too much medicine do?\n6. Say in Igbo: \"Only an adult gives me medicine.\"\nAnswers:\n1. Taking medicine carelessly, without order\n2. The last date on which the medicine may be used\n3. In a pharmacy (ụlọ ahịa ọgwụ)\n4. No, thank you. It was meant for you. I tell my mother or go to the clinic.\n5. It can harm or even kill.\n6. Naanị onye okenye na-enye m ọgwụ.",
+   "conclusion": "Ask the riddle, \"A key that heals and a key that kills. What is it?\" (Ọgwụ.) Each pupil names one rule while leaving the seat for the break.",
+   "assignment": "1. Copy the five rules, choose one and make a small poster of it.\n2. Together with an adult, look where medicine is kept at home. Is rule 5 kept? Touch nothing yourself.\n3. Right or wrong? (a) I take two tablets instead of one to get well faster. (b) I show an adult tablets that I have found. (c) We buy medicine from a man in the bus.\nAnswers:\n3. (a) wrong (b) right (c) wrong",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Gụọ mkpọ ọgwụ (read the packet)",
+     "alt": "A made-up medicine packet. Four labels: 1 aha, the name; 2 ole, one tablet two times a day; 3 ụbọchị ngwụcha, EXP 06/2031; 4 nọmba, NAFDAC No. Not a real medicine."
+    }
+   ],
+   "care": "Read this first: bring no real medicine, only an empty clean packet or the drawing. If a child has swallowed medicine by mistake, do not make the child vomit; go to the nearest clinic or hospital at once and take the packet along."
+  },
+  {
+   "id": "p6-igbo-2-05",
+   "term": 2,
+   "week": 5,
+   "topic": "Nzikọrịta Ozi: N'Oge Gboo",
+   "subtopic": "Sending messages I: in the old days",
+   "minutes": 40,
+   "covers": [
+    "Nzikọrịta ozi (Keọdịnala na keugbu a)"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. name four ways in which people sent messages long ago\n2. tell what each way was good for\n3. call out a message like a town crier\n4. pass on a message without changing it",
+   "materials": "An empty tin and a stick as ogene, a small box as ekwe, Figure 1.",
+   "previous_knowledge": "Pupils know ozi and have written a short message in Primary 3.",
+   "introduction": "Whisper a sentence into the ear of the first pupil: \"Echi, wetanụ mmiri na azịza.\" (Tomorrow bring water and a broom.) It goes from ear to ear to the last one, who says it aloud. Laugh about the result. \"How did a whole town get a message without phone and radio, and without this trouble?\"",
+   "presentation": "Step 1: Ozi. (A message.) ozi = message; izi ozi = to send a message; onye ozi = messenger. Nzikọrịta ozi means that people send messages to one another. A message needs three: one who sends it, the message, and one who gets it.\n\nStep 2: Ụzọ anọ. (Four ways.) Draw Figure 1 on the board. Read and let pupils imitate the sound.\nogene: a metal bell without a clapper. It says, \"Geenụ ntị!\" (Listen!) before the words.\nekwe: a hollow wood with slits. Its loud sound calls people together from far away.\nopi: a horn that is blown. It carries far over the farms.\nonye ozi: a person who walks and tells the words. He or she can also bring back the answer.\nMany towns had one person who went round in the evening with the ogene and told the news. English calls him the town crier.\n\nStep 3: Mkpọsa n'obodo. (An announcement in the town.) Read it with a strong voice; beat the tin three times first.\n\"Ndị obodo anyị, geenụ ntị! Echi, n'ụtụtụ, anyị ga-aza ụzọ iyi. Onye ọ bụla weta azịza. Onye nụrụ, ya gwa ibe ya!\" (People of our town, listen! Tomorrow morning we shall sweep the way to the stream. Everybody bring a broom. Whoever has heard it, tell the others!)\nAsk, \"What? When? Where? Who?\" A good message answers all four.\n\nStep 4: Bụrụ onye ozi. (Be a messenger.) Groups write an announcement for the school, for example a sports day or a lost bag. One pupil beats the tin and calls it out. The others check with the four questions.\n\nStep 5: Uru na nsogbu. (Good points and troubles.) Ask, \"What was good about the old way?\" (Everybody could hear it, it needed no light and no money.) \"What was hard?\" (It did not reach far beyond the town; words could change on the way.) Some towns still use the ogene today.\n\nBoard summary:\nNzikọrịta Ozi n'Oge Gboo (Sending messages in the old days)\nozi = message; onye ozi = messenger\nogene = metal bell: \"Geenụ ntị!\"\nekwe = hollow wood that is beaten: it calls people together\nopi = horn: it carries far\nAjụjụ anọ (four questions): Gịnị? Mgbe ole? Ebee? Onye?\n= What? When? Where? Who?\nMkpọsa (announcement):\nNdị obodo anyị, geenụ ntị! Echi, n'ụtụtụ, anyị ga-aza ụzọ iyi. Onye ọ bụla weta azịza.\nUru: everybody hears it. Nsogbu: it does not reach far.\noge gboo = the old days",
+   "evaluation": "1. What does \"ozi\" mean?\n2. What is an ogene?\n3. What did the ekwe do?\n4. Which four questions does a good message answer?\n5. In the announcement: what should people bring?\n6. Name one trouble with messages of the old days.\nAnswers:\n1. Message\n2. A metal bell without a clapper that is beaten\n3. It called people together.\n4. Gịnị? Mgbe ole? Ebee? Onye? (What? When? Where? Who?)\n5. A broom (azịza)\n6. For example: It did not reach far. The words could change on the way.",
+   "conclusion": "Play the whisper game once more. This time everybody repeats the sentence softly to the sender before passing it on. Compare the result: now it is nearly right. Say, \"Whoever repeats a message keeps it safe.\"",
+   "assignment": "1. Write an announcement for your street in Igbo or half in Igbo: what, when, where, who.\n2. Match: (a) opi (b) onye ozi (c) ekwe with messenger, horn, hollow wood.\n3. Ask an older person how news came to the village in his or her childhood. Write down one thing.\nAnswers:\n2. (a) horn (b) messenger (c) hollow wood",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Ụzọ anọ e si ezi ozi n'oge gboo (four ways of sending messages long ago)",
+     "alt": "Four boxes: ogene, a metal bell with a stick; ekwe, a hollow wood with two openings and a slit; opi, a horn; onye ozi, a messenger who speaks to a woman."
+    }
+   ]
+  },
+  {
+   "id": "p6-igbo-2-06",
+   "term": 2,
+   "week": 6,
+   "topic": "Ilu: Mmadụ na Ibe Ya",
+   "subtopic": "Proverbs II: one person and the others",
+   "minutes": 40,
+   "covers": [
+    "Ilu dị mfe"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. read and explain four more Igbo proverbs\n2. say which proverb fits a given case and why\n3. act a proverb without words\n4. put a proverb into a short story",
+   "materials": "Proverb cards cut in two halves, Figure 1.",
+   "previous_knowledge": "Pupils know four proverbs of the first term and look for picture and meaning.",
+   "introduction": "Point with a finger to the window and pretend to cry without a sound. \"What do you think? Is it about nothing?\" Pupils guess that something must be there. \"A child cries and points. Clever people look where the finger points. An Igbo proverb says so too.\"",
+   "presentation": "Step 1: Ọkara na ọkara. (Half and half.) Give out the halves of the four proverbs of the first term. Pupils walk about and find their partner. Each pair reads its proverb aloud.\n\nStep 2: Ilu anọ ọhụrụ. (Four new proverbs.) Read, look for the picture, then for the meaning.\n1. Okenye anaghị anọ n'ụlọ, ewu amụọ n'ọgbụ. (An adult does not sit in the house while the goat gives birth tied to its rope.) Whoever sees a need and can help must not just look on.\n2. Otu onye siere ọha nri, ọha erichaa ya; ọha siere otu onye nri, o nweghị ike irichaa ya. (If one cooks for all, all finish it; if all cook for one, he cannot finish it.) One person alone has little; many together are strong. We need each other.\n3. Uche bụ akpa, onye ọ bụla nya nke ya. (The mind is a bag; everybody carries his own.) People think in different ways. Respect it.\n4. Ebe nwata na-atụ aka na-ebe akwa, nne ya anọghị ya, nna ya anọrọ ya. (Where a crying child points, there is his mother or his father.) There is a reason behind every sign. Look for it.\n\nStep 3: Lee eserese. (Look at the pictures.) Draw Figure 1 on the board. Pupils say the number of the proverb for each picture (A: 3, B: 2, C: 4) and tell what they see.\n\nStep 4: Gosi ya n'ahụ. (Show it with the body.) Groups act a proverb without words. The class calls out the first words. Nobody is tied up; the goat is only shown with the hands.\n\nStep 5: Ilu n'akụkọ. (A proverb in a story.) Tell this: \"Two pupils plan a poster. Ada wants many pictures, Musa wants big letters. They begin to quarrel. The teacher smiles and says a proverb.\" Which one? (Uche bụ akpa.) \"How does the story go on?\" (They use both ideas.) Pairs now invent a story of four sentences for one proverb and tell it.\n\nBoard summary:\nIlu (Proverbs)\n1. Okenye anaghị anọ n'ụlọ, ewu amụọ n'ọgbụ. = Whoever can help must not just look on.\n2. Otu onye siere ọha nri, ọha erichaa ya; ọha siere otu onye nri, o nweghị ike irichaa ya. = We need each other.\n3. Uche bụ akpa, onye ọ bụla nya nke ya. = Everybody thinks in his or her own way.\n4. Ebe nwata na-atụ aka na-ebe akwa, nne ya anọghị ya, nna ya anọrọ ya. = There is a reason behind every sign.\nOkwu ọhụrụ (new words):\nọha = all the people\nsiere = cooked for\nuche = mind; akpa = bag\nịtụ aka = to point",
+   "evaluation": "1. Finish: Uche bụ akpa, onye ọ bụla ___.\n2. What does proverb 1 teach?\n3. What does \"ọha\" mean?\n4. Which proverb fits? The whole class helps one family after a storm, a thing that no single person could do.\n5. Which proverb fits? A baby cries and looks at the empty bottle.\n6. Tell the picture and the meaning of one proverb.\nAnswers:\n1. nya nke ya\n2. Whoever sees a need and can help must not just look on.\n3. All the people, the community\n4. Proverb 2: Otu onye siere ọha nri ...\n5. Proverb 4: Ebe nwata na-atụ aka na-ebe akwa ...\n6. For example, proverb 3: picture: a bag that everybody carries; meaning: everybody thinks in his or her own way.",
+   "conclusion": "Nine pupils form a line and say in turn one word of \"Uche bụ akpa, onye ọ bụla nya nke ya.\" Then faster. The last one explains the meaning.",
+   "assignment": "1. Learn two of the proverbs by heart.\n2. Which proverb? (a) A big boy sees small ones near a deep hole and brings them away. (b) My sister loves maths, I love drawing.\n3. Write your story with a proverb neatly in five or six sentences, English with the proverb in Igbo.\nAnswers:\n2. (a) Okenye anaghị anọ n'ụlọ, ewu amụọ n'ọgbụ. (b) Uche bụ akpa, onye ọ bụla nya nke ya.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Eserese atọ, ilu atọ (three pictures, three proverbs)",
+     "alt": "A: three people, each with a bag of another colour. B: four people behind one pot of food. C: a crying small child points to a woman."
+    }
+   ]
+  },
+  {
+   "id": "p6-igbo-2-07",
+   "term": 2,
+   "week": 7,
+   "topic": "Mgbanwe n'Omenala: Oge Gboo na Taa",
+   "subtopic": "Changes in our way of life I: long ago and today",
+   "minutes": 40,
+   "covers": [
+    "Mgbanwe na-abata n’omenala"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. say what omenala and mgbanwe mean\n2. compare five things of long ago with those of today\n3. make sentences with \"N'oge gboo\" and \"Taa\"\n4. name one reason why ways of life change",
+   "materials": "An old and a new thing (an oil lamp or its picture and a torch), Figure 1.",
+   "previous_knowledge": "Pupils know ngwa ụlọ ọdịnala such as ite, udu and ute, and messages of the old days.",
+   "introduction": "Hold a torch in one hand and the picture of an oil lamp in the other. \"Your great-grandmother and you both read in the evening. What did she need, what do you need?\" Ask, \"What will your grandchildren laugh about when they see our torch?\"",
+   "presentation": "Step 1: Okwu abụọ. (Two words.) omenala = custom, the way of life of a people; mgbanwe = change. Read: \"Omenala na-agbanwe.\" (Customs change.) A custom is like a river. It has the same name, but new water flows in it.\n\nStep 2: N'oge gboo na taa. (Long ago and today.) Draw Figure 1 on the board. Read each row.\nN'oge gboo, ndị mmadụ ji mpanaka ahụ ụzọ. Taa, anyị nwere ọkụ eletrik. (Long ago people saw with an oil lamp. Today we have electric light.)\nN'oge gboo, ha na-eji ụkwụ aga ije. Taa, anyị na-aba ụgbọala. (Long ago they went on foot. Today we go by car.)\nN'oge gboo, ha na-ekuta mmiri n'iyi. Taa, ụfọdụ nwere pọmpụ. (Long ago they fetched water at the stream. Today some have a tap.)\nN'oge gboo, ụlọ bụ aja na akịrịka. Taa, ọ bụ blọk na zinki. (Long ago a house was of mud and thatch. Today it is of blocks and zinc.)\nPoint to the word ụfọdụ, some. Not everybody has everything new.\n\nStep 3: Mebe ahịrịokwu. (Make sentences.) Give two pictures or words, pupils make the pair of sentences: ogene and ekwentị; ute and akwa ndina (mat and bed); ite ụrọ and ite alumini (clay pot and aluminium pot). For example: \"N'oge gboo, ha ji ite ụrọ esi nri. Taa, anyị ji ite alumini.\"\n\nStep 4: Gịnị na-eweta mgbanwe. (What brings change.) Ask, then write: akwụkwọ na mmụta (books and learning), njem na ahịa (travel and trade), igwe ọhụrụ (new machines), ndị ọbịa (people from other places). Changes also came with new faiths and with government.\n\nStep 5: Ọ ka mma. (It is better.) Ask, \"Is the new always better?\" A clay pot keeps water cool without electricity. A walk keeps us healthy. A bulb gives more light than a lamp and no smoke. Pupils give one example for each side.\n\nBoard summary:\nMgbanwe n'Omenala (Changes in our way of life)\nomenala = custom, way of life; mgbanwe = change\nN'oge gboo (long ago) and taa (today):\nmpanaka, ọkụ eletrik = oil lamp, electric light\nịga ije n'ụkwụ, ụgbọala = going on foot, car\niyi, pọmpụ = stream, tap\naja na akịrịka, blọk na zinki = mud and thatch, blocks and zinc\nIhe na-eweta mgbanwe (what brings change):\nmmụta, njem, ahịa, igwe ọhụrụ\n= learning, travel, trade, new machines\nOmenala na-agbanwe. = Customs change.\nNot everything new is better, and not everything old is bad.",
+   "evaluation": "1. What does \"mgbanwe\" mean?\n2. What did people use for light long ago? Say the Igbo word.\n3. Finish: N'oge gboo, ha na-ekuta mmiri n'iyi. Taa, ụfọdụ nwere ___.\n4. Name two things that bring change.\n5. What were many houses made of long ago?\n6. Give one old thing that is still good today, with a reason.\nAnswers:\n1. Change\n2. mpanaka\n3. pọmpụ\n4. For example: learning, travel, trade, new machines\n5. Mud and thatch (aja na akịrịka)\n6. For example: the clay pot; it keeps water cool without electricity.",
+   "conclusion": "Call \"N'oge gboo!\" and a word such as iyi. Pupils answer \"Taa!\" and the new word, pọmpụ. After six pairs they call and you answer. Make one mistake on purpose.",
+   "assignment": "1. Draw one thing of long ago and the thing we use for it today. Write the pair of sentences.\n2. Long ago or today? (a) ọkụ eletrik (b) akịrịka (c) zinki (d) mpanaka\n3. Ask an older person, \"What has changed most since you were a child?\" Write the answer.\nAnswers:\n2. (a) today (b) long ago (c) today (d) long ago",
+   "figures": [
+    {
+     "n": 1,
+     "title": "N'oge gboo na taa (long ago and today)",
+     "alt": "Four pairs: mpanaka, an oil lamp, and ọkụ eletrik; ụkwụ, going on foot, and ụgbọala; iyi, a stream, and pọmpụ, a tap; akịrịka, a thatched house, and zinki."
+    }
+   ]
+  },
+  {
+   "id": "p6-igbo-2-08",
+   "term": 2,
+   "week": 8,
+   "topic": "Edemede Nduzi: Akwụkwọ Ọkpụkpọ",
+   "subtopic": "Guided composition II: writing an invitation",
+   "minutes": 40,
+   "covers": [
+    "Edemede nduzi"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. name the parts that an invitation must have\n2. find what is missing in a bad invitation\n3. write an invitation in Igbo with day, time and place\n4. answer an invitation politely with yes or no",
+   "materials": "Sheets of paper folded like a card, crayons, Figure 1.",
+   "previous_knowledge": "Pupils know the four questions of a good message: Gịnị? Mgbe ole? Ebee? Onye?",
+   "introduction": "Read this aloud with great joy: \"Come to our feast! It will be wonderful! Do not be late!\" Then put the paper away and go on with something else. Wait for the questions. \"Where? When? Whose feast?\" Say, \"So the writer forgot something. We shall not.\"",
+   "presentation": "Step 1: Akwụkwọ ọkpụkpọ. (An invitation.) ọkpụkpọ = a call, an invitation; ịkpọ òkù = to invite. An invitation is a short letter. It asks somebody kindly to come and tells everything he or she needs to know.\n\nStep 2: Akụkụ isii. (Six parts.) Draw Figure 1 on the board and read the model. Pupils show each part.\nEzigbo Hauwa, (Dear Hauwa,)\nBiko, bịa soro anyị mee emume ngwụcha afọ. (Please come and hold the end of year party with us.)\nỤbọchị: Fraịde (Day: Friday)\nOge: elekere iri nke ụtụtụ (Time: ten o'clock in the morning)\nEbe: ụlọ akwụkwọ anyị (Place: our school)\nAna m atụ anya ịhụ gị. (I am looking forward to seeing you.)\nEnyi gị, Chidi (Your friend, Chidi)\nThe parts are: the greeting, what is planned, day, time, place, and the closing with the name.\n\nStep 3: Gịnị na-efu. (What is missing.) Write a bad invitation: \"Ezigbo Tunde, biko, bịa na Satọde. Anyị ga-agba bọọlụ. Enyi gị, Uche.\" Pupils find that time and place are missing. They add them, for example: \"Oge: elekere anọ nke mgbede. Ebe: ogige ụlọ akwụkwọ.\" (Time: four in the afternoon. Place: the school yard.)\n\nStep 4: Dee nke gị. (Write yours.) Pupils choose: a football match, a reading hour, a birthday, the show of the class. They fold a sheet, write the invitation inside and draw on the front. No house number and no phone number stand on a card that others may see.\n\nStep 5: Zaghachi. (Answer.) Partners exchange cards and answer in two sentences.\nYes: \"Daalụ maka ọkpụkpọ gị. Aga m abịa.\" (Thank you for your invitation. I shall come.)\nNo: \"Daalụ maka ọkpụkpọ gị. Ndo, agaghị m abịa n'ihi na ...\" (Thank you for your invitation. Sorry, I shall not come because ...)\nA no can be friendly too. It is rude not to answer at all.\n\nBoard summary:\nAkwụkwọ Ọkpụkpọ (An invitation)\n1. ekele = greeting: Ezigbo Hauwa,\n2. ihe a ga-eme = what is planned: Biko, bịa soro anyị ...\n3. ụbọchị = day: Fraịde\n4. oge = time: elekere iri nke ụtụtụ\n5. ebe = place: ụlọ akwụkwọ anyị\n6. mmechi na aha = closing and name: Enyi gị, Chidi\nAzịza (the answer):\nDaalụ maka ọkpụkpọ gị. = Thank you for your invitation.\nAga m abịa. = I shall come.\nNdo, agaghị m abịa. = Sorry, I shall not come.\nAna m atụ anya ịhụ gị. = I am looking forward to seeing you.",
+   "evaluation": "1. What is \"akwụkwọ ọkpụkpọ\"?\n2. Name the six parts of an invitation.\n3. What does \"Oge: elekere iri nke ụtụtụ\" tell us?\n4. What is missing? \"Ezigbo Ada, biko, bịa n'ụlọ akwụkwọ anyị na Mọnde. Enyi gị, Musa.\"\n5. Say in Igbo: \"I shall come.\"\n6. Which two things do we not write on a card that others may see?\nAnswers:\n1. An invitation\n2. Greeting, what is planned, day, time, place, closing with name\n3. It begins at ten o'clock in the morning.\n4. The time, and what is planned\n5. Aga m abịa.\n6. The house number and the phone number",
+   "conclusion": "Four pupils bring their cards to other pupils and read them aloud. Each guest answers at once, \"Daalụ maka ọkpụkpọ gị!\" and says yes or no.",
+   "assignment": "1. Write a clean invitation to your family for the show at the end of the year. Leave day and time open until the teacher tells them.\n2. Put in order: (a) Enyi gị, Bola (b) Ebe: n'ụlọ akwụkwọ (c) Ezigbo Sani, (d) Biko, bịa soro anyị gụọ akwụkwọ.\n3. Write a friendly no to an invitation. Give a reason.\nAnswers:\n2. (c), (d), (b), (a)\n3. For example: Daalụ maka ọkpụkpọ gị. Ndo, agaghị m abịa n'ihi na m ga-aga ahịa.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Akwụkwọ ọkpụkpọ nke Chidi (Chidi's invitation)",
+     "alt": "An invitation with six labels: ekele, Ezigbo Hauwa; ihe a ga-eme, the party; ụbọchị, Fraịde; oge, elekere iri nke ụtụtụ; ebe, ụlọ akwụkwọ anyị; mmechi, Enyi gị, Chidi."
+    }
+   ]
+  },
+  {
+   "id": "p6-igbo-2-09",
+   "term": 2,
+   "week": 9,
+   "topic": "Nkenke Abụ: Udo",
+   "subtopic": "A short poem II: peace",
+   "minutes": 40,
+   "covers": [
+    "Nkenke abụ"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. read the poem and stress what peace and quarrel are like\n2. find three comparisons with \"dị ka\"\n3. make one comparison about a person, a thing or a feeling\n4. say the poem as a choir in three groups",
+   "materials": "The poem on the board, a cup of water, a leaf, Figure 1.",
+   "previous_knowledge": "Pupils know the poem \"Anyanwụ\" and four phrases of peace.",
+   "introduction": "Ask for a minute of complete silence. Everybody listens: a bird, a voice, a pot. Then ask, \"What colour has peace, if it has one? What does it taste of?\" There are no wrong answers. Write five of them on the board.",
+   "presentation": "Step 1: Gee ntị. (Listen.) Read the poem slowly, then once more while pupils follow. It was made for this lesson.\nUdo\nUdo dị ka mmiri oyi, (Peace is like cold water,)\nỌ na-eme ka obi jụrụ. (It makes the heart calm.)\nUdo dị ka osisi ukwu, (Peace is like a big tree,)\nAnyị niile na-anọ na ndò ya. (We all sit in its shade.)\nEsemokwu dị ka ọkụ, (Quarrel is like fire,)\nỌ na-erepịa ihe niile. (It burns everything.)\nNye m aka gị, enyi m, (Give me your hand, my friend,)\nKa anyị kụọ udo taa! (Let us plant peace today!)\n\nStep 2: Dị ka. (Like.) dị ka = is like. The poet looks for something we know in order to show something we cannot see. Draw Figure 1 on the board. Pupils join: udo and mmiri oyi, udo and osisi ukwu, esemokwu and ọkụ. Ask each time, \"In what way are they alike?\" (Cold water does us good. A tree has room for many. Fire begins small and becomes big.)\n\nStep 3: Ịkụ udo. (Planting peace.) We plant a tree, not peace. What can the poet mean? (Peace needs care and time like a plant. It begins with a small seed: a word, a hand.) Pupils name a \"seed of peace\" for their class.\n\nStep 4: Mee nke gị. (Make yours.) Give beginnings: Enyi ọma dị ka ... (A good friend is like ...) Iwe dị ka ... (Anger is like ...) Agụmakwụkwọ dị ka ... (Education is like ...) Example: \"Enyi ọma dị ka ndò n'ehihie.\" (A good friend is like shade at noon.) Pupils write one line and say why.\n\nStep 5: Ukwe olu atọ. (A choir of three voices.) Group one speaks lines 1 and 2, group two lines 3 and 4, group three lines 5 and 6 with a hard voice. All speak lines 7 and 8 and give a hand to the person beside them, if they like.\n\nBoard summary:\nAbụ: Udo (A poem: Peace)\nUdo dị ka mmiri oyi,\nỌ na-eme ka obi jụrụ.\nUdo dị ka osisi ukwu,\nAnyị niile na-anọ na ndò ya.\nEsemokwu dị ka ọkụ,\nỌ na-erepịa ihe niile.\nNye m aka gị, enyi m,\nKa anyị kụọ udo taa!\nOkwu ọhụrụ (new words):\nudo = peace; esemokwu = quarrel\ndị ka = is like\noyi = cold; obi jụrụ = the heart is calm\nịkụ = to plant\nNtụnyere (a comparison): Enyi ọma dị ka ndò n'ehihie. = A good friend is like shade at noon.",
+   "evaluation": "1. What does \"udo\" mean?\n2. With which two things does the poet compare peace?\n3. Why is a quarrel like fire?\n4. What does \"dị ka\" mean?\n5. Complete in your own way: Enyi ọma dị ka ___.\n6. Say the last two lines by heart.\nAnswers:\n1. Peace\n2. Cold water (mmiri oyi) and a big tree (osisi ukwu)\n3. It begins small, spreads and destroys everything.\n4. Is like\n5. For example: Enyi ọma dị ka mmiri oyi.\n6. Nye m aka gị, enyi m, ka anyị kụọ udo taa!",
+   "conclusion": "Say the poem in a soft voice as a choir. After the last line all keep silent for three breaths. Let one pupil then say his or her comparison into the silence.",
+   "assignment": "1. Learn the poem by heart.\n2. Write three comparisons with \"dị ka\". Draw a picture for the best one.\n3. Join: (a) esemokwu (b) udo with cold water, fire.\nAnswers:\n3. (a) fire (b) cold water",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Udo dị ka ... (peace is like ...)",
+     "alt": "Three rows: Udo dị ka mmiri oyi, with a cup; Udo dị ka osisi ukwu, with a tree; Esemokwu dị ka ọkụ, with a fire."
+    }
+   ]
+  },
+  {
+   "id": "p6-igbo-2-10",
+   "term": 2,
+   "week": 10,
+   "topic": "Ejije: Ọgwụ Ahịa",
+   "subtopic": "A play II: medicine from the market",
+   "minutes": 40,
+   "covers": [
+    "Ejije"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. read a play in two scenes\n2. find what is wrong in the words of the seller\n3. say how Nneka helps her friend\n4. act a strong and polite no",
+   "materials": "An empty box with \"ỌGWỤ\" written on it, a bag, the play on the board, Figure 1.",
+   "previous_knowledge": "Pupils know the five rules for safe medicine and have acted \"Ebele na Ule Ya\".",
+   "introduction": "Play a seller for one minute with an empty box: \"One drop makes you strong! One drop makes you clever! One drop, and you need no more sleep!\" Ask, \"Who believes me? Why not? What would you ask me before you buy?\"",
+   "presentation": "Step 1: Okwu ọhụrụ. (New words.) Isi na-awa m = I have a headache; ọgwụ a na-agwọ ọrịa niile = this medicine heals all illnesses; ọnụ ala = cheap; nwere ndidi = have patience; ụlọ ọgwụ = clinic.\n\nStep 2: Gụọ ejije. (Read the play.) Four readers. Say where each scene takes place.\nNdị na-eme ejije: Femi, Nneka, Onye na-ere ahịa (the seller), Nọọsụ\nIhe nkiri nke mbụ: n'ahịa (Scene one: in the market)\nFEMI: Nneka, isi na-awa m. (Nneka, I have a headache.)\nONYE NA-ERE AHỊA: Bịa ebe a! Ọgwụ a na-agwọ ọrịa niile! Ọ dị ọnụ ala! (Come here! This medicine heals all illnesses! It is cheap!)\nFEMI: Ego ole? (How much money?)\nNNEKA: Femi, chere! Kedu aha ọgwụ a? (Femi, wait! What is the name of this medicine?)\nONYE NA-ERE AHỊA: Aha ya adịghị mkpa. (Its name is not important.)\nNNEKA: Aha adịghị ya, ụbọchị ngwụcha adịghị ya. Mba, daalụ! (No name, no last date. No, thank you!)\nIhe nkiri nke abụọ: n'ụlọ ọgwụ (Scene two: at the clinic)\nNỌỌSỤ: Femi, gịnị mere? (Femi, what is the matter?)\nFEMI: Isi na-awa m kemgbe ụtụtụ. (My head has been hurting since the morning.)\nNỌỌSỤ: Ahụ anaghị ekpo gị ọkụ. Ị ṅụrụ mmiri taa? (You have no fever. Did you drink water today?)\nFEMI: Mba. Echefuru m. (No. I forgot.)\nNỌỌSỤ: Ṅụọ mmiri, zuo ike. M ga-elele gị ọzọ. (Drink water, rest. I shall look at you again.)\nFEMI: Nneka, daalụ. Ị bụ ezigbo enyi! (Nneka, thank you. You are a good friend!)\n\nStep 3: Nkwa ụgha. (False promises.) Draw Figure 1 on the board. Ask, \"What does the seller say that cannot be true?\" (It heals all illnesses; the name is not important.) \"How does he try to hurry Femi?\" (He calls loudly and says that it is cheap.) No medicine heals everything. Then ask, \"What does the nurse look for first?\" (Fever. With a fever Femi would need a test.)\n\nStep 4: Kwuo \"Mba\" nke ọma. (Say no well.) Practise standing straight, a calm look, a clear voice: \"Mba, daalụ!\" Then turn and walk away to an adult. Pupils try it in pairs. One offers the empty box, the other refuses.\n\nStep 5: Mee ejije. (Act the play.) Groups of four play both scenes. The class counts how many safe things Nneka does. (She says wait, asks for the name, looks for the date, says no, goes to the clinic with Femi.)\n\nBoard summary:\nEjije: Ọgwụ Ahịa (A play: Medicine from the market)\nIhe nkiri nke mbụ: n'ahịa = Scene one: in the market\nOnye na-ere ahịa: \"Ọgwụ a na-agwọ ọrịa niile!\" = \"This medicine heals all illnesses!\" That is false.\nNneka: \"Kedu aha ọgwụ a?\" = \"What is the name of this medicine?\"\nIhe nkiri nke abụọ: n'ụlọ ọgwụ = Scene two: at the clinic\nNọọsụ: \"Ṅụọ mmiri, zuo ike.\" = \"Drink water, rest.\"\nIhe ọ na-akụzi (what it teaches):\nAzụla ọgwụ na-enweghị aha. = Do not buy medicine without a name.\nGaa ụlọ ọgwụ. = Go to the clinic.\nMba, daalụ! = No, thank you!",
+   "evaluation": "1. What is the matter with Femi?\n2. What does the seller say about the name of the medicine?\n3. Which two things are missing on the box?\n4. What does the nurse tell Femi to do?\n5. Is there a medicine that heals all illnesses?\n6. Say in Igbo: \"No, thank you!\"\nAnswers:\n1. He has a headache (Isi na-awa ya).\n2. That it is not important\n3. The name and the last date\n4. Drink water and rest\n5. No\n6. Mba, daalụ!",
+   "conclusion": "Be the seller once more and offer your box to the whole class. All stand up straight and answer with one calm voice, \"Mba, daalụ!\" Tear the word ỌGWỤ off the box and throw it into the bin.",
+   "assignment": "1. Read both scenes at home.\n2. Put in order: (a) Nọọsụ lere Femi. (b) Onye na-ere ahịa kpọrọ Femi. (c) Nneka jụrụ aha ọgwụ. (d) Femi kelere Nneka.\n3. Write a short third scene: Femi tells his mother in the evening what happened. Four lines are enough.\nAnswers:\n2. (b), (c), (a), (d)",
+   "figures": [
+    {
+     "n": 1,
+     "title": "N'ahịa: Femi, Nneka na onye na-ere ahịa (in the market)",
+     "alt": "A seller behind a table with bottles that have no names calls: Ọ na-agwọ ọrịa niile! Nneka raises a hand and asks: Kedu aha ọgwụ a? Femi stands beside her."
+    }
+   ],
+   "care": "Read this first: use an empty box and no real medicine. The play does not replace a health worker: a headache with fever, one that is strong or one that comes back needs a check and a malaria test at a clinic."
+  },
+  {
+   "id": "p6-igbo-3-01",
+   "term": 3,
+   "week": 1,
+   "topic": "Ọnụọgụgụ: Ịzụ Ihe Ruo Narị Ise",
+   "subtopic": "Numbers III: buying and selling to five hundred",
+   "minutes": 40,
+   "covers": [
+    "Ọnụọgụgụ 1 - 500"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. read a price list and say the prices in Igbo\n2. work out the price of several equal things with ugboro\n3. add up a shopping list and say the total in Igbo\n4. work out the change from ₦500",
+   "materials": "Paper money made by the class (₦500, ₦200, ₦100, ₦50, ₦20, ₦10), empty packets, Figure 1.",
+   "previous_knowledge": "Pupils know numbers to 500, ọnụ ahịa, ego ole and mgbanwe.",
+   "introduction": "Hold up a paper note of ₦500. \"I have narị ise. I want to buy many things and I am not good at sums. Who protects me from paying too much?\" Choose two \"money guards\" with pencil and paper for the lesson.",
+   "presentation": "Step 1: Ọnụ ahịa. (Prices.) Draw Figure 1 on the board. These are play prices for the lesson. Pairs ask and answer:\nEgo ole ka otu ncha bụ? (How much is one soap?) Naịra otu narị na iri abụọ. (₦120)\nEgo ole ka otu oroma bụ? Naịra iri anọ. (₦40)\nGo on with nnu ₦100, akwụkwọ (exercise book) ₦200 and pensụl ₦50.\n\nStep 2: Ugboro. (Times.) When we buy the same thing several times, we multiply. ugboro atọ = three times.\n40 × 3 = 120: Iri anọ ugboro atọ bụ otu narị na iri abụọ.\n50 × 4 = 200: Iri ise ugboro anọ bụ narị abụọ.\n100 × 5 = 500: Otu narị ugboro ise bụ narị ise.\nPupils say what one could have bought in each line: three oranges, four pencils, five packets of salt.\n\nStep 3: Ndepụta ihe ịzụta. (A shopping list.) Add up together.\notu ncha: 120\notu nnu: 100\noroma atọ: 120\nHa niile: 120 + 100 = 220; 220 + 120 = 340. \"Ha niile bụ naịra narị atọ na iri anọ.\" (All together it is ₦340.)\n\nStep 4: Mgbanwe. (Change.) \"Enyere m ya naịra narị ise.\" (I gave him or her ₦500.) 500 − 340 = 160. \"Mgbanwe m bụ naịra otu narị na iri isii.\" (My change is ₦160.) Check by counting on: 340 and 60 is 400, and 100 is 500. A clever buyer checks the change before leaving the stall.\n\nStep 5: Ahịa klaasị. (The class market.) Four sellers, the others are buyers with ₦500 of paper money. Each buyer writes a list of two or three things, asks the price in Igbo, pays and checks the change. The two money guards help. Change over after six minutes.\n\nBoard summary:\nỊzụ Ihe Ruo Narị Ise (Buying things to 500)\nEgo ole ka otu ncha bụ? = How much is one soap?\nugboro = times\n40 × 3 = 120: Iri anọ ugboro atọ bụ otu narị na iri abụọ.\n50 × 4 = 200: Iri ise ugboro anọ bụ narị abụọ.\nNdepụta (list): ncha 120 + nnu 100 + oroma atọ 120 = 340\nHa niile bụ naịra narị atọ na iri anọ. = All together it is ₦340.\nMgbanwe (change): 500 − 340 = 160\nMgbanwe m bụ naịra otu narị na iri isii. = My change is ₦160.\nLelee mgbanwe gị. = Check your change.",
+   "evaluation": "1. What does \"ugboro anọ\" mean?\n2. How much are five oranges at ₦40 each? Answer in Igbo.\n3. Add: one exercise book (₦200), one soap (₦120), one pencil (₦50).\n4. You pay ₦500 for a list of ₦370. How much is the change? Say it in Igbo.\n5. Ask in Igbo for the price of one salt.\n6. Why should you check the change at the stall?\nAnswers:\n1. Four times\n2. 40 × 5 = 200, naịra narị abụọ\n3. 200 + 120 + 50 = 370\n4. 500 − 370 = 130, naịra otu narị na iri atọ\n5. Ego ole ka otu nnu bụ?\n6. A mistake can be put right at once while both still remember.",
+   "conclusion": "The money guards report whether all change was right. The class says together, \"Lelee mgbanwe gị!\" (Check your change!) Collect the paper money for the next time.",
+   "assignment": "1. Work out: (a) 50 × 3 (b) 100 × 4 (c) 40 × 4. Write the answers in Igbo.\n2. Uche buys two exercise books (₦200 each) and two oranges (₦40 each). How much does he pay? How much change does he get from ₦500?\n3. Write a shopping list of three things with prices that you know. Add them up with an adult.\nAnswers:\n1. (a) 150 otu narị na iri ise (b) 400 narị anọ (c) 160 otu narị na iri isii\n2. 400 + 80 = 480, narị anọ na iri asatọ; 500 − 480 = 20, iri abụọ",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Ndepụta ọnụ ahịa nke klaasị (price list of the class market)",
+     "alt": "Five goods with prices: ncha ₦120, oroma ₦40, nnu ₦100, akwụkwọ ₦200, pensụl ₦50."
+    }
+   ]
+  },
+  {
+   "id": "p6-igbo-3-02",
+   "term": 3,
+   "week": 2,
+   "topic": "Nzikọrịta Ozi: Taa",
+   "subtopic": "Sending messages II: today",
+   "minutes": 40,
+   "covers": [
+    "Nzikọrịta ozi (Keọdịnala na keugbu a)"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. name five ways in which messages are sent today\n2. compare old and new ways with four questions\n3. write a clear text message in Igbo\n4. keep three rules for safety with the phone",
+   "materials": "Cardboard phones, a newspaper, Figure 1, slips of paper.",
+   "previous_knowledge": "Pupils know ogene, ekwe, opi and onye ozi and the four questions of a message.",
+   "introduction": "Tell this: \"In the morning a boy falls ill at school in Enugwu. Ten minutes later his mother in Kano knows it.\" Ask, \"How long would onye ozi have needed on foot? How did the message travel?\" Let pupils guess before you go on.",
+   "presentation": "Step 1: Ụzọ ozi taa. (Ways of today.) Read and let pupils tell which they have used.\nekwentị = telephone\nozi ederede = written message, text message\nredio, telivishọn = radio, television\nakwụkwọ akụkọ = newspaper\nịntanetị = internet\n\nStep 2: Gboo na taa. (Then and today.) Draw Figure 1 on the board. Compare ogene and ekwentị with four questions: How fast? How far? To how many? Does an answer come back? The phone is fast, goes far and brings an answer back. But the ogene needs no battery, and everybody in the street hears it. Radio is like a big ogene: one speaks, thousands listen.\n\nStep 3: Ozi ederede. (A text message.) A text message is short, but it still answers the four questions. Compare:\nBad: \"Bịa ugbu a.\" (Come now.) Who writes? Where to?\nGood: \"Nne, ọ bụ Kelechi. Ụlọ akwụkwọ agwụla. Anọ m n'ọnụ ụzọ ama. Biko, bịa kpọrọ m.\" (Mother, it is Kelechi. School is over. I am at the gate. Please come and fetch me.)\nPupils write on a slip a message to an aunt: the bus is late, they will arrive at four o'clock. Help: Ụgbọala anyị na-egbu oge. (Our bus is late.) Anyị ga-eru n'elekere anọ. (We shall arrive at four.)\n\nStep 4: Nchekwa n'ekwentị. (Safety on the phone.) Read the three rules. Pupils explain why.\n1. Azaghachila onye ị na-amaghị. (Do not answer somebody you do not know.)\n2. Enyela onye ọ bụla nọmba nzuzo. (Give nobody a secret number, such as a PIN.)\n3. Ozi ọjọọ bịa, gosi ya onye okenye. (If a bad message comes, show it to an adult.) Do not feel ashamed; you have done nothing wrong.\n\nStep 5: Ozi ụgha. (False messages.) Not every message is true. Play: \"Send this to twenty people or something bad will happen!\" Ask, \"What do we do?\" (Stop, think, ask an adult, do not pass it on.) Read: \"Chee echiche tupu i zipụ.\" (Think before you send.)\n\nBoard summary:\nNzikọrịta Ozi Taa (Sending messages today)\nekwentị = telephone; ozi ederede = text message\nredio = radio; telivishọn = television; akwụkwọ akụkọ = newspaper; ịntanetị = internet\nOgene: near, for all, no battery\nEkwentị: far, fast, an answer comes back\nOzi ederede ọma (a good text message):\nNne, ọ bụ Kelechi. Ụlọ akwụkwọ agwụla. Biko, bịa kpọrọ m.\n= Mother, it is Kelechi. School is over. Please come and fetch me.\nNchekwa (safety):\n1. Azaghachila onye ị na-amaghị.\n2. Enyela onye ọ bụla nọmba nzuzo.\n3. Ozi ọjọọ bịa, gosi ya onye okenye.\nChee echiche tupu i zipụ. = Think before you send.",
+   "evaluation": "1. What is \"ozi ederede\"?\n2. Name three ways of sending messages today.\n3. Name one thing that the phone does better than the ogene, and one that the ogene does better.\n4. What is missing in the message \"Bịa ugbu a\"?\n5. What does \"Enyela onye ọ bụla nọmba nzuzo\" mean?\n6. A message frightens you. What do you do?\nAnswers:\n1. A written message, a text message\n2. For example: ekwentị, redio, akwụkwọ akụkọ\n3. For example: The phone reaches far. The ogene needs no battery and all in the street hear it.\n4. Who writes and where to come\n5. Give nobody a secret number.\n6. I do not answer; I show it to an adult I trust.",
+   "conclusion": "Beat the tin of last term once and say, \"Geenụ ntị!\" Then hold a cardboard phone to your ear. Pupils say one good point of each. End with \"Chee echiche tupu i zipụ!\"",
+   "assignment": "1. Write a text message in Igbo to a friend who was absent today. Tell what the homework is. (On paper only.)\n2. Old or today? (a) opi (b) ozi ederede (c) onye ozi (d) redio\n3. Make a small poster with one rule for safety on the phone.\nAnswers:\n2. (a) old (b) today (c) old (d) today",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Ogene na ekwentị (the ogene and the telephone)",
+     "alt": "A table that compares ogene and ekwentị: slow and quick, not far and far, many people and one or many, no answer and an answer."
+    }
+   ],
+   "care": "Read this first: practise on paper or with cardboard phones. Ask for no real numbers or passwords. A pupil who has got a frightening or shameful message is not to blame; help and follow the child protection rules."
+  },
+  {
+   "id": "p6-igbo-3-03",
+   "term": 3,
+   "week": 3,
+   "topic": "Aghọtaazaa: Leta Mbụ Nne Nne",
+   "subtopic": "Reading and understanding III: grandmother's first letter",
+   "minutes": 40,
+   "covers": [
+    "Iji nkenke akụkọ ndị a họpụtara kuzie aghọtaazaa",
+    "Aghọtaaza"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. read a story of about fifteen sentences silently and aloud\n2. put its events on a time line\n3. answer questions of three kinds: in the line, in the mind, about oneself\n4. sum up the story in three Igbo sentences",
+   "materials": "The story on cardboard, a folded sheet as the letter, Figure 1.",
+   "previous_knowledge": "Pupils read stories and texts of facts and know that the Igbo alphabet has 36 letters.",
+   "introduction": "Take a folded sheet out of your pocket, read it silently and smile. The class wants to know what it says. \"This is the shortest and the best letter in the world. A woman of seventy wrote it. It is the first one in her life.\" Ask, \"Why do you think she wrote none before?\"",
+   "presentation": "Step 1: Okwu ọhụrụ. (New words.) mkpụrụedemede = letter of the alphabet; kwa mgbede = every evening; maara = knew; makụrụ = hugged; onweghị onye kara nká = nobody is too old.\n\nStep 2: Gụọ n'obi gị. (Read silently.) Pupils read by themselves and put a dot beside a hard word. Then read aloud in turns.\nLeta Mbụ Nne Nne\nNne nne Uju agaghị ụlọ akwụkwọ mgbe ọ dị nta. (Uju's grandmother did not go to school when she was small.)\nỌ maghị ede aha ya. (She could not write her name.)\nOtu mgbede, ọ sịrị Uju: \"Biko, kụziere m ide ihe.\" (One evening she said to Uju, \"Please teach me to write.\")\nUju nyere ya pensụl. (Uju gave her a pencil.)\nHa malitere na mkpụrụedemede A. (They began with the letter A.)\nKwa mgbede, ha mụtara otu mkpụrụedemede. (Every evening they learnt one letter.)\nỤfọdụ siri ike. Nne nne chịrị ọchị, dee ọzọ. (Some were hard. Grandmother laughed and wrote again.)\nMgbe mgbede iri atọ na isii gachara, ọ maara ha niile. (After thirty-six evenings she knew them all.)\nOtu ụtụtụ, Uju hụrụ akwụkwọ n'elu oche ya. (One morning Uju saw a paper on her chair.)\nỌ gụrụ ya: \"Uju, ahụrụ m gị n'anya. Nne Nne.\" (She read it: \"Uju, I love you. Grandmother.\")\nUju makụrụ nne nne ya. (Uju hugged her grandmother.)\n\"Ọ bụ leta mbụ m,\" ka nne nne kwuru. (\"It is my first letter,\" said grandmother.)\nOnweghị onye kara nká ịmụta ihe. (Nobody is too old to learn.)\n\nStep 3: Ahịrị oge. (The time line.) Draw Figure 1 on the board. Pupils tell the story with the four points. Work out: one letter an evening and 36 letters, how many weeks is that? 36 ÷ 7 = 5 weeks and 1 day.\n\nStep 4: Ajụjụ atọ. (Three kinds of questions.) In the line: Gịnị ka Uju nyere nne nne ya? (Pensụl.) In the mind: Why did grandmother write the letter by herself and in secret? (She wanted to thank Uju and to show what she could do.) About you: Whom could you teach something? What?\n\nStep 5: Nchịkọta. (Summing up.) A summary says only what is important. Pupils make three sentences together: \"Nne nne Uju amaghị ede ihe. Uju kụziiri ya. O dere leta mbụ ya.\" (Uju's grandmother could not write. Uju taught her. She wrote her first letter.)\n\nBoard summary:\nLeta Mbụ Nne Nne (Grandmother's first letter)\nUsoro (order):\n1. Nne nne amaghị ede ihe. = Grandmother could not write.\n2. Kwa mgbede, ha mụtara otu mkpụrụedemede. = Every evening they learnt one letter.\n3. Mgbe mgbede iri atọ na isii gachara, ọ maara ha niile. = After 36 evenings she knew them all.\n4. O deere Uju leta. = She wrote Uju a letter.\nIsi okwu (main thought): Onweghị onye kara nká ịmụta ihe. = Nobody is too old to learn.\nOkwu ọhụrụ: mgbede = evening; makụrụ = hugged; maara = knew\nNchịkọta (a summary): only what is important, in few sentences",
+   "evaluation": "1. Gịnị mere nne nne amaghị ede aha ya?\n2. Mkpụrụedemede ole ka ha mụtara kwa mgbede?\n3. Mgbe ole ka ọ maara ha niile?\n4. What does the letter say? Answer in English.\n5. How do you know that grandmother does not give up easily?\n6. Say the main thought in Igbo.\nAnswers:\n1. N'ihi na ọ gaghị ụlọ akwụkwọ mgbe ọ dị nta. (She did not go to school as a child.)\n2. Otu mkpụrụedemede (one)\n3. Mgbe mgbede iri atọ na isii gachara (after 36 evenings)\n4. \"Uju, I love you. Grandmother.\"\n5. Some letters were hard, but she laughed and wrote again.\n6. Onweghị onye kara nká ịmụta ihe.",
+   "conclusion": "Every pupil writes one Igbo sentence that somebody would be glad to read, folds it and gives it to a person of his or her choice after school. It may be as short as grandmother's.",
+   "assignment": "1. Copy the summary and add one sentence of your own.\n2. Put in order: (a) Uju makụrụ nne nne ya. (b) Uju nyere ya pensụl. (c) Uju hụrụ akwụkwọ n'elu oche ya.\n3. Teach somebody one Igbo word that he or she does not know. Write in two sentences how it went.\nAnswers:\n2. (b), (c), (a)",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Ahịrị oge nke akụkọ (the time line of the story)",
+     "alt": "Four points on a line: grandmother asks Uju to teach her; one evening, one letter; mgbede 36, all letters known; leta mbụ, a letter that begins with Uju."
+    }
+   ]
+  },
+  {
+   "id": "p6-igbo-3-04",
+   "term": 3,
+   "week": 4,
+   "topic": "Ọjị: Anyị Na-anabata Ọbịa",
+   "subtopic": "Kola nut II: we welcome a guest",
+   "minutes": 40,
+   "covers": [
+    "Ọjị"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. welcome a guest in Igbo in five steps\n2. use polite sentences of the owner of the house and of the guest\n3. play a welcome with respect\n4. tell what to do when there is no ọjị in the house",
+   "materials": "A plate, clean stones or bottle tops in place of kola, two chairs, a cup, Figure 1.",
+   "previous_knowledge": "Pupils know osisi ọjị, onye nwe ụlọ, ọbịa and what ọjị means.",
+   "introduction": "Knock at the inside of the door and come in with a bag. Stand there silently. Let the class find out what to do. If nobody offers a chair, look sadly at your tired legs. Ask at last, \"How would you like to be received after a long way?\"",
+   "presentation": "Step 1: Usoro ise. (Five steps.) Draw Figure 1 on the board. Pupils read the sentence of each step.\n1. ekele: \"Nnọọ! Ị bịala?\" (Welcome! Have you come?)\n2. oche: \"Biko, nọdụ ala.\" (Please sit down.)\n3. mmiri: \"Lee mmiri oyi.\" (Here is cold water.)\n4. ọjị: \"Lee ọjị.\" (Here is kola nut.)\n5. akụkọ: \"Kedu maka ndị ụlọ gị?\" (How are the people of your house?)\nThe guest rests first. Only afterwards one asks why he or she has come.\n\nStep 2: Okwu ọbịa. (Words of the guest.) \"Daalụnụ. Ahụ dị anyị mma.\" (Thank you. We are well.) \"Ọjị abịala, udo abịala.\" (Kola has come, peace has come.) This last sentence was made for the lesson; families have words of their own.\n\nStep 3: Mkparịtaụka. (A dialogue.) Two pupils read.\nONYE NWE ỤLỌ: Nnọọ, Maazị Okeke! Biko, nọdụ ala. (Welcome, Mr Okeke! Please sit down.)\nỌBỊA: Daalụ. Ụzọ dị anya. (Thank you. The way is long.)\nONYE NWE ỤLỌ: Lee mmiri oyi. Lee ọjị. (Here is cold water. Here is kola nut.)\nỌBỊA: Daalụ. Obi dị m ụtọ. (Thank you. I am glad.)\nONYE NWE ỤLỌ: Kedu maka ụmụ gị? (How are your children?)\nỌBỊA: Ha niile dị mma. (They are all well.)\n\nStep 4: Ọ bụrụ na ọjị adịghị. (If there is no kola.) \"Ndo, ọjị adịghị. Ma nnọọ!\" (Sorry, there is no kola. But welcome!) Water, fruit or a friendly talk are also a welcome. No one is a bad host because he or she is poor or does not use kola.\n\nStep 5: Ka anyị mee ya. (Let us do it.) Groups of four play: owner, guest, a child who brings the water with a small bow or bend of the knee as the family is used to, and an elder. Stones take the place of kola. Words of thanks are free: every group finds a wish that suits all, for example \"Udo dịrị anyị!\" (Peace be with us!)\n\nBoard summary:\nNnabata Ọbịa (Welcoming a guest)\n1. ekele: Nnọọ! = Welcome!\n2. oche: Biko, nọdụ ala. = Please sit down.\n3. mmiri: Lee mmiri oyi. = Here is cold water.\n4. ọjị: Lee ọjị. = Here is kola nut.\n5. akụkọ: Kedu maka ndị ụlọ gị? = How are the people of your house?\nỌbịa (the guest): Daalụnụ. Obi dị m ụtọ. = Thank you. I am glad.\nỌjị adịghị? Ndo, ọjị adịghị. Ma nnọọ! = Is there no kola? Sorry, there is no kola. But welcome!\nUdo dịrị anyị! = Peace be with us!\nFamilies and towns do it in different ways.",
+   "evaluation": "1. What do we say first to a guest?\n2. What does \"Biko, nọdụ ala\" mean?\n3. Put in order: ọjị, oche, mmiri.\n4. How does the owner ask about the family of the guest?\n5. What can one say when there is no kola?\n6. Why do we not ask at once, \"What do you want here?\"\nAnswers:\n1. Nnọọ!\n2. Please sit down.\n3. oche, mmiri, ọjị\n4. Kedu maka ndị ụlọ gị?\n5. Ndo, ọjị adịghị. Ma nnọọ!\n6. The guest should first rest and feel welcome.",
+   "conclusion": "A pupil from another row is the guest of the whole class. All five steps are spoken in chorus. The guest says what felt best. Collect the stones and count them.",
+   "assignment": "1. Copy the dialogue and add two lines.\n2. Owner or guest? (a) Lee mmiri oyi. (b) Ụzọ dị anya. (c) Biko, nọdụ ala.\n3. Help to receive a guest at home together with an adult. Write what you said.\nAnswers:\n2. (a) owner (b) guest (c) owner",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Nzọụkwụ ise nke nnabata (five steps of the welcome)",
+     "alt": "Five boxes: 1 two people greet, ekele: Nnọọ! 2 a chair, oche. 3 a cup of water, mmiri. 4 kola nuts on a plate, ọjị. 5 a talk, akụkọ: Kedu?"
+    }
+   ]
+  },
+  {
+   "id": "p6-igbo-3-05",
+   "term": 3,
+   "week": 5,
+   "topic": "Mkparịtaụka: Ibi n'Udo n'Otu Ogige",
+   "subtopic": "Dialogue II: many peoples in one yard",
+   "minutes": 40,
+   "covers": [
+    "Mkparịtaụka (Ibi n’udo)"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. read a dialogue between neighbours of different peoples\n2. use polite requests with \"Biko, ị nwere ike ...\"\n3. say how one can show respect for the faith and language of others\n4. write rules for living together in one yard",
+   "materials": "The dialogue on the board, a sheet for the rules, Figure 1.",
+   "previous_knowledge": "Pupils know phrases to agree and disagree and four steps to a peaceful answer.",
+   "introduction": "Greet the class in three languages, one after the other: \"Ndewonụ! Sannunku! Ẹ káàárọ̀!\" Ask who can answer in one of them, and who knows a fourth greeting. \"So many languages in one room, and we still sit together. How do we do it?\"",
+   "presentation": "Step 1: Otu ogige, ọtụtụ ndị. (One yard, many people.) Draw Figure 1 on the board. Three families live round one yard: ezinaụlọ Okoro, ezinaụlọ Musa, ezinaụlọ Adebayọ. They share the tap, the clothes line and the gate. Ask, \"What can make trouble here?\" Pupils name noise, water, rubbish, parking, words that hurt.\n\nStep 2: Gụọ mkparịtaụka a. (Read this dialogue.)\nNNE OKORO: Ndewo, Maazị Musa. (Greetings, Mr Musa.)\nMAAZỊ MUSA: Ndewo, Nne Okoro. Kedu? (Greetings, Mother Okoro. How are you?)\nNNE OKORO: Ọ dị mma. Biko, ị nwere ike iwetu olu redio gị? Nwa m na-arịa ọrịa. (Fine. Please, can you turn down your radio? My child is ill.)\nMAAZỊ MUSA: Ewoo! Ndo. Amaghị m. Aga m ewetu ya ugbu a. (Oh! Sorry. I did not know. I shall turn it down now.)\nNNE OKORO: Daalụ. (Thank you.)\nNNE ADEBAYỌ: Ka m sieere nwa gị nri. (Let me cook food for your child.)\nMAAZỊ MUSA: Achọrọ m ịkpọ unu òkù. Mmemme anyị dị na Fraịde. (I want to invite you all. Our feast is on Friday.)\nNNE OKORO NA NNE ADEBAYỌ: Anyị ga-abịa! (We shall come!)\n\nStep 3: Biko, ị nwere ike ... (Please, can you ...) Compare: \"Gbanyụọ redio gị!\" (Switch off your radio!) and \"Biko, ị nwere ike iwetu olu redio gị?\" Which one opens a door? Pupils make requests: imechi ọnụ ụzọ ama (close the gate), iweghara akwa gị (take in your clothes), inyere m aka (help me).\n\nStep 4: Nsọpụrụ okpukperechi na asụsụ. (Respect for faith and language.) Ask, \"How do we show respect when a neighbour prays or fasts?\" (We are quiet, we do not laugh, we do not disturb.) \"When somebody speaks our language with mistakes?\" (We help kindly.) Read: \"Anyị dị iche, ma anyị bụ otu.\" (We are different, but we are one.)\n\nStep 5: Iwu ogige. (Rules of the yard.) Groups write four rules for the three families, at least two in Igbo, for example: \"Ka anyị zaa ogige kwa Satọde.\" (Let us sweep the yard every Saturday.) \"Wetuo olu n'abalị.\" (Lower your voice at night.) The class chooses the best five.\n\nBoard summary:\nIbi n'Udo n'Otu Ogige (Living in peace in one yard)\nBiko, ị nwere ike ...? = Please, can you ...?\nBiko, ị nwere ike iwetu olu redio gị? = Please, can you turn down your radio?\nNdo. Amaghị m. = Sorry. I did not know.\nKa m nyere gị aka. = Let me help you.\nNsọpụrụ (respect):\nBe quiet when a neighbour prays.\nHelp kindly when somebody learns your language.\nIwu ogige (rules of the yard):\nKa anyị zaa ogige kwa Satọde. = Let us sweep the yard every Saturday.\nWetuo olu n'abalị. = Lower your voice at night.\nAnyị dị iche, ma anyị bụ otu. = We are different, but we are one.",
+   "evaluation": "1. Why does Mother Okoro ask for less noise?\n2. What does \"Aga m ewetu ya ugbu a\" mean?\n3. Make this polite: \"Mechie ọnụ ụzọ ama!\"\n4. What does Mr Musa invite them to?\n5. How can we show respect when a neighbour prays?\n6. Say in Igbo: \"We are different, but we are one.\"\nAnswers:\n1. Her child is ill.\n2. I shall turn it down now.\n3. Biko, ị nwere ike imechi ọnụ ụzọ ama?\n4. To the feast of his family on Friday\n5. We are quiet and do not laugh or disturb.\n6. Anyị dị iche, ma anyị bụ otu.",
+   "conclusion": "Read the five rules aloud. Whoever agrees to a rule raises a hand. Then all greet each other in a language that is not the one they speak at home.",
+   "assignment": "1. Write a dialogue of eight lines between two neighbours about water at the tap.\n2. Polite or not polite? (a) Biko, ị nwere ike inyere m aka? (b) Pụọ ebe a! (c) Ndo, amaghị m.\n3. Learn a greeting in another Nigerian language and use it.\nAnswers:\n2. (a) polite (b) not polite (c) polite",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Otu ogige, ezinaụlọ atọ (one yard, three families)",
+     "alt": "Three houses side by side: ezinaụlọ Okoro, ezinaụlọ Musa, ezinaụlọ Adebayọ. In front of them the shared things: akwa on a line, mmiri from a tap, ọnụ ụzọ ama, the gate."
+    }
+   ],
+   "care": "Read this first: the families in the dialogue are invented. Let nobody joke about a people, a faith or an accent, and do not ask a pupil to speak for a whole people."
+  },
+  {
+   "id": "p6-igbo-3-06",
+   "term": 3,
+   "week": 6,
+   "topic": "Ọgwụ Ọjọọ: Sị Mba!",
+   "subtopic": "Medicine II: say no to harmful drugs",
+   "minutes": 40,
+   "covers": [
+    "Ịzụ/ịṅụ ọgwụ agharaaghara"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. tell helpful medicine from harmful drugs\n2. say what drugs, tobacco and alcohol do to a young body\n3. refuse in three steps with Igbo sentences\n4. name people and places that help",
+   "materials": "Figure 1 on the board, six situation cards, an empty paper bag.",
+   "previous_knowledge": "Pupils know the five rules for medicine and the calm \"Mba, daalụ!\" from the play.",
+   "introduction": "Draw a small seedling on the board. Ask, \"What happens if I water it with petrol in place of water?\" (It dies.) \"A young body is such a seedling. What is water for it? What is petrol?\" Write the answers left and right of the plant.",
+   "presentation": "Step 1: Ọgwụ na ọgwụ ọjọọ. (Medicine and harmful drugs.) ọgwụ = medicine: a health worker gives it, against an illness. ọgwụ ọjọọ = harmful drug: people take it to feel something for a short time, and it makes them ill. Even a good medicine becomes harmful when somebody takes it without need.\n\nStep 2: Ihe ọ na-eme. (What it does.) Read and explain.\nSiga na-emebi ngụgụ. (Cigarettes destroy the lungs.)\nMmanya na-aba n'anya na-emebi uche. (Alcohol harms the mind.)\nỌgwụ ọjọọ na-eme ka mmadụ ghara ịgụli akwụkwọ. (Drugs make a person unable to study.)\nAfter some time a person cannot stop alone any more, even if he or she wants to. That is an illness, and it can be treated.\n\nStep 3: Nzọụkwụ atọ. (Three steps.) Draw Figure 1 on the board. Practise with voice and body.\n1. Sị \"Mba!\" (Say no!) \"Mba, achọghị m ya.\" (No, I do not want it.)\n2. Pụọ. (Leave.) Go to where people are.\n3. Gwa onye okenye. (Tell an adult.)\n\nStep 4: Okwu ndị na-anwa anwa. (Words that tempt.) Read a card. A pupil answers calmly.\n\"Naanị otu ugboro!\" (Only once!) \"Mba. Otu ugboro ezuola imerụ m ahụ.\" (No. Once is enough to harm me.)\n\"Ndị enyi gị niile na-eme ya.\" (All your friends do it.) \"Enyi ọma agaghị enye m ihe ọjọọ.\" (A good friend will not give me a bad thing.)\n\"Ị na-atụ egwu?\" (Are you afraid?) \"Mba. Ahụ m dị oké ọnụ.\" (No. My body is precious.)\n\nStep 5: Enyemaka. (Help.) \"What if somebody has already tried something, or somebody at home takes it?\" Say quietly, \"He or she is not a bad person. Speak with me, the nurse or another adult you trust. You do not have to solve it alone.\" Ask no one about it in class.\n\nBoard summary:\nSị Mba! (Say no!)\nọgwụ = medicine; ọgwụ ọjọọ = harmful drug\nsiga = cigarette; mmanya na-aba n'anya = alcohol\nSiga na-emebi ngụgụ. = Cigarettes destroy the lungs.\nMmanya na-aba n'anya na-emebi uche. = Alcohol harms the mind.\nNzọụkwụ atọ (three steps):\n1. Sị \"Mba, achọghị m ya.\" = Say, \"No, I do not want it.\"\n2. Pụọ. = Leave.\n3. Gwa onye okenye. = Tell an adult.\nEnyi ọma agaghị enye m ihe ọjọọ. = A good friend will not give me a bad thing.\nAhụ m dị oké ọnụ. = My body is precious.\nNdị na-enye aka: nne na nna, onye nkuzi, onye nọọsụ",
+   "evaluation": "1. What does \"ọgwụ ọjọọ\" mean?\n2. Which part of the body do cigarettes destroy? Use Igbo if you can.\n3. Name the three steps in the right order.\n4. Say in Igbo: \"No, I do not want it.\"\n5. Somebody says, \"All your friends do it.\" What do you answer?\n6. Who can help a person who cannot stop?\nAnswers:\n1. Harmful drug\n2. The lungs (ngụgụ)\n3. Say no, leave, tell an adult\n4. Mba, achọghị m ya.\n5. For example: Enyi ọma agaghị enye m ihe ọjọọ.\n6. For example: a nurse, a doctor, a teacher, the parents",
+   "conclusion": "Go back to the seedling. Pupils call out what a young body needs: nri ọma, mmiri, ụra, egwuregwu, ezigbo ndị enyi. For each word draw one more leaf until it has become a strong plant.",
+   "assignment": "1. Copy the three steps and learn the sentences by heart.\n2. Medicine or harmful drug? (a) tablets that the doctor gave Uche against malaria (b) a cigarette (c) a powder that a stranger offers behind the school\n3. Write a dialogue of four lines in which somebody says no.\nAnswers:\n2. (a) medicine (b) harmful drug (c) harmful drug",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Nzọụkwụ atọ (three steps)",
+     "alt": "Three pictures: 1 a child raises a hand and says Mba! 2 the child goes away. 3 the child tells an adult."
+    }
+   ],
+   "care": "Read this first: show no real drug, name no way to use one, and ask nobody about drugs at home. If a pupil tells you something, listen alone, stay calm, and bring in the health worker or counsellor of the school."
+  },
+  {
+   "id": "p6-igbo-3-07",
+   "term": 3,
+   "week": 7,
+   "topic": "Ụzọ Ndị Igbo Si Achọ Mma: Isi na Ihe Olu",
+   "subtopic": "How the Igbo make themselves beautiful II: hair, beads and a good heart",
+   "minutes": 40,
+   "covers": [
+    "Ụzọ ndị Igbo si achọ mma"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. name three ways of doing the hair in Igbo\n2. name four pieces of jewellery and say where they are worn\n3. describe a festive person in five Igbo sentences\n4. explain why character counts more than jewellery",
+   "materials": "Black thread or wool, a few beads or seeds on a string, Figure 1.",
+   "previous_knowledge": "Pupils know uli, uhie, nzu and ude aki and can describe clothes with yi, kpu and bu.",
+   "introduction": "Bring three short pieces of wool and plait them slowly without a word. Hold up the plait. \"How many threads do you still see? This takes one minute. Some plaited hair takes a whole afternoon. What do people do during that time?\" (They talk, tell stories, laugh.)",
+   "presentation": "Step 1: Ntutu isi. (Hair.) Draw Figure 1 on the board and read.\nịkpa isi = to plait the hair\nisi owu = hair wound with black thread\nịkpụ isi = to cut the hair\nWomen plaited one another's hair, and mothers did it for their daughters. Men and boys often wore it short. Long, short, plaited or covered: each family has its way.\n\nStep 2: Ihe ịchọ mma. (Jewellery.) Read and show the place on your body.\nihe olu (necklace): n'olu, at the neck\nọla ntị (earring): na ntị, at the ear\nmgbaaka (bangle, ring): n'aka, at the arm or hand\njigida (string of beads for the waist): n'úkwù, at the waist\nBeads were made of stone, shell, glass or coral. Some were signs of a title or of a feast. A cap or headtie completes the dress.\n\nStep 3: Kọwaa ya. (Describe him or her.) Read the model. Pupils draw what they hear.\nNwaanyị a na-aga mmemme. (This woman goes to a feast.)\nỌ kpara isi. (She has plaited hair.)\nO yi ihe olu na ọla ntị. (She wears a necklace and earrings.)\nO yi mgbaaka n'aka. (She wears a bangle.)\nỌ na-achị ọchị. (She laughs.)\nThen pupils say five sentences about a person of their own drawing.\n\nStep 4: Mma nke obi. (The beauty of the heart.) Tell this: \"Two girls come to a feast. One wears gold and pushes an old man aside. The other wears a plain dress and gives him her chair. Whom will people remember?\" Read: \"Mma ahụ na-agabiga; agwa ọma na-adigide.\" (The beauty of the body passes; good character lasts.)\n\nStep 5: Sọpụrụ mma nke onye ọ bụla. (Respect everybody's beauty.) Nobody pulls at hair or laughs at a style, a scar or a headscarf. Nobody has to spend money to be worth something. Pupils tell a partner one thing he or she does well: \"Ị na-enye aka nke ọma.\" (You help well.)\n\nBoard summary:\nIsi na Ihe Olu (Hair and beads)\nịkpa isi = to plait the hair\nisi owu = hair wound with thread\nịkpụ isi = to cut the hair\nihe olu = necklace; ọla ntị = earring\nmgbaaka = bangle, ring; jigida = waist beads\nNlereanya (a model):\nỌ kpara isi. O yi ihe olu na ọla ntị. O yi mgbaaka n'aka. Ọ na-achị ọchị.\n= She has plaited hair. She wears a necklace and earrings. She wears a bangle. She laughs.\nMma ahụ na-agabiga; agwa ọma na-adigide.\n= The beauty of the body passes; good character lasts.",
+   "evaluation": "1. What does \"ịkpa isi\" mean?\n2. Where is ọla ntị worn?\n3. What is a jigida?\n4. Say in Igbo: \"She wears a necklace.\"\n5. What lasts longer than the beauty of the body?\n6. Name one thing we must not do with the hair or dress of others.\nAnswers:\n1. To plait the hair\n2. At the ear (na ntị)\n3. A string of beads for the waist\n4. O yi ihe olu.\n5. Good character (agwa ọma)\n6. For example: We must not pull at it or laugh at it.",
+   "conclusion": "Pass the string of beads from hand to hand. Whoever holds it says one kind Igbo word about the class, for example \"Unu mara mma!\" (You are beautiful!) Then lock the beads away.",
+   "assignment": "1. Draw a person in festive dress. Write five Igbo sentences about him or her.\n2. Match: (a) mgbaaka (b) ihe olu (c) ọla ntị with ear, arm, neck.\n3. Ask at home which hair style was loved in earlier days. Describe or draw it.\nAnswers:\n2. (a) arm (b) neck (c) ear",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Isi na ihe ịchọ mma (hair and jewellery)",
+     "alt": "The head of a smiling woman. Labels: ịkpa isi, plaiting the hair; ọla ntị, earring; ihe olu, necklace of beads. Beside her a bangle, mgbaaka."
+    }
+   ],
+   "care": "Read this first: nobody touches the hair, headscarf or jewellery of another pupil. Beads are counted and locked away, because small children can swallow them. Praise no pupil for costly things."
+  },
+  {
+   "id": "p6-igbo-3-08",
+   "term": 3,
+   "week": 8,
+   "topic": "Mgbanwe n'Omenala: Gịnị Ka Anyị Ga-edebe?",
+   "subtopic": "Changes in our way of life II: what do we keep?",
+   "minutes": 40,
+   "covers": [
+    "Mgbanwe na-abata n’omenala"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. sort customs into keep, change and leave\n2. give a reason with \"n'ihi na\"\n3. listen to another opinion and answer politely\n4. name one custom that he or she wants to pass on",
+   "materials": "Word cards, three sheets with the headings Debe, Gbanwee, Hapụ, Figure 1.",
+   "previous_knowledge": "Pupils know omenala, mgbanwe and pairs of old and new things, and can say Ekwere m and Ekweghị m.",
+   "introduction": "Empty your bag on the table as if you were moving house: a photo, a torn sock, a good book with a broken cover. \"I have room for only a few things. What do I take, what do I repair, what do I leave behind?\" The class decides. \"A people that moves into a new time must decide in the same way.\"",
+   "presentation": "Step 1: Okwu atọ. (Three words.) Draw Figure 1 on the board: Debe (keep), Gbanwee (change), Hapụ (leave). The question for every custom is: \"Ọ na-enyere mmadụ aka ka ọ̀ na-emerụ mmadụ ahụ?\" (Does it help people or does it hurt people?)\n\nStep 2: Debe. (Keep.) Ask for good customs and bring them into Igbo.\nịsụ Igbo (speaking Igbo)\nikele ndị okenye (greeting elders)\nịrụkọ ọrụ (working together)\nakụkọ ifo na egwu (tales and songs)\nGive the reason: \"Ka anyị debe akụkọ ifo n'ihi na ha na-akụzi ihe.\" (Let us keep tales because they teach something.)\n\nStep 3: Gbanwee. (Change.) Some customs are good, but need a new form. Cooking on open fire in a closed room fills the lungs with smoke, so people build better stoves. Messages go by phone, but we still greet first. Work at home was often left to girls; today boys and girls share it: \"Ụmụ nwoke na ụmụ nwaanyị na-arụkọ ọrụ.\" (Boys and girls work together.)\n\nStep 4: Hapụ. (Leave.) What hurts people we leave, however old it is. Two examples that many peoples of the world have known: marrying off a child, and keeping girls away from school. Read: \"Nwata kwesịrị ịga ụlọ akwụkwọ, ọ bụghị ịlụ di.\" (A child should go to school, not marry.) The laws of our country protect children.\n\nStep 5: Ka anyị kparịta ụka. (Let us talk about it.) Groups get three cards: ịkwa mmadụ emo (mocking), ịkọ akụkọ n'abalị (telling tales in the evening), oriri na-ewe ego dị ukwuu (feasts that cost very much money). They decide and give a reason with \"n'ihi na\". Another group may say \"Ekweghị m, n'ihi na ...\" Opinions may differ about the third card. All listen.\n\nBoard summary:\nGịnị Ka Anyị Ga-edebe? (What shall we keep?)\nDebe = keep: ịsụ Igbo, ikele ndị okenye, ịrụkọ ọrụ, akụkọ ifo na egwu\nGbanwee = change: smoke in the kitchen, work only for girls\nHapụ = leave: what hurts people\nAjụjụ (the question): Ọ na-enyere mmadụ aka ka ọ̀ na-emerụ mmadụ ahụ?\n= Does it help people or does it hurt people?\nn'ihi na = because\nKa anyị debe akụkọ ifo n'ihi na ha na-akụzi ihe. = Let us keep tales because they teach something.\nNwata kwesịrị ịga ụlọ akwụkwọ. = A child should go to school.\nOmenala ọma na-ewu obodo. = Good customs build a town.",
+   "evaluation": "1. What do \"Debe\" and \"Hapụ\" mean?\n2. Which question do we ask about every custom?\n3. Name two customs to keep. Use Igbo.\n4. Why do people change the way of cooking in closed rooms?\n5. Finish: Ka anyị debe egwu ọdịnala n'ihi na ___.\n6. Why should a child not be married?\nAnswers:\n1. Keep, leave\n2. Does it help people or does it hurt people?\n3. For example: ịsụ Igbo, ikele ndị okenye, ịrụkọ ọrụ\n4. The smoke hurts the lungs.\n5. For example: ọ na-atọ anyị ụtọ (it gives us joy)\n6. A child should go to school and grow; the laws protect children.",
+   "conclusion": "Each pupil chooses one custom to pass on and says, \"Aga m edebe ...\" (I shall keep ...) Write the ten most loved ones on the sheet Debe and hang it up.",
+   "assignment": "1. Write three sentences with \"Ka anyị debe ... n'ihi na ...\"\n2. Keep, change or leave? (a) ịsọpụrụ ndị okenye (b) keeping girls away from school (c) smoke from the fire in a closed kitchen\n3. Ask an older person which custom he or she is glad to see gone, and which one he or she misses.\nAnswers:\n2. (a) keep (b) leave (c) change",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Debe, gbanwee, hapụ (keep, change, leave)",
+     "alt": "The question Ọ na-enyere mmadụ aka? leads by ee to Debe, keep, with ịsụ Igbo; by ụfọdụ to Gbanwee, change, with smoke; by mba to Hapụ, leave, with what hurts."
+    }
+   ],
+   "care": "Read this first: talk about customs, not about the family of a pupil. Child marriage or harm may touch somebody in the room. Offer a talk alone afterwards and follow the child protection rules."
+  },
+  {
+   "id": "p6-igbo-3-09",
+   "term": 3,
+   "week": 9,
+   "topic": "Edemede Nduzi: Afọ Isii n'Ụlọ Akwụkwọ",
+   "subtopic": "Guided composition III: six years at school",
+   "minutes": 40,
+   "covers": [
+    "Edemede nduzi"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. collect memories on a time line of six years\n2. use \"echetara m\", \"ugbu a\" and \"aga m\" for past, present and future\n3. write a composition of ten sentences in three paragraphs\n4. improve the text after reading it aloud",
+   "materials": "Paper strips, an old exercise book from Primary 1 or a drawing of one, Figure 1.",
+   "previous_knowledge": "Pupils can write in paragraphs, use past forms and plans with aga m, and know nke mbụ to nke isii.",
+   "introduction": "Write your own name with your left hand (or the hand you do not use) in shaky letters. \"So we all wrote in Primary 1.\" Ask, \"Who remembers the first day? What did you hold in your hand? Who sat beside you?\" Give time for quiet pictures in the head.",
+   "presentation": "Step 1: Ahịrị afọ isii. (A line of six years.) Draw Figure 1 on the board. Read the words under the years: Praịmarị nke mbụ to nke isii. Pupils draw a line of their own and put one word or small picture to at least four years. Those who joined later begin with their first year here or write about another school.\n\nStep 2: Oge atọ. (Three times.) Compare.\nGara aga: Echetara m ụbọchị mbụ m. (Past: I remember my first day.) Amaghị m ede aha m. (I could not write my name.)\nUgbu a: Ugbu a, ana m agụ akwụkwọ akụkọ. (Now I read story books.)\nEchi: Aga m aga sekọndịrị. (To come: I shall go to secondary school.)\n\nStep 3: Nlereanya. (A model.) Read it together. Pupils name the three paragraphs.\nAfọ Isii n'Ụlọ Akwụkwọ (Six years at school)\nEchetara m ụbọchị mbụ m n'ụlọ akwụkwọ. Akpa m buru ibu karịa m! Ebere m akwa. (I remember my first day at school. My bag was bigger than me! I cried.)\n\nN'afọ nke atọ, amụtara m ịgụ akwụkwọ. N'afọ nke ise, anyị mere ejije. Enyi m Danjuma na-enyere m aka na mgbakọ. (In the third year I learnt to read. In the fifth year we acted a play. My friend Danjuma helps me with sums.)\n\nUgbu a, anọ m na Praịmarị nke isii. N'afọ na-abịa, aga m aga sekọndịrị. Daalụnụ, ndị nkuzi m! Agaghị m echefu unu. (Now I am in Primary 6. Next year I shall go to secondary school. Thank you, my teachers! I shall not forget you.)\n\nStep 4: Dee nke gị. (Write yours.) Pupils write ten sentences in fifteen minutes. A memory may be funny or serious. Nobody has to write about something that still hurts.\n\nStep 5: Gụọ, mezie. (Read, improve.) Read the text half aloud. Look for three things: Are the times right? Are there spaces between the paragraphs? Are the marks and dots there? Then copy it cleanly for the class book.\n\nBoard summary:\nAfọ Isii n'Ụlọ Akwụkwọ (Six years at school)\nGara aga (past): Echetara m ... = I remember ...\nAmụtara m ... = I learnt ...\nUgbu a (now): Anọ m na Praịmarị nke isii. = I am in Primary 6.\nEchi (to come): Aga m aga sekọndịrị. = I shall go to secondary school.\nNkebi atọ (three paragraphs):\n1. ụbọchị mbụ m = my first day\n2. ihe m mụtara, ndị enyi m = what I learnt, my friends\n3. ugbu a na echi = now and tomorrow\nNjedebe (end): Daalụnụ, ndị nkuzi m! Agaghị m echefu unu.\n= Thank you, my teachers! I shall not forget you.",
+   "evaluation": "1. What does \"Echetara m\" mean?\n2. Past, now or to come? \"Aga m aga sekọndịrị.\"\n3. Say in Igbo: \"I am in Primary 6.\"\n4. What stands in the second paragraph?\n5. Change to the past: Ana m amụta Igbo.\n6. What does \"Agaghị m echefu unu\" mean?\nAnswers:\n1. I remember.\n2. To come\n3. Anọ m na Praịmarị nke isii.\n4. What I learnt and my friends\n5. Amụtara m Igbo.\n6. I shall not forget you (all).",
+   "conclusion": "Lay all clean copies into one cover: \"Afọ Isii Anyị\" (Our six years). Three writers read their last sentence. The book stays in the class for the next Primary 6.",
+   "assignment": "1. Finish your clean copy and draw one memory.\n2. Put into the right time: (a) Echi, ___ ule. (I shall write: ide) (b) N'afọ nke mbụ, ___ ịgụ ọnụ. (I learnt: ịmụta)\n3. Write two Igbo sentences to a teacher or friend whom you want to thank.\nAnswers:\n2. (a) aga m ede (b) amụtara m",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Ahịrị afọ isii (a line of six years)",
+     "alt": "A line with six points from nke mbụ to nke isii. Above each point the same child, a little taller every year. Below: akwa in year one, ịgụ akwụkwọ in year three, ejije in year five."
+    }
+   ]
+  },
+  {
+   "id": "p6-igbo-3-10",
+   "term": 3,
+   "week": 10,
+   "topic": "Ejije na Ngosi: Ije Ọma!",
+   "subtopic": "A play III and show: farewell",
+   "minutes": 40,
+   "covers": [
+    "Ejije"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. read and act a farewell play with six persons\n2. use farewell words in the right place\n3. show something learnt in the year to an audience\n4. thank and wish well in Igbo",
+   "materials": "Chairs, the pupils' books and drawings, a flower or a drawn one, Figure 1.",
+   "previous_knowledge": "Pupils know two plays, two poems and eight proverbs of this year, and have written invitations.",
+   "introduction": "Go to the door, turn round and wave without a word. Ask, \"What do people say in this moment? What do they say in your home?\" Collect farewells in several languages. Underline the Igbo ones: \"Ka ọ dị!\" (Goodbye!) and \"Ije ọma!\" (Safe journey!)",
+   "presentation": "Step 1: Okwu ije ọma. (Words at parting.) Practise with a handshake or a wave.\nKa ọ dị! (Goodbye!)\nIje ọma! (Safe journey, said to the one who goes.)\nNọdụnụ mma! (Stay well, said to those who stay.)\nAnyị ga-ahụ ọzọ. (We shall see each other again.)\n\nStep 2: Gụọ ejije. (Read the play.)\nNdị na-eme ejije: Onye nkuzi, Adaora, Yusuf, Tari (Praịmarị nke isii), Obi na Halima (Praịmarị nke mbụ)\nONYE NKUZI: Taa bụ ụbọchị ikpeazụ unu. (Today is your last day.)\nADAORA: Afọ isii agafeela ngwa ngwa! (Six years have passed quickly!)\nOBI: Unu na-aga ebee? (Where are you going?)\nYUSUF: Anyị ga-aga sekọndịrị. (We shall go to secondary school.)\nHALIMA: Onye ga-agụrụ anyị akwụkwọ akụkọ? (Who will read story books to us?)\nTARI: Lee akwụkwọ anyị! Unu ga-agụ ya n'onwe unu. (Here is our book! You will read it yourselves.)\nADAORA: Cheta ilu a: Ugwu bụ nkwanye nkwanye. (Remember this proverb: Respect is given and given back.)\nOBI NA HALIMA: (na-enye ha okooko osisi) Ije ọma! (giving them flowers: Safe journey!)\nHA ATỌ: Nọdụnụ mma! (Stay well!)\nONYE NKUZI: Gaanụ nke ọma, ụmụ m! (Go well, my children!)\n\nStep 3: Mee ejije. (Act the play.) Groups of six practise. The mood changes: a little sad at the beginning, funny in the middle, glad at the end. The class says where.\n\nStep 4: Usoro ngosi. (The programme of the show.) Draw Figure 1 on the board. Fill in names: who greets, who says the poem \"Udo\", who acts \"Ogige Bọọlụ\" or \"Ọgwụ Ahịa\", who explains two proverbs, who reads from the class book, who thanks. Everybody has a task, also those who prefer to hold the curtain, beat the tin or show the uli patterns.\n\nStep 5: Ngosi. (The show.) Hold a first performance of about ten minutes for the class itself. After it the teacher and two pupils say what was strong and one thing to make better before the parents or another class come.\n\nBoard summary:\nIje Ọma! (Safe journey!)\nKa ọ dị! = Goodbye!\nIje ọma! = Safe journey! (to the one who goes)\nNọdụnụ mma! = Stay well! (to those who stay)\nAnyị ga-ahụ ọzọ. = We shall see each other again.\nTaa bụ ụbọchị ikpeazụ unu. = Today is your last day.\nAnyị ga-aga sekọndịrị. = We shall go to secondary school.\nUsoro ngosi (programme):\n1. ekele = greeting\n2. abụ = poem\n3. ejije = play\n4. ilu = proverbs\n5. ọgụgụ = reading\n6. ekele ikpeazụ = last thanks",
+   "evaluation": "1. To whom do we say \"Ije ọma\"?\n2. What does \"Nọdụnụ mma\" mean?\n3. Where will Adaora, Yusuf and Tari go?\n4. What do they leave to the small ones?\n5. Which proverb does Adaora say? What does it teach?\n6. Thank somebody in the class in one Igbo sentence.\nAnswers:\n1. To the person who goes away\n2. Stay well (to more than one person)\n3. To secondary school (sekọndịrị)\n4. Their book\n5. Ugwu bụ nkwanye nkwanye. Respect others and they will respect you.\n6. For example: Daalụ, Yusuf, i nyeere m aka.",
+   "conclusion": "Form a circle. Each one turns to the right and says, \"Ka ọ dị! Ije ọma!\" Then all call together, \"Anyị ga-ahụ ọzọ!\" Thank the class for the year.",
+   "assignment": "1. Learn your part for the show and practise it before somebody at home.\n2. Who says it, the one who goes or the one who stays? (a) Ije ọma! (b) Nọdụnụ mma!\n3. Choose five Igbo sentences that you want to keep for ever. Write them on a small card and put it into your book.\nAnswers:\n2. (a) the one who stays (b) the one who goes",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Usoro ngosi (the programme of the show)",
+     "alt": "A programme with six numbers: ekele, abụ: Udo, ejije, ilu abụọ, ọgụgụ, ekele ikpeazụ, each with English and an empty line for a name."
+    }
+   ]
+  }
+ ]
+}
