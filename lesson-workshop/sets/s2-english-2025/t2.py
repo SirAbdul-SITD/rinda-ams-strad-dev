@@ -79,7 +79,7 @@ N(2,2,['Forms and Functions of Tense'],80,'Tenses','Forms and functions: what ea
 'Students know the simple tenses, the present progressive and the difference between dynamic and stative verbs.',
 '''Read five notes of a nurse: "He coughs. He is coughing. He coughed. He has coughed. He had coughed." Ask, "It is the same man and the same cough. When do you bring him water at once? When can you perhaps still hear it in his voice? Which sentence needs a story after it?" (is coughing; has coughed; had coughed) The verb is the clock of the sentence.''',
 '''Step 1: Time and view. A tense form tells two things: the time (past, present, future) and the view. Simple: the whole action. Progressive: in the middle of it. Perfect: looking back from a point. Perfect progressive: looking back at how long. Three times and four views make twelve forms. Draw Figure 1 and fill it with the class.
-A verb that shows time is finite: she mends, she mended. To mend, mending and the participle mended (as in "has mended") are non-finite; none of them can be the only verb of a sentence. "Mama mending the net" is not yet a sentence.
+A verb that shows time is finite: she mends, she mended. To mend, mending and the participle mended (as in "has mended") are non-finite; none can be the only verb of a sentence. "Mama mending the net" is not yet a sentence.
 
 Step 2: What the present does.
 Simple present: a habit: Bello fetches water at five. A general truth: Iron rusts. A timetable: The ferry leaves at noon. A commentary: Musa passes, Obi shoots. Newspaper headlines: Bridge collapses.
@@ -219,7 +219,7 @@ N(2,9,['Idiomatic Expressions'],40,'Vocabulary Development','Idiomatic expressio
 Step 2: Idioms and situations. Read a sentence; students say the meaning; then draw Figure 1.
 Money: Without a steady job they live from hand to mouth (spend at once the little they earn). The new car park is a white elephant (costs much, is of no use).
 Opinions: First he laughed at the plan, now he has changed his tune (speaks quite differently). My parents do not see eye to eye on this (agree). You have hit the nail on the head (said exactly the right thing).
-Trouble: The quarrel was a storm in a teacup (much noise about nothing). He left a bad job for a worse one: out of the frying pan into the fire (from one trouble into a greater one). It is no use crying over spilt milk (being sad about what cannot be changed).
+Trouble: The quarrel was a storm in a teacup (much noise about nothing). He left a bad job for a worse one: out of the frying pan into the fire (from one trouble into a greater one).
 Work: The builder cut corners (did it cheaply and badly). The search was a wild-goose chase (a search without any hope). She killed two birds with one stone (reached two aims with one action).
 People: He had to eat his words (admit that he had been wrong). Keep an eye on the baby (watch). She read between the lines (found the hidden meaning).
 
@@ -234,7 +234,7 @@ Board summary:
 Idiom: a group of words with one meaning of the whole group. Look at the situation.
 live from hand to mouth: spend at once what one earns; a white elephant: costly and useless
 change one's tune: speak quite differently; see eye to eye: agree; hit the nail on the head: say exactly the right thing
-a storm in a teacup: noise about nothing; out of the frying pan into the fire: from one trouble into a greater one; cry over spilt milk: be sad about what cannot be changed
+a storm in a teacup: noise about nothing; out of the frying pan into the fire: from one trouble into a greater one
 cut corners: do it cheaply and badly; a wild-goose chase: a hopeless search; kill two birds with one stone
 eat one's words: admit that one was wrong; face the music: accept the results; read between the lines: find the hidden meaning
 (Figure 1)

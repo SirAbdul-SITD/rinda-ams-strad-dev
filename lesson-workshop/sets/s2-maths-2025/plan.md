@@ -3,7 +3,7 @@ Official list: 19 topics (NERDC 2025, SS 2 General Mathematics). Order: the offi
 
 Term 1
 1 Sequences, nth term of an A.P. (keep 1-04) | 2 Sum of an A.P. (keep 1-05) | 3 G.P., nth term (keep 1-06) | 4 Sum of a G.P. (keep 1-07) | 5 Approximation (keep 1-03)
-6 Surds 1 (new) | 7 Surds 2: conjugates, special angles (new) | 8 Logarithms: calculation (adapt, 1-01 and 1-02 joined) | 9 Logarithm equations (new) | 10 Quadratic: square, formula (keep 1-08) | 11 Quadratic: word problems (keep 1-09)
+6 Surds 1 (new) | 7 Surds 2: conjugates, special angles (new) | 8 Logarithms: calculation (adapt, 1-01 and 1-02 joined) | 9 Logarithm equations (new) | 10 Quadratic: square, formula (keep 1-08) | 11 Quadratic: word problems (adapt 1-09: other numbers than SS 1)
 Term 2
 1 Algebraic fractions 1 (keep 2-05) | 2 Algebraic fractions 2 (keep 2-06) | 3 Simultaneous equations by substitution (keep 1-10) | 4 by graph (keep 2-01) | 5 Gradient of a curve (keep 2-02)
 6 Inequalities 1 (keep 2-03) | 7 Inequalities 2, linear programming (keep 2-04) | 8 Logic with indirect proof (adapt 2-07) | 9 Proofs (new) | 10 Construction and loci (new) | 11 Chords (keep 2-08)

@@ -81,7 +81,7 @@ Be: I am; he, she, it is; we, you, they are. In the past: was for one, were for 
 Have: he, she, it has; all others have. Do: he, she, it does; all others do.
 "I" and "you" take the verb without -s: "I like soup. You like soup."
 
-Step 2: Find the true subject. Draw Figure 1. Words that begin with of, in, on, with or near often stand between the subject and the verb. Put them in brackets and read the sentence without them.
+Step 2: Find the true subject. Draw Figure 1. Groups of words that begin with of, in, on, with or near often stand between the subject and the verb. Put them in brackets and read the sentence without them.
 "The leader (of the dancers) wears a red cap."
 "The windows (of the old house) are broken."
 "My aunt, (together with her children), is coming."
@@ -312,7 +312,7 @@ Step 3: Use the sieve. Draw Figure 1. Go through the passage line by line and as
 examples: fish caught in the morning; pepper, okra, meat;
 details: the big basket of the grandmother;
 extra words: "perhaps", "very proud".
-What stays in the sieve is the summary. Give one more tool: one general word can stand for a list. Pepper, okra, meat and fish = foods.
+What falls through the sieve is the summary. Give one more tool: one general word can stand for a list. Pepper, okra, meat and fish = foods.
 
 Step 4: One sentence for each paragraph. Ask the question, then write the class's best sentence.
 (1) What is the problem? Fresh food soon goes bad.
@@ -359,7 +359,7 @@ Y.new(3,5,[PS],{'topic':'Word Building: Prefixes, Suffixes and Compounds','subto
 2. form opposites and new meanings with six prefixes
 3. change the class of a word with a suffix and spell it correctly
 4. make compound words and form their plurals""",
-'materials':'Word cards (un, re, dis, mis, im, pre, ful, less, er, ness, ly, play, paint, honest, lucky, use), Figure 1 on the board.',
+'materials':'Word cards (un, re, dis, mis, im, pre, ful, less, er, ness, ly, play, paint, pay, honest, lucky, patient, use), Figure 1 on the board.',
 'previous_knowledge':'Students know nouns, verbs, adjectives and adverbs, and can stress a compound word on its first part.',
 'introduction':"""Write the word "play" and give the class one minute to find as many words as they can that have "play" inside. Write them up: player, plays, playful, replay, playground, playtime. Ask, "Did you learn six new words or one word and six tricks?" Today they learn the tricks, so that one word becomes a family.""",
 'presentation':"""Step 1: The parts of a word. Draw Figure 1. The root is the part that carries the main meaning: play. A prefix is joined to the front of the root: replay. A suffix is joined to the end: player. A prefix usually changes the meaning; a suffix usually changes the job of the word.
@@ -384,9 +384,9 @@ Spelling: consonant + y becomes i: lucky, luckily; lazy, laziness. A silent e is
 Step 4: Compounds. A compound joins two whole words: rain + bow = rainbow. The last word usually tells what the thing is, the first tells which kind. Compare: a flower garden is a garden; a garden flower is a flower.
 Plural: the last part takes the -s: toothbrushes, bus stops, classmates. But when the main word comes first, it takes the -s: mothers-in-law, passers-by.
 
-Step 5: Word factory. Groups get the cards. In five minutes they build words, write them down and say root, prefix, suffix. (Examples: unlucky, luckily, dishonest, dishonestly, honestly, repaint, painter, replay, player, playful, misuse, useful, useless, user, reuse.) A word counts only if the group can use it in a sentence.
+Step 5: Word factory. Groups get the cards. In five minutes they build words, write them down and say root, prefix, suffix. (Examples: unlucky, luckily, dishonest, dishonestly, honestly, impatient, repaint, painter, prepay, repay, replay, player, playful, misuse, useful, useless, user, reuse.) A word counts only if the group can use it in a sentence.
 
-Step 6: Open a long word. Read "The unfriendliness of the guard surprised us." Take it apart: un + friend + ly + ness, with y changed to i. Meaning: the state of not being friendly. Do the same with "carelessly" (care + less + ly: without care).
+Step 6: Open a long word. Read "The untidiness of the room surprised us." Take it apart: un + tidy + ness, with y changed to i. Meaning: the state of not being tidy. Do the same with "carelessly" (care + less + ly: without care).
 
 Board summary:
 Root: the main part of a word: play.
@@ -397,7 +397,7 @@ Suffix: joined to the end; changes the job of the word.
 Nouns: painter, laziness, payment. Adjectives: hopeful, hopeless. Adverbs: honestly.
 Spelling: lucky, luckily; use, user, useful.
 Compound: two whole words joined: rainbow, bus stop. Plural: bus stops, but mothers-in-law.
-A long word is easy if you open it: un + friend + ly + ness.""",
+A long word is easy if you open it: un + tidy + ness.""",
 'evaluation':"""1. What is a prefix?
 2. Give the opposite with a prefix: (a) tidy (b) obey (c) patient.
 3. Form a noun from (a) sail (b) lazy (c) pay.

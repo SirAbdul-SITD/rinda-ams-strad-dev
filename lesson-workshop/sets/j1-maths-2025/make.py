@@ -17,9 +17,9 @@ AND: gives 1 only if both inputs are 1.
 OR: gives 1 if at least one input is 1.
 NOT: turns its one input round: 1 becomes 0, 0 becomes 1.
 Two students are the inputs (hand up: 1, hand down: 0); a third is the gate.'''),
-('This proves that Example 2 is correct.\n',''),('Ask why the zeros must be written (they keep the places of 8 and 2).','The zeros keep the places of 8 and 2.'),(' Call different students for each line.\n','\n'),
+('Show that the places are powers of 2:','The places are powers of 2:'),('This proves that Example 2 is correct.\n',''),('Ask why the zeros must be written (they keep the places of 8 and 2).','The zeros keep the places of 8 and 2.'),(' Call different students for each line.\n','\n'),
 ('Explain why it works: the first remainder is the stick left over after grouping in twos, so it is the units digit. The last remainder is the largest bundle.','The first remainder is the stick left over after grouping in twos, so it is the units digit.'),
-('Check every answer by changing it back.','Check every answer by changing it back.\nUses: computers store numbers and programs as 0 (off) and 1 (on).\nLogic gates: AND: 1 only if both are 1. OR: 1 if at least one is 1. NOT: turns 1 into 0 and 0 into 1.')],
+('Check every answer by changing it back.','Uses: computers store numbers and programs as 0 (off) and 1 (on).\nLogic gates: AND: 1 only if both are 1. OR: 1 if at least one is 1. NOT: turns 1 into 0 and 0 into 1.')],
 'evaluation':[('What mistake did he make?','What mistake did he make?\n7. The inputs of a gate are 1 and 0. What does it give out if it is (a) an AND gate (b) an OR gate?'),
 ('The correct answer is 1100₂.','The correct answer is 1100₂.\n7. (a) 0 (b) 1')]})
 Y.adapt('j2-maths-3-08',3,4,[O[18]],{'topic':'Area of a Circle','subtopic':'The formula A = πr²; semicircles, rings and shaded parts','minutes':80,

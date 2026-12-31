@@ -15,7 +15,7 @@ for o,t,w,c in [('1-04',1,1,SEQ),('1-05',1,2,SEQ),('1-06',1,3,SEQ),('1-07',1,4,S
     Y.keep('s2-maths-'+o,t,w,c)
 
 Y.adapt('s2-maths-1-09',1,11,QUA,{ # SS 1 uses 168 and 84: other numbers here
- 'presentation':[('the product of two consecutive even numbers is 168. Find them.','the product of two consecutive odd numbers is 195. Find them.'),('n(n + 2) = 168','n(n + 2) = 195'),('n² + 2n − 168 = 0\n(n + 14)(n − 12) = 0\nn = 12 or n = −14\nHere both roots are possible: 12 and 14, or −14 and −12.','n² + 2n − 195 = 0\n(n + 15)(n − 13) = 0\nn = 13 or n = −15\nHere both roots are possible: 13 and 15, or −15 and −13.')],
+ 'presentation':[('the product of two consecutive even numbers is 168. Find them.','the product of two consecutive odd numbers is 195. Find them.'),('Let them be n and n + 2.\nn(n + 2) = 168','Let them be n and n + 2.\nn(n + 2) = 195'),('n² + 2n − 168 = 0\n(n + 14)(n − 12) = 0\nn = 12 or n = −14\nHere both roots are possible: 12 and 14, or −14 and −12.','n² + 2n − 195 = 0\n(n + 15)(n − 13) = 0\nn = 13 or n = −15\nHere both roots are possible: 13 and 15, or −15 and −13.'),('Even numbers with product 168: n(n + 2) = 168; 12 and 14, or −14 and −12','Odd numbers with product 195: n(n + 2) = 195; 13 and 15, or −15 and −13')],
  'evaluation':[('Its area is 84 cm².','Its area is 104 cm².'),('w² + 5w − 84 = 0, w = 7: 12 cm and 7 cm','w² + 5w − 104 = 0, w = 8: 13 cm and 8 cm')]})
 assert 13*15==195 and 8*13==104 and (-15)**2+2*(-15)-195==0
 
@@ -109,7 +109,7 @@ objectives=B+'''1. rationalise a denominator that is a single surd
 3. write an expression in the form a + b√c
 4. find exact ratios of 30°, 45° and 60° from two triangles and use them for lengths''',
 materials='Two set squares (45° and 30°, 60°) if there are any, chalkboard, ruler',
-previous_knowledge="Students can simplify, add and multiply surds and know sine, cosine, tangent and Pythagoras' theorem.",
+previous_knowledge="Students can simplify, add and multiply surds and know sine, cosine, tangent and Pythagoras' theorem; they met the exact ratios of 30°, 45° and 60° in SS 1.",
 introduction='Quick quiz, answers on paper: (5 + 2)(5 − 2); (√6 + 2)(√6 − 2); (√10 + 1)(√10 − 1); (√8 + √3)(√8 − √3). (21, 2, 9, 5.) "In three of these the roots vanished. What must two brackets look like, so that this happens?" Let the class describe it in their own words before you give the name.',
 presentation='''Step 1: A single surd below the line. To rationalise means to remove the root from the denominator without changing the value. Multiply above and below by the same root:
 10/√2 = 10√2/(√2 × √2) = 10√2/2 = 5√2
@@ -135,7 +135,7 @@ Step 3: The form a + b√c. Example 3: write (1 + √3)/(2 + √3) as a + b√3.
 Check with √3 = 1.732: 2.732 ÷ 3.732 = 0.732. Correct.
 End of the first period.
 
-Step 4: The two special triangles. Draw Figure 1 with the class. Half of a square of side 1: the diagonal is √(1² + 1²) = √2. Half of an equilateral triangle of side 2: the height is √(2² − 1²) = √3. Read the ratios and rationalise them:
+Step 4: The two special triangles. You know them from SS 1; derive them again with Figure 1. Half of a square of side 1: the diagonal is √(1² + 1²) = √2. Half of an equilateral triangle of side 2: the height is √(2² − 1²) = √3. Read the ratios and rationalise them:
 sin 45° = cos 45° = 1/√2 = √2/2; tan 45° = 1
 sin 30° = cos 60° = 1/2; sin 60° = cos 30° = √3/2
 tan 60° = √3; tan 30° = 1/√3 = √3/3
@@ -291,7 +291,7 @@ previous_knowledge='Students know the definition of a logarithm and the laws of 
 introduction='Play "Who am I?" "I am a number. My logarithm to base 2 is 6." (64) "My logarithm to base 5 is 3." (125) "My logarithm to base 10 is −2." (0.01) Then turn it round: "I am a base. The logarithm of 81 to me is 4." (3) "You have just solved four equations in your heads. Now we learn to write them down, so that hard ones can be solved too."',
 presentation='''Step 1: One fact, two forms. 3⁴ = 81 and log₃ 81 = 4 say the same thing. Let students name base, index and number in both forms (Figure 1).
 logₐ N = x means aˣ = N (a positive and not 1; N positive)
-The unknown can stand in three places. Change to index form each time:
+Change to index form each time:
 log₅ x = 2: x = 5² = 25
 logₓ 216 = 3: x³ = 216, x = 6
 log₄ 8 = x: 4ˣ = 8, 2²ˣ = 2³, x = 3/2
@@ -363,12 +363,12 @@ conclusion='Write log₃ (x + 1) = 2 and 7ˣ = 20 side by side. Ask only for the
 assignment='''1. Solve (a) log₄ x = −1/2 (b) logₓ 0.001 = −3 (c) log₂ (x² − 4) = 5.
 2. Solve log (3x + 10) − log x = 1.
 3. Solve 7ˣ = 30, to 2 decimal places.
-4. A generator loses 15% of its value every year. After how many full years is it worth less than half of its first price? (log 2 = 0.3010, log 0.85 = 1̄.9294)
+4. A generator loses 12% of its value every year. After how many full years is it worth less than half of its first price? (log 2 = 0.3010, log 0.88 = 1̄.9445)
 Answers:
 1. (a) 1/√4 = 1/2 (b) x⁻³ = 10⁻³, x = 10 (c) x² = 36, x = 6 or −6 (both are good, since x² − 4 = 32)
 2. (3x + 10)/x = 10, 7x = 10, x = 10/7
 3. 1.4771 ÷ 0.8451 = 1.75
-4. 0.85ⁿ < 1/2; log 0.85 = −0.0706; n > 0.3010 ÷ 0.0706 = 4.26, so after 5 full years'''))
+4. 0.88ⁿ < 1/2; log 0.88 = −0.0555; n > 0.3010 ÷ 0.0555 = 5.42, so after 6 full years'''))
 assert round(1.7782/.6990,2)==2.54==round(log10(60)/log10(5),2) and round(1.699/.4771,2)==3.56==round(log10(50)/log10(3),2) and round(1.4771/.8451,2)==1.75==round(log10(30)/log10(7),2) and round(.301/.0706,2)==4.26 and .85**5<.5<.85**4 and bar(.85)=='1̄.9294' and 3*2**10==3072 and f'{log10(5000/3):.4f}'in('3.2218','3.2219') and f'{log10(60):.4f}'=='1.7782'
 print(log10(5000/3),log10(1667))
 
@@ -380,7 +380,7 @@ objectives=B+'''1. write compound statements with the symbols ∧, ∨, ~, ⇒ a
 4. draw a valid conclusion from a chain of conditional statements
 5. prove a statement indirectly''',
 previous_knowledge='Students know simple and compound statements, negation, "and", "or" and "if ... then" (SS 1) and can work with even and odd numbers.',
-presentation=[('Students hold up T or F while you call the values of p and q.','Of p ⇒ q the converse is q ⇒ p, the contrapositive is ~q ⇒ ~p: "If the road is not wet, it does not rain."\nStudents hold up T or F while you call the values of p and q.'),
+presentation=[('it rains and the road is wet; ',''),('it rains or the road is wet, or both; ',''),('Students hold up T or F while you call the values of p and q.','Of p ⇒ q the converse is q ⇒ p, the contrapositive is ~q ⇒ ~p: "If the road is not wet, it does not rain."\nStudents hold up T or F while you call the values of p and q.'),
 ('Two statements need 4 lines, three need 2³ = 8. Write the columns for p and q first (T T F F and T F T F), then one column for every step.','Two statements need 4 lines (p: T T F F, q: T F T F), three need 2³ = 8 (p: T four times, F four times; q: T T F F twice; r: T F four times). Then write one column for every step.'),
 ('p ∨ ~p is true in every line; such a statement is a tautology. p ∧ ~p is false in every line; it is a contradiction.\nExample 2: is (p ∧ q) ⇒ p a tautology?\np ∧ q: T F F F; p: T T F F; (p ∧ q) ⇒ p: T T T T. Yes.','p ∨ ~p is true in every line: a tautology. p ∧ ~p is false in every line: a contradiction.\n(p ∧ q) ⇒ p: T T T T, a tautology.'),
 ('\nTurn round with the contrapositive: if the kitchen can cook, the pump has not failed.',''),('Example 3: If the pump fails','Example 2: If the pump fails'),('Draw the empty table and fill it line by line with the class. Figure 1 is the result.','Fill the table line by line with the class (Figure 1).'),
@@ -495,7 +495,7 @@ presentation='''Step 1: Angles. Only a ruler and compasses are used; the protrac
 Construct 135° (Figure 1): draw a line AOB, construct 90° at O and bisect the right angle on the LEFT side. The bisector makes 45° with OA, so it makes 180° − 45° = 135° with OB.
 Every student constructs 135° and measures it. An error of 1° is allowed. All arcs stay on the paper.
 
-Step 2: A quadrilateral. Example 1: construct the trapezium ABCD with AB = 9 cm, angle DAB = 60°, AD = 5 cm and DC = 4 cm parallel to AB. A rough sketch with all measurements comes first.
+Step 2: A quadrilateral. Example 1: construct the trapezium ABCD with AB = 9 cm, angle DAB = 60°, AD = 5 cm and DC = 4 cm parallel to AB.
 1. Draw AB = 9 cm.
 2. Construct 60° at A and cut off AD = 5 cm.
 3. At D construct 120° with DA, on the side of B, because interior angles between parallel lines add up to 180°.
@@ -540,7 +540,7 @@ Answers:
 2. About 4.6 cm
 3. 108°
 4. Two lines parallel to it, 3 cm away, one on each side
-5. The bisector of the angle between the roads
+5. The bisector of the angle between the roads (crossing roads have two such bisectors, at right angles to each other)
 6. Two; √(25 − 16) = 3 cm''',
 conclusion='Students exchange papers. The neighbour checks three things with ruler and protractor: angle A = 60° within 1°, PA = PB within 1 mm, all arcs still visible. Collect the compasses with closed points.',
 assignment='''1. Construct a rhombus of side 6 cm with one angle of 120°. Measure both diagonals.
@@ -600,7 +600,6 @@ Call out known parts; the class names the rule.
 Board summary:
 sin θ = sin (180° − θ); cos θ = −cos (180° − θ)
 Sine rule: a/sin A = b/sin B = c/sin C
-AC = 60 sin 50° ÷ sin 65° = 50.7 m
 For an angle test 180° − A too.
 Cosine rule: a² = b² + c² − 2bc cos A
 cos A = (b² + c² − a²)/2bc

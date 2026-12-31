@@ -40,7 +40,7 @@ Common mistake: moving the point one place under the root. 100 is a perfect squa
 Step 5: Timetables. A schedule tells when something happens or how much must be paid. Draw Figure 3, a bus timetable (invented). A column is one bus, a row is one town.
 When does Bus 2 leave Bida? (10:45.) How long does Bus 1 need from Minna to Ilorin? From 06:30 to 12:15 is 5 hours 45 minutes. Hassan must be in Ilorin by 4 o'clock in the afternoon, 16:00. Which bus is the last for him? (Bus 2, which arrives at 15:00.)
 
-Step 6: Price schedules. Parcels on these buses cost:
+Step 6: Price schedules. Parcels on these buses cost (invented):
 Weight: up to 2 kg | over 2 to 5 kg | over 5 to 10 kg | over 10 to 20 kg
 Price: ₦800 | ₦1,500 | ₦2,600 | ₦4,500
 Example 8: a parcel of 5 kg costs ₦1,500, one of 5.1 kg costs ₦2,600.
@@ -170,7 +170,7 @@ Y.new(3,9,[O[14]],{'topic':'Everyday Statistics','subtopic':'Ordered data, quart
 4. compare two groups with their box plots""",
 'materials':'11 slips of paper with the numbers of Example 1, squared paper or lines ruled by hand, rulers',
 'previous_knowledge':'Students can arrange data in a frequency table, read charts and find the median of a set of numbers.',
-'introduction':"""Say: "Two bus drivers both need 30 minutes to town in the middle of their list. With the first, the trip takes from 28 to 32 minutes. With the second, it takes from 15 to 70 minutes. You have an examination at 9 o'clock. With whom do you travel?" Students choose the first. "So the middle is not everything. We must also know how far the values are spread out.\"""",
+'introduction':"""Say: "Two bus drivers wrote down how long each trip to town took. For both, the median is 30 minutes. The first needed from 28 to 32 minutes, the second from 15 to 70 minutes. You have an examination at 9 o'clock. With whom do you travel?" Students choose the first. "So the middle is not everything. We must also know how far the values are spread out.\"""",
 'presentation':"""Step 1: Order, range, median. Example 1: eleven students wrote down how many minutes they spent on homework:
 30, 12, 45, 20, 60, 18, 35, 25, 15, 40, 32
 Eleven students take the slips and stand in order of size:

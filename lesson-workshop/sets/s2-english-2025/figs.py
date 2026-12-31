@@ -59,7 +59,7 @@ def coach(x,y):
     F.rect(x,y+10,50,30,fill='lred',dash=True);F.text(x+25,y+26,'S',bold=True,halo=False)
     for d in(12,38):F.circle(x+d,y+43,6,fill='white')
 y=10
-for nm,parts,t in(('simple','M','The bell rang.'),('compound','MM','The bell rang, and we ran.'),('complex','MS','We ran because it was late.'),('compound-complex','MSM','The bell, which hangs in the hall, rang, and we ran.')):
+for nm,parts,t in(('simple','M','The boat came.'),('compound','MM','The boat came, and we got in.'),('complex','MS','We got in because it was late.'),('compound-complex','MSM','The boat, which carries the post, came, and we got in.')):
     F.text(8,y+26,nm,anchor='start',bold=True);x=170
     for i,c in enumerate(parts):
         (eng if c=='M' else coach)(x,y)

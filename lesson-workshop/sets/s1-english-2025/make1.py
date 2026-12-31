@@ -198,7 +198,7 @@ the administrator (admin): the person who runs a group
 to mute: to hear nothing from somebody for a time; to block: to shut somebody out
 to go viral: to spread very fast to very many people
 an emoji: a small picture that shows a feeling; a troll: a person who provokes others for fun
-Many are old words with new work. Ask what follow, wall, viral and troll meant before. (To walk behind; part of a house; caused by a virus; an ugly creature in tales.)
+Many are old words with new work. Ask what follow, viral and troll meant before. (To walk behind; caused by a virus; an ugly creature in tales.)
 Word friends: to open an account, to post a picture, to leave a comment, to join a group, to start a rumour.
 
 Step 5: In its place. Chat language saves time: "gm", "u", "2moro", "lol". It belongs to private messages only. Hand out the slips; students put each under Chat, Speech to friends or Formal writing: gm; Good morning, Sir; c u; I look forward to; kinda; I should be grateful; lol; That's funny; pls; Kindly; gonna; I am going to.
@@ -212,7 +212,6 @@ Informal: ask for, get, kids, can't; short forms, phrasal verbs.
 One message, three registers: Figure 1.
 Social media: account, profile, post, share, comment, follow, hashtag, tag, direct message, admin, mute, block, go viral, emoji, troll
 Chat forms (u, 2moro, lol) stay in private messages.
-"pls i need d result asap" = May I please have my result as soon as possible?
 Ask first: What is it about? Who is it for?
 ""","""
 1. What is a register?
@@ -412,7 +411,7 @@ A bank lends to us; we borrow from the bank.
 Step 3: The cheque. Draw Figure 2. The drawer signs and orders the bank to pay. The payee receives the money. The amount stands in words and in figures, and the two must agree. If they do not, or if there is too little money, the bank returns the cheque.
 End of the first period.
 
-Step 4: The court. A suspect is a person whom the police believe to have done wrong. When he or she is officially charged, the word is the accused. A lawyer (counsel) speaks for a client. Witnesses give evidence: they tell what they saw. A magistrate or judge hears the case and gives the verdict, guilty or not guilty. The sentence is the punishment, for example a fine (money) or prison. To sue somebody is to bring a case against him because of a wrong or a debt.
+Step 4: The court. A suspect is a person whom the police believe to have done wrong. When he or she is officially charged, the word is the accused (in newer laws: the defendant). A lawyer (counsel) speaks for a client. Witnesses give evidence: they tell what they saw. A magistrate or judge hears the case and gives the verdict, guilty or not guilty. The sentence is the punishment, for example a fine (money) or prison. To sue somebody is to bring a case against him because of a wrong or a debt.
 Until the verdict nobody may be called a thief.
 Company: to break the law, to commit an offence, to obey the law, to take somebody to court.
 
@@ -429,10 +428,8 @@ Medicine: patient, symptom, to examine, diagnosis, prescription, pharmacist, dos
 to take medicine; injury (accident), disease
 Banking: account, deposit, withdraw, balance, interest, loan, overdraft, collateral, cheque
 Cheque (Figure 2): drawer signs, payee receives; words and figures agree.
-42,000 + 15,000 - 20,000 = 37,000 naira
 The bank lends to me; I borrow from the bank.
 Law: suspect, accused, lawyer, client, witness, evidence, magistrate, verdict (guilty or not), sentence (punishment), fine, to sue
-to break the law, to commit an offence, to give evidence
 ""","""
 1. Who writes a prescription and who hands out the medicine?
 2. Choose: "May I (lend, borrow) your pen?"
@@ -565,7 +562,7 @@ The Parcel That Never Came
 (3) "And if a stranger stood at our gate," said the old woman, "and asked for the key, to prove that you are no thief, would you fetch it?" The thumb stopped.
 (4) Zainab closed the page and told her mother, who called the bank. The card was blocked the same night, and nothing was lost. But Zainab lay awake for a long time. The people behind the blue van had not broken a single lock. They had only written three sentences: one to please her, one to hurry her and one to make her obey. A thief who climbs over a wall must be strong, she thought. This one needs only that I am in a hurry.
 
-Step 3: The story in four steps. Pairs write one sentence for each paragraph and mark the turning point (the grandmother's question). Compare with the class.
+Step 3: The story in four steps. Pairs write one sentence for each paragraph and mark the turning point (the grandmother's question).
 End of the first period.
 
 Step 4: Reading between the lines. Work out two answers together and show the form: answer first, then evidence.
@@ -585,7 +582,6 @@ Board summary:
 4. The card is blocked; Zainab understands the trick.
 A false message (Figure 1): pleases, hurries, orders.
 Answers: first the answer, then the evidence.
-Inference: She hoped for a present, for her uncle was generous.
 Rules: Never give a code or password. Do not tap unexpected links. If hurried, wait. Ask by a known number. Tell an adult at once.
 ""","""
 1. What was Zainab doing when the message came?
@@ -613,7 +609,7 @@ Read three short messages: "The meeting begins at four." "Your account closes in
 Answers:
 1. For example: The message promised something pleasant and threatened to take it away. The page looked honest and frightened her with the word thief.
 4. (a) with no time to think (b) shut so that it cannot be used (c) show that something is true
-""",care="Some students may have been cheated or threatened online. Ask for no personal stories in class, blame nobody, and say whom a student can speak to alone. Use no real messages, numbers or codes as examples.")
+""",care="Read this first: Some students may have been cheated or threatened online. Ask for no personal stories in class, blame nobody, and say whom a student can speak to alone. Use no real messages, numbers or codes as examples.")
 
 N(2,6,['Digital Communication (email)','Digital Communication (social media)'],'Writing for Communication','Digital communication: the email and the public post, written on paper',80,"""
 1. name the parts of an email and their use.
@@ -746,12 +742,12 @@ Answers:
 ""","""
 Cut a strip with "unfriendliness" into its pieces and let students put it together again, one piece at a time, naming the word and its part of speech at every step: friend, friendly, friendliness, unfriendliness.
 ""","""
-1. Build at least five words from each base: play, use, care.
+1. Build at least five words from each base: respect, pain, care.
 2. Explain with the help of the prefix: bilingual, foresee, reconsider, misbehave, autobiography.
 3. Complete with a form of the word in brackets: (a) His (child) was happy. (b) We need to (wide) the path. (c) That was a (danger) joke.
 4. Find five words with a prefix in a textbook of another subject and write what each prefix means.
 Answers:
-1. For example: player, playful, replay, playground (a compound), playfully; useful, useless, user, reuse, misuse; careful, careless, carefully, uncaring, carelessness
+1. For example: respectful, respectfully, respectable, disrespect, disrespectful; painful, painfully, painless, painlessly, painkiller (a compound); careful, careless, carefully, uncaring, carelessness
 2. with two languages; see before it happens; think about again; behave badly; the story of one's own life
 3. (a) childhood (b) widen (c) dangerous
 """)
@@ -865,7 +861,7 @@ to go public: to offer shares to everybody for the first time; listed company: o
 dividend: the part of the profit that is paid on each share
 portfolio: all the investments of one person
 bull market: prices rise; bear market: prices fall
-to invest: to put money in for a long time; to speculate: to buy quickly in the hope of a quick gain
+to invest: to put money in for a long time; to speculate: to buy in the hope of a quick gain
 
 Step 5: Follow the money. Draw Figure 2. Then calculate an invented case. Amina buys 500 shares at 12 naira each.
 500 × 12 = 6,000 naira
@@ -882,7 +878,6 @@ Capital market: raises money for a long time (Figure 2).
 share: part of a company; bond, debenture: loan with interest; dividend: share of the profit
 shareholder, stockbroker, listed company, portfolio
 bull market: prices rise; bear market: prices fall.
-500 shares at 12 naira = 6,000 naira; dividend 80 kobo each = 400 naira.
 Prices can rise and fall.
 ""","""
 1. What does an entrepreneur do?

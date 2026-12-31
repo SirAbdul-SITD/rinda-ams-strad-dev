@@ -80,14 +80,14 @@ N(3,3,['Sentence Types According to Structure'],80,'Sentence Structure','Sentenc
 4. choose a sentence type for its effect in a paragraph''',
 'Chalkboard, Figure 1, slips with clauses, exercise books. This is a double period.',
 'Students know finite verbs and relative clauses from this year and compound and complex sentences from SS 1.',
-'''Four students come forward. Two are engines and say, "The bell rang" and "We ran." Two are coaches and say, "because it was late" and "which hangs in the hall". Ask, "Who can travel alone?" The engines can; each is a complete sentence. The coaches must be pulled. Let them try all trains: engine, engine and engine, engine with coach. "How many kinds of trains can we build?"''',
+'''Four students come forward. Two are engines and say, "The boat came" and "We got in." Two are coaches and say, "because it was late" and "which carries the post". Ask, "Who can travel alone?" The engines can; each is a complete sentence. The coaches must be pulled. Let them try all trains: engine, engine and engine, engine with coach. "How many kinds of trains can we build?"''',
 '''Step 1: Engine and coach. A clause has a subject and a finite verb. An independent (main) clause can stand alone: the engine. A dependent (subordinate) clause cannot: the coach. It begins with a word such as because, when, if, although, that, who, which. Phrases such as "at the old gate" have no finite verb; they are only the load.
 
 Step 2: Four trains. Draw Figure 1.
-Simple: one engine: The bell rang. Also with much load: At six o'clock the old bell in the hall rang loudly.
-Compound: two or more engines, coupled with and, but, or, so, yet or a semicolon: The bell rang, and we ran.
-Complex: one engine, one or more coaches: We ran because it was late.
-Compound-complex: two or more engines and at least one coach: The bell, which hangs in the hall, rang, and we ran.
+Simple: one engine: The boat came. With much load: At six the old boat with the green sail came round the bend.
+Compound: two or more engines, coupled with and, but, or, so, yet or a semicolon: The boat came, and we got in.
+Complex: one engine, one or more coaches: We got in because it was late.
+Compound-complex: two or more engines and at least one coach: The boat, which carries the post, came, and we got in.
 "I know that he lies" is short but complex.
 
 Step 3: A method for the examination. Take: "When the ferry stopped, the traders jumped out, but the goats refused to move."
@@ -112,13 +112,13 @@ Step 6: Students write five sentences on "The visitor at night" with all four ty
 Board summary:
 Clause: subject + finite verb. Main clause: can stand alone. Subordinate clause: cannot.
 Figure 1:
-simple: 1 main: The bell rang.
-compound: 2 or more main: The bell rang, and we ran.
-complex: 1 main + 1 or more subordinate: We ran because it was late.
-compound-complex: 2 or more main + 1 or more subordinate: The bell, which hangs in the hall, rang, and we ran.
+simple: 1 main: The boat came.
+compound: 2 or more main: The boat came, and we got in.
+complex: 1 main + 1 or more subordinate: We got in because it was late.
+compound-complex: 2 or more main + 1 or more subordinate: The boat, which carries the post, came, and we got in.
 Method: 1. underline finite verbs 2. circle joining words 3. mark M or S 4. count
 A long sentence can be simple; a short one can be complex.
-Effect: short simple sentences strike; long ones show connections. Mix them.''',
+Effect: short simple sentences strike; long ones show connections.''',
 '''1. Name the type: (a) The lamp went out, but nobody moved. (b) The lamp went out because the oil was finished. (c) The old lamp above the kitchen door went out.
 2. What must a compound-complex sentence have?
 3. How many finite verbs are there? "She hopes to open a shop when she has saved enough."

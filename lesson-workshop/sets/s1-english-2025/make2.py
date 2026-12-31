@@ -11,10 +11,10 @@ N(3,2,['Cohesion and Coherence in Writing'],'Writing Skills','Cohesion and coher
 ""","""Chalkboard with Figure 1 and Figure 2, the sentences of Step 5 on strips of paper, exercise books. This is a double period.""","""Students know compound and complex sentences and have written narrative and descriptive essays.""","""
 Read aloud with a friendly voice: "I have a brown dog. Brown is the colour of our gate. The gate was made by Mr Udo. Mr Udo has four children. Children need sleep." Ask, "Is one of these sentences wrong?" No. "Does each one touch the one before?" Yes. "So why does your head ache?" Because the text goes nowhere.
 ""","""
-Step 1: Two ideas. Cohesion means that the sentences are joined on the surface: words point back, repeat and link. Coherence means that they make sense together: one subject, a clear order, one direction. Cohesion is the cement between the blocks, coherence is the plan of the house. The dog text has cement, but no plan. A good paragraph needs both.
+Step 1: Two ideas. Cohesion means that the sentences are joined on the surface: words point back, repeat and link. Coherence means that they make sense together: one subject, a clear order, one direction. Cohesion is the cement between the blocks, coherence is the plan of the house. The dog text has cement, but no plan.
 
 Step 2: Four tools of cohesion. Draw Figure 1 and find them in the text.
-"Baba Tunde repairs radios in a small shop. He learnt the trade in Jos. There an old soldier taught him for three years. This teacher never raised his voice. However, he threw every bad joint into the bucket."
+"Baba Tunde repairs radios in a small shop. He learnt the trade in Jos. There an old soldier taught him for three years. This teacher never raised his voice. However, he threw every bad joint away."
 1. Words that point: he, she, it, they, this, these, there, then. He points to Baba Tunde, there to Jos.
 2. Another word for the same thing: an old soldier, this teacher.
 3. Repetition of an important word, if it is done on purpose.
@@ -41,7 +41,7 @@ Step 5: The jumbled paragraph. Groups put the strips in order and name the words
 (e) They must be turned twice a day and carried in before the dew falls.
 Answer: b, d, a, e, c. Signals: topic sentence, first, after that, they, when.
 
-Step 6: Repair. "Our school library is useful. The library has books. The library has four windows. The library is quiet. Students can study there. Students have noisy homes." One answer: "Our school library is useful, above all for students from noisy homes. It is quiet, and it has books that few families can buy. For this reason many of us stay there until the gate is closed." The windows went out. Then each student writes six sentences on "Why I like (or avoid) the market on Saturdays". The neighbour draws a circle round every link.
+Step 6: Repair. "Our school library is useful. The library has books. The library has four windows. The library is quiet. Students can study there. Students have noisy homes." One answer: "Our school library is useful, above all for students from noisy homes. It is quiet, and it has books that few families can buy. For this reason many of us stay there until the gate is closed." Then each student writes six sentences on "Why I like (or avoid) the market on Saturdays". The neighbour draws a circle round every link.
 
 Board summary:
 Cohesion: sentences are joined by words. Coherence: they make sense together and move in one direction.
@@ -53,7 +53,6 @@ Coherence:
 1. one paragraph, one idea, one topic sentence
 2. one order: time, space, general to example, weak to strong
 3. known first, new after it
-Whatever does not serve the idea goes out.
 ""","""
 1. What is the difference between cohesion and coherence?
 2. To what does "there" point? "He grew up in Bida. There he learnt to work brass."
@@ -220,7 +219,7 @@ Three corners of the room are the newspaper, the advertising agency and the publ
 4. Write a paragraph: "Why copying a whole book is unfair". Use author, copyright, royalty and piracy.
 Answers:
 3. (a) The editor works on the text; the publisher pays for the book, brings it out and carries the risk. (b) A feature informs about a subject; an advert is paid for and wants to sell.
-""")
+""",care="Read this first: The newspaper, the names and Shina soap are invented. Use no real advert or report that attacks a person, a group or a party, and let nobody print or post the news reports outside the class.")
 K('3-06',3,6,'Nominalization');K('3-05',3,7,'Speech Writing')
 
 N(3,8,['Debate'],'Speaking and Listening','The debate: meaning, purpose, features and taking part',80,"""
@@ -295,7 +294,7 @@ Ask who had to defend a side he or she did not believe in, and what was learnt f
 4. Explain in two sentences why a debater should also prepare the points of the other side.
 Answers:
 4. For example: Whoever knows the other side's points is not surprised by them and has an answer ready. It also shows him or her the weak places of the case.
-""",care="Choose motions that touch no student's religion, ethnic group, family or party. Sides are drawn by lot, so nobody is made to speak for a private conviction. Stop insults at once.")
+""",care="Read this first: Choose motions that touch no student's religion, ethnic group, family or party. Sides are drawn by lot, so nobody is made to speak for a private conviction. Stop insults at once.")
 
 N(3,9,['Intonation'],'Oral English','Intonation: the falling and the rising tune',40,"""
 1. explain what intonation is.
@@ -383,21 +382,20 @@ adjective + noun: a close friend, a narrow escape, a light meal, a heavy smoker
 adverb + adjective: badly injured, fully aware, widely used
 noun + of + noun: a bunch of keys, a pinch of salt, a gang of thieves
 word + preposition: depend on, proud of, congratulate somebody on
-Advice: write the pair into your notebook, not the single word.
 
-Step 3: Matchmakers. Hand out the slips with halves such as tell / the truth, a narrow / escape, a gang of / thieves. Students find their partners and make a sentence. Then the class corrects: (a) "He won his opponent." (b) "She said me a lie." (c) "I congratulate you for your success." (beat; told me a lie; on)
+Step 3: Matchmakers. Hand out the slips with halves such as tell / the truth, a narrow / escape, a gang of / thieves. Students find their partners and make a sentence. Correct: (a) "He won his opponent." (b) "She said me a lie." (c) "I congratulate you for your success." (beat; told me a lie; on)
 End of the first period.
 
-Step 4: Idioms. An idiom is a fixed expression whose meaning is not the sum of its words. "He got cold feet" says nothing about feet: he lost his courage at the last moment. Read each sentence; students guess from the situation.
+Step 4: Idioms. An idiom is a fixed expression whose meaning is not the sum of its words. "He got cold feet" says nothing about feet: he lost his courage at the last moment. Students guess from the situation.
 "Rent, fees, food: my parents can hardly make ends meet." (have enough money for what is needed)
 "We are all in the same boat: nobody has a textbook." (in the same difficult situation)
 "She told a joke to break the ice." (make people feel at ease at the beginning)
 "The doctor arrived at the eleventh hour." (at the last possible moment)
 "Do not believe him, he is pulling your leg." (joking with you)
 "The sum was a piece of cake." (very easy)
-"After his illness he turned over a new leaf." (began to behave better)
+"He turned over a new leaf." (began to behave better)
 "I smelt a rat when he asked for the code." (felt that something was wrong)
-"Choose! You cannot sit on the fence." (avoid taking a side)
+"You cannot sit on the fence." (avoid taking a side)
 "He always blows his own trumpet." (praises himself)
 
 Step 5: Three laws of idioms. Do not change the words: "a piece of bread" is not easy, it is bread. Only the grammar moves: he gets, got, will get cold feet. Do not translate idioms of your own language word for word. Do not use idioms where exact words are needed: in a report, a summary or a letter of application.
@@ -413,8 +411,7 @@ make ends meet: have enough money for one's needs
 in the same boat: in the same difficulty; break the ice: make people feel at ease
 at the eleventh hour: at the last moment; pull somebody's leg: joke with somebody
 a piece of cake: very easy; turn over a new leaf: begin to behave better
-smell a rat: feel that something is wrong; sit on the fence: take no side
-get cold feet: lose courage; blow one's own trumpet: praise oneself
+Others: smell a rat, sit on the fence, get cold feet, blow one's own trumpet
 Do not change or translate idioms; not in reports.
 ""","""
 1. What is a collocation?

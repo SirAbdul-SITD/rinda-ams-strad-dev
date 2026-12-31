@@ -7,7 +7,7 @@ N(1,1,['Registers'],80,'Registers','What a register is; the words of agriculture
 'Chalkboard, Figure 1, one empty tin or packet of food with its label, exercise books. This is a double period.',
 'Students cook, farm or shop at home, have seen phones in use, and met registers and formal and informal language in SS 1.',
 '''Dictate one sentence: "The server is down, and the menu has disappeared because of a virus." Ask, "Where are we?" Half of the class sees a restaurant with a sick waiter, the other half a computer room. Both have understood every word. Nobody has asked in which world the words were spoken.''',
-'''Step 1: One word, two registers. A register is the set of words and expressions that belongs to one field of life or work. Draw Figure 1 and cover the last two columns: the same word has a different meaning in another box. Test for a reader: collect three or four words of a text and ask, "Who talks like this?" Whistle, half-time, corner: football.
+'''Step 1: One word, two registers. A register is the set of words and expressions that belongs to one field of life or work. Draw Figure 1 and cover the last two columns: the same word has a different meaning in another box. Test for a reader: collect three words of a text and ask, "Who talks like this?" Whistle, half-time, corner: football.
 
 Step 2: Agriculture. Say a meaning, students find the word on the board.
 irrigation: bringing water to the fields; crop rotation: planting different crops one after another on the same land; mechanised farming: farming with machines; extension officer: a person who advises farmers; cash crop: a crop grown for sale; agro-processing: turning crops into goods, such as cocoa beans into cocoa butter; post-harvest losses: food that spoils between the field and the buyer; silo: a tall store for grain.
@@ -84,7 +84,7 @@ relative clause: the farmer who sold us the yams
 to + verb: the farmer to ask
 Each group builds a phrase for the head "road", for example: the road to Jos; the road which they repaired; the road leading to the river; the road damaged by the rain; the road to take.
 
-Step 4: Boxes in boxes. A phrase can hide in a phrase. Draw Figure 2: the key to the door of the store. Which word is the head of the whole? Key. If the verb comes, it looks at the first box: The key to the doors of the store is lost. Not: are lost. The nearest noun often shouts louder than the head, and that is how mistakes happen.
+Step 4: Boxes in boxes. A phrase can hide in a phrase. Draw Figure 2: the key to the door of the store. Which word is the head of the whole? Key. When the verb comes, it looks at the first box: The key to the doors of the store is lost. Not: are lost. The nearest noun often shouts louder than the head, and that is how mistakes happen.
 
 Step 5: Practice in pairs. Underline the head and choose the verb: (a) The smell of the frying onions (makes, make) me hungry. (b) Both the windows in the back room (is, are) broken. (c) The players standing under the tree (has, have) no water. (d) One of my mother's oldest friends (lives, live) in Yola. Answers: (a) smell, makes (b) windows, are (c) players, have (d) one, lives.
 

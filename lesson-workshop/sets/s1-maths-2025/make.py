@@ -75,8 +75,7 @@ From the graph: 10^0.3 = 2 and 5 = 10^0.7 (nearly), so log₁₀ 5 = 0.7.
 If aˣ = N, then logₐ N = x. A logarithm is an index.
 2⁶ = 64 means log₂ 64 = 6
 logₐ a = 1; logₐ 1 = 0
-log₂ (1/8) = -3, because 2⁻³ = 1/8
-50 = 5 × 10¹ = 10^1.7, so log₁₀ 50 = 1.7 (nearly)""",
+log₂ (1/8) = -3, because 2⁻³ = 1/8""",
 'evaluation':"""1. Where does the graph of y = 10ˣ cross the y-axis, and why?
 2. Use your graph to find 10^0.6.
 3. Use your graph to find log₁₀ 8.
@@ -465,7 +464,7 @@ K('2-05',2,11,QU)
 K('3-02',3,1,TR);K('3-03',3,2,TR);K('3-04',3,3,TR);K('3-05',3,4,TR);K('3-06',3,5,ME);K('3-07',3,6,ME);K('3-08',3,7,ME)
 P=22/7
 assert (100*12-25*6)/3==350 and 100+25+4*.5*15*6.5==320 and abs((9*3-1)/3-8.67)<.01
-assert round(P*(60**2-50**2)*70)==242000 and round(2*100+P*70)==420 and round(100*70+P*35*35)==10850
+assert round(P*(60**2-50**2)*70)==242000 and round(2*90+P*56)==356 and round(90*56+P*28*28)==7504
 assert abs(8*5.5*.035-1.54)<1e-9 and abs(P*.7**2*1-1.54)<1e-9
 assert (144*9-64*6)/3==304 and round(P*(49-25)*14)==1056 and round(P*7*7*10)==1540
 assert round(2*40+P*28)==168 and round(40*28+P*14*14)==1736
@@ -478,11 +477,11 @@ Y.new(3,8,[ME],{'topic':'Mensuration','subtopic':'Compound shapes, hollow solids
 'materials':'Paper pyramid with its top cut off parallel to the base, piece of pipe or a tin open at both ends, tape or string, ruler, calculators or tables',
 'previous_knowledge':'Students can find areas of sectors, volumes and surfaces of solids, and the volume of a frustum of a cone.',
 'introduction':"""Put the cut paper pyramid, the pipe and a sketch of a running track on the table. "Not one of these has a formula of its own on our list. Yet a builder, a well digger and a games master must measure them." Ask: "Which shapes that you know do you see in them?" (Two pyramids; two cylinders, one inside the other; a rectangle and two half circles.) "Cut, add, subtract: that is the whole secret of today.\"""",
-'presentation':"""Step 1: A compound plane shape. Draw Figure 1. Example 1: a running track goes round a field that is a rectangle 100 m by 70 m with a half circle on each short side. Find the length of one round and the area of the field (π = 22/7).
-Two half circles of diameter 70 m make one circle of radius 35 m.
-One round = 2 × 100 + 22/7 × 70 = 200 + 220 = 420 m
-Area = 100 × 70 + 22/7 × 35 × 35 = 7,000 + 3,850 = 10,850 m²
-Ask: "Why are the two sides of 70 m not part of the round?" (They lie inside the field.)
+'presentation':"""Step 1: A compound plane shape. Draw Figure 1. Example 1: a running track goes round a field that is a rectangle 90 m by 56 m with a half circle on each short side. Find one round and the area (π = 22/7).
+Two half circles of diameter 56 m make one circle of radius 28 m.
+One round = 2 × 90 + 22/7 × 56 = 180 + 176 = 356 m
+Area = 90 × 56 + 22/7 × 28 × 28 = 5,040 + 2,464 = 7,504 m²
+Ask: "Why are the two sides of 56 m not part of the round?" (They lie inside the field.)
 
 Step 2: Frustum of a pyramid. Draw Figure 2. Example 2: a concrete block is a frustum with a square base of side 10 cm, a square top of side 5 cm and a height of 6 cm. Find its volume.
 Complete the pyramid. Let the small pyramid cut off have height h. By similar triangles
@@ -513,19 +512,17 @@ Water = 8 × 5.5 × 0.035 = 1.54 m³
 22/7 × 0.7 × 0.7 × d = 1.54
 1.54d = 1.54
 d = 1 m
-Say: "The shape changes, the volume does not."
 
 Step 6: Measure. Groups measure the pipe or the open tin: outer and inner diameter and length. They calculate the volume of the material and compare.
 
 Board summary:
 Compound shape: cut it into shapes you know; add or subtract.
-Track: round = 200 + 220 = 420 m; area = 7,000 + 3,850 = 10,850 m²
+Track: round = 180 + 176 = 356 m; area = 5,040 + 2,464 = 7,504 m²
 Frustum of a pyramid: volume of the whole pyramid - volume of the small pyramid
 Sides 10 and 5, height 6: h/5 = (h + 6)/10, h = 6
 V = 400 - 50 = 350 cm³
-Surface = two squares + four trapeziums = 100 + 25 + 195 = 320 cm²
+Surface: two squares + four trapeziums = 320 cm²
 Hollow cylinder: V = π(R² - r²)h
-Well ring: 22/7 × 1,100 × 70 = 242,000 cm³
 When water or metal changes its shape, the volume stays the same.
 Use one unit for all lengths.""",
 'evaluation':"""Take π = 22/7.
@@ -558,7 +555,8 @@ Y.adapt('s1-maths-3-09',3,9,[DA],{
 'objectives':[('1. organise raw data in a frequency table','1. name ways of collecting data and organise raw data in a frequency table')],
 'presentation':[('Step 1: Raw data. The number of brothers','Step 1: Raw data. We collect data by counting, by measuring, by asking people (interview or questionnaire) or from records such as a register. Here is the number of brothers'),
  ('sisters of 30 students:\n2 3 1 4','sisters of 30 students, collected by asking:\n2 3 1 4'),
- ('Raw data are data not yet arranged.','Data are collected by counting, measuring, asking or from records. Raw data are data not yet arranged.')],
+ ('\nOne student reads, another tallies, the class counts.',''),
+ ('Raw data are data not yet arranged.','Raw data are data not yet arranged.')],
 'evaluation':[('1. What is meant by raw data?','1. What is meant by raw data? Name two ways of collecting data.'),('1. Data as collected, not yet arranged','1. Data as collected, not yet arranged. Any two of: counting, measuring, asking (interview, questionnaire), records')]})
 K('3-10',3,10,DA)
 Y.save()
@@ -610,13 +608,13 @@ F.text(X+q/2,Yy+q/2,'x²',size=20,halo=False);F.text(X+q+st/2,Yy+q/2,'4x',halo=F
 F.text(X+q/2,Yy-13,'x');F.text(X+q+st/2,Yy-13,'4');F.text(X-14,Yy+q/2,'x');F.text(X-14,Yy+q+st/2,'4')
 F.label('empty corner:\n4 × 4 = 16',X+q+st-6,Yy+q+st/2,X+q+st+18,Yy+q+st/2-4)
 S.add('s1-maths-2025-2-10',1,F,'Completing the square of x² + 8x','A square x² and two strips 4 by x. The empty corner, drawn with broken lines, has the area 4 × 4 = 16 and completes the square with the side x + 4.')
-F=Figure();m=2.0;w,h=100*m,70*m;r=35*m;x0,y0=100,20
+F=Figure();m=2.2;w,h=90*m,56*m;r=28*m;x0,y0=101,20
 F.path(f'M{x0} {y0} L{x0+w} {y0}');F.path(f'M{x0} {y0+h} L{x0+w} {y0+h}')
 F.arc(x0+w,y0+r,r,-90,90);F.arc(x0,y0+r,r,90,270)
 F.line(x0,y0,x0,y0+h,dash=True);F.line(x0+w,y0,x0+w,y0+h,dash=True)
-F.text(x0+w/2,y0+14,'100 m');F.text(x0+w/2,y0+h-14,'100 m');F.text(x0+24,y0+r,'70 m');F.text(x0+w-24,y0+r,'70 m')
-F.dot(x0+w,y0+r);F.line(x0+w,y0+r,x0+w+r,y0+r,w=1.2);F.text(x0+w+r/2,y0+r-12,'35 m')
-S.add('s1-maths-2025-3-08',1,F,'A running track round a field','A rectangle 100 m by 70 m with a half circle of radius 35 m on each short side. The short sides are broken lines, because they lie inside the field.')
+F.text(x0+w/2,y0+14,'90 m');F.text(x0+w/2,y0+h-14,'90 m');F.text(x0+24,y0+r,'56 m');F.text(x0+w-24,y0+r,'56 m')
+F.dot(x0+w,y0+r);F.line(x0+w,y0+r,x0+w+r,y0+r,w=1.2);F.text(x0+w+r/2,y0+r-12,'28 m')
+S.add('s1-maths-2025-3-08',1,F,'A running track round a field','A rectangle 90 m by 56 m with a half circle of radius 28 m on each short side. The short sides are broken lines, because they lie inside the field.')
 F=Figure()   # oblique square pyramid: base 10, top 5, height 6+6
 u=15
 def pt(x,y,z):return (190+u*x+.45*u*y,230-u*z*.95-.32*u*y)

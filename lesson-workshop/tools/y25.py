@@ -54,6 +54,7 @@ class Year:
         assert s.off,'official list missing'
         have={c for n in s.n.values() for c in n['covers']}
         if set(s.off)-have or have-set(s.off):raise ValueError(f'official topics without lesson: {sorted(set(s.off)-have)}; covers not on the list: {sorted(have-set(s.off))}')
+        s.care={i:c if c.startswith('Read this first:') else 'Read this first: '+c for i,c in s.care.items()}
         for i,c in s.care.items():assert 15<=len(c)<=300,(i,len(c))
         same=[n['same'] for n in s.n.values() if 'same' in n];assert len(same)==len(set(same)),'an old lesson is kept twice'
         N=sorted(s.n.values(),key=lambda n:(n['term'],n['week']))

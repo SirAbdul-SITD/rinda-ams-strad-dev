@@ -72,6 +72,7 @@ Y.adapt(K+'2-01',2,3,[AC],{'topic':'Parts of Speech: Adverbs, Conjunctions, Prep
 2. join sentences with conjunctions of purpose, contrast and condition
 3. use the right preposition after common verbs and adjectives
 4. choose and punctuate interjections and say where they do not belong""",
+'introduction':[('Practice makes better','Practice makes perfect')],
 'previous_knowledge':'Students know the kinds of adverbs, simple conjunctions, prepositions of place and time, and what an interjection is.',
 'presentation':[('Short adverbs take -er and -est: fast, faster, fastest; hard, harder, hardest; early, earlier, earliest; soon, sooner, soonest. Adverbs in -ly take more and most: neatly, more neatly, most neatly; carefully, more carefully, most carefully. Irregular: well, better, best; badly, worse, worst; far, farther, farthest; little, less, least.','Short adverbs take -er and -est: fast, faster, fastest; early, earlier, earliest. Adverbs in -ly take more and most: neatly, more neatly, most neatly. Irregular: well, better, best; badly, worse, worst; far, farther, farthest.'),
 ('Step 2: Adjective or adverb? Ask what the word describes. If it is a noun, use an adjective; if it is an action, use an adverb. "She is a careful driver. She drives carefully." "The team played well", not "played good". Let students choose: "He answered (polite, politely)." (politely) "The answer was (polite, politely)." (polite)\n\nStep 3: Conjunctions','Remember: an adverb describes an action: "The team played well", not "played good".\n\nStep 2: Conjunctions'),

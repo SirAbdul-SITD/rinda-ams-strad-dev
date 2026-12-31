@@ -210,7 +210,7 @@ N(3,9,['Minutes Writing'],80,'Minutes Writing','From the agenda to the signed mi
 3. turn what was said into the language of minutes
 4. write minutes from rough notes and from a real meeting''',
 'Chalkboard, Figure 1, exercise books, a watch. This is a double period.',
-'Students know simple records from SS 1, reported speech and the passive.',
+'Students know formal language from SS 1, reported speech from last term, and the passive.',
 '''Read this record of a meeting: "We met. Everybody talked. It was hot. Somebody will buy the paint. We closed when the rain came." Give the class one minute to find the questions that it leaves open. Who is we? Which day? Who is somebody? By when? Say, "In three months there will be no paint, and nobody will have broken a promise. Today we write minutes that remember."''',
 '''Step 1: Before the meeting: the agenda. It is the numbered list of what will be discussed, sent out with date, time and place, so that members can prepare. The minutes follow its order. Usual items: opening; minutes of the last meeting; matters arising; the business of the day; any other business (AOB); closing. "Discussion" alone is no item; write "Choice of a project for the school garden".
 
@@ -246,7 +246,7 @@ Minutes: the official record of what was decided
 Order (Figure 1): heading; attendance; opening; minutes of the last meeting; matters arising; new business; closing; signatures
 Language: past tense, third person, full names, exact figures, no feelings
 said becomes: reported, suggested, proposed, objected, resolved
-Ike Obi suggested that the lettuce be sold.
+Zainab Musa suggested that the lettuce be sold.
 The motion was carried by 11 votes to 5, with 2 abstentions.
 Every decision: who does what by when
 Matters arising: what became of the last decisions
