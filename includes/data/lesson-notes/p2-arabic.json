@@ -1,0 +1,858 @@
+{
+ "level": "Primary 2",
+ "subject": "Arabic",
+ "names": [
+  "Arabic",
+  "Arabic Language",
+  "Arabic Studies",
+  "Arabic Lang",
+  "اللغة العربية"
+ ],
+ "notes": [
+  {
+   "id": "p2-arabic-1-01",
+   "term": 1,
+   "week": 1,
+   "topic": "كَيْفَ حَالُكَ؟",
+   "subtopic": "How are you? Greetings that go on",
+   "minutes": 30,
+   "covers": [
+    "ع ؿ المدرس أس لة ش ةية دي لؼ قدرة ادتلاميذ علل أد اظ ادتحاعا."
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. greet a friend in Arabic and ask how he or she is\n2. answer the question \"How are you?\"\n3. play a talk of four lines with a partner",
+   "materials": "Figure 1, two paper faces, one that smiles and one that looks tired.",
+   "previous_knowledge": "Pupils know from Primary 1 how to say hello, good morning and goodbye. They know that Arabic asks a boy with -ka and a girl with -ki.",
+   "introduction": "Hold the smiling face in front of you, then the tired face. \"After a holiday we want to know how our friends are. How do you ask it at home?\" Take the question in two or three languages of the class. \"Now the same question in Arabic.\"",
+   "presentation": "Step 1: Remember. Greet one half of the class with each greeting and wait for the answer. Help where the answer is lost.\nhello, marḥaban: مَرْحَبًا\ngood morning, ṣabāḥu l-khayr: صَبَاحُ الْخَيْرِ\nanswer, ṣabāḥu n-nūr: صَبَاحُ النُّورِ\nStep 2: The new question. Say it with a kind face and an open hand. First ask boys, then girls, and let the class repeat.\nHow are you? (to a boy), kayfa ḥāluka: كَيْفَ حَالُكَ؟\nHow are you? (to a girl), kayfa ḥāluki: كَيْفَ حَالُكِ؟\nClap once on the last part: ḥā-lu-KA, ḥā-lu-KI. Pupils ask the paper faces: the smiling one is a boy, the tired one is a girl.\nStep 3: The answer. Lay a hand on your chest.\nI am well. anā bi-khayrin: أَنَا بِخَيْرٍ.‏\nthank you, shukran: شُكْرًا\nMany people in the Arab world, Muslims and Christians, also thank God when they answer. Whoever likes may say it.\nthanks be to God, al-ḥamdu li-llāh: الْحَمْدُ لِلَّهِ\nStep 4: Look and play. Show Figure 1. Point to the balloons in the order of the numbers and read them aloud. Then the boys take the part of Yusuf and the girls the part of Maryam. After that two pupils play it in front.\nصَبَاحُ الْخَيْرِ\nصَبَاحُ النُّورِ\nكَيْفَ حَالُكِ؟\nأَنَا بِخَيْرٍ.‏\nStep 5: Walk and talk. Pupils walk about. When you clap, each finds a partner, greets, asks and answers. Clap again: a new partner. Do it four times. If a child is really not well today, listen to him or her after the game.\nBoard summary:\nHow are you? (to a boy), kayfa ḥāluka: كَيْفَ حَالُكَ؟\nHow are you? (to a girl), kayfa ḥāluki: كَيْفَ حَالُكِ؟\nI am well. anā bi-khayrin: أَنَا بِخَيْرٍ.‏\nthank you, shukran: شُكْرًا\n(Pupils do not copy. They draw a face that shows how they feel today.)",
+   "evaluation": "1. Ask this boy how he is.\n2. Ask this girl how she is.\n3. Answer me. (Ask the pupil the question.)\n4. What does this mean? أَنَا بِخَيْرٍ.‏\n5. To whom do we say this, to a boy or to a girl? كَيْفَ حَالُكِ؟\nAnswers:\n1. kayfa ḥāluka: كَيْفَ حَالُكَ؟\n2. kayfa ḥāluki: كَيْفَ حَالُكِ؟\n3. anā bi-khayrin: أَنَا بِخَيْرٍ.‏\n4. I am well.\n5. To a girl",
+   "conclusion": "Go to the door and ask three pupils how they are. Each answers and waves goodbye with maʿa s-salāma. Ask the class what is kinder: only to greet, or to greet and wait for the answer?",
+   "assignment": "1. Ask two people at home \"How are you?\" in Arabic and teach them the answer.\n2. Play the talk of Figure 1 with a friend or with two dolls.\n3. Draw two children who greet each other.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Yusuf greets Maryam",
+     "alt": "Two rows with four balloons. 1 Yusuf says good morning. 2 Maryam gives the answer. 3 Yusuf asks how she is. 4 Maryam says that she is well."
+    }
+   ],
+   "care": "Read this first: \"Thanks be to God\" is said by Muslims and Christians, but no child has to say it. If a child answers that he or she is not well, listen kindly after the game and tell the family or the head if needed."
+  },
+  {
+   "id": "p2-arabic-1-02",
+   "term": 1,
+   "week": 2,
+   "topic": "مَنْ هٰذَا؟ هٰذَا صَدِيقِي",
+   "subtopic": "Who is this? My friend and where we come from",
+   "minutes": 30,
+   "covers": [
+    "ع ؿ المدرس أس لة ش ةية علل ادتلاميذ دي لؼ قدرتهي علل ادت اىي."
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. present a friend in Arabic\n2. ask who somebody is\n3. say that they come from Nigeria",
+   "materials": "Figure 1, a simple map of Nigeria drawn on the board, a ball.",
+   "previous_knowledge": "Pupils can say their name with ismī and use hādhā and hādhihi for things.",
+   "introduction": "Bring a guest to the front: a doll, a ball with a painted face or a pupil with a funny hat. \"I do not know this person. Which question helps me?\" (Who is this?) Let pupils guess a name for the guest.",
+   "presentation": "Step 1: Ask for a name. Ask about a boy, then about a girl. Pupils repeat with a puzzled face.\nWho is this? (a boy), man hādhā: مَنْ هٰذَا؟\nWho is this? (a girl), man hādhihi: مَنْ هٰذِهِ؟\nStep 2: My friend. Stand beside a boy, then beside a girl, and answer. The end -ī means \"my\", as in ummī.\nThis is my friend. (a boy), hādhā ṣadīqī: هٰذَا صَدِيقِي.‏\nThis is my friend. (a girl), hādhihi ṣadīqatī: هٰذِهِ صَدِيقَتِي.‏\nA boy and a girl come to the front. The class asks, one pupil answers. Change four times. Every child should be somebody's friend today, therefore call the names yourself.\nStep 3: Say where you are from. Point to the map on the board. Say the question and the answer.\nWhere are you from? (to a boy), min ayna anta: مِنْ أَيْنَ أَنْتَ؟\nWhere are you from? (to a girl), min ayna anti: مِنْ أَيْنَ أَنْتِ؟\nI am from Nigeria. anā min Nayjīriyā: أَنَا مِنْ نَيْجِيرِيَا.‏\nPupils say the answer together and lay a hand on the heart. Who wishes may name a town or village instead of Nigeria: anā min Kano, anā min Enugu.\nStep 4: The picture talks. Show Figure 1. Three children stand together. Read the balloons and let pupils echo each line. Ask in English, \"Who is new here?\" (Sara.) \"Who brings her to the others?\" (Maryam.) Then three pupils play the picture.\nStep 5: Ball in the ring. Pupils stand in a circle. Roll the ball to a child. The class asks \"man hādhā\" or \"man hādhihi\". The neighbour answers \"ṣadīqī\" or \"ṣadīqatī\" and says the name. Then this child rolls the ball on.\nBoard summary:\nWho is this? (a boy), man hādhā: مَنْ هٰذَا؟\nThis is my friend. (a boy), hādhā ṣadīqī: هٰذَا صَدِيقِي.‏\nWho is this? (a girl), man hādhihi: مَنْ هٰذِهِ؟\nThis is my friend. (a girl), hādhihi ṣadīqatī: هٰذِهِ صَدِيقَتِي.‏\nI am from Nigeria. anā min Nayjīriyā: أَنَا مِنْ نَيْجِيرِيَا.‏\n(Pupils draw a friend and say the sentence to the picture.)",
+   "evaluation": "1. Ask who this boy is.\n2. Present this boy as your friend.\n3. Present this girl as your friend.\n4. What does this question mean? مِنْ أَيْنَ أَنْتَ؟\n5. Say that you come from Nigeria.\nAnswers:\n1. man hādhā: مَنْ هٰذَا؟\n2. hādhā ṣadīqī: هٰذَا صَدِيقِي.‏\n3. hādhihi ṣadīqatī: هٰذِهِ صَدِيقَتِي.‏\n4. Where are you from? (to a boy)\n5. anā min Nayjīriyā: أَنَا مِنْ نَيْجِيرِيَا.‏",
+   "conclusion": "Whisper: \"A good friend helps, shares and says sorry.\" Pupils shake their neighbour's hand or wave to him or her and say the word for \"my friend\".",
+   "assignment": "1. Present two people at home with hādhā and hādhihi. For a brother say akhī, for a sister ukhtī.\n2. Say in Arabic that you come from Nigeria.\n3. Draw three friends and ask somebody \"Who is this?\" for each.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Maryam presents her friend",
+     "alt": "Three children. 1 Yusuf asks: Who is this? 2 Maryam says: This is my friend. 3 The new girl says: My name is Sara. I am from Nigeria."
+    }
+   ]
+  },
+  {
+   "id": "p2-arabic-1-03",
+   "term": 1,
+   "week": 3,
+   "topic": "عَائِلَاتُ الْحُرُوفِ",
+   "subtopic": "Families of letters: one body, different dots",
+   "minutes": 30,
+   "covers": [
+    "ع مل المدرس ادتلاميذ بكتابة ب ض الألوات اد لبية ا الة."
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. say the names of the 28 letters with little help\n2. sort letters with the same body into families\n3. write three letters of one family with the right dots",
+   "materials": "Letter cards, Figure 1, bottle tops or beans, slates or books.",
+   "previous_knowledge": "Pupils learnt all the letters in Primary 1, each one alone.",
+   "introduction": "Lay three spoons on the table, all alike. Put a red thread on one and two threads on another. \"Are they the same spoon?\" (The same form, but not the same.) \"Letters do that too. They have brothers and sisters who look alike.\"",
+   "presentation": "Step 1: The 28 friends. Point to the letters on the wall or on the board and say them together, one row for each breath. Then only point and stay silent; pupils speak alone. Mark for yourself the letters that are still weak.\nStep 2: Family houses. Show Figure 1. Each house has one body. Read the first houses together.\nب ت ث\nج ح خ\nد ذ\nر ز\nس ش\nص ض\nط ظ\nع غ\nFor each house ask, \"What is the same? What is different?\" The answer is always: the body is the same, the dots are different.\nStep 3: Letters that look like cousins. Fā and qāf have a round head, but one lies flat and one has a bowl. Nūn has a deep bowl and one dot above. Do not mix it with bā, whose dot is below.\nف ق\nن ب\nStep 4: Put on the dots. Draw a body without dots on the board. Call a letter; a pupil comes and sets the dots, or lays them with beans on a card. If a letter has no dots, the pupil says \"lā\" and leaves it empty. Play it in two teams, but count only the right dots of the whole class together, so that nobody is the loser.\nStep 5: Write a family. Pupils choose one house and write its letters in the book, one row for each letter. Say, \"Body first, dots last.\" Help those who still begin at the left side.\nBoard summary:\nب ت ث\nج ح خ\nد ذ\nس ش\none body, different dots\n(Pupils copy the house they have chosen.)",
+   "evaluation": "1. Which letter has the same body as sīn?\n2. What makes jīm different from ḥā?\n3. Which letter is this? غ\n4. How many dots has thā?\n5. Write rā and zāy.\nAnswers:\n1. shīn\n2. The dot: jīm has one dot in the belly, ḥā has none.\n3. ghayn\n4. Three, above the bowl\n5. The same short curve twice; zāy has one dot above.",
+   "conclusion": "Pupils stand in family groups, each child with a letter card. Call a family by its body: \"All with a deep belly!\" The group jumps up and says its names.",
+   "assignment": "1. Write the letters of two houses.\n2. Lay a letter with beans or stones and change it into its brother by adding a dot.\n3. Say the 28 names to somebody at home.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Eight houses of letters",
+     "alt": "Eight small houses, read from right to left. In each live letters with the same body and different dots: bā tā thā; jīm ḥā khā; dāl dhāl; rā zāy; sīn shīn; ṣād ḍād; ṭā ẓā; ʿayn ghayn."
+    }
+   ]
+  },
+  {
+   "id": "p2-arabic-1-04",
+   "term": 1,
+   "week": 4,
+   "topic": "الْفَتْحَةُ",
+   "subtopic": "A small stroke above: the sound a",
+   "minutes": 30,
+   "covers": [
+    "ع مل المدرس ادتلاميذ بكتابة ب ض الألوات اد لبية ا الة."
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. find fatḥa above a letter\n2. read letters with fatḥa: ba, ta, sa\n3. write four letters with fatḥa",
+   "materials": "Letter cards, small paper strokes to lay above the cards, Figure 1.",
+   "previous_knowledge": "Pupils know the letters and their first sounds.",
+   "introduction": "Show bā alone and try to say it with closed lips. \"Hmm! The letter cannot open its mouth. It needs a small helper.\" Lay a paper stroke above the card. \"Now it can speak: ba!\"",
+   "presentation": "Step 1: The helper. Say that the small slanting stroke above a letter is called fatḥa. Fatḥa means opening. When we say its sound, the mouth opens: a. Pupils open their mouth and lay a flat hand over the head like the stroke.\nStep 2: Read with me. Write the letters large, one after the other. Point first to the letter, then to the stroke. Pupils read alone when you nod.\nبَ\nتَ\nسَ\nمَ\nكَ\nThey say ba, ta, sa, ma, ka. Keep it short; a long \"baaa\" comes later in the year. Then change the order five times.\nStep 3: Listen for it. Show Figure 1. Each word begins with an a sound. Say the word and let pupils say only the beginning.\na cow, baqaratun: بَقَرَةٌ\na fish, samakatun: سَمَكَةٌ\na shirt, qamīṣun: قَمِيصٌ\nbananas, mawzun: مَوْزٌ\nAsk, \"Which two words begin with the lips?\" (baqaratun and mawzun.)\nStep 4: Three beats. Write three letters beside each other, with space between them, and clap once for each. Pupils read from the right.\nكَ تَ بَ\nجَ لَ سَ\nأَ كَ لَ\nka-ta-ba, ja-la-sa, a-ka-la. Tell them that these are real Arabic words: he wrote, he sat, he ate. A pupil acts each word.\nStep 5: Write it. Pupils write four letters with fatḥa in the book: letter first, stroke last, a little space between letter and stroke. Go round; the stroke must stand above, like a small roof.\nبَ دَ سَ لَ\nBoard summary:\nfatḥa: a small stroke above, a\nبَ تَ سَ مَ كَ\na cow, baqaratun: بَقَرَةٌ\na fish, samakatun: سَمَكَةٌ\n(Pupils copy only the first Arabic line.)",
+   "evaluation": "1. Where does fatḥa stand, above or below the letter?\n2. Read: مَ\n3. Read: لَ\n4. Read with three claps: كَ تَ بَ\n5. Write sīn with fatḥa.\nAnswers:\n1. Above\n2. ma\n3. la\n4. ka-ta-ba\n5. سَ",
+   "conclusion": "Give out letter cards and paper strokes. One child holds a letter, a second lays the stroke above it and a third reads. When all have read, the strokes fly back into the box.",
+   "assignment": "1. Write four letters with fatḥa and read them aloud.\n2. Say three Arabic words that begin with an a sound.\n3. Read to somebody at home and clap:\nجَ لَ سَ\nAnswers:\n2. For example baqaratun, samakatun, qalamun",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Fatḥa and four words",
+     "alt": "At the right a large bā with a small stroke above it: fatḥa, ba. At the left four pictures with words that begin with an a sound: cow, fish, shirt, bananas."
+    }
+   ]
+  },
+  {
+   "id": "p2-arabic-1-05",
+   "term": 1,
+   "week": 5,
+   "topic": "حَيَوَانَاتٌ فِي الصُّوَرِ",
+   "subtopic": "Animals in pictures: on the farm and at home",
+   "minutes": 30,
+   "covers": [
+    "ع ؿ المدرس أس لة ش ةية دي لؼ قدرة م ل تةي دلم لدات.",
+    "علاد المدرس ادتلاميذ بنلع أسماء اييوانات فى اداور."
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. name eight animals in Arabic from pictures\n2. say \"This is ...\" with an animal\n3. guess an animal from its voice or movement",
+   "materials": "Figure 1, picture cards of the animals, a cloth.",
+   "previous_knowledge": "Pupils met some animal names in Primary 1, when they learnt the letters.",
+   "introduction": "Make a sound behind a book: \"Meee!\" \"Who is there?\" Then \"Moo!\" and \"Woof!\" Pupils guess in English or in the language of their home. \"Let us walk over a farm today and greet all the animals in Arabic.\"",
+   "presentation": "Step 1: Old friends. Hold up the pictures of animals that pupils have met before. Give them time to remember. Whisper only the first sound if nobody knows the word.\na cow, baqaratun: بَقَرَةٌ\na sheep, kharūfun: خَرُوفٌ\na hen, dajājatun: دَجَاجَةٌ\na dog, kalbun: كَلْبٌ\na cat, qiṭṭatun: قِطَّةٌ\nStep 2: More friends. The goat is new; horse and camel you have met with the letters. Say each word three times. Pupils repeat and move like the animal.\na goat, māʿizun: مَاعِزٌ\na horse, ḥiṣānun: حِصَانٌ\na camel, jamalun: جَمَلٌ\nFor māʿizun help with the throat: mā, then ʿi, then zun. The goat has this sound itself when it calls.\nStep 3: Picture walk. Show Figure 1. Point from right to left. The class says all names, then the boys, then the girls. Now point here and there without order.\nStep 4: This is. Pupils hold up a card and speak a whole sentence. Cow, hen and cat are \"she\" words and go with hādhihi. Help with the first word; do not explain more.\nThis is a dog. hādhā kalbun: هٰذَا كَلْبٌ.‏\nThis is a cow. hādhihi baqaratun: هٰذِهِ بَقَرَةٌ.‏\nThis is a cat. hādhihi qiṭṭatun: هٰذِهِ قِطَّةٌ.‏\nStep 5: Guess the animal. A pupil draws a card secretly, moves and makes the voice of the animal. The class guesses in Arabic. The one who guessed first says the sentence with hādhā or hādhihi and is next. Remind pupils that we do not tease or beat animals; they feel pain as we do.\nBoard summary:\na cow, baqaratun: بَقَرَةٌ\na sheep, kharūfun: خَرُوفٌ\na goat, māʿizun: مَاعِزٌ\na horse, ḥiṣānun: حِصَانٌ\na camel, jamalun: جَمَلٌ\na dog, kalbun: كَلْبٌ\na cat, qiṭṭatun: قِطَّةٌ\na hen, dajājatun: دَجَاجَةٌ\n(Pupils draw two of the animals and say their names. They do not copy.)",
+   "evaluation": "1. Name this animal. (Point to the goat.)\n2. Name this animal. (Point to the horse.)\n3. What does this word mean? جَمَلٌ\n4. Which of them gives us eggs?\n5. Say in Arabic: This is a dog.\nAnswers:\n1. māʿizun: مَاعِزٌ\n2. ḥiṣānun: حِصَانٌ\n3. A camel\n4. dajājatun: دَجَاجَةٌ\n5. hādhā kalbun: هٰذَا كَلْبٌ.‏",
+   "conclusion": "The animals go to sleep. Lay the cloth over one card after the other. Pupils whisper its name and say goodbye to it.",
+   "assignment": "1. Name three animals in Arabic that you see on the way home.\n2. Draw a farm with four animals. Say the words to somebody.\n3. Make the voice of an animal. Who can say its Arabic name?",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Eight animals at home and on the farm",
+     "alt": "Pictures from right to left with their Arabic words: a cow, a sheep, a goat, a horse; a camel, a dog, a cat, a hen."
+    }
+   ]
+  },
+  {
+   "id": "p2-arabic-1-06",
+   "term": 1,
+   "week": 6,
+   "topic": "الْكَسْرَةُ",
+   "subtopic": "A small stroke below: the sound i",
+   "minutes": 30,
+   "covers": [
+    "ع مل المدرس ادتلاميذ بكتابة ب ض الألوات اد لبية ا الة."
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. find kasra below a letter\n2. read letters with fatḥa and with kasra\n3. write four letters with kasra",
+   "materials": "Letter cards, paper strokes, Figure 1, a chair.",
+   "previous_knowledge": "Pupils read letters with fatḥa.",
+   "introduction": "Put a paper bird on a chair. \"Ba!\" says the bird. Then put it under the chair. \"Bi!\" it says with a small voice. Play it several times. \"Why does the voice change?\" (The bird sits below.)",
+   "presentation": "Step 1: Below. Say that kasra is the same small stroke, but it stands below the letter. The mouth gets narrow and smiles: i as in \"sit\". Pupils lay the flat hand under the chin.\nStep 2: Read the pairs. Write each pair. Point above for a and below for i.\nبَ بِ\nتَ تِ\nسَ سِ\nمَ مِ\nكَ كِ\nRead ba bi, ta ti, sa si, ma mi, ka ki. First together, then rows, then two brave pupils.\nStep 3: Listen for it. Show Figure 1. All these words begin with the sound i after their first letter. Say each word and then only its beginning.\na book, kitābun: كِتَابٌ\na girl, bintun: بِنْتٌ\na key, miftāḥun: مِفْتَاحٌ\na cat, qiṭṭatun: قِطَّةٌ\nNow mix in a word with a: samakatun, bābun. Pupils lay the hand over the head for a and under the chin for i.\nStep 4: Move the stroke. Lay a card on the table and put a paper stroke above it. A pupil reads. Slide the stroke below; the next pupil reads. Do it with ten different letters. Then pupils do it in pairs with two cards.\nStep 5: Write it. Pupils write the letters with kasra. The stroke stands close below the letter and slants like fatḥa. In bā it stands below the dot.\nبِ دِ سِ لِ\nAt the end they add one letter of their choice with fatḥa and one with kasra. The neighbour reads it.\nBoard summary:\nkasra: a small stroke below, i\nبَ بِ\nسَ سِ\nمَ مِ\na book, kitābun: كِتَابٌ\na girl, bintun: بِنْتٌ\n(Pupils copy the three Arabic pairs.)",
+   "evaluation": "1. Where does kasra stand?\n2. Read: سِ\n3. Read: كَ\n4. Read: مِ\n5. What does this word mean? بِنْتٌ\n6. Write bā with kasra.\nAnswers:\n1. Below the letter\n2. si\n3. ka\n4. mi\n5. A girl\n6. بِ",
+   "conclusion": "Pupils are the bird. Say a sound with a: they stand up tall. Say a sound with i: they crouch. Finish with bi, bi, bi, very softly, and all sit.",
+   "assignment": "1. Write four letters with kasra and read them.\n2. Write one letter twice, once with fatḥa and once with kasra. Let somebody hear the difference.\n3. Say three Arabic words that begin with an i sound after the first letter.\nAnswers:\n3. For example kitābun, miftāḥun, qiṭṭatun",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Kasra and four words",
+     "alt": "At the right a large bā with a small stroke below it: kasra, bi. At the left four pictures with words that begin with an i sound: book, girl, key, cat."
+    }
+   ]
+  },
+  {
+   "id": "p2-arabic-1-07",
+   "term": 1,
+   "week": 7,
+   "topic": "الضَّمَّةُ",
+   "subtopic": "A small curl above: the sound u",
+   "minutes": 30,
+   "covers": [
+    "ع مل المدرس ادتلاميذ بكتابة ب ض الألوات اد لبية ا الة."
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. find ḍamma above a letter\n2. read letters with a, i and u\n3. write four letters with ḍamma",
+   "materials": "Letter cards, paper strokes and paper curls, Figure 1.",
+   "previous_knowledge": "Pupils read fatḥa and kasra.",
+   "introduction": "Round your lips and call like an owl, \"u, u, u!\" Pupils answer. \"Look at your friend's lips. What form have they?\" (Round, like a small ring.) \"The sign for this sound is round too.\"",
+   "presentation": "Step 1: The curl. Ḍamma looks like a tiny wāw above the letter. We say u as in \"put\", short, with round lips. Pupils make a ring with thumb and finger and hold it above the head.\nStep 2: Three voices. Write one letter with its three helpers and read from the right.\nبَ بِ بُ\nتَ تِ تُ\nسَ سِ سُ\nكَ كِ كُ\nRead ba bi bu, ta ti tu, sa si su, ka ki ku. Sing them on three tones: middle, low, high. It is our own little ladder song.\nStep 3: Listen for it. Show Figure 1. Say the words and then only the beginning with u.\na ball, kuratun: كُرَةٌ\na fly, dhubābatun: ذُبَابَةٌ\na box, ṣundūqun: صُنْدُوقٌ\nan apple, tuffāḥatun: تُفَّاحَةٌ\nPupils say the word again when they have found the ring sound: ku, dhu, ṣu, tu.\nStep 4: Hand, chin, ring. Say a sound. Pupils show the sign: flat hand above for a, flat hand under the chin for i, ring above for u. Start slowly with ma, mi, mu. Then use many letters. Give time to think: count to three before all show.\nStep 5: Write it. Write ḍamma on the board: a very small ring with a tail. It stands above the letter, where fatḥa stands too. Pupils write four letters with ḍamma and then their favourite letter with all three signs.\nبُ دُ سُ لُ\nBoard summary:\nḍamma: a small curl above, u\nبَ بِ بُ\nسَ سِ سُ\na ball, kuratun: كُرَةٌ\na box, ṣundūqun: صُنْدُوقٌ\n(Pupils copy the two Arabic lines.)",
+   "evaluation": "1. Which sign looks like a tiny wāw?\n2. Read: تُ\n3. Read: سِ\n4. Read from the right: بَ بِ بُ\n5. What does this word mean? كُرَةٌ\n6. Write kāf with ḍamma.\nAnswers:\n1. ḍamma\n2. tu\n3. si\n4. ba, bi, bu\n5. A ball\n6. كُ",
+   "conclusion": "The owl says goodnight. Pupils answer each of your letters with u: you say b, they say bu; you say s, they say su. The sleepiest owl may choose the last letter.",
+   "assignment": "1. Write three letters with ḍamma.\n2. Choose one letter and write it with fatḥa, kasra and ḍamma.\n3. Sing the ladder with ma, mi, mu to somebody at home.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Ḍamma and four words",
+     "alt": "At the right a large bā with a small curl above it: ḍamma, bu. At the left four pictures with words that begin with a u sound: ball, fly, box, apple."
+    }
+   ]
+  },
+  {
+   "id": "p2-arabic-1-08",
+   "term": 1,
+   "week": 8,
+   "topic": "الْحُرُوفُ تُمْسِكُ الْأَيْدِي",
+   "subtopic": "Letters hold hands, and six letters do not",
+   "minutes": 30,
+   "covers": [
+    "علاد المدرس ادتلاميذ بللاءة ب ض ادكلمات اد لبية المختارة.",
+    "ع مل المدرس ادتلاميذ بكتابة ب ض الألوات اد لبية ا الة."
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. see that Arabic letters join in a word\n2. name the six letters that give no hand to the left\n3. read three words made of such letters with the teacher",
+   "materials": "Letter cards, Figure 1, six ribbons or strips of paper.",
+   "previous_knowledge": "Pupils read single letters with the three short vowels.",
+   "introduction": "Call five pupils to the front. \"Hold hands!\" Then whisper to one of them, \"You hold only the right neighbour. Keep the left hand in your pocket.\" Ask the class what is different. \"Six Arabic letters do just that.\"",
+   "presentation": "Step 1: In a word. Write the letters of a word one by one from the right, and below them the joined word.\nك ت ا ب\nكتاب\nMove your finger from letter to letter. Kāf, tā and alif hold hands. Then there is a gap before bā. \"Who did not give a hand?\" (Alif.) Say that letters change a little when they join, as we bend our arm when we take a hand.\nStep 2: The six. Show Figure 1. These letters take the hand of the right neighbour, but give none to the left.\nا د ذ ر ز و\nPupils learn them in a chant: \"alif, dāl, dhāl; rā, zāy, wāw!\" Clap twice after each half.\nStep 3: Children as letters. Pupils stand in a row with letter cards and hold hands, from the right. The six letters tie a ribbon round the left wrist: this hand stays down. Let them build the word of Step 1. The class checks where the gap is.\nStep 4: Read three words. In these words no letter gives a hand, so each letter stands alone. Read the first sounds together, then the whole word after the teacher.\na house, dārun: دَارٌ\nroses, wardun: وَرْدٌ\nrice, aruzzun: أَرُزٌّ\nPupils touch each letter and say its name.\nStep 5: Look for the gap. Write six pairs of letters: bā and dāl, dāl and bā, sīn and rā, rā and sīn, mīm and wāw, wāw and mīm. For each, ask, \"Do they hold hands?\" Pupils join hands or hold them apart. Then you write the pair.\nبد\nدب\nسر\nرس\nمو\nوم\nBoard summary:\nLetters hold hands in a word.\nSix letters give no hand to the left:\nا د ذ ر ز و\na house, dārun: دَارٌ\nroses, wardun: وَرْدٌ\n(Pupils copy the six letters.)",
+   "evaluation": "1. Name three letters that give no hand to the left.\n2. Does bā give a hand to the left?\n3. In the word kitābun, before which letter is a gap?\n4. What does this word mean? وَرْدٌ\n5. Do these two letters hold hands: rā and then sīn?\nAnswers:\n1. Three of alif, dāl, dhāl, rā, zāy, wāw\n2. Yes\n3. Before bā, because alif does not join to the left.\n4. Roses\n5. No",
+   "conclusion": "The whole class makes one long word at the wall: all hold hands. Call a letter name to a child. If it is one of the six, the chain opens at the left of this child. Say the chant once more.",
+   "assignment": "1. Write the six letters and say the chant.\n2. Look at an Arabic word on a packet, a wall or in a book. Can you find a gap?\n3. Draw five children who hold hands. One of them does not give the left hand.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Letters that hold hands and letters that do not",
+     "alt": "Above, four letter boxes from right to left, kāf, tā, alif and bā, and the joined word for book. Kāf, tā and alif are linked; after alif is a gap. Below, the six letters alif, dāl, dhāl, rā, zāy and wāw with a hand at the right side and a red bar at the left side."
+    }
+   ]
+  },
+  {
+   "id": "p2-arabic-1-09",
+   "term": 1,
+   "week": 9,
+   "topic": "نَعُدُّ مِنْ ١ إِلَى ١٠",
+   "subtopic": "We count to ten",
+   "minutes": 30,
+   "covers": [
+    "ع ؿ المدرس أس لة ش ةية دي لؼ قدرة م ل تةي دلم لدات."
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. count aloud from one to ten in Arabic\n2. lay out and count up to ten things\n3. say which number comes before or after another",
+   "materials": "Ten stones or bottle tops for each group, Figure 1, a rope or a line on the floor.",
+   "previous_knowledge": "Pupils count from one to five in Arabic.",
+   "introduction": "Hold up one hand: \"Count!\" The class counts to five in Arabic. Hold up the second hand. \"Now I have a problem. Five more fingers and no words for them!\" Pupils laugh. \"Let us get the words.\"",
+   "presentation": "Step 1: The first hand. Count the fingers of one hand twice, once fast and once slowly.\nوَاحِدٌ\nاِثْنَانِ\nثَلَاثَةٌ\nأَرْبَعَةٌ\nخَمْسَةٌ\nStep 2: The second hand. Open one finger after the other. Pupils repeat each number three times. Then count both hands from one to ten.\nsix, sittatun: سِتَّةٌ\nseven, sabʿatun: سَبْعَةٌ\neight, thamāniyatun: ثَمَانِيَةٌ\nnine, tisʿatun: تِسْعَةٌ\nten, ʿasharatun: عَشَرَةٌ\nFor sabʿatun and tisʿatun press the throat gently, as in ʿaynun.\nStep 3: Count on. Show Figure 1. Each row shows a number. A row begins with five dots in a frame: this is one full hand. Beside it stand the other dots. Pupils begin with five in their head and count on: sittatun, sabʿatun. Cover the number words, let pupils count, and then uncover. Each group lays the same number with stones.\nStep 4: Number line. Ten pupils stand in a line. The first is one, the last is ten. Each says the number loudly. Then ask, \"Who stands after sittatun?\" (sabʿatun.) \"Who stands before ʿasharatun?\" (tisʿatun.) Let other pupils take their places. The rest of the class say yes or no in Arabic to each answer.\nStep 5: Hop and count. Pupils hop ten times on the spot and count in Arabic. Next round: ten claps, then ten quiet taps with one finger. At last count backwards from ten together, as slowly as snails. A pupil who loses the way looks at Figure 1 or at his or her own fingers. Nobody is laughed at; the class helps with the next word.\nBoard summary:\nsix, sittatun: سِتَّةٌ\nseven, sabʿatun: سَبْعَةٌ\neight, thamāniyatun: ثَمَانِيَةٌ\nnine, tisʿatun: تِسْعَةٌ\nten, ʿasharatun: عَشَرَةٌ\n(Pupils draw ten balls in two rows of five and count them aloud.)",
+   "evaluation": "1. Count from one to ten in Arabic.\n2. How many fingers are these? (Show seven.)\n3. Which number comes after eight? Say it in Arabic.\n4. What does this word mean? سِتَّةٌ\n5. Lay out so many stones: تِسْعَةٌ\nAnswers:\n1. wāḥidun, ithnāni, thalāthatun, arbaʿatun, khamsatun, sittatun, sabʿatun, thamāniyatun, tisʿatun, ʿasharatun\n2. sabʿatun: سَبْعَةٌ\n3. tisʿatun: تِسْعَةٌ\n4. Six\n5. The pupil lays out nine stones.",
+   "conclusion": "Pupils leave their places in tens. Each ten counts itself aloud while it walks to the door and back. Collect all stones: count them into the box.",
+   "assignment": "1. Count ten steps at home in Arabic.\n2. Count spoons, cups or shoes up to ten.\n3. Teach the numbers from six to ten to somebody.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Six to ten",
+     "alt": "Five rows. At the right the Arabic number sign and the number word. At the left dots: always five in a frame and beside them one, two, three, four or five more."
+    }
+   ]
+  },
+  {
+   "id": "p2-arabic-1-10",
+   "term": 1,
+   "week": 10,
+   "topic": "قِصَّةٌ: أَيْنَ الْبَقَرَةُ؟",
+   "subtopic": "A story: Where is the cow?",
+   "minutes": 30,
+   "covers": [
+    "ع ؿ المدرس أس لة ش ةية دي لؼ قدرة ادتلاميذ علل أد اظ ادتحاعا.",
+    "ع ؿ المدرس أس لة ش ةية دي لؼ قدرة م ل تةي دلم لدات.",
+    "علاد المدرس ادتلاميذ بنلع أسماء اييوانات فى اداور."
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. listen to a story and join in with its Arabic lines\n2. put the pictures of the story in the right order\n3. ask \"Where is the cow?\" and answer it",
+   "materials": "Figure 1, picture cards of cow, goat, dog and horse, a cloth for a wall.",
+   "previous_knowledge": "Pupils know the animals of the farm and the greetings.",
+   "introduction": "Search under the table, behind the door and in your bag. \"I have lost something big, with two horns and a tail. It says moo!\" Pupils search with you. \"A boy called Dawud had the same trouble. Listen.\"",
+   "presentation": "Step 1: Listen. Tell the story and change your voice for each animal.\n\"It is morning. Dawud goes to the farm. But the cow is gone! He meets the goat, greets her and asks:\"\nWhere is the cow? ayna l-baqaratu: أَيْنَ الْبَقَرَةُ؟\n\"The goat shakes her head and says:\"\nI do not know. lā adrī: لَا أَدْرِي.‏\n\"Dawud meets the dog. He asks again. The dog does not know. He meets the horse. The horse does not know. Dawud sits down. He is sad. Then he hears it from his own house: Moo! He runs home and opens the door. The cow stands in the kitchen and eats the maize of his mother! Dawud laughs and calls:\"\nShe is here! hiya hunā: هِيَ هُنَا!‏\nShe is in the house. hiya fī l-bayti: هِيَ فِي الْبَيْتِ.‏\nStep 2: Listen and speak. Tell it again. The class is Dawud and asks the question each time. One half answers as goat, dog and horse: \"lā adrī.\"\nStep 3: Order. Put up the pictures of Figure 1 in the wrong order. \"What came first?\" A pupil moves a picture, the class says naʿam or lā. Then pupils tell the story from the pictures in English, with the names of the animals in Arabic.\nStep 4: Think. \"Why could the animals not help?\" \"What would you do to stop a cow from walking into the kitchen?\" Take different answers.\nStep 5: Play it. Choose Dawud, three animals and a cow, who hides behind the cloth. Dawud greets every animal before he asks. The hidden cow moos when it is time. Play it with two groups.\nBoard summary:\nWhere is the cow? ayna l-baqaratu: أَيْنَ الْبَقَرَةُ؟\nI do not know. lā adrī: لَا أَدْرِي.‏\nShe is here! hiya hunā: هِيَ هُنَا!‏\nShe is in the house. hiya fī l-bayti: هِيَ فِي الْبَيْتِ.‏\n(Pupils do not copy. They draw the funniest picture of the story.)",
+   "evaluation": "1. Which animal did Dawud look for? Say it in Arabic.\n2. Which animal did he ask first?\n3. What did the animals answer?\n4. Where was the cow?\n5. Ask in Arabic where the cow is.\nAnswers:\n1. baqaratun: بَقَرَةٌ\n2. The goat, māʿizun\n3. lā adrī: لَا أَدْرِي.‏\n4. In the house, in the kitchen\n5. ayna l-baqaratu: أَيْنَ الْبَقَرَةُ؟",
+   "conclusion": "Hide the picture of the cow somewhere in the classroom before the last minute. Pupils ask the question together, one finds the card and calls that she is here. Wish the class good holidays in Arabic.",
+   "assignment": "1. Tell the story at home and use the Arabic question.\n2. Draw three pictures of the story, from right to left.\n3. Hide a toy and let a friend look for it. Say \"lā adrī\" until it is found.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Dawud looks for the cow",
+     "alt": "Four pictures, read from right to left. 1 Dawud asks the goat, 2 the dog, 3 the horse; each says: I do not know. 4 The cow stands in the house beside the maize. Dawud calls: She is here!"
+    }
+   ]
+  },
+  {
+   "id": "p2-arabic-2-01",
+   "term": 2,
+   "week": 1,
+   "topic": "طُيُورٌ فِي الصُّوَرِ",
+   "subtopic": "Birds in pictures",
+   "minutes": 30,
+   "covers": [
+    "ع ؿ المدرس أس لة ش ةية دي لؼ قدرة م ل تةي دلم لدات.",
+    "علاد المدرس ادتلاميذ بذكل أسماء ادليور مب اداور."
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. name six birds in Arabic from pictures\n2. tell the birds apart by size, colour or voice\n3. say \"This is ...\" with a bird",
+   "materials": "Figure 1, picture cards of the birds, a feather if there is one, a clean floor to move on.",
+   "previous_knowledge": "Pupils know the words for hen, cock and crow from the letters, and the farm animals.",
+   "introduction": "Be quiet for half a minute with the window open. \"Which birds do you hear?\" Then flap your arms: \"I have two legs and wings, and I lay eggs. What am I?\" (A bird.) Remind pupils of the Arabic word and let them fly on the spot.\na bird, ṭāʾirun: طَائِرٌ",
+   "presentation": "Step 1: Three we know. Show the pictures. Wait until somebody remembers the word.\na hen, dajājatun: دَجَاجَةٌ\na cock, dīkun: دِيكٌ\na crow, ghurābun: غُرَابٌ\nPupils cackle for the hen, crow for the cock and call \"kraa\" for the crow.\nStep 2: Four new birds. Say each word, show the picture and do the movement.\na dove, ḥamāmatun: حَمَامَةٌ\na duck, baṭṭatun: بَطَّةٌ\nan ostrich, naʿāmatun: نَعَامَةٌ\na chick, farkhun: فَرْخٌ\nCoo with your head low for the dove, waddle for the duck, run on the spot with a long neck for the ostrich, and peep for the chick. Tell pupils that the ostrich is the tallest bird of all. It cannot fly, but it runs very fast.\nStep 3: Bird wall. Show Figure 1. One pupil is the guide with a stick and points; the class names the birds from right to left. Then ask riddles: \"It wakes us in the morning.\" (dīkun.) \"It swims on the pond.\" (baṭṭatun.) \"It is small and yellow and runs after its mother.\" (farkhun.)\nStep 4: This is. Pupils take a card and say a sentence. Words that end in -atun are \"she\" words and go with hādhihi.\nThis is a cock. hādhā dīkun: هٰذَا دِيكٌ.‏\nThis is a duck. hādhihi baṭṭatun: هٰذِهِ بَطَّةٌ.‏\nListen kindly. If hādhā and hādhihi are mixed, repeat the sentence in the right form and go on.\nStep 5: Flying game. Say in Arabic a name of a bird or of another animal. If it is a bird, pupils flap; if not, they stand still. Use: ḥamāmatun, kalbun, dīkun, baqaratun, ghurābun, qiṭṭatun. Nobody touches a sick or dead bird: we tell a grown-up.\nBoard summary:\na hen, dajājatun: دَجَاجَةٌ\na cock, dīkun: دِيكٌ\na crow, ghurābun: غُرَابٌ\na dove, ḥamāmatun: حَمَامَةٌ\na duck, baṭṭatun: بَطَّةٌ\nan ostrich, naʿāmatun: نَعَامَةٌ\na chick, farkhun: فَرْخٌ\n(Pupils draw two birds and say their names. They do not copy.)",
+   "evaluation": "1. Name this bird. (Point to the duck.)\n2. Name this bird. (Point to the dove.)\n3. Which bird cannot fly, but runs very fast?\n4. What does this word mean? فَرْخٌ\n5. Say in Arabic: This is a cock.\nAnswers:\n1. baṭṭatun: بَطَّةٌ\n2. ḥamāmatun: حَمَامَةٌ\n3. naʿāmatun: نَعَامَةٌ\n4. A chick\n5. hādhā dīkun: هٰذَا دِيكٌ.‏",
+   "conclusion": "All birds fly home to their nest. Call them by name, group by group: the doves, the ducks, the chicks. When all sit, blow the feather from your hand and follow it with your eyes.",
+   "assignment": "1. Watch the birds near your home. Can you name one in Arabic?\n2. Draw a hen with three chicks and say both words.\n3. Play the flying game with a friend.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Seven birds",
+     "alt": "Pictures from right to left with their Arabic words: a hen, a cock, a crow, a dove; a duck, an ostrich, a chick."
+    }
+   ],
+   "care": "Read this first: watch birds from a distance. Nobody touches a sick or dead bird, an egg in a nest or droppings. Use only a clean feather and let pupils wash their hands with soap afterwards."
+  },
+  {
+   "id": "p2-arabic-2-02",
+   "term": 2,
+   "week": 2,
+   "topic": "الْحُرُوفُ: ب ت ث ن ي فِي الْكَلِمَةِ",
+   "subtopic": "Bā, tā, thā, nūn and yā in a word: first, middle, last",
+   "minutes": 30,
+   "covers": [
+    "علاد المدرس ادتلاميذ بللاءة ب ض ادكلمات المختارة عب ادثملات.",
+    "علاد المدرس ادتلاميذ بللاءة ب ض ادكلمات اد لبية المختارة.",
+    "ع مل المدرس ادتلاميذ بكتابة ب ض الألوات اد لبية ا الة."
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. recognise five letters at the beginning, in the middle and at the end of a word\n2. read three short words with the teacher\n3. write bā in its three places",
+   "materials": "Figures 1 and 2, letter cards, a strip of paper folded into three parts.",
+   "previous_knowledge": "Pupils know that letters hold hands, and which six do not.",
+   "introduction": "Stand in a doorway and stretch out one arm, then both arms, then the other arm. \"I am the same teacher, but I look different when I hold hands with one friend or with two. So do our letters.\"",
+   "presentation": "Step 1: Three places. Fold the strip into three parts: right is first, the middle part is middle, left is last. Say that bā at the beginning has only one small tooth and its dot. In the middle it holds hands on both sides. At the end it shows its whole plate.\nبـ ـبـ ـب\nStep 2: The table. Show Figure 1 and read it from the right. In the first and middle place all five letters are only a small tooth. The dots tell us who it is.\none below: bā\ntwo above: tā\nthree above: thā\none above: nūn\ntwo below: yā\nSay a number and a place with your fingers; pupils call the letter.\nStep 3: Find them in words. Show Figure 2. Say each word, then look for the letter together.\na house, baytun: بَيْتٌ\na girl, bintun: بِنْتٌ\nmilk, labanun: لَبَنٌ\nIn baytun the bā stands first, the yā in the middle and the tā last. In bintun the nūn is in the middle. In labanun the nūn is last and shows its deep bowl.\nStep 4: Read and point. Pupils put a finger under the word and move it from right to left. Read slowly: ba-y-tun, bi-n-tun, la-ba-nun. Do not hurry them. Three pupils come and draw a ring round the bā in each word.\nStep 5: Write. Write the three forms of bā on lines, with the small joining line. Pupils copy them twice. Then they write tā in the same way: the tooth is the same, only the dots change.\nبـ ـبـ ـب\nتـ ـتـ ـت\nBoard summary:\nfirst, middle, last\nبـ ـبـ ـب\nتـ ـتـ ـت\nنـ ـنـ ـن\na house, baytun: بَيْتٌ\na girl, bintun: بِنْتٌ\n(Pupils copy the first two Arabic lines.)",
+   "evaluation": "1. How many dots has yā, and where?\n2. Which letter stands first in this word? بِنْتٌ\n3. Which letter stands last in this word? لَبَنٌ\n4. What does this word mean? بَيْتٌ\n5. Write bā as the first letter of a word.\nAnswers:\n1. Two, below\n2. bā\n3. nūn\n4. A house\n5. بـ",
+   "conclusion": "Three pupils stand side by side and hold hands: first, middle, last. Call a place and a letter. The right child calls \"Here!\" and shows the dots with the fingers.",
+   "assignment": "1. Write the three forms of bā and of tā.\n2. Read these two words to somebody at home:\nبَيْتٌ\nبِنْتٌ\n3. Draw a house and a girl. Which letter begins both words?\nAnswers:\n3. bā",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Letters in a word: bā, tā, thā, nūn and yā",
+     "alt": "A table read from the right: name of the letter, alone, first, in the middle and last in a word, for bā, tā, thā, nūn and yā."
+    },
+    {
+     "n": 2,
+     "title": "Three words to read",
+     "alt": "Pictures from right to left with their Arabic words: a house, a girl, milk."
+    }
+   ]
+  },
+  {
+   "id": "p2-arabic-2-03",
+   "term": 2,
+   "week": 3,
+   "topic": "الْحُرُوفُ: ج ح خ فِي الْكَلِمَةِ",
+   "subtopic": "Jīm, ḥā and khā in a word",
+   "minutes": 30,
+   "covers": [
+    "علاد المدرس ادتلاميذ بللاءة ب ض ادكلمات المختارة عب ادثملات.",
+    "علاد المدرس ادتلاميذ بللاءة ب ض ادكلمات اد لبية المختارة.",
+    "ع مل المدرس ادتلاميذ بكتابة ب ض الألوات اد لبية ا الة."
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. recognise jīm, ḥā and khā in the three places\n2. read three short words with these letters\n3. write jīm and ḥā at the beginning of a word",
+   "materials": "Figures 1 and 2, letter cards, a paper camel with a tail that can be folded away.",
+   "previous_knowledge": "Pupils found bā and its friends first, in the middle and last.",
+   "introduction": "Show the letter ḥā alone with its big belly. \"He wants to sit in the middle of a full bench. What must he do with his belly?\" (Pull it in!) All pull in their bellies. \"In a word, ḥā does it too.\"",
+   "presentation": "Step 1: Pull in the belly. Write the letter alone and then at the beginning. At the beginning and in the middle only the roof is left; at the end the belly may come out again.\nح\nحـ ـحـ ـح\nPupils play it: first and middle, belly in; last, belly out.\nStep 2: Names and dots. Show Figure 1. The dot tells the name, as always: below for jīm, none for ḥā, above for khā. Cover the names and ask six pupils.\nStep 3: Words. Show Figure 2. Say the word, act it, and look for the letter.\na camel, jamalun: جَمَلٌ\nbread, khubzun: خُبْزٌ\na star, najmatun: نَجْمَةٌ\na palm tree, nakhlatun: نَخْلَةٌ\nsalt, milḥun: مِلْحٌ\njamalun and khubzun have the letter first. najmatun has jīm in the middle and nakhlatun has khā in the middle. milḥun has ḥā at the end, with its belly out.\nStep 4: Word doctor. Write jamalun without the dot. \"This word is ill. What is missing?\" A pupil sets the dot, and the class reads the healthy word. Do the same with khubzun and najmatun.\nStep 5: Read and write. Pupils read the first three words with a finger under them. Then they write the first forms on the line, one row each. The roof is a small wave, and the letter gives a hand to the left at once.\nجـ جـ جـ\nحـ حـ حـ\nBoard summary:\nجـ ـجـ ـج\nحـ ـحـ ـح\nخـ ـخـ ـخ\na camel, jamalun: جَمَلٌ\na star, najmatun: نَجْمَةٌ\nsalt, milḥun: مِلْحٌ\n(Pupils copy the first line.)",
+   "evaluation": "1. Which letter has its dot below: jīm or khā?\n2. Which letter stands first in this word? خُبْزٌ\n3. Where does jīm stand in najmatun: first, middle or last?\n4. What does this word mean? مِلْحٌ\n5. Write ḥā as the first letter of a word.\nAnswers:\n1. jīm\n2. khā\n3. In the middle\n4. Salt\n5. حـ",
+   "conclusion": "Tell a short tale with movements: \"The camel sees a star, eats some bread and licks salt.\" Pupils say the Arabic word each time you stop.",
+   "assignment": "1. Write one row of jīm and one row of khā as first letters.\n2. Read jamalun and khubzun to somebody at home from the page.\n3. Draw a night with a palm tree and a star. Say both words.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Letters in a word: jīm, ḥā and khā",
+     "alt": "A table read from the right: name of the letter, alone, first, in the middle and last in a word, for jīm, ḥā and khā."
+    },
+    {
+     "n": 2,
+     "title": "Five words with jīm, ḥā and khā",
+     "alt": "Pictures from right to left with their Arabic words: a camel, bread, a star; a palm tree, salt."
+    }
+   ]
+  },
+  {
+   "id": "p2-arabic-2-04",
+   "term": 2,
+   "week": 4,
+   "topic": "حَيَوَانَاتٌ كَبِيرَةٌ وَصَغِيرَةٌ",
+   "subtopic": "Wild animals, big and small",
+   "minutes": 30,
+   "covers": [
+    "ع ؿ المدرس أس لة ش ةية دي لؼ قدرة م ل تةي دلم لدات.",
+    "علاد المدرس ادتلاميذ بنلع أسماء اييوانات فى اداور."
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. name six wild animals in Arabic from pictures\n2. say whether an animal is big or small\n3. act an animal so that others can guess it",
+   "materials": "Figure 1, picture cards, a big box and a small box.",
+   "previous_knowledge": "Pupils know farm animals and birds and say \"This is ...\".",
+   "introduction": "Walk heavily through the room and swing one arm. Then hop with two fingers behind your head as ears. \"Which of these animals could live in a class cupboard?\" Pupils laugh and explain. \"Today we go to the bush, but only in pictures.\"",
+   "presentation": "Step 1: The animals. Show the cards one by one. Say the word three times: big voice for big animals, small voice for small ones.\na lion, asadun: أَسَدٌ\nan elephant, fīlun: فِيلٌ\na giraffe, zarāfatun: زَرَافَةٌ\na monkey, qirdun: قِرْدٌ\na rabbit, arnabun: أَرْنَبٌ\na frog, ḍifdaʿun: ضِفْدَعٌ\nStep 2: Look closely. Show Figure 1. Ask in English, pupils answer with the Arabic word. \"Who has a trunk?\" \"Who has a long neck?\" \"Who climbs trees?\" \"Who has long ears?\" \"Who roars?\" \"Who lives near water?\"\nStep 3: Big and small. Stretch your arms wide, then hold two fingers close together. Say the words.\nbig, kabīrun: كَبِيرٌ\nsmall, ṣaghīrun: صَغِيرٌ\nNow two sentences with a picture. Pupils repeat with the movement.\nThe elephant is big. al-fīlu kabīrun: الْفِيلُ كَبِيرٌ.‏\nThe bird is small. aṭ-ṭāʾiru ṣaghīrun: الطَّائِرُ صَغِيرٌ.‏\nPut the card of the elephant into the big box and the bird into the small box. Pupils take the other cards and call \"kabīrun\" or \"ṣaghīrun\" before they put them in.\nStep 4: Yes or no. Hold up a picture and ask with hal. Sometimes ask wrongly.\nIs this an elephant? hal hādhā fīlun: هَلْ هٰذَا فِيلٌ؟\nPupils answer with yes or no and the right sentence:\nهٰذَا أَسَدٌ.‏\nهٰذَا فِيلٌ.‏\nStep 5: Statues. Pupils move freely. Call an animal: all become a statue of it at once. Walk around and touch nobody; guess in Arabic what you see. Then a pupil calls. Say at the end: \"Wild animals are not toys. If we see one, we keep away and call a grown-up.\"\nBoard summary:\na lion, asadun: أَسَدٌ\nan elephant, fīlun: فِيلٌ\na giraffe, zarāfatun: زَرَافَةٌ\na monkey, qirdun: قِرْدٌ\na rabbit, arnabun: أَرْنَبٌ\nbig, kabīrun: كَبِيرٌ\nsmall, ṣaghīrun: صَغِيرٌ\n(Pupils draw one big and one small animal. They do not copy.)",
+   "evaluation": "1. Name this animal. (Point to the lion.)\n2. Name this animal. (Point to the monkey.)\n3. Which animal has a very long neck?\n4. What does this word mean? أَرْنَبٌ\n5. Big or small? كَبِيرٌ\n6. Say in Arabic: The elephant is big.\nAnswers:\n1. asadun: أَسَدٌ\n2. qirdun: قِرْدٌ\n3. zarāfatun: زَرَافَةٌ\n4. A rabbit\n5. Big\n6. al-fīlu kabīrun: الْفِيلُ كَبِيرٌ.‏",
+   "conclusion": "All animals drink at the river and go to sleep: the small ones first, then the big ones. Name them in Arabic; those who are called put their head on the table.",
+   "assignment": "1. Act two animals at home. Who can guess them? Then say the Arabic names.\n2. Draw an elephant and a rabbit beside each other.\n3. Say \"kabīrun\" or \"ṣaghīrun\" to five things in your home.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Six wild animals",
+     "alt": "Pictures from right to left with their Arabic words: a lion, an elephant, a giraffe; a monkey, a rabbit, a frog."
+    }
+   ],
+   "care": "Read this first: wild animals are shown only in pictures. Say that children never go near, feed or tease a wild animal or an unknown dog, and that they tell a grown-up at once after a bite or scratch."
+  },
+  {
+   "id": "p2-arabic-2-05",
+   "term": 2,
+   "week": 5,
+   "topic": "الْحُرُوفُ: س ش ص ض فِي الْكَلِمَةِ",
+   "subtopic": "Sīn, shīn, ṣād and ḍād in a word",
+   "minutes": 30,
+   "covers": [
+    "علاد المدرس ادتلاميذ بللاءة ب ض ادكلمات المختارة عب ادثملات.",
+    "علاد المدرس ادتلاميذ بللاءة ب ض ادكلمات اد لبية المختارة.",
+    "ع مل المدرس ادتلاميذ بكتابة ب ض الألوات اد لبية ا الة."
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. recognise the four letters in the three places\n2. read four words with their help\n3. write sīn at the beginning of a word",
+   "materials": "Figures 1 and 2, letter cards, a comb, an egg or a picture of it.",
+   "previous_knowledge": "Pupils know how bā and jīm change in a word.",
+   "introduction": "Show a comb. \"How many teeth has it?\" Then write sīn on the board. \"This letter has teeth too. When it stands last, it also has a bowl. Let us see what it does with the bowl when it holds hands.\"",
+   "presentation": "Step 1: Teeth stay, bowl goes. Write sīn alone and at the beginning. The three teeth stay in every place. The bowl comes only at the end.\nس\nسـ ـسـ ـس\nStep 2: The loop stays. Do the same with ṣād: the loop and its little tooth stay, the bowl goes.\nص\nصـ ـصـ ـص\nShow Figure 1. Pupils put a finger on the teeth or on the loop and then look for dots: three for shīn, one for ḍād.\nStep 3: Words. Show Figure 2. Say, act and search.\na fish, samakatun: سَمَكَةٌ\nthe sun, a sun, shamsun: شَمْسٌ\na shirt, qamīṣun: قَمِيصٌ\neggs, bayḍun: بَيْضٌ\nIn samakatun sīn is first. In shamsun shīn is first and sīn is last: two brothers in one word! In qamīṣun ṣād is last. In bayḍun ḍād is last.\nStep 4: Light and heavy. Say the words once more. For light s and sh pupils show a feather hand, for heavy ṣ and ḍ a stone hand. Then write the four words on the board in another order. A pupil points, reads with your help and draws the thing beside it.\nStep 5: Write. Pupils write sīn at the beginning, one row, and say, \"Tooth, tooth, tooth, and give your hand.\" If the teeth become a wave, that is a good first step; show them once more with your hand over the slate, not on the child's hand.\nسـ سـ سـ\nQuick pupils add three dots to every second letter and change it into shīn.\nBoard summary:\nسـ ـسـ ـس\nشـ ـشـ ـش\nصـ ـصـ ـص\nضـ ـضـ ـض\na fish, samakatun: سَمَكَةٌ\nthe sun, a sun, shamsun: شَمْسٌ\neggs, bayḍun: بَيْضٌ\n(Pupils copy the first line.)",
+   "evaluation": "1. What does sīn lose at the beginning of a word, the teeth or the bowl?\n2. Which letter stands first in this word? شَمْسٌ\n3. Which letter stands last in this word? بَيْضٌ\n4. What does this word mean? قَمِيصٌ\n5. Write sīn as the first letter of a word.\nAnswers:\n1. The bowl\n2. shīn\n3. ḍād\n4. A shirt\n5. سـ",
+   "conclusion": "Hold the comb up as sīn. When you turn the comb, pupils whisper \"s\"; when you lay three beans above it, they say \"sh\". Count the beans back into the box.",
+   "assignment": "1. Write one row of sīn as first letter.\n2. Read samakatun and shamsun from the page to somebody.\n3. Draw a shirt and an egg. Which heavy letters are in the two words?\nAnswers:\n3. ṣād in qamīṣun and ḍād in bayḍun or bayḍatun",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Letters in a word: sīn, shīn, ṣād and ḍād",
+     "alt": "A table read from the right: name of the letter, alone, first, in the middle and last in a word, for sīn, shīn, ṣād and ḍād."
+    },
+    {
+     "n": 2,
+     "title": "Four words with sīn, shīn, ṣād and ḍād",
+     "alt": "Pictures from right to left with their Arabic words: a fish, the sun; a shirt, eggs."
+    }
+   ]
+  },
+  {
+   "id": "p2-arabic-2-06",
+   "term": 2,
+   "week": 6,
+   "topic": "الْفَوَاكِهُ",
+   "subtopic": "Fruits: we name them and look at the words",
+   "minutes": 30,
+   "covers": [
+    "ع ؿ المدرس أس لة ش ةية دي لؼ قدرة م ل تةي دلم لدات.",
+    "علاد المدرس ادتلاميذ بللاءة ب ض ادكلمات المختارة عب ادثملات."
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. name six fruits in Arabic\n2. find the word that belongs to a fruit on word cards\n3. ask politely for a fruit",
+   "materials": "Real fruits that are washed, or pictures, word cards of Figure 1, a basket.",
+   "previous_knowledge": "Pupils know mawzun and tuffāḥatun from Primary 1 and the kind words.",
+   "introduction": "Put a fruit into a bag. Let three pupils smell it with closed eyes. \"Sweet or sour? What can it be?\" Each names it in English or in the language of the home. \"One fruit has many names. Now we learn the Arabic ones.\"",
+   "presentation": "Step 1: The words. Take the fruits out of the basket one by one. Say the word three times; pupils repeat and make the form of the fruit with their hands.\nbananas, mawzun: مَوْزٌ\nan apple, tuffāḥatun: تُفَّاحَةٌ\nan orange, burtuqālatun: بُرْتُقَالَةٌ\na watermelon, biṭṭīkhun: بِطِّيخٌ\na pineapple, anānāsun: أَنَانَاسٌ\na mango, mānjū: مَانْجُو\nAll together they are called:\nfruit, fākihatun: فَاكِهَةٌ\nStep 2: Listen and take. Lay the fruits or pictures on a table. Say a word; a pupil takes the fruit and shows it. The class says yes or no in Arabic. Then the pupil calls the next word.\nStep 3: Look at the words. Show Figure 1. Under each fruit stands its word. Read them together with a finger, from right to left. Look only for what pupils know: \"Which word begins with bā?\" (Two: orange and watermelon.) \"Which word begins with mīm?\" (Two: bananas and mango.) \"Which word begins with tā?\" (Apple.)\nStep 4: Word cards. Give out six word cards. Pupils go to the fruit that belongs to their word. If a child is lost, whisper the first letter. When all are right, each reads the word aloud with the class.\nStep 5: The fruit seller. A pupil sits behind the basket. The others ask and thank. A boy is asked with min faḍlika, a girl with min faḍliki.\nan orange, burtuqālatun: بُرْتُقَالَةٌ\nplease (to a boy or a man), min faḍlika: مِنْ فَضْلِكَ\nHere you are! or Come in! (to a boy), tafaḍḍal: تَفَضَّلْ\nthank you, shukran: شُكْرًا\nAt the end wash the hands and share the real fruits, if there are any. Ask first whether a child may not eat one of them. A grown-up cuts the big fruits.\nBoard summary:\nbananas, mawzun: مَوْزٌ\nan apple, tuffāḥatun: تُفَّاحَةٌ\nan orange, burtuqālatun: بُرْتُقَالَةٌ\na watermelon, biṭṭīkhun: بِطِّيخٌ\na pineapple, anānāsun: أَنَانَاسٌ\na mango, mānjū: مَانْجُو\n(Pupils draw three fruits. They copy only the first letter of each word.)",
+   "evaluation": "1. Name this fruit. (Show an orange.)\n2. Name this fruit. (Show a pineapple.)\n3. What does this word mean? بِطِّيخٌ\n4. With which letter does the word for bananas begin?\n5. Ask a girl politely for a mango.\nAnswers:\n1. burtuqālatun: بُرْتُقَالَةٌ\n2. anānāsun: أَنَانَاسٌ\n3. A watermelon\n4. mīm\n5. mānjū, min faḍliki",
+   "conclusion": "Name the fruits from the basket while you put them back. Pupils rub their belly for a fruit they like and shake their head for one they do not like. Soon we learn to say it in Arabic.",
+   "assignment": "1. Name two fruits that you see at home or on the market.\n2. Draw a fruit salad with four fruits and say the words.\n3. Read this word and draw the fruit: مَوْزٌ\nAnswers:\n3. Bananas",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Six fruits and their words",
+     "alt": "Pictures from right to left with their Arabic words: bananas, an apple, an orange; a watermelon, a pineapple, a mango."
+    }
+   ],
+   "care": "Read this first: ask first about fruits that a child must not eat. Only a grown-up uses the knife, away from the children. Wash fruits and hands. On a fasting day use pictures only."
+  },
+  {
+   "id": "p2-arabic-2-07",
+   "term": 2,
+   "week": 7,
+   "topic": "الْحُرُوفُ: ط ظ ع غ ف ق فِي الْكَلِمَةِ",
+   "subtopic": "Six letters that change much or little",
+   "minutes": 30,
+   "covers": [
+    "علاد المدرس ادتلاميذ بللاءة ب ض ادكلمات اد لبية المختارة.",
+    "ع مل المدرس ادتلاميذ بكتابة ب ض الألوات اد لبية ا الة."
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. see which letters keep their form and which change\n2. recognise ʿayn in three forms\n3. read four words with these letters",
+   "materials": "Figures 1 and 2, letter cards, a paper mask or a scarf.",
+   "previous_knowledge": "Pupils have seen three groups of letters in a word.",
+   "introduction": "Turn round, put on a scarf over your mouth and look at the class again. \"Who am I?\" (Our teacher!) \"How did you know?\" (The eyes, the voice.) \"One letter today wears three different masks. We shall still know it.\"",
+   "presentation": "Step 1: Always the same. Ṭā and ẓā do not change. They have their loop and their stick in every place.\nطـ ـطـ ـط\nPupils show a loop with the left arm and a stick with the right arm.\nStep 2: The masks of ʿayn. Write ʿayn alone, first, in the middle and last. First, it is an open mouth. In the middle it is a small closed knot. Last, it is a knot with a big belly.\nع\nعـ ـعـ ـع\nGhayn does just the same, with a dot above. Let pupils draw the open mouth and the closed knot in the air.\nStep 3: Heads and dots. Fā and qāf are small round heads when they hold hands. Only the dots tell them apart: one for fā, two for qāf. At the end fā lies flat and qāf has a bowl. Now show Figure 1 and look for all masks.\nفـ ـفـ ـف\nقـ ـقـ ـق\nStep 4: Words. Show Figure 2. Say the word, act it, find the letter and tell its place.\nan eye, ʿaynun: عَيْنٌ\na finger, iṣbaʿun: إِصْبَعٌ\na cat, qiṭṭatun: قِطَّةٌ\na nose, anfun: أَنْفٌ\na road, ṭarīqun: طَرِيقٌ\nʿayn is first in ʿaynun and last in iṣbaʿun. Ṭā is in the middle of qiṭṭatun. Fā is last in anfun. Qāf is last in ṭarīqun.\nStep 5: Mask game. Hold up a card with one form of a letter. Pupils call the name. If it is ʿayn or ghayn, they also open the mouth wide or press the lips together to show the mask. Then each pupil writes the first forms once.\nعـ فـ قـ\nBoard summary:\nعـ ـعـ ـع\nفـ ـفـ ـف\nقـ ـقـ ـق\nطـ ـطـ ـط\nan eye, ʿaynun: عَيْنٌ\na nose, anfun: أَنْفٌ\na cat, qiṭṭatun: قِطَّةٌ\n(Pupils copy the first two lines.)",
+   "evaluation": "1. Which letter keeps its form in every place, ṭā or ʿayn?\n2. Which letter is this? عـ\n3. Which letter stands last in this word? أَنْفٌ\n4. What does this word mean? طَرِيقٌ\n5. How do we tell fā from qāf at the beginning of a word?\nAnswers:\n1. ṭā\n2. ʿayn\n3. fā\n4. A road\n5. By the dots: fā has one, qāf has two.",
+   "conclusion": "Cover your mouth with the scarf and say the words of today. Pupils cannot see your lips and listen all the more. They show the thing: eye, finger, nose, or stroke a cat in the air.",
+   "assignment": "1. Write the three forms of fā.\n2. Point to your eye, your finger and your nose. Say the Arabic words.\n3. Draw a road with a cat on it. Say both words.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Letters in a word: ṭā, ẓā, ʿayn, ghayn, fā and qāf",
+     "alt": "A table read from the right: name of the letter, alone, first, in the middle and last in a word, for ṭā, ẓā, ʿayn, ghayn, fā and qāf."
+    },
+    {
+     "n": 2,
+     "title": "Five words with ʿayn, ṭā, fā and qāf",
+     "alt": "Pictures from right to left with their Arabic words: an eye, a finger, a cat; a nose, a road."
+    }
+   ]
+  },
+  {
+   "id": "p2-arabic-2-08",
+   "term": 2,
+   "week": 8,
+   "topic": "الْحُرُوفُ: ك ل م ه فِي الْكَلِمَةِ",
+   "subtopic": "Kāf, lām, mīm and hā in a word, and lām with alif",
+   "minutes": 30,
+   "covers": [
+    "علاد المدرس ادتلاميذ بللاءة ب ض ادكلمات اد لبية المختارة.",
+    "ع مل المدرس ادتلاميذ بكتابة ب ض الألوات اد لبية ا الة."
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. recognise the four letters in the three places\n2. read the pair lām and alif\n3. read five short words that they know by ear",
+   "materials": "Figures 1 and 2, letter cards, two sticks.",
+   "previous_knowledge": "Pupils know how the other letters change when they join.",
+   "introduction": "Cross two sticks over your head and hold still. \"What do I want to say?\" (Stop! No!) \"In Arabic the word for no has two letters. They lean on each other like my two sticks. You will read this word today.\"",
+   "presentation": "Step 1: Tall and small. Kāf and lām are tall in every place. Mīm is a small knot. Hā is hard: it looks different each time. Show Figure 1 and go through it row by row.\nكـ ـكـ ـك\nلـ ـلـ ـل\nمـ ـمـ ـم\nهـ ـهـ ـه\nPupils stretch for the tall letters, make a fist for mīm, and make glasses with their fingers for hā: at the beginning it has two eyes.\nStep 2: The two sticks. When lām is followed by alif, they are written as one sign.\nلا\nno, lā: لَا\nPupils read it with a shaking head. Write the word for the new moon beside it. \"Where are the two sticks?\"\na new moon, hilālun: هِلَالٌ\nStep 3: Words. Show Figure 2. Read slowly with a finger from right to left.\na dog, kalbun: كَلْبٌ\na cock, dīkun: دِيكٌ\nan elephant, fīlun: فِيلٌ\na pencil or pen, qalamun: قَلَمٌ\na river, nahrun: نَهْرٌ\nkāf is first in kalbun and last in dīkun. lām is last in fīlun. mīm is last in qalamun. hā is in the middle of nahrun.\nStep 4: Read by yourself. Give each pair two word cards from this month. They lay a finger under the word, whisper it, and look for the picture on the wall. Go round and listen to the pupils you did not hear last week.\nStep 5: Write. Pupils write the word for no three times: first lām, then alif across to it. Then they write kāf at the beginning of a word.\nلا لا لا\nكـ كـ كـ\nBoard summary:\nكـ ـكـ ـك\nلـ ـلـ ـل\nمـ ـمـ ـم\nهـ ـهـ ـه\nno, lā: لَا\na dog, kalbun: كَلْبٌ\nan elephant, fīlun: فِيلٌ\n(Pupils copy the word for no and one line of letters.)",
+   "evaluation": "1. Read this word: لَا\n2. Which letter stands first in this word? كَلْبٌ\n3. Which letter stands last in this word? قَلَمٌ\n4. What does this word mean? نَهْرٌ\n5. Which of these letters is small: kāf, lām or mīm?\nAnswers:\n1. lā (no)\n2. kāf\n3. mīm\n4. A river\n5. mīm",
+   "conclusion": "Ask five funny questions: \"Do dogs read books?\" \"Is the river dry like bread?\" Pupils hold up the word card for no and read it aloud each time. End with one question that needs naʿam.",
+   "assignment": "1. Write the word for no and show somebody how two letters lean on each other.\n2. Read these words at home:\nفِيلٌ\nدِيكٌ\n3. Draw a dog at a river. Say both words.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Letters in a word: kāf, lām, mīm and hā",
+     "alt": "A table read from the right: name of the letter, alone, first, in the middle and last in a word, for kāf, lām, mīm and hā."
+    },
+    {
+     "n": 2,
+     "title": "Five words with kāf, lām, mīm and hā",
+     "alt": "Pictures from right to left with their Arabic words: a dog, a cock, an elephant; a pencil or pen, a river."
+    }
+   ]
+  },
+  {
+   "id": "p2-arabic-2-09",
+   "term": 2,
+   "week": 9,
+   "topic": "أُحِبُّ وَلَا أُحِبُّ",
+   "subtopic": "I like, I do not like",
+   "minutes": 30,
+   "covers": [
+    "ع ؿ المدرس أس لة ش ةية علل ادتلاميذ دي لؼ قدرتهي علل ادت اىي.",
+    "علاد المدرس ادتلاميذ بللاءة ب ض ادكلمات المختارة عب ادثملات."
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. say which fruit they like and which they do not like\n2. ask a boy and a girl what they like\n3. listen to the answer of a friend and repeat it",
+   "materials": "Figure 1, fruit pictures, two paper faces, one that smiles and one that makes a sour face.",
+   "previous_knowledge": "Pupils know six names of fruits and the words for yes and no.",
+   "introduction": "Pretend to bite into a lemon and make the sourest face you can. Then into a banana, with shining eyes. \"What did my face tell you?\" Pupils make both faces with you.",
+   "presentation": "Step 1: I like. Lay both hands on the heart and say it. Then add the fruit; say the sentence as one piece. The fruit word gets a small l at its beginning in the sentence.\nI like bananas. uḥibbu l-mawza: أُحِبُّ الْمَوْزَ.‏\nI like watermelon. uḥibbu l-biṭṭīkha: أُحِبُّ الْبِطِّيخَ.‏\nStep 2: I do not like. Put the small word for no in front. Shake the head.\nI do not like lemons. lā uḥibbu l-laymūna: لَا أُحِبُّ اللَّيْمُونَ.‏\nHold up fruit pictures. Pupils say after you either with a smile or with a sour face.\nStep 3: Ask a friend. To a boy and to a girl we speak differently. Ask, and let the class repeat.\nDo you like bananas? (to a boy), hal tuḥibbu l-mawza: هَلْ تُحِبُّ الْمَوْزَ؟\nDo you like bananas? (to a girl), hal tuḥibbīna l-mawza: هَلْ تُحِبِّينَ الْمَوْزَ؟\nYes, I like bananas. naʿam, uḥibbu l-mawza: نَعَمْ، أُحِبُّ الْمَوْزَ.‏\nNo, I do not like bananas. lā, lā uḥibbu l-mawza: لَا، لَا أُحِبُّ الْمَوْزَ.‏\nShow Figure 1. Two children read the balloons with you.\nStep 4: Four corners. Hang one fruit picture into each corner of the room: bananas, watermelon, apples, lemons. Each pupil walks to the fruit he or she likes. In the corner all say together uḥibbu with their fruit: l-mawza, l-biṭṭīkha, t-tuffāḥa, l-laymūna. Then ask one pupil of each corner. There is no wrong corner. We never laugh at what somebody likes.\nStep 5: Tell it on. Pupils sit in a circle. The first says what he or she likes. The next points to the first and tells the class in English, \"Musa likes bananas\", and then speaks for himself or herself in Arabic. In this way everybody must listen.\nBoard summary:\nI like bananas. uḥibbu l-mawza: أُحِبُّ الْمَوْزَ.‏\nI do not like lemons. lā uḥibbu l-laymūna: لَا أُحِبُّ اللَّيْمُونَ.‏\nDo you like bananas? (to a boy), hal tuḥibbu l-mawza: هَلْ تُحِبُّ الْمَوْزَ؟\nDo you like bananas? (to a girl), hal tuḥibbīna l-mawza: هَلْ تُحِبِّينَ الْمَوْزَ؟\n(Pupils draw a smiling face beside a fruit they like and a sour face beside another fruit.)",
+   "evaluation": "1. Say in Arabic that you like bananas.\n2. Say in Arabic that you do not like lemons.\n3. Ask a boy whether he likes bananas.\n4. What does this sentence mean? أُحِبُّ الْبِطِّيخَ.‏\n5. Answer me in Arabic. (Ask a boy or a girl about bananas.)\nAnswers:\n1. uḥibbu l-mawza: أُحِبُّ الْمَوْزَ.‏\n2. lā uḥibbu l-laymūna: لَا أُحِبُّ اللَّيْمُونَ.‏\n3. hal tuḥibbu l-mawza: هَلْ تُحِبُّ الْمَوْزَ؟\n4. I like watermelon.\n5. Yes or no and the sentence, for example naʿam, uḥibbu l-mawza",
+   "conclusion": "Say goodbye with a compliment. Point to the class and say in Arabic \"uḥibbu l-faṣla\", I like the class. Pupils answer with both hands on the heart.",
+   "assignment": "1. Tell somebody at home in Arabic one fruit that you like.\n2. Ask a brother, a sister or a friend about bananas.\n3. Draw a table with three fruits. Put a heart beside those you like.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "I like and I do not like",
+     "alt": "Right: a boy with his hands on his heart, bananas and a heart: I like bananas. Left: a girl with a sour face, a lemon and a cross: I do not like lemons."
+    }
+   ]
+  },
+  {
+   "id": "p2-arabic-2-10",
+   "term": 2,
+   "week": 10,
+   "topic": "نَقْرَأُ وَنَلْعَبُ",
+   "subtopic": "We read and play: word cards of the term",
+   "minutes": 30,
+   "covers": [
+    "علاد المدرس ادتلاميذ بللاءة ب ض ادكلمات اد لبية المختارة.",
+    "ع مل المدرس ادتلاميذ بكتابة ب ض ادكلمات اد لبية المختارة"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. read eight known words from cards\n2. match words with pictures\n3. copy two words and draw them",
+   "materials": "Word cards and picture cards of the term, Figure 1 on the board, a bag, books and pencils.",
+   "previous_knowledge": "Pupils have seen all letters in words and know about twenty words by sight.",
+   "introduction": "Shake a bag with cards beside your ear. \"I hear a cock in here! And something that swims! Who dares to put a hand in?\" A pupil draws a card and shows it only to you. Act the word. The class guesses it.",
+   "presentation": "Step 1: Warm up. Hold up word cards. Read the first four together, then let rows read. Remind pupils: first letter first, from right to left, look at the dots.\nبَيْتٌ\nكَلْبٌ\nفِيلٌ\nدِيكٌ\nStep 2: Join them. Draw Figure 1. At the right are pictures, at the left words in another order. A pupil reads a word, looks for the picture and draws a line. The class says yes or no in Arabic.\nبِنْتٌ\nبَطَّةٌ\nقَلَمٌ\nمَوْزٌ\nStep 3: Find the pairs. In groups lay picture cards and word cards face down. A pupil turns two. If they belong together, he or she reads the word and keeps the pair. If not, both cards are turned back. Everybody watches where they lie. Go from group to group and hear every child read at least one word. A child who cannot read a word yet says its first letter; the group helps with the rest.\nStep 4: Odd one out. Write three words. \"Which one does not belong?\" Read them aloud and let pupils think.\nكَلْبٌ\nمَوْزٌ\nقِطَّةٌ\n(The banana is no animal.) Then:\nبُرْتُقَالَةٌ\nتُفَّاحَةٌ\nدِيكٌ\n(The cock is no fruit.)\nStep 5: Copy with care. Each pupil chooses two short words from the board, copies them from right to left with the vowel signs and draws the things. Say, \"First the letters that hold hands, then the dots, then the small signs.\" Show it once with this word:\nكَلْبٌ\nPraise two books for good dots and clear gaps.\nBoard summary:\nبَيْتٌ\nكَلْبٌ\nفِيلٌ\nدِيكٌ\nبِنْتٌ\nبَطَّةٌ\nقَلَمٌ\nمَوْزٌ\n(Pupils copy two words of their choice.)",
+   "evaluation": "1. Read this word: كَلْبٌ\n2. Read this word: بَيْتٌ\n3. What does this word mean? بَطَّةٌ\n4. Which word does not belong: qiṭṭatun, kalbun, mawzun?\n5. Copy the word for an elephant.\nAnswers:\n1. kalbun\n2. baytun\n3. A duck\n4. mawzun\n5. فِيلٌ",
+   "conclusion": "Every pupil gets one word card as a ticket and reads it at the door to pass. If a word is hard, the friend behind may help. Say the greeting for the holidays: maʿa s-salāma.",
+   "assignment": "1. Show your two words at home. Read them and tell what they mean.\n2. Make two word cards and two picture cards from old paper and play \"Find the pairs\".\n3. Copy this word and draw the thing: بَيْتٌ\nAnswers:\n3. A house",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Join picture and word",
+     "alt": "Right: a girl, a duck, a pencil and bananas. Left, in another order, the words for bananas, girl, duck and pencil. There is room to draw lines between them."
+    }
+   ]
+  },
+  {
+   "id": "p2-arabic-3-01",
+   "term": 3,
+   "week": 1,
+   "topic": "السُّكُونُ",
+   "subtopic": "A small ring: the letter rests",
+   "minutes": 30,
+   "covers": [
+    "علاد المدرس ادتلاميذ بللاءة ب ض ادكلمات اد لبية المختارة.",
+    "ع مل المدرس ادتلاميذ بكتابة ب ض الألوات اد لبية ا الة."
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. find sukūn above a letter\n2. join two letters in one breath: min, qum, hal\n3. write two short words with sukūn",
+   "materials": "Figure 1, letter cards, small paper rings.",
+   "previous_knowledge": "Pupils read letters with a, i and u and know the forms of the letters in a word.",
+   "introduction": "Let pupils hop on the spot: \"ba, ba, ba.\" Then call \"Rest!\" and all stand still at once. \"Letters like to hop too. But sometimes a letter takes a rest. There is a small sign for that.\"",
+   "presentation": "Step 1: The ring. Draw a small ring above mīm. It is called sukūn, which means stillness. The letter has no a, no i and no u. We only close it: m. Pupils close their lips and hold still.\nمْ\nStep 2: Slide together. Lay two cards beside each other: the first with a vowel, the second with the ring. Slide your finger from right to left without a stop.\nمِ نْ\nقُ مْ\nهَ لْ\nSay mi and n: min. Say qu and m: qum. Say ha and l: hal. Pupils show it with their hands: one hand moves to the other and rests there.\nStep 3: You know them. Write the words joined. Pupils have used them for a long time and now they read them.\nfrom, min: مِنْ\nStand up! (to one boy), qum: قُمْ\nasks for yes or no, hal: هَلْ\nLet a boy stand up when he has read qum. Let the class make a question with hal.\nStep 4: The ring inside a word. Show Figure 1. The boxes show the parts of a word. Read the part with the ring in one breath, then the end.\na dog, kalbun: كَلْبٌ\nthe sun, a sun, shamsun: شَمْسٌ\na girl, bintun: بِنْتٌ\nkal-bun, sham-sun, bin-tun. Clap twice for each word.\nStep 5: Write. Pupils write two words: letters first, then vowel and ring. The ring is tiny and round and stands above the letter that rests.\nمِنْ\nقُمْ\nBoard summary:\nsukūn: a small ring, the letter rests\nمِنْ\nقُمْ\nهَلْ\na dog, kalbun: كَلْبٌ\nthe sun, a sun, shamsun: شَمْسٌ\n(Pupils copy the first two Arabic words.)",
+   "evaluation": "1. What does the small ring tell us?\n2. Read: مِنْ\n3. Read: قُمْ\n4. How many claps has kalbun?\n5. Which letter rests in this word? شَمْسٌ\nAnswers:\n1. The letter rests; it has no a, i or u.\n2. min\n3. qum\n4. Two: kal-bun\n5. mīm",
+   "conclusion": "Play hop and rest once more with syllables. \"sha\" and all hop, \"m\" and all freeze, \"sun\" and all sit down. Welcome the class to the last term.",
+   "assignment": "1. Write min and qum twice, from the board or from your book.\n2. Read hal to somebody and ask a question with it: hal hādhā kitābun?\n3. Clap the words kalbun, bintun and shamsun.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Parts of a word: the letter that rests",
+     "alt": "Three rows with a picture, two boxes with the parts of a word and the whole word. The blue box is the part that ends with a resting letter: kalbun, shamsun, bintun. The parts run from right to left, then an arrow leads to the whole word."
+    }
+   ]
+  },
+  {
+   "id": "p2-arabic-3-02",
+   "term": 3,
+   "week": 2,
+   "topic": "الْأَلِفُ الطَّوِيلَةُ",
+   "subtopic": "Long ā: the voice walks a long way",
+   "minutes": 30,
+   "covers": [
+    "علاد المدرس ادتلاميذ بللاءة ب ض ادكلمات اد لبية المختارة.",
+    "ع مل المدرس ادتلاميذ بكتابة ب ض الألوات اد لبية ا الة."
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. hear the difference between short a and long ā\n2. read four words with alif for long ā\n3. write bā with alif",
+   "materials": "A rubber band or a string, Figure 1, letter cards.",
+   "previous_knowledge": "Pupils read short a. They know that alif does not join to the left.",
+   "introduction": "Pull a rubber band slowly between your hands and say \"baaaa\". Let it go back: \"ba\". \"Which one was longer?\" Pupils pull an invisible band. \"In Arabic a long sound can make another word. We must look and listen.\"",
+   "presentation": "Step 1: Short and long. Write the two beside each other. The alif pulls the sound: two beats long, not more.\nبَ بَا\nسَ سَا\nمَ مَا\nنَ نَا\nPupils clap once for the short sound and swing the arm for the long sound. Mix them.\nStep 2: Look at alif. \"Which letter helps fatḥa to be long?\" (Alif.) It holds the hand of the right neighbour and gives none to the left. So the next letter begins a new part.\nStep 3: Read words. Show Figure 1. The long part is in a blue box. Read part by part, then the whole word.\na door, bābun: بَابٌ\nfire, nārun: نَارٌ\na book, kitābun: كِتَابٌ\na horse, ḥiṣānun: حِصَانٌ\nbā-bun, nā-run, ki-tā-bun, ḥi-ṣā-nun. Let pupils pull the band only at the long part. Say about fire: \"Nice to see from far, but children never touch it.\"\nStep 4: Point to the sound. Write three pairs on the board and read one of each pair. Pupils point to the right or to the left one.\nكَ كَا\nدَ دَا\nلَ لَا\nThe last one with alif is the word for no. They have written it before.\nStep 5: Write. Pupils write bā with alif, then the whole word for a door. Look for the gap after the alif.\nبَا\nبَابٌ\nQuick pupils write the word again and draw the door around it.\nBoard summary:\nshort: ba, long: bā\nبَ بَا\nمَ مَا\na door, bābun: بَابٌ\nfire, nārun: نَارٌ\na book, kitābun: كِتَابٌ\n(Pupils copy the first line and the word for a door.)",
+   "evaluation": "1. Which letter makes the sound a long?\n2. Read: مَا\n3. Read: سَ\n4. Read this word: بَابٌ\n5. What does this word mean? نَارٌ\nAnswers:\n1. alif\n2. mā, long\n3. sa, short\n4. bābun\n5. Fire",
+   "conclusion": "The class is a long snake that says \"nā\" while it breathes out slowly. When you clap, the snake becomes a hopping flea: na, na, na! Everybody breathes in and sits down.",
+   "assignment": "1. Write bā with alif and the word for a door.\n2. Read bābun and kitābun from your page to somebody.\n3. Say each word and tell where it is long: ḥiṣānun, nārun.\nAnswers:\n3. ḥi-ṣā-nun: the part ṣā; nā-run: the part nā",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Parts of a word: long ā",
+     "alt": "Four rows with a picture, boxes with the parts of a word and the whole word. The blue box is the long part: bābun, nārun, kitābun, ḥiṣānun. The parts run from right to left, then an arrow leads to the whole word."
+    }
+   ],
+   "care": "Read this first: one word of the lesson is fire. Use only the picture, no flame in class. Say that children do not play with matches, stoves or lamps and call a grown-up when they see a fire."
+  },
+  {
+   "id": "p2-arabic-3-03",
+   "term": 3,
+   "week": 3,
+   "topic": "الْيَاءُ وَالْوَاوُ الطَّوِيلَتَانِ",
+   "subtopic": "Long ī and long ū",
+   "minutes": 30,
+   "covers": [
+    "علاد المدرس ادتلاميذ بذكل أسماء ادليور مب اداور.",
+    "علاد المدرس ادتلاميذ بللاءة ب ض ادكلمات اد لبية المختارة.",
+    "ع مل المدرس ادتلاميذ بكتابة ب ض الألوات اد لبية ا الة."
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. say long ī and long ū\n2. read words such as fīlun, dīkun, ḥūtun and nūrun\n3. write two short syllables with yā and wāw",
+   "materials": "A string, Figure 1, letter cards, a torch or a lamp if there is one.",
+   "previous_knowledge": "Pupils read long ā with alif.",
+   "introduction": "Hold a string by both ends and make it short and long. \"Alif made the sound a long. Who will help i, and who will help u?\" Show the cards yā and wāw behind your back like two secrets. Pupils guess.",
+   "presentation": "Step 1: Yā helps i. Write the short and the long sound. Pupils smile and pull the string.\nفِ فِي\nدِ دِي\nfi and fī, di and dī. The second one lasts two beats.\nStep 2: Wāw helps u. Lips are round.\nحُ حُو\nنُ نُو\nḥu and ḥū, nu and nū. Remind pupils that wāw is one of the six letters that give no hand to the left.\nStep 3: Read words. Show Figure 1. Look for the long part first, then read all. The other parts are short, so go quickly over them.\nan elephant, fīlun: فِيلٌ\na cock, dīkun: دِيكٌ\na whale, ḥūtun: حُوتٌ\nlight, nūrun: نُورٌ\nfī-lun, dī-kun, ḥū-tun, nū-run. \"Have you heard nūr before?\" (In the answer to good morning.) Tell pupils that a whale is as long as several cars and lives in the sea.\nStep 4: Three strings. Hang three cards on the wall: ā with alif, ī with yā, ū with wāw. Read words aloud. Pupils walk or point to the right card.\nصَابُونٌ\nجَمَلٌ\nسَرِيرٌ\nكِتَابٌ\nṢābūnun has two long sounds, and jamalun has none. Those are the traps. Pupils who fall into them laugh and try again. At the end one pupil pulls the string for each long sound while the class reads the four words once more from the right.\nStep 5: Write. Pupils write fī and nū, then one of the words. The dots of yā stand below, also when it is in the middle of a word.\nفِي\nنُو\nفِيلٌ\nBoard summary:\nفِ فِي\nنُ نُو\nan elephant, fīlun: فِيلٌ\na cock, dīkun: دِيكٌ\na whale, ḥūtun: حُوتٌ\nlight, nūrun: نُورٌ\n(Pupils copy the first two lines and one word.)",
+   "evaluation": "1. Which letter helps i to be long?\n2. Which letter helps u to be long?\n3. Read: نُو\n4. Read this word: دِيكٌ\n5. What does this word mean? حُوتٌ\nAnswers:\n1. yā\n2. wāw\n3. nū, long\n4. dīkun\n5. A whale",
+   "conclusion": "Make the room a little darker or close the eyes, then switch on the lamp or open the eyes: \"nūrun!\" Say the evening greeting and let the class answer with the word for light.",
+   "assignment": "1. Write fī and nū three times each.\n2. Read fīlun and dīkun to somebody and pull a string at the long part.\n3. Draw an elephant that sees a whale in the sea.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Parts of a word: long ī and long ū",
+     "alt": "Four rows with a picture, two boxes with the parts of a word and the whole word. The blue box is the long part: fīlun, dīkun, ḥūtun, nūrun. The parts run from right to left, then an arrow leads to the whole word."
+    }
+   ]
+  },
+  {
+   "id": "p2-arabic-3-04",
+   "term": 3,
+   "week": 4,
+   "topic": "نَكْتُبُ كَلِمَاتٍ",
+   "subtopic": "We write our first words: door, house, girl, book",
+   "minutes": 30,
+   "covers": [
+    "ع مل المدرس ادتلاميذ بكتابة ب ض الألوات اد لبية ا الة.",
+    "ع مل المدرس ادتلاميذ بكتابة ب ض ادكلمات اد لبية المختارة"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. trace four words in the right direction\n2. write two words on the line from right to left\n3. put dots and vowel signs in their places",
+   "materials": "Figure 1, sand trays or slates, books, pencils, a wet sponge.",
+   "previous_knowledge": "Pupils know the letters of these words in their places and can read the words.",
+   "introduction": "Write bābun very badly on the board: backwards, dots lost, up and down. \"I was in a hurry. Can you read it?\" (No!) \"What must a good writer do?\" Collect the answers: begin at the right, stay on the line, do not forget the dots.",
+   "presentation": "Step 1: Sit well. Feet on the floor, back straight, book a little turned, pencil light. Those who write with the left hand turn the book the other way. Shake the hands and wiggle ten fingers.\nStep 2: Watch the words grow. Write each word slowly on a line and say aloud what you do. \"Bā gives a hand to alif. Stop. The new bā stands alone. Now the dots. At last the small signs.\"\nبَابٌ\nبَيْتٌ\nبِنْتٌ\nكِتَابٌ\nRead each word when it is finished. Ask, \"What does it mean?\" (Door, house, girl, book.)\nStep 3: Trace. Show Figure 1. Pupils trace the pale words with a finger, first on the board, then on their slate or in the sand. They say the letters while they trace: bā, yā, tā. Then again without a stop: baytun.\nStep 4: Write in the book. Each pupil chooses two of the words and writes each of them three times. Order for every word:\n1 the joined letters\n2 the dots\n3 the small signs\nGo round with a pencil. Do not write \"wrong\". Put a small star at the best word of each line and say why it is the best.\nStep 5: Word gallery. Pupils lay their open books on the tables and walk round with their hands on their back. Each looks for one very clear word of another child and reads it. Then they return to their place, and the wet sponge cleans the slates.\nBoard summary:\na door, bābun: بَابٌ\na house, baytun: بَيْتٌ\na girl, bintun: بِنْتٌ\na book, kitābun: كِتَابٌ\nletters, dots, small signs\n(Pupils copy two of the words three times each.)",
+   "evaluation": "1. At which side do we begin the word?\n2. What do we write first, the letters or the dots?\n3. Write the word for a door.\n4. Read this word: بِنْتٌ\n5. How many dots has the word for a house? Count the dots of the letters only.\nAnswers:\n1. At the right side\n2. The letters\n3. بَابٌ\n4. bintun\n5. Five: one of bā, two of yā, two of tā",
+   "conclusion": "Write one word in the air with a big arm, with your back to the class. Pupils guess it. Two pupils do the same. The hands may rest now: shake them out and let them sleep on the table.",
+   "assignment": "1. Write the words for door and house three times each.\n2. Read your words to somebody and say what they mean.\n3. Write the word for a girl or for a book on a small card and draw a picture on the back.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Four words to trace",
+     "alt": "Four writing lines. Each has a picture at the right and a large pale word to trace: door, house, girl, book. A small arrow shows that we begin at the right."
+    }
+   ]
+  },
+  {
+   "id": "p2-arabic-3-05",
+   "term": 3,
+   "week": 5,
+   "topic": "نَتَفَاهَمُ",
+   "subtopic": "We understand each other: May I come in? Once more, please!",
+   "minutes": 30,
+   "covers": [
+    "ع ؿ المدرس أس لة ش ةية دي لؼ قدرة ادتلاميذ علل أد اظ ادتحاعا.",
+    "ع ؿ المدرس أس لة ش ةية علل ادتلاميذ دي لؼ قدرتهي علل ادت اىي."
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. ask in Arabic whether they may come in or go out\n2. say that they did or did not understand\n3. ask for water or a pencil with a kind word",
+   "materials": "Figure 1, the classroom door, an empty cup, a pencil.",
+   "previous_knowledge": "Pupils know the kind words and questions with hal.",
+   "introduction": "Speak very fast and mumble, \"mmrlblgrmbl.\" Look at the class and wait. \"What is the matter? Why do you not answer?\" (We did not understand!) \"Then you need words for that. A clever child asks again.\"",
+   "presentation": "Step 1: At the door. Knock, look in and ask. Then play the one inside.\nMay I come in? hal adkhulu: هَلْ أَدْخُلُ؟\nHere you are! or Come in! (to a boy), tafaḍḍal: تَفَضَّلْ\nHere you are! or Come in! (to a girl), tafaḍḍalī: تَفَضَّلِي\nThree pupils go out one by one, knock, greet and ask. The class answers with the right form for a boy or a girl. Turn it round for going out:\nMay I go out? hal akhruju: هَلْ أَخْرُجُ؟\nStep 2: Say if you understood. Ask a boy, then a girl. Teach both answers.\nDid you understand? (to a boy), hal fahimta: هَلْ فَهِمْتَ؟\nDid you understand? (to a girl), hal fahimti: هَلْ فَهِمْتِ؟\nYes, I understood. naʿam, fahimtu: نَعَمْ، فَهِمْتُ.‏\nNo, I did not understand. lā, lam afham: لَا، لَمْ أَفْهَمْ.‏\nSay clearly that it is no shame to choose the second one.\nStep 3: Once more. This word helps in every lesson. Add the kind word.\nonce more, marratan ukhrā: مَرَّةً أُخْرَى\nplease (to a boy or a man), min faḍlika: مِنْ فَضْلِكَ\nNow mumble a known word, for example qalamun. Pupils call that they did not understand and ask for it once more. Say it clearly. They nod: naʿam, fahimtu. Do it with five words.\nStep 4: I want. Show the cup and the pencil. Add please, so that it does not sound like an order.\nI want water. urīdu māʾan: أُرِيدُ مَاءً.‏\nI want a pencil. urīdu qalaman: أُرِيدُ قَلَمًا.‏\nShow Figure 1 and match each picture with a sentence. Pairs play one of the pictures.\nStep 5: Only Arabic now. Agree that for the rest of the lesson these six sentences are said only in Arabic. Put a stone into a tin for every sentence that you hear. Count the stones together in Arabic at the end.\nBoard summary:\nMay I come in? hal adkhulu: هَلْ أَدْخُلُ؟\nMay I go out? hal akhruju: هَلْ أَخْرُجُ؟\nYes, I understood. naʿam, fahimtu: نَعَمْ، فَهِمْتُ.‏\nNo, I did not understand. lā, lam afham: لَا، لَمْ أَفْهَمْ.‏\nonce more, marratan ukhrā: مَرَّةً أُخْرَى\nI want water. urīdu māʾan: أُرِيدُ مَاءً.‏\n(Pupils do not copy. They draw a child who knocks at a door.)",
+   "evaluation": "1. You are late and stand at the door. What do you ask?\n2. You did not understand. What do you say?\n3. What does this mean? مَرَّةً أُخْرَى\n4. You are thirsty. What do you say to your teacher, a man?\n5. What does this question mean? هَلْ أَخْرُجُ؟\nAnswers:\n1. hal adkhulu: هَلْ أَدْخُلُ؟\n2. lā, lam afham: لَا، لَمْ أَفْهَمْ.‏\n3. Once more\n4. urīdu māʾan, min faḍlika\n5. May I go out?",
+   "conclusion": "Ask the class, \"hal fahimtum?\" It is the same question to many. All answer for themselves with a nod or a shake of the head. Whoever shakes the head gets the word once more from you, now.",
+   "assignment": "1. Ask in Arabic before you enter a room at home. Tell what it means.\n2. Teach somebody the words for \"once more\".\n3. Practise with a friend: one mumbles, the other asks again.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Four useful sentences",
+     "alt": "Four pictures, read from right to left. 1 A girl knocks at a door: May I come in? 2 A boy holds his head: No, I did not understand. 3 A boy points to a cup: I want water. 4 A girl points to a pencil: I want a pencil."
+    }
+   ]
+  },
+  {
+   "id": "p2-arabic-3-06",
+   "term": 3,
+   "week": 6,
+   "topic": "التَّنْوِينُ وَالشَّدَّةُ",
+   "subtopic": "The ending -un and the double letter",
+   "minutes": 30,
+   "covers": [
+    "علاد المدرس ادتلاميذ بذكل أسماء ادليور مب اداور.",
+    "علاد المدرس ادتلاميذ بللاءة ب ض ادكلمات اد لبية المختارة.",
+    "ع مل المدرس ادتلاميذ بكتابة ب ض الألوات اد لبية ا الة."
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. see and read the double curl at the end of a word: -un\n2. hear a double letter in words such as baṭṭatun\n3. read five words with these signs",
+   "materials": "Figure 1, word cards, a drum.",
+   "previous_knowledge": "Pupils read short and long vowels and the resting letter.",
+   "introduction": "Say these words and stop before the end: \"kalb ..., bab ..., fil ...\" Pupils finish each word loudly: \"-un!\" \"You have said this little ending a hundred times. Today you will see it.\"",
+   "presentation": "Step 1: Two curls. Write a letter with one ḍamma and with two. One curl says bu, two curls say bun. The n is heard, but no nūn is written. This happens only at the end of a word.\nبُ بٌ\nدُ دٌ\nbu and bun, du and dun. Pupils show one ring or two rings with their fingers.\nStep 2: Find the ending. Lay out word cards. Pupils look for the two curls and read the ending aloud, then the whole word.\nكَلْبٌ\nبَابٌ\nوَلَدٌ\nStep 3: The press. Beat the drum twice quickly. \"Some letters are heard twice but written once. They carry a small w as a crown. It is called shadda.\" Say the word with a strong middle. Pupils press their hands together on the double letter.\na duck, baṭṭatun: بَطَّةٌ\na cat, qiṭṭatun: قِطَّةٌ\nan apple, tuffāḥatun: تُفَّاحَةٌ\nbaṭ-ṭa-tun, qiṭ-ṭa-tun, tuf-fā-ḥa-tun.\nStep 4: Look at the parts. Show Figure 1. The double letter ends the first box and begins the second. Read box by box, then without a stop. Now the word for a mother:\na mother, ummun: أُمٌّ\num-mun. The crown and the two curls stand above the same mīm.\nStep 5: Drum and read. Hold up mixed word cards. Pupils read. When they hear a double letter, they beat once on the table with both hands. Use: baṭṭatun, kalbun, sukkarun, bābun, ummun.\nsugar, sukkarun: سُكَّرٌ\nThen they write one of the words from the board and look carefully: letters, dots, crown, curls.\nBoard summary:\ntwo curls at the end: -un\nبُ بٌ\nthe small crown: the letter is doubled\na duck, baṭṭatun: بَطَّةٌ\na cat, qiṭṭatun: قِطَّةٌ\na mother, ummun: أُمٌّ\n(Pupils copy the first Arabic line and one word.)",
+   "evaluation": "1. What do two curls at the end of a word say?\n2. Read: دٌ\n3. What does the small crown tell us?\n4. Read this word: قِطَّةٌ\n5. In which word do you hear a double letter: kalbun or sukkarun?\nAnswers:\n1. -un\n2. dun\n3. The letter is heard twice.\n4. qiṭṭatun\n5. sukkarun",
+   "conclusion": "Whisper a word without its end. The class whispers the end back. Then beat the drum softly twice for baṭ-ṭa and let the ducks waddle to their places.",
+   "assignment": "1. Read baṭṭatun and qiṭṭatun from your page to somebody.\n2. Look at five Arabic words in your book. Draw a line under the two curls.\n3. Write the word for a mother and give it a frame of flowers.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Parts of a word: the double letter",
+     "alt": "Three rows with a picture, boxes with the parts of a word and the whole word. The double letter ends the first box, which is blue, and begins the second: baṭṭatun, qiṭṭatun, tuffāḥatun. The parts run from right to left, then an arrow leads to the whole word."
+    }
+   ]
+  },
+  {
+   "id": "p2-arabic-3-07",
+   "term": 3,
+   "week": 7,
+   "topic": "أَيْنَ الْقِطَّةُ؟",
+   "subtopic": "Where is the cat? In, on, under",
+   "minutes": 30,
+   "covers": [
+    "ع ؿ المدرس أس لة ش ةية علل ادتلاميذ دي لؼ قدرتهي علل ادت اىي.",
+    "ع ؿ المدرس أس لة ش ةية دي لؼ قدرة م ل تةي دلم لدات.",
+    "علاد المدرس ادتلاميذ بنلع أسماء اييوانات فى اداور."
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. understand the words for in, on and under\n2. ask where an animal is and answer\n3. put an animal into the place that a sentence names",
+   "materials": "A box, a table, a paper cat or a doll, Figure 1.",
+   "previous_knowledge": "Pupils know the words for cat, box and table and the question for the cow.",
+   "introduction": "Hide the paper cat before the lesson so that its tail peeps out of a box. Come in, call the cat and look in all the wrong places. Pupils show you with loud voices where it is. \"You used words like in and under. Arabic has them, too.\"",
+   "presentation": "Step 1: Three places. Hold a fist. Put a finger into it, on it and under it. Say the words; pupils copy with their hands.\nin, fī: فِي\non, ʿalā: عَلَى\nunder, taḥta: تَحْتَ\nSay them mixed and quicker.\nStep 2: The cat moves. Put the cat into the box, on the box and under the table. Say the sentence each time; pupils repeat.\nThe cat is in the box. al-qiṭṭatu fī ṣ-ṣundūqi: الْقِطَّةُ فِي الصُّنْدُوقِ.‏\nThe cat is on the box. al-qiṭṭatu ʿalā ṣ-ṣundūqi: الْقِطَّةُ عَلَى الصُّنْدُوقِ.‏\nThe cat is under the table. al-qiṭṭatu taḥta ṭ-ṭāwilati: الْقِطَّةُ تَحْتَ الطَّاوِلَةِ.‏\nFor the teacher: after these words the ending of the noun is -i. Pupils only hear it and say it after you.\nStep 3: Ask. Turn round. A pupil moves the cat. The class asks, you guess, and they answer naʿam or lā.\nWhere is the cat? ayna l-qiṭṭatu: أَيْنَ الْقِطَّةُ؟\nThen a pupil turns round and guesses. A short answer is enough: \"fī ṣ-ṣundūqi\".\nStep 4: Look and read. Show Figure 1. Read the sentence under each picture with a finger. Pupils look for the small word that tells the place. Cover the pictures: who still knows where the cat is when you read a sentence?\nStep 5: You are the cat. Say one of the three words. Pupils become cats: for on they hold their paws on the table, for under they put their paws under the table, for in they put their paws into the lap like into a box. Nobody climbs on furniture. Then play with other animals from paper: dog, bird, frog.\nBoard summary:\nin, fī: فِي\non, ʿalā: عَلَى\nunder, taḥta: تَحْتَ\nWhere is the cat? ayna l-qiṭṭatu: أَيْنَ الْقِطَّةُ؟\nThe cat is in the box. al-qiṭṭatu fī ṣ-ṣundūqi: الْقِطَّةُ فِي الصُّنْدُوقِ.‏\nThe cat is under the table. al-qiṭṭatu taḥta ṭ-ṭāwilati: الْقِطَّةُ تَحْتَ الطَّاوِلَةِ.‏\n(Pupils draw a cat on, in or under something and say the word.)",
+   "evaluation": "1. What does this word mean? تَحْتَ\n2. Put the cat here: الْقِطَّةُ عَلَى الصُّنْدُوقِ.‏\n3. Ask in Arabic where the cat is.\n4. The cat is in the box. Say it in Arabic.\n5. Which word means in: fī or ʿalā?\nAnswers:\n1. Under\n2. The pupil puts the cat on the box.\n3. ayna l-qiṭṭatu: أَيْنَ الْقِطَّةُ؟\n4. al-qiṭṭatu fī ṣ-ṣundūqi: الْقِطَّةُ فِي الصُّنْدُوقِ.‏\n5. fī",
+   "conclusion": "The cat is tired. Ask the class for a good place to sleep. The best idea wins; say it in Arabic with one of the three words. All purr once and say goodbye.",
+   "assignment": "1. Look at home: what is on the table, what is under the bed? Say the small Arabic word.\n2. Hide a toy and let a friend ask and guess.\n3. Draw a box with a bird on it and a frog in it.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Where is the cat?",
+     "alt": "Three pictures from right to left. The cat looks out of a box: in. The cat sits on the box: on. The cat sits under a table: under. Below each picture stands the sentence."
+    }
+   ]
+  },
+  {
+   "id": "p2-arabic-3-08",
+   "term": 3,
+   "week": 8,
+   "topic": "نَقْرَأُ جُمَلًا قَصِيرَةً",
+   "subtopic": "We read short sentences: This is a dog",
+   "minutes": 30,
+   "covers": [
+    "علاد المدرس ادتلاميذ بللاءة ب ض ادكلمات المختارة عب ادثملات.",
+    "علاد المدرس ادتلاميذ بللاءة ب ض ادكلمات اد لبية المختارة.",
+    "ع مل المدرس ادتلاميذ بكتابة ب ض ادكلمات اد لبية المختارة"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. read sentences of two words\n2. choose the picture that belongs to a sentence\n3. copy one sentence with a full stop",
+   "materials": "Figure 1, sentence strips of paper, word cards, books and pencils.",
+   "previous_knowledge": "Pupils read short words with vowel signs and have said such sentences since Primary 1.",
+   "introduction": "Open a big book, look at a page and laugh. \"Something funny is written here!\" Pupils want to know it. \"A word tells us one thing. A sentence tells us a little more. Today you read sentences by yourself.\"",
+   "presentation": "Step 1: The first word. Write the two words for \"this\". The small upright stroke is a long ā. Pupils say them ten times in ten voices: loud, thin, tired, happy.\nthis (for a \"he\" word), hādhā: هٰذَا\nthis (for a \"she\" word), hādhihi: هٰذِهِ\nStep 2: Two words, one sentence. Lay the strip with the word for \"this\" on the table and put a word card at its left side. Read without a stop. There is no word for \"is\".\nThis is a dog. hādhā kalbun: هٰذَا كَلْبٌ.‏\nThis is a boy. hādhā waladun: هٰذَا وَلَدٌ.‏\nThis is a girl. hādhihi bintun: هٰذِهِ بِنْتٌ.‏\nThis is a duck. hādhihi baṭṭatun: هٰذِهِ بَطَّةٌ.‏\nChange the second card five times. Pupils read in rows, then alone if they wish.\nStep 3: Look and choose. Show Figure 1. Six pictures have a number and each has a sentence below. Say a number; a pupil reads the sentence. Then you read a sentence and pupils show the number with their fingers.\nStep 4: Right and wrong. Read a strip and hold up a picture, right or wrong. Pupils call yes or no and correct the sentence.\nThis is an elephant. hādhā fīlun: هٰذَا فِيلٌ.‏\nThis is a cow. hādhihi baqaratun: هٰذِهِ بَقَرَةٌ.‏\nAdd fruits: this time for bananas with hādhā mawzun, for the apple with hādhihi tuffāḥatun.\nStep 5: Write. Pupils copy one sentence. Show the space between the two words, one finger wide, and the full stop at the left end. They draw the picture and read the sentence to the neighbour.\nهٰذَا كَلْبٌ.‏\nGo round and listen to those who read very softly.\nBoard summary:\nThis is a dog. hādhā kalbun: هٰذَا كَلْبٌ.‏\nThis is a boy. hādhā waladun: هٰذَا وَلَدٌ.‏\nThis is a girl. hādhihi bintun: هٰذِهِ بِنْتٌ.‏\nThis is a duck. hādhihi baṭṭatun: هٰذِهِ بَطَّةٌ.‏\nThis is a cow. hādhihi baqaratun: هٰذِهِ بَقَرَةٌ.‏\nSpace between the words, full stop at the left end.\n(Pupils copy one sentence and draw it.)",
+   "evaluation": "1. Read this sentence: هٰذَا كَلْبٌ.‏\n2. Read this sentence: هٰذِهِ بِنْتٌ.‏\n3. What does this sentence mean? هٰذَا فِيلٌ.‏\n4. Where does the full stop stand in an Arabic sentence?\n5. Say hādhā or hādhihi: ... baqaratun.\nAnswers:\n1. hādhā kalbun\n2. hādhihi bintun\n3. This is an elephant.\n4. At the left end\n5. hādhihi",
+   "conclusion": "Hang the best sentence strips along the wall like a train. The class walks past and reads each wagon. The last wagon is empty: which sentence shall be added tomorrow?",
+   "assignment": "1. Read three sentences from your book to somebody and tell the meaning.\n2. Copy this sentence and draw it:\nهٰذِهِ بِنْتٌ.‏\n3. Make a sentence with hādhā for your book and say it.\nAnswers:\n3. hādhā kitābun: هٰذَا كِتَابٌ.‏",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Six short sentences",
+     "alt": "Six numbered pictures from right to left with sentences: 1 This is a dog. 2 This is a boy. 3 This is a girl. 4 This is a duck. 5 This is an elephant. 6 This is a cow."
+    }
+   ]
+  },
+  {
+   "id": "p2-arabic-3-09",
+   "term": 3,
+   "week": 9,
+   "topic": "قِصَّةٌ: الْفِيلُ وَالطَّائِرُ",
+   "subtopic": "A story: the elephant and the bird",
+   "minutes": 30,
+   "covers": [
+    "ع ؿ المدرس أس لة ش ةية دي لؼ قدرة م ل تةي دلم لدات.",
+    "علاد المدرس ادتلاميذ بذكل أسماء ادليور مب اداور.",
+    "علاد المدرس ادتلاميذ بللاءة ب ض ادكلمات اد لبية المختارة."
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. understand a short story and answer questions\n2. read four sentences of the story with the teacher\n3. tell how a small one can help a big one",
+   "materials": "Figure 1, sentence strips, a feather or a paper bird.",
+   "previous_knowledge": "Pupils know the words for elephant, bird, fly, big and small, and the word for \"my ear\".",
+   "introduction": "Let the smallest thing in the room, a seed or a crumb, lie on your hand. \"Can something so small be important?\" Take answers: a key, a drop of water, a word like sorry. \"Then you will like our story. It was made for you.\"",
+   "presentation": "Step 1: Listen. Tell the story with gestures.\n\"The elephant is big and strong. But today he shakes his head, he stamps, he runs to the river and back. Something tickles! A fly sits in his ear. The lion comes and roars. The fly stays. The monkey pulls the ear. The fly stays. Then a small bird sits down on the elephant, close to his ear, and asks: Where is the fly? In my ear, says the elephant. The bird puts in its thin beak, very softly. Pick! The fly is gone. How quiet it is! The elephant says thank you. The bird says you are welcome. Since that day it may sit on his back wherever he goes.\"\nStep 2: Read with me. Read the strips line by line. Pupils follow with a finger and read the second time together.\nThis is an elephant. hādhā fīlun: هٰذَا فِيلٌ.‏\nThe elephant is big. al-fīlu kabīrun: الْفِيلُ كَبِيرٌ.‏\nThis is a bird. hādhā ṭāʾirun: هٰذَا طَائِرٌ.‏\nThe bird is small. aṭ-ṭāʾiru ṣaghīrun: الطَّائِرُ صَغِيرٌ.‏\nStep 3: The talk. Two pupils are elephant and bird. They read or say the lines; the class helps.\nWhere is the fly? ayna dh-dhubābatu: أَيْنَ الذُّبَابَةُ؟\nin my ear, fī udhunī: فِي أُذُنِي\nthank you, shukran: شُكْرًا\nyou are welcome, ʿafwan: عَفْوًا\nStep 4: Order the story. Show Figure 1 and find the numbers: what comes first, second, third? Ask, \"Who tried before the bird?\" \"Why could the lion not help?\" \"How did the bird do it?\"\nStep 5: Small and strong. Ask pupils when they have helped somebody bigger. Let three tell. Say, \"We never put anything into an ear ourselves. If something hurts in the ear, we tell a grown-up.\"\nBoard summary:\nThis is an elephant. hādhā fīlun: هٰذَا فِيلٌ.‏\nThe elephant is big. al-fīlu kabīrun: الْفِيلُ كَبِيرٌ.‏\nThis is a bird. hādhā ṭāʾirun: هٰذَا طَائِرٌ.‏\nThe bird is small. aṭ-ṭāʾiru ṣaghīrun: الطَّائِرُ صَغِيرٌ.‏\n(Pupils read the four sentences and draw the elephant with the bird on his back.)",
+   "evaluation": "1. Who had a fly in his ear?\n2. Who helped him?\n3. Read this sentence: الْفِيلُ كَبِيرٌ.‏\n4. What does this sentence mean? الطَّائِرُ صَغِيرٌ.‏\n5. What did the elephant say at the end? Say it in Arabic.\nAnswers:\n1. The elephant, al-fīlu\n2. The small bird\n3. al-fīlu kabīrun\n4. The bird is small.\n5. shukran: شُكْرًا",
+   "conclusion": "Let the paper bird fly from table to table. Where it lands, the pupil says one Arabic word from the story. At the end it sits on your shoulder.",
+   "assignment": "1. Tell the story at home and read one sentence from your book.\n2. Draw the story in three pictures, from right to left.\n3. Do a small good thing for somebody today. Tell the class about it if you like.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "The elephant and the bird",
+     "alt": "Three pictures from right to left. 1 A small fly sits in the ear of the elephant. 2 A bird comes to the ear. 3 The fly is gone and the bird sits on the back of the elephant."
+    }
+   ],
+   "care": "Read this first: the story tells of a fly in an ear. Say clearly that children put nothing into their ears, noses or the ears of others. A child with pain in the ear tells a grown-up and goes to the clinic."
+  },
+  {
+   "id": "p2-arabic-3-10",
+   "term": 3,
+   "week": 10,
+   "topic": "كِتَابِي الصَّغِيرُ",
+   "subtopic": "My little Arabic book, and goodbye to the year",
+   "minutes": 30,
+   "covers": [
+    "ع ؿ المدرس أس لة ش ةية علل ادتلاميذ دي لؼ قدرتهي علل ادت اىي.",
+    "ع ؿ المدرس أس لة ش ةية دي لؼ قدرة م ل تةي دلم لدات.",
+    "علاد المدرس ادتلاميذ بللاءة ب ض ادكلمات اد لبية المختارة.",
+    "ع مل المدرس ادتلاميذ بكتابة ب ض ادكلمات اد لبية المختارة"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. make a small book that opens at the right side\n2. write or copy four words and one sentence into it\n3. read the little book to a friend",
+   "materials": "One sheet of paper for each pupil folded twice into a little book, pencils and colours, Figure 1.",
+   "previous_knowledge": "Pupils read and copy short words and sentences and know their greetings, animals, birds and fruits.",
+   "introduction": "Hold up a tiny book and read from it in Arabic with a proud voice: \"hādhā kitābī!\" (This is my book.) \"Who made it?\" (You!) \"In half an hour everybody here is a writer.\"",
+   "presentation": "Step 1: Fold and open. Show how to fold the sheet once and once more. Turn it so that the fold lies at the right side. \"An Arabic book opens like this: the cover is where an English book ends.\" A grown-up cuts the upper edge if needed.\nStep 2: Plan the pages. Draw Figure 1. It shows what goes on each page. Read the words together and act them.\nmy book, kitābī: كِتَابِي\na cat, qiṭṭatun: قِطَّةٌ\na bird, ṭāʾirun: طَائِرٌ\nbananas, mawzun: مَوْزٌ\nPupils may choose other words from the wall: another animal, another bird, another fruit.\nStep 3: Write and draw. On the cover pupils write the word for \"my book\" and their name in the letters they use every day. On page 1 they copy an animal, on page 2 a bird, on page 3 a fruit, each with a picture. Under one picture they write a sentence. Two pupils who finish early help others with the dots. If time is short, colour at home.\nهٰذِهِ قِطَّةٌ.‏\nStep 4: Reading party. Pupils sit in pairs and read their books to each other. The listener says \"shukran\" and names the word he or she liked best. Then they change partners twice. Walk about and hear every child read one word; note who needs help next year.\nStep 5: What we can do. Ask quickly round the class: greet, say how you are, name a bird, name a fruit, count to ten, read a card. Everybody answers something and gets a clap. Then say:\nwell done, aḥsantum: أَحْسَنْتُمْ\nBoard summary:\nmy book, kitābī: كِتَابِي\na cat, qiṭṭatun: قِطَّةٌ\na bird, ṭāʾirun: طَائِرٌ\nbananas, mawzun: مَوْزٌ\nThis is a cat. hādhihi qiṭṭatun: هٰذِهِ قِطَّةٌ.‏\n(Pupils write three words and one sentence into the little book.)",
+   "evaluation": "1. At which side is the fold of an Arabic book?\n2. Read one page of your book to me.\n3. Name two birds in Arabic.\n4. Name two fruits in Arabic.\n5. Count from six to ten in Arabic.\n6. Answer me: كَيْفَ حَالُكَ؟\nAnswers:\n1. At the right side\n2. The pupil reads the word and shows the picture.\n3. For example dīkun, ḥamāmatun\n4. For example mawzun, burtuqālatun\n5. sittatun, sabʿatun, thamāniyatun, tisʿatun, ʿasharatun\n6. anā bi-khayrin: أَنَا بِخَيْرٍ.‏",
+   "conclusion": "All stand in a circle with their books in the air. Say together goodbye and \"see you again\". Then each takes the book home as a gift for the family.\ngoodbye, maʿa s-salāma: مَعَ السَّلَامَةِ\nsee you again, ilā l-liqāʾ: إِلَى اللِّقَاءِ",
+   "assignment": "1. Read your little book to your family.\n2. Add one more page in the holidays: a word, a picture, a sentence.\n3. Greet somebody in Arabic each week, so that the words stay awake.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Pages of the little book",
+     "alt": "Four pages from right to left: the cover with the words my book and a place for the name; page 1 a cat, page 2 a bird, page 3 bananas, each with the Arabic word. The fold is at the right side of each page."
+    }
+   ]
+  }
+ ]
+}

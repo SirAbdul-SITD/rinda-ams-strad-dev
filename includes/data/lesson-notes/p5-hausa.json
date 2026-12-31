@@ -1,0 +1,749 @@
+{
+ "level": "Primary 5",
+ "subject": "Hausa",
+ "names": [
+  "Hausa",
+  "Hausa Language",
+  "Harshen Hausa",
+  "Hausa Lang"
+ ],
+ "notes": [
+  {
+   "id": "p5-hausa-1-01",
+   "term": 1,
+   "week": 1,
+   "topic": "Ƙidaya: 1,000 zuwa 5,000",
+   "subtopic": "Counting: numbers from 1,000 to 5,000",
+   "minutes": 40,
+   "covers": [
+    "Кidaya"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. count in thousands from dubu to dubu biyar\n2. read a number of four figures in Hausa\n3. write in figures a number that they hear\n4. put three large numbers in order from small to big",
+   "materials": "Number cards from 0 to 9, Figure 1 on the board, some old packets or labels with numbers.",
+   "previous_knowledge": "Pupils can count in hundreds up to dubu and use \"da\" between the parts of a number.",
+   "introduction": "Tell this small story: \"A trader has 5 bags of sweets. In every bag there are 1,000 sweets. A boy says, 'That is 500 sweets.' The trader laughs.\" Ask, \"What was the boy's mistake?\" (He counted hundreds, not thousands.) Say, \"Today we learn to read numbers as big as this one.\"",
+   "presentation": "Step 1: The thousands. Write and say with the class:\n1,000 dubu\n2,000 dubu biyu\n3,000 dubu uku\n4,000 dubu huɗu\n5,000 dubu biyar\nThe word dubu comes first, then how many thousands. For 1,000 we say only dubu.\n\nStep 2: From left to right. Draw Figure 1 on the board. Show that the comma in 3,246 stands after the thousands. Read box by box and put \"da\" between the boxes:\n3,000 + 200 + 40 + 6 = 3,246\ndubu uku da ɗari biyu da arba'in da shida\nDo two more with the class:\n1,518: dubu da ɗari biyar da goma sha takwas\n4,170: dubu huɗu da ɗari da saba'in\n\nStep 3: Silent zeros. A zero tells us that a box is empty. We do not read it. Compare:\n2,500: dubu biyu da ɗari biyar\n2,050: dubu biyu da hamsin\n2,005: dubu biyu da biyar\nAsk, \"Which one is the biggest?\" (2,500, because it has 5 hundreds.) Let pupils show the empty boxes of the other two.\n\nStep 4: Hear, write, check. Say each number twice. Pupils write the figures, then compare with a neighbour:\ndubu da ɗari uku (1,300), dubu biyu da casa'in da huɗu (2,094), dubu uku da ɗari bakwai da goma sha ɗaya (3,711), dubu huɗu da takwas (4,008).\n\nStep 5: Which is more. Three pupils hold cards with 3,150, 3,501 and 3,015. Ask, \"Wanne ne ya fi yawa?\" (Which is the most?) The class first looks at the thousands. They are equal. So we look at the hundreds. The three pupils stand in order from small to big: 3,015, 3,150, 3,501. The class reads:\n3,015: dubu uku da goma sha biyar\n3,150: dubu uku da ɗari da hamsin\n3,501: dubu uku da ɗari biyar da ɗaya\n\nBoard summary:\n1,000 dubu, 2,000 dubu biyu, 3,000 dubu uku\n4,000 dubu huɗu, 5,000 dubu biyar\nOrder: thousands, hundreds, tens, units, with \"da\" between them.\n3,246: dubu uku da ɗari biyu da arba'in da shida\nWe do not read a zero.\n2,500: dubu biyu da ɗari biyar\n2,050: dubu biyu da hamsin\n2,005: dubu biyu da biyar\nWanne ne ya fi yawa? (Which is the most?)\n3,501 ya fi yawa. (3,501 is the most.)\nTo compare, look at the thousands first, then the hundreds.",
+   "evaluation": "1. Say 4,000 in Hausa.\n2. Read in Hausa: 1,250.\n3. Read in Hausa: 3,007.\n4. Write in figures: dubu biyu da ɗari shida.\n5. Write in figures: dubu huɗu da talatin da biyar.\n6. Put in order from small to big: 2,310, 2,031, 2,103.\nAnswers:\n1. dubu huɗu\n2. dubu da ɗari biyu da hamsin\n3. dubu uku da bakwai\n4. 2,600\n5. 4,035\n6. 2,031, 2,103, 2,310",
+   "conclusion": "Call a number of thousands with your fingers. The class answers in Hausa. End with the longest one of the day, 3,246, said by the whole class without a stop.",
+   "assignment": "1. Write in figures: (a) dubu da casa'in (b) dubu uku da ɗari huɗu (c) dubu biyar.\n2. Write in Hausa words: (a) 2,300 (b) 1,016 (c) 4,444.\n3. Look for a number with four figures on a packet, a sign or a book at home. Write it in figures and in Hausa. If the number is bigger than 5,000, look for another one.\nAnswers:\n1. (a) 1,090 (b) 3,400 (c) 5,000\n2. (a) dubu biyu da ɗari uku (b) dubu da goma sha shida (c) dubu huɗu da ɗari huɗu da arba'in da huɗu",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Yadda ake karanta 3,246 (how to read 3,246)",
+     "alt": "Four boxes: 3,000 dubu uku, 200 ɗari biyu, 40 arba'in, 6 shida, joined by plus and da. An arrow leads to the whole number 3,246 in words."
+    }
+   ]
+  },
+  {
+   "id": "p5-hausa-1-02",
+   "term": 1,
+   "week": 2,
+   "topic": "Sauƙaƙan Jimloli: Nau'i Huɗu",
+   "subtopic": "Simple sentences: four patterns",
+   "minutes": 40,
+   "covers": [
+    "Sauƙaƙan Jimloli"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. make sentences with ne and ce\n2. say with \"yana da\" and \"tana da\" what a person has\n3. say what somebody is doing now and what somebody has done\n4. choose the right small word for a man, a woman and many people",
+   "materials": "Four sheets of paper with the numbers 1 to 4, word cards, objects of the classroom.",
+   "previous_knowledge": "Pupils know wannan, ne and ce, and they have used action words for today and yesterday.",
+   "introduction": "Say, with a stop after each word, \"Musa. Keke.\" Ask, \"What do I want to say? Has he a bicycle? Is he riding it? Has he bought it?\" Nobody can know. Say, \"Two words are not enough. A good sentence says everything. Today we fill the hole between Musa and keke in four ways.\"",
+   "presentation": "Step 1: What it is. Write pattern 1 and read it.\nMusa ɗalibi ne. (Musa is a pupil.) Binta ɗaliba ce. (Binta is a pupil.)\nWe use ne for a man or boy and for many, ce for a woman or girl. For things it is the same: \"Wannan kwando ne.\" (This is a basket.) \"Wannan kujera ce.\" (This is a chair.) Three pupils hold up things and make a sentence.\n\nStep 2: What one has. Pattern 2:\nMusa yana da keke. (Musa has a bicycle.)\nBinta tana da jaka. (Binta has a bag.)\nYara suna da ƙwallo. (The children have a ball.)\nPupils say one true sentence about a neighbour: \"Emeka yana da ...\"\n\nStep 3: What one is doing. Pattern 3:\nMusa yana hawan keke. (Musa is riding a bicycle.)\nBinta tana rubutu. (Binta is writing.)\nYara suna wasa. (The children are playing.)\nOne pupil acts; the class says the sentence.\n\nStep 4: What one has done. Pattern 4:\nMusa ya sayi keke. (Musa bought a bicycle.)\nBinta ta rubuta sunanta. (Binta wrote her name.)\nYara sun tafi gida. (The children went home.)\nWrite the small words side by side: ya, ta, sun and yana, tana, suna. Explain: ya and yana belong to a man, ta and tana to a woman, sun and suna to many.\n\nStep 5: Four corners. Hang one number in each corner of the room. Say a sentence; pupils point to the corner of its pattern.\n\"Ladi tana da alƙalami.\" (2) \"Audu ya ci abinci.\" (4) \"Kaka manomi ne.\" (1) \"Mama tana girki.\" (3) \"Yara sun dawo.\" (4) \"Suna karatu.\" (3)\nThen every group writes one sentence for each corner. Listen for the right small word.\n\nBoard summary:\nSauƙaƙan jimloli (simple sentences)\n1. What it is: Musa ɗalibi ne. Binta ɗaliba ce.\n2. What one has: Musa yana da keke. (Musa has a bicycle.)\n3. What one is doing: Binta tana rubutu. (Binta is writing.)\n4. What one has done: Yara sun tafi gida. (The children went home.)\nFor a man: ne, yana, ya\nFor a woman: ce, tana, ta\nFor many: ne, suna, sun\nMusa yana hawan keke. (Musa is riding a bicycle.)\nMusa ya sayi keke. (Musa bought a bicycle.)\nA sentence begins with a capital letter and ends with a full stop.",
+   "evaluation": "1. Fill in: Zainab ɗaliba ____. (ne, ce)\n2. Fill in: Audu ____ da littafi. (He has a book.)\n3. Fill in: Mama ____ girki. (She is cooking now.)\n4. Fill in: Yara ____ sayi biredi. (They bought bread.)\n5. Say in Hausa: The children are playing.\n6. What is the difference between \"Musa yana cin abinci\" and \"Musa ya ci abinci\"?\nAnswers:\n1. ce\n2. yana\n3. tana\n4. sun\n5. Yara suna wasa.\n6. The first: he is eating now. The second: he has eaten, it is finished.",
+   "conclusion": "Say \"Musa. Keke.\" once more. Four pupils stand up one after the other and give the full sentence, each with another pattern.",
+   "assignment": "1. Write four sentences about one person of your family, one for each pattern.\n2. Correct the small word: (a) Binta yana wasa. (b) Yara ta tafi. (c) Baba manomi ce.\n3. Change to \"many\": (a) Yaro yana karatu. (b) Yaro ya dawo.\nAnswers:\n2. (a) Binta tana wasa. (b) Yara sun tafi. (c) Baba manomi ne.\n3. (a) Yara suna karatu. (b) Yara sun dawo."
+  },
+  {
+   "id": "p5-hausa-1-03",
+   "term": 1,
+   "week": 3,
+   "topic": "Tsaftar Jiki",
+   "subtopic": "Cleanliness of the body: what, with what and when",
+   "minutes": 40,
+   "covers": [
+    "Tsaftar Jiki"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. name five things that keep the body clean\n2. say with what and how often each part is cleaned\n3. explain why clean hands, teeth, nails and hair keep us healthy\n4. make a plan for a week in Hausa",
+   "materials": "Figure 1 on the board, a clean bucket or bowl, soap, a towel, a comb, a chewing stick or toothbrush.",
+   "previous_knowledge": "Pupils know the parts of the body and short sentences such as \"Ina wanka\".",
+   "introduction": "Put soap, comb, towel and chewing stick into a bag. A pupil puts a hand in, feels one thing and describes it in Hausa: \"Yana da santsi. Ina wanka da shi.\" (It is smooth. I wash with it.) The class guesses. Do this with each thing.",
+   "presentation": "Step 1: Friends of the body. Draw Figure 1 on the board. Point and read; pupils repeat and act:\nsabulu (soap), soso (sponge), tawul (towel), buroshi (brush), asuwaki (chewing stick), mataji (comb)\nAsk, \"Da me ake goge haƙora?\" (With what do people clean the teeth?) Da buroshi ko da asuwaki.\n\nStep 2: Part by part. Write the sentences. Pupils read and act them.\nIna wanka da sabulu da ruwa. (I bathe with soap and water.)\nIna goge haƙorana safe da dare. (I clean my teeth morning and night.)\nIna wanke gashina. (I wash my hair.)\nIna taje gashina da mataji. (I comb my hair with a comb.)\nIna yanke farcena. (I cut my nails.)\nIna wanke hannuwana. (I wash my hands.)\n\nStep 3: Why. Ask \"Me ya sa?\" (Why?) and explain in simple words. Dirt and sweat stay on the skin, and it can itch and smell. Bits of food that stay on the teeth, above all sweet things, help to make holes and pain. Dirt hides under long nails and goes into the mouth. Dirty hands carry illness to food. Write: \"Tsafta tana kare jiki daga cuta.\" (Cleanliness protects the body from illness.)\n\nStep 4: How often. Teach kowace rana (every day), kowane mako (every week), kafin (before), bayan (after). Complete with the class:\nIna wanka kowace rana. (I bathe every day.)\nIna yanke farcena kowane mako. (I cut my nails every week.)\nIna wanke hannuwana kafin cin abinci. (I wash my hands before eating.)\nIna wanke hannuwana bayan na fita daga bayan gida. (I wash my hands after I leave the toilet.)\n\nStep 5: Mine and ours. Hold up the comb and the brush. Say that some things belong to one person alone: buroshi, tawul and reza (razor). Blood or illness can pass from one to another. \"Buroshina nawa ne kawai.\" (My toothbrush is only mine.) Soap and water we can share. End by saying that a clean body needs neither money nor perfume, only water, soap and habit.\n\nBoard summary:\nTsaftar jiki (cleanliness of the body)\nsabulu (soap), soso (sponge), tawul (towel), buroshi (brush), asuwaki (chewing stick), mataji (comb)\nIna wanka kowace rana. (I bathe every day.)\nIna goge haƙorana safe da dare. (I clean my teeth morning and night.)\nIna taje gashina da mataji. (I comb my hair with a comb.)\nIna yanke farcena kowane mako. (I cut my nails every week.)\nIna wanke hannuwana kafin cin abinci. (I wash my hands before eating.)\nTsafta tana kare jiki daga cuta. (Cleanliness protects the body from illness.)\nBuroshina nawa ne kawai. (My toothbrush is only mine.)",
+   "evaluation": "1. What is \"sabulu\"?\n2. Da me ake taje gashi? (With what do people comb hair?)\n3. When do we clean our teeth?\n4. Why do we cut our nails?\n5. Name one thing that we do not share.\n6. Say in Hausa: I wash my hands before eating.\nAnswers:\n1. Soap\n2. Da mataji (with a comb)\n3. Morning and night (safe da dare)\n4. Dirt hides under long nails and goes into the mouth.\n5. A toothbrush, a towel or a razor\n6. Ina wanke hannuwana kafin cin abinci.",
+   "conclusion": "Play a silent morning: you act a step (wash, clean teeth, comb), and the class says the sentence. Then pupils wash their hands with soap in the right way before the next lesson.",
+   "assignment": "1. Make a table with the seven days. For each day write one sentence about cleanliness.\n2. Match: haƙora, gashi, jiki with mataji, sabulu, buroshi.\n3. Write two sentences that explain to a small child why hands must be washed.\nAnswers:\n2. haƙora, buroshi; gashi, mataji; jiki, sabulu",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Kayan tsaftar jiki (things that keep the body clean)",
+     "alt": "Six pictures with names: sabulu soap, soso sponge, tawul towel, buroshi toothbrush, asuwaki chewing stick, mataji comb."
+    }
+   ],
+   "care": "Read this first: Some homes have little water or no money for soap, and older pupils may be shy about sweat and growth. Speak about habits, never about one child. Do not smell, inspect or compare pupils before the class. Speak alone and kindly with a pupil who needs help."
+  },
+  {
+   "id": "p5-hausa-1-04",
+   "term": 1,
+   "week": 4,
+   "topic": "Sauye-Sauyen Kalma: Namiji da Mace",
+   "subtopic": "How words change: male and female",
+   "minutes": 40,
+   "covers": [
+    "SauyeSauyen Kalma"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. give the female form of ten names of people and animals\n2. change describing words such as dogo and sabo for a feminine word\n3. tell with ne or ce whether a word is masculine or feminine\n4. correct sentences with the wrong form",
+   "materials": "Word cards with ten pairs, Figure 1 on the board, a long and a short stick.",
+   "previous_knowledge": "Pupils use ne and ce, ya and ta, and know the names of farm animals.",
+   "introduction": "Write \"malami\" on the board. Add nothing and say, \"This is a man who teaches.\" Then rub out the last letter and write \"a\": \"malama\". Ask, \"What happened? How many letters did I change?\" (One. Now it is a woman who teaches.) Say, \"In Hausa a small change at the end can change the person.\"",
+   "presentation": "Step 1: People. Write the pairs. Pupils underline what changes.\nmalami, malama (teacher)\nɗalibi, ɗaliba (pupil, student)\nSome pairs are quite different words, and we learn them by heart:\nyaro, yarinya (boy, girl)\nuba, uwa (father, mother)\nsarki, sarauniya (king, queen)\n\nStep 2: Animals. Draw Figure 1 on the board. Read and repeat:\nzakara, kaza (cock, hen)\nrago, tunkiya (ram, ewe)\nbunsuru, akuya (he-goat, she-goat)\nsa, saniya (bull, cow)\ndoki, goɗiya (horse, mare)\nSay one; the class answers with its partner and with ne or ce: \"Zakara ne.\" \"Kaza ce.\"\n\nStep 3: Things are he or she too. In Hausa every single thing is masculine or feminine. Ask \"ne ko ce?\" (ne or ce?) for each:\nlittafi ne, kwando ne, gida ne; kujera ce, jaka ce, mota ce\nMany words that end in a are feminine, but not all: gida and ruwa take ne. So we learn the word together with ne or ce.\n\nStep 4: The describing word follows. Show the sticks and read:\ndogo, doguwa (long, tall); gajere, gajeriya (short); sabo, sabuwa (new); ƙarami, ƙarama (small)\nWhen the describing word stands before the name, it gets n for masculine and r for feminine:\ndogon yaro, doguwar yarinya (a tall boy, a tall girl)\nsabon littafi, sabuwar jaka (a new book, a new bag)\nƙaramin gida, ƙaramar mota (a small house, a small car)\nPupils describe five things in the room.\n\nStep 5: Find your partner. Give out the cards of the pairs. Pupils walk quietly and find their partner, stand together and say, \"Ni rago ne. Ita tunkiya ce.\" (I am a ram. She is a ewe.) Then write wrong sentences for all to correct: \"Wannan sabon jaka ce.\" (Wannan sabuwar jaka ce.) \"Binta dogo ce.\" (Binta doguwa ce.)\n\nBoard summary:\nNamiji (male), mace (female)\nmalami, malama (teacher); ɗalibi, ɗaliba (pupil)\nyaro, yarinya (boy, girl); sarki, sarauniya (king, queen)\nzakara, kaza (cock, hen); rago, tunkiya (ram, ewe)\nbunsuru, akuya (he-goat, she-goat); sa, saniya (bull, cow); doki, goɗiya (horse, mare)\ndogo, doguwa (long, tall); gajere, gajeriya (short)\nsabo, sabuwa (new); ƙarami, ƙarama (small)\ndogon yaro (a tall boy), doguwar yarinya (a tall girl)\nsabon littafi (a new book), sabuwar jaka (a new bag)\nne: littafi, kwando, gida, ruwa\nce: kujera, jaka, mota\nZakara ne. Kaza ce.",
+   "evaluation": "1. What is the female of \"ɗalibi\"?\n2. What is the male of \"saniya\"?\n3. What does \"sarauniya\" mean?\n4. Ne or ce: kujera, littafi, akuya?\n5. Fill in: ____ jaka (a new bag). (sabon, sabuwar)\n6. Correct: \"Yarinya dogo ce.\"\nAnswers:\n1. ɗaliba\n2. sa\n3. Queen\n4. kujera ce, littafi ne, akuya ce\n5. sabuwar jaka\n6. Yarinya doguwa ce.",
+   "conclusion": "Say a word. Boys and girls together stand up when it takes ne and sit down when it takes ce: gida, mota, zakara, uwa, ruwa, goɗiya.",
+   "assignment": "1. Write the partner: (a) rago (b) uwa (c) malami (d) goɗiya.\n2. Write with the right describing word: (a) a new book (b) a tall girl (c) a small car.\n3. Look round your home and write three things with ne and three with ce.\nAnswers:\n1. (a) tunkiya (b) uba (c) malama (d) doki\n2. (a) sabon littafi (b) doguwar yarinya (c) ƙaramar mota",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Dabbobi: namiji da mace (animals: male and female)",
+     "alt": "Five rows. Left the male name, in the middle a picture of the animal, right the female name: zakara and kaza, rago and tunkiya, bunsuru and akuya, sa and saniya, doki and goɗiya."
+    }
+   ]
+  },
+  {
+   "id": "p5-hausa-1-05",
+   "term": 1,
+   "week": 5,
+   "topic": "Auna Fahimta: Hular Musa da Iska",
+   "subtopic": "Listening for understanding: Musa's cap and the wind",
+   "minutes": 40,
+   "covers": [
+    "Auna Fahimta"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. listen to a story of ten sentences without seeing the text\n2. guess what comes next and give a reason\n3. put the events in order\n4. answer six questions about the story",
+   "materials": "The story for the teacher only, a cap, a long stick, six strips with the events.",
+   "previous_knowledge": "Pupils have listened to short stories and know wa, me, ina and me ya sa.",
+   "introduction": "Put the cap on your head, blow loudly and let the cap fly to the floor. Ask, \"What took my cap?\" (Iska, the wind.) \"Has the wind ever taken something from you?\" Let two pupils tell. Say, \"Close your books. Today your ears do the work.\"",
+   "presentation": "Step 1: Words before the story. Say and act:\niska (wind), ta taso (it rose), reshe (branch), sheƙa (nest), sanda (stick), ya sauko da ita (he brought it down), mai gadi (watchman)\n\nStep 2: First listening. Read slowly up to the sentence of Hauwa. Then stop and ask, \"Me zai faru yanzu?\" (What will happen now?) Take three guesses with reasons. Then read to the end.\n\"Yara suna wasa a filin makaranta. (The children are playing on the school field.)\nSai iska mai ƙarfi ta taso. (Then a strong wind rises.)\nIska ta ɗauki hular Musa! (The wind takes Musa's cap!)\nHular ta tsaya a kan reshe, kusa da sheƙar tsuntsu. (The cap stops on a branch, near the nest of a bird.)\nMusa ya ce, 'Zan hau bishiyar.' (Musa says, 'I will climb the tree.')\nHauwa ta ce, 'A'a! Reshen ba shi da ƙarfi.' (Hauwa says, 'No! The branch is not strong.')\nMai gadi ya zo da doguwar sanda. (The watchman comes with a long stick.)\nYa sauko da hular a hankali. (He brings the cap down gently.)\nSheƙar ba ta faɗi ba. (The nest did not fall.)\nMusa ya ce, 'Na gode, Baba! Na gode, Hauwa!'\" (Musa says, 'Thank you, Father! Thank you, Hauwa!')\n\nStep 3: Second listening. Before you read again, give each side of the class a task. One side listens for people, the other side for places. Then collect: Musa, Hauwa, mai gadi, yara; filin makaranta, bishiya, reshe.\n\nStep 4: Put it in order. Six pupils hold the strips and stand in the wrong order. The class moves them:\n1 Yara suna wasa. 2 Iska ta ɗauki hula. 3 Hula ta tsaya a kan reshe. 4 Hauwa ta ce, \"A'a!\" 5 Mai gadi ya zo da sanda. 6 Musa ya ce, \"Na gode.\"\n\nStep 5: Think further. Ask and let pupils answer in Hausa or English: Me ya sa Hauwa ta ce a'a? (Domin reshen ba shi da ƙarfi.) Why did the watchman work gently? (Because of the nest.) Who was the wisest in the story? There may be more than one good answer; the reason counts. Say that nobody climbs a tree or a roof for a lost thing. We call an adult.\n\nBoard summary:\nHular Musa da Iska (Musa's cap and the wind)\niska (wind), reshe (branch), sheƙa (nest), sanda (stick), mai gadi (watchman)\n1. Yara suna wasa. (The children are playing.)\n2. Iska ta ɗauki hular Musa. (The wind took Musa's cap.)\n3. Hular ta tsaya a kan reshe. (The cap stopped on a branch.)\n4. Hauwa ta ce, \"A'a! Reshen ba shi da ƙarfi.\" (The branch is not strong.)\n5. Mai gadi ya zo da doguwar sanda. (The watchman came with a long stick.)\n6. Musa ya ce, \"Na gode!\" (Thank you!)\nHow to listen: look at the speaker, think of who, where and why, wait for the end.",
+   "evaluation": "1. Ina yara suke wasa? (Where are the children playing?)\n2. Me iska ta ɗauka? (What did the wind take?)\n3. What was near the cap on the branch?\n4. Me ya sa Hauwa ta ce, \"A'a\"?\n5. Who brought the cap down, and with what?\n6. What do we do when a thing hangs in a tree?\nAnswers:\n1. A filin makaranta (on the school field)\n2. Hular Musa (Musa's cap)\n3. The nest of a bird (sheƙar tsuntsu)\n4. Domin reshen ba shi da ƙarfi. (Because the branch is not strong.)\n5. The watchman, with a long stick\n6. We do not climb; we call an adult.",
+   "conclusion": "Three pupils act the story while the class blows like the wind. At the end all say the last sentence of Musa together.",
+   "assignment": "1. Tell the story at home and ask one question about it.\n2. Draw the tree with branch, nest and cap, and write the three Hausa names beside them.\n3. Finish in your own way with one or two sentences: \"Washegari iska ta sake tasowa. Sai ...\" (The next day the wind rose again. Then ...)\nAnswers:\n3. Example: Sai Musa ya riƙe hularsa da hannu biyu. (Then Musa held his cap with two hands.)",
+   "care": "Read this first: Make clear before the story that children never climb a tree or a roof for a lost thing. Act the wind and the climbing on the floor only, and use the long stick yourself."
+  },
+  {
+   "id": "p5-hausa-1-06",
+   "term": 1,
+   "week": 6,
+   "topic": "Sunayen Hausawa",
+   "subtopic": "Hausa names: the day, twins and other reasons",
+   "minutes": 40,
+   "covers": [
+    "Sunayen Hausawa"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. tell why a name is important\n2. match names with the days of the week\n3. explain the names of twins and of the child after twins\n4. ask politely for a name and its meaning",
+   "materials": "Figure 1 on the board, cards with the seven days and with names, a sheet for each pupil to make a name plate.",
+   "previous_knowledge": "Pupils know the days of the week in Hausa and can ask \"Yaya sunanka?\" and \"Yaya sunanki?\"",
+   "introduction": "Walk through the class and call three pupils by a wrong name on purpose. Wait for the protest. Then say, \"I am sorry. Your name belongs to you.\" Ask, \"How do you feel when somebody forgets your name?\" Say, \"Every name has a story. Today we look at the stories behind some Hausa names.\"",
+   "presentation": "Step 1: Where names come from. Explain that many Hausa families are Muslims and give names such as Musa, Aisha, Yusuf or Maryam. Hausa Christians choose names such as Yakubu, Bitrus or Rut. Beside this there are old Hausa names that tell when or how a child was born. These are often used at home. Write: \"Kowane suna yana da ma'ana.\" (Every name has a meaning.)\n\nStep 2: Names of the days. Draw Figure 1 on the board. Read each line together. Show the small word Ɗan (son of) in the names of boys.\n\"Lami an haife ta ranar Alhamis.\" (Lami was born on a Thursday.)\n\"Ɗanladi an haife shi ranar Lahadi.\" (Ɗanladi was born on a Sunday.)\nPupils make sentences for Jummai and Ɗanjuma. In papers the name is often written with a simple D: Danladi, Danjuma.\n\nStep 3: Twins and more. Write and explain:\nHassan da Hussaini: twin boys (tagwaye). Two girls are Hassana da Hussaina.\nGambo: the child born after twins.\nAzumi: a child born in the month of fasting.\nSallau: a boy born at the time of Sallah.\nAsk, \"Ga Gambo. Su wa aka haifa kafin shi?\" (Here is Gambo. Who was born before him?) Tagwaye.\n\nStep 4: Ask with respect. Practise in pairs:\n\"Don Allah, yaya sunanka?\" (Please, what is your name? to a boy)\n\"Sunana Ɗanjuma.\" (My name is Ɗanjuma.)\n\"Mene ne ma'anar sunanka?\" (What is the meaning of your name?)\n\"An haife ni ranar Juma'a.\" (I was born on a Friday.)\nTo a girl: sunanki. Pupils of other peoples tell the meaning of their names in the same way, for example a Yoruba, Igbo, Tiv or Fulfulde name.\n\nStep 5: My name plate. Every pupil writes on a sheet \"Sunana ...\" and one more line that is true, for example \"Kakata ce ta ba ni suna.\" (My grandmother gave me the name.) Remind them that an old day name tells of the day, but not every Ladi today was born on a Sunday: some got the name from a grandmother.\n\nBoard summary:\nSunayen Hausawa (Hausa names)\nKowane suna yana da ma'ana. (Every name has a meaning.)\nLitinin: Tani; Talata: Talatu; Laraba: Laraba, Balarabe\nAlhamis: Lami; Juma'a: Jummai, Ɗanjuma\nAsabar: Asabe; Lahadi: Ladi, Ɗanladi\ntagwaye (twins): Hassan da Hussaini, Hassana da Hussaina\nGambo: born after twins\nAzumi: born in the month of fasting\nYaya sunanka? Yaya sunanki? (What is your name?)\nMene ne ma'anar sunanka? (What is the meaning of your name?)\nAn haife ni ranar Juma'a. (I was born on a Friday.)\nWe never laugh at a name.",
+   "evaluation": "1. On which day was a girl called Lami born?\n2. Which name fits a boy born on a Friday?\n3. What are \"tagwaye\"?\n4. Who is called Gambo?\n5. Ask a girl in Hausa for her name.\n6. What does \"Kowane suna yana da ma'ana\" mean?\nAnswers:\n1. On a Thursday (Alhamis)\n2. Ɗanjuma\n3. Twins\n4. The child born after twins\n5. Yaya sunanki?\n6. Every name has a meaning.",
+   "conclusion": "Call the days of the week. Pupils who hold a name card for this day stand up and introduce themselves: \"Sunana Ladi. Ranar Lahadi.\" Then hang the name plates on the wall.",
+   "assignment": "1. Ask at home who chose your name and why. Write two sentences.\n2. Write the day: Ladi, Talatu, Asabe, Ɗanjuma.\n3. Complete: Hassan da ____. Hassana da ____.\nAnswers:\n2. Lahadi, Talata, Asabar, Juma'a\n3. Hussaini; Hussaina",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Sunayen ranaku (names from the days of the week)",
+     "alt": "A table with seven days and names. Monday Tani, Tanimu; Tuesday Talatu; Wednesday Laraba, Balarabe; Thursday Lami, Ɗanlami; Friday Jummai, Ɗanjuma; Saturday Asabe; Sunday Ladi, Ɗanladi."
+    }
+   ],
+   "care": "Read this first: Names are tied to faith, family and sometimes to a loss. Let pupils tell about their name only if they like. Stop all jokes about names at once, and give names from every people of your class the same respect."
+  },
+  {
+   "id": "p5-hausa-1-07",
+   "term": 1,
+   "week": 7,
+   "topic": "Ƙa'idojin Rubutu: Motsin Rai da Zance",
+   "subtopic": "Rules of writing: exclamation mark and speech marks",
+   "minutes": 40,
+   "covers": [
+    "Ci Gaba Da Кa’idojin Rubutu"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. use the exclamation mark after a cry or a strong feeling\n2. put speech marks round the words that a person says\n3. put the comma and the capital letter in the right place before speech\n4. read speech aloud with a living voice",
+   "materials": "Figure 1 on the board, large signs ! and \" \" on paper, coloured chalk.",
+   "previous_knowledge": "Pupils know the capital letter, the full stop, the question mark and the comma.",
+   "introduction": "Read in a flat, sleepy voice, \"Kai ruwa ya sauka mun tsira.\" Pupils will find it strange. Read again with joy: \"Kai! Ruwa ya sauka!\" (Wow! The rain has come!) Ask, \"What was missing on my paper, so that I read so badly?\" (The sign that shows feeling.)",
+   "presentation": "Step 1: The sign of feeling. Write \"Alamar motsin rai (!)\" and say, \"The exclamation mark stands after a cry, joy, fear or a strong command.\" Read with feeling:\nKai! (Wow!)\nWayyo! (Ouch!)\nMun yi nasara! (We have won!)\nTsaya! (Stop!)\nPupils say each one, then give one of their own.\n\nStep 2: Not too many. Write \"Na sha ruwa!!! Na zauna!!!\" Ask, \"Is this so exciting?\" A quiet sentence gets a full stop. One sign is enough; three are noise. Rewrite: \"Na sha ruwa. Na zauna.\"\n\nStep 3: The words of a speaker. Write \"Alamar zance (\" \")\". Draw Figure 1 on the board. Explain with the four numbers:\n1 First the person and \"ya ce\" or \"ta ce\" (he said, she said), then a comma.\n2 Speech marks open before the first word.\n3 The speech begins with a capital letter.\n4 The full stop, question mark or exclamation mark comes, then the speech marks close.\nBinta ta ce, \"Ina son waina.\" (Binta said, \"I like rice cakes.\")\nAudu ya ce, \"Ku zo!\" (Audu said, \"Come!\")\n\nStep 4: Living speech. Three pupils come to the front. One is the storyteller and says only \"Musa ya ce\" and \"Ladi ta ce\". The two others say the words inside the marks. The class shows open hands like speech marks at the beginning and end of each speech.\nMusa ya ce, \"Ina hulata?\" (Where is my cap?)\nLadi ta ce, \"Ga ta nan!\" (Here it is!)\n\nStep 5: Put the signs in. Write without signs; pupils copy and complete:\nMama ta ce ku wanke hannu (Mama ta ce, \"Ku wanke hannu.\")\nSani ya ce ina littafina (Sani ya ce, \"Ina littafina?\")\nYara sun ce mun gama (Yara sun ce, \"Mun gama!\")\nNeighbours check four points: comma, open, capital letter, sign and close.\n\nBoard summary:\nAlamar motsin rai (!): after a cry or strong feeling\nKai! Wayyo! Mun yi nasara! (We have won!)\nOne sign is enough.\nAlamar zance (\" \"): round the words that a person says\n1. ya ce, ta ce, sun ce and a comma\n2. Open the marks.\n3. Begin with a capital letter.\n4. Write the sign, then close the marks.\nBinta ta ce, \"Ina son waina.\" (Binta said, \"I like rice cakes.\")\nMusa ya ce, \"Ina hulata?\" (Musa said, \"Where is my cap?\")\nAudu ya ce, \"Ku zo!\" (Audu said, \"Come!\")",
+   "evaluation": "1. What is the name of the sign (!) in Hausa?\n2. When do we write an exclamation mark?\n3. What do speech marks show?\n4. Which sign comes directly after \"ta ce\"?\n5. Write with all signs: Ladi ta ce ina kwando (She asks where the basket is.)\n6. Write with all signs: Baba ya ce sannunku yara (He calls it with joy.)\nAnswers:\n1. Alamar motsin rai\n2. After a cry, a strong feeling or a strong command\n3. The words that a person really says\n4. A comma\n5. Ladi ta ce, \"Ina kwando?\"\n6. Baba ya ce, \"Sannunku, yara!\"",
+   "conclusion": "Hold up one of the large signs. Pupils say something that fits: a cry for (!), words of a person for (\" \"). Finish with a joyful \"Mun gama!\"",
+   "assignment": "1. Write two sentences with (!) and two with (?).\n2. Write what your mother, father or guardian said this morning. Use \"ta ce\" or \"ya ce\" and speech marks.\n3. Put in the signs: Kande ta ce na gaji Malam ya ce ki zauna\nAnswers:\n3. Kande ta ce, \"Na gaji.\" Malam ya ce, \"Ki zauna.\"",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Alamar zance (speech marks)",
+     "alt": "The sentence Audu ya ce, \"Ku zo!\" with four numbers: 1 the person, ya ce and a comma; 2 open the marks; 3 a capital letter; 4 the sign and then close the marks."
+    }
+   ]
+  },
+  {
+   "id": "p5-hausa-1-08",
+   "term": 1,
+   "week": 8,
+   "topic": "Gajeren Labari: Kunkuru Mai Fitila",
+   "subtopic": "A short story: the tortoise with the lamp",
+   "minutes": 40,
+   "covers": [
+    "Gajerun Labarai"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. read a short story of about twelve sentences\n2. name the characters, the place and the problem of a story\n3. tell the story again with the help of five questions\n4. say what the story teaches",
+   "materials": "The story on the board or on cardboard, a torch or a small lamp that is not lit, Figure 1 on the board.",
+   "previous_knowledge": "Pupils can read passages with speech marks and tell what happened in order.",
+   "introduction": "Switch on the torch (or hold up the lamp) and move with tiny, slow steps through the class. Ask, \"Who walks like this? Why does he carry a light?\" Collect ideas. Say that this is a new story, made for this lesson, and that they will soon see whether they were right.",
+   "presentation": "Step 1: Words. Say, act and write:\nkunkuru (tortoise), zomo (hare), fitila (lamp), duhu (darkness), daji (bush, forest), a hankali (slowly), sun ɓace (they are lost)\n\nStep 2: Read the story. Read it once with voices, then sentence by sentence with the class.\n\"Kunkuru yana tafiya a hankali. (Tortoise walks slowly.)\nKullum yana ɗauke da fitila. (He always carries a lamp.)\nZomo ya yi dariya. (Hare laughed.)\nYa ce, 'Rana tana haske! Me za ka yi da fitila?' (He said, 'The sun is shining! What will you do with a lamp?')\nKunkuru ya ce, 'Dare zai zo.' (Tortoise said, 'Night will come.')\nWata rana dabbobi sun tafi daji. (One day the animals went into the bush.)\nSai dare ya yi. Duhu ya rufe hanya. (Then night fell. Darkness covered the way.)\nZomo ya yi gudu, ya buga kansa a bishiya. (Hare ran and hit his head on a tree.)\nYa ce, 'Wayyo! Mun ɓace!' (He said, 'Ouch! We are lost!')\nKunkuru ya kunna fitila. (Tortoise lit the lamp.)\nYa ce, 'Ku bi ni a hankali.' (He said, 'Follow me slowly.')\nDukansu sun isa gida lafiya.\" (They all reached home safely.)\n\nStep 3: The bones of a story. Draw Figure 1 on the board. Fill the five boxes with the class: Su wa? (Kunkuru, Zomo, dabbobi.) A ina? (A daji.) Mece ce matsalar? (Duhu: sun ɓace.) Me ya taimaka? (Fitilar Kunkuru.) Yaya ya ƙare? (Sun isa gida lafiya.)\n\nStep 4: Tell it again. In groups of three pupils tell the story from the boxes, with books closed. One is Tortoise, one is Hare, one tells. They may use more words than the text.\n\nStep 5: What it teaches. Ask, \"What did Hare learn?\" Accept several answers, for example: do not laugh at slow people; prepare for the time that comes; the fast one is not always the first. Write: \"Mu shirya kafin dare ya zo.\" (Let us prepare before night comes.) Ask for an example from school life: pack the bag in the evening, learn before the examination.\n\nBoard summary:\nKunkuru Mai Fitila (the tortoise with the lamp)\nkunkuru (tortoise), zomo (hare), fitila (lamp), duhu (darkness), daji (bush)\nSu wa? (Who?) Kunkuru, Zomo, dabbobi (animals)\nA ina? (Where?) A daji. (In the bush.)\nMece ce matsalar? (What is the problem?) Sun ɓace a cikin duhu. (They are lost in the dark.)\nMe ya taimaka? (What helped?) Fitilar Kunkuru. (Tortoise's lamp.)\nYaya ya ƙare? (How did it end?) Sun isa gida lafiya. (They reached home safely.)\nDarasi (lesson): Mu shirya kafin dare ya zo. (Let us prepare before night comes.)",
+   "evaluation": "1. Me Kunkuru yake ɗauke da shi kullum? (What does Tortoise always carry?)\n2. Why did Hare laugh?\n3. Where did the animals go one day?\n4. What happened to Hare in the dark?\n5. How did the animals reach home?\n6. What does the story teach?\nAnswers:\n1. Fitila (a lamp)\n2. The sun was shining, and he saw no use for a lamp.\n3. Into the bush (daji)\n4. He ran and hit his head on a tree.\n5. They followed Tortoise and his lamp slowly.\n6. Example: Prepare in time; do not laugh at slow people.",
+   "conclusion": "Darken the room a little if possible. \"Tortoise\" leads a line of pupils with the torch round the desks, slowly, while all say, \"A hankali, a hankali!\"",
+   "assignment": "1. Read or tell the story to a smaller child.\n2. Put in order: (a) Kunkuru ya kunna fitila. (b) Zomo ya yi dariya. (c) Sun isa gida. (d) Duhu ya rufe hanya.\n3. Write two sentences that Hare says to Tortoise the next morning. Use speech marks.\nAnswers:\n2. b, d, a, c\n3. Example: Zomo ya ce, \"Ka yi haƙuri, abokina. Na gode da fitilarka.\" (Forgive me, my friend. Thank you for your lamp.)",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Kunkuru mai fitila da taswirar labari (the tortoise with the lamp and the map of the story)",
+     "alt": "Above: a tortoise with a shining lamp in the night. Below five boxes with answers: who, where, problem, what helped, end."
+    }
+   ]
+  },
+  {
+   "id": "p5-hausa-1-09",
+   "term": 1,
+   "week": 9,
+   "topic": "Sana'o'i: Tukwane, Saƙa, Rini da Fata",
+   "subtopic": "Crafts: pots, weaving, dyeing and leather",
+   "minutes": 40,
+   "covers": [
+    "Sana’o’i"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. name four crafts and the workers who do them\n2. say from what material each worker makes a product\n3. use the pattern \"Ana yin ... da ...\"\n4. tell how one craft needs another",
+   "materials": "Figure 1 on the board, a clay pot or a piece of one, thread and cloth, something of leather, a bowl with a little clay and water.",
+   "previous_knowledge": "Pupils know manomi, maƙeri, masunci, maɗinki, mahauci, wanzami and masassaƙi with their tools.",
+   "introduction": "Lay the pot, the cloth and the leather thing side by side. Say, \"Once these three things were something else. One was earth, one was a plant, one was an animal. Which was which?\" Pupils match. (Pot: earth; cotton cloth: a plant; leather: an animal.)",
+   "presentation": "Step 1: Four workers. Draw Figure 1 on the board. Read across each line: worker, material, product.\nmaginin tukwane (potter): yumɓu (clay), tukunya (pot)\nmasaƙi (weaver): zare (thread), yadi (cloth)\nmarini (dyer): baba (indigo dye), shuɗin yadi (blue cloth)\nbaduku (leather worker): fata (leather), jaka (bag)\nWomen make pots too in many places; such a potter is called maginiya.\n\nStep 2: What is made of what. Teach the pattern with \"ana\" (people do) and \"da\" (with):\nAna yin tukunya da yumɓu. (Pots are made of clay.)\nAna yin yadi da zare. (Cloth is made of thread.)\nAna yin jaka da fata. (Bags are made of leather.)\nAsk, \"Da me ake yin takalmi?\" (With what are shoes made?) Da fata.\n\nStep 3: From earth to pot. Tell and act the way of a pot in four movements:\n1 Yana kwaɓa yumɓu. (He mixes the clay.)\n2 Yana gina tukunya. (He builds the pot.)\n3 Yana busar da ita. (He dries it.)\n4 Yana gasa ta. (He bakes it hard in the fire.)\nAsk, \"What happens to a pot that is not baked, when it rains?\" (It becomes soft mud again.) If you have clay, two pupils form a small bowl with their thumbs. They wash their hands afterwards.\n\nStep 4: The chain. Say, \"No craft lives alone.\" Build a chain with eight pupils who hold hands: manomi (cotton), masaƙi (cloth), marini (blue cloth), maɗinki (gown), and for shoes and bags mahauci (skin), majemi (the tanner, who turns the skin into leather), baduku (bag). The last one is mai saya (the buyer). Take one out: what is missing now?\n\nStep 5: Guess my craft. A pupil acts and answers only with eh (yes) or a'a (no): \"Kana aiki da fata?\" (Do you work with leather?) \"Kana aiki da zare?\" The class finds the craft and calls its name.\n\nBoard summary:\nSana'o'i (crafts)\nmaginin tukwane (potter): yumɓu (clay), tukunya (pot)\nmasaƙi (weaver): zare (thread), yadi (cloth)\nmarini (dyer): baba (indigo dye), shuɗin yadi (blue cloth)\nbaduku (leather worker): fata (leather), jaka (bag)\nAna yin tukunya da yumɓu. (Pots are made of clay.)\nAna yin yadi da zare. (Cloth is made of thread.)\nAna yin takalmi da fata. (Shoes are made of leather.)\nYana kwaɓa yumɓu, yana gina tukunya, yana busar da ita, yana gasa ta. (He mixes the clay, builds the pot, dries it and bakes it in the fire.)\nWata sana'a tana taimakon wata. (One craft helps another.)",
+   "evaluation": "1. What does a \"masaƙi\" make?\n2. Da me ake yin tukunya?\n3. Who works with leather?\n4. What is the work of a \"marini\"?\n5. Why is a clay pot put into the fire?\n6. Which craft worker does the tailor need? Give a reason.\nAnswers:\n1. Cloth (yadi)\n2. Da yumɓu (with clay)\n3. The leather worker (baduku)\n4. He dyes cloth, for example blue with indigo.\n5. To make it hard, so that water does not make it soft\n6. The weaver, because the tailor needs cloth",
+   "conclusion": "Call a material: \"Yumɓu!\" The class calls the worker and a product: \"Maginin tukwane! Tukunya!\" Go through the four lines faster and faster.",
+   "assignment": "1. Look at home for one thing of clay, one of cloth and one of leather. Write their names.\n2. Fill in: Ana yin yadi da ____. Ana yin jaka da ____.\n3. Draw the way of a clay pot in four small pictures with a Hausa word under each.\nAnswers:\n2. zare; fata\n3. Words: kwaɓa, gina, busarwa, gasawa",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Sana'o'i huɗu (four crafts)",
+     "alt": "Four rows from worker to material to goods: potter, clay, pot; weaver, thread, cloth; dyer, a bowl of indigo dye, blue cloth; leather worker, a skin of leather, bag."
+    }
+   ]
+  },
+  {
+   "id": "p5-hausa-1-10",
+   "term": 1,
+   "week": 10,
+   "topic": "Gajeren Rubutaccen Wasan Kwaikwayo: Lambun Makaranta",
+   "subtopic": "A short written play: the school garden",
+   "minutes": 80,
+   "covers": [
+    "Gajeren Rubutaccen Wasan Кwaikwayo"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. read a written play in parts with the right voice and pause\n2. use the words in brackets and the signs ! and ? as help for acting\n3. answer questions about the people and the problem\n4. act the play in a group and add a line that fits",
+   "materials": "The play on the board or on cardboard, two dry plants in a tin, a watering can or bucket, a sheet of paper for the list.",
+   "previous_knowledge": "Pupils know that the person whose name stands before the colon speaks and that words in brackets are not read aloud. They have learnt the signs of writing.",
+   "introduction": "Put the tin with the dry plants on the table and look at it sadly. Ask, \"Who killed these plants?\" Then ask, \"Can a plant die though many people love it?\" Listen to the ideas. The play answers the question.",
+   "presentation": "Step 1: Place, people, words. Write and read:\nWuri (place): a lambun makaranta (in the school garden)\nMutane (people): MALAMA ESTHER, AISHA, BALA, CHIDI, RAKIYA\nshuka (plants), sun bushe (they have dried up), jerin aiki (list of work), layina ne (it is my turn)\n\nStep 2: Listen first. Read the play with different voices. Pupils follow with their eyes.\nAISHA: (Tana duba shuka) Kai! Tumatirinmu ya bushe! (She looks at the plants. Oh! Our tomatoes have dried up!)\nBALA: Chidi, ba ka ba shi ruwa ba! (Chidi, you did not water them!)\nCHIDI: Ni? Na zaci Rakiya ta ba shi. (Me? I thought Rakiya had watered them.)\nRAKIYA: Ni kuma na zaci Bala ne! (And I thought it was Bala!)\nAISHA: Ku daina faɗa! (Stop quarrelling!)\nMALAMA ESTHER: (Ta shigo) Me ya faru, yara? (She comes in. What has happened, children?)\nAISHA: Malama, kowa ya zaci wani ne zai yi aikin. (Teacher, everybody thought that another one would do the work.)\nMALAMA ESTHER: To. Wa zai yi gobe? (Well. Who will do it tomorrow?)\nDUKA: (Sun yi shiru) (All. They are silent.)\nRAKIYA: Na gane! Mu rubuta jerin aiki! (I have got it! Let us write a list of work!)\nBALA: Litinin, ni. (Monday, me.)\nCHIDI: Talata, ni. (Tuesday, me.)\nRAKIYA: Laraba, ni. (Wednesday, me.)\nAISHA: Alhamis, ni. Juma'a, mu duka! (Thursday, me. Friday, all of us!)\nMALAMA ESTHER: Madalla! Ga ruwa. Wa zai fara? (Well done! Here is water. Who will begin?)\nBALA: (Yana murmushi) Yau Litinin ne. Layina ne! (He smiles. Today is Monday. It is my turn!)\n\nStep 3: Read in parts. The class reads after you. Then five pupils read and the rest are DUKA. Ask: Me ya bushe? (Tumatir.) Who is guilty? (Nobody alone; everybody waited for another.) What is the way out? (Jerin aiki.) Which sign tells us that Aisha cries out? (The exclamation mark.)\nEnd of the first period.\n\nStep 4: Prepare. Groups of five or six share the parts. The sixth pupil is the helper who whispers forgotten words. Write three questions on the board: Where do I stand? What do my hands do? How do I feel in this line? Give ten to fifteen minutes and visit every group.\n\nStep 5: Act and add. Two or three groups act. Each group adds one new line at the end, for example a sentence of the tomato plant: \"Na gode, yara!\" (Thank you, children!) The listeners first say what was good, then give one piece of advice.\n\nStep 6: From the stage to our class. Ask, \"Which work in our class does nobody do because everybody waits?\" Write a real list with the class for one week: day, name, work (for example goge allo, clean the board; share aji, sweep the class). Hang it on the wall and keep to it. Boys and girls take the same kinds of work.\n\nBoard summary:\nWasan kwaikwayo: Lambun Makaranta (the school garden)\nMutane (people): Malama Esther, Aisha, Bala, Chidi, Rakiya\nMatsala (problem): Tumatir ya bushe. Kowa ya zaci wani ne zai yi aikin. (The tomatoes dried up. Everybody thought that another one would do the work.)\nMafita (way out): jerin aiki (a list of work)\nLitinin, Bala; Talata, Chidi; Laraba, Rakiya; Alhamis, Aisha; Juma'a, duka (all)\nKu daina faɗa! (Stop quarrelling!)\nMu rubuta jerin aiki! (Let us write a list of work!)\nLayina ne. (It is my turn.)\nDarasi (lesson): Aikin kowa yana buƙatar suna da rana. (Work that belongs to all needs a name and a day.)",
+   "evaluation": "1. Where does the play take place?\n2. Me ya bushe? (What has dried up?)\n3. Why had nobody watered the plants?\n4. Who has the idea of the list?\n5. What does \"Layina ne\" mean?\n6. On which day do all water together?\n7. What do the words in brackets tell the actor?\nAnswers:\n1. In the school garden (a lambun makaranta)\n2. Tumatir (the tomatoes)\n3. Everybody thought that another one would do it.\n4. Rakiya\n5. It is my turn.\n6. On Friday (Juma'a)\n7. What to do or how to feel; they are not read aloud.",
+   "conclusion": "Water the plants in the tin together, or plant a new seed. Read the last words of Bala in chorus: \"Layina ne!\"",
+   "assignment": "1. Read the play at home with somebody and explain the problem.\n2. Write a list of work for your home for three days, with names and Hausa words for the work.\n3. Write two more lines for the play: Bala and Chidi speak on the next day.\nAnswers:\n3. Example: BALA: Chidi, yau layinka ne. (Chidi, today is your turn.) CHIDI: Na sani. Ga ruwa! (I know. Here is water!)"
+  },
+  {
+   "id": "p5-hausa-2-01",
+   "term": 2,
+   "week": 1,
+   "topic": "Ƙidaya: 5,000 zuwa 10,000, Kuɗi da Shekara",
+   "subtopic": "Counting from 5,000 to 10,000, money and the year",
+   "minutes": 40,
+   "covers": [
+    "Кidaya"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. read and write numbers up to dubu goma in Hausa\n2. say a sum of money in naira\n3. work out a simple total and the change\n4. read a year in Hausa",
+   "materials": "Paper money made by the class (1,000, 500, 200 and 100 naira), an old calendar, Figure 1 on the board.",
+   "previous_knowledge": "Pupils can read numbers up to 5,000 and know that a zero is not read. They have bought and sold with paper money up to 1,000 naira.",
+   "introduction": "Write 5,000 at the bottom of the board and 10,000 at the top. Draw a ladder with four steps between them. A pupil \"climbs\" with a finger while the class counts the thousands: dubu biyar, dubu shida, dubu bakwai, dubu takwas, dubu tara, dubu goma. Ask, \"Who has an idea what costs about so much in the market?\" Listen to a few answers.",
+   "presentation": "Step 1: Up to ten thousand. Write and say:\n6,000 dubu shida\n7,000 dubu bakwai\n8,000 dubu takwas\n9,000 dubu tara\n10,000 dubu goma\nThen mixed numbers: 6,340: dubu shida da ɗari uku da arba'in. 8,075: dubu takwas da saba'in da biyar. 9,999: dubu tara da ɗari tara da casa'in da tara. What comes after 9,999? (dubu goma.)\n\nStep 2: Money. The word naira stands before the number. Draw Figure 1 on the board and read the price list of the class shop:\njaka (bag): naira dubu huɗu da ɗari biyar\ntakalmi (shoes): naira dubu shida\nhula (cap): naira dubu biyu da ɗari biyar\nExplain that these are prices of our game; in the market they change.\n\nStep 3: Buying. Work out with every line on the board.\nExample 1: Binta buys a bag and a cap. 4,500 + 2,500 = 7,000. \"Naira dubu bakwai ne.\"\nExample 2: Musa buys the shoes and gives 10,000 naira. 10,000 − 6,000 = 4,000. \"Ga canjinka: naira dubu huɗu.\" (Here is your change.)\nExample 3: What do all three things cost? 4,500 + 6,000 + 2,500 = 13,000. This is more than 10,000. Is a buyer with 10,000 naira able to pay? (No.) Which thing must he leave? (The bag or the shoes. Without the cap it is still 4,500 + 6,000 = 10,500.)\nThen pupils play buyer and seller with the paper money.\n\nStep 4: The year. Show the calendar. We read the year as a number after \"shekarar\" (the year of). Write:\n1960: shekarar dubu da ɗari tara da sittin. In this year Nigeria became independent.\n2026: shekarar dubu biyu da ashirin da shida\nWrite the present year and read it together. Then pupils say their year of birth: \"An haife ni a shekarar ...\" (I was born in the year ...). Whoever does not know it may take the year in which the class began Primary 1.\n\nStep 5: Quick check. Say five numbers; pupils write the figures: dubu biyar da ɗari shida (5,600), dubu bakwai da goma sha biyar (7,015), dubu takwas da ɗari biyu da takwas (8,208), dubu tara da ɗari huɗu da hamsin (9,450), dubu goma (10,000).\n\nBoard summary:\n6,000 dubu shida, 7,000 dubu bakwai, 8,000 dubu takwas, 9,000 dubu tara, 10,000 dubu goma\n6,340: dubu shida da ɗari uku da arba'in\n8,075: dubu takwas da saba'in da biyar\nnaira dubu huɗu da ɗari biyar (4,500 naira)\n4,500 + 2,500 = 7,000: naira dubu bakwai\nCanji (change): 10,000 − 6,000 = 4,000: naira dubu huɗu\nShekara (year):\n1960: shekarar dubu da ɗari tara da sittin\n2026: shekarar dubu biyu da ashirin da shida\nAn haife ni a shekarar ... (I was born in the year ...)",
+   "evaluation": "1. Read in Hausa: 9,000.\n2. Read in Hausa: 7,350.\n3. Write in figures: dubu takwas da goma sha biyu.\n4. A cap costs 2,500 naira. What do two caps cost? Say it in Hausa.\n5. You give 10,000 naira for a bag of 4,500 naira. How much change do you get?\n6. Read the year 1999 in Hausa.\nAnswers:\n1. dubu tara\n2. dubu bakwai da ɗari uku da hamsin\n3. 8,012\n4. 5,000 naira: naira dubu biyar\n5. 5,500 naira: naira dubu biyar da ɗari biyar\n6. dubu da ɗari tara da casa'in da tara",
+   "conclusion": "Count down like before a race: dubu goma, dubu tara, dubu takwas, dubu bakwai, dubu shida, dubu biyar ... and end with a clap.",
+   "assignment": "1. Write in Hausa words: (a) 5,100 (b) 6,066 (c) 9,840.\n2. Work out and say in Hausa: (a) 3,000 + 4,200 (b) 9,000 − 1,500.\n3. Ask an adult about an important year of the family. Write the year in figures and in Hausa.\nAnswers:\n1. (a) dubu biyar da ɗari (b) dubu shida da sittin da shida (c) dubu tara da ɗari takwas da arba'in\n2. (a) 7,200: dubu bakwai da ɗari biyu (b) 7,500: dubu bakwai da ɗari biyar",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Shagon aji (the class shop)",
+     "alt": "Three lines with a picture and a price tag: a bag 4,500 naira, shoes 6,000 naira, a cap 2,500 naira."
+    }
+   ]
+  },
+  {
+   "id": "p5-hausa-2-02",
+   "term": 2,
+   "week": 2,
+   "topic": "Rubutun Hannu Mai Kyau",
+   "subtopic": "Good handwriting: line, space, size and hook",
+   "minutes": 40,
+   "covers": [
+    "Ci Gaba Da Rubutu Hannu"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. sit and hold the pen in a way that does not tire\n2. write tall, short and long-tailed letters at their right place on the line\n3. leave equal spaces between words\n4. copy four Hausa sentences neatly with all hooks",
+   "materials": "Lined paper or exercise books, sharp pencils, a ruler, Figure 1 on the board, coloured chalk.",
+   "previous_knowledge": "Pupils can write all letters of the Hausa alphabet, also ɓ, ɗ, ƙ and 'y.",
+   "introduction": "Write the same sentence twice on the board: once with letters that dance above and below the line, once neatly. Ask, \"Which one would you like to read when you are tired?\" Say, \"Good handwriting is a kindness to the reader.\"",
+   "presentation": "Step 1: Sit well. Say and do: feet on the floor, back straight, the free hand holds the paper, light from the front or from the side of the free hand. The pencil lies between thumb and first finger and rests on the middle finger. Shake the hand: \"Hannu ya huta!\" (The hand has rested!) Left-handed pupils turn the paper a little to the right. Nobody is forced to change the hand.\n\nStep 2: Letters have a house. Draw Figure 1 on the board: the main line in thick chalk, a broken line in the middle, a thin line above and below.\nSmall letters live between the main line and the middle line: a, e, i, m, n, o, r, s, u, w, z, c\nTall letters touch the top line: b, ɓ, d, ɗ, h, k, ƙ, l, f, t\nLetters with a tail go below: g, j, y\nCapital letters are as tall as the tall letters.\n\nStep 3: The hook. Show with coloured chalk that the hook belongs to the letter and is not a mark that we add far away. Pupils write one line of each: ɓ ɓ ɓ, ɗ ɗ ɗ, ƙ ƙ ƙ. Then words: ɓera, ɗaki, ƙofa, 'ya'ya.\n\nStep 4: Space. One small letter o fits between two words. Write \"Inasonwaina\" and ask what is wrong. Pupils write it well: \"Ina son waina.\" Do not put the sign so far away that it looks lost: the full stop stays close to the last word.\n\nStep 5: Copy with care. Pupils copy slowly:\nƊanladi yana goge ƙofar ɗaki. (Ɗanladi is cleaning the door of the room.)\nƘaramar ƙwarya tana kan tebur. (A small calabash is on the table.)\nƁera ya gudu! (The mouse has run away!)\nHannu mai kyau, rubutu mai kyau. (A good hand, good writing.)\nWalk round, praise one letter in every book and mark one letter that needs practice. Then neighbours use four questions: On the line? Same size? Spaces? Hooks?\n\nBoard summary:\nRubutun hannu mai kyau (good handwriting)\n1. Zauna da kyau. (Sit well.)\n2. Riƙe fensir a hankali. (Hold the pencil lightly.)\n3. Rubuta a kan layi. (Write on the line.)\n4. Bar fili tsakanin kalmomi. (Leave a space between words.)\n5. Kada ka manta da ƙugiya. (Do not forget the hook.)\nSmall: a e i o u m n r s w z c\nTall: b ɓ d ɗ h k ƙ l f t\nWith a tail: g j y\nƊanladi yana goge ƙofar ɗaki.\nƘaramar ƙwarya tana kan tebur.\nƁera ya gudu!",
+   "evaluation": "1. Name two letters with a tail below the line.\n2. Name three tall letters.\n3. How large is the space between two words?\n4. What does \"Rubuta a kan layi\" mean?\n5. Write neatly: Ƙofar ɗakinsu sabuwa ce. (The door of their room is new.)\n6. What is wrong: \"Danladi yana goge kofar daki\"?\nAnswers:\n1. Any two of g, j, y\n2. Any three of b, ɓ, d, ɗ, h, k, ƙ, l, f, t\n3. About as wide as a small o\n4. Write on the line.\n5. Check line, size, spaces and the two hooked letters Ƙ and ɗ; \"sabuwa ce\" stands apart.\n6. The hooks are missing: Ɗanladi yana goge ƙofar ɗaki.",
+   "conclusion": "Pupils open their books at the page and walk round quietly as in a museum. Each finds one line that is a pleasure to read and tells the writer.",
+   "assignment": "1. Write the alphabet of hooked letters and 'y, three lines each.\n2. Copy neatly five Hausa sentences from an earlier lesson.\n3. Write your full name, your school and your town in your best handwriting for the cover of your book.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Haruffa a kan layi (letters on the line)",
+     "alt": "Above: a, e, o reach the middle line; b, ɗ, ƙ reach the top line; g, j, y go below the main line. Below the words Ƙofar ɗaki stand on the lines."
+    }
+   ]
+  },
+  {
+   "id": "p5-hausa-2-03",
+   "term": 2,
+   "week": 3,
+   "topic": "Adon Magana: Kwatance da \"Kamar\"",
+   "subtopic": "Beautiful speech: comparing with \"like\"",
+   "minutes": 40,
+   "covers": [
+    "Adon Magana"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. explain what adon magana does to a sentence\n2. compare two things with \"kamar\"\n3. choose a comparison that fits\n4. write three comparisons of their own",
+   "materials": "A stone, a leaf, a piece of charcoal, a feather or a small piece of cotton, Figure 1 on the board.",
+   "previous_knowledge": "Pupils know colours, animals and describing words. They have heard \"Fari kamar madara\" in a lower class.",
+   "introduction": "Say, \"Audu yana gudu.\" (Audu runs.) Then say, \"Audu yana gudu kamar iska!\" (Audu runs like the wind!) Ask, \"In which sentence can you see him?\" Say, \"One small word painted a picture. Today we paint with words.\"",
+   "presentation": "Step 1: What it is. Write: \"Adon magana yana sa magana ta yi kyau.\" (Beautiful speech makes what we say pretty and strong.) Proverbs are one kind. Another kind is comparing: kwatance. We say that one thing is like another, with kamar (like, as).\n\nStep 2: Touch and compare. Give round the charcoal, the leaf, the stone and the cotton. Pupils complete:\nBaƙi kamar gawayi (black as charcoal)\nKore kamar ciyawa (green as grass)\nNauyi kamar dutse (heavy as a stone)\nLaushi kamar auduga (soft as cotton)\nThey wash their hands after the charcoal.\n\nStep 3: Animals help. Draw Figure 1 on the board. Ask what each animal is known for, then say the sentence:\nYana da ƙarfi kamar giwa. (He is strong like an elephant.)\nTana gudu kamar barewa. (She runs like a gazelle.)\nYana tafiya kamar kunkuru. (He walks like a tortoise.)\nTana waƙa kamar tsuntsu. (She sings like a bird.)\n\nStep 4: Does it fit. Read comparisons. Pupils show thumbs up or down and give a reason.\n\"Yana gudu kamar dutse.\" (No: a stone does not run.)\n\"Ruwan yana da sanyi kamar ƙanƙara.\" (Yes: water as cold as ice.)\n\"Rigarta ja ce kamar ciyawa.\" (No: grass is green. Better: kamar tumatir.)\nSay that a comparison should make people glad or help them to see. We do not compare a person with an animal in order to hurt.\n\nStep 5: Paint with words. Pairs complete in their own way, then read aloud:\nRana tana da zafi kamar ... (The sun is hot like ...) for example wuta (fire)\nHannunsa yana da sanyi kamar ... (His hand is cold like ...)\nMamana tana da kirki kamar ... (My mother is kind like ...)\nChoose the three best pictures of the class and write them on the board with the names of the \"painters\".\n\nBoard summary:\nAdon magana (beautiful speech)\nkwatance (comparing) with kamar (like, as)\nBaƙi kamar gawayi (black as charcoal)\nKore kamar ciyawa (green as grass)\nNauyi kamar dutse (heavy as a stone)\nLaushi kamar auduga (soft as cotton)\nYana da ƙarfi kamar giwa. (He is strong like an elephant.)\nTana gudu kamar barewa. (She runs like a gazelle.)\nYana tafiya kamar kunkuru. (He walks like a tortoise.)\nTana waƙa kamar tsuntsu. (She sings like a bird.)\nRuwan yana da sanyi kamar ƙanƙara. (The water is as cold as ice.)\nA good comparison fits and does not hurt anybody.",
+   "evaluation": "1. Which word means \"like\" in Hausa?\n2. Complete: Baƙi kamar ____.\n3. Which animal is slow in our comparison?\n4. What does \"Tana gudu kamar barewa\" mean?\n5. Why is \"Yana gudu kamar dutse\" a bad comparison?\n6. Make a comparison with ƙarfi (strength).\nAnswers:\n1. kamar\n2. gawayi (charcoal) or another black thing\n3. The tortoise (kunkuru)\n4. She runs like a gazelle.\n5. A stone does not run.\n6. Example: Yana da ƙarfi kamar giwa.",
+   "conclusion": "Go along the rows. Each pupil says one word such as laushi, sanyi, ja or gudu; the next pupil adds \"kamar ...\" without stopping.",
+   "assignment": "1. Write three comparisons about people, animals or things at home.\n2. Match: nauyi, laushi, kore with ciyawa, dutse, auduga.\n3. Correct the picture: \"Gawayi fari ne kamar madara.\"\nAnswers:\n2. nauyi, dutse; laushi, auduga; kore, ciyawa\n3. Example: Gishiri fari ne kamar madara. (Salt is white like milk.) or: Gawayi baƙi ne.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Dabbobi huɗu don kwatance (four animals for comparing)",
+     "alt": "Four pictures with a word: elephant, strong; gazelle, fast; tortoise, slow; bird, singing."
+    }
+   ]
+  },
+  {
+   "id": "p5-hausa-2-04",
+   "term": 2,
+   "week": 4,
+   "topic": "Tsarin Sassauƙar Jimla",
+   "subtopic": "How a simple sentence is built: who, action, what, where, when",
+   "minutes": 40,
+   "covers": [
+    "Tsarin Sassauкar Jimla"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. find in a sentence who, what, where and when\n2. build a sentence in the right order\n3. make a short sentence longer step by step\n4. ask and answer with wa, me, a ina and yaushe",
+   "materials": "Word cards in five colours or with five signs, Figure 1 on the board, a string with clothes pegs or gum.",
+   "previous_knowledge": "Pupils can make the four patterns of simple sentences and know the question words.",
+   "introduction": "Show five cards in a wrong order on the string: \"jiya, lemo, Binta, a kasuwa, ta sayi\". Say, \"My sentence fell from the bicycle. Who can put it together?\" Let pupils move the cards until it sounds right.",
+   "presentation": "Step 1: The smallest sentence. Write \"Binta ta dawo.\" (Binta came back.) It has only two parts: who and action. Ask, \"Wa?\" (Who?) Binta. \"Me ta yi?\" (What did she do?) Ta dawo. More: Yara sun huta. (The children rested.) Audu ya yi dariya. (Audu laughed.)\n\nStep 2: Add the thing. Some actions need a thing. \"Binta ta sayi ...\" The ear waits. What? \"lemo\" (an orange). Write: \"Binta ta sayi lemo.\" In Hausa the thing comes after the action, as in English.\n\nStep 3: Add place and time. Draw Figure 1 on the board. It is a train with five carriages:\nwho: Binta; action: ta sayi; what: lemo; where: a kasuwa; when: jiya\nRead the whole train: \"Binta ta sayi lemo a kasuwa jiya.\" (Binta bought an orange in the market yesterday.) Show that the time can also pull the train: \"Jiya Binta ta sayi lemo a kasuwa.\"\n\nStep 4: Ask the train. The class asks, one pupil answers with the carriage:\nWa ya sayi lemo? (Who bought an orange?) Binta.\nMe ta saya? (What did she buy?) Lemo.\nA ina ta saya? (Where did she buy it?) A kasuwa.\nYaushe ta saya? (When did she buy it?) Jiya.\nDo the same with \"Musa ya karanta littafi a gida da safe.\" (Musa read a book at home in the morning.)\n\nStep 5: Let it grow. Say a small sentence. The first pupil repeats it, the next adds one part, and so on:\nKaka ya dasa. Kaka ya dasa bishiya. Kaka ya dasa bishiya a gona. Kaka ya dasa bishiya a gona jiya. (Grandfather planted a tree on the farm yesterday.)\nThen every group builds its own train from cards, sticks it on the string and writes it with capital letter and full stop.\n\nBoard summary:\nTsarin sassauƙar jimla (the building of a simple sentence)\nwa? (who) + aiki (action) + me? (what) + a ina? (where) + yaushe? (when)\nBinta + ta sayi + lemo + a kasuwa + jiya.\n(Binta bought an orange in the market yesterday.)\nJiya Binta ta sayi lemo a kasuwa. (The time can come first.)\nWa ya sayi lemo? Binta. (Who bought an orange?)\nMe ta saya? Lemo. (What did she buy?)\nA ina ta saya? A kasuwa. (Where?)\nYaushe ta saya? Jiya. (When?)\nSmallest sentence: Binta ta dawo. (Binta came back.)\nKaka ya dasa bishiya a gona jiya. (Grandfather planted a tree on the farm yesterday.)",
+   "evaluation": "1. Which part tells \"who\": \"Audu ya wanke mota\"?\n2. Which part tells \"where\": \"Yara suna wasa a fili\"?\n3. Which question word asks for the time?\n4. Put in order: littafi, Musa, a aji, ya karanta\n5. Add a place: \"Mama ta dafa shinkafa ...\"\n6. Make this sentence begin with the time: \"Mun ga giwa jiya.\" (We saw an elephant yesterday.)\nAnswers:\n1. Audu\n2. a fili (on the field)\n3. yaushe\n4. Musa ya karanta littafi a aji.\n5. Example: a kicin (in the kitchen)\n6. Jiya mun ga giwa.",
+   "conclusion": "Five pupils form a train and each says one carriage of a new sentence. The class makes \"Tuut!\" when the order is right.",
+   "assignment": "1. Build a train with five carriages about your mother, father or guardian.\n2. Put in order: (a) a gona, Baba, ya noma, jiya (b) biredi, Ladi, ta sayi\n3. Write one question with me and one with a ina for this sentence: \"Emeka ya sha ruwa a gida.\"\nAnswers:\n2. (a) Baba ya noma a gona jiya. (b) Ladi ta sayi biredi.\n3. Me ya sha? A ina ya sha ruwa?",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Jirgin jimla (the train of the sentence)",
+     "alt": "A train of five carriages: Binta, who; ta sayi, action; lemo, what; a kasuwa, where; jiya, when. Below the whole sentence."
+    }
+   ]
+  },
+  {
+   "id": "p5-hausa-2-05",
+   "term": 2,
+   "week": 5,
+   "topic": "Karatu don Auna Fahimta: Ƙwan Kajin Usman",
+   "subtopic": "Reading for understanding: Usman's eggs",
+   "minutes": 40,
+   "covers": [
+    "Karatu Dan Auna Fahimta"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. read a passage of two short paragraphs silently and aloud\n2. find numbers and facts in a text\n3. work out a sum that the text needs\n4. explain in their own words what Usman learnt",
+   "materials": "The passage on the board or on cardboard, two small baskets, balls of paper as eggs.",
+   "previous_knowledge": "Pupils can read numbers in thousands and answer questions with \"domin\".",
+   "introduction": "Put ten paper eggs into one basket, walk and \"stumble\" softly so that they roll over the floor. Then put five eggs in each of two baskets and let only one fall. Ask, \"How many eggs are safe now?\" (Five.) Say, \"A boy called Usman had to learn this the hard way.\"",
+   "presentation": "Step 1: Words first. Say and write:\nƙwai (egg, eggs), kwando (basket), dutse (stone), ya yi tuntuɓe (he stumbled), sun fashe (they broke), ragowar (the rest), ajiya (savings)\n\nStep 2: Read silently. Pupils read alone for some minutes and think of one question: \"Eggs or money: what did Usman lose?\" Then read aloud, sentence by sentence.\n\"Usman yana kiwon kaji. Kowace safiya yana tattara ƙwai. Ranar Asabar ya sa ƙwai talatin a kwando ɗaya. Ya tafi kasuwa da sauri. (Usman keeps hens. Every morning he collects eggs. On Saturday he put thirty eggs into one basket. He went to the market in a hurry.)\nSai ya yi tuntuɓe a kan dutse! Ƙwai biyar sun fashe. Ya sayar da ragowar, kowane ƙwai naira ɗari biyu. Ya sayi abincin kaji na naira dubu uku. Ya ajiye sauran kuɗin. Yanzu Usman yana amfani da kwanduna biyu, yana kuma tafiya a hankali.\" (Then he stumbled over a stone! Five eggs broke. He sold the rest, each egg for two hundred naira. He bought feed for three thousand naira. He kept the other money. Now Usman uses two baskets and walks with care.)\n\nStep 3: Find it in the text. Pupils put a finger on the line and read the answer:\nƘwai nawa ya sa a kwando? (How many eggs?) Talatin.\nNawa ne suka fashe? (How many broke?) Biyar.\nNawa ne kowane ƙwai? (How much was each egg?) Naira ɗari biyu.\n\nStep 4: Work it out. The text does not tell everything. Some answers we must work out.\nEggs left: 30 − 5 = 25\nMoney for the eggs: 25 × 200 = 5,000 naira: naira dubu biyar\nMoney kept: 5,000 − 3,000 = 2,000 naira: naira dubu biyu\nHow much money did he lose with the broken eggs? 5 × 200 = 1,000 naira.\nSay that these are prices of the story; in your market an egg may cost more or less.\n\nStep 5: Think. Ask, \"What are two mistakes of Usman?\" (He hurried; he put all eggs into one basket.) \"What did he change?\" Then: \"Where else is it good not to put everything in one basket?\" (Two pencils for the examination, water in two bottles on a long way.)\n\nBoard summary:\nƘwan Kajin Usman (Usman's eggs)\nƙwai (egg, eggs), kwando (basket), sun fashe (they broke), ajiya (savings)\n1. Usman yana kiwon kaji. (Usman keeps hens.)\n2. Ya sa ƙwai talatin a kwando ɗaya. (He put thirty eggs into one basket.)\n3. Ƙwai biyar sun fashe. (Five eggs broke.)\n4. 25 × 200 = 5,000: naira dubu biyar\n5. Ya sayi abincin kaji. (He bought feed for the hens.)\n6. 5,000 − 3,000 = 2,000: naira dubu biyu of savings\n7. Yanzu yana amfani da kwanduna biyu. (Now he uses two baskets.)\nSome answers stand in the text. Some we work out. Some we think out.",
+   "evaluation": "1. Yaushe Usman ya tafi kasuwa? (When did Usman go to the market?)\n2. Why did the eggs break?\n3. How many eggs did he sell?\n4. How much money did he get for them?\n5. What did he buy?\n6. What does Usman do differently now?\n7. Fill in: Ƙwai biyar sun ____.\nAnswers:\n1. Ranar Asabar (on Saturday)\n2. He was in a hurry and stumbled over a stone.\n3. 25\n4. 5,000 naira\n5. Feed for the hens (abincin kaji)\n6. He uses two baskets and walks with care.\n7. fashe",
+   "conclusion": "Give out the two baskets with paper eggs. Two pupils carry them across the room, calmly, while the class says \"A hankali!\" Count that all eggs have arrived.",
+   "assignment": "1. Read the passage aloud at home and explain it.\n2. Next Saturday no egg breaks. Usman sells 30 eggs for 200 naira each. How much does he get?\n3. Write three sentences with advice for Usman. Begin with \"Ka ...\" or \"Kada ka ...\"\nAnswers:\n2. 30 × 200 = 6,000 naira: naira dubu shida\n3. Example: Ka tafi a hankali. Kada ka yi sauri. (Go with care. Do not hurry.)"
+  },
+  {
+   "id": "p5-hausa-2-06",
+   "term": 2,
+   "week": 6,
+   "topic": "Tsarin Sarautun Hausawa: Daga Sarki zuwa Mai Unguwa",
+   "subtopic": "Traditional rule among the Hausa: from the emir to the head of a ward",
+   "minutes": 40,
+   "covers": [
+    "Tsarin Sarautun Hausawa"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. name four ranks from Sarki to Mai unguwa\n2. say what each one looks after\n3. follow the way of a message or a complaint\n4. tell what traditional rulers do today",
+   "materials": "Figure 1 on the board, four paper hats or name cards, a folded message.",
+   "previous_knowledge": "Pupils know sarki and sarauniya and have heard of the head of their own ward or village.",
+   "introduction": "Say, \"There is a quarrel about a well between two families in a small ward. Do they run to the emir at once?\" Let pupils think. \"First they go to somebody near. Who is it?\" Collect the names pupils know for such leaders in their own area.",
+   "presentation": "Step 1: Four ranks. Draw Figure 1 on the board and explain from top to bottom:\nSarki (emir): the whole emirate (masarauta)\nHakimi (district head): a district with many villages (gunduma)\nDagaci (village head): a village (ƙauye)\nMai unguwa (ward head): a ward (unguwa), some streets and houses\nSay the words together, first from top to bottom, then upwards.\n\nStep 2: Who is the leader of whom. Make sentences:\nSarki shi ne shugaban masarauta. (The emir is the leader of the emirate.)\nHakimi yana ƙarƙashin Sarki. (The district head is under the emir.)\nDagaci yana ƙarƙashin Hakimi. (The village head is under the district head.)\nMai unguwa yana ƙarƙashin Dagaci. (The ward head is under the village head.)\nIn a large town the ward head may be directly under the district head.\n\nStep 3: The way of a message. Four pupils wear the names. The emir gives a folded paper: \"Ranar Asabar za a share gari.\" (On Saturday the town will be swept.) It goes from hand to hand down to the ward head, and he calls it to the class. Then a complaint goes upwards: Two families quarrel about a well. The ward head listens to both sides. Only when he finds no solution does it go one step higher. Ask, \"Why not to the emir first?\" (He would have no time; those near know the matter better.)\n\nStep 4: Rulers today. Explain in simple words: Nigeria is governed by elected leaders such as the president, the governor and the chairman of the local government. Traditional rulers do not make the laws. They settle quarrels (sulhu), keep the peace, look after customs and give advice. Write: \"Sarakuna suna yin sulhu.\" (Rulers make peace.)\n\nStep 5: Other peoples too. Ask pupils for titles of other peoples, for example Oba among the Yoruba, Obi or Igwe among the Igbo, Shehu in Borno. All of them deserve respect. Then play \"who does it\": a lost goat in our street (Mai unguwa), peace between two districts (Sarki), the path between two farms of a village (Dagaci).\n\nBoard summary:\nTsarin sarauta (the order of traditional rule)\n1. Sarki (emir): masarauta (emirate)\n2. Hakimi (district head): gunduma (district)\n3. Dagaci (village head): ƙauye (village)\n4. Mai unguwa (ward head): unguwa (ward)\nHakimi yana ƙarƙashin Sarki. (The district head is under the emir.)\nMai unguwa yana ƙarƙashin Dagaci. (The ward head is under the village head.)\nSarakuna suna yin sulhu. (Rulers make peace.)\nA quarrel goes first to the leader who is near.\nTraditional rulers keep the peace, look after customs and give advice. Elected leaders govern the country.",
+   "evaluation": "1. Who is at the head of an emirate?\n2. What does a \"Dagaci\" look after?\n3. Who is nearest to our street: Sarki, Hakimi or Mai unguwa?\n4. Put in order from the highest: Dagaci, Sarki, Mai unguwa, Hakimi\n5. What does \"sulhu\" mean?\n6. Name one task of traditional rulers today.\nAnswers:\n1. The emir (Sarki)\n2. A village (ƙauye)\n3. Mai unguwa\n4. Sarki, Hakimi, Dagaci, Mai unguwa\n5. Making peace between people who quarrel\n6. Example: They settle quarrels, keep the peace, look after customs or give advice.",
+   "conclusion": "The four \"leaders\" stand in a line. The class greets each with title: \"Sannu, Mai unguwa! Sannu, Dagaci! ...\" Then each says one sentence about his area.",
+   "assignment": "1. Find out who leads your ward or village and by which title. Write two sentences.\n2. Fill in: Hakimi yana ƙarƙashin ____. Dagaci yana ƙarƙashin ____.\n3. Two neighbours quarrel about noise at night. Write in three steps how the matter can be settled.\nAnswers:\n2. Sarki; Hakimi\n3. Example: They talk to each other; they go to the ward head, who listens to both; only then to the next leader.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Matakai huɗu na sarauta (four ranks of traditional rule)",
+     "alt": "Four boxes from top to bottom: Sarki, Hakimi, Dagaci, Mai unguwa, each with the area. Blue arrows show a message going down, red arrows a complaint going up."
+    }
+   ],
+   "care": "Read this first: Speak with respect about rulers of every people and take no side in a quarrel about a throne. Do not name or judge living rulers. In some areas the order and the titles differ; let pupils tell what is usual at home."
+  },
+  {
+   "id": "p5-hausa-2-07",
+   "term": 2,
+   "week": 7,
+   "topic": "Gajeriyar Waƙa: Farin Wata",
+   "subtopic": "A short poem: white moon",
+   "minutes": 40,
+   "covers": [
+    "Gajerun Waƙoƙi"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. read and recite a poem of eight lines with rhythm\n2. explain what the poem says\n3. find words that come back and lines that end alike\n4. write two lines of their own for the poem",
+   "materials": "The poem on the board, a round piece of white paper as moon, a drum or an empty tin.",
+   "previous_knowledge": "Pupils have sung short songs and know that a line of a poem is called ɗango.",
+   "introduction": "Darken the room a little and lift the white paper slowly behind a book, like the moon behind a hill. Say nothing. Pupils will call, \"Wata!\" Ask, \"What do you do at home on nights with a bright moon?\" (Play, tell stories, sit outside with the family.)",
+   "presentation": "Step 1: Listen. Say that the poem was written for this lesson. Read it twice, quietly, like at night.\n\"Farin wata, farin wata, (White moon, white moon,)\nKana sama, muna ƙasa. (You are above, we are below.)\nDare ya yi, kana haske, (Night has come, you are shining,)\nMuna wasa da dariya. (We play and laugh.)\n\nGa taurari, ga taurari, (Here are stars, here are stars,)\nSuna tare da kai a sama. (They are with you above.)\nIdan gari ya waye, (When day breaks,)\nSai wani dare, farin wata!\" (Until another night, white moon!)\n\nStep 2: Words. Explain sama (sky, above), ƙasa (ground, below), haske (light), taurari (stars; one star is tauraro), gari ya waye (day breaks). Pupils point up for sama and down for ƙasa while you say the lines again.\n\nStep 3: Look into the poem. Ask and mark on the board:\nWhom does the poet speak to? (The moon, as if it were a friend.) Which word shows it? (kana, you are)\nWhich words come back? (farin wata, ga taurari) Why? (It sounds like a song and is easy to remember.)\nWhich lines end with the sound a? (wata, ƙasa, dariya, sama)\n\nStep 4: Recite. Beat softly on the tin. First the class reads after you. Then one half says line 1 and 2, the other half line 3 and 4. Rub out a word in every line; pupils say the poem again. Rub out more, until only the first words are left and most pupils know it by heart. Practise a clear voice, a small pause at the end of each line, and hands that show the moon and the stars.\n\nStep 5: My two lines. Pupils speak to something in the sky or in nature: rana (sun), ruwa (rain), iska (wind), tsuntsu (bird). Give the pattern:\n\"Kyakkyawar rana, kyakkyawar rana, (Beautiful sun, beautiful sun,)\nKina haske, muna aiki.\" (You shine, we work.)\nExplain: to rana we say kina, because rana is feminine; to wata we say kana. Some pupils read their lines aloud.\n\nBoard summary:\nWaƙa: Farin Wata (white moon)\nFarin wata, farin wata,\nKana sama, muna ƙasa.\nDare ya yi, kana haske,\nMuna wasa da dariya.\n\nGa taurari, ga taurari,\nSuna tare da kai a sama.\nIdan gari ya waye,\nSai wani dare, farin wata!\nKalmomi (words): wata (moon), sama (above), ƙasa (below), haske (light), taurari (stars), gari ya waye (day breaks)\nɗango: one line of a poem\nThe poet speaks to the moon as to a friend.\nWords that come back make a poem sound like a song.",
+   "evaluation": "1. What is the poem about?\n2. What do the children do in the moonlight?\n3. What does \"taurari\" mean?\n4. Who is with the moon in the sky?\n5. Name two words from the poem that end with the same sound.\n6. Say two lines by heart.\nAnswers:\n1. The bright moon at night\n2. They play and laugh.\n3. Stars\n4. The stars\n5. Any two of wata, ƙasa, dariya, sama\n6. Listen for clear words and a pause at the end of the line.",
+   "conclusion": "The paper moon sinks behind the book while the class says the last two lines more and more quietly.",
+   "assignment": "1. Learn the poem by heart and say it to your family.\n2. Look at the sky in the evening. Write two sentences: \"Yau da dare ina ganin ...\" (Tonight I see ...)\n3. Write your two lines neatly and draw a picture beside them."
+  },
+  {
+   "id": "p5-hausa-2-08",
+   "term": 2,
+   "week": 8,
+   "topic": "Kayan Sana'a: Masu Aikin Zamani",
+   "subtopic": "Tools of trades: workers of today",
+   "minutes": 40,
+   "covers": [
+    "Kayan Sana’a"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. name the tools of four modern trades\n2. say what each tool is for\n3. use \"da\" to say with what somebody works\n4. give three rules for safety with tools",
+   "materials": "Figure 1 on the board, if possible a real hammer, nail, spanner and screwdriver shown only by the teacher.",
+   "previous_knowledge": "Pupils know craft workers such as maƙeri and maɗinki with their tools, and the pattern \"Da me ... yake aiki?\"",
+   "introduction": "Knock on a table, a wall, and point to a car or motorcycle outside and to a telephone. Ask each time, \"Who made this? Who can repair it?\" Write what pupils say in any language. Say, \"Old crafts are still with us, and new ones have joined them. The Hausa names of these workers are easy: some came from English.\" (kafinta, bakanike)",
+   "presentation": "Step 1: Four trades. Draw Figure 1 on the board. Read across:\nkafinta (carpenter): zarto (saw), guduma (hammer), ƙusa (nail)\nmagini (builder): bulo (block), siminti (cement), shebur (shovel)\nbakanike (mechanic): sufana (spanner)\nmai gyaran waya (phone repairer): sukudireba (screwdriver)\n\nStep 2: What they do. Pupils act each work while the class says:\nKafinta yana yanka katako da zarto. (The carpenter cuts wood with a saw.)\nMagini yana gina bango da bulo. (The builder builds a wall with blocks.)\nBakanike yana gyaran mota da sufana. (The mechanic repairs a car with a spanner.)\nMai gyaran waya yana buɗe waya da sukudireba. (The phone repairer opens a phone with a screwdriver.)\n\nStep 3: What for. Ask \"Me ake yi da ...?\" (What do people do with ...?)\nMe ake yi da guduma? Ana buga ƙusa. (People hit nails.)\nMe ake yi da shebur? Ana ɗibar yashi. (People take up sand.)\nMe ake yi da zarto? Ana yanka katako. (People cut wood.)\nA pupil draws a tool in the air; another answers with \"Ana ...\"\n\nStep 4: For everybody. Ask, \"Can a girl be a mechanic? Can a boy sew?\" Yes: skill and patience count. Write: \"Kowa zai iya koyon sana'a.\" (Everybody can learn a trade.) Tell the way: go to school, choose, learn from a master (maigida), practise, become a master.\n\nStep 5: Work safely. Collect three rules and write them in Hausa:\nBa na wasa da zarto. (I do not play with a saw.)\nIna mayar da kayan aiki wurinsu. (I put tools back in their place.)\nIna kiran babba. (I call an adult.)\nSay clearly: children do not open electric things, telephones or batteries. A damaged battery can burn.\n\nBoard summary:\nKayan sana'a (tools of trades)\nkafinta (carpenter): zarto (saw), guduma (hammer), ƙusa (nail)\nmagini (builder): bulo (block), siminti (cement), shebur (shovel)\nbakanike (mechanic): sufana (spanner)\nmai gyaran waya (phone repairer): sukudireba (screwdriver)\nKafinta yana yanka katako da zarto. (The carpenter cuts wood with a saw.)\nBakanike yana gyaran mota da sufana. (The mechanic repairs a car with a spanner.)\nMe ake yi da guduma? Ana buga ƙusa. (What is a hammer for? People hit nails with it.)\nKowa zai iya koyon sana'a. (Everybody can learn a trade.)\nBa na wasa da kayan aiki. (I do not play with tools.)",
+   "evaluation": "1. Who works with a saw?\n2. What does a \"magini\" do?\n3. Da me bakanike yake aiki? (With what does a mechanic work?)\n4. Me ake yi da guduma?\n5. What does \"Kowa zai iya koyon sana'a\" mean?\n6. Name one rule for safety with tools.\nAnswers:\n1. The carpenter (kafinta)\n2. He builds walls and houses.\n3. Da sufana (with a spanner)\n4. Ana buga ƙusa. (People hit nails.)\n5. Everybody can learn a trade.\n6. Example: I do not play with a saw; I put tools back; I call an adult.",
+   "conclusion": "Whisper a trade to a pupil, who acts it. The class calls the name of the worker and one tool. Do this with all four trades, and add one old craft as a surprise.",
+   "assignment": "1. Ask a worker near your home for three tools that he or she uses. Write what each is for.\n2. Match: bulo, ƙusa, sufana with bakanike, magini, kafinta.\n3. Which trade would you like to learn? Write three sentences: Ina so in zama ... domin ... (I want to become ... because ...)\nAnswers:\n2. bulo, magini; ƙusa, kafinta; sufana, bakanike",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Masu sana'a huɗu da kayan aikinsu (four trades and their tools)",
+     "alt": "Four rows: carpenter with saw, hammer and nail; builder with block, cement and shovel; mechanic with spanner; phone repairer with screwdriver and a phone."
+    }
+   ],
+   "care": "Read this first: Tools are shown by you only and counted before and after the lesson. Pupils act the work with empty hands. Bring no phone batteries and let nobody open an electric thing."
+  },
+  {
+   "id": "p5-hausa-2-09",
+   "term": 2,
+   "week": 9,
+   "topic": "Gabatar da Karya Harshe",
+   "subtopic": "Tongue twisters",
+   "minutes": 40,
+   "covers": [
+    "Gabatar Da Karya Harshe"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. explain what karya harshe is and what it is good for\n2. say clearly pairs of sounds such as k and ƙ, b and ɓ, d and ɗ\n3. say four tongue twisters slowly and then faster\n4. make one tongue twister",
+   "materials": "The tongue twisters on the board, a small mirror if there is one, a watch or a clap for the speed.",
+   "previous_knowledge": "Pupils can read and write the hooked letters and the letter pairs sh, ts and kw.",
+   "introduction": "Say very fast, \"Kwaɗo ya hau kan kwando, kwaɗo ya hau kan kwando, kwaɗo ya hau kan kwando!\" Let a brave pupil try it three times. The class will laugh, and the pupil too. Say, \"Your tongue fell over a stone. Today we train it.\"",
+   "presentation": "Step 1: What it is. Write: \"Karya harshe jimla ce mai wuyar faɗi da sauri.\" (A tongue twister is a sentence that is hard to say fast.) Many words in it begin with the same or nearly the same sound. People play with it, and it trains clear speech. Nobody is laughed at in a bad way: the teacher makes mistakes too.\n\nStep 2: Warm the tongue. Say the pairs slowly. Pupils put a hand in front of the mouth and feel the breath.\nk, ƙ: kura (hyena), ƙura (dust); baki (mouth), baƙi (visitors)\nb, ɓ: biri (monkey), ɓera (mouse)\nd, ɗ: doki (horse), ɗaki (room)\nts: tsuntsu (bird), tsani (ladder); sh: shanu (cattle), shida (six)\n\nStep 3: Four twisters. They were made for this class. Read each one slowly, in parts, then as a whole. Explain the meaning.\n1. Kwaɗo ya hau kan kwando. (A frog climbed onto a basket.)\n2. Kura ta ga ƙura, ta koma kogonta. (The hyena saw dust and went back to its cave.)\n3. Tsohon tsuntsu ya yi tsalle a kan tsani. (The old bird jumped on the ladder.)\n4. Ɓera ya ɓoye biredin Bala a bokiti. (The mouse hid Bala's bread in a bucket.)\n\nStep 4: The ladder of speed. Each twister is said three times: like a tortoise, like a walker, like a hare. Rule: clear comes before fast. Whoever swallows a word goes back one step. Groups choose one twister and practise. Then one pupil of each group says it three times. The listeners judge only one thing: did we hear every word?\n\nStep 5: Make one. Collect words with the same beginning, for example with sh: shanu, shida, sun sha. Build: \"Shanu shida sun sha ruwa.\" (Six cows drank water.) Then with ɗ: Ɗanladi, ɗauko, ɗaki, ɗawisu (peacock): \"Ɗanladi ya ɗauko ɗawisu daga ɗaki.\" (Ɗanladi brought a peacock from the room.) Pairs choose a sound and make their own.\n\nBoard summary:\nKarya harshe (tongue twister)\nJimla ce mai wuyar faɗi da sauri. (It is a sentence that is hard to say fast.)\n1. Kwaɗo ya hau kan kwando. (A frog climbed onto a basket.)\n2. Kura ta ga ƙura, ta koma kogonta. (The hyena saw dust and went back to its cave.)\n3. Tsohon tsuntsu ya yi tsalle a kan tsani. (The old bird jumped on the ladder.)\n4. Ɓera ya ɓoye biredin Bala a bokiti. (The mouse hid Bala's bread in a bucket.)\n5. Shanu shida sun sha ruwa. (Six cows drank water.)\nClear first, then fast.\nIt trains the tongue and makes us laugh.",
+   "evaluation": "1. What is \"karya harshe\"?\n2. Which two sounds do we train with number 2?\n3. What did the mouse do in number 4?\n4. What does \"kwaɗo\" mean?\n5. Say number 3 twice without a mistake.\n6. What is more important: clear or fast?\nAnswers:\n1. A sentence that is hard to say fast\n2. k and ƙ\n3. It hid Bala's bread in a bucket.\n4. Frog\n5. Listen for ts in tsohon, tsuntsu, tsalle, tsani.\n6. Clear",
+   "conclusion": "The whole class says number 1 like a tortoise, like a walker and like a hare. End with a long quiet breath and \"Harshe ya gaji!\" (The tongue is tired!)",
+   "assignment": "1. Teach one tongue twister to somebody at home.\n2. Write number 2 neatly from memory and put a circle round every ƙ.\n3. Make a tongue twister with at least three words that begin with the same sound.\nAnswers:\n2. Kura ta ga ƙura, ta koma kogonta. (one ƙ, in ƙura)"
+  },
+  {
+   "id": "p5-hausa-2-10",
+   "term": 2,
+   "week": 10,
+   "topic": "Rubuta Sakin Layi: Dabbar da Nake So",
+   "subtopic": "Writing a paragraph: the animal I like",
+   "minutes": 80,
+   "covers": [
+    "Ci Gaba Da Кa’idojin Rubutu",
+    "Ci Gaba Da Rubutu Hannu"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. say what a paragraph is and how it looks on the page\n2. plan a paragraph with key words\n3. write six sentences about one animal\n4. correct and copy the text neatly",
+   "materials": "Figure 1 on the board, exercise books, coloured pencils for corrections, pictures or drawings of animals.",
+   "previous_knowledge": "Pupils can build sentences with who, action, what, where and when, and know the signs of writing and the rules of good handwriting.",
+   "introduction": "Play \"Which animal am I?\" Say one sentence after the other: \"Ina da ƙafa huɗu. Ina son kifi. Ina kama ɓeraye.\" (I have four legs. I like fish. I catch mice.) Pupils guess: kyanwa (cat). Say, \"I gave you three sentences about one thing. If I write them together, I have a paragraph.\"",
+   "presentation": "Step 1: What a paragraph is. Write \"sakin layi\" (paragraph). Explain: several sentences that speak about one thing. The first line begins a little to the right. All other lines begin at the edge. We go on writing in the same line and do not begin a new line for each sentence.\n\nStep 2: Read a model. Draw Figure 1 on the board or write the text large. Read it together:\n\"Ina son kyanwata. Sunanta Zuma. Tana da fararen ƙafafu da doguwar wutsiya. Kowace safiya ina ba ta ruwa da kifi. Da dare tana kama ɓeraye a kicin. Ina sonta domin tana sa ni dariya.\" (I like my cat. Her name is Zuma. She has white feet and a long tail. Every morning I give her water and fish. At night she catches mice in the kitchen. I like her because she makes me laugh.)\nAsk: What does the first sentence tell? (What the text is about.) What does the last one tell? (Why.)\n\nStep 3: Plan with key words. Write the six questions; one pupil answers for a goat, key words only:\n1 Which animal? akuya 2 Name? Fara 3 How does it look? ƙaho, fata mai laushi 4 What do I do for it? ciyawa, ruwa 5 What does it do? tsalle 6 Why do I like it? tana bina\nThen every pupil chooses an animal and writes six key words. An animal from outside the home is allowed too, for example zaki or tsuntsu.\nEnd of the first period.\n\nStep 4: The first draft. Pupils turn each key word into a sentence. Help with patterns on the board:\nIna son ... Sunansa ... or Sunanta ... Yana da ... or Tana da ... Kowace rana ina ... Yana ... or Tana ... Ina sonsa domin ... or Ina sonta domin ...\nRemind them: he and she must stay the same from the first to the last sentence. A dog is he (kare), a cat is she (kyanwa).\n\nStep 5: Correct like a doctor. Pupils read their text in a whisper and check five points with the coloured pencil: first line to the right; capital letters; full stops; hooks; ya and ta. Then neighbours exchange books. The neighbour writes nothing into the text but puts a dot beside a line that needs another look.\n\nStep 6: Clean copy. Pupils write the text again in their best handwriting and draw the animal beside it. Three pupils read aloud. The class says what they could \"see\" while listening.\n\nBoard summary:\nSakin layi (paragraph): several sentences about one thing\nThe first line begins a little to the right.\n1. First sentence: what the text is about\n2. Middle: name, looks, food, what it does\n3. Last sentence: why (domin ...)\nIna son kyanwata. (I like my cat.)\nSunanta Zuma. (Her name is Zuma.)\nTana da fararen ƙafafu. (She has white feet.)\nKowace safiya ina ba ta ruwa da kifi. (Every morning I give her water and fish.)\nIna sonta domin tana sa ni dariya. (I like her because she makes me laugh.)\nHe: sunansa, yana, ina sonsa. She: sunanta, tana, ina sonta.\nCheck: first line, capital letters, full stops, hooks, ya or ta.",
+   "evaluation": "1. What is a \"sakin layi\"?\n2. How does the first line look?\n3. What does the first sentence do?\n4. Fill in for a dog (kare): ____ Jarumi. ____ da baƙin gashi.\n5. Which word begins the reason?\n6. Name three things that you check at the end.\nAnswers:\n1. A paragraph: several sentences about one thing\n2. It begins a little to the right.\n3. It tells what the text is about.\n4. Sunansa; Yana\n5. domin (because)\n6. Any three: first line, capital letters, full stops, hooks, ya or ta",
+   "conclusion": "Lay the clean copies on the desks. Pupils walk round and look for two texts about the same animal. Collect all pages for a class book, \"Dabbobinmu\" (Our animals).",
+   "assignment": "1. Write a paragraph of five sentences about a person whom you like.\n2. Put in order: (a) Ina sonsa domin yana gadin gida. (b) Sunansa Zaki. (c) Ina son karena. (d) Yana da baƙin gashi.\n3. Read your paragraph to somebody at home and change one sentence to make it better.\nAnswers:\n2. c, b, d, a (Ina son karena. Sunansa Zaki. Yana da baƙin gashi. Ina sonsa domin yana gadin gida.)",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Sakin layi guda (one paragraph)",
+     "alt": "A page with the text about the cat Zuma. A small red box shows the space at the beginning of the first line; all other lines begin at the edge. A cat is drawn in the corner."
+    }
+   ]
+  },
+  {
+   "id": "p5-hausa-3-01",
+   "term": 3,
+   "week": 1,
+   "topic": "Bikin Suna",
+   "subtopic": "The naming ceremony",
+   "minutes": 40,
+   "covers": [
+    "Bikin Suna"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. say when and why a naming ceremony is held\n2. tell the steps of the day in order\n3. use the good wishes for a new child\n4. compare the ceremony with one of another people or faith",
+   "materials": "Figure 1 on the board, a doll or a rolled cloth as baby, slips with good wishes.",
+   "previous_knowledge": "Pupils know names such as Gambo and Ladi and the good wishes for a wedding.",
+   "introduction": "Hold the rolled cloth in your arm like a baby and speak very quietly: \"Shhh! Yana barci.\" (He is sleeping.) \"He is seven days old, and nobody outside the family knows his name. Today they will hear it.\" Ask, \"What will happen in this house today?\"",
+   "presentation": "Step 1: What and when. Write: \"Bikin suna taro ne na sanar da sunan jariri.\" (A naming ceremony is a meeting to make known the name of a new baby.) Among Hausa Muslims it is usually held on the seventh day after the birth: \"a rana ta bakwai\". Words: jariri (baby boy), jaririya (baby girl), mahaifi (father), mahaifiya (mother).\n\nStep 2: The steps of the day. Draw Figure 1 on the board and tell the story of a made-up family:\n1 Baƙi suna zuwa da safe. (Guests come in the morning.)\n2 Malami yana yin addu'a. (A teacher of religion says a prayer.)\n3 Ana sanar da suna. (The name is made known.) \"Sunansa Yusuf!\"\n4 Ana raba goro da dabino. (Kola nuts and dates are shared.)\n5 Ana cin abinci. (People eat.)\nMany families slaughter a ram on this day. A family that has little money keeps the day in a simple way, and the name is just as good.\n\nStep 3: Good wishes. Say and repeat, then practise with the \"baby\":\nBarka! (Congratulations!)\nMun sami ƙaruwa. (We have got an increase: a child has been born.)\nAllah ya raya shi. (May God let him grow up: for a boy.) Allah ya raya ta. (For a girl.)\nAmin. Mun gode. (Amen. We thank you.)\n\nStep 4: Others do it too. Christian families often give the name at home or in church with prayer. Yoruba families meet on the eighth day; honey and other foods are signs of good wishes. Ask pupils who know another custom to tell it in one or two sentences. Compare: what is the same? (Joy, prayer, name, food, guests.)\n\nStep 5: Act it. Groups of seven share the parts: father, mother, teacher of religion, three guests, one who shares out paper \"dates\". Each guest says one good wish. The father says, \"Sunanta Amina\" or \"Sunansa Yusuf\". Remind them that visitors wash their hands before they hold a baby and stay away when they cough.\n\nBoard summary:\nBikin suna (naming ceremony)\nTaro ne na sanar da sunan jariri. (It is a meeting to make known the name of a baby.)\na rana ta bakwai (on the seventh day)\n1. Baƙi suna zuwa. (Guests come.)\n2. Ana yin addu'a. (A prayer is said.)\n3. Ana sanar da suna. (The name is made known.)\n4. Ana raba goro da dabino. (Kola nuts and dates are shared.)\n5. Ana cin abinci. (People eat.)\nBarka! Allah ya raya shi. Allah ya raya ta. (Congratulations! May God let him, her grow up.)\njariri, jaririya (baby boy, baby girl)\nFamilies of all faiths and peoples welcome a child with joy.",
+   "evaluation": "1. What is \"bikin suna\"?\n2. On which day do Hausa Muslims usually hold it?\n3. Name two things that are shared.\n4. What do you say to the parents of a baby girl?\n5. What does \"jariri\" mean?\n6. Name one thing that is the same among other peoples.\nAnswers:\n1. A ceremony to make known the name of a new baby\n2. On the seventh day (a rana ta bakwai)\n3. Kola nuts and dates (goro da dabino)\n4. Barka! Allah ya raya ta.\n5. A baby boy\n6. Example: prayer, joy, food, guests",
+   "conclusion": "All stand round the \"baby\" and say together, \"Barka! Allah ya raya shi!\" Then the cloth is rolled out and folded.",
+   "assignment": "1. Ask at home how a child gets its name in your family or area. Write three sentences.\n2. Put in order: (a) Ana cin abinci. (b) Ana sanar da suna. (c) Baƙi suna zuwa. (d) Ana yin addu'a.\n3. Make a small card with a good wish for a new baby and draw a border round it.\nAnswers:\n2. c, d, b, a\n3. Example: Barka! Allah ya raya shi.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Bikin suna a hotuna biyar (the naming ceremony in five pictures)",
+     "alt": "Five numbered pictures: guests walk to a house; three people pray with open hands; the mother holds the baby and the name Yusuf is said; bowls with kola nuts and dates; food with rice and meat."
+    }
+   ],
+   "care": "Read this first: Some pupils have lost a baby brother or sister, and families name children in different ways and faiths. Speak about a made-up family, ask nobody about births at home, and treat Muslim and Christian customs with the same respect."
+  },
+  {
+   "id": "p5-hausa-3-02",
+   "term": 3,
+   "week": 2,
+   "topic": "Sauye-Sauyen Kalma: Ɗaya zuwa Da Yawa",
+   "subtopic": "How words change: from one to many",
+   "minutes": 40,
+   "covers": [
+    "SauyeSauyen Kalma"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. form the plural of twelve common words\n2. sort plurals by their endings\n3. use waɗannan and suna with a plural\n4. change whole sentences from one to many",
+   "materials": "Word cards, four boxes or corners with the endings, Figure 1 on the board, objects in ones and many.",
+   "previous_knowledge": "Pupils know a few plurals such as motoci and mutane, and wannan and waɗannan.",
+   "introduction": "Hold up one book and say \"littafi\", then a pile: \"littattafai\". Hold up one chair card and four: \"kujera, kujeru\". Ask, \"What does English do for many?\" (It mostly adds s.) \"Hausa likes music: it has several tunes for many. Today we listen to four of them.\"",
+   "presentation": "Step 1: Tune one, -ai. Write and read:\nmalami, malamai (teachers)\nɗalibi, ɗalibai (pupils)\nlittafi, littattafai (books)\n\nStep 2: Tune two, -una. Read:\nriga, riguna (gowns)\nɗaki, ɗakuna (rooms)\nkwando, kwanduna (baskets)\n\nStep 3: Tunes three and four. The ending -oci, -oyi, -ofi takes up the last sound of the word:\nmota, motoci (cars); hanya, hanyoyi (roads); ƙofa, ƙofofi (doors)\nThe ending -u:\nkujera, kujeru (chairs); takarda, takardu (papers); fitila, fitilu (lamps)\nDraw Figure 1 on the board. Pupils put more cards into the four boxes: shago, shaguna (shops); taga, tagogi (windows; it belongs to tune three with -ogi).\n\nStep 4: Learn by heart. Some words follow no tune. Say them with a clap:\nyaro, yara (children); mace, mata (women); ido, idanu (eyes); tunkiya, tumaki (sheep); takalmi, takalma (shoes)\nSay honestly that nobody can guess every plural. Even Hausa children learn them by hearing. When you learn a new word, ask at once, \"Da yawa fa?\" (And many?)\n\nStep 5: The whole sentence changes. Compare:\nWannan littafi ne. Waɗannan littattafai ne. (This is a book. These are books.)\nYaro yana wasa. Yara suna wasa. (The boy is playing. The children are playing.)\nMalami ya zo. Malamai sun zo. (The teacher came. The teachers came.)\nWith many we always say ne, never ce: Wannan kujera ce. Waɗannan kujeru ne. Pupils change: \"Wannan mota ce.\" (Waɗannan motoci ne.) \"Ɗalibi yana karatu.\" (Ɗalibai suna karatu.)\n\nBoard summary:\nƊaya (one), da yawa (many)\n-ai: malami, malamai; ɗalibi, ɗalibai; littafi, littattafai\n-una: riga, riguna; ɗaki, ɗakuna; kwando, kwanduna\n-oci, -oyi, -ofi, -ogi: mota, motoci; hanya, hanyoyi; ƙofa, ƙofofi; taga, tagogi\n-u: kujera, kujeru; takarda, takardu; fitila, fitilu\nBy heart: yaro, yara; mace, mata; ido, idanu; tunkiya, tumaki; takalmi, takalma\nWannan kujera ce. Waɗannan kujeru ne. (This is a chair. These are chairs.)\nYaro yana wasa. Yara suna wasa. (The boy is playing. The children are playing.)\nWith many: waɗannan, ne, suna, sun",
+   "evaluation": "1. What is the plural of \"malami\"?\n2. What is the plural of \"riga\"?\n3. What is one of \"hanyoyi\"?\n4. What is the plural of \"mace\"?\n5. Fill in: ____ littattafai ne. (wannan, waɗannan)\n6. Change to many: \"Yaro ya tafi.\"\nAnswers:\n1. malamai\n2. riguna\n3. hanya\n4. mata\n5. Waɗannan\n6. Yara sun tafi.",
+   "conclusion": "Say one word; the class sings the plural in the \"tune\" of its ending. End with the words that must be learnt by heart, with claps.",
+   "assignment": "1. Write the plural: (a) ɗaki (b) mota (c) takarda (d) ɗalibi.\n2. Change to many: (a) Wannan riga ce. (b) Malami yana rubutu.\n3. Ask an adult who speaks Hausa for two more plurals, or find two in earlier lessons.\nAnswers:\n1. (a) ɗakuna (b) motoci (c) takardu (d) ɗalibai\n2. (a) Waɗannan riguna ne. (b) Malamai suna rubutu.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Akwatuna huɗu na jam'i (four boxes of plurals)",
+     "alt": "Four boxes with an ending and three pairs each: -ai malamai, ɗalibai, littattafai; -una riguna, ɗakuna, kwanduna; -oci, -oyi, -ofi motoci, hanyoyi, ƙofofi; -u kujeru, takardu, fitilu."
+    }
+   ]
+  },
+  {
+   "id": "p5-hausa-3-03",
+   "term": 3,
+   "week": 3,
+   "topic": "Ƙidaya da Agogo: Ƙarfe Nawa?",
+   "subtopic": "Numbers and the clock: what time is it?",
+   "minutes": 40,
+   "covers": [
+    "Кidaya"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. ask for the time and tell the full hour\n2. tell the half hour and minutes past the hour\n3. say minutes before the hour with \"saura\"\n4. tell when they do four things of the day",
+   "materials": "A clock face of cardboard with two hands that move, Figure 1 on the board.",
+   "previous_knowledge": "Pupils can count to sixty and beyond and know safe, rana, yamma and dare.",
+   "introduction": "Ask, \"When did you get up today? When did school begin?\" Pupils answer in English. Turn the hands of the cardboard clock to one of the times and say, \"The clock speaks Hausa too. For every full hour it says ƙarfe.\" Explain that ƙarfe means iron or metal; think of a bell that is struck.",
+   "presentation": "Step 1: The full hour. Turn the hands and ask:\nƘarfe nawa? (What time is it?)\nƘarfe uku. (Three o'clock.)\nƘarfe bakwai. (Seven o'clock.)\nƘarfe goma sha biyu. (Twelve o'clock.)\nPupils come and set the clock for the class.\n\nStep 2: Half past and minutes past. Rabi means half, minti means minute. Draw Figure 1 on the board. Read clock A, B and C:\nA ƙarfe uku (3:00)\nB ƙarfe uku da rabi (half past three, 3:30)\nC ƙarfe uku da minti ashirin (twenty minutes past three, 3:20)\nDo two more: 8:30: ƙarfe takwas da rabi. 10:05: ƙarfe goma da minti biyar.\n\nStep 3: Minutes before. Clock D shows 3:50. In ten minutes it is four. We name the coming hour and say what is left with saura:\nƙarfe huɗu saura minti goma (ten minutes to four)\nAsk, \"How many minutes are left until the full hour at 6:45?\" (15.) \"Ƙarfe bakwai saura minti goma sha biyar.\"\n\nStep 4: Which part of the day. Add na safe (in the morning), na rana (in the afternoon), na yamma (in the late afternoon or evening), na dare (at night):\nƙarfe bakwai na safe, ƙarfe biyu na rana, ƙarfe biyar na yamma, ƙarfe tara na dare\nMake sentences with ina and a time:\nIna tashi da ƙarfe shida na safe. (I get up at six in the morning.)\nIna zuwa makaranta da ƙarfe bakwai da rabi. (I go to school at half past seven.)\nIna yin barci da ƙarfe tara na dare. (I sleep at nine at night.)\n\nStep 5: The living clock. Twelve pupils stand in a circle and are the hours. Two pupils in the middle are the hands: one stretches one arm (short hand), one both arms together (long hand). Call a time; they point to it, and the class reads it in Hausa.\n\nBoard summary:\nƘarfe nawa? (What time is it?)\n3:00 ƙarfe uku\n3:30 ƙarfe uku da rabi (half past three)\n3:20 ƙarfe uku da minti ashirin (twenty past three)\n3:50 ƙarfe huɗu saura minti goma (ten to four)\nna safe (in the morning), na rana (in the afternoon), na yamma (in the evening), na dare (at night)\nIna tashi da ƙarfe shida na safe. (I get up at six in the morning.)\nIna zuwa makaranta da ƙarfe bakwai da rabi. (I go to school at half past seven.)\nagogo (clock, watch), minti (minute), rabi (half), saura (what is left)",
+   "evaluation": "1. Ask in Hausa for the time.\n2. Say in Hausa: 5:00.\n3. Say in Hausa: 9:30.\n4. Say in Hausa: 11:10.\n5. Which time is \"ƙarfe takwas saura minti biyar\"?\n6. When do you go to bed? Answer in a Hausa sentence.\nAnswers:\n1. Ƙarfe nawa?\n2. ƙarfe biyar\n3. ƙarfe tara da rabi\n4. ƙarfe goma sha ɗaya da minti goma\n5. 7:55\n6. Example: Ina yin barci da ƙarfe tara na dare.",
+   "conclusion": "Look at a real watch or at the time of the bell. The class says the time in Hausa. On the way out each pupil answers \"Ƙarfe nawa?\" on the cardboard clock.",
+   "assignment": "1. Draw three clocks: (a) ƙarfe huɗu (b) ƙarfe goma da rabi (c) ƙarfe biyu da minti goma sha biyar.\n2. Write in Hausa: (a) 6:00 (b) 1:30 (c) 8:50.\n3. Write four sentences about your day, each with a time.\nAnswers:\n1. (a) 4:00 (b) 10:30 (c) 2:15\n2. (a) ƙarfe shida (b) ƙarfe ɗaya da rabi (c) ƙarfe tara saura minti goma",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Ƙarfe nawa? (What time is it?)",
+     "alt": "Four clocks: A three o'clock, B half past three, C twenty minutes past three, D ten minutes to four."
+    }
+   ]
+  },
+  {
+   "id": "p5-hausa-3-04",
+   "term": 3,
+   "week": 4,
+   "topic": "Karatu: Karanta Sanarwa",
+   "subtopic": "Reading a notice and finding what we need",
+   "minutes": 40,
+   "covers": [
+    "Auna Fahimta",
+    "Karatu Dan Auna Fahimta"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. say what a sanarwa is and where it hangs\n2. find what, when, where and what to bring in a notice\n3. tell another person the message in full sentences\n4. notice when something is missing",
+   "materials": "Figure 1 as a large poster on the wall, slips for questions, one bad notice on the board.",
+   "previous_knowledge": "Pupils can tell dates and the time and answer questions with \"a ina\" and \"yaushe\".",
+   "introduction": "Before the lesson hang the poster (Figure 1) beside the door without saying a word. At the beginning ask, \"Who has seen something new?\" and \"Who can already tell me when the sports day begins?\" Some pupils ran past it. Say, \"A notice speaks only to those who read.\"",
+   "presentation": "Step 1: What it is. Write: \"Sanarwa saƙo ne ga mutane da yawa.\" (A notice is a message to many people.) It hangs at the school, the clinic, the mosque, the church or the market. It is short, and important words are large.\n\nStep 2: First look. Draw Figure 1 on the board. Pupils look for only thirty seconds, then close their eyes. Ask, \"What is it about?\" (Ranar wasanni, sports day.) A first quick look tells us whether the notice concerns us.\n\nStep 3: Second look for details. Pupils search and answer in Hausa:\nMe za a yi? (What will take place?) Wasanni. (Sports.)\nYaushe? (When?) Ranar Asabar, goma sha huɗu ga Maris.\nDa ƙarfe nawa? (At what time?) Da ƙarfe tara na safe.\nA ina? (Where?) A filin makaranta.\nMe za mu kawo? (What shall we bring?) Ruwan sha da hula. (Drinking water and a cap.)\nWa ya rubuta? (Who wrote it?) Shugabar makaranta. (The head teacher, a woman.)\n\nStep 4: Pass it on. Chidi was ill and has not seen the notice. Pairs tell him in full sentences: \"Chidi, ranar Asabar za a yi wasanni. Za mu fara da ƙarfe tara. Ka kawo ruwa da hula.\" The partner listens and says what was forgotten.\n\nStep 5: The bad notice. Write: \"SANARWA. Za a yi taro gobe. Kowa ya zo!\" (Notice. There will be a meeting tomorrow. Everybody come!) Ask, \"Can you go there? What is missing?\" (Place, time, and the day: tomorrow of which date? Also the name of the writer.) Groups repair it, for example: \"Za a yi taron iyaye ranar Talata, bakwai ga Yuli, da ƙarfe huɗu na yamma, a aji na biyar. Daga shugabar makaranta.\" Compare the results.\n\nBoard summary:\nSanarwa (notice): saƙo ga mutane da yawa (a message to many people)\nHow to read it: 1. a quick look: what is it about? 2. a second look for details\nMe za a yi? (What will take place?) Wasanni. (Sports.)\nYaushe? (When?) Ranar Asabar, goma sha huɗu ga Maris.\nDa ƙarfe nawa? (At what time?) Da ƙarfe tara na safe.\nA ina? (Where?) A filin makaranta. (On the school field.)\nMe za mu kawo? (What shall we bring?) Ruwan sha da hula.\nWa ya rubuta? (Who wrote it?) Shugabar makaranta.\nA good notice tells what, when, where and who wrote it.",
+   "evaluation": "1. What does \"sanarwa\" mean?\n2. What will take place on Saturday?\n3. At what time does it begin?\n4. A ina za a yi wasanni?\n5. Name the two things that pupils bring.\n6. Why is \"Za a yi taro gobe\" not enough?\nAnswers:\n1. A notice, a message to many people\n2. Sports (wasanni)\n3. At nine in the morning\n4. A filin makaranta (on the school field)\n5. Drinking water and a cap\n6. Time, place, date and writer are missing.",
+   "conclusion": "Pupils shut their eyes. Ask three questions about the poster and let them answer from memory. Then they check on the wall.",
+   "assignment": "1. Read a notice near your home, in any language. Write what, when and where.\n2. Write a short Hausa notice for a class football match: what, day, time, place, writer.\n3. Tell your family about the notice of today in two Hausa sentences.\nAnswers:\n2. Example: SANARWA. Za a yi wasan ƙwallo ranar Juma'a da ƙarfe huɗu na yamma a filin makaranta. Daga Musa, aji na biyar.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Sanarwar ranar wasanni (the notice of the sports day)",
+     "alt": "A poster with the word SANARWA. Ranar wasanni; Saturday, 14 March; nine in the morning; school field; bring drinking water and a cap; everybody come; from the head teacher."
+    }
+   ]
+  },
+  {
+   "id": "p5-hausa-3-05",
+   "term": 3,
+   "week": 5,
+   "topic": "Sauƙaƙan Jimloli: Korewa",
+   "subtopic": "Simple sentences that say no",
+   "minutes": 40,
+   "covers": [
+    "Sauƙaƙan Jimloli"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. say that something did not happen\n2. say that somebody is not doing something or does not have it\n3. use \"babu\" and \"ba ... ba ne\"\n4. change a true sentence into its opposite",
+   "materials": "Figure 1 on the board, an empty bag, cards with eight sentences.",
+   "previous_knowledge": "Pupils use the four patterns of simple sentences and can build longer sentences.",
+   "introduction": "Open the empty bag with a mysterious face. \"Akwai kuɗi a jakar?\" (Is there money in the bag?) Let a pupil look. \"Babu!\" (There is none!) \"Akwai littafi?\" \"Babu!\" Say, \"To say no is as important as to say yes. In Hausa a small word stands at the door, and often it stands at the end as well.\"",
+   "presentation": "Step 1: It did not happen. Write yes and no side by side:\nMusa ya zo. Musa bai zo ba. (Musa came. Musa did not come.)\nBinta ta zo. Binta ba ta zo ba. (Binta came. Binta did not come.)\nYara sun zo. Yara ba su zo ba. (The children came. The children did not come.)\nShow the frame: one ba (or bai) in front, one ba at the end. The class makes a frame with both hands while speaking. \"Na zo. Ban zo ba.\" (I came. I did not come.)\n\nStep 2: Not doing it. Here only one word is needed, and there is no ba at the end:\nMusa yana wasa. Musa ba ya wasa. (Musa is not playing.)\nBinta tana wasa. Binta ba ta wasa. (Binta is not playing.)\nYara suna wasa. Yara ba sa wasa. (The children are not playing.)\n\nStep 3: Not having. Yana da becomes ba shi da:\nMusa yana da keke. Musa ba shi da keke. (Musa has no bicycle.)\nBinta tana da jaka. Binta ba ta da jaka. (Binta has no bag.)\nAkwai ruwa. Babu ruwa. (There is water. There is no water.)\n\nStep 4: It is not. The frame goes round the name:\nWannan littafi ne. Wannan ba littafi ba ne. (This is not a book.)\nAudu manomi ne. Audu ba manomi ba ne. (Audu is not a farmer.)\nDraw Figure 1 on the board and read the whole table once more.\n\nStep 5: The class of no. Say a true sentence; pupils answer with no.\n\"Kande ta ci abinci.\" (Kande ba ta ci abinci ba.)\n\"Sani yana barci.\" (Sani ba ya barci.)\n\"Muna da mota.\" (Ba mu da mota.)\n\"Akwai alli.\" (Babu alli.)\nThen play \"Not true\": hold up a pen and say, \"Wannan jaka ce.\" The class protests: \"A'a! Wannan ba jaka ba ce! Alƙalami ne.\"\n\nBoard summary:\nKorewa (saying no)\n1. Did not: Musa bai zo ba. Binta ba ta zo ba. Yara ba su zo ba. Ban zo ba. (Musa, Binta, the children, I did not come.)\n2. Is not doing: Musa ba ya wasa. Binta ba ta wasa. Yara ba sa wasa. (is not, are not playing)\n3. Has not: Musa ba shi da keke. Binta ba ta da jaka. (has no bicycle, has no bag)\n4. There is not: Babu ruwa. (There is no water.)\n5. Is not: Wannan ba littafi ba ne. Wannan ba jaka ba ce. (This is not a book, not a bag.)\nIn 1 and 5 \"ba\" comes twice. In 2, 3 and 4 only once.",
+   "evaluation": "1. Say no: \"Musa ya tafi.\"\n2. Say no: \"Binta tana karatu.\"\n3. Say no: \"Akwai gishiri.\"\n4. What does \"Yara ba su dawo ba\" mean?\n5. Say in Hausa: Musa has no book.\n6. Correct: \"Ladi ba ta zo.\"\nAnswers:\n1. Musa bai tafi ba.\n2. Binta ba ta karatu.\n3. Babu gishiri.\n4. The children did not come back.\n5. Musa ba shi da littafi.\n6. Ladi ba ta zo ba.",
+   "conclusion": "Pupils stand in two lines. A pupil of the first line says a yes-sentence, the opposite pupil answers with no. Then the lines change.",
+   "assignment": "1. Write the opposite: (a) Audu ya sayi hula. (b) Yara suna gudu. (c) Akwai kujera. (d) Mama tana da kwando.\n2. Write three things that are not in your classroom. Begin with \"Babu\".\n3. Write one true sentence about something that you did not do yesterday.\nAnswers:\n1. (a) Audu bai sayi hula ba. (b) Yara ba sa gudu. (c) Babu kujera. (d) Mama ba ta da kwando.\n3. Example: Ban je kasuwa ba jiya. (I did not go to the market yesterday.)",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Eh da a'a (yes and no)",
+     "alt": "A table with sentences that say yes on the left and the same sentences with no on the right: did not come, is not playing, has not, there is not, is not."
+    }
+   ]
+  },
+  {
+   "id": "p5-hausa-3-06",
+   "term": 3,
+   "week": 6,
+   "topic": "Sarautun Hausawa: A Fadar Sarki",
+   "subtopic": "Traditional rule: at the palace of the emir",
+   "minutes": 40,
+   "covers": [
+    "Tsarin Sarautun Hausawa"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. name people who help the emir and one task of each\n2. greet an emir and an elder with the right words\n3. behave politely as a guest in a palace\n4. tell about a visit in five sentences",
+   "materials": "Figure 1 on the board, name cards, a chair with a cloth, a cap or a head tie.",
+   "previous_knowledge": "Pupils know the order Sarki, Hakimi, Dagaci and Mai unguwa.",
+   "introduction": "Cover a chair with a cloth and set it in front. Walk slowly round it and whisper, \"Today this is not a chair, and our class is not a class. We are guests in the palace: fada.\" Ask, \"What do we have to do before we go in?\" Collect ideas about shoes, voice and greeting.",
+   "presentation": "Step 1: People in the palace. Draw Figure 1 on the board. Read and explain:\nSarki (emir): shi ne shugaba. (He is the leader.)\nWaziri (vizier): babban mai ba da shawara (chief adviser)\nDogari (palace guard): yana tsaron fada. (He guards the palace.) Many guards are dogarai.\nMakaɗi (drummer): yana buga ganga. (He beats the drum.)\nOther titles of the palace are Galadima and Madaki. In every emirate the tasks are a little different. A son of an emir is called yarima, a daughter gimbiya.\n\nStep 2: Words of respect. Practise with a quiet voice and a lowered head. Nobody has to kneel or bow down:\n\"Ranka ya daɗe!\" (May your life be long! to an emir or another great man)\n\"Ranki ya daɗe!\" (to a woman of high rank)\n\"Allah ya ja zamanin Sarki!\" (May God prolong the time of the emir!)\nTo an old neighbour a simple \"Barka da rana, Baba\" (Good afternoon, Father) with a friendly face is enough.\n\nStep 3: Good manners. Pupils read and act:\nMuna cire takalmi. (We take off our shoes.)\nMuna zama a hankali. (We sit down quietly.)\nMuna jira. (We wait.)\nMuna magana idan an ba mu izini. (We speak when we get permission.)\nAsk, \"Which of these rules is good in every house?\" (All of them.)\n\nStep 4: The visit. Give out name cards. The \"emir\" or \"sarauniya\" sits on the chair; vizier, guard and drummer stand at their places. Five pupils come as guests with a request:\nYARA: Ranka ya daɗe! (May your life be long!)\nWAZIRI: Me kuke so, yara? (What do you want, children?)\nYARA: Muna so mu gode. An gyara rijiyarmu. (We want to say thank you. Our well has been repaired.)\nSARKI: Na ji daɗi. Ku kula da ita. (I am glad. Take care of it.)\nYARA: Mun gode. Allah ya ja zamanin Sarki! (Thank you ...)\nChange the parts.\n\nStep 5: Tell about it. Pupils tell in five sentences with \"Mun ...\" (we did): Mun je fada. Mun cire takalmi. Mun gai da Sarki. Mun yi magana da Waziri. Mun dawo gida. (We went to the palace. We took off our shoes. We greeted the emir. We talked with the vizier. We came home.)\n\nBoard summary:\nA fadar Sarki (at the palace of the emir)\nSarki (emir), Waziri (vizier, chief adviser), dogari, dogarai (guard, guards), makaɗi (drummer)\nyarima (prince), gimbiya (princess)\nRanka ya daɗe! Ranki ya daɗe! (May your life be long!)\nMuna cire takalmi. (We take off our shoes.)\nMuna zama a hankali. (We sit down quietly.)\nMuna magana idan an ba mu izini. (We speak when we get permission.)\n1. Mun je fada. (We went to the palace.)\n2. Mun gai da Sarki. (We greeted the emir.)\n3. Mun dawo gida. (We came home.)\nRespect needs a quiet voice and an open ear.",
+   "evaluation": "1. What is \"fada\"?\n2. Who is the chief adviser of the emir?\n3. What do \"dogarai\" do?\n4. What does \"Ranka ya daɗe\" mean?\n5. Name two rules for guests in the palace.\n6. Say in Hausa: We went to the palace.\nAnswers:\n1. The palace of the emir\n2. The vizier (Waziri)\n3. They guard the palace.\n4. May your life be long!\n5. Any two: take off shoes, sit quietly, wait, speak with permission\n6. Mun je fada.",
+   "conclusion": "The drummer beats softly, the \"emir\" stands up, and all say together, \"Allah ya ja zamanin Sarki!\" Then the chair becomes a chair again.",
+   "assignment": "1. Write the visit in five sentences with \"Mun ...\".\n2. Match: Waziri, dogari, makaɗi with ganga, tsaro, shawara.\n3. Write two polite sentences that you would say to the oldest person of your street.\nAnswers:\n2. Waziri, shawara; dogari, tsaro; makaɗi, ganga\n3. Example: Barka da safiya, Baba. Yaya gida? (Good morning, Father. How is the house?)",
+   "figures": [
+    {
+     "n": 1,
+     "title": "A fadar Sarki (at the palace of the emir)",
+     "alt": "From left to right: a guard with a staff, the emir with a white turban on a large chair, the vizier standing beside him, a drummer with a drum."
+    }
+   ]
+  },
+  {
+   "id": "p5-hausa-3-07",
+   "term": 3,
+   "week": 7,
+   "topic": "Adon Magana: Karin Magana Huɗu",
+   "subtopic": "Beautiful speech: four more proverbs",
+   "minutes": 40,
+   "covers": [
+    "Adon Magana"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. say four proverbs and their word for word meaning\n2. explain what each proverb teaches\n3. choose the proverb that fits a situation\n4. use a proverb at the end of a small story",
+   "materials": "Four sheets with one proverb each, a pinch of salt on a spoon to show, cards with situations, Figure 1 on the board.",
+   "previous_knowledge": "Pupils know proverbs such as \"Hannu ɗaya ba ya ɗaukar jinka\" and \"Sannu ba ta hana zuwa\".",
+   "introduction": "Show the salt. \"Imagine soup without it. Nothing is wrong with the meat or the leaves, and still nobody wants to eat.\" Ask, \"What is the salt of our life? What makes everything better?\" Hear answers. Then say, \"The elders gave an answer, and it is the first proverb of today.\"",
+   "presentation": "Step 1: Hear and say. Read each proverb, then the class, then single pupils. Explain word by word.\n1. Ilimi gishirin zaman duniya. (Knowledge is the salt of life in this world.)\n2. Ruwa ba ya tsami banza. (Water does not turn sour for nothing.)\n3. Kama da wane ba ta wane. (To look like somebody is not to be that person.)\n4. Barewa ba ta gudu ɗanta ya yi rarrafe. (A gazelle does not run while its child crawls.)\n\nStep 2: What they teach. Ask first, then help:\n1 Without learning life has no taste. Go to school and go on learning.\n2 Everything has a reason. When a quiet friend is suddenly angry, ask what has happened.\n3 Do not judge by looks alone. A copy is not the real thing.\n4 Children often become like their parents. Parents, be a good example.\n\nStep 3: Which one fits. Draw Figure 1 on the board. Read a situation; pupils show with one to four fingers which proverb fits, and give the reason.\na) The daughter of a good tailor sews well, too. (4)\nb) A boy wears the shirt of a famous player, but he never trains. (3)\nc) Grandmother learns to read at the age of sixty. (1)\nd) Two friends do not speak to each other today. (2)\n\nStep 4: A story for a proverb. Tell the beginning: \"Bala looked sad and shouted at everybody. Aisha did not shout back. She sat down beside him and asked, 'Me ya faru?' Bala said, 'My dog is lost.' Together they looked for it.\" Ask, \"Which proverb would grandmother say now?\" (Ruwa ba ya tsami banza.) Then groups invent two or three sentences for one of the other proverbs and end with \"Shi ya sa ake cewa ...\" (That is why people say ...).\n\nStep 5: In talk. Say when a proverb is good: at the right moment, one is enough, and never to make somebody small before others. A child who uses a proverb to an elder speaks politely: \"An ce ...\" (It is said ...).\n\nBoard summary:\nKarin magana (proverbs)\n1. Ilimi gishirin zaman duniya. (Knowledge is the salt of life: learning makes life good.)\n2. Ruwa ba ya tsami banza. (Water does not turn sour for nothing: everything has a reason.)\n3. Kama da wane ba ta wane. (To look like somebody is not to be that person: do not judge by looks.)\n4. Barewa ba ta gudu ɗanta ya yi rarrafe. (A gazelle does not run while its child crawls: children become like their parents.)\nilimi (knowledge), gishiri (salt), barewa (gazelle), rarrafe (crawling)\nShi ya sa ake cewa ... (That is why people say ...)\nOne proverb at the right moment is enough.",
+   "evaluation": "1. Complete: Ilimi gishirin ____.\n2. Which proverb says that everything has a reason?\n3. What does \"barewa\" mean?\n4. Which proverb fits: a stone looks like gold, but it is not gold?\n5. Explain proverb 4 in your own words.\n6. When should we not use a proverb?\nAnswers:\n1. zaman duniya\n2. Ruwa ba ya tsami banza.\n3. Gazelle\n4. Kama da wane ba ta wane.\n5. Children often become like their parents.\n6. To make somebody small before other people",
+   "conclusion": "Say the first half of a proverb, the class the second half: \"Ruwa ba ya ...\" \"... tsami banza!\" Then change the roles.",
+   "assignment": "1. Learn two of the proverbs by heart and explain them at home.\n2. Write a story of three or four sentences that ends with one of the four proverbs.\n3. Ask an elder for a proverb in any language and tell what it teaches.\nAnswers:\n2. Example: Baba yana karatu kowace rana. Ladi ma tana son karatu. Shi ya sa ake cewa, \"Barewa ba ta gudu ɗanta ya yi rarrafe.\" (Father reads every day. Ladi loves reading too. That is why people say ...)",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Karin magana huɗu da darussansu (four proverbs and their lessons)",
+     "alt": "A table with four numbered proverbs and the lesson of each: learning; everything has a reason; do not judge by looks; children become like their parents."
+    }
+   ]
+  },
+  {
+   "id": "p5-hausa-3-08",
+   "term": 3,
+   "week": 8,
+   "topic": "Rubuta Gajeren Labari",
+   "subtopic": "Writing a short story: plan, draft, better, clean",
+   "minutes": 80,
+   "covers": [
+    "Gajerun Labarai"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. plan a story with who, where, problem, help and end\n2. write a story of eight to ten sentences in the past\n3. use time words and one or two spoken sentences\n4. improve the story with the help of a partner",
+   "materials": "Figure 1 on the board, one shoe, exercise books, coloured pencils.",
+   "previous_knowledge": "Pupils know the five questions of a story, the signs for speech and how to write a paragraph.",
+   "introduction": "Put one single shoe on the table. \"Where is the other one?\" Let pupils guess: lost in the mud, in the mouth of a dog, on the roof ... Say, \"Every one of your ideas is the beginning of a story. Today you will catch one of them on paper.\"",
+   "presentation": "Step 1: A story from one shoe. Draw Figure 1 on the board and look at the four pictures. The class says what happens in each. Then read the story together:\n\"Wata safiya Sani ya nemi takalminsa. (One morning Sani looked for his shoe.)\nTakalmi ɗaya kawai ya gani! (He saw only one shoe!)\nYa duba ƙarƙashin gado. Babu. (He looked under the bed. Nothing.)\nSai ya ji ƙara a waje. (Then he heard a noise outside.)\nYa fita da gudu. (He ran out.)\nKare yana wasa da takalmin! (The dog was playing with the shoe!)\nSani ya ce, 'Kawo, abokina!' (Sani said, 'Bring it, my friend!')\nKare ya ba shi takalmin. (The dog gave him the shoe.)\nA ƙarshe Sani ya tafi makaranta da takalma biyu.\" (In the end Sani went to school with two shoes.)\n\nStep 2: Find the bones. Pupils find who (Sani, kare), where (a gida, a waje), problem (takalmi ɗaya kawai), help (ya ji ƙara), end (takalma biyu). Underline the time words: wata safiya (one morning), sai (then), a ƙarshe (in the end).\n\nStep 3: Plan your own. Offer three beginnings: a lost thing; a strange noise at night; a visitor whom nobody expected. Every pupil draws five boxes and writes key words in them. Then pupils tell their story to a partner in one minute. The partner asks one question: \"Me ya faru sannan?\" (What happened then?)\nEnd of the first period.\n\nStep 4: The first draft. Write quietly for about fifteen minutes. Helps on the board:\nWata rana ... (One day ...) Wata safiya ... (One morning ...)\nSai ... (Then ...) Bayan haka ... (After that ...) A ƙarshe ... (In the end ...)\nya ga (he saw), ta ji (she heard), sun nema (they looked for), ya samu (he found), ta yi dariya (she laughed)\nWhoever lacks a Hausa word writes the English word and asks later.\n\nStep 5: Make it better. Partners read each other's story and give one star and one wish: one thing that is good, one place where they want to know more. Then each writer checks: capital letters, signs, hooks, ya or ta, speech marks. Show on the board how one sentence grows: \"Ya ga kare.\" \"Ya ga babban kare a bakin ƙofa.\" (He saw a big dog at the door.)\n\nStep 6: Clean copy and reading. Write the story neatly with a title. Three or four pupils read to the class, slowly and with a voice for each speaker. The listeners say which moment they liked best.\n\nBoard summary:\nRubuta gajeren labari (writing a short story)\n1. Su wa? (Who?) 2. A ina? (Where?) 3. Matsala (problem) 4. Taimako (help) 5. Ƙarshe (end)\nTime words: wata rana (one day), wata safiya (one morning), sai (then), bayan haka (after that), a ƙarshe (in the end)\nExample: Takalmin Sani (Sani's shoe)\nWata safiya Sani ya nemi takalminsa. (One morning Sani looked for his shoe.)\nSai ya ji ƙara a waje. (Then he heard a noise outside.)\nKare yana wasa da takalmin! (The dog was playing with the shoe!)\nSani ya ce, \"Kawo, abokina!\" (Bring it, my friend!)\nA ƙarshe ya tafi makaranta da takalma biyu. (In the end he went to school with two shoes.)\nPlan, draft, make it better, copy cleanly.",
+   "evaluation": "1. What was the problem of Sani?\n2. What helped him to find the shoe?\n3. Name the five boxes of the plan.\n4. Which words begin the end of a story?\n5. Make this sentence longer: \"Ladi ta ga kaza.\"\n6. What does \"one star and one wish\" mean?\nAnswers:\n1. He found only one shoe.\n2. He heard a noise outside.\n3. Who, where, problem, help, end (su wa, a ina, matsala, taimako, ƙarshe)\n4. A ƙarshe (in the end)\n5. Example: Ladi ta ga babbar kaza a gona. (Ladi saw a big hen on the farm.)\n6. One thing that is good and one place that could tell more",
+   "conclusion": "Hang the clean stories on a string along the wall. Everyone reads two stories of others before going out and draws a star on a slip for one of them.",
+   "assignment": "1. Read your story to your family and ask what they liked.\n2. Put in order: (a) A ƙarshe ta sami littafin a kan bishiya! (b) Wata rana Binta ta nemi littafinta. (c) Sai ta ga biri. (d) Ta duba a jaka. Babu.\n3. Write three sentences for the beginning of a new story: a noise at night.\nAnswers:\n2. b, d, c, a\n3. Example: Wani dare Audu yana barci. Sai ya ji ƙara. Ya tashi a hankali. (One night Audu was sleeping. Then he heard a noise. He got up quietly.)",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Takalmin Sani (the shoe of Sani)",
+     "alt": "Four pictures. 1 Sani is sad beside one shoe. 2 He bends to look under the bed. 3 The dog sits beside the other shoe and Sani points at it. 4 He walks to school with two shoes."
+    }
+   ]
+  },
+  {
+   "id": "p5-hausa-3-09",
+   "term": 3,
+   "week": 9,
+   "topic": "Gajeriyar Waƙa: Hannuwana",
+   "subtopic": "A short poem: my hands",
+   "minutes": 40,
+   "covers": [
+    "Gajerun Waƙoƙi"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. read a poem of three verses with the right pauses\n2. show with movements that they understand it\n3. find words that rhyme\n4. write a new verse with the pattern \"Da su nake ...\"",
+   "materials": "The poem on the board, paper and pencils to draw round the hand.",
+   "previous_knowledge": "Pupils know the poem Farin Wata, the word ɗango and lines that end alike.",
+   "introduction": "Without a word, let your hands tell a story: wash, write, wave, clap, carry, comfort. Pupils name what they see in Hausa. Ask, \"How many things have your hands done since you woke up?\" Count together.",
+   "presentation": "Step 1: Listen and move. Say that the poem was made for this class. Read it with movements:\n\"Hannuwana biyu ne, (My hands are two,)\nSuna aiki tare. (They work together.)\nƊaya yana riƙe littafi, (One holds a book,)\nƊaya yana rubuta labari. (One writes a story.)\n\nDa su nake wanke fuska, (With them I wash my face,)\nDa su nake ɗaukar ruwa, (With them I carry water,)\nDa su nake gai da Kaka, (With them I greet Grandmother,)\nDa su nake tafi da waƙa. (With them I clap to a song.)\n\nBa sa duka, ba sa sata, (They do not beat, they do not steal,)\nSuna taimakon kowa. (They help everybody.)\nHannuwana, na gode, (My hands, I thank you,)\nGobe ma mu yi aiki tare!\" (Tomorrow too let us work together!)\n\nStep 2: Words. Explain riƙe (to hold), duka (beating), sata (stealing), tafi (clapping). Show that tafi has two meanings: tafi (clapping) and ya tafi (he went); the sentence tells which one. A verse is called baiti. This poem has three verses of four lines.\n\nStep 3: Rhyme and repeat. Pupils look for lines that end alike: littafi, labari (i); fuska, ruwa, Kaka, waƙa (a). Which words begin four lines? (Da su nake: with them I ...) Why does the poet repeat them? (It gives a beat; we can clap to it.)\n\nStep 4: Speak together. Three groups take one verse each. They read, practise with movements and speak their verse to the class. All join in the last line. A pupil who cannot use one or both hands shows the verse in another way, for example with voice, head or foot, or helps to beat the rhythm.\n\nStep 5: A new verse. Every pupil draws round one hand. In each finger they write one good deed with \"Da su nake ...\":\nDa su nake shuka fure. (With them I plant a flower.)\nDa su nake goge allo. (With them I clean the board.)\nDa su nake ɗaga ƙanina. (With them I lift up my little brother.)\nTwo or three pupils read their fingers like a poem.\n\nBoard summary:\nWaƙa: Hannuwana (my hands)\nHannuwana biyu ne,\nSuna aiki tare.\nƊaya yana riƙe littafi,\nƊaya yana rubuta labari.\n\nDa su nake wanke fuska,\nDa su nake ɗaukar ruwa,\nDa su nake gai da Kaka,\nDa su nake tafi da waƙa.\n\nBa sa duka, ba sa sata,\nSuna taimakon kowa.\nHannuwana, na gode,\nGobe ma mu yi aiki tare!\nbaiti (verse), ɗango (line), riƙe (to hold), duka (beating), sata (stealing), tafi (clapping)\nlittafi, labari: they end alike.\nDa su nake goge allo. (With them I clean the board.)",
+   "evaluation": "1. What is the poem about?\n2. How many verses has it, and how many lines are in each?\n3. What do the hands never do?\n4. Name two words of verse 2 that end alike.\n5. What does \"Da su nake wanke fuska\" mean?\n6. Say one verse by heart.\nAnswers:\n1. My two hands and what they do\n2. Three verses of four lines\n3. They do not beat and do not steal.\n4. Any two of fuska, ruwa, Kaka, waƙa\n5. With them I wash my face.\n6. Listen for clear words and pauses.",
+   "conclusion": "Pupils hold up their hands, look at them and say the last two lines. Then they shake hands with a neighbour or greet with a nod.",
+   "assignment": "1. Learn one verse by heart.\n2. Write four lines about your feet (ƙafafuna) or your eyes (idanuna) with \"Da su nake ...\".\n3. Do one kind thing with your hands today. Write it in one Hausa sentence.\nAnswers:\n2. Example: Da su nake gudu, da su nake wasa, da su nake zuwa makaranta, da su nake rawa. (With them I run, play, go to school, dance.)"
+  },
+  {
+   "id": "p5-hausa-3-10",
+   "term": 3,
+   "week": 10,
+   "topic": "Maimaitawa: Zagayen Harshe",
+   "subtopic": "Revision of the year: the round of six stations",
+   "minutes": 40,
+   "covers": [],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. read and say large numbers and the time\n2. build and change simple sentences\n3. tell facts about names, crafts, rulers and the naming ceremony\n4. show with one piece of work what they have learnt best",
+   "materials": "Six sheets with the tasks of Figure 1, hung at six places, slips for points, a bell or a tin.",
+   "previous_knowledge": "Pupils have finished the lessons of the year.",
+   "introduction": "Draw a winding road with six stops on the board. \"A traveller wants to go from September to July, through our whole Hausa year, in one lesson. At each stop he must answer, or the gate stays shut.\" Ring the bell: \"Mu tafi!\" (Let us go!)",
+   "presentation": "Step 1: Get ready. Draw Figure 1 on the board. Divide the class into six groups. Each group stands at one station. It has about four minutes, writes the answers on one sheet, and moves on when the bell rings. Rule: the group speaks Hausa when it can and helps those who are slow.\n\nStep 2: Stations one to three. The tasks are:\n1 Ƙidaya: read 3,405; 8,120; the time 7:30.\n2 Jimloli: put in order: jiya, Audu, a kasuwa, ya sayi, hula. Then say no: \"Ladi ta zo.\"\n3 Kalmomi: the female of sarki, malami, zakara; the plural of riga, mota, yaro.\n\nStep 3: Stations four to six.\n4 Al'adu: Who is Gambo? What does a baduku make? Who is under the Hakimi? On which day is the naming ceremony?\n5 Adon magana: complete \"Ilimi gishirin ...\"; make a comparison with kamar; say the frog twister three times.\n6 Rubutu: put in the signs: Baba ya ce ku zo yara\n\nStep 4: Check together. Come back to the places. Read out the answers and let groups count one point for each right part:\n1 dubu uku da ɗari huɗu da biyar; dubu takwas da ɗari da ashirin; ƙarfe bakwai da rabi\n2 Audu ya sayi hula a kasuwa jiya. Ladi ba ta zo ba.\n3 sarauniya, malama, kaza; riguna, motoci, yara\n4 The child born after twins; things of leather; the Dagaci; the seventh day\n5 zaman duniya; for example laushi kamar auduga; Kwaɗo ya hau kan kwando.\n6 Baba ya ce, \"Ku zo, yara!\"\nGo once more over the station where most groups had trouble.\n\nStep 5: My best piece. Every pupil looks through the exercise book, chooses the best page of the year and writes under it: \"Ina alfahari da wannan domin ...\" (I am proud of this because ...). Some read it out. Say one true word of praise to the class.\n\nBoard summary:\nZagayen harshe (the round of the language)\nƘidaya: 3,405: dubu uku da ɗari huɗu da biyar; 8,120: dubu takwas da ɗari da ashirin\nAgogo: 7:30: ƙarfe bakwai da rabi\nJimla: Audu ya sayi hula a kasuwa jiya. (Audu bought a cap in the market yesterday.)\nKorewa: Ladi ba ta zo ba. (Ladi did not come.)\nKalmomi: sarki, sarauniya; malami, malama; zakara, kaza; riga, riguna; mota, motoci; yaro, yara\nAl'adu: Gambo, baduku, Hakimi, Dagaci, bikin suna a rana ta bakwai\nAdon magana: Ilimi gishirin zaman duniya.\nRubutu: Baba ya ce, \"Ku zo, yara!\"\nIna alfahari da wannan domin ... (I am proud of this because ...)",
+   "evaluation": "1. Read in Hausa: 6,250.\n2. Say in Hausa: half past four.\n3. Say no: \"Yara suna wasa.\"\n4. What is the plural of \"ɗalibi\"?\n5. What does a \"marini\" do?\n6. Complete: Kwaɗo ya hau kan ____.\n7. What does \"Allah ya raya shi\" mean, and when do we say it?\nAnswers:\n1. dubu shida da ɗari biyu da hamsin\n2. ƙarfe huɗu da rabi\n3. Yara ba sa wasa.\n4. ɗalibai\n5. He dyes cloth.\n6. kwando\n7. May God let him grow up; at the birth or naming of a boy",
+   "conclusion": "Stand in a circle. Each pupil says one Hausa word that he or she will take along into Primary 6. The teacher ends with \"Sai shekara mai zuwa!\" (Until next year!)",
+   "assignment": "1. Write six sentences about the things you learnt: \"Na koyi ...\" (I learnt ...)\n2. Choose three lessons that were difficult and read their board summaries again.\n3. In the holidays, speak or read a little Hausa every day, for example names of things in the market.\nAnswers:\n1. Example: Na koyi ƙidaya har dubu goma. Na koyi karya harshe. (I learnt to count to ten thousand. I learnt tongue twisters.)",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Tashoshi shida (the six stations)",
+     "alt": "A road with six numbered stations: 1 ƙidaya numbers and time, 2 jimloli sentences, 3 kalmomi words, 4 al'adu culture, 5 adon magana beautiful speech, 6 rubutu writing."
+    }
+   ]
+  }
+ ]
+}

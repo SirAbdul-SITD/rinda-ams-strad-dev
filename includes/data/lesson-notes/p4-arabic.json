@@ -1,0 +1,834 @@
+{
+ "level": "Primary 4",
+ "subject": "Arabic",
+ "names": [
+  "Arabic",
+  "Arabic Language",
+  "Arabic Studies",
+  "Arabic Lang",
+  "اللغة العربية"
+ ],
+ "notes": [
+  {
+   "id": "p4-arabic-1-01",
+   "term": 1,
+   "week": 1,
+   "topic": "أَسْمَعُ وَأُكَرِّرُ",
+   "subtopic": "I listen and repeat: sentences that grow",
+   "minutes": 40,
+   "covers": [
+    "يطالب المدرس الالاميذ ةإعادة مااسامعوه.",
+    "يطالب المدرس الالاميذ ةإعادة ما مااسامعوه منو."
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. listen to a sentence without speaking\n2. repeat a sentence of up to four words exactly\n3. say new and beautiful in Arabic\n4. make a short sentence longer by one word",
+   "materials": "A new book, a bag, a pen, Figure 1, chalk.",
+   "previous_knowledge": "Pupils can say and read \"hādhā kitābun\" and know the names of school things.",
+   "introduction": "Whisper an English sentence into the ear of the first pupil in a row: \"The big dog sleeps.\" It goes from ear to ear. The last pupil says it aloud. Has it changed on the way? Say, \"Good ears bring every word home. Today we train our ears in Arabic.\"",
+   "presentation": "Step 1: Ears first. Tell the class the order for today: first I listen, then I think, then I repeat.\nI listen, asmaʿu: أَسْمَعُ\nI repeat, ukarriru: أُكَرِّرُ\nSay each word with a sign: a hand behind the ear, then a circle in the air. Pupils do the same.\n\nStep 2: The sentence grows. Hold up the new book. Say the first sentence two times. The class repeats. Then add one word at a time.\nهٰذَا كِتَابٌ.‏\nهٰذَا كِتَابٌ جَدِيدٌ.‏\nهٰذَا كِتَابٌ جَدِيدٌ وَجَمِيلٌ.‏\nhādhā kitābun jadīdun wa jamīlun: This is a new and beautiful book. New words: jadīd, new; jamīl, beautiful. Draw Figure 1. The sentence climbs like a stair.\n\nStep 3: Words with the round tā. Now take the bag. The describing words also take the round tā.\nهٰذِهِ حَقِيبَةٌ.‏\nهٰذِهِ حَقِيبَةٌ جَدِيدَةٌ.‏\nهٰذِهِ حَقِيبَةٌ جَدِيدَةٌ وَجَمِيلَةٌ.‏\nPupils repeat each stair two times.\n\nStep 4: Repeat what you heard. Say one of the sentences only once, clearly. Point to a pupil, who gives it back. If a word is lost, the class helps with the first sound only. Do it with eight pupils and mix short and long sentences.\n\nStep 5: Repeat and pass on. Pupils sit in groups of four. The first says a sentence with a thing from the desk, for example \"hādhā qalamun\". The second repeats it and adds jadīd. The third repeats all and adds \"wa jamīl\". The fourth says the whole sentence once more and chooses a new thing.\n\nBoard summary:\nI listen, asmaʿu: أَسْمَعُ\nI repeat, ukarriru: أُكَرِّرُ\nnew, jadīdun: جَدِيدٌ / جَدِيدَةٌ\nbeautiful, jamīlun: جَمِيلٌ / جَمِيلَةٌ\nThe sentence grows:\nهٰذَا كِتَابٌ.‏\nهٰذَا كِتَابٌ جَدِيدٌ.‏\nهٰذَا كِتَابٌ جَدِيدٌ وَجَمِيلٌ.‏\nThis is a book. This is a new book. This is a new and beautiful book.\nWith the round tā:\nهٰذِهِ حَقِيبَةٌ جَدِيدَةٌ.‏\nFirst I listen to the end of the sentence. Then I repeat every word. If I did not hear well, I ask again politely.\nSay it with qalam too: a new pen.",
+   "evaluation": "1. What does asmaʿu mean?\n2. Repeat this sentence after the teacher: هٰذَا كِتَابٌ جَدِيدٌ.‏\n3. What does the sentence of question 2 mean?\n4. Which form fits the bag? هٰذِهِ حَقِيبَةٌ ____.‏\nجَمِيلٌ / جَمِيلَةٌ\n5. Make the sentence longer by one word: هٰذَا قَلَمٌ.‏\n6. What do we do first: listen or repeat?\nAnswers:\n1. I listen\n2. hādhā kitābun jadīdun\n3. This is a new book.\n4. جَمِيلَةٌ\n5. For example: هٰذَا قَلَمٌ جَدِيدٌ.‏\n6. Listen",
+   "conclusion": "Play the whisper game again with an Arabic sentence, \"hādhā kitābun jadīdun\". The first and the last pupil say it one after the other. The class judges with thumbs whether it came home whole.",
+   "assignment": "1. Copy the three stairs with kitāb and read them aloud.\n2. Make the same three stairs with qalam.\n3. Say a short Arabic sentence to somebody at home. The person repeats it.\nAnswers:\n2. هٰذَا قَلَمٌ.‏\nهٰذَا قَلَمٌ جَدِيدٌ.‏\nهٰذَا قَلَمٌ جَدِيدٌ وَجَمِيلٌ.‏",
+   "figures": [
+    {
+     "n": 1,
+     "title": "The sentence grows like a stair",
+     "alt": "Three steps, each wider than the one above, with Arabic sentences: this is a book; this is a new book; this is a new and beautiful book. A book lies beside them."
+    }
+   ]
+  },
+  {
+   "id": "p4-arabic-1-02",
+   "term": 1,
+   "week": 2,
+   "topic": "حِوَارٌ: مِنْ أَيْنَ أَنْتَ؟",
+   "subtopic": "A dialogue: Who are you and where are you from?",
+   "minutes": 40,
+   "covers": [
+    "يطالب المدرس الالاميذ ةإجراة ا وار الت يط..",
+    "يطالب المدرس الالاميذ ةإعادة ما مااسامعوه منو."
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. ask who somebody is\n2. ask and tell where somebody comes from\n3. say a dialogue of eight lines with a partner\n4. use the right words for a boy and for a girl",
+   "materials": "Figure 1, paper strips with names of towns, a simple map of Nigeria if there is one.",
+   "previous_knowledge": "Pupils can greet in Arabic and know \"anta\" and \"anti\". Some remember \"min ayna\" from Primary 2.",
+   "introduction": "Put on a hat or a scarf and come in as a stranger. Say, \"Ṣabāḥu l-khayr!\" and look about you. Ask the class in English, \"What would you like to know about a new child in our class?\" (name, town, age) Write the first two on the board.",
+   "presentation": "Step 1: Two questions. Say them and let the class repeat.\nWho are you? (to a boy), man anta? مَنْ أَنْتَ؟\nWho are you? (to a girl), man anti? مَنْ أَنْتِ؟\nWhere are you from? (to a boy), min ayna anta? مِنْ أَيْنَ أَنْتَ؟\nWhere are you from? (to a girl), min ayna anti? مِنْ أَيْنَ أَنْتِ؟\nMan, who, and min, from, look alike. The small sign tells them apart: a above, i below. \"Who are you?\" can sound sharp when it stands alone, so greet first and smile. The friendlier question is the one from Primary 1, \"What is your name?\": mā smuka to a boy, mā smuki to a girl.\n\nStep 2: The answers. Two words begin every answer.\nI am ..., anā: أَنَا\nI am from Kano, anā min Kānū: أَنَا مِنْ كَانُو.‏\nOther towns: أَبُوجَا ، كَادُونَا ، لَاغُوسَ\nRead them together: Abūjā, Kādūnā, Lāghūsa.\n\nStep 3: Listen to the talk. Draw Figure 1. Read with two voices, then ask in English, \"Who comes from Kano? Who comes from Abuja?\"\nيُوسُفُ: صَبَاحُ الْخَيْرِ. مَنْ أَنْتِ؟\nمَرْيَمُ: صَبَاحُ النُّورِ. أَنَا مَرْيَمُ.‏\nيُوسُفُ: أَنَا يُوسُفُ.‏\nمَرْيَمُ: مِنْ أَيْنَ أَنْتَ يَا يُوسُفُ؟\nيُوسُفُ: أَنَا مِنْ أَبُوجَا. وَأَنْتِ؟\nمَرْيَمُ: أَنَا مِنْ كَانُو.‏\nيُوسُفُ: أَهْلًا وَسَهْلًا!‏\nمَرْيَمُ: شُكْرًا.‏\n\nStep 4: Repeat line by line. The class says each line after you. Then boys read Yusuf and girls read Maryam; then the other way round with other names. In pairs pupils read the talk two times.\n\nStep 5: Our own talk. Each pupil draws a strip with a town and plays a child from that town. Partners greet, ask \"man\" and \"min ayna\", and answer. If two boys talk, both say anta; two girls both say anti. Four pairs show it. Remind the class: we tell our name and town to a new classmate, but we do not tell a stranger where our house is.\n\nBoard summary:\nwho, man: مَنْ\nfrom, min: مِنْ\nwhere, ayna: أَيْنَ\nWho are you?\nمَنْ أَنْتَ؟ / مَنْ أَنْتِ؟\nI am Yusuf.\nأَنَا يُوسُفُ.‏\nWhere are you from?\nمِنْ أَيْنَ أَنْتَ؟ / مِنْ أَيْنَ أَنْتِ؟\nI am from Kano.\nأَنَا مِنْ كَانُو.‏\nAnd you?\nوَأَنْتَ؟ / وَأَنْتِ؟\nWelcome! أَهْلًا وَسَهْلًا!‏\nanta and wa anta: we speak to a boy. anti and wa anti: we speak to a girl. anā is the same for boys and girls.\nA name and a town are enough. We do not tell a stranger where our house is.",
+   "evaluation": "1. Ask a girl in Arabic who she is.\n2. What does this question mean? مِنْ أَيْنَ أَنْتَ؟\n3. Where does Maryam in the talk come from?\n4. Answer in Arabic: You are from Kaduna.\n5. Which word means \"from\": man or min?\n6. What does Yusuf say at last to welcome Maryam?\nAnswers:\n1. مَنْ أَنْتِ؟\n2. Where are you from? (said to a boy)\n3. From Kano\n4. أَنَا مِنْ كَادُونَا.‏\n5. min\n6. أَهْلًا وَسَهْلًا!‏",
+   "conclusion": "Walk through the class as the stranger. Stop at some desks and ask one of the two questions. The pupil answers with his or her real name or town.",
+   "assignment": "1. Copy the talk and read it with somebody.\n2. Write two sentences about yourself: anā ... and anā min ...\n3. Put the words in order: أَنْتَ ، أَيْنَ ، مِنْ\nAnswers:\n3. مِنْ أَيْنَ أَنْتَ؟",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Where are you from?",
+     "alt": "Two children talk. Yusuf, a boy at the right, asks a girl in Arabic where she is from. Maryam, at the left, answers that she is from Kano."
+    }
+   ],
+   "care": "Read this first: Children tell name and town only. Say clearly that they never tell a stranger where their house is."
+  },
+  {
+   "id": "p4-arabic-1-03",
+   "term": 1,
+   "week": 3,
+   "topic": "ثَاءٌ وَذَالٌ وَظَاءٌ وَضَادٌ",
+   "subtopic": "Four sounds with the tip of the tongue",
+   "minutes": 40,
+   "covers": [
+    "يخابر المدرس مقدرة الالاميذ على النطق ال لي\" ةالندوص المخاارة."
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. say th, dh and ẓ with the tongue between the teeth\n2. say the heavy ḍ\n3. read eight words with these letters clearly\n4. read three short sentences aloud",
+   "materials": "Letter cards, Figure 1, a small mirror if there is one.",
+   "previous_knowledge": "Pupils can say heavy and light sounds such as ṭ and t, ṣ and s.",
+   "introduction": "Say slowly, \"three things there\". Ask, \"Where is the tip of your tongue?\" Pupils look into the mirror or at a friend: the tip comes out a little between the teeth. Say kindly, \"In everyday talk many of us say t and d in these words. In Arabic the difference can change a word, so today the tongue comes out to work.\"",
+   "presentation": "Step 1: th and dh. Hold up the two cards.\nthā, th as in \"three\", without voice: ث\ndhāl, th as in \"this\", with voice: ذ\na fox, thaʿlabun: ثَعْلَبٌ\nthree, thalāthatun: ثَلَاثَةٌ\ngold, dhahabun: ذَهَبٌ\na fly, dhubābatun: ذُبَابَةٌ\nPupils put two fingers on the throat. At dh it hums, at th it is still. The word hādhā also has dhāl in it.\n\nStep 2: ẓ, the heavy sister of dh. The tongue stays between the teeth, its back goes up, the sound grows dark.\n‏ẓā: ظ\nan envelope, ẓarfun: ظَرْفٌ\nglasses, naẓẓāratun: نَظَّارَةٌ\nSay dha, ẓa, dha, ẓa with the class.\n\nStep 3: ḍ, the heavy d. Here the tongue does not come out. Its tip and sides press behind and beside the upper teeth, its back goes up, and the sound is dark.\nḍād: ض\na frog, ḍifdaʿun: ضِفْدَعٌ\nearth, ground, arḍun: أَرْضٌ\nArabic is sometimes called \"the language of ḍād\", because this sound is so special.\n\nStep 4: Read the words. Draw Figure 1 and point. Pupils read each word two times. Then look at the bodies of the letters: ḍād has a dot, its brother ṣād has none; ẓā has a dot, its brother ṭā has none. One dot makes another letter!\n\nStep 5: Read sentences aloud. Write three sentences. Read them, then let rows, pairs and single pupils read.\nهٰذَا ثَعْلَبٌ.‏\nهٰذِهِ نَظَّارَةٌ.‏\nالضِّفْدَعُ صَغِيرٌ.‏\nThis is a fox. These are glasses. The frog is small. In the last one the lām of al- is silent; we say aḍ-ḍifdaʿu. We learn more about that in three weeks. Praise a clear sound more than a fast one.\n\nBoard summary:\nTongue between the teeth:\nthā, as in \"three\": ث\na fox, thaʿlabun: ثَعْلَبٌ\nthree, thalāthatun: ثَلَاثَةٌ\ndhāl, as in \"this\": ذ\ngold, dhahabun: ذَهَبٌ\na fly, dhubābatun: ذُبَابَةٌ\nẓā, heavy and dark: ظ\nan envelope, ẓarfun: ظَرْفٌ\nglasses, naẓẓāratun: نَظَّارَةٌ\nTongue inside, heavy d:\nḍād: ض\na frog, ḍifdaʿun: ضِفْدَعٌ\nearth, arḍun: أَرْضٌ\nهٰذَا ثَعْلَبٌ.‏\nهٰذِهِ نَظَّارَةٌ.‏\nالضِّفْدَعُ صَغِيرٌ.‏\nWe read slowly and make every sound clear. One dot can make another letter.\nFor the first three, the tip of the tongue comes out a little.",
+   "evaluation": "1. Which letter sounds like th in \"three\"?\n2. What does this word mean? ذَهَبٌ\n3. Read this word: ضِفْدَعٌ\n4. Which two letters have the same body? ط ، ث ، ظ\n5. For which of these sounds does the tongue stay inside: dh, th or ḍ?\n6. Read the sentence and tell its meaning: هٰذَا ثَعْلَبٌ.‏\nAnswers:\n1. ث (thā)\n2. Gold\n3. ḍifdaʿun\n4. ط ، ظ\n5. ḍ\n6. hādhā thaʿlabun: This is a fox.",
+   "conclusion": "Hold up the four letter cards in turn, faster and faster. The class makes the sound. End with the frog: everybody says \"ḍifdaʿ\" and jumps once on the spot.",
+   "assignment": "1. Read the eight words three times aloud. Look into a mirror if you have one.\n2. Write the letters ث ، ذ ، ظ ، ض five times each.\n3. Draw a fox and a frog. Write a sentence with hādhā below each.\nAnswers:\n3. هٰذَا ثَعْلَبٌ.‏\nهٰذَا ضِفْدَعٌ.‏",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Four words with four special sounds",
+     "alt": "Four pictures with a letter and an Arabic word. Above: a fox with thā, a fly with dhāl. Below: glasses with ẓā, a frog with ḍād. Not to scale."
+    }
+   ],
+   "care": "Read this first: Never laugh at the way a child or a family speaks English or Arabic. A child with a lisp, missing teeth or a speech difficulty takes part as far as he or she can and is not made to say the words alone."
+  },
+  {
+   "id": "p4-arabic-1-04",
+   "term": 1,
+   "week": 4,
+   "topic": "عَلَى الطَّرِيقِ",
+   "subtopic": "Modern means of transport on land",
+   "minutes": 40,
+   "covers": [
+    "ي أؿ المدرس سيلة شفةية ليعرؼ قدرة معرااة\" للمفردات الماعلقة ةالموا لات ا ديثة",
+    "يخابر المدرس مقدرة الالاميذ على قراةة المفردات قراةة حيحة."
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. name six means of transport on land in Arabic\n2. read the six words aloud\n3. answer the question \"What is this?\" about a vehicle\n4. count vehicles and say the number in Arabic",
+   "materials": "Figure 1, small toy cars or vehicles made from boxes, word cards.",
+   "previous_knowledge": "Pupils can use hādhā and hādhihi and count to ten in Arabic.",
+   "introduction": "Say, \"Close your eyes and listen to the road.\" Make sounds: a horn, a bicycle bell, the long whistle of a train. Pupils guess. Ask, \"What did you see on the road this morning?\" Write four answers in English.",
+   "presentation": "Step 1: Six words. Draw Figure 1. Say each word three times; first the class listens, then it repeats.\na car, sayyāratun: سَيَّارَةٌ\na bus, ḥāfilatun: حَافِلَةٌ\na bicycle, darrājatun: دَرَّاجَةٌ\na motorcycle, darrājatun nāriyyatun: دَرَّاجَةٌ نَارِيَّةٌ\na lorry, shāḥinatun: شَاحِنَةٌ\na train, qiṭārun: قِطَارٌ\nThe motorcycle is a \"bicycle with fire\", because it has an engine. In sayyāra and darrāja one letter has the shadda.\n\nStep 2: Which vehicle is it? Give riddles in English; pupils answer in Arabic.\n\"I have two wheels and no engine.\" (darrāja)\n\"I run on rails and I am very long.\" (qiṭār)\n\"I carry many sacks and boxes.\" (shāḥina)\n\"Many people sit in me together.\" (ḥāfila)\n\nStep 3: Ask and answer. Point to the pictures.\nمَا هٰذِهِ؟\nهٰذِهِ حَافِلَةٌ.‏\nمَا هٰذَا؟\nهٰذَا قِطَارٌ.‏\nFive of the words have the round tā, so they take hādhihi. Only qiṭār takes hādhā. Partners ask each other about all six pictures.\n\nStep 4: Read the cards. Hide the pictures and show the word cards. Pupils read a card and drive the vehicle in the air. Then lay cards and pictures on the table; pupils put the pairs together and read aloud.\n\nStep 5: Count the road. Name a road near the school. Ask pupils what they see there often. If a safe place inside the school fence has a view of the road, count for five minutes together; if not, use the toys. Say, \"sayyāra: sitta! darrāja: arbaʿa!\" and write the Arabic figures. Pupils never go to the roadside alone to count.\n\nBoard summary:\nOn the road, ʿala ṭ-ṭarīqi: عَلَى الطَّرِيقِ\na car, sayyāratun: سَيَّارَةٌ\na bus, ḥāfilatun: حَافِلَةٌ\na bicycle, darrājatun: دَرَّاجَةٌ\na motorcycle: دَرَّاجَةٌ نَارِيَّةٌ\na lorry, shāḥinatun: شَاحِنَةٌ\na train, qiṭārun: قِطَارٌ\nWhat is this?\nمَا هٰذِهِ؟\nThis is a bus.\nهٰذِهِ حَافِلَةٌ.‏\nThis is a train.\nهٰذَا قِطَارٌ.‏\nThe train runs on rails. The other vehicles run on the road.\nVehicles take us and our goods from place to place.\nChildren watch vehicles only from a safe place inside the fence, never from the edge of the road.",
+   "evaluation": "1. What is a car in Arabic?\n2. What does this word mean? شَاحِنَةٌ\n3. Which vehicle has two wheels and no engine? Say it in Arabic.\n4. Answer in Arabic for a picture of a bus: مَا هٰذِهِ؟\n5. Which of the six words takes hādhā?\n6. Read this word: دَرَّاجَةٌ\nAnswers:\n1. سَيَّارَةٌ\n2. A lorry\n3. دَرَّاجَةٌ\n4. هٰذِهِ حَافِلَةٌ.‏\n5. qiṭār: قِطَارٌ\n6. darrājatun",
+   "conclusion": "Five pupils stand behind each other as a train. When you call a vehicle, they move as it does: slowly, ringing, or puffing along the rails. The class says the word.",
+   "assignment": "1. Copy the six words and draw two of the vehicles.\n2. Write a sentence with hādhihi for the car and with hādhā for the train.\n3. Ask an adult which vehicle he or she used most in childhood. Tell the class.\nAnswers:\n2. هٰذِهِ سَيَّارَةٌ.‏\nهٰذَا قِطَارٌ.‏",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Six means of transport on land",
+     "alt": "Six pictures from right to left with Arabic words: car, bus; bicycle, motorcycle; lorry, train on rails. The sizes are not to scale."
+    }
+   ],
+   "care": "Read this first: Count vehicles only from inside the school fence with an adult, or use toys. No child goes to the roadside for this lesson."
+  },
+  {
+   "id": "p4-arabic-1-05",
+   "term": 1,
+   "week": 5,
+   "topic": "فِي الْمَاءِ وَفِي الْجَوِّ",
+   "subtopic": "Means of transport on water and in the air",
+   "minutes": 40,
+   "covers": [
+    "ي أؿ المدرس سيلة شفةية ليعرؼ قدرة معرااة\" للمفردات الماعلقة ةالموا لات ا ديثة",
+    "يخابر المدرس مقدرة الالاميذ على قراةة المفردات قراةة حيحة."
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. name a canoe or boat, a ship, an aeroplane and a helicopter in Arabic\n2. say where each one moves: road, water or air\n3. sort eight vehicles into three groups\n4. read the words and three sentences",
+   "materials": "Paper for folding a boat and an aeroplane, a bowl of water, Figure 1.",
+   "previous_knowledge": "Pupils know six means of transport on land.",
+   "introduction": "Fold a sheet of paper into an aeroplane and let it fly over an empty corner of the class. Put a paper boat on the bowl of water. Ask, \"Can my car do that?\" Say, \"The road ends at the river. How do we go on?\"",
+   "presentation": "Step 1: Four new words. Draw Figure 1. Say the word, pupils repeat and move a hand like the vehicle.\na boat, qāribun: قَارِبٌ\na ship, safīnatun: سَفِينَةٌ\nan aeroplane, ṭāʾiratun: طَائِرَةٌ\na helicopter, mirwaḥiyyatun: مِرْوَحِيَّةٌ\nA canoe is a small boat, so qārib fits it too. The word mirwaḥa is a fan: the helicopter has a big fan on top!\n\nStep 2: Three places. Teach the places with the hand flat, in waves, and high up.\non the road, ʿala ṭ-ṭarīqi: عَلَى الطَّرِيقِ\nin the water, fi l-māʾi: فِي الْمَاءِ\nin the air, fi l-jawwi: فِي الْجَوِّ\nCall a vehicle; pupils answer with the place. \"Safīna!\" \"Fi l-māʾ!\" \"Ṭāʾira!\" \"Fi l-jaww!\" \"Ḥāfila!\" \"ʿAla ṭ-ṭarīq!\"\n\nStep 3: Read sentences. Write and read together:\nالسَّفِينَةُ فِي الْمَاءِ.‏\nالطَّائِرَةُ فِي الْجَوِّ.‏\nالْحَافِلَةُ عَلَى الطَّرِيقِ.‏\nThe ship is in the water. The aeroplane is in the air. The bus is on the road. Pupils run a finger from right to left and read again.\n\nStep 4: Sort. Draw three big fields on the board: road, water, air. Pupils bring word cards or write the words into the right field: sayyāra, qārib, ṭāʾira, shāḥina, safīna, mirwaḥiyya, darrāja, qiṭār. Let the class judge the train: it runs on land, on rails.\n\nStep 5: Big or small? Use words that pupils know. \"al-qāribu ṣaghīrun\" and \"as-safīnatu kabīratun\". Ask, \"Who has been in a boat?\" Hear one or two short stories. Say, \"In a boat everybody wears a life jacket and sits still.\"\n\nBoard summary:\nIn the water, fi l-māʾi: فِي الْمَاءِ\na boat, qāribun: قَارِبٌ\na ship, safīnatun: سَفِينَةٌ\nIn the air, fi l-jawwi: فِي الْجَوِّ\nan aeroplane, ṭāʾiratun: طَائِرَةٌ\na helicopter, mirwaḥiyyatun: مِرْوَحِيَّةٌ\nOn the road, ʿala ṭ-ṭarīqi: عَلَى الطَّرِيقِ\nThe ship is in the water.\nالسَّفِينَةُ فِي الْمَاءِ.‏\nThe aeroplane is in the air.\nالطَّائِرَةُ فِي الْجَوِّ.‏\nThe bus is on the road.\nالْحَافِلَةُ عَلَى الطَّرِيقِ.‏\nfī means \"in\", ʿalā means \"on\".\nIn a boat we wear a life jacket and sit still. A child never goes into a boat without an adult.",
+   "evaluation": "1. What is an aeroplane in Arabic?\n2. What does this word mean? سَفِينَةٌ\n3. Where does the helicopter fly? Answer in Arabic.\n4. Name one vehicle that goes in the water.\n5. Read the sentence and tell its meaning: الْحَافِلَةُ عَلَى الطَّرِيقِ.‏\n6. What do we wear in a boat?\nAnswers:\n1. طَائِرَةٌ\n2. A ship\n3. فِي الْجَوِّ\n4. قَارِبٌ or سَفِينَةٌ\n5. al-ḥāfilatu ʿala ṭ-ṭarīqi: The bus is on the road.\n6. A life jacket",
+   "conclusion": "Pupils stand. For a road vehicle they turn a steering wheel, for water they paddle, for air they spread their arms. Call out eight words. Pour the bowl of water on a plant.",
+   "assignment": "1. Copy the four new words with their meanings.\n2. Fill in the place: الطَّائِرَةُ ____.‏\n3. Fold a boat or an aeroplane from old paper and write the Arabic word on it.\nAnswers:\n2. فِي الْجَوِّ",
+   "figures": [
+    {
+     "n": 1,
+     "title": "In the air, in the water, on the road",
+     "alt": "Three fields with Arabic words. Above, in the air: an aeroplane and a helicopter. In the middle, in the water: a ship and a boat. Below, on the road: a car and a bus. Not to scale."
+    }
+   ],
+   "care": "Read this first: Wipe up spilt water. Fly paper planes only into an empty corner, never at faces. In a boat: life jacket and an adult, always."
+  },
+  {
+   "id": "p4-arabic-1-06",
+   "term": 1,
+   "week": 6,
+   "topic": "السَّيَّارَةُ وَالْقِطَارُ",
+   "subtopic": "\"The\" with vehicles: when we hear the l and when we do not",
+   "minutes": 40,
+   "covers": [
+    "يخابر المدرس مقدرة الالاميذ على قراةة المفردات قراةة حيحة.",
+    "يخابر المدرس مقدرة الالاميذ على النطق ال لي\" ةالندوص المخاارة."
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. hear if the l of al- is spoken or silent\n2. read eight words with al-\n3. see the shadda after a silent l\n4. sort words into two groups",
+   "materials": "Figure 1, word cards, a paper sun and a paper moon.",
+   "previous_knowledge": "Pupils can read al-kitāb and al-bāb. They know the names of vehicles.",
+   "introduction": "Say \"the car\" and \"the train\" in Arabic, clearly, and ask, \"In which word do you hear the l?\" as-sayyāra, al-qiṭār. Pupils cup their ears. \"The l is there in writing both times. But one time it sleeps! Let us find out when.\"",
+   "presentation": "Step 1: Look and listen. Write the two words under each other.\nal-qiṭāru, the train: الْقِطَارُ\nas-sayyāratu, the car: السَّيَّارَةُ\nIn the first word the lām has the small ring and we say it. In the second the lām has no sign at all. It sleeps, and the next letter becomes double: as-say-yā-ra. Pupils press their palms together on the double s.\n\nStep 2: More words with a spoken l. Read together.\nthe bus, al-ḥāfilatu: الْحَافِلَةُ\nthe boat, al-qāribu: الْقَارِبُ\nthe moon, al-qamaru: الْقَمَرُ\nHold up the paper moon. We call these letters moon letters, because al-qamar is one of the words.\n\nStep 3: Words with a silent l. Read slowly and press the double letter.\nthe aeroplane, aṭ-ṭāʾiratu: الطَّائِرَةُ\nthe bicycle, ad-darrājatu: الدَّرَّاجَةُ\nthe ship, as-safīnatu: السَّفِينَةُ\nthe lorry, ash-shāḥinatu: الشَّاحِنَةُ\nthe sun, ash-shamsu: الشَّمْسُ\nHold up the paper sun. These are sun letters. Draw Figure 1.\n\nStep 4: A trick for the mouth. Say l, l, l and feel the tip of the tongue behind the upper teeth. Now say t, d, s, r, n. The tongue is at nearly the same place. \"The tongue is lazy; it goes straight to the next letter.\" At q, k, b, m, ḥ it works at another place, so the l stays. Pupils test sayyāra and qiṭār.\n\nStep 5: Sun or moon? Read a word; pupils hold up the paper sun, or say \"sun\" or \"moon\". Then they come out and hang the word cards under the sun or the moon. At the end all read both lists aloud. There is no need to know all the letters by heart today; the ear and the shadda help.\n\nBoard summary:\nWe hear the l (moon letters):\nthe train, al-qiṭāru: الْقِطَارُ\nthe bus, al-ḥāfilatu: الْحَافِلَةُ\nthe boat, al-qāribu: الْقَارِبُ\nthe moon, al-qamaru: الْقَمَرُ\nThe l is silent (sun letters):\nthe car, as-sayyāratu: السَّيَّارَةُ\nthe aeroplane, aṭ-ṭāʾiratu: الطَّائِرَةُ\nthe bicycle, ad-darrājatu: الدَّرَّاجَةُ\nthe ship, as-safīnatu: السَّفِينَةُ\nthe sun, ash-shamsu: الشَّمْسُ\nWe always write the lām of al-. When it is silent, the next letter has the shadda and we say it double.\nA small ring on the lām means: say it.\nThe ear and the shadda help us.",
+   "evaluation": "1. Do we hear the l in this word? الْحَافِلَةُ\n2. Do we hear the l in this word? السَّيَّارَةُ\n3. Read this word: الطَّائِرَةُ\n4. Which sign stands on the letter after a silent l?\n5. Write with al-: قِطَارٌ\n6. Is the word for the sun in the group of the sun or of the moon?\nAnswers:\n1. Yes\n2. No, we say as-sayyāratu.\n3. aṭ-ṭāʾiratu\n4. The shadda\n5. الْقِطَارُ\n6. In the group of the sun: ash-shamsu",
+   "conclusion": "Say a word without al-, for example \"safīna\". The class answers with \"the\": \"as-safīna\". Take turns between sun words and moon words. End with ash-shams and al-qamar.",
+   "assignment": "1. Copy the two lists. Draw a sun over one and a moon over the other.\n2. Write S for a silent l and L for a spoken l:\n(a) الشَّاحِنَةُ\n(b) الْقَارِبُ\n(c) الدَّرَّاجَةُ\n3. Read the words aloud to somebody and explain the sleeping l.\nAnswers:\n2. (a) S (b) L (c) S",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Words of the sun and words of the moon",
+     "alt": "Two columns with Arabic words. Right, under a sun, the l is silent: the car, the aeroplane, the bicycle, the ship. Left, under a moon, we hear the l: the train, the bus, the boat, the moon."
+    }
+   ]
+  },
+  {
+   "id": "p4-arabic-1-07",
+   "term": 1,
+   "week": 7,
+   "topic": "أَذْهَبُ بِالْحَافِلَةِ",
+   "subtopic": "How do you go to school?",
+   "minutes": 40,
+   "covers": [
+    "يخابر المدرس مقدرة الالاميذ على قراةة ا م\" المخاارة \"",
+    "يطالب المدرس الالاميذ ةإجراة ا وار الت يط.."
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. ask a boy or a girl how he or she goes to school\n2. answer with a means of transport\n3. say that they walk\n4. read five sentences about the way to school",
+   "materials": "Figure 1, picture cards of vehicles, a big sheet for the class survey.",
+   "previous_knowledge": "Pupils know the vehicles and can read \"aktubu bil-qalami\".",
+   "introduction": "Ask for a show of hands: \"Who walked today? Who came on a motorcycle, in a keke, in a car, in a bus?\" Write the numbers in Arabic figures. Say, \"Now you will tell it in Arabic. The little bi- from 'with the pen' helps us again.\"",
+   "presentation": "Step 1: I go. Walk on the spot and say:\nI go, adhhabu: أَذْهَبُ\nto the school, ila l-madrasati: إِلَى الْمَدْرَسَةِ\nأَذْهَبُ إِلَى الْمَدْرَسَةِ.‏\nPupils repeat it with steps. Take care of the dh and the h in the middle: adh-ha-bu.\n\nStep 2: By what? We join bi- to the vehicle. It means \"by\" here.\nby bus, bil-ḥāfilati: بِالْحَافِلَةِ\nby car, bis-sayyārati: بِالسَّيَّارَةِ\nby bicycle, bid-darrājati: بِالدَّرَّاجَةِ\nWith the car and the bicycle the l sleeps, as we learnt last week. A pupil who goes on foot says:\nI walk, amshī: أَمْشِي\n\nStep 3: Read the answers. Draw Figure 1. Read a line, find its picture, tell the meaning.\nأَذْهَبُ بِالْحَافِلَةِ.‏\nأَذْهَبُ بِالسَّيَّارَةِ.‏\nأَذْهَبُ بِالدَّرَّاجَةِ.‏\nأَمْشِي إِلَى الْمَدْرَسَةِ.‏\nI go by bus. I go by car. I go by bicycle. I walk to school.\n\nStep 4: The question. Kayfa means how. Say it to a boy, then to a girl.\nكَيْفَ تَذْهَبُ إِلَى الْمَدْرَسَةِ؟\nكَيْفَ تَذْهَبِينَ إِلَى الْمَدْرَسَةِ؟\nkayfa tadhhabu, to a boy; kayfa tadhhabīna, to a girl. Half of the class asks, the other half answers with a picture card. Then change.\n\nStep 5: Class survey. Each pupil asks three classmates and makes a stroke on a small paper: bus, car, bicycle, on foot, other. Collect the strokes on the big sheet and write the sums in Arabic figures. Ask, \"Which way is used most?\" Every way to school is good; nobody is proud or ashamed because of a car or of walking.\n\nBoard summary:\nI go, adhhabu: أَذْهَبُ\nto the school: إِلَى الْمَدْرَسَةِ\nhow, kayfa: كَيْفَ\nHow do you go to school?\nto a boy: كَيْفَ تَذْهَبُ إِلَى الْمَدْرَسَةِ؟\nto a girl: كَيْفَ تَذْهَبِينَ إِلَى الْمَدْرَسَةِ؟\nI go by bus.\nأَذْهَبُ بِالْحَافِلَةِ.‏\nI go by car.\nأَذْهَبُ بِالسَّيَّارَةِ.‏\nI go by bicycle.\nأَذْهَبُ بِالدَّرَّاجَةِ.‏\nI walk to school.\nأَمْشِي إِلَى الْمَدْرَسَةِ.‏\nbi- means \"by\" or \"with\". ilā means \"to\".\nWe walk on the side of the road where we can see the cars coming.",
+   "evaluation": "1. What does kayfa mean?\n2. Ask a boy in Arabic how he goes to school.\n3. What does this sentence mean? أَذْهَبُ بِالدَّرَّاجَةِ.‏\n4. Say in Arabic: I go by car.\n5. What does a pupil say who goes on foot?\n6. Which little part means \"by\"?\nAnswers:\n1. How\n2. كَيْفَ تَذْهَبُ إِلَى الْمَدْرَسَةِ؟\n3. I go by bicycle.\n4. أَذْهَبُ بِالسَّيَّارَةِ.‏\n5. أَمْشِي إِلَى الْمَدْرَسَةِ.‏\n6. bi-",
+   "conclusion": "At the door each pupil says one sentence before going out: how he or she will go home. Use \"adhhabu bi...\" or \"amshī\".",
+   "assignment": "1. Write how you go to school, in one Arabic sentence.\n2. Copy the question for a boy and for a girl.\n3. Put the words in order: بِالْحَافِلَةِ ، إِلَى الْمَدْرَسَةِ ، أَذْهَبُ\nAnswers:\n3. أَذْهَبُ إِلَى الْمَدْرَسَةِ بِالْحَافِلَةِ.‏",
+   "figures": [
+    {
+     "n": 1,
+     "title": "How do you go to school?",
+     "alt": "Four rows, read from the right: a picture, an Arabic sentence and the English meaning: I go by bus, I go by car, I go by bicycle, I walk to school."
+    }
+   ],
+   "care": "Read this first: The survey must not shame anyone. Do not ask who has a car; ask only how the child came today."
+  },
+  {
+   "id": "p4-arabic-1-08",
+   "term": 1,
+   "week": 8,
+   "topic": "الْأَرْقَامُ مِنْ ٢١ إِلَى ٥٠",
+   "subtopic": "Writing the Arabic figures 21 to 50",
+   "minutes": 40,
+   "covers": [
+    "يطالب المدرس الالاميذ على كااةةة ةعض الأرقا العرةية فى كراساة\"."
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. read Arabic figures up to 50\n2. write numbers with tens and ones in the right order\n3. tell pairs such as 23 and 32 apart\n4. compare two numbers and find the bigger one",
+   "materials": "Number cards 0 to 9 with Arabic figures, two sets; Figure 1; a small box.",
+   "previous_knowledge": "Pupils can write the Arabic figures from 0 to 20.",
+   "introduction": "Hang two cards side by side: ٢ and ٤ . Ask, \"Which number is it? Now I change their places. What has happened?\" (24 has become 42.) Say, \"The same two figures, and yet such a big difference. The place decides.\"",
+   "presentation": "Step 1: Quick look back. Call five numbers between 0 and 20. Pupils write each in Arabic figures in the air, then one pupil writes it on the board.\n\nStep 2: Tens and ones. Write three numbers and take them apart.\n24 is ٢٤ : two tens, four ones\n37 is ٣٧ : three tens, seven ones\n50 is ٥٠ : five tens, no ones\nThe tens stand at the left, the ones at the right, as in Mathematics. Say, \"In words Arabic goes from right to left, in numbers from left to right.\"\n\nStep 3: A house of numbers. Draw Figure 1, a table with the numbers from 21 to 50. Read a row together in English while one pupil points. Ask, \"What is the same in this row? What changes?\" In a row the tens stay the same and the ones grow. The table is read from the right, like an Arabic page. Then cover five boxes with small papers; pupils say and write the hidden numbers.\n\nStep 4: Twins that are not the same. Write the pairs. Pupils read both and say which is bigger.\n٢٣ and ٣٢\n١٤ and ٤١\n٢٥ and ٥٢\nIn the first pair 32 is bigger, because it has three tens. In the second it is 41, in the third 52.\n\nStep 5: Draw a number. A pupil takes two cards from the box and puts them side by side. The class reads the number. Then the pupil changes the two cards and the class reads again. All write both numbers in the book and put a ring round the bigger one. If a zero is drawn, talk about it: ٠٣ is just three. Play until each row has had a turn.\n\nBoard summary:\n24 is ٢٤\n29 is ٢٩\n30 is ٣٠\n37 is ٣٧\n41 is ٤١\n46 is ٤٦\n50 is ٥٠\nThe left figure shows the tens. The right figure shows the ones.\nTake care of the twins:\n23 is ٢٣ and 32 is ٣٢\n14 is ١٤ and 41 is ٤١\nFirst we compare the tens. The number with more tens is bigger.\nIf the tens are the same, we compare the ones: 47 is bigger than 42.\nWe leave a space between two numbers, but no space inside a number.",
+   "evaluation": "1. Which number is this? ٣٦\n2. Which number is this? ٤٠\n3. Write 28 in Arabic figures.\n4. Write 45 in Arabic figures.\n5. Which number is bigger? ٢٣ or ٣٢\n6. Which number comes after ٣٩ ? Write it.\nAnswers:\n1. 36\n2. 40\n3. ٢٨\n4. ٤٥\n5. ٣٢ (32)\n6. ٤٠",
+   "conclusion": "Play bingo without prizes: pupils write four numbers between 21 and 50 in Arabic figures. Call numbers in English. Who has all four, reads them aloud.",
+   "assignment": "1. Write the Arabic figures from 21 to 40.\n2. Write in Arabic figures: 22, 33, 44, 50\n3. Put in order, the smallest first: ٤٢ ، ٢٤ ، ٣٠ ، ١٩\nAnswers:\n2. 22 is ٢٢ and 33 is ٣٣ and 44 is ٤٤ and 50 is ٥٠\n3. ١٩ ، ٢٤ ، ٣٠ ، ٤٢",
+   "figures": [
+    {
+     "n": 1,
+     "title": "The numbers from 21 to 50",
+     "alt": "A table with three rows of ten boxes, read from right to left. Every box has the Arabic figures and below them the English ones: 21 to 30, 31 to 40, 41 to 50. The full tens stand in coloured boxes at the left end."
+    }
+   ]
+  },
+  {
+   "id": "p4-arabic-1-09",
+   "term": 1,
+   "week": 9,
+   "topic": "عَشَرَةٌ إِلَى خَمْسِينَ",
+   "subtopic": "The tens from ten to fifty in words",
+   "minutes": 40,
+   "covers": [
+    "يطالب المدرس الالاميذ على كااةةة ةعض الأعداد العرةية فى كراساة\"."
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. count in tens from ten to fifty in Arabic\n2. hear the small number inside the big one\n3. read the five words\n4. write the words for 20 and 50",
+   "materials": "Five bundles of ten sticks, Figure 1, word and figure cards.",
+   "previous_knowledge": "Pupils can count from one to ten in Arabic and write the figures to 50.",
+   "introduction": "Lay out five bundles of ten sticks. Say, \"I must count these fifty sticks. One, two, three ... oh, that is slow! Who knows a faster way?\" (in tens) \"Then we need the words for the tens in Arabic.\"",
+   "presentation": "Step 1: Bundle by bundle. Lift a bundle, say the word, let the class repeat.\nten, ʿasharatun: عَشَرَةٌ\ntwenty, ʿishrūna: عِشْرُونَ\nthirty, thalāthūna: ثَلَاثُونَ\nforty, arbaʿūna: أَرْبَعُونَ\nfifty, khamsūna: خَمْسُونَ\nIn fast counting: ʿashara, ʿishrūn, thalāthūn, arbaʿūn, khamsūn.\n\nStep 2: The small number inside. Write in pairs:\nثَلَاثَةٌ ، ثَلَاثُونَ\nأَرْبَعَةٌ ، أَرْبَعُونَ\nخَمْسَةٌ ، خَمْسُونَ\nAsk, \"What do you hear at the beginning of both words?\" The beginning is the same. The new end -ūn makes it big. Only ʿishrūn must be learnt alone; it is a relative of ʿashara.\n\nStep 3: Count up and down. Put the bundles down one by one: ʿashara, ʿishrūn, thalāthūn, arbaʿūn, khamsūn. Take them away again and count back. Rows of the class take one word each, then the whole class counts with claps.\n\nStep 4: Read and match. Draw Figure 1. Give out word cards and figure cards. Partners who belong together find each other:\n٢٠ عِشْرُونَ\n٥٠ خَمْسُونَ\nThe class reads each pair aloud. Look for the long ū: it is the letter wāw in all four words from twenty to fifty.\n\nStep 5: Write. Write the words for 20 and 50 in large letters. Pupils copy each three times. Point to the three dots of shīn in ʿishrūn and the dot above khā in khamsūn. Then say a word; pupils write only the figure. Use: thalāthūn, ʿashara, arbaʿūn, ʿishrūn, khamsūn.\n\nBoard summary:\n10 ١٠ ʿasharatun: عَشَرَةٌ\n20 ٢٠ ʿishrūna: عِشْرُونَ\n30 ٣٠ thalāthūna: ثَلَاثُونَ\n40 ٤٠ arbaʿūna: أَرْبَعُونَ\n50 ٥٠ khamsūna: خَمْسُونَ\nThe small number hides in the big one:\nthree and thirty: ثَلَاثَةٌ ، ثَلَاثُونَ\nfour and forty: أَرْبَعَةٌ ، أَرْبَعُونَ\nfive and fifty: خَمْسَةٌ ، خَمْسُونَ\nFrom twenty on the words end in -ūna. When we count fast, we say -ūn.\nWe count in tens when we have many things. Ten sticks make one bundle.\nFive bundles are fifty sticks. The dot at the right shows that there are no ones.",
+   "evaluation": "1. Count in tens from ten to fifty in Arabic.\n2. Which number is this? ثَلَاثُونَ\n3. Write the figure for this word: خَمْسُونَ\n4. What is twenty in Arabic?\n5. Which small number hides in arbaʿūn?\n6. What is one ten more than thirty? Say it in Arabic.\nAnswers:\n1. ʿashara, ʿishrūn, thalāthūn, arbaʿūn, khamsūn\n2. 30\n3. ٥٠\n4. عِشْرُونَ\n5. arbaʿa, four\n6. arbaʿūn",
+   "conclusion": "Pupils show tens with both hands: open once is ʿashara, twice is ʿishrūn. Open your hands some times; the class counts and calls the word.",
+   "assignment": "1. Write the five words with their figures.\n2. Say the tens up and down three times.\n3. Write the word: ٢٠ ، ٤٠\nAnswers:\n3. عِشْرُونَ ، أَرْبَعُونَ",
+   "figures": [
+    {
+     "n": 1,
+     "title": "The tens with bundles of sticks",
+     "alt": "Five rows, read from the right: the Arabic figure, the Arabic word and as many bundles of ten sticks: 10, 20, 30, 40, 50."
+    }
+   ]
+  },
+  {
+   "id": "p4-arabic-1-10",
+   "term": 1,
+   "week": 10,
+   "topic": "نَصٌّ: سَيَّارَةُ أَبِي",
+   "subtopic": "Reading a text: my father's car",
+   "minutes": 40,
+   "covers": [
+    "يخابر المدرس مقدرة الالاميذ على النطق ال لي\" ةالندوص المخاارة.",
+    "يخابر المدرس مقدرة الالاميذ على قراةة ا م\" المخاارة \"",
+    "يطالب المدرس الالاميذ ةإعادة مااسامعوه."
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. follow a text with the finger while it is read\n2. read five sentences aloud with clear sounds\n3. answer questions about the text\n4. repeat a sentence of the text from memory",
+   "materials": "Figure 1, word cards, the text on the board.",
+   "previous_knowledge": "Pupils know the vehicles, al- with sun letters and \"bi-\".",
+   "introduction": "Draw a road on the board and a town at its end. Say, \"A child waits at the window every evening. A sound comes nearer, vroom! The child runs to the gate. Who is coming?\" Let pupils guess. \"Let us read and find out.\"",
+   "presentation": "Step 1: Words that help. Read them before the text.\nmy father, abī: أَبِي\nmy father's car, sayyāratu abī: سَيَّارَةُ أَبِي\na driver, sāʾiqun: سَائِقٌ\nthe town, al-madīnatu: الْمَدِينَةُ\nhe goes, yadhhabu: يَذْهَبُ\nCompare adhhabu, I go, with yadhhabu, he goes. Only the first letter is new.\n\nStep 2: Listen. Pupils close their eyes. Read the text slowly. Then ask in English, \"Whose car is it? Is it old or new?\"\nهٰذِهِ سَيَّارَةُ أَبِي.‏\nالسَّيَّارَةُ جَدِيدَةٌ وَجَمِيلَةٌ.‏\nأَبِي سَائِقٌ.‏\nيَذْهَبُ أَبِي إِلَى الْمَدِينَةِ بِالسَّيَّارَةِ.‏\nأُحِبُّ أَبِي.‏\n\nStep 3: Read together. Draw Figure 1. Read one sentence at a time. The class follows with the finger and repeats: This is my father's car. The car is new and beautiful. My father is a driver. My father goes to the town by car. I love my father. Practise the double s in as-sayyāra and the dh in yadhhabu.\n\nStep 4: Read alone. Pairs read to each other, one sentence each, then they change. After that six pupils read to the class. The listener has a task: say one word that was very clear. Help with a hard word quietly.\n\nStep 5: Look up and say. A pupil reads a sentence, looks up from the board and says it again without looking. Then ask questions in English; pupils answer with words from the text: \"What is my father's work? Where does he go? With what?\" Some children do not live with their father. They may read \"my uncle\", ʿammī, or simply read the text as a story.\nmy uncle (father's brother): عَمِّي\n\nBoard summary:\nسَيَّارَةُ أَبِي\nهٰذِهِ سَيَّارَةُ أَبِي.‏\nالسَّيَّارَةُ جَدِيدَةٌ وَجَمِيلَةٌ.‏\nأَبِي سَائِقٌ.‏\nيَذْهَبُ أَبِي إِلَى الْمَدِينَةِ بِالسَّيَّارَةِ.‏\nأُحِبُّ أَبِي.‏\nMy father's car. This is my father's car. The car is new and beautiful. My father is a driver.\nMy father goes to the town by car. I love my father.\nmy father, abī: أَبِي\na driver, sāʾiqun: سَائِقٌ\nthe town, al-madīnatu: الْمَدِينَةُ\nhe goes, yadhhabu: يَذْهَبُ\nWhen we read aloud we stop at the dot and take a breath.\nWe begin again after the breath.",
+   "evaluation": "1. Whose car is it?\n2. Is the car old or new? Answer with the Arabic word of the text.\n3. What does sāʾiq mean?\n4. Where does the father go?\n5. Read this sentence: أَبِي سَائِقٌ.‏\n6. What does this sentence mean? أُحِبُّ أَبِي.‏\nAnswers:\n1. The car of the child's father\n2. جَدِيدَةٌ\n3. A driver\n4. To the town\n5. abī sāʾiqun\n6. I love my father.",
+   "conclusion": "Close the text. Go round: each pupil says one word or one sentence that he or she remembers. Finish by reading the text once in one voice.",
+   "assignment": "1. Read the text three times aloud.\n2. Copy the first three sentences.\n3. Fill in the missing word: يَذْهَبُ أَبِي إِلَى الْمَدِينَةِ ____.‏\nAnswers:\n3. بِالسَّيَّارَةِ",
+   "figures": [
+    {
+     "n": 1,
+     "title": "My father's car",
+     "alt": "A child at the right waves and says in Arabic: this is my father's car. In front of the child a car stands on a road; a driver sits in it. At the left are the houses of a town."
+    }
+   ],
+   "care": "Read this first: Some children have no father at home. Read the text as a story or let them read \"my uncle\". Ask nobody about it in front of the class."
+  },
+  {
+   "id": "p4-arabic-2-01",
+   "term": 2,
+   "week": 1,
+   "topic": "وَسَائِلُ الِاتِّصَالِ",
+   "subtopic": "Modern ways to send news",
+   "minutes": 40,
+   "covers": [
+    "ي أؿ المدرس سيلة شفةية ليعرؼ قدرة معرااة\" للمفردات الماعلقة ةالموا لات ا ديثة",
+    "يخابر المدرس مقدرة الالاميذ على قراةة المفردات قراةة حيحة."
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. name six means of communication in Arabic\n2. say which ones we hear, see or read\n3. read the six words aloud\n4. make a sentence with hādhā or hādhihi for each",
+   "materials": "Figure 1, an old newspaper, an envelope with a letter, word cards.",
+   "previous_knowledge": "Pupils know the modern means of transport. They use hādhā and hādhihi.",
+   "introduction": "Say, \"My sister lives in a town far away. I want to tell her good news, but I cannot travel today. What can I do?\" Pupils suggest: call her, write, send a message. \"A bus carries people. Which things carry words?\"",
+   "presentation": "Step 1: Six words. Draw Figure 1. Say each word three times, then the class repeats.\na telephone, hātifun: هَاتِفٌ\na letter or message, risālatun: رِسَالَةٌ\na radio, midhyāʿun: مِذْيَاعٌ\na television, tilfāzun: تِلْفَازٌ\na computer, ḥāsūbun: حَاسُوبٌ\na newspaper, ṣaḥīfatun: صَحِيفَةٌ\nTake care of the heavy ṣād in ṣaḥīfa and of the dh in midhyāʿ.\n\nStep 2: Ear, eye or both? Say a word. Pupils touch the ear for \"I hear it\", point to the eye for \"I see or read it\", or show both.\nmidhyāʿ: the ear. ṣaḥīfa and risāla: the eye. tilfāz: both. hātif and ḥāsūb: both, because they carry voices, pictures and writing.\n\nStep 3: Read the sentences. Pupils look for the round tā and choose the right word for \"this\".\nهٰذَا هَاتِفٌ.‏\nهٰذَا مِذْيَاعٌ.‏\nهٰذَا تِلْفَازٌ.‏\nهٰذَا حَاسُوبٌ.‏\nهٰذِهِ رِسَالَةٌ.‏\nهٰذِهِ صَحِيفَةٌ.‏\nRead them all together, then in pairs.\n\nStep 4: Then and now. Tell the class, \"Long ago a person walked for days to bring a message.\" Ask, \"Which of our six things is the fastest today? Which one can we keep in a box for many years?\" Let pupils give reasons in English and say the thing in Arabic.\n\nStep 5: Good and safe use. Collect three rules with the class: I ask an adult before I use a phone or a computer; I do not answer strangers; I write only kind words. Then each pupil folds a paper as a risāla, writes \"Risāla\" in Arabic on the outside, and draws good news inside for a classmate.\n\nBoard summary:\na telephone, hātifun: هَاتِفٌ\na letter, a message, risālatun: رِسَالَةٌ\na radio, midhyāʿun: مِذْيَاعٌ\na television, tilfāzun: تِلْفَازٌ\na computer, ḥāsūbun: حَاسُوبٌ\na newspaper, ṣaḥīfatun: صَحِيفَةٌ\nThis is a telephone.\nهٰذَا هَاتِفٌ.‏\nThis is a letter.\nهٰذِهِ رِسَالَةٌ.‏\nWe hear the radio. We read the newspaper. We hear and see the television.\nVehicles carry people and goods. These things carry news.\nI ask an adult before I use a phone or a computer. I do not answer strangers. I write only kind words.",
+   "evaluation": "1. What is a radio in Arabic?\n2. What does this word mean? صَحِيفَةٌ\n3. Name in Arabic one thing that we both hear and see.\n4. Say in Arabic: This is a computer.\n5. Which word takes hādhihi? هَاتِفٌ ، رِسَالَةٌ\n6. Tell one rule for a child who uses a phone.\nAnswers:\n1. مِذْيَاعٌ\n2. A newspaper\n3. تِلْفَازٌ (also هَاتِفٌ or حَاسُوبٌ)‏\n4. هٰذَا حَاسُوبٌ.‏\n5. رِسَالَةٌ\n6. For example: I ask an adult first. I do not answer strangers.",
+   "conclusion": "Act without words: turn a knob and listen, open a newspaper, type, hold a phone. The class calls the Arabic word. Then pupils exchange their folded letters and say \"shukran\".",
+   "assignment": "1. Copy the six words with their meanings.\n2. Write three sentences with hādhā or hādhihi and three of the words.\n3. Which word does not belong? مِذْيَاعٌ ، شَاحِنَةٌ ، تِلْفَازٌ\nAnswers:\n3. شَاحِنَةٌ (a lorry)",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Six things that carry news",
+     "alt": "Six pictures from right to left with Arabic words: telephone, letter in an envelope, radio; television, computer, newspaper. Not to scale."
+    }
+   ],
+   "care": "Read this first: Real phones stay switched off. Children use a phone or computer only with an adult and tell an adult about any message that worries them."
+  },
+  {
+   "id": "p4-arabic-2-02",
+   "term": 2,
+   "week": 2,
+   "topic": "حِوَارٌ عَلَى الْهَاتِفِ",
+   "subtopic": "A dialogue on the telephone",
+   "minutes": 40,
+   "covers": [
+    "يطالب المدرس الالاميذ ةإجراة ا وار الت يط..",
+    "يطالب المدرس الالاميذ ةإعادة مااسامعوه."
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. begin and end a telephone talk politely in Arabic\n2. ask if somebody is at home\n3. understand \"one moment, please\"\n4. play a telephone talk with a partner",
+   "materials": "Two toy telephones, or two boxes or blocks as telephones, Figure 1.",
+   "previous_knowledge": "Pupils know hātif and can greet, thank and say goodbye.",
+   "introduction": "Hold a block to your ear and talk without a voice: move only your lips. Ask, \"What do you think I said first? What did I say last?\" Say, \"On the phone nobody sees my face. So my words must do all the work.\"",
+   "presentation": "Step 1: The words of the phone. Say, repeat, act.\nhello? (on the phone), alū: أَلُو\nhello, marḥaban: مَرْحَبًا\nat home, in the house, fi l-bayti: فِي الْبَيْتِ\none moment, laḥẓatan: لَحْظَةً\nThe ẓ in laḥẓa is heavy: the tongue is between the teeth. We put \"please\" behind it:\nلَحْظَةً مِنْ فَضْلِكِ.‏\n\nStep 2: The little word hal. A question for yes or no begins with hal.\nهَلْ مُوسَى فِي الْبَيْتِ؟\nنَعَمْ، مُوسَى فِي الْبَيْتِ.‏\nلَا، مُوسَى فِي الْمَدْرَسَةِ.‏\nIs Musa at home? Yes, Musa is at home. No, Musa is at school. Ask some more questions of this kind with the names of pupils and \"in the class\", fi l-faṣli.\nفِي الْفَصْلِ\n\nStep 3: Listen to the call. Draw Figure 1. Read with two voices. Ask in English, \"Who is calling? Who answers? Whom does she want?\" (Sara; Musa's mother; Musa)\nسَارَةُ: أَلُو، مَرْحَبًا! أَنَا سَارَةُ.‏\nالْأُمُّ: مَرْحَبًا يَا سَارَةُ! أَهْلًا.‏\nسَارَةُ: هَلْ مُوسَى فِي الْبَيْتِ؟\nالْأُمُّ: نَعَمْ. لَحْظَةً مِنْ فَضْلِكِ.‏\nسَارَةُ: شُكْرًا.‏\nالْأُمُّ: عَفْوًا يَا سَارَةُ.‏\nal-umm is the mother.\n\nStep 4: Learn it by parts. Read line by line, the class repeats. Then one half is Sara and the other the mother. Rub out one or two words in each line; pupils still say the whole line. Rub out more, until only the names are left.\n\nStep 5: Call each other. Partners sit back to back, so that they cannot see each other, and talk with their \"phones\". They use their own names. In a second round the answer is \"lā\": the friend is at school. Say \"maʿa s-salāma\" before you end a call. Remind the class: a child does not tell a strange caller that he or she is alone at home, but calls an adult.\n\nBoard summary:\nOn the telephone:\nأَلُو، مَرْحَبًا! أَنَا سَارَةُ.‏\nHello! I am Sara.\nهَلْ مُوسَى فِي الْبَيْتِ؟\nIs Musa at home?\nنَعَمْ. لَحْظَةً مِنْ فَضْلِكِ.‏\nYes. One moment, please.\nلَا، مُوسَى فِي الْمَدْرَسَةِ.‏\nNo, Musa is at school.\nشُكْرًا. / عَفْوًا.‏\nThank you. / You are welcome.\nمَعَ السَّلَامَةِ.‏\nGoodbye.\nhal makes a question for yes or no.\nFirst I greet and say my name. Then I say what I want. At the end I say thank you and goodbye.\nI speak clearly and not too fast.",
+   "evaluation": "1. What do we say first when we call somebody? Name the Arabic word.\n2. What does this question mean? هَلْ مُوسَى فِي الْبَيْتِ؟\n3. What is \"one moment\" in Arabic?\n4. Answer with yes in Arabic: هَلْ سَارَةُ فِي الْبَيْتِ؟\n5. With which word does a question for yes or no begin?\n6. What do we say at the end of a call?\nAnswers:\n1. أَلُو or مَرْحَبًا\n2. Is Musa at home?\n3. لَحْظَةً\n4. نَعَمْ، سَارَةُ فِي الْبَيْتِ.‏\n5. hal: هَلْ\n6. مَعَ السَّلَامَةِ",
+   "conclusion": "Ring like a phone. The pupil you point to \"answers\" with \"alū, marḥaban, anā ...\". Call five pupils. The last call ends with \"maʿa s-salāma\", said by the whole class.",
+   "assignment": "1. Copy the talk of Sara and the mother.\n2. Play it with somebody at home with a block as telephone.\n3. Write a question with hal about a friend and answer it with yes or no.\nAnswers:\n3. For example: هَلْ مَرْيَمُ فِي الْبَيْتِ؟\nلَا، مَرْيَمُ فِي الْمَدْرَسَةِ.‏",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Sara calls",
+     "alt": "Sara stands at the right with a telephone at her ear and asks in Arabic: is Musa at home? At the left, behind a broken line, his mother holds a telephone and answers: yes, one moment."
+    }
+   ],
+   "care": "Read this first: Use blocks, not real phones. No real phone numbers on the board. A child never tells a strange caller that he or she is alone at home."
+  },
+  {
+   "id": "p4-arabic-2-03",
+   "term": 2,
+   "week": 3,
+   "topic": "هُوَ وَهِيَ",
+   "subtopic": "He and she: people on the way",
+   "minutes": 40,
+   "covers": [
+    "يخابر المدرس مقدرة الالاميذ على قراةة المفردات قراةة حيحة.",
+    "يخابر المدرس مقدرة الالاميذ على قراةة ا م\" المخاارة \""
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. use the words for he and she\n2. name four persons of the road and of the school\n3. make the word for a woman with the round tā\n4. read six sentences about people",
+   "materials": "Figure 1, a cap, a scarf, a toy steering wheel or a plate, a whistle.",
+   "previous_knowledge": "Pupils can say \"anā\", \"anta\" and \"anti\". They know sāʾiq, a driver.",
+   "introduction": "Put on the cap, hold a plate as a steering wheel and drive between the desks. Ask, \"What am I?\" (a driver) Give the plate to a girl. \"And she?\" Say, \"In English both are drivers. Listen to what Arabic does.\"",
+   "presentation": "Step 1: He and she. Point to a boy, then to a girl, with an open hand.\nhe, huwa: هُوَ\nshe, hiya: هِيَ\nSay \"huwa\" or \"hiya\" and let pupils point politely; then point and let them say the word.\n\nStep 2: Four persons. Draw Figure 1. Say each pair and stress the end.\na driver: سَائِقٌ / سَائِقَةٌ\na traveller: مُسَافِرٌ / مُسَافِرَةٌ\na police officer: شُرْطِيٌّ / شُرْطِيَّةٌ\na teacher: مُعَلِّمٌ / مُعَلِّمَةٌ\nsāʾiqun, sāʾiqatun; musāfirun, musāfiratun; shurṭiyyun, shurṭiyyatun; muʿallimun, muʿallimatun. Ask, \"How does the word for a woman end?\" (with the round tā)\n\nStep 3: Read sentences. The word for \"is\" is not needed.\nهُوَ سَائِقٌ.‏\nهِيَ سَائِقَةٌ.‏\nهُوَ شُرْطِيٌّ.‏\nهِيَ شُرْطِيَّةٌ.‏\nهُوَ مُسَافِرٌ.‏\nهِيَ مُسَافِرَةٌ.‏\nHe is a driver. She is a driver. He is a police officer. She is a police officer. He is a traveller. She is a traveller.\n\nStep 4: Who is it? Pupils come out with cap, whistle, bag or chalk. The class asks and answers:\nمَنْ هُوَ؟\nهُوَ شُرْطِيٌّ.‏\nمَنْ هِيَ؟\nهِيَ مُعَلِّمَةٌ.‏\nWomen and men can do all these jobs well.\n\nStep 5: Change it. Say a sentence about a man; pupils give it back about a woman, and the other way round. \"huwa musāfirun\" becomes \"hiya musāfiratun\". Then pupils write two pairs in the exercise book. Partners check the round tā.\n\nBoard summary:\nhe, huwa: هُوَ\nshe, hiya: هِيَ\na driver, sāʾiq: سَائِقٌ / سَائِقَةٌ\na traveller, musāfir: مُسَافِرٌ / مُسَافِرَةٌ\na police officer, shurṭī: شُرْطِيٌّ / شُرْطِيَّةٌ\na teacher, muʿallim: مُعَلِّمٌ / مُعَلِّمَةٌ\nWho is he? مَنْ هُوَ؟\nWho is she? مَنْ هِيَ؟\nHe is a driver.\nهُوَ سَائِقٌ.‏\nShe is a driver.\nهِيَ سَائِقَةٌ.‏\nHe is a teacher.\nهُوَ مُعَلِّمٌ.‏\nShe is a teacher.\nهِيَ مُعَلِّمَةٌ.‏\nFor a woman or a girl the word gets the round tā.\nA police officer can help us to cross the road.",
+   "evaluation": "1. What does hiya mean?\n2. Which word means a woman who drives?\nسَائِقٌ / سَائِقَةٌ\n3. What does this sentence mean? هُوَ مُسَافِرٌ.‏\n4. Change it for a woman: هُوَ شُرْطِيٌّ.‏\n5. Ask in Arabic: Who is she?\n6. What does the word for a woman get at the end?\nAnswers:\n1. She\n2. سَائِقَةٌ\n3. He is a traveller.\n4. هِيَ شُرْطِيَّةٌ.‏\n5. مَنْ هِيَ؟\n6. The round tā",
+   "conclusion": "Give the cap from pupil to pupil while the class claps. When the clapping stops, the class says about the pupil with the cap: \"huwa sāʾiqun!\" or \"hiya sāʾiqatun!\"",
+   "assignment": "1. Copy the four pairs of words.\n2. Write two sentences with huwa and two with hiya.\n3. Fill in huwa or hiya in Arabic:\n(a) ‏____ مُعَلِّمَةٌ.‏\n(b) ‏____ سَائِقٌ.‏\nAnswers:\n3. (a), then (b):\nهِيَ\nهُوَ",
+   "figures": [
+    {
+     "n": 1,
+     "title": "He and she: four persons",
+     "alt": "Four rows. In each a man at the right and a woman at the left with an Arabic sentence: he is a driver, she is a driver; he and she as travellers with a bag; as police officers with a cap; as teachers at a board."
+    }
+   ]
+  },
+  {
+   "id": "p4-arabic-2-04",
+   "term": 2,
+   "week": 4,
+   "topic": "إِشَارَةُ الْمُرُورِ",
+   "subtopic": "The traffic light and how to cross the road",
+   "minutes": 40,
+   "covers": [
+    "ي أؿ المدرس سيلة شفةية ليعرؼ قدرة معرااة\" للمفردات الماعلقة ةالموا لات ا ديثة",
+    "يطالب المدرس الالاميذ ةإعادة مااسامعوه."
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. name the three colours of the traffic light in Arabic\n2. do what three Arabic commands say\n3. match each colour with its command\n4. tell in the right order how we cross a road",
+   "materials": "Three round papers in red, yellow and green, or with the colour names; Figure 1; chalk for a road on the floor.",
+   "previous_knowledge": "Pupils know the vehicles and the word for a police officer.",
+   "introduction": "Tell this: \"Three round eyes stand one above the other. They never sleep. When one eye opens, all the cars stand still.\" Ask, \"What is it?\" (the traffic light) \"Which eye makes the cars stop?\"",
+   "presentation": "Step 1: Three colours. Hold up the round papers.\nred, aḥmaru: أَحْمَرُ\nyellow, aṣfaru: أَصْفَرُ\ngreen, akhḍaru: أَخْضَرُ\nAll three begin with a hamza on alif. Aḥmar has the strong ḥā, aṣfar the heavy ṣād, akhḍar has khā and ḍād. Pupils repeat each word and touch something in that colour.\n\nStep 2: Three commands. Say the command and act it. This is how we speak to one person.\nstop! qif: قِفْ!‏\nwait! intaẓir: اِنْتَظِرْ!‏\ngo! sir: سِرْ!‏\nEach word ends with a letter that rests.\n\nStep 3: Colour and command. Draw Figure 1. Read it from the right:\nأَحْمَرُ: قِفْ!‏\nأَصْفَرُ: اِنْتَظِرْ!‏\nأَخْضَرُ: سِرْ!‏\nPlay: pupils are cars in a line beside their desks. Show a paper and say its colour in Arabic. The cars call the command and do it: stand, wait, or walk on the spot.\n\nStep 4: We cross the road. Draw a road on the floor with chalk. Teach where to look.\nLook to the left! unẓur ila l-yasāri: اُنْظُرْ إِلَى الْيَسَارِ!‏\nLook to the right! unẓur ila l-yamīni: اُنْظُرْ إِلَى الْيَمِينِ!‏\nIn Nigeria cars keep to the right side, so the nearest car comes from our left. We stop at the edge, look left, look right, look left again, and walk straight across when the road is clear. We do not run and do not play on the road. Small children hold the hand of an adult.\n\nStep 5: Practise. Three pupils at a time cross the chalk road while two others are cars. The class calls \"qif!\", \"unẓur!\" and \"sir!\" at the right moment. Say, \"Even when our light is green, we look first.\"\n\nBoard summary:\nThe traffic light, ishāratu l-murūri: إِشَارَةُ الْمُرُورِ\nred, aḥmaru: أَحْمَرُ\nyellow, aṣfaru: أَصْفَرُ\ngreen, akhḍaru: أَخْضَرُ\nstop! qif: قِفْ!‏\nwait! intaẓir: اِنْتَظِرْ!‏\ngo! sir: سِرْ!‏\nlook! unẓur: اُنْظُرْ!‏\nto the left, ila l-yasāri: إِلَى الْيَسَارِ\nto the right, ila l-yamīni: إِلَى الْيَمِينِ\nHow we cross a road: we stop at the edge. We look left, right and left again. When the road is clear we walk straight across.\nWe never run or play on the road. We cross with an adult.",
+   "evaluation": "1. What does qif mean?\n2. Which colour is this? أَخْضَرُ\n3. What do cars do at red? Say the command in Arabic.\n4. Say in Arabic: Wait!\n5. Where do we look first before we cross a road in Nigeria?\n6. Is it safe to run across the road?\nAnswers:\n1. Stop!\n2. Green\n3. قِفْ!‏\n4. اِنْتَظِرْ!‏\n5. To the left\n6. No. We walk straight across when the road is clear.",
+   "conclusion": "All stand. Call the three commands in mixed order, slowly, then quickly. Whoever moves at \"qif\" sits down and calls the next command. Rub out the chalk road at the end.",
+   "assignment": "1. Draw the traffic light. Write the Arabic colour and command beside each light.\n2. Tell somebody at home how you cross a road.\n3. Match: (a) aḥmar (b) akhḍar\nسِرْ! ، قِفْ!‏\nAnswers:\n1. As in Figure 1: red and stop above, yellow and wait in the middle, green and go below\n3. (a), then (b):\nقِفْ!‏\nسِرْ!‏",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Three colours and three commands",
+     "alt": "A traffic light with three round lights. Beside each stand its Arabic colour word and a command: red above, stop; yellow in the middle, wait; green below, go."
+    }
+   ],
+   "care": "Read this first: Practise only on the chalk road in class or yard, never on a real road. Small children cross with an adult, also at a green light."
+  },
+  {
+   "id": "p4-arabic-2-05",
+   "term": 2,
+   "week": 5,
+   "topic": "حِوَارٌ عِنْدَ بَائِعَةِ الْفَوَاكِهِ",
+   "subtopic": "A dialogue at the fruit stall",
+   "minutes": 40,
+   "covers": [
+    "يطالب المدرس الالاميذ ةإجراة ا وار الت يط..",
+    "يطالب المدرس الالاميذ على كااةةة ةعض الأعداد العرةية فى كراساة\"."
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. name four fruits in Arabic\n2. say what they want politely\n3. ask for the price\n4. play buyer and seller with pretend money",
+   "materials": "Fruits, pictures of them or paper fruits, paper money with Arabic figures, a table, Figure 1.",
+   "previous_knowledge": "Pupils can say \"min faḍlika\" and \"shukran\". They have heard names of fruits in Primary 2 and know the tens to fifty.",
+   "introduction": "Set up a small stall with paper fruits. Call like a market seller, but in a friendly voice: \"Tafaḍḍalū! Tafaḍḍalū! Come and see!\" Ask, \"What do you need to say when you want to buy something?\" (hello, I want ..., how much?, thank you)",
+   "presentation": "Step 1: Four fruits again. Hold them up. Who still knows the name? Then all repeat.\noranges, burtuqālun: بُرْتُقَالٌ\nbananas, mawzun: مَوْزٌ\nmango, mānjū: مَانْجُو\nwatermelon, biṭṭīkhun: بِطِّيخٌ\nThe word mawz stands for bananas in general. Mango keeps its foreign form in Arabic and has no \"un\" at the end.\n\nStep 2: I want. This is the most useful word at the stall.\nI want, urīdu: أُرِيدُ\nI want bananas, urīdu mawzan: أُرِيدُ مَوْزًا\nI want oranges, urīdu burtuqālan: أُرِيدُ بُرْتُقَالًا\nAfter \"I want\" the thing ends in -an. Pupils learn it as one piece. The price:\nHow much is it? kami th-thaman: كَمِ الثَّمَنُ؟\nnaira, nayrā: نَيْرَا\n\nStep 3: Listen to the talk. Draw Figure 1. Read with two voices. Ask in English, \"What does Musa buy? What does he not want? What is the price?\" The price is only a game; real prices are different.\nالْبَائِعَةُ: أَهْلًا وَسَهْلًا! مَاذَا تُرِيدُ؟\nمُوسَى: أُرِيدُ مَوْزًا مِنْ فَضْلِكِ.‏\nالْبَائِعَةُ: تَفَضَّلْ. هَلْ تُرِيدُ بُرْتُقَالًا؟\nمُوسَى: لَا، شُكْرًا. كَمِ الثَّمَنُ؟\nالْبَائِعَةُ: خَمْسُونَ نَيْرَا.‏\nمُوسَى: تَفَضَّلِي.‏\nالْبَائِعَةُ: شُكْرًا. مَعَ السَّلَامَةِ!‏\nal-bāʾiʿa is a woman who sells. mādhā turīdu? means \"What do you want?\" to a boy or man. To a girl she says:\nمَاذَا تُرِيدِينَ؟\n\nStep 4: Read and act. The class repeats line by line. Then half is the seller, half is Musa. After that pairs read it and give and take a paper fruit at the right line.\n\nStep 5: Our market. Four stalls stand in the corners. Sellers write prices on paper: ١٠ ، ٢٠ ، ٣٠ ، ٤٠ ، ٥٠ . Buyers go round, greet, buy one fruit and pay with paper money. After five minutes they change. Say, \"A good seller and a good buyer are both polite and honest.\"\n\nBoard summary:\noranges, burtuqālun: بُرْتُقَالٌ\nbananas, mawzun: مَوْزٌ\nmango, mānjū: مَانْجُو\nwatermelon, biṭṭīkhun: بِطِّيخٌ\nWhat do you want? (to a boy):\nمَاذَا تُرِيدُ؟\nWhat do you want? (to a girl):\nمَاذَا تُرِيدِينَ؟\nI want bananas, please.\nأُرِيدُ مَوْزًا مِنْ فَضْلِكِ.‏\nHow much is it?\nكَمِ الثَّمَنُ؟\nFifty naira.\nخَمْسُونَ نَيْرَا.‏\nhere you are: تَفَضَّلْ / تَفَضَّلِي\nFirst we greet, then we say what we want. We pay, say thank you and count the change.\nWe wash fruit before we eat it. The prices in our game are not real.",
+   "evaluation": "1. What are bananas in Arabic?\n2. What does urīdu mean?\n3. Ask for the price in Arabic.\n4. What does Musa buy in the talk?\n5. Say in Arabic: I want oranges, please. (to a woman)\n6. Which price is this? عِشْرُونَ نَيْرَا\nAnswers:\n1. مَوْزٌ\n2. I want\n3. كَمِ الثَّمَنُ؟\n4. Bananas\n5. أُرِيدُ بُرْتُقَالًا مِنْ فَضْلِكِ.‏\n6. Twenty naira",
+   "conclusion": "Close the market. Every buyer holds up the fruit and says its Arabic name. The class puts all fruits of one kind into one basket.",
+   "assignment": "1. Copy the talk between Musa and the seller.\n2. Write what you want to buy: \"I want ...\" with two fruits.\n3. What does the seller say when you give the money?\nAnswers:\n2. For example: أُرِيدُ مَوْزًا وَبُرْتُقَالًا.‏\n3. شُكْرًا",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Musa buys bananas",
+     "alt": "Musa stands at a fruit stall and says in Arabic: I want bananas, please. The woman who sells stands behind the table with oranges, bananas and watermelon and answers: here you are."
+    }
+   ],
+   "care": "Read this first: Use paper fruit and paper money. If real fruit is eaten, wash fruit and hands first and ask about allergies."
+  },
+  {
+   "id": "p4-arabic-2-06",
+   "term": 2,
+   "week": 6,
+   "topic": "الْأَرْقَامُ مِنْ ٥١ إِلَى ١٠٠",
+   "subtopic": "Writing the Arabic figures 51 to 100",
+   "minutes": 40,
+   "covers": [
+    "يطالب المدرس الالاميذ على كااةةة ةعض الأرقا العرةية فى كراساة\"."
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. read Arabic figures up to 100\n2. write a number that they hear in Arabic figures\n3. write one hundred with three signs\n4. find the number before, after and between",
+   "materials": "Number cards 0 to 9 with Arabic figures, Figure 1, bottle tops.",
+   "previous_knowledge": "Pupils can write the Arabic figures from 0 to 50 and compare numbers.",
+   "introduction": "Show a jar or bag of bottle tops. \"How many are in it? Write your guess in Arabic figures.\" Pupils guess between 50 and 100. Count with the class in heaps of ten at the end of the lesson and see who was near.",
+   "presentation": "Step 1: The bigger figures again. Many mistakes come from six, seven, eight and nine. Write them and let pupils describe them:\n6 is ٦ and 9 is ٩\n7 is ٧ and 8 is ٨\nSeven opens upwards, eight stands like a roof. Six has a short line to the left at the top, nine has a round head.\n\nStep 2: Read and build. Draw Figure 1: tens on one side, ones on the other. Read the numbers in it, then build new ones with the cards.\n56 is ٥٦\n67 is ٦٧\n78 is ٧٨\n89 is ٨٩\n95 is ٩٥\n\nStep 3: One hundred. Count on: 97, 98, 99 ...\n100 is ١٠٠\nOne stick and two dots. Ten bundles of ten make one hundred. Compare: ١ , ١٠ , ١٠٠ . Each dot makes the number ten times as big.\n\nStep 4: Hear and write. Say ten numbers in English, clearly and only two times each: 52, 60, 66, 71, 79, 84, 88, 90, 93, 100. Pupils write Arabic figures. Then write them on the board; partners check each other with a pencil. Ask, \"Who mixed up seven and eight? Tell us how you will remember them.\"\n٥٢ ، ٦٠ ، ٦٦ ، ٧١ ، ٧٩ ، ٨٤ ، ٨٨ ، ٩٠ ، ٩٣ ، ١٠٠\n\nStep 5: Between two numbers. Write a number and a gap on each side, for example ‏__ ، ٧٠ ، __ . Pupils say what comes before and after (69 and 71). Do ٨٩ and ٩٩ too. At last count the bottle tops in heaps of ten and write the number in Arabic figures.\n\nBoard summary:\n51 is ٥١\n56 is ٥٦\n60 is ٦٠\n67 is ٦٧\n70 is ٧٠\n78 is ٧٨\n80 is ٨٠\n89 is ٨٩\n90 is ٩٠\n95 is ٩٥\n99 is ٩٩\n100 is ١٠٠\nSeven is an open V: ٧\nEight is a roof: ٨\nTen bundles of ten make one hundred. We write one stick and two dots.\nBefore 70 comes 69 and after it comes 71:\n٦٩ ، ٧٠ ، ٧١\nI look twice when I write six, seven, eight and nine.",
+   "evaluation": "1. Which number is this? ٧٥\n2. Which number is this? ٨٦\n3. Write 68 in Arabic figures.\n4. Write 100 in Arabic figures.\n5. Which number comes after ٧٩ ? Write it.\n6. Which number stands between ٩٠ and ٩٢ ? Write it.\nAnswers:\n1. 75\n2. 86\n3. ٦٨\n4. ١٠٠\n5. ٨٠\n6. ٩١",
+   "conclusion": "\"Stand in line\": ten pupils get number cards between 51 and 100. Without speaking they form a row from the smallest to the biggest, the smallest at the right. The class reads the row.",
+   "assignment": "1. Write the Arabic figures from 91 to 100.\n2. Write in Arabic figures: 57, 63, 74, 98\n3. Count something at home that is more than fifty, for example beans. Write the number.\nAnswers:\n2. 57 is ٥٧ and 63 is ٦٣ and 74 is ٧٤ and 98 is ٩٨",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Big numbers from two or three figures",
+     "alt": "Six boxes from right to left. In each a number with Arabic figures, the English figures and how many tens and ones it has: 56, 67, 78; 89, 95, 100."
+    }
+   ]
+  },
+  {
+   "id": "p4-arabic-2-07",
+   "term": 2,
+   "week": 7,
+   "topic": "سِتُّونَ إِلَى مِائَةٍ",
+   "subtopic": "The tens from sixty to one hundred in words",
+   "minutes": 40,
+   "covers": [
+    "يطالب المدرس الالاميذ على كااةةة ةعض الأعداد العرةية فى كراساة\"."
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. count in tens from ten to one hundred in Arabic\n2. read the words from sixty to one hundred\n3. match each word with its figure\n4. say ten more and ten less",
+   "materials": "Ten bundles of ten sticks, word cards, Figure 1.",
+   "previous_knowledge": "Pupils know the tens from ten to fifty and the figures to 100.",
+   "introduction": "Say, \"A lorry driver goes from town to town. Stones at the road show the way: ten, twenty, thirty, forty, fifty kilometres. We know the stones up to fifty in Arabic. But the road goes on to one hundred!\" Pupils say the first five tens.",
+   "presentation": "Step 1: Five new words. Lay down the bundles from sixty on. Say, repeat.\nsixty, sittūna: سِتُّونَ\nseventy, sabʿūna: سَبْعُونَ\neighty, thamānūna: ثَمَانُونَ\nninety, tisʿūna: تِسْعُونَ\none hundred, miʾatun: مِائَةٌ\nListen for the small numbers inside: sitta, sabʿa, thamāniya, tisʿa. In miʾa there is an alif that we write but do not say.\n\nStep 2: The long road. Draw Figure 1, a road with ten stones. Walk with a finger from stone to stone and count: ʿashara, ʿishrūn, thalāthūn, arbaʿūn, khamsūn, sittūn, sabʿūn, thamānūn, tisʿūn, miʾa! Then drive back to ten.\n\nStep 3: Seventy or ninety? sabʿūn and tisʿūn sound a little alike. Say them slowly. Write them and look at the first letters: sīn with three teeth, tā with two dots.\nسَبْعُونَ\nتِسْعُونَ\nSay one of them; pupils show seven or nine fingers.\n\nStep 4: Read and match. Spread word cards and figure cards on the table. Two pupils at a time find a pair and read it aloud.\n٦٠ سِتُّونَ\n٧٠ سَبْعُونَ\n٨٠ ثَمَانُونَ\n٩٠ تِسْعُونَ\n١٠٠ مِائَةٌ\n\nStep 5: Ten more, ten less. Say a ten and \"more\": pupils answer with the next one. \"Sittūn, more!\" \"Sabʿūn!\" \"Miʾa, less!\" \"Tisʿūn!\" Then pupils write three pairs of figure and word into the book. Watch the shadda in sittūna: we press the t.\n\nBoard summary:\n60 ٦٠ sittūna: سِتُّونَ\n70 ٧٠ sabʿūna: سَبْعُونَ\n80 ٨٠ thamānūna: ثَمَانُونَ\n90 ٩٠ tisʿūna: تِسْعُونَ\n100 ١٠٠ miʾatun: مِائَةٌ\nCounting in tens:\nʿashara, ʿishrūn, thalāthūn, arbaʿūn, khamsūn,\nsittūn, sabʿūn, thamānūn, tisʿūn, miʾa.\nSix hides in sixty: سِتَّةٌ ، سِتُّونَ\nSeven hides in seventy: سَبْعَةٌ ، سَبْعُونَ\nIn the word for a hundred we write an alif but we do not say it.\nSeventy begins with sīn. Ninety begins with tā.\nTen more than eighty is ninety. Ten less than one hundred is ninety too.",
+   "evaluation": "1. Count in tens from sixty to one hundred in Arabic.\n2. Which number is this? ثَمَانُونَ\n3. Write the figure for this word: تِسْعُونَ\n4. What is one hundred in Arabic?\n5. What is ten less than seventy? Say it in Arabic.\n6. Which word means seventy?\nتِسْعُونَ / سَبْعُونَ\nAnswers:\n1. sittūn, sabʿūn, thamānūn, tisʿūn, miʾa\n2. 80\n3. ٩٠\n4. مِائَةٌ\n5. sittūn\n6. سَبْعُونَ",
+   "conclusion": "The class is a train with ten wagons. Each group is one ten. When its word is called in order, the group stands up; at \"miʾa\" the whole train whistles softly.",
+   "assignment": "1. Write the ten words for the tens in order, from ten to one hundred.\n2. Write the figure: سَبْعُونَ ، مِائَةٌ ، سِتُّونَ\n3. Teach somebody at home to count in tens in Arabic to fifty.\nAnswers:\n1. عَشَرَةٌ ، عِشْرُونَ ، ثَلَاثُونَ ، أَرْبَعُونَ ، خَمْسُونَ\nسِتُّونَ ، سَبْعُونَ ، ثَمَانُونَ ، تِسْعُونَ ، مِائَةٌ\n2. ٧٠ ، ١٠٠ ، ٦٠",
+   "figures": [
+    {
+     "n": 1,
+     "title": "The long road in tens",
+     "alt": "A road that begins at the right above and winds to the left below. Ten stones stand on it with Arabic figures and number words: 10, 20, 30, 40, 50, 60, 70, 80, 90, 100."
+    }
+   ]
+  },
+  {
+   "id": "p4-arabic-2-08",
+   "term": 2,
+   "week": 8,
+   "topic": "سَرِيعٌ وَبَطِيءٌ",
+   "subtopic": "Reading sentences: fast and slow, new and old",
+   "minutes": 40,
+   "covers": [
+    "يخابر المدرس مقدرة الالاميذ على قراةة ا م\" المخاارة \""
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. read the four words for fast, slow, new and old\n2. read six sentences about vehicles\n3. choose the form with or without the round tā\n4. compare two vehicles in English and Arabic",
+   "materials": "Figure 1, two toy cars, or two pupils as vehicles, word cards.",
+   "previous_knowledge": "Pupils can read \"as-sayyāratu jadīdatun\" and the words for big and small.",
+   "introduction": "Let one pupil walk like a tortoise to the board and another one walk quickly. Ask, \"Who was fast? Who was slow? Did the slow one also arrive?\" Say, \"Today our vehicles run a race on paper.\"",
+   "presentation": "Step 1: Two pairs. Say the word and act: run on the spot, walk like a tortoise, hold up a clean book, hold up a worn one.\nfast, sarīʿun: سَرِيعٌ\nslow, baṭīʾun: بَطِيءٌ\nnew, jadīdun: جَدِيدٌ\nold, qadīmun: قَدِيمٌ\nqadīm is for things. For an old person Arabic uses another word.\n\nStep 2: With the round tā. Read the second form of each word:\nسَرِيعَةٌ ، بَطِيئَةٌ ، جَدِيدَةٌ ، قَدِيمَةٌ\nsarīʿatun, baṭīʾatun, jadīdatun, qadīmatun. We need it for sayyāra, ṭāʾira and all words with the round tā.\n\nStep 3: Read the race. Draw Figure 1. Read each sentence, find the picture, tell the meaning.\nالطَّائِرَةُ سَرِيعَةٌ.‏\nالْقِطَارُ سَرِيعٌ.‏\nالدَّرَّاجَةُ بَطِيئَةٌ.‏\nالْقَارِبُ بَطِيءٌ.‏\nالسَّيَّارَةُ قَدِيمَةٌ.‏\nالْحَافِلَةُ جَدِيدَةٌ.‏\nThe aeroplane is fast. The train is fast. The bicycle is slow. The boat is slow. The car is old. The bus is new.\n\nStep 4: Beside what? Ask, \"Is a bicycle slow?\" Beside an aeroplane it is; beside a person on foot it is fast. Let pupils say the sentence that fits. Then hold up two word cards, for example darrāja and ṭāʾira. A pupil puts sarīʿa beside one and baṭīʾa beside the other and reads both sentences.\n\nStep 5: One or two forms? Write the beginnings. Pupils choose the end and read.\nالْقِطَارُ جَدِيدٌ.‏\nالسَّفِينَةُ جَدِيدَةٌ.‏\nThen each pupil writes two sentences about two vehicles and reads them to a partner. The partner checks: does the round tā come twice or not at all? Say for the road, \"Fast is not always good. A good driver is careful and arrives safely.\"\n\nBoard summary:\nfast, sarīʿun: سَرِيعٌ / سَرِيعَةٌ\nslow, baṭīʾun: بَطِيءٌ / بَطِيئَةٌ\nnew, jadīdun: جَدِيدٌ / جَدِيدَةٌ\nold, qadīmun: قَدِيمٌ / قَدِيمَةٌ\nThe aeroplane is fast.\nالطَّائِرَةُ سَرِيعَةٌ.‏\nThe train is fast.\nالْقِطَارُ سَرِيعٌ.‏\nThe boat is slow.\nالْقَارِبُ بَطِيءٌ.‏\nThe car is old.\nالسَّيَّارَةُ قَدِيمَةٌ.‏\nThe bus is new.\nالْحَافِلَةُ جَدِيدَةٌ.‏\nRound tā at the first word: round tā at the second word too.\nqadīm is for things and not for people.\nA good driver is careful.\nThe driver looks at the road all the time.",
+   "evaluation": "1. What does sarīʿ mean?\n2. Read this sentence: الْقَارِبُ بَطِيءٌ.‏\n3. What does this sentence mean? السَّيَّارَةُ قَدِيمَةٌ.‏\n4. Choose the right word: الْحَافِلَةُ ____.‏\nجَدِيدٌ / جَدِيدَةٌ\n5. Say in Arabic: The train is fast.\n6. What is the opposite of jadīd?\nAnswers:\n1. Fast\n2. al-qāribu baṭīʾun\n3. The car is old.\n4. جَدِيدَةٌ\n5. الْقِطَارُ سَرِيعٌ.‏\n6. qadīm: قَدِيمٌ",
+   "conclusion": "Say a sentence, for example \"aṭ-ṭāʾiratu baṭīʾatun\". Pupils call \"naʿam\" or \"lā\" and repair the wrong ones. Finish with one funny wrong sentence made by a pupil.",
+   "assignment": "1. Copy the six sentences and read them aloud.\n2. Write sarīʿ or sarīʿa in Arabic: (a) الطَّائِرَةُ ____. (b) الْقِطَارُ ____.‏\n3. Draw an old and a new thing at home. Write the Arabic word below each.\nAnswers:\n2. (a), then (b):\nسَرِيعَةٌ\nسَرِيعٌ",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Fast, slow, old, new",
+     "alt": "Six pictures from right to left with Arabic sentences: the aeroplane is fast, the train is fast; the bicycle is slow, the boat is slow; the car is old, the bus is new. Not to scale."
+    }
+   ]
+  },
+  {
+   "id": "p4-arabic-2-09",
+   "term": 2,
+   "week": 9,
+   "topic": "قِصَّةٌ: الدَّرَّاجَةُ الْجَدِيدَةُ",
+   "subtopic": "A story to listen to and tell again: the new bicycle",
+   "minutes": 40,
+   "covers": [
+    "يطالب المدرس الالاميذ ةإعادة مااسامعوه.",
+    "يطالب المدرس الالاميذ ةإعادة ما مااسامعوه منو."
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. listen to a short Arabic story without a text\n2. put four pictures of the story in order\n3. repeat the sentences of the story\n4. tell the story again in simple words",
+   "materials": "Figure 1, a stick or a paper bicycle, two pupils as actors.",
+   "previous_knowledge": "Pupils know darrāja, jadīda, \"yadhhabu ila l-madrasati\" and huwa and hiya.",
+   "introduction": "Ask, \"What would you do on the first day with a new bicycle?\" Hear some answers. Say, \"Yusuf in our story has one. On the way to school he meets Sara. Listen: what does he do?\"",
+   "presentation": "Step 1: Helping words. Say and act them before the story.\nhe sees, yarā: يَرَى\nshe walks, tamshī: تَمْشِي\nhe gets down, yanzilu: يَنْزِلُ\na friend, ṣadīqun: صَدِيقٌ\nYusuf has, ʿinda Yūsufa: عِنْدَ يُوسُفَ\nYarā is written with a yā without dots at the end, but we hear a long ā.\n\nStep 2: Listen two times. The board is empty. Tell the story slowly with your hands and face. The second time two pupils act while you speak.\nعِنْدَ يُوسُفَ دَرَّاجَةٌ جَدِيدَةٌ.‏\nيَذْهَبُ يُوسُفُ إِلَى الْمَدْرَسَةِ بِالدَّرَّاجَةِ.‏\nيَرَى يُوسُفُ سَارَةَ. سَارَةُ تَمْشِي.‏\nيَنْزِلُ يُوسُفُ وَيَمْشِي مَعَ سَارَةَ.‏\nيُوسُفُ صَدِيقٌ طَيِّبٌ.‏\nIn English, for the teacher: Yusuf has a new bicycle. Yusuf goes to school by bicycle. Yusuf sees Sara. Sara is walking. Yusuf gets down and walks with Sara. Yusuf is a good friend.\n\nStep 3: Did you understand? Ask in English, \"What is new? Where does Yusuf go? Whom does he see? What does he do? Why, do you think?\" Draw the four pictures of Figure 1 in mixed order on the board. Pupils tell the right order.\n\nStep 4: Repeat. Say a sentence of the story; the class says it back, then one pupil alone. Divide a long one: \"yadhhabu Yūsufu\" (repeat) \"ila l-madrasati\" (repeat) \"bid-darrājati\" (repeat), then the whole.\n\nStep 5: Tell it again. Point to one picture after the other. Pupils say one word or a sentence to each: \"darrāja jadīda\", \"ila l-madrasa\", \"Sāra tamshī\", \"ṣadīq ṭayyib\". In groups of four each child tells one picture. Every word counts; whole sentences are not needed yet.\n\nBoard summary:\nالدَّرَّاجَةُ الْجَدِيدَةُ\nعِنْدَ يُوسُفَ دَرَّاجَةٌ جَدِيدَةٌ.‏\nيَذْهَبُ يُوسُفُ إِلَى الْمَدْرَسَةِ بِالدَّرَّاجَةِ.‏\nيَرَى يُوسُفُ سَارَةَ. سَارَةُ تَمْشِي.‏\nيَنْزِلُ يُوسُفُ وَيَمْشِي مَعَ سَارَةَ.‏\nيُوسُفُ صَدِيقٌ طَيِّبٌ.‏\nhe sees, yarā: يَرَى\nshe walks, tamshī: تَمْشِي\nhe gets down, yanzilu: يَنْزِلُ\na friend, ṣadīqun: صَدِيقٌ\ngood, kind, ṭayyibun: طَيِّبٌ\nYusuf has a new bicycle. He goes to school. He sees Sara. She is walking.\nHe gets down and walks with her. He is a good friend.\nI listen first. Then I tell the story with my own words.",
+   "evaluation": "1. What does Yusuf have?\n2. Where does he go?\n3. Whom does he see on the way?\n4. What does he do then?\n5. Repeat this sentence after the teacher: يُوسُفُ صَدِيقٌ طَيِّبٌ.‏\n6. What does ṣadīq mean?\nAnswers:\n1. A new bicycle\n2. To school\n3. Sara, who is walking\n4. He gets down and walks with her.\n5. Yūsufu ṣadīqun ṭayyibun\n6. A friend",
+   "conclusion": "Tell the story a last time and leave out one word in each sentence. Pupils call the missing word. Ask, \"What good thing will you do for a friend this week?\"",
+   "assignment": "1. Tell the story at home with the help of your own four pictures.\n2. Copy two sentences of the story.\n3. Put in order with 1, 2, 3: he walks with Sara; he goes by bicycle; he sees Sara.\nAnswers:\n3. He goes by bicycle is 1. He sees Sara is 2. He walks with Sara is 3.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "The new bicycle in four pictures",
+     "alt": "Four numbered pictures from right to left. 1: Yusuf beside his new bicycle. 2: he rides to school. 3: he meets Sara, who is walking. 4: he has got down and walks with Sara, his bicycle beside him."
+    }
+   ]
+  },
+  {
+   "id": "p4-arabic-2-10",
+   "term": 2,
+   "week": 10,
+   "topic": "نَصٌّ: رِحْلَةٌ إِلَى الْقَرْيَةِ",
+   "subtopic": "Reading a text: a journey to the village",
+   "minutes": 40,
+   "covers": [
+    "يخابر المدرس مقدرة الالاميذ على قراةة ا م\" المخاارة \"",
+    "يخابر المدرس مقدرة الالاميذ على النطق ال لي\" ةالندوص المخاارة."
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. read a text of six sentences aloud\n2. tell who travels, where to and by what\n3. find the words with al- and say whether the l is spoken\n4. change the text for a journey of their own",
+   "materials": "Figure 1, the text on the board, a small bag.",
+   "previous_knowledge": "Pupils know musāfir, al-ḥāfila, sarīʿ and \"I go\".",
+   "introduction": "Put a comb, a towel and a small gift into a bag while pupils watch. Ask, \"What am I doing?\" (packing) \"For whom may the gift be?\" Say, \"Maryam has packed her bag too. Read where she is going.\"",
+   "presentation": "Step 1: New words. Say, repeat, read.\na journey, riḥlatun: رِحْلَةٌ\nthe village, al-qaryatu: الْقَرْيَةُ\nI travel, usāfiru: أُسَافِرُ\nwe travel, nusāfiru: نُسَافِرُ\nwith my mother, maʿa ummī: مَعَ أُمِّي\nmy grandmother, jaddatī: جَدَّتِي\nWe know musāfir, a traveller, and riḥla from the good wish for a journey.\n\nStep 2: Read silently, then listen. Pupils look at the text for a minute and search for words that they know. Then read it to them.\nأَنَا مَرْيَمُ.‏\nأُسَافِرُ إِلَى الْقَرْيَةِ مَعَ أُمِّي.‏\nنُسَافِرُ بِالْحَافِلَةِ.‏\nالْحَافِلَةُ كَبِيرَةٌ وَسَرِيعَةٌ.‏\nجَدَّتِي فِي الْقَرْيَةِ.‏\nأُحِبُّ الْقَرْيَةَ.‏\n\nStep 3: Read aloud. Read sentence by sentence with the class. Meaning: I am Maryam. I travel to the village with my mother. We travel by bus. The bus is big and fast. My grandmother is in the village. I love the village. Draw Figure 1 and let pupils show each sentence in it. Practise q and r in al-qarya.\n\nStep 4: Detectives. Give tasks: \"Find the words for I travel and we travel. What is different?\" (the first letter: u-, nu-) \"Find two words with al-. Is the l spoken or silent?\" (al-qarya, al-ḥāfila: spoken) \"Find the words with the round tā.\"\n\nStep 5: My journey. Pupils change three words and tell a partner their own journey, true or invented: name, place, vehicle.\nأُسَافِرُ إِلَى كَانُو مَعَ أَبِي.‏\nنُسَافِرُ بِالسَّيَّارَةِ.‏\nThree pupils read theirs to the class. The class answers with the good wish \"riḥlatan saʿīda!\"\n\nBoard summary:\nرِحْلَةٌ إِلَى الْقَرْيَةِ\nأَنَا مَرْيَمُ.‏\nأُسَافِرُ إِلَى الْقَرْيَةِ مَعَ أُمِّي.‏\nنُسَافِرُ بِالْحَافِلَةِ.‏\nالْحَافِلَةُ كَبِيرَةٌ وَسَرِيعَةٌ.‏\nجَدَّتِي فِي الْقَرْيَةِ.‏\nأُحِبُّ الْقَرْيَةَ.‏\nI am Maryam. I travel to the village with my mother. We travel by bus. The bus is big and fast.\nMy grandmother is in the village. I love the village.\na journey, riḥlatun: رِحْلَةٌ\nthe village, al-qaryatu: الْقَرْيَةُ\nI travel, usāfiru: أُسَافِرُ\nwe travel, nusāfiru: نُسَافِرُ\nmy grandmother, jaddatī: جَدَّتِي\nA child travels with an adult of the family.",
+   "evaluation": "1. Who travels in the text?\n2. With whom does she travel?\n3. How do they travel? Answer in Arabic.\n4. What does this sentence mean? جَدَّتِي فِي الْقَرْيَةِ.‏\n5. Read this sentence: أُحِبُّ الْقَرْيَةَ.‏\n6. What is the difference between usāfiru and nusāfiru?\nAnswers:\n1. Maryam\n2. With her mother\n3. بِالْحَافِلَةِ\n4. My grandmother is in the village.\n5. uḥibbu l-qaryata\n6. usāfiru means I travel, nusāfiru means we travel.",
+   "conclusion": "Read the text once more as a chain: each row reads one sentence. Then all wave to Maryam's bus and say, \"riḥlatan saʿīda!\"",
+   "assignment": "1. Read the text three times aloud.\n2. Copy the text in your best writing.\n3. Write two sentences about a journey of yours after the pattern of Step 5.\nAnswers:\n3. For example: أُسَافِرُ إِلَى أَبُوجَا مَعَ أُمِّي.‏\nنُسَافِرُ بِالْقِطَارِ.‏",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Maryam travels to the village",
+     "alt": "A bus drives to the left. Maryam sits in it with her mother and says in Arabic: I travel to the village. At the left her grandmother waves beside a house and a tree of the village."
+    }
+   ],
+   "care": "Read this first: Some families cannot travel or have lost a grandparent. An invented journey is just as good as a true one."
+  },
+  {
+   "id": "p4-arabic-3-01",
+   "term": 3,
+   "week": 1,
+   "topic": "يَوْمِي",
+   "subtopic": "My day: morning, noon, evening and night",
+   "minutes": 40,
+   "covers": [
+    "يخابر المدرس مقدرة الالاميذ على قراةة المفردات قراةة حيحة.",
+    "يخابر المدرس مقدرة الالاميذ على قراةة ا م\" المخاارة \""
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. name the four parts of the day in Arabic\n2. say one thing that they do in each part\n3. read four sentences about the day\n4. put the parts of the day in order",
+   "materials": "Figure 1, a paper sun, a paper moon, four papers with the words.",
+   "previous_knowledge": "Pupils know ṣabāḥ and masāʾ from the greetings and can say \"adhhabu\".",
+   "introduction": "Move the paper sun slowly in a big bow across the board: up on one side, high in the middle, down on the other side. Then show the moon. Ask, \"What do you do when the sun is here? And here?\" Say, \"The sun writes the plan of our day.\"",
+   "presentation": "Step 1: Four parts. Say each word where the sun or the moon stands.\nthe morning, aṣ-ṣabāḥu: الصَّبَاحُ\nnoon, aẓ-ẓuhru: الظُّهْرُ\nthe evening, al-masāʾu: الْمَسَاءُ\nthe night, al-laylu: اللَّيْلُ\nIn aṣ-ṣabāḥ and aẓ-ẓuhr the l of al- sleeps. In al-layl two lāms meet and we hear a double l.\n\nStep 2: When? With fī we say \"in\". The end of the word then becomes i.\nin the morning, fi ṣ-ṣabāḥi: فِي الصَّبَاحِ\nat noon, fi ẓ-ẓuhri: فِي الظُّهْرِ\nin the evening, fi l-masāʾi: فِي الْمَسَاءِ\nat night, fi l-layli: فِي اللَّيْلِ\nShow the sun or the moon; pupils say the right piece.\n\nStep 3: What do I do? Teach two new words with movements.\nI read, aqraʾu: أَقْرَأُ\nI sleep, anāmu: أَنَامُ\nDraw Figure 1 and read the four sentences.\nفِي الصَّبَاحِ أَذْهَبُ إِلَى الْمَدْرَسَةِ.‏\nفِي الظُّهْرِ آكُلُ مَعَ أُسْرَتِي.‏\nفِي الْمَسَاءِ أَقْرَأُ كِتَابًا.‏\nفِي اللَّيْلِ أَنَامُ.‏\nIn the morning I go to school. At noon I eat with my family. In the evening I read a book. At night I sleep. usratī means my family.\n\nStep 4: Right or funny? Say, \"fi l-layli adhhabu ila l-madrasati\". Pupils laugh, call \"lā\" and say it right. Let them make funny sentences for you. Explain that some people work at night, for example nurses, guards and some drivers, and sleep in the day.\n\nStep 5: My day in four boxes. Each pupil draws four boxes from right to left, a picture in each, and writes the Arabic part of the day above. Partners tell each other their day with adhhabu, ākulu, aqraʾu, anāmu.\n\nBoard summary:\nthe morning, aṣ-ṣabāḥu: الصَّبَاحُ\nnoon, aẓ-ẓuhru: الظُّهْرُ\nthe evening, al-masāʾu: الْمَسَاءُ\nthe night, al-laylu: اللَّيْلُ\nIn the morning I go to school.\nفِي الصَّبَاحِ أَذْهَبُ إِلَى الْمَدْرَسَةِ.‏\nAt noon I eat with my family.\nفِي الظُّهْرِ آكُلُ مَعَ أُسْرَتِي.‏\nIn the evening I read a book.\nفِي الْمَسَاءِ أَقْرَأُ كِتَابًا.‏\nAt night I sleep.\nفِي اللَّيْلِ أَنَامُ.‏\nfī means \"in\" or \"at\".\nA good day has time for school, food, play, helping at home and enough sleep.\nI tell my day from morning to night.",
+   "evaluation": "1. What does al-layl mean?\n2. Which part of the day is this? فِي الصَّبَاحِ\n3. What does this sentence mean? فِي اللَّيْلِ أَنَامُ.‏\n4. Say in Arabic: I read a book.\n5. Put in order, beginning with the morning: al-masāʾ, aẓ-ẓuhr, al-layl, aṣ-ṣabāḥ\n6. When does the child in the text eat with the family? Answer in Arabic.\nAnswers:\n1. The night\n2. In the morning\n3. At night I sleep.\n4. أَقْرَأُ كِتَابًا.‏\n5. aṣ-ṣabāḥ, aẓ-ẓuhr, al-masāʾ, al-layl\n6. فِي الظُّهْرِ",
+   "conclusion": "Move the paper sun once more. At each place the class says the part of the day and acts one thing. At \"al-layl\" all put their heads on the desk and are quite still.",
+   "assignment": "1. Copy the four sentences and draw a small picture for each.\n2. Fill in the word: ‏____ أَنَامُ.‏\n3. Tell your family in Arabic one thing that you do in the morning.\nAnswers:\n2. فِي اللَّيْلِ",
+   "figures": [
+    {
+     "n": 1,
+     "title": "My day in four pictures",
+     "alt": "Four pictures from right to left with Arabic words. In the morning a child goes to school; at noon two people eat at a table; in the evening, with a low sun, a child reads a book; at night a child sleeps under the moon."
+    }
+   ]
+  },
+  {
+   "id": "p4-arabic-3-02",
+   "term": 3,
+   "week": 2,
+   "topic": "أَرْقَامٌ حَوْلَنَا",
+   "subtopic": "Numbers around us: buses, doors and telephones",
+   "minutes": 40,
+   "covers": [
+    "يطالب المدرس الالاميذ على كااةةة ةعض الأرقا العرةية فى كراساة\".",
+    "يطالب المدرس الالاميذ ةإعادة مااسامعوه."
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. read and write long numbers figure by figure\n2. write the figures that they hear in Arabic\n3. say the word for a number on a bus or a door\n4. tell when we do not give a number to others",
+   "materials": "Figure 1, paper strips, number cards from 0 to 9 with Arabic figures.",
+   "previous_knowledge": "Pupils can write Arabic figures to 100 and say the number words to ten.",
+   "introduction": "Ask, \"Where did you see a number today on your way?\" Collect: on a bus, on a door, on a price list, on a phone, on a shirt. Say, \"Let us imagine a town where all these numbers are written in Arabic figures. Can you find your bus there?\"",
+   "presentation": "Step 1: The word. Teach \"number\".\na number, raqmun: رَقْمٌ\nthe number of the bus, raqmu l-ḥāfilati: رَقْمُ الْحَافِلَةِ\nzero, ṣifrun: صِفْرٌ\nDraw Figure 1. Ask, \"What is the number of the bus? Of the door?\" Pupils read: 25, 48. They write them in English figures too.\n\nStep 2: Figure by figure. A long number such as that of a telephone is read one figure after another, from left to right. Write an invented number that nobody has:\n٠١٢٣٤٥٦\nṣifr, wāḥid, ithnān, thalātha, arbaʿa, khamsa, sitta. The class reads it with claps.\n\nStep 3: Listen and write. Say short rows of figures in Arabic, slowly, two times. Pupils write the Arabic figures. Then one pupil repeats the row aloud from the paper.\n\"thalātha, sabʿa, wāḥid\": ٣٧١\n\"ithnān, ṣifr, tisʿa, arbaʿa\": ٢٠٩٤\n\"thamāniya, khamsa, khamsa, sitta\": ٨٥٥٦\nBegin at the left when you write. If many have a mistake, say the row again; nobody is hurried.\n\nStep 4: Bus station game. Five pupils are buses with number strips: ١٨ ، ٢٥ ، ٣٠ ، ٥٢ ، ٨١ . Travellers get a slip with the same number in English figures and look for their bus. They ask, \"raqm ...?\" and show the slip. Before they get in, the class checks: 25 is ٢٥ , not ٥٢ .‏\n\nStep 5: Numbers that we keep. Say, \"The number of a bus is for everybody. But some numbers are private: the phone number of the family, a secret code, a PIN.\" We do not write them on the board, and we do not tell them to strangers. We learn the phone number of a parent by heart for an emergency.\n\nBoard summary:\na number, raqmun: رَقْمٌ\nthe number of the bus: رَقْمُ الْحَافِلَةِ\nzero, ṣifrun: صِفْرٌ\nBus 25: ٢٥\nDoor 48: ٤٨\nBus 18 is ١٨ and bus 81 is ٨١\nWe read a long number figure by figure from left to right:\n٣٧١\nthalātha, sabʿa, wāḥid\n٢٠٩٤\nithnān, ṣifr, tisʿa, arbaʿa\nLook at the place of each figure: 25 is not 52.\nSome numbers are private. We do not give a phone number or a secret code to strangers.\nI know the phone number of my parent for an emergency.",
+   "evaluation": "1. What does raqm mean?\n2. A bus has the number ٦٣ . Which number is it?\n3. Write in Arabic figures: arbaʿa, ṣifr, wāḥid.\n4. Read this row aloud in Arabic: ٢٥٨\n5. What is zero in Arabic?\n6. Which numbers do we not tell a stranger? Name one.\nAnswers:\n1. A number\n2. 63\n3. ٤٠١\n4. ithnān, khamsa, thamāniya\n5. صِفْرٌ\n6. For example the phone number of the family or a secret code",
+   "conclusion": "\"Living number\": four pupils hold one figure card each. The class reads the row in Arabic. A fifth pupil changes two places, and the class reads the new row.",
+   "assignment": "1. Write three rows of four Arabic figures. Read them to somebody.\n2. Write in Arabic figures: 19, 91, 40, 67\n3. Write the Arabic word for each figure: ٣ ، ٠ ، ٧\nAnswers:\n2. 19 is ١٩ and 91 is ٩١ and 40 is ٤٠ and 67 is ٦٧\n3. ثَلَاثَةٌ ، صِفْرٌ ، سَبْعَةٌ",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Numbers around us",
+     "alt": "Above a bus with the Arabic figures for 25 and a door with 48. Below a telephone and an invented row of figures from left to right: 0, 1, 2, 3, 4, 5, 6. An arrow points from left to right."
+    }
+   ],
+   "care": "Read this first: Use invented numbers only. No child writes a real phone number, address or code on the board or on a slip."
+  },
+  {
+   "id": "p4-arabic-3-03",
+   "term": 3,
+   "week": 3,
+   "topic": "أَمَامَ وَخَلْفَ وَبَيْنَ",
+   "subtopic": "In front of, behind and between",
+   "minutes": 40,
+   "covers": [
+    "يخابر المدرس مقدرة الالاميذ على قراةة ا م\" المخاارة \"",
+    "ي أؿ المدرس سيلة شفةية ليعرؼ قدرة معرااة\" للمفردات الماعلقة ةالموا لات ا ديثة"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. say in front of, behind and between in Arabic\n2. read four sentences about the place of vehicles\n3. place things as a sentence says\n4. describe a picture with one sentence",
+   "materials": "Three toy cars or three boxes with vehicle names, Figure 1, three chairs.",
+   "previous_knowledge": "Pupils know the vehicles with al- and can use \"fī\" and \"ʿalā\".",
+   "introduction": "Three pupils stand in a row, all looking to the door. Ask in English, \"Who is in front? Who is behind? Who is between the two?\" Turn them round. \"And now?\" The words change when the children turn. Say, \"On the road it is good to know who is before me and behind me.\"",
+   "presentation": "Step 1: Three little words. Say them with the hands: forward, over the shoulder, both hands beside the head.\nin front of, amāma: أَمَامَ\nbehind, khalfa: خَلْفَ\nbetween, bayna: بَيْنَ\nPupils repeat with the movements. Stop at the sounds: khā at the back of the mouth, ay in bayna.\n\nStep 2: Read the queue. Draw Figure 1: a car, a bus and a bicycle in a row on the road. All go to the same side; the car is first.\nالسَّيَّارَةُ أَمَامَ الْحَافِلَةِ.‏\nالدَّرَّاجَةُ خَلْفَ الْحَافِلَةِ.‏\nالْحَافِلَةُ خَلْفَ السَّيَّارَةِ.‏\nالْحَافِلَةُ بَيْنَ السَّيَّارَةِ وَالدَّرَّاجَةِ.‏\nThe car is in front of the bus. The bicycle is behind the bus. The bus is behind the car. The bus is between the car and the bicycle. After these words the noun ends in -i. Pupils hear it: amāma l-ḥāfilati.\n\nStep 3: Do it. Put three boxes on the table. Read a sentence; a pupil puts the boxes right. Then a pupil places the boxes and the class says a sentence.\n\nStep 4: Where am I? Pupils use the names of the class. One stands before a chair, another behind it, a third between two chairs.\nwhere is ...? ayna: أَيْنَ مُوسَى؟\nمُوسَى خَلْفَ الْكُرْسِيِّ.‏\nMusa is behind the chair. Kursī is a chair. Help with the l: al-kursiyyi.\n\nStep 5: Draw what you hear. Say slowly, \"as-sayyāratu khalfa l-ḥāfilati.\" Pupils draw it: first the bus, then the car behind it. Compare the drawings. Ask, \"In which direction do your vehicles go? The front lights tell us.\" Say for safety, \"We never play in front of or behind a car, even when it stands. The driver may not see us.\"\n\nBoard summary:\nin front of, amāma: أَمَامَ\nbehind, khalfa: خَلْفَ\nbetween, bayna: بَيْنَ\nThe car is in front of the bus.\nالسَّيَّارَةُ أَمَامَ الْحَافِلَةِ.‏\nThe bicycle is behind the bus.\nالدَّرَّاجَةُ خَلْفَ الْحَافِلَةِ.‏\nThe bus is between the car and the bicycle.\nالْحَافِلَةُ بَيْنَ السَّيَّارَةِ وَالدَّرَّاجَةِ.‏\nWhere is Musa?\nأَيْنَ مُوسَى؟\nMusa is behind the chair.\nمُوسَى خَلْفَ الْكُرْسِيِّ.‏\nAfter these words the noun with al- ends in -i.\nWe never play in front of or behind a car. The driver may not see us.",
+   "evaluation": "1. What does khalfa mean?\n2. Look at Figure 1. What is in front of the bus? Say it in Arabic.\n3. What does this sentence mean? الدَّرَّاجَةُ خَلْفَ الْحَافِلَةِ.‏\n4. Fill in the word for Figure 1: الْحَافِلَةُ _‏___ السَّيَّارَةِ وَالدَّرَّاجَةِ.‏\n5. Say in Arabic: in front of the school.\n6. Why is it not safe to play behind a car?\nAnswers:\n1. Behind\n2. السَّيَّارَةُ\n3. The bicycle is behind the bus.\n4. بَيْنَ\n5. أَمَامَ الْمَدْرَسَةِ\n6. The driver may not see us.",
+   "conclusion": "Pupils stand in rows. Call \"amāma!\" and they take one small step forward, \"khalfa!\" and they step back, \"bayna!\" and they put their hands beside the head. Call names: \"Who is between Ada and Bello?\"",
+   "assignment": "1. Copy the three words and the three sentences with vehicles.\n2. Draw a lorry behind a car and write the sentence.\n3. Ask somebody at home \"ayna ...?\" and look for the thing together.\nAnswers:\n2. الشَّاحِنَةُ خَلْفَ السَّيَّارَةِ.‏",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Who is in front, who is behind?",
+     "alt": "Three vehicles on a road drive to the left. The car is first, the bus is in the middle and the bicycle is last. Their Arabic names stand below them."
+    }
+   ],
+   "care": "Read this first: Say it plainly: never play in front of, behind or under a vehicle, even when it stands. Practise only with boxes and chairs."
+  },
+  {
+   "id": "p4-arabic-3-04",
+   "term": 3,
+   "week": 4,
+   "topic": "حِوَارٌ فِي مَوْقِفِ الْحَافِلَاتِ",
+   "subtopic": "A dialogue at the bus station",
+   "minutes": 40,
+   "covers": [
+    "يطالب المدرس الالاميذ ةإجراة ا وار الت يط..",
+    "ي أؿ المدرس سيلة شفةية ليعرؼ قدرة معرااة\" للمفردات الماعلقة ةالموا لات ا ديثة"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. ask politely for the right bus\n2. understand here and there\n3. ask for the number of a bus and say it\n4. act a dialogue of eight lines",
+   "materials": "Chairs as buses, number strips, Figure 1, a small bag.",
+   "previous_knowledge": "Pupils can ask with hal and ayna and can read bus numbers.",
+   "introduction": "Put chairs into three rows and hang a number on each. Make the noise of a bus station with the class: engines, horns, sellers. Stop it with one hand. Ask, \"You stand here and do not know which bus is yours. Whom do you ask? What do you say first?\"",
+   "presentation": "Step 1: Useful words. Say, repeat, show.\nthe bus station, mawqifu l-ḥāfilāti: مَوْقِفُ الْحَافِلَاتِ\nthe bus to Kano, ḥāfilatu Kānū: حَافِلَةُ كَانُو\nhere, hunā: هُنَا\nthere, hunāka: هُنَاكَ\nits number, raqmuhā: رَقْمُهَا\nPupils show hunā with a finger to the floor and hunāka with the arm stretched out.\n\nStep 2: Listen. Draw Figure 1. Maryam travels with her mother. The mother stands beside her while she asks. Read with two voices, then ask in English, \"Which bus does Maryam look for? Where is it? What is its number?\"\nمَرْيَمُ: مِنْ فَضْلِكَ، هَلْ هٰذِهِ حَافِلَةُ كَانُو؟\nالسَّائِقُ: لَا، هٰذِهِ حَافِلَةُ أَبُوجَا.‏\nمَرْيَمُ: أَيْنَ حَافِلَةُ كَانُو؟\nالسَّائِقُ: هُنَاكَ، خَلْفَ الشَّاحِنَةِ.‏\nمَرْيَمُ: مَا رَقْمُهَا؟\nالسَّائِقُ: رَقْمُهَا ثَلَاثُونَ.‏\nمَرْيَمُ: شُكْرًا.‏\nالسَّائِقُ: عَفْوًا. رِحْلَةً سَعِيدَةً!‏\n\nStep 3: Read by lines. Say each line; the class repeats with the tune of a question or of an answer. The voice goes up at the end of \"hal hādhihi ḥāfilatu Kānū?\" Then one side reads the driver and the other side Maryam.\n\nStep 4: Change the talk. Pupils put in other towns and numbers. Offer on the board:\nحَافِلَةُ لَاغُوسَ ، حَافِلَةُ كَادُونَا\nعِشْرُونَ ، أَرْبَعُونَ ، خَمْسُونَ\nA girl who is the driver hears \"min faḍliki\". Pairs practise for four minutes.\n\nStep 5: On the stage. Use the rows of chairs. A traveller asks a driver, finds the bus with the right number and sits down. The class wishes \"riḥlatan saʿīda!\" Say, \"Children go to a bus station only with an adult of the family. If you lose your adult, stay where you are and tell a police officer or a woman with children.\"\n\nBoard summary:\nAt the bus station:\nPlease, is this the bus to Kano?\nمِنْ فَضْلِكَ، هَلْ هٰذِهِ حَافِلَةُ كَانُو؟\nNo, this is the bus to Abuja.\nلَا، هٰذِهِ حَافِلَةُ أَبُوجَا.‏\nWhere is the bus to Kano?\nأَيْنَ حَافِلَةُ كَانُو؟\nThere, behind the lorry.\nهُنَاكَ، خَلْفَ الشَّاحِنَةِ.‏\nWhat is its number?\nمَا رَقْمُهَا؟\nIts number is thirty.\nرَقْمُهَا ثَلَاثُونَ.‏\nA happy journey!\nرِحْلَةً سَعِيدَةً!‏\nhere, hunā: هُنَا\nthere, hunāka: هُنَاكَ\nI greet, ask, listen and say thank you. Children go to a bus station only with an adult of the family.",
+   "evaluation": "1. Which bus does Maryam look for?\n2. What does hunāka mean?\n3. What is the number of the bus to Kano? Say it in Arabic.\n4. What does this question mean? مَا رَقْمُهَا؟\n5. Ask in Arabic: Is this the bus to Kaduna?\n6. What does the driver wish at the end?\nAnswers:\n1. The bus to Kano\n2. There\n3. ثَلَاثُونَ\n4. What is its number?\n5. هَلْ هٰذِهِ حَافِلَةُ كَادُونَا؟\n6. A happy journey: رِحْلَةً سَعِيدَةً",
+   "conclusion": "You are the driver. Point here and there and say a town. Pupils answer \"hunā\" or \"hunāka\". Put the chairs back together and let all \"get out\".",
+   "assignment": "1. Copy the talk or the part of one person.\n2. Practise it with somebody at home.\n3. Write here or there in Arabic: (a) The book is in my hand. (b) The moon is far away.\nAnswers:\n3. (a), then (b):\nهُنَا\nهُنَاكَ",
+   "figures": [
+    {
+     "n": 1,
+     "title": "At the bus station",
+     "alt": "Maryam stands beside her mother and asks a driver in Arabic: where is the bus to Kano? The driver points to the left and answers: there. The bus with the Arabic number 30 stands behind a lorry."
+    }
+   ],
+   "care": "Read this first: Children go to a bus station only with an adult of the family. Let the class say what to do when lost: stay there and tell a police officer or a woman with children."
+  },
+  {
+   "id": "p4-arabic-3-05",
+   "term": 3,
+   "week": 5,
+   "topic": "عِنْدِي دَرَّاجَةٌ",
+   "subtopic": "I have a bicycle: saying what I have",
+   "minutes": 40,
+   "covers": [
+    "يخابر المدرس مقدرة الالاميذ على قراةة ا م\" المخاارة \"",
+    "يطالب المدرس الالاميذ ةإجراة ا وار الت يط.."
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. say what they have\n2. ask a boy or a girl what he or she has\n3. say politely that they do not have a thing\n4. read five sentences",
+   "materials": "Pencils, rulers, erasers, books in a bag, Figure 1, picture cards of vehicles.",
+   "previous_knowledge": "Pupils know the names of things and can ask questions with hal.",
+   "introduction": "Look for something in all your pockets and look worried. \"I have no pencil! Who has a pencil for me?\" Some pupils offer one. Say, \"In English I need the word have. In Arabic I say: with me is a pencil.\"",
+   "presentation": "Step 1: With me. Hold a pencil and say:\nI have, ʿindī: عِنْدِي\nI have a pencil, ʿindī qalamun: عِنْدِي قَلَمٌ.‏\nGive things to pupils. Each holds up the thing and says a sentence: \"ʿindī kitābun\", \"ʿindī misṭaratun\". The ʿayn at the beginning is pressed in the throat.\n\nStep 2: You have. When I speak to somebody, the end changes.\nyou have (to a boy), ʿindaka: عِنْدَكَ\nyou have (to a girl), ʿindaki: عِنْدَكِ\nAsk with hal and answer:\nهَلْ عِنْدَكَ قَلَمٌ؟\nنَعَمْ، عِنْدِي قَلَمٌ.‏\nDo you have a pencil? Yes, I have a pencil.\n\nStep 3: I do not have. Shake your head and show empty hands.\nI do not have, laysa ʿindī: لَيْسَ عِنْدِي\nلَا، لَيْسَ عِنْدِي قَلَمٌ.‏\nNo, I do not have a pencil. It is no shame not to have a thing. We can ask a friend.\n\nStep 4: Read and point. Draw Figure 1. Yusuf and Sara show what they have on their cards. Read:\nيُوسُفُ: عِنْدِي دَرَّاجَةٌ.‏\nسَارَةُ: عِنْدِي كِتَابٌ جَدِيدٌ.‏\nيُوسُفُ: هَلْ عِنْدَكِ قَلَمٌ يَا سَارَةُ؟\nسَارَةُ: نَعَمْ، عِنْدِي قَلَمٌ. تَفَضَّلْ.‏\nيُوسُفُ: شُكْرًا يَا سَارَةُ.‏\nThe class reads it twice with two sides.\n\nStep 5: Card game. Each pupil gets two picture cards. Partners ask each other, \"hal ʿindaka ...?\" or \"hal ʿindaki ...?\" If the partner has the card, he or she says \"naʿam, ʿindī ...\" and gives it with \"tafaḍḍal\". If not, the answer is \"lā, laysa ʿindī ...\". After some minutes the pairs change. We play only with cards. We do not ask in earnest who has a car or a phone at home.\n\nBoard summary:\nI have, ʿindī: عِنْدِي\nI have a bicycle.\nعِنْدِي دَرَّاجَةٌ.‏\nI have a new book.\nعِنْدِي كِتَابٌ جَدِيدٌ.‏\nDo you have a pencil? (to a boy)\nهَلْ عِنْدَكَ قَلَمٌ؟\nDo you have a pencil? (to a girl)\nهَلْ عِنْدَكِ قَلَمٌ؟\nYes, I have a pencil.\nنَعَمْ، عِنْدِي قَلَمٌ.‏\nNo, I do not have a pencil.\nلَا، لَيْسَ عِنْدِي قَلَمٌ.‏\nThe endings -ka and -ki are the same as in min faḍlika and min faḍliki.\nA good friend shares.\nlaysa ʿindī means: I do not have.",
+   "evaluation": "1. What does ʿindī mean?\n2. Say in Arabic: I have a book.\n3. Ask a girl if she has a pencil.\n4. What does this sentence mean? لَيْسَ عِنْدِي هَاتِفٌ.‏\n5. What does Yusuf in the talk have?\n6. Answer with yes: هَلْ عِنْدَكَ كِتَابٌ؟\nAnswers:\n1. I have\n2. عِنْدِي كِتَابٌ.‏\n3. هَلْ عِنْدَكِ قَلَمٌ؟\n4. I do not have a telephone.\n5. A bicycle: دَرَّاجَةٌ\n6. نَعَمْ، عِنْدِي كِتَابٌ.‏",
+   "conclusion": "Collect the picture cards. For each card ask, \"hal ʿindaka ...?\" or \"hal ʿindaki ...?\" The pupil who has it says the sentence and brings the card.",
+   "assignment": "1. Write three sentences with ʿindī about things in your bag.\n2. Write one sentence with laysa ʿindī.\n3. Put the words in order: قَلَمٌ ، عِنْدَكِ ، هَلْ\nAnswers:\n2. For example: لَيْسَ عِنْدِي قَلَمٌ.‏\n3. هَلْ عِنْدَكِ قَلَمٌ؟",
+   "figures": [
+    {
+     "n": 1,
+     "title": "What do you have?",
+     "alt": "Yusuf at the right holds a card with a bicycle and says in Arabic: I have a bicycle. Sara at the left holds a card with a book and says: I have a new book."
+    }
+   ],
+   "care": "Read this first: Play only with picture cards. Do not ask in earnest who has a phone, a bicycle or a car at home."
+  },
+  {
+   "id": "p4-arabic-3-06",
+   "term": 3,
+   "week": 6,
+   "topic": "الْأَعْدَادُ مِنْ ٢١ إِلَى ٢٩",
+   "subtopic": "Number words from 21 to 29",
+   "minutes": 40,
+   "covers": [
+    "يطالب المدرس الالاميذ على كااةةة ةعض الأعداد العرةية فى كراساة\"."
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. say a number between 20 and 30 in Arabic\n2. explain that the ones come first\n3. read the number words from 21 to 29\n4. write the figure for a number that they hear",
+   "materials": "Two bundles of ten sticks, nine single sticks, Figure 1, word cards.",
+   "previous_knowledge": "Pupils know the words from one to ten and the tens, and \"wa\", and.",
+   "introduction": "Say a very old way of counting birds in English: \"four and twenty\". Ask, \"Which number may that be?\" (24) \"People once spoke like this in English. Arabic still does it every day: first the small number, then the big one.\"",
+   "presentation": "Step 1: Ones first. Lay out one stick and two bundles. Say, \"one and twenty\".\n21 ٢١ wāḥidun wa ʿishrūna: وَاحِدٌ وَعِشْرُونَ\nAdd a stick each time.\n22 ٢٢ ithnāni wa ʿishrūna: اِثْنَانِ وَعِشْرُونَ\n23 ٢٣ thalāthatun wa ʿishrūna: ثَلَاثَةٌ وَعِشْرُونَ\nPupils show the single sticks first, then the bundles, while they speak.\n\nStep 2: Go on alone. Ask, \"How do we say 24? 25?\" Pupils build the words themselves. In fast counting we say: arbaʿa wa ʿishrūn, khamsa wa ʿishrūn. Draw Figure 1: at the right the ones, in the middle wa, at the left always ʿishrūn. Take one word of each box and read from the right.\n\nStep 3: Read. Write the next words and read them together.\n٢٦ سِتَّةٌ وَعِشْرُونَ\n٢٧ سَبْعَةٌ وَعِشْرُونَ\n٢٨ ثَمَانِيَةٌ وَعِشْرُونَ\n٢٩ تِسْعَةٌ وَعِشْرُونَ\nAfter 29 comes thalāthūn, thirty.\n\nStep 4: Speak one way, write the other way. This is the hard point. We say the ones first, but we write the ten at the left and the one at the right. Say \"khamsa wa ʿishrūn\": pupils show five fingers, then two bundles, and write ٢٥ . Do six numbers. If a pupil writes ٥٢ , ask, \"How many bundles do you have?\"\n\nStep 5: How many pupils are here? Count the pupils of two rows aloud, or count books, up to at most 29. The last word is written on the board as a figure and as a word. Then partners hold up fingers for the ones and say the number with \"wa ʿishrūn\".\n\nBoard summary:\n21 ٢١ وَاحِدٌ وَعِشْرُونَ\n22 ٢٢ اِثْنَانِ وَعِشْرُونَ\n23 ٢٣ ثَلَاثَةٌ وَعِشْرُونَ\n24 ٢٤ أَرْبَعَةٌ وَعِشْرُونَ\n25 ٢٥ خَمْسَةٌ وَعِشْرُونَ\n26 ٢٦ سِتَّةٌ وَعِشْرُونَ\n27 ٢٧ سَبْعَةٌ وَعِشْرُونَ\n28 ٢٨ ثَمَانِيَةٌ وَعِشْرُونَ\n29 ٢٩ تِسْعَةٌ وَعِشْرُونَ\nWe say the ones first, then wa, then twenty: khamsa wa ʿishrūn, five and twenty.\nWe write the ten at the left and the ones at the right: ٢٥\nAfter 29 comes thirty: ثَلَاثُونَ\nIn fast counting we leave the last endings away. First show the single sticks, then the two bundles.",
+   "evaluation": "1. Which part do we say first: the ones or the tens?\n2. Which number is this? ثَلَاثَةٌ وَعِشْرُونَ\n3. Write the figure for this number: ثَمَانِيَةٌ وَعِشْرُونَ\n4. Say 25 in Arabic.\n5. Which number comes after 29? Say it in Arabic.\n6. What does the little wa mean?\nAnswers:\n1. The ones\n2. 23\n3. ٢٨\n4. khamsa wa ʿishrūn\n5. thalāthūn\n6. And",
+   "conclusion": "Count from 20 to 30 as a chain: each pupil says one number. At thirty all clap three times. Do it a second time and start at another row.",
+   "assignment": "1. Copy the words for 21, 25 and 29.\n2. Write the figures: أَرْبَعَةٌ وَعِشْرُونَ ، سَبْعَةٌ وَعِشْرُونَ\n3. Count 25 small things at home. Say the last five numbers in Arabic.\nAnswers:\n2. ٢٤ ، ٢٧\n3. wāḥid wa ʿishrūn, ithnān wa ʿishrūn, thalātha wa ʿishrūn, arbaʿa wa ʿishrūn, khamsa wa ʿishrūn",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Building the numbers from 21 to 29",
+     "alt": "Two boxes, read from the right. The right box has the figures and Arabic words from one to nine, in the middle stands wa, and, the left box has the word twenty. The ones are said first."
+    }
+   ]
+  },
+  {
+   "id": "p4-arabic-3-07",
+   "term": 3,
+   "week": 7,
+   "topic": "أَقْرَأُ بِصَوْتٍ وَاضِحٍ",
+   "subtopic": "I read aloud with a clear voice",
+   "minutes": 40,
+   "covers": [
+    "يخابر المدرس مقدرة الالاميذ على النطق ال لي\" ةالندوص المخاارة.",
+    "يخابر المدرس مقدرة الالاميذ على قراةة ا م\" المخاارة \""
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. stop at the right place when they read\n2. leave the last ending away when they stop\n3. read a question and an answer with different voices\n4. read a text of six lines to the class",
+   "materials": "The text on the board, Figure 1, a paper with the four signs.",
+   "previous_knowledge": "Pupils can read short texts and know full stop and question mark.",
+   "introduction": "Read a sentence in English like a machine, without any stop: \"GoodmorningIamMusaIhaveanewbookdoyoulikeit\". Ask, \"What did you understand? What did my reading need?\" (stops, breath, a living voice) \"Arabic needs the same.\"",
+   "presentation": "Step 1: Signs on the way. Draw Figure 1. It is like traffic signs for the voice.\nfull stop: stop and breathe. The voice goes down.\ncomma: a very short rest. It is turned over in Arabic: ،\nquestion mark: the voice asks. It looks to the other side: ؟\nexclamation mark: call or be glad: !\n\nStep 2: Stopping. When we stop at a word, we do not say its last small ending. Read both ways:\nهٰذَا كِتَابٌ.‏\nhādhā kitābun; when we stop: hādhā kitāb.\nهٰذِهِ سَيَّارَةٌ.‏\nhādhihi sayyāratun; when we stop: hādhihi sayyāra. The round tā is then only a short \"a\" sound. In the middle of a sentence we say every ending: as-sayyāratu jadīda.\nالسَّيَّارَةُ جَدِيدَةٌ.‏\n\nStep 3: Two voices. Read question and answer. The question stays up, the answer comes down.\nأَيْنَ الْحَافِلَةُ؟\nالْحَافِلَةُ أَمَامَ الْمَدْرَسَةِ.‏\nWith the stop: ayna l-ḥāfila? al-ḥāfilatu amāma l-madrasa. Half of the class asks, half answers.\n\nStep 4: Read the text. Read it once as a model, then sentence by sentence with the class. This is our own small text:\nمَرْحَبًا! أَنَا دَاوُودُ.‏\nعِنْدِي قَارِبٌ صَغِيرٌ.‏\nهَلِ الْقَارِبُ جَدِيدٌ؟\nلَا، الْقَارِبُ قَدِيمٌ.‏\nالْقَارِبُ جَمِيلٌ، وَأَنَا سَعِيدٌ.‏\nHello! I am Dawud. I have a small boat. Is the boat new? No, the boat is old. The boat is beautiful, and I am happy. Pupils mark with a pencil where they will breathe.\n\nStep 5: Reading partners. Pairs read to each other. The listener looks at three things: clear sounds, stops, voice of the question. He or she first says something good, then one tip. At last some pupils read to the class, standing upright, with the book not in front of the mouth.\n\nBoard summary:\nFull stop: stop, breathe, voice down.\nComma: a short rest: ،\nQuestion mark: the voice asks: ؟\nWhen I stop, I leave the last small ending away:\nهٰذَا كِتَابٌ.‏\nhādhā kitāb\nهٰذِهِ سَيَّارَةٌ.‏\nhādhihi sayyāra\nIn the middle of a sentence I say every ending:\nالسَّيَّارَةُ جَدِيدَةٌ.‏\nas-sayyāratu jadīda\nOur text:\nمَرْحَبًا! أَنَا دَاوُودُ.‏\nعِنْدِي قَارِبٌ صَغِيرٌ.‏\nهَلِ الْقَارِبُ جَدِيدٌ؟\nلَا، الْقَارِبُ قَدِيمٌ.‏\nالْقَارِبُ جَمِيلٌ، وَأَنَا سَعِيدٌ.‏\nA good reader reads clearly, stops at the signs and is not in a hurry.",
+   "evaluation": "1. What do we do at a full stop?\n2. How does the Arabic question mark differ from the English one?\n3. Read this sentence and stop at the end: هٰذَا قَارِبٌ.‏\n4. How does \"sayyāratun\" sound when we stop on it?\n5. Is Dawud's boat new or old? Answer in Arabic.\n6. Read this with the voice of a question: هَلِ الْقَارِبُ جَدِيدٌ؟\nAnswers:\n1. We stop and breathe; the voice goes down.\n2. It looks to the other side.\n3. hādhā qārib\n4. sayyāra\n5. قَدِيمٌ\n6. The voice rises; the pupil stops with jadīd.",
+   "conclusion": "The class reads the text as an orchestra: you are the conductor. Your flat hand means stop, a raised finger means question, open arms mean gladness.",
+   "assignment": "1. Read the text of Dawud five times. Read it to somebody at home.\n2. Copy the question and its answer.\n3. Say how we read these words when we stop: كِتَابٌ ، حَقِيبَةٌ ، قَلَمٌ\nAnswers:\n3. kitāb, ḥaqība, qalam",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Signs for the voice",
+     "alt": "Four signs like traffic signs, from right to left, each with a line that shows the voice: full stop, stop and breathe, the voice falls; the Arabic comma, a short rest; the Arabic question mark, the voice rises; exclamation mark, call or be glad."
+    }
+   ]
+  },
+  {
+   "id": "p4-arabic-3-08",
+   "term": 3,
+   "week": 8,
+   "topic": "أَنْمَاطُ الْأَعْدَادِ",
+   "subtopic": "Number patterns with Arabic figures",
+   "minutes": 40,
+   "covers": [
+    "يطالب المدرس الالاميذ على كااةةة ةعض الأرقا العرةية فى كراساة\".",
+    "يطالب المدرس الالاميذ على كااةةة ةعض الأعداد العرةية فى كراساة\"."
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. go on with a row of numbers\n2. count in twos, fives and tens in Arabic figures\n3. say the rule of a row\n4. make a row for a partner",
+   "materials": "Bottle tops, Figure 1, a strip of paper for each pupil.",
+   "previous_knowledge": "Pupils can write Arabic figures to 100 and say the tens in Arabic.",
+   "introduction": "Clap a pattern: soft, loud, soft, loud. Pupils go on. Then clap: soft, soft, loud. Ask, \"How did you know what comes next?\" (There is a rule.) Say, \"Numbers have rules like that. Whoever finds the rule can see the next number before it comes.\"",
+   "presentation": "Step 1: Steps of two. Lay bottle tops in pairs and count the pairs together. Write from the right:\n٢ ، ٤ ، ٦ ، ٨ ، ١٠\nAsk, \"What do we add each time?\" (two) \"What comes next?\" (12) In Arabic words, up to ten: ithnān, arbaʿa, sitta, thamāniya, ʿashara. Pupils say them with a small step for each.\n\nStep 2: Steps of five and ten. Show one hand after another.\n٥ ، ١٠ ، ١٥ ، ٢٠ ، ٢٥\n١٠ ، ٢٠ ، ٣٠ ، ٤٠ ، ٥٠\nRead the row of tens in Arabic: ʿashara, ʿishrūn, thalāthūn, arbaʿūn, khamsūn. Ask, \"Which figure stays at the right in the row of tens?\" (the dot, zero) \"Which two figures take turns at the right in the row of fives?\" (five and zero)\n\nStep 3: The number train. Draw Figure 1: three trains with wagons. Some wagons are empty. Pupils find the rule and the missing numbers.\n٣ ، ٦ ، ٩ ، __ ، ١٥\n٢٠ ، ٣٠ ، __ ، ٥٠ ، __‏\n١٠ ، ٨ ، __ ، ٤ ، ٢\nThe missing numbers are 12; 40 and 60; 6. In the last train the numbers get smaller.\n\nStep 4: Which one does not fit? One number in each row has got into the wrong train. Pupils find it and say why.\n٥ ، ١٠ ، ١٢ ، ١٥ ، ٢٠\n٢ ، ٤ ، ٧ ، ٨ ، ١٠\nIn the first row it is 12, in the second 7.\n\nStep 5: A row for you. Each pupil invents a row with five numbers on a strip of paper, from right to left, and leaves one wagon empty. Partners change strips, fill the gap and say the rule in English: \"add three\", \"take away two\". Pupils read the numbers up to ten and the tens in Arabic.\n\nBoard summary:\nAdd two:\n٢ ، ٤ ، ٦ ، ٨ ، ١٠\nAdd three:\n٣ ، ٦ ، ٩ ، ١٢ ، ١٥\nAdd five:\n٥ ، ١٠ ، ١٥ ، ٢٠ ، ٢٥\nAdd ten:\n١٠ ، ٢٠ ، ٣٠ ، ٤٠ ، ٥٠\nTake away two:\n١٠ ، ٨ ، ٦ ، ٤ ، ٢\nWe read an Arabic row from right to left.\nFirst I look at two neighbours: what happened between them? Then I test the rule at the next numbers. If it is right each time, I can write the missing number.\nIn the row of tens the zero always stays at the right.",
+   "evaluation": "1. Which number comes next? ٦ ، ٨ ، ١٠ ، ...‏\n2. Write the missing number: ١٥ ، ٢٠ ، __ ، ٣٠\n3. What is the rule? ٣ ، ٦ ، ٩ ، ١٢\n4. Which number does not fit? ١٠ ، ٢٠ ، ٢٥ ، ٣٠ ، ٤٠\n5. Write the missing number: ٩ ، ٧ ، __ ، ٣\n6. Say in Arabic the number after thalāthūn in the row of tens.\nAnswers:\n1. ١٢\n2. ٢٥\n3. Add three\n4. ٢٥\n5. ٥\n6. arbaʿūn",
+   "conclusion": "\"Skip count walk\": pupils go round in a circle and count together in tens in Arabic, one step for each ten, up to miʾa. Then they walk backwards slowly and count down.",
+   "assignment": "1. Write the row of fives from 5 to 50 in Arabic figures.\n2. Fill the gaps: ٤ ، ٨ ، __ ، ١٦ ، __‏\n3. Make a number train with one empty wagon for a friend.\nAnswers:\n1. ٥ ، ١٠ ، ١٥ ، ٢٠ ، ٢٥ ، ٣٠ ، ٣٥ ، ٤٠ ، ٤٥ ، ٥٠\n2. ١٢ ، ٢٠",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Three number trains",
+     "alt": "Three trains, read from the right, with Arabic numbers in the wagons. First: 3, 6, 9, empty, 15. Second: 20, 30, empty, 50, empty. Third: 10, 8, empty, 4, 2."
+    }
+   ]
+  },
+  {
+   "id": "p4-arabic-3-09",
+   "term": 3,
+   "week": 9,
+   "topic": "كَلِمَاتٌ لَهَا نَغَمٌ",
+   "subtopic": "A little rhyme of our own about vehicles",
+   "minutes": 40,
+   "covers": [
+    "يخابر المدرس مقدرة الالاميذ على النطق ال لي\" ةالندوص المخاارة.",
+    "يطالب المدرس الالاميذ ةإعادة ما مااسامعوه منو."
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. say a rhyme of four lines clearly\n2. find the words that rhyme\n3. know the words long and beautiful\n4. say the rhyme with movement and a good rhythm",
+   "materials": "Figure 1, a drum or a box, the rhyme on the board.",
+   "previous_knowledge": "Pupils know the vehicles, big and small, and can read with a clear voice.",
+   "introduction": "Say \"car, star\" and \"bus, train\". Ask, \"Which pair sounds the same at the end?\" Collect two more rhymes. Say, \"Arabic words love to rhyme. We made a small rhyme for this class. It is our own, it stands in no old book, and you may add to it.\"",
+   "presentation": "Step 1: One new word. Pupils know kabīra, ṣaghīra and jamīl. New is:\nlong, ṭawīlun: طَوِيلٌ\nShow long with both arms and beautiful with a smile. The word ṭawīl begins with the heavy ṭā.\n\nStep 2: Hear the rhyme. Say it two times with a soft beat on the drum. Pupils only listen and move their heads.\nهٰذِهِ حَافِلَةٌ كَبِيرَةٌ\nوَهٰذِهِ دَرَّاجَةٌ صَغِيرَةٌ\nهٰذَا قِطَارٌ طَوِيلٌ\nوَهٰذَا قَارِبٌ جَمِيلٌ\nAt the end of a line we stop, so we say: hādhihi ḥāfilatun kabīra, wa hādhihi darrājatun ṣaghīra, hādhā qiṭārun ṭawīl, wa hādhā qāribun jamīl. Meaning: This is a big bus, and this is a small bicycle. This is a long train, and this is a beautiful boat.\n\nStep 3: Which words rhyme? Pupils listen for the ends: kabīra and ṣaghīra; ṭawīl and jamīl. Underline them on the board. Draw Figure 1 and match each line with its picture.\n\nStep 4: Learn it line by line. Beat the drum: two strong beats in each line. The class says the first line three times, then the first two, and so on. Rub out one word after the other until pupils know the rhyme by heart. Make movements: arms wide for the bus, small hands for the bicycle, a line of children for the train, waves for the boat.\n\nStep 5: Add a line. Groups try two new lines with words they know. Help with hādhā and hādhihi. For example:\nهٰذِهِ طَائِرَةٌ جَدِيدَةٌ\nوَهٰذِهِ رِحْلَةٌ سَعِيدَةٌ\nThis is a new aeroplane, and this is a happy journey. jadīda and saʿīda rhyme. Each group says the whole rhyme with its new lines or with these.\n\nBoard summary:\nOur own rhyme:\nهٰذِهِ حَافِلَةٌ كَبِيرَةٌ\nوَهٰذِهِ دَرَّاجَةٌ صَغِيرَةٌ\nهٰذَا قِطَارٌ طَوِيلٌ\nوَهٰذَا قَارِبٌ جَمِيلٌ\nThis is a big bus, and this is a small bicycle.\nThis is a long train, and this is a beautiful boat.\nRhymes: كَبِيرَةٌ ، صَغِيرَةٌ\nRhymes: طَوِيلٌ ، جَمِيلٌ\nlong, ṭawīlun: طَوِيلٌ\nbeautiful, jamīlun: جَمِيلٌ\nRhyming words sound the same at the end.\nWe say each line in one breath and stop at its end. Then kabīratun becomes kabīra, and ṭawīlun becomes ṭawīl.\nThe strong beat helps us to remember the words.",
+   "evaluation": "1. Which word in the rhyme goes with kabīra?\n2. What does ṭawīl mean?\n3. Which vehicle is long in the rhyme? Say it in Arabic.\n4. Say the last line of the rhyme.\n5. What does the first line mean?\n6. Do these two words rhyme? jadīda, saʿīda\nAnswers:\n1. ṣaghīra\n2. Long\n3. قِطَارٌ\n4. wa hādhā qāribun jamīl\n5. This is a big bus.\n6. Yes",
+   "conclusion": "Say the rhyme once loud, once as a whisper and once only with movements and lips. Then the class says it to another class or to a visitor, if there is one.",
+   "assignment": "1. Say the rhyme by heart at home.\n2. Copy it and draw one picture for it.\n3. Find the rhyme pairs: طَوِيلٌ ، كَبِيرَةٌ ، جَمِيلٌ ، صَغِيرَةٌ\nAnswers:\n3. طَوِيلٌ ، جَمِيلٌ\nكَبِيرَةٌ ، صَغِيرَةٌ",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Four pictures for our rhyme",
+     "alt": "Four pictures from right to left with Arabic words: a big bus, a small bicycle; a long train, a beautiful boat with a sail."
+    }
+   ]
+  },
+  {
+   "id": "p4-arabic-3-10",
+   "term": 3,
+   "week": 10,
+   "topic": "رِحْلَتُنَا",
+   "subtopic": "Our journey: a class play to look back on the year",
+   "minutes": 40,
+   "covers": [
+    "يطالب المدرس الالاميذ ةإجراة ا وار الت يط..",
+    "يخابر المدرس مقدرة الالاميذ على النطق ال لي\" ةالندوص المخاارة.",
+    "ي أؿ المدرس سيلة شفةية ليعرؼ قدرة معرااة\" للمفردات الماعلقة ةالموا لات ا ديثة",
+    "يطالب المدرس الالاميذ ةإعادة مااسامعوه."
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. use words and sentences of the year in a play\n2. take part in a short talk with others\n3. read their lines or say them by heart\n4. tell what they can do and what they want to practise",
+   "materials": "Chairs as a bus, paper steering wheel, number strips, paper fruit, three round papers for a traffic light, Figure 1.",
+   "previous_knowledge": "Pupils have learnt greetings, vehicles, talks, texts and numbers to 100.",
+   "introduction": "Put the chairs of the class into two rows and sit down in front with the steering wheel. \"Everybody in, please! Our bus goes through the whole year of Arabic. It stops four times. At each stop we need Arabic to go on.\"",
+   "presentation": "Step 1: The plan. Draw Figure 1, the way of the bus with four stops: meeting, bus station, traffic light, fruit stall. Make four groups. Each group prepares one stop with the words below and with its own ideas. Give eight minutes. Pupils who do not like to act hold the pictures, the numbers or the traffic light.\n\nStep 2: Stop 1, we meet. Two or more pupils greet and ask names and towns.\nمَنْ أَنْتَ؟ أَنَا مُوسَى.‏\nمِنْ أَيْنَ أَنْتَ؟ أَنَا مِنْ كَانُو.‏\nThen they ask, \"kayfa tadhhabu?\" and answer:\nأَذْهَبُ بِالْحَافِلَةِ.‏\n\nStep 3: Stop 2, the bus station. A traveller looks for the bus.\nهَلْ هٰذِهِ حَافِلَةُ أَبُوجَا؟\nنَعَمْ. رَقْمُهَا خَمْسَةٌ وَعِشْرُونَ.‏\nThe class looks for the strip ٢٥ and gets in.\n\nStep 4: Stops 3 and 4, light and market. The traffic light calls qif, intaẓir and sir, and the bus obeys. At the stall a traveller says:\nأُرِيدُ مَوْزًا مِنْ فَضْلِكِ.‏\nكَمِ الثَّمَنُ؟\nThe seller names a price in tens. Say again that a real child travels with an adult.\n\nStep 5: Play and look back. The bus drives; the groups play one after the other. After each stop the class claps and names one thing that was very clear. At the end ask, \"Which three things can you say in Arabic that you could not say when the year began? What will you practise in the holidays?\" Each pupil writes one word or sentence of which he or she is proud, and hangs it on the wall.\n\nBoard summary:\nOur journey:\nStop 1, we meet:\nمِنْ أَيْنَ أَنْتَ؟ أَنَا مِنْ كَانُو.‏\nStop 2, the bus station:\nهَلْ هٰذِهِ حَافِلَةُ أَبُوجَا؟\nنَعَمْ. رَقْمُهَا خَمْسَةٌ وَعِشْرُونَ.‏\nStop 3, the traffic light:\nقِفْ! اِنْتَظِرْ! سِرْ!‏\nStop 4, the fruit stall:\nأُرِيدُ مَوْزًا مِنْ فَضْلِكِ.‏\nكَمِ الثَّمَنُ؟\nAt the end:\nرِحْلَةً سَعِيدَةً! مَعَ السَّلَامَةِ!‏\nThis year I can greet and ask, name vehicles, read a small text, and write numbers to one hundred in Arabic figures.\nI speak clearly, I listen to my partner, and I practise a little every day.",
+   "evaluation": "1. Ask a new friend in Arabic where he is from.\n2. Name three means of transport in Arabic.\n3. Which number is this? خَمْسَةٌ وَعِشْرُونَ\n4. What do we do at \"qif\"?\n5. Say in Arabic: I want bananas.\n6. Write one hundred in Arabic figures.\nAnswers:\n1. مِنْ أَيْنَ أَنْتَ؟\n2. For example: سَيَّارَةٌ ، حَافِلَةٌ ، قِطَارٌ\n3. 25\n4. We stop.\n5. أُرِيدُ مَوْزًا.‏\n6. ١٠٠",
+   "conclusion": "The bus arrives. Everybody gets out, one after the other, and says one Arabic word or sentence at the \"door\". You answer each child: \"shukran, maʿa s-salāma!\"",
+   "assignment": "1. Tell the family about our journey and play one stop with them.\n2. Make a list of ten Arabic words that you know well. Draw a star beside the best three.\n3. Choose one text of the year and read it aloud once a week in the holidays.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "The way of our bus",
+     "alt": "A road that begins at the right above and ends at the right below. A bus drives on it. Four numbered stops: 1 we meet, 2 bus station, 3 traffic light, 4 fruit stall. At the end stands the Arabic word for welcome."
+    }
+   ]
+  }
+ ]
+}
