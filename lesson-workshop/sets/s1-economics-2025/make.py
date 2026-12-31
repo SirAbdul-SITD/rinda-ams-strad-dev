@@ -15,5 +15,7 @@ k('3-01',2,8,'Population I','Population II');k('3-02',2,9,'Population I');k('3-0
 k('3-07',3,1,ST)
 for w,o in enumerate(('2-02','2-03','2-04','2-05','2-06','3-03'),2):k(o,3,w,DS)
 k('3-10',3,8,'Distributive trade')
-load(Y,H+'t.txt');Y.save()
+load(Y,H+'t.txt')
+sys.path.insert(0,'/work/ln/tmp');from edrev import review;review(Y,H+'review.txt')   # corrections of the editor
+Y.save()
 import figs

@@ -1,6 +1,11 @@
 === adapt s1-agricultural-science-3-06 3 1
 cov: Crop and Animal Farming
 [prev~]<<Students know the grass family and the soil and climate factors.>>>Students know maize and rice as cereals, the use of a garden line and why a cereal follows a legume.
+[pres~]<<the same questions: name, climate, soil, variety, land, planting, feeding, weeds, pests, harvest, storage.>>>the same questions, from climate to storage.
+<<The loss of 161 kg is only water, yet a buyer pays by mass, so the price for dry grain must be higher.>>>The 161 kg lost are only water, but buyers pay by mass, so dry grain must cost more.
+<<boots are worn and hands and feet washed with clean water.>>>wear boots, wash hands and feet.
+<<Farmers add a little for birds and take 20 to 25 kg.>>>With some extra for birds, farmers take 20 to 25 kg.
+<<Tools are cleaned, hands are washed.>>>Clean tools, wash hands.
 === new 3 4
 cov: Crop and Animal Farming
 top: Vegetable Farming
@@ -31,9 +36,9 @@ Step 4: Tomato (Solanum lycopersicum). Draw Figure 1 on the board. Nursery 4 to 
 Sum: a bed is 6 m by 1.2 m. Two rows along the bed; one plant every 50 cm: 6 ÷ 0.5 = 12 in each row, 2 × 12 = 24 plants.
 Each gives 1.8 kg: 24 × 1.8 = 43.2 kg. 10% is spoilt: 43.2 × 0.9 = 38.88 kg. At ₦500 (example): 38.88 × 500 = ₦19,440. Costs of the bed ₦8,000: gain ₦11,440.
 
-Step 5: From bed to buyer. Harvest in the cool morning with clean hands; no rough baskets, but smooth crates; shade at once; sort big, small, damaged; wash leaves only with clean water. After spraying, wait the days that the label tells. Never sell earlier.
+Step 5: From bed to buyer. Harvest in the cool morning with clean hands; no rough baskets, but smooth crates; shade at once; sort big, small, damaged; wash leaves only with clean water. After spraying, wait the days that the label tells.
 
-Step 6: Outside. Groups sow one row of amaranth 2 m long, cover, mulch lightly, water and label it. They plan who waters on which day for four weeks. Wash hands.
+Step 6: Outside. Groups sow one row of amaranth 2 m long, cover, mulch lightly, water and label it. They plan the watering for four weeks. Wash hands.
 
 Board summary:
 Groups: leaf (amaranth, ugu), fruit (tomato, okra, pepper), root (carrot), bulb (onion), flower (cauliflower).
@@ -83,7 +88,7 @@ care: Students stay outside pens and never stand behind cattle. The vet decides 
 [pres]Step 1: Names. Slips are drawn and matched. Bull: adult male. Cow: female that has calved. Heifer: young female that has not calved. Steer or bullock: castrated male. Calf: young of either sex. Herd: the group. Beef: the meat; hide: the skin. To calve: to give birth.
 Uses: beef, milk, hides, dung, ploughing and carting, horn for crafts, savings, gifts at feasts.
 
-Step 2: Beef, milk, work. Beef cattle are broad and gain weight quickly. Dairy cows have a large soft udder and a wedge shape. Draught animals are strong and calm. White Fulani cattle are common in the north; small Muturu cattle live in the humid south, because they bear the sickness that tsetse flies carry better than others.
+Step 2: Beef, milk, work. Beef cattle are broad and gain weight quickly. Dairy cows have a large soft udder and a wedge shape. Draught animals are strong and calm. White Fulani cattle are common in the north; small Muturu cattle live in the humid south, because they tolerate the sickness carried by tsetse flies.
 
 Step 3: The shed. Draw Figure 1 on the board. A shed need not be costly: a dry, slightly raised place, long side across the wind so that air passes, a roof of about 2.5 m or higher, half walls or rails, a firm floor that slopes gently to a gutter, a trough on the high side, water, and a dung heap outside. Space for one adult: about 4 m² under the roof and a yard to walk in. For 15 cows: 15 × 4 = 60 m², for example 12 m by 5 m.
 End of the first period.
@@ -94,7 +99,7 @@ Feed: dry matter of about 2.5% of the body weight. A cow of 300 kg: 2.5 ÷ 100 �
 
 Step 5: Healthy or sick? Healthy: eats, chews the cud, bright eyes, moist muzzle, smooth coat, stays with the herd. Sick: stands apart, does not eat, dull coat, cough, limping, diarrhoea, sudden fall in milk. Diseases to know by name: foot and mouth disease, contagious lung disease (CBPP), trypanosomiasis (nagana, carried by tsetse flies), brucellosis, which passes to people through raw milk. The keeper separates the animal and calls the vet; the vet decides on vaccines and medicines. Milk is boiled.
 
-Step 6: Sale. Cattle for beef are sold at about 3 to 5 years, after some months of good feed sooner. Slaughter is done in an approved abattoir by trained staff, quickly and with little stress for the animal; inspectors check the meat.
+Step 6: Sale. Cattle for beef are sold at about 3 to 5 years. Slaughter is done in an approved abattoir by trained staff, quickly and with little stress; inspectors check the meat.
 Dressing percentage = carcass ÷ live weight × 100. A bull of 340 kg gives a carcass of 170 kg: 170 ÷ 340 × 100 = 50%.
 
 Board summary:
@@ -148,21 +153,21 @@ Breeds: Large White, white with ears that stand up; Landrace, white and long wit
 
 Step 2: For and against. Good: many young, often 8 to 12 in a litter; quick growth; little land; eats by-products of mills and breweries; good manure. Difficult: eats grain that people need; dung smells, so pens stand far from houses; a disease can empty a farm in days; many people do not eat pork, so the farmer asks about market and neighbours first and respects them.
 
-Step 3: The pen. Draw Figure 1 on the board. A pen of 4 m by 3 m, 12 m², holds 10 fatteners at 1.2 m² each. The sleeping end is dry and roofed. The trough stands at the front, so that nobody must climb in. The drinker stands at the wet end; there pigs leave their dung. The floor is rough concrete that slopes to the gutter. Walls about 1 m high keep pigs in and let air pass. A foot bath stands at the gate.
+Step 3: The pen. Draw Figure 1 on the board. A pen of 4 m by 3 m, 12 m², holds 10 fatteners at 1.2 m² each. The sleeping end is dry and roofed. The trough stands at the front, so that nobody must climb in. The drinker stands at the wet end; there pigs leave their dung. The floor is rough concrete that slopes to the gutter. Walls are about 1 m high. A foot bath stands at the gate.
 End of the first period.
 
 Step 4: From piglet to market. Draw Figure 2 on the board.
 Birth: the sow comes into a clean pen a week before. Rails along the wall keep her from crushing the young. Piglets need warmth and the first milk within hours.
 Suckling: rich piglet feed from the second week. Weaning at about 6 weeks: take the sow away, not the piglets.
-Finishing: two meals a day, clean water always, shade or a spray of water at noon. Maize or cassava meal gives energy, soya or groundnut cake protein; bran, minerals and salt are added. Kitchen waste that is not cooked can carry African swine fever.
+Finishing: two meals a day, clean water always, shade at noon. Maize or cassava meal gives energy, soya or groundnut cake protein; bran, minerals and salt are added. Kitchen waste that is not cooked can carry African swine fever.
 
-Step 5: African swine fever kills nearly all pigs it reaches; there is no cure, and people do not catch it. Protection: no visitors, foot bath, own boots, new pigs kept apart for some weeks, no raw waste. Pigs that die suddenly are reported and buried deep, never sold. For all vaccines and medicines the vet decides.
+Step 5: African swine fever kills nearly all pigs it reaches; there is no cure, and people do not catch it. Protection: no visitors, foot bath, own boots, new pigs kept apart for some weeks, no raw waste. Pigs that die suddenly are reported and buried deep, never sold. The vet decides on medicines.
 
 Step 6: Count. Ten weaners of 15 kg are fattened to 85 kg in 140 days.
 Gain of one: 85 - 15 = 70 kg; a day: 70 ÷ 140 = 0.5 kg.
 Each kg of gain takes 3.2 kg of feed: 70 × 3.2 = 224 kg; for ten: 2,240 kg.
 Example prices: feed 2,240 × 400 = ₦896,000; weaners 10 × 30,000 = ₦300,000; other costs ₦104,000. Sum ₦1,300,000.
-Sale: 10 × 85 = 850 kg at ₦1,800 = ₦1,530,000. Gain: ₦230,000. Feed is 896 ÷ 1,300 × 100 = about 69% of the cost.
+Sale: 10 × 85 = 850 kg at ₦1,800 = ₦1,530,000. Gain: ₦230,000.
 
 Board summary:
 Boar: male. Sow: female that has farrowed. Gilt: before her first litter. Litter, weaner, finisher.

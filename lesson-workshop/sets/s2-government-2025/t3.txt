@@ -12,7 +12,7 @@ min: 80
 [mat] Chalkboard, a sheet with a crown drawn on it, two columns headed "Disease of the First Republic" and "Medicine of 1979".
 [pres] Step 1: Independence Constitution, 1960. It was worked out at conferences in London between 1957 and 1960.
 (a) The Queen of England was head of state, represented by a Governor-General, from November 1960 Nnamdi Azikiwe.
-(b) Parliamentary system: the Prime Minister, Abubakar Tafawa Balewa, was head of government and responsible to parliament.
+(b) Parliamentary system: Prime Minister Abubakar Tafawa Balewa was head of government.
 (c) Two houses: a House of Representatives of 312 members and a Senate of 44, which could only delay laws.
 (d) A federation of three regions with Premiers and constitutions of their own.
 (e) Fundamental human rights.
@@ -20,11 +20,11 @@ min: 80
 
 Step 2: Republican Constitution, 1 October 1963. Complete Figure 1. A President, elected by parliament for five years, replaced the Queen; Azikiwe was the first, without executive power. The Supreme Court became the highest court. The Judicial Service Commission was abolished, so politicians had more influence on the choice of judges. There were four regions, because the Mid-West had been created in August 1963. Parliamentary system, federation, two houses and rights remained.
 
-Step 3: Look for the disease. Fill the left column: two heads whose powers in a crisis were not clear; the North larger than all other regions together; parties that were regional; minorities who had only promises. Case: after the disputed election of 1964 the President hesitated for days to call on the Prime Minister to form a government. The constitution gave no clear answer; a compromise ended it.
+Step 3: Look for the disease. Fill the left column: two heads whose powers in a crisis were not clear; the North larger than all other regions together; parties that were regional; minorities who had only promises. Case: after the disputed election of 1964 the President hesitated for days to call on the Prime Minister to form a government. The constitution gave no clear answer.
 
 End of the first period.
 
-Step 4: Medicine of 1979. In 1975 a Constitution Drafting Committee of fifty persons was named; its chairman was the lawyer Rotimi Williams. A Constituent Assembly under Justice Udo Udoma discussed the draft in 1977 and 1978. The military government changed some points; the constitution came into force on 1 October 1979. Fill the right column and draw Figure 2.
+Step 4: Medicine of 1979. A Constitution Drafting Committee under the lawyer Rotimi Williams began in 1975; a Constituent Assembly under Justice Udo Udoma discussed the draft. The military government changed some points and put it into force on 1 October 1979. Fill the right column and draw Figure 2.
 1. One executive President, elected by the people for four years, at most two terms.
 2. Separation of powers: ministers are not members of the National Assembly.
 3. Rule of spread: the winner also needs a quarter of the votes in two thirds of the states.
@@ -34,7 +34,7 @@ Step 4: Medicine of 1979. In 1975 a Constitution Drafting Committee of fifty per
 7. A Code of Conduct with declaration of assets.
 
 Step 5: Calculate the spread. Two thirds of 19 is 19 × 2 ÷ 3 = 12.67. Are 12 or 13 states needed? In 1979 the commission said twelve and two thirds of a thirteenth, and the Supreme Court let the result stand. Ask, "How would you write the clause so that nobody can quarrel?" ("In at least 13 of the 19.")
-Judge: clear leader and national parties, but a costly system and the power of money. A coup ended it on 31 December 1983. "Was the medicine bad, or did the patient not take it?"
+Judge: clear leader and national parties, but high cost and the power of money. A coup ended it on 31 December 1983.
 
 Step 6: 1989. This constitution for a Third Republic followed the pattern of 1979, but with only two parties, both created by government, stronger local governments, and three senators for each state. Governors and assemblies worked under parts of it from 1992. The presidential election of June 1993 was annulled, and in November 1993 a new military government ended everything. So it never came fully into force.
 
@@ -79,7 +79,7 @@ min: 80
 [mat] Chalkboard, a string about two metres long, slips with offices of the three levels of government.
 [prev] From SS 1 students know unitary, federal and confederal government. They have followed the constitutions from 1922 to 1999 and know the legislative lists.
 [intro] Read out: "Mrs Ekanem runs a bakery in Uyo. This year she paid value added tax to one government and a fee for her business premises to another. A federal officer checked her weighing scale; a state officer checked her kitchen." Ask, "How many governments does Mrs Ekanem have? Which of them is the boss of the other?" Collect answers without judging them.
-[pres] Step 1: Meaning. Federalism is the principle of sharing power between a central government and the governments of the parts under one constitution, so that each is supreme in its field. A federation is a state organised in this way. Draw Figure 1: both governments get their power from the Constitution, and both act directly on Mrs Ekanem. The answer to the opening: neither is the boss of the other, as long as each stays in its field.
+[pres] Step 1: Meaning. Federalism is the principle of sharing power between a central government and the governments of the parts under one constitution, so that each is supreme in its field. A federation is a state organised in this way. Draw Figure 1: both governments get their power from the Constitution, and both act directly on Mrs Ekanem. Neither is the boss of the other, as long as each stays in its field.
 
 Step 2: Features. Write each one with a question.
 1. A written, supreme and rigid constitution. (Why written?)
@@ -91,7 +91,7 @@ Step 2: Features. Write each one with a question.
 7. Fixed parts: no part may leave or change its borders alone.
 In Nigeria two features are added: federal character in public posts, and a third level, local government, named in the Constitution.
 
-Step 3: Why Nigeria? Two students hold the string. Pulling apart: (a) a large land, hard to rule from one city; (b) many peoples, languages and religions; (c) colonial rule, which governed North and South differently after 1914; (d) fear of being ruled by another region; (e) unequal schools and incomes. Holding together: (f) one market, railway and harbours; (g) leaders who, after long debate, agreed on a federation at the conferences of 1953 and 1954. A loose string stands for separation, a tight fist for a unitary state. Federalism is the string that holds without strangling. The class says for each factor who has to pull.
+Step 3: Why Nigeria? Two students hold the string. Pulling apart: (a) a large land, hard to rule from one city; (b) many peoples, languages and religions; (c) colonial rule, which governed North and South differently after 1914; (d) fear of being ruled by another region; (e) unequal schools and incomes. Holding together: (f) one market, railway and harbours; (g) leaders who, after long debate, agreed on a federation at the conferences of 1953 and 1954. The class says for each factor who has to pull.
 
 End of the first period.
 
@@ -101,7 +101,7 @@ State: governor and commissioners; House of Assembly; High Court and, where a st
 Local: chairman and supervisory councillors; councillors.
 There are 36 states and the Federal Capital Territory, which is governed through a federal minister, and 774 local government areas.
 
-Step 5: Then and now. In 1960 three strong regions had constitutions, public services and marketing boards of their own and got half of the income from their minerals. Today 36 smaller states live mainly from a monthly share, and the centre controls oil, defence and much more. Reasons: military rule with orders from above, the civil war, oil money collected at the centre, more and smaller states. Since 2023 electricity, railways and, by an alteration of December 2026, police have been opened to state laws. Some citizens ask for more of this and call it restructuring; others fear that weak states would fall behind. Hear one voice for each side.
+Step 5: Then and now. In 1960 three strong regions had constitutions, public services and marketing boards of their own and got half of the income from their minerals. Today 36 smaller states live mainly from a monthly share, and the centre controls oil, defence and much more. Reasons: military rule with orders from above, the civil war, oil money collected at the centre, more and smaller states. Since 2023 electricity, railways and, by an alteration of December 2026, police have been opened to state laws. Some citizens want more of this and call it restructuring; others fear that weak states would fall behind.
 
 Step 6: Test cases. Does it respect the federal principle?
 (a) A state sets up a college of nursing. (Yes: concurrent.)
@@ -151,14 +151,14 @@ care: The revenue formula was under review in 2026. Check with the Revenue Mobil
 [intro] Put 24 bottle tops on a table. "Four sisters sell the harvest of the family farm: 24 baskets of money. One has six children. One did most of the work. One owns the plot where the best yams grew. One lives far away and has no road." Four students each claim a number with one sentence. Add up the claims. "They want more than there is. Every federation has this meeting, every month."
 [pres] Step 1: Words. Most public money of Nigeria, above all from oil, customs and company tax, goes first into the Federation Account. Revenue allocation is the sharing of this money. Vertical allocation: between the federal, state and local level. Horizontal allocation: among the states, or among the local governments. Which of the two did the sisters play? (Horizontal.)
 
-Step 2: Principles. Match each with a sister or a new claim.
+Step 2: Principles. Match each with a sister.
 (a) Derivation: the area from which the money comes gets a special part.
 (b) Population: more people, more money.
 (c) Need: the poor or cut-off area gets more.
 (d) Equality of states: each has the same basic costs.
 (e) Own effort: who collects well is rewarded.
 (f) Land area, and national interest.
-Commissions from Phillipson in 1946 to Okigbo in 1980 proposed changing mixtures. Now the Revenue Mobilisation Allocation and Fiscal Commission proposes, and the National Assembly decides by law. In 1960 a region kept half of the royalties from its minerals; under military rule derivation fell to very little; the Constitution of 1999 demands at least 13% of the revenue from natural resources.
+Commissions from Phillipson in 1946 to Okigbo in 1980 proposed mixtures. Now the Revenue Mobilisation Allocation and Fiscal Commission proposes, and the National Assembly decides by law. In 1960 a region kept half of the royalties from its minerals; under military rule derivation fell to very little; the Constitution of 1999 demands at least 13% of the revenue from natural resources.
 
 Step 3: Calculate. The formula in use at the end of 2026: federal government 52.68%, states 26.72%, local governments 20.60%. An invented month: ₦600 billion in the account, ₦300 billion of it from oil. Look at Figure 1.
 Derivation first: 300 × 0.13 = ₦39 billion.
@@ -185,7 +185,7 @@ Step 5: Problems of Nigerian federalism. Read out each as a complaint; the class
 "Both states send us tax papers." (Boundary dispute.)
 "Nobody at the top speaks our language." (Fear of minorities.)
 
-Step 6: Repair. Each group takes one complaint and names the one change that would help most, who must make it, and who might lose. Possible results: states collect their own taxes honestly and publish the use; clear boundary marks; equal rights after some years of residence; first a pass mark for all, then balance among those who passed; clean-up and schools paid from derivation; regular talks in the National Economic Council.
+Step 6: Repair. Each group takes one complaint and names the change that would help most and who might lose. Examples: states collect their own taxes honestly; clear boundary marks; equal rights after some years of residence; first a pass mark for all, then balance among those who passed; clean-up and schools paid from derivation; regular talks in the National Economic Council.
 
 Board summary:
 Revenue allocation: sharing of the Federation Account. Vertical: between levels. Horizontal: among states or among local governments.
@@ -226,13 +226,13 @@ care: Speak of rights and services, never for or against a people. In the hearin
 3. trace the creation of states from 1963 to 1996.
 4. explain five reasons for and five problems of the creation of states.
 5. explain the steps that the Constitution demands for a new state.
-[mat] Chalkboard, seven date cards, a chain of nine paper slips for the family tree.
+[mat] Chalkboard, six date cards.
 [prev] Students know the three regions, the constitutions and the problems of the federation. They heard of the Willink Commission in the lesson on the way to 1960.
 [intro] Draw a compound with three big houses and many small rooms. "The big houses choose the cook, the watchman and the language of the meetings. The small rooms have a vote too, but they never win one. Must they move out? Must they wait? Or is there a third way?" Note three proposals of the class at the edge of the board.
-[pres] Step 1: Minority. A minority is a group that is smaller than others in a region or state and therefore has less power. Being a minority depends on the place: a people can be few in one state and many in another. In each of the three regions of 1954 one large people led: Hausa-Fulani in the North, Yoruba in the West, Igbo in the East. Beside them lived many others, for instance Tiv, Nupe and Kanuri in the North, Edo, Urhobo and Itsekiri in the West, Efik, Ibibio and Ijaw in the East.
+[pres] Step 1: Minority. A minority is a group that is smaller than others in a region or state and therefore has less power. A people can be few in one state and many in another. In each of the three regions of 1954 one large people led: Hausa-Fulani in the North, Yoruba in the West, Igbo in the East. Beside them lived many others, for instance Tiv, Nupe and Kanuri in the North, Edo, Urhobo and Itsekiri in the West, Efik, Ibibio and Ijaw in the East.
 Fears: to be outvoted for ever; to be passed over for posts and roads; to lose land; to see language and custom despised.
 
-Step 2: Movements and the commission. Movements asked for states of their own: for a Mid-West, for Calabar, Ogoja and Rivers (COR), and for the Middle Belt, where J. S. Tarka was a leading voice. In 1957 Britain sent a commission under Sir Henry Willink. Its report of 1958 said that the fears were real, but that new states would not remove them. It proposed fundamental rights in the constitution, one federal police force, and special development for the Niger Delta. Compare this with the three proposals at the edge of the board. "Would you have been content?"
+Step 2: Movements and the commission. Movements asked for new states: Mid-West; Calabar, Ogoja and Rivers (COR); Middle Belt, with J. S. Tarka as a leading voice. In 1957 Britain sent a commission under Sir Henry Willink. Its report of 1958 said that the fears were real, but that new states would not remove them. It proposed fundamental rights in the constitution, one federal police force, and special development for the Niger Delta. "Would you have been content?"
 
 Step 3: From three regions to thirty-six states. Students with the date cards read out:
 August 1963: Mid-West, after a referendum: 4 regions.
@@ -244,16 +244,16 @@ Only the first followed the way of a constitution; the others were made by milit
 
 End of the first period.
 
-Step 4: For and against. Reasons: to calm the fears of minorities; to bring government nearer; to spread development, since each new capital gets roads and offices; to balance the federation, so that no part outweighs the rest; in 1967 also to weaken secession. Problems: the cost of a governor, an assembly and ministries; states that cannot live from their own income; new minorities inside each new state; quarrels over borders and property; endless demands. Ask for one gain and one cost in the students' home state.
+Step 4: For and against. Reasons: to calm the fears of minorities; to bring government nearer; to spread development; to balance the federation, so that no part outweighs the rest; in 1967 also to weaken secession. Problems: the cost of a governor, an assembly and ministries; states that cannot live from their own income; new minorities inside each new state; quarrels over borders and property; endless demands.
 
 Step 5: The rule today. Section 8 of the Constitution demands, in short:
-1. a request by two thirds of the members who represent the area in the National Assembly, the House of Assembly and the local councils
+1. a request by two thirds of the area's members in the National Assembly, the House of Assembly and the local councils
 2. a referendum in the area with a two thirds majority
 3. approval by a majority of all states
 4. a two thirds majority in each house of the National Assembly.
 Count: two thirds of 109 senators are 73, of 360 representatives 240; a majority of 36 states is 19. No state has been created since 1996, though many are demanded.
 
-Step 6: Hearing. The invented people of the Zuma Lakes, 300,000 fishers in a state of 5 million, ask for a state. Groups play the petitioners, the old state, a taxpayers' union and the commission. First calculate: 300,000 ÷ 5,000,000 × 100 = 6%. Rule: speak of needs, never against a people. The commission may offer something else: a council of their own, a reserved seat, a fund for the lakes, their language in the primary schools.
+Step 6: Hearing. The invented people of the Zuma Lakes, 300,000 fishers in a state of 5 million, ask for a state. Groups play the petitioners, the old state, a taxpayers' union and the commission. First calculate: 300,000 ÷ 5,000,000 × 100 = 6%. Rule: speak of needs, never against a people. The commission may offer something else: a council of their own, a fund for the lakes, their language in primary schools.
 
 Board summary:
 Minority: a group smaller than others in its area and with less power.
@@ -295,10 +295,10 @@ care: Some families lost people in the civil war or in later violence. Keep calm
 [mat] Chalkboard, seven date cards, sheets of paper.
 [prev] Students know the federation, the creation of states and the crises of the First Republic in outline.
 [intro] Tell this story: "Two teams of a school share one field. One day the ball breaks a window. Team Blue says, 'Reds are always like that.' Team Red says, 'Blues get everything from the principal.' Nobody asks who kicked the ball." Ask, "At which word did a broken window become a quarrel between groups?" (At 'always'.) "Today we look for this word in the history of our country."
-[pres] Step 1: Words. An ethnic group is a people that shares language, customs and a belief in common origin. To belong to one is normal and enriches a country. Inter-ethnic rivalry is competition between such groups for power, posts and resources. It becomes dangerous when a person counts only as a member of a group. Secession means that a part of a state leaves it formally in order to form a state of its own.
+[pres] Step 1: Words. An ethnic group is a people that shares language, customs and a belief in common origin. Inter-ethnic rivalry is competition between such groups for power, posts and resources. Secession means that a part of a state leaves it formally in order to form a state of its own.
 
 Step 2: Causes and effects. Write two columns; students find an example for each line.
-Causes: colonial rule that kept peoples apart; parties that grew from cultural unions; unequal schools and incomes; competition for land, posts and oil money; politicians who hide their failure behind the "tribe"; prejudice and rumours.
+Causes: colonial rule that kept peoples apart; parties that grew from cultural unions; unequal schools and incomes; competition for land, posts and oil money; politicians who hide failure behind the "tribe"; prejudice and rumours.
 Effects: distrust; votes by origin instead of programme; favouritism in posts; violence and flight; traders and workers who no longer dare to move; waste of talent.
 Ask, "Which cause can a school remove, and how?"
 
@@ -307,7 +307,7 @@ Step 3: Threats of leaving.
 1954: leaders of the West spoke of leaving when Lagos was separated from their region.
 1964: after a disputed election such voices came from the East.
 February 1966: Isaac Adaka Boro proclaimed a Niger Delta Republic, which lasted about twelve days.
-The pattern: whoever felt weak at the moment spoke of leaving. So no region can say, "That was only the others."
+The pattern: whoever felt weak at the moment spoke of leaving.
 
 End of the first period.
 
@@ -315,7 +315,7 @@ Step 4: The way into war. Students with the date cards stand in line; draw Figur
 
 Step 5: After the war. General Gowon spoke of "no victor, no vanquished" and of three Rs: reconciliation, rehabilitation, reconstruction. Results for government: a stronger centre; more states; the National Youth Service Corps in 1973; federal character and rules for national parties in 1979. Section 2 of the Constitution calls Nigeria one indivisible and indissoluble state. To ask for a change of the Constitution by speech and vote is lawful; violence is not. Ask, "What must a state offer so that nobody wishes to leave?"
 
-Step 6: Integration on test. Each group writes one measure on a sheet and answers: Who pays? Who might lose? How would we know that it works? Ideas: fair posts and open results of examinations; rights by residence; youth service and unity schools; a second Nigerian language; equal development; punishment of violence and hate speech, whoever commits it. The class arranges the sheets from most to least effective.
+Step 6: Integration on test. Each group writes one measure on a sheet and answers: Who pays? Who might lose? How would we know that it works? Ideas: fair posts and open results of examinations; rights by residence; youth service and unity schools; a second Nigerian language; equal development; punishment of violence and hate speech, whoever commits it.
 
 Board summary:
 Ethnic group: shares language, customs and belief in common origin.
@@ -360,14 +360,14 @@ care: Treat parties as history. No praise or blame for present parties or politi
 [mat] Chalkboard, six slips with names of parties.
 [prev] Students know the nationalist movement, the constitutions from 1922 to 1963 and the meaning and functions of a political party.
 [intro] Announce: "From next week the class may elect three members to the school kitchen committee." Wait a moment. "Who has already looked at a friend and thought, we should agree on our three names?" Hands go up. "In 1922 the Clifford Constitution gave Lagos three seats and Calabar one. What do you think happened in Lagos a year later?"
-[pres] Step 1: Six questions for every party. When and where? Who led? For what? Who supported it? What did it achieve? Where was it weak? Give the six slips to six groups; they fill Figure 1 line by line during the lesson.
+[pres] Step 1: Six questions for every party. When and where? Who led? For what? Who supported it? What did it achieve? Where was it weak? Six groups take the slips and fill Figure 1 during the lesson.
 
 Step 2: The first parties.
 Nigerian National Democratic Party, NNDP, Lagos 1923, Herbert Macaulay. It wanted self-government step by step, schools and equal chances in the civil service. It won all three Lagos seats in 1923, 1928 and 1933, but was hardly known outside Lagos.
-Nigerian Youth Movement, NYM. It began in 1934 as the Lagos Youth Movement, in protest against the low rank of the planned Yaba Higher College. Among its founders were Ernest Ikoli, Samuel Akinsanya, J. C. Vaughan and H. O. Davies. With branches in many towns it was the first party with a national aim. It beat the NNDP in Lagos in 1938 and split over a seat in 1941.
+Nigerian Youth Movement, NYM. It began in 1934 as the Lagos Youth Movement, in protest against the low rank of the planned Yaba Higher College. Ernest Ikoli and Samuel Akinsanya were among its leaders. With branches in many towns it was the first party with a national aim. It beat the NNDP in Lagos in 1938 and split over a seat in 1941.
 National Council of Nigeria and the Cameroons, NCNC, 1944. Macaulay was president and Nnamdi Azikiwe secretary, later leader. At first its members were unions and clubs, not persons. It toured the country against the Richards Constitution and sent a delegation to London in 1947.
 
-Step 3: Region by region. The constitution of 1951 gave power to the regions. So whoever wanted to govern had to win at home first, and cultural unions became parties.
+Step 3: Region by region. The constitution of 1951 gave power to the regions. Whoever wanted to govern had to win at home first, and cultural unions became parties.
 Action Group, AG, 1951, Obafemi Awolowo; root Egbe Omo Oduduwa. Aim: a federation and free education; the West began free primary education in 1955.
 Northern Peoples' Congress, NPC, 1951, Ahmadu Bello, with Abubakar Tafawa Balewa; root a Northern cultural society. Aim: unity of the North and reform step by step.
 Northern Elements Progressive Union, NEPU, Kano 1950, Aminu Kano. Aim: rights for the common people, the talakawa, against the abuses of the Native Authorities.
@@ -384,7 +384,7 @@ All three were possible. The first was chosen: Balewa became Prime Minister, Awo
 
 Step 5: The First Republic. In 1962 the Action Group split between Awolowo and S. L. Akintola, whose followers later formed a new party with the old name NNDP. Before the election of 1964 two alliances stood against each other: the Nigerian National Alliance around the NPC and the United Progressive Grand Alliance around the NCNC and the AG. Parts of the election were boycotted, and violence followed the regional election in the West in 1965. In January 1966 soldiers took power; in May 1966 all parties were banned.
 
-Step 6: Judge fairly. Achievements: they led the country to independence without a war, opened schools, universities and industries, and trained leaders. Weaknesses: regional base, leaders who mattered more than programmes, quarrels, violence at elections. Each group names for its party one strength and one weakness, both with a fact. Expressions such as "our people" or "those people" are not allowed.
+Step 6: Judge fairly. Achievements: they led the country to independence without a war, opened schools, universities and industries, and trained leaders. Weaknesses: regional base, leaders who mattered more than programmes, quarrels, violence at elections. Each group names for its party one strength and one weakness, both with a fact.
 
 Board summary:
 1922: elected seats, so parties. NNDP 1923 Macaulay; NYM 1934; NCNC 1944 Macaulay, Azikiwe.
@@ -427,7 +427,7 @@ care: Treat parties as history. No praise or blame for present parties or politi
 [mat] Chalkboard, six slips with invented voters.
 [prev] Students know the parties of the First Republic and the rules of the Constitutions of 1979 and 1989.
 [intro] Write two lines on the board: "A new pot does not change the soup." "A new pot keeps out the old dirt." Ask, "In 1978 the ban on parties ended after twelve years. The state had written new rules. Which of the two sayings do you expect to come true?" Take a vote and write down the numbers.
-[pres] Step 1: The new pot. Parties were allowed again in September 1978. The Federal Electoral Commission, FEDECO, registered only associations that kept these rules. Ask which weakness of the First Republic each should cure.
+[pres] Step 1: The new pot. Parties were allowed again in September 1978. The Federal Electoral Commission, FEDECO, registered only associations that kept these rules.
 (a) Members from all parts of the country. (Regional parties.)
 (b) No ethnic or religious name or sign. (Politics as a fight between peoples.)
 (c) Headquarters in the federal capital and offices in two thirds of the states.
@@ -441,18 +441,18 @@ NPP, Nigerian People's Party: Nnamdi Azikiwe. Strong in the East and Plateau.
 GNPP, Great Nigeria People's Party: Waziri Ibrahim, who had left the NPP. "Politics without bitterness."
 PRP, People's Redemption Party: Aminu Kano. For the common people.
 NAP, Nigeria Advance Party, from 1982: Tunji Braithwaite.
-Then read out the slips; the class says which party's programme fits. "I have four children and no money for school fees." (UPN.) "I look for a cheap house." (NPN.) "The rich order, the poor obey: this must end." (PRP.)
+Read out the slips: whose programme fits? "I cannot pay the school fees." (UPN.) "I look for a cheap house." (NPN.) "The rich order, the poor obey." (PRP.)
 
-Step 3: Results of 1979. Governors: NPN 7, UPN 5, NPP 3, GNPP 2, PRP 2; 7 + 5 + 3 + 2 + 2 = 19. Shagari won about one third of the votes for President. Nobody had a majority in the National Assembly, so the NPN made an accord with the NPP; it broke in 1981. Four opposition parties planned one candidate for 1983 and could not agree on him. In Kaduna a governor of the PRP faced an assembly led by the NPN and was removed by impeachment in 1981. The elections of 1983 were disputed, and soldiers took power on 31 December. Ask, "What must a President do whose party has no majority?" (Bargain, persuade, give way.)
+Step 3: Results of 1979. Governors: NPN 7, UPN 5, NPP 3, GNPP 2, PRP 2; 7 + 5 + 3 + 2 + 2 = 19. Shagari won about one third of the votes for President. Nobody had a majority in the National Assembly, so the NPN made an accord with the NPP; it broke in 1981. The opposition could not agree on one candidate for 1983. In Kaduna an assembly led by the NPN removed a governor of the PRP by impeachment in 1981. The elections of 1983 were disputed, and soldiers took power on 31 December. Ask, "What must a President do whose party has no majority?" (Bargain, persuade, give way.)
 
 End of the first period.
 
-Step 4: Two pots from the state. In 1989 thirteen associations asked for registration. The military government of General Babangida refused them all and in October created two parties itself: the Social Democratic Party, SDP, "a little to the left", with more duties for the state, and the National Republican Convention, NRC, "a little to the right", with more room for private business. It wrote their programmes and paid for their offices.
-For: every party had members from all parts of the country, and the choice was clear. Against: citizens could not found parties freely, roots were missing, and rich members soon ruled the primaries.
+Step 4: Two pots from the state. In 1989 thirteen associations asked for registration. The military government of General Babangida refused them all and in October created two parties itself: the Social Democratic Party, SDP, "a little to the left", and the National Republican Convention, NRC, "a little to the right", with more room for private business. It wrote their programmes and paid for their offices.
+For: members from all parts in one party, a clear choice. Against: no free founding of parties, no roots, rich members soon ruled the primaries.
 
 Step 5: Elections and end. In December 1991 the NRC won 16 governors and the SDP 14; 16 + 14 = 30. In 1992 the SDP won both houses of the National Assembly. On 12 June 1993 M. K. O. Abiola of the SDP stood against Bashir Tofa of the NRC. The figures that became known gave Abiola about 58%, with votes from many parts of the country. The government annulled the election on 23 June. In November 1993 General Abacha dissolved the parties and assemblies. Since 2019 the twelfth of June has been Democracy Day. Ask, "What did voters show that day about region and religion?"
 
-Step 6: Judge the two sayings. Two groups prepare one minute each. "Same soup": three leaders were the same as in 1959, and strongholds remained. "Cleaner pot": offices in the whole country, and in 1993 votes across region and religion. Repeat the vote.
+Step 6: Judge the two sayings. "Same soup": three leaders of 1959 were back, and strongholds remained. "Cleaner pot": offices in the whole country, and in 1993 votes across region and religion. Repeat the vote.
 
 Board summary:
 1978 rules: open membership, no ethnic or religious sign, headquarters in the capital, offices in two thirds of the states.
@@ -497,9 +497,9 @@ care: National elections are due in January and February 2027. Name no present p
 [mat] Chalkboard, strips of paper for a time line, a price list for an invented campaign.
 [prev] Students know the parties from 1923 to 1993, the tasks of INEC and the main rules of the 1999 Constitution.
 [intro] State the rule of the day: "We speak of parties as a referee speaks of teams: facts and rules, no songs." Then ask, "In 2019 the ballot paper was so long that some voters could hardly fold it. More than seventy parties had a candidate for President. Is a long ballot paper a sign of much democracy or of something else?" Write both answers down.
-[pres] Step 1: Birth in 1998. General Abacha had allowed five parties, which were dissolved after his death. INEC then registered nine associations for the local elections of December 1998. To go on, a party needed a certain share of the votes in many states. Three passed: the Peoples Democratic Party, PDP, a broad party of many groups; the All Peoples Party, APP, later All Nigeria Peoples Party, ANPP; and the Alliance for Democracy, AD, strong in the South-West. Governors in 1999: PDP 21, APP 9, AD 6; 21 + 9 + 6 = 36.
+[pres] Step 1: Birth in 1998. INEC registered nine associations for the local elections of December 1998. To go on, a party needed a share of the votes in many states. Three passed: the Peoples Democratic Party, PDP, a broad party of many groups; the All Peoples Party, APP, later All Nigeria Peoples Party, ANPP; and the Alliance for Democracy, AD, strong in the South-West. Governors in 1999: PDP 21, APP 9, AD 6; 21 + 9 + 6 = 36.
 
-Step 2: Rivers join. In January 2003 the Supreme Court decided that INEC may not add conditions to those of the Constitution, and many new parties were registered. The Action Congress, AC, was formed in 2006, with many members of the AD, and later called itself Action Congress of Nigeria, ACN. In 2013 the ACN, the ANPP, the Congress for Progressive Change and a part of another party merged into the All Progressives Congress, APC. In 2015 it won the presidency from the PDP: the first change of the governing party at the centre by an election. Why merge? More votes across the country, more agents, one candidate. Why split? Lost primaries, quarrels about posts, sometimes ideas.
+Step 2: Rivers join. In January 2003 the Supreme Court decided that INEC may not add conditions to those of the Constitution, and many new parties were registered. The Action Congress, AC, was formed in 2006, with many members of the AD, later Action Congress of Nigeria, ACN. In 2013 the ACN, the ANPP, the Congress for Progressive Change and a part of another party merged into the All Progressives Congress, APC. In 2015 it won the presidency from the PDP: the first change of the governing party at the centre by an election. Why merge? More votes across the country, more agents, one candidate. Why split? Lost primaries, posts, sometimes ideas.
 In 2019 there were 91 parties; in 2020 INEC removed 74 that had not won the votes or seats the Constitution demands. At the end of 2026 there were about twenty. Ask INEC for the present list.
 
 Step 3: The rules today. Read Figure 1 as the life of a party. Then write:
@@ -512,11 +512,11 @@ Step 3: The rules today. Read Figure 1 as the life of a party. Then write:
 
 End of the first period.
 
-Step 4: What are parties for? Groups explain one function each with an example: putting up candidates; writing a programme; teaching voters; forming the government; opposition, which watches and offers another way; joining people of many origins. Then the class counts. An invented party hires 300 buses at ₦80,000 and prints 500,000 posters at ₦60: 24,000,000 + 30,000,000 = ₦54 million. "Who pays this, and what may he expect in return?" So the law sets limits for spending.
+Step 4: What are parties for? Groups explain one function each: putting up candidates; writing a programme; teaching voters; forming the government; opposition, which watches and offers another way; joining people of many origins. An invented party hires 300 buses at ₦80,000 and prints 500,000 posters at ₦60: 24,000,000 + 30,000,000 = ₦54 million. "Who pays this, and what may he expect in return?" The law limits spending.
 
-Step 5: A healthy party. Signs: members who pay a small fee; open primaries; published accounts; a programme that can be tested; leaders who can lose a vote and stay. When a lawmaker leaves the party that brought him in, he loses his seat, unless his party is divided or has merged; the courts decide what this means. Is the rule just? One voice for the voter, one for the lawmaker.
+Step 5: A healthy party. Signs: members who pay a small fee; open primaries; published accounts; a programme that can be tested; leaders who can lose a vote and stay. When a lawmaker leaves the party that brought him in, he loses his seat, unless his party is divided or has merged; the courts decide what this means. Is the rule just?
 
-Step 6: The year in one line. Put the strips in order: 1914, 1922, 1946, 1951, 1954, 1960, 1963, 1979, 1989, 1999. For each date the class calls the constitution or event and, where there is one, a party. Compare the four republics: First: few parties, regional. Second: five, later six, national by rule. Third: two, created by the government. Fourth: many, one or two large. Then answer the question of the long ballot paper.
+Step 6: The year in one line. Put the strips in order: 1922, 1946, 1951, 1954, 1960, 1963, 1979, 1989, 1999. For each date the class calls the constitution. Compare the four republics: First: few parties, regional. Second: five, later six, national by rule. Third: two, created by the government. Fourth: many, one or two large. Then answer the question of the long ballot paper.
 
 Board summary:
 1998 to 1999: nine associations, three parties: PDP, APP (ANPP), AD. Governors 21 + 9 + 6 = 36.

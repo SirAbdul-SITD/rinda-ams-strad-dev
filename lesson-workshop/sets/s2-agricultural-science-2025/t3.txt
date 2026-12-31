@@ -1,8 +1,25 @@
+=== adapt s2-agricultural-science-2-04 3 1
+cov: Crop Diseases
+care: Sick plants are touched as little as possible and never tasted; hands and shoes are washed. Fungicides are used only by trained adults.
+[pres~]<<, rotation.
+
+Board>>>.
+
+Board
+<<healthy pods by a trained adult before the heavy rains>>>healthy pods by a trained adult
+<<Damping-off is new: seedlings in a wet, crowded nursery fall over at soil level.>>>Damping-off is known from the nursery lesson.
 === adapt s1-agricultural-science-3-10 3 3
 cov: Pasture and Forage Crops
 [prev]Students know the grass and bean families, plant diseases and pollution, and that grazed land must rest.
 [intro]Write a letter on the board: "Dear owner, in July you gave me more than I could eat. In February I ate paper and a slipper. Please learn to cook for two seasons. Your goat." Let students laugh, then ask, "What does the goat mean by cooking for two seasons?"
-[pres~]<<Ten goats eat 1.5 kg of hay each a day for 120 days.
+[pres~]<<Too much fresh wet legume, however, can cause bloat, a dangerous swelling of the rumen with gas.>>>Too much wet legume can cause bloat, a swelling of the rumen with gas.
+<<smells pleasantly sour>>>smells sour
+<<weed, cut bushes,>>>weed,
+<<animals eat.
+Natural pasture grows by itself; sown pasture is planted.>>>animals eat.
+<<3 cm, add a little molasses if there is some,>>>3 cm,
+<<in layers as hard as they can>>>in layers
+<<Ten goats eat 1.5 kg of hay each a day for 120 days.
 Hay = 10 × 1.5 × 120 = 1,800 kg. Bales of 12 kg: 1,800 ÷ 12 = 150 bales.
 From fresh grass: 5,000 kg with 80% water hold 20% dry matter = 1,000 kg. Hay with 15% water has 85% dry matter: 1,000 ÷ 0.85 = about 1,176 kg.>>>Fourteen goats eat 1.4 kg of hay each a day for 150 days.
 Hay = 14 × 1.4 × 150 = 2,940 kg. Bales of 14 kg: 2,940 ÷ 14 = 210 bales.
@@ -34,6 +51,19 @@ Answers:
 === adapt s2-agricultural-science-3-01 3 8
 cov: Animal Reproduction
 [prev]Students know heat, mating, gestation and birth from last week.
+[pres~]<<She lays without a cock too, but such eggs do not hatch. 
+
+Step 2: What follows>>>She lays without a cock, but such eggs do not hatch.
+
+Step 2: What follows
+<<Wash hands after the egg.>>>Wash hands.
+<<cool, boil.
+Mastitis: infection of the udder.>>>cool, boil.
+<<(shell), vagina.
+0.5 + 3 + 1.25 + 20 = 24.75 h
+Layers need calcium, protein, water.>>>(shell), vagina.
+<<spread widely, too few bulls bring close relationship>>>spread widely
+<<into small straws>>>into straws
 === adapt s2-agricultural-science-3-03 3 9
 cov: Livestock Management
 top: Livestock Management
@@ -41,13 +71,24 @@ sub: Systems, phases of life and routine work with ruminants; layers and hen-day
 [prev]Students know breeds, digestion and reproduction of farm animals and pasture, hay and silage.
 [obj~]<<4. calculate fattening time and margin.>>>4. calculate fattening time and margin.
 5. describe the phases of layers and calculate hen-day production.
-[pres~]<<If the gain is only 0.6 kg a day, 90 ÷ 0.6 = 150 days; feed ₦225,000; margin 780,000 - 500,000 - 225,000 - 40,000 = ₦15,000. Slow growth eats the profit.
+[pres~]<<daily gain
+90 ÷ 0.9 = 100 days
+Margin>>>daily gain
+Margin
+<<vaccination, records.
+Trained people, early age, little pain.>>>vaccination, records.
+<<other costs
+780,000 - 500,000 - 150,000 - 40,000 = ₦90,000>>>other costs
+<<first hours, about a tenth of the body weight in milk a day for a calf,>>>first hours,
+<<breeding (1 male for 20 to 30 females), fattening>>>breeding, fattening
+<<done early, by a vet or trained person.>>>done early.
+<<If the gain is only 0.6 kg a day, 90 ÷ 0.6 = 150 days; feed ₦225,000; margin 780,000 - 500,000 - 225,000 - 40,000 = ₦15,000. Slow growth eats the profit.
 
-Step 6: Back to the brothers. Match slips: each loss of Tunde (car, theft, inbreeding, worms, kids dying in the rain) with an action of Kunle. Wash hands after contact with animals.>>>If the gain is only 0.6 kg a day, it takes 150 days, and the margin falls to ₦15,000. Slow growth eats the profit.
+Step 6: Back to the brothers. Match slips: each loss of Tunde (car, theft, inbreeding, worms, kids dying in the rain) with an action of Kunle. Wash hands after contact with animals.>>>If the gain is only 0.6 kg a day, it takes 150 days, and the margin falls to ₦15,000.
 
-Step 6: Layers. Draw Figure 2 on the board. Chicks (0 to 8 weeks): warmth, chick mash. Growers (8 to 18 weeks): grower mash. Layers (about one year): layer mash with calcium, 16 hours of light, a nest for 5 hens. Keep the litter dry; collect eggs three times a day.
+Step 6: Layers. Draw Figure 2 on the board. Chicks (0 to 8 weeks): warmth, chick mash. Growers (8 to 18 weeks): grower mash. Layers (about one year): layer mash with calcium, 16 hours of light, a nest for 5 hens. Keep litter dry.
 Hen-day production = eggs ÷ hens alive × 100: 390 ÷ 520 × 100 = 75%. If it falls suddenly, check water, feed, heat, light, fright, then call the vet.
-Wash hands after contact with animals.
+Wash hands.
 <<Handling: calm, from the side in front, no beating; crush for cattle.>>>Handling: calm, from the side in front, no beating; crush for cattle.
 Layers: chick 0 to 8 weeks, grower 8 to 18, then layer with calcium and 16 h light.
 Hen-day production = eggs ÷ hens × 100; 390 ÷ 520 × 100 = 75%
@@ -62,6 +103,12 @@ Intensive (zero grazing): animals stay in pens, feed is cut and carried; high co
 === adapt s2-agricultural-science-3-05 3 10
 cov: Animal Nutrition
 [prev]Students know kinds of ration and the Pearson square from JSS 2 and digestion in ruminants and non-ruminants from this term.
+[pres~]<<Keeping green feed: hay is cut at early flowering and dried to about 15% water; silage is chopped, pressed air-tight in a pit or bag and turned sour by bacteria.>>>Hay and silage are known from the pasture lesson.
+[eval~]<<3. What is the difference between hay and silage?>>>3. What is the difference between a maintenance ration and a production ration?
+<<3. Hay is dried; silage is kept moist and air-tight and turned sour by bacteria.>>>3. The maintenance ration only keeps the weight of the animal; the production ration is given beyond it for milk, meat or eggs.
+[assi~]<<4. Describe how you would make hay from grass and which mistakes make it mouldy.>>>4. A cow of 320 kg eats dry matter of 3% of its weight a day. How much fresh grass with 25% dry matter is that?
+<<1,386 × 600 = ₦831,600.>>>1,386 × 600 = ₦831,600.
+4. 3 ÷ 100 × 320 = 9.6 kg of dry matter; 9.6 ÷ 0.25 = 38.4 kg of fresh grass.
 === new 3 11
 cov: Entrepreneurship in Agriculture
 top: Entrepreneurship in Agriculture
@@ -123,7 +170,7 @@ Risks: disease, price, theft, debt. Answers: vet, insurance, contracts, receipts
 2. Name two enterprises each for growing, animals, processing and services.
 3. Put in order: write a plan, talk to buyers, borrow money, test small.
 4. Sort into fixed and variable: rent, feed, chicks, insurance of the house.
-5. A plot of okra brings ₦240,000. Variable costs are ₦135,000, fixed costs ₦40,000. Find gross margin and profit.
+5. A plot of okro brings ₦240,000. Variable costs are ₦135,000, fixed costs ₦40,000. Find gross margin and profit.
 6. 480 broilers are sold; all costs are ₦2,160,000. What is the lowest price without loss?
 7. Why are farm money and family money kept apart?
 Answers:

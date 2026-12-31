@@ -404,7 +404,7 @@ write a personal code of money ethics.
 
 Step 2: Seven kinds. One sentence each.
 Fraud: getting money by lies, for example a fee for a prize that does not exist.
-Identity theft: using another person's name, BVN or card.
+Identity theft: using another person's name, bank verification number (BVN) or card.
 Cybercrime: crime with computers and networks, such as false bank pages.
 Embezzlement: stealing money one was trusted with, such as a treasurer the club's funds.
 Bribery: giving or taking a gift for an unfair favour.

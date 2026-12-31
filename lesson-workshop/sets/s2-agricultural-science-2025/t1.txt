@@ -3,8 +3,11 @@ cov: Rock Formation
 care: Stones are not thrown or broken with a hammer by students, because splinters hurt the eyes. Vinegar stays away from the eyes; hands are washed after the work.
 [prev]Students know that erosion carries soil away faster than new soil is formed, and that soil contains grains of broken rock.
 [intro]Write three names on the board: Zuma Rock, a cement bag, a kitchen grinding stone. "Which of these three was once at the bottom of a sea?" Students vote. The cement bag wins: its limestone is made mostly of shells. "By the end of the lesson you can tell the birth story of all three." Then every group gets a stone and describes colour, grains, layers and hardness for three minutes.
-[pres~]<<Step 3: Know your stone. Groups use questions.>>>Step 3: Know your stone. Groups take their notes and use questions.
-<<All three can be broken down again and begin a new circle.>>>All three can be broken down again and begin a new circle. The riddle: Zuma Rock is igneous, cement comes from limestone, and a grinding stone is often granite.
+[pres~]<<phosphate rock is a source of phosphorus, and gravel and stones make roads, wells and terraces.>>>and phosphate rock is a source of phosphorus.
+<<, a cut through the ground.>>>.
+<<Keep vinegar away from the eyes, and wash hands afterwards.>>>Keep vinegar from the eyes; wash hands.
+<<Step 3: Know your stone. Groups use questions.>>>Step 3: Know your stone. Groups take their notes and use questions.
+<<All three can be broken down again and begin a new circle.>>>All three can be broken down and begin again. The riddle: Zuma Rock is igneous, cement comes from limestone, and a grinding stone is often granite.
 <<Step 6: Quick quiz with a stone. Throw a soft ball of paper. Whoever catches it says one kind of rock, how it was formed and which soil it gives.>>>Step 6: Three farms. Groups advise and give the reason. A on sandstone: compost, crops that stand dry soil. B on shale: rice, or drains. C on basalt: rich soil for maize and vegetables, heavy to till when wet.
 [eval]1. Name the three groups of rocks and one example of each.
 2. A stone has large crystals of three colours without any order. Which rock may it be, and where did it cool?
@@ -327,24 +330,38 @@ Answers:
 cov: Farm Survey and Planning
 [obj~]<<4. set out a right angle with a rope of 12 m.>>>4. set out a right angle with a rope of 12 m.
 5. explain what a satellite receiver (GPS) can and cannot do.
-[pres~]<<Today satellite receivers (GPS), also in phones, find positions quickly, but small phones may err by several metres.>>>Satellite receivers (GPS) come in Step 6.
+[pres~]<<m rope)
+3² + 4² = 5²>>>m rope)
+<<set upright. Three poles or more in line show the straight way.>>>set upright.
+<<Hammering is done with the free hand clear of the peg; look out for snakes and thorns.>>>Keep the free hand clear of the peg; watch for snakes.
+<<measures distance; a surveyor's chain has links of steel.>>>measures distance.
+<<Two students, leader and follower, stretch>>>A leader and a follower stretch
+<<collects it. The number of arrows gives the full lengths.>>>collects it.
+<<is 90°. So corners of buildings and plots are set out.>>>is 90°.
+<<written at once. Today satellite receivers (GPS), also in phones, find positions quickly, but small phones may err by several metres.>>>written at once.
 <<Step 6: Each group sets out a rectangle of 8 m by 6 m and checks both diagonals: √(8² + 6²) = √100 = 10 m. Collect and count all pegs. Wash hands.>>>Step 6: Each group sets out a rectangle of 8 m by 6 m and checks both diagonals: √(8² + 6²) = √100 = 10 m. Collect and count all pegs. Wash hands.
 Then compare with GPS. A person walks round the field, and the receiver draws it. Good: quick, large farms. Weak: a phone may err by about 5 m. On a side of 500 m this is 1%, on a side of 20 m it is 25%. So small plots are taped.
-<<Check a rectangle: both diagonals are equal.>>>GPS: finds a place by satellites; quick for large farms, too rough for small plots.
-Check a rectangle: both diagonals are equal.
+<<Check a rectangle: both diagonals are equal.
+8 m by 6 m: diagonal 10 m>>>GPS: finds a place by satellites; quick for large farms, too rough for small plots.
+Rectangle: both diagonals are equal.
 === adapt s2-agricultural-science-1-07 1 9
 cov: Farm Survey and Planning
 top: Farm Plan, Area and Layout
 sub: Offsets, field book, scale plan, area and the layout of a farm
 [obj~]<<4. calculate the area of a field with curved sides.>>>4. calculate the area of a field with curved sides.
 5. place farm buildings on a plan and give the reasons.
-[pres~]<<Ask what happens if we take offsets only at 0, 40 and 80 m: the area becomes less exact.
+[pres~]<<a corner. With the base line and its offsets every curved edge can be drawn.>>>a corner.
+<<the ground.
+Plan: base line, offsets, join ends, names, scale, north arrow.>>>the ground.
+<<Ask what happens if we take offsets only at 0, 40 and 80 m: the area becomes less exact.
 
 Step 6: Outside in groups, if time allows, or in the next practical: a base line of 40 m along the edge of the school lawn, an offset every 10 m, one field book for each group. Compare the areas. Closed shoes, points of poles down.>>>
+
 Step 6: From plan to layout. Farm planning decides what stands where before money is spent. Draw Figure 3 on the board and ask for the reason of each place.
 House and store: high and dry, near the road. Animal house: where the main wind blows the smell away from the house, at least 30 m from the well. Manure heap: beside the animals, lower than the well. Vegetables: near the water. Large crops: on the wide flat land; trees on the steep edge.
 Every daily walk counts: 60 m less between shed and well, 10 ways a day: 60 × 10 × 365 = 219,000 m = 219 km a year.
-<<Total: 2,280 m² = 0.228 ha>>>Total: 2,280 m² = 0.228 ha
+<<Total: 2,280 m² = 0.228 ha
+1 ha = 10,000 m²>>>Total: 2,280 m² = 0.228 ha
 Layout: house high and dry near the road; animals downwind, 30 m from the well; vegetables near water; trees on steep land; short ways.
 [eval~]<<6. Where should a surveyor take more offsets, and why?>>>6. Where should a surveyor take more offsets, and why?
 7. Give the reason: (a) animal house downwind of the home (b) vegetables near the water (c) manure heap lower than the well.
@@ -447,9 +464,9 @@ Wash hands.
 
 Step 5: Care. Water morning and evening, moist but not swampy. Take the mulch off as soon as the first shoots show, or they grow long and pale. Thin to 3 to 5 cm. Weed by hand. Damping-off is a fungus that makes young stems rot at the soil: less water, more air, new soil. Prick out crowded seedlings into bags.
 Hardening: during the last 7 to 10 days give less water and take the shade away step by step.
-Planting out: after 4 to 6 weeks for vegetables, with 4 to 6 leaves, in the evening or on a cloudy day; water before lifting; keep the ball of soil; plant as deep as before; water; shade for some days.
+Planting out: after 4 to 6 weeks for vegetables, in the evening or on a cloudy day; water before lifting; keep the ball of soil; plant as deep as before; water; shade for some days.
 
-Step 6: Count. Pepper for 0.3 hectare, 60 cm by 50 cm: 3,000 ÷ 0.3 = 10,000 plants. With 20% extra for losses: 12,000 seedlings. If 80% of seeds grow: 12,000 ÷ 0.8 = 15,000 seeds.
+Step 6: Count. Pepper stands 60 cm by 50 cm: 0.6 × 0.5 = 0.3 m² for one plant. On 0.3 hectare: 3,000 m² ÷ 0.3 m² = 10,000 plants. With 20% extra for losses: 12,000 seedlings. If 80% of seeds grow: 12,000 ÷ 0.8 = 15,000 seeds.
 500 seeds stand on 1 m²: 15,000 ÷ 500 = 30 m², or 3 beds of 1 m by 10 m.
 Cost of ₦180,000 (example): 180,000 ÷ 12,000 = ₦15 a seedling. Sale at ₦25: 2,000 spare seedlings bring ₦50,000.
 

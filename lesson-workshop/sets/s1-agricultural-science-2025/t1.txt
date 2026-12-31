@@ -90,7 +90,7 @@ Pastoral farming: animals that live mainly on natural grass. In nomadic herding 
 Plantation farming: one perennial crop on a large area, for example rubber.
 Mixed farming: crops and animals on the same farm, so that each helps the other.
 
-Step 3: For and against. Two halves of the class collect points; you complete the lists.
+Step 3: For and against. Two halves of the class collect points.
 Arable. Good: quick return within months; food and raw materials; machines pay. Weak: soil is tired if nothing is returned; no income between harvests; one drought hits everything.
 Mixed. Good: dung feeds the field and stalks feed the animals; income and work all through the year; oxen plough; animals are a savings bank; less risk. Weak: needs more knowledge, capital and daily work; animals may enter the crops or fall sick.
 End of the first period.
@@ -160,6 +160,8 @@ Answers:
 === adapt s1-agricultural-science-1-09 1 8
 cov: Agricultural Laws and Reforms
 [prev~]<<Students know land tenure systems and the parts of a farm ecosystem.>>>Students know land tenure systems and the main points of the Land Use Act.
+[eval~]<<45,000 hectares of farm land and 150,000 people>>>45,000 hectares of farm land and 180,000 people
+<<45,000 ÷ 150,000 = 0.3 hectare>>>45,000 ÷ 180,000 = 0.25 hectare
 === new 1 10
 cov: Agricultural Agencies
 top: National Agencies for Agriculture

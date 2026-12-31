@@ -1,17 +1,21 @@
 === adapt s2-agricultural-science-1-03 2 1
 cov: Irrigation System
+care: Students keep away from pumps, wells and canals. Dirty water from drains or tanneries is not used, and hands are washed after the work with soil.
 [prev]Students know methods of irrigation from JSS 2 and field capacity, wilting point and available water from the soil lessons of this year.
 === adapt s1-agricultural-science-2-10 2 3
 cov: Sources of Farm Power
 care: Only students who are fit lift the bucket, and they stop at any pain. Nobody touches wires, panels, batteries or running engines. Animals are never beaten in a demonstration.
 [prev]Students know irrigation and drainage and the need to lift water, and from Basic Science that power is work done in one second.
 [intro]Write a riddle on the board: "One eats yam, one eats grass, one drinks diesel, one eats nothing at all. All four can water the same field." Students name person, ox, engine and solar panel. Then two fit students lift a bucket of 10 litres from floor to table ten times, one slowly, one fast. "Same work. Who shows more power?"
-[pres~]<<A farmer lifts 20 litres of water, mass 20 kg, from a well of 9 m. Weight = 20 × 10 = 200 N. Work = 200 × 9 = 1,800 J. It takes 30 seconds: power = 1,800 ÷ 30 = 60 W.
+[pres~]<<for wounds. An animal in pain works badly and suffers.>>>for wounds.
+<<Dust is wiped off the panel, and nobody touches the wires.>>>Nobody touches the wires.
+<<also in the evening when the sun is gone. So the tank stores the work of the day.>>>also in the evening.
+<<A farmer lifts 20 litres of water, mass 20 kg, from a well of 9 m. Weight = 20 × 10 = 200 N. Work = 200 × 9 = 1,800 J. It takes 30 seconds: power = 1,800 ÷ 30 = 60 W.
 A pump has to lift 6,000 litres to the same height: work = 60,000 × 9 = 540,000 J. With 300 W it needs 540,000 ÷ 300 = 1,800 seconds = 30 minutes. A person with 60 W would need 540,000 ÷ 60 = 9,000 seconds = 2.5 hours without a rest.>>>A farmer lifts 25 litres of water, mass 25 kg, from a well of 12 m. Weight = 25 × 10 = 250 N. Work = 250 × 12 = 3,000 J. It takes 50 seconds: power = 3,000 ÷ 50 = 60 W.
 A pump has to lift 9,000 litres to the same height: work = 90,000 × 12 = 1,080,000 J. With 400 W it needs 1,080,000 ÷ 400 = 2,700 seconds = 45 minutes. A person with 60 W would need 1,080,000 ÷ 60 = 18,000 seconds = 5 hours without a rest.
 <<cannot work where tsetse flies bring sleeping sickness.>>>cannot work where tsetse flies bring disease.
 <<For 2 hectares at 0.4: 2 ÷ 0.4 = 5 days.>>>For 3 hectares at 0.3: 3 ÷ 0.3 = 10 days.
-<<0.5 hectare of vegetables beside a stream; 4 hectares of groundnut in Jigawa; 100 hectares of rice; a poultry farm with much dung.>>>1 hectare of onions with a well of 15 m; 5 hectares of millet in Yobe; a rice mill in a town; 300 pigs and a dark kitchen.
+<<0.5 hectare of vegetables beside a stream; 4 hectares of groundnut in Jigawa; 100 hectares of rice; a poultry farm with much dung. Costs, size, fuel and repair must be named.>>>1 hectare of onions with a well of 15 m; 5 hectares of millet in Yobe; a rice mill in a town; 300 pigs and a dark kitchen.
 <<200 N × 9 m = 1,800 J; 1,800 ÷ 30 = 60 W>>>250 N × 12 m = 3,000 J; 3,000 ÷ 50 = 60 W
 [eval]1. What is farm power?
 2. Name three sources that cost no fuel and one weakness of each.
@@ -39,7 +43,8 @@ Answers:
 cov: Farm Machinery and Implements
 [prev]Students know that engines are one source of farm power, can calculate work and power, and have seen the outside of a tractor in JSS 3.
 [intro]Take a bicycle, or draw one. "My foot pushes here, but the road is pushed there, at the back. What carries my strength from the pedal to the wheel?" Pedal, chain, gear, wheel. "A tractor does the same with the strength of forty horses. Today we follow this strength from the fire in the engine to the plough."
-[pres~]<<Ask which system has failed: the engine is far too hot; the plough does not lift; the starter only clicks.>>>Ask which system has failed: a red light warns of low oil pressure; the wheels do not turn although the engine runs; the fuel filter is full of dirt.
+[pres~]<<one second. Nobody can react so fast.>>>one second.
+<<Ask which system has failed: the engine is far too hot; the plough does not lift; the starter only clicks.>>>Ask which system has failed: a red light warns of low oil pressure; the wheels do not turn although the engine runs; the fuel filter is full of dirt.
 <<If each turn takes up 12 cm of cloth, then 9 × 12 = 108 cm of a wrapper or sleeve are pulled in within one second.>>>If each turn takes up 15 cm of cloth, then 9 × 15 = 135 cm of a wrapper or sleeve are pulled in within one second.
 <<A tractor burns 8 litres of diesel an hour and needs 2.5 hours for one hectare of ploughing. For 6 hectares: 6 × 2.5 = 15 hours; 15 × 8 = 120 litres.>>>A tractor burns 10 litres of diesel an hour and needs 2.2 hours for one hectare of ploughing. For 15 hectares: 15 × 2.2 = 33 hours; 33 × 10 = 330 litres.
 [eval]1. What is an implement? Give two examples.
@@ -67,11 +72,18 @@ Answers:
 4. For example: the shaft turns 9 times in a second and pulls in more than a metre of cloth before you can react; walk round, or let the engine be stopped.
 === adapt s1-agricultural-science-3-02 2 5
 cov: Farm Machinery and Implements
+care: You cut the block of soil yourself. Students keep away from implements, which can drop, and nobody ever rides on one. Sprayers are only for trained adults.
 [prev]Students know the systems of the tractor, its power outlets and the danger of the PTO shaft.
 [intro]Show four things from home: a knife, a fork, a comb and a salt shaker. "In the field each of them has a big brother that weighs more than a cow. Who can name one?" Knife and plough, fork and cultivator, comb and harrow, shaker and spreader. Use the box of soil to show what knife and fork do.
-[pres~]<<Ask which of them suits a field with stumps. The disc plough.>>>Ask which of them suits an old maize field full of weeds and without stones. The mouldboard plough.
+[pres~]<<an hour. Ask why harrowing goes faster than ploughing: wider and less deep.>>>an hour.
+<<minimum tillage.
+Lower the implement before repair; nobody rides on it.>>>minimum tillage.
+<<two boards back to back throw>>>two boards throw
+<<cleans grain in one pass>>>cleans grain
+<<presses it with heavy wheels>>>presses it
+<<Ask which of them suits a field with stumps. The disc plough.>>>Ask which of them suits an old maize field full of weeds and without stones. The mouldboard plough.
 <<A disc plough cuts 0.9 m wide and moves at 5 km/h: 0.9 × 5 ÷ 10 = 0.45 hectare an hour.>>>A disc plough cuts 1.2 m wide and moves at 6 km/h: 1.2 × 6 ÷ 10 = 0.72 hectare an hour.
-<<If 80% of the time is real work, the efficiency is 80%: 0.45 × 0.8 = 0.36 hectare an hour.>>>If 75% of the time is real work, the efficiency is 75%: 0.72 × 0.75 = 0.54 hectare an hour.
+<<Turning, filling and small repairs take time. If 80% of the time is real work, the efficiency is 80%: 0.45 × 0.8 = 0.36 hectare an hour.>>>If only 75% of the time is real work, the efficiency is 75%: 0.72 × 0.75 = 0.54 hectare an hour.
 <<A field of 9 hectares needs 9 ÷ 0.36 = 25 hours.>>>A field of 10.8 hectares needs 10.8 ÷ 0.54 = 20 hours.
 <<A harrow 2 m wide at 6 km/h with 80%: 2 × 6 ÷ 10 × 0.8 = 0.96 hectare an hour.>>>A harrow 2.4 m wide at 7 km/h with 75%: 2.4 × 7 ÷ 10 × 0.75 = 1.26 hectares an hour.
 <<0.9 × 5 ÷ 10 × 0.8 = 0.36 ha an hour
@@ -105,7 +117,11 @@ Answers:
 cov: Maintenance Practice and Measures
 [prev]Students know the systems of a tractor, the implements and the care of hand tools.
 [intro]Read a note from an invented farm diary: "3 May, first rain. Tractor will not start. 4 May, battery flat. 6 May, new battery, fan belt broken. 11 May, part from Kano. 14 May, ploughing at last. All neighbours have sown." Ask, "Which of these days could have been saved in March, and with what?" The answers are ticked as they come up.
-[pres~]<<Step 6: Plan a year. A tractor works 900 hours a year. Oil is changed every 250 hours: 900 ÷ 250 = 3.6, so it is due 3 times in the year. One change with filter costs ₦60,000 (an example): 3 × 60,000 = ₦180,000. Greasing every 50 hours: 900 ÷ 50 = 18 times. A new engine would cost ₦4,500,000, that is 4,500,000 ÷ 180,000 = 25 years of oil changes.>>>Step 6: Plan a year. A tractor works 1,100 hours a year. Oil is changed every 250 hours: 1,100 ÷ 250 = 4.4, so it is due 4 times in the year. One change with filter costs ₦65,000 (an example): 4 × 65,000 = ₦260,000. Greasing every 50 hours: 1,100 ÷ 50 = 22 times. A new engine would cost ₦5,200,000, that is 5,200,000 ÷ 260,000 = 20 years of oil changes.
+[pres~]<<a filter costs little, a new engine very much, and a breakdown>>>a filter costs little, but a breakdown
+<<right time, higher price when it is sold>>>right time
+<<Wash hands with soap.>>>Wash hands.
+<<keep fingers away from chain and spokes while a wheel turns>>>keep fingers away while a wheel turns
+<<Step 6: Plan a year. A tractor works 900 hours a year. Oil is changed every 250 hours: 900 ÷ 250 = 3.6, so it is due 3 times in the year. One change with filter costs ₦60,000 (an example): 3 × 60,000 = ₦180,000. Greasing every 50 hours: 900 ÷ 50 = 18 times. A new engine would cost ₦4,500,000, that is 4,500,000 ÷ 180,000 = 25 years of oil changes.>>>Step 6: Plan a year. A tractor works 1,100 hours a year. Oil is changed every 250 hours: 1,100 ÷ 250 = 4.4, so it is due 4 times in the year. One change with filter costs ₦65,000 (an example): 4 × 65,000 = ₦260,000. Greasing every 50 hours: 1,100 ÷ 50 = 22 times. A new engine would cost ₦5,200,000, that is 5,200,000 ÷ 260,000 = 20 years of oil changes.
 [eval]1. Why is preventive maintenance cheaper than corrective maintenance? Give two reasons.
 2. Which checks belong to (a) every day (b) every 50 hours (c) every 250 hours? Name one each.
 3. Why is the fuel tank filled in the evening?
@@ -133,6 +149,7 @@ Answers:
 cov: Problems of Agricultural Mechanization
 top: Problems of Agricultural Mechanization
 sub: What holds machines back in Nigeria, what can change, and whether to own or hire
+[mat]Slips of paper, graph paper, ruler, calculator if there is one, role cards (farmer, tractor owner, mechanic, youth, official).
 [intro]Draw two fields of one hectare on the board. "In field A one person with a hoe needs about 20 days to till. In field B a tractor needs about 2 hours. Why, then, do we see hoes on most farms near us?" Each student writes one reason on a slip. The slips are sorted into a column.
 [pres~]<<Agricultural mechanisation is the use>>>Agricultural mechanization is the use
 <<Step 2: Problems. Complete the column of the beginning and add the reason each time.>>>Step 2: Problems. Complete the column of slips and add the reason each time.
@@ -204,12 +221,20 @@ Answers:
 4. Both belong to the same genus, so they are close relatives and may share pests and diseases (tomato and garden egg).
 === adapt s1-agricultural-science-3-09 2 9
 cov: Cultivation of Selected Crops
+care: Cutlass, harvesting poles and climbing are only for trained adults, never near electric lines. Hands are washed after the fruits.
 top: Cultivation of Tree Crops
 sub: Oil palm and cocoa from nursery to first processing
 [prev]Students can raise seedlings in a nursery and know arable and plantation crops, and the need of cocoa for shade when young.
 [intro]Tell this: "A grandmother in Ondo plants cocoa at the age of 65. The neighbours laugh: you will not sell many bags! She answers: I did not plant the trees whose beans paid my school fees either." Ask, "What must be right on the first day if a plant stays for forty years?" Then each group lays seven bottle tops so that all neighbours are equally far apart.
-[pres~]<<A farmer with 750 kg of wet beans gets 750 × 40 ÷ 100 = 300 kg.>>>A farmer with 900 kg of wet beans gets 900 × 40 ÷ 100 = 360 kg.
-<<Gain: 143 - 123 = 20 palms a hectare.>>>Gain: 143 - 123 = 20 palms a hectare, on 5 hectares 100 palms.
+[pres~]<<brown colour.
+Food crops between young trees bring early income.>>>brown colour.
+<<7% water.
+Fermenting gives taste and brown colour.>>>7% water.
+<<Wash hands after handling fruits.>>>Wash hands.
+<<the board. Distance 9 m.>>>the board.
+<<A farmer with 750 kg of wet beans gets 750 × 40 ÷ 100 = 300 kg.>>>A farmer with 900 kg of wet beans gets 900 × 40 ÷ 100 = 360 kg.
+<<143 trees.
+Gain: 143 - 123 = 20 palms a hectare.>>>143 trees.
 [eval]1. How long do oil palm seedlings stay in the nursery, and when do the first bunches come?
 2. Which fruit type is planted today, and from which cross does it come?
 3. Why are palm fruits carried to the mill within a day?

@@ -12,32 +12,32 @@ care: Elections are due in January 2027. Use only the invented messages of the n
 [mat] Chalkboard, a ball of string, six slips with invented messages. No telephone is needed.
 [prev] Students know public opinion and the kinds and functions of the mass media. In JSS and SS 1 they learnt about safe behaviour online.
 [intro] Whisper to one student, "The market may be closed on Friday because the drain is being repaired." The message goes through the row by whispering. The last student says aloud what arrived. Compare. "It took two minutes for twenty people. On a telephone it takes two seconds for twenty thousand. Who corrects the mistake there?"
-[pres] Step 1: Meaning. Social media are websites and applications on which users make and share content and answer each other. Let six students hold a string, first all ends in one hand: that is radio, one sender and many listeners. Now each throws the string to others: everybody sends and everybody receives. Draw Figure 1.
-Other differences: no editor reads the text before it appears; it is fast and cheap; and the service chooses what each user sees, mostly by what he or she clicked before.
+[pres] Step 1: Meaning. Social media are websites and applications on which users make and share content and answer each other. Six students hold a string: first all ends are in one hand, that is radio, one sender and many listeners. Then each throws it to others: everybody sends and receives. Draw Figure 1.
+Also: no editor reads the text first; it is fast and cheap; the service chooses what each user sees, mostly by earlier clicks.
 
 Step 2: Uses in politics.
-1. Information: ministries, the electoral commission and assemblies announce dates and decisions.
+1. Information: public offices announce dates and decisions.
 2. Talking back: a citizen can question a councillor in public.
-3. Watching: pictures of a broken bridge or of a result sheet reach many people.
-4. Joining together: petitions, collections for flood victims, peaceful protest. In October 2020 young Nigerians used social media to organise protests against police brutality.
+3. Watching: pictures of a broken bridge reach many people.
+4. Joining together: petitions, help for flood victims, peaceful protest, as in October 2020 against police brutality.
 5. Campaigning: a candidate with little money can reach voters.
-6. A hearing for groups that newspapers overlook, for instance persons with disabilities.
+6. A hearing for overlooked groups, for instance persons with disabilities.
 
 Step 3: Dangers. Ask for an example after each.
 1. False news, and pictures, voices or films made by a computer.
 2. Hate speech against a people, a religion or a sex.
-3. The echo room: we meet only those who agree with us, and take them for the whole country.
+3. The echo room: we meet only those who agree with us.
 4. Bought opinion: one paid person writes under a hundred names.
 5. Loss of privacy.
-6. Shutting out: many old, poor and rural people are not online. So a poll on a website is not public opinion; its sample is not mixed.
+6. Shutting out: many old, poor and rural people are not online, so a poll on a website is not public opinion.
 
 End of the first period.
 
-Step 4: How fast is a rumour? One person sends a message to 5 others, and each of them to 5 new ones. Calculate the rounds: 5, 25, 125, 625. After four rounds 1 + 5 + 25 + 125 + 625 = 781 persons know it. Look at Figure 2. If only one of the first five stops and checks, the message does not reach the people behind him or her: 5 + 25 + 125 = 155 persons are spared.
+Step 4: How fast is a rumour? One person sends a message to 5 others, each of them to 5 new ones. After four rounds 1 + 5 + 25 + 125 + 625 = 781 persons know it. Look at Figure 2. If only one of the first five stops and checks, 5 + 25 + 125 = 155 persons are spared.
 
-Step 5: The law. Section 39 of the Constitution protects the freedom to hold opinions and to receive and pass on ideas. Section 45 allows laws that limit it, for example for public order and for the rights of others. Whoever damages a person's name with a lie can be sued. The Electoral Act 2026 forbids abusive language in campaigns, false statements about the character of a candidate, and publicity for or against a candidate in the 24 hours before polling and on polling day. The Cybercrimes Act punishes certain false and threatening messages; how far it may go is disputed, because it has also been used against critics. Ask, "Who should decide what is false: the government, the company or a court?" Collect a reason for and against each.
+Step 5: The law. Section 39 of the Constitution protects the freedom to hold opinions and to receive and pass on ideas. Section 45 allows laws that limit it, for example for public order and for the rights of others. The Electoral Act 2026 forbids abusive language in campaigns, false statements about the character of a candidate, and publicity for or against a candidate in the 24 hours before polling and on polling day. The Cybercrimes Act punishes certain false and threatening messages; how far it may go is disputed, because it has also been used against critics. Ask, "Who should decide what is false: government, company or court?"
 
-Step 6: Four questions. Write WHO? WHEN? WHERE ELSE? WHY? Who says it, with a name? When was it made? Where else is it reported, by a radio station or an official office? Why does it want me to be angry or quick? Groups test the slips:
+Step 6: Four questions. Write WHO? WHEN? WHERE ELSE? WHY? Who says it, with a name? When? Where else is it reported, by radio or an office? Why does it want me to be angry or quick? Groups test the slips:
 (a) "INEC has moved the election to Sunday. Send to 10 people now!"
 (b) "The council of Ganji ward meets on 4 May at 10 a.m. in the hall. Signed, the secretary."
 (c) "Those people from the hills steal our jobs."

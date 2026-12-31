@@ -24,5 +24,6 @@ a('3-10',3,4,['1999 Nigerian Constitution'],{'conclusion':[('End the year with o
 K=Y.key+'-';O=B+'-'
 also(K+'2-01',O+'2-02',1,2);also(K+'2-02',O+'2-04',1,2);also(K+'2-04',O+'2-07',1,2)
 also(K+'2-06',O+'2-10',1,2);also(K+'2-06',O+'2-10',2,3);also(K+'3-02',O+'3-08',1,2)
+sys.path.insert(0,'/work/ln/tmp');from edrev import review;review(Y,H+'review.txt')   # corrections of the editor
 Y.save()
 exec(open(H+'figs.py',encoding='utf-8').read())

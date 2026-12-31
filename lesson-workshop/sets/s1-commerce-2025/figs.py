@@ -111,4 +111,14 @@ for x,y,h,w in((70,40,'Buyer','weak wall, danger'),(330,40,'Mason','loses his na
     n=w.count('\n');F.rect(x-64,y-24,128,48+17*n,r=6,fill='lblue');t(F,x,y-9,h,'middle',True);[t(F,x,y+10+17*j,q,'middle') for j,q in enumerate(w.split('\n'))]
 F.arrow(158,108,122,68);F.arrow(242,108,278,68);F.arrow(158,192,124,228);F.arrow(242,192,276,228);F.arrow(200,210,200,303)
 S.add(I+'3-10',1,F,'Whom one dishonest deal harms','In the middle one dishonest deal; arrows go to the buyer with a weak wall, the mason who loses his name, honest rivals who lose sales, the town with unsafe houses, and the dealer who loses customers and licence.')
+# editor: new numbers and names, not those of SS 3
+F=Figure();k=250/3250000
+for x,L in((20,(('van and equipment',2200000,'lblue'),('stock',760000,'lgreen'),('debtors, cash',290000,'lgreen'))),(210,(('capital owned',2300000,'lred'),('long loan',700000,'lgrey'),('suppliers',250000,'lgrey')))):
+    y=290;assert sum(v for n,v,c in L)==3250000
+    for n,v,c in L:
+        h=v*k;y-=h;F.rect(x,y,170,h,fill=c,sw=1.6)
+        if h>34:t(F,x+85,y+h/2-9,n,'middle');t(F,x+85,y+h/2+9,f'₦{v:,}','middle')
+        else:t(F,x+85,y+h/2,f'{n} ₦{v:,}','middle',z=13)
+t(F,105,20,'what she has','middle',True);t(F,295,20,'whose money it is','middle',True);F.line(10,290,390,290);t(F,200,308,'both columns: ₦3,250,000','middle')
+S.add(I+'3-01',1,F,'Two sides of the same capital','Two columns of the same height, 3,250,000 naira. Left: van and equipment 2,200,000, stock 760,000, debtors and cash 290,000. Right: capital owned 2,300,000, long loan 700,000, suppliers 250,000.')
 S.save()

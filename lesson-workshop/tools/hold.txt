@@ -1,14 +1,3 @@
-s1-agricultural-science-2025
-s2-agricultural-science-2025
-s1-commerce-2025
-s2-commerce-2025
-s1-economics-2025
-s2-economics-2025
-s1-financial-accounting-2025
-s2-financial-accounting-2025
-s1-geography-2025
-s2-geography-2025
-s2-government-2025
 s1-catering-craft-practice-2025
 s2-catering-craft-practice-2025
 s1-foods-and-nutrition-2025

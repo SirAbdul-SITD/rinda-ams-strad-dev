@@ -40,4 +40,4 @@ kept = old lesson word for word, adapted = old lesson with changes, NEW = writte
 - Lessons from the SS 3 set have new examples, numbers and questions, because SS 3 goes on with its old set.
 
 ## Left out
-1-03 production possibility curve (its idea with new numbers in 1-10), 1-09 supply elasticity, 2-05 equilibrium in perfect competition (short in 2-03), 2-08 industry, 2-10, 3-03 national income equilibrium and multiplier (short in 2-09 and 2-10), 3-04 consumption and saving (2-10), 3-05 taxation (short in 2-09).
+1-03 production possibility curve (its idea with new numbers in 1-10), 1-09 supply elasticity, 2-05 equilibrium in perfect competition (short in 2-03), 2-08 the demand of a firm for labour, 2-10 unstable farm prices, 3-03 real income and uses of national income (short in 2-08), 3-04 consumption, saving and the multiplier (short in 2-09 and 2-10), 3-05 taxation (short in 2-09).

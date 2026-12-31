@@ -53,4 +53,7 @@ for n,v,c in P[::-1]:
 S.add(I+'3-09',1,F,'Who gets what from one jar?','A column of 5,000 naira: shop 1,200 (24%), advertising and brand 1,300 (26%), factory 1,500 (30%), transport 250 (5%), village buyer 350 (7%), collectors 400 (8%).')
 F=Figure();F.cycle(['Design','Make','Use','Repair','Collect','Recycle'],title='Materials\ncome back')
 S.add(I+'3-10',1,F,'Production in a circle','Six steps in a ring: design, make, use, repair, collect, recycle, and back to design.')
+# editor: new numbers and names, not those of SS 3
+F=Figure();F.table([['','Who owns?','What changes?','Example'],['Commercial-\nization','the state, as before','way of working: profit, no subsidy','printing press lives from its income'],['Privatization','private persons','owner','state sells 70% of the cement works'],['Deregulation','no matter who','rules on entry or price','all licensed firms may carry parcels']],w=390,widths=[1.15,.9,1.1,1.2],align='start',firstcol=True,size=13)
+S.add(I+'1-07',1,F,'Three reforms, three changes','A table. Commercialization: the state stays owner, the way of working changes. Privatization: private persons become owners. Deregulation: the rules on entry or price change. Each with an example from the headlines.')
 S.save()

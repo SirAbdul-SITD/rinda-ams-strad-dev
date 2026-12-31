@@ -57,7 +57,7 @@ Answers:
 5. Any two: treatment of badly nourished children, advice on feeding babies, school gardens, clean water.
 6. The world food code written by FAO and WHO.
 7. 300 × 40 × 5 = 60,000 g = 60 kg.
-[conc]Point to Rome, Geneva and New York on the map. At each point the class calls the body and its aim in three words: food for all, health for all, every child.
+[conc]Point to Rome, Geneva and New York on the map. At each point the class calls the body and its aim in a few words: food for all, health for all, every child.
 [assi]1. World Food Day is on 16 October. Plan a programme of 30 minutes for your school with one speech, one exhibition and one action.
 2. Make a table of five international bodies: name, aim, one example of help to farmers.
 3. A garden of 90 m² gives 1.2 kg of vegetables from each m² every four weeks. How many children can get 200 g each in every four weeks?
@@ -95,7 +95,7 @@ At the end tools are brushed clean, counted and hung up. All wash their hands.
 Step 5: Which way of carrying? A bed needs 1.2 m³ of compost. A barrow holds 0.06 m³, a head pan 0.02 m³. One trip takes 4 minutes with both.
 Barrow: 1.2 ÷ 0.06 = 20 trips; 20 × 4 = 80 minutes.
 Head pan: 1.2 ÷ 0.02 = 60 trips; 60 × 4 = 240 minutes.
-The barrow saves 240 - 80 = 160 minutes and spares the neck. On a narrow path between heaps the pan still wins. So the place decides as well.
+The barrow saves 240 - 80 = 160 minutes and spares the neck. On a narrow path between heaps the pan still wins.
 
 Board summary:
 Hand trowel: lifts seedlings. Hand fork: loosens small beds. Dibber: makes planting holes. Garden line: straight rows.
@@ -351,7 +351,7 @@ Answers:
 3. Look at a compound farm. List the plants from the tallest to the lowest and say what each one gives.
 4. A neighbour wants to buy a planter for his mixed fields. Write three sentences of advice.
 Answers:
-2. 9 ÷ 12 = 0.75; 1 ÷ 2.5 = 0.4; LER = 1.15. The mixture saves 15% of land.
+2. 9 ÷ 12 = 0.75; 1 ÷ 2.5 = 0.4; LER = 1.15. Sole crops would need 1.15 ha, 15% more land, for the same harvest.
 === adapt s2-agricultural-science-2-01 2 6
 cov: Cropping Systems
 top: Agroforestry: Trees on the Farm
@@ -359,7 +359,9 @@ sub: Systems with trees, crops and animals; planning an alley farm
 [obj~]<<4. calculate the land equivalent ratio of a mixture.>>>4. use the land equivalent ratio to judge an alley farm.
 [prev~]<<Students know taungya from JSS 2, nutrient accounts and forest management.>>>Students know taungya from JSS 2, forms of intercropping and the land equivalent ratio.
 [intro]Draw a farm with one big tree in the middle of the maize. "The son wants to cut it. The mother says no. Who is right?" Collect what the tree takes and what it gives in two columns. The columns grow during the lesson.
-[pres~]<<Hedges stand 4 m apart. Before planting and two or three times in the season they are cut at about 50 cm. The cuttings cover the soil and rot; with 3% N, 2,000 kg of dry cuttings bring 3 ÷ 100 × 2,000 = 60 kg N a hectare.>>>Hedges stand 4 m apart. Before planting and two or three times in the season they are cut at about 50 cm. The cuttings cover the soil and rot; with 3% nitrogen, 1,500 kg of dry cuttings bring 3 ÷ 100 × 1,500 = 45 kg of nitrogen a hectare.
+[pres~]<<Wash hands after handling plants.>>>Wash hands.
+<<plant trees, because trees are taken as a sign of ownership>>>plant trees
+<<Hedges stand 4 m apart. Before planting and two or three times in the season they are cut at about 50 cm. The cuttings cover the soil and rot; with 3% N, 2,000 kg of dry cuttings bring 3 ÷ 100 × 2,000 = 60 kg N a hectare.>>>Hedges stand 4 m apart. Before planting and two or three times in the season they are cut at about 50 cm. The cuttings cover the soil and rot; with 3% nitrogen, 1,500 kg of dry cuttings bring 3 ÷ 100 × 1,500 = 45 kg of nitrogen a hectare.
 <<If cutting is late, the hedge shades the maize: then the first neighbour is right.>>>If cutting is late, the hedge shades the maize: then the son is right.
 <<Step 4: Does the mixture pay? The land equivalent ratio (LER) tells how much land in pure stands would give the same harvest.
 Pure: maize 3.0 tonnes, cowpea 1.2 tonnes a hectare. Mixed on one hectare: maize 2.4 tonnes and cowpea 0.6 tonnes.
@@ -372,7 +374,6 @@ LER = 0.88 + 0.375 = 1.255, about 1.26. The farmer harvests a little less maize,
 2.4 ÷ 3.0 + 0.6 ÷ 1.2 = 0.8 + 0.5 = 1.3
 Above 1: the mixture gains.>>>Nitrogen from cuttings: 3 ÷ 100 × 1,500 kg = 45 kg
 LER: 2.2 ÷ 2.5 + 3 ÷ 8 = 0.88 + 0.375 = about 1.26
-Above 1: the alley farm saves land.
 [eval]1. Define agroforestry.
 2. Give one example each of trees with crops, trees with animals, and trees with both.
 3. Why is gao (Faidherbia albida) a good tree on a millet field?
@@ -444,7 +445,7 @@ Volume = depth × area = 0.004 × 10,000 = 40 m³
 Mass = 40 × 1.3 = 52 tonnes
 [eval]1. Define soil erosion.
 2. Put in order from first to last: gully, splash, rill, sheet.
-3. Why is sheet erosion called dangerous although it is hard to see?
+3. Why is sheet erosion dangerous, although the field looks nearly unchanged?
 4. Explain three causes of erosion that come from people.
 5. State three effects of erosion on farms and three beyond the farm.
 6. Pins that showed 100 mm show a mean of 103 mm. Calculate volume and mass of soil lost from half a hectare (1.3 tonnes for 1 m³).
@@ -616,7 +617,7 @@ care: Wear gloves and closed shoes, open the heap with a tool and not with bare 
 [mat]Dry stalks and grass, green leaves and kitchen peels, dung, topsoil, ash, water, forks, a pointed dry stick about 1 m long, thermometer if there is one, gloves, soap.
 [prev]Students know the principles of organic farming and that humus holds water and nutrients.
 [intro]Pass round a handful of ripe compost and a handful of dry leaves. "Smell both. The leaves were yesterday, the compost is four months later. Nobody cooked it, and yet it was hot. Who made the fire?" Living things too small to see.
-[pres]Step 1: What is compost? Compost is plant and animal remains that bacteria, fungi and small animals have rotted, with air and moisture, into dark crumbs that smell of earth. The workers need four things: carbon as fuel (brown materials: dry stalks, straw, sawdust in small amounts), nitrogen to build their bodies (green materials: fresh leaves, peels, dung), water and air. A good share is about 2 to 3 baskets of brown to 1 basket of green.
+[pres]Step 1: What is compost? Compost is plant and animal remains that bacteria, fungi and small animals have rotted, with air and moisture, into dark crumbs that smell of earth. The workers need four things: carbon as fuel (brown materials: dry stalks, straw, sawdust in small amounts), nitrogen to build their bodies (green materials: fresh leaves, peels, dung), water and air. A good share is 2 baskets of brown to 1 of green, with a little dung.
 Not into the heap: meat and bones, oil, human waste, plastic, glass, plants with stubborn weeds or disease.
 
 Step 2: Build it. Place: shade, near water, not where water collects, at least 30 m from a well. Size: at least 1 m × 1 m and 1 to 1.5 m high, or it will not get hot. Draw Figure 1 on the board. Groups build:
@@ -640,7 +641,7 @@ Use: spread it, work it into the top 10 cm just before planting, or put a handfu
 
 Board summary:
 Compost: plant and animal remains rotted by living things into dark crumbs.
-Needs: brown (carbon), green (nitrogen), water, air. 2 to 3 parts brown : 1 part green.
+Needs: brown (carbon), green (nitrogen), water, air. About 2 parts brown : 1 part green, a little dung.
 Not in: meat, oil, human waste, plastic, sick plants.
 Layers: sticks, brown 20 cm, green 10 cm, dung 5 cm, soil and ash, water; repeat; cover.
 Hot after about 3 days: 55 to 65 °C. Turn about every three weeks. Ripe after 3 to 4 months: dark, crumbly, cool, smell of earth.
