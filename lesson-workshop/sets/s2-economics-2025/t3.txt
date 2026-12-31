@@ -1,0 +1,268 @@
+=== adapt s3-economics-1-01 3 8
+cov: International Trade
+top: International Trade
+sub: Comparative advantage, trade barriers and effects on Nigeria
+[obj]1. explain the reasons for international trade.
+2. find the comparative advantage of two countries and the gain from trade.
+3. calculate the effect of a tariff on price, imports and revenue.
+4. state gains and dangers of foreign trade for Nigeria.
+[mat]Graph paper, ruler, calculators, chalkboard.
+[prev]Students know home and foreign trade and the balance of trade from SS 1, opportunity cost, and demand and supply with equations.
+[intro]Choose two students. "Bisi irons ten shirts an hour or washes twenty. Garba irons four or washes four." (Invented numbers.) "Bisi is better at both. Should she do everything and leave Garba idle?" Let the class guess who should iron. Keep the riddle until Step 3.
+[pres]Step 1: Reasons. Countries differ in climate, minerals, skill and capital; large factories need large markets; people like variety. But the deepest reason is a difference in cost.
+
+Step 2: Two imaginary countries. One worker makes in a month:
+Dumara: 12 baskets of tomatoes or 4 clay pots
+Keleni: 6 baskets of tomatoes or 3 clay pots
+Dumara makes more of both: it has the absolute advantage in both goods. Now look at opportunity cost.
+Dumara: 1 pot costs 12 ÷ 4 = 3 baskets.
+Keleni: 1 pot costs 6 ÷ 3 = 2 baskets.
+Pots are cheaper in Keleni. Keleni has the comparative advantage in pots, Dumara in tomatoes. The law: every country gains if it makes more of the good in which its opportunity cost is lowest, and trades.
+
+Step 3: The gain. Each has 10 workers. Without trade 5 work on each good: Dumara 60 baskets and 20 pots, Keleni 30 and 15. Together 90 baskets and 35 pots.
+With specialisation Keleni puts all 10 on pots: 30. Dumara puts 8 on tomatoes (96) and 2 on pots (8). Together 96 baskets and 38 pots.
+They trade 14 pots for 35 baskets (2.5 baskets a pot, between 2 and 3).
+Dumara: 61 baskets, 22 pots. Keleni: 35 baskets, 16 pots. Both have more than before (Figure 1).
+Now the riddle: one ironed shirt costs Bisi 2 washed shirts, Garba 1. Garba should iron.
+
+End of the first period.
+
+Step 4: Barriers. Governments do not always let goods pass freely. A tariff is a tax on imports; a quota limits their quantity; a ban stops them. Example, bicycles (price in thousand naira, quantity in thousands): Qd = 300 − 2P, Qs = P ÷ 2, world price 80.
+Without tariff: Qd = 140, Qs = 40, imports 100.
+A tariff of 25% adds 20: price 100. Qd = 100, Qs = 50, imports 50. Revenue = 50 × 20 = 1,000, that is ₦1,000 million (Figure 2).
+Home makers and the treasury gain; buyers pay more and get fewer bicycles.
+
+Step 5: Is protection wise? For: a young industry gets time to learn, jobs, defence against goods sold below cost, safety of food and health. Against: high prices, lazy firms, smuggling, revenge by other countries. Common advice: protect few, for a fixed time, and check the results.
+
+Step 6: Nigeria. In 2025 crude oil was still somewhat more than half of the value of Nigeria's exports. Gains from trade: foreign money, machines, larger markets, new ideas. Dangers: when the oil price falls, government income and the naira suffer; cheap imports can close young factories. Members of the African Continental Free Trade Area, Nigeria among them, are lowering tariffs among themselves. Pairs name one Nigerian product that could gain from this and one that could suffer.
+
+Board summary:
+International trade: exchange of goods and services between countries.
+Absolute advantage: more output from the same resources. Comparative advantage: lower opportunity cost.
+1 pot costs 3 baskets in Dumara, 2 in Keleni: Keleni makes pots.
+Output rises from 90 baskets and 35 pots to 96 and 38; both countries gain.
+Tariff: tax on imports. Quota: limit on quantity. Ban: no import.
+World price 80, tariff 20: price 100, imports fall from 100 to 50, revenue 1,000.
+For protection: young industries, jobs. Against: high prices, weak firms, smuggling.
+Nigeria: one export, crude oil, still brings more than half (2025).
+[eval]1. Distinguish between absolute and comparative advantage.
+2. A worker in P makes 8 mats or 4 stools, in R 3 mats or 3 stools. Find the opportunity cost of a stool in both countries. Who should make stools?
+3. Between which limits must the exchange rate of a stool lie?
+4. What is a tariff?
+5. Qd = 120 − P, Qs = P, world price 30, tariff 10. Calculate imports before and after, and the revenue.
+6. State two gains and one danger of foreign trade for Nigeria.
+Answers:
+1. Absolute: a country makes more of a good with the same resources. Comparative: it makes the good at a lower opportunity cost.
+2. P: 2 mats; R: 1 mat. R should make stools.
+3. Between 1 and 2 mats.
+4. A tax on imported goods.
+5. Before: 90 − 30 = 60. After, price 40: 80 − 40 = 40. Revenue 40 × 10 = 400.
+6. Gains: foreign money, machines, larger markets, new ideas (any two). Danger: dependence on oil, or ruin of young industries.
+[conc]Ask Bisi and Garba to stand up again. One student explains in three sentences why even a person, or a country, that is better at everything gains by sharing the work.
+[assi]1. A worker in S makes 10 bags of salt or 5 caps, in T 4 bags or 4 caps. Each country has 6 workers. Who specialises in what? Find the opportunity costs and suggest an exchange rate.
+2. World price of a fan is ₦20,000. The tariff is 30%. What is the price at home? How much revenue brings the import of 8,000 fans?
+3. A neighbour says, "Ban all foreign shoes!" Answer in six sentences and name one group that gains and one that loses.
+Answers:
+1. A cap costs 2 bags in S and 1 bag in T. T makes caps, S salt; for example 1 cap for 1.5 bags.
+2. ₦26,000; 6,000 × 8,000 = ₦48 million.
+3. Shoemakers gain; buyers lose through higher prices and less choice; smuggling may grow.
+=== adapt s3-economics-1-04 3 9
+cov: Balance of Payment
+top: Balance of Payment
+sub: The accounts, disequilibrium and its correction
+[obj]1. define balance of payment and describe its two main accounts.
+2. calculate the balance of trade, the current balance and the overall balance.
+3. explain four causes of a deficit.
+4. propose suitable measures against a deficit.
+[mat]Two cardboard boxes marked "In" and "Out", fifteen slips with payments, calculators, chalkboard.
+[prev]Students can calculate the balance of trade and know tariffs, inflation, and fiscal and monetary policy.
+[intro]Place the two boxes on the desk. "This desk is the border of our country for one year. Each slip is a payment." Read five slips aloud: we sell cocoa to Italy; we buy tractors; an uncle in Dubai sends money home; a student pays fees in Malaysia; a foreign firm builds a factory near Aba. For each the class calls "In!" or "Out!"
+[pres]Step 1: Meaning. The balance of payment is the record of all economic transactions between the people of a country and the rest of the world in a year. Money in is a credit (+), money out a debit (−). It is wider than the balance of trade, which counts goods only.
+
+Step 2: Two accounts.
+Current account: goods (visible trade); services such as transport, fees and tourism (invisible trade); income such as interest and profit; transfers such as money sent home by relatives abroad.
+Capital and financial account: factories built by foreigners, buying of shares and bonds, loans and their repayment.
+Sort the remaining slips. A loan received is money in today, but its interest is money out for years.
+
+Step 3: Calculate. The imaginary country Zamu, in millions of dollars (Figure 1):
+Goods: 1,250 in, 1,400 out: −150
+Services: 180 in, 320 out: −140
+Income, net: −90
+Transfers, net: +260
+Current balance = −150 − 140 − 90 + 260 = −120
+Direct investment, net: +70. Loans: 110 received, 80 repaid: +30
+Capital and financial balance = 70 + 30 = +100
+Overall balance = −120 + 100 = −20
+The country pays the 20 from its foreign reserves. If it adds this to the record, the sum is zero. That is why a balance of payment always "balances", though the country may be in trouble.
+
+End of the first period.
+
+Step 4: Disequilibrium. A small deficit for one year is no disaster. A deficit that returns every year empties the reserves. Measure the danger: reserves of 28 billion dollars with imports of 7 billion a month last 28 ÷ 7 = 4 months.
+Causes: dependence on one export whose price falls; high demand for foreign goods; low output at home; inflation that makes our goods dear; interest on foreign debt; people who carry their money abroad.
+
+Step 5: Measures. Groups put these under "quick", "within a year" or "slow but lasting".
+Use reserves or borrow: quick; it cures nothing.
+Tariffs and quotas on luxuries: quick; danger of smuggling.
+Let the currency lose value (devaluation): our goods become cheaper abroad and foreign goods dearer here. It helps only if we have goods to sell and can do without some imports; otherwise prices simply rise.
+Higher interest and less public spending: people buy less of everything; some lose work.
+More and better production, processing of raw materials, new kinds of exports: slow, but the lasting cure.
+
+Step 6: Advise Zamu. It exports only cotton, imports rice and cars, and its relatives abroad send 260. Each group writes one measure for each time and says who will feel the pain. A surplus year after year is not perfect either: the people of the country could have used more goods, and its partners complain.
+
+Board summary:
+Balance of payment: record of all economic transactions between a country and the rest of the world in a year.
+Current account: goods, services, income, transfers. Capital and financial account: investment, shares and bonds, loans.
+Zamu: −150 − 140 − 90 + 260 = −120; +70 + 30 = +100; overall −20, paid from reserves.
+Months of imports = reserves ÷ imports of a month: 28 ÷ 7 = 4.
+Causes of a deficit: one export, love of imports, low output, inflation, foreign debt, capital leaving.
+Measures: reserves and loans, tariffs and quotas, devaluation, less spending, more production and new exports.
+[eval]1. Distinguish between balance of trade and balance of payment.
+2. In which account do you enter (a) air tickets sold to foreigners; (b) a foreign loan; (c) money sent home by relatives?
+3. Goods 900 in, 820 out; services net −130; income net −40; transfers net +60. Calculate the balance of trade and the current balance.
+4. The capital and financial balance in question 3 is +55. Find the overall balance. What happens to the reserves?
+5. State three causes of a deficit.
+6. Why is more production a better cure than borrowing?
+Answers:
+1. The balance of trade covers goods only; the balance of payment covers goods, services, income, transfers and capital.
+2. (a) Current account, services; (b) capital and financial account; (c) current account, transfers.
+3. +80; 80 − 130 − 40 + 60 = −30.
+4. −30 + 55 = +25; the reserves rise by 25.
+5. Any three from the board.
+6. It raises exports and replaces imports for good; loans must be repaid with interest.
+[conc]Empty the boxes. Ask for one slip that a school leaver of today could add to the "In" box in ten years, for example software sold abroad or dried mangoes. Collect five answers.
+[assi]1. Goods 600 in, 710 out; services 90 in, 60 out; income net −25; transfers net +85; investment net +40; loans received 50, repaid 75. Calculate all balances and the change of the reserves.
+2. Reserves are 15 billion dollars and imports 2.5 billion a month. For how many months do they last? What if imports rise to 3 billion?
+3. Explain why devaluation hurts a country that imports its medicine and machine parts.
+Answers:
+1. Trade −110; current −110 + 30 − 25 + 85 = −20; capital 40 − 25 = +15; overall −5: reserves fall by 5.
+2. 6 months; 5 months.
+3. These goods are needed at any price, so the country pays more naira for the same quantity and costs rise.
+=== adapt s3-economics-2-01 3 10
+cov: Contemporary Economic Reforms
+top: Contemporary Economic Reforms
+sub: Aims, tools and effects of economic reforms in Nigeria
+care: Families may feel recent reforms very differently. Keep to facts, dates and arguments. Let supporters and critics speak equally long, allow no praise or blame of living politicians or parties, and do not ask students about the money situation at home.
+[obj]1. define economic reform and give four reasons for it.
+2. explain privatisation, commercialisation, deregulation and removal of subsidies.
+3. describe four recent Nigerian reforms with their dates.
+4. weigh the effects of a reform on different groups with figures.
+[mat]Chalkboard, a time line on a long strip of paper, four cards with reforms, calculators.
+[prev]Students know economic systems, the budget, inflation, exchange of naira for foreign money, and financial regulators.
+[intro]Tell a small story: "The water point of our street gives water at ₦10 a bucket. The true cost is ₦25. The street committee pays the difference, but its purse is empty and the pump is broken." Ask three groups to speak as the poorest family, the committee and the water seller of the next street. "What should change, and who needs help if it changes?"
+[pres]Step 1: Meaning. An economic reform is a planned change of rules or institutions that is meant to make the economy work better. Reasons: public firms with losses, empty budgets, shortages, foreign debt, dependence on one product, few private investments.
+
+Step 2: Tools. Place the water point in each line.
+Privatisation: the state sells an enterprise to private owners.
+Commercialisation: the state keeps it, but it must cover its costs.
+Deregulation: rules that fix prices or keep others out are removed.
+Removal of a subsidy: the state stops paying a part of the price.
+Tax and bank reforms change the rules for revenue and for lenders.
+
+Step 3: Time line (Figure 1). Early reforms: the Structural Adjustment Programme of 1986 freed trade and exchange rates and cut subsidies; from 2001 private mobile phone networks grew quickly after the market was opened; in 2004 and 2005 banks had to become larger.
+Recent reforms:
+End of May 2023: the general subsidy on petrol was ended; pump prices more than doubled within weeks.
+June 2023: the exchange rate was left more to the market; the naira lost much of its value.
+2024: the minimum wage rose from ₦30,000 to ₦70,000 a month; the central bank ordered banks to raise their capital by the end of March 2026.
+January 2026: new tax laws began. A person's first ₦800,000 of taxable income a year is free of income tax, and small companies pay no company income tax.
+
+End of the first period.
+
+Step 4: Weigh with figures. Example of a worker: pay 30,000, later 70,000. If all his prices rise from 100 to 250, his old pay would have to be 30,000 × 2.5 = ₦75,000 to buy the same. He is a little worse off, although he earns more naira. (The price index is invented.)
+Tax: taxable income ₦1,000,000. Free: 800,000. The rest, 200,000, is taxed at 15%: ₦30,000, or 3% of the income.
+
+Step 5: Two sides. Supporters say: the subsidy ate money needed for schools and roads and helped smugglers; one market rate ends unfair gains; honest prices bring investors. Critics say: prices rose faster than incomes; help reached poor people late or not at all; the saved money must be shown to the public. Yearly inflation was about 14% in November 2026, after far higher rates in 2024; but slower inflation does not mean that prices fall. Give both sides the same time.
+
+Step 6: A good reform. Pairs order these conditions by importance: clear aim; honest information; right order of steps; support for the weakest before the change; a watchful regulator; open accounts; patience and correction of mistakes. Apply three of them to the water point.
+
+Board summary:
+Economic reform: planned change of rules or institutions to make the economy work better.
+Reasons: losses of public firms, empty budgets, shortages, debt, one product.
+Tools: privatisation (new owner), commercialisation (state owner, covers its costs), deregulation (fewer rules), end of subsidy, tax and bank reform.
+Dates: 1986 Structural Adjustment Programme; 2001 mobile phones; 2004 to 2005 banks; 2023 petrol subsidy and exchange rate; 2024 minimum wage ₦70,000; 2026 tax laws.
+For: money for services, fair rates, investment. Against: higher prices, late help, danger of misuse.
+Good reform: clear aim, honest information, help for the weak, open accounts.
+[eval]1. Define economic reform.
+2. Distinguish between commercialisation and privatisation.
+3. Name two reforms of 2023.
+4. Prices rise from 100 to 160 and pay from ₦50,000 to ₦70,000. Can the worker buy more or less than before? Show your working.
+5. Taxable income is ₦900,000. The first ₦800,000 is free, the rest is taxed at 15%. Calculate the tax.
+6. Give one argument for and one against ending a subsidy.
+Answers:
+1. A planned change of rules or institutions to make the economy work better.
+2. In commercialisation the state stays the owner but the enterprise must cover its costs; in privatisation private persons become owners.
+3. The end of the petrol subsidy and the change of the exchange rate system.
+4. 50,000 × 1.6 = ₦80,000 would be needed; he has ₦70,000, so he can buy less.
+5. 100,000 × 15% = ₦15,000.
+6. For: the money can go to schools and roads. Against: prices rise and hurt people with small incomes.
+[conc]Return to the water point. Each of the three groups now writes one sentence that begins, "We can accept the reform if ...". Read the three aloud and underline the words that belong to the conditions of Step 6.
+[assi]1. Draw your own time line of Nigerian reforms with six dates and a word of explanation for each.
+2. Interview an adult about one price before and after a reform. Write what changed for a buyer and what for a seller, without names.
+3. A bus service costs ₦400 a ride and is sold at ₦250; 2,000 rides a day. How much subsidy is paid in 300 days? Name one other use for the money and one group that would suffer without it.
+Answers:
+1. See the board.
+2. Answers differ; one voice is not yet a proof for the whole country.
+3. 150 × 2,000 × 300 = ₦90,000,000; for example clinics; students and workers with low pay.
+=== new 3 11
+cov: ICT Tools in Analyzing Data
+top: ICT Tools in Analysing Economic Data
+sub: The spreadsheet: tables, formulas and graphs; closing the year
+min: 80
+[obj]1. name five ICT tools for collecting and analysing economic data.
+2. explain cell, row, column and formula in a spreadsheet.
+3. calculate growth rates and income per head with formulas.
+4. choose a suitable graph and interpret the results of the analysis.
+[mat]A spreadsheet drawn on the board or on squared paper; if there is one computer or phone with a spreadsheet, the teacher shows the work on it. Calculators, exercise books.
+[prev]Students can use tables, graphs and averages, and know GDP, income per head, inflation and the other topics of the year. In SS 1 they saw the way from data to decision.
+[intro]Write 24 numbers on the board and give the sum aloud as a wrong number. "Trust me!" After a minute somebody finds the mistake. "It took you a minute for 24 numbers. A bureau of statistics has millions. Which tool finds the sum in a second, and which mistakes will it still not find?"
+[pres]Step 1: Tools. For collecting: phone forms, barcode readers, websites of statistical offices. For storing: files, databases, online storage. For analysing: spreadsheet, statistics program, calculator. For showing: graphs, presentation programs, maps. The most useful for a school is the spreadsheet.
+
+Step 2: The sheet. Draw Figure 1. Columns have letters, rows have numbers. A cell is named by both: B3 is column B, row 3. A cell may hold a word, a number or a formula. A formula begins with the sign =. It uses + and −, * for "times" and / for "divided by".
+=B2/C2 divides what stands in B2 by what stands in C2.
+=SUM(B2:B4) adds B2, B3 and B4. =AVERAGE(B2:B4) finds the mean.
+The great advantage: change one number, and every result that depends on it changes too.
+
+Step 3: Work like a computer. The class is the sheet. Data of an imaginary country: column A year, B GDP in billion naira, C population in millions.
+Row 2: year 1; 2,400; 12
+Row 3: year 2; 2,640; 12.5
+Row 4: year 3; 2,772; 13.2
+Column D, income per head in thousand naira: =B2/C2 gives 200; =B3/C3 gives 211.2; =B4/C4 gives 210.
+Column E, growth of GDP in per cent: =(B3-B2)/B2*100 gives 10; =(B4-B3)/B3*100 gives 5.
+
+End of the first period.
+
+Step 4: Interpret. The machine has finished, now economics begins. GDP grew in both years. Why did income per head fall in year 3? Population grew by 0.7 ÷ 12.5 × 100 = 5.6%, faster than GDP with 5%. What does the sheet not tell? Whether prices rose, how income was shared, how the people live. Name one topic of the year that asks each of these questions.
+
+Step 5: Which graph? Change over time: line graph. Comparison of groups: bar chart. Parts of a whole: pie chart. Link between two things, such as price and quantity: scatter graph. Draw Figure 2 from the results. Warn: a scale that begins at 200 makes small changes look huge.
+
+Step 6: Mistakes and honesty. Errors: a wrong number typed, a point in place of a comma, a wrong cell in the formula, old data, two different units. Check with an estimate and with a second person. Name source and year. Never change a figure to please somebody.
+Close the year: each row of the class chooses one topic of SS 2 and names the data that it would put into columns B and C, for example price and quantity demanded, or labour force and unemployed, and the formula for column D.
+
+Board summary:
+Tools: phone forms, databases, spreadsheets, statistics programs, presentation programs.
+Cell: place where a column and a row meet, e.g. B3. Formula: begins with =.
+=SUM(B2:B4) adds; =AVERAGE(B2:B4) gives the mean; * times, / divided by.
+Income per head = GDP ÷ population: 2,400 ÷ 12 = 200 (thousand naira).
+Growth = (new − old) ÷ old × 100: (2,640 − 2,400) ÷ 2,400 × 100 = 10%.
+Year 3: GDP +5%, population +5.6%, so income per head falls to 210.
+Line graph: time. Bar chart: groups. Pie chart: parts. Scatter graph: link between two things.
+Check: estimate, source, year, units, second person.
+[eval]1. Name three ICT tools for economic data and one use of each.
+2. What does =AVERAGE(C2:C6) do?
+3. Quantity stands in B2 and price in C2. Write the formula for revenue.
+4. GDP rises from 500 to 540 and population from 20 to 21 million. Calculate the growth of GDP and the income per head in both years (GDP in billion naira).
+5. Which graph suits the shares of food, rent and transport in spending?
+6. Give two mistakes that a spreadsheet does not find.
+Answers:
+1. For example: phone form, collecting prices; spreadsheet, calculating; presentation program, showing graphs.
+2. It finds the mean of the numbers in the cells C2 to C6.
+3. =B2*C2.
+4. 8%; 500 ÷ 20 = ₦25,000; 540 ÷ 21 = about ₦25,714.
+5. A pie chart.
+6. Any two: a number typed wrongly, wrong units, old data, a false source.
+[conc]Each student writes the most important formula of the whole year on a slip, without the topic. Mix the slips; ten are drawn, and the class names the topic. Close SS 2 with the reminder that numbers answer only the question that somebody has asked well.
+[assi]1. Draw a sheet for five goods in your home: A name, B quantity bought in a month, C price, D spending. Write the formula of column D and of the total.
+2. Labour force 400, 420, 450 (thousand); unemployed 40, 63, 54. Calculate the unemployment rate for the three years and draw a line graph.
+3. Prepare three questions for SS 3 that you would like to answer with data.
+Answers:
+1. D: =B2*C2 and so on; total =SUM(D2:D6).
+2. 10%, 15%, 12%.

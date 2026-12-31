@@ -1,0 +1,552 @@
+=ad s3-commerce-1-01 3 1 | Capital | Capital
+@P Students know how a sole proprietor and partners bring money and goods into their business.
+=new 3 2 80 | Personal Finance Management | Personal Finance Management | A personal budget, saving with a goal and the price of quick loans
+@O separate needs from wants in their own spending.
+draw up a monthly budget that balances.
+plan savings for a goal and for emergencies.
+show how interest and rising prices work on savings.
+calculate the real price of a quick loan.
+@M Chalkboard, exercise books, a paper envelope.
+@P Students know income, expenses and the meaning of capital, and can calculate percentages.
+@I Hold up an envelope. "Inside is ₦5,000. It is Monday, and nothing more comes before Friday. Write what you do with it." After two minutes compare. Who has money left on Thursday? Who planned for the burst slipper on Wednesday? "Nobody told you about the slipper. Nobody ever does."
+@S Step 1: Where does it go? Personal finance management is planning how we earn, spend, save, borrow and protect our own money. Students list what they or a family spent in the last week and mark N for need, W for want. A need keeps us healthy, housed and learning; a want is pleasant but can wait. The same thing may be either: a phone for a trader, a second phone for a student.
+
+Step 2: The budget. A budget is a plan of income and spending for a certain time, made before the money is spent. Take Blessing Ekanem, a young electrician in Uyo, with ₦90,000 a month: food 36,000, rent 15,000, transport 13,500, help for her mother 9,000, phone and data 4,500, clothes and outings 5,000, savings 7,000.
+Sum: 36,000 + 15,000 + 13,500 + 9,000 + 4,500 + 5,000 + 7,000 = ₦90,000. It balances. Share of food: 36,000 ÷ 90,000 × 100 = 40%. Draw Figure 1. Ask, "Why does savings stand as a line, not as what is left?" What is left is usually nothing: pay yourself first.
+
+Step 3: Save for what? A goal has a thing, a sum and a date. A tool set costs ₦84,000; she wants it in 12 months: 84,000 ÷ 12 = ₦7,000 a month. Emergency money is another goal: three months of needs. Needs a month: 36,000 + 15,000 + 13,500 = ₦64,500; for three months 3 × 64,500 = ₦193,500. If she first cuts data by ₦1,500 and outings by ₦1,500, she saves ₦10,000 a month and needs 193,500 ÷ 10,000 = 19.35, so 20 months.
+
+End of the first period.
+
+Step 4: Money that grows, prices that grow. ₦100,000 stands in a savings account at 8% a year, and the interest stays there. After one year 100,000 × 1.08 = ₦108,000; after two years 108,000 × 1.08 = ₦116,640. The second year brings more because interest earns interest. But if prices rise by 10% in the first year, goods for ₦100,000 now cost ₦110,000. She has more naira and can buy less. So compare interest with the rise of prices, and buy useful tools in time. Where to save? Bank, cooperative, savings group (ajo, esusu, adashe): ask how safe it is, what it costs, how soon the money can come back.
+
+Step 5: Quick loans. An app offers ₦20,000 today; ₦26,000 must come back after 30 days. Price: 6,000 ÷ 20,000 × 100 = 30% for one month. A cooperative takes 2% a month: ₦400. Before borrowing ask: Do I need it, or want it? What do I pay back in all? From which income? Is the lender approved? Does it want to read my contacts? A loan for tools that earn may be wise; a loan for a party is paid with next month's food.
+
+Step 6: Your own plan. Students, with pocket money or an invented first salary of ₦70,000, write a budget with at least six lines and one saving goal. A partner adds it up and asks one question.
+
+Board summary:
+Personal finance: planning how we earn, spend, save, borrow and protect our money.
+Need: must be met. Want: can wait.
+Budget: plan of income and spending before the money is spent. Income = spending + savings.
+Blessing (Figure 1): ₦90,000; food 40%.
+Goal: thing, sum, date: 84,000 ÷ 12 = ₦7,000 a month.
+Emergency money: three months of needs: 3 × 64,500 = ₦193,500.
+Interest on interest: 100,000, 108,000, 116,640. Compare it with rising prices.
+Quick loan: 6,000 ÷ 20,000 × 100 = 30% in one month.
+Pay yourself first; write down every naira.
+@E 1. What is a budget?
+2. Need or want for a student: (a) exam fee (b) a third pair of trainers (c) malaria medicine?
+3. Income ₦60,000. Food 27,000, transport 9,000, rent 12,000, other 7,000. How much is left for savings, and what share of the income is it?
+4. A phone costs ₦96,000. How much must be saved each month to buy it in 8 months?
+5. ₦50,000 earns 6% a year, interest stays in the account. Find the sum after two years.
+6. A lender gives ₦15,000 and wants ₦18,000 after one month. Find the price in per cent.
+Answers:
+1. A plan of income and spending for a certain time, made before the money is spent.
+2. (a) Need (b) Want (c) Need.
+3. 60,000 - 27,000 - 9,000 - 12,000 - 7,000 = ₦5,000; 5,000 ÷ 60,000 × 100 = 8.3%.
+4. 96,000 ÷ 8 = ₦12,000.
+5. 50,000 × 1.06 = 53,000; 53,000 × 1.06 = ₦56,180.
+6. 3,000 ÷ 15,000 × 100 = 20% for one month.
+@C Take out the envelope again. Each student writes a new plan for the ₦5,000 with one line for the slipper that nobody expects.
+@A 1. Write down every naira that you spend in seven days. Mark N and W and add up both. What surprised you? You need not show the sums to anybody.
+2. A family has ₦150,000: food 66,000, rent 30,000, school 18,000, transport 15,000, light and water 9,000. The rest is saved. Find the savings and the share of each line in per cent.
+3. Ask an older person how he or she saved for something big. Write five sentences.
+4. Your friend wants a quick loan for a birthday party. Write him a short letter with one sum.
+Answers:
+2. Spent 138,000; savings ₦12,000. Food 44%, rent 20%, school 12%, transport 10%, light and water 6%, savings 8%.
+=new 3 3 80 | Overview of Entrepreneurship | Overview of Entrepreneurship | Who is an entrepreneur? Qualities, creativity, problems and new trends in Nigeria
+@O define entrepreneur, entrepreneurship and innovation.
+describe seven qualities of an entrepreneur with examples.
+use three questions to find new ideas.
+match problems of Nigerian entrepreneurs with possible answers.
+describe three new trends.
+@M Chalkboard, one empty plastic bottle, exercise books.
+@P Students know the sole proprietor, the partner and the factor enterprise.
+@I Put an empty bottle on the table. "In three minutes: how many uses, besides carrying water?" Funnel, plant pot, lamp cover, scoop, float for a net. Count the ideas of the best pair. "Then who in this room will sell one of them? An idea is free. The person who acts on it has a special name."
+@S Step 1: Words. An entrepreneur is a person who sees a need, brings together the means to meet it, and bears the risk of gain or loss. Entrepreneurship is this work. Creativity is having a new idea; innovation is turning it into something that people use. A trader who does exactly what forty others do is in business; the one who first brings cut and washed vegetables to the bus stop is an entrepreneur.
+
+Step 2: Three small stories, all invented. Kemi in Ondo sees that schools throw paper away; she makes egg trays from it. Umar in Gusau repairs solar lamps; he teaches two girls, and now three repair. Nengi in Yenagoa fails twice with a restaurant, asks her guests why, and opens a lunch delivery by boat. Students name in each story the need, the means, the risk and what was new.
+
+Step 3: Qualities. For each, the class gives a proof, not only a word. Sees needs. Takes risks that are counted, not blind. Works on when it is hard. Leads and works with others. Is honest. Plans and keeps records. Learns from mistakes. "Which of these are we born with, which can we train?" All can be trained. Each student marks from 1 to 5 how strong each is in himself or herself and keeps the paper.
+
+End of the first period.
+
+Step 4: Finding ideas. Three questions open new doors: What makes people angry or tired here? (A long queue for photocopies.) What could be joined? (Barber and phone charging.) What could be left out, made smaller, cheaper or greener? (Soap without a packet.) Groups take one everyday thing, a lunch box, a school bench or a market umbrella, and find six ideas in five minutes. Rule: first collect, then judge. Nobody says "impossible" while ideas come.
+
+Step 5: Problems in Nigeria and answers. Write problems on the left, the class finds answers for the right side, as in Figure 1. Little capital: start small, savings group, cooperative, microfinance. Weak power: solar, work in off-peak hours, sharing a generator. Bad roads and insecurity: near markets first, sharing transport, insurance. Many papers and levies: register early, keep all receipts, ask the business association. Little know-how: training, a mentor, trade fairs. Imported or copied goods: quality, service, a name people trust. Changing prices: short price lists, reserve. Which problems can one person solve, and which need the government?
+
+Step 6: Trends. Selling through phones; green business such as recycling, solar and saving water; social enterprise, which earns money in order to solve a problem of the community; working freely for clients far away; shared workshops; tools with artificial intelligence. Ask for one local example of each and one danger, for example a platform that suddenly takes higher fees.
+
+Board summary:
+Entrepreneur: sees a need, brings the means together and bears the risk.
+Creativity: new idea. Innovation: the idea in use.
+Qualities: sees needs, counted risk, endurance, leadership, honesty, planning, learning from mistakes.
+Ideas: What annoys people? What can be joined? What can be left out?
+Problems and answers (Figure 1): little capital, start small; weak power, solar; bad roads, near markets; many papers, register early; little know-how, a mentor; copies, quality; changing prices, a reserve.
+Trends: phone selling, green business, social enterprise, work for distant clients, shared workshops, AI tools.
+@E 1. Who is an entrepreneur?
+2. Distinguish creativity from innovation with one example.
+3. State five qualities of an entrepreneur.
+4. A woman borrows her whole capital for goods that she has never sold before. Is this a counted risk? Explain.
+5. Name three problems of entrepreneurs in Nigeria and one answer to each.
+6. What is a social enterprise?
+Answers:
+1. A person who sees a need, brings together the means to meet it and bears the risk of gain or loss.
+2. Creativity is the new idea (paper could become egg trays); innovation is the idea in use (trays are made and sold).
+3. Any five from the board.
+4. No; she has not tested whether the goods sell, and the whole sum is borrowed. A small trial would count the risk.
+5. For example: little capital, start small or join a cooperative; weak power, solar; little know-how, a mentor.
+6. A business that earns money in order to solve a problem of the community.
+@C Go back to the bottle. One idea is chosen by show of hands, and the class says in three sentences which need it meets, what is needed to begin and what may go wrong.
+@A 1. Interview a person who started a business. Which three qualities did you notice? Prove each with one thing he or she said or did.
+2. Walk along one street and write down three things that annoy people. Turn each into an idea for a business.
+3. "Entrepreneurs are born, not made." Write six sentences with your own opinion and two reasons.
+4. Choose one trend from the board and explain how it could help a farmer in your state.
+=new 3 4 80 | Entrepreneurial Opportunities in Commerce | Entrepreneurial Opportunities in Commerce | Where chances come from and how to choose a good one
+@O distinguish an idea from an opportunity.
+name six sources of opportunities in commerce.
+estimate the size of a small market from a survey.
+compare chances with a table of points.
+choose one chance and defend the choice.
+@M Chalkboard, exercise books, slips of paper.
+@P Students know what an entrepreneur is and can find ideas with three questions.
+@I "My uncle has a fine idea: umbrellas with lamps. He has bought two hundred. He lives in a town where it rains on forty days a year, and nobody goes out at night." Let the class laugh, then ask, "What did he have, and what did he not have?" An idea he had; an opportunity he had not.
+@S Step 1: Idea and opportunity. An idea becomes an opportunity when four things are true: people need it; they can and will pay; we are able to deliver it; and something is left over for us. Test the umbrella with all four. Test sandals from old tyres in a farming village.
+
+Step 2: Six sources in commerce. Give one example and ask for a second.
+1. A gap in the chain: tomatoes rot at the farm, while the town pays high prices.
+2. A change of law or rule: a town forbids thin plastic bags, so paper bags are wanted.
+3. New technology: old people need help with phone payments.
+4. A change of people: a new campus, a new estate.
+5. A complaint: "Nobody repairs fans here."
+6. The aids to trade: packing, delivery, storage, advertising for traders who have no time.
+
+Step 3: Ask before you buy. Ada Umeh of Nsukka thinks of ironing for students. She asks 50 of the 1,200 students in the hostels. 20 say they would pay ₦200 for a shirt, about 3 shirts a week each. Share: 20 ÷ 50 × 100 = 40%. In all hostels this might be 1,200 × 40 ÷ 100 = 480 students. But people say yes more easily than they pay, so she counts only a quarter of them: 480 ÷ 4 = 120 students. Sales a week: 120 × 3 × 200 = ₦72,000. "What makes a survey false?" Asking only friends, asking "You would like it, not so?", asking too few.
+
+End of the first period.
+
+Step 4: Choose with points. Ada has three chances. Each is given 1 to 5 points for five tests. Draw Figure 1 and let students add up.
+Ironing: need 4, customers who pay 4, my skill 5, little capital 4, few rivals 3: 4 + 4 + 5 + 4 + 3 = 20.
+Phone covers: 3 + 4 + 2 + 3 + 1 = 13.
+Lunch boxes: 5 + 4 + 3 + 2 + 3 = 17.
+The table does not decide for her, but it shows where to look: lunch boxes meet the strongest need, so could a partner with capital change the 2? Some tests are knock-outs: an unlawful or harmful business is out, whatever its points.
+
+Step 5: Your turn. Groups collect six chances near the school, one from each source, on slips. They throw out what fails the four tests of Step 1, give points to the best three, and choose one.
+
+Step 6: Defend it. Each group has two minutes: the need, the customers, the first small step with less than ₦10,000, and the greatest danger. The class acts as careful investor and asks one question.
+
+Board summary:
+Idea: a thought. Opportunity: people need it, will pay, we can deliver, something is left over.
+Sources: gap in the chain, change of law, new technology, change of people, complaints, aids to trade.
+Survey: 20 ÷ 50 × 100 = 40%; 1,200 × 40 ÷ 100 = 480; careful count 480 ÷ 4 = 120 students.
+Sales a week: 120 × 3 × 200 = ₦72,000.
+Choose with points (Figure 1): need, paying customers, skill, capital, rivals.
+Ironing 20, phone covers 13, lunch boxes 17.
+Unlawful or harmful: out.
+Begin with a small test.
+@E 1. When does an idea become an opportunity? Name the four conditions.
+2. Name four sources of opportunities and give an example of one.
+3. 12 of 40 shoppers would buy fresh juice. How many might it be among 900 shoppers?
+4. Why does a careful person count only a part of those who say yes?
+5. A chance gets the points 5, 3, 4, 2, 4. Another gets 3, 4, 4, 5, 3. Which has the higher total, and by how much?
+6. A business earns 25 points but sells medicine without a licence. What do you decide?
+Answers:
+1. People need it; they can and will pay; we can deliver it; something is left over.
+2. Any four from the board, for example a complaint: nobody repairs fans here.
+3. 12 ÷ 40 × 100 = 30%; 900 × 30 ÷ 100 = 270 shoppers.
+4. People say yes more easily than they pay.
+5. 5 + 3 + 4 + 2 + 4 = 18; 3 + 4 + 4 + 5 + 3 = 19; the second by 1 point.
+6. It is out; an unlawful and harmful business is refused whatever its points.
+@C Ask for the uncle's umbrellas once more: with which change could they become an opportunity? The class tests the best answer with the four conditions.
+@A 1. Ask ten people one fair question about a good or service that you could offer. Write the question, the answers and the share of yes in per cent.
+2. Make a points table with five tests for two chances of your own. Explain the lowest mark of the winner.
+3. A town has 2,400 families. In a survey 15 of 60 families would pay ₦500 a week for refuse collection. Count only a third of them. What are the sales of a week?
+4. Name one opportunity which the aids to trade offer in your local market.
+Answers:
+3. 15 ÷ 60 × 100 = 25%; 2,400 × 25 ÷ 100 = 600; 600 ÷ 3 = 200; 200 × 500 = ₦100,000.
+=new 3 5 80 | Entrepreneurial Finance I | Entrepreneurial Finance I | Two purses, sources of money, financial goals, a simple plan and a budget
+@O explain why business money and private money must be kept apart.
+compare six sources of finance.
+write a financial goal that can be checked.
+draw up a start-up plan whose two sides agree.
+compare a budget with what really happened.
+@M Chalkboard, two boxes or tins, play money or paper slips.
+@P Students can write a personal budget, know the kinds and sources of capital and how to choose an opportunity.
+@I Put two tins on the table, one marked "Shop", one "Home". Give a student the play money of a day's sales. Call out: "Rice for the shop! Shoes for my son! Bus to the wholesaler! Naming ceremony of a cousin!" She pays each time from a tin, and the class shouts if it is the wrong one. Then remove the label of one tin and play again. "What does she know in the evening?"
+@S Step 1: Two purses. Rekiya Audu smokes fish in Lokoja. In the morning her box holds ₦15,000. She sells for ₦22,000, buys fish for ₦10,000 and takes ₦3,000 for lunch at home. The box should hold 15,000 + 22,000 - 10,000 - 3,000 = ₦24,000. She counts ₦21,500; ₦2,500 is gone and nobody knows where. Three rules: a box or bank account for the business alone; the owner takes a fixed sum each week, written down as drawings; every paper is kept. Only so can she see whether the fish or the family eats the profit.
+
+Step 2: Sources. Each has a price.
+Own savings: no interest, no boss; soon used up.
+Family and friends: kind terms; quarrels if nothing is written.
+Savings group or cooperative: cheap, known people; small sums, wait for your turn.
+Bank or microfinance loan: larger sums; interest, security, fixed dates.
+Supplier's credit: goods now, money later; lost discount.
+Partner or investor: money and advice; a share of profit and power.
+Grant: need not be paid back; hard to get, with conditions. Nobody honest asks for a fee before giving a grant.
+
+Step 3: Goals. "I want to be rich" cannot be checked. A financial goal names what, how much and by when: "By 30 June I sell 60 packs a week and have ₦50,000 in reserve." Students repair: "I will save something", "My shop shall grow."
+
+End of the first period.
+
+Step 4: The start-up plan. What is needed: smoking oven ₦65,000, table and baskets ₦15,000, first fish ₦40,000, permit and packing ₦10,000, reserve ₦20,000. Together 65,000 + 15,000 + 40,000 + 10,000 + 20,000 = ₦150,000. Where it comes from: savings ₦90,000, cooperative loan ₦40,000, gift of her father ₦20,000. Together 90,000 + 40,000 + 20,000 = ₦150,000. Draw Figure 1. Both sides must be equal; if not, buy less or find more. Ask, "What would you cut first, and what never?" Not the reserve.
+
+Step 5: The budget of a month and the truth. Plan: sales ₦180,000; fish 99,000, charcoal 18,000, packing and transport 13,000, repayment 5,000, together ₦135,000; surplus 180,000 - 135,000 = ₦45,000. What happened: sales ₦165,000; fish 97,000, charcoal 21,000, packing and transport 13,000, repayment 5,000, together ₦136,000; surplus 165,000 - 136,000 = ₦29,000. Difference 45,000 - 29,000 = ₦16,000: ₦15,000 from lower sales, ₦1,000 from higher costs. "Where should she look first?" A budget is no prophecy; its use lies in the question it makes us ask.
+
+Step 6: Groups take the opportunity they chose in the last lesson and write a start-up plan with two equal sides of at most ₦100,000.
+
+Board summary:
+Keep business and private money apart: own box or account, fixed drawings, all papers.
+Sources: savings, family, cooperative, bank or microfinance, supplier's credit, partner, grant. Each has a price.
+A financial goal: what, how much, by when.
+Start-up plan (Figure 1): money needed = money found = ₦150,000. Never forget the reserve.
+Budget and result: planned surplus ₦45,000, real surplus ₦29,000, difference ₦16,000 (15,000 less sales, 1,000 more costs).
+No honest giver of a grant asks for a fee first.
+@E 1. Give two reasons for keeping business and private money apart.
+2. A box holds ₦8,000 in the morning. Sales ₦31,000, goods bought ₦17,500, drawings ₦2,000. What must it hold in the evening?
+3. Name one good and one bad side of (a) money from friends (b) a bank loan.
+4. Turn "I want more customers" into a goal that can be checked.
+5. A plan needs ₦240,000. Savings are ₦110,000 and a partner brings ₦85,000. What is missing?
+6. Planned: sales ₦90,000, costs ₦70,000. Real: sales ₦96,000, costs ₦81,000. Compare the surplus and explain.
+Answers:
+1. The owner can see the true profit; the business money is not eaten up; records for tax and lenders are clear. (Any two.)
+2. 8,000 + 31,000 - 17,500 - 2,000 = ₦19,500.
+3. (a) Kind terms; quarrels. (b) Larger sums; interest, security and fixed dates.
+4. For example: "By the end of May I serve 20 more customers a week than today."
+5. 240,000 - 110,000 - 85,000 = ₦45,000.
+6. Planned 20,000, real 15,000. Sales were ₦6,000 higher, but costs rose by ₦11,000, so the surplus is ₦5,000 lower.
+@C Put the label back on the tin. Each student whispers to the neighbour one payment at home or in a shop that often comes out of the wrong tin.
+@A 1. Finish the start-up plan of your group in your exercise book and explain your choice of two sources.
+2. Write three financial goals: one for a month, one for a term, one for a year.
+3. A baker plans sales of ₦210,000 and costs of ₦160,000. Sales are ₦195,000 and costs ₦158,000. Find both surpluses and split the difference into its two causes.
+4. Ask a trader how he or she keeps shop money and home money apart. Write four sentences without naming the person.
+Answers:
+3. Planned ₦50,000, real ₦37,000, difference ₦13,000: sales ₦15,000 lower, costs ₦2,000 lower; 15,000 - 2,000 = ₦13,000.
+=new 3 6 80 | Entrepreneurial Finance II | Entrepreneurial Finance II | Break-even in units, turnover and profit, cash flow and risk
+@O distinguish turnover from profit.
+calculate the break-even number of units.
+name the records that a small firm needs.
+prepare a cash flow plan and find a month of danger.
+choose an answer to a business risk.
+@M Chalkboard, exercise books, ruler.
+@P Students can find the sales a shop needs to cover its fixed expenses and can write a start-up plan and a budget.
+@I Two sisters boast. "My turnover was a million!" "Mine was three hundred thousand, and I kept ninety." Ask, "Whom do you congratulate?" Let the class find the question that must be put to the first sister. Then add, "In August the first one could not pay her rent, although her books showed a profit." How is that possible?
+@S Step 1: Turnover and profit. Turnover is the total of the sales of a period. Profit is what remains after all costs. Peace Tella makes liquid soap in Abeokuta. In a month she sells 320 bottles at ₦600: turnover 320 × 600 = ₦192,000. Soap, bottle and label cost ₦350 a bottle: 320 × 350 = ₦112,000. Rent, helper and power are ₦50,000 whether she fills one bottle or a thousand. Profit = 192,000 - 112,000 - 50,000 = ₦30,000. High turnover with small profit is much work for little.
+
+Step 2: Break-even in units. Each bottle brings 600 - 350 = ₦250 towards the fixed costs; this is its contribution. Break-even = fixed costs ÷ contribution = 50,000 ÷ 250 = 200 bottles. Bottle 201 brings the first profit. Draw Figure 1. Check with 320 bottles: 120 above the point, 120 × 250 = ₦30,000. Students try: price ₦550: 50,000 ÷ 200 = 250 bottles. Fixed costs ₦60,000 at the old price: 60,000 ÷ 250 = 240 bottles. "Which hurts more?"
+
+Step 3: Records. Four small books are enough to begin: money in and out each day; sales; who owes us and since when; whom we owe and until when. Add a list of tools and stock, and a file of all papers. They show profit, help with a loan and give the true figures for tax. Since January 2026 federal taxes are collected by the Nigeria Revenue Service; the states have their own offices. The rules for small firms can change, so ask the office for the present ones.
+
+End of the first period.
+
+Step 4: Cash flow. Profit is not cash. Peace delivers to schools which pay after two months. Cash flow is the movement of money into and out of the firm. She plans in thousand naira. July: opening 40, in 120, out 130, closing 40 + 120 - 130 = 30. August: 30 + 90 - 110 = 10. September: 10 + 60 - 95 = -25. October: -25 + 200 - 120 = 55. Draw Figure 2. The year may be good, but in September she cannot pay. Because she sees it in July, she can act: ask schools for half on delivery, buy less stock, agree on a later date with a supplier, or arrange a small loan in time. A second plan: if schools pay ₦30,000 of October's money in September, September closes at -25 + 30 = 5, and October still at 55.
+
+Step 5: Risks. List dangers with the class: fire, theft, illness, customers who do not pay, dearer materials, a rival, a lost phone with all data. Four answers. Avoid it: no sale on credit to strangers. Reduce it: lock, copies, two suppliers. Share it: insurance, partner. Carry it: a reserve for small losses. Each pair takes one danger and chooses. Then ask of every danger, "How likely? How costly?" Rare and costly: insure. Often and small: reduce.
+
+Step 6: Practise alone. A phone repairer in Damaturu has fixed costs of ₦36,000, takes ₦2,000 for a screen job and pays ₦1,100 for the part. Break-even: 36,000 ÷ 900 = 40 jobs. Profit with 65 jobs: 25 × 900 = ₦22,500.
+
+Board summary:
+Turnover: total sales of a period. Profit: turnover minus all costs.
+192,000 - 112,000 - 50,000 = ₦30,000.
+Contribution = price - variable cost = 600 - 350 = ₦250.
+Break-even = fixed costs ÷ contribution = 50,000 ÷ 250 = 200 bottles (Figure 1).
+Records: money, sales, debtors, creditors, tools and stock, papers.
+Cash flow: opening + in - out = closing. September: 10 + 60 - 95 = -25 thousand (Figure 2).
+Profit is not cash: customers may pay late.
+Risk: avoid, reduce, share, carry.
+@E 1. Distinguish turnover from profit.
+2. A cap is sold for ₦1,500 and costs ₦900 to make. Fixed costs are ₦72,000. Find the break-even number.
+3. What profit do 170 caps bring?
+4. Opening cash ₦18,000, in ₦75,000, out ₦81,000. Find the closing cash.
+5. How can a firm with a profit fail to pay its rent?
+6. Name the answer to the risk: (a) fire insurance (b) copies of the customer list (c) no credit to strangers (d) a reserve for broken cups.
+Answers:
+1. Turnover is the total of sales; profit is what remains after all costs.
+2. 72,000 ÷ (1,500 - 900) = 120 caps.
+3. 50 × 600 = ₦30,000.
+4. 18,000 + 75,000 - 81,000 = ₦12,000.
+5. Its customers have not paid yet, or its money lies in stock or tools.
+6. (a) Share (b) Reduce (c) Avoid (d) Carry.
+@C Ask for the question that should be put to the sister with the million. Then the class gives the other sister one piece of advice for a month like September.
+@A 1. A welder's fixed costs are ₦84,000 a month. A window frame sells for ₦16,000 and needs materials for ₦10,000. Find the break-even number and the profit for 20 frames.
+2. Prepare a cash flow plan in thousand naira: opening 25; January in 80, out 70; February in 45, out 85; March in 110, out 60. In which month is there danger? Suggest two answers.
+3. List five risks of a food seller and choose an answer to each.
+4. Explain in five sentences to a proud trader why a high turnover is not enough.
+Answers:
+1. 84,000 ÷ 6,000 = 14 frames; 6 × 6,000 = ₦36,000 profit.
+2. January closes at 35, February at -5, March at 45. February is the month of danger; collect debts earlier, buy later, agree on a later date of payment.
+=new 3 7 80 | Investing in the Capital Market | Investing in the Capital Market | Shares, bonds and derivatives; the duties of an investor and reading market news
+@O distinguish a share from a bond.
+calculate dividend, yield and interest.
+explain in simple words what a derivative is.
+read one line of a price list.
+state the duties of a careful investor.
+@M Chalkboard, exercise books, a price list written on the board.
+@P Students know capital, interest, partnership and the futures contract of the commodity exchange.
+@I Offer two bargains to the class, on paper only. "Lend me ₦10,000: I pay you ₦1,000 every year and give the money back after five years. Or become part owner of my bakery: in good years you share the profit, in bad years you share nothing." Count hands for both. "Both groups have just invested. One group is made of lenders, the other of owners."
+@S Step 1: The capital market. It is the market for long-term money. Companies and governments raise money there; savers put money to work there. In the primary market new shares and bonds are sold for the first time. In the secondary market, the exchange, owners sell them to one another through licensed stockbrokers. The Securities and Exchange Commission (SEC) makes the rules and licenses the dealers. This lesson explains how things work; it does not tell anybody to buy.
+
+Step 2: Share and bond. Draw Figure 1.
+A share is a part of the ownership of a company. The holder may get a dividend, may vote, and gains or loses with the price.
+A bond is a loan to a government or company. The holder gets fixed interest and the money back at the end, unless the borrower fails.
+Example: Mr Danjuma holds 500 shares of the invented Zuma Ceramics Plc, bought at ₦24: 500 × 24 = ₦12,000. Dividend ₦1.80 a share: 500 × 1.80 = ₦900. Yield 900 ÷ 12,000 × 100 = 7.5%. If the price falls to ₦19, his shares are worth 500 × 19 = ₦9,500, a loss of ₦2,500 if he sells. His sister holds a bond of ₦12,000 at 10%: ₦1,200 interest each year, no more in the best year.
+
+Step 3: Who chooses what? Safety, income, growth, and how soon the money is needed. School fees due in September do not belong in shares. Pairs advise three invented people which question each must answer first; they do not name a product.
+
+End of the first period.
+
+Step 4: Derivatives. A derivative is a contract whose value depends on (is derived from) the price of something else: maize, a share, a currency. Futures are known from the commodity exchange. A new one is the option: the right, but not the duty, to buy or sell at a fixed price. Somebody pays ₦2 for the right to buy one share at ₦30 within three months. The price is ₦36: he uses it and gains 36 - 30 - 2 = ₦4. The price is ₦25: he lets it lapse and loses only the ₦2. Firms use derivatives to protect themselves; those who only bet can lose everything very fast. It is a field for trained people.
+
+Step 5: Market news. Write three lines on the board. Name, yesterday, today: Zuma Ceramics 24.00, 25.20; Niger Mills 40.00, 38.00; Asa Hotels 8.00, 8.00. Change in per cent: 1.20 ÷ 24 × 100 = 5% up; 2 ÷ 40 × 100 = 5% down; no change. The index shows how the prices of many shares move together. Now judge news: "Mill burnt" (fact, can be checked), "My friend says it will double" (rumour), "Profit up 12%, audited" (fact, look at the report). Prices follow facts and moods.
+
+Step 6: Duties of an investor. Learn first; use only money that is not needed soon; spread it; check the licence of the dealer with the SEC; read before signing; keep all papers and passwords; vote; report cheats; pay the tax that is due. A person under 18 cannot do this alone but needs a parent or guardian. Whoever promises a high gain without risk is lying.
+
+Board summary:
+Capital market: market for long-term money. Primary: new issues. Secondary: resale on the exchange. SEC: rules and licences.
+Share: part ownership; dividend, vote, changing price.
+Bond: loan; fixed interest, money back at the end (Figure 1).
+Dividend 500 × 1.80 = ₦900; yield 900 ÷ 12,000 × 100 = 7.5%.
+Derivative: contract whose value depends on the price of something else: futures, options.
+Change in % = change ÷ old price × 100: 1.20 ÷ 24 × 100 = 5%.
+Duties: learn, spread, licensed dealer, read, keep papers, no money that is needed soon.
+High gain without risk does not exist.
+@E 1. State three differences between a share and a bond.
+2. A person holds 800 shares bought at ₦15. The dividend is ₦0.90 a share. Find the dividend and the yield.
+3. What does a bond of ₦50,000 at 12% pay each year?
+4. What is a derivative? Name two kinds.
+5. A share moves from ₦50 to ₦46. Find the change in per cent.
+6. Fact or rumour: (a) "The audited profit fell by 8%." (b) "A cousin of the driver says the shares will rise."
+7. State four duties of an investor.
+Answers:
+1. Owner or lender; changing dividend or fixed interest; vote or no vote; no date of repayment or money back at the end. (Any three.)
+2. 800 × 0.90 = ₦720; 800 × 15 = 12,000; 720 ÷ 12,000 × 100 = 6%.
+3. 50,000 × 12 ÷ 100 = ₦6,000.
+4. A contract whose value depends on the price of something else; futures and options.
+5. 4 ÷ 50 × 100 = 8% down.
+6. (a) Fact (b) Rumour.
+7. Any four from the board.
+@C Repeat the two bargains of the opening. This time each student must add one question before raising a hand. Collect the three best questions on the board.
+@A 1. Make a table: share and bond, compared under owner, income, vote, risk, end.
+2. A holder buys 300 shares at ₦32 and gets a dividend of ₦2.40 a share. Later the price is ₦30. Find the yield on the price paid and the loss if he sells, without charges.
+3. Prices, yesterday and today: P 12.50 and 13.00; Q 64 and 60.80; R 5 and 5.10. Find each change in per cent.
+4. A stranger offers "20% a week, guaranteed". Write him an answer of four sentences.
+Answers:
+2. 300 × 2.40 = 720; 300 × 32 = 9,600; 720 ÷ 9,600 × 100 = 7.5%; loss 300 × 2 = ₦600.
+3. P 0.50 ÷ 12.50 × 100 = 4% up; Q 3.20 ÷ 64 × 100 = 5% down; R 0.10 ÷ 5 × 100 = 2% up.
+@W This lesson explains shares, bonds and options; it gives no advice to invest. All companies and prices are invented. Do not collect money or let students open accounts. Never ask about the savings of families.
+=new 3 8 80 | Financial Technology | Financial Technology | Digital money tools, what they cost and how to use them safely
+@O define financial technology and name six tools.
+choose a tool for a given payment.
+compare fees and check a day's takings.
+state benefits and dangers for trader and customer.
+follow seven rules of safe use.
+@M Chalkboard, a card made of cardboard, paper phones, exercise books.
+@P Students know e-commerce, safe payment pages and the difference between saving and investing.
+@I Play the end of a sale in three ways: with notes and "Sorry, no change"; with a cardboard card; with a paper phone. Stop each scene and ask, "Who has to trust whom at this moment?" With notes the trader fears a false note; with a transfer he fears a false message. "New tools do not remove the question of trust. They move it."
+@S Step 1: Meaning. Financial technology, short fintech, is the use of computers, phones and networks to give financial services: paying, saving, lending, insuring, investing. It is offered by banks and by new firms which need a licence from the Central Bank of Nigeria (CBN) or another regulator.
+
+Step 2: Six tools. Draw Figure 1 and let students name the user of each.
+Bank app or internet banking: transfer, statement, bills.
+USSD code: short code on any phone, works without data.
+Card and POS terminal: pays in the shop; an agent with a terminal also gives and takes cash.
+Mobile wallet: money kept in an account on the phone.
+QR code: the buyer scans a square picture that holds the seller's account.
+Online payment page (gateway): takes payments for a web shop.
+There is also the eNaira, the digital naira of the Central Bank; one eNaira is one naira. Match: a village without data (USSD); a shop page (gateway); a bus conductor (QR code or wallet); a market woman who needs cash on Sunday (agent).
+
+Step 3: What does it cost? Use invented fees. A phone shop takes ₦400,000 in a week. By terminal it pays 0.5%: 400,000 × 0.5 ÷ 100 = ₦2,000. By transfer it pays ₦50 for each of 32 receipts: 32 × 50 = ₦1,600. With cash it pays ₦3,000 for two rides to the bank and fears thieves. "Which is cheapest? Which would you take?" The cheapest is not always the best: speed, proof and safety count too.
+
+End of the first period.
+
+Step 4: Close the day. The seller of a shop in Bida writes the takings of a day: cash ₦38,500, terminal ₦61,000, transfers ₦27,500, together 38,500 + 61,000 + 27,500 = ₦127,000. The bank shows for terminal and transfers only ₦80,000. 61,000 + 27,500 = ₦88,500, so 88,500 - 80,000 = ₦8,500 is missing. Compare name by name: one buyer showed a message on his phone for ₦8,500, but nothing arrived. Rule: hand over the good only when the money is in your own account, not when the customer shows a picture.
+
+Step 5: Benefits and dangers. Benefits: quick, over any distance, records, less cash to steal, services for people far from a bank, small firms can take cards. Dangers: false messages, stolen PIN, wrong account number, failed network, hidden fees, loan apps that shame borrowers, too easy spending, data sold to others, people who cannot read are left out. For each danger the class names who can reduce it: user, firm or government.
+
+Step 6: Seven rules. 1. PIN, password and one-time code to nobody. 2. Cover your hand. 3. Read name and amount before sending. 4. No strange links, no payment under pressure. 5. Lock the phone; report a lost phone or card at once. 6. Check your balance and keep the proof. 7. Use only licensed services. Practise: "Your account is blocked, read me the code." Pairs act the caller and a calm answer: end the call, ring the bank's own number.
+
+Board summary:
+Financial technology (fintech): computers, phones and networks used for financial services.
+Tools (Figure 1): bank app, USSD, card and POS, mobile wallet, QR code, payment page; also the eNaira.
+Fees: 0.5% of 400,000 = ₦2,000; 32 × 50 = ₦1,600.
+Daily check: takings in the book against money in the account: 88,500 - 80,000 = ₦8,500 missing.
+Hand over the good only when the money is in your account.
+Benefits: speed, distance, records, less cash. Dangers: fraud, failure, fees, loss of data, exclusion.
+Safe use: PIN to nobody, check name and amount, no pressure, report losses at once, licensed services only.
+@E 1. What is fintech?
+2. Which tool suits (a) a phone without data (b) a web shop (c) a buyer with a card in a pharmacy?
+3. A shop takes ₦250,000 by terminal; the fee is 0.6%. Find the fee.
+4. The book shows transfers of ₦46,000, the account ₦39,500. What is missing, and what does the trader do?
+5. State three benefits and three dangers of fintech.
+6. A customer shows you a payment message on his phone. Is this proof? Explain.
+Answers:
+1. The use of computers, phones and networks to give financial services.
+2. (a) USSD code (b) Online payment page (c) Card and POS terminal.
+3. 250,000 × 0.6 ÷ 100 = ₦1,500.
+4. ₦6,500; compare every transfer with the account, find the buyer, ask the bank, and in future wait until the money is there.
+5. Any three of each from the board.
+6. No; a message can be forged or belong to a failed payment. Only the seller's own account is proof.
+@C Play the third scene of the opening again. The class says "stop" when the seller may hand over the good, and gives the reason in one sentence.
+@A 1. Ask two traders which tools they use and what annoys them. Compare in a small table.
+2. A shop has 45 transfers at ₦40 each and terminal sales of ₦180,000 at 0.5%. Find all fees of the week.
+3. Write the seven rules as a notice for a market, in simple English or in your language.
+4. A grandmother has no phone. How can she still take part in trade? Write five sentences.
+Answers:
+2. 45 × 40 = 1,800; 180,000 × 0.5 ÷ 100 = 900; together ₦2,700.
+=new 3 9 80 | Financial Crime | Financial Crime | Kinds and effects of financial crime and a code of money ethics
+@O define financial crime and recognise seven kinds.
+show by numbers why a pyramid of payments must break down.
+describe the effects on victim, firm, country and offender.
+name the bodies to which a crime is reported.
+write a personal code of money ethics.
+@M Chalkboard, exercise books, six slips with short cases.
+@P Students know the rules for safe digital payments and the duties of an investor.
+@I Write a sum on the board: ₦65,000. "This was the harvest money of a widow. A friendly voice took it in nine minutes." Leave a moment of silence. "What did the voice probably say?" Collect the sentences: you have won, hurry, tell nobody, send the code. "He needed no knife. He needed her hope or her fear."
+@S Step 1: Meaning. A financial crime is an unlawful act by which somebody gains money or property through deceit or abuse of trust. It is no smartness and no revenge on the rich; most victims are ordinary people.
+
+Step 2: Seven kinds. One sentence each.
+Fraud: getting money by lies, for example a fee for a prize that does not exist.
+Identity theft: using another person's name, BVN or card.
+Cybercrime: crime with computers and networks, such as false bank pages.
+Embezzlement: stealing money one was trusted with, such as a treasurer the club's funds.
+Bribery: giving or taking a gift for an unfair favour.
+Money laundering: hiding the origin of money from crime.
+Tax evasion: hiding income in order not to pay the tax due.
+Give out the slips; groups name the kind. Example: "Lend me your account for one day, somebody will send money, keep 10%." This is money laundering, and the owner of the account becomes a helper of the crime.
+
+Step 3: The pyramid that must fall. A Ponzi scheme pays old members with the money of new ones and earns nothing. Suppose 10 people pay ₦10,000 each and are promised double after a month. They must get 10 × 20,000 = ₦200,000; so 20 new people are needed. These 20 need 40, then 80, 160, 320. Draw Figure 1. In the tenth round it would be 10 × 2 × 2 × 2 × 2 × 2 × 2 × 2 × 2 × 2 = 5,120 new people. "Where do they come from?" They do not. The last rounds, the greatest number, lose everything. Such schemes are forbidden by law, and so is running them for others.
+
+End of the first period.
+
+Step 4: Effects. Four corners of the board. Victim: loss, debt, shame, illness. Firm: loss of money and name, closed branches, lost jobs. Country: less trust, less tax for schools and clinics, honest Nigerians treated with suspicion abroad. Offender: police, court, prison, a ruined name, shame of the family. Money example: a cooperative of 200 members loses ₦3,600,000 through its treasurer: 3,600,000 ÷ 200 = ₦18,000 for each member.
+
+Step 5: What to do. If it happens: stop all contact; do not send more to "win it back"; tell the bank at once and ask it to block the account; keep messages, numbers and receipts; tell a trusted adult; report to the police. The Economic and Financial Crimes Commission (EFCC) deals with fraud and money laundering, the Independent Corrupt Practices Commission (ICPC) with corruption in public office. To be cheated is no shame; silence helps the thief.
+
+Step 6: A code of money ethics. The class writes lines that begin with "I": I earn before I spend. I take only what is mine. I tell the truth about prices, faults and debts. I pay back in time. I keep the money of others apart and written down. I lend my account to nobody. I give and take no bribe. I speak up. Each student copies five and signs.
+
+Board summary:
+Financial crime: gaining money or property unlawfully by deceit or abuse of trust.
+Kinds: fraud, identity theft, cybercrime, embezzlement, bribery, money laundering, tax evasion.
+Ponzi scheme: old members are paid with the money of new ones; 10, 20, 40, 80, 160, 320 ... (Figure 1). It must break down.
+Effects: victim, firm, country, offender.
+After a fraud: stop, tell the bank at once, keep proof, tell an adult, report to the police, EFCC or ICPC.
+Never lend your account.
+Code: earn, truth, pay back, keep the money of others apart, no bribe, speak up.
+@E 1. Define financial crime.
+2. Name the kind: (a) a cashier takes money from the till every week (b) a person buys with a stolen card number (c) a driver pays an officer to pass an overloaded lorry.
+3. Why must a Ponzi scheme break down?
+4. In round 1 there are 6 members. Each round needs twice as many new people. How many are needed in round 5?
+5. State two effects of financial crime on a country.
+6. A classmate asks to use your bank account for "somebody's money". What do you answer, and why?
+7. Put in order: report to the police, stop all contact, tell the bank.
+Answers:
+1. An unlawful act by which somebody gains money or property through deceit or abuse of trust.
+2. (a) Embezzlement (b) Identity theft and fraud (c) Bribery.
+3. It earns nothing; it needs ever more new members, and soon there are not enough.
+4. 6, 12, 24, 48, 96: 96 people.
+5. Any two: less trust, less tax for public services, lost jobs, a bad name abroad.
+6. No; it may be money from crime, and the owner of the account helps to launder it and can be punished.
+7. Stop all contact, tell the bank, report to the police.
+@C Return to the widow. Two students take the call again; this time the class gives her three calm sentences that end it.
+@A 1. Write five lines of your own code of money ethics and explain the hardest one.
+2. A club of 40 members loses ₦130,000 because the treasurer kept no records. How much is it for each member? Write two rules that would have prevented it.
+3. Make a warning poster for the market about one kind of fraud: how it begins, the sign, what to do.
+4. "Small bribes harm nobody." Answer in six sentences.
+Answers:
+2. 130,000 ÷ 40 = ₦3,250. For example: two people sign every payment; the book is read out every month.
+@W Some families have lost money or have a relative in trouble. Take no stories about named persons and blame no victim. Teach how to recognise and report a fraud, not how to carry one out. Offer a private talk to a student who seems worried.
+=new 3 10 80 | Ethics in Commerce | Ethics in Commerce | Standards of honest dealing, bad practices and what they cost
+@O explain six ethical standards of commerce.
+recognise seven bad practices.
+show the effect of a dishonest deal on several people.
+test a hard decision with four questions.
+write a code of conduct for a small firm.
+@M Chalkboard, exercise books, slips with four cases.
+@P Students wrote a personal code of money ethics and know the rights of a buyer from daily life.
+@I Tell a case without an ending. "Musa runs a store in Potiskum. A clerk brings a carton of baby food. The date is still good for eight days. A clinic has just asked for the whole carton, delivery in two weeks." Stop. "The sale is worth ₦48,000. Write the next sentence of the story." Read out four of them.
+@S Step 1: Ethics and law. Ethics in commerce are the standards of right and wrong by which traders deal with customers, workers, suppliers, rivals and society. The law sets the lowest line; ethics asks for more. It is lawful to stay silent when a customer buys far too much paint for one door; it is not decent.
+
+Step 2: Six standards. Give a sentence and let the class name the standard. Honesty: "This one has a scratch, look here." Fairness: "The same price for everybody in the queue." Openness: "The delivery costs ₦500 more, I tell you before you order." Responsibility: "We sent the wrong size; we pay the way back." Respect: "Please sit, madam, I explain it again." Secrecy of trust: "I cannot tell you what another customer bought."
+
+Step 3: Bad practices. Hoarding; false weights; hiding faults or dates; misleading adverts; bribery; a hidden interest; selling the data of customers; copying another firm's name. Explain the hidden interest with numbers. The buyer of a school gets two offers for 30 desks: ₦28,000 and ₦30,500 a desk. He takes the dearer one because the seller is his brother-in-law and tells nobody. Loss of the school: 30 × (30,500 - 28,000) = ₦75,000. What should he have done? Say it openly and let another person decide.
+
+End of the first period.
+
+Step 4: Who pays in the end? Draw Figure 1 and follow one dishonest deal through: a dealer mixes sand into cement bags for blocks. The buyer has a weak wall; the mason loses his name; honest dealers lose sales; the town has a danger; the dealer loses customers, his licence, perhaps his freedom. Then the good circle: honest dealing, trust, customers who return, steady income, workers who stay. Calculate: 80 regular customers spend ₦2,500 a month: 80 × 2,500 = ₦200,000. After a trick 30 leave: 50 × 2,500 = ₦125,000. The trick brought ₦40,000 once; the loss is ₦75,000 every month.
+
+Step 5: Four questions for hard decisions. 1. Is it lawful? 2. Is it true, or would I have to hide something? 3. Is it fair to all whom it touches? 4. Could I tell it to my mother and to the newspaper? One "no" is enough to stop. Groups test the slips: a gift of a goat from a supplier before a big order; a rumour about a rival's oil, told as a joke; a customer who paid ₦5,000 too much and left; a worker of 14 who wants to miss school for the shop. Then test Musa's carton.
+
+Step 6: A code. The class writes a code of conduct of seven lines for a school shop. Each line must be a deed that can be seen, such as "We mark all prices" and not "We are good".
+
+Board summary:
+Ethics in commerce: standards of right and wrong in dealing with customers, workers, suppliers, rivals and society. The law is the lowest line.
+Standards: honesty, fairness, openness, responsibility, respect, keeping secrets of customers.
+Bad practices: hoarding, false weights, hidden faults and dates, misleading adverts, bribery, hidden interest, sale of data, copied names.
+Hidden interest: 30 × 2,500 = ₦75,000 lost.
+Effects (Figure 1): buyer, honest rivals, town and the dealer himself are harmed.
+80 customers: ₦200,000; after the trick 50: ₦125,000 a month.
+Four questions: lawful? true? fair? could I tell it openly?
+@E 1. What are ethics in commerce?
+2. Why is it not enough to obey the law?
+3. Name the bad practice: (a) a trader holds back salt until the price doubles (b) a shop sells the telephone numbers of its customers (c) a buyer orders from his own secret firm.
+4. A buyer chooses 25 chairs at ₦9,600 instead of ₦8,200 because of a gift. What does his firm lose?
+5. Write the four questions for hard decisions.
+6. Give two effects of dishonest trade on the dealer himself.
+Answers:
+1. Standards of right and wrong by which traders deal with customers, workers, suppliers, rivals and society.
+2. The law sets only the lowest line; some lawful acts still harm or deceive people.
+3. (a) Hoarding (b) Sale of data (c) Hidden interest.
+4. 25 × (9,600 - 8,200) = ₦35,000.
+5. Is it lawful? Is it true? Is it fair to all? Could I tell it openly?
+6. Any two: loses customers, his name, his licence, his freedom.
+@C Finish the story of Musa and the baby food together: what does he say to the clinic, and what does he do with the carton in the eight days that are left?
+@A 1. Write the seven lines of the class code neatly and add one line of your own.
+2. Describe one honest deed of a trader that you have seen and what it did for his or her name.
+3. A shop has 120 regular customers who spend ₦1,800 a month. After false weighing 45 leave. Find the monthly sales before and after.
+4. Test this with the four questions: a seller tells a tourist a price three times as high as the usual one.
+Answers:
+3. Before 120 × 1,800 = ₦216,000; after 75 × 1,800 = ₦135,000.
+=ad s3-commerce-2-05 3 11 | Ethical Regulations in Commerce | Ethical Regulations in Commerce | Laws that protect honest trade, the areas they cover and the agencies that watch
+@O explain why ethics needs laws and agencies.
+name five areas that are covered by law, with one law or rule for each.
+match a complaint with the right agency in Nigeria.
+calculate the loss through short weight.
+write a complaint with all facts.
+@P Students know ethical standards, bad practices and the four questions for hard decisions.
+@S Step 1: From standard to law. Most traders are honest; some are not, and a buyer alone is weak: he knows less than the maker, cannot test a medicine and often cannot pay a lawyer. So the state turns the most important standards into laws, gives agencies the power to check, and courts the power to punish. Ask, "What happens to a law that nobody checks?"
+
+Step 2: Areas covered. Write five areas; the class gives a bad practice for each.
+Consumers and competition: no false claims, no secret price agreements, right to repair, exchange or refund. Federal Competition and Consumer Protection Act of 2018.
+Safety and quality: food, medicines, cables, cement must meet standards.
+Weights and measures: scales and pumps are checked and stamped.
+Work: pay, hours, safety; no child labour. Labour Act.
+Data: personal data only with a good reason and good protection. Nigeria Data Protection Act of 2023.
+Firms are also registered with the Corporate Affairs Commission and must pay their taxes. Every right has a duty beside it: read the label, compare, follow the instructions, keep the receipt, speak up.
+
+Step 3: A small theft, many times. A trader's "kilogram" of beef weighs 920 g and costs ₦6,000. The customer should pay only 6,000 × 920 ÷ 1,000 = ₦5,520 for it. Loss: ₦480. If he buys each week, in 52 weeks 52 × 480 = ₦24,960. If the trader has 100 such customers a week, he takes 100 × 480 = ₦48,000 a week from them. "Is it a small thing?" Every market can keep a control scale.
+
+End of the first period.
+
+Step 4: Who watches? Draw Figure 1. Federal Competition and Consumer Protection Commission (FCCPC): unfair trade, refused refunds, misleading offers, price agreements. National Agency for Food and Drug Administration and Control (NAFDAC): food, drinks, medicines, cosmetics; look for its registration number. Standards Organisation of Nigeria (SON): quality of cables, tyres, cement, tanks and other goods. Nigerian Communications Commission (NCC): telephone and data services. Nigerian Electricity Regulatory Commission (NERC): electricity; some states now have their own electricity regulators. Central Bank: banks. Nigeria Data Protection Commission (NDPC): misuse of personal data. Match: a cable that melts; a syrup without number; data that vanish; a shop that refuses to exchange a broken radio; a hotel that sells its list of guests.
+
+Step 5: Complain with success. Order: 1. stop using the goods and keep them with the receipt; 2. go back to the seller, politely, soon; 3. write: what, where, when, how much, what is wrong, what you want; 4. write to the maker; 5. go to the agency; 6. small claims court. Groups write the complaint of Rebecca Sule, who bought an iron for ₦18,500 on 4 March in Lokoja; on 6 March it gave a shock. One reads. Check the six facts. Warn: an appliance that shocks is unplugged at once and never repaired by a layman; a medicine that looks strange is not tasted but brought back.
+
+Board summary:
+Why laws: buyers are weaker; standards need checks and penalties.
+Areas: consumers and competition, safety and quality, weights and measures, work, data.
+Laws: Federal Competition and Consumer Protection Act (2018), Labour Act, Nigeria Data Protection Act (2023).
+Rights: safety, information, choice, to be heard, redress. Duties: read, compare, follow instructions, keep the receipt, speak up.
+Agencies (Figure 1): FCCPC (unfair trade), NAFDAC (food, medicines), SON (standards), NCC (telephone), NERC (electricity), NDPC (data).
+Short weight: 6,000 × 920 ÷ 1,000 = ₦5,520; loss ₦480.
+Complaint: keep goods and receipt, seller, letter with facts, maker, agency, court.
+@E 1. Why are ethical standards alone not enough to protect buyers?
+2. Name four areas of commerce that are covered by law.
+3. To which body do you turn with (a) a medicine without a registration number (b) an electric cable that melts (c) a shop that gives neither repair nor refund?
+4. A tin is marked 400 g but holds 370 g and costs ₦1,600. What is the missing part worth?
+5. Which six facts belong in a letter of complaint?
+6. "Buyers have only rights." Is this true? Give two examples.
+Answers:
+1. Some traders ignore them; only laws with checks and penalties can stop these.
+2. Any four: consumers and competition, safety and quality, weights and measures, work, data.
+3. (a) NAFDAC (b) SON (c) FCCPC.
+4. 30 ÷ 400 × 1,600 = ₦120.
+5. What was bought, where, when, for how much, what is wrong, what the customer wants.
+6. No; they also have duties, for example to read the instructions and to keep the receipt.

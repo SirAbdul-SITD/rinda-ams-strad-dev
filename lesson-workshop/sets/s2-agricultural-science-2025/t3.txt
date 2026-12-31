@@ -1,0 +1,143 @@
+=== adapt s1-agricultural-science-3-10 3 3
+cov: Pasture and Forage Crops
+[prev]Students know the grass and bean families, plant diseases and pollution, and that grazed land must rest.
+[intro]Write a letter on the board: "Dear owner, in July you gave me more than I could eat. In February I ate paper and a slipper. Please learn to cook for two seasons. Your goat." Let students laugh, then ask, "What does the goat mean by cooking for two seasons?"
+[pres~]<<Ten goats eat 1.5 kg of hay each a day for 120 days.
+Hay = 10 × 1.5 × 120 = 1,800 kg. Bales of 12 kg: 1,800 ÷ 12 = 150 bales.
+From fresh grass: 5,000 kg with 80% water hold 20% dry matter = 1,000 kg. Hay with 15% water has 85% dry matter: 1,000 ÷ 0.85 = about 1,176 kg.>>>Fourteen goats eat 1.4 kg of hay each a day for 150 days.
+Hay = 14 × 1.4 × 150 = 2,940 kg. Bales of 14 kg: 2,940 ÷ 14 = 210 bales.
+From fresh grass: 6,800 kg with 75% water hold 25% dry matter = 1,700 kg. Hay with 15% water has 85% dry matter: 1,700 ÷ 0.85 = 2,000 kg.
+<<10 × 1.5 × 120 = 1,800 kg = 150 bales of 12 kg>>>14 × 1.4 × 150 = 2,940 kg = 210 bales of 14 kg
+[eval]1. Define pasture and forage.
+2. Why are grass and legume sown together? Give two reasons.
+3. What is bloat, and which feed can cause it?
+4. Put the steps of silage making in order: press, wilt, cover airtight, cut, chop.
+5. How do you know good hay and good silage by look or smell?
+6. Nine sheep eat 1.2 kg of hay each a day for 100 days. How much hay is needed, and how many bales of 12 kg are this?
+7. Why is a pasture not grazed down to the ground?
+Answers:
+1. Pasture: land covered with grasses and legumes for grazing; forage: all plant material that animals eat.
+2. The legume brings protein and feeds the grass with nitrogen; the grass gives energy.
+3. A dangerous swelling of the rumen with gas; much fresh wet legume.
+4. Cut, wilt, chop, press, cover airtight.
+5. Hay: green and leafy, no mould; silage: yellow-green, pleasantly sour.
+6. 9 × 1.2 × 100 = 1,080 kg; 1,080 ÷ 12 = 90 bales.
+7. Plants need leaves to grow again, and bare soil erodes and fills with weeds.
+[conc]Students answer the goat's letter in three sentences: what will be sown in May, cut in September and fed in February.
+[assi]1. List six plants that cattle, sheep or goats like in your area and ask a keeper which one makes them sick.
+2. A keeper has 5 cows that eat 6 kg of hay each a day for 140 days. Calculate the hay and the number of 15 kg bales.
+3. 3,400 kg of fresh grass have 80% water. How much dry matter is this, and how much hay with 15% water does it give?
+4. Compare hay and silage in weather needed, work, storage and danger.
+Answers:
+2. 5 × 6 × 140 = 4,200 kg; 4,200 ÷ 15 = 280 bales.
+3. Dry matter: 20% of 3,400 = 680 kg; hay: 680 ÷ 0.85 = 800 kg.
+=== adapt s2-agricultural-science-3-01 3 8
+cov: Animal Reproduction
+[prev]Students know heat, mating, gestation and birth from last week.
+=== adapt s2-agricultural-science-3-03 3 9
+cov: Livestock Management
+top: Livestock Management
+sub: Systems, phases of life and routine work with ruminants; layers and hen-day production
+[prev]Students know breeds, digestion and reproduction of farm animals and pasture, hay and silage.
+[obj~]<<4. calculate fattening time and margin.>>>4. calculate fattening time and margin.
+5. describe the phases of layers and calculate hen-day production.
+[pres~]<<If the gain is only 0.6 kg a day, 90 ÷ 0.6 = 150 days; feed ₦225,000; margin 780,000 - 500,000 - 225,000 - 40,000 = ₦15,000. Slow growth eats the profit.
+
+Step 6: Back to the brothers. Match slips: each loss of Tunde (car, theft, inbreeding, worms, kids dying in the rain) with an action of Kunle. Wash hands after contact with animals.>>>If the gain is only 0.6 kg a day, it takes 150 days, and the margin falls to ₦15,000. Slow growth eats the profit.
+
+Step 6: Layers. Draw Figure 2 on the board. Chicks (0 to 8 weeks): warmth, chick mash. Growers (8 to 18 weeks): grower mash. Layers (about one year): layer mash with calcium, 16 hours of light, a nest for 5 hens. Keep the litter dry; collect eggs three times a day.
+Hen-day production = eggs ÷ hens alive × 100: 390 ÷ 520 × 100 = 75%. If it falls suddenly, check water, feed, heat, light, fright, then call the vet.
+Wash hands after contact with animals.
+<<Handling: calm, from the side in front, no beating; crush for cattle.>>>Handling: calm, from the side in front, no beating; crush for cattle.
+Layers: chick 0 to 8 weeks, grower 8 to 18, then layer with calcium and 16 h light.
+Hen-day production = eggs ÷ hens × 100; 390 ÷ 520 × 100 = 75%
+<< Bulls and rams are never teased; students do not enter their pens.>>> Students never enter the pens of bulls and rams.
+<<Speak and approach from the side in front, not from behind; move slowly; never stand between mother and young or between animal and wall; hold a goat under the jaw and at the rump, not by horns or ears; cattle need a crush (narrow passage) for treatment. No beating, no tail twisting.>>>Approach slowly from the side in front; never stand between mother and young or between animal and wall; hold a goat under the jaw and at the rump, not by horns or ears; cattle need a crush (narrow passage) for treatment. No beating.
+<<Semi-intensive: grazing by day, shed, water and extra feed at night; medium cost, dung is collected.
+Intensive (zero grazing): animals stay in pens, feed is cut and carried; high cost and labour, little land, quick growth, good control; suits towns and dense areas.>>>Semi-intensive: grazing by day, shed, water and extra feed at night; medium cost.
+Intensive (zero grazing): animals stay in pens, feed is cut and carried; high cost and labour, little land, quick growth, good control.
+[conc]Students give Tunde five pieces of advice that cost little, in the order of importance, and name the loss that each one prevents.
+[eval~]<<7. A flock has 75 breeding ewes, with one ram for 25 ewes. How many rams are needed?>>>7. A house has 640 hens and gives 512 eggs. Calculate the hen-day production and name three things to check if it falls.
+<<7. 75 ÷ 25 = 3 rams.>>>7. 512 ÷ 640 × 100 = 80%; for example water, feed, heat, light, fright.
+=== adapt s2-agricultural-science-3-05 3 10
+cov: Animal Nutrition
+[prev]Students know kinds of ration and the Pearson square from JSS 2 and digestion in ruminants and non-ruminants from this term.
+=== new 3 11
+cov: Entrepreneurship in Agriculture
+top: Entrepreneurship in Agriculture
+sub: Enterprises, steps to a start, a simple budget and the work of the manager
+care: No student borrows, lends or invests money because of this lesson. Plans are tried on paper or in a small school project with a teacher; loan promises by phone or internet are shown to an adult first.
+[obj]1. define entrepreneur, enterprise and farm management.
+2. name ten enterprises in agriculture and choose one that fits a place.
+3. describe seven steps from idea to a running farm business.
+4. make a budget with fixed cost, variable cost and gross margin.
+5. state qualities of a manager and answers to four risks.
+[mat]Slips with resources (land, money, skill, buyer), a sample page of a cash book, calculator if there is one, squared paper, chalk.
+[prev]Students know crops, animals, machines and feed from this year and can calculate a margin.
+[intro]Write on the board: "I have no land, no tractor and no uncle in the ministry." Ask, "Can this person begin in agriculture?" Take a vote, then tell of an invented young woman, Halima, who began with twenty nursery bags and a borrowed watering can. "What did she have that is not on the list?" Skill, an eye for a need, a first buyer.
+[pres]Step 1: Words. An entrepreneur sees a need, brings land, labour and money together, takes a risk and answers for the result. An enterprise is one line of business, for example layers. Farm management is planning, organising, leading and checking the farm so that it reaches its aim with the means it has.
+
+Step 2: Enterprises. Students name them for each group; you add what is missing.
+Growing: vegetables in the dry season, seedlings, mushrooms, certified seed.
+Animals: broilers, layers, snails, fish, rabbits, bees, goat fattening.
+Processing: garri, oil, dried fruit, feed.
+Services: ploughing, spraying by trained teams, vet shop, transport, repair, farm records.
+Which of them need no land? Which bring money within three months?
+
+Step 3: Seven steps. Draw Figure 1 on the board.
+1 See a need: talk to ten buyers first.
+2 Check yourself: skill, time, place, water.
+3 Test small.
+4 Write a plan: product, buyers, work, money, risks.
+5 Find money: savings, family, cooperative, bank; borrow only what the plan can pay back.
+6 Register and learn the rules: name, tax, food safety.
+7 Start, write down, check, improve.
+End of the first period.
+
+Step 4: The budget. Halima plans 200 broilers for 8 weeks (example prices).
+Variable costs change with the number of birds: chicks 200 × 900 = ₦180,000; feed 200 × 4 kg × ₦650 = ₦520,000; litter, vet, fuel ₦60,000. Sum ₦760,000.
+Fixed costs stay the same: rent and share of equipment ₦70,000.
+She expects 5% deaths: 200 × 0.95 = 190 birds at ₦5,200 = ₦988,000.
+Gross margin = income - variable costs = 988,000 - 760,000 = ₦228,000.
+Profit = gross margin - fixed costs = 228,000 - 70,000 = ₦158,000.
+Lowest price without loss: (760,000 + 70,000) ÷ 190 = about ₦4,368 a bird.
+What if feed becomes 20% dearer? 520,000 × 0.2 = ₦104,000 more; the profit is still 158,000 - 104,000 = ₦54,000. And if 20% of the birds also die? Then there is a loss. Groups say how she can protect herself.
+
+Step 5: The manager. Good managers plan the week, treat workers fairly, keep records of money, stock and production, look daily and decide by numbers. Farm and family purse are kept apart; she pays herself a wage.
+
+Step 6: Four risks and answers. Sickness and weather: clean houses, vaccines by the vet, insurance. Price: contract, second product, storage. Theft and fraud: receipts, no secret loans. Money tied up: start small, sell in several batches.
+
+Board summary:
+Entrepreneur: sees a need, joins land, labour and money, takes the risk.
+Enterprise: one line of business. Farm management: planning, organising, leading, checking.
+Steps: need, self-check, small test, plan, money, rules, start and improve.
+Variable costs change with the amount; fixed costs stay.
+Gross margin = income - variable costs
+988,000 - 760,000 = ₦228,000
+Profit = gross margin - fixed costs
+228,000 - 70,000 = ₦158,000
+Lowest price = all costs ÷ number sold = 830,000 ÷ 190 = about ₦4,368
+Manager: plan, records, fairness, daily look.
+Risks: disease, price, theft, debt. Answers: vet, insurance, contracts, receipts, small start.
+[eval]1. Define entrepreneur and farm management.
+2. Name two enterprises each for growing, animals, processing and services.
+3. Put in order: write a plan, talk to buyers, borrow money, test small.
+4. Sort into fixed and variable: rent, feed, chicks, insurance of the house.
+5. A plot of okra brings ₦240,000. Variable costs are ₦135,000, fixed costs ₦40,000. Find gross margin and profit.
+6. 480 broilers are sold; all costs are ₦2,160,000. What is the lowest price without loss?
+7. Why are farm money and family money kept apart?
+Answers:
+1. A person who sees a need, joins land, labour and money and takes the risk; planning, organising, leading and checking the farm.
+2. For example vegetables, seedlings; layers, fish; garri, oil; repair, transport.
+3. Talk to buyers, test small, write a plan, borrow money.
+4. Fixed: rent, insurance of the house; variable: feed, chicks.
+5. 240,000 - 135,000 = ₦105,000; 105,000 - 40,000 = ₦65,000.
+6. 2,160,000 ÷ 480 = ₦4,500.
+7. Only then can the farmer see whether the farm earns or loses.
+[conc]Vote again on the person without land, tractor and uncle. Each student writes the smallest step he or she could take this month and the first three buyers to speak to. Close the year with the best answer of the class.
+[assi]1. Interview an owner of a small farm business: how it began, greatest mistake, best decision.
+2. Write a plan of one page: need, product, buyers, work, budget, two risks with answers.
+3. A snail farm sells 600 snails at ₦700. Variable costs are ₦210,000, fixed costs ₦90,000. Find gross margin, profit and the lowest price for one snail.
+4. "A loan is a friend and an enemy." Explain with one example for each side.
+Answers:
+3. Income 600 × 700 = ₦420,000; gross margin ₦210,000; profit ₦120,000; (210,000 + 90,000) ÷ 600 = ₦500.

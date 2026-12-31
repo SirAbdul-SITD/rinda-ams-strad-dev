@@ -1,0 +1,326 @@
+@@@ 3-01 40 new Conventional and Improvised First Aid Items | What is in the box, and what we can use when there is no box | Conventional and Improvised First Aid Items
+#O
+tell conventional from improvised first aid items.
+name ten items of the box and their use.
+make a splint, a sling and a stretcher from things at hand.
+reject five things that never belong on a wound.
+calculate the cost of a simple box.
+#M
+The school's first aid box or a carton with some items; headscarves, newspapers, cardboard, clean cotton cloth, two strong poles, two shirts with buttons or a wrapper, nylon bags.
+#K
+Students know the principles of first response and can take off gloves safely.
+#I
+Put two tables in front of the class. On one lies the first aid box. On the other lie a headscarf, a newspaper, a clean handkerchief, an umbrella and a nylon bag. "An accident on a farm path, 5 km from the next house. Which table is nearer to you?" The second one. "Then let us learn to see it as a box."
+#P
+Step 1: Two words. Conventional first aid items are made for first aid, such as a sterile bandage from the chemist. Improvised items are ordinary things that we use in their place in an emergency, such as a headscarf as a sling. Improvised does not mean dirty or careless. Three tests: Is it clean? Is it strong enough? Does it do no harm?
+
+Step 2: The box. Unpack item by item; students say the use.
+Gloves: protect both. Sterile gauze: covers wounds. Plasters: small cuts. Roller bandage: holds gauze, supports a joint. Triangular bandage: sling. Tape and safety pins: fasten. Scissors: cut cloth. Tweezers: thorns. Soap and clean water: wash. Face shield: for rescue breaths by trained people. Note book, pencil, list of numbers. The box is clean, dry and known to all; a named person checks it every term, replaces what is used and looks at the dates. Medicines stay with the nurse.
+
+Step 3: In place of it. Draw Figure 1 on the board. The class covers the right column and guesses. Then turn it round: "I hold an umbrella. What can it be?" A splint for a leg. "A piece of cardboard?" A splint for an arm. "A wrapper?" Bandage, sling, blanket, stretcher.
+
+Step 4: Make it. Groups change every four minutes.
+Splint: roll a thick newspaper round the forearm so that it reaches past wrist and elbow, tie with soft strips, not over the painful place. Fingers stay free, warm and with feeling.
+Sling: fold a headscarf to a triangle and tie it beside the neck; the hand is a little higher than the elbow.
+Stretcher: push two strong poles through two buttoned shirts or roll them into a wrapper. Test it with a bag of 20 kg and low above the ground; no student is carried.
+Take care: a person with a possible neck or back injury is not moved with such a stretcher, except out of danger.
+
+Step 5: Never on a wound. Read out: palm oil, toothpaste, ash, petrol, cow dung, dry gunpowder, raw egg, cotton wool. Students cross their arms at each one. Germs, dirt and heat stay in the wound, and threads of cotton wool stick to it. Clean water, a clean cloth and pressure are better. A rope or wire is never tied round an arm or leg to stop bleeding in school first aid.
+#B
+Conventional items: made for first aid (sterile gauze, plaster, roller bandage)
+Improvised items: ordinary things used in their place in an emergency
+Three tests: clean? strong enough? no harm?
+Box: gloves, gauze, plasters, roller bandage, triangular bandage, tape, safety pins, scissors, tweezers, soap, face shield, list of numbers. Check it every term.
+Improvised (Figure 1): newspaper or umbrella, splint; headscarf, sling; clean handkerchief, gauze; nylon bag, glove; poles and shirts, stretcher
+Splint: past the joints on both sides, tied beside the painful place, fingers free
+Never on a wound: palm oil, toothpaste, ash, petrol, dung, egg, loose cotton wool
+#E
+What is an improvised first aid item?
+Give the use of (a) sterile gauze (b) tweezers (c) a triangular bandage.
+What can take the place of (a) a glove (b) a splint (c) a sling?
+Which three tests must an improvised item pass?
+Name four things that must not be put on a wound.
+A school buys 6 bandages at ₦450 each, 2 packets of gauze at ₦1,200 each and soap for ₦700. What is the total?
+#A
+An ordinary thing that is used in place of a first aid item in an emergency.
+(a) covers a wound (b) take out thorns (c) arm sling.
+(a) a clean nylon bag (b) rolled newspaper, cardboard or umbrella (c) a headscarf.
+Is it clean? Is it strong enough? Does it do no harm?
+Any four: palm oil, toothpaste, ash, petrol, dung, egg, cotton wool.
+6 × 450 = 2,700; 2 × 1,200 = 2,400; 2,700 + 2,400 + 700 = ₦5,800.
+#C
+Hold up one thing after the other from the second table. The class calls out a use and one of the three tests. Put everything back into the box and let two students sign the list.
+#H
+Look round one room at home and list six things that could help in an emergency, with their use.
+Make a small first aid bag with your family from things that you already have. List them.
+Prices: gloves ₦800, plasters ₦350, scissors ₦1,150, tape ₦600. How much change is left from ₦3,000?
+Explain why toothpaste on a burn does harm.
+#HA
+3. 800 + 350 + 1,150 + 600 = 2,900; 3,000 - 2,900 = ₦100.
+4. It keeps the heat in, sticks to the wound, brings germs and hides the wound from the health worker.
+
+@@@ 3-02 40 new Life-threatening Signs | How to see that a life is in danger | Life-threatening Signs
+#CARE
+Read this first: Students who feel weak at such talk may put the head on the desk or sit outside with a friend. Counting pulse and breath needs consent. If a real sign shows in class, stop the lesson and send for help at once.
+#O
+explain what a life-threatening sign is.
+count breaths and pulse and compare them with the usual values.
+name eight signs that need help at once.
+sort cases into red, yellow and green.
+report signs clearly in an emergency call.
+#M
+A watch with seconds, red, yellow and green cards or chalk, slips with cases, chalkboard.
+#K
+Students know the four first steps, heavy bleeding and shock, and the letters FAST for a stroke.
+#I
+"The body cannot write a letter, but it sends signs. A mother knows from one look that her baby is ill." Ask, "What did your mother see when you were last really ill?" Collect: eyes, skin, breathing, voice. "Some signs say, rest today. Others say, minutes count. Can you tell them apart?"
+#P
+Step 1: Meaning. A life-threatening sign shows that brain, breathing or blood flow is failing and that the person can die within minutes or hours without help. We do not need the name of the illness. We need to see the sign and act.
+
+Step 2: What is usual? In pairs count the breaths of 30 seconds and double them, then the pulse at the wrist for 30 seconds and double it. At rest a teenager or adult has about 12 to 20 breaths and 60 to 100 beats in a minute. Example: 8 breaths in 30 seconds are 8 × 2 = 16. Small children breathe faster. After running all numbers are high; that is healthy. A person at rest who takes 30 breaths a minute, or only 8, needs help.
+
+Step 3: Eight red signs. Draw Figure 1 on the board: we ask in the same order every time.
+1. Does not wake or answer, or is suddenly confused.
+2. Does not breathe, or only gasps.
+3. Breathes with great effort, cannot speak a sentence, or lips and tongue look blue or grey.
+4. Blood spurts, or soaks a cloth quickly.
+5. Cold, wet, pale skin with a fast weak pulse: shock.
+6. A fit that lasts longer than 5 minutes, or a second fit without waking between.
+7. Pressing chest pain, or a face, arm or speech that suddenly fails.
+8. Very high fever with a stiff neck, or repeated vomiting after a knock on the head.
+On dark skin look at lips, gums, palms and the inside of the lower eyelid.
+
+Step 4: Three colours. Red: call 112 now, begin first aid, stay. Yellow: to a clinic today, for example a swollen painful wrist, or fever since yesterday. Green: care at home or in school, for example a small scratch. Read slips: a boy with asthma cannot finish a sentence (red); a girl has a blister on the heel (green); a man is hard to wake after a fall on the head (red); a child has had ear pain since yesterday (yellow); a woman sweats and presses her hand on her chest (red); a student has a grain of dust in the eye that comes out with water (green). If you waver between two colours, take the more serious one.
+
+Step 5: In a fit. Because many people do harm here: move hard things away, put something soft under the head, look at the watch. Do not hold the person down and put nothing, no spoon and no finger, into the mouth. When the shaking stops, roll the person on the side. A fit is an illness of the brain, not a curse, and touching the person does not infect you.
+#B
+Life-threatening sign: shows that brain, breathing or blood flow is failing; the person can die without quick help
+At rest: 12 to 20 breaths, pulse 60 to 100 in a minute (teenagers and adults)
+Red signs:
+1. does not wake, confused
+2. does not breathe, gasps
+3. great effort to breathe, blue or grey lips
+4. heavy bleeding
+5. shock: cold, wet, pale
+6. fit longer than 5 minutes
+7. chest pain; face, arm or speech fails
+8. fever with stiff neck; vomiting after a knock on the head
+Red: 112 now. Yellow: clinic today. Green: care at home
+In doubt take the more serious colour.
+Fit: protect the head, look at the watch, nothing into the mouth
+Drawing: Figure 1
+#E
+What is a life-threatening sign?
+Efosa takes 11 breaths in 30 seconds at rest. How many is that in a minute? Is it usual?
+Name four red signs.
+Red, yellow or green: (a) a baby with a fit for 6 minutes (b) a swollen finger after a ball game (c) a scratched knee?
+What must not be done during a fit?
+Where do you look for a grey or blue colour on dark skin?
+#A
+A sign that brain, breathing or blood flow is failing, so that the person can die without quick help.
+11 × 2 = 22, a little more than the usual 12 to 20; count again after some minutes of rest.
+Any four from the board.
+(a) red (b) yellow (c) green.
+Holding the person down and putting anything into the mouth.
+At lips, gums, palms and the inside of the lower eyelid.
+#C
+Call out ten signs in quick order. Students hold up red, yellow or green. Where the colours differ, one student gives the reason.
+#H
+Make a card with the eight red signs and hang it beside the phone or the door at home.
+Count the breaths and the pulse of two relatives at rest, if they agree. Compare them with the usual values.
+A pulse of 37 beats is counted in 30 seconds. How many is that in a minute? Is it usual?
+Write the emergency call for a neighbour who is hard to wake and breathes with gasps.
+#HA
+3. 37 × 2 = 74 beats a minute; it is usual.
+4. The call says who and where, that the neighbour is hard to wake and only gasps, since when, and that one person is ill.
+
+@@@ 3-06 80 new First Aid | First response stations: we practise and test ourselves | First Aid;Life-threatening Signs
+#CARE
+Read this first: Nobody presses on the chest of a student, only on the cushion. Nobody is lifted. Watch the bandages: fingers must stay warm. Students who do not want to be touched are observers. Have the real first aid box beside you.
+#O
+carry out the right steps in five cases.
+judge a partner by a list and give kind advice.
+decide what must be done first when several things are wrong.
+work out the marks of a team in percent.
+name one skill that he or she must still practise.
+#M
+Mats or wrappers, a firm cushion, headscarves, clean cloths, newspapers, a chair, bandages, cool water in a bottle, red chalk, watches, five station cards.
+#K
+Students know the red signs and can treat wounds, burns, sprains, broken bones and choking.
+#I
+Hide one card under a student's chair before the lesson. "Under one chair lies a card. Whoever finds it reads it aloud." The card says: "Your friend beside you has just cut the hand deeply. You have ten seconds." All others count aloud to ten. Then ask, "What did you do first? Knowledge that sleeps in the notebook is too slow. Today we wake it up."
+#P
+Step 1: Repeat the frame. The class says the four steps: danger, response, call, airway and breathing. Then the order of the worst: breathing, heavy bleeding, burns and bones, small things. One student makes a call to 112 with a shoe, in 30 seconds.
+
+Step 2: How it works. Draw Figure 1 on the board. Five groups, five stations, 8 minutes at each: 1 minute to read, 4 to act, 3 to judge. 5 × 8 = 40 minutes. In each group there are a helper, an injured person, a caller and observers; at the next station they change. The observers give 0 to 4 marks, one for each point on the card. The best result is 5 × 4 = 20 marks.
+
+Step 3: Stations 1 and 2, after the teacher has shown each quickly.
+Station 1, deep cut on the forearm. Points: gloves or bag; presses hard at once; second cloth on top; calls and asks the person to lie down.
+Station 2, a person who does not wake but breathes. Points: speaks and taps; opens the airway and looks for 10 seconds; calls; recovery position.
+End of the first period.
+
+Step 4: Stations 3 to 5.
+Station 3, hot water on the hand. Points: cools with running water, says "20 minutes"; takes off ring or watch; covers with clean cloth or plastic film without sticking it; uses no oil or toothpaste.
+Station 4, fall on the arm, the forearm is crooked. Points: does not pull; supports it as it lies; newspaper splint past both joints; sling, and looks at the fingers.
+Station 5, a person who does not breathe; the cushion takes his or her place. Points: calls first; hands on the middle of the chest; arms straight; keeps the rhythm of 100 to 120 a minute for 30 seconds on the cushion.
+
+Step 5: Two things at once. All sit down. Read a mixed case: On the way home a motorcycle has touched two children. Zara cries and holds her crooked arm. Ikenna is quiet, grey round the lips and does not answer. A bus is coming. Students write their first five acts alone and compare: stop the traffic from a safe place, look after Ikenna, call, check his breathing, tell somebody to stay with Zara and keep the arm still.
+
+Step 6: Judge. Add the marks. Example: the Kingfisher team has 3, 4, 2, 4 and 3. Sum: 16. 16/20 × 100 = 80%. Each group says what was best and what was weakest. Everybody writes one skill to repeat this week. Check the box, wash the cloths and the hands.
+#B
+Four steps: danger, response, call, airway and breathing
+The worst first: breathing, heavy bleeding, burns and bones, small things
+Stations (Figure 1):
+1. deep cut: gloves, press, second cloth, lie down and call
+2. does not wake but breathes: airway, call, recovery position
+3. burn: cool with running water for 20 minutes, ring off, clean cover, no oil
+4. broken arm: do not pull, support, splint past both joints, sling
+5. not breathing: call, middle of the chest, straight arms, 100 to 120 a minute
+Marks: 3 + 4 + 2 + 4 + 3 = 16; 16/20 × 100 = 80%
+A skill stays only if we repeat it.
+#E
+Name the four first steps in order.
+How long is a burn cooled, and with what?
+How far must a splint reach?
+A person does not wake but breathes. In which position do you put him or her?
+Which is treated first: a broken finger or a heavy bleeding?
+A team gets 4, 3, 3, 2 and 3 marks of 20. What percentage is that?
+#A
+Danger, response, call for help, airway and breathing.
+20 minutes with cool running water.
+Past the joints above and below the injured place.
+In the recovery position, on the side.
+The heavy bleeding.
+4 + 3 + 3 + 2 + 3 = 15; 15/20 × 100 = 75%.
+#C
+Repeat the opening game with a new card and a new student. The class counts to ten again and says what was better this time. Remind them that a course with a trained instructor makes real first aiders.
+#H
+Show one of the five skills to your family, but the compressions only on a cushion. Write what was hard to explain.
+Write your own station card with a case and four points.
+Compressions go at 105 a minute. How many is that in 3 minutes?
+List three illnesses or injuries that you can now help with, and one that you are not yet sure about.
+#HA
+3. 105 × 3 = 315 compressions.
+
+@@@ 3-07 40 new Disaster at Home, School and Community | Gas, collapse, tanker spill and epidemic: before, during, after | Disaster at Home, School and Community
+#CARE
+Read this first: Students may have lost relatives in such events. Allow anyone to go out with a friend. Use the plan of an invented house, never light a flame, and let nobody smell gas on purpose.
+#O
+sort disasters by the place where they happen and by cause.
+act rightly when cooking gas leaks.
+name warning signs of a weak building.
+explain why nobody may collect spilled fuel.
+plan two ways out of a house and an emergency bag.
+#M
+Chalkboard, paper, ruler, a small bottle of perfume or an orange peel, slips for the groups.
+#K
+From JSS 1 students know hazard and risk, the four steps of risk management and the evacuation drill.
+#I
+Open the perfume bottle in a corner, or peel an orange. Students raise a hand when they smell it. The hands go up row by row. "Gas from a cooking cylinder spreads just as quietly. It has a strong smell added on purpose. Why?" So that our nose can warn us. "What must your hand not do in this moment?" It must not touch the light switch.
+#P
+Step 1: Sort. Natural causes: storm, flood, erosion, heavy rain. Human causes: fire, gas explosion, collapsed building, tanker accident, stampede. Some have both: a flood is worse where refuse blocks the gutter. An epidemic is an illness that attacks many people of an area in a short time. Write three columns: home, school, community, and let students place the examples. Some stand in all three.
+
+Step 2: At home: gas. The cylinder stands upright outside or in an airy place, away from flame and sun. Test the hose with soapy water: bubbles show a leak. If you smell gas: no light, no switch, no phone in the room, no match. Close the valve if you can reach it at once, open doors and windows, everybody out, then call from outside. Fire in a pan of oil: turn off the heat and cover the pan with a lid; never use water.
+Draw Figure 1 on the board. Every home needs two ways out, a free path to the door, keys that hang beside it, and one meeting point.
+
+Step 3: At school: the building. Warning signs: new cracks that grow, doors that suddenly stick, a floor that bends, falling plaster, strange sounds. Do not wait for an engineer: all go out at once and stay away from the walls, at a distance greater than the height of the building. For a school 9 m high that is more than 9 m, better twice as much: 18 m. Nobody goes back for books. If somebody is buried: call, be silent, listen; trained people dig.
+
+Step 4: In the community. Tanker: spilled petrol sends out vapour that a spark far away can light. People who came with buckets have been killed in many places. So leave at once against the wind, warn others, use no phone near it and no engine. Epidemic: believe health workers and not rumours, wash hands, keep distance from the sick person's body fluids, report many cases of the same illness, let the vaccination team in.
+
+Step 5: The family plan. Groups list the emergency bag: water, dry food, torch, radio, copies of papers in a nylon bag, regular medicines, first aid items, a cloth, phone numbers on paper. Water: 3 litres for each person a day. For 5 persons and 3 days: 3 × 5 × 3 = 45 litres. After a disaster: count everybody, stay out of damaged houses, boil water, comfort children, and share what you have.
+#B
+Home: gas, fire. School: collapse, fire, stampede. Community: flood, tanker accident, epidemic
+Gas smell: no switch, no flame, no phone inside; close the valve, open windows, out, call from outside
+Fire in a pan of oil: heat off, lid on, no water
+Two ways out and one meeting point (Figure 1)
+Weak building: growing cracks, doors that stick, bending floor, sounds. Out at once, twice its height away
+Tanker: leave against the wind, collect no fuel
+Epidemic: many ill people in an area in a short time; trust health workers, wash hands, report
+Emergency bag: water, food, torch, radio, papers, medicines, numbers
+Water: 3 × 5 × 3 = 45 litres
+After: count, stay out of damaged houses, boil water
+#E
+Name one disaster each for home, school and community.
+You smell gas in the kitchen at night. State three things you do and one you must not do.
+How do you put out a small fire in a pan of oil?
+Name three warning signs of a weak building.
+Why must nobody collect petrol from a crashed tanker?
+How much water does a family of 7 need for 2 days, at 3 litres each a day?
+#A
+For example: home, gas explosion; school, collapsed building; community, flood.
+Close the valve, open windows and doors, go out and call from outside; do not touch a switch or light a flame.
+Turn off the heat and cover the pan with a lid; no water.
+Any three: growing cracks, sticking doors, bending floor, falling plaster, strange sounds.
+Its vapour can catch fire from a spark that is far away, and people are burnt in seconds.
+3 × 7 × 2 = 42 litres.
+#C
+Say a place and an event, for example "kitchen, gas". The first row says what comes first, the second what comes next, the third what is forbidden. Ask, "Who will speak with the family about the two ways out tonight?"
+#H
+Draw your home from above with two ways out and the meeting point. Agree on it with your family.
+Check with an adult: cylinder, hose, cables, keys. Write what was changed.
+A family of 4 stores 36 litres of water. For how many days is it enough, at 3 litres each a day?
+Write a warning of five sentences to people who run to a tanker with buckets.
+#HA
+3. 4 × 3 = 12 litres a day; 36 ÷ 12 = 3 days.
+
+@@@ 3-11 40 new Nigerian Sports Heroes | Four who stood up again | Nigerian Sports Heroes
+#O
+explain what makes a sports hero.
+tell the lives of three Nigerian sports heroes in short.
+read a time line of Nigerian sport.
+name five values that heroes teach.
+present a local hero in one minute.
+#M
+Chalkboard, a stone or bag of a known weight, a tape or string, four slips with the lives for the groups.
+#K
+Students know table tennis, athletics and football, and fair play and the dangers of drugs in sport.
+#I
+Ask a volunteer to lift a full school bag once. "How heavy is it? Perhaps 5 kg. In 2016 a woman from Nigeria lay on a bench, let a bar come down to her chest and pushed up 140 kg. She was an athlete with a disability of the legs. How many of these bags is that?" 140 ÷ 5 = 28 bags. "Today we meet her, and three others."
+#P
+Step 1: Who is a hero? A sports star wins. A sports hero wins or loses in a way that makes others better. Collect qualities with the class and write five: hard work, courage, fairness, teamwork, service. "Which of these needs a medal?" None.
+
+Step 2: Four lives. Each group reads one slip and tells it in its own words.
+Teslim Balogun, called "Thunder" because of his hard shot, was a famous striker in the years around independence. He played in England as one of the first Nigerians. Later he became one of the first Africans with a full training as a professional coach, and he helped to prepare the team for the Olympic Games of 1968. He died in 1972. Value: service, he gave his knowledge back.
+Sunday Bada was a runner over 400 m. In 1997 he became world indoor champion. In 2000 he ran in the 4 × 400 m relay of Nigeria that came second at the Olympic Games in Sydney. Years later the team in front lost the medal because of doping, and the gold went to Nigeria. He died in 2011. Value: fairness and teamwork.
+Ndidi Nwosu had a disability of the legs. She began powerlifting in 2004, trained for many years and won gold at the Paralympic Games of 2016 with 140 kg. She died in 2020. Value: courage.
+Stephen Keshi was the captain of the football team that won the Africa Cup of Nations in 1994, though he was not on the field in the final. He trained as a coach and won the same cup with Nigeria in 2013. He died in 2016. Value: hard work.
+
+Step 3: Time line. Draw Figure 1 on the board. It also shows a great year: in 1996 Nigeria won two gold medals at the Olympic Games, in men's football and in the women's long jump. Ask, "How many years lie between the first and the last date of the drawing?" 2016 - 1968 = 48 years.
+
+Step 4: What do they teach us? Pairs finish three sentences: "When Ndidi Nwosu was told that she could not, she ..." "The relay team of Sydney shows that cheating ..." "Teslim Balogun could have kept his knowledge, but he ..." Work out: a relay of 4 × 400 m is 1,600 m. No runner alone wins it. Then ask about fame: heroes are human beings with mistakes. We copy the good habit and not every habit.
+
+Step 5: Heroes near us. A hero need not be in the newspaper: a coach who trains children without pay, a goalkeeper with one hand, a mother who runs for health. Each student prepares one minute: name, sport, difficulty, what he or she did, what I learn. Ask the person for permission before telling the story. Three students speak today.
+#B
+Sports hero: wins or loses in a way that makes others better
+Values: hard work, courage, fairness, teamwork, service
+Teslim Balogun: footballer and trained coach, helped the Olympic team of 1968
+Sunday Bada: 400 m, world indoor champion 1997, relay in Sydney 2000, gold given later
+Ndidi Nwosu: powerlifting, Paralympic gold 2016 with 140 kg
+Stephen Keshi: football, Africa Cup 1994 as captain, 2013 as coach
+1996: Olympic gold in men's football and women's long jump
+Relay: 4 × 400 m = 1,600 m; nobody wins alone.
+We copy the good habit, not every habit.
+Drawing: time line (Figure 1)
+#E
+What is the difference between a sports star and a sports hero?
+In which sport did Ndidi Nwosu win gold, and at which games?
+Why was the relay gold of Sydney given to Nigeria years later?
+How did Teslim Balogun serve others after his time as a player?
+Name three values that heroes teach.
+How many years lie between the Olympic Games of 1968 and those of 1996?
+#A
+A star wins; a hero wins or loses in a way that makes others better.
+In powerlifting, at the Paralympic Games of 2016.
+The team in front lost its medal because of doping.
+He was trained as a professional coach and taught others.
+Any three: hard work, courage, fairness, teamwork, service.
+1996 - 1968 = 28 years.
+#C
+Lift the school bag again. "Whose 140 kg are you working on?" Each student writes one difficulty of his or her own and one value that can help. As this is the last lesson of the year, thank the class for one act of fairness that you have seen.
+#H
+Ask an older person about a sports hero of your town or state. Write name, sport and what you admire.
+Write the story of one of the four heroes in eight sentences with your own words.
+A lifter begins with 90 kg and adds 2.5 kg each month. How much does he or she lift after 12 months?
+Design a medal for a person who has never won, but has helped others to win.
+#HA
+3. 90 + 12 × 2.5 = 120 kg.

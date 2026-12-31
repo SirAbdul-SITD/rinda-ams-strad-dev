@@ -1,0 +1,235 @@
+=== adapt s2-agricultural-science-1-03 2 1
+cov: Irrigation System
+[prev]Students know methods of irrigation from JSS 2 and field capacity, wilting point and available water from the soil lessons of this year.
+=== adapt s1-agricultural-science-2-10 2 3
+cov: Sources of Farm Power
+care: Only students who are fit lift the bucket, and they stop at any pain. Nobody touches wires, panels, batteries or running engines. Animals are never beaten in a demonstration.
+[prev]Students know irrigation and drainage and the need to lift water, and from Basic Science that power is work done in one second.
+[intro]Write a riddle on the board: "One eats yam, one eats grass, one drinks diesel, one eats nothing at all. All four can water the same field." Students name person, ox, engine and solar panel. Then two fit students lift a bucket of 10 litres from floor to table ten times, one slowly, one fast. "Same work. Who shows more power?"
+[pres~]<<A farmer lifts 20 litres of water, mass 20 kg, from a well of 9 m. Weight = 20 × 10 = 200 N. Work = 200 × 9 = 1,800 J. It takes 30 seconds: power = 1,800 ÷ 30 = 60 W.
+A pump has to lift 6,000 litres to the same height: work = 60,000 × 9 = 540,000 J. With 300 W it needs 540,000 ÷ 300 = 1,800 seconds = 30 minutes. A person with 60 W would need 540,000 ÷ 60 = 9,000 seconds = 2.5 hours without a rest.>>>A farmer lifts 25 litres of water, mass 25 kg, from a well of 12 m. Weight = 25 × 10 = 250 N. Work = 250 × 12 = 3,000 J. It takes 50 seconds: power = 3,000 ÷ 50 = 60 W.
+A pump has to lift 9,000 litres to the same height: work = 90,000 × 12 = 1,080,000 J. With 400 W it needs 1,080,000 ÷ 400 = 2,700 seconds = 45 minutes. A person with 60 W would need 1,080,000 ÷ 60 = 18,000 seconds = 5 hours without a rest.
+<<cannot work where tsetse flies bring sleeping sickness.>>>cannot work where tsetse flies bring disease.
+<<For 2 hectares at 0.4: 2 ÷ 0.4 = 5 days.>>>For 3 hectares at 0.3: 3 ÷ 0.3 = 10 days.
+<<0.5 hectare of vegetables beside a stream; 4 hectares of groundnut in Jigawa; 100 hectares of rice; a poultry farm with much dung.>>>1 hectare of onions with a well of 15 m; 5 hectares of millet in Yobe; a rice mill in a town; 300 pigs and a dark kitchen.
+<<200 N × 9 m = 1,800 J; 1,800 ÷ 30 = 60 W>>>250 N × 12 m = 3,000 J; 3,000 ÷ 50 = 60 W
+[eval]1. What is farm power?
+2. Name three sources that cost no fuel and one weakness of each.
+3. Give two reasons why a farmer with 2 hectares may keep oxen and not buy a tractor.
+4. A woman lifts 18 kg of water through 10 m in 45 seconds. Calculate work and power (g = 10).
+5. Put in the right order: raised tank, panel, field, pump, controller.
+6. Two pairs of oxen plough 0.35 hectare a day each. How long do they need for 4.2 hectares?
+7. Why is biogas useful on a farm with many animals?
+Answers:
+1. Energy used at a certain rate to do farm work.
+2. Sun: only by day; wind: not steady; water: only at rivers with a fall.
+3. For example cheap to keep, no fuel, manure; the field is too small to pay for a tractor.
+4. Work = 180 × 10 = 1,800 J; power = 1,800 ÷ 45 = 40 W.
+5. Panel, controller, pump, raised tank, field.
+6. 2 × 0.35 = 0.7 hectare a day; 4.2 ÷ 0.7 = 6 days.
+7. Dung gives gas for cooking, light or engines, and the rest is manure.
+[conc]Go back to the bucket. Students calculate the power of the fast student: 100 N lifted 0.75 m ten times in 15 seconds is 100 × 0.75 × 10 ÷ 15 = 50 W. Then they solve the riddle again with numbers for all four.
+[assi]1. Ask three people what drives the grinding machine, the pump and the plough they use, and what a day costs.
+2. A pump lifts 12,000 litres of water through 8 m. Calculate the work, and the time with a pump of 800 W (g = 10).
+3. Make a table for a farm of 6 hectares: job, best source of power, reason. Write six jobs.
+4. A panel costs much at first, a petrol pump little. Explain with four sentences why the panel can still be cheaper after some years.
+Answers:
+2. Work = 120,000 × 8 = 960,000 J; time = 960,000 ÷ 800 = 1,200 seconds = 20 minutes.
+=== adapt s1-agricultural-science-3-01 2 4
+cov: Farm Machinery and Implements
+[prev]Students know that engines are one source of farm power, can calculate work and power, and have seen the outside of a tractor in JSS 3.
+[intro]Take a bicycle, or draw one. "My foot pushes here, but the road is pushed there, at the back. What carries my strength from the pedal to the wheel?" Pedal, chain, gear, wheel. "A tractor does the same with the strength of forty horses. Today we follow this strength from the fire in the engine to the plough."
+[pres~]<<Ask which system has failed: the engine is far too hot; the plough does not lift; the starter only clicks.>>>Ask which system has failed: a red light warns of low oil pressure; the wheels do not turn although the engine runs; the fuel filter is full of dirt.
+<<If each turn takes up 12 cm of cloth, then 9 × 12 = 108 cm of a wrapper or sleeve are pulled in within one second.>>>If each turn takes up 15 cm of cloth, then 9 × 15 = 135 cm of a wrapper or sleeve are pulled in within one second.
+<<A tractor burns 8 litres of diesel an hour and needs 2.5 hours for one hectare of ploughing. For 6 hectares: 6 × 2.5 = 15 hours; 15 × 8 = 120 litres.>>>A tractor burns 10 litres of diesel an hour and needs 2.2 hours for one hectare of ploughing. For 15 hectares: 15 × 2.2 = 33 hours; 33 × 10 = 330 litres.
+[eval]1. What is an implement? Give two examples.
+2. Name the system: (a) clutch and gearbox (b) battery and starter (c) radiator and fan.
+3. Why is a low gear used for ploughing?
+4. State the use of the drawbar, the three-point linkage and the PTO shaft.
+5. Why must a load never be hitched high on a tractor?
+6. A PTO shaft turns 540 times a minute. How many times does it turn in 20 seconds?
+7. A tractor needs 1.8 hours for one hectare and burns 11 litres an hour. How much fuel is needed for 10 hectares?
+Answers:
+1. A tool that is pulled, carried or driven by a tractor or animals, for example plough and harrow.
+2. (a) transmission (b) electrical (c) cooling.
+3. It gives a strong, slow pull.
+4. Drawbar: pulls trailers; three-point linkage: carries and lifts implements; PTO: drives machines.
+5. The tractor can be thrown over backwards.
+6. 540 ÷ 60 = 9 a second; 9 × 20 = 180 turns.
+7. 10 × 1.8 = 18 hours; 18 × 11 = 198 litres.
+[conc]Five students become engine, clutch, gearbox, differential and wheels. A pencil passes through as "power". The teacher calls a fault, for example "clutch worn out", and the class shows where the pencil stops.
+[assi]1. Draw the way of the power from engine to back wheels as five boxes and add the side way to the PTO.
+2. Compare two-wheel, four-wheel and crawler tractor: where each works best and one weakness.
+3. A tiller works 14 hours and burns 1.5 litres an hour. Diesel costs ₦1,300 a litre (an example price). What does the fuel cost?
+4. A boy wants to jump over a turning shaft to reach the other side. Write what you tell him, with a number.
+Answers:
+3. 14 × 1.5 = 21 litres; 21 × 1,300 = ₦27,300.
+4. For example: the shaft turns 9 times in a second and pulls in more than a metre of cloth before you can react; walk round, or let the engine be stopped.
+=== adapt s1-agricultural-science-3-02 2 5
+cov: Farm Machinery and Implements
+[prev]Students know the systems of the tractor, its power outlets and the danger of the PTO shaft.
+[intro]Show four things from home: a knife, a fork, a comb and a salt shaker. "In the field each of them has a big brother that weighs more than a cow. Who can name one?" Knife and plough, fork and cultivator, comb and harrow, shaker and spreader. Use the box of soil to show what knife and fork do.
+[pres~]<<Ask which of them suits a field with stumps. The disc plough.>>>Ask which of them suits an old maize field full of weeds and without stones. The mouldboard plough.
+<<A disc plough cuts 0.9 m wide and moves at 5 km/h: 0.9 × 5 ÷ 10 = 0.45 hectare an hour.>>>A disc plough cuts 1.2 m wide and moves at 6 km/h: 1.2 × 6 ÷ 10 = 0.72 hectare an hour.
+<<If 80% of the time is real work, the efficiency is 80%: 0.45 × 0.8 = 0.36 hectare an hour.>>>If 75% of the time is real work, the efficiency is 75%: 0.72 × 0.75 = 0.54 hectare an hour.
+<<A field of 9 hectares needs 9 ÷ 0.36 = 25 hours.>>>A field of 10.8 hectares needs 10.8 ÷ 0.54 = 20 hours.
+<<A harrow 2 m wide at 6 km/h with 80%: 2 × 6 ÷ 10 × 0.8 = 0.96 hectare an hour.>>>A harrow 2.4 m wide at 7 km/h with 75%: 2.4 × 7 ÷ 10 × 0.75 = 1.26 hectares an hour.
+<<0.9 × 5 ÷ 10 × 0.8 = 0.36 ha an hour
+9 ha ÷ 0.36 = 25 hours>>>1.2 × 6 ÷ 10 × 0.75 = 0.54 ha an hour
+10.8 ha ÷ 0.54 = 20 hours
+<<Groups put the implements in order for a maize field after bush clearing and give each a week:>>>Groups put the implements in order for ten hectares of maize on newly cleared land and give each a week:
+[eval]1. What is tillage, and what is secondary tillage for?
+2. Compare disc plough and mouldboard plough in two points.
+3. Which implement (a) sows seed in rows (b) kills weeds between rows (c) cuts, threshes and cleans grain?
+4. A planter is 3 m wide, moves at 5 km/h and works with 70% efficiency. Calculate its field capacity.
+5. How long does it need for 21 hectares?
+6. Give two harmful effects of too many passes with heavy machines.
+7. Why is an implement lowered before somebody cleans it?
+Answers:
+1. Working the soil to make it ready for seed; secondary tillage breaks clods, levels and shapes the soil.
+2. For example disc plough: rolls over roots and stones, buries weeds less well; mouldboard plough: needs clean land, buries weeds well.
+3. (a) planter (b) cultivator (c) combine harvester.
+4. 3 × 5 ÷ 10 × 0.7 = 1.05 hectares an hour.
+5. 21 ÷ 1.05 = 20 hours.
+6. For example plough pan, pressed soil, dry soil, high fuel cost (any two).
+7. It could drop on the person when the hydraulic system fails.
+[conc]The four things from home go round. Each holder names the big brother, says primary, secondary or neither, and gives one safety rule.
+[assi]1. Make a table of eight implements: work, primary or secondary tillage or other, crop for which it is used.
+2. Which implements would you hire for (a) yam ridges (b) groundnut harvest (c) spreading fertilizer on 20 hectares?
+3. A ridger is 1.5 m wide, moves at 6 km/h and has 80% efficiency. Find its field capacity and the time for 9 hectares.
+4. Explain minimum tillage to a farmer who says, "A clean brown field is a good field."
+Answers:
+2. (a) ridger (b) groundnut lifter (c) fertilizer spreader.
+3. 1.5 × 6 ÷ 10 × 0.8 = 0.72 hectare an hour; 9 ÷ 0.72 = 12.5 hours.
+=== adapt s1-agricultural-science-3-03 2 6
+cov: Maintenance Practice and Measures
+[prev]Students know the systems of a tractor, the implements and the care of hand tools.
+[intro]Read a note from an invented farm diary: "3 May, first rain. Tractor will not start. 4 May, battery flat. 6 May, new battery, fan belt broken. 11 May, part from Kano. 14 May, ploughing at last. All neighbours have sown." Ask, "Which of these days could have been saved in March, and with what?" The answers are ticked as they come up.
+[pres~]<<Step 6: Plan a year. A tractor works 900 hours a year. Oil is changed every 250 hours: 900 ÷ 250 = 3.6, so it is due 3 times in the year. One change with filter costs ₦60,000 (an example): 3 × 60,000 = ₦180,000. Greasing every 50 hours: 900 ÷ 50 = 18 times. A new engine would cost ₦4,500,000, that is 4,500,000 ÷ 180,000 = 25 years of oil changes.>>>Step 6: Plan a year. A tractor works 1,100 hours a year. Oil is changed every 250 hours: 1,100 ÷ 250 = 4.4, so it is due 4 times in the year. One change with filter costs ₦65,000 (an example): 4 × 65,000 = ₦260,000. Greasing every 50 hours: 1,100 ÷ 50 = 22 times. A new engine would cost ₦5,200,000, that is 5,200,000 ÷ 260,000 = 20 years of oil changes.
+[eval]1. Why is preventive maintenance cheaper than corrective maintenance? Give two reasons.
+2. Which checks belong to (a) every day (b) every 50 hours (c) every 250 hours? Name one each.
+3. Why is the fuel tank filled in the evening?
+4. State five precautions for people who work with a tractor.
+5. What is written into a maintenance book?
+6. A tiller works 420 hours a year. Its oil is changed every 60 hours at ₦9,000. How often is it due, and what does it cost in a year?
+7. Where does used engine oil go, and where must it never go?
+Answers:
+1. For example small parts are cheaper than a new engine; no breakdown in the planting week.
+2. For example (a) engine oil (b) greasing (c) change of engine oil and filter.
+3. No water from moist air collects in the full tank over night.
+4. Any five: trained driver, no passengers, guards, close clothes, slow on slopes, no smoking near fuel, engine off before repair.
+5. Date, hours, work done, part changed, cost, name.
+6. 420 ÷ 60 = 7 times; 7 × 9,000 = ₦63,000.
+7. Into a closed can and to a workshop or collector; never on soil, into water or a drain.
+[conc]Rewrite the farm diary: students give the owner a list for March with five lines, and read what the entry of 3 May would say then.
+[assi]1. Make a maintenance card for a knapsack sprayer or water pump: after use, each week, before the season.
+2. Look at a bicycle, engine or grinding mill. Write three faults you see and the measure for each.
+3. A tractor works 1,350 hours a year. How often is it greased (every 50 hours) and how often is oil due (every 250 hours)?
+4. A driver says, "I check the oil when the red light comes on." Answer him in three sentences.
+Answers:
+3. Greasing: 1,350 ÷ 50 = 27 times. Oil: 1,350 ÷ 250 = 5.4, so 5 times.
+4. For example: the light comes on when the engine is already in danger; the dipstick takes one minute each morning; an engine costs millions.
+=== adapt s1-agricultural-science-3-04 2 7
+cov: Problems of Agricultural Mechanization
+top: Problems of Agricultural Mechanization
+sub: What holds machines back in Nigeria, what can change, and whether to own or hire
+[intro]Draw two fields of one hectare on the board. "In field A one person with a hoe needs about 20 days to till. In field B a tractor needs about 2 hours. Why, then, do we see hoes on most farms near us?" Each student writes one reason on a slip. The slips are sorted into a column.
+[pres~]<<Agricultural mechanisation is the use>>>Agricultural mechanization is the use
+<<Step 2: Problems. Complete the column of the beginning and add the reason each time.>>>Step 2: Problems. Complete the column of slips and add the reason each time.
+<<To own a tractor costs ₦2,400,000 a year in depreciation, insurance and shed, even if it stands still. Fuel, driver and repair add ₦15,000 a hectare. Hiring costs ₦35,000 a hectare.
+For 60 hectares. Own: 2,400,000 + 60 × 15,000 = ₦3,300,000. Hire: 60 × 35,000 = ₦2,100,000. Hire.
+For 200 hectares. Own: 2,400,000 + 200 × 15,000 = ₦5,400,000. Hire: 200 × 35,000 = ₦7,000,000. Own.
+Break-even: the difference for one hectare is 35,000 - 15,000 = ₦20,000. 2,400,000 ÷ 20,000 = 120 hectares.>>>To own a tractor costs ₦3,000,000 a year in depreciation, insurance and shed, even if it stands still. Fuel, driver and repair add ₦18,000 a hectare. Hiring costs ₦42,000 a hectare.
+For 50 hectares. Own: 3,000,000 + 50 × 18,000 = ₦3,900,000. Hire: 50 × 42,000 = ₦2,100,000. Hire.
+For 200 hectares. Own: 3,000,000 + 200 × 18,000 = ₦6,600,000. Hire: 200 × 42,000 = ₦8,400,000. Own.
+Break-even: the difference for one hectare is 42,000 - 18,000 = ₦24,000. 3,000,000 ÷ 24,000 = 125 hectares.
+<<Six farmers with 20 hectares each reach 120 hectares together: a cooperative tractor begins to pay.>>>Twenty-five farmers with 5 hectares each reach 125 hectares together: a cooperative tractor begins to pay.
+<<Agricultural mechanisation: use of tools>>>Agricultural mechanization: use of tools
+<<2,400,000 ÷ (35,000 - 15,000) = 120 ha
+Below 120 ha hire, above it own.>>>3,000,000 ÷ (42,000 - 18,000) = 125 ha
+Below 125 ha hire, above it own.
+[obj~]<<1. define mechanisation and state its levels.
+2. explain seven problems of mechanisation in Nigeria.>>>1. define mechanization and state its levels.
+2. explain seven problems of mechanization in Nigeria.
+[eval]1. What is agricultural mechanization?
+2. Give an example of each of its three levels.
+3. Explain how land tenure and small plots hold back mechanization.
+4. Give one solution each for (a) few mechanics (b) high price of tractors (c) many makes of machines.
+5. How can careless use of machines harm the soil?
+6. A rice reaper costs ₦900,000 a year fixed and ₦12,000 a hectare variable; hiring costs ₦30,000 a hectare. Find the break-even area.
+7. A group has 70 hectares of rice. Should it own or hire this reaper? Show both costs.
+Answers:
+1. The use of tools, implements and powered machines to do farm work better and faster.
+2. For example hoe; ox plough; tractor.
+3. Machines lose time on small scattered plots, and without a safe title nobody clears stumps or gets a loan.
+4. (a) training in technical schools (b) hiring service or cooperative (c) the same make in one area.
+5. Heavy wheels press the soil; bare cleared land erodes.
+6. 900,000 ÷ (30,000 - 12,000) = 50 hectares.
+7. Own: 900,000 + 70 × 12,000 = ₦1,740,000. Hire: 70 × 30,000 = ₦2,100,000. Own.
+[conc]Return to the two fields. Students name the three slips that could be thrown away first if twenty farmers of one village worked together, and say why.
+[assi]1. Ask three farmers what they would do with a machine and what holds them back. Sort the answers into land, money, skill and roads.
+2. Choose a small machine (thresher, grater, planter, dryer). Describe work, user, price if known, and the problem it solves.
+3. A maize sheller costs ₦360,000 a year fixed and ₦1,500 a tonne variable; hiring costs ₦5,500 a tonne. Find the break-even amount and advise a group with 65 tonnes.
+4. What happens to labourers when a tractor comes to a village? Write two losses and two new jobs.
+Answers:
+3. 360,000 ÷ (5,500 - 1,500) = 90 tonnes. With 65 tonnes the group should hire: 65 × 5,500 = ₦357,500 against 360,000 + 65 × 1,500 = ₦457,500.
+=== adapt s1-agricultural-science-3-05 2 8
+cov: Classification of Selected Crops
+[prev]Students know classes of crops by use and life span from the junior classes and the rules of crop rotation.
+[intro]Tell of a seed trader in Lagos who receives three orders: "corn" from Ghana, "agbado" from Ogun, "masara" from Kano. "How many kinds of seed must he pack?" One. "And when a buyer in Brazil writes again with another word? What could all of them write so that nobody makes a mistake?" Then the groups get the plant parts and sort them in two minutes in any way they like.
+[pres~]<<A farmer plans tomato, then pepper, then garden egg. What is wrong? All are Solanaceae; wilt and nematodes stay in the soil. Better: tomato, maize, cowpea. Let groups plan four years for okro, sorghum, groundnut and melon and name the family at each step.>>>A farmer plans melon, then cucumber, then ugu. What is wrong? All are Cucurbitaceae; fruit flies, beetles and mildew find their food each year. Better: melon, maize, cowpea. Let groups plan four years for tomato, millet, soya bean and cotton and name the family at each step.
+<<Maize, rice, cowpea, millet. Cowpea, the only legume. Tomato, pepper, okro, garden egg. Okro.>>>Cowpea, groundnut, melon, soya bean. Melon, the only one without pods. Cotton, okro, roselle, tomato. Tomato, all others are Malvaceae.
+[eval]1. Why do scientists and seed traders use scientific names?
+2. Correct the writing: "zea Mays".
+3. Group by use: soya bean, sorghum, cocoa, yam, cotton.
+4. Name the family from the signs: (a) tendrils and creeping stem (b) five petals and stamens in a tube (c) star flower and berry.
+5. Which family are cassava, oil palm and yam in?
+6. Why is maize an arable crop and rubber a plantation crop?
+7. Which is a bad follower of groundnut: soya bean or sorghum? Give the reason.
+Answers:
+1. The name is the same in all countries, while local names differ.
+2. Zea mays: genus with a capital letter, species with a small letter.
+3. Legume or oil crop, cereal, beverage crop, tuber crop, fibre crop.
+4. (a) Cucurbitaceae (b) Malvaceae (c) Solanaceae.
+5. Euphorbiaceae, Arecaceae, Dioscoreaceae.
+6. Maize is replanted every season on tilled land; rubber is a perennial on a large area.
+7. Soya bean; it belongs to the same family and shares pests and diseases.
+[conc]Family meeting: each student wears a slip with a crop. At the call "Families!" they stand together; at the call "Use!" they change places. The class says who had to walk and why.
+[assi]1. Collect or draw three leaves from crops of three families and write the signs beside them.
+2. Make a table of twelve crops sold in your market: use, life span, family.
+3. Plan a rotation of four years with pepper, millet, cowpea and cassava. Name the families and give two reasons for the order.
+4. A label reads "Solanum lycopersicum" and another "Solanum melongena". What do the names tell you even if you do not know the plants?
+Answers:
+3. Example: millet (Poaceae), cassava (Euphorbiaceae), cowpea (Fabaceae), pepper (Solanaceae). No two neighbours are of one family; pepper uses the nitrogen of the cowpea.
+4. Both belong to the same genus, so they are close relatives and may share pests and diseases (tomato and garden egg).
+=== adapt s1-agricultural-science-3-09 2 9
+cov: Cultivation of Selected Crops
+top: Cultivation of Tree Crops
+sub: Oil palm and cocoa from nursery to first processing
+[prev]Students can raise seedlings in a nursery and know arable and plantation crops, and the need of cocoa for shade when young.
+[intro]Tell this: "A grandmother in Ondo plants cocoa at the age of 65. The neighbours laugh: you will not sell many bags! She answers: I did not plant the trees whose beans paid my school fees either." Ask, "What must be right on the first day if a plant stays for forty years?" Then each group lays seven bottle tops so that all neighbours are equally far apart.
+[pres~]<<A farmer with 750 kg of wet beans gets 750 × 40 ÷ 100 = 300 kg.>>>A farmer with 900 kg of wet beans gets 900 × 40 ÷ 100 = 360 kg.
+<<Gain: 143 - 123 = 20 palms a hectare.>>>Gain: 143 - 123 = 20 palms a hectare, on 5 hectares 100 palms.
+[eval]1. How long do oil palm seedlings stay in the nursery, and when do the first bunches come?
+2. Which fruit type is planted today, and from which cross does it come?
+3. Why are palm fruits carried to the mill within a day?
+4. Give two reasons for a legume cover crop between young palms.
+5. Rubber is planted 7 m by 3 m. How many trees stand on one hectare?
+6. Why are cocoa pods broken with a wooden club and not with a cutlass?
+7. What is done to wet cocoa beans before they are sold? Give the two steps and the days or water content.
+Answers:
+1. 10 to 14 months; after 3 to 4 years.
+2. Tenera, from dura and pisifera.
+3. Old and bruised fruits give bad oil.
+4. Any two: keeps weeds down, holds the soil, brings nitrogen, keeps the soil moist.
+5. 7 × 3 = 21 m²; 10,000 ÷ 21 = about 476 trees.
+6. The cutlass cuts beans and hands.
+7. Ferment 5 to 7 days; dry to about 7% water.
+[conc]Groups lay the bottle tops as a triangle and name the distance between rows for 9 m palms. Then the class writes three lines of advice from the grandmother to her grandchild.
+[assi]1. Cashew stands 10 m by 10 m in a square. How many trees are on 2.5 hectares?
+2. A farmer has 1,250 kg of wet cocoa beans. How many kg of dry beans does he get at 40%, and how many bags of 62.5 kg?
+3. Draw a calendar of an oil palm from seed to first harvest with the work of each stage.
+4. A trader dries beans over smoke because it rains. Explain what happens to the price and suggest a better way.
+Answers:
+1. 10,000 ÷ 100 = 100 trees a hectare; 250 trees.
+2. 1,250 × 40 ÷ 100 = 500 kg; 500 ÷ 62.5 = 8 bags.

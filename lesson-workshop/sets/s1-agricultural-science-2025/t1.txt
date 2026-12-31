@@ -1,0 +1,230 @@
+=== new 1 2
+cov: Concepts of Agriculture
+top: Origin and Development of Agriculture
+sub: From gathering food in the Stone Age to the farm of today
+[obj]1. explain how farming began and why people took it up.
+2. put six stages of agricultural development in order.
+3. name four crops that began in Africa and three that came from other continents.
+4. describe how farming in Nigeria changed after 1900.
+5. compare hand, ox and tractor by calculation.
+[mat]A sharp stone, a dry stick, a hoe, a few grains of sorghum or millet and of maize, six sheets of paper with the stages, chalk.
+[prev]Students can define agriculture and describe its three stages of work.
+[intro]Lay stone, stick and hoe on the table. "You are twenty people beside a river. There is no market, no farm and no pot. What will you eat today, and what if you have eaten all the fruit near your camp?" Students answer: move on. "People lived like this for nearly all of human history. Then something changed."
+[pres]Step 1: Before farming. In the Stone Age people hunted animals, caught fish and gathered fruits, roots and seeds. They used stone, bone and wood and moved when food became scarce. They owned little, because everything had to be carried.
+
+Step 2: How farming began. People saw that seeds dropped near the camp grew again. They began to sow on purpose and kept seed from the best plants. Young wild animals were tamed; quiet ones were kept for breeding. This change of wild plants and animals for human use is called domestication. The first farms known are about 10,000 years old, in the Near East, with wheat and barley. Other peoples began on their own: rice in China, maize in Mexico, sorghum and pearl millet in Africa. Reasons may have been a changing climate, more people, and the wish to stay in one place. It took many generations; nobody "invented" farming in a day.
+
+Step 3: Six stages. Give the six sheets to six students. The class puts them in order. Then draw Figure 1 on the board.
+1 Hunting and gathering: stone and stick.
+2 First farming: digging stick, stone hoe, tamed goats and cattle.
+3 Iron: hoes, axes and cutlasses clear more land. In Nigeria iron was worked about 2,500 years ago.
+4 Shifting cultivation and herding, with trade in kola, salt and livestock.
+5 Farming for export, from about 1900.
+6 Science and machines: improved seed, fertilizer, vaccines, tractors, phones.
+Old stages do not vanish at once. Ask which of them can still be seen near the school.
+End of the first period.
+
+Step 4: Crops that travelled. African crops: sorghum, pearl millet, cowpea, yam, oil palm, African rice, coffee. From the Americas, by sea after about 1500: maize, cassava, groundnut, tomato, pepper, cocoa. Mango and Asian rice came from Asia. Show sorghum and maize: "Which was here first?"
+
+Step 5: Nigeria after 1900. Under colonial rule farmers grew cocoa in the west, palm oil in the east and groundnut and cotton in the north for export. Research stations and farm schools were opened. After independence in 1960 farm exports paid for schools and roads. In the 1970s crude oil brought more money, many workers left the farms, and the country began to buy much food abroad. Since then governments have tried many programmes, and we shall study them in this term.
+
+Step 6: What tools change. To prepare one hectare takes about 150 hours with a hoe, 24 hours with an ox plough and 3 hours with a tractor (examples).
+Ox against hoe: 150 ÷ 24 = 6.25 times as fast. Tractor against hoe: 150 ÷ 3 = 50 times.
+A family can give 300 hours before the rains: hoe 300 ÷ 150 = 2 hectares; ox 300 ÷ 24 = 12.5 hectares. Ask what the family then needs besides an ox: land, seed, hands for weeding.
+
+Board summary:
+Domestication: changing wild plants and animals for human use by keeping and breeding the best.
+Farming began about 10,000 years ago in several places.
+Stages:
+1. Hunting and gathering
+2. First farming with stick and stone hoe
+3. Iron tools
+4. Shifting cultivation, herding and trade
+5. Farming for export from about 1900
+6. Science and machines
+African crops: sorghum, pearl millet, cowpea, yam, oil palm.
+From the Americas: maize, cassava, groundnut, cocoa.
+Nigeria: export crops before 1960; oil from the 1970s drew people away from farms; later many farm programmes.
+Area = hours ÷ hours for one hectare
+Hoe: 300 ÷ 150 = 2 ha. Ox: 300 ÷ 24 = 12.5 ha.
+[eval]1. What is domestication?
+2. Give two reasons why people may have begun to farm.
+3. Put in order: iron tools, science and machines, hunting and gathering, farming for export.
+4. Which of these crops began in Africa: maize, sorghum, cowpea, cassava, yam?
+5. Name the export crop of the west, the east and the north of Nigeria before 1960.
+6. How did crude oil change farming in the 1970s?
+7. A tiller needs 10 hours for one hectare, a hoe 150 hours. How many times as fast is the tiller, and how many hectares can it prepare in 200 hours?
+Answers:
+1. The change of wild plants and animals for human use by keeping and breeding the best.
+2. Any two: a changing climate, more people, the wish to stay in one place, seeds seen to grow near the camp.
+3. Hunting and gathering, iron tools, farming for export, science and machines.
+4. Sorghum, cowpea and yam.
+5. West cocoa, east palm oil, north groundnut (or cotton).
+6. Oil brought more money, workers left the farms and more food was bought abroad.
+7. 150 ÷ 10 = 15 times; 200 ÷ 10 = 20 hectares.
+[conc]The six students with the sheets mix again. The class orders them without speaking, by pointing. Then each student says one tool of his or her stage.
+[assi]1. Ask the oldest farmer you know which tools, crops and prices were different when he or she was young. Write five changes.
+2. Draw a line for the last 10,000 years, 10 cm long (1 cm for 1,000 years). Mark the first farms, iron in Nigeria (2,500 years ago) and American crops (500 years ago).
+3. A family has 360 hours. How many hectares can it prepare with a hoe (150 hours) and with oxen (24 hours)?
+4. "A good farmer uses old and new methods together." Give two examples from your area.
+Answers:
+2. From today: first farms at 10 cm, iron at 2.5 cm, American crops at 0.5 cm.
+3. Hoe: 360 ÷ 150 = 2.4 hectares. Oxen: 360 ÷ 24 = 15 hectares.
+=== new 1 4
+cov: Forms of Farming
+top: Arable, Pastoral and Mixed Farming
+sub: What each form needs, what it gives and how it carries risk
+[obj]1. explain arable, pastoral, plantation and mixed farming.
+2. state three advantages and three disadvantages of arable and of mixed farming.
+3. distinguish nomadic herding, transhumance and ranching.
+4. compare the income of an arable and a mixed farm in a good and in a dry year.
+5. choose a form of farming for a given place.
+[mat]Dry maize stalks, a little dry goat dung in a closed clear bag, two sheets marked GOOD YEAR and DRY YEAR, squared paper, ruler, soap.
+[prev]Students can compare subsistence and commercial farming and calculate the cost of a bag.
+[intro]Place a chair on one leg against the wall, then on four legs. "Which chair falls when I push it?" Write on the board: one leg = one product. "Some farms stand on one leg and earn well, until somebody pushes. Who or what pushes a farm?" Drought, disease, low prices.
+[pres]Step 1: Two questions. Last time we asked why a farmer produces: for the home or for the market. Today we ask what is produced. The two questions are independent: a mixed farm can be subsistence or commercial.
+
+Step 2: Four forms.
+Arable farming: crops on tilled land, planted again every season, for example maize, rice, vegetables. It needs soil that can be worked, water and much labour at planting and weeding.
+Pastoral farming: animals that live mainly on natural grass. In nomadic herding the whole family moves with the herd. In transhumance herders move between fixed wet-season and dry-season pastures, while a part of the family stays at home. In ranching the herd stays on one large fenced area with water and sown grass.
+Plantation farming: one perennial crop on a large area, for example rubber.
+Mixed farming: crops and animals on the same farm, so that each helps the other.
+
+Step 3: For and against. Two halves of the class collect points; you complete the lists.
+Arable. Good: quick return within months; food and raw materials; machines pay. Weak: soil is tired if nothing is returned; no income between harvests; one drought hits everything.
+Mixed. Good: dung feeds the field and stalks feed the animals; income and work all through the year; oxen plough; animals are a savings bank; less risk. Weak: needs more knowledge, capital and daily work; animals may enter the crops or fall sick.
+End of the first period.
+
+Step 4: The push. Draw Figure 1 on the board. Both farms have 3 hectares. Example prices, after costs:
+Farm A, all maize. Good year: 3 × 300,000 = ₦900,000. Dry year: 3 × 80,000 = ₦240,000.
+Farm B, 2 hectares of maize and 20 goats, of which 8 are sold each year at a gain of ₦30,000: 8 × 30,000 = ₦240,000.
+Good year: 2 × 300,000 + 240,000 = ₦840,000. Dry year: 2 × 80,000 + 240,000 = ₦400,000.
+From the good to the dry year A loses 660,000 ÷ 900,000 × 100 = about 73%, B loses 440,000 ÷ 840,000 × 100 = about 52%. In good years A earns ₦60,000 more; in dry years B earns ₦160,000 more. Ask: "Which farm would you give a loan?"
+
+Step 5: The gift of the goats. One goat leaves about 0.3 kg of dry dung in the shed each night. 20 goats × 0.3 = 6 kg a night; 6 × 365 = 2,190 kg a year. Show the bag. It goes to the field, well rotted.
+
+Step 6: Choose. Groups advise and give two reasons: flat dry grassland with few people (ranching); 2 hectares beside a town in Kano with a well (vegetables with a few sheep); 200 hectares in humid Edo (plantation); fields and cattle routes that cross (agreed route, fenced fields, dung in exchange for stalks). Wash hands.
+
+Board summary:
+Arable farming: crops on tilled land, replanted every season.
+Pastoral farming: animals on natural grass.
+1. Nomadic herding: the family moves with the herd
+2. Transhumance: herders move between fixed seasonal pastures
+3. Ranching: herd on one large fenced area
+Plantation farming: one perennial crop on a large area.
+Mixed farming: crops and animals on the same farm.
+Mixed cropping: two or more crops on one field.
+Arable. Good: quick return, food, machines pay. Weak: tired soil, risk, no income between harvests.
+Mixed. Good: dung and stalks are used, income all year, ox power, less risk. Weak: more skill, capital and daily work.
+Dung in a year = animals × kg a night × 365
+20 × 0.3 × 365 = 2,190 kg
+[eval]1. Define arable farming and mixed farming.
+2. Distinguish between nomadic herding and ranching.
+3. State three advantages of mixed farming.
+4. State two disadvantages of arable farming.
+5. A farm grows yam and melon on the same heaps and keeps no animals. Is this mixed farming? Give the reason.
+6. A mixed farm earns ₦700,000 in a good year and ₦420,000 in a dry year. By what percentage does its income fall?
+7. How much dry dung do 12 goats leave in a shed in 100 nights at 0.3 kg each?
+Answers:
+1. Arable: growing crops on tilled land every season. Mixed: growing crops and keeping animals on the same farm.
+2. Nomadic herders move with the herd to find grass and water; on a ranch the herd stays on a large fenced area.
+3. Any three: dung for the field, stalks as feed, income all year, ox power, less risk.
+4. Any two: soil gets tired, no income between harvests, one drought hits everything.
+5. No, it is mixed cropping, because there are no animals.
+6. 700,000 - 420,000 = 280,000; 280,000 ÷ 700,000 × 100 = 40%.
+7. 12 × 0.3 × 100 = 360 kg.
+[conc]Go back to the chair. Each student names one "leg" that could be added to an arable farm of the area and says when in the year it brings money.
+[assi]1. Visit or describe one farm near you. Which form of farming is it? Give three signs.
+2. Draw a mixed farm with field, shed, house and arrows for stalks, dung, food and money.
+3. Farm C earns ₦250,000 a hectare from rice on 4 hectares in a good year and ₦90,000 in a dry year. Farm D has 3 hectares of rice and hens that bring ₦200,000 every year. Calculate the income of both farms in both years.
+4. Suggest three rules by which herders and crop farmers of one area can both live well.
+Answers:
+3. C: 4 × 250,000 = ₦1,000,000 and 4 × 90,000 = ₦360,000. D: 3 × 250,000 + 200,000 = ₦950,000 and 3 × 90,000 + 200,000 = ₦470,000.
+=== adapt s1-agricultural-science-1-03 1 5
+cov: Importance of Agriculture
+sub: Causes, effects, possible solutions and prospects
+[prev~]<<Students can compare subsistence and commercial farming.>>>Students know the importance of agriculture for Nigeria and can compare the forms of farming.
+[obj~]<<4. calculate how much food is lost after harvest.>>>4. calculate how much food is lost after harvest.
+5. state five prospects of agriculture in Nigeria.
+[pres~]<<Step 5: Village council. Each group is a council with money for only two of these projects: feeder road, borehole and small irrigation, store with dryer, tractor, extension office. The group chooses, gives reasons and names the problem that each project solves. There is no single right answer; the reasons count.>>>Step 5: Village council. Each group is a council with money for only two of these projects: feeder road, small irrigation, store with dryer, tractor, extension office. The group chooses and names the problem that each project solves.
+
+Step 6: Prospects are chances for the future. Much land is not farmed yet. A growing population needs food. Processing at home can replace imported goods. Many crops sell abroad. Phones bring prices and weather to the field. Young people with training find work in every branch.
+<<10. Unstable policy: long-term plans>>>10. Unstable policy: long-term plans
+Prospects: free land, a growing market, processing at home, export, phones and new methods, trained young people.
+[eval~]<<6. He builds a store and the loss falls to 12%. How many kg does he save?
+Answers:>>>6. He builds a store and the loss falls to 12%. How many kg does he save?
+7. State three prospects of agriculture in Nigeria.
+Answers:
+<<saved: 1,500 - 600 = 900 kg.>>>saved: 1,500 - 600 = 900 kg.
+7. Any three: land not yet farmed, a growing market, processing at home, export, phones and new methods, trained young people.
+=== adapt s1-agricultural-science-1-09 1 8
+cov: Agricultural Laws and Reforms
+[prev~]<<Students know land tenure systems and the parts of a farm ecosystem.>>>Students know land tenure systems and the main points of the Land Use Act.
+=== new 1 10
+cov: Agricultural Agencies
+top: National Agencies for Agriculture
+sub: NALDA, Fadama, SON and other bodies: what each does and when a farmer needs it
+[obj]1. explain what an agency is and how it differs from a ministry.
+2. state the work of NALDA, the Fadama projects and SON.
+3. match four other national bodies with their tasks.
+4. check the mass of a bag against its label by calculation.
+5. calculate what each member pays when a group shares the cost of a pump.
+[mat]An empty fertilizer or feed bag with its label, an empty tin or sachet with a registration number, slips with the names of agencies and with cases, chalk.
+[prev]Students know the roles of government and the main farm programmes of the past.
+[intro]Pass round the empty bag. "Find the weight, the maker, the date and every number on it. Who made sure that these words are true?" Let students guess. "A farmer cannot open every bag and send it to a laboratory. Somebody does it for him."
+[pres]Step 1: Meaning. A ministry makes policy and spends the budget. An agency is a body set up by law or by government for one special task, with its own office and staff. The farmer meets the agency, not the minister. Names and tasks can change with new governments, so always ask the state office of agriculture.
+
+Step 2: NALDA. The National Agricultural Land Development Authority was set up in the early 1990s, was closed after some years and was revived in 2020. Its idea: government opens up land that is not farmed, clears it and brings roads and water. The land is then shared in plots among farmers, many of them young, who also get inputs and advice. So it attacks three problems at once: land, capital and jobs.
+
+Step 3: Fadama. The word comes from Hausa and means low land that is flooded or stays moist. The National Fadama Development Projects began in the 1990s with loans of the World Bank. They gave small pumps, shallow wells, farm roads and storage. In the later projects farmers formed user groups, chose what they needed and paid a part themselves.
+Sum: a pump with wells costs ₦900,000 (example). The group pays 30%: 30 ÷ 100 × 900,000 = ₦270,000. With 15 members: 270,000 ÷ 15 = ₦18,000 each. Ask why people take better care of a pump they have paid for.
+End of the first period.
+
+Step 4: SON. The Standards Organisation of Nigeria sets standards: written rules on the quality, size and safety of goods, for example fertilizer, hoes, roofing sheets, vegetable oil and pumps. It tests goods in factories and markets. MANCAP is its mark for goods made in Nigeria that pass.
+Test a delivery: five bags marked 50 kg weigh 49.6, 47.8, 50.1, 48.9 and 47.6 kg.
+Sum = 244.0 kg. Mean = 244.0 ÷ 5 = 48.8 kg.
+Missing in each bag: 50 - 48.8 = 1.2 kg, that is 1.2 ÷ 50 × 100 = 2.4%.
+For 200 bags: 200 × 1.2 = 240 kg, nearly five bags paid for and never received.
+
+Step 5: Four more. Draw Figure 1 on the board.
+NAFDAC registers foods, pesticides and animal medicines; look for its number.
+The Agricultural Quarantine Service inspects plants and animals at borders and ports.
+The National Agricultural Seeds Council controls and certifies seed.
+The Nigerian Agricultural Insurance Corporation insures crops and animals.
+
+Step 6: Whom do we call? Read cases; students hold up the slip. "The maize seed did not grow." "I want to send yams abroad." "The pump burnt out on the first day." "This bottle of weedkiller has no number." "We are twenty young people without land." (Seeds council, quarantine, SON, NAFDAC, NALDA.)
+
+Board summary:
+Agency: a body set up by law or government for one special task.
+NALDA: opens up new farm land and settles farmers on it with inputs and advice.
+Fadama projects: pumps, wells, roads and stores for groups that farm moist low land; the group pays a part.
+SON: sets standards for goods and tests them; MANCAP mark.
+NAFDAC: registers foods, pesticides, animal medicines.
+Quarantine Service: inspects plants and animals at borders.
+Seeds Council: certifies seed.
+Agricultural Insurance Corporation: insures farms.
+Mean mass = sum ÷ number of bags; 244 ÷ 5 = 48.8 kg
+Missing in % = missing mass ÷ mass on the label × 100
+Share of a member = part of the group ÷ number of members
+[eval]1. How does an agency differ from a ministry?
+2. State the main idea of NALDA.
+3. What does the word fadama mean, and what did the Fadama projects give to farmers?
+4. State two tasks of SON.
+5. Which body do you ask about (a) certified seed (b) a pesticide without a number (c) insurance of a poultry house?
+6. Four bags marked 25 kg weigh 24.6, 24.2, 25.0 and 24.2 kg. Find the mean and the missing mass in percent.
+7. A store costs ₦1,200,000. A group of 20 members pays 25%. How much does each pay?
+Answers:
+1. A ministry makes policy and budget; an agency does one special task with its own staff.
+2. To open up unused farm land and settle farmers on it with inputs and advice.
+3. Low land that is flooded or stays moist; small pumps, wells, farm roads and storage.
+4. It sets standards for goods and tests whether goods meet them.
+5. (a) National Agricultural Seeds Council (b) NAFDAC (c) Nigerian Agricultural Insurance Corporation.
+6. Sum 98.0 kg; mean 98 ÷ 4 = 24.5 kg; missing 0.5 kg; 0.5 ÷ 25 × 100 = 2%.
+7. 25 ÷ 100 × 1,200,000 = 300,000; 300,000 ÷ 20 = ₦15,000.
+[conc]Hold the empty bag up once more. Students name each agency that has something to do with it, from the factory to the field.
+[assi]1. Look at three farm or food packages at home or in a shop. Copy weight, maker, date and registration number or mark. What is missing?
+2. Make a table with seven agencies, their work and one case for each.
+3. Six bags marked 50 kg weigh 50.2, 49.0, 48.6, 49.4, 48.8 and 48.0 kg. Find the mean and the missing mass in 120 such bags.
+4. Write a short letter in which a farmers' group asks for a well and offers its own part of the cost.
+Answers:
+3. Sum 294.0 kg; mean 294 ÷ 6 = 49 kg; missing 1 kg in each bag, 120 kg in 120 bags.

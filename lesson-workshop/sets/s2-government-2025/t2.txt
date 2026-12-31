@@ -1,0 +1,258 @@
+=== adapt s2-government-2-01 2 1
+cov: Public Corporations
+sub: Meaning, features, reasons and organisation of public corporations
+min: 80
+[obj] 1. define public corporation and explain five of its features.
+2. explain five reasons why governments set up public corporations.
+3. distinguish between a public corporation, a ministry and a private firm.
+4. describe the organisation of a public corporation and the duties of its board and its chief executive.
+5. describe four sources of its money and find faults in an invented corporation.
+[mat] Chalkboard, a list of eight services and firms of the area, six slips with offices.
+[pres] Step 1: Meaning and features. A public corporation is an organisation set up by law, owned by the state and run like a business in order to give services to the public. Examples: the Nigerian Railway Corporation, the Nigerian Ports Authority, the Nigerian Television Authority, state water boards. Features:
+(a) created by a law
+(b) legal personality: it can own property, make contracts, sue and be sued in its own name
+(c) public ownership: the capital comes from the state
+(d) a board, which government appoints
+(e) own staff, who are public servants but not civil servants
+(f) own income from fees and sales, sometimes with grants
+(g) service first, though it should cover its costs.
+
+Step 2: Why does the state do business? Draw Figure 1 and let students find examples: fair prices for what everybody needs, such as water; works too costly for private persons, such as railways; no private monopoly; security, as in ports; help for poor areas; jobs and training; income for the state; quicker decisions than in a ministry.
+
+Step 3: Three houses side by side. Sort the list of the area. Ask four questions about each: Who owns it? Where does the money come from? What is the main aim? Who leads it?
+Ministry: state; budget; policy and service; minister and permanent secretary.
+Public corporation: state; fees and grants; service at reasonable cost; board and general manager.
+Private firm: one owner or shareholders; sales; profit; owner or directors.
+
+End of the first period.
+
+Step 4: Who steers the ship? Draw a ship: owner, captain, crew. Hand out the slips; the students stand in order from top to bottom. Draw Figure 2.
+The legislature passes the law that creates the corporation and can change it. The minister gives general directions; the Ministry of Transport, for instance, looks after the railway. The board of directors makes policy within the law, approves the budget and big contracts, watches the management and reports every year. The managing director or general manager is the chief executive: he or she carries out the decisions, directs the staff, controls spending and prepares the accounts. The departments do the work, with branches in the regions. The board does not run the daily business; the management does not make the policy.
+
+Step 5: Money. Capital from the state; fees and sales; loans; grants for services that cannot pay their way, called subventions. The invented Riverside Water Board has an income of ₦180 million and costs of ₦240 million. Gap: 240 − 180 = ₦60 million. The state gives a subvention of ₦45 million, so 60 − 45 = ₦15 million are still missing. Ask, "What can the board do?" Collect unpaid bills, repair leaks, reduce waste, ask for a fair price.
+
+Step 6: Doctor of organisations. Read out: "The minister telephones the store-keeper to send pipes to his farm. The board meets when the chairman is in the mood. There has been no budget for two years. The auditor is the manager's cousin." Pairs find four faults and the right way: orders go only through the board; fixed meetings; a yearly budget; an independent auditor.
+
+Board summary:
+Public corporation: an organisation set up by law, owned by the state and run like a business to give services to the public.
+Features: law, legal personality, public ownership, board, own staff, own income, service first.
+Reasons: fair prices, costly works, no private monopoly, security, poor areas, jobs, income, quicker decisions.
+Organisation: legislature (law), minister (general direction), board (policy, budget, supervision), general manager (daily management), departments, branches.
+Money: capital from the state, fees and sales, loans, subventions.
+[eval] 1. Define public corporation.
+2. State five features of a public corporation.
+3. Give four reasons why governments set up public corporations.
+4. Distinguish between a public corporation and a private firm in three points.
+5. State three duties of the board and two of the chief executive.
+6. A corporation earns ₦90 million and spends ₦130 million. The state gives ₦25 million. How much is still missing?
+7. The chairman of a board employs drivers himself. What is wrong with this?
+Answers:
+1. An organisation set up by law, owned by the state and run like a business to give services to the public.
+2. Any five from the board.
+3. Any four from the board.
+4. Any three: owner, source of money, aim, leadership.
+5. Board: makes policy, approves the budget and big contracts, watches the management, reports yearly. Chief executive: carries out decisions, directs staff, controls spending, prepares accounts.
+6. 130 − 90 = ₦40 million; 40 − 25 = ₦15 million.
+7. Employing junior staff is daily management and belongs to the chief executive.
+[conc] Return to the payments of the opening. For each one students name the kind of organisation and say, "The state does this itself because ..." Then one student points to the captain on the ship and names his office.
+[assi] 1. Explain five reasons for setting up public corporations, with Nigerian examples.
+2. Draw the organisation of a public corporation and write one duty beside each level.
+3. Your state has no public transport. Write ten lines for or against a state bus corporation.
+4. Write the agenda of a board meeting of the Riverside Water Board with five points that would help to close its gap of ₦15 million.
+
+=== adapt s2-government-2-03 2 2
+cov: Public Corporations
+sub: Control, problems and reform: commercialization, privatization and deregulation
+min: 80
+[obj] 1. describe five kinds of control of public corporations.
+2. explain six problems of public corporations and a remedy for each.
+3. define and distinguish commercialization, privatization and deregulation.
+4. name the bodies that carry out these reforms in Nigeria.
+5. give reasons for and against privatization.
+[mat] Chalkboard, five hats or slips: legislator, minister, auditor, judge, customer.
+[pres] Step 1: Why control, and by whom? The capital belongs to the public, a corporation is often the only supplier, and its service touches the daily life of millions. But if every small step needs permission, it becomes slow. Five students wear the hats; draw Figure 1.
+Legislative: the law sets the limits; committees question the management.
+Ministerial: the minister gives general directions and approves big loans.
+Financial: internal and external auditors and the Auditor-General look into the books.
+Judicial: courts stop acts beyond the powers given by law; such acts are called ultra vires.
+Public: customers, consumer groups, unions and the press speak up.
+
+Step 2: Use the hats. Who acts first? (a) Bills are sent for months without water. (Customers, press.) (b) A contract was paid for twice. (Auditor, committee.) (c) The corporation takes a farm without compensation. (Court.)
+
+Step 3: Problems and remedies. Problems: political interference in posts and contracts; frequent change of boards; corruption and waste; old machines and little capital; prices below cost, and public offices that do not pay their bills; too many staff; theft of cables and pipes. For each the class names a remedy: boards chosen for skill, with a fixed term; accounts audited in time; realistic prices with help for the poor; prompt payment; training; watchful neighbours.
+Follow the money: a power station can produce 200 units a day. Because of old machines it produces 120, and 30 are lost or stolen on the way. 120 − 30 = 90 units are sold; 90 ÷ 200 × 100 = 45%.
+
+End of the first period.
+
+Step 4: Three ways of reform. Tell a story: the school canteen loses money every term. Idea one: it stays with the school but must live on its sales. Idea two: it is sold to Mrs Dogo. Idea three: anybody who keeps the hygiene rules may also sell food. Draw Figure 2.
+Commercialization: the enterprise stays public but must run as a business and cover its costs. Partial commercialization: the state still helps with large investments.
+Privatization: the state sells all (full) or some (partial) of its shares to private persons.
+Deregulation: rules that kept others out or fixed prices are removed, so that firms compete. Rules for safety and quality stay.
+
+Step 5: In Nigeria. The programme began with a decree of 1988. Under a law of 1999 the National Council on Privatisation, led by the Vice-President, decides, and the Bureau of Public Enterprises, BPE, does the work. Shares of banks, cement works and hotels were sold. The telephone market was opened, and mobile networks started in 2001. Electricity was divided, and most power stations and supply companies went to private investors in 2013. In 2021 a law turned the national petroleum corporation into a company that must work commercially. Which word fits each case?
+
+Step 6: For and against privatization. For: relief for the budget, better management, new capital, less interference, more choice if there is competition. Against: loss of jobs, higher prices for the poor, sales below value to friends, a private monopoly, villages without profit forgotten. Both lists can be true; much depends on a public offer, a right value, protected workers and a strong regulator. Students vote on the canteen and give a reason.
+
+Board summary:
+Control: legislative, ministerial, financial, judicial (ultra vires = beyond the powers), public.
+Problems: interference, poor management, corruption, little capital, prices below cost, too many staff, theft.
+Remedies: skilled boards, audited accounts, realistic prices, prompt payment, training.
+Commercialization: stays public, runs as a business.
+Privatization: state sells all or part of its shares.
+Deregulation: others may compete; safety rules remain.
+Bodies: National Council on Privatisation, Bureau of Public Enterprises.
+For: budget relief, capital, choice. Against: job losses, higher prices, unfair sales, private monopoly.
+[eval] 1. Explain four kinds of control of public corporations.
+2. What does ultra vires mean?
+3. State four problems of public corporations and a remedy for each.
+4. A plant can produce 500 units, produces 350 and loses 100 on the way. What per cent of the possible units are sold?
+5. Which reform is it: (a) a state radio must live on its advertising (b) private firms may now run city buses beside the state (c) 70% of the shares of a hotel are sold?
+6. State three arguments for and three against privatization.
+7. Name the two bodies in charge of privatization in Nigeria.
+Answers:
+1. Any four from the board, each with an example.
+2. Beyond the powers given by law.
+3. Any four from the board with fitting remedies.
+4. 350 − 100 = 250; 250 ÷ 500 × 100 = 50%.
+5. (a) Commercialization (b) deregulation (c) partial privatization.
+6. Any three of each from the board.
+7. National Council on Privatisation; Bureau of Public Enterprises.
+[conc] Return to the ₦2,000. The class writes the shortest rule for all who handle common money. Then one student sums up the canteen story with the three new words.
+[assi] 1. Explain how the legislature, the minister and the courts control public corporations.
+2. Distinguish between commercialization and privatization in four points.
+3. Write a letter of complaint to a water board about three months of bills without water: facts, dates, request.
+4. A firm worth ₦600 million is divided into 200 million shares. Find the fair price of a share. How much does the public lose if 30 million shares are sold for ₦2 each?
+Answers:
+4. 600 ÷ 200 = ₦3 a share. Loss 3 − 2 = ₦1 a share; 30 million × ₦1 = ₦30 million.
+
+=== adapt s2-government-2-06 2 4
+cov: Local Government
+sub: Structure, money, control and reforms of local government
+min: 80
+[obj] 1. describe the executive and the legislative arm of a local government council.
+2. explain external and internal sources of its money and calculate its own share.
+3. describe the reforms from the Native Authority to 1976 and later.
+4. explain the judgement of the Supreme Court of July 2024.
+5. explain five problems of local governments with remedies.
+[mat] Chalkboard, slips with offices, eight date cards.
+[prev] Students know the meaning, reasons and functions of local government. From JSS History they know indirect rule.
+[pres] Step 1: The number. Nigeria has 774 local government areas: 768 in the states and six area councils in the Federal Capital Territory; 768 + 6 = 774. Each is divided into wards.
+
+Step 2: Two arms. Draw Figure 1 with the slips.
+Executive arm: the chairman and the vice-chairman, elected by the whole area; the supervisory councillors, who each look after a field such as health or works, and the secretary, all appointed by the chairman.
+Legislative arm: the councillors, one elected in each ward, led by the Leader of the council. They make bye-laws, approve the budget and question the chairman.
+Career officers in departments do the daily work. Ask, "Why should a councillor not also head a department?" He would check himself.
+
+Step 3: Money. From outside: the share of the Federation Account, a share of the state's own revenue, grants and loans. From inside: rates on houses and shops, market and motor park fees, licences, fines, rents. An invented council receives ₦240 million from the Federation Account and ₦12 million from the state and collects ₦28 million itself. Total: 240 + 12 + 28 = ₦280 million. Own share: 28 ÷ 280 × 100 = 10%. "What happens in a month when the federal money is late?"
+
+End of the first period.
+
+Step 4: How it grew. Students with the date cards stand in line; draw Figure 2.
+Native Authority: in colonial times the British ruled the local level through chiefs, who collected tax, kept order and held court. There were no elections, and women and most educated people were shut out.
+1950s: the East (1950) and the West (1952) set up elected councils; the North (1954) kept the Native Authorities and added elected members step by step.
+1976, the great reform: one system for the whole country; local government as the third tier, or level, of government; no councils below councils; as a rule 150,000 to 800,000 people; councils mostly elected; a fixed share of federal and state money. There were 301 areas.
+1991: chairman and councillors became separate arms. 1996: 774 areas.
+Section 7 of the Constitution of 1999 guarantees democratically elected local governments.
+
+Step 5: Who controls whom? The law lets the money of the councils go through a State Joint Local Government Account, and many states kept back a part or ruled through appointed caretaker committees. On 11 July 2024 the Supreme Court decided that this money belongs to the councils, that only elected councils should receive it, and that a governor may not dissolve an elected council. Putting it into practice has been slow. Lawful control comes from state laws, auditors, councillors, courts and voters.
+
+Step 6: Problems. Groups join each problem to a remedy, then name the change since 1950 that helped an ordinary farmer most.
+Too little money: collect rates honestly and show what they built.
+Interference by the state: respect the Constitution, hold elections in time.
+Corruption: open accounts on the notice board.
+Few skilled workers: training, housing in rural places.
+Little interest: ward meetings, civic education.
+
+Board summary:
+774 areas: 768 in the states, 6 area councils in the FCT.
+Executive arm: chairman, vice-chairman, supervisory councillors, secretary. Legislative arm: one councillor for each ward; bye-laws, budget, questions.
+Money from outside: Federation Account, state, grants, loans. Own money: rates, fees, licences, fines, rents.
+Native Authority: rule through chiefs, no elections. East 1950, West 1952: elected councils; North 1954: some elected members.
+1976: one system, third tier, 301 areas. 1991: two separate arms. 1996: 774.
+Supreme Court, 11 July 2024: the money belongs to elected councils.
+Problems: little money, interference, corruption, few skilled workers, low interest.
+[eval] 1. Describe the executive arm of a local government.
+2. State three external and three internal sources of revenue.
+3. A council has ₦350 million, of which ₦21 million is its own revenue. Calculate the per cent of its own revenue.
+4. What was a Native Authority? State one weakness.
+5. State four features of the reform of 1976.
+6. What did the Supreme Court decide on 11 July 2024?
+7. State three problems of local governments and one remedy each.
+Answers:
+1. Elected chairman and vice-chairman; supervisory councillors and secretary appointed by the chairman.
+2. External: any three of Federation Account, state share, grants, loans. Internal: any three of rates, market fees, park fees, licences, fines, rents.
+3. 21 ÷ 350 × 100 = 6%.
+4. A chief, or chief and council, used by the British for local rule. No elections; or women and educated people shut out; or tax, order and court in one hand.
+5. Any four: one system for the country, third tier, single tier, size of 150,000 to 800,000 people, mostly elected councils, fixed share of money.
+6. The money belongs to the councils; only elected councils should receive it; a governor may not dissolve an elected council.
+7. Any three from the board with fitting remedies.
+[assi] 1. Draw the structure of a local government and write one duty beside each office.
+2. Describe the local government reform of 1976 and three of its effects.
+3. Find out the name of your ward and of your councillor and one thing the council has built. Ask a grown-up; do not go to the office alone.
+4. "Local governments should depend on rates and not on Abuja." Discuss in ten lines.
+
+=== adapt s2-government-2-09 2 6
+cov: Pre-colonial Administration
+top: Pre-colonial Administration
+sub: The Oyo and the Igbo systems; three systems compared
+min: 80
+care: These systems belong to communities of students in the class. Judge institutions of the past, never peoples of today. Speak soberly of the death once expected of a rejected ruler, do not act it out, and speak in private with a student who is upset.
+[obj] 1. describe the political organisation of the Oyo Empire.
+2. explain how the Alaafin, the Oyomesi and the Ogboni checked one another.
+3. explain why the Igbo system is called acephalous.
+4. describe the village assembly and five other institutions that shared power.
+5. compare the emirate, Oyo and Igbo systems in five points.
+[mat] Chalkboard, four chairs, a calabash or bowl, a drum or tin.
+[prev] Students know the emirate system of the Hausa-Fulani, separation of powers and checks and balances.
+[pres] Step 1: Oyo, a king with checks. Oyo was the strongest Yoruba state, above all in the seventeenth and eighteenth centuries. Four students take the chairs; draw Figure 1.
+Alaafin: king, head of the executive, last court of appeal. He was not simply his father's heir; the council chose him from the royal family.
+Oyomesi: seven chiefs led by the Bashorun. They chose and advised the Alaafin and could reject him.
+Ogboni: a society of respected elders. They judged grave cases and had to agree to great decisions.
+Are-Ona-Kakanfo: commander of the army. He lived outside the capital, so that no general sat beside the throne.
+Towns had their own rulers, oba or baale, who paid tribute and sent soldiers; an ajele watched over conquered towns.
+
+Step 2: Checks. Complete the sentences together. The Oyomesi could check the Alaafin, because ... (they could reject him). The Ogboni could check the Oyomesi, because ... (the Bashorun needed their agreement). The Alaafin could check the chiefs, because ... (he controlled titles and tribute).
+
+Step 3: Why did the balance fail? In the later eighteenth century the Bashorun Gaha made himself stronger than several kings, until Alaafin Abiodun overthrew him in 1774. Later king and chiefs fought each other, the commander at Ilorin, Afonja, broke away, and in the 1830s the old capital was given up. Lesson: checks work only while all sides accept the rules.
+
+End of the first period.
+
+Step 4: Government without a king. Beat the drum. "The path to the stream is spoilt. All adult men to the square!" A visitor says, "Take me to your king." In many Igbo communities there was none. Such a system is called acephalous: without a head, but not without order. Some towns, for example Onitsha, did have kings. Draw Figure 2.
+Family head, often called okpara: the oldest man; he held the ofo, a staff that stood for truth and right.
+Council of elders: heads of the families; prepared decisions.
+Village assembly: adult men spoke until there was agreement.
+Age grades: people of about the same age; cleared paths, defended the village, carried out decisions.
+Title societies such as the ozo; priests and oracles for difficult cases.
+Women's assemblies and the umuada, daughters of the lineage: women's matters, many markets, joint action.
+
+Step 5: Compare. Fill Figure 3 line by line: head, way to office, law-making, judges, checks, tax. The emirate was centralized, Oyo centralized with strong checks, the Igbo system decentralized and near to direct democracy, though women met apart and slaves had no say. Its merit is participation; its demerits are slow decisions and weak union against a strong enemy.
+
+Step 6: Lessons for today. Groups choose one idea from each system that a local government could use now: trained judges and an ordered treasury; a council that can say no; open meetings. Then they name one thing that we must not bring back.
+
+Board summary:
+Oyo: monarchy with checks. Alaafin: king. Oyomesi: seven chiefs, choose and can reject him. Ogboni: elders, grave cases, great decisions. Are-Ona-Kakanfo: army, outside the capital.
+Fall: Gaha, quarrels, Afonja, loss of tribute towns.
+Igbo system: acephalous (without a head); largest unit usually the village group or town.
+Family heads with ofo, council of elders, village assembly, age grades, title societies, oracles, women's assemblies.
+Decision by agreement after long talk.
+Emirate: one strong head under Islamic law. Oyo: king checked by councils. Igbo: no king, everybody checks.
+[eval] 1. State three powers of the Alaafin.
+2. Who were the Oyomesi, and how did they check the Alaafin?
+3. Why did the Are-Ona-Kakanfo live outside the capital?
+4. What does acephalous mean?
+5. State the role of (a) the village assembly (b) the age grades (c) the family head.
+6. Name two institutions through which Igbo women had influence.
+7. Compare the emirate and the Igbo system in three points.
+Answers:
+1. Any three: head of the executive, last court of appeal, control of titles, control of tribute.
+2. Seven chiefs led by the Bashorun. They chose and advised him and could reject him.
+3. So that the army could not threaten the throne and the capital.
+4. Without a head, that is without a central ruler.
+5. (a) Discusses and decides common matters (b) carry out decisions, clear paths, defend the village (c) leads the family, settles small cases, holds the ofo.
+6. Women's assemblies and the umuada.
+7. Any three from Figure 3: head, way to office, law-making, judges, checks, tax.
+[conc] Lift the calabash: "It was not just a bowl, because behind it stood ..." Beat the drum: "There was no king, but the path was repaired, because ..." Students finish both sentences.
+[assi] 1. Describe the system of checks and balances in the old Oyo Empire.
+2. Describe the political organisation of an Igbo village before colonial rule.
+3. Compare the three pre-colonial systems in head of government, law-making, judging and checks.
+4. "The Igbo system was the most democratic of the three." Do you agree? Give three reasons and one limit.

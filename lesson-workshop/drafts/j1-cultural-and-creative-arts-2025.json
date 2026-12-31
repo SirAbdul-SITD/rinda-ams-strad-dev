@@ -1,0 +1,933 @@
+{
+ "level": "JSS 1",
+ "subject": "Cultural and Creative Arts",
+ "names": [
+  "Cultural and Creative Arts",
+  "Cultural & Creative Arts",
+  "Cultural and Creative Art",
+  "CCA",
+  "C.C.A",
+  "C.C.A.",
+  "Creative Arts",
+  "Creative and Cultural Arts",
+  "Cultural and Creative"
+ ],
+ "curriculum": "2025",
+ "notes": [
+  {
+   "id": "j1-cultural-and-creative-arts-2025-1-01",
+   "term": 1,
+   "week": 1,
+   "topic": "Introduction to Arts",
+   "subtopic": "Meaning and branches of the arts",
+   "minutes": 40,
+   "covers": [
+    "Introduction to Art"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. define art in their own words.\n2. name the three main branches of the arts with two examples each.\n3. distinguish between fine art and applied art.\n4. state four reasons why people make art.",
+   "materials": "Chalkboard, a clay pot or cup, a piece of patterned cloth, a small drum or an empty tin with a stick, any picture from an old calendar.",
+   "previous_knowledge": "Students have drawn, sung, danced and acted in primary school.",
+   "introduction": "Put the pot, the cloth, the drum and the picture on a table. Say, \"One of these was made only to be looked at. One is made to be heard. Two are useful and beautiful at the same time. Which is which?\" Let three students come out and sort the objects. Keep the sorted groups on the table, because the lesson will give them their names.",
+   "presentation": "Step 1: What is art? Beat the drum softly, then hold up the picture. Ask, \"What did the drummer use? What did the painter use?\" Lead students to see that both used skill and imagination to make something that other people can hear or see. Write: Art is the use of skill and imagination to express ideas and feelings in a form that others can see, hear or watch. A stone on the road may be beautiful, but it is not art, because nobody made it. A stone carved into a head is art.\n\nStep 2: Three branches. Draw Figure 1 on the board and add the examples with the class.\nVisual arts are seen: drawing, painting, sculpture, textiles, graphics, crafts.\nPerforming arts are done in front of people: music, dance, drama.\nLiterary arts are made with words: poems, stories, plays.\nAsk, \"A play is written and also acted. Where does it belong?\" Explain that the written play is literary art and the acted play is performing art. Branches of art can work together.\n\nStep 3: Fine art and applied art. Visual arts have two groups. Fine art is made mainly for its beauty and meaning, such as a painting on a wall or a statue. Applied art is made to be used, but it is also designed to look good, such as pots, cloth, furniture, book covers and posters. Go back to the table. The calendar picture belongs with the works made for looking. The pot and the patterned cloth are applied art. The drum was used for music, which is a performing art, although the carver who made the drum body did applied art.\n\nStep 4: Why do people make art? Take ideas and complete the list: to express feelings; to tell stories and keep history; to teach; to decorate homes, bodies and places of worship; to entertain; to earn a living. For each reason ask for one example from the students' own community, for example a mural at a school gate that teaches children to wash their hands.\n\nStep 5: Quick sort. Read out ten words. Students show one finger for visual, two for performing and three for literary: sculpture (1), dance (2), poem (3), poster (1), drumming (2), short story (3), weaving (1), acting (2), painting (1), novel (3).\n\nBoard summary:\nArt is the use of skill and imagination to express ideas and feelings in a form that others can see, hear or watch.\nBranches of the arts:\n1. Visual arts: drawing, painting, sculpture, textiles, graphics, crafts.\n2. Performing arts: music, dance, drama.\n3. Literary arts: poems, stories, plays.\nFine art is made mainly for beauty and meaning, e.g. a painting or a statue.\nApplied art is made to be used and to look good, e.g. a pot, cloth or poster.\nWhy people make art: to express feelings, to keep history, to teach, to decorate, to entertain and to earn a living.\nDrawing: the branches of the arts (Figure 1).",
+   "evaluation": "1. What is art?\n2. Name the three main branches of the arts.\n3. Give two examples of performing arts.\n4. State the difference between fine art and applied art.\n5. Is a well-shaped stone found in a river a work of art? Give a reason.\n6. State four reasons why people make art.\nAnswers:\n1. The use of skill and imagination to express ideas and feelings in a form that others can see, hear or watch.\n2. Visual arts, performing arts and literary arts.\n3. Any two: music, dance, drama.\n4. Fine art is made mainly for beauty and meaning; applied art is made to be used and also to look good.\n5. No, because no person made it with skill and imagination.\n6. Any four: to express feelings, keep history, teach, decorate, entertain, earn a living.",
+   "conclusion": "Return to the four objects. Let one student name the branch of each object and another student say for what it was made. Remind the class that this year they will work in all the branches: they will draw, dye, mould, play, act and dance.",
+   "assignment": "1. List eight works of art you can see or hear at home and write the branch beside each one.\n2. Choose one useful object at home that is also beautiful. Draw it and write two sentences about it.\n3. Ask an older person about one work of art from your community. Write what it is used for.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "The branches of the arts",
+     "alt": "A tree. The arts divide into visual arts such as drawing and crafts, performing arts, which are music, dance and drama, and literary arts, which are poems, stories and plays."
+    }
+   ],
+   "same": "j1-cultural-and-creative-arts-1-01"
+  },
+  {
+   "id": "j1-cultural-and-creative-arts-2025-1-02",
+   "term": 1,
+   "week": 2,
+   "topic": "Introduction to Arts",
+   "subtopic": "Origin and history of art in Nigeria",
+   "minutes": 40,
+   "covers": [
+    "Introduction to Art"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. explain three ideas about how art began.\n2. name four old art cultures of Nigeria and locate them on a map.\n3. state the main material used in each of them.\n4. arrange the four cultures in order of time.",
+   "materials": "Chalkboard, sketch map of Nigeria, a piece of charcoal, a lump of clay or red earth, scrap paper.",
+   "previous_knowledge": "Students can define art and name its branches.",
+   "introduction": "Rub a piece of charcoal on scrap paper and draw a quick cow with it. Ask, \"Suppose that there is no shop, no paper and no pencil. What could you draw with, and on what?\" Collect answers such as charcoal, coloured earth, chalk, a sharp stone, a wall, a rock. Say, \"Then you know how the first artists worked.\"",
+   "presentation": "Step 1: How art began. Nobody wrote it down, for art is older than writing. We learn from what people left behind. In several parts of the world, people of very early times painted animals on the walls of caves and rocks with charcoal and coloured earth. In Nigeria, rock paintings of cattle can be seen at Birnin Kudu in Jigawa State. Give three ideas about the beginning of art.\nImitation: people copied the shapes, sounds and movements of nature.\nBelief: people made images, songs and dances for worship and ceremonies.\nCommunication: people drew signs and pictures to give messages and to remember events.\nPerhaps all three are true together.\n\nStep 2: Four great art cultures. Draw Figure 1 on the board and let students find each place.\nNok: named after a village in the south of Kaduna State. The people made human heads and figures of terracotta, that is baked clay, more than 2,000 years ago. Many heads have eyes shaped like triangles with a hole in the middle.\nIgbo-Ukwu: a town in Anambra State. A man who was digging in his compound found finely decorated bronze vessels and ornaments. They are about 1,000 years old.\nIfe: a Yoruba city in Osun State, known for heads of terracotta, bronze and copper that look very natural. Most were made between about the 12th and the 15th century.\nBenin: a kingdom whose capital is now Benin City in Edo State. Guilds of craftsmen cast plaques and heads in bronze and brass and carved ivory for the palace of the Oba, especially from about the 15th century.\n\nStep 3: Order of time. Draw a long line on the board and let four students stand along it with the name of one culture each: Nok, Igbo-Ukwu, Ife, Benin. Use Figure 2 to check. Point out that times overlap. One art did not stop on the day when another one began.\n\nStep 4: Caring for old works. Many old works were sold or carried away, some of them during the war against Benin in 1897. Today Nigeria asks for their return, and some have come back. Museums keep such works safe. Ask, \"What should you do if you find an old carved or baked object on a farm?\" Do not break, sell or clean it. Leave it in place if you can and tell a teacher, the community head or a museum.\n\nBoard summary:\nArt is older than writing. Early people painted on rocks and caves with charcoal and coloured earth, e.g. at Birnin Kudu in Jigawa State.\nIdeas about the origin of art: imitation of nature, belief and worship, communication.\nOld art cultures of Nigeria:\n1. Nok (Kaduna State): terracotta, more than 2,000 years ago.\n2. Igbo-Ukwu (Anambra State): decorated bronze, about 1,000 years ago.\n3. Ife (Osun State): natural-looking heads of terracotta, bronze and copper, about 12th to 15th century.\n4. Benin (Edo State): bronze, brass and ivory, especially from about the 15th century.\nTerracotta is baked clay.\nOld works are kept in museums. Do not break or sell them.\nDrawings: map (Figure 1) and time line (Figure 2).",
+   "evaluation": "1. Give three ideas about how art began.\n2. What is terracotta?\n3. Give the present state and one main material for each culture: Nok, Igbo-Ukwu, Ife, Benin.\n4. Which of the four cultures is the oldest?\n5. For whose palace did the craftsmen of Benin work?\n6. What should a farmer do who digs up an old terracotta head?\nAnswers:\n1. Imitation of nature, belief or worship, and communication.\n2. Baked clay.\n3. Nok: Kaduna, terracotta; Igbo-Ukwu: Anambra, bronze; Ife: Osun, terracotta or copper alloy (bronze, brass); Benin: Edo, bronze, brass or ivory.\n4. Nok.\n5. For the palace of the Oba.\n6. Not break, clean or sell it, but leave it in place if possible and report it to the community head, a teacher or a museum.",
+   "conclusion": "Call out a material or a clue, such as \"eyes like triangles\" or \"bronze vessels in a compound\", and let the class answer with the name of the culture and the state. End with the question, \"What will people find from us after a thousand years?\"",
+   "assignment": "1. Draw the time line of the four art cultures.\n2. Draw an outline map of Nigeria and mark the four places.\n3. With charcoal or pencil, draw one animal in the simple way of a rock painter.\n4. Write four sentences on why museums are important.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Places of old art in Nigeria",
+     "alt": "A map of Nigeria with five places: Birnin Kudu in the north, Nok in the middle, Ife in the south-west, Benin City in the south and Igbo-Ukwu in the south-east."
+    },
+    {
+     "n": 2,
+     "title": "Four art cultures in order of time",
+     "alt": "A time line from 2,500 years ago to today. Nok lies before 2,000 years ago, Igbo-Ukwu at about 1,000, Ife from about 900 to 500 years ago, and Benin from about 600 years ago to today."
+    }
+   ],
+   "same": "j1-cultural-and-creative-arts-1-02"
+  },
+  {
+   "id": "j1-cultural-and-creative-arts-2025-1-03",
+   "term": 1,
+   "week": 3,
+   "topic": "Art Tools and Equipment",
+   "subtopic": "What artists and craftspeople work with",
+   "minutes": 40,
+   "covers": [
+    "Art Tools and Equipment"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. distinguish between materials, tools and equipment.\n2. name materials and tools for six kinds of art and craft.\n3. match eight tools with their uses.\n4. state six rules for the safe use and care of tools.",
+   "materials": "Real tools as available (pencil, ruler, paint brush, needle, scissors, mallet), paper, clay, thread, wood scraps, chalkboard, cards for a sorting game.",
+   "previous_knowledge": "Students know the branches of the arts and some old works of art from Nigeria.",
+   "introduction": "Put a sheet of paper, a pencil and a small table or drawing board in front of the class. \"One of these becomes the work. One stays in my hand. One stays in the studio.\" Ask students to say which is which, and take these three sentences as the frame for the lesson.",
+   "presentation": "Step 1: Three words. A material is what the work is made of; it is used up: paper, paint, clay, wood, thread, glue. A tool is a thing held in the hand to draw, paint, shape, cut, join or measure: brush, ruler, needle, chisel. Equipment is larger and stays in the studio or workshop for a long time: easel, loom, kiln, potter's wheel, workbench. Test: Is a bead material or tool? Material. Is chalk a tool? It is held like one, but it is used up and stays on the board, so we count it as material.\n\nStep 2: Art by art. Fill in the table in Figure 1 with the class and add names in local languages.\nDrawing: paper, charcoal, ink; tools: pencil, eraser, ruler; equipment: drawing board, table.\nPainting: paint, water, canvas or paper; tools: brushes, palette (a board for mixing colours), palette knife; equipment: easel (a stand for the picture).\nPottery: clay, water, slip; tools: scraper, smooth pebble, cutting wire; equipment: wheel, kiln.\nWeaving: yarn, raffia; tools: shuttle, comb or beater, scissors; equipment: loom.\nCarving: wood, calabash; tools: adze, chisel, gouge, mallet, sandpaper; equipment: workbench.\nLeather work: tanned skins, thread, dye; tools: knife, awl, needle; equipment: cutting board.\nExplain slip: clay mixed with water to a cream, used as glue between two pieces of clay.\n\nStep 3: What does it do? Draw Figure 2 on the board. An adze has its blade across the handle and takes off large chips of wood. A gouge has a hollow blade and cuts grooves. An awl makes holes in leather before it is sewn. A shuttle carries the weft thread through the warp. Students act the movement of each tool without holding it, and the class guesses.\n\nStep 4: Choose well. Discuss four questions before buying: Is it right for the job? Is it strong and safe? Can we find it near us? Can we improvise? Examples: a chewed soft stick as a brush, a tin lid as a palette, a carton as a drawing board, a smooth stone as a polisher. An improvised tool must be safe: no loose blades, no broken glass.\n\nStep 5: Care and safety. One reason for each rule. Use a tool only for its own job. Cut away from the body. Carry points downwards. Give handles first. Clean tools after use, because paint, clay and glue harden. Oil metal parts against rust. Keep them in a rack where a missing one is noticed. Tell the teacher about a loose handle.\n\nBoard summary:\nMaterial: what the work is made of; it is used up, e.g. paper, paint, clay, wood, yarn.\nTool: held in the hand to draw, paint, shape, cut, join or measure, e.g. pencil, brush, chisel.\nEquipment: larger, stays in the studio or workshop, e.g. easel, loom, kiln, potter's wheel.\nEasel: stand for a picture. Palette: board for mixing colours.\nAdze: chips wood. Gouge: cuts grooves. Awl: makes holes in leather. Shuttle: carries the weft thread. Kiln: bakes clay.\nSlip: clay mixed with water, used to join clay.\nCare and safety: right tool for the job; cut away from the body; hand over handle first; clean, dry and oil; keep in a rack; report damage.\nDrawings: table of six arts (Figure 1), four craft tools (Figure 2).",
+   "evaluation": "1. What is the difference between a material and a tool?\n2. Give two examples of equipment.\n3. Who uses (a) a palette (b) a shuttle (c) a kiln?\n4. What is an easel?\n5. State four rules for the care or safe use of tools.\n6. Is paint a material, a tool or equipment? Give a reason.\nAnswers:\n1. A material becomes the work and is used up; a tool is held in the hand to do the work and can be used again.\n2. Any two: easel, drawing board, loom, kiln, potter's wheel, workbench.\n3. (a) a painter (b) a weaver (c) a potter\n4. A stand that holds a picture while it is painted.\n5. Any four from the board summary.\n6. A material, because it stays on the picture and is used up.",
+   "conclusion": "Sorting race: two teams place 15 word cards under Material, Tool and Equipment. The class corrects. Finish with a true question: \"Which is the most important tool of an artist?\" Accept hand, eye and patience.",
+   "assignment": "1. Make a table for drawing, painting and one craft with materials, tools and equipment.\n2. Visit a tailor, carpenter, sign writer or potter with an adult. Draw two tools and write their use.\n3. Describe one tool that you could improvise for drawing or painting, how to make it and how to keep it safe.\n4. A good brush costs 1,800 naira and lasts for 3 terms. A cheap one costs 700 naira and lasts for 1 term. Which one is cheaper for three terms, and by how much?\nAnswers:\n4. The cheap ones cost 3 × 700 = 2,100 naira for three terms. The good one costs 1,800 naira, so it saves 300 naira.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Materials, tools and equipment of six arts",
+     "alt": "A table with four columns, art, materials, tools and equipment, for drawing, painting, pottery, weaving, carving and leather work."
+    },
+    {
+     "n": 2,
+     "title": "Four craft tools",
+     "alt": "An adze with its blade across the handle, a gouge with a hollow blade, an awl with a sharp point, and a shuttle, pointed at both ends, with yarn inside."
+    }
+   ],
+   "from": "j2-cultural-and-creative-arts-1-05"
+  },
+  {
+   "id": "j1-cultural-and-creative-arts-2025-1-04",
+   "term": 1,
+   "week": 4,
+   "topic": "Drawing",
+   "subtopic": "Still life drawing and shading",
+   "minutes": 80,
+   "covers": [
+    "Drawing"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. explain the terms drawing, still life, outline and shading.\n2. use four methods of shading: hatching, cross-hatching, dots and blending.\n3. mark the light side, the dark side and the cast shadow of an object.\n4. draw a group of three objects in four stages.",
+   "materials": "Drawing paper or plain exercise book, HB pencil (a softer one such as 2B if available), eraser, a bottle, a cup and an orange or ball for each group or one group at the front, a torch or a window with light from one side.",
+   "previous_knowledge": "Students have drawn single objects in primary school and know basic shapes.",
+   "introduction": "Draw a plain circle on the board. Ask, \"Is this a ball, a plate, or a coin?\" Nobody can be sure. Now shade one side of it and put a shadow below. \"What is it now?\" Everybody says a ball. Tell the class that today they will learn how light and dark make a flat drawing look round.",
+   "presentation": "Step 1: The words. Drawing is making a picture with lines and marks, usually with pencil, charcoal, pen or chalk. A still life is a drawing or painting of things that do not move, such as fruits, bottles, pots and books. An outline is the line that shows the edge of a shape. Shading is making some parts darker to show light, shadow and roundness.\n\nStep 2: Light and shadow. Put the ball near the window. Let students point to the lightest place, the darker side and the shadow on the table. Draw Figure 1 on the board. The light comes from the upper left. So the light part is at the upper left, the dark part is at the lower right, and the cast shadow lies on the table on the side away from the light. Rule: first ask where the light comes from.\n\nStep 3: Four ways of shading. Draw the strips of Figure 2.\nHatching: lines side by side. The closer they lie, the darker it looks.\nCross-hatching: a second set of lines crosses the first.\nDots, also called stippling: many dots close together make a dark tone.\nBlending: the side of the pencil is moved gently and evenly, light to dark, without gaps.\nStudents draw four strips of 8 cm x 2 cm and fill each from light to dark. Then they draw one circle and shade it as a ball. Go round and look: does the dark part lie on the side away from the light?\nEnd of the first period.\n\nStep 4: Look before you draw. Arrange a bottle, a cup and an orange so that one stands partly in front of another. Teach measuring by eye: hold the pencil upright at arm's length, close one eye and compare. \"How many cups high is the bottle?\" If the cup goes about two and a half times into the bottle, the drawing must show the same. This is proportion. It matters more than fine details.\n\nStep 5: Draw in four stages. Use Figure 3 as a guide.\nStage 1: Mark lightly the height and width of the whole group in the middle of the paper.\nStage 2: Draw simple shapes: rectangle and narrow neck for the bottle, box for the cup, circle for the orange.\nStage 3: Round the corners, draw openings as ellipses, and rub out lines that are hidden.\nStage 4: Shade with one method, add the cast shadows and the line of the table.\nStudents draw the real group from their own seat. Remind them to look up often. Drawings will differ, because each person sees the group from another place. That is correct.\n\nStep 6: Gallery. Put the drawings on the desks. Students walk past quietly and tell one classmate, \"I like ... You could make ... darker.\" Nobody laughs at a work.\n\nBoard summary:\nDrawing: making a picture with lines and marks.\nStill life: a picture of things that do not move.\nOutline: the line that shows the edge of a shape.\nShading: making parts darker to show light, shadow and roundness.\nMethods of shading: hatching, cross-hatching, dots (stippling), blending.\nThe dark side and the cast shadow lie away from the light.\nStages of a still life:\n1. Mark the size of the group lightly.\n2. Draw simple shapes.\n3. Correct the outline and rub out hidden lines.\n4. Shade and add shadows.\nProportion: the right size of one part compared with another.\nDrawings: light on a ball (Figure 1), methods of shading (Figure 2), stages (Figure 3).",
+   "evaluation": "1. What is a still life?\n2. Name four methods of shading.\n3. The light comes from the right. On which side of the ball is the dark part?\n4. How do you make hatching look darker?\n5. Why do we first draw simple shapes?\n6. A bottle is 30 cm high and a cup is 10 cm high. If the cup is 4 cm high in your drawing, how high must the bottle be?\nAnswers:\n1. A drawing or painting of things that do not move, such as fruits and bottles.\n2. Hatching, cross-hatching, dots or stippling, and blending.\n3. On the left side.\n4. Draw the lines closer together or add a second set of lines.\n5. To get the size, place and proportion right before the details.\n6. 30 ÷ 10 = 3 times as high, so 3 x 4 cm = 12 cm.",
+   "conclusion": "Hold up one drawing with good proportion and one with good shading, with the owners' permission. Ask the class what each student did well. Remind everybody that drawing improves by looking and practising, not by talent alone.",
+   "assignment": "1. Draw two fruits and a cup at home with light from one side. Shade by hatching.\n2. Draw a tin twice: once with light from the left, once with light from the right.\n3. Fill four small squares with four different tones from very light to very dark.\n4. A pot is 24 cm high and 36 cm wide. You draw it 6 cm high. How wide must you draw it?\nAnswers:\n4. 24 ÷ 6 = 4, so the drawing is 4 times smaller. 36 ÷ 4 = 9 cm.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Light and shadow on a ball",
+     "alt": "Light comes from the upper left. The upper left of the ball is light, the lower right is dark, and the cast shadow lies on the table to the right."
+    },
+    {
+     "n": 2,
+     "title": "Four ways of shading",
+     "alt": "Four strips that go from light on the left to dark on the right: hatching with lines, cross-hatching with crossed lines, dots, and blending with even grey."
+    },
+    {
+     "n": 3,
+     "title": "A still life in four stages",
+     "alt": "Four pictures. 1: a light frame for the size. 2: rectangles and a circle. 3: a bottle, a cup and an orange with right outlines. 4: the same group shaded, with shadows."
+    }
+   ],
+   "same": "j1-cultural-and-creative-arts-1-04"
+  },
+  {
+   "id": "j1-cultural-and-creative-arts-2025-1-05",
+   "term": 1,
+   "week": 5,
+   "topic": "Fundamentals of Music",
+   "subtopic": "Sound, noise and the four properties of a musical sound",
+   "minutes": 40,
+   "covers": [
+    "Fundamentals of Music"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. define music, sound and noise.\n2. explain pitch, duration, loudness and tone colour.\n3. demonstrate high and low, long and short, loud and soft sounds.\n4. identify the property that changes when two sounds are compared.",
+   "materials": "Two bottles or cups with different amounts of water, a spoon, a drum or tin, a whistle or recorder, a rubber band on a tin.",
+   "previous_knowledge": "Students sing songs and know some Nigerian instruments from primary school.",
+   "introduction": "Ask everybody to close their eyes and be silent for half a minute. Then let them name every sound they heard: a bird, a motorcycle, a cough, a voice. Write them down. Ask, \"Which of these would you like to hear again? Which one would you put into a song?\"",
+   "presentation": "Step 1: Sound, noise, music. Stretch a rubber band over a tin and pluck it. Let students see it shake. Sound is what we hear when something vibrates, that is, moves quickly to and fro, and the air carries the vibration to our ears. A musical sound has regular vibrations and a clear pitch. Noise has irregular vibrations and no clear pitch, for example a falling tray. Music is sound that is arranged in a pleasing and meaningful way with rhythm and often melody. Point out that a drum or a rattle can sound like noise alone, but it becomes music when it is played in a pattern.\n\nStep 2: Pitch. Pitch is the highness or lowness of a sound. Tap two bottles, one nearly full of water and one nearly empty, with a spoon. The bottle with more water gives the lower sound when it is tapped. Draw the first row of Figure 1. Many vibrations in a second give a high pitch, few give a low pitch. A small bird sounds high; a big drum sounds low.\n\nStep 3: Duration and loudness. Duration is how long a sound lasts. Sing \"la\" for one clap, then for four claps. Loudness, also called intensity, is how strongly we hear a sound. Beat the drum softly and then firmly. Show the second row of Figure 1: the louder sound has taller waves, but the number of waves is the same, so the pitch has not changed. Warn the class: many people say \"high\" when they mean \"loud\". In music high belongs to pitch only.\n\nStep 4: Tone colour. Two students behind the class sing the same note one after the other. The others say who sang. How did they know? Every voice and every instrument has its own quality. We call it tone colour or timbre. That is how we tell a flute from a guitar on the radio.\n\nStep 5: What changed? Make pairs of sounds. Students write P (pitch), D (duration), L (loudness) or T (tone colour).\n1. A soft drum beat, then a strong one. (L)\n2. A short whistle, then a long one. (D)\n3. The full bottle, then the empty bottle. (P)\n4. A clap, then a tap on the desk. (T)\nLet two volunteers make new pairs for the class.\n\nBoard summary:\nSound is produced when something vibrates.\nMusical sound: regular vibrations, clear pitch. Noise: irregular vibrations, no clear pitch.\nMusic is sound arranged in a pleasing and meaningful way.\nProperties of a musical sound:\n1. Pitch: how high or low it is. Fast vibrations give high sounds.\n2. Duration: how long it lasts.\n3. Loudness (intensity): how strong or soft it is.\n4. Tone colour (timbre): the quality by which we know one voice or instrument from another.\n\"High\" does not mean \"loud\".\nDrawing: waves of high, low, loud and soft sounds (Figure 1).",
+   "evaluation": "1. How is sound produced?\n2. State one difference between a musical sound and noise.\n3. Name the four properties of a musical sound.\n4. Ada turns up the radio. Which property changes?\n5. How do we know a flute from a trumpet when both play the same note?\n6. Which has faster vibrations, the voice of a bird or the sound of a big drum?\nAnswers:\n1. By something that vibrates.\n2. A musical sound has regular vibrations and a clear pitch; noise has irregular vibrations and no clear pitch.\n3. Pitch, duration, loudness (intensity) and tone colour (timbre).\n4. Loudness.\n5. By their tone colour (timbre).\n6. The voice of a bird.",
+   "conclusion": "Sing one note with the class and change it four times: higher, longer, softer, and at last hummed instead of sung. After each change the students name the property. Ask them to listen for tone colour in the next song they hear.",
+   "assignment": "1. Copy the four properties and give your own example of each.\n2. Put different amounts of water in three cups that are alike. Tap them gently and arrange them from the lowest to the highest sound. Draw your result.\n3. Write five sounds you hear on your way home. Say whether each is a musical sound or noise.\nAnswers:\n2. The cup with the most water gives the lowest sound, the one with the least water gives the highest.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Waves of different sounds",
+     "alt": "Four waves drawn for the same length of time. High sound has nine waves, low sound three. Loud sound has tall waves and soft sound small ones, but both have five waves."
+    }
+   ],
+   "same": "j1-cultural-and-creative-arts-1-06"
+  },
+  {
+   "id": "j1-cultural-and-creative-arts-2025-1-06",
+   "term": 1,
+   "week": 6,
+   "topic": "Drawing",
+   "subtopic": "Perspective: drawing depth with one vanishing point",
+   "minutes": 80,
+   "covers": [
+    "Drawing"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. define perspective, eye level and vanishing point.\n2. state four signs of distance in a picture.\n3. draw a road with poles in one-point perspective.\n4. draw a box in one-point perspective.",
+   "materials": "Drawing paper, HB pencil, ruler at least 30 cm, eraser, a view along a road, corridor or fence, or a string and a chair to show it.",
+   "previous_knowledge": "Students can draw a still life with light and dark and can measure and draw lines with a ruler.",
+   "introduction": "Lead the class to the corridor or the gate and let them look along the wall for a minute. \"Hold up your thumb. Which is taller, your thumb or that pole?\" Then ask, \"The two sides of the road are equally far apart all the way. What do your eyes say?\" The eyes say that they meet. Back in class, that mystery gets a name.",
+   "presentation": "Step 1: Meaning. Perspective is a way of drawing things on a flat surface so that they look near or far, as the eye sees them. Signs of distance: things that are farther away look smaller, stand higher on the picture (if they are on the ground), lie closer together, look paler and show fewer details. One thing may also hide part of another behind it.\n\nStep 2: Three words. The eye level, also called horizon line, is a level line at the height of the viewer's eyes, where sky and flat ground seem to meet. If you sit, it is low; if you stand on a roof, it is high. The vanishing point (VP) is the point on this line where lines that go away from us seem to meet. In one-point perspective we look straight at the front of a thing, and all lines that go back meet in a single point.\n\nStep 3: A road. Draw Figure 1 on the board while the class draws along. The frame is 16 cm wide and 10 cm high.\n1. Draw the eye level 6 cm above the bottom.\n2. Mark the VP in the middle, 8 cm from each side.\n3. Mark 3 cm to the left and 3 cm to the right of the middle on the bottom line. Join both points to the VP. That is the road.\n4. Draw the first pole near the right side, 7 cm high. Join its top and its foot lightly to the VP. All other poles of the same height fit exactly between these two guide lines.\n5. Put the poles closer and closer together, the farther away they are.\nRub out the guide lines at the end.\nEnd of the first period.\n\nStep 4: A box. Use Figure 2. Draw the eye level and the VP near the top. Draw a rectangle below it, 5 cm x 3 cm: this is the front. Join its upper corners, and the lower corner on the side of the VP, to the VP. Draw the back edges parallel to the front edges between these lines. Go over the edges of the box and rub out the rest. Ask, \"Which sides do you see when the box lies below the eye level and to the left of the VP?\" The top and the right side. If the box hung above the eye level, we would see the bottom.\n\nStep 5: Use it. Students turn the box into a thing: table, bus, shop, radio. All new lines that go back must also run to the VP; upright lines stay upright, level front lines stay level.\n\nStep 6: Correct. Partners lay a ruler along the edges that go back. Do they all hit the VP? The most common mistake is a line which is drawn \"by feeling\" and misses it.\n\nBoard summary:\nPerspective: drawing things on a flat surface so that they look near or far, as the eye sees them.\nSigns of distance: farther things look smaller, stand higher on the ground of the picture, lie closer together, are paler and show less detail.\nEye level (horizon line): a level line at the height of the viewer's eyes.\nVanishing point (VP): the point where lines that go away from us seem to meet.\nOne-point perspective: the front is seen straight on; all lines that go back meet in one VP.\nUpright lines stay upright.\nBelow the eye level we see the top of a box; above it we see the bottom.\nDrawings: a road with poles (Figure 1), a box (Figure 2).",
+   "evaluation": "1. What is perspective?\n2. State three signs of distance in a picture.\n3. What is the vanishing point?\n4. Where does the eye level lie when you sit on the ground, high or low?\n5. A box lies below the eye level. Do we see its top or its bottom?\n6. How can you check a drawing in one-point perspective?\nAnswers:\n1. A way of drawing things on a flat surface so that they look near or far, as the eye sees them.\n2. Any three: smaller, higher in the picture, closer together, paler, fewer details, partly hidden.\n3. The point on the eye level where lines that go away from us seem to meet.\n4. Low.\n5. Its top.\n6. Lay a ruler along the edges that go back; all must meet in the vanishing point.",
+   "conclusion": "Ask one student to explain why the road looks narrow in the distance although it is not. Then let everybody hold up a drawing at arm's length and choose one in the row through which they could \"walk in\".",
+   "assignment": "1. Draw a corridor or a street in one-point perspective.\n2. Draw three boxes: one to the left of the VP, one to the right, one above the eye level.\n3. Look from a window or gate. Write three things that show distance.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "A road in one-point perspective",
+     "alt": "A picture 16 cm wide with the eye level 6 cm above the bottom. The edges of the road meet in the vanishing point VP. The poles on the right become smaller and closer together towards it."
+    },
+    {
+     "n": 2,
+     "title": "A box in one-point perspective",
+     "alt": "The front of the box is a rectangle of 5 cm by 3 cm. Broken guide lines run from its corners to the vanishing point on the eye level. Top and right side lie between these lines."
+    }
+   ],
+   "from": "j2-cultural-and-creative-arts-2-01"
+  },
+  {
+   "topic": "Music",
+   "subtopic": "Meaning, kinds and simple forms of music",
+   "minutes": 40,
+   "objectives": "By the end of the lesson, students should be able to:\n1. define music and tell it apart from single sounds.\n2. distinguish between vocal and instrumental music.\n3. describe folk, sacred, art and popular music with an example of each.\n4. identify call and response, verse and chorus, the A B A form and the round.",
+   "materials": "Chalkboard, the song of Step 3 on the board, two sticks for the beat, slips of paper with the names of the four kinds of music.",
+   "previous_knowledge": "Students know that a musical sound has pitch, duration, loudness and tone colour.",
+   "introduction": "Drop a bunch of keys. Then tap the same keys in a steady beat and hum with them. Ask, \"Which one was music, and what did I add?\" Collect: order, a beat, a tune, a plan. Keep the word \"plan\" on the board, because the lesson will come back to it.",
+   "presentation": "Step 1: What is music? Music is sound arranged in time by people so that it has order and expresses something. One knock is a sound; knocks in a pattern can become music. Music made by the voice is vocal music. Music made only by instruments is instrumental music. Many songs join both: the voice leads and the instruments accompany it, that is, they support it.\n\nStep 2: Four kinds. Mix the four slips and let students match them with these descriptions.\nFolk music belongs to a people and is learnt by ear: work songs, moonlight songs, lullabies. Often nobody knows who made it.\nSacred music serves worship: hymns, chants, religious songs of the different faiths. We listen to the music of others with respect.\nArt music is written down by a trained composer and is played for people who sit and listen.\nPopular music is made for many listeners, for dance and for sale: highlife, juju, fuji, afrobeat.\nOne song can move from one kind to another. Ask for an example of each kind that may be sung in class.\n\nStep 3: A song with a plan. Teach the words by speaking them in rhythm, then on two or three easy notes, C, D and E.\nLeader: Who will wake the sleepy sun?\nAll: Cockerel, cockerel, you are the one!\nLeader: Who will sweep the yard today?\nAll: Bring your brooms and come this way!\nThe leader calls and the group answers. This plan is named call and response. It is common in Nigerian work and festival songs. Let three students invent a new call of seven syllables; the class answers.\n\nStep 4: The word form. Form is the plan of a piece: which part comes first, what returns and what is new. We name the parts with letters. Draw Figure 1.\nVerse and chorus: the words of the verse change, the chorus stays the same.\nA B: one part, then a different part.\nA B A: the first part comes back after a different one, like a journey that ends at home.\nRound: all sing the same tune, but the groups begin one after another.\nTest with claps: A is four slow claps, B is eight quick taps on the table. Clap A B A. Half of the class claps, the other half shows the letters with the fingers. Then change to A B and ask what is missing at the end.\n\nStep 5: Find the plan. Sing one song which the whole class knows. Pairs decide: Does a leader call? Does a part return with the same words? Which kind of music is it? Compare the answers and accept two when both have a good reason.\n\nBoard summary:\nMusic: sound arranged in time by people so that it has order and expresses something.\nVocal music: made with the voice. Instrumental music: made only with instruments.\nKinds: folk (of a people, learnt by ear); sacred (for worship); art (written by a trained composer, for listening); popular (for many people and for dance).\nForm: the plan of a piece.\nCall and response: a leader calls, the group answers.\nVerse and chorus: the verse has new words, the chorus stays the same.\nA B: two different parts. A B A: the first part returns.\nRound: the same tune, begun one after another.\nDrawing: four musical forms (Figure 1).",
+   "evaluation": "1. What is music?\n2. What is the difference between vocal and instrumental music?\n3. Name the kind of music: (a) a lullaby from grandmother (b) a hymn (c) a highlife song for a dance.\n4. In which form does a group answer a leader?\n5. Which part of a song keeps its words, the verse or the chorus?\n6. A piece begins with a slow part, goes on with a quick part and ends with the slow part again. Write its form in letters.\nAnswers:\n1. Sound arranged in time by people so that it has order and expresses something.\n2. Vocal music is made with the voice; instrumental music is made only with instruments.\n3. (a) folk (b) sacred (c) popular\n4. Call and response.\n5. The chorus.\n6. A B A.",
+   "conclusion": "Clap one of the forms without a word. The class writes its letters or name in the air. The pair that is right first chooses the next form. End with the cockerel song, sung once loudly and once so softly that the sun is not disturbed.",
+   "assignment": "1. Write two new calls and two answers for the song of the cockerel. Keep the same beat.\n2. Listen to three pieces of music at home or in the street. Make a table: name or first words, vocal or instrumental, kind.\n3. Invent an A B A rhythm with your hands. Draw it with circles for loud claps and dots for soft ones.\n4. A song has four verses of 20 seconds each. After every verse comes a chorus of 15 seconds. How long is the song?\nAnswers:\n4. 4 × 20 = 80 seconds; 4 × 15 = 60 seconds; together 140 seconds, that is 2 minutes 20 seconds.",
+   "id": "j1-cultural-and-creative-arts-2025-1-07",
+   "term": 1,
+   "week": 7,
+   "covers": [
+    "Music"
+   ],
+   "figures": [
+    {
+     "n": 1,
+     "title": "Four musical forms",
+     "alt": "Boxes in the order of time. 1: leader, all answer, leader, all answer. 2: verse 1, chorus, verse 2, chorus. 3: A B, and A B A, in which the first part returns. 4: in a round three groups sing the same tune and begin one after another."
+    }
+   ]
+  },
+  {
+   "topic": "Drawing",
+   "subtopic": "Drawing from nature and the human figure",
+   "minutes": 80,
+   "objectives": "By the end of the lesson, students should be able to:\n1. define nature drawing and figure drawing.\n2. draw a leaf or small plant from observation in three stages.\n3. state the main proportions of a standing adult.\n4. draw a standing figure with the head as a measure.",
+   "materials": "Drawing paper, HB and 2B pencils, eraser, ruler, fresh leaves or a small potted plant for each group, a string about 2 m long.",
+   "previous_knowledge": "Students have drawn a still life, can shade, and know how things look near and far.",
+   "introduction": "Ask the class to draw a leaf from memory in one minute. Then give out real leaves and let students lay them beside the drawings. \"What did your memory leave out?\" (Teeth of the edge, bends, small veins, holes.) Say, \"Today the eye is the teacher and the hand is the pupil.\"",
+   "presentation": "Step 1: Two words. Nature drawing means drawing plants, animals, stones, water and other things of nature from observation. Figure drawing means drawing the human body, standing, sitting or moving. In both, the artist first looks for the big shape and only then for details.\n\nStep 2: Look at the leaf. Put four questions on the board. Is it long or round? Where is it widest? Is its edge smooth, wavy or toothed? How do the veins leave the middle? Measure with the pencil: How many times does the width go into the length? A mango leaf, for example, is long and narrow; its width may go into its length four times.\n\nStep 3: Draw it in three stages. Follow Figure 1.\n1. Draw one light curve for the middle vein. Mark top, bottom and the widest place.\n2. Draw the outline from mark to mark. Real leaves bend, so the two halves are not equal.\n3. Add the main veins, which get thinner towards the edge. Shade beside the veins, not on them, and darken the stalk.\nWalk round and ask, \"Where did you see that line?\" Students who are ready add the stem and a second leaf that partly hides the first.\nEnd of the first period.\n\nStep 4: Measure a person. Invite two volunteers of different height. With their consent, show with the string, without touching them, the height of the head from the top to the chin, and count how often it goes into the whole height. An adult is about seven to eight heads tall. Children have a larger head for their size: a small child is only about four to five heads tall. Never laugh about a body; people differ, and an artist is glad of it.\n\nStep 5: The ladder of heads. Draw Figure 2 with seven and a half equal parts. The chin is at line 1. The body divides in the middle at the hip joint, a little below line 3 and a half. The knees are near line 5 and a half. The elbow is near the waist, and the fingertips reach the middle of the upper leg. Shoulders are about two head heights wide for a strong adult, a little less for others. If one head is drawn 2 cm high, the whole adult is 7.5 × 2 = 15 cm high.\n\nStep 6: Draw and check. One student stands for five minutes, then another. The class draws a line for the back, the ladder of heads in light lines, simple egg shapes for chest, hips, arms and legs, and last the outline with clothes. Partners check with the pencil: seven to eight heads? Hands long enough? The most common mistake is a head that is too large.\n\nBoard summary:\nNature drawing: drawing things of nature from observation.\nFigure drawing: drawing the human body.\nFirst the big shape, then the parts, details last.\nLeaf: middle vein, outline, side veins, light and dark.\nAdult: about 7 to 8 heads tall. Small child: about 4 to 5 heads.\nMiddle of the body: hip joint. Knees: near line 5 and a half. Fingertips: middle of the upper leg.\nHead 2 cm high: adult 7.5 × 2 = 15 cm.\nDrawings: a leaf in three stages (Figure 1), a standing adult (Figure 2).",
+   "evaluation": "1. What is figure drawing?\n2. What do we draw first when we draw a leaf?\n3. About how many heads tall is an adult?\n4. Where is the middle of a standing adult?\n5. How far down do the fingertips reach?\n6. A drawn head is 3 cm high. How high should an adult of seven and a half heads be?\n7. How does the body of a small child differ from that of an adult?\nAnswers:\n1. Drawing the human body, standing, sitting or moving.\n2. A light curve for the middle vein.\n3. About seven to eight.\n4. At the hip joint.\n5. To the middle of the upper leg.\n6. 7.5 × 3 = 22.5 cm.\n7. Its head is larger for its size; it is only about four to five heads tall.",
+   "conclusion": "Lay the memory leaf and the observed leaf beside each other. Two students say what changed. Then all stand up, find with their own hands the middle of the upper leg, the elbow and the waist, and sit down like models who have earned a rest.",
+   "assignment": "1. Draw a small plant or branch from observation. Show at least three leaves that point in different directions.\n2. Draw a member of your family who agrees to stand for ten minutes. Use the ladder of heads.\n3. You want to draw an adult of seven and a half heads on a sheet, 30 cm high in all. How high must the head be?\n4. Write three sentences: Why does an artist draw from observation and not only from memory?\nAnswers:\n3. 30 ÷ 7.5 = 4 cm.",
+   "id": "j1-cultural-and-creative-arts-2025-1-08",
+   "term": 1,
+   "week": 8,
+   "covers": [
+    "Drawing"
+   ],
+   "figures": [
+    {
+     "n": 1,
+     "title": "A leaf in three stages",
+     "alt": "Stage 1: a light curve for the middle vein with marks at the bottom, at the widest place and at the top. Stage 2: the outline with two unequal halves. Stage 3: side veins, light shading beside the veins and a dark stalk."
+    },
+    {
+     "n": 2,
+     "title": "A standing adult, seven and a half heads tall",
+     "alt": "A simple standing figure beside a ladder of head heights numbered 0 to 7 and a half. The chin is at 1, the elbow a little above 3, the hip joint at the middle, the fingertips at the middle of the upper leg, the knee near 5 and a half."
+    }
+   ]
+  },
+  {
+   "id": "j1-cultural-and-creative-arts-2025-1-09",
+   "term": 1,
+   "week": 9,
+   "topic": "Types of Crafts",
+   "subtopic": "Crafts of Nigeria, their materials and products",
+   "minutes": 40,
+   "covers": [
+    "Craft"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. define craft and craftsperson.\n2. name eight crafts practised in Nigeria.\n3. state the main material and two products of six crafts.\n4. link five crafts with places that are known for them.",
+   "materials": "Chalkboard, some craft products brought by students (basket, clay pot, calabash, leather purse, beads, woven cloth), word cards.",
+   "previous_knowledge": "Students know that applied art is made to be used and to look good.",
+   "introduction": "Play \"Guess what I hold\". One student stands with closed eyes and feels an object, such as a basket. The student says what it is made of and how it may have been made. Repeat with a calabash and a leather purse. Ask, \"Did a machine make these or a hand?\"",
+   "presentation": "Step 1: What is craft? A craft is a skill of making useful or decorative things by hand, with simple tools. A person who does it well is a craftsperson. Craft joins two things: use and beauty. A basket that looks good but falls apart is a bad craft. In old times children learnt a craft from parents or a master. Many still do, and others learn it in schools.\n\nStep 2: Crafts and their materials. Draw Figure 1 on the board. Point to each object and ask for craft, material and other products. Build this list.\nPottery: clay; pots, plates, water coolers.\nWeaving: threads of cotton or silk, raffia, cane, grass; cloth, mats, baskets, hats.\nCarving: wood, calabash, ivory in old times; stools, doors, masks, spoons.\nLeather work: skins of goats, sheep and cattle; bags, shoes, cushions.\nMetal work: iron, brass, bronze, silver; hoes, trays, jewellery.\nDyeing: cloth and dye; adire, batik.\nBead work: glass, stone, coral, seeds; necklaces, caps, bags.\nExplain that ivory comes from elephants. Today the trade in it is not allowed, because elephants must be protected. Carvers use wood or bone instead.\n\nStep 3: Places. Let students say what their own area makes. Then add well-known examples:\nKano: dye pits and leather. Bida in Niger State: brass, glass beads. Abeokuta in Ogun State: adire cloth. Benin City: bronze casting. Akwete in Abia State and Iseyin in Oyo State: woven cloth. Ikot Ekpene in Akwa Ibom State: raffia work and carving. Suleja in Niger State: pottery.\nExplain that a craft often grows where its material is found. Raffia palms grow in wet southern areas, while many cattle and goats are reared in the north.\n\nStep 4: Matching relay. Give half of the class cards with crafts and the other half cards with materials or products. At a signal each student finds the partner. Pairs read their cards aloud: \"Pottery, clay, water pot.\"\n\nStep 5: Why crafts matter. Discuss: they give work and income, produce things for daily use, keep our culture alive, attract visitors, and use materials found near us. Ask, \"Why should you pay a fair price for a hand-made basket?\" Lead to the time and skill in it.\n\nBoard summary:\nA craft is a skill of making useful or decorative things by hand.\nCraft, material, products:\n1. Pottery: clay; pots, plates.\n2. Weaving: thread, raffia, cane; cloth, mats, baskets.\n3. Carving: wood, calabash; stools, doors, masks.\n4. Leather work: animal skin; bags, shoes.\n5. Metal work: iron, brass, bronze; hoes, trays, jewellery.\n6. Dyeing: cloth and dye; adire, batik.\n7. Bead work: glass, stone, coral, seeds; necklaces, caps.\nPlaces: Kano (dyeing, leather), Bida (brass, glass beads), Abeokuta (adire), Benin City (bronze), Akwete and Iseyin (woven cloth), Ikot Ekpene (raffia).\nImportance: income, useful goods, culture, tourism, use of local materials.\nDrawing: six craft products (Figure 1).",
+   "evaluation": "1. What is a craft?\n2. Name the main material of (a) pottery (b) leather work (c) weaving a basket.\n3. Name two products of carving.\n4. Which craft is each place known for? (a) Abeokuta (b) Bida (c) Akwete\n5. Why does raffia work grow in wet southern areas?\n6. State three ways in which crafts help a community.\nAnswers:\n1. A skill of making useful or decorative things by hand.\n2. (a) clay (b) animal skin (c) cane or raffia.\n3. Any two: stools, doors, masks, spoons.\n4. (a) adire, or dyeing (b) brass work or glass beads (c) woven cloth.\n5. Because raffia palms, which give the material, grow there.\n6. Any three: they give income, useful goods, keep culture alive, attract visitors, use local materials.",
+   "conclusion": "Let each row of students name one craft, its material and a product without repeating what another row said. Thank those who brought objects, and return each object to its owner in good condition.",
+   "assignment": "1. Make a table with three columns, craft, material and product, for six crafts.\n2. Find one craftsperson near your home with an adult. Write what he or she makes and three tools used.\n3. Draw one craft product from your home and write what it is made of.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Six craft products",
+     "alt": "Six pictures: a clay pot, a cane basket, a patterned woven cloth, a carved wooden stool, a leather bag and a string of beads."
+    }
+   ],
+   "same": "j1-cultural-and-creative-arts-1-03"
+  },
+  {
+   "id": "j1-cultural-and-creative-arts-2025-1-10",
+   "term": 1,
+   "week": 10,
+   "topic": "Drama and Theatre",
+   "subtopic": "Definition of drama and theatre",
+   "minutes": 40,
+   "covers": [
+    "Drama"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. define drama and theatre.\n2. state three differences between drama and theatre.\n3. name the things a theatre performance needs.\n4. perform a very short scene and point out its parts.",
+   "materials": "Chalkboard, a scarf, a walking stick, a bag, an open space in the classroom marked with chalk.",
+   "previous_knowledge": "Students have taken part in role play in primary school and know drama as a performing art.",
+   "introduction": "Without a word, walk in slowly with the stick, a hand on your back, look for something on the floor, find a coin, and dance with joy. Then ask, \"Who was I? What was my problem? How did it end? Where was the stage? Who was the audience?\" The class has seen its first performance of the year.",
+   "presentation": "Step 1: Drama. The word drama comes from a Greek word that means \"to do\" or \"to act\". Drama is a story told through action and speech by people who play characters. It imitates life. There is a story, there are characters, and there is usually a problem that must be solved. When Musa pretends to be a strict landlord and Ngozi a tenant who cannot pay, they make drama, even without a stage.\n\nStep 2: Theatre. The word theatre comes from a Greek word for a place for seeing. It has two meanings. First, it is the place where plays are performed: a hall, an open-air stage, a village square. Second, it is the whole art of putting on a performance for an audience, with actors, director, stage, costumes, lights and music. Draw Figure 1 on the board and let students name what they see. A performance needs four things at least: a story, performers, a place and an audience. All the other things help.\n\nStep 3: Differences. Build a table with the class.\nDrama is the story in action; theatre is the place and the whole art of performing it.\nDrama may exist on paper as a written play; theatre exists only while it is performed.\nDrama is one kind of performance; theatre can also hold dance, music, puppets or storytelling.\nUse a picture from daily life: the recipe and the food are not the same as the restaurant with its cooks, tables and guests. Ask students to say which one is like drama and which one is like theatre.\n\nStep 4: One-minute scenes. Mark a stage with chalk. Groups of five prepare for five minutes a scene of one minute: a customer finds that the tomatoes under the fresh ones are bad; or a pupil brings back a lost purse. Two groups perform. The class answers: What was the story? Who were the characters? What was the problem? What made it theatre? Teach good manners of an audience: be quiet, do not call out names, clap at the end.\n\nBoard summary:\nDrama comes from a Greek word meaning \"to do\" or \"to act\".\nDrama is a story told through action and speech by people who play characters.\nTheatre comes from a Greek word for a place for seeing.\nTheatre is (a) the place where plays are performed, and (b) the whole art of putting on a performance for an audience.\nDifferences:\n1. Drama is the story in action; theatre is the place and the art of showing it.\n2. Drama can be written on paper; theatre exists only in performance.\n3. Theatre includes dance, music and puppets as well as drama.\nA performance needs a story, performers, a place and an audience.\nDrawing: a stage and its audience (Figure 1).",
+   "evaluation": "1. What does the Greek word behind \"drama\" mean?\n2. Define drama.\n3. Give the two meanings of theatre.\n4. State two differences between drama and theatre.\n5. Name the four things every performance needs.\n6. How should an audience behave?\nAnswers:\n1. To do or to act.\n2. A story told through action and speech by people who play characters.\n3. The place where plays are performed, and the whole art of putting on a performance for an audience.\n4. Any two of the three on the board summary.\n5. A story, performers, a place and an audience.\n6. Quietly and with respect; no calling out; clapping at the end.",
+   "conclusion": "Read four short sentences, such as \"The hall was full and the lights went out\" and \"He wrote it in three acts\". Students call \"drama\" or \"theatre\". Praise the groups that acted and ask the others to keep their scenes for later in the year.",
+   "assignment": "1. Write the difference between drama and theatre in your own words.\n2. Think of a performance you have seen at school, in a place of worship or on television. Name its story, two characters and the place.\n3. Write a scene of six lines between a bus conductor and a passenger who has no change.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "A play in a theatre",
+     "alt": "A stage with curtain. Two actors stand before a painted house, the set. In front of the stage sits the audience, seen from behind."
+    }
+   ],
+   "same": "j1-cultural-and-creative-arts-1-09"
+  },
+  {
+   "id": "j1-cultural-and-creative-arts-2025-1-11",
+   "term": 1,
+   "week": 11,
+   "topic": "Drama",
+   "subtopic": "Elements of drama: plot, character, dialogue, conflict, setting and theme",
+   "minutes": 40,
+   "covers": [
+    "Drama"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. define plot, character, dialogue, conflict, setting and theme.\n2. arrange the five parts of a plot.\n3. identify the elements in a short play.\n4. plan a plot for a scene of their own.",
+   "materials": "Chalkboard, the short play in Step 1 written on the board or on paper, four volunteers to read.",
+   "previous_knowledge": "Students can define drama and theatre and have acted a short scene.",
+   "introduction": "Ask, \"What do you need to cook jollof rice?\" Write rice, tomatoes, pepper, oil, salt. \"Take away the rice. Is it still jollof rice?\" Then say that a play too has ingredients. Today the class will look into the pot of a playwright.",
+   "presentation": "Step 1: Read a small play. Four students read it with feeling.\nThe Borrowed Bicycle. A compound in Lafia, early morning.\nBala: Papa, the bicycle is gone! My exam begins at eight.\nPapa: Did you lock it?\nBala: Musa borrowed it yesterday. He promised to return it at night.\nMusa (enters slowly): Good morning. I have bad news. I had a puncture and I was afraid to tell you.\nMama: Fear has made it worse. If you had come last night, we would have repaired it.\nMusa: I am sorry. My uncle is waiting outside with his motorcycle. He will take you to school now.\nBala: Then let us go. Tonight we repair it together.\n\nStep 2: The elements. Explain each and let students find it in the play.\nPlot: the events in their order. The bicycle is missing, Musa confesses, a way is found.\nCharacters: the persons in the play. Bala, Papa, Mama, Musa. The most important one is the main character.\nDialogue: the words that the characters speak to one another. In a script the name of the speaker stands first.\nConflict: the struggle or problem. Bala must get to the exam but has no bicycle; Musa struggles with his own fear. Without conflict there is no drama.\nSetting: the time and place. Early morning, a compound in Lafia.\nTheme: the main idea or lesson. Tell the truth early; a small problem grows in silence.\n\nStep 3: The shape of a plot. Draw Figure 1 on the board and place the events on it.\n1. Beginning (exposition): we learn who, where and what. Bala needs the bicycle.\n2. Rising action: the problem grows. The bicycle is gone and time is short.\n3. Climax: the point of highest tension. Musa confesses.\n4. Falling action: the knot is untied. The uncle offers a ride.\n5. End (resolution): the conflict is settled. They will repair the bicycle together.\nCompare it with climbing a hill and coming down again.\n\nStep 4: Plan your own. Groups choose one conflict: a broken window, a lie about school fees, two friends who want the same prize. They fill in six lines, one for each element, then draw the hill and write five short events on it. One group presents, and the class checks: \"Is there really a climax?\"\n\nBoard summary:\nElements of drama:\n1. Plot: the events of the play in their order.\n2. Characters: the persons in the play.\n3. Dialogue: the words the characters speak to one another.\n4. Conflict: the struggle or problem.\n5. Setting: the time and place.\n6. Theme: the main idea or lesson.\nParts of a plot: beginning, rising action, climax, falling action, end.\nThe climax is the point of highest tension.\nWithout conflict there is no drama.\nDrawing: the hill of the plot (Figure 1).",
+   "evaluation": "1. Name the six elements of drama.\n2. What is dialogue?\n3. What is the setting of \"The Borrowed Bicycle\"?\n4. What is the conflict of the play?\n5. Which part of the plot has the highest tension?\n6. State a theme of the play.\nAnswers:\n1. Plot, characters, dialogue, conflict, setting, theme.\n2. The words that characters speak to one another.\n3. A compound in Lafia, early in the morning.\n4. Bala has an exam at eight, but his bicycle is missing, because Musa did not bring it back and was afraid to say so.\n5. The climax.\n6. For example: tell the truth early, because silence makes a problem worse.",
+   "conclusion": "Say, \"Take one element out.\" Remove the conflict: Musa brings the bicycle back at night and all is well. Ask, \"Would you watch this play?\" Students explain in one sentence why conflict is the salt of drama.",
+   "assignment": "1. Write the meaning of the six elements with an example from any story you know.\n2. Draw the hill of the plot for the story of the tortoise or another folk tale.\n3. Write a new ending for \"The Borrowed Bicycle\" in five lines of dialogue.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "The hill of the plot",
+     "alt": "A line that climbs to a high point and comes down again, with five numbers: beginning, rising action, climax at the top, falling action, end. Beside each stands an event of the play about the bicycle."
+    }
+   ],
+   "from": "j1-cultural-and-creative-arts-2-07"
+  },
+  {
+   "topic": "Clay",
+   "subtopic": "Clay: where it comes from, its kinds, uses and preparation",
+   "minutes": 40,
+   "objectives": "By the end of the lesson, students should be able to:\n1. define clay and state three of its properties.\n2. distinguish between primary and secondary clay.\n3. name four kinds of clay and one use of each.\n4. describe the steps of preparing clay for modelling.",
+   "materials": "A little dry clay, a lump of moist clay, some sand, a bowl of water, a cloth or sieve, a plastic bag, water and soap for washing hands.",
+   "previous_knowledge": "Students know pottery as a Nigerian craft and slip as the glue between pieces of clay.",
+   "introduction": "Give one student a lump of moist sand and another a lump of moist clay. Both must roll a thin snake and bend it into a ring. The sand falls apart. Ask, \"What can clay do that sand cannot?\" Write the answer in the words of the students: \"It obeys the hand and keeps the shape.\"",
+   "presentation": "Step 1: What is clay? Clay is a fine, heavy earth which becomes soft and easy to shape when it is wet, keeps its shape when it dries and becomes hard for ever when it is fired. The power to take and keep a shape is called plasticity. Two more properties: clay shrinks when it dries, and dry clay goes soft again in water, but fired clay does not. Put a dry piece into the bowl now and look at it at the end.\n\nStep 2: How it is born. Clay comes from rock that has been broken down by water and weather over a very long time. Draw Figure 1. Primary clay stays where its mother rock was. It is often white and rather pure, but less plastic. Secondary clay was carried away by water and settled at river banks, in valleys and swamps. On the way it became finer and mixed with iron and plant remains, so it is more plastic and often grey, brown or red.\n\nStep 3: Kinds and uses.\nKaolin: white, mostly primary; for white wares, paint, paper and medicines.\nBall clay: very plastic secondary clay; mixed with others to make them easier to shape.\nFire clay: stands great heat; for bricks inside kilns and stoves.\nEarthenware clay: contains iron and is usually red or brown when fired; for pots, tiles, bricks and lamps. This is the clay of most village potters.\nKaolin and other clays are found in many states of Nigeria. Ask, \"Where near us do people dig clay or make blocks and pots?\" Safety: students do not dig alone at river banks or in pits, because the edge can fall in.\n\nStep 4: Preparing clay. Follow Figure 2 and let students do steps 2 and 5 with a small amount.\n1. Dig clean clay below the top soil, dry it and break it up.\n2. Pick out stones, roots and glass.\n3. Soak it in water until it falls apart.\n4. Pass it through a sieve or cloth, let the clay sink and pour off the clear water.\n5. Dry it on a board until it does not stick, then knead it. Kneading drives out air, which can burst a pot in the fire.\n6. Wrap it in plastic and let it rest for some days.\nPound and sweep with a little water, because clay dust is bad for the lungs.\n\nStep 5: Shrinkage. A clay tile was 20 cm long when wet and 18 cm after drying and firing. It lost 2 cm. 2 out of 20 is 10 per cent. \"What must a potter do who wants a cup of a fixed size?\" (Make it a little larger.) Look at the dry piece in the bowl again: it has become mud. All wash their hands.\n\nBoard summary:\nClay: fine earth, soft when wet, keeps its shape, hard for ever when fired.\nPlasticity: the power to take and keep a shape.\nPrimary clay: stays where the rock was; often white, less plastic.\nSecondary clay: carried by water; finer, more plastic, often grey, brown or red.\nKinds: kaolin, ball clay, fire clay, earthenware clay.\nPreparing: dry and break, pick out stones, soak, sieve, dry and knead, wrap and rest.\nShrinkage: 20 cm - 18 cm = 2 cm; 2 ÷ 20 = 10 per cent.\nDrawings: where clay is found (Figure 1), preparing clay (Figure 2).",
+   "evaluation": "1. What is clay?\n2. What does plasticity mean?\n3. State two differences between primary and secondary clay.\n4. Which clay would you use for (a) white wares (b) the inside of a stove (c) a village water pot?\n5. Why do we knead clay?\n6. A tile is 15 cm long when wet and 13.5 cm after firing. By how many centimetres did it shrink, and what per cent is that?\nAnswers:\n1. A fine earth that is soft when wet, keeps its shape and becomes hard when fired.\n2. The power to take and keep a shape.\n3. Primary clay stays where its rock was, is often white and less plastic. Secondary clay was carried by water, is finer and more plastic.\n4. (a) kaolin (b) fire clay (c) earthenware clay\n5. To make it even and to drive out air, which can burst a pot in the fire.\n6. 15 - 13.5 = 1.5 cm; 1.5 ÷ 15 = 10 per cent.",
+   "conclusion": "Pass one ball of clay from hand to hand. Whoever holds it says one thing that clay can become or one step of its preparation. Wrap the ball in plastic, for the class will need it when it begins to model.",
+   "assignment": "1. Draw the six steps of preparing clay as a comic strip.\n2. Look for things made of fired clay at home and in the street. List six and give the use of each.\n3. With an adult, take a little earth from a safe place. Roll a snake with some water. Does it bend without breaking? What does this tell you?\n4. A potter wants a tile of 18 cm after firing. Her clay shrinks by 10 per cent. She makes the wet tile 20 cm long. Show that she is right.\nAnswers:\n4. 10 per cent of 20 cm is 2 cm; 20 - 2 = 18 cm.",
+   "id": "j1-cultural-and-creative-arts-2025-2-01",
+   "term": 2,
+   "week": 1,
+   "covers": [
+    "Clay"
+   ],
+   "figures": [
+    {
+     "n": 1,
+     "title": "Where primary and secondary clay are found",
+     "alt": "A hill and a valley cut open. White primary clay lies on the hill near its mother rock. A stream carries fine clay down into the valley, where brown or grey secondary clay settles under the water."
+    },
+    {
+     "n": 2,
+     "title": "Preparing clay in six steps",
+     "alt": "Six pictures: dry lumps are broken with a mallet; stones are picked out; clay soaks in a bowl of water; it is passed through a sieve; it is kneaded on a board; it rests in a tied plastic bag."
+    }
+   ]
+  },
+  {
+   "topic": "Modelling",
+   "subtopic": "Modelling with clay: pinching and coiling",
+   "minutes": 80,
+   "objectives": "By the end of the lesson, students should be able to:\n1. define modelling and explain why it is called an additive method.\n2. make a pinch pot with an even wall.\n3. join coils with slip to build a wall.\n4. state four rules for drying, safety and cleaning.",
+   "materials": "Prepared clay (a ball as large as an orange for each student), boards or plastic sheets, a cup of slip for each group, an old fork or stick for scratching, a smooth pebble, damp cloth, water, soap, towel.",
+   "previous_knowledge": "Students know what clay is and how it is picked clean, soaked, sieved and kneaded.",
+   "introduction": "Hold a ball of clay behind your back and shape it for half a minute while you talk. Bring out a small bowl. \"I used no tool and no wheel. Which parts of my hand did the work?\" Let the students move thumb and fingers in the air as they think it was done.",
+   "presentation": "Step 1: The word modelling. Modelling is building a form with a soft material such as clay, wax, plasticine or paper pulp. We press, bend and add material, piece by piece, and can also take some away or begin again. Because we mostly add, it is called an additive method. A model may stand free, like a goat or a pot, or grow out of a flat tile as a relief.\n\nStep 2: Pinch a pot. Follow the upper row of Figure 1.\n1. Roll a ball between the palms.\n2. Press the thumb into the middle and stop about 1 cm above the bottom.\n3. Pinch the wall between thumb and fingers, turn the ball a little, pinch again. Begin below and move up.\n4. Smooth the rim with a damp finger and tap the pot on the board so that it stands.\nClose your eyes and feel: the wall should be about as thick as a pencil everywhere. If cracks come, wet one finger only. Too much water makes the clay fall down.\n\nStep 3: Look round. Everybody walks once round the tables. Which pot has an even wall? Which one has a shape that you would like to hold? Put the pots under a damp cloth.\nEnd of the first period.\n\nStep 4: Build with coils. A coil is a long roll of clay. Follow the lower row of Figure 1.\n1. Cut a flat round base, about 1 cm thick.\n2. Roll coils as thick as a finger, with flat hands from the middle to the ends.\n3. Score, that is scratch, the edge of the base and brush on slip.\n4. Lay the coil on it, press it down and rub it into the base on the inside.\n5. Add the next coil in the same way. Set it a little outwards if the pot is to become wider, inwards if it is to become narrower.\n6. Smooth the outside with a damp finger or the pebble.\nRemember: score, slip, press, smooth. Parts that are only laid on fall off when the clay dries. Six coils that are each 1 cm high make a wall of about 6 cm.\n\nStep 5: Change it into something. Students may add eyes, handles or feet, or press a pattern with a stick, a seed or a bottle top. Each person scratches his or her name into the bottom.\n\nStep 6: Dry and clean. Pots dry slowly in the shade for one or two weeks, first loosely covered. A thick or half-dry pot can burst in the fire. Firing is the work of adults. Unfired pots cannot hold water, and no pot of this lesson is used for food. Do not wash clay down the sink, because it blocks the pipe: wash hands in a bucket first, then with soap. Wipe tables wet; do not sweep dry dust.\n\nBoard summary:\nModelling: building a form with soft material such as clay, wax or paper pulp; an additive method.\nPinching: ball, thumb hole, pinch and turn, smooth the rim.\nCoiling: base, coils, score, slip, press, smooth.\nCoil outwards: the pot becomes wider. Coil inwards: narrower.\nThe wall should be even, about as thick as a pencil.\nDry slowly in the shade, or the pot cracks. Only adults fire pots.\nWipe tables wet and wash hands after work.\nDrawing: pinch pot and coil pot (Figure 1).",
+   "evaluation": "1. Why is modelling called an additive method?\n2. How thick should the bottom of the pinch pot stay?\n3. What does \"score\" mean, and why do we do it?\n4. How do you make a coil pot wider towards the top?\n5. Give two reasons why a pot can crack or burst.\n6. Why must clay not be washed down the sink?\nAnswers:\n1. Because the form is built mostly by adding soft material.\n2. About 1 cm.\n3. To scratch the clay; with slip the parts hold together there.\n4. Set each new coil a little outwards.\n5. Any two: dried too fast, still wet inside, wall of uneven thickness, air in the clay, badly joined parts.\n6. It settles and blocks the pipe.",
+   "conclusion": "Set all pots on one long board from the smallest to the largest. Each student says one sentence that begins, \"My thumb learnt that ...\". Then carry the board together to a shady, safe place.",
+   "assignment": "1. Look at your drying pot after two days. Write what has changed in colour, feel and size.\n2. Draw how you would build a water jar with a narrow neck from coils. Show where the coils go outwards and where inwards.\n3. A coil pot is to be 12 cm high. Each coil is 1.5 cm high. How many coils are needed?\n4. Name three things at home that were shaped from a soft material which became hard later.\nAnswers:\n3. 12 ÷ 1.5 = 8 coils.\n4. For example: a pot, a brick, a plate, a cement block, a plastic bucket.",
+   "id": "j1-cultural-and-creative-arts-2025-2-02",
+   "term": 2,
+   "week": 2,
+   "covers": [
+    "Modelling"
+   ],
+   "figures": [
+    {
+     "n": 1,
+     "title": "Pinch pot and coil pot step by step",
+     "alt": "Above, cut open: a ball; the thumb pressed in; the wall pinched and turned; an even wall. Below: a scored round base; coils rolled from the middle to the ends; coils laid on each other with slip; the pot with a smooth outside."
+    }
+   ]
+  },
+  {
+   "id": "j1-cultural-and-creative-arts-2025-2-03",
+   "term": 2,
+   "week": 3,
+   "topic": "Rudiments of Music",
+   "subtopic": "The staff, the clefs and the names of the notes",
+   "minutes": 40,
+   "covers": [
+    "Rudiments of Music"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. draw a staff and number its lines and spaces.\n2. draw the treble clef and the bass clef.\n3. name the notes on the lines and in the spaces of the treble staff.\n4. spell words with notes on the staff.",
+   "materials": "Chalkboard with ruled lines or a long ruler, manuscript paper or exercise book with groups of five lines drawn by students, coloured chalk.",
+   "previous_knowledge": "Students know that pitch means high or low.",
+   "introduction": "Draw a ladder on the board and move a chalk dot up and down on it, while the class sings higher or lower as the dot moves. Say, \"We have just read music. Real musicians use a ladder that lies on its side with five lines. Today you get the key to it.\"",
+   "presentation": "Step 1: The staff. Draw five straight lines with equal spaces. This is the staff, also called stave. It has five lines and four spaces. We count from the bottom upwards. A note is written on a line, so that the line runs through it, or in a space between two lines. The higher the note stands, the higher it sounds. Students draw a staff with a ruler, lines about 3 mm apart, and number lines 1 to 5 and spaces 1 to 4.\n\nStep 2: Seven letters. Music uses only the letters A, B, C, D, E, F and G. After G we begin again with A. Say them forwards and backwards with the class. From one line to the next space is one letter.\n\nStep 3: The clefs. A clef is a sign at the beginning of the staff which tells us the names of the notes. The treble clef is also called the G clef, because its curl goes round the second line, which is G. It is used for high voices and instruments such as the recorder. The bass clef is the F clef. Its two dots stand on both sides of the fourth line, which is F. It is used for low voices and instruments. Practise the treble clef in the air first, then on paper: start with the curl round line 2.\n\nStep 4: Names in the treble staff. Draw Figure 1 on the board. Lines from the bottom: E, G, B, D, F. A sentence helps: Every Good Boy Deserves Food. Spaces from the bottom: F, A, C, E, which spell FACE. Middle C lies just below the staff on a short line of its own, called a ledger line. Now show Figure 2 with the bass staff. Its lines are G, B, D, F, A (Good Boys Deserve Food Always) and its spaces are A, C, E, G (All Cows Eat Grass).\nPoint to ten notes in mixed order. The class says the name together, then one student alone.\n\nStep 5: Word game. Write notes in the treble staff and let students read the word: C (third space), A (second space), B (third line) gives CAB. Pairs now write BAG, EGG, BED, FACE and CABBAGE in notes and exchange papers.\n\nBoard summary:\nThe staff (stave) has five lines and four spaces, counted from the bottom.\nMusical letters: A B C D E F G, then A again.\nA clef tells us the names of the notes.\nTreble clef (G clef): curls round the second line, G. For high sounds.\nBass clef (F clef): dots beside the fourth line, F. For low sounds.\nTreble staff, lines: E G B D F (Every Good Boy Deserves Food). Spaces: F A C E.\nBass staff, lines: G B D F A (Good Boys Deserve Food Always). Spaces: A C E G (All Cows Eat Grass).\nMiddle C is on a ledger line, a short extra line, below the treble staff.\nDrawings: the treble staff (Figure 1) and the bass staff (Figure 2).",
+   "evaluation": "1. How many lines and spaces has a staff?\n2. From which side do we count the lines?\n3. What is the work of a clef?\n4. Name the notes in the spaces of the treble staff from the bottom.\n5. Which note is on (a) the third line (b) the fifth line of the treble staff?\n6. What is a ledger line?\n7. Why is the treble clef also called the G clef?\nAnswers:\n1. Five lines and four spaces.\n2. From the bottom.\n3. It tells us the names of the notes on the staff.\n4. F, A, C, E.\n5. (a) B (b) F.\n6. A short extra line for a note above or below the staff.\n7. Because its curl goes round the second line, which is G.",
+   "conclusion": "Use the hand as a staff: five fingers are the lines, the gaps are the spaces. Hold the hand sideways with the little finger at the bottom. Point to a finger or a gap, and the class calls the letter of the treble staff.",
+   "assignment": "1. Draw a treble staff and write these notes: E, G, B, F, D, A, C.\n2. Write the words BEAD, CAGE and DEAF in notes in the treble staff.\n3. Practise five treble clefs and five bass clefs.\n4. Name the notes on line 2 and in space 3 (a) of the treble staff (b) of the bass staff.\nAnswers:\n4. (a) G and C. (b) B and E.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Notes of the treble staff",
+     "alt": "Three staffs with treble clef. On the lines from the bottom: E, G, B, D, F. In the spaces: F, A, C, E. Middle C stands on a short line below the staff."
+    },
+    {
+     "n": 2,
+     "title": "Notes of the bass staff",
+     "alt": "Two staffs with bass clef. On the lines from the bottom: G, B, D, F, A. In the spaces: A, C, E, G."
+    }
+   ],
+   "same": "j1-cultural-and-creative-arts-1-07"
+  },
+  {
+   "id": "j1-cultural-and-creative-arts-2025-2-04",
+   "term": 2,
+   "week": 4,
+   "topic": "Rudiments of Music",
+   "subtopic": "Note values, rests, bars and time signatures",
+   "minutes": 40,
+   "covers": [
+    "Rudiments of Music"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. name the semibreve, minim, crotchet, quaver and semiquaver and their rests.\n2. state how many crotchet beats each note lasts.\n3. explain the terms beat, bar, bar line and time signature.\n4. complete and clap bars in 2/4, 3/4 and 4/4 time.",
+   "materials": "Chalkboard, a long strip of paper that can be folded, a drum or tin, claves or two sticks.",
+   "previous_knowledge": "Students can draw the staff and name notes. They know that duration means how long a sound lasts.",
+   "introduction": "Hold up a long strip of paper: \"This is one whole sound.\" Fold and tear it into two halves, then four quarters, then eight parts. \"Which piece lasts as long as a whole one?\" All pieces together, of course. Say that musicians divide sounds in the same way, and each size has its own sign.",
+   "presentation": "Step 1: Note values. Draw Figure 1 on the board.\nA semibreve is an open oval without a stem: 4 beats. A minim is open with a stem: 2 beats. A crotchet is filled in with a stem: 1 beat. A quaver has one tail: half a beat. A semiquaver has two tails: a quarter of a beat.\nSo 1 semibreve = 2 minims = 4 crotchets = 8 quavers = 16 semiquavers. Two or more quavers can be joined with a beam. Each note has a rest of the same length, which means silence. The musician still counts during a rest.\n\nStep 2: Say and clap. The class keeps a steady beat with the feet. Clap and say: semibreve \"ta-a-a-a\", minim \"ta-a\", crotchet \"ta\", two quavers \"ta-te\". Clap crotchet, crotchet, quaver, quaver, crotchet: ta ta ta-te ta. That is 1 + 1 + 1/2 + 1/2 + 1 = 4 beats.\n\nStep 3: Beat, bar and time signature. The beat is the steady pulse we feel when we march or dance. Bar lines are upright lines that divide the staff into bars. Every bar has the same number of beats. A double bar line shows the end. The time signature stands after the clef. The upper number tells how many beats are in a bar. The lower number 4 means that the beat is a crotchet. Show Figure 2.\n2/4: strong, weak, as in a march. 3/4: strong, weak, weak, a swinging feeling. 4/4: strong, weak, medium, weak, used for very many songs.\nStudents clap the strong beat and tap the weak beats with two fingers.\n\nStep 4: Worked example. \"A bar in 4/4 has a minim and two quavers. What is missing?\" Minim 2 + quavers 1/2 + 1/2 = 3 beats. 4 - 3 = 1 beat, so one crotchet is missing. Second example in 3/4: a crotchet and a minim. 1 + 2 = 3 beats; the bar is full.\nPairs write one bar of 2/4, 3/4 and 4/4 of their own, count it and clap it.\n\nBoard summary:\nNote values in crotchet beats: semibreve 4, minim 2, crotchet 1, quaver 1/2, semiquaver 1/4.\n1 semibreve = 2 minims = 4 crotchets = 8 quavers = 16 semiquavers.\nA rest is a sign for silence. Every note has a rest of equal length.\nBeat: the steady pulse of music.\nBar: a group of beats between two bar lines.\nDouble bar line: the end of a piece.\nTime signature: the upper number shows the beats in a bar; the lower number 4 means crotchet beats.\n2/4: two beats. 3/4: three beats. 4/4: four beats in a bar.\nExample in 4/4: minim + quaver + quaver + crotchet = 2 + 1/2 + 1/2 + 1 = 4 beats.\nDrawings: note values (Figure 1), bars in three times (Figure 2).",
+   "evaluation": "1. Which note lasts two crotchet beats?\n2. How many quavers are equal to one minim?\n3. What is a rest?\n4. What does the upper number of a time signature show?\n5. How many beats are in this bar: crotchet, crotchet, minim?\n6. A bar in 3/4 has a crotchet and two quavers. Which single note completes it?\n7. How many semiquavers are equal to one crotchet?\nAnswers:\n1. The minim.\n2. Four.\n3. A sign for silence of a certain length.\n4. The number of beats in a bar.\n5. 1 + 1 + 2 = 4 beats.\n6. 1 + 1/2 + 1/2 = 2 beats, 3 - 2 = 1 beat, so a crotchet.\n7. Four.",
+   "conclusion": "Clap three short rhythms. After each one the class says whether it was in 2/4 or 3/4 time. Finish with a rhythm chain: every row adds one bar of four beats, and nobody may lose the beat.",
+   "assignment": "1. Draw the five notes and write their names and values.\n2. Add up the beats: (a) minim + crotchet + quaver + quaver (b) semibreve + crotchet (c) crotchet + quaver + semiquaver + semiquaver.\n3. Complete each bar with one note: (a) 4/4: minim, crotchet, ... (b) 2/4: quaver, quaver, ... (c) 3/4: crotchet, ...\n4. Write two bars in 4/4 time of your own and practise clapping them.\nAnswers:\n2. (a) 4 beats (b) 5 beats (c) 2 beats.\n3. (a) crotchet (b) crotchet (c) minim.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Notes and their values",
+     "alt": "Five rows of equal length: one semibreve of 4 beats, two minims of 2 beats, four crotchets of 1 beat, eight quavers of half a beat, sixteen semiquavers of a quarter of a beat."
+    },
+    {
+     "n": 2,
+     "title": "Bars in 2/4, 3/4 and 4/4 time",
+     "alt": "Three staffs with two bars each. The time signatures are 2/4, 3/4 and 4/4. The numbers below show the beat on which each note begins; + is the second half of a beat."
+    }
+   ],
+   "same": "j1-cultural-and-creative-arts-1-08"
+  },
+  {
+   "id": "j1-cultural-and-creative-arts-2025-2-05",
+   "term": 2,
+   "week": 5,
+   "topic": "Tie and Dye",
+   "subtopic": "Resist dyeing, materials and methods of tying",
+   "minutes": 40,
+   "covers": [
+    "Tie and Dye"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. define tie and dye and explain the word resist.\n2. list six materials and tools for tie and dye.\n3. describe four methods of tying and the pattern each one gives.\n4. tie a small piece of cloth by one of the methods.",
+   "materials": "Pieces of old white cotton cloth about 30 cm x 30 cm (washed, one for each pair), string, raffia or rubber bands, small stones or beans, needle and thread, two flat pieces of wood, one tie-dyed cloth as an example.",
+   "previous_knowledge": "Students know dyeing as a craft and Abeokuta and Kano as places that are known for it.",
+   "introduction": "Show the tie-dyed cloth and pass it round. Ask, \"Did somebody paint these circles with a brush?\" Let students look at both sides of the cloth. The pattern goes through. Then hold up a piece of cloth with a stone tied into it. \"The secret is in this knot. The colour could not enter here.\"",
+   "presentation": "Step 1: Meaning. Tie and dye is a way of making patterns on cloth by tying, folding or stitching parts of it tightly before it is put in dye. The tied parts stay without colour, or take only a little. Anything that keeps the dye away is called a resist. In tie and dye the resist is the string, the fold or the stitch. The Yoruba call cloth with such patterns adire. Similar work is done in many parts of Nigeria and of the world.\n\nStep 2: Materials. Write the list and say what each thing is for. White or light cotton cloth, because cotton takes dye well while nylon and most polyester do not take ordinary cotton dyes. String, raffia, rubber bands: for tying. Stones, beans, bottle tops: to tie into the cloth. Needle and strong thread: for stitching. Dye. Bowls or buckets, a wooden stick, gloves, apron or old clothes, scissors. New cloth must be washed first, because the starch in it keeps the dye out.\n\nStep 3: Four methods. Draw Figure 1 on the board and demonstrate each method with a dry cloth.\nTying in objects: wrap a stone or bean in the cloth and bind it tightly. Result: small rings.\nMarbling: crush the cloth into a ball and bind it in all directions. Result: a cloudy pattern like marble.\nPleating: fold the cloth to and fro like a fan and bind it at equal distances. Result: stripes.\nStitching: sew a line of long stitches, pull the thread tight and knot it. Result: a line of small marks in the shape that was sewn, for example a leaf.\nAlso mention folding and clamping: the cloth is folded small and pressed between two pieces of wood, which gives squares or triangles.\n\nStep 4: Tie. Pairs choose one method. Rules: pull the string very tight, wind it several times over the same place, make a firm knot, and leave the ends long enough to find them. Pairs label the bundle with a strip of paper that carries their names. Before they finish, they draw in their notebooks what they think will come out. Keep the bundles for next week, when they will be dyed.\n\nBoard summary:\nTie and dye: making patterns on cloth by tying, folding or stitching parts of it before dyeing.\nResist: anything that keeps dye away from a part of the cloth.\nMaterials: cotton cloth, string or raffia, stones or beans, needle and thread, dye, bowls, stick, gloves, scissors.\nWash new cloth first to remove starch.\nMethods and patterns:\n1. Tying in objects: small rings.\n2. Marbling: cloudy pattern.\n3. Pleating: stripes.\n4. Stitching: lines and shapes of small marks.\n5. Folding and clamping: squares or triangles.\nTight tying gives clear patterns.\nDrawing: methods and their patterns (Figure 1).",
+   "evaluation": "1. What is tie and dye?\n2. Explain the word resist.\n3. Why is cotton better than nylon for this work?\n4. Which method gives (a) stripes (b) small rings (c) a cloudy pattern?\n5. Why must new cloth be washed before dyeing?\n6. What happens if the string is not tight?\nAnswers:\n1. Making patterns on cloth by tying, folding or stitching parts of it before it is dyed.\n2. Anything that keeps the dye away from part of the cloth.\n3. Cotton takes the dye well; nylon does not take ordinary cotton dyes.\n4. (a) pleating (b) tying in stones or beans (c) marbling.\n5. To remove starch and dirt, which keep the dye out.\n6. Dye enters under it and the pattern becomes weak or disappears.",
+   "conclusion": "Hold up five bundles. The class guesses the method and the pattern that will appear. Write the guesses on the board and copy them on a card, so that next week everybody can see who was right.",
+   "assignment": "1. Draw the four main methods of tying and the pattern of each.\n2. Ask at home whether there is an adire or tie-dyed cloth. Describe its pattern and guess the method.\n3. Bring onion skins (the dry brown outer skins) in a bag for next week.\n4. Bring an old shirt or apron to wear over your uniform.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Four methods of tying and their patterns",
+     "alt": "Four pairs of pictures, tied cloth and dyed cloth. Tied stones give small rings, a bound ball a cloudy pattern, a pleated cloth stripes, stitches in the shape of a leaf a leaf of small marks."
+    }
+   ],
+   "same": "j1-cultural-and-creative-arts-2-01"
+  },
+  {
+   "id": "j1-cultural-and-creative-arts-2025-2-06",
+   "term": 2,
+   "week": 6,
+   "topic": "Tie and Dye",
+   "subtopic": "Dyeing the cloth safely",
+   "minutes": 80,
+   "covers": [
+    "Tie and Dye"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. arrange the steps of tie and dye in the correct order.\n2. dye a tied cloth in a natural dye bath under supervision.\n3. state six safety rules for dyeing.\n4. calculate the places of the ties for a pattern of rings.",
+   "materials": "Tied bundles from last week, dry brown onion skins (about two big handfuls for a pot of 5 litres) or ground turmeric or kola nuts, a little alum if available, a large old pot, a heat source outside the class for the teacher only, a long stick, rubber gloves, buckets of clean water, scissors, line and pegs, old newspapers.",
+   "previous_knowledge": "Students have tied cloth with one method and know what a resist is.",
+   "introduction": "Write the words UNTIE, WASH, DYE, TIE, RINSE, DRY on the board in this wrong order. Ask, \"What would happen if we obeyed this list?\" Let students laugh at the result and put the words into the order they think is right. Leave the list; it will be checked at the end.",
+   "presentation": "Step 1: Dyes. A dye is a substance that colours cloth right into its threads. Natural dyes come from plants: indigo leaves give blue, dry onion skins give yellow to brown, turmeric gives yellow, kola nut gives brown. Alum helps many plant dyes to stay in the cloth. Factory dyes give strong colours. Blue vat dyes are used with caustic soda and another chemical. Caustic soda burns skin and eyes, so only trained adults with gloves and eye protection work with it. In school we use a plant dye.\n\nStep 2: Safety talk. Make the class repeat each rule with a reason. The teacher alone works at the fire and lifts the hot pot. Students stand behind a line on the ground. Wear old clothes and gloves. Use the stick, never the hand. Never taste a dye, and keep dye pots apart from cooking pots. Wipe up spills at once. Wash hands with soap at the end.\n\nStep 3: Prepare. Before the lesson the teacher has boiled the onion skins in the water for about 30 minutes, taken out the skins and dissolved a spoon of alum in the bath. Students wet the bundles in clean water and squeeze them, because wet cloth takes the dye more evenly. While they wait, plan a cloth with rings. Draw Figure 1 on the board. The cloth is 40 cm x 40 cm, so its middle is 40 ÷ 2 = 20 cm from each side. We want ties 5 cm, 10 cm and 15 cm from the middle. Pick the cloth up at the middle, let it hang like a closed umbrella and bind it at 5, 10 and 15 cm. The widest ring will have a diameter of 2 x 15 = 30 cm.\nEnd of the first period.\n\nStep 4: Dye. The teacher puts the bundles into the hot dye and stirs slowly. During this time students draw the steps in their notebooks. After about 20 minutes the teacher takes the bath off the fire and lifts the bundles with the stick into a bucket of cold water. Nobody touches them until they are cold.\n\nStep 5: Rinse, untie, dry. Pairs with gloves rinse the bundle in clean water until the water stays nearly clear. Cut the string carefully, not the cloth. Open the cloth: this is the best moment, so let everybody see. Rinse again and hang it in the shade, because strong sun can make colours fade. Wash hands and tools. Pour the cooled plant dye on bare ground away from the well.\n\nStep 6: Look and learn. Compare each cloth with last week's guess. Where is the pattern clear? Where did dye creep in? Usual causes: string too loose, cloth taken out too early, cloth not rinsed enough.\n\nBoard summary:\nDye: a substance that colours cloth right into its threads.\nNatural dyes: indigo leaves (blue), onion skins (yellow to brown), turmeric (yellow), kola nut (brown).\nOrder of work: 1. wash the cloth 2. tie it 3. wet it 4. dye it 5. rinse 6. untie 7. rinse again and dry in the shade.\nSafety rules:\n1. Only the teacher works at the fire and with hot dye.\n2. Wear old clothes and gloves.\n3. Stir with a stick, not with the hand.\n4. Never taste a dye.\n5. Do not cook food in dye pots.\n6. Wash hands and tools afterwards.\nCaustic soda, used with some factory dyes, burns skin and eyes. Only trained adults use it.\nRings: hold the cloth at the middle and tie at equal distances (Figure 1).",
+   "evaluation": "1. What is a dye?\n2. Name the colour that each gives: (a) onion skins (b) indigo (c) turmeric.\n3. Put in order: rinse, tie, dry, dye, untie.\n4. Why do we wet the cloth before dyeing?\n5. Why is the cloth dried in the shade?\n6. A cloth is tied 12 cm from its middle. What is the diameter of the ring?\n7. State three safety rules for dyeing.\nAnswers:\n1. A substance that colours cloth right into its threads.\n2. (a) yellow to brown (b) blue (c) yellow.\n3. Tie, dye, rinse, untie, dry.\n4. So that it takes the dye evenly.\n5. Strong sun can make the colours fade.\n6. 2 x 12 = 24 cm.\n7. Any three of the six rules on the board summary.",
+   "conclusion": "Go back to the wrong list on the board. One student writes the right order, and the class gives a reason for each step. Hang the dry cloths in the classroom as flags, with the names and methods of their makers.",
+   "assignment": "1. Write the steps of tie and dye as instructions for a friend.\n2. A cloth is 60 cm x 60 cm. You want rings at 7 cm, 14 cm and 21 cm from the middle. How far is the middle from each side, and how wide is the largest ring?\n3. Draw a cloth pattern with rings and stripes and write how you would tie it.\n4. Write three things that can be made from tie-dyed cloth for sale.\nAnswers:\n2. The middle is 60 ÷ 2 = 30 cm from each side. The largest ring is 2 x 21 = 42 cm wide.\n4. Examples: scarves, shirts, pillowcases, tablecloths, bags.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Planning a cloth with rings",
+     "alt": "A cloth 40 cm wide with rings 5 cm, 10 cm and 15 cm from the middle. Beside it the same cloth hangs from its middle and is tied with string at 5, 10 and 15 cm."
+    }
+   ],
+   "same": "j1-cultural-and-creative-arts-2-02"
+  },
+  {
+   "id": "j1-cultural-and-creative-arts-2025-2-07",
+   "term": 2,
+   "week": 7,
+   "topic": "Dance",
+   "subtopic": "Definition of dance and its basic elements",
+   "minutes": 40,
+   "covers": [
+    "Dance"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. define dance.\n2. name four elements of dance: body, space, time and energy.\n3. show high, middle and low levels and three floor paths.\n4. create a movement phrase of eight counts.",
+   "materials": "Open space (classroom with desks moved or the school field), a drum or tin, chalk.",
+   "previous_knowledge": "Students can keep a steady beat and count in 4/4 time.",
+   "introduction": "Give a rhythm on the drum and ask the class to walk to it. Change it: slow, fast, stop. Then ask, \"Were we walking or dancing? What would turn a walk into a dance?\" Accept ideas such as rhythm, style, feeling, a plan. Let a student who has an injury or does not wish to jump keep the beat with sticks.",
+   "presentation": "Step 1: Definition. Dance is the movement of the body in rhythm, usually to music, to express an idea or a feeling, to worship, to celebrate or simply for enjoyment. Compare: running for a bus is movement, but not dance. A farmer's hoeing movement becomes dance when it is repeated in rhythm and shaped so that others can see its meaning. Dance can be done without music, but not without rhythm.\n\nStep 2: Body and space. Teach the elements one after the other, always with movement.\nBody: which part moves? Head, shoulders, waist, arms, feet. Call a part; only that part dances for eight beats.\nSpace: where does it move? Draw Figure 1 on the board: high level (stretching, jumping), middle level (standing, bending), low level (squatting, kneeling, sitting). Then draw the floor paths of Figure 2: straight, curved, zigzag, circle. Students walk each path while they clap.\n\nStep 3: Time and energy.\nTime: fast or slow, long or short, with the beat. Walk eight steps in eight beats, then four steps in eight beats.\nEnergy: how does it move? Strong or gentle, sharp or smooth. Let the arms move like chopping wood, then like smoke. Point out that the same movement tells another story when the energy changes.\n\nStep 4: Eight counts. Dancers count in eights. Show an example: counts 1 to 4, four steps forward at middle level; 5 and 6, sink to low level; 7, jump; 8, freeze. Groups of six make their own eight counts. It must have at least two levels and one path. They repeat it twice to the drum. Keep enough distance, use bare feet or firm shoes, no wet floor. Bend the knees when landing.\n\nStep 5: Show and tell. Two groups perform together. The class names the levels, the path, the speed and the energy they saw. Make clear that girls and boys take part in the way that is comfortable and respectful for them.\n\nBoard summary:\nDance is the rhythmic movement of the body, usually to music, to express ideas or feelings, to celebrate, to worship or for enjoyment.\nElements of dance:\n1. Body: the part that moves.\n2. Space: where it moves. Levels: high, middle, low. Paths: straight, curved, zigzag, circle.\n3. Time: fast or slow, long or short, with the beat.\n4. Energy: strong or gentle, sharp or smooth.\nDancers often count in groups of eight.\nSafety: clear dry floor, enough distance, bend the knees when landing.\nDrawings: three levels (Figure 1) and four floor paths (Figure 2).",
+   "evaluation": "1. What is dance?\n2. Why is running for a bus not a dance?\n3. Name the four elements of dance.\n4. At which level is a dancer who squats?\n5. Name three floor paths.\n6. State two safety rules for a dance lesson.\nAnswers:\n1. The rhythmic movement of the body, usually to music, to express ideas or feelings, to celebrate, to worship or for enjoyment.\n2. It is not shaped in rhythm to express something; its only aim is to catch the bus.\n3. Body, space, time and energy.\n4. At low level.\n5. Any three: straight, curved, zigzag, circle.\n6. Any two: clear dry floor, enough distance, bend the knees when landing, firm shoes or bare feet.",
+   "conclusion": "Cool down with slow breathing and a stretch. Say one element at a time, and students show it with one small movement of the hand. Collect the desks back into their places in the time of one song.",
+   "assignment": "1. Draw a floor path for eight counts and number the counts on it.\n2. Watch people at work, for example someone pounding yam. Write which body parts move, at which level and with what energy.\n3. Make a dance phrase of eight counts from three work movements and teach it to someone at home.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Three levels in dance",
+     "alt": "Three dancers: one jumps with raised arms (high), one stands with arms stretched to the sides (middle), one squats near the floor (low)."
+    },
+    {
+     "n": 2,
+     "title": "Four floor paths",
+     "alt": "Four boxes seen from above. A dot shows where the dancer starts and an arrow where the path goes: straight, curved, zigzag, circle."
+    }
+   ],
+   "same": "j1-cultural-and-creative-arts-1-10"
+  },
+  {
+   "id": "j1-cultural-and-creative-arts-2025-2-08",
+   "term": 2,
+   "week": 8,
+   "topic": "Dance",
+   "subtopic": "Dances of the peoples of Nigeria",
+   "minutes": 40,
+   "covers": [
+    "Dance"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. name five Nigerian dances and the peoples to whom they belong.\n2. describe one feature of each dance.\n3. locate the areas of the dances on a map.\n4. state five features common to many Nigerian dances.",
+   "materials": "Outline map of Nigeria on the board, name cards of dances, a drum, bottle tops on a string as ankle rattles.",
+   "previous_knowledge": "Students know the elements of dance and can make and count a movement phrase.",
+   "introduction": "Tie a string of bottle tops round one student's ankle and let him or her walk, then stamp. \"The dancer has become an instrument!\" Ask who has seen dancers with rattles, beads or bells and at which occasion. Mark the towns they name on the map.",
+   "presentation": "Step 1: A journey on the map. Draw Figure 1 on the board. We visit five dances. Tell the class that each people has many dances; we choose only one or two that are known all over the country.\n\nStep 2: Five dances.\nKoroso (Hausa and Fulani, Kano State): dancers wear rattles on their legs, leap, and stamp exact rhythms together; a Fulani flute, calabash and drums play. The stage form known today was put together in Kano in the 1970s from older Hausa and Fulani steps.\nSwange (Tiv, Benue State): men and women dance together with smooth, turning movements of the whole body, now slow and now quick, with drums and a wind instrument.\nBata (Yoruba, south-west): named after the bata drums. Quick, sharp movements of shoulders, arms and feet answer the \"words\" of the drums. In old times it was closely linked with the worship of Sango; today it is also seen on stages.\nAtilogwu (Igbo, south-east): a fast group dance of young people with jumps, somersaults and human towers, led by flute, gong and drums. It takes months of training. Do not try the towers in class.\nEkombi (Efik, Cross River State): graceful dance of young women. Arms, shoulders and waist move softly like the waves of the sea; coloured costumes, beads and brass combs in the hair.\n\nStep 3: What they share. Lead the class to see: several rhythms at once in different parts of the body; close talk between drummer and dancer; bent knees and feet close to the earth; circle and line formations; dress and body decoration as part of the dance; the audience takes part with clapping and praise. Show and try one safe movement for each of two dances: the soft wave of Ekombi with the arms, and the exact stamping of Koroso with the bottle top rattles, all together on one count.\n\nStep 4: Compare. Pairs fill in a table for two dances: people, dancers, speed, formation, special feature. Which one is the fastest? Which is like water? Which one needs rattles?\n\nStep 5: Keep them alive. Discuss what threatens old dances: few learners, no written record, shame about one's own culture. What helps: school clubs, festivals, recording the elders with permission, learning the right names and meanings, and creating new works from old steps.\n\nBoard summary:\nKoroso: Hausa and Fulani, Kano State; leg rattles, exact stamping.\nSwange: Tiv, Benue State; men and women, smooth turning movements.\nBata: Yoruba; quick, sharp movements that answer the bata drums.\nAtilogwu: Igbo; jumps and somersaults.\nEkombi: Efik, Cross River State; soft movements like waves.\nCommon features: several rhythms at once, drummer and dancer talk to each other, bent knees, circles and lines, rich costume, the audience takes part.\nKeep dances alive: learn, record, perform, respect their meaning.\nDrawing: map of the dances (Figure 1).",
+   "evaluation": "1. To which people does each dance belong? (a) Swange (b) Ekombi (c) Atilogwu\n2. Which dance moves softly like the waves of the sea?\n3. Describe one feature of the bata dance.\n4. What do Koroso dancers wear on their legs?\n5. State three features which many Nigerian dances share.\n6. Give two ways of keeping traditional dances alive.\nAnswers:\n1. (a) Tiv (b) Efik (c) Igbo.\n2. Ekombi.\n3. Quick, sharp movements of shoulders, arms and feet that answer the drums.\n4. Rattles.\n5. Any three: several rhythms at once, talk between drummer and dancer, bent knees, circles and lines, rich costume, audience takes part.\n6. Any two: school clubs, festivals, recording elders with permission, learning names and meanings, new works from old steps.",
+   "conclusion": "Take away the map names. Students come out with name cards and place them again. End the lesson with a rhythm in which each side of the room has its own pattern, for one country lives on many rhythms at once.",
+   "assignment": "1. Draw the map and mark the five dances.\n2. Ask an older person about a dance that is not in this lesson. Write its name, people, occasion and one movement.\n3. Make ankle rattles from bottle tops or dry seed pods. Let an adult make the holes.\n4. Compare Atilogwu and Ekombi in four points.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Five dances and their homes",
+     "alt": "A map of Nigeria with coloured states: Koroso (Hausa and Fulani) in Kano, Bata (Yoruba) in the south-west, Swange (Tiv) in Benue, Atilogwu (Igbo) in the south-east, Ekombi (Efik) in Cross River."
+    }
+   ],
+   "from": "j2-cultural-and-creative-arts-2-10"
+  },
+  {
+   "id": "j1-cultural-and-creative-arts-2025-2-09",
+   "term": 2,
+   "week": 9,
+   "topic": "Drama",
+   "subtopic": "Forms of drama: tragedy, comedy and others",
+   "minutes": 40,
+   "covers": [
+    "Drama"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. define tragedy, comedy, tragicomedy, melodrama and farce.\n2. describe mime, dance drama and puppet theatre.\n3. identify the form of a play from a short description.\n4. perform one situation in two different forms.",
+   "materials": "Chalkboard, two paper plates or cardboard circles for a smiling and a sad mask, scarves.",
+   "previous_knowledge": "Students know the six elements of drama and the parts of a plot.",
+   "introduction": "Hold the smiling mask before your face and say, \"My goat has eaten my homework!\" Then take the sad mask and say the same sentence slowly. The class laughs at the first and becomes quiet at the second. Ask, \"The words were the same. What changed?\"",
+   "presentation": "Step 1: Five forms by feeling and ending. Draw the two masks of Figure 1 on the board. All over the world they are the sign of the theatre. Explain with short examples.\nTragedy: a serious play in which the main character suffers and the end is sad, often because of a mistake or weakness in the character. Example: a proud king does not listen to a warning and loses his town.\nComedy: a light and funny play with a happy ending. Example: a stingy man hides his money so well that he cannot find it.\nTragicomedy: a mixture; serious and funny parts together, often with a good ending after danger.\nMelodrama: a play with strong feelings and simple characters, very good or very bad. The good one usually wins. Many television stories are like this.\nFarce: a very funny play with silly mistakes, disguises and running about, made only for laughter.\n\nStep 2: Forms by the way of telling.\nMime: a story told with face and body, without words.\nDance drama: a story told mainly through dance and music.\nOpera: a play in which most of the words are sung.\nPuppet theatre: figures moved by hand, sticks or strings play the characters.\nRadio drama: only voices and sounds; the listener makes the pictures in the mind.\nLet one volunteer show in mime how to thread a needle. The class names the action.\n\nStep 3: Which form? Read out and let students decide with a reason.\n1. A healer saves others but dies because nobody believes her. (Tragedy)\n2. Two cooks put salt into the soup, each not knowing about the other, and hide under the table when the chief tastes it. (Farce)\n3. A family loses its house in a flood, with funny neighbours all around, and in the end all build it again. (Tragicomedy)\n4. An evil landlord drives out a perfectly good widow, thunder rolls, and the police arrest him at the last moment. (Melodrama)\n\nStep 4: One situation, two forms. Situation: a boy comes home late with torn clothes. Half of the groups prepare it as comedy, the other half as tragedy, in one minute. Before they play, they decide the ending, since the ending mostly makes the form. Compare voices, speed and faces. Comedy often moves quickly, tragedy more slowly. Do not make fun of real illness, disability, tribe or religion to get a laugh.\n\nBoard summary:\nForms by feeling and ending:\n1. Tragedy: serious; the main character suffers; sad ending.\n2. Comedy: funny; happy ending.\n3. Tragicomedy: a mixture of serious and funny.\n4. Melodrama: strong feelings, very good and very bad characters.\n5. Farce: silly mistakes and confusion, only for laughter.\nForms by the way of telling:\n6. Mime: without words.\n7. Dance drama: through dance.\n8. Opera: words are sung.\n9. Puppet theatre: figures play the characters.\n10. Radio drama: voices and sounds only.\nDrawing: the masks of comedy and tragedy (Figure 1).",
+   "evaluation": "1. Define tragedy.\n2. How does a comedy usually end?\n3. What is a tragicomedy?\n4. Which form tells a story without words?\n5. State one difference between farce and tragedy.\n6. Why must a radio play use many sounds?\nAnswers:\n1. A serious play in which the main character suffers and the end is sad.\n2. Happily.\n3. A play that mixes serious and funny parts.\n4. Mime.\n5. Farce is made only for laughter with silly mistakes; tragedy is serious and ends sadly.\n6. Because the listeners cannot see; sounds help them to picture place and action.",
+   "conclusion": "Two students hold the masks on the two sides of the room. Read three last sentences of plays, and the class points to the mask that fits. When a sentence fits both, they point to both and call \"Tragicomedy!\"",
+   "assignment": "1. Make a table of the ten forms with one key word for each.\n2. Write the end of a story in two ways, once as comedy and once as tragedy, in four sentences each.\n3. Practise a mime of one minute: washing clothes, selling oranges or catching a hen. Show it at home and let people guess.\n4. Which form do you like best? Give two reasons.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "The two masks of the theatre",
+     "alt": "Two masks. The mask of comedy has raised brows and a laughing mouth. The mask of tragedy has slanting brows and a mouth that turns down."
+    }
+   ],
+   "from": "j1-cultural-and-creative-arts-2-08"
+  },
+  {
+   "id": "j1-cultural-and-creative-arts-2025-2-10",
+   "term": 2,
+   "week": 10,
+   "topic": "Choreography",
+   "subtopic": "Planning a group dance",
+   "minutes": 80,
+   "covers": [
+    "Choreography"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. define choreography and choreographer.\n2. explain motif, phrase, formation, unison and canon.\n3. follow six steps of making a dance.\n4. create and perform a group dance of 32 counts.",
+   "materials": "Open space, drum or tin, chalk or stones to mark places, paper for floor plans.",
+   "previous_knowledge": "Students know body, space, time and energy and have made phrases of eight counts.",
+   "introduction": "Ask eight students to come out and \"just dance\" for ten seconds, each as he or she likes. Then stand them in a line and let them do four claps and four steps together. Ask the class, \"Which one looked planned? What did I decide for them?\" Place, time and movement. That is choreography.",
+   "presentation": "Step 1: Meaning. Choreography is the art of planning and arranging the movements of a dance. The person who does it is the choreographer. The word comes from Greek words for dance and writing. In our communities lead dancers and dance masters have always done this work, long before the English word was used here.\n\nStep 2: Tools of the choreographer. Show each one with a few students.\nMotif: a short movement that is the seed of the dance and comes back, for example the throwing of a fishing net.\nPhrase: a sentence of movement, usually eight counts.\nFormation: the pattern in which dancers stand: line, circle, V, two rows.\nUnison: all do the same at the same time.\nCanon: all do the same, but one group after another, like a round in singing.\nContrast: high against low, fast against slow. Without it a dance becomes boring.\n\nStep 3: Six steps of making a dance.\n1. Choose the idea and the occasion.\n2. Choose or make the music and count it.\n3. Find two or three motifs.\n4. Join them to phrases and put the phrases in order.\n5. Plan the formations.\n6. Rehearse, correct and polish.\nEnd of the first period.\n\nStep 4: A plan on paper. Draw Figure 1 on the board. The dance has 32 counts, that is 4 phrases x 8 counts. Counts 1 to 8: enter in a line. 9 to 16: form a circle and move round. 17 to 24: V shape, movement in canon. 25 to 32: two rows, unison, and freeze on count 32. Let eight students walk the plan while the class counts aloud. The change from one formation to the next needs counts too, so dancers must know the shortest way to the next place.\n\nStep 5: Create. Groups of eight choose an idea: harvest, fishing, market, rain, victory. They make two motifs and set 32 counts with at least two formations, one unison part and one canon part. Give 15 minutes. Each group has a choreographer, a counter and a drummer. Music and movement should be decent and suit all ages and beliefs in the class. A student who cannot jump gets a role that suits: arms, drum, or a fixed place in the middle round which the others move.\n\nStep 6: Perform and talk. Groups perform. Spectators answer three questions: Which motif came back? Where was unison and where was canon? What is one thing to make better? Use the words of the lesson, not only \"nice\". Stretch at the end and drink water.\n\nBoard summary:\nChoreography: the art of planning and arranging the movements of a dance.\nChoreographer: the person who plans the dance.\nMotif: a short movement that comes back.\nPhrase: a group of movements, often eight counts.\nFormation: the pattern in which dancers stand, e.g. line, circle, V, rows.\nUnison: the same movement at the same time.\nCanon: the same movement, one group after another.\nSteps: 1. idea 2. music 3. motifs 4. phrases in order 5. formations 6. rehearse and polish.\n4 phrases x 8 counts = 32 counts.\nDrawing: four formations of a dance (Figure 1).",
+   "evaluation": "1. What is choreography?\n2. What is a motif?\n3. State the difference between unison and canon.\n4. Name three formations.\n5. How many counts have five phrases of eight?\n6. Why does a dance need contrast?\nAnswers:\n1. The art of planning and arranging the movements of a dance.\n2. A short movement that is the seed of a dance and comes back.\n3. In unison all do the same at the same time; in canon they do it one group after another.\n4. Any three: line, circle, V, two rows.\n5. 5 x 8 = 40 counts.\n6. Without contrast it becomes boring; changes keep the attention of the audience.",
+   "conclusion": "The class forms one circle. One student gives a motif, and it runs round the circle in canon, one person after another. When it comes back, all do it once in unison and freeze.",
+   "assignment": "1. Draw floor plans for a dance of 24 counts with three formations.\n2. Find motifs in three kinds of work, such as sweeping, sewing and driving. Describe each in one sentence.\n3. A song lasts 96 counts. How many phrases of eight counts are needed?\n4. Watch a dance at a ceremony or on television. Write which formations you see.\nAnswers:\n3. 96 ÷ 8 = 12 phrases.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Floor plan of a dance with 32 counts",
+     "alt": "Four boxes seen from above with eight dancers as dots: a line that moves in, a circle that turns, a V, and two rows. Each lasts eight counts."
+    }
+   ],
+   "same": "j1-cultural-and-creative-arts-3-08"
+  },
+  {
+   "id": "j1-cultural-and-creative-arts-2025-3-01",
+   "term": 3,
+   "week": 1,
+   "topic": "Collage",
+   "subtopic": "Making a picture from scraps",
+   "minutes": 80,
+   "covers": [
+    "Collage"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. define collage and name six materials for it.\n2. explain background, middle ground and foreground.\n3. follow the steps of making a collage.\n4. produce a group or single collage on a given theme.",
+   "materials": "Cardboard from cartons (about 30 cm x 40 cm for each group), old magazines, newspapers, cloth scraps, paper cuttings, dry leaves, seeds, sand, string, paste of starch or flour, round-ended scissors, pencils, old newspaper for the tables.",
+   "previous_knowledge": "Students can draw simple shapes and plan with light lines, and know near and far in a picture.",
+   "introduction": "Empty a bag of clean scraps on the table: \"Yesterday this was rubbish.\" Turn round a collage you made at home, or lay five scraps quickly on a board so that they form a house and a tree. \"Today it is a village. What will you see in this heap?\" Give each group one minute to pick three scraps and say what they could become.",
+   "presentation": "Step 1: Meaning. The word collage comes from the French word for gluing. A collage is a picture or design made by pasting different materials on a flat surface. It needs no paint, although paint may be added. It teaches us to look at old things with new eyes and to reuse waste.\n\nStep 2: Materials. Make two lists with the class. Flat things: magazine pages, newspaper, cloth, wallpaper, leaves. Things that stand out: seeds, sand, string, buttons, eggshells that were washed and dried, groundnut shells. Explain texture: how a surface feels or seems to feel. Rough sand can be a road, soft cotton a cloud, dry grass a roof. Do not use anything sharp, dirty or rotten, and do not use seeds treated with chemicals.\n\nStep 3: Plan. Choose one theme for the class, for example \"Market day\", \"Our school in the rain\" or \"The farm at harvest\". Draw Figure 1 on the board. Things near to us stand low in the picture and are big: this is the foreground. Things far away stand higher and are small: this is the background, with sky and hills. Between them lies the middle ground. Groups make a light pencil sketch with only five or six big shapes and decide which material goes where.\nEnd of the first period.\n\nStep 4: Make it. Write the order of work on the board.\n1. Paste the background first: sky, hills, ground.\n2. Cut or tear the big shapes of the middle ground. Torn edges look soft, cut edges look sharp.\n3. Lay everything on the sketch without paste. Move pieces until the picture looks right.\n4. Paste from the back to the front, thinly, from the middle of each piece to its edges, and press with a clean cloth.\n5. Add small things and textures last. For sand, brush paste on the place, sprinkle, wait and shake off the rest.\nGive a sign every ten minutes. Each member has a task: cutter, paster, finder, cleaner; change after each sign. Go round and ask, \"Which part should people see first? How do you show it?\" A bright or large shape near the middle draws the eye.\n\nStep 5: Finish and talk. Put the works on the floor. Each group says its title, its best texture and one problem it solved. Let everything dry flat under a book. Clean the tables, keep good scraps in the box and wash hands.\n\nBoard summary:\nA collage is a picture or design made by pasting different materials on a flat surface.\nMaterials: paper, magazine pages, cloth, leaves, seeds, sand, string, buttons.\nTexture: how a surface feels or seems to feel.\nBackground: far things, high in the picture and small.\nMiddle ground: things between far and near.\nForeground: near things, low in the picture and big.\nSteps:\n1. Choose a theme and sketch big shapes.\n2. Collect clean, dry materials.\n3. Paste the background.\n4. Arrange the shapes without paste first.\n5. Paste from back to front.\n6. Add details and texture. Let it dry flat.\nDrawing: the three grounds of a picture (Figure 1).",
+   "evaluation": "1. What is a collage?\n2. Name four materials for a collage.\n3. What is texture?\n4. Where in the picture do we put things that are near, and how big are they?\n5. Why do we lay out the pieces before we paste them?\n6. Which part of a collage is pasted first?\nAnswers:\n1. A picture or design made by pasting different materials on a flat surface.\n2. Any four: paper, magazine pages, cloth, leaves, seeds, sand, string, buttons.\n3. How a surface feels or seems to feel.\n4. Low in the picture, and big.\n5. To see whether the arrangement is right while the pieces can still be moved.\n6. The background.",
+   "conclusion": "Each student points to one idea in another group's work that he or she would like to use. Ask, \"How many kilos of rubbish did we save from burning today?\" A small number, but every scrap has become part of a picture.",
+   "assignment": "1. Make a small collage of a fruit on a card of 15 cm x 10 cm with only torn paper.\n2. Collect five clean waste materials and write what each could stand for in a picture.\n3. Look out of your door. Name one thing in the foreground, one in the middle ground and one in the background.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "The three grounds of a picture",
+     "alt": "A market picture. In the background, high in the picture, are sun and hills. In the middle ground stand a house and a tree. In the foreground, low in the picture, are a person, a basket and a pot, all drawn big."
+    }
+   ],
+   "from": "j1-cultural-and-creative-arts-2-03"
+  },
+  {
+   "id": "j1-cultural-and-creative-arts-2025-3-02",
+   "term": 3,
+   "week": 2,
+   "topic": "Weaving",
+   "subtopic": "Plain weave on a card loom, twill and leno",
+   "minutes": 80,
+   "covers": [
+    "Weaving"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. define weaving, warp, weft and loom.\n2. make a card loom with evenly spaced notches.\n3. weave a small mat in plain weave.\n4. describe two kinds of Nigerian looms and their cloth.\n5. distinguish between plain, twill and leno weave.",
+   "materials": "Stiff card 20 cm x 14 cm for each student, ruler, scissors, strong cotton thread for the warp, wool, strips of cloth or raffia in two colours for the weft, a blunt needle or a flat stick with a hole, a comb.",
+   "previous_knowledge": "Students know weaving as a craft and the words tool, material and equipment.",
+   "introduction": "Give students a loose piece of cloth, such as sack or gauze, and let them pull out one thread from the edge. \"Now another one from the other side. How do the threads hold each other without glue or knots?\" They go over and under. Five students can show it: four stand as upright threads, and one walks in and out between them.",
+   "presentation": "Step 1: Words. Weaving is making cloth or mats by passing threads over and under one another at right angles. The warp is the set of threads that are stretched lengthwise on the loom. The weft is the thread that goes across, over and under the warp. The loom is the frame that holds the warp tight. The edge where the weft turns back is the selvedge.\n\nStep 2: Looms of Nigeria. On the narrow loom, mostly used by men, a long strip about as wide as a hand is woven. Many strips are sewn side by side to make aso-oke, for example in Iseyin. On the broad upright loom, mostly used by women, wide cloth is made, for example in Akwete and in Okene.\n\nStep 3: Make the loom. Draw Figure 1 on the board. Mark points 1 cm apart on both short sides of the card, 2 cm from the edges: along 10 cm there are 11 points. Cut notches 1 cm deep. Tape the thread at the back. Lead it through notch 1 at the top, down to notch 1 below, behind the card to notch 2, up to notch 2 above, and so on. The threads must be tight, but the card must not bend. An odd number of warp threads, here 11, makes both edges alike.\nEnd of the first period.\n\nStep 4: Weave. Follow Figure 2. Thread the needle with an arm's length of weft. Row 1: over, under, over, to the end. Row 2: where the first row went over, go under. Lay the weft in a slight bow before you beat it down with the comb; if it is pulled straight, the edges come in and the mat gets a waist. This is plain weave. Join a new thread by letting old and new lie side by side for 3 cm.\nStripes: change the colour after an even number of rows. If 5 rows make 1 cm, a mat of 12 cm needs 12 x 5 = 60 rows.\n\nStep 5: Two other weaves. Compare them in Figure 3. In twill the weft goes over two and under two warp threads, and each row begins one thread further, so that slanting lines appear; many school trousers are woven like this. In leno two neighbouring warp threads cross between the rows and hold the weft fast; the cloth is open and light, like a mosquito net.\n\nStep 6: Take it off. When 12 cm are full, cut the warp threads near the notches, two at a time, so that long ends remain, and knot each pair close to the weft. The last three are knotted together. Those who do not finish keep the loom for home.\n\nBoard summary:\nWeaving: passing threads over and under one another at right angles to make cloth or mats.\nWarp: threads stretched lengthwise on the loom. Weft: the thread that goes across.\nLoom: the frame that holds the warp. Selvedge: the edge where the weft turns.\nPlain weave: over 1, under 1; the next row the other way round.\nTwill: over 2, under 2, one thread further in each row; slanting lines.\nLeno: pairs of warp threads cross; open, light cloth.\nNigerian looms: narrow loom, strips for aso-oke (Iseyin); broad upright loom, wide cloth (Akwete, Okene).\nCard loom: 11 notches, 1 cm apart, tight warp.\nRules: lay the weft in a bow, beat it down with a comb, do not pull the edges in.\n12 cm x 5 rows = 60 rows.\nDrawings: card loom (Figure 1), plain weave (Figure 2), three weaves (Figure 3).",
+   "evaluation": "1. What is weaving?\n2. State the difference between warp and weft.\n3. Why do we use an odd number of warp threads?\n4. What happens if the weft is pulled too tight?\n5. Name one place in Nigeria that is known for woven cloth.\n6. There are 5 rows to 1 cm. How many rows are in 8 cm?\n7. Which weave shows (a) slanting lines (b) open cloth with crossed warp threads?\nAnswers:\n1. Making cloth or mats by passing threads over and under one another at right angles.\n2. The warp is stretched lengthwise on the loom; the weft goes across, over and under the warp.\n3. So that both edges are alike.\n4. The edges come in and the mat becomes narrow in the middle.\n5. Any one: Iseyin, Akwete, Okene.\n6. 8 x 5 = 40 rows.\n7. (a) twill (b) leno",
+   "conclusion": "All sing the working rhythm \"over, under, over, under, beat!\" while they weave one last row. Compare two mats, one with a waist and one with straight edges, and let the makers explain how each came about.",
+   "assignment": "1. Finish the mat and sew or knot its edges.\n2. Colour a plan of 11 x 12 squares in which the over squares are dark. What pattern appears?\n3. Find woven things at home: cloth, basket, mat, chair. Draw the over and under of one of them enlarged.\nAnswers:\n2. A chessboard pattern of dark and light squares.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "A card loom",
+     "alt": "A card 20 cm long and 14 cm wide with 11 notches at the top and at the bottom. Warp threads run from notch to notch. The first rows of weft are woven at the bottom."
+    },
+    {
+     "n": 2,
+     "title": "Plain weave enlarged",
+     "alt": "Seven upright warp threads and four weft threads. Each weft goes over one warp and under the next; the next row does the opposite."
+    },
+    {
+     "n": 3,
+     "title": "Plain weave, twill and leno",
+     "alt": "Left, plain weave as a draughts board. Middle, twill with slanting lines: the weft goes over two and under two and moves one thread in each row. Right, leno: pairs of warp threads, one red and one black, cross between the rows of weft, with open spaces between them."
+    }
+   ],
+   "from": "j2-cultural-and-creative-arts-3-02"
+  },
+  {
+   "id": "j1-cultural-and-creative-arts-2025-3-03",
+   "term": 3,
+   "week": 3,
+   "topic": "Playing Musical Instruments",
+   "subtopic": "Ways of playing; the recorder and its notes B, A and G",
+   "minutes": 80,
+   "covers": [
+    "Playing Musical Instruments"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. state four ways of playing instruments and name the parts of the recorder.\n2. hold the recorder correctly and tongue a clear note.\n3. finger the notes B, A and G.\n4. play a tune of four bars from the staff.\n5. state four rules for care and hygiene.",
+   "materials": "Descant recorders (students who have none use a stick of about 30 cm with marks for the holes and finger silently), clean cloth, water and mild soap, the tune on the board.",
+   "previous_knowledge": "Students can read notes on the treble staff and count crotchets and minims.",
+   "introduction": "Play or let a student play three clear notes, then the same three with squeaks. Ask, \"Same instrument, same fingers. What went wrong the second time?\" Let students guess: too much air, holes not covered. Say, \"The recorder is easy to start and hard to cheat. It hears everything.\"",
+   "presentation": "Step 1: The instrument. There are four main ways of playing an instrument: we beat it (drum, gong), blow it (flute, trumpet), pluck or bow its strings (guitar, goge) or shake it (shekere). Today we blow. The recorder is a wind instrument of wood or plastic. It belongs to the woodwind family. Draw Figure 1 on the board and name the parts: mouthpiece, window (the opening where the sound begins), head joint, middle joint with the finger holes, thumb hole at the back, foot joint with the lowest hole. The one used in schools is the descant, also called soprano. The longer the tube that is closed by the fingers, the lower the note.\n\nStep 2: Hold it. The left hand is on top, also for left-handed players. The left thumb covers the hole at the back; the first, second and third fingers cover holes 1, 2 and 3. The right thumb supports the instrument from behind, and the right-hand fingers are ready over holes 4 to 7. Cover the holes with the soft pads of the fingers, not the tips. Sit or stand straight. The recorder points down in front of you, not straight ahead and not onto the chest.\n\nStep 3: Blow. Put only the tip between the lips, not between the teeth. Blow gently, as if you wanted to bend the flame of a candle without putting it out. Begin every note with the tongue: whisper \"doo\". Practise \"doo, doo, doo, doo\" on one long breath, then on the instrument.\n\nStep 4: Three notes. Draw Figure 2.\nB: thumb and finger 1.\nA: thumb and fingers 1 and 2.\nG: thumb and fingers 1, 2 and 3.\nTeach B first. All play four crotchets on B, then rest four beats and listen. Add A, then G. Half of the class plays, the other half checks the fingers and claps the beat; then they change. If it squeaks, look for a finger that does not close its hole.\nEnd of the first period.\n\nStep 5: Play the tune. Write Figure 3 on the board. First say the names in rhythm: G G A B, A G A, B B A G, A A G. Then finger the tune while saying the names, without blowing. Then play bar by bar slowly. Put bars 1 and 2 together, then 3 and 4. Play it as a class, as rows and as question and answer: row one plays bars 1 and 2, row two answers with 3 and 4.\n\nStep 6: Care. Never share a recorder without washing the mouthpiece with soap and clean water. Dry it inside after playing. Do not leave it in the sun or in a hot car, do not bite it and do not run with it in the mouth. Keep it in its bag with your name.\n\nBoard summary:\nWays of playing: beat, blow, pluck or bow, shake.\nThe recorder is a woodwind instrument. The school recorder is the descant (soprano).\nParts: mouthpiece, window, head joint, middle joint, finger holes, thumb hole, foot joint.\nLeft hand on top: thumb behind, fingers 1, 2, 3. Right hand below: fingers for holes 4 to 7.\nBlow gently and begin each note with \"doo\".\nB: thumb + 1. A: thumb + 1, 2. G: thumb + 1, 2, 3.\nA squeak means too much air or a hole that is not closed.\nCare: wash the mouthpiece, dry it inside, keep it from heat, do not share it unwashed, do not run with it in the mouth.\nDrawings: parts (Figure 1), fingering (Figure 2), our first tune (Figure 3).",
+   "evaluation": "1. To which family of instruments does the recorder belong?\n2. Which hand is on top?\n3. Which holes are closed for (a) B (b) A (c) G?\n4. State the way of playing: (a) drum (b) guitar (c) shekere.\n5. Name two reasons why a recorder squeaks.\n6. State three rules for the care of the recorder.\nAnswers:\n1. The woodwind family (wind instruments).\n2. The left hand.\n3. (a) Thumb and 1 (b) thumb, 1 and 2 (c) thumb, 1, 2 and 3.\n4. (a) beating (b) plucking (c) shaking\n5. Too much air, or a hole that is not completely covered.\n6. Any three: wash the mouthpiece, dry it, keep it from heat, do not share it unwashed, do not bite it, keep it in its bag.",
+   "conclusion": "End with a finger quiz: show a fingering on a recorder or stick, and the class sings the name of the note. Then play the tune once more, very softly. Let everybody wipe the instrument before it goes back into the bag.",
+   "assignment": "1. Draw the recorder and label six parts.\n2. Practise B, A and G for ten minutes each day on the recorder or on a stick with marks. Do not disturb others.\n3. Write four bars in 4/4 time with only B, A and G, and end on a minim G.\n4. Explain why the note becomes lower when more holes are closed.\nAnswers:\n4. The closed tube becomes longer, and a longer tube gives a lower note.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Parts of the recorder",
+     "alt": "A recorder lying on its side: mouthpiece, window and head joint on the left, middle joint with finger holes 1 to 6, foot joint with hole 7. Below, the middle joint from behind with the thumb hole."
+    },
+    {
+     "n": 2,
+     "title": "Fingering of B, A and G",
+     "alt": "Three upright recorders. Black holes are closed. B: thumb and hole 1. A: thumb and holes 1 and 2. G: thumb and holes 1, 2 and 3. Holes 4 to 7 are open."
+    },
+    {
+     "n": 3,
+     "title": "Our first tune",
+     "alt": "Two staffs, four bars in 4/4: G G A B, A G A, B B A G, A A G. The last note of bars 2 and 4 is a minim."
+    }
+   ],
+   "from": "j1-cultural-and-creative-arts-3-04"
+  },
+  {
+   "id": "j1-cultural-and-creative-arts-2025-3-04",
+   "term": 3,
+   "week": 4,
+   "topic": "Bead Work",
+   "subtopic": "Making paper beads and stringing a necklace",
+   "minutes": 80,
+   "covers": [
+    "Beading"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. define bead work and name five materials for beads.\n2. state four uses of beads in Nigerian cultures.\n3. make paper beads from triangles of paper.\n4. plan and string beads in a repeating pattern.",
+   "materials": "Colourful old magazine or calendar pages, ruler, pencil, scissors, paste, a thin smooth stick or broom straw for rolling, strong thread or fishing line, a blunt needle, some small bought beads or large safe seeds if available, clear varnish if available.",
+   "previous_knowledge": "Students know bead work as a Nigerian craft and Bida as a place for glass beads.",
+   "introduction": "Show a string of beads and ask, \"Where have you seen people wearing beads, and who were they?\" Expect: a bride, a chief, a dancer, a baby, a mother in church or mosque clothes, a masquerade. Say, \"One little bead can say: I am married, I am a king, I am dressed for joy.\"",
+   "presentation": "Step 1: Meaning and materials. A bead is a small object with a hole, which can be threaded. Bead work is the making of ornaments and decorations with beads. Materials: glass, coral, stone, clay, bone, wood, metal, seeds, plastic, paper. Warn the class: some pretty seeds are very poisonous, for example the small red seeds with a black eye. Never use seeds that you do not know, and never put beads in the mouth.\n\nStep 2: Uses in Nigeria. Coral beads are worn by the Oba and chiefs of Benin and by brides in Edo, Delta and other areas. Yoruba kings wear beaded crowns, and beads are worn at weddings. Beads decorate caps, bags, shoes and calabashes, for example the shekere rattle, which is covered with a net of beads or seeds. Beads also give income to makers and sellers.\n\nStep 3: Make a paper bead. Draw Figure 1 on the board.\n1. Rule long narrow triangles on the coloured page: base 2 cm, height 20 cm.\n2. Cut them out.\n3. Lay the triangle with the coloured side down. Begin at the wide end and roll it tightly round the stick. Keep the point in the middle.\n4. Put paste on the last 5 cm and roll to the end. Press.\n5. Slide the bead off and let it dry. A coat of varnish or clear paste makes it shine and last longer.\nEach student makes at least six beads. The bead is as long as the base of the triangle, 2 cm. A longer triangle gives a thicker bead.\nEnd of the first period.\n\nStep 4: Plan a pattern. A necklace looks planned when something repeats. Let P be a paper bead and s a small bead. Show Figure 2: P s s P s s. The part that repeats is P s s. Worked example: the string of a necklace is to carry 60 cm of beads. A paper bead is 2 cm long and a small bead 0.5 cm. One repeat is 2 + 0.5 + 0.5 = 3 cm. 60 ÷ 3 = 20 repeats. So we need 20 paper beads and 20 x 2 = 40 small beads. Groups plan a bracelet of 18 cm with the same pattern: 18 ÷ 3 = 6 repeats, 6 paper beads and 12 small beads.\n\nStep 5: String. Cut the thread 20 cm longer than the necklace. Tie a big knot or fix a bead at one end so that nothing slips off. Lay the beads on the desk in order first, then thread them. Tie the ends with a double knot and hide them in the nearest beads. Needles stay in a cork or a piece of cloth when they are not used. Count them at the end.\n\nBoard summary:\nBead: a small object with a hole for threading.\nBead work: making ornaments and decorations with beads.\nMaterials: glass, coral, stone, clay, bone, wood, metal, safe seeds, paper.\nUses: necklaces, bracelets, crowns, caps, bags, dance costumes, the shekere rattle; to show rank or joy; income.\nPaper bead: 1. Rule triangles, base 2 cm, height 20 cm. 2. Cut. 3. Roll from the wide end. 4. Paste the last part. 5. Dry and varnish.\nRepeat: the part of a pattern that comes again and again, e.g. P s s.\nExample: repeat 2 + 0.5 + 0.5 = 3 cm; 60 cm ÷ 3 cm = 20 repeats.\nSafety: no unknown seeds, no beads in the mouth, needles in a cork.\nDrawings: making a paper bead (Figure 1), a repeating pattern (Figure 2).",
+   "evaluation": "1. What is bead work?\n2. Name five materials for beads.\n3. State two occasions or persons for which beads are worn in Nigeria.\n4. From which end is the paper triangle rolled?\n5. What must be changed to get a thicker paper bead?\n6. A repeat is 4 cm long. How many repeats fit in a string of 48 cm?\n7. Why must we not use unknown seeds?\nAnswers:\n1. The making of ornaments and decorations with beads.\n2. Any five: glass, coral, stone, clay, bone, wood, metal, seeds, plastic, paper.\n3. For example weddings, a king or chief at a ceremony, dancers at a festival.\n4. From the wide end.\n5. The triangle must be longer.\n6. 48 ÷ 4 = 12 repeats.\n7. Some seeds are very poisonous.",
+   "conclusion": "Students wear or show their strings and name the repeat of a neighbour's pattern. Ask, \"Which of your beads was a page nobody wanted yesterday?\" Collect needles and count them aloud.",
+   "assignment": "1. Make ten more paper beads and finish your bracelet or necklace.\n2. Draw a pattern with a repeat of four beads in three kinds.\n3. A necklace of 45 cm has a repeat of one paper bead (2 cm) and two small beads (0.5 cm each). How many of each bead are needed?\n4. Ask at home when beads are worn in your family and what they mean.\nAnswers:\n3. One repeat is 3 cm. 45 ÷ 3 = 15 repeats: 15 paper beads and 30 small beads.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "How to make a paper bead",
+     "alt": "Three stages: a long triangle, 2 cm wide at the base and 20 cm long; the triangle rolled round a stick from the wide end; the finished bead on a thread."
+    },
+    {
+     "n": 2,
+     "title": "A repeating pattern",
+     "alt": "A string with a long bead P and two small beads s, again and again. One repeat, P s s, is 3 cm long."
+    }
+   ],
+   "same": "j1-cultural-and-creative-arts-3-02"
+  },
+  {
+   "topic": "Music Icons in Nigeria",
+   "subtopic": "Seven musicians who shaped the sound of our country",
+   "minutes": 40,
+   "objectives": "By the end of the lesson, students should be able to:\n1. explain what makes a musician an icon.\n2. match seven Nigerian musicians with their kind of music and their instrument or voice.\n3. read a time line of their lives.\n4. write a short profile of a musician.",
+   "materials": "Seven name cards, seven cards with clues, chalkboard, a sound recording if one is available.",
+   "previous_knowledge": "Students know folk, sacred, art and popular music, and the ways of playing instruments.",
+   "introduction": "Hum a few notes of an old Nigerian song that people of the area know, or let a student do so. Ask, \"Who sang it first? Did you ever meet the singer?\" Say, \"A song can be alive although its singer died before you were born. That is one sign of an icon.\"",
+   "presentation": "Step 1: What is an icon? An icon of music is a person whose work many people know and respect and who opened a road for others. Collect signs with the class: a sound of one's own, great skill, songs that last, influence on other musicians. Fame alone is not enough. We choose only musicians who have died, because their work can be seen as a whole.\n\nStep 2: Seven people. Give out the name cards and clue cards. The clues are read aloud and the class finds the pairs.\nFela Sowande (1905 to 1987): organist and composer of art music. He used Nigerian melodies in works for organ and orchestra.\nMamman Shata (about 1923 to 1999): singer from the Katsina area. He made up Hausa songs of praise and advice to the sound of the kalangu drums.\nI. K. Dairo (about 1930 to 1996): singer and band leader of juju music, who made the accordion popular in it.\nRex Lawson (1938 to 1971): singer and trumpeter from the Kalabari area. His highlife was sung in several languages.\nFela Anikulapo Kuti (1938 to 1997): singer and saxophonist, creator of afrobeat, a mixture of highlife, jazz, funk and Yoruba rhythm. Many of his songs speak about power and society.\nDan Maraya Jos (about 1946 to 2015): he sang in Hausa about work, marriage and good behaviour and played the kuntigi, a small lute with one string.\nChristy Essien-Igbokwe (1960 to 2011): singer and actress, called Lady of Songs. One of her best known songs, in Yoruba, praises a child who listens to its parents. She also led the national union of musicians.\n\nStep 3: Read the time line. Draw Figure 1. Each bar runs from birth to death. Questions: Who was born first? Who had the shortest life? Which of them were alive in 1965? (All seven; Christy Essien-Igbokwe was a small child.) Rex Lawson died in an accident on the road before he was 33, yet his songs are still played.\n\nStep 4: What do they share? Look for patterns. They used the languages and rhythms of home and joined them with something new: the organ, the accordion, the trumpet or the saxophone. They practised for years. They sang about real life. There are many more icons in every part of the country; each student adds one name of a dead musician known at home.\n\nStep 5: Write a profile. A profile is a short portrait in words. Give five lines: name and dates; home area; kind of music; voice or instrument; why he or she is remembered. Pairs write one profile, read it out, and the class checks the facts. Dates may differ from book to book, because births were not always written down; then we write \"about\".\n\nBoard summary:\nIcon of music: a person whose work many know and respect and who opened a road for others.\nFela Sowande: art music, organ.\nMamman Shata: Hausa praise and advice songs, kalangu.\nI. K. Dairo: juju, accordion.\nRex Lawson: highlife, trumpet.\nFela Anikulapo Kuti: afrobeat, saxophone.\nDan Maraya Jos: Hausa songs, kuntigi.\nChristy Essien-Igbokwe: popular songs, Lady of Songs.\nProfile: name and dates, home, kind of music, voice or instrument, importance. \"About\" shows that a year is not certain.\nDrawing: time line of seven musicians (Figure 1).",
+   "evaluation": "1. State three signs of an icon of music.\n2. Who created afrobeat?\n3. Match with the instrument: (a) I. K. Dairo (b) Dan Maraya Jos (c) Rex Lawson.\n4. Which of the seven wrote art music for organ and orchestra?\n5. Who was called Lady of Songs?\n6. Why do we write \"about\" before some dates?\nAnswers:\n1. Any three: a sound of one's own, great skill, songs that last, influence on other musicians.\n2. Fela Anikulapo Kuti.\n3. (a) accordion (b) kuntigi (c) trumpet\n4. Fela Sowande.\n5. Christy Essien-Igbokwe.\n6. Because the year of birth was not always written down and books differ.",
+   "conclusion": "One student acts an instrument without a sound: organ, trumpet, accordion, kuntigi, saxophone. The class calls the name of the musician. Finish with one minute of humming, each row a tune that it knows.",
+   "assignment": "1. Write a profile of one of the seven musicians in five lines.\n2. Ask an older person about a musician of your home area who is no longer alive. Write name, kind of music and one song.\n3. Draw a time line from 1900 to 2020 with the bars of Fela Sowande and Rex Lawson.\n4. Which would you rather have, fame for one year or one song that people sing for fifty years? Give two reasons.",
+   "id": "j1-cultural-and-creative-arts-2025-3-05",
+   "term": 3,
+   "week": 5,
+   "covers": [
+    "Music Icons in Nigeria"
+   ],
+   "figures": [
+    {
+     "n": 1,
+     "title": "The lives of seven musicians",
+     "alt": "A time line from 1900 to 2020 with a bar for each life: Fela Sowande 1905 to 1987, Mamman Shata about 1923 to 1999, I. K. Dairo about 1930 to 1996, Rex Lawson 1938 to 1971, Fela Anikulapo Kuti 1938 to 1997, Dan Maraya Jos about 1946 to 2015, Christy Essien-Igbokwe 1960 to 2011."
+    }
+   ]
+  },
+  {
+   "id": "j1-cultural-and-creative-arts-2025-3-06",
+   "term": 3,
+   "week": 6,
+   "topic": "Mosaics",
+   "subtopic": "Pictures and patterns from small pieces",
+   "minutes": 80,
+   "covers": [
+    "Mosaic"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. define mosaic and name five materials for it.\n2. state how a mosaic differs from a collage.\n3. enlarge a simple design with a grid.\n4. make a small mosaic with even gaps.",
+   "materials": "Stiff card or thin board 15 cm x 15 cm for each student or pair, coloured paper from magazines cut into squares of about 1 cm (or washed eggshells, bottle tops, seeds, small pieces of tile with smooth edges), paste, pencil, ruler, tweezers or a broom straw, bowls for sorting.",
+   "previous_knowledge": "Students have made collages and know repeating patterns from bead work.",
+   "introduction": "Place twelve bottle tops on the floor one by one, without a word, until a face or a fish appears. Ask the class to tell when they first \"saw\" it. Say, \"No single bottle top is a fish. All of them together are. A mosaic is a picture that is built, not drawn.\"",
+   "presentation": "Step 1: Meaning. A mosaic is a picture or pattern made by setting many small pieces of coloured material close together on a surface. The small pieces are called tesserae; one piece is a tessera. In old Rome floors were made of small cubes of stone. Muslim builders covered walls and domes with rich patterns of coloured tile. In Nigerian towns we see mosaics on walls, floors, fountains and tables. Materials: stone, tile, glass, eggshell, seeds, bottle tops, paper.\n\nStep 2: Mosaic or collage? Both are pasted. In a collage the pieces have any size and shape and often overlap. In a mosaic the pieces are small and rather equal, do not overlap, and a narrow gap stays between them. In wall and floor mosaics the gap is filled with a fine cement called grout.\n\nStep 3: Design and grid. Choose a simple shape with a clear outline: fish, leaf, star, bird, letter. No small details! Draw Figure 1 on the board. The small design is 5 cm wide with squares of 1 cm. We want it three times as large, 15 cm. So every square must be 1 x 3 = 3 cm wide. Copy the outline square by square: look where it crosses each line. Students draw their design on 5 cm x 5 cm and enlarge it on the card of 15 cm x 15 cm.\nEnd of the first period.\n\nStep 4: Sort and set. Sort the pieces by colour, light and dark, before any paste is used. Then follow this order. Put paste on a small area only. Set the outline of the main shape first, piece beside piece, with a gap of about 1 mm. Fill the inside, following the direction of the outline; look at Figure 2, where the rows bend with the shape, and compare it with rows that ignore it. Fill the background last, in quiet colours. If a piece does not fit, cut it to a triangle. Do not press pieces on top of one another. Tweezers or a wet broom straw help to lift small pieces.\nFor glass or tile: only adults break it, wrapped in thick cloth, with goggles. Students use pieces with smooth edges.\n\nStep 5: Finish. Press the work under a book for ten minutes. Fill gaps with dark lines of pencil or leave the card visible. Stand three metres away and look: which colour jumps out? Is the shape clear? A mosaic is meant to be seen from a distance. Clean desks and wash hands.\n\nBoard summary:\nMosaic: a picture or pattern made by setting many small pieces close together on a surface.\nTessera (plural tesserae): one small piece of a mosaic.\nMaterials: stone, tile, glass, eggshell, seeds, bottle tops, paper.\nMosaic: small equal pieces, gaps, no overlapping. Collage: any size, pieces may overlap.\nGrout: fine cement that fills the gaps.\nSteps: 1. Choose a simple design. 2. Enlarge it with a grid. 3. Sort the pieces by colour. 4. Paste a small area. 5. Set the outline first, then the inside, then the background. 6. Press and clean.\nEnlarging: squares of 1 cm become squares of 3 cm, so the picture is three times as wide.\nUses: walls, floors, tables, signs.\nDrawings: enlarging with a grid (Figure 1), direction of the pieces (Figure 2).",
+   "evaluation": "1. What is a mosaic?\n2. What is one piece of a mosaic called?\n3. State two differences between a mosaic and a collage.\n4. Name four materials for mosaics.\n5. Which part is set first?\n6. A design is 6 cm wide with squares of 1 cm. You want it 24 cm wide. How wide must the new squares be?\nAnswers:\n1. A picture or pattern made by setting many small pieces close together on a surface.\n2. A tessera.\n3. Mosaic pieces are small and rather equal, collage pieces have any size; mosaic pieces do not overlap and have gaps, collage pieces may overlap.\n4. Any four: stone, tile, glass, eggshell, seeds, bottle tops, paper.\n5. The outline of the main shape.\n6. 24 ÷ 6 = 4 times as large, so 4 cm.",
+   "conclusion": "Lay all works edge to edge on the floor so that they form one large mosaic of mosaics. Students step back and enjoy it. Ask, \"Our class is like this. What are the pieces, and what is the picture?\"",
+   "assignment": "1. Finish your mosaic or make a small one with seeds that are used as food, such as beans, maize and egusi.\n2. Look for a mosaic or tiled pattern in a building near you. Draw a part of it.\n3. Draw a leaf in a grid of 4 x 4 squares of 1 cm and enlarge it to squares of 2 cm.\n4. A card of 10 cm x 10 cm is covered with squares of 1 cm. How many pieces are needed if the gaps are not counted?\nAnswers:\n4. 10 x 10 = 100 pieces.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Enlarging a design with a grid",
+     "alt": "A fish in a small grid of 5 by 5 squares of 1 cm, and the same fish in a large grid of 5 by 5 squares of 3 cm. The outline crosses the lines at the same places."
+    },
+    {
+     "n": 2,
+     "title": "The direction of the pieces",
+     "alt": "Two round suns made of small square pieces. In the first the pieces lie in rings that follow the outline. In the second they lie in straight rows and the edge has steps."
+    }
+   ],
+   "same": "j1-cultural-and-creative-arts-3-03"
+  },
+  {
+   "topic": "Carving and Wood Carving",
+   "subtopic": "From block to form: wood carving and a carving in soap",
+   "minutes": 80,
+   "objectives": "By the end of the lesson, students should be able to:\n1. define carving and compare it with modelling.\n2. distinguish between carving in the round and relief carving.\n3. name four tools and three woods used by carvers.\n4. carve a simple fish in soap safely.",
+   "materials": "A bar of soap for each pair, a blunt table knife or a lolly stick with a flat end, a used ballpoint pen without ink, old newspaper, damp cloth, a carved object if one is available, water.",
+   "previous_knowledge": "Students have modelled in clay by adding pieces, and know the adze, the gouge and the mallet as tools of the carver.",
+   "introduction": "Put a whole bar of soap on the table and say, \"There is a fish in here. How do I let it out?\" Someone will answer, \"Cut away what is not fish.\" Write this sentence on the board. It is an old way of explaining the art of carving.",
+   "presentation": "Step 1: What is carving? Carving is making a form by cutting material away from a solid block. In modelling we add; in carving we take away. Therefore carving is called a subtractive method. What has been cut off cannot be put back, so a carver looks and plans longer than he or she cuts. Materials: wood, calabash, stone, bone, and for beginners soap, wax or cassava.\n\nStep 2: Two kinds. Draw Figure 1. A carving in the round can be seen from all sides, like a stool, a statue or a mask stick. A relief stands out from a flat background and is seen from the front, like a carved door. In many parts of Nigeria carvers made house posts, doors, stools, masks, combs, bowls and drums. Olowe of Ise, a master from the Ekiti area who died in the 1930s, is known for deep relief on palace doors.\n\nStep 3: Wood and tools. Soft and light: obeche. Harder and lasting: iroko, mahogany, ebony. The wood should be dry, because fresh wood shrinks and splits. The carver works along the grain, the direction of the fibres, since a cut against the grain tears the wood. Order of tools: the adze takes off large chips, chisel and gouge shape the parts, driven by a mallet, the knife cuts details, and sandpaper smooths. Oil or polish protects the surface. Students do not use these sharp tools in this lesson. To give a carver new wood later, a tree must be planted for each one that is cut.\nEnd of the first period.\n\nStep 4: Carve a fish. Follow Figure 2. One partner carves, the other holds the drawing and watches the safety; change after every stage.\n1. Draw the fish on the soap with the empty pen. Leave 5 mm between the drawing and the edge.\n2. Cut the four corners away in thin slices, first from one side, then from the other.\n3. Shape the narrow part before the tail. Take little there, for it breaks easily.\n4. Round the edges, press in eye, mouth and scales, and smooth the fish with a damp finger.\nHold the soap on the table on newspaper. Always cut away from the body and from the holding hand. Tools stay on the table when you walk.\n\nStep 5: Look and keep. Turn the fish slowly. Does it look right from above too? Collect all the soap chips: with a little water they become washing soap. If a tail broke off, talk about what the maker can still make of the piece. Good carvers change the plan when the material speaks.\n\nBoard summary:\nCarving: making a form by cutting material away; a subtractive method.\nIn the round: seen from all sides. Relief: stands out from a background.\nWoods: obeche (soft); iroko, mahogany, ebony (hard).\nGrain: the direction of the fibres.\nTools: adze, chisel, gouge, mallet, knife, sandpaper.\nSteps: plan, draw, rough out, shape, details, smooth.\nSafety: cut away from the body and from the holding hand; blunt tools for soap; sharp tools only with a trained adult.\nDrawings: two kinds of carving (Figure 1), a soap fish (Figure 2).",
+   "evaluation": "1. Why is carving called a subtractive method?\n2. What is the difference between a relief and a carving in the round?\n3. What is the grain of wood?\n4. Which tool takes off large chips?\n5. Why must wood be dry before it is carved?\n6. State three safety rules for carving.\nAnswers:\n1. Because the form appears when material is cut away.\n2. A relief stands out from a flat background and is seen from the front; a carving in the round can be seen from all sides.\n3. The direction of its fibres.\n4. The adze.\n5. Fresh wood shrinks and splits.\n6. Any three: cut away from the body and the holding hand, work on the table, use blunt tools for soap, do not walk with tools, let an adult use sharp tools.",
+   "conclusion": "Put the fish into one large paper \"net\" on the floor. Ask, \"What was harder, to cut or to stop cutting?\" Two students answer. Then the class says the sentence of the beginning again, now with its own word instead of fish.",
+   "assignment": "1. Make a table with two columns, modelling and carving. Write four differences or things in common.\n2. Look for carved things at home, in a shop, a palace, a church, a mosque or a museum. Draw one and write whether it is in the round or a relief.\n3. A block of soap weighs 200 g. The finished fish weighs 130 g. How many grams were cut away, and what per cent of the block is this?\n4. Draw the front, side and top view of an animal that you would like to carve.\nAnswers:\n3. 200 - 130 = 70 g; 70 ÷ 200 = 35 per cent.",
+   "id": "j1-cultural-and-creative-arts-2025-3-07",
+   "term": 3,
+   "week": 7,
+   "covers": [
+    "Carving",
+    "Wood Carving"
+   ],
+   "figures": [
+    {
+     "n": 1,
+     "title": "Carving in the round and relief",
+     "alt": "Left: a carved stool, which can be seen from all sides. Right: a door panel with a fish and two rows of diamonds, which stand out from a flat background."
+    },
+    {
+     "n": 2,
+     "title": "A soap fish in four stages",
+     "alt": "Stage 1: a fish is drawn on a bar of soap. Stage 2: the four corners are cut away in slices. Stage 3: the narrow part before the tail is shaped, arrows point to it. Stage 4: the fish is rounded and smooth with eye, gill, scales and tail lines."
+    }
+   ]
+  },
+  {
+   "topic": "Culture and Cultural Values in a Child",
+   "subtopic": "What culture is and which values it gives to a child",
+   "minutes": 40,
+   "objectives": "By the end of the lesson, students should be able to:\n1. define culture and distinguish between the culture we can see and the culture we cannot see.\n2. state four features of culture.\n3. explain six values that Nigerian communities want to give to a child.\n4. judge a custom by asking whether it is good for people.",
+   "materials": "Three things from daily life, for example a cap, a calabash spoon and a greeting written on paper; chalkboard; slips of paper.",
+   "previous_knowledge": "Students know crafts, songs, dances and plays from different parts of Nigeria.",
+   "introduction": "Greet three students in three different ways: with a nod, with a handshake and with a greeting in a Nigerian language. \"Which greeting would your grandmother like best, and why?\" The answers differ from home to home. Say, \"Nobody was born with a greeting. You learnt it. What we learn from our people has a name.\"",
+   "presentation": "Step 1: What is culture? Culture is the whole way of life of a people: what they make, what they do, what they believe and what they think is right. Show the three things. The part that we can see or touch is called material culture: houses, clothes, food, tools, art. The part that we cannot touch is called non-material culture: language, beliefs, stories, manners, values and laws.\n\nStep 2: A tree with roots. Draw Figure 1. The crown shows what a visitor sees on the first day. The roots are the values, which the visitor understands only later. Ask, \"What happens to the crown when the roots are cut?\" Let students place these words: dance, honesty, wrapper, respect, soup, patience.\n\nStep 3: Features of culture. Culture is learnt, not born with us. It is shared by a group. It changes: new things come in and others go. It is passed on by family, elders, school, festivals, songs and proverbs. Each people has its culture, and none is worth less than another.\n\nStep 4: Values for a child. A value is a belief about what is good and right, which guides what we do. Groups get one value, say what it means and show it in a scene of ten seconds.\nRespect: we greet, listen and do not mock, and elders too respect children.\nHonesty: we tell the truth and return what is not ours.\nHard work: we finish our task and earn what we have.\nHospitality: we receive a guest with water and a kind word.\nCooperation: we help one another at work and in need.\nSelf-control: we think before we speak or act.\nShow how the arts teach them: a folk tale about a greedy tortoise, a work song that needs everyone, an apprentice carver who learns patience.\n\nStep 5: Keep, change or stop? Not every custom is good only because it is old. Test a custom with three questions: Does it hurt anyone? Is it fair to girls and boys? Does the law allow it? Decide about: greeting elders (keep), telling stories in the evening (keep, also with new stories), marrying off a child (stop; it harms children). Respect never means keeping silent when somebody hurts you: a child may always tell a trusted adult.\n\nBoard summary:\nCulture: the whole way of life of a people.\nMaterial culture: what we can see and touch, e.g. clothes, food, houses, art.\nNon-material culture: what we cannot touch, e.g. language, beliefs, manners, values.\nFeatures: learnt, shared, changing, passed on.\nValue: a belief about what is good and right.\nValues for a child: respect, honesty, hard work, hospitality, cooperation, self-control.\nGood customs are kept; harmful customs must stop. A child who is hurt tells a trusted adult.\nDrawing: the tree of culture (Figure 1).",
+   "evaluation": "1. What is culture?\n2. Sort into material and non-material culture: a drum, a proverb, a cap, good manners.\n3. State three features of culture.\n4. What is a value?\n5. Explain two values and give an example from school.\n6. A custom is old but harms children. What should a community do, and why?\nAnswers:\n1. The whole way of life of a people.\n2. Material: drum, cap. Non-material: proverb, good manners.\n3. Any three: learnt, shared, changing, passed on.\n4. A belief about what is good and right, which guides what we do.\n5. For example: honesty, we return a found pen; cooperation, we clean the class together.\n6. Stop it, because no custom may hurt people or break the law.",
+   "conclusion": "Each student writes one value on a slip and lays it at the roots of the tree on the board. Read out the three that were chosen most often. Ask one student how the class could show the first of them before the end of the day.",
+   "assignment": "1. Draw your own tree of culture with five things in the crown and five values at the roots.\n2. Ask an older member of your family for a proverb and its meaning. Which value does it teach?\n3. Compare two families that you know, or two groups in Nigeria. Write two things that differ and two that are alike.\n4. Write five sentences about a day on which you showed one of the six values.",
+   "id": "j1-cultural-and-creative-arts-2025-3-08",
+   "term": 3,
+   "week": 8,
+   "covers": [
+    "Culture",
+    "Cultural Values in a Child"
+   ],
+   "figures": [
+    {
+     "n": 1,
+     "title": "The tree of culture",
+     "alt": "A tree. In the crown stand things a visitor sees: clothes, food, dance, houses, music, tools and art, festivals. Under the ground five roots carry the values respect, honesty, hard work, hospitality and cooperation."
+    }
+   ]
+  },
+  {
+   "topic": "Apprenticeship and Careers in the Arts",
+   "subtopic": "Ways into a career in the arts",
+   "minutes": 40,
+   "objectives": "By the end of the lesson, students should be able to:\n1. define career and apprenticeship.\n2. compare three ways of learning an art: workshop, school and self-training.\n3. list the points of a fair apprenticeship agreement.\n4. work out the cost of learning a craft and of starting it.",
+   "materials": "Chalkboard, exercise books, slips with the names of ten occupations in the arts.",
+   "previous_knowledge": "Students have tried drawing, clay, dyeing, weaving, beads, music, dance and drama this year, and learnt in primary school what an apprentice does.",
+   "introduction": "Write \"Halima, 13, never stops drawing\" on the board. \"Her uncle says that drawing brings no food. Her teacher says that it can. Who is right?\" Take a quick vote and write the numbers down. Promise a second vote at the end.",
+   "presentation": "Step 1: Words. A career is the work that a person trains for and builds up over many years. An apprenticeship is a time of learning in which a beginner works beside a skilled person, called the master, who may be a woman or a man. A career in the arts can be in visual arts and crafts (sculptor, tailor, dyer, sign writer, graphic designer), in music (drummer, sound engineer, music teacher), in drama and film (actor, costume maker, light technician) or in dance (dancer, dance teacher). Students draw a slip each and sort themselves into these four corners.\n\nStep 2: Three ways. Draw Figure 1. From JSS there is more than one road.\nWorkshop: learning by doing beside a master; one to five years, often with a fee; strong in the hand, but theory may be missing.\nSchool: senior secondary school with an arts subject, then technical college, polytechnic, college of education or university; gives a certificate, takes longer.\nSelf-training: practice with books, videos and friends; cheap and free in time, but nobody corrects the mistakes.\nMany good artists join two of them. All roads begin with finishing basic education.\n\nStep 3: A fair agreement. A spoken promise is easily forgotten, so it should be written. Collect the points: names of both sides and of a parent or guardian; what will be taught; from when until when; fee and how it is paid; working hours, rest and time for school; tools and safety; what happens if one side stops; signatures. No one may beat an apprentice, lock him or her in, or keep back the freedom after the time is over. A child below school-leaving age does not leave school for a trade.\n\nStep 4: Count the cost. Halima plans two years with a tie and dye maker after school hours. The fee is 72,000 naira, paid in four equal parts: 72,000 ÷ 4 = 18,000 naira. Her own tools and first materials cost 38,500 naira. Together: 72,000 + 38,500 = 110,500 naira. She earns 6,500 naira a month with small orders in the second year: 12 × 6,500 = 78,000 naira. \"How much of the cost is still open?\" 110,500 - 78,000 = 32,500 naira. The prices are only examples; the way of counting is what we learn.\n\nStep 5: What the work asks. Talent helps, but these count more: practice every week, good time keeping, honesty with customers, simple bookkeeping, and the will to be corrected. Each student writes one strength and one thing to learn.\n\nBoard summary:\nCareer: work that a person trains for and builds up over many years.\nApprenticeship: learning a craft by working beside a master.\nFields: visual arts and crafts, music, drama and film, dance.\nThree ways: workshop (learning by doing), school (certificate and theory), self-training (free, but no correction).\nFair agreement in writing: names, subject, time, fee, hours, school, safety, signatures.\nCost: 72,000 + 38,500 = 110,500 naira.\nA good artist practises, keeps time, is honest and accepts correction.\nDrawing: roads into a career in the arts (Figure 1).",
+   "evaluation": "1. What is an apprenticeship?\n2. Name one occupation in each of the four fields of the arts.\n3. State one advantage and one disadvantage of learning in a workshop.\n4. Write five points that belong in an apprenticeship agreement.\n5. A fee of 45,000 naira is paid in three equal parts. How much is each part?\n6. Why should a young person finish basic education before a full apprenticeship?\nAnswers:\n1. A time of learning a craft by working beside a skilled person.\n2. For example: dyer, drummer, actor, dancer.\n3. Advantage: much practice with the hand. Disadvantage: theory or a certificate may be missing.\n4. Any five: names, what is taught, time, fee, hours, school, safety, what happens if one side stops, signatures.\n5. 45,000 ÷ 3 = 15,000 naira.\n6. Reading, writing and counting are needed for every business, and other roads stay open.",
+   "conclusion": "Repeat the vote about Halima. Compare the numbers and let one student who changed the vote explain why. Those who did not change also give one reason.",
+   "assignment": "1. Ask a person who works in a craft, in music or in fashion: How did you learn, how long did it take, what was the hardest part? Write six lines.\n2. Write a fair agreement between Halima, her mother and the dyer in eight points.\n3. Learning to make beads costs a fee of 24,000 naira and 15,500 naira for tools and beads. Osaro saves 3,950 naira a month. How many months must he save?\n4. Choose one occupation in the arts. Draw your road to it with three stations.\nAnswers:\n3. 24,000 + 15,500 = 39,500 naira; 39,500 ÷ 3,950 = 10 months.",
+   "id": "j1-cultural-and-creative-arts-2025-3-09",
+   "term": 3,
+   "week": 9,
+   "covers": [
+    "Apprenticeship and Careers in the Arts"
+   ],
+   "figures": [
+    {
+     "n": 1,
+     "title": "Three roads into a career in the arts",
+     "alt": "From finishing basic education three roads lead to a career in the arts. Workshop: agreement, learn by doing, freedom. School: senior secondary, college or university, certificate. Self-training: books and videos, practise daily, ask for correction."
+    }
+   ]
+  },
+  {
+   "topic": "Art Professionals",
+   "subtopic": "What professional artists do and how they work",
+   "minutes": 40,
+   "objectives": "By the end of the lesson, students should be able to:\n1. distinguish between a hobby artist and an art professional.\n2. describe the work of eight art professionals.\n3. arrange the stages of a job from the first talk to the payment.\n4. state five rules of professional conduct.",
+   "materials": "Eight cards with professions, eight cards with tasks, chalkboard, a poster, a printed cloth and a school badge as examples.",
+   "previous_knowledge": "Students know three ways of learning an art and can work out the cost of training.",
+   "introduction": "Hold up the school badge. \"Somebody was paid for this. Who?\" Go on with the printed cloth, the cover of an exercise book and the shape of the school roof. \"How many artists have already helped you today before you came to this lesson?\"",
+   "presentation": "Step 1: Hobby and profession. A person with a hobby makes art for pleasure and at any time. An art professional has training, earns a living or part of it with the work, keeps dates, works to an order and answers for the result. Both can be excellent; the difference lies in the duty.\n\nStep 2: Who does what? Students match the two sets of cards.\nPainter: makes pictures and murals.\nSculptor: carves, models or casts figures.\nGraphic designer: plans posters, packets, books and signs.\nPhotographer: takes and prepares pictures.\nTextile designer: designs patterns for cloth.\nArchitect: designs buildings and draws the plans for them.\nArt teacher: teaches art and guides young talent.\nCurator: looks after a museum or gallery and plans exhibitions.\nAsk which of them work alone and which need a team.\n\nStep 3: Three who opened doors. Aina Onabolu, who died in 1963, painted portraits and worked for art to be taught in Nigerian schools. Ladi Kwali, who died in 1984, was a potter from the area of today's Abuja; she joined the hand-built pots of her home with new glazes, and her work is shown in museums abroad. Ben Enwonwu (1917 to 1994) was a sculptor and painter who won respect for modern Nigerian art in many countries. Ask, \"What did each of them do besides making good works?\" (Taught, tried something new, showed Nigerian art to the world.)\n\nStep 4: The way of a job. Draw Figure 1 and tell the story of Ngozi, a graphic designer. A bakery wants a sign. 1 Talk: she asks what, for whom, what size, when, for how much. 2 Sketches: she shows two ideas. 3 Agreement: the baker chooses one; price and date are written down and a first part is paid. 4 Work: she makes the sign. 5 Delivery: the baker checks it. 6 Payment: the rest is paid and she writes a receipt. Her price: materials 14,000 naira, 6 hours of work at 2,500 naira, transport 3,000 naira. 14,000 + 15,000 + 3,000 = 32,000 naira. Half is paid first: 16,000 naira.\n\nStep 5: Conduct. Read out cases; students say \"professional\" or \"not professional\" and give the reason. She copies another artist's drawing and signs it. He calls the customer early because the work will be a day late. She posts a photograph of a child without asking the parents. He keeps receipts in a file. From the cases the class writes five rules.\n\nBoard summary:\nArt professional: a trained person who earns with art, works to an order, keeps dates and answers for the result.\nPainter, sculptor, graphic designer, photographer, textile designer, architect, art teacher, curator.\nPioneers: Aina Onabolu, Ladi Kwali, Ben Enwonwu.\nWay of a job: talk, sketches, agreement, work, delivery, payment.\nPrice: materials + work + transport.\nRules: be honest; do not copy; keep dates; ask for permission; write things down; treat customers politely.\nDrawing: the six stages of a job (Figure 1).",
+   "evaluation": "1. State two differences between a hobby artist and an art professional.\n2. Who (a) designs patterns for cloth (b) looks after a museum (c) plans posters?\n3. For which kind of art is Ladi Kwali known?\n4. Put in order: payment, sketches, work, talk, delivery, agreement.\n5. A mural needs paint for 20,000 naira and 8 hours of work at 3,000 naira. What is the price without transport?\n6. State three rules of conduct for an art professional.\nAnswers:\n1. Any two: earns with art, works to an order, keeps dates, answers for the result.\n2. (a) textile designer (b) curator (c) graphic designer\n3. Pottery.\n4. Talk, sketches, agreement, work, delivery, payment.\n5. 8 × 3,000 = 24,000; 20,000 + 24,000 = 44,000 naira.\n6. Any three from the board summary.",
+   "conclusion": "Each student finishes the sentence, \"If I were a professional for one day, I would design ... for ...\". Close the year with thanks: students choose one work or song of the year that they are proud of and name one classmate who helped them.",
+   "assignment": "1. Write the profile of one art professional in your area: name of the profession, training, tools, two typical jobs.\n2. Design a sign for a small shop. Show two sketches and mark the better one with a reason.\n3. Work out a price: materials 9,500 naira, 5 hours at 2,000 naira, transport 1,500 naira. How much is half of it as first payment?\n4. Write a polite message to a customer: the work will be ready one day later than agreed.\nAnswers:\n3. 9,500 + 10,000 + 1,500 = 21,000 naira; half is 10,500 naira.",
+   "id": "j1-cultural-and-creative-arts-2025-3-10",
+   "term": 3,
+   "week": 10,
+   "covers": [
+    "Art Professionals"
+   ],
+   "figures": [
+    {
+     "n": 1,
+     "title": "The six stages of a job",
+     "alt": "Six boxes joined by arrows: talk, sketches, agreement with written price and first payment, work, delivery with a check by the customer, payment of the rest with a receipt."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,22 @@
+=keep s2-commerce-3-02 2 1 | Insurance
+=keep s2-commerce-3-03 2 2 | Insurance
+=keep s2-commerce-3-04 2 3 | Insurance
+=keep s2-commerce-3-05 2 4 | Insurance
+=keep s2-commerce-2-08 2 5 | Tourism
+=ad s2-commerce-2-09 2 6 | Tourism | Tourism | Attractions of Nigeria; pricing a tour; tourism that lasts
+@O name and locate eight attractions of Nigeria.
+explain who does the work in the tourist trade.
+calculate the price of a tour for each person.
+plan a safe excursion.
+explain sustainable tourism and give rules for it.
+@S~
+<<<Step 5: Why do not more visitors come? Collect reasons: fear for safety, bad roads, little light, few good and cheap hotels, no signs, little advertising, dirty sites. For every reason name who can act: government, state, business, the village, we ourselves. A clean site and a friendly, honest welcome cost little.>>>Step 5: Tourism that lasts. Why do not more visitors come? Fear for safety, bad roads, few good and cheap hotels, no signs, dirty sites. And what if too many come? Sustainable tourism serves visitors today without spoiling nature, culture and village life for those who come after us. Three questions: Does nature stay whole? Do the people of the place earn and decide? Is their culture respected? A grove can bear 200 visitors a day; at the festival 500 want to enter. Groups find answers: tickets for fixed hours, a second path, guides from the village, a fee for cleaning, no plastic, ask before taking pictures.
+<<<Problems: safety, roads, light, hotels, signs, advertising.>>>Problems: safety, roads, hotels, signs, dirty sites.
+Sustainable tourism: serves visitors today without spoiling nature, culture and village life for later.
+=ad s2-commerce-3-06 2 7 | Financial Institutions and Services
+@P Students know how companies are formed and have met digital payment tools in SS 1.
+=keep s2-commerce-3-07 2 8 | Financial Institutions and Services
+=keep s2-commerce-3-08 2 9 | Financial Institutions and Services
+=ad s2-commerce-3-09 2 10 | Financial Institutions and Services
+@P Students know accounts, cheques and other payments and can calculate simple interest.
+=keep s2-commerce-3-10 2 11 | Financial Institutions and Services

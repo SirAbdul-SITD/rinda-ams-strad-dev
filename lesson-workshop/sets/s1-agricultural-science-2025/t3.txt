@@ -1,0 +1,426 @@
+=== adapt s1-agricultural-science-3-06 3 1
+cov: Crop and Animal Farming
+[prev~]<<Students know the grass family and the soil and climate factors.>>>Students know maize and rice as cereals, the use of a garden line and why a cereal follows a legume.
+=== new 3 4
+cov: Crop and Animal Farming
+top: Vegetable Farming
+sub: Groups of vegetables; growing fluted pumpkin, amaranth and tomato; harvest and income
+care: Only registered pesticides may be used on vegetables, by trained adults who keep the waiting days; students never spray. Never water leaves that are eaten raw with dirty or waste water. Wash hands after the work.
+[obj]1. group vegetables by the part that is eaten.
+2. describe the growing of a leaf vegetable and a fruit vegetable.
+3. explain staking, mulching and picking.
+4. calculate the plants in a bed and the income from it.
+5. handle vegetables cleanly from bed to buyer.
+[mat]Vegetables or drawings (ugu, amaranth, okra, tomato, onion, carrot), seeds of amaranth, a garden line, watering can, compost, dry grass, slips of paper, soap.
+[prev]Students can use nursery tools, make compost and grow cereals, legumes and tubers.
+[intro]Ask for the ingredients of a good soup and write them on the board. Cross out everything that is not a vegetable. "Which of these can a student harvest four weeks after sowing? Which keeps for months? Which is rotten after three days?" So a vegetable farmer needs a plan and a clock.
+[pres]Step 1: Meaning and groups. A vegetable is a soft plant or plant part that is eaten fresh or cooked with the main food. Vegetables give vitamins, minerals and fibre. By the part that is eaten:
+Leaf: amaranth, fluted pumpkin (ugu), bitter leaf, jute mallow (ewedu).
+Fruit: tomato, pepper, okra, garden egg, cucumber.
+Root: carrot, radish. Bulb: onion. Flower: cauliflower.
+They need little land and give quick income, but need much water, care and a near market.
+
+Step 2: Fluted pumpkin (Telfairia occidentalis), a climber of the wet south.
+Seeds are taken from a ripe fruit, dried for a day in the shade and sown 3 to 5 cm deep, 1 m by 1 m, as the rains begin. Compost first; nitrogen later for more leaves. Weed while plants are young. Let it creep on mulch or climb.
+Cut shoots of 40 to 50 cm about 4 to 6 weeks after sprouting, then every two to four weeks. Leave some leaves on the vine or it cannot recover.
+
+Step 3: Amaranth (green, tete, alayyahu). The seed is tiny: mix it with dry sand 1 : 10, broadcast on a fine bed or sow in rows 20 cm apart, cover thinly, press, water with a fine rose. Thin to 10 cm. Pull whole plants after 4 to 5 weeks, or cut and let them sprout again. Enemy: leaf-eating caterpillars; pick by hand.
+End of the first period.
+
+Step 4: Tomato (Solanum lycopersicum). Draw Figure 1 on the board. Nursery 4 to 5 weeks, then set 60 cm by 50 cm on a bed with compost, best in the cool dry season with irrigation, because wet leaves bring disease. Stake each plant, mulch, water the soil and not the leaves, pinch out weak side shoots. Never after pepper or garden egg. First fruits about 9 to 11 weeks after planting out. For a far market pick at the first pink, for the kitchen when red.
+Sum: a bed is 6 m by 1.2 m. Two rows along the bed; one plant every 50 cm: 6 ÷ 0.5 = 12 in each row, 2 × 12 = 24 plants.
+Each gives 1.8 kg: 24 × 1.8 = 43.2 kg. 10% is spoilt: 43.2 × 0.9 = 38.88 kg. At ₦500 (example): 38.88 × 500 = ₦19,440. Costs of the bed ₦8,000: gain ₦11,440.
+
+Step 5: From bed to buyer. Harvest in the cool morning with clean hands; no rough baskets, but smooth crates; shade at once; sort big, small, damaged; wash leaves only with clean water. After spraying, wait the days that the label tells. Never sell earlier.
+
+Step 6: Outside. Groups sow one row of amaranth 2 m long, cover, mulch lightly, water and label it. They plan who waters on which day for four weeks. Wash hands.
+
+Board summary:
+Groups: leaf (amaranth, ugu), fruit (tomato, okra, pepper), root (carrot), bulb (onion), flower (cauliflower).
+Fluted pumpkin: seed 3 to 5 cm deep, 1 m × 1 m, start of rains; cut shoots after 4 to 6 weeks, then every 2 to 4 weeks; leave leaves on the vine.
+Amaranth: tiny seed with dry sand; rows 20 cm apart; harvest after 4 to 5 weeks.
+Tomato: nursery 4 to 5 weeks; 60 cm × 50 cm; stake, mulch, water the soil; fruits after 9 to 11 weeks.
+Plants in a bed = rows × (length ÷ distance in the row)
+2 × (6 ÷ 0.5) = 24
+Income = plants × kg × part sold × price
+24 × 1.8 × 0.9 × 500 = ₦19,440
+After harvest: cool, shade, sort, smooth crates, clean water, waiting days after spraying.
+[eval]1. Group by the part eaten: okra, onion, carrot, ugu.
+2. Why is amaranth seed mixed with dry sand?
+3. How is fluted pumpkin harvested so that it grows again?
+4. Give two reasons for staking and mulching tomatoes.
+5. Why is tomato easier to grow in the cool dry season with irrigation than in the rains?
+6. A bed is 8 m long with 2 rows of pepper, one plant every 40 cm. How many plants stand on it?
+7. What are waiting days after spraying, and why must they be kept?
+Answers:
+1. Okra: fruit; onion: bulb; carrot: root; ugu: leaf.
+2. The seeds are very small; the sand helps to spread them evenly.
+3. Shoots of 40 to 50 cm are cut, and some leaves are left on the vine.
+4. Any two: fruits stay clean and off the soil, air dries the leaves, soil stays moist, fewer weeds.
+5. Leaves stay dry, so there is less disease; water is given to the soil.
+6. 8 ÷ 0.4 = 20 in a row; 2 × 20 = 40 plants.
+7. The days between spraying and harvest that the label gives; the poison must break down before people eat the crop.
+[conc]Go back to the soup. Students plan which three vegetables of the soup they would sow today and write the week of harvest beside each.
+[assi]1. Visit a market or garden. List ten vegetables with group, price and one sign of good quality.
+2. A bed of 10 m has 3 rows of onion with a plant every 10 cm. How many plants are there? If each bulb weighs 80 g and all are harvested, how many kg are this?
+3. Write a calendar for one bed for a whole year with at least three vegetables that do not belong to one family.
+4. Explain to a seller why vegetables washed in a dirty gutter are dangerous.
+Answers:
+2. 10 ÷ 0.1 = 100 in a row; 3 × 100 = 300 plants; 300 × 80 = 24,000 g = 24 kg.
+=== new 3 5
+cov: Crop and Animal Farming
+top: Cattle Farming
+sub: Names, uses, housing, daily needs and products
+care: Students stay outside pens and never stand behind cattle. The vet decides on vaccines and medicines; slaughter belongs in an approved abattoir with meat inspection and is not shown. Speak fairly about herders and farmers.
+[obj]1. use the correct names for cattle of different age and sex.
+2. state six uses of cattle.
+3. describe a simple cattle shed and the daily needs of the herd.
+4. recognise signs of health and sickness.
+5. calculate water, feed and dressing percentage.
+[mat]Slips with the names of cattle, a bucket of 10 litres, small samples of grass, bran and salt, chalk, drawing of a shed on the board.
+[prev]Students can compare pastoral and mixed farming and know cattle as ruminants from JSS.
+[intro]Hold up a clean shoe, a cup, a button and a picture of a ploughed field. "One animal gave all of this. Which one, and what else does it give?" Milk, meat, leather, horn, dung, power, money for school fees. "Today we learn what we must give back."
+[pres]Step 1: Names. Slips are drawn and matched. Bull: adult male. Cow: female that has calved. Heifer: young female that has not calved. Steer or bullock: castrated male. Calf: young of either sex. Herd: the group. Beef: the meat; hide: the skin. To calve: to give birth.
+Uses: beef, milk, hides, dung, ploughing and carting, horn for crafts, savings, gifts at feasts.
+
+Step 2: Beef, milk, work. Beef cattle are broad and gain weight quickly. Dairy cows have a large soft udder and a wedge shape. Draught animals are strong and calm. White Fulani cattle are common in the north; small Muturu cattle live in the humid south, because they bear the sickness that tsetse flies carry better than others.
+
+Step 3: The shed. Draw Figure 1 on the board. A shed need not be costly: a dry, slightly raised place, long side across the wind so that air passes, a roof of about 2.5 m or higher, half walls or rails, a firm floor that slopes gently to a gutter, a trough on the high side, water, and a dung heap outside. Space for one adult: about 4 m² under the roof and a yard to walk in. For 15 cows: 15 × 4 = 60 m², for example 12 m by 5 m.
+End of the first period.
+
+Step 4: The day of a herd. Look at each animal at sunrise. Clean trough and floor. Feed: good grass or hay and legumes; bran or oilseed cake for cows in milk; salt lick. Water at all times.
+Water: an adult drinks about 40 litres a day in hot weather. 15 × 40 = 600 litres, that is 60 buckets of 10 litres. Hold up the bucket: "Who carries sixty of these?" So the well comes first.
+Feed: dry matter of about 2.5% of the body weight. A cow of 300 kg: 2.5 ÷ 100 × 300 = 7.5 kg of dry matter. Fresh grass has about 25% dry matter: 7.5 ÷ 0.25 = 30 kg of fresh grass.
+
+Step 5: Healthy or sick? Healthy: eats, chews the cud, bright eyes, moist muzzle, smooth coat, stays with the herd. Sick: stands apart, does not eat, dull coat, cough, limping, diarrhoea, sudden fall in milk. Diseases to know by name: foot and mouth disease, contagious lung disease (CBPP), trypanosomiasis (nagana, carried by tsetse flies), brucellosis, which passes to people through raw milk. The keeper separates the animal and calls the vet; the vet decides on vaccines and medicines. Milk is boiled.
+
+Step 6: Sale. Cattle for beef are sold at about 3 to 5 years, after some months of good feed sooner. Slaughter is done in an approved abattoir by trained staff, quickly and with little stress for the animal; inspectors check the meat.
+Dressing percentage = carcass ÷ live weight × 100. A bull of 340 kg gives a carcass of 170 kg: 170 ÷ 340 × 100 = 50%.
+
+Board summary:
+Bull: adult male. Cow: female that has calved. Heifer: young female. Steer: castrated male. Calf: young.
+Uses: beef, milk, hides, dung, work, savings.
+Shed: dry raised place, air, high roof, floor sloping to a gutter, trough, water; about 4 m² for one adult.
+Daily: look at each animal, clean, feed, water, salt.
+Water: about 40 litres each; 15 × 40 = 600 litres
+Dry matter = 2.5 ÷ 100 × body weight; 300 kg: 7.5 kg = 30 kg of fresh grass
+Healthy: eats, chews the cud, bright eyes, smooth coat.
+Sick: apart, no appetite, dull coat, cough, limping. Separate it and call the vet.
+Dressing percentage = carcass ÷ live weight × 100; 170 ÷ 340 × 100 = 50%
+[eval]1. Distinguish between a heifer and a cow, and between a bull and a steer.
+2. State five uses of cattle.
+3. Name five features of a good cattle shed.
+4. How many litres of water do 22 adult cattle need a day at 40 litres each?
+5. A cow weighs 260 kg. How much dry matter does she need a day at 2.5%, and how much fresh grass with 25% dry matter?
+6. State four signs of a sick animal and the first two things the keeper does.
+7. A steer of 400 kg gives a carcass of 208 kg. Calculate the dressing percentage.
+Answers:
+1. A heifer has not calved yet, a cow has. A bull can breed, a steer is castrated.
+2. Any five: beef, milk, hides, dung, work, horn, savings.
+3. Any five: dry raised place, air, high roof, sloping floor with gutter, trough, water, dung heap outside.
+4. 22 × 40 = 880 litres.
+5. 2.5 ÷ 100 × 260 = 6.5 kg; 6.5 ÷ 0.25 = 26 kg.
+6. Any four: apart, no appetite, dull coat, cough, limping, diarrhoea; separate it and call the vet.
+7. 208 ÷ 400 × 100 = 52%.
+[conc]Students write a daily list for a herder of today with six points and the time of each. The class votes which point may never be left out.
+[assi]1. Draw a cattle shed from the side and label six parts.
+2. A herd has 9 cows, 1 bull and 6 calves. Adults drink 40 litres, calves 15 litres. Calculate the water for a day and for a week.
+3. Ask a butcher, herder or trader which products of cattle bring money besides beef. List them with the buyer.
+4. Explain why raw milk should not be drunk.
+Answers:
+2. 10 × 40 + 6 × 15 = 490 litres a day; 7 × 490 = 3,430 litres a week.
+4. It can carry germs, for example of brucellosis and tuberculosis; boiling kills them.
+=== new 3 6
+cov: Crop and Animal Farming
+top: Pig Farming
+sub: Names, breeds, housing, feeding and the way from piglet to market
+care: Some students do not touch or eat pork for reasons of faith; teach the topic as knowledge, force nobody to visit a pig farm and allow no jokes. Medicines and injections are for the vet; no slaughter is shown.
+[obj]1. use the correct names for pigs and name three breeds.
+2. state advantages and difficulties of pig farming.
+3. draw a plan of a pig pen and give a reason for each part.
+4. describe the care of pigs from birth to market.
+5. calculate growth, feed and gain of a group of pigs.
+[mat]Squared paper, ruler, slips with names, samples of maize, bran and oilseed cake, chalk, a calendar.
+[prev]Students can describe housing, feeding and signs of health in cattle and calculate a margin.
+[intro]Write three questions: "Is a pig dirty? Is it stupid? Does it sweat?" Take a quick vote. Then the facts: a pig that has room leaves its dung in one corner, far from its bed; it learns quickly; and it can hardly sweat, so it lies in mud to cool itself. "Clean water and shade would do the same."
+[pres]Step 1: Names and breeds. Boar: male for breeding. Sow: female that has farrowed. Gilt: young female before her first litter. Litter: all piglets of one birth. To farrow: to give birth. Weaner: piglet taken from the sow. Fattener or finisher: pig fed for the market. Pork: the meat.
+Breeds: Large White, white with ears that stand up; Landrace, white and long with ears hanging forward; Duroc, red-brown. Local pigs are small, black or spotted, hardy and slow.
+
+Step 2: For and against. Good: many young, often 8 to 12 in a litter; quick growth; little land; eats by-products of mills and breweries; good manure. Difficult: eats grain that people need; dung smells, so pens stand far from houses; a disease can empty a farm in days; many people do not eat pork, so the farmer asks about market and neighbours first and respects them.
+
+Step 3: The pen. Draw Figure 1 on the board. A pen of 4 m by 3 m, 12 m², holds 10 fatteners at 1.2 m² each. The sleeping end is dry and roofed. The trough stands at the front, so that nobody must climb in. The drinker stands at the wet end; there pigs leave their dung. The floor is rough concrete that slopes to the gutter. Walls about 1 m high keep pigs in and let air pass. A foot bath stands at the gate.
+End of the first period.
+
+Step 4: From piglet to market. Draw Figure 2 on the board.
+Birth: the sow comes into a clean pen a week before. Rails along the wall keep her from crushing the young. Piglets need warmth and the first milk within hours.
+Suckling: rich piglet feed from the second week. Weaning at about 6 weeks: take the sow away, not the piglets.
+Finishing: two meals a day, clean water always, shade or a spray of water at noon. Maize or cassava meal gives energy, soya or groundnut cake protein; bran, minerals and salt are added. Kitchen waste that is not cooked can carry African swine fever.
+
+Step 5: African swine fever kills nearly all pigs it reaches; there is no cure, and people do not catch it. Protection: no visitors, foot bath, own boots, new pigs kept apart for some weeks, no raw waste. Pigs that die suddenly are reported and buried deep, never sold. For all vaccines and medicines the vet decides.
+
+Step 6: Count. Ten weaners of 15 kg are fattened to 85 kg in 140 days.
+Gain of one: 85 - 15 = 70 kg; a day: 70 ÷ 140 = 0.5 kg.
+Each kg of gain takes 3.2 kg of feed: 70 × 3.2 = 224 kg; for ten: 2,240 kg.
+Example prices: feed 2,240 × 400 = ₦896,000; weaners 10 × 30,000 = ₦300,000; other costs ₦104,000. Sum ₦1,300,000.
+Sale: 10 × 85 = 850 kg at ₦1,800 = ₦1,530,000. Gain: ₦230,000. Feed is 896 ÷ 1,300 × 100 = about 69% of the cost.
+
+Board summary:
+Boar: male. Sow: female that has farrowed. Gilt: before her first litter. Litter, weaner, finisher.
+Breeds: Large White, Landrace, Duroc, local pigs.
+Good: many young, quick growth, little land. Difficult: feed, smell, disease, market.
+Pen: dry roofed bed, trough at the front, drinker and dung at the wet end, sloping rough floor, foot bath; about 1.2 m² for one finisher.
+Birth, first milk, piglet feed from week 2, weaning at about 6 weeks, finishing to 80 to 100 kg.
+African swine fever: no cure. No visitors, no raw waste, new pigs apart, report deaths.
+Daily gain = (end - beginning) ÷ days = 70 ÷ 140 = 0.5 kg
+Feed = gain × feed for 1 kg = 70 × 3.2 = 224 kg
+[eval]1. What is the difference between a gilt and a sow?
+2. Why do pigs lie in mud, and what does a good farmer offer instead?
+3. Why is the drinker placed at the far end from the bed?
+4. Why does a farrowing pen have rails along the wall, and why is it kept warm?
+5. Name four rules that protect a farm against African swine fever.
+6. A pig grows from 20 kg to 92 kg in 160 days. Calculate the daily gain.
+7. How much feed does this pig eat at 3.5 kg for each kg of gain?
+Answers:
+1. A gilt has not farrowed yet; a sow has.
+2. They can hardly sweat and cool themselves; shade and clean water.
+3. Pigs leave their dung at the wet place, so the bed stays dry and clean.
+4. The rails keep the sow from crushing the piglets; piglets are born with little fat and chill easily.
+5. Any four: no visitors, foot bath, own boots, new pigs apart, no raw waste, report deaths.
+6. 72 ÷ 160 = 0.45 kg.
+7. 72 × 3.5 = 252 kg.
+[conc]Repeat the vote of the beginning. Three students correct one wrong belief each with a fact from the lesson.
+[assi]1. Draw a pen for 8 finishers at 1.2 m² each to scale 1 : 50 and mark bed, trough, drinker and gutter.
+2. Make a table with five phases of a pig's life: age, feed, care.
+3. Six weaners at ₦28,000 eat 1,300 kg of feed at ₦400. Other costs are ₦50,000. They are sold for ₦850,000. Find the gain.
+4. A friend wants to start with 30 pigs beside a row of houses. Write down four questions he must answer first.
+Answers:
+1. 8 × 1.2 = 9.6 m², for example 4 m by 2.4 m, drawn 8 cm by 4.8 cm.
+3. 6 × 28,000 = 168,000; 1,300 × 400 = 520,000; sum with other costs 738,000; 850,000 - 738,000 = ₦112,000.
+=== new 3 7
+cov: Agricultural Value Chain
+top: The Agricultural Value Chain
+sub: Meaning, stages at a glance and importance, with rice as the example
+[obj]1. define value, value addition and agricultural value chain.
+2. distinguish a value chain from simple buying and selling.
+3. draw the value chain of rice in six links.
+4. state six reasons why value chains matter to Nigeria.
+5. calculate how losses along the chain reduce the product.
+[mat]Rice in the husk, brown or parboiled rice, clean white rice, a printed rice bag if there is one, husks or bran, six sheets with the links, string, chalk.
+[prev]Students can describe how rice is grown and know value added and the three stages of agricultural work.
+[intro]Give three students one saucer each: rice in the husk, milled rice, rice in a small tied bag with a label. "Sell it to the class." The class says for which it would pay most. "It is the same grain. Who put the difference in?"
+[pres]Step 1: Three words. Value is what a buyer is ready to pay for because it is useful to him. Value addition is every step that makes a product more useful: drying, cleaning, milling, packing, cooling, bringing it nearer. An agricultural value chain is the whole row of linked activities and people that bring a farm product from the inputs to the person who eats or uses it, with value added at each link.
+
+Step 2: The six links. Six students stand in line and hold the sheets, joined by string. Draw Figure 1 on the board.
+1 Inputs: seed, fertilizer, tools, credit.
+2 Production: growing and harvesting paddy, rice in the husk.
+3 Handling after harvest: threshing, drying, cleaning, storing.
+4 Processing: parboiling, milling, sorting, bagging.
+5 Trade: transport, wholesale, retail.
+6 Consumers: homes, food sellers, schools.
+Three things run along the string: the product goes forward, money comes back, and information goes both ways. The eater says "no stones, please"; the miller tells the farmer to dry on a clean floor.
+
+Step 3: Chain or crowd? In simple buying and selling each person looks only at today's price, and nobody knows the next but one. In a good chain the links agree on quality, amount and time, because they earn from the same final buyer. Cut the string between links 3 and 4: the farmer has paddy, the mill stands still, the shop sells imported rice. A chain is as strong as its weakest link.
+End of the first period.
+
+Step 4: Losses along the chain. 1,000 kg of paddy stand on the field.
+Weak chain: 12% is lost at harvest and threshing: 1,000 × 0.88 = 880 kg. The old mill gives 60% white rice: 880 × 0.60 = 528 kg. In the store 5% is lost: 528 × 0.95 = 501.6 kg.
+Strong chain: 4% lost: 1,000 × 0.96 = 960 kg. Mill with 66%: 960 × 0.66 = 633.6 kg. Store 1%: 633.6 × 0.99 = about 627 kg.
+Difference: 627 - 502 = about 125 kg more food from the same field, one quarter more.
+
+Step 5: Why it matters. Let groups find an example with rice for each point.
+Income: each link earns.
+Jobs: for drivers, mechanics, millers, sellers, also for people without land.
+Less waste: husks as fuel, bran as feed.
+Better quality and safe food.
+Less import and more export of finished goods.
+Development of villages: mills need roads and power, and shops follow.
+Sure market: farmers dare to invest.
+
+Step 6: Another chain. Each group takes one product (groundnut, milk, tomato, palm fruit) and names the six links on one sheet.
+
+Board summary:
+Value addition: every step that makes a product more useful to the buyer.
+Agricultural value chain: all linked activities and people that bring a farm product from the inputs to the consumer, with value added at each link.
+Links: inputs, production, handling after harvest, processing, trade, consumers.
+Product goes forward, money comes back, information goes both ways.
+A chain is as strong as its weakest link.
+Importance: income, jobs, less waste, better quality, less import, village development, sure market.
+Amount after a loss = amount × (100 - loss) ÷ 100
+Weak: 1,000 × 0.88 × 0.60 × 0.95 = about 502 kg
+Strong: 1,000 × 0.96 × 0.66 × 0.99 = about 627 kg
+[eval]1. Define agricultural value chain.
+2. Name the six links of the rice chain in order.
+3. What three things run along a value chain, and in which direction?
+4. State four reasons why value chains are important.
+5. Give two examples of value addition to groundnut.
+6. 2,000 kg of paddy lose 10% before milling. The mill gives 62% white rice. How much white rice is this?
+7. "A chain is as strong as its weakest link." Explain with one example.
+Answers:
+1. All linked activities and people that bring a farm product from the inputs to the consumer, with value added at each link.
+2. Inputs, production, handling after harvest, processing, trade, consumers.
+3. The product goes forward, money comes back, information goes both ways.
+4. Any four: income, jobs, less waste, quality, less import, village development, sure market.
+5. For example shelling, roasting, oil, cake, butter, packing.
+6. 2,000 × 0.90 = 1,800 kg; 1,800 × 0.62 = 1,116 kg.
+7. For example: good paddy is worth little if the mill is broken.
+[conc]The six students take up the string once more. One lets go; the class says who feels it first and who feels it last.
+[assi]1. Follow one product of your kitchen back to the farm. Write each link and one person or business you know in it.
+2. Draw the value chain of milk in six links with one value added at each.
+3. 5,000 kg of tomatoes lose 8% at harvest, 20% on the road and 5% in the shop. How many kg reach the buyers?
+4. Explain why bran and husks belong to the value chain of rice.
+Answers:
+3. 5,000 × 0.92 = 4,600; 4,600 × 0.80 = 3,680; 3,680 × 0.95 = 3,496 kg.
+4. They are sold or used as feed and fuel; so they bring income and reduce waste.
+=== new 3 8
+cov: Actors and Stages
+top: Actors and Stages of the Value Chain
+sub: Who works at each stage, who helps from outside and who earns what
+[obj]1. distinguish direct actors, service providers and the enabling environment.
+2. name the actors and activities at each stage.
+3. explain two ways in which actors work together.
+4. calculate cost, margin and share of each actor in the final price.
+5. draw the shares as a bar.
+[mat]Role cards (seed seller, farmer, miller, wholesaler, retailer, eater, driver, banker, vet or extension officer, standards officer), strips of paper as money, squared paper, ruler.
+[prev]Students can define value chain, name its six links and calculate losses.
+[intro]Hand out the role cards, but no explanation. "You are at the market. Find the person who gives you something you need, and stand beside that person." After three minutes most stand in a line; driver, banker and officer do not know where to go. "They serve everybody. We need a second row."
+[pres]Step 1: Three circles. Draw Figure 1 on the board.
+Direct actors own the product for a time: farmers, aggregators who collect small lots, processors, wholesalers, retailers. Input dealers stand at the beginning and consumers at the end.
+Service providers never own the product but keep it moving: transporters, mechanics, banks, insurers, extension officers, vets, phone companies, laboratories.
+The enabling environment sets the frame for all: government, laws, standards, roads, power, security, prices on the world market.
+
+Step 2: Stage, activity, actor. Students fill in from their cards.
+Inputs: seed, chemicals, tools, feed; dealers, seed companies.
+Production: planting, rearing, harvest; farmers, workers, tractor hirers.
+Handling after harvest: sorting, drying, storing; farmers, aggregators, store owners.
+Processing: milling, frying, bottling; mills, women's groups, factories.
+Trade: buying, transport, selling; wholesalers, retailers, exporters.
+Consumption: cooking, eating; homes, canteens, food sellers.
+Many Nigerian processors and retailers are women; young people often drive, repair and sell by phone.
+
+Step 3: Two kinds of ties. Horizontal: actors of the same stage join, for example twenty farmers sell together and get a better price. Vertical: actors of different stages agree, for example a mill gives seed on credit and buys the paddy at a price fixed before planting. Ask what each side risks if the other breaks its word.
+End of the first period.
+
+Step 4: Who earns what? Follow one bag of 50 kg of milled rice (example prices). It needs 80 kg of paddy.
+Farmer: costs ₦22,000, sells the paddy for ₦32,000. Margin 32,000 - 22,000 = ₦10,000.
+Miller: pays 32,000, adds costs of ₦6,500, sells for ₦44,000. Margin 44,000 - 32,000 - 6,500 = ₦5,500.
+Wholesaler: pays 44,000, adds ₦2,500, sells for ₦49,000. Margin ₦2,500.
+Retailer: pays 49,000, adds ₦1,500, sells in cups for ₦54,000. Margin ₦3,500.
+Check: all own costs 22,000 + 6,500 + 2,500 + 1,500 = 32,500; all margins 10,000 + 5,500 + 2,500 + 3,500 = 21,500; together ₦54,000.
+
+Step 5: Read it fairly. The farmer has the largest margin for one bag, but he waits four months and carries the risk of drought. The wholesaler gets least for one bag, but he moves 200 bags in a week: 200 × 2,500 = ₦500,000. So look at margin, number, time and risk together.
+Farmer's part of the final price: 32,000 ÷ 54,000 × 100 = about 59%.
+Draw Figure 2 on the board. Let students colour own costs and margin of each actor in two ways.
+
+Step 6: One change. The farmers' group buys a small dryer and sells clean dry paddy for ₦35,000 at an extra cost of ₦1,200. New margin: 35,000 - 22,000 - 1,200 = ₦11,800, ₦1,800 more. Who else gains? The miller has fewer broken grains.
+
+Board summary:
+Direct actors: own the product for a time: farmers, aggregators, processors, wholesalers, retailers.
+Service providers: transport, repair, bank, insurance, extension, vet.
+Enabling environment: government, laws, standards, roads, power.
+Stages: inputs, production, handling after harvest, processing, trade, consumption.
+Horizontal tie: same stage (farmers' group). Vertical tie: different stages (mill and farmers).
+Margin = selling price - buying price - own costs
+Miller: 44,000 - 32,000 - 6,500 = ₦5,500
+Share of the farmer = his price ÷ final price × 100 = 59%
+Judge margin together with number, time and risk.
+[eval]1. Distinguish between a direct actor and a service provider with two examples each.
+2. Name three things that belong to the enabling environment.
+3. State the stage of each: (a) shelling melon (b) selling day-old chicks to farmers (c) drying pepper (d) exporting cashew.
+4. Give one example each of a horizontal and a vertical tie.
+5. A processor buys groundnuts for ₦60,000, spends ₦14,000 and sells oil and cake for ₦85,000. Calculate the margin.
+6. Farmers get ₦27,000 of a final price of ₦60,000. What share is this?
+7. Why is it unfair to compare only the margin for one bag?
+Answers:
+1. Direct actors own the product: farmer, miller; service providers help but do not own it: driver, bank.
+2. Any three: laws, standards, roads, power, security, taxes.
+3. (a) processing (b) inputs (c) handling after harvest (d) trade.
+4. Horizontal: farmers sell together; vertical: a mill and its farmers agree on seed and price.
+5. 85,000 - 60,000 - 14,000 = ₦11,000.
+6. 27,000 ÷ 60,000 × 100 = 45%.
+7. Number of bags, time and risk are different for each actor.
+[conc]All role cards return to their places in two rows. Each direct actor names the service provider without whom his or her day would stop.
+[assi]1. Interview one person who works in a value chain. Write stage, what he or she buys, adds and sells, and the greatest problem.
+2. Draw the actors of the egg chain in two rows: direct actors and service providers.
+3. A farmer sells a basket of pepper for ₦12,000 (costs ₦7,000). The trader adds ₦2,000 for transport and sells for ₦17,000. The retailer adds ₦1,000 and sells for ₦20,000. Find the three margins and the farmer's share.
+4. Suggest one vertical tie that would help a school canteen and nearby farmers.
+Answers:
+3. Farmer 12,000 - 7,000 = ₦5,000; trader 17,000 - 12,000 - 2,000 = ₦3,000; retailer 20,000 - 17,000 - 1,000 = ₦2,000; share 12,000 ÷ 20,000 × 100 = 60%.
+=== new 3 10
+cov: Opportunities, Challenges and Solutions
+top: Opportunities, Challenges and Solutions in the Value Chain
+sub: Finding an opening, seeing the danger and testing the idea with numbers
+care: Chilli dust and juice burn eyes and skin: use a closed sample, and let nobody rub the eyes. Business ideas are tried with a parent or trained adult; students lend or invest no money because of this lesson.
+[obj]1. name eight opportunities in agricultural value chains, at least one at each stage.
+2. explain six challenges with their causes and a solution for each.
+3. test a small business idea by calculation and find when a machine is paid back.
+4. present an idea in one minute.
+[mat]Fresh and dried pepper in closed clear bags, strips of paper in two colours, squared paper, a watch, chalk.
+[prev]Students know the stages, actors and margins of a value chain and how farm and factory need each other.
+[intro]Tell this: "At a market in Kano a trader throws away soft tomatoes and peppers every evening. Three people walk past. The first says, what a pity. The second says, what a smell. The third asks, how many baskets a day?" Ask, "Which of the three will have a business next year, and why?"
+[pres]Step 1: Where are the openings? An opportunity is a need that somebody would pay for and that is not yet met well. Walk along the chain; students add their own.
+Inputs: raising seedlings, mixing feed, selling certified seed.
+Production: vegetables in the dry season, snails, fish, honey.
+After harvest: drying service, clean storage, crates for hire.
+Processing: garri, juice, groundnut oil, yoghurt, dried pepper.
+Trade: sorted and packed produce, delivery to homes, export with an agent.
+Services: repair of small machines, spraying by trained teams, transport, records and prices by phone.
+Many of them need no land.
+
+Step 2: Challenge, cause, solution. Groups write challenges on one colour, solutions on the other and pair them. Draw Figure 1 on the board and compare.
+Perishable goods and few cold stores: drying, crates, harvest to order, shared cold room.
+Bad roads: group transport, processing near the farm.
+No steady power: solar dryers and pumps, repair of common machines.
+Little capital: savings group, cooperative, start small, used but sound tools.
+Uneven quality: grading, training, standards, clean water.
+Prices that jump: contracts, storage, more than one product.
+Little knowledge of the market: ask buyers first, use the extension service and price messages.
+Insecurity and theft: group stores, day transport, good relations with neighbours.
+End of the first period.
+
+Step 3: Test an idea. Show both bags. Four young people in Zaria want to dry pepper (example prices). One round takes a week.
+Buy 100 kg of fresh pepper at ₦300: ₦30,000.
+It gives 20 kg of dry pepper: 20 × 2,500 = ₦50,000.
+Bags, transport and labour: ₦8,000.
+Gain of a round: 50,000 - 30,000 - 8,000 = ₦12,000.
+A dryer from wood and clear sheet costs ₦96,000: 96,000 ÷ 12,000 = 8 rounds until it is paid back. In a dry season of 20 weeks they gain 20 × 12,000 - 96,000 = ₦144,000 in the first year.
+
+Step 4: What if? Fresh pepper rises to ₦400: 50,000 - 40,000 - 8,000 = ₦2,000 a round; the dryer needs 96,000 ÷ 2,000 = 48 rounds. The idea is weak then. So the group agrees on a price with a farmer before it builds. Ask for a second danger: rain, mould, a buyer who does not pay.
+
+Step 5: One-minute talks. Groups choose one opening and answer five questions: Which need? Who pays? What do we add? What can go wrong, and what then? What does it cost to begin? The class gives one praise and one question to each. Remember rules: food needs clean hands, a clean place and, before it is packed for sale in shops, registration with NAFDAC.
+
+Board summary:
+Opportunity: a need that somebody would pay for and that is not yet met well.
+Openings: seedlings, feed, dry-season vegetables, drying, storage, processing, packing, transport, repair, information.
+Challenges and solutions:
+1. Goods spoil: drying, crates, cold room
+2. Bad roads: group transport, processing near the farm
+3. No power: solar
+4. Little capital: savings group, cooperative, start small
+5. Uneven quality: grading, training, standards
+6. Jumping prices: contracts, storage
+7. Insecurity: group stores, day transport
+Test the idea:
+Gain of a round = sales - goods - other costs
+50,000 - 30,000 - 8,000 = ₦12,000
+Rounds to pay back = price of the machine ÷ gain of a round
+96,000 ÷ 12,000 = 8
+[eval]1. What is an opportunity in a value chain?
+2. Name one opening each in inputs, after harvest, processing and services.
+3. Give a solution for each challenge: (a) goods spoil (b) little capital (c) prices that jump.
+4. Why should a beginner speak to buyers before buying a machine?
+5. A group buys groundnuts for ₦40,000, spends ₦9,000 and sells roasted nuts for ₦58,000. Find the gain of a round.
+6. A roaster costs ₦72,000. After how many rounds of question 5 is it paid back?
+Answers:
+1. A need that somebody would pay for and that is not yet met well.
+2. For example seedlings; drying service; juice; repair of pumps.
+3. For example (a) drying or cold room (b) savings group or cooperative (c) contracts or storage.
+4. Without sure buyers and prices the machine may never be paid back.
+5. 58,000 - 40,000 - 9,000 = ₦9,000.
+6. 72,000 ÷ 9,000 = 8 rounds.
+[conc]Finish the story of the third person at the market in three sentences: the first question, the first test, the first customer. Then every student names the lesson of this year that he or she will use first.
+[assi]1. Walk through a market. Write three things that are wasted, late, dirty or scarce, and turn each into a business idea.
+2. Choose one idea. Write need, buyer, value added, danger and answer in five lines.
+3. Fresh okra for ₦25,000 gives 9 kg of dried okra at ₦4,000 a kg. Other costs are ₦5,000. Calculate the gain of a round and the rounds that pay back a dryer of ₦48,000.
+4. "Young people should leave farming." Answer with three openings that are not work with the hoe.
+Answers:
+3. 9 × 4,000 = 36,000; 36,000 - 25,000 - 5,000 = ₦6,000; 48,000 ÷ 6,000 = 8 rounds.

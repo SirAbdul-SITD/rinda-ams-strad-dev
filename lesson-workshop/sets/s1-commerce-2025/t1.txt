@@ -1,0 +1,218 @@
+=keep s1-commerce-1-01 1 1 | Introduction to Commerce
+=ad s1-commerce-1-04 1 2 | Introduction to Commerce
+@P Students can define commerce and name trade and the aids to trade.
+=ad s2-commerce-1-01 1 3 | Career Opportunities in Commerce | Career Opportunities in Commerce | Careers that begin with Commerce, work beside AI, and a first résumé | 80
+@O name careers that are open to a student of Commerce and what each asks for.
+explain how artificial intelligence changes commercial work.
+compare paid employment with self-employment.
+choose two careers that fit, with reasons.
+write a one-page résumé.
+@M Chalkboard, slips of paper, exercise books, a plain sheet for each student.
+@P Students know what commerce is and can name trade and the aids to trade.
+@S Step 1: Where the careers are. A career is the line of work that a person follows and grows in over many years; a job may be only one stop on that line. Groups find careers for each branch of commerce.
+Trade: shop manager, buyer for a chain store, sales representative, importer.
+Banking and finance: cashier, credit officer, stockbroker.
+Insurance: agent, broker, claims officer.
+Transport and warehousing: dispatch officer, clearing agent, storekeeper.
+Advertising and communication: copywriter, customer care officer.
+Tourism: receptionist, tour guide.
+All offices: accountant, company secretary, auditor, teacher.
+Draw Figure 1 and read one row aloud. Say, "Length of training is not the same as worth. A dishonest accountant is worth less than an honest storekeeper."
+
+Step 2: Work beside AI. Artificial intelligence (AI) is a computer system that learns from many examples and then answers, sorts or predicts. Name five tasks of a shop office: typing invoices, answering "Are you open today?", guessing how much bread will be sold on Friday, calming an angry customer, deciding whether to trust a new supplier. For each ask, "Machine, human being, or both?" Programs do the first three quickly; the last two need judgement, trust and responsibility. New work grows too: data analyst, online shop manager, digital marketer, trainer and checker of AI systems. Rule: a program can be wrong and sound sure, so a person must check and answer for the result.
+
+Step 3: Employed or self-employed? Employment gives a regular salary, training, paid leave and a pension plan; but others decide, and the job can be lost. Self-employment gives freedom and the whole profit; but income changes, and the owner carries the loss. Bilkisu earns ₦95,000 a month as a cashier. Her sister Sadiya sells packed lunches and makes ₦60,000, ₦140,000, ₦30,000 and ₦190,000 in four months. Her mean is (60,000 + 140,000 + 30,000 + 190,000) ÷ 4 = 420,000 ÷ 4 = ₦105,000. "Who is better off?" Sadiya has ₦10,000 more on average, but in the third month less than a third of her sister's pay.
+
+End of the first period.
+
+Step 4: Choose. Four questions, answered in writing: What do I do well? What do I like doing for hours? Who needs this work here or online? What training does it ask, and can I reach it? Each student names two careers that pass all four and one step to take this term.
+
+Step 5: The résumé. A résumé is a short written picture of a person for an employer. Write the outline of Figure 2 with the class for the invented Hauwa Danjuma: name and contact; aim in one sentence; education; skills; experience, also unpaid; interests; two referees who have agreed. Truth only. Leave out religion, bank details and home problems. Then each student writes his or her own on the plain sheet.
+
+Step 6: Check with a partner. Is it one page? No spelling mistake? Is every claim proved by an example: not "I am reliable" but "I kept the class library list for two terms"?
+
+Board summary:
+Career: the line of work that a person follows and grows in over many years.
+Careers from Commerce (Figure 1): accountant, insurance agent, clearing agent, storekeeper, copywriter, tour guide, own business.
+AI does routine work fast; human beings judge, build trust and answer for the result. New jobs: data analyst, online shop manager, digital marketer.
+Employment: regular salary, training, pension; others decide.
+Self-employment: freedom, whole profit; changing income, own risk. Sadiya: 420,000 ÷ 4 = ₦105,000 on average.
+Choose: ability, interest, need, training.
+Résumé (Figure 2): contact, aim, education, skills, experience, interests, referees; one page; true.
+@E 1. What is the difference between a job and a career?
+2. Name one career in each of these: insurance, transport, advertising, tourism.
+3. A program writes the replies to customers of a shop. Name one task that a person must still do, and say why.
+4. State two advantages and two disadvantages of self-employment.
+5. A trader earns ₦80,000, ₦150,000 and ₦100,000 in three months. Find the mean income for one month.
+6. Improve this line of a résumé: "I am very good with people."
+7. Name two things that do not belong in a résumé.
+Answers:
+1. A job is one post of work; a career is the line of work in which a person grows over many years.
+2. For example: insurance broker, dispatch officer, copywriter, tour guide.
+3. For example: check the replies and settle a hard complaint, because the program can be wrong and cannot take responsibility.
+4. Advantages: freedom, whole profit. Disadvantages: changing income, own risk, no paid leave. (Any two.)
+5. (80,000 + 150,000 + 100,000) ÷ 3 = 330,000 ÷ 3 = ₦110,000.
+6. For example: "I served customers in my aunt's shop on Saturdays for a year."
+7. Any two: religion, bank details, home problems, untrue claims.
+@C Hold up the notice of the opening again. Each student names one of the four qualities which he or she already has and points to the line of the résumé that proves it.
+@A 1. Interview one person who works in trade or an aid to trade. Ask what a working day looks like, how the person was trained and what computers have changed. Write 100 words.
+2. Choose two careers from Figure 1 and compare them: work, training, gains, difficulties.
+3. Write a clean copy of your résumé and let an adult who knows you well check that every line is true.
+4. "Self-employment is only for those who find no job." Write six sentences for or against.
+=ad s1-commerce-1-08 1 4 | Production
+@P In JSS Business Studies students met production and the aids to trade; they know what an entrepreneur is.
+=new 1 5 80 | Production | Production | Kinds of production, machines and robots, quality checks and the supply chain
+@O classify work as primary, secondary or tertiary production.
+compare production by hand, by machine and by robot.
+calculate the cost of a unit and the share of faulty goods.
+describe quality checks at three points.
+draw a supply chain and find its weakest link.
+@M Chalkboard, 20 paper squares for each group, one of them torn, exercise books.
+@P Students can name land, labour, capital and enterprise in a firm and calculate its profit.
+@I Give each group 20 paper squares and four minutes to fold paper envelopes. One group works with one person for every step, the others let each member fold a whole envelope. Count the results, then sort out those that will not close. "Who was fast? Who was good? A factory asks both questions every hour."
+@S Step 1: Meaning and kinds. Production is the making of goods and the giving of services that satisfy wants, until they reach the user.
+Primary: takes gifts of nature: farming, fishing, mining.
+Secondary: changes materials (manufacturing) or puts up buildings and roads (construction).
+Tertiary: gives services: trade, transport, teaching, hairdressing.
+Follow one shirt: cotton farm (primary), weaving and sewing (secondary), lorry and shop (tertiary). Students sort: quarry, bank, bakery, road builder, fish pond, barber.
+
+Step 2: Hand, machine, robot. By hand a tailor makes each piece fit; it is slow, but needs little capital. A machine repeats one step quickly, but a person guides it. A robot is a machine that a computer controls; it does a chain of steps alone, also in heat, dust or danger. Information technology ties all together: orders, stock and payments stand in one system. The gains are speed, equal quality and safety. The costs are high capital, repair, power, and workers who must learn new tasks. Ask, "What should a firm owe a worker whose task a robot takes over?"
+
+Step 3: What a unit costs. Gboko Notebooks, an invented firm, compares two ways to make exercise books in a month.
+By hand: wages and other fixed costs ₦200,000, paper ₦150 a book, 2,000 books. Cost of a book: 200,000 ÷ 2,000 + 150 = ₦250.
+With a machine: fixed costs ₦900,000, paper ₦130 a book, 15,000 books. Cost of a book: 900,000 ÷ 15,000 + 130 = ₦190.
+"And if the machine firm sells only 3,000 books?" 900,000 ÷ 3,000 + 130 = ₦430. A machine is cheap only when it is busy.
+
+End of the first period.
+
+Step 4: Quality checks. Quality means that the good does what it promised, every time. Check at three points: materials on arrival, work in progress, finished goods. From a batch of 15,000 books the firm takes a sample of 200 and finds 6 with loose pages: 6 ÷ 200 × 100 = 3%. In the whole batch it must expect 15,000 × 3 ÷ 100 = 450 bad books. The limit was 1%. So the batch is checked, the glue machine repaired, and the cause written down. An early check is cheap; a late one costs customers. The Standards Organisation of Nigeria (SON) sets standards, and NAFDAC controls food and medicines.
+
+Step 5: The supply chain. All firms and people that bring a product from raw material to user form its supply chain. Draw Figure 1. Goods flow forward, money and information flow back. Play it: five students are the links; tell the paper mill, "Your road is flooded for ten days." Who notices when? Remedies: a second supplier, some stock in reserve, early news to all links.
+
+Step 6: Back to the envelopes. Groups repeat the folding for four minutes, with one change of their own choice: division of steps, a folding guide or a check in the middle. Compare number and faults with the first round.
+
+Board summary:
+Production: making goods and giving services until they reach the user.
+Primary: from nature. Secondary: manufacturing, construction. Tertiary: services.
+Machine: quick, guided by a person. Robot: controlled by a computer, does several steps alone.
+Cost of a unit = fixed costs ÷ number + variable cost of one.
+Hand 200,000 ÷ 2,000 + 150 = ₦250; machine 900,000 ÷ 15,000 + 130 = ₦190; with 3,000 books ₦430.
+Quality checks: materials, work in progress, finished goods. Sample 6 ÷ 200 × 100 = 3% faulty.
+Supply chain (Figure 1): goods go forward, money and information go back. A second supplier and a reserve protect it.
+@E 1. Classify: (a) a coal mine (b) a bus company (c) a palm oil mill (d) a builder of bridges.
+2. State two gains and two costs of using robots.
+3. Fixed costs are ₦480,000 a month and materials ₦90 a unit. Find the cost of one unit for 4,000 units and for 12,000 units.
+4. In a sample of 150 torches 6 do not work. What share is faulty, and how many bad torches must be expected in 5,000?
+5. Name the three points of quality checking.
+6. What is a supply chain? Give one way to protect it.
+Answers:
+1. (a) Primary (b) Tertiary (c) Secondary (d) Secondary.
+2. Gains: speed, equal quality, safety. Costs: high capital, repair, power, new training of workers. (Any two of each.)
+3. 480,000 ÷ 4,000 + 90 = ₦210; 480,000 ÷ 12,000 + 90 = ₦130.
+4. 6 ÷ 150 × 100 = 4%; 5,000 × 4 ÷ 100 = 200 torches.
+5. Materials on arrival, work in progress, finished goods.
+6. All firms and people that bring a product from raw material to user. A second supplier, a reserve of stock or early news.
+@C Hold up the best and the worst envelope. The class says at which of the three checks the bad one should have been found, and what it would cost to find it only after the letter is lost.
+@A 1. Follow one product of your home, such as bread or soap, back to its raw materials. Draw its supply chain with at least five links.
+2. A machine costs ₦360,000 a month and materials are ₦50 a unit. By hand the fixed costs are ₦60,000 and materials ₦80 a unit. Which way is cheaper for 5,000 units, and which for 20,000?
+3. Visit a workshop or bakery with an adult, or remember one. Which quality checks did you see? Which one was missing?
+4. "Robots will take all jobs." Write six sentences with one argument for and two against.
+Answers:
+2. 5,000 units: machine 360,000 + 5,000 × 50 = ₦610,000; hand 60,000 + 5,000 × 80 = ₦460,000; by hand is cheaper. 20,000 units: machine 360,000 + 20,000 × 50 = ₦1,360,000; hand 60,000 + 20,000 × 80 = ₦1,660,000; the machine is cheaper.
+=ad s1-commerce-2-01 1 6 | Introduction to Trade | Introduction to Trade | Home, foreign and digital trade; what trade gives and what it can harm | 80
+@O define trade and state the four marks of a sale.
+describe the flows of goods, money, papers and information.
+classify examples as home, foreign or digital trade.
+weigh the good and the bad sides of trade.
+@P Students can define commerce and know what trade and its aids are.
+@S Step 1: Definition. Trade is the buying and selling of goods and services with the aim of making a gain. A sale has four marks. Two sides: a seller and a buyer. A good or service that passes from one to the other. A price in money or money's worth. Free agreement of both. Test the scenes: the gift had no price, the theft had no agreement. Ask, "Your aunt sells her old fridge to a neighbour. Is she a trader?" It is a sale, but not her regular business; a trader buys in order to sell again.
+
+Step 2: Four flows. Draw Figure 1 slowly, one arrow at a time. Goods flow from the seller to the buyer. Money flows back. Papers flow both ways: an order to the seller; an invoice and a receipt to the buyer. Information flows both ways: the seller tells about quality and price, the buyer about wants and complaints. A business that watches only goods and money loses customers, because it does not hear them.
+
+Step 3: Classify. Home trade takes place inside one country; the money is the same and the goods cross no customs post. It is wholesale or retail. Foreign trade takes place between persons of different countries; it is import, export or entrepot. Classify from the large box to the small box: a kiosk sells one biro: home trade, retail. Practice: (a) a firm in Port Harcourt buys pumps from Germany; (b) a depot in Ibadan sells 40 cartons of soap to shopkeepers; (c) a merchant in Lagos brings in cloth from Asia and sends it on to Chad; (d) a company of farmers in Jos sells ginger to Morocco. Answers: foreign, import; home, wholesale; foreign, entrepot; foreign, export.
+
+End of the first period.
+
+Step 4: Digital trade. Here the order, and often the payment, is made over a network. The goods may still travel by lorry (shoes ordered by phone) or come over the network too (a song, a design, a lesson). It can be home or foreign trade. Compare a cloth seller in Aba at a stall and online: opening hours, reach, rent, trust, proof, return of goods. What changes is the way of dealing; the four marks of a sale stay. Students decide for each of these whether the good itself travels by road or by network: a film, yam, a bus ticket on the phone, a fridge.
+
+Step 5: Two sides of the coin. Good sides: people get what their area does not produce; each region can do what it does best; producers find a larger market; there is work, choice and tax income. Bad sides: goods that harm health or nature can spread; weak local firms may close; a region that depends on one buyer suffers when he stops; dishonest sellers cheat; packaging becomes waste. Two groups take one case: "Cheap imported slippers arrive in a town with twenty shoemakers." One speaks for the buyers, one for the shoemakers. Close with the question of what each side could do.
+
+Step 6: Why trade fails. A good umbrella offered in the Sahel in January; a fine cake at three times the usual price; good shoes in a shop that nobody can find; a lamp whose seller cannot explain it. Name what was wrong: time, price, place, information.
+
+Board summary:
+Trade: the buying and selling of goods and services with the aim of making a gain.
+Marks of a sale: two sides; a good or service; a price; free agreement.
+Four flows (Figure 1): goods, money, papers, information. Papers and information go both ways.
+Home trade: wholesale, retail (one country, one currency, no customs).
+Foreign trade: import, export, entrepot.
+Digital trade: order and often payment over a network; the good comes by road or over the network.
+Good sides: choice, larger market, work, taxes. Bad sides: harmful goods, closed firms, dependence, fraud, waste.
+Trade succeeds with the right good at the right price, place and time, with the right information.
+@E 1. Define trade.
+2. Why is a gift not trade?
+3. Name the four flows between seller and buyer and state the direction of each.
+4. Classify fully: (a) a market woman sells three oranges (b) cocoa beans are sold to Belgium (c) a store sells 30 bags of cement to block makers and shops.
+5. What is digital trade? Give one example in which the good comes by road and one in which it comes over the network.
+6. State two good and two bad sides of trade.
+7. A seller of raincoats has no customers in the dry season. Which condition of good trade is missing?
+Answers:
+1. The buying and selling of goods and services with the aim of making a gain.
+2. There is no price, so nothing is given in return.
+3. Goods from seller to buyer; money from buyer to seller; papers both ways; information both ways.
+4. (a) Home trade, retail (b) Foreign trade, export (c) Home trade, wholesale.
+5. Trade in which the order, and often the payment, is made over a network. For example shoes; a song.
+6. Good: choice, larger market, work, taxes. Bad: harmful goods, closed firms, dependence, fraud, waste. (Any two of each.)
+7. The right time.
+=keep s1-commerce-2-02 1 7 | Retail Trade
+=ad s1-commerce-2-05 1 8 | Retail Trade | Retail Trade | Kinds of retailers, digital tools of the shop and care for customers | 80
+@O classify small-scale and large-scale retailers.
+explain self-service, branding, the bar code and the electronic till.
+use a stock report to decide what to order.
+answer a complaint in five steps.
+warn of two dangers of modern retailing.
+@P Students know the functions of the retailer and the points to consider before opening a shop.
+@S Step 1: Kinds. Let students name every place where they have bought something in a month, and sort.
+Small scale: hawker, market stall, kiosk, roadside table, corner shop. Little capital, low cost, near to customers, may give credit; small choice, high cost price.
+Large scale: supermarket (food and household goods, pay at the till); department store (many departments under one roof); multiple shops or chain (like shops of one firm in many towns); mail order and online shop. Bulk buying, low prices, wide choice; high costs, less personal contact.
+
+Step 2: The shop changes its shape. Self-service: customers take goods from open shelves; fewer assistants, more freedom, but easier theft. Pre-packaging: goods are weighed and packed before sale. Branding: a name and sign mark the goods of one maker, so that buyers find them again. Franchising: a small business pays to use a known name and method; it gets training but must obey strict rules. Vending machines sell day and night without a person.
+
+Step 3: The bar code. Point to the lines on a pack. They stand for a number; a scanner reads it with light. The number is the name of the product, not its price. The computer of the shop looks up the price, prints the receipt and takes one unit off the stock list. Follow Figure 1. Other tools: card terminal, a simple stock list on a phone, a customer list for messages, a page with pictures.
+
+End of the first period.
+
+Step 4: Read the report. The till of a shop in Uyo shows one week. Milk: 80 tins at the start, 56 sold. Candles: 60 at the start, 3 sold. Delivery takes one week. Milk left: 80 - 56 = 24, not enough for a week in which about 56 are wanted; order now, 56 + 10 in reserve - 24 = 42 tins. Candles: 57 left, 57 ÷ 3 = 19 weeks; order none. Ask, "What would a shopkeeper without a list have done?"
+
+Step 5: Care for customers. A new customer costs more effort than an old one who returns. A complaint is a gift: this customer tells us, others just stay away. Practise in pairs with a kettle that leaks: 1. listen without interrupting; 2. say sorry for the trouble; 3. ask for the receipt and look at the good; 4. offer repair, exchange or money back, as the guarantee and the law provide; 5. thank and write the case down. A guarantee is a written promise to repair or replace a faulty good within a certain time.
+
+Step 6: Dangers. Which danger lies in each story? "I paid a page with nice pictures, and now the page is gone." "I went in for salt and came out with six things." "They asked for my card number and the secret code by telephone." Answers: fraud, so pay known sellers or at the door; buying without need, so take a list; theft of data, so never give a PIN or password to anybody.
+
+Board summary:
+Small scale: hawker, stall, kiosk, corner shop. Large scale: supermarket, department store, multiple shops, mail order, online shop.
+Self-service, pre-packaging, branding, franchising, vending machine.
+Bar code: lines that stand for the number of the product; the till finds the price and reduces the stock list (Figure 1).
+Stock: 80 - 56 = 24 tins left; order 56 + 10 - 24 = 42.
+Complaint: listen, say sorry, look, offer a remedy, thank and write down.
+Guarantee: written promise to repair or replace.
+Dangers: false sellers, buying without need, theft of card data. Keep the receipt.
+@E 1. Name three small-scale and three large-scale retailers.
+2. What does a bar code contain, and where does the price come from?
+3. A shop has 90 packs of salt, sells 65 a week and wants 15 in reserve after the coming week. How many must be ordered?
+4. Give one advantage and one disadvantage of franchising for a small business.
+5. Put in order: thank, listen, offer a remedy, say sorry, look at the good.
+6. How can a buyer reduce the danger of being cheated online? Give two ways.
+Answers:
+1. Any three of each from the board.
+2. The number of the product; the computer of the shop finds the price for this number.
+3. After this week 90 - 65 = 25 are left; order 65 + 15 - 25 = 55 packs.
+4. Advantage: known name, training, tested method. Disadvantage: fee and strict rules.
+5. Listen, say sorry, look at the good, offer a remedy, thank.
+6. Any two: buy from known sellers, pay at the door, keep messages and receipts, never give the PIN or password.
+=ad s1-commerce-2-06 1 9 | Wholesale Trade
+@P Students know the work of the retailer and the kinds of retail shops.
+@S~
+<<<The buyer of a wholesaler sells again or uses the goods in a business. That is the test, not the size of the shop.>>>The buyer of a wholesaler sells again or uses the goods in a business; the buyer of a retailer consumes them. That is the difference, not the size of the shop. The way of goods from maker to user is the channel of distribution: maker, wholesaler, retailer, consumer; or maker, retailer, consumer; or maker straight to consumer.
+<<<Storing serves the public; hoarding harms it.>>>Channels: maker - wholesaler - retailer - consumer; maker - retailer - consumer; maker - consumer.
+Storing serves the public; hoarding harms it.
+=keep s1-commerce-2-08 1 10 | Business Documents
+=keep s1-commerce-2-09 1 11 | Business Documents

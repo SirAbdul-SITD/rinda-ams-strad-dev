@@ -1,0 +1,320 @@
+=keep s1-commerce-3-01 2 1 | International (Foreign) Trade
+=ad s1-commerce-3-04 2 2 | International (Foreign) Trade
+@P Students can classify foreign trade and explain visible and invisible trade.
+@S~
+<<<Step 2: Calculate for the 120 sewing machines, in dollars.>>>Step 2: Calculate for Mrs Ladi Gyang of Jos, who imports 120 sewing machines, in dollars.
+<<<5. He presents the papers.>>>5. He presents the papers: invoice, insurance paper and bill of lading, in which the ship's owner confirms what is on board and promises to hand it over.
+=ad s1-commerce-3-05 2 3 | International (Foreign) Trade | International (Foreign) Trade | Barriers to trade, ports and customs, and the work of the WTO, the IMF and the World Bank | 80
+@O explain tariff, quota, embargo and exchange control.
+calculate a duty and its effect on the price.
+state the work of the ports authority and the customs service.
+distinguish the tasks of the WTO, the IMF and the World Bank.
+match obstacles of foreign trade with remedies.
+@M Chalkboard, a sketch map of Nigeria on the board, three cards with the names WTO, IMF and World Bank.
+@P Students know the price terms of foreign trade and the letter of credit.
+@S Step 1: Barriers made by governments. A tariff is a duty on goods that cross the border. A quota is a highest quantity that may come in. An embargo is a ban on trade with a country or in a good. Exchange control limits the buying of foreign money. Why do states do this? To protect young industries, health and security, and to earn income. The price: dearer goods, less choice, answers of other countries.
+Example: a pair of shoes lands at ₦20,000; a local pair costs ₦23,000. With a tariff of 25% the foreign pair costs 20,000 + 20,000 × 25 ÷ 100 = ₦25,000. Ask, "Who smiles, who does not?" The local maker and the treasury; the buyer pays more.
+
+Step 2: Ports and customs. Draw Figure 1 and let a student add the home state of the class. Sea trade passes mainly through Lagos (Apapa, Tin Can Island, Lekki), Port Harcourt and Onne, Warri and Calabar. The ports authority provides channels, berths, lights and pilots and charges dues. The customs service sees that duties are paid, stops smuggling, keeps out forbidden goods and keeps the statistics of trade. In a bonded warehouse imported goods lie under customs control until the duty is paid. In a free trade zone firms may import, manufacture and export without the usual duties. Smuggling is not cleverness: it robs the public purse and lets dangerous goods in.
+
+Step 3: Other obstacles. Students match. Different currencies: banks change money. Distance: container ships, air freight. Risk: marine insurance. Lack of trust: letter of credit. Language: agents, translation. Delay at ports: electronic papers. Poor quality of exports: grading and certificates.
+
+End of the first period.
+
+Step 4: Three world bodies. Hold up the cards one by one.
+World Trade Organization (WTO), Geneva, since 1995: rules for trade between nations; a place to bargain about lower barriers and to settle disputes. A basic rule: do not treat one member worse than another; free trade areas are an allowed exception.
+International Monetary Fund (IMF), Washington: watches over the system of money and exchange rates; lends to a member that cannot pay its foreign bills for a time, usually under conditions; gives advice.
+World Bank, Washington: lends and gives grants for long-term development such as roads, schools, water and power.
+The last two were planned at Bretton Woods in 1944. Memory line: rules, rescue, roads.
+
+Step 5: Who is asked? The class holds up the right card. (a) A member says that a neighbour's tariff breaks the agreement. (WTO) (b) A state has too little foreign money for its imports of this year. (IMF) (c) A country plans clean water for two million people. (World Bank) (d) Members talk about lower duties on farm goods. (WTO)
+
+Step 6: Judge. Helpful: common rules, loans at low interest, advice. Critics say that rich members have more weight and that conditions of loans can hurt the poor. Nigeria is a member of all three. It also belongs to ECOWAS and to the African Continental Free Trade Area (AfCFTA), which lower barriers between African countries. Two students give one reason for and one against strict loan conditions.
+
+Board summary:
+Barriers: tariff (duty), quota (highest quantity), embargo (ban), exchange control.
+Shoes with 25% tariff: 20,000 + 5,000 = ₦25,000.
+Reasons: young industries, health, security, income. Price: dearer goods, less choice.
+Main sea ports (Figure 1): Lagos, Port Harcourt and Onne, Warri, Calabar.
+Ports authority: channels, berths, pilots. Customs: duties, no smuggling, statistics.
+Remedies: banks, containers, insurance, letter of credit, agents, electronic papers.
+WTO (Geneva, 1995): rules and disputes of trade.
+IMF (Washington): exchange rates, short help for payments, advice.
+World Bank (Washington): long-term development projects.
+AfCFTA and ECOWAS: fewer barriers in Africa.
+@E 1. Distinguish a tariff, a quota and an embargo.
+2. A radio lands at ₦16,000. The tariff is 15%. Find its price after duty.
+3. Name four sea port towns of Nigeria.
+4. State three functions of the customs service.
+5. Which body helps with (a) a dispute about trade rules (b) a long-term loan for a power line (c) a shortage of foreign money?
+6. Give one reason for and one reason against protecting local industry with tariffs.
+7. How does a letter of credit remove an obstacle of foreign trade?
+Answers:
+1. Tariff: duty on goods that cross the border. Quota: highest quantity that may come in. Embargo: ban on trade.
+2. 16,000 + 16,000 × 15 ÷ 100 = ₦18,400.
+3. Lagos, Port Harcourt, Warri, Calabar (or Onne).
+4. Any three: sees that duties are paid, stops smuggling, keeps out forbidden goods, collects statistics.
+5. (a) WTO (b) World Bank (c) IMF.
+6. For: young firms and jobs can grow. Against: buyers pay more and have less choice.
+7. A bank promises to pay, so seller and buyer need not trust each other blindly.
+@A 1. Draw the map with the ports. Add the way of a container from a port to your town.
+2. A machine lands at ₦850,000. Compare its price with a tariff of 5% and of 20%.
+3. Choose three obstacles of foreign trade and explain the remedy for each in two sentences.
+4. "Smuggled rice is cheaper, so the poor gain." Answer with three arguments.
+Answers:
+2. 5%: 850,000 + 42,500 = ₦892,500. 20%: 850,000 + 170,000 = ₦1,020,000. Difference ₦127,500.
+=new 2 4 80 | E-Commerce | E-Commerce | Forms, parts, benefits and problems of buying and selling online
+@O define e-commerce and name its five forms.
+list the parts that an online sale needs.
+calculate growth and the real cost of an online order.
+compare the benefits and problems for buyer, seller and country.
+advise a small firm on a first tool.
+@M Chalkboard, five cards with short cases, exercise books.
+@P Students can explain home, foreign and digital trade and know the bar code and electronic payment.
+@I Tell two short stories without a word of comment. "Mama Ronke of Akure sells adire from her veranda. Last week a parcel went to Yola." "Peter of Yola wanted adire. He has never been in Akure." Ask the class to invent everything that must have happened between the two sentences. Write each step on the board; the list will be longer than anybody thought.
+@S Step 1: Meaning. E-commerce is the buying and selling of goods and services over computer networks, above all the internet. If only the advertisement is online and the rest happens at the stall, the firm uses the internet, but the sale itself is no e-commerce.
+
+Step 2: Forms. Who sells to whom? Write B for business, C for consumer, G for government.
+B2C: a shop sells shoes to a student.
+B2B: a mill sells flour to bakeries.
+C2C: one person sells a used phone to another over a market page.
+C2B: a person offers photographs or a service to firms.
+B2G: a firm sells desks to a ministry through a tender page.
+Give out the five cards; groups name the form. Draw Figure 1.
+
+Step 3: The parts. A sale over the network needs: a page or app that shows the good; a network and power; a way to order; a safe way to pay; a store and packing; delivery; and service after the sale. Return to the list on the board and place each step under one part. Take one part away: "No delivery." "No safe payment." The whole sale falls. That is why e-commerce depends on roads as much as on cables.
+
+End of the first period.
+
+Step 4: Growth. More phones, cheaper data, electronic payment and delivery riders helped online trade to grow in Nigerian towns. Use an invented shop: orders in four quarters: 200, 260, 338, 439. Growth from the first to the second: 60 ÷ 200 × 100 = 30%; from the second to the third: 78 ÷ 260 × 100 = 30%. "What stands behind a steady 30%?" Each quarter adds more orders than the one before, so packing and delivery must grow too, or complaints will.
+
+Step 5: What an order really brings. Mama Ronke sells a cloth online for ₦12,000 plus delivery paid by the buyer. The cloth costs her ₦8,200. The market page takes 8%: 12,000 × 8 ÷ 100 = ₦960. Packing ₦240. Left: 12,000 - 8,200 - 960 - 240 = ₦2,600. Now 1 of 10 parcels comes back, and she pays ₦3,000 for the way back and the new delivery. For ten orders: 10 × 2,600 - 3,000 = ₦23,000, if the returned cloth is exchanged and the sale stays. "How can she reduce returns?" True colours, exact sizes, good packing.
+
+Step 6: Benefits and problems. Buyer: open day and night, choice, comparison; cannot touch the good, may wait, may be cheated. Seller: wide market, low rent; fees, returns, many rivals. Country: new work, records for tax; people without phone or network are left out, more packaging. Tools for a beginner: a business page, a catalogue on a message app, a stall on an online market, an own shop page. Groups choose for a fish smoker in Epe, a printer in Kaduna and a hairdresser in Awka, and give one reason.
+
+Board summary:
+E-commerce: buying and selling of goods and services over computer networks.
+Forms (Figure 1): B2C, B2B, C2C, C2B, B2G.
+Parts: page or app, network and power, order, safe payment, store and packing, delivery, service.
+Growth = increase ÷ old number × 100 = 60 ÷ 200 × 100 = 30%.
+Real gain of an order: 12,000 - 8,200 - 960 - 240 = ₦2,600.
+Benefits: open at all hours, wide market, choice, low rent, new work.
+Problems: fraud, no touching, returns, delivery, network and power, people left out.
+Tools: business page, message catalogue, online market, own shop.
+@E 1. Define e-commerce.
+2. Name the form: (a) a brewery buys bottles online (b) a student sells her old calculator over a market page (c) a family orders a fan from a shop.
+3. State five parts that every online sale needs.
+4. Orders rise from 150 to 210. Find the growth in per cent.
+5. A bag is sold for ₦9,000. It costs ₦5,800, the page takes 10% and packing costs ₦300. What is left?
+6. Give one benefit and one problem of e-commerce for (a) the buyer (b) the country.
+Answers:
+1. The buying and selling of goods and services over computer networks.
+2. (a) B2B (b) C2C (c) B2C.
+3. Any five: page or app, network and power, order, safe payment, store and packing, delivery, service.
+4. 60 ÷ 150 × 100 = 40%.
+5. 9,000 - 5,800 - 900 - 300 = ₦2,000.
+6. (a) Benefit: choice at all hours; problem: cannot touch the good, may be cheated. (b) Benefit: new work; problem: people without network are left out. (Other right points count.)
+@C Return to Akure and Yola. The class tells the story again in seven sentences, one for each part of an online sale, and stops at the part that is weakest in your area.
+@A 1. Ask an adult who has bought something online about order, payment, delivery and one difficulty. Write 80 words.
+2. A trader sells 40 cups online for ₦2,500 each. A cup costs ₦1,500, the page takes 6% and packing costs ₦100 a cup. Find her gain from all 40 cups.
+3. Make a table: ten goods; which sell well online, which badly, and why.
+4. "Online shops will close our markets." Write six sentences, using two facts from the lesson.
+Answers:
+2. For one cup: 2,500 - 1,500 - 150 - 100 = ₦750; 40 × 750 = ₦30,000.
+=new 2 5 80 | E-commerce and digital marketing platforms | E-commerce and digital marketing platforms | A shop on paper: product page, payment page, review form and online advert
+@O name the pages of an online shop and the work of each.
+design a product page and a payment page on paper.
+write a fair customer review form.
+write an online advert that is true and short.
+judge an advert by its cost for each buyer.
+@M Four plain sheets for each group, ruler, coloured pencils, chalkboard. A school computer is useful but not needed.
+@P Students know the forms and parts of e-commerce and the tools for a beginner.
+@I Write on the board: "Nice shoe. Call me." Ask the class to buy it. They will ask for size, colour, price, place. Count the questions. "Every question that a page leaves open is a buyer who goes away. Today your group opens a shop, on paper, and nobody may need to ask."
+@S Step 1: Platforms. A platform is a system on the internet on which many people meet. E-commerce platforms are made for selling: online markets with many sellers, or a shop page of one's own. Digital marketing platforms are made to be seen: social media, search pages, video pages, e-mail and message lists. A small firm often shows its goods on the second kind and sells on the first. Ask, "What if the platform changes its rules or closes your page?" So keep your own list of customers, with their permission.
+
+Step 2: The product page. Draw the left part of Figure 1. It shows name of the good, true pictures from two sides, price in naira, sizes and colours, what is in stock, time and cost of delivery, exchange rule, name and address of the seller, and one clear button. Groups choose an invented firm and a product, for example shea soap from Minna or school bags from Nnewi, and draw page 1 on their first sheet.
+
+Step 3: The payment page. Draw the right part of Figure 1. It repeats the order, adds delivery and shows the total before the buyer pays. Check with 2 bags at ₦7,500 and delivery ₦2,000: 2 × 7,500 + 2,000 = ₦17,000. It offers ways of payment and confirms the order at the end. Safe signs: the address of the page is right, the connection is locked, the sum is right. The page never asks for the PIN of a card by message or telephone. Groups draw page 2 with their own prices and let another group check the sum.
+
+End of the first period.
+
+Step 4: The review form. A review is the opinion of a real buyer. A good form is short and fair: product and date; points from 1 to 5 for quality, delivery and service; "What was good?"; "What should change?"; "May we show your words? Yes or No". Groups write page 3. Then test it: twelve buyers gave 5, 4, 4, 3, 5, 2, 4, 5, 4, 3, 5, 4 points. The sum is 48; the mean is 48 ÷ 12 = 4. "What does the mean hide?" The one buyer who gave 2 has a story that the firm must hear. False reviews, bought or written by the seller, cheat buyers.
+
+Step 5: The advert. Four parts: a first line that stops the eye, one benefit, the price or offer, and what to do now. Example: "Rain at 7, dry books at 8. School bag with rain cover, ₦7,500. Order by Thursday, delivered on Saturday in Nnewi." Every word must be true. Groups write page 4 in at most 30 words.
+
+Step 6: Did it pay? The bag firm pays ₦18,000 for an advert. 6,000 people see it, 240 open the page, 12 buy. Of those who saw it, 240 ÷ 6,000 × 100 = 4% opened it; of those, 12 ÷ 240 × 100 = 5% bought. Cost for each buyer: 18,000 ÷ 12 = ₦1,500. If a bag brings a gross profit of ₦2,300, 2,300 - 1,500 = ₦800 is left. At ₦2,900 for each buyer the advert would burn money.
+
+Board summary:
+Platform: a system on which many people meet. For selling: online market, own shop page. For being seen: social media, search, video, e-mail, message lists.
+Product page (Figure 1): name, pictures, price, sizes, stock, delivery, exchange, seller, button.
+Payment page: order, delivery, total, ways to pay, confirmation. 2 × 7,500 + 2,000 = ₦17,000.
+Review form: points 1 to 5, what was good, what should change, permission. Mean 48 ÷ 12 = 4.
+Advert: first line, benefit, price, what to do; only true words.
+Cost for each buyer = cost of the advert ÷ buyers = 18,000 ÷ 12 = ₦1,500.
+Never ask for or give a PIN. No false reviews.
+@E 1. What is the difference between an e-commerce platform and a digital marketing platform?
+2. Name six things that a product page must show.
+3. A buyer orders 3 soaps at ₦1,200 and pays ₦900 for delivery. What total must the payment page show?
+4. Review points are 5, 3, 4, 4, 2, 5, 5, 4. Find the mean.
+5. An advert costs ₦24,000. 8,000 people see it, 200 open the page and 16 buy. Find the cost for each buyer.
+6. Why is a review written by the seller wrong?
+Answers:
+1. The first is made for selling (online market, shop page), the second for being seen (social media, search, e-mail).
+2. Any six: name, pictures, price, sizes, stock, delivery, exchange rule, seller, button.
+3. 3 × 1,200 + 900 = ₦4,500.
+4. 32 ÷ 8 = 4.
+5. 24,000 ÷ 16 = ₦1,500.
+6. It deceives buyers and is unfair to honest rivals.
+@C Hang the four pages of every group along the wall. Each student walks past and "orders" from one shop; the shop with the most orders explains what its page did better.
+@A 1. Improve one page of your group with the remarks of the class and make a clean copy.
+2. Write two adverts of at most 30 words for the same product: one for parents, one for students.
+3. An advert for ₦30,000 brings 25 buyers; each buyer leaves a gross profit of ₦1,900. Was it worth it? Show your working.
+4. Find an advert on a wall, on paper or on a phone. Which of the four parts are there? Is every word provable?
+Answers:
+3. Cost for each buyer 30,000 ÷ 25 = ₦1,200; gain 1,900 - 1,200 = ₦700 a buyer; 25 × 700 = ₦17,500 in all. Yes.
+=keep s1-commerce-3-06 2 6 | Commodity Exchange
+=ad s2-commerce-2-05 2 7 | Business Communication | Business Communication | Purpose, media, digital tools and safe use in business
+@O explain the purpose and the steps of business communication.
+choose a means of communication by speed and by proof.
+compare the cost of a journey with that of a video meeting.
+take a telephone order without mistakes and recognise a false message.
+@P Students know that information is one of the four flows of a sale and have met online shops.
+@S~
+<<<Step 1: The family. Telecommunication is communication over a distance by electric or radio signals. Build Figure 1 step by step.
+Voice: fixed line, mobile telephone, call over the internet, conference call.
+Text: SMS, chat message, e-mail with attached papers.
+Picture and voice: video call, video conference.
+Broadcast: radio, television, website, social media; one speaks to many.
+Older means: telegram, telex, fax. Fax copied a paper over the telephone line; e-mail has taken its place.
+In Nigeria the GSM mobile networks began in 2001. The Nigerian Communications Commission (NCC) gives licences and protects users.>>>Step 1: Purpose and media. Business communication is the passing of information between people inside a firm and between the firm and others, in order to get work done. It has a sender, a message, a medium, a receiver and an answer (feedback); without the answer nobody knows whether the message arrived. Purposes: to inform, to order, to persuade, to keep records, to build trust. Build Figure 1 step by step.
+Spoken: talk, meeting, telephone.
+Written: letter by post or courier, memo, notice, SMS, chat, e-mail.
+Picture and voice: video call, poster, television, social media.
+Digital tools for teams: shared calendar, shared files, task lists, video meetings.
+The Nigerian Communications Commission (NCC) licenses the telephone networks and protects users.
+<<<Telecommunication: communication over a distance by electric or radio signals.
+Means: telephone, SMS and chat, e-mail, video conference, radio, television, website; older: telegram, telex, fax.>>>Business communication: passing information in order to get work done. Sender, message, medium, receiver, feedback.
+Purposes: inform, order, persuade, keep records, build trust.
+Media: spoken, written, picture and voice; digital tools: e-mail, chat, video meeting, shared files and calendar.
+@E~
+<<<1. Define telecommunication.>>>1. Define business communication and name the five parts of the process.
+<<<1. Communication over a distance by electric or radio signals.>>>1. The passing of information in order to get the work of a firm done; sender, message, medium, receiver, feedback.
+=ad s2-commerce-2-10 2 8 | Warehousing | Warehousing | Kinds and functions of warehouses, stock control and sending goods out
+@O explain how a warehouse creates utility of time and place.
+distinguish private, public, bonded and cold warehouses.
+calculate the reorder level and the result of storing goods.
+keep a stock card and send goods out without mistakes.
+@M Chalkboard, exercise books, a stock card ruled on the board.
+@P Students know wholesale trade, storage for a season and the bonded warehouse of an importer.
+@S Step 1: What a warehouse sells. Warehousing is the storing of goods in good order until they are needed. It gives utility of time (beans in June) and helps utility of place (goods wait near the buyers). It also allows mass production ahead of the season; keeps prices steadier; gives room for sorting, blending, packing and branding; and lets a trader borrow, because goods in a trusted store can serve as security.
+Is storing the same as hoarding? No. Hoarding holds back goods in order to make them scarce and dear.
+
+Step 2: Does it pay? Yusuf buys 200 bags in November at ₦60,000. He pays storage of ₦1,200 a bag for each of 7 months, treatment ₦600 a bag, interest on borrowed money ₦5,000 a bag. Cost of one bag in June: 60,000 + 7 × 1,200 + 600 + 5,000 = ₦74,000. He sells at ₦84,000. Of 200 bags, 6 are spoilt.
+Income: 194 × 84,000 = ₦16,296,000. Cost: 200 × 74,000 = ₦14,800,000. Profit: 16,296,000 - 14,800,000 = ₦1,496,000. At a price of only ₦70,000: 194 × 70,000 = ₦13,580,000, a loss of ₦1,220,000. He carries the risk. Food is treated only with approved means in the right amount.
+
+Step 3: Kinds. Private: owned by a manufacturer, wholesaler or chain store for its own goods. Public: open to anybody against rent. Bonded: under customs control, for imported goods whose duty is not yet paid; the owner may take out and pay in parts, as Figure 1 shows with 400 cartons and a duty of 2,400,000 ÷ 400 = ₦6,000 a carton. State-owned: for example grain reserves. Cold store: for fish, meat, vaccines. Let the class place: a brewery's store; fish at the port; cloth awaiting duty; a farmer without a barn.
+
+End of the first period.
+
+Step 4: Stock control. Too much stock ties up money and spoils; too little sends customers away. Draw Figure 2, the stock card of a paint store in Calabar. Every line needs a date, a paper and a new balance. The store sends out up to 15 tins a day, the supplier needs 6 days, and 30 tins are the safety stock. Reorder level = 15 × 6 + 30 = 120 tins. On 9 May the balance falls to 110: the order goes out at once. Once a month somebody counts. The card says 260, the shelf holds 256: 4 tins are missing. Ask for the reasons before blaming a person: broken tins, a wrong entry, goods sent without a paper, theft.
+
+Step 5: Sending goods out (dispatch). Play it with five students: 1. read the order; 2. pick the goods, oldest first, so that nothing expires: first in, first out; 3. a second person checks kind and number; 4. pack and mark with name, address and warnings; 5. load, get the driver's signature on the delivery note, and write the card. Swap steps 3 and 5 and ask what may go wrong.
+
+Step 6: A good store. Dry, clean, off the floor, clear paths, fire extinguisher, light, a lock, and labels that a new worker can read. Students give marks to the school store or a shop they know.
+
+Board summary:
+Warehousing: storing goods in good order until they are needed. It gives utility of time.
+Functions: all-year supply, production ahead of the season, steady prices, sorting and packing, security for loans. Storing is not hoarding.
+Yusuf: 60,000 + 8,400 + 600 + 5,000 = ₦74,000 a bag; profit ₦1,496,000.
+Kinds: private, public, bonded (Figure 1), state-owned, cold store.
+Reorder level = use a day × days of delivery + safety stock = 15 × 6 + 30 = 120 tins (Figure 2).
+Count the stock regularly and compare it with the card.
+Dispatch: read, pick (first in, first out), check, pack and mark, load and sign, write the card.
+@E 1. Which utility does warehousing give? Explain with an example.
+2. State four functions of a warehouse.
+3. Distinguish a public from a private warehouse.
+4. A shop sells 40 bars of soap a day, delivery takes 5 days, and the safety stock is 60. Find the reorder level.
+5. A card shows: balance 180, received 75, sent out 120. What balance must the shelf hold?
+6. Why are the oldest goods sent out first?
+7. Duty on 250 cartons in a bonded warehouse is ₦1,750,000. How much must be paid to take out 60 cartons?
+Answers:
+1. Utility of time: maize harvested in September can be eaten in May.
+2. Any four from the board.
+3. A public warehouse is open to anybody against rent; a private one serves only its owner.
+4. 40 × 5 + 60 = 260 bars.
+5. 180 + 75 - 120 = 135.
+6. So that no goods expire or spoil in the store.
+7. 1,750,000 ÷ 250 = 7,000; 60 × 7,000 = ₦420,000.
+@A 1. Describe one place where goods are stored in your area. Which kind is it? What is good and what is dangerous there?
+2. A trader buys 150 bags at ₦40,000, pays ₦900 a bag for each of 5 months and ₦500 a bag for treatment. Five bags are spoilt. At which price per bag, to the nearest naira, does he cover his costs?
+3. Rule a stock card for exercise books: 1 June balance 90; 4 June received 200; 8 June sent out 140; 15 June sent out 65; 20 June received 100. Show every balance.
+4. "People who store food are enemies of the poor." Write six sentences, using the word hoarding correctly.
+Answers:
+2. Cost of a bag 40,000 + 4,500 + 500 = 45,000; 150 × 45,000 = 6,750,000; 6,750,000 ÷ 145 = 46,551.72, about ₦46,552.
+3. Balances: 90; 290; 150; 85; 185.
+=ad s2-commerce-2-01 2 9 | Transportation | Transportation | Modes, elements and documents of transport; choosing a mode; new technology
+@O compare road, rail, water, air and pipeline transport.
+name the five elements of every transport system.
+calculate the distance from which rail is cheaper than road.
+match transport documents with modes.
+choose a mode for a given load.
+@P Students know transport as an aid to trade and the way of goods out of a warehouse.
+@S Step 1: Five elements. Transport is the movement of people and goods from place to place; it gives utility of place. Draw Figure 1 and let the class find the elements for road, rail, water and air.
+1. The way: road, track, river, sea, air. Sea and air are natural; road and track are made and must be repaired.
+2. The unit of carriage: lorry, wagon, ship, aircraft.
+3. The motive power: engine, wind, animal, human strength.
+4. The terminal: motor park, station, port, airport.
+5. The staff and the controls: drivers, signals, traffic rules.
+If one element fails, all stand still. "In our area, which is the weakest?"
+
+Step 2: Five modes. Build a list with the class.
+Road: door to door, starts at any time, small loads; accidents, bad roads, checkpoints.
+Rail: hundreds of tonnes behind one engine, cheap over long distances, safer; costly track, no service away from the line.
+Water: lowest cost for very heavy loads; slow, only where there is water and a port.
+Air: fastest, for people, flowers, medicines, spare parts; dearest, small loads, weather.
+Pipeline: oil, gas, water without vehicles, day and night; costly to build, one good only, damage is dangerous.
+
+Step 3: Papers. Each mode has its paper, which says what is carried, from whom, to whom. Road: waybill, signed by the driver. Rail: consignment note. Sea: bill of lading, which also gives the right to the goods. Air: air waybill. Passengers: ticket. Dangerous or special goods need extra permits. Match four packets with four papers.
+
+End of the first period.
+
+Step 4: Where does rail begin to pay? Use invented prices for one tonne. Road: ₦2,000 for loading and ₦40 for each kilometre. Rail: ₦14,000 for loading and the lorries at both ends, and ₦20 for each kilometre.
+200 km: road 2,000 + 200 × 40 = ₦10,000; rail 14,000 + 200 × 20 = ₦18,000.
+1,000 km: road 2,000 + 1,000 × 40 = ₦42,000; rail 14,000 + 1,000 × 20 = ₦34,000.
+Equal cost: the start of rail is 14,000 - 2,000 = ₦12,000 dearer, and each kilometre saves 40 - 20 = ₦20. So 12,000 ÷ 20 = 600 km. Draw Figure 2. Below 600 km road is cheaper, above it rail.
+
+Step 5: Choose. Ask six questions: kind of goods, weight and size, distance, speed, cost, safety. Pairs decide and defend: (a) 900 tonnes of cement over 800 km (rail); (b) 40 baskets of fresh tomatoes over 300 km (road, tonight); (c) vaccines from Lagos to Sokoto (air, cold box); (d) 20,000 tonnes of wheat from another continent (sea); (e) petrol for a distant depot (pipeline or tank wagon).
+
+Step 6: New technology. Satellite tracking shows where a lorry is; phone programs match empty lorries with loads; containers move from ship to rail to road without being unpacked; electronic tickets and gates save time; electric vehicles save fuel; drones carry small medicines. Ask for each, "What does it save: time, money or loss?" and "What does it need?" (power, network, trained people).
+
+Board summary:
+Five elements (Figure 1): way, unit of carriage, motive power, terminal, staff and control.
+Modes: road (door to door), rail (heavy, long way), water (heaviest, slow), air (fast, dear), pipeline (oil, gas, water).
+Papers: waybill (road), consignment note (rail), bill of lading (sea), air waybill (air).
+Cost of one tonne: road = 2,000 + 40 × km; rail = 14,000 + 20 × km.
+Equal cost: (14,000 - 2,000) ÷ (40 - 20) = 600 km (Figure 2). Longer way: rail.
+Choose by goods, weight, distance, speed, cost, safety.
+Technology: tracking, containers, electronic tickets, load programs, drones.
+@E 1. Name the five elements of transport and give the railway example of each.
+2. Which mode suits (a) crude oil from a field to a terminal (b) a heart medicine needed tonight 900 km away (c) furniture to a village 60 km away?
+3. Which paper belongs to transport by (a) sea (b) air (c) road?
+4. Use the prices of the lesson. What does it cost to carry one tonne 700 km by road and by rail?
+5. Road costs ₦3,000 + ₦50 a kilometre, rail ₦18,000 + ₦25 a kilometre. At what distance are they equal?
+6. How does a container save time?
+Answers:
+1. Way: track. Unit of carriage: wagon. Motive power: engine. Terminal: station. Staff and control: driver, signals.
+2. (a) Pipeline (b) Air (c) Road.
+3. (a) Bill of lading (b) Air waybill (c) Waybill.
+4. Road: 2,000 + 28,000 = ₦30,000; rail: 14,000 + 14,000 = ₦28,000.
+5. (18,000 - 3,000) ÷ (50 - 25) = 600 km.
+6. It moves from ship to rail or lorry without unpacking the goods.
+=ad s1-commerce-3-07 2 10 | Sole Proprietorship
+@P Students know retail shops with one owner and what must be considered before opening a shop.
+@S~
+<<<In Economics you learnt advantages and disadvantages. Today each needs a person: write behind every point who feels it. Quick decision: the customer who wants a cake tomorrow. Secrecy: the owner. No one to share the work: the family. Small capital: the worker whose oven is old. End of the business with the owner: everybody.>>>Advantages: little capital to begin, quick decisions, secrecy, the whole profit, near to customers. Disadvantages: small capital, no one to share work and ideas, unlimited liability, the business may end with the owner. Write behind every point who feels it. Quick decision: the customer who wants a cake tomorrow. No one to share the work: the family. End with the owner: everybody.
+<<<Reduce the danger: small debts, insurance, separate records.>>>Advantages: quick decisions, secrecy, whole profit. Disadvantages: small capital, no one to share the work, may end with the owner.
+Reduce the danger: small debts, insurance, separate records.
+=ad s1-commerce-3-08 2 11 | Partnership
+@P Students know the sole proprietorship, its limits and unlimited liability.
+@S~
+<<<Partners differ by their part in the firm: active, sleeping (dormant), nominal, limited.>>>An active partner works in the firm; a sleeping (dormant) partner gives only money; a nominal partner lends only his name; a limited partner risks only his share.

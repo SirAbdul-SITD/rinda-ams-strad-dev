@@ -43,7 +43,7 @@ Hausa became a language of trade in West Africa.""",
 2. What is a zaure, and what is it for?
 3. What are (a) tubali (b) azara?
 4. Why did a house of earth need care every year?
-5. Put these workers in the right order for a blue gown: dyer, farmer, weaver, trader, spinner, tailor.
+5. Put these workers in the order of our lesson for a blue gown: dyer, farmer, weaver, trader, spinner, tailor.
 6. What is ajami? What else was written in Hausaland?
 Answers:
 1. Towns, government, special crafts, trade, writing or learning.

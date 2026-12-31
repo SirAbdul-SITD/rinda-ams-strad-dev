@@ -1,0 +1,561 @@
+=ad s3-commerce-2-08 3 1 | Listing of Companies on the Stock Exchange | Listing of Companies on the Stock Exchange | Kinds of listing, conditions and benefits; how the Nigerian exchange grew
+@O explain what the listing of a company means.
+distinguish five ways to a listing.
+state the usual conditions for a listing.
+calculate the money raised and the part of ownership given up.
+weigh the benefits and duties of a listed company.
+@M Chalkboard, nine slips with events, exercise books.
+@P Students know public companies, the prospectus, shares and dividend, and merchant banks.
+@S Step 1: What it does. The capital market is the market for long-term funds. A stock exchange is its meeting place, where existing securities are bought and sold through licensed brokers. A company is listed (quoted) when its shares are admitted to the official list of the exchange. Only a public limited company can be listed. Because shares can be sold again, savers dare to give money for a long time.
+
+Step 2: The story. Hand out the slips in disorder and let nine students line up. Then draw Figure 1.
+1946: first government loan stock. 1960: Lagos Stock Exchange founded; trading begins in 1961. 1977: Nigerian Stock Exchange with branches. 1979: a law sets up the Securities and Exchange Commission (SEC). 1985: a second tier with lighter rules for smaller firms. 1999: computers replace shouted prices. 2013: a new board for smaller companies; a Growth Board follows. 2021: shares are now traded on Nigerian Exchange Limited (NGX), a company itself.
+Ask, "Which two events brought most new people into the market?"
+
+Step 3: Ways to a listing.
+Offer for subscription (initial public offer, IPO): the company sells new shares to the public and receives the money.
+Offer for sale: present owners sell their shares; the money goes to them.
+Private placement: new shares go to a few chosen investors, before the listing.
+Introduction: no share is sold; a company that already has many shareholders brings its shares to the list.
+Rights issue: a listed company offers new shares first to its present shareholders, usually at a lower price. This enlarges an existing listing.
+Test: "Who gets the money?" for each.
+
+End of the first period.
+
+Step 4: Conditions. The exact numbers stand in the rule book of the exchange and change, and small firms have a lighter board. The kinds of conditions stay: a public limited company; a trading record of several years; audited accounts; a least size; enough shareholders and enough shares in the hands of the public; good governance; a prospectus approved by the SEC; a stockbroker who brings the application; fees; a signed promise to publish results and news in time.
+
+Step 5: Count. Amos Dairies Plc of Jos, an invented firm, has 40,000,000 shares. It offers 10,000,000 new ones to the public at ₦8: 10,000,000 × 8 = ₦80,000,000. Costs of the issue are 5%: ₦4,000,000. It receives 80,000,000 - 4,000,000 = ₦76,000,000. New number of shares: 40,000,000 + 10,000,000 = 50,000,000. The public holds 10,000,000 ÷ 50,000,000 × 100 = 20%. A bank loan of the same sum at 25% would cost 80,000,000 × 25 ÷ 100 = ₦20,000,000 interest a year. If the profit is ₦30,000,000 and half is paid out, the new owners receive 20% of 15,000,000 = ₦3,000,000. "What does she give up?" A part of the ownership for ever, and secrecy.
+
+Step 6: Benefits and duties. For the company: large sums without fixed interest, a known name, easier loans, shares as payment in a merger. For owners: a daily price, easy sale. For the country: savings turn into factories. The price: costs, open books, watching by press and SEC, danger of a take-over. Pairs advise a family bakery with two shops and a cement maker with 900 workers.
+
+Board summary:
+Listing: admission of a public company's shares to the official list of a stock exchange.
+History (Figure 1): 1960 Lagos Stock Exchange, 1977 Nigerian Stock Exchange, 1979 SEC law, 1985 second tier, 1999 computers, 2021 Nigerian Exchange Limited.
+Ways: offer for subscription, offer for sale, private placement, introduction, rights issue.
+Conditions: Plc, trading record, audited accounts, size, enough public shareholders, governance, approved prospectus, broker, reports.
+Amos Dairies: 10,000,000 × 8 = ₦80,000,000; less 4,000,000 costs = ₦76,000,000; the public holds 20%.
+Benefits: long-term money, name, easy sale. Duties: open books, costs, risk of a take-over.
+@E 1. What does it mean that a company is listed?
+2. Who receives the money in (a) an offer for subscription (b) an offer for sale?
+3. State four usual conditions for a listing.
+4. A company with 30,000,000 shares sells 20,000,000 new ones at ₦5. Costs are 4%. Find the money received and the part held by the new owners.
+5. What is a rights issue?
+6. Give two benefits and two disadvantages of a listing for a company.
+Answers:
+1. Its shares are admitted to the official list of a stock exchange and can be traded there.
+2. (a) The company (b) The present owners who sell.
+3. Any four from the board.
+4. 20,000,000 × 5 = 100,000,000; less 4,000,000 = ₦96,000,000; 20,000,000 ÷ 50,000,000 × 100 = 40%.
+5. An offer of new shares first to the present shareholders, usually at a lower price.
+6. Benefits: long-term money, known name, easier loans. Disadvantages: costs, open books, danger of a take-over. (Any two of each.)
+@A 1. Draw the time line with six events of your choice and write one sentence on each.
+2. A company has 6,000,000 shares and makes a rights issue of 1 new share for every 4 held at ₦12. How many new shares are there, what do they bring, and what does a holder of 500 shares pay if she takes all her rights?
+3. Make a table of the five ways: Are new shares made? Who gets the money?
+4. Why do many owners of family firms not want a listing? Give three reasons and answer one.
+Answers:
+2. 6,000,000 ÷ 4 = 1,500,000 new shares; 1,500,000 × 12 = ₦18,000,000; 500 ÷ 4 = 125 shares, 125 × 12 = ₦1,500.
+3. Subscription: new, the company. Sale: old, the owners. Placement: new, the company. Introduction: no sale, nobody. Rights: new, the company.
+@W All companies and prices are invented; this lesson gives no advice to invest. The conditions for a listing change: do not teach fixed numbers from memory.
+=new 3 2 80 | Trade Groups in the Capital Market | Trade Groups in the Capital Market | Who does what in a share issue, and how the operators organise themselves
+@O name eight kinds of operators in the capital market and their work.
+distinguish a trade group from a professional body and from the regulator.
+state six tasks of a trade group.
+calculate an allotment and a refund.
+judge a complaint and send it to the right place.
+@M Chalkboard, eight name cards, play money, exercise books.
+@P Students know the listing of a company, the prospectus and the work of the SEC.
+@I Ask, "How many people touch your ₦5,000 between your pocket and the new factory?" Collect guesses. Then hang up eight name cards in disorder along the wall. "Each of these earns something from the journey of your money. By the end you will know for what, and who watches them."
+@S Step 1: The operators. Follow the issue of Amos Dairies and let eight students wear the cards. Draw Figure 1.
+Issuing house: plans the issue and leads it, often a merchant bank.
+Solicitor: checks the law and the contracts.
+Reporting accountant: checks the figures.
+Rating agency: gives a mark for the safety of bonds.
+Stockbroker: deals in shares for clients on the exchange.
+Registrar: keeps the list of shareholders and pays the dividends.
+Trustee: guards the rights of bondholders.
+Fund manager: invests the money of many savers together.
+Each needs the permission of the Securities and Exchange Commission (SEC).
+
+Step 2: Three kinds of bodies.
+Regulator: the SEC, set up by law; it licenses, inspects and punishes. The exchange also makes rules for its members.
+Professional body: persons join after examinations, for example the Chartered Institute of Stockbrokers, or the institutes of accountants. It trains, tests and disciplines its members.
+Trade group (trade association): firms of one line of business join, for example the dealing houses, the issuing houses, the fund managers, the registrars or the solicitors of the capital market. It speaks for them. The SEC wants operators to belong to the trade group of their line.
+Memory line: law commands, profession certifies, trade group represents.
+
+Step 3: Tasks of a trade group. 1. A code of conduct for its members. 2. Training and exchange of experience. 3. One voice before the SEC, parliament and the public. 4. Settling quarrels between members. 5. Collecting figures of the market. 6. Teaching the public. Members pay fees. Ask, "What if a trade group protects a dishonest member?" Then the regulator must act, and the group loses its name.
+
+End of the first period.
+
+Step 4: Follow the money. Amos Dairies offered 10,000,000 shares at ₦8. The public asks for 12,500,000. The offer is oversubscribed. If all are treated alike, each gets 10,000,000 ÷ 12,500,000 × 100 = 80%. Mrs Udo asked for 5,000 shares and paid 5,000 × 8 = ₦40,000. She gets 5,000 × 80 ÷ 100 = 4,000 shares; 1,000 × 8 = ₦8,000 come back to her. "Which operator does what here?" The broker takes the form, the issuing house works out the allotment and the SEC approves it, the registrar writes her name into the list.
+Costs of the issue, ₦4,000,000: issuing house 1,600,000; brokers 800,000; solicitor 400,000; accountant 400,000; registrar 300,000; fees of the regulator and the exchange 500,000. Check: 1,600,000 + 800,000 + 400,000 + 400,000 + 300,000 + 500,000 = ₦4,000,000.
+
+Step 5: To whom with a complaint? Pairs decide. (a) A dividend has not come for two years: registrar, then SEC. (b) A broker sold shares without an order: the broker's firm, the exchange, the SEC. (c) A member of the institute has cheated in an examination: professional body. (d) Two dealing houses quarrel about a client: trade group. (e) A new law would double the work of small brokers: the trade group speaks to the lawmakers.
+
+Step 6: Found a trade group. The class invents a trade group for the phone repairers of the town: name, who may join, three rules of conduct, one service for members, one for customers.
+
+Board summary:
+Operators (Figure 1): issuing house, solicitor, reporting accountant, rating agency, stockbroker, registrar, trustee, fund manager.
+Regulator (SEC): licenses, inspects, punishes.
+Professional body: persons, examinations, discipline; for example the Chartered Institute of Stockbrokers.
+Trade group: firms of one line; code of conduct, training, one voice, settling quarrels, figures, teaching the public.
+Allotment: 10,000,000 ÷ 12,500,000 × 100 = 80%. Mrs Udo: 4,000 shares, ₦8,000 back.
+Complaint: the firm first, then the body that is responsible, then the SEC.
+@E 1. What is the work of (a) a registrar (b) an issuing house (c) a trustee?
+2. State two differences between a professional body and a trade group.
+3. Name four tasks of a trade group.
+4. 6,000,000 shares are offered, 8,000,000 are asked for. All are treated alike. How many does an applicant for 2,400 shares get?
+5. The price is ₦5. How much money is returned to this applicant?
+6. Who can take away the licence of a broker's firm?
+Answers:
+1. (a) Keeps the list of shareholders and pays the dividends (b) Plans and leads the issue of shares (c) Guards the rights of bondholders.
+2. Persons or firms as members; examinations and certificates or representation of common interests.
+3. Any four from the board.
+4. 6,000,000 ÷ 8,000,000 × 100 = 75%; 2,400 × 75 ÷ 100 = 1,800 shares.
+5. 600 × 5 = ₦3,000.
+6. The Securities and Exchange Commission (SEC).
+@C Take the eight cards from the wall in the order in which ₦5,000 meets them. The class says at each card, "You earn this because you ..."
+@A 1. Make a table with three columns: regulator, professional body, trade group. Give members, power and aim of each.
+2. An issue of ₦200,000,000 costs 3.5%. What does the company receive?
+3. Is there a trade group in your area, for example of drivers, tailors or traders? Ask one member what it does for members and for customers.
+4. "Trade groups only keep prices high." Write six sentences and use the words code of conduct.
+Answers:
+2. 200,000,000 × 3.5 ÷ 100 = 7,000,000; 200,000,000 - 7,000,000 = ₦193,000,000.
+=new 3 3 80 | Financial Technology and Innovation | Financial Technology and Innovation | Blockchain and digital assets, online lending, crowdfunding and Insurtech
+@O explain a blockchain with a paper chain.
+state why the price of digital assets is risky.
+calculate the real price of an online loan.
+distinguish four kinds of crowdfunding.
+describe how Insurtech reaches small customers.
+@M Ten slips of paper, string, chalkboard, exercise books.
+@P Students know digital payment, banks, lending and insurance.
+@I Hang three slips on a string, each written by another student: "Ada pays Bayo 30", "Bayo pays Chidi 45", "Chidi pays Ada 20". Ask a volunteer to go out. Another secretly changes 30 into 10. "Who can prove that the book was changed?" Nobody. "Today we build a book in which a lie shows itself."
+@S Step 1: Blockchain. A blockchain is a list of records in blocks; each block carries a check number made from the block before it, and many computers keep the same list. Build it with paper. Slip 1: amount 30, check 30. Slip 2: amount 45, check 30 + 45 = 75. Slip 3: amount 20, check 75 + 20 = 95. Three groups copy the list. Now somebody changes the first amount to 10: his checks would be 10, 55, 75 and no longer agree with the other copies. Draw Figure 1. Real check numbers are much harder to imitate. Uses: payments, land records, tracing a bag of cocoa back to the farm.
+
+Step 2: Digital assets. A cryptocurrency is a digital asset on such a list, without a central bank behind it. Its price depends only on what the next buyer will pay. Suppose a unit costs ₦200,000 and falls by 45%: 200,000 × 55 ÷ 100 = ₦110,000. To come back it must rise by 90,000 ÷ 110,000 × 100 = 81.8%. A lost password may mean lost money, and many fraudsters use the word "crypto". In Nigeria the Investments and Securities Act of 2025 puts digital assets that are securities, and the firms that deal in them, under the SEC. This is knowledge, not an invitation to buy.
+
+Step 3: Online lending. A program reads data about income and payment and decides in minutes. Good: quick, without a journey, small sums. Danger: high price, too easy debt, misuse of contacts. Example: a loan of ₦50,000; a fee of ₦5,000 is taken off at once; ₦54,000 must be paid after 30 days. Received: 50,000 - 5,000 = ₦45,000. Price: 54,000 - 45,000 = ₦9,000, that is 9,000 ÷ 45,000 × 100 = 20% for one month. Lenders need approval, among others from the Federal Competition and Consumer Protection Commission; shaming borrowers before their contacts is forbidden.
+
+End of the first period.
+
+Step 4: Crowdfunding. Many people each give a little for one project over an online page. Four kinds: gift (nothing back), reward (the first product), loan (money back with interest), share (a part of the company; this kind needs the approval of the SEC). A theatre group in Calabar asks for ₦600,000. 240 people give ₦2,500 each: 240 × 2,500 = ₦600,000. The page keeps 5%: ₦30,000. The group receives ₦570,000. "What would you ask before you give?" Who is behind it, what happens if the goal is missed, how shall I hear of the result?
+
+Step 5: Insurtech. This is technology in insurance: cover by telephone in small sums, claims with pictures, prices from data. A new form is index insurance. A farmer in Katsina State pays ₦1,500. If the weather station measures less than 40 mm of rain in June, every insured farmer gets ₦30,000 without a visit to the field. Good: quick and cheap. Weak: his field may be dry although the station had 45 mm; then he gets nothing.
+
+Step 6: Judge an innovation. Five questions for every new service: What problem does it solve? What does it cost in all? Who has the licence? Where are my data? What if it fails? Groups test one of the four innovations and report in one minute.
+
+Board summary:
+Blockchain: list of records in blocks; each carries a check of the one before; many copies (Figure 1). 30, 75, 95.
+Cryptocurrency: digital asset without a central bank; price can fall fast: 200,000 to 110,000 is minus 45%, back needs plus 81.8%.
+SEC: digital assets that are securities, by the law of 2025.
+Online loan: 9,000 ÷ 45,000 × 100 = 20% in a month. Look at all fees.
+Crowdfunding: gift, reward, loan, share. 240 × 2,500 = ₦600,000.
+Insurtech: small cover by phone, index insurance.
+Five questions: problem, cost, licence, data, failure.
+@E 1. What is a blockchain?
+2. Build the check numbers for the amounts 25, 40 and 15.
+3. A unit falls from ₦80,000 by 30%. What is it worth, and by what per cent must it rise to come back?
+4. A loan of ₦20,000, fee ₦2,000 taken off at once, ₦22,500 to pay after a month. Find the real price in per cent.
+5. Name the kind of crowdfunding: (a) every giver gets the first book (b) givers become part owners (c) nobody expects anything back.
+6. What is index insurance? State one strong and one weak point.
+Answers:
+1. A list of records in blocks, each with a check of the block before it, kept by many computers.
+2. 25; 25 + 40 = 65; 65 + 15 = 80.
+3. 80,000 × 70 ÷ 100 = ₦56,000; 24,000 ÷ 56,000 × 100 = 42.9%.
+4. Received 18,000; price 4,500; 4,500 ÷ 18,000 × 100 = 25% for a month.
+5. (a) Reward (b) Share (c) Gift.
+6. Insurance that pays when a measured number, such as rain, passes a fixed limit. Strong: quick and cheap. Weak: it may not agree with the real loss.
+@C Bring the volunteer back in. Can he now find the false slip with the check numbers? Let him explain it to the class in his own words.
+@A 1. Make a paper chain of five payments with check numbers. Change one amount and mark every number that no longer agrees.
+2. A page collects ₦360,000 from people who give ₦1,500 each and keeps 4%. How many givers were there, and what does the project receive?
+3. Write a warning of five sentences to a cousin who wants to put his school fees into a new coin.
+4. Which innovation could help farmers in your state most? Give two reasons and one danger.
+Answers:
+2. 360,000 ÷ 1,500 = 240 givers; 4% is 14,400; 360,000 - 14,400 = ₦345,600.
+@W This lesson explains new financial services and gives no advice to buy, borrow or invest. All prices are invented. Do not open accounts with students. Never ask who has debts at home; offer a private talk to a student in trouble with a loan app.
+=new 3 4 80 | New Product Development and Commercialisation | New Product Development and Commercialisation | From forty ideas to one product on the shelf
+@O list the seven stages of product development.
+screen ideas with clear tests.
+use the marks of testers to improve a prototype.
+judge a test sale and find the break-even point.
+plan a launch.
+@M Paper, scissors, thread, cardboard, chalkboard, exercise books.
+@P Students can find and compare opportunities, calculate a break-even number and describe channels of distribution.
+@I "Forty ideas went into a room, one came out." Draw a wide funnel on the board. "What happened to the other thirty-nine? Were they bad?" Some cost too much, some nobody wanted, some were not allowed, some only came too early. "It is cheaper to lose an idea on paper than in a store full of goods."
+@S Step 1: The way. New product development is the planned way from an idea to a product that can be sold. A new product may be new to the world, new to the firm, or an old one improved. Draw Figure 1.
+1. Collect ideas: customers, complaints, workers, rivals, waste materials.
+2. Screen: does it fit us, may we make it, can people pay?
+3. Test the concept: show a drawing and ask.
+4. Calculate.
+5. Build a prototype, the first working model.
+6. Test sale in a small area.
+7. Launch: bring it to the market. Stages 6 and 7 are the beginning of commercialisation.
+A firm in Kontagora, invented for us, begins with 40 ideas; 12 pass the screening, 4 the concept test, 2 become prototypes, 1 is launched: a bar of groundnut, millet and honey. 1 ÷ 40 × 100 = 2.5%.
+
+Step 2: Learn from the prototype. Twenty testers give 1 to 5 points for taste, hardness and size. Version A: taste 4.2, hardness 2.6, size 3.9. "What must change?" Only the hardness. Version B with more honey: taste 4.3, hardness 4.1, size 3.9. Mean of B: (4.3 + 4.1 + 3.9) ÷ 3 = 4.1; mean of A: (4.2 + 2.6 + 3.9) ÷ 3 = 3.57. Change one thing at a time, or you will not know what helped.
+
+Step 3: Make one. Groups choose a problem of this classroom: chalk dust, lost pens, books that get wet. They have fifteen minutes to build a model from paper, cardboard and thread.
+
+End of the first period.
+
+Step 4: The test sale. Three shops get 100 bars each for two weeks. Shop at the motor park 88 sold, school shop 79, supermarket 43. Together 88 + 79 + 43 = 210, and 210 ÷ 300 × 100 = 70%. "What do we learn from the supermarket?" Perhaps the wrong shelf, or its customers want another pack. The bar sells for ₦250; materials and pack cost ₦160; fixed costs are ₦90,000 a month. Break-even: 90,000 ÷ (250 - 160) = 1,000 bars a month. If one shop sells 80 bars in two weeks, it sells about 160 a month: 1,000 ÷ 160 = 6.25, so at least 7 such shops are needed.
+
+Step 5: Commercialisation. This is everything that turns a tested product into regular sales. The list: name and pack; permission (for food the registration with NAFDAC, for many other goods the standards of SON); price; first stock; channel; advertising; people who can explain the product; a way to hear complaints. Protect the work: a trade mark protects name and sign, a patent a technical invention, copyright texts and pictures. Then a launch plan with dates: who does what by when?
+
+Step 6: After the launch. Look at sales, returns and opinions each week. Three decisions are possible: go on, change, stop. To stop in time is no shame. Each group shows its model; the class gives points for use and price and names one improvement.
+
+Board summary:
+New product development: planned way from an idea to a product that can be sold.
+Stages (Figure 1): ideas, screening, concept test, calculation, prototype, test sale, launch.
+40, 12, 4, 2, 1: only 2.5% of the ideas reach the shelf.
+Prototype: first working model. Change one thing at a time.
+Test sale: 210 ÷ 300 × 100 = 70% sold.
+Break-even: 90,000 ÷ (250 - 160) = 1,000 bars a month.
+Commercialisation: name, pack, permission, price, stock, channel, advertising, complaints.
+Protection: trade mark, patent, copyright.
+After the launch: go on, change or stop.
+@E 1. Put in order: prototype, screening, launch, collecting ideas, test sale.
+2. What is a prototype?
+3. Of 60 ideas 3 are launched. What per cent is this?
+4. A test sale places 250 lamps; 95, 70 and 35 are sold in three towns. What per cent is sold?
+5. Price ₦1,800, variable cost ₦1,200, fixed costs ₦150,000. Find the break-even number.
+6. Which right protects (a) a brand name (b) a new kind of pump (c) the text of a booklet?
+Answers:
+1. Collecting ideas, screening, prototype, test sale, launch.
+2. The first working model of a product.
+3. 3 ÷ 60 × 100 = 5%.
+4. 95 + 70 + 35 = 200; 200 ÷ 250 × 100 = 80%.
+5. 150,000 ÷ 600 = 250 lamps.
+6. (a) Trade mark (b) Patent (c) Copyright.
+@C Return to the funnel. Each group writes on a slip the reason why one of its first ideas did not get through, and drops it beside the funnel.
+@A 1. Improve your model with the remark of the class and describe the change in five sentences.
+2. Ten testers give a soap these points for smell: 3, 4, 2, 5, 3, 3, 4, 2, 3, 1. Find the mean. The firm wants at least 3.5. What does it do?
+3. Write a launch plan of six lines with dates for the product of your group.
+4. Name a product that has disappeared from the shops. Suggest two reasons.
+Answers:
+2. 30 ÷ 10 = 3.0; below 3.5, so the smell must be changed and tested again.
+=new 3 5 80 | Developing a Business Plan | Developing a Business Plan | Purpose and contents of a business plan; describing market and work
+@O define a business plan and state who reads it.
+name its ten parts.
+repair weak sentences of a plan.
+estimate a market from counted facts.
+write the first five parts of a plan.
+@M Chalkboard, exercise books, one sheet for each group.
+@P Students know the start-up plan, the budget, break-even and the development of a new product.
+@I Read two openings of a plan aloud. "We are a dynamic company and will satisfy everybody." "In Makurdi 60 shops send small parcels every day; today they wait two hours for a rider." Ask, "To which would you lend ₦100,000? What does the second one have that the first has not?" It has facts.
+@S Step 1: What and for whom. A business plan is a written description of a business: what it will do, for whom, how, with whom, with what money and at what risk. It has three readers: the owner, who is forced to think; the lender or partner, who wants to know if the money comes back; and the team, who must know the way. Without a plan the owner still pays for mistakes, but with goods instead of paper.
+
+Step 2: Ten parts. Draw Figure 1 and let students find the question behind each part.
+1. Summary: the whole on half a page, written last.
+2. The business: name, place, legal form, owners, aim.
+3. The product or service: what is better?
+4. The market: customers, number, rivals.
+5. Marketing: price, place, promotion.
+6. The work: tools, room, suppliers, steps.
+7. People: who does what?
+8. Money: start-up needs and sources, monthly plan.
+9. Risks and answers.
+10. Papers: quotations, certificates.
+
+Step 3: Repair sentences. Write weak lines; the class makes them strong with who, how many, where, by when. "Everybody will buy." "Our price is cheap." "We have no competitors." "Soon we shall grow." Example of a repair: "We have no competitors" becomes "Two bus parks carry parcels between towns, but nobody delivers inside Makurdi on the same day."
+
+End of the first period.
+
+Step 4: Count the market. The example of this week is Pedal Post, an invented delivery service with bicycles. Its founders, Terna and Hadiza, stood at the market for three days and counted parcels sent inside the town: 210, 260 and 250. Mean: (210 + 260 + 250) ÷ 3 = 240 a day. They asked 30 shops; 9 would pay ₦500 for delivery within an hour: 9 ÷ 30 × 100 = 30%. Possible market: 240 × 30 ÷ 100 = 72 parcels a day. At first they hope for about half: 36, and they plan with 40 in a good month. Rivals: motorcycles, ₦700, faster, but not into the narrow lanes. What makes Pedal Post different? No fuel, a fixed price, a picture as proof.
+
+Step 5: Describe the work. Terna's draft: "Call comes, rider goes." Improve it as a chain: order by phone or message; name, street, sum; the nearest rider; collection, picture; ride; handing over against a code; report; money into the business account at night. For every link name a tool and a person. Three riders with 14 parcels each could carry 3 × 14 = 42 a day. Is it enough for 40? Just enough, and only if nobody is ill.
+
+Step 6: Your plan. Groups choose a business, their own opportunity or a new one, and write parts 2 to 6 in at most five sentences each. The teacher asks each group for one number and its source.
+
+Board summary:
+Business plan: written description of a business: what, for whom, how, with whom, with what money and risk.
+Readers: owner, lender or partner, team.
+Parts (Figure 1): summary, business, product, market, marketing, work, people, money, risks, papers.
+Good sentences have facts: who, how many, where, by when.
+Pedal Post: (210 + 260 + 250) ÷ 3 = 240 parcels a day; 30% = 72; first hope about 36.
+Work: 3 riders × 14 parcels = 42 a day.
+The summary stands first and is written last.
+@E 1. What is a business plan?
+2. Name the three readers of a plan and what each looks for.
+3. Which part of the plan answers: (a) How many people need this? (b) Who does the accounts? (c) What if the oven breaks?
+4. Improve: "Our food is the best in town."
+5. In four days a stall counts 84, 96, 110 and 90 people who pass and buy a drink. Find the mean.
+6. Why is the summary written last?
+Answers:
+1. A written description of a business: what it will do, for whom, how, with whom, with what money and at what risk.
+2. The owner: clear thinking. The lender or partner: safety of the money. The team: the way and the tasks.
+3. (a) The market (b) People (c) Risks and answers.
+4. For example: "In a test 17 of 20 students chose our rice before that of two other stalls."
+5. 380 ÷ 4 = 95.
+6. Only then are all facts and figures of the plan known.
+@C Read the first weak opening again. The class rewrites it for Pedal Post in two sentences that contain three facts.
+@A 1. Finish parts 2 to 6 of your group's plan in clean writing.
+2. Ask five possible customers one question about your product. Give the answers in per cent.
+3. Count people, bicycles or parcels at one place for 20 minutes, with a friend and from a safe spot. How many would that be in an hour, and why is this only an estimate?
+4. Write three sentences that show how your business differs from its strongest rival.
+=new 3 6 80 | Developing a Business Plan | Developing a Business Plan | The money part, three cases, risks and the presentation of the plan
+@O list start-up needs and sources that balance.
+prepare a monthly plan with break-even.
+compare a bad, a middle and a good case.
+write risks with answers.
+present a plan in three minutes and answer questions.
+@M Chalkboard, exercise books, the group plans, a watch.
+@P Students wrote the parts on business, product, market, marketing and work of their plan and know Pedal Post.
+@I Write on the board: "The idea is wonderful. Refused." Ask, "What may the lender have found on page 8?" Collect: no reserve, sums that do not agree, only a sunny forecast, no answer to a risk. "Today we write page 8 so that this sentence cannot be written under it."
+@S Step 1: Money to start. Pedal Post needs: 3 bicycles at ₦85,000 = ₦255,000; 3 boxes at ₦8,000 = ₦24,000; phone ₦30,000; registration and training ₦21,000; reserve ₦70,000. Together 255,000 + 24,000 + 30,000 + 21,000 + 70,000 = ₦400,000. Sources: Terna ₦120,000, Hadiza ₦130,000, cooperative loan ₦150,000. Together 120,000 + 130,000 + 150,000 = ₦400,000. Both sides agree.
+
+Step 2: The month. Three riders at ₦90,000 = ₦270,000; repairs 30,000; phone and data 20,000; room 40,000; insurance 15,000; pay for the office work of the owners 75,000. Together 270,000 + 30,000 + 20,000 + 40,000 + 15,000 + 75,000 = ₦450,000. These costs hardly change with the number of parcels. One delivery brings ₦500. Break-even: 450,000 ÷ 500 = 900 deliveries; with 25 working days 900 ÷ 25 = 36 a day.
+
+Step 3: Three cases. An honest plan shows more than sunshine. Draw Figure 1.
+Bad, 30 a day: 30 × 25 × 500 = ₦375,000; 375,000 - 450,000 = -₦75,000.
+Middle, 36 a day: ₦450,000; result 0.
+Good, 40 a day: 40 × 25 × 500 = ₦500,000; result ₦50,000.
+"How long does the reserve of ₦70,000 last in the bad case?" Not even one month. So the plan must be repaired: a larger reserve, less pay for the owners at first, two riders until 30 parcels a day are reached. With two riders the costs fall by ₦90,000 to ₦360,000, and 30 a day would bring 375,000 - 360,000 = ₦15,000. Can two riders carry 30? At 14 each only 28; so 28 × 25 × 500 = ₦350,000, a loss of ₦10,000. The reserve could carry this for seven months.
+
+End of the first period.
+
+Step 4: Risks. A table with four columns: risk, how likely, how bad, answer. An accident: helmets, training, insurance. Rain: covers, a later hour. A stolen bicycle: lock, mark, insurance. A rider leaves: a trained substitute. A motorcycle firm lowers its price: regular customers with a monthly price. Groups write four risks of their own business.
+
+Step 5: People and papers. Who leads, who keeps the books, who may sign? The founders write a partnership deed or form a company, register the name and ask the tax office of the state and the Nigeria Revenue Service what applies to a firm of their size. Papers behind the plan: quotations for the bicycles, the letters of three shops, a certificate of the course.
+
+Step 6: Three minutes. Each group presents: need, answer, market in one number, money in three numbers, greatest risk, what it asks for. The class is the credit committee and asks two questions. Marks from 1 to 5 for facts, sums, honesty about risks, clear speech. No plan is laughed at; every plan gets one piece of praise and one task.
+
+Board summary:
+Start-up: needs = sources = ₦400,000.
+Costs of a month ₦450,000; break-even 450,000 ÷ 500 = 900 deliveries, 36 a day.
+Three cases (Figure 1): 30 a day, loss ₦75,000; 36 a day, 0; 40 a day, gain ₦50,000.
+The reserve must carry the bad months.
+Risk table: risk, how likely, how bad, answer.
+Papers: quotations, letters, certificates, deed or company papers.
+Presentation: need, answer, market, money, risk, request; three minutes.
+@E 1. Why must needs and sources in the start-up plan be equal?
+2. Costs of a month are ₦240,000, one job brings ₦800. Find the break-even number of jobs, and the number a day with 25 days.
+3. Find the result for 270 and for 340 jobs a month.
+4. Why does a good plan show a bad case?
+5. A firm loses ₦25,000 a month in the bad case and has a reserve of ₦110,000. For how many full months does it last?
+6. Name three things that a lender wants to hear in a short presentation.
+Answers:
+1. If less money is found than needed, the business stops before it earns; if more, the owner pays for money without use.
+2. 240,000 ÷ 800 = 300 jobs; 300 ÷ 25 = 12 a day.
+3. 270 × 800 - 240,000 = -₦24,000; 340 × 800 - 240,000 = ₦32,000.
+4. It shows how large the reserve must be and proves that the owner has thought honestly.
+5. 110,000 ÷ 25,000 = 4.4, so 4 full months.
+6. Any three: need, market in numbers, money and repayment, greatest risk with its answer, what is asked for.
+@C Turn back to the sentence of the opening. Each group writes under its own plan either "Accepted" or "Accepted, if ..." and completes the condition itself.
+@A 1. Write the full plan of your group on at most four pages, with the summary first.
+2. A cake maker plans fixed costs of ₦66,000 a month; a cake sells for ₦5,500 and needs ingredients for ₦3,300. Work out three cases: 20, 30 and 45 cakes.
+3. Make a risk table with five risks for a poultry farm.
+4. Ask somebody who runs a business which number he or she looks at every day. Explain why in four sentences.
+Answers:
+2. Each cake brings ₦2,200. 20: 44,000 - 66,000 = -₦22,000; 30: 66,000 - 66,000 = 0; 45: 99,000 - 66,000 = ₦33,000.
+=new 3 7 80 | Digital Entrepreneurship | Digital Entrepreneurship | Skills, chances, ways to earn online and a good name on the internet
+@O define digital entrepreneurship and name six skills it needs.
+compare five online business models.
+calculate the result of a digital product and of a subscription.
+find chances in the local area.
+build and protect a good name online.
+@M Chalkboard, exercise books; a phone or school computer is useful but not needed.
+@P Students know e-commerce, break-even, new products and the parts of a business plan.
+@I Tell of two teachers, both invented. Ifeoma teaches mathematics to 20 students each evening. Kunle recorded his lessons once; this month 200 people listened to them, some while he slept. "Who works harder? Who earns more? Who knows better which student is lost?" Keep the third question for the end; it is the most important.
+@S Step 1: Meaning. Digital entrepreneurship is starting and running a business whose product, sale or service depends mainly on digital technology. The need comes first, the technology second. An app that nobody needs is an umbrella in the desert.
+
+Step 2: Skills. Six skills, each with a small test for the class. Writing clearly: explain a kettle in three sentences. Making pictures and sound. Using tables: what does a column of sales tell? Talking with customers in writing. Learning alone. Protecting data and money. Which three do you have? Where can the others be learnt: school club, library, a workshop, a friend, free courses.
+
+Step 3: Five models. Draw Figure 1. The question is always: who pays, and for what?
+Online shop: the buyer pays for goods.
+Market place: sellers pay a commission for each sale.
+Subscription: users pay every month.
+Digital product: the buyer pays once for a file, a course, a design.
+Freelance service: a client pays for work, such as typing, translation, design.
+Many free pages live from advertising: the user pays with attention and data.
+
+End of the first period.
+
+Step 4: Count. Kunle's course: recording cost ₦60,000. It sells for ₦1,500; the page takes 10%, so he gets ₦1,350. Break-even: 60,000 ÷ 1,350 = 44.4, so 45 copies. With 200 copies: 200 × 1,350 - 60,000 = 270,000 - 60,000 = ₦210,000. One more copy costs him almost nothing; that is the strength of digital goods. Now a subscription: a page with recipes for school kitchens has 80 members at ₦1,000 a month: ₦80,000. Each month 5% leave: 80 × 5 ÷ 100 = 4. If nobody new comes, there are 76 next month. "What must the owner do every month?" Give a reason to stay and find new members.
+
+Step 5: Chances near us. Groups find one for each: farmers, schools, craftspeople, the old, the state's languages and stories. Examples: prices of three markets by message each morning; a page for the carvers of a village; help with online forms for a fee; stories in Tiv or Efik with sound. Test each with four conditions: need, payment, ability, gain. And ask whom it leaves out.
+
+Step 6: A good name online. Your name is searched before your product is bought. Seven habits: use the true name of the firm and a clear address; answer within a day; promise less and deliver more; admit mistakes openly; use only your own or permitted pictures and texts; keep private life private; never buy praise. One angry post lives for years: write, wait one night, then send or delete. Register the business name, pay taxes that are due, and keep a separate account. Anybody under 18 signs no contract without a parent or guardian.
+
+Board summary:
+Digital entrepreneurship: a business whose product, sale or service depends mainly on digital technology.
+Skills: clear writing, pictures and sound, tables, talk with customers, learning alone, safety.
+Models (Figure 1): online shop, market place, subscription, digital product, freelance service.
+Course: 60,000 ÷ 1,350 = 44.4, so 45 copies to break even; 200 copies bring ₦210,000.
+Subscription: 80 × 1,000 = ₦80,000 a month; 5% leave: 4 members.
+First the need, then the technology.
+Good name: true address, quick answers, kept promises, own pictures, no bought praise.
+@E 1. What is digital entrepreneurship?
+2. Name the model: (a) a site keeps 8% of every sale of other people's shoes (b) a translator works for a firm in another country (c) readers pay ₦700 each month.
+3. A design file costs ₦45,000 to make and sells for ₦1,000; the page takes 10%. How many must be sold to break even?
+4. A service has 150 members at ₦800 a month; 6% leave. Find the income of this month and the number that leave.
+5. State four skills of a digital entrepreneur.
+6. Give three rules for a good name online.
+Answers:
+1. Starting and running a business whose product, sale or service depends mainly on digital technology.
+2. (a) Market place (b) Freelance service (c) Subscription.
+3. 45,000 ÷ 900 = 50 files.
+4. 150 × 800 = ₦120,000; 150 × 6 ÷ 100 = 9 members.
+5. Any four from the board.
+6. Any three from the board.
+@C Return to Ifeoma and Kunle and the third question. How could each learn from the other? Let two students give the two teachers one piece of advice each.
+@A 1. Choose one chance in your area and write half a page: need, users, model, first step without money.
+2. A course costs ₦75,000 to record and sells for ₦2,000; the page takes 15%. Find the break-even number and the gain from 120 copies.
+3. Write a polite answer to this public complaint: "I paid on Monday and still have nothing. Thieves!"
+4. Find out which digital skill is asked for most by firms in your town. Ask two people.
+Answers:
+2. Each copy brings 2,000 × 85 ÷ 100 = ₦1,700; 75,000 ÷ 1,700 = 44.1, so 45 copies; 120 × 1,700 - 75,000 = ₦129,000.
+=new 3 8 80 | Managing Commercial Digital Platforms | Managing Commercial Digital Platforms | Customer support, income, content, rules and security in daily work
+@O sort customer messages by urgency and answer them well.
+compare income from commission and from a monthly fee.
+write a content plan for two weeks.
+name the rules a platform must follow.
+draw up a security list and a plan for a bad day.
+@M Chalkboard, twelve slips with customer messages, exercise books.
+@P Students know online business models, the pages of a web shop and the rights of consumers.
+@I Hand out twelve messages at once to one student: "Where is my parcel?" "Wrong size!" "I was charged twice." "Do you sell belts?" "My name is on your page, take it off!" Give him one minute. He will sink. "This is Monday morning at a shop page. Opening it took a day. Running it takes every day."
+@S Step 1: Customer support. Sort the slips into three piles. Red, today, at once: money, safety, private data. Yellow, within a day: wrong goods, late parcels. Green, within two days: questions. Then find the pattern. In a week a page gets 140 messages; 35 ask, "Where is my parcel?" That is 35 ÷ 140 × 100 = 25%. A message sent by the system at each step of the parcel would answer them before they are asked. A good answer has five parts: greeting with name, thanks or regret, the facts, what we do by when, a real name. Pairs answer the customer who was charged twice.
+
+Step 2: The income of a platform. Kasuwa Page, invented, lets 60 craftspeople sell. Plan A: 8% of each sale. Plan B: ₦6,000 a month from each. For which seller are both equal? 6,000 ÷ 8 × 100 = ₦75,000 of sales a month. A weaver who sells for ₦40,000 pays under A ₦3,200; a potter who sells for ₦150,000 pays ₦12,000. "Who will choose which plan?" Small sellers A, large sellers B. A platform needs both, and must give notice before it changes its prices.
+
+Step 3: Content. Content is all that visitors read, see and hear. Old prices and dead links drive them away. Draw Figure 1, a plan for two weeks. Every piece has a day, a person and an aim: inform, help, show people, sell. Rule: most of it helps, only a part sells.
+
+End of the first period.
+
+Step 4: Rules. Who made this picture? Copyright: only own or permitted pictures, texts and music. Whose data are these? The Nigeria Data Protection Act: collect only what is needed, say why, keep it safe, delete it on request. Is it true? Consumer law: true prices, real reviews, clear terms for return. Who may sell what? No forbidden goods, no fakes; answer reports quickly. And accounts for the tax office. Match the rules with the messages: "My name is on your page" belongs to data.
+
+Step 5: Security. Walk through a shop with doors: the same thinking helps online. Strong, different passwords and a second proof of identity; each worker gets only the rights that he needs, and loses them on the day he leaves; updates; a copy of all data every night, kept in another place; training against false messages. A bad day comes all the same. The page earns ₦24,000 in a day of 12 hours: 24,000 ÷ 12 = ₦2,000 an hour. It is down for 3 hours: 3 × 2,000 = ₦6,000, and the anger of customers beside it. The plan: 1. stop the damage, 2. tell customers the truth, 3. bring back the copy, 4. report stolen data to the authority, 5. learn.
+
+Step 6: Watch the numbers. Choose five for a Monday sheet: visitors, orders, share of buyers, time to the first answer, returns. 1,500 visitors and 45 orders: 45 ÷ 1,500 × 100 = 3%. Groups suggest one change and say which number should move.
+
+Board summary:
+Support: red (money, safety, data) at once; yellow (wrong, late) within a day; green (questions) within two days.
+Same question in 25% of messages: change the process.
+Income: commission or monthly fee; equal at 6,000 ÷ 8 × 100 = ₦75,000 of sales.
+Content plan (Figure 1): day, person, aim. Mostly help, partly sell.
+Rules: copyright, data protection, true offers, no forbidden goods, tax.
+Security: passwords, second proof, rights, updates, nightly copy, training.
+Bad day: stop, tell, restore, report, learn. 3 × 2,000 = ₦6,000 lost.
+Monday sheet: visitors, orders, share of buyers, answer time, returns.
+@E 1. Which pile: (a) "I was charged twice." (b) "Do you have it in green?" (c) "The shoes are too small."?
+2. Of 200 messages 30 ask for the opening hours. What per cent is it, and what should be done?
+3. A platform takes 5% or ₦4,000 a month. At what monthly sales are both equal?
+4. State two duties under data protection.
+5. A page earns ₦36,000 in 12 hours. What is lost in 5 hours without service?
+6. Name four security measures.
+Answers:
+1. (a) Red (b) Green (c) Yellow.
+2. 30 ÷ 200 × 100 = 15%; put the hours in a place where everybody sees them.
+3. 4,000 ÷ 5 × 100 = ₦80,000.
+4. Any two: collect only what is needed, say why, keep it safe, delete it on request.
+5. 36,000 ÷ 12 × 5 = ₦15,000.
+6. Any four from the board.
+@C Give the twelve messages to three students, one for each pile. How long do they need now? Let the class say what made the difference.
+@A 1. Write answers to two messages from the lesson, each with the five parts.
+2. Make a content plan for two weeks for the page of a school shop, six pieces with day, person and aim.
+3. A page has 2,400 visitors and 60 orders in March and 2,000 visitors and 70 orders in April. Compare the share of buyers. Which month was better?
+4. Write the plan for a bad day for a small shop that keeps all customer names on one phone.
+Answers:
+3. March 60 ÷ 2,400 × 100 = 2.5%; April 70 ÷ 2,000 × 100 = 3.5%; April, with more orders from fewer visitors.
+=new 3 9 80 | Ethics in Trade | Ethics in Trade | Fair trade, fair work, human rights, the environment and bribery
+@O explain fair trade with the shares of a price.
+state the marks of fair employment.
+connect trade with human rights and the environment.
+show what a bribe costs the public.
+propose steps for an honest firm.
+@M Chalkboard, exercise books, four case slips.
+@P Students know the ethical standards of commerce, corporate governance and consumer laws.
+@I Hold up a small jar, or draw one. "Shea cream, ₦5,000 in a city shop." Ask, "How much of it goes to the woman who gathered the nuts?" Every student writes a sum. Read out the highest and the lowest. Do not solve it yet.
+@S Step 1: The shares of a price. Draw Figure 1 for an invented jar. Collectors ₦400, village buyer ₦350, transport ₦250, factory ₦1,500, advertising and brand ₦1,300, shop ₦1,200. Together 400 + 350 + 250 + 1,500 + 1,300 + 1,200 = ₦5,000. Collectors get 400 ÷ 5,000 × 100 = 8%. Each of the others also works and has costs, so not every small share is unjust. The question is whether those with the least power can live from their work.
+
+Step 2: Fair trade. It is trade in which weak producers get a steady, decent price, safe work and long contracts, and buyers can check it. Suppose collectors get ₦150 more: 550 ÷ 400 = 1.375, a rise of 37.5%. If the whole sum is added to the price, the jar costs ₦5,150, only 150 ÷ 5,000 × 100 = 3% more. "Who would pay it?" Ask also how a buyer knows that the ₦150 arrives: open lists, checks, a cooperative as partner. A label without checks is only paint.
+
+Step 3: Fair employment. Marks: a written agreement; pay in time and not below the legal minimum; equal pay for equal work of women and men; limited hours and rest; safety; no child labour that keeps a child from school or harms it; the right to join a union; no insult, no harassment, no refusal because of tribe, religion, sex or disability. Case: a warehouse pays Grace ₦2,600 a day and Paul ₦3,000 for the same work. In 25 days she loses 25 × 400 = ₦10,000.
+
+End of the first period.
+
+Step 4: Human rights and the environment. Goods have a past. Cheap gravel may come from children, a phone from a mine without safety, furniture from a forest that nobody replants. A trader cannot see everything, but he can ask suppliers, write conditions into contracts, visit, and leave those who refuse. The environment: fewer bags, full lorries, no sale of protected animals and plants, old batteries taken back. Example: 300 customers a day get one plastic bag each: 300 × 300 days = 90,000 bags a year. If two of three customers bring their own bag, 30,000 remain.
+
+Step 5: Bribery. A bribe is money or a favour given for an unfair advantage. The town wants a clinic roof. Honest offer ₦8,000,000. Firm B offers ₦9,200,000, gives the officer ₦700,000 and uses thinner sheets. The public pays 9,200,000 - 8,000,000 = ₦1,200,000 too much and gets a roof that leaks. "Who has stolen from whom?" From every patient. A small sum "to make it faster" is a bribe too. What helps: open offers, two signatures, a rule on gifts, written refusal, reports to the ICPC, protection for the one who reports.
+
+Step 6: Four slips. Groups decide and give reasons: a supplier offers you a phone before the order; a farmer sells below cost because his child is ill; a boy of 12 sells water during school hours; a rival falsely says that your oil is mixed. For each: what is wrong, who is harmed, what do we do?
+
+Board summary:
+Price of a jar (Figure 1): collectors get 400 ÷ 5,000 × 100 = 8%.
+Fair trade: steady decent price, safe work, long contracts, checks. Plus ₦150: collectors 37.5% more, price 3% higher.
+Fair employment: written agreement, pay in time, equal pay, rest, safety, no harmful child labour, no discrimination.
+Human rights: ask, write conditions, visit, leave.
+Environment: fewer bags, full lorries, no protected species, take back batteries.
+Bribe: money or favour for an unfair advantage; roof ₦1,200,000 too dear. Open offers, two signatures, rule on gifts.
+@E 1. What is fair trade?
+2. A shirt costs ₦6,000; the seamstress gets ₦480. What is her share in per cent?
+3. She gets ₦120 more, added to the price. By what per cent do her pay and the price rise?
+4. State five marks of fair employment.
+5. How can a trader reduce the danger that his goods come from child labour?
+6. Why is a payment "to make it faster" to an officer a bribe?
+Answers:
+1. Trade in which weak producers get a steady, decent price, safe work and long contracts, and buyers can check it.
+2. 480 ÷ 6,000 × 100 = 8%.
+3. Pay 120 ÷ 480 × 100 = 25%; price 120 ÷ 6,000 × 100 = 2%.
+4. Any five from the board.
+5. Any two: ask suppliers, write conditions into the contract, visit, leave a supplier who refuses.
+6. It buys an unfair advantage over those who wait in the queue.
+@C Open the sums written at the start. Who was nearest to ₦400? Each student now writes one question that he or she will ask, or one habit that he or she will change, when buying.
+@A 1. Choose a product and list all people who had a hand in it. Whose share might be too small, and why?
+2. A shop gives out 180 plastic bags a day on 300 days. How many bags is it a year, and how many remain if 60% of customers bring their own bag?
+3. Write a rule on gifts for a buying office in five sentences.
+4. "Fair trade is a luxury for rich countries." Write six sentences for or against.
+Answers:
+2. 180 × 300 = 54,000 bags; 54,000 × 40 ÷ 100 = 21,600 remain.
+@W Some students work before or after school, or have parents in low-paid work. Speak with respect, ask for no family stories and blame no parent. If a child seems to be exploited or in danger, tell the school counsellor or the principal.
+=new 3 10 80 | Ethics in Production | Ethics in Production | Clean production, less waste, reuse and an honest supply chain
+@O explain clean production and the five steps against waste.
+calculate what a factory saves by using less.
+describe a circular way of production.
+state duties of a producer towards workers, users and neighbours.
+check a supply chain with questions.
+@M Chalkboard, a sheet of old paper and scissors for each group, exercise books.
+@P Students know ethics in trade, quality checks and the supply chain.
+@I Each group cuts six circles, as large as a cup, out of one sheet. Count the good circles and lay all scraps on one table. "This heap was paid for: somebody cut a tree, somebody bought the sheet, somebody will pay to carry it away." Let the best group show how it placed its circles.
+@S Step 1: Duties. Ethics in production means making goods in a way that is safe and fair for workers, users, neighbours and those who come after us. Four questions at the factory gate: Is the worker safe? Is the product safe and honest? Is the neighbour's water clean? What remains for our grandchildren? A low price that is paid with poisoned water is no low price; another person pays it.
+
+Step 2: Clean production. Do not first make dirt and then clean it; plan so that less arises. Less material, energy and water; less dangerous substances; repaired machines without leaks; clean fuel. A dye workshop in Abeokuta, invented, uses 12,000 litres of water a week. It uses the last clear rinse again for the first wash and saves 35%: 12,000 × 35 ÷ 100 = 4,200 litres. At ₦4 a litre: 4,200 × 4 = ₦16,800 a week. The tank costs ₦84,000: 84,000 ÷ 16,800 = 5 weeks, then it has paid for itself. The rest of the water is treated before it leaves.
+
+Step 3: Five steps against waste. Order matters: 1. refuse what is not needed; 2. reduce; 3. reuse; 4. recycle; 5. dispose of the rest safely. Cut again with thought: a sewing shop uses 500 m of cloth and wastes 15%: 75 m. With a better layout of the pattern it wastes 9%: 45 m. Saved: 75 - 45 = 30 m, and 30 × 1,800 = ₦54,000. Scraps become bags and cushions; that is reuse. Burning plastic in the yard is no disposal but poison.
+
+End of the first period.
+
+Step 4: In a circle. In a line, goods go from the mine to the dump. In a circle, materials come back. Draw Figure 1: design, make, use, repair, collect, recycle. Who helps at each place? The designer uses screws instead of glue; the shop takes back; the user brings back. In Nigeria makers of certain goods, such as electronics, batteries and packaging, must help to collect what they sold (extended producer responsibility), and the agency NESREA watches over environmental rules.
+
+Step 5: People in the factory. Before every machine: guard, gloves, training, the right to stop it. Pay sick leave after accidents, not silence. Users: true labels, dates, warnings, and a recall. Case: a maker of lamps finds that one of 500 lamps can catch fire; 20,000 are sold: 20,000 ÷ 500 = 40 dangerous lamps, and nobody knows which. Recall all costs ₦6,000,000. "Too dear?" Ask, "How much is one house worth, or one child?" The law and ethics give the same answer.
+
+Step 6: The supply chain. A firm answers also for what it buys. Six questions to a supplier: Who works for you, and how old are they? What do you pay? Where does the material come from? Where does your waste go? May we visit? What happens if you break the promise? Groups ask these to a student who plays a supplier of leather, and decide: buy, buy with conditions, or leave.
+
+Board summary:
+Ethics in production: making goods safely and fairly for workers, users, neighbours and later generations.
+Clean production: less material, water, energy and poison from the start.
+Water: 12,000 × 35 ÷ 100 = 4,200 litres; ₦16,800 a week; the tank pays in 5 weeks.
+Waste: refuse, reduce, reuse, recycle, dispose safely.
+Cloth: 75 m - 45 m = 30 m saved, ₦54,000.
+Circle (Figure 1): design, make, use, repair, collect, recycle.
+Safety: guards, training, true labels, recall: 20,000 ÷ 500 = 40 dangerous lamps.
+Supplier: people, pay, source, waste, visit, promise. NESREA watches environmental rules.
+@E 1. What is clean production?
+2. Put in the right order: recycle, refuse, dispose, reuse, reduce.
+3. A bakery burns 240 kg of wood a week. A new oven saves 30%. How much is saved, and what is it worth at ₦150 a kilogram?
+4. The oven costs ₦162,000 more than the old one. After how many weeks has it paid for itself?
+5. Describe two places in the circle where the user helps.
+6. One of 800 kettles is dangerous; 24,000 were sold. How many dangerous kettles are there, and what must the firm do?
+Answers:
+1. Planning production so that less material, energy, water and poison are used and less waste arises from the start.
+2. Refuse, reduce, reuse, recycle, dispose.
+3. 240 × 30 ÷ 100 = 72 kg; 72 × 150 = ₦10,800.
+4. 162,000 ÷ 10,800 = 15 weeks.
+5. For example: he has a thing repaired; he brings it back to be collected.
+6. 24,000 ÷ 800 = 30; it must warn the users and recall all.
+@C Give each group a second sheet. How many circles now, and how small is the heap? Let the class put both heaps side by side and name the step of the five that made the difference.
+@A 1. Describe a workshop in your area with the four questions at the factory gate. Name nobody. Suggest two improvements.
+2. A carpenter uses 80 boards a month at ₦6,500 and wastes 20%. With a cutting plan he wastes 12%. How many boards and how much money does he save?
+3. Draw the circle of Figure 1 for a phone or a glass bottle and write who does what at each place.
+4. Write a letter to a supplier with four conditions that he must accept.
+Answers:
+2. 80 × 20 ÷ 100 = 16; 80 × 12 ÷ 100 = 9.6; saved 6.4 boards, 6.4 × 6,500 = ₦41,600.

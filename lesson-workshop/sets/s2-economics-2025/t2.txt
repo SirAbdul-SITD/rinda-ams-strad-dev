@@ -1,0 +1,275 @@
+=== adapt s1-economics-3-04 3 4
+cov: Unemployment
+top: Unemployment
+sub: Measurement, kinds, effects and remedies
+[obj]1. define labour force, unemployment and underemployment.
+2. calculate the unemployment rate and the participation rate.
+3. distinguish between five kinds of unemployment by their causes.
+4. match remedies with the kinds of unemployment and explain the conflict with inflation.
+[mat]Ten role slips for the introduction, chalkboard, calculators.
+[prev]Students know fiscal and monetary policy, inflation, and labour as a factor of production.
+[intro]Give ten students slips: a baker at work, a nurse on leave, a student, a welder looking for work, a grandmother who does not want a job, a graduate who has sent twenty applications, a farmer in the dry season without work, a young father who cares for the children, a trader who works two hours a day and wants more, a retired driver. The class sends each to one of three corners: working, unemployed, outside. Leave the doubtful ones in the middle until Step 1.
+[pres]Step 1: Definitions. Unemployment is the situation in which people who are able and willing to work at the usual wage cannot find a job.
+Labour force: all people of working age who work or look for work. Students, retired people and those who do not seek work are outside.
+Underemployment: a person works fewer hours than wanted, or below his or her skill, such as an engineer who sells phone cards. Now settle the doubtful slips: the trader is underemployed.
+
+Step 2: Measure. A town has 100,000 people of working age. 55,000 work, 7,500 look for work, 37,500 are outside (Figure 1).
+Labour force = 55,000 + 7,500 = 62,500
+Unemployment rate = 7,500 ÷ 62,500 × 100 = 12%
+Participation rate = 62,500 ÷ 100,000 × 100 = 62.5%
+Ask, "What happens to the rate if 2,500 give up looking?" 5,000 ÷ 60,000 × 100 = 8.3%. The rate falls, but nobody has found a job. So read figures with care. Since 2023 the National Bureau of Statistics has counted everybody who worked at least one hour in the week as working. By this method the rate was about 5% in 2023 and 2024. It does not show that most people have good jobs, for a very large part of them work for themselves with small and unsteady incomes.
+
+Step 3: Kinds by cause.
+Frictional: time passes between two jobs, or vacancy and worker do not know of each other.
+Structural: skills or places no longer fit the jobs.
+Seasonal: work stops at certain times of the year.
+Cyclical (demand-deficient): the whole economy buys less.
+Residual: some people can hardly work because of severe illness or disability; often it is the workplace that is not fit for them.
+Cases: a cinema operator after the change to digital films (structural); beach guides in the rains (seasonal); builders when all firms stop investing (cyclical); a nurse who has moved to Jos last week (frictional).
+
+End of the first period.
+
+Step 4: Effects. For the person: no income, loss of skill and self-respect. For the economy: lost output (inside the production possibility curve), less tax, more spending on support. For society: migration, brain drain, anger, crime in some places. Careful: most unemployed people are honest; they need work, not blame.
+
+Step 5: Remedies must fit the cause. Groups match.
+Frictional: job centres, notices, advice in schools.
+Structural: training, apprenticeship, help to move.
+Seasonal: irrigation, storage and processing, a second trade.
+Cyclical: more public spending, lower taxes, lower interest rates.
+Residual: ramps, suitable tools, fair employers.
+For all: electricity, roads, security and credit, so that firms can grow; support for small businesses and farming.
+
+Step 6: A hard choice. More spending creates jobs but may raise prices; fighting inflation with dear credit may cost jobs. Economists speak of a trade-off. Yet both can rise at the same time, for example when fuel and imported parts become dear. This is called stagflation. Then only a better supply helps against both.
+
+Board summary:
+Unemployment: able and willing people cannot find work at the usual wage.
+Labour force = employed + unemployed. Underemployment: too few hours or below skill.
+Unemployment rate = unemployed ÷ labour force × 100: 7,500 ÷ 62,500 × 100 = 12%.
+Participation rate = labour force ÷ working-age population × 100 = 62.5%.
+Kinds: frictional, structural, seasonal, cyclical, residual.
+Effects: lost income, output and taxes; lost skill; migration; unrest.
+Remedies: information, training, processing and irrigation, more demand, suitable workplaces, power and credit for firms.
+Trade-off: more spending means more jobs but perhaps higher prices. Stagflation: high prices and few jobs together.
+[eval]1. Define labour force.
+2. In a district 34,000 people work and 6,000 look for work. Calculate the unemployment rate.
+3. The district has 80,000 people of working age. Calculate the participation rate.
+4. Name the kind of unemployment: (a) typesetters after computers came; (b) tomato packers after the harvest; (c) workers of many firms when sales fall everywhere.
+5. What is underemployment? Give an example.
+6. Why does lower interest help little against structural unemployment?
+Answers:
+1. All people of working age who work or look for work.
+2. Labour force 40,000; 6,000 ÷ 40,000 × 100 = 15%.
+3. 40,000 ÷ 80,000 × 100 = 50%.
+4. (a) Structural; (b) seasonal; (c) cyclical.
+5. Working fewer hours than wanted or below one's skill, for example a trained teacher who works two hours a day in a shop.
+6. The jobs exist or arise, but the workers lack the skills; they need training.
+[conc]Call back the welder, the graduate and the farmer of the introduction. For each the class names the likely kind of unemployment and one remedy that begins this month and one that takes years.
+[assi]1. In a state 480,000 people work, 120,000 look for work and 400,000 of working age are outside. Calculate labour force, unemployment rate and participation rate.
+2. In the next year 20,000 of the unemployed find work. Nothing else changes. Calculate the new rate.
+3. Speak with a craftsperson about apprentices: how long do they learn, and what happens afterwards? Which kind of unemployment does apprenticeship reduce?
+Answers:
+1. 600,000; 120,000 ÷ 600,000 × 100 = 20%; 600,000 ÷ 1,000,000 × 100 = 60%.
+2. 100,000 ÷ 600,000 × 100 = 16.7%.
+3. Mainly structural unemployment, because it gives skills that are in demand.
+=== new 3 5
+cov: Insurance
+top: Insurance
+sub: How insurance works and what it does for the economy
+min: 80
+[obj]1. explain insurance as the sharing of risk among many people.
+2. calculate a premium from the number and size of losses.
+3. explain five principles of insurance with examples.
+4. name the main kinds of insurance and state four benefits for the economy.
+[mat]20 slips of paper of which one is marked with a cross, a tin, calculators, chalkboard.
+[prev]Students know financial institutions, savings, and percentages.
+[intro]Each of twenty students "owns" a tricycle worth ₦900,000. Let each draw a slip. The one with the cross has lost the tricycle to thieves. "What can the poor owner do? Now go back one minute, to the time before the draw. What could all twenty have agreed?" Someone will propose a common purse.
+[pres]Step 1: The idea. Insurance is a contract in which one party (the insurer) promises, in return for a payment (the premium), to make good a stated loss of the other (the insured). The paper is the policy. Behind it stands the pooling of risk: many pay a little, the few who lose are helped. Nobody can say who will be hit; with large numbers one can say quite well how many.
+
+Step 2: The price. 2,000 owners insure tricycles worth ₦900,000 each. Experience: about 30 are lost in a year.
+Expected loss = 30 × 900,000 = ₦27,000,000
+For each owner = 27,000,000 ÷ 2,000 = ₦13,500
+Costs, reserve and profit: ₦4,500
+Premium = ₦18,000 a year, or 18,000 ÷ 900,000 × 100 = 2% of the value.
+If better locks cut the losses to 20, the pure part falls to ₦9,000. Prevention pays.
+
+Step 3: Principles.
+Insurable interest: you may insure only what you would lose by its damage. Nobody may insure the shop of a rival.
+Utmost good faith: both sides tell the whole truth.
+Indemnity: you are put back where you were, not made richer. A tricycle that lost 20% of its price in each of two years is worth 900,000 − 360,000 = ₦540,000, and this is paid. (Life has no price; there an agreed sum is paid.)
+Proximate cause: the nearest effective cause must be a danger named in the policy.
+Contribution and subrogation: two insurers share one loss; after payment the insurer may claim from the person who caused it.
+
+End of the first period.
+
+Step 4: Kinds. Life: whole life, term, endowment. Non-life: motor (third party cover is compulsory for vehicles on the road), fire, burglary, marine, accident, crop and livestock. Which of these would a fish farmer, a ferry owner and a young mother choose? (Livestock and burglary; marine; term life.)
+
+Step 5: Underinsurance. A house worth ₦20 million is insured for ₦15 million. A fire causes damage of ₦4 million.
+Payment = 15 ÷ 20 × 4 million = ₦3 million. The owner carries ₦1 million, because he paid premium for three quarters of the value.
+
+Step 6: Insurance and the economy. Draw Figure 1.
+Firms dare to invest, because one fire does not end them.
+Banks lend more easily against insured goods.
+Premiums form large funds that are lent for years to government and firms.
+Trade across the sea becomes possible.
+Families do not fall into poverty after one bad day.
+Some risks cannot be insured: a fall in demand, a change of fashion, a loss caused on purpose. In Nigeria only a small part of the people is insured. Collect reasons (low income, little trust, late payments, belief that nothing will happen) and one answer to each.
+
+Board summary:
+Insurance: many who share a risk pay into a fund that covers the losses of the few.
+Insurer, insured, premium, policy, claim.
+Premium = expected loss ÷ number of insured + costs: 13,500 + 4,500 = ₦18,000.
+Principles: insurable interest, utmost good faith, indemnity, proximate cause, contribution, subrogation.
+Kinds: life (whole life, term, endowment); non-life (motor, fire, burglary, marine, accident, crops and livestock).
+Underinsurance: payment = sum insured ÷ value × loss.
+Economy: courage to invest, easier credit, long-term funds, safe trade, less poverty.
+Not insurable: fall in demand, fashion, loss caused on purpose.
+[eval]1. What is meant by pooling of risk?
+2. 5,000 boats are worth ₦600,000 each; 40 are lost a year. Find the pure premium (without costs).
+3. Which principle is broken? (a) Yusuf insures his neighbour's cow. (b) Ada hides that petrol is stored in her shop. (c) A man wants the price of a new car for an old one.
+4. Property worth ₦8 million is insured for ₦6 million. The damage is ₦2 million. Calculate the payment.
+5. Distinguish between life and non-life insurance with one example each.
+6. State three ways in which insurance helps the economy.
+Answers:
+1. Many people who face the same risk pay into one fund from which the losses of the few are paid.
+2. 40 × 600,000 ÷ 5,000 = ₦4,800.
+3. (a) Insurable interest; (b) utmost good faith; (c) indemnity.
+4. 6 ÷ 8 × 2 million = ₦1.5 million.
+5. Life insurance pays an agreed sum at death or at a date, e.g. endowment; non-life covers loss of property or liability, e.g. fire.
+6. Any three: courage to invest, easier credit, long-term funds, safe trade, less poverty.
+[conc]Repeat the draw. This time each of the twenty first pays one twentieth of the value, ₦45,000. The class checks: 20 × 45,000 = ₦900,000. Ask why the premium in Step 2 was so much lower, and let them find it: one loss in twenty is a far higher risk than 30 in 2,000.
+[assi]1. 800 market stalls are worth ₦250,000 each. About 4 burn each year. Costs and reserve are ₦750 for each stall. Calculate the premium and its percentage of the value.
+2. A generator cost ₦400,000 and loses 10% of this price each year. It is stolen after three years. How much is paid?
+3. Make a list of six risks of your family or school: insure, prevent, or simply bear? Give a reason for each.
+Answers:
+1. 4 × 250,000 ÷ 800 = ₦1,250; + 750 = ₦2,000; 0.8%.
+2. 400,000 − 3 × 40,000 = ₦280,000.
+3. For example: fire, insure and prevent; a lost pencil, bear.
+=== adapt s3-economics-2-06 3 6
+cov: Capital Market
+top: Capital Market
+sub: Shares, bonds and the stock exchange
+[obj]1. distinguish between the capital market and the money market.
+2. explain ordinary shares, preference shares and bonds.
+3. describe the people and institutions of the capital market.
+4. calculate dividend yield, capital gain and interest on a bond.
+[mat]20 paper "shares" of an invented company, paper money, calculators, chalkboard.
+[prev]Students know sources of business finance and limited companies from SS 1, and savings and the kinds of financial institutions from this year.
+[intro]Tell the class, "The company Riverside Tiles needs ₦200 million for a kiln that will work for fifteen years. The bank offers a loan for eight months." Ask, "What is wrong with this offer?" Let students find that a long life needs long money. "Then who has money for many years, and what would make them give it?"
+[pres]Step 1: Two markets for money. The money market serves short needs up to one year: treasury bills, bills of exchange, loans between banks. The capital market brings together those who can wait and those who need medium and long-term funds. Riverside Tiles belongs here. Draw Figure 1.
+
+Step 2: What is sold? These papers are called securities.
+Ordinary share: a part of the company. The holder may vote and receives a dividend when there is profit. He or she carries the greatest risk.
+Preference share: a fixed dividend, paid before the ordinary shares; usually no vote.
+Bond (debenture): a loan to a company or government. Interest is fixed, the money is repaid at a date, and the holder is a creditor and not an owner.
+Quick test: who is paid first if the company closes? Bondholders, then preference, then ordinary shareholders.
+
+Step 3: Two floors. In the primary market a company sells new securities through an issuing house and receives the money. In the secondary market, mainly the stock exchange, holders sell to other savers. The company gets no money there, but the savers know that they can get out, and so they dare to come in.
+People: issuing house (prepares the sale), registrar (keeps the list of owners), stockbroker (buys and sells for customers), regulator (makes and enforces rules).
+
+End of the first period.
+
+Step 4: Calculate. Mrs Etim buys 400 ordinary shares at ₦25: 400 × 25 = ₦10,000.
+Dividend ₦2 a share: 400 × 2 = ₦800. Dividend yield = 2 ÷ 25 × 100 = 8%.
+She sells at ₦28: capital gain = 400 × 3 = ₦1,200. Total ₦2,000, or 20% of what she paid. Had the price fallen to ₦21, she would have lost ₦1,600 and ended with 800 − 1,600 = −₦800. Costs of the broker are left out.
+Mr Idris puts ₦10,000 into a government bond at 14%. He receives 10,000 × 14 ÷ 100 = ₦1,400 each year for five years and then his ₦10,000. He sleeps well but never earns more.
+
+Step 5: Play the exchange. Hand out paper shares and money; the first price is ₦25. Read out news: a large order for tiles; the kiln breaks; the central bank raises interest rates; a rival closes. After each piece students trade for one minute. Write the last price each time. Demand and supply make the price, and hopes and fears move both.
+
+Step 6: Use and danger. The market gives firms and governments long money, spreads ownership, rewards saving and shows which firms people trust. Dangers: false information, wild betting, foreign money that leaves in one day, few buyers for small companies. Advice: spread the money, do not borrow for shares, deal only through licensed brokers, and use only money that you can leave for years.
+
+Board summary:
+Money market: up to one year. Capital market: medium and long-term funds.
+Ordinary share: ownership, vote, dividend from profit, highest risk. Preference share: fixed dividend, paid first. Bond: loan with fixed interest and repayment.
+Primary market: new securities; the company gets the money. Secondary market (stock exchange): old securities change hands.
+People: issuing house, registrar, stockbroker, regulator.
+Dividend yield = dividend ÷ price × 100: 2 ÷ 25 × 100 = 8%.
+Capital gain = selling price − buying price: 400 × (28 − 25) = ₦1,200.
+Bond interest: 10,000 × 14% = ₦1,400 a year.
+Use: long money for growth. Danger: loss, false information, betting.
+[eval]1. What is the capital market?
+2. State two differences between an ordinary share and a bond.
+3. Distinguish between the primary and the secondary market.
+4. A share costs ₦80 and pays a dividend of ₦6. Calculate the yield.
+5. Halima buys 150 shares at ₦40 and sells them at ₦34. She received ₦3 a share as dividend. Calculate her total result.
+6. Which person buys and sells shares for customers?
+Answers:
+1. The market for medium and long-term funds, where shares and bonds are sold.
+2. Any two: owner or creditor; dividend depends on profit, interest is fixed; vote or no vote; a bond is repaid at a date.
+3. Primary: new securities, money goes to the company or government. Secondary: old securities, money goes to the seller.
+4. 6 ÷ 80 × 100 = 7.5%.
+5. Dividend 150 × 3 = ₦450; loss 150 × 6 = ₦900; result −₦450.
+6. The stockbroker.
+[conc]Let Riverside Tiles choose: shares or bonds for the kiln? One side of the class speaks for shares (no fixed interest in a bad year), the other for bonds (old owners keep control). There is no single right answer, but each argument must name a cost.
+[assi]1. Chidi buys 600 shares at ₦15. He receives ₦1.20 a share and sells at ₦16.50. Calculate dividend, yield, capital gain and total gain in per cent.
+2. A bond of ₦50,000 pays 13% a year for four years. How much interest is received altogether?
+3. Prepare a small talk for your family: "Three questions to ask before you buy a share."
+Answers:
+1. Dividend ₦720; yield 1.2 ÷ 15 × 100 = 8%; gain 600 × 1.5 = ₦900; total ₦1,620 on ₦9,000 = 18%.
+2. 50,000 × 13% = ₦6,500; × 4 = ₦26,000.
+3. For example: What does the company do and earn? Is the seller licensed? Can I wait and bear a loss?
+=== adapt s3-economics-2-07 3 7
+cov: Financial Regulatory Agencies
+top: Financial Regulatory Agencies
+sub: CBN, NDIC, SEC, NAICOM and PenCom; how to recognise a false offer
+care: Students or their families may have lost money in a false scheme. Ask for no names and no sums, and let nobody be laughed at. Say clearly that the swindler is to blame. Tell students to speak with a trusted adult before they send money or give a code to anyone.
+[obj]1. give three reasons why the financial system needs regulators.
+2. state the main functions of five regulatory agencies.
+3. apply the limit of deposit insurance to a failed bank.
+4. test an offer of investment with figures and with five questions.
+[mat]Five name cards for the agencies, twelve task slips, calculators, chalkboard.
+[prev]Students know banks and credit creation, the central bank, insurance and the capital market.
+[intro]Ask, "Who checks that a petrol pump gives a full litre? Who checks medicines?" Students name inspectors they know. "You can measure a litre again. But how will you check whether a bank still has your money, or whether an insurer will pay in ten years?" Collect ideas; they lead to the reasons in Step 1.
+[pres]Step 1: Why regulators? Customers know much less than managers. The money belongs to many small savers. Trouble in one bank can spread fear to all. False news can cheat buyers of shares. Regulation means making rules, giving licences, inspecting and punishing.
+
+Step 2: Five watchmen. Five groups receive the cards and the mixed task slips, collect their tasks and present them (Figure 1).
+Central Bank of Nigeria (CBN): licenses and inspects banks and other lenders; issues money; fixes the policy rate and the reserve ratio.
+Nigeria Deposit Insurance Corporation (NDIC): insures deposits, pays customers of failed banks up to a limit, sells the property of such banks.
+Securities and Exchange Commission (SEC): registers new shares and bonds, licenses exchanges, brokers and fund managers, fights false information. Its powers were renewed by an Act of 2025, which also covers digital assets and forbids Ponzi schemes.
+National Insurance Commission (NAICOM): licenses insurers and brokers and hears complaints about unpaid claims.
+National Pension Commission (PenCom): licenses those who manage the pension savings of workers and checks their investments.
+
+Step 3: A bank fails. Since 2024 the NDIC limit has been ₦5 million for each depositor in a commercial bank and ₦2 million in a microfinance bank.
+Rabi has ₦1.8 million in a commercial bank: she gets it all.
+A school has ₦7.4 million there: ₦5 million at first; for the other 2.4 million it waits until the property of the bank is sold.
+Sunday has ₦2.6 million in a microfinance bank: ₦2 million at first; 0.6 million must wait.
+Limits can change, so ask the NDIC for the present figure.
+
+End of the first period.
+
+Step 4: Test an offer. "Your money grows by 25% every month, without risk!" Put in ₦20,000 and leave it for a year:
+20,000 × 1.25¹² = 20,000 × 14.55 = about ₦291,000.
+No farm, shop or factory multiplies its money by fourteen in a year. So where does it come from? From those who join later. When too few join, the payments stop and most people lose everything. This is a Ponzi scheme.
+
+Step 5: Five questions before you pay. Who are you, and is your licence on the list of the regulator? What business earns this money? What can I lose? Why the hurry? Why do I get a reward for bringing friends? One bad answer is enough: keep the money. Never give a PIN, password or one-time code. If something has happened, tell the bank and the police at once and keep all messages.
+
+Step 6: Are regulators enough? They can be slow, short of staff or under pressure, and new technology runs ahead of rules. Too many rules make services dear. Pairs answer: which part of safety is the job of the agency, which of the bank, which of the customer?
+
+Board summary:
+Reasons: hidden information, savings of many, fear that spreads, false news.
+CBN: banks, money, credit. NDIC: insures deposits, winds up failed banks. SEC: capital market. NAICOM: insurance. PenCom: pensions.
+NDIC limit since 2024: ₦5 million in a commercial bank, ₦2 million in a microfinance bank.
+₦7.4 million in a commercial bank: 5 million at first, 2.4 million later if the property brings enough.
+Ponzi scheme: old members are paid with the money of new ones; it must collapse.
+Questions: licence? business? possible loss? hurry? reward for friends?
+Keep PIN, password and one-time code secret. Report fraud at once.
+[eval]1. State two reasons for the regulation of the financial system.
+2. Which agency is responsible? (a) an insurer does not pay; (b) a broker works without a licence; (c) a bank breaks the reserve rule; (d) pension savings are misused.
+3. Depositors have ₦0.9 million, ₦5 million and ₦6.3 million in a failed commercial bank. How much does the NDIC pay each at first (limit ₦5 million)?
+4. What is a Ponzi scheme?
+5. An offer promises 10% a month. What does ₦100,000 become after three months if everything is left inside?
+6. Name four questions to ask before investing.
+Answers:
+1. Any two: customers know less than managers; savings of many are at stake; fear spreads; buyers of shares can be cheated.
+2. (a) NAICOM; (b) SEC; (c) CBN; (d) PenCom.
+3. ₦0.9 million, ₦5 million, ₦5 million.
+4. A scheme without real business that pays old members with the money of new ones.
+5. 100,000 × 1.1³ = ₦133,100.
+6. Any four: licence, business, possible loss, reason for the hurry, reward for bringing friends.
+[conc]Let five students stand as the agencies. Read five complaints aloud; the right agency steps forward. For the last one, "I gave my code to a caller", nobody steps forward at first. Let the class say what helps now: bank and police at once.
+[assi]1. Write the text of a one-minute radio warning about false investments in English or in a language of your area.
+2. A cooperative has ₦12 million. How could it place this money in commercial banks so that all of it is insured? Limit ₦5 million a depositor in each bank.
+3. Compare the work of the CBN and the NDIC in four sentences.
+Answers:
+1. Look for clear signs, no names of private persons, and one place to ask for help.
+2. In at least three banks, for example 5 + 5 + 2 million.
+3. The CBN licenses and controls banks and money; the NDIC insures deposits and winds up failed banks; both inspect and exchange information.

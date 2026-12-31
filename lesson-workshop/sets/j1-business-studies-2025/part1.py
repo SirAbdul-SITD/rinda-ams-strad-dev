@@ -84,7 +84,7 @@ Step 4: Newer helpers. Some programs answer simple customer questions by themsel
 
 Step 5: Benefits and dangers. Fill two columns with the class.
 Benefits: speed, fewer mistakes in sums, customers far away, records that are easy to find.
-Dangers and rules: no power or network: keep a small written record. Wrong figure typed in: check before you save. Data lost: keep a second copy (back-up). Thieves on the internet: strong password, PIN to nobody. Machines cost money: buy only what brings more than it costs.
+Dangers and rules: no power or network: keep a small written record. Wrong figure typed in: check before you save. Data lost: keep a second copy (back-up). Thieves on the internet: use a strong password and tell nobody your PIN. Machines cost money: buy only what brings more than it costs.
 
 Board summary:
 Digital technology: a tool or program that stores, works on or sends information as numbers, e.g. computer, phone, calculator, card machine, internet.
@@ -95,7 +95,7 @@ Dangers and rules: no power (written record), wrong entry (check), lost data (ba
 Example: 65 minutes saved a day × 6 = 390 minutes = 6 hours 30 minutes.""",
 """1. What is a digital technology?
 2. Name four digital tools that a shop can use.
-3. Which tool work helps with (a) making the goods known (b) knowing how many goods are left?
+3. Which use of digital tools helps with (a) making the goods known (b) knowing how many goods are left?
 4. State three benefits of digital technologies in business.
 5. State two dangers and one rule against each.
 6. Writing bills by hand takes 48 minutes a day, with a printer 20 minutes. How much time is saved in 5 days?
@@ -119,7 +119,7 @@ Answers:
 Y.keep(K+'1-09',1,4,[PROD]);Y.keep(K+'1-10',1,5,[PROD])
 Y.new(1,6,[PROD],N('Production and Service Delivery','Services, the knowledge economy, robots and care for the environment',40,
 G("distinguish between goods and services in four points.","describe the steps of good service delivery.","explain the knowledge economy and the work of robots with an example each.","name four ways in which production harms the environment and a cure for each."),
-'Chalkboard, a cup of water, a clean cloth, an exercise book with marks for the service game.',
+'Chalkboard, a chair and a cloth for the barber scene, paper for marks.',
 'Students know the three stages of production and the four factors of production.',
 """Two students play a barber and a customer, without scissors. First the barber says nothing, lets the customer wait and calls another friend first. The second time he greets, says how long it will take and asks if the cut is right. Ask, "The hair was cut in the same way both times. What was different?" (The service.)""",
 """Step 1: Goods and services. Goods are things we can touch; services are useful work done for others. Compare a loaf and a haircut with the class.
@@ -184,7 +184,7 @@ End of the first period.
 
 Step 5: Money without paper. When salaries are paid into accounts, no lorry of notes is needed: numbers change in the books of the banks. This is bank money, a promise of the bank to pay.
 A digital currency exists only in electronic form. Draw Figure 2 and compare.
-Central bank digital currency: issued by the central bank. Nigeria introduced the eNaira on 25 October 2021. One eNaira always equals one naira. So far few people use it.
+Central bank digital currency: issued by the central bank. Nigeria introduced the eNaira on 25 October 2021. One eNaira always equals one naira. So far few people have used it, and the Central Bank is changing its use.
 Cryptocurrency: made by private persons and computer networks. No state promises its value. A shared list of payments, copied on many computers, is called a blockchain.
 
 Step 6: Price that jumps. Suppose one unit of a cryptocurrency costs ₦50,000 and loses 30%. Loss = 50,000 × 30 ÷ 100 = ₦15,000; it is now worth ₦35,000. A shopkeeper cannot plan with such money, and cheats often use it as bait. Students do not buy it. This lesson explains; it gives no advice to buy.
@@ -225,12 +225,12 @@ Y.new(1,8,[CASHL,DIGF],N('The Cashless Economy and Digital Technologies in the F
 G("define a cashless economy and state four benefits.","describe five ways of electronic payment.","arrange the stages of a transfer in order.","name three digital technologies that banks use and what each does.","apply seven safety rules to cases."),
 'Chalkboard, five slips: payer, bank of the payer, switch, bank of the receiver, receiver; a cardboard "card machine".',
 'Students know money and its functions and can tell bank money from notes.',
-"""Tell this case. "At Ikom market Mr Agbor sold plantain for ₦186,000. He slept with the money under his head and did not close an eye. His sister sold for the same amount. She slept well, and she had no bag of notes." Ask, "Where was her money? What did she need for it?" Collect the answers without judging them.""",
+"""Tell this case. "At Ikom market Mr Agbor sold plantain for ₦186,000. He put the money under his pillow and could not sleep all night. His sister sold for the same amount. She slept well, and she had no bag of notes." Ask, "Where was her money? What did she need for it?" Collect the answers without judging them.""",
 """Step 1: Meaning. In a cashless economy most payments are made electronically and only few with notes and coins. "Less cash" would be the better word, for some cash remains. Benefits: less danger of robbery; no counting of dirty or false notes; quick payment over a long distance; a record of each payment; fewer notes to print and carry.
 
 Step 2: Ways to pay. 1. Bank transfer: by phone app, or by a short code on a simple phone. 2. Card at a POS (point of sale) machine. 3. ATM (automated teller machine): gives cash, but many also send money. 4. Mobile wallet: an account with a licensed company, used by phone. 5. Standing order: the bank pays the same sum every month by itself.
 
-Step 3: The road of ₦2,500. Five students stand in a row with the slips. Draw Figure 1. The payer orders and proves with a PIN that it is he. His bank checks the balance and takes the sum off. The switch, a sorting office for payments, passes the message on. The other bank adds the sum. The receiver looks at the balance. A message on somebody's phone is no proof, for it can be forged.
+Step 3: The road of ₦2,500. Five students stand in a row with the slips. Draw Figure 1. The payer orders and proves with a PIN who he is. His bank checks the balance and takes the sum off. The switch, a sorting office for payments, passes the message on. The other bank adds the sum. The receiver looks at the balance. A message on somebody's phone is no proof, for it can be forged.
 End of the first period.
 
 Step 4: Digital technologies in banks.
@@ -250,7 +250,7 @@ Benefits: less robbery, no false notes, quick over distance, records, fewer note
 Ways: transfer, card at a POS, ATM, mobile wallet, standing order.
 Road (Figure 1): payer, bank of the payer, switch, bank of the receiver, receiver.
 Technologies: biometrics (finger, face), artificial intelligence (finds strange payments), blockchain (copied list), chat helper.
-Safety: 1. PIN, password and code to nobody 2. cover the keys 3. check name and sum before you send 4. check the balance, not the message 5. no unknown links 6. no hurry 7. tell the bank at once.""",
+Safety: 1. tell nobody your PIN, password or code 2. cover the keys 3. check name and sum before you send 4. check the balance, not the message 5. no unknown links 6. no hurry 7. tell the bank at once.""",
 """1. What is a cashless economy?
 2. State three benefits of paying without cash.
 3. Name four ways of electronic payment.
@@ -331,7 +331,7 @@ Answers:
 
 Y.new(1,10,[CRED],N('Concept of Credit','Buying now and paying later: kinds, price and wise use',40,
 G("define credit, creditor, debtor and interest.","describe four kinds of credit.","calculate the extra cost of credit.","decide with four questions when credit is wise."),
-'Chalkboard, a paper note "I owe you", seven slips marked ₦2,500.',
+'Chalkboard, a paper note "I owe you", six slips marked ₦2,500.',
 'Students know saving and savings plans and can calculate with percentages.',
 """Borrow a pencil from a student and give a small paper note for it: "I owe you one pencil." Ask, "What did I get today? What did I promise? Why did you trust me?" Then ask, "Would you give it to me again if last week's pencil has not come back?" Say, "All credit in the world stands on this feeling." """,
 """Step 1: Meaning. Credit is getting goods, services or money now against the promise to pay later. The creditor gives credit. The debtor owes. Interest is the price paid for borrowed money. Before giving credit the creditor looks at three things: character (does the person keep promises?), ability to pay, and security, something of value that covers the debt.
@@ -435,5 +435,5 @@ assert 45*8==360 and 120*8==960 and (90-35)*20==1100 and 240/24==10 and 240/6==4
 assert 3600/1200==3 and 50000*.3==15000 and 24000*.75==18000 and 54000/900==60
 assert 26*10==260 and 32*15==480 and 11*9000==99000 and 7*12000==84000
 assert 7200/600==12 and (8400-3000)/600==9 and (8400-3000)/900==6 and 6300/450==14 and (6300-2700-1350)/450==5 and 4200-8*350==1400
-assert 2000+6*2500==17000 and 15000*1.08==16200 and 17000-16200==800 and 5000+8*2300==23400 and 10000+54000==64000 and 58000/2900==20
+assert 2000+6*2500==17000 and 15000+15000*8/100==16200 and 17000-16200==800 and 5000+8*2300==23400 and 10000+54000==64000 and 58000/2900==20
 assert 40000*.04*5+1000==9000 and 9000-7800==1200 and 25000*.03*4+900==3900 and 60000*.02*6==7200 and 7200-6700==500

@@ -21,5 +21,14 @@ Y.adapt(o+'3-10',3,10,[FA],{
  'presentation':[('hop, balance, throw, catch, swim on land, wash hands, press the nose.','hop, balance, march, throw, swim on land, wash hands, press the nose.'),('I can run, jump, throw, catch and help!','I can run, jump, throw, balance and help!')],
  'evaluation':[('5. For example hopping, catching, washing hands in five steps','5. For example hopping, balancing, washing hands in five steps')]})
 addnew(Y,HERE+'/new.txt')
+# ----- corrections of the subject editor (each old text must stand there exactly once)
+def fix(ident,ch,care=None):
+    i=f'{Y.key}-{ident}';n=Y.n[i]
+    for k,v in ch.items():
+        for a,b in (v if isinstance(v,list) else [(n[k],v)]):
+            assert n[k].count(a)==1,(ident,k,n[k].count(a),a[:60]);n[k]=n[k].replace(a,b)
+    if care:
+        assert Y.care[i].count(care[0])==1,(ident,Y.care[i]);Y.care[i]=Y.care[i].replace(*care)
+fix('2-11',{},('throwing and kicking places','throwing and jumping places'))
 Y.save()
 S=Set(k);figs.run(lambda i,n,F,t,a:S.add(f'{k}-{i}',n,F,t,a));final(S,k)

@@ -1,0 +1,197 @@
+=== new 1 4
+cov: Comparative Economic Systems
+top: Comparative Economic Systems
+sub: How some African countries chose, changed and mixed their systems
+min: 80
+[obj]1. describe the economic system chosen by four African countries after independence.
+2. explain why several of them changed course from the 1980s.
+3. compare the effects of planned and market measures on farmers, workers and consumers.
+4. draw three lessons for Nigeria.
+[mat]Outline map of Africa on the board, four cards with the country texts of Step 2, chalk in two colours.
+[prev]Students can describe the traditional, market, planned and mixed system and explain the price mechanism.
+[intro]Mark Tanzania, Ghana, Ethiopia, Kenya and Nigeria on the map. Say, "Each of these countries had to answer the same three questions: what, how and for whom. Most became free from colonial rule within a few years of one another. Did they all choose the same road? What would you have chosen for a country with few factories and many small farms?" Take a show of hands: state, market or both.
+[pres]Step 1: The frame. To compare systems we ask the same five questions of each country: Who owns land and large firms? Who fixes prices? What was the aim? What went well? What went wrong? Write them as the headings of a table. A fair comparison never uses one question for one country and another question for its neighbour.
+
+Step 2: Four countries. Four groups read their card and fill one row each.
+Tanzania: in the Arusha Declaration of 1967 the government chose African socialism, called Ujamaa (familyhood). Banks and large firms became state property. Farmers were to work together in villages, and from 1973 many were moved into them. Schools and clinics reached more people, and people of many ethnic groups felt part of one nation. But farm output disappointed, state firms made losses, and goods became scarce.
+Ethiopia: in 1975 a military government took over all rural land and gave farmers the use of plots. Large firms became state property too. Many tenants no longer paid a landlord, but controlled prices, forced measures and war hurt production.
+Kenya: it kept private ownership and foreign investment, and gave the state a share in many firms. Farmers with tea and coffee and the towns grew, but the gap between rich and poor stayed wide.
+Ghana: in the 1960s the state built many factories and controlled prices and foreign money. Later shortages, low prices for cocoa farmers and smuggling followed.
+
+Step 3: Turning points. From 1983 Ghana, from 1986 Tanzania and Nigeria, and after 1991 Ethiopia gave prices and private firms more room, often with loans and advice from abroad. In Ghana output rose again and cocoa farmers were paid more, but fees for health and school and lost jobs hurt many families. Mark the years on a time line (Figure 1).
+
+End of the first period.
+
+Step 4: Compare the effects. Use the finished table and ask who felt what.
+Low fixed food prices: town consumers were glad at first; farmers grew less; queues and black markets came.
+State firms: jobs and national control; often losses that taxpayers paid.
+Free prices: goods came back to the shops; people with small incomes could not buy enough.
+Neither side of the table is all good or all bad.
+
+Step 5: The mixed middle. Today all these countries are mixed economies, but with different mixtures. In Ethiopia, for example, land still belongs to the state and the people and may not be sold. Nigeria too has private farms and shops beside state roads, schools and oil interests.
+
+Step 6: Lessons. Groups complete the sentence, "Nigeria can learn that ...". Look for: farmers produce when the price pays them; people must agree to a change, not be forced; public schools and clinics are an investment; reforms need help for the weak; one crop or mineral is a weak leg to stand on.
+
+Board summary:
+Questions for a comparison: ownership, prices, aim, success, failure.
+Tanzania: Ujamaa from 1967, state firms, village farming; wider schooling, weak output.
+Ethiopia: land of the state from 1975; end of landlords, low production.
+Kenya: private ownership with state shares; growth, wide inequality.
+Ghana: state factories and price control; shortages; reform from 1983.
+Change towards the market: Ghana 1983, Tanzania and Nigeria 1986, Ethiopia after 1991.
+Effects: fixed low prices bring shortages; free prices bring goods back but hurt people with small incomes.
+Today all are mixed economies with different mixtures.
+Lessons: fair prices for farmers, consent, education and health, protection of the weak, many products.
+[eval]1. What was Ujamaa, and in which declaration was it announced?
+2. State one success and one failure of the Tanzanian system.
+3. Why did low fixed food prices lead to shortages?
+4. What changed for rural land in Ethiopia in 1975?
+5. Name two benefits and one cost of Ghana's reforms from 1983.
+6. Why do we call Kenya and Nigeria mixed economies?
+Answers:
+1. African socialism based on working together like a family; the Arusha Declaration of 1967.
+2. Success: more schools and clinics, or national unity. Failure: weak farm output, losses of state firms, or scarcity of goods.
+3. Farmers earned too little and grew or sold less, while buyers wanted more.
+4. The state took it over; farmers received the use of plots and no longer paid landlords.
+5. Benefits: output rose, cocoa farmers were paid more, goods returned. Cost: fees and lost jobs hurt many families.
+6. Private persons own farms and firms and prices guide many decisions, but the state also owns, provides and regulates.
+[conc]Repeat the show of hands: state, market or both? Ask two students who changed their minds to say which country changed them. Point out that good economists ask first "What happened?" and only then "Whom do I like?"
+[assi]1. Copy the table of the five questions and fill one row for Nigeria. Use what you know from SS 1.
+2. A government fixes the price of a bag of millet far below what it costs to grow. Write down four consequences in the right order.
+3. "Moving farmers into new villages brings school and water nearer." Write two sentences for this policy and two against using force to carry it out.
+Answers:
+1. For example: private and state ownership; most prices free, some fixed; aim growth and welfare; success many small firms; failure dependence on oil.
+2. Farmers grow less millet; supply falls; shortage and queues; black market with a higher price or smuggling.
+3. For: services are cheaper to provide and children walk less. Against: people lose homes and good fields, and work without will is poor work.
+=== adapt s1-economics-2-01 1 10
+cov: Production
+top: Production
+sub: Total, average and marginal product; the production possibility curve and economic growth
+[obj]1. calculate average product and marginal product from total product.
+2. state the law of diminishing returns and find its beginning in a table.
+3. use diminishing returns to explain the shape of the production possibility curve.
+4. show economic growth and unemployment on the curve.
+[mat]Graph paper, ruler, chalkboard, a stool or small table, 20 sheets of waste paper for folding.
+[prev]Students know the factors of production, division of labour and the production possibility curve from SS 1. They can also calculate marginal utility.
+[intro]Hold a paper factory. One student sits at one small table and folds envelopes for thirty seconds. Then two work at the same table, then four, then six. The class counts the envelopes each time. After the second or third round output for each worker usually falls. "The workers did not become lazy. What did we forget to increase?" The table.
+[pres]Step 1: Fixed and variable factors. In the short run at least one factor cannot be increased: the oven of a bakery. It is fixed. Others can be changed quickly: the helpers. They are variable.
+Total product (TP): the whole output.
+Average product: AP = TP ÷ number of workers.
+Marginal product: MP = change in TP ÷ change in workers. Compare marginal utility: the same idea, now in production.
+
+Step 2: The bakery of Mr Tarfa has one oven. Output is in trays of bread a day. Give TP; the class finds AP and MP.
+1 worker: TP 4, AP 4, MP 4
+2 workers: TP 10, AP 5, MP 6
+3 workers: TP 18, AP 6, MP 8
+4 workers: TP 24, AP 6, MP 6
+5 workers: TP 28, AP 5.6, MP 4
+6 workers: TP 30, AP 5, MP 2
+7 workers: TP 30, AP 4.3, MP 0
+8 workers: TP 28, AP 3.5, MP −2
+
+Step 3: The law. When more and more units of a variable factor are added to a fixed factor, the marginal product may rise at first, but after a point it falls, other things being equal. Here it rises up to the third worker (sharing of tasks) and falls from the fourth (crowding at one oven). Figure 1 shows three facts: MP cuts AP at its highest point; TP is highest where MP is zero; TP falls when MP is negative.
+
+End of the first period.
+
+Step 4: From one firm to a country. A small island has 5 workers. They can grow yam or weave cloth, and in both diminishing returns are at work.
+Workers on yam 0, 1, 2, 3, 4, 5: yam 0, 9, 16, 21, 24, 25 tonnes
+Workers on cloth 0, 1, 2, 3, 4, 5: cloth 0, 10, 18, 24, 28, 30 bales
+All 5 on yam: 25 yam and no cloth. Move one to cloth: 24 yam and 10 cloth. Go on: 21 and 18; 16 and 24; 9 and 28; 0 and 30. Plot these points (Figure 2). This is the production possibility curve.
+
+Step 5: Why does it bend outwards? The first 10 bales cost 1 tonne of yam, the next 8 cost 3, the next 6 cost 5, then 4 bales cost 7, and the last 2 cost 9. The more cloth the island already has, the dearer in yam is one more bale. This is increasing opportunity cost, and diminishing returns are its reason.
+
+Step 6: Reading the curve. A point inside: workers or land are idle. A point outside cannot be reached today. Economic growth moves the whole curve outwards: more workers, better skills, new machines, new land. If only the looms improve, the curve moves outwards mainly on the cloth side. Ask: goods for today, or machines and schools that move the curve tomorrow?
+
+Board summary:
+AP = TP ÷ workers. MP = change in TP ÷ change in workers.
+Law of diminishing returns: when units of a variable factor are added to a fixed factor, the marginal product after a point falls, other things being equal.
+Bakery: MP 4, 6, 8, 6, 4, 2, 0, −2; it falls from the fourth worker.
+MP = 0: TP is at its highest. MP cuts AP at the highest AP.
+Production possibility curve: all the largest combinations of two goods that an economy can make with its resources.
+It bends outwards because opportunity cost increases: 10 bales cost 1 tonne, later 2 bales cost 9 tonnes.
+Inside: idle resources. Outside: not possible now. Growth: the curve moves outwards.
+[eval]1. TP for 1 to 5 workers is 6, 14, 24, 32, 35. Calculate AP and MP.
+2. With which worker does MP begin to fall in question 1?
+3. State the law of diminishing returns.
+4. On the island, what is the opportunity cost of moving from 18 to 24 bales of cloth?
+5. Many workers of a country are unemployed. Where is its point in the diagram?
+6. Name three things that move the production possibility curve outwards.
+Answers:
+1. AP: 6, 7, 8, 8, 7. MP: 6, 8, 10, 8, 3.
+2. With the fourth worker (from 10 to 8).
+3. When more units of a variable factor are added to a fixed factor, the marginal product may rise at first but after a point falls, other things being equal.
+4. 21 − 16 = 5 tonnes of yam.
+5. Inside the curve.
+6. Any three: more workers, better skills, new machines, better methods, new land or minerals.
+[conc]Go back to the paper factory. The class names the fixed factor, the variable factor and the round in which diminishing returns began. Then ask what a second table would do to the output.
+[assi]1. TP for 1 to 6 workers in a car wash is 5, 12, 21, 28, 33, 33 cars. Find AP and MP and say where diminishing returns begin.
+2. An economy can make these pairs of maize and shoes: (40, 0), (36, 10), (28, 20), (16, 30), (0, 40). Draw the curve and calculate what each further 10 units of shoes cost.
+3. Explain why a farmer who doubles the fertiliser on the same field seldom doubles the harvest.
+Answers:
+1. AP: 5, 6, 7, 7, 6.6, 5.5. MP: 5, 7, 9, 7, 5, 0. From the fourth worker.
+2. 4, 8, 12 and 16 units of maize.
+3. The land is fixed; each further bag of fertiliser adds less, and too much can even harm the crop.
+=== new 2 10
+cov: Savings
+top: Savings
+sub: Old and modern ways of saving; what decides how much a nation saves
+min: 80
+[obj]1. compare old and modern ways of saving by safety, reward and use for the economy.
+2. calculate simple growth of savings with interest and compare it with inflation.
+3. calculate the average and the marginal propensity to save.
+4. explain how savings become investment and why this link may fail.
+[mat]Ten small envelopes, paper money, calculators, chalkboard.
+[prev]Students know savings, income and consumption from SS 1. They have just studied national income, the budget and the first idea of the multiplier.
+[intro]Ten students form a savings group, called ajo, esusu or adashe in different parts of the country. Each puts one paper note into the pot in every round, and one member after another takes the full pot. Stop after three rounds. "Who is happiest now? Who is worried? What could go wrong before round ten?" Write the worries on the board.
+[pres]Step 1: Old ways. A box or hole at home; animals, grain or jewellery; a daily collector; the rotating group. In the game each of 10 members pays ₦5,000 a week and one takes ₦50,000. The first taker receives a loan without interest, the last only gets back her savings. The group works without papers and helps people who have no bank nearby. Its walls are trust and custom.
+
+Step 2: Modern ways. Savings and fixed deposit accounts, cooperative thrift societies, licensed savings apps, pension accounts, treasury bills and bonds, unit trusts. Compare in Figure 1. Test each way with four questions: Is it safe? Does it grow? How fast can I have it? Can others work with it? A goat in the yard may give kids but may also die; a note under the bed is quick to hand, but it earns nothing and may be stolen.
+
+Step 3: Does it grow? Mrs Gyang puts ₦100,000 into a fixed deposit at 12% a year and leaves the interest inside.
+After 1 year: 100,000 × 1.12 = ₦112,000
+After 2 years: 112,000 × 1.12 = ₦125,440
+After 3 years: 125,440 × 1.12 = ₦140,492.80
+But if prices rise by 15% a year, the reward is smaller than the loss of value: 12 − 15 = −3% (about). This is the real rate of interest. A nominal gain can be a real loss.
+
+End of the first period.
+
+Step 4: How much of the income? Let the income of a nation be Y, savings S (billion naira).
+Year 1: Y 200, C 170, S 30
+Year 2: Y 240, C 200, S 40
+Average propensity to save (APS) = S ÷ Y: 30 ÷ 200 = 0.15; 40 ÷ 240 = 0.17.
+Marginal propensity to save (MPS) = change in S ÷ change in Y = 10 ÷ 40 = 0.25.
+Of each extra naira 25 kobo are saved and 75 kobo spent, so the marginal propensity to consume (MPC) is 0.75. MPC + MPS = 1. The spent part becomes the income of others. That is the multiplier: 1 ÷ MPS = 1 ÷ 0.25 = 4.
+
+Step 5: From savings to investment. Banks, the capital market and pension funds collect small sums and lend them to firms, farmers and government. The link fails when money lies at home, when banks find no trustworthy borrowers, when savers fear for their money, or when high inflation makes goods better than money.
+
+Step 6: Raising savings. Pairs suggest one measure each for banks, government and families: branches and agents in villages, low charges, stable prices, safe deposits, jobs and incomes, lessons about money. Discuss: a family that hardly has food cannot save more because of a poster.
+
+Board summary:
+Old ways: box, animals, grain, daily collector, rotating group. Strength: near, simple. Weakness: theft, death, no growth, trust only.
+Modern ways: bank accounts, cooperatives, licensed apps, pensions, treasury bills, bonds. Strength: safer, interest, money can be lent.
+₦100,000 at 12%: 112,000; 125,440; 140,492.80.
+Real rate of interest = nominal rate − rate of inflation (about): 12 − 15 = −3%.
+APS = S ÷ Y. MPS = change in S ÷ change in Y = 10 ÷ 40 = 0.25. MPC + MPS = 1. Multiplier = 1 ÷ MPS = 4.
+Savings become investment through banks, capital market and pension funds.
+To raise savings: near and safe banks, stable prices, jobs, knowledge.
+[eval]1. State one strength and one weakness of the rotating savings group.
+2. ₦50,000 earns 10% a year and the interest stays in the account. How much is there after two years?
+3. The interest rate is 9% and inflation 14%. What is the real rate of interest?
+4. Income rises from ₦500 billion to ₦600 billion and savings from ₦80 billion to ₦100 billion. Calculate the APS in both years and the MPS.
+5. What is the MPC in question 4?
+6. Why does money kept under the bed not help investment?
+Answers:
+1. Strength: no papers, near home, helps to reach a large sum. Weakness: depends on trust, no interest, the last member waits long.
+2. 50,000 × 1.1 × 1.1 = ₦60,500.
+3. 9 − 14 = −5% (about).
+4. APS: 80 ÷ 500 = 0.16; 100 ÷ 600 = 0.17. MPS = 20 ÷ 100 = 0.2.
+5. 1 − 0.2 = 0.8.
+6. No bank or fund can lend it to a producer.
+[conc]Look again at the worries of the savings group. For each worry the class names either a rule for the group or a modern way that solves it. Let one student explain to an imaginary grandmother why both ways may be useful to her.
+[assi]1. Twelve members pay ₦4,000 a month into a rotating group. How large is the pot? How much has the sixth member paid in when she receives it in month 6, and what part of the pot is a loan?
+2. Income ₦90,000, savings ₦9,000; later income ₦110,000, savings ₦14,000. Calculate APS (both), MPS and MPC.
+3. Write a dialogue of eight lines between a trader who trusts only animals and a cooperative officer. Both must have a good argument.
+Answers:
+1. 12 × 4,000 = ₦48,000; paid in 6 × 4,000 = ₦24,000; the other half, ₦24,000, is a loan from the group.
+2. APS 0.1 and 0.127; MPS = 5,000 ÷ 20,000 = 0.25; MPC = 0.75.
+3. Answers differ; e.g. animals grow and can be sold, but may fall ill; deposits are safer, but prices rise.

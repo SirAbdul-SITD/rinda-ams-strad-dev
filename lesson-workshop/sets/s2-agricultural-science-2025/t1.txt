@@ -1,0 +1,488 @@
+=== adapt s1-agricultural-science-2-03 1 1
+cov: Rock Formation
+care: Stones are not thrown or broken with a hammer by students, because splinters hurt the eyes. Vinegar stays away from the eyes; hands are washed after the work.
+[prev]Students know that erosion carries soil away faster than new soil is formed, and that soil contains grains of broken rock.
+[intro]Write three names on the board: Zuma Rock, a cement bag, a kitchen grinding stone. "Which of these three was once at the bottom of a sea?" Students vote. The cement bag wins: its limestone is made mostly of shells. "By the end of the lesson you can tell the birth story of all three." Then every group gets a stone and describes colour, grains, layers and hardness for three minutes.
+[pres~]<<Step 3: Know your stone. Groups use questions.>>>Step 3: Know your stone. Groups take their notes and use questions.
+<<All three can be broken down again and begin a new circle.>>>All three can be broken down again and begin a new circle. The riddle: Zuma Rock is igneous, cement comes from limestone, and a grinding stone is often granite.
+<<Step 6: Quick quiz with a stone. Throw a soft ball of paper. Whoever catches it says one kind of rock, how it was formed and which soil it gives.>>>Step 6: Three farms. Groups advise and give the reason. A on sandstone: compost, crops that stand dry soil. B on shale: rice, or drains. C on basalt: rich soil for maize and vegetables, heavy to till when wet.
+[eval]1. Name the three groups of rocks and one example of each.
+2. A stone has large crystals of three colours without any order. Which rock may it be, and where did it cool?
+3. How is limestone formed?
+4. Which rock does each become under heat and pressure: (a) granite (b) limestone (c) shale?
+5. Which rock gives heavy clay, and which gives soil with much calcium?
+6. Name three ways in which farmers use rocks directly.
+7. Why can rock not give a plant enough nitrogen?
+Answers:
+1. For example igneous: granite; sedimentary: sandstone; metamorphic: gneiss.
+2. Granite; it cooled slowly deep in the ground.
+3. Shells and lime mud are laid down under water, pressed and glued together.
+4. (a) gneiss (b) marble (c) slate.
+5. Shale gives heavy clay; limestone gives much calcium.
+6. Ground limestone against acid soil, phosphate rock as a source of phosphorus, stones for terraces, wells and roads.
+7. Rock minerals contain hardly any nitrogen; it comes from air and rotted plants and animals.
+[conc]Each group names its stone with one reason and writes a label: name, kind of rock, place, date. The stones begin the class collection.
+[assi]1. Find three things made of rock or from rock near your home (wall, floor tile, cement, road). Name the kind of rock if you can.
+2. Draw the circle in which granite becomes sand, sandstone, quartzite and sand again. Write at each arrow what happens.
+3. A farmer sinks a well and finds first sandy soil, then sandstone. Write three facts about his soil and two pieces of advice.
+4. Explain to a younger student why a rock with a fossil fish in it cannot be granite.
+Answers:
+3. For example it is sandy, poor in nutrients and dries quickly; add compost and mulch, choose crops that stand dry soil.
+4. Granite forms from melted rock, in which no animal remains; fossils lie in sedimentary rock.
+=== adapt s1-agricultural-science-2-04 1 2
+cov: Soil Formation and Profile Description
+top: Soil Formation and Soil Profile
+sub: Weathering, five factors and the horizons of a profile
+care: Visit only a cutting or a pit no deeper than the knee; nobody stands under the wall or climbs in, because soil can fall. Fill the pit afterwards, keep vinegar away from the eyes and wash hands.
+[obj]1. define weathering and give examples of its three kinds.
+2. show by calculation why broken rock weathers faster.
+3. explain the five factors of soil formation.
+4. draw and describe a soil profile with its horizons.
+5. read from a profile what the land is good for.
+[mat]Two equal egg shells (one whole, one crushed), two clear cups, vinegar, a lump of clay and a knife for the teacher, a safe roadside cutting or shallow pit, spade for the teacher, tape, coloured chalk, soap.
+[prev]Students know the three groups of rocks and the soils they give.
+[intro]Show a groundnut cake or a layered cake drawn on the board. "The cook made this in an hour from the bottom up. The ground under our feet has layers too, but nobody cooked it, and it was made from the top down. Who were the cooks, and how long did they need?" For a few centimetres of soil it takes hundreds of years or more.
+[pres]Step 1: Weathering is the breaking down of rock at the place where it lies. Erosion is different: it carries the pieces away.
+Physical: rock breaks into pieces, the minerals stay the same. Heat by day and cool by night, water, wind with sand, roots in cracks.
+Chemical: the minerals change. Rain with carbon dioxide eats limestone (carbonation); iron joins with oxygen and turns red (oxidation); feldspar becomes clay when it reacts with water (hydrolysis).
+Biological: lichens, roots, termites, earthworms, acids from rotting leaves, people.
+
+Step 2: Small pieces weather faster. Draw Figure 1 on the board and cut the clay.
+A cube of 3 cm: 6 × 3 × 3 = 54 cm². Cut into 27 cubes of 1 cm: 27 × 6 × 1 × 1 = 162 cm². The volume is the same, the surface is three times as large.
+Test: pour the same amount of vinegar on a whole and on a crushed egg shell at the same moment. The crushed one fizzes much more strongly. Vinegar plays the part of acid rain water.
+
+Step 3: Five factors. Draw Figure 2 on the board.
+Parent material gives texture and nutrients. Climate: heat and rain speed up weathering and leaching; soils are deep in the wet south, often shallow in the dry north. Living things add humus and mix. Topography: thin on steep slopes, deep in valleys. Time: old soils have more layers.
+Cases: soil is 30 cm deep on the hill and 140 cm at its foot (topography). A lava field of yesterday has no soil yet (time).
+End of the first period.
+
+Step 4: Go and look. The teacher scrapes the wall of the cutting clean. Students note colour, roots, stones and firmness from the top down and measure each layer.
+A soil profile is a vertical cut through the soil from the surface to the parent rock. Each layer is a horizon. Draw Figure 3 on the board.
+O: fresh and rotting leaves; mostly missing on ploughed land.
+A: topsoil, dark with humus, most roots.
+E: pale, washed out; not in every soil.
+B: subsoil; clay and iron from above collect here, often red.
+C: broken, weathered rock. R: bedrock.
+Washing out of the upper layer is called eluviation, collecting in B illuviation.
+
+Step 5: Describe it as a soil scientist does: place, slope, plants; then for each horizon depth, colour, feel, roots, stones, water. Example: A 0 to 18 cm, dark brown, crumbly, many roots; B 18 to 75 cm, red, firm, few roots; C below 75 cm, broken rock.
+Read it. Thick dark A: fertile. Hard layer near the surface: roots and water stop. Grey with rusty spots: water stands for months. Deep loose soil: yam, cassava, cocoa.
+Sum: A horizon of 18 cm on one hectare: 0.18 × 10,000 = 1,800 m³. If rain takes 1.5 mm a year, it lasts 180 ÷ 1.5 = 120 years.
+
+Board summary:
+Weathering: breaking down of rock where it lies. Erosion carries the pieces away.
+Physical: minerals stay the same. Chemical: minerals change. Biological: by living things.
+Surface: 1 cube of 3 cm: 54 cm²; 27 cubes of 1 cm: 162 cm².
+Factors: parent material, climate, living things, topography, time.
+Soil profile: vertical cut from the surface to the parent rock. Horizon: one layer.
+O litter; A topsoil with humus; E washed out; B subsoil, clay and iron; C weathered rock; R bedrock.
+Eluviation: washing out. Illuviation: collecting in B.
+Describe: depth, colour, feel, roots, stones, water.
+Years of topsoil = depth ÷ loss in a year; 180 ÷ 1.5 = 120
+[eval]1. How does chemical weathering differ from physical weathering?
+2. Name the kind of weathering: (a) a root splits a rock (b) iron in a stone turns red (c) sand carried by wind polishes a cliff.
+3. A cube of rock has edges of 5 cm. Find its surface, and the surface of the 125 cubes of 1 cm that it gives.
+4. Which factor explains best that soil under old forest is dark?
+5. Name the horizons from the surface to the rock and say one thing about each.
+6. A profile is grey with rusty spots from 25 cm down. What does this tell, and what can be grown?
+7. Topsoil of 21 cm loses 3 mm a year. How long does it last?
+Answers:
+1. In chemical weathering the minerals change; in physical weathering only the size of the pieces.
+2. (a) biological, by a living root, with a physical effect (b) chemical (c) physical.
+3. 6 × 5 × 5 = 150 cm²; 125 × 6 = 750 cm².
+4. Living things.
+5. O litter, A dark topsoil, E pale, B subsoil with clay and iron, C weathered rock, R bedrock.
+6. Water stands there for months; rice, or drain the land.
+7. 210 ÷ 3 = 70 years.
+[conc]Return to the cooks: students name the five of them and say what each one put into the pot. Then the teacher describes a layer and the class calls its letter.
+[assi]1. Draw the profile you saw to scale (1 cm for 10 cm) and write depth, colour and feel beside each horizon.
+2. Look for three signs of weathering on old walls, graves or stones. Name the kind.
+3. A cube of 4 cm is cut into 64 cubes of 1 cm. How many times larger is the surface?
+4. Compare two soils: one on a steep slope in Obudu, one on a flat river plain. Write four differences you expect.
+Answers:
+3. 6 × 4 × 4 = 96 cm²; 64 × 6 = 384 cm²; 384 ÷ 96 = 4 times.
+=== adapt s1-agricultural-science-2-07 1 3
+cov: Types, Composition and Properties of Soil
+top: Composition, Types and Physical Properties of Soil
+sub: What soil is made of; sand, loam and clay; structure, drainage and the finger test
+care: Only you cut the bottles for the funnels, and sharp edges are covered with tape. Soil is not tasted; hands are washed with soap.
+[obj]1. state the components of soil and the work of each.
+2. define texture and compare sandy, loamy and clayey soil.
+3. find the type of a soil with the finger test.
+4. describe five types of structure and ways to improve it.
+5. calculate the air in a soil and the water it holds.
+[mat]Three bottles cut to funnels by the teacher, cloth, cups, a measuring jug, a tin of 200 cm³, dry sand, loam and crushed clay, water, a basin, soap.
+[prev]Students can draw a soil profile and explain how soil is formed.
+[intro]Give every pair a small handful of moist soil and one minute. "Make a ball. Make a sausage. Make a ring." Some fall apart at the ball, some manage the ring. "You have just done what a soil laboratory does with costly machines. What did your fingers find out?"
+[pres]Step 1: What is in it? Draw Figure 1 on the board: a good loam by volume.
+Mineral matter, about 45%: sand, silt and clay; holds the plant, gives nutrients.
+Organic matter, about 5%: remains of plants and animals; its dark fine rest is humus. It feeds plants slowly, holds water and glues grains into crumbs.
+Water and air, about 25% each, share the same pores.
+Living things: bacteria, fungi, earthworms, termites, roots.
+Measure the air: 200 cm³ of soil stirred into 200 cm³ of water give 356 cm³ and not 400. Air = 400 - 356 = 44 cm³; 44 ÷ 200 × 100 = 22%.
+
+Step 2: Texture is the share of sand, silt and clay. Sand 2 to 0.02 mm, silt 0.02 to 0.002 mm, clay below 0.002 mm; above 2 mm it is gravel.
+Types (typical shares of sand, silt, clay): sandy soil 80, 12, 8; loam 45, 35, 20; clay soil 25, 20, 55. Each adds up to 100.
+A farmer cannot change texture cheaply; he chooses the crop that suits it.
+
+Step 3: Finger test. Repeat it slowly with the table.
+No ball, or it breaks at a touch: sandy soil; feels rough.
+Ball, but the sausage breaks: loam; feels soft and a little rough.
+Sausage bends to a ring: clay; smooth and sticky, shines when rubbed.
+End of the first period.
+
+Step 4: Structure is the way in which grains are joined to clumps. Draw Figure 2 on the board.
+Single grain: loose sand. Crumb: small round clumps, best for crops, in topsoil with humus. Blocky: clumps with corners. Prismatic: tall columns in clay subsoil. Platy: flat plates in pressed soil that stop water and roots.
+Improve it with compost, mulch, cover crops, lime on clay. Work on wet soil, trampling and bare ground destroy it.
+
+Step 5: Drainage test. The same amount of three dry soils lies in the funnels. Pour 150 cm³ of water on each at the same moment and read the cups after ten minutes. Example: sand 110 cm³, loam 62 cm³, clay 20 cm³ have run through.
+Held: 150 - 110 = 40 cm³; 150 - 62 = 88 cm³; 150 - 20 = 130 cm³.
+Clay holds most but lets go of it slowly and has little air; loam gives crops both water and air.
+
+Step 6: Match soil and crop. Sandy: groundnut, cassava, melon. Loam: maize, vegetables, yam. Clay: lowland rice, sugar cane. Each group says which soil the school farm has and names one crop and one improvement. Wash hands.
+
+Board summary:
+Components of a loam: mineral matter 45%, organic matter 5%, water 25%, air 25%, living things.
+Air in % = (soil + water - mixture) ÷ soil × 100; 44 ÷ 200 × 100 = 22%
+Texture: share of sand, silt and clay.
+Finger test: no ball: sand. Ball only: loam. Ring: clay.
+Type; drainage; water held; tilling; nutrients:
+Sandy: fast; little; light; few
+Loam: good; medium; easy; many
+Clay: slow; much; heavy; many
+Structure: how grains are joined. Single grain, crumb (best), blocky, prismatic, platy.
+Improve: compost, mulch, cover crops, lime. Harm: wet work, trampling, bare soil.
+Water held = water poured - water drained
+[eval]1. Name five components of soil and their shares by volume in a good loam as far as you know them.
+2. Distinguish between texture and structure.
+3. A soil forms a ball, but the sausage breaks. Which type is it, and which two crops suit it?
+4. A soil has 52% sand and 30% silt. What is the share of clay?
+5. 250 cm³ of soil and 250 cm³ of water give 440 cm³. Calculate the air in percent.
+6. Of 180 cm³ of water 63 cm³ run through a soil. How much is held, and what percentage is this?
+7. Give two ways to improve the structure of a clay soil and one mistake that harms it.
+Answers:
+1. Mineral matter 45%, organic matter 5%, water 25%, air 25%, living things (a very small share).
+2. Texture: share of sand, silt and clay; structure: the way grains are joined to clumps.
+3. Loam; for example maize and yam.
+4. 100 - 52 - 30 = 18%.
+5. 500 - 440 = 60 cm³; 60 ÷ 250 × 100 = 24%.
+6. 180 - 63 = 117 cm³; 117 ÷ 180 × 100 = 65%.
+7. For example compost and lime; working it when wet.
+[conc]Students make the ring once more from their own soil and complete: "My fingers say it is ..., so I would plant ... and add ...".
+[assi]1. Do the finger test with soil from three places near your home. Make a table with place, result, type and plants that grow there.
+2. Three cups stand under sand, loam and clay after 250 cm³ were poured on each. They hold 40, 190 and 105 cm³. Which is which, and how much did each soil hold?
+3. Draw a bar of 10 cm for a soil with 60% sand, 25% silt and 15% clay. Which type is it?
+4. A neighbour ploughs his clay field one day after heavy rain. Write him three sentences.
+Answers:
+2. Clay 40, held 210 cm³; sand 190, held 60 cm³; loam 105, held 145 cm³.
+3. 6 cm, 2.5 cm and 1.5 cm; a sandy loam, light to till.
+=== adapt s1-agricultural-science-2-08 1 4
+cov: Types, Composition and Properties of Soil
+top: Soil Water and Soil Reaction
+sub: Forms of soil water, pH, causes of acidity and liming
+[obj]1. describe three forms of soil water and calculate available water.
+2. explain soil pH and test a soil sample.
+3. state causes and effects of soil acidity.
+4. calculate the lime for a plot and describe its safe use.
+[mat]A sponge and a bowl of water, indicator paper or water from boiled dried hibiscus (zobo) petals, two soil samples, clean rain water, cups, spoons, a little vinegar and wood ash, soap.
+[prev]Students know the components, types and structure of soil and acids and bases from Basic Science.
+[intro]Lift a sponge out of a bowl. First water streams out, then it drips, then nothing comes, yet the sponge is wet. Squeeze: more comes. Squeeze again: nothing, though it still feels damp. "Three kinds of water in one sponge. Which one does a maize root drink?"
+[pres]Step 1: Three forms of water. Draw Figure 1 on the board.
+Gravitational water fills the large pores after rain and runs down in a day or two; it drives out air.
+Capillary water stays in the small pores; crops use it. In narrow pores it can also climb, highest in clay, lowest in sand, so crops on loam and clay draw on water from below in the dry season.
+Hygroscopic water is a thin film that grains hold so tightly that roots cannot take it.
+
+Step 2: Two marks. Field capacity: water left when the gravitational water has drained. Wilting point: water content at which plants wilt and do not recover. Between them lies the available water.
+Loam: 27% - 12% = 15%. Sand: 10% - 4% = 6%.
+In a root zone of 50 cm = 500 mm: loam 0.15 × 500 = 75 mm; sand 0.06 × 500 = 30 mm. A crop that uses 5 mm a day lives 15 days on the loam and 6 days on the sand.
+End of the first period.
+
+Step 3: Soil reaction is the acidity or alkalinity of the soil, measured on the pH scale from 0 to 14: below 7 acid, 7 neutral, above 7 alkaline. One step means ten times: pH 4 is 10 × 10 = 100 times as acid as pH 6. Draw Figure 2 on the board. Most crops like 5.5 to 7.
+Test: shake two spoons of soil with five spoons of clean rain water, let it settle, dip in the paper and compare the colours. With zobo water: vinegar keeps it bright red, ash water turns it purple to greenish. Nobody drinks from the cups.
+
+Step 4: Causes and effects. Rain washes calcium and magnesium down; harvests carry them away; ammonium fertilizers and rotting matter give acid; rocks such as granite hold little calcium. In very acid soil aluminium poisons roots, phosphorus is locked up, and nodule bacteria work badly. Alkaline soil is found in dry areas where water evaporates and salts stay.
+
+Step 5: Liming is adding material with calcium or magnesium that neutralises acid: ground limestone, dolomite, slaked lime, wood ash in gardens. Rules: test first; spread evenly on a calm day; mix into the top 15 to 20 cm; two to four weeks or more before planting; never together with ammonium fertilizer, or nitrogen escapes; too much locks up iron and zinc. Slaked lime and quicklime burn eyes and skin: only a trained adult with gloves, goggles and mask uses them.
+
+Step 6: How much? Advice: 2.5 tonnes of ground limestone a hectare. Plot: 30 m by 12 m = 360 m².
+2,500 ÷ 10,000 = 0.25 kg for 1 m²; 0.25 × 360 = 90 kg.
+Price: 90 kg at ₦120 (example) = ₦10,800. Ask what the farmer gains if the fertilizer of ₦60,000 can work again.
+
+Board summary:
+Soil water:
+1. Gravitational: large pores, drains away
+2. Capillary: small pores, used by crops
+3. Hygroscopic: thin film, not available
+Available water = field capacity - wilting point; 27 - 12 = 15%
+In the root zone: 0.15 × 500 mm = 75 mm
+pH: below 7 acid, 7 neutral, above 7 alkaline. One step = 10 times.
+Most crops: pH 5.5 to 7.
+Causes of acidity: leaching, harvests, ammonium fertilizer, rotting matter, parent rock.
+Effects: aluminium harms roots, phosphorus locked up, weak nodules.
+Liming: limestone, dolomite, slaked lime, ash; mix in 2 to 4 weeks before planting.
+Lime = amount for 1 m² × area; 0.25 × 360 = 90 kg
+[eval]1. Which form of soil water do crops use, and why not the other two?
+2. Field capacity is 24%, wilting point 10%. How much water is available, and how many mm are this in a root zone of 40 cm?
+3. How many times as acid as pH 7 is a soil of pH 4?
+4. State three causes of soil acidity in the wet south.
+5. Why does cowpea grow badly on very acid soil?
+6. Give three rules for liming.
+7. A plot of 45 m by 20 m gets lime at 2 tonnes a hectare. How many kg are needed?
+Answers:
+1. Capillary water; gravitational water drains away, hygroscopic water is held too tightly.
+2. 24 - 10 = 14%; 0.14 × 400 = 56 mm.
+3. 10 × 10 × 10 = 1,000 times.
+4. Leaching by heavy rain, removal by harvests, ammonium fertilizer, rotting matter (any three).
+5. The nodule bacteria work badly, phosphorus is locked up and aluminium harms the roots.
+6. Any three: test first, spread evenly, mix in, weeks before planting, not with ammonium fertilizer, not too much.
+7. 900 m²; 0.2 × 900 = 180 kg.
+[conc]Squeeze the sponge again; at each stage the class calls the form of water. Then every student writes one sentence that joins water and pH: "Rain makes soil acid because ...".
+[assi]1. Weigh or judge by hand: put equal amounts of sand and clay soil under the same cup of water and describe after one hour which feels wetter and why.
+2. A loam holds 16% of available water. The roots go 60 cm deep, and the crop uses 6 mm a day. For how many days does the water last?
+3. A plot of 16 m by 15 m needs 1.5 tonnes of limestone a hectare. Calculate the kg.
+4. A farmer throws lime and ammonium sulphate on his field on the same day. Explain what happens and give the right order.
+Answers:
+2. 0.16 × 600 = 96 mm; 96 ÷ 6 = 16 days.
+3. 240 m²; 0.15 × 240 = 36 kg.
+4. Nitrogen escapes as ammonia gas; lime first, some weeks later the fertilizer.
+=== adapt s2-agricultural-science-1-01 1 5
+cov: Plant Nutrients and Nutrient Cycling
+[prev]Students know the composition of soil, soil water and pH from the last weeks.
+=== new 1 7
+cov: Fertilizer Technology
+top: Fertilizer Technology
+sub: Making, reading, choosing, placing and storing fertilizers
+care: Fertilizer is handled by you or a trained adult with gloves; students see only closed or empty bags and use sand for practice. Keep it from food, feed, fire and children; never put it into drink bottles. Wash hands.
+[obj]1. define fertilizer and group the kinds.
+2. explain in simple steps how nitrogen, phosphorus and potassium fertilizers are made.
+3. choose fertilizers for a recommendation by calculation.
+4. describe six methods of application with time and place.
+5. state rules for safe storage and use.
+[mat]Empty clean fertilizer bags with print, small closed clear bags with urea, superphosphate and compost, sand, a line, maize stalks or sticks as plants, bottle caps as measures, soap.
+[prev]Students know the nutrients, the signs of hunger and the nitrogen cycle.
+[intro]Hide the names and hold up two closed bags: white shiny grains and dark crumbs. "One was in a factory last month, the other in a cow last month. A plant takes up the same nitrate from both. Then why do farmers argue about them?" Collect: price, weight, speed, humus.
+[pres]Step 1: Meaning and kinds. A fertilizer is a material that is added to soil or leaves to supply nutrients.
+Organic: compost, dung, bone meal; few nutrients for each kg, slow, but it builds humus.
+Inorganic (mineral): factory-made; much nutrient, quick.
+Straight: one main nutrient, for example urea (46% N), single superphosphate (18% P₂O₅), muriate of potash (60% K₂O). Compound: two or more, for example NPK 20-10-10.
+Forms: granules, powder, liquid; slow-release grains have a coat. Biofertilizer: living bacteria for legume seed.
+
+Step 2: How are they made? Nitrogen comes from the air: with hydrogen from natural gas it is made into ammonia, and this with carbon dioxide into urea. Nigeria has gas and urea factories. Phosphate rock is ground and treated with acid so that water can dissolve it. Potash is mined as salt. A blending plant mixes them to the grade that a soil test asks for.
+
+Step 3: Read and choose. The three numbers are percent of N, P₂O₅ and K₂O. One bag of 50 kg of NPK 20-10-10 holds 10 kg, 5 kg and 5 kg.
+Advice for one hectare of sorghum: 64 kg N, 20 kg P₂O₅, 20 kg K₂O.
+Phosphate and potash: 20 ÷ 5 = 4 bags of NPK. They bring 4 × 10 = 40 kg of N.
+Still needed: 64 - 40 = 24 kg of N. Urea: 24 ÷ 0.46 = about 52 kg.
+End of the first period.
+
+Step 4: Methods. Draw Figure 1 on the board. Practise outside with sand.
+Broadcasting: thrown evenly, then worked in; for rice, pasture.
+Band placement: a line about 5 cm beside and below the seed row.
+Side dressing: a small amount beside each plant, about 10 cm from the stem, covered; for maize.
+Ring: a circle under the edge of the crown; for trees.
+Foliar spray: thin solution on leaves, for trace elements.
+Fertigation: dissolved in drip water.
+Time: phosphate and potash at planting; nitrogen in two parts, because rain washes it down. Never on dry soil without water, before a storm or on wet leaves.
+How much for a plant? 4 bags = 200 kg on 40,000 plants: 200,000 g ÷ 40,000 = 5 g. A bottle cap holds this much; test it on a scale.
+
+Step 5: Buy and store. Example prices: urea ₦34,500 a bag with 23 kg of N: 34,500 ÷ 23 = ₦1,500 for 1 kg of N. A bag of dung is cheap but has 1% N: 1,500 kg of dung for 15 kg. So they are partners: dung for humus, mineral for speed.
+Check seal, date and weight; wet, hard or re-sewn bags are refused. Store dry on boards, away from walls, food, feed, seed, fuel and fire, locked. Use the oldest first. Empty bags never carry food.
+
+Step 6: Too much of a good thing. Burnt seedlings, acid soil, nitrate in wells, green ponds, lost money. Four rights: right kind, amount, time, place.
+
+Board summary:
+Fertilizer: material that supplies nutrients to plants.
+Organic: slow, humus. Inorganic: quick, much nutrient.
+Straight: urea 46% N, single superphosphate 18% P₂O₅, muriate of potash 60% K₂O. Compound: NPK.
+Urea is made from air and natural gas; phosphate from rock and acid; potash is mined.
+Methods: broadcasting, band, side dressing, ring, foliar spray, fertigation.
+Bags of NPK = need ÷ kg in one bag; 20 ÷ 5 = 4
+Urea = missing N ÷ 0.46; 24 ÷ 0.46 = about 52 kg
+Store dry, on boards, locked, far from food and fire.
+Four rights: kind, amount, time, place.
+[eval]1. Distinguish between a straight and a compound fertilizer with one example each.
+2. From which raw materials is urea made?
+3. How many kg of N, P₂O₅ and K₂O are in 150 kg of NPK 20-10-10?
+4. A field needs 69 kg of N, all from urea. How many kg and how many bags of 50 kg are this?
+5. Which method suits (a) maize four weeks old (b) an orange tree (c) lack of zinc?
+6. Why is nitrogen given in two parts?
+7. State four rules for storing fertilizer.
+Answers:
+1. Straight: one main nutrient, for example urea; compound: two or more, for example NPK 20-10-10.
+2. Nitrogen of the air and natural gas.
+3. 30 kg N, 15 kg P₂O₅, 15 kg K₂O.
+4. 69 ÷ 0.46 = 150 kg = 3 bags.
+5. (a) side dressing (b) ring (c) foliar spray.
+6. Rain washes nitrogen down; the crop needs it over a longer time.
+7. Any four: dry, on boards, away from walls, food, feed and fire, locked, oldest first.
+[conc]Two students play the bags of the beginning and praise themselves for 30 seconds each. The class signs a contract between them: what each one does for the soil.
+[assi]1. Copy the print of two fertilizer bags (seen in a shop or a photo) and explain each number.
+2. A hectare of maize needs 90 kg N, 30 kg P₂O₅ and 30 kg K₂O. Use NPK 20-10-10 first, then urea. How many bags of NPK and how many kg of urea are needed?
+3. Urea costs ₦36,800 a bag. What does 1 kg of nitrogen cost?
+4. Draw the four rights as four boxes with one mistake and its result in each.
+Answers:
+2. 30 ÷ 5 = 6 bags, with 60 kg of N; 30 kg of N are missing: 30 ÷ 0.46 = about 65 kg of urea.
+3. 36,800 ÷ 23 = ₦1,600.
+=== adapt s2-agricultural-science-1-06 1 8
+cov: Farm Survey and Planning
+[obj~]<<4. set out a right angle with a rope of 12 m.>>>4. set out a right angle with a rope of 12 m.
+5. explain what a satellite receiver (GPS) can and cannot do.
+[pres~]<<Today satellite receivers (GPS), also in phones, find positions quickly, but small phones may err by several metres.>>>Satellite receivers (GPS) come in Step 6.
+<<Step 6: Each group sets out a rectangle of 8 m by 6 m and checks both diagonals: √(8² + 6²) = √100 = 10 m. Collect and count all pegs. Wash hands.>>>Step 6: Each group sets out a rectangle of 8 m by 6 m and checks both diagonals: √(8² + 6²) = √100 = 10 m. Collect and count all pegs. Wash hands.
+Then compare with GPS. A person walks round the field, and the receiver draws it. Good: quick, large farms. Weak: a phone may err by about 5 m. On a side of 500 m this is 1%, on a side of 20 m it is 25%. So small plots are taped.
+<<Check a rectangle: both diagonals are equal.>>>GPS: finds a place by satellites; quick for large farms, too rough for small plots.
+Check a rectangle: both diagonals are equal.
+=== adapt s2-agricultural-science-1-07 1 9
+cov: Farm Survey and Planning
+top: Farm Plan, Area and Layout
+sub: Offsets, field book, scale plan, area and the layout of a farm
+[obj~]<<4. calculate the area of a field with curved sides.>>>4. calculate the area of a field with curved sides.
+5. place farm buildings on a plan and give the reasons.
+[pres~]<<Ask what happens if we take offsets only at 0, 40 and 80 m: the area becomes less exact.
+
+Step 6: Outside in groups, if time allows, or in the next practical: a base line of 40 m along the edge of the school lawn, an offset every 10 m, one field book for each group. Compare the areas. Closed shoes, points of poles down.>>>
+Step 6: From plan to layout. Farm planning decides what stands where before money is spent. Draw Figure 3 on the board and ask for the reason of each place.
+House and store: high and dry, near the road. Animal house: where the main wind blows the smell away from the house, at least 30 m from the well. Manure heap: beside the animals, lower than the well. Vegetables: near the water. Large crops: on the wide flat land; trees on the steep edge.
+Every daily walk counts: 60 m less between shed and well, 10 ways a day: 60 × 10 × 365 = 219,000 m = 219 km a year.
+<<Total: 2,280 m² = 0.228 ha>>>Total: 2,280 m² = 0.228 ha
+Layout: house high and dry near the road; animals downwind, 30 m from the well; vegetables near water; trees on steep land; short ways.
+[eval~]<<6. Where should a surveyor take more offsets, and why?>>>6. Where should a surveyor take more offsets, and why?
+7. Give the reason: (a) animal house downwind of the home (b) vegetables near the water (c) manure heap lower than the well.
+<<6. Where the edge bends strongly, because straight joins would miss the curve.>>>6. Where the edge bends strongly, because straight joins would miss the curve.
+7. (a) smell and flies stay away from the home (b) short way for watering (c) dirty water cannot run into the well.
+[assi~]<<4. List five mistakes that can happen in surveying and how to avoid them.>>>4. Draw the layout of a farm of 100 m by 60 m at 1 : 1,000 with house, store, well, goat house, vegetables, maize and trees. Write one reason beside each.
+=== adapt s1-agricultural-science-2-01 1 10
+cov: Factors Affecting Crop Production
+top: Factors Affecting Crop Production
+sub: Climate, land, soil and living things as helpers and limits of the harvest
+[obj]1. name four groups of factors that affect crop production.
+2. read a rainfall chart and find the growing season.
+3. explain the effects of temperature, light, wind and humidity.
+4. calculate the slope of a field and choose its use.
+5. explain what a limiting factor is.
+[mat]Squared paper, ruler, a book as a slope, two tins of bean seedlings, one grown in light and one in a dark box for a week, a barrel or pot drawn with staves of different length.
+[prev]Students know soil formation, texture, pH and plant nutrients and can measure a field.
+[intro]Draw a barrel whose wooden staves have different lengths. "I pour in water. Up to where can it rise?" Only to the shortest stave. "The water is the harvest. Each stave is something a crop needs. Which staves has our barrel, and which one is shortest on farms near us?" The staves get their names during the lesson.
+[pres]Step 1: Four groups. Climatic: rain, temperature, light, wind, humidity. Soil (edaphic): depth, texture, water, air, pH, nutrients. Topographic: height and slope. Biotic: living things. The farmer's skill joins them.
+
+Step 2: Rain. Amount, spread over the season and reliability count. Water is needed most at flowering. Too little: wilting, empty grains. Too much: leaching, erosion, rot.
+Draw Figure 1 on the board. The numbers are examples. A month with 60 mm or more is wet enough for crops. South: March to November, 9 months, two crops of maize. North: May to September, 5 months, one fast crop.
+Total in the north: 5 + 20 + 70 + 130 + 190 + 250 + 140 + 25 = 830 mm. Share of August: 250 ÷ 830 × 100 = about 30%.
+
+Step 3: Temperature. Each crop has a lowest, a best and a highest temperature. Maize likes 21 to 30 °C; wheat and Irish potato like it cool. The air is about 6 °C cooler for every 1,000 m of height.
+Maize hardly grows below 10 °C, so we count the degrees above 10. A day with 31 °C and 21 °C: mean 26, degree days 26 - 10 = 16. A variety that needs 1,600: 1,600 ÷ 16 = 100 days. On a plateau with a mean of 20 °C: 1,600 ÷ 10 = 160 days.
+End of the first period.
+
+Step 4: Light, wind, humidity. Show both tins: without light seedlings are long, thin and pale. Strength of light: maize and cotton want full sun, young cocoa shade. Length of day: many sorghum, rice and soya varieties flower when days become short; wheat when they are long; tomato does not mind.
+Wind carries pollen and dries grain, but lays down stems and blows away soil. Draw Figure 2 on the board. A windbreak protects 10 to 15 times its height. Trees of 10 m protect up to 150 m; a field 450 m long needs 450 ÷ 150 = 3 lines.
+Humid air helps fungi such as black pod; dry harmattan air dries grain but wilts seedlings.
+
+Step 5: Land and life. Slope in % = rise ÷ level distance × 100. A field rises 7 m over 140 m: 7 ÷ 140 × 100 = 5%: ridges across the slope. Another rises 21 m over 140 m: 15%: terraces, grass or trees.
+Helpful living things: bees, earthworms, nodule bacteria, enemies of pests. Harmful: pests, diseases, weeds, nematodes.
+
+Step 6: The shortest stave. The limiting factor is the one in shortest supply; it sets the harvest. Groups name it: rice on sand; melon without bees; maize under mango trees; beans at pH 4.5. (Water, pollination, light, acid soil.) More fertilizer helps in none of these cases.
+
+Board summary:
+Factors: climatic, soil (edaphic), topographic, biotic.
+Rain: amount, spread, reliability; most needed at flowering.
+Growing season: months with enough rain. South about 9, north about 5 (example).
+Degree days = mean temperature - 10 (maize); 1,600 ÷ 16 = 100 days
+Light: strength and length of day. Short-day: many sorghum and rice varieties. Long-day: wheat.
+Wind: pollen, drying; lodging, erosion. Windbreak protects 10 to 15 times its height.
+Humidity: high: fungi; low: wilting.
+Slope in % = rise ÷ level distance × 100; 7 ÷ 140 × 100 = 5%
+Biotic: bees, earthworms; pests, diseases, weeds.
+Limiting factor: the factor in shortest supply sets the harvest.
+[eval]1. Name the four groups of factors with two examples each.
+2. Two places get 900 mm of rain a year. Why can their harvests differ?
+3. A day has 33 °C and 23 °C as highest and lowest temperature. Calculate the degree days for maize.
+4. A variety needs 1,530 degree days. How long does it take at 18 a day?
+5. State one good and one bad effect each of wind and of high humidity.
+6. A field rises 12 m over a level distance of 80 m. Calculate the slope and suggest a use.
+7. What is a limiting factor? Explain with the barrel.
+Answers:
+1. Climatic: rain, light; soil: pH, texture; topographic: height, slope; biotic: pests, bees.
+2. The spread over the months and the reliability differ.
+3. (33 + 23) ÷ 2 = 28; 28 - 10 = 18.
+4. 1,530 ÷ 18 = 85 days.
+5. Wind: carries pollen; lays down stems. Humidity: less loss of water; more fungi.
+6. 12 ÷ 80 × 100 = 15%: terraces, grass or trees.
+7. The factor in shortest supply; water in a barrel rises only to the shortest stave.
+[conc]Each student writes the name of the shortest stave of one farm he or she knows and the first thing that would make it longer. Five are read out.
+[assi]1. Ask an older farmer in which month the rains began and ended ten years ago and now. Write the change and what he does about it.
+2. Draw a bar chart: April 55, May 95, June 140, July 180, August 210, September 160, October 60 mm. Find the total, the share of August and the number of wet months (60 mm or more).
+3. A windbreak of 9 m protects 12 times its height. How many lines does a field of 324 m need?
+4. Choose one crop of your area and write its best rain, soil, light and temperature and its two worst enemies.
+Answers:
+2. Total 900 mm; August 210 ÷ 900 × 100 = about 23%; 6 wet months.
+3. 9 × 12 = 108 m; 324 ÷ 108 = 3 lines.
+=== new 1 11
+cov: Nursery Establishment
+top: Nursery Establishment
+sub: Site, beds and boxes, sowing, care, hardening and planting out
+care: Soil is heated or treated only by you; no pesticide in student hands. Closed shoes, tools at a distance, eyes open for ants, scorpions and snakes under boards; empty bags are collected and never burnt. Wash hands.
+[obj]1. explain what a nursery is and why it is used.
+2. choose a site and draw a plan of a small nursery.
+3. prepare a bed, a box and a bag and sow in them.
+4. describe daily care, hardening and planting out.
+5. calculate seeds, bed area and cost of seedlings.
+[mat]Pepper or tomato seeds, a wooden box with holes, nursery bags, topsoil, old compost, sharp sand, sieve, ruler, watering can with a fine rose, dry grass, sticks, labels, soap.
+[prev]Students know soil types and the factors that affect crops and can set out a rectangle.
+[intro]Show one pepper seed on a sheet of paper; blow gently, and it is gone. "One such seed on a field meets sun, ants, rain and a goat. What are its chances? And what if it spent its first six weeks in a safe room with water and food?"
+[pres]Step 1: Meaning. A nursery is a place where young plants are raised with special care until they are strong enough for the field. Reasons: tiny or costly seeds are protected; only strong seedlings are chosen; the field is used by another crop meanwhile; work and water are saved. Nursery crops: tomato, pepper, onion, cabbage, rice, cocoa, oil palm, citrus. Maize, bean and carrot are sown at once in the field, because they suffer when moved.
+
+Step 2: Site and plan. Draw Figure 1 on the board. Near clean water; gentle slope, not flooded; fertile loam without nematodes and stubborn weeds; morning sun, shelter from wind; near road and house; fence against goats and hens. Bed 1 m wide, so that the hand reaches the middle from both paths; length as needed; paths 50 cm.
+
+Step 3: Beds and containers. Raised beds, 15 to 20 cm high, in the wet season; sunken beds in the dry season. Boxes with holes for tiny seeds; bags for tree crops. A mixture: 3 parts topsoil, 2 parts old compost, 1 part sharp sand. For 600 bags of 2 litres: 1,200 litres, that is 1,200 ÷ 6 = 200 litres for one part: 600, 400 and 200 litres.
+End of the first period.
+
+Step 4: Work outside in groups.
+1. Dig, remove roots and stones, mix in compost, rake fine and level.
+2. Open rows 10 cm apart, as deep as two or three times the seed is thick.
+3. Sow thinly, cover with fine soil, press gently.
+4. Mulch with dry grass, water with the fine rose.
+5. Label: crop, variety, date, group.
+6. Set up a low shade of palm leaves.
+Wash hands.
+
+Step 5: Care. Water morning and evening, moist but not swampy. Take the mulch off as soon as the first shoots show, or they grow long and pale. Thin to 3 to 5 cm. Weed by hand. Damping-off is a fungus that makes young stems rot at the soil: less water, more air, new soil. Prick out crowded seedlings into bags.
+Hardening: during the last 7 to 10 days give less water and take the shade away step by step.
+Planting out: after 4 to 6 weeks for vegetables, with 4 to 6 leaves, in the evening or on a cloudy day; water before lifting; keep the ball of soil; plant as deep as before; water; shade for some days.
+
+Step 6: Count. Pepper for 0.3 hectare, 60 cm by 50 cm: 3,000 ÷ 0.3 = 10,000 plants. With 20% extra for losses: 12,000 seedlings. If 80% of seeds grow: 12,000 ÷ 0.8 = 15,000 seeds.
+500 seeds stand on 1 m²: 15,000 ÷ 500 = 30 m², or 3 beds of 1 m by 10 m.
+Cost of ₦180,000 (example): 180,000 ÷ 12,000 = ₦15 a seedling. Sale at ₦25: 2,000 spare seedlings bring ₦50,000.
+
+Board summary:
+Nursery: place where young plants are raised with special care before they go to the field.
+Site: water, loam, gentle slope, shelter, road, fence.
+Raised bed: wet season. Sunken bed: dry season. Boxes, bags. Bed 1 m wide.
+Mixture: 3 topsoil : 2 compost : 1 sand.
+Steps: fine bed, thin rows, cover, mulch, water, label, shade.
+Care: water, uncover, thin, weed, prick out.
+Damping-off: stems rot at the soil; less water, more air.
+Hardening: less water and shade for 7 to 10 days.
+Seeds = seedlings ÷ share that grows; 12,000 ÷ 0.8 = 15,000
+Bed area = seeds ÷ seeds on 1 m²; 15,000 ÷ 500 = 30 m²
+[eval]1. Define nursery and give three reasons for it.
+2. State five points of a good nursery site.
+3. Why is a nursery bed only about 1 m wide?
+4. When is the mulch taken off, and why then?
+5. What is hardening, and what happens without it?
+6. A farmer needs 7,200 seedlings; 90% of the seeds grow. How many seeds does she sow, and how much bed at 400 seeds on 1 m²?
+7. Which part of 900 litres of the mixture 3 : 2 : 1 is compost?
+Answers:
+1. A place where young plants are raised with special care; protects tiny seeds, allows choice of strong seedlings, saves field time (or water, labour).
+2. Any five: near water, loam, gentle slope, not flooded, shelter, morning sun, near road, fence.
+3. The hand can reach the middle from both sides without stepping on the bed.
+4. When the first shoots show; otherwise seedlings grow long, thin and pale.
+5. Slowly less water and shade in the last 7 to 10 days; without it seedlings wilt or die in the field.
+6. 7,200 ÷ 0.9 = 8,000 seeds; 8,000 ÷ 400 = 20 m².
+7. 900 ÷ 6 × 2 = 300 litres.
+[conc]Put the pepper seed on the paper again. Students tell its life in the nursery in seven short stations, each with one danger that the gardener keeps away.
+[assi]1. Raise twenty seedlings in a box, tin or old basin. Keep a diary for four weeks: date, water, height, what you saw.
+2. Tomato for 0.12 hectare is planted at 60 cm by 50 cm. Find the plants, the seedlings with 25% extra, and the seeds if 80% grow.
+3. Make a table with five mistakes in a nursery, the sign on the seedlings and the remedy.
+4. Plan a nursery of 12 m by 6 m on squared paper with beds, paths, water, compost and gate.
+Answers:
+2. 1,200 ÷ 0.3 = 4,000 plants; 4,000 × 1.25 = 5,000 seedlings; 5,000 ÷ 0.8 = 6,250 seeds.

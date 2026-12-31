@@ -1,0 +1,672 @@
+=== new 2 1
+cov: Agricultural Agencies
+top: International Bodies that Support Agriculture
+sub: FAO, WHO, UNICEF and others: food, health and children
+[obj]1. explain why countries work together in agriculture.
+2. state the main task of FAO, WHO and UNICEF and what each does for farming and food.
+3. describe two other bodies, IFAD and WFP.
+4. show how one farm problem needs several bodies.
+5. calculate the vegetables that a school garden must give.
+[mat]A globe or a map of the world drawn on the board, three sheets with the names FAO, WHO and UNICEF, maize cobs, some of them mouldy in a closed clear bag, chalk.
+[prev]Students can tell a government body, an NGO and an international body apart.
+[intro]Ask, "Does a locust carry a passport?" Swarms, cattle diseases and mouldy grain cross borders without asking. "Can one country alone stop them?" Students name other things that no country can manage alone: rivers, markets, weather warnings.
+[pres]Step 1: Why together? Pests, animal diseases, rivers and trade pass over borders. Research is costly, and one country can use what another has learnt. The United Nations (UN), founded in 1945, has special bodies for this. Governments are the members and pay for them. They give advice, training and emergency help. They do not rule the country; the government must invite them and do its own part.
+
+Step 2: Three to know.
+FAO, the Food and Agriculture Organization, founded 1945, seat in Rome. Aim: enough good food for everyone. It collects figures on harvests and prices, warns of locusts and hunger, trains extension officers, helps against animal and plant diseases and gives seed after floods.
+WHO, the World Health Organization, founded 1948, seat in Geneva. Aim: health for all. For farming it sets limits for poisons in food, groups pesticides by danger, and works against diseases that pass from animals to people, such as rabies and bird flu.
+UNICEF, the United Nations Children's Fund, founded 1946, seat in New York. Aim: the rights and well-being of children. It supports clean water, treatment of badly nourished children, advice on feeding babies, and school gardens and hygiene.
+Together FAO and WHO write the world food code, the Codex Alimentarius. Exported food is judged by it.
+
+Step 3: Two more. IFAD, the International Fund for Agricultural Development, lends money for small farmers in poor areas. WFP, the World Food Programme, brings food in war and disaster and buys part of it from farmers nearby.
+End of the first period.
+
+Step 4: One cob, three bodies. Hold up the closed bag with the mouldy cob; it stays closed. Mould on maize and groundnut can make aflatoxin, a poison that harms the liver and may slow the growth of children. Draw Figure 1 on the board. FAO works on the farm: quick drying, clean stores. WHO works on health: what limit is safe? UNICEF works with families: what do children eat instead? In Nigeria the ministries, NAFDAC and extension officers carry this to the village.
+Ask, "What happens if only one of them works?"
+
+Step 5: A school garden in numbers. A school wants to give 480 children 50 g of leafy vegetables each on 3 days a week.
+A week: 480 × 50 × 3 = 72,000 g = 72 kg.
+A bed of 1 m² gives about 1.5 kg of amaranth every four weeks. In four weeks 4 × 72 = 288 kg are needed.
+Area: 288 ÷ 1.5 = 192 m², for example 16 beds of 12 m². Discuss: land, water in the dry season, who works in the holidays.
+
+Step 6: Three desks. Three students are FAO, WHO and UNICEF. Others bring cases: swarms of locusts; children who are too thin; a pesticide that made people ill; a flood that washed the seed away; dirty water at a school. The class says who is asked first and who helps.
+
+Board summary:
+International bodies are formed by governments of many countries. They advise, train and help in emergencies.
+FAO (1945, Rome): food and agriculture; figures, warnings, training, seed, disease control.
+WHO (1948, Geneva): health; safe food, limits for poisons, diseases from animals.
+UNICEF (1946, New York): children; nutrition, clean water, school gardens.
+IFAD: loans for small farmers.
+WFP: food in war and disaster.
+Codex Alimentarius: world food code of FAO and WHO.
+Example: mouldy maize. FAO: drying and storage. WHO: safe limit. UNICEF: food for children.
+Garden area = vegetables needed ÷ yield of 1 m²
+288 kg ÷ 1.5 kg = 192 m²
+[eval]1. Give two reasons why countries work together in agriculture.
+2. Write the full names of FAO, WHO and UNICEF.
+3. State three things that FAO does for agriculture.
+4. Why is WHO interested in pesticides and in sick animals?
+5. How does UNICEF support good nutrition? Give two ways.
+6. What is the Codex Alimentarius?
+7. A school of 300 pupils wants 40 g of vegetables for each pupil on 5 days a week. How many kg are needed in a week?
+Answers:
+1. For example pests and diseases cross borders; research is costly and can be shared; trade needs common rules.
+2. Food and Agriculture Organization; World Health Organization; United Nations Children's Fund.
+3. Any three: collects figures, warns of locusts and hunger, trains officers, helps against diseases, gives seed after disasters.
+4. Pesticides can poison people, and some diseases pass from animals to people.
+5. Any two: treatment of badly nourished children, advice on feeding babies, school gardens, clean water.
+6. The world food code written by FAO and WHO.
+7. 300 × 40 × 5 = 60,000 g = 60 kg.
+[conc]Point to Rome, Geneva and New York on the map. At each point the class calls the body and its aim in three words: food for all, health for all, every child.
+[assi]1. World Food Day is on 16 October. Plan a programme of 30 minutes for your school with one speech, one exhibition and one action.
+2. Make a table of five international bodies: name, aim, one example of help to farmers.
+3. A garden of 90 m² gives 1.2 kg of vegetables from each m² every four weeks. How many children can get 200 g each in every four weeks?
+4. "Help from outside can make people lazy." Write two sentences for and two against, and one rule for good help.
+Answers:
+3. 90 × 1.2 = 108 kg = 108,000 g; 108,000 ÷ 200 = 540 children.
+=== adapt s1-agricultural-science-2-09 2 2
+cov: Simple Farm Tools
+sub: Tools for nursery, orchard and field work: names, right use and safety
+care: Knives, saws and pickaxes stay with you or are used under your eye; closed shoes, covered blades and three metres of distance are a must. Barrows and pans are never overloaded, and backs stay straight.
+[obj]1. name ten farm tools beyond hoe and cutlass and state the use of each.
+2. choose the right tool for a given job.
+3. use four hand tools with a good and safe body position.
+4. compare two ways of carrying a load by calculation.
+[mat]Real tools of the school or community: hand trowel, hand fork, secateurs, budding knife, mattock, shovel, spade, garden line, tape, wheelbarrow, head pan, watering can; a heap of soil or compost, seedlings, gloves, water and soap.
+[pres]Step 1: Tools by work. Draw Figure 1 on the board and show the real tools.
+Nursery: hand trowel for lifting seedlings with soil; hand fork for loosening small beds; dibber for making holes for seedlings; garden line, two pegs and a string, for straight rows; sieve for fine seed-bed soil; watering can with a fine rose.
+Orchard: secateurs for cutting twigs up to the thickness of a finger; pruning saw for thicker branches; budding knife with one end for the cut and one for lifting the bark.
+Field: mattock and pickaxe for hard ground and roots; shovel for moving loose soil or sand; spade for digging; rake for levelling a bed; soil auger for taking soil samples from the depth.
+Measuring and moving: tape, spring balance, wheelbarrow, head pan.
+Do not confuse shovel and spade. The shovel has a hollow blade with raised edges for loose material; the spade has a flat, strong blade for cutting into the ground.
+
+Step 2: Right tool, right job. Call a job, students hold up or name the tool: move sand; plant a pepper seedling; cut a mango branch as thick as an arm; take soil from 60 cm depth; bud an orange; mark a row. A wrong tool breaks, wastes time and hurts people. Never use a file without a handle or a spanner as a hammer.
+
+Step 3: Safety with edges. Cutting tools are carried closed or with the blade down and covered. Pass the handle first. Cut away from the body and keep the other hand behind the blade. Only one person works with a pickaxe or mattock at a time, with nobody within three metres in front or behind. Closed shoes are worn. The knife and the saw stay with the teacher or a student who is told to use them under the teacher's eye.
+End of the first period.
+
+Step 4: Work at four stations. Show each movement first, then groups change every five minutes.
+Spade: blade upright, foot on the shoulder of the blade, lift little at a time, turn with the feet and not with the back.
+Garden line: two pegs, tight string, holes with the dibber at equal distance measured with the tape.
+Trowel: lift a seedling with its ball of soil and set it as deep as before.
+Barrow: load over the wheel, bend the knees, straight back, push, do not run.
+At the end tools are brushed clean, counted and hung up. All wash their hands.
+
+Step 5: Which way of carrying? A bed needs 1.2 m³ of compost. A barrow holds 0.06 m³, a head pan 0.02 m³. One trip takes 4 minutes with both.
+Barrow: 1.2 ÷ 0.06 = 20 trips; 20 × 4 = 80 minutes.
+Head pan: 1.2 ÷ 0.02 = 60 trips; 60 × 4 = 240 minutes.
+The barrow saves 240 - 80 = 160 minutes and spares the neck. On a narrow path between heaps the pan still wins. So the place decides as well.
+
+Board summary:
+Hand trowel: lifts seedlings. Hand fork: loosens small beds. Dibber: makes planting holes. Garden line: straight rows.
+Secateurs: cut twigs. Pruning saw: thicker branches. Budding knife: budding.
+Mattock, pickaxe: hard ground, roots. Shovel: moves loose soil. Spade: digs. Rake: levels. Soil auger: takes soil samples.
+Tape, spring balance: measure. Wheelbarrow, head pan: carry.
+Safety: blade down and covered, handle first, cut away from the body, closed shoes, 3 m distance from a pickaxe, straight back when lifting.
+Trips = volume to move ÷ volume of one load
+Barrow: 1.2 ÷ 0.06 = 20 trips. Head pan: 1.2 ÷ 0.02 = 60 trips.
+[eval]1. Name the tool for (a) lifting seedlings (b) cutting a twig (c) taking a soil sample (d) making straight rows.
+2. What is the difference between a spade and a shovel?
+3. How is a wheelbarrow loaded and lifted safely?
+4. What is a dibber used for?
+5. Give three safety rules for cutting tools.
+6. A barrow holds 0.05 m³. How many trips are needed for 0.9 m³ of soil, and how long do they take at 5 minutes each?
+Answers:
+1. (a) hand trowel (b) secateurs (c) soil auger (d) garden line.
+2. A spade has a flat strong blade for digging; a shovel has a hollow blade with raised edges for moving loose material.
+3. Load over the wheel, bend the knees, keep the back straight, push without running.
+4. For making holes for seedlings.
+5. Any three: blade down or covered, handle first, cut away from the body, keep distance, closed shoes.
+6. 0.9 ÷ 0.05 = 18 trips; 18 × 5 = 90 minutes.
+[conc]Tool parade: each group puts its tools on the table, names each tool, its work and one mistake that is often made with it. The tool keeper counts.
+[assi]1. Draw four tools of the lesson and write name, use and one safety rule for each.
+2. Name the tools you need, in the right order, to turn a grass patch into a bed with 40 pepper seedlings.
+3. A pan holds 0.02 m³ and a barrow 0.06 m³. How many trips does each need for 0.6 m³ of manure?
+4. Ask a blacksmith or tool seller which hoe is used in your area for ridges and which for weeding, and draw both.
+Answers:
+2. For example cutlass, spade or hoe, rake, garden line and tape, dibber, trowel, watering can.
+3. Pan: 0.6 ÷ 0.02 = 30 trips. Barrow: 0.6 ÷ 0.06 = 10 trips.
+=== new 2 3
+cov: Maintenance of Farm Tools
+top: Maintenance of Farm Tools
+sub: Finding faults, cleaning, sharpening, repair and the tool store
+care: Only you use the file, with gloves and goggles, the tool held fast in a vice; students clean, tighten, oil and store. Oily cloths go into a closed metal tin, because they can catch fire. All wash their hands.
+[obj]1. state five reasons for maintaining farm tools.
+2. find the faults of a tool and name the remedy.
+3. carry out cleaning, tightening, oiling and storing in the right order.
+4. draw a plan of a tool store.
+5. calculate what careful use saves in time and money.
+[mat]Dirty hoes, trowels and cutlasses of the school, a rusty tool, a flat file, vice, gloves and goggles for the teacher, scraper of wood, stiff brush, old cloth, a little oil, sandpaper, a wedge of hard wood, tool book, soap.
+[prev]Students can name farm tools and use them safely.
+[intro]Put two hoes on the table, one bright, one with rust, mud and a loose handle. "Both were bought on the same day. Which one would you like to use for three hours in the sun? What happened to the other in the night?" Write the answers under the word "neglect".
+[pres]Step 1: Why? Maintenance is regular care that keeps a tool fit for work. A cared-for tool lasts longer, works faster, tires the worker less, does cleaner work and causes fewer accidents. A loose blade that flies off can blind a person.
+
+Step 2: The tool doctor. Groups examine three tools and write a "medical card": fault, cause, remedy. Compare with this list.
+Rust: tool was put away wet; rub with sandpaper, dry, oil.
+Blunt or notched edge: use on stones; sharpen.
+Loose head: wood has dried and shrunk, or the wedge is lost; drive in a new wedge.
+Cracked handle: too much force or damp store; replace it. A cracked handle is never tied with string and used again.
+Blocked rose of a watering can: dirty water; clear the holes, strain the water.
+Barrow that squeaks: dry axle; grease; check bolts and tyre.
+
+Step 3: Five steps. Draw Figure 1 on the board. Work begins.
+1. Clean: scrape off soil with wood, brush, wash, dry at once.
+2. Sharpen: the teacher fixes the tool in a vice, wears gloves and goggles and pushes the file away from the body along the old bevel, always in one direction. Students watch from two metres.
+3. Tighten: handle, wedge, screws, rivets.
+4. Protect: a thin film of oil on metal keeps water and air away; linseed oil on wood; paint on barrows.
+5. Store: hang up dry, count, write in the book.
+Students do steps 1, 3, 4 and 5. Oily cloths go into a closed tin. All wash their hands.
+End of the first period.
+
+Step 4: The tool store. Draw Figure 2 on the board. The store is dry, with a roof that does not leak, a raised floor, light and a lock. Heavy long tools hang on hooks along the wall, with the edge turned to the wall; small ones hang on a board on which their outline is painted, so that a gap shows at once what is missing. Fuel, fertilizer and pesticides stand in another locked place, never beside tools and food. Groups draw a plan for the school.
+
+Step 5: When? After each use: clean, dry, count. Each week: check handles and edges. Before the rains: sharpen and repair everything. Before a long holiday: oil and lock up.
+
+Step 6: Does it pay? With a blunt hoe a worker weeds 10 m² in 10 minutes, with a sharp one 16 m². Plot: 480 m².
+Blunt: 480 ÷ 10 × 10 = 480 minutes. Sharp: 480 ÷ 16 × 10 = 300 minutes. Sharpening costs 10 minutes. Saved: 480 - 300 - 10 = 170 minutes.
+Money: a set of tools for ₦48,000 lasts 8 years with care, 3 years without: 48,000 ÷ 8 = ₦6,000 a year; 48,000 ÷ 3 = ₦16,000 a year. Care saves ₦10,000 a year.
+
+Board summary:
+Maintenance: regular care that keeps a tool fit for work.
+Reasons: longer life, faster work, less effort, better work, fewer accidents.
+Faults and remedies: rust: sandpaper and oil. Blunt: sharpen. Loose head: new wedge. Cracked handle: replace. Dry axle: grease.
+Steps:
+1. Clean and dry
+2. Sharpen (teacher or trained person)
+3. Tighten
+4. Oil metal and wood
+5. Store dry, count, write down
+Store: dry, locked, tools hung up, outlines on the board, no chemicals beside tools.
+Time: after use, each week, before the rains, before a holiday.
+Cost for a year = price ÷ years of life
+₦48,000 ÷ 8 = ₦6,000; ₦48,000 ÷ 3 = ₦16,000
+[eval]1. State four reasons for maintaining tools.
+2. Give the five steps of maintenance in the right order.
+3. Why does oil protect a hoe from rust?
+4. Name the remedy: (a) loose hoe head (b) cracked handle (c) squeaking barrow.
+5. Why are outlines painted on a tool board?
+6. A blunt cutlass clears 20 m² in 15 minutes, a sharp one 30 m². How long does each need for 600 m²?
+7. A spade costs ₦9,000. With care it lasts 6 years, without care 2 years. Compare the cost for one year.
+Answers:
+1. Any four: longer life, faster work, less effort, better work, fewer accidents.
+2. Clean and dry, sharpen, tighten, oil, store.
+3. It keeps water and air away from the iron.
+4. (a) new wedge (b) new handle (c) grease on the axle.
+5. A gap shows at once which tool is missing, and each tool has its place.
+6. Blunt: 600 ÷ 20 × 15 = 450 minutes; sharp: 600 ÷ 30 × 15 = 300 minutes.
+7. With care: 9,000 ÷ 6 = ₦1,500; without care: 9,000 ÷ 2 = ₦4,500 a year.
+[conc]Show the two hoes again, the second now clean and firm. Each student completes: "Before I go home, my tool must be ...". The five words are dry, clean, sharp, tight, counted.
+[assi]1. Examine three tools at home. Write a medical card for each: fault, cause, remedy.
+2. Design a page of a tool book with eight columns and fill in two lines.
+3. A set of tools costs ₦60,000. With care it lasts 10 years, without care 4 years. Compare the cost for one year.
+4. Write a notice of six rules for the door of the school tool store.
+Answers:
+2. For example name, number, date bought, given to, date out, date returned, condition, repair.
+3. With care: 60,000 ÷ 10 = ₦6,000 a year. Without care: 60,000 ÷ 4 = ₦15,000 a year.
+=== new 2 4
+cov: Cropping Systems
+top: Cropping Systems: Fallow and Rotation
+sub: Shifting cultivation, bush fallow, monocropping, continuous cropping and crop rotation
+[obj]1. define cropping system, fallow, monocropping and crop rotation.
+2. compare shifting cultivation, bush fallow and continuous cropping.
+3. plan a rotation for four plots and give a reason for each place.
+4. calculate the land use factor of a fallow system.
+5. draw up a simple nitrogen balance for a rotation.
+[mat]Sixteen cards (four each for sorghum, groundnut, cotton and mucuna), a grid of 4 by 4 squares in chalk on the floor, stones as nitrogen, chalk.
+[prev]Students know bush fallowing and crop rotation from JSS 2 in simple form and that legumes have root nodules.
+[intro]Write a sum of money on the board: "Balance ₦0. Withdrawal every year: ₦40,000. Payment in: nothing." Ask how long a bank would play along. "Many fields are such an account. A cropping system is the plan that keeps it from going empty."
+[pres]Step 1: Meaning. A cropping system is the way a farmer arranges crops and rest on the land, in time and in space. Today: arrangement in time.
+
+Step 2: From long rest to no rest.
+Shifting cultivation: clear, crop two or three years, leave for good and move on. It needs very much land.
+Bush fallow (land rotation): the home stays, plots take turns; wild plants cover the resting plot. Fallow is land that is left without a crop to regain fertility.
+Continuous cropping: a crop on the same land every year without fallow.
+Monocropping: the same crop on the same land year after year, for example maize after maize. Pests and diseases of that crop collect, and the same nutrients are taken from the same depth.
+Do not mix this up with sole cropping, one crop at a time on a field.
+
+Step 3: The land use factor R tells how hard land is used.
+R = years with crops ÷ (years with crops + years of fallow) × 100.
+Grandfather: 3 years of crops, 12 of fallow: 3 ÷ 15 × 100 = 20%.
+Father: 3 and 6: 3 ÷ 9 × 100 = 33.3%.
+Today: 3 and 1: 3 ÷ 4 × 100 = 75%.
+Ask what must replace the lost rest. Above about 66% we speak of permanent farming: manure, fertilizer and rotation become necessary.
+End of the first period.
+
+Step 4: Rotation. Crop rotation is the growing of different crops on the same land one after the other in a planned order. Draw Figure 1 on the board. Groups lay the cards on the floor grid. Example for the savanna:
+Sorghum needs much nitrogen and follows the green manure.
+Groundnut, a legume, follows the cereal and feeds itself with nitrogen.
+Cotton has a deep taproot and uses what lies deeper.
+Mucuna, a legume cover crop, smothers weeds and is slashed as green manure.
+Rules: no two crops of one family in a row; deep roots after shallow ones; the hungriest crop after the legume or manure; one soil-covering crop in each round.
+
+Step 5: The account. Use stones: 1 stone is 5 kg of nitrogen on one hectare (rough examples).
+Sorghum takes 40 kg, groundnut leaves 20 kg, cotton takes 35 kg, mucuna leaves 60 kg.
+Balance: 20 + 60 - 40 - 35 = +5 kg in four years.
+Sorghum every year: 4 × 40 = 160 kg taken, nothing paid in.
+The rotation holds nitrogen level, but phosphorus and potassium must still be returned as manure, ash or fertilizer.
+
+Step 6: Good and weak sides. Good: fertility, fewer pests, diseases and weeds, less erosion, several products, work spread. Weak: needs land, skill and seed of several crops; a cover crop brings no cash in its year. Ask how to win over a farmer who cannot give up one harvest in four: grow cowpea there instead of mucuna.
+
+Board summary:
+Cropping system: arrangement of crops and rest on the land in time and space.
+Fallow: land left without a crop to regain fertility.
+Shifting cultivation: the farmer moves on. Bush fallow: plots take turns.
+Continuous cropping: a crop every year. Monocropping: the same crop every year.
+R = years with crops ÷ (crops + fallow) × 100; 3 ÷ 9 × 100 = 33.3%
+Crop rotation: different crops on the same land in a planned order.
+Order: sorghum, groundnut, cotton, mucuna.
+Rules: families change; deep after shallow roots; hungry crop after legume; one cover crop.
+Good: fertile soil, fewer pests and weeds, less risk. Weak: needs skill and land.
+[eval]1. Define fallow and crop rotation.
+2. Distinguish between monocropping and continuous cropping.
+3. State two effects of a fallow that is too short.
+4. Land is cropped for 2 years and rests for 6. Calculate R.
+5. Why does sorghum follow mucuna in the rotation?
+6. Give a reason against this order: tomato, pepper, garden egg.
+7. A crop takes 45 kg of nitrogen a year; the cowpea before it left 25 kg. Manure brings 15 kg. What is the balance?
+Answers:
+1. Fallow: land left without a crop to regain fertility. Rotation: different crops on the same land one after the other in a planned order.
+2. Monocropping: the same crop every year. Continuous cropping: some crop every year without fallow; the crops may change.
+3. The soil does not recover, yields fall, weeds increase (any two).
+4. 2 ÷ 8 × 100 = 25%.
+5. Sorghum needs much nitrogen, and mucuna leaves nitrogen.
+6. All three belong to one family and share pests and diseases.
+7. 25 + 15 - 45 = -5 kg.
+[conc]The class walks along one column of the floor grid, four steps for four years, and says at each step what the crop takes and what it leaves.
+[assi]1. Ask a farmer which crops stood on one field in the last four years. Is it a rotation? Give your judgement.
+2. Plan a rotation of three years with maize, cassava and cowpea on three plots. Draw the table and give two reasons for the order.
+3. Calculate R for (a) 4 years of crops and 4 of fallow (b) 2 years of crops and 10 of fallow. Which land is used harder?
+4. Explain in four sentences why fallows have become shorter in many places.
+Answers:
+2. For example maize, cassava, cowpea: the cowpea leaves nitrogen for the maize; cassava with deeper roots follows the shallow maize; all belong to different families.
+3. (a) 4 ÷ 8 × 100 = 50% (b) 2 ÷ 12 × 100 = 16.7%. The land in (a).
+=== new 2 5
+cov: Cropping Systems
+top: Cropping Systems: Crops Growing Together
+sub: Sole, mixed, row, strip and relay cropping and the land equivalent ratio
+[obj]1. distinguish sole cropping, mixed cropping, intercropping, strip cropping and relay cropping.
+2. choose good partners for a crop and give reasons.
+3. state three advantages and three disadvantages of growing crops together.
+4. calculate the land equivalent ratio of a mixture.
+5. draw a row plan to scale.
+[mat]Bottle tops or seeds of two kinds, squared paper, ruler, garden line, chalk.
+[prev]Students can explain fallow, monocropping and rotation.
+[intro]Play "good neighbours". Call two crops: maize and melon, tomato and pepper, cassava and groundnut, yam under a tall cassava. Students stand up for "good" and stay seated for "bad". Do not correct; the pairs come back in Step 3.
+[pres]Step 1: Words. Sole cropping: one crop on the field at a time. Multiple cropping: two or more crops on the same land in one year. If they grow at the same time or overlap, we meet these forms. Draw Figure 1 on the board.
+Mixed cropping: crops without a fixed pattern, as on many compound farms.
+Row intercropping: crops in separate rows, for example one row of maize, one of cowpea.
+Strip cropping: strips several rows wide, wide enough to work alone, narrow enough to help each other; on slopes across the slope.
+Relay cropping: the second crop is sown into the first one before its harvest, for example cowpea into ripening maize.
+In double cropping the second crop starts only after the first is harvested.
+
+Step 2: Lay it out. Groups lay bottle tops on squared paper: maize rows 1 m apart, one row of cowpea in the middle, 50 cm from each. A field 10 m wide has 10 rows of each.
+
+Step 3: Good neighbours. Take the pairs of the beginning again.
+A tall crop with a short one that bears some shade: maize and melon.
+Deep roots with shallow roots: cassava and groundnut.
+A legume with a cereal: cowpea and sorghum.
+An early crop with a late one: maize (3 to 4 months) in young cassava (12 months).
+Bad: two of one family (tomato and pepper) and two that want the same light at the same time.
+End of the first period.
+
+Step 4: For and against. Good: insurance if one crop fails; better use of light, water and soil; ground covered early, so fewer weeds and less erosion; pests spread more slowly; food at different times. Weak: planting, weeding and harvest by machine are difficult; fertilizer and spray that suit one crop may harm the other; each crop alone yields less; crops may compete.
+
+Step 5: Does it pay? The land equivalent ratio (LER) compares the mixture with sole crops. For each crop: yield in the mixture ÷ yield as sole crop. Add the results.
+One hectare gives as sole crop 20 tonnes of cassava or 1.5 tonnes of groundnut. Together on one hectare: 16 tonnes of cassava and 0.6 tonne of groundnut.
+Cassava: 16 ÷ 20 = 0.8. Groundnut: 0.6 ÷ 1.5 = 0.4. LER = 0.8 + 0.4 = 1.2.
+To harvest the same from sole crops the farmer would need 1.2 hectares. Above 1 the mixture saves land; below 1 it wastes land.
+A second field: millet 0.5 and sesame 0.4: LER 0.9. What went wrong? Perhaps too many plants of both.
+
+Step 6: Advise. A family farm by hand with 1 hectare; a company with tractors and 200 hectares; a steep field in Obudu. (Intercropping; sole crops in rotation; strips across the slope.)
+
+Board summary:
+Sole cropping: one crop on the field at a time.
+Mixed cropping: crops together without a pattern.
+Row intercropping: crops in separate rows.
+Strip cropping: strips several rows wide.
+Relay cropping: second crop sown before the first is harvested.
+Double cropping: second crop after the harvest of the first.
+Good partners: tall and short, deep and shallow roots, legume and cereal, early and late.
+Advantages: insurance, better use of light and soil, fewer weeds, less erosion, food at different times.
+Disadvantages: machines, spraying and feeding are difficult; competition.
+LER = yield in mixture ÷ yield as sole crop, added for all crops
+16 ÷ 20 + 0.6 ÷ 1.5 = 0.8 + 0.4 = 1.2
+Above 1: the mixture saves land.
+[eval]1. Distinguish between mixed cropping and row intercropping.
+2. What is relay cropping? Give an example.
+3. Why are maize and cowpea good partners? Give two reasons.
+4. State two advantages and two disadvantages of growing crops together.
+5. Sole crops give 2.0 tonnes of sorghum and 1.0 tonne of cowpea. Mixed they give 1.6 tonnes and 0.5 tonne. Calculate the LER.
+6. What does an LER of 0.85 tell the farmer?
+Answers:
+1. Mixed cropping has no fixed pattern; in row intercropping each crop has its own rows.
+2. The second crop is sown before the first is harvested, for example cowpea into ripening maize.
+3. Any two: cereal and legume, tall and short, different depth of roots, different time of harvest.
+4. Advantages: insurance, fewer weeds, less erosion, better use of light; disadvantages: machines difficult, spraying and feeding difficult, competition (two of each).
+5. 1.6 ÷ 2.0 = 0.8; 0.5 ÷ 1.0 = 0.5; LER = 1.3.
+6. The mixture wastes land: the sole crops would give more; he should change partners, spacing or time.
+[conc]Play "good neighbours" again with four new pairs. Whoever stands up must give the reason in one word: light, roots, nitrogen, time or family.
+[assi]1. Draw from above, on squared paper, a field of 4 m by 4 m with maize rows 1 m apart and melon between them.
+2. Sole yam gives 12 tonnes, sole maize 2.5 tonnes a hectare. Mixed they give 9 tonnes and 1 tonne. Calculate the LER and say what it means.
+3. Look at a compound farm. List the plants from the tallest to the lowest and say what each one gives.
+4. A neighbour wants to buy a planter for his mixed fields. Write three sentences of advice.
+Answers:
+2. 9 ÷ 12 = 0.75; 1 ÷ 2.5 = 0.4; LER = 1.15. The mixture saves 15% of land.
+=== adapt s2-agricultural-science-2-01 2 6
+cov: Cropping Systems
+top: Agroforestry: Trees on the Farm
+sub: Systems with trees, crops and animals; planning an alley farm
+[obj~]<<4. calculate the land equivalent ratio of a mixture.>>>4. use the land equivalent ratio to judge an alley farm.
+[prev~]<<Students know taungya from JSS 2, nutrient accounts and forest management.>>>Students know taungya from JSS 2, forms of intercropping and the land equivalent ratio.
+[intro]Draw a farm with one big tree in the middle of the maize. "The son wants to cut it. The mother says no. Who is right?" Collect what the tree takes and what it gives in two columns. The columns grow during the lesson.
+[pres~]<<Hedges stand 4 m apart. Before planting and two or three times in the season they are cut at about 50 cm. The cuttings cover the soil and rot; with 3% N, 2,000 kg of dry cuttings bring 3 ÷ 100 × 2,000 = 60 kg N a hectare.>>>Hedges stand 4 m apart. Before planting and two or three times in the season they are cut at about 50 cm. The cuttings cover the soil and rot; with 3% nitrogen, 1,500 kg of dry cuttings bring 3 ÷ 100 × 1,500 = 45 kg of nitrogen a hectare.
+<<If cutting is late, the hedge shades the maize: then the first neighbour is right.>>>If cutting is late, the hedge shades the maize: then the son is right.
+<<Step 4: Does the mixture pay? The land equivalent ratio (LER) tells how much land in pure stands would give the same harvest.
+Pure: maize 3.0 tonnes, cowpea 1.2 tonnes a hectare. Mixed on one hectare: maize 2.4 tonnes and cowpea 0.6 tonnes.
+Maize: 2.4 ÷ 3.0 = 0.8. Cowpea: 0.6 ÷ 1.2 = 0.5.
+LER = 0.8 + 0.5 = 1.3. The same harvest would need 1.3 hectares in pure stands, so the mixture saves 30%. Above 1: a gain; below 1: a loss.>>>Step 4: Does it pay? Use the land equivalent ratio of last week. One hectare gives as sole crop 2.5 tonnes of maize, and as pure hedge 8 tonnes of dry leaves for fodder. As an alley farm it gives 2.2 tonnes of maize and 3 tonnes of leaves.
+Maize: 2.2 ÷ 2.5 = 0.88. Leaves: 3 ÷ 8 = 0.375.
+LER = 0.88 + 0.375 = 1.255, about 1.26. The farmer harvests a little less maize, yet he would need 1.26 hectares to get both products from sole crops.
+<<a field of 16 m width with hedges every 4 m, and count: 16 ÷ 4 = 4 alleys and 5 hedges.>>>a field of 24 m width with hedges every 4 m, and count: 24 ÷ 4 = 6 alleys and 7 hedges.
+<<Land equivalent ratio (LER) = mixed yield ÷ pure yield, added for all crops
+2.4 ÷ 3.0 + 0.6 ÷ 1.2 = 0.8 + 0.5 = 1.3
+Above 1: the mixture gains.>>>Nitrogen from cuttings: 3 ÷ 100 × 1,500 kg = 45 kg
+LER: 2.2 ÷ 2.5 + 3 ÷ 8 = 0.88 + 0.375 = about 1.26
+Above 1: the alley farm saves land.
+[eval]1. Define agroforestry.
+2. Give one example each of trees with crops, trees with animals, and trees with both.
+3. Why is gao (Faidherbia albida) a good tree on a millet field?
+4. How do the hedges of an alley farm help the maize? Give two ways.
+5. Dry cuttings of 1,200 kg hold 3% nitrogen. How many kg of nitrogen are this?
+6. A field is 32 m wide and has a hedge every 4 m, also at both edges. How many alleys and how many hedges has it?
+7. State three problems of agroforestry.
+Answers:
+1. Growing trees or shrubs with crops, animals or both on the same land so that they help each other.
+2. For example cocoa under shade trees; sheep under oil palms; compound farm with fruit trees, vegetables and goats.
+3. It drops its leaves in the rainy season: it feeds the soil and gives no shade when the crop grows.
+4. Any two: cuttings feed the soil, cuttings cover the soil, deep roots bring nutrients up, hedges stop erosion.
+5. 3 ÷ 100 × 1,200 = 36 kg.
+6. 32 ÷ 4 = 8 alleys and 9 hedges.
+7. Any three: competition for light and water, labour, waiting time, machines, birds, land rights.
+[conc]Read the two columns of the beginning aloud. Mother and son now agree on three rules: which tree, how far from the crop, and when it is cut.
+[assi]1. List the trees that stand on farms and in compounds of your area and what each gives.
+2. Draw a home garden with four layers and label the plants.
+3. Sole maize gives 3 tonnes, a pure hedge 6 tonnes of leaves. An alley farm gives 2.4 tonnes of maize and 2.1 tonnes of leaves. Find the LER.
+4. A tenant wants to plant mango trees. Which agreement should he make with the owner first?
+Answers:
+3. 2.4 ÷ 3 = 0.8; 2.1 ÷ 6 = 0.35; LER = 1.15.
+=== new 2 7
+cov: Soil Conservation
+top: Soil Erosion
+sub: Kinds, causes, effects and measuring the loss of topsoil
+care: Groups work only on gentle ground of the school and never go near the edge of a gully, whose walls can fall. Hands are washed after work with soil.
+[obj]1. define soil erosion and name its two agents.
+2. describe splash, sheet, rill and gully erosion.
+3. explain four causes and four effects of erosion.
+4. measure soil loss with pins and calculate the mass lost from a field.
+[mat]A tray or carton with loose dry soil, a sheet of white paper, a bottle with small holes in the lid, water, ten straight sticks or long nails, ruler, hammer, chalk, soap.
+[prev]Students know that crops, trees and fallow plants cover and hold the soil.
+[intro]Lay the white paper beside the tray of bare soil and let water drops fall on the soil from one metre. Hold up the paper with its brown dots. "One small drop did this. How many drops fall on a field in one storm? And where do these grains go when the field slopes?"
+[pres]Step 1: Meaning. Soil erosion is the wearing away and carrying off of soil, mostly topsoil, by moving water or wind. Slow erosion under natural plant cover is normal; new soil forms in its place. When people leave land bare, erosion becomes many times faster.
+
+Step 2: Four forms by water. Draw Figure 1 on the board. They often follow each other.
+Splash: raindrops hit bare soil and throw grains up, as on our paper.
+Sheet: a thin, even layer is washed off the whole surface. It is hard to see and therefore dangerous. Signs: pale spots, bare roots, stones on top.
+Rill: water collects in many small channels that a hoe can still close.
+Gully: rills join to a deep channel that no plough can cross. Large gullies in Anambra, Imo and other states have swallowed farms, roads and houses.
+Wind erosion: dry loose sand and dust are blown away, above all in the far north in the dry season.
+
+Step 3: Causes. Bare soil: burning, overgrazing, felling of trees. Slope: the steeper and longer, the faster the water. Rain: heavy storms after the dry season on empty fields. Soil: loose sand moves easily. Work of people: ridges up and down the slope, footpaths and cattle tracks, road drains that end in a field.
+End of the first period.
+
+Step 4: Effects. The A layer with humus goes first, so yields fall and more fertilizer is needed. Seeds and young plants are washed out or buried. Gullies cut fields and roads. The soil settles in rivers, dams and gutters, which leads to floods. Fish suffer in brown water. Farmers leave their land.
+
+Step 5: Measure it. Draw Figure 2 on the board. Hammer ten pins into the ground until exactly 10 cm show. After some weeks of rain measure again. The more of the pin shows, the more soil has gone. Example after one season, in mm: 103, 106, 104, 102, 107, 105, 104, 103, 106, 100.
+Sum = 1,040; mean = 1,040 ÷ 10 = 104 mm. Loss = 104 - 100 = 4 mm.
+Volume on one hectare: 0.004 m × 10,000 m² = 40 m³.
+Mass at 1.3 tonnes for 1 m³: 40 × 1.3 = 52 tonnes.
+Groups set out ten pins on a bare and ten on a grassy place of the school and write date and place. We read them at the end of the term. Mark the pins with a flag so that nobody steps on them. Wash hands.
+
+Step 6: Trace the cause. Read a case: "Mr Etim's ridges run down the hill. The path beside them is now knee-deep, and the stream is brown." Groups name three forms of erosion or causes and one first step.
+
+Board summary:
+Soil erosion: wearing away and carrying off of soil by water or wind.
+Forms by water:
+1. Splash: raindrops throw grains
+2. Sheet: a thin layer from the whole surface
+3. Rill: many small channels
+4. Gully: deep channel that no plough can cross
+Causes: bare soil, steep long slopes, heavy rain, loose sand, ridges down the slope, overgrazing, burning.
+Effects: loss of topsoil and nutrients, low yield, lost land and roads, silt in rivers and dams, floods.
+Loss in mm = mean of the pins now - length at the beginning
+104 - 100 = 4 mm
+Volume = depth × area = 0.004 × 10,000 = 40 m³
+Mass = 40 × 1.3 = 52 tonnes
+[eval]1. Define soil erosion.
+2. Put in order from first to last: gully, splash, rill, sheet.
+3. Why is sheet erosion called dangerous although it is hard to see?
+4. Explain three causes of erosion that come from people.
+5. State three effects of erosion on farms and three beyond the farm.
+6. Pins that showed 100 mm show a mean of 103 mm. Calculate volume and mass of soil lost from half a hectare (1.3 tonnes for 1 m³).
+Answers:
+1. The wearing away and carrying off of soil by moving water or wind.
+2. Splash, sheet, rill, gully.
+3. The fertile topsoil goes from the whole field before the farmer notices.
+4. Any three: burning, overgrazing, felling, ridges down the slope, paths, road drains.
+5. For example less topsoil, low yield, buried seedlings; silt in dams, floods, broken roads.
+6. 0.003 × 5,000 = 15 m³; 15 × 1.3 = 19.5 tonnes.
+[conc]Place a handful of dry grass on the soil in the tray and let drops fall again beside a clean paper. Students compare both papers and say in one sentence what next week will be about.
+[assi]1. Walk along a path, field or school yard. Draw one sign of erosion and name its form and cause.
+2. Ten pins showed 100 mm at the start. Now they show 108, 104, 106, 110, 102, 105, 107, 104, 106, 108 mm. Find the mean loss and the soil lost from one hectare in m³.
+3. A bucket of rain water from a bare plot leaves 60 g of dry soil, from a grassy plot 5 g. How many times as much soil does the bare plot lose?
+4. Write to your community head: three sentences on a place with erosion and what it will look like in five years if nothing is done.
+Answers:
+2. Sum 1,060; mean 106 mm; loss 6 mm; 0.006 × 10,000 = 60 m³.
+3. 60 ÷ 5 = 12 times.
+=== new 2 8
+cov: Soil Conservation
+top: Methods of Soil Conservation
+sub: Cover, crop methods, barriers and working on the level line
+care: The A-frame has a stone on a string: it is carried by two students and never swung. You do the sawing or cutting of the poles; hoes are used with three metres of distance.
+[obj]1. define soil conservation and group its methods.
+2. explain five crop methods and five building methods.
+3. make and use an A-frame to find a level line.
+4. calculate the number of ridges or grass strips a field needs.
+5. choose methods for three kinds of land.
+[mat]Three straight sticks (two of about 2 m, one of about 1 m), string, a stone, a pencil, pegs, a hoe, dry grass, chalk, soap.
+[prev]Students can describe kinds, causes and effects of erosion and have set out erosion pins.
+[intro]Show a bucket with water and a sloping board. Let water run straight down; then lay three sticks across the board and pour again. "What did the sticks do to the water?" It becomes slow and stays longer. "Running water cannot carry much when it walks." Write the rule of the day: cover the soil, slow the water, catch the soil.
+[pres]Step 1: Meaning. Soil conservation is the protection of soil against erosion and loss of fertility, so that it can be used for ever. Two groups of methods: crop (biological) methods, which are cheap and come first, and building (mechanical) methods, which need labour and care.
+
+Step 2: Crop methods.
+Cover crops such as melon, cowpea or mucuna shield the soil from drops.
+Mulch: a layer of dry grass or stalks.
+Crop rotation and manure: humus glues grains into crumbs that are not washed away easily.
+Strip cropping: strips of close-growing plants between strips of maize or cassava.
+Trees and grass on steep land, windbreaks against wind, no burning, no overgrazing.
+Minimum tillage: only the planting row is opened.
+
+Step 3: Building methods.
+Contour ridges: ridges along the level line, across the slope.
+Tied ridges: small dams between two ridges; they hold rain in dry areas.
+Terraces: broad steps with walls or grass banks on steep hills.
+Cut-off drain: a grassed ditch above the field that leads water safely away.
+Check dams: stones or sandbags across a gully; behind them soil collects.
+End of the first period.
+
+Step 4: Find the level line. A contour is a line along which all points have the same height. Draw Figure 1 on the board. Tie the two long sticks at the top, tie the short one across like the letter A, and hang the stone from the top. Stand the frame on two pegs, mark where the string crosses the bar, turn the frame round and mark again. Halfway between both marks is the level mark. Outside: put one foot on a peg, move the other foot until the string hangs at the level mark, set a peg, and walk on. The pegs show the contour. Smooth the line by eye, then open the first ridge along it. Wash hands and count the pegs.
+
+Step 5: The plan of a field. Draw Figure 2 on the board. Crop rows follow the contour; grass strips 1 m wide catch the soil. The field runs 90 m down the slope, with a strip every 18 m: 90 ÷ 18 = 5 strips. If the field is 60 m wide, the strips take 5 × 1 × 60 = 300 m² of 90 × 60 = 5,400 m²: 300 ÷ 5,400 × 100 = about 5.6%. The grass is cut as fodder, so the land is not lost.
+Did it help? Before: 40 tonnes of soil lost a year. After: 8 tonnes. Saved: 32 tonnes, 32 ÷ 40 × 100 = 80%.
+
+Step 6: Choose. (a) Sandy flat field near Nguru with strong wind. (b) Steep stony hill in the Mandara Mountains. (c) Gentle slope with maize in Ekiti and little money. Answers: windbreak, mulch; terraces or trees; contour ridges, cover crop, grass strips.
+
+Board summary:
+Soil conservation: protecting soil against erosion and loss of fertility.
+Rule: cover the soil, slow the water, catch the soil.
+Crop methods: cover crops, mulch, rotation and manure, strip cropping, trees and windbreaks, minimum tillage.
+Building methods: contour ridges, tied ridges, terraces, cut-off drain, check dams.
+Contour: line along which all points have the same height.
+A-frame: the string hangs at the level mark when both feet are equally high.
+Number of strips = length of slope ÷ distance
+90 ÷ 18 = 5
+Soil saved in % = (before - after) ÷ before × 100
+(40 - 8) ÷ 40 × 100 = 80%
+[eval]1. Define soil conservation.
+2. Name three crop methods and three building methods.
+3. How does mulch protect the soil? Give two ways.
+4. What is a contour, and why are ridges made along it?
+5. How is the level mark on an A-frame found?
+6. A slope is 120 m long and gets a grass strip every 15 m. How many strips are needed?
+7. Soil loss falls from 25 tonnes to 10 tonnes a year. By what percentage?
+Answers:
+1. The protection of soil against erosion and loss of fertility.
+2. For example cover crops, mulch, rotation; contour ridges, terraces, check dams.
+3. It breaks the force of raindrops and slows running water; it also keeps the soil moist (any two).
+4. A line of equal height; each ridge holds the water back like a small dam.
+5. Mark the string on two pegs, turn the frame, mark again; the level mark lies halfway.
+6. 120 ÷ 15 = 8 strips.
+7. 15 ÷ 25 × 100 = 60%.
+[conc]Read the erosion pins of last week if it has rained, or repeat the rule of the day with three hand signs: flat hand for cover, slow hand for slow the water, closed hand for catch.
+[assi]1. Build a small A-frame from sticks at home and mark a level line of 10 m in a yard. Draw where it runs.
+2. Make a table of six methods: name, how it works, where it fits, cost low or high.
+3. A field is 150 m long down the slope and 80 m wide. Strips 1 m wide lie every 25 m. How many strips are there, and how many m² do they take?
+4. "Ridges down the slope are easier to make." Answer this farmer in four polite sentences.
+Answers:
+3. 150 ÷ 25 = 6 strips; 6 × 1 × 80 = 480 m².
+=== new 2 9
+cov: Organic Farming
+top: Organic Farming
+sub: Meaning, rules, methods, benefits and limits
+care: Neem extract is made and sprayed by you; it irritates eyes and skin and is kept away from ponds. Students watch from upwind and wash their hands. No chemical is brought to class.
+[obj]1. define organic farming and state four of its principles.
+2. describe how an organic farmer feeds plants and controls weeds, pests and diseases.
+3. compare organic and conventional farming in five points.
+4. explain certification and the change-over period.
+5. compare the income of both systems by calculation.
+[mat]Neem leaves, a mortar or bucket, water, cloth for straining, dry stalks, a handful of compost, two sheets marked "may use" and "may not use", slips with names of materials.
+[prev]Students know rotation, intercropping, cover crops and erosion control.
+[intro]Put two heaps of green leaves on the table and say, "They look the same. A buyer from abroad pays one farmer half as much again. He did not taste them. What did he pay for?" Collect: no poison, trust, a paper. "He paid for the way they were grown."
+[pres]Step 1: Meaning. Organic farming is a system of farming that keeps soil, plants, animals and people healthy with natural cycles and living processes, without factory-made fertilizers, pesticides, growth hormones or genetically modified seed. It is more than "doing nothing": a farmer who only leaves out fertilizer mines the soil. Principles: healthy soil; closed circles; care for nature; fairness and safe work for people.
+
+Step 2: The circle. Draw Figure 1 on the board. Crops feed people and animals; stalks and dung go to the compost; compost feeds the soil; the soil feeds the crop. What is sold leaves the circle, and legumes, leaves and dung from outside must fill the gap.
+
+Step 3: How it works. Take one task at a time.
+Food for plants: compost, well-rotted dung, green manure, legumes, wood ash, ground rock phosphate.
+Weeds: mulch, close planting, hoeing, cover crops, rotation.
+Pests and diseases: resistant varieties, healthy seed, mixed crops, hand picking, traps, ladybirds and wasps, neem extract as the last step.
+Animals: room to move, own feed; sick animals are treated by a vet, and milk or meat is held back longer.
+Sorting game: students place slips on "may use" or "may not use": poultry dung, urea, mucuna, weedkiller, neem, ash, growth hormone. Urea, weedkiller and growth hormone may not be used.
+End of the first period.
+
+Step 4: Show neem extract. The teacher pounds 1 kg of fresh neem leaves, lets them stand overnight in 5 litres of water, strains the liquid through cloth and sprays it in the evening on pests such as aphids. For a bed that needs 2 litres: 1 ÷ 5 × 2 = 0.4 kg of leaves. "Natural" does not mean harmless: gloves, no spray near ponds, wash the vegetables and the hands.
+
+Step 5: Certification. Buyers cannot see how a crop was grown. So an independent body inspects farm, store and books and gives a certificate and a label. During the change-over period, often two to three years, the farmer works by the rules but may not yet sell as organic. Small farmers share the cost as a group.
+
+Step 6: Does it pay? Example for one hectare of ginger.
+Conventional: 12,000 kg × ₦400 = ₦4,800,000; costs ₦2,900,000; margin ₦1,900,000.
+Organic: 9,000 kg × ₦600 = ₦5,400,000; costs ₦3,100,000, with much labour and the certificate; margin ₦2,300,000.
+If no buyer pays the higher price: 9,000 × 400 = ₦3,600,000; margin ₦500,000. So find the buyer first.
+Benefits: safe food, living soil, clean water, less money for inputs, export market. Limits: lower yield at first, much labour, much compost, more loss by pests, costly certificate, few sure buyers.
+
+Board summary:
+Organic farming: farming with natural cycles, without factory-made fertilizers, pesticides, growth hormones or genetically modified seed.
+Principles: healthy soil, closed circles, care for nature, fairness.
+Feeding: compost, dung, green manure, legumes, ash.
+Weeds: mulch, hoeing, cover crops, rotation.
+Pests: resistant varieties, mixed crops, hand picking, traps, natural enemies, neem.
+Certificate: an independent body inspects farm and books; change-over often 2 to 3 years.
+Benefits: safe food, living soil, clean water, better price.
+Limits: labour, lower yield at first, certificate, few buyers.
+Margin = yield × price - costs
+Organic ginger: 9,000 × 600 - 3,100,000 = ₦2,300,000
+[eval]1. Define organic farming.
+2. State three principles of organic farming.
+3. How does an organic farmer (a) feed the soil (b) control weeds?
+4. Why is leaving out fertilizer alone not organic farming?
+5. What is the change-over period?
+6. Organic sesame gives 700 kg at ₦1,800 with costs of ₦760,000. Calculate the margin.
+7. State two benefits and two limits of organic farming.
+Answers:
+1. Farming with natural cycles, without factory-made fertilizers, pesticides, growth hormones or genetically modified seed.
+2. Any three: healthy soil, closed circles, care for nature, fairness and safe work.
+3. (a) compost, dung, green manure, legumes (b) mulch, hoeing, cover crops, rotation.
+4. The soil loses nutrients with every harvest and nothing is paid back.
+5. The time, often two to three years, in which the farmer follows the rules but may not yet sell as organic.
+6. 700 × 1,800 = 1,260,000; 1,260,000 - 760,000 = ₦500,000.
+7. For example safe food, living soil; much labour, costly certificate.
+[conc]Return to the two heaps. Students name four questions an inspector would ask the farmer before the better price is paid.
+[assi]1. List ten materials for feeding plants or fighting pests that are free or cheap in your area.
+2. Make a table that compares organic and conventional farming in feeding, weeds, pests, yield and price.
+3. A farmer needs 15 litres of neem extract. How many kg of leaves does this take at 1 kg for 5 litres?
+4. Conventional tomatoes: 14,000 kg at ₦250, costs ₦2,000,000. Organic: 10,000 kg at ₦380, costs ₦2,150,000. Calculate and compare the margins.
+Answers:
+3. 15 ÷ 5 = 3 kg.
+4. Conventional: 3,500,000 - 2,000,000 = ₦1,500,000. Organic: 3,800,000 - 2,150,000 = ₦1,650,000, ₦150,000 more.
+=== new 2 10
+cov: Organic Farming
+top: Making and Using Compost
+sub: Materials, building the heap, turning, testing and the amount for a field
+care: Wear gloves and closed shoes, open the heap with a tool and not with bare hands (snakes, scorpions, glass), cover the nose against dust and mould, and wash hands. No meat, human waste or sick plants in the heap.
+[obj]1. explain what happens in a compost heap.
+2. choose brown and green materials in the right share.
+3. build a heap in layers and care for it.
+4. read a temperature curve and tell when to turn.
+5. calculate the compost needed for a plot.
+[mat]Dry stalks and grass, green leaves and kitchen peels, dung, topsoil, ash, water, forks, a pointed dry stick about 1 m long, thermometer if there is one, gloves, soap.
+[prev]Students know the principles of organic farming and that humus holds water and nutrients.
+[intro]Pass round a handful of ripe compost and a handful of dry leaves. "Smell both. The leaves were yesterday, the compost is four months later. Nobody cooked it, and yet it was hot. Who made the fire?" Living things too small to see.
+[pres]Step 1: What is compost? Compost is plant and animal remains that bacteria, fungi and small animals have rotted, with air and moisture, into dark crumbs that smell of earth. The workers need four things: carbon as fuel (brown materials: dry stalks, straw, sawdust in small amounts), nitrogen to build their bodies (green materials: fresh leaves, peels, dung), water and air. A good share is about 2 to 3 baskets of brown to 1 basket of green.
+Not into the heap: meat and bones, oil, human waste, plastic, glass, plants with stubborn weeds or disease.
+
+Step 2: Build it. Place: shade, near water, not where water collects, at least 30 m from a well. Size: at least 1 m × 1 m and 1 to 1.5 m high, or it will not get hot. Draw Figure 1 on the board. Groups build:
+1. thick sticks at the bottom for air;
+2. brown layer, 20 cm;
+3. green layer, 10 cm;
+4. dung, 5 cm;
+5. a thin sprinkle of topsoil and ash; water.
+Repeat until it is about 1.2 m high. Cover with banana leaves or grass against sun and heavy rain. Push the long stick deep into the middle.
+End of the first period.
+
+Step 3: The fever curve. Draw Figure 2 on the board. After about 3 days the inside reaches 55 to 65 °C. This heat kills many germs and weed seeds. When the heap cools, we turn it: the outside goes to the inside, and dry places are watered. The curve rises again, a little less each time. After three turns, about every three weeks, it stays cool: the compost ripens. Ready after 3 to 4 months.
+Test with the stick: pull it out after ten minutes. Warm and moist: good. Dry: water it. Wet, with a bad smell: too little air, turn it and add brown. Cold after a week: add dung or green.
+
+Step 4: Is it ripe? Dark, crumbly, smells of earth, you cannot recognise leaves, the heap stays cool. Unripe compost burns roots and takes nitrogen away from the crop.
+
+Step 5: How much? The heap shrinks to about half. A heap of 2 m × 1.5 m × 1.2 m has 2 × 1.5 × 1.2 = 3.6 m³; ripe: 3.6 ÷ 2 = 1.8 m³. At 600 kg for 1 m³: 1.8 × 600 = 1,080 kg.
+Vegetables get 2 kg on 1 m². It serves 1,080 ÷ 2 = 540 m².
+A field of 1 hectare at 10 tonnes needs 10,000 ÷ 1,080 = 9.3, so ten such heaps. Discuss: this is why compost goes first to vegetables near the house, and dung and legumes to large fields.
+Use: spread it, work it into the top 10 cm just before planting, or put a handful into each planting hole. Wash hands and tools.
+
+Board summary:
+Compost: plant and animal remains rotted by living things into dark crumbs.
+Needs: brown (carbon), green (nitrogen), water, air. 2 to 3 parts brown : 1 part green.
+Not in: meat, oil, human waste, plastic, sick plants.
+Layers: sticks, brown 20 cm, green 10 cm, dung 5 cm, soil and ash, water; repeat; cover.
+Hot after about 3 days: 55 to 65 °C. Turn about every three weeks. Ripe after 3 to 4 months: dark, crumbly, cool, smell of earth.
+Trouble: dry: water. Bad smell: air and brown. Cold: green or dung.
+Ripe volume = about half of the heap
+3.6 m³ ÷ 2 = 1.8 m³ = 1,080 kg
+Area = compost ÷ 2 kg for 1 m² = 540 m²
+[eval]1. What is compost?
+2. Name two brown and two green materials and say what each group gives.
+3. Why must the heap be at least 1 m wide and high?
+4. Why is the heap turned? Give two reasons.
+5. A heap smells bad and is very wet. What is wrong, and what do you do?
+6. A heap measures 2 m × 2 m × 1.5 m. How much ripe compost in m³ does it give, and what is its mass at 600 kg for 1 m³?
+7. How do you know that compost is ripe? Give three signs.
+Answers:
+1. Plant and animal remains rotted by living things, with air and moisture, into dark crumbs.
+2. Brown: dry stalks, straw: carbon; green: fresh leaves, peels, dung: nitrogen.
+3. A smaller heap loses its heat and does not get hot.
+4. Any two: it brings air, brings the outside to the hot inside, mixes and lets us add water.
+5. Too little air; turn it and add dry brown material.
+6. 6 m³ ÷ 2 = 3 m³; 3 × 600 = 1,800 kg.
+7. Any three: dark, crumbly, smells of earth, cool, leaves cannot be recognised.
+[conc]Each group writes a "birthday card" for its heap: date, layers, who measures the heat, the three turning dates. Read out the erosion pins set two or three weeks ago for a last comparison.
+[assi]1. Collect the dry and green waste of one kitchen for a week. Estimate the number of buckets of each and say if the share is right.
+2. Draw the heap in layers and write beside each layer what it gives.
+3. A plot of 25 m by 12 m gets 2 kg of compost on 1 m². How many kg are needed, and how many pans of 12 kg?
+4. A neighbour burns all his leaves. Write him four sentences about what he could do and what he gains.
+Answers:
+3. 25 × 12 = 300 m²; 300 × 2 = 600 kg; 600 ÷ 12 = 50 pans.
