@@ -1,19 +1,7 @@
 {
  "level": "JSS 2",
  "subject": "Computer Studies",
- "names": [
-  "Computer Studies",
-  "Information Technology",
-  "Information Technology (IT)",
-  "ICT",
-  "IT",
-  "Computer Science",
-  "Computer",
-  "Computer Studies (ICT)",
-  "Computer Studies/ICT",
-  "Information and Communication Technology",
-  "Computer & IT",
-  "Computer Education", "Digital Technologies", "Digital Technology"],
+ "names": ["Computer Studies", "Information Technology", "Information Technology (IT)", "ICT", "IT", "Computer Science", "Computer", "Computer Studies (ICT)", "Computer Studies/ICT", "Information and Communication Technology", "Computer & IT", "Computer Education"],
  "notes": [
   {
    "id": "j2-computer-studies-1-01",
