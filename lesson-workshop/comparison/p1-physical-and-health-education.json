@@ -1,0 +1,278 @@
+{
+ "set": "p1-physical-and-health-education",
+ "source": "https://lmis.nerdcportals.com.ng/viewer/pry_1/7",
+ "official": [
+  {
+   "theme": "Motor Skills Development",
+   "topic": "Moving our body parts (1)",
+   "subtopics": [
+    "which parts move",
+    "bend and stretch"
+   ],
+   "status": "here",
+   "ours": [
+    "p1-physical-and-health-education-1-02",
+    "p1-physical-and-health-education-1-03"
+   ],
+   "why": "Fully taught."
+  },
+  {
+   "theme": "Motor Skills Development",
+   "topic": "Moving our body parts (2)",
+   "subtopics": [
+    "walk, run, jump, hop, balance"
+   ],
+   "status": "here",
+   "ours": [
+    "p1-physical-and-health-education-1-04",
+    "p1-physical-and-health-education-1-05",
+    "p1-physical-and-health-education-1-06",
+    "p1-physical-and-health-education-1-07",
+    "p1-physical-and-health-education-1-08",
+    "p1-physical-and-health-education-1-09"
+   ],
+   "why": "Fully taught."
+  },
+  {
+   "theme": "Athletics",
+   "topic": "Running",
+   "subtopics": [
+    "short run",
+    "shuttle run"
+   ],
+   "status": "here",
+   "ours": [
+    "p1-physical-and-health-education-2-01",
+    "p1-physical-and-health-education-2-02",
+    "p1-physical-and-health-education-2-03"
+   ],
+   "why": "Fully taught."
+  },
+  {
+   "theme": "Aquatic Sports",
+   "topic": "Swimming",
+   "subtopics": [
+    "benefits",
+    "safety",
+    "getting used to water"
+   ],
+   "status": "here",
+   "ours": [
+    "p1-physical-and-health-education-3-01",
+    "p1-physical-and-health-education-3-02"
+   ],
+   "why": "Taught safely on dry land."
+  },
+  {
+   "theme": "Sports and Games",
+   "topic": "Local games",
+   "subtopics": [
+    "running and singing games"
+   ],
+   "status": "here",
+   "ours": [
+    "p1-physical-and-health-education-2-09"
+   ],
+   "why": "Cat and mice and a singing game; the three games named in the list can take their place."
+  },
+  {
+   "theme": "Health and Wellness",
+   "topic": "Toilet hygiene",
+   "subtopics": [
+    "using the toilet well"
+   ],
+   "status": "here",
+   "ours": [
+    "p1-physical-and-health-education-3-06"
+   ],
+   "why": "Fully taught."
+  },
+  {
+   "theme": "Health and Wellness",
+   "topic": "Health and hygiene",
+   "subtopics": [
+    "bath",
+    "teeth",
+    "nails",
+    "hair"
+   ],
+   "status": "here",
+   "ours": [
+    "p1-physical-and-health-education-3-03",
+    "p1-physical-and-health-education-3-04",
+    "p1-physical-and-health-education-3-05"
+   ],
+   "why": "Fully taught."
+  },
+  {
+   "theme": "Safety and Emergency Preparedness",
+   "topic": "First aid",
+   "subtopics": [
+    "first help",
+    "small wounds"
+   ],
+   "status": "here",
+   "ours": [
+    "p1-physical-and-health-education-3-08",
+    "p1-physical-and-health-education-3-09"
+   ],
+   "why": "Fully taught."
+  },
+  {
+   "theme": "Safety and Emergency Preparedness",
+   "topic": "Road signs and symbols",
+   "subtopics": [
+    "traffic light",
+    "zebra",
+    "signs"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "p3-social-studies-3-08",
+    "p2-basic-science-1-10"
+   ],
+   "why": "Taught in Primary 3 Social Studies, the traffic light in Primary 2 Science."
+  }
+ ],
+ "extra": [
+  {
+   "id": "p1-physical-and-health-education-1-01",
+   "topic": "Our play place: the circle and the stop signal",
+   "new_class": "none found in the new lists of Primary 1 and Primary 2"
+  },
+  {
+   "id": "p1-physical-and-health-education-1-10",
+   "topic": "Moving to the drum",
+   "new_class": "none found in the new lists of Primary 1 and Primary 2"
+  },
+  {
+   "id": "p1-physical-and-health-education-2-04",
+   "topic": "Jump over the river",
+   "new_class": "Primary 2 (Long jump)"
+  },
+  {
+   "id": "p1-physical-and-health-education-2-05",
+   "topic": "Throwing at a target",
+   "new_class": "Primary 2 (Fundamental movements)"
+  },
+  {
+   "id": "p1-physical-and-health-education-2-06",
+   "topic": "Rolling and stopping a ball",
+   "new_class": "none found in the new lists of Primary 1 and Primary 2"
+  },
+  {
+   "id": "p1-physical-and-health-education-2-07",
+   "topic": "Catching a ball",
+   "new_class": "Primary 2 (Basketball, Handball)"
+  },
+  {
+   "id": "p1-physical-and-health-education-2-08",
+   "topic": "Kicking a ball",
+   "new_class": "none found in the new lists of Primary 1 and Primary 2"
+  },
+  {
+   "id": "p1-physical-and-health-education-2-10",
+   "topic": "Our small sports day",
+   "new_class": "none found in the new lists of Primary 1 and Primary 2"
+  },
+  {
+   "id": "p1-physical-and-health-education-3-07",
+   "topic": "Drink, eat, rest and sleep",
+   "new_class": "Primary 2 (Nutrition for a growing mind)"
+  },
+  {
+   "id": "p1-physical-and-health-education-3-10",
+   "topic": "Safe on swing and slide; what I can do now",
+   "new_class": "Primary 2 (Safety habits)"
+  }
+ ],
+ "fit": "good",
+ "proposal": [
+  {
+   "action": "keep",
+   "topic": "Moving our body parts (1)",
+   "from": [
+    "p1-physical-and-health-education-1-02",
+    "p1-physical-and-health-education-1-03"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Moving our body parts (2)",
+   "from": [
+    "p1-physical-and-health-education-1-04",
+    "p1-physical-and-health-education-1-05",
+    "p1-physical-and-health-education-1-06",
+    "p1-physical-and-health-education-1-07",
+    "p1-physical-and-health-education-1-08",
+    "p1-physical-and-health-education-1-09"
+   ],
+   "lessons": 6
+  },
+  {
+   "action": "keep",
+   "topic": "Running",
+   "from": [
+    "p1-physical-and-health-education-2-01",
+    "p1-physical-and-health-education-2-02",
+    "p1-physical-and-health-education-2-03"
+   ],
+   "lessons": 3
+  },
+  {
+   "action": "keep",
+   "topic": "Swimming",
+   "from": [
+    "p1-physical-and-health-education-3-01",
+    "p1-physical-and-health-education-3-02"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Local games",
+   "from": [
+    "p1-physical-and-health-education-2-09"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Toilet hygiene",
+   "from": [
+    "p1-physical-and-health-education-3-06"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Health and hygiene",
+   "from": [
+    "p1-physical-and-health-education-3-03",
+    "p1-physical-and-health-education-3-04",
+    "p1-physical-and-health-education-3-05"
+   ],
+   "lessons": 3
+  },
+  {
+   "action": "keep",
+   "topic": "First aid",
+   "from": [
+    "p1-physical-and-health-education-3-08",
+    "p1-physical-and-health-education-3-09"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "adapt",
+   "topic": "Road signs and symbols",
+   "from": [
+    "p2-basic-science-1-10",
+    "p3-social-studies-3-08"
+   ],
+   "lessons": 1
+  }
+ ],
+ "checked": true
+}

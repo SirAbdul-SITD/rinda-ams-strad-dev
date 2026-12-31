@@ -1,0 +1,442 @@
+{
+ "set": "s1-financial-accounting",
+ "source": "https://lmis.nerdcportals.com.ng/viewer/sss_1/29",
+ "official": [
+  {
+   "theme": "Accounting regulations and governance",
+   "topic": "Double Entry System of Accounting",
+   "subtopics": [
+    "purpose",
+    "debit and credit",
+    "recording"
+   ],
+   "status": "here",
+   "ours": [
+    "s1-financial-accounting-1-07"
+   ],
+   "why": "Fully taught."
+  },
+  {
+   "theme": "Accounting regulations and governance",
+   "topic": "Assets, Liabilities and Equity",
+   "subtopics": [
+    "kinds",
+    "accounting equation"
+   ],
+   "status": "here",
+   "ours": [
+    "s1-financial-accounting-1-06"
+   ],
+   "why": "Fully taught."
+  },
+  {
+   "theme": "Accounting regulations and governance",
+   "topic": "Accounting Concepts",
+   "subtopics": [
+    "the concepts",
+    "use in recording"
+   ],
+   "status": "here",
+   "ours": [
+    "s1-financial-accounting-1-04"
+   ],
+   "why": "Fully taught."
+  },
+  {
+   "theme": "Accounting regulations and governance",
+   "topic": "Accounting Standards",
+   "subtopics": [
+    "meaning",
+    "aims",
+    "IFRS and IPSAS"
+   ],
+   "status": "missing",
+   "ours": [],
+   "why": "IFRS and IPSAS are in no lesson; one line on standards in SS 3."
+  },
+  {
+   "theme": "Journal, ledger and cash accounts",
+   "topic": "Business Documents",
+   "subtopics": [
+    "kinds",
+    "purpose",
+    "filling in and reading"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s1-financial-accounting-1-05",
+    "s1-financial-accounting-2-01",
+    "s1-commerce-2-08",
+    "s1-commerce-2-09"
+   ],
+   "why": "Taught fully in SS 1 Commerce.",
+   "corrected": true
+  },
+  {
+   "theme": "Journal, ledger and cash accounts",
+   "topic": "Books of Prime Entry",
+   "subtopics": [
+    "the books",
+    "recording"
+   ],
+   "status": "here",
+   "ours": [
+    "s1-financial-accounting-1-10",
+    "s1-financial-accounting-2-01",
+    "s1-financial-accounting-2-02"
+   ],
+   "why": "Three full lessons."
+  },
+  {
+   "theme": "Journal, ledger and cash accounts",
+   "topic": "The Ledger",
+   "subtopics": [
+    "kinds",
+    "accounts",
+    "posting"
+   ],
+   "status": "here",
+   "ours": [
+    "s1-financial-accounting-1-08",
+    "s1-financial-accounting-1-09"
+   ],
+   "why": "Two full lessons."
+  },
+  {
+   "theme": "Journal, ledger and cash accounts",
+   "topic": "The Cash Book (I)",
+   "subtopics": [
+    "first cash book"
+   ],
+   "status": "here",
+   "ours": [
+    "s1-financial-accounting-2-03"
+   ],
+   "why": "Fully taught. The page was read again by the checker."
+  },
+  {
+   "theme": "Journal, ledger and cash accounts",
+   "topic": "The Cash Book (II)",
+   "subtopics": [
+    "posting",
+    "balancing",
+    "contra entries"
+   ],
+   "status": "here",
+   "ours": [
+    "s1-financial-accounting-2-03",
+    "s1-financial-accounting-2-04"
+   ],
+   "why": "Fully taught."
+  },
+  {
+   "theme": "Journal, ledger and cash accounts",
+   "topic": "Petty Cash Book",
+   "subtopics": [
+    "imprest",
+    "recording"
+   ],
+   "status": "here",
+   "ours": [
+    "s1-financial-accounting-2-05"
+   ],
+   "why": "Fully taught."
+  },
+  {
+   "theme": "Journal, ledger and cash accounts",
+   "topic": "Bank Reconciliation Statement",
+   "subtopics": [
+    "agreeing cash book and bank statement"
+   ],
+   "status": "here",
+   "ours": [
+    "s1-financial-accounting-2-06",
+    "s1-financial-accounting-2-07",
+    "s1-financial-accounting-2-08"
+   ],
+   "why": "Three full lessons. The page was read again by the checker."
+  },
+  {
+   "theme": "Journal, ledger and cash accounts",
+   "topic": "The Trial Balance",
+   "subtopics": [
+    "purpose",
+    "form",
+    "limits"
+   ],
+   "status": "here",
+   "ours": [
+    "s1-financial-accounting-2-09"
+   ],
+   "why": "Fully taught."
+  },
+  {
+   "theme": "Final accounts and special accounts",
+   "topic": "Trading Account of a Sole Trader",
+   "subtopics": [
+    "items",
+    "preparing"
+   ],
+   "status": "here",
+   "ours": [
+    "s1-financial-accounting-3-03"
+   ],
+   "why": "Fully taught."
+  },
+  {
+   "theme": "Final accounts and special accounts",
+   "topic": "Income Statement",
+   "subtopics": [
+    "concepts",
+    "preparing"
+   ],
+   "status": "here",
+   "ours": [
+    "s1-financial-accounting-3-04"
+   ],
+   "why": "Taught under the old name, profit and loss account."
+  },
+  {
+   "theme": "Final accounts and special accounts",
+   "topic": "Adjustments in Income Statement",
+   "subtopics": [
+    "kinds",
+    "effects",
+    "preparing"
+   ],
+   "status": "here",
+   "ours": [
+    "s1-financial-accounting-3-06",
+    "s1-financial-accounting-3-07",
+    "s1-financial-accounting-3-08"
+   ],
+   "why": "Three full lessons."
+  },
+  {
+   "theme": "Final accounts and special accounts",
+   "topic": "Statement of Financial Position",
+   "subtopics": [
+    "parts",
+    "adjustments",
+    "preparing"
+   ],
+   "status": "here",
+   "ours": [
+    "s1-financial-accounting-3-05"
+   ],
+   "why": "Taught under the old name, balance sheet; the new name is explained."
+  },
+  {
+   "theme": "Final accounts and special accounts",
+   "topic": "Partnership Account",
+   "subtopics": [
+    "agreement",
+    "kinds of partner",
+    "new partner",
+    "capital accounts"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s2-financial-accounting-2-07",
+    "s2-financial-accounting-2-08",
+    "s2-financial-accounting-2-09",
+    "s2-financial-accounting-3-01"
+   ],
+   "why": "Taught in SS 2."
+  }
+ ],
+ "extra": [
+  {
+   "id": "s1-financial-accounting-1-01",
+   "topic": "Book-keeping and accounting: meaning, difference, purpose and a short history",
+   "new_class": "none"
+  },
+  {
+   "id": "s1-financial-accounting-1-02",
+   "topic": "Who needs accounting information, and the branches of accounting",
+   "new_class": "none"
+  },
+  {
+   "id": "s1-financial-accounting-1-03",
+   "topic": "Ethics of accounting",
+   "new_class": "SS 2 Financial Accounting: Accounting Ethics"
+  },
+  {
+   "id": "s1-financial-accounting-2-10",
+   "topic": "Errors that the trial balance does not show, and their correction",
+   "new_class": "SS 2 Financial Accounting: Correction of Errors"
+  },
+  {
+   "id": "s1-financial-accounting-3-01",
+   "topic": "Errors that disturb the trial balance, and the suspense account",
+   "new_class": "SS 2 Financial Accounting: Correction of Errors"
+  },
+  {
+   "id": "s1-financial-accounting-3-02",
+   "topic": "Capital and revenue expenditure, and the effect of errors on the profit",
+   "new_class": "none"
+  },
+  {
+   "id": "s1-financial-accounting-3-09",
+   "topic": "The sales ledger control account (total debtors account)",
+   "new_class": "SS 2 Financial Accounting: Control Accounts"
+  },
+  {
+   "id": "s1-financial-accounting-3-10",
+   "topic": "The purchases ledger control account (total creditors account)",
+   "new_class": "SS 2 Financial Accounting: Control Accounts"
+  }
+ ],
+ "fit": "add lessons",
+ "proposal": [
+  {
+   "action": "keep",
+   "topic": "Double Entry System of Accounting",
+   "from": [
+    "s1-financial-accounting-1-07"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Assets, Liabilities and Equity",
+   "from": [
+    "s1-financial-accounting-1-06"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Accounting Concepts",
+   "from": [
+    "s1-financial-accounting-1-04"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "write",
+   "topic": "Accounting Standards",
+   "from": [],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Business Documents",
+   "from": [
+    "s1-financial-accounting-1-05",
+    "s1-financial-accounting-2-01",
+    "s1-commerce-2-08",
+    "s1-commerce-2-09"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Books of Prime Entry",
+   "from": [
+    "s1-financial-accounting-1-10",
+    "s1-financial-accounting-2-01",
+    "s1-financial-accounting-2-02"
+   ],
+   "lessons": 3
+  },
+  {
+   "action": "keep",
+   "topic": "The Ledger",
+   "from": [
+    "s1-financial-accounting-1-08",
+    "s1-financial-accounting-1-09"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "The Cash Book (I)",
+   "from": [
+    "s1-financial-accounting-2-03"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "The Cash Book (II)",
+   "from": [
+    "s1-financial-accounting-2-03",
+    "s1-financial-accounting-2-04"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Petty Cash Book",
+   "from": [
+    "s1-financial-accounting-2-05"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Bank Reconciliation Statement",
+   "from": [
+    "s1-financial-accounting-2-06",
+    "s1-financial-accounting-2-07",
+    "s1-financial-accounting-2-08"
+   ],
+   "lessons": 3
+  },
+  {
+   "action": "keep",
+   "topic": "The Trial Balance",
+   "from": [
+    "s1-financial-accounting-2-09"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Trading Account of a Sole Trader",
+   "from": [
+    "s1-financial-accounting-3-03"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Income Statement",
+   "from": [
+    "s1-financial-accounting-3-04"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Adjustments in Income Statement",
+   "from": [
+    "s1-financial-accounting-3-06",
+    "s1-financial-accounting-3-07",
+    "s1-financial-accounting-3-08"
+   ],
+   "lessons": 3
+  },
+  {
+   "action": "keep",
+   "topic": "Statement of Financial Position",
+   "from": [
+    "s1-financial-accounting-3-05"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Partnership Account",
+   "from": [
+    "s2-financial-accounting-2-07",
+    "s2-financial-accounting-2-08",
+    "s2-financial-accounting-2-09",
+    "s2-financial-accounting-3-01"
+   ],
+   "lessons": 2
+  }
+ ],
+ "checked": true
+}

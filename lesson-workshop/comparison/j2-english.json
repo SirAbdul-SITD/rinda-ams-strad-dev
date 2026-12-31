@@ -1,0 +1,459 @@
+{
+ "set": "j2-english",
+ "source": "https://lmis.nerdcportals.com.ng/viewer/jss_2/1",
+ "official": [
+  {
+   "theme": "Listening and Speaking",
+   "topic": "Debate",
+   "subtopics": [
+    "meaning",
+    "procedure",
+    "elements"
+   ],
+   "status": "partly",
+   "ours": [
+    "j2-english-3-02",
+    "p5-english-3-07",
+    "s2-english-2-05"
+   ],
+   "why": "A short debate closes the lesson on argument; procedure and roles are taught in other classes."
+  },
+  {
+   "theme": "Listening and Speaking",
+   "topic": "Oral Comprehension",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "j2-english-3-06"
+   ],
+   "why": "A full talk with note-taking."
+  },
+  {
+   "theme": "Listening and Speaking",
+   "topic": "Oral Summary",
+   "subtopics": [],
+   "status": "partly",
+   "ours": [
+    "j2-english-3-06"
+   ],
+   "why": "The main idea is said in one sentence; there is no lesson on giving a spoken summary."
+  },
+  {
+   "theme": "Reading",
+   "topic": "Reading with Fluency",
+   "subtopics": [],
+   "status": "partly",
+   "ours": [
+    "j2-english-2-09",
+    "p6-english-3-03"
+   ],
+   "why": "Speed is taught; reading aloud with expression is only in Primary 6."
+  },
+  {
+   "theme": "Reading",
+   "topic": "Reading for the Writer's Purpose",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "j2-english-1-03"
+   ],
+   "why": "Taught fully."
+  },
+  {
+   "theme": "Reading",
+   "topic": "Meanings of Words in Contexts",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "j2-english-1-07"
+   ],
+   "why": "Taught fully."
+  },
+  {
+   "theme": "Reading",
+   "topic": "Critical Reading",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "j2-english-2-04"
+   ],
+   "why": "Fact, opinion and loaded words are taught."
+  },
+  {
+   "theme": "Reading",
+   "topic": "Reading for Summary",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "j2-english-3-04",
+    "j2-english-3-09"
+   ],
+   "why": "Two lessons."
+  },
+  {
+   "theme": "Grammatical Accuracy",
+   "topic": "Nouns, Pronouns, Verbs and Adjectives",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "j2-english-1-01",
+    "j2-english-1-06"
+   ],
+   "why": "Two lessons."
+  },
+  {
+   "theme": "Grammatical Accuracy",
+   "topic": "Adverbs, Conjunctions, Prepositions and Interjections",
+   "subtopics": [],
+   "status": "partly",
+   "ours": [
+    "j2-english-2-01"
+   ],
+   "why": "The other three are taught; interjections are taught in no English note of any level, so that part must be written."
+  },
+  {
+   "theme": "Grammatical Accuracy",
+   "topic": "Direct and Indirect Speech",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "j2-english-3-05",
+    "j2-english-3-07"
+   ],
+   "why": "Two lessons."
+  },
+  {
+   "theme": "Grammatical Accuracy",
+   "topic": "Sentence types by function",
+   "subtopics": [
+    "declarative",
+    "interrogative",
+    "imperative",
+    "exclamatory"
+   ],
+   "status": "partly",
+   "ours": [
+    "p6-english-1-01",
+    "p3-english-1-04",
+    "p4-english-1-05",
+    "p2-english-3-09"
+   ],
+   "why": "Primary 6 teaches statement, command and question only; the exclamatory sentence appears only as a punctuation mark in Primary 2 and 4. The grammar names are missing."
+  },
+  {
+   "theme": "Grammatical Accuracy",
+   "topic": "Structural types of sentences",
+   "subtopics": [
+    "simple",
+    "compound",
+    "complex"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s1-english-3-01",
+    "j3-english-2-08"
+   ],
+   "why": "Taught in JSS 3 and SS 1."
+  },
+  {
+   "theme": "Grammatical Accuracy",
+   "topic": "Tenses",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "j2-english-2-05",
+    "j2-english-2-08"
+   ],
+   "why": "Perfect tenses and later futures are taught; the basic ones stand in j1-english-2-09 and 3-01."
+  },
+  {
+   "theme": "Writing",
+   "topic": "Expository and Argumentative Composition",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "j2-english-2-02",
+    "j2-english-3-02"
+   ],
+   "why": "One lesson each."
+  },
+  {
+   "theme": "Writing",
+   "topic": "Letters",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "j2-english-1-09",
+    "j2-english-2-07"
+   ],
+   "why": "Informal and formal letters."
+  },
+  {
+   "theme": "Literature",
+   "topic": "Class-appropriate plays",
+   "subtopics": [
+    "features",
+    "appreciating",
+    "acting"
+   ],
+   "status": "here",
+   "ours": [
+    "j2-english-3-10"
+   ],
+   "why": "Kinds, stage words, features and a scene to act."
+  },
+  {
+   "theme": "Literature",
+   "topic": "Skit-making",
+   "subtopics": [
+    "cultism",
+    "bullying",
+    "examination malpractice",
+    "respect",
+    "community service"
+   ],
+   "status": "partly",
+   "ours": [
+    "j2-english-3-10",
+    "j2-social-and-citizenship-studies-2-05"
+   ],
+   "why": "Students act a scene here and make a short campaign skit in Social and Citizenship Studies; no lesson teaches how to make a skit on these matters."
+  },
+  {
+   "theme": "Literature",
+   "topic": "Writing dialogues",
+   "subtopics": [],
+   "status": "elsewhere",
+   "ours": [
+    "j3-english-3-07",
+    "j1-english-3-09"
+   ],
+   "why": "Dialogue on the page is taught in JSS 3."
+  }
+ ],
+ "extra": [
+  {
+   "id": "j2-english-1-02",
+   "topic": "Revision of Sounds: Vowels: The twenty vowel sounds and the ones we often confuse",
+   "new_class": "JSS 1 (speech sounds)"
+  },
+  {
+   "id": "j2-english-1-04",
+   "topic": "Writing an Outline: Planning a composition with main points and sub-points",
+   "new_class": "none"
+  },
+  {
+   "id": "j2-english-1-05",
+   "topic": "Prose: Short Stories and Novelettes: Features, differences and the shape of a plot",
+   "new_class": "JSS 1 (prose)"
+  },
+  {
+   "id": "j2-english-1-08",
+   "topic": "Revision of Sounds: Consonants: Where consonants are made, silent letters and the endings -ed and -s",
+   "new_class": "JSS 1 (speech sounds)"
+  },
+  {
+   "id": "j2-english-1-10",
+   "topic": "Nigerian and African Folktales: Types of folktales and the trickster in different lands",
+   "new_class": "JSS 1 (folktales)"
+  },
+  {
+   "id": "j2-english-2-03",
+   "topic": "Speech Work: Stress, Rhythm and Intonation: Strong syllables in words, strong words in sentences and the tune of the voice",
+   "new_class": "none"
+  },
+  {
+   "id": "j2-english-2-06",
+   "topic": "Popular Myths and Legends: The legend of Bayajidda and the myth of the chameleon and the lizard",
+   "new_class": "JSS 1 (myths and legends)"
+  },
+  {
+   "id": "j2-english-2-10",
+   "topic": "Written Poetry: Sound, picture and rhyme scheme in a poem",
+   "new_class": "none"
+  },
+  {
+   "id": "j2-english-3-01",
+   "topic": "Active and Passive Verbs: The passive in the continuous, perfect and future tenses and with modals",
+   "new_class": "none"
+  },
+  {
+   "id": "j2-english-3-03",
+   "topic": "Speech Work: Question Tags: Difficult tags and the tune that goes with them",
+   "new_class": "none"
+  },
+  {
+   "id": "j2-english-3-08",
+   "topic": "More on Figures of Speech: Irony and Hyperbole: Saying the opposite and saying far too much",
+   "new_class": "none"
+  }
+ ],
+ "fit": "add lessons",
+ "proposal": [
+  {
+   "action": "adapt",
+   "topic": "Debate",
+   "from": [
+    "j2-english-3-02",
+    "p5-english-3-07",
+    "s2-english-2-05"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Oral Comprehension",
+   "from": [
+    "j2-english-3-06"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "write",
+   "topic": "Oral Summary",
+   "from": [
+    "j2-english-3-06"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Reading with Fluency",
+   "from": [
+    "j2-english-2-09",
+    "p6-english-3-03"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Reading for the Writer's Purpose",
+   "from": [
+    "j2-english-1-03"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Meanings of Words in Contexts",
+   "from": [
+    "j2-english-1-07"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Critical Reading",
+   "from": [
+    "j2-english-2-04"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Reading for Summary",
+   "from": [
+    "j2-english-3-04",
+    "j2-english-3-09"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Nouns, Pronouns, Verbs and Adjectives",
+   "from": [
+    "j2-english-1-01",
+    "j2-english-1-06"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "adapt",
+   "topic": "Adverbs, Conjunctions, Prepositions and Interjections",
+   "from": [
+    "j2-english-2-01"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Direct and Indirect Speech",
+   "from": [
+    "j2-english-3-05",
+    "j2-english-3-07"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "adapt",
+   "topic": "Sentence types by function",
+   "from": [
+    "p6-english-1-01",
+    "p3-english-1-04"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Structural types of sentences",
+   "from": [
+    "s1-english-3-01",
+    "j3-english-2-08"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Tenses",
+   "from": [
+    "j2-english-2-05",
+    "j2-english-2-08"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Expository and Argumentative Composition",
+   "from": [
+    "j2-english-2-02",
+    "j2-english-3-02"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Letters",
+   "from": [
+    "j2-english-1-09",
+    "j2-english-2-07"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Class-appropriate plays",
+   "from": [
+    "j2-english-3-10"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "write",
+   "topic": "Skit-making",
+   "from": [
+    "j2-english-3-10"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Writing dialogues",
+   "from": [
+    "j3-english-3-07",
+    "j1-english-3-09"
+   ],
+   "lessons": 1
+  }
+ ],
+ "checked": true
+}

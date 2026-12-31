@@ -1,0 +1,691 @@
+{
+ "set": "s2-home-management",
+ "source": "https://lmis.nerdcportals.com.ng/viewer/sss_2/27",
+ "official": [
+  {
+   "theme": "Principles of Home Management",
+   "topic": "Time Management",
+   "subtopics": [
+    "steps",
+    "time wasters",
+    "time plan"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s1-home-management-1-08"
+   ],
+   "why": "Taught in SS 1."
+  },
+  {
+   "theme": "Principles of Home Management",
+   "topic": "Energy Management",
+   "subtopics": [
+    "kinds",
+    "factors",
+    "goals"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s1-home-management-1-09"
+   ],
+   "why": "Taught in SS 1."
+  },
+  {
+   "theme": "Principles of Home Management",
+   "topic": "Fatigue",
+   "subtopics": [
+    "kinds",
+    "causes",
+    "prevention"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s1-home-management-1-09",
+    "s2-health-education-1-07"
+   ],
+   "why": "Taught in SS 1."
+  },
+  {
+   "theme": "Principles of Home Management",
+   "topic": "Work Simplification",
+   "subtopics": [
+    "principles",
+    "use in household work"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s1-home-management-1-10"
+   ],
+   "why": "Taught in SS 1."
+  },
+  {
+   "theme": "Family Living",
+   "topic": "Human and Social Skills Development",
+   "subtopics": [
+    "kinds",
+    "benefits",
+    "developing them"
+   ],
+   "status": "partly",
+   "ours": [
+    "s1-home-management-2-04",
+    "s1-home-management-2-05",
+    "s1-home-management-2-06"
+   ],
+   "why": "Single skills are taught in SS 1, not the whole."
+  },
+  {
+   "theme": "Family Living",
+   "topic": "Human Rights",
+   "subtopics": [
+    "rights of the child and of women",
+    "violation"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s1-citizenship-and-heritage-studies-2-07",
+    "j2-civic-education-2-07"
+   ],
+   "why": "Taught in Citizenship and Civic Education."
+  },
+  {
+   "theme": "Family Living",
+   "topic": "Sexually Transmitted Infections/Diseases",
+   "subtopics": [
+    "kinds",
+    "signs",
+    "prevention",
+    "care"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s2-health-education-3-04"
+   ],
+   "why": "Taught in SS 2 Health Education."
+  },
+  {
+   "theme": "Family Living",
+   "topic": "Viral Diseases",
+   "subtopics": [
+    "meaning",
+    "Ebola and COVID-19",
+    "care"
+   ],
+   "status": "partly",
+   "ours": [
+    "j3-physical-and-health-education-3-07",
+    "j1-social-and-citizenship-studies-2-09"
+   ],
+   "why": "Only touched in JSS lessons."
+  },
+  {
+   "theme": "Family Living",
+   "topic": "Courtship",
+   "subtopics": [
+    "importance",
+    "kinds",
+    "factors"
+   ],
+   "status": "here",
+   "ours": [
+    "s2-home-management-1-08"
+   ],
+   "why": "Fully taught."
+  },
+  {
+   "theme": "Family Living",
+   "topic": "Marriage and planning a family",
+   "subtopics": [
+    "kinds",
+    "tips",
+    "money plan"
+   ],
+   "status": "here",
+   "ours": [
+    "s2-home-management-1-09",
+    "s2-home-management-1-10"
+   ],
+   "why": "Two full lessons."
+  },
+  {
+   "theme": "Feeding the Family",
+   "topic": "Scientific Study of Food Nutrients and Effect of Heat on Nutrients",
+   "subtopics": [
+    "tests",
+    "effect of heat"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s1-foods-and-nutrition-1-09",
+    "s1-foods-and-nutrition-1-10"
+   ],
+   "why": "Taught in SS 1 Foods and Nutrition."
+  },
+  {
+   "theme": "Feeding the Family",
+   "topic": "Food Storage and Preservation",
+   "subtopics": [
+    "guidelines",
+    "methods",
+    "practical"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s2-foods-and-nutrition-3-06",
+    "s2-foods-and-nutrition-3-07",
+    "s2-foods-and-nutrition-3-08",
+    "s2-foods-and-nutrition-3-09",
+    "s2-foods-and-nutrition-3-10"
+   ],
+   "why": "Taught in SS 2 Foods and Nutrition."
+  },
+  {
+   "theme": "Feeding the Family",
+   "topic": "Flour and Flour Mixture",
+   "subtopics": [
+    "kinds",
+    "methods",
+    "problems",
+    "baking"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s2-foods-and-nutrition-1-09",
+    "s2-foods-and-nutrition-1-10",
+    "s2-foods-and-nutrition-2-01",
+    "s2-foods-and-nutrition-2-02",
+    "s2-foods-and-nutrition-2-03",
+    "s2-foods-and-nutrition-2-04",
+    "s2-foods-and-nutrition-2-05"
+   ],
+   "why": "Taught in SS 2 Foods and Nutrition."
+  },
+  {
+   "theme": "Clothing the Family",
+   "topic": "Laundry equipment and Tools",
+   "subtopics": [
+    "kinds",
+    "use",
+    "care"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "j2-home-economics-2-02"
+   ],
+   "why": "Taught only at JSS 2 level."
+  },
+  {
+   "theme": "Clothing the Family",
+   "topic": "Laundry Agents",
+   "subtopics": [
+    "kinds",
+    "use",
+    "safety",
+    "making one"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "j2-home-economics-2-02"
+   ],
+   "why": "Taught only at JSS 2 level."
+  },
+  {
+   "theme": "Clothing the Family",
+   "topic": "Stains and Stain Removal",
+   "subtopics": [
+    "kinds",
+    "agents",
+    "steps"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "j2-home-economics-2-04"
+   ],
+   "why": "Taught only at JSS 2 level."
+  },
+  {
+   "theme": "Clothing the Family",
+   "topic": "Laundry Processes",
+   "subtopics": [
+    "steps",
+    "practical"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "j2-home-economics-2-03",
+    "j2-home-economics-2-05"
+   ],
+   "why": "Taught only at JSS 2 level."
+  },
+  {
+   "theme": "Clothing the Family",
+   "topic": "Storage of Clothing and Household Articles",
+   "subtopics": [
+    "methods",
+    "places",
+    "practical"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "j2-home-economics-2-06"
+   ],
+   "why": "Taught only at JSS 2 level."
+  },
+  {
+   "theme": "Housing the Family",
+   "topic": "Interior Decoration",
+   "subtopics": [
+    "principles",
+    "guidelines",
+    "flowers"
+   ],
+   "status": "here",
+   "ours": [
+    "s2-home-management-2-07",
+    "s2-home-management-2-08",
+    "s2-home-management-2-09",
+    "s2-home-management-2-10"
+   ],
+   "why": "Four full lessons."
+  },
+  {
+   "theme": "Housing the Family",
+   "topic": "Maintenance and Care of Home",
+   "subtopics": [
+    "cleaning tools and agents",
+    "surfaces",
+    "furnishings"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s2-home-management-3-02",
+    "s1-home-management-3-02",
+    "s1-home-management-3-03"
+   ],
+   "why": "Floors here; the other parts are fully taught in SS 1.",
+   "corrected": true
+  },
+  {
+   "theme": "Consumer Education",
+   "topic": "Consumer Education/Legislation",
+   "subtopics": [
+    "importance",
+    "agencies"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s3-foods-and-nutrition-1-01",
+    "s3-commerce-2-05"
+   ],
+   "why": "Taught in SS 3."
+  },
+  {
+   "theme": "Consumer Education",
+   "topic": "Principles of Consumer education",
+   "subtopics": [
+    "importance",
+    "principles"
+   ],
+   "status": "partly",
+   "ours": [
+    "s2-home-management-1-06",
+    "s2-home-management-1-07"
+   ],
+   "why": "Wise buying is taught, not the principles."
+  },
+  {
+   "theme": "Consumer Education",
+   "topic": "Consumer Agents",
+   "subtopics": [
+    "kinds",
+    "roles"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s3-foods-and-nutrition-1-01",
+    "s3-commerce-2-05"
+   ],
+   "why": "Taught in SS 3."
+  },
+  {
+   "theme": "Consumer Education",
+   "topic": "Environmental Consumption Practices",
+   "subtopics": [
+    "friendly and harmful practices",
+    "effects",
+    "promoting"
+   ],
+   "status": "partly",
+   "ours": [
+    "s2-marketing-3-08",
+    "s1-marketing-3-06"
+   ],
+   "why": "Only touched from the seller's side in Marketing; nothing for the household."
+  }
+ ],
+ "extra": [
+  {
+   "id": "s2-home-management-1-01",
+   "topic": "Money income, goods and services, and joy: kinds and sources of income",
+   "new_class": "none"
+  },
+  {
+   "id": "s2-home-management-1-02",
+   "topic": "Patterns of spending and a budget for an uneven income",
+   "new_class": "none"
+  },
+  {
+   "id": "s2-home-management-1-03",
+   "topic": "Reasons, places and rules for saving; using a bank safely",
+   "new_class": "none"
+  },
+  {
+   "id": "s2-home-management-1-04",
+   "topic": "Kinds of credit, its real cost and the danger of debt",
+   "new_class": "none"
+  },
+  {
+   "id": "s2-home-management-1-05",
+   "topic": "Risk, insurance and pension",
+   "new_class": "none"
+  },
+  {
+   "id": "s2-home-management-2-01",
+   "topic": "The school child at home and choosing good child care",
+   "new_class": "none"
+  },
+  {
+   "id": "s2-home-management-2-02",
+   "topic": "Living with a disability: help, respect and a home without barriers",
+   "new_class": "none"
+  },
+  {
+   "id": "s2-home-management-2-03",
+   "topic": "Older people: changes, needs and good days together",
+   "new_class": "none"
+  },
+  {
+   "id": "s2-home-management-2-04",
+   "topic": "Caring for a sick person at home; practical: temperature, pulse and washing hands",
+   "new_class": "none"
+  },
+  {
+   "id": "s2-home-management-2-05",
+   "topic": "The first aid box and help in common emergencies; practical",
+   "new_class": "none"
+  },
+  {
+   "id": "s2-home-management-2-06",
+   "topic": "Violence and abuse in the family: recognising it and getting help",
+   "new_class": "none"
+  },
+  {
+   "id": "s2-home-management-3-01",
+   "topic": "Power of appliances, units and the light bill",
+   "new_class": "none"
+  },
+  {
+   "id": "s2-home-management-3-03",
+   "topic": "Generator, inverter, solar panels and lamps when there is no light",
+   "new_class": "none"
+  },
+  {
+   "id": "s2-home-management-3-04",
+   "topic": "A clean, green and useful compound",
+   "new_class": "none"
+  },
+  {
+   "id": "s2-home-management-3-05",
+   "topic": "Clothes for babies, mothers to be, older people, sick people and workers",
+   "new_class": "none"
+  },
+  {
+   "id": "s2-home-management-3-06",
+   "topic": "Meals to carry: planning, packing and keeping them safe; practical",
+   "new_class": "none"
+  },
+  {
+   "id": "s2-home-management-3-07",
+   "topic": "A family plan for fire, flood, storm and heat",
+   "new_class": "none"
+  },
+  {
+   "id": "s2-home-management-3-08",
+   "topic": "Phones, smart things and children online: use, cost and limits",
+   "new_class": "none"
+  },
+  {
+   "id": "s2-home-management-3-09",
+   "topic": "From a problem at home to a solution: planning, doing and reporting",
+   "new_class": "none"
+  },
+  {
+   "id": "s2-home-management-3-10",
+   "topic": "Question words, planned answers and a mixed test of SS 2",
+   "new_class": "none"
+  }
+ ],
+ "fit": "rebuild the year",
+ "proposal": [
+  {
+   "action": "adapt",
+   "topic": "Time Management",
+   "from": [
+    "s1-home-management-1-08"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Energy Management",
+   "from": [
+    "s1-home-management-1-09"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Fatigue",
+   "from": [
+    "s1-home-management-1-09",
+    "s2-health-education-1-07"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Work Simplification",
+   "from": [
+    "s1-home-management-1-10"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "write",
+   "topic": "Human and Social Skills Development",
+   "from": [
+    "s1-home-management-2-04",
+    "s1-home-management-2-05",
+    "s1-home-management-2-06"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Human Rights",
+   "from": [
+    "s1-citizenship-and-heritage-studies-2-07",
+    "j2-civic-education-2-07"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Sexually Transmitted Infections/Diseases",
+   "from": [
+    "s2-health-education-3-04"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "write",
+   "topic": "Viral Diseases",
+   "from": [
+    "j3-physical-and-health-education-3-07",
+    "j1-social-and-citizenship-studies-2-09"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Courtship",
+   "from": [
+    "s2-home-management-1-08"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Marriage and planning a family",
+   "from": [
+    "s2-home-management-1-09",
+    "s2-home-management-1-10"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "adapt",
+   "topic": "Scientific Study of Food Nutrients and Effect of Heat on Nutrients",
+   "from": [
+    "s1-foods-and-nutrition-1-09",
+    "s1-foods-and-nutrition-1-10"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "adapt",
+   "topic": "Food Storage and Preservation",
+   "from": [
+    "s2-foods-and-nutrition-3-06",
+    "s2-foods-and-nutrition-3-07",
+    "s2-foods-and-nutrition-3-08",
+    "s2-foods-and-nutrition-3-09",
+    "s2-foods-and-nutrition-3-10"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "adapt",
+   "topic": "Flour and Flour Mixture",
+   "from": [
+    "s2-foods-and-nutrition-1-09",
+    "s2-foods-and-nutrition-1-10",
+    "s2-foods-and-nutrition-2-01",
+    "s2-foods-and-nutrition-2-02",
+    "s2-foods-and-nutrition-2-03",
+    "s2-foods-and-nutrition-2-04",
+    "s2-foods-and-nutrition-2-05"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "adapt",
+   "topic": "Laundry equipment and Tools",
+   "from": [
+    "j2-home-economics-2-02"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Laundry Agents",
+   "from": [
+    "j2-home-economics-2-02"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Stains and Stain Removal",
+   "from": [
+    "j2-home-economics-2-04"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Laundry Processes",
+   "from": [
+    "j2-home-economics-2-03",
+    "j2-home-economics-2-05"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Storage of Clothing and Household Articles",
+   "from": [
+    "j2-home-economics-2-06"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Interior Decoration",
+   "from": [
+    "s2-home-management-2-07",
+    "s2-home-management-2-08",
+    "s2-home-management-2-09",
+    "s2-home-management-2-10"
+   ],
+   "lessons": 3
+  },
+  {
+   "action": "adapt",
+   "topic": "Maintenance and Care of Home",
+   "from": [
+    "s2-home-management-3-02",
+    "s1-home-management-3-02",
+    "s1-home-management-3-03"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Consumer Education/Legislation",
+   "from": [
+    "s3-foods-and-nutrition-1-01",
+    "s3-commerce-2-05"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "write",
+   "topic": "Principles of Consumer education",
+   "from": [
+    "s2-home-management-1-06",
+    "s2-home-management-1-07"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Consumer Agents",
+   "from": [
+    "s3-foods-and-nutrition-1-01",
+    "s3-commerce-2-05"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "write",
+   "topic": "Environmental Consumption Practices",
+   "from": [
+    "s2-marketing-3-08",
+    "s1-marketing-3-06"
+   ],
+   "lessons": 1
+  }
+ ],
+ "checked": true
+}

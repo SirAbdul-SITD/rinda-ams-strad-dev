@@ -1,0 +1,432 @@
+{
+ "set": "p1-maths",
+ "source": "https://lmis.nerdcportals.com.ng/viewer/pry_1/2",
+ "official": [
+  {
+   "theme": "Number and Numeration",
+   "topic": "Whole numbers 1 to 5",
+   "subtopics": [
+    "sorting",
+    "counting",
+    "writing"
+   ],
+   "status": "here",
+   "ours": [
+    "p1-maths-1-01",
+    "p1-maths-1-02",
+    "p1-maths-1-03"
+   ],
+   "why": "Fully taught."
+  },
+  {
+   "theme": "Number and Numeration",
+   "topic": "Whole number 0",
+   "subtopics": [
+    "nothing is there"
+   ],
+   "status": "here",
+   "ours": [
+    "p1-maths-1-04"
+   ],
+   "why": "Fully taught."
+  },
+  {
+   "theme": "Number and Numeration",
+   "topic": "Whole numbers 6 to 9",
+   "subtopics": [
+    "counting",
+    "writing"
+   ],
+   "status": "here",
+   "ours": [
+    "p1-maths-1-05",
+    "p1-maths-1-06"
+   ],
+   "why": "Fully taught."
+  },
+  {
+   "theme": "Number and Numeration",
+   "topic": "Whole number 10",
+   "subtopics": [
+    "bundle of ten"
+   ],
+   "status": "here",
+   "ours": [
+    "p1-maths-1-07"
+   ],
+   "why": "Fully taught."
+  },
+  {
+   "theme": "Number and Numeration",
+   "topic": "Whole numbers 1 to 99",
+   "subtopics": [
+    "tens and units"
+   ],
+   "status": "here",
+   "ours": [
+    "p1-maths-2-03",
+    "p1-maths-2-08",
+    "p1-maths-3-01"
+   ],
+   "why": "Fully taught."
+  },
+  {
+   "theme": "Number and Numeration",
+   "topic": "Quantitative aptitude on addition and subtraction",
+   "subtopics": [
+    "number patterns and puzzles"
+   ],
+   "status": "partly",
+   "ours": [
+    "p1-maths-2-02",
+    "p1-maths-3-03"
+   ],
+   "why": "Stories and hidden numbers only; no number puzzles of this kind."
+  },
+  {
+   "theme": "Number and Numeration",
+   "topic": "Quantitative aptitude on ordering",
+   "subtopics": [
+    "the signs for less and greater"
+   ],
+   "status": "partly",
+   "ours": [
+    "p1-maths-1-08",
+    "p1-maths-3-02"
+   ],
+   "why": "Ordering in words; the two signs come in Primary 2."
+  },
+  {
+   "theme": "Number and Numeration",
+   "topic": "Fractions",
+   "subtopics": [
+    "equal parts",
+    "half",
+    "quarter"
+   ],
+   "status": "here",
+   "ours": [
+    "p1-maths-2-06",
+    "p1-maths-2-07"
+   ],
+   "why": "Fully taught."
+  },
+  {
+   "theme": "Basic Operations",
+   "topic": "Addition",
+   "subtopics": [
+    "sums to 18",
+    "two-digit numbers to 40 without renaming"
+   ],
+   "status": "partly",
+   "ours": [
+    "p1-maths-1-09",
+    "p1-maths-1-10",
+    "p1-maths-2-04"
+   ],
+   "why": "Sums to 18 are there; two-digit sums come in Primary 2."
+  },
+  {
+   "theme": "Basic Operations",
+   "topic": "Subtraction",
+   "subtopics": [
+    "from 9",
+    "from 18"
+   ],
+   "status": "here",
+   "ours": [
+    "p1-maths-2-01",
+    "p1-maths-2-02",
+    "p1-maths-2-05"
+   ],
+   "why": "Fully taught."
+  },
+  {
+   "theme": "Basic Operations",
+   "topic": "Open sentences (1)",
+   "subtopics": [
+    "missing number in addition"
+   ],
+   "status": "here",
+   "ours": [
+    "p1-maths-3-03"
+   ],
+   "why": "The hidden number."
+  },
+  {
+   "theme": "Basic Operations",
+   "topic": "Open sentences (2)",
+   "subtopics": [
+    "missing number in subtraction"
+   ],
+   "status": "here",
+   "ours": [
+    "p1-maths-3-03"
+   ],
+   "why": "In the same lesson; it could have a lesson of its own."
+  },
+  {
+   "theme": "Basic Operations",
+   "topic": "Money",
+   "subtopics": [
+    "coins",
+    "adding",
+    "change",
+    "tracing coins",
+    "parts of a naira"
+   ],
+   "status": "here",
+   "ours": [
+    "p1-maths-2-09",
+    "p1-maths-3-04"
+   ],
+   "why": "50 kobo, 1 and 2 naira coins and 100 kobo = 1 naira are taught, then paying and change; only the tracing of coins should be added as an activity."
+  },
+  {
+   "theme": "Mensuration and Geometry",
+   "topic": "Length",
+   "subtopics": [
+    "long and short",
+    "measuring with the body"
+   ],
+   "status": "here",
+   "ours": [
+    "p1-maths-2-10"
+   ],
+   "why": "Fully taught."
+  },
+  {
+   "theme": "Mensuration and Geometry",
+   "topic": "Time",
+   "subtopics": [
+    "times of the day",
+    "events"
+   ],
+   "status": "here",
+   "ours": [
+    "p1-maths-3-05"
+   ],
+   "why": "Fully taught."
+  },
+  {
+   "theme": "Mensuration and Geometry",
+   "topic": "Weight",
+   "subtopics": [
+    "heavy and light"
+   ],
+   "status": "here",
+   "ours": [
+    "p1-maths-3-07"
+   ],
+   "why": "Fully taught."
+  },
+  {
+   "theme": "Mensuration and Geometry",
+   "topic": "Three-dimensional shapes",
+   "subtopics": [
+    "box, dice, tin, ball"
+   ],
+   "status": "here",
+   "ours": [
+    "p1-maths-3-08"
+   ],
+   "why": "Fully taught."
+  },
+  {
+   "theme": "Mensuration and Geometry",
+   "topic": "Two-dimensional shapes",
+   "subtopics": [
+    "square, rectangle, triangle, circle"
+   ],
+   "status": "here",
+   "ours": [
+    "p1-maths-3-09"
+   ],
+   "why": "Fully taught."
+  },
+  {
+   "theme": "Mensuration and Geometry",
+   "topic": "Data collection",
+   "subtopics": [
+    "ages and heights of pupils"
+   ],
+   "status": "here",
+   "ours": [
+    "p1-maths-3-10"
+   ],
+   "why": "A picture chart is made; ages and heights can be used as a second example."
+  }
+ ],
+ "extra": [
+  {
+   "id": "p1-maths-3-06",
+   "topic": "Reading the clock: o'clock",
+   "new_class": "Primary 2 (Time)"
+  }
+ ],
+ "fit": "add lessons",
+ "proposal": [
+  {
+   "action": "keep",
+   "topic": "Whole numbers 1 to 5",
+   "from": [
+    "p1-maths-1-01",
+    "p1-maths-1-02",
+    "p1-maths-1-03"
+   ],
+   "lessons": 3
+  },
+  {
+   "action": "keep",
+   "topic": "Whole number 0",
+   "from": [
+    "p1-maths-1-04"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Whole numbers 6 to 9",
+   "from": [
+    "p1-maths-1-05",
+    "p1-maths-1-06"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Whole number 10",
+   "from": [
+    "p1-maths-1-07"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Whole numbers 1 to 99",
+   "from": [
+    "p1-maths-2-03",
+    "p1-maths-2-08",
+    "p1-maths-3-01"
+   ],
+   "lessons": 3
+  },
+  {
+   "action": "write",
+   "topic": "Quantitative aptitude on addition and subtraction",
+   "from": [
+    "p1-maths-3-03"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Quantitative aptitude on ordering",
+   "from": [
+    "p2-maths-1-04"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Fractions",
+   "from": [
+    "p1-maths-2-06",
+    "p1-maths-2-07"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "adapt",
+   "topic": "Addition",
+   "from": [
+    "p2-maths-1-05"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Subtraction",
+   "from": [
+    "p1-maths-2-01",
+    "p1-maths-2-02",
+    "p1-maths-2-05"
+   ],
+   "lessons": 3
+  },
+  {
+   "action": "keep",
+   "topic": "Open sentences (1)",
+   "from": [
+    "p1-maths-3-03"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Open sentences (2)",
+   "from": [
+    "p1-maths-3-03"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Money",
+   "from": [
+    "p1-maths-2-09",
+    "p1-maths-3-04"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Length",
+   "from": [
+    "p1-maths-2-10"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Time",
+   "from": [
+    "p1-maths-3-05"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Weight",
+   "from": [
+    "p1-maths-3-07"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Three-dimensional shapes",
+   "from": [
+    "p1-maths-3-08"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Two-dimensional shapes",
+   "from": [
+    "p1-maths-3-09"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Data collection",
+   "from": [
+    "p1-maths-3-10"
+   ],
+   "lessons": 1
+  }
+ ],
+ "checked": true
+}

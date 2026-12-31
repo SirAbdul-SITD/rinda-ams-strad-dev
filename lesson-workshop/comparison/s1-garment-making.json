@@ -1,0 +1,388 @@
+{
+ "set": "s1-garment-making",
+ "source": "https://lmis.nerdcportals.com.ng/viewer/s1_trades/2",
+ "official": [
+  {
+   "theme": "Introduction to fashion design and garment making",
+   "topic": "Career opportunities in garment making",
+   "subtopics": [
+    "terms",
+    "reasons for clothes",
+    "careers"
+   ],
+   "status": "here",
+   "ours": [
+    "s1-garment-making-1-01",
+    "s1-garment-making-1-06"
+   ],
+   "why": "Taught."
+  },
+  {
+   "theme": "Introduction to fashion design and garment making",
+   "topic": "Elements and principles of garment design",
+   "subtopics": [
+    "principles",
+    "elements",
+    "colour wheel"
+   ],
+   "status": "here",
+   "ours": [
+    "s1-garment-making-1-03"
+   ],
+   "why": "Taught; the colour wheel stands only in s2-home-management-2-07."
+  },
+  {
+   "theme": "Introduction to fashion design and garment making",
+   "topic": "Economic Importance of Garment Making",
+   "subtopics": [
+    "importance"
+   ],
+   "status": "here",
+   "ours": [
+    "s1-garment-making-1-05"
+   ],
+   "why": "Fully taught."
+  },
+  {
+   "theme": "Introduction to fashion design and garment making",
+   "topic": "Entrepreneurial awareness and entrepreneurship",
+   "subtopics": [
+    "terms",
+    "qualities",
+    "importance"
+   ],
+   "status": "here",
+   "ours": [
+    "s1-garment-making-1-06"
+   ],
+   "why": "Fully taught."
+  },
+  {
+   "theme": "Introduction to fashion design and garment making",
+   "topic": "Safety Precautions in garment making",
+   "subtopics": [
+    "rules",
+    "tools",
+    "first aid"
+   ],
+   "status": "here",
+   "ours": [
+    "s1-garment-making-1-10",
+    "s1-garment-making-1-08"
+   ],
+   "why": "Taught; first aid for a sprain is a small gap."
+  },
+  {
+   "theme": "Introduction to fashion design and garment making",
+   "topic": "Use and care of sewing tools and equipment",
+   "subtopics": [
+    "kinds",
+    "choice",
+    "machine and its parts"
+   ],
+   "status": "here",
+   "ours": [
+    "s1-garment-making-1-08",
+    "s1-garment-making-2-01",
+    "s1-garment-making-2-02"
+   ],
+   "why": "Three full lessons."
+  },
+  {
+   "theme": "Introduction to fashion design and garment making",
+   "topic": "Sewing machine faults and remedies",
+   "subtopics": [
+    "care",
+    "causes",
+    "correcting"
+   ],
+   "status": "here",
+   "ours": [
+    "s1-garment-making-2-03",
+    "s1-garment-making-2-04"
+   ],
+   "why": "Two full lessons."
+  },
+  {
+   "theme": "Introduction to fashion design and garment making",
+   "topic": "Sources, classification and types of fabric",
+   "subtopics": [
+    "sources",
+    "terms",
+    "tests"
+   ],
+   "status": "here",
+   "ours": [
+    "s1-garment-making-1-02"
+   ],
+   "why": "Fully taught."
+  },
+  {
+   "theme": "Sewing processes and styles features",
+   "topic": "Guidelines for taking body measurement",
+   "subtopics": [
+    "reasons",
+    "body parts",
+    "recording"
+   ],
+   "status": "here",
+   "ours": [
+    "s1-garment-making-3-05",
+    "s1-garment-making-3-06"
+   ],
+   "why": "Two full lessons."
+  },
+  {
+   "theme": "Sewing processes and styles features",
+   "topic": "Basic Stitches, Seams and Seam/edge Finishing",
+   "subtopics": [
+    "stitches",
+    "seams",
+    "finishing"
+   ],
+   "status": "here",
+   "ours": [
+    "s1-garment-making-2-05",
+    "s1-garment-making-2-06",
+    "s1-garment-making-2-07",
+    "s1-garment-making-2-08"
+   ],
+   "why": "Four full lessons."
+  },
+  {
+   "theme": "Sewing processes and styles features",
+   "topic": "Disposal of fullness in garment",
+   "subtopics": [
+    "methods",
+    "choice",
+    "practice"
+   ],
+   "status": "here",
+   "ours": [
+    "s1-garment-making-2-09",
+    "s1-garment-making-2-10"
+   ],
+   "why": "Two full lessons."
+  },
+  {
+   "theme": "Sewing processes and styles features",
+   "topic": "Facings and interfacing",
+   "subtopics": [
+    "functions",
+    "kinds",
+    "choice",
+    "practice"
+   ],
+   "status": "here",
+   "ours": [
+    "s1-garment-making-3-01",
+    "s1-garment-making-3-02"
+   ],
+   "why": "Two full lessons."
+  },
+  {
+   "theme": "Sewing processes and styles features",
+   "topic": "Openings and Fasteners",
+   "subtopics": [
+    "kinds",
+    "choice",
+    "practice"
+   ],
+   "status": "here",
+   "ours": [
+    "s1-garment-making-3-03",
+    "s1-garment-making-3-04"
+   ],
+   "why": "Two full lessons."
+  },
+  {
+   "theme": "Sewing processes and styles features",
+   "topic": "Methods of cutting out fabrics for sewing garments",
+   "subtopics": [
+    "laying and cutting"
+   ],
+   "status": "here",
+   "ours": [
+    "s1-garment-making-1-09"
+   ],
+   "why": "Taught. The page was read again by the checker."
+  },
+  {
+   "theme": "Exhibition of products",
+   "topic": "Packaging and exhibition of products",
+   "subtopics": [
+    "material",
+    "packing",
+    "showing"
+   ],
+   "status": "here",
+   "ours": [
+    "s1-garment-making-3-10"
+   ],
+   "why": "Fully taught."
+  }
+ ],
+ "extra": [
+  {
+   "id": "s1-garment-making-1-04",
+   "topic": "Practical: the working drawing and the style sheet",
+   "new_class": "SS 2 Garment Making: Sketching of fashion style"
+  },
+  {
+   "id": "s1-garment-making-1-07",
+   "topic": "Planning a small order: job card, time and batch work",
+   "new_class": "none"
+  },
+  {
+   "id": "s1-garment-making-3-07",
+   "topic": "The concept of patterns and the ways of obtaining them",
+   "new_class": "SS 2 Garment Making: Concept and methods of obtaining patterns"
+  },
+  {
+   "id": "s1-garment-making-3-08",
+   "topic": "Practical: planning and cutting a buba",
+   "new_class": "none"
+  },
+  {
+   "id": "s1-garment-making-3-09",
+   "topic": "Practical: sewing and judging the buba; looking back on the year",
+   "new_class": "none"
+  }
+ ],
+ "fit": "good",
+ "proposal": [
+  {
+   "action": "keep",
+   "topic": "Career opportunities in garment making",
+   "from": [
+    "s1-garment-making-1-01",
+    "s1-garment-making-1-06"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Elements and principles of garment design",
+   "from": [
+    "s1-garment-making-1-03"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Economic Importance of Garment Making",
+   "from": [
+    "s1-garment-making-1-05"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Entrepreneurial awareness and entrepreneurship",
+   "from": [
+    "s1-garment-making-1-06"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Safety Precautions in garment making",
+   "from": [
+    "s1-garment-making-1-10",
+    "s1-garment-making-1-08"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Use and care of sewing tools and equipment",
+   "from": [
+    "s1-garment-making-1-08",
+    "s1-garment-making-2-01",
+    "s1-garment-making-2-02"
+   ],
+   "lessons": 3
+  },
+  {
+   "action": "keep",
+   "topic": "Sewing machine faults and remedies",
+   "from": [
+    "s1-garment-making-2-03",
+    "s1-garment-making-2-04"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Sources, classification and types of fabric",
+   "from": [
+    "s1-garment-making-1-02"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Guidelines for taking body measurement",
+   "from": [
+    "s1-garment-making-3-05",
+    "s1-garment-making-3-06"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Basic Stitches, Seams and Seam/edge Finishing",
+   "from": [
+    "s1-garment-making-2-05",
+    "s1-garment-making-2-06",
+    "s1-garment-making-2-07",
+    "s1-garment-making-2-08"
+   ],
+   "lessons": 4
+  },
+  {
+   "action": "keep",
+   "topic": "Disposal of fullness in garment",
+   "from": [
+    "s1-garment-making-2-09",
+    "s1-garment-making-2-10"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Facings and interfacing",
+   "from": [
+    "s1-garment-making-3-01",
+    "s1-garment-making-3-02"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Openings and Fasteners",
+   "from": [
+    "s1-garment-making-3-03",
+    "s1-garment-making-3-04"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Methods of cutting out fabrics for sewing garments",
+   "from": [
+    "s1-garment-making-1-09"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Packaging and exhibition of products",
+   "from": [
+    "s1-garment-making-3-10"
+   ],
+   "lessons": 1
+  }
+ ],
+ "checked": true
+}

@@ -1,0 +1,444 @@
+{
+ "set": "p2-cultural-and-creative-arts",
+ "source": "https://lmis.nerdcportals.com.ng/viewer/pry_2/12",
+ "official": [
+  {
+   "theme": "Arts and Crafts",
+   "topic": "Drawing simple objects",
+   "subtopics": [
+    "looking",
+    "shape",
+    "size",
+    "shade"
+   ],
+   "status": "partly",
+   "ours": [
+    "p2-cultural-and-creative-arts-1-02",
+    "p2-cultural-and-creative-arts-1-03"
+   ],
+   "why": "Pictures from shapes and sizes; drawing a real thing by looking is in Primary 1 and 3."
+  },
+  {
+   "theme": "Arts and Crafts",
+   "topic": "Colouring tools and materials",
+   "subtopics": [
+    "names",
+    "use"
+   ],
+   "status": "partly",
+   "ours": [
+    "p2-cultural-and-creative-arts-1-04"
+   ],
+   "why": "Crayons are used well; the tools have no lesson."
+  },
+  {
+   "theme": "Arts and Crafts",
+   "topic": "Cutting patterns",
+   "subtopics": [
+    "meaning",
+    "tools",
+    "safety",
+    "cutting"
+   ],
+   "status": "partly",
+   "ours": [
+    "p2-cultural-and-creative-arts-2-01",
+    "p2-cultural-and-creative-arts-3-04"
+   ],
+   "why": "Patterns are taught, safe cutting is in our old Basic Technology."
+  },
+  {
+   "theme": "Arts and Crafts",
+   "topic": "Craft methods and materials",
+   "subtopics": [
+    "plaiting, moulding, beading, stitching"
+   ],
+   "status": "here",
+   "ours": [
+    "p2-cultural-and-creative-arts-1-08",
+    "p2-cultural-and-creative-arts-1-09",
+    "p2-cultural-and-creative-arts-3-08"
+   ],
+   "why": "Fully taught."
+  },
+  {
+   "theme": "Arts and Crafts",
+   "topic": "Functional arts",
+   "subtopics": [
+    "useful and beautiful things"
+   ],
+   "status": "here",
+   "ours": [
+    "p2-cultural-and-creative-arts-1-04",
+    "p2-cultural-and-creative-arts-1-05"
+   ],
+   "why": "Fully taught; things made from used materials can be added."
+  },
+  {
+   "theme": "Arts and Crafts",
+   "topic": "Paper decorations",
+   "subtopics": [
+    "paper chain",
+    "crown"
+   ],
+   "status": "here",
+   "ours": [
+    "p2-cultural-and-creative-arts-2-05",
+    "p2-cultural-and-creative-arts-3-04",
+    "p2-cultural-and-creative-arts-2-03",
+    "p2-cultural-and-creative-arts-2-04"
+   ],
+   "why": "Fully taught."
+  },
+  {
+   "theme": "Arts and Crafts",
+   "topic": "Basic shapes",
+   "subtopics": [
+    "circle, oval, square, rectangle, triangle"
+   ],
+   "status": "here",
+   "ours": [
+    "p2-cultural-and-creative-arts-1-01",
+    "p2-cultural-and-creative-arts-1-03"
+   ],
+   "why": "Fully taught."
+  },
+  {
+   "theme": "Arts and Crafts",
+   "topic": "Lines",
+   "subtopics": [
+    "kinds of lines"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "p1-cultural-and-creative-arts-1-02",
+    "p3-cultural-and-creative-arts-2-01",
+    "p3-cultural-and-creative-arts-2-02"
+   ],
+   "why": "Taught in Primary 1 and Primary 3."
+  },
+  {
+   "theme": "Arts and Crafts",
+   "topic": "Colouring",
+   "subtopics": [
+    "mixing",
+    "toning",
+    "shading",
+    "tinting"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "p4-cultural-and-creative-arts-2-01",
+    "p4-cultural-and-creative-arts-3-01"
+   ],
+   "why": "Taught in Primary 4; light and dark colours also in p2-basic-science-2-01."
+  },
+  {
+   "theme": "Arts and Crafts",
+   "topic": "Print",
+   "subtopics": [
+    "methods",
+    "materials",
+    "leaf and hand prints"
+   ],
+   "status": "here",
+   "ours": [
+    "p2-cultural-and-creative-arts-3-03",
+    "p2-cultural-and-creative-arts-3-01",
+    "p2-cultural-and-creative-arts-3-02",
+    "p2-cultural-and-creative-arts-2-02"
+   ],
+   "why": "Fully taught."
+  },
+  {
+   "theme": "Culture and Traditions",
+   "topic": "Make up",
+   "subtopics": [
+    "meaning",
+    "materials",
+    "simple make up"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "p1-cultural-and-creative-arts-3-08",
+    "p1-cultural-and-creative-arts-3-09"
+   ],
+   "why": "Taught in Primary 1."
+  },
+  {
+   "theme": "Culture and Traditions",
+   "topic": "Cultural ceremonies in Nigeria",
+   "subtopics": [
+    "festivals"
+   ],
+   "status": "here",
+   "ours": [
+    "p2-cultural-and-creative-arts-1-10",
+    "p2-cultural-and-creative-arts-2-10",
+    "p2-cultural-and-creative-arts-3-09"
+   ],
+   "why": "Fully taught."
+  },
+  {
+   "theme": "Performing Arts and Entertainment",
+   "topic": "Writing the musical alphabets",
+   "subtopics": [
+    "the letters A to G",
+    "a song with them"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "j1-cultural-and-creative-arts-1-07"
+   ],
+   "why": "JSS 1 teaches the letters A to G as note names; must be made much easier."
+  },
+  {
+   "theme": "Performing Arts and Entertainment",
+   "topic": "Traditional songs",
+   "subtopics": [
+    "folk songs",
+    "songs for work and play"
+   ],
+   "status": "here",
+   "ours": [
+    "p2-cultural-and-creative-arts-1-06",
+    "p2-cultural-and-creative-arts-1-07"
+   ],
+   "why": "Fully taught."
+  },
+  {
+   "theme": "Performing Arts and Entertainment",
+   "topic": "Traditional dance",
+   "subtopics": [
+    "dances of our peoples"
+   ],
+   "status": "here",
+   "ours": [
+    "p2-cultural-and-creative-arts-2-06",
+    "p2-cultural-and-creative-arts-2-07"
+   ],
+   "why": "Fully taught."
+  },
+  {
+   "theme": "Performing Arts and Entertainment",
+   "topic": "Storytelling",
+   "subtopics": [
+    "listening",
+    "telling"
+   ],
+   "status": "here",
+   "ours": [
+    "p2-cultural-and-creative-arts-3-05"
+   ],
+   "why": "Fully taught."
+  },
+  {
+   "theme": "Performing Arts and Entertainment",
+   "topic": "Morals and values",
+   "subtopics": [
+    "lessons of stories"
+   ],
+   "status": "partly",
+   "ours": [
+    "p2-cultural-and-creative-arts-3-05"
+   ],
+   "why": "Only as the end of one story."
+  },
+  {
+   "theme": "Performing Arts and Entertainment",
+   "topic": "Playing roles",
+   "subtopics": [
+    "face, voice, body",
+    "a small play"
+   ],
+   "status": "here",
+   "ours": [
+    "p2-cultural-and-creative-arts-3-06",
+    "p2-cultural-and-creative-arts-3-07"
+   ],
+   "why": "Fully taught."
+  }
+ ],
+ "extra": [
+  {
+   "id": "p2-cultural-and-creative-arts-2-08",
+   "topic": "High, middle and low sounds",
+   "new_class": "none found in the new lists of Primary 1 and Primary 2"
+  },
+  {
+   "id": "p2-cultural-and-creative-arts-2-09",
+   "topic": "Tunes that go up, go down or stay",
+   "new_class": "none found in the new lists of Primary 1 and Primary 2"
+  },
+  {
+   "id": "p2-cultural-and-creative-arts-3-10",
+   "topic": "We show what we learnt this year",
+   "new_class": "none found in the new lists of Primary 1 and Primary 2"
+  }
+ ],
+ "fit": "add lessons",
+ "proposal": [
+  {
+   "action": "adapt",
+   "topic": "Drawing simple objects",
+   "from": [
+    "p1-cultural-and-creative-arts-2-07",
+    "p3-cultural-and-creative-arts-1-01"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "write",
+   "topic": "Colouring tools and materials",
+   "from": [
+    "p2-cultural-and-creative-arts-1-04"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Cutting patterns",
+   "from": [
+    "p2-basic-technology-1-02"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Craft methods and materials",
+   "from": [
+    "p2-cultural-and-creative-arts-1-08",
+    "p2-cultural-and-creative-arts-1-09",
+    "p2-cultural-and-creative-arts-3-08"
+   ],
+   "lessons": 3
+  },
+  {
+   "action": "keep",
+   "topic": "Functional arts",
+   "from": [
+    "p2-cultural-and-creative-arts-1-04",
+    "p2-cultural-and-creative-arts-1-05"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Paper decorations",
+   "from": [
+    "p2-cultural-and-creative-arts-2-05",
+    "p2-cultural-and-creative-arts-3-04",
+    "p2-cultural-and-creative-arts-2-03",
+    "p2-cultural-and-creative-arts-2-04"
+   ],
+   "lessons": 4
+  },
+  {
+   "action": "keep",
+   "topic": "Basic shapes",
+   "from": [
+    "p2-cultural-and-creative-arts-1-01",
+    "p2-cultural-and-creative-arts-1-03"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "adapt",
+   "topic": "Lines",
+   "from": [
+    "p1-cultural-and-creative-arts-1-02"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Colouring",
+   "from": [
+    "p4-cultural-and-creative-arts-2-01",
+    "p2-basic-science-2-01"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Print",
+   "from": [
+    "p2-cultural-and-creative-arts-3-03",
+    "p2-cultural-and-creative-arts-3-01",
+    "p2-cultural-and-creative-arts-3-02",
+    "p2-cultural-and-creative-arts-2-02"
+   ],
+   "lessons": 4
+  },
+  {
+   "action": "adapt",
+   "topic": "Make up",
+   "from": [
+    "p1-cultural-and-creative-arts-3-08"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Cultural ceremonies in Nigeria",
+   "from": [
+    "p2-cultural-and-creative-arts-1-10",
+    "p2-cultural-and-creative-arts-2-10",
+    "p2-cultural-and-creative-arts-3-09"
+   ],
+   "lessons": 3
+  },
+  {
+   "action": "adapt",
+   "topic": "Writing the musical alphabets",
+   "from": [
+    "j1-cultural-and-creative-arts-1-07"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Traditional songs",
+   "from": [
+    "p2-cultural-and-creative-arts-1-06",
+    "p2-cultural-and-creative-arts-1-07"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Traditional dance",
+   "from": [
+    "p2-cultural-and-creative-arts-2-06",
+    "p2-cultural-and-creative-arts-2-07"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Storytelling",
+   "from": [
+    "p2-cultural-and-creative-arts-3-05"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Morals and values",
+   "from": [
+    "p2-cultural-and-creative-arts-3-05"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Playing roles",
+   "from": [
+    "p2-cultural-and-creative-arts-3-06",
+    "p2-cultural-and-creative-arts-3-07"
+   ],
+   "lessons": 2
+  }
+ ],
+ "checked": true
+}

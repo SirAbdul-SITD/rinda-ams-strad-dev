@@ -1,0 +1,435 @@
+{
+ "set": "s2-foods-and-nutrition",
+ "source": "https://lmis.nerdcportals.com.ng/viewer/sss_2/12",
+ "official": [
+  {
+   "theme": "Culinary Skills Development",
+   "topic": "Food Preparation and Cooking Methods",
+   "subtopics": [
+    "importance",
+    "classes",
+    "choosing",
+    "keeping nutrients"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s1-foods-and-nutrition-3-03",
+    "s1-foods-and-nutrition-3-04"
+   ],
+   "why": "Taught in SS 1."
+  },
+  {
+   "theme": "Culinary Skills Development",
+   "topic": "Food Hygiene and Meal Service",
+   "subtopics": [
+    "hygiene",
+    "laying the table",
+    "serving"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s1-foods-and-nutrition-3-01",
+    "s3-foods-and-nutrition-2-08",
+    "s3-home-management-2-04"
+   ],
+   "why": "Taught in SS 1 and SS 3."
+  },
+  {
+   "theme": "Food Budgeting",
+   "topic": "Meal Planning",
+   "subtopics": [
+    "meaning",
+    "principles",
+    "factors"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s2-catering-craft-practice-3-01",
+    "s3-foods-and-nutrition-1-03",
+    "p6-home-economics-3-05",
+    "p6-home-economics-3-06",
+    "p6-home-economics-3-07",
+    "p6-home-economics-3-08",
+    "p6-home-economics-3-09",
+    "p6-home-economics-3-10"
+   ],
+   "why": "Taught in Catering, in SS 3 and in Primary 6."
+  },
+  {
+   "theme": "Food Budgeting",
+   "topic": "Food Budgeting",
+   "subtopics": [
+    "importance",
+    "dangers of a poor budget",
+    "managing money"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s3-foods-and-nutrition-1-03",
+    "s3-foods-and-nutrition-1-04"
+   ],
+   "why": "Taught in SS 3."
+  },
+  {
+   "theme": "Food Budgeting",
+   "topic": "Adapting Meal Plans to Meet Individual and Family Nutritional Needs",
+   "subtopics": [
+    "ages",
+    "health conditions",
+    "portions"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s3-foods-and-nutrition-1-08",
+    "s3-foods-and-nutrition-1-09",
+    "s3-foods-and-nutrition-1-10",
+    "s3-foods-and-nutrition-2-01"
+   ],
+   "why": "Taught in SS 3."
+  },
+  {
+   "theme": "Food Budgeting",
+   "topic": "Steps in Developing a Food Budget",
+   "subtopics": [
+    "factors",
+    "steps",
+    "recording costs"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s3-foods-and-nutrition-1-03",
+    "s3-foods-and-nutrition-1-04"
+   ],
+   "why": "Taught in SS 3 together with budgeting."
+  },
+  {
+   "theme": "Nutrition and Sustainable Living",
+   "topic": "Food, Nutrition, and Health",
+   "subtopics": [
+    "link",
+    "functions",
+    "effects of poor nutrition"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s1-foods-and-nutrition-1-03",
+    "s1-foods-and-nutrition-1-04",
+    "s1-foods-and-nutrition-1-05",
+    "s1-foods-and-nutrition-1-06",
+    "s1-foods-and-nutrition-1-07",
+    "s1-foods-and-nutrition-1-08",
+    "s1-foods-and-nutrition-2-02"
+   ],
+   "why": "Taught in SS 1."
+  },
+  {
+   "theme": "Nutrition and Sustainable Living",
+   "topic": "Nutrition in Disease Prevention",
+   "subtopics": [
+    "defence of the body",
+    "diet diseases",
+    "vitamins",
+    "water",
+    "fibre"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s1-foods-and-nutrition-1-08",
+    "s1-foods-and-nutrition-2-02",
+    "s3-foods-and-nutrition-2-01"
+   ],
+   "why": "Taught in parts in SS 1 and SS 3."
+  },
+  {
+   "theme": "Nutrition and Sustainable Living",
+   "topic": "Promoting Healthy Eating Habits",
+   "subtopics": [
+    "principles",
+    "choices",
+    "factors",
+    "plan"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "j1-home-economics-3-07"
+   ],
+   "why": "Taught only at JSS 1 level."
+  },
+  {
+   "theme": "Nutrition and Sustainable Living",
+   "topic": "Concept of Sustainable Food and Nutrition",
+   "subtopics": [
+    "food, nature and health",
+    "good choices",
+    "problems"
+   ],
+   "status": "partly",
+   "ours": [
+    "j3-home-economics-3-09",
+    "s3-foods-and-nutrition-2-05"
+   ],
+   "why": "Less waste and use of leftovers are taught; sustainable food as an idea is not.",
+   "corrected": true
+  }
+ ],
+ "extra": [
+  {
+   "id": "s2-foods-and-nutrition-1-01",
+   "topic": "Materials of pots and tools: heat, food and care",
+   "new_class": "none"
+  },
+  {
+   "id": "s2-foods-and-nutrition-1-02",
+   "topic": "Cookers and ovens: working, temperatures and fuel cost",
+   "new_class": "none"
+  },
+  {
+   "id": "s2-foods-and-nutrition-1-03",
+   "topic": "Refrigerators and freezers: working, use and power cuts",
+   "new_class": "none"
+  },
+  {
+   "id": "s2-foods-and-nutrition-1-04",
+   "topic": "Meaning, kinds and how they save work",
+   "new_class": "none"
+  },
+  {
+   "id": "s2-foods-and-nutrition-1-05",
+   "topic": "Choice, cost, safe use and care; improvised devices",
+   "new_class": "none"
+  },
+  {
+   "id": "s2-foods-and-nutrition-1-06",
+   "topic": "Saving time, strength and fuel in food preparation",
+   "new_class": "none"
+  },
+  {
+   "id": "s2-foods-and-nutrition-1-07",
+   "topic": "Practical: planning and trying out a time plan for a three-dish meal",
+   "new_class": "none"
+  },
+  {
+   "id": "s2-foods-and-nutrition-1-08",
+   "topic": "Reading, measuring and changing a recipe",
+   "new_class": "none"
+  },
+  {
+   "id": "s2-foods-and-nutrition-1-09",
+   "topic": "Batters and doughs: ingredients, their work and gluten",
+   "new_class": "SS 2 Home Management: Flour and Flour Mixture"
+  },
+  {
+   "id": "s2-foods-and-nutrition-1-10",
+   "topic": "Raising agents: air, steam and carbon dioxide",
+   "new_class": "SS 2 Home Management: Flour and Flour Mixture"
+  },
+  {
+   "id": "s2-foods-and-nutrition-2-01",
+   "topic": "Practical: thin and thick batters; pancakes",
+   "new_class": "SS 2 Home Management: Flour and Flour Mixture"
+  },
+  {
+   "id": "s2-foods-and-nutrition-2-02",
+   "topic": "Methods of making cakes",
+   "new_class": "SS 2 Home Management: Flour and Flour Mixture"
+  },
+  {
+   "id": "s2-foods-and-nutrition-2-03",
+   "topic": "Practical: queen cakes by the creaming method; faults in cakes",
+   "new_class": "SS 2 Home Management: Flour and Flour Mixture"
+  },
+  {
+   "id": "s2-foods-and-nutrition-2-04",
+   "topic": "Pastry: kinds and rules; practical: fish pies with shortcrust pastry",
+   "new_class": "SS 2 Home Management: Flour and Flour Mixture"
+  },
+  {
+   "id": "s2-foods-and-nutrition-2-05",
+   "topic": "Yeast mixtures; practical: bread rolls",
+   "new_class": "SS 2 Home Management: Flour and Flour Mixture"
+  },
+  {
+   "id": "s2-foods-and-nutrition-2-06",
+   "topic": "Structure, food value, choice and storage of eggs",
+   "new_class": "none"
+  },
+  {
+   "id": "s2-foods-and-nutrition-2-07",
+   "topic": "Uses of eggs in cookery and the effect of heat; practical",
+   "new_class": "none"
+  },
+  {
+   "id": "s2-foods-and-nutrition-2-08",
+   "topic": "Composition, food value, treatment and kinds of milk",
+   "new_class": "none"
+  },
+  {
+   "id": "s2-foods-and-nutrition-2-09",
+   "topic": "Cream, butter, cheese and yoghurt; practical: yoghurt and soft cheese",
+   "new_class": "none"
+  },
+  {
+   "id": "s2-foods-and-nutrition-2-10",
+   "topic": "Thickening with starch; practical: white sauce and its variations",
+   "new_class": "none"
+  },
+  {
+   "id": "s2-foods-and-nutrition-3-01",
+   "topic": "Kinds of sea foods; food value and choice of fish",
+   "new_class": "none"
+  },
+  {
+   "id": "s2-foods-and-nutrition-3-02",
+   "topic": "Practical: cleaning, cutting and cooking fish",
+   "new_class": "none"
+  },
+  {
+   "id": "s2-foods-and-nutrition-3-03",
+   "topic": "Crustaceans and molluscs: food value, choice, preparation and allergy",
+   "new_class": "none"
+  },
+  {
+   "id": "s2-foods-and-nutrition-3-04",
+   "topic": "Herbs, spices, seasonings and condiments of the Nigerian kitchen",
+   "new_class": "none"
+  },
+  {
+   "id": "s2-foods-and-nutrition-3-05",
+   "topic": "Fermented condiments; stock cubes and salt; practical: a home-made seasoning",
+   "new_class": "none"
+  },
+  {
+   "id": "s2-foods-and-nutrition-3-06",
+   "topic": "Why food spoils: micro-organisms, enzymes and the conditions they need",
+   "new_class": "SS 2 Home Management: Food Storage and Preservation"
+  },
+  {
+   "id": "s2-foods-and-nutrition-3-07",
+   "topic": "Storing food at home and in school; stock control",
+   "new_class": "SS 2 Home Management: Food Storage and Preservation"
+  },
+  {
+   "id": "s2-foods-and-nutrition-3-08",
+   "topic": "Preserving by drying, smoking, salt, sugar and acid",
+   "new_class": "SS 2 Home Management: Food Storage and Preservation"
+  },
+  {
+   "id": "s2-foods-and-nutrition-3-09",
+   "topic": "Preserving by heat and by cold; chemical preservatives",
+   "new_class": "SS 2 Home Management: Food Storage and Preservation"
+  },
+  {
+   "id": "s2-foods-and-nutrition-3-10",
+   "topic": "Practical: mango and pineapple jam; looking back on the year",
+   "new_class": "SS 2 Home Management: Food Storage and Preservation"
+  }
+ ],
+ "fit": "rebuild the year",
+ "proposal": [
+  {
+   "action": "adapt",
+   "topic": "Food Preparation and Cooking Methods",
+   "from": [
+    "s1-foods-and-nutrition-3-03",
+    "s1-foods-and-nutrition-3-04"
+   ],
+   "lessons": 3
+  },
+  {
+   "action": "adapt",
+   "topic": "Food Hygiene and Meal Service",
+   "from": [
+    "s1-foods-and-nutrition-3-01",
+    "s3-foods-and-nutrition-2-08",
+    "s3-home-management-2-04"
+   ],
+   "lessons": 3
+  },
+  {
+   "action": "adapt",
+   "topic": "Meal Planning",
+   "from": [
+    "s2-catering-craft-practice-3-01",
+    "s3-foods-and-nutrition-1-03",
+    "p6-home-economics-3-05",
+    "p6-home-economics-3-06",
+    "p6-home-economics-3-07",
+    "p6-home-economics-3-08",
+    "p6-home-economics-3-09",
+    "p6-home-economics-3-10"
+   ],
+   "lessons": 3
+  },
+  {
+   "action": "adapt",
+   "topic": "Food Budgeting",
+   "from": [
+    "s3-foods-and-nutrition-1-03",
+    "s3-foods-and-nutrition-1-04"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "adapt",
+   "topic": "Adapting Meal Plans to Meet Individual and Family Nutritional Needs",
+   "from": [
+    "s3-foods-and-nutrition-1-08",
+    "s3-foods-and-nutrition-1-09",
+    "s3-foods-and-nutrition-1-10",
+    "s3-foods-and-nutrition-2-01"
+   ],
+   "lessons": 4
+  },
+  {
+   "action": "adapt",
+   "topic": "Steps in Developing a Food Budget",
+   "from": [
+    "s3-foods-and-nutrition-1-03",
+    "s3-foods-and-nutrition-1-04"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "adapt",
+   "topic": "Food, Nutrition, and Health",
+   "from": [
+    "s1-foods-and-nutrition-1-03",
+    "s1-foods-and-nutrition-1-04",
+    "s1-foods-and-nutrition-1-05",
+    "s1-foods-and-nutrition-1-06",
+    "s1-foods-and-nutrition-1-07",
+    "s1-foods-and-nutrition-1-08",
+    "s1-foods-and-nutrition-2-02"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "adapt",
+   "topic": "Nutrition in Disease Prevention",
+   "from": [
+    "s1-foods-and-nutrition-1-08",
+    "s1-foods-and-nutrition-2-02",
+    "s3-foods-and-nutrition-2-01"
+   ],
+   "lessons": 3
+  },
+  {
+   "action": "adapt",
+   "topic": "Promoting Healthy Eating Habits",
+   "from": [
+    "j1-home-economics-3-07"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "write",
+   "topic": "Concept of Sustainable Food and Nutrition",
+   "from": [
+    "j3-home-economics-3-09",
+    "s3-foods-and-nutrition-2-05"
+   ],
+   "lessons": 3
+  }
+ ],
+ "checked": true
+}

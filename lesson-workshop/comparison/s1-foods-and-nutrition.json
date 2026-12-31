@@ -1,0 +1,256 @@
+{
+ "set": "s1-foods-and-nutrition",
+ "source": "https://lmis.nerdcportals.com.ng/viewer/sss_1/12",
+ "official": [
+  {
+   "theme": "Food Nutrients for Healthy Living",
+   "topic": "Introduction to Foods and Nutrition",
+   "subtopics": [
+    "meaning",
+    "classes",
+    "functions",
+    "poor nutrition",
+    "careers"
+   ],
+   "status": "here",
+   "ours": [
+    "s1-foods-and-nutrition-1-01",
+    "s1-foods-and-nutrition-1-02",
+    "s1-foods-and-nutrition-2-02"
+   ],
+   "why": "Fully taught."
+  },
+  {
+   "theme": "Food Nutrients for Healthy Living",
+   "topic": "Concept of Food Nutrients",
+   "subtopics": [
+    "classes",
+    "sources",
+    "functions",
+    "lack and excess"
+   ],
+   "status": "here",
+   "ours": [
+    "s1-foods-and-nutrition-1-03",
+    "s1-foods-and-nutrition-1-04",
+    "s1-foods-and-nutrition-1-05",
+    "s1-foods-and-nutrition-1-06",
+    "s1-foods-and-nutrition-1-07",
+    "s1-foods-and-nutrition-1-08",
+    "s1-foods-and-nutrition-2-02"
+   ],
+   "why": "Six full lessons."
+  },
+  {
+   "theme": "Food Nutrients for Healthy Living",
+   "topic": "Local Nigerian Foods and Their Nutritive Values",
+   "subtopics": [
+    "kinds",
+    "role in the body",
+    "nutrients"
+   ],
+   "status": "here",
+   "ours": [
+    "s1-foods-and-nutrition-3-05",
+    "s1-foods-and-nutrition-3-06",
+    "s1-foods-and-nutrition-3-08",
+    "s1-foods-and-nutrition-3-09",
+    "s1-foods-and-nutrition-3-10"
+   ],
+   "why": "Five full lessons."
+  },
+  {
+   "theme": "Food Nutrients for Healthy Living",
+   "topic": "Adequate Diet",
+   "subtopics": [
+    "meaning",
+    "features",
+    "parts",
+    "factors"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s1-foods-and-nutrition-1-01",
+    "s1-health-education-3-01",
+    "s3-foods-and-nutrition-1-08"
+   ],
+   "why": "The balanced diet is fully taught in SS 1 Health Education and the factors in SS 3 Foods; only defined here.",
+   "corrected": true
+  },
+  {
+   "theme": "Culinary Skills Development",
+   "topic": "Kitchen Tools/Utensils and Equipment",
+   "subtopics": [
+    "kinds",
+    "cleaning and storing",
+    "local and modern"
+   ],
+   "status": "here",
+   "ours": [
+    "s1-foods-and-nutrition-2-08",
+    "s1-foods-and-nutrition-2-09"
+   ],
+   "why": "Two full lessons."
+  },
+  {
+   "theme": "Culinary Skills Development",
+   "topic": "Food Preparation",
+   "subtopics": [
+    "personal hygiene",
+    "safe handling",
+    "steps"
+   ],
+   "status": "here",
+   "ours": [
+    "s1-foods-and-nutrition-3-01"
+   ],
+   "why": "Fully taught."
+  },
+  {
+   "theme": "Culinary Skills Development",
+   "topic": "Cooking Methods and Serving for Local Dishes",
+   "subtopics": [
+    "methods",
+    "accidents and first aid",
+    "fresh food",
+    "less waste"
+   ],
+   "status": "here",
+   "ours": [
+    "s1-foods-and-nutrition-3-03",
+    "s1-foods-and-nutrition-3-04",
+    "s1-foods-and-nutrition-2-10"
+   ],
+   "why": "Taught; wasting less food is a small gap."
+  }
+ ],
+ "extra": [
+  {
+   "id": "s1-foods-and-nutrition-1-09",
+   "topic": "Physical and chemical properties of food",
+   "new_class": "SS 2 Home Management: Scientific Study of Food Nutrients"
+  },
+  {
+   "id": "s1-foods-and-nutrition-1-10",
+   "topic": "Practical: testing foods for nutrients and water",
+   "new_class": "SS 2 Home Management: Scientific Study of Food Nutrients"
+  },
+  {
+   "id": "s1-foods-and-nutrition-2-01",
+   "topic": "Energy value of foods and energy needs",
+   "new_class": "none"
+  },
+  {
+   "id": "s1-foods-and-nutrition-2-03",
+   "topic": "Organs of digestion and what they do for our food",
+   "new_class": "none"
+  },
+  {
+   "id": "s1-foods-and-nutrition-2-04",
+   "topic": "Enzymes, absorption and use of nutrients",
+   "new_class": "none"
+  },
+  {
+   "id": "s1-foods-and-nutrition-2-05",
+   "topic": "Reproductive organs, the monthly cycle and food for the growing body",
+   "new_class": "none"
+  },
+  {
+   "id": "s1-foods-and-nutrition-2-06",
+   "topic": "Nutrition before and in pregnancy and in breastfeeding; protection from infection",
+   "new_class": "none"
+  },
+  {
+   "id": "s1-foods-and-nutrition-2-07",
+   "topic": "Planning a kitchen: work centres, plan to scale, light, air and surfaces",
+   "new_class": "none"
+  },
+  {
+   "id": "s1-foods-and-nutrition-3-02",
+   "topic": "Stores, records and the fight against corruption (ICPC)",
+   "new_class": "none"
+  },
+  {
+   "id": "s1-foods-and-nutrition-3-07",
+   "topic": "Milling and extraction rate; high and low extraction flour",
+   "new_class": "none"
+  }
+ ],
+ "fit": "good",
+ "proposal": [
+  {
+   "action": "keep",
+   "topic": "Introduction to Foods and Nutrition",
+   "from": [
+    "s1-foods-and-nutrition-1-01",
+    "s1-foods-and-nutrition-1-02",
+    "s1-foods-and-nutrition-2-02"
+   ],
+   "lessons": 3
+  },
+  {
+   "action": "keep",
+   "topic": "Concept of Food Nutrients",
+   "from": [
+    "s1-foods-and-nutrition-1-03",
+    "s1-foods-and-nutrition-1-04",
+    "s1-foods-and-nutrition-1-05",
+    "s1-foods-and-nutrition-1-06",
+    "s1-foods-and-nutrition-1-07",
+    "s1-foods-and-nutrition-1-08",
+    "s1-foods-and-nutrition-2-02"
+   ],
+   "lessons": 6
+  },
+  {
+   "action": "keep",
+   "topic": "Local Nigerian Foods and Their Nutritive Values",
+   "from": [
+    "s1-foods-and-nutrition-3-05",
+    "s1-foods-and-nutrition-3-06",
+    "s1-foods-and-nutrition-3-08",
+    "s1-foods-and-nutrition-3-09",
+    "s1-foods-and-nutrition-3-10"
+   ],
+   "lessons": 5
+  },
+  {
+   "action": "adapt",
+   "topic": "Adequate Diet",
+   "from": [
+    "s1-foods-and-nutrition-1-01",
+    "s1-health-education-3-01",
+    "s3-foods-and-nutrition-1-08"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Kitchen Tools/Utensils and Equipment",
+   "from": [
+    "s1-foods-and-nutrition-2-08",
+    "s1-foods-and-nutrition-2-09"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Food Preparation",
+   "from": [
+    "s1-foods-and-nutrition-3-01"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Cooking Methods and Serving for Local Dishes",
+   "from": [
+    "s1-foods-and-nutrition-3-03",
+    "s1-foods-and-nutrition-3-04",
+    "s1-foods-and-nutrition-2-10"
+   ],
+   "lessons": 3
+  }
+ ],
+ "checked": true
+}

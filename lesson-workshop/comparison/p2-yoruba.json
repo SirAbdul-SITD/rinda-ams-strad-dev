@@ -1,0 +1,477 @@
+{
+ "set": "p2-yoruba",
+ "source": "https://lmis.nerdcportals.com.ng/viewer/pry_2/5",
+ "official": [
+  {
+   "theme": "Ìgbáradì fún Ilé-ẹ̀kọ́",
+   "topic": "Òfin àti Ìlànà ilé-ẹ̀kọ́",
+   "subtopics": [
+    "rules",
+    "care of the school",
+    "anthem",
+    "dress",
+    "being on time"
+   ],
+   "status": "partly",
+   "ours": [
+    "p2-yoruba-2-06"
+   ],
+   "why": "Only cleaning duties."
+  },
+  {
+   "theme": "Àṣà",
+   "topic": "Ìkíni",
+   "subtopics": [
+    "greetings"
+   ],
+   "status": "here",
+   "ours": [
+    "p2-yoruba-1-01"
+   ],
+   "why": "Fully taught."
+  },
+  {
+   "theme": "Àṣà",
+   "topic": "Àwọn ọjọ́ inú ọ̀sẹ̀ àti oṣù inú ọdún",
+   "subtopics": [
+    "days",
+    "months"
+   ],
+   "status": "partly",
+   "ours": [
+    "p2-yoruba-2-06"
+   ],
+   "why": "Days appear in the duty chart and are taught in Primary 1; the months are taught nowhere in primary."
+  },
+  {
+   "theme": "Àṣà",
+   "topic": "Ìmọ́rírí",
+   "subtopics": [
+    "appreciation"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "p1-yoruba-2-01"
+   ],
+   "why": "Thank you is taught in Primary 1 and only used here."
+  },
+  {
+   "theme": "Èdè",
+   "topic": "Àwọ̀ àti ṣéépù",
+   "subtopics": [
+    "colours",
+    "shapes"
+   ],
+   "status": "partly",
+   "ours": [
+    "p2-yoruba-3-04"
+   ],
+   "why": "Four colours; no shapes."
+  },
+  {
+   "theme": "Èdè",
+   "topic": "Àmì àti àwọ̀",
+   "subtopics": [
+    "signs and colours"
+   ],
+   "status": "missing",
+   "ours": [],
+   "why": "No Yoruba note; in English in p2-basic-science-1-10."
+  },
+  {
+   "theme": "Èdè",
+   "topic": "Ìtẹ̀síwájú lórí àwọ̀",
+   "subtopics": [
+    "mixing colours"
+   ],
+   "status": "missing",
+   "ours": [],
+   "why": "No Yoruba note; in English in p2-basic-science-1-09."
+  },
+  {
+   "theme": "Èdè",
+   "topic": "Ìtẹ̀síwájú lórí àwọ̀ gẹ́gẹ́ bí àmì ojú pópó",
+   "subtopics": [
+    "road signs"
+   ],
+   "status": "missing",
+   "ours": [],
+   "why": "No Yoruba note in any primary class."
+  },
+  {
+   "theme": "Èdè",
+   "topic": "Sílébù",
+   "subtopics": [
+    "syllables"
+   ],
+   "status": "here",
+   "ours": [
+    "p2-yoruba-1-08",
+    "p2-yoruba-2-02",
+    "p2-yoruba-2-08"
+   ],
+   "why": "Fully taught."
+  },
+  {
+   "theme": "Èdè",
+   "topic": "Ìṣẹ̀dá ọ̀rọ̀ láti ara sílébù",
+   "subtopics": [
+    "words from syllables"
+   ],
+   "status": "here",
+   "ours": [
+    "p2-yoruba-3-05"
+   ],
+   "why": "Fully taught."
+  },
+  {
+   "theme": "Èdè",
+   "topic": "Sílébù: gbólóhùn kékèké",
+   "subtopics": [
+    "from syllables to small sentences"
+   ],
+   "status": "here",
+   "ours": [
+    "p2-yoruba-2-02",
+    "p2-yoruba-1-08",
+    "p2-yoruba-3-09"
+   ],
+   "why": "Fully taught."
+  },
+  {
+   "theme": "Èdè",
+   "topic": "Gbólóhùn kékèké (introducing oneself)",
+   "subtopics": [
+    "sentences about myself"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "p1-yoruba-1-02"
+   ],
+   "why": "Taught in Primary 1."
+  },
+  {
+   "theme": "Èdè",
+   "topic": "Ìtẹ̀síwájú lórí gbólóhùn kékèké",
+   "subtopics": [
+    "drawing and telling"
+   ],
+   "status": "partly",
+   "ours": [
+    "p2-yoruba-2-10"
+   ],
+   "why": "Sentences about what people do in a picture; pupils do not tell about their own drawing."
+  },
+  {
+   "theme": "Èdè",
+   "topic": "Gbólóhùn kékèké: ìsọ̀rọ̀gbèsì",
+   "subtopics": [
+    "likes and dislikes"
+   ],
+   "status": "partly",
+   "ours": [
+    "p2-yoruba-3-04"
+   ],
+   "why": "I like, with fruits only; not the dislikes."
+  },
+  {
+   "theme": "Èdè",
+   "topic": "Gbólóhùn kékèké: Àlọ́ onítàn",
+   "subtopics": [
+    "tale"
+   ],
+   "status": "here",
+   "ours": [
+    "p2-yoruba-2-07"
+   ],
+   "why": "Fully taught."
+  },
+  {
+   "theme": "Èdè",
+   "topic": "Gbólóhùn àṣẹ",
+   "subtopics": [
+    "commands"
+   ],
+   "status": "here",
+   "ours": [
+    "p2-yoruba-2-06"
+   ],
+   "why": "Orders for a clean place; the basic commands are in Primary 1."
+  },
+  {
+   "theme": "Gbígbọ́ àti Sísọ",
+   "topic": "Àyọkà",
+   "subtopics": [
+    "passage"
+   ],
+   "status": "here",
+   "ours": [
+    "p2-yoruba-3-09",
+    "p2-yoruba-2-07"
+   ],
+   "why": "Fully taught."
+  },
+  {
+   "theme": "Gbígbọ́ àti Sísọ",
+   "topic": "Gbígbọ́ àti sísọ èdè",
+   "subtopics": [
+    "greeting dialogue"
+   ],
+   "status": "here",
+   "ours": [
+    "p2-yoruba-1-01",
+    "p2-yoruba-2-01",
+    "p2-yoruba-3-06"
+   ],
+   "why": "Fully taught."
+  }
+ ],
+ "extra": [
+  {
+   "id": "p2-yoruba-1-02",
+   "topic": "The alphabet again: all letters and the seven vowels",
+   "new_class": "none found in the new lists of Primary 1 and Primary 2"
+  },
+  {
+   "id": "p2-yoruba-1-03",
+   "topic": "The family: who is who",
+   "new_class": "none found in the new lists of Primary 1 and Primary 2"
+  },
+  {
+   "id": "p2-yoruba-1-04",
+   "topic": "What each of us does at home",
+   "new_class": "none found in the new lists of Primary 1 and Primary 2"
+  },
+  {
+   "id": "p2-yoruba-1-05",
+   "topic": "Writing big letters from A to K",
+   "new_class": "none found in the new lists of Primary 1 and Primary 2"
+  },
+  {
+   "id": "p2-yoruba-1-06",
+   "topic": "Things in the kitchen",
+   "new_class": "none found in the new lists of Primary 1 and Primary 2"
+  },
+  {
+   "id": "p2-yoruba-1-07",
+   "topic": "How the numbers from 11 to 20 are made",
+   "new_class": "none found in the new lists of Primary 1 and Primary 2"
+  },
+  {
+   "id": "p2-yoruba-1-09",
+   "topic": "Three small proverbs",
+   "new_class": "none found in the new lists of Primary 1 and Primary 2"
+  },
+  {
+   "id": "p2-yoruba-1-10",
+   "topic": "A children's game: hide and seek",
+   "new_class": "none found in the new lists of Primary 1 and Primary 2"
+  },
+  {
+   "id": "p2-yoruba-2-03",
+   "topic": "Counting from 21 to 30",
+   "new_class": "none found in the new lists of Primary 1 and Primary 2"
+  },
+  {
+   "id": "p2-yoruba-2-04",
+   "topic": "Animals: their names and what they do",
+   "new_class": "none found in the new lists of Primary 1 and Primary 2"
+  },
+  {
+   "id": "p2-yoruba-2-05",
+   "topic": "Writing big letters from L to Y",
+   "new_class": "none found in the new lists of Primary 1 and Primary 2"
+  },
+  {
+   "id": "p2-yoruba-2-09",
+   "topic": "Counting from 31 to 40",
+   "new_class": "none found in the new lists of Primary 1 and Primary 2"
+  },
+  {
+   "id": "p2-yoruba-3-01",
+   "topic": "Three voices: one mark can change a word",
+   "new_class": "none found in the new lists of Primary 1 and Primary 2"
+  },
+  {
+   "id": "p2-yoruba-3-02",
+   "topic": "Putting ourselves in the place of a friend",
+   "new_class": "none found in the new lists of Primary 1 and Primary 2"
+  },
+  {
+   "id": "p2-yoruba-3-03",
+   "topic": "Counting from 41 to 50",
+   "new_class": "none found in the new lists of Primary 1 and Primary 2"
+  },
+  {
+   "id": "p2-yoruba-3-07",
+   "topic": "Learning a little play with song and dance",
+   "new_class": "none found in the new lists of Primary 1 and Primary 2"
+  },
+  {
+   "id": "p2-yoruba-3-08",
+   "topic": "A children's game: the leopard and the goat",
+   "new_class": "none found in the new lists of Primary 1 and Primary 2"
+  },
+  {
+   "id": "p2-yoruba-3-10",
+   "topic": "The day of our play",
+   "new_class": "none found in the new lists of Primary 1 and Primary 2"
+  }
+ ],
+ "fit": "rebuild the year",
+ "proposal": [
+  {
+   "action": "write",
+   "topic": "Òfin àti Ìlànà ilé-ẹ̀kọ́",
+   "from": [
+    "p2-yoruba-2-06"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Ìkíni",
+   "from": [
+    "p2-yoruba-1-01"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "write",
+   "topic": "Àwọn ọjọ́ inú ọ̀sẹ̀ àti oṣù inú ọdún",
+   "from": [
+    "p1-yoruba-3-01"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Ìmọ́rírí",
+   "from": [
+    "p1-yoruba-2-01"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "write",
+   "topic": "Àwọ̀ àti ṣéépù",
+   "from": [
+    "p2-yoruba-3-04"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "write",
+   "topic": "Àmì àti àwọ̀",
+   "from": [
+    "p2-basic-science-1-10"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "write",
+   "topic": "Ìtẹ̀síwájú lórí àwọ̀",
+   "from": [
+    "p2-basic-science-1-09"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "write",
+   "topic": "Ìtẹ̀síwájú lórí àwọ̀ gẹ́gẹ́ bí àmì ojú pópó",
+   "from": [
+    "p2-basic-science-1-10",
+    "p3-social-studies-3-08"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Sílébù",
+   "from": [
+    "p2-yoruba-1-08",
+    "p2-yoruba-2-02",
+    "p2-yoruba-2-08"
+   ],
+   "lessons": 3
+  },
+  {
+   "action": "keep",
+   "topic": "Ìṣẹ̀dá ọ̀rọ̀ láti ara sílébù",
+   "from": [
+    "p2-yoruba-3-05"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Sílébù: gbólóhùn kékèké",
+   "from": [
+    "p2-yoruba-2-02",
+    "p2-yoruba-1-08",
+    "p2-yoruba-3-09"
+   ],
+   "lessons": 3
+  },
+  {
+   "action": "adapt",
+   "topic": "Gbólóhùn kékèké (introducing oneself)",
+   "from": [
+    "p1-yoruba-1-02"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Ìtẹ̀síwájú lórí gbólóhùn kékèké",
+   "from": [
+    "p2-yoruba-2-10"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Gbólóhùn kékèké: ìsọ̀rọ̀gbèsì",
+   "from": [
+    "p2-yoruba-3-04"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Gbólóhùn kékèké: Àlọ́ onítàn",
+   "from": [
+    "p2-yoruba-2-07"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Gbólóhùn àṣẹ",
+   "from": [
+    "p2-yoruba-2-06"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Àyọkà",
+   "from": [
+    "p2-yoruba-3-09",
+    "p2-yoruba-2-07"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Gbígbọ́ àti sísọ èdè",
+   "from": [
+    "p2-yoruba-1-01",
+    "p2-yoruba-2-01",
+    "p2-yoruba-3-06"
+   ],
+   "lessons": 3
+  }
+ ],
+ "checked": true
+}

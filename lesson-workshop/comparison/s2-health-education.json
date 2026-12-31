@@ -1,0 +1,716 @@
+{
+ "set": "s2-health-education",
+ "source": "https://lmis.nerdcportals.com.ng/viewer/sss_2/11",
+ "official": [
+  {
+   "theme": "History and Development of Health Education",
+   "topic": "Pioneers in Health Education in Nigeria",
+   "subtopics": [
+    "persons",
+    "organizations"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s3-health-education-1-01",
+    "s1-health-education-1-05"
+   ],
+   "why": "in SS 3 and SS 1; not all named persons"
+  },
+  {
+   "theme": "Human Body, Nutrition and Disease Prevention",
+   "topic": "Reproductive System",
+   "subtopics": [
+    "structure",
+    "functions",
+    "diseases"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s3-biology-2-01",
+    "j2-basic-science-2-01"
+   ],
+   "why": "in SS 3 Biology; diseases touched here (3-04)"
+  },
+  {
+   "theme": "Human Body, Nutrition and Disease Prevention",
+   "topic": "Circulatory System",
+   "subtopics": [],
+   "status": "elsewhere",
+   "ours": [
+    "s2-health-education-1-03",
+    "s2-biology-1-08",
+    "j2-basic-science-1-08"
+   ],
+   "why": "The page asks for meaning, structure, functions and diseases; our note teaches pulse, blood pressure and narrowed arteries. Structure stands in SS 2 Biology and JSS 2 Basic Science.",
+   "corrected": true
+  },
+  {
+   "theme": "Human Body, Nutrition and Disease Prevention",
+   "topic": "Diseases",
+   "subtopics": [
+    "meaning",
+    "classes"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s2-health-education-3-05",
+    "s2-health-education-3-02",
+    "s3-health-education-3-08",
+    "j2-physical-and-health-education-3-09"
+   ],
+   "why": "Meaning and kinds of disease are taught in SS 3 and JSS 2.",
+   "corrected": true
+  },
+  {
+   "theme": "Human Body, Nutrition and Disease Prevention",
+   "topic": "Communicable Diseases",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "s2-health-education-3-02",
+    "s2-health-education-3-03",
+    "s2-health-education-3-04"
+   ],
+   "why": "three lessons"
+  },
+  {
+   "theme": "Human Body, Nutrition and Disease Prevention",
+   "topic": "Non-Communicable Diseases",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "s2-health-education-3-05",
+    "s2-health-education-3-06"
+   ],
+   "why": "two lessons"
+  },
+  {
+   "theme": "Human Body, Nutrition and Disease Prevention",
+   "topic": "Epidemiology and Vital Statistics",
+   "subtopics": [],
+   "status": "elsewhere",
+   "ours": [
+    "s3-health-education-1-08",
+    "s3-health-education-1-09"
+   ],
+   "why": "in SS 3"
+  },
+  {
+   "theme": "Personal and Community Health",
+   "topic": "Consumer Health Education",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "s2-health-education-3-10"
+   ],
+   "why": "full lesson"
+  },
+  {
+   "theme": "Personal and Community Health",
+   "topic": "Consumer Health Protection",
+   "subtopics": [
+    "laws",
+    "agencies"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "j2-civic-education-2-09",
+    "s3-foods-and-nutrition-1-01"
+   ],
+   "why": "agencies and rights are taught in other subjects"
+  },
+  {
+   "theme": "Personal and Community Health",
+   "topic": "Nostrums",
+   "subtopics": [],
+   "status": "elsewhere",
+   "ours": [
+    "s3-health-education-2-10"
+   ],
+   "why": "in SS 3"
+  },
+  {
+   "theme": "Personal and Community Health",
+   "topic": "Strategies for the Prevention and Control of Diseases",
+   "subtopics": [],
+   "status": "elsewhere",
+   "ours": [
+    "s1-health-education-2-01"
+   ],
+   "why": "in SS 1; 2-03 here only in part"
+  },
+  {
+   "theme": "Personal and Community Health",
+   "topic": "Health Insurance",
+   "subtopics": [],
+   "status": "elsewhere",
+   "ours": [
+    "s3-health-education-2-09"
+   ],
+   "why": "in SS 3"
+  },
+  {
+   "theme": "Personal and Community Health",
+   "topic": "Solid Waste Management",
+   "subtopics": [],
+   "status": "elsewhere",
+   "ours": [
+    "s2-health-education-2-05",
+    "s1-health-education-2-09"
+   ],
+   "why": "Ordinary refuse is fully taught in SS 1; special waste here.",
+   "corrected": true
+  },
+  {
+   "theme": "Personal and Community Health",
+   "topic": "Pollution",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "s2-health-education-2-04"
+   ],
+   "why": "full lesson"
+  },
+  {
+   "theme": "Personal and Community Health",
+   "topic": "Housing",
+   "subtopics": [],
+   "status": "elsewhere",
+   "ours": [
+    "s1-health-education-2-10"
+   ],
+   "why": "in SS 1"
+  },
+  {
+   "theme": "Safety, Family Life and Emotional Health",
+   "topic": "Accident",
+   "subtopics": [],
+   "status": "elsewhere",
+   "ours": [
+    "s1-health-education-3-03"
+   ],
+   "why": "in SS 1"
+  },
+  {
+   "theme": "Safety, Family Life and Emotional Health",
+   "topic": "Sprains and Dislocation",
+   "subtopics": [],
+   "status": "elsewhere",
+   "ours": [
+    "s1-physical-education-3-09",
+    "j2-physical-and-health-education-3-04"
+   ],
+   "why": "in SS 1 Physical Education and JSS 2"
+  },
+  {
+   "theme": "Safety, Family Life and Emotional Health",
+   "topic": "Agencies Providing First Aid Services",
+   "subtopics": [],
+   "status": "partly",
+   "ours": [
+    "s2-health-education-2-02",
+    "j2-physical-and-health-education-3-08"
+   ],
+   "why": "Red Cross and others are named; their work is not described.",
+   "corrected": true
+  },
+  {
+   "theme": "Safety, Family Life and Emotional Health",
+   "topic": "Family Life Challenges",
+   "subtopics": [],
+   "status": "partly",
+   "ours": [
+    "j3-social-studies-1-06",
+    "j3-social-studies-1-07",
+    "j3-social-studies-1-08",
+    "s1-home-management-2-07",
+    "s2-home-management-2-06",
+    "s3-home-management-1-07"
+   ],
+   "why": "Family crisis and single topics are taught in Home Management; infertility, widowhood, single parents and the agencies are not.",
+   "corrected": true
+  },
+  {
+   "theme": "Safety, Family Life and Emotional Health",
+   "topic": "Family Planning and Safe Motherhood",
+   "subtopics": [],
+   "status": "elsewhere",
+   "ours": [
+    "s2-health-education-3-08",
+    "j3-physical-and-health-education-3-09"
+   ],
+   "why": "Family planning is taught here; safe motherhood (care in pregnancy) stands in JSS 3.",
+   "corrected": true
+  },
+  {
+   "theme": "Safety, Family Life and Emotional Health",
+   "topic": "Population Education",
+   "subtopics": [],
+   "status": "elsewhere",
+   "ours": [
+    "s3-health-education-2-08",
+    "j2-social-studies-3-01"
+   ],
+   "why": "in SS 3"
+  },
+  {
+   "theme": "Safety, Family Life and Emotional Health",
+   "topic": "Mental Health",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "s2-health-education-1-08",
+    "s2-health-education-1-09"
+   ],
+   "why": "two lessons"
+  },
+  {
+   "theme": "Safety, Family Life and Emotional Health",
+   "topic": "Emotional Health",
+   "subtopics": [],
+   "status": "partly",
+   "ours": [
+    "s2-health-education-1-08",
+    "s1-health-education-3-10"
+   ],
+   "why": "feelings in one step only"
+  },
+  {
+   "theme": "Safety, Family Life and Emotional Health",
+   "topic": "Personality Trait (contents page: Attributes of Mental and Emotional Health)",
+   "subtopics": [
+    "personality traits"
+   ],
+   "status": "missing",
+   "ours": [
+    "s2-health-education-1-08"
+   ],
+   "why": "The page asks for personality, its traits and problems; no note in any set teaches this. Our lesson on stress only stands near it.",
+   "corrected": true
+  },
+  {
+   "theme": "Safety, Family Life and Emotional Health",
+   "topic": "Behaviour Altering Chemicals",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "s2-health-education-3-09"
+   ],
+   "why": "full lesson"
+  },
+  {
+   "theme": "Safety, Family Life and Emotional Health",
+   "topic": "Stress and Stress Management",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "s2-health-education-1-08"
+   ],
+   "why": "full lesson together with mental health"
+  },
+  {
+   "theme": "Technology and Health Education",
+   "topic": "Public Health Messages",
+   "subtopics": [],
+   "status": "elsewhere",
+   "ours": [
+    "s1-health-education-1-04"
+   ],
+   "why": "in SS 1"
+  },
+  {
+   "theme": "Technology and Health Education",
+   "topic": "Health Communication",
+   "subtopics": [],
+   "status": "elsewhere",
+   "ours": [
+    "s1-health-education-1-04"
+   ],
+   "why": "in SS 1"
+  },
+  {
+   "theme": "Technology and Health Education",
+   "topic": "Designing Digital Health Content",
+   "subtopics": [],
+   "status": "missing",
+   "ours": [],
+   "why": "no note in any set"
+  },
+  {
+   "theme": "Technology and Health Education",
+   "topic": "Challenges and Ethics in Digital Health Messaging",
+   "subtopics": [],
+   "status": "partly",
+   "ours": [
+    "j3-physical-and-health-education-3-03",
+    "s2-citizenship-and-heritage-studies-3-05"
+   ],
+   "why": "Judging health messages and false news are taught elsewhere; ethics and privacy of own health messages are not.",
+   "corrected": true
+  },
+  {
+   "theme": "Technology and Health Education",
+   "topic": "Health Apps and Wearables",
+   "subtopics": [],
+   "status": "missing",
+   "ours": [],
+   "why": "no note in any set"
+  }
+ ],
+ "extra": [
+  {
+   "id": "s2-health-education-1-01",
+   "topic": "Aims of Health Education: From knowing to doing: knowledge, attitude and practice",
+   "new_class": "none"
+  },
+  {
+   "id": "s2-health-education-1-02",
+   "topic": "Growth of Public Health and Health Education: Milestones from old customs to the Ottawa Charter",
+   "new_class": "none"
+  },
+  {
+   "id": "s2-health-education-1-04",
+   "topic": "Systems of the Body: Respiration: Clean air, asthma, cooking smoke and generator fumes",
+   "new_class": "none"
+  },
+  {
+   "id": "s2-health-education-1-05",
+   "topic": "Systems of the Body: The Nervous System: Head injury, stroke, fits and care of the brain",
+   "new_class": "none"
+  },
+  {
+   "id": "s2-health-education-1-06",
+   "topic": "Systems of the Body: Digestion and Excretion: Healthy bowels and kidneys, and the water budget",
+   "new_class": "none"
+  },
+  {
+   "id": "s2-health-education-1-07",
+   "topic": "Personal Health: Fatigue, sleep and a weekly exercise plan",
+   "new_class": "none"
+  },
+  {
+   "id": "s2-health-education-1-10",
+   "topic": "Ageing and Death Education: Healthy ageing, loss and grief",
+   "new_class": "none"
+  },
+  {
+   "id": "s2-health-education-2-01",
+   "topic": "Community Health: Primary health care: principles and eight elements",
+   "new_class": "none"
+  },
+  {
+   "id": "s2-health-education-2-03",
+   "topic": "Community Health: Immunisation: cold chain and protection of the group",
+   "new_class": "none"
+  },
+  {
+   "id": "s2-health-education-2-06",
+   "topic": "Occupational Health: Hazards at work and how to control them",
+   "new_class": "none"
+  },
+  {
+   "id": "s2-health-education-2-07",
+   "topic": "Food, Nutrition and Health: Energy balance, body mass index and overweight",
+   "new_class": "none"
+  },
+  {
+   "id": "s2-health-education-2-08",
+   "topic": "Food, Nutrition and Health: Finding and treating malnutrition in the community",
+   "new_class": "none"
+  },
+  {
+   "id": "s2-health-education-2-09",
+   "topic": "Safety Education: Disasters: prepare, act and stay healthy afterwards",
+   "new_class": "none"
+  },
+  {
+   "id": "s2-health-education-2-10",
+   "topic": "First Aid: Several injured people: who first, bleeding and collapse",
+   "new_class": "none"
+  },
+  {
+   "id": "s2-health-education-3-01",
+   "topic": "First Aid: Heat, electric current, drowning, allergy and low blood sugar",
+   "new_class": "none"
+  },
+  {
+   "id": "s2-health-education-3-07",
+   "topic": "Family Life Education: Healthy relationships, consent and abuse",
+   "new_class": "none"
+  }
+ ],
+ "fit": "rebuild the year",
+ "proposal": [
+  {
+   "action": "adapt",
+   "topic": "Pioneers in Health Education in Nigeria",
+   "from": [
+    "s3-health-education-1-01",
+    "s1-health-education-1-05"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Reproductive System",
+   "from": [
+    "s3-biology-2-01",
+    "j2-basic-science-2-01"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Circulatory System",
+   "from": [
+    "s2-health-education-1-03",
+    "s2-biology-1-08",
+    "j2-basic-science-1-08"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Diseases",
+   "from": [
+    "s2-health-education-3-05",
+    "s2-health-education-3-02",
+    "s3-health-education-3-08",
+    "j2-physical-and-health-education-3-09"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Communicable Diseases",
+   "from": [
+    "s2-health-education-3-02",
+    "s2-health-education-3-03",
+    "s2-health-education-3-04"
+   ],
+   "lessons": 3
+  },
+  {
+   "action": "keep",
+   "topic": "Non-Communicable Diseases",
+   "from": [
+    "s2-health-education-3-05",
+    "s2-health-education-3-06"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "adapt",
+   "topic": "Epidemiology and Vital Statistics",
+   "from": [
+    "s3-health-education-1-08",
+    "s3-health-education-1-09"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Consumer Health Education",
+   "from": [
+    "s2-health-education-3-10"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Consumer Health Protection",
+   "from": [
+    "j2-civic-education-2-09",
+    "s3-foods-and-nutrition-1-01"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Nostrums",
+   "from": [
+    "s3-health-education-2-10"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Strategies for the Prevention and Control of Diseases",
+   "from": [
+    "s1-health-education-2-01"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Health Insurance",
+   "from": [
+    "s3-health-education-2-09"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Solid Waste Management",
+   "from": [
+    "s2-health-education-2-05",
+    "s1-health-education-2-09"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Pollution",
+   "from": [
+    "s2-health-education-2-04"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Housing",
+   "from": [
+    "s1-health-education-2-10"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Accident",
+   "from": [
+    "s1-health-education-3-03"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Sprains and Dislocation",
+   "from": [
+    "s1-physical-education-3-09",
+    "j2-physical-and-health-education-3-04"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "write",
+   "topic": "Agencies Providing First Aid Services",
+   "from": [
+    "s2-health-education-2-02",
+    "j2-physical-and-health-education-3-08"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "write",
+   "topic": "Family Life Challenges",
+   "from": [
+    "j3-social-studies-1-06",
+    "j3-social-studies-1-07",
+    "j3-social-studies-1-08",
+    "s1-home-management-2-07",
+    "s2-home-management-2-06",
+    "s3-home-management-1-07"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Family Planning and Safe Motherhood",
+   "from": [
+    "s2-health-education-3-08",
+    "j3-physical-and-health-education-3-09"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Population Education",
+   "from": [
+    "s3-health-education-2-08",
+    "j2-social-studies-3-01"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Mental Health",
+   "from": [
+    "s2-health-education-1-08",
+    "s2-health-education-1-09"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "write",
+   "topic": "Emotional Health",
+   "from": [
+    "s2-health-education-1-08",
+    "s1-health-education-3-10"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "write",
+   "topic": "Personality Trait (contents page: Attributes of Mental and Emotional Health)",
+   "from": [
+    "s2-health-education-1-08"
+   ],
+   "lessons": 0
+  },
+  {
+   "action": "keep",
+   "topic": "Behaviour Altering Chemicals",
+   "from": [
+    "s2-health-education-3-09"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Stress and Stress Management",
+   "from": [
+    "s2-health-education-1-08"
+   ],
+   "lessons": 0
+  },
+  {
+   "action": "adapt",
+   "topic": "Public Health Messages",
+   "from": [
+    "s1-health-education-1-04"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Health Communication",
+   "from": [
+    "s1-health-education-1-04"
+   ],
+   "lessons": 0
+  },
+  {
+   "action": "write",
+   "topic": "Designing Digital Health Content",
+   "from": [],
+   "lessons": 1
+  },
+  {
+   "action": "write",
+   "topic": "Challenges and Ethics in Digital Health Messaging",
+   "from": [
+    "j3-physical-and-health-education-3-03",
+    "s2-citizenship-and-heritage-studies-3-05"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "write",
+   "topic": "Health Apps and Wearables",
+   "from": [],
+   "lessons": 1
+  }
+ ],
+ "note": "10 kept + about 23 = 33; about 3 short topics must share a lesson. lessons 0 = joined with the neighbouring topic, or its note is already counted.",
+ "checked": true
+}

@@ -1,0 +1,376 @@
+{
+ "set": "s2-technical-drawing",
+ "source": "lmis.nerdcportals.com.ng/viewer/sss_2/14",
+ "official": [
+  {
+   "theme": "Geometric Construction",
+   "topic": "Orthographic Projection",
+   "subtopics": [
+    "first and third angle",
+    "hidden lines"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s1-technical-drawing-3-05",
+    "s1-technical-drawing-3-06",
+    "s1-technical-drawing-3-07"
+   ],
+   "why": "taught in our SS 1"
+  },
+  {
+   "theme": "Pictorial Drawing",
+   "topic": "Pictorial Drawing",
+   "subtopics": [
+    "isometric",
+    "oblique",
+    "perspective",
+    "auxiliary"
+   ],
+   "status": "partly",
+   "ours": [
+    "s2-technical-drawing-3-07",
+    "s2-technical-drawing-3-08",
+    "s2-technical-drawing-2-04",
+    "s1-visual-art-1-08",
+    "j3-basic-technology-2-09"
+   ],
+   "why": "isometric, oblique and auxiliary views are taught // perspective, now only in Visual Art and in JSS 3 Basic Technology"
+  },
+  {
+   "theme": "Building and Engineering Drawing",
+   "topic": "Mechanical Engineering Drawing 1",
+   "subtopics": [
+    "machine drawing",
+    "signs for threads, gears, springs, keys, bearings",
+    "materials",
+    "limits and fits"
+   ],
+   "status": "partly",
+   "ours": [
+    "s3-technical-drawing-1-03",
+    "s3-technical-drawing-1-06",
+    "s3-technical-drawing-1-07"
+   ],
+   "why": "threads, sections, limits and fits stand in SS 3 // signs for gears, springs, bearings and materials"
+  },
+  {
+   "theme": "Building and Engineering Drawing",
+   "topic": "Mechanical Engineering Drawing 2",
+   "subtopics": [
+    "link mechanisms: four-bar, slider and crank, quick return"
+   ],
+   "status": "partly",
+   "ours": [
+    "s2-technical-drawing-1-10"
+   ],
+   "why": "the first two are taught // the quick-return mechanism"
+  },
+  {
+   "theme": "Building and Engineering Drawing",
+   "topic": "Mechanical Engineering Drawing 3",
+   "subtopics": [
+    "machine parts",
+    "assembly",
+    "fasteners"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s3-technical-drawing-1-04",
+    "s3-technical-drawing-1-05",
+    "s3-technical-drawing-1-08"
+   ],
+   "why": "taught in our SS 3"
+  },
+  {
+   "theme": "Building and Engineering Drawing",
+   "topic": "Mechanical Engineering Drawing 4",
+   "subtopics": [
+    "brackets",
+    "vee-block and clamps"
+   ],
+   "status": "partly",
+   "ours": [
+    "s1-technical-drawing-3-04",
+    "s1-technical-drawing-3-06"
+   ],
+   "why": "brackets are drawn in SS 1 // vee-block and clamps, found nowhere"
+  },
+  {
+   "theme": "Building and Engineering Drawing",
+   "topic": "Mechanical Engineering Drawing 5",
+   "subtopics": [
+    "casting",
+    "allowances",
+    "drawing conventions"
+   ],
+   "status": "missing",
+   "ours": [],
+   "why": "only the casting process is touched in junior Basic Technology; no drawing of castings found"
+  },
+  {
+   "theme": "Building and Engineering Drawing",
+   "topic": "Introduction to Building Drawing",
+   "subtopics": [
+    "foundation",
+    "floors",
+    "walls",
+    "doors",
+    "windows",
+    "roofs"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s3-technical-drawing-2-02",
+    "s3-technical-drawing-2-03",
+    "s3-technical-drawing-2-04"
+   ],
+   "why": "taught in our SS 3"
+  },
+  {
+   "theme": "Building and Engineering Drawing",
+   "topic": "Basic Tools of CAD Software",
+   "subtopics": [
+    "commands",
+    "layers",
+    "simple drawing"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s3-technical-drawing-2-09"
+   ],
+   "why": "taught in our SS 3"
+  }
+ ],
+ "extra": [
+  {
+   "id": "s2-technical-drawing-1-01",
+   "topic": "Tangency: Circles through given points and touching given lines",
+   "new_class": "none in SS 2 (the SS 1 list could not be read)"
+  },
+  {
+   "id": "s2-technical-drawing-1-02",
+   "topic": "Tangency: Drawing project: the crane hook",
+   "new_class": "none in SS 2 (the SS 1 list could not be read)"
+  },
+  {
+   "id": "s2-technical-drawing-1-03",
+   "topic": "The Ellipse: Ellipse in a parallelogram, finding the axes, and the oval of four arcs",
+   "new_class": "none in SS 2 (the SS 1 list could not be read)"
+  },
+  {
+   "id": "s2-technical-drawing-1-04",
+   "topic": "Conic Sections: Three curves cut from a cone; focus, directrix and eccentricity",
+   "new_class": "none in SS 2 (the SS 1 list could not be read)"
+  },
+  {
+   "id": "s2-technical-drawing-1-05",
+   "topic": "The Parabola: Rectangle method, tangent method, focus, tangent and normal",
+   "new_class": "none in SS 2 (the SS 1 list could not be read)"
+  },
+  {
+   "id": "s2-technical-drawing-1-06",
+   "topic": "The Hyperbola: Construction from foci, asymptotes and the rectangular hyperbola",
+   "new_class": "none in SS 2 (the SS 1 list could not be read)"
+  },
+  {
+   "id": "s2-technical-drawing-1-07",
+   "topic": "Loci: The cycloid with its normal and tangent",
+   "new_class": "none in SS 2 (the SS 1 list could not be read)"
+  },
+  {
+   "id": "s2-technical-drawing-1-08",
+   "topic": "Loci: Epicycloid and hypocycloid",
+   "new_class": "none in SS 2 (the SS 1 list could not be read)"
+  },
+  {
+   "id": "s2-technical-drawing-1-09",
+   "topic": "Loci: Involute of a circle and a square, and the Archimedean spiral",
+   "new_class": "none in SS 2 (the SS 1 list could not be read)"
+  },
+  {
+   "id": "s2-technical-drawing-2-01",
+   "topic": "Solid Geometry: Points and lines on the two planes of projection",
+   "new_class": "none in SS 2 (the SS 1 list could not be read)"
+  },
+  {
+   "id": "s2-technical-drawing-2-02",
+   "topic": "Solid Geometry: True length and inclination of a line sloping to both planes",
+   "new_class": "none in SS 2 (the SS 1 list could not be read)"
+  },
+  {
+   "id": "s2-technical-drawing-2-03",
+   "topic": "Solid Geometry: Solids with a tilted axis",
+   "new_class": "none in SS 2 (the SS 1 list could not be read)"
+  },
+  {
+   "id": "s2-technical-drawing-2-05",
+   "topic": "Sections of Solids: Cutting prisms and pyramids; true shape of a section",
+   "new_class": "none in SS 2 (the SS 1 list could not be read)"
+  },
+  {
+   "id": "s2-technical-drawing-2-06",
+   "topic": "Sections of Solids: Cutting cylinders and cones",
+   "new_class": "none in SS 2 (the SS 1 list could not be read)"
+  },
+  {
+   "id": "s2-technical-drawing-2-07",
+   "topic": "Development of Surfaces: Parallel line method: prisms and square ducts",
+   "new_class": "none in SS 2 (the SS 1 list could not be read)"
+  },
+  {
+   "id": "s2-technical-drawing-2-08",
+   "topic": "Development of Surfaces: Cylinders and pipe elbows",
+   "new_class": "none in SS 2 (the SS 1 list could not be read)"
+  },
+  {
+   "id": "s2-technical-drawing-2-09",
+   "topic": "Development of Surfaces: Radial line method: pyramids",
+   "new_class": "none in SS 2 (the SS 1 list could not be read)"
+  },
+  {
+   "id": "s2-technical-drawing-2-10",
+   "topic": "Development of Surfaces: Cones and cut cones",
+   "new_class": "none in SS 2 (the SS 1 list could not be read)"
+  },
+  {
+   "id": "s2-technical-drawing-3-01",
+   "topic": "Development of Surfaces: Triangulation: from a square to a round pipe",
+   "new_class": "none in SS 2 (the SS 1 list could not be read)"
+  },
+  {
+   "id": "s2-technical-drawing-3-02",
+   "topic": "Intersection of Solids: Square prisms that meet at right angles",
+   "new_class": "none in SS 2 (the SS 1 list could not be read)"
+  },
+  {
+   "id": "s2-technical-drawing-3-03",
+   "topic": "Intersection of Solids: Cylinders that meet at right angles",
+   "new_class": "none in SS 2 (the SS 1 list could not be read)"
+  },
+  {
+   "id": "s2-technical-drawing-3-04",
+   "topic": "Intersection of Solids: A pipe that enters a cone: the method of level cuts",
+   "new_class": "none in SS 2 (the SS 1 list could not be read)"
+  },
+  {
+   "id": "s2-technical-drawing-3-05",
+   "topic": "Sectional Views: Full section and the rules of hatching",
+   "new_class": "none in SS 2 (the SS 1 list could not be read)"
+  },
+  {
+   "id": "s2-technical-drawing-3-06",
+   "topic": "Sectional Views: Half section of round parts",
+   "new_class": "none in SS 2 (the SS 1 list could not be read)"
+  },
+  {
+   "id": "s2-technical-drawing-3-09",
+   "topic": "Loci: The helix: screw threads, springs and drills",
+   "new_class": "none in SS 2 (the SS 1 list could not be read)"
+  },
+  {
+   "id": "s2-technical-drawing-3-10",
+   "topic": "Year Project: A funnel: working drawing, patterns and card model",
+   "new_class": "none in SS 2 (the SS 1 list could not be read)"
+  }
+ ],
+ "fit": "rebuild the year",
+ "proposal": [
+  {
+   "action": "adapt",
+   "topic": "Orthographic Projection",
+   "from": [
+    "s1-technical-drawing-3-05",
+    "s1-technical-drawing-3-06",
+    "s1-technical-drawing-3-07"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Pictorial Drawing",
+   "from": [
+    "s2-technical-drawing-3-07",
+    "s2-technical-drawing-3-08",
+    "s2-technical-drawing-2-04"
+   ],
+   "lessons": 3
+  },
+  {
+   "action": "adapt",
+   "topic": "Pictorial Drawing (what is lacking: perspective, now only in Visual Art)",
+   "from": [
+    "j3-basic-technology-2-09",
+    "s1-visual-art-1-08"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Mechanical Engineering Drawing 1 (what is lacking: signs for gears, springs, bearings and materials)",
+   "from": [
+    "s3-technical-drawing-1-03",
+    "s3-technical-drawing-1-06",
+    "s3-technical-drawing-1-07"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Mechanical Engineering Drawing 2",
+   "from": [
+    "s2-technical-drawing-1-10"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "write",
+   "topic": "Mechanical Engineering Drawing 2 (what is lacking: the quick-return mechanism)",
+   "from": [],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Mechanical Engineering Drawing 3",
+   "from": [
+    "s3-technical-drawing-1-04",
+    "s3-technical-drawing-1-05",
+    "s3-technical-drawing-1-08"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "adapt",
+   "topic": "Mechanical Engineering Drawing 4 (what is lacking: vee-block and clamps, found nowhere)",
+   "from": [
+    "s1-technical-drawing-3-04",
+    "s1-technical-drawing-3-06"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "write",
+   "topic": "Mechanical Engineering Drawing 5",
+   "from": [],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Introduction to Building Drawing",
+   "from": [
+    "s3-technical-drawing-2-02",
+    "s3-technical-drawing-2-03",
+    "s3-technical-drawing-2-04"
+   ],
+   "lessons": 3
+  },
+  {
+   "action": "adapt",
+   "topic": "Basic Tools of CAD Software",
+   "from": [
+    "s3-technical-drawing-2-09"
+   ],
+   "lessons": 1
+  }
+ ],
+ "checked": true
+}

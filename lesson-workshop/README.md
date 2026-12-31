@@ -1,0 +1,1 @@
+Safety copy of the workshop for the ready-made lesson notes: scripts, plans, drafts that are not checked yet, and the comparison with the curriculum lists of 2025. The site does not use this folder and it is never released to a school.

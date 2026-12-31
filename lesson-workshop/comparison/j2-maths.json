@@ -1,0 +1,377 @@
+{
+ "set": "j2-maths",
+ "source": "https://lmis.nerdcportals.com.ng/viewer/jss_2/2",
+ "official": [
+  {
+   "theme": "Number and Numeration",
+   "topic": "Whole Numbers",
+   "subtopics": [
+    "standard form",
+    "prime factors",
+    "LCM",
+    "HCF"
+   ],
+   "status": "here",
+   "ours": [
+    "j2-maths-1-01",
+    "j2-maths-1-02"
+   ],
+   "why": "Two lessons."
+  },
+  {
+   "theme": "Number and Numeration",
+   "topic": "Square and square root",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "j2-maths-1-03"
+   ],
+   "why": "Perfect squares and roots by prime factors."
+  },
+  {
+   "theme": "Number and Numeration",
+   "topic": "Fractions",
+   "subtopics": [
+    "ratios",
+    "decimals",
+    "percentages"
+   ],
+   "status": "here",
+   "ours": [
+    "j2-maths-1-04",
+    "j2-maths-1-05"
+   ],
+   "why": "Two lessons."
+  },
+  {
+   "theme": "Basic Operations",
+   "topic": "Commercial Arithmetic",
+   "subtopics": [
+    "profit and loss",
+    "interest",
+    "discount",
+    "commission"
+   ],
+   "status": "here",
+   "ours": [
+    "j2-maths-1-08",
+    "j2-maths-1-09",
+    "j2-maths-1-10"
+   ],
+   "why": "Three lessons."
+  },
+  {
+   "theme": "Basic Operations",
+   "topic": "Approximation",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "j2-maths-1-06"
+   ],
+   "why": "Decimal places and significant figures."
+  },
+  {
+   "theme": "Basic Operations",
+   "topic": "Multiplication and division of directed numbers",
+   "subtopics": [],
+   "status": "partly",
+   "ours": [
+    "j2-maths-1-07"
+   ],
+   "why": "Directed numbers are taught; reading tables of squares and square roots and reading schedules, asked here, were found in no class."
+  },
+  {
+   "theme": "Algebraic Processes",
+   "topic": "Algebraic Expressions",
+   "subtopics": [],
+   "status": "partly",
+   "ours": [
+    "j2-maths-2-01",
+    "j2-maths-2-02",
+    "j2-maths-2-03",
+    "j3-maths-1-10"
+   ],
+   "why": "Expanding, common factors and fractions are taught; factorising quadratic expressions stands only in JSS 3."
+  },
+  {
+   "theme": "Algebraic Processes",
+   "topic": "Simple Equations",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "j2-maths-2-04",
+    "j2-maths-2-05"
+   ],
+   "why": "Two lessons."
+  },
+  {
+   "theme": "Algebraic Processes",
+   "topic": "Linear Inequalities",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "j2-maths-2-06",
+    "j2-maths-2-07"
+   ],
+   "why": "Two lessons."
+  },
+  {
+   "theme": "Algebraic Processes",
+   "topic": "Graphs",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "j2-maths-2-08",
+    "j2-maths-2-09",
+    "j2-maths-2-10"
+   ],
+   "why": "Three lessons."
+  },
+  {
+   "theme": "Measurement and Geometry",
+   "topic": "Plane Figures",
+   "subtopics": [
+    "parallelogram",
+    "rhombus",
+    "kite",
+    "scale drawing"
+   ],
+   "status": "here",
+   "ours": [
+    "j2-maths-3-02",
+    "j2-maths-3-04"
+   ],
+   "why": "Two lessons."
+  },
+  {
+   "theme": "Measurement and Geometry",
+   "topic": "Angles",
+   "subtopics": [
+    "polygons",
+    "elevation",
+    "depression"
+   ],
+   "status": "here",
+   "ours": [
+    "j2-maths-3-01",
+    "j2-maths-3-03",
+    "j2-maths-3-05"
+   ],
+   "why": "Three lessons."
+  },
+  {
+   "theme": "Measurement and Geometry",
+   "topic": "Bearing",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "j2-maths-3-06"
+   ],
+   "why": "Taught fully."
+  },
+  {
+   "theme": "Measurement and Geometry",
+   "topic": "Construction",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "j2-maths-3-07"
+   ],
+   "why": "Triangles and special angles."
+  },
+  {
+   "theme": "Everyday Statistics",
+   "topic": "Data Presentation",
+   "subtopics": [
+    "ordered data",
+    "frequency tables",
+    "pie charts",
+    "interquartile range",
+    "box plots"
+   ],
+   "status": "partly",
+   "ours": [
+    "j2-maths-3-09",
+    "s2-maths-3-07"
+   ],
+   "why": "Tables and pie charts are taught; the interquartile range is only in SS 2 and a lesson on box plots exists nowhere."
+  },
+  {
+   "theme": "Everyday Statistics",
+   "topic": "Probability",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "j2-maths-3-10"
+   ],
+   "why": "Taught fully."
+  }
+ ],
+ "extra": [
+  {
+   "id": "j2-maths-3-08",
+   "topic": "Circle and Cylinder: Area of a circle; surface area and volume of a cylinder",
+   "new_class": "none"
+  }
+ ],
+ "fit": "add lessons",
+ "proposal": [
+  {
+   "action": "keep",
+   "topic": "Whole Numbers",
+   "from": [
+    "j2-maths-1-01",
+    "j2-maths-1-02"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Square and square root",
+   "from": [
+    "j2-maths-1-03"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Fractions",
+   "from": [
+    "j2-maths-1-04",
+    "j2-maths-1-05"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Commercial Arithmetic",
+   "from": [
+    "j2-maths-1-08",
+    "j2-maths-1-09",
+    "j2-maths-1-10"
+   ],
+   "lessons": 3
+  },
+  {
+   "action": "keep",
+   "topic": "Approximation",
+   "from": [
+    "j2-maths-1-06"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Multiplication and division of directed numbers",
+   "from": [
+    "j2-maths-1-07"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "write",
+   "topic": "Reading tables of squares and roots, and schedules",
+   "from": [],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Algebraic Expressions",
+   "from": [
+    "j2-maths-2-01",
+    "j2-maths-2-02",
+    "j2-maths-2-03"
+   ],
+   "lessons": 3
+  },
+  {
+   "action": "adapt",
+   "topic": "Algebraic Expressions: factorising quadratics",
+   "from": [
+    "j3-maths-1-10"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Simple Equations",
+   "from": [
+    "j2-maths-2-04",
+    "j2-maths-2-05"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Linear Inequalities",
+   "from": [
+    "j2-maths-2-06",
+    "j2-maths-2-07"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Graphs",
+   "from": [
+    "j2-maths-2-08",
+    "j2-maths-2-09",
+    "j2-maths-2-10"
+   ],
+   "lessons": 3
+  },
+  {
+   "action": "keep",
+   "topic": "Plane Figures",
+   "from": [
+    "j2-maths-3-02",
+    "j2-maths-3-04"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Angles",
+   "from": [
+    "j2-maths-3-01",
+    "j2-maths-3-03",
+    "j2-maths-3-05"
+   ],
+   "lessons": 3
+  },
+  {
+   "action": "keep",
+   "topic": "Bearing",
+   "from": [
+    "j2-maths-3-06"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Construction",
+   "from": [
+    "j2-maths-3-07"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Quartiles, interquartile range and box plots",
+   "from": [
+    "j2-maths-3-09",
+    "s2-maths-3-07"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Probability",
+   "from": [
+    "j2-maths-3-10"
+   ],
+   "lessons": 1
+  }
+ ],
+ "checked": true
+}

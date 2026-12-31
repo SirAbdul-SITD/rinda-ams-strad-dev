@@ -1,0 +1,404 @@
+{
+ "set": "j2-yoruba",
+ "source": "https://lmis.nerdcportals.com.ng/viewer/jss_2/5",
+ "official": [
+  {
+   "theme": "Àṣà",
+   "topic": "Àṣà ilẹ̀ Yorùbá",
+   "subtopics": [],
+   "status": "partly",
+   "ours": [
+    "j2-yoruba-1-07",
+    "j2-yoruba-2-06"
+   ],
+   "why": "Single customs are taught; an overview is missing."
+  },
+  {
+   "theme": "Àṣà",
+   "topic": "Àṣà ìgbéyàwó",
+   "subtopics": [],
+   "status": "elsewhere",
+   "ours": [
+    "j1-yoruba-2-07",
+    "j1-yoruba-2-08"
+   ],
+   "why": "Two lessons in our JSS 1 set."
+  },
+  {
+   "theme": "Àṣà",
+   "topic": "Ọdún ìbílẹ̀ tàbí ayẹyẹ",
+   "subtopics": [],
+   "status": "partly",
+   "ours": [
+    "j2-yoruba-2-06",
+    "j2-yoruba-2-08"
+   ],
+   "why": "Naming is full; festivals are touched."
+  },
+  {
+   "theme": "Àṣà",
+   "topic": "Ẹ̀sìn àbáláyé àti ìgbàlódé",
+   "subtopics": [],
+   "status": "partly",
+   "ours": [
+    "j2-yoruba-2-08"
+   ],
+   "why": "The traditional religion is full; Islam and Christianity are only named."
+  },
+  {
+   "theme": "Èdè",
+   "topic": "Ìsọ̀rí-ọ̀rọ̀",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "j2-yoruba-1-05",
+    "j2-yoruba-1-06",
+    "j2-yoruba-2-03",
+    "j2-yoruba-2-04",
+    "j2-yoruba-2-05"
+   ],
+   "why": "Five lessons."
+  },
+  {
+   "theme": "Èdè",
+   "topic": "Ìsọ̀rí-gbólóhùn",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "j2-yoruba-3-01",
+    "j2-yoruba-3-02",
+    "j2-yoruba-3-03"
+   ],
+   "why": "Three lessons."
+  },
+  {
+   "theme": "Èdè",
+   "topic": "Awẹ́-gbólóhùn",
+   "subtopics": [],
+   "status": "partly",
+   "ours": [
+    "j2-yoruba-3-02"
+   ],
+   "why": "One step in the lesson on complex sentences."
+  },
+  {
+   "theme": "Àṣà",
+   "topic": "Ìwà ọmọlúwàbí àti ìwà kòtọ́",
+   "subtopics": [],
+   "status": "elsewhere",
+   "ours": [
+    "j1-yoruba-3-09",
+    "p4-yoruba-1-07"
+   ],
+   "why": "Good character in JSS 1, good and bad behaviour in Primary 4."
+  },
+  {
+   "theme": "Àṣà",
+   "topic": "Àrokò",
+   "subtopics": [],
+   "status": "elsewhere",
+   "ours": [
+    "j3-yoruba-2-01",
+    "j3-yoruba-2-02"
+   ],
+   "why": "Two lessons in JSS 3."
+  },
+  {
+   "theme": "Àkàyé",
+   "topic": "Àkàyé",
+   "subtopics": [
+    "credit buying",
+    "saving",
+    "budget",
+    "loans",
+    "fraud"
+   ],
+   "status": "partly",
+   "ours": [
+    "j2-yoruba-1-10",
+    "j2-yoruba-1-08"
+   ],
+   "why": "A passage is read and saving groups are taught; no passage on money."
+  },
+  {
+   "theme": "Àkàyé",
+   "topic": "Ìtúpalẹ̀ àkàyé",
+   "subtopics": [],
+   "status": "elsewhere",
+   "ours": [
+    "j2-yoruba-1-10",
+    "j1-yoruba-3-06"
+   ],
+   "why": "Characters, place, problem and lesson of a story are taught with five questions in our JSS 1; here only two kinds of questions."
+  },
+  {
+   "theme": "Èdè",
+   "topic": "Àkànlò èdè",
+   "subtopics": [],
+   "status": "elsewhere",
+   "ours": [
+    "p5-yoruba-2-05"
+   ],
+   "why": "Taught in Primary 5."
+  },
+  {
+   "theme": "Àròkọ",
+   "topic": "Àròkọ",
+   "subtopics": [],
+   "status": "partly",
+   "ours": [
+    "j2-yoruba-3-10"
+   ],
+   "why": "Description is taught; writing with idioms and proverbs is not."
+  },
+  {
+   "theme": "Èdè",
+   "topic": "Ọ̀rọ̀ àyálò",
+   "subtopics": [],
+   "status": "partly",
+   "ours": [
+    "j2-yoruba-1-03"
+   ],
+   "why": "A few loan words serve to show syllables."
+  },
+  {
+   "theme": "Ìmọ̀-ẹ̀rọ",
+   "topic": "Atúmọ̀ èdè orí ayélujára",
+   "subtopics": [],
+   "status": "missing",
+   "ours": [],
+   "why": "No note teaches the use of a dictionary on the internet."
+  },
+  {
+   "theme": "Ìmọ̀-ẹ̀rọ",
+   "topic": "Ìtàkùn ìbánidọ́rẹ̀ẹ́ àti ẹgbẹ́ ìwé kíkà",
+   "subtopics": [],
+   "status": "missing",
+   "ours": [],
+   "why": "No note on social media or reading clubs in Yoruba."
+  }
+ ],
+ "extra": [
+  {
+   "id": "j2-yoruba-1-01",
+   "topic": "Ohùn Lórí Ọ̀rọ̀ Onísílébù Méjì àti Mẹ́ta: Tones on words of two and three syllables",
+   "new_class": "none"
+  },
+  {
+   "id": "j2-yoruba-1-02",
+   "topic": "Ohùn: N, M àti Fáwẹ́lì Méjì: Tone on n and m and on two vowels side by side",
+   "new_class": "none"
+  },
+  {
+   "id": "j2-yoruba-1-04",
+   "topic": "Ìhun Ọ̀rọ̀: Àwọn Ègé Tí Ó Ní Ìtumọ̀: The building blocks of words",
+   "new_class": "none"
+  },
+  {
+   "id": "j2-yoruba-1-09",
+   "topic": "Orin Ìbílẹ̀: Traditional songs",
+   "new_class": "none"
+  },
+  {
+   "id": "j2-yoruba-2-01",
+   "topic": "Òǹkà: Láti 1000 dé 1500: Counting from 1000 to 1500",
+   "new_class": "none"
+  },
+  {
+   "id": "j2-yoruba-2-02",
+   "topic": "Òǹkà: Láti 1501 dé 2000: Counting from 1501 to 2000",
+   "new_class": "none"
+  },
+  {
+   "id": "j2-yoruba-2-06",
+   "topic": "Ìsọmọlórúkọ: Ètò Ayẹyẹ: The naming ceremony",
+   "new_class": "JSS 2 (celebrations)"
+  },
+  {
+   "id": "j2-yoruba-2-07",
+   "topic": "Ìsọmọlórúkọ: Oríṣìí Orúkọ Yorùbá: Kinds of Yoruba names",
+   "new_class": "none"
+  },
+  {
+   "id": "j2-yoruba-2-09",
+   "topic": "Ewì Alohùn Ajẹmẹ́sìn: Oral poetry of worship",
+   "new_class": "none"
+  },
+  {
+   "id": "j2-yoruba-2-10",
+   "topic": "Ewì Alohùn Ajẹmáyẹyẹ: Oral poetry of celebration",
+   "new_class": "none"
+  },
+  {
+   "id": "j2-yoruba-3-04",
+   "topic": "Ogun Ní Ilẹ̀ Yorùbá Ní Àtijọ́: War in Yoruba land in former times",
+   "new_class": "none"
+  },
+  {
+   "id": "j2-yoruba-3-05",
+   "topic": "Àlàáfíà: Bí A Ṣe Ń Parí Ìjà: Peace: how a quarrel is settled",
+   "new_class": "none"
+  },
+  {
+   "id": "j2-yoruba-3-06",
+   "topic": "Ewì Alohùn Àràngbọ́: Ìjálá àti Ẹ̀sà: Oral poetry learnt by heart: ìjálá and ẹ̀sà",
+   "new_class": "none"
+  },
+  {
+   "id": "j2-yoruba-3-07",
+   "topic": "Ewì Alohùn Àràngbọ́: Oríkì: Oral praise poetry: oríkì",
+   "new_class": "none"
+  },
+  {
+   "id": "j2-yoruba-3-08",
+   "topic": "Àṣàyàn Ewì: Ẹ Jẹ́ Ká Gbìn Igi: A chosen poem: let us plant trees",
+   "new_class": "none"
+  },
+  {
+   "id": "j2-yoruba-3-09",
+   "topic": "Àṣàyàn Ìtàn Àròsọ: Kànga Àdúgbò: A chosen story in modern prose: the well of the neighbourhood",
+   "new_class": "none"
+  }
+ ],
+ "fit": "rebuild the year",
+ "proposal": [
+  {
+   "action": "write",
+   "topic": "Àṣà ilẹ̀ Yorùbá",
+   "from": [
+    "j2-yoruba-1-07",
+    "j2-yoruba-2-06"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Àṣà ìgbéyàwó",
+   "from": [
+    "j1-yoruba-2-07",
+    "j1-yoruba-2-08"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "write",
+   "topic": "Ọdún ìbílẹ̀ tàbí ayẹyẹ",
+   "from": [
+    "j2-yoruba-2-06",
+    "j2-yoruba-2-08"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Ẹ̀sìn àbáláyé àti ìgbàlódé",
+   "from": [
+    "j2-yoruba-2-08"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Ìsọ̀rí-ọ̀rọ̀",
+   "from": [
+    "j2-yoruba-1-05",
+    "j2-yoruba-1-06",
+    "j2-yoruba-2-03",
+    "j2-yoruba-2-04",
+    "j2-yoruba-2-05"
+   ],
+   "lessons": 5
+  },
+  {
+   "action": "keep",
+   "topic": "Ìsọ̀rí-gbólóhùn",
+   "from": [
+    "j2-yoruba-3-01",
+    "j2-yoruba-3-02",
+    "j2-yoruba-3-03"
+   ],
+   "lessons": 3
+  },
+  {
+   "action": "write",
+   "topic": "Awẹ́-gbólóhùn",
+   "from": [
+    "j2-yoruba-3-02"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Ìwà ọmọlúwàbí àti ìwà kòtọ́",
+   "from": [
+    "j1-yoruba-3-09",
+    "p4-yoruba-1-07"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Àrokò",
+   "from": [
+    "j3-yoruba-2-01",
+    "j3-yoruba-2-02"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "write",
+   "topic": "Àkàyé",
+   "from": [
+    "j2-yoruba-1-10",
+    "j2-yoruba-1-08"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Ìtúpalẹ̀ àkàyé",
+   "from": [
+    "j1-yoruba-3-06",
+    "j2-yoruba-1-10"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Àkànlò èdè",
+   "from": [
+    "p5-yoruba-2-05"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Àròkọ",
+   "from": [
+    "j2-yoruba-3-10"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "write",
+   "topic": "Ọ̀rọ̀ àyálò",
+   "from": [
+    "j2-yoruba-1-03"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "write",
+   "topic": "Atúmọ̀ èdè orí ayélujára",
+   "from": [],
+   "lessons": 1
+  },
+  {
+   "action": "write",
+   "topic": "Ìtàkùn ìbánidọ́rẹ̀ẹ́ àti ẹgbẹ́ ìwé kíkà",
+   "from": [],
+   "lessons": 1
+  }
+ ],
+ "checked": true
+}

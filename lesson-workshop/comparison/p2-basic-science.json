@@ -1,0 +1,374 @@
+{
+ "set": "p2-basic-science",
+ "source": "https://lmis.nerdcportals.com.ng/viewer/pry_2/6",
+ "official": [
+  {
+   "theme": "Our Environment",
+   "topic": "The senses I",
+   "subtopics": [
+    "seeing",
+    "hearing",
+    "smelling",
+    "tasting"
+   ],
+   "status": "here",
+   "ours": [
+    "p2-basic-science-1-01",
+    "p2-basic-science-1-02",
+    "p2-basic-science-1-03",
+    "p2-basic-science-1-04"
+   ],
+   "why": "Fully taught."
+  },
+  {
+   "theme": "Our Environment",
+   "topic": "The senses II",
+   "subtopics": [
+    "touch",
+    "how road users need their senses"
+   ],
+   "status": "partly",
+   "ours": [
+    "p2-basic-science-1-05"
+   ],
+   "why": "Touch is there; the senses on the road are not."
+  },
+  {
+   "theme": "Our Environment",
+   "topic": "Soil",
+   "subtopics": [
+    "clay, loam, sand",
+    "models of clay"
+   ],
+   "status": "here",
+   "ours": [
+    "p2-basic-science-1-06",
+    "p2-basic-science-1-07",
+    "p2-basic-science-1-08"
+   ],
+   "why": "Fully taught."
+  },
+  {
+   "theme": "Our Environment",
+   "topic": "Floating and sinking",
+   "subtopics": [
+    "in air",
+    "kites",
+    "in water"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "p1-basic-science-2-06"
+   ],
+   "why": "In water it is taught in our Primary 1; floating in air is only touched (p1-basic-technology-3-04)."
+  },
+  {
+   "theme": "Our Environment",
+   "topic": "Measurement of length and mass",
+   "subtopics": [
+    "hand and foot",
+    "metre",
+    "kilogram"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "p3-basic-science-1-02",
+    "p3-basic-science-1-03",
+    "p3-basic-science-1-04",
+    "p3-basic-science-1-05",
+    "p2-maths-3-01",
+    "p2-maths-3-02",
+    "p2-maths-3-05"
+   ],
+   "why": "Taught in Primary 3 Science and in Primary 2 Mathematics."
+  },
+  {
+   "theme": "Our Environment",
+   "topic": "Measurement of time",
+   "subtopics": [
+    "second, minute, hour",
+    "model clock"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "p3-basic-science-1-07",
+    "p3-basic-science-1-08",
+    "p2-maths-3-03"
+   ],
+   "why": "Taught in Primary 3 Science and in Primary 2 Mathematics."
+  },
+  {
+   "theme": "Our Environment",
+   "topic": "Colours",
+   "subtopics": [
+    "uses",
+    "mixing"
+   ],
+   "status": "here",
+   "ours": [
+    "p2-basic-science-1-09",
+    "p2-basic-science-1-10",
+    "p2-basic-science-2-01"
+   ],
+   "why": "Fully taught."
+  },
+  {
+   "theme": "Living and Non-living Matter",
+   "topic": "Plants",
+   "subtopics": [
+    "plants of the school",
+    "features",
+    "uses",
+    "album"
+   ],
+   "status": "here",
+   "ours": [
+    "p2-basic-science-2-09",
+    "p2-basic-science-2-10",
+    "p2-basic-science-3-03",
+    "p2-basic-science-3-01",
+    "p2-basic-science-3-02"
+   ],
+   "why": "Fully taught."
+  },
+  {
+   "theme": "Living and Non-living Matter",
+   "topic": "Animals",
+   "subtopics": [
+    "animals of the school",
+    "features",
+    "behaviour",
+    "road safety with animals"
+   ],
+   "status": "here",
+   "ours": [
+    "p2-basic-science-3-04",
+    "p2-basic-science-3-05",
+    "p2-basic-science-3-06",
+    "p2-basic-science-3-07"
+   ],
+   "why": "Features and behaviour are fully taught; road safety with animals can be added to one lesson."
+  },
+  {
+   "theme": "Energy",
+   "topic": "Forms of energy: sound",
+   "subtopics": [
+    "things that make sound",
+    "simple instruments"
+   ],
+   "status": "partly",
+   "ours": [
+    "p2-basic-science-1-03"
+   ],
+   "why": "One lesson on how sound is made; instruments are in our old Basic Technology."
+  },
+  {
+   "theme": "Science, Technology and Development",
+   "topic": "Simple technology",
+   "subtopics": [
+    "hoe",
+    "town crier",
+    "three stones for fire",
+    "donkey"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "p3-basic-technology-1-01",
+    "p3-basic-technology-1-02"
+   ],
+   "why": "Taught in our Primary 3 Basic Technology; the town crier is touched in Primary 2 Social Studies."
+  },
+  {
+   "theme": "Science, Technology and Development",
+   "topic": "Developed technology",
+   "subtopics": [
+    "tractor",
+    "harvester",
+    "car",
+    "aeroplane",
+    "lighter"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "p3-basic-technology-1-02",
+    "p3-basic-technology-1-06",
+    "p3-basic-technology-1-09"
+   ],
+   "why": "Taught in our Primary 3 Basic Technology in a harder form."
+  }
+ ],
+ "extra": [
+  {
+   "id": "p2-basic-science-2-02",
+   "topic": "Air takes up space",
+   "new_class": "none found in the new lists of Primary 1 and Primary 2"
+  },
+  {
+   "id": "p2-basic-science-2-03",
+   "topic": "Living things and fire need air",
+   "new_class": "none found in the new lists of Primary 1 and Primary 2"
+  },
+  {
+   "id": "p2-basic-science-2-04",
+   "topic": "Clean air and dirty air",
+   "new_class": "none found in the new lists of Primary 1 and Primary 2"
+  },
+  {
+   "id": "p2-basic-science-2-05",
+   "topic": "Water flows and soaks in",
+   "new_class": "none found in the new lists of Primary 1 and Primary 2"
+  },
+  {
+   "id": "p2-basic-science-2-06",
+   "topic": "Things that dissolve in water",
+   "new_class": "none found in the new lists of Primary 1 and Primary 2"
+  },
+  {
+   "id": "p2-basic-science-2-07",
+   "topic": "Keeping drinking water safe at home",
+   "new_class": "none found in the new lists of Primary 1 and Primary 2"
+  },
+  {
+   "id": "p2-basic-science-2-08",
+   "topic": "Ice, water and vapour",
+   "new_class": "none found in the new lists of Primary 1 and Primary 2"
+  },
+  {
+   "id": "p2-basic-science-3-08",
+   "topic": "Three groups of food",
+   "new_class": "Primary 2 Physical and Health Education (Nutrition for a growing mind)"
+  },
+  {
+   "id": "p2-basic-science-3-09",
+   "topic": "Germs and mosquitoes",
+   "new_class": "near Primary 2 Physical and Health Education (Health intelligence)"
+  },
+  {
+   "id": "p2-basic-science-3-10",
+   "topic": "Light and shadows",
+   "new_class": "none found in the new lists of Primary 1 and Primary 2"
+  }
+ ],
+ "fit": "rebuild the year",
+ "proposal": [
+  {
+   "action": "keep",
+   "topic": "The senses I",
+   "from": [
+    "p2-basic-science-1-01",
+    "p2-basic-science-1-02",
+    "p2-basic-science-1-03",
+    "p2-basic-science-1-04"
+   ],
+   "lessons": 4
+  },
+  {
+   "action": "write",
+   "topic": "The senses II",
+   "from": [
+    "p2-basic-science-1-05"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Soil",
+   "from": [
+    "p2-basic-science-1-06",
+    "p2-basic-science-1-07",
+    "p2-basic-science-1-08"
+   ],
+   "lessons": 3
+  },
+  {
+   "action": "adapt",
+   "topic": "Floating and sinking",
+   "from": [
+    "p1-basic-science-2-06",
+    "p1-basic-technology-3-04"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "adapt",
+   "topic": "Measurement of length and mass",
+   "from": [
+    "p3-basic-science-1-02",
+    "p3-basic-science-1-04"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "adapt",
+   "topic": "Measurement of time",
+   "from": [
+    "p3-basic-science-1-07",
+    "p3-basic-science-1-08"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Colours",
+   "from": [
+    "p2-basic-science-1-09",
+    "p2-basic-science-1-10",
+    "p2-basic-science-2-01"
+   ],
+   "lessons": 3
+  },
+  {
+   "action": "keep",
+   "topic": "Plants",
+   "from": [
+    "p2-basic-science-2-09",
+    "p2-basic-science-2-10",
+    "p2-basic-science-3-03",
+    "p2-basic-science-3-01",
+    "p2-basic-science-3-02"
+   ],
+   "lessons": 5
+  },
+  {
+   "action": "keep",
+   "topic": "Animals",
+   "from": [
+    "p2-basic-science-3-04",
+    "p2-basic-science-3-05",
+    "p2-basic-science-3-06",
+    "p2-basic-science-3-07"
+   ],
+   "lessons": 4
+  },
+  {
+   "action": "adapt",
+   "topic": "Forms of energy: sound",
+   "from": [
+    "p2-basic-technology-2-01",
+    "p2-basic-technology-2-07",
+    "p2-basic-technology-2-08"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "adapt",
+   "topic": "Simple technology",
+   "from": [
+    "p3-basic-technology-1-01",
+    "p3-basic-technology-1-02",
+    "p2-social-studies-2-09"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "adapt",
+   "topic": "Developed technology",
+   "from": [
+    "p3-basic-technology-1-06",
+    "p3-basic-technology-1-09"
+   ],
+   "lessons": 2
+  }
+ ],
+ "checked": true
+}

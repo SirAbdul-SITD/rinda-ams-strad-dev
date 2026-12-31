@@ -1,0 +1,951 @@
+{
+ "set": "s1-home-management",
+ "source": "https://lmis.nerdcportals.com.ng/viewer/sss_1/27",
+ "official": [
+  {
+   "theme": "Principles of Home Management",
+   "topic": "Meaning and Importance of Home Management",
+   "subtopics": [
+    "meaning",
+    "steps",
+    "weekly plan"
+   ],
+   "status": "here",
+   "ours": [
+    "s1-home-management-1-01",
+    "s1-home-management-1-04",
+    "s1-home-management-1-05"
+   ],
+   "why": "Three full lessons."
+  },
+  {
+   "theme": "Principles of Home Management",
+   "topic": "Motivation for Home management I",
+   "subtopics": [
+    "meaning",
+    "role",
+    "own plan"
+   ],
+   "status": "partly",
+   "ours": [
+    "s2-physical-education-1-10",
+    "s3-commerce-2-02"
+   ],
+   "why": "Motivation is taught for sport and for workers, not for home management.",
+   "corrected": true
+  },
+  {
+   "theme": "Principles of Home Management",
+   "topic": "Motivation for Home management II",
+   "subtopics": [
+    "factors",
+    "inner and outer motives"
+   ],
+   "status": "partly",
+   "ours": [
+    "s2-physical-education-1-10",
+    "s3-commerce-2-02"
+   ],
+   "why": "As Motivation I.",
+   "corrected": true
+  },
+  {
+   "theme": "Principles of Home Management",
+   "topic": "Family Resources",
+   "subtopics": [
+    "kinds",
+    "differences",
+    "importance"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s1-home-management-1-07",
+    "j2-home-economics-1-01"
+   ],
+   "why": "Kinds of resources are fully taught in JSS 2; use of resources here.",
+   "corrected": true
+  },
+  {
+   "theme": "Family Living",
+   "topic": "Family Life Cycle",
+   "subtopics": [
+    "kinds",
+    "stages",
+    "family tree"
+   ],
+   "status": "here",
+   "ours": [
+    "s1-home-management-2-03"
+   ],
+   "why": "Fully taught."
+  },
+  {
+   "theme": "Family Living",
+   "topic": "Family Needs",
+   "subtopics": [
+    "needs and wants",
+    "factors",
+    "goals and standards"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s1-home-management-1-03",
+    "j1-home-economics-1-03"
+   ],
+   "why": "Needs and wants are fully taught in JSS 1.",
+   "corrected": true
+  },
+  {
+   "theme": "Family Living",
+   "topic": "Family Relationship",
+   "subtopics": [
+    "living together in the family"
+   ],
+   "status": "here",
+   "ours": [
+    "s1-home-management-2-04",
+    "s1-home-management-2-02"
+   ],
+   "why": "Taught. The page was read again by the checker."
+  },
+  {
+   "theme": "Family Living",
+   "topic": "Family Crisis",
+   "subtopics": [
+    "kinds",
+    "causes",
+    "ways out",
+    "effects"
+   ],
+   "status": "here",
+   "ours": [
+    "s1-home-management-2-07"
+   ],
+   "why": "Fully taught."
+  },
+  {
+   "theme": "Family Living",
+   "topic": "Family Values",
+   "subtopics": [
+    "kinds",
+    "what shapes them",
+    "keeping them"
+   ],
+   "status": "here",
+   "ours": [
+    "s1-home-management-1-03"
+   ],
+   "why": "Taught."
+  },
+  {
+   "theme": "Family Living",
+   "topic": "Communication in the Family",
+   "subtopics": [
+    "importance",
+    "kinds",
+    "what hinders"
+   ],
+   "status": "here",
+   "ours": [
+    "s1-home-management-2-04"
+   ],
+   "why": "Fully taught."
+  },
+  {
+   "theme": "Family Living",
+   "topic": "Decision Making",
+   "subtopics": [
+    "kinds",
+    "steps",
+    "importance"
+   ],
+   "status": "here",
+   "ours": [
+    "s1-home-management-1-06"
+   ],
+   "why": "Fully taught."
+  },
+  {
+   "theme": "Family Living",
+   "topic": "Conflicts Resolution in the Family",
+   "subtopics": [
+    "causes",
+    "ways of solving"
+   ],
+   "status": "here",
+   "ours": [
+    "s1-home-management-2-05"
+   ],
+   "why": "Fully taught."
+  },
+  {
+   "theme": "Feeding the Family",
+   "topic": "Food Nutrients",
+   "subtopics": [
+    "classes",
+    "functions",
+    "comparing foods"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s1-foods-and-nutrition-1-03",
+    "s1-foods-and-nutrition-1-04",
+    "s1-foods-and-nutrition-1-05",
+    "s1-foods-and-nutrition-1-06",
+    "s1-foods-and-nutrition-1-07",
+    "s1-foods-and-nutrition-1-08"
+   ],
+   "why": "Taught in SS 1 Foods and Nutrition."
+  },
+  {
+   "theme": "Feeding the Family",
+   "topic": "Nutritional needs of family members",
+   "subtopics": [
+    "groups",
+    "needs",
+    "sample menus"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s3-foods-and-nutrition-1-08",
+    "s3-foods-and-nutrition-1-09"
+   ],
+   "why": "Taught in SS 3 Foods and Nutrition."
+  },
+  {
+   "theme": "Feeding the Family",
+   "topic": "Meal planning",
+   "subtopics": [
+    "balanced diet",
+    "factors",
+    "menu",
+    "problems"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s2-catering-craft-practice-3-01",
+    "p6-home-economics-3-05",
+    "p6-home-economics-3-06",
+    "p6-home-economics-3-07",
+    "p6-home-economics-3-08",
+    "p6-home-economics-3-09",
+    "p6-home-economics-3-10"
+   ],
+   "why": "Taught in SS 2 Catering and Primary 6."
+  },
+  {
+   "theme": "Feeding the Family",
+   "topic": "Cooking Equipment, Utensils and Table Ware",
+   "subtopics": [
+    "kinds",
+    "use",
+    "safety",
+    "cleaning"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s1-foods-and-nutrition-2-08",
+    "s1-foods-and-nutrition-2-09",
+    "s1-catering-craft-practice-3-03"
+   ],
+   "why": "Taught in Foods and in Catering."
+  },
+  {
+   "theme": "Feeding the Family",
+   "topic": "Cooking terms and techniques/methods",
+   "subtopics": [
+    "terms",
+    "methods",
+    "simple dish"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s1-foods-and-nutrition-3-03",
+    "s1-foods-and-nutrition-3-04",
+    "s1-catering-craft-practice-2-01",
+    "s1-catering-craft-practice-2-02"
+   ],
+   "why": "Taught in Foods and in Catering."
+  },
+  {
+   "theme": "Clothing the Family",
+   "topic": "Meaning, Types and Functions of Clothing",
+   "subtopics": [
+    "kinds",
+    "choice",
+    "ironing and folding"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s1-garment-making-1-01",
+    "j2-home-economics-2-06"
+   ],
+   "why": "Taught in Garment Making and JSS 2."
+  },
+  {
+   "theme": "Clothing the Family",
+   "topic": "Household Linen",
+   "subtopics": [
+    "kinds",
+    "choice",
+    "mending",
+    "washing"
+   ],
+   "status": "here",
+   "ours": [
+    "s1-home-management-3-04"
+   ],
+   "why": "Fully taught."
+  },
+  {
+   "theme": "Clothing the Family",
+   "topic": "Textiles I",
+   "subtopics": [
+    "kinds",
+    "properties",
+    "tests",
+    "fabric paint"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s1-garment-making-1-02",
+    "j3-home-economics-2-01"
+   ],
+   "why": "Taught in Garment Making and JSS 3; painting on cloth must be checked."
+  },
+  {
+   "theme": "Clothing the Family",
+   "topic": "Textiles II",
+   "subtopics": [
+    "knitting",
+    "crochet",
+    "embroidery",
+    "sewing"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "j3-cultural-and-creative-arts-2-01",
+    "j3-cultural-and-creative-arts-2-02",
+    "j3-cultural-and-creative-arts-2-03",
+    "j3-cultural-and-creative-arts-2-04",
+    "j3-cultural-and-creative-arts-2-05",
+    "j3-cultural-and-creative-arts-2-06"
+   ],
+   "why": "Taught in JSS 3 creative arts."
+  },
+  {
+   "theme": "Clothing the Family",
+   "topic": "Fabric Construction",
+   "subtopics": [
+    "making of fabric",
+    "machine problems",
+    "fastenings"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "j3-home-economics-2-04",
+    "j3-home-economics-2-05",
+    "s1-garment-making-1-02",
+    "s1-garment-making-2-03"
+   ],
+   "why": "Taught in JSS 3 and in Garment Making."
+  },
+  {
+   "theme": "Clothing the Family",
+   "topic": "Wardrobe planning",
+   "subtopics": [
+    "factors",
+    "building a wardrobe",
+    "care"
+   ],
+   "status": "here",
+   "ours": [
+    "s1-home-management-3-09"
+   ],
+   "why": "Fully taught."
+  },
+  {
+   "theme": "Housing the Family",
+   "topic": "Family house",
+   "subtopics": [
+    "importance",
+    "types of house",
+    "care"
+   ],
+   "status": "partly",
+   "ours": [
+    "s1-home-management-2-08",
+    "s1-home-management-3-03",
+    "j2-home-economics-1-07"
+   ],
+   "why": "JSS 2 only lists the kinds of houses.",
+   "corrected": true
+  },
+  {
+   "theme": "Housing the Family",
+   "topic": "Choosing family house",
+   "subtopics": [
+    "factors",
+    "design",
+    "guidelines"
+   ],
+   "status": "here",
+   "ours": [
+    "s1-home-management-2-08",
+    "s1-home-management-2-09"
+   ],
+   "why": "Two full lessons."
+  },
+  {
+   "theme": "Housing the Family",
+   "topic": "Setting up a home",
+   "subtopics": [
+    "house and home",
+    "furniture and its place"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s2-home-management-2-08",
+    "j2-home-economics-1-07"
+   ],
+   "why": "Taught in SS 2.",
+   "corrected": true
+  },
+  {
+   "theme": "Entrepreneurship",
+   "topic": "Concept of Entrepreneurship",
+   "subtopics": [
+    "terms",
+    "benefits",
+    "problems in Nigeria"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s1-beauty-and-cosmetology-3-03",
+    "j1-beauty-and-cosmetology-3-06"
+   ],
+   "why": "Taught in the trade sets."
+  },
+  {
+   "theme": "Entrepreneurship",
+   "topic": "Concept of Money",
+   "subtopics": [
+    "origin",
+    "uses",
+    "saving",
+    "money to start"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s1-beauty-and-cosmetology-3-04",
+    "s1-economics-3-08"
+   ],
+   "why": "Taught in the trade set and in Economics."
+  },
+  {
+   "theme": "Entrepreneurship",
+   "topic": "Business Start-up in Textiles",
+   "subtopics": [
+    "conditions",
+    "products",
+    "tools"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s3-garment-making-2-08",
+    "s3-garment-making-2-09",
+    "s1-garment-making-1-06"
+   ],
+   "why": "Taught in Garment Making."
+  },
+  {
+   "theme": "Entrepreneurship",
+   "topic": "Career Opportunities in Home Management",
+   "subtopics": [
+    "careers",
+    "choosing",
+    "problems"
+   ],
+   "status": "here",
+   "ours": [
+    "s1-home-management-1-02"
+   ],
+   "why": "Fully taught."
+  },
+  {
+   "theme": "Entrepreneurship",
+   "topic": "Enterprise skills in home management",
+   "subtopics": [
+    "kinds",
+    "developing them"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s3-home-management-1-01",
+    "s1-beauty-and-cosmetology-3-03"
+   ],
+   "why": "The skills of an entrepreneur are taught in SS 1 Beauty and SS 3 Home Management.",
+   "corrected": true
+  },
+  {
+   "theme": "Entrepreneurship",
+   "topic": "Entrepreneurial Skills in Home Management",
+   "subtopics": [
+    "chances",
+    "qualities",
+    "first steps"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s3-home-management-1-01"
+   ],
+   "why": "Taught in SS 3."
+  },
+  {
+   "theme": "Entrepreneurship",
+   "topic": "Record Keeping in the Home-based Business",
+   "subtopics": [
+    "kinds of record",
+    "record book"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s1-home-management-3-10",
+    "s3-garment-making-2-10",
+    "s3-marketing-2-06",
+    "s2-beauty-and-cosmetology-3-09"
+   ],
+   "why": "Household records here; business records in SS 3 Garment Making and Marketing and SS 2 Beauty.",
+   "corrected": true
+  },
+  {
+   "theme": "Entrepreneurship",
+   "topic": "Marketing textiles Products (Goods and Services)",
+   "subtopics": [
+    "market",
+    "target",
+    "ways of marketing"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s3-garment-making-2-10",
+    "s1-marketing-1-01"
+   ],
+   "why": "Taught in Garment Making and Marketing."
+  },
+  {
+   "theme": "Consumer Education",
+   "topic": "Consumer Education",
+   "subtopics": [
+    "meaning",
+    "importance"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s3-foods-and-nutrition-1-01",
+    "j3-home-economics-1-01"
+   ],
+   "why": "Taught in SS 3 and JSS 3."
+  },
+  {
+   "theme": "Consumer Education",
+   "topic": "Rights and Responsibilities of the Consumer",
+   "subtopics": [
+    "rights",
+    "duties",
+    "agencies"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s3-commerce-2-05",
+    "s3-foods-and-nutrition-1-01"
+   ],
+   "why": "Taught in SS 3."
+  },
+  {
+   "theme": "Consumer Education",
+   "topic": "Consumer information",
+   "subtopics": [
+    "sources",
+    "agencies",
+    "lack of it"
+   ],
+   "status": "partly",
+   "ours": [
+    "s2-home-management-1-07"
+   ],
+   "why": "Labels and two agencies are taught in SS 2; the topic as a whole is not."
+  },
+  {
+   "theme": "Consumer Education",
+   "topic": "Problem-solving, Resilience and Adaptability Skills in Home Management",
+   "subtopics": [
+    "meaning",
+    "importance",
+    "developing them"
+   ],
+   "status": "partly",
+   "ours": [
+    "s3-home-management-1-01"
+   ],
+   "why": "Problem solving is taught in SS 3; resilience is not taught."
+  }
+ ],
+ "extra": [
+  {
+   "id": "s1-home-management-1-08",
+   "topic": "The time log, peak loads and a weekly plan",
+   "new_class": "SS 2 Home Management: Time Management"
+  },
+  {
+   "id": "s1-home-management-1-09",
+   "topic": "Light and heavy tasks, kinds of tiredness and good posture",
+   "new_class": "SS 2 Home Management: Energy Management and Fatigue"
+  },
+  {
+   "id": "s1-home-management-1-10",
+   "topic": "Practical: measuring and improving a household task",
+   "new_class": "SS 2 Home Management: Work Simplification"
+  },
+  {
+   "id": "s1-home-management-3-02",
+   "topic": "Kinds of dirt and how cleaning agents work",
+   "new_class": "SS 2 Home Management: Maintenance and Care of Home"
+  },
+  {
+   "id": "s1-home-management-2-01",
+   "topic": "Meaning, kinds of family and family terms",
+   "new_class": "none"
+  },
+  {
+   "id": "s1-home-management-2-06",
+   "topic": "Growing independent: friends, pressure and the phone",
+   "new_class": "none"
+  },
+  {
+   "id": "s1-home-management-2-10",
+   "topic": "Reading, judging and drawing a plan of a small house",
+   "new_class": "none"
+  },
+  {
+   "id": "s1-home-management-3-01",
+   "topic": "Ventilation and lighting of the home",
+   "new_class": "none"
+  },
+  {
+   "id": "s1-home-management-3-05",
+   "topic": "Sources, making water safe, storing and saving it",
+   "new_class": "none"
+  },
+  {
+   "id": "s1-home-management-3-06",
+   "topic": "Getting rid of household waste safely",
+   "new_class": "none"
+  },
+  {
+   "id": "s1-home-management-3-07",
+   "topic": "Knowing them, keeping them out and fighting them safely",
+   "new_class": "none"
+  },
+  {
+   "id": "s1-home-management-3-08",
+   "topic": "Hidden dangers: poisons, medicines, fumes, electricity and falls",
+   "new_class": "none"
+  }
+ ],
+ "fit": "rebuild the year",
+ "proposal": [
+  {
+   "action": "keep",
+   "topic": "Meaning and Importance of Home Management",
+   "from": [
+    "s1-home-management-1-01",
+    "s1-home-management-1-04",
+    "s1-home-management-1-05"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "write",
+   "topic": "Motivation for Home management I + Motivation for Home management II",
+   "from": [
+    "s2-physical-education-1-10",
+    "s3-commerce-2-02"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Family Resources",
+   "from": [
+    "s1-home-management-1-07",
+    "j2-home-economics-1-01"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Family Life Cycle",
+   "from": [
+    "s1-home-management-2-03"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Family Needs",
+   "from": [
+    "s1-home-management-1-03",
+    "j1-home-economics-1-03"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Family Relationship",
+   "from": [
+    "s1-home-management-2-04",
+    "s1-home-management-2-02"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Family Crisis",
+   "from": [
+    "s1-home-management-2-07"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Family Values + Communication in the Family",
+   "from": [
+    "s1-home-management-1-03",
+    "s1-home-management-2-04"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Decision Making",
+   "from": [
+    "s1-home-management-1-06"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Conflicts Resolution in the Family",
+   "from": [
+    "s1-home-management-2-05"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Food Nutrients",
+   "from": [
+    "s1-foods-and-nutrition-1-03",
+    "s1-foods-and-nutrition-1-04",
+    "s1-foods-and-nutrition-1-05",
+    "s1-foods-and-nutrition-1-06",
+    "s1-foods-and-nutrition-1-07",
+    "s1-foods-and-nutrition-1-08"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Nutritional needs of family members",
+   "from": [
+    "s3-foods-and-nutrition-1-08",
+    "s3-foods-and-nutrition-1-09"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Meal planning",
+   "from": [
+    "s2-catering-craft-practice-3-01",
+    "p6-home-economics-3-05",
+    "p6-home-economics-3-06",
+    "p6-home-economics-3-07",
+    "p6-home-economics-3-08",
+    "p6-home-economics-3-09",
+    "p6-home-economics-3-10"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Cooking Equipment, Utensils and Table Ware",
+   "from": [
+    "s1-foods-and-nutrition-2-08",
+    "s1-foods-and-nutrition-2-09",
+    "s1-catering-craft-practice-3-03"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Cooking terms and techniques/methods",
+   "from": [
+    "s1-foods-and-nutrition-3-03",
+    "s1-foods-and-nutrition-3-04",
+    "s1-catering-craft-practice-2-01",
+    "s1-catering-craft-practice-2-02"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Meaning, Types and Functions of Clothing",
+   "from": [
+    "s1-garment-making-1-01",
+    "j2-home-economics-2-06"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Household Linen",
+   "from": [
+    "s1-home-management-3-04"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Textiles I + Textiles II + Fabric Construction",
+   "from": [
+    "s1-garment-making-1-02",
+    "j3-home-economics-2-01",
+    "j3-cultural-and-creative-arts-2-01",
+    "j3-cultural-and-creative-arts-2-02",
+    "j3-cultural-and-creative-arts-2-03",
+    "j3-cultural-and-creative-arts-2-04",
+    "j3-cultural-and-creative-arts-2-05",
+    "j3-cultural-and-creative-arts-2-06",
+    "j3-home-economics-2-04",
+    "j3-home-economics-2-05",
+    "s1-garment-making-2-03"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Wardrobe planning",
+   "from": [
+    "s1-home-management-3-09"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "write",
+   "topic": "Family house",
+   "from": [
+    "s1-home-management-2-08",
+    "s1-home-management-3-03",
+    "j2-home-economics-1-07"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Choosing family house",
+   "from": [
+    "s1-home-management-2-08",
+    "s1-home-management-2-09"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Setting up a home",
+   "from": [
+    "s2-home-management-2-08",
+    "j2-home-economics-1-07"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Concept of Entrepreneurship + Concept of Money",
+   "from": [
+    "s1-beauty-and-cosmetology-3-03",
+    "j1-beauty-and-cosmetology-3-06",
+    "s1-beauty-and-cosmetology-3-04",
+    "s1-economics-3-08"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Business Start-up in Textiles",
+   "from": [
+    "s3-garment-making-2-08",
+    "s3-garment-making-2-09",
+    "s1-garment-making-1-06"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Career Opportunities in Home Management",
+   "from": [
+    "s1-home-management-1-02"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Enterprise skills in home management + Entrepreneurial Skills in Home Management",
+   "from": [
+    "s3-home-management-1-01",
+    "s1-beauty-and-cosmetology-3-03"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Record Keeping in the Home-based Business + Marketing textiles Products (Goods and Services)",
+   "from": [
+    "s1-home-management-3-10",
+    "s3-garment-making-2-10",
+    "s1-marketing-1-01",
+    "s3-marketing-2-06",
+    "s2-beauty-and-cosmetology-3-09"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Consumer Education + Rights and Responsibilities of the Consumer",
+   "from": [
+    "s3-foods-and-nutrition-1-01",
+    "j3-home-economics-1-01",
+    "s3-commerce-2-05"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "write",
+   "topic": "Consumer information",
+   "from": [
+    "s2-home-management-1-07"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "write",
+   "topic": "Problem-solving, Resilience and Adaptability Skills in Home Management",
+   "from": [
+    "s3-home-management-1-01"
+   ],
+   "lessons": 1
+  }
+ ],
+ "checked": true
+}

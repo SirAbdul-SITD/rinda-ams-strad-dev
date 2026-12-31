@@ -1,0 +1,323 @@
+{
+ "set": "s2-history",
+ "source": "https://lmis.nerdcportals.com.ng/viewer/sss_2/15",
+ "official": [
+  {
+   "theme": "Pre-colonial External Contacts",
+   "topic": "The Advent of Islam in Nigeria",
+   "subtopics": [
+    "Borno, Hausaland, Yorubaland",
+    "causes and impact of the 19th-century jihad"
+   ],
+   "status": "here",
+   "ours": [
+    "s2-history-1-02",
+    "s2-history-1-03",
+    "s2-history-1-04",
+    "s1-history-3-06"
+   ],
+   "why": "jihad in three lessons; the first coming of Islam is in SS 1 and should be joined in"
+  },
+  {
+   "theme": "Pre-colonial External Contacts",
+   "topic": "The Advent of Christianity in Nigeria",
+   "subtopics": [
+    "traders",
+    "missions"
+   ],
+   "status": "here",
+   "ours": [
+    "s2-history-2-02",
+    "s1-history-3-07"
+   ],
+   "why": "missions here; the earlier trader contact in SS 1"
+  },
+  {
+   "theme": "Technology and Emerging Issues in World History",
+   "topic": "The Industrial Revolution",
+   "subtopics": [
+    "meaning and origin",
+    "features",
+    "impact"
+   ],
+   "status": "partly",
+   "ours": [
+    "s3-history-1-08"
+   ],
+   "why": "only one step in an SS 3 lesson on the partition"
+  },
+  {
+   "theme": "Colonialism, Nationalism and Pan-Africanism",
+   "topic": "Colonialism in Nigeria",
+   "subtopics": [
+    "causes",
+    "indirect rule",
+    "economy",
+    "impact"
+   ],
+   "status": "here",
+   "ours": [
+    "s2-history-2-04",
+    "s2-history-2-05",
+    "s2-history-2-06",
+    "s2-history-2-07",
+    "s2-history-2-08",
+    "s2-history-2-09"
+   ],
+   "why": "six lessons; indirect rule itself could be fuller (see s2-government 3-02)"
+  },
+  {
+   "theme": "Colonialism, Nationalism and Pan-Africanism",
+   "topic": "Colonialism in Africa",
+   "subtopics": [
+    "partition",
+    "causes",
+    "systems",
+    "economy"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s3-history-1-08",
+    "s3-history-1-09",
+    "s3-history-2-01",
+    "s3-history-2-03"
+   ],
+   "why": "four lessons in SS 3"
+  },
+  {
+   "theme": "Colonialism, Nationalism and Pan-Africanism",
+   "topic": "World War I",
+   "subtopics": [
+    "causes",
+    "parties",
+    "effects"
+   ],
+   "status": "partly",
+   "ours": [
+    "s2-history-3-01",
+    "s3-history-2-04"
+   ],
+   "why": "only the part of Nigeria and Africa; causes and course not taught"
+  },
+  {
+   "theme": "Colonialism, Nationalism and Pan-Africanism",
+   "topic": "World War II",
+   "subtopics": [
+    "causes",
+    "parties",
+    "effects"
+   ],
+   "status": "partly",
+   "ours": [
+    "s2-history-3-01",
+    "s3-history-2-04"
+   ],
+   "why": "only the part of Nigeria and Africa; causes and course not taught"
+  },
+  {
+   "theme": "Colonialism, Nationalism and Pan-Africanism",
+   "topic": "Modern Nationalism in Nigeria",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "s2-history-3-02",
+    "s2-history-3-03"
+   ],
+   "why": "two lessons"
+  },
+  {
+   "theme": "Colonialism, Nationalism and Pan-Africanism",
+   "topic": "Nationalism and Pan-Africanism",
+   "subtopics": [
+    "Pan-African movement",
+    "OAU and AU"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s3-history-2-05",
+    "s3-history-3-03",
+    "s3-government-2-10"
+   ],
+   "why": "in SS 3"
+  }
+ ],
+ "extra": [
+  {
+   "id": "s2-history-1-01",
+   "topic": "Nigeria about 1800: States, peoples and forces of change at the start of a new century",
+   "new_class": "none"
+  },
+  {
+   "id": "s2-history-1-05",
+   "topic": "Borno in the Nineteenth Century: Al-Kanemi, the shehus and Rabih",
+   "new_class": "none"
+  },
+  {
+   "id": "s2-history-1-06",
+   "topic": "The Fall of Old Oyo: How an empire broke up, about 1790 to 1837",
+   "new_class": "none"
+  },
+  {
+   "id": "s2-history-1-07",
+   "topic": "The Yoruba Wars: New towns, new powers and the peace of 1886",
+   "new_class": "none"
+  },
+  {
+   "id": "s2-history-1-08",
+   "topic": "Benin and the Itsekiri Kingdom: Two old kingdoms under new pressure",
+   "new_class": "none"
+  },
+  {
+   "id": "s2-history-1-09",
+   "topic": "The Niger Delta City-States: Palm oil, credit, consuls and the birth of Opobo",
+   "new_class": "none"
+  },
+  {
+   "id": "s2-history-1-10",
+   "topic": "Igboland, the Ibibio and the Middle Belt: Societies without great empires in a stormy century",
+   "new_class": "none"
+  },
+  {
+   "id": "s2-history-2-01",
+   "topic": "Abolition and the New Trade: From the slave trade to the British flag at Lagos, 1807 to 1861",
+   "new_class": "SS 1, Trans-Atlantic slave trade (end)"
+  },
+  {
+   "id": "s2-history-2-03",
+   "topic": "Rule by a Trading Company: Goldie and the Royal Niger Company, 1879 to 1900",
+   "new_class": "none"
+  },
+  {
+   "id": "s2-history-2-10",
+   "topic": "Colonial Society: Schools, health, new towns, women and new ways of life",
+   "new_class": "none"
+  },
+  {
+   "id": "s2-history-3-04",
+   "topic": "The Regions at Work: Self-government before independence, 1951 to 1960",
+   "new_class": "none"
+  },
+  {
+   "id": "s2-history-3-05",
+   "topic": "The First Republic: Record and Strain: What was built, and why it fell, 1960 to 1966",
+   "new_class": "none"
+  },
+  {
+   "id": "s2-history-3-06",
+   "topic": "From Coup to War: A chain of causes, January 1966 to July 1967",
+   "new_class": "none"
+  },
+  {
+   "id": "s2-history-3-07",
+   "topic": "The Civil War and the World: Course, foreign powers, relief and peace, 1967 to 1970",
+   "new_class": "none"
+  },
+  {
+   "id": "s2-history-3-08",
+   "topic": "Promises to Hand Over: Military governments and their programmes of return to civil rule, 1970 to 1999",
+   "new_class": "none"
+  },
+  {
+   "id": "s2-history-3-09",
+   "topic": "Oil, Boom and Debt: The economy of Nigeria since 1960",
+   "new_class": "none"
+  },
+  {
+   "id": "s2-history-3-10",
+   "topic": "Change and Continuity: Two hundred years of Nigerian history and how to write about them",
+   "new_class": "none"
+  }
+ ],
+ "fit": "add lessons",
+ "proposal": [
+  {
+   "action": "keep",
+   "topic": "The Advent of Islam in Nigeria",
+   "from": [
+    "s2-history-1-02",
+    "s2-history-1-03",
+    "s2-history-1-04"
+   ],
+   "lessons": 3
+  },
+  {
+   "action": "keep",
+   "topic": "The Advent of Christianity in Nigeria",
+   "from": [
+    "s2-history-2-02"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "write",
+   "topic": "The Industrial Revolution",
+   "from": [
+    "s3-history-1-08"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Colonialism in Nigeria",
+   "from": [
+    "s2-history-2-04",
+    "s2-history-2-05",
+    "s2-history-2-06",
+    "s2-history-2-07",
+    "s2-history-2-08",
+    "s2-history-2-09"
+   ],
+   "lessons": 6
+  },
+  {
+   "action": "adapt",
+   "topic": "Colonialism in Africa",
+   "from": [
+    "s3-history-1-08",
+    "s3-history-1-09",
+    "s3-history-2-01",
+    "s3-history-2-03"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "write",
+   "topic": "World War I",
+   "from": [
+    "s2-history-3-01",
+    "s3-history-2-04"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "write",
+   "topic": "World War II",
+   "from": [
+    "s2-history-3-01",
+    "s3-history-2-04"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Modern Nationalism in Nigeria",
+   "from": [
+    "s2-history-3-02",
+    "s2-history-3-03"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "adapt",
+   "topic": "Nationalism and Pan-Africanism",
+   "from": [
+    "s3-history-2-05",
+    "s3-history-3-03",
+    "s3-government-2-10"
+   ],
+   "lessons": 2
+  }
+ ],
+ "note": " lessons 0 = joined with the neighbouring topic, or its note is already counted.",
+ "checked": true
+}

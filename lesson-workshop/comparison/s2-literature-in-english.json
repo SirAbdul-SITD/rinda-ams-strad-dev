@@ -1,0 +1,349 @@
+{
+ "set": "s2-literature-in-english",
+ "source": "https://lmis.nerdcportals.com.ng/viewer/sss_2/26",
+ "official": [
+  {
+   "theme": "Non-African Drama",
+   "topic": "A Man for All Seasons by Robert Bolt",
+   "subtopics": [],
+   "status": "missing",
+   "ours": [
+    "s2-literature-in-english-2-07",
+    "s2-literature-in-english-2-08"
+   ],
+   "why": "title not in the library; our notes teach drama skills with own scenes"
+  },
+  {
+   "theme": "African Prose",
+   "topic": "Purple Hibiscus",
+   "subtopics": [],
+   "status": "missing",
+   "ours": [
+    "s2-literature-in-english-1-10"
+   ],
+   "why": "title not in the library; only general novel method"
+  },
+  {
+   "theme": "African Poetry",
+   "topic": "'Songs of Sorrow' by Kofi Awoonor",
+   "subtopics": [],
+   "status": "missing",
+   "ours": [],
+   "why": "poem not in the library"
+  },
+  {
+   "theme": "African Poetry",
+   "topic": "'The Executioner's Dream' by Kwesi Brew",
+   "subtopics": [],
+   "status": "missing",
+   "ours": [],
+   "why": "poem not in the library"
+  },
+  {
+   "theme": "African Poetry",
+   "topic": "'Once Upon a Time' by Gabriel Okara",
+   "subtopics": [],
+   "status": "missing",
+   "ours": [],
+   "why": "poem not in the library"
+  },
+  {
+   "theme": "African Drama",
+   "topic": "Queen Amina by Ahmed Yerima",
+   "subtopics": [],
+   "status": "missing",
+   "ours": [],
+   "why": "play not in the library; the queen is only named in JSS notes"
+  },
+  {
+   "theme": "African Prose",
+   "topic": "Dreams of Trespass: Tales of a Harem Girlhood by Fatema Mernissi",
+   "subtopics": [],
+   "status": "missing",
+   "ours": [],
+   "why": "title not in the library"
+  },
+  {
+   "theme": "Non-African Poetry",
+   "topic": "'The World is Too Much With Us' by William Wordsworth",
+   "subtopics": [],
+   "status": "missing",
+   "ours": [],
+   "why": "poem not in the library"
+  },
+  {
+   "theme": "Non-African Poetry",
+   "topic": "'She Walks in Beauty' by Lord Byron",
+   "subtopics": [],
+   "status": "missing",
+   "ours": [],
+   "why": "poem not in the library"
+  },
+  {
+   "theme": "Non-African Poetry",
+   "topic": "'The Road Not Taken' by Robert Frost",
+   "subtopics": [],
+   "status": "missing",
+   "ours": [],
+   "why": "poem not in the library"
+  },
+  {
+   "theme": "Oral Literature",
+   "topic": "Introduction to Oral Literature",
+   "subtopics": [],
+   "status": "elsewhere",
+   "ours": [
+    "s1-literature-in-english-3-07"
+   ],
+   "why": "taught in SS 1"
+  },
+  {
+   "theme": "Oral Literature",
+   "topic": "Types of Oral Literature",
+   "subtopics": [],
+   "status": "elsewhere",
+   "ours": [
+    "s1-literature-in-english-3-08",
+    "s1-literature-in-english-3-09"
+   ],
+   "why": "taught in SS 1"
+  },
+  {
+   "theme": "Oral Literature",
+   "topic": "Performance of Oral Literature",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "s2-literature-in-english-3-08"
+   ],
+   "why": "full lesson"
+  }
+ ],
+ "extra": [
+  {
+   "id": "s2-literature-in-english-1-01",
+   "topic": "Building an Argument about a Text: Claim, evidence, analysis and link in one paragraph",
+   "new_class": "none"
+  },
+  {
+   "id": "s2-literature-in-english-1-02",
+   "topic": "Irony, Satire and Their Relatives: Three kinds of irony, sarcasm, satire, parody and innuendo",
+   "new_class": "SS 1, figures of speech and dramatic irony"
+  },
+  {
+   "id": "s2-literature-in-english-1-03",
+   "topic": "Background and Context: Author, time, place and first readers: how to use them and how not to",
+   "new_class": "none"
+  },
+  {
+   "id": "s2-literature-in-english-1-04",
+   "topic": "Time in Narrative: Order, speed and gaps: flashback, foreshadowing, scene, summary and ellipsis",
+   "new_class": "SS 1, language and style (foreshadowing)"
+  },
+  {
+   "id": "s2-literature-in-english-1-05",
+   "topic": "Narrative Voices: Unreliable narrator, letter, inner speech and the story within a story",
+   "new_class": "SS 1, point of view"
+  },
+  {
+   "id": "s2-literature-in-english-1-06",
+   "topic": "Studying Characters in Depth: Motive, foil, relations and change",
+   "new_class": "SS 1, characterization"
+  },
+  {
+   "id": "s2-literature-in-english-1-07",
+   "topic": "Theme, Motif and Symbol: Following an idea through a long work",
+   "new_class": "SS 1, theme"
+  },
+  {
+   "id": "s2-literature-in-english-1-08",
+   "topic": "The Style of a Prose Writer: Diction, sentences, dialogue, figures and the sound of home languages",
+   "new_class": "SS 1, language and style"
+  },
+  {
+   "id": "s2-literature-in-english-1-09",
+   "topic": "Comparing Two Stories: Likeness, difference and what the comparison shows",
+   "new_class": "none"
+  },
+  {
+   "id": "s2-literature-in-english-2-01",
+   "topic": "Tragedy: The tragic hero, his error, reversal, recognition and the effect on us",
+   "new_class": "none"
+  },
+  {
+   "id": "s2-literature-in-english-2-02",
+   "topic": "Comedy and Its Kinds: Why we laugh, and what laughter is good for",
+   "new_class": "none"
+  },
+  {
+   "id": "s2-literature-in-english-2-03",
+   "topic": "The Context Question in Drama: Placing and explaining an extract from a play",
+   "new_class": "none"
+  },
+  {
+   "id": "s2-literature-in-english-2-04",
+   "topic": "Verse, Prose and Soliloquy in Shakespeare: Blank verse, and Macbeth's speech on time",
+   "new_class": "none"
+  },
+  {
+   "id": "s2-literature-in-english-2-05",
+   "topic": "The Power of Speech on the Stage: Persuasion and rhetoric in a Shakespearean speech",
+   "new_class": "none"
+  },
+  {
+   "id": "s2-literature-in-english-2-06",
+   "topic": "Dramatic Techniques: Suspense, irony, disguise, reported action and the play within a play",
+   "new_class": "none"
+  },
+  {
+   "id": "s2-literature-in-english-2-09",
+   "topic": "Directing a Scene: Interpretation, blocking and rehearsal",
+   "new_class": "none"
+  },
+  {
+   "id": "s2-literature-in-english-2-10",
+   "topic": "The Essay on a Play: Dramatic questions, planning and learning from a weak answer",
+   "new_class": "none"
+  },
+  {
+   "id": "s2-literature-in-english-3-01",
+   "topic": "The Sonnet: Two patterns, the turn, and a sonnet studied closely",
+   "new_class": "none"
+  },
+  {
+   "id": "s2-literature-in-english-3-02",
+   "topic": "Ballad, Ode, Elegy, Dramatic Monologue and Free Verse: How forms shape what a poem can say",
+   "new_class": "none"
+  },
+  {
+   "id": "s2-literature-in-english-3-03",
+   "topic": "Line and Stanza: Enjambment, caesura, end-stopped lines and stanza forms",
+   "new_class": "SS 1, poetic devices"
+  },
+  {
+   "id": "s2-literature-in-english-3-04",
+   "topic": "The Feet of Verse: Iamb, trochee, anapaest, dactyl, spondee and the art of variation",
+   "new_class": "SS 1, poetic devices"
+  },
+  {
+   "id": "s2-literature-in-english-3-05",
+   "topic": "Reading African Poetry: Themes, voices and features, with a poem studied",
+   "new_class": "none"
+  },
+  {
+   "id": "s2-literature-in-english-3-06",
+   "topic": "Reading Older English Poetry: A method for poems of long ago, with lines from a sonnet of Shakespeare",
+   "new_class": "none"
+  },
+  {
+   "id": "s2-literature-in-english-3-07",
+   "topic": "Comparing Two Poems: Subject, voice, form, language and the insight",
+   "new_class": "none"
+  },
+  {
+   "id": "s2-literature-in-english-3-09",
+   "topic": "Oral Style in Written Literature: How proverbs, repetition and the storyteller live on in books",
+   "new_class": "none"
+  },
+  {
+   "id": "s2-literature-in-english-3-10",
+   "topic": "Unseen Prose and Poetry Together: Practice under examination conditions, and learning from the marks",
+   "new_class": "none"
+  }
+ ],
+ "fit": "rebuild the year",
+ "proposal": [
+  {
+   "action": "write",
+   "topic": "A Man for All Seasons by Robert Bolt",
+   "from": [
+    "s2-literature-in-english-2-07",
+    "s2-literature-in-english-2-08"
+   ],
+   "lessons": 4
+  },
+  {
+   "action": "write",
+   "topic": "Purple Hibiscus",
+   "from": [
+    "s2-literature-in-english-1-10"
+   ],
+   "lessons": 4
+  },
+  {
+   "action": "write",
+   "topic": "'Songs of Sorrow' by Kofi Awoonor",
+   "from": [],
+   "lessons": 1
+  },
+  {
+   "action": "write",
+   "topic": "'The Executioner's Dream' by Kwesi Brew",
+   "from": [],
+   "lessons": 1
+  },
+  {
+   "action": "write",
+   "topic": "'Once Upon a Time' by Gabriel Okara",
+   "from": [],
+   "lessons": 1
+  },
+  {
+   "action": "write",
+   "topic": "Queen Amina by Ahmed Yerima",
+   "from": [],
+   "lessons": 3
+  },
+  {
+   "action": "write",
+   "topic": "Dreams of Trespass: Tales of a Harem Girlhood by Fatema Mernissi",
+   "from": [],
+   "lessons": 3
+  },
+  {
+   "action": "write",
+   "topic": "'The World is Too Much With Us' by William Wordsworth",
+   "from": [],
+   "lessons": 1
+  },
+  {
+   "action": "write",
+   "topic": "'She Walks in Beauty' by Lord Byron",
+   "from": [],
+   "lessons": 1
+  },
+  {
+   "action": "write",
+   "topic": "'The Road Not Taken' by Robert Frost",
+   "from": [],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Introduction to Oral Literature",
+   "from": [
+    "s1-literature-in-english-3-07"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Types of Oral Literature",
+   "from": [
+    "s1-literature-in-english-3-08",
+    "s1-literature-in-english-3-09"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Performance of Oral Literature",
+   "from": [
+    "s2-literature-in-english-3-08"
+   ],
+   "lessons": 1
+  }
+ ],
+ "note": "The books themselves are needed before anything is written. Poems by modern authors may be protected: do not print them without permission. The 26 extra notes on method remain useful helpers. lessons 0 = joined with the neighbouring topic, or its note is already counted.",
+ "checked": true
+}

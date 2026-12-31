@@ -1,0 +1,376 @@
+{
+ "set": "p1-igbo",
+ "source": "https://lmis.nerdcportals.com.ng/viewer/pry_1/4",
+ "official": [
+  {
+   "theme": "Nkwadobe Agụmakwụkwọ",
+   "topic": "Nkwado ụmụaka maka agụmakwụkwọ",
+   "subtopics": [
+    "school surroundings",
+    "rules"
+   ],
+   "status": "partly",
+   "ours": [
+    "p1-igbo-2-03",
+    "p1-igbo-3-03",
+    "p1-igbo-1-04"
+   ],
+   "why": "A clean class and good manners; no walk round the school and no school rules."
+  },
+  {
+   "theme": "Mbipụta na Ederede",
+   "topic": "Ọdịdị akwụkwọ ọgụgụ",
+   "subtopics": [
+    "parts, use and care of the reader"
+   ],
+   "status": "partly",
+   "ours": [
+    "p1-igbo-1-04"
+   ],
+   "why": "The book is only named."
+  },
+  {
+   "theme": "Mbipụta na Ederede",
+   "topic": "Ọdịdị akwụkwọ odide ihe",
+   "subtopics": [
+    "exercise book",
+    "left to right",
+    "lines"
+   ],
+   "status": "partly",
+   "ours": [
+    "p1-igbo-1-08"
+   ],
+   "why": "Pupils write on lines, but the exercise book has no lesson."
+  },
+  {
+   "theme": "Mbipụta na Ederede",
+   "topic": "Ọdịdị ihe na ọdịdị mmadụ",
+   "subtopics": [
+    "how things and people look"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "p3-igbo-2-09",
+    "p4-igbo-1-02",
+    "p4-igbo-2-08"
+   ],
+   "why": "Taught in Primary 3 and 4."
+  },
+  {
+   "theme": "Mbipụta na Ederede",
+   "topic": "Agba dị iche iche",
+   "subtopics": [
+    "colours"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "p3-igbo-2-09",
+    "p3-igbo-3-01"
+   ],
+   "why": "Taught in Primary 3."
+  },
+  {
+   "theme": "Ịgụ Werewere, Mkpụrụokwu na Aghọtaazaa",
+   "topic": "Ọgụgụ oge: ụbọchị na izu",
+   "subtopics": [
+    "market days",
+    "days of the week"
+   ],
+   "status": "here",
+   "ours": [
+    "p1-igbo-2-04",
+    "p1-igbo-3-07"
+   ],
+   "why": "Fully taught."
+  },
+  {
+   "theme": "Ịgụ Werewere, Mkpụrụokwu na Aghọtaazaa",
+   "topic": "Ọgụgụ oge: mgbe",
+   "subtopics": [
+    "seasons of the year"
+   ],
+   "status": "missing",
+   "ours": [],
+   "why": "No Igbo note in any primary class names the seasons."
+  },
+  {
+   "theme": "Ịgụ Werewere, Mkpụrụokwu na Aghọtaazaa",
+   "topic": "Nkọwa ntimiwu mfe",
+   "subtopics": [
+    "simple commands"
+   ],
+   "status": "here",
+   "ours": [
+    "p1-igbo-1-03"
+   ],
+   "why": "Fully taught."
+  },
+  {
+   "theme": "Ịgụ Werewere, Mkpụrụokwu na Aghọtaazaa",
+   "topic": "Nkọwa onwe n'ezinụlọ",
+   "subtopics": [
+    "oneself",
+    "family"
+   ],
+   "status": "here",
+   "ours": [
+    "p1-igbo-1-02",
+    "p1-igbo-2-01",
+    "p1-igbo-2-07"
+   ],
+   "why": "Fully taught."
+  },
+  {
+   "theme": "Mmata Mkpụrụ Ụdaasụsụ",
+   "topic": "Ọgụgụ na odide mkpụrụ edemede",
+   "subtopics": [
+    "reading and writing letters"
+   ],
+   "status": "here",
+   "ours": [
+    "p1-igbo-1-06",
+    "p1-igbo-1-08",
+    "p1-igbo-2-02",
+    "p1-igbo-2-05",
+    "p1-igbo-2-08",
+    "p1-igbo-3-02",
+    "p1-igbo-3-04",
+    "p1-igbo-3-06"
+   ],
+   "why": "Fully taught."
+  },
+  {
+   "theme": "Mmata Mkpụrụ Ụdaasụsụ",
+   "topic": "Ọgụgụ na odide abịchịị",
+   "subtopics": [
+    "big and small letters",
+    "vowels",
+    "consonants"
+   ],
+   "status": "partly",
+   "ours": [
+    "p1-igbo-3-04",
+    "p1-igbo-1-08"
+   ],
+   "why": "27 small letters and the vowels; big letters and all 36 letters come in Primary 2."
+  },
+  {
+   "theme": "Omenala, Nsiniwu na Ezi Ụkpụrụ",
+   "topic": "Ekele n'ọnọdụ dị iche iche",
+   "subtopics": [
+    "greetings"
+   ],
+   "status": "here",
+   "ours": [
+    "p1-igbo-1-01"
+   ],
+   "why": "Fully taught."
+  },
+  {
+   "theme": "Ekwurunọnụ na Nchọcha Agụmagụ",
+   "topic": "Ọnụọgụgụ nkịtị",
+   "subtopics": [
+    "numbers 1 to 20"
+   ],
+   "status": "here",
+   "ours": [
+    "p1-igbo-1-05",
+    "p1-igbo-1-10",
+    "p1-igbo-2-10"
+   ],
+   "why": "Fully taught."
+  },
+  {
+   "theme": "Ekwurunọnụ na Nchọcha Agụmagụ",
+   "topic": "Ọnụọgụgụ ego",
+   "subtopics": [
+    "money, 1 to 20 naira"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "p2-igbo-2-06",
+    "p4-igbo-1-09"
+   ],
+   "why": "Primary 2 teaches asking the price and naira amounts in a class market; Primary 4 teaches money again."
+  }
+ ],
+ "extra": [
+  {
+   "id": "p1-igbo-1-07",
+   "topic": "Naming the parts of my body",
+   "new_class": "none found in the new lists of Primary 1 and Primary 2"
+  },
+  {
+   "id": "p1-igbo-1-09",
+   "topic": "A song with movements",
+   "new_class": "none found in the new lists of Primary 1 and Primary 2"
+  },
+  {
+   "id": "p1-igbo-2-06",
+   "topic": "Listening to a story about Tortoise and a mango",
+   "new_class": "none found in the new lists of Primary 1 and Primary 2"
+  },
+  {
+   "id": "p1-igbo-2-09",
+   "topic": "A rhyme about animals",
+   "new_class": "none found in the new lists of Primary 1 and Primary 2"
+  },
+  {
+   "id": "p1-igbo-3-01",
+   "topic": "Reading a picture: what do you see?",
+   "new_class": "none found in the new lists of Primary 1 and Primary 2"
+  },
+  {
+   "id": "p1-igbo-3-05",
+   "topic": "Food and fruit: what do you like?",
+   "new_class": "none found in the new lists of Primary 1 and Primary 2"
+  },
+  {
+   "id": "p1-igbo-3-08",
+   "topic": "A story that we read from pictures",
+   "new_class": "none found in the new lists of Primary 1 and Primary 2"
+  },
+  {
+   "id": "p1-igbo-3-09",
+   "topic": "Animals: their names, what they do, and writing four of them",
+   "new_class": "none found in the new lists of Primary 1 and Primary 2"
+  },
+  {
+   "id": "p1-igbo-3-10",
+   "topic": "My first little Igbo book, and a look back at the year",
+   "new_class": "none found in the new lists of Primary 1 and Primary 2"
+  }
+ ],
+ "fit": "rebuild the year",
+ "proposal": [
+  {
+   "action": "adapt",
+   "topic": "Nkwado ụmụaka maka agụmakwụkwọ",
+   "from": [
+    "p5-igbo-1-05"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "write",
+   "topic": "Ọdịdị akwụkwọ ọgụgụ",
+   "from": [
+    "p1-english-1-02"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "write",
+   "topic": "Ọdịdị akwụkwọ odide ihe",
+   "from": [
+    "p1-english-1-03"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Ọdịdị ihe na ọdịdị mmadụ",
+   "from": [
+    "p3-igbo-2-09",
+    "p4-igbo-1-02"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Agba dị iche iche",
+   "from": [
+    "p3-igbo-2-09"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Ọgụgụ oge: ụbọchị na izu",
+   "from": [
+    "p1-igbo-2-04",
+    "p1-igbo-3-07"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "write",
+   "topic": "Ọgụgụ oge: mgbe",
+   "from": [],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Nkọwa ntimiwu mfe",
+   "from": [
+    "p1-igbo-1-03"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Nkọwa onwe n'ezinụlọ",
+   "from": [
+    "p1-igbo-1-02",
+    "p1-igbo-2-01",
+    "p1-igbo-2-07"
+   ],
+   "lessons": 3
+  },
+  {
+   "action": "keep",
+   "topic": "Ọgụgụ na odide mkpụrụ edemede",
+   "from": [
+    "p1-igbo-1-06",
+    "p1-igbo-1-08",
+    "p1-igbo-2-02",
+    "p1-igbo-2-05",
+    "p1-igbo-2-08",
+    "p1-igbo-3-02",
+    "p1-igbo-3-04",
+    "p1-igbo-3-06"
+   ],
+   "lessons": 8
+  },
+  {
+   "action": "adapt",
+   "topic": "Ọgụgụ na odide abịchịị",
+   "from": [
+    "p2-igbo-1-02",
+    "p2-igbo-1-07",
+    "p2-igbo-2-05",
+    "p2-igbo-3-02"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Ekele n'ọnọdụ dị iche iche",
+   "from": [
+    "p1-igbo-1-01"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Ọnụọgụgụ nkịtị",
+   "from": [
+    "p1-igbo-1-05",
+    "p1-igbo-1-10",
+    "p1-igbo-2-10"
+   ],
+   "lessons": 3
+  },
+  {
+   "action": "adapt",
+   "topic": "Ọnụọgụgụ ego",
+   "from": [
+    "p2-igbo-2-06",
+    "p4-igbo-1-09"
+   ],
+   "lessons": 1
+  }
+ ],
+ "checked": true
+}

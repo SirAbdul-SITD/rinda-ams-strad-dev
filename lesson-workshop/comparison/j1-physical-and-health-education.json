@@ -1,0 +1,441 @@
+{
+ "set": "j1-physical-and-health-education",
+ "source": "https://lmis.nerdcportals.com.ng/viewer/jss_1/6",
+ "official": [
+  {
+   "theme": "Health Education",
+   "topic": "Health Promotion",
+   "subtopics": [],
+   "status": "partly",
+   "ours": [
+    "j1-physical-and-health-education-3-04",
+    "j1-physical-and-health-education-3-05"
+   ],
+   "why": "Healthy habits are taught; promotion of health as an idea is not."
+  },
+  {
+   "theme": "Health Education",
+   "topic": "Personal Health",
+   "subtopics": [
+    "determinants",
+    "hygiene",
+    "oral health",
+    "menstrual health"
+   ],
+   "status": "partly",
+   "ours": [
+    "j1-physical-and-health-education-3-04",
+    "j2-physical-and-health-education-3-06",
+    "s1-health-education-1-02"
+   ],
+   "why": "Teeth, eyes and sleep are taught; body care and menstruation stand in JSS 2, the determinants in SS 1."
+  },
+  {
+   "theme": "Health Education",
+   "topic": "School and Community Health",
+   "subtopics": [
+    "refuse disposal",
+    "sewage disposal"
+   ],
+   "status": "partly",
+   "ours": [
+    "j1-physical-and-health-education-3-06",
+    "j1-physical-and-health-education-3-05",
+    "s1-health-education-2-09"
+   ],
+   "why": "The way of refuse is taught; methods of sewage disposal are in SS 1."
+  },
+  {
+   "theme": "Health Education",
+   "topic": "Pathogens",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "j1-physical-and-health-education-3-09",
+    "j1-physical-and-health-education-3-10"
+   ],
+   "why": "Two lessons."
+  },
+  {
+   "theme": "Physical Education",
+   "topic": "Posture and Postural Defects",
+   "subtopics": [],
+   "status": "elsewhere",
+   "ours": [
+    "j2-physical-and-health-education-1-02",
+    "j2-physical-and-health-education-1-03",
+    "j2-physical-and-health-education-1-04"
+   ],
+   "why": "Three lessons in our JSS 2 set."
+  },
+  {
+   "theme": "Physical Education",
+   "topic": "Physical Fitness",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "j1-physical-and-health-education-1-02",
+    "j1-physical-and-health-education-1-03"
+   ],
+   "why": "Two lessons."
+  },
+  {
+   "theme": "Physical Education",
+   "topic": "Body Conditioning",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "j1-physical-and-health-education-1-04",
+    "j1-physical-and-health-education-1-05",
+    "j1-physical-and-health-education-1-06"
+   ],
+   "why": "Three lessons."
+  },
+  {
+   "theme": "Health Education",
+   "topic": "Food and Nutrition",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "j1-physical-and-health-education-3-07"
+   ],
+   "why": "Taught fully."
+  },
+  {
+   "theme": "Health Education",
+   "topic": "Food Preservation",
+   "subtopics": [],
+   "status": "elsewhere",
+   "ours": [
+    "j2-home-economics-3-09"
+   ],
+   "why": "Taught in Home Economics."
+  },
+  {
+   "theme": "Physical Education",
+   "topic": "Contact Sports",
+   "subtopics": [
+    "wrestling",
+    "judo"
+   ],
+   "status": "partly",
+   "ours": [
+    "j1-physical-and-health-education-3-01",
+    "j1-physical-and-health-education-3-02",
+    "j3-physical-and-health-education-2-08"
+   ],
+   "why": "Wrestling is taught; judo only in JSS 3."
+  },
+  {
+   "theme": "Physical Education",
+   "topic": "Non-contact Sports",
+   "subtopics": [
+    "headstand",
+    "handstand",
+    "swimming"
+   ],
+   "status": "partly",
+   "ours": [
+    "j1-physical-and-health-education-3-03",
+    "j3-physical-and-health-education-3-02"
+   ],
+   "why": "Balances and rolls are taught; swimming is in JSS 3; our note forbids the headstand for safety."
+  },
+  {
+   "theme": "Athletics",
+   "topic": "Long Jump",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "j1-physical-and-health-education-2-04"
+   ],
+   "why": "Taught fully."
+  },
+  {
+   "theme": "Athletics",
+   "topic": "High Jump",
+   "subtopics": [],
+   "status": "elsewhere",
+   "ours": [
+    "j2-physical-and-health-education-2-07"
+   ],
+   "why": "Taught in our JSS 2 set."
+  },
+  {
+   "theme": "Athletics",
+   "topic": "Field Events",
+   "subtopics": [
+    "shot put",
+    "discus"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "j2-physical-and-health-education-2-08",
+    "j3-physical-and-health-education-1-09"
+   ],
+   "why": "Taught in JSS 2 and JSS 3."
+  },
+  {
+   "theme": "Ball Games",
+   "topic": "Soccer",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "j1-physical-and-health-education-2-05",
+    "j1-physical-and-health-education-2-06",
+    "j1-physical-and-health-education-2-07"
+   ],
+   "why": "Three lessons."
+  },
+  {
+   "theme": "Health Education",
+   "topic": "First Aid",
+   "subtopics": [
+    "bleeding",
+    "fainting",
+    "shock",
+    "bites",
+    "stings"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "j2-physical-and-health-education-3-02",
+    "j2-physical-and-health-education-3-03",
+    "j2-physical-and-health-education-3-04",
+    "j2-physical-and-health-education-3-05",
+    "s1-health-education-3-06"
+   ],
+   "why": "Taught in our JSS 2 set."
+  },
+  {
+   "theme": "Health Education",
+   "topic": "Disaster and Risk Management",
+   "subtopics": [],
+   "status": "elsewhere",
+   "ours": [
+    "j1-social-and-citizenship-studies-2-06"
+   ],
+   "why": "Taught in Social and Citizenship Studies."
+  },
+  {
+   "theme": "Physical Education",
+   "topic": "Recreation, Leisure and Dance",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "j1-physical-and-health-education-1-07",
+    "j1-physical-and-health-education-1-08",
+    "j1-physical-and-health-education-1-09"
+   ],
+   "why": "Three lessons."
+  }
+ ],
+ "extra": [
+  {
+   "id": "j1-physical-and-health-education-1-01",
+   "topic": "Physical and Health Education: Meaning, branches and aims of Physical and Health Education",
+   "new_class": "none"
+  },
+  {
+   "id": "j1-physical-and-health-education-1-10",
+   "topic": "Athletics: Branches of athletics and the standard track",
+   "new_class": "none"
+  },
+  {
+   "id": "j1-physical-and-health-education-2-01",
+   "topic": "Athletics: Short races: the crouch start, running and finishing",
+   "new_class": "none"
+  },
+  {
+   "id": "j1-physical-and-health-education-2-02",
+   "topic": "Athletics: Middle and long distance races: standing start and pace",
+   "new_class": "none"
+  },
+  {
+   "id": "j1-physical-and-health-education-2-03",
+   "topic": "Athletics: Relay races and passing the baton",
+   "new_class": "none"
+  },
+  {
+   "id": "j1-physical-and-health-education-2-08",
+   "topic": "Ball Games: Volleyball: The court, the net, the players and rotation",
+   "new_class": "none"
+  },
+  {
+   "id": "j1-physical-and-health-education-2-09",
+   "topic": "Ball Games: Volleyball: Service, forearm pass and overhead pass",
+   "new_class": "none"
+  },
+  {
+   "id": "j1-physical-and-health-education-2-10",
+   "topic": "Ball Games: Volleyball: Attack, block, officials and a class match",
+   "new_class": "none"
+  },
+  {
+   "id": "j1-physical-and-health-education-3-08",
+   "topic": "Food, Nutrition and Health: Clean and safe food",
+   "new_class": "none"
+  }
+ ],
+ "fit": "rebuild the year",
+ "proposal": [
+  {
+   "action": "adapt",
+   "topic": "Health promotion and personal health",
+   "from": [
+    "j1-physical-and-health-education-3-04",
+    "j1-physical-and-health-education-3-05"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "School and Community Health",
+   "from": [
+    "j1-physical-and-health-education-3-06",
+    "j1-physical-and-health-education-3-05",
+    "s1-health-education-2-09"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Pathogens",
+   "from": [
+    "j1-physical-and-health-education-3-09",
+    "j1-physical-and-health-education-3-10"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "adapt",
+   "topic": "Posture and Postural Defects",
+   "from": [
+    "j2-physical-and-health-education-1-02",
+    "j2-physical-and-health-education-1-03",
+    "j2-physical-and-health-education-1-04"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Physical Fitness",
+   "from": [
+    "j1-physical-and-health-education-1-02",
+    "j1-physical-and-health-education-1-03"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Body Conditioning",
+   "from": [
+    "j1-physical-and-health-education-1-04",
+    "j1-physical-and-health-education-1-05",
+    "j1-physical-and-health-education-1-06"
+   ],
+   "lessons": 3
+  },
+  {
+   "action": "keep",
+   "topic": "Food and Nutrition",
+   "from": [
+    "j1-physical-and-health-education-3-07"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Food Preservation",
+   "from": [
+    "j2-home-economics-3-09"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Contact Sports",
+   "from": [
+    "j1-physical-and-health-education-3-01",
+    "j1-physical-and-health-education-3-02",
+    "j3-physical-and-health-education-2-08"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Swimming: front crawl and breaststroke on land",
+   "from": [
+    "j1-physical-and-health-education-3-03",
+    "j3-physical-and-health-education-3-02"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Long Jump",
+   "from": [
+    "j1-physical-and-health-education-2-04"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "High Jump",
+   "from": [
+    "j2-physical-and-health-education-2-07"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Field Events",
+   "from": [
+    "j2-physical-and-health-education-2-08",
+    "j3-physical-and-health-education-1-09"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Soccer",
+   "from": [
+    "j1-physical-and-health-education-2-05",
+    "j1-physical-and-health-education-2-06",
+    "j1-physical-and-health-education-2-07"
+   ],
+   "lessons": 3
+  },
+  {
+   "action": "adapt",
+   "topic": "First Aid",
+   "from": [
+    "j2-physical-and-health-education-3-02",
+    "j2-physical-and-health-education-3-03",
+    "j2-physical-and-health-education-3-04",
+    "j2-physical-and-health-education-3-05",
+    "s1-health-education-3-06"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "adapt",
+   "topic": "Disaster and Risk Management",
+   "from": [
+    "j1-social-and-citizenship-studies-2-06"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Recreation, Leisure and Dance",
+   "from": [
+    "j1-physical-and-health-education-1-07",
+    "j1-physical-and-health-education-1-08",
+    "j1-physical-and-health-education-1-09"
+   ],
+   "lessons": 3
+  }
+ ],
+ "checked": true
+}

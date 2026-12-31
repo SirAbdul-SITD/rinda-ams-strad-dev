@@ -1,0 +1,460 @@
+{
+ "set": "s1-marketing",
+ "source": "https://lmis.nerdcportals.com.ng/viewer/sss_1/31",
+ "official": [
+  {
+   "theme": "Principles and practices of marketing",
+   "topic": "Overview of Marketing",
+   "subtopics": [
+    "meaning",
+    "concepts",
+    "scope",
+    "functions",
+    "history in Nigeria"
+   ],
+   "status": "here",
+   "ours": [
+    "s1-marketing-1-01",
+    "s1-marketing-1-02"
+   ],
+   "why": "Two full lessons."
+  },
+  {
+   "theme": "Principles and practices of marketing",
+   "topic": "Marketing Mix",
+   "subtopics": [
+    "the four Ps",
+    "strategies"
+   ],
+   "status": "here",
+   "ours": [
+    "s1-marketing-1-08"
+   ],
+   "why": "Fully taught."
+  },
+  {
+   "theme": "Principles and practices of marketing",
+   "topic": "Green Marketing",
+   "subtopics": [
+    "difference",
+    "importance",
+    "green mix"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s2-marketing-3-08"
+   ],
+   "why": "Taught in SS 2."
+  },
+  {
+   "theme": "Principles and practices of marketing",
+   "topic": "Marketing Concepts",
+   "subtopics": [
+    "the concepts compared",
+    "use"
+   ],
+   "status": "here",
+   "ours": [
+    "s1-marketing-1-03"
+   ],
+   "why": "Fully taught."
+  },
+  {
+   "theme": "Principles and practices of marketing",
+   "topic": "Classification of Products and Markets",
+   "subtopics": [
+    "classes of products",
+    "types of market",
+    "culture"
+   ],
+   "status": "here",
+   "ours": [
+    "s1-marketing-1-04",
+    "s1-marketing-3-01",
+    "s1-marketing-3-02"
+   ],
+   "why": "Three full lessons."
+  },
+  {
+   "theme": "Principles and practices of marketing",
+   "topic": "Marketing Environment",
+   "subtopics": [
+    "inner and outer",
+    "factors"
+   ],
+   "status": "here",
+   "ours": [
+    "s1-marketing-1-06",
+    "s1-marketing-1-07"
+   ],
+   "why": "Two full lessons."
+  },
+  {
+   "theme": "Principles and practices of marketing",
+   "topic": "Merchandising",
+   "subtopics": [
+    "prices",
+    "shop layout",
+    "display",
+    "stock"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s2-marketing-1-07",
+    "s3-marketing-2-09"
+   ],
+   "why": "Taught in SS 2 and SS 3."
+  },
+  {
+   "theme": "Ethical issues in marketing",
+   "topic": "Ethical principles and values in marketing",
+   "subtopics": [
+    "ethics and values"
+   ],
+   "status": "here",
+   "ours": [
+    "s1-marketing-1-09"
+   ],
+   "why": "Fully taught. The page was read again by the checker."
+  },
+  {
+   "theme": "Platforms for digital marketing",
+   "topic": "Creating Social Media Platforms for Marketing",
+   "subtopics": [
+    "kinds",
+    "account and profile",
+    "followers"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s2-marketing-3-03",
+    "s1-digital-technologies-3-10"
+   ],
+   "why": "Taught in SS 2; opening a business account must be added.",
+   "corrected": true
+  },
+  {
+   "theme": "Marketing communication",
+   "topic": "Promotional Mix",
+   "subtopics": [
+    "parts",
+    "role",
+    "a campaign"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s2-marketing-2-01"
+   ],
+   "why": "Taught in SS 2."
+  },
+  {
+   "theme": "Marketing communication",
+   "topic": "Fundamentals of Content Creation",
+   "subtopics": [
+    "kinds of content",
+    "role",
+    "content plan"
+   ],
+   "status": "partly",
+   "ours": [
+    "s2-marketing-3-03",
+    "s1-digital-technologies-1-09"
+   ],
+   "why": "Touched in SS 2 Marketing and in Digital Technologies."
+  },
+  {
+   "theme": "Marketing communication",
+   "topic": "Creating Contents",
+   "subtopics": [
+    "posts",
+    "blog",
+    "video",
+    "e-mail"
+   ],
+   "status": "partly",
+   "ours": [
+    "s2-marketing-3-03",
+    "s1-digital-technologies-1-07"
+   ],
+   "why": "Only posts and online adverts are touched."
+  },
+  {
+   "theme": "Entrepreneurship",
+   "topic": "Entrepreneurial Awareness",
+   "subtopics": [
+    "terms",
+    "qualities",
+    "role in the country"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s3-marketing-2-02",
+    "s1-beauty-and-cosmetology-3-03"
+   ],
+   "why": "Taught in SS 3 and in the trade sets."
+  },
+  {
+   "theme": "Entrepreneurship",
+   "topic": "Innovation and New Product Development",
+   "subtopics": [
+    "kinds of innovation",
+    "stages",
+    "ideas"
+   ],
+   "status": "here",
+   "ours": [
+    "s1-marketing-3-03"
+   ],
+   "why": "Fully taught."
+  },
+  {
+   "theme": "Entrepreneurship",
+   "topic": "Business Ideas and Opportunities in Marketing",
+   "subtopics": [
+    "sources",
+    "marks of a good chance",
+    "ranking"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s3-marketing-2-02",
+    "s1-beauty-and-cosmetology-3-06",
+    "s1-beauty-and-cosmetology-3-07"
+   ],
+   "why": "Taught in SS 3 and in the trade sets."
+  }
+ ],
+ "extra": [
+  {
+   "id": "s1-marketing-1-05",
+   "topic": "How large is my market? Estimating demand step by step",
+   "new_class": "none"
+  },
+  {
+   "id": "s1-marketing-1-10",
+   "topic": "The marketer: skills, posts and the first step",
+   "new_class": "none"
+  },
+  {
+   "id": "s1-marketing-2-01",
+   "topic": "What influences a buyer",
+   "new_class": "none"
+  },
+  {
+   "id": "s1-marketing-2-02",
+   "topic": "Buying motives and the five steps of a decision",
+   "new_class": "none"
+  },
+  {
+   "id": "s1-marketing-2-03",
+   "topic": "How firms, schools and hospitals buy",
+   "new_class": "none"
+  },
+  {
+   "id": "s1-marketing-2-04",
+   "topic": "Dividing a market into groups that need the same",
+   "new_class": "SS 2 Marketing: Marketing Segmentation and targeting"
+  },
+  {
+   "id": "s1-marketing-2-05",
+   "topic": "Choosing the segment and a clear place in the mind of the buyer",
+   "new_class": "SS 2 Marketing: Marketing Segmentation and targeting"
+  },
+  {
+   "id": "s1-marketing-2-06",
+   "topic": "From a problem to the right question and the right source",
+   "new_class": "SS 2 Marketing: Marketing Research"
+  },
+  {
+   "id": "s1-marketing-2-07",
+   "topic": "The questionnaire and the sample",
+   "new_class": "SS 2 Marketing: Marketing Research"
+  },
+  {
+   "id": "s1-marketing-2-08",
+   "topic": "Interview, observation and small experiments in the field",
+   "new_class": "SS 2 Marketing: Marketing Research"
+  },
+  {
+   "id": "s1-marketing-2-09",
+   "topic": "Counting, comparing and reading the results",
+   "new_class": "SS 2 Marketing: Marketing Research"
+  },
+  {
+   "id": "s1-marketing-2-10",
+   "topic": "The report and the decision",
+   "new_class": "SS 2 Marketing: Marketing Research"
+  },
+  {
+   "id": "s1-marketing-3-04",
+   "topic": "Reading the life of products in the sales book",
+   "new_class": "none"
+  },
+  {
+   "id": "s1-marketing-3-10",
+   "topic": "A school-made product from the need to the price",
+   "new_class": "none"
+  },
+  {
+   "id": "s1-marketing-3-05",
+   "topic": "A name, a sign and a promise",
+   "new_class": "SS 2 Marketing: Branding"
+  },
+  {
+   "id": "s1-marketing-3-06",
+   "topic": "Protect, carry, inform and sell",
+   "new_class": "SS 2 Marketing: Packaging and Labelling"
+  },
+  {
+   "id": "s1-marketing-3-07",
+   "topic": "What the label must tell and who checks it",
+   "new_class": "SS 2 Marketing: Packaging and Labelling"
+  },
+  {
+   "id": "s1-marketing-3-08",
+   "topic": "Cost, mark-up, margin and the break-even point",
+   "new_class": "SS 2 Marketing: Pricing"
+  },
+  {
+   "id": "s1-marketing-3-09",
+   "topic": "Factors, methods and strategies of pricing",
+   "new_class": "SS 2 Marketing: Pricing"
+  }
+ ],
+ "fit": "add lessons",
+ "proposal": [
+  {
+   "action": "keep",
+   "topic": "Overview of Marketing",
+   "from": [
+    "s1-marketing-1-01",
+    "s1-marketing-1-02"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Marketing Mix",
+   "from": [
+    "s1-marketing-1-08"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "adapt",
+   "topic": "Green Marketing",
+   "from": [
+    "s2-marketing-3-08"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Marketing Concepts",
+   "from": [
+    "s1-marketing-1-03"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Classification of Products and Markets",
+   "from": [
+    "s1-marketing-1-04",
+    "s1-marketing-3-01",
+    "s1-marketing-3-02"
+   ],
+   "lessons": 3
+  },
+  {
+   "action": "keep",
+   "topic": "Marketing Environment",
+   "from": [
+    "s1-marketing-1-06",
+    "s1-marketing-1-07"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "adapt",
+   "topic": "Merchandising",
+   "from": [
+    "s2-marketing-1-07",
+    "s3-marketing-2-09"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Ethical principles and values in marketing",
+   "from": [
+    "s1-marketing-1-09"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Creating Social Media Platforms for Marketing",
+   "from": [
+    "s2-marketing-3-03",
+    "s1-digital-technologies-3-10"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "adapt",
+   "topic": "Promotional Mix",
+   "from": [
+    "s2-marketing-2-01"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "write",
+   "topic": "Fundamentals of Content Creation",
+   "from": [
+    "s2-marketing-3-03",
+    "s1-digital-technologies-1-09"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "write",
+   "topic": "Creating Contents",
+   "from": [
+    "s2-marketing-3-03",
+    "s1-digital-technologies-1-07"
+   ],
+   "lessons": 3
+  },
+  {
+   "action": "adapt",
+   "topic": "Entrepreneurial Awareness",
+   "from": [
+    "s3-marketing-2-02",
+    "s1-beauty-and-cosmetology-3-03"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Innovation and New Product Development",
+   "from": [
+    "s1-marketing-3-03"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "adapt",
+   "topic": "Business Ideas and Opportunities in Marketing",
+   "from": [
+    "s3-marketing-2-02",
+    "s1-beauty-and-cosmetology-3-06",
+    "s1-beauty-and-cosmetology-3-07"
+   ],
+   "lessons": 2
+  }
+ ],
+ "note": "Checker: fit set to add lessons, since only a little more than half of the topics are not here (rebuild is used above 60 percent).",
+ "checked": true
+}

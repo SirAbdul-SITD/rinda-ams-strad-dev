@@ -1,0 +1,322 @@
+{
+ "set": "s1-catering-craft-practice",
+ "source": "https://lmis.nerdcportals.com.ng/viewer/sss_1/28",
+ "official": [
+  {
+   "theme": "Catering for career prospects",
+   "topic": "Catering and Hospitality industry",
+   "subtopics": [
+    "kinds",
+    "events",
+    "importance"
+   ],
+   "status": "here",
+   "ours": [
+    "s1-catering-craft-practice-1-01",
+    "s1-catering-craft-practice-1-03",
+    "s1-catering-craft-practice-1-04"
+   ],
+   "why": "Three full lessons."
+  },
+  {
+   "theme": "Catering for career prospects",
+   "topic": "Culinary terms in catering",
+   "subtopics": [
+    "classes",
+    "right use"
+   ],
+   "status": "here",
+   "ours": [
+    "s1-catering-craft-practice-2-01",
+    "s1-catering-craft-practice-2-02"
+   ],
+   "why": "Two full lessons."
+  },
+  {
+   "theme": "Catering for career prospects",
+   "topic": "Career opportunities in catering",
+   "subtopics": [
+    "careers",
+    "duties",
+    "career path"
+   ],
+   "status": "here",
+   "ours": [
+    "s1-catering-craft-practice-1-02",
+    "s1-catering-craft-practice-1-05"
+   ],
+   "why": "Two full lessons."
+  },
+  {
+   "theme": "Catering for career prospects",
+   "topic": "Food commodities and preparation",
+   "subtopics": [
+    "classes",
+    "principles",
+    "cooking"
+   ],
+   "status": "here",
+   "ours": [
+    "s1-catering-craft-practice-2-05",
+    "s1-catering-craft-practice-2-07",
+    "s1-catering-craft-practice-2-08",
+    "s1-catering-craft-practice-2-09"
+   ],
+   "why": "Four full lessons."
+  },
+  {
+   "theme": "Catering for career prospects",
+   "topic": "Equipment and tools in the kitchen",
+   "subtopics": [
+    "kinds",
+    "choice",
+    "cleaning",
+    "use"
+   ],
+   "status": "here",
+   "ours": [
+    "s1-catering-craft-practice-2-04"
+   ],
+   "why": "Taught."
+  },
+  {
+   "theme": "Catering for career prospects",
+   "topic": "Menu planning",
+   "subtopics": [
+    "importance",
+    "principles",
+    "factors"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s2-catering-craft-practice-3-01"
+   ],
+   "why": "Taught in SS 2; here only the kinds of menu."
+  },
+  {
+   "theme": "Safety precautions",
+   "topic": "Safety precautions in catering",
+   "subtopics": [
+    "accidents",
+    "rules",
+    "first aid box"
+   ],
+   "status": "here",
+   "ours": [
+    "s1-catering-craft-practice-1-09",
+    "s1-catering-craft-practice-1-10"
+   ],
+   "why": "Taught; contents of the first aid box is a small gap."
+  },
+  {
+   "theme": "Safety precautions",
+   "topic": "Sanitation and hygiene",
+   "subtopics": [
+    "kinds",
+    "importance"
+   ],
+   "status": "here",
+   "ours": [
+    "s1-catering-craft-practice-1-07",
+    "s1-catering-craft-practice-1-08"
+   ],
+   "why": "Two full lessons."
+  },
+  {
+   "theme": "Emerging catering trends and global best practices",
+   "topic": "Information and Communication Technology (ICT) in catering",
+   "subtopics": [
+    "use",
+    "good and bad sides"
+   ],
+   "status": "missing",
+   "ours": [],
+   "why": "In no catering lesson."
+  },
+  {
+   "theme": "Emerging catering trends and global best practices",
+   "topic": "Dishes",
+   "subtopics": [
+    "kinds",
+    "courses",
+    "local and foreign",
+    "presenting"
+   ],
+   "status": "partly",
+   "ours": [
+    "s1-catering-craft-practice-3-04",
+    "s1-catering-craft-practice-2-08"
+   ],
+   "why": "Courses are taught; dishes as a topic are not."
+  },
+  {
+   "theme": "Emerging catering trends and global best practices",
+   "topic": "Food service and cover",
+   "subtopics": [
+    "kinds of service",
+    "laying a cover"
+   ],
+   "status": "here",
+   "ours": [
+    "s1-catering-craft-practice-3-05",
+    "s1-catering-craft-practice-3-06",
+    "s1-catering-craft-practice-3-07"
+   ],
+   "why": "Three full lessons."
+  }
+ ],
+ "extra": [
+  {
+   "id": "s1-catering-craft-practice-1-06",
+   "topic": "Plan of a kitchen: food goes forward and never back",
+   "new_class": "none"
+  },
+  {
+   "id": "s1-catering-craft-practice-2-03",
+   "topic": "Knives and the classic cuts; practical",
+   "new_class": "none"
+  },
+  {
+   "id": "s1-catering-craft-practice-2-06",
+   "topic": "Receiving, storing and issuing food, with papers that agree",
+   "new_class": "none"
+  },
+  {
+   "id": "s1-catering-craft-practice-3-01",
+   "topic": "The restaurant team: who meets the guest",
+   "new_class": "none"
+  },
+  {
+   "id": "s1-catering-craft-practice-3-02",
+   "topic": "Receiving guests, taking orders, allergies and food rules",
+   "new_class": "none"
+  },
+  {
+   "id": "s1-catering-craft-practice-3-03",
+   "topic": "Cutlery, crockery, glasses and linen; practical: folding a napkin",
+   "new_class": "none"
+  },
+  {
+   "id": "s1-catering-craft-practice-3-10",
+   "topic": "Everything of the year in one event",
+   "new_class": "none"
+  },
+  {
+   "id": "s1-catering-craft-practice-2-10",
+   "topic": "The same taste, size and cost every day; practical with rice",
+   "new_class": "SS 2 Catering: Food costing and control"
+  },
+  {
+   "id": "s1-catering-craft-practice-3-09",
+   "topic": "From the price of the ingredients to the price on the card",
+   "new_class": "SS 2 Catering: Food costing and control"
+  },
+  {
+   "id": "s1-catering-craft-practice-3-08",
+   "topic": "Water, juices, zobo, tea and coffee at the table; practical",
+   "new_class": "SS 2 Catering: Beverages"
+  }
+ ],
+ "fit": "add lessons",
+ "proposal": [
+  {
+   "action": "keep",
+   "topic": "Catering and Hospitality industry",
+   "from": [
+    "s1-catering-craft-practice-1-01",
+    "s1-catering-craft-practice-1-03",
+    "s1-catering-craft-practice-1-04"
+   ],
+   "lessons": 3
+  },
+  {
+   "action": "keep",
+   "topic": "Culinary terms in catering",
+   "from": [
+    "s1-catering-craft-practice-2-01",
+    "s1-catering-craft-practice-2-02"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Career opportunities in catering",
+   "from": [
+    "s1-catering-craft-practice-1-02",
+    "s1-catering-craft-practice-1-05"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Food commodities and preparation",
+   "from": [
+    "s1-catering-craft-practice-2-05",
+    "s1-catering-craft-practice-2-07",
+    "s1-catering-craft-practice-2-08",
+    "s1-catering-craft-practice-2-09"
+   ],
+   "lessons": 4
+  },
+  {
+   "action": "keep",
+   "topic": "Equipment and tools in the kitchen",
+   "from": [
+    "s1-catering-craft-practice-2-04"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Menu planning",
+   "from": [
+    "s2-catering-craft-practice-3-01"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Safety precautions in catering",
+   "from": [
+    "s1-catering-craft-practice-1-09",
+    "s1-catering-craft-practice-1-10"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Sanitation and hygiene",
+   "from": [
+    "s1-catering-craft-practice-1-07",
+    "s1-catering-craft-practice-1-08"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "write",
+   "topic": "Information and Communication Technology (ICT) in catering",
+   "from": [],
+   "lessons": 1
+  },
+  {
+   "action": "write",
+   "topic": "Dishes",
+   "from": [
+    "s1-catering-craft-practice-3-04",
+    "s1-catering-craft-practice-2-08"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Food service and cover",
+   "from": [
+    "s1-catering-craft-practice-3-05",
+    "s1-catering-craft-practice-3-06",
+    "s1-catering-craft-practice-3-07"
+   ],
+   "lessons": 3
+  }
+ ],
+ "checked": true
+}

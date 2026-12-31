@@ -1,0 +1,281 @@
+{
+ "set": "p4-french",
+ "source": "https://lmis.nerdcportals.com.ng/viewer/pry_4/16",
+ "official": [
+  {
+   "theme": "Thème 1",
+   "topic": "Saluer et se présenter",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "p4-french-1-02",
+    "p4-french-1-03",
+    "p4-french-1-04",
+    "p4-french-1-05",
+    "p4-french-1-06",
+    "p4-french-1-08",
+    "p4-french-1-09"
+   ],
+   "why": "Taught in seven lessons."
+  },
+  {
+   "theme": "Thème 1",
+   "topic": "L'alphabet",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "p4-french-2-10"
+   ],
+   "why": "Taught."
+  },
+  {
+   "theme": "Thème 1",
+   "topic": "Les numéros de 0 à 20",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "p4-french-1-07",
+    "p4-french-2-01"
+   ],
+   "why": "Taught."
+  },
+  {
+   "theme": "Thème 2",
+   "topic": "La taille, les couleurs et les formes",
+   "subtopics": [],
+   "status": "partly",
+   "ours": [
+    "p4-french-3-09",
+    "p6-french-1-08"
+   ],
+   "why": "Colours are taught; size is in Primary 6; shapes are in no note."
+  },
+  {
+   "theme": "Thème 2",
+   "topic": "Les jours de la semaine",
+   "subtopics": [],
+   "status": "elsewhere",
+   "ours": [
+    "p5-french-2-08"
+   ],
+   "why": "Taught in Primary 5."
+  },
+  {
+   "theme": "Thème 3",
+   "topic": "Lecture simple",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "p4-french-1-10"
+   ],
+   "why": "Reading a small card is taught."
+  },
+  {
+   "theme": "Thème 4",
+   "topic": "Le verbe être",
+   "subtopics": [],
+   "status": "elsewhere",
+   "ours": [
+    "j1-french-1-07",
+    "j2-french-1-01",
+    "p6-french-1-08"
+   ],
+   "why": "Primary 6 teaches je suis, tu es, il/elle est; the whole verb is taught in JSS."
+  },
+  {
+   "theme": "Thème 4",
+   "topic": "Masculin et féminin",
+   "subtopics": [],
+   "status": "partly",
+   "ours": [
+    "p4-french-2-07",
+    "j1-french-1-06"
+   ],
+   "why": "un and une are used; the rule is in JSS 1."
+  },
+  {
+   "theme": "Thème 5",
+   "topic": "Exprimer le besoin",
+   "subtopics": [],
+   "status": "partly",
+   "ours": [
+    "p4-french-3-08",
+    "p5-french-3-08",
+    "j2-french-3-06"
+   ],
+   "why": "Hunger and thirst only."
+  }
+ ],
+ "extra": [
+  {
+   "id": "p4-french-1-01",
+   "topic": "Why we learn French: our neighbours and words we already know",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p4-french-2-02",
+   "topic": "Counting things and asking how many",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p4-french-2-03",
+   "topic": "The members of the close family",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p4-french-2-04",
+   "topic": "Presenting one's close family with mon and ma",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p4-french-2-05",
+   "topic": "Brothers and sisters",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p4-french-2-06",
+   "topic": "Places and people in the school",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p4-french-2-08",
+   "topic": "Asking for the name of things in the classroom",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p4-french-2-09",
+   "topic": "Classroom orders and polite words in class",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p4-french-3-01",
+   "topic": "Telling the full hours",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p4-french-3-02",
+   "topic": "Noon, midnight and half past",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p4-french-3-03",
+   "topic": "What I do at what time",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p4-french-3-04",
+   "topic": "Names of common foods and drinks",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p4-french-3-05",
+   "topic": "Fruits and vegetables from our markets",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p4-french-3-06",
+   "topic": "The three meals of the day",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p4-french-3-07",
+   "topic": "Saying which foods we like and do not like",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p4-french-3-10",
+   "topic": "A board game, a short play and a look back at the year",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  }
+ ],
+ "fit": "rebuild the year",
+ "proposal": [
+  {
+   "action": "keep",
+   "topic": "Saluer et se présenter",
+   "from": [
+    "p4-french-1-02",
+    "p4-french-1-03",
+    "p4-french-1-04",
+    "p4-french-1-05",
+    "p4-french-1-06",
+    "p4-french-1-08",
+    "p4-french-1-09"
+   ],
+   "lessons": 6
+  },
+  {
+   "action": "keep",
+   "topic": "L'alphabet",
+   "from": [
+    "p4-french-2-10"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Les numéros de 0 à 20",
+   "from": [
+    "p4-french-1-07",
+    "p4-french-2-01"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "adapt",
+   "topic": "La taille, les couleurs et les formes",
+   "from": [
+    "p4-french-3-09",
+    "p6-french-1-08"
+   ],
+   "lessons": 3
+  },
+  {
+   "action": "adapt",
+   "topic": "Les jours de la semaine",
+   "from": [
+    "p5-french-2-08"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Lecture simple",
+   "from": [
+    "p4-french-1-10"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "adapt",
+   "topic": "Le verbe être",
+   "from": [
+    "j1-french-1-07",
+    "j2-french-1-01",
+    "p6-french-1-08"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "adapt",
+   "topic": "Masculin et féminin",
+   "from": [
+    "p4-french-2-07",
+    "j1-french-1-06"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "adapt",
+   "topic": "Exprimer le besoin",
+   "from": [
+    "p4-french-3-08",
+    "p5-french-3-08",
+    "j2-french-3-06"
+   ],
+   "lessons": 2
+  }
+ ],
+ "note": "The term plan of the same document also names verbs of daily life, the weekend, the months, feasts and parts of the body.",
+ "checked": true
+}

@@ -1,0 +1,394 @@
+{
+ "set": "s1-economics",
+ "source": "https://lmis.nerdcportals.com.ng/viewer/sss_1/32",
+ "official": [
+  {
+   "theme": "Basic Principles of Economics",
+   "topic": "Concepts of Economics",
+   "subtopics": [
+    "meaning",
+    "micro and macro",
+    "basic concepts",
+    "why a science"
+   ],
+   "status": "here",
+   "ours": [
+    "s1-economics-1-01",
+    "s1-economics-1-02",
+    "s1-economics-1-03"
+   ],
+   "why": "Three full lessons."
+  },
+  {
+   "theme": "Basic Principles of Economics",
+   "topic": "Basic Economic Problems",
+   "subtopics": [
+    "the problems and their analysis"
+   ],
+   "status": "here",
+   "ours": [
+    "s1-economics-1-04"
+   ],
+   "why": "Fully taught."
+  },
+  {
+   "theme": "Basic Principles of Economics",
+   "topic": "Economic systems",
+   "subtopics": [
+    "kinds",
+    "features",
+    "good and bad sides"
+   ],
+   "status": "here",
+   "ours": [
+    "s1-economics-1-05"
+   ],
+   "why": "Fully taught."
+  },
+  {
+   "theme": "Basic Principles of Economics",
+   "topic": "Basic Economic Tools",
+   "subtopics": [
+    "collecting data",
+    "tables and graphs",
+    "averages"
+   ],
+   "status": "here",
+   "ours": [
+    "s1-economics-1-06",
+    "s1-economics-1-07"
+   ],
+   "why": "Two full lessons."
+  },
+  {
+   "theme": "Business Organization",
+   "topic": "Money",
+   "subtopics": [
+    "growth",
+    "kinds",
+    "features and functions"
+   ],
+   "status": "here",
+   "ours": [
+    "s1-economics-3-08"
+   ],
+   "why": "Fully taught."
+  },
+  {
+   "theme": "Business Organization",
+   "topic": "Savings",
+   "subtopics": [
+    "kinds",
+    "parts",
+    "what decides saving",
+    "importance"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s1-citizenship-and-heritage-studies-3-06",
+    "s2-economics-3-04"
+   ],
+   "why": "Taught in SS 1 Citizenship and, as theory, in SS 2 Economics."
+  },
+  {
+   "theme": "Business Organization",
+   "topic": "Business Organization",
+   "subtopics": [
+    "forms",
+    "good and bad sides",
+    "registering a business"
+   ],
+   "status": "here",
+   "ours": [
+    "s1-economics-2-08",
+    "s1-economics-2-09"
+   ],
+   "why": "Taught; the steps of registering stand in s1-commerce-3-07."
+  },
+  {
+   "theme": "Business Organization",
+   "topic": "Population I",
+   "subtopics": [
+    "growth",
+    "classes",
+    "factors"
+   ],
+   "status": "here",
+   "ours": [
+    "s1-economics-3-01",
+    "s1-economics-3-02"
+   ],
+   "why": "Two full lessons."
+  },
+  {
+   "theme": "Business Organization",
+   "topic": "Population II",
+   "subtopics": [
+    "census: reasons and problems"
+   ],
+   "status": "here",
+   "ours": [
+    "s1-economics-3-01"
+   ],
+   "why": "Census is part of our population lesson."
+  },
+  {
+   "theme": "Business Organization",
+   "topic": "Structure of Nigerian Economy",
+   "subtopics": [
+    "sectors",
+    "what they give",
+    "problems"
+   ],
+   "status": "here",
+   "ours": [
+    "s1-economics-3-05",
+    "s1-economics-3-07"
+   ],
+   "why": "Two full lessons."
+  },
+  {
+   "theme": "Business Organization",
+   "topic": "Agriculture",
+   "subtopics": [
+    "place in the economy"
+   ],
+   "status": "here",
+   "ours": [
+    "s1-economics-3-06"
+   ],
+   "why": "One full lesson. The page was read again by the checker."
+  },
+  {
+   "theme": "Business Organization",
+   "topic": "Theory of Production",
+   "subtopics": [
+    "types",
+    "factors",
+    "division of labour and specialisation"
+   ],
+   "status": "here",
+   "ours": [
+    "s1-economics-1-08",
+    "s1-economics-1-09"
+   ],
+   "why": "Two full lessons."
+  },
+  {
+   "theme": "Business Organization",
+   "topic": "Theory of demand and Supply",
+   "subtopics": [
+    "schedules",
+    "curves",
+    "laws"
+   ],
+   "status": "here",
+   "ours": [
+    "s1-economics-2-02",
+    "s1-economics-2-03",
+    "s1-economics-2-04",
+    "s1-economics-2-05",
+    "s1-economics-2-06"
+   ],
+   "why": "Five full lessons."
+  },
+  {
+   "theme": "Business Organization",
+   "topic": "Distributive trade",
+   "subtopics": [
+    "home and foreign trade",
+    "channels of distribution"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s1-economics-3-10",
+    "s1-commerce-2-01",
+    "s1-commerce-3-01"
+   ],
+   "why": "Channels here; home and foreign trade are fully taught in SS 1 Commerce.",
+   "corrected": true
+  },
+  {
+   "theme": "Introduction to the use of ICT",
+   "topic": "Introduction to the use of Information and Communication Technology (ICT)",
+   "subtopics": [
+    "meaning",
+    "role in the economy",
+    "good and bad sides",
+    "reading data"
+   ],
+   "status": "partly",
+   "ours": [
+    "s1-computer-studies-3-03"
+   ],
+   "why": "Touched in computing only; nothing in economics."
+  }
+ ],
+ "extra": [
+  {
+   "id": "s1-economics-1-10",
+   "topic": "Scale of production: economies and diseconomies of scale",
+   "new_class": "none"
+  },
+  {
+   "id": "s1-economics-2-01",
+   "topic": "Total, average and marginal product",
+   "new_class": "SS 2 Economics: Production"
+  },
+  {
+   "id": "s1-economics-2-07",
+   "topic": "Firms and industry, and location of industry",
+   "new_class": "SS 2 Economics: Industry"
+  },
+  {
+   "id": "s1-economics-2-10",
+   "topic": "Sources and instruments of business finance",
+   "new_class": "none"
+  },
+  {
+   "id": "s1-economics-3-03",
+   "topic": "Demand for labour, supply of labour and wages",
+   "new_class": "none"
+  },
+  {
+   "id": "s1-economics-3-04",
+   "topic": "Efficiency and mobility of labour, unemployment and human capital",
+   "new_class": "SS 2 Economics: Unemployment"
+  },
+  {
+   "id": "s1-economics-3-09",
+   "topic": "Meaning, types and functions of financial institutions and their regulators",
+   "new_class": "SS 2 Economics: Financial Regulatory Agencies"
+  }
+ ],
+ "fit": "add lessons",
+ "proposal": [
+  {
+   "action": "keep",
+   "topic": "Concepts of Economics",
+   "from": [
+    "s1-economics-1-01",
+    "s1-economics-1-02",
+    "s1-economics-1-03"
+   ],
+   "lessons": 3
+  },
+  {
+   "action": "keep",
+   "topic": "Basic Economic Problems",
+   "from": [
+    "s1-economics-1-04"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Economic systems",
+   "from": [
+    "s1-economics-1-05"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Basic Economic Tools",
+   "from": [
+    "s1-economics-1-06",
+    "s1-economics-1-07"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Money",
+   "from": [
+    "s1-economics-3-08"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Savings",
+   "from": [
+    "s1-citizenship-and-heritage-studies-3-06",
+    "s2-economics-3-04"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Business Organization",
+   "from": [
+    "s1-economics-2-08",
+    "s1-economics-2-09"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Population I + Population II",
+   "from": [
+    "s1-economics-3-01",
+    "s1-economics-3-02"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Structure of Nigerian Economy",
+   "from": [
+    "s1-economics-3-05",
+    "s1-economics-3-07"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Agriculture",
+   "from": [
+    "s1-economics-3-06"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Theory of Production",
+   "from": [
+    "s1-economics-1-08",
+    "s1-economics-1-09"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Theory of demand and Supply",
+   "from": [
+    "s1-economics-2-02",
+    "s1-economics-2-03",
+    "s1-economics-2-04",
+    "s1-economics-2-05",
+    "s1-economics-2-06"
+   ],
+   "lessons": 5
+  },
+  {
+   "action": "adapt",
+   "topic": "Distributive trade",
+   "from": [
+    "s1-economics-3-10",
+    "s1-commerce-2-01",
+    "s1-commerce-3-01"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "write",
+   "topic": "Introduction to the use of Information and Communication Technology (ICT)",
+   "from": [
+    "s1-computer-studies-3-03"
+   ],
+   "lessons": 1
+  }
+ ],
+ "checked": true
+}

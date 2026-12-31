@@ -1,0 +1,642 @@
+{
+ "set": "s2-marketing",
+ "source": "https://lmis.nerdcportals.com.ng/viewer/sss_2/31",
+ "official": [
+  {
+   "theme": "Principles and practices of marketing",
+   "topic": "Marketing Research",
+   "subtopics": [
+    "steps",
+    "ethics",
+    "two kinds of method"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s1-marketing-2-06",
+    "s1-marketing-2-07",
+    "s1-marketing-2-08",
+    "s1-marketing-2-09",
+    "s1-marketing-2-10"
+   ],
+   "why": "Taught in SS 1."
+  },
+  {
+   "theme": "Principles and practices of marketing",
+   "topic": "Marketing Segmentation and Targeting",
+   "subtopics": [
+    "basis",
+    "benefits",
+    "choosing a target"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s1-marketing-2-04",
+    "s1-marketing-2-05"
+   ],
+   "why": "Taught in SS 1."
+  },
+  {
+   "theme": "Principles and practices of marketing",
+   "topic": "Warehousing",
+   "subtopics": [
+    "functions",
+    "kinds",
+    "work in a store"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s2-commerce-2-10",
+    "s2-commerce-3-01"
+   ],
+   "why": "Taught in SS 2 Commerce; only named in our 1-05."
+  },
+  {
+   "theme": "Principles and practices of marketing",
+   "topic": "Distribution",
+   "subtopics": [
+    "importance",
+    "channels",
+    "choosing"
+   ],
+   "status": "here",
+   "ours": [
+    "s2-marketing-1-03",
+    "s2-marketing-1-04"
+   ],
+   "why": "Two full lessons."
+  },
+  {
+   "theme": "Principles and practices of marketing",
+   "topic": "Transportation",
+   "subtopics": [
+    "role",
+    "modes",
+    "documents",
+    "choosing"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s2-commerce-2-01",
+    "s2-commerce-2-02",
+    "s2-commerce-2-03"
+   ],
+   "why": "Taught in SS 2 Commerce."
+  },
+  {
+   "theme": "Ethical issues in marketing",
+   "topic": "Consumerism",
+   "subtopics": [
+    "rights of buyers"
+   ],
+   "status": "partly",
+   "ours": [
+    "s3-commerce-2-05",
+    "s3-foods-and-nutrition-1-01"
+   ],
+   "why": "The page asks for materialism, too much buying, credit and debt; ours teach only the rights of buyers.",
+   "corrected": true
+  },
+  {
+   "theme": "Ethical issues in marketing",
+   "topic": "Ethical Issues in Dealing with Stakeholders in Marketing",
+   "subtopics": [
+    "problems",
+    "prevention",
+    "code of ethics"
+   ],
+   "status": "partly",
+   "ours": [
+    "s1-marketing-1-09",
+    "s2-digital-technologies-3-10"
+   ],
+   "why": "General ethics are taught; the different groups and online research are not."
+  },
+  {
+   "theme": "Ethical issues in marketing",
+   "topic": "Ethics in Personal Selling",
+   "subtopics": [
+    "right conduct",
+    "laws",
+    "hard choices"
+   ],
+   "status": "partly",
+   "ours": [
+    "s2-marketing-2-07",
+    "s2-marketing-1-10"
+   ],
+   "why": "Touched in the lessons on selling and on law."
+  },
+  {
+   "theme": "Platforms for digital marketing",
+   "topic": "Creating Digital Marketing Platforms",
+   "subtopics": [
+    "kinds",
+    "accounts",
+    "website for selling"
+   ],
+   "status": "partly",
+   "ours": [
+    "s2-marketing-3-02",
+    "s2-marketing-3-03",
+    "s1-digital-technologies-1-10"
+   ],
+   "why": "Kinds and posts are taught; building a selling website is not."
+  },
+  {
+   "theme": "Marketing communication",
+   "topic": "Advertising I",
+   "subtopics": [
+    "functions",
+    "old and digital",
+    "influencers"
+   ],
+   "status": "here",
+   "ours": [
+    "s2-marketing-2-01",
+    "s2-marketing-2-02",
+    "s2-marketing-3-03"
+   ],
+   "why": "Taught."
+  },
+  {
+   "theme": "Marketing communication",
+   "topic": "Advertising II",
+   "subtopics": [
+    "media",
+    "flyer",
+    "radio jingle",
+    "video"
+   ],
+   "status": "here",
+   "ours": [
+    "s2-marketing-2-02",
+    "s2-marketing-2-03",
+    "s2-marketing-2-04"
+   ],
+   "why": "Taught."
+  },
+  {
+   "theme": "Marketing communication",
+   "topic": "Sales Promotion",
+   "subtopics": [
+    "aims",
+    "tools",
+    "choosing"
+   ],
+   "status": "here",
+   "ours": [
+    "s2-marketing-2-05"
+   ],
+   "why": "Fully taught."
+  },
+  {
+   "theme": "Marketing communication",
+   "topic": "Personal Selling",
+   "subtopics": [
+    "steps",
+    "qualities",
+    "new trends"
+   ],
+   "status": "here",
+   "ours": [
+    "s2-marketing-2-06",
+    "s2-marketing-2-07"
+   ],
+   "why": "Two full lessons."
+  },
+  {
+   "theme": "Marketing communication",
+   "topic": "Public Relations and Publicity",
+   "subtopics": [
+    "functions",
+    "tools",
+    "press release"
+   ],
+   "status": "here",
+   "ours": [
+    "s2-marketing-2-09"
+   ],
+   "why": "Fully taught."
+  },
+  {
+   "theme": "Entrepreneurship",
+   "topic": "Business Planning",
+   "subtopics": [
+    "market and rivals",
+    "money forecast",
+    "plan"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s2-beauty-and-cosmetology-3-06",
+    "s2-beauty-and-cosmetology-3-07",
+    "s2-horticulture-and-crop-production-3-03",
+    "s2-horticulture-and-crop-production-3-04",
+    "s2-horticulture-and-crop-production-3-05"
+   ],
+   "why": "Taught in the trade sets; here only a marketing plan (1-01, 3-10)."
+  },
+  {
+   "theme": "Entrepreneurship",
+   "topic": "Starting and Operating a Business",
+   "subtopics": [
+    "resources",
+    "place",
+    "registering",
+    "records"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s3-marketing-2-03",
+    "s3-marketing-2-04",
+    "s3-marketing-2-05",
+    "s3-marketing-2-06",
+    "s2-beauty-and-cosmetology-3-08",
+    "s2-beauty-and-cosmetology-3-09"
+   ],
+   "why": "Taught in SS 3 and in the trade sets."
+  },
+  {
+   "theme": "Entrepreneurship",
+   "topic": "Idea Generation and Concept Development",
+   "subtopics": [
+    "good ideas",
+    "screening",
+    "concept"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s1-marketing-3-03"
+   ],
+   "why": "Taught in SS 1."
+  },
+  {
+   "theme": "Entrepreneurship",
+   "topic": "Prototype Development",
+   "subtopics": [
+    "steps",
+    "digital products",
+    "making and testing"
+   ],
+   "status": "partly",
+   "ours": [
+    "s1-marketing-3-03"
+   ],
+   "why": "Only named as a stage in SS 1."
+  },
+  {
+   "theme": "Entrepreneurship",
+   "topic": "Branding",
+   "subtopics": [
+    "role",
+    "names and slogans",
+    "logo"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s1-marketing-3-05"
+   ],
+   "why": "Taught in SS 1."
+  },
+  {
+   "theme": "Entrepreneurship",
+   "topic": "Packaging and Labelling",
+   "subtopics": [
+    "aims",
+    "material",
+    "labels"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s1-marketing-3-06",
+    "s1-marketing-3-07"
+   ],
+   "why": "Taught in SS 1."
+  },
+  {
+   "theme": "Entrepreneurship",
+   "topic": "Pricing",
+   "subtopics": [
+    "techniques",
+    "factors",
+    "setting prices"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s1-marketing-3-08",
+    "s1-marketing-3-09"
+   ],
+   "why": "Taught in SS 1; one part also in our 3-06."
+  },
+  {
+   "theme": "Entrepreneurship",
+   "topic": "Commercialisation",
+   "subtopics": [
+    "choices",
+    "launch plan"
+   ],
+   "status": "partly",
+   "ours": [
+    "s1-marketing-3-03"
+   ],
+   "why": "Only named as a stage in SS 1."
+  }
+ ],
+ "extra": [
+  {
+   "id": "s2-marketing-1-01",
+   "topic": "From the SWOT table to a clear aim",
+   "new_class": "none"
+  },
+  {
+   "id": "s2-marketing-1-02",
+   "topic": "Forecasting sales and setting the marketing budget",
+   "new_class": "none"
+  },
+  {
+   "id": "s2-marketing-1-05",
+   "topic": "Order, stock and transport as one system",
+   "new_class": "none"
+  },
+  {
+   "id": "s2-marketing-1-06",
+   "topic": "Gathering, grading, storing, selling at the right time",
+   "new_class": "none"
+  },
+  {
+   "id": "s2-marketing-1-07",
+   "topic": "Arranging a shop so that goods sell themselves",
+   "new_class": "SS 1 Marketing: Merchandising"
+  },
+  {
+   "id": "s2-marketing-1-08",
+   "topic": "Planning a service from the front and from behind",
+   "new_class": "none"
+  },
+  {
+   "id": "s2-marketing-1-09",
+   "topic": "Care before, during and after the sale; handling complaints",
+   "new_class": "none"
+  },
+  {
+   "id": "s2-marketing-2-08",
+   "topic": "Areas, visits, pay and targets",
+   "new_class": "none"
+  },
+  {
+   "id": "s2-marketing-2-10",
+   "topic": "Planning, running and judging a stand",
+   "new_class": "none"
+  },
+  {
+   "id": "s2-marketing-3-01",
+   "topic": "Customer records, messages and the protection of data",
+   "new_class": "none"
+  },
+  {
+   "id": "s2-marketing-3-04",
+   "topic": "Fraud against buyers and sellers, and how to stop it",
+   "new_class": "none"
+  },
+  {
+   "id": "s2-marketing-3-05",
+   "topic": "The true cost of an online order",
+   "new_class": "none"
+  },
+  {
+   "id": "s2-marketing-3-06",
+   "topic": "Rising costs, bundles and sales on credit",
+   "new_class": "none"
+  },
+  {
+   "id": "s2-marketing-3-07",
+   "topic": "Keeping customers: the value of loyalty in numbers",
+   "new_class": "none"
+  },
+  {
+   "id": "s2-marketing-3-08",
+   "topic": "Selling a good habit and caring for the earth",
+   "new_class": "SS 1 Marketing: Green Marketing"
+  },
+  {
+   "id": "s2-marketing-3-09",
+   "topic": "Comparing plan and result, and deciding which product to push",
+   "new_class": "none"
+  },
+  {
+   "id": "s2-marketing-3-10",
+   "topic": "A complete plan for a small Nigerian firm",
+   "new_class": "none"
+  }
+ ],
+ "fit": "rebuild the year",
+ "proposal": [
+  {
+   "action": "adapt",
+   "topic": "Marketing Research",
+   "from": [
+    "s1-marketing-2-06",
+    "s1-marketing-2-07",
+    "s1-marketing-2-08",
+    "s1-marketing-2-09",
+    "s1-marketing-2-10"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "adapt",
+   "topic": "Marketing Segmentation and Targeting",
+   "from": [
+    "s1-marketing-2-04",
+    "s1-marketing-2-05"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Warehousing",
+   "from": [
+    "s2-commerce-2-10",
+    "s2-commerce-3-01"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Distribution",
+   "from": [
+    "s2-marketing-1-03",
+    "s2-marketing-1-04"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "adapt",
+   "topic": "Transportation",
+   "from": [
+    "s2-commerce-2-01",
+    "s2-commerce-2-02",
+    "s2-commerce-2-03"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "write",
+   "topic": "Consumerism",
+   "from": [
+    "s3-commerce-2-05",
+    "s3-foods-and-nutrition-1-01"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "write",
+   "topic": "Ethical Issues in Dealing with Stakeholders in Marketing",
+   "from": [
+    "s1-marketing-1-09",
+    "s2-digital-technologies-3-10"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "write",
+   "topic": "Ethics in Personal Selling",
+   "from": [
+    "s2-marketing-2-07",
+    "s2-marketing-1-10"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "write",
+   "topic": "Creating Digital Marketing Platforms",
+   "from": [
+    "s2-marketing-3-02",
+    "s2-marketing-3-03",
+    "s1-digital-technologies-1-10"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Advertising I",
+   "from": [
+    "s2-marketing-2-01",
+    "s2-marketing-2-02",
+    "s2-marketing-3-03"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Advertising II",
+   "from": [
+    "s2-marketing-2-02",
+    "s2-marketing-2-03",
+    "s2-marketing-2-04"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Sales Promotion",
+   "from": [
+    "s2-marketing-2-05"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Personal Selling",
+   "from": [
+    "s2-marketing-2-06",
+    "s2-marketing-2-07"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Public Relations and Publicity",
+   "from": [
+    "s2-marketing-2-09"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Business Planning",
+   "from": [
+    "s2-beauty-and-cosmetology-3-06",
+    "s2-beauty-and-cosmetology-3-07",
+    "s2-horticulture-and-crop-production-3-03",
+    "s2-horticulture-and-crop-production-3-04",
+    "s2-horticulture-and-crop-production-3-05"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Starting and Operating a Business",
+   "from": [
+    "s3-marketing-2-03",
+    "s3-marketing-2-04",
+    "s3-marketing-2-05",
+    "s3-marketing-2-06",
+    "s2-beauty-and-cosmetology-3-08",
+    "s2-beauty-and-cosmetology-3-09"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "adapt",
+   "topic": "Idea Generation and Concept Development",
+   "from": [
+    "s1-marketing-3-03"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "write",
+   "topic": "Prototype Development",
+   "from": [
+    "s1-marketing-3-03"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Branding",
+   "from": [
+    "s1-marketing-3-05"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Packaging and Labelling",
+   "from": [
+    "s1-marketing-3-06",
+    "s1-marketing-3-07"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Pricing",
+   "from": [
+    "s1-marketing-3-08",
+    "s1-marketing-3-09"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "write",
+   "topic": "Commercialisation",
+   "from": [
+    "s1-marketing-3-03"
+   ],
+   "lessons": 1
+  }
+ ],
+ "checked": true
+}

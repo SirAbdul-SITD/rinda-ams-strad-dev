@@ -1,0 +1,375 @@
+{
+ "set": "p2-physical-and-health-education",
+ "source": "https://lmis.nerdcportals.com.ng/viewer/pry_2/7",
+ "official": [
+  {
+   "theme": "Motor Skills Development",
+   "topic": "Fundamental movements",
+   "subtopics": [
+    "run, jump, throw",
+    "skip, hop, gallop, leap"
+   ],
+   "status": "here",
+   "ours": [
+    "p2-physical-and-health-education-1-05",
+    "p2-physical-and-health-education-1-06",
+    "p2-physical-and-health-education-2-05",
+    "p2-physical-and-health-education-2-08",
+    "p2-physical-and-health-education-1-04"
+   ],
+   "why": "Fully taught."
+  },
+  {
+   "theme": "Motor Skills Development",
+   "topic": "Gymnastics",
+   "subtopics": [
+    "forward roll",
+    "backward roll",
+    "balance"
+   ],
+   "status": "partly",
+   "ours": [
+    "p2-physical-and-health-education-1-08",
+    "p3-physical-and-health-education-1-07",
+    "j1-physical-and-health-education-3-03"
+   ],
+   "why": "Balances here, sideways rolls in Primary 3, forward roll fully in JSS 1; the backward roll is in no note."
+  },
+  {
+   "theme": "Athletics",
+   "topic": "Running",
+   "subtopics": [
+    "75 metres"
+   ],
+   "status": "here",
+   "ours": [
+    "p2-physical-and-health-education-2-01",
+    "p2-physical-and-health-education-2-02",
+    "p2-physical-and-health-education-2-03"
+   ],
+   "why": "Fully taught."
+  },
+  {
+   "theme": "Athletics",
+   "topic": "Long jump",
+   "subtopics": [
+    "run-up",
+    "take-off",
+    "landing"
+   ],
+   "status": "partly",
+   "ours": [
+    "p2-physical-and-health-education-2-04"
+   ],
+   "why": "Only the jump from standing."
+  },
+  {
+   "theme": "Team Sports",
+   "topic": "Basketball",
+   "subtopics": [
+    "bouncing",
+    "throwing",
+    "catching"
+   ],
+   "status": "partly",
+   "ours": [
+    "p2-physical-and-health-education-2-07"
+   ],
+   "why": "Throwing and catching only, not as basketball."
+  },
+  {
+   "theme": "Team Sports",
+   "topic": "Handball",
+   "subtopics": [
+    "throwing",
+    "catching"
+   ],
+   "status": "partly",
+   "ours": [
+    "p2-physical-and-health-education-2-07"
+   ],
+   "why": "Throwing and catching only, not as handball."
+  },
+  {
+   "theme": "Aquatic Sports",
+   "topic": "Swimming",
+   "subtopics": [
+    "floating",
+    "kicking",
+    "arms",
+    "breathing"
+   ],
+   "status": "here",
+   "ours": [
+    "p2-physical-and-health-education-3-01",
+    "p2-physical-and-health-education-3-02"
+   ],
+   "why": "Taught safely on dry land."
+  },
+  {
+   "theme": "Health and Wellness",
+   "topic": "Health intelligence",
+   "subtopics": [
+    "my body",
+    "cleanliness",
+    "daily habits",
+    "clothes"
+   ],
+   "status": "here",
+   "ours": [
+    "p2-physical-and-health-education-3-03",
+    "p2-physical-and-health-education-3-04",
+    "p2-physical-and-health-education-3-05",
+    "p2-physical-and-health-education-3-06"
+   ],
+   "why": "Fully taught."
+  },
+  {
+   "theme": "Safety and Emergency Preparedness",
+   "topic": "First aid",
+   "subtopics": [
+    "first help",
+    "small wounds"
+   ],
+   "status": "here",
+   "ours": [
+    "p2-physical-and-health-education-3-08",
+    "p2-physical-and-health-education-3-09"
+   ],
+   "why": "Fully taught."
+  },
+  {
+   "theme": "Safety and Emergency Preparedness",
+   "topic": "Safety habits at school and home",
+   "subtopics": [
+    "dangers",
+    "safe and unsafe",
+    "adults I trust"
+   ],
+   "status": "partly",
+   "ours": [
+    "p2-physical-and-health-education-3-10"
+   ],
+   "why": "Only the play field; home and class are missing."
+  },
+  {
+   "theme": "Safety and Emergency Preparedness",
+   "topic": "Common health emergencies before hospital",
+   "subtopics": [
+    "at home",
+    "at school",
+    "on the road"
+   ],
+   "status": "partly",
+   "ours": [
+    "p2-physical-and-health-education-3-08",
+    "p2-physical-and-health-education-3-09"
+   ],
+   "why": "Small wounds only."
+  },
+  {
+   "theme": "Safety and Emergency Preparedness",
+   "topic": "Communication response",
+   "subtopics": [
+    "112",
+    "122",
+    "speaking calmly and clearly"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "p2-social-studies-3-06",
+    "p3-social-studies-3-09"
+   ],
+   "why": "Taught in our Social Studies."
+  },
+  {
+   "theme": "Safety and Emergency Preparedness",
+   "topic": "Nutrition for a growing mind",
+   "subtopics": [
+    "food that helps body and learning"
+   ],
+   "status": "partly",
+   "ours": [
+    "p2-physical-and-health-education-3-07"
+   ],
+   "why": "Breakfast and water inside one lesson on the healthy day."
+  }
+ ],
+ "extra": [
+  {
+   "id": "p2-physical-and-health-education-1-01",
+   "topic": "Getting ready to move",
+   "new_class": "none found in the new lists of Primary 1 and Primary 2"
+  },
+  {
+   "id": "p2-physical-and-health-education-1-02",
+   "topic": "Where my body bends: our joints",
+   "new_class": "none found in the new lists of Primary 1 and Primary 2"
+  },
+  {
+   "id": "p2-physical-and-health-education-1-03",
+   "topic": "Sit, stand and walk tall",
+   "new_class": "none found in the new lists of Primary 1 and Primary 2"
+  },
+  {
+   "id": "p2-physical-and-health-education-1-07",
+   "topic": "Strong arms: bear, crab, frog and duck",
+   "new_class": "none found in the new lists of Primary 1 and Primary 2"
+  },
+  {
+   "id": "p2-physical-and-health-education-1-08",
+   "topic": "Keeping my balance",
+   "new_class": "none found in the new lists of Primary 1 and Primary 2"
+  },
+  {
+   "id": "p2-physical-and-health-education-1-09",
+   "topic": "Moving to a beat",
+   "new_class": "none found in the new lists of Primary 1 and Primary 2"
+  },
+  {
+   "id": "p2-physical-and-health-education-1-10",
+   "topic": "My movement story",
+   "new_class": "none found in the new lists of Primary 1 and Primary 2"
+  },
+  {
+   "id": "p2-physical-and-health-education-2-06",
+   "topic": "Rolling and stopping a ball",
+   "new_class": "none found in the new lists of Primary 1 and Primary 2"
+  },
+  {
+   "id": "p2-physical-and-health-education-2-09",
+   "topic": "Leopard and goats: chasing and dodging",
+   "new_class": "none found in the new lists of Primary 1 and Primary 2"
+  },
+  {
+   "id": "p2-physical-and-health-education-2-10",
+   "topic": "Suwe: hop with a plan",
+   "new_class": "none found in the new lists of Primary 1 and Primary 2"
+  }
+ ],
+ "fit": "rebuild the year",
+ "proposal": [
+  {
+   "action": "keep",
+   "topic": "Fundamental movements",
+   "from": [
+    "p2-physical-and-health-education-1-05",
+    "p2-physical-and-health-education-1-06",
+    "p2-physical-and-health-education-2-05",
+    "p2-physical-and-health-education-2-08",
+    "p2-physical-and-health-education-1-04"
+   ],
+   "lessons": 5
+  },
+  {
+   "action": "write",
+   "topic": "Gymnastics",
+   "from": [
+    "p2-physical-and-health-education-1-08",
+    "p3-physical-and-health-education-1-07",
+    "j1-physical-and-health-education-3-03"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Running",
+   "from": [
+    "p2-physical-and-health-education-2-01",
+    "p2-physical-and-health-education-2-02",
+    "p2-physical-and-health-education-2-03"
+   ],
+   "lessons": 3
+  },
+  {
+   "action": "adapt",
+   "topic": "Long jump",
+   "from": [
+    "p3-physical-and-health-education-2-05"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Basketball",
+   "from": [
+    "p3-physical-and-health-education-2-09",
+    "p5-physical-and-health-education-2-08"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Handball",
+   "from": [
+    "p6-physical-and-health-education-2-09"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Swimming",
+   "from": [
+    "p2-physical-and-health-education-3-01",
+    "p2-physical-and-health-education-3-02"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Health intelligence",
+   "from": [
+    "p2-physical-and-health-education-3-03",
+    "p2-physical-and-health-education-3-04",
+    "p2-physical-and-health-education-3-05",
+    "p2-physical-and-health-education-3-06"
+   ],
+   "lessons": 4
+  },
+  {
+   "action": "keep",
+   "topic": "First aid",
+   "from": [
+    "p2-physical-and-health-education-3-08",
+    "p2-physical-and-health-education-3-09"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "adapt",
+   "topic": "Safety habits at school and home",
+   "from": [
+    "p1-basic-science-3-10",
+    "p2-social-studies-3-04"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Common health emergencies before hospital",
+   "from": [
+    "p3-physical-and-health-education-3-09",
+    "p3-social-studies-3-09"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "adapt",
+   "topic": "Communication response",
+   "from": [
+    "p2-social-studies-3-06",
+    "p3-social-studies-3-09"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Nutrition for a growing mind",
+   "from": [
+    "p2-basic-science-3-08"
+   ],
+   "lessons": 1
+  }
+ ],
+ "checked": true
+}

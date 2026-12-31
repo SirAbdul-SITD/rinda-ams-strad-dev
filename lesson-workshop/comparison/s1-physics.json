@@ -1,0 +1,781 @@
+{
+ "set": "s1-physics",
+ "source": "lmis.nerdcportals.com.ng/viewer/sss_1/8",
+ "official": [
+  {
+   "theme": "Matter, Space and Time",
+   "topic": "Fundamental and Derived Quantities",
+   "subtopics": [
+    "quantities",
+    "units"
+   ],
+   "status": "here",
+   "ours": [
+    "s1-physics-1-02"
+   ],
+   "why": "taught fully"
+  },
+  {
+   "theme": "Matter, Space and Time",
+   "topic": "Position, Distance and Displacement",
+   "subtopics": [
+    "frame of reference",
+    "difference"
+   ],
+   "status": "here",
+   "ours": [
+    "s1-physics-1-05"
+   ],
+   "why": "taught fully"
+  },
+  {
+   "theme": "Matter, Space and Time",
+   "topic": "Time",
+   "subtopics": [
+    "meaning",
+    "measuring"
+   ],
+   "status": "here",
+   "ours": [
+    "s1-physics-1-04"
+   ],
+   "why": "taught fully"
+  },
+  {
+   "theme": "Matter, Space and Time",
+   "topic": "Electric Charge",
+   "subtopics": [
+    "making and storing",
+    "electroscope",
+    "electrophorus",
+    "lightning spike"
+   ],
+   "status": "partly",
+   "ours": [
+    "s1-physics-3-01",
+    "s1-physics-3-02"
+   ],
+   "why": "charging, electroscope and lightning are taught // the electrophorus, one step to add to an existing lesson"
+  },
+  {
+   "theme": "Matter, Space and Time",
+   "topic": "Motion",
+   "subtopics": [
+    "kinds",
+    "contact and field forces",
+    "friction"
+   ],
+   "status": "here",
+   "ours": [
+    "s1-physics-1-06",
+    "s1-physics-1-09"
+   ],
+   "why": "taught fully"
+  },
+  {
+   "theme": "Matter, Space and Time",
+   "topic": "Speed and Velocity",
+   "subtopics": [
+    "meaning",
+    "graphs"
+   ],
+   "status": "here",
+   "ours": [
+    "s1-physics-1-06"
+   ],
+   "why": "taught fully"
+  },
+  {
+   "theme": "Matter, Space and Time",
+   "topic": "Rectilinear Acceleration",
+   "subtopics": [
+    "meaning",
+    "graphs"
+   ],
+   "status": "here",
+   "ours": [
+    "s1-physics-1-07"
+   ],
+   "why": "taught fully"
+  },
+  {
+   "theme": "Matter, Space and Time",
+   "topic": "Scalar and Vector Quantities",
+   "subtopics": [
+    "difference",
+    "examples"
+   ],
+   "status": "here",
+   "ours": [
+    "s1-physics-1-05"
+   ],
+   "why": "taught fully"
+  },
+  {
+   "theme": "Matter, Space and Time",
+   "topic": "Fluids at Rest and in Motion",
+   "subtopics": [
+    "flow",
+    "surface tension",
+    "viscosity"
+   ],
+   "status": "partly",
+   "ours": [
+    "s1-physics-3-10"
+   ],
+   "why": "surface tension and viscosity are taught // how fluids flow"
+  },
+  {
+   "theme": "Energy Quantization",
+   "topic": "Particulate Nature of Matter",
+   "subtopics": [
+    "atoms and molecules",
+    "crystals",
+    "states",
+    "photons"
+   ],
+   "status": "partly",
+   "ours": [
+    "s1-physics-2-10",
+    "s3-physics-2-09"
+   ],
+   "why": "particles and crystals are taught // a first idea of photons, now in SS 3; one step to add"
+  },
+  {
+   "theme": "Conservation Principles",
+   "topic": "Work, Energy and Power",
+   "subtopics": [
+    "work",
+    "energy",
+    "power",
+    "conservation"
+   ],
+   "status": "here",
+   "ours": [
+    "s1-physics-2-01",
+    "s1-physics-2-02",
+    "s1-physics-2-03",
+    "s1-physics-2-04"
+   ],
+   "why": "taught fully"
+  },
+  {
+   "theme": "Conservation Principles",
+   "topic": "Heat Energy",
+   "subtopics": [
+    "temperature",
+    "expansion",
+    "transfer"
+   ],
+   "status": "here",
+   "ours": [
+    "s1-physics-2-05",
+    "s1-physics-2-06",
+    "s1-physics-2-07",
+    "s1-physics-2-08"
+   ],
+   "why": "taught fully"
+  },
+  {
+   "theme": "Fields at Rest and in Motion",
+   "topic": "Description and Property of Fields",
+   "subtopics": [
+    "meaning",
+    "kinds",
+    "field lines"
+   ],
+   "status": "partly",
+   "ours": [
+    "s1-physics-1-09",
+    "s1-physics-3-02"
+   ],
+   "why": "only field forces and the electric field are taught // one lesson on the idea of a field"
+  },
+  {
+   "theme": "Fields at Rest and in Motion",
+   "topic": "Gravitational Field",
+   "subtopics": [
+    "law",
+    "field strength",
+    "g"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s3-physics-1-06"
+   ],
+   "why": "taught in our SS 3"
+  },
+  {
+   "theme": "Fields at Rest and in Motion",
+   "topic": "Electric Field",
+   "subtopics": [
+    "field lines",
+    "current",
+    "Ohm's law",
+    "circuits"
+   ],
+   "status": "here",
+   "ours": [
+    "s1-physics-3-02",
+    "s1-physics-3-03",
+    "s1-physics-3-04",
+    "s1-physics-3-05"
+   ],
+   "why": "taught fully"
+  },
+  {
+   "theme": "Fields at Rest and in Motion",
+   "topic": "Magnetic Field",
+   "subtopics": [
+    "magnets",
+    "field of a current"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s3-physics-2-03"
+   ],
+   "why": "taught in our SS 3"
+  },
+  {
+   "theme": "Fields at Rest and in Motion",
+   "topic": "Electromagnetic Field",
+   "subtopics": [
+    "force on a current",
+    "induction",
+    "Faraday",
+    "Lenz"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s3-physics-2-04",
+    "s3-physics-2-05"
+   ],
+   "why": "taught in our SS 3"
+  },
+  {
+   "theme": "Physics in Technology",
+   "topic": "Quantities and Measurements",
+   "subtopics": [
+    "length",
+    "mass",
+    "time",
+    "temperature"
+   ],
+   "status": "here",
+   "ours": [
+    "s1-physics-1-03",
+    "s1-physics-1-04",
+    "s1-physics-2-05"
+   ],
+   "why": "taught fully"
+  },
+  {
+   "theme": "Physics in Technology",
+   "topic": "Construction of Simple Measuring Instruments",
+   "subtopics": [
+    "continuity tester",
+    "simple meter"
+   ],
+   "status": "partly",
+   "ours": [
+    "s3-physics-2-01",
+    "s1-computer-hardware-and-gsm-repairs-2-07"
+   ],
+   "why": "changing a galvanometer into a meter stands in SS 3 // building a simple tester"
+  },
+  {
+   "theme": "Physics in Technology",
+   "topic": "Solar Energy",
+   "subtopics": [
+    "source",
+    "use"
+   ],
+   "status": "here",
+   "ours": [
+    "s1-physics-2-09"
+   ],
+   "why": "taught fully"
+  },
+  {
+   "theme": "Physics in Technology",
+   "topic": "Solar Harnessing Devices",
+   "subtopics": [
+    "collectors",
+    "cells",
+    "panels"
+   ],
+   "status": "here",
+   "ours": [
+    "s1-physics-2-09"
+   ],
+   "why": "taught fully"
+  },
+  {
+   "theme": "Physics in Technology",
+   "topic": "Sensors and Detectors",
+   "subtopics": [
+    "kinds",
+    "use"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s2-digital-technologies-1-08",
+    "s2-digital-technologies-1-09"
+   ],
+   "why": "taught in Digital Technologies SS 2"
+  },
+  {
+   "theme": "Physics in Technology",
+   "topic": "Software and Data Analysis",
+   "subtopics": [
+    "spreadsheet",
+    "graphs"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s1-data-processing-3-03",
+    "s1-data-processing-3-04"
+   ],
+   "why": "taught in Data Processing"
+  },
+  {
+   "theme": "Physics in Technology",
+   "topic": "Introduction to Artificial Intelligence",
+   "subtopics": [
+    "meaning",
+    "uses"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s1-digital-technologies-2-06"
+   ],
+   "why": "taught in Digital Technologies"
+  },
+  {
+   "theme": "Physics in Technology",
+   "topic": "Laboratory Safety",
+   "subtopics": [
+    "rules",
+    "first help"
+   ],
+   "status": "partly",
+   "ours": [
+    "s1-physics-1-01",
+    "s1-chemistry-1-02"
+   ],
+   "why": "rules are a part of 1-01 // equipment and what to do in an accident"
+  },
+  {
+   "theme": "Physics in Technology",
+   "topic": "Laboratory Use and Management",
+   "subtopics": [
+    "risk",
+    "order",
+    "emergencies"
+   ],
+   "status": "partly",
+   "ours": [
+    "s1-chemistry-1-02",
+    "s2-health-education-2-06"
+   ],
+   "why": "only met in Chemistry and Health Education // using and running a physics laboratory; join with laboratory safety"
+  },
+  {
+   "theme": "Physics in Technology",
+   "topic": "Care of Laboratory Tools",
+   "subtopics": [
+    "cleaning",
+    "storing",
+    "checking"
+   ],
+   "status": "partly",
+   "ours": [
+    "j1-basic-technology-3-09",
+    "j1-basic-technology-3-10",
+    "p4-agricultural-science-3-08"
+   ],
+   "why": "care of workshop and farm tools is taught in Basic Technology and Agriculture // cleaning, storing and checking physics instruments"
+  },
+  {
+   "theme": "Interdisciplinary Studies",
+   "topic": "Physics and Biogas Production",
+   "subtopics": [
+    "biogas plant",
+    "use"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s2-health-education-2-05",
+    "s1-agricultural-science-2-10"
+   ],
+   "why": "taught in Health Education; named in Agriculture"
+  },
+  {
+   "theme": "Interdisciplinary Studies",
+   "topic": "Physics and Environmental Science",
+   "subtopics": [
+    "energy and environment"
+   ],
+   "status": "partly",
+   "ours": [
+    "s1-physics-2-09",
+    "s3-physics-1-01"
+   ],
+   "why": "effects of energy sources stand in SS 3 // physics in caring for the environment"
+  },
+  {
+   "theme": "Interdisciplinary Studies",
+   "topic": "Physics and Chemistry",
+   "subtopics": [
+    "simple cell"
+   ],
+   "status": "here",
+   "ours": [
+    "s1-physics-3-03"
+   ],
+   "why": "taught fully"
+  }
+ ],
+ "extra": [
+  {
+   "id": "s1-physics-1-08",
+   "topic": "Motion: Equations of uniformly accelerated motion and free fall",
+   "new_class": "SS 2 (Equation of Uniformly Accelerated Motion)"
+  },
+  {
+   "id": "s1-physics-1-10",
+   "topic": "Density and Relative Density: Meaning, measurement and calculation",
+   "new_class": "none (density not named)"
+  },
+  {
+   "id": "s1-physics-3-06",
+   "topic": "Electrical Energy and Power: Energy, power, the kilowatt-hour, fuses and safe wiring",
+   "new_class": "none (electrical energy and house wiring not named)"
+  },
+  {
+   "id": "s1-physics-3-07",
+   "topic": "Elastic Properties of Solids: Hooke's law, elastic limit and energy in a spring",
+   "new_class": "none (electrical energy and house wiring not named)"
+  },
+  {
+   "id": "s1-physics-3-08",
+   "topic": "Pressure: Pressure of solids, liquids and the atmosphere",
+   "new_class": "none (pressure not named)"
+  },
+  {
+   "id": "s1-physics-3-09",
+   "topic": "Upthrust and Floating: Archimedes' principle, the law of flotation and the hydrometer",
+   "new_class": "SS 2 (Equilibrium of Forces II)"
+  }
+ ],
+ "fit": "add lessons",
+ "proposal": [
+  {
+   "action": "keep",
+   "topic": "Fundamental and Derived Quantities",
+   "from": [
+    "s1-physics-1-02"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Position, Distance and Displacement",
+   "from": [
+    "s1-physics-1-05"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Time",
+   "from": [
+    "s1-physics-1-04"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Electric Charge",
+   "from": [
+    "s1-physics-3-01",
+    "s1-physics-3-02"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "adapt",
+   "topic": "Electric Charge (what is lacking: the electrophorus, one step to add to an existing lesson)",
+   "from": [
+    "s1-physics-3-01",
+    "s1-physics-3-02"
+   ],
+   "lessons": 0
+  },
+  {
+   "action": "keep",
+   "topic": "Motion",
+   "from": [
+    "s1-physics-1-06",
+    "s1-physics-1-09"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Speed and Velocity",
+   "from": [
+    "s1-physics-1-06"
+   ],
+   "lessons": 0
+  },
+  {
+   "action": "keep",
+   "topic": "Rectilinear Acceleration",
+   "from": [
+    "s1-physics-1-07"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Scalar and Vector Quantities",
+   "from": [
+    "s1-physics-1-05"
+   ],
+   "lessons": 0
+  },
+  {
+   "action": "keep",
+   "topic": "Fluids at Rest and in Motion",
+   "from": [
+    "s1-physics-3-10"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "write",
+   "topic": "Fluids at Rest and in Motion (what is lacking: how fluids flow)",
+   "from": [],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Particulate Nature of Matter",
+   "from": [
+    "s1-physics-2-10"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Particulate Nature of Matter (what is lacking: a first idea of photons, now in SS 3; one step to add)",
+   "from": [
+    "s3-physics-2-09"
+   ],
+   "lessons": 0
+  },
+  {
+   "action": "keep",
+   "topic": "Work, Energy and Power",
+   "from": [
+    "s1-physics-2-01",
+    "s1-physics-2-02",
+    "s1-physics-2-03",
+    "s1-physics-2-04"
+   ],
+   "lessons": 4
+  },
+  {
+   "action": "keep",
+   "topic": "Heat Energy",
+   "from": [
+    "s1-physics-2-05",
+    "s1-physics-2-06",
+    "s1-physics-2-07",
+    "s1-physics-2-08"
+   ],
+   "lessons": 4
+  },
+  {
+   "action": "keep",
+   "topic": "Description and Property of Fields",
+   "from": [
+    "s1-physics-1-09",
+    "s1-physics-3-02"
+   ],
+   "lessons": 0
+  },
+  {
+   "action": "write",
+   "topic": "Description and Property of Fields (what is lacking: one lesson on the idea of a field)",
+   "from": [],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Gravitational Field",
+   "from": [
+    "s3-physics-1-06"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Electric Field",
+   "from": [
+    "s1-physics-3-02",
+    "s1-physics-3-03",
+    "s1-physics-3-04",
+    "s1-physics-3-05"
+   ],
+   "lessons": 3
+  },
+  {
+   "action": "adapt",
+   "topic": "Magnetic Field",
+   "from": [
+    "s3-physics-2-03"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Electromagnetic Field",
+   "from": [
+    "s3-physics-2-04",
+    "s3-physics-2-05"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Quantities and Measurements",
+   "from": [
+    "s1-physics-1-03",
+    "s1-physics-1-04",
+    "s1-physics-2-05"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Construction of Simple Measuring Instruments (what is lacking: building a simple tester)",
+   "from": [
+    "s3-physics-2-01",
+    "s1-computer-hardware-and-gsm-repairs-2-07"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Solar Energy",
+   "from": [
+    "s1-physics-2-09"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Solar Harnessing Devices",
+   "from": [
+    "s1-physics-2-09"
+   ],
+   "lessons": 0
+  },
+  {
+   "action": "adapt",
+   "topic": "Sensors and Detectors",
+   "from": [
+    "s2-digital-technologies-1-08",
+    "s2-digital-technologies-1-09"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Software and Data Analysis",
+   "from": [
+    "s1-data-processing-3-03",
+    "s1-data-processing-3-04"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Introduction to Artificial Intelligence",
+   "from": [
+    "s1-digital-technologies-2-06"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Laboratory Safety",
+   "from": [
+    "s1-physics-1-01"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Laboratory Safety (what is lacking: equipment and what to do in an accident)",
+   "from": [
+    "s1-chemistry-1-02"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Laboratory Use and Management (what is lacking: using and running a physics laboratory; join with laboratory safety)",
+   "from": [
+    "s1-chemistry-1-02",
+    "s2-health-education-2-06"
+   ],
+   "lessons": 0
+  },
+  {
+   "action": "adapt",
+   "topic": "Care of Laboratory Tools",
+   "from": [
+    "j1-basic-technology-3-09",
+    "j1-basic-technology-3-10"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Physics and Biogas Production",
+   "from": [
+    "s2-health-education-2-05",
+    "s1-agricultural-science-2-10"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Physics and Environmental Science",
+   "from": [
+    "s1-physics-2-09"
+   ],
+   "lessons": 0
+  },
+  {
+   "action": "adapt",
+   "topic": "Physics and Environmental Science (what is lacking: physics in caring for the environment)",
+   "from": [
+    "s3-physics-1-01"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Physics and Chemistry",
+   "from": [
+    "s1-physics-3-03"
+   ],
+   "lessons": 0
+  }
+ ],
+ "checked": true
+}

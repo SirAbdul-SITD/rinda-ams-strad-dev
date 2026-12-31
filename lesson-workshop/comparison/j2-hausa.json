@@ -1,0 +1,466 @@
+{
+ "set": "j2-hausa",
+ "source": "https://lmis.nerdcportals.com.ng/viewer/jss_2/3",
+ "official": [
+  {
+   "theme": "Al'ada",
+   "topic": "Labartawa",
+   "subtopics": [],
+   "status": "elsewhere",
+   "ours": [
+    "j1-hausa-2-01",
+    "j1-hausa-3-07"
+   ],
+   "why": "Telling an event in order and the festivals are taught in our JSS 1 set."
+  },
+  {
+   "theme": "Al'ada",
+   "topic": "Gaisuwa",
+   "subtopics": [],
+   "status": "elsewhere",
+   "ours": [
+    "j1-hausa-1-07"
+   ],
+   "why": "Taught in our JSS 1 set."
+  },
+  {
+   "theme": "Al'ada",
+   "topic": "Bikin Aure da Bikin Suna",
+   "subtopics": [],
+   "status": "elsewhere",
+   "ours": [
+    "j1-hausa-3-08"
+   ],
+   "why": "Taught in our JSS 1 set."
+  },
+  {
+   "theme": "Harshe",
+   "topic": "Azuzuwan Kalmomi",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "j2-hausa-1-05",
+    "j2-hausa-1-06",
+    "j2-hausa-1-07"
+   ],
+   "why": "Three lessons."
+  },
+  {
+   "theme": "Harshe",
+   "topic": "Ayyukan Kalmomi a cikin Jumla",
+   "subtopics": [],
+   "status": "partly",
+   "ours": [
+    "j2-hausa-1-07",
+    "j1-hausa-1-04"
+   ],
+   "why": "Classes are taught; the work of each word in the sentence is only touched."
+  },
+  {
+   "theme": "Harshe",
+   "topic": "Kalmomin Korewa",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "j2-hausa-2-04"
+   ],
+   "why": "Taught fully."
+  },
+  {
+   "theme": "Harshe",
+   "topic": "Gina Jumlolin Korewa",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "j2-hausa-2-04"
+   ],
+   "why": "Taught in the same lesson."
+  },
+  {
+   "theme": "Harshe",
+   "topic": "Shuɗaɗɗen Lokaci",
+   "subtopics": [],
+   "status": "elsewhere",
+   "ours": [
+    "j1-hausa-1-05"
+   ],
+   "why": "One lesson for all three times in our JSS 1 set."
+  },
+  {
+   "theme": "Harshe",
+   "topic": "Lokaci Mai Ci",
+   "subtopics": [],
+   "status": "elsewhere",
+   "ours": [
+    "j1-hausa-1-05"
+   ],
+   "why": "As above."
+  },
+  {
+   "theme": "Harshe",
+   "topic": "Lokaci Mai Zuwa",
+   "subtopics": [],
+   "status": "elsewhere",
+   "ours": [
+    "j1-hausa-1-05"
+   ],
+   "why": "As above."
+  },
+  {
+   "theme": "Harshe",
+   "topic": "Kalmomi Masu Sarƙaƙiya",
+   "subtopics": [],
+   "status": "partly",
+   "ours": [
+    "j2-hausa-2-08",
+    "j3-hausa-1-06"
+   ],
+   "why": "New words are explained inside reading lessons and JSS 3 shows how to find a meaning from the sentence; there is no lesson of its own."
+  },
+  {
+   "theme": "Harshe",
+   "topic": "Kinin Kalmomi",
+   "subtopics": [],
+   "status": "elsewhere",
+   "ours": [
+    "p6-hausa-1-01"
+   ],
+   "why": "Taught in Primary 6."
+  },
+  {
+   "theme": "Harshe",
+   "topic": "Kishiyoyin Kalmomi",
+   "subtopics": [],
+   "status": "elsewhere",
+   "ours": [
+    "p6-hausa-2-03"
+   ],
+   "why": "Taught in Primary 6."
+  },
+  {
+   "theme": "Harshe",
+   "topic": "Kalmomin Aro",
+   "subtopics": [],
+   "status": "missing",
+   "ours": [],
+   "why": "No Hausa note teaches loan words."
+  },
+  {
+   "theme": "Fassara",
+   "topic": "Fassara",
+   "subtopics": [],
+   "status": "elsewhere",
+   "ours": [
+    "j3-hausa-2-01"
+   ],
+   "why": "Taught in JSS 3."
+  },
+  {
+   "theme": "Fassara",
+   "topic": "Fassarar Kalmomi",
+   "subtopics": [],
+   "status": "elsewhere",
+   "ours": [
+    "j3-hausa-2-02",
+    "j3-hausa-2-03"
+   ],
+   "why": "Taught in JSS 3."
+  },
+  {
+   "theme": "Intanet",
+   "topic": "Hausa da Intanet",
+   "subtopics": [],
+   "status": "partly",
+   "ours": [
+    "p6-hausa-3-01",
+    "p6-hausa-2-01"
+   ],
+   "why": "Only safety and means of communication in Primary 6."
+  },
+  {
+   "theme": "Intanet",
+   "topic": "Fassara ta Intanet",
+   "subtopics": [],
+   "status": "missing",
+   "ours": [],
+   "why": "No note teaches translating with an internet tool."
+  },
+  {
+   "theme": "Intanet",
+   "topic": "Kayan Koyo na Intanet",
+   "subtopics": [],
+   "status": "missing",
+   "ours": [],
+   "why": "Not taught in any Hausa note."
+  },
+  {
+   "theme": "Intanet",
+   "topic": "Bincike da Aika Saƙo ta Intanet",
+   "subtopics": [],
+   "status": "partly",
+   "ours": [
+    "j2-computer-studies-3-09",
+    "j2-computer-studies-3-10",
+    "p6-hausa-3-01"
+   ],
+   "why": "Searching and e-mail are taught in English in Computer Studies; no Hausa note teaches them in Hausa."
+  }
+ ],
+ "extra": [
+  {
+   "id": "j2-hausa-1-01",
+   "topic": "Ci Gaba da Furuci: Gaɓar Kalma: Speech sounds continued: the syllable",
+   "new_class": "none"
+  },
+  {
+   "id": "j2-hausa-1-02",
+   "topic": "Ci Gaba da Furuci: Baƙaƙe Masu Ziza da Marasa Ziza: Voiced and voiceless consonants",
+   "new_class": "none"
+  },
+  {
+   "id": "j2-hausa-1-03",
+   "topic": "Ci Gaba da Furuci: Yadda Ake Furta Baƙaƙe: How the air leaves the mouth: stops, fricatives and nasals",
+   "new_class": "none"
+  },
+  {
+   "id": "j2-hausa-1-04",
+   "topic": "Ci Gaba da Furuci: Karin Sauti: Tone in Hausa",
+   "new_class": "none"
+  },
+  {
+   "id": "j2-hausa-1-08",
+   "topic": "Adabin Baka: Ma'ana da Rukunoni: Oral literature: meaning and branches",
+   "new_class": "none"
+  },
+  {
+   "id": "j2-hausa-1-09",
+   "topic": "Adabin Baka: Tatsuniya: The folk tale: Gizo and the talking calabash",
+   "new_class": "none"
+  },
+  {
+   "id": "j2-hausa-1-10",
+   "topic": "Adabin Baka: Kacici-Kacici, Almara da Gagara-Gwari: Riddles, puzzle stories and tongue twisters",
+   "new_class": "none"
+  },
+  {
+   "id": "j2-hausa-2-01",
+   "topic": "Ginin Kalma: Tushe da Ɗafi: Word building: root and affixes",
+   "new_class": "none"
+  },
+  {
+   "id": "j2-hausa-2-02",
+   "topic": "Ginin Kalma: Jam'i: Word building: how Hausa forms the plural",
+   "new_class": "JSS 1 (number)"
+  },
+  {
+   "id": "j2-hausa-2-03",
+   "topic": "Ginin Kalma: Haɗaɗɗun Kalmomi da Ninki: Word building: compound words and doubling",
+   "new_class": "none"
+  },
+  {
+   "id": "j2-hausa-2-05",
+   "topic": "Nau'o'in Jimloli: Jimlar Tambaya: Kinds of sentences: the question",
+   "new_class": "none"
+  },
+  {
+   "id": "j2-hausa-2-06",
+   "topic": "Nau'o'in Jimloli: Umarni, Fata da Motsin Rai: Kinds of sentences: commands, wishes and exclamations",
+   "new_class": "none"
+  },
+  {
+   "id": "j2-hausa-2-07",
+   "topic": "Rubutaccen Adabi: Ma'ana da Rukunoni: Written literature: meaning and branches",
+   "new_class": "none"
+  },
+  {
+   "id": "j2-hausa-2-08",
+   "topic": "Rubutaccen Zube: Rijiyar Gamji: Written prose: a short story to read and study",
+   "new_class": "none"
+  },
+  {
+   "id": "j2-hausa-2-09",
+   "topic": "Adabin Baka: Waƙoƙin Baka da Kayan Kiɗa: Oral songs and musical instruments",
+   "new_class": "JSS 1 (oral songs)"
+  },
+  {
+   "id": "j2-hausa-2-10",
+   "topic": "Ibada: Ma'ana da Muhimmanci: Worship: meaning and place in daily life",
+   "new_class": "none"
+  },
+  {
+   "id": "j2-hausa-3-01",
+   "topic": "Ibada: Azumi, Idi da Girmama Juna: Worship: fasting, feast days and respect for one another",
+   "new_class": "none"
+  },
+  {
+   "id": "j2-hausa-3-02",
+   "topic": "Shugabanci: A Gida da Sarautar Gargajiya: Leadership: in the home and in the traditional system",
+   "new_class": "none"
+  },
+  {
+   "id": "j2-hausa-3-03",
+   "topic": "Shugabanci: Shugabancin Zamani: Leadership: modern government",
+   "new_class": "none"
+  },
+  {
+   "id": "j2-hausa-3-04",
+   "topic": "Shugaba Nagari: Zaɓen Shugaban Aji: The good leader: we elect a class captain",
+   "new_class": "none"
+  },
+  {
+   "id": "j2-hausa-3-05",
+   "topic": "Hanyoyin Samar da Arziki: Noma da Kiwo: Ways to wealth: farming and keeping animals",
+   "new_class": "none"
+  },
+  {
+   "id": "j2-hausa-3-06",
+   "topic": "Hanyoyin Samar da Arziki: Ciniki: Ways to wealth: trade, capital, profit and loss",
+   "new_class": "none"
+  },
+  {
+   "id": "j2-hausa-3-07",
+   "topic": "Hanyoyin Samar da Arziki: Aikin Hannu, Aikin Albashi da Shirin Sana'a: Ways to wealth: skills, salaries and a plan for a small business",
+   "new_class": "none"
+  },
+  {
+   "id": "j2-hausa-3-08",
+   "topic": "Rubutacciyar Waƙa: Manomi: Written poetry: The farmer",
+   "new_class": "none"
+  },
+  {
+   "id": "j2-hausa-3-09",
+   "topic": "Rubutaccen Wasan Kwaikwayo: Famfon Unguwarmu: Written drama: The tap of our ward",
+   "new_class": "none"
+  },
+  {
+   "id": "j2-hausa-3-10",
+   "topic": "Kirari, da Kwatanta Adabin Baka da Rubutaccen Adabi: Praise names, and oral and written literature compared",
+   "new_class": "none"
+  }
+ ],
+ "fit": "rebuild the year",
+ "proposal": [
+  {
+   "action": "adapt",
+   "topic": "Labartawa",
+   "from": [
+    "j1-hausa-2-01",
+    "j1-hausa-3-07"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Gaisuwa",
+   "from": [
+    "j1-hausa-1-07"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Bikin Aure da Bikin Suna",
+   "from": [
+    "j1-hausa-3-08"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Azuzuwan Kalmomi",
+   "from": [
+    "j2-hausa-1-05",
+    "j2-hausa-1-06",
+    "j2-hausa-1-07"
+   ],
+   "lessons": 3
+  },
+  {
+   "action": "write",
+   "topic": "Ayyukan Kalmomi a cikin Jumla",
+   "from": [
+    "j2-hausa-1-07",
+    "j1-hausa-1-04"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Kalmomin Korewa",
+   "from": [
+    "j2-hausa-2-04"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "The three times: past, present, future",
+   "from": [
+    "j1-hausa-1-05"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "write",
+   "topic": "Kalmomi Masu Sarƙaƙiya",
+   "from": [
+    "j2-hausa-2-08",
+    "j3-hausa-1-06"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Words with the same and with the opposite meaning",
+   "from": [
+    "p6-hausa-1-01"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "write",
+   "topic": "Kalmomin Aro",
+   "from": [],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Fassara",
+   "from": [
+    "j3-hausa-2-01"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Fassarar Kalmomi",
+   "from": [
+    "j3-hausa-2-02",
+    "j3-hausa-2-03"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "write",
+   "topic": "Hausa da Intanet",
+   "from": [
+    "p6-hausa-3-01",
+    "p6-hausa-2-01"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "write",
+   "topic": "Fassara ta Intanet",
+   "from": [],
+   "lessons": 1
+  },
+  {
+   "action": "write",
+   "topic": "Learning materials, search and messages on the internet",
+   "from": [],
+   "lessons": 1
+  }
+ ],
+ "checked": true
+}

@@ -1,0 +1,582 @@
+{
+ "set": "s2-geography",
+ "source": "lmis.nerdcportals.com.ng/viewer/sss_2/13",
+ "official": [
+  {
+   "theme": "Fieldwork and Spatial Data Analysis",
+   "topic": "Physical and Cultural Features",
+   "subtopics": [
+    "contour maps",
+    "settlements and roads on maps"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s1-geography-2-04",
+    "s1-geography-2-05"
+   ],
+   "why": "taught in our SS 1"
+  },
+  {
+   "theme": "Fieldwork and Spatial Data Analysis",
+   "topic": "Representation of Relief Forms",
+   "subtopics": [
+    "contours",
+    "shading",
+    "tints",
+    "spot heights"
+   ],
+   "status": "here",
+   "ours": [
+    "s2-geography-2-02"
+   ],
+   "why": "taught fully"
+  },
+  {
+   "theme": "Fieldwork and Spatial Data Analysis",
+   "topic": "Map Reduction and Enlargement",
+   "subtopics": [
+    "scale",
+    "squares"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s1-geography-2-03"
+   ],
+   "why": "taught in our SS 1"
+  },
+  {
+   "theme": "Nigeria: Resources and Sustainable Development",
+   "topic": "Relief and Drainage of Nigeria",
+   "subtopics": [
+    "highlands",
+    "plains",
+    "rivers"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s1-geography-3-03"
+   ],
+   "why": "taught in our SS 1"
+  },
+  {
+   "theme": "Nigeria: Resources and Sustainable Development",
+   "topic": "Climate and Vegetation of Nigeria",
+   "subtopics": [
+    "air masses",
+    "belts",
+    "soils"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s1-geography-3-04"
+   ],
+   "why": "taught in our SS 1"
+  },
+  {
+   "theme": "Nigeria: Resources and Sustainable Development",
+   "topic": "Crude Oil and Natural Gas",
+   "subtopics": [
+    "places",
+    "production",
+    "value",
+    "harm"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s2-geography-2-05",
+    "s1-geography-3-06",
+    "s3-economics-2-02",
+    "s1-economics-3-07",
+    "s3-chemistry-1-01"
+   ],
+   "why": "places, value and harm are taught in Economics SS 1 and SS 3, formation and refining in Chemistry SS 3"
+  },
+  {
+   "theme": "Nigeria: Resources and Sustainable Development",
+   "topic": "Agricultural Resources of Nigeria",
+   "subtopics": [
+    "crops",
+    "animals",
+    "regions"
+   ],
+   "status": "here",
+   "ours": [
+    "s2-geography-3-04",
+    "s2-geography-3-05"
+   ],
+   "why": "taught fully"
+  },
+  {
+   "theme": "Nigeria: Resources and Sustainable Development",
+   "topic": "Solid Minerals",
+   "subtopics": [
+    "tin",
+    "coal",
+    "gold",
+    "limestone",
+    "iron ore"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s1-geography-3-06",
+    "s1-economics-3-07",
+    "j3-basic-science-2-02"
+   ],
+   "why": "minerals, their states, value and the problems of mining are taught in Economics SS 1 and in JSS 3 Basic Science"
+  },
+  {
+   "theme": "Nigeria: Resources and Sustainable Development",
+   "topic": "Forest Resources",
+   "subtopics": [
+    "forests",
+    "products",
+    "care"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s2-geography-2-04",
+    "s2-geography-2-07",
+    "s1-geography-3-06",
+    "j2-agricultural-science-3-09",
+    "j2-agricultural-science-3-10"
+   ],
+   "why": "forests of Nigeria, their products and careful use are taught in JSS 2 Agriculture"
+  },
+  {
+   "theme": "Nigeria: Resources and Sustainable Development",
+   "topic": "Water Resources",
+   "subtopics": [
+    "rivers",
+    "lakes",
+    "use"
+   ],
+   "status": "partly",
+   "ours": [
+    "s2-geography-2-04",
+    "s2-geography-3-05",
+    "s1-geography-3-03"
+   ],
+   "why": "only touched // rivers, lakes and dams as a resource"
+  },
+  {
+   "theme": "Earth Systems and Environmental Responsibility",
+   "topic": "Components of the Earth",
+   "subtopics": [
+    "land",
+    "water",
+    "air",
+    "life"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s1-geography-1-01"
+   ],
+   "why": "the four spheres are taught in our SS 1"
+  },
+  {
+   "theme": "Earth Systems and Environmental Responsibility",
+   "topic": "Rocks",
+   "subtopics": [
+    "kinds",
+    "use"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s1-geography-1-10"
+   ],
+   "why": "taught in our SS 1"
+  },
+  {
+   "theme": "Earth Systems and Environmental Responsibility",
+   "topic": "Mountains",
+   "subtopics": [
+    "kinds",
+    "importance"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s1-geography-2-06"
+   ],
+   "why": "taught in our SS 1"
+  },
+  {
+   "theme": "Earth Systems and Environmental Responsibility",
+   "topic": "Lowlands",
+   "subtopics": [
+    "plains",
+    "valleys",
+    "importance"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s1-geography-2-07"
+   ],
+   "why": "taught in our SS 1"
+  },
+  {
+   "theme": "Earth Systems and Environmental Responsibility",
+   "topic": "River Action",
+   "subtopics": [
+    "erosion",
+    "transport",
+    "deposits"
+   ],
+   "status": "here",
+   "ours": [
+    "s2-geography-1-01",
+    "s2-geography-1-02",
+    "s2-geography-1-03"
+   ],
+   "why": "taught fully"
+  },
+  {
+   "theme": "Earth Systems and Environmental Responsibility",
+   "topic": "Wind Activities",
+   "subtopics": [
+    "erosion",
+    "dunes",
+    "deserts"
+   ],
+   "status": "here",
+   "ours": [
+    "s2-geography-1-04"
+   ],
+   "why": "taught fully"
+  },
+  {
+   "theme": "Earth Systems and Environmental Responsibility",
+   "topic": "Wave Action",
+   "subtopics": [
+    "cliffs",
+    "beaches",
+    "spits"
+   ],
+   "status": "here",
+   "ours": [
+    "s2-geography-1-06"
+   ],
+   "why": "taught fully"
+  },
+  {
+   "theme": "Map Skills and Geospatial Technologies",
+   "topic": "Components of GIS",
+   "subtopics": [
+    "equipment",
+    "programs",
+    "data",
+    "people",
+    "method"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s1-geography-3-10"
+   ],
+   "why": "taught in our SS 1"
+  },
+  {
+   "theme": "Map Skills and Geospatial Technologies",
+   "topic": "Remote Sensing",
+   "subtopics": [
+    "meaning",
+    "sensors",
+    "use"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s3-geography-2-10",
+    "s3-geography-3-01"
+   ],
+   "why": "taught in our SS 3"
+  }
+ ],
+ "extra": [
+  {
+   "id": "s2-geography-1-05",
+   "topic": "Landforms: External Processes: Underground water and limestone landforms",
+   "new_class": "none"
+  },
+  {
+   "id": "s2-geography-1-07",
+   "topic": "Climate: The atmosphere, pressure belts and planetary winds",
+   "new_class": "none"
+  },
+  {
+   "id": "s2-geography-1-08",
+   "topic": "Climate: Air masses, types of rainfall and local winds",
+   "new_class": "none"
+  },
+  {
+   "id": "s2-geography-1-09",
+   "topic": "Climate: Classifying climates: the system of Köppen",
+   "new_class": "none (climate types; SS 1 only in outline)"
+  },
+  {
+   "id": "s2-geography-1-10",
+   "topic": "Climate: The main climates of Africa compared",
+   "new_class": "none (climate types; SS 1 only in outline)"
+  },
+  {
+   "id": "s2-geography-2-01",
+   "topic": "Map Reading: Direction and bearing on maps",
+   "new_class": "SS 1 (Basic Concepts in Map Reading)"
+  },
+  {
+   "id": "s2-geography-2-03",
+   "topic": "Map Reading: Cross-sections, gradient, vertical exaggeration and intervisibility",
+   "new_class": "none"
+  },
+  {
+   "id": "s2-geography-2-06",
+   "topic": "Environment: Environmental problems: erosion, desertification, flood and pollution",
+   "new_class": "none"
+  },
+  {
+   "id": "s2-geography-2-08",
+   "topic": "Statistical Maps: Showing figures on maps: dots, circles, isolines and flow lines",
+   "new_class": "none"
+  },
+  {
+   "id": "s2-geography-2-09",
+   "topic": "Population: World population: distribution, growth and measures",
+   "new_class": "none"
+  },
+  {
+   "id": "s2-geography-2-10",
+   "topic": "Population: Population structure, demographic transition and migration",
+   "new_class": "none"
+  },
+  {
+   "id": "s2-geography-3-01",
+   "topic": "Settlements: Rural settlements: site, pattern and functions",
+   "new_class": "SS 1 (Population and Settlement)"
+  },
+  {
+   "id": "s2-geography-3-02",
+   "topic": "Settlements: Urban settlements: growth, functions and land use",
+   "new_class": "SS 1 (Population and Settlement)"
+  },
+  {
+   "id": "s2-geography-3-03",
+   "topic": "Settlements: Settlement interactions: central places and the gravity model",
+   "new_class": "none"
+  },
+  {
+   "id": "s2-geography-3-06",
+   "topic": "Economic Geography of Nigeria: Transport and communication in Nigeria",
+   "new_class": "none"
+  },
+  {
+   "id": "s2-geography-3-07",
+   "topic": "Economic Geography of Nigeria: Manufacturing industries in Nigeria",
+   "new_class": "none"
+  },
+  {
+   "id": "s2-geography-3-08",
+   "topic": "Economic Geography of Nigeria: Commercial activities in Nigeria",
+   "new_class": "none"
+  },
+  {
+   "id": "s2-geography-3-09",
+   "topic": "Geography and Politics: Geo-political issues: boundaries, landlocked states and the sea",
+   "new_class": "none"
+  },
+  {
+   "id": "s2-geography-3-10",
+   "topic": "Geographic Information System (GIS): GIS data: sources, types, tables and quality",
+   "new_class": "none (data for GIS; useful with Components of GIS)"
+  }
+ ],
+ "fit": "rebuild the year",
+ "proposal": [
+  {
+   "action": "adapt",
+   "topic": "Physical and Cultural Features",
+   "from": [
+    "s1-geography-2-04",
+    "s1-geography-2-05"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Representation of Relief Forms",
+   "from": [
+    "s2-geography-2-02"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Map Reduction and Enlargement",
+   "from": [
+    "s1-geography-2-03"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Relief and Drainage of Nigeria",
+   "from": [
+    "s1-geography-3-03"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Climate and Vegetation of Nigeria",
+   "from": [
+    "s1-geography-3-04"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Crude Oil and Natural Gas",
+   "from": [
+    "s2-geography-2-05"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Crude Oil and Natural Gas (what is lacking: how oil and gas are won, used and what harm follows)",
+   "from": [
+    "s3-economics-2-02",
+    "s1-economics-3-07",
+    "s1-geography-3-06"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Agricultural Resources of Nigeria",
+   "from": [
+    "s2-geography-3-04",
+    "s2-geography-3-05"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "adapt",
+   "topic": "Solid Minerals (what is lacking: mining, use and value of each mineral)",
+   "from": [
+    "s1-economics-3-07",
+    "j3-basic-science-2-02",
+    "s1-geography-3-06"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Forest Resources",
+   "from": [
+    "s2-geography-2-04",
+    "s2-geography-2-07"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "adapt",
+   "topic": "Forest Resources (what is lacking: forests and their products in Nigeria)",
+   "from": [
+    "j2-agricultural-science-3-09",
+    "j2-agricultural-science-3-10",
+    "s1-geography-3-06"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Water Resources",
+   "from": [
+    "s2-geography-2-04",
+    "s2-geography-3-05"
+   ],
+   "lessons": 0
+  },
+  {
+   "action": "adapt",
+   "topic": "Water Resources (what is lacking: rivers, lakes and dams as a resource)",
+   "from": [
+    "s1-geography-3-03"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Components of the Earth",
+   "from": [
+    "s1-geography-1-01"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Rocks",
+   "from": [
+    "s1-geography-1-10"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Mountains",
+   "from": [
+    "s1-geography-2-06"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Lowlands",
+   "from": [
+    "s1-geography-2-07"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "River Action",
+   "from": [
+    "s2-geography-1-01",
+    "s2-geography-1-02",
+    "s2-geography-1-03"
+   ],
+   "lessons": 3
+  },
+  {
+   "action": "keep",
+   "topic": "Wind Activities",
+   "from": [
+    "s2-geography-1-04"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Wave Action",
+   "from": [
+    "s2-geography-1-06"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Components of GIS",
+   "from": [
+    "s1-geography-3-10"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Remote Sensing",
+   "from": [
+    "s3-geography-2-10",
+    "s3-geography-3-01"
+   ],
+   "lessons": 1
+  }
+ ],
+ "checked": true
+}

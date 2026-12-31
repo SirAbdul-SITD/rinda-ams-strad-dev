@@ -1,0 +1,589 @@
+{
+ "set": "p1-english",
+ "source": "https://lmis.nerdcportals.com.ng/viewer/pry_1/1",
+ "official": [
+  {
+   "theme": "Pre-Reading Skills",
+   "topic": "Phonemic awareness (identifying sounds)",
+   "subtopics": [
+    "letter sounds",
+    "segmenting",
+    "blending",
+    "word families"
+   ],
+   "status": "here",
+   "ours": [
+    "p1-english-1-05",
+    "p1-english-1-06",
+    "p1-english-1-08",
+    "p1-english-1-10",
+    "p1-english-2-01",
+    "p1-english-2-03",
+    "p1-english-2-07",
+    "p1-english-2-09"
+   ],
+   "why": "Sounds are taught letter by letter, then taken apart and blended."
+  },
+  {
+   "theme": "Pre-Reading Skills",
+   "topic": "Phonemic awareness (songs and rhymes)",
+   "subtopics": [
+    "rhyming words",
+    "word families",
+    "songs on safety, teamwork, work and leadership"
+   ],
+   "status": "here",
+   "ours": [
+    "p1-english-1-09"
+   ],
+   "why": "Rhyming words are taught fully; the songs do not yet carry the themes safety, teamwork and leadership."
+  },
+  {
+   "theme": "Pre-Reading Skills",
+   "topic": "Phonological awareness",
+   "subtopics": [
+    "first, middle and last sounds",
+    "blending",
+    "syllables"
+   ],
+   "status": "here",
+   "ours": [
+    "p1-english-1-04",
+    "p1-english-1-06",
+    "p1-english-2-03"
+   ],
+   "why": "Clapping of parts, first sounds and taking words apart."
+  },
+  {
+   "theme": "Pre-Reading Skills",
+   "topic": "Sounds of animals and things",
+   "subtopics": [
+    "animals",
+    "bell, clock, door, phone, rain"
+   ],
+   "status": "partly",
+   "ours": [
+    "p1-english-1-04",
+    "p1-english-1-07"
+   ],
+   "why": "Some sounds of things are guessed and animal sounds are made in passing; there is no lesson with their names."
+  },
+  {
+   "theme": "Pre-Reading Skills",
+   "topic": "Sound clusters",
+   "subtopics": [
+    "initial clusters",
+    "final clusters",
+    "digraphs"
+   ],
+   "status": "partly",
+   "ours": [
+    "p1-english-3-08"
+   ],
+   "why": "sh, ch, th and ng are taught; clusters such as fl, dr, st, nd come only in Primary 2."
+  },
+  {
+   "theme": "Pre-Reading Skills",
+   "topic": "Syllable and word structure",
+   "subtopics": [
+    "counting syllables",
+    "breaking words",
+    "compound words"
+   ],
+   "status": "partly",
+   "ours": [
+    "p1-english-1-04"
+   ],
+   "why": "Syllables are clapped; compound words come only in Primary 2."
+  },
+  {
+   "theme": "Pre-Reading Skills",
+   "topic": "Concept of print (1)",
+   "subtopics": [
+    "text and picture",
+    "parts of a book",
+    "direction",
+    "e-book",
+    "big and small letters"
+   ],
+   "status": "here",
+   "ours": [
+    "p1-english-1-02",
+    "p1-english-3-01",
+    "p1-english-3-03"
+   ],
+   "why": "Book, direction and big letters are there; the e-book is not named."
+  },
+  {
+   "theme": "Pre-Reading Skills",
+   "topic": "Concept of print (2)",
+   "subtopics": [
+    "title",
+    "author",
+    "illustrator",
+    "care of books"
+   ],
+   "status": "here",
+   "ours": [
+    "p1-english-1-02",
+    "p1-english-3-10"
+   ],
+   "why": "Handling a book, title and writer when pupils make their own book."
+  },
+  {
+   "theme": "Reading",
+   "topic": "Guided reading",
+   "subtopics": [
+    "sight words",
+    "short texts"
+   ],
+   "status": "here",
+   "ours": [
+    "p1-english-3-06",
+    "p1-english-3-07"
+   ],
+   "why": "A guided text and a lesson on sight words."
+  },
+  {
+   "theme": "Reading",
+   "topic": "Comprehension",
+   "subtopics": [
+    "listening and reading",
+    "answering questions"
+   ],
+   "status": "here",
+   "ours": [
+    "p1-english-2-06",
+    "p1-english-3-09"
+   ],
+   "why": "Two stories with who, where and what questions."
+  },
+  {
+   "theme": "Reading",
+   "topic": "Identification of common objects",
+   "subtopics": [
+    "objects",
+    "colours",
+    "sizes",
+    "shapes"
+   ],
+   "status": "partly",
+   "ours": [
+    "p1-english-1-07"
+   ],
+   "why": "Objects and colours are taught; sizes and shapes are not in the English year."
+  },
+  {
+   "theme": "Reading",
+   "topic": "Common signs and symbols",
+   "subtopics": [
+    "traffic and safety signs",
+    "Mr, Mrs, Dr",
+    "signs such as naira, percent, and",
+    "emojis"
+   ],
+   "status": "partly",
+   "ours": [
+    "p2-basic-science-1-10",
+    "p3-social-studies-3-08"
+   ],
+   "why": "Only traffic light and crossing signs are taught, in Primary 2 and 3; Mr, Mrs, Dr, per cent, & and emojis are in no note."
+  },
+  {
+   "theme": "Listening and Speaking",
+   "topic": "Songs and rhymes",
+   "subtopics": [
+    "rhymes with actions"
+   ],
+   "status": "here",
+   "ours": [
+    "p1-english-1-09"
+   ],
+   "why": "Rhymes are said and acted."
+  },
+  {
+   "theme": "Listening and Speaking",
+   "topic": "Simple commands",
+   "subtopics": [
+    "hearing and doing"
+   ],
+   "status": "here",
+   "ours": [
+    "p1-english-1-01"
+   ],
+   "why": "Stand up, sit down and other class words."
+  },
+  {
+   "theme": "Listening and Speaking",
+   "topic": "Making polite requests",
+   "subtopics": [
+    "please",
+    "thank you"
+   ],
+   "status": "here",
+   "ours": [
+    "p1-english-2-10"
+   ],
+   "why": "A whole lesson on kind words."
+  },
+  {
+   "theme": "Listening and Speaking",
+   "topic": "Introduction of self and others",
+   "subtopics": [
+    "myself",
+    "others"
+   ],
+   "status": "partly",
+   "ours": [
+    "p1-english-1-01"
+   ],
+   "why": "Own name only; introducing another person is in Primary 2."
+  },
+  {
+   "theme": "Listening and Speaking",
+   "topic": "Common greetings",
+   "subtopics": [
+    "times of the day"
+   ],
+   "status": "here",
+   "ours": [
+    "p1-english-1-01"
+   ],
+   "why": "Taught in the first lesson."
+  },
+  {
+   "theme": "Listening and Speaking",
+   "topic": "Retelling stories",
+   "subtopics": [
+    "order of events"
+   ],
+   "status": "here",
+   "ours": [
+    "p1-english-2-06",
+    "p1-english-3-09"
+   ],
+   "why": "Pupils tell both stories again."
+  },
+  {
+   "theme": "Grammatical Accuracy",
+   "topic": "Introducing simple verbs",
+   "subtopics": [
+    "meaning",
+    "action verbs",
+    "present, past, future"
+   ],
+   "status": "partly",
+   "ours": [
+    "p1-english-3-02"
+   ],
+   "why": "What I do and what I did; the word verb and the future are missing."
+  },
+  {
+   "theme": "Grammatical Accuracy",
+   "topic": "Nouns and pronouns",
+   "subtopics": [
+    "names",
+    "I, you, he, she, it"
+   ],
+   "status": "here",
+   "ours": [
+    "p1-english-2-02",
+    "p1-english-2-05"
+   ],
+   "why": "Taught with names and small words."
+  },
+  {
+   "theme": "Grammatical Accuracy",
+   "topic": "Singular and plural",
+   "subtopics": [
+    "adding s"
+   ],
+   "status": "here",
+   "ours": [
+    "p1-english-2-04"
+   ],
+   "why": "One cup, two cups."
+  },
+  {
+   "theme": "Grammatical Accuracy",
+   "topic": "Articles",
+   "subtopics": [
+    "a",
+    "an"
+   ],
+   "status": "here",
+   "ours": [
+    "p1-english-2-08"
+   ],
+   "why": "A whole lesson."
+  },
+  {
+   "theme": "Writing",
+   "topic": "Writing of letters A to Z",
+   "subtopics": [
+    "small letters",
+    "big letters"
+   ],
+   "status": "here",
+   "ours": [
+    "p1-english-1-03",
+    "p1-english-1-05",
+    "p1-english-1-08",
+    "p1-english-1-10",
+    "p1-english-2-01",
+    "p1-english-2-07",
+    "p1-english-2-09",
+    "p1-english-3-01",
+    "p1-english-3-03"
+   ],
+   "why": "All letters are written over the year."
+  },
+  {
+   "theme": "Writing",
+   "topic": "Handwriting",
+   "subtopics": [
+    "copying",
+    "spacing",
+    "tall letters and letters with a tail"
+   ],
+   "status": "here",
+   "ours": [
+    "p1-english-3-04",
+    "p1-english-1-03"
+   ],
+   "why": "Words, spaces and full stop; tall and tail letters are named when each letter is written."
+  }
+ ],
+ "extra": [
+  {
+   "id": "p1-english-3-05",
+   "topic": "Asking and answering with in, on and under",
+   "new_class": "none found in the new lists of Primary 1 and Primary 2"
+  }
+ ],
+ "fit": "add lessons",
+ "proposal": [
+  {
+   "action": "keep",
+   "topic": "Phonemic awareness (identifying sounds)",
+   "from": [
+    "p1-english-1-05",
+    "p1-english-1-06",
+    "p1-english-1-08",
+    "p1-english-1-10",
+    "p1-english-2-01",
+    "p1-english-2-03",
+    "p1-english-2-07",
+    "p1-english-2-09"
+   ],
+   "lessons": 8
+  },
+  {
+   "action": "keep",
+   "topic": "Phonemic awareness (songs and rhymes)",
+   "from": [
+    "p1-english-1-09"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Phonological awareness",
+   "from": [
+    "p1-english-1-04",
+    "p1-english-1-06",
+    "p1-english-2-03"
+   ],
+   "lessons": 3
+  },
+  {
+   "action": "adapt",
+   "topic": "Sounds of animals and things",
+   "from": [
+    "p1-english-1-04",
+    "p1-english-1-07"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Sound clusters",
+   "from": [
+    "p2-english-1-06"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Syllable and word structure",
+   "from": [
+    "p2-english-3-08"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Concept of print (1)",
+   "from": [
+    "p1-english-1-02",
+    "p1-english-3-01",
+    "p1-english-3-03"
+   ],
+   "lessons": 3
+  },
+  {
+   "action": "keep",
+   "topic": "Concept of print (2)",
+   "from": [
+    "p1-english-1-02",
+    "p1-english-3-10"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Guided reading",
+   "from": [
+    "p1-english-3-06",
+    "p1-english-3-07"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Comprehension",
+   "from": [
+    "p1-english-2-06",
+    "p1-english-3-09"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "adapt",
+   "topic": "Identification of common objects",
+   "from": [
+    "p1-maths-3-09",
+    "p1-cultural-and-creative-arts-1-03"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "write",
+   "topic": "Common signs and symbols",
+   "from": [
+    "p2-basic-science-1-10",
+    "p3-social-studies-3-08"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Songs and rhymes",
+   "from": [
+    "p1-english-1-09"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Simple commands",
+   "from": [
+    "p1-english-1-01"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Making polite requests",
+   "from": [
+    "p1-english-2-10"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Introduction of self and others",
+   "from": [
+    "p2-english-1-02"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Common greetings",
+   "from": [
+    "p1-english-1-01"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Retelling stories",
+   "from": [
+    "p1-english-2-06",
+    "p1-english-3-09"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "adapt",
+   "topic": "Introducing simple verbs",
+   "from": [
+    "p2-english-1-08",
+    "p2-english-3-04"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Nouns and pronouns",
+   "from": [
+    "p1-english-2-02",
+    "p1-english-2-05"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Singular and plural",
+   "from": [
+    "p1-english-2-04"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Articles",
+   "from": [
+    "p1-english-2-08"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Writing of letters A to Z",
+   "from": [
+    "p1-english-1-03",
+    "p1-english-1-05",
+    "p1-english-1-08",
+    "p1-english-1-10",
+    "p1-english-2-01",
+    "p1-english-2-07",
+    "p1-english-2-09",
+    "p1-english-3-01",
+    "p1-english-3-03"
+   ],
+   "lessons": 9
+  },
+  {
+   "action": "keep",
+   "topic": "Handwriting",
+   "from": [
+    "p1-english-3-04",
+    "p1-english-1-03"
+   ],
+   "lessons": 2
+  }
+ ],
+ "checked": true
+}

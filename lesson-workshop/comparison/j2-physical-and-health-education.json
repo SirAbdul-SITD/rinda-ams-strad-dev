@@ -1,0 +1,457 @@
+{
+ "set": "j2-physical-and-health-education",
+ "source": "https://lmis.nerdcportals.com.ng/viewer/jss_2/6",
+ "official": [
+  {
+   "theme": "Health Education",
+   "topic": "Healthy Living at Home, School and Community",
+   "subtopics": [],
+   "status": "partly",
+   "ours": [
+    "j2-physical-and-health-education-3-06",
+    "j2-physical-and-health-education-3-07"
+   ],
+   "why": "The healthy school and the calm mind are taught; home and community are missing."
+  },
+  {
+   "theme": "Health Education",
+   "topic": "School Health Programme",
+   "subtopics": [],
+   "status": "elsewhere",
+   "ours": [
+    "j1-physical-and-health-education-3-05",
+    "j3-physical-and-health-education-3-04"
+   ],
+   "why": "Taught in JSS 1 and JSS 3."
+  },
+  {
+   "theme": "Health Education",
+   "topic": "Environmental Pollution",
+   "subtopics": [],
+   "status": "elsewhere",
+   "ours": [
+    "j1-basic-science-1-08",
+    "j1-basic-science-1-09"
+   ],
+   "why": "Taught in Basic Science."
+  },
+  {
+   "theme": "Health Education",
+   "topic": "Non-communicable Diseases",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "j2-physical-and-health-education-3-09",
+    "j2-physical-and-health-education-3-10"
+   ],
+   "why": "Two lessons."
+  },
+  {
+   "theme": "Athletics",
+   "topic": "Track and Field Officiating",
+   "subtopics": [],
+   "status": "elsewhere",
+   "ours": [
+    "j3-physical-and-health-education-1-07"
+   ],
+   "why": "Taught in JSS 3."
+  },
+  {
+   "theme": "Ball Games",
+   "topic": "Table Tennis",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "j2-physical-and-health-education-2-01",
+    "j2-physical-and-health-education-2-02",
+    "j2-physical-and-health-education-2-03"
+   ],
+   "why": "Three lessons."
+  },
+  {
+   "theme": "Ball Games",
+   "topic": "Soccer Officiating",
+   "subtopics": [
+    "referee",
+    "video assistant referee",
+    "match commissioner"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "j1-physical-and-health-education-2-07",
+    "s2-physical-education-3-01"
+   ],
+   "why": "Full refereeing lesson in SS 2 Physical Education; the video referee and the match commissioner are a step to add."
+  },
+  {
+   "theme": "Issues",
+   "topic": "Issues in Physical Education",
+   "subtopics": [
+    "parents",
+    "female participation",
+    "attire",
+    "sexual harassment",
+    "drugs",
+    "sport laws"
+   ],
+   "status": "partly",
+   "ours": [
+    "j2-physical-and-health-education-1-05",
+    "j2-physical-and-health-education-1-06"
+   ],
+   "why": "Attitudes, girls in sport and doping are taught; harassment, attire and laws are missing."
+  },
+  {
+   "theme": "Issues",
+   "topic": "Issues in Health Education",
+   "subtopics": [
+    "human trafficking",
+    "child labour",
+    "gender-based violence",
+    "smartphone addiction"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "j1-social-and-citizenship-studies-3-07",
+    "j1-social-and-citizenship-studies-3-09",
+    "j3-social-studies-1-09"
+   ],
+   "why": "Taught in the social subjects."
+  },
+  {
+   "theme": "First Response",
+   "topic": "First Responders",
+   "subtopics": [],
+   "status": "partly",
+   "ours": [
+    "j2-physical-and-health-education-3-02",
+    "s2-health-education-2-10"
+   ],
+   "why": "The first aider is taught; first responders as a group are not."
+  },
+  {
+   "theme": "First Response",
+   "topic": "Principles of First Response",
+   "subtopics": [],
+   "status": "partly",
+   "ours": [
+    "j2-physical-and-health-education-3-02",
+    "j2-physical-and-health-education-3-05"
+   ],
+   "why": "The four first steps are taught; it needs the new frame."
+  },
+  {
+   "theme": "First Response",
+   "topic": "Responder Safety Techniques",
+   "subtopics": [],
+   "status": "partly",
+   "ours": [
+    "j2-physical-and-health-education-3-02"
+   ],
+   "why": "Only the step \"Danger\"."
+  },
+  {
+   "theme": "First Response",
+   "topic": "Conventional and Improvised First Aid Items",
+   "subtopics": [],
+   "status": "partly",
+   "ours": [
+    "j2-physical-and-health-education-3-02",
+    "j2-physical-and-health-education-3-04"
+   ],
+   "why": "The box is taught; improvised items only in passing."
+  },
+  {
+   "theme": "First Response",
+   "topic": "Life-threatening Signs",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "j2-physical-and-health-education-3-05",
+    "j2-physical-and-health-education-3-03"
+   ],
+   "why": "Unconsciousness, choking and heavy bleeding are taught."
+  },
+  {
+   "theme": "First Response",
+   "topic": "First Aid",
+   "subtopics": [
+    "wounds",
+    "cramp",
+    "dislocation",
+    "fracture",
+    "burns"
+   ],
+   "status": "here",
+   "ours": [
+    "j2-physical-and-health-education-3-03",
+    "j2-physical-and-health-education-3-04"
+   ],
+   "why": "Two lessons."
+  },
+  {
+   "theme": "First Response",
+   "topic": "Disaster at Home, School and Community",
+   "subtopics": [],
+   "status": "elsewhere",
+   "ours": [
+    "j1-social-and-citizenship-studies-2-06",
+    "s2-health-education-2-09"
+   ],
+   "why": "Taught in other sets."
+  },
+  {
+   "theme": "Physical Education",
+   "topic": "Recreation, Leisure and Dance",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "j2-physical-and-health-education-1-07",
+    "j2-physical-and-health-education-1-08",
+    "j2-physical-and-health-education-1-10"
+   ],
+   "why": "Three lessons."
+  },
+  {
+   "theme": "Physical Education",
+   "topic": "Nigerian Sports Heroes",
+   "subtopics": [],
+   "status": "elsewhere",
+   "ours": [
+    "j3-physical-and-health-education-2-03",
+    "j3-physical-and-health-education-2-04"
+   ],
+   "why": "Two lessons in JSS 3."
+  }
+ ],
+ "extra": [
+  {
+   "id": "j2-physical-and-health-education-1-01",
+   "topic": "Posture and Movement: How joints and muscles move the body",
+   "new_class": "none"
+  },
+  {
+   "id": "j2-physical-and-health-education-1-02",
+   "topic": "Posture and Postural Defects: Good posture in standing, sitting, walking and lifting",
+   "new_class": "JSS 1 (posture)"
+  },
+  {
+   "id": "j2-physical-and-health-education-1-03",
+   "topic": "Posture and Postural Defects: Common postural defects and how to recognise them",
+   "new_class": "JSS 1 (posture)"
+  },
+  {
+   "id": "j2-physical-and-health-education-1-04",
+   "topic": "Posture and Postural Defects: Causes, prevention and corrective exercises",
+   "new_class": "JSS 1 (posture)"
+  },
+  {
+   "id": "j2-physical-and-health-education-1-09",
+   "topic": "Recreation, Leisure and Dance: Traditional games of Nigeria",
+   "new_class": "none"
+  },
+  {
+   "id": "j2-physical-and-health-education-2-04",
+   "topic": "Striking Games: Tennis: The court, the equipment and the grips",
+   "new_class": "none"
+  },
+  {
+   "id": "j2-physical-and-health-education-2-05",
+   "topic": "Striking Games: Tennis: Forehand, backhand, volley and service",
+   "new_class": "none"
+  },
+  {
+   "id": "j2-physical-and-health-education-2-06",
+   "topic": "Striking Games: Tennis: Scoring, rules and officials",
+   "new_class": "none"
+  },
+  {
+   "id": "j2-physical-and-health-education-2-07",
+   "topic": "Athletics: The high jump: scissors style",
+   "new_class": "JSS 1 (high jump)"
+  },
+  {
+   "id": "j2-physical-and-health-education-2-08",
+   "topic": "Athletics: Shot put: the throw from standing",
+   "new_class": "JSS 1 (field events)"
+  },
+  {
+   "id": "j2-physical-and-health-education-2-09",
+   "topic": "Ball Games: Handball: Court, rules and basic skills",
+   "new_class": "none"
+  },
+  {
+   "id": "j2-physical-and-health-education-2-10",
+   "topic": "Ball Games: Basketball: Court, dribbling, passing and the set shot",
+   "new_class": "none"
+  },
+  {
+   "id": "j2-physical-and-health-education-3-01",
+   "topic": "First Aid and Safety: Safety education: how accidents happen in sport and how to prevent them",
+   "new_class": "none"
+  },
+  {
+   "id": "j2-physical-and-health-education-3-08",
+   "topic": "Community Health: Health services, agencies and a health campaign",
+   "new_class": "none"
+  }
+ ],
+ "fit": "rebuild the year",
+ "proposal": [
+  {
+   "action": "adapt",
+   "topic": "Healthy Living at Home, School and Community",
+   "from": [
+    "j2-physical-and-health-education-3-06",
+    "j2-physical-and-health-education-3-07"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "School Health Programme",
+   "from": [
+    "j1-physical-and-health-education-3-05",
+    "j3-physical-and-health-education-3-04"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Environmental Pollution",
+   "from": [
+    "j1-basic-science-1-08",
+    "j1-basic-science-1-09"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Non-communicable Diseases",
+   "from": [
+    "j2-physical-and-health-education-3-09",
+    "j2-physical-and-health-education-3-10"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "adapt",
+   "topic": "Track and Field Officiating",
+   "from": [
+    "j3-physical-and-health-education-1-07"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Table Tennis",
+   "from": [
+    "j2-physical-and-health-education-2-01",
+    "j2-physical-and-health-education-2-02",
+    "j2-physical-and-health-education-2-03"
+   ],
+   "lessons": 3
+  },
+  {
+   "action": "adapt",
+   "topic": "Soccer Officiating",
+   "from": [
+    "s2-physical-education-3-01",
+    "j1-physical-and-health-education-2-07"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "write",
+   "topic": "Issues in Physical Education",
+   "from": [
+    "j2-physical-and-health-education-1-05",
+    "j2-physical-and-health-education-1-06"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Issues in Health Education",
+   "from": [
+    "j1-social-and-citizenship-studies-3-07",
+    "j1-social-and-citizenship-studies-3-09",
+    "j3-social-studies-1-09"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "First responders and the principles of first response",
+   "from": [
+    "j2-physical-and-health-education-3-02",
+    "s2-health-education-2-10"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "write",
+   "topic": "Responder Safety Techniques",
+   "from": [
+    "j2-physical-and-health-education-3-02"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Conventional and Improvised First Aid Items",
+   "from": [
+    "j2-physical-and-health-education-3-02",
+    "j2-physical-and-health-education-3-04"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Life-threatening Signs",
+   "from": [
+    "j2-physical-and-health-education-3-05",
+    "j2-physical-and-health-education-3-03"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "First Aid",
+   "from": [
+    "j2-physical-and-health-education-3-03",
+    "j2-physical-and-health-education-3-04"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Disaster at Home, School and Community",
+   "from": [
+    "j1-social-and-citizenship-studies-2-06",
+    "s2-health-education-2-09"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Recreation, Leisure and Dance",
+   "from": [
+    "j2-physical-and-health-education-1-07",
+    "j2-physical-and-health-education-1-08",
+    "j2-physical-and-health-education-1-10"
+   ],
+   "lessons": 3
+  },
+  {
+   "action": "adapt",
+   "topic": "Nigerian Sports Heroes",
+   "from": [
+    "j3-physical-and-health-education-2-03",
+    "j3-physical-and-health-education-2-04"
+   ],
+   "lessons": 1
+  }
+ ],
+ "checked": true
+}

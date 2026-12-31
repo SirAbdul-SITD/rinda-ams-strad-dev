@@ -1,0 +1,755 @@
+{
+ "set": "s1-commerce",
+ "source": "https://lmis.nerdcportals.com.ng/viewer/sss_1/30",
+ "official": [
+  {
+   "theme": "Fundamentals of Commerce",
+   "topic": "Introduction to Commerce",
+   "subtopics": [
+    "meaning and terms",
+    "scope",
+    "role in the economy",
+    "origin and growth"
+   ],
+   "status": "here",
+   "ours": [
+    "s1-commerce-1-01",
+    "s1-commerce-1-02",
+    "s1-commerce-1-03",
+    "s1-commerce-1-04"
+   ],
+   "why": "Meaning, branches, history and importance are fully taught."
+  },
+  {
+   "theme": "Fundamentals of Commerce",
+   "topic": "Career Opportunities in Commerce",
+   "subtopics": [
+    "career fields",
+    "future careers with AI",
+    "choosing a career",
+    "résumé"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s2-commerce-1-01"
+   ],
+   "why": "Our careers lesson stands in SS 2. AI careers and writing a résumé must be added."
+  },
+  {
+   "theme": "Fundamentals of Commerce",
+   "topic": "Business Documents",
+   "subtopics": [
+    "kinds",
+    "features and uses",
+    "filling in"
+   ],
+   "status": "here",
+   "ours": [
+    "s1-commerce-2-08",
+    "s1-commerce-2-09"
+   ],
+   "why": "Documents of the home and foreign trade are taught and filled in."
+  },
+  {
+   "theme": "Fundamentals of Commerce",
+   "topic": "Introduction to Trade",
+   "subtopics": [
+    "home, foreign and digital trade",
+    "good and bad sides"
+   ],
+   "status": "here",
+   "ours": [
+    "s1-commerce-2-01"
+   ],
+   "why": "Taught; digital trade as a third form is a small gap."
+  },
+  {
+   "theme": "Fundamentals of Commerce",
+   "topic": "Retail Trade",
+   "subtopics": [
+    "kinds",
+    "factors in setting up",
+    "customer care",
+    "digital tools"
+   ],
+   "status": "here",
+   "ours": [
+    "s1-commerce-2-02",
+    "s1-commerce-2-03",
+    "s1-commerce-2-04",
+    "s1-commerce-2-05"
+   ],
+   "why": "Four full lessons; digital tools only short."
+  },
+  {
+   "theme": "Fundamentals of Commerce",
+   "topic": "Wholesale Trade",
+   "subtopics": [
+    "kinds and functions",
+    "channels",
+    "difference from retail"
+   ],
+   "status": "here",
+   "ours": [
+    "s1-commerce-2-06",
+    "s1-commerce-2-07"
+   ],
+   "why": "Fully taught; environmental side is a small gap."
+  },
+  {
+   "theme": "Fundamentals of Commerce",
+   "topic": "International (Foreign) Trade",
+   "subtopics": [
+    "concepts",
+    "benefits",
+    "barriers",
+    "payment",
+    "WTO, IMF, World Bank"
+   ],
+   "status": "here",
+   "ours": [
+    "s1-commerce-3-01",
+    "s1-commerce-3-02",
+    "s1-commerce-3-03",
+    "s1-commerce-3-04",
+    "s1-commerce-3-05"
+   ],
+   "why": "Five full lessons; the roles of WTO, IMF and World Bank stand only in s3-economics-2-09."
+  },
+  {
+   "theme": "Fundamentals of Commerce",
+   "topic": "E-Commerce",
+   "subtopics": [
+    "forms",
+    "growth",
+    "components",
+    "benefits and problems",
+    "tools"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s1-commerce-2-05",
+    "s2-marketing-3-02",
+    "s2-marketing-3-04",
+    "s2-marketing-3-05",
+    "j3-business-studies-1-10"
+   ],
+   "why": "Taught in JSS 3 Business Studies and in three SS 2 Marketing lessons; only touched here.",
+   "corrected": true
+  },
+  {
+   "theme": "Fundamentals of Commerce",
+   "topic": "Commodity Exchange",
+   "subtopics": [
+    "meaning",
+    "commodities",
+    "functions",
+    "ways of trading"
+   ],
+   "status": "here",
+   "ours": [
+    "s1-commerce-3-06"
+   ],
+   "why": "One full lesson."
+  },
+  {
+   "theme": "Fundamentals of Commerce",
+   "topic": "Capital",
+   "subtopics": [
+    "kinds",
+    "sources",
+    "working capital and its sum"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s3-commerce-1-01",
+    "s3-commerce-1-03"
+   ],
+   "why": "Taught in SS 3; here fixed and circulating capital are only touched in 1-08."
+  },
+  {
+   "theme": "Fundamentals of Commerce",
+   "topic": "Sole Proprietorship",
+   "subtopics": [
+    "features",
+    "sources of money",
+    "good and bad sides",
+    "business idea"
+   ],
+   "status": "here",
+   "ours": [
+    "s1-commerce-3-07"
+   ],
+   "why": "Fully taught."
+  },
+  {
+   "theme": "Fundamentals of Commerce",
+   "topic": "Partnership",
+   "subtopics": [
+    "kinds",
+    "deed",
+    "features",
+    "capital",
+    "good and bad sides"
+   ],
+   "status": "here",
+   "ours": [
+    "s1-commerce-3-08",
+    "s1-commerce-3-09"
+   ],
+   "why": "Two full lessons."
+  },
+  {
+   "theme": "Fundamentals of Commerce",
+   "topic": "Production",
+   "subtopics": [
+    "kinds",
+    "factors",
+    "machines, robots and ICT",
+    "quality check",
+    "supply chain"
+   ],
+   "status": "partly",
+   "ours": [
+    "s1-commerce-1-07",
+    "s1-commerce-1-08",
+    "s1-commerce-1-09"
+   ],
+   "why": "Kinds, factors and division of labour are there; automation, quality checklist and supply chain are not."
+  },
+  {
+   "theme": "Institutions and services that facilitate commercial activities",
+   "topic": "Business Communication",
+   "subtopics": [
+    "purpose",
+    "media",
+    "digital tools"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s2-commerce-2-04",
+    "s2-commerce-2-05"
+   ],
+   "why": "Taught in SS 2."
+  },
+  {
+   "theme": "Institutions and services that facilitate commercial activities",
+   "topic": "Warehousing",
+   "subtopics": [
+    "kinds",
+    "functions",
+    "stock control",
+    "sending goods out"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s2-commerce-2-10",
+    "s2-commerce-3-01"
+   ],
+   "why": "Taught in SS 2."
+  },
+  {
+   "theme": "Institutions and services that facilitate commercial activities",
+   "topic": "Transportation",
+   "subtopics": [
+    "role",
+    "modes",
+    "documents",
+    "choosing a mode",
+    "technology"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s2-commerce-2-01",
+    "s2-commerce-2-02",
+    "s2-commerce-2-03"
+   ],
+   "why": "Taught in SS 2."
+  },
+  {
+   "theme": "Financial and Digital Proficiency",
+   "topic": "Personal Finance Management",
+   "subtopics": [
+    "personal budget",
+    "saving"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s2-home-management-1-02",
+    "s2-home-management-1-03",
+    "s2-citizenship-and-heritage-studies-3-08",
+    "s1-citizenship-and-heritage-studies-3-06"
+   ],
+   "why": "Budget and saving are taught in other subjects. The page was read again by the checker."
+  },
+  {
+   "theme": "Financial and Digital Proficiency",
+   "topic": "Entrepreneurial Finance I",
+   "subtopics": [
+    "personal and business money",
+    "sources",
+    "goals",
+    "simple plan",
+    "budget"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s1-economics-2-10",
+    "s3-marketing-2-05",
+    "s2-beauty-and-cosmetology-3-06"
+   ],
+   "why": "Sources, plan and budget are taught in other sets."
+  },
+  {
+   "theme": "Financial and Digital Proficiency",
+   "topic": "Entrepreneurial Finance II",
+   "subtopics": [
+    "break-even",
+    "profit and turnover",
+    "records",
+    "cash flow",
+    "risks"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s1-marketing-3-08",
+    "s3-marketing-2-05",
+    "s2-beauty-and-cosmetology-3-07",
+    "s3-catering-craft-practice-2-10"
+   ],
+   "why": "Break-even, profit and cash plan are taught in other sets."
+  },
+  {
+   "theme": "Financial and Digital Proficiency",
+   "topic": "Financial Crime",
+   "subtopics": [
+    "kinds",
+    "effects",
+    "code of money ethics"
+   ],
+   "status": "partly",
+   "ours": [
+    "s3-home-management-1-05",
+    "s3-economics-2-07",
+    "s1-financial-accounting-1-03",
+    "s3-civic-education-1-10",
+    "s2-digital-technologies-3-08",
+    "s2-marketing-3-04"
+   ],
+   "why": "Single kinds are touched in other sets; no lesson on the whole.",
+   "corrected": true
+  },
+  {
+   "theme": "Financial and Digital Proficiency",
+   "topic": "Investing in the Capital Market",
+   "subtopics": [
+    "shares and bonds",
+    "derivatives",
+    "duties of investors",
+    "market news"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s3-home-management-1-04",
+    "s3-home-management-1-05",
+    "s3-commerce-2-08",
+    "s3-commerce-2-09"
+   ],
+   "why": "Taught in SS 3; derivatives only as futures in our 3-06."
+  },
+  {
+   "theme": "Financial and Digital Proficiency",
+   "topic": "Financial Technology",
+   "subtopics": [
+    "digital money tools",
+    "benefits",
+    "dangers",
+    "safe use"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s2-commerce-3-08",
+    "s1-citizenship-and-heritage-studies-3-08"
+   ],
+   "why": "Electronic banking and digital money are taught in SS 2 Commerce and SS 1 Citizenship; the word fintech must be added.",
+   "corrected": true
+  },
+  {
+   "theme": "Financial and Digital Proficiency",
+   "topic": "E-commerce and digital marketing platforms",
+   "subtopics": [
+    "mock shop page",
+    "payment page",
+    "customer review form",
+    "online advert"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s2-marketing-3-02",
+    "s2-marketing-3-03",
+    "s1-digital-technologies-1-07",
+    "s1-digital-technologies-1-10"
+   ],
+   "why": "Web page and online advert are taught in other sets; payment page and review form must be added."
+  },
+  {
+   "theme": "Ethical standards and social responsibility in commercial activities",
+   "topic": "Ethics in Commerce",
+   "subtopics": [
+    "standards",
+    "bad practices and effects"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s1-marketing-1-09"
+   ],
+   "why": "Taught in SS 1 Marketing."
+  },
+  {
+   "theme": "Ethical standards and social responsibility in commercial activities",
+   "topic": "Ethical Regulations in Commerce",
+   "subtopics": [
+    "laws",
+    "areas covered",
+    "government agencies"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s3-commerce-2-05",
+    "s2-marketing-1-10"
+   ],
+   "why": "Taught in SS 3 Commerce and SS 2 Marketing."
+  },
+  {
+   "theme": "Entrepreneurship",
+   "topic": "Overview of Entrepreneurship",
+   "subtopics": [
+    "meaning",
+    "qualities",
+    "creativity",
+    "problems in Nigeria",
+    "trends"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s1-beauty-and-cosmetology-3-03",
+    "s3-marketing-2-02"
+   ],
+   "why": "Taught in other sets."
+  },
+  {
+   "theme": "Entrepreneurship",
+   "topic": "Entrepreneurial Opportunities in Commerce",
+   "subtopics": [
+    "sources",
+    "choosing a good chance"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s3-marketing-2-02",
+    "s1-livestock-farming-3-05",
+    "s1-livestock-farming-3-06",
+    "s1-livestock-farming-3-07",
+    "s1-livestock-farming-3-08",
+    "s1-solar-photovoltaic-installation-and-maintenance-3-05",
+    "s1-solar-photovoltaic-installation-and-maintenance-3-06",
+    "s1-solar-photovoltaic-installation-and-maintenance-3-07",
+    "s1-solar-photovoltaic-installation-and-maintenance-3-08"
+   ],
+   "why": "Taught in other sets, not for commerce."
+  }
+ ],
+ "extra": [
+  {
+   "id": "s1-commerce-1-05",
+   "topic": "Meaning and classes of occupation",
+   "new_class": "none"
+  },
+  {
+   "id": "s1-commerce-1-06",
+   "topic": "What decides the occupations of a person and of a place",
+   "new_class": "none"
+  },
+  {
+   "id": "s1-commerce-1-10",
+   "topic": "How specialization leads to exchange, and what a good exchange needs",
+   "new_class": "none"
+  },
+  {
+   "id": "s1-commerce-2-10",
+   "topic": "Prices, discounts and terms of payment",
+   "new_class": "none"
+  },
+  {
+   "id": "s1-commerce-3-10",
+   "topic": "Forms of money, legal tender and the means of payment",
+   "new_class": "SS 1 Economics: Money"
+  }
+ ],
+ "fit": "rebuild the year",
+ "proposal": [
+  {
+   "action": "keep",
+   "topic": "Introduction to Commerce",
+   "from": [
+    "s1-commerce-1-01",
+    "s1-commerce-1-02",
+    "s1-commerce-1-03",
+    "s1-commerce-1-04"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "adapt",
+   "topic": "Career Opportunities in Commerce",
+   "from": [
+    "s2-commerce-1-01"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Business Documents",
+   "from": [
+    "s1-commerce-2-08",
+    "s1-commerce-2-09"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Introduction to Trade",
+   "from": [
+    "s1-commerce-2-01"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Retail Trade",
+   "from": [
+    "s1-commerce-2-02",
+    "s1-commerce-2-03",
+    "s1-commerce-2-04",
+    "s1-commerce-2-05"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Wholesale Trade",
+   "from": [
+    "s1-commerce-2-06",
+    "s1-commerce-2-07"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "International (Foreign) Trade",
+   "from": [
+    "s1-commerce-3-01",
+    "s1-commerce-3-02",
+    "s1-commerce-3-03",
+    "s1-commerce-3-04",
+    "s1-commerce-3-05"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "adapt",
+   "topic": "E-Commerce",
+   "from": [
+    "s1-commerce-2-05",
+    "s2-marketing-3-02",
+    "s2-marketing-3-04",
+    "s2-marketing-3-05",
+    "j3-business-studies-1-10"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Commodity Exchange",
+   "from": [
+    "s1-commerce-3-06"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Capital",
+   "from": [
+    "s3-commerce-1-01",
+    "s3-commerce-1-03"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Sole Proprietorship",
+   "from": [
+    "s1-commerce-3-07"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Partnership",
+   "from": [
+    "s1-commerce-3-08",
+    "s1-commerce-3-09"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "write",
+   "topic": "Production",
+   "from": [
+    "s1-commerce-1-07",
+    "s1-commerce-1-08",
+    "s1-commerce-1-09"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Business Communication",
+   "from": [
+    "s2-commerce-2-04",
+    "s2-commerce-2-05"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Warehousing",
+   "from": [
+    "s2-commerce-2-10",
+    "s2-commerce-3-01"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Transportation",
+   "from": [
+    "s2-commerce-2-01",
+    "s2-commerce-2-02",
+    "s2-commerce-2-03"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Personal Finance Management",
+   "from": [
+    "s2-home-management-1-02",
+    "s2-home-management-1-03",
+    "s2-citizenship-and-heritage-studies-3-08",
+    "s1-citizenship-and-heritage-studies-3-06"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Entrepreneurial Finance I",
+   "from": [
+    "s1-economics-2-10",
+    "s3-marketing-2-05",
+    "s2-beauty-and-cosmetology-3-06"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Entrepreneurial Finance II",
+   "from": [
+    "s1-marketing-3-08",
+    "s3-marketing-2-05",
+    "s2-beauty-and-cosmetology-3-07",
+    "s3-catering-craft-practice-2-10"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "write",
+   "topic": "Financial Crime",
+   "from": [
+    "s3-home-management-1-05",
+    "s3-economics-2-07",
+    "s1-financial-accounting-1-03",
+    "s3-civic-education-1-10",
+    "s2-digital-technologies-3-08",
+    "s2-marketing-3-04"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Investing in the Capital Market",
+   "from": [
+    "s3-home-management-1-04",
+    "s3-home-management-1-05",
+    "s3-commerce-2-08",
+    "s3-commerce-2-09"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Financial Technology",
+   "from": [
+    "s2-commerce-3-08",
+    "s1-citizenship-and-heritage-studies-3-08"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "E-commerce and digital marketing platforms",
+   "from": [
+    "s2-marketing-3-02",
+    "s2-marketing-3-03",
+    "s1-digital-technologies-1-07",
+    "s1-digital-technologies-1-10"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Ethics in Commerce",
+   "from": [
+    "s1-marketing-1-09"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Ethical Regulations in Commerce",
+   "from": [
+    "s3-commerce-2-05",
+    "s2-marketing-1-10"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Overview of Entrepreneurship + Entrepreneurial Opportunities in Commerce",
+   "from": [
+    "s1-beauty-and-cosmetology-3-03",
+    "s3-marketing-2-02",
+    "s1-livestock-farming-3-05",
+    "s1-livestock-farming-3-06",
+    "s1-livestock-farming-3-07",
+    "s1-livestock-farming-3-08",
+    "s1-solar-photovoltaic-installation-and-maintenance-3-05",
+    "s1-solar-photovoltaic-installation-and-maintenance-3-06",
+    "s1-solar-photovoltaic-installation-and-maintenance-3-07",
+    "s1-solar-photovoltaic-installation-and-maintenance-3-08"
+   ],
+   "lessons": 1
+  }
+ ],
+ "checked": true
+}

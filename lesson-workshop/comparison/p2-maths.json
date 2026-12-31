@@ -1,0 +1,360 @@
+{
+ "set": "p2-maths",
+ "source": "https://lmis.nerdcportals.com.ng/viewer/pry_2/2",
+ "official": [
+  {
+   "theme": "Number and Numeration",
+   "topic": "Whole numbers 1 to 200",
+   "subtopics": [
+    "counting",
+    "place value",
+    "ordering"
+   ],
+   "status": "here",
+   "ours": [
+    "p2-maths-1-01",
+    "p2-maths-1-02",
+    "p2-maths-1-03",
+    "p2-maths-1-04"
+   ],
+   "why": "Fully taught."
+  },
+  {
+   "theme": "Number and Numeration",
+   "topic": "Fractions",
+   "subtopics": [
+    "half, third, quarter",
+    "comparing",
+    "three quarters of a group"
+   ],
+   "status": "partly",
+   "ours": [
+    "p2-maths-1-09",
+    "p2-maths-1-10"
+   ],
+   "why": "Halves and quarters are there; the third and comparing come in Primary 3."
+  },
+  {
+   "theme": "Basic Operations",
+   "topic": "Addition",
+   "subtopics": [
+    "two digits",
+    "three digits without renaming",
+    "with renaming",
+    "three numbers"
+   ],
+   "status": "partly",
+   "ours": [
+    "p2-maths-1-05",
+    "p2-maths-1-06",
+    "p2-maths-2-01"
+   ],
+   "why": "All but three-digit sums, which come in Primary 3."
+  },
+  {
+   "theme": "Basic Operations",
+   "topic": "Subtraction",
+   "subtopics": [
+    "two digits, without and with renaming"
+   ],
+   "status": "here",
+   "ours": [
+    "p2-maths-1-07",
+    "p2-maths-1-08",
+    "p2-maths-2-02"
+   ],
+   "why": "Fully taught."
+  },
+  {
+   "theme": "Basic Operations",
+   "topic": "Multiplication",
+   "subtopics": [
+    "repeated addition",
+    "tables to 5"
+   ],
+   "status": "here",
+   "ours": [
+    "p2-maths-2-03",
+    "p2-maths-2-04",
+    "p2-maths-2-05",
+    "p2-maths-2-06"
+   ],
+   "why": "Fully taught."
+  },
+  {
+   "theme": "Algebraic Processes",
+   "topic": "Open sentences",
+   "subtopics": [
+    "missing numbers",
+    "quantitative aptitude"
+   ],
+   "status": "here",
+   "ours": [
+    "p2-maths-2-07",
+    "p2-maths-2-08"
+   ],
+   "why": "Fully taught."
+  },
+  {
+   "theme": "Mensuration and Geometry",
+   "topic": "Money",
+   "subtopics": [
+    "changing",
+    "adding",
+    "change"
+   ],
+   "status": "here",
+   "ours": [
+    "p2-maths-2-09",
+    "p2-maths-2-10"
+   ],
+   "why": "Fully taught."
+  },
+  {
+   "theme": "Mensuration and Geometry",
+   "topic": "Length",
+   "subtopics": [
+    "body parts",
+    "metre",
+    "centimetre"
+   ],
+   "status": "here",
+   "ours": [
+    "p2-maths-3-01",
+    "p2-maths-3-02"
+   ],
+   "why": "Fully taught."
+  },
+  {
+   "theme": "Mensuration and Geometry",
+   "topic": "Time",
+   "subtopics": [
+    "hour",
+    "half hour",
+    "days of the week"
+   ],
+   "status": "here",
+   "ours": [
+    "p2-maths-3-03"
+   ],
+   "why": "Clock fully; the days of the week are in Primary 1 (p1-maths-3-05)."
+  },
+  {
+   "theme": "Mensuration and Geometry",
+   "topic": "Weight",
+   "subtopics": [
+    "kilogram"
+   ],
+   "status": "here",
+   "ours": [
+    "p2-maths-3-05"
+   ],
+   "why": "Fully taught."
+  },
+  {
+   "theme": "Mensuration and Geometry",
+   "topic": "Capacity",
+   "subtopics": [
+    "litre"
+   ],
+   "status": "here",
+   "ours": [
+    "p2-maths-3-06"
+   ],
+   "why": "Fully taught."
+  },
+  {
+   "theme": "Mensuration and Geometry",
+   "topic": "Area",
+   "subtopics": [
+    "how much a flat thing covers"
+   ],
+   "status": "here",
+   "ours": [
+    "p2-maths-3-07"
+   ],
+   "why": "Fully taught."
+  },
+  {
+   "theme": "Mensuration and Geometry",
+   "topic": "Three-dimensional shapes",
+   "subtopics": [
+    "faces, edges, corners"
+   ],
+   "status": "here",
+   "ours": [
+    "p2-maths-3-08"
+   ],
+   "why": "Fully taught."
+  },
+  {
+   "theme": "Mensuration and Geometry",
+   "topic": "Two-dimensional shapes",
+   "subtopics": [
+    "sides and corners"
+   ],
+   "status": "here",
+   "ours": [
+    "p2-maths-3-09"
+   ],
+   "why": "Fully taught."
+  },
+  {
+   "theme": "Everyday Statistics",
+   "topic": "Data collection and presentation",
+   "subtopics": [
+    "tally",
+    "block chart"
+   ],
+   "status": "here",
+   "ours": [
+    "p2-maths-3-10"
+   ],
+   "why": "Fully taught."
+  }
+ ],
+ "extra": [
+  {
+   "id": "p2-maths-3-04",
+   "topic": "The months of the year and the calendar",
+   "new_class": "none found in the new lists of Primary 1 and Primary 2"
+  }
+ ],
+ "fit": "good",
+ "proposal": [
+  {
+   "action": "keep",
+   "topic": "Whole numbers 1 to 200",
+   "from": [
+    "p2-maths-1-01",
+    "p2-maths-1-02",
+    "p2-maths-1-03",
+    "p2-maths-1-04"
+   ],
+   "lessons": 4
+  },
+  {
+   "action": "adapt",
+   "topic": "Fractions",
+   "from": [
+    "p3-maths-2-07",
+    "p3-maths-2-08",
+    "p3-maths-2-09"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Addition",
+   "from": [
+    "p3-maths-1-06"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Subtraction",
+   "from": [
+    "p2-maths-1-07",
+    "p2-maths-1-08",
+    "p2-maths-2-02"
+   ],
+   "lessons": 3
+  },
+  {
+   "action": "keep",
+   "topic": "Multiplication",
+   "from": [
+    "p2-maths-2-03",
+    "p2-maths-2-04",
+    "p2-maths-2-05",
+    "p2-maths-2-06"
+   ],
+   "lessons": 4
+  },
+  {
+   "action": "keep",
+   "topic": "Open sentences",
+   "from": [
+    "p2-maths-2-07",
+    "p2-maths-2-08"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Money",
+   "from": [
+    "p2-maths-2-09",
+    "p2-maths-2-10"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Length",
+   "from": [
+    "p2-maths-3-01",
+    "p2-maths-3-02"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Time",
+   "from": [
+    "p2-maths-3-03"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Weight",
+   "from": [
+    "p2-maths-3-05"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Capacity",
+   "from": [
+    "p2-maths-3-06"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Area",
+   "from": [
+    "p2-maths-3-07"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Three-dimensional shapes",
+   "from": [
+    "p2-maths-3-08"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Two-dimensional shapes",
+   "from": [
+    "p2-maths-3-09"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Data collection and presentation",
+   "from": [
+    "p2-maths-3-10"
+   ],
+   "lessons": 1
+  }
+ ],
+ "checked": true
+}

@@ -1,0 +1,516 @@
+{
+ "set": "s2-visual-art",
+ "source": "https://lmis.nerdcportals.com.ng/viewer/sss_2/24",
+ "official": [
+  {
+   "theme": "Fundamentals of Visual Art",
+   "topic": "Perspective",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "s2-visual-art-1-04",
+    "s2-visual-art-1-05"
+   ],
+   "why": "two lessons"
+  },
+  {
+   "theme": "Fundamentals of Visual Art",
+   "topic": "Still Life Painting",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "s2-visual-art-1-08"
+   ],
+   "why": "full lesson"
+  },
+  {
+   "theme": "Fundamentals of Visual Art",
+   "topic": "Nature Study",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "s2-visual-art-1-06"
+   ],
+   "why": "full lesson"
+  },
+  {
+   "theme": "Fundamentals of Visual Art",
+   "topic": "Figure Painting",
+   "subtopics": [],
+   "status": "partly",
+   "ours": [
+    "s2-visual-art-1-02",
+    "s2-visual-art-1-03",
+    "s3-visual-art-1-03"
+   ],
+   "why": "the body is drawn here; painting a person is only in SS 3 (portrait)"
+  },
+  {
+   "theme": "Fundamentals of Visual Art",
+   "topic": "Imaginative Painting Composition",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "s2-visual-art-1-09",
+    "s2-visual-art-1-10"
+   ],
+   "why": "two lessons"
+  },
+  {
+   "theme": "Forms and Structure of Art",
+   "topic": "Composition with Geometric Shapes 2D and 3D",
+   "subtopics": [],
+   "status": "partly",
+   "ours": [
+    "s1-visual-art-1-05"
+   ],
+   "why": "basic solids are shaded in SS 1, no composition"
+  },
+  {
+   "theme": "Forms and Structure of Art",
+   "topic": "Modelling",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "s2-visual-art-3-01",
+    "s2-visual-art-3-03"
+   ],
+   "why": "two lessons"
+  },
+  {
+   "theme": "Forms and Structure of Art",
+   "topic": "Sculpture",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "s2-visual-art-3-02",
+    "s2-visual-art-3-01"
+   ],
+   "why": "taught"
+  },
+  {
+   "theme": "Forms and Structure of Art",
+   "topic": "Graphics",
+   "subtopics": [],
+   "status": "elsewhere",
+   "ours": [
+    "s2-visual-art-3-05",
+    "s2-visual-art-3-06",
+    "s3-visual-art-2-06"
+   ],
+   "why": "By hand here, on the computer in SS 3.",
+   "corrected": true
+  },
+  {
+   "theme": "Forms and Structure of Art",
+   "topic": "Fundamentals in Traditional Art Forms",
+   "subtopics": [],
+   "status": "partly",
+   "ours": [
+    "s2-visual-art-2-05",
+    "j1-cultural-and-creative-arts-1-03"
+   ],
+   "why": "touched only"
+  },
+  {
+   "theme": "Forms and Structure of Art",
+   "topic": "Indigenous Decorative Motifs",
+   "subtopics": [],
+   "status": "elsewhere",
+   "ours": [
+    "j3-cultural-and-creative-arts-1-05",
+    "j3-cultural-and-creative-arts-1-06"
+   ],
+   "why": "in JSS 3; 3-08 only repeats a pattern"
+  },
+  {
+   "theme": "Forms and Structure of Art",
+   "topic": "Textile Design Approaches",
+   "subtopics": [],
+   "status": "partly",
+   "ours": [
+    "s2-visual-art-3-08",
+    "s2-visual-art-3-09",
+    "j3-cultural-and-creative-arts-3-01",
+    "j3-cultural-and-creative-arts-3-02",
+    "s1-visual-art-3-07"
+   ],
+   "why": "printing and pattern here; batik and tie-dye in JSS 3 and SS 1"
+  },
+  {
+   "theme": "Forms and Structure of Art",
+   "topic": "Calabash Decoration",
+   "subtopics": [],
+   "status": "elsewhere",
+   "ours": [
+    "p5-cultural-and-creative-arts-3-09"
+   ],
+   "why": "a Primary 5 lesson only"
+  },
+  {
+   "theme": "Forms and Structure of Art",
+   "topic": "Carving",
+   "subtopics": [],
+   "status": "elsewhere",
+   "ours": [
+    "s3-visual-art-1-04",
+    "s3-visual-art-1-05",
+    "s3-visual-art-1-06",
+    "s3-visual-art-1-07"
+   ],
+   "why": "four lessons in SS 3"
+  },
+  {
+   "theme": "Forms and Structure of Art",
+   "topic": "Traditional Mural and Body Decoration",
+   "subtopics": [],
+   "status": "elsewhere",
+   "ours": [
+    "s2-visual-art-3-10",
+    "s1-visual-art-3-08",
+    "p1-cultural-and-creative-arts-3-08",
+    "j1-beauty-and-cosmetology-3-04",
+    "j1-beauty-and-cosmetology-3-03",
+    "j2-beauty-and-cosmetology-2-09",
+    "p6-igbo-1-09"
+   ],
+   "why": "Wall painting is taught here, body decoration in JSS Beauty and Cosmetology and Primary 6 Igbo.",
+   "corrected": true
+  },
+  {
+   "theme": "Forms and Structure of Art",
+   "topic": "Traditional Craft of Weaving",
+   "subtopics": [],
+   "status": "elsewhere",
+   "ours": [
+    "s3-visual-art-2-08",
+    "j2-cultural-and-creative-arts-3-02"
+   ],
+   "why": "in SS 3 and JSS 2"
+  },
+  {
+   "theme": "Forms and Structure of Art",
+   "topic": "Basketry",
+   "subtopics": [],
+   "status": "partly",
+   "ours": [
+    "p5-cultural-and-creative-arts-2-03",
+    "j1-cultural-and-creative-arts-1-03"
+   ],
+   "why": "only paper weaving with a basket pattern and short mentions"
+  },
+  {
+   "theme": "Art Appreciation",
+   "topic": "Emergence of Contemporary Nigerian Arts",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "s2-visual-art-2-06",
+    "s2-visual-art-2-07"
+   ],
+   "why": "two lessons"
+  },
+  {
+   "theme": "Art Appreciation",
+   "topic": "Ancient Arts of West Africa",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "s2-visual-art-2-03"
+   ],
+   "why": "taught; Nok and Ife are in SS 1"
+  },
+  {
+   "theme": "Art Appreciation",
+   "topic": "Ancient Arts of Egypt, East and Southern Africa",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "s2-visual-art-2-02",
+    "s2-visual-art-2-04"
+   ],
+   "why": "taught; Egypt also in SS 1 (3-09)"
+  },
+  {
+   "theme": "Artistic Enterprise",
+   "topic": "Digital Portfolio",
+   "subtopics": [],
+   "status": "elsewhere",
+   "ours": [
+    "j3-cultural-and-creative-arts-3-07",
+    "j1-fashion-design-and-garment-making-3-09",
+    "j1-fashion-design-and-garment-making-3-10",
+    "j2-fashion-design-and-garment-making-3-10",
+    "s2-beauty-and-cosmetology-3-05"
+   ],
+   "why": "Portfolios are taught in JSS Fashion Design and SS 2 Beauty; to be adapted to art.",
+   "corrected": true
+  },
+  {
+   "theme": "Artistic Enterprise",
+   "topic": "Entrepreneurship Art",
+   "subtopics": [],
+   "status": "elsewhere",
+   "ours": [
+    "s2-visual-art-2-10",
+    "j3-cultural-and-creative-arts-3-06",
+    "j3-cultural-and-creative-arts-3-07",
+    "s1-beauty-and-cosmetology-3-03"
+   ],
+   "why": "Jobs, contract and copyright here; cost, price and selling in JSS 3; the entrepreneur in SS 1 Beauty.",
+   "corrected": true
+  }
+ ],
+ "extra": [
+  {
+   "id": "s2-visual-art-1-01",
+   "topic": "The Human Head: Proportions and planes of the head",
+   "new_class": "none"
+  },
+  {
+   "id": "s2-visual-art-1-07",
+   "topic": "Colour: Mixing, temperature and colour schemes in use",
+   "new_class": "SS 1, colour relationships"
+  },
+  {
+   "id": "s2-visual-art-2-01",
+   "topic": "African Art: Rock art as a witness: reading and recording old pictures",
+   "new_class": "none"
+  },
+  {
+   "id": "s2-visual-art-2-08",
+   "topic": "Art Appreciation and Criticism: Comparing two works in writing",
+   "new_class": "none"
+  },
+  {
+   "id": "s2-visual-art-2-09",
+   "topic": "Museums and Monuments: Keeping the art of a nation",
+   "new_class": "SS 1, museum and gallery"
+  },
+  {
+   "id": "s2-visual-art-3-04",
+   "topic": "Ceramics: Decorating, glazing and firing",
+   "new_class": "none"
+  },
+  {
+   "id": "s2-visual-art-3-07",
+   "topic": "Graphic Design: Packaging: a box for a product",
+   "new_class": "SS 2, graphics (further practice)"
+  }
+ ],
+ "fit": "add lessons",
+ "proposal": [
+  {
+   "action": "keep",
+   "topic": "Perspective",
+   "from": [
+    "s2-visual-art-1-04",
+    "s2-visual-art-1-05"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Still Life Painting",
+   "from": [
+    "s2-visual-art-1-08"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Nature Study",
+   "from": [
+    "s2-visual-art-1-06"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Figure Painting",
+   "from": [
+    "s2-visual-art-1-02",
+    "s2-visual-art-1-03",
+    "s3-visual-art-1-03"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Imaginative Painting Composition",
+   "from": [
+    "s2-visual-art-1-09",
+    "s2-visual-art-1-10"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "write",
+   "topic": "Composition with Geometric Shapes 2D and 3D",
+   "from": [
+    "s1-visual-art-1-05"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Modelling",
+   "from": [
+    "s2-visual-art-3-01",
+    "s2-visual-art-3-03"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Sculpture",
+   "from": [
+    "s2-visual-art-3-02",
+    "s2-visual-art-3-01"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Graphics",
+   "from": [
+    "s2-visual-art-3-05",
+    "s2-visual-art-3-06",
+    "s3-visual-art-2-06"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "write",
+   "topic": "Fundamentals in Traditional Art Forms",
+   "from": [
+    "s2-visual-art-2-05",
+    "j1-cultural-and-creative-arts-1-03"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Indigenous Decorative Motifs",
+   "from": [
+    "j3-cultural-and-creative-arts-1-05",
+    "j3-cultural-and-creative-arts-1-06"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Textile Design Approaches",
+   "from": [
+    "s2-visual-art-3-08",
+    "s2-visual-art-3-09",
+    "j3-cultural-and-creative-arts-3-01",
+    "j3-cultural-and-creative-arts-3-02",
+    "s1-visual-art-3-07"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Calabash Decoration",
+   "from": [
+    "p5-cultural-and-creative-arts-3-09"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Carving",
+   "from": [
+    "s3-visual-art-1-04",
+    "s3-visual-art-1-05",
+    "s3-visual-art-1-06",
+    "s3-visual-art-1-07"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Traditional Mural and Body Decoration",
+   "from": [
+    "s2-visual-art-3-10",
+    "s1-visual-art-3-08",
+    "p1-cultural-and-creative-arts-3-08",
+    "j1-beauty-and-cosmetology-3-04",
+    "j1-beauty-and-cosmetology-3-03",
+    "j2-beauty-and-cosmetology-2-09",
+    "p6-igbo-1-09"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Traditional Craft of Weaving",
+   "from": [
+    "s3-visual-art-2-08",
+    "j2-cultural-and-creative-arts-3-02"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "write",
+   "topic": "Basketry",
+   "from": [
+    "p5-cultural-and-creative-arts-2-03",
+    "j1-cultural-and-creative-arts-1-03"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Emergence of Contemporary Nigerian Arts",
+   "from": [
+    "s2-visual-art-2-06",
+    "s2-visual-art-2-07"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Ancient Arts of West Africa",
+   "from": [
+    "s2-visual-art-2-03"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Ancient Arts of Egypt, East and Southern Africa",
+   "from": [
+    "s2-visual-art-2-02",
+    "s2-visual-art-2-04"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "adapt",
+   "topic": "Digital Portfolio",
+   "from": [
+    "j3-cultural-and-creative-arts-3-07",
+    "j1-fashion-design-and-garment-making-3-09",
+    "j1-fashion-design-and-garment-making-3-10",
+    "j2-fashion-design-and-garment-making-3-10",
+    "s2-beauty-and-cosmetology-3-05"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Entrepreneurship Art",
+   "from": [
+    "s2-visual-art-2-10",
+    "j3-cultural-and-creative-arts-3-06",
+    "j3-cultural-and-creative-arts-3-07",
+    "s1-beauty-and-cosmetology-3-03"
+   ],
+   "lessons": 1
+  }
+ ],
+ "note": " lessons 0 = joined with the neighbouring topic, or its note is already counted.",
+ "checked": true
+}

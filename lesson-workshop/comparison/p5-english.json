@@ -1,0 +1,492 @@
+{
+ "set": "p5-english",
+ "source": "https://lmis.nerdcportals.com.ng/viewer/pry_5/1",
+ "official": [
+  {
+   "theme": "Grammatical Accuracy",
+   "topic": "Correct use of tenses",
+   "subtopics": [
+    "simple",
+    "continuous",
+    "past",
+    "present",
+    "future"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "p4-english-1-08",
+    "p4-english-2-02",
+    "p4-english-3-01",
+    "p3-english-2-03",
+    "j1-english-2-09",
+    "j1-english-3-01"
+   ],
+   "why": "Taught in Primary 3, Primary 4 and JSS 1, not in Primary 5."
+  },
+  {
+   "theme": "Grammatical Accuracy",
+   "topic": "Present perfect and past perfect",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "p5-english-3-01"
+   ],
+   "why": "Taught."
+  },
+  {
+   "theme": "Grammatical Accuracy",
+   "topic": "Vocabulary development",
+   "subtopics": [
+    "context clues",
+    "money and banking words"
+   ],
+   "status": "partly",
+   "ours": [
+    "p5-english-1-09"
+   ],
+   "why": "Context clues are taught, words of money and banking are not."
+  },
+  {
+   "theme": "Grammatical Accuracy",
+   "topic": "Regular and irregular verbs",
+   "subtopics": [],
+   "status": "elsewhere",
+   "ours": [
+    "p6-english-1-05",
+    "p4-english-2-02"
+   ],
+   "why": "Taught in Primary 6 and touched in Primary 4."
+  },
+  {
+   "theme": "Grammatical Accuracy",
+   "topic": "Adverbs",
+   "subtopics": [
+    "types",
+    "functions"
+   ],
+   "status": "partly",
+   "ours": [
+    "p5-english-1-03",
+    "p4-english-2-08",
+    "j1-english-2-01"
+   ],
+   "why": "Only touched; the kinds of adverbs are taught in other classes."
+  },
+  {
+   "theme": "Grammatical Accuracy",
+   "topic": "Subject and verb concord",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "p5-english-3-08"
+   ],
+   "why": "Taught."
+  },
+  {
+   "theme": "Grammatical Accuracy",
+   "topic": "Complex sentences",
+   "subtopics": [],
+   "status": "partly",
+   "ours": [
+    "p5-english-3-06",
+    "j3-english-2-08"
+   ],
+   "why": "Sentences are joined, but main and dependent clause are not taught."
+  },
+  {
+   "theme": "Grammatical Accuracy",
+   "topic": "Active and passive voice",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "p5-english-2-05"
+   ],
+   "why": "Taught."
+  },
+  {
+   "theme": "Listening and Speaking",
+   "topic": "Telephone conversations",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "p5-english-2-06"
+   ],
+   "why": "Taught."
+  },
+  {
+   "theme": "Listening and Speaking",
+   "topic": "Debates",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "p5-english-3-07"
+   ],
+   "why": "Taught."
+  },
+  {
+   "theme": "Reading",
+   "topic": "Fictional passages",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "p5-english-1-04",
+    "p5-english-2-04"
+   ],
+   "why": "Stories with questions."
+  },
+  {
+   "theme": "Reading",
+   "topic": "Non-fictional passages",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "p5-english-1-08",
+    "p5-english-3-04"
+   ],
+   "why": "Factual texts with questions."
+  },
+  {
+   "theme": "Reading",
+   "topic": "Paraphrasing",
+   "subtopics": [],
+   "status": "partly",
+   "ours": [
+    "p5-english-1-04",
+    "p5-english-3-10"
+   ],
+   "why": "Pupils answer in their own words; paraphrasing itself is not taught."
+  },
+  {
+   "theme": "Reading",
+   "topic": "Registers",
+   "subtopics": [
+    "capital market",
+    "family",
+    "social media",
+    "sports",
+    "court"
+   ],
+   "status": "partly",
+   "ours": [
+    "p6-english-3-02",
+    "p5-social-and-citizenship-studies-3-09"
+   ],
+   "why": "Primary 6 teaches words of hospital, court, farm and tailor; stock market words are touched in social studies; sports, social media and family words are not taught."
+  },
+  {
+   "theme": "Writing",
+   "topic": "Guided composition",
+   "subtopics": [
+    "given topics of today, such as climate and saving"
+   ],
+   "status": "partly",
+   "ours": [
+    "p5-english-1-10",
+    "p5-english-2-09"
+   ],
+   "why": "Guided writing is taught, but not on the listed topics."
+  },
+  {
+   "theme": "Writing",
+   "topic": "Guided formal letter",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "p5-english-2-02"
+   ],
+   "why": "Taught."
+  },
+  {
+   "theme": "Writing",
+   "topic": "Narrative essay",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "p5-english-2-09"
+   ],
+   "why": "Taught."
+  },
+  {
+   "theme": "Writing",
+   "topic": "Descriptive adjectives",
+   "subtopics": [],
+   "status": "elsewhere",
+   "ours": [
+    "p4-english-2-04"
+   ],
+   "why": "Taught in Primary 4, only touched here."
+  },
+  {
+   "theme": "Writing",
+   "topic": "Descriptive composition",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "p5-english-1-10"
+   ],
+   "why": "Taught."
+  },
+  {
+   "theme": "Writing",
+   "topic": "Formal invitations",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "p5-english-2-07",
+    "p5-english-2-10"
+   ],
+   "why": "Writing and answering are taught."
+  },
+  {
+   "theme": "Writing",
+   "topic": "Letters of congratulation and sympathy",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "p5-english-3-02",
+    "p5-english-3-05"
+   ],
+   "why": "Both are taught."
+  }
+ ],
+ "extra": [
+  {
+   "id": "p5-english-1-01",
+   "topic": "Giving ideas, agreeing and disagreeing politely; stress that changes the meaning",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p5-english-1-02",
+   "topic": "One sound with many spellings, one spelling with many sounds",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p5-english-1-05",
+   "topic": "First, second and third letters; finding a word in a dictionary",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p5-english-1-06",
+   "topic": "Talking about myself and my family",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p5-english-1-07",
+   "topic": "Things and people that are equal in some way",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p5-english-2-01",
+   "topic": "Writing the exact words of a speaker",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p5-english-2-03",
+   "topic": "Telling what somebody said",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p5-english-2-08",
+   "topic": "Letters that hide and letters that change their sound",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p5-english-3-03",
+   "topic": "It was so heavy that nobody could lift it",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p5-english-3-09",
+   "topic": "Writing facts about oneself in the right place",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  }
+ ],
+ "fit": "add lessons",
+ "proposal": [
+  {
+   "action": "adapt",
+   "topic": "Correct use of tenses",
+   "from": [
+    "p4-english-1-08",
+    "p4-english-2-02",
+    "p4-english-3-01",
+    "p3-english-2-03",
+    "j1-english-2-09",
+    "j1-english-3-01"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Present perfect and past perfect",
+   "from": [
+    "p5-english-3-01"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Vocabulary development",
+   "from": [
+    "p5-english-1-09"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Regular and irregular verbs",
+   "from": [
+    "p6-english-1-05",
+    "p4-english-2-02"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Adverbs",
+   "from": [
+    "p5-english-1-03",
+    "p4-english-2-08",
+    "j1-english-2-01"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Subject and verb concord",
+   "from": [
+    "p5-english-3-08"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Complex sentences",
+   "from": [
+    "p5-english-3-06",
+    "j3-english-2-08"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Active and passive voice",
+   "from": [
+    "p5-english-2-05"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Telephone conversations",
+   "from": [
+    "p5-english-2-06"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Debates",
+   "from": [
+    "p5-english-3-07"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Fictional passages",
+   "from": [
+    "p5-english-1-04",
+    "p5-english-2-04"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Non-fictional passages",
+   "from": [
+    "p5-english-1-08",
+    "p5-english-3-04"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "write",
+   "topic": "Paraphrasing",
+   "from": [
+    "p5-english-1-04",
+    "p5-english-3-10"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "write",
+   "topic": "Registers",
+   "from": [
+    "p6-english-3-02",
+    "p5-social-and-citizenship-studies-3-09"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "adapt",
+   "topic": "Guided composition",
+   "from": [
+    "p5-english-1-10",
+    "p5-english-2-09"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Guided formal letter",
+   "from": [
+    "p5-english-2-02"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Narrative essay",
+   "from": [
+    "p5-english-2-09"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Descriptive adjectives",
+   "from": [
+    "p4-english-2-04"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Descriptive composition",
+   "from": [
+    "p5-english-1-10"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Formal invitations",
+   "from": [
+    "p5-english-2-07",
+    "p5-english-2-10"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Letters of congratulation and sympathy",
+   "from": [
+    "p5-english-3-02",
+    "p5-english-3-05"
+   ],
+   "lessons": 2
+  }
+ ],
+ "checked": true
+}

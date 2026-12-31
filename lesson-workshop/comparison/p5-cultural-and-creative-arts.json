@@ -1,0 +1,337 @@
+{
+ "set": "p5-cultural-and-creative-arts",
+ "source": "https://lmis.nerdcportals.com.ng/viewer/pry_5/12",
+ "official": [
+  {
+   "theme": "Arts and Crafts",
+   "topic": "Technology in art",
+   "subtopics": [],
+   "status": "partly",
+   "ours": [
+    "s3-visual-art-2-06",
+    "s3-visual-art-2-10",
+    "s1-visual-art-2-10"
+   ],
+   "why": "Computer design, photography and graphic design are taught in senior classes only; nothing explains technology in art to children."
+  },
+  {
+   "theme": "Arts and Crafts",
+   "topic": "Forms of arts",
+   "subtopics": [],
+   "status": "elsewhere",
+   "ours": [
+    "p4-cultural-and-creative-arts-1-03"
+   ],
+   "why": "Taught in Primary 4."
+  },
+  {
+   "theme": "Arts and Crafts",
+   "topic": "Still life and landscape",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "p5-cultural-and-creative-arts-1-02",
+    "p5-cultural-and-creative-arts-1-03"
+   ],
+   "why": "Taught."
+  },
+  {
+   "theme": "Arts and Crafts",
+   "topic": "Mosaic",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "p5-cultural-and-creative-arts-2-04",
+    "p5-cultural-and-creative-arts-2-05"
+   ],
+   "why": "Taught."
+  },
+  {
+   "theme": "Arts and Crafts",
+   "topic": "Sculpture",
+   "subtopics": [],
+   "status": "elsewhere",
+   "ours": [
+    "s1-visual-art-3-04",
+    "s3-visual-art-3-06"
+   ],
+   "why": "Taught only in senior Visual Art; a new lesson for children is needed."
+  },
+  {
+   "theme": "Arts and Crafts",
+   "topic": "Beadwork",
+   "subtopics": [],
+   "status": "elsewhere",
+   "ours": [
+    "p3-cultural-and-creative-arts-2-05",
+    "j1-cultural-and-creative-arts-3-02"
+   ],
+   "why": "Taught in Primary 3 and JSS 1."
+  },
+  {
+   "theme": "Arts and Crafts",
+   "topic": "Calabash decoration",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "p5-cultural-and-creative-arts-3-09",
+    "p5-cultural-and-creative-arts-3-10"
+   ],
+   "why": "Taught."
+  },
+  {
+   "theme": "Visual Arts",
+   "topic": "Principles of arts",
+   "subtopics": [],
+   "status": "elsewhere",
+   "ours": [
+    "p4-cultural-and-creative-arts-1-07",
+    "p4-cultural-and-creative-arts-1-08"
+   ],
+   "why": "Taught in Primary 4."
+  },
+  {
+   "theme": "Visual Arts",
+   "topic": "Card making",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "p5-cultural-and-creative-arts-1-04",
+    "p5-cultural-and-creative-arts-1-05"
+   ],
+   "why": "Taught."
+  },
+  {
+   "theme": "Performing Arts and Entertainment",
+   "topic": "Music practice",
+   "subtopics": [
+    "folk",
+    "sacred",
+    "secular",
+    "jazz"
+   ],
+   "status": "partly",
+   "ours": [
+    "p5-cultural-and-creative-arts-1-06",
+    "p5-cultural-and-creative-arts-1-07",
+    "j2-cultural-and-creative-arts-1-09"
+   ],
+   "why": "Folk songs only; other kinds are in JSS 2."
+  },
+  {
+   "theme": "Performing Arts and Entertainment",
+   "topic": "The clef",
+   "subtopics": [],
+   "status": "elsewhere",
+   "ours": [
+    "j1-cultural-and-creative-arts-1-07"
+   ],
+   "why": "Taught in JSS 1."
+  }
+ ],
+ "extra": [
+  {
+   "id": "p5-cultural-and-creative-arts-1-01",
+   "topic": "Six types of drawings and what they are for",
+   "new_class": "Primary 4 (Drawing)"
+  },
+  {
+   "id": "p5-cultural-and-creative-arts-1-08",
+   "topic": "The ladder of eight sounds",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p5-cultural-and-creative-arts-1-09",
+   "topic": "Writing and creating a tune",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p5-cultural-and-creative-arts-1-10",
+   "topic": "Notes and their values",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p5-cultural-and-creative-arts-2-01",
+   "topic": "Rests, bars and rhythms of our own",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p5-cultural-and-creative-arts-2-02",
+   "topic": "Plain weave: a small mat",
+   "new_class": "Primary 4 (Weaving)"
+  },
+  {
+   "id": "p5-cultural-and-creative-arts-2-03",
+   "topic": "Weaving patterns: basket and twill",
+   "new_class": "Primary 4 (Weaving)"
+  },
+  {
+   "id": "p5-cultural-and-creative-arts-2-06",
+   "topic": "Body, action, space, time and energy",
+   "new_class": "Primary 4 (Dance)"
+  },
+  {
+   "id": "p5-cultural-and-creative-arts-2-07",
+   "topic": "Posture, balance, turning and landing",
+   "new_class": "Primary 4 (Dance)"
+  },
+  {
+   "id": "p5-cultural-and-creative-arts-2-08",
+   "topic": "A small movement that says something",
+   "new_class": "Primary 4 (Dance)"
+  },
+  {
+   "id": "p5-cultural-and-creative-arts-2-09",
+   "topic": "From motifs to a class dance: The Farming Year",
+   "new_class": "Primary 4 (Dance)"
+  },
+  {
+   "id": "p5-cultural-and-creative-arts-2-10",
+   "topic": "Meaning and objectives",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p5-cultural-and-creative-arts-3-01",
+   "topic": "Types of apprenticeship and their importance",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p5-cultural-and-creative-arts-3-02",
+   "topic": "The actor's tools: body, voice and mind",
+   "new_class": "Primary 4 (Drama)"
+  },
+  {
+   "id": "p5-cultural-and-creative-arts-3-03",
+   "topic": "Becoming somebody else for a moment",
+   "new_class": "Primary 4 (Drama)"
+  },
+  {
+   "id": "p5-cultural-and-creative-arts-3-04",
+   "topic": "Trying out a problem before it is real",
+   "new_class": "Primary 4 (Drama)"
+  },
+  {
+   "id": "p5-cultural-and-creative-arts-3-05",
+   "topic": "Building a character from outside and inside",
+   "new_class": "Primary 4 (Drama)"
+  },
+  {
+   "id": "p5-cultural-and-creative-arts-3-06",
+   "topic": "A play about honesty and good work: the plan",
+   "new_class": "Primary 4 (Drama)"
+  },
+  {
+   "id": "p5-cultural-and-creative-arts-3-07",
+   "topic": "Lines, rehearsal and performance",
+   "new_class": "Primary 4 (Drama)"
+  },
+  {
+   "id": "p5-cultural-and-creative-arts-3-08",
+   "topic": "Houses that fit land, weather and people",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  }
+ ],
+ "fit": "rebuild the year",
+ "proposal": [
+  {
+   "action": "write",
+   "topic": "Technology in art",
+   "from": [
+    "s3-visual-art-2-06",
+    "s3-visual-art-2-10",
+    "s1-visual-art-2-10"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "adapt",
+   "topic": "Forms of arts",
+   "from": [
+    "p4-cultural-and-creative-arts-1-03"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Still life and landscape",
+   "from": [
+    "p5-cultural-and-creative-arts-1-02",
+    "p5-cultural-and-creative-arts-1-03"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Mosaic",
+   "from": [
+    "p5-cultural-and-creative-arts-2-04",
+    "p5-cultural-and-creative-arts-2-05"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "write",
+   "topic": "Sculpture",
+   "from": [
+    "s1-visual-art-3-04",
+    "s3-visual-art-3-06"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "adapt",
+   "topic": "Beadwork",
+   "from": [
+    "p3-cultural-and-creative-arts-2-05",
+    "j1-cultural-and-creative-arts-3-02"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Calabash decoration",
+   "from": [
+    "p5-cultural-and-creative-arts-3-09",
+    "p5-cultural-and-creative-arts-3-10"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "adapt",
+   "topic": "Principles of arts",
+   "from": [
+    "p4-cultural-and-creative-arts-1-07",
+    "p4-cultural-and-creative-arts-1-08"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Card making",
+   "from": [
+    "p5-cultural-and-creative-arts-1-04",
+    "p5-cultural-and-creative-arts-1-05"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "adapt",
+   "topic": "Music practice",
+   "from": [
+    "p5-cultural-and-creative-arts-1-06",
+    "p5-cultural-and-creative-arts-1-07",
+    "j2-cultural-and-creative-arts-1-09"
+   ],
+   "lessons": 3
+  },
+  {
+   "action": "adapt",
+   "topic": "The clef",
+   "from": [
+    "j1-cultural-and-creative-arts-1-07"
+   ],
+   "lessons": 1
+  }
+ ],
+ "checked": true
+}

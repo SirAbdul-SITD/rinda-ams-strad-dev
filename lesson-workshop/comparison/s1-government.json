@@ -1,0 +1,716 @@
+{
+ "set": "s1-government",
+ "source": "https://lmis.nerdcportals.com.ng/viewer/sss_1/16",
+ "official": [
+  {
+   "theme": "Political Concepts and Principles",
+   "topic": "Government",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "s1-government-1-01",
+    "s1-government-1-03"
+   ],
+   "why": "taught in this class"
+  },
+  {
+   "theme": "Political Concepts and Principles",
+   "topic": "Government as a process / academic field of study",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "s1-government-1-02"
+   ],
+   "why": "taught in this class"
+  },
+  {
+   "theme": "Political Concepts and Principles",
+   "topic": "Power",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "s1-government-1-04"
+   ],
+   "why": "taught in this class"
+  },
+  {
+   "theme": "Political Concepts and Principles",
+   "topic": "Authority",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "s1-government-1-05"
+   ],
+   "why": "taught in this class"
+  },
+  {
+   "theme": "Political Concepts and Principles",
+   "topic": "Legitimacy",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "s1-government-1-06"
+   ],
+   "why": "taught in this class"
+  },
+  {
+   "theme": "Political Concepts and Principles",
+   "topic": "Sovereignty",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "s1-government-1-07"
+   ],
+   "why": "taught in this class"
+  },
+  {
+   "theme": "Political Concepts and Principles",
+   "topic": "Democracy",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "s1-government-1-08"
+   ],
+   "why": "taught in this class"
+  },
+  {
+   "theme": "Political Concepts and Principles",
+   "topic": "Economic system: Communalism",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "s1-government-1-10"
+   ],
+   "why": "taught in this class"
+  },
+  {
+   "theme": "Political Concepts and Principles",
+   "topic": "Economic system: Feudalism",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "s1-government-1-10"
+   ],
+   "why": "taught in this class"
+  },
+  {
+   "theme": "Political Concepts and Principles",
+   "topic": "Economic system: Capitalism",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "s1-government-2-01"
+   ],
+   "why": "taught in this class"
+  },
+  {
+   "theme": "Political Concepts and Principles",
+   "topic": "Economic system: Socialism",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "s1-government-2-01"
+   ],
+   "why": "taught in this class"
+  },
+  {
+   "theme": "Political Concepts and Principles",
+   "topic": "Economic system: Communism",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "s1-government-2-02"
+   ],
+   "why": "taught in this class"
+  },
+  {
+   "theme": "Political Concepts and Principles",
+   "topic": "Political system: Oligarchy",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "s1-government-2-03"
+   ],
+   "why": "taught; its kinds only briefly"
+  },
+  {
+   "theme": "Political Concepts and Principles",
+   "topic": "Political system: Fascism",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "s1-government-2-03"
+   ],
+   "why": "taught; its kinds only briefly"
+  },
+  {
+   "theme": "Political Concepts and Principles",
+   "topic": "Political system: Totalitarianism",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "s1-government-2-03"
+   ],
+   "why": "taught in this class"
+  },
+  {
+   "theme": "Political Concepts and Principles",
+   "topic": "Systems of government: Unitary",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "s1-government-2-04"
+   ],
+   "why": "taught; sharing of resources only briefly"
+  },
+  {
+   "theme": "Political Concepts and Principles",
+   "topic": "Systems of government: Federalism",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "s1-government-2-05"
+   ],
+   "why": "taught; sharing of resources only briefly"
+  },
+  {
+   "theme": "Political Concepts and Principles",
+   "topic": "Systems of government: Confederalism",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "s1-government-2-06"
+   ],
+   "why": "taught in this class"
+  },
+  {
+   "theme": "Political Concepts and Principles",
+   "topic": "Systems of government: Monarchy",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "s1-government-2-09"
+   ],
+   "why": "taught in this class"
+  },
+  {
+   "theme": "Political Concepts and Principles",
+   "topic": "Systems of government: Republicanism",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "s1-government-2-09"
+   ],
+   "why": "taught in this class"
+  },
+  {
+   "theme": "Political Concepts and Principles",
+   "topic": "Systems of government: Presidential",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "s1-government-2-07"
+   ],
+   "why": "taught in this class"
+  },
+  {
+   "theme": "Political Concepts and Principles",
+   "topic": "Systems of government: Parliamentary",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "s1-government-2-08"
+   ],
+   "why": "taught in this class"
+  },
+  {
+   "theme": "Political Concepts and Principles",
+   "topic": "Structure and organization of government: Executive",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "s1-government-3-01"
+   ],
+   "why": "taught in this class"
+  },
+  {
+   "theme": "Political Concepts and Principles",
+   "topic": "Structure and organization of government: Legislature",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "s1-government-3-02"
+   ],
+   "why": "taught in this class"
+  },
+  {
+   "theme": "Political Concepts and Principles",
+   "topic": "Structure and organization of government: Judiciary",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "s1-government-3-03"
+   ],
+   "why": "taught in this class"
+  },
+  {
+   "theme": "Political Concepts and Principles",
+   "topic": "Separation of power",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "s1-government-3-06"
+   ],
+   "why": "taught in this class"
+  },
+  {
+   "theme": "Political Concepts and Principles",
+   "topic": "Representative government",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "s1-government-3-08"
+   ],
+   "why": "taught in this class"
+  },
+  {
+   "theme": "Political Concepts and Principles",
+   "topic": "Centralization and decentralization",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "s1-government-2-06"
+   ],
+   "why": "taught in this class"
+  },
+  {
+   "theme": "Political Concepts and Principles",
+   "topic": "Delegated legislation",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "s1-government-3-04"
+   ],
+   "why": "taught in this class"
+  },
+  {
+   "theme": "Political Concepts and Principles",
+   "topic": "Constitutions",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "s1-government-2-10"
+   ],
+   "why": "taught in this class"
+  },
+  {
+   "theme": "Political Concepts and Principles",
+   "topic": "Constitutionalism",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "s1-government-2-10"
+   ],
+   "why": "taught in this class"
+  },
+  {
+   "theme": "Political Concepts and Principles",
+   "topic": "Fundamental Human Rights",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "s1-government-3-07"
+   ],
+   "why": "taught in this class"
+  },
+  {
+   "theme": "Political Concepts and Principles",
+   "topic": "Political Participation",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "s1-government-3-08"
+   ],
+   "why": "taught in this class"
+  },
+  {
+   "theme": "Political Concepts and Principles",
+   "topic": "Citizenship",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "s1-government-3-07"
+   ],
+   "why": "taught in this class"
+  },
+  {
+   "theme": "Political Concepts and Principles",
+   "topic": "Rule of law",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "s1-government-3-05"
+   ],
+   "why": "taught in this class"
+  },
+  {
+   "theme": "Political Concepts and Principles",
+   "topic": "Political culture and political socialization",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "s1-government-1-09"
+   ],
+   "why": "taught in this class"
+  },
+  {
+   "theme": "Political Parties, Pressure Groups and Elections",
+   "topic": "Political Parties",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "s1-government-3-09"
+   ],
+   "why": "taught in this class"
+  },
+  {
+   "theme": "Political Parties, Pressure Groups and Elections",
+   "topic": "Party System",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "s1-government-3-09"
+   ],
+   "why": "same lesson"
+  },
+  {
+   "theme": "Political Parties, Pressure Groups and Elections",
+   "topic": "Pressure Group",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "s1-government-3-10"
+   ],
+   "why": "full lesson"
+  }
+ ],
+ "extra": [],
+ "fit": "good",
+ "proposal": [
+  {
+   "action": "keep",
+   "topic": "Government",
+   "from": [
+    "s1-government-1-01",
+    "s1-government-1-03"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Government as a process / academic field of study",
+   "from": [
+    "s1-government-1-02"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Power",
+   "from": [
+    "s1-government-1-04"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Authority",
+   "from": [
+    "s1-government-1-05"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Legitimacy",
+   "from": [
+    "s1-government-1-06"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Sovereignty",
+   "from": [
+    "s1-government-1-07"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Democracy",
+   "from": [
+    "s1-government-1-08"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Economic system: Communalism",
+   "from": [
+    "s1-government-1-10"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Economic system: Feudalism",
+   "from": [
+    "s1-government-1-10"
+   ],
+   "lessons": 0
+  },
+  {
+   "action": "keep",
+   "topic": "Economic system: Capitalism",
+   "from": [
+    "s1-government-2-01"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Economic system: Socialism",
+   "from": [
+    "s1-government-2-01"
+   ],
+   "lessons": 0
+  },
+  {
+   "action": "keep",
+   "topic": "Economic system: Communism",
+   "from": [
+    "s1-government-2-02"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Political system: Oligarchy",
+   "from": [
+    "s1-government-2-03"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Political system: Fascism",
+   "from": [
+    "s1-government-2-03"
+   ],
+   "lessons": 0
+  },
+  {
+   "action": "keep",
+   "topic": "Political system: Totalitarianism",
+   "from": [
+    "s1-government-2-03"
+   ],
+   "lessons": 0
+  },
+  {
+   "action": "keep",
+   "topic": "Systems of government: Unitary",
+   "from": [
+    "s1-government-2-04"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Systems of government: Federalism",
+   "from": [
+    "s1-government-2-05"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Systems of government: Confederalism",
+   "from": [
+    "s1-government-2-06"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Systems of government: Monarchy",
+   "from": [
+    "s1-government-2-09"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Systems of government: Republicanism",
+   "from": [
+    "s1-government-2-09"
+   ],
+   "lessons": 0
+  },
+  {
+   "action": "keep",
+   "topic": "Systems of government: Presidential",
+   "from": [
+    "s1-government-2-07"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Systems of government: Parliamentary",
+   "from": [
+    "s1-government-2-08"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Structure and organization of government: Executive",
+   "from": [
+    "s1-government-3-01"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Structure and organization of government: Legislature",
+   "from": [
+    "s1-government-3-02"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Structure and organization of government: Judiciary",
+   "from": [
+    "s1-government-3-03"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Separation of power",
+   "from": [
+    "s1-government-3-06"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Representative government",
+   "from": [
+    "s1-government-3-08"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Centralization and decentralization",
+   "from": [
+    "s1-government-2-06"
+   ],
+   "lessons": 0
+  },
+  {
+   "action": "keep",
+   "topic": "Delegated legislation",
+   "from": [
+    "s1-government-3-04"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Constitutions",
+   "from": [
+    "s1-government-2-10"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Constitutionalism",
+   "from": [
+    "s1-government-2-10"
+   ],
+   "lessons": 0
+  },
+  {
+   "action": "keep",
+   "topic": "Fundamental Human Rights",
+   "from": [
+    "s1-government-3-07"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Political Participation",
+   "from": [
+    "s1-government-3-08"
+   ],
+   "lessons": 0
+  },
+  {
+   "action": "keep",
+   "topic": "Citizenship",
+   "from": [
+    "s1-government-3-07"
+   ],
+   "lessons": 0
+  },
+  {
+   "action": "keep",
+   "topic": "Rule of law",
+   "from": [
+    "s1-government-3-05"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Political culture and political socialization",
+   "from": [
+    "s1-government-1-09"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Political Parties",
+   "from": [
+    "s1-government-3-09"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Party System",
+   "from": [
+    "s1-government-3-09"
+   ],
+   "lessons": 0
+  },
+  {
+   "action": "keep",
+   "topic": "Pressure Group",
+   "from": [
+    "s1-government-3-10"
+   ],
+   "lessons": 1
+  }
+ ],
+ "note": " lessons 0 = joined with the neighbouring topic, or its note is already counted.",
+ "checked": true
+}

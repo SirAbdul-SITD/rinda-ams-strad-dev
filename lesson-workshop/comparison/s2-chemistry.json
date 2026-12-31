@@ -1,0 +1,508 @@
+{
+ "set": "s2-chemistry",
+ "source": "lmis.nerdcportals.com.ng/viewer/sss_2/7",
+ "official": [
+  {
+   "theme": "The Chemical World",
+   "topic": "Chemical Substances",
+   "subtopics": [
+    "food as a chemical substance",
+    "additives",
+    "uses",
+    "hazards"
+   ],
+   "status": "partly",
+   "ours": [
+    "s2-foods-and-nutrition-3-09",
+    "s3-chemistry-2-10"
+   ],
+   "why": "preservatives are taught in Foods and Nutrition // the chemistry of food and additives"
+  },
+  {
+   "theme": "The Chemical World",
+   "topic": "Periodic Table and Periodicity",
+   "subtopics": [
+    "groups",
+    "families",
+    "trends",
+    "diagonal relationship"
+   ],
+   "status": "partly",
+   "ours": [
+    "s2-chemistry-1-01",
+    "s2-chemistry-1-02"
+   ],
+   "why": "table, families and trends are taught // lanthanides, actinides and the diagonal relationship, a step to add"
+  },
+  {
+   "theme": "The Chemical World",
+   "topic": "Mass-Volume Relationship",
+   "subtopics": [
+    "mole",
+    "molarity",
+    "molality",
+    "STP",
+    "relative density"
+   ],
+   "status": "partly",
+   "ours": [
+    "s2-chemistry-1-03",
+    "s2-chemistry-1-04",
+    "s2-chemistry-2-01"
+   ],
+   "why": "mole, molar volume and molarity are taught // molality and relative density of gases"
+  },
+  {
+   "theme": "The Chemical World",
+   "topic": "Ionic Theory",
+   "subtopics": [
+    "electrolytes",
+    "ions"
+   ],
+   "status": "here",
+   "ours": [
+    "s2-chemistry-3-04"
+   ],
+   "why": "taught fully"
+  },
+  {
+   "theme": "The Chemical World",
+   "topic": "Oxidation and Reduction",
+   "subtopics": [
+    "oxidation number",
+    "agents",
+    "half equations"
+   ],
+   "status": "here",
+   "ours": [
+    "s2-chemistry-3-02",
+    "s2-chemistry-3-03"
+   ],
+   "why": "taught fully"
+  },
+  {
+   "theme": "Chemistry and Environment",
+   "topic": "Water",
+   "subtopics": [
+    "solvent",
+    "solubility",
+    "hardness"
+   ],
+   "status": "partly",
+   "ours": [
+    "s2-chemistry-2-04",
+    "s1-chemistry-3-08"
+   ],
+   "why": "solubility is taught // hard and soft water, now in SS 1"
+  },
+  {
+   "theme": "Chemistry and Environment",
+   "topic": "Air",
+   "subtopics": [
+    "composition",
+    "properties",
+    "flame and its zones"
+   ],
+   "status": "partly",
+   "ours": [
+    "s2-chemistry-2-05"
+   ],
+   "why": "air is taught // the zones of a flame, one step to add to an existing lesson"
+  },
+  {
+   "theme": "Chemistry and Environment",
+   "topic": "Hydrogen",
+   "subtopics": [
+    "making",
+    "properties",
+    "uses"
+   ],
+   "status": "here",
+   "ours": [
+    "s2-chemistry-2-06"
+   ],
+   "why": "taught fully (newer industrial ways are small additions)"
+  },
+  {
+   "theme": "Chemistry and Environment",
+   "topic": "Oxygen",
+   "subtopics": [
+    "making",
+    "oxides",
+    "uses"
+   ],
+   "status": "here",
+   "ours": [
+    "s2-chemistry-2-07"
+   ],
+   "why": "taught fully"
+  },
+  {
+   "theme": "Chemistry and Environment",
+   "topic": "Halogens",
+   "subtopics": [
+    "chlorine",
+    "halides",
+    "interhalogen compounds",
+    "uses"
+   ],
+   "status": "partly",
+   "ours": [
+    "s2-chemistry-2-08"
+   ],
+   "why": "chlorine and halides are taught // interhalogen compounds, one step to add to an existing lesson"
+  },
+  {
+   "theme": "Chemistry and Environment",
+   "topic": "Nitrogen",
+   "subtopics": [
+    "ammonia",
+    "nitric acid",
+    "uses"
+   ],
+   "status": "here",
+   "ours": [
+    "s2-chemistry-2-09",
+    "s2-chemistry-2-10"
+   ],
+   "why": "taught fully"
+  },
+  {
+   "theme": "Chemistry and Environment",
+   "topic": "Sulphur",
+   "subtopics": [
+    "allotropes",
+    "oxides",
+    "sulphuric acid"
+   ],
+   "status": "here",
+   "ours": [
+    "s2-chemistry-3-01"
+   ],
+   "why": "taught fully"
+  },
+  {
+   "theme": "Chemistry of Life",
+   "topic": "Hydrocarbons",
+   "subtopics": [
+    "homologous series",
+    "isomers",
+    "aliphatic and aromatic"
+   ],
+   "status": "partly",
+   "ours": [
+    "s2-chemistry-3-08",
+    "s2-chemistry-3-09",
+    "s3-chemistry-1-03"
+   ],
+   "why": "alkanes, alkenes and alkynes are taught // benzene and aromatics, now in SS 3"
+  },
+  {
+   "theme": "Chemistry of Life",
+   "topic": "Alkanols",
+   "subtopics": [
+    "kinds",
+    "making",
+    "properties",
+    "uses"
+   ],
+   "status": "here",
+   "ours": [
+    "s2-chemistry-3-10"
+   ],
+   "why": "taught fully"
+  },
+  {
+   "theme": "Chemistry and Industry",
+   "topic": "Electrolysis",
+   "subtopics": [
+    "laws",
+    "uses",
+    "electrochemical cells"
+   ],
+   "status": "partly",
+   "ours": [
+    "s2-chemistry-3-05",
+    "s2-chemistry-3-06",
+    "s2-chemistry-3-07",
+    "s3-chemistry-1-04"
+   ],
+   "why": "electrolysis is taught // electrochemical cells, now in SS 3"
+  },
+  {
+   "theme": "Chemistry and Industry",
+   "topic": "Renewable and Non-Renewable Energy",
+   "subtopics": [
+    "sources",
+    "use",
+    "effects"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s2-geography-2-05",
+    "s3-physics-1-01"
+   ],
+   "why": "taught in Geography and in SS 3 Physics"
+  },
+  {
+   "theme": "Chemistry and Industry",
+   "topic": "Chemistry Fair and Career Day",
+   "subtopics": [
+    "careers",
+    "products for show"
+   ],
+   "status": "partly",
+   "ours": [
+    "s1-chemistry-1-01"
+   ],
+   "why": "careers are named in SS 1 // planning a fair with products"
+  }
+ ],
+ "extra": [
+  {
+   "id": "s2-chemistry-1-05",
+   "topic": "Chemical Reactions: Energy changes I: exothermic and endothermic reactions, measuring heat",
+   "new_class": "none (energy and rates of reaction not named; the examination may still need them)"
+  },
+  {
+   "id": "s2-chemistry-1-06",
+   "topic": "Chemical Reactions: Energy changes II: bond energy, Hess's law, entropy and free energy",
+   "new_class": "none (energy and rates of reaction not named; the examination may still need them)"
+  },
+  {
+   "id": "s2-chemistry-1-07",
+   "topic": "Chemical Reactions: Rate of reaction I: meaning, measurement and collision theory",
+   "new_class": "none (energy and rates of reaction not named; the examination may still need them)"
+  },
+  {
+   "id": "s2-chemistry-1-08",
+   "topic": "Chemical Reactions: Rate of reaction II: factors, activation energy and catalysts",
+   "new_class": "none (energy and rates of reaction not named; the examination may still need them)"
+  },
+  {
+   "id": "s2-chemistry-1-09",
+   "topic": "Chemical Reactions: Chemical equilibrium I: reversible reactions and Le Chatelier's principle",
+   "new_class": "SS 1 (Chemical Equilibrium)"
+  },
+  {
+   "id": "s2-chemistry-1-10",
+   "topic": "Chemical Reactions: Chemical equilibrium II: the equilibrium constant and the Haber process",
+   "new_class": "SS 1 (Chemical Equilibrium)"
+  },
+  {
+   "id": "s2-chemistry-2-02",
+   "topic": "Acid-Base Reactions: Titration: apparatus, method, indicators and pH curve",
+   "new_class": "none (titration practicals)"
+  },
+  {
+   "id": "s2-chemistry-2-03",
+   "topic": "Acid-Base Reactions: Titration calculations: concentration, molar mass, purity, water of crystallisation",
+   "new_class": "none (titration practicals)"
+  }
+ ],
+ "fit": "add lessons",
+ "proposal": [
+  {
+   "action": "adapt",
+   "topic": "Chemical Substances (what is lacking: the chemistry of food and additives)",
+   "from": [
+    "s2-foods-and-nutrition-3-09",
+    "s3-chemistry-2-10"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Periodic Table and Periodicity",
+   "from": [
+    "s2-chemistry-1-01",
+    "s2-chemistry-1-02"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "adapt",
+   "topic": "Periodic Table and Periodicity (what is lacking: lanthanides, actinides and the diagonal relationship, a step to add)",
+   "from": [
+    "s2-chemistry-1-01",
+    "s2-chemistry-1-02"
+   ],
+   "lessons": 0
+  },
+  {
+   "action": "keep",
+   "topic": "Mass-Volume Relationship",
+   "from": [
+    "s2-chemistry-1-03",
+    "s2-chemistry-1-04",
+    "s2-chemistry-2-01"
+   ],
+   "lessons": 3
+  },
+  {
+   "action": "write",
+   "topic": "Mass-Volume Relationship (what is lacking: molality and relative density of gases)",
+   "from": [],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Ionic Theory",
+   "from": [
+    "s2-chemistry-3-04"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Oxidation and Reduction",
+   "from": [
+    "s2-chemistry-3-02",
+    "s2-chemistry-3-03"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Water",
+   "from": [
+    "s2-chemistry-2-04"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Water (what is lacking: hard and soft water, now in SS 1)",
+   "from": [
+    "s1-chemistry-3-08"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Air",
+   "from": [
+    "s2-chemistry-2-05"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Air (what is lacking: the zones of a flame, one step to add to an existing lesson)",
+   "from": [
+    "s2-chemistry-2-05"
+   ],
+   "lessons": 0
+  },
+  {
+   "action": "keep",
+   "topic": "Hydrogen",
+   "from": [
+    "s2-chemistry-2-06"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Oxygen",
+   "from": [
+    "s2-chemistry-2-07"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Halogens",
+   "from": [
+    "s2-chemistry-2-08"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Halogens (what is lacking: interhalogen compounds, one step to add to an existing lesson)",
+   "from": [
+    "s2-chemistry-2-08"
+   ],
+   "lessons": 0
+  },
+  {
+   "action": "keep",
+   "topic": "Nitrogen",
+   "from": [
+    "s2-chemistry-2-09",
+    "s2-chemistry-2-10"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Sulphur",
+   "from": [
+    "s2-chemistry-3-01"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Hydrocarbons",
+   "from": [
+    "s2-chemistry-3-08",
+    "s2-chemistry-3-09"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "adapt",
+   "topic": "Hydrocarbons (what is lacking: benzene and aromatics, now in SS 3)",
+   "from": [
+    "s3-chemistry-1-03"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Alkanols",
+   "from": [
+    "s2-chemistry-3-10"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Electrolysis",
+   "from": [
+    "s2-chemistry-3-05",
+    "s2-chemistry-3-06",
+    "s2-chemistry-3-07"
+   ],
+   "lessons": 3
+  },
+  {
+   "action": "adapt",
+   "topic": "Electrolysis (what is lacking: electrochemical cells, now in SS 3)",
+   "from": [
+    "s3-chemistry-1-04"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Renewable and Non-Renewable Energy",
+   "from": [
+    "s2-geography-2-05",
+    "s3-physics-1-01"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Chemistry Fair and Career Day (what is lacking: planning a fair with products)",
+   "from": [
+    "s1-chemistry-1-01"
+   ],
+   "lessons": 1
+  }
+ ],
+ "checked": true
+}

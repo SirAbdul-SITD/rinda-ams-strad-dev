@@ -1,0 +1,575 @@
+{
+ "set": "s2-commerce",
+ "source": "https://lmis.nerdcportals.com.ng/viewer/sss_2/30",
+ "official": [
+  {
+   "theme": "Fundamentals of Commerce",
+   "topic": "Public Enterprises",
+   "subtopics": [
+    "meaning",
+    "types",
+    "finance",
+    "good and bad sides",
+    "problems in Nigeria"
+   ],
+   "status": "here",
+   "ours": [
+    "s2-commerce-1-08"
+   ],
+   "why": "Fully taught."
+  },
+  {
+   "theme": "Fundamentals of Commerce",
+   "topic": "Deregulation",
+   "subtopics": [
+    "features",
+    "aims",
+    "types",
+    "good and bad sides",
+    "commercialisation"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s3-commerce-2-07",
+    "s3-economics-2-01",
+    "s2-government-2-04"
+   ],
+   "why": "Taught in SS 3 Commerce and Economics."
+  },
+  {
+   "theme": "Fundamentals of Commerce",
+   "topic": "Limited Liability Companies",
+   "subtopics": [
+    "types",
+    "decisions",
+    "good and bad sides",
+    "forming a company"
+   ],
+   "status": "here",
+   "ours": [
+    "s2-commerce-1-04",
+    "s2-commerce-1-05",
+    "s2-commerce-1-06"
+   ],
+   "why": "Three full lessons."
+  },
+  {
+   "theme": "Fundamentals of Commerce",
+   "topic": "Cooperative Societies",
+   "subtopics": [
+    "meaning",
+    "history in Nigeria",
+    "types",
+    "forming one"
+   ],
+   "status": "here",
+   "ours": [
+    "s2-commerce-1-02",
+    "s2-commerce-1-03"
+   ],
+   "why": "Two full lessons."
+  },
+  {
+   "theme": "Fundamentals of Commerce",
+   "topic": "Corporate Governance",
+   "subtopics": [
+    "purpose",
+    "principles",
+    "growth",
+    "SEC code"
+   ],
+   "status": "partly",
+   "ours": [
+    "s2-commerce-1-06",
+    "s3-financial-accounting-1-07"
+   ],
+   "why": "Owners, directors, meeting and auditor are taught here and disclosure in SS 3; the principles of governance are not.",
+   "corrected": true
+  },
+  {
+   "theme": "Institutions and services that facilitate commercial activities",
+   "topic": "Distribution and Delivery Systems in Commerce",
+   "subtopics": [
+    "distributors",
+    "choosing a channel",
+    "delivery companies"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s2-marketing-1-03",
+    "s2-marketing-1-04",
+    "s2-marketing-1-05",
+    "s1-commerce-2-07"
+   ],
+   "why": "Taught in SS 2 Marketing and SS 1 Commerce."
+  },
+  {
+   "theme": "Institutions and services that facilitate commercial activities",
+   "topic": "Insurance",
+   "subtopics": [
+    "principles",
+    "kinds",
+    "benefits",
+    "reinsurance",
+    "risks"
+   ],
+   "status": "here",
+   "ours": [
+    "s2-commerce-3-02",
+    "s2-commerce-3-03",
+    "s2-commerce-3-04",
+    "s2-commerce-3-05"
+   ],
+   "why": "Four full lessons."
+  },
+  {
+   "theme": "Institutions and services that facilitate commercial activities",
+   "topic": "Tourism",
+   "subtopics": [
+    "forms",
+    "places",
+    "system",
+    "effects",
+    "sustainable tourism"
+   ],
+   "status": "here",
+   "ours": [
+    "s2-commerce-2-08",
+    "s2-commerce-2-09"
+   ],
+   "why": "Two full lessons; care for nature in tourism should be checked."
+  },
+  {
+   "theme": "Institutions and services that facilitate commercial activities",
+   "topic": "Financial Institutions and Services",
+   "subtopics": [
+    "Central Bank",
+    "commercial banks",
+    "others",
+    "payment",
+    "accounts",
+    "loans"
+   ],
+   "status": "here",
+   "ours": [
+    "s2-commerce-3-06",
+    "s2-commerce-3-07",
+    "s2-commerce-3-08",
+    "s2-commerce-3-09",
+    "s2-commerce-3-10"
+   ],
+   "why": "Five full lessons."
+  },
+  {
+   "theme": "Financial and Digital Proficiency",
+   "topic": "Listing of Companies on the Stock Exchange",
+   "subtopics": [
+    "types",
+    "conditions",
+    "benefits"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s2-financial-accounting-3-10",
+    "s3-commerce-2-08",
+    "s3-commerce-2-09"
+   ],
+   "why": "Taught in SS 2 Accounting and SS 3 Commerce."
+  },
+  {
+   "theme": "Financial and Digital Proficiency",
+   "topic": "Mergers and Acquisition",
+   "subtopics": [
+    "kinds",
+    "reasons",
+    "benefits and problems"
+   ],
+   "status": "here",
+   "ours": [
+    "s2-commerce-1-07"
+   ],
+   "why": "Fully taught."
+  },
+  {
+   "theme": "Financial and Digital Proficiency",
+   "topic": "Trade Groups in the Capital Market",
+   "subtopics": [
+    "groups",
+    "professional bodies",
+    "roles"
+   ],
+   "status": "partly",
+   "ours": [
+    "s3-commerce-2-09",
+    "s3-financial-accounting-1-07",
+    "s3-home-management-1-04",
+    "s2-commerce-1-09"
+   ],
+   "why": "Brokers and market bodies are named; trade groups as such are not.",
+   "corrected": true
+  },
+  {
+   "theme": "Financial and Digital Proficiency",
+   "topic": "Financial Technology and Innovation",
+   "subtopics": [
+    "blockchain and crypto",
+    "online lending",
+    "crowdfunding",
+    "Insurtech"
+   ],
+   "status": "partly",
+   "ours": [
+    "s1-citizenship-and-heritage-studies-3-08"
+   ],
+   "why": "Only digital currency is taught, in SS 1 Citizenship; the other parts are nowhere."
+  },
+  {
+   "theme": "Financial and Digital Proficiency",
+   "topic": "Managing Commercial Digital Platforms",
+   "subtopics": [
+    "customer support",
+    "business models",
+    "content",
+    "rules",
+    "security"
+   ],
+   "status": "partly",
+   "ours": [
+    "s2-marketing-3-01",
+    "s2-marketing-3-02",
+    "s2-marketing-3-03",
+    "s2-marketing-3-04",
+    "s2-marketing-3-05"
+   ],
+   "why": "Selling online is taught in SS 2 Marketing; running and securing a shop platform is not."
+  },
+  {
+   "theme": "Ethical standards and social responsibility in commercial activities",
+   "topic": "Ethics in Trade",
+   "subtopics": [
+    "fair trade",
+    "fair employment",
+    "human rights",
+    "environment",
+    "bribery"
+   ],
+   "status": "partly",
+   "ours": [
+    "s1-marketing-1-09"
+   ],
+   "why": "Fair dealing is taught in SS 1 Marketing; employment, human rights and bribery in trade are not."
+  },
+  {
+   "theme": "Ethical standards and social responsibility in commercial activities",
+   "topic": "Ethics in Production",
+   "subtopics": [
+    "clean production",
+    "less waste",
+    "reuse",
+    "supply chain"
+   ],
+   "status": "partly",
+   "ours": [
+    "s1-marketing-3-06",
+    "s2-marketing-3-08"
+   ],
+   "why": "Only waste of packaging and green marketing are taught."
+  },
+  {
+   "theme": "Entrepreneurship",
+   "topic": "Developing a Business Plan",
+   "subtopics": [
+    "contents",
+    "importance",
+    "steps",
+    "own plan"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s2-beauty-and-cosmetology-3-06",
+    "s2-beauty-and-cosmetology-3-07",
+    "s2-horticulture-and-crop-production-3-03",
+    "s2-horticulture-and-crop-production-3-04",
+    "s2-horticulture-and-crop-production-3-05"
+   ],
+   "why": "Taught in the trade sets."
+  },
+  {
+   "theme": "Entrepreneurship",
+   "topic": "New Product Development and Commercialisation",
+   "subtopics": [
+    "process",
+    "ideas",
+    "prototype",
+    "launch"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s1-marketing-3-03"
+   ],
+   "why": "Taught in SS 1 Marketing; prototype and launch only short."
+  },
+  {
+   "theme": "Entrepreneurship",
+   "topic": "Digital Entrepreneurship",
+   "subtopics": [
+    "skills",
+    "chances",
+    "online business models",
+    "good name online"
+   ],
+   "status": "partly",
+   "ours": [
+    "s2-marketing-3-02",
+    "s1-digital-technologies-3-09",
+    "j3-computer-studies-1-07"
+   ],
+   "why": "The online shop and a good name online are taught elsewhere; digital business as a whole is not.",
+   "corrected": true
+  }
+ ],
+ "extra": [
+  {
+   "id": "s2-commerce-1-01",
+   "topic": "Careers that begin with Commerce, and how to choose among them",
+   "new_class": "SS 1 Commerce: Career Opportunities"
+  },
+  {
+   "id": "s2-commerce-1-09",
+   "topic": "Trade associations, chambers of commerce and employers' associations",
+   "new_class": "none"
+  },
+  {
+   "id": "s2-commerce-1-10",
+   "topic": "Multinational companies, joint ventures, franchises and social enterprises",
+   "new_class": "none"
+  },
+  {
+   "id": "s2-commerce-2-01",
+   "topic": "The five elements of transport; road and rail compared",
+   "new_class": "SS 1 Commerce: Transportation"
+  },
+  {
+   "id": "s2-commerce-2-02",
+   "topic": "Sea, inland water, air and pipeline; containers and charter",
+   "new_class": "SS 1 Commerce: Transportation"
+  },
+  {
+   "id": "s2-commerce-2-03",
+   "topic": "Costing a transport: own van or hired, load and route",
+   "new_class": "SS 1 Commerce: Transportation"
+  },
+  {
+   "id": "s2-commerce-2-04",
+   "topic": "Post and courier services in business",
+   "new_class": "SS 1 Commerce: Business Communication"
+  },
+  {
+   "id": "s2-commerce-2-05",
+   "topic": "Telecommunication: means, choice and safe use in business",
+   "new_class": "SS 1 Commerce: Business Communication"
+  },
+  {
+   "id": "s2-commerce-2-06",
+   "topic": "Planning a campaign: aim, target group, media and cost",
+   "new_class": "SS 2 Marketing: Advertising"
+  },
+  {
+   "id": "s2-commerce-2-07",
+   "topic": "Is advertising good for us? Gains, dangers and rules",
+   "new_class": "SS 2 Marketing: Advertising"
+  },
+  {
+   "id": "s2-commerce-2-10",
+   "topic": "Kinds of warehouses; own or hired; the bonded warehouse",
+   "new_class": "SS 1 Commerce: Warehousing"
+  },
+  {
+   "id": "s2-commerce-3-01",
+   "topic": "Work inside a warehouse: layout, movement and stock levels",
+   "new_class": "SS 1 Commerce: Warehousing"
+  }
+ ],
+ "fit": "rebuild the year",
+ "proposal": [
+  {
+   "action": "keep",
+   "topic": "Public Enterprises",
+   "from": [
+    "s2-commerce-1-08"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "adapt",
+   "topic": "Deregulation",
+   "from": [
+    "s3-commerce-2-07",
+    "s3-economics-2-01",
+    "s2-government-2-04"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Limited Liability Companies",
+   "from": [
+    "s2-commerce-1-04",
+    "s2-commerce-1-05",
+    "s2-commerce-1-06"
+   ],
+   "lessons": 3
+  },
+  {
+   "action": "keep",
+   "topic": "Cooperative Societies",
+   "from": [
+    "s2-commerce-1-02",
+    "s2-commerce-1-03"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "write",
+   "topic": "Corporate Governance",
+   "from": [
+    "s2-commerce-1-06",
+    "s3-financial-accounting-1-07"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "adapt",
+   "topic": "Distribution and Delivery Systems in Commerce",
+   "from": [
+    "s2-marketing-1-03",
+    "s2-marketing-1-04",
+    "s2-marketing-1-05",
+    "s1-commerce-2-07"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Insurance",
+   "from": [
+    "s2-commerce-3-02",
+    "s2-commerce-3-03",
+    "s2-commerce-3-04",
+    "s2-commerce-3-05"
+   ],
+   "lessons": 4
+  },
+  {
+   "action": "keep",
+   "topic": "Tourism",
+   "from": [
+    "s2-commerce-2-08",
+    "s2-commerce-2-09"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Financial Institutions and Services",
+   "from": [
+    "s2-commerce-3-06",
+    "s2-commerce-3-07",
+    "s2-commerce-3-08",
+    "s2-commerce-3-09",
+    "s2-commerce-3-10"
+   ],
+   "lessons": 4
+  },
+  {
+   "action": "adapt",
+   "topic": "Listing of Companies on the Stock Exchange",
+   "from": [
+    "s2-financial-accounting-3-10",
+    "s3-commerce-2-08",
+    "s3-commerce-2-09"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Mergers and Acquisition",
+   "from": [
+    "s2-commerce-1-07"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "write",
+   "topic": "Trade Groups in the Capital Market",
+   "from": [
+    "s3-commerce-2-09",
+    "s3-financial-accounting-1-07",
+    "s3-home-management-1-04",
+    "s2-commerce-1-09"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "write",
+   "topic": "Financial Technology and Innovation",
+   "from": [
+    "s1-citizenship-and-heritage-studies-3-08"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "write",
+   "topic": "Managing Commercial Digital Platforms",
+   "from": [
+    "s2-marketing-3-01",
+    "s2-marketing-3-02",
+    "s2-marketing-3-03",
+    "s2-marketing-3-04",
+    "s2-marketing-3-05"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "write",
+   "topic": "Ethics in Trade",
+   "from": [
+    "s1-marketing-1-09"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "write",
+   "topic": "Ethics in Production",
+   "from": [
+    "s1-marketing-3-06",
+    "s2-marketing-3-08"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Developing a Business Plan + New Product Development and Commercialisation",
+   "from": [
+    "s2-beauty-and-cosmetology-3-06",
+    "s2-beauty-and-cosmetology-3-07",
+    "s2-horticulture-and-crop-production-3-03",
+    "s2-horticulture-and-crop-production-3-04",
+    "s2-horticulture-and-crop-production-3-05",
+    "s1-marketing-3-03"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "write",
+   "topic": "Digital Entrepreneurship",
+   "from": [
+    "s2-marketing-3-02",
+    "s1-digital-technologies-3-09",
+    "j3-computer-studies-1-07"
+   ],
+   "lessons": 1
+  }
+ ],
+ "checked": true
+}

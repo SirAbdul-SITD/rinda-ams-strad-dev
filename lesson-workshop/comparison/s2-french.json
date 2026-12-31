@@ -1,0 +1,312 @@
+{
+ "set": "s2-french",
+ "source": "https://lmis.nerdcportals.com.ng/viewer/sss_2/22",
+ "official": [
+  {
+   "theme": "Formule de politesse",
+   "topic": "Se connaître",
+   "subtopics": [
+    "description",
+    "possessives",
+    "numbers 100 to 500",
+    "ordinals",
+    "wider family"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "j2-french-1-01",
+    "j2-french-1-02",
+    "j1-french-2-01",
+    "j1-french-3-07",
+    "p5-french-2-01"
+   ],
+   "why": "in JSS 1 and 2"
+  },
+  {
+   "theme": "Formule de politesse",
+   "topic": "Se saluer de manière formelle",
+   "subtopics": [
+    "wishes",
+    "titles"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "j1-french-1-01",
+    "s1-french-1-03",
+    "j2-french-2-02"
+   ],
+   "why": "in JSS and SS 1"
+  },
+  {
+   "theme": "Formule de politesse",
+   "topic": "Accepter ou refuser",
+   "subtopics": [
+    "polite conditional",
+    "reasons"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s2-french-3-06",
+    "j2-french-2-04",
+    "j2-french-3-06"
+   ],
+   "why": "Accepting and refusing is taught in JSS 2; here only softening an opinion.",
+   "corrected": true
+  },
+  {
+   "theme": "Météo et temps",
+   "topic": "Dire l'heure, les saisons et le temps qu'il fait",
+   "subtopics": [],
+   "status": "elsewhere",
+   "ours": [
+    "j1-french-2-03",
+    "j1-french-2-04",
+    "j1-french-2-05"
+   ],
+   "why": "in JSS 1"
+  },
+  {
+   "theme": "Les goûts et les préférences",
+   "topic": "Goûts, préférences et émotions",
+   "subtopics": [],
+   "status": "elsewhere",
+   "ours": [
+    "s2-french-2-07",
+    "s2-french-3-03",
+    "s2-french-3-05",
+    "s1-french-1-05",
+    "s1-french-3-03",
+    "s1-french-3-04",
+    "j2-french-3-10",
+    "s1-french-1-06"
+   ],
+   "why": "Likes, preferences and feelings are fully taught in SS 1.",
+   "corrected": true
+  },
+  {
+   "theme": "Se situer dans le temps",
+   "topic": "Raconter des évènements",
+   "subtopics": [
+    "passé composé",
+    "imparfait",
+    "venir de",
+    "order of events"
+   ],
+   "status": "here",
+   "ours": [
+    "s2-french-1-01",
+    "s2-french-1-03",
+    "s2-french-1-05",
+    "s2-french-1-10"
+   ],
+   "why": "four lessons"
+  },
+  {
+   "theme": "Se situer dans l'espace",
+   "topic": "Demander et donner une direction",
+   "subtopics": [],
+   "status": "elsewhere",
+   "ours": [
+    "s1-french-1-09",
+    "s1-french-1-10",
+    "j2-french-2-10"
+   ],
+   "why": "in SS 1 and JSS 2"
+  }
+ ],
+ "extra": [
+  {
+   "id": "s2-french-1-02",
+   "topic": "Situer dans le temps: Placing actions and people in time: il y a, depuis, pendant, en, dans",
+   "new_class": "none"
+  },
+  {
+   "id": "s2-french-1-04",
+   "topic": "Quand ma grand-mère était jeune: The imperfect tense 2: actions repeated in the past, and a reading text",
+   "new_class": "none"
+  },
+  {
+   "id": "s2-french-1-06",
+   "topic": "En même temps: Two actions at the same time: pendant que, tandis que, au moment où, quand",
+   "new_class": "none"
+  },
+  {
+   "id": "s2-french-1-07",
+   "topic": "En chantant: The gerund: en + verb in -ant for time, manner and condition",
+   "new_class": "none"
+  },
+  {
+   "id": "s2-french-1-08",
+   "topic": "Le bus était déjà parti: The pluperfect tense: an action before another past action",
+   "new_class": "none"
+  },
+  {
+   "id": "s2-french-1-09",
+   "topic": "Avant de partir, après avoir mangé: Before and after: avant de + infinitive, après + past infinitive",
+   "new_class": "none"
+  },
+  {
+   "id": "s2-french-2-01",
+   "topic": "Il dit que ...: Reported speech 1: reporting what somebody says, with the first verb in the present",
+   "new_class": "none"
+  },
+  {
+   "id": "s2-french-2-02",
+   "topic": "Il a dit que ...: Reported speech 2: the first verb in the past, change of tenses and time words",
+   "new_class": "none"
+  },
+  {
+   "id": "s2-french-2-03",
+   "topic": "Rapporter des ordres et des questions: Reported speech 3: dire de + infinitive, demander si, ce que, où, quand",
+   "new_class": "none"
+  },
+  {
+   "id": "s2-french-2-04",
+   "topic": "Qu'en penses-tu ?: Asking for and giving an opinion in a real discussion: telephones at school",
+   "new_class": "none"
+  },
+  {
+   "id": "s2-french-2-05",
+   "topic": "Le subjonctif présent: The present subjunctive: forms, and the first uses after il faut que and vouloir que",
+   "new_class": "none"
+  },
+  {
+   "id": "s2-french-2-06",
+   "topic": "J'hésite, je doute: Expressing hesitation and doubt",
+   "new_class": "none"
+  },
+  {
+   "id": "s2-french-2-08",
+   "topic": "Je te fais confiance: Expressing trust and confidence in persons and in oneself",
+   "new_class": "none"
+  },
+  {
+   "id": "s2-french-2-09",
+   "topic": "J'en ai assez !: Complaining: boredom, irritation and unfair treatment, and answers to a complaint",
+   "new_class": "none"
+  },
+  {
+   "id": "s2-french-2-10",
+   "topic": "Une lettre de réclamation: The formal letter: layout, tone and a letter of complaint",
+   "new_class": "none"
+  },
+  {
+   "id": "s2-french-3-01",
+   "topic": "Je le lui donne, j'y vais, j'en veux: Object pronouns: le, la, les, lui, leur, y, en, and their order",
+   "new_class": "none"
+  },
+  {
+   "id": "s2-french-3-02",
+   "topic": "La ville où je suis né: Relative pronouns: qui and que again, où and dont",
+   "new_class": "none"
+  },
+  {
+   "id": "s2-french-3-04",
+   "topic": "Le meilleur plat du monde: The superlative, and bon, meilleur, bien, mieux",
+   "new_class": "none"
+  },
+  {
+   "id": "s2-french-3-07",
+   "topic": "Certes ..., mais ...: Shades of opinion 2: giving a point to the other side in a debate",
+   "new_class": "none"
+  },
+  {
+   "id": "s2-french-3-08",
+   "topic": "Un pont a été construit: The passive voice and reading a newspaper report",
+   "new_class": "none"
+  },
+  {
+   "id": "s2-french-3-09",
+   "topic": "Lire à haute voix et écrire sous la dictée: Oral skills: groups of breath, liaison, silent letters, and a dictation",
+   "new_class": "none"
+  },
+  {
+   "id": "s2-french-3-10",
+   "topic": "Écrire une rédaction d'opinion: The opinion essay: introduction, two parts, conclusion",
+   "new_class": "none"
+  }
+ ],
+ "fit": "rebuild the year",
+ "proposal": [
+  {
+   "action": "adapt",
+   "topic": "Se connaître",
+   "from": [
+    "j2-french-1-01",
+    "j2-french-1-02",
+    "j1-french-2-01",
+    "j1-french-3-07",
+    "p5-french-2-01"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "adapt",
+   "topic": "Se saluer de manière formelle",
+   "from": [
+    "j1-french-1-01",
+    "s1-french-1-03",
+    "j2-french-2-02"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Accepter ou refuser",
+   "from": [
+    "s2-french-3-06",
+    "j2-french-2-04",
+    "j2-french-3-06"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Dire l'heure, les saisons et le temps qu'il fait",
+   "from": [
+    "j1-french-2-03",
+    "j1-french-2-04",
+    "j1-french-2-05"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "adapt",
+   "topic": "Goûts, préférences et émotions",
+   "from": [
+    "s2-french-2-07",
+    "s2-french-3-03",
+    "s2-french-3-05",
+    "s1-french-1-05",
+    "s1-french-3-03",
+    "s1-french-3-04",
+    "j2-french-3-10",
+    "s1-french-1-06"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Raconter des évènements",
+   "from": [
+    "s2-french-1-01",
+    "s2-french-1-03",
+    "s2-french-1-05",
+    "s2-french-1-10"
+   ],
+   "lessons": 4
+  },
+  {
+   "action": "adapt",
+   "topic": "Demander et donner une direction",
+   "from": [
+    "s1-french-1-09",
+    "s1-french-1-10",
+    "j2-french-2-10"
+   ],
+   "lessons": 1
+  }
+ ],
+ "note": "The new list is easier than our year; most of our notes go beyond it and can stay as further practice. lessons 0 = joined with the neighbouring topic, or its note is already counted.",
+ "checked": true
+}

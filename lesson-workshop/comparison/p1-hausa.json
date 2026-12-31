@@ -1,0 +1,544 @@
+{
+ "set": "p1-hausa",
+ "source": "https://lmis.nerdcportals.com.ng/viewer/pry_1/3",
+ "official": [
+  {
+   "theme": "Shirin Fara Karatu",
+   "topic": "Dokokin Makaranta",
+   "subtopics": [
+    "school rules"
+   ],
+   "status": "here",
+   "ours": [
+    "p1-hausa-3-09"
+   ],
+   "why": "Fully taught."
+  },
+  {
+   "theme": "Shirin Fara Karatu",
+   "topic": "Dangantaka Tsakanin Masu Koyo da Mai Koyarwa",
+   "subtopics": [
+    "respect",
+    "greeting",
+    "playing safely"
+   ],
+   "status": "partly",
+   "ours": [
+    "p1-hausa-1-01",
+    "p1-hausa-2-08",
+    "p1-hausa-3-09"
+   ],
+   "why": "Greeting and good manners are there; how pupils and teacher live together has no lesson."
+  },
+  {
+   "theme": "Shirin Fara Karatu",
+   "topic": "Shirin Fara Koyon Karatu",
+   "subtopics": [
+    "the book",
+    "care of the book"
+   ],
+   "status": "partly",
+   "ours": [
+    "p1-hausa-1-03"
+   ],
+   "why": "The book is only named; a poem about the book is in Primary 4."
+  },
+  {
+   "theme": "Shirin Fara Karatu",
+   "topic": "Shirin Fara Rubutu",
+   "subtopics": [
+    "lines and curves"
+   ],
+   "status": "here",
+   "ours": [
+    "p1-hausa-1-07"
+   ],
+   "why": "Fully taught."
+  },
+  {
+   "theme": "Karatu da Rubutu",
+   "topic": "Haruffan Hausa",
+   "subtopics": [
+    "all letters"
+   ],
+   "status": "partly",
+   "ours": [
+    "p1-hausa-2-02",
+    "p1-hausa-2-03",
+    "p1-hausa-2-06",
+    "p1-hausa-3-01",
+    "p1-hausa-3-03",
+    "p1-hausa-3-07"
+   ],
+   "why": "About half of the letters; g, h, l, y, f, j, w, z and c come in Primary 2."
+  },
+  {
+   "theme": "Karatu da Rubutu",
+   "topic": "Ginin Gaɓa",
+   "subtopics": [
+    "joining letters to syllables"
+   ],
+   "status": "here",
+   "ours": [
+    "p1-hausa-2-06",
+    "p1-hausa-3-01",
+    "p1-hausa-3-03"
+   ],
+   "why": "Fully taught."
+  },
+  {
+   "theme": "Karatu da Rubutu",
+   "topic": "Ginin Kalma",
+   "subtopics": [
+    "words of two, three and four syllables"
+   ],
+   "status": "partly",
+   "ours": [
+    "p1-hausa-3-01",
+    "p1-hausa-3-03"
+   ],
+   "why": "Two syllables only; longer words come in Primary 2."
+  },
+  {
+   "theme": "Karatu da Rubutu",
+   "topic": "Ginin Jumla",
+   "subtopics": [
+    "sentences of two to four words"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "p2-hausa-3-05"
+   ],
+   "why": "Reading sentences begins only in Primary 2."
+  },
+  {
+   "theme": "Karatu da Rubutu",
+   "topic": "Gina Nau'o'in Jumla",
+   "subtopics": [
+    "statement",
+    "question"
+   ],
+   "status": "partly",
+   "ours": [
+    "p1-hausa-2-04",
+    "p1-hausa-2-07"
+   ],
+   "why": "Questions are spoken; the question as a kind of sentence comes in Primary 4."
+  },
+  {
+   "theme": "Karatu da Rubutu",
+   "topic": "Karatun Gajeren Labari",
+   "subtopics": [
+    "reading a short story"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "p2-hausa-3-05"
+   ],
+   "why": "In Primary 2."
+  },
+  {
+   "theme": "Karatu da Rubutu",
+   "topic": "Auna Fahimta",
+   "subtopics": [
+    "listening to a tale and answering"
+   ],
+   "status": "here",
+   "ours": [
+    "p1-hausa-1-10",
+    "p1-hausa-3-08"
+   ],
+   "why": "Fully taught by listening."
+  },
+  {
+   "theme": "Karatu da Rubutu",
+   "topic": "Ƙidaya 1 zuwa 50",
+   "subtopics": [
+    "counting 1 to 50"
+   ],
+   "status": "partly",
+   "ours": [
+    "p1-hausa-1-05",
+    "p1-hausa-2-05"
+   ],
+   "why": "Only to 10; the rest is in Primary 2."
+  },
+  {
+   "theme": "Karatu da Rubutu",
+   "topic": "Launuka",
+   "subtopics": [
+    "colours"
+   ],
+   "status": "here",
+   "ours": [
+    "p1-hausa-3-06"
+   ],
+   "why": "Five colours."
+  },
+  {
+   "theme": "Karatu da Rubutu",
+   "topic": "Tantance Girman Abubuwa",
+   "subtopics": [
+    "big and small"
+   ],
+   "status": "here",
+   "ours": [
+    "p1-hausa-3-06"
+   ],
+   "why": "In the same lesson as the colours."
+  },
+  {
+   "theme": "Karatu da Rubutu",
+   "topic": "Tantance Siffar Abubuwa",
+   "subtopics": [
+    "circle, square, box, pyramid"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "p6-hausa-2-07"
+   ],
+   "why": "The Hausa names of shapes come only in Primary 6."
+  },
+  {
+   "theme": "Karatu da Rubutu",
+   "topic": "Alamomin Ƙasar Nijeriya",
+   "subtopics": [
+    "flag",
+    "coat of arms",
+    "states",
+    "money"
+   ],
+   "status": "missing",
+   "ours": [],
+   "why": "No Hausa note teaches them; in English they are in p1-civic-education-2-06."
+  },
+  {
+   "theme": "Karatu da Rubutu",
+   "topic": "Ranakun Mako",
+   "subtopics": [
+    "days of the week"
+   ],
+   "status": "here",
+   "ours": [
+    "p1-hausa-3-02"
+   ],
+   "why": "Fully taught."
+  },
+  {
+   "theme": "Karatu da Rubutu",
+   "topic": "Tattaunawa",
+   "subtopics": [
+    "discussion"
+   ],
+   "status": "partly",
+   "ours": [
+    "p1-hausa-1-02",
+    "p1-hausa-2-10"
+   ],
+   "why": "Short talks in pairs only, no discussion of a matter."
+  },
+  {
+   "theme": "Karatu da Rubutu",
+   "topic": "Taɗi",
+   "subtopics": [
+    "talking together"
+   ],
+   "status": "here",
+   "ours": [
+    "p1-hausa-1-02",
+    "p1-hausa-2-10",
+    "p1-hausa-2-01"
+   ],
+   "why": "Fully taught."
+  },
+  {
+   "theme": "Karatu da Rubutu",
+   "topic": "Sunayen Dabbobi",
+   "subtopics": [
+    "home animals",
+    "wild animals"
+   ],
+   "status": "partly",
+   "ours": [
+    "p1-hausa-2-04"
+   ],
+   "why": "Six home animals; no wild animals."
+  },
+  {
+   "theme": "Karatu da Rubutu",
+   "topic": "Gabatar da Kai Cikin Jama'a",
+   "subtopics": [
+    "introducing oneself"
+   ],
+   "status": "here",
+   "ours": [
+    "p1-hausa-1-02",
+    "p1-hausa-3-10"
+   ],
+   "why": "Fully taught."
+  },
+  {
+   "theme": "Adabi",
+   "topic": "Wasan Yara",
+   "subtopics": [
+    "children's games"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "p2-hausa-2-06"
+   ],
+   "why": "Taught in Primary 2."
+  },
+  {
+   "theme": "Adabi",
+   "topic": "Tatsuniya",
+   "subtopics": [
+    "tales"
+   ],
+   "status": "here",
+   "ours": [
+    "p1-hausa-1-10",
+    "p1-hausa-3-08"
+   ],
+   "why": "Two tales."
+  }
+ ],
+ "extra": [
+  {
+   "id": "p1-hausa-1-04",
+   "topic": "Action words: hear it and do it",
+   "new_class": "Primary 2 (commands)"
+  },
+  {
+   "id": "p1-hausa-1-06",
+   "topic": "The people of my family and how we care for each other",
+   "new_class": "none found in the new lists of Primary 1 and Primary 2"
+  },
+  {
+   "id": "p1-hausa-1-08",
+   "topic": "A children's song with movements: parts of the body",
+   "new_class": "none found in the new lists of Primary 1 and Primary 2"
+  },
+  {
+   "id": "p1-hausa-1-09",
+   "topic": "Cleanliness: we wash our hands",
+   "new_class": "none found in the new lists of Primary 1 and Primary 2"
+  },
+  {
+   "id": "p1-hausa-2-09",
+   "topic": "A song in the mouth and a song on the board",
+   "new_class": "none found in the new lists of Primary 1 and Primary 2"
+  },
+  {
+   "id": "p1-hausa-3-04",
+   "topic": "Cleanliness: my body and my clothes",
+   "new_class": "none found in the new lists of Primary 1 and Primary 2"
+  },
+  {
+   "id": "p1-hausa-3-05",
+   "topic": "I help my family at home",
+   "new_class": "none found in the new lists of Primary 1 and Primary 2"
+  }
+ ],
+ "fit": "rebuild the year",
+ "proposal": [
+  {
+   "action": "keep",
+   "topic": "Dokokin Makaranta",
+   "from": [
+    "p1-hausa-3-09"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "write",
+   "topic": "Dangantaka Tsakanin Masu Koyo da Mai Koyarwa",
+   "from": [
+    "p1-hausa-3-09"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "write",
+   "topic": "Shirin Fara Koyon Karatu",
+   "from": [
+    "p4-hausa-1-09"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Shirin Fara Rubutu",
+   "from": [
+    "p1-hausa-1-07"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Haruffan Hausa",
+   "from": [
+    "p2-hausa-1-04",
+    "p2-hausa-2-01"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Ginin Gaɓa",
+   "from": [
+    "p1-hausa-2-06",
+    "p1-hausa-3-01",
+    "p1-hausa-3-03"
+   ],
+   "lessons": 3
+  },
+  {
+   "action": "adapt",
+   "topic": "Ginin Kalma",
+   "from": [
+    "p2-hausa-1-09",
+    "p2-hausa-3-08"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Ginin Jumla",
+   "from": [
+    "p2-hausa-3-05",
+    "p2-hausa-3-10"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "adapt",
+   "topic": "Gina Nau'o'in Jumla",
+   "from": [
+    "p4-hausa-1-02"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Karatun Gajeren Labari",
+   "from": [
+    "p2-hausa-3-05"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Auna Fahimta",
+   "from": [
+    "p1-hausa-1-10",
+    "p1-hausa-3-08"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "adapt",
+   "topic": "Ƙidaya 1 zuwa 50",
+   "from": [
+    "p2-hausa-1-07",
+    "p2-hausa-3-01"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Launuka",
+   "from": [
+    "p1-hausa-3-06"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Tantance Girman Abubuwa",
+   "from": [
+    "p1-hausa-3-06"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Tantance Siffar Abubuwa",
+   "from": [
+    "p6-hausa-2-07",
+    "p1-maths-3-09"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "write",
+   "topic": "Alamomin Ƙasar Nijeriya",
+   "from": [
+    "p1-civic-education-2-06",
+    "p1-social-and-citizenship-studies-2-01"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Ranakun Mako",
+   "from": [
+    "p1-hausa-3-02"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "write",
+   "topic": "Tattaunawa",
+   "from": [
+    "p1-hausa-2-10"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Taɗi",
+   "from": [
+    "p1-hausa-1-02",
+    "p1-hausa-2-10",
+    "p1-hausa-2-01"
+   ],
+   "lessons": 3
+  },
+  {
+   "action": "write",
+   "topic": "Sunayen Dabbobi",
+   "from": [
+    "p1-hausa-2-04"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Gabatar da Kai Cikin Jama'a",
+   "from": [
+    "p1-hausa-1-02",
+    "p1-hausa-3-10"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "adapt",
+   "topic": "Wasan Yara",
+   "from": [
+    "p2-hausa-2-06"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Tatsuniya",
+   "from": [
+    "p1-hausa-1-10",
+    "p1-hausa-3-08"
+   ],
+   "lessons": 2
+  }
+ ],
+ "checked": true
+}

@@ -1,0 +1,434 @@
+{
+ "set": "j1-yoruba",
+ "source": "https://lmis.nerdcportals.com.ng/viewer/jss_1/5",
+ "official": [
+  {
+   "theme": "Àṣà",
+   "topic": "Ọdún ìbílẹ̀ nílẹ̀ Yorùbá",
+   "subtopics": [],
+   "status": "partly",
+   "ours": [
+    "j2-yoruba-2-08"
+   ],
+   "why": "Festivals are one step in the lesson on religion."
+  },
+  {
+   "theme": "Àròkọ",
+   "topic": "Ọdún ìbílẹ̀ kan ní ìletò mi",
+   "subtopics": [],
+   "status": "partly",
+   "ours": [
+    "j1-yoruba-2-04",
+    "j1-yoruba-2-05"
+   ],
+   "why": "How to write is taught, not this subject."
+  },
+  {
+   "theme": "Àròkọ",
+   "topic": "Ayẹyẹ ìsọmọlórúkọ àti ìgbéyàwó",
+   "subtopics": [],
+   "status": "partly",
+   "ours": [
+    "j1-yoruba-2-07",
+    "j1-yoruba-2-08",
+    "j2-yoruba-2-06"
+   ],
+   "why": "The ceremonies are taught, not the essay about them."
+  },
+  {
+   "theme": "Àròkọ",
+   "topic": "Ewì",
+   "subtopics": [],
+   "status": "partly",
+   "ours": [
+    "j1-yoruba-3-07",
+    "p4-yoruba-3-06"
+   ],
+   "why": "A poem is read and judged; own lines are written only in Primary 4."
+  },
+  {
+   "theme": "Èdè",
+   "topic": "Ìjíròrò",
+   "subtopics": [],
+   "status": "partly",
+   "ours": [
+    "p3-yoruba-1-01",
+    "p3-yoruba-3-01"
+   ],
+   "why": "Conversation is trained only in Primary 3."
+  },
+  {
+   "theme": "Èdè",
+   "topic": "Ìtẹ̀síwájú lórí Ìjíròrò",
+   "subtopics": [],
+   "status": "partly",
+   "ours": [
+    "j3-yoruba-1-09",
+    "p6-yoruba-3-06"
+   ],
+   "why": "A discussion for and against the phone stands in JSS 3 and an argument essay in Primary 6; no conversation on daily events at this level."
+  },
+  {
+   "theme": "Èdè",
+   "topic": "Ìkíni",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "j1-yoruba-3-09"
+   ],
+   "why": "Taught fully."
+  },
+  {
+   "theme": "Èdè",
+   "topic": "Àfihàn ara ẹni",
+   "subtopics": [],
+   "status": "elsewhere",
+   "ours": [
+    "p1-yoruba-1-02",
+    "p4-yoruba-1-03"
+   ],
+   "why": "Taught in primary school."
+  },
+  {
+   "theme": "Lítíréṣọ̀",
+   "topic": "Eré-oníṣe",
+   "subtopics": [],
+   "status": "partly",
+   "ours": [
+    "j3-yoruba-2-08"
+   ],
+   "why": "A play is read in JSS 3; the play on respect is missing."
+  },
+  {
+   "theme": "Èdè",
+   "topic": "Ìsọníṣókí",
+   "subtopics": [],
+   "status": "partly",
+   "ours": [
+    "j1-yoruba-2-10",
+    "p6-yoruba-3-09",
+    "j2-yoruba-1-10"
+   ],
+   "why": "Main ideas are found here; a summary of three sentences is written only in one step in JSS 2."
+  },
+  {
+   "theme": "Àkàyé",
+   "topic": "Ìtàn Akọni",
+   "subtopics": [],
+   "status": "elsewhere",
+   "ours": [
+    "p3-yoruba-3-04",
+    "p3-yoruba-3-05"
+   ],
+   "why": "Hero stories are taught in two lessons of Primary 3. (The Primary 6 note first named here is about a school contest.)"
+  },
+  {
+   "theme": "Àkàyé",
+   "topic": "Ìṣẹ̀lẹ̀ Mánigbàgbé",
+   "subtopics": [],
+   "status": "partly",
+   "ours": [
+    "j1-yoruba-1-09"
+   ],
+   "why": "Passages on other subjects are read."
+  },
+  {
+   "theme": "Lítíréṣọ̀",
+   "topic": "Ewì: Ìfẹ́ Orílẹ̀-èdè àti Àṣà",
+   "subtopics": [],
+   "status": "partly",
+   "ours": [
+    "j1-yoruba-3-07"
+   ],
+   "why": "A poem on reading; none on love of country."
+  },
+  {
+   "theme": "Lítíréṣọ̀",
+   "topic": "Àlọ́ Onítàn",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "j1-yoruba-3-06"
+   ],
+   "why": "Taught fully."
+  },
+  {
+   "theme": "Èdè",
+   "topic": "Lẹ́tà Gbẹ̀fẹ́",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "j1-yoruba-3-02"
+   ],
+   "why": "Taught fully."
+  },
+  {
+   "theme": "Èdè",
+   "topic": "Lẹ́tà Àìgbẹ̀fẹ́",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "j1-yoruba-3-03"
+   ],
+   "why": "Taught fully."
+  },
+  {
+   "theme": "Ìmọ̀-ẹ̀rọ",
+   "topic": "Ìmọ̀-ẹ̀rọ àti ìwé kíkà",
+   "subtopics": [],
+   "status": "partly",
+   "ours": [
+    "j3-yoruba-1-09",
+    "p6-yoruba-2-05"
+   ],
+   "why": "The phone is the subject of other lessons; reading with it is not."
+  }
+ ],
+ "extra": [
+  {
+   "id": "j1-yoruba-1-01",
+   "topic": "Ìró Èdè: Fáwẹ́lì Yorùbá: Speech sounds: the vowels of Yoruba",
+   "new_class": "none"
+  },
+  {
+   "id": "j1-yoruba-1-02",
+   "topic": "Ìró Èdè: Kọ́ńsónáǹtì Yorùbá: Speech sounds: the consonants of Yoruba",
+   "new_class": "none"
+  },
+  {
+   "id": "j1-yoruba-1-03",
+   "topic": "Ẹ̀yà Ara Ìfọ̀: The organs of speech",
+   "new_class": "none"
+  },
+  {
+   "id": "j1-yoruba-1-04",
+   "topic": "Ohùn àti Àmì Ohùn: Tones and tone marks",
+   "new_class": "none"
+  },
+  {
+   "id": "j1-yoruba-1-05",
+   "topic": "Ìṣẹ̀dálẹ̀ Ọmọ Yorùbá: The origin of the Yoruba people",
+   "new_class": "none"
+  },
+  {
+   "id": "j1-yoruba-1-06",
+   "topic": "Ìtànkálẹ̀ Ọmọ Yorùbá: How the Yoruba spread",
+   "new_class": "none"
+  },
+  {
+   "id": "j1-yoruba-1-07",
+   "topic": "Àwọn Ẹ̀yà Yorùbá: The groups of the Yoruba people",
+   "new_class": "none"
+  },
+  {
+   "id": "j1-yoruba-1-08",
+   "topic": "Lítíréṣọ̀ Alohùn àti Ìsọ̀rí Rẹ̀: Oral literature and its kinds",
+   "new_class": "none"
+  },
+  {
+   "id": "j1-yoruba-1-10",
+   "topic": "Akọtọ́: Kíkọ Ọ̀rọ̀ Dáadáa: Orthography: spelling words correctly",
+   "new_class": "none"
+  },
+  {
+   "id": "j1-yoruba-2-01",
+   "topic": "Òǹkà: Láti 501 dé 700: Counting from 501 to 700",
+   "new_class": "none"
+  },
+  {
+   "id": "j1-yoruba-2-02",
+   "topic": "Òǹkà: Láti 701 dé 1000: Counting from 701 to 1000",
+   "new_class": "none"
+  },
+  {
+   "id": "j1-yoruba-2-03",
+   "topic": "Akọtọ́: Pípín àti Síso Ọ̀rọ̀: Orthography: words written apart and words joined",
+   "new_class": "none"
+  },
+  {
+   "id": "j1-yoruba-2-06",
+   "topic": "Ìsọ̀rí Lítíréṣọ̀ Àpilẹ̀kọ: Kinds of written literature",
+   "new_class": "none"
+  },
+  {
+   "id": "j1-yoruba-2-07",
+   "topic": "Ìgbéyàwó Ìbílẹ̀: Àwọn Ìgbésẹ̀: Traditional marriage: the steps",
+   "new_class": "JSS 2 (marriage)"
+  },
+  {
+   "id": "j1-yoruba-2-08",
+   "topic": "Ìgbéyàwó: Ẹrù Ìdána àti Ìgbéyàwó Òde Òní: Marriage: the gifts of the bride and marriage today",
+   "new_class": "JSS 2 (marriage)"
+  },
+  {
+   "id": "j1-yoruba-2-09",
+   "topic": "Ìṣẹ̀dá Ọ̀rọ̀-Orúkọ: Àfòmọ́: Forming nouns with prefixes",
+   "new_class": "none"
+  },
+  {
+   "id": "j1-yoruba-3-01",
+   "topic": "Ìṣẹ̀dá Ọ̀rọ̀-Orúkọ: Àpètúnpè àti Àkànpọ̀: Forming nouns by repeating and by joining",
+   "new_class": "none"
+  },
+  {
+   "id": "j1-yoruba-3-04",
+   "topic": "Òwe Yorùbá: Yoruba proverbs",
+   "new_class": "none"
+  },
+  {
+   "id": "j1-yoruba-3-05",
+   "topic": "Àgbéyẹ̀wò Lítíréṣọ̀ Alohùn: Àlọ́ Àpamọ̀: Looking closely at oral literature: riddles",
+   "new_class": "none"
+  },
+  {
+   "id": "j1-yoruba-3-08",
+   "topic": "Àgbéyẹ̀wò Ìtàn Àròsọ: Kẹ̀kẹ́ Ayọ̀: Looking closely at a short story: Ayọ̀'s bicycle",
+   "new_class": "none"
+  },
+  {
+   "id": "j1-yoruba-3-10",
+   "topic": "Eré Ayò: The game of ayò",
+   "new_class": "none"
+  }
+ ],
+ "fit": "rebuild the year",
+ "proposal": [
+  {
+   "action": "write",
+   "topic": "Traditional festivals and an essay on one",
+   "from": [
+    "j2-yoruba-2-08"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Ayẹyẹ ìsọmọlórúkọ àti ìgbéyàwó",
+   "from": [
+    "j1-yoruba-2-07",
+    "j1-yoruba-2-08",
+    "j2-yoruba-2-06"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "write",
+   "topic": "Ewì",
+   "from": [
+    "j1-yoruba-3-07"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "write",
+   "topic": "Ìjíròrò",
+   "from": [
+    "p3-yoruba-1-01",
+    "p3-yoruba-3-01"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "write",
+   "topic": "Ìtẹ̀síwájú lórí Ìjíròrò",
+   "from": [
+    "j3-yoruba-1-09",
+    "p6-yoruba-3-06"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Ìkíni",
+   "from": [
+    "j1-yoruba-3-09"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Àfihàn ara ẹni",
+   "from": [
+    "p1-yoruba-1-02",
+    "p4-yoruba-1-03"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "write",
+   "topic": "Eré-oníṣe",
+   "from": [
+    "j3-yoruba-2-08"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "write",
+   "topic": "Ìsọníṣókí",
+   "from": [
+    "j1-yoruba-2-10",
+    "p6-yoruba-3-09"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Ìtàn Akọni",
+   "from": [
+    "p3-yoruba-3-04",
+    "p3-yoruba-3-05"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "write",
+   "topic": "Ìṣẹ̀lẹ̀ Mánigbàgbé",
+   "from": [
+    "j1-yoruba-1-09"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "write",
+   "topic": "Ewì: Ìfẹ́ Orílẹ̀-èdè àti Àṣà",
+   "from": [
+    "j1-yoruba-3-07"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Àlọ́ Onítàn",
+   "from": [
+    "j1-yoruba-3-06"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Lẹ́tà Gbẹ̀fẹ́",
+   "from": [
+    "j1-yoruba-3-02"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Lẹ́tà Àìgbẹ̀fẹ́",
+   "from": [
+    "j1-yoruba-3-03"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "write",
+   "topic": "Ìmọ̀-ẹ̀rọ àti ìwé kíkà",
+   "from": [
+    "j3-yoruba-1-09",
+    "p6-yoruba-2-05"
+   ],
+   "lessons": 1
+  }
+ ],
+ "checked": true
+}

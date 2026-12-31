@@ -1,0 +1,90 @@
+{
+ "1": {
+  "title": "English Studies",
+  "pages": 37,
+  "opened": true,
+  "source": "https://lmis.nerdcportals.com.ng/viewer/pry_1/1"
+ },
+ "2": {
+  "title": "Mathematics",
+  "pages": 32,
+  "opened": true,
+  "source": "https://lmis.nerdcportals.com.ng/viewer/pry_1/2"
+ },
+ "3": {
+  "title": "Hausa Language",
+  "pages": 42,
+  "opened": true,
+  "source": "https://lmis.nerdcportals.com.ng/viewer/pry_1/3"
+ },
+ "4": {
+  "title": "Igbo Language",
+  "pages": 28,
+  "opened": true,
+  "source": "https://lmis.nerdcportals.com.ng/viewer/pry_1/4"
+ },
+ "5": {
+  "title": "Yoruba Language",
+  "pages": 31,
+  "opened": true,
+  "source": "https://lmis.nerdcportals.com.ng/viewer/pry_1/5"
+ },
+ "6": {
+  "title": "Basic Science",
+  "pages": 25,
+  "opened": true,
+  "source": "https://lmis.nerdcportals.com.ng/viewer/pry_1/6"
+ },
+ "7": {
+  "title": "Physical and Health Education",
+  "pages": 21,
+  "opened": true,
+  "source": "https://lmis.nerdcportals.com.ng/viewer/pry_1/7"
+ },
+ "8": {
+  "title": "Christian Religious Studies",
+  "pages": null,
+  "opened": false,
+  "source": "https://lmis.nerdcportals.com.ng/viewer/pry_1/8"
+ },
+ "9": {
+  "title": "Islamic Studies",
+  "pages": null,
+  "opened": false,
+  "source": "https://lmis.nerdcportals.com.ng/viewer/pry_1/9"
+ },
+ "10": {
+  "title": "Nigerian History",
+  "pages": null,
+  "opened": false,
+  "source": "https://lmis.nerdcportals.com.ng/viewer/pry_1/10"
+ },
+ "11": {
+  "title": "Social and Citizenship Studies",
+  "pages": 30,
+  "opened": true,
+  "source": "https://lmis.nerdcportals.com.ng/viewer/pry_1/11"
+ },
+ "12": {
+  "title": "Cultural and Creative Arts (CCA)",
+  "pages": 29,
+  "opened": true,
+  "source": "https://lmis.nerdcportals.com.ng/viewer/pry_1/12"
+ },
+ "13": {
+  "title": "Arabic Language",
+  "pages": 22,
+  "opened": true,
+  "source": "https://lmis.nerdcportals.com.ng/viewer/pry_1/13"
+ },
+ "_list": {
+  "title": "All subjects of the class, names from the public list page",
+  "note": "The list page answers with status 403 but shows the whole list; the viewer pages answer 200."
+ },
+ "_old_subjects": {
+  "basic-technology": "No subject of its own. A few topics live on in Basic Science (6): technology and its products, measuring things, simple machines, roads and traffic lights.",
+  "computer-studies": "No subject in 2025. No computer topic in the contents lists read; only a mention of video clips and search engines as a skill in other subjects.",
+  "social-studies": "Now Social and Citizenship Studies (11): family, marriage, parenting, culture, healthy living, environment, money.",
+  "civic-education": "Now Social and Citizenship Studies (11): leadership, civic responsibilities, national symbols, attitudes and values."
+ }
+}

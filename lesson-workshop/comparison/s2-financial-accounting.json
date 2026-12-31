@@ -1,0 +1,483 @@
+{
+ "set": "s2-financial-accounting",
+ "source": "https://lmis.nerdcportals.com.ng/viewer/sss_2/29",
+ "official": [
+  {
+   "theme": "Accounting regulations and governance",
+   "topic": "Accounting Ethics",
+   "subtopics": [
+    "principles",
+    "ethics in the digital age",
+    "common problems"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s1-financial-accounting-1-03"
+   ],
+   "why": "Taught in SS 1; the digital age must be added."
+  },
+  {
+   "theme": "Accounting regulations and governance",
+   "topic": "Corporate Governance",
+   "subtopics": [
+    "meaning",
+    "principles",
+    "structures"
+   ],
+   "status": "partly",
+   "ours": [
+    "s2-commerce-1-06",
+    "s3-financial-accounting-1-07"
+   ],
+   "why": "Owners, directors and auditor in SS 2 Commerce, disclosure in SS 3; the principles are not taught.",
+   "corrected": true
+  },
+  {
+   "theme": "Accounting regulations and governance",
+   "topic": "Pillars of Financial Safety Nets in Nigeria",
+   "subtopics": [
+    "meaning",
+    "four pillars",
+    "problems"
+   ],
+   "status": "partly",
+   "ours": [
+    "s2-financial-accounting-3-09"
+   ],
+   "why": "Only the deposit insurer and the Central Bank are named."
+  },
+  {
+   "theme": "Adjustments, errors and control accounts",
+   "topic": "Depreciation of Non-Current Assets",
+   "subtopics": [
+    "causes",
+    "methods",
+    "sums"
+   ],
+   "status": "here",
+   "ours": [
+    "s2-financial-accounting-1-01",
+    "s2-financial-accounting-1-02",
+    "s2-financial-accounting-1-03",
+    "s2-financial-accounting-1-04",
+    "s2-financial-accounting-1-05",
+    "s2-financial-accounting-1-06"
+   ],
+   "why": "Six full lessons."
+  },
+  {
+   "theme": "Adjustments, errors and control accounts",
+   "topic": "Adjustments in Final Accounts",
+   "subtopics": [
+    "bad debts and provisions",
+    "ledger accounts"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s1-financial-accounting-3-06",
+    "s1-financial-accounting-3-07",
+    "s1-financial-accounting-3-08"
+   ],
+   "why": "Taught in SS 1."
+  },
+  {
+   "theme": "Adjustments, errors and control accounts",
+   "topic": "Control Accounts",
+   "subtopics": [
+    "kinds",
+    "role",
+    "preparing"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s1-financial-accounting-3-09",
+    "s1-financial-accounting-3-10"
+   ],
+   "why": "Taught in SS 1."
+  },
+  {
+   "theme": "Adjustments, errors and control accounts",
+   "topic": "Correction of Errors in Accounting",
+   "subtopics": [
+    "kinds of error",
+    "correcting"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s1-financial-accounting-2-10",
+    "s1-financial-accounting-3-01"
+   ],
+   "why": "Taught in SS 1."
+  },
+  {
+   "theme": "Adjustments, errors and control accounts",
+   "topic": "Single Entry Account: Incomplete Records",
+   "subtopics": [
+    "limits",
+    "change to double entry"
+   ],
+   "status": "here",
+   "ours": [
+    "s2-financial-accounting-1-10",
+    "s2-financial-accounting-2-01",
+    "s2-financial-accounting-2-02",
+    "s2-financial-accounting-2-03"
+   ],
+   "why": "Four full lessons."
+  },
+  {
+   "theme": "Special accounts",
+   "topic": "Hire Purchase Account",
+   "subtopics": [
+    "agreement",
+    "accounts"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s3-financial-accounting-2-05",
+    "s3-financial-accounting-2-06"
+   ],
+   "why": "Taught in SS 3."
+  },
+  {
+   "theme": "Special accounts",
+   "topic": "Consignment Account",
+   "subtopics": [
+    "terms",
+    "difference from a sale",
+    "accounts"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s3-financial-accounting-2-02",
+    "s3-financial-accounting-2-03"
+   ],
+   "why": "Taught in SS 3."
+  },
+  {
+   "theme": "Special accounts",
+   "topic": "Joint Venture Account",
+   "subtopics": [
+    "difference from partnership",
+    "accounts",
+    "profit"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s3-financial-accounting-2-04"
+   ],
+   "why": "Taught in SS 3."
+  },
+  {
+   "theme": "Final accounts of specific businesses",
+   "topic": "Formation of Company (I)",
+   "subtopics": [
+    "kinds of company",
+    "forming",
+    "terms"
+   ],
+   "status": "here",
+   "ours": [
+    "s2-financial-accounting-3-04",
+    "s2-financial-accounting-3-05"
+   ],
+   "why": "Two full lessons."
+  },
+  {
+   "theme": "Final accounts of specific businesses",
+   "topic": "Formation of Company (II)",
+   "subtopics": [
+    "shares",
+    "issue of shares",
+    "debentures"
+   ],
+   "status": "here",
+   "ours": [
+    "s2-financial-accounting-3-06",
+    "s2-financial-accounting-3-07",
+    "s2-financial-accounting-3-08"
+   ],
+   "why": "Three full lessons."
+  },
+  {
+   "theme": "Final accounts of specific businesses",
+   "topic": "Manufacturing Account",
+   "subtopics": [
+    "parts",
+    "preparing"
+   ],
+   "status": "here",
+   "ours": [
+    "s2-financial-accounting-1-07",
+    "s2-financial-accounting-1-08",
+    "s2-financial-accounting-1-09"
+   ],
+   "why": "Three full lessons."
+  },
+  {
+   "theme": "Final accounts of specific businesses",
+   "topic": "Accounts for Clubs and Societies",
+   "subtopics": [
+    "terms",
+    "preparing"
+   ],
+   "status": "here",
+   "ours": [
+    "s2-financial-accounting-2-04",
+    "s2-financial-accounting-2-05",
+    "s2-financial-accounting-2-06"
+   ],
+   "why": "Three full lessons."
+  },
+  {
+   "theme": "Accounting in digital environment",
+   "topic": "Accounting Software",
+   "subtopics": [
+    "kinds",
+    "good and bad sides",
+    "use of a spreadsheet"
+   ],
+   "status": "missing",
+   "ours": [],
+   "why": "No accounting lesson; spreadsheets are taught only in the computing sets (for example j3-computer-studies-2-06)."
+  },
+  {
+   "theme": "Accounting in digital environment",
+   "topic": "Financial Technology (FinTech)",
+   "subtopics": [
+    "growth of electronic payment",
+    "new trends"
+   ],
+   "status": "partly",
+   "ours": [
+    "s2-commerce-3-08"
+   ],
+   "why": "E-banking is taught in SS 2 Commerce, not the rest."
+  },
+  {
+   "theme": "Accounting in digital environment",
+   "topic": "Electronic Money (e-Money)",
+   "subtopics": [
+    "kinds",
+    "purpose",
+    "examples"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s1-citizenship-and-heritage-studies-3-08"
+   ],
+   "why": "Taught in SS 1 Citizenship and Heritage Studies; the accounting entries must be added.",
+   "corrected": true
+  }
+ ],
+ "extra": [
+  {
+   "id": "s2-financial-accounting-2-07",
+   "topic": "The profit and loss appropriation account",
+   "new_class": "SS 1 Financial Accounting: Partnership Account"
+  },
+  {
+   "id": "s2-financial-accounting-2-08",
+   "topic": "Capital accounts and current accounts of partners",
+   "new_class": "SS 1 Financial Accounting: Partnership Account"
+  },
+  {
+   "id": "s2-financial-accounting-2-09",
+   "topic": "Final accounts of a partnership",
+   "new_class": "SS 1 Financial Accounting: Partnership Account"
+  },
+  {
+   "id": "s2-financial-accounting-2-10",
+   "topic": "Goodwill: meaning, causes, valuation and first entries",
+   "new_class": "SS 1 Financial Accounting: Partnership Account"
+  },
+  {
+   "id": "s2-financial-accounting-3-01",
+   "topic": "Admission of a new partner",
+   "new_class": "SS 1 Financial Accounting: Partnership Account"
+  },
+  {
+   "id": "s2-financial-accounting-3-02",
+   "topic": "Revaluation of assets and liabilities when partners change",
+   "new_class": "SS 1 Financial Accounting: Partnership Account"
+  },
+  {
+   "id": "s2-financial-accounting-3-03",
+   "topic": "Dissolution of a partnership",
+   "new_class": "none"
+  },
+  {
+   "id": "s2-financial-accounting-3-10",
+   "topic": "The capital market: raising money, conditions and benefits",
+   "new_class": "SS 2 Commerce: Listing of Companies"
+  }
+ ],
+ "fit": "rebuild the year",
+ "proposal": [
+  {
+   "action": "adapt",
+   "topic": "Accounting Ethics",
+   "from": [
+    "s1-financial-accounting-1-03"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "write",
+   "topic": "Corporate Governance",
+   "from": [
+    "s2-commerce-1-06",
+    "s3-financial-accounting-1-07"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "write",
+   "topic": "Pillars of Financial Safety Nets in Nigeria",
+   "from": [
+    "s2-financial-accounting-3-09"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Depreciation of Non-Current Assets",
+   "from": [
+    "s2-financial-accounting-1-01",
+    "s2-financial-accounting-1-02",
+    "s2-financial-accounting-1-03",
+    "s2-financial-accounting-1-04",
+    "s2-financial-accounting-1-05",
+    "s2-financial-accounting-1-06"
+   ],
+   "lessons": 4
+  },
+  {
+   "action": "adapt",
+   "topic": "Adjustments in Final Accounts",
+   "from": [
+    "s1-financial-accounting-3-06",
+    "s1-financial-accounting-3-07",
+    "s1-financial-accounting-3-08"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Control Accounts",
+   "from": [
+    "s1-financial-accounting-3-09",
+    "s1-financial-accounting-3-10"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "adapt",
+   "topic": "Correction of Errors in Accounting",
+   "from": [
+    "s1-financial-accounting-2-10",
+    "s1-financial-accounting-3-01"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Single Entry Account: Incomplete Records",
+   "from": [
+    "s2-financial-accounting-1-10",
+    "s2-financial-accounting-2-01",
+    "s2-financial-accounting-2-02",
+    "s2-financial-accounting-2-03"
+   ],
+   "lessons": 3
+  },
+  {
+   "action": "adapt",
+   "topic": "Hire Purchase Account",
+   "from": [
+    "s3-financial-accounting-2-05",
+    "s3-financial-accounting-2-06"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Consignment Account",
+   "from": [
+    "s3-financial-accounting-2-02",
+    "s3-financial-accounting-2-03"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Joint Venture Account",
+   "from": [
+    "s3-financial-accounting-2-04"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Formation of Company (I)",
+   "from": [
+    "s2-financial-accounting-3-04",
+    "s2-financial-accounting-3-05"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Formation of Company (II)",
+   "from": [
+    "s2-financial-accounting-3-06",
+    "s2-financial-accounting-3-07",
+    "s2-financial-accounting-3-08"
+   ],
+   "lessons": 3
+  },
+  {
+   "action": "keep",
+   "topic": "Manufacturing Account",
+   "from": [
+    "s2-financial-accounting-1-07",
+    "s2-financial-accounting-1-08",
+    "s2-financial-accounting-1-09"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Accounts for Clubs and Societies",
+   "from": [
+    "s2-financial-accounting-2-04",
+    "s2-financial-accounting-2-05",
+    "s2-financial-accounting-2-06"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "write",
+   "topic": "Accounting Software",
+   "from": [],
+   "lessons": 1
+  },
+  {
+   "action": "write",
+   "topic": "Financial Technology (FinTech)",
+   "from": [
+    "s2-commerce-3-08"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Electronic Money (e-Money)",
+   "from": [
+    "s1-citizenship-and-heritage-studies-3-08"
+   ],
+   "lessons": 1
+  }
+ ],
+ "checked": true
+}

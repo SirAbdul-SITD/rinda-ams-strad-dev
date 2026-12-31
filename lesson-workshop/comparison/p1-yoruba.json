@@ -1,0 +1,438 @@
+{
+ "set": "p1-yoruba",
+ "source": "https://lmis.nerdcportals.com.ng/viewer/pry_1/5",
+ "official": [
+  {
+   "theme": "Ìgbáradì fún Ilé-ẹ̀kọ́",
+   "topic": "Atọ́nà Ilé-ẹ̀kọ́",
+   "subtopics": [
+    "bell times",
+    "toilet",
+    "standing in line"
+   ],
+   "status": "partly",
+   "ours": [
+    "p1-yoruba-2-06",
+    "p1-yoruba-3-05"
+   ],
+   "why": "Clean body and class; bell, toilet and line have no lesson."
+  },
+  {
+   "theme": "Ìgbáradì fún Ilé-ẹ̀kọ́",
+   "topic": "Ìwé kíkà",
+   "subtopics": [
+    "parts and handling of a book"
+   ],
+   "status": "partly",
+   "ours": [
+    "p1-yoruba-1-09"
+   ],
+   "why": "Opening, closing and turning pages only."
+  },
+  {
+   "theme": "Èdè (Ìwé-kíkà àti Kíkọ)",
+   "topic": "Àmì: Ṣéépù",
+   "subtopics": [
+    "square, rectangle, triangle"
+   ],
+   "status": "missing",
+   "ours": [],
+   "why": "No Yoruba note in any primary class names the shapes."
+  },
+  {
+   "theme": "Èdè (Ìwé-kíkà àti Kíkọ)",
+   "topic": "Àwọ̀",
+   "subtopics": [
+    "basic colours"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "p2-yoruba-3-04"
+   ],
+   "why": "Taught in Primary 2 together with fruits."
+  },
+  {
+   "theme": "Èdè (Ìwé-kíkà àti Kíkọ)",
+   "topic": "Ọjọ́ inú ọ̀sẹ̀",
+   "subtopics": [
+    "days of the week"
+   ],
+   "status": "here",
+   "ours": [
+    "p1-yoruba-3-01"
+   ],
+   "why": "Fully taught."
+  },
+  {
+   "theme": "Èdè (Ìwé-kíkà àti Kíkọ)",
+   "topic": "Álífábẹ́ẹ̀tì (sounds)",
+   "subtopics": [
+    "all letters"
+   ],
+   "status": "here",
+   "ours": [
+    "p1-yoruba-2-02",
+    "p1-yoruba-2-03",
+    "p1-yoruba-2-05",
+    "p1-yoruba-2-07",
+    "p1-yoruba-2-09",
+    "p1-yoruba-3-02",
+    "p1-yoruba-3-04",
+    "p1-yoruba-3-06",
+    "p1-yoruba-3-08"
+   ],
+   "why": "Fully taught."
+  },
+  {
+   "theme": "Èdè (Ìwé-kíkà àti Kíkọ)",
+   "topic": "Álífábẹ́ẹ̀tì (consonants and vowels)",
+   "subtopics": [
+    "vowels",
+    "consonants"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "p2-yoruba-1-02"
+   ],
+   "why": "Taught in Primary 2."
+  },
+  {
+   "theme": "Èdè (Ìwé-kíkà àti Kíkọ)",
+   "topic": "Ìṣẹ̀dá sílébù: sílébù kan",
+   "subtopics": [
+    "one syllable"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "p2-yoruba-1-08",
+    "p2-yoruba-2-02",
+    "p2-yoruba-2-08"
+   ],
+   "why": "Taught in Primary 2."
+  },
+  {
+   "theme": "Èdè (Ìwé-kíkà àti Kíkọ)",
+   "topic": "Ìṣẹ̀dá ọ̀rọ̀ láti ara sílébù méjì",
+   "subtopics": [
+    "words of two syllables"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "p2-yoruba-3-05"
+   ],
+   "why": "Taught in Primary 2."
+  },
+  {
+   "theme": "Èdè (Ìwé-kíkà àti Kíkọ)",
+   "topic": "Ìṣẹ̀dá gbólóhùn",
+   "subtopics": [
+    "sentences of three and four words"
+   ],
+   "status": "partly",
+   "ours": [
+    "p1-yoruba-2-07"
+   ],
+   "why": "Two sentences are read once; none is built."
+  },
+  {
+   "theme": "Gbígbọ́ àti sísọ",
+   "topic": "Àyọkà",
+   "subtopics": [
+    "listening to a passage"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "p2-yoruba-2-07",
+    "p2-yoruba-3-09"
+   ],
+   "why": "Taught in Primary 2; this class has no story at all."
+  },
+  {
+   "theme": "Gbígbọ́ àti sísọ",
+   "topic": "Àfihàn ara ẹni pẹ̀lú gbólóhùn kékèké",
+   "subtopics": [
+    "introducing oneself"
+   ],
+   "status": "here",
+   "ours": [
+    "p1-yoruba-1-02"
+   ],
+   "why": "Fully taught."
+  },
+  {
+   "theme": "Gbígbọ́ àti sísọ",
+   "topic": "Ṣíṣe ìbéèrè àti dídáhùn",
+   "subtopics": [
+    "asking and answering"
+   ],
+   "status": "here",
+   "ours": [
+    "p1-yoruba-1-02",
+    "p1-yoruba-1-04",
+    "p1-yoruba-2-08"
+   ],
+   "why": "Fully taught."
+  },
+  {
+   "theme": "Gbígbọ́ àti sísọ",
+   "topic": "Ìjíròrò",
+   "subtopics": [
+    "discussion"
+   ],
+   "status": "partly",
+   "ours": [
+    "p1-yoruba-1-02"
+   ],
+   "why": "A short talk about names only."
+  },
+  {
+   "theme": "Gbígbọ́ àti sísọ",
+   "topic": "Ìbéèrè àti ìdáhùn lórí ìjíròrò",
+   "subtopics": [
+    "questions on the discussion"
+   ],
+   "status": "partly",
+   "ours": [
+    "p1-yoruba-1-02"
+   ],
+   "why": "Only questions about names."
+  },
+  {
+   "theme": "Àṣà",
+   "topic": "Ìkíni (teacher and pupils)",
+   "subtopics": [
+    "greetings at school"
+   ],
+   "status": "here",
+   "ours": [
+    "p1-yoruba-1-01",
+    "p1-yoruba-2-10",
+    "p1-yoruba-2-01"
+   ],
+   "why": "Fully taught."
+  },
+  {
+   "theme": "Àṣà",
+   "topic": "Ìkíni (parents, elders, feasts)",
+   "subtopics": [
+    "greetings at home and at feasts"
+   ],
+   "status": "partly",
+   "ours": [
+    "p1-yoruba-1-01"
+   ],
+   "why": "Kneeling and bowing before elders; greetings for feasts come in Primary 2."
+  }
+ ],
+ "extra": [
+  {
+   "id": "p1-yoruba-1-03",
+   "topic": "Doing things: stand up, sit down, jump, walk",
+   "new_class": "none found in the new lists of Primary 1 and Primary 2"
+  },
+  {
+   "id": "p1-yoruba-1-05",
+   "topic": "Counting from 1 to 5",
+   "new_class": "none found in the new lists of Primary 1 and Primary 2"
+  },
+  {
+   "id": "p1-yoruba-1-06",
+   "topic": "Parts of the body",
+   "new_class": "none found in the new lists of Primary 1 and Primary 2"
+  },
+  {
+   "id": "p1-yoruba-1-07",
+   "topic": "Counting from 6 to 10",
+   "new_class": "none found in the new lists of Primary 1 and Primary 2"
+  },
+  {
+   "id": "p1-yoruba-1-08",
+   "topic": "My family",
+   "new_class": "none found in the new lists of Primary 1 and Primary 2"
+  },
+  {
+   "id": "p1-yoruba-1-10",
+   "topic": "Before we write: lines and shapes with Yoruba names",
+   "new_class": "none found in the new lists of Primary 1 and Primary 2"
+  },
+  {
+   "id": "p1-yoruba-2-04",
+   "topic": "Counting from 11 to 20",
+   "new_class": "none found in the new lists of Primary 1 and Primary 2"
+  },
+  {
+   "id": "p1-yoruba-3-03",
+   "topic": "Counting in tens up to 100",
+   "new_class": "none found in the new lists of Primary 1 and Primary 2"
+  },
+  {
+   "id": "p1-yoruba-3-07",
+   "topic": "Good character: helping, sharing, telling the truth",
+   "new_class": "none found in the new lists of Primary 1 and Primary 2"
+  },
+  {
+   "id": "p1-yoruba-3-09",
+   "topic": "Tens and ones: from 20 up to 100",
+   "new_class": "none found in the new lists of Primary 1 and Primary 2"
+  },
+  {
+   "id": "p1-yoruba-3-10",
+   "topic": "I can speak Yoruba: our little show",
+   "new_class": "none found in the new lists of Primary 1 and Primary 2"
+  }
+ ],
+ "fit": "rebuild the year",
+ "proposal": [
+  {
+   "action": "write",
+   "topic": "Atọ́nà Ilé-ẹ̀kọ́",
+   "from": [
+    "p1-yoruba-3-05",
+    "p2-yoruba-2-06"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "write",
+   "topic": "Ìwé kíkà",
+   "from": [
+    "p1-yoruba-1-09"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "write",
+   "topic": "Àmì: Ṣéépù",
+   "from": [
+    "p1-maths-3-09"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Àwọ̀",
+   "from": [
+    "p2-yoruba-3-04"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Ọjọ́ inú ọ̀sẹ̀",
+   "from": [
+    "p1-yoruba-3-01"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Álífábẹ́ẹ̀tì (sounds)",
+   "from": [
+    "p1-yoruba-2-02",
+    "p1-yoruba-2-03",
+    "p1-yoruba-2-05",
+    "p1-yoruba-2-07",
+    "p1-yoruba-2-09",
+    "p1-yoruba-3-02",
+    "p1-yoruba-3-04",
+    "p1-yoruba-3-06",
+    "p1-yoruba-3-08"
+   ],
+   "lessons": 9
+  },
+  {
+   "action": "adapt",
+   "topic": "Álífábẹ́ẹ̀tì (consonants and vowels)",
+   "from": [
+    "p2-yoruba-1-02"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Ìṣẹ̀dá sílébù: sílébù kan",
+   "from": [
+    "p2-yoruba-1-08"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Ìṣẹ̀dá ọ̀rọ̀ láti ara sílébù méjì",
+   "from": [
+    "p2-yoruba-3-05",
+    "p2-yoruba-2-02"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "write",
+   "topic": "Ìṣẹ̀dá gbólóhùn",
+   "from": [
+    "p1-yoruba-2-07"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "adapt",
+   "topic": "Àyọkà",
+   "from": [
+    "p2-yoruba-3-09"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Àfihàn ara ẹni pẹ̀lú gbólóhùn kékèké",
+   "from": [
+    "p1-yoruba-1-02"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Ṣíṣe ìbéèrè àti dídáhùn",
+   "from": [
+    "p1-yoruba-1-02",
+    "p1-yoruba-1-04",
+    "p1-yoruba-2-08"
+   ],
+   "lessons": 3
+  },
+  {
+   "action": "write",
+   "topic": "Ìjíròrò",
+   "from": [
+    "p2-yoruba-2-01"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "write",
+   "topic": "Ìbéèrè àti ìdáhùn lórí ìjíròrò",
+   "from": [
+    "p2-yoruba-2-01"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Ìkíni (teacher and pupils)",
+   "from": [
+    "p1-yoruba-1-01",
+    "p1-yoruba-2-10",
+    "p1-yoruba-2-01"
+   ],
+   "lessons": 3
+  },
+  {
+   "action": "adapt",
+   "topic": "Ìkíni (parents, elders, feasts)",
+   "from": [
+    "p2-yoruba-1-01"
+   ],
+   "lessons": 1
+  }
+ ],
+ "checked": true
+}

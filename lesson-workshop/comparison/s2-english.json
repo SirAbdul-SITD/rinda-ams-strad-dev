@@ -1,0 +1,654 @@
+{
+ "set": "s2-english",
+ "source": "https://lmis.nerdcportals.com.ng/viewer/sss_2/1",
+ "official": [
+  {
+   "theme": "Vocabulary Development",
+   "topic": "Registers",
+   "subtopics": [
+    "health",
+    "food and nutrition",
+    "environment",
+    "agriculture",
+    "building",
+    "sports",
+    "ICT"
+   ],
+   "status": "partly",
+   "ours": [
+    "s2-english-1-03",
+    "s2-english-2-03",
+    "s2-english-3-02",
+    "s2-english-3-08",
+    "s1-english-1-07",
+    "s3-english-2-03"
+   ],
+   "why": "several fields are here; food, agriculture and ICT are not (farm words in SS 1, ICT in SS 3)"
+  },
+  {
+   "theme": "Vocabulary Development",
+   "topic": "Register of the Capital Market",
+   "subtopics": [],
+   "status": "elsewhere",
+   "ours": [
+    "s1-english-3-04"
+   ],
+   "why": "taught in SS 1"
+  },
+  {
+   "theme": "Vocabulary Development",
+   "topic": "Lexical Relations: Hypernyms, Hyponyms, Homonyms, Homophones",
+   "subtopics": [],
+   "status": "partly",
+   "ours": [
+    "p6-english-2-01"
+   ],
+   "why": "only homophones, in Primary 6"
+  },
+  {
+   "theme": "Vocabulary Development",
+   "topic": "Idiomatic Expressions",
+   "subtopics": [],
+   "status": "elsewhere",
+   "ours": [
+    "s3-english-2-10",
+    "j3-english-3-03"
+   ],
+   "why": "taught in SS 3"
+  },
+  {
+   "theme": "Vocabulary Development",
+   "topic": "Phrasal Verbs",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "s2-english-3-06"
+   ],
+   "why": "full lesson"
+  },
+  {
+   "theme": "Listening and Speaking",
+   "topic": "Listening for Main Ideas in Persuasive Speeches and Debates",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "s2-english-2-05",
+    "s2-english-2-01",
+    "s2-english-3-10"
+   ],
+   "why": "debate and listening for points"
+  },
+  {
+   "theme": "Listening and Speaking",
+   "topic": "Stress Placement",
+   "subtopics": [
+    "two-syllable words",
+    "endings that move the stress"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s1-english-2-05",
+    "s1-english-3-03",
+    "j3-english-2-02"
+   ],
+   "why": "taught in SS 1"
+  },
+  {
+   "theme": "Listening and Speaking",
+   "topic": "Stress Placement in Multisyllabic Words",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "s2-english-1-10"
+   ],
+   "why": "full lesson"
+  },
+  {
+   "theme": "Reading",
+   "topic": "Paraphrasing Main Ideas in Passages",
+   "subtopics": [],
+   "status": "elsewhere",
+   "ours": [
+    "s3-english-1-06"
+   ],
+   "why": "here only a poem and a scene are paraphrased (3-09)"
+  },
+  {
+   "theme": "Reading",
+   "topic": "Reading: Poetry",
+   "subtopics": [],
+   "status": "elsewhere",
+   "ours": [
+    "s2-english-3-09",
+    "s3-english-2-09",
+    "j3-english-2-10"
+   ],
+   "why": "A full lesson stands in SS 3 English; here a short poem shares a lesson.",
+   "corrected": true
+  },
+  {
+   "theme": "Reading",
+   "topic": "Reading: Drama Excerpts",
+   "subtopics": [],
+   "status": "elsewhere",
+   "ours": [
+    "s2-english-3-09",
+    "s3-english-1-06",
+    "j3-english-3-05"
+   ],
+   "why": "A full lesson stands in SS 3 English; here one short scene.",
+   "corrected": true
+  },
+  {
+   "theme": "Reading",
+   "topic": "Critical and Analytical Reading: News Articles",
+   "subtopics": [
+    "tone",
+    "inference",
+    "fact and opinion",
+    "fake news"
+   ],
+   "status": "here",
+   "ours": [
+    "s2-english-3-10",
+    "s2-english-2-10"
+   ],
+   "why": "taught; false news is only in SS 2 Citizenship"
+  },
+  {
+   "theme": "Reading",
+   "topic": "Reading for Denotative and Connotative Meanings",
+   "subtopics": [],
+   "status": "partly",
+   "ours": [
+    "s1-literature-in-english-3-06"
+   ],
+   "why": "one line on word colour in SS 1 Literature"
+  },
+  {
+   "theme": "Reading",
+   "topic": "Figures of Speech",
+   "subtopics": [],
+   "status": "elsewhere",
+   "ours": [
+    "j3-english-3-09",
+    "s1-literature-in-english-1-04",
+    "s1-literature-in-english-2-09"
+   ],
+   "why": "in JSS 3 and in SS 1 Literature"
+  },
+  {
+   "theme": "Grammatical Accuracy",
+   "topic": "Relative and Demonstrative Pronouns",
+   "subtopics": [],
+   "status": "partly",
+   "ours": [
+    "s2-english-1-07",
+    "j1-english-1-08"
+   ],
+   "why": "relative pronouns fully; demonstrative ones only in JSS 1"
+  },
+  {
+   "theme": "Grammatical Accuracy",
+   "topic": "Dynamic Verbs, Stative Verbs and Present Progressive Tense",
+   "subtopics": [],
+   "status": "elsewhere",
+   "ours": [
+    "j1-english-2-09",
+    "j3-english-1-01"
+   ],
+   "why": "SS 1 only touches it (s1 2-02)"
+  },
+  {
+   "theme": "Grammatical Accuracy",
+   "topic": "Ordering of Adjectives in Complex Noun Phrase",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "s2-english-1-02"
+   ],
+   "why": "full lesson"
+  },
+  {
+   "theme": "Grammatical Accuracy",
+   "topic": "Inflectional and Derivational Prefixes",
+   "subtopics": [
+    "morphemes",
+    "prefixes"
+   ],
+   "status": "partly",
+   "ours": [
+    "s2-english-2-06"
+   ],
+   "why": "prefixes yes; morphemes and the two kinds no"
+  },
+  {
+   "theme": "Grammatical Accuracy",
+   "topic": "Structure of a Noun Phrase",
+   "subtopics": [],
+   "status": "elsewhere",
+   "ours": [
+    "s1-english-1-02"
+   ],
+   "why": "taught in SS 1; touched in 1-02"
+  },
+  {
+   "theme": "Grammatical Accuracy",
+   "topic": "Functions of Noun Phrases",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "s2-english-1-02"
+   ],
+   "why": "same lesson as adjectives"
+  },
+  {
+   "theme": "Grammatical Accuracy",
+   "topic": "Subject-Verb Agreement (Concord)",
+   "subtopics": [],
+   "status": "elsewhere",
+   "ours": [
+    "s3-english-3-03",
+    "s3-english-1-02",
+    "j3-english-2-01"
+   ],
+   "why": "taught in SS 3"
+  },
+  {
+   "theme": "Grammatical Accuracy",
+   "topic": "Forms and Functions of Tense",
+   "subtopics": [],
+   "status": "elsewhere",
+   "ours": [
+    "s1-english-2-02",
+    "s3-english-1-09"
+   ],
+   "why": "taught in SS 1 and SS 3"
+  },
+  {
+   "theme": "Grammatical Accuracy",
+   "topic": "Sentence Types According to Structure",
+   "subtopics": [
+    "simple",
+    "compound",
+    "complex",
+    "compound-complex"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s1-english-3-01",
+    "j3-english-2-08"
+   ],
+   "why": "taught in SS 1; the compound-complex sentence is nowhere"
+  },
+  {
+   "theme": "Grammatical Accuracy",
+   "topic": "Tense Sequence",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "s2-english-2-07"
+   ],
+   "why": "full lesson"
+  },
+  {
+   "theme": "Writing",
+   "topic": "Formal Letter Writing",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "s2-english-1-08"
+   ],
+   "why": "full lesson"
+  },
+  {
+   "theme": "Writing",
+   "topic": "Descriptive Essay Writing",
+   "subtopics": [],
+   "status": "elsewhere",
+   "ours": [
+    "s1-english-2-04"
+   ],
+   "why": "taught in SS 1"
+  },
+  {
+   "theme": "Writing",
+   "topic": "Minutes Writing",
+   "subtopics": [],
+   "status": "elsewhere",
+   "ours": [
+    "s1-english-2-09"
+   ],
+   "why": "taught in SS 1"
+  },
+  {
+   "theme": "Writing",
+   "topic": "Speech Writing",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "s2-english-2-08"
+   ],
+   "why": "full lesson"
+  }
+ ],
+ "extra": [
+  {
+   "id": "s2-english-1-01",
+   "topic": "Reading Comprehension: Main gist and topic sentences",
+   "new_class": "none"
+  },
+  {
+   "id": "s2-english-1-04",
+   "topic": "Oral English: Consonant clusters at the beginning of words",
+   "new_class": "SS 1, consonant clusters"
+  },
+  {
+   "id": "s2-english-1-05",
+   "topic": "Continuous Writing: The expository essay: explaining causes, effects and processes",
+   "new_class": "SS 1, expository essay"
+  },
+  {
+   "id": "s2-english-1-06",
+   "topic": "Listening and Speaking: Listening for answers, details and examples; giving clear directions",
+   "new_class": "none"
+  },
+  {
+   "id": "s2-english-1-09",
+   "topic": "Adjuncts: Sentence adverbs, joining adverbs and adverbs that change their meaning",
+   "new_class": "SS 1, adjuncts"
+  },
+  {
+   "id": "s2-english-2-02",
+   "topic": "Verb Forms: Finite and non-finite verbs: infinitive, gerund and participle",
+   "new_class": "none"
+  },
+  {
+   "id": "s2-english-2-04",
+   "topic": "Continuous Writing: The argumentative essay",
+   "new_class": "none"
+  },
+  {
+   "id": "s2-english-2-09",
+   "topic": "Nominalisation: Whole clauses as nouns, and nouns that hold a text together",
+   "new_class": "SS 1, nominalization"
+  },
+  {
+   "id": "s2-english-3-01",
+   "topic": "Sentence Structure and Reading: Complex sentences, and the patterns by which texts are built",
+   "new_class": "SS 1, complex sentence"
+  },
+  {
+   "id": "s2-english-3-03",
+   "topic": "Technical Writing: Describing a thing, giving instructions and writing a factual report",
+   "new_class": "none"
+  },
+  {
+   "id": "s2-english-3-04",
+   "topic": "Oral English: Intonation: falling and rising tune, question tags and surprise",
+   "new_class": "SS 1, intonation"
+  },
+  {
+   "id": "s2-english-3-05",
+   "topic": "Reading and Listening for Study: Notes from a chapter and from a lecture",
+   "new_class": "none"
+  },
+  {
+   "id": "s2-english-3-07",
+   "topic": "Creative Writing: Free writing, and shaping it into a story or a poem",
+   "new_class": "none"
+  }
+ ],
+ "fit": "rebuild the year",
+ "proposal": [
+  {
+   "action": "adapt",
+   "topic": "Registers",
+   "from": [
+    "s2-english-1-03",
+    "s2-english-2-03",
+    "s2-english-3-02",
+    "s2-english-3-08",
+    "s1-english-1-07",
+    "s3-english-2-03"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "adapt",
+   "topic": "Register of the Capital Market",
+   "from": [
+    "s1-english-3-04"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "write",
+   "topic": "Lexical Relations: Hypernyms, Hyponyms, Homonyms, Homophones",
+   "from": [
+    "p6-english-2-01"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Idiomatic Expressions",
+   "from": [
+    "s3-english-2-10",
+    "j3-english-3-03"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Phrasal Verbs",
+   "from": [
+    "s2-english-3-06"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Listening for Main Ideas in Persuasive Speeches and Debates",
+   "from": [
+    "s2-english-2-05",
+    "s2-english-2-01",
+    "s2-english-3-10"
+   ],
+   "lessons": 3
+  },
+  {
+   "action": "adapt",
+   "topic": "Stress Placement",
+   "from": [
+    "s1-english-2-05",
+    "s1-english-3-03",
+    "j3-english-2-02"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Stress Placement in Multisyllabic Words",
+   "from": [
+    "s2-english-1-10"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Paraphrasing Main Ideas in Passages",
+   "from": [
+    "s3-english-1-06"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Reading: Poetry",
+   "from": [
+    "s2-english-3-09",
+    "s3-english-2-09",
+    "j3-english-2-10"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Reading: Drama Excerpts",
+   "from": [
+    "s2-english-3-09",
+    "s3-english-1-06",
+    "j3-english-3-05"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Critical and Analytical Reading: News Articles",
+   "from": [
+    "s2-english-3-10",
+    "s2-english-2-10"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "write",
+   "topic": "Reading for Denotative and Connotative Meanings",
+   "from": [
+    "s1-literature-in-english-3-06"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Figures of Speech",
+   "from": [
+    "j3-english-3-09",
+    "s1-literature-in-english-1-04",
+    "s1-literature-in-english-2-09"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Relative and Demonstrative Pronouns",
+   "from": [
+    "s2-english-1-07",
+    "j1-english-1-08"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Dynamic Verbs, Stative Verbs and Present Progressive Tense",
+   "from": [
+    "j1-english-2-09",
+    "j3-english-1-01"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Ordering of Adjectives in Complex Noun Phrase",
+   "from": [
+    "s2-english-1-02"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Inflectional and Derivational Prefixes",
+   "from": [
+    "s2-english-2-06"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Structure of a Noun Phrase",
+   "from": [
+    "s1-english-1-02"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Functions of Noun Phrases",
+   "from": [
+    "s2-english-1-02"
+   ],
+   "lessons": 0
+  },
+  {
+   "action": "adapt",
+   "topic": "Subject-Verb Agreement (Concord)",
+   "from": [
+    "s3-english-3-03",
+    "s3-english-1-02",
+    "j3-english-2-01"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Forms and Functions of Tense",
+   "from": [
+    "s1-english-2-02",
+    "s3-english-1-09"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Sentence Types According to Structure",
+   "from": [
+    "s1-english-3-01",
+    "j3-english-2-08"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Tense Sequence",
+   "from": [
+    "s2-english-2-07"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Formal Letter Writing",
+   "from": [
+    "s2-english-1-08"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Descriptive Essay Writing",
+   "from": [
+    "s1-english-2-04"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Minutes Writing",
+   "from": [
+    "s1-english-2-09"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Speech Writing",
+   "from": [
+    "s2-english-2-08"
+   ],
+   "lessons": 1
+  }
+ ],
+ "note": " lessons 0 = joined with the neighbouring topic, or its note is already counted.",
+ "checked": true
+}

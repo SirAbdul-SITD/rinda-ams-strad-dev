@@ -1,0 +1,699 @@
+{
+ "set": "s2-agricultural-science",
+ "source": "lmis.nerdcportals.com.ng/viewer/sss_2/9",
+ "official": [
+  {
+   "theme": "Fundamentals of Agriculture",
+   "topic": "Soil Formation and Profile Description",
+   "subtopics": [
+    "factors",
+    "horizons"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s1-agricultural-science-2-04",
+    "s1-agricultural-science-2-05"
+   ],
+   "why": "taught in our SS 1"
+  },
+  {
+   "theme": "Fundamentals of Agriculture",
+   "topic": "Types, Composition and Properties of Soil",
+   "subtopics": [
+    "texture",
+    "structure",
+    "water",
+    "pH"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s1-agricultural-science-2-06",
+    "s1-agricultural-science-2-07",
+    "s1-agricultural-science-2-08"
+   ],
+   "why": "taught in our SS 1"
+  },
+  {
+   "theme": "Fundamentals of Agriculture",
+   "topic": "Rock Formation",
+   "subtopics": [
+    "kinds",
+    "weathering"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s1-agricultural-science-2-03"
+   ],
+   "why": "taught in our SS 1"
+  },
+  {
+   "theme": "Fundamentals of Agriculture",
+   "topic": "Fertilizer Technology",
+   "subtopics": [
+    "types",
+    "application",
+    "storing"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s1-horticulture-and-crop-production-2-03",
+    "s1-horticulture-and-crop-production-2-04"
+   ],
+   "why": "taught in Horticulture"
+  },
+  {
+   "theme": "Fundamentals of Agriculture",
+   "topic": "Farm Survey and Planning",
+   "subtopics": [
+    "instruments",
+    "plan",
+    "layout",
+    "GPS"
+   ],
+   "status": "here",
+   "ours": [
+    "s2-agricultural-science-1-06",
+    "s2-agricultural-science-1-07",
+    "s2-agricultural-science-1-08"
+   ],
+   "why": "taught fully (GPS is only named)"
+  },
+  {
+   "theme": "Agricultural Management",
+   "topic": "Nursery Establishment",
+   "subtopics": [
+    "kinds",
+    "making",
+    "care",
+    "transplanting"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s1-horticulture-and-crop-production-3-01",
+    "s1-horticulture-and-crop-production-3-02"
+   ],
+   "why": "taught in Horticulture"
+  },
+  {
+   "theme": "Agricultural Management",
+   "topic": "Weed Management",
+   "subtopics": [
+    "kinds",
+    "harm",
+    "control"
+   ],
+   "status": "here",
+   "ours": [
+    "s2-agricultural-science-2-06"
+   ],
+   "why": "taught fully"
+  },
+  {
+   "theme": "Agricultural Management",
+   "topic": "Agricultural Pollution",
+   "subtopics": [
+    "causes",
+    "effects",
+    "prevention"
+   ],
+   "status": "here",
+   "ours": [
+    "s2-agricultural-science-1-05"
+   ],
+   "why": "taught fully"
+  },
+  {
+   "theme": "Agricultural Management",
+   "topic": "Plant Nutrients and Nutrient Cycling",
+   "subtopics": [
+    "nutrients",
+    "signs of lack",
+    "cycles"
+   ],
+   "status": "here",
+   "ours": [
+    "s2-agricultural-science-1-01",
+    "s2-agricultural-science-1-02"
+   ],
+   "why": "taught fully"
+  },
+  {
+   "theme": "Agricultural Management",
+   "topic": "Classification of Selected Crops",
+   "subtopics": [
+    "life cycle",
+    "use",
+    "family"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s1-agricultural-science-3-05"
+   ],
+   "why": "taught in our SS 1"
+  },
+  {
+   "theme": "Agricultural Management",
+   "topic": "Cultivation of Selected Crops",
+   "subtopics": [
+    "planting",
+    "care",
+    "harvest"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s1-agricultural-science-3-06",
+    "s1-agricultural-science-3-07",
+    "s1-agricultural-science-3-08",
+    "s1-agricultural-science-3-09"
+   ],
+   "why": "taught in our SS 1"
+  },
+  {
+   "theme": "Agricultural Management",
+   "topic": "Factors Affecting Crop Production",
+   "subtopics": [
+    "climate",
+    "soil",
+    "living things"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s1-agricultural-science-2-01",
+    "s1-agricultural-science-2-02"
+   ],
+   "why": "taught in our SS 1"
+  },
+  {
+   "theme": "Agricultural Management",
+   "topic": "Pasture and Forage Crops",
+   "subtopics": [
+    "grasses",
+    "legumes",
+    "hay and silage"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s1-agricultural-science-3-10"
+   ],
+   "why": "taught in our SS 1"
+  },
+  {
+   "theme": "Agricultural Management",
+   "topic": "Crop Diseases",
+   "subtopics": [
+    "causes",
+    "signs",
+    "control"
+   ],
+   "status": "here",
+   "ours": [
+    "s2-agricultural-science-2-04"
+   ],
+   "why": "taught fully"
+  },
+  {
+   "theme": "Agricultural Management",
+   "topic": "Crop Pests",
+   "subtopics": [
+    "kinds",
+    "damage",
+    "control"
+   ],
+   "status": "here",
+   "ours": [
+    "s2-agricultural-science-2-05"
+   ],
+   "why": "taught fully"
+  },
+  {
+   "theme": "Simple Tools and Farm Machinery",
+   "topic": "Irrigation System",
+   "subtopics": [
+    "kinds",
+    "use"
+   ],
+   "status": "here",
+   "ours": [
+    "s2-agricultural-science-1-03"
+   ],
+   "why": "taught fully"
+  },
+  {
+   "theme": "Simple Tools and Farm Machinery",
+   "topic": "Drainage System",
+   "subtopics": [
+    "kinds",
+    "use"
+   ],
+   "status": "here",
+   "ours": [
+    "s2-agricultural-science-1-04"
+   ],
+   "why": "taught fully"
+  },
+  {
+   "theme": "Simple Tools and Farm Machinery",
+   "topic": "Farm Machinery and Implements",
+   "subtopics": [
+    "tractor",
+    "plough",
+    "others"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s1-agricultural-science-3-01",
+    "s1-agricultural-science-3-02"
+   ],
+   "why": "taught in our SS 1"
+  },
+  {
+   "theme": "Simple Tools and Farm Machinery",
+   "topic": "Maintenance Practice and Measures",
+   "subtopics": [
+    "service",
+    "records"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s1-agricultural-science-3-03"
+   ],
+   "why": "taught in our SS 1"
+  },
+  {
+   "theme": "Simple Tools and Farm Machinery",
+   "topic": "Problems of Agricultural Mechanization",
+   "subtopics": [
+    "problems",
+    "answers"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s1-agricultural-science-3-04"
+   ],
+   "why": "taught in our SS 1"
+  },
+  {
+   "theme": "Simple Tools and Farm Machinery",
+   "topic": "Sources of Farm Power",
+   "subtopics": [
+    "human",
+    "animal",
+    "engine",
+    "sun",
+    "wind"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s1-agricultural-science-2-10"
+   ],
+   "why": "taught in our SS 1"
+  },
+  {
+   "theme": "Agricultural Value Chain",
+   "topic": "Classification of Farm Animals",
+   "subtopics": [
+    "groups",
+    "breeds"
+   ],
+   "status": "here",
+   "ours": [
+    "s2-agricultural-science-2-07"
+   ],
+   "why": "taught fully"
+  },
+  {
+   "theme": "Agricultural Value Chain",
+   "topic": "Anatomy and Physiology of Farm Animals",
+   "subtopics": [
+    "parts",
+    "organ systems",
+    "digestion"
+   ],
+   "status": "here",
+   "ours": [
+    "s2-agricultural-science-2-08",
+    "s2-agricultural-science-2-09"
+   ],
+   "why": "taught fully"
+  },
+  {
+   "theme": "Agricultural Value Chain",
+   "topic": "Animal Reproduction",
+   "subtopics": [
+    "organs",
+    "heat",
+    "pregnancy",
+    "birth"
+   ],
+   "status": "here",
+   "ours": [
+    "s2-agricultural-science-2-10",
+    "s2-agricultural-science-3-01"
+   ],
+   "why": "taught fully"
+  },
+  {
+   "theme": "Agricultural Value Chain",
+   "topic": "Livestock Management",
+   "subtopics": [
+    "housing",
+    "routine work",
+    "systems"
+   ],
+   "status": "here",
+   "ours": [
+    "s2-agricultural-science-3-03",
+    "s2-agricultural-science-3-04"
+   ],
+   "why": "taught fully"
+  },
+  {
+   "theme": "Agricultural Value Chain",
+   "topic": "Animal Nutrition",
+   "subtopics": [
+    "nutrients",
+    "feeds",
+    "ration"
+   ],
+   "status": "here",
+   "ours": [
+    "s2-agricultural-science-3-05"
+   ],
+   "why": "taught fully"
+  },
+  {
+   "theme": "Agricultural Entrepreneurship",
+   "topic": "Entrepreneurship in Agriculture",
+   "subtopics": [
+    "enterprises",
+    "steps",
+    "management",
+    "challenges"
+   ],
+   "status": "partly",
+   "ours": [
+    "s2-agricultural-science-1-08",
+    "s2-agricultural-science-3-10",
+    "s2-horticulture-and-crop-production-3-03"
+   ],
+   "why": "planning and the farm manager are taught // starting an agricultural business"
+  }
+ ],
+ "extra": [
+  {
+   "id": "s2-agricultural-science-1-09",
+   "topic": "The Farmstead: Choosing the site and placing buildings and structures",
+   "new_class": "none"
+  },
+  {
+   "id": "s2-agricultural-science-1-10",
+   "topic": "Forest Management: Measuring trees, felling systems and yield that lasts",
+   "new_class": "none"
+  },
+  {
+   "id": "s2-agricultural-science-2-01",
+   "topic": "Agroforestry Practices in Nigeria: Systems with trees, crops and animals; planning an alley farm",
+   "new_class": "none"
+  },
+  {
+   "id": "s2-agricultural-science-2-02",
+   "topic": "Ornamental Plants: Meaning, importance, types and places in the garden",
+   "new_class": "none"
+  },
+  {
+   "id": "s2-agricultural-science-2-03",
+   "topic": "Ornamental Plants: Growing and Care: Propagation, planting a hedge and lawn, pruning and other care",
+   "new_class": "none"
+  },
+  {
+   "id": "s2-agricultural-science-3-02",
+   "topic": "Environmental Physiology: How heat, humidity, light and wind change the work of the animal body",
+   "new_class": "none"
+  },
+  {
+   "id": "s2-agricultural-science-3-06",
+   "topic": "Rangeland Management: Condition of the range, carrying capacity and care of grazing land",
+   "new_class": "none"
+  },
+  {
+   "id": "s2-agricultural-science-3-07",
+   "topic": "Economics on the Farm: Scarcity, choice, diminishing returns and the factors of production",
+   "new_class": "none"
+  },
+  {
+   "id": "s2-agricultural-science-3-08",
+   "topic": "Demand and Supply of Farm Products: Schedules, curves and the market price of tomatoes",
+   "new_class": "none"
+  },
+  {
+   "id": "s2-agricultural-science-3-09",
+   "topic": "What Demand and Supply Mean for the Farmer: Elasticity, harvest price, storage and stable income",
+   "new_class": "none"
+  }
+ ],
+ "fit": "rebuild the year",
+ "proposal": [
+  {
+   "action": "adapt",
+   "topic": "Soil Formation and Profile Description",
+   "from": [
+    "s1-agricultural-science-2-04",
+    "s1-agricultural-science-2-05"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "adapt",
+   "topic": "Types, Composition and Properties of Soil",
+   "from": [
+    "s1-agricultural-science-2-06",
+    "s1-agricultural-science-2-07",
+    "s1-agricultural-science-2-08"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "adapt",
+   "topic": "Rock Formation",
+   "from": [
+    "s1-agricultural-science-2-03"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Fertilizer Technology",
+   "from": [
+    "s1-horticulture-and-crop-production-2-03",
+    "s1-horticulture-and-crop-production-2-04"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Farm Survey and Planning",
+   "from": [
+    "s2-agricultural-science-1-06",
+    "s2-agricultural-science-1-07",
+    "s2-agricultural-science-1-08"
+   ],
+   "lessons": 3
+  },
+  {
+   "action": "adapt",
+   "topic": "Nursery Establishment",
+   "from": [
+    "s1-horticulture-and-crop-production-3-01",
+    "s1-horticulture-and-crop-production-3-02"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Weed Management",
+   "from": [
+    "s2-agricultural-science-2-06"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Agricultural Pollution",
+   "from": [
+    "s2-agricultural-science-1-05"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Plant Nutrients and Nutrient Cycling",
+   "from": [
+    "s2-agricultural-science-1-01",
+    "s2-agricultural-science-1-02"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "adapt",
+   "topic": "Classification of Selected Crops",
+   "from": [
+    "s1-agricultural-science-3-05"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Cultivation of Selected Crops",
+   "from": [
+    "s1-agricultural-science-3-06",
+    "s1-agricultural-science-3-07",
+    "s1-agricultural-science-3-08",
+    "s1-agricultural-science-3-09"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "adapt",
+   "topic": "Factors Affecting Crop Production",
+   "from": [
+    "s1-agricultural-science-2-01",
+    "s1-agricultural-science-2-02"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "adapt",
+   "topic": "Pasture and Forage Crops",
+   "from": [
+    "s1-agricultural-science-3-10"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Crop Diseases",
+   "from": [
+    "s2-agricultural-science-2-04"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Crop Pests",
+   "from": [
+    "s2-agricultural-science-2-05"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Irrigation System",
+   "from": [
+    "s2-agricultural-science-1-03"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Drainage System",
+   "from": [
+    "s2-agricultural-science-1-04"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Farm Machinery and Implements",
+   "from": [
+    "s1-agricultural-science-3-01",
+    "s1-agricultural-science-3-02"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "adapt",
+   "topic": "Maintenance Practice and Measures",
+   "from": [
+    "s1-agricultural-science-3-03"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Problems of Agricultural Mechanization",
+   "from": [
+    "s1-agricultural-science-3-04"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Sources of Farm Power",
+   "from": [
+    "s1-agricultural-science-2-10"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Classification of Farm Animals",
+   "from": [
+    "s2-agricultural-science-2-07"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Anatomy and Physiology of Farm Animals",
+   "from": [
+    "s2-agricultural-science-2-08",
+    "s2-agricultural-science-2-09"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Animal Reproduction",
+   "from": [
+    "s2-agricultural-science-2-10",
+    "s2-agricultural-science-3-01"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Livestock Management",
+   "from": [
+    "s2-agricultural-science-3-03",
+    "s2-agricultural-science-3-04"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Animal Nutrition",
+   "from": [
+    "s2-agricultural-science-3-05"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Entrepreneurship in Agriculture",
+   "from": [
+    "s2-agricultural-science-1-08",
+    "s2-agricultural-science-3-10"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Entrepreneurship in Agriculture (what is lacking: starting an agricultural business)",
+   "from": [
+    "s2-horticulture-and-crop-production-3-03"
+   ],
+   "lessons": 1
+  }
+ ],
+ "checked": true
+}

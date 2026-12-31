@@ -1,0 +1,376 @@
+{
+ "set": "p4-hausa",
+ "source": "https://lmis.nerdcportals.com.ng/viewer/pry_4/3",
+ "official": [
+  {
+   "theme": "Harshe",
+   "topic": "Ƙa'idojin Rubutun Hausa",
+   "subtopics": [
+    "the steps of writing"
+   ],
+   "status": "partly",
+   "ours": [
+    "p4-hausa-3-03",
+    "p4-hausa-1-02",
+    "p4-hausa-1-08",
+    "p4-hausa-2-08",
+    "p5-hausa-3-08"
+   ],
+   "why": "Spelling rules are taught; the steps of planning and writing are only touched."
+  },
+  {
+   "theme": "Harshe",
+   "topic": "Rubutun Insha'i",
+   "subtopics": [],
+   "status": "partly",
+   "ours": [
+    "p4-hausa-2-03",
+    "p4-hausa-3-06",
+    "p5-hausa-2-10",
+    "p5-hausa-3-08"
+   ],
+   "why": "Only spoken composition in Primary 4; written ones are in Primary 5."
+  },
+  {
+   "theme": "Harshe",
+   "topic": "Azuzuwan Kalmomin Hausa",
+   "subtopics": [],
+   "status": "elsewhere",
+   "ours": [
+    "j2-hausa-1-05",
+    "j2-hausa-1-06",
+    "j2-hausa-1-07"
+   ],
+   "why": "Word classes are taught in JSS 2."
+  },
+  {
+   "theme": "Harshe",
+   "topic": "Rubuta Wasiƙa",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "p4-hausa-2-04",
+    "p4-hausa-3-03"
+   ],
+   "why": "Taught."
+  },
+  {
+   "theme": "Adabi",
+   "topic": "Waƙa",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "p4-hausa-1-09",
+    "p4-hausa-3-04"
+   ],
+   "why": "Taught."
+  },
+  {
+   "theme": "Al'ada",
+   "topic": "Mutuntakar Ɗan'adam",
+   "subtopics": [],
+   "status": "missing",
+   "ours": [],
+   "why": "No note on human dignity."
+  },
+  {
+   "theme": "Al'ada",
+   "topic": "Ƙimar Ɗan'adam",
+   "subtopics": [],
+   "status": "missing",
+   "ours": [],
+   "why": "No note on the worth of a person; Primary 3 has only good conduct."
+  },
+  {
+   "theme": "Al'ada",
+   "topic": "Kalmomi na Al'adu",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "p4-hausa-1-04",
+    "p4-hausa-2-05",
+    "p4-hausa-3-09"
+   ],
+   "why": "Words of crafts, dress and marriage are taught."
+  },
+  {
+   "theme": "Al'ada",
+   "topic": "Kalmomin Bukukuwa",
+   "subtopics": [],
+   "status": "elsewhere",
+   "ours": [
+    "p6-hausa-2-06",
+    "j1-hausa-3-07"
+   ],
+   "why": "Feasts are taught in Primary 6 and JSS 1."
+  },
+  {
+   "theme": "Al'ada",
+   "topic": "Kayan Kiɗa",
+   "subtopics": [],
+   "status": "elsewhere",
+   "ours": [
+    "j2-hausa-2-09"
+   ],
+   "why": "Taught in JSS 2."
+  },
+  {
+   "theme": "Al'ada",
+   "topic": "Mahawara",
+   "subtopics": [],
+   "status": "elsewhere",
+   "ours": [
+    "j1-hausa-3-10"
+   ],
+   "why": "Taught in JSS 1."
+  },
+  {
+   "theme": "Al'ada",
+   "topic": "Tsaro",
+   "subtopics": [],
+   "status": "elsewhere",
+   "ours": [
+    "j3-hausa-1-09"
+   ],
+   "why": "Taught in JSS 3."
+  },
+  {
+   "theme": "Al'ada",
+   "topic": "Matsalolin Tsaro",
+   "subtopics": [],
+   "status": "elsewhere",
+   "ours": [
+    "j3-hausa-1-09"
+   ],
+   "why": "Taught in JSS 3."
+  },
+  {
+   "theme": "Al'ada",
+   "topic": "Hanyoyin Magance Matsalolin Tsaro",
+   "subtopics": [],
+   "status": "elsewhere",
+   "ours": [
+    "j3-hausa-1-09"
+   ],
+   "why": "Taught in JSS 3."
+  }
+ ],
+ "extra": [
+  {
+   "id": "p4-hausa-1-01",
+   "topic": "Counting: numbers from 100 to 500",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p4-hausa-1-03",
+   "topic": "Speaking before the class: my family and I",
+   "new_class": "Primary 5 (Iyali)"
+  },
+  {
+   "id": "p4-hausa-1-05",
+   "topic": "Listening for understanding: Fatima at the fish farm",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p4-hausa-1-06",
+   "topic": "Hausa riddles: ask, guess and answer",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p4-hausa-1-07",
+   "topic": "Foods of the Hausa people: names and times",
+   "new_class": "Primary 5 (Abinci)"
+  },
+  {
+   "id": "p4-hausa-1-10",
+   "topic": "A short play: three loaves of bread",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p4-hausa-2-01",
+   "topic": "Counting from 500 to 1,000, and money in naira",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p4-hausa-2-02",
+   "topic": "Proverbs and wise sayings: new ones and their use",
+   "new_class": "Primary 5 (Salon magana)"
+  },
+  {
+   "id": "p4-hausa-2-06",
+   "topic": "Reading for understanding: Grandfather's radio",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p4-hausa-2-07",
+   "topic": "The Hausa people and their crafts: tools and goods",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p4-hausa-2-09",
+   "topic": "Foods of the Hausa people: how fura is mixed with milk",
+   "new_class": "Primary 5 (Abinci)"
+  },
+  {
+   "id": "p4-hausa-2-10",
+   "topic": "Let us make riddles of our own",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p4-hausa-3-01",
+   "topic": "Marriage: what it means, bridegroom and bride",
+   "new_class": "Primary 5 (Bikin Aure)"
+  },
+  {
+   "id": "p4-hausa-3-02",
+   "topic": "Numbers in order, the months and the date",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p4-hausa-3-05",
+   "topic": "Reading for understanding: Danladi and his motorcycle",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p4-hausa-3-07",
+   "topic": "Proverbs inside a story",
+   "new_class": "Primary 5 (Salon magana)"
+  },
+  {
+   "id": "p4-hausa-3-08",
+   "topic": "A short play: an old woman at the roadside",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p4-hausa-3-10",
+   "topic": "Revision of the year: the radio of our class",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  }
+ ],
+ "fit": "rebuild the year",
+ "proposal": [
+  {
+   "action": "adapt",
+   "topic": "Ƙa'idojin Rubutun Hausa",
+   "from": [
+    "p4-hausa-3-03",
+    "p4-hausa-1-02",
+    "p4-hausa-1-08",
+    "p4-hausa-2-08",
+    "p5-hausa-3-08"
+   ],
+   "lessons": 3
+  },
+  {
+   "action": "adapt",
+   "topic": "Rubutun Insha'i",
+   "from": [
+    "p4-hausa-2-03",
+    "p4-hausa-3-06",
+    "p5-hausa-2-10",
+    "p5-hausa-3-08"
+   ],
+   "lessons": 3
+  },
+  {
+   "action": "adapt",
+   "topic": "Azuzuwan Kalmomin Hausa",
+   "from": [
+    "j2-hausa-1-05",
+    "j2-hausa-1-06",
+    "j2-hausa-1-07"
+   ],
+   "lessons": 3
+  },
+  {
+   "action": "keep",
+   "topic": "Rubuta Wasiƙa",
+   "from": [
+    "p4-hausa-2-04",
+    "p4-hausa-3-03"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Waƙa",
+   "from": [
+    "p4-hausa-1-09",
+    "p4-hausa-3-04"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "write",
+   "topic": "Mutuntakar Ɗan'adam",
+   "from": [],
+   "lessons": 2
+  },
+  {
+   "action": "write",
+   "topic": "Ƙimar Ɗan'adam",
+   "from": [],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Kalmomi na Al'adu",
+   "from": [
+    "p4-hausa-1-04",
+    "p4-hausa-2-05",
+    "p4-hausa-3-09"
+   ],
+   "lessons": 3
+  },
+  {
+   "action": "adapt",
+   "topic": "Kalmomin Bukukuwa",
+   "from": [
+    "p6-hausa-2-06",
+    "j1-hausa-3-07"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "adapt",
+   "topic": "Kayan Kiɗa",
+   "from": [
+    "j2-hausa-2-09"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Mahawara",
+   "from": [
+    "j1-hausa-3-10"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "adapt",
+   "topic": "Tsaro",
+   "from": [
+    "j3-hausa-1-09"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Matsalolin Tsaro",
+   "from": [
+    "j3-hausa-1-09"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Hanyoyin Magance Matsalolin Tsaro",
+   "from": [
+    "j3-hausa-1-09"
+   ],
+   "lessons": 1
+  }
+ ],
+ "checked": true
+}

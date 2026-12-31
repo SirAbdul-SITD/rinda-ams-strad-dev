@@ -1,0 +1,277 @@
+{
+ "set": "j1-french",
+ "source": "https://lmis.nerdcportals.com.ng/viewer/jss_1/13",
+ "official": [
+  {
+   "theme": "Communication",
+   "topic": "Alphabet and numbers 0 to 100",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "j1-french-1-02",
+    "j1-french-1-03",
+    "j1-french-1-05",
+    "j1-french-3-07"
+   ],
+   "why": "Four lessons."
+  },
+  {
+   "theme": "Communication",
+   "topic": "Se présenter et présenter ses amis",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "j1-french-1-04",
+    "j1-french-1-07"
+   ],
+   "why": "Two lessons."
+  },
+  {
+   "theme": "Communication",
+   "topic": "Caractéristiques personnelles",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "j1-french-1-09",
+    "j1-french-1-10"
+   ],
+   "why": "Two lessons."
+  },
+  {
+   "theme": "Communication",
+   "topic": "Annonces, signes de route et panneaux",
+   "subtopics": [],
+   "status": "elsewhere",
+   "ours": [
+    "s1-french-2-08"
+   ],
+   "why": "Warnings and public signs are taught in SS 1; road signs and announcements were found in no French note and must be added when adapting."
+  },
+  {
+   "theme": "Reading",
+   "topic": "Documents simples",
+   "subtopics": [
+    "invitation",
+    "birth certificate",
+    "identity card"
+   ],
+   "status": "partly",
+   "ours": [
+    "j2-french-2-04",
+    "j2-french-2-09"
+   ],
+   "why": "Invitation and identity form are in JSS 2; the birth certificate is nowhere."
+  },
+  {
+   "theme": "Reading",
+   "topic": "Lecture des documents simples",
+   "subtopics": [],
+   "status": "partly",
+   "ours": [
+    "j1-french-2-10",
+    "j1-french-3-05"
+   ],
+   "why": "A text and a bus ticket are read; other papers are missing."
+  },
+  {
+   "theme": "Writing",
+   "topic": "L'écriture des phrases courtes",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "j1-french-2-01",
+    "j1-french-1-07"
+   ],
+   "why": "Family and self in short sentences."
+  },
+  {
+   "theme": "Communication",
+   "topic": "Goûts et préférences",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "j1-french-3-01",
+    "j1-french-3-02"
+   ],
+   "why": "Two lessons."
+  },
+  {
+   "theme": "Listening",
+   "topic": "Clips audio et vidéo",
+   "subtopics": [],
+   "status": "missing",
+   "ours": [],
+   "why": "No French note works with an audio or video clip."
+  }
+ ],
+ "extra": [
+  {
+   "id": "j1-french-1-01",
+   "topic": "Saluer et prendre congé: Greeting people and saying goodbye in French",
+   "new_class": "JSS 1 (used with the first topics)"
+  },
+  {
+   "id": "j1-french-1-06",
+   "topic": "Dans la salle de classe: In the classroom: objects, un / une / des and classroom orders",
+   "new_class": "JSS 1 (gender and objects, inside the first topics)"
+  },
+  {
+   "id": "j1-french-1-08",
+   "topic": "Les parties du corps: Parts of the body with le, la, l' and les",
+   "new_class": "none"
+  },
+  {
+   "id": "j1-french-2-02",
+   "topic": "Les jours, les mois et la date: Days, months and the date in French",
+   "new_class": "none"
+  },
+  {
+   "id": "j1-french-2-03",
+   "topic": "Quelle heure est-il ?: Telling the time in French",
+   "new_class": "none"
+  },
+  {
+   "id": "j1-french-2-04",
+   "topic": "Quel temps fait-il ?: Talking about the weather",
+   "new_class": "none"
+  },
+  {
+   "id": "j1-french-2-05",
+   "topic": "Les saisons au Nigeria: The seasons in Nigeria and what people do in each",
+   "new_class": "none"
+  },
+  {
+   "id": "j1-french-2-06",
+   "topic": "Les couleurs et les vêtements: Colours and clothes",
+   "new_class": "none"
+  },
+  {
+   "id": "j1-french-2-07",
+   "topic": "La maison: The house: rooms, furniture and where things are",
+   "new_class": "none"
+  },
+  {
+   "id": "j1-french-2-08",
+   "topic": "Au village: Rural life 1: what we find in a village",
+   "new_class": "none"
+  },
+  {
+   "id": "j1-french-2-09",
+   "topic": "Les animaux et les travaux du village: Rural life 2: animals, work on the farm and verbs in -er",
+   "new_class": "none"
+  },
+  {
+   "id": "j1-french-3-03",
+   "topic": "Où vas-tu ?: Going to places: the verb aller with au, à la, à l' and aux",
+   "new_class": "none"
+  },
+  {
+   "id": "j1-french-3-04",
+   "topic": "Les moyens de transport: Travelling 1: means of transport with en and à",
+   "new_class": "none"
+  },
+  {
+   "id": "j1-french-3-06",
+   "topic": "Le Nigeria et ses voisins: Travelling 3: Nigeria and its neighbours, countries where French is used",
+   "new_class": "none"
+  },
+  {
+   "id": "j1-french-3-08",
+   "topic": "Les aliments: Food and drink with du, de la, de l' and des",
+   "new_class": "none"
+  },
+  {
+   "id": "j1-french-3-09",
+   "topic": "Au marché: Buying and selling 1: asking for things and for the price",
+   "new_class": "none"
+  },
+  {
+   "id": "j1-french-3-10",
+   "topic": "Marchander au marché: Buying and selling 2: bargaining, being an honest seller and a careful buyer",
+   "new_class": "none"
+  }
+ ],
+ "fit": "add lessons",
+ "proposal": [
+  {
+   "action": "keep",
+   "topic": "Alphabet and numbers 0 to 100",
+   "from": [
+    "j1-french-1-02",
+    "j1-french-1-03",
+    "j1-french-1-05",
+    "j1-french-3-07"
+   ],
+   "lessons": 4
+  },
+  {
+   "action": "keep",
+   "topic": "Se présenter et présenter ses amis",
+   "from": [
+    "j1-french-1-04",
+    "j1-french-1-07"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Caractéristiques personnelles",
+   "from": [
+    "j1-french-1-09",
+    "j1-french-1-10"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "adapt",
+   "topic": "Annonces, signes de route et panneaux",
+   "from": [
+    "s1-french-2-08"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Documents simples",
+   "from": [
+    "j2-french-2-04",
+    "j2-french-2-09"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "write",
+   "topic": "Lecture des documents simples",
+   "from": [
+    "j1-french-2-10",
+    "j1-french-3-05"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "L'écriture des phrases courtes",
+   "from": [
+    "j1-french-2-01",
+    "j1-french-1-07"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Goûts et préférences",
+   "from": [
+    "j1-french-3-01",
+    "j1-french-3-02"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "write",
+   "topic": "Clips audio et vidéo",
+   "from": [],
+   "lessons": 1
+  }
+ ],
+ "checked": true
+}

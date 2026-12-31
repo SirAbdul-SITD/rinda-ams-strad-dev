@@ -1,0 +1,273 @@
+{
+ "set": "s2-garment-making",
+ "source": "https://lmis.nerdcportals.com.ng/viewer/s2_trades/2",
+ "official": [
+  {
+   "theme": "Figure types",
+   "topic": "Figure types and fabric selection",
+   "subtopics": [
+    "figure types",
+    "fabrics that suit"
+   ],
+   "status": "here",
+   "ours": [
+    "s2-garment-making-1-01",
+    "s2-garment-making-1-02",
+    "s2-garment-making-1-03"
+   ],
+   "why": "Fully taught."
+  },
+  {
+   "theme": "Pattern drafting",
+   "topic": "Concept and methods of obtaining patterns",
+   "subtopics": [
+    "kinds",
+    "good and bad sides",
+    "symbols"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s1-garment-making-3-07"
+   ],
+   "why": "Taught in SS 1."
+  },
+  {
+   "theme": "Pattern drafting",
+   "topic": "Drafting basic block patterns",
+   "subtopics": [
+    "measures",
+    "skirt, bodice and sleeve blocks"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s2-garment-making-1-06",
+    "s2-garment-making-1-07",
+    "s2-garment-making-1-08",
+    "s2-garment-making-1-09",
+    "s2-garment-making-1-10",
+    "s2-garment-making-2-01",
+    "s2-garment-making-2-02",
+    "s3-garment-making-1-01",
+    "s3-garment-making-1-02"
+   ],
+   "why": "Bodice and sleeve blocks here, the skirt block in SS 3.",
+   "corrected": true
+  },
+  {
+   "theme": "Pattern drafting",
+   "topic": "Sketching of fashion style",
+   "subtopics": [
+    "importance",
+    "styles for men and women"
+   ],
+   "status": "here",
+   "ours": [
+    "s2-garment-making-1-04"
+   ],
+   "why": "Fully taught."
+  },
+  {
+   "theme": "Features in garments",
+   "topic": "Style features in garment",
+   "subtopics": [
+    "kinds",
+    "functions",
+    "sketching"
+   ],
+   "status": "here",
+   "ours": [
+    "s2-garment-making-1-03",
+    "s2-garment-making-2-03",
+    "s2-garment-making-2-06",
+    "s2-garment-making-2-07",
+    "s2-garment-making-2-09"
+   ],
+   "why": "Taught."
+  },
+  {
+   "theme": "Features in garments",
+   "topic": "Adaptation, alteration and grading of block patterns",
+   "subtopics": [
+    "skirt, blouse, men's shirt and sleeve styles"
+   ],
+   "status": "partly",
+   "ours": [
+    "s2-garment-making-2-04",
+    "s2-garment-making-2-05",
+    "s2-garment-making-2-06",
+    "s2-garment-making-2-07",
+    "s2-garment-making-2-08",
+    "s2-garment-making-2-09",
+    "s2-garment-making-3-09",
+    "s3-garment-making-1-03",
+    "s3-garment-making-1-04",
+    "s3-garment-making-1-05"
+   ],
+   "why": "Grading, bodice and shirt styles are taught; skirt styles stand in SS 3; raglan, kimono and dolman sleeves are nowhere."
+  },
+  {
+   "theme": "Garment construction",
+   "topic": "Construction of garments",
+   "subtopics": [
+    "methods",
+    "steps",
+    "a garment"
+   ],
+   "status": "here",
+   "ours": [
+    "s2-garment-making-3-01",
+    "s2-garment-making-3-02",
+    "s2-garment-making-3-03",
+    "s2-garment-making-3-04",
+    "s2-garment-making-3-05",
+    "s2-garment-making-3-06",
+    "s2-garment-making-3-07",
+    "s2-garment-making-3-08"
+   ],
+   "why": "Eight full lessons."
+  },
+  {
+   "theme": "Business promotion",
+   "topic": "Costing and pricing",
+   "subtopics": [
+    "materials",
+    "records",
+    "profit",
+    "price tag"
+   ],
+   "status": "here",
+   "ours": [
+    "s2-garment-making-1-05"
+   ],
+   "why": "Fully taught."
+  },
+  {
+   "theme": "Business promotion",
+   "topic": "Modelling and exhibition",
+   "subtopics": [
+    "reasons",
+    "showing",
+    "packing",
+    "records"
+   ],
+   "status": "here",
+   "ours": [
+    "s2-garment-making-3-10"
+   ],
+   "why": "Fully taught."
+  }
+ ],
+ "extra": [
+  {
+   "id": "s2-garment-making-2-10",
+   "topic": "Final pattern, seam allowances and cloth plan of the blouse",
+   "new_class": "none (helps with construction)"
+  }
+ ],
+ "fit": "add lessons",
+ "proposal": [
+  {
+   "action": "keep",
+   "topic": "Figure types and fabric selection",
+   "from": [
+    "s2-garment-making-1-01",
+    "s2-garment-making-1-02",
+    "s2-garment-making-1-03"
+   ],
+   "lessons": 3
+  },
+  {
+   "action": "adapt",
+   "topic": "Concept and methods of obtaining patterns",
+   "from": [
+    "s1-garment-making-3-07"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Drafting basic block patterns",
+   "from": [
+    "s2-garment-making-1-06",
+    "s2-garment-making-1-07",
+    "s2-garment-making-1-08",
+    "s2-garment-making-1-09",
+    "s2-garment-making-1-10",
+    "s2-garment-making-2-01",
+    "s2-garment-making-2-02",
+    "s3-garment-making-1-01",
+    "s3-garment-making-1-02"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Sketching of fashion style",
+   "from": [
+    "s2-garment-making-1-04"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Style features in garment",
+   "from": [
+    "s2-garment-making-1-03",
+    "s2-garment-making-2-03",
+    "s2-garment-making-2-06",
+    "s2-garment-making-2-07",
+    "s2-garment-making-2-09"
+   ],
+   "lessons": 3
+  },
+  {
+   "action": "write",
+   "topic": "Adaptation, alteration and grading of block patterns",
+   "from": [
+    "s2-garment-making-2-04",
+    "s2-garment-making-2-05",
+    "s2-garment-making-2-06",
+    "s2-garment-making-2-07",
+    "s2-garment-making-2-08",
+    "s2-garment-making-2-09",
+    "s2-garment-making-3-09",
+    "s3-garment-making-1-03",
+    "s3-garment-making-1-04",
+    "s3-garment-making-1-05"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Construction of garments",
+   "from": [
+    "s2-garment-making-3-01",
+    "s2-garment-making-3-02",
+    "s2-garment-making-3-03",
+    "s2-garment-making-3-04",
+    "s2-garment-making-3-05",
+    "s2-garment-making-3-06",
+    "s2-garment-making-3-07",
+    "s2-garment-making-3-08"
+   ],
+   "lessons": 8
+  },
+  {
+   "action": "keep",
+   "topic": "Costing and pricing",
+   "from": [
+    "s2-garment-making-1-05"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Modelling and exhibition",
+   "from": [
+    "s2-garment-making-3-10"
+   ],
+   "lessons": 1
+  }
+ ],
+ "checked": true
+}

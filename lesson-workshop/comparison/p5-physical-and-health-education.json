@@ -1,0 +1,421 @@
+{
+ "set": "p5-physical-and-health-education",
+ "source": "https://lmis.nerdcportals.com.ng/viewer/pry_5/7",
+ "official": [
+  {
+   "theme": "Motor skills development",
+   "topic": "Rhythmic activities",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "p5-physical-and-health-education-1-01",
+    "p5-physical-and-health-education-1-02",
+    "p5-physical-and-health-education-1-03"
+   ],
+   "why": "Taught."
+  },
+  {
+   "theme": "Motor skills development",
+   "topic": "Components of physical fitness",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "p5-physical-and-health-education-1-04",
+    "p5-physical-and-health-education-1-05",
+    "p5-physical-and-health-education-1-06",
+    "p5-physical-and-health-education-1-07",
+    "p5-physical-and-health-education-1-08"
+   ],
+   "why": "Taught; suppleness and quickness are thin."
+  },
+  {
+   "theme": "Team sports",
+   "topic": "Volleyball",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "p5-physical-and-health-education-2-09"
+   ],
+   "why": "Taught."
+  },
+  {
+   "theme": "Team sports",
+   "topic": "Basketball",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "p5-physical-and-health-education-2-08"
+   ],
+   "why": "Taught."
+  },
+  {
+   "theme": "Team sports",
+   "topic": "Soccer",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "p5-physical-and-health-education-2-05",
+    "p5-physical-and-health-education-2-06"
+   ],
+   "why": "Taught."
+  },
+  {
+   "theme": "Team sports",
+   "topic": "Hockey",
+   "subtopics": [],
+   "status": "elsewhere",
+   "ours": [
+    "j3-physical-and-health-education-2-07"
+   ],
+   "why": "Taught in JSS 3."
+  },
+  {
+   "theme": "Team sports",
+   "topic": "Handball",
+   "subtopics": [],
+   "status": "elsewhere",
+   "ours": [
+    "p6-physical-and-health-education-2-09",
+    "j2-physical-and-health-education-2-09"
+   ],
+   "why": "Taught in Primary 6 and JSS 2."
+  },
+  {
+   "theme": "Racket sports",
+   "topic": "Tennis",
+   "subtopics": [],
+   "status": "elsewhere",
+   "ours": [
+    "j2-physical-and-health-education-2-04"
+   ],
+   "why": "Taught in JSS 2."
+  },
+  {
+   "theme": "Athletics",
+   "topic": "Long jump",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "p5-physical-and-health-education-1-10",
+    "p5-physical-and-health-education-2-01"
+   ],
+   "why": "Taught."
+  },
+  {
+   "theme": "Nutrition education",
+   "topic": "Nutrition",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "p5-physical-and-health-education-3-01",
+    "p5-physical-and-health-education-3-03"
+   ],
+   "why": "Taught."
+  },
+  {
+   "theme": "Nutrition education",
+   "topic": "Nutrition and fitness",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "p5-physical-and-health-education-3-01",
+    "p5-physical-and-health-education-3-02"
+   ],
+   "why": "Taught."
+  },
+  {
+   "theme": "Nutrition education",
+   "topic": "Plants with health benefits",
+   "subtopics": [],
+   "status": "missing",
+   "ours": [],
+   "why": "No note teaches it."
+  },
+  {
+   "theme": "Health and wellness",
+   "topic": "Communicable and non-communicable diseases",
+   "subtopics": [],
+   "status": "partly",
+   "ours": [
+    "p5-physical-and-health-education-3-08",
+    "p5-physical-and-health-education-3-09",
+    "j2-physical-and-health-education-3-09"
+   ],
+   "why": "Diseases that spread are taught; the others are only named."
+  },
+  {
+   "theme": "Drug education",
+   "topic": "Alcohol and drug abuse",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "p5-physical-and-health-education-3-06",
+    "p5-physical-and-health-education-3-07"
+   ],
+   "why": "Taught."
+  },
+  {
+   "theme": "Safety and emergency preparedness",
+   "topic": "Emergencies before the hospital",
+   "subtopics": [
+    "poison",
+    "fainting",
+    "choking"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "j2-physical-and-health-education-3-04",
+    "j2-physical-and-health-education-3-05",
+    "j2-basic-technology-1-03"
+   ],
+   "why": "Taught in JSS 2."
+  },
+  {
+   "theme": "Safety and emergency preparedness",
+   "topic": "Burns and scalds",
+   "subtopics": [],
+   "status": "elsewhere",
+   "ours": [
+    "p4-social-and-citizenship-studies-2-09"
+   ],
+   "why": "Taught in Primary 4 Social and Citizenship Studies."
+  },
+  {
+   "theme": "Safety and emergency preparedness",
+   "topic": "Safety education",
+   "subtopics": [
+    "road safety"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "p5-social-studies-3-06",
+    "p4-physical-and-health-education-3-08"
+   ],
+   "why": "Taught in Social Studies and in Primary 4."
+  },
+  {
+   "theme": "Recreation",
+   "topic": "Recreation, leisure and dance",
+   "subtopics": [],
+   "status": "elsewhere",
+   "ours": [
+    "j1-physical-and-health-education-1-07",
+    "j1-physical-and-health-education-1-08",
+    "j2-physical-and-health-education-1-09"
+   ],
+   "why": "Taught in JSS 1 and 2."
+  }
+ ],
+ "extra": [
+  {
+   "id": "p5-physical-and-health-education-1-09",
+   "topic": "What field events are and how a field is used",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p5-physical-and-health-education-2-02",
+   "topic": "The high jump over an elastic: scissors style",
+   "new_class": "Primary 4 (High jump)"
+  },
+  {
+   "id": "p5-physical-and-health-education-2-03",
+   "topic": "Pushing the shot: with a bag of sand",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p5-physical-and-health-education-2-04",
+   "topic": "Throwing a ring: the way to the discus",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p5-physical-and-health-education-2-07",
+   "topic": "Netball: passing and footwork",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p5-physical-and-health-education-2-10",
+   "topic": "A class league: fixtures, results and table",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p5-physical-and-health-education-3-04",
+   "topic": "What a drug is: medicines and other drugs",
+   "new_class": "Primary 4 (Drug and alcohol education)"
+  },
+  {
+   "id": "p5-physical-and-health-education-3-05",
+   "topic": "Using medicine in the right way",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p5-physical-and-health-education-3-10",
+   "topic": "Vaccines and our class health week",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  }
+ ],
+ "fit": "add lessons",
+ "proposal": [
+  {
+   "action": "keep",
+   "topic": "Rhythmic activities",
+   "from": [
+    "p5-physical-and-health-education-1-01",
+    "p5-physical-and-health-education-1-02",
+    "p5-physical-and-health-education-1-03"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Components of physical fitness",
+   "from": [
+    "p5-physical-and-health-education-1-04",
+    "p5-physical-and-health-education-1-05",
+    "p5-physical-and-health-education-1-06",
+    "p5-physical-and-health-education-1-07",
+    "p5-physical-and-health-education-1-08"
+   ],
+   "lessons": 3
+  },
+  {
+   "action": "keep",
+   "topic": "Volleyball",
+   "from": [
+    "p5-physical-and-health-education-2-09"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Basketball",
+   "from": [
+    "p5-physical-and-health-education-2-08"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Soccer",
+   "from": [
+    "p5-physical-and-health-education-2-05",
+    "p5-physical-and-health-education-2-06"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "adapt",
+   "topic": "Hockey",
+   "from": [
+    "j3-physical-and-health-education-2-07"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "adapt",
+   "topic": "Handball",
+   "from": [
+    "p6-physical-and-health-education-2-09",
+    "j2-physical-and-health-education-2-09"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "adapt",
+   "topic": "Tennis",
+   "from": [
+    "j2-physical-and-health-education-2-04"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Long jump",
+   "from": [
+    "p5-physical-and-health-education-1-10",
+    "p5-physical-and-health-education-2-01"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Nutrition",
+   "from": [
+    "p5-physical-and-health-education-3-01",
+    "p5-physical-and-health-education-3-03"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Nutrition and fitness",
+   "from": [
+    "p5-physical-and-health-education-3-01",
+    "p5-physical-and-health-education-3-02"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "write",
+   "topic": "Plants with health benefits",
+   "from": [],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Communicable and non-communicable diseases",
+   "from": [
+    "p5-physical-and-health-education-3-08",
+    "p5-physical-and-health-education-3-09",
+    "j2-physical-and-health-education-3-09"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Alcohol and drug abuse",
+   "from": [
+    "p5-physical-and-health-education-3-06",
+    "p5-physical-and-health-education-3-07"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "adapt",
+   "topic": "Emergencies before the hospital",
+   "from": [
+    "j2-physical-and-health-education-3-04",
+    "j2-physical-and-health-education-3-05",
+    "j2-basic-technology-1-03"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "adapt",
+   "topic": "Burns and scalds",
+   "from": [
+    "p4-social-and-citizenship-studies-2-09"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Safety education",
+   "from": [
+    "p5-social-studies-3-06",
+    "p4-physical-and-health-education-3-08"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Recreation, leisure and dance",
+   "from": [
+    "j1-physical-and-health-education-1-07",
+    "j1-physical-and-health-education-1-08",
+    "j2-physical-and-health-education-1-09"
+   ],
+   "lessons": 1
+  }
+ ],
+ "checked": true
+}

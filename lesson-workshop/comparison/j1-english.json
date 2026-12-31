@@ -1,0 +1,407 @@
+{
+ "set": "j1-english",
+ "source": "https://lmis.nerdcportals.com.ng/viewer/jss_1/1",
+ "official": [
+  {
+   "theme": "Listening and Speaking",
+   "topic": "Oral Comprehension",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "j1-english-2-07"
+   ],
+   "why": "One full lesson on listening for the main idea and the details."
+  },
+  {
+   "theme": "Listening and Speaking",
+   "topic": "Conversation on Various Issues",
+   "subtopics": [
+    "economy",
+    "security",
+    "out-of-school children",
+    "climate change",
+    "registers"
+   ],
+   "status": "partly",
+   "ours": [
+    "j1-social-and-citizenship-studies-2-05",
+    "j1-social-and-citizenship-studies-1-04",
+    "p5-english-1-01"
+   ],
+   "why": "Climate change and security are taught in Social and Citizenship Studies and polite discussion in Primary 5; no lesson holds the conversation itself or teaches the registers."
+  },
+  {
+   "theme": "Listening and Speaking",
+   "topic": "Speech Sounds",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "j1-english-1-02",
+    "j1-english-1-06",
+    "j1-english-2-04"
+   ],
+   "why": "Vowels, consonants, diphthongs and clusters each have a lesson."
+  },
+  {
+   "theme": "Reading",
+   "topic": "Reading short passages with fluency",
+   "subtopics": [
+    "speed",
+    "accuracy",
+    "prosody"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "j2-english-2-09",
+    "p6-english-3-03"
+   ],
+   "why": "Speed is taught in JSS 2 and reading aloud with a living voice in Primary 6; JSS 1 has neither."
+  },
+  {
+   "theme": "Reading",
+   "topic": "Reading passages for meaning",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "j1-english-1-03",
+    "j1-english-2-02"
+   ],
+   "why": "Main ideas and reading to remember are taught fully."
+  },
+  {
+   "theme": "Reading",
+   "topic": "Literal, inferential and critical questions",
+   "subtopics": [],
+   "status": "partly",
+   "ours": [
+    "j1-english-1-09",
+    "j1-english-3-03",
+    "j3-english-3-06"
+   ],
+   "why": "Exact facts and clues to mood are taught; the three kinds of questions are not set side by side."
+  },
+  {
+   "theme": "Reading",
+   "topic": "Reading for Summary",
+   "subtopics": [],
+   "status": "partly",
+   "ours": [
+    "j1-english-1-03",
+    "j2-english-3-04"
+   ],
+   "why": "Main points are found, but a summary is written only from JSS 2."
+  },
+  {
+   "theme": "Grammatical Accuracy",
+   "topic": "Nouns, Verbs and Adjectives",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "j1-english-1-01",
+    "j1-english-1-05",
+    "j1-english-1-08"
+   ],
+   "why": "One lesson for each."
+  },
+  {
+   "theme": "Grammatical Accuracy",
+   "topic": "Adverbs, Conjunctions, Prepositions and Interjections",
+   "subtopics": [],
+   "status": "partly",
+   "ours": [
+    "j1-english-2-01",
+    "j1-english-2-06"
+   ],
+   "why": "Three of the four are taught; interjections are named once here and taught in no English note of any level, so that part must be written."
+  },
+  {
+   "theme": "Grammatical Accuracy",
+   "topic": "Subject-Verb Agreement",
+   "subtopics": [],
+   "status": "partly",
+   "ours": [
+    "j1-english-1-05",
+    "j3-english-2-01",
+    "p5-english-3-08"
+   ],
+   "why": "One step inside the lesson on verbs; full lessons are in Primary 5 and JSS 3."
+  },
+  {
+   "theme": "Grammatical Accuracy",
+   "topic": "Prefixes, Suffixes and Compounds",
+   "subtopics": [],
+   "status": "partly",
+   "ours": [
+    "j1-english-3-04",
+    "j3-english-1-07",
+    "p5-english-1-09"
+   ],
+   "why": "Compound words are taught through stress; prefixes and suffixes only in other classes."
+  },
+  {
+   "theme": "Writing",
+   "topic": "Informal and Formal Letters",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "j1-english-2-10",
+    "j1-english-3-10"
+   ],
+   "why": "Both kinds are taught with layout."
+  },
+  {
+   "theme": "Writing",
+   "topic": "Creative Writing",
+   "subtopics": [
+    "elements",
+    "forms",
+    "techniques"
+   ],
+   "status": "partly",
+   "ours": [
+    "j1-english-1-10",
+    "j1-english-2-05"
+   ],
+   "why": "Story and description are taught; elements, forms and techniques of creative writing are not taught as such."
+  },
+  {
+   "theme": "Literature",
+   "topic": "Introduction to Literature",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "j1-english-1-04"
+   ],
+   "why": "Meaning, forms and importance are taught."
+  },
+  {
+   "theme": "Literature",
+   "topic": "Folktales",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "j1-english-1-07"
+   ],
+   "why": "Meaning, features and lesson of the tale are taught."
+  },
+  {
+   "theme": "Literature",
+   "topic": "Myths and Legends",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "j1-english-2-03"
+   ],
+   "why": "Taught with examples and differences."
+  },
+  {
+   "theme": "Literature",
+   "topic": "Prose Fiction",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "j1-english-2-08"
+   ],
+   "why": "Kinds and elements of prose are taught with a story."
+  }
+ ],
+ "extra": [
+  {
+   "id": "j1-english-2-09",
+   "topic": "Tenses I: Present Tenses: Simple present and present continuous with their adverbials",
+   "new_class": "JSS 2 (tenses)"
+  },
+  {
+   "id": "j1-english-3-01",
+   "topic": "Tenses II: Past and Future: Simple past, past continuous and simple future with their adverbials",
+   "new_class": "JSS 2 (tenses)"
+  },
+  {
+   "id": "j1-english-3-02",
+   "topic": "Figures of Speech: Similes and metaphors",
+   "new_class": "none"
+  },
+  {
+   "id": "j1-english-3-05",
+   "topic": "Poetry: Types and features of poetry",
+   "new_class": "none"
+  },
+  {
+   "id": "j1-english-3-06",
+   "topic": "Active and Passive Verbs: Changing sentences from active to passive voice",
+   "new_class": "none"
+  },
+  {
+   "id": "j1-english-3-07",
+   "topic": "Reading Maps, Sketches and Diagrams: Interpreting drawings and following written directions",
+   "new_class": "none"
+  },
+  {
+   "id": "j1-english-3-08",
+   "topic": "Speech Work: Questions and Question Tags: Forming questions, tags and the right tune of voice",
+   "new_class": "none"
+  },
+  {
+   "id": "j1-english-3-09",
+   "topic": "Drama: Types and features of drama",
+   "new_class": "JSS 2 (plays)"
+  }
+ ],
+ "fit": "add lessons",
+ "proposal": [
+  {
+   "action": "keep",
+   "topic": "Oral Comprehension",
+   "from": [
+    "j1-english-2-07"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "write",
+   "topic": "Conversation on Various Issues",
+   "from": [
+    "j1-social-and-citizenship-studies-2-05",
+    "j1-social-and-citizenship-studies-1-04",
+    "p5-english-1-01"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Speech Sounds",
+   "from": [
+    "j1-english-1-02",
+    "j1-english-1-06",
+    "j1-english-2-04"
+   ],
+   "lessons": 3
+  },
+  {
+   "action": "adapt",
+   "topic": "Reading short passages with fluency",
+   "from": [
+    "j2-english-2-09",
+    "p6-english-3-03"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Reading passages for meaning",
+   "from": [
+    "j1-english-1-03",
+    "j1-english-2-02"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "adapt",
+   "topic": "Literal, inferential and critical questions",
+   "from": [
+    "j1-english-1-09",
+    "j1-english-3-03",
+    "j3-english-3-06"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Reading for Summary",
+   "from": [
+    "j1-english-1-03",
+    "j2-english-3-04"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Nouns, Verbs and Adjectives",
+   "from": [
+    "j1-english-1-01",
+    "j1-english-1-05",
+    "j1-english-1-08"
+   ],
+   "lessons": 3
+  },
+  {
+   "action": "adapt",
+   "topic": "Adverbs, Conjunctions, Prepositions and Interjections",
+   "from": [
+    "j1-english-2-01",
+    "j1-english-2-06"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Subject-Verb Agreement",
+   "from": [
+    "p5-english-3-08",
+    "j3-english-2-01"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Prefixes, Suffixes and Compounds",
+   "from": [
+    "j1-english-3-04",
+    "j3-english-1-07",
+    "p5-english-1-09"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Informal and Formal Letters",
+   "from": [
+    "j1-english-2-10",
+    "j1-english-3-10"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "write",
+   "topic": "Creative Writing",
+   "from": [
+    "j1-english-1-10",
+    "j1-english-2-05"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Introduction to Literature",
+   "from": [
+    "j1-english-1-04"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Folktales",
+   "from": [
+    "j1-english-1-07"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Myths and Legends",
+   "from": [
+    "j1-english-2-03"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Prose Fiction",
+   "from": [
+    "j1-english-2-08"
+   ],
+   "lessons": 1
+  }
+ ],
+ "checked": true
+}

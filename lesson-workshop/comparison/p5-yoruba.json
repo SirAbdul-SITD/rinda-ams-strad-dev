@@ -1,0 +1,416 @@
+{
+ "set": "p5-yoruba",
+ "source": "https://lmis.nerdcportals.com.ng/viewer/pry_5/5",
+ "official": [
+  {
+   "theme": "Lítíréṣọ̀",
+   "topic": "Traditional and modern songs",
+   "subtopics": [],
+   "status": "partly",
+   "ours": [
+    "p5-yoruba-3-03",
+    "j2-yoruba-1-09"
+   ],
+   "why": "Songs of celebration only; modern songs are in no note."
+  },
+  {
+   "theme": "Àṣà",
+   "topic": "Oúnjẹ ìbílẹ̀",
+   "subtopics": [],
+   "status": "elsewhere",
+   "ours": [
+    "p4-yoruba-1-05",
+    "p4-yoruba-1-06"
+   ],
+   "why": "Taught in Primary 4."
+  },
+  {
+   "theme": "Àṣà",
+   "topic": "Ayẹyẹ ọdún",
+   "subtopics": [
+    "festivals"
+   ],
+   "status": "partly",
+   "ours": [
+    "p5-yoruba-3-03",
+    "j2-yoruba-2-10"
+   ],
+   "why": "Festival songs are named here and JSS 2 has festival poetry; the kinds of festival and why they are held are not taught."
+  },
+  {
+   "theme": "Àṣà",
+   "topic": "Dress for wedding and naming",
+   "subtopics": [],
+   "status": "partly",
+   "ours": [
+    "p5-yoruba-3-02",
+    "p4-yoruba-2-07",
+    "p4-yoruba-2-08"
+   ],
+   "why": "Wedding dress is there; naming is not."
+  },
+  {
+   "theme": "Àṣà",
+   "topic": "Ìwà ọmọlúwàbí",
+   "subtopics": [],
+   "status": "elsewhere",
+   "ours": [
+    "p4-yoruba-1-07",
+    "j1-yoruba-3-09"
+   ],
+   "why": "Taught in Primary 4 and JSS 1."
+  },
+  {
+   "theme": "Gbígbọ́ àti Sísọ",
+   "topic": "Ètò kárà-kátà",
+   "subtopics": [
+    "trade"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "j3-yoruba-1-07",
+    "j3-yoruba-1-08"
+   ],
+   "why": "Taught in JSS 3; ours only describes a market."
+  },
+  {
+   "theme": "Gbígbọ́ àti Sísọ",
+   "topic": "Ìmọ̀-ẹ̀rọ",
+   "subtopics": [
+    "technology"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "p6-yoruba-2-05"
+   ],
+   "why": "Taught in Primary 6 as modern communication."
+  },
+  {
+   "theme": "Gbígbọ́ àti Sísọ",
+   "topic": "Debate: my favourite food",
+   "subtopics": [],
+   "status": "partly",
+   "ours": [
+    "p6-yoruba-2-10",
+    "p6-yoruba-3-06"
+   ],
+   "why": "Primary 6 teaches how to argue for and against politely, but on other subjects."
+  },
+  {
+   "theme": "Gbígbọ́ àti Sísọ",
+   "topic": "Debate: games",
+   "subtopics": [],
+   "status": "partly",
+   "ours": [
+    "p6-yoruba-2-10",
+    "p6-yoruba-3-06"
+   ],
+   "why": "Primary 6 teaches how to argue for and against politely, but on other subjects."
+  },
+  {
+   "theme": "Ìwé kíkọ àti kíkà",
+   "topic": "Comprehension: health",
+   "subtopics": [],
+   "status": "partly",
+   "ours": [
+    "p5-yoruba-1-05",
+    "p5-yoruba-1-06",
+    "j1-yoruba-1-09",
+    "p6-yoruba-2-07"
+   ],
+   "why": "Texts on a clean place and on fire, not on health."
+  },
+  {
+   "theme": "Ìwé kíkọ àti kíkà",
+   "topic": "Ọ̀rọ̀-gbèsì",
+   "subtopics": [
+    "outline of a dialogue essay"
+   ],
+   "status": "partly",
+   "ours": [
+    "p5-yoruba-2-09"
+   ],
+   "why": "A play is written from an outline; the essay is not."
+  },
+  {
+   "theme": "Èdè",
+   "topic": "Puzzle with words of two and three syllables",
+   "subtopics": [],
+   "status": "elsewhere",
+   "ours": [
+    "p3-yoruba-1-02",
+    "p2-yoruba-3-05"
+   ],
+   "why": "Taught in Primary 2 and 3."
+  },
+  {
+   "theme": "Èdè",
+   "topic": "Ọ̀rọ̀ akọ́ni-lẹ́nu",
+   "subtopics": [
+    "tongue twisters"
+   ],
+   "status": "here",
+   "ours": [
+    "p5-yoruba-1-10"
+   ],
+   "why": "Taught."
+  },
+  {
+   "theme": "Ìwé kíkọ àti kíkà",
+   "topic": "Drawing things around the house",
+   "subtopics": [],
+   "status": "partly",
+   "ours": [
+    "p5-yoruba-3-08"
+   ],
+   "why": "One listening lesson with drawing."
+  }
+ ],
+ "extra": [
+  {
+   "id": "p5-yoruba-1-01",
+   "topic": "Counting from 200 to 250",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p5-yoruba-1-02",
+   "topic": "Counting from 251 to 300",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p5-yoruba-1-03",
+   "topic": "Listening with understanding: an announcement",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p5-yoruba-1-04",
+   "topic": "The simple sentence: one thought, one verb",
+   "new_class": "Primary 4 (Gbólóhùn abọ́dé)"
+  },
+  {
+   "id": "p5-yoruba-1-07",
+   "topic": "Yoruba names that are small sentences",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p5-yoruba-1-08",
+   "topic": "Names from the birth and names of praise",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p5-yoruba-1-09",
+   "topic": "Punctuation: comma in a list, colon, brackets, hyphen",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p5-yoruba-2-01",
+   "topic": "The informal letter: three paragraphs",
+   "new_class": "Primary 4 (Lẹ́tà gbẹ̀fẹ́)"
+  },
+  {
+   "id": "p5-yoruba-2-02",
+   "topic": "The informal letter: the answer",
+   "new_class": "Primary 4 (Lẹ́tà gbẹ̀fẹ́)"
+  },
+  {
+   "id": "p5-yoruba-2-03",
+   "topic": "Occupations: how àdìrẹ is made",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p5-yoruba-2-04",
+   "topic": "Tools at work: carpenter, builder, tailor, seller",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p5-yoruba-2-05",
+   "topic": "Idioms: words that mean more than they say",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p5-yoruba-2-06",
+   "topic": "Proverbs about friends, unity, truth and justice",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p5-yoruba-2-07",
+   "topic": "Kings and their towns",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p5-yoruba-2-08",
+   "topic": "Kings: in the palace",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p5-yoruba-2-10",
+   "topic": "Descriptive composition: our market",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p5-yoruba-3-01",
+   "topic": "Traditional marriage: two families become one",
+   "new_class": "Primary 4 (ceremonies)"
+  },
+  {
+   "id": "p5-yoruba-3-04",
+   "topic": "The simple sentence grows: where, when, how",
+   "new_class": "Primary 4 (Gbólóhùn abọ́dé)"
+  },
+  {
+   "id": "p5-yoruba-3-05",
+   "topic": "Reading a story: The Short Way, part one",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p5-yoruba-3-06",
+   "topic": "Reading a story: The Short Way, part two",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p5-yoruba-3-07",
+   "topic": "A short play: the story becomes a play",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p5-yoruba-3-09",
+   "topic": "Narrative composition: my happiest day",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p5-yoruba-3-10",
+   "topic": "Numbers to 300 in use and the quiz of the year",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  }
+ ],
+ "fit": "rebuild the year",
+ "proposal": [
+  {
+   "action": "adapt",
+   "topic": "Traditional and modern songs",
+   "from": [
+    "p5-yoruba-3-03",
+    "j2-yoruba-1-09"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "adapt",
+   "topic": "Oúnjẹ ìbílẹ̀",
+   "from": [
+    "p4-yoruba-1-05",
+    "p4-yoruba-1-06"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "write",
+   "topic": "Ayẹyẹ ọdún",
+   "from": [
+    "p5-yoruba-3-03",
+    "j2-yoruba-2-10"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "adapt",
+   "topic": "Dress for wedding and naming",
+   "from": [
+    "p5-yoruba-3-02",
+    "p4-yoruba-2-07",
+    "p4-yoruba-2-08"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "adapt",
+   "topic": "Ìwà ọmọlúwàbí",
+   "from": [
+    "p4-yoruba-1-07",
+    "j1-yoruba-3-09"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "adapt",
+   "topic": "Ètò kárà-kátà",
+   "from": [
+    "j3-yoruba-1-07",
+    "j3-yoruba-1-08"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "adapt",
+   "topic": "Ìmọ̀-ẹ̀rọ",
+   "from": [
+    "p6-yoruba-2-05"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "adapt",
+   "topic": "Debate: my favourite food",
+   "from": [
+    "p6-yoruba-2-10",
+    "p6-yoruba-3-06"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "adapt",
+   "topic": "Debate: games",
+   "from": [
+    "p6-yoruba-2-10",
+    "p6-yoruba-3-06"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Comprehension: health",
+   "from": [
+    "p5-yoruba-1-05",
+    "p5-yoruba-1-06",
+    "j1-yoruba-1-09",
+    "p6-yoruba-2-07"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "adapt",
+   "topic": "Ọ̀rọ̀-gbèsì",
+   "from": [
+    "p5-yoruba-2-09"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "adapt",
+   "topic": "Puzzle with words of two and three syllables",
+   "from": [
+    "p3-yoruba-1-02",
+    "p2-yoruba-3-05"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Ọ̀rọ̀ akọ́ni-lẹ́nu",
+   "from": [
+    "p5-yoruba-1-10"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Drawing things around the house",
+   "from": [
+    "p5-yoruba-3-08"
+   ],
+   "lessons": 1
+  }
+ ],
+ "note": "A teacher of Yoruba should read the verdicts.",
+ "checked": true
+}

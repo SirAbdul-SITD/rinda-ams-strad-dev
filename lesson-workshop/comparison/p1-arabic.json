@@ -1,0 +1,232 @@
+{
+ "set": "p1-arabic",
+ "source": "https://lmis.nerdcportals.com.ng/viewer/pry_1/13",
+ "official": [
+  {
+   "theme": "الأصوات العربية",
+   "topic": "النطق الصحيح بالأصوات العربية",
+   "subtopics": [
+    "28 sounds",
+    "sounds and shapes that are alike",
+    "order"
+   ],
+   "status": "here",
+   "ours": [
+    "p1-arabic-1-05",
+    "p1-arabic-1-06",
+    "p1-arabic-1-07",
+    "p1-arabic-1-08",
+    "p1-arabic-2-02",
+    "p1-arabic-2-03",
+    "p1-arabic-2-05",
+    "p1-arabic-2-07",
+    "p1-arabic-2-09",
+    "p1-arabic-3-01",
+    "p1-arabic-3-03",
+    "p1-arabic-3-05",
+    "p1-arabic-3-07",
+    "p1-arabic-3-08",
+    "p1-arabic-3-09"
+   ],
+   "why": "Fully taught."
+  },
+  {
+   "theme": "الحروف والأعداد العربية",
+   "topic": "نطق الأعداد بالأرقام العربية",
+   "subtopics": [
+    "numbers 1 to 50"
+   ],
+   "status": "partly",
+   "ours": [
+    "p1-arabic-2-06"
+   ],
+   "why": "Only 1 to 5; 6 to 10 in Primary 2, up to 50 in Primary 4."
+  },
+  {
+   "theme": "الحروف والأعداد العربية",
+   "topic": "الحركات العربية",
+   "subtopics": [
+    "short and long vowels",
+    "sukun",
+    "shadda",
+    "tanwin"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "p2-arabic-1-04",
+    "p2-arabic-1-06",
+    "p2-arabic-1-07",
+    "p2-arabic-3-01",
+    "p2-arabic-3-02",
+    "p2-arabic-3-03",
+    "p2-arabic-3-06"
+   ],
+   "why": "All taught in Primary 2."
+  },
+  {
+   "theme": "الحروف والأعداد العربية",
+   "topic": "التحايا والاستئذان والتسامح",
+   "subtopics": [
+    "greetings",
+    "asking permission",
+    "forgiveness"
+   ],
+   "status": "partly",
+   "ours": [
+    "p1-arabic-1-01",
+    "p1-arabic-1-02",
+    "p1-arabic-2-08"
+   ],
+   "why": "Greetings and sorry are taught; asking permission comes in Primary 2."
+  },
+  {
+   "theme": "القراءة",
+   "topic": "الأحجام والأشكال والألوان وأيام الأسبوع وأشهر السنة",
+   "subtopics": [
+    "sizes",
+    "shapes",
+    "colours",
+    "days",
+    "months"
+   ],
+   "status": "partly",
+   "ours": [
+    "p2-arabic-2-04",
+    "p3-arabic-3-05",
+    "p5-arabic-2-08",
+    "p4-arabic-2-04",
+    "p6-arabic-3-02",
+    "j1-arabic-3-06"
+   ],
+   "why": "Nothing in this class. Sizes, shapes, three colours and months are in Primary 2 to 6, some of them thin; the days of the week have a full lesson in JSS 1."
+  }
+ ],
+ "extra": [
+  {
+   "id": "p1-arabic-1-03",
+   "topic": "What is your name?",
+   "new_class": "none found in the new lists of Primary 1 and Primary 2"
+  },
+  {
+   "id": "p1-arabic-1-04",
+   "topic": "Listen and do: stand up, sit down, clap, jump",
+   "new_class": "none found in the new lists of Primary 1 and Primary 2"
+  },
+  {
+   "id": "p1-arabic-1-09",
+   "topic": "In the classroom: What is this?",
+   "new_class": "none found in the new lists of Primary 1 and Primary 2"
+  },
+  {
+   "id": "p1-arabic-1-10",
+   "topic": "We play and sing: looking back on the first term",
+   "new_class": "none found in the new lists of Primary 1 and Primary 2"
+  },
+  {
+   "id": "p1-arabic-2-01",
+   "topic": "My family",
+   "new_class": "none found in the new lists of Primary 1 and Primary 2"
+  },
+  {
+   "id": "p1-arabic-2-04",
+   "topic": "My body: a rhyme with movements",
+   "new_class": "none found in the new lists of Primary 1 and Primary 2"
+  },
+  {
+   "id": "p1-arabic-2-10",
+   "topic": "A story to hear and to play: Who is at the door?",
+   "new_class": "none found in the new lists of Primary 1 and Primary 2"
+  },
+  {
+   "id": "p1-arabic-3-02",
+   "topic": "At home: things in my house",
+   "new_class": "none found in the new lists of Primary 1 and Primary 2"
+  },
+  {
+   "id": "p1-arabic-3-04",
+   "topic": "I eat, I drink: food words",
+   "new_class": "none found in the new lists of Primary 1 and Primary 2"
+  },
+  {
+   "id": "p1-arabic-3-06",
+   "topic": "Is this a dog? Yes and no",
+   "new_class": "none found in the new lists of Primary 1 and Primary 2"
+  },
+  {
+   "id": "p1-arabic-3-10",
+   "topic": "Our Arabic party: we show what we can do",
+   "new_class": "none found in the new lists of Primary 1 and Primary 2"
+  }
+ ],
+ "fit": "rebuild the year",
+ "proposal": [
+  {
+   "action": "keep",
+   "topic": "النطق الصحيح بالأصوات العربية",
+   "from": [
+    "p1-arabic-1-05",
+    "p1-arabic-1-06",
+    "p1-arabic-1-07",
+    "p1-arabic-1-08",
+    "p1-arabic-2-02",
+    "p1-arabic-2-03",
+    "p1-arabic-2-05",
+    "p1-arabic-2-07",
+    "p1-arabic-2-09",
+    "p1-arabic-3-01",
+    "p1-arabic-3-03",
+    "p1-arabic-3-05",
+    "p1-arabic-3-07",
+    "p1-arabic-3-08",
+    "p1-arabic-3-09"
+   ],
+   "lessons": 15
+  },
+  {
+   "action": "adapt",
+   "topic": "نطق الأعداد بالأرقام العربية",
+   "from": [
+    "p2-arabic-1-09",
+    "p4-arabic-1-08",
+    "p4-arabic-1-09"
+   ],
+   "lessons": 4
+  },
+  {
+   "action": "adapt",
+   "topic": "الحركات العربية",
+   "from": [
+    "p2-arabic-1-04",
+    "p2-arabic-1-06",
+    "p2-arabic-1-07",
+    "p2-arabic-3-01",
+    "p2-arabic-3-02",
+    "p2-arabic-3-03",
+    "p2-arabic-3-06"
+   ],
+   "lessons": 5
+  },
+  {
+   "action": "adapt",
+   "topic": "التحايا والاستئذان والتسامح",
+   "from": [
+    "p2-arabic-3-05"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "الأحجام والأشكال والألوان وأيام الأسبوع وأشهر السنة",
+   "from": [
+    "p2-arabic-2-04",
+    "p3-arabic-3-05",
+    "p5-arabic-2-08",
+    "p4-arabic-2-04",
+    "p6-arabic-3-02",
+    "j1-arabic-3-06"
+   ],
+   "lessons": 5
+  }
+ ],
+ "checked": true
+}

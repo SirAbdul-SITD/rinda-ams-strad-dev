@@ -1,0 +1,554 @@
+{
+ "set": "j1-cultural-and-creative-arts",
+ "source": "https://lmis.nerdcportals.com.ng/viewer/jss_1/11",
+ "official": [
+  {
+   "theme": "Visual Art",
+   "topic": "Introduction to Art",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "j1-cultural-and-creative-arts-1-01"
+   ],
+   "why": "Taught fully."
+  },
+  {
+   "theme": "Visual Art",
+   "topic": "Art Tools and Equipment",
+   "subtopics": [],
+   "status": "elsewhere",
+   "ours": [
+    "j2-cultural-and-creative-arts-1-05"
+   ],
+   "why": "Taught in our JSS 2 set."
+  },
+  {
+   "theme": "Visual Art",
+   "topic": "Drawing",
+   "subtopics": [
+    "line",
+    "shading",
+    "perspective",
+    "still life",
+    "nature",
+    "figure"
+   ],
+   "status": "partly",
+   "ours": [
+    "j1-cultural-and-creative-arts-1-04",
+    "j2-cultural-and-creative-arts-2-01",
+    "p6-cultural-and-creative-arts-1-01"
+   ],
+   "why": "Still life and shading are taught; perspective and figure stand in other classes."
+  },
+  {
+   "theme": "Visual Art",
+   "topic": "Tie and Dye",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "j1-cultural-and-creative-arts-2-01",
+    "j1-cultural-and-creative-arts-2-02"
+   ],
+   "why": "Two lessons."
+  },
+  {
+   "theme": "Visual Art",
+   "topic": "Modelling",
+   "subtopics": [],
+   "status": "partly",
+   "ours": [
+    "j1-cultural-and-creative-arts-3-01",
+    "p4-cultural-and-creative-arts-3-09"
+   ],
+   "why": "Only with paper; clay is in primary school."
+  },
+  {
+   "theme": "Visual Art",
+   "topic": "Carving",
+   "subtopics": [],
+   "status": "elsewhere",
+   "ours": [
+    "s3-visual-art-1-04",
+    "p4-cultural-and-creative-arts-1-04"
+   ],
+   "why": "Taught in SS 3 and touched in Primary 4."
+  },
+  {
+   "theme": "Visual Art",
+   "topic": "Clay",
+   "subtopics": [
+    "types",
+    "sources",
+    "uses",
+    "pinching",
+    "coiling"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "p3-cultural-and-creative-arts-3-06",
+    "p3-cultural-and-creative-arts-3-07",
+    "s1-visual-art-3-01"
+   ],
+   "why": "Taught in Primary 3 and SS 1."
+  },
+  {
+   "theme": "Drama",
+   "topic": "Drama",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "j1-cultural-and-creative-arts-1-09",
+    "j1-cultural-and-creative-arts-2-08"
+   ],
+   "why": "Two lessons."
+  },
+  {
+   "theme": "Music",
+   "topic": "Music",
+   "subtopics": [
+    "meaning",
+    "forms"
+   ],
+   "status": "here",
+   "ours": [
+    "j1-cultural-and-creative-arts-1-06",
+    "j1-cultural-and-creative-arts-2-05"
+   ],
+   "why": "Two lessons."
+  },
+  {
+   "theme": "Music",
+   "topic": "Fundamentals of Music",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "j1-cultural-and-creative-arts-1-06"
+   ],
+   "why": "Taught fully."
+  },
+  {
+   "theme": "Music",
+   "topic": "Rudiments of Music",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "j1-cultural-and-creative-arts-1-07",
+    "j1-cultural-and-creative-arts-1-08"
+   ],
+   "why": "Two lessons."
+  },
+  {
+   "theme": "Music",
+   "topic": "Playing Musical Instruments",
+   "subtopics": [],
+   "status": "elsewhere",
+   "ours": [
+    "j2-cultural-and-creative-arts-1-08",
+    "j1-cultural-and-creative-arts-3-04"
+   ],
+   "why": "The classes of instruments are taught in our JSS 2 set; here only the recorder is played."
+  },
+  {
+   "theme": "Dance",
+   "topic": "Dance",
+   "subtopics": [],
+   "status": "partly",
+   "ours": [
+    "j1-cultural-and-creative-arts-1-10",
+    "j2-cultural-and-creative-arts-2-10"
+   ],
+   "why": "The elements of dance are taught; the forms and the traditional dances of Nigeria, asked here, stand only in our JSS 2."
+  },
+  {
+   "theme": "Dance",
+   "topic": "Choreography",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "j1-cultural-and-creative-arts-3-08"
+   ],
+   "why": "Taught fully."
+  },
+  {
+   "theme": "Music",
+   "topic": "Music Icons in Nigeria",
+   "subtopics": [],
+   "status": "partly",
+   "ours": [
+    "j2-cultural-and-creative-arts-1-09"
+   ],
+   "why": "Fela is presented in the history of music, others are missing or only named."
+  },
+  {
+   "theme": "Crafts",
+   "topic": "Craft",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "j1-cultural-and-creative-arts-1-03"
+   ],
+   "why": "Taught fully."
+  },
+  {
+   "theme": "Crafts",
+   "topic": "Weaving",
+   "subtopics": [
+    "plain",
+    "twill",
+    "leno"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "j2-cultural-and-creative-arts-3-02",
+    "p5-cultural-and-creative-arts-2-03"
+   ],
+   "why": "Taught in our JSS 2 set."
+  },
+  {
+   "theme": "Crafts",
+   "topic": "Collage",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "j1-cultural-and-creative-arts-2-03"
+   ],
+   "why": "Taught fully."
+  },
+  {
+   "theme": "Crafts",
+   "topic": "Mosaic",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "j1-cultural-and-creative-arts-3-03"
+   ],
+   "why": "Taught fully."
+  },
+  {
+   "theme": "Crafts",
+   "topic": "Beading",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "j1-cultural-and-creative-arts-3-02"
+   ],
+   "why": "Taught fully."
+  },
+  {
+   "theme": "Crafts",
+   "topic": "Wood Carving",
+   "subtopics": [],
+   "status": "elsewhere",
+   "ours": [
+    "s3-visual-art-1-04"
+   ],
+   "why": "Taught in SS 3."
+  },
+  {
+   "theme": "Careers",
+   "topic": "Apprenticeship and Careers in the Arts",
+   "subtopics": [],
+   "status": "elsewhere",
+   "ours": [
+    "p5-cultural-and-creative-arts-2-10",
+    "p5-cultural-and-creative-arts-3-01"
+   ],
+   "why": "Taught in Primary 5."
+  },
+  {
+   "theme": "Careers",
+   "topic": "Art Professionals",
+   "subtopics": [],
+   "status": "elsewhere",
+   "ours": [
+    "s2-visual-art-2-10"
+   ],
+   "why": "Taught in SS 2."
+  },
+  {
+   "theme": "Culture",
+   "topic": "Culture",
+   "subtopics": [],
+   "status": "elsewhere",
+   "ours": [
+    "j1-social-studies-2-02",
+    "j1-social-and-citizenship-studies-2-01"
+   ],
+   "why": "Taught in Social Studies."
+  },
+  {
+   "theme": "Culture",
+   "topic": "Cultural Values in a Child",
+   "subtopics": [
+    "honesty",
+    "respect",
+    "hard work"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "j1-social-studies-2-06"
+   ],
+   "why": "Taught in Social Studies."
+  }
+ ],
+ "extra": [
+  {
+   "id": "j1-cultural-and-creative-arts-1-02",
+   "topic": "Introduction to Arts: Origin and history of art in Nigeria",
+   "new_class": "none"
+  },
+  {
+   "id": "j1-cultural-and-creative-arts-1-05",
+   "topic": "Paper Craft: Folding technique: a drinking cup and an envelope",
+   "new_class": "none"
+  },
+  {
+   "id": "j1-cultural-and-creative-arts-2-04",
+   "topic": "Ear Training and Harmony: Tonic solfa, intervals and singing together in parts",
+   "new_class": "none"
+  },
+  {
+   "id": "j1-cultural-and-creative-arts-2-06",
+   "topic": "Origin of Drama: From ritual and storytelling to the stage",
+   "new_class": "none"
+  },
+  {
+   "id": "j1-cultural-and-creative-arts-2-07",
+   "topic": "Elements of Drama: Plot, character, dialogue, conflict, setting and theme",
+   "new_class": "none"
+  },
+  {
+   "id": "j1-cultural-and-creative-arts-2-09",
+   "topic": "Functions of Drama: What drama does for people and society",
+   "new_class": "JSS 2 (drama production)"
+  },
+  {
+   "id": "j1-cultural-and-creative-arts-2-10",
+   "topic": "Team Work: Team work and sense of belonging in the arts",
+   "new_class": "none"
+  },
+  {
+   "id": "j1-cultural-and-creative-arts-3-04",
+   "topic": "The Recorder: Parts, holding, blowing and the notes B, A and G",
+   "new_class": "none (keep as practice for musical instruments)"
+  },
+  {
+   "id": "j1-cultural-and-creative-arts-3-05",
+   "topic": "Playwriting: How to write a short play",
+   "new_class": "JSS 2 (playwrights)"
+  },
+  {
+   "id": "j1-cultural-and-creative-arts-3-06",
+   "topic": "The Director: The work of the director in a play",
+   "new_class": "JSS 2 (drama production)"
+  },
+  {
+   "id": "j1-cultural-and-creative-arts-3-07",
+   "topic": "Costume and Make-up: Dressing and painting a character",
+   "new_class": "JSS 2 (costume and make-up)"
+  },
+  {
+   "id": "j1-cultural-and-creative-arts-3-09",
+   "topic": "Contemporary Dance: A dance of our own time",
+   "new_class": "none"
+  },
+  {
+   "id": "j1-cultural-and-creative-arts-3-10",
+   "topic": "Fake and Adulterated Goods: Consequences of using fake and adulterated goods",
+   "new_class": "none"
+  }
+ ],
+ "fit": "rebuild the year",
+ "proposal": [
+  {
+   "action": "keep",
+   "topic": "Introduction to Art",
+   "from": [
+    "j1-cultural-and-creative-arts-1-01"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Art Tools and Equipment",
+   "from": [
+    "j2-cultural-and-creative-arts-1-05"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Drawing",
+   "from": [
+    "j1-cultural-and-creative-arts-1-04",
+    "j2-cultural-and-creative-arts-2-01",
+    "p6-cultural-and-creative-arts-1-01"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Tie and Dye",
+   "from": [
+    "j1-cultural-and-creative-arts-2-01",
+    "j1-cultural-and-creative-arts-2-02"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "adapt",
+   "topic": "Modelling in clay: types, sources, pinching and coiling",
+   "from": [
+    "j1-cultural-and-creative-arts-3-01",
+    "p4-cultural-and-creative-arts-3-09"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Carving, with wood carving",
+   "from": [
+    "s3-visual-art-1-04",
+    "p4-cultural-and-creative-arts-1-04"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Drama",
+   "from": [
+    "j1-cultural-and-creative-arts-1-09",
+    "j1-cultural-and-creative-arts-2-08"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Music",
+   "from": [
+    "j1-cultural-and-creative-arts-1-06",
+    "j1-cultural-and-creative-arts-2-05"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Rudiments of Music",
+   "from": [
+    "j1-cultural-and-creative-arts-1-07",
+    "j1-cultural-and-creative-arts-1-08"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "adapt",
+   "topic": "Playing Musical Instruments",
+   "from": [
+    "j2-cultural-and-creative-arts-1-08",
+    "j1-cultural-and-creative-arts-3-04"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Dance",
+   "from": [
+    "j1-cultural-and-creative-arts-1-10"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Dance: forms and traditional dances",
+   "from": [
+    "j2-cultural-and-creative-arts-2-10"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Choreography",
+   "from": [
+    "j1-cultural-and-creative-arts-3-08"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "write",
+   "topic": "Music Icons in Nigeria",
+   "from": [
+    "j2-cultural-and-creative-arts-1-09"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Craft",
+   "from": [
+    "j1-cultural-and-creative-arts-1-03"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Weaving",
+   "from": [
+    "j2-cultural-and-creative-arts-3-02",
+    "p5-cultural-and-creative-arts-2-03"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Collage",
+   "from": [
+    "j1-cultural-and-creative-arts-2-03"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Mosaic",
+   "from": [
+    "j1-cultural-and-creative-arts-3-03"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Beading",
+   "from": [
+    "j1-cultural-and-creative-arts-3-02"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Apprenticeship and Careers in the Arts",
+   "from": [
+    "p5-cultural-and-creative-arts-2-10",
+    "p5-cultural-and-creative-arts-3-01"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Art Professionals",
+   "from": [
+    "s2-visual-art-2-10"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Culture, and cultural values in a child",
+   "from": [
+    "j1-social-studies-2-02",
+    "j1-social-and-citizenship-studies-2-01"
+   ],
+   "lessons": 1
+  }
+ ],
+ "checked": true
+}

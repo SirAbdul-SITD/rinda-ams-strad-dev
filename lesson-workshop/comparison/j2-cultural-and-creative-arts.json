@@ -1,0 +1,518 @@
+{
+ "set": "j2-cultural-and-creative-arts",
+ "source": "https://lmis.nerdcportals.com.ng/viewer/jss_2/11",
+ "official": [
+  {
+   "theme": "Visual Art",
+   "topic": "Elements of Design",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "j2-cultural-and-creative-arts-1-01",
+    "j2-cultural-and-creative-arts-1-02"
+   ],
+   "why": "Two lessons."
+  },
+  {
+   "theme": "Visual Art",
+   "topic": "Principles of Design",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "j2-cultural-and-creative-arts-1-03",
+    "j2-cultural-and-creative-arts-1-04"
+   ],
+   "why": "Two lessons."
+  },
+  {
+   "theme": "Visual Art",
+   "topic": "Motif",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "j2-cultural-and-creative-arts-2-04"
+   ],
+   "why": "Taught fully."
+  },
+  {
+   "theme": "Visual Art",
+   "topic": "Improvisation of materials",
+   "subtopics": [],
+   "status": "partly",
+   "ours": [
+    "j2-cultural-and-creative-arts-1-05"
+   ],
+   "why": "Materials and tools are taught; replacing them with local ones is only touched."
+  },
+  {
+   "theme": "Visual Art",
+   "topic": "Painting",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "j2-cultural-and-creative-arts-2-02",
+    "j2-cultural-and-creative-arts-2-03"
+   ],
+   "why": "Two lessons."
+  },
+  {
+   "theme": "Visual Art",
+   "topic": "Colour",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "j2-cultural-and-creative-arts-1-06",
+    "j2-cultural-and-creative-arts-1-07"
+   ],
+   "why": "Two lessons."
+  },
+  {
+   "theme": "Drama",
+   "topic": "Costume and Make-up",
+   "subtopics": [],
+   "status": "elsewhere",
+   "ours": [
+    "j1-cultural-and-creative-arts-3-07"
+   ],
+   "why": "Taught in our JSS 1 set."
+  },
+  {
+   "theme": "Music",
+   "topic": "Early Forms of Music",
+   "subtopics": [
+    "African",
+    "Arab",
+    "Egyptian",
+    "Roman",
+    "Greek"
+   ],
+   "status": "partly",
+   "ours": [
+    "j2-cultural-and-creative-arts-1-08",
+    "j2-cultural-and-creative-arts-1-09"
+   ],
+   "why": "Only the old music of Nigeria; the ancient world is nowhere."
+  },
+  {
+   "theme": "Drama",
+   "topic": "Drama Production",
+   "subtopics": [
+    "pre-production",
+    "production",
+    "post-production"
+   ],
+   "status": "partly",
+   "ours": [
+    "j2-cultural-and-creative-arts-3-07",
+    "j2-cultural-and-creative-arts-3-08"
+   ],
+   "why": "Rehearsal is taught; the three stages of a production are not."
+  },
+  {
+   "theme": "Drama",
+   "topic": "Theatre",
+   "subtopics": [
+    "areas",
+    "personnel"
+   ],
+   "status": "partly",
+   "ours": [
+    "j2-cultural-and-creative-arts-3-06",
+    "p6-cultural-and-creative-arts-3-03"
+   ],
+   "why": "Design is taught here and personnel in Primary 6."
+  },
+  {
+   "theme": "Drama",
+   "topic": "Stage",
+   "subtopics": [
+    "types",
+    "divisions"
+   ],
+   "status": "here",
+   "ours": [
+    "j2-cultural-and-creative-arts-3-05",
+    "j2-cultural-and-creative-arts-3-08"
+   ],
+   "why": "Two lessons."
+  },
+  {
+   "theme": "Music",
+   "topic": "Rudiments of Music",
+   "subtopics": [
+    "clefs",
+    "note values"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "j1-cultural-and-creative-arts-1-07",
+    "j1-cultural-and-creative-arts-1-08"
+   ],
+   "why": "Taught in our JSS 1 set."
+  },
+  {
+   "theme": "Music",
+   "topic": "Musical Instruments",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "j2-cultural-and-creative-arts-1-08"
+   ],
+   "why": "The four families are taught."
+  },
+  {
+   "theme": "Dance",
+   "topic": "Foreign Dance",
+   "subtopics": [
+    "ballet",
+    "salsa"
+   ],
+   "status": "partly",
+   "ours": [
+    "j2-cultural-and-creative-arts-2-09"
+   ],
+   "why": "Foreign kinds are described in a list, no steps are taught."
+  },
+  {
+   "theme": "Music",
+   "topic": "Choral Singing",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "j2-cultural-and-creative-arts-2-08",
+    "j2-cultural-and-creative-arts-3-04"
+   ],
+   "why": "Two lessons."
+  },
+  {
+   "theme": "Drama",
+   "topic": "Playwrights",
+   "subtopics": [],
+   "status": "partly",
+   "ours": [
+    "j1-cultural-and-creative-arts-3-05",
+    "s1-literature-in-english-2-01"
+   ],
+   "why": "How to write a play is taught; playwrights are named only in other sets."
+  },
+  {
+   "theme": "Music",
+   "topic": "Western Music and Musicians",
+   "subtopics": [],
+   "status": "partly",
+   "ours": [
+    "j2-cultural-and-creative-arts-1-09"
+   ],
+   "why": "Influences are named; no Western composer appears in any set."
+  },
+  {
+   "theme": "Crafts",
+   "topic": "Craft Making",
+   "subtopics": [],
+   "status": "partly",
+   "ours": [
+    "j2-cultural-and-creative-arts-1-05",
+    "j2-cultural-and-creative-arts-3-02",
+    "j1-cultural-and-creative-arts-1-03"
+   ],
+   "why": "Tools and weaving are taught, not the making of a craft in general."
+  },
+  {
+   "theme": "Crafts",
+   "topic": "Crocheting",
+   "subtopics": [],
+   "status": "elsewhere",
+   "ours": [
+    "j3-cultural-and-creative-arts-2-05",
+    "j3-cultural-and-creative-arts-2-06"
+   ],
+   "why": "Taught in JSS 3."
+  },
+  {
+   "theme": "Crafts",
+   "topic": "Bead Making",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "j2-cultural-and-creative-arts-3-01"
+   ],
+   "why": "Taught fully."
+  },
+  {
+   "theme": "Careers",
+   "topic": "Career Opportunities in Art",
+   "subtopics": [],
+   "status": "elsewhere",
+   "ours": [
+    "s2-visual-art-2-10"
+   ],
+   "why": "Taught in SS 2."
+  },
+  {
+   "theme": "Careers",
+   "topic": "Dance as a Career",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "j2-cultural-and-creative-arts-3-09"
+   ],
+   "why": "Taught fully."
+  },
+  {
+   "theme": "Culture",
+   "topic": "Tourism",
+   "subtopics": [],
+   "status": "elsewhere",
+   "ours": [
+    "s2-commerce-2-08",
+    "s2-commerce-2-09"
+   ],
+   "why": "Taught in SS 2."
+  }
+ ],
+ "extra": [
+  {
+   "id": "j2-cultural-and-creative-arts-1-10",
+   "topic": "Self Control: Self-control in the arts and in daily life",
+   "new_class": "none"
+  },
+  {
+   "id": "j2-cultural-and-creative-arts-2-01",
+   "topic": "Perspective Drawing: Drawing depth with one vanishing point",
+   "new_class": "JSS 1 (drawing)"
+  },
+  {
+   "id": "j2-cultural-and-creative-arts-2-05",
+   "topic": "Production of Patterns: Printing with a block and with a stencil",
+   "new_class": "none"
+  },
+  {
+   "id": "j2-cultural-and-creative-arts-2-06",
+   "topic": "Colour Application in Crafts: Starch resist and other ways of colouring craft works",
+   "new_class": "none"
+  },
+  {
+   "id": "j2-cultural-and-creative-arts-2-07",
+   "topic": "Musical Practices: Listening to music with understanding",
+   "new_class": "none"
+  },
+  {
+   "id": "j2-cultural-and-creative-arts-2-10",
+   "topic": "Types of Dance: Dances of the peoples of Nigeria",
+   "new_class": "JSS 1 (dance)"
+  },
+  {
+   "id": "j2-cultural-and-creative-arts-3-03",
+   "topic": "Scales in Music: The major scales of C, G and F",
+   "new_class": "none"
+  },
+  {
+   "id": "j2-cultural-and-creative-arts-3-10",
+   "topic": "Class Arts Show: Planning and presenting our own exhibition and performance",
+   "new_class": "none"
+  }
+ ],
+ "fit": "rebuild the year",
+ "proposal": [
+  {
+   "action": "keep",
+   "topic": "Elements of Design",
+   "from": [
+    "j2-cultural-and-creative-arts-1-01",
+    "j2-cultural-and-creative-arts-1-02"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Principles of Design",
+   "from": [
+    "j2-cultural-and-creative-arts-1-03",
+    "j2-cultural-and-creative-arts-1-04"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Motif",
+   "from": [
+    "j2-cultural-and-creative-arts-2-04"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "write",
+   "topic": "Improvisation of materials",
+   "from": [
+    "j2-cultural-and-creative-arts-1-05"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Painting",
+   "from": [
+    "j2-cultural-and-creative-arts-2-02",
+    "j2-cultural-and-creative-arts-2-03"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Colour",
+   "from": [
+    "j2-cultural-and-creative-arts-1-06",
+    "j2-cultural-and-creative-arts-1-07"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "adapt",
+   "topic": "Costume and Make-up",
+   "from": [
+    "j1-cultural-and-creative-arts-3-07"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "write",
+   "topic": "Early Forms of Music",
+   "from": [
+    "j2-cultural-and-creative-arts-1-08",
+    "j2-cultural-and-creative-arts-1-09"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Drama Production",
+   "from": [
+    "j2-cultural-and-creative-arts-3-07",
+    "j2-cultural-and-creative-arts-3-08"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Theatre",
+   "from": [
+    "j2-cultural-and-creative-arts-3-06",
+    "p6-cultural-and-creative-arts-3-03"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Stage",
+   "from": [
+    "j2-cultural-and-creative-arts-3-05",
+    "j2-cultural-and-creative-arts-3-08"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "adapt",
+   "topic": "Rudiments of Music",
+   "from": [
+    "j1-cultural-and-creative-arts-1-07",
+    "j1-cultural-and-creative-arts-1-08"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Musical Instruments",
+   "from": [
+    "j2-cultural-and-creative-arts-1-08"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "write",
+   "topic": "Foreign Dance",
+   "from": [
+    "j2-cultural-and-creative-arts-2-09"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Choral Singing",
+   "from": [
+    "j2-cultural-and-creative-arts-2-08",
+    "j2-cultural-and-creative-arts-3-04"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "write",
+   "topic": "Playwrights",
+   "from": [
+    "j1-cultural-and-creative-arts-3-05",
+    "s1-literature-in-english-2-01"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "write",
+   "topic": "Western Music and Musicians",
+   "from": [
+    "j2-cultural-and-creative-arts-1-09"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Craft Making",
+   "from": [
+    "j2-cultural-and-creative-arts-1-05",
+    "j2-cultural-and-creative-arts-3-02",
+    "j1-cultural-and-creative-arts-1-03"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Crocheting",
+   "from": [
+    "j3-cultural-and-creative-arts-2-05",
+    "j3-cultural-and-creative-arts-2-06"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Bead Making",
+   "from": [
+    "j2-cultural-and-creative-arts-3-01"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Career Opportunities in Art",
+   "from": [
+    "s2-visual-art-2-10"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Dance as a Career",
+   "from": [
+    "j2-cultural-and-creative-arts-3-09"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Tourism",
+   "from": [
+    "s2-commerce-2-08",
+    "s2-commerce-2-09"
+   ],
+   "lessons": 1
+  }
+ ],
+ "checked": true
+}

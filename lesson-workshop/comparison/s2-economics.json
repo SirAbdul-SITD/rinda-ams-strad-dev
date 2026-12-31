@@ -1,0 +1,610 @@
+{
+ "set": "s2-economics",
+ "source": "https://lmis.nerdcportals.com.ng/viewer/sss_2/32",
+ "official": [
+  {
+   "theme": "Principles of Economics",
+   "topic": "Basic Economic Tools",
+   "subtopics": [
+    "averages",
+    "range, variance, standard deviation",
+    "use"
+   ],
+   "status": "here",
+   "ours": [
+    "s2-economics-1-01",
+    "s2-economics-1-02"
+   ],
+   "why": "Two full lessons."
+  },
+  {
+   "theme": "Principles of Economics",
+   "topic": "Economic Systems",
+   "subtopics": [
+    "features",
+    "how they share resources"
+   ],
+   "status": "here",
+   "ours": [
+    "s2-economics-1-04"
+   ],
+   "why": "Fully taught."
+  },
+  {
+   "theme": "Principles of Economics",
+   "topic": "Comparative Economic Systems",
+   "subtopics": [
+    "systems of African countries",
+    "effects",
+    "lessons"
+   ],
+   "status": "partly",
+   "ours": [
+    "s3-economics-2-10"
+   ],
+   "why": "SS 3 compares Asia, Japan, Europe and America; no African countries."
+  },
+  {
+   "theme": "Principles of Economics",
+   "topic": "Production",
+   "subtopics": [
+    "production possibility curve",
+    "diminishing returns"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s2-economics-1-03",
+    "s2-economics-2-01",
+    "s1-economics-2-01"
+   ],
+   "why": "The curve is taught here, the law of returns in SS 1.",
+   "corrected": true
+  },
+  {
+   "theme": "Principles of Economics",
+   "topic": "Theory of Cost and Revenue",
+   "subtopics": [
+    "kinds of cost",
+    "revenue"
+   ],
+   "status": "here",
+   "ours": [
+    "s2-economics-2-01",
+    "s2-economics-2-02",
+    "s2-economics-2-03"
+   ],
+   "why": "Three full lessons."
+  },
+  {
+   "theme": "Government Economic policies/reforms",
+   "topic": "Government Policy",
+   "subtopics": [
+    "aims",
+    "tools",
+    "fiscal and monetary policy"
+   ],
+   "status": "here",
+   "ours": [
+    "s2-economics-3-06",
+    "s2-economics-3-08"
+   ],
+   "why": "Two full lessons."
+  },
+  {
+   "theme": "Government Economic policies/reforms",
+   "topic": "Budget and National Income",
+   "subtopics": [
+    "kinds of budget",
+    "importance",
+    "effects"
+   ],
+   "status": "here",
+   "ours": [
+    "s2-economics-3-06",
+    "s2-economics-3-05"
+   ],
+   "why": "Budget is taught, with taxation beside it."
+  },
+  {
+   "theme": "Government Economic policies/reforms",
+   "topic": "National Income",
+   "subtopics": [
+    "ways of measuring",
+    "parts",
+    "problems"
+   ],
+   "status": "here",
+   "ours": [
+    "s2-economics-3-01",
+    "s2-economics-3-02",
+    "s2-economics-3-03"
+   ],
+   "why": "Three full lessons."
+  },
+  {
+   "theme": "Government Economic policies/reforms",
+   "topic": "Contemporary Economic Reforms",
+   "subtopics": [
+    "main reforms",
+    "effects",
+    "problems"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s3-economics-2-01"
+   ],
+   "why": "Taught in SS 3."
+  },
+  {
+   "theme": "Financial institutions",
+   "topic": "Money",
+   "subtopics": [
+    "motives",
+    "demand and supply",
+    "honest ways of earning"
+   ],
+   "status": "here",
+   "ours": [
+    "s2-economics-3-09"
+   ],
+   "why": "Taught; honest and unlawful ways of getting money is a small gap."
+  },
+  {
+   "theme": "Financial institutions",
+   "topic": "Savings",
+   "subtopics": [
+    "old and modern ways compared"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s2-home-management-1-03",
+    "s1-citizenship-and-heritage-studies-3-06"
+   ],
+   "why": "Taught in Home Management and Citizenship."
+  },
+  {
+   "theme": "Financial institutions",
+   "topic": "Inflation & Deflation",
+   "subtopics": [
+    "causes",
+    "kinds",
+    "effects"
+   ],
+   "status": "here",
+   "ours": [
+    "s2-economics-3-10"
+   ],
+   "why": "Fully taught."
+  },
+  {
+   "theme": "Financial institutions",
+   "topic": "Financial Institutions",
+   "subtopics": [
+    "kinds",
+    "functions",
+    "central and commercial banks"
+   ],
+   "status": "here",
+   "ours": [
+    "s2-economics-3-07",
+    "s2-economics-3-08"
+   ],
+   "why": "Taught."
+  },
+  {
+   "theme": "Financial institutions",
+   "topic": "Insurance",
+   "subtopics": [
+    "meaning",
+    "kinds"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s2-commerce-3-02",
+    "s2-commerce-3-03",
+    "s2-commerce-3-04",
+    "s2-commerce-3-05",
+    "s2-home-management-1-05",
+    "s1-insurance-1-01",
+    "s1-insurance-1-05",
+    "s1-insurance-2-02",
+    "s1-insurance-2-03",
+    "s1-insurance-2-04"
+   ],
+   "why": "Taught in SS 2 Commerce. The page was read again by the checker.",
+   "corrected": true
+  },
+  {
+   "theme": "Financial institutions",
+   "topic": "Financial Regulatory Agencies",
+   "subtopics": [
+    "agencies and their work"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s1-economics-3-09",
+    "s3-economics-2-07"
+   ],
+   "why": "Taught in SS 1 and SS 3. The page was read again by the checker."
+  },
+  {
+   "theme": "Introduction to macro-economic issues",
+   "topic": "Unemployment",
+   "subtopics": [
+    "kinds",
+    "causes",
+    "cures"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s1-economics-3-04"
+   ],
+   "why": "Taught in SS 1. The page was read again by the checker."
+  },
+  {
+   "theme": "Introduction to macro-economic issues",
+   "topic": "Industry",
+   "subtopics": [
+    "industry and its place"
+   ],
+   "status": "here",
+   "ours": [
+    "s2-economics-2-09"
+   ],
+   "why": "One full lesson. The page was read again by the checker."
+  },
+  {
+   "theme": "Introduction to macro-economic issues",
+   "topic": "International Trade",
+   "subtopics": [
+    "exports and imports",
+    "benefits",
+    "effects"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s3-economics-1-01",
+    "s3-economics-1-02",
+    "s3-economics-1-03"
+   ],
+   "why": "Taught in SS 3."
+  },
+  {
+   "theme": "Introduction to macro-economic issues",
+   "topic": "Balance of Payment",
+   "subtopics": [
+    "balance of payments"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s3-economics-1-04",
+    "s3-economics-1-05",
+    "s3-economics-1-06"
+   ],
+   "why": "Taught in SS 3. The page was read again by the checker."
+  },
+  {
+   "theme": "Theory of demand and supply",
+   "topic": "Demand and Supply",
+   "subtopics": [
+    "changes",
+    "equilibrium by algebra and graph",
+    "factors"
+   ],
+   "status": "here",
+   "ours": [
+    "s2-economics-1-07",
+    "s2-economics-1-08",
+    "s2-economics-1-09",
+    "s2-economics-1-10"
+   ],
+   "why": "Four full lessons."
+  },
+  {
+   "theme": "Theory of demand and supply",
+   "topic": "Market Structure",
+   "subtopics": [
+    "market forms"
+   ],
+   "status": "here",
+   "ours": [
+    "s2-economics-2-04",
+    "s2-economics-2-05",
+    "s2-economics-2-06",
+    "s2-economics-2-07"
+   ],
+   "why": "Four full lessons. The page was read again by the checker."
+  },
+  {
+   "theme": "Theory of demand and supply",
+   "topic": "Capital Market",
+   "subtopics": [
+    "kinds and products",
+    "people and regulators"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s3-economics-2-06"
+   ],
+   "why": "Taught in SS 3."
+  },
+  {
+   "theme": "Theory of demand and supply",
+   "topic": "Consumer Behavior",
+   "subtopics": [
+    "utility",
+    "diminishing marginal utility",
+    "demand curve"
+   ],
+   "status": "here",
+   "ours": [
+    "s2-economics-1-05",
+    "s2-economics-1-06"
+   ],
+   "why": "Two full lessons."
+  },
+  {
+   "theme": "Application to the use of Information and communication technology (ICT)",
+   "topic": "ICT Tools in Analyzing Data",
+   "subtopics": [
+    "tools for collecting, ordering and reading data"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s2-digital-technologies-3-03",
+    "s2-digital-technologies-3-04",
+    "s1-digital-technologies-2-10",
+    "j3-computer-studies-2-06"
+   ],
+   "why": "Taught in the digital sets, with other examples."
+  }
+ ],
+ "extra": [
+  {
+   "id": "s2-economics-2-08",
+   "topic": "The firm's demand for labour, trade unions and collective bargaining",
+   "new_class": "none"
+  },
+  {
+   "id": "s2-economics-2-10",
+   "topic": "Unstable farm prices, marketing and government policy",
+   "new_class": "none"
+  },
+  {
+   "id": "s2-economics-3-04",
+   "topic": "Consumption, saving, investment and the multiplier",
+   "new_class": "none (its first part helps with Savings)"
+  }
+ ],
+ "fit": "add lessons",
+ "proposal": [
+  {
+   "action": "keep",
+   "topic": "Basic Economic Tools",
+   "from": [
+    "s2-economics-1-01",
+    "s2-economics-1-02"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Economic Systems",
+   "from": [
+    "s2-economics-1-04"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "write",
+   "topic": "Comparative Economic Systems",
+   "from": [
+    "s3-economics-2-10"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Production",
+   "from": [
+    "s2-economics-1-03",
+    "s2-economics-2-01",
+    "s1-economics-2-01"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Theory of Cost and Revenue",
+   "from": [
+    "s2-economics-2-01",
+    "s2-economics-2-02",
+    "s2-economics-2-03"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Government Policy",
+   "from": [
+    "s2-economics-3-06",
+    "s2-economics-3-08"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Budget and National Income",
+   "from": [
+    "s2-economics-3-06",
+    "s2-economics-3-05"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "National Income",
+   "from": [
+    "s2-economics-3-01",
+    "s2-economics-3-02",
+    "s2-economics-3-03"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "adapt",
+   "topic": "Contemporary Economic Reforms",
+   "from": [
+    "s3-economics-2-01"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Money",
+   "from": [
+    "s2-economics-3-09"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Savings",
+   "from": [
+    "s2-home-management-1-03",
+    "s1-citizenship-and-heritage-studies-3-06"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Inflation & Deflation",
+   "from": [
+    "s2-economics-3-10"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Financial Institutions",
+   "from": [
+    "s2-economics-3-07",
+    "s2-economics-3-08"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Insurance",
+   "from": [
+    "s2-commerce-3-02",
+    "s2-commerce-3-03",
+    "s2-commerce-3-04",
+    "s2-commerce-3-05",
+    "s2-home-management-1-05",
+    "s1-insurance-1-01",
+    "s1-insurance-1-05",
+    "s1-insurance-2-02",
+    "s1-insurance-2-03",
+    "s1-insurance-2-04"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Financial Regulatory Agencies",
+   "from": [
+    "s1-economics-3-09",
+    "s3-economics-2-07"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Unemployment",
+   "from": [
+    "s1-economics-3-04"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Industry",
+   "from": [
+    "s2-economics-2-09"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "International Trade",
+   "from": [
+    "s3-economics-1-01",
+    "s3-economics-1-02",
+    "s3-economics-1-03"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Balance of Payment",
+   "from": [
+    "s3-economics-1-04",
+    "s3-economics-1-05",
+    "s3-economics-1-06"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Demand and Supply",
+   "from": [
+    "s2-economics-1-07",
+    "s2-economics-1-08",
+    "s2-economics-1-09",
+    "s2-economics-1-10"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Market Structure",
+   "from": [
+    "s2-economics-2-04",
+    "s2-economics-2-05",
+    "s2-economics-2-06",
+    "s2-economics-2-07"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "adapt",
+   "topic": "Capital Market",
+   "from": [
+    "s3-economics-2-06"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Consumer Behavior",
+   "from": [
+    "s2-economics-1-05",
+    "s2-economics-1-06"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "ICT Tools in Analyzing Data",
+   "from": [
+    "s2-digital-technologies-3-03",
+    "s2-digital-technologies-3-04",
+    "s1-digital-technologies-2-10",
+    "j3-computer-studies-2-06"
+   ],
+   "lessons": 1
+  }
+ ],
+ "checked": true
+}

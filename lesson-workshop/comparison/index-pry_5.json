@@ -1,0 +1,82 @@
+{
+ "level": "pry_5",
+ "viewer": "https://lmis.nerdcportals.com.ng/viewer/pry_5/<n>",
+ "documents": [
+  {
+   "n": 1,
+   "title": "English Studies"
+  },
+  {
+   "n": 2,
+   "title": "Mathematics"
+  },
+  {
+   "n": 3,
+   "title": "Hausa Language"
+  },
+  {
+   "n": 4,
+   "title": null,
+   "note": "viewer page opens but no document loads (2026-12-31)"
+  },
+  {
+   "n": 5,
+   "title": "Yoruba Language"
+  },
+  {
+   "n": 6,
+   "title": "Basic Science and Technology"
+  },
+  {
+   "n": 7,
+   "title": "Physical and Health Education"
+  },
+  {
+   "n": 8,
+   "title": "Christian Religious Studies"
+  },
+  {
+   "n": 9,
+   "title": "Islamic Studies"
+  },
+  {
+   "n": 10,
+   "title": "Nigerian History"
+  },
+  {
+   "n": 11,
+   "title": "Social and Citizenship Studies"
+  },
+  {
+   "n": 12,
+   "title": "Cultural and Creative Arts"
+  },
+  {
+   "n": 13,
+   "title": "Arabic Language (to confirm)"
+  },
+  {
+   "n": 14,
+   "title": "Basic Digital Literacy"
+  },
+  {
+   "n": 15,
+   "title": "Pre-vocational Studies"
+  },
+  {
+   "n": 16,
+   "title": null,
+   "note": "viewer page opens but no document loads (2026-12-31)"
+  },
+  {
+   "n": 17,
+   "title": null,
+   "note": "viewer page opens but no document loads (2026-12-31)"
+  },
+  {
+   "n": 18,
+   "title": null,
+   "note": "viewer page opens but no document loads (2026-12-31)"
+  }
+ ]
+}

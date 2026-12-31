@@ -1,0 +1,461 @@
+{
+ "set": "p4-physical-and-health-education",
+ "source": "https://lmis.nerdcportals.com.ng/viewer/pry_4/7",
+ "official": [
+  {
+   "theme": "Motor skills development",
+   "topic": "Locomotor movements",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "p4-physical-and-health-education-1-02"
+   ],
+   "why": "Taught."
+  },
+  {
+   "theme": "Motor skills development",
+   "topic": "Non-locomotor movements",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "p4-physical-and-health-education-1-03"
+   ],
+   "why": "Taught."
+  },
+  {
+   "theme": "Health and wellness",
+   "topic": "Personal health",
+   "subtopics": [
+    "exercise",
+    "rest",
+    "sleep"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "p6-physical-and-health-education-3-04",
+    "j1-physical-and-health-education-3-04",
+    "p2-physical-and-health-education-3-07"
+   ],
+   "why": "Taught in other classes; ours is about cleanliness."
+  },
+  {
+   "theme": "Athletics",
+   "topic": "Relay races",
+   "subtopics": [
+    "4 x 100",
+    "4 x 400",
+    "baton"
+   ],
+   "status": "partly",
+   "ours": [
+    "p4-physical-and-health-education-2-01",
+    "j1-physical-and-health-education-2-03"
+   ],
+   "why": "We teach the shuttle relay, not the races on the track."
+  },
+  {
+   "theme": "Athletics",
+   "topic": "Middle distance races",
+   "subtopics": [],
+   "status": "elsewhere",
+   "ours": [
+    "j1-physical-and-health-education-2-02"
+   ],
+   "why": "Taught in JSS 1."
+  },
+  {
+   "theme": "Athletics",
+   "topic": "Long distance races",
+   "subtopics": [],
+   "status": "elsewhere",
+   "ours": [
+    "j1-physical-and-health-education-2-02"
+   ],
+   "why": "Taught in JSS 1."
+  },
+  {
+   "theme": "Athletics",
+   "topic": "Long jump",
+   "subtopics": [],
+   "status": "elsewhere",
+   "ours": [
+    "p5-physical-and-health-education-1-10",
+    "p5-physical-and-health-education-2-01"
+   ],
+   "why": "Taught in Primary 5; ours is the standing jump."
+  },
+  {
+   "theme": "Athletics",
+   "topic": "High jump",
+   "subtopics": [],
+   "status": "elsewhere",
+   "ours": [
+    "p5-physical-and-health-education-2-02"
+   ],
+   "why": "Taught in Primary 5."
+  },
+  {
+   "theme": "Racket sports",
+   "topic": "Tennis",
+   "subtopics": [],
+   "status": "elsewhere",
+   "ours": [
+    "j2-physical-and-health-education-2-04",
+    "j2-physical-and-health-education-2-05",
+    "j2-physical-and-health-education-2-06"
+   ],
+   "why": "Taught in JSS 2."
+  },
+  {
+   "theme": "Racket sports",
+   "topic": "Table tennis",
+   "subtopics": [],
+   "status": "elsewhere",
+   "ours": [
+    "j2-physical-and-health-education-2-01",
+    "j2-physical-and-health-education-2-02",
+    "j2-physical-and-health-education-2-03"
+   ],
+   "why": "Taught in JSS 2."
+  },
+  {
+   "theme": "Team sports",
+   "topic": "Soccer",
+   "subtopics": [],
+   "status": "partly",
+   "ours": [
+    "p4-physical-and-health-education-2-06",
+    "p4-physical-and-health-education-2-07",
+    "p5-physical-and-health-education-2-05",
+    "p5-physical-and-health-education-2-06"
+   ],
+   "why": "Passing and control only; no shooting or goalkeeping."
+  },
+  {
+   "theme": "Team sports",
+   "topic": "Basketball",
+   "subtopics": [],
+   "status": "elsewhere",
+   "ours": [
+    "p5-physical-and-health-education-2-08"
+   ],
+   "why": "Taught in Primary 5."
+  },
+  {
+   "theme": "Team sports",
+   "topic": "Volleyball",
+   "subtopics": [],
+   "status": "partly",
+   "ours": [
+    "p4-physical-and-health-education-2-08",
+    "p5-physical-and-health-education-2-09"
+   ],
+   "why": "Three against three with rules and scoring is played here, but by catching and throwing; service, volley and dig come in Primary 5."
+  },
+  {
+   "theme": "Safety and emergency preparedness",
+   "topic": "First aid",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "p4-physical-and-health-education-3-04",
+    "p4-physical-and-health-education-3-05",
+    "p4-physical-and-health-education-3-06"
+   ],
+   "why": "Taught."
+  },
+  {
+   "theme": "Safety and emergency preparedness",
+   "topic": "Safety precautions in games",
+   "subtopics": [],
+   "status": "partly",
+   "ours": [
+    "p4-physical-and-health-education-3-07"
+   ],
+   "why": "Rules are there; protective clothing and equipment are not."
+  },
+  {
+   "theme": "Recreation",
+   "topic": "Recreation and leisure",
+   "subtopics": [],
+   "status": "elsewhere",
+   "ours": [
+    "j1-physical-and-health-education-1-07",
+    "j1-physical-and-health-education-1-08"
+   ],
+   "why": "Taught in JSS 1."
+  },
+  {
+   "theme": "Drug education",
+   "topic": "Drug and alcohol education",
+   "subtopics": [
+    "stimulants",
+    "depressants"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "p5-physical-and-health-education-3-04",
+    "j2-social-studies-3-04"
+   ],
+   "why": "Taught in Primary 5 and JSS 2."
+  }
+ ],
+ "extra": [
+  {
+   "id": "p4-physical-and-health-education-1-01",
+   "topic": "Space, directions and levels",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p4-physical-and-health-education-1-04",
+   "topic": "Wake up the body, calm down the body",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p4-physical-and-health-education-1-05",
+   "topic": "Balance: keeping the body still",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p4-physical-and-health-education-1-06",
+   "topic": "Skipping with a rope",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p4-physical-and-health-education-1-07",
+   "topic": "Steps and claps to a beat",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p4-physical-and-health-education-1-08",
+   "topic": "An obstacle course: over, under, through, round",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p4-physical-and-health-education-1-09",
+   "topic": "What athletics is and how to run well",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p4-physical-and-health-education-1-10",
+   "topic": "The short race: start, run, finish",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p4-physical-and-health-education-2-02",
+   "topic": "The standing long jump",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p4-physical-and-health-education-2-03",
+   "topic": "Throwing far with one hand",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p4-physical-and-health-education-2-04",
+   "topic": "A small class sports day: stations and points",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p4-physical-and-health-education-2-05",
+   "topic": "Throwing to a partner and catching",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p4-physical-and-health-education-2-09",
+   "topic": "The ten-pass game: running free and passing with the hands",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p4-physical-and-health-education-2-10",
+   "topic": "Fair play and helping as a referee",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p4-physical-and-health-education-3-01",
+   "topic": "What personal hygiene is and how germs travel",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p4-physical-and-health-education-3-02",
+   "topic": "Clean hands and a clean toilet",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p4-physical-and-health-education-3-03",
+   "topic": "Staying clean before and after games",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p4-physical-and-health-education-3-08",
+   "topic": "Safe on the way to school",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p4-physical-and-health-education-3-09",
+   "topic": "Safe near water",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p4-physical-and-health-education-3-10",
+   "topic": "Fire at school: the drill",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  }
+ ],
+ "fit": "rebuild the year",
+ "proposal": [
+  {
+   "action": "keep",
+   "topic": "Locomotor movements",
+   "from": [
+    "p4-physical-and-health-education-1-02"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Non-locomotor movements",
+   "from": [
+    "p4-physical-and-health-education-1-03"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Personal health",
+   "from": [
+    "p6-physical-and-health-education-3-04",
+    "j1-physical-and-health-education-3-04",
+    "p2-physical-and-health-education-3-07"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "adapt",
+   "topic": "Relay races",
+   "from": [
+    "p4-physical-and-health-education-2-01",
+    "j1-physical-and-health-education-2-03"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "adapt",
+   "topic": "Middle distance races",
+   "from": [
+    "j1-physical-and-health-education-2-02"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Long distance races",
+   "from": [
+    "j1-physical-and-health-education-2-02"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Long jump",
+   "from": [
+    "p5-physical-and-health-education-1-10",
+    "p5-physical-and-health-education-2-01"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "adapt",
+   "topic": "High jump",
+   "from": [
+    "p5-physical-and-health-education-2-02"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "adapt",
+   "topic": "Tennis",
+   "from": [
+    "j2-physical-and-health-education-2-04",
+    "j2-physical-and-health-education-2-05",
+    "j2-physical-and-health-education-2-06"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "adapt",
+   "topic": "Table tennis",
+   "from": [
+    "j2-physical-and-health-education-2-01",
+    "j2-physical-and-health-education-2-02",
+    "j2-physical-and-health-education-2-03"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "adapt",
+   "topic": "Soccer",
+   "from": [
+    "p4-physical-and-health-education-2-06",
+    "p4-physical-and-health-education-2-07",
+    "p5-physical-and-health-education-2-05",
+    "p5-physical-and-health-education-2-06"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "adapt",
+   "topic": "Basketball",
+   "from": [
+    "p5-physical-and-health-education-2-08"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "adapt",
+   "topic": "Volleyball",
+   "from": [
+    "p4-physical-and-health-education-2-08",
+    "p5-physical-and-health-education-2-09"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "First aid",
+   "from": [
+    "p4-physical-and-health-education-3-04",
+    "p4-physical-and-health-education-3-05",
+    "p4-physical-and-health-education-3-06"
+   ],
+   "lessons": 3
+  },
+  {
+   "action": "adapt",
+   "topic": "Safety precautions in games",
+   "from": [
+    "p4-physical-and-health-education-3-07"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Recreation and leisure",
+   "from": [
+    "j1-physical-and-health-education-1-07",
+    "j1-physical-and-health-education-1-08"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Drug and alcohol education",
+   "from": [
+    "p5-physical-and-health-education-3-04",
+    "j2-social-studies-3-04"
+   ],
+   "lessons": 2
+  }
+ ],
+ "checked": true
+}

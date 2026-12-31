@@ -1,0 +1,295 @@
+{
+ "set": "s1-french",
+ "source": "https://lmis.nerdcportals.com.ng/viewer/sss_1/22",
+ "official": [
+  {
+   "theme": "Nouvelle rencontre",
+   "topic": "Se présenter et présenter quelqu'un",
+   "subtopics": [
+    "alphabet",
+    "numbers 0 to 100",
+    "être, avoir, s'appeler, habiter",
+    "nationality and work"
+   ],
+   "status": "here",
+   "ours": [
+    "s1-french-1-01",
+    "s1-french-1-03"
+   ],
+   "why": "taught; alphabet and numbers only in JSS 1"
+  },
+  {
+   "theme": "Formule de politesse",
+   "topic": "La salutation (suite)",
+   "subtopics": [
+    "formal and familiar greetings",
+    "titles"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "j1-french-1-01",
+    "p4-french-1-02",
+    "p4-french-1-03"
+   ],
+   "why": "taught for beginners in JSS 1 and Primary 4"
+  },
+  {
+   "theme": "Formule de politesse",
+   "topic": "Se comporter poliment",
+   "subtopics": [
+    "accept and refuse",
+    "tu and vous",
+    "polite forms",
+    "taking leave"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "j2-french-2-04",
+    "j2-french-3-06",
+    "j2-french-3-07"
+   ],
+   "why": "in JSS 2"
+  },
+  {
+   "theme": "Météo et temps",
+   "topic": "La date et l'heure",
+   "subtopics": [],
+   "status": "elsewhere",
+   "ours": [
+    "j1-french-2-02",
+    "j1-french-2-03"
+   ],
+   "why": "in JSS 1"
+  },
+  {
+   "theme": "Les goûts et les préférences",
+   "topic": "Goûts et préférences",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "s1-french-1-05",
+    "s1-french-1-06"
+   ],
+   "why": "two lessons"
+  },
+  {
+   "theme": "Se situer dans le temps",
+   "topic": "La narration",
+   "subtopics": [
+    "passé composé",
+    "time words",
+    "simple friendly letter"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s1-french-1-02",
+    "s1-french-1-08",
+    "s1-french-2-10",
+    "j3-french-2-08",
+    "j3-french-2-09",
+    "j3-french-2-10",
+    "j3-french-3-01"
+   ],
+   "why": "Telling in the past is built up in four JSS 3 lessons and used here.",
+   "corrected": true
+  },
+  {
+   "theme": "Se situer dans l'espace",
+   "topic": "Se déplacer",
+   "subtopics": [
+    "questions",
+    "prepositions",
+    "verbs of movement",
+    "transport"
+   ],
+   "status": "here",
+   "ours": [
+    "s1-french-1-09",
+    "s1-french-1-10"
+   ],
+   "why": "two lessons on the way and directions"
+  }
+ ],
+ "extra": [
+  {
+   "id": "s1-french-1-04",
+   "topic": "Reconnaître quelqu'un à ses vêtements: Identifying people by clothes and colours; à, en, celui and celle",
+   "new_class": "none"
+  },
+  {
+   "id": "s1-french-1-07",
+   "topic": "Que fais-tu en ce moment ?: Daily actions: just done, being done, about to be done",
+   "new_class": "none"
+  },
+  {
+   "id": "s1-french-2-01",
+   "topic": "Le futur simple: The simple future 1: regular verbs, spelling changes and time words",
+   "new_class": "none"
+  },
+  {
+   "id": "s1-french-2-02",
+   "topic": "Quand je serai grand: The simple future 2: irregular stems and quand + future",
+   "new_class": "none"
+  },
+  {
+   "id": "s1-french-2-03",
+   "topic": "Mes projets et mes intentions: Explaining plans: avoir l'intention de, compter, espérer, penser",
+   "new_class": "none"
+  },
+  {
+   "id": "s1-french-2-04",
+   "topic": "Si tout va bien: Conditions: si + present tense, then future, present or command",
+   "new_class": "none"
+  },
+  {
+   "id": "s1-french-2-05",
+   "topic": "Mon projet d'avenir: Studies and occupation: reading a text about a plan and writing one's own",
+   "new_class": "none"
+  },
+  {
+   "id": "s1-french-2-06",
+   "topic": "Donner des conseils: Giving advice: tu devrais, tu pourrais, à ta place, il vaut mieux",
+   "new_class": "none"
+  },
+  {
+   "id": "s1-french-2-07",
+   "topic": "L'impératif et les pronoms: Commands with pronouns: donne-le-moi, vas-y, ne lui parle pas",
+   "new_class": "none"
+  },
+  {
+   "id": "s1-french-2-08",
+   "topic": "Attention, danger !: Warnings: spoken warnings, signs and défense de, sinon, risquer de",
+   "new_class": "none"
+  },
+  {
+   "id": "s1-french-2-09",
+   "topic": "Le courrier des conseils: The advice page: reading a letter about a problem and answering with advice and a warning",
+   "new_class": "none"
+  },
+  {
+   "id": "s1-french-3-01",
+   "topic": "Exprimer sa satisfaction: Showing that one is satisfied: être satisfait de, ça me fait plaisir, être content de + infinitive",
+   "new_class": "none"
+  },
+  {
+   "id": "s1-french-3-02",
+   "topic": "Exprimer ses regrets: Regretting: malheureusement, regretter de, j'aurais dû, and saying sorry",
+   "new_class": "none"
+  },
+  {
+   "id": "s1-french-3-03",
+   "topic": "Les sentiments positifs: Joy, hope, pride, surprise and affection: nouns, adjectives, and rendre + adjective",
+   "new_class": "SS 2, tastes and emotions"
+  },
+  {
+   "id": "s1-french-3-04",
+   "topic": "Les sentiments négatifs: Sadness, anger, disappointment, worry and jealousy: naming them and dealing with them",
+   "new_class": "SS 2, tastes and emotions"
+  },
+  {
+   "id": "s1-french-3-05",
+   "topic": "Dire pourquoi: Giving the reason of feelings: parce que, car, comme, puisque, grâce à, à cause de",
+   "new_class": "none"
+  },
+  {
+   "id": "s1-french-3-06",
+   "topic": "Ce qu'il faut faire et ne pas faire: Obligation, permission and prohibition: il faut, devoir, avoir le droit de, il est interdit de",
+   "new_class": "none"
+  },
+  {
+   "id": "s1-french-3-07",
+   "topic": "Il faut que tu viennes: A first look at the subjunctive after il faut que",
+   "new_class": "none"
+  },
+  {
+   "id": "s1-french-3-08",
+   "topic": "Réagir à une opinion: Reacting to an opinion: agreeing, doubting, disagreeing and asking for proof",
+   "new_class": "none"
+  },
+  {
+   "id": "s1-french-3-09",
+   "topic": "Débattre et écrire son opinion: A debate and a text of opinion with introduction, arguments and conclusion",
+   "new_class": "none"
+  },
+  {
+   "id": "s1-french-3-10",
+   "topic": "Bilan de l'année: Looking back on the year: a revision course with own questions",
+   "new_class": "none"
+  }
+ ],
+ "fit": "add lessons",
+ "proposal": [
+  {
+   "action": "keep",
+   "topic": "Se présenter et présenter quelqu'un",
+   "from": [
+    "s1-french-1-01",
+    "s1-french-1-03"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "adapt",
+   "topic": "La salutation (suite)",
+   "from": [
+    "j1-french-1-01",
+    "p4-french-1-02",
+    "p4-french-1-03"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Se comporter poliment",
+   "from": [
+    "j2-french-2-04",
+    "j2-french-3-06",
+    "j2-french-3-07"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "adapt",
+   "topic": "La date et l'heure",
+   "from": [
+    "j1-french-2-02",
+    "j1-french-2-03"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Goûts et préférences",
+   "from": [
+    "s1-french-1-05",
+    "s1-french-1-06"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "adapt",
+   "topic": "La narration",
+   "from": [
+    "s1-french-1-02",
+    "s1-french-1-08",
+    "s1-french-2-10",
+    "j3-french-2-08",
+    "j3-french-2-09",
+    "j3-french-2-10",
+    "j3-french-3-01"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Se déplacer",
+   "from": [
+    "s1-french-1-09",
+    "s1-french-1-10"
+   ],
+   "lessons": 2
+  }
+ ],
+ "note": "The new list is easier than our year; most of our notes go beyond it and can stay as further practice. lessons 0 = joined with the neighbouring topic, or its note is already counted. Checker: fit set to add lessons, since only a little more than half of the topics are not here (rebuild is used above 60 percent).",
+ "checked": true
+}

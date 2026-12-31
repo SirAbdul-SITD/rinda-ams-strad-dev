@@ -1,0 +1,450 @@
+{
+ "set": "j1-hausa",
+ "source": "https://lmis.nerdcportals.com.ng/viewer/jss_1/3",
+ "official": [
+  {
+   "theme": "Adabi",
+   "topic": "Waƙar Baka",
+   "subtopics": [],
+   "status": "elsewhere",
+   "ours": [
+    "j2-hausa-2-09"
+   ],
+   "why": "Taught in our JSS 2 set."
+  },
+  {
+   "theme": "Adabi",
+   "topic": "Rubutacciyar Waƙa",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "j1-hausa-2-06",
+    "j1-hausa-2-07"
+   ],
+   "why": "Two lessons."
+  },
+  {
+   "theme": "Adabi",
+   "topic": "Wasan Kwaikwayo",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "j1-hausa-1-08",
+    "j1-hausa-1-09"
+   ],
+   "why": "Two lessons."
+  },
+  {
+   "theme": "Al'ada",
+   "topic": "Bukukuwa",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "j1-hausa-3-07",
+    "j1-hausa-3-08"
+   ],
+   "why": "Festivals, naming and wedding."
+  },
+  {
+   "theme": "Al'ada",
+   "topic": "Sunayen Dangi",
+   "subtopics": [],
+   "status": "partly",
+   "ours": [
+    "p4-hausa-1-03",
+    "j3-hausa-2-02"
+   ],
+   "why": "Some family names appear in primary school and in translation; there is no lesson on them for JSS."
+  },
+  {
+   "theme": "Al'ada",
+   "topic": "Ayyukan Mutanen Gida",
+   "subtopics": [],
+   "status": "partly",
+   "ours": [
+    "p1-hausa-3-05",
+    "p3-hausa-1-07"
+   ],
+   "why": "Primary 1 and 3 teach small jobs of a child and action words; the work of each member of the household is not taught."
+  },
+  {
+   "theme": "Harshe",
+   "topic": "Jinsi",
+   "subtopics": [],
+   "status": "elsewhere",
+   "ours": [
+    "j2-hausa-1-05",
+    "p5-hausa-1-04"
+   ],
+   "why": "Gender is taught in our JSS 2 set."
+  },
+  {
+   "theme": "Harshe",
+   "topic": "Adadi",
+   "subtopics": [],
+   "status": "elsewhere",
+   "ours": [
+    "j2-hausa-2-02",
+    "j2-hausa-1-05"
+   ],
+   "why": "Plural forms are taught in our JSS 2 set."
+  },
+  {
+   "theme": "Harshe",
+   "topic": "Insha'i",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "j1-hausa-1-10",
+    "j1-hausa-3-10"
+   ],
+   "why": "Two lessons."
+  },
+  {
+   "theme": "Harshe",
+   "topic": "Kalmomin Aikatau",
+   "subtopics": [],
+   "status": "elsewhere",
+   "ours": [
+    "j2-hausa-1-07"
+   ],
+   "why": "Verbs are taught in our JSS 2 set."
+  },
+  {
+   "theme": "Harshe",
+   "topic": "Zagin Aikatau",
+   "subtopics": [],
+   "status": "partly",
+   "ours": [
+    "j1-hausa-1-05"
+   ],
+   "why": "The small words before the verb are in a table; the name and the rule are missing."
+  },
+  {
+   "theme": "Harshe",
+   "topic": "Lokutan Hausa",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "j1-hausa-1-05"
+   ],
+   "why": "Past, present and future are taught."
+  },
+  {
+   "theme": "Harshe",
+   "topic": "Shifta",
+   "subtopics": [],
+   "status": "partly",
+   "ours": [
+    "p4-hausa-1-08",
+    "j3-hausa-1-05"
+   ],
+   "why": "Dictation is only one step in other lessons."
+  },
+  {
+   "theme": "Harshe",
+   "topic": "Fihirisa",
+   "subtopics": [],
+   "status": "missing",
+   "ours": [],
+   "why": "No Hausa note teaches an index or a list of contents."
+  },
+  {
+   "theme": "Harshe",
+   "topic": "Alamomin Rubutu",
+   "subtopics": [],
+   "status": "elsewhere",
+   "ours": [
+    "j3-hausa-1-04"
+   ],
+   "why": "Taught in JSS 3."
+  },
+  {
+   "theme": "Harshe",
+   "topic": "Ƙa'idojin Rubutu",
+   "subtopics": [],
+   "status": "elsewhere",
+   "ours": [
+    "j3-hausa-1-05"
+   ],
+   "why": "Taught in JSS 3."
+  },
+  {
+   "theme": "Harshe",
+   "topic": "Rubuta Labari",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "j1-hausa-2-01",
+    "j1-hausa-2-09",
+    "j1-hausa-3-02"
+   ],
+   "why": "Three lessons."
+  },
+  {
+   "theme": "Harshe",
+   "topic": "Sauraron Labarai",
+   "subtopics": [],
+   "status": "missing",
+   "ours": [],
+   "why": "Radio news is only mentioned in stories; no lesson trains listening to news."
+  },
+  {
+   "theme": "Harshe",
+   "topic": "Wasiƙa",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "j1-hausa-2-04",
+    "j1-hausa-2-05"
+   ],
+   "why": "Two lessons."
+  }
+ ],
+ "extra": [
+  {
+   "id": "j1-hausa-1-01",
+   "topic": "Furuci: Wasulan Hausa: Speech sounds: the vowels of Hausa",
+   "new_class": "none"
+  },
+  {
+   "id": "j1-hausa-1-02",
+   "topic": "Furuci: Baƙaƙen Hausa: Speech sounds: the consonants of Hausa",
+   "new_class": "none"
+  },
+  {
+   "id": "j1-hausa-1-03",
+   "topic": "Gaɓoɓin Furuci: The organs of speech and where sounds are made",
+   "new_class": "none"
+  },
+  {
+   "id": "j1-hausa-1-04",
+   "topic": "Tsarin Sassauƙar Jimla: Sassan Jimla: The simple sentence and its parts",
+   "new_class": "none"
+  },
+  {
+   "id": "j1-hausa-1-06",
+   "topic": "Auna Fahimta: Kasuwar Garinmu: Reading comprehension: the market of our town",
+   "new_class": "none"
+  },
+  {
+   "id": "j1-hausa-1-07",
+   "topic": "Dabarun Tafiyar da Rayuwa: Gaisuwa da Ladabi: Life skills: greetings and good manners",
+   "new_class": "JSS 2 (greetings)"
+  },
+  {
+   "id": "j1-hausa-2-02",
+   "topic": "Tsattsaurar Jimla: Kalmomin Haɗi: The complex sentence: joining words",
+   "new_class": "none"
+  },
+  {
+   "id": "j1-hausa-2-03",
+   "topic": "Tsattsaurar Jimla: Wanda, Wadda, Waɗanda: The complex sentence with who and which",
+   "new_class": "none"
+  },
+  {
+   "id": "j1-hausa-2-08",
+   "topic": "Karin Magana: Hausa proverbs: meaning and use",
+   "new_class": "none"
+  },
+  {
+   "id": "j1-hausa-2-10",
+   "topic": "Illar Shan Miyagun Ƙwayoyi: The harm of taking dangerous drugs",
+   "new_class": "none"
+  },
+  {
+   "id": "j1-hausa-3-01",
+   "topic": "Dabarun Tafiyar da Rayuwa: Tattalin Kuɗi da Lokaci: Life skills: managing money and time, making decisions",
+   "new_class": "none"
+  },
+  {
+   "id": "j1-hausa-3-03",
+   "topic": "Auna Fahimta: Ruwa Mai Tsabta: Reading comprehension: clean water",
+   "new_class": "none"
+  },
+  {
+   "id": "j1-hausa-3-04",
+   "topic": "Tufafin Hausawa: Tufafin Maza: Hausa dress: clothes of men",
+   "new_class": "none"
+  },
+  {
+   "id": "j1-hausa-3-05",
+   "topic": "Tufafin Mata da Kwalliya: Clothes of Hausa women and adornment",
+   "new_class": "none"
+  },
+  {
+   "id": "j1-hausa-3-06",
+   "topic": "Zane a Al'adun Hausawa: Traditional patterns and design",
+   "new_class": "none"
+  },
+  {
+   "id": "j1-hausa-3-09",
+   "topic": "Sauye-Sauyen da Suka Shafi Al'adu: Changes in our culture",
+   "new_class": "none"
+  }
+ ],
+ "fit": "rebuild the year",
+ "proposal": [
+  {
+   "action": "adapt",
+   "topic": "Waƙar Baka",
+   "from": [
+    "j2-hausa-2-09"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Rubutacciyar Waƙa",
+   "from": [
+    "j1-hausa-2-06",
+    "j1-hausa-2-07"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Wasan Kwaikwayo",
+   "from": [
+    "j1-hausa-1-08",
+    "j1-hausa-1-09"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Bukukuwa",
+   "from": [
+    "j1-hausa-3-07",
+    "j1-hausa-3-08"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "write",
+   "topic": "Sunayen Dangi",
+   "from": [
+    "p4-hausa-1-03",
+    "j3-hausa-2-02"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Ayyukan Mutanen Gida",
+   "from": [
+    "p1-hausa-3-05",
+    "p3-hausa-1-07"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Jinsi",
+   "from": [
+    "j2-hausa-1-05",
+    "p5-hausa-1-04"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Adadi",
+   "from": [
+    "j2-hausa-2-02",
+    "j2-hausa-1-05"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Insha'i",
+   "from": [
+    "j1-hausa-1-10",
+    "j1-hausa-3-10"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "adapt",
+   "topic": "Kalmomin Aikatau",
+   "from": [
+    "j2-hausa-1-07"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Zagin Aikatau",
+   "from": [
+    "j1-hausa-1-05"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Lokutan Hausa",
+   "from": [
+    "j1-hausa-1-05"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "write",
+   "topic": "Shifta",
+   "from": [
+    "p4-hausa-1-08",
+    "j3-hausa-1-05"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "write",
+   "topic": "Fihirisa",
+   "from": [],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Alamomin Rubutu",
+   "from": [
+    "j3-hausa-1-04"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Ƙa'idojin Rubutu",
+   "from": [
+    "j3-hausa-1-05"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Rubuta Labari",
+   "from": [
+    "j1-hausa-2-01",
+    "j1-hausa-2-09",
+    "j1-hausa-3-02"
+   ],
+   "lessons": 3
+  },
+  {
+   "action": "write",
+   "topic": "Sauraron Labarai",
+   "from": [],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Wasiƙa",
+   "from": [
+    "j1-hausa-2-04",
+    "j1-hausa-2-05"
+   ],
+   "lessons": 2
+  }
+ ],
+ "checked": true
+}

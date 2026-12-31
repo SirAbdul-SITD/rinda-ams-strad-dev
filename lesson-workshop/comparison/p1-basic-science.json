@@ -1,0 +1,353 @@
+{
+ "set": "p1-basic-science",
+ "source": "https://lmis.nerdcportals.com.ng/viewer/pry_1/6",
+ "official": [
+  {
+   "theme": "Our Environment",
+   "topic": "Exploring our environment",
+   "subtopics": [
+    "class",
+    "school",
+    "home"
+   ],
+   "status": "here",
+   "ours": [
+    "p1-basic-science-1-01",
+    "p1-basic-science-1-02",
+    "p1-basic-science-1-03"
+   ],
+   "why": "Fully taught."
+  },
+  {
+   "theme": "Our Environment",
+   "topic": "Other parts of the surrounding: roads",
+   "subtopics": [
+    "kinds of road",
+    "crossing",
+    "zebra",
+    "traffic light"
+   ],
+   "status": "partly",
+   "ours": [
+    "p1-basic-science-3-10"
+   ],
+   "why": "Only crossing with an adult as part of a safety lesson."
+  },
+  {
+   "theme": "Our Environment",
+   "topic": "Air, soil and water",
+   "subtopics": [
+    "what they are",
+    "uses"
+   ],
+   "status": "here",
+   "ours": [
+    "p1-basic-science-1-06",
+    "p1-basic-science-2-01",
+    "p1-basic-science-2-02",
+    "p1-basic-science-2-03",
+    "p1-basic-science-2-04",
+    "p1-basic-science-1-08",
+    "p1-basic-science-2-05"
+   ],
+   "why": "Fully taught, longer than the new list asks."
+  },
+  {
+   "theme": "Our Environment",
+   "topic": "Colour identification",
+   "subtopics": [
+    "names",
+    "colours of traffic light and road marks"
+   ],
+   "status": "here",
+   "ours": [
+    "p1-basic-science-1-09",
+    "p1-basic-science-1-10"
+   ],
+   "why": "Colours are fully taught; the road colours can be added."
+  },
+  {
+   "theme": "Our Environment",
+   "topic": "Shapes",
+   "subtopics": [
+    "names",
+    "making shapes"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "p1-maths-3-08",
+    "p1-maths-3-09",
+    "p1-cultural-and-creative-arts-1-03"
+   ],
+   "why": "Taught in our Mathematics and Arts of the same class."
+  },
+  {
+   "theme": "Living and Non-living Matter",
+   "topic": "Living things",
+   "subtopics": [
+    "people, animals, plants",
+    "what they do"
+   ],
+   "status": "here",
+   "ours": [
+    "p1-basic-science-2-07",
+    "p1-basic-science-2-08",
+    "p1-basic-science-2-09",
+    "p1-basic-science-3-01"
+   ],
+   "why": "Fully taught."
+  },
+  {
+   "theme": "Living and Non-living Matter",
+   "topic": "Non-living things",
+   "subtopics": [
+    "what they are",
+    "sorting"
+   ],
+   "status": "here",
+   "ours": [
+    "p1-basic-science-3-03",
+    "p1-basic-science-3-04"
+   ],
+   "why": "Fully taught."
+  },
+  {
+   "theme": "Energy",
+   "topic": "Energy",
+   "subtopics": [
+    "meaning",
+    "sources",
+    "uses"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "p1-basic-technology-3-01",
+    "p1-basic-technology-3-02"
+   ],
+   "why": "Taught in our old Basic Technology of Primary 1, a subject that no longer stands alone."
+  },
+  {
+   "theme": "Science, Technology and Development",
+   "topic": "Technology",
+   "subtopics": [
+    "meaning",
+    "products",
+    "uses",
+    "care"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "p1-basic-technology-1-01",
+    "p1-basic-technology-1-02",
+    "p1-basic-technology-1-03"
+   ],
+   "why": "Taught in our old Basic Technology of Primary 1."
+  },
+  {
+   "theme": "Science, Technology and Development",
+   "topic": "Measuring things",
+   "subtopics": [
+    "length",
+    "weight",
+    "time",
+    "clocks"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "p1-maths-2-10",
+    "p1-maths-3-05",
+    "p1-maths-3-06",
+    "p1-maths-3-07"
+   ],
+   "why": "Taught in our Mathematics of Primary 1."
+  },
+  {
+   "theme": "Science, Technology and Development",
+   "topic": "Simple machines",
+   "subtopics": [
+    "meaning",
+    "kinds",
+    "uses"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "p1-basic-technology-2-04",
+    "p1-basic-technology-2-09",
+    "p1-basic-technology-2-10"
+   ],
+   "why": "Taught in our old Basic Technology of Primary 1, most of the second term."
+  }
+ ],
+ "extra": [
+  {
+   "id": "p1-basic-science-1-04",
+   "topic": "Natural things and things made by people",
+   "new_class": "none found in the new lists of Primary 1 and Primary 2"
+  },
+  {
+   "id": "p1-basic-science-1-05",
+   "topic": "Keeping our environment clean",
+   "new_class": "none found in the new lists of Primary 1 and Primary 2"
+  },
+  {
+   "id": "p1-basic-science-1-07",
+   "topic": "Three kinds of soil: sand, clay and loam",
+   "new_class": "Primary 2 (Soil)"
+  },
+  {
+   "id": "p1-basic-science-2-06",
+   "topic": "Things that float and things that sink",
+   "new_class": "Primary 2 (Floating and sinking)"
+  },
+  {
+   "id": "p1-basic-science-2-10",
+   "topic": "Parts of a plant",
+   "new_class": "Primary 2 (Plants)"
+  },
+  {
+   "id": "p1-basic-science-3-02",
+   "topic": "How animals move and where they live",
+   "new_class": "Primary 2 (Animals)"
+  },
+  {
+   "id": "p1-basic-science-3-05",
+   "topic": "Parts of my body",
+   "new_class": "none found in the new lists of Primary 1 and Primary 2"
+  },
+  {
+   "id": "p1-basic-science-3-06",
+   "topic": "Seeing and hearing: my eyes and ears",
+   "new_class": "Primary 2 (The senses I)"
+  },
+  {
+   "id": "p1-basic-science-3-07",
+   "topic": "Smelling, tasting and feeling: my nose, tongue and skin",
+   "new_class": "Primary 2 (The senses I and II)"
+  },
+  {
+   "id": "p1-basic-science-3-08",
+   "topic": "Keeping my body clean",
+   "new_class": "Primary 1 Physical and Health Education (Health and hygiene)"
+  },
+  {
+   "id": "p1-basic-science-3-09",
+   "topic": "The food we eat and why we need it",
+   "new_class": "none found in the new lists of Primary 1 and Primary 2"
+  }
+ ],
+ "fit": "rebuild the year",
+ "proposal": [
+  {
+   "action": "keep",
+   "topic": "Exploring our environment",
+   "from": [
+    "p1-basic-science-1-01",
+    "p1-basic-science-1-02",
+    "p1-basic-science-1-03"
+   ],
+   "lessons": 3
+  },
+  {
+   "action": "write",
+   "topic": "Other parts of the surrounding: roads",
+   "from": [
+    "p2-basic-science-1-10",
+    "p3-social-studies-3-08"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Air, soil and water",
+   "from": [
+    "p1-basic-science-1-06",
+    "p1-basic-science-2-01",
+    "p1-basic-science-2-02",
+    "p1-basic-science-2-03",
+    "p1-basic-science-2-04",
+    "p1-basic-science-1-08",
+    "p1-basic-science-2-05"
+   ],
+   "lessons": 7
+  },
+  {
+   "action": "keep",
+   "topic": "Colour identification",
+   "from": [
+    "p1-basic-science-1-09",
+    "p1-basic-science-1-10"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "adapt",
+   "topic": "Shapes",
+   "from": [
+    "p1-maths-3-09",
+    "p1-cultural-and-creative-arts-1-03"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Living things",
+   "from": [
+    "p1-basic-science-2-07",
+    "p1-basic-science-2-08",
+    "p1-basic-science-2-09",
+    "p1-basic-science-3-01"
+   ],
+   "lessons": 4
+  },
+  {
+   "action": "keep",
+   "topic": "Non-living things",
+   "from": [
+    "p1-basic-science-3-03",
+    "p1-basic-science-3-04"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "adapt",
+   "topic": "Energy",
+   "from": [
+    "p1-basic-technology-3-01",
+    "p1-basic-technology-3-02"
+   ],
+   "lessons": 3
+  },
+  {
+   "action": "adapt",
+   "topic": "Technology",
+   "from": [
+    "p1-basic-technology-1-01",
+    "p1-basic-technology-1-02",
+    "p1-basic-technology-1-03"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "adapt",
+   "topic": "Measuring things",
+   "from": [
+    "p1-maths-2-10",
+    "p1-maths-3-06",
+    "p1-maths-3-07"
+   ],
+   "lessons": 3
+  },
+  {
+   "action": "adapt",
+   "topic": "Simple machines",
+   "from": [
+    "p1-basic-technology-2-04",
+    "p1-basic-technology-2-05",
+    "p1-basic-technology-2-06",
+    "p1-basic-technology-2-09"
+   ],
+   "lessons": 4
+  }
+ ],
+ "checked": true
+}

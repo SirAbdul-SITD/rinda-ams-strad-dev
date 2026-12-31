@@ -1,0 +1,551 @@
+{
+ "set": "j2-business-studies",
+ "source": "https://lmis.nerdcportals.com.ng/viewer/jss_2/16",
+ "official": [
+  {
+   "theme": "Fundamentals of Business",
+   "topic": "Needs and Wants",
+   "subtopics": [],
+   "status": "elsewhere",
+   "ours": [
+    "j2-civic-education-1-04",
+    "j1-social-studies-1-10"
+   ],
+   "why": "Taught in other subjects."
+  },
+  {
+   "theme": "Fundamentals of Business",
+   "topic": "Consumer Rights and Responsibilities",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "j2-business-studies-2-07",
+    "j2-business-studies-2-08"
+   ],
+   "why": "Two lessons."
+  },
+  {
+   "theme": "Fundamentals of Business",
+   "topic": "Shopping Tips",
+   "subtopics": [],
+   "status": "partly",
+   "ours": [
+    "j2-business-studies-2-09"
+   ],
+   "why": "Planning and comparing are taught; buying on impulse and after-sales service are missing. One step to add."
+  },
+  {
+   "theme": "Fundamentals of Business",
+   "topic": "Trade",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "j2-business-studies-1-07",
+    "j2-business-studies-1-08"
+   ],
+   "why": "Two lessons."
+  },
+  {
+   "theme": "Fundamentals of Business",
+   "topic": "Market",
+   "subtopics": [
+    "capital market",
+    "money market",
+    "commodity market"
+   ],
+   "status": "partly",
+   "ours": [
+    "j2-business-studies-1-09",
+    "p5-social-and-citizenship-studies-3-06",
+    "s3-economics-2-06"
+   ],
+   "why": "Markets by place, time and goods are taught; money and capital markets are only named."
+  },
+  {
+   "theme": "Fundamentals of Business",
+   "topic": "Consumer, Market and Society",
+   "subtopics": [],
+   "status": "elsewhere",
+   "ours": [
+    "j1-business-studies-2-05"
+   ],
+   "why": "Taught in our JSS 1 set."
+  },
+  {
+   "theme": "Fundamentals of Business",
+   "topic": "Distribution",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "j2-business-studies-1-10"
+   ],
+   "why": "Taught fully."
+  },
+  {
+   "theme": "Fundamentals of Business",
+   "topic": "Financial Institutions",
+   "subtopics": [],
+   "status": "partly",
+   "ours": [
+    "j2-business-studies-2-01",
+    "s1-economics-3-09"
+   ],
+   "why": "Only kinds of banks are named; the full lesson is in SS 1."
+  },
+  {
+   "theme": "Fundamentals of Business",
+   "topic": "Banking Services",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "j2-business-studies-2-01",
+    "j2-business-studies-2-02"
+   ],
+   "why": "Two lessons."
+  },
+  {
+   "theme": "Fundamentals of Business",
+   "topic": "Deposit Insurance",
+   "subtopics": [],
+   "status": "elsewhere",
+   "ours": [
+    "s3-economics-2-07",
+    "s1-citizenship-and-heritage-studies-3-06"
+   ],
+   "why": "The deposit insurer and the limits of its cover are taught in senior classes."
+  },
+  {
+   "theme": "Business Ethics",
+   "topic": "Corporate Social Responsibility",
+   "subtopics": [],
+   "status": "partly",
+   "ours": [
+    "s3-commerce-2-02"
+   ],
+   "why": "Touched in one step of a senior lesson."
+  },
+  {
+   "theme": "Marketing",
+   "topic": "Green Marketing",
+   "subtopics": [],
+   "status": "elsewhere",
+   "ours": [
+    "s2-marketing-3-08"
+   ],
+   "why": "Taught in SS 2."
+  },
+  {
+   "theme": "Marketing",
+   "topic": "Promotional Mix",
+   "subtopics": [],
+   "status": "elsewhere",
+   "ours": [
+    "s2-marketing-2-01",
+    "j3-business-studies-1-02"
+   ],
+   "why": "Taught in SS 2; advertising in JSS 3."
+  },
+  {
+   "theme": "Marketing",
+   "topic": "Electronic Commerce",
+   "subtopics": [],
+   "status": "elsewhere",
+   "ours": [
+    "j3-business-studies-1-10"
+   ],
+   "why": "Taught in JSS 3."
+  },
+  {
+   "theme": "Office Practice",
+   "topic": "Office Correspondence",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "j2-business-studies-1-03",
+    "j2-business-studies-1-04",
+    "j2-business-studies-3-10"
+   ],
+   "why": "Three lessons."
+  },
+  {
+   "theme": "Office Practice",
+   "topic": "Office Documents",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "j2-business-studies-1-05"
+   ],
+   "why": "All papers from enquiry to receipt."
+  },
+  {
+   "theme": "Office Practice",
+   "topic": "Gathering and Analysing Data",
+   "subtopics": [],
+   "status": "partly",
+   "ours": [
+    "s1-data-processing-1-05",
+    "j2-business-studies-2-06",
+    "s1-marketing-2-07"
+   ],
+   "why": "A small survey in our set and data sources in SS 1."
+  },
+  {
+   "theme": "Office Practice",
+   "topic": "Sharing, Storing and Disposing of Information",
+   "subtopics": [],
+   "status": "partly",
+   "ours": [
+    "j2-business-studies-1-06"
+   ],
+   "why": "Storing is taught through filing; sharing and safe disposal are missing."
+  },
+  {
+   "theme": "Book-keeping",
+   "topic": "Ledger Entries",
+   "subtopics": [],
+   "status": "partly",
+   "ours": [
+    "j2-business-studies-3-01",
+    "j2-business-studies-3-02"
+   ],
+   "why": "Posting, balancing and errors are taught; bank reconciliation and adjustments are missing."
+  },
+  {
+   "theme": "Book-keeping",
+   "topic": "Petty Cash Book",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "j2-business-studies-3-04"
+   ],
+   "why": "Taught fully."
+  },
+  {
+   "theme": "Book-keeping",
+   "topic": "Cash Book",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "j2-business-studies-3-03"
+   ],
+   "why": "Taught fully."
+  },
+  {
+   "theme": "Taxation",
+   "topic": "Principles of Taxation",
+   "subtopics": [],
+   "status": "elsewhere",
+   "ours": [
+    "s2-economics-3-05"
+   ],
+   "why": "Taught in SS 2."
+  },
+  {
+   "theme": "Taxation",
+   "topic": "Tax Evasion and Avoidance",
+   "subtopics": [],
+   "status": "elsewhere",
+   "ours": [
+    "s2-economics-3-05",
+    "j3-business-studies-3-07"
+   ],
+   "why": "Taught in SS 2 and JSS 3."
+  },
+  {
+   "theme": "Entrepreneurship",
+   "topic": "Business Plan",
+   "subtopics": [],
+   "status": "elsewhere",
+   "ours": [
+    "j3-business-studies-3-03"
+   ],
+   "why": "Taught in JSS 3."
+  }
+ ],
+ "extra": [
+  {
+   "id": "j2-business-studies-1-01",
+   "topic": "Effective Office Practice: The reception office and the receptionist",
+   "new_class": "none"
+  },
+  {
+   "id": "j2-business-studies-1-02",
+   "topic": "Effective Office Practice: Receiving visitors, appointments and telephone calls",
+   "new_class": "none"
+  },
+  {
+   "id": "j2-business-studies-2-03",
+   "topic": "Commerce: The Heart of Business: Insurance: meaning, terms and principles",
+   "new_class": "JSS 1 (insurance)"
+  },
+  {
+   "id": "j2-business-studies-2-04",
+   "topic": "Commerce: The Heart of Business: Types of insurance, premiums and claims",
+   "new_class": "JSS 1 (insurance)"
+  },
+  {
+   "id": "j2-business-studies-2-05",
+   "topic": "Commerce: The Heart of Business: Personal qualities of an entrepreneur",
+   "new_class": "JSS 1 (entrepreneurship)"
+  },
+  {
+   "id": "j2-business-studies-2-06",
+   "topic": "Commerce: The Heart of Business: Business opportunities: finding, testing and planning",
+   "new_class": "JSS 1 (business ideas)"
+  },
+  {
+   "id": "j2-business-studies-2-10",
+   "topic": "Book-keeping and Business Success: Book-keeping ethics",
+   "new_class": "JSS 1 (ethics in business)"
+  },
+  {
+   "id": "j2-business-studies-3-05",
+   "topic": "Keyboarding as a Communication Tool: Developing technique: rhythm, reaches and the numeric keypad",
+   "new_class": "none"
+  },
+  {
+   "id": "j2-business-studies-3-06",
+   "topic": "Keyboarding as a Communication Tool: Speed development and accuracy",
+   "new_class": "none"
+  },
+  {
+   "id": "j2-business-studies-3-07",
+   "topic": "Keyboarding as a Communication Tool: Printers' correction signs",
+   "new_class": "none"
+  },
+  {
+   "id": "j2-business-studies-3-08",
+   "topic": "Keyboarding as a Communication Tool: Paragraphing: blocked, indented and hanging",
+   "new_class": "none"
+  },
+  {
+   "id": "j2-business-studies-3-09",
+   "topic": "Keyboarding as a Communication Tool: Page setup",
+   "new_class": "none"
+  }
+ ],
+ "fit": "rebuild the year",
+ "proposal": [
+  {
+   "action": "adapt",
+   "topic": "Needs and Wants",
+   "from": [
+    "j2-civic-education-1-04",
+    "j1-social-studies-1-10"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Consumer Rights and Responsibilities",
+   "from": [
+    "j2-business-studies-2-07",
+    "j2-business-studies-2-08"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Shopping Tips",
+   "from": [
+    "j2-business-studies-2-09"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Shopping Tips: impulse buying and after-sales service, one step to add to an existing lesson",
+   "from": [
+    "j2-business-studies-2-09"
+   ],
+   "lessons": 0
+  },
+  {
+   "action": "keep",
+   "topic": "Trade",
+   "from": [
+    "j2-business-studies-1-07",
+    "j2-business-studies-1-08"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "adapt",
+   "topic": "Market",
+   "from": [
+    "j2-business-studies-1-09",
+    "p5-social-and-citizenship-studies-3-06",
+    "s3-economics-2-06"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Consumer, Market and Society",
+   "from": [
+    "j1-business-studies-2-05"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Distribution",
+   "from": [
+    "j2-business-studies-1-10"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Financial Institutions",
+   "from": [
+    "j2-business-studies-2-01",
+    "s1-economics-3-09"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Banking Services",
+   "from": [
+    "j2-business-studies-2-01",
+    "j2-business-studies-2-02"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "adapt",
+   "topic": "Deposit Insurance",
+   "from": [
+    "s3-economics-2-07",
+    "s1-citizenship-and-heritage-studies-3-06"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "write",
+   "topic": "Corporate Social Responsibility",
+   "from": [
+    "s3-commerce-2-02"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Green Marketing",
+   "from": [
+    "s2-marketing-3-08"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Promotional Mix",
+   "from": [
+    "s2-marketing-2-01",
+    "j3-business-studies-1-02"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Electronic Commerce",
+   "from": [
+    "j3-business-studies-1-10"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Office Correspondence",
+   "from": [
+    "j2-business-studies-1-03",
+    "j2-business-studies-1-04",
+    "j2-business-studies-3-10"
+   ],
+   "lessons": 3
+  },
+  {
+   "action": "keep",
+   "topic": "Office Documents",
+   "from": [
+    "j2-business-studies-1-05"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Gathering and Analysing Data",
+   "from": [
+    "s1-data-processing-1-05",
+    "j2-business-studies-2-06"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Sharing, Storing and Disposing of Information",
+   "from": [
+    "j2-business-studies-1-06"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Ledger Entries",
+   "from": [
+    "j2-business-studies-3-01",
+    "j2-business-studies-3-02"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "write",
+   "topic": "Ledger Entries and Cash Book: bank reconciliation and adjustments",
+   "from": [],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Petty Cash Book",
+   "from": [
+    "j2-business-studies-3-04"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Cash Book",
+   "from": [
+    "j2-business-studies-3-03"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Principles of Taxation",
+   "from": [
+    "s2-economics-3-05"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Tax Evasion and Avoidance",
+   "from": [
+    "s2-economics-3-05",
+    "j3-business-studies-3-07"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Business Plan",
+   "from": [
+    "j3-business-studies-3-03"
+   ],
+   "lessons": 1
+  }
+ ],
+ "checked": true
+}

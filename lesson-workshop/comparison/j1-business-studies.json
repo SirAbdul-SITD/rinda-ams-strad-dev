@@ -1,0 +1,704 @@
+{
+ "set": "j1-business-studies",
+ "source": "https://lmis.nerdcportals.com.ng/viewer/jss_1/16",
+ "official": [
+  {
+   "theme": "Fundamentals of Business",
+   "topic": "Introduction to Business Studies",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "j1-business-studies-1-01"
+   ],
+   "why": "Taught fully."
+  },
+  {
+   "theme": "Fundamentals of Business",
+   "topic": "Digital Technologies in Business",
+   "subtopics": [],
+   "status": "partly",
+   "ours": [
+    "j1-business-studies-1-05",
+    "j3-business-studies-1-10",
+    "j3-computer-studies-1-06"
+   ],
+   "why": "Office machines, online trade and shared documents are touched in three places; no lesson brings them together."
+  },
+  {
+   "theme": "Fundamentals of Business",
+   "topic": "Introduction to Commerce",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "j1-business-studies-1-07",
+    "j1-business-studies-1-08"
+   ],
+   "why": "Two lessons."
+  },
+  {
+   "theme": "Fundamentals of Business",
+   "topic": "Concept of Money",
+   "subtopics": [],
+   "status": "elsewhere",
+   "ours": [
+    "j1-computer-hardware-and-gsm-repairs-3-04",
+    "s1-commerce-1-03"
+   ],
+   "why": "Taught in a trade set and in SS 1."
+  },
+  {
+   "theme": "Fundamentals of Business",
+   "topic": "Cashless Economy",
+   "subtopics": [],
+   "status": "elsewhere",
+   "ours": [
+    "s1-citizenship-and-heritage-studies-3-08"
+   ],
+   "why": "Taught in SS 1."
+  },
+  {
+   "theme": "Fundamentals of Business",
+   "topic": "Digital Currency",
+   "subtopics": [],
+   "status": "elsewhere",
+   "ours": [
+    "s1-citizenship-and-heritage-studies-3-08"
+   ],
+   "why": "The eNaira, private digital coins and the shared record behind them are taught in SS 1."
+  },
+  {
+   "theme": "Fundamentals of Business",
+   "topic": "Concept of Saving",
+   "subtopics": [],
+   "status": "elsewhere",
+   "ours": [
+    "j1-computer-hardware-and-gsm-repairs-3-05",
+    "s1-citizenship-and-heritage-studies-3-06"
+   ],
+   "why": "Taught in a trade set and in SS 1."
+  },
+  {
+   "theme": "Fundamentals of Business",
+   "topic": "Savings Plan",
+   "subtopics": [],
+   "status": "elsewhere",
+   "ours": [
+    "j1-computer-hardware-and-gsm-repairs-3-05"
+   ],
+   "why": "Planning for a goal is worked out there."
+  },
+  {
+   "theme": "Fundamentals of Business",
+   "topic": "Concept of Credit",
+   "subtopics": [],
+   "status": "elsewhere",
+   "ours": [
+    "j3-business-studies-1-09"
+   ],
+   "why": "Full lesson in JSS 3."
+  },
+  {
+   "theme": "Fundamentals of Business",
+   "topic": "Informed Consumer of Financial Services",
+   "subtopics": [],
+   "status": "missing",
+   "ours": [],
+   "why": "No note teaches how to compare and question financial services; our consumer notes speak only of goods."
+  },
+  {
+   "theme": "Fundamentals of Business",
+   "topic": "Production and Service Delivery",
+   "subtopics": [],
+   "status": "partly",
+   "ours": [
+    "j1-business-studies-1-09",
+    "j1-business-studies-1-10",
+    "j2-digital-technologies-3-01"
+   ],
+   "why": "Stages and factors are taught; effects on the environment, the service and knowledge economy and robots are missing."
+  },
+  {
+   "theme": "Fundamentals of Business",
+   "topic": "Insurance 1",
+   "subtopics": [],
+   "status": "elsewhere",
+   "ours": [
+    "j2-business-studies-2-03",
+    "j2-business-studies-2-04"
+   ],
+   "why": "Taught in our JSS 2 set."
+  },
+  {
+   "theme": "Fundamentals of Business",
+   "topic": "Insurance 2",
+   "subtopics": [
+    "principles",
+    "terms",
+    "compulsory insurance"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "j2-business-studies-2-03",
+    "j2-business-studies-2-04"
+   ],
+   "why": "Taught in our JSS 2 set."
+  },
+  {
+   "theme": "Business Ethics",
+   "topic": "Ethics in Business",
+   "subtopics": [],
+   "status": "partly",
+   "ours": [
+    "j1-business-studies-2-06",
+    "j2-business-studies-2-10"
+   ],
+   "why": "Only honesty is taught; ethics as a whole is touched."
+  },
+  {
+   "theme": "Business Ethics",
+   "topic": "Right Attitude to Work",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "j1-business-studies-1-06"
+   ],
+   "why": "Taught fully."
+  },
+  {
+   "theme": "Business Ethics",
+   "topic": "Honesty in Business",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "j1-business-studies-2-06"
+   ],
+   "why": "Taught fully."
+  },
+  {
+   "theme": "Business Ethics",
+   "topic": "Chemicals",
+   "subtopics": [
+    "sourcing",
+    "monitoring",
+    "control"
+   ],
+   "status": "here",
+   "ours": [
+    "j1-business-studies-2-07",
+    "j1-business-studies-2-08"
+   ],
+   "why": "Two lessons."
+  },
+  {
+   "theme": "Marketing",
+   "topic": "Introduction to Marketing",
+   "subtopics": [],
+   "status": "elsewhere",
+   "ours": [
+    "s1-marketing-1-01"
+   ],
+   "why": "Taught in SS 1."
+  },
+  {
+   "theme": "Marketing",
+   "topic": "Marketing Mix",
+   "subtopics": [],
+   "status": "elsewhere",
+   "ours": [
+    "s1-marketing-1-08",
+    "j1-computer-hardware-and-gsm-repairs-3-09"
+   ],
+   "why": "Taught in SS 1 and in a trade set."
+  },
+  {
+   "theme": "Office Practice",
+   "topic": "The Office",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "j1-business-studies-1-02",
+    "j1-business-studies-1-03"
+   ],
+   "why": "Two lessons."
+  },
+  {
+   "theme": "Office Practice",
+   "topic": "Office Staff",
+   "subtopics": [],
+   "status": "partly",
+   "ours": [
+    "j1-business-studies-1-04"
+   ],
+   "why": "The staff and their duties are taught; virtual assistants and robots in the office, a content point of the list, are missing. One step to add."
+  },
+  {
+   "theme": "Office Practice",
+   "topic": "Office Equipment",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "j1-business-studies-1-05"
+   ],
+   "why": "Taught fully."
+  },
+  {
+   "theme": "Book-keeping",
+   "topic": "Introduction to Book-keeping",
+   "subtopics": [],
+   "status": "partly",
+   "ours": [
+    "j1-business-studies-2-09",
+    "j2-business-studies-2-10"
+   ],
+   "why": "Meaning and importance are taught; the qualities of a book-keeper and digital tools are missing here, rules of conduct stand in JSS 2."
+  },
+  {
+   "theme": "Book-keeping",
+   "topic": "Source Documents",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "j1-business-studies-2-10"
+   ],
+   "why": "Taught fully."
+  },
+  {
+   "theme": "Book-keeping",
+   "topic": "Journals",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "j1-business-studies-3-01"
+   ],
+   "why": "Taught fully."
+  },
+  {
+   "theme": "Book-keeping",
+   "topic": "Double Entry",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "j1-business-studies-3-02",
+    "j1-business-studies-3-03"
+   ],
+   "why": "Two lessons."
+  },
+  {
+   "theme": "Book-keeping",
+   "topic": "Digital Technologies in the Financial Industry",
+   "subtopics": [],
+   "status": "partly",
+   "ours": [
+    "j2-business-studies-2-02",
+    "s1-citizenship-and-heritage-studies-3-08"
+   ],
+   "why": "Cards, transfers and phone payment are taught in JSS 2, digital coins and blockchain in SS 1; one lesson at this level is missing."
+  },
+  {
+   "theme": "Taxation",
+   "topic": "History of Taxation in Nigeria",
+   "subtopics": [],
+   "status": "partly",
+   "ours": [
+    "s2-government-2-08",
+    "j3-history-1-03"
+   ],
+   "why": "Taxes of the emirates and of colonial rule are only mentioned in other lessons."
+  },
+  {
+   "theme": "Taxation",
+   "topic": "Taxes in Nigeria",
+   "subtopics": [],
+   "status": "elsewhere",
+   "ours": [
+    "s2-economics-3-05",
+    "j3-business-studies-3-07"
+   ],
+   "why": "Kinds of taxes are taught in SS 2 and JSS 3."
+  },
+  {
+   "theme": "Taxation",
+   "topic": "Voluntary Tax Compliance",
+   "subtopics": [],
+   "status": "missing",
+   "ours": [],
+   "why": "Nothing in any set beyond single sentences."
+  },
+  {
+   "theme": "Entrepreneurship",
+   "topic": "Entrepreneurship",
+   "subtopics": [],
+   "status": "partly",
+   "ours": [
+    "j1-business-studies-2-02",
+    "j2-business-studies-2-05"
+   ],
+   "why": "Meaning and importance are taught; the characteristics of an entrepreneur stand only in JSS 2."
+  },
+  {
+   "theme": "Entrepreneurship",
+   "topic": "Generating and Selecting Business Ideas",
+   "subtopics": [],
+   "status": "elsewhere",
+   "ours": [
+    "j2-business-studies-2-06"
+   ],
+   "why": "Taught in our JSS 2 set."
+  },
+  {
+   "theme": "Entrepreneurship",
+   "topic": "Forms of Business Organisation",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "j1-business-studies-2-03",
+    "j1-business-studies-2-04"
+   ],
+   "why": "Two lessons."
+  }
+ ],
+ "extra": [
+  {
+   "id": "j1-business-studies-2-01",
+   "topic": "Commerce: The Heart of Business: Types of occupation",
+   "new_class": "none"
+  },
+  {
+   "id": "j1-business-studies-2-05",
+   "topic": "Commerce: The Heart of Business: Consumer, market and society",
+   "new_class": "JSS 2 (consumer, market and society)"
+  },
+  {
+   "id": "j1-business-studies-3-04",
+   "topic": "Keyboarding as a Communication Tool: Introduction to keyboarding",
+   "new_class": "none"
+  },
+  {
+   "id": "j1-business-studies-3-05",
+   "topic": "Keyboarding as a Communication Tool: Parts of a computer keyboard",
+   "new_class": "none"
+  },
+  {
+   "id": "j1-business-studies-3-06",
+   "topic": "Keyboarding as a Communication Tool: Care of the computer",
+   "new_class": "none"
+  },
+  {
+   "id": "j1-business-studies-3-07",
+   "topic": "Keyboarding as a Communication Tool: Correct keyboarding techniques and the home row keys",
+   "new_class": "none"
+  },
+  {
+   "id": "j1-business-studies-3-08",
+   "topic": "Keyboarding as a Communication Tool: Alphanumeric keys: top row, bottom row and figures",
+   "new_class": "none"
+  },
+  {
+   "id": "j1-business-studies-3-09",
+   "topic": "Keyboarding as a Communication Tool: Basic service keys",
+   "new_class": "none"
+  },
+  {
+   "id": "j1-business-studies-3-10",
+   "topic": "Keyboarding as a Communication Tool: Correct spacing and punctuation marks",
+   "new_class": "none"
+  }
+ ],
+ "fit": "rebuild the year",
+ "proposal": [
+  {
+   "action": "keep",
+   "topic": "Introduction to Business Studies",
+   "from": [
+    "j1-business-studies-1-01"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "write",
+   "topic": "Digital Technologies in Business",
+   "from": [
+    "j1-business-studies-1-05",
+    "j3-business-studies-1-10",
+    "j3-computer-studies-1-06"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Introduction to Commerce",
+   "from": [
+    "j1-business-studies-1-07",
+    "j1-business-studies-1-08"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "adapt",
+   "topic": "Concept of Money",
+   "from": [
+    "j1-computer-hardware-and-gsm-repairs-3-04",
+    "s1-commerce-1-03"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Cashless economy and digital currency",
+   "from": [
+    "s1-citizenship-and-heritage-studies-3-08"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Saving and a savings plan",
+   "from": [
+    "j1-computer-hardware-and-gsm-repairs-3-05",
+    "s1-citizenship-and-heritage-studies-3-06"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Concept of Credit",
+   "from": [
+    "j3-business-studies-1-09"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "write",
+   "topic": "Informed Consumer of Financial Services",
+   "from": [],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Production and Service Delivery",
+   "from": [
+    "j1-business-studies-1-09",
+    "j1-business-studies-1-10"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "write",
+   "topic": "Production and Service Delivery: environment, knowledge economy, robots",
+   "from": [
+    "j2-digital-technologies-3-01"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Insurance 1",
+   "from": [
+    "j2-business-studies-2-03",
+    "j2-business-studies-2-04"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Insurance 2",
+   "from": [
+    "j2-business-studies-2-03",
+    "j2-business-studies-2-04"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Ethics in Business",
+   "from": [
+    "j1-business-studies-2-06",
+    "j2-business-studies-2-10"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Right Attitude to Work",
+   "from": [
+    "j1-business-studies-1-06"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Honesty in Business",
+   "from": [
+    "j1-business-studies-2-06"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Chemicals",
+   "from": [
+    "j1-business-studies-2-07",
+    "j1-business-studies-2-08"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "adapt",
+   "topic": "Introduction to Marketing",
+   "from": [
+    "s1-marketing-1-01"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Marketing Mix",
+   "from": [
+    "s1-marketing-1-08",
+    "j1-computer-hardware-and-gsm-repairs-3-09"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "The Office",
+   "from": [
+    "j1-business-studies-1-02",
+    "j1-business-studies-1-03"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Office Staff",
+   "from": [
+    "j1-business-studies-1-04"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Office Staff: virtual assistants, one step to add to an existing lesson",
+   "from": [
+    "j1-business-studies-1-04"
+   ],
+   "lessons": 0
+  },
+  {
+   "action": "keep",
+   "topic": "Office Equipment",
+   "from": [
+    "j1-business-studies-1-05"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Introduction to Book-keeping",
+   "from": [
+    "j1-business-studies-2-09"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Introduction to Book-keeping: qualities and digital tools",
+   "from": [
+    "j2-business-studies-2-10"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Source Documents",
+   "from": [
+    "j1-business-studies-2-10"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Journals",
+   "from": [
+    "j1-business-studies-3-01"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Double Entry",
+   "from": [
+    "j1-business-studies-3-02",
+    "j1-business-studies-3-03"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "adapt",
+   "topic": "Digital Technologies in the Financial Industry",
+   "from": [
+    "j2-business-studies-2-02",
+    "s1-citizenship-and-heritage-studies-3-08"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "write",
+   "topic": "History of Taxation in Nigeria",
+   "from": [
+    "s2-government-2-08",
+    "j3-history-1-03"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Taxes in Nigeria",
+   "from": [
+    "s2-economics-3-05",
+    "j3-business-studies-3-07"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "write",
+   "topic": "Voluntary Tax Compliance",
+   "from": [],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Entrepreneurship",
+   "from": [
+    "j1-business-studies-2-02"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Entrepreneurship: the characteristics of an entrepreneur",
+   "from": [
+    "j2-business-studies-2-05"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Generating and Selecting Business Ideas",
+   "from": [
+    "j2-business-studies-2-06"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Forms of Business Organisation",
+   "from": [
+    "j1-business-studies-2-03",
+    "j1-business-studies-2-04"
+   ],
+   "lessons": 2
+  }
+ ],
+ "checked": true
+}

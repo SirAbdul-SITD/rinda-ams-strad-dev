@@ -1,0 +1,429 @@
+{
+ "set": "p4-cultural-and-creative-arts",
+ "source": "https://lmis.nerdcportals.com.ng/viewer/pry_4/12",
+ "official": [
+  {
+   "theme": "Arts and Crafts",
+   "topic": "Art",
+   "subtopics": [
+    "meaning",
+    "kinds"
+   ],
+   "status": "here",
+   "ours": [
+    "p4-cultural-and-creative-arts-1-01",
+    "p4-cultural-and-creative-arts-1-03"
+   ],
+   "why": "Taught."
+  },
+  {
+   "theme": "Arts and Crafts",
+   "topic": "Nigerian arts",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "p4-cultural-and-creative-arts-1-04"
+   ],
+   "why": "Taught."
+  },
+  {
+   "theme": "Arts and Crafts",
+   "topic": "Drawing",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "p4-cultural-and-creative-arts-3-01",
+    "p4-cultural-and-creative-arts-3-02"
+   ],
+   "why": "Taught with shading and still life."
+  },
+  {
+   "theme": "Arts and Crafts",
+   "topic": "Printing",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "p4-cultural-and-creative-arts-2-05",
+    "p4-cultural-and-creative-arts-2-06"
+   ],
+   "why": "Taught."
+  },
+  {
+   "theme": "Arts and Crafts",
+   "topic": "Modelling",
+   "subtopics": [],
+   "status": "partly",
+   "ours": [
+    "p4-cultural-and-creative-arts-3-09",
+    "p4-cultural-and-creative-arts-3-10",
+    "p3-cultural-and-creative-arts-3-06",
+    "p3-cultural-and-creative-arts-3-07",
+    "p3-cultural-and-creative-arts-3-08"
+   ],
+   "why": "Paper mache only; clay is taught in Primary 3."
+  },
+  {
+   "theme": "Arts and Crafts",
+   "topic": "Crafts and design",
+   "subtopics": [],
+   "status": "elsewhere",
+   "ours": [
+    "p1-cultural-and-creative-arts-2-02",
+    "j1-cultural-and-creative-arts-1-03"
+   ],
+   "why": "Taught in Primary 1 and JSS 1."
+  },
+  {
+   "theme": "Arts and Crafts",
+   "topic": "Weaving",
+   "subtopics": [],
+   "status": "elsewhere",
+   "ours": [
+    "p5-cultural-and-creative-arts-2-02",
+    "p5-cultural-and-creative-arts-2-03"
+   ],
+   "why": "Our lessons stand in Primary 5."
+  },
+  {
+   "theme": "Arts and Crafts",
+   "topic": "Art tools and equipment",
+   "subtopics": [],
+   "status": "elsewhere",
+   "ours": [
+    "p6-cultural-and-creative-arts-1-08",
+    "j2-cultural-and-creative-arts-2-02"
+   ],
+   "why": "Taught in Primary 6 and JSS 2."
+  },
+  {
+   "theme": "Arts and Crafts",
+   "topic": "Carving",
+   "subtopics": [],
+   "status": "elsewhere",
+   "ours": [
+    "s3-visual-art-1-04"
+   ],
+   "why": "Taught only in SS 3; a new safe lesson, for example with soap, is needed."
+  },
+  {
+   "theme": "Arts and Crafts",
+   "topic": "Professionals in the arts",
+   "subtopics": [],
+   "status": "elsewhere",
+   "ours": [
+    "j3-cultural-and-creative-arts-1-04",
+    "s3-visual-art-3-04"
+   ],
+   "why": "Taught in JSS 3 and SS 3."
+  },
+  {
+   "theme": "Visual Arts",
+   "topic": "Elements of design",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "p4-cultural-and-creative-arts-1-05",
+    "p4-cultural-and-creative-arts-1-06"
+   ],
+   "why": "Taught."
+  },
+  {
+   "theme": "Visual Arts",
+   "topic": "Principles of design",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "p4-cultural-and-creative-arts-1-07",
+    "p4-cultural-and-creative-arts-1-08"
+   ],
+   "why": "Taught."
+  },
+  {
+   "theme": "Performing Arts and Entertainment",
+   "topic": "Musical instruments",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "p4-cultural-and-creative-arts-2-07",
+    "p4-cultural-and-creative-arts-2-08",
+    "p4-cultural-and-creative-arts-2-09",
+    "p4-cultural-and-creative-arts-2-10"
+   ],
+   "why": "Taught in four lessons."
+  },
+  {
+   "theme": "Performing Arts and Entertainment",
+   "topic": "Music",
+   "subtopics": [
+    "types",
+    "functions"
+   ],
+   "status": "partly",
+   "ours": [
+    "p4-cultural-and-creative-arts-1-10",
+    "p2-cultural-and-creative-arts-1-06",
+    "p2-cultural-and-creative-arts-1-07"
+   ],
+   "why": "The meaning is taught; types and uses are not."
+  },
+  {
+   "theme": "Performing Arts and Entertainment",
+   "topic": "Dance",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "p4-cultural-and-creative-arts-3-05",
+    "p4-cultural-and-creative-arts-3-06",
+    "p4-cultural-and-creative-arts-3-07"
+   ],
+   "why": "Taught."
+  },
+  {
+   "theme": "Performing Arts and Entertainment",
+   "topic": "Drama",
+   "subtopics": [
+    "tragedy",
+    "comedy",
+    "satire"
+   ],
+   "status": "partly",
+   "ours": [
+    "p4-cultural-and-creative-arts-3-03",
+    "p4-cultural-and-creative-arts-3-04",
+    "j1-cultural-and-creative-arts-2-08"
+   ],
+   "why": "Drama is taught, its kinds are not."
+  },
+  {
+   "theme": "Culture and Tradition",
+   "topic": "Culture",
+   "subtopics": [
+    "material",
+    "non-material"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "j1-social-and-citizenship-studies-2-01",
+    "p5-social-studies-2-01"
+   ],
+   "why": "Taught in Social Studies of Primary 5 and JSS 1."
+  },
+  {
+   "theme": "Culture and Tradition",
+   "topic": "Cultural values in a child",
+   "subtopics": [],
+   "status": "partly",
+   "ours": [
+    "p4-cultural-and-creative-arts-1-09",
+    "p4-civic-education-2-01",
+    "p3-civic-education-1-07"
+   ],
+   "why": "Only greeting; more in Civic Education."
+  }
+ ],
+ "extra": [
+  {
+   "id": "p4-cultural-and-creative-arts-1-02",
+   "topic": "The origin of art: how it began",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p4-cultural-and-creative-arts-2-01",
+   "topic": "Primary and secondary, warm and cool colours",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p4-cultural-and-creative-arts-2-02",
+   "topic": "Colours that speak: one place, two moods",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p4-cultural-and-creative-arts-2-03",
+   "topic": "What the finger feels and what the eye sees",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p4-cultural-and-creative-arts-2-04",
+   "topic": "A tortoise from rubbings and scraps",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p4-cultural-and-creative-arts-3-08",
+   "topic": "Clean surroundings, and new things from old",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  }
+ ],
+ "fit": "rebuild the year",
+ "proposal": [
+  {
+   "action": "keep",
+   "topic": "Art",
+   "from": [
+    "p4-cultural-and-creative-arts-1-01",
+    "p4-cultural-and-creative-arts-1-03"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Nigerian arts",
+   "from": [
+    "p4-cultural-and-creative-arts-1-04"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Drawing",
+   "from": [
+    "p4-cultural-and-creative-arts-3-01",
+    "p4-cultural-and-creative-arts-3-02"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Printing",
+   "from": [
+    "p4-cultural-and-creative-arts-2-05",
+    "p4-cultural-and-creative-arts-2-06"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "adapt",
+   "topic": "Modelling",
+   "from": [
+    "p4-cultural-and-creative-arts-3-09",
+    "p4-cultural-and-creative-arts-3-10",
+    "p3-cultural-and-creative-arts-3-06",
+    "p3-cultural-and-creative-arts-3-07",
+    "p3-cultural-and-creative-arts-3-08"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "adapt",
+   "topic": "Crafts and design",
+   "from": [
+    "p1-cultural-and-creative-arts-2-02",
+    "j1-cultural-and-creative-arts-1-03"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Weaving",
+   "from": [
+    "p5-cultural-and-creative-arts-2-02",
+    "p5-cultural-and-creative-arts-2-03"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "adapt",
+   "topic": "Art tools and equipment",
+   "from": [
+    "p6-cultural-and-creative-arts-1-08",
+    "j2-cultural-and-creative-arts-2-02"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "write",
+   "topic": "Carving",
+   "from": [
+    "s3-visual-art-1-04"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Professionals in the arts",
+   "from": [
+    "j3-cultural-and-creative-arts-1-04",
+    "s3-visual-art-3-04"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Elements of design",
+   "from": [
+    "p4-cultural-and-creative-arts-1-05",
+    "p4-cultural-and-creative-arts-1-06"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Principles of design",
+   "from": [
+    "p4-cultural-and-creative-arts-1-07",
+    "p4-cultural-and-creative-arts-1-08"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Musical instruments",
+   "from": [
+    "p4-cultural-and-creative-arts-2-07",
+    "p4-cultural-and-creative-arts-2-08",
+    "p4-cultural-and-creative-arts-2-09",
+    "p4-cultural-and-creative-arts-2-10"
+   ],
+   "lessons": 3
+  },
+  {
+   "action": "adapt",
+   "topic": "Music",
+   "from": [
+    "p4-cultural-and-creative-arts-1-10",
+    "p2-cultural-and-creative-arts-1-06",
+    "p2-cultural-and-creative-arts-1-07"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Dance",
+   "from": [
+    "p4-cultural-and-creative-arts-3-05",
+    "p4-cultural-and-creative-arts-3-06",
+    "p4-cultural-and-creative-arts-3-07"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "adapt",
+   "topic": "Drama",
+   "from": [
+    "p4-cultural-and-creative-arts-3-03",
+    "p4-cultural-and-creative-arts-3-04",
+    "j1-cultural-and-creative-arts-2-08"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "adapt",
+   "topic": "Culture",
+   "from": [
+    "j1-social-and-citizenship-studies-2-01",
+    "p5-social-studies-2-01"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Cultural values in a child",
+   "from": [
+    "p4-cultural-and-creative-arts-1-09",
+    "p4-civic-education-2-01",
+    "p3-civic-education-1-07"
+   ],
+   "lessons": 1
+  }
+ ],
+ "checked": true
+}

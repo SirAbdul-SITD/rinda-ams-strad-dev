@@ -1,0 +1,94 @@
+{
+ "1": {
+  "title": "English Studies",
+  "pages": 30,
+  "opened": true,
+  "source": "https://lmis.nerdcportals.com.ng/viewer/pry_2/1"
+ },
+ "2": {
+  "title": "Mathematics",
+  "pages": 29,
+  "opened": true,
+  "source": "https://lmis.nerdcportals.com.ng/viewer/pry_2/2"
+ },
+ "3": {
+  "title": "Hausa Language",
+  "pages": 34,
+  "opened": true,
+  "source": "https://lmis.nerdcportals.com.ng/viewer/pry_2/3"
+ },
+ "4": {
+  "title": "Igbo Language",
+  "pages": 78,
+  "opened": true,
+  "source": "https://lmis.nerdcportals.com.ng/viewer/pry_2/4",
+  "readable": false,
+  "note": "Wrong file behind this address: it opens SS 1 Digital Technologies, a copy marked as licensed to one person. Do not open or use it. The Primary 2 Igbo list is not on the portal at this address."
+ },
+ "5": {
+  "title": "Yoruba Language",
+  "pages": 33,
+  "opened": true,
+  "source": "https://lmis.nerdcportals.com.ng/viewer/pry_2/5"
+ },
+ "6": {
+  "title": "Basic Science",
+  "pages": 30,
+  "opened": true,
+  "source": "https://lmis.nerdcportals.com.ng/viewer/pry_2/6"
+ },
+ "7": {
+  "title": "Physical and Health Education",
+  "pages": 27,
+  "opened": true,
+  "source": "https://lmis.nerdcportals.com.ng/viewer/pry_2/7"
+ },
+ "8": {
+  "title": "Christian Religious Studies",
+  "pages": null,
+  "opened": false,
+  "source": "https://lmis.nerdcportals.com.ng/viewer/pry_2/8"
+ },
+ "9": {
+  "title": "Islamic Studies",
+  "pages": null,
+  "opened": false,
+  "source": "https://lmis.nerdcportals.com.ng/viewer/pry_2/9"
+ },
+ "10": {
+  "title": "Nigerian History",
+  "pages": null,
+  "opened": false,
+  "source": "https://lmis.nerdcportals.com.ng/viewer/pry_2/10"
+ },
+ "11": {
+  "title": "Social and Citizenship Studies",
+  "pages": 37,
+  "opened": true,
+  "source": "https://lmis.nerdcportals.com.ng/viewer/pry_2/11"
+ },
+ "12": {
+  "title": "Cultural and Creative Arts (CCA)",
+  "pages": 31,
+  "opened": true,
+  "source": "https://lmis.nerdcportals.com.ng/viewer/pry_2/12"
+ },
+ "13": {
+  "title": "Arabic Language",
+  "pages": 21,
+  "opened": true,
+  "source": "https://lmis.nerdcportals.com.ng/viewer/pry_2/13",
+  "readable": false,
+  "note": "Scanned pages without a text layer; a person can read them in the viewer, our text reading cannot."
+ },
+ "_list": {
+  "title": "All subjects of the class, names from the public list page",
+  "note": "The list page answers with status 403 but shows the whole list; the viewer pages answer 200."
+ },
+ "_old_subjects": {
+  "basic-technology": "No subject of its own. A few topics live on in Basic Science (6): simple and developed technology, measuring length, mass and time, colours, soil and clay models.",
+  "computer-studies": "No subject in 2025. No computer topic of its own; Hausa (3) has one topic on modern devices for learning to read.",
+  "social-studies": "Now Social and Citizenship Studies (11): community, culture, indigenous foods, money, trafficking in persons.",
+  "civic-education": "Now Social and Citizenship Studies (11): citizenship, leaders, followers, volunteering, types of government, elections."
+ }
+}

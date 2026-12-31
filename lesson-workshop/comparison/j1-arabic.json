@@ -1,0 +1,327 @@
+{
+ "set": "j1-arabic",
+ "source": "https://lmis.nerdcportals.com.ng/viewer/jss_1/12",
+ "official": [
+  {
+   "theme": "Speaking",
+   "topic": "Expressions of congratulation and sorrow",
+   "subtopics": [],
+   "status": "partly",
+   "ours": [
+    "p3-arabic-1-03",
+    "p3-arabic-3-07"
+   ],
+   "why": "Good wishes and words for the sick are in Primary 3; condolence is nowhere."
+  },
+  {
+   "theme": "Reading",
+   "topic": "Easy Arabic text: Nigeria",
+   "subtopics": [],
+   "status": "partly",
+   "ours": [
+    "p5-arabic-2-07",
+    "j3-arabic-2-04"
+   ],
+   "why": "Map words in Primary 5 and a journey to Abuja in JSS 3; peoples and language are missing."
+  },
+  {
+   "theme": "Reading",
+   "topic": "Easy Arabic text: table manners",
+   "subtopics": [],
+   "status": "missing",
+   "ours": [],
+   "why": "Food words are taught in j1-arabic-3-05, but no text on manners at table exists."
+  },
+  {
+   "theme": "Writing",
+   "topic": "Personal letters",
+   "subtopics": [],
+   "status": "elsewhere",
+   "ours": [
+    "j3-arabic-2-07"
+   ],
+   "why": "Taught in JSS 3."
+  },
+  {
+   "theme": "Writing",
+   "topic": "Official letters",
+   "subtopics": [],
+   "status": "missing",
+   "ours": [],
+   "why": "No Arabic note teaches a formal letter."
+  },
+  {
+   "theme": "Reading",
+   "topic": "Moral lessons",
+   "subtopics": [
+    "generosity and miserliness",
+    "cleanliness"
+   ],
+   "status": "partly",
+   "ours": [
+    "j3-arabic-1-02",
+    "j2-arabic-2-10",
+    "j3-arabic-2-10"
+   ],
+   "why": "Cleanliness and honesty are read in other classes; generosity and miserliness nowhere."
+  },
+  {
+   "theme": "Digital",
+   "topic": "Digital learning tools",
+   "subtopics": [],
+   "status": "partly",
+   "ours": [
+    "p4-arabic-2-01"
+   ],
+   "why": "Only the words computer and telephone."
+  },
+  {
+   "theme": "Language",
+   "topic": "Translation",
+   "subtopics": [],
+   "status": "elsewhere",
+   "ours": [
+    "j3-arabic-3-05"
+   ],
+   "why": "Taught in JSS 3."
+  },
+  {
+   "theme": "Grammar",
+   "topic": "Kāna and its sisters",
+   "subtopics": [],
+   "status": "partly",
+   "ours": [
+    "j3-arabic-2-03"
+   ],
+   "why": "Kāna is taught in JSS 3; its sisters nowhere."
+  }
+ ],
+ "extra": [
+  {
+   "id": "j1-arabic-1-01",
+   "topic": "الْحُرُوفُ الْهِجَائِيَّةُ ١: The Arabic alphabet: 28 letters, written from right to left; the first four letters",
+   "new_class": "none"
+  },
+  {
+   "id": "j1-arabic-1-02",
+   "topic": "الْحُرُوفُ الْهِجَائِيَّةُ ٢: The letters jīm to shīn: names, sounds, words and shapes",
+   "new_class": "none"
+  },
+  {
+   "id": "j1-arabic-1-03",
+   "topic": "الْحُرُوفُ الْهِجَائِيَّةُ ٣: The letters ṣād to qāf: heavy sounds and throat sounds",
+   "new_class": "none"
+  },
+  {
+   "id": "j1-arabic-1-04",
+   "topic": "الْحُرُوفُ الْهِجَائِيَّةُ ٤: The letters kāf to yā, hamza and tā marbūṭa; how letters join",
+   "new_class": "none"
+  },
+  {
+   "id": "j1-arabic-1-05",
+   "topic": "الْحَرَكَاتُ وَالسُّكُونُ: Short vowels: fatḥa, kasra, ḍamma and sukūn",
+   "new_class": "none"
+  },
+  {
+   "id": "j1-arabic-1-06",
+   "topic": "حُرُوفُ الْمَدِّ: Long vowels: ā, ī and ū",
+   "new_class": "none"
+  },
+  {
+   "id": "j1-arabic-1-07",
+   "topic": "التَّنْوِينُ وَالشَّدَّةُ: Tanwīn (the sound \"n\" at the end) and shadda (the doubled letter)",
+   "new_class": "none"
+  },
+  {
+   "id": "j1-arabic-1-08",
+   "topic": "التَّحِيَّةُ وَالتَّعَارُفُ: Greetings and getting to know each other: What is your name?",
+   "new_class": "none"
+  },
+  {
+   "id": "j1-arabic-1-09",
+   "topic": "الْأَدَوَاتُ الْمَدْرَسِيَّةُ: School things: What is this? This is a book",
+   "new_class": "none"
+  },
+  {
+   "id": "j1-arabic-1-10",
+   "topic": "الْأَعْدَادُ مِنْ ١ إِلَى ١٠: Numbers from 1 to 10 in words and Arabic figures",
+   "new_class": "none"
+  },
+  {
+   "id": "j1-arabic-2-01",
+   "topic": "الْمَدْرَسَةُ: The school: people and places",
+   "new_class": "none"
+  },
+  {
+   "id": "j1-arabic-2-02",
+   "topic": "هٰذَا وَهٰذِهِ: \"This\" for masculine and feminine nouns",
+   "new_class": "none"
+  },
+  {
+   "id": "j1-arabic-2-03",
+   "topic": "الْعِبَارَاتُ التَّعْلِيمِيَّةُ: Classroom expressions: listen, read, write, repeat",
+   "new_class": "none"
+  },
+  {
+   "id": "j1-arabic-2-04",
+   "topic": "الْحُرُوفُ الشَّمْسِيَّةُ وَالْقَمَرِيَّةُ: The article al- with sun letters and moon letters",
+   "new_class": "none"
+  },
+  {
+   "id": "j1-arabic-2-05",
+   "topic": "الْأُسْرَةُ: The family: my father, my mother, my brother",
+   "new_class": "none"
+  },
+  {
+   "id": "j1-arabic-2-06",
+   "topic": "الضَّمَائِرُ: Pronouns: I, you, he, she, we",
+   "new_class": "none"
+  },
+  {
+   "id": "j1-arabic-2-07",
+   "topic": "الْجُمْلَةُ الِاسْمِيَّةُ: The nominal sentence: the book is new",
+   "new_class": "none"
+  },
+  {
+   "id": "j1-arabic-2-08",
+   "topic": "جِسْمُ الْإِنْسَانِ: The human body and what its parts do",
+   "new_class": "none"
+  },
+  {
+   "id": "j1-arabic-2-09",
+   "topic": "الْأَلْوَانُ: Colours in masculine and feminine",
+   "new_class": "none"
+  },
+  {
+   "id": "j1-arabic-2-10",
+   "topic": "الْمُطَالَعَةُ: مَدْرَسَتِي: Reading: my school",
+   "new_class": "none"
+  },
+  {
+   "id": "j1-arabic-3-01",
+   "topic": "الِاسْمُ وَأَنْوَاعُهُ: The noun and its kinds",
+   "new_class": "none"
+  },
+  {
+   "id": "j1-arabic-3-02",
+   "topic": "فِي الْبَيْتِ: In the house: rooms, things and the words in, on, under",
+   "new_class": "none"
+  },
+  {
+   "id": "j1-arabic-3-03",
+   "topic": "لِقَاءٌ فِي الشَّارِعِ: A dialogue: meeting in the street",
+   "new_class": "none"
+  },
+  {
+   "id": "j1-arabic-3-04",
+   "topic": "الْمُعَلِّمُ وَالطَّبِيبُ: A dialogue: the importance of the teacher and the doctor",
+   "new_class": "none"
+  },
+  {
+   "id": "j1-arabic-3-05",
+   "topic": "الطَّعَامُ وَالشَّرَابُ: Food and drink, and a talk at the market",
+   "new_class": "none"
+  },
+  {
+   "id": "j1-arabic-3-06",
+   "topic": "أَيَّامُ الْأُسْبُوعِ: The days of the week",
+   "new_class": "none"
+  },
+  {
+   "id": "j1-arabic-3-07",
+   "topic": "الْفِعْلُ الْمُضَارِعُ: The present verb: I write, you write, he writes",
+   "new_class": "none"
+  },
+  {
+   "id": "j1-arabic-3-08",
+   "topic": "الْأَعْدَادُ مِنْ ١١ إِلَى ٢٠: Numbers from 11 to 20",
+   "new_class": "none"
+  },
+  {
+   "id": "j1-arabic-3-09",
+   "topic": "فِي الْمَزْرَعَةِ: On the farm: animals and a reading text",
+   "new_class": "none"
+  },
+  {
+   "id": "j1-arabic-3-10",
+   "topic": "الْكِتَابَةُ: عَنْ نَفْسِي: Guided writing: about myself, and looking back on the year",
+   "new_class": "none"
+  }
+ ],
+ "fit": "rebuild the year",
+ "proposal": [
+  {
+   "action": "adapt",
+   "topic": "Expressions of congratulation and sorrow",
+   "from": [
+    "p3-arabic-1-03",
+    "p3-arabic-3-07"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "write",
+   "topic": "Easy Arabic text: Nigeria",
+   "from": [
+    "p5-arabic-2-07",
+    "j3-arabic-2-04"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "write",
+   "topic": "Easy Arabic text: table manners",
+   "from": [],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Personal letters",
+   "from": [
+    "j3-arabic-2-07"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "write",
+   "topic": "Official letters",
+   "from": [],
+   "lessons": 1
+  },
+  {
+   "action": "write",
+   "topic": "Moral lessons",
+   "from": [
+    "j3-arabic-1-02",
+    "j2-arabic-2-10",
+    "j3-arabic-2-10"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "write",
+   "topic": "Digital learning tools",
+   "from": [
+    "p4-arabic-2-01"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Translation",
+   "from": [
+    "j3-arabic-3-05"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Kāna and its sisters",
+   "from": [
+    "j3-arabic-2-03"
+   ],
+   "lessons": 2
+  }
+ ],
+ "checked": true
+}

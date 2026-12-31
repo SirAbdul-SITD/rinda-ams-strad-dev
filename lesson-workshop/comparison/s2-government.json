@@ -1,0 +1,438 @@
+{
+ "set": "s2-government",
+ "source": "https://lmis.nerdcportals.com.ng/viewer/sss_2/16",
+ "official": [
+  {
+   "theme": "Political Parties, Pressure Group and Election",
+   "topic": "Electoral Process (election)",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "s2-government-1-01"
+   ],
+   "why": "full lesson"
+  },
+  {
+   "theme": "Political Parties, Pressure Group and Election",
+   "topic": "Types of Electoral System",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "s2-government-1-02",
+    "s2-government-1-03"
+   ],
+   "why": "two lessons"
+  },
+  {
+   "theme": "Political Parties, Pressure Group and Election",
+   "topic": "Conducting Elections",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "s2-government-1-04",
+    "s2-government-1-06"
+   ],
+   "why": "two lessons"
+  },
+  {
+   "theme": "Political Parties, Pressure Group and Election",
+   "topic": "Electoral Commission and Electoral Officials",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "s2-government-1-05"
+   ],
+   "why": "full lesson"
+  },
+  {
+   "theme": "Political Parties, Pressure Group and Election",
+   "topic": "Mass Media",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "s2-government-1-08"
+   ],
+   "why": "full lesson"
+  },
+  {
+   "theme": "Political Parties, Pressure Group and Election",
+   "topic": "Public Opinion",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "s2-government-1-07"
+   ],
+   "why": "full lesson"
+  },
+  {
+   "theme": "Political Parties, Pressure Group and Election",
+   "topic": "Social Media",
+   "subtopics": [],
+   "status": "partly",
+   "ours": [
+    "s2-government-1-08",
+    "s2-government-1-07",
+    "s1-digital-technologies-3-10"
+   ],
+   "why": "only named beside press and radio; its place in politics is not taught"
+  },
+  {
+   "theme": "Public Administration",
+   "topic": "Public Corporations",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "s2-government-2-01",
+    "s2-government-2-02",
+    "s2-government-2-03",
+    "s2-government-2-04"
+   ],
+   "why": "four lessons, more than needed"
+  },
+  {
+   "theme": "Public Administration",
+   "topic": "Civil Service",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "s2-government-1-09"
+   ],
+   "why": "full lesson"
+  },
+  {
+   "theme": "Public Administration",
+   "topic": "Civil Service Commission",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "s2-government-1-10"
+   ],
+   "why": "full lesson"
+  },
+  {
+   "theme": "Public Administration",
+   "topic": "Local Government",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "s2-government-2-05",
+    "s2-government-2-06",
+    "s2-government-2-07"
+   ],
+   "why": "three lessons"
+  },
+  {
+   "theme": "Federalism and the Development of Political Parties in Nigeria",
+   "topic": "Development of Political Parties in Nigeria",
+   "subtopics": [],
+   "status": "elsewhere",
+   "ours": [
+    "s3-government-1-06",
+    "s3-government-1-07",
+    "s3-government-1-08",
+    "s3-government-1-09",
+    "s3-government-1-10"
+   ],
+   "why": "five lessons in SS 3"
+  },
+  {
+   "theme": "Federalism and the Development of Political Parties in Nigeria",
+   "topic": "Federalism",
+   "subtopics": [
+    "origin",
+    "nature",
+    "structure"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s3-government-1-01",
+    "s3-government-1-02"
+   ],
+   "why": "in SS 3"
+  },
+  {
+   "theme": "Federalism and the Development of Political Parties in Nigeria",
+   "topic": "Nigerian Federalism and Revenue Allocation",
+   "subtopics": [],
+   "status": "elsewhere",
+   "ours": [
+    "s3-government-1-03"
+   ],
+   "why": "in SS 3"
+  },
+  {
+   "theme": "Federalism and the Development of Political Parties in Nigeria",
+   "topic": "Minority Issues and the Creation of States",
+   "subtopics": [],
+   "status": "elsewhere",
+   "ours": [
+    "s3-government-1-04"
+   ],
+   "why": "in SS 3"
+  },
+  {
+   "theme": "Federalism and the Development of Political Parties in Nigeria",
+   "topic": "Inter-ethnic Rivalry and Issue of Secession",
+   "subtopics": [],
+   "status": "elsewhere",
+   "ours": [
+    "s3-government-1-05"
+   ],
+   "why": "in SS 3"
+  },
+  {
+   "theme": "Constitutional Development in Nigeria",
+   "topic": "Constitutional Development in Nigeria",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "s2-government-3-05",
+    "s2-government-3-06",
+    "s2-government-3-07",
+    "s2-government-3-08"
+   ],
+   "why": "four lessons"
+  },
+  {
+   "theme": "Constitutional Development in Nigeria",
+   "topic": "1999 Nigerian Constitution",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "s2-government-3-09",
+    "s2-government-3-10"
+   ],
+   "why": "two lessons"
+  },
+  {
+   "theme": "Precolonial and Colonial Administration",
+   "topic": "Pre-colonial Administration",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "s2-government-2-08",
+    "s2-government-2-09",
+    "s2-government-2-10"
+   ],
+   "why": "three lessons"
+  },
+  {
+   "theme": "Precolonial and Colonial Administration",
+   "topic": "Colonial Administration",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "s2-government-3-01",
+    "s2-government-3-02"
+   ],
+   "why": "two lessons"
+  },
+  {
+   "theme": "Precolonial and Colonial Administration",
+   "topic": "Nationalism",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "s2-government-3-03",
+    "s2-government-3-04"
+   ],
+   "why": "two lessons"
+  }
+ ],
+ "extra": [],
+ "fit": "add lessons",
+ "proposal": [
+  {
+   "action": "keep",
+   "topic": "Electoral Process (election)",
+   "from": [
+    "s2-government-1-01"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Types of Electoral System",
+   "from": [
+    "s2-government-1-02",
+    "s2-government-1-03"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Conducting Elections",
+   "from": [
+    "s2-government-1-04",
+    "s2-government-1-06"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Electoral Commission and Electoral Officials",
+   "from": [
+    "s2-government-1-05"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Mass Media",
+   "from": [
+    "s2-government-1-08"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Public Opinion",
+   "from": [
+    "s2-government-1-07"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "write",
+   "topic": "Social Media",
+   "from": [
+    "s2-government-1-08",
+    "s2-government-1-07",
+    "s1-digital-technologies-3-10"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Public Corporations",
+   "from": [
+    "s2-government-2-01",
+    "s2-government-2-02",
+    "s2-government-2-03",
+    "s2-government-2-04"
+   ],
+   "lessons": 4
+  },
+  {
+   "action": "keep",
+   "topic": "Civil Service",
+   "from": [
+    "s2-government-1-09"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Civil Service Commission",
+   "from": [
+    "s2-government-1-10"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Local Government",
+   "from": [
+    "s2-government-2-05",
+    "s2-government-2-06",
+    "s2-government-2-07"
+   ],
+   "lessons": 3
+  },
+  {
+   "action": "adapt",
+   "topic": "Development of Political Parties in Nigeria",
+   "from": [
+    "s3-government-1-06",
+    "s3-government-1-07",
+    "s3-government-1-08",
+    "s3-government-1-09",
+    "s3-government-1-10"
+   ],
+   "lessons": 3
+  },
+  {
+   "action": "adapt",
+   "topic": "Federalism",
+   "from": [
+    "s3-government-1-01",
+    "s3-government-1-02"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Nigerian Federalism and Revenue Allocation",
+   "from": [
+    "s3-government-1-03"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Minority Issues and the Creation of States",
+   "from": [
+    "s3-government-1-04"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Inter-ethnic Rivalry and Issue of Secession",
+   "from": [
+    "s3-government-1-05"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Constitutional Development in Nigeria",
+   "from": [
+    "s2-government-3-05",
+    "s2-government-3-06",
+    "s2-government-3-07",
+    "s2-government-3-08"
+   ],
+   "lessons": 4
+  },
+  {
+   "action": "keep",
+   "topic": "1999 Nigerian Constitution",
+   "from": [
+    "s2-government-3-09",
+    "s2-government-3-10"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Pre-colonial Administration",
+   "from": [
+    "s2-government-2-08",
+    "s2-government-2-09",
+    "s2-government-2-10"
+   ],
+   "lessons": 3
+  },
+  {
+   "action": "keep",
+   "topic": "Colonial Administration",
+   "from": [
+    "s2-government-3-01",
+    "s2-government-3-02"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Nationalism",
+   "from": [
+    "s2-government-3-03",
+    "s2-government-3-04"
+   ],
+   "lessons": 2
+  }
+ ],
+ "note": "30 kept + 8; join public corporations (4 to 2), local government (3 to 2), pre-colonial rule and the constitutions to make room. lessons 0 = joined with the neighbouring topic, or its note is already counted.",
+ "checked": true
+}

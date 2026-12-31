@@ -1,0 +1,495 @@
+{
+ "set": "s1-agricultural-science",
+ "source": "lmis.nerdcportals.com.ng/viewer/sss_1/9",
+ "official": [
+  {
+   "theme": "Fundamentals of Agriculture",
+   "topic": "Concepts of Agriculture",
+   "subtopics": [
+    "meaning",
+    "origin",
+    "development from the stone age to today"
+   ],
+   "status": "partly",
+   "ours": [
+    "s1-agricultural-science-1-01",
+    "s1-history-1-08",
+    "j1-history-2-01"
+   ],
+   "why": "the meaning is taught // the history of farming, now only in History"
+  },
+  {
+   "theme": "Fundamentals of Agriculture",
+   "topic": "Forms of Farming",
+   "subtopics": [
+    "subsistence",
+    "commercial",
+    "mixed",
+    "arable"
+   ],
+   "status": "partly",
+   "ours": [
+    "s1-agricultural-science-1-02",
+    "j1-agricultural-science-1-04"
+   ],
+   "why": "subsistence and commercial are taught // mixed and arable farming, now in JSS 1"
+  },
+  {
+   "theme": "Fundamentals of Agriculture",
+   "topic": "Importance of Agriculture",
+   "subtopics": [
+    "importance",
+    "problems",
+    "solutions",
+    "prospects"
+   ],
+   "status": "here",
+   "ours": [
+    "s1-agricultural-science-1-01",
+    "s1-agricultural-science-1-03"
+   ],
+   "why": "taught fully"
+  },
+  {
+   "theme": "Fundamentals of Agriculture",
+   "topic": "Agricultural Laws and Reforms",
+   "subtopics": [
+    "Land Use Act",
+    "national programmes",
+    "land ownership",
+    "land use"
+   ],
+   "status": "here",
+   "ours": [
+    "s1-agricultural-science-1-04",
+    "s1-agricultural-science-1-06",
+    "s1-agricultural-science-1-07",
+    "s1-agricultural-science-1-09"
+   ],
+   "why": "taught fully"
+  },
+  {
+   "theme": "Agricultural Management",
+   "topic": "Agricultural Agencies",
+   "subtopics": [
+    "NALDA",
+    "SON",
+    "FADAMA",
+    "FAO",
+    "UNICEF",
+    "WHO",
+    "functions"
+   ],
+   "status": "partly",
+   "ours": [
+    "s1-agricultural-science-1-04",
+    "s1-agricultural-science-1-05"
+   ],
+   "why": "programmes, NGOs and FAO are taught // NALDA, SON, UNICEF and WHO and what they do for farming"
+  },
+  {
+   "theme": "Agricultural Management",
+   "topic": "Agricultural Development Programmes",
+   "subtopics": [
+    "OFN",
+    "ADP",
+    "others"
+   ],
+   "status": "here",
+   "ours": [
+    "s1-agricultural-science-1-04"
+   ],
+   "why": "taught fully"
+  },
+  {
+   "theme": "Agricultural Management",
+   "topic": "Crop and Animal Farming",
+   "subtopics": [
+    "maize",
+    "groundnut",
+    "cassava",
+    "vegetables",
+    "cattle",
+    "pigs"
+   ],
+   "status": "partly",
+   "ours": [
+    "s1-agricultural-science-3-06",
+    "s1-agricultural-science-3-07",
+    "s1-agricultural-science-3-08",
+    "s2-agricultural-science-3-03",
+    "s2-agricultural-science-3-04"
+   ],
+   "why": "crops are taught // cattle and pigs, now in SS 2, and vegetables"
+  },
+  {
+   "theme": "Agricultural Management",
+   "topic": "Cropping Systems",
+   "subtopics": [
+    "rotation",
+    "bush fallow",
+    "mixed and other systems"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s1-horticulture-and-crop-production-3-06",
+    "j2-agricultural-science-2-03",
+    "j2-agricultural-science-2-04"
+   ],
+   "why": "taught in Horticulture and in JSS 2"
+  },
+  {
+   "theme": "Agricultural Management",
+   "topic": "Soil Conservation",
+   "subtopics": [
+    "erosion",
+    "methods"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s2-geography-2-07",
+    "s2-biology-3-03"
+   ],
+   "why": "taught in Geography and Biology SS 2"
+  },
+  {
+   "theme": "Agricultural Management",
+   "topic": "Organic Farming",
+   "subtopics": [
+    "meaning",
+    "compost",
+    "benefits"
+   ],
+   "status": "partly",
+   "ours": [
+    "s1-horticulture-and-crop-production-2-03",
+    "s1-horticulture-and-crop-production-2-04"
+   ],
+   "why": "manure and compost are taught in Horticulture // organic farming as a system"
+  },
+  {
+   "theme": "Simple Tools and Farm Machinery",
+   "topic": "Simple Farm Tools",
+   "subtopics": [
+    "names",
+    "use"
+   ],
+   "status": "here",
+   "ours": [
+    "s1-agricultural-science-2-09"
+   ],
+   "why": "taught fully"
+  },
+  {
+   "theme": "Simple Tools and Farm Machinery",
+   "topic": "Maintenance of Farm Tools",
+   "subtopics": [
+    "cleaning",
+    "repair",
+    "storing"
+   ],
+   "status": "here",
+   "ours": [
+    "s1-agricultural-science-2-09"
+   ],
+   "why": "taught fully"
+  },
+  {
+   "theme": "Agricultural Value Chain",
+   "topic": "Agricultural Value Chain",
+   "subtopics": [
+    "meaning",
+    "importance"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s1-livestock-farming-1-01",
+    "j1-horticulture-and-crop-production-3-09"
+   ],
+   "why": "taught in Livestock Farming"
+  },
+  {
+   "theme": "Agricultural Value Chain",
+   "topic": "Actors and Stages",
+   "subtopics": [
+    "people",
+    "stages",
+    "services"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s1-livestock-farming-1-01"
+   ],
+   "why": "taught in Livestock Farming"
+  },
+  {
+   "theme": "Agricultural Value Chain",
+   "topic": "Opportunities, Challenges and Solutions",
+   "subtopics": [
+    "openings",
+    "problems",
+    "answers"
+   ],
+   "status": "missing",
+   "ours": [],
+   "why": "not found for the value chain in any class"
+  }
+ ],
+ "extra": [
+  {
+   "id": "s1-agricultural-science-1-08",
+   "topic": "Agricultural Ecology: The farm as an ecosystem",
+   "new_class": "none"
+  },
+  {
+   "id": "s1-agricultural-science-1-10",
+   "topic": "Agriculture and Industry: Agro-allied industries and how farm and factory need each other",
+   "new_class": "none (near to the value chain; useful there)"
+  },
+  {
+   "id": "s1-agricultural-science-2-01",
+   "topic": "Environmental Factors: Rainfall and Temperature: How rain and warmth decide what, when and where we plant",
+   "new_class": "SS 2 (Factors Affecting Crop Production)"
+  },
+  {
+   "id": "s1-agricultural-science-2-02",
+   "topic": "Environmental Factors: Light, Wind, Humidity, Slope and Living Things: How other factors act on crops and animals",
+   "new_class": "SS 2 (Factors Affecting Crop Production)"
+  },
+  {
+   "id": "s1-agricultural-science-2-03",
+   "topic": "Rock Formation: Igneous, sedimentary and metamorphic rocks and the soils they give",
+   "new_class": "SS 2 (Rock formation)"
+  },
+  {
+   "id": "s1-agricultural-science-2-04",
+   "topic": "Soil Formation: Weathering of rocks and the five factors that make a soil",
+   "new_class": "SS 2 (Soil formation and profile)"
+  },
+  {
+   "id": "s1-agricultural-science-2-05",
+   "topic": "Soil Profile: Horizons, how they develop and what a farmer reads in them",
+   "new_class": "SS 2 (Soil formation and profile)"
+  },
+  {
+   "id": "s1-agricultural-science-2-06",
+   "topic": "Composition of Soil: Mineral matter, organic matter, water, air and life in the soil",
+   "new_class": "SS 2 (Types, composition and properties of soil)"
+  },
+  {
+   "id": "s1-agricultural-science-2-07",
+   "topic": "Physical Properties of Soil: Texture, structure, drainage and the rise of water",
+   "new_class": "SS 2 (Types, composition and properties of soil)"
+  },
+  {
+   "id": "s1-agricultural-science-2-08",
+   "topic": "Chemical Properties of Soil: Soil reaction (pH), causes of acidity and liming",
+   "new_class": "SS 2 (Types, composition and properties of soil)"
+  },
+  {
+   "id": "s1-agricultural-science-2-10",
+   "topic": "Sources of Farm Power: Human, animal, engine, electric, sun, wind, water and biogas power",
+   "new_class": "SS 2 (Sources of farm power)"
+  },
+  {
+   "id": "s1-agricultural-science-3-01",
+   "topic": "Farm Machinery: The Tractor: Kinds, systems and power outlets of a tractor",
+   "new_class": "SS 2 (Farm machinery and implements)"
+  },
+  {
+   "id": "s1-agricultural-science-3-02",
+   "topic": "Farm Implements: Ploughs, harrows, ridgers, planters, sprayers and harvesters",
+   "new_class": "SS 2 (Farm machinery and implements)"
+  },
+  {
+   "id": "s1-agricultural-science-3-03",
+   "topic": "Care of Farm Machines: Maintenance practices and precautions",
+   "new_class": "SS 2 (Maintenance practice)"
+  },
+  {
+   "id": "s1-agricultural-science-3-04",
+   "topic": "Agricultural Mechanisation: Problems and Prospects: What holds machines back in Nigeria and what can change",
+   "new_class": "SS 2 (Problems of agricultural mechanization)"
+  },
+  {
+   "id": "s1-agricultural-science-3-05",
+   "topic": "Classification of Crops: Grouping by family, life, use, light and place of growth",
+   "new_class": "SS 2 (Classification of selected crops)"
+  },
+  {
+   "id": "s1-agricultural-science-3-09",
+   "topic": "Husbandry of Tree Crops: Oil palm and cocoa from nursery to first processing",
+   "new_class": "SS 2 (Cultivation of selected crops)"
+  },
+  {
+   "id": "s1-agricultural-science-3-10",
+   "topic": "Pasture and Forage Crops: Grasses and legumes for animals; making hay and silage",
+   "new_class": "SS 2 (Pasture and forage crops)"
+  }
+ ],
+ "fit": "rebuild the year",
+ "proposal": [
+  {
+   "action": "keep",
+   "topic": "Concepts of Agriculture",
+   "from": [
+    "s1-agricultural-science-1-01"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Concepts of Agriculture (what is lacking: the history of farming, now only in History)",
+   "from": [
+    "s1-history-1-08"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Forms of Farming",
+   "from": [
+    "s1-agricultural-science-1-02"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Forms of Farming (what is lacking: mixed and arable farming, now in JSS 1)",
+   "from": [
+    "j1-agricultural-science-1-04"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Importance of Agriculture",
+   "from": [
+    "s1-agricultural-science-1-01",
+    "s1-agricultural-science-1-03"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Agricultural Laws and Reforms",
+   "from": [
+    "s1-agricultural-science-1-04",
+    "s1-agricultural-science-1-06",
+    "s1-agricultural-science-1-07",
+    "s1-agricultural-science-1-09"
+   ],
+   "lessons": 4
+  },
+  {
+   "action": "keep",
+   "topic": "Agricultural Agencies",
+   "from": [
+    "s1-agricultural-science-1-04",
+    "s1-agricultural-science-1-05"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "write",
+   "topic": "Agricultural Agencies (what is lacking: NALDA, SON, UNICEF and WHO and what they do for farming)",
+   "from": [],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Agricultural Development Programmes",
+   "from": [
+    "s1-agricultural-science-1-04"
+   ],
+   "lessons": 0
+  },
+  {
+   "action": "keep",
+   "topic": "Crop and Animal Farming",
+   "from": [
+    "s1-agricultural-science-3-06",
+    "s1-agricultural-science-3-07",
+    "s1-agricultural-science-3-08"
+   ],
+   "lessons": 3
+  },
+  {
+   "action": "adapt",
+   "topic": "Crop and Animal Farming (what is lacking: cattle and pigs, now in SS 2, and vegetables)",
+   "from": [
+    "s2-agricultural-science-3-03",
+    "s2-agricultural-science-3-04"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "adapt",
+   "topic": "Cropping Systems",
+   "from": [
+    "s1-horticulture-and-crop-production-3-06",
+    "j2-agricultural-science-2-03",
+    "j2-agricultural-science-2-04"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Soil Conservation",
+   "from": [
+    "s2-geography-2-07",
+    "s2-biology-3-03"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Organic Farming (what is lacking: organic farming as a system)",
+   "from": [
+    "s1-horticulture-and-crop-production-2-03",
+    "s1-horticulture-and-crop-production-2-04"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Simple Farm Tools",
+   "from": [
+    "s1-agricultural-science-2-09"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Maintenance of Farm Tools",
+   "from": [
+    "s1-agricultural-science-2-09"
+   ],
+   "lessons": 0
+  },
+  {
+   "action": "adapt",
+   "topic": "Agricultural Value Chain",
+   "from": [
+    "s1-livestock-farming-1-01",
+    "j1-horticulture-and-crop-production-3-09"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Actors and Stages",
+   "from": [
+    "s1-livestock-farming-1-01"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "write",
+   "topic": "Opportunities, Challenges and Solutions",
+   "from": [],
+   "lessons": 1
+  }
+ ],
+ "checked": true
+}

@@ -1,0 +1,487 @@
+{
+ "set": "s1-chemistry",
+ "source": "lmis.nerdcportals.com.ng/viewer/sss_1/7",
+ "official": [
+  {
+   "theme": "The Chemical World",
+   "topic": "Introductory Concepts",
+   "subtopics": [
+    "meaning",
+    "scientific method",
+    "uses"
+   ],
+   "status": "here",
+   "ours": [
+    "s1-chemistry-1-01"
+   ],
+   "why": "taught fully"
+  },
+  {
+   "theme": "The Chemical World",
+   "topic": "Chemical Industry",
+   "subtopics": [
+    "kinds",
+    "raw materials",
+    "products"
+   ],
+   "status": "here",
+   "ours": [
+    "s1-chemistry-1-03"
+   ],
+   "why": "taught fully"
+  },
+  {
+   "theme": "The Chemical World",
+   "topic": "Branches of Chemistry",
+   "subtopics": [
+    "branches",
+    "careers"
+   ],
+   "status": "here",
+   "ours": [
+    "s1-chemistry-1-01"
+   ],
+   "why": "taught fully"
+  },
+  {
+   "theme": "The Chemical World",
+   "topic": "Standard Separation Techniques",
+   "subtopics": [
+    "filtration",
+    "evaporation",
+    "crystallisation",
+    "distillation",
+    "chromatography"
+   ],
+   "status": "here",
+   "ours": [
+    "s1-chemistry-1-05",
+    "s1-chemistry-1-06"
+   ],
+   "why": "taught fully (fractional crystallisation is one example to add)"
+  },
+  {
+   "theme": "The Chemical World",
+   "topic": "Chemical Hazards",
+   "subtopics": [
+    "kinds",
+    "symbols",
+    "handling",
+    "storing",
+    "disposal"
+   ],
+   "status": "partly",
+   "ours": [
+    "s1-chemistry-1-02"
+   ],
+   "why": "symbols and safe handling are taught // storing and disposing of chemicals"
+  },
+  {
+   "theme": "The Chemical World",
+   "topic": "Laboratory Safety Rules",
+   "subtopics": [
+    "rules",
+    "reasons"
+   ],
+   "status": "here",
+   "ours": [
+    "s1-chemistry-1-02"
+   ],
+   "why": "taught fully"
+  },
+  {
+   "theme": "The Chemical World",
+   "topic": "Symbols, Formulae and Equations",
+   "subtopics": [
+    "symbols",
+    "valency",
+    "formulae",
+    "balancing"
+   ],
+   "status": "here",
+   "ours": [
+    "s1-chemistry-2-01",
+    "s1-chemistry-2-02",
+    "s1-chemistry-2-03",
+    "s1-chemistry-2-05"
+   ],
+   "why": "taught fully"
+  },
+  {
+   "theme": "The Chemical World",
+   "topic": "Elements, Compounds and Mixtures",
+   "subtopics": [
+    "differences",
+    "examples"
+   ],
+   "status": "here",
+   "ours": [
+    "s1-chemistry-1-04"
+   ],
+   "why": "taught fully"
+  },
+  {
+   "theme": "The Chemical World",
+   "topic": "Particulate Nature of Matter",
+   "subtopics": [
+    "particles",
+    "states with plasma",
+    "change of state"
+   ],
+   "status": "partly",
+   "ours": [
+    "s1-chemistry-1-07",
+    "s1-chemistry-1-08"
+   ],
+   "why": "solid, liquid and gas are taught // plasma, one step to add to an existing lesson"
+  },
+  {
+   "theme": "The Chemical World",
+   "topic": "Atomic Structure",
+   "subtopics": [
+    "particles",
+    "shells",
+    "isotopes"
+   ],
+   "status": "here",
+   "ours": [
+    "s1-chemistry-1-09",
+    "s1-chemistry-1-10"
+   ],
+   "why": "taught fully"
+  },
+  {
+   "theme": "The Chemical World",
+   "topic": "Chemical Combination",
+   "subtopics": [
+    "conservation",
+    "constant, multiple and reciprocal proportions"
+   ],
+   "status": "partly",
+   "ours": [
+    "s1-chemistry-2-04"
+   ],
+   "why": "three laws are taught // the law of reciprocal proportions, one step to add to an existing lesson"
+  },
+  {
+   "theme": "The Chemical World",
+   "topic": "Chemical Bonds",
+   "subtopics": [
+    "ionic",
+    "covalent",
+    "metallic",
+    "weaker forces"
+   ],
+   "status": "here",
+   "ours": [
+    "s1-chemistry-2-06",
+    "s1-chemistry-2-07",
+    "s1-chemistry-2-08"
+   ],
+   "why": "taught fully"
+  },
+  {
+   "theme": "The Chemical World",
+   "topic": "Chemical Equilibrium",
+   "subtopics": [
+    "reversible reactions",
+    "Le Chatelier",
+    "factors",
+    "industry"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s2-chemistry-1-09",
+    "s2-chemistry-1-10"
+   ],
+   "why": "taught in our SS 2"
+  },
+  {
+   "theme": "The Chemical World",
+   "topic": "Gas Laws",
+   "subtopics": [
+    "Boyle",
+    "Charles",
+    "general equation",
+    "diffusion"
+   ],
+   "status": "here",
+   "ours": [
+    "s1-chemistry-2-09",
+    "s1-chemistry-2-10",
+    "s1-chemistry-3-01",
+    "s1-chemistry-3-02",
+    "s1-chemistry-3-03"
+   ],
+   "why": "taught fully"
+  },
+  {
+   "theme": "The Chemical World",
+   "topic": "Acids, Bases and Salts",
+   "subtopics": [
+    "properties",
+    "pH",
+    "making salts"
+   ],
+   "status": "here",
+   "ours": [
+    "s1-chemistry-3-04",
+    "s1-chemistry-3-05",
+    "s1-chemistry-3-06"
+   ],
+   "why": "taught fully"
+  },
+  {
+   "theme": "Chemistry and Environment",
+   "topic": "Water",
+   "subtopics": [
+    "sources",
+    "treatment",
+    "pollution"
+   ],
+   "status": "here",
+   "ours": [
+    "s1-chemistry-3-07"
+   ],
+   "why": "taught fully"
+  },
+  {
+   "theme": "Chemistry of Life",
+   "topic": "Carbon and its Compounds",
+   "subtopics": [
+    "allotropes",
+    "coal",
+    "gasification",
+    "oxides",
+    "carbonates",
+    "carbon cycle"
+   ],
+   "status": "partly",
+   "ours": [
+    "s1-chemistry-3-09",
+    "s1-chemistry-3-10"
+   ],
+   "why": "carbon, coal and coke are taught // gasification, one step to add to an existing lesson"
+  },
+  {
+   "theme": "Chemistry and Industry",
+   "topic": "Entrepreneurship in Chemistry",
+   "subtopics": [
+    "business ideas",
+    "plan"
+   ],
+   "status": "partly",
+   "ours": [
+    "s2-horticulture-and-crop-production-3-03",
+    "s3-chemistry-2-03",
+    "j1-home-economics-3-02"
+   ],
+   "why": "a business plan is taught in Horticulture, making soap in JSS 1 Home Economics and SS 3 Chemistry // a small business built on chemistry"
+  }
+ ],
+ "extra": [
+  {
+   "id": "s1-chemistry-3-08",
+   "topic": "Water: Hard and soft water",
+   "new_class": "SS 2 (Water: hardness)"
+  }
+ ],
+ "fit": "add lessons",
+ "proposal": [
+  {
+   "action": "keep",
+   "topic": "Introductory Concepts",
+   "from": [
+    "s1-chemistry-1-01"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Chemical Industry",
+   "from": [
+    "s1-chemistry-1-03"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Branches of Chemistry",
+   "from": [
+    "s1-chemistry-1-01"
+   ],
+   "lessons": 0
+  },
+  {
+   "action": "keep",
+   "topic": "Standard Separation Techniques",
+   "from": [
+    "s1-chemistry-1-05",
+    "s1-chemistry-1-06"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Chemical Hazards",
+   "from": [
+    "s1-chemistry-1-02"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "write",
+   "topic": "Chemical Hazards (what is lacking: storing and disposing of chemicals)",
+   "from": [],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Laboratory Safety Rules",
+   "from": [
+    "s1-chemistry-1-02"
+   ],
+   "lessons": 0
+  },
+  {
+   "action": "keep",
+   "topic": "Symbols, Formulae and Equations",
+   "from": [
+    "s1-chemistry-2-01",
+    "s1-chemistry-2-02",
+    "s1-chemistry-2-03",
+    "s1-chemistry-2-05"
+   ],
+   "lessons": 4
+  },
+  {
+   "action": "keep",
+   "topic": "Elements, Compounds and Mixtures",
+   "from": [
+    "s1-chemistry-1-04"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Particulate Nature of Matter",
+   "from": [
+    "s1-chemistry-1-07",
+    "s1-chemistry-1-08"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "adapt",
+   "topic": "Particulate Nature of Matter (what is lacking: plasma, one step to add to an existing lesson)",
+   "from": [
+    "s1-chemistry-1-07",
+    "s1-chemistry-1-08"
+   ],
+   "lessons": 0
+  },
+  {
+   "action": "keep",
+   "topic": "Atomic Structure",
+   "from": [
+    "s1-chemistry-1-09",
+    "s1-chemistry-1-10"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Chemical Combination",
+   "from": [
+    "s1-chemistry-2-04"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Chemical Combination (what is lacking: the law of reciprocal proportions, one step to add to an existing lesson)",
+   "from": [
+    "s1-chemistry-2-04"
+   ],
+   "lessons": 0
+  },
+  {
+   "action": "keep",
+   "topic": "Chemical Bonds",
+   "from": [
+    "s1-chemistry-2-06",
+    "s1-chemistry-2-07",
+    "s1-chemistry-2-08"
+   ],
+   "lessons": 3
+  },
+  {
+   "action": "adapt",
+   "topic": "Chemical Equilibrium",
+   "from": [
+    "s2-chemistry-1-09",
+    "s2-chemistry-1-10"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Gas Laws",
+   "from": [
+    "s1-chemistry-2-09",
+    "s1-chemistry-2-10",
+    "s1-chemistry-3-01",
+    "s1-chemistry-3-02",
+    "s1-chemistry-3-03"
+   ],
+   "lessons": 5
+  },
+  {
+   "action": "keep",
+   "topic": "Acids, Bases and Salts",
+   "from": [
+    "s1-chemistry-3-04",
+    "s1-chemistry-3-05",
+    "s1-chemistry-3-06"
+   ],
+   "lessons": 3
+  },
+  {
+   "action": "keep",
+   "topic": "Water",
+   "from": [
+    "s1-chemistry-3-07"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Carbon and its Compounds",
+   "from": [
+    "s1-chemistry-3-09",
+    "s1-chemistry-3-10"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "adapt",
+   "topic": "Carbon and its Compounds (what is lacking: gasification, one step to add to an existing lesson)",
+   "from": [
+    "s1-chemistry-3-09",
+    "s1-chemistry-3-10"
+   ],
+   "lessons": 0
+  },
+  {
+   "action": "adapt",
+   "topic": "Entrepreneurship in Chemistry (what is lacking: small businesses with chemistry such as soap)",
+   "from": [
+    "s2-horticulture-and-crop-production-3-03",
+    "j1-home-economics-3-02",
+    "s3-chemistry-2-03"
+   ],
+   "lessons": 1
+  }
+ ],
+ "checked": true
+}

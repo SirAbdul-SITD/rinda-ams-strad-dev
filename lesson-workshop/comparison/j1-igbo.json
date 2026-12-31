@@ -1,0 +1,322 @@
+{
+ "set": "j1-igbo",
+ "source": "https://lmis.nerdcportals.com.ng/viewer/jss_1/4",
+ "official": [
+  {
+   "theme": "Asụsụ",
+   "topic": "Ndị Igbo na Asụsụ Ha",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "j1-igbo-1-03"
+   ],
+   "why": "Taught fully."
+  },
+  {
+   "theme": "Omenala",
+   "topic": "Edemede nkọwa: Ịgụ nwa aha",
+   "subtopics": [],
+   "status": "elsewhere",
+   "ours": [
+    "p5-igbo-2-04",
+    "j2-igbo-2-08"
+   ],
+   "why": "The ceremony is taught in Primary 5, the names in JSS 2."
+  },
+  {
+   "theme": "Omenala",
+   "topic": "Emume mmọnwụ",
+   "subtopics": [],
+   "status": "partly",
+   "ours": [
+    "j1-igbo-3-09"
+   ],
+   "why": "Masquerades are named in one line of the New Yam lesson."
+  },
+  {
+   "theme": "Asụsụ",
+   "topic": "Ọrụ ụtọasụsụ",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "j1-igbo-3-03"
+   ],
+   "why": "Verbs in past, present and future."
+  },
+  {
+   "theme": "Omenala",
+   "topic": "Ezi akparamagwa",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "j1-igbo-1-09",
+    "j1-igbo-3-07"
+   ],
+   "why": "Two lessons."
+  },
+  {
+   "theme": "Asụsụ",
+   "topic": "Mgbanwe ọdịdị ihu ígwē",
+   "subtopics": [],
+   "status": "partly",
+   "ours": [
+    "j1-igbo-2-08",
+    "p5-igbo-1-04"
+   ],
+   "why": "A poem on rain here and a passage on an umbrella in Primary 5 give words for weather; the change of weather and climate is not taught."
+  },
+  {
+   "theme": "Agụmagụ",
+   "topic": "Agụmagụ ọdịnala: abụ, akụkọ ifo, ejije",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "j1-igbo-1-07",
+    "j1-igbo-2-08",
+    "j1-igbo-3-05"
+   ],
+   "why": "One lesson for each."
+  },
+  {
+   "theme": "Asụsụ",
+   "topic": "Edemede leta",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "j1-igbo-3-06"
+   ],
+   "why": "Letter to a friend is full; the formal one is in j3-igbo-2-02."
+  },
+  {
+   "theme": "Asụsụ",
+   "topic": "Edemede akọmakọ",
+   "subtopics": [],
+   "status": "elsewhere",
+   "ours": [
+    "j2-igbo-2-10"
+   ],
+   "why": "Taught in our JSS 2 set."
+  },
+  {
+   "theme": "Asụsụ",
+   "topic": "Edemede nkọwa",
+   "subtopics": [],
+   "status": "elsewhere",
+   "ours": [
+    "j2-igbo-1-10"
+   ],
+   "why": "Taught in our JSS 2 set; here only guided writing."
+  },
+  {
+   "theme": "Asụsụ",
+   "topic": "Ngwa nkụzi dijital",
+   "subtopics": [],
+   "status": "partly",
+   "ours": [
+    "j1-igbo-3-01",
+    "j3-igbo-2-08"
+   ],
+   "why": "Means of communication here, writing Igbo on the phone in JSS 3; learning tools are missing."
+  }
+ ],
+ "extra": [
+  {
+   "id": "j1-igbo-1-01",
+   "topic": "Abịchịị Igbo: The Igbo alphabet: 36 letters, 8 vowels and 28 consonants",
+   "new_class": "none"
+  },
+  {
+   "id": "j1-igbo-1-02",
+   "topic": "Ndakọrịta Ụdaume: Vowel harmony: which vowels stand together in a word",
+   "new_class": "none"
+  },
+  {
+   "id": "j1-igbo-1-04",
+   "topic": "Nsoroedide Igbo: How to spell and separate Igbo words",
+   "new_class": "none"
+  },
+  {
+   "id": "j1-igbo-1-05",
+   "topic": "Agụmagụ: Njirimara na Nkenụdị Ya: Literature: its marks and its kinds today",
+   "new_class": "none"
+  },
+  {
+   "id": "j1-igbo-1-06",
+   "topic": "Ahịrịmfe: Simple sentences: who does it, and what is done",
+   "new_class": "none"
+  },
+  {
+   "id": "j1-igbo-1-08",
+   "topic": "Ọnụọgụgụ 1 ruo 100: Numbers from 1 to 100",
+   "new_class": "none"
+  },
+  {
+   "id": "j1-igbo-1-10",
+   "topic": "Edemede Nduzi: Ezinaụlọ M: Guided composition: my family",
+   "new_class": "none"
+  },
+  {
+   "id": "j1-igbo-2-01",
+   "topic": "Ahịrịmfe nke Abụọ: Simple sentences II: the thing acted on, saying no, asking",
+   "new_class": "none"
+  },
+  {
+   "id": "j1-igbo-2-02",
+   "topic": "Ọnụọgụgụ 101 ruo 500: Numbers from 101 to 500",
+   "new_class": "none"
+  },
+  {
+   "id": "j1-igbo-2-03",
+   "topic": "Akaraedemede: Punctuation marks",
+   "new_class": "none"
+  },
+  {
+   "id": "j1-igbo-2-04",
+   "topic": "Nrụkọrịta Ọrụ na Uru Ọ Bara: Working together and its benefits",
+   "new_class": "none"
+  },
+  {
+   "id": "j1-igbo-2-05",
+   "topic": "Ilu: Proverbs and what they teach",
+   "new_class": "none"
+  },
+  {
+   "id": "j1-igbo-2-06",
+   "topic": "Ihe Ụmụaka Na-eme: A talk about what children do",
+   "new_class": "none"
+  },
+  {
+   "id": "j1-igbo-2-07",
+   "topic": "Akaọrụ Ndị Igbo: Occupations of the Igbo, old and new",
+   "new_class": "none"
+  },
+  {
+   "id": "j1-igbo-2-09",
+   "topic": "Ahụike Ndị Ntorobịa: The health of young people",
+   "new_class": "none"
+  },
+  {
+   "id": "j1-igbo-2-10",
+   "topic": "Ụdaolu: Tone: how the voice changes the meaning of a word",
+   "new_class": "none"
+  },
+  {
+   "id": "j1-igbo-3-02",
+   "topic": "Mkpọaha: Nouns and how Igbo shows one and many",
+   "new_class": "none"
+  },
+  {
+   "id": "j1-igbo-3-04",
+   "topic": "Agwụgwa: Riddles: play with words",
+   "new_class": "none"
+  },
+  {
+   "id": "j1-igbo-3-08",
+   "topic": "Iduuazị: Osisi Mango: Prose: reading a short story with understanding",
+   "new_class": "none"
+  },
+  {
+   "id": "j1-igbo-3-10",
+   "topic": "Edemede Nduzi: Ụlọ Akwụkwọ M: Guided composition: my school, and looking back on the year",
+   "new_class": "none"
+  }
+ ],
+ "fit": "add lessons",
+ "proposal": [
+  {
+   "action": "keep",
+   "topic": "Ndị Igbo na Asụsụ Ha",
+   "from": [
+    "j1-igbo-1-03"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Edemede nkọwa: Ịgụ nwa aha",
+   "from": [
+    "p5-igbo-2-04",
+    "j2-igbo-2-08"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "write",
+   "topic": "Emume mmọnwụ",
+   "from": [
+    "j1-igbo-3-09"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Ọrụ ụtọasụsụ",
+   "from": [
+    "j1-igbo-3-03"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Ezi akparamagwa",
+   "from": [
+    "j1-igbo-1-09",
+    "j1-igbo-3-07"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "write",
+   "topic": "Mgbanwe ọdịdị ihu ígwē",
+   "from": [
+    "j1-igbo-2-08",
+    "p5-igbo-1-04"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Agụmagụ ọdịnala: abụ, akụkọ ifo, ejije",
+   "from": [
+    "j1-igbo-1-07",
+    "j1-igbo-2-08",
+    "j1-igbo-3-05"
+   ],
+   "lessons": 3
+  },
+  {
+   "action": "keep",
+   "topic": "Edemede leta",
+   "from": [
+    "j1-igbo-3-06"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Edemede akọmakọ",
+   "from": [
+    "j2-igbo-2-10"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Edemede nkọwa",
+   "from": [
+    "j2-igbo-1-10"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Ngwa nkụzi dijital",
+   "from": [
+    "j1-igbo-3-01",
+    "j3-igbo-2-08"
+   ],
+   "lessons": 1
+  }
+ ],
+ "checked": true
+}

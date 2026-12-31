@@ -1,0 +1,504 @@
+{
+ "set": "p2-hausa",
+ "source": "https://lmis.nerdcportals.com.ng/viewer/pry_2/3",
+ "official": [
+  {
+   "theme": "Shirin Fara Karatu",
+   "topic": "Dokokin Makaranta",
+   "subtopics": [
+    "school rules"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "p1-hausa-3-09"
+   ],
+   "why": "Taught in Primary 1; here only keeping the place clean (p2-hausa-2-03)."
+  },
+  {
+   "theme": "Karatu da Rubutu",
+   "topic": "Ginin Gaɓa Mai Haruffa Biyu da Uku",
+   "subtopics": [
+    "syllables",
+    "ai and au"
+   ],
+   "status": "partly",
+   "ours": [
+    "p2-hausa-1-09",
+    "p2-hausa-2-02",
+    "p2-hausa-2-09"
+   ],
+   "why": "Syllables of two letters; ai and au are not taught."
+  },
+  {
+   "theme": "Karatu da Rubutu",
+   "topic": "Ginin Kalma",
+   "subtopics": [
+    "building words"
+   ],
+   "status": "here",
+   "ours": [
+    "p2-hausa-1-09",
+    "p2-hausa-3-08"
+   ],
+   "why": "Fully taught."
+  },
+  {
+   "theme": "Karatu da Rubutu",
+   "topic": "Ginin Jumla",
+   "subtopics": [
+    "sentences of three and four words"
+   ],
+   "status": "here",
+   "ours": [
+    "p2-hausa-3-05",
+    "p2-hausa-3-10"
+   ],
+   "why": "Fully taught."
+  },
+  {
+   "theme": "Karatu da Rubutu",
+   "topic": "Auna Fahimta",
+   "subtopics": [
+    "reading and answering"
+   ],
+   "status": "here",
+   "ours": [
+    "p2-hausa-3-05"
+   ],
+   "why": "The skill is there; the list wants a text on technology and crafts."
+  },
+  {
+   "theme": "Karatu da Rubutu",
+   "topic": "Sassauƙan Zane",
+   "subtopics": [
+    "a simple drawing and talk about it"
+   ],
+   "status": "partly",
+   "ours": [
+    "p2-hausa-3-08",
+    "p2-hausa-3-10"
+   ],
+   "why": "Pupils write the name of a picture; they do not yet talk about their own drawing."
+  },
+  {
+   "theme": "Karatu da Rubutu",
+   "topic": "Sauƙaƙan Jumloli",
+   "subtopics": [
+    "need",
+    "wish"
+   ],
+   "status": "partly",
+   "ours": [
+    "p2-hausa-1-03"
+   ],
+   "why": "Only the words for I like."
+  },
+  {
+   "theme": "Karatu da Rubutu",
+   "topic": "Tatsuniya",
+   "subtopics": [
+    "tale"
+   ],
+   "status": "here",
+   "ours": [
+    "p2-hausa-1-10",
+    "p2-hausa-3-07"
+   ],
+   "why": "Fully taught."
+  },
+  {
+   "theme": "Karatu da Rubutu",
+   "topic": "Ginin Jumla ta Hanyar Tambaya da Amsa",
+   "subtopics": [
+    "question and answer"
+   ],
+   "status": "here",
+   "ours": [
+    "p2-hausa-2-05",
+    "p2-hausa-1-06"
+   ],
+   "why": "Fully taught."
+  },
+  {
+   "theme": "Harshe",
+   "topic": "Sauƙaƙan Jumloli (introducing)",
+   "subtopics": [
+    "sentences about myself"
+   ],
+   "status": "here",
+   "ours": [
+    "p2-hausa-1-01"
+   ],
+   "why": "Fully taught."
+  },
+  {
+   "theme": "Harshe",
+   "topic": "Kalmomi da Jumlolin Godiya da Ƙarfafawa",
+   "subtopics": [
+    "thanks",
+    "encouragement"
+   ],
+   "status": "partly",
+   "ours": [
+    "p2-hausa-1-03",
+    "p2-hausa-3-09"
+   ],
+   "why": "Thanks is used, and has a lesson in Primary 1; words of encouragement are missing."
+  },
+  {
+   "theme": "Harshe",
+   "topic": "Gaisuwa",
+   "subtopics": [
+    "greetings"
+   ],
+   "status": "here",
+   "ours": [
+    "p2-hausa-1-02"
+   ],
+   "why": "Fully taught."
+  },
+  {
+   "theme": "Harshe",
+   "topic": "Ƙidaya 1 zuwa 200",
+   "subtopics": [
+    "counting to 200"
+   ],
+   "status": "partly",
+   "ours": [
+    "p2-hausa-1-07",
+    "p2-hausa-3-01"
+   ],
+   "why": "Only to 20 and in tens to 50."
+  },
+  {
+   "theme": "Harshe",
+   "topic": "Alamomin Hanya",
+   "subtopics": [
+    "road signs"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "p6-hausa-3-02"
+   ],
+   "why": "Taught only in Primary 6."
+  },
+  {
+   "theme": "Harshe",
+   "topic": "Manyan Launuka da Ƙananan Launuka",
+   "subtopics": [
+    "main and mixed colours"
+   ],
+   "status": "partly",
+   "ours": [
+    "p1-hausa-3-06"
+   ],
+   "why": "Five colours in Primary 1; mixed colours nowhere in Hausa."
+  },
+  {
+   "theme": "Harshe",
+   "topic": "Watannin Shekara",
+   "subtopics": [
+    "months"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "p4-hausa-3-02"
+   ],
+   "why": "Taught in Primary 4."
+  },
+  {
+   "theme": "Harshe",
+   "topic": "Na'urorin Zamani Na Koyon Karatu",
+   "subtopics": [
+    "modern devices for learning"
+   ],
+   "status": "partly",
+   "ours": [
+    "p6-hausa-2-01",
+    "p6-hausa-3-01"
+   ],
+   "why": "Primary 6 names phone, radio, television and other devices; their use for learning to read is not taught."
+  },
+  {
+   "theme": "Harshe",
+   "topic": "Sauƙaƙan Jumlolin Umarni",
+   "subtopics": [
+    "commands"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "p1-hausa-1-04",
+    "p1-hausa-3-09"
+   ],
+   "why": "Taught in Primary 1."
+  },
+  {
+   "theme": "Harshe",
+   "topic": "Gabatar da Kai",
+   "subtopics": [
+    "introducing oneself"
+   ],
+   "status": "here",
+   "ours": [
+    "p2-hausa-1-01"
+   ],
+   "why": "Fully taught."
+  },
+  {
+   "theme": "Harshe",
+   "topic": "Mahawara",
+   "subtopics": [
+    "debate"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "j1-hausa-3-10"
+   ],
+   "why": "JSS 1 teaches reasons for and against and a spoken debate; must be made much easier."
+  }
+ ],
+ "extra": [
+  {
+   "id": "p2-hausa-1-04",
+   "topic": "Reading the letters g, h, l and y",
+   "new_class": "none found in the new lists of Primary 1 and Primary 2"
+  },
+  {
+   "id": "p2-hausa-1-05",
+   "topic": "Writing the round letters on the lines",
+   "new_class": "none found in the new lists of Primary 1 and Primary 2"
+  },
+  {
+   "id": "p2-hausa-1-08",
+   "topic": "Things in the house and what we use them for",
+   "new_class": "none found in the new lists of Primary 1 and Primary 2"
+  },
+  {
+   "id": "p2-hausa-2-01",
+   "topic": "Reading the letters f, j, w, z and c",
+   "new_class": "none found in the new lists of Primary 1 and Primary 2"
+  },
+  {
+   "id": "p2-hausa-2-03",
+   "topic": "Keeping our surroundings clean",
+   "new_class": "none found in the new lists of Primary 1 and Primary 2"
+  },
+  {
+   "id": "p2-hausa-2-04",
+   "topic": "Riddles: what is it?",
+   "new_class": "none found in the new lists of Primary 1 and Primary 2"
+  },
+  {
+   "id": "p2-hausa-2-06",
+   "topic": "Traditional games that children play",
+   "new_class": "none found in the new lists of Primary 1 and Primary 2"
+  },
+  {
+   "id": "p2-hausa-2-07",
+   "topic": "Caring for a baby, an old person and a sick person",
+   "new_class": "none found in the new lists of Primary 1 and Primary 2"
+  },
+  {
+   "id": "p2-hausa-2-08",
+   "topic": "Easy proverbs and wise sayings",
+   "new_class": "none found in the new lists of Primary 1 and Primary 2"
+  },
+  {
+   "id": "p2-hausa-2-10",
+   "topic": "A little play: the hen is lost",
+   "new_class": "none found in the new lists of Primary 1 and Primary 2"
+  },
+  {
+   "id": "p2-hausa-3-02",
+   "topic": "One and many: more names of things",
+   "new_class": "none found in the new lists of Primary 1 and Primary 2"
+  },
+  {
+   "id": "p2-hausa-3-03",
+   "topic": "Writing the tall letters and the letters with a hook",
+   "new_class": "none found in the new lists of Primary 1 and Primary 2"
+  },
+  {
+   "id": "p2-hausa-3-04",
+   "topic": "Compassion: feeling with others and helping them",
+   "new_class": "none found in the new lists of Primary 1 and Primary 2"
+  },
+  {
+   "id": "p2-hausa-3-06",
+   "topic": "Action words for yesterday, today and tomorrow",
+   "new_class": "none found in the new lists of Primary 1 and Primary 2"
+  }
+ ],
+ "fit": "rebuild the year",
+ "proposal": [
+  {
+   "action": "adapt",
+   "topic": "Dokokin Makaranta",
+   "from": [
+    "p1-hausa-3-09"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "write",
+   "topic": "Ginin Gaɓa Mai Haruffa Biyu da Uku",
+   "from": [
+    "p2-hausa-2-02"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Ginin Kalma",
+   "from": [
+    "p2-hausa-1-09",
+    "p2-hausa-3-08"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Ginin Jumla",
+   "from": [
+    "p2-hausa-3-05",
+    "p2-hausa-3-10"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Auna Fahimta",
+   "from": [
+    "p2-hausa-3-05"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Sassauƙan Zane",
+   "from": [
+    "p2-hausa-3-10"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Sauƙaƙan Jumloli",
+   "from": [
+    "p2-hausa-1-03",
+    "p1-hausa-2-10"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Tatsuniya",
+   "from": [
+    "p2-hausa-1-10",
+    "p2-hausa-3-07"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Ginin Jumla ta Hanyar Tambaya da Amsa",
+   "from": [
+    "p2-hausa-2-05",
+    "p2-hausa-1-06"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Sauƙaƙan Jumloli (introducing)",
+   "from": [
+    "p2-hausa-1-01"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Kalmomi da Jumlolin Godiya da Ƙarfafawa",
+   "from": [
+    "p1-hausa-2-08"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Gaisuwa",
+   "from": [
+    "p2-hausa-1-02"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Ƙidaya 1 zuwa 200",
+   "from": [
+    "p3-hausa-1-06",
+    "p4-hausa-1-01"
+   ],
+   "lessons": 3
+  },
+  {
+   "action": "adapt",
+   "topic": "Alamomin Hanya",
+   "from": [
+    "p6-hausa-3-02"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Manyan Launuka da Ƙananan Launuka",
+   "from": [
+    "p1-hausa-3-06"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Watannin Shekara",
+   "from": [
+    "p4-hausa-3-02"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "write",
+   "topic": "Na'urorin Zamani Na Koyon Karatu",
+   "from": [
+    "p6-hausa-2-01",
+    "p6-hausa-3-01"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Sauƙaƙan Jumlolin Umarni",
+   "from": [
+    "p1-hausa-1-04",
+    "p3-hausa-3-01"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Gabatar da Kai",
+   "from": [
+    "p2-hausa-1-01"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Mahawara",
+   "from": [
+    "j1-hausa-3-10"
+   ],
+   "lessons": 1
+  }
+ ],
+ "checked": true
+}

@@ -1,0 +1,431 @@
+{
+ "set": "p4-igbo",
+ "source": "https://lmis.nerdcportals.com.ng/viewer/pry_4/4",
+ "official": [
+  {
+   "theme": "Omenala, nsiniwu na ezi ụkpụrụ",
+   "topic": "Ejiji",
+   "subtopics": [
+    "dress"
+   ],
+   "status": "here",
+   "ours": [
+    "p4-igbo-1-06",
+    "p4-igbo-2-06"
+   ],
+   "why": "Taught."
+  },
+  {
+   "theme": "Omenala, nsiniwu na ezi ụkpụrụ",
+   "topic": "Mkpụrụosisi",
+   "subtopics": [
+    "trees and fruits"
+   ],
+   "status": "partly",
+   "ours": [
+    "p4-igbo-1-08",
+    "p1-igbo-3-05"
+   ],
+   "why": "A poem names what a tree gives; fruits are food words of Primary 1."
+  },
+  {
+   "theme": "Ekwurunọnụ na nnyocha agụmagụ",
+   "topic": "Nkọwa onwe",
+   "subtopics": [
+    "speaking about oneself"
+   ],
+   "status": "here",
+   "ours": [
+    "p4-igbo-1-07"
+   ],
+   "why": "Taught."
+  },
+  {
+   "theme": "Ekwurunọnụ na nnyocha agụmagụ",
+   "topic": "Nkwupụta uche",
+   "subtopics": [
+    "a school excursion"
+   ],
+   "status": "missing",
+   "ours": [],
+   "why": "No note on an excursion."
+  },
+  {
+   "theme": "Omenala, nsiniwu na ezi ụkpụrụ",
+   "topic": "Ezinụlọ",
+   "subtopics": [
+    "duties of father, mother and children"
+   ],
+   "status": "partly",
+   "ours": [
+    "p1-igbo-2-01",
+    "j1-igbo-1-10"
+   ],
+   "why": "The members of the family are taught; their duties are not a lesson of a primary note."
+  },
+  {
+   "theme": "Omenala, nsiniwu na ezi ụkpụrụ",
+   "topic": "Aghọtaazaa",
+   "subtopics": [
+    "a text on family and relatives"
+   ],
+   "status": "partly",
+   "ours": [
+    "p4-igbo-1-04",
+    "p4-igbo-3-02"
+   ],
+   "why": "Reading with questions is taught, one text is on a grandfather's farm."
+  },
+  {
+   "theme": "",
+   "topic": "Mmepụta mkpụrụokwu",
+   "subtopics": [
+    "making simple words"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "p3-igbo-1-02"
+   ],
+   "why": "Taught in Primary 3."
+  },
+  {
+   "theme": "",
+   "topic": "Leta nkeonye",
+   "subtopics": [
+    "personal letter"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "j1-igbo-3-06",
+    "j2-igbo-2-05"
+   ],
+   "why": "Taught in JSS 1 and 2."
+  },
+  {
+   "theme": "",
+   "topic": "Edemede nkọwasị",
+   "subtopics": [
+    "a visit to the bank"
+   ],
+   "status": "partly",
+   "ours": [
+    "p4-igbo-1-02"
+   ],
+   "why": "Describing is taught; the bank is in no note."
+  },
+  {
+   "theme": "",
+   "topic": "Edemede akụkọ",
+   "subtopics": [
+    "a football match"
+   ],
+   "status": "partly",
+   "ours": [
+    "p5-igbo-2-09",
+    "j2-igbo-2-10"
+   ],
+   "why": "Story writing is taught in Primary 5; no match report."
+  },
+  {
+   "theme": "Mbipụta na ederede",
+   "topic": "Words that show relations",
+   "subtopics": [
+    "greeting",
+    "prayer"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "p1-igbo-1-01",
+    "p3-igbo-2-05"
+   ],
+   "why": "Taught in Primary 1 and 3."
+  },
+  {
+   "theme": "Mbipụta na ederede",
+   "topic": "Matching words with pictures",
+   "subtopics": [],
+   "status": "elsewhere",
+   "ours": [
+    "p1-igbo-3-01"
+   ],
+   "why": "Taught in Primary 1."
+  },
+  {
+   "theme": "Mmata mkpụrụụdaasụsụ",
+   "topic": "Speech sounds",
+   "subtopics": [],
+   "status": "elsewhere",
+   "ours": [
+    "j1-igbo-1-01",
+    "j1-igbo-1-02"
+   ],
+   "why": "Taught in JSS 1."
+  },
+  {
+   "theme": "Mmata mkpụrụụdaasụsụ",
+   "topic": "Ọnụọgụgụ",
+   "subtopics": [
+    "1 to 500"
+   ],
+   "status": "partly",
+   "ours": [
+    "p4-igbo-1-01",
+    "p6-igbo-1-01",
+    "j1-igbo-2-02"
+   ],
+   "why": "Our lesson stops at 200."
+  },
+  {
+   "theme": "Mmata mkpụrụụdaasụsụ",
+   "topic": "Mgbakọ na mwepụ",
+   "subtopics": [
+    "adding and taking away"
+   ],
+   "status": "here",
+   "ours": [
+    "p4-igbo-2-01"
+   ],
+   "why": "Taught."
+  }
+ ],
+ "extra": [
+  {
+   "id": "p4-igbo-1-03",
+   "topic": "Good behaviour and bad behaviour",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p4-igbo-1-05",
+   "topic": "Riddles I: five new riddles to think about",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p4-igbo-1-09",
+   "topic": "Buying and selling I: goods and prices",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p4-igbo-1-10",
+   "topic": "A folktale: why the bat flies at night",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p4-igbo-2-02",
+   "topic": "Occupations I: the worker, the tool and the thing made",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p4-igbo-2-03",
+   "topic": "Buying and selling II: asking for a better price and counting the change",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p4-igbo-2-04",
+   "topic": "Reading and understanding II: the tailor",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p4-igbo-2-05",
+   "topic": "Igbo foods: how soup is cooked",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p4-igbo-2-07",
+   "topic": "Proverbs I: people and what they do",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p4-igbo-2-08",
+   "topic": "Guided composition II: my friend",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p4-igbo-2-09",
+   "topic": "A short play: who will sweep the class?",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p4-igbo-2-10",
+   "topic": "A work song with a leader and a group",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p4-igbo-3-01",
+   "topic": "Describing things II: where is it?",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p4-igbo-3-03",
+   "topic": "A folktale: Tortoise and the pot of wisdom",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p4-igbo-3-04",
+   "topic": "Good behaviour: saying sorry and making peace",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p4-igbo-3-05",
+   "topic": "Proverbs II: home and companions",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p4-igbo-3-06",
+   "topic": "Occupations II: what do you want to be?",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p4-igbo-3-07",
+   "topic": "Marks of the Igbo: things in the house in the old days",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p4-igbo-3-08",
+   "topic": "A short play: at the clinic",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p4-igbo-3-09",
+   "topic": "Riddles II: we make our own riddles",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p4-igbo-3-10",
+   "topic": "Guided composition III and class show: what I have learnt",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  }
+ ],
+ "fit": "rebuild the year",
+ "proposal": [
+  {
+   "action": "keep",
+   "topic": "Ejiji",
+   "from": [
+    "p4-igbo-1-06",
+    "p4-igbo-2-06"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "adapt",
+   "topic": "Mkpụrụosisi",
+   "from": [
+    "p4-igbo-1-08",
+    "p1-igbo-3-05"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Nkọwa onwe",
+   "from": [
+    "p4-igbo-1-07"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "write",
+   "topic": "Nkwupụta uche",
+   "from": [],
+   "lessons": 2
+  },
+  {
+   "action": "adapt",
+   "topic": "Ezinụlọ",
+   "from": [
+    "p1-igbo-2-01",
+    "j1-igbo-1-10"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "adapt",
+   "topic": "Aghọtaazaa",
+   "from": [
+    "p4-igbo-1-04",
+    "p4-igbo-3-02"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "adapt",
+   "topic": "Mmepụta mkpụrụokwu",
+   "from": [
+    "p3-igbo-1-02"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "adapt",
+   "topic": "Leta nkeonye",
+   "from": [
+    "j1-igbo-3-06",
+    "j2-igbo-2-05"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "adapt",
+   "topic": "Edemede nkọwasị",
+   "from": [
+    "p4-igbo-1-02"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "adapt",
+   "topic": "Edemede akụkọ",
+   "from": [
+    "p5-igbo-2-09",
+    "j2-igbo-2-10"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "adapt",
+   "topic": "Words that show relations",
+   "from": [
+    "p1-igbo-1-01",
+    "p3-igbo-2-05"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "adapt",
+   "topic": "Matching words with pictures",
+   "from": [
+    "p1-igbo-3-01"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Speech sounds",
+   "from": [
+    "j1-igbo-1-01",
+    "j1-igbo-1-02"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "adapt",
+   "topic": "Ọnụọgụgụ",
+   "from": [
+    "p4-igbo-1-01",
+    "p6-igbo-1-01",
+    "j1-igbo-2-02"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Mgbakọ na mwepụ",
+   "from": [
+    "p4-igbo-2-01"
+   ],
+   "lessons": 1
+  }
+ ],
+ "note": "The theme of four topics could not be told from the contents page and is left empty. A teacher of Igbo should read the verdicts.",
+ "checked": true
+}

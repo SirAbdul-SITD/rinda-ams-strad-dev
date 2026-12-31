@@ -1,0 +1,504 @@
+{
+ "set": "p5-hausa",
+ "source": "https://lmis.nerdcportals.com.ng/viewer/pry_5/3",
+ "official": [
+  {
+   "theme": "Harshe",
+   "topic": "Fasaha da ƙere-ƙere",
+   "subtopics": [],
+   "status": "partly",
+   "ours": [
+    "p6-hausa-2-01",
+    "p6-hausa-3-01",
+    "j1-hausa-3-09"
+   ],
+   "why": "Phone, social media and sending messages are taught in Primary 6; the meaning and importance of technology are only touched; drawing a phone, car or plane is missing."
+  },
+  {
+   "theme": "Harshe",
+   "topic": "Kwamfuta",
+   "subtopics": [],
+   "status": "missing",
+   "ours": [],
+   "why": "No Hausa note on the computer."
+  },
+  {
+   "theme": "Harshe",
+   "topic": "Intanet",
+   "subtopics": [],
+   "status": "elsewhere",
+   "ours": [
+    "p6-hausa-3-01"
+   ],
+   "why": "Taught in Primary 6."
+  },
+  {
+   "theme": "Harshe",
+   "topic": "Wayar Hannu",
+   "subtopics": [],
+   "status": "elsewhere",
+   "ours": [
+    "p6-hausa-2-01",
+    "p6-hausa-3-01"
+   ],
+   "why": "Taught in Primary 6."
+  },
+  {
+   "theme": "Harshe",
+   "topic": "Insha'in labartawa",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "p5-hausa-3-08"
+   ],
+   "why": "Taught."
+  },
+  {
+   "theme": "Harshe",
+   "topic": "Insha'in siffantawa",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "p5-hausa-2-10"
+   ],
+   "why": "Taught."
+  },
+  {
+   "theme": "Harshe",
+   "topic": "Muhawara da Bayani",
+   "subtopics": [],
+   "status": "elsewhere",
+   "ours": [
+    "j1-hausa-3-10"
+   ],
+   "why": "Taught in JSS 1."
+  },
+  {
+   "theme": "Harshe",
+   "topic": "Labari daga Hoto",
+   "subtopics": [],
+   "status": "elsewhere",
+   "ours": [
+    "p3-hausa-3-07",
+    "p4-hausa-2-03"
+   ],
+   "why": "Taught in Primary 3 and 4."
+  },
+  {
+   "theme": "Harshe",
+   "topic": "Salon magana",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "p5-hausa-2-03",
+    "p5-hausa-2-09",
+    "p5-hausa-3-07"
+   ],
+   "why": "Taught."
+  },
+  {
+   "theme": "Adabi",
+   "topic": "Waƙa",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "p5-hausa-2-07",
+    "p5-hausa-3-09"
+   ],
+   "why": "Taught."
+  },
+  {
+   "theme": "Al'ada",
+   "topic": "Abinci",
+   "subtopics": [],
+   "status": "elsewhere",
+   "ours": [
+    "p4-hausa-1-07",
+    "p4-hausa-2-09"
+   ],
+   "why": "Taught in Primary 4."
+  },
+  {
+   "theme": "Al'ada",
+   "topic": "Bukukuwa",
+   "subtopics": [],
+   "status": "elsewhere",
+   "ours": [
+    "p6-hausa-2-06",
+    "j1-hausa-3-07"
+   ],
+   "why": "Taught in Primary 6 and JSS 1."
+  },
+  {
+   "theme": "Al'ada",
+   "topic": "Kyawawan halaye",
+   "subtopics": [],
+   "status": "elsewhere",
+   "ours": [
+    "p3-hausa-1-09"
+   ],
+   "why": "Taught in Primary 3."
+  },
+  {
+   "theme": "Al'ada",
+   "topic": "Tufafi",
+   "subtopics": [],
+   "status": "elsewhere",
+   "ours": [
+    "p4-hausa-2-05",
+    "p6-hausa-1-07"
+   ],
+   "why": "Taught in Primary 4 and 6."
+  },
+  {
+   "theme": "Al'ada",
+   "topic": "Bikin Aure",
+   "subtopics": [],
+   "status": "elsewhere",
+   "ours": [
+    "p4-hausa-3-01",
+    "p4-hausa-3-09"
+   ],
+   "why": "Taught in Primary 4."
+  },
+  {
+   "theme": "Al'ada",
+   "topic": "Bikin Zanen Suna",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "p5-hausa-3-01"
+   ],
+   "why": "Taught."
+  },
+  {
+   "theme": "Al'ada",
+   "topic": "Tattalin Arziki",
+   "subtopics": [],
+   "status": "elsewhere",
+   "ours": [
+    "j1-hausa-3-01",
+    "j2-hausa-3-06"
+   ],
+   "why": "Taught in JSS 1 and 2."
+  },
+  {
+   "theme": "Al'ada",
+   "topic": "Tsaro",
+   "subtopics": [],
+   "status": "elsewhere",
+   "ours": [
+    "j3-hausa-1-09"
+   ],
+   "why": "Taught in JSS 3."
+  },
+  {
+   "theme": "Al'ada",
+   "topic": "Muhalli",
+   "subtopics": [],
+   "status": "partly",
+   "ours": [
+    "p2-hausa-2-03"
+   ],
+   "why": "Primary 2 only teaches keeping a yard clean; the meaning of environment, what is in it and what pollutes it are not taught."
+  },
+  {
+   "theme": "Al'ada",
+   "topic": "Iyali",
+   "subtopics": [],
+   "status": "elsewhere",
+   "ours": [
+    "p1-hausa-1-06",
+    "p4-hausa-1-03"
+   ],
+   "why": "Taught in Primary 1 and 4."
+  }
+ ],
+ "extra": [
+  {
+   "id": "p5-hausa-1-01",
+   "topic": "Counting: numbers from 1,000 to 5,000",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p5-hausa-1-02",
+   "topic": "Simple sentences: four patterns",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p5-hausa-1-03",
+   "topic": "Cleanliness of the body: what, with what and when",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p5-hausa-1-04",
+   "topic": "How words change: male and female",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p5-hausa-1-05",
+   "topic": "Listening for understanding: Musa's cap and the wind",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p5-hausa-1-06",
+   "topic": "Hausa names: the day, twins and other reasons",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p5-hausa-1-07",
+   "topic": "Rules of writing: exclamation mark and speech marks",
+   "new_class": "Primary 4 (Ƙa'idojin Rubutun Hausa)"
+  },
+  {
+   "id": "p5-hausa-1-08",
+   "topic": "A short story: the tortoise with the lamp",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p5-hausa-1-09",
+   "topic": "Crafts: pots, weaving, dyeing and leather",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p5-hausa-1-10",
+   "topic": "A short written play: the school garden",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p5-hausa-2-01",
+   "topic": "Counting from 5,000 to 10,000, money and the year",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p5-hausa-2-02",
+   "topic": "Good handwriting: line, space, size and hook",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p5-hausa-2-04",
+   "topic": "How a simple sentence is built: who, action, what, where, when",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p5-hausa-2-05",
+   "topic": "Reading for understanding: Usman's eggs",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p5-hausa-2-06",
+   "topic": "Traditional rule among the Hausa: from the emir to the head of a ward",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p5-hausa-2-08",
+   "topic": "Tools of trades: workers of today",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p5-hausa-3-02",
+   "topic": "How words change: from one to many",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p5-hausa-3-03",
+   "topic": "Numbers and the clock: what time is it?",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p5-hausa-3-04",
+   "topic": "Reading a notice and finding what we need",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p5-hausa-3-05",
+   "topic": "Simple sentences that say no",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p5-hausa-3-06",
+   "topic": "Traditional rule: at the palace of the emir",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p5-hausa-3-10",
+   "topic": "Revision of the year: the round of six stations",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  }
+ ],
+ "fit": "rebuild the year",
+ "proposal": [
+  {
+   "action": "write",
+   "topic": "Fasaha da ƙere-ƙere",
+   "from": [
+    "p6-hausa-2-01",
+    "p6-hausa-3-01",
+    "j1-hausa-3-09"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "write",
+   "topic": "Kwamfuta",
+   "from": [],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Intanet",
+   "from": [
+    "p6-hausa-3-01"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Wayar Hannu",
+   "from": [
+    "p6-hausa-2-01",
+    "p6-hausa-3-01"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Insha'in labartawa",
+   "from": [
+    "p5-hausa-3-08"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Insha'in siffantawa",
+   "from": [
+    "p5-hausa-2-10"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "adapt",
+   "topic": "Muhawara da Bayani",
+   "from": [
+    "j1-hausa-3-10"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "adapt",
+   "topic": "Labari daga Hoto",
+   "from": [
+    "p3-hausa-3-07",
+    "p4-hausa-2-03"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Salon magana",
+   "from": [
+    "p5-hausa-2-03",
+    "p5-hausa-2-09",
+    "p5-hausa-3-07"
+   ],
+   "lessons": 3
+  },
+  {
+   "action": "keep",
+   "topic": "Waƙa",
+   "from": [
+    "p5-hausa-2-07",
+    "p5-hausa-3-09"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "adapt",
+   "topic": "Abinci",
+   "from": [
+    "p4-hausa-1-07",
+    "p4-hausa-2-09"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "adapt",
+   "topic": "Bukukuwa",
+   "from": [
+    "p6-hausa-2-06",
+    "j1-hausa-3-07"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "adapt",
+   "topic": "Kyawawan halaye",
+   "from": [
+    "p3-hausa-1-09"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Tufafi",
+   "from": [
+    "p4-hausa-2-05",
+    "p6-hausa-1-07"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Bikin Aure",
+   "from": [
+    "p4-hausa-3-01",
+    "p4-hausa-3-09"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Bikin Zanen Suna",
+   "from": [
+    "p5-hausa-3-01"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Tattalin Arziki",
+   "from": [
+    "j1-hausa-3-01",
+    "j2-hausa-3-06"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Tsaro",
+   "from": [
+    "j3-hausa-1-09"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "adapt",
+   "topic": "Muhalli",
+   "from": [
+    "p2-hausa-2-03"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Iyali",
+   "from": [
+    "p1-hausa-1-06",
+    "p4-hausa-1-03"
+   ],
+   "lessons": 1
+  }
+ ],
+ "checked": true
+}

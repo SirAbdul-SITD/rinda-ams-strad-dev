@@ -1,0 +1,593 @@
+{
+ "set": "s1-biology",
+ "source": "lmis.nerdcportals.com.ng/viewer/sss_1/6",
+ "official": [
+  {
+   "theme": "Biology and Scientific Enquiry",
+   "topic": "Laboratory Safety Rules",
+   "subtopics": [
+    "rules",
+    "reasons"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s1-chemistry-1-02",
+    "s1-physics-1-01"
+   ],
+   "why": "taught in Chemistry and Physics, not in Biology"
+  },
+  {
+   "theme": "Biology and Scientific Enquiry",
+   "topic": "Safety Procedures in the Laboratory",
+   "subtopics": [
+    "safety equipment",
+    "emergencies",
+    "first aid"
+   ],
+   "status": "partly",
+   "ours": [
+    "s1-health-education-3-04",
+    "j1-intermediate-science-3-01"
+   ],
+   "why": "first aid is taught in Health Education // what to do in a biology laboratory"
+  },
+  {
+   "theme": "Biology and Scientific Enquiry",
+   "topic": "Laboratory Equipment",
+   "subtopics": [
+    "names",
+    "use",
+    "care"
+   ],
+   "status": "partly",
+   "ours": [
+    "s1-biology-1-07",
+    "s1-chemistry-1-02"
+   ],
+   "why": "slide and microscope work is met in 1-07 // naming, using and caring for biology equipment"
+  },
+  {
+   "theme": "Biology and Scientific Enquiry",
+   "topic": "Introduction to ICT in Biology",
+   "subtopics": [
+    "tools",
+    "pictures and models",
+    "data"
+   ],
+   "status": "missing",
+   "ours": [],
+   "why": "nothing found in any class"
+  },
+  {
+   "theme": "Biology and Scientific Enquiry",
+   "topic": "Biology as a Scientific Discipline",
+   "subtopics": [
+    "meaning",
+    "branches",
+    "importance"
+   ],
+   "status": "here",
+   "ours": [
+    "s1-biology-1-01"
+   ],
+   "why": "taught fully"
+  },
+  {
+   "theme": "Organization of Life",
+   "topic": "Characteristics of Living Things",
+   "subtopics": [
+    "signs of life",
+    "living and non-living"
+   ],
+   "status": "here",
+   "ours": [
+    "s1-biology-1-01"
+   ],
+   "why": "taught fully"
+  },
+  {
+   "theme": "Organization of Life",
+   "topic": "Classification of Living Things",
+   "subtopics": [
+    "kingdoms",
+    "groups",
+    "ways of feeding"
+   ],
+   "status": "here",
+   "ours": [
+    "s1-biology-1-02",
+    "s1-biology-1-03",
+    "s1-biology-1-04",
+    "s1-biology-1-05"
+   ],
+   "why": "taught fully"
+  },
+  {
+   "theme": "Organization of Life",
+   "topic": "Cell Structure and Functions",
+   "subtopics": [
+    "organelles",
+    "plant and animal cell",
+    "mitosis and meiosis",
+    "diffusion",
+    "osmosis"
+   ],
+   "status": "partly",
+   "ours": [
+    "s1-biology-1-06",
+    "s1-biology-1-07",
+    "s1-biology-1-08",
+    "s1-biology-1-09",
+    "s1-biology-2-02",
+    "s3-biology-2-07"
+   ],
+   "why": "cell and movement of substances are taught // meiosis, now in SS 3"
+  },
+  {
+   "theme": "Society and Environmental Biology",
+   "topic": "Basic Ecological Concepts",
+   "subtopics": [
+    "environment",
+    "habitat",
+    "population",
+    "community"
+   ],
+   "status": "here",
+   "ours": [
+    "s1-biology-2-10"
+   ],
+   "why": "taught fully"
+  },
+  {
+   "theme": "Society and Environmental Biology",
+   "topic": "Feeding Relationships",
+   "subtopics": [
+    "producers and consumers",
+    "chains",
+    "webs",
+    "pyramids"
+   ],
+   "status": "here",
+   "ours": [
+    "s1-biology-3-01",
+    "s1-biology-3-02"
+   ],
+   "why": "taught fully"
+  },
+  {
+   "theme": "Society and Environmental Biology",
+   "topic": "Basic Agricultural Practices",
+   "subtopics": [
+    "land preparation",
+    "planting",
+    "animal husbandry",
+    "irrigation",
+    "pests"
+   ],
+   "status": "partly",
+   "ours": [
+    "s1-biology-3-03",
+    "s1-agricultural-science-3-06",
+    "s2-agricultural-science-1-03"
+   ],
+   "why": "effects of farming and pests are taught // land preparation, planting, keeping animals"
+  },
+  {
+   "theme": "Society and Environmental Biology",
+   "topic": "Organic Manure Production",
+   "subtopics": [
+    "kinds",
+    "making compost",
+    "use"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s1-horticulture-and-crop-production-2-03",
+    "s1-horticulture-and-crop-production-2-04",
+    "j2-agricultural-science-2-01"
+   ],
+   "why": "taught in Horticulture and in junior Agriculture"
+  },
+  {
+   "theme": "Society and Environmental Biology",
+   "topic": "Pollution",
+   "subtopics": [
+    "air, water, soil, noise",
+    "effects",
+    "control"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s2-biology-3-02",
+    "j1-basic-science-1-08",
+    "j1-basic-science-1-09",
+    "j1-basic-science-1-10"
+   ],
+   "why": "taught in our SS 2; noise and land in JSS 1 Basic Science"
+  },
+  {
+   "theme": "Society and Environmental Biology",
+   "topic": "Conservation",
+   "subtopics": [
+    "waste management",
+    "deforestation",
+    "protection"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s2-biology-3-03",
+    "s2-health-education-2-05"
+   ],
+   "why": "taught in our SS 2"
+  },
+  {
+   "theme": "Society and Environmental Biology",
+   "topic": "Misconceptions in Biology",
+   "subtopics": [
+    "wrong beliefs",
+    "correcting them"
+   ],
+   "status": "missing",
+   "ours": [],
+   "why": "no lesson in any class; Health Education only says that false beliefs should be corrected"
+  },
+  {
+   "theme": "Society and Environmental Biology",
+   "topic": "Introduction to Bioethics",
+   "subtopics": [
+    "meaning",
+    "simple cases"
+   ],
+   "status": "partly",
+   "ours": [
+    "j3-basic-science-3-09",
+    "j3-basic-science-3-10"
+   ],
+   "why": "honest science and consent are taught in JSS 3 // bioethics at senior level"
+  },
+  {
+   "theme": "Society and Environmental Biology",
+   "topic": "Applications of Biology in Society",
+   "subtopics": [
+    "medicine",
+    "farming",
+    "industry"
+   ],
+   "status": "partly",
+   "ours": [
+    "s1-biology-1-01",
+    "s1-biology-3-03",
+    "s1-biology-3-05"
+   ],
+   "why": "named under the importance of biology, farming and microbes // one lesson that brings the uses together"
+  },
+  {
+   "theme": "Society and Environmental Biology",
+   "topic": "Scientific Collaboration and Communication",
+   "subtopics": [
+    "team work",
+    "reporting",
+    "sharing results"
+   ],
+   "status": "missing",
+   "ours": [],
+   "why": "nothing found in any class"
+  },
+  {
+   "theme": "Health and Diseases",
+   "topic": "Micro-organisms Around Us",
+   "subtopics": [
+    "groups",
+    "growing",
+    "useful and harmful"
+   ],
+   "status": "here",
+   "ours": [
+    "s1-biology-3-04",
+    "s1-biology-3-05"
+   ],
+   "why": "taught fully"
+  },
+  {
+   "theme": "Health and Diseases",
+   "topic": "Common Diseases and Mode of Transmission",
+   "subtopics": [
+    "typhoid",
+    "coronavirus",
+    "Lassa fever",
+    "HIV",
+    "malaria",
+    "diseases from animals"
+   ],
+   "status": "partly",
+   "ours": [
+    "s1-biology-3-05",
+    "s1-biology-3-06",
+    "s2-health-education-3-03"
+   ],
+   "why": "diseases are listed and prevention is taught // the single diseases, their signs and how they spread"
+  }
+ ],
+ "extra": [
+  {
+   "id": "s1-biology-1-10",
+   "topic": "Some Properties and Functions of the Cell: Nutrition in cells: photosynthesis and chemosynthesis",
+   "new_class": "SS 2 (Nutrition: Plants)"
+  },
+  {
+   "id": "s1-biology-2-01",
+   "topic": "Some Properties and Functions of the Cell: Cellular respiration",
+   "new_class": "SS 2 (Cellular Respiration)"
+  },
+  {
+   "id": "s1-biology-2-03",
+   "topic": "Some Properties and Functions of the Cell: Irritability, movement and reproduction in cells",
+   "new_class": "none (irritability and movement not named)"
+  },
+  {
+   "id": "s1-biology-2-04",
+   "topic": "Tissues and Supporting Systems: Skeleton: types, materials and functions",
+   "new_class": "SS 2 (Supporting Systems: Animals)"
+  },
+  {
+   "id": "s1-biology-2-05",
+   "topic": "Tissues and Supporting Systems: The mammalian skeleton, joints and movement",
+   "new_class": "SS 2 (Supporting Systems: Animals)"
+  },
+  {
+   "id": "s1-biology-2-06",
+   "topic": "Tissues and Supporting Systems: Supporting tissues in plants",
+   "new_class": "SS 2 (Supporting Systems: Plants)"
+  },
+  {
+   "id": "s1-biology-2-07",
+   "topic": "Nutrition in Animals: Food substances and food tests",
+   "new_class": "SS 2 (Balanced Diet)"
+  },
+  {
+   "id": "s1-biology-2-08",
+   "topic": "Nutrition in Animals: Modes of feeding, teeth and dental formula",
+   "new_class": "SS 2 (Heterotrophic Nutrition)"
+  },
+  {
+   "id": "s1-biology-2-09",
+   "topic": "Nutrition in Animals: The alimentary canal and digestion in human beings",
+   "new_class": "SS 2 (Nutrition and digestion)"
+  },
+  {
+   "id": "s1-biology-3-07",
+   "topic": "Aquatic Habitats I: Marine and estuarine habitats",
+   "new_class": "none"
+  },
+  {
+   "id": "s1-biology-3-08",
+   "topic": "Aquatic Habitats II and Marshes: Freshwater habitat and marsh",
+   "new_class": "none"
+  },
+  {
+   "id": "s1-biology-3-09",
+   "topic": "Terrestrial Habitats: Forest, grassland and arid lands",
+   "new_class": "none"
+  },
+  {
+   "id": "s1-biology-3-10",
+   "topic": "Reproduction in Unicellular Organisms and Invertebrates: Asexual and sexual reproduction in lower organisms",
+   "new_class": "none"
+  }
+ ],
+ "fit": "rebuild the year",
+ "proposal": [
+  {
+   "action": "adapt",
+   "topic": "Laboratory Safety Rules",
+   "from": [
+    "s1-chemistry-1-02",
+    "s1-physics-1-01"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Safety Procedures in the Laboratory (what is lacking: what to do in a biology laboratory)",
+   "from": [
+    "s1-health-education-3-04",
+    "j1-intermediate-science-3-01"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Laboratory Equipment",
+   "from": [
+    "s1-biology-1-07"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Laboratory Equipment (what is lacking: naming, using and caring for biology equipment)",
+   "from": [
+    "s1-chemistry-1-02"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "write",
+   "topic": "Introduction to ICT in Biology",
+   "from": [],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Biology as a Scientific Discipline",
+   "from": [
+    "s1-biology-1-01"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Characteristics of Living Things",
+   "from": [
+    "s1-biology-1-01"
+   ],
+   "lessons": 0
+  },
+  {
+   "action": "keep",
+   "topic": "Classification of Living Things",
+   "from": [
+    "s1-biology-1-02",
+    "s1-biology-1-03",
+    "s1-biology-1-04",
+    "s1-biology-1-05"
+   ],
+   "lessons": 4
+  },
+  {
+   "action": "keep",
+   "topic": "Cell Structure and Functions",
+   "from": [
+    "s1-biology-1-06",
+    "s1-biology-1-07",
+    "s1-biology-1-08",
+    "s1-biology-1-09",
+    "s1-biology-2-02"
+   ],
+   "lessons": 4
+  },
+  {
+   "action": "adapt",
+   "topic": "Cell Structure and Functions (what is lacking: meiosis, now in SS 3)",
+   "from": [
+    "s3-biology-2-07"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Basic Ecological Concepts",
+   "from": [
+    "s1-biology-2-10"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Feeding Relationships",
+   "from": [
+    "s1-biology-3-01",
+    "s1-biology-3-02"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Basic Agricultural Practices",
+   "from": [
+    "s1-biology-3-03"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Basic Agricultural Practices (what is lacking: land preparation, planting, keeping animals)",
+   "from": [
+    "s1-agricultural-science-3-06",
+    "s2-agricultural-science-1-03"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Organic Manure Production",
+   "from": [
+    "s1-horticulture-and-crop-production-2-03",
+    "s1-horticulture-and-crop-production-2-04",
+    "j2-agricultural-science-2-01"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Pollution",
+   "from": [
+    "s2-biology-3-02"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Conservation",
+   "from": [
+    "s2-biology-3-03",
+    "s2-health-education-2-05"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "write",
+   "topic": "Misconceptions in Biology",
+   "from": [],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Introduction to Bioethics (what is lacking: bioethics at senior level)",
+   "from": [
+    "j3-basic-science-3-09",
+    "j3-basic-science-3-10"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Applications of Biology in Society",
+   "from": [
+    "s1-biology-1-01",
+    "s1-biology-3-03",
+    "s1-biology-3-05"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "write",
+   "topic": "Applications of Biology in Society (what is lacking: one lesson that brings the uses together)",
+   "from": [],
+   "lessons": 1
+  },
+  {
+   "action": "write",
+   "topic": "Scientific Collaboration and Communication",
+   "from": [],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Micro-organisms Around Us",
+   "from": [
+    "s1-biology-3-04",
+    "s1-biology-3-05"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Common Diseases and Mode of Transmission",
+   "from": [
+    "s1-biology-3-05",
+    "s1-biology-3-06"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Common Diseases and Mode of Transmission (what is lacking: the single diseases, their signs and how they spread)",
+   "from": [
+    "s2-health-education-3-03"
+   ],
+   "lessons": 1
+  }
+ ],
+ "checked": true
+}

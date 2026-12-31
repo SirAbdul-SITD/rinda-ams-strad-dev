@@ -1,0 +1,362 @@
+{
+ "set": "p4-yoruba",
+ "source": "https://lmis.nerdcportals.com.ng/viewer/pry_4/5",
+ "official": [
+  {
+   "theme": "",
+   "topic": "Ìpínsísọ̀rí àwọn àṣà",
+   "subtopics": [
+    "kinds of culture"
+   ],
+   "status": "missing",
+   "ours": [],
+   "why": "No note on the kinds of culture."
+  },
+  {
+   "theme": "",
+   "topic": "Nǹkan ìṣẹ̀ǹbáyé",
+   "subtopics": [
+    "old things",
+    "museum"
+   ],
+   "status": "partly",
+   "ours": [
+    "p3-yoruba-1-07"
+   ],
+   "why": "Primary 3 only compares old and new things of the house."
+  },
+  {
+   "theme": "",
+   "topic": "Onírúurú ayẹyẹ",
+   "subtopics": [
+    "festivals and ceremonies"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "p5-yoruba-3-01",
+    "p5-yoruba-3-02",
+    "p5-yoruba-3-03",
+    "j2-yoruba-2-10"
+   ],
+   "why": "Taught in Primary 5 and JSS 2."
+  },
+  {
+   "theme": "",
+   "topic": "Ìṣe àwùjọ 1",
+   "subtopics": [
+    "greetings",
+    "worship",
+    "building",
+    "learning"
+   ],
+   "status": "partly",
+   "ours": [
+    "p2-yoruba-1-01",
+    "j1-yoruba-3-09",
+    "j2-yoruba-2-09"
+   ],
+   "why": "Only pieces such as greetings are taught in other classes; the building and learning parts are in no Yoruba note."
+  },
+  {
+   "theme": "",
+   "topic": "Ìṣe àwùjọ 2",
+   "subtopics": [
+    "cooking",
+    "washing",
+    "sweeping"
+   ],
+   "status": "here",
+   "ours": [
+    "p4-yoruba-1-06",
+    "p4-yoruba-2-08"
+   ],
+   "why": "Cooking and washing are taught; sweeping is in Primary 3."
+  },
+  {
+   "theme": "",
+   "topic": "Àròsọ oníròyìn",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "p4-yoruba-1-03",
+    "p4-yoruba-2-04"
+   ],
+   "why": "Taught."
+  },
+  {
+   "theme": "",
+   "topic": "Ìdíje",
+   "subtopics": [
+    "duties of parents and children"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "p3-yoruba-2-07",
+    "p2-yoruba-1-04"
+   ],
+   "why": "Duties are taught in Primary 2 and 3."
+  },
+  {
+   "theme": "",
+   "topic": "Gbólóhùn abọ́dé",
+   "subtopics": [
+    "simple sentences"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "p5-yoruba-1-04",
+    "p3-yoruba-2-04"
+   ],
+   "why": "Our lesson stands in Primary 5."
+  },
+  {
+   "theme": "",
+   "topic": "Lẹ́tà gbẹ̀fẹ́",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "p4-yoruba-3-02",
+    "p4-yoruba-3-03"
+   ],
+   "why": "Taught."
+  },
+  {
+   "theme": "",
+   "topic": "Ìjíròrò: ẹbí",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "p4-yoruba-1-03"
+   ],
+   "why": "Taught."
+  },
+  {
+   "theme": "",
+   "topic": "What we like and what we do not like",
+   "subtopics": [],
+   "status": "partly",
+   "ours": [
+    "p4-yoruba-1-05"
+   ],
+   "why": "Only for food, in one sentence."
+  }
+ ],
+ "extra": [
+  {
+   "id": "p4-yoruba-1-01",
+   "topic": "Counting from 101 to 150",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p4-yoruba-1-02",
+   "topic": "Counting from 151 to 200",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p4-yoruba-1-04",
+   "topic": "Reading and understanding: Délé's dog",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p4-yoruba-1-07",
+   "topic": "Good behaviour and bad behaviour",
+   "new_class": "Primary 5 (Ìwà ọmọlúwàbí)"
+  },
+  {
+   "id": "p4-yoruba-1-08",
+   "topic": "Riddles: who am I?",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p4-yoruba-1-09",
+   "topic": "Punctuation: full stop, comma, question mark and exclamation mark",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p4-yoruba-1-10",
+   "topic": "A poem: the rain",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p4-yoruba-2-01",
+   "topic": "Occupations: the names of the workers",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p4-yoruba-2-02",
+   "topic": "Occupations: tools, learning a trade and newer work",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p4-yoruba-2-03",
+   "topic": "Numbers in use: money and sums up to 200",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p4-yoruba-2-05",
+   "topic": "Composition: my school",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p4-yoruba-2-06",
+   "topic": "Proverbs: the hands, the snail and the house",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p4-yoruba-2-07",
+   "topic": "Dressing: clothes of men and women",
+   "new_class": "Primary 5 (dress)"
+  },
+  {
+   "id": "p4-yoruba-2-09",
+   "topic": "A folktale without a song: Tortoise and the gourd of wisdom",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p4-yoruba-2-10",
+   "topic": "A little play: Father's cap",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p4-yoruba-3-01",
+   "topic": "We write a little play of our own",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p4-yoruba-3-04",
+   "topic": "Punctuation: big letters and quotation marks",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p4-yoruba-3-05",
+   "topic": "Reading and understanding: Títí's dress",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p4-yoruba-3-06",
+   "topic": "A poem: the sun and the moon, and lines of our own",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p4-yoruba-3-07",
+   "topic": "Proverbs: the road, the honey and the seed",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p4-yoruba-3-08",
+   "topic": "Composition: my friend",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p4-yoruba-3-09",
+   "topic": "A folktale without a song: Tortoise and the hot yam porridge",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p4-yoruba-3-10",
+   "topic": "Numbers to 200 again, and the Yoruba quiz of the year",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  }
+ ],
+ "fit": "rebuild the year",
+ "proposal": [
+  {
+   "action": "write",
+   "topic": "Ìpínsísọ̀rí àwọn àṣà",
+   "from": [],
+   "lessons": 2
+  },
+  {
+   "action": "adapt",
+   "topic": "Nǹkan ìṣẹ̀ǹbáyé",
+   "from": [
+    "p3-yoruba-1-07"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "adapt",
+   "topic": "Onírúurú ayẹyẹ",
+   "from": [
+    "p5-yoruba-3-01",
+    "p5-yoruba-3-02",
+    "p5-yoruba-3-03",
+    "j2-yoruba-2-10"
+   ],
+   "lessons": 3
+  },
+  {
+   "action": "adapt",
+   "topic": "Ìṣe àwùjọ 1",
+   "from": [
+    "p2-yoruba-1-01",
+    "j1-yoruba-3-09",
+    "j2-yoruba-2-09"
+   ],
+   "lessons": 3
+  },
+  {
+   "action": "keep",
+   "topic": "Ìṣe àwùjọ 2",
+   "from": [
+    "p4-yoruba-1-06",
+    "p4-yoruba-2-08"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Àròsọ oníròyìn",
+   "from": [
+    "p4-yoruba-1-03",
+    "p4-yoruba-2-04"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "adapt",
+   "topic": "Ìdíje",
+   "from": [
+    "p3-yoruba-2-07",
+    "p2-yoruba-1-04"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "adapt",
+   "topic": "Gbólóhùn abọ́dé",
+   "from": [
+    "p5-yoruba-1-04",
+    "p3-yoruba-2-04"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Lẹ́tà gbẹ̀fẹ́",
+   "from": [
+    "p4-yoruba-3-02",
+    "p4-yoruba-3-03"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Ìjíròrò: ẹbí",
+   "from": [
+    "p4-yoruba-1-03"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "What we like and what we do not like",
+   "from": [
+    "p4-yoruba-1-05"
+   ],
+   "lessons": 2
+  }
+ ],
+ "note": "The themes are left empty: they were not recorded with certainty. A teacher of Yoruba should read the verdicts.",
+ "checked": true
+}

@@ -1,0 +1,941 @@
+{
+ "set": "s2-physics",
+ "source": "lmis.nerdcportals.com.ng/viewer/sss_2/8",
+ "official": [
+  {
+   "theme": "Matter, Space and Time",
+   "topic": "Position and Cartesian Coordinate System",
+   "subtopics": [
+    "axes",
+    "locating a point"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s1-physics-1-05"
+   ],
+   "why": "taught in our SS 1"
+  },
+  {
+   "theme": "Matter, Space and Time",
+   "topic": "Scalars and Vectors",
+   "subtopics": [
+    "addition",
+    "components"
+   ],
+   "status": "here",
+   "ours": [
+    "s2-physics-1-01"
+   ],
+   "why": "taught fully"
+  },
+  {
+   "theme": "Matter, Space and Time",
+   "topic": "Speed, Velocity and Acceleration I",
+   "subtopics": [
+    "meaning",
+    "graphs"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s1-physics-1-06"
+   ],
+   "why": "taught in our SS 1"
+  },
+  {
+   "theme": "Matter, Space and Time",
+   "topic": "Speed, Velocity and Acceleration II",
+   "subtopics": [
+    "graphs",
+    "measuring motion"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s1-physics-1-07"
+   ],
+   "why": "taught in our SS 1; the ticker-timer was found nowhere"
+  },
+  {
+   "theme": "Matter, Space and Time",
+   "topic": "Equation of Uniformly Accelerated Motion",
+   "subtopics": [
+    "equations",
+    "free fall"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s1-physics-1-08"
+   ],
+   "why": "taught in our SS 1"
+  },
+  {
+   "theme": "Matter, Space and Time",
+   "topic": "Projectile Motion",
+   "subtopics": [
+    "path",
+    "range",
+    "height"
+   ],
+   "status": "here",
+   "ours": [
+    "s2-physics-1-02"
+   ],
+   "why": "taught fully"
+  },
+  {
+   "theme": "Matter, Space and Time",
+   "topic": "Simple Harmonic Motion",
+   "subtopics": [
+    "terms",
+    "pendulum",
+    "spring",
+    "energy",
+    "resonance"
+   ],
+   "status": "here",
+   "ours": [
+    "s2-physics-1-06",
+    "s2-physics-3-09"
+   ],
+   "why": "taught fully"
+  },
+  {
+   "theme": "Matter, Space and Time",
+   "topic": "Laws of Motion",
+   "subtopics": [
+    "Newton's laws",
+    "momentum",
+    "collisions"
+   ],
+   "status": "here",
+   "ours": [
+    "s2-physics-1-03",
+    "s2-physics-1-04"
+   ],
+   "why": "taught fully"
+  },
+  {
+   "theme": "Matter, Space and Time",
+   "topic": "Equilibrium of Forces I",
+   "subtopics": [
+    "moments",
+    "couples",
+    "parallel forces"
+   ],
+   "status": "here",
+   "ours": [
+    "s2-physics-1-07",
+    "s2-physics-1-08"
+   ],
+   "why": "taught fully"
+  },
+  {
+   "theme": "Matter, Space and Time",
+   "topic": "Equilibrium of Forces II",
+   "subtopics": [
+    "centre of gravity",
+    "stability",
+    "Archimedes",
+    "flotation"
+   ],
+   "status": "partly",
+   "ours": [
+    "s2-physics-1-09",
+    "s1-physics-3-09"
+   ],
+   "why": "centre of gravity is taught // Archimedes and flotation, now in SS 1"
+  },
+  {
+   "theme": "Matter, Space and Time",
+   "topic": "Applications of Equilibrium in Everyday Life",
+   "subtopics": [
+    "balances",
+    "beams",
+    "stability"
+   ],
+   "status": "here",
+   "ours": [
+    "s2-physics-1-07",
+    "s2-physics-1-08",
+    "s2-physics-1-09"
+   ],
+   "why": "taught fully"
+  },
+  {
+   "theme": "Conservation Principles",
+   "topic": "Mechanical Energy I",
+   "subtopics": [
+    "work",
+    "conservation",
+    "machines",
+    "friction"
+   ],
+   "status": "partly",
+   "ours": [
+    "s2-physics-1-10",
+    "s1-physics-2-01"
+   ],
+   "why": "machines are taught // work and conservation of energy, now in SS 1"
+  },
+  {
+   "theme": "Conservation Principles",
+   "topic": "Mechanical Energy II",
+   "subtopics": [
+    "potential and kinetic energy",
+    "power"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s1-physics-2-02",
+    "s1-physics-2-03"
+   ],
+   "why": "taught in our SS 1"
+  },
+  {
+   "theme": "Conservation Principles",
+   "topic": "Heat Energy: Temperature Measurement I",
+   "subtopics": [
+    "kinds of thermometers"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s1-physics-2-05"
+   ],
+   "why": "taught in our SS 1"
+  },
+  {
+   "theme": "Conservation Principles",
+   "topic": "Heat Energy: Temperature Measurement II",
+   "subtopics": [
+    "calibration",
+    "absolute zero",
+    "pressure law"
+   ],
+   "status": "partly",
+   "ours": [
+    "s2-physics-2-06",
+    "s1-physics-2-05"
+   ],
+   "why": "absolute zero and the pressure law are taught // calibration, now in SS 1; join with temperature measurement I"
+  },
+  {
+   "theme": "Conservation Principles",
+   "topic": "Heat Energy Measurements I",
+   "subtopics": [
+    "heat capacity",
+    "mixtures",
+    "latent heat"
+   ],
+   "status": "here",
+   "ours": [
+    "s2-physics-2-01",
+    "s2-physics-2-02",
+    "s2-physics-2-03"
+   ],
+   "why": "taught fully"
+  },
+  {
+   "theme": "Conservation Principles",
+   "topic": "Heat Energy Measurements II",
+   "subtopics": [
+    "evaporation",
+    "vapour pressure",
+    "relative humidity"
+   ],
+   "status": "here",
+   "ours": [
+    "s2-physics-2-03",
+    "s2-physics-2-04"
+   ],
+   "why": "taught fully"
+  },
+  {
+   "theme": "Conservation Principles",
+   "topic": "Gas Laws",
+   "subtopics": [
+    "Boyle",
+    "Charles",
+    "pressure law",
+    "general equation"
+   ],
+   "status": "here",
+   "ours": [
+    "s2-physics-2-05",
+    "s2-physics-2-06",
+    "s2-physics-2-07"
+   ],
+   "why": "taught fully"
+  },
+  {
+   "theme": "Waves",
+   "topic": "Production and Propagation of Waves",
+   "subtopics": [
+    "making waves",
+    "terms",
+    "equation"
+   ],
+   "status": "here",
+   "ours": [
+    "s2-physics-2-08"
+   ],
+   "why": "taught fully"
+  },
+  {
+   "theme": "Waves",
+   "topic": "Types of Waves",
+   "subtopics": [
+    "mechanical and electromagnetic",
+    "transverse and longitudinal"
+   ],
+   "status": "here",
+   "ours": [
+    "s2-physics-2-08"
+   ],
+   "why": "taught fully"
+  },
+  {
+   "theme": "Waves",
+   "topic": "Properties of Waves",
+   "subtopics": [
+    "reflection",
+    "refraction",
+    "diffraction",
+    "interference"
+   ],
+   "status": "partly",
+   "ours": [
+    "s2-physics-2-09",
+    "s2-physics-3-01",
+    "s3-physics-1-03",
+    "s3-physics-1-04"
+   ],
+   "why": "reflection and refraction of light are taught // diffraction and interference, now in SS 3"
+  },
+  {
+   "theme": "Waves",
+   "topic": "Light Waves I",
+   "subtopics": [
+    "reflection",
+    "mirrors",
+    "refraction"
+   ],
+   "status": "here",
+   "ours": [
+    "s2-physics-2-10",
+    "s2-physics-3-01",
+    "s2-physics-3-02"
+   ],
+   "why": "taught fully"
+  },
+  {
+   "theme": "Waves",
+   "topic": "Light Waves II",
+   "subtopics": [
+    "prism",
+    "lenses"
+   ],
+   "status": "here",
+   "ours": [
+    "s2-physics-3-02",
+    "s2-physics-3-03",
+    "s2-physics-3-04",
+    "s2-physics-3-05"
+   ],
+   "why": "taught fully"
+  },
+  {
+   "theme": "Waves",
+   "topic": "The Human Eye",
+   "subtopics": [
+    "parts",
+    "defects",
+    "correction"
+   ],
+   "status": "here",
+   "ours": [
+    "s2-physics-3-06"
+   ],
+   "why": "taught fully"
+  },
+  {
+   "theme": "Waves",
+   "topic": "Sound Waves",
+   "subtopics": [
+    "production",
+    "speed",
+    "pitch",
+    "loudness"
+   ],
+   "status": "here",
+   "ours": [
+    "s2-physics-3-08",
+    "s2-physics-3-09"
+   ],
+   "why": "taught fully"
+  },
+  {
+   "theme": "Waves",
+   "topic": "Application of Sound Waves",
+   "subtopics": [
+    "echo",
+    "strings",
+    "pipes"
+   ],
+   "status": "here",
+   "ours": [
+    "s2-physics-3-08",
+    "s2-physics-3-10"
+   ],
+   "why": "taught fully"
+  },
+  {
+   "theme": "Waves",
+   "topic": "Electromagnetic Waves",
+   "subtopics": [
+    "spectrum",
+    "standing waves",
+    "resonance tube"
+   ],
+   "status": "partly",
+   "ours": [
+    "s2-physics-3-10",
+    "s3-physics-1-05"
+   ],
+   "why": "standing waves are taught // the electromagnetic spectrum, now in SS 3"
+  },
+  {
+   "theme": "Energy Quantization",
+   "topic": "Molecular Theory of Matter",
+   "subtopics": [
+    "kinetic theory",
+    "explaining gases"
+   ],
+   "status": "here",
+   "ours": [
+    "s2-physics-2-07"
+   ],
+   "why": "taught fully"
+  },
+  {
+   "theme": "Physics in Technology",
+   "topic": "Concept and Properties of Light I",
+   "subtopics": [
+    "mirrors",
+    "lenses"
+   ],
+   "status": "here",
+   "ours": [
+    "s2-physics-2-09",
+    "s2-physics-2-10",
+    "s2-physics-3-04"
+   ],
+   "why": "taught fully"
+  },
+  {
+   "theme": "Physics in Technology",
+   "topic": "Concept and Properties of Light II",
+   "subtopics": [
+    "refraction",
+    "total internal reflection"
+   ],
+   "status": "here",
+   "ours": [
+    "s2-physics-3-01",
+    "s2-physics-3-02"
+   ],
+   "why": "taught fully"
+  },
+  {
+   "theme": "Physics in Technology",
+   "topic": "Lenses and Mirrors as Optical Instruments",
+   "subtopics": [
+    "microscope",
+    "telescope",
+    "projector"
+   ],
+   "status": "here",
+   "ours": [
+    "s2-physics-3-07"
+   ],
+   "why": "taught fully"
+  },
+  {
+   "theme": "Physics in Technology",
+   "topic": "Musical Instruments",
+   "subtopics": [
+    "strings",
+    "pipes",
+    "percussion"
+   ],
+   "status": "here",
+   "ours": [
+    "s2-physics-3-10"
+   ],
+   "why": "taught fully"
+  },
+  {
+   "theme": "Physics in Technology",
+   "topic": "Standard Reference Temperature",
+   "subtopics": [
+    "thermometric properties",
+    "fixed points",
+    "calibrating"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s1-physics-2-05"
+   ],
+   "why": "taught in our SS 1"
+  },
+  {
+   "theme": "Physics in Technology",
+   "topic": "Nuclear Energy for Electricity Generation",
+   "subtopics": [
+    "fission",
+    "reactor",
+    "safety"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s3-physics-3-01"
+   ],
+   "why": "taught in our SS 3"
+  },
+  {
+   "theme": "Physics in Technology",
+   "topic": "Internet and Intranet",
+   "subtopics": [
+    "difference",
+    "use in learning"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s2-data-processing-2-09"
+   ],
+   "why": "taught in Data Processing"
+  },
+  {
+   "theme": "Physics in Technology",
+   "topic": "Laboratory Use and Management",
+   "subtopics": [
+    "protective wear",
+    "risk",
+    "emergencies"
+   ],
+   "status": "partly",
+   "ours": [
+    "s1-chemistry-1-02",
+    "s2-health-education-2-06"
+   ],
+   "why": "only met in Chemistry and Health Education // risk and emergencies in a physics laboratory"
+  },
+  {
+   "theme": "Physics in Technology",
+   "topic": "Introduction to Software Simulations",
+   "subtopics": [
+    "meaning",
+    "use for experiments"
+   ],
+   "status": "partly",
+   "ours": [
+    "s2-digital-technologies-2-10"
+   ],
+   "why": "simulation is touched in Digital Technologies // simulated physics experiments"
+  },
+  {
+   "theme": "Physics in Technology",
+   "topic": "Software Fundamentals and Data Analysis",
+   "subtopics": [
+    "spreadsheet",
+    "graphs"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s1-data-processing-3-03",
+    "s1-data-processing-3-04",
+    "s2-digital-technologies-3-04"
+   ],
+   "why": "taught in Data Processing and Digital Technologies"
+  }
+ ],
+ "extra": [
+  {
+   "id": "s2-physics-1-05",
+   "topic": "Circular Motion: Angular speed, centripetal acceleration and centripetal force",
+   "new_class": "none (circular motion not named; the examination may still need it)"
+  }
+ ],
+ "fit": "add lessons",
+ "proposal": [
+  {
+   "action": "adapt",
+   "topic": "Position and Cartesian Coordinate System",
+   "from": [
+    "s1-physics-1-05"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Scalars and Vectors",
+   "from": [
+    "s2-physics-1-01"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Speed, Velocity and Acceleration I",
+   "from": [
+    "s1-physics-1-06"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Speed, Velocity and Acceleration II",
+   "from": [
+    "s1-physics-1-07"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Equation of Uniformly Accelerated Motion",
+   "from": [
+    "s1-physics-1-08"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Projectile Motion",
+   "from": [
+    "s2-physics-1-02"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Simple Harmonic Motion",
+   "from": [
+    "s2-physics-1-06",
+    "s2-physics-3-09"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Laws of Motion",
+   "from": [
+    "s2-physics-1-03",
+    "s2-physics-1-04"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Equilibrium of Forces I",
+   "from": [
+    "s2-physics-1-07",
+    "s2-physics-1-08"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Equilibrium of Forces II",
+   "from": [
+    "s2-physics-1-09"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Equilibrium of Forces II (what is lacking: Archimedes and flotation, now in SS 1)",
+   "from": [
+    "s1-physics-3-09"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Applications of Equilibrium in Everyday Life",
+   "from": [
+    "s2-physics-1-07",
+    "s2-physics-1-08",
+    "s2-physics-1-09"
+   ],
+   "lessons": 0
+  },
+  {
+   "action": "keep",
+   "topic": "Mechanical Energy I",
+   "from": [
+    "s2-physics-1-10"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Mechanical Energy I (what is lacking: work and conservation of energy, now in SS 1)",
+   "from": [
+    "s1-physics-2-01"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Mechanical Energy II",
+   "from": [
+    "s1-physics-2-02",
+    "s1-physics-2-03"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Heat Energy: Temperature Measurement I",
+   "from": [
+    "s1-physics-2-05"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Heat Energy: Temperature Measurement II",
+   "from": [
+    "s2-physics-2-06"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Heat Energy: Temperature Measurement II (what is lacking: calibration, now in SS 1; join with temperature measurement I)",
+   "from": [
+    "s1-physics-2-05"
+   ],
+   "lessons": 0
+  },
+  {
+   "action": "keep",
+   "topic": "Heat Energy Measurements I",
+   "from": [
+    "s2-physics-2-01",
+    "s2-physics-2-02",
+    "s2-physics-2-03"
+   ],
+   "lessons": 3
+  },
+  {
+   "action": "keep",
+   "topic": "Heat Energy Measurements II",
+   "from": [
+    "s2-physics-2-03",
+    "s2-physics-2-04"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Gas Laws",
+   "from": [
+    "s2-physics-2-05",
+    "s2-physics-2-06",
+    "s2-physics-2-07"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Production and Propagation of Waves",
+   "from": [
+    "s2-physics-2-08"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Types of Waves",
+   "from": [
+    "s2-physics-2-08"
+   ],
+   "lessons": 0
+  },
+  {
+   "action": "keep",
+   "topic": "Properties of Waves",
+   "from": [
+    "s2-physics-2-09",
+    "s2-physics-3-01"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "adapt",
+   "topic": "Properties of Waves (what is lacking: diffraction and interference, now in SS 3)",
+   "from": [
+    "s3-physics-1-03",
+    "s3-physics-1-04"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Light Waves I",
+   "from": [
+    "s2-physics-2-10",
+    "s2-physics-3-01",
+    "s2-physics-3-02"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Light Waves II",
+   "from": [
+    "s2-physics-3-02",
+    "s2-physics-3-03",
+    "s2-physics-3-04",
+    "s2-physics-3-05"
+   ],
+   "lessons": 3
+  },
+  {
+   "action": "keep",
+   "topic": "The Human Eye",
+   "from": [
+    "s2-physics-3-06"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Sound Waves",
+   "from": [
+    "s2-physics-3-08",
+    "s2-physics-3-09"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Application of Sound Waves",
+   "from": [
+    "s2-physics-3-08",
+    "s2-physics-3-10"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Electromagnetic Waves",
+   "from": [
+    "s2-physics-3-10"
+   ],
+   "lessons": 0
+  },
+  {
+   "action": "adapt",
+   "topic": "Electromagnetic Waves (what is lacking: the electromagnetic spectrum, now in SS 3)",
+   "from": [
+    "s3-physics-1-05"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Molecular Theory of Matter",
+   "from": [
+    "s2-physics-2-07"
+   ],
+   "lessons": 0
+  },
+  {
+   "action": "keep",
+   "topic": "Concept and Properties of Light I",
+   "from": [
+    "s2-physics-2-09",
+    "s2-physics-2-10",
+    "s2-physics-3-04"
+   ],
+   "lessons": 0
+  },
+  {
+   "action": "keep",
+   "topic": "Concept and Properties of Light II",
+   "from": [
+    "s2-physics-3-01",
+    "s2-physics-3-02"
+   ],
+   "lessons": 0
+  },
+  {
+   "action": "keep",
+   "topic": "Lenses and Mirrors as Optical Instruments",
+   "from": [
+    "s2-physics-3-07"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Musical Instruments",
+   "from": [
+    "s2-physics-3-10"
+   ],
+   "lessons": 0
+  },
+  {
+   "action": "adapt",
+   "topic": "Standard Reference Temperature",
+   "from": [
+    "s1-physics-2-05"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Nuclear Energy for Electricity Generation",
+   "from": [
+    "s3-physics-3-01"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Internet and Intranet",
+   "from": [
+    "s2-data-processing-2-09"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Laboratory Use and Management (what is lacking: risk and emergencies in a physics laboratory)",
+   "from": [
+    "s1-chemistry-1-02",
+    "s2-health-education-2-06"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Introduction to Software Simulations (what is lacking: simulated physics experiments)",
+   "from": [
+    "s2-digital-technologies-2-10"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Software Fundamentals and Data Analysis",
+   "from": [
+    "s1-data-processing-3-03",
+    "s1-data-processing-3-04",
+    "s2-digital-technologies-3-04"
+   ],
+   "lessons": 1
+  }
+ ],
+ "checked": true
+}

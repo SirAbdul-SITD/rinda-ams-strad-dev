@@ -1,0 +1,464 @@
+{
+ "set": "p4-maths",
+ "source": "https://lmis.nerdcportals.com.ng/viewer/pry_4/2",
+ "official": [
+  {
+   "theme": "Number and Numeration",
+   "topic": "Whole numbers",
+   "subtopics": [
+    "counting to one million",
+    "groups of 5, 7, 12 and 60"
+   ],
+   "status": "partly",
+   "ours": [
+    "p4-maths-1-01",
+    "p5-maths-1-01"
+   ],
+   "why": "Our lesson stops at 10,000; Primary 5 goes to a million."
+  },
+  {
+   "theme": "Number and Numeration",
+   "topic": "Place value, ordering and Roman numerals",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "p4-maths-1-02",
+    "p4-maths-1-03",
+    "p4-maths-1-04"
+   ],
+   "why": "Taught; Roman numerals go to 100, the list asks for more."
+  },
+  {
+   "theme": "Number and Numeration",
+   "topic": "LCM, HCF and prime numbers",
+   "subtopics": [],
+   "status": "partly",
+   "ours": [
+    "p4-maths-2-01",
+    "p4-maths-2-02",
+    "p4-maths-2-03",
+    "p5-maths-1-02"
+   ],
+   "why": "LCM and HCF are taught; prime numbers come only in Primary 5."
+  },
+  {
+   "theme": "Number and Numeration",
+   "topic": "Fractions",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "p4-maths-2-04",
+    "p4-maths-2-05",
+    "p4-maths-2-08"
+   ],
+   "why": "Kinds and equal fractions are taught."
+  },
+  {
+   "theme": "Basic Operations",
+   "topic": "Addition and subtraction of whole numbers",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "p4-maths-1-05",
+    "p4-maths-1-06"
+   ],
+   "why": "Taught."
+  },
+  {
+   "theme": "Basic Operations",
+   "topic": "Addition and subtraction of fractions",
+   "subtopics": [
+    "proper",
+    "improper",
+    "mixed"
+   ],
+   "status": "here",
+   "ours": [
+    "p4-maths-2-07"
+   ],
+   "why": "Taught, also with simple mixed numbers."
+  },
+  {
+   "theme": "Basic Operations",
+   "topic": "Addition and subtraction of decimals",
+   "subtopics": [],
+   "status": "elsewhere",
+   "ours": [
+    "p5-maths-1-10"
+   ],
+   "why": "Taught in Primary 5."
+  },
+  {
+   "theme": "Basic Operations",
+   "topic": "Multiplication 1",
+   "subtopics": [
+    "whole numbers",
+    "fractions",
+    "decimals"
+   ],
+   "status": "partly",
+   "ours": [
+    "p4-maths-1-07",
+    "p4-maths-1-08",
+    "p5-maths-1-09",
+    "p5-maths-2-01"
+   ],
+   "why": "Whole numbers only; fractions and decimals come in Primary 5."
+  },
+  {
+   "theme": "Basic Operations",
+   "topic": "Multiplication 2",
+   "subtopics": [
+    "squares",
+    "square roots"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "p5-maths-1-06"
+   ],
+   "why": "Taught in Primary 5, up to 400."
+  },
+  {
+   "theme": "Basic Operations",
+   "topic": "Division",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "p4-maths-1-09",
+    "p4-maths-1-10"
+   ],
+   "why": "Taught."
+  },
+  {
+   "theme": "Basic Operations",
+   "topic": "Estimation",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "p4-maths-2-09"
+   ],
+   "why": "Taught."
+  },
+  {
+   "theme": "Basic Operations",
+   "topic": "Open sentences",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "p4-maths-2-10"
+   ],
+   "why": "Taught."
+  },
+  {
+   "theme": "Mensuration",
+   "topic": "Money 1",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "p4-maths-3-01"
+   ],
+   "why": "Taught."
+  },
+  {
+   "theme": "Mensuration",
+   "topic": "Money 2",
+   "subtopics": [
+    "multiplying and dividing",
+    "profit and loss"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "p5-maths-2-05"
+   ],
+   "why": "Profit and loss are taught in Primary 5."
+  },
+  {
+   "theme": "Mensuration",
+   "topic": "Length",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "p4-maths-3-02"
+   ],
+   "why": "Taught."
+  },
+  {
+   "theme": "Mensuration",
+   "topic": "Weight",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "p4-maths-3-04"
+   ],
+   "why": "Taught, with one sum on multiplying."
+  },
+  {
+   "theme": "Mensuration",
+   "topic": "Time",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "p4-maths-3-06"
+   ],
+   "why": "Clock and units are taught; reading a calendar is thin."
+  },
+  {
+   "theme": "Mensuration",
+   "topic": "Area",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "p4-maths-3-03"
+   ],
+   "why": "Taught."
+  },
+  {
+   "theme": "Mensuration",
+   "topic": "Capacity",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "p4-maths-3-05"
+   ],
+   "why": "Taught, with multiplying and dividing in story sums."
+  },
+  {
+   "theme": "Geometry",
+   "topic": "Plane shapes",
+   "subtopics": [
+    "symmetry",
+    "special four-sided shapes",
+    "cardinal points"
+   ],
+   "status": "partly",
+   "ours": [
+    "p4-maths-3-07",
+    "p5-maths-3-04"
+   ],
+   "why": "Lines of symmetry, pentagon and hexagon are taught here; parallelogram, rhombus and trapezium come in Primary 5; the cardinal points are in no maths note."
+  },
+  {
+   "theme": "Geometry",
+   "topic": "Three-dimensional shapes",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "p4-maths-3-08"
+   ],
+   "why": "Taught."
+  },
+  {
+   "theme": "Everyday Statistics",
+   "topic": "Bar graphs",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "p4-maths-3-09",
+    "p4-maths-3-10"
+   ],
+   "why": "Reading and drawing are taught."
+  }
+ ],
+ "extra": [
+  {
+   "id": "p4-maths-2-06",
+   "topic": "Deciding which fraction is bigger and arranging fractions in order",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5 as a topic of its own"
+  }
+ ],
+ "fit": "add lessons",
+ "proposal": [
+  {
+   "action": "adapt",
+   "topic": "Whole numbers",
+   "from": [
+    "p4-maths-1-01",
+    "p5-maths-1-01"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Place value, ordering and Roman numerals",
+   "from": [
+    "p4-maths-1-02",
+    "p4-maths-1-03",
+    "p4-maths-1-04"
+   ],
+   "lessons": 3
+  },
+  {
+   "action": "adapt",
+   "topic": "LCM, HCF and prime numbers",
+   "from": [
+    "p4-maths-2-01",
+    "p4-maths-2-02",
+    "p4-maths-2-03",
+    "p5-maths-1-02"
+   ],
+   "lessons": 3
+  },
+  {
+   "action": "keep",
+   "topic": "Fractions",
+   "from": [
+    "p4-maths-2-04",
+    "p4-maths-2-05",
+    "p4-maths-2-08"
+   ],
+   "lessons": 3
+  },
+  {
+   "action": "keep",
+   "topic": "Addition and subtraction of whole numbers",
+   "from": [
+    "p4-maths-1-05",
+    "p4-maths-1-06"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Addition and subtraction of fractions",
+   "from": [
+    "p4-maths-2-07"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Addition and subtraction of decimals",
+   "from": [
+    "p5-maths-1-10"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Multiplication 1",
+   "from": [
+    "p4-maths-1-07",
+    "p4-maths-1-08",
+    "p5-maths-1-09",
+    "p5-maths-2-01"
+   ],
+   "lessons": 3
+  },
+  {
+   "action": "adapt",
+   "topic": "Multiplication 2",
+   "from": [
+    "p5-maths-1-06"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Division",
+   "from": [
+    "p4-maths-1-09",
+    "p4-maths-1-10"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Estimation",
+   "from": [
+    "p4-maths-2-09"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Open sentences",
+   "from": [
+    "p4-maths-2-10"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Money 1",
+   "from": [
+    "p4-maths-3-01"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Money 2",
+   "from": [
+    "p5-maths-2-05"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Length",
+   "from": [
+    "p4-maths-3-02"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Weight",
+   "from": [
+    "p4-maths-3-04"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Time",
+   "from": [
+    "p4-maths-3-06"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Area",
+   "from": [
+    "p4-maths-3-03"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Capacity",
+   "from": [
+    "p4-maths-3-05"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Plane shapes",
+   "from": [
+    "p4-maths-3-07",
+    "p5-maths-3-04"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Three-dimensional shapes",
+   "from": [
+    "p4-maths-3-08"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Bar graphs",
+   "from": [
+    "p4-maths-3-09",
+    "p4-maths-3-10"
+   ],
+   "lessons": 2
+  }
+ ],
+ "checked": true
+}

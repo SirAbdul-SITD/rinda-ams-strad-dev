@@ -1,0 +1,1818 @@
+{
+ "date": "2026-12-31",
+ "corrections": [
+  {
+   "statement": "A report said no official NERDC document with topics exists for the six trades. That is wrong. The public portal has all six for SSS 1 and SSS 2, dated October 2025, and all six for JSS 1 and JSS 2. All 12 SSS documents were opened in the public viewer. SSS 3 returns Not Found.",
+   "source": "https://lmis.nerdcportals.com.ng/s1_trades , https://lmis.nerdcportals.com.ng/s2_trades",
+   "sure": "official"
+  },
+  {
+   "statement": "The likely old-to-new pair Agriculture + Home Economics to Pre-vocational Studies (P4-6) is supported by the topic lists for Primary 4 and 5. Basic Science + Basic Technology to Intermediate Science (JSS) is supported by the JSS 2 list, which has woodwork, metalwork and geometric construction.",
+   "source": "https://lmis.nerdcportals.com.ng/viewer/pry_4/15 , https://lmis.nerdcportals.com.ng/viewer/jss_2/14",
+   "sure": "official topics; the pairing is our reading"
+  },
+  {
+   "statement": "The rule of moving up one class a year is written for basic education only. For SS the press release gives only the start class (SS 1); SS 2 in 2026/27 and SS 3 in 2027/28 are inferred.",
+   "source": "https://nerdc.gov.ng/content_manager/Press%20Release%20On%20New%20FG%20Curriculum.pdf",
+   "sure": "official for the start class, inferred for the rest"
+  },
+  {
+   "statement": "WAEC contradicts itself: its entry page says Digital Technologies is not examined until 2028, its 2026 timetable has Digital Technologies papers on 14 May and 8 June. The Minister said ICT was renamed and its content did not change (newspaper).",
+   "source": "https://waecnigeria.org/node/102 ; https://www.waecnigeria.org/sites/default/files/2026-03/FINAL%20TIMETABLE%20WASSCE%20(SC)%202026%20-%20NIGERIA.pdf ; https://nannews.ng/fg-clarifies-subject-choices-in-new-senior-secondary-curriculum/",
+   "sure": "official / newspaper"
+  },
+  {
+   "statement": "The NECO user guide does say Civic Education is one of three automatic core subjects; no year was found in it. Civic Education is on the 2027 timetable.",
+   "source": "https://neco.gov.ng/SSCE%20Internal%20User%20Guide.pdf ; https://neco.gov.ng/2027%20SSCE%20INTERNAL%20TIMETABLE.pdf",
+   "sure": "official"
+  },
+  {
+   "statement": "Start date conflict stays open: one outlet says basic education implementation is scheduled for 2026/2027.",
+   "source": "https://edugist.org/nerdc-warns-public-against-fake-funding-request-for-revised-basic-education-curriculum/",
+   "sure": "newspaper"
+  },
+  {
+   "statement": "Advice to add Fashion history, merchandising or accessories from the NBTE standard is no longer needed for SS 1-2: the official topics do not ask for them.",
+   "source": "https://lmis.nerdcportals.com.ng/viewer/s1_trades/2 , https://lmis.nerdcportals.com.ng/viewer/s2_trades/2",
+   "sure": "official"
+  }
+ ],
+ "class_map": {
+  "session": "2026/2027",
+  "new": [
+   "Primary 1",
+   "Primary 2",
+   "Primary 4",
+   "Primary 5",
+   "JSS 1",
+   "JSS 2",
+   "SS 1",
+   "SS 2"
+  ],
+  "old": [
+   "Primary 3",
+   "Primary 6",
+   "JSS 3",
+   "SS 3"
+  ],
+  "all_new_from": "2027/2028",
+  "sure": "inferred from the phasing rule and what the portal shows; no circular found. Practice lags: in February 2026 the FCT centre told schools to keep the old schemes.",
+  "source": [
+   "https://nerdc.gov.ng/content_manager/Press%20Release%20On%20New%20FG%20Curriculum.pdf",
+   "https://thewhistler.ng/teachers-struggle-turn-to-ai-after-flawed-curriculum-launch/"
+  ]
+ },
+ "our_sets": {
+  "total": 218,
+  "notes_each": 30,
+  "compare": [
+   {
+    "group": "Name and place on the list unchanged",
+    "sets": "english, maths, cultural-and-creative-arts, physical-and-health-education, history (JSS and SS), hausa, igbo, yoruba, arabic and french where we have them; business-studies (JSS); basic-science P1-P3; biology, chemistry, physics, further-maths, agricultural-science (SS), physical-education, health-education, foods-and-nutrition, geography, technical-drawing, government, visual-art, literature-in-english, home-management, financial-accounting, commerce, marketing, economics",
+    "action": "Keep. Names already known in our files. The name is the same; the topics are not always. See topic_shift."
+   },
+   {
+    "group": "Extra name only",
+    "sets": "s1-catering-craft-practice",
+    "action": "Add \"Catering Craft\"; SS 2 and SS 3 already have it."
+   },
+   {
+    "group": "New name, content fits well",
+    "sets": "s1, s2, s3-garment-making",
+    "action": "Add \"Fashion Design and Garment Making\" (and \"Fashion Design & Garment Making\"). Then add the missing lessons listed under fashion."
+   },
+   {
+    "group": "New name, content fits in part",
+    "sets": "basic-science and basic-technology P4-P6 (now Basic Science and Technology) and JSS (now Intermediate Science)",
+    "action": "basic-science already knows Basic Science and Technology. Add \"Intermediate Science\" to basic-science JSS. basic-technology must stay reachable by choice."
+   },
+   {
+    "group": "New name, content fits in part",
+    "sets": "social-studies and civic-education P1-JSS 3 (now Social and Citizenship Studies)",
+    "action": "Two sets, one new subject. Give the name to social-studies only, or let the teacher choose; a merged set is the real answer."
+   },
+   {
+    "group": "New name, content fits in part",
+    "sets": "agricultural-science and home-economics P4-P6 (now Pre-vocational Studies)",
+    "action": "Same: two sets, one new subject."
+   },
+   {
+    "group": "New name, content fits in part",
+    "sets": "computer-studies P4-P6 (now Basic Digital Literacy) and JSS (now Digital Technologies)",
+    "action": "Add the new name as an interim aid. Robots, Scratch, HTML and similar topics are likely missing; a new set should replace it. \"Digital Technologies\" on s3-computer-studies is safe for the 2026/27 SS 3 only. Do NOT put it on SS 1 or SS 2: different content."
+   },
+   {
+    "group": "Off the new list",
+    "sets": "civic-education SS, computer-studies SS, data-processing SS, insurance SS 1; agricultural-science and home-economics JSS; basic-technology P1-P3; computer-studies P1-P3",
+    "action": "Keep every file; mark as old curriculum. See dropped."
+   }
+  ],
+  "code_note": "includes/lesson-library.php, lib_match(): if two files of one class carry the same extra name, neither is found automatically. So a joint new name may go to one file only, unless that rule is changed. A real new set with that name as its subject wins over extra names."
+ },
+ "topic_shift": {
+  "note": "A sample read of the official contents lists, by title. Most subjects were not compared topic by topic.",
+  "examples": [
+   {
+    "statement": "Government: development of parties, federalism, minorities and secession stand in the new SS 2; ours are in SS 3.",
+    "source": "https://lmis.nerdcportals.com.ng/viewer/sss_2/16",
+    "sure": "official"
+   },
+   {
+    "statement": "History: the World Wars, colonialism in Africa and Pan-Africanism stand in the new SS 2; ours are mostly in SS 3. SS 1 fits well by title.",
+    "source": "https://lmis.nerdcportals.com.ng/viewer/sss_2/15",
+    "sure": "official"
+   },
+   {
+    "statement": "Commerce: e-commerce, financial technology, digital marketing and the capital market are in the new SS 1.",
+    "source": "https://lmis.nerdcportals.com.ng/viewer/sss_1/30",
+    "sure": "official"
+   },
+   {
+    "statement": "Literature: set texts are named, e.g. The Trials of Dedan Kimathi and Great Expectations in SS 1; Purple Hibiscus and Queen Amina in SS 2.",
+    "source": "https://lmis.nerdcportals.com.ng/viewer/sss_1/26 , https://lmis.nerdcportals.com.ng/viewer/sss_2/26",
+    "sure": "official"
+   }
+  ]
+ },
+ "dropped": [
+  {
+   "sets": "s1-s3 civic-education",
+   "from_": "SS 1 2025/26, SS 2 2026/27, SS 3 2027/28",
+   "still_needed": "SS 3 now: NECO 2027 has papers; WAEC examined it in 2026, 2027 not confirmed. Many topics return in Citizenship and Heritage Studies."
+  },
+  {
+   "sets": "s1-s3 computer-studies",
+   "from_": "same",
+   "still_needed": "SS 3 now: NECO 2027 has Computer Studies; WAEC 2026 had it as Digital Technologies."
+  },
+  {
+   "sets": "s1-s3 data-processing",
+   "from_": "same",
+   "still_needed": "No paper in WAEC 2026 or NECO 2027. Use as a quarry for Digital Technologies."
+  },
+  {
+   "sets": "s1-insurance",
+   "from_": "same",
+   "still_needed": "No paper in WAEC 2026 or NECO 2027. Insurance is a topic in the new SS 2 Commerce and Economics."
+  },
+  {
+   "sets": "agricultural-science and home-economics JSS",
+   "from_": "JSS 1 2025/26, JSS 2 2026/27, JSS 3 2027/28",
+   "still_needed": "JSS 3 now (Pre-Vocational Studies in the 2026 BECE)."
+  },
+  {
+   "sets": "basic-technology and computer-studies P1-P3",
+   "from_": "Primary 1 2025/26, Primary 2 2026/27, Primary 3 2027/28",
+   "still_needed": "Primary 3 now; and any school that still teaches them."
+  }
+ ],
+ "missing": [
+  {
+   "subject": "Digital Technologies",
+   "classes": "SS 1-3 (core)",
+   "topics": "official SS 1-2"
+  },
+  {
+   "subject": "Citizenship and Heritage Studies",
+   "classes": "SS 1-3 (core)",
+   "topics": "official SS 1-2"
+  },
+  {
+   "subject": "Five trades",
+   "classes": "SS 1-3",
+   "topics": "official SS 1-2"
+  },
+  {
+   "subject": "All six trades",
+   "classes": "JSS 1-3",
+   "topics": "official JSS 1-2"
+  },
+  {
+   "subject": "Nigerian History",
+   "classes": "Primary 1-6 (compulsory)",
+   "topics": "on the portal for P1, 2, 4, 5; not opened"
+  },
+  {
+   "subject": "Christian Religious Studies",
+   "classes": "Primary 1 to SS 3",
+   "topics": "on the portal; SS 1-2 contents lists read"
+  },
+  {
+   "subject": "Islamic Studies",
+   "classes": "Primary 1 to SS 3",
+   "topics": "on the portal; SS 1 contents list read; ask the owner first"
+  },
+  {
+   "subject": "Digital Technologies (JSS), Basic Digital Literacy (P4-6), Social and Citizenship Studies (P1-JSS 3), Pre-vocational Studies (P4-6), Intermediate Science (JSS)",
+   "classes": "as shown",
+   "topics": "official lists for the published classes; our old sets cover part"
+  },
+  {
+   "subject": "Hausa, Igbo, Yoruba, Music",
+   "classes": "SS 1-3",
+   "topics": "listed, but no document linked for SS 1 or SS 2"
+  },
+  {
+   "subject": "Arabic",
+   "classes": "SS 1-3, Primary 5-6",
+   "topics": "SS 2 linked, SS 1 not"
+  },
+  {
+   "subject": "French",
+   "classes": "Primary 4-6 (optional)",
+   "topics": "Primary 4 linked, Primary 5 not"
+  }
+ ],
+ "writing_plan": {
+  "note": "Topic names are official where a source is given. The split into terms and weeks is ours: the NERDC documents give none. Overlap numbers are term.week in our own sets, judged by title.",
+  "care": [
+   "SS 2 Citizenship first-aid weeks: a health professional must check them.",
+   "SS 2 rape week and SS 3 civil war week: a careful reader.",
+   "Robot weeks need a paper or simulation path for schools without hardware.",
+   "SS 1 and SS 2 Citizenship have no revision week: 34 and 41 official topics fill all 30."
+  ],
+  "sets": [
+   {
+    "set": "s1-digital-technologies",
+    "weeks": [
+     {
+      "term": 1,
+      "week": 1,
+      "title": "Web development: meaning, products and types",
+      "source": "official topic: Web Development (https://lmis.nerdcportals.com.ng/viewer/sss_1/4)",
+      "overlap": "s3-computer-studies 1.5"
+     },
+     {
+      "term": 1,
+      "week": 2,
+      "title": "The tools of the web: HTML, CSS, JavaScript and web builders",
+      "source": "official topic: Web Development (https://lmis.nerdcportals.com.ng/viewer/sss_1/4)",
+      "overlap": "s2-data-processing 3.4"
+     },
+     {
+      "term": 1,
+      "week": 3,
+      "title": "Website design: parts and kinds of websites",
+      "source": "official topic: Website Design (https://lmis.nerdcportals.com.ng/viewer/sss_1/4)",
+      "overlap": "s2-data-processing 3.4-3.5"
+     },
+     {
+      "term": 1,
+      "week": 4,
+      "title": "Building a first web page with HTML",
+      "source": "official topic: Website Development Technologies I (Cascading Style Sheet) (https://lmis.nerdcportals.com.ng/viewer/sss_1/4)",
+      "overlap": "s3-computer-studies 1.6; s2-data-processing 3.4-3.6"
+     },
+     {
+      "term": 1,
+      "week": 5,
+      "title": "CSS: syntax, and the inline, internal and external ways",
+      "source": "official topic: Website Development Technologies I (Cascading Style Sheet) (https://lmis.nerdcportals.com.ng/viewer/sss_1/4)",
+      "overlap": "none"
+     },
+     {
+      "term": 1,
+      "week": 6,
+      "title": "CSS practical: colour, text, margins and a simple layout",
+      "source": "official topic: Website Development Technologies I (Cascading Style Sheet) (https://lmis.nerdcportals.com.ng/viewer/sss_1/4)",
+      "overlap": "none"
+     },
+     {
+      "term": 1,
+      "week": 7,
+      "title": "Digital marketing: meaning, channels and online advertisements",
+      "source": "official topic: Introduction to Digital Marketing and Branding (https://lmis.nerdcportals.com.ng/viewer/sss_1/4)",
+      "overlap": "none by title (s2-marketing 3.2 touches a shop page)"
+     },
+     {
+      "term": 1,
+      "week": 8,
+      "title": "Branding: logo, colour, tagline and tone; keeping digital files in order",
+      "source": "official topic: Introduction to Digital Marketing and Branding (https://lmis.nerdcportals.com.ng/viewer/sss_1/4)",
+      "overlap": "s1-marketing 3.5 (in part)"
+     },
+     {
+      "term": 1,
+      "week": 9,
+      "title": "Digital storytelling and presentation",
+      "source": "official topic: Digital Storytelling & Presentation (https://lmis.nerdcportals.com.ng/viewer/sss_1/4)",
+      "overlap": "s1-computer-studies 3.8-3.9; s2-data-processing 3.1-3.3"
+     },
+     {
+      "term": 1,
+      "week": 10,
+      "title": "Term project: a styled page for a small local business",
+      "source": "our own proposal",
+      "overlap": "none"
+     },
+     {
+      "term": 2,
+      "week": 1,
+      "title": "Computational thinking: its parts",
+      "source": "official topic: Computational Thinking (CT) for Automation (https://lmis.nerdcportals.com.ng/viewer/sss_1/4)",
+      "overlap": "s2-computer-studies 2.9"
+     },
+     {
+      "term": 2,
+      "week": 2,
+      "title": "From a task to an algorithm: flowchart, pseudocode and refinement",
+      "source": "official topic: Computational Thinking (CT) for Automation (https://lmis.nerdcportals.com.ng/viewer/sss_1/4)",
+      "overlap": "s2-computer-studies 2.10, 3.1"
+     },
+     {
+      "term": 2,
+      "week": 3,
+      "title": "Robot design I: purpose, type and components",
+      "source": "official topic: Robot Design I (Obstacle-Avoidance Robot) (https://lmis.nerdcportals.com.ng/viewer/sss_1/4)",
+      "overlap": "none"
+     },
+     {
+      "term": 2,
+      "week": 4,
+      "title": "Robot design I: assembling, wiring and calibrating",
+      "source": "official topic: Robot Design I (Obstacle-Avoidance Robot) (https://lmis.nerdcportals.com.ng/viewer/sss_1/4)",
+      "overlap": "none"
+     },
+     {
+      "term": 2,
+      "week": 5,
+      "title": "Robot design I: the logic that avoids an obstacle",
+      "source": "official topic: Robot Design I (Obstacle-Avoidance Robot) (https://lmis.nerdcportals.com.ng/viewer/sss_1/4)",
+      "overlap": "none"
+     },
+     {
+      "term": 2,
+      "week": 6,
+      "title": "Artificial intelligence: machine learning, model, training and prediction",
+      "source": "official topic: Artificial Intelligence (AI) and Image Recognition (https://lmis.nerdcportals.com.ng/viewer/sss_1/4)",
+      "overlap": "none (only short mentions)"
+     },
+     {
+      "term": 2,
+      "week": 7,
+      "title": "Image recognition: stages, and training a small image model",
+      "source": "official topic: Artificial Intelligence (AI) and Image Recognition (https://lmis.nerdcportals.com.ng/viewer/sss_1/4)",
+      "overlap": "none"
+     },
+     {
+      "term": 2,
+      "week": 8,
+      "title": "Types of data: qualitative, quantitative, structured and unstructured",
+      "source": "official topic: Types of Data (https://lmis.nerdcportals.com.ng/viewer/sss_1/4)",
+      "overlap": "s1-data-processing 1.5; s1-computer-studies 1.4"
+     },
+     {
+      "term": 2,
+      "week": 9,
+      "title": "Mean, median, mode, range and percentages",
+      "source": "official topic: Basic Statistical Measures and Their Graphical Representations (https://lmis.nerdcportals.com.ng/viewer/sss_1/4)",
+      "overlap": "mathematics sets"
+     },
+     {
+      "term": 2,
+      "week": 10,
+      "title": "Collecting data and drawing the right graph",
+      "source": "official topic: Basic Statistical Measures and Their Graphical Representations (https://lmis.nerdcportals.com.ng/viewer/sss_1/4)",
+      "overlap": "s1-data-processing 1.6; mathematics sets"
+     },
+     {
+      "term": 3,
+      "week": 1,
+      "title": "Database management system I: meaning, types and parts",
+      "source": "official topic: Introduction to Database Management System (I) (https://lmis.nerdcportals.com.ng/viewer/sss_1/4)",
+      "overlap": "s1-data-processing 3.5; s3-computer-studies 1.7"
+     },
+     {
+      "term": 3,
+      "week": 2,
+      "title": "Database practical: building tables and links",
+      "source": "official topic: Introduction to Database Management System (I) (https://lmis.nerdcportals.com.ng/viewer/sss_1/4)",
+      "overlap": "s1-data-processing 3.6"
+     },
+     {
+      "term": 3,
+      "week": 3,
+      "title": "Python I: program, algorithm, variables and statements",
+      "source": "official topic: Basics of Python Programming (I) (https://lmis.nerdcportals.com.ng/viewer/sss_1/4)",
+      "overlap": "s1-computer-studies 2.10"
+     },
+     {
+      "term": 3,
+      "week": 4,
+      "title": "Python I: errors, operators and selection with if and else",
+      "source": "official topic: Basics of Python Programming (I) (https://lmis.nerdcportals.com.ng/viewer/sss_1/4)",
+      "overlap": "s1-computer-studies 2.10"
+     },
+     {
+      "term": 3,
+      "week": 5,
+      "title": "Python I: iteration, and finding errors",
+      "source": "official topic: Basics of Python Programming (I) (https://lmis.nerdcportals.com.ng/viewer/sss_1/4)",
+      "overlap": "s2-computer-studies 3.5"
+     },
+     {
+      "term": 3,
+      "week": 6,
+      "title": "Computer networks I: meaning, devices and types",
+      "source": "official topic: Computer Networks I (https://lmis.nerdcportals.com.ng/viewer/sss_1/4)",
+      "overlap": "s3-computer-studies 1.1-1.2; s3-data-processing 2.4-2.5"
+     },
+     {
+      "term": 3,
+      "week": 7,
+      "title": "Computer networks I: topologies, media, connecting and testing",
+      "source": "official topic: Computer Networks I (https://lmis.nerdcportals.com.ng/viewer/sss_1/4)",
+      "overlap": "s3-computer-studies 1.1, 1.3-1.4; s1-data-processing 2.6-2.7"
+     },
+     {
+      "term": 3,
+      "week": 8,
+      "title": "Cyber threats, safety and security measures",
+      "source": "official topic: Cyber Threat, Safety and Security Measures (https://lmis.nerdcportals.com.ng/viewer/sss_1/4)",
+      "overlap": "s3-computer-studies 2.9; s2-computer-studies 3.9"
+     },
+     {
+      "term": 3,
+      "week": 9,
+      "title": "Digital citizenship: requirements, rules and a pledge",
+      "source": "official topic: Digital Citizenship (https://lmis.nerdcportals.com.ng/viewer/sss_1/4)",
+      "overlap": "s1-computer-studies 3.10; also in the Citizenship set, T1 W2"
+     },
+     {
+      "term": 3,
+      "week": 10,
+      "title": "Social media, and safe relationships and communication online",
+      "source": "official topic: Social Media Networking; Cyberspace Relationship and Communication (https://lmis.nerdcportals.com.ng/viewer/sss_1/4)",
+      "overlap": "also in the Citizenship set, T2 W5"
+     }
+    ],
+    "official_topics": 17,
+    "official_weeks": 29
+   },
+   {
+    "set": "s2-digital-technologies",
+    "weeks": [
+     {
+      "term": 1,
+      "week": 1,
+      "title": "JavaScript: meaning, importance and how it is added to a page",
+      "source": "official topic: Website Development Technologies II (JavaScript) (https://lmis.nerdcportals.com.ng/viewer/sss_2/4)",
+      "overlap": "none"
+     },
+     {
+      "term": 1,
+      "week": 2,
+      "title": "JavaScript: values, variables, operators and expressions",
+      "source": "official topic: Website Development Technologies II (JavaScript) (https://lmis.nerdcportals.com.ng/viewer/sss_2/4)",
+      "overlap": "none"
+     },
+     {
+      "term": 1,
+      "week": 3,
+      "title": "JavaScript: functions and events",
+      "source": "official topic: Website Development Technologies II (JavaScript) (https://lmis.nerdcportals.com.ng/viewer/sss_2/4)",
+      "overlap": "none"
+     },
+     {
+      "term": 1,
+      "week": 4,
+      "title": "JavaScript practical: an interactive page",
+      "source": "official topic: Website Development Technologies II (JavaScript) (https://lmis.nerdcportals.com.ng/viewer/sss_2/4)",
+      "overlap": "none"
+     },
+     {
+      "term": 1,
+      "week": 5,
+      "title": "Content management systems: meaning, examples, uses and features",
+      "source": "official topic: Content Management System (CMS) (https://lmis.nerdcportals.com.ng/viewer/sss_2/4)",
+      "overlap": "none"
+     },
+     {
+      "term": 1,
+      "week": 6,
+      "title": "Practical: building and publishing a site with a CMS",
+      "source": "official topic: Content Management System (CMS) (https://lmis.nerdcportals.com.ng/viewer/sss_2/4)",
+      "overlap": "none"
+     },
+     {
+      "term": 1,
+      "week": 7,
+      "title": "Creative credit, copyright and fair use",
+      "source": "official topic: Creative Credit and Copyright (https://lmis.nerdcportals.com.ng/viewer/sss_2/4)",
+      "overlap": "s3-computer-studies 2.10; also in the Citizenship set, T2 W4"
+     },
+     {
+      "term": 1,
+      "week": 8,
+      "title": "Physical computing: input, processing, output and connectors",
+      "source": "official topic: Fundamentals of Physical Computing (https://lmis.nerdcportals.com.ng/viewer/sss_2/4)",
+      "overlap": "none"
+     },
+     {
+      "term": 1,
+      "week": 9,
+      "title": "Practical: a microcontroller board and a sensor circuit",
+      "source": "official topic: Fundamentals of Physical Computing (https://lmis.nerdcportals.com.ng/viewer/sss_2/4)",
+      "overlap": "none"
+     },
+     {
+      "term": 1,
+      "week": 10,
+      "title": "Term project: an interactive website",
+      "source": "our own proposal",
+      "overlap": "none"
+     },
+     {
+      "term": 2,
+      "week": 1,
+      "title": "Automation: sensing, deciding, acting and feedback",
+      "source": "official topic: Physical Computing and Automation (https://lmis.nerdcportals.com.ng/viewer/sss_2/4)",
+      "overlap": "none"
+     },
+     {
+      "term": 2,
+      "week": 2,
+      "title": "Practical: automating and documenting a small system",
+      "source": "official topic: Physical Computing and Automation (https://lmis.nerdcportals.com.ng/viewer/sss_2/4)",
+      "overlap": "none"
+     },
+     {
+      "term": 2,
+      "week": 3,
+      "title": "Robot design II: how a line-following robot sees and decides",
+      "source": "official topic: Robot Design II (Line-Following Robot) (https://lmis.nerdcportals.com.ng/viewer/sss_2/4)",
+      "overlap": "none"
+     },
+     {
+      "term": 2,
+      "week": 4,
+      "title": "Robot design II: building, coding and calibrating",
+      "source": "official topic: Robot Design II (Line-Following Robot) (https://lmis.nerdcportals.com.ng/viewer/sss_2/4)",
+      "overlap": "none"
+     },
+     {
+      "term": 2,
+      "week": 5,
+      "title": "Natural language processing: meaning, uses and key ideas",
+      "source": "official topic: Artificial Intelligence (Natural Language Processing) (https://lmis.nerdcportals.com.ng/viewer/sss_2/4)",
+      "overlap": "none"
+     },
+     {
+      "term": 2,
+      "week": 6,
+      "title": "Natural language processing: rules, learning and a simple program",
+      "source": "official topic: Artificial Intelligence (Natural Language Processing) (https://lmis.nerdcportals.com.ng/viewer/sss_2/4)",
+      "overlap": "none"
+     },
+     {
+      "term": 2,
+      "week": 7,
+      "title": "Python II: functions, variable scope and lifetime",
+      "source": "official topic: Basics of Python Programming (II) (https://lmis.nerdcportals.com.ng/viewer/sss_2/4)",
+      "overlap": "s2-computer-studies 3.5"
+     },
+     {
+      "term": 2,
+      "week": 8,
+      "title": "Python II: built-in functions and functions of our own",
+      "source": "official topic: Basics of Python Programming (II) (https://lmis.nerdcportals.com.ng/viewer/sss_2/4)",
+      "overlap": "s2-computer-studies 3.5"
+     },
+     {
+      "term": 2,
+      "week": 9,
+      "title": "Python II: functions that return values, and recursion",
+      "source": "official topic: Basics of Python Programming (II) (https://lmis.nerdcportals.com.ng/viewer/sss_2/4)",
+      "overlap": "none"
+     },
+     {
+      "term": 2,
+      "week": 10,
+      "title": "Term project: a tested automatic system, on hardware or simulated on paper",
+      "source": "our own proposal",
+      "overlap": "none"
+     },
+     {
+      "term": 3,
+      "week": 1,
+      "title": "Database management system II: modelling, tables and records",
+      "source": "official topic: Introduction to DBMS (II) (https://lmis.nerdcportals.com.ng/viewer/sss_2/4)",
+      "overlap": "s2-data-processing 1.4-1.9; s3-computer-studies 1.7-1.8"
+     },
+     {
+      "term": 3,
+      "week": 2,
+      "title": "Database management system II: SQL commands, filtering, sorting and joining",
+      "source": "official topic: Introduction to DBMS (II) (https://lmis.nerdcportals.com.ng/viewer/sss_2/4)",
+      "overlap": "s3-computer-studies 1.9; s1-data-processing 3.7"
+     },
+     {
+      "term": 3,
+      "week": 3,
+      "title": "Data visualisation: meaning and the right chart",
+      "source": "official topic: Data Visualisation (https://lmis.nerdcportals.com.ng/viewer/sss_2/4)",
+      "overlap": "mathematics sets"
+     },
+     {
+      "term": 3,
+      "week": 4,
+      "title": "Data visualisation practical: making and explaining a chart",
+      "source": "official topic: Data Visualisation (https://lmis.nerdcportals.com.ng/viewer/sss_2/4)",
+      "overlap": "s2-data-processing 3.2; s1-data-processing 3.4"
+     },
+     {
+      "term": 3,
+      "week": 5,
+      "title": "Online communication and collaboration",
+      "source": "official topic: Online Communication and Collaboration (https://lmis.nerdcportals.com.ng/viewer/sss_2/4)",
+      "overlap": "s2-computer-studies 3.7, 3.9-3.10"
+     },
+     {
+      "term": 3,
+      "week": 6,
+      "title": "Computer networks II: OSI, TCP/IP and protocols",
+      "source": "official topic: Computer Networks II (https://lmis.nerdcportals.com.ng/viewer/sss_2/4)",
+      "overlap": "s2-computer-studies 3.8; s3-data-processing 2.5"
+     },
+     {
+      "term": 3,
+      "week": 7,
+      "title": "Computer networks II: IP addresses, subnets and ways of addressing",
+      "source": "official topic: Computer Networks II (https://lmis.nerdcportals.com.ng/viewer/sss_2/4)",
+      "overlap": "s3-computer-studies 1.2 (in part)"
+     },
+     {
+      "term": 3,
+      "week": 8,
+      "title": "Cybercrime and security measures",
+      "source": "official topic: Cyber Crime and Security Measures (https://lmis.nerdcportals.com.ng/viewer/sss_2/4)",
+      "overlap": "s3-computer-studies 2.9-2.10"
+     },
+     {
+      "term": 3,
+      "week": 9,
+      "title": "Planning a digital campaign: SMART goals and audience",
+      "source": "official topic: Digital Campaign Planning and Ethical Marketing (https://lmis.nerdcportals.com.ng/viewer/sss_2/4)",
+      "overlap": "s2-marketing 1.2 (budget only)"
+     },
+     {
+      "term": 3,
+      "week": 10,
+      "title": "Ethical marketing and the Nigerian rules on data and advertising",
+      "source": "official topic: Digital Campaign Planning and Ethical Marketing (https://lmis.nerdcportals.com.ng/viewer/sss_2/4)",
+      "overlap": "none"
+     }
+    ],
+    "official_topics": 14,
+    "official_weeks": 28
+   },
+   {
+    "set": "s3-digital-technologies",
+    "weeks": [
+     {
+      "term": 1,
+      "week": 1,
+      "title": "Planning a website from a real need",
+      "source": "our own proposal",
+      "overlap": "none"
+     },
+     {
+      "term": 1,
+      "week": 2,
+      "title": "A site of several pages with HTML, CSS and JavaScript",
+      "source": "our own proposal",
+      "overlap": "none"
+     },
+     {
+      "term": 1,
+      "week": 3,
+      "title": "Forms and checking what the user types",
+      "source": "our own proposal",
+      "overlap": "s2-data-processing 3.6"
+     },
+     {
+      "term": 1,
+      "week": 4,
+      "title": "Domain, hosting and testing a site",
+      "source": "our own proposal",
+      "overlap": "none"
+     },
+     {
+      "term": 1,
+      "week": 5,
+      "title": "Robot or automation project III: design and parts list",
+      "source": "our own proposal",
+      "overlap": "none"
+     },
+     {
+      "term": 1,
+      "week": 6,
+      "title": "Robot or automation project III: code, test and document",
+      "source": "our own proposal",
+      "overlap": "none"
+     },
+     {
+      "term": 1,
+      "week": 7,
+      "title": "Artificial intelligence: bias, limits and checking answers",
+      "source": "our own proposal",
+      "overlap": "none"
+     },
+     {
+      "term": 1,
+      "week": 8,
+      "title": "Python III: lists and dictionaries",
+      "source": "our own proposal",
+      "overlap": "s2-computer-studies 3.5; s3-computer-studies 2.5-2.6 (BASIC arrays)"
+     },
+     {
+      "term": 1,
+      "week": 9,
+      "title": "Python III: files and handling errors",
+      "source": "our own proposal",
+      "overlap": "none"
+     },
+     {
+      "term": 1,
+      "week": 10,
+      "title": "Term project and review",
+      "source": "our own proposal",
+      "overlap": "none"
+     },
+     {
+      "term": 2,
+      "week": 1,
+      "title": "Database III: from a need to sound tables",
+      "source": "our own proposal",
+      "overlap": "s2-data-processing 2.1-2.4; s3-computer-studies 1.8"
+     },
+     {
+      "term": 2,
+      "week": 2,
+      "title": "Database III: joining, grouping and reports in SQL",
+      "source": "our own proposal",
+      "overlap": "s3-computer-studies 1.9"
+     },
+     {
+      "term": 2,
+      "week": 3,
+      "title": "From raw data to a dashboard",
+      "source": "our own proposal",
+      "overlap": "s1-data-processing 3.4"
+     },
+     {
+      "term": 2,
+      "week": 4,
+      "title": "Computer networks III: planning and finding faults",
+      "source": "our own proposal",
+      "overlap": "s3-data-processing 2.6"
+     },
+     {
+      "term": 2,
+      "week": 5,
+      "title": "Securing a network and a device",
+      "source": "our own proposal",
+      "overlap": "s3-computer-studies 2.9"
+     },
+     {
+      "term": 2,
+      "week": 6,
+      "title": "Responding to a cyber attack: the first hour, and backup",
+      "source": "our own proposal",
+      "overlap": "s3-data-processing 2.8, 1.10"
+     },
+     {
+      "term": 2,
+      "week": 7,
+      "title": "Data protection and the rights of users in Nigeria",
+      "source": "our own proposal",
+      "overlap": "none"
+     },
+     {
+      "term": 2,
+      "week": 8,
+      "title": "Online business: shop, payment and trust",
+      "source": "our own proposal",
+      "overlap": "none"
+     },
+     {
+      "term": 2,
+      "week": 9,
+      "title": "Capstone project: plan and build",
+      "source": "our own proposal",
+      "overlap": "none"
+     },
+     {
+      "term": 2,
+      "week": 10,
+      "title": "Capstone project: present and defend",
+      "source": "our own proposal",
+      "overlap": "none"
+     },
+     {
+      "term": 3,
+      "week": 1,
+      "title": "Revision: web development and design",
+      "source": "our own proposal",
+      "overlap": "s3-computer-studies term 3 has the same shape"
+     },
+     {
+      "term": 3,
+      "week": 2,
+      "title": "Revision: digital marketing, storytelling and copyright",
+      "source": "our own proposal",
+      "overlap": "s3-computer-studies term 3 has the same shape"
+     },
+     {
+      "term": 3,
+      "week": 3,
+      "title": "Revision: computational thinking and Python",
+      "source": "our own proposal",
+      "overlap": "s3-computer-studies term 3 has the same shape"
+     },
+     {
+      "term": 3,
+      "week": 4,
+      "title": "Revision: physical computing and robots",
+      "source": "our own proposal",
+      "overlap": "s3-computer-studies term 3 has the same shape"
+     },
+     {
+      "term": 3,
+      "week": 5,
+      "title": "Revision: artificial intelligence",
+      "source": "our own proposal",
+      "overlap": "s3-computer-studies term 3 has the same shape"
+     },
+     {
+      "term": 3,
+      "week": 6,
+      "title": "Revision: data, databases and visualisation",
+      "source": "our own proposal",
+      "overlap": "s3-computer-studies term 3 has the same shape"
+     },
+     {
+      "term": 3,
+      "week": 7,
+      "title": "Revision: networks and collaboration",
+      "source": "our own proposal",
+      "overlap": "s3-computer-studies term 3 has the same shape"
+     },
+     {
+      "term": 3,
+      "week": 8,
+      "title": "Revision: online safety, cybercrime and digital citizenship",
+      "source": "our own proposal",
+      "overlap": "s3-computer-studies term 3 has the same shape"
+     },
+     {
+      "term": 3,
+      "week": 9,
+      "title": "Practical paper practice",
+      "source": "our own proposal",
+      "overlap": "s3-computer-studies term 3 has the same shape"
+     },
+     {
+      "term": 3,
+      "week": 10,
+      "title": "Written paper practice with marking guide",
+      "source": "our own proposal",
+      "overlap": "s3-computer-studies term 3 has the same shape"
+     }
+    ],
+    "official_topics": 0,
+    "official_weeks": 0
+   },
+   {
+    "set": "s1-citizenship-and-heritage-studies",
+    "weeks": [
+     {
+      "term": 1,
+      "week": 1,
+      "title": "Citizenship and civic participation",
+      "source": "official topic: Citizenship and civic participation (https://lmis.nerdcportals.com.ng/viewer/sss_1/3)",
+      "overlap": "s1-civic-education 2.1-2.4; s2-civic-education 1.2-1.3"
+     },
+     {
+      "term": 1,
+      "week": 2,
+      "title": "Digital citizenship",
+      "source": "official topic: Digital Citizenship (https://lmis.nerdcportals.com.ng/viewer/sss_1/3)",
+      "overlap": "Digital Technologies SS 1, T3 W9"
+     },
+     {
+      "term": 1,
+      "week": 3,
+      "title": "Our cultural heritage",
+      "source": "official topic: Cultural Heritage (https://lmis.nerdcportals.com.ng/viewer/sss_1/3)",
+      "overlap": "s2-history 2.10 (in part)"
+     },
+     {
+      "term": 1,
+      "week": 4,
+      "title": "Major ethnic groups and their cultural practices",
+      "source": "official topic: Major ethnic groups and their cultural practices (https://lmis.nerdcportals.com.ng/viewer/sss_1/3)",
+      "overlap": "s1-history 1.6-1.7, 2.3-2.9"
+     },
+     {
+      "term": 1,
+      "week": 5,
+      "title": "Traditional institutions and leadership systems",
+      "source": "official topic: Traditional Institutions and Leadership Systems (https://lmis.nerdcportals.com.ng/viewer/sss_1/3)",
+      "overlap": "s1-history 2.10; s2-government 2.8-2.10"
+     },
+     {
+      "term": 1,
+      "week": 6,
+      "title": "National identity, unity and symbols",
+      "source": "official topic: National Identity (https://lmis.nerdcportals.com.ng/viewer/sss_1/3)",
+      "overlap": "s1-civic-education 2.4 (in part)"
+     },
+     {
+      "term": 1,
+      "week": 7,
+      "title": "Leadership and followership",
+      "source": "official topic: Leadership and Followership (https://lmis.nerdcportals.com.ng/viewer/sss_1/3)",
+      "overlap": "s3-government 3.5"
+     },
+     {
+      "term": 1,
+      "week": 8,
+      "title": "Democracy and democratic values",
+      "source": "official topic: Democracy and democratic values (https://lmis.nerdcportals.com.ng/viewer/sss_1/3)",
+      "overlap": "s1-civic-education 2.5-2.9"
+     },
+     {
+      "term": 1,
+      "week": 9,
+      "title": "Political participation",
+      "source": "official topic: Political participation (https://lmis.nerdcportals.com.ng/viewer/sss_1/3)",
+      "overlap": "s2-civic-education 1.8-2.3; s3-civic-education 1.5-1.6"
+     },
+     {
+      "term": 1,
+      "week": 10,
+      "title": "Elections",
+      "source": "official topic: Elections (https://lmis.nerdcportals.com.ng/viewer/sss_1/3)",
+      "overlap": "s2-government 1.1-1.5"
+     },
+     {
+      "term": 2,
+      "week": 1,
+      "title": "Good governance",
+      "source": "official topic: Good Governance (https://lmis.nerdcportals.com.ng/viewer/sss_1/3)",
+      "overlap": "s3-civic-education 1.7-1.10 (in part)"
+     },
+     {
+      "term": 2,
+      "week": 2,
+      "title": "Government policies: meaning, process and types",
+      "source": "official topic: Government policies (https://lmis.nerdcportals.com.ng/viewer/sss_1/3)",
+      "overlap": "none by title"
+     },
+     {
+      "term": 2,
+      "week": 3,
+      "title": "The legislature",
+      "source": "official topic: Legislature (https://lmis.nerdcportals.com.ng/viewer/sss_1/3)",
+      "overlap": "s1-government 3.2"
+     },
+     {
+      "term": 2,
+      "week": 4,
+      "title": "Interfaith relationships",
+      "source": "official topic: Interfaith Relationships (https://lmis.nerdcportals.com.ng/viewer/sss_1/3)",
+      "overlap": "none by title"
+     },
+     {
+      "term": 2,
+      "week": 5,
+      "title": "Online relationships and social media",
+      "source": "official topic: Online (Cyber) Relationship and Communication; Social Media Networking (https://lmis.nerdcportals.com.ng/viewer/sss_1/3)",
+      "overlap": "Digital Technologies SS 1, T3 W10"
+     },
+     {
+      "term": 2,
+      "week": 6,
+      "title": "Law and orderliness",
+      "source": "official topic: Introduction to law and orderliness (https://lmis.nerdcportals.com.ng/viewer/sss_1/3)",
+      "overlap": "s1-civic-education 3.9-3.10"
+     },
+     {
+      "term": 2,
+      "week": 7,
+      "title": "Fundamental human rights",
+      "source": "official topic: Fundamental human rights (https://lmis.nerdcportals.com.ng/viewer/sss_1/3)",
+      "overlap": "s1-civic-education 3.1-3.6; s2-civic-education 2.4-2.6; s3-civic-education 1.1-1.4"
+     },
+     {
+      "term": 2,
+      "week": 8,
+      "title": "Bullying, gangsterism and examination malpractice",
+      "source": "official topic: Social vices: Bullying, Gangsterism and Examination malpractices (https://lmis.nerdcportals.com.ng/viewer/sss_1/3)",
+      "overlap": "s1-civic-education 3.7-3.8 (cultism)"
+     },
+     {
+      "term": 2,
+      "week": 9,
+      "title": "Drug and substance abuse",
+      "source": "official topic: Social vices: Drug and substance abuse (https://lmis.nerdcportals.com.ng/viewer/sss_1/3)",
+      "overlap": "s2-civic-education 2.7-3.1"
+     },
+     {
+      "term": 2,
+      "week": 10,
+      "title": "Traffic regulations",
+      "source": "official topic: Traffic regulations (https://lmis.nerdcportals.com.ng/viewer/sss_1/3)",
+      "overlap": "s2-civic-education 3.4-3.6"
+     },
+     {
+      "term": 3,
+      "week": 1,
+      "title": "Peace, cooperation and peaceful coexistence",
+      "source": "official topic: Peace, cooperation and peaceful coexistence (https://lmis.nerdcportals.com.ng/viewer/sss_1/3)",
+      "overlap": "s2-civic-education 3.7-3.10"
+     },
+     {
+      "term": 3,
+      "week": 2,
+      "title": "Security, crime and national development",
+      "source": "official topic: Security and national development; Crime and insecurity (https://lmis.nerdcportals.com.ng/viewer/sss_1/3)",
+      "overlap": "none by title"
+     },
+     {
+      "term": 3,
+      "week": 3,
+      "title": "Threats to national security: espionage and sabotage",
+      "source": "official topic: National Security Threats: Espionage; National Security Threats: Sabotage (https://lmis.nerdcportals.com.ng/viewer/sss_1/3)",
+      "overlap": "none"
+     },
+     {
+      "term": 3,
+      "week": 4,
+      "title": "Causes and effects of disasters",
+      "source": "official topic: Causes and Effects of Disasters (https://lmis.nerdcportals.com.ng/viewer/sss_1/3)",
+      "overlap": "s2-health-education 2.9 (in part)"
+     },
+     {
+      "term": 3,
+      "week": 5,
+      "title": "Climate change",
+      "source": "official topic: Climate Change (https://lmis.nerdcportals.com.ng/viewer/sss_1/3)",
+      "overlap": "s3-geography 2.1 (natural causes)"
+     },
+     {
+      "term": 3,
+      "week": 6,
+      "title": "Savings",
+      "source": "official topic: Concept of Savings (https://lmis.nerdcportals.com.ng/viewer/sss_1/3)",
+      "overlap": "s2-economics 3.4 (in part)"
+     },
+     {
+      "term": 3,
+      "week": 7,
+      "title": "Pensions: origin and types",
+      "source": "official topic: Concept of Pension (https://lmis.nerdcportals.com.ng/viewer/sss_1/3)",
+      "overlap": "none"
+     },
+     {
+      "term": 3,
+      "week": 8,
+      "title": "Cashless economy and digital currency",
+      "source": "official topic: Cashless economy; Digital currency (https://lmis.nerdcportals.com.ng/viewer/sss_1/3)",
+      "overlap": "none by title"
+     },
+     {
+      "term": 3,
+      "week": 9,
+      "title": "Non-interest finance",
+      "source": "official topic: Non-Interest Finance (https://lmis.nerdcportals.com.ng/viewer/sss_1/3)",
+      "overlap": "none by title"
+     },
+     {
+      "term": 3,
+      "week": 10,
+      "title": "Trafficking in persons",
+      "source": "official topic: Trafficking in Persons (TIP) (https://lmis.nerdcportals.com.ng/viewer/sss_1/3)",
+      "overlap": "s3-civic-education 2.8-2.10"
+     }
+    ],
+    "official_topics": 34,
+    "official_weeks": 30
+   },
+   {
+    "set": "s2-citizenship-and-heritage-studies",
+    "weeks": [
+     {
+      "term": 1,
+      "week": 1,
+      "title": "Rights and peacebuilding",
+      "source": "official topic: Rights and Peacebuilding (https://lmis.nerdcportals.com.ng/viewer/sss_2/3)",
+      "overlap": "s1-civic-education 3.1-3.6 (rights only)"
+     },
+     {
+      "term": 1,
+      "week": 2,
+      "title": "Ethics and ethical decisions",
+      "source": "official topic: Ethics, Ethical Decision-Making and Peacebuilding (https://lmis.nerdcportals.com.ng/viewer/sss_2/3)",
+      "overlap": "s1-civic-education 1.1-1.4 (values)"
+     },
+     {
+      "term": 1,
+      "week": 3,
+      "title": "Gender and peacebuilding",
+      "source": "official topic: Gender and Peacebuilding (https://lmis.nerdcportals.com.ng/viewer/sss_2/3)",
+      "overlap": "none"
+     },
+     {
+      "term": 1,
+      "week": 4,
+      "title": "Cultural diversity, unity and care of our heritage",
+      "source": "official topic: Cultural Diversity and National Unity; Preservation of Tangible and Intangible Cultural Heritage (https://lmis.nerdcportals.com.ng/viewer/sss_2/3)",
+      "overlap": "s1-history 1.10 (in part)"
+     },
+     {
+      "term": 1,
+      "week": 5,
+      "title": "Effective government and the rule of law",
+      "source": "official topic: Effectiveness, Efficiency and Rule of Law in Governance (https://lmis.nerdcportals.com.ng/viewer/sss_2/3)",
+      "overlap": "s3-civic-education 1.7-1.10, 2.6; s1-government 3.5"
+     },
+     {
+      "term": 1,
+      "week": 6,
+      "title": "Elective offices, balloting, malpractice and disputes",
+      "source": "official topic: Elective Offices, Electioneering and Balloting; Electoral Malpractices and Post-Election Issues (https://lmis.nerdcportals.com.ng/viewer/sss_2/3)",
+      "overlap": "s2-government 1.4-1.6; s3-civic-education 2.7"
+     },
+     {
+      "term": 1,
+      "week": 7,
+      "title": "A culture of peace",
+      "source": "official topic: Culture of Peace (https://lmis.nerdcportals.com.ng/viewer/sss_2/3)",
+      "overlap": "s3-government 2.6"
+     },
+     {
+      "term": 1,
+      "week": 8,
+      "title": "Conflict analysis",
+      "source": "official topic: Conflict Analysis (https://lmis.nerdcportals.com.ng/viewer/sss_2/3)",
+      "overlap": "s2-civic-education 3.10; s3-government 2.5"
+     },
+     {
+      "term": 1,
+      "week": 9,
+      "title": "Resolving and managing conflict",
+      "source": "official topic: Conflict Resolution, Management and Peacebuilding Strategies (https://lmis.nerdcportals.com.ng/viewer/sss_2/3)",
+      "overlap": "s2-civic-education 3.10; s3-government 2.5"
+     },
+     {
+      "term": 1,
+      "week": 10,
+      "title": "Local capacity and African ways of making peace",
+      "source": "official topic: Local Capacity, Infrastructure and African Indigenous Peace Practices (https://lmis.nerdcportals.com.ng/viewer/sss_2/3)",
+      "overlap": "none"
+     },
+     {
+      "term": 2,
+      "week": 1,
+      "title": "Relationships within and between faiths",
+      "source": "official topic: Promoting Intra- and Inter-faith Relationships (https://lmis.nerdcportals.com.ng/viewer/sss_2/3)",
+      "overlap": "none by title"
+     },
+     {
+      "term": 2,
+      "week": 2,
+      "title": "Civic participation and community initiatives",
+      "source": "official topic: Civic Participation and Sustainable Development for Peacebuilding; Community Initiatives (https://lmis.nerdcportals.com.ng/viewer/sss_2/3)",
+      "overlap": "s3-civic-education 2.3-2.4; s2-civic-education 2.3"
+     },
+     {
+      "term": 2,
+      "week": 3,
+      "title": "Preventing atrocity crimes",
+      "source": "official topic: Prevention of Atrocity Crimes (https://lmis.nerdcportals.com.ng/viewer/sss_2/3)",
+      "overlap": "none"
+     },
+     {
+      "term": 2,
+      "week": 4,
+      "title": "Creative credit and copyright",
+      "source": "official topic: Creative Credit and Copyright (https://lmis.nerdcportals.com.ng/viewer/sss_2/3)",
+      "overlap": "Digital Technologies SS 2, T1 W7"
+     },
+     {
+      "term": 2,
+      "week": 5,
+      "title": "Fighting human trafficking and helping victims",
+      "source": "official topic: Human Trafficking and Anti-Trafficking Activities; Providing Protective Assistance Services for Victims of TIP (https://lmis.nerdcportals.com.ng/viewer/sss_2/3)",
+      "overlap": "s3-civic-education 2.8-2.10"
+     },
+     {
+      "term": 2,
+      "week": 6,
+      "title": "Rape: meaning, effects, prevention and help",
+      "source": "official topic: Social vices: Rape (https://lmis.nerdcportals.com.ng/viewer/sss_2/3)",
+      "overlap": "none; needs a careful reader"
+     },
+     {
+      "term": 2,
+      "week": 7,
+      "title": "The community against crime; security risks",
+      "source": "official topic: Role of the Community in Crime Prevention; Security Situations and Risks (https://lmis.nerdcportals.com.ng/viewer/sss_2/3)",
+      "overlap": "none by title"
+     },
+     {
+      "term": 2,
+      "week": 8,
+      "title": "National security awareness: subversion",
+      "source": "official topic: National Security Awareness: Subversion (https://lmis.nerdcportals.com.ng/viewer/sss_2/3)",
+      "overlap": "none"
+     },
+     {
+      "term": 2,
+      "week": 9,
+      "title": "Managing disasters: before, during and after",
+      "source": "official topic: Pre-Disaster and Disaster Management; Role of Private Sector and Government Agencies in Disaster Management (https://lmis.nerdcportals.com.ng/viewer/sss_2/3)",
+      "overlap": "none by title"
+     },
+     {
+      "term": 2,
+      "week": 10,
+      "title": "Community preparedness and the emergency plan",
+      "source": "official topic: Community preparedness; Emergency Response Plan (https://lmis.nerdcportals.com.ng/viewer/sss_2/3)",
+      "overlap": "none"
+     },
+     {
+      "term": 3,
+      "week": 1,
+      "title": "Asphyxia, stroke, heart attack and seizure: signs and first steps",
+      "source": "official topic: Responding to Asphyxia, Stroke and Heart Attack; Responding to Pre-hospital Emergencies (Seizure, Heart Attack, Stroke) (https://lmis.nerdcportals.com.ng/viewer/sss_2/3)",
+      "overlap": "none by title"
+     },
+     {
+      "term": 3,
+      "week": 2,
+      "title": "First aid for shock, dehydration and spine injury",
+      "source": "official topic: Basic first aid to Shock and Dehydration Emergencies; First Aid to Spine Injury (https://lmis.nerdcportals.com.ng/viewer/sss_2/3)",
+      "overlap": "s1-health-education 3.5-3.6; s2-health-education 3.1"
+     },
+     {
+      "term": 3,
+      "week": 3,
+      "title": "Cardiopulmonary resuscitation (CPR)",
+      "source": "official topic: Cardiopulmonary Resuscitation (CPR) (https://lmis.nerdcportals.com.ng/viewer/sss_2/3)",
+      "overlap": "s2-health-education 2.10 (in part)"
+     },
+     {
+      "term": 3,
+      "week": 4,
+      "title": "Law, ethics and culture in an emergency",
+      "source": "official topic: Cultural and Ethical Considerations in Pre-hospital Emergencies; Basic Regulatory and Ethical Aspects of Pre-hospital Emergencies (https://lmis.nerdcportals.com.ng/viewer/sss_2/3)",
+      "overlap": "none"
+     },
+     {
+      "term": 3,
+      "week": 5,
+      "title": "Media and information literacy; hate speech",
+      "source": "official topic: Media and Information Literacy for Peacebuilding (https://lmis.nerdcportals.com.ng/viewer/sss_2/3)",
+      "overlap": "none by title"
+     },
+     {
+      "term": 3,
+      "week": 6,
+      "title": "Stress, and personal and community hygiene",
+      "source": "official topic: Stress Management; Personal and Community Hygiene (https://lmis.nerdcportals.com.ng/viewer/sss_2/3)",
+      "overlap": "s2-health-education 1.8"
+     },
+     {
+      "term": 3,
+      "week": 7,
+      "title": "Pension institutions",
+      "source": "official topic: Institutional Arrangements for Pensions (https://lmis.nerdcportals.com.ng/viewer/sss_2/3)",
+      "overlap": "none"
+     },
+     {
+      "term": 3,
+      "week": 8,
+      "title": "Budgeting and spending priorities",
+      "source": "official topic: Budgeting and Spending Priorities (https://lmis.nerdcportals.com.ng/viewer/sss_2/3)",
+      "overlap": "s2-economics 3.6 (public budget only)"
+     },
+     {
+      "term": 3,
+      "week": 9,
+      "title": "Forecasting",
+      "source": "official topic: Forecasting (https://lmis.nerdcportals.com.ng/viewer/sss_2/3)",
+      "overlap": "none"
+     },
+     {
+      "term": 3,
+      "week": 10,
+      "title": "The foreign exchange market",
+      "source": "official topic: Foreign Exchange Market (https://lmis.nerdcportals.com.ng/viewer/sss_2/3)",
+      "overlap": "s3-economics 1.5"
+     }
+    ],
+    "official_topics": 41,
+    "official_weeks": 30
+   },
+   {
+    "set": "s3-citizenship-and-heritage-studies",
+    "weeks": [
+     {
+      "term": 1,
+      "week": 1,
+      "title": "Enforcing a right: from complaint to court",
+      "source": "our own proposal",
+      "overlap": "s3-civic-education 1.3"
+     },
+     {
+      "term": 1,
+      "week": 2,
+      "title": "Children, women and people with disabilities: equal rights, special protection",
+      "source": "our own proposal",
+      "overlap": "s3-civic-education 1.4"
+     },
+     {
+      "term": 1,
+      "week": 3,
+      "title": "Public service: principles and reform",
+      "source": "our own proposal",
+      "overlap": "s3-civic-education 1.7-1.10"
+     },
+     {
+      "term": 1,
+      "week": 4,
+      "title": "Civil society and following public money",
+      "source": "our own proposal",
+      "overlap": "s3-civic-education 2.1-2.3"
+     },
+     {
+      "term": 1,
+      "week": 5,
+      "title": "Constitutional democracy under test",
+      "source": "our own proposal",
+      "overlap": "s3-civic-education 2.5-2.7"
+     },
+     {
+      "term": 1,
+      "week": 6,
+      "title": "Heritage sites and museums of Nigeria",
+      "source": "our own proposal",
+      "overlap": "none"
+     },
+     {
+      "term": 1,
+      "week": 7,
+      "title": "Lost artefacts and their return",
+      "source": "our own proposal",
+      "overlap": "none"
+     },
+     {
+      "term": 1,
+      "week": 8,
+      "title": "Nigerian languages: keeping them alive",
+      "source": "our own proposal",
+      "overlap": "s1-history 1.7 (in part)"
+     },
+     {
+      "term": 1,
+      "week": 9,
+      "title": "One country from many: 1914 to independence",
+      "source": "our own proposal",
+      "overlap": "s2-history 2.7, 3.2-3.4"
+     },
+     {
+      "term": 1,
+      "week": 10,
+      "title": "Term review",
+      "source": "our own proposal",
+      "overlap": "none"
+     },
+     {
+      "term": 2,
+      "week": 1,
+      "title": "Remembering the civil war and making peace",
+      "source": "our own proposal",
+      "overlap": "s2-history 3.6-3.7; needs a careful reader"
+     },
+     {
+      "term": 2,
+      "week": 2,
+      "title": "Peace project in the school",
+      "source": "our own proposal",
+      "overlap": "none"
+     },
+     {
+      "term": 2,
+      "week": 3,
+      "title": "Migration: safe, irregular and forced",
+      "source": "our own proposal",
+      "overlap": "none"
+     },
+     {
+      "term": 2,
+      "week": 4,
+      "title": "Nigeria, ECOWAS and the African Union",
+      "source": "our own proposal",
+      "overlap": "s3-government 2.10"
+     },
+     {
+      "term": 2,
+      "week": 5,
+      "title": "False news and elections",
+      "source": "our own proposal",
+      "overlap": "none"
+     },
+     {
+      "term": 2,
+      "week": 6,
+      "title": "Borders, security agencies and the citizen",
+      "source": "our own proposal",
+      "overlap": "none"
+     },
+     {
+      "term": 2,
+      "week": 7,
+      "title": "Climate action in our community",
+      "source": "our own proposal",
+      "overlap": "none"
+     },
+     {
+      "term": 2,
+      "week": 8,
+      "title": "Tax and the citizen",
+      "source": "our own proposal",
+      "overlap": "none by title"
+     },
+     {
+      "term": 2,
+      "week": 9,
+      "title": "Investing safely and avoiding fraud",
+      "source": "our own proposal",
+      "overlap": "none by title"
+     },
+     {
+      "term": 2,
+      "week": 10,
+      "title": "Community service project: report",
+      "source": "our own proposal",
+      "overlap": "none"
+     },
+     {
+      "term": 3,
+      "week": 1,
+      "title": "Revision: citizenship, rights and values",
+      "source": "our own proposal",
+      "overlap": "s3-civic-education term 3 has the same shape"
+     },
+     {
+      "term": 3,
+      "week": 2,
+      "title": "Revision: heritage and cultural practices",
+      "source": "our own proposal",
+      "overlap": "s3-civic-education term 3 has the same shape"
+     },
+     {
+      "term": 3,
+      "week": 3,
+      "title": "Revision: democracy and good governance",
+      "source": "our own proposal",
+      "overlap": "s3-civic-education term 3 has the same shape"
+     },
+     {
+      "term": 3,
+      "week": 4,
+      "title": "Revision: relationships, peace and conflict",
+      "source": "our own proposal",
+      "overlap": "s3-civic-education term 3 has the same shape"
+     },
+     {
+      "term": 3,
+      "week": 5,
+      "title": "Revision: law, order and social vices",
+      "source": "our own proposal",
+      "overlap": "s3-civic-education term 3 has the same shape"
+     },
+     {
+      "term": 3,
+      "week": 6,
+      "title": "Revision: national security",
+      "source": "our own proposal",
+      "overlap": "s3-civic-education term 3 has the same shape"
+     },
+     {
+      "term": 3,
+      "week": 7,
+      "title": "Revision: disasters and first aid",
+      "source": "our own proposal",
+      "overlap": "s3-civic-education term 3 has the same shape"
+     },
+     {
+      "term": 3,
+      "week": 8,
+      "title": "Revision: money, savings and pensions",
+      "source": "our own proposal",
+      "overlap": "s3-civic-education term 3 has the same shape"
+     },
+     {
+      "term": 3,
+      "week": 9,
+      "title": "Objective paper practice",
+      "source": "our own proposal",
+      "overlap": "s3-civic-education term 3 has the same shape"
+     },
+     {
+      "term": 3,
+      "week": 10,
+      "title": "Essay paper practice with marking guide",
+      "source": "our own proposal",
+      "overlap": "s3-civic-education term 3 has the same shape"
+     }
+    ],
+    "official_topics": 0,
+    "official_weeks": 0
+   }
+  ]
+ },
+ "trades": [
+  {
+   "trade": "Solar Photovoltaic Installation and Maintenance",
+   "ss1": [
+    "Renewable energy and climate change",
+    "Solar PV system",
+    "Load profile",
+    "Inverters",
+    "Safety in handling and installation of solar PV inverters",
+    "Inverter installation process",
+    "Business Ideas and Opportunities",
+    "Qualities of a Good Business Opportunity",
+    "Desirable ethics in life and Business"
+   ],
+   "ss2": [
+    "Solar PV charge controllers",
+    "Solar PV batteries",
+    "Safety in handling and installation of solar PV charge controllers",
+    "Safety in handling and installation of solar PV batteries",
+    "On-site measurement for solar PV installation",
+    "Shade analysis and sun path chart",
+    "Electrical drawings for solar PV systems installation",
+    "Solar PV charge controller installation (in the body, not in the contents list)",
+    "Solar PV battery installation",
+    "Solar PV Battery protection",
+    "Business Plan",
+    "Starting a business",
+    "Operating a business",
+    "Promoting solar PV system installation and maintenance business"
+   ],
+   "advice": "SS 1 and SS 2: enough official topics. SS 1 has only 9, so each needs about three lessons; use the NBTE standard for depth. A qualified electrician must read it. Fourth in the order.",
+   "source_ss1": "https://lmis.nerdcportals.com.ng/viewer/s1_trades/1",
+   "source_ss2": "https://lmis.nerdcportals.com.ng/viewer/s2_trades/1",
+   "ss3": "Wait: s3_trades returns Not Found",
+   "sure": "official"
+  },
+  {
+   "trade": "Livestock Farming",
+   "ss1": [
+    "Concepts and Terminologies in Livestock Production",
+    "Livestock Breeds",
+    "Selection of Breeds",
+    "Livestock Nutrition",
+    "Classes of Livestock Feeds",
+    "Feed Formulation and Ration",
+    "Disease Management in Livestock",
+    "Business Ideas and Opportunities",
+    "Qualities of a Good Business Opportunity",
+    "Ethics in Life and Business"
+   ],
+   "ss2": [
+    "Livestock production systems",
+    "Livestock housing",
+    "Feeding and watering of livestock",
+    "Upgrading/mating livestock",
+    "Pregnancy in livestock",
+    "Treatment measures for livestock",
+    "Business Start-up in Livestock Production",
+    "Bookkeeping in livestock production"
+   ],
+   "advice": "SS 1 and SS 2: enough, but thin (10 and 8 topics). Fill with the old Animal Husbandry items and the NBTE standard. First in the order.",
+   "source_ss1": "https://lmis.nerdcportals.com.ng/viewer/s1_trades/3",
+   "source_ss2": "https://lmis.nerdcportals.com.ng/viewer/s2_trades/3",
+   "ss3": "Wait: s3_trades returns Not Found",
+   "sure": "official"
+  },
+  {
+   "trade": "Beauty and Cosmetology",
+   "ss1": [
+    "Introduction to Beauty and Cosmetology",
+    "Cosmetics Tools, Equipment and Materials",
+    "Feet and Hands",
+    "Scalp Treatment",
+    "Beauty through Nutrition",
+    "Professional Ethics",
+    "Professional/Client Safety",
+    "Personal Hygiene",
+    "Concept of Entrepreneurship",
+    "Concept of Money",
+    "Desirable ethics in life and Business",
+    "Qualities of a Good Business Opportunity",
+    "Business Ideas and Opportunities",
+    "Cosmetology Business Start-up",
+    "Marketing Cosmetology (Goods and Services)"
+   ],
+   "ss2": [
+    "Personal Hygiene",
+    "Sterilization",
+    "First Aid",
+    "Treatments of Hair Loss",
+    "Tinting and Coloring of Hair",
+    "Chemical hair relaxers/Safety",
+    "Production of hair shampoo, hair conditioners",
+    "Hair cream production",
+    "Facial Defects and Treatments",
+    "Application of Facial Make-Up",
+    "Lips and Lips Stick",
+    "Eyebrows, Eye Lids and Eye Lashes",
+    "Modern Multimedia Apps to access Trending Designs and Styles",
+    "Business Plan",
+    "Starting a business",
+    "Operating a business",
+    "Promoting beauty and Cosmetology Business"
+   ],
+   "advice": "SS 1 and SS 2: enough. Chemicals on skin and hair need a safety reader. Second in the order.",
+   "source_ss1": "https://lmis.nerdcportals.com.ng/viewer/s1_trades/4",
+   "source_ss2": "https://lmis.nerdcportals.com.ng/viewer/s2_trades/4",
+   "ss3": "Wait: s3_trades returns Not Found",
+   "sure": "official"
+  },
+  {
+   "trade": "Computer Hardware and GSM Repairs",
+   "ss1": [
+    "Introduction to Hardware and Software",
+    "Internal Components of the Computer and Mobile phone",
+    "External Components and Peripherals of a computer",
+    "Components of GSM Phones",
+    "Mobile phone Network",
+    "Safety Precautions and Personal Protection",
+    "Workshop Organization",
+    "Essential Hardware and Software for Computer and Mobile Phone Repairs",
+    "Desoldering and Soldering Techniques",
+    "Cleaning and Simple Maintenance",
+    "Simple Repairs",
+    "Diagnostics Steps",
+    "Introduction to Computer hardware and GSM repairs Entrepreneurship",
+    "Tools and Consumables"
+   ],
+   "ss2": [
+    "Functional Roles and Interactions of Hardware Components",
+    "Specification and Performance Analysis",
+    "Hardware Compatibility and Upgrades",
+    "Tool Maintenance and Calibration",
+    "ESD and Electrical Safety",
+    "Environmental Safety and E-waste Management",
+    "Documentation of Tool Usage",
+    "Computer System Assembly and Installation",
+    "Computer BIOS and System Configuration",
+    "GSM Phone Disassembly and Assembly",
+    "Fault Diagnosis in Computer Systems",
+    "Fault Diagnosis in GSM Phones",
+    "Circuit Testing and Measurement",
+    "Component Replacement in Computer and GSM Devices",
+    "Servicing Records and Fault Logs",
+    "Business Operations plan in Computer Hardware and GSM Servicing",
+    "Digital Marketing and Customer Management"
+   ],
+   "advice": "SS 1 and SS 2: enough; the fullest and most even of the five. Third in the order.",
+   "source_ss1": "https://lmis.nerdcportals.com.ng/viewer/s1_trades/5",
+   "source_ss2": "https://lmis.nerdcportals.com.ng/viewer/s2_trades/5",
+   "ss3": "Wait: s3_trades returns Not Found",
+   "sure": "official"
+  },
+  {
+   "trade": "Horticulture and Crop Production (portal: Crop Production and Horticulture)",
+   "ss1": [
+    "Climate",
+    "Crop production and horticulture",
+    "Crop adaptability to climate change",
+    "Crop ecology",
+    "Ecology and crop distribution: Cereals production",
+    "Crop varieties",
+    "Farmland preparations",
+    "Fertilizer",
+    "Agrochemicals",
+    "Transportation and storage of agrochemicals",
+    "Pests and control",
+    "Diseases and control",
+    "Seeds management",
+    "Nurseries management",
+    "Vegetative propagation (cuttings, budding, grafting, and layering)",
+    "Planting",
+    "Cutting",
+    "Cropping systems",
+    "Cropping patterns",
+    "Business Ideas and Opportunities",
+    "Qualities of a Good Business Opportunity",
+    "Desirable ethics in life and Business"
+   ],
+   "ss2": [
+    "Ecology and crop distribution: Legume crop production",
+    "Ecology and crop distribution: Root and tuber crop production",
+    "Agrochemicals II",
+    "Farmland preparations II",
+    "Weeding crops",
+    "Harvesting crops",
+    "Grafting and budding",
+    "Irrigation practice",
+    "Monitoring and evaluation of crop performance",
+    "Crop rotation practices",
+    "Intercropping practice",
+    "Business plan",
+    "Starting a business",
+    "Operating a business",
+    "Promoting crop production and horticulture business"
+   ],
+   "advice": "SS 1 and SS 2: enough (22 and 15 topics); overlaps with our Agricultural Science. Last in the order: no paper in WAEC 2026 or NECO 2027.",
+   "source_ss1": "https://lmis.nerdcportals.com.ng/viewer/s1_trades/6",
+   "source_ss2": "https://lmis.nerdcportals.com.ng/viewer/s2_trades/6",
+   "ss3": "Wait: s3_trades returns Not Found",
+   "sure": "official"
+  }
+ ],
+ "fashion": {
+  "ss1": [
+   "Career opportunities in garment making",
+   "Elements and principles of garment design",
+   "Economic Importance of Garment Making",
+   "Entrepreneurial awareness and entrepreneurship",
+   "Safety Precautions in garment making",
+   "Use and care of sewing tools and equipment",
+   "Sewing machine faults and remedies",
+   "Sources, classification and types of fabric",
+   "Guidelines for taking body measurement",
+   "Basic Stitches, Seams and Seam/edge Finishing",
+   "Disposal of fullness in garment",
+   "Facings and interfacing",
+   "Openings and Fasteners",
+   "Methods of cutting out fabrics for sewing garments",
+   "Packaging and exhibition of products"
+  ],
+  "ss2": [
+   "Figure types and fabric selection",
+   "Concept and methods of obtaining patterns",
+   "Drafting basic block patterns",
+   "Sketching of fashion style",
+   "Style features in garment",
+   "Adaptation, alteration and grading of block patterns",
+   "Construction of garments",
+   "Costing and pricing",
+   "Modelling and exhibition"
+  ],
+  "source": [
+   "https://lmis.nerdcportals.com.ng/viewer/s1_trades/2",
+   "https://lmis.nerdcportals.com.ng/viewer/s2_trades/2"
+  ],
+  "fit": "By title our Garment Making sets cover most of this, in the right classes. To add SS 1: sources, classification and types of fabric; packaging and exhibition. To add SS 2: sketching of fashion styles; grading of patterns; costing and pricing (ours is in SS 3); modelling and exhibition.",
+  "sure": "official topics; the fit is our judgement by title"
+ },
+ "order_of_work": [
+  "1 Extra names and the \"old curriculum\" mark",
+  "2 SS 1 and SS 2 Digital Technologies and Citizenship and Heritage Studies",
+  "3 Lessons missing in Fashion Design",
+  "4 Livestock, Beauty, Computer and GSM, Solar, Horticulture for SS 1-2",
+  "5 SS 3 of all these only when NERDC publishes it, or as our own proposal clearly marked",
+  "6 Primary and JSS new subjects"
+ ],
+ "ask_for": {
+  "NERDC": [
+   "An account or printed copies of the curricula, with permission terms for lesson notes",
+   "The SS 3, JSS 3, Primary 3 and Primary 6 documents, and when they come",
+   "A teaching scheme by term, and periods per week",
+   "A written statement of which class uses which curriculum in 2026/27 and 2027/28",
+   "The missing SS documents: Hausa, Igbo, Yoruba, Music"
+  ],
+  "school": [
+   "Which curriculum each class is really taught from this session",
+   "The state scheme of work for the new subjects",
+   "Which trade the school chose, and what equipment it has",
+   "The WAEC and NECO 2027 subject entries of its SS 3"
+  ],
+  "WAEC_NECO": [
+   "Is Civic Education offered in WAEC 2027, and is Digital Technologies the old Computer Studies?",
+   "Which syllabus governs the renamed trades in 2027?",
+   "The 2028 syllabuses"
+  ],
+  "owner": [
+   "Write Islamic Studies and CRS or not?",
+   "Write SS 3 now as our own proposal, or wait?"
+  ]
+ },
+ "uncertain": [
+  "The class map for 2026/27 is inferred.",
+  "How many schools really teach the new curriculum is unknown.",
+  "Primary and JSS lists of Digital Technologies, Basic Digital Literacy and Social and Citizenship Studies come from a colleague; not opened again.",
+  "The portal form says an account is needed to view and download, yet the pages open without one from public links. They were read on screen only.",
+  "NERDC may still change the documents; the Peace Education content of December 2026 goes into Citizenship and Heritage Studies and Social and Citizenship Studies (newspaper).",
+  "Overlap and fit were judged by title, not by reading the notes."
+ ]
+}

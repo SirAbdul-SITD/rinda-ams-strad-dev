@@ -1,0 +1,464 @@
+{
+ "set": "p5-maths",
+ "source": "https://lmis.nerdcportals.com.ng/viewer/pry_5/2",
+ "official": [
+  {
+   "theme": "Numbers and Numeration",
+   "topic": "Whole numbers 1",
+   "subtopics": [
+    "counting",
+    "prime numbers",
+    "LCM and HCF"
+   ],
+   "status": "here",
+   "ours": [
+    "p5-maths-1-01",
+    "p5-maths-1-02"
+   ],
+   "why": "Taught; primes go to 50, the list asks for 100."
+  },
+  {
+   "theme": "Numbers and Numeration",
+   "topic": "Whole numbers 2",
+   "subtopics": [
+    "large numbers and decimals in words and figures"
+   ],
+   "status": "partly",
+   "ours": [
+    "p5-maths-1-01"
+   ],
+   "why": "Whole numbers only; decimals in words are not there."
+  },
+  {
+   "theme": "Numbers and Numeration",
+   "topic": "Fractions",
+   "subtopics": [
+    "percentages",
+    "ratio"
+   ],
+   "status": "here",
+   "ours": [
+    "p5-maths-2-02",
+    "p5-maths-2-03"
+   ],
+   "why": "Taught."
+  },
+  {
+   "theme": "Basic Operations",
+   "topic": "Addition and subtraction",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "p5-maths-1-03",
+    "p5-maths-1-08",
+    "p5-maths-1-10"
+   ],
+   "why": "Whole numbers, fractions and decimals."
+  },
+  {
+   "theme": "Basic Operations",
+   "topic": "Multiplication",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "p5-maths-1-05",
+    "p5-maths-1-06",
+    "p5-maths-1-09",
+    "p5-maths-2-01"
+   ],
+   "why": "Taught; squares stop at 20 times 20."
+  },
+  {
+   "theme": "Basic Operations",
+   "topic": "Division",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "p5-maths-1-07",
+    "p5-maths-2-01"
+   ],
+   "why": "Taught."
+  },
+  {
+   "theme": "Basic Operations",
+   "topic": "Mathematical symbols",
+   "subtopics": [
+    "smaller",
+    "greater",
+    "equal or not equal",
+    "plus or minus"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "p4-maths-1-03",
+    "j2-maths-2-06"
+   ],
+   "why": "Comparing signs are taught in Primary 4 and JSS 2; two of the signs are in no primary or junior note."
+  },
+  {
+   "theme": "Algebraic Processes",
+   "topic": "Open sentences",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "p5-maths-2-04"
+   ],
+   "why": "Taught."
+  },
+  {
+   "theme": "Measurement and Geometry",
+   "topic": "Circles and their parts",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "p5-maths-3-05"
+   ],
+   "why": "Taught."
+  },
+  {
+   "theme": "Measurement and Geometry",
+   "topic": "Length 1",
+   "subtopics": [
+    "perimeter of regular shapes",
+    "circumference"
+   ],
+   "status": "partly",
+   "ours": [
+    "p5-maths-2-07",
+    "p5-maths-3-05",
+    "j1-maths-3-04",
+    "p6-maths-3-06"
+   ],
+   "why": "Perimeter and circumference are touched; many-sided shapes are missing."
+  },
+  {
+   "theme": "Measurement and Geometry",
+   "topic": "Length 2",
+   "subtopics": [
+    "perimeter of irregular shapes"
+   ],
+   "status": "here",
+   "ours": [
+    "p5-maths-2-07"
+   ],
+   "why": "Taught."
+  },
+  {
+   "theme": "Measurement and Geometry",
+   "topic": "Weight",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "p5-maths-3-01"
+   ],
+   "why": "Taught."
+  },
+  {
+   "theme": "Measurement and Geometry",
+   "topic": "Time and speed",
+   "subtopics": [],
+   "status": "elsewhere",
+   "ours": [
+    "p6-maths-3-04"
+   ],
+   "why": "Speed is taught in Primary 6."
+  },
+  {
+   "theme": "Measurement and Geometry",
+   "topic": "Temperature",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "p5-maths-3-03"
+   ],
+   "why": "Taught."
+  },
+  {
+   "theme": "Measurement and Geometry",
+   "topic": "Structure of the earth",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "p5-maths-3-07"
+   ],
+   "why": "Taught; the volume of a ball is not."
+  },
+  {
+   "theme": "Measurement and Geometry",
+   "topic": "Volume",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "p5-maths-2-09"
+   ],
+   "why": "Taught."
+  },
+  {
+   "theme": "Measurement and Geometry",
+   "topic": "Plane shapes",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "p5-maths-3-04",
+    "p5-maths-3-06"
+   ],
+   "why": "Taught."
+  },
+  {
+   "theme": "Measurement and Geometry",
+   "topic": "Area of a triangle",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "p5-maths-2-08"
+   ],
+   "why": "Taught with right-angled triangles."
+  },
+  {
+   "theme": "Measurement and Geometry",
+   "topic": "Capacity",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "p5-maths-2-10"
+   ],
+   "why": "Taught."
+  },
+  {
+   "theme": "Measurement and Geometry",
+   "topic": "Money",
+   "subtopics": [
+    "foreign money",
+    "bank and card payment"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "p6-maths-2-07",
+    "j2-business-studies-2-02"
+   ],
+   "why": "Primary 6 covers foreign money only; paying through a bank or by card is taught in JSS 2 Business Studies."
+  },
+  {
+   "theme": "Everyday Statistics",
+   "topic": "Basic statistics",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "p5-maths-3-08",
+    "p5-maths-3-09",
+    "p5-maths-3-10"
+   ],
+   "why": "Taught."
+  }
+ ],
+ "extra": [
+  {
+   "id": "p5-maths-1-04",
+   "topic": "Jumps on an empty number line",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p5-maths-2-05",
+   "topic": "Profit and loss",
+   "new_class": "Primary 4 (profit and loss)"
+  },
+  {
+   "id": "p5-maths-2-06",
+   "topic": "Discount and simple interest",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p5-maths-3-02",
+   "topic": "The 24-hour clock and timetables",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  }
+ ],
+ "fit": "add lessons",
+ "proposal": [
+  {
+   "action": "keep",
+   "topic": "Whole numbers 1",
+   "from": [
+    "p5-maths-1-01",
+    "p5-maths-1-02"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "write",
+   "topic": "Whole numbers 2",
+   "from": [
+    "p5-maths-1-01"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Fractions",
+   "from": [
+    "p5-maths-2-02",
+    "p5-maths-2-03"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Addition and subtraction",
+   "from": [
+    "p5-maths-1-03",
+    "p5-maths-1-08",
+    "p5-maths-1-10"
+   ],
+   "lessons": 3
+  },
+  {
+   "action": "keep",
+   "topic": "Multiplication",
+   "from": [
+    "p5-maths-1-05",
+    "p5-maths-1-06",
+    "p5-maths-1-09",
+    "p5-maths-2-01"
+   ],
+   "lessons": 4
+  },
+  {
+   "action": "keep",
+   "topic": "Division",
+   "from": [
+    "p5-maths-1-07",
+    "p5-maths-2-01"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Mathematical symbols",
+   "from": [
+    "p4-maths-1-03",
+    "j2-maths-2-06"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Open sentences",
+   "from": [
+    "p5-maths-2-04"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Circles and their parts",
+   "from": [
+    "p5-maths-3-05"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Length 1",
+   "from": [
+    "p5-maths-2-07",
+    "p5-maths-3-05",
+    "j1-maths-3-04",
+    "p6-maths-3-06"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Length 2",
+   "from": [
+    "p5-maths-2-07"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Weight",
+   "from": [
+    "p5-maths-3-01"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Time and speed",
+   "from": [
+    "p6-maths-3-04"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Temperature",
+   "from": [
+    "p5-maths-3-03"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Structure of the earth",
+   "from": [
+    "p5-maths-3-07"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Volume",
+   "from": [
+    "p5-maths-2-09"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Plane shapes",
+   "from": [
+    "p5-maths-3-04",
+    "p5-maths-3-06"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Area of a triangle",
+   "from": [
+    "p5-maths-2-08"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Capacity",
+   "from": [
+    "p5-maths-2-10"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Money",
+   "from": [
+    "p6-maths-2-07",
+    "j2-business-studies-2-02"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Basic statistics",
+   "from": [
+    "p5-maths-3-08",
+    "p5-maths-3-09",
+    "p5-maths-3-10"
+   ],
+   "lessons": 3
+  }
+ ],
+ "checked": true
+}

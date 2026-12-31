@@ -1,0 +1,582 @@
+{
+ "set": "s1-further-maths",
+ "source": "lmis.nerdcportals.com.ng/viewer/sss_1/5",
+ "official": [
+  {
+   "theme": "Further Mathematics",
+   "topic": "Indices",
+   "subtopics": [
+    "laws",
+    "exponential equations",
+    "growth problems"
+   ],
+   "status": "here",
+   "ours": [
+    "s1-further-maths-1-05"
+   ],
+   "why": "taught fully"
+  },
+  {
+   "theme": "Further Mathematics",
+   "topic": "Logarithm",
+   "subtopics": [
+    "laws",
+    "change of base",
+    "equations"
+   ],
+   "status": "here",
+   "ours": [
+    "s1-further-maths-1-06"
+   ],
+   "why": "taught fully"
+  },
+  {
+   "theme": "Further Mathematics",
+   "topic": "Surds",
+   "subtopics": [
+    "rules",
+    "rationalising",
+    "equations"
+   ],
+   "status": "here",
+   "ours": [
+    "s1-further-maths-1-07",
+    "s1-further-maths-1-08"
+   ],
+   "why": "taught fully"
+  },
+  {
+   "theme": "Further Mathematics",
+   "topic": "Trigonometry",
+   "subtopics": [
+    "history",
+    "Pythagoras",
+    "four quadrants",
+    "special angles",
+    "signs"
+   ],
+   "status": "here",
+   "ours": [
+    "s1-further-maths-2-07",
+    "s1-further-maths-2-08"
+   ],
+   "why": "taught fully"
+  },
+  {
+   "theme": "Further Mathematics",
+   "topic": "Sets",
+   "subtopics": [
+    "laws",
+    "operations",
+    "problems"
+   ],
+   "status": "here",
+   "ours": [
+    "s1-further-maths-1-01",
+    "s1-further-maths-1-02"
+   ],
+   "why": "taught fully"
+  },
+  {
+   "theme": "Further Mathematics",
+   "topic": "Binary Operations",
+   "subtopics": [
+    "properties",
+    "identity",
+    "inverse",
+    "tables"
+   ],
+   "status": "here",
+   "ours": [
+    "s1-further-maths-1-03",
+    "s1-further-maths-1-04"
+   ],
+   "why": "taught fully"
+  },
+  {
+   "theme": "Further Mathematics",
+   "topic": "Logic",
+   "subtopics": [
+    "propositions",
+    "connectives",
+    "truth tables",
+    "tautology and contradiction",
+    "equivalence",
+    "validity of arguments"
+   ],
+   "status": "partly",
+   "ours": [
+    "s1-further-maths-2-09",
+    "s1-further-maths-2-10",
+    "s2-further-maths-1-06",
+    "s2-maths-2-07"
+   ],
+   "why": "laws and proof are taught // tautology, contradiction, contingency and testing arguments, now in SS 2"
+  },
+  {
+   "theme": "Further Mathematics",
+   "topic": "Sequence and Series",
+   "subtopics": [
+    "A.P.",
+    "G.P.",
+    "sum to infinity"
+   ],
+   "status": "here",
+   "ours": [
+    "s1-further-maths-2-02",
+    "s1-further-maths-2-03",
+    "s1-further-maths-2-04"
+   ],
+   "why": "taught fully"
+  },
+  {
+   "theme": "Further Mathematics",
+   "topic": "Functions",
+   "subtopics": [
+    "domain and range",
+    "composite",
+    "inverse",
+    "in pieces",
+    "graphs"
+   ],
+   "status": "here",
+   "ours": [
+    "s1-further-maths-1-09",
+    "s1-further-maths-1-10",
+    "s1-further-maths-2-01"
+   ],
+   "why": "taught fully"
+  },
+  {
+   "theme": "Pure Mathematics",
+   "topic": "Inequalities",
+   "subtopics": [
+    "linear",
+    "modulus",
+    "quadratic",
+    "two unknowns"
+   ],
+   "status": "here",
+   "ours": [
+    "s1-further-maths-2-05",
+    "s1-further-maths-2-06"
+   ],
+   "why": "taught fully"
+  },
+  {
+   "theme": "Pure Mathematics",
+   "topic": "Equations",
+   "subtopics": [
+    "linear",
+    "simultaneous",
+    "quadratic methods",
+    "roots",
+    "graphs",
+    "linear with quadratic"
+   ],
+   "status": "partly",
+   "ours": [
+    "s1-further-maths-1-08",
+    "s2-maths-1-08",
+    "s2-maths-1-10",
+    "s2-maths-2-01",
+    "s2-further-maths-1-01",
+    "s2-further-maths-1-02"
+   ],
+   "why": "only equations with surds stand in this year // quadratic equations, their roots, and one linear with one quadratic"
+  },
+  {
+   "theme": "Pure Mathematics",
+   "topic": "Binomial Expansion",
+   "subtopics": [
+    "Pascal's triangle",
+    "theorem",
+    "negative and fractional index"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s2-further-maths-2-03",
+    "s2-further-maths-2-04"
+   ],
+   "why": "taught in our SS 2"
+  },
+  {
+   "theme": "Operations Research",
+   "topic": "Introduction to Operations Research I",
+   "subtopics": [
+    "meaning",
+    "models",
+    "objective function and constraints",
+    "graphical method",
+    "network analysis"
+   ],
+   "status": "partly",
+   "ours": [
+    "s1-further-maths-3-09",
+    "s1-further-maths-3-10",
+    "s1-further-maths-2-06",
+    "s3-further-maths-2-09"
+   ],
+   "why": "meaning, models and the graphical method are taught // simple network analysis, now in SS 3"
+  },
+  {
+   "theme": "Operations Research",
+   "topic": "Problem-Solving and Algorithms",
+   "subtopics": [
+    "steps of problem solving",
+    "features of an algorithm",
+    "pseudocode"
+   ],
+   "status": "partly",
+   "ours": [
+    "s1-further-maths-3-08",
+    "s2-computer-studies-2-10",
+    "s1-digital-technologies-2-02"
+   ],
+   "why": "algorithms are met in 3-08 // features of an algorithm and pseudocode"
+  },
+  {
+   "theme": "Statistics",
+   "topic": "Statistics I: Data Presentation",
+   "subtopics": [
+    "types and collection of data",
+    "frequency tables",
+    "histogram",
+    "polygon",
+    "ogive"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s1-maths-3-09",
+    "s1-maths-3-10",
+    "s2-maths-3-05",
+    "s2-maths-3-07"
+   ],
+   "why": "taught in General Mathematics"
+  },
+  {
+   "theme": "Statistics",
+   "topic": "Statistics II: Central Tendency",
+   "subtopics": [
+    "mean",
+    "median",
+    "mode",
+    "quartiles"
+   ],
+   "status": "here",
+   "ours": [
+    "s1-further-maths-3-06"
+   ],
+   "why": "taught fully"
+  },
+  {
+   "theme": "Statistics",
+   "topic": "Statistics III: Dispersion",
+   "subtopics": [
+    "range",
+    "variance",
+    "standard deviation",
+    "quartile deviation"
+   ],
+   "status": "here",
+   "ours": [
+    "s1-further-maths-3-07"
+   ],
+   "why": "taught fully"
+  },
+  {
+   "theme": "Mechanics",
+   "topic": "Vectors",
+   "subtopics": [
+    "operations",
+    "unit vector",
+    "dot product",
+    "cross product"
+   ],
+   "status": "partly",
+   "ours": [
+    "s1-further-maths-3-03",
+    "s1-further-maths-3-04",
+    "s1-further-maths-3-05",
+    "s2-further-maths-3-05"
+   ],
+   "why": "vectors and the dot product are taught // the cross product, now in SS 2"
+  },
+  {
+   "theme": "Mechanics",
+   "topic": "Kinematics",
+   "subtopics": [
+    "graphs",
+    "equations of motion",
+    "gravity",
+    "relative motion",
+    "projectile basics"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s2-further-maths-3-06",
+    "s2-further-maths-3-08",
+    "s1-physics-1-07",
+    "s1-physics-1-08"
+   ],
+   "why": "taught in our SS 2 and in Physics; relative motion was found nowhere and must be written"
+  },
+  {
+   "theme": "Mathematical Computation",
+   "topic": "Flowcharts",
+   "subtopics": [
+    "symbols",
+    "drawing",
+    "use"
+   ],
+   "status": "here",
+   "ours": [
+    "s1-further-maths-3-08"
+   ],
+   "why": "taught fully"
+  }
+ ],
+ "extra": [
+  {
+   "id": "s1-further-maths-3-01",
+   "topic": "The Straight Line: Dividing a line in a ratio, forms of the equation, collinear points and area of a triangle",
+   "new_class": "none (straight line is not named in the SS 1 list; the SS 2 list could not be read)"
+  },
+  {
+   "id": "s1-further-maths-3-02",
+   "topic": "The Straight Line: Angle between two lines, distance of a point from a line, lines through a point of intersection",
+   "new_class": "none (straight line is not named in the SS 1 list; the SS 2 list could not be read)"
+  }
+ ],
+ "fit": "add lessons",
+ "proposal": [
+  {
+   "action": "keep",
+   "topic": "Indices",
+   "from": [
+    "s1-further-maths-1-05"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Logarithm",
+   "from": [
+    "s1-further-maths-1-06"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Surds",
+   "from": [
+    "s1-further-maths-1-07",
+    "s1-further-maths-1-08"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Trigonometry",
+   "from": [
+    "s1-further-maths-2-07",
+    "s1-further-maths-2-08"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Sets",
+   "from": [
+    "s1-further-maths-1-01",
+    "s1-further-maths-1-02"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Binary Operations",
+   "from": [
+    "s1-further-maths-1-03",
+    "s1-further-maths-1-04"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Logic",
+   "from": [
+    "s1-further-maths-2-09",
+    "s1-further-maths-2-10"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "adapt",
+   "topic": "Logic (what is lacking: tautology, contradiction, contingency and testing arguments, now in SS 2)",
+   "from": [
+    "s2-further-maths-1-06",
+    "s2-maths-2-07"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Sequence and Series",
+   "from": [
+    "s1-further-maths-2-02",
+    "s1-further-maths-2-03",
+    "s1-further-maths-2-04"
+   ],
+   "lessons": 3
+  },
+  {
+   "action": "keep",
+   "topic": "Functions",
+   "from": [
+    "s1-further-maths-1-09",
+    "s1-further-maths-1-10",
+    "s1-further-maths-2-01"
+   ],
+   "lessons": 3
+  },
+  {
+   "action": "keep",
+   "topic": "Inequalities",
+   "from": [
+    "s1-further-maths-2-05",
+    "s1-further-maths-2-06"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Equations",
+   "from": [
+    "s1-further-maths-1-08"
+   ],
+   "lessons": 0
+  },
+  {
+   "action": "adapt",
+   "topic": "Equations (what is lacking: quadratic equations, their roots, and one linear with one quadratic)",
+   "from": [
+    "s2-maths-1-08",
+    "s2-maths-1-10",
+    "s2-maths-2-01",
+    "s2-further-maths-1-01",
+    "s2-further-maths-1-02"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "adapt",
+   "topic": "Binomial Expansion",
+   "from": [
+    "s2-further-maths-2-03",
+    "s2-further-maths-2-04"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Introduction to Operations Research I",
+   "from": [
+    "s1-further-maths-3-09",
+    "s1-further-maths-3-10",
+    "s1-further-maths-2-06"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "adapt",
+   "topic": "Introduction to Operations Research I (what is lacking: simple network analysis, now in SS 3)",
+   "from": [
+    "s3-further-maths-2-09"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Problem-Solving and Algorithms",
+   "from": [
+    "s1-further-maths-3-08"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Problem-Solving and Algorithms (what is lacking: features of an algorithm and pseudocode)",
+   "from": [
+    "s2-computer-studies-2-10",
+    "s1-digital-technologies-2-02"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Statistics I: Data Presentation",
+   "from": [
+    "s1-maths-3-09",
+    "s1-maths-3-10",
+    "s2-maths-3-05",
+    "s2-maths-3-07"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Statistics II: Central Tendency",
+   "from": [
+    "s1-further-maths-3-06"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Statistics III: Dispersion",
+   "from": [
+    "s1-further-maths-3-07"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Vectors",
+   "from": [
+    "s1-further-maths-3-03",
+    "s1-further-maths-3-04",
+    "s1-further-maths-3-05"
+   ],
+   "lessons": 3
+  },
+  {
+   "action": "adapt",
+   "topic": "Vectors (what is lacking: the cross product, now in SS 2)",
+   "from": [
+    "s2-further-maths-3-05"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Kinematics",
+   "from": [
+    "s2-further-maths-3-06",
+    "s2-further-maths-3-08",
+    "s1-physics-1-07",
+    "s1-physics-1-08"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Flowcharts",
+   "from": [
+    "s1-further-maths-3-08"
+   ],
+   "lessons": 0
+  }
+ ],
+ "checked": true
+}

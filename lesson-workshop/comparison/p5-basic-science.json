@@ -1,0 +1,631 @@
+{
+ "set": "p5-basic-science",
+ "source": "https://lmis.nerdcportals.com.ng/viewer/pry_5/6",
+ "official": [
+  {
+   "theme": "Our Environment",
+   "topic": "Changes in the environment",
+   "subtopics": [
+    "natural",
+    "caused by people"
+   ],
+   "status": "here",
+   "ours": [
+    "p5-basic-science-1-01",
+    "p5-basic-science-1-04"
+   ],
+   "why": "Taught; the spread of the desert is only in Social Studies."
+  },
+  {
+   "theme": "Our Environment",
+   "topic": "Erosion",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "p5-basic-science-1-02"
+   ],
+   "why": "Taught."
+  },
+  {
+   "theme": "Our Environment",
+   "topic": "Flooding",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "p5-basic-science-1-03"
+   ],
+   "why": "Taught."
+  },
+  {
+   "theme": "Our Environment",
+   "topic": "Air pollution",
+   "subtopics": [],
+   "status": "partly",
+   "ours": [
+    "p5-basic-science-1-09",
+    "j1-basic-science-1-08",
+    "p5-social-and-citizenship-studies-3-04",
+    "p5-social-and-citizenship-studies-3-05"
+   ],
+   "why": "Touched in our own waste lesson; taught fully in JSS 1 and, with the other kinds, in Primary 5 social and citizenship studies."
+  },
+  {
+   "theme": "Our Environment",
+   "topic": "Water pollution",
+   "subtopics": [],
+   "status": "partly",
+   "ours": [
+    "p5-basic-science-1-09",
+    "j1-basic-science-1-09",
+    "p5-social-and-citizenship-studies-3-04",
+    "p5-social-and-citizenship-studies-3-05"
+   ],
+   "why": "Touched in our own lesson; taught fully in JSS 1 and, with the other kinds, in Primary 5 social and citizenship studies."
+  },
+  {
+   "theme": "Our Environment",
+   "topic": "Soil pollution",
+   "subtopics": [],
+   "status": "elsewhere",
+   "ours": [
+    "p5-social-and-citizenship-studies-3-04",
+    "p5-social-and-citizenship-studies-3-05",
+    "j1-basic-science-1-10"
+   ],
+   "why": "Our science note only names dirt in the soil; it is taught in Primary 5 social and citizenship studies and in JSS 1 (land pollution)."
+  },
+  {
+   "theme": "Our Environment",
+   "topic": "Noise pollution",
+   "subtopics": [],
+   "status": "partly",
+   "ours": [
+    "p5-basic-science-1-09",
+    "j1-basic-science-1-10",
+    "p5-social-and-citizenship-studies-3-04",
+    "p5-social-and-citizenship-studies-3-05"
+   ],
+   "why": "Touched in our own lesson; taught fully in JSS 1 and, with the other kinds, in Primary 5 social and citizenship studies."
+  },
+  {
+   "theme": "Our Environment",
+   "topic": "Waste and its disposal",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "p5-basic-science-1-05",
+    "p5-basic-science-1-06",
+    "p5-basic-science-1-07",
+    "p5-basic-science-1-08"
+   ],
+   "why": "Taught in four lessons."
+  },
+  {
+   "theme": "Living and Non-Living Matter",
+   "topic": "Bones",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "p5-basic-science-2-01",
+    "p5-basic-science-2-02"
+   ],
+   "why": "Taught."
+  },
+  {
+   "theme": "Living and Non-Living Matter",
+   "topic": "Joints",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "p5-basic-science-2-03"
+   ],
+   "why": "Taught."
+  },
+  {
+   "theme": "Living and Non-Living Matter",
+   "topic": "Plants",
+   "subtopics": [
+    "parts",
+    "functions"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "p2-basic-science-2-10",
+    "p3-basic-science-3-01",
+    "j1-basic-science-2-05"
+   ],
+   "why": "Taught in Primary 2, Primary 3 and JSS 1."
+  },
+  {
+   "theme": "Living and Non-Living Matter",
+   "topic": "Reproduction in plants",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "p5-basic-science-2-05",
+    "p5-basic-science-2-06",
+    "p5-basic-science-2-07"
+   ],
+   "why": "Taught."
+  },
+  {
+   "theme": "Living and Non-Living Matter",
+   "topic": "Acids and bases",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "p5-basic-science-3-04",
+    "p5-basic-science-3-05",
+    "p5-basic-science-3-06"
+   ],
+   "why": "Taught."
+  },
+  {
+   "theme": "Energy",
+   "topic": "Simple electric circuits",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "p5-basic-science-3-08",
+    "p5-basic-technology-3-07",
+    "p5-basic-technology-3-08"
+   ],
+   "why": "Taught."
+  },
+  {
+   "theme": "Energy",
+   "topic": "Magnetism",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "p5-basic-technology-3-09",
+    "p5-basic-technology-3-10"
+   ],
+   "why": "Taught."
+  },
+  {
+   "theme": "Science, Technology and Development",
+   "topic": "Drawing instruments",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "p5-basic-technology-1-07",
+    "p5-basic-technology-1-08",
+    "p5-basic-technology-1-09",
+    "p5-basic-technology-1-10",
+    "p5-basic-technology-2-01"
+   ],
+   "why": "Taught in five lessons."
+  },
+  {
+   "theme": "Science, Technology and Development",
+   "topic": "Levers",
+   "subtopics": [
+    "three classes"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "p6-basic-science-3-05"
+   ],
+   "why": "The three classes are taught in Primary 6; our Primary 5 note only touches levers."
+  },
+  {
+   "theme": "Science, Technology and Development",
+   "topic": "Motor vehicle parts",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "p5-basic-technology-2-02",
+    "p5-basic-technology-2-03",
+    "p5-basic-technology-2-04",
+    "p5-basic-technology-2-05",
+    "p5-basic-technology-2-06"
+   ],
+   "why": "Taught in five lessons."
+  },
+  {
+   "theme": "Drones in Everyday Life",
+   "topic": "Classification of drones and remote control",
+   "subtopics": [],
+   "status": "partly",
+   "ours": [
+    "j2-intermediate-science-3-07"
+   ],
+   "why": "JSS 2 names only the drone with four propellers and the remote control."
+  },
+  {
+   "theme": "Drones in Everyday Life",
+   "topic": "External and internal components",
+   "subtopics": [],
+   "status": "elsewhere",
+   "ours": [
+    "j2-intermediate-science-3-07"
+   ],
+   "why": "Taught in JSS 2 (Intermediate Science)."
+  },
+  {
+   "theme": "Drones in Everyday Life",
+   "topic": "Basic aerodynamics",
+   "subtopics": [],
+   "status": "elsewhere",
+   "ours": [
+    "j2-intermediate-science-3-08"
+   ],
+   "why": "Taught in JSS 2, too hard for Primary 5 as it stands."
+  },
+  {
+   "theme": "Drones in Everyday Life",
+   "topic": "Checks before a flight",
+   "subtopics": [],
+   "status": "elsewhere",
+   "ours": [
+    "j2-intermediate-science-3-08"
+   ],
+   "why": "Taught in JSS 2."
+  },
+  {
+   "theme": "Drones in Everyday Life",
+   "topic": "Benefits of drones",
+   "subtopics": [],
+   "status": "elsewhere",
+   "ours": [
+    "j2-intermediate-science-3-07"
+   ],
+   "why": "Uses are taught in JSS 2."
+  },
+  {
+   "theme": "Drones in Everyday Life",
+   "topic": "Maintenance of drones",
+   "subtopics": [],
+   "status": "partly",
+   "ours": [
+    "j2-intermediate-science-3-08"
+   ],
+   "why": "JSS 2 touches only the battery and checks after a flight."
+  },
+  {
+   "theme": "Drones in Everyday Life",
+   "topic": "Safety and privacy",
+   "subtopics": [],
+   "status": "partly",
+   "ours": [
+    "j2-intermediate-science-3-08",
+    "j2-intermediate-science-3-10"
+   ],
+   "why": "Safety is taught in JSS 2; privacy is in no drone note."
+  },
+  {
+   "theme": "Drones in Everyday Life",
+   "topic": "Drone technology",
+   "subtopics": [
+    "sensors",
+    "navigation"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "j2-intermediate-science-3-07",
+    "j2-intermediate-science-3-10"
+   ],
+   "why": "Taught in JSS 2."
+  },
+  {
+   "theme": "Drones in Everyday Life",
+   "topic": "Products and types of drones",
+   "subtopics": [],
+   "status": "missing",
+   "ours": [],
+   "why": "No note compares kinds or products."
+  }
+ ],
+ "extra": [
+  {
+   "id": "p5-basic-science-1-10",
+   "topic": "We check and improve our school",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p5-basic-science-2-04",
+   "topic": "Caring for bones; what to do when a bone is broken",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p5-basic-science-2-08",
+   "topic": "How seeds travel",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p5-basic-science-2-09",
+   "topic": "New plants without seeds",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p5-basic-science-2-10",
+   "topic": "What seeds need: a germination test",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p5-basic-science-3-01",
+   "topic": "What rocks are and the three kinds of rocks",
+   "new_class": "Primary 4"
+  },
+  {
+   "id": "p5-basic-science-3-02",
+   "topic": "Testing rocks and using them",
+   "new_class": "Primary 4"
+  },
+  {
+   "id": "p5-basic-science-3-03",
+   "topic": "From rock to soil",
+   "new_class": "Primary 4"
+  },
+  {
+   "id": "p5-basic-science-3-07",
+   "topic": "Forms of energy and how energy changes",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p5-basic-science-3-09",
+   "topic": "How light travels; mirrors",
+   "new_class": "Primary 4"
+  },
+  {
+   "id": "p5-basic-science-3-10",
+   "topic": "Tools that make work easier",
+   "new_class": "Primary 4 (Simple machines)"
+  }
+ ],
+ "fit": "rebuild the year",
+ "proposal": [
+  {
+   "action": "keep",
+   "topic": "Changes in the environment",
+   "from": [
+    "p5-basic-science-1-01",
+    "p5-basic-science-1-04"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Erosion",
+   "from": [
+    "p5-basic-science-1-02"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Flooding",
+   "from": [
+    "p5-basic-science-1-03"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Air pollution",
+   "from": [
+    "p5-basic-science-1-09",
+    "j1-basic-science-1-08",
+    "p5-social-and-citizenship-studies-3-04",
+    "p5-social-and-citizenship-studies-3-05"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Water pollution",
+   "from": [
+    "p5-basic-science-1-09",
+    "j1-basic-science-1-09",
+    "p5-social-and-citizenship-studies-3-04",
+    "p5-social-and-citizenship-studies-3-05"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Soil pollution",
+   "from": [
+    "p5-social-and-citizenship-studies-3-04",
+    "p5-social-and-citizenship-studies-3-05",
+    "j1-basic-science-1-10"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Noise pollution",
+   "from": [
+    "p5-basic-science-1-09",
+    "j1-basic-science-1-10",
+    "p5-social-and-citizenship-studies-3-04",
+    "p5-social-and-citizenship-studies-3-05"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Waste and its disposal",
+   "from": [
+    "p5-basic-science-1-05",
+    "p5-basic-science-1-06",
+    "p5-basic-science-1-07",
+    "p5-basic-science-1-08"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Bones",
+   "from": [
+    "p5-basic-science-2-01",
+    "p5-basic-science-2-02"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Joints",
+   "from": [
+    "p5-basic-science-2-03"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Plants",
+   "from": [
+    "p2-basic-science-2-10",
+    "p3-basic-science-3-01",
+    "j1-basic-science-2-05"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Reproduction in plants",
+   "from": [
+    "p5-basic-science-2-05",
+    "p5-basic-science-2-06",
+    "p5-basic-science-2-07"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Acids and bases",
+   "from": [
+    "p5-basic-science-3-04",
+    "p5-basic-science-3-05",
+    "p5-basic-science-3-06"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Simple electric circuits",
+   "from": [
+    "p5-basic-science-3-08",
+    "p5-basic-technology-3-07",
+    "p5-basic-technology-3-08"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Magnetism",
+   "from": [
+    "p5-basic-technology-3-09",
+    "p5-basic-technology-3-10"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Drawing instruments",
+   "from": [
+    "p5-basic-technology-1-07",
+    "p5-basic-technology-1-08",
+    "p5-basic-technology-1-09",
+    "p5-basic-technology-1-10",
+    "p5-basic-technology-2-01"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "adapt",
+   "topic": "Levers",
+   "from": [
+    "p6-basic-science-3-05"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Motor vehicle parts",
+   "from": [
+    "p5-basic-technology-2-02",
+    "p5-basic-technology-2-03",
+    "p5-basic-technology-2-04",
+    "p5-basic-technology-2-05",
+    "p5-basic-technology-2-06"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "write",
+   "topic": "Classification of drones and remote control",
+   "from": [
+    "j2-intermediate-science-3-07"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "External and internal components",
+   "from": [
+    "j2-intermediate-science-3-07"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Basic aerodynamics",
+   "from": [
+    "j2-intermediate-science-3-08"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Checks before a flight",
+   "from": [
+    "j2-intermediate-science-3-08"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Benefits of drones",
+   "from": [
+    "j2-intermediate-science-3-07"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "write",
+   "topic": "Maintenance of drones",
+   "from": [
+    "j2-intermediate-science-3-08"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Safety and privacy",
+   "from": [
+    "j2-intermediate-science-3-08",
+    "j2-intermediate-science-3-10"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Drone technology",
+   "from": [
+    "j2-intermediate-science-3-07",
+    "j2-intermediate-science-3-10"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "write",
+   "topic": "Products and types of drones",
+   "from": [],
+   "lessons": 1
+  }
+ ],
+ "note": "The new subject Basic Science and Technology is one list. It was compared with our two sets of the class together, so both files hold the same topics; the proposal is one joint year. Nine of the 27 topics are about drones.",
+ "checked": true
+}

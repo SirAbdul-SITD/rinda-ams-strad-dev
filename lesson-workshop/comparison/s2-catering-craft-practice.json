@@ -1,0 +1,442 @@
+{
+ "set": "s2-catering-craft-practice",
+ "source": "https://lmis.nerdcportals.com.ng/viewer/sss_2/28",
+ "official": [
+  {
+   "theme": "Catering for career prospects",
+   "topic": "Menu Planning and Design in Catering Services",
+   "subtopics": [
+    "kinds",
+    "importance",
+    "factors",
+    "service skills"
+   ],
+   "status": "here",
+   "ours": [
+    "s2-catering-craft-practice-3-01",
+    "s2-catering-craft-practice-3-03",
+    "s2-catering-craft-practice-3-04"
+   ],
+   "why": "Three full lessons."
+  },
+  {
+   "theme": "Catering for career prospects",
+   "topic": "Beverages",
+   "subtopics": [
+    "kinds",
+    "bar service",
+    "bar tools and staff"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s3-catering-craft-practice-2-01",
+    "s3-catering-craft-practice-2-02",
+    "s3-catering-craft-practice-2-03",
+    "s3-catering-craft-practice-2-04",
+    "s1-catering-craft-practice-3-08"
+   ],
+   "why": "Taught in SS 3 and SS 1."
+  },
+  {
+   "theme": "Cost, quality and usage",
+   "topic": "Food Commodities II",
+   "subtopics": [
+    "kinds",
+    "standard and local measures"
+   ],
+   "status": "partly",
+   "ours": [
+    "s1-catering-craft-practice-2-05",
+    "s2-foods-and-nutrition-1-08"
+   ],
+   "why": "Kinds are in SS 1; local measures only touched in Foods."
+  },
+  {
+   "theme": "Cost, quality and usage",
+   "topic": "Food costing and control in catering",
+   "subtopics": [
+    "factors",
+    "portion control",
+    "sums"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s1-catering-craft-practice-2-10",
+    "s1-catering-craft-practice-3-09",
+    "s3-catering-craft-practice-2-06",
+    "s3-catering-craft-practice-2-07",
+    "s3-catering-craft-practice-2-08"
+   ],
+   "why": "Taught in SS 1 and SS 3."
+  },
+  {
+   "theme": "Cost, quality and usage",
+   "topic": "Basic Principles of meal Preparation",
+   "subtopics": [
+    "good ingredients",
+    "stages",
+    "techniques"
+   ],
+   "status": "here",
+   "ours": [
+    "s2-catering-craft-practice-1-06",
+    "s2-catering-craft-practice-2-01"
+   ],
+   "why": "Taught."
+  },
+  {
+   "theme": "Safety precautions",
+   "topic": "Kitchen Pest",
+   "subtopics": [
+    "kinds",
+    "control"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s1-home-management-3-07"
+   ],
+   "why": "Taught in SS 1 Home Management."
+  },
+  {
+   "theme": "Safety precautions",
+   "topic": "Methods of Cooking",
+   "subtopics": [
+    "methods",
+    "good and bad sides"
+   ],
+   "status": "here",
+   "ours": [
+    "s2-catering-craft-practice-2-01",
+    "s2-catering-craft-practice-2-02",
+    "s2-catering-craft-practice-2-03",
+    "s2-catering-craft-practice-2-04"
+   ],
+   "why": "Four full lessons."
+  },
+  {
+   "theme": "Catering trends and global best practices",
+   "topic": "Nigerian and continental dishes",
+   "subtopics": [
+    "features",
+    "dishes of the regions",
+    "world dishes"
+   ],
+   "status": "partly",
+   "ours": [
+    "s2-catering-craft-practice-1-10",
+    "s2-catering-craft-practice-2-05",
+    "s3-catering-craft-practice-1-04",
+    "s3-foods-and-nutrition-2-09"
+   ],
+   "why": "Some dishes are cooked; the regions of Nigeria are not compared.",
+   "corrected": true
+  },
+  {
+   "theme": "Catering trends and global best practices",
+   "topic": "Standard menu structure",
+   "subtopics": [
+    "structure",
+    "special groups",
+    "factors"
+   ],
+   "status": "here",
+   "ours": [
+    "s2-catering-craft-practice-3-02",
+    "s2-catering-craft-practice-3-05"
+   ],
+   "why": "Taught; menus for special groups stand in s3-catering-craft-practice-1-05."
+  },
+  {
+   "theme": "Catering trends and global best practices",
+   "topic": "Entrepreneurship in Catering Service",
+   "subtopics": [
+    "skills",
+    "ideas",
+    "self-reliance"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s3-marketing-2-02",
+    "s1-beauty-and-cosmetology-3-03"
+   ],
+   "why": "Taught in general in SS 3 Marketing and SS 1 Beauty; to be adapted to catering.",
+   "corrected": true
+  },
+  {
+   "theme": "Planning and Execution of Catering and Hospitality Events",
+   "topic": "Event Planning in Catering",
+   "subtopics": [
+    "kinds",
+    "parts",
+    "steps",
+    "role of the caterer"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s3-catering-craft-practice-1-01",
+    "s3-catering-craft-practice-1-02",
+    "s3-catering-craft-practice-1-03",
+    "s1-catering-craft-practice-3-10"
+   ],
+   "why": "Taught in SS 3."
+  },
+  {
+   "theme": "Planning and Execution of Catering and Hospitality Events",
+   "topic": "Menu Planning for events",
+   "subtopics": [
+    "factors",
+    "kinds of event menu"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s3-catering-craft-practice-1-01",
+    "s3-catering-craft-practice-1-02",
+    "s3-catering-craft-practice-1-03",
+    "s3-catering-craft-practice-1-04"
+   ],
+   "why": "Taught in SS 3."
+  },
+  {
+   "theme": "Planning and Execution of Catering and Hospitality Events",
+   "topic": "Time management in event",
+   "subtopics": [
+    "importance",
+    "steps",
+    "ICT tools"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s2-catering-craft-practice-1-05",
+    "s1-home-management-1-08",
+    "s3-catering-craft-practice-1-02",
+    "s1-catering-craft-practice-3-10"
+   ],
+   "why": "Time plans for events are taught in SS 3 and SS 1 Catering; digital tools must be added.",
+   "corrected": true
+  }
+ ],
+ "extra": [
+  {
+   "id": "s2-catering-craft-practice-1-01",
+   "topic": "Large equipment of a professional kitchen and its uses",
+   "new_class": "SS 1 Catering: Equipment and tools in the kitchen"
+  },
+  {
+   "id": "s2-catering-craft-practice-1-02",
+   "topic": "Machines and cold equipment: work, choice and safety",
+   "new_class": "SS 1 Catering: Equipment and tools in the kitchen"
+  },
+  {
+   "id": "s2-catering-craft-practice-1-03",
+   "topic": "Knives, chopping boards and small equipment",
+   "new_class": "SS 1 Catering: Equipment and tools in the kitchen"
+  },
+  {
+   "id": "s2-catering-craft-practice-1-04",
+   "topic": "Washing up, cleaning schedule and maintenance",
+   "new_class": "SS 1 Catering: Equipment and tools in the kitchen"
+  },
+  {
+   "id": "s2-catering-craft-practice-1-07",
+   "topic": "Kinds and rules of stock; practical: vegetable stock",
+   "new_class": "none"
+  },
+  {
+   "id": "s2-catering-craft-practice-1-08",
+   "topic": "Classes of soup; practical: carrot soup",
+   "new_class": "none"
+  },
+  {
+   "id": "s2-catering-craft-practice-1-09",
+   "topic": "Basic sauces and ways of thickening; practical: tomato sauce",
+   "new_class": "none"
+  },
+  {
+   "id": "s2-catering-craft-practice-2-06",
+   "topic": "The breakfast egg station; practical: omelettes to order",
+   "new_class": "none"
+  },
+  {
+   "id": "s2-catering-craft-practice-2-07",
+   "topic": "Cooking and finishing them for service; practical",
+   "new_class": "none"
+  },
+  {
+   "id": "s2-catering-craft-practice-2-08",
+   "topic": "Parts of a salad and dressings; practical: bean and rice salad",
+   "new_class": "none"
+  },
+  {
+   "id": "s2-catering-craft-practice-2-09",
+   "topic": "Kinds, fillings and production; practical",
+   "new_class": "none"
+  },
+  {
+   "id": "s2-catering-craft-practice-2-10",
+   "topic": "Hors d'oeuvre and small chops; practical: samosas",
+   "new_class": "none"
+  },
+  {
+   "id": "s2-catering-craft-practice-3-06",
+   "topic": "Equipment: sizes, stock and care",
+   "new_class": "SS 1 Catering: Food service and cover"
+  },
+  {
+   "id": "s2-catering-craft-practice-3-07",
+   "topic": "Covers for à la carte and table d'hôte; napkins; practical",
+   "new_class": "SS 1 Catering: Food service and cover"
+  },
+  {
+   "id": "s2-catering-craft-practice-3-08",
+   "topic": "Styles of service compared; practical: spoon and fork",
+   "new_class": "SS 1 Catering: Food service and cover"
+  },
+  {
+   "id": "s2-catering-craft-practice-3-09",
+   "topic": "Seat plan, docket, clearing, complaint and bill; practical",
+   "new_class": "SS 1 Catering: Food service and cover"
+  },
+  {
+   "id": "s2-catering-craft-practice-3-10",
+   "topic": "Breakfast and tray service; practical; looking back on the year",
+   "new_class": "SS 1 Catering: Food service and cover"
+  }
+ ],
+ "fit": "rebuild the year",
+ "proposal": [
+  {
+   "action": "keep",
+   "topic": "Menu Planning and Design in Catering Services",
+   "from": [
+    "s2-catering-craft-practice-3-01",
+    "s2-catering-craft-practice-3-03",
+    "s2-catering-craft-practice-3-04"
+   ],
+   "lessons": 3
+  },
+  {
+   "action": "adapt",
+   "topic": "Beverages",
+   "from": [
+    "s3-catering-craft-practice-2-01",
+    "s3-catering-craft-practice-2-02",
+    "s3-catering-craft-practice-2-03",
+    "s3-catering-craft-practice-2-04",
+    "s1-catering-craft-practice-3-08"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "write",
+   "topic": "Food Commodities II",
+   "from": [
+    "s1-catering-craft-practice-2-05",
+    "s2-foods-and-nutrition-1-08"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "adapt",
+   "topic": "Food costing and control in catering",
+   "from": [
+    "s1-catering-craft-practice-2-10",
+    "s1-catering-craft-practice-3-09",
+    "s3-catering-craft-practice-2-06",
+    "s3-catering-craft-practice-2-07",
+    "s3-catering-craft-practice-2-08"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Basic Principles of meal Preparation",
+   "from": [
+    "s2-catering-craft-practice-1-06",
+    "s2-catering-craft-practice-2-01"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "adapt",
+   "topic": "Kitchen Pest",
+   "from": [
+    "s1-home-management-3-07"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Methods of Cooking",
+   "from": [
+    "s2-catering-craft-practice-2-01",
+    "s2-catering-craft-practice-2-02",
+    "s2-catering-craft-practice-2-03",
+    "s2-catering-craft-practice-2-04"
+   ],
+   "lessons": 4
+  },
+  {
+   "action": "write",
+   "topic": "Nigerian and continental dishes",
+   "from": [
+    "s2-catering-craft-practice-1-10",
+    "s2-catering-craft-practice-2-05",
+    "s3-catering-craft-practice-1-04",
+    "s3-foods-and-nutrition-2-09"
+   ],
+   "lessons": 3
+  },
+  {
+   "action": "keep",
+   "topic": "Standard menu structure",
+   "from": [
+    "s2-catering-craft-practice-3-02",
+    "s2-catering-craft-practice-3-05"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "adapt",
+   "topic": "Entrepreneurship in Catering Service",
+   "from": [
+    "s3-marketing-2-02",
+    "s1-beauty-and-cosmetology-3-03"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "adapt",
+   "topic": "Event Planning in Catering",
+   "from": [
+    "s3-catering-craft-practice-1-01",
+    "s3-catering-craft-practice-1-02",
+    "s3-catering-craft-practice-1-03",
+    "s1-catering-craft-practice-3-10"
+   ],
+   "lessons": 3
+  },
+  {
+   "action": "adapt",
+   "topic": "Menu Planning for events",
+   "from": [
+    "s3-catering-craft-practice-1-01",
+    "s3-catering-craft-practice-1-02",
+    "s3-catering-craft-practice-1-03",
+    "s3-catering-craft-practice-1-04"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "adapt",
+   "topic": "Time management in event",
+   "from": [
+    "s2-catering-craft-practice-1-05",
+    "s1-home-management-1-08",
+    "s3-catering-craft-practice-1-02",
+    "s1-catering-craft-practice-3-10"
+   ],
+   "lessons": 1
+  }
+ ],
+ "checked": true
+}

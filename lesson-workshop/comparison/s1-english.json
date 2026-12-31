@@ -1,0 +1,837 @@
+{
+ "set": "s1-english",
+ "source": "https://lmis.nerdcportals.com.ng/viewer/sss_1/1",
+ "official": [
+  {
+   "theme": "Listening and Speaking",
+   "topic": "Debate",
+   "subtopics": [
+    "meaning and purpose",
+    "features",
+    "taking part in a debate"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s2-english-2-05",
+    "j2-english-3-02"
+   ],
+   "why": "the debate with motion, rebuttal and judging is taught in SS 2, not here"
+  },
+  {
+   "theme": "Listening and Speaking",
+   "topic": "Monophthongs",
+   "subtopics": [
+    "pure vowels"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "j1-english-1-02",
+    "j2-english-1-02"
+   ],
+   "why": "taught in JSS only"
+  },
+  {
+   "theme": "Listening and Speaking",
+   "topic": "Diphthongs",
+   "subtopics": [],
+   "status": "elsewhere",
+   "ours": [
+    "j1-english-2-04",
+    "p6-english-1-03"
+   ],
+   "why": "taught in JSS 1 only"
+  },
+  {
+   "theme": "Listening and Speaking",
+   "topic": "Consonants",
+   "subtopics": [
+    "consonant sounds"
+   ],
+   "status": "partly",
+   "ours": [
+    "s1-english-1-04",
+    "j1-english-1-06",
+    "j2-english-1-08"
+   ],
+   "why": "1-04 teaches seven selected consonants, not the whole set"
+  },
+  {
+   "theme": "Listening and Speaking",
+   "topic": "Consonant Clusters",
+   "subtopics": [],
+   "status": "elsewhere",
+   "ours": [
+    "s2-english-1-04",
+    "s3-english-1-10"
+   ],
+   "why": "1-10 has only groups with /w/ and /j/"
+  },
+  {
+   "theme": "Listening and Speaking",
+   "topic": "Semi-vowels",
+   "subtopics": [
+    "/w/ and /j/"
+   ],
+   "status": "partly",
+   "ours": [
+    "s1-english-1-10"
+   ],
+   "why": "both sounds are drilled, but not explained as semi-vowels"
+  },
+  {
+   "theme": "Listening and Speaking",
+   "topic": "Stress in Two-syllable Words",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "s1-english-2-05"
+   ],
+   "why": "full lesson"
+  },
+  {
+   "theme": "Listening and Speaking",
+   "topic": "Stress in Three-syllable Words",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "s1-english-3-03"
+   ],
+   "why": "full lesson"
+  },
+  {
+   "theme": "Listening and Speaking",
+   "topic": "Stress in Four-syllable Words",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "s1-english-3-03"
+   ],
+   "why": "same lesson as three syllables"
+  },
+  {
+   "theme": "Listening and Speaking",
+   "topic": "Stress in Connected Speech",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "s1-english-3-09"
+   ],
+   "why": "full lesson"
+  },
+  {
+   "theme": "Listening and Speaking",
+   "topic": "Intonation",
+   "subtopics": [
+    "falling and rising tunes"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s2-english-3-04",
+    "s3-english-1-04",
+    "j3-english-2-09"
+   ],
+   "why": "not in this year"
+  },
+  {
+   "theme": "Vocabulary Development",
+   "topic": "Registers",
+   "subtopics": [
+    "meaning",
+    "formal and informal",
+    "words of social media"
+   ],
+   "status": "partly",
+   "ours": [
+    "s1-english-1-09",
+    "s3-english-3-04"
+   ],
+   "why": "only the difference of tone in letters; words of social media are in no English note"
+  },
+  {
+   "theme": "Vocabulary Development",
+   "topic": "Registers (houses and homes, family relations, medicine, banking, law)",
+   "subtopics": [],
+   "status": "partly",
+   "ours": [
+    "s1-english-1-03",
+    "s2-english-1-03",
+    "s3-english-1-03"
+   ],
+   "why": "home here, health in SS 2, law in SS 3; banking hardly anywhere in English"
+  },
+  {
+   "theme": "Vocabulary Development",
+   "topic": "Register: Entrepreneurship",
+   "subtopics": [],
+   "status": "partly",
+   "ours": [
+    "s1-beauty-and-cosmetology-3-03"
+   ],
+   "why": "The words are explained in Beauty and Cosmetology, not in an English lesson.",
+   "corrected": true
+  },
+  {
+   "theme": "Vocabulary Development",
+   "topic": "Capital Market",
+   "subtopics": [
+    "shares, bonds, dividend and similar words"
+   ],
+   "status": "here",
+   "ours": [
+    "s1-english-3-04"
+   ],
+   "why": "main words taught; a few such as debenture lacking"
+  },
+  {
+   "theme": "Vocabulary Development",
+   "topic": "Registers (journalism, advertising, publishing)",
+   "subtopics": [],
+   "status": "partly",
+   "ours": [
+    "s1-english-3-04",
+    "s1-english-3-08"
+   ],
+   "why": "advertising taught, headlines touched, publishing not"
+  },
+  {
+   "theme": "Vocabulary Development",
+   "topic": "Affixation",
+   "subtopics": [],
+   "status": "elsewhere",
+   "ours": [
+    "s2-english-2-06",
+    "j3-english-1-07",
+    "p5-english-1-09"
+   ],
+   "why": "Taught in SS 2 and JSS 3; the earlier JSS 1 id was a note on compound words.",
+   "corrected": true
+  },
+  {
+   "theme": "Vocabulary Development",
+   "topic": "Antonyms and Synonyms",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "s1-english-2-03"
+   ],
+   "why": "full lesson"
+  },
+  {
+   "theme": "Grammatical Accuracy",
+   "topic": "Collocation",
+   "subtopics": [],
+   "status": "elsewhere",
+   "ours": [
+    "s3-english-2-10"
+   ],
+   "why": "taught in SS 3 together with idioms"
+  },
+  {
+   "theme": "Grammatical Accuracy",
+   "topic": "Use of Dictionary",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "s1-english-3-10"
+   ],
+   "why": "full lesson"
+  },
+  {
+   "theme": "Grammatical Accuracy",
+   "topic": "Commonly Misspelt Words",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "s1-english-3-10"
+   ],
+   "why": "same lesson as dictionary"
+  },
+  {
+   "theme": "Grammatical Accuracy",
+   "topic": "Idiomatic Expressions",
+   "subtopics": [],
+   "status": "elsewhere",
+   "ours": [
+    "s3-english-2-10",
+    "j3-english-3-03",
+    "p6-english-3-05"
+   ],
+   "why": "not in this year"
+  },
+  {
+   "theme": "Grammatical Accuracy",
+   "topic": "Phrasal Verbs",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "s1-english-2-06"
+   ],
+   "why": "full lesson"
+  },
+  {
+   "theme": "Grammatical Accuracy",
+   "topic": "Adjuncts (adverbs)",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "s1-english-2-10"
+   ],
+   "why": "full lesson"
+  },
+  {
+   "theme": "Grammatical Accuracy",
+   "topic": "Complex Sentence",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "s1-english-3-01"
+   ],
+   "why": "full lesson with noun, adjectival and adverbial clauses"
+  },
+  {
+   "theme": "Grammatical Accuracy",
+   "topic": "Nominalization",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "s1-english-3-06"
+   ],
+   "why": "full lesson"
+  },
+  {
+   "theme": "Grammatical Accuracy",
+   "topic": "Phrase, Clause and Sentence",
+   "subtopics": [],
+   "status": "elsewhere",
+   "ours": [
+    "j3-english-2-08"
+   ],
+   "why": "SS notes use the words, the full comparison is in JSS 3"
+  },
+  {
+   "theme": "Grammatical Accuracy",
+   "topic": "Noun Phrase",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "s1-english-1-02"
+   ],
+   "why": "full lesson"
+  },
+  {
+   "theme": "Reading",
+   "topic": "Comprehension: mood, tone and purpose of the writer",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "s1-english-3-02"
+   ],
+   "why": "full lesson"
+  },
+  {
+   "theme": "Reading",
+   "topic": "Reading for Summary",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "s1-english-2-07"
+   ],
+   "why": "full lesson"
+  },
+  {
+   "theme": "Reading",
+   "topic": "Comprehension: Cyber Security / Online Safety",
+   "subtopics": [],
+   "status": "partly",
+   "ours": [
+    "s1-digital-technologies-3-08",
+    "p6-english-2-05"
+   ],
+   "why": "The facts are in SS 1 Digital Technologies; no reading passage with questions exists.",
+   "corrected": true
+  },
+  {
+   "theme": "Writing",
+   "topic": "Digital Communication (email)",
+   "subtopics": [],
+   "status": "elsewhere",
+   "ours": [
+    "p6-english-2-05",
+    "j2-digital-technologies-1-04"
+   ],
+   "why": "only Primary 6 English and JSS 2 Digital Technologies"
+  },
+  {
+   "theme": "Writing",
+   "topic": "Digital Communication (social media)",
+   "subtopics": [],
+   "status": "elsewhere",
+   "ours": [
+    "s1-digital-technologies-3-10"
+   ],
+   "why": "only in Digital Technologies; no English writing lesson"
+  },
+  {
+   "theme": "Writing",
+   "topic": "Cohesion and Coherence in Writing",
+   "subtopics": [],
+   "status": "partly",
+   "ours": [
+    "j3-english-2-04",
+    "s2-english-3-01"
+   ],
+   "why": "linking words are touched in other classes; neither idea is taught by name"
+  },
+  {
+   "theme": "Writing",
+   "topic": "Narrative Composition",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "s1-english-1-05"
+   ],
+   "why": "full lesson"
+  },
+  {
+   "theme": "Writing",
+   "topic": "Descriptive Essay",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "s1-english-2-04"
+   ],
+   "why": "full lesson"
+  },
+  {
+   "theme": "Writing",
+   "topic": "Expository Essay",
+   "subtopics": [],
+   "status": "elsewhere",
+   "ours": [
+    "s2-english-1-05"
+   ],
+   "why": "taught in SS 2"
+  },
+  {
+   "theme": "Writing",
+   "topic": "Speech Writing",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "s1-english-3-05"
+   ],
+   "why": "full lesson"
+  },
+  {
+   "theme": "Writing",
+   "topic": "Formal Letter Writing",
+   "subtopics": [],
+   "status": "elsewhere",
+   "ours": [
+    "s2-english-1-08"
+   ],
+   "why": "taught in SS 2"
+  },
+  {
+   "theme": "Writing",
+   "topic": "Informal Letter Writing",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "s1-english-1-09"
+   ],
+   "why": "full lesson"
+  }
+ ],
+ "extra": [
+  {
+   "id": "s1-english-1-01",
+   "topic": "Reading Comprehension: Following the story line: main idea and supporting details",
+   "new_class": "none"
+  },
+  {
+   "id": "s1-english-1-06",
+   "topic": "Listening Comprehension: Main points, details and directions",
+   "new_class": "none"
+  },
+  {
+   "id": "s1-english-1-07",
+   "topic": "Vocabulary Development: Farm, water and livestock",
+   "new_class": "SS 2, registers (agriculture)"
+  },
+  {
+   "id": "s1-english-1-08",
+   "topic": "Verbs: Irregular verbs: patterns, pairs and traps",
+   "new_class": "none"
+  },
+  {
+   "id": "s1-english-2-01",
+   "topic": "Reading and Listening Comprehension: The meaning of words in context",
+   "new_class": "none"
+  },
+  {
+   "id": "s1-english-2-02",
+   "topic": "Tenses: Complex tense forms",
+   "new_class": "SS 2, forms and functions of tense"
+  },
+  {
+   "id": "s1-english-2-08",
+   "topic": "Vocabulary Development: Words of religion: traditional, Christian and Islamic",
+   "new_class": "none"
+  },
+  {
+   "id": "s1-english-2-09",
+   "topic": "Writing for Communication: Record keeping: logs, registers and minutes",
+   "new_class": "SS 2, minutes writing"
+  },
+  {
+   "id": "s1-english-3-07",
+   "topic": "Reading and Listening for Study: Making notes: key words from a page and from a talk",
+   "new_class": "none"
+  }
+ ],
+ "fit": "add lessons",
+ "proposal": [
+  {
+   "action": "adapt",
+   "topic": "Debate",
+   "from": [
+    "s2-english-2-05",
+    "j2-english-3-02"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Monophthongs",
+   "from": [
+    "j1-english-1-02",
+    "j2-english-1-02"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Diphthongs",
+   "from": [
+    "j1-english-2-04",
+    "p6-english-1-03"
+   ],
+   "lessons": 0
+  },
+  {
+   "action": "adapt",
+   "topic": "Consonants",
+   "from": [
+    "s1-english-1-04",
+    "j1-english-1-06",
+    "j2-english-1-08"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Consonant Clusters",
+   "from": [
+    "s2-english-1-04",
+    "s3-english-1-10"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Semi-vowels",
+   "from": [
+    "s1-english-1-10"
+   ],
+   "lessons": 0
+  },
+  {
+   "action": "keep",
+   "topic": "Stress in Two-syllable Words",
+   "from": [
+    "s1-english-2-05"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Stress in Three-syllable Words",
+   "from": [
+    "s1-english-3-03"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Stress in Four-syllable Words",
+   "from": [
+    "s1-english-3-03"
+   ],
+   "lessons": 0
+  },
+  {
+   "action": "keep",
+   "topic": "Stress in Connected Speech",
+   "from": [
+    "s1-english-3-09"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Intonation",
+   "from": [
+    "s2-english-3-04",
+    "s3-english-1-04",
+    "j3-english-2-09"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "write",
+   "topic": "Registers",
+   "from": [
+    "s1-english-1-09",
+    "s3-english-3-04"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Registers (houses and homes, family relations, medicine, banking, law)",
+   "from": [
+    "s1-english-1-03",
+    "s2-english-1-03",
+    "s3-english-1-03"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "write",
+   "topic": "Register: Entrepreneurship",
+   "from": [
+    "s1-beauty-and-cosmetology-3-03"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Capital Market",
+   "from": [
+    "s1-english-3-04"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "write",
+   "topic": "Registers (journalism, advertising, publishing)",
+   "from": [
+    "s1-english-3-04",
+    "s1-english-3-08"
+   ],
+   "lessons": 0
+  },
+  {
+   "action": "adapt",
+   "topic": "Affixation",
+   "from": [
+    "s2-english-2-06",
+    "j3-english-1-07",
+    "p5-english-1-09"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Antonyms and Synonyms",
+   "from": [
+    "s1-english-2-03"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Collocation",
+   "from": [
+    "s3-english-2-10"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Use of Dictionary",
+   "from": [
+    "s1-english-3-10"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Commonly Misspelt Words",
+   "from": [
+    "s1-english-3-10"
+   ],
+   "lessons": 0
+  },
+  {
+   "action": "adapt",
+   "topic": "Idiomatic Expressions",
+   "from": [
+    "s3-english-2-10",
+    "j3-english-3-03",
+    "p6-english-3-05"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Phrasal Verbs",
+   "from": [
+    "s1-english-2-06"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Adjuncts (adverbs)",
+   "from": [
+    "s1-english-2-10"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Complex Sentence",
+   "from": [
+    "s1-english-3-01"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Nominalization",
+   "from": [
+    "s1-english-3-06"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Phrase, Clause and Sentence",
+   "from": [
+    "j3-english-2-08"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Noun Phrase",
+   "from": [
+    "s1-english-1-02"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Comprehension: mood, tone and purpose of the writer",
+   "from": [
+    "s1-english-3-02"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Reading for Summary",
+   "from": [
+    "s1-english-2-07"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "write",
+   "topic": "Comprehension: Cyber Security / Online Safety",
+   "from": [
+    "s1-digital-technologies-3-08",
+    "p6-english-2-05"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Digital Communication (email)",
+   "from": [
+    "p6-english-2-05",
+    "j2-digital-technologies-1-04"
+   ],
+   "lessons": 0
+  },
+  {
+   "action": "write",
+   "topic": "Digital Communication (social media)",
+   "from": [
+    "s1-digital-technologies-3-10"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "write",
+   "topic": "Cohesion and Coherence in Writing",
+   "from": [
+    "j3-english-2-04",
+    "s2-english-3-01"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Narrative Composition",
+   "from": [
+    "s1-english-1-05"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Descriptive Essay",
+   "from": [
+    "s1-english-2-04"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Expository Essay",
+   "from": [
+    "s2-english-1-05"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Speech Writing",
+   "from": [
+    "s1-english-3-05"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Formal Letter Writing",
+   "from": [
+    "s2-english-1-08"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Informal Letter Writing",
+   "from": [
+    "s1-english-1-09"
+   ],
+   "lessons": 1
+  }
+ ],
+ "note": "17 kept + 17 new or adapted = 34; the year has 30 places, so about 4 more topics must share a lesson. lessons 0 = joined with the neighbouring topic, or its note is already counted.",
+ "checked": true
+}

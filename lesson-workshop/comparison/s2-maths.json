@@ -1,0 +1,489 @@
+{
+ "set": "s2-maths",
+ "source": "lmis.nerdcportals.com.ng/viewer/sss_2/2",
+ "official": [
+  {
+   "theme": "Number and Numeration",
+   "topic": "Sequence and Series",
+   "subtopics": [
+    "A.P.",
+    "G.P.",
+    "sums"
+   ],
+   "status": "here",
+   "ours": [
+    "s2-maths-1-04",
+    "s2-maths-1-05",
+    "s2-maths-1-06",
+    "s2-maths-1-07"
+   ],
+   "why": "taught fully"
+  },
+  {
+   "theme": "Number and Numeration",
+   "topic": "Approximation",
+   "subtopics": [
+    "rounding",
+    "significant figures",
+    "error"
+   ],
+   "status": "here",
+   "ours": [
+    "s2-maths-1-03"
+   ],
+   "why": "taught fully"
+  },
+  {
+   "theme": "Number and Numeration",
+   "topic": "Surds",
+   "subtopics": [
+    "rational and irrational",
+    "rules",
+    "conjugates",
+    "triangles of special angles"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s3-maths-1-01",
+    "s3-maths-1-02",
+    "s1-further-maths-1-07"
+   ],
+   "why": "taught in SS 3 and in Further Maths SS 1"
+  },
+  {
+   "theme": "Number and Numeration",
+   "topic": "Logarithms",
+   "subtopics": [
+    "numbers above and below one",
+    "operations",
+    "simple log equations"
+   ],
+   "status": "partly",
+   "ours": [
+    "s2-maths-1-01",
+    "s2-maths-1-02",
+    "s3-maths-1-04"
+   ],
+   "why": "calculation is taught // simple logarithm equations, now in SS 3"
+  },
+  {
+   "theme": "Algebraic Processes",
+   "topic": "Quadratic Equations",
+   "subtopics": [
+    "completing the square",
+    "formula",
+    "problems"
+   ],
+   "status": "here",
+   "ours": [
+    "s2-maths-1-08",
+    "s2-maths-1-09"
+   ],
+   "why": "taught fully"
+  },
+  {
+   "theme": "Algebraic Processes",
+   "topic": "Algebraic Fractions",
+   "subtopics": [
+    "simplifying",
+    "operations",
+    "equations"
+   ],
+   "status": "here",
+   "ours": [
+    "s2-maths-2-05",
+    "s2-maths-2-06"
+   ],
+   "why": "taught fully"
+  },
+  {
+   "theme": "Algebraic Processes",
+   "topic": "Simultaneous Linear and Quadratic Equations",
+   "subtopics": [
+    "substitution",
+    "graph"
+   ],
+   "status": "here",
+   "ours": [
+    "s2-maths-1-10",
+    "s2-maths-2-01"
+   ],
+   "why": "taught fully"
+  },
+  {
+   "theme": "Algebraic Processes",
+   "topic": "Linear Inequalities",
+   "subtopics": [
+    "one and two variables",
+    "regions",
+    "introduction to linear programming"
+   ],
+   "status": "here",
+   "ours": [
+    "s2-maths-2-03",
+    "s2-maths-2-04"
+   ],
+   "why": "taught fully"
+  },
+  {
+   "theme": "Algebraic Processes",
+   "topic": "Logic",
+   "subtopics": [
+    "truth tables",
+    "conditional statements",
+    "indirect proof"
+   ],
+   "status": "here",
+   "ours": [
+    "s2-maths-2-07"
+   ],
+   "why": "taught fully"
+  },
+  {
+   "theme": "Trigonometry",
+   "topic": "Bearings",
+   "subtopics": [
+    "4 and 16 cardinal points",
+    "cardinal and three-figure notation",
+    "distances"
+   ],
+   "status": "partly",
+   "ours": [
+    "s2-maths-3-04"
+   ],
+   "why": "three-figure bearings and problems are taught // the 16 cardinal points, one step to add to an existing lesson"
+  },
+  {
+   "theme": "Geometry",
+   "topic": "Proof of Some Basic Theorems",
+   "subtopics": [
+    "triangles",
+    "parallel lines",
+    "congruence"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s1-maths-2-10",
+    "s1-maths-3-01"
+   ],
+   "why": "taught in our SS 1"
+  },
+  {
+   "theme": "Geometry",
+   "topic": "Chord Properties",
+   "subtopics": [
+    "chords",
+    "angles in a circle",
+    "tangents"
+   ],
+   "status": "here",
+   "ours": [
+    "s2-maths-2-08",
+    "s2-maths-2-09",
+    "s2-maths-2-10",
+    "s2-maths-3-01"
+   ],
+   "why": "taught fully"
+  },
+  {
+   "theme": "Geometry",
+   "topic": "Gradient of a Curve",
+   "subtopics": [
+    "tangent",
+    "gradient at a point"
+   ],
+   "status": "here",
+   "ours": [
+    "s2-maths-2-02"
+   ],
+   "why": "taught fully"
+  },
+  {
+   "theme": "Geometry",
+   "topic": "Construction",
+   "subtopics": [
+    "angles",
+    "triangles and quadrilaterals",
+    "loci"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s1-maths-2-08",
+    "s1-maths-2-09"
+   ],
+   "why": "taught in our SS 1"
+  },
+  {
+   "theme": "Probability",
+   "topic": "Probability",
+   "subtopics": [
+    "experimental and theoretical",
+    "addition and multiplication laws"
+   ],
+   "status": "here",
+   "ours": [
+    "s2-maths-3-09",
+    "s2-maths-3-10"
+   ],
+   "why": "taught fully"
+  },
+  {
+   "theme": "Statistics",
+   "topic": "Measures of Central Tendency",
+   "subtopics": [
+    "mean, median, mode of grouped data"
+   ],
+   "status": "here",
+   "ours": [
+    "s2-maths-3-05",
+    "s2-maths-3-06"
+   ],
+   "why": "taught fully"
+  },
+  {
+   "theme": "Statistics",
+   "topic": "Measures of Dispersion",
+   "subtopics": [
+    "range",
+    "mean deviation",
+    "variance",
+    "standard deviation"
+   ],
+   "status": "here",
+   "ours": [
+    "s2-maths-3-08"
+   ],
+   "why": "taught fully"
+  },
+  {
+   "theme": "Statistics",
+   "topic": "Histogram of Grouped Data",
+   "subtopics": [
+    "class boundaries",
+    "drawing",
+    "mode from the histogram"
+   ],
+   "status": "here",
+   "ours": [
+    "s2-maths-3-05"
+   ],
+   "why": "taught fully"
+  },
+  {
+   "theme": "Statistics",
+   "topic": "Cumulative Frequency Graph",
+   "subtopics": [
+    "table",
+    "ogive",
+    "quartiles",
+    "percentiles"
+   ],
+   "status": "here",
+   "ours": [
+    "s2-maths-3-07"
+   ],
+   "why": "taught fully"
+  }
+ ],
+ "extra": [
+  {
+   "id": "s2-maths-3-02",
+   "topic": "Trigonometry: The sine rule",
+   "new_class": "none (sine and cosine rule is not named in the SS 1 and SS 2 lists; the examination may still need it)"
+  },
+  {
+   "id": "s2-maths-3-03",
+   "topic": "Trigonometry: The cosine rule; area of a triangle with 1/2 ab sin C",
+   "new_class": "none (sine and cosine rule is not named in the SS 1 and SS 2 lists; the examination may still need it)"
+  }
+ ],
+ "fit": "add lessons",
+ "proposal": [
+  {
+   "action": "keep",
+   "topic": "Sequence and Series",
+   "from": [
+    "s2-maths-1-04",
+    "s2-maths-1-05",
+    "s2-maths-1-06",
+    "s2-maths-1-07"
+   ],
+   "lessons": 4
+  },
+  {
+   "action": "keep",
+   "topic": "Approximation",
+   "from": [
+    "s2-maths-1-03"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Surds",
+   "from": [
+    "s3-maths-1-01",
+    "s3-maths-1-02",
+    "s1-further-maths-1-07"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Logarithms",
+   "from": [
+    "s2-maths-1-01",
+    "s2-maths-1-02"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "adapt",
+   "topic": "Logarithms (what is lacking: simple logarithm equations, now in SS 3)",
+   "from": [
+    "s3-maths-1-04"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Quadratic Equations",
+   "from": [
+    "s2-maths-1-08",
+    "s2-maths-1-09"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Algebraic Fractions",
+   "from": [
+    "s2-maths-2-05",
+    "s2-maths-2-06"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Simultaneous Linear and Quadratic Equations",
+   "from": [
+    "s2-maths-1-10",
+    "s2-maths-2-01"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Linear Inequalities",
+   "from": [
+    "s2-maths-2-03",
+    "s2-maths-2-04"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Logic",
+   "from": [
+    "s2-maths-2-07"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Bearings",
+   "from": [
+    "s2-maths-3-04"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Bearings (what is lacking: the 16 cardinal points, one step to add to an existing lesson)",
+   "from": [
+    "s2-maths-3-04"
+   ],
+   "lessons": 0
+  },
+  {
+   "action": "adapt",
+   "topic": "Proof of Some Basic Theorems",
+   "from": [
+    "s1-maths-2-10",
+    "s1-maths-3-01"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Chord Properties",
+   "from": [
+    "s2-maths-2-08",
+    "s2-maths-2-09",
+    "s2-maths-2-10",
+    "s2-maths-3-01"
+   ],
+   "lessons": 4
+  },
+  {
+   "action": "keep",
+   "topic": "Gradient of a Curve",
+   "from": [
+    "s2-maths-2-02"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Construction",
+   "from": [
+    "s1-maths-2-08",
+    "s1-maths-2-09"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Probability",
+   "from": [
+    "s2-maths-3-09",
+    "s2-maths-3-10"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Measures of Central Tendency",
+   "from": [
+    "s2-maths-3-05",
+    "s2-maths-3-06"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Measures of Dispersion",
+   "from": [
+    "s2-maths-3-08"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Histogram of Grouped Data",
+   "from": [
+    "s2-maths-3-05"
+   ],
+   "lessons": 0
+  },
+  {
+   "action": "keep",
+   "topic": "Cumulative Frequency Graph",
+   "from": [
+    "s2-maths-3-07"
+   ],
+   "lessons": 1
+  }
+ ],
+ "checked": true
+}

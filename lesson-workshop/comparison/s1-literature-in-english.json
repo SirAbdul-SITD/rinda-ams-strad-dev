@@ -1,0 +1,385 @@
+{
+ "set": "s1-literature-in-english",
+ "source": "https://lmis.nerdcportals.com.ng/viewer/sss_1/26",
+ "official": [
+  {
+   "theme": "Fundamentals of Literature-in-English",
+   "topic": "Introduction to Literature-in-English",
+   "subtopics": [
+    "meaning",
+    "functions"
+   ],
+   "status": "here",
+   "ours": [
+    "s1-literature-in-english-1-01"
+   ],
+   "why": "full lesson"
+  },
+  {
+   "theme": "Fundamentals of Literature-in-English",
+   "topic": "Genres of Literature",
+   "subtopics": [
+    "prose",
+    "poetry",
+    "drama"
+   ],
+   "status": "here",
+   "ours": [
+    "s1-literature-in-english-1-02",
+    "s1-literature-in-english-1-05",
+    "s1-literature-in-english-2-01",
+    "s1-literature-in-english-3-02"
+   ],
+   "why": "several lessons"
+  },
+  {
+   "theme": "Fundamentals of Literature-in-English",
+   "topic": "Plot",
+   "subtopics": [
+    "types",
+    "sequence",
+    "five stages"
+   ],
+   "status": "here",
+   "ours": [
+    "s1-literature-in-english-1-06",
+    "s1-literature-in-english-2-02"
+   ],
+   "why": "full lesson"
+  },
+  {
+   "theme": "Fundamentals of Literature-in-English",
+   "topic": "Theme",
+   "subtopics": [
+    "main and minor themes"
+   ],
+   "status": "here",
+   "ours": [
+    "s1-literature-in-english-1-03",
+    "s1-literature-in-english-3-06"
+   ],
+   "why": "theme and subject taught; deeper in SS 2 (2 notes)"
+  },
+  {
+   "theme": "Fundamentals of Literature-in-English",
+   "topic": "Characterization",
+   "subtopics": [
+    "major and minor",
+    "types"
+   ],
+   "status": "here",
+   "ours": [
+    "s1-literature-in-english-1-08"
+   ],
+   "why": "full lesson"
+  },
+  {
+   "theme": "Fundamentals of Literature-in-English",
+   "topic": "Setting",
+   "subtopics": [
+    "components",
+    "types",
+    "mood"
+   ],
+   "status": "here",
+   "ours": [
+    "s1-literature-in-english-1-07"
+   ],
+   "why": "full lesson"
+  },
+  {
+   "theme": "Fundamentals of Literature-in-English",
+   "topic": "Language and Style",
+   "subtopics": [
+    "dramatic irony",
+    "foreshadowing",
+    "symbol"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s1-literature-in-english-3-06",
+    "s1-literature-in-english-2-03",
+    "s1-literature-in-english-3-05",
+    "s2-literature-in-english-1-08",
+    "s2-literature-in-english-1-04"
+   ],
+   "why": "Style, word choice and foreshadowing are fully taught in SS 2; parts are here.",
+   "corrected": true
+  },
+  {
+   "theme": "Fundamentals of Literature-in-English",
+   "topic": "Point of View",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "s1-literature-in-english-1-09"
+   ],
+   "why": "full lesson"
+  },
+  {
+   "theme": "Fundamentals of Literature-in-English",
+   "topic": "Figures of Speech",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "s1-literature-in-english-1-04",
+    "s1-literature-in-english-2-09"
+   ],
+   "why": "taught; irony and oxymoron in SS 2 (s2 1-02)"
+  },
+  {
+   "theme": "Fundamentals of Literature-in-English",
+   "topic": "Poetic Devices",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "s1-literature-in-english-3-03",
+    "s1-literature-in-english-3-04",
+    "s1-literature-in-english-3-05",
+    "s1-literature-in-english-3-01"
+   ],
+   "why": "sound, rhyme, metre and picture"
+  },
+  {
+   "theme": "Fundamentals of Literature-in-English",
+   "topic": "Tone and Mood",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "s1-literature-in-english-3-06"
+   ],
+   "why": "full lesson"
+  },
+  {
+   "theme": "Literature and Digital Innovation",
+   "topic": "Introduction to Literature and Digitization",
+   "subtopics": [],
+   "status": "missing",
+   "ours": [],
+   "why": "nothing on e-books, digital stories or literature on the internet in any literature note"
+  },
+  {
+   "theme": "Drama",
+   "topic": "The Trials of Dedan Kimathi by Ngugi wa Thiong'o and Micere Mugo",
+   "subtopics": [],
+   "status": "missing",
+   "ours": [
+    "s1-literature-in-english-2-06"
+   ],
+   "why": "set play not in the library; 2-06 only teaches how to study a set play"
+  },
+  {
+   "theme": "Prose",
+   "topic": "Great Expectations by Charles Dickens",
+   "subtopics": [],
+   "status": "missing",
+   "ours": [
+    "s1-literature-in-english-1-10"
+   ],
+   "why": "set novel not in the library; 1-10 only teaches how to study a set novel"
+  },
+  {
+   "theme": "Poetry",
+   "topic": "'Ours to Plough, Not to Plunder' by Niyi Osundare",
+   "subtopics": [],
+   "status": "missing",
+   "ours": [],
+   "why": "set poem not in the library"
+  },
+  {
+   "theme": "Poetry",
+   "topic": "'Death be Not Proud' by John Donne",
+   "subtopics": [],
+   "status": "missing",
+   "ours": [],
+   "why": "set poem not in the library"
+  }
+ ],
+ "extra": [
+  {
+   "id": "s1-literature-in-english-2-04",
+   "topic": "From Page to Stage: Stage forms, set, costume, light and sound as part of the meaning",
+   "new_class": "none"
+  },
+  {
+   "id": "s1-literature-in-english-2-05",
+   "topic": "A One-Act Play Studied Closely: Character, conflict and theme in \"The Seat by the Window\"",
+   "new_class": "none"
+  },
+  {
+   "id": "s1-literature-in-english-2-07",
+   "topic": "Shakespeare and His Theatre: The writer, his kinds of plays and the playhouse of his time",
+   "new_class": "none"
+  },
+  {
+   "id": "s1-literature-in-english-2-08",
+   "topic": "Shakespeare's Language: Reading and understanding lines of long ago",
+   "new_class": "none"
+  },
+  {
+   "id": "s1-literature-in-english-2-10",
+   "topic": "The Unseen Prose Passage: How to read, answer and support answers on a passage never seen before",
+   "new_class": "none"
+  },
+  {
+   "id": "s1-literature-in-english-3-07",
+   "topic": "Introduction to Oral Literature: Meaning, features and forms of oral literature",
+   "new_class": "SS 2, introduction to oral literature"
+  },
+  {
+   "id": "s1-literature-in-english-3-08",
+   "topic": "Oral Poetry: Praise, work song, lullaby, dirge and incantation",
+   "new_class": "SS 2, types of oral literature"
+  },
+  {
+   "id": "s1-literature-in-english-3-09",
+   "topic": "Oral Prose and Short Forms: Myth, legend, folktale; proverb, riddle and tongue twister",
+   "new_class": "SS 2, types of oral literature"
+  },
+  {
+   "id": "s1-literature-in-english-3-10",
+   "topic": "The Unseen Poem: From first reading to a written appreciation",
+   "new_class": "none"
+  }
+ ],
+ "fit": "add lessons",
+ "proposal": [
+  {
+   "action": "keep",
+   "topic": "Introduction to Literature-in-English",
+   "from": [
+    "s1-literature-in-english-1-01"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Genres of Literature",
+   "from": [
+    "s1-literature-in-english-1-02",
+    "s1-literature-in-english-1-05",
+    "s1-literature-in-english-2-01",
+    "s1-literature-in-english-3-02"
+   ],
+   "lessons": 4
+  },
+  {
+   "action": "keep",
+   "topic": "Plot",
+   "from": [
+    "s1-literature-in-english-1-06",
+    "s1-literature-in-english-2-02"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Theme",
+   "from": [
+    "s1-literature-in-english-1-03",
+    "s1-literature-in-english-3-06"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Characterization",
+   "from": [
+    "s1-literature-in-english-1-08"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Setting",
+   "from": [
+    "s1-literature-in-english-1-07"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Language and Style",
+   "from": [
+    "s1-literature-in-english-3-06",
+    "s1-literature-in-english-2-03",
+    "s1-literature-in-english-3-05",
+    "s2-literature-in-english-1-08",
+    "s2-literature-in-english-1-04"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Point of View",
+   "from": [
+    "s1-literature-in-english-1-09"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Figures of Speech",
+   "from": [
+    "s1-literature-in-english-1-04",
+    "s1-literature-in-english-2-09"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Poetic Devices",
+   "from": [
+    "s1-literature-in-english-3-03",
+    "s1-literature-in-english-3-04",
+    "s1-literature-in-english-3-05",
+    "s1-literature-in-english-3-01"
+   ],
+   "lessons": 4
+  },
+  {
+   "action": "keep",
+   "topic": "Tone and Mood",
+   "from": [
+    "s1-literature-in-english-3-06"
+   ],
+   "lessons": 0
+  },
+  {
+   "action": "write",
+   "topic": "Introduction to Literature and Digitization",
+   "from": [],
+   "lessons": 1
+  },
+  {
+   "action": "write",
+   "topic": "The Trials of Dedan Kimathi by Ngugi wa Thiong'o and Micere Mugo",
+   "from": [
+    "s1-literature-in-english-2-06"
+   ],
+   "lessons": 4
+  },
+  {
+   "action": "write",
+   "topic": "Great Expectations by Charles Dickens",
+   "from": [
+    "s1-literature-in-english-1-10"
+   ],
+   "lessons": 4
+  },
+  {
+   "action": "write",
+   "topic": "'Ours to Plough, Not to Plunder' by Niyi Osundare",
+   "from": [],
+   "lessons": 1
+  },
+  {
+   "action": "write",
+   "topic": "'Death be Not Proud' by John Donne",
+   "from": [],
+   "lessons": 1
+  }
+ ],
+ "note": "The play and the novel are needed before anything is written. The poem of Osundare may be protected: do not print it without permission. lessons 0 = joined with the neighbouring topic, or its note is already counted.",
+ "checked": true
+}

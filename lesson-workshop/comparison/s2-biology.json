@@ -1,0 +1,834 @@
+{
+ "set": "s2-biology",
+ "source": "lmis.nerdcportals.com.ng/viewer/sss_2/6",
+ "official": [
+  {
+   "theme": "Biology and Scientific Enquiry",
+   "topic": "Basic Laboratory Techniques",
+   "subtopics": [
+    "measuring",
+    "collecting",
+    "dissection",
+    "preserving",
+    "drawing"
+   ],
+   "status": "partly",
+   "ours": [
+    "s3-biology-3-01",
+    "s3-biology-3-03"
+   ],
+   "why": "practical skills stand in the SS 3 revision // dissection and preserving of specimens"
+  },
+  {
+   "theme": "Biology and Scientific Enquiry",
+   "topic": "Microscopy and Staining Techniques",
+   "subtopics": [
+    "parts and care",
+    "slides",
+    "stains"
+   ],
+   "status": "partly",
+   "ours": [
+    "s1-biology-1-07",
+    "s2-physics-3-07"
+   ],
+   "why": "one stained slide is made in SS 1, the optics of the microscope stand in SS 2 Physics // parts and care of the microscope and kinds of stain"
+  },
+  {
+   "theme": "Biology and Scientific Enquiry",
+   "topic": "Biological Data Analysis and Simulation Tools",
+   "subtopics": [
+    "data tables",
+    "graphs",
+    "software"
+   ],
+   "status": "partly",
+   "ours": [
+    "s1-data-processing-3-03",
+    "s1-data-processing-3-04"
+   ],
+   "why": "spreadsheets are taught in Data Processing // data from biology and simulations, found nowhere"
+  },
+  {
+   "theme": "Biology and Scientific Enquiry",
+   "topic": "Introduction to Scientific Research",
+   "subtopics": [
+    "question",
+    "plan",
+    "data",
+    "report"
+   ],
+   "status": "partly",
+   "ours": [
+    "s3-biology-3-03",
+    "s1-physics-1-01"
+   ],
+   "why": "planning an experiment is taught in SS 3 // a small research project with a report"
+  },
+  {
+   "theme": "Organization of Life",
+   "topic": "Animal Nutrition: Balanced Diet",
+   "subtopics": [
+    "food substances",
+    "tests",
+    "deficiency"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s1-biology-2-07"
+   ],
+   "why": "taught in our SS 1"
+  },
+  {
+   "theme": "Organization of Life",
+   "topic": "Heterotrophic Nutrition",
+   "subtopics": [
+    "modes",
+    "teeth",
+    "enzymes"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s1-biology-2-08"
+   ],
+   "why": "taught in our SS 1"
+  },
+  {
+   "theme": "Organization of Life",
+   "topic": "Nutrition: Plants",
+   "subtopics": [
+    "photosynthesis",
+    "light and dark stage",
+    "minerals"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s1-biology-1-10"
+   ],
+   "why": "taught in our SS 1"
+  },
+  {
+   "theme": "Organization of Life",
+   "topic": "Cellular Respiration",
+   "subtopics": [
+    "glycolysis",
+    "Krebs cycle",
+    "with and without oxygen"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s1-biology-2-01"
+   ],
+   "why": "taught in our SS 1"
+  },
+  {
+   "theme": "Organization of Life",
+   "topic": "Nervous Systems",
+   "subtopics": [
+    "neurones",
+    "brain",
+    "reflex"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s3-biology-1-05",
+    "s3-biology-1-06"
+   ],
+   "why": "taught in our SS 3"
+  },
+  {
+   "theme": "Organization of Life",
+   "topic": "Endocrine System: Animals",
+   "subtopics": [
+    "glands",
+    "hormones",
+    "effects"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s3-biology-1-03"
+   ],
+   "why": "taught in our SS 3"
+  },
+  {
+   "theme": "Organization of Life",
+   "topic": "Plant Hormones",
+   "subtopics": [
+    "kinds",
+    "effects",
+    "uses"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s3-biology-1-04"
+   ],
+   "why": "taught in our SS 3"
+  },
+  {
+   "theme": "Organization of Life",
+   "topic": "Homeostasis Organs",
+   "subtopics": [
+    "kidney",
+    "liver"
+   ],
+   "status": "here",
+   "ours": [
+    "s2-biology-1-06",
+    "s2-biology-2-05",
+    "s2-biology-2-06"
+   ],
+   "why": "taught fully"
+  },
+  {
+   "theme": "Organization of Life",
+   "topic": "Physical Hazards",
+   "subtopics": [
+    "kinds",
+    "effects",
+    "prevention"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s2-health-education-2-06",
+    "s2-health-education-2-04"
+   ],
+   "why": "taught in Health Education"
+  },
+  {
+   "theme": "Organization of Life",
+   "topic": "Communicable Diseases",
+   "subtopics": [
+    "causes",
+    "spread",
+    "prevention"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s2-health-education-3-02",
+    "s2-health-education-3-03"
+   ],
+   "why": "taught in Health Education"
+  },
+  {
+   "theme": "Organization of Life",
+   "topic": "Digestive System",
+   "subtopics": [
+    "animals compared",
+    "human gut",
+    "enzymes"
+   ],
+   "status": "here",
+   "ours": [
+    "s2-biology-1-03",
+    "s2-biology-1-04",
+    "s2-biology-1-05"
+   ],
+   "why": "taught fully"
+  },
+  {
+   "theme": "Organization of Life",
+   "topic": "Circulatory System",
+   "subtopics": [
+    "blood",
+    "heart",
+    "vessels"
+   ],
+   "status": "here",
+   "ours": [
+    "s2-biology-1-07",
+    "s2-biology-1-08",
+    "s2-biology-1-09"
+   ],
+   "why": "taught fully"
+  },
+  {
+   "theme": "Organization of Life",
+   "topic": "Reproductive System: Animals",
+   "subtopics": [
+    "organs",
+    "gametes",
+    "fertilisation in humans"
+   ],
+   "status": "partly",
+   "ours": [
+    "s2-biology-3-07",
+    "s2-biology-3-08",
+    "s3-biology-2-01",
+    "s3-biology-2-02"
+   ],
+   "why": "animals and mammals are taught // human reproduction, now in SS 3"
+  },
+  {
+   "theme": "Organization of Life",
+   "topic": "Reproductive System: Plants",
+   "subtopics": [
+    "flower",
+    "pollination",
+    "fertilisation",
+    "fruits"
+   ],
+   "status": "partly",
+   "ours": [
+    "s2-biology-3-09",
+    "s2-biology-3-10",
+    "s3-biology-2-03",
+    "s3-biology-2-04"
+   ],
+   "why": "flower and pollination are taught // fertilisation, fruits and seeds, now in SS 3"
+  },
+  {
+   "theme": "Organization of Life",
+   "topic": "Respiratory System: Animals",
+   "subtopics": [
+    "organs",
+    "breathing",
+    "gas exchange"
+   ],
+   "status": "here",
+   "ours": [
+    "s2-biology-2-01",
+    "s2-biology-2-02"
+   ],
+   "why": "taught fully"
+  },
+  {
+   "theme": "Organization of Life",
+   "topic": "Respiratory System: Plants",
+   "subtopics": [
+    "stomata",
+    "lenticels",
+    "gas exchange"
+   ],
+   "status": "here",
+   "ours": [
+    "s2-biology-2-03"
+   ],
+   "why": "taught fully"
+  },
+  {
+   "theme": "Organization of Life",
+   "topic": "Transport System",
+   "subtopics": [
+    "need",
+    "materials",
+    "plants"
+   ],
+   "status": "here",
+   "ours": [
+    "s2-biology-1-07",
+    "s2-biology-1-10"
+   ],
+   "why": "taught fully"
+  },
+  {
+   "theme": "Organization of Life",
+   "topic": "Excretory System",
+   "subtopics": [
+    "organs",
+    "urine",
+    "diseases"
+   ],
+   "status": "here",
+   "ours": [
+    "s2-biology-2-04",
+    "s2-biology-2-05",
+    "s2-biology-2-06"
+   ],
+   "why": "taught fully"
+  },
+  {
+   "theme": "Organization of Life",
+   "topic": "Supporting Systems: Animals",
+   "subtopics": [
+    "skeleton",
+    "joints",
+    "muscles"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s1-biology-2-04",
+    "s1-biology-2-05"
+   ],
+   "why": "taught in our SS 1"
+  },
+  {
+   "theme": "Organization of Life",
+   "topic": "Supporting Systems: Plants",
+   "subtopics": [
+    "supporting tissues",
+    "functions"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s1-biology-2-06"
+   ],
+   "why": "taught in our SS 1"
+  },
+  {
+   "theme": "Society and Environmental Biology",
+   "topic": "Conservation of Natural Resources",
+   "subtopics": [
+    "resources",
+    "methods",
+    "agencies"
+   ],
+   "status": "here",
+   "ours": [
+    "s2-biology-3-03",
+    "s2-biology-3-04"
+   ],
+   "why": "taught fully"
+  },
+  {
+   "theme": "Society and Environmental Biology",
+   "topic": "Population Growth",
+   "subtopics": [
+    "size",
+    "density",
+    "growth",
+    "limits"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s3-biology-1-09"
+   ],
+   "why": "taught in our SS 3"
+  },
+  {
+   "theme": "Society and Environmental Biology",
+   "topic": "Problem Solving in Biology",
+   "subtopics": [
+    "tracing disease",
+    "modern farming",
+    "conservation"
+   ],
+   "status": "partly",
+   "ours": [
+    "s2-biology-3-03",
+    "s3-health-education-1-08"
+   ],
+   "why": "conservation is taught here, tracing an outbreak in Health Education // cases solved with biology"
+  },
+  {
+   "theme": "Society and Environmental Biology",
+   "topic": "Science Competitions and Extracurricular Activities",
+   "subtopics": [
+    "fairs",
+    "clubs",
+    "quizzes"
+   ],
+   "status": "missing",
+   "ours": [],
+   "why": "nothing found in any class"
+  },
+  {
+   "theme": "Society and Environmental Biology",
+   "topic": "Science in Media and Misinformation",
+   "subtopics": [
+    "sources",
+    "checking claims"
+   ],
+   "status": "partly",
+   "ours": [
+    "s2-citizenship-and-heritage-studies-3-05",
+    "s1-civic-education-2-02"
+   ],
+   "why": "checking messages is taught in Citizenship // false claims about health and science"
+  },
+  {
+   "theme": "Society and Environmental Biology",
+   "topic": "Ethical Issues in Biological Research",
+   "subtopics": [
+    "cloning",
+    "changed genes",
+    "stem cells",
+    "genetic screening"
+   ],
+   "status": "partly",
+   "ours": [
+    "j3-basic-science-3-09",
+    "j3-basic-science-3-10"
+   ],
+   "why": "junior science touches cloning and changed crops // stem cells, screening and arguments at senior level"
+  },
+  {
+   "theme": "Health and Diseases",
+   "topic": "Environmental and Public Health Initiative",
+   "subtopics": [
+    "programmes",
+    "immunisation",
+    "sanitation"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s2-health-education-2-01",
+    "s2-health-education-2-03"
+   ],
+   "why": "taught in Health Education"
+  },
+  {
+   "theme": "Health and Diseases",
+   "topic": "Control of Pests and Diseases of Plants",
+   "subtopics": [
+    "kinds",
+    "damage",
+    "control"
+   ],
+   "status": "here",
+   "ours": [
+    "s2-biology-3-05",
+    "s2-biology-3-06"
+   ],
+   "why": "taught fully"
+  }
+ ],
+ "extra": [
+  {
+   "id": "s2-biology-1-01",
+   "topic": "Classification of Plants: Plants without vascular tissue: algae and bryophytes",
+   "new_class": "SS 1 (Classification and organisation of life)"
+  },
+  {
+   "id": "s2-biology-1-02",
+   "topic": "Classification of Plants: Vascular plants: ferns, cone plants and flowering plants",
+   "new_class": "SS 1 (Classification and organisation of life)"
+  },
+  {
+   "id": "s2-biology-2-07",
+   "topic": "Nutrient Cycling in Nature: The carbon cycle and the water cycle",
+   "new_class": "none"
+  },
+  {
+   "id": "s2-biology-2-08",
+   "topic": "Nutrient Cycling in Nature: The nitrogen cycle and decomposition",
+   "new_class": "none"
+  },
+  {
+   "id": "s2-biology-2-09",
+   "topic": "Ecological Management: Association: how organisms live together",
+   "new_class": "none (partly SS 1 ecology)"
+  },
+  {
+   "id": "s2-biology-2-10",
+   "topic": "Ecological Management: Tolerance: minimum, optimum and maximum",
+   "new_class": "none (partly SS 1 ecology)"
+  },
+  {
+   "id": "s2-biology-3-01",
+   "topic": "Ecological Management: Adaptation: how structure, body processes and behaviour suit the surroundings",
+   "new_class": "none"
+  },
+  {
+   "id": "s2-biology-3-02",
+   "topic": "Ecological Management: Pollution: how it spreads, how it is measured and how it is controlled",
+   "new_class": "SS 1 (Pollution)"
+  }
+ ],
+ "fit": "rebuild the year",
+ "proposal": [
+  {
+   "action": "adapt",
+   "topic": "Basic Laboratory Techniques (what is lacking: dissection and preserving of specimens)",
+   "from": [
+    "s3-biology-3-01",
+    "s3-biology-3-03"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Microscopy and Staining Techniques (what is lacking: the microscope itself and kinds of stain)",
+   "from": [
+    "s1-biology-1-07"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "write",
+   "topic": "Biological Data Analysis and Simulation Tools",
+   "from": [
+    "s1-data-processing-3-03",
+    "s1-data-processing-3-04"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Introduction to Scientific Research (what is lacking: a small research project with a report)",
+   "from": [
+    "s3-biology-3-03",
+    "s1-physics-1-01"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Animal Nutrition: Balanced Diet",
+   "from": [
+    "s1-biology-2-07"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Heterotrophic Nutrition",
+   "from": [
+    "s1-biology-2-08"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Nutrition: Plants",
+   "from": [
+    "s1-biology-1-10"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Cellular Respiration",
+   "from": [
+    "s1-biology-2-01"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Nervous Systems",
+   "from": [
+    "s3-biology-1-05",
+    "s3-biology-1-06"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "adapt",
+   "topic": "Endocrine System: Animals",
+   "from": [
+    "s3-biology-1-03"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Plant Hormones",
+   "from": [
+    "s3-biology-1-04"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Homeostasis Organs",
+   "from": [
+    "s2-biology-1-06",
+    "s2-biology-2-05",
+    "s2-biology-2-06"
+   ],
+   "lessons": 3
+  },
+  {
+   "action": "adapt",
+   "topic": "Physical Hazards",
+   "from": [
+    "s2-health-education-2-06",
+    "s2-health-education-2-04"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Communicable Diseases",
+   "from": [
+    "s2-health-education-3-02",
+    "s2-health-education-3-03"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Digestive System",
+   "from": [
+    "s2-biology-1-03",
+    "s2-biology-1-04",
+    "s2-biology-1-05"
+   ],
+   "lessons": 3
+  },
+  {
+   "action": "keep",
+   "topic": "Circulatory System",
+   "from": [
+    "s2-biology-1-07",
+    "s2-biology-1-08",
+    "s2-biology-1-09"
+   ],
+   "lessons": 3
+  },
+  {
+   "action": "keep",
+   "topic": "Reproductive System: Animals",
+   "from": [
+    "s2-biology-3-07",
+    "s2-biology-3-08"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "adapt",
+   "topic": "Reproductive System: Animals (what is lacking: human reproduction, now in SS 3)",
+   "from": [
+    "s3-biology-2-01",
+    "s3-biology-2-02"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Reproductive System: Plants",
+   "from": [
+    "s2-biology-3-09",
+    "s2-biology-3-10"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "adapt",
+   "topic": "Reproductive System: Plants (what is lacking: fertilisation, fruits and seeds, now in SS 3)",
+   "from": [
+    "s3-biology-2-03",
+    "s3-biology-2-04"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Respiratory System: Animals",
+   "from": [
+    "s2-biology-2-01",
+    "s2-biology-2-02"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Respiratory System: Plants",
+   "from": [
+    "s2-biology-2-03"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Transport System",
+   "from": [
+    "s2-biology-1-07",
+    "s2-biology-1-10"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Excretory System",
+   "from": [
+    "s2-biology-2-04",
+    "s2-biology-2-05",
+    "s2-biology-2-06"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Supporting Systems: Animals",
+   "from": [
+    "s1-biology-2-04",
+    "s1-biology-2-05"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "adapt",
+   "topic": "Supporting Systems: Plants",
+   "from": [
+    "s1-biology-2-06"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Conservation of Natural Resources",
+   "from": [
+    "s2-biology-3-03",
+    "s2-biology-3-04"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "adapt",
+   "topic": "Population Growth",
+   "from": [
+    "s3-biology-1-09"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Problem Solving in Biology",
+   "from": [
+    "s2-biology-3-03"
+   ],
+   "lessons": 0
+  },
+  {
+   "action": "adapt",
+   "topic": "Problem Solving in Biology (what is lacking: cases solved with biology)",
+   "from": [
+    "s3-health-education-1-08"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "write",
+   "topic": "Science Competitions and Extracurricular Activities",
+   "from": [],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Science in Media and Misinformation (what is lacking: false claims about health and science)",
+   "from": [
+    "s2-citizenship-and-heritage-studies-3-05"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Ethical Issues in Biological Research (what is lacking: stem cells, screening and arguments at senior level)",
+   "from": [
+    "j3-basic-science-3-09",
+    "j3-basic-science-3-10"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Environmental and Public Health Initiative",
+   "from": [
+    "s2-health-education-2-01",
+    "s2-health-education-2-03"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Control of Pests and Diseases of Plants",
+   "from": [
+    "s2-biology-3-05",
+    "s2-biology-3-06"
+   ],
+   "lessons": 2
+  }
+ ],
+ "checked": true
+}

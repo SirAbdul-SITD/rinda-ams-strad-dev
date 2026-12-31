@@ -1,0 +1,375 @@
+{
+ "set": "p4-basic-science",
+ "source": "https://lmis.nerdcportals.com.ng/viewer/pry_4/6",
+ "official": [
+  {
+   "theme": "Our Environment",
+   "topic": "Changes in nature",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "p4-basic-science-1-01",
+    "p4-basic-science-1-02"
+   ],
+   "why": "Taught."
+  },
+  {
+   "theme": "Our Environment",
+   "topic": "Developmental changes in plants",
+   "subtopics": [
+    "leaf fall",
+    "flowers",
+    "fruits"
+   ],
+   "status": "partly",
+   "ours": [
+    "p4-basic-science-1-05",
+    "p4-basic-science-1-06",
+    "p4-basic-science-1-04",
+    "p3-basic-science-3-03",
+    "p5-basic-science-2-07"
+   ],
+   "why": "One step here tells of leaf fall, buds, flowers, fruits and ripening; Primary 3 and 5 have more, but there is no full lesson at this level."
+  },
+  {
+   "theme": "Our Environment",
+   "topic": "Growth and changes in animals",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "p4-basic-science-1-07",
+    "p4-basic-science-1-08",
+    "p4-basic-science-1-09"
+   ],
+   "why": "Taught."
+  },
+  {
+   "theme": "Our Environment",
+   "topic": "Water",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "p4-basic-science-3-01",
+    "p4-basic-science-3-02",
+    "p4-basic-science-3-03",
+    "p4-basic-science-3-04",
+    "p4-basic-science-3-05",
+    "p4-basic-science-3-06"
+   ],
+   "why": "Taught in six lessons."
+  },
+  {
+   "theme": "Living and Non-Living Matter",
+   "topic": "The mouth",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "p4-basic-science-2-07"
+   ],
+   "why": "Taught."
+  },
+  {
+   "theme": "Living and Non-Living Matter",
+   "topic": "The teeth",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "p4-basic-science-2-08",
+    "p4-basic-science-2-09"
+   ],
+   "why": "Taught."
+  },
+  {
+   "theme": "Living and Non-Living Matter",
+   "topic": "Rocks",
+   "subtopics": [],
+   "status": "elsewhere",
+   "ours": [
+    "p5-basic-science-3-01",
+    "p5-basic-science-3-02",
+    "p5-basic-science-3-03"
+   ],
+   "why": "Our lessons stand in Primary 5."
+  },
+  {
+   "theme": "Energy",
+   "topic": "Light energy",
+   "subtopics": [
+    "sources",
+    "uses",
+    "reflection"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "p5-basic-science-3-09",
+    "p3-basic-technology-2-05"
+   ],
+   "why": "Taught in Primary 5 and Primary 3; our Primary 4 technology note only names it."
+  },
+  {
+   "theme": "Energy",
+   "topic": "Basic electricity",
+   "subtopics": [
+    "kinds",
+    "static electricity"
+   ],
+   "status": "partly",
+   "ours": [
+    "p4-basic-technology-3-08",
+    "p5-basic-technology-3-06"
+   ],
+   "why": "Electricity as energy is there; resting and flowing electricity come in Primary 5."
+  },
+  {
+   "theme": "Science, Technology and Development",
+   "topic": "Shape construction",
+   "subtopics": [
+    "paper",
+    "wood",
+    "metal"
+   ],
+   "status": "here",
+   "ours": [
+    "p4-basic-technology-1-09",
+    "p4-basic-technology-1-10",
+    "p4-basic-technology-2-01",
+    "p4-basic-technology-2-02",
+    "p4-basic-technology-2-03",
+    "p4-basic-technology-2-04",
+    "p4-basic-technology-2-05",
+    "p4-basic-technology-2-06",
+    "p4-basic-technology-2-07"
+   ],
+   "why": "Taught in nine lessons."
+  },
+  {
+   "theme": "Science, Technology and Development",
+   "topic": "Simple machines",
+   "subtopics": [
+    "the lever"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "p5-basic-science-3-10",
+    "p6-basic-science-3-05"
+   ],
+   "why": "Taught in Primary 5 and 6."
+  },
+  {
+   "theme": "Science, Technology and Development",
+   "topic": "Vehicles",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "p4-basic-technology-2-08",
+    "p4-basic-technology-2-09",
+    "p4-basic-technology-2-10",
+    "p4-basic-technology-3-01",
+    "p4-basic-technology-3-02",
+    "p4-basic-technology-3-03",
+    "p4-basic-technology-3-04"
+   ],
+   "why": "Taught in seven lessons."
+  }
+ ],
+ "extra": [
+  {
+   "id": "p4-basic-science-1-03",
+   "topic": "Day, night and shadows",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p4-basic-science-1-10",
+   "topic": "What weather is and how we show it with signs",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p4-basic-science-2-01",
+   "topic": "Measuring heat and finding the direction of the wind",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p4-basic-science-2-02",
+   "topic": "The rain gauge and the weather chart",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p4-basic-science-2-03",
+   "topic": "Weather, our work and our safety",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p4-basic-science-2-04",
+   "topic": "Safety at home: fire, hot things, sharp things and electricity",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p4-basic-science-2-05",
+   "topic": "Poisons and medicines",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p4-basic-science-2-06",
+   "topic": "Safety at school and at play; care of small injuries",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p4-basic-science-2-10",
+   "topic": "Three food groups for a strong and healthy body",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p4-basic-science-3-07",
+   "topic": "Litres and millilitres; reading a measuring cylinder",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p4-basic-science-3-08",
+   "topic": "Two investigations: the leaking tap and the volume of a stone",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p4-basic-science-3-09",
+   "topic": "Wood, metal, plastic, glass, clay and cloth",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p4-basic-science-3-10",
+   "topic": "What magnets attract and how two magnets act on each other",
+   "new_class": "Primary 5 (Magnetism)"
+  }
+ ],
+ "fit": "add lessons",
+ "proposal": [
+  {
+   "action": "keep",
+   "topic": "Changes in nature",
+   "from": [
+    "p4-basic-science-1-01",
+    "p4-basic-science-1-02"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "adapt",
+   "topic": "Developmental changes in plants",
+   "from": [
+    "p4-basic-science-1-05",
+    "p4-basic-science-1-06",
+    "p4-basic-science-1-04",
+    "p3-basic-science-3-03",
+    "p5-basic-science-2-07"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Growth and changes in animals",
+   "from": [
+    "p4-basic-science-1-07",
+    "p4-basic-science-1-08",
+    "p4-basic-science-1-09"
+   ],
+   "lessons": 3
+  },
+  {
+   "action": "keep",
+   "topic": "Water",
+   "from": [
+    "p4-basic-science-3-01",
+    "p4-basic-science-3-02",
+    "p4-basic-science-3-03",
+    "p4-basic-science-3-04",
+    "p4-basic-science-3-05",
+    "p4-basic-science-3-06"
+   ],
+   "lessons": 4
+  },
+  {
+   "action": "keep",
+   "topic": "The mouth",
+   "from": [
+    "p4-basic-science-2-07"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "The teeth",
+   "from": [
+    "p4-basic-science-2-08",
+    "p4-basic-science-2-09"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "adapt",
+   "topic": "Rocks",
+   "from": [
+    "p5-basic-science-3-01",
+    "p5-basic-science-3-02",
+    "p5-basic-science-3-03"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "adapt",
+   "topic": "Light energy",
+   "from": [
+    "p5-basic-science-3-09",
+    "p3-basic-technology-2-05"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "adapt",
+   "topic": "Basic electricity",
+   "from": [
+    "p4-basic-technology-3-08",
+    "p5-basic-technology-3-06"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Shape construction",
+   "from": [
+    "p4-basic-technology-1-09",
+    "p4-basic-technology-1-10",
+    "p4-basic-technology-2-01",
+    "p4-basic-technology-2-02",
+    "p4-basic-technology-2-03",
+    "p4-basic-technology-2-04",
+    "p4-basic-technology-2-05",
+    "p4-basic-technology-2-06",
+    "p4-basic-technology-2-07"
+   ],
+   "lessons": 5
+  },
+  {
+   "action": "adapt",
+   "topic": "Simple machines",
+   "from": [
+    "p5-basic-science-3-10",
+    "p6-basic-science-3-05"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Vehicles",
+   "from": [
+    "p4-basic-technology-2-08",
+    "p4-basic-technology-2-09",
+    "p4-basic-technology-2-10",
+    "p4-basic-technology-3-01",
+    "p4-basic-technology-3-02",
+    "p4-basic-technology-3-03",
+    "p4-basic-technology-3-04"
+   ],
+   "lessons": 4
+  }
+ ],
+ "note": "The new subject Basic Science and Technology is one list. It was compared with our two sets of the class together, so both files hold the same topics; the proposal is one joint year. Table pages from page 17 have no readable text, so most sub-topics are not known.",
+ "checked": true
+}

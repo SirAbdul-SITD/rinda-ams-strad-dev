@@ -1,0 +1,218 @@
+{
+ "set": "j1-history",
+ "source": "https://lmis.nerdcportals.com.ng/viewer/jss_1/9",
+ "official": [
+  {
+   "theme": "History",
+   "topic": "Meaning of History",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "j1-history-1-01"
+   ],
+   "why": "Taught, also how history differs from a tale."
+  },
+  {
+   "theme": "History",
+   "topic": "Sources of History",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "j1-history-1-04",
+    "j1-history-1-05",
+    "j1-history-1-06",
+    "j1-history-1-07",
+    "j1-history-1-08"
+   ],
+   "why": "Five lessons."
+  },
+  {
+   "theme": "History",
+   "topic": "Importance of History",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "j1-history-1-02"
+   ],
+   "why": "Taught fully."
+  },
+  {
+   "theme": "Early Centres",
+   "topic": "Nok",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "j1-history-2-03",
+    "j1-history-2-04"
+   ],
+   "why": "Two lessons."
+  },
+  {
+   "theme": "Early Centres",
+   "topic": "Ile-Ife",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "j1-history-2-05",
+    "j1-history-2-06"
+   ],
+   "why": "Two lessons."
+  },
+  {
+   "theme": "Early Centres",
+   "topic": "Benin",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "j1-history-2-07",
+    "j1-history-2-08"
+   ],
+   "why": "Two lessons."
+  },
+  {
+   "theme": "Early Centres",
+   "topic": "Igbo-Ukwu",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "j1-history-2-09"
+   ],
+   "why": "Taught fully."
+  },
+  {
+   "theme": "States",
+   "topic": "Major Centralised States",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "j1-history-3-01",
+    "j1-history-3-02",
+    "j1-history-3-03",
+    "j1-history-3-04",
+    "j1-history-3-05",
+    "j1-history-3-06",
+    "j1-history-3-07",
+    "j1-history-3-08",
+    "j1-history-3-09",
+    "j1-history-3-10"
+   ],
+   "why": "Ten lessons."
+  }
+ ],
+ "extra": [
+  {
+   "id": "j1-history-1-03",
+   "topic": "Concept of History: Measuring time: decade, century, BC and AD",
+   "new_class": "none"
+  },
+  {
+   "id": "j1-history-1-09",
+   "topic": "Sources of History: Doing history: family tree and local history project",
+   "new_class": "none"
+  },
+  {
+   "id": "j1-history-1-10",
+   "topic": "Heritage: Historical sites, museums and monuments",
+   "new_class": "none"
+  },
+  {
+   "id": "j1-history-2-01",
+   "topic": "Early Civilisations: The first people: life in the Stone Age in Nigeria",
+   "new_class": "none"
+  },
+  {
+   "id": "j1-history-2-02",
+   "topic": "Early Civilisations: Meaning of civilisation and centres of early civilisation in Nigeria",
+   "new_class": "none"
+  },
+  {
+   "id": "j1-history-2-10",
+   "topic": "Early Civilisations: Comparing Nok, Igbo-Ukwu, Ife and Benin; what they left us",
+   "new_class": "none"
+  }
+ ],
+ "fit": "good",
+ "proposal": [
+  {
+   "action": "keep",
+   "topic": "Meaning of History",
+   "from": [
+    "j1-history-1-01"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Sources of History",
+   "from": [
+    "j1-history-1-04",
+    "j1-history-1-05",
+    "j1-history-1-06",
+    "j1-history-1-07",
+    "j1-history-1-08"
+   ],
+   "lessons": 5
+  },
+  {
+   "action": "keep",
+   "topic": "Importance of History",
+   "from": [
+    "j1-history-1-02"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Nok",
+   "from": [
+    "j1-history-2-03",
+    "j1-history-2-04"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Ile-Ife",
+   "from": [
+    "j1-history-2-05",
+    "j1-history-2-06"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Benin",
+   "from": [
+    "j1-history-2-07",
+    "j1-history-2-08"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Igbo-Ukwu",
+   "from": [
+    "j1-history-2-09"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Major Centralised States",
+   "from": [
+    "j1-history-3-01",
+    "j1-history-3-02",
+    "j1-history-3-03",
+    "j1-history-3-04",
+    "j1-history-3-05",
+    "j1-history-3-06",
+    "j1-history-3-07",
+    "j1-history-3-08",
+    "j1-history-3-09",
+    "j1-history-3-10"
+   ],
+   "lessons": 10
+  }
+ ],
+ "checked": true
+}

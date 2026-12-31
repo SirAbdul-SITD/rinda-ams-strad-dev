@@ -1,0 +1,288 @@
+{
+ "set": "p4-arabic",
+ "source": "https://lmis.nerdcportals.com.ng/viewer/pry_4/13",
+ "official": [
+  {
+   "theme": "Expression (التعبير)",
+   "topic": "Culture in dress, food and feasts",
+   "subtopics": [],
+   "status": "partly",
+   "ours": [
+    "p3-arabic-1-02",
+    "p1-arabic-3-04",
+    "j2-arabic-3-02"
+   ],
+   "why": "Greetings of a feast, food words and clothes are in other classes; no lesson joins them."
+  },
+  {
+   "theme": "Conversation (المحادثة)",
+   "topic": "Conversation on family and environment",
+   "subtopics": [],
+   "status": "elsewhere",
+   "ours": [
+    "p6-arabic-1-07",
+    "j1-arabic-2-05"
+   ],
+   "why": "Family is taught in Primary 6 and JSS 1."
+  },
+  {
+   "theme": "Conversation (المحادثة)",
+   "topic": "Conversation on events, with debate and quiz",
+   "subtopics": [],
+   "status": "missing",
+   "ours": [],
+   "why": "No note."
+  },
+  {
+   "theme": "Names of modern devices",
+   "topic": "Names of modern devices",
+   "subtopics": [],
+   "status": "partly",
+   "ours": [
+    "p4-arabic-2-01"
+   ],
+   "why": "Telephone, radio, television, computer and safe use are taught here; internet, mobile phone, recharge card and the work of each device are missing."
+  },
+  {
+   "theme": "Using the computer",
+   "topic": "Using the computer",
+   "subtopics": [],
+   "status": "missing",
+   "ours": [],
+   "why": "No Arabic note on the computer."
+  },
+  {
+   "theme": "Reading (القراءة)",
+   "topic": "Story: the envious man and the miser",
+   "subtopics": [],
+   "status": "missing",
+   "ours": [],
+   "why": "This story is in no note."
+  },
+  {
+   "theme": "Reading (القراءة)",
+   "topic": "Story: the king's shoe",
+   "subtopics": [],
+   "status": "missing",
+   "ours": [],
+   "why": "This story is in no note."
+  },
+  {
+   "theme": "Reading (القراءة)",
+   "topic": "Story: the fool and the boy",
+   "subtopics": [],
+   "status": "missing",
+   "ours": [],
+   "why": "This story is in no note."
+  }
+ ],
+ "extra": [
+  {
+   "id": "p4-arabic-1-01",
+   "topic": "I listen and repeat: sentences that grow",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p4-arabic-1-02",
+   "topic": "A dialogue: Who are you and where are you from?",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p4-arabic-1-03",
+   "topic": "Four sounds with the tip of the tongue",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p4-arabic-1-04",
+   "topic": "Modern means of transport on land",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p4-arabic-1-05",
+   "topic": "Means of transport on water and in the air",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p4-arabic-1-06",
+   "topic": "\"The\" with vehicles: when we hear the l and when we do not",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p4-arabic-1-07",
+   "topic": "How do you go to school?",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p4-arabic-1-08",
+   "topic": "Writing the Arabic figures 21 to 50",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p4-arabic-1-09",
+   "topic": "The tens from ten to fifty in words",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p4-arabic-1-10",
+   "topic": "Reading a text: my father's car",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p4-arabic-2-02",
+   "topic": "A dialogue on the telephone",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p4-arabic-2-03",
+   "topic": "He and she: people on the way",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p4-arabic-2-04",
+   "topic": "The traffic light and how to cross the road",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p4-arabic-2-05",
+   "topic": "A dialogue at the fruit stall",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p4-arabic-2-06",
+   "topic": "Writing the Arabic figures 51 to 100",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p4-arabic-2-07",
+   "topic": "The tens from sixty to one hundred in words",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p4-arabic-2-08",
+   "topic": "Reading sentences: fast and slow, new and old",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p4-arabic-2-09",
+   "topic": "A story to listen to and tell again: the new bicycle",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p4-arabic-2-10",
+   "topic": "Reading a text: a journey to the village",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p4-arabic-3-01",
+   "topic": "My day: morning, noon, evening and night",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p4-arabic-3-02",
+   "topic": "Numbers around us: buses, doors and telephones",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p4-arabic-3-03",
+   "topic": "In front of, behind and between",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p4-arabic-3-04",
+   "topic": "A dialogue at the bus station",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p4-arabic-3-05",
+   "topic": "I have a bicycle: saying what I have",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p4-arabic-3-06",
+   "topic": "Number words from 21 to 29",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p4-arabic-3-07",
+   "topic": "I read aloud with a clear voice",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p4-arabic-3-08",
+   "topic": "Number patterns with Arabic figures",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p4-arabic-3-09",
+   "topic": "A little rhyme of our own about vehicles",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p4-arabic-3-10",
+   "topic": "Our journey: a class play to look back on the year",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  }
+ ],
+ "fit": "rebuild the year",
+ "proposal": [
+  {
+   "action": "adapt",
+   "topic": "Culture in dress, food and feasts",
+   "from": [
+    "p3-arabic-1-02",
+    "p1-arabic-3-04",
+    "j2-arabic-3-02"
+   ],
+   "lessons": 4
+  },
+  {
+   "action": "adapt",
+   "topic": "Conversation on family and environment",
+   "from": [
+    "p6-arabic-1-07",
+    "j1-arabic-2-05"
+   ],
+   "lessons": 4
+  },
+  {
+   "action": "write",
+   "topic": "Conversation on events, with debate and quiz",
+   "from": [],
+   "lessons": 4
+  },
+  {
+   "action": "adapt",
+   "topic": "Names of modern devices",
+   "from": [
+    "p4-arabic-2-01"
+   ],
+   "lessons": 3
+  },
+  {
+   "action": "write",
+   "topic": "Using the computer",
+   "from": [],
+   "lessons": 3
+  },
+  {
+   "action": "write",
+   "topic": "Story: the envious man and the miser",
+   "from": [],
+   "lessons": 3
+  },
+  {
+   "action": "write",
+   "topic": "Story: the king's shoe",
+   "from": [],
+   "lessons": 3
+  },
+  {
+   "action": "write",
+   "topic": "Story: the fool and the boy",
+   "from": [],
+   "lessons": 3
+  }
+ ],
+ "note": "A teacher of Arabic should read the verdicts.",
+ "checked": true
+}

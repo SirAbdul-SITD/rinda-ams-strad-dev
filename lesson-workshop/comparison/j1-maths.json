@@ -1,0 +1,481 @@
+{
+ "set": "j1-maths",
+ "source": "https://lmis.nerdcportals.com.ng/viewer/jss_1/2",
+ "official": [
+  {
+   "theme": "Number and Numeration",
+   "topic": "Whole Numbers",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "j1-maths-1-01",
+    "j1-maths-1-02"
+   ],
+   "why": "Taught in two lessons."
+  },
+  {
+   "theme": "Number and Numeration",
+   "topic": "Lowest Common Multiple",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "j1-maths-1-03",
+    "j1-maths-1-04"
+   ],
+   "why": "Taught fully."
+  },
+  {
+   "theme": "Number and Numeration",
+   "topic": "Highest Common Factor",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "j1-maths-1-05"
+   ],
+   "why": "Taught fully."
+  },
+  {
+   "theme": "Number and Numeration",
+   "topic": "Counting in Twos",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "j1-maths-1-06"
+   ],
+   "why": "Taught fully."
+  },
+  {
+   "theme": "Number and Numeration",
+   "topic": "Conversion of base ten numerals to binary",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "j1-maths-1-07"
+   ],
+   "why": "Both directions are taught. The new list also names logic gates and programming as uses; one paragraph can be added."
+  },
+  {
+   "theme": "Number and Numeration",
+   "topic": "Fractions",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "j1-maths-1-08",
+    "j1-maths-1-09"
+   ],
+   "why": "Taught in two lessons."
+  },
+  {
+   "theme": "Basic Operations",
+   "topic": "Addition and Subtraction",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "j1-maths-2-03",
+    "j1-maths-2-04"
+   ],
+   "why": "Whole numbers and integers."
+  },
+  {
+   "theme": "Basic Operations",
+   "topic": "Addition and Subtraction of Fractions",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "j1-maths-1-10"
+   ],
+   "why": "Taught fully."
+  },
+  {
+   "theme": "Basic Operations",
+   "topic": "Multiplication and Division of Fractions",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "j1-maths-2-01",
+    "j1-maths-2-02"
+   ],
+   "why": "Two lessons."
+  },
+  {
+   "theme": "Basic Operations",
+   "topic": "Estimation",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "j1-maths-2-06"
+   ],
+   "why": "Quantities, costs and results."
+  },
+  {
+   "theme": "Basic Operations",
+   "topic": "Approximation",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "j1-maths-2-05"
+   ],
+   "why": "Places, decimal places and significant figures."
+  },
+  {
+   "theme": "Basic Operations",
+   "topic": "Addition of numbers in base two",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "j1-maths-2-07"
+   ],
+   "why": "Taught fully."
+  },
+  {
+   "theme": "Basic Operations",
+   "topic": "Subtraction of numbers in base two",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "j1-maths-2-07"
+   ],
+   "why": "Taught in the same lesson as addition."
+  },
+  {
+   "theme": "Basic Operations",
+   "topic": "Multiplication of numbers in base two",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "j1-maths-2-08"
+   ],
+   "why": "Taught fully."
+  },
+  {
+   "theme": "Algebraic Processes",
+   "topic": "Use of Symbols",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "j1-maths-2-09"
+   ],
+   "why": "Open sentences and letters for numbers."
+  },
+  {
+   "theme": "Algebraic Processes",
+   "topic": "Use of Symbols (continued)",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "j1-maths-2-09"
+   ],
+   "why": "Word problems in the same lesson."
+  },
+  {
+   "theme": "Algebraic Processes",
+   "topic": "Simplification of algebraic expressions",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "j1-maths-2-10",
+    "j1-maths-3-01"
+   ],
+   "why": "Two lessons."
+  },
+  {
+   "theme": "Algebraic Processes",
+   "topic": "Simple Equations",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "j1-maths-3-02"
+   ],
+   "why": "Taught fully."
+  },
+  {
+   "theme": "Mensuration and Geometry",
+   "topic": "Plane Shapes",
+   "subtopics": [],
+   "status": "partly",
+   "ours": [
+    "j1-maths-3-03",
+    "j1-maths-3-04",
+    "j1-maths-3-05",
+    "j2-maths-3-08"
+   ],
+   "why": "Properties, perimeter and area are taught; the area of a circle, asked here, stands only in our JSS 2."
+  },
+  {
+   "theme": "Mensuration and Geometry",
+   "topic": "Three-dimensional Figures",
+   "subtopics": [
+    "cubes",
+    "cuboids",
+    "cylinders",
+    "cones",
+    "spheres",
+    "volume"
+   ],
+   "status": "here",
+   "ours": [
+    "j1-maths-3-06"
+   ],
+   "why": "Solids and the volume of cube and cuboid."
+  },
+  {
+   "theme": "Mensuration and Geometry",
+   "topic": "Construction",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "j1-maths-3-08"
+   ],
+   "why": "Taught fully."
+  },
+  {
+   "theme": "Mensuration and Geometry",
+   "topic": "Angles",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "j1-maths-3-07"
+   ],
+   "why": "Taught fully."
+  },
+  {
+   "theme": "Everyday Statistics",
+   "topic": "Need for Statistics",
+   "subtopics": [],
+   "status": "partly",
+   "ours": [
+    "j1-maths-3-09",
+    "j2-maths-3-10",
+    "p5-maths-3-10"
+   ],
+   "why": "Why and how we collect data is taught; chance, the experiment with dice and prediction, asked here, stand only in Primary 5 and JSS 2."
+  },
+  {
+   "theme": "Everyday Statistics",
+   "topic": "Data representation",
+   "subtopics": [],
+   "status": "partly",
+   "ours": [
+    "j1-maths-3-10",
+    "p6-maths-3-10",
+    "j3-maths-3-06"
+   ],
+   "why": "Charts are taught; the new content is the median of a set of data, which stands only in Primary 6 and JSS 3."
+  }
+ ],
+ "extra": [],
+ "fit": "add lessons",
+ "proposal": [
+  {
+   "action": "keep",
+   "topic": "Whole Numbers",
+   "from": [
+    "j1-maths-1-01",
+    "j1-maths-1-02"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Lowest Common Multiple",
+   "from": [
+    "j1-maths-1-03",
+    "j1-maths-1-04"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Highest Common Factor",
+   "from": [
+    "j1-maths-1-05"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Counting in Twos",
+   "from": [
+    "j1-maths-1-06"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Conversion of base ten numerals to binary",
+   "from": [
+    "j1-maths-1-07"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Fractions",
+   "from": [
+    "j1-maths-1-08",
+    "j1-maths-1-09"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Addition and Subtraction",
+   "from": [
+    "j1-maths-2-03",
+    "j1-maths-2-04"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Addition and Subtraction of Fractions",
+   "from": [
+    "j1-maths-1-10"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Multiplication and Division of Fractions",
+   "from": [
+    "j1-maths-2-01",
+    "j1-maths-2-02"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Estimation",
+   "from": [
+    "j1-maths-2-06"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Approximation",
+   "from": [
+    "j1-maths-2-05"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Addition of numbers in base two",
+   "from": [
+    "j1-maths-2-07"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Multiplication of numbers in base two",
+   "from": [
+    "j1-maths-2-08"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Use of Symbols",
+   "from": [
+    "j1-maths-2-09"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Simplification of algebraic expressions",
+   "from": [
+    "j1-maths-2-10",
+    "j1-maths-3-01"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Simple Equations",
+   "from": [
+    "j1-maths-3-02"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Plane Shapes",
+   "from": [
+    "j1-maths-3-03",
+    "j1-maths-3-04",
+    "j1-maths-3-05"
+   ],
+   "lessons": 3
+  },
+  {
+   "action": "adapt",
+   "topic": "Plane Shapes: area of a circle",
+   "from": [
+    "j2-maths-3-08"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Three-dimensional Figures",
+   "from": [
+    "j1-maths-3-06"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Construction",
+   "from": [
+    "j1-maths-3-08"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Angles",
+   "from": [
+    "j1-maths-3-07"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Need for Statistics",
+   "from": [
+    "j1-maths-3-09"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Need for Statistics: chance and prediction",
+   "from": [
+    "j2-maths-3-10",
+    "p5-maths-3-10"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Data representation",
+   "from": [
+    "j1-maths-3-10"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Data representation: the median",
+   "from": [
+    "p6-maths-3-10",
+    "j3-maths-3-06"
+   ],
+   "lessons": 1
+  }
+ ],
+ "checked": true
+}

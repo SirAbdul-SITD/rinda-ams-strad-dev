@@ -1,0 +1,469 @@
+{
+ "set": "p4-english",
+ "source": "https://lmis.nerdcportals.com.ng/viewer/pry_4/1",
+ "official": [
+  {
+   "theme": "Listening and Speaking",
+   "topic": "Conversations with modal auxiliaries",
+   "subtopics": [
+    "can",
+    "may",
+    "must",
+    "should"
+   ],
+   "status": "partly",
+   "ours": [
+    "p4-english-1-01",
+    "p4-english-3-01",
+    "j3-english-1-05"
+   ],
+   "why": "Our notes use can, may and will in talk but never teach them as a group; the full lesson is in JSS 3."
+  },
+  {
+   "theme": "Listening and Speaking",
+   "topic": "Dialogue with tag questions",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "p4-english-3-05",
+    "p4-english-3-06"
+   ],
+   "why": "Two full lessons on tags and their tune."
+  },
+  {
+   "theme": "Listening and Speaking",
+   "topic": "Oral composition",
+   "subtopics": [
+    "descriptive",
+    "narrative"
+   ],
+   "status": "here",
+   "ours": [
+    "p4-english-2-03",
+    "p4-english-3-09"
+   ],
+   "why": "Both kinds of telling are taught."
+  },
+  {
+   "theme": "Listening and Speaking",
+   "topic": "Aural discrimination",
+   "subtopics": [
+    "vowels",
+    "consonants"
+   ],
+   "status": "here",
+   "ours": [
+    "p4-english-1-07",
+    "p4-english-2-05"
+   ],
+   "why": "Taught with pairs of words."
+  },
+  {
+   "theme": "Listening and Speaking",
+   "topic": "Introduction to stress",
+   "subtopics": [
+    "word stress",
+    "sentence stress"
+   ],
+   "status": "partly",
+   "ours": [
+    "p4-english-2-09",
+    "p6-english-3-01",
+    "p5-english-1-01"
+   ],
+   "why": "Our lesson only touches word stress; Primary 5 and 6 teach it."
+  },
+  {
+   "theme": "Listening and Speaking",
+   "topic": "Intonation",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "p4-english-2-09",
+    "p4-english-3-06"
+   ],
+   "why": "Rising and falling tune are taught."
+  },
+  {
+   "theme": "Listening and Speaking",
+   "topic": "Songs and poems",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "p4-english-3-04"
+   ],
+   "why": "Taught with rhyme and beat."
+  },
+  {
+   "theme": "Grammatical Accuracy",
+   "topic": "Common idioms",
+   "subtopics": [],
+   "status": "elsewhere",
+   "ours": [
+    "p6-english-3-05"
+   ],
+   "why": "Taught in Primary 6."
+  },
+  {
+   "theme": "Grammatical Accuracy",
+   "topic": "Homophones and homographs",
+   "subtopics": [],
+   "status": "elsewhere",
+   "ours": [
+    "p6-english-2-01"
+   ],
+   "why": "Taught in Primary 6."
+  },
+  {
+   "theme": "Grammatical Accuracy",
+   "topic": "Tenses",
+   "subtopics": [
+    "past",
+    "present",
+    "future"
+   ],
+   "status": "here",
+   "ours": [
+    "p4-english-1-08",
+    "p4-english-2-02",
+    "p4-english-3-01"
+   ],
+   "why": "All three are taught."
+  },
+  {
+   "theme": "Grammatical Accuracy",
+   "topic": "Nouns and pronouns",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "p4-english-1-03",
+    "p4-english-1-06"
+   ],
+   "why": "Both are taught."
+  },
+  {
+   "theme": "Grammatical Accuracy",
+   "topic": "Adjectives and adverbs",
+   "subtopics": [
+    "kinds",
+    "order",
+    "comparison"
+   ],
+   "status": "here",
+   "ours": [
+    "p4-english-2-04",
+    "p4-english-2-08",
+    "p4-english-3-03"
+   ],
+   "why": "Taught; the order of several adjectives is thin."
+  },
+  {
+   "theme": "Grammatical Accuracy",
+   "topic": "Sense relations",
+   "subtopics": [
+    "synonyms",
+    "antonyms",
+    "homonyms",
+    "hyponyms"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "p6-english-1-06"
+   ],
+   "why": "Synonyms and antonyms are taught in Primary 6; hyponyms are in no note."
+  },
+  {
+   "theme": "Grammatical Accuracy",
+   "topic": "Vocabulary of different fields",
+   "subtopics": [
+    "family",
+    "school",
+    "sports",
+    "health",
+    "weather",
+    "social media"
+   ],
+   "status": "partly",
+   "ours": [
+    "p4-english-1-10",
+    "p4-english-2-07",
+    "p4-english-2-10"
+   ],
+   "why": "Family and school words only; sports, health, weather and social media are not there."
+  },
+  {
+   "theme": "Reading",
+   "topic": "Poems, short stories and plays",
+   "subtopics": [
+    "characters",
+    "setting",
+    "plot",
+    "figures of speech"
+   ],
+   "status": "partly",
+   "ours": [
+    "p4-english-1-04",
+    "p4-english-3-02",
+    "p4-english-3-04",
+    "p6-english-2-02",
+    "p3-english-2-10"
+   ],
+   "why": "Stories and poems are read, but no play, and setting and plot are not named."
+  },
+  {
+   "theme": "Reading",
+   "topic": "Context clues",
+   "subtopics": [],
+   "status": "partly",
+   "ours": [
+    "p4-english-1-04",
+    "p5-english-1-09"
+   ],
+   "why": "Word meaning is asked, the method is taught only in Primary 5."
+  },
+  {
+   "theme": "Reading",
+   "topic": "Main and supporting ideas",
+   "subtopics": [],
+   "status": "elsewhere",
+   "ours": [
+    "p5-english-1-04",
+    "j1-english-1-03"
+   ],
+   "why": "Taught in Primary 5 and JSS 1."
+  },
+  {
+   "theme": "Writing",
+   "topic": "Informal letters",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "p4-english-2-06"
+   ],
+   "why": "Taught with address, date, greeting and closing."
+  },
+  {
+   "theme": "Writing",
+   "topic": "Narrative and descriptive composition",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "p4-english-1-10",
+    "p4-english-2-10",
+    "p4-english-3-10"
+   ],
+   "why": "All parts are taught."
+  }
+ ],
+ "extra": [
+  {
+   "id": "p4-english-1-02",
+   "topic": "Parts of a book and how to read a page",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p4-english-1-05",
+   "topic": "Capital letters, full stop, question mark, comma and exclamation mark",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p4-english-1-09",
+   "topic": "Buying and selling: a day at the market",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p4-english-2-01",
+   "topic": "The Weaver Bird: reading for information",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p4-english-3-07",
+   "topic": "Adverbial clauses of condition and time",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  },
+  {
+   "id": "p4-english-3-08",
+   "topic": "Reading notices, labels and posters",
+   "new_class": "none found in the new lists of Primary 4 and Primary 5"
+  }
+ ],
+ "fit": "add lessons",
+ "proposal": [
+  {
+   "action": "adapt",
+   "topic": "Conversations with modal auxiliaries",
+   "from": [
+    "p4-english-1-01",
+    "p4-english-3-01",
+    "j3-english-1-05"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Dialogue with tag questions",
+   "from": [
+    "p4-english-3-05",
+    "p4-english-3-06"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Oral composition",
+   "from": [
+    "p4-english-2-03",
+    "p4-english-3-09"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Aural discrimination",
+   "from": [
+    "p4-english-1-07",
+    "p4-english-2-05"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "adapt",
+   "topic": "Introduction to stress",
+   "from": [
+    "p4-english-2-09",
+    "p6-english-3-01",
+    "p5-english-1-01"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Intonation",
+   "from": [
+    "p4-english-2-09",
+    "p4-english-3-06"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Songs and poems",
+   "from": [
+    "p4-english-3-04"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Common idioms",
+   "from": [
+    "p6-english-3-05"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Homophones and homographs",
+   "from": [
+    "p6-english-2-01"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Tenses",
+   "from": [
+    "p4-english-1-08",
+    "p4-english-2-02",
+    "p4-english-3-01"
+   ],
+   "lessons": 3
+  },
+  {
+   "action": "keep",
+   "topic": "Nouns and pronouns",
+   "from": [
+    "p4-english-1-03",
+    "p4-english-1-06"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Adjectives and adverbs",
+   "from": [
+    "p4-english-2-04",
+    "p4-english-2-08",
+    "p4-english-3-03"
+   ],
+   "lessons": 3
+  },
+  {
+   "action": "adapt",
+   "topic": "Sense relations",
+   "from": [
+    "p6-english-1-06"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "adapt",
+   "topic": "Vocabulary of different fields",
+   "from": [
+    "p4-english-1-10",
+    "p4-english-2-07",
+    "p4-english-2-10"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "adapt",
+   "topic": "Poems, short stories and plays",
+   "from": [
+    "p4-english-1-04",
+    "p4-english-3-02",
+    "p4-english-3-04",
+    "p6-english-2-02",
+    "p3-english-2-10"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "adapt",
+   "topic": "Context clues",
+   "from": [
+    "p4-english-1-04",
+    "p5-english-1-09"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Main and supporting ideas",
+   "from": [
+    "p5-english-1-04",
+    "j1-english-1-03"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Informal letters",
+   "from": [
+    "p4-english-2-06"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Narrative and descriptive composition",
+   "from": [
+    "p4-english-1-10",
+    "p4-english-2-10",
+    "p4-english-3-10"
+   ],
+   "lessons": 3
+  }
+ ],
+ "checked": true
+}

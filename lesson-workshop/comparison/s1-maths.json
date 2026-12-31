@@ -1,0 +1,363 @@
+{
+ "set": "s1-maths",
+ "source": "lmis.nerdcportals.com.ng/viewer/sss_1/2",
+ "official": [
+  {
+   "theme": "Number and Numeration",
+   "topic": "Number Base System (1)",
+   "subtopics": [
+    "any base to ten and back",
+    "fractions",
+    "base to base",
+    "four operations"
+   ],
+   "status": "here",
+   "ours": [
+    "s1-maths-1-01",
+    "s1-maths-1-02"
+   ],
+   "why": "taught fully"
+  },
+  {
+   "theme": "Number and Numeration",
+   "topic": "Laws of Indices",
+   "subtopics": [
+    "laws",
+    "simple indicial equations",
+    "use in daily life"
+   ],
+   "status": "here",
+   "ours": [
+    "s1-maths-1-04",
+    "s1-maths-1-05"
+   ],
+   "why": "taught fully"
+  },
+  {
+   "theme": "Number and Numeration",
+   "topic": "Trigonometry",
+   "subtopics": [
+    "ratios",
+    "special angles",
+    "unit circle",
+    "graphs of sine and cosine",
+    "elevation and depression"
+   ],
+   "status": "here",
+   "ours": [
+    "s1-maths-3-02",
+    "s1-maths-3-03",
+    "s1-maths-3-04",
+    "s1-maths-3-05"
+   ],
+   "why": "taught fully"
+  },
+  {
+   "theme": "Number and Numeration",
+   "topic": "Logarithms",
+   "subtopics": [
+    "from indices and standard form",
+    "definition",
+    "graph of y = 10^x",
+    "log and antilog"
+   ],
+   "status": "partly",
+   "ours": [
+    "s1-maths-1-06",
+    "s1-maths-1-07"
+   ],
+   "why": "logs and tables are taught // the graph of y = 10^x, one step to add to an existing lesson"
+  },
+  {
+   "theme": "Number and Numeration",
+   "topic": "Number Base System (2)",
+   "subtopics": [
+    "binary and hexadecimal in simple computer coding"
+   ],
+   "status": "partly",
+   "ours": [
+    "s1-maths-1-01",
+    "s1-digital-technologies-1-06",
+    "s3-computer-studies-1-10"
+   ],
+   "why": "base sixteen is converted in 1-01, but not used for coding // binary and hexadecimal codes in the computer"
+  },
+  {
+   "theme": "Number and Numeration",
+   "topic": "Modular Arithmetic",
+   "subtopics": [
+    "meaning",
+    "operations",
+    "use in daily life"
+   ],
+   "status": "here",
+   "ours": [
+    "s1-maths-1-03"
+   ],
+   "why": "taught fully"
+  },
+  {
+   "theme": "Algebraic Processes",
+   "topic": "Sets",
+   "subtopics": [
+    "notation",
+    "kinds",
+    "operations",
+    "Venn diagrams"
+   ],
+   "status": "here",
+   "ours": [
+    "s1-maths-1-08",
+    "s1-maths-1-09"
+   ],
+   "why": "taught fully"
+  },
+  {
+   "theme": "Algebraic Processes",
+   "topic": "Logic",
+   "subtopics": [
+    "simple and compound statements",
+    "connectives",
+    "truth values",
+    "biconditional"
+   ],
+   "status": "here",
+   "ours": [
+    "s1-maths-2-06",
+    "s1-maths-2-07"
+   ],
+   "why": "taught fully"
+  },
+  {
+   "theme": "Algebraic Processes",
+   "topic": "Simple Equations and Variations",
+   "subtopics": [
+    "change of subject",
+    "substitution",
+    "direct, inverse, joint, partial variation"
+   ],
+   "status": "here",
+   "ours": [
+    "s1-maths-1-10",
+    "s1-maths-2-01",
+    "s1-maths-2-02"
+   ],
+   "why": "taught fully"
+  },
+  {
+   "theme": "Algebraic Processes",
+   "topic": "Quadratic Equations",
+   "subtopics": [
+    "factorising",
+    "perfect square and formula",
+    "equation from roots",
+    "graph",
+    "use"
+   ],
+   "status": "partly",
+   "ours": [
+    "s1-maths-2-03",
+    "s1-maths-2-04",
+    "s1-maths-2-05",
+    "s2-maths-1-08"
+   ],
+   "why": "factorising, graph and roots are taught // completing the square and the formula, now in SS 2"
+  },
+  {
+   "theme": "Geometry",
+   "topic": "Mensuration",
+   "subtopics": [
+    "arcs, sectors, segments",
+    "solids",
+    "frustum",
+    "compound shapes"
+   ],
+   "status": "here",
+   "ours": [
+    "s1-maths-3-06",
+    "s1-maths-3-07",
+    "s1-maths-3-08"
+   ],
+   "why": "taught fully (frustum by the cone; one pyramid example would help)"
+  },
+  {
+   "theme": "Statistics",
+   "topic": "Data Presentation",
+   "subtopics": [
+    "collection",
+    "tables",
+    "charts",
+    "histogram"
+   ],
+   "status": "here",
+   "ours": [
+    "s1-maths-3-09",
+    "s1-maths-3-10"
+   ],
+   "why": "taught fully"
+  }
+ ],
+ "extra": [
+  {
+   "id": "s1-maths-2-08",
+   "topic": "Construction: Special angles, triangles, parallel lines and dividing a line in a given ratio",
+   "new_class": "SS 2 (Construction)"
+  },
+  {
+   "id": "s1-maths-2-09",
+   "topic": "Construction: Quadrilaterals and loci",
+   "new_class": "SS 2 (Construction)"
+  },
+  {
+   "id": "s1-maths-2-10",
+   "topic": "Proofs of Basic Theorems: Angles of a triangle and of polygons",
+   "new_class": "SS 2 (Proof of Some Basic Theorems)"
+  },
+  {
+   "id": "s1-maths-3-01",
+   "topic": "Proofs of Basic Theorems: Congruent triangles, isosceles triangles, parallelograms and the intercept theorem",
+   "new_class": "SS 2 (Proof of Some Basic Theorems)"
+  }
+ ],
+ "fit": "add lessons",
+ "proposal": [
+  {
+   "action": "keep",
+   "topic": "Number Base System (1)",
+   "from": [
+    "s1-maths-1-01",
+    "s1-maths-1-02"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Laws of Indices",
+   "from": [
+    "s1-maths-1-04",
+    "s1-maths-1-05"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Trigonometry",
+   "from": [
+    "s1-maths-3-02",
+    "s1-maths-3-03",
+    "s1-maths-3-04",
+    "s1-maths-3-05"
+   ],
+   "lessons": 4
+  },
+  {
+   "action": "keep",
+   "topic": "Logarithms",
+   "from": [
+    "s1-maths-1-06",
+    "s1-maths-1-07"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "adapt",
+   "topic": "Logarithms (what is lacking: the graph of y = 10^x, one step to add to an existing lesson)",
+   "from": [
+    "s1-maths-1-06",
+    "s1-maths-1-07"
+   ],
+   "lessons": 0
+  },
+  {
+   "action": "keep",
+   "topic": "Number Base System (2)",
+   "from": [
+    "s1-maths-1-01"
+   ],
+   "lessons": 0
+  },
+  {
+   "action": "adapt",
+   "topic": "Number Base System (2) (what is lacking: binary and hexadecimal codes in the computer)",
+   "from": [
+    "s1-digital-technologies-1-06",
+    "s3-computer-studies-1-10"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Modular Arithmetic",
+   "from": [
+    "s1-maths-1-03"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Sets",
+   "from": [
+    "s1-maths-1-08",
+    "s1-maths-1-09"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Logic",
+   "from": [
+    "s1-maths-2-06",
+    "s1-maths-2-07"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Simple Equations and Variations",
+   "from": [
+    "s1-maths-1-10",
+    "s1-maths-2-01",
+    "s1-maths-2-02"
+   ],
+   "lessons": 3
+  },
+  {
+   "action": "keep",
+   "topic": "Quadratic Equations",
+   "from": [
+    "s1-maths-2-03",
+    "s1-maths-2-04",
+    "s1-maths-2-05"
+   ],
+   "lessons": 3
+  },
+  {
+   "action": "adapt",
+   "topic": "Quadratic Equations (what is lacking: completing the square and the formula, now in SS 2)",
+   "from": [
+    "s2-maths-1-08"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Mensuration",
+   "from": [
+    "s1-maths-3-06",
+    "s1-maths-3-07",
+    "s1-maths-3-08"
+   ],
+   "lessons": 3
+  },
+  {
+   "action": "keep",
+   "topic": "Data Presentation",
+   "from": [
+    "s1-maths-3-09",
+    "s1-maths-3-10"
+   ],
+   "lessons": 2
+  }
+ ],
+ "checked": true
+}

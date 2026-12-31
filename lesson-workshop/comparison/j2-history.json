@@ -1,0 +1,230 @@
+{
+ "set": "j2-history",
+ "source": "https://lmis.nerdcportals.com.ng/viewer/jss_2/9",
+ "official": [
+  {
+   "theme": "States",
+   "topic": "Hausa Culture (civilisation)",
+   "subtopics": [],
+   "status": "elsewhere",
+   "ours": [
+    "j1-history-3-04",
+    "j1-history-3-05"
+   ],
+   "why": "Taught in our JSS 1 set."
+  },
+  {
+   "theme": "States",
+   "topic": "Non-centralised States",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "j2-history-1-01",
+    "j2-history-1-02",
+    "j2-history-1-03",
+    "j2-history-1-04",
+    "j2-history-1-05",
+    "j2-history-1-06",
+    "j2-history-1-07",
+    "j2-history-1-08",
+    "j2-history-1-09"
+   ],
+   "why": "Nine lessons."
+  },
+  {
+   "theme": "Relations",
+   "topic": "Inter-relationships among Nigerian peoples 1",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "j2-history-2-01",
+    "j2-history-2-02"
+   ],
+   "why": "Trade and contact are taught."
+  },
+  {
+   "theme": "Relations",
+   "topic": "Inter-relationships among Nigerian peoples 2",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "j2-history-2-03",
+    "j2-history-2-04"
+   ],
+   "why": "Areas of contact and their meaning today."
+  },
+  {
+   "theme": "Empires",
+   "topic": "Ghana",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "j2-history-2-07"
+   ],
+   "why": "Taught fully."
+  },
+  {
+   "theme": "Empires",
+   "topic": "Mali",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "j2-history-2-08"
+   ],
+   "why": "Taught fully."
+  },
+  {
+   "theme": "Empires",
+   "topic": "Songhai",
+   "subtopics": [],
+   "status": "here",
+   "ours": [
+    "j2-history-2-09"
+   ],
+   "why": "Taught fully."
+  }
+ ],
+ "extra": [
+  {
+   "id": "j2-history-1-10",
+   "topic": "Non-centralised States: Centralised and non-centralised states compared",
+   "new_class": "none"
+  },
+  {
+   "id": "j2-history-2-05",
+   "topic": "Trans-Saharan Trade: Routes, camels and goods",
+   "new_class": "none"
+  },
+  {
+   "id": "j2-history-2-06",
+   "topic": "Trans-Saharan Trade: Problems and effects of the trade",
+   "new_class": "none"
+  },
+  {
+   "id": "j2-history-2-10",
+   "topic": "Islam in Early Nigeria: The coming of Islam and learning to Borno and Hausaland",
+   "new_class": "none"
+  },
+  {
+   "id": "j2-history-3-01",
+   "topic": "The Nineteenth Century: The movement of Usman dan Fodio and the Sokoto Caliphate",
+   "new_class": "none"
+  },
+  {
+   "id": "j2-history-3-02",
+   "topic": "Contact with Europeans: The first Europeans on our coast",
+   "new_class": "none"
+  },
+  {
+   "id": "j2-history-3-03",
+   "topic": "The Atlantic Slave Trade: How the Atlantic slave trade worked",
+   "new_class": "none"
+  },
+  {
+   "id": "j2-history-3-04",
+   "topic": "The Atlantic Slave Trade: Effects of the slave trade",
+   "new_class": "none"
+  },
+  {
+   "id": "j2-history-3-05",
+   "topic": "From Slaves to Palm Oil: Abolition, the palm oil trade and Jaja of Opobo",
+   "new_class": "none"
+  },
+  {
+   "id": "j2-history-3-06",
+   "topic": "Contact with Europeans: Exploration of the Niger",
+   "new_class": "none"
+  },
+  {
+   "id": "j2-history-3-07",
+   "topic": "Contact with Europeans: Missionaries, schools and new ideas",
+   "new_class": "none"
+  },
+  {
+   "id": "j2-history-3-08",
+   "topic": "British Conquest: How Britain took over: treaties, trade companies and war",
+   "new_class": "none"
+  },
+  {
+   "id": "j2-history-3-09",
+   "topic": "Colonial Rule: Indirect rule, taxes and resistance",
+   "new_class": "none"
+  },
+  {
+   "id": "j2-history-3-10",
+   "topic": "Colonial Rule: One country: the amalgamation of 1914 and the road to 1960",
+   "new_class": "none"
+  }
+ ],
+ "fit": "good",
+ "proposal": [
+  {
+   "action": "adapt",
+   "topic": "Hausa Culture (civilisation)",
+   "from": [
+    "j1-history-3-04",
+    "j1-history-3-05"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Non-centralised States",
+   "from": [
+    "j2-history-1-01",
+    "j2-history-1-02",
+    "j2-history-1-03",
+    "j2-history-1-04",
+    "j2-history-1-05",
+    "j2-history-1-06",
+    "j2-history-1-07",
+    "j2-history-1-08",
+    "j2-history-1-09"
+   ],
+   "lessons": 9
+  },
+  {
+   "action": "keep",
+   "topic": "Inter-relationships among Nigerian peoples 1",
+   "from": [
+    "j2-history-2-01",
+    "j2-history-2-02"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Inter-relationships among Nigerian peoples 2",
+   "from": [
+    "j2-history-2-03",
+    "j2-history-2-04"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Ghana",
+   "from": [
+    "j2-history-2-07"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Mali",
+   "from": [
+    "j2-history-2-08"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Songhai",
+   "from": [
+    "j2-history-2-09"
+   ],
+   "lessons": 1
+  }
+ ],
+ "checked": true
+}

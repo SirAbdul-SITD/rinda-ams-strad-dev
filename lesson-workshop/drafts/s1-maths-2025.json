@@ -1,0 +1,857 @@
+{
+ "level": "SS 1",
+ "subject": "Mathematics",
+ "names": [
+  "Mathematics",
+  "General Mathematics",
+  "Maths",
+  "Math"
+ ],
+ "curriculum": "2025",
+ "notes": [
+  {
+   "id": "s1-maths-2025-1-01",
+   "term": 1,
+   "week": 1,
+   "topic": "Number Bases",
+   "subtopic": "Converting between base ten and other bases, including bases above ten and binary fractions",
+   "minutes": 80,
+   "covers": [
+    "Number Base System (1)"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. convert a number in any base to base ten\n2. convert a base ten number to any other base\n3. convert from one base to another through base ten\n4. convert simple binary fractions to base ten and back",
+   "materials": "Place value chart with blank headings, counters or bottle tops, number cards 0 to 9 and A to F",
+   "previous_knowledge": "Students can convert between base ten and base two from junior secondary school.",
+   "introduction": "Write 24 on the board and ask what it means. \"Twenty-four\" is the usual reply. Say: \"To a market woman who counts eggs in crates of thirty, 24 might mean 2 crates and 4 eggs. To a person who counts in weeks, it might mean 2 weeks and 4 days.\" Let students work out both (64 eggs and 18 days). \"The digits are the same. The base decides the value.\"",
+   "presentation": "Step 1: Place value in any base. In base n the places, from the right, are 1, n, n², n³ and so on, and the digits run from 0 to n - 1. Ask for the digits of base five (0, 1, 2, 3, 4) and of base eight (0 to 7).\n\nStep 2: Any base to base ten. Multiply each digit by its place value and add.\nExample 1: 2034₅\n= 2 × 5³ + 0 × 5² + 3 × 5 + 4 × 1\n= 2 × 125 + 0 + 15 + 4\n= 269\nBase sixteen needs six more digits: A = 10, B = 11, C = 12, D = 13, E = 14, F = 15.\nExample 2: 2B7₁₆\n= 2 × 16² + 11 × 16 + 7\n= 512 + 176 + 7\n= 695\n\nStep 3: Base ten to another base. Divide repeatedly by the new base and read the remainders upwards.\nExample 3: change 269 to base eight.\n8 | 269\n8 | 33 remainder 5\n8 | 4 remainder 1\n  | 0 remainder 4\n269 = 415₈\nCheck: 4 × 64 + 1 × 8 + 5 = 269.\nIf a remainder is above 9 in base sixteen, write its letter.\nEnd of the first period.\n\nStep 4: One base to another. Go through base ten.\nExample 4: change 143₆ to base four.\n143₆ = 1 × 36 + 4 × 6 + 3 = 63\n63 ÷ 4 = 15 remainder 3\n15 ÷ 4 = 3 remainder 3\n3 ÷ 4 = 0 remainder 3\n143₆ = 333₄\n\nStep 5: Binary fractions. After the point the places are 1/2, 1/4, 1/8 and so on.\nExample 5: 101.11₂\n= 4 + 0 + 1 + 1/2 + 1/4\n= 5.75\nTo change a decimal fraction to base two, multiply by 2 again and again and take the whole number parts in order from the top.\nExample 6: 0.625\n0.625 × 2 = 1.25, take 1\n0.25 × 2 = 0.5, take 0\n0.5 × 2 = 1.0, take 1\n0.625 = 0.101₂\nAsk: \"In which direction do we read here, and in which direction in division?\" (Down here; up in division.)\n\nStep 6: Spot the error. Write 385₈, 1012₂ and 4G₁₆. Students explain why each cannot exist: a digit is equal to or greater than the base.\n\nBoard summary:\nIn base n the digits are 0 to n - 1 and the place values are ..., n³, n², n, 1.\nTo base ten: multiply each digit by its place value and add.\n2034₅ = 2 × 125 + 0 × 25 + 3 × 5 + 4 = 269\nBase sixteen digits: 0 to 9, then A = 10, B = 11, C = 12, D = 13, E = 14, F = 15.\n2B7₁₆ = 2 × 256 + 11 × 16 + 7 = 695\nFrom base ten: divide repeatedly by the new base; read the remainders upwards.\n269 = 415₈\nBase to base: go through base ten. 143₆ = 63 = 333₄\nBinary fractions: 101.11₂ = 5 + 1/2 + 1/4 = 5.75\n0.625 = 0.101₂ (multiply by 2 and read downwards)",
+   "evaluation": "1. Convert 3214₅ to base ten.\n2. Convert 100 to base three.\n3. Convert 1AF₁₆ to base ten.\n4. Convert 212₃ to base two.\n5. Convert 11.01₂ to base ten.\n6. Why is 465₆ not a correct number?\nAnswers:\n1. 3 × 125 + 2 × 25 + 1 × 5 + 4 = 434\n2. 10201₃\n3. 256 + 160 + 15 = 431\n4. 212₃ = 23 = 10111₂\n5. 3.25\n6. Base six has no digit 6; its digits are 0 to 5.",
+   "conclusion": "Let three students summarise the three routes: into base ten, out of base ten, and between two other bases. Remind them to check every conversion by going backwards.",
+   "assignment": "1. Convert 5062₇ to base ten.\n2. Convert 500 to (a) base eight (b) base sixteen.\n3. Convert 0.375 to base two and 1101.1₂ to base ten.\n4. Arrange in ascending order: 122₅, 100110₂, 44₈.\nAnswers:\n1. 5 × 343 + 0 + 6 × 7 + 2 = 1,759\n2. (a) 764₈ (b) 1F4₁₆\n3. 0.011₂; 13.5\n4. 122₅ = 37, 100110₂ = 38, 44₈ = 36; the order is 44₈, 122₅, 100110₂.",
+   "same": "s1-maths-1-01"
+  },
+  {
+   "id": "s1-maths-2025-1-02",
+   "term": 1,
+   "week": 2,
+   "topic": "Number Bases",
+   "subtopic": "Addition, subtraction, multiplication and division in other bases; finding an unknown base",
+   "minutes": 80,
+   "covers": [
+    "Number Base System (1)"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. add and subtract numbers in a given base\n2. multiply numbers in a given base\n3. divide in base two\n4. find an unknown base in an equation",
+   "materials": "Counters, blank multiplication table for base five on the board, chalk",
+   "previous_knowledge": "Students can convert numbers between bases and can solve simple linear equations.",
+   "introduction": "Write 4 + 3 = 12 and 4 + 3 = 10 on the board. Say: \"Both are correct. In which base is each one true?\" Give one minute for pairs to think. (Base five, because seven is one five and two units; base seven, because seven is one seven and no units.)",
+   "presentation": "Step 1: Addition. Add as usual. When a column total reaches the base, divide it by the base, write the remainder and carry the quotient.\nExample 1: 345₆ + 254₆\n  345\n+ 254\n 1043\nUnits: 5 + 4 = 9 = 1 six and 3; write 3 carry 1.\nSixes: 4 + 5 + 1 = 10 = 1 six and 4; write 4 carry 1.\nThirty-sixes: 3 + 2 + 1 = 6 = 1 six and 0; write 10.\nAnswer: 1043₆. Check: 137 + 106 = 243, and 1043₆ = 216 + 24 + 3 = 243.\n\nStep 2: Subtraction. A borrowed 1 is worth the base, not ten.\nExample 2: 512₇ - 265₇\nUnits: 2 - 5 is not possible. Borrow 7: 9 - 5 = 4.\nSevens: the 1 is now 0. Borrow 7: 7 - 6 = 1.\nForty-nines: 5 is now 4: 4 - 2 = 2.\nAnswer: 214₇. Check: 254 - 145 = 109 = 2 × 49 + 1 × 7 + 4.\n\nStep 3: Multiplication. Work each product in base ten in your head, then change it.\nExample 3: 34₅ × 23₅\n   34\n×  23\n  212   (34 × 3)\n+1230   (34 × 2, one place left)\n 1442\nFirst row: 4 × 3 = 12 = 2 fives and 2, write 2 carry 2; 3 × 3 + 2 = 11 = 2 fives and 1, write 21.\nSecond row: 4 × 2 = 8 = 1 five and 3, write 3 carry 1; 3 × 2 + 1 = 7 = 1 five and 2, write 12.\nAnswer: 1442₅. Check: 19 × 13 = 247 = 125 + 100 + 20 + 2.\nEnd of the first period.\n\nStep 4: Division in base two. Example 4: 100001₂ ÷ 11₂. Use long division; at each step 11 either goes once or does not go.\n11 into 100 goes 1, remainder 1; bring down 0 to get 10\n11 into 10 goes 0; bring down 0 to get 100\n11 into 100 goes 1, remainder 1; bring down 1 to get 11\n11 into 11 goes 1, remainder 0\nAnswer: 1011₂. Check: 33 ÷ 3 = 11.\n\nStep 5: Unknown base. Change each number to base ten in terms of the base x.\nExample 5: 34ₓ = 22 (base ten)\n3x + 4 = 22\n3x = 18\nx = 6\nExample 6: 23ₓ + 35ₓ = 60ₓ\n(2x + 3) + (3x + 5) = 6x\n5x + 8 = 6x\nx = 8\nAlways check that the base is greater than every digit used. Here the largest digit is 6, so base 8 is possible.\nExample 7: 102ₓ = 38 (base ten)\nx² + 2 = 38\nx² = 36\nx = 6 (a base cannot be negative)\n\nBoard summary:\nAdding in base n: when a total reaches n, divide by n, write the remainder, carry the quotient.\n345₆ + 254₆ = 1043₆\nSubtracting: a borrowed 1 is worth the base.\n512₇ - 265₇ = 214₇\nMultiplying: 34₅ × 23₅: rows 212 and 1230; sum 1442₅\nDividing: 100001₂ ÷ 11₂ = 1011₂\nUnknown base: write each number in powers of x and solve.\n34ₓ = 22: 3x + 4 = 22, x = 6\n23ₓ + 35ₓ = 60ₓ: 5x + 8 = 6x, x = 8\nThe base must be a whole number greater than every digit in the numbers.\nCheck answers in base ten.",
+   "evaluation": "1. 427₈ + 156₈\n2. 403₅ - 124₅\n3. 45₆ × 13₆\n4. 1111₂ ÷ 101₂\n5. Find x if 52ₓ = 37 (base ten).\n6. Find x if 24ₓ + 15ₓ = 42ₓ.\nAnswers:\n1. 605₈\n2. 224₅\n3. 1113₆\n4. 11₂\n5. 5x + 2 = 37, x = 7\n6. 3x + 9 = 4x + 2, x = 7",
+   "conclusion": "Return to 4 + 3 = 12 and 4 + 3 = 10 and let students prove both. Stress the one idea behind all the work: carry and borrow in groups of the base.",
+   "assignment": "1. Work out: (a) 2212₃ + 1021₃ (b) 7134₈ - 2567₈.\n2. Work out 62₇ × 35₇.\n3. Find x: (a) 103ₓ = 67 (base ten) (b) 31ₓ - 13ₓ = 14ₓ.\n4. Draw up the multiplication table of base five for 1 to 4.\nAnswers:\n1. (a) 11010₃ (b) 4345₈\n2. 3223₇\n3. (a) x² + 3 = 67, x = 8 (b) 2x - 2 = x + 4, x = 6\n4. Row 2: 2, 4, 11, 13. Row 3: 3, 11, 14, 22. Row 4: 4, 13, 22, 31.",
+   "same": "s1-maths-1-02"
+  },
+  {
+   "id": "s1-maths-2025-1-03",
+   "term": 1,
+   "week": 3,
+   "topic": "Indices and Standard Form",
+   "subtopic": "Laws of indices; writing and calculating with numbers in standard form",
+   "minutes": 80,
+   "covers": [
+    "Laws of Indices",
+    "Logarithms"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. state and apply the laws of indices for multiplication, division and powers\n2. write large and small numbers in standard form\n3. change numbers in standard form to ordinary form\n4. calculate with numbers in standard form",
+   "materials": "Chart of powers of 2 and powers of 10, a sheet of paper for folding",
+   "previous_knowledge": "Students know index form such as 2³ and can round numbers to significant figures.",
+   "introduction": "Fold a sheet of paper in two, then again, and count the layers: 2, 4, 8, 16. Ask: \"How many layers would there be after 10 folds, if we could make them?\" Let students continue doubling to 1,024. \"Writing 2 × 2 × 2 ten times is boring. 2¹⁰ says it all. Today we learn to calculate with such powers.\"",
+   "presentation": "Step 1: The laws from counting. In 2⁵ the base is 2 and the index is 5.\n2³ × 2⁴ = (2 × 2 × 2) × (2 × 2 × 2 × 2) = 2⁷\nAsk for a short way (add 3 and 4).\nLaw 1: aᵐ × aⁿ = aᵐ⁺ⁿ\n5⁶ ÷ 5² = (5 × 5 × 5 × 5 × 5 × 5)/(5 × 5) = 5⁴\nLaw 2: aᵐ ÷ aⁿ = aᵐ⁻ⁿ\n(3²)⁴ = 3² × 3² × 3² × 3² = 3⁸\nLaw 3: (aᵐ)ⁿ = aᵐⁿ\nAlso (ab)ⁿ = aⁿbⁿ, so (2x)³ = 8x³.\nWarn: the laws need the same base. 2³ × 3² cannot be 6⁵; it is 8 × 9 = 72. And 2³ + 2⁴ is not 2⁷; it is 8 + 16 = 24.\n\nStep 2: Using the laws. Example 1: simplify 6x⁵y³ × 2x²y.\n= 12x⁷y⁴\nExample 2: simplify 20a⁸b⁵ ÷ 4a³b²\n= 5a⁵b³\nExample 3: simplify (3p²)² × p\n= 9p⁴ × p = 9p⁵\nEnd of the first period.\n\nStep 3: Standard form. A number is in standard form when it is written as A × 10ⁿ, where A is at least 1 and less than 10 and n is a whole number, positive, negative or zero.\nExample 4: 45,600 = 4.56 × 10,000 = 4.56 × 10⁴\nExample 5: 0.00072 = 7.2 ÷ 10,000 = 7.2 × 10⁻⁴\nTeach: put the point after the first significant figure and count the places it moved. Large numbers have a positive index; numbers below 1 have a negative index. (Dividing by 10⁴ is written as multiplying by 10⁻⁴. The next lesson explains why.)\nBackwards: 3.08 × 10⁶ = 3,080,000 and 9.1 × 10⁻³ = 0.0091.\n\nStep 4: Calculating. Deal with the numbers and the powers separately.\nExample 6: (3 × 10⁵) × (4 × 10³)\n= 12 × 10⁸\n= 1.2 × 10⁹ (12 is not less than 10, so adjust)\nExample 7: (6 × 10⁷) ÷ (2 × 10³) = 3 × 10⁴\nFor addition the powers must be the same.\nExample 8: 3.2 × 10⁴ + 5 × 10³\n= 3.2 × 10⁴ + 0.5 × 10⁴\n= 3.7 × 10⁴\n\nStep 5: Pair work. Each student writes one very large and one very small number, exchanges with a neighbour and writes the neighbour's numbers in standard form. Go round and look for answers such as 45.6 × 10³, which has the right value but is not in standard form.\n\nBoard summary:\nIn aⁿ, a is the base and n is the index.\naᵐ × aⁿ = aᵐ⁺ⁿ, e.g. 2³ × 2⁴ = 2⁷\naᵐ ÷ aⁿ = aᵐ⁻ⁿ, e.g. 5⁶ ÷ 5² = 5⁴\n(aᵐ)ⁿ = aᵐⁿ, e.g. (3²)⁴ = 3⁸\n(ab)ⁿ = aⁿbⁿ\n6x⁵y³ × 2x²y = 12x⁷y⁴\nStandard form: A × 10ⁿ, where 1 ≤ A < 10 and n is an integer.\n45,600 = 4.56 × 10⁴\n0.00072 = 7.2 × 10⁻⁴\n(3 × 10⁵) × (4 × 10³) = 12 × 10⁸ = 1.2 × 10⁹\n(6 × 10⁷) ÷ (2 × 10³) = 3 × 10⁴\n3.2 × 10⁴ + 5 × 10³ = 3.2 × 10⁴ + 0.5 × 10⁴ = 3.7 × 10⁴",
+   "evaluation": "1. Simplify a⁴ × a⁵ ÷ a³.\n2. Simplify (2m³)⁴.\n3. Write 6,090,000 in standard form.\n4. Write 0.00053 in standard form.\n5. Write 7.4 × 10⁻² as an ordinary number.\n6. Calculate (5 × 10⁶) × (7 × 10²) and give the answer in standard form.\nAnswers:\n1. a⁶\n2. 16m¹²\n3. 6.09 × 10⁶\n4. 5.3 × 10⁻⁴\n5. 0.074\n6. 35 × 10⁸ = 3.5 × 10⁹",
+   "conclusion": "Ask a student why 2³ + 2⁴ is not 2⁷. Let another explain why scientists and bankers prefer standard form (it is short, and sizes are easy to compare).",
+   "assignment": "1. Simplify: (a) 15x⁶y² ÷ 3x²y (b) (a²b)³ × ab².\n2. Write in standard form: (a) 902,000,000 (b) 0.0000081.\n3. Calculate and give answers in standard form: (a) (8 × 10⁵) ÷ (4 × 10²) (b) 6.3 × 10⁵ + 4 × 10⁴.\n4. A sheet of paper is 1 × 10⁻⁴ m thick. Find the thickness of a pile of 3,000 sheets.\nAnswers:\n1. (a) 5x⁴y (b) a⁷b⁵\n2. (a) 9.02 × 10⁸ (b) 8.1 × 10⁻⁶\n3. (a) 2 × 10³ (b) 6.7 × 10⁵\n4. 3 × 10⁻¹ m = 0.3 m",
+   "same": "s1-maths-1-04"
+  },
+  {
+   "id": "s1-maths-2025-1-04",
+   "term": 1,
+   "week": 4,
+   "topic": "Indices",
+   "subtopic": "Zero, negative and fractional indices; simple index equations",
+   "minutes": 80,
+   "covers": [
+    "Laws of Indices"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. explain the meaning of zero, negative and fractional indices\n2. evaluate numbers with zero, negative and fractional indices\n3. simplify expressions with such indices\n4. solve simple equations in which the unknown is an index",
+   "materials": "Chart showing 2⁴, 2³, 2², 2¹, 2⁰, 2⁻¹, 2⁻² with some values hidden, list of squares, cubes and fourth powers",
+   "previous_knowledge": "Students can apply the laws of indices with positive whole number indices.",
+   "introduction": "Uncover the chart line by line: 2⁴ = 16, 2³ = 8, 2² = 4, 2¹ = 2. Ask: \"What happens to the value each time the index goes down by 1?\" (It is divided by 2.) \"Then what must 2⁰ be? And 2⁻¹?\" Students continue the pattern themselves: 1, 1/2, 1/4.",
+   "presentation": "Step 1: Zero index. By the pattern, 2⁰ = 1. The division law gives the same: 5³ ÷ 5³ = 5³⁻³ = 5⁰, but any number divided by itself is 1. So a⁰ = 1 for every a except 0.\nNote that 4x⁰ = 4 × 1 = 4, while (4x)⁰ = 1.\n\nStep 2: Negative index. 2² ÷ 2⁵ = 2⁻³. But (2 × 2)/(2 × 2 × 2 × 2 × 2) = 1/2³. So a⁻ⁿ = 1/aⁿ.\n3⁻² = 1/3² = 1/9\n(2/5)⁻¹ = 5/2\n(3/4)⁻² = (4/3)² = 16/9\nA negative index does not make the number negative. It means \"one over\".\n\nStep 3: Fractional index. In typed notes the sign ^ is used where a fraction cannot be printed small: 9^(1/2) means 9 with the index 1/2. Write the index small and raised on the board.\n9^(1/2) × 9^(1/2) = 9¹ = 9. The number that gives 9 when multiplied by itself is 3. So 9^(1/2) = √9 = 3.\nIn general a^(1/n) is the nth root of a, and a^(m/n) is the nth root of a, raised to the power m.\nExample 1: 27^(2/3)\n= (cube root of 27)²\n= 3²\n= 9\nExample 2: 16^(-3/4)\n= 1/16^(3/4)\n= 1/(fourth root of 16)³\n= 1/2³\n= 1/8\nExample 3: (4/9)^(-1/2)\n= (9/4)^(1/2)\n= 3/2\nAdvise students to take the root first, because it keeps the numbers small.\nEnd of the first period.\n\nStep 4: Simplifying. Example 4: x^(1/2) × x^(3/2) = x² because 1/2 + 3/2 = 2.\nExample 5: 8^(1/3) × 5⁰ × 2⁻² = 2 × 1 × 1/4 = 1/2.\n\nStep 5: Index equations. If two powers of the same base are equal, their indices are equal (for bases such as 2, 3, 5, 10). Write both sides with one base.\nExample 6: 2ˣ = 32\n2ˣ = 2⁵, so x = 5\nExample 7: 3^(x + 1) = 81\n3^(x + 1) = 3⁴\nx + 1 = 4\nx = 3\nExample 8: 4ˣ = 8\n(2²)ˣ = 2³\n2x = 3\nx = 3/2\nLet pairs solve 5ˣ = 1/25 (x = -2).\n\nBoard summary:\na⁰ = 1 (a is not 0)\na⁻ⁿ = 1/aⁿ, e.g. 3⁻² = 1/9\n(a/b)⁻ⁿ = (b/a)ⁿ, e.g. (3/4)⁻² = 16/9\na^(1/n) = nth root of a, e.g. 9^(1/2) = 3\na^(m/n) = (nth root of a)ᵐ, e.g. 27^(2/3) = 3² = 9\n16^(-3/4) = 1/2³ = 1/8\nIndex equations: make the bases the same, then equate the indices.\n3^(x + 1) = 81 = 3⁴, so x + 1 = 4 and x = 3\n4ˣ = 8: 2²ˣ = 2³, so 2x = 3 and x = 3/2\n(The sign ^ means \"raised to the power\". In your book write the index small and raised.)",
+   "evaluation": "1. Find the value of 7⁰ + 7¹.\n2. Evaluate 4⁻².\n3. Evaluate 64^(1/3).\n4. Evaluate 25^(3/2).\n5. Evaluate (8/27)^(-1/3).\n6. Solve 2^(x - 1) = 16.\n7. Solve 9ˣ = 27.\nAnswers:\n1. 8\n2. 1/16\n3. 4\n4. 5³ = 125\n5. 3/2\n6. x - 1 = 4, x = 5\n7. 2x = 3, x = 3/2",
+   "conclusion": "Ask students to correct two popular errors: \"3⁻² = -9\" and \"8^(1/3) = 8/3\". The answers are 1/9 and 2.",
+   "assignment": "1. Evaluate: (a) 81^(3/4) (b) 32^(-2/5) (c) (1/2)⁻³ + 6⁰.\n2. Simplify: (a) a^(2/3) × a^(1/3) (b) (16x⁴)^(1/2), where x is positive.\n3. Solve: (a) 5^(2x) = 125 (b) 8ˣ = 1/4.\nAnswers:\n1. (a) 27 (b) 1/4 (c) 8 + 1 = 9\n2. (a) a (b) 4x²\n3. (a) 2x = 3, x = 3/2 (b) 3x = -2, x = -2/3",
+   "same": "s1-maths-1-05"
+  },
+  {
+   "topic": "Logarithms",
+   "subtopic": "From indices to logarithms: the graph of y = 10ˣ and the meaning of a logarithm",
+   "minutes": 80,
+   "objectives": "By the end of the lesson, students should be able to:\n1. make a table of values of y = 10ˣ with the help of square roots\n2. draw the graph of y = 10ˣ and describe it\n3. read a power of 10 and a logarithm from the graph\n4. change between index form and logarithm form and find simple logarithms",
+   "materials": "Graph paper or squared paper, ruler, sharp pencils, square root tables or calculators, a sheet of card with y = 10ˣ written large",
+   "previous_knowledge": "Students know the laws of indices, fractional and negative indices and standard form, and can plot points.",
+   "introduction": "Tell this story: \"On Monday one student hears a piece of news. On Tuesday 10 students know it, on Wednesday 100 and on Thursday 1,000.\" Write 10⁰, 10¹, 10², 10³ under the days. \"After how many days do 1,000 know it?\" (3.) \"After how many days do 5 people know it?\" Students feel that it is somewhere between 0 and 1. \"Today we find that number, first with a drawing.\"",
+   "presentation": "Step 1: Table of values. We want y = 10ˣ for x from -1 to 1. Ask for the easy ones: 10⁻¹ = 0.1, 10⁰ = 1, 10¹ = 10.\nFor the others use last week's rule, that the index 1/2 means a square root:\n10^0.5 = √10 = 3.16\n10^0.25 = √3.16 = 1.78\n10^0.75 = 10^0.5 × 10^0.25 = 3.16 × 1.78 = 5.62\n10^(-0.5) = 1/3.16 = 0.32\nx: -1 | -0.5 | 0 | 0.25 | 0.5 | 0.75 | 1\ny: 0.1 | 0.32 | 1 | 1.78 | 3.16 | 5.62 | 10\n\nStep 2: The graph. Scale: 8 cm for 1 unit on the x-axis, 1 cm for 1 unit on the y-axis. Plot the seven points and join them with one smooth curve. Compare with Figure 1. Ask what students see:\nIt crosses the y-axis at 1, because 10⁰ = 1.\nIt always rises, slowly at first and then faster and faster.\nIt comes near the x-axis on the left but never touches it: a power of 10 is never 0 or negative.\nEnd of the first period.\n\nStep 3: Reading the graph both ways.\nFrom x up to the curve: when x = 0.3, y is about 2. So 10^0.3 = 2, nearly.\nFrom y across to the curve and down: when y = 5, x is about 0.7. So 5 = 10^0.7, nearly. The news reaches 5 people after about 0.7 of a day.\nThis index, 0.7, is called the logarithm of 5 to base 10. We write log₁₀ 5 = 0.7.\nTest: 2 × 5 = 10^0.3 × 10^0.7 = 10¹ = 10. It fits.\n\nStep 4: Definition. The logarithm of a number to a given base is the power to which the base must be raised to give the number.\nIf aˣ = N, then logₐ N = x.\n2⁶ = 64 is the same fact as log₂ 64 = 6.\nlog₃ 243 = 5 is the same fact as 3⁵ = 243.\nSay together: \"A logarithm is an index.\" Pairs change 7² = 49 and log₆ 216 = 3 into the other form.\n\nStep 5: Simple logarithms without a graph. Let the logarithm be x and use index equations.\nExample 1: log₄ 256 = x\n4ˣ = 256 = 4⁴, so x = 4\nExample 2: log₂ (1/8) = x\n2ˣ = 1/8 = 2⁻³, so x = -3\nExample 3: log₉ 3 = x\n9ˣ = 3; 3²ˣ = 3¹; 2x = 1; x = 1/2\nFrom a¹ = a and a⁰ = 1 we get logₐ a = 1 and logₐ 1 = 0.\n\nStep 6: Numbers above 10. The graph ends at 10, but standard form takes us further.\n50 = 5 × 10¹ = 10^0.7 × 10¹ = 10^1.7, so log₁₀ 50 is about 1.7.\nLet students find log₁₀ 500 (about 2.7) and log₁₀ 20 (about 1.3).\nCommon mistakes: joining the points with a ruler, and reading log₂ 8 as 8 ÷ 2 = 4. It is 3.\n\nBoard summary:\ny = 10ˣ\nx: -1, -0.5, 0, 0.25, 0.5, 0.75, 1\ny: 0.1, 0.32, 1, 1.78, 3.16, 5.62, 10\nThe curve crosses the y-axis at 1, always rises and never touches the x-axis.\nFrom the graph: 10^0.3 = 2 and 5 = 10^0.7 (nearly), so log₁₀ 5 = 0.7.\nIf aˣ = N, then logₐ N = x. A logarithm is an index.\n2⁶ = 64 means log₂ 64 = 6\nlogₐ a = 1; logₐ 1 = 0\nlog₂ (1/8) = -3, because 2⁻³ = 1/8\n50 = 5 × 10¹ = 10^1.7, so log₁₀ 50 = 1.7 (nearly)",
+   "evaluation": "1. Where does the graph of y = 10ˣ cross the y-axis, and why?\n2. Use your graph to find 10^0.6.\n3. Use your graph to find log₁₀ 8.\n4. Write 5³ = 125 in logarithm form.\n5. Write log₁₀ 0.01 = -2 in index form.\n6. Find log₇ 49 and log₂ 32.\n7. Find x if log₅ x = 4.\nAnswers:\n1. At y = 1, because 10⁰ = 1\n2. About 4.0\n3. About 0.9\n4. log₅ 125 = 3\n5. 10⁻² = 0.01\n6. 2; 5\n7. x = 5⁴ = 625",
+   "conclusion": "Go back to the story: let a student show on the graph after what part of a day 3 people know the news (about 0.48, nearly half a day). Repeat with the class: \"A logarithm is an index.\" Tell them to bring their graph next week: the tables they will use are this curve written down in numbers.",
+   "assignment": "1. From your graph find log₁₀ 3 and log₁₀ 7. Then use standard form to give log₁₀ 30 and log₁₀ 700.\n2. Find without a graph: (a) log₃ 27 (b) log₂ (1/4) (c) log₁₀ 10,000 (d) log₂₅ 5.\n3. Find x: (a) log₂ x = 7 (b) logₓ 81 = 4.\n4. Make a table of values of y = 2ˣ for x = -2, -1, 0, 1, 2, 3 and draw the graph. At which point do this curve and y = 10ˣ both cross the y-axis?\nAnswers:\n1. About 0.48 and 0.85; about 1.48 and 2.85\n2. (a) 3 (b) -2 (c) 4 (d) 1/2\n3. (a) 128 (b) 3\n4. y: 1/4, 1/2, 1, 2, 4, 8; both cross at (0, 1)",
+   "id": "s1-maths-2025-1-05",
+   "term": 1,
+   "week": 5,
+   "covers": [
+    "Logarithms"
+   ],
+   "figures": [
+    {
+     "n": 1,
+     "title": "Graph of y = 10ˣ",
+     "alt": "A smooth curve through (−1, 0.1), (−0.5, 0.32), (0, 1), (0.25, 1.78), (0.5, 3.16), (0.75, 5.62) and (1, 10). Broken lines go from y = 5 to the curve and down to x = 0.7."
+    }
+   ]
+  },
+  {
+   "id": "s1-maths-2025-1-06",
+   "term": 1,
+   "week": 6,
+   "topic": "Logarithms",
+   "subtopic": "Characteristic and mantissa; reading logarithm and antilogarithm tables for numbers greater than 1",
+   "minutes": 80,
+   "covers": [
+    "Logarithms"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. state the characteristic of the logarithm of a number greater than 1\n2. read the logarithm of a number greater than 1 from four-figure tables\n3. find the number whose logarithm is given, using antilogarithm tables\n4. find and correct mistakes in reading the tables",
+   "materials": "Four-figure tables (one for two students), Figure 1 as a large chart on cardboard, the graphs of y = 10ˣ made last week",
+   "previous_knowledge": "Students know standard form, can explain a logarithm as an index and have read rough logarithms from the graph of y = 10ˣ.",
+   "introduction": "Let students take out last week's graph and read log 3.46 from it. Write three or four of the answers on the board: 0.5, 0.54, 0.55. \"Whose answer is right? The curve is the same, but our pencils are thick. Long ago people worked out these values once and for all, to four figures, and printed them in rows. Today we learn to read the rows.\"",
+   "presentation": "Step 1: Two parts. Logarithms to base 10 are called common logarithms and are written log N, without the base. Such a logarithm has a whole number part, the characteristic, and a decimal part, the mantissa.\nFor a number greater than 1, write it in standard form; the index of 10 is the characteristic.\n3.46 = 3.46 × 10⁰, so the characteristic is 0.\n34.6 = 3.46 × 10¹, so the characteristic is 1.\n346 = 3.46 × 10², so the characteristic is 2.\nThe mantissa comes from the table.\n\nStep 2: Reading the table. Draw Figure 1, three rows of the table. Example 1: log 34.6. Find 34 in the first column and move along to the column headed 6. The figures are 5391.\nlog 34.6 = 1.5391\nAsk at once for log 346 (2.5391) and log 3.46 (0.5391). The mantissa is the same because the digits are the same.\nNumbers with one or two figures: read 3,000 as 30 in column 0. log 3,000 = 3.4771.\nExample 2: log 3.04. The digits are 304, so take row 30, column 4: 4829. log 3.04 = 0.4829.\n\nStep 3: Four figures. The narrow difference columns on the right serve the fourth figure. Example 3: log 52.74. Row 52, column 7 gives 7218. In the same row the difference column 4 gives 3. Add: 7218 + 3 = 7221.\nlog 52.74 = 1.7221\nStudents open their own tables and check all these values.\nEnd of the first period.\n\nStep 4: Antilogarithms. To go from the logarithm back to the number, use the antilogarithm table for the decimal part only. The characteristic fixes the position of the point.\nExample 4: find the number whose logarithm is 2.6120.\n.612 in the antilog table gives 4093, so the digits are 4.093.\nCharacteristic 2: 4.093 × 10² = 409.3\nExample 5: antilog 1.7345. Row .73, column 4 gives 5420; difference for 5 is 6; total 5426.\nNumber = 5.426 × 10¹ = 54.26\n\nStep 5: Find the mistake. Write these lines; pairs correct them and name the mistake.\nlog 3.04 = 0.5315 (row 34 was read; it must be row 30, column 4: 0.4829)\nlog 5,200 = 2.7160 (5,200 = 5.2 × 10³, so the characteristic is 3: 3.7160)\nantilog 0.5391 = 34.6 (characteristic 0 gives 3.46)\n\nStep 6: Practice in pairs. One student gives a number between 1 and 1,000 with three figures. The partner finds the logarithm; the first one finds the antilog and should get the number back.\n\nBoard summary:\nlog N means log₁₀ N.\nLogarithm = characteristic (whole number part) + mantissa (decimal part from the table)\nCharacteristic = index of 10 in standard form.\n34.6 = 3.46 × 10¹; log 34.6 = 1.5391\nlog 346 = 2.5391; log 3.46 = 0.5391\nlog 3.04 = 0.4829 (row 30, column 4)\nlog 52.74 = 1.7221 (7218 + difference 3)\nAntilog: look up the decimal part, then place the point with the characteristic.\nantilog 2.6120 = 4.093 × 10² = 409.3\nantilog 1.7345 = 5.426 × 10¹ = 54.26",
+   "evaluation": "1. State the characteristic of log 7,250.\n2. Use tables to find log 634.\n3. Use tables to find log 5.06.\n4. If log 4.82 = 0.6830, write log 48.2 and log 4,820 without tables.\n5. Use tables to find the number whose logarithm is 0.4000.\n6. Use tables to find the number whose logarithm is 3.2580.\nAnswers:\n1. 3\n2. 2.8021\n3. 0.7042\n4. 1.6830; 3.6830\n5. 2.512\n6. 1,811",
+   "conclusion": "Ask one student to explain to the others how the characteristic of 8.24 differs from that of 824, and why the mantissa does not differ. Let the class say which table leads to the logarithm and which leads back to the number.",
+   "assignment": "1. Use tables to find: (a) log 18.6 (b) log 763 (c) log 9.28.\n2. Use tables to find the antilogarithm of: (a) 0.8000 (b) 1.3502.\n3. Without tables, show that log 634 lies between 2 and 3.\n4. log 2 = 0.3010. Write log 20, log 2,000 and the number whose logarithm is 1.3010.\nAnswers:\n1. (a) 1.2695 (b) 2.8825 (c) 0.9675\n2. (a) 6.310 (b) 22.40\n3. 10² = 100 and 10³ = 1,000, and 634 lies between 100 and 1,000.\n4. 1.3010; 3.3010; 20",
+   "from": "s1-maths-1-06",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Three rows of the logarithm table",
+     "alt": "Rows 30, 34 and 52 of a four-figure table with the columns 0 to 9. Marked: row 30, column 4: 4829; row 34, column 6: 5391; row 52, column 7: 7218."
+    }
+   ]
+  },
+  {
+   "id": "s1-maths-2025-1-07",
+   "term": 1,
+   "week": 7,
+   "topic": "Logarithms",
+   "subtopic": "Multiplication, division, powers and roots with logarithms",
+   "minutes": 80,
+   "covers": [
+    "Logarithms"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. state the laws of logarithms for products, quotients and powers\n2. multiply and divide numbers with logarithm tables\n3. calculate powers and roots with logarithm tables\n4. set out a logarithm calculation neatly in a table",
+   "materials": "Four-figure tables, chart showing the three laws, ruled layout \"No. | Log\" on the board",
+   "previous_knowledge": "Students can read logarithm and antilogarithm tables for numbers greater than 1.",
+   "introduction": "Write 8 × 32 = 256 and below it 2³ × 2⁵ = 2⁸. Ask: \"We multiplied the numbers above. What did we do to the indices below?\" (We added them.) \"Logarithms are indices. So what shall we do with logarithms when we multiply numbers?\" Let the class predict the rule before it is taught.",
+   "presentation": "Step 1: The laws. From the laws of indices:\nlog (M × N) = log M + log N\nlog (M ÷ N) = log M - log N\nlog (Mⁿ) = n × log M\nA root is a fractional power, so log of the square root of M = log M ÷ 2.\nTest with simple numbers: log 100 + log 10 = 2 + 1 = 3 = log 1,000.\nWarn: log (M + N) is not log M + log N.\n\nStep 2: Multiplication. Example 1: 34.6 × 7.28. First estimate: 30 × 7 = 210.\nNo. | Log\n34.6 | 1.5391\n7.28 | 0.8621\nAdd | 2.4012\nantilog of 2.4012 = 251.9\nThe answer agrees with the estimate in size.\n\nStep 3: Division. Example 2: 372 ÷ 14.7\n372 | 2.5705\n14.7 | 1.1673\nSubtract | 1.4032\nantilog of 1.4032 = 25.30\nEnd of the first period.\n\nStep 4: Powers and roots. Example 3: 4.82³\nlog 4.82 = 0.6830\n0.6830 × 3 = 2.0490\nantilog of 2.0490 = 111.9\nExample 4: the cube root of 92.8\nlog 92.8 = 1.9675\n1.9675 ÷ 3 = 0.6558\nantilog of 0.6558 = 4.527\nAsk: \"Is it sensible?\" 4³ = 64 and 5³ = 125, so a cube root between 4 and 5 is right.\n\nStep 5: Mixed calculation. Example 5: (342 × 56.4) ÷ 8.17\n342 | 2.5340\n56.4 | 1.7513\nAdd | 4.2853\n8.17 | 0.9122\nSubtract | 3.3731\nantilog of 3.3731 = 2,361\nExplain that four-figure tables give answers that are nearly exact; the last figure may be one more or one less than a calculator shows. That is why final answers are often given to three significant figures.\n\nStep 6: Guided practice. Students work 57.3 × 8.24 in the table layout. (1.7582 + 0.9159 = 2.6741; answer 472 to 3 s.f.) Go round and check that the points are in line and that nobody multiplies the logarithms. Common mistakes: multiplying the two logarithms, dividing only the mantissa by 3, and forgetting to take the antilog.\n\nBoard summary:\nlog (M × N) = log M + log N\nlog (M ÷ N) = log M - log N\nlog (Mⁿ) = n log M\nFor a square root divide the log by 2; for a cube root divide by 3.\nSteps: estimate, write the logs in a table, add or subtract, take the antilog.\n34.6 × 7.28: 1.5391 + 0.8621 = 2.4012; answer 251.9\n372 ÷ 14.7: 2.5705 - 1.1673 = 1.4032; answer 25.30\n4.82³: 0.6830 × 3 = 2.0490; answer 111.9\nCube root of 92.8: 1.9675 ÷ 3 = 0.6558; answer 4.527\n(342 × 56.4) ÷ 8.17: 2.5340 + 1.7513 - 0.9122 = 3.3731; answer 2,361",
+   "evaluation": "Use tables. Give answers to 3 significant figures.\n1. State the law for log (M ÷ N).\n2. 18.6 × 41.9\n3. 634 ÷ 23.4\n4. 6.15³\n5. √615\n6. (48.2 × 615) ÷ 92.8\nAnswers:\n1. log (M ÷ N) = log M - log N\n2. 1.2695 + 1.6222 = 2.8917; 779\n3. 2.8021 - 1.3692 = 1.4329; 27.1\n4. 0.7889 × 3 = 2.3667; 233\n5. 2.7889 ÷ 2 = 1.3945 (rounded); 24.8\n6. 1.6830 + 2.7889 - 1.9675 = 2.5044; 319",
+   "conclusion": "Ask students to complete: \"To multiply numbers we ... their logs; to divide we ...; for a power we ...; for a root we ...\" Point out why an estimate at the beginning protects them from a wrong decimal point.",
+   "assignment": "Use tables and give answers to 3 significant figures.\n1. (a) 82.4 × 41.9 (b) 763 ÷ 18.6\n2. (a) 29.7² (b) the cube root of 763\n3. √(48.2 × 18.6)\n4. Without tables, given log 2 = 0.3010 and log 3 = 0.4771, find log 6 and log 8.\nAnswers:\n1. (a) 3,450 (b) 41.0\n2. (a) 882 (b) 9.14\n3. 29.9\n4. log 6 = 0.7781; log 8 = 0.9030",
+   "same": "s1-maths-1-07"
+  },
+  {
+   "topic": "Number Bases in Computing",
+   "subtopic": "Binary and hexadecimal codes for letters, pictures and commands",
+   "minutes": 80,
+   "objectives": "By the end of the lesson, students should be able to:\n1. explain why a computer works with base two and what a bit and a byte are\n2. change a byte directly between base two and base sixteen\n3. write and read a short word in number code\n4. draw a small picture from its hexadecimal code\n5. write a simple list of commands in code",
+   "materials": "Eight cards with 128, 64, 32, 16, 8, 4, 2, 1 on the front and 0 on the back, squared paper, pencils; no computer is needed",
+   "previous_knowledge": "Students can convert between base two, base ten and base sixteen and know the digits A to F.",
+   "introduction": "Stand at the light switch, or hold up a torch or a card with ON and OFF. \"This switch knows only two words. Can I send you the word KANO with it?\" Take ideas, such as one flash for A and two for B. \"Inside a computer there are only tiny switches, a very great number of them. Yet it shows letters, pictures and games. Today we find out how, with numbers you already know.\"",
+   "presentation": "Step 1: Bits and bytes. A switch is on or off: 1 or 0. That is why computers use base two. One binary digit is a bit; eight bits are a byte. Eight students hold the cards 128, 64, 32, 16, 8, 4, 2, 1 in this order and show the number for 1 and the back for 0. Draw Figure 1.\n01000001₂ = 64 + 1 = 65\nAsk for the largest number in one byte: 11111111₂ = 255. With 0 that makes 256 different codes.\n\nStep 2: Base sixteen, the short way of writing. 16 = 2⁴, so four bits are exactly one hexadecimal digit. Cut the byte in two halves and change each half.\n10110110₂: 1011 = 11 = B and 0110 = 6, so B6₁₆\nBackwards: 3C₁₆: 3 = 0011 and C = 12 = 1100, so 00111100₂ = 60\nSay: \"People write 3C because eight zeros and ones are hard to read. The machine still sees the bits.\"\n\nStep 3: Letters. Computers all over the world have agreed on one number for each letter: A = 65, B = 66 and so on to Z = 90.\nA = 65 = 41₁₆; since the alphabet goes on in order, B = 42, C = 43 ... I = 49, J = 4A, K = 4B ... O = 4F, P = 50, Q = 51.\nExample 1: write KANO in code. 4B 41 4E 4F\nExample 2: read 4A 4F 53. J, O, S (53₁₆ = 83 = 65 + 18, the 19th letter): JOS.\nPairs write their own names and exchange the codes.\nEnd of the first period.\n\nStep 4: Pictures. A small picture is a grid of squares. In each row 1 means a dark square and 0 a white one, so one row of eight squares is one byte. Draw Figure 2.\nRow 1: 00011000 = 18₁₆\nRow 4: 01111110 = 7E₁₆\nThe whole picture is 18 24 42 7E 42 42 42 00: a letter A. Let students shade it row by row on squared paper.\n\nStep 5: Commands. A program is a list of commands, and they are numbers too. Invent a machine code for the class. Two hexadecimal digits make one command: the first says what, the second how many times.\n1 = step forward; 2 = quarter turn right; 3 = quarter turn left; F0 = stop\nProgram: 13 21 12 31 11 F0\nRead: 3 steps forward, turn right, 2 steps, turn left, 1 step, stop. A student is the robot and walks it. Groups write a program from the door to the teacher's table and test it. Real machines have other code tables, but they work in this way.\nCommon mistake: grouping from the left. Always make groups of four from the right and fill up with zeros on the left: 110101₂ = 0011 0101 = 35₁₆.\n\nBoard summary:\nBit: one binary digit, 0 or 1. Byte: 8 bits, from 0 to 255 (FF₁₆).\n4 bits = 1 hexadecimal digit, because 2⁴ = 16. Group from the right.\n10110110₂ = 1011 0110 = B6₁₆\n3C₁₆ = 0011 1100₂ = 60\nLetters: A = 65 = 41₁₆, B = 42₁₆ ... O = 4F₁₆, P = 50₁₆ ... Z = 5A₁₆\nKANO = 4B 41 4E 4F\nPictures: 1 = dark square, 0 = white square; a row of 8 squares is one byte.\nCommands: each number stands for one action. A program is a list of commands.\nProgrammers write in base sixteen because it is short; the machine works in base two.",
+   "evaluation": "1. What are a bit and a byte?\n2. Change 11100101₂ to base sixteen.\n3. Change 4D₁₆ to base two and to base ten. Which letter has this code?\n4. Write the word EDE in hexadecimal code.\n5. On a grid of 8 by 8 draw the picture 7E 18 18 18 18 18 18 00. Which letter is it?\n6. In the class code, what does the program 12 31 14 F0 make the robot do?\nAnswers:\n1. A bit is one binary digit, 0 or 1. A byte is a group of 8 bits.\n2. 1110 0101 = E5₁₆\n3. 01001101₂ = 77; M\n4. 45 44 45\n5. The letter T (one bar of six squares and a stem two squares wide)\n6. Two steps forward, a quarter turn left, four steps forward, stop",
+   "conclusion": "Flash or clap one letter as eight signals, on or off, and let the class write the byte, change it to base sixteen and name the letter. Ask: \"Why do people write 7E and not 01111110?\" (It is shorter and there are fewer mistakes.)",
+   "assignment": "1. Change to base sixteen: (a) 11001010₂ (b) 1011111₂.\n2. Change A7₁₆ to base two and to base ten.\n3. Read this town: 42 45 4E 49 4E. Then write ABA in code.\n4. Draw the letter E on a grid of 8 by 8 and write its eight bytes in base sixteen.\n5. Write a program in the class code that makes the robot walk once round a square with sides of 3 steps.\nAnswers:\n1. (a) CA₁₆ (b) 0101 1111 = 5F₁₆\n2. 10100111₂ = 167\n3. BENIN; 41 42 41\n4. Answers vary, for example 7E 40 40 7C 40 40 7E 00\n5. 13 21 13 21 13 21 13 F0 (with 31 in place of 21 the robot walks round the other way)",
+   "id": "s1-maths-2025-1-08",
+   "term": 1,
+   "week": 8,
+   "covers": [
+    "Number Base System (2)"
+   ],
+   "figures": [
+    {
+     "n": 1,
+     "title": "One byte: the code of the letter A",
+     "alt": "Eight cards with 128, 64, 32, 16, 8, 4, 2 and 1. The cards 64 and 1 are on and have 1 below them, the others 0. The halves 0100 and 0001 are 4 and 1, so the byte is 41 in base sixteen."
+    },
+    {
+     "n": 2,
+     "title": "A picture made of eight bytes",
+     "alt": "A grid of 8 by 8 squares with dark squares that form the letter A. Beside each row stand its bits and its code in base sixteen: 18, 24, 42, 7E, 42, 42, 42, 00."
+    }
+   ]
+  },
+  {
+   "id": "s1-maths-2025-1-09",
+   "term": 1,
+   "week": 9,
+   "topic": "Modular Arithmetic",
+   "subtopic": "Residues; addition, subtraction and multiplication in a modulus; everyday uses",
+   "minutes": 80,
+   "covers": [
+    "Modular Arithmetic"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. explain the meaning of a ≡ b (mod n)\n2. reduce positive and negative numbers to a given modulus\n3. add, subtract and multiply in a given modulus\n4. solve simple modular equations and problems on days, clocks and shifts",
+   "materials": "Clock face made of cardboard, a cardboard dial marked 0, 1, 2, 3, 4 with a pointer, a list of the days of the week",
+   "previous_knowledge": "Students can divide with remainders and know directed numbers.",
+   "introduction": "Ask: \"It is 9 o'clock. What will a 12-hour clock show in 5 hours?\" (2 o'clock.) Write 9 + 5 = 2 and let students react. Then ask: \"In many Igbo communities the market days Eke, Orie, Afor and Nkwo repeat every four days. If today is Eke, which market day comes 30 days from now?\" Keep it until Step 5.",
+   "presentation": "Step 1: Meaning. Some things go round and start again: clocks after 12 hours, weeks after 7 days, the market days after 4. In modular arithmetic we keep only the remainder after dividing by a fixed number, the modulus.\n29 ÷ 7 = 4 remainder 1, so 29 ≡ 1 (mod 7). Read it: \"29 is equivalent to 1, modulo 7.\"\na ≡ b (mod n) means that a and b leave the same remainder when divided by n, or that n divides a - b exactly. For example 29 ≡ 15 (mod 7), since 29 - 15 = 14 = 2 × 7.\nIn mod 5 the only residues are 0, 1, 2, 3 and 4. Show them on the dial and draw it.\n\nStep 2: Reducing numbers.\n47 = 6 × 7 + 5, so 47 ≡ 5 (mod 6). Ask: \"Which of these numbers is the modulus, which is the quotient and which is the residue?\" (6, 7 and 5.) The residue is always less than the modulus.\nNegative numbers: add the modulus until the result is 0 or positive.\n-3 ≡ -3 + 5 = 2 (mod 5)\n-17 ≡ -17 + 20 = 3 (mod 5)\nShow it on the dial (Figure 1): 3 places backwards from 0.\n\nStep 3: Operations. Work as usual, then reduce.\n4 + 3 = 7 ≡ 2 (mod 5)\n2 - 4 = -2 ≡ 3 (mod 5)\n4 × 3 = 12 ≡ 2 (mod 5)\nComplete the multiplication table of mod 5 with the class:\n× | 1 | 2 | 3 | 4\n1 | 1 | 2 | 3 | 4\n2 | 2 | 4 | 1 | 3\n3 | 3 | 1 | 4 | 2\n4 | 4 | 3 | 2 | 1\nEnd of the first period.\n\nStep 4: Equations. Example 1: x + 5 ≡ 2 (mod 7)\nx ≡ 2 - 5 = -3 ≡ 4 (mod 7)\nCheck: 4 + 5 = 9 ≡ 2 (mod 7).\nExample 2: 3x ≡ 2 (mod 5). Use the row for 3 in the table: 3 × 4 gives 2, so x = 4.\nWe do not simply divide 2 by 3; the table or trial gives the answer.\n\nStep 5: Applications. Example 3: today is Wednesday. What day is it in 100 days?\n100 = 14 × 7 + 2, so 100 ≡ 2 (mod 7). Two days after Wednesday is Friday.\nExample 4, the market question: 30 = 7 × 4 + 2, so 30 ≡ 2 (mod 4). Two days after Eke is Afor.\nExample 5: a nurse works a night shift every 6 days. She works on day 1. Does she work on day 50? 50 - 1 = 49 ≡ 1 (mod 6). The remainder is not 0, so she does not.\n\nBoard summary:\na ≡ b (mod n) means that a and b leave the same remainder when divided by n.\n29 ÷ 7 = 4 remainder 1, so 29 ≡ 1 (mod 7)\nResidues of mod 5: 0, 1, 2, 3, 4\nNegative numbers: add the modulus. -3 ≡ 2 (mod 5)\nMod 5: 4 + 3 = 7 ≡ 2; 2 - 4 = -2 ≡ 3; 4 × 3 = 12 ≡ 2\nx + 5 ≡ 2 (mod 7): x ≡ -3 ≡ 4\n3x ≡ 2 (mod 5): x = 4, because 3 × 4 = 12 ≡ 2\nDays of the week: use mod 7. 100 ≡ 2 (mod 7), so 100 days after Wednesday is Friday.\nFour-day market week: use mod 4.",
+   "evaluation": "1. Reduce 58 to mod 6.\n2. Reduce -4 to mod 9.\n3. Work out 5 + 6 (mod 7).\n4. Work out 3 - 7 (mod 8).\n5. Work out 6 × 7 (mod 10).\n6. Solve x + 4 ≡ 1 (mod 6).\n7. Today is Monday. What day will it be in 45 days?\nAnswers:\n1. 4\n2. 5\n3. 4\n4. 4\n5. 2\n6. x = 3\n7. 45 ≡ 3 (mod 7), so Thursday",
+   "conclusion": "Ask for other things that go round and come back: months, school timetable, traffic lights, seasons. Let the class state the modulus for two of them.",
+   "assignment": "1. Draw up the addition table of mod 4.\n2. Solve 2x ≡ 3 (mod 7).\n3. A clock shows 9 o'clock. What will it show after 50 hours?\n4. Find the smallest positive number that leaves remainder 1 when divided by 4 and remainder 2 when divided by 5.\nAnswers:\n1. Row 0: 0, 1, 2, 3. Row 1: 1, 2, 3, 0. Row 2: 2, 3, 0, 1. Row 3: 3, 0, 1, 2.\n2. x = 5\n3. 9 + 50 = 59 ≡ 11 (mod 12), so 11 o'clock\n4. 17",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Dial of mod 5",
+     "alt": "A circle with the numbers 0, 1, 2, 3 and 4 clockwise. Three steps backwards from 0 go to 4, 3 and 2."
+    }
+   ],
+   "same": "s1-maths-1-03"
+  },
+  {
+   "topic": "Number Work: Mixed Practice",
+   "subtopic": "Bases, indices, logarithms and modular arithmetic: choosing the right rule",
+   "minutes": 80,
+   "objectives": "By the end of the lesson, students should be able to:\n1. recognise which topic a mixed question belongs to and name the rule it needs\n2. solve questions that join two topics, writing every line\n3. find and correct common mistakes in number work\n4. check an answer by a second way",
+   "materials": "Eight question cards for each group, copied by hand from Step 5, four-figure tables, one sheet of paper per student for a rule list",
+   "previous_knowledge": "Students have learnt number bases, indices, logarithms and modular arithmetic this term.",
+   "introduction": "Quick quiz, true or false, answered with thumbs up or down: \"1000₂ is eight.\" \"5⁰ = 0.\" \"log 5 + log 2 = 1.\" \"-1 is the same as 6 in mod 7.\" \"13₄ + 13₄ = 26₄.\" Write the answers without comment: true, false, true, true, false. \"Two were false. By the end of the lesson everybody can say why.\" (5⁰ = 1; seven and seven are fourteen, which is 32₄.)",
+   "presentation": "Step 1: What does the question want? In a mixed test nobody tells you the chapter. Write the signs and let the class name the rule.\nA small number below the line, as in 312₅: base; go through base ten.\nA power, a root or an unknown index: write everything as powers of one base.\nlog: a logarithm is an index; add for ×, subtract for ÷.\nmod, days, clocks, seasons: keep only the remainder.\nEach student begins a rule list with these four lines and one example for each.\n\nStep 2: Bases. Example 1: work out 312₅ - 143₅ and give the answer in base two.\nUnits: 2 - 3, borrow five: 7 - 3 = 4\nFives: 0 - 4, borrow five: 5 - 4 = 1\nTwenty-fives: 2 - 1 = 1\nAnswer 114₅ = 25 + 5 + 4 = 34 = 100010₂\nSecond way: 82 - 48 = 34. Ask why the 1 of 312 became 0 (it was lent).\n\nStep 3: Indices. Example 2: evaluate 16^(3/4) × 3⁻² ÷ 27^(-1/3).\n16^(3/4) = 2³ = 8; 3⁻² = 1/9; 27^(-1/3) = 1/3\n8 × 1/9 ÷ 1/3 = 8/9 × 3 = 8/3\nExample 3: solve 8^(x + 1) = 4^(2x).\n2^(3x + 3) = 2^(4x)\n3x + 3 = 4x\nx = 3\nSecond way: 8⁴ = 4,096 and 4⁶ = 4,096.\nEnd of the first period.\n\nStep 4: Logarithms and remainders. Example 4: without tables, log 25 + log 4 = log 100 = 2.\nThe same law holds for every base: log₂ 48 - log₂ 3 = log₂ 16 = 4.\nExample 5: with tables, the square root of 58.6 × 3.47.\n1.7679 + 0.5403 = 2.3082\n2.3082 ÷ 2 = 1.1541\nantilog: 14.26\nSecond way: 60 × 3.5 = 210, and 14² = 196, 15² = 225. It fits.\nExample 6: it is March. Which month is it 100 months from now? 100 = 8 × 12 + 4, so 100 ≡ 4 (mod 12): July.\n\nStep 5: Stations. Groups of four take the cards one after another. The first solves, the second checks by another way, the third names the rule, the fourth writes; then they change places. Go round and collect one good solution and one mistake for the end.\n1. Change 231₄ to base eight.\n2. 110₂ × 101₂, answer in base five\n3. 32^(2/5) × 8^(-1/3)\n4. Solve 25ˣ = 125².\n5. log₃ 54 - log₃ 2\n6. 7.25² with tables\n7. Reduce -11 to mod 8.\n8. Solve 7x ≡ 1 (mod 10).\nAnswers for the teacher: 1. 55₈; 2. 110₅; 3. 2; 4. x = 3; 5. log₃ 27 = 3; 6. about 52.6; 7. 5; 8. x = 3.\n\nBoard summary:\nBase question: go through base ten; borrow and carry the base.\n312₅ - 143₅ = 114₅ = 34 = 100010₂\nIndex question: write powers of one base.\n8^(x + 1) = 4^(2x): 3x + 3 = 4x, x = 3\nLogarithm: add for ×, subtract for ÷, multiply for a power, divide for a root.\nlog 25 + log 4 = log 100 = 2\nRemainder question: 100 ≡ 4 (mod 12), so 100 months after March is July.\nNot true: 5⁰ = 0 (it is 1); 2³ + 2⁴ = 2⁷ (it is 24); log 5 + log 2 = log 7 (it is log 10 = 1)\nAlways check by a second way.",
+   "evaluation": "1. Which rule do you need for 9^(x - 1) = 27?\n2. Solve it.\n3. Change 23₇ to base two.\n4. Find log₂ 32 - log₂ 8 without tables.\n5. Use tables to find 7.25 × 46.3 to 3 significant figures.\n6. Today is Friday. Which day is it 60 days from now?\nAnswers:\n1. Write both sides as powers of 3 and make the indices equal.\n2. 2x - 2 = 3, x = 5/2\n3. 17 = 10001₂\n4. log₂ 4 = 2\n5. 0.8603 + 1.6656 = 2.5259; 336\n6. 60 ≡ 4 (mod 7): Tuesday",
+   "conclusion": "Show the good solution and the mistake that you collected, without names. Each student adds to the rule list one mistake that he or she will not make again and keeps the list for the examination.",
+   "assignment": "1. Find x if 24ₓ = 1110₂.\n2. Evaluate (1/4)^(-1/2) + 7⁰ - 2⁻¹.\n3. Solve 3^(2x - 1) = 27.\n4. Given log 2 = 0.3010 and log 7 = 0.8451, find log 14 and log 3.5 without tables.\n5. A health worker visits a village every 9 days. The first visit is on a Monday. On which day of the week is the fifth visit?\n6. Write one mixed question of your own with its full solution.\nAnswers:\n1. 2x + 4 = 14, x = 5\n2. 2 + 1 - 1/2 = 5/2\n3. 2x - 1 = 3, x = 2\n4. 1.1461; 0.5441\n5. 4 × 9 = 36 ≡ 1 (mod 7): Tuesday\n6. Answers vary.",
+   "id": "s1-maths-2025-1-10",
+   "term": 1,
+   "week": 10,
+   "covers": [
+    "Number Base System (1)",
+    "Laws of Indices",
+    "Logarithms",
+    "Modular Arithmetic"
+   ]
+  },
+  {
+   "id": "s1-maths-2025-2-01",
+   "term": 2,
+   "week": 1,
+   "topic": "Sets",
+   "subtopic": "Set notation, types of sets, subsets, complement, union and intersection",
+   "minutes": 80,
+   "covers": [
+    "Sets"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. describe a set in words, by listing and in set-builder notation\n2. identify finite, infinite, empty, equal and equivalent sets\n3. list subsets and calculate the number of subsets of a set\n4. find the union, intersection and complement of sets",
+   "materials": "Collections of objects (biros, erasers, bottle tops), two loops of string, name cards of students",
+   "previous_knowledge": "Students can group objects by a common property and know odd, even and prime numbers.",
+   "introduction": "Lay two loops of string on the floor. Say: \"Those who wear a wristwatch stand in loop A. Those who came to school on foot stand in loop B.\" Somebody will wear a watch and also have walked. Ask: \"Where should this student stand?\" Let the class move the loops until they overlap. \"You have just made an intersection.\"",
+   "presentation": "Step 1: Sets and notation. A set is a collection of objects that is clearly defined. \"The tall students\" is not a clear set; \"students taller than 1.6 m\" is. The objects are elements or members.\nA = {2, 4, 6, 8, 10} is the listing method.\nIn words: A is the set of even numbers from 2 to 10.\nSet-builder notation: A = {x : x is an even number, 2 ≤ x ≤ 10}.\n4 ∈ A means 4 is an element of A; 5 ∉ A means 5 is not. n(A) = 5 is the number of elements.\n\nStep 2: Types of sets.\nFinite: the counting comes to an end, such as the days of the week\nInfinite: it never ends, such as {1, 2, 3, ...}\nEmpty set, written { } or Ø: no elements, such as months with 32 days\nEqual sets: exactly the same elements, {a, b, c} = {c, a, b}\nEquivalent sets: the same number of elements, such as {1, 2, 3} and {p, q, r}\nPoint out that {0} is not empty. It has one element, zero.\n\nStep 3: Subsets. B is a subset of A, written B ⊂ A, if every element of B is in A. List all subsets of {a, b}: { }, {a}, {b}, {a, b}, four in all. For three elements there are 8. A set with n elements has 2ⁿ subsets, counting the empty set and the set itself.\nEnd of the first period.\n\nStep 4: Universal set and complement. The universal set U holds all the elements under discussion. The complement A' has the elements of U that are not in A.\nU = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10}, A = {2, 4, 6, 8, 10}, B = {3, 6, 9}\nA' = {1, 3, 5, 7, 9}\nB' = {1, 2, 4, 5, 7, 8, 10}\n\nStep 5: Union and intersection. A ∪ B holds the elements in A or B or both. A ∩ B holds the elements in both.\nA ∪ B = {2, 3, 4, 6, 8, 9, 10}\nA ∩ B = {6}\nDraw Figure 1 and let students point to each region.\nAn element is written only once in a union, so 6 is not repeated.\nn(A ∪ B) = n(A) + n(B) - n(A ∩ B) = 5 + 3 - 1 = 7\nAsk why 1 is subtracted (6 was counted twice). If A ∩ B is empty, the sets are disjoint.\nLet students find (A ∪ B)' = {1, 5, 7} and A' ∩ B' = {1, 5, 7}. The two are always equal.\n\nBoard summary:\nA set is a clearly defined collection of objects. ∈ means \"is an element of\"; n(A) is the number of elements.\nA = {2, 4, 6, 8, 10} = {x : x is an even number, 2 ≤ x ≤ 10}\nTypes: finite, infinite, empty (Ø), equal, equivalent, disjoint.\nA set with n elements has 2ⁿ subsets.\nA' (complement): elements of U that are not in A\nA ∪ B (union): elements in A or B or both\nA ∩ B (intersection): elements in both A and B\nU = {1, 2, ..., 10}, A = {2, 4, 6, 8, 10}, B = {3, 6, 9}\nA ∪ B = {2, 3, 4, 6, 8, 9, 10}; A ∩ B = {6}; A' = {1, 3, 5, 7, 9}\nn(A ∪ B) = n(A) + n(B) - n(A ∩ B)",
+   "evaluation": "1. List the elements of {x : x is a prime number less than 12}.\n2. State whether the set of even prime numbers is empty. Give a reason.\n3. How many subsets has a set with 4 elements?\nUse U = {1, 2, 3, 4, 5, 6, 7, 8}, P = {1, 2, 3, 6} and Q = {2, 4, 6, 8} for numbers 4 to 6.\n4. Find P ∪ Q.\n5. Find P ∩ Q.\n6. Find P'.\nAnswers:\n1. 2, 3, 5, 7, 11\n2. No. The number 2 is even and prime, so the set is {2}.\n3. 16\n4. {1, 2, 3, 4, 6, 8}\n5. {2, 6}\n6. {4, 5, 7, 8}",
+   "conclusion": "Use the string loops again with two new conditions and let the class name the union, the intersection and the students in neither loop. Correct the common mix-up of the signs ∪ and ∩.",
+   "assignment": "1. List all the subsets of {x, y, z}.\n2. U = {whole numbers from 1 to 12}, M = {multiples of 3}, F = {factors of 12}. Find (a) M ∪ F (b) M ∩ F (c) (M ∪ F)'.\n3. If n(A) = 14, n(B) = 11 and n(A ∩ B) = 6, find n(A ∪ B).\n4. Give one everyday example each of an empty set and of an infinite set.\nAnswers:\n1. { }, {x}, {y}, {z}, {x, y}, {x, z}, {y, z}, {x, y, z}\n2. (a) {1, 2, 3, 4, 6, 9, 12} (b) {3, 6, 12} (c) {5, 7, 8, 10, 11}\n3. 19\n4. Answers vary, such as people 5 m tall; the whole numbers.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Venn diagram of A and B",
+     "alt": "A rectangle U with two overlapping circles. 2, 4, 8 and 10 are only in A, 6 is in both, 3 and 9 are only in B, and 1, 5 and 7 are outside."
+    }
+   ],
+   "same": "s1-maths-1-08"
+  },
+  {
+   "id": "s1-maths-2025-2-02",
+   "term": 2,
+   "week": 2,
+   "topic": "Sets",
+   "subtopic": "Venn diagrams and problems with two and three sets",
+   "minutes": 80,
+   "covers": [
+    "Sets"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. draw a Venn diagram for two or three sets\n2. shade or describe regions of a Venn diagram\n3. solve problems on two sets\n4. solve problems on three sets",
+   "materials": "Two and three loops of string or chalk circles on the floor, coloured chalk, number cards",
+   "previous_knowledge": "Students can find unions, intersections and complements and know n(A ∪ B) = n(A) + n(B) - n(A ∩ B).",
+   "introduction": "Tell this story: \"In a class of 40, the games master counted 25 footballers and 18 basketball players. 25 + 18 is 43, more than the class! He also found 7 students who play neither. Was he counting badly?\" Let students suggest an explanation: some play both games and were counted twice.",
+   "presentation": "Step 1: The diagram. A rectangle stands for the universal set U and circles inside it stand for the sets. Draw two overlapping circles A and B. Name the four regions: only A, only B, both (A ∩ B), and outside, which is (A ∪ B)'. Call out a region; a student shades it on the board.\n\nStep 2: A two-set problem. Example 1: solve the story. Let x students play both games. Draw Figure 1.\nFootball only: 25 - x\nBasketball only: 18 - x\nNeither: 7\nAlways fill the middle first. The regions add up to 40.\n(25 - x) + x + (18 - x) + 7 = 40\n50 - x = 40\nx = 10\nSo 10 play both, 15 play football only and 8 play basketball only.\nCheck: 15 + 10 + 8 + 7 = 40.\nEnd of the first period.\n\nStep 3: Three sets. Draw three overlapping circles in a rectangle. Count the regions: 8, including the outside. Point to the centre, which belongs to all three sets, and to the three petals that belong to exactly two sets.\nStress the wording. \"11 sell rice and beans\" includes those who sell all three. \"11 sell rice and beans only\" does not.\n\nStep 4: A three-set problem. Example 2: of 50 traders, 26 sell rice (R), 24 sell beans (B) and 20 sell garri (G). 11 sell rice and beans, 9 sell beans and garri, 8 sell rice and garri, and 4 sell all three. Find how many sell none of them, and how many sell exactly one.\nDraw the three circles and fill them as in Figure 2. Start from the centre: all three = 4.\nR and B only: 11 - 4 = 7\nB and G only: 9 - 4 = 5\nR and G only: 8 - 4 = 4\nR only: 26 - (7 + 4 + 4) = 11\nB only: 24 - (7 + 5 + 4) = 8\nG only: 20 - (4 + 5 + 4) = 7\nTotal inside the circles: 4 + 7 + 5 + 4 + 11 + 8 + 7 = 46\nNone: 50 - 46 = 4 traders\nExactly one: 11 + 8 + 7 = 26 traders\n\nStep 5: Formula as a check.\nn(R ∪ B ∪ G) = n(R) + n(B) + n(G) - n(R ∩ B) - n(B ∩ G) - n(R ∩ G) + n(R ∩ B ∩ G)\n= 26 + 24 + 20 - 11 - 9 - 8 + 4\n= 46\nAsk why the last number is added (it was counted three times and then removed three times).\nCommon mistakes: writing 11 in the petal instead of 7, and forgetting the outside region.\n\nBoard summary:\nIn a Venn diagram the rectangle is the universal set and the circles are its subsets.\nTwo sets make 4 regions; three sets make 8 regions.\nAlways fill the diagram from the centre outwards.\nExample 1: 40 students, 25 football, 18 basketball, 7 neither, x both.\n(25 - x) + x + (18 - x) + 7 = 40; 50 - x = 40; x = 10\nExample 2: with 4 in the centre and 11, 9 and 8 in pairs, the petals are 7, 5 and 4. Then R only 11, B only 8, G only 7. Total 46, none 4.\nn(A ∪ B ∪ C) = n(A) + n(B) + n(C) - n(A ∩ B) - n(B ∩ C) - n(A ∩ C) + n(A ∩ B ∩ C)\n\"A and B\" includes all three; \"A and B only\" does not.",
+   "evaluation": "1. How many regions has a Venn diagram of two overlapping sets, counting the outside?\n2. In a group of 35 people everyone speaks Hausa or Yoruba. 20 speak Hausa and 22 speak Yoruba. How many speak both?\n3. In number 2, how many speak only Hausa?\n4. Of 60 farmers, 38 grow yam, 30 grow maize and 5 grow neither. How many grow both?\n5. In three sets, 13 like tea and milk, and 5 of these also like cocoa. How many like tea and milk but not cocoa?\n6. n(A) = 12, n(B) = 10, n(C) = 9, each pair has 4 in common and 2 are in all three. Find n(A ∪ B ∪ C).\nAnswers:\n1. 4\n2. 20 + 22 - 35 = 7\n3. 13\n4. 38 + 30 - x = 55, x = 13\n5. 8\n6. 31 - 12 + 2 = 21",
+   "conclusion": "Return to the games master and let a student explain to him, with the diagram, why his figures are correct. Repeat the working rule: centre first, then pairs, then singles, then the outside.",
+   "assignment": "1. In a class of 45, 28 offer Biology, 25 offer Economics and 6 offer neither. Draw a Venn diagram and find how many offer (a) both (b) Economics only.\n2. 100 people were asked about three newspapers X, Y and Z. 50 read X, 40 read Y, 35 read Z, 15 read X and Y, 12 read Y and Z, 18 read X and Z, and 8 read all three. Find how many read (a) none (b) X only (c) exactly two.\n3. Draw a Venn diagram of two overlapping sets P and Q in a universal set and shade the region P ∩ Q'. Describe the region in words.\nAnswers:\n1. (a) 28 + 25 - 39 = 14 (b) 11\n2. (a) Readers = 50 + 40 + 35 - 15 - 12 - 18 + 8 = 88, so 12 read none (b) 50 - 7 - 10 - 8 = 25 (c) 7 + 4 + 10 = 21\n3. The part of circle P that is outside circle Q: elements in P but not in Q",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Football and basketball",
+     "alt": "A rectangle for the class with two overlapping circles: 25 − x only football, x both, 18 − x only basketball, 7 outside."
+    },
+    {
+     "n": 2,
+     "title": "Rice, beans and garri",
+     "alt": "Three overlapping circles R, B and G in a rectangle. Centre 4; R and B only 7; B and G only 5; R and G only 4; R only 11; B only 8; G only 7; outside 4."
+    }
+   ],
+   "same": "s1-maths-1-09"
+  },
+  {
+   "id": "s1-maths-2025-2-03",
+   "term": 2,
+   "week": 3,
+   "topic": "Logical Reasoning",
+   "subtopic": "Statements, truth values, negation and compound statements",
+   "minutes": 80,
+   "covers": [
+    "Logic"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. decide whether a sentence is a logical statement and give its truth value\n2. write the negation of a statement\n3. form compound statements with \"and\" and \"or\"\n4. complete truth tables for negation, conjunction and disjunction",
+   "materials": "Sentence cards, two cards marked T and F for each pair of students",
+   "previous_knowledge": "Students know sets, union and intersection, and can judge simple facts as true or false.",
+   "introduction": "Hand out T and F cards. Read quickly: \"Lagos is a city in Nigeria.\" \"7 is an even number.\" \"Close the door!\" \"What is your name?\" Students raise T or F. At the last two they will hesitate. Ask: \"Why could you not raise a card?\" (They are neither true nor false.)",
+   "presentation": "Step 1: Statements. In logic a statement (or proposition) is a sentence that is either true or false, but not both. Questions, commands, wishes and exclamations are not statements. \"x + 3 = 10\" is open: we cannot judge it until x is known. Truth value: T for true, F for false. We use letters p, q, r for statements.\np: 12 is a multiple of 3 (T)\nq: A triangle has four sides (F)\nLet pairs write two true statements, one false statement and one sentence that is not a statement.\n\nStep 2: Negation. The negation of p, written ~p and read \"not p\", has the opposite truth value.\np: Bitrus is present. ~p: Bitrus is not present.\nTake care with \"all\" and \"some\".\nStatement: All students are punctual.\nWrong negation: No student is punctual.\nCorrect negation: Not all students are punctual; that is, at least one student is not punctual.\nIn the same way, the negation of x > 5 is x ≤ 5, not x < 5.\nTruth table:\np | ~p\nT | F\nF | T\n\nStep 3: Conjunction, \"and\". p ∧ q is true only when both parts are true.\np: 2 is prime (T); q: 2 is odd (F). \"2 is prime and odd\" is false.\nStory: \"Mother says: finish your homework and wash the plates, and you may watch football.\" Doing one job is not enough.\nEnd of the first period.\n\nStep 4: Disjunction, \"or\". p ∨ q is true when at least one part is true. In logic \"or\" includes both.\n\"2 is prime or odd\" is true.\nBuild the tables with the class, asking for each line.\np | q | p ∧ q | p ∨ q\nT | T | T | T\nT | F | F | T\nF | T | F | T\nF | F | F | F\nCompare with sets: ∧ is like ∩ and ∨ is like ∪.\n\nStep 5: A longer table. Example: complete the table of ~p ∨ q.\np | q | ~p | ~p ∨ q\nT | T | F | T\nT | F | F | F\nF | T | T | T\nF | F | T | T\nExplain: write the column of ~p first, then join it with q. Two statements make 4 lines, three statements would make 8 (2³).\n\nStep 6: Truth card game. Call p and q for two volunteers, who raise T or F as they like. The class calls out the value of p ∧ q, then of p ∨ q. Change volunteers quickly. The most common mistake is calling \"or\" false when both are true.\n\nBoard summary:\nA statement is a sentence that is either true (T) or false (F), not both.\nQuestions, commands and exclamations are not statements.\nNegation ~p: \"not p\"; it has the opposite truth value.\nNegation of \"All students are punctual\": \"Not all students are punctual\".\nConjunction p ∧ q (\"p and q\"): true only when both are true\nDisjunction p ∨ q (\"p or q\"): false only when both are false\np | q | p ∧ q | p ∨ q\nT | T | T | T\nT | F | F | T\nF | T | F | T\nF | F | F | F\nn simple statements need 2ⁿ lines in a truth table.",
+   "evaluation": "1. Which of these are statements? (a) Bring the book. (b) 9 is a prime number. (c) Abuja is in Nigeria. (d) How old are you?\n2. State the truth value of each statement in number 1.\n3. Write the negation of \"The bus is late\".\n4. Write the negation of \"Some birds cannot fly\".\n5. p is true and q is false. State the truth values of p ∧ q, p ∨ q and ~q.\n6. When is p ∨ q false?\nAnswers:\n1. (b) and (c)\n2. (b) F (c) T\n3. The bus is not late.\n4. All birds can fly. (Or: no bird is unable to fly.)\n5. F, T, T\n6. Only when both p and q are false",
+   "conclusion": "Ask students to explain in plain words the difference between \"and\" and \"or\" in logic. Point out that lawyers, programmers and doctors all use this kind of careful reasoning.",
+   "assignment": "1. Write three statements with their truth values and two sentences that are not statements.\n2. Write the negation of: (a) x is greater than 7 (b) All goats are white.\n3. Let p: \"It is raining\" and q: \"The road is wet\". Write in words: (a) p ∧ q (b) ~p ∨ q (c) ~(p ∧ q).\n4. Draw the truth table of p ∧ ~q.\nAnswers:\n2. (a) x is less than or equal to 7 (b) Not all goats are white (at least one goat is not white).\n3. (a) It is raining and the road is wet. (b) It is not raining or the road is wet. (c) It is not true that it is raining and the road is wet.\n4. Lines TT, TF, FT, FF give F, T, F, F.\nNumber 1: answers vary.",
+   "same": "s1-maths-2-06"
+  },
+  {
+   "id": "s1-maths-2025-2-04",
+   "term": 2,
+   "week": 4,
+   "topic": "Logical Reasoning",
+   "subtopic": "Conditional statements, converse, inverse and contrapositive; valid arguments",
+   "minutes": 80,
+   "covers": [
+    "Logic"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. identify the hypothesis and the conclusion of a conditional statement\n2. draw the truth table of p ⇒ q and p ⇔ q\n3. write the converse, inverse and contrapositive of a conditional statement\n4. test simple arguments with a Venn diagram or the chain rule",
+   "materials": "Card strips with \"If ..., then ...\" sentences, chalk of two colours",
+   "previous_knowledge": "Students know statements, negation, truth tables and Venn diagrams.",
+   "introduction": "Tell this story: \"A principal says: If it rains, the assembly will be held in the hall. On Tuesday the assembly is held in the hall. Tamuno says: so it rained on Tuesday. Is he right?\" Take a vote. Somebody may see another reason: the field was being used. Leave the question open and return to it in Step 3.",
+   "presentation": "Step 1: Conditional statements. \"If p, then q\" is written p ⇒ q and read \"p implies q\". p is the hypothesis (what is given) and q is the conclusion.\nIf a shape is a square, then it has four sides.\nHypothesis: a shape is a square. Conclusion: it has four sides.\n\nStep 2: Truth table of p ⇒ q. Think of a promise: \"If you win the race, I will give you ₦500.\" When is the promise broken? Only when you win and I do not pay.\np | q | p ⇒ q\nT | T | T\nT | F | F\nF | T | T\nF | F | T\nIf you did not win, I have not broken my promise, whether I pay or not.\np ⇔ q, \"p if and only if q\", is true when both have the same truth value: T, F, F, T.\nExample: a triangle is equilateral if and only if its three angles are equal.\nEnd of the first period.\n\nStep 3: Three relatives of p ⇒ q. Take: \"If a number ends in 0, then it is divisible by 5.\" (T)\nConverse, q ⇒ p: If a number is divisible by 5, then it ends in 0. (F, think of 15)\nInverse, ~p ⇒ ~q: If a number does not end in 0, then it is not divisible by 5. (F, 15 again)\nContrapositive, ~q ⇒ ~p: If a number is not divisible by 5, then it does not end in 0. (T)\nA statement and its contrapositive always have the same truth value. The converse need not be true. One example that fails, a counterexample, is enough to prove a statement false.\nBack to the principal: Tamuno used the converse. The assembly may be in the hall for another reason, so he is not right.\n\nStep 4: Valid arguments. An argument has premises and a conclusion. It is valid if the conclusion must follow from the premises.\nExample 1: Premise 1: All nurses are kind. Premise 2: Ladi is a nurse. Conclusion: Ladi is kind. Draw Figure 1, left: the circle N inside the circle K and a point L inside N. L is certainly inside K, so the argument is valid.\nExample 2: All nurses are kind. Ladi is kind. Conclusion: Ladi is a nurse. L may lie in K but outside N (Figure 1, right). Not valid.\nA valid argument can have a false premise.\n\nStep 5: Chain rule. If p ⇒ q and q ⇒ r, then p ⇒ r.\nIf I read, I will pass. If I pass, my father will be happy. So if I read, my father will be happy.\n\nBoard summary:\np ⇒ q means \"if p, then q\". p is the hypothesis; q is the conclusion.\np ⇒ q is false only when p is true and q is false.\np | q | p ⇒ q | p ⇔ q\nT | T | T | T\nT | F | F | F\nF | T | T | F\nF | F | T | T\nConverse: q ⇒ p\nInverse: ~p ⇒ ~q\nContrapositive: ~q ⇒ ~p (same truth value as p ⇒ q)\nA counterexample is one case that shows a statement to be false.\nAn argument is valid if the conclusion must follow from the premises.\nAll A are B; x is in A; therefore x is in B: valid.\nAll A are B; x is in B; therefore x is in A: not valid.\nChain rule: if p ⇒ q and q ⇒ r, then p ⇒ r.",
+   "evaluation": "1. State the hypothesis and conclusion: \"If Bala is late, then he misses the test.\"\n2. When is p ⇒ q false?\n3. Write the converse of \"If x = 4, then x² = 16\". Is the converse true?\n4. Write the contrapositive of \"If it is a goat, then it has four legs\".\n5. Valid or not? All squares are rectangles. ABCD is a rectangle. So ABCD is a square.\n6. Give a conclusion by the chain rule: If the rain fails, the maize dies. If the maize dies, food becomes dear.\nAnswers:\n1. Hypothesis: Bala is late. Conclusion: he misses the test.\n2. Only when p is true and q is false\n3. If x² = 16, then x = 4. False, because x may be -4.\n4. If it does not have four legs, then it is not a goat.\n5. Not valid\n6. If the rain fails, food becomes dear.",
+   "conclusion": "Ask students for an example from daily life in which people wrongly use the converse, such as \"The baby is crying, so she must be hungry; hungry babies cry.\" Encourage them to ask: \"Must it follow?\"",
+   "assignment": "1. For \"If a shape is a rectangle, then it has four right angles\", write (a) the converse (b) the inverse (c) the contrapositive.\n2. Draw the truth table of ~q ⇒ ~p and compare it with that of p ⇒ q.\n3. Test with a Venn diagram: All traders in this market pay a levy. Musa pays a levy. Therefore Musa is a trader in this market.\nAnswers:\n1. (a) If a shape has four right angles, then it is a rectangle. (b) If a shape is not a rectangle, then it does not have four right angles. (c) If a shape does not have four right angles, then it is not a rectangle.\n2. Both give T, F, T, T.\n3. Not valid; Musa may pay for another reason and lie outside the circle of traders.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Testing two arguments with circles",
+     "alt": "Both drawings have circle N inside circle K. Left: the point L is in N and so in K. Right: L is in K but outside N."
+    }
+   ],
+   "same": "s1-maths-2-07"
+  },
+  {
+   "id": "s1-maths-2025-2-05",
+   "term": 2,
+   "week": 5,
+   "topic": "Simple Equations and Change of Subject",
+   "subtopic": "Linear equations with brackets and fractions; changing the subject of a formula",
+   "minutes": 80,
+   "covers": [
+    "Simple Equations and Variations"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. solve linear equations that contain brackets and fractions\n2. form and solve linear equations from word problems\n3. change the subject of a formula\n4. substitute numbers into a rearranged formula",
+   "materials": "Formula cards such as v = u + at and A = 1/2 bh, chalk",
+   "previous_knowledge": "Students can solve simple equations of the type 3x + 5 = 26 and can expand brackets.",
+   "introduction": "Undressing puzzle: \"In the morning you put on socks, then shoes, then laces. In what order do you take them off?\" (Laces, shoes, socks.) \"Solving an equation and changing the subject of a formula work the same way. We undo the last thing first.\"",
+   "presentation": "Step 1: Brackets. Example 1: solve 5(x - 2) = 3(x + 4).\n5x - 10 = 3x + 12\n5x - 3x = 12 + 10\n2x = 22\nx = 11\nCheck: 5 × 9 = 45 and 3 × 15 = 45.\n\nStep 2: Fractions. Multiply every term by the LCM of the denominators.\nExample 2: (x + 3)/2 + (x - 1)/3 = 7\nLCM = 6\n3(x + 3) + 2(x - 1) = 42\n3x + 9 + 2x - 2 = 42\n5x + 7 = 42\n5x = 35\nx = 7\nExample 3: (2x + 1)/3 - (x - 2)/4 = 5\nLCM = 12\n4(2x + 1) - 3(x - 2) = 60\n8x + 4 - 3x + 6 = 60\n5x = 50\nx = 10\nPoint to the + 6: a minus before a fraction works on the whole numerator. Forgetting this is the most common error. Another common error is not multiplying the 5 by 12.\n\nStep 3: Word problem. Example 4: a father is 4 times as old as his son. In 6 years he will be 3 times as old. Find their ages now.\nSon x years, father 4x years. In 6 years: x + 6 and 4x + 6.\n4x + 6 = 3(x + 6)\n4x + 6 = 3x + 18\nx = 12\nThe son is 12 years old and the father is 48. Check: 54 = 3 × 18.\nEnd of the first period.\n\nStep 4: Subject of a formula. In v = u + at the subject is v; it stands alone on one side. To make another letter the subject, undo the operations one by one.\nExample 5: make a the subject of v = u + at.\nv - u = at\na = (v - u)/t\nExample 6: make r the subject of V = πr²h.\nr² = V/(πh)\nr = √(V/(πh))\nWe take the positive root because r is a length.\n\nStep 5: Subject in two places. Example 7: make x the subject of y = (x + a)/(x - b).\ny(x - b) = x + a\nxy - by = x + a\nxy - x = a + by (collect the terms with x)\nx(y - 1) = a + by (factorise)\nx = (a + by)/(y - 1)\nLet students repeat the four actions: clear the fraction, expand, collect, factorise.\n\nStep 6: Substitute. From Example 5, if v = 30, u = 6 and t = 8, a = (30 - 6)/8 = 24/8 = 3.\nPairs make h the subject of A = 1/2 bh (h = 2A/b) and find h when A = 45 and b = 10 (h = 9).\n\nBoard summary:\nTo solve an equation with fractions, multiply every term by the LCM.\n(x + 3)/2 + (x - 1)/3 = 7\n3(x + 3) + 2(x - 1) = 42\n5x + 7 = 42\nx = 7\nA minus sign before a fraction changes the sign of every term of its numerator.\nThe subject of a formula stands alone on one side. To change it, do the same to both sides and undo step by step.\nv = u + at gives a = (v - u)/t\nV = πr²h gives r = √(V/(πh))\nIf the new subject appears twice: clear fractions, expand, collect its terms on one side, factorise, divide.\ny = (x + a)/(x - b) gives x = (a + by)/(y - 1)",
+   "evaluation": "1. Solve 4(x + 1) = 2x + 18.\n2. Solve x/2 + x/5 = 14.\n3. Solve (3x - 1)/4 - (x + 1)/6 = 1.\n4. Make t the subject of v = u + at.\n5. Make l the subject of P = 2(l + b).\n6. Make x the subject of ax = bx + c.\nAnswers:\n1. x = 7\n2. 7x/10 = 14, x = 20\n3. 3(3x - 1) - 2(x + 1) = 12; 7x = 17; x = 17/7 = 2 3/7\n4. t = (v - u)/a\n5. l = P/2 - b, or (P - 2b)/2\n6. x = c/(a - b)",
+   "conclusion": "Let students name the last thing done to the letter in three formulas and say how to undo it. Remind them of the order: laces, shoes, socks.",
+   "assignment": "1. Solve: (a) 3(2x - 5) = 4x + 7 (b) (x - 1)/3 + (x + 2)/4 = 3.\n2. Ladi bought some pencils at ₦60 each and twice as many biros at ₦100 each. She paid ₦1,820. How many pencils did she buy?\n3. Make the letter in brackets the subject: (a) I = PRT/100 (R) (b) T = 2π√(l/g) (l).\n4. Make u the subject of 1/f = 1/u + 1/v.\nAnswers:\n1. (a) x = 11 (b) 7x + 2 = 36, x = 34/7 = 4 6/7\n2. 60x + 200x = 1,820, x = 7 pencils\n3. (a) R = 100I/(PT) (b) l = gT²/(4π²)\n4. 1/u = (v - f)/(fv), so u = fv/(v - f)",
+   "same": "s1-maths-1-10"
+  },
+  {
+   "id": "s1-maths-2025-2-06",
+   "term": 2,
+   "week": 6,
+   "topic": "Variation",
+   "subtopic": "Direct and inverse variation",
+   "minutes": 80,
+   "covers": [
+    "Simple Equations and Variations"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. explain direct and inverse variation with everyday examples\n2. write a variation statement as an equation with a constant\n3. find the constant of variation and the formula connecting two quantities\n4. solve problems on direct and inverse variation",
+   "materials": "Price table of exercise books, twelve bottle tops for sharing, chalk",
+   "previous_knowledge": "Students can solve simple equations and change the subject of a formula.",
+   "introduction": "Draw two short tables. Table 1: loaves 1, 2, 3; cost ₦900, ₦1,800, ₦2,700. Table 2: 12 bottle tops shared by 2, 3, 4 or 6 children; each gets 6, 4, 3 or 2. Ask: \"In which table do both numbers grow together? In which table does one fall as the other grows?\" Let students give more examples of each kind.",
+   "presentation": "Step 1: Direct variation. y varies directly as x if y/x is always the same number. We write y ∝ x, and y = kx, where k is the constant of variation. In Table 1, cost ÷ loaves = 900 each time.\nFour steps for every problem: write the relation with k; use the given pair to find k; write the formula; use it.\nExample 1: the cost C naira of printing varies directly as the number n of pages. Nine pages cost ₦1,350. Find the cost of 14 pages.\nC = kn\n1,350 = 9k, k = 150\nC = 150n\nC = 150 × 14 = ₦2,100\n\nStep 2: Direct variation with powers. Example 2: y varies directly as the square of x. y = 45 when x = 3. Find y when x = 4, and x when y = 125 (x positive).\ny = kx²\n45 = 9k, k = 5\ny = 5x²\nWhen x = 4: y = 5 × 16 = 80\nWhen y = 125: x² = 25, x = 5\nAsk: \"If x is doubled, what happens to y?\" (It becomes 4 times as large.)\nEnd of the first period.\n\nStep 3: Inverse variation. y varies inversely as x if xy is always the same. We write y ∝ 1/x, so y = k/x. In Table 2, 2 × 6 = 3 × 4 = 4 × 3 = 6 × 2 = 12. Draw Figure 1 to compare the two kinds: a straight line through 0 and a falling curve.\nExample 3: 6 workers dig a trench in 10 days. How long will 15 workers take at the same rate?\nLet t days be the time for m workers.\nt = k/m\n10 = k/6, k = 60\nt = 60/m\nt = 60/15 = 4 days\nAsk before working: \"Should the answer be more or less than 10?\"\n\nStep 4: Inverse variation with a root. Example 4: P varies inversely as the square root of Q. P = 6 when Q = 9. Find P when Q = 36.\nP = k/√Q\n6 = k/3, k = 18\nP = 18/√36 = 18/6 = 3\n\nStep 5: Direct or inverse? Read out these pairs. Students raise a right hand for direct and a left hand for inverse: distance and time at a steady speed (direct); speed and time for a fixed journey (inverse); mass of rice and its cost (direct); number of taps and time to fill a tank (inverse).\nCommon mistakes: leaving out k, and squaring k together with x.\n\nBoard summary:\nDirect variation: y ∝ x, y = kx (y/x is constant)\nInverse variation: y ∝ 1/x, y = k/x (xy is constant)\nSteps: 1. Write the equation with k. 2. Find k. 3. Write the formula. 4. Answer the question.\nC ∝ n: 1,350 = 9k, k = 150, C = 150n. For n = 14, C = ₦2,100\ny ∝ x²: 45 = 9k, k = 5, y = 5x². For x = 4, y = 80\nt ∝ 1/m: 10 = k/6, k = 60, t = 60/m. For m = 15, t = 4 days\nP ∝ 1/√Q: 6 = k/3, k = 18, P = 18/√Q. For Q = 36, P = 3",
+   "evaluation": "1. y ∝ x and y = 24 when x = 8. Find the formula for y.\n2. In number 1, find y when x = 15.\n3. p varies inversely as q, and p = 10 when q = 6. Find p when q = 15.\n4. y varies as the square of x, and y = 32 when x = 4. Find y when x = 7.\n5. Direct or inverse: the number of workers and the days needed for a fixed job?\n6. 8 equal taps fill a tank in 45 minutes. How long will 12 such taps take?\nAnswers:\n1. y = 3x\n2. 45\n3. 4\n4. y = 2x², so 98\n5. Inverse\n6. 30 minutes",
+   "conclusion": "Ask students to describe direct variation with the word \"ratio\" (constant y/x) and inverse variation with the word \"product\" (constant xy). Go over the four steps once more.",
+   "assignment": "1. y varies directly as the square root of x. y = 20 when x = 16. Find (a) y when x = 49 (b) x when y = 50.\n2. A journey takes 5 hours at 60 km/h. How long does it take at 75 km/h?\n3. y varies inversely as the square of x. y = 9 when x = 2. Find y when x = 3.\n4. The area of a circle varies as the square of its radius. What happens to the area when the radius is made 3 times as long?\nAnswers:\n1. y = 5√x (a) 35 (b) 100\n2. 4 hours\n3. y = 36/x², so y = 4\n4. It becomes 9 times as large.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Direct and inverse variation as graphs",
+     "alt": "Left: a straight line through 0 for the cost of 1, 2 and 3 loaves. Right: a falling curve for 12 bottle tops shared among 2, 3, 4 and 6 children."
+    }
+   ],
+   "same": "s1-maths-2-01"
+  },
+  {
+   "id": "s1-maths-2025-2-07",
+   "term": 2,
+   "week": 7,
+   "topic": "Variation",
+   "subtopic": "Joint and partial variation",
+   "minutes": 80,
+   "covers": [
+    "Simple Equations and Variations"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. write joint variation statements as equations and solve problems on them\n2. recognise partial variation in everyday charges\n3. form two equations and find the two constants in a partial variation\n4. tell joint variation from partial variation",
+   "materials": "Sample bill for a small party or a taxi fare list written on cardboard, chalk",
+   "previous_knowledge": "Students can solve problems on direct and inverse variation; they met pairs of equations in junior secondary school.",
+   "introduction": "Say: \"A hall costs ₦20,000 for a day even if nobody comes. Food costs ₦1,250 for each guest. If the number of guests is doubled, does the total cost double?\" Let students calculate for 10 and 20 guests (₦32,500 and ₦45,000). \"It grows, but it does not double. This is not direct variation. What is it?\"",
+   "presentation": "Step 1: Joint variation. A quantity may depend on two or more others multiplied or divided together. \"z varies jointly as x and y\" means z = kxy. The area of a triangle varies jointly as the base and the height; there k = 1/2.\nExample 1: z varies jointly as x and y. z = 60 when x = 4 and y = 5. Find z when x = 6 and y = 7.\nz = kxy\n60 = k × 4 × 5, k = 3\nz = 3 × 6 × 7 = 126\n\nStep 2: Direct and inverse together. Example 2: A varies directly as x and inversely as the square of y. A = 15 when x = 20 and y = 2. Find A when x = 32 and y = 4.\nA = kx/y²\n15 = k × 20/4 = 5k\nk = 3\nA = 3 × 32/16 = 6\nThere is only one constant, because everything is joined by × and ÷.\nEnd of the first period.\n\nStep 3: Partial variation. Here a quantity is the sum of parts, and each part has its own constant. In the party story, total = fixed part + part that varies as the number of guests: C = a + bn. Two constants need two pieces of information.\nExample 3: the cost C of a party is partly constant and partly varies as the number n of guests. 40 guests cost ₦70,000 and 100 guests cost ₦145,000. Find the cost for 60 guests.\nC = a + bn\na + 40b = 70,000 (1)\na + 100b = 145,000 (2)\n(2) - (1): 60b = 75,000, b = 1,250\nFrom (1): a = 70,000 - 50,000 = 20,000\nC = 20,000 + 1,250n\nFor n = 60: C = 20,000 + 75,000 = ₦95,000\nAsk what 20,000 and 1,250 mean (the hall; food for one guest). Draw Figure 1: the line does not start from 0, because the hall is paid for even without guests.\n\nStep 4: Two varying parts. Example 4: y is partly proportional to x and partly to the square of x. y = 14 when x = 2 and y = 27 when x = 3. Find y when x = 5.\ny = ax + bx²\n2a + 4b = 14, so a + 2b = 7 (1)\n3a + 9b = 27, so a + 3b = 9 (2)\n(2) - (1): b = 2, then a = 3\ny = 3x + 2x²\nWhen x = 5: y = 15 + 50 = 65\nCheck the given pair: 3 × 3 + 2 × 9 = 27.\n\nStep 5: Joint or partial? Students decide: electricity bill with a fixed charge (partial); interest from principal, rate and time (joint); volume of a cylinder from radius and height (joint); taxi with a starting charge (partial). Clue words: \"jointly\" or \"and inversely\" mean one constant; \"partly ... and partly ...\" means two constants.\n\nBoard summary:\nJoint variation: quantities joined by × or ÷, one constant.\nz varies jointly as x and y: z = kxy\nA varies directly as x and inversely as y²: A = kx/y²\nPartial variation: parts joined by +, a constant for each part.\nC is partly constant and partly varies as n: C = a + bn\na + 40b = 70,000 and a + 100b = 145,000\n60b = 75,000, b = 1,250, a = 20,000\nC = 20,000 + 1,250n; for n = 60, C = ₦95,000\ny is partly as x and partly as x²: y = ax + bx²\nUse two given facts to form two equations, then subtract to find the constants.",
+   "evaluation": "1. z varies jointly as x and y. z = 36 when x = 3 and y = 4. Find the formula.\n2. In number 1, find z when x = 5 and y = 6.\n3. P varies directly as T and inversely as V. P = 100 when T = 300 and V = 6. Find P when T = 350 and V = 5.\n4. E is partly constant and partly varies as n. E = 800 when n = 10 and E = 1,250 when n = 25. Find the formula.\n5. In number 4, find E when n = 40.\n6. How many constants are there in \"y is partly constant and partly varies as x²\"?\nAnswers:\n1. z = 3xy\n2. 90\n3. k = 2, P = 2 × 350/5 = 140\n4. E = 500 + 30n\n5. 1,700\n6. Two",
+   "conclusion": "Return to the party question. Let a student explain why doubling the guests does not double the cost. Ask the class for one new example each of joint and partial variation.",
+   "assignment": "1. M varies jointly as a and the square of b. M = 96 when a = 2 and b = 4. Find M when a = 5 and b = 2.\n2. y is partly constant and partly varies as the square of x. y = 8 when x = 1 and y = 32 when x = 3. Find y when x = 4.\n3. A taxi fare is partly constant and partly varies as the distance. A 4 km trip costs ₦1,100 and a 9 km trip costs ₦1,850. Find the fare for 15 km.\nAnswers:\n1. M = 3ab², so 60\n2. y = 5 + 3x², so 53\n3. F = 500 + 150d, so ₦2,750",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Cost of a party: partial variation",
+     "alt": "A straight line that starts at 20 thousand naira for no guests and passes through (40, 70), (60, 95) and (100, 145)."
+    }
+   ],
+   "same": "s1-maths-2-02"
+  },
+  {
+   "id": "s1-maths-2025-2-08",
+   "term": 2,
+   "week": 8,
+   "topic": "Quadratic Equations",
+   "subtopic": "Factorising quadratic expressions and solving quadratic equations by factors",
+   "minutes": 80,
+   "covers": [
+    "Quadratic Equations"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. recognise a quadratic expression and a quadratic equation\n2. factorise quadratic expressions, including the difference of two squares\n3. use the zero product rule\n4. solve quadratic equations by factorisation and check the roots",
+   "materials": "Paper tiles for area models: large squares (x²), strips (x) and small squares (1); chalk",
+   "previous_knowledge": "Students can expand brackets such as 3(x + 2) and can find factors of a number.",
+   "introduction": "Number riddle: \"I am thinking of two numbers. Their product is 12 and their sum is 7.\" (3 and 4.) \"Product 12, sum 8.\" (2 and 6.) \"Product -15, sum -2.\" (-5 and 3.) After three rounds say: \"If you can play this game, you can already factorise quadratics.\"",
+   "presentation": "Step 1: Expand first. (x + 3)(x + 4) = x² + 4x + 3x + 12 = x² + 7x + 12. An expression whose highest power is x² is quadratic. Show the tiles for x² + 7x + 12 making a rectangle x + 3 by x + 4 and draw Figure 1. Factorising is going back from the area to the sides.\n\nStep 2: Factorising x² + bx + c. Find two numbers with product c and sum b.\nExample 1: x² + 7x + 12: product 12, sum 7: 3 and 4.\n= (x + 3)(x + 4)\nExample 2: x² - 2x - 15: product -15, sum -2: -5 and 3.\n= (x - 5)(x + 3)\nSigns: if c is positive, the two numbers have the same sign as b; if c is negative, their signs differ.\n\nStep 3: Factorising ax² + bx + c. Multiply a by c, split the middle term and group.\nExample 3: 6x² + x - 2\nProduct 6 × (-2) = -12, sum 1: 4 and -3.\n= 6x² + 4x - 3x - 2\n= 2x(3x + 2) - 1(3x + 2)\n= (3x + 2)(2x - 1)\nDifference of two squares: a² - b² = (a - b)(a + b).\nx² - 49 = (x - 7)(x + 7)\nEnd of the first period.\n\nStep 4: The zero product rule. Ask: \"Two numbers multiply to give 0. What do you know about them?\" At least one of them is 0. This rule solves equations.\nExample 4: solve x² - 2x - 15 = 0.\n(x - 5)(x + 3) = 0\nx - 5 = 0 or x + 3 = 0\nx = 5 or x = -3\nCheck: 25 - 10 - 15 = 0 and 9 + 6 - 15 = 0. The solutions are called the roots.\nExample 5: solve 6x² + x = 2. First make one side 0.\n6x² + x - 2 = 0\n(3x + 2)(2x - 1) = 0\nx = -2/3 or x = 1/2\n\nStep 5: Two traps. Trap 1: x² = 7x. If we divide by x we lose a root.\nx² - 7x = 0\nx(x - 7) = 0\nx = 0 or x = 7\nTrap 2: (x - 1)(x - 2) = 6 does not mean x - 1 = 6. Expand first:\nx² - 3x + 2 = 6\nx² - 3x - 4 = 0\n(x - 4)(x + 1) = 0\nx = 4 or x = -1\nStudents solve x² + 9x + 14 = 0 on their own (x = -2 or x = -7).\n\nBoard summary:\nGeneral form of a quadratic equation: ax² + bx + c = 0, where a is not 0.\nTo factorise x² + bx + c, find two numbers with product c and sum b.\nx² + 7x + 12 = (x + 3)(x + 4)\nx² - 2x - 15 = (x - 5)(x + 3)\nFor ax² + bx + c, find two numbers with product ac and sum b, split the middle term and group.\n6x² + x - 2 = 6x² + 4x - 3x - 2 = (3x + 2)(2x - 1)\na² - b² = (a - b)(a + b)\nIf P × Q = 0, then P = 0 or Q = 0.\nx² - 2x - 15 = 0: (x - 5)(x + 3) = 0, so x = 5 or x = -3\nAlways bring all terms to one side before factorising. Never divide by x.",
+   "evaluation": "1. Factorise x² + 9x + 20.\n2. Factorise 4x² - 25.\n3. Solve x² - 5x + 6 = 0.\n4. Solve x² + 3x - 28 = 0.\n5. Solve 2x² - 7x + 3 = 0.\n6. Solve 5x² = 20x.\nAnswers:\n1. (x + 4)(x + 5)\n2. (2x - 5)(2x + 5)\n3. x = 2 or x = 3\n4. x = 4 or x = -7\n5. (2x - 1)(x - 3) = 0, x = 1/2 or x = 3\n6. x = 0 or x = 4",
+   "conclusion": "Ask why one side must be zero before we factorise. Let a student explain with (x - 1)(x - 2) = 6. Remind the class that putting each root back into the equation takes only one line.",
+   "assignment": "1. Factorise: (a) x² - 11x + 24 (b) 3x² + 10x - 8 (c) x² - 81.\n2. Solve: (a) x² + 6x + 9 = 0 (b) 3x² + 10x - 8 = 0 (c) (x - 2)(x + 3) = 14.\n3. Write a quadratic equation of your own whose roots are whole numbers and solve it.\nAnswers:\n1. (a) (x - 3)(x - 8) (b) (3x - 2)(x + 4) (c) (x - 9)(x + 9)\n2. (a) x = -3 twice (b) x = 2/3 or x = -4 (c) x² + x - 20 = 0, x = 4 or x = -5\n3. Answers vary; check by substitution.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "x² + 7x + 12 as a rectangle",
+     "alt": "One large square x², 4 strips and 3 strips of area x and 12 small squares form a rectangle with sides x + 4 and x + 3."
+    }
+   ],
+   "same": "s1-maths-2-03"
+  },
+  {
+   "id": "s1-maths-2025-2-09",
+   "term": 2,
+   "week": 9,
+   "topic": "Quadratic Graphs",
+   "subtopic": "Drawing the graph of a quadratic function and solving equations from it",
+   "minutes": 80,
+   "covers": [
+    "Quadratic Equations"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. prepare a table of values for a quadratic function\n2. draw a smooth quadratic graph with a suitable scale\n3. read the roots, the least or greatest value and the line of symmetry\n4. use the graph to solve related equations",
+   "materials": "Graph paper or squared paper, ruler, sharp pencils, graph board or squares drawn on the chalkboard",
+   "previous_knowledge": "Students can plot points and draw straight line graphs, and can substitute negative numbers.",
+   "introduction": "Throw a crumpled paper ball gently to a student and ask the class to trace its path in the air with a finger. \"Is it a straight line? Does it have a highest point? Is the way down like the way up?\" Draw the curve. Tell them that this curve is called a parabola and that it comes from equations with x².",
+   "presentation": "Step 1: Table of values. Draw the graph of y = x² - 2x - 3 for values of x from -2 to 4. Fill the table row by row with the class.\nx: -2 | -1 | 0 | 1 | 2 | 3 | 4\nx²: 4 | 1 | 0 | 1 | 4 | 9 | 16\n-2x: 4 | 2 | 0 | -2 | -4 | -6 | -8\n-3: -3 | -3 | -3 | -3 | -3 | -3 | -3\ny: 5 | 0 | -3 | -4 | -3 | 0 | 5\nAsk what pattern they see in the y row (it goes down and comes back the same way). Common mistake: writing (-2)² as -4.\n\nStep 2: Axes and scale. x runs from -2 to 4 and y from -4 to 5. Use 2 cm for 1 unit on the x-axis and 1 cm for 1 unit on the y-axis. Label the axes and write the scale.\n\nStep 3: Plot and draw. Plot the seven points with small crosses. Turn the paper so that the hand is inside the curve and join the points with one smooth free-hand curve. Do not use a ruler, and do not make the bottom flat or pointed. Go round and look at each graph.\nEnd of the first period.\n\nStep 4: Read the graph. Compare with Figure 1.\nRoots of x² - 2x - 3 = 0: where the curve cuts the x-axis (y = 0). x = -1 and x = 3. Factors give the same: (x + 1)(x - 3) = 0.\nLeast (minimum) value of y: -4, when x = 1. The point (1, -4) is the turning point.\nLine of symmetry: x = 1, halfway between the roots: (-1 + 3)/2 = 1.\n\nStep 5: Solving another equation from the same graph. Example: solve x² - 2x - 3 = 2. Draw the line y = 2 across the curve and read x at the two crossing points: x is about -1.4 and about 3.4.\nExample: solve x² - 2x = 0. Make the left side like the graph by subtracting 3 from both sides: x² - 2x - 3 = -3. Draw y = -3. It cuts at x = 0 and x = 2. Figure 2 shows both lines.\n\nStep 6: Shape. If the coefficient of x² is positive, the curve opens upwards and has a minimum. If it is negative, as in y = 4 - x², it opens downwards and has a maximum. Ask for the greatest value of 4 - x² (4, when x = 0). The curve may cut the x-axis twice, touch it once or miss it, so a quadratic equation may have two roots, two equal roots or no real root.\n\nBoard summary:\nThe graph of y = ax² + bx + c is a smooth curve called a parabola.\ny = x² - 2x - 3\nx: -2, -1, 0, 1, 2, 3, 4\ny: 5, 0, -3, -4, -3, 0, 5\nRoots: the x values where the curve cuts the x-axis: x = -1 or x = 3\nMinimum value of y = -4, when x = 1\nLine of symmetry: x = 1\nTo solve x² - 2x - 3 = 2, draw the line y = 2 and read x: about -1.4 or 3.4\nIf a is positive the curve has a minimum. If a is negative it has a maximum.\nCurve cuts the x-axis twice: two roots. Touches once: equal roots. Does not meet it: no real roots.",
+   "evaluation": "Use y = x² - 4x + 3 for values of x from -1 to 5.\n1. Copy and complete: when x = -1, 0, 1, 2, 3, 4, 5, y = ...\n2. Draw the graph with a suitable scale.\n3. Write the roots of x² - 4x + 3 = 0 from the graph.\n4. State the least value of y and the value of x where it occurs.\n5. Write the equation of the line of symmetry.\n6. Does the graph of y = 5 - 2x² have a maximum or a minimum?\nAnswers:\n1. 8, 3, 0, -1, 0, 3, 8\n2. Check the scale, the points and a smooth curve.\n3. x = 1 or x = 3\n4. -1, when x = 2\n5. x = 2\n6. A maximum",
+   "conclusion": "Let two neighbours compare their graphs and their readings. Discuss why readings such as 3.4 are only approximate, while factors give exact roots.",
+   "assignment": "1. Draw the graph of y = 4 + 3x - x² for values of x from -1 to 4, using 2 cm for 1 unit on both axes.\n2. From your graph write (a) the roots of 4 + 3x - x² = 0 (b) the greatest value of y (c) the line of symmetry.\n3. Use the graph to solve 4 + 3x - x² = 2, to 1 decimal place.\nAnswers:\n1. y values: 0, 4, 6, 6, 4, 0\n2. (a) x = -1 or x = 4 (b) about 6.25 (accept 6.2 to 6.3) (c) x = 1.5\n3. About x = -0.6 or x = 3.6",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Graph of y = x² − 2x − 3",
+     "alt": "A smooth curve through (−2, 5), (−1, 0), (0, −3), (1, −4), (2, −3), (3, 0) and (4, 5). The line of symmetry x = 1 is broken."
+    },
+    {
+     "n": 2,
+     "title": "Solving equations from the graph",
+     "alt": "The same curve with the line y = 2, which cuts it at x about −1.4 and 3.4, and the broken line y = −3, which cuts it at x = 0 and x = 2."
+    }
+   ],
+   "same": "s1-maths-2-04"
+  },
+  {
+   "id": "s1-maths-2025-2-10",
+   "term": 2,
+   "week": 10,
+   "topic": "Quadratic Equations",
+   "subtopic": "Perfect squares, completing the square and the quadratic formula",
+   "minutes": 80,
+   "covers": [
+    "Quadratic Equations"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. find the number that makes x² + bx a perfect square\n2. solve a quadratic equation by completing the square\n3. follow the steps that lead to the quadratic formula\n4. solve a quadratic equation with the formula to 2 decimal places",
+   "materials": "One paper square and two equal paper strips for Figure 1, the graph of y = x² - 2x - 3 drawn last week, square root tables or calculators",
+   "previous_knowledge": "Students can solve quadratic equations by factorising and by reading a graph, and can expand (x + 4)².",
+   "introduction": "Let students look at last week's graph again. \"We solved x² - 2x - 3 = 2, that is x² - 2x - 5 = 0, and read about 3.4 and -1.4. Who can factorise x² - 2x - 5?\" Nobody can: no two whole numbers have product -5 and sum -2. \"The graph shows that there are two roots, but only roughly. Today we find them as exactly as we like.\"",
+   "presentation": "Step 1: Perfect squares. Expand (x + 4)² = x² + 8x + 16. Ask how 16 comes from 8 (half of 8 is 4, and 4² = 16).\nRule: to make x² + bx a perfect square, add the square of half of b.\nShow it with paper (Figure 1): the square x² and two strips 4 by x leave an empty corner of 4 × 4 = 16. We \"complete the square\".\nOral practice: x² + 12x needs 36; x² - 6x needs 9; x² + 3x needs (3/2)² = 9/4.\n\nStep 2: Solving. Example 1: x² + 8x + 5 = 0\nx² + 8x = -5\nx² + 8x + 16 = -5 + 16\n(x + 4)² = 11\nx + 4 = ±√11 = ±3.317\nx = -0.68 or x = -7.32 (2 d.p.)\nExample 2, the equation of the graph: x² - 2x - 5 = 0\nx² - 2x + 1 = 5 + 1\n(x - 1)² = 6\nx = 1 ± 2.449\nx = 3.45 or x = -1.45\nCompare with the readings from the graph.\nCommon mistakes: adding 16 on one side only, and forgetting ±.\n\nStep 3: A number before x². Example 3: 3x² - 12x + 5 = 0. Divide every term by 3 first.\nx² - 4x = -5/3\nx² - 4x + 4 = -5/3 + 4 = 7/3\n(x - 2)² = 2.333\nx = 2 ± 1.528\nx = 3.53 or x = 0.47\nEnd of the first period.\n\nStep 4: The formula. We do the same steps once with letters, and never need to do them again. Students give the reason for each line.\nax² + bx + c = 0\nx² + (b/a)x = -c/a\n(x + b/2a)² = b²/4a² - c/a = (b² - 4ac)/4a²\nx + b/2a = ±√(b² - 4ac)/2a\nx = [-b ± √(b² - 4ac)]/2a\nThe line of the fraction goes under the whole top, under -b too.\n\nStep 5: Using it. Write a, b and c with their signs first.\nExample 4: 2x² - 7x + 4 = 0; a = 2, b = -7, c = 4\nb² - 4ac = 49 - 32 = 17\nx = (7 ± 4.123)/4\nx = 2.78 or x = 0.72\nExample 5: 5x² + 2x = 4. First make one side 0: 5x² + 2x - 4 = 0; a = 5, b = 2, c = -4\nb² - 4ac = 4 - 4 × 5 × (-4) = 4 + 80 = 84\nx = (-2 ± 9.165)/10\nx = 0.72 or x = -1.12\nIf b² - 4ac is negative, there is no real root: the curve does not meet the x-axis.\n\nStep 6: Which way? Pairs choose for x² - 9 = 0, x² + 7x + 10 = 0 and x² + 7x + 9 = 0. (Square root; factors; formula.)\n\nBoard summary:\nTo complete the square of x² + bx, add (b/2)².\nx² + 8x + 5 = 0\nx² + 8x + 16 = 11\n(x + 4)² = 11\nx = -4 ± 3.317 = -0.68 or -7.32\nIf there is a number before x², divide by it first.\nQuadratic formula for ax² + bx + c = 0:\nx = [-b ± √(b² - 4ac)]/2a\n2x² - 7x + 4 = 0: x = (7 ± √17)/4 = 2.78 or 0.72\nWrite a, b, c with their signs before you begin.\nTry factors first; if they are not found quickly, use the formula.",
+   "evaluation": "1. What must be added to x² + 20x to make a perfect square?\n2. Write x² - 14x + 49 as a square.\n3. Solve x² + 2x - 6 = 0 by completing the square, to 2 decimal places.\n4. State a, b and c for 3x² = 5x + 1.\n5. Solve 3x² + 4x - 2 = 0 with the formula, to 2 decimal places.\n6. Show that x² + 3x + 5 = 0 has no real roots.\nAnswers:\n1. 100\n2. (x - 7)²\n3. (x + 1)² = 7, x = -1 ± 2.646: 1.65 or -3.65\n4. 3x² - 5x - 1 = 0: a = 3, b = -5, c = -1\n5. x = (-4 ± √40)/6 = (-4 ± 6.325)/6: 0.39 or -1.72\n6. b² - 4ac = 9 - 20 = -11 is negative.",
+   "conclusion": "Let one student explain with the paper square and strips what \"completing\" means. The class says the formula twice, once from the board and once with the board covered.",
+   "assignment": "1. Solve by completing the square, to 2 decimal places: (a) x² - 10x + 18 = 0 (b) x² + 12x + 30 = 0 (c) 2x² - 4x - 1 = 0.\n2. Solve with the formula, to 2 decimal places: (a) x² - 7x + 5 = 0 (b) 6x² + 5x = 3.\n3. Solve x² - 3x - 10 = 0 by factors and with the formula. Do the answers agree?\nAnswers:\n1. (a) (x - 5)² = 7: 7.65 or 2.35 (b) (x + 6)² = 6: -3.55 or -8.45 (c) (x - 1)² = 3/2: 2.22 or -0.22\n2. (a) (7 ± √29)/2 = 6.19 or 0.81 (b) (-5 ± √97)/12 = 0.40 or -1.24\n3. Yes: 5 and -2; (3 ± 7)/2",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Completing the square of x² + 8x",
+     "alt": "A square x² and two strips 4 by x. The empty corner, drawn with broken lines, has the area 4 × 4 = 16 and completes the square with the side x + 4."
+    }
+   ],
+   "from": "s2-maths-1-08"
+  },
+  {
+   "id": "s1-maths-2025-2-11",
+   "term": 2,
+   "week": 11,
+   "topic": "Quadratic Equations",
+   "subtopic": "Forming an equation from its roots; word problems",
+   "minutes": 80,
+   "covers": [
+    "Quadratic Equations"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. form a quadratic equation when its roots are given\n2. state the sum and product of the roots of a quadratic equation\n3. translate word problems into quadratic equations\n4. solve the problems and reject answers that do not fit",
+   "materials": "Root cards such as \"3 and -5\", string of length 38 cm tied in a loop, ruler",
+   "previous_knowledge": "Students can solve quadratic equations by factorisation.",
+   "introduction": "Detective game: \"Last week the equation was given and you found the roots. Today I am the thief and I leave only the footprints. The roots are 2 and 5. Who can find the equation?\" Let students suggest (x - 2)(x - 5) = 0 and expand it together: x² - 7x + 10 = 0.",
+   "presentation": "Step 1: Working backwards. If the roots are α and β, then x = α or x = β, so (x - α)(x - β) = 0.\nExample 1: roots 3 and -5.\n(x - 3)(x + 5) = 0\nx² + 5x - 3x - 15 = 0\nx² + 2x - 15 = 0\n\nStep 2: Sum and product. Expanding (x - α)(x - β) = 0 gives\nx² - (α + β)x + αβ = 0\nthat is x² - (sum of roots)x + (product of roots) = 0.\nExample 2: roots 1/2 and 4.\nSum = 4 1/2 = 9/2; product = 2\nx² - (9/2)x + 2 = 0\nMultiply through by 2 to clear the fraction: 2x² - 9x + 4 = 0\n\nStep 3: Reading sum and product from an equation. Divide ax² + bx + c = 0 by a and compare.\nSum of roots = -b/a; product of roots = c/a\nExample 3: 2x² - 10x + 3 = 0: sum = 10/2 = 5; product = 3/2.\nWatch the sign: the sum has the opposite sign to b/a. Test with x² - 7x + 10 = 0: sum 7, product 10, roots 2 and 5.\nEnd of the first period.\n\nStep 4: Word problems. Teach the routine: draw or list, choose x, form the equation, solve, test the answers against the story.\nExample 4: the length of a rectangular mat is 5 m more than its breadth. Its area is 84 m². Find the breadth and length.\nBreadth x, length x + 5.\nx(x + 5) = 84\nx² + 5x - 84 = 0\n(x + 12)(x - 7) = 0\nx = -12 or x = 7\nA length cannot be negative, so the breadth is 7 m and the length is 12 m.\nExample 5: the product of two consecutive positive even numbers is 168. Find them.\nLet them be n and n + 2.\nn² + 2n - 168 = 0\n(n + 14)(n - 12) = 0\nn = 12, since n is positive. The numbers are 12 and 14.\nAsk: \"If the word positive were left out, what else would be correct?\" (-14 and -12.)\n\nStep 5: String task. A loop of string is 38 cm long. Groups try to form a rectangle of area 84 cm² and measure it. Then they calculate: l + b = 19, so b(19 - b) = 84.\nb² - 19b + 84 = 0\n(b - 7)(b - 12) = 0\nThe sides are 7 cm and 12 cm. Here both roots are useful: they are the two sides.\n\nBoard summary:\nIf the roots are α and β, the equation is (x - α)(x - β) = 0\nx² - (sum of roots)x + (product of roots) = 0\nRoots 3 and -5: x² + 2x - 15 = 0\nRoots 1/2 and 4: x² - (9/2)x + 2 = 0, or 2x² - 9x + 4 = 0\nFor ax² + bx + c = 0: sum = -b/a, product = c/a\nWord problems: choose x, form the equation, make one side 0, solve, test the answers.\nMat: x(x + 5) = 84; x² + 5x - 84 = 0; (x + 12)(x - 7) = 0\nx = 7 (reject -12). Breadth 7 m, length 12 m",
+   "evaluation": "1. Form the equation whose roots are 2 and 6.\n2. Form the equation whose roots are -4 and -1.\n3. Form the equation whose roots are 2/3 and -1, without fractions.\n4. State the sum and the product of the roots of 3x² + 12x - 7 = 0.\n5. The sum of a number and its square is 42. Find the two possible numbers.\n6. A garden is 3 m longer than it is wide. Its area is 70 m². Find its width and length.\nAnswers:\n1. x² - 8x + 12 = 0\n2. x² + 5x + 4 = 0\n3. 3x² + x - 2 = 0\n4. Sum -4, product -7/3\n5. 6 or -7\n6. Width 7 m, length 10 m",
+   "conclusion": "Ask which root was rejected in the mat problem and why. Point out that in question 5 of the evaluation nothing is rejected, because a number may be negative. The story decides.",
+   "assignment": "1. Form the equation whose roots are 3/4 and -2, without fractions.\n2. The base of a triangle is 2 cm longer than its height. Its area is 24 cm². Find the height and the base.\n3. The product of Ada's age now and her age in 4 years is 221. How old is she?\n4. One root of x² + kx - 18 = 0 is 3. Find k and the other root.\nAnswers:\n1. 4x² + 5x - 6 = 0\n2. Height 6 cm, base 8 cm\n3. x² + 4x - 221 = 0, (x + 17)(x - 13) = 0, 13 years\n4. 9 + 3k - 18 = 0, k = 3; other root -6",
+   "same": "s1-maths-2-05"
+  },
+  {
+   "id": "s1-maths-2025-3-01",
+   "term": 3,
+   "week": 1,
+   "topic": "Trigonometric Ratios",
+   "subtopic": "Sine, cosine and tangent of acute angles",
+   "minutes": 80,
+   "covers": [
+    "Trigonometry"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. name the hypotenuse, opposite and adjacent sides of a right-angled triangle for a given angle\n2. define the sine, cosine and tangent of an acute angle\n3. use tables or a calculator to find a side or an angle of a right-angled triangle\n4. find the other two ratios when one is given",
+   "materials": "Mathematical sets, four-figure tables or calculators, three right-angled cardboard triangles of different sizes with an angle of 35°",
+   "previous_knowledge": "Students know Pythagoras' theorem and can solve simple equations.",
+   "introduction": "Give three groups a cardboard right-angled triangle each, small, medium and large, all with an angle of 35°. Each group measures the side opposite 35° and the side next to it and divides the first by the second. All get about 0.7. Ask: \"The triangles have different sizes. Why is the answer the same?\"",
+   "presentation": "Step 1: Naming the sides. Draw triangle ABC with the right angle at B and mark angle A = θ (Figure 1, left).\nHypotenuse: AC, the longest side, opposite the right angle\nOpposite: BC, facing θ\nAdjacent: AB, next to θ (and not the hypotenuse)\nMove θ to C (Figure 1, right) and ask for the names again. Opposite and adjacent change places. This is where most mistakes begin.\n\nStep 2: The ratios. For a fixed angle the ratio of two sides is the same in every right-angled triangle, because such triangles have the same shape.\nsin θ = opposite/hypotenuse\ncos θ = adjacent/hypotenuse\ntan θ = opposite/adjacent\nMemory word: SOH CAH TOA.\nFor sides 3, 4 and 5 with θ opposite the side 3: sin θ = 3/5, cos θ = 4/5, tan θ = 3/4.\nAsk: \"Can sin θ be more than 1?\" (No. The hypotenuse is the longest side.)\n\nStep 3: Finding a side. Example 1: the hypotenuse is 12 cm and the angle is 35°. Find the opposite side x.\nsin 35° = x/12\nx = 12 × 0.5736\nx = 6.88 cm (3 s.f.)\nExample 2: the adjacent side is 9 cm and the angle is 40°. Find the hypotenuse h.\ncos 40° = 9/h\nh = 9/cos 40° = 9/0.7660\nh = 11.7 cm (3 s.f.)\nPoint out that the unknown is below here, so we divide.\nEnd of the first period.\n\nStep 4: Finding an angle. Example 3: opposite 7 cm, adjacent 10 cm.\ntan θ = 7/10 = 0.7\nFrom tangent tables, or tan⁻¹ on a calculator set in degrees, θ = 35.0°.\ntan⁻¹ means \"the angle whose tangent is\"; it does not mean 1/tan.\n\nStep 5: One ratio gives the others. Example 4: sin θ = 5/13 and θ is acute. Find cos θ and tan θ.\nDraw a right-angled triangle with opposite 5 and hypotenuse 13.\nadjacent² = 13² - 5² = 169 - 25 = 144\nadjacent = 12\ncos θ = 12/13 and tan θ = 5/12\nShow also that sin²θ + cos²θ = 25/169 + 144/169 = 1.\n\nStep 6: Class work. A ladder 6 m long leans against a wall and makes 70° with the ground. How high does it reach? (6 × sin 70° = 6 × 0.9397 = 5.64 m.) Go round and insist on three things: a sketch, the chosen ratio, the working.\n\nBoard summary:\nIn a right-angled triangle with acute angle θ:\nhypotenuse: opposite the right angle; opposite: facing θ; adjacent: next to θ\nsin θ = opp/hyp; cos θ = adj/hyp; tan θ = opp/adj (SOH CAH TOA)\nFind a side: sin 35° = x/12, x = 12 × 0.5736 = 6.88 cm\nUnknown below: cos 40° = 9/h, h = 9/0.7660 = 11.7 cm\nFind an angle: tan θ = 7/10 = 0.7, θ = 35.0°\nOne ratio given: draw the triangle and use Pythagoras.\nsin θ = 5/13: adjacent = √(169 - 25) = 12, cos θ = 12/13, tan θ = 5/12\nsin²θ + cos²θ = 1",
+   "evaluation": "Take sin 25° = 0.4226, cos 50° = 0.6428 and tan 42° = 0.9004.\n1. In a right-angled triangle with sides 8, 15 and 17, θ is opposite the side 8. Write sin θ, cos θ and tan θ.\n2. The hypotenuse is 20 cm and an angle is 25°. Find the opposite side.\n3. The adjacent side to an angle of 42° is 5 m. Find the opposite side.\n4. The adjacent side to an angle of 50° is 9 cm. Find the hypotenuse.\n5. If cos θ = 3/5 and θ is acute, find tan θ.\n6. If sin θ = 1/2 and θ is acute, find θ.\nAnswers:\n1. 8/17, 15/17, 8/15\n2. 8.45 cm\n3. 4.50 m\n4. 14.0 cm\n5. 4/3\n6. 30°",
+   "conclusion": "Go back to the cardboard triangles: the common answer 0.7 was tan 35°. Let the class recite SOH CAH TOA and point to the sides of a triangle on the board as you change the position of θ.",
+   "assignment": "1. In triangle PQR, angle Q = 90°, PQ = 24 cm and QR = 7 cm. Find PR, sin P, cos P and tan P.\n2. A ramp 4 m long rises 0.5 m. Find the sine of the angle it makes with the ground and then the angle.\n3. A kite is flying on a straight string 50 m long that makes 38° with the ground. How high is the kite? (sin 38° = 0.6157)\n4. If tan θ = 20/21 and θ is acute, find sin θ + cos θ.\nAnswers:\n1. PR = 25 cm; 7/25, 24/25, 7/24\n2. 0.125; about 7.2°\n3. 30.8 m\n4. 20/29 + 21/29 = 41/29",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Names of the sides for the angle θ",
+     "alt": "The same right-angled triangle ABC twice. With θ at A the opposite side is BC and the adjacent side AB; with θ at C they change places. The hypotenuse is always AC."
+    }
+   ],
+   "same": "s1-maths-3-02"
+  },
+  {
+   "id": "s1-maths-2025-3-02",
+   "term": 3,
+   "week": 2,
+   "topic": "Trigonometric Ratios",
+   "subtopic": "Exact values for 30°, 45° and 60°; complementary angles",
+   "minutes": 80,
+   "covers": [
+    "Trigonometry"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. derive the sine, cosine and tangent of 30°, 45° and 60° from triangles\n2. evaluate expressions with these angles without tables, leaving surds where needed\n3. solve triangles with special angles\n4. use the relation between the ratios of complementary angles",
+   "materials": "Paper squares and a paper equilateral triangle for folding, set squares (30°, 60°, 90° and 45°, 45°, 90°)",
+   "previous_knowledge": "Students can define sine, cosine and tangent, use Pythagoras' theorem and write simple surds such as √3.",
+   "introduction": "Hold up the two set squares. \"The makers of these instruments chose only the angles 30°, 45°, 60° and 90°. Why?\" Take ideas. Then cut an equilateral triangle down its middle and a square along its diagonal. The two set squares appear. \"From these two cuts we shall get exact answers that need no table.\"",
+   "presentation": "Step 1: The 45° triangle. Take a square of side 1 and draw its diagonal (Figure 1, left).\ndiagonal² = 1² + 1² = 2, so the diagonal is √2\nIn the half square, opposite = 1, adjacent = 1, hypotenuse = √2.\nsin 45° = 1/√2 = √2/2\ncos 45° = 1/√2 = √2/2\ntan 45° = 1\n\nStep 2: The 30° and 60° triangle. Take an equilateral triangle of side 2 and draw the line from the top to the middle of the base (Figure 1, right). The half triangle has hypotenuse 2 and base 1.\nheight² = 2² - 1² = 3, so the height is √3\nFor 60°: opposite √3, adjacent 1, hypotenuse 2\nsin 60° = √3/2, cos 60° = 1/2, tan 60° = √3\nFor 30°: opposite 1, adjacent √3, hypotenuse 2\nsin 30° = 1/2, cos 30° = √3/2, tan 30° = 1/√3 = √3/3\nLet students draw both triangles themselves. Advise them to remember the two triangles, not a list of nine values.\nEnd of the first period.\n\nStep 3: Evaluating without tables. Example 1: sin 60° × cos 30°\n= √3/2 × √3/2\n= 3/4\nExample 2: tan² 60° + 4 sin 30°\n= (√3)² + 4 × 1/2\n= 3 + 2\n= 5\nRemind them that tan² 60° means (tan 60°)².\n\nStep 4: Triangles. Example 3: a ladder 8 m long makes 60° with level ground. How high up the wall does it reach, and how far is its foot from the wall?\nheight = 8 sin 60° = 8 × √3/2 = 4√3 m (about 6.93 m)\ndistance = 8 cos 60° = 8 × 1/2 = 4 m\nExample 4: the diagonal of a square is 10 cm. Find its side.\nside = 10 cos 45° = 10/√2 = 10√2/2 = 5√2 cm (about 7.07 cm)\n\nStep 5: Complementary angles. Look at the values: sin 30° = cos 60° and sin 60° = cos 30°. In a right-angled triangle the two acute angles add up to 90°, and the side opposite one is adjacent to the other. So\nsin θ = cos (90° - θ) and cos θ = sin (90° - θ)\nExample 5: if sin 25° = cos x and x is acute, then x = 90 - 25 = 65°.\nExample 6: solve sin 2x = cos 30°, where 2x is acute.\n2x = 90 - 30 = 60\nx = 30°\nCommon mistakes: writing sin 60° = 2 × sin 30°, and leaving out the root sign. Let students test the first with the values: 2 × 1/2 = 1, not √3/2.\n\nBoard summary:\nHalf of a square of side 1: sides 1, 1, √2.\nsin 45° = cos 45° = 1/√2; tan 45° = 1\nHalf of an equilateral triangle of side 2: sides 1, √3, 2.\nsin 30° = 1/2; cos 30° = √3/2; tan 30° = 1/√3\nsin 60° = √3/2; cos 60° = 1/2; tan 60° = √3\ntan² 60° + 4 sin 30° = 3 + 2 = 5\nLadder 8 m at 60°: height = 8 × √3/2 = 4√3 m; foot 8 × 1/2 = 4 m from the wall\nComplementary angles add up to 90°.\nsin θ = cos (90° - θ); cos θ = sin (90° - θ)\nsin 25° = cos 65°",
+   "evaluation": "Do not use tables.\n1. Write the exact value of cos 60° and of tan 45°.\n2. Evaluate 2 sin 30° + tan 45°.\n3. Evaluate sin² 45° + cos² 45°.\n4. In a right-angled triangle the hypotenuse is 12 cm and one angle is 30°. Find the side opposite 30°.\n5. If cos 40° = sin y and y is acute, find y.\n6. Evaluate sin 60° ÷ cos 60°. Which ratio is equal to the answer?\nAnswers:\n1. 1/2; 1\n2. 2\n3. 1\n4. 6 cm\n5. 50°\n6. √3; tan 60°",
+   "conclusion": "Let two students draw the two basic triangles from memory while the class reads off the values. Make clear that 4√3 is exact and 6.93 is a rounded value.",
+   "assignment": "1. Evaluate without tables: (a) cos 30° × tan 60° (b) 4 cos² 45° - tan 45° (c) tan 30° × tan 60°.\n2. An equilateral triangle has sides of 10 cm. Find its exact height and its exact area.\n3. Solve for acute x: (a) sin x = cos 72° (b) cos (x + 10°) = sin 50°.\n4. A guy rope runs from the top of a pole to the ground at 45°. The pole is 6 m high. Find the exact length of the rope.\nAnswers:\n1. (a) 3/2 (b) 1 (c) 1\n2. Height 5√3 cm; area 25√3 cm²\n3. (a) 18° (b) x + 10 = 40, x = 30°\n4. 6√2 m",
+   "figures": [
+    {
+     "n": 1,
+     "title": "The two triangles for 45°, 30° and 60°",
+     "alt": "Left: half of a square with sides 1, 1 and √2 and angles of 45°. Right: half of an equilateral triangle with sides 1, √3 and 2 and angles of 60° and 30°."
+    }
+   ],
+   "same": "s1-maths-3-03"
+  },
+  {
+   "id": "s1-maths-2025-3-03",
+   "term": 3,
+   "week": 3,
+   "topic": "Trigonometric Ratios",
+   "subtopic": "Angles of elevation and depression",
+   "minutes": 80,
+   "covers": [
+    "Trigonometry"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. define angle of elevation and angle of depression\n2. draw a correct sketch from a word problem\n3. calculate heights and distances with angles of elevation and depression\n4. measure the height of a tall object with a simple clinometer",
+   "materials": "Protractor, thread, small stone and drinking straw or empty biro tube for each group (clinometer), tape or a stick of 1 metre, tables or calculators",
+   "previous_knowledge": "Students can use sine, cosine and tangent to find sides and angles of right-angled triangles.",
+   "introduction": "Point to a tree or a mast through the window. \"I want the height of that tree. Nobody may climb it. How can we find it?\" Take ideas, such as shadows. Then ask everybody to look at the top of the tree and to stretch one arm along the line of sight and the other arm level. \"The opening between your arms is all we need, together with one distance.\"",
+   "presentation": "Step 1: The two angles. Draw a horizontal line from the eye. If you look up, the angle between the horizontal and the line of sight is the angle of elevation. If you look down, it is the angle of depression. Both are measured from the horizontal, never from the vertical.\nDraw Figure 1, a cliff and a boat. The angle of depression of the boat from a person on the cliff equals the angle of elevation of the person from the boat (alternate angles between parallel horizontal lines).\n\nStep 2: Elevation. Example 1: Efe stands 20 m from the foot of a tree. Her eyes are 1.5 m above the ground. The angle of elevation of the top is 32°. Find the height of the tree.\nSketch (Figure 2): horizontal 20 m at eye level, height x above eye level.\ntan 32° = x/20\nx = 20 × 0.6249 = 12.5 m\nHeight of tree = 12.5 + 1.5 = 14.0 m\nAsk: \"What answer do we get if we forget the eyes?\" (12.5 m, too small.)\n\nStep 3: Depression. Example 2: from the top of a cliff 60 m high the angle of depression of a boat is 25°. How far is the boat from the foot of the cliff?\nThe angle of elevation from the boat is 25° (alternate angles).\ntan 25° = 60/d\nd = 60/0.4663 = 129 m (3 s.f.)\nCommon mistake: marking 25° between the cliff and the line of sight. That angle is 90 - 25 = 65°.\nEnd of the first period.\n\nStep 4: Finding the angle. Example 3: a pole 9 m high casts a shadow 12 m long. Find the angle of elevation of the sun.\ntan θ = 9/12 = 0.75\nθ = 36.9°\n\nStep 5: Practical work outside. Make the clinometer: tie the thread with the stone to the centre of the protractor and fix the straw along the straight edge (Figure 3). Look at the top of the object through the straw. The thread hangs straight down. The angle of elevation is the difference between the thread's reading and 90°.\nEach group measures a distance from the object on level ground, the angle and the height of the observer's eyes, and calculates the height.\nSafety: never look at the sun through the tube, and keep away from the road.\nCompare the results of the groups and discuss why they differ.\n\nBoard summary:\nAngle of elevation: the angle above the horizontal when we look up.\nAngle of depression: the angle below the horizontal when we look down.\nThe angle of depression of B from A = the angle of elevation of A from B (alternate angles).\nSteps: sketch, mark the right angle, name the sides, choose the ratio, calculate, answer in words.\nTree: tan 32° = x/20, x = 20 × 0.6249 = 12.5 m; add the eye height 1.5 m: 14.0 m\nBoat: tan 25° = 60/d, d = 60/0.4663 = 129 m\nSun: tan θ = 9/12 = 0.75, θ = 36.9°\nAlways measure both angles from the horizontal line.",
+   "evaluation": "Take tan 35° = 0.7002, tan 50° = 1.1918 and sin 30° = 1/2.\n1. What is an angle of depression?\n2. From a point 40 m from the foot of a mast on level ground, the angle of elevation of the top is 35°. Find the height of the mast.\n3. From the top of a building 30 m high the angle of depression of a car is 50°. How far is the car from the building?\n4. A kite string 80 m long is straight and makes an angle of elevation of 30°. Find the height of the kite above the hand.\n5. The angle of depression of P from Q is 28°. What is the angle of elevation of Q from P?\n6. A pole 5 m high casts a shadow 5 m long. Find the angle of elevation of the sun.\nAnswers:\n1. The angle between the horizontal and the line of sight when one looks down at an object\n2. 28.0 m\n3. 25.2 m\n4. 40 m\n5. 28°\n6. 45°",
+   "conclusion": "Ask groups to report the height they found and one source of error. Repeat the warning that angles of elevation and depression start from the horizontal.",
+   "assignment": "1. A ladder leans against a wall and reaches 4.8 m high. Its foot is 2 m from the wall. Find the angle of elevation of the top of the ladder from its foot.\n2. From a window 12 m above the ground the angle of depression of a gate is 20°. Find the distance of the gate from the foot of the wall. (tan 20° = 0.3640)\n3. From a point A on level ground the angle of elevation of the top of a tower is 30°. From B, 40 m nearer to the tower, it is 45°. Find the height of the tower.\nAnswers:\n1. tan θ = 2.4, θ = 67.4°\n2. 33.0 m\n3. Height h: distances h√3 and h, so h√3 - h = 40, h = 40/0.7321 = 54.6 m",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Angle of depression of 25°",
+     "alt": "From the top of a cliff 60 m high the line to a boat goes 25° below the horizontal. At the boat the angle of elevation is also 25°. d is the distance of the boat."
+    },
+    {
+     "n": 2,
+     "title": "Angle of elevation of 32°",
+     "alt": "A person stands 20 m from a tree. From the eye, 1.5 m above the ground, a level line and the line to the top of the tree make 32°. x is the height above eye level."
+    },
+    {
+     "n": 3,
+     "title": "A simple clinometer",
+     "alt": "A protractor with a straw on its straight edge. A thread with a stone hangs from its centre. When the straw points 35° above the horizontal, the thread is 35° away from the 90 mark."
+    }
+   ],
+   "same": "s1-maths-3-04"
+  },
+  {
+   "id": "s1-maths-2025-3-04",
+   "term": 3,
+   "week": 4,
+   "topic": "Trigonometric Ratios",
+   "subtopic": "The unit circle; ratios of angles from 0° to 360°; graphs of sine and cosine",
+   "minutes": 80,
+   "covers": [
+    "Trigonometry"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. define sine and cosine with the unit circle\n2. state the signs of sine, cosine and tangent in the four quadrants\n3. find the ratios of angles between 90° and 360° with the related acute angle\n4. draw and read the graphs of y = sin x and y = cos x for 0° to 360°",
+   "materials": "Graph paper, compasses, protractor, a cardboard circle with a turning pointer, large axes on the board",
+   "previous_knowledge": "Students know the ratios of acute angles, the special angles, coordinates and the graph of a quadratic function.",
+   "introduction": "Turn the pointer of the cardboard circle slowly through a full turn. Ask a student to say \"up\" while the tip rises and \"down\" while it falls. \"The tip is highest at a quarter turn, back to the middle at a half turn, lowest at three quarters. If we draw its height against the angle, what will the picture look like?\" Let students sketch their guess in the air.",
+   "presentation": "Step 1: The unit circle. Draw a circle of radius 1 with its centre at the origin O (Figure 1). The pointer OP starts on the positive x-axis and turns anticlockwise through θ. Drop a perpendicular from P(x, y) to the x-axis. For an acute angle\ncos θ = x/1 = x and sin θ = y/1 = y\nSo P is the point (cos θ, sin θ). We keep this meaning for every angle. tan θ = y/x = sin θ/cos θ.\nRead at once: at 90°, P is (0, 1), so sin 90° = 1 and cos 90° = 0. At 180°, P is (-1, 0). At 270°, P is (0, -1). tan 90° and tan 270° do not exist, because we cannot divide by 0.\n\nStep 2: Signs in the quadrants. Write them into Figure 1.\nFirst quadrant, 0° to 90°: all positive\nSecond, 90° to 180°: only sine positive\nThird, 180° to 270°: only tangent positive\nFourth, 270° to 360°: only cosine positive\nMemory aid from the first quadrant: All, Sine, Tangent, Cosine.\n\nStep 3: Related acute angle. It is the acute angle between OP and the x-axis.\nSecond quadrant: 180° - θ\nThird quadrant: θ - 180°\nFourth quadrant: 360° - θ\nThe value comes from the related acute angle, the sign from the quadrant.\nExample 1: sin 150° = + sin 30° = 1/2\nExample 2: cos 120° = - cos 60° = -1/2\nExample 3: tan 225° = + tan 45° = 1\nExample 4: sin 300° = - sin 60° = -√3/2\nEnd of the first period.\n\nStep 4: Graph of y = sin x. Complete the table with the class (1 decimal place).\nx: 0 | 30 | 60 | 90 | 120 | 150 | 180\nsin x: 0 | 0.5 | 0.9 | 1 | 0.9 | 0.5 | 0\nx: 210 | 240 | 270 | 300 | 330 | 360\nsin x: -0.5 | -0.9 | -1 | -0.9 | -0.5 | 0\nScale: 1 cm to 30° on the x-axis, 2 cm to 1 unit on the y-axis. Plot and join with a smooth curve. It is a wave with greatest value 1 and least value -1.\nStudents add y = cos x on the same axes. It starts at 1, crosses the axis at 90° and 270° and is -1 at 180° (Figure 2).\n\nStep 5: Reading the graph. Example 5: solve sin x = 0.5 for 0° ≤ x ≤ 360°. Draw y = 0.5. It meets the curve at x = 30° and x = 150°.\nAsk how many solutions sin x = 1.5 has (none).\nCommon mistake: giving only the calculator answer, 30°.\n\nBoard summary:\nOn the unit circle P is (cos θ, sin θ), and tan θ = sin θ/cos θ.\nSigns: 1st quadrant all positive; 2nd sine; 3rd tangent; 4th cosine.\nRelated acute angle: 2nd 180° - θ; 3rd θ - 180°; 4th 360° - θ\nsin 150° = sin 30° = 1/2\ncos 120° = -cos 60° = -1/2\ntan 225° = tan 45° = 1\nsin 300° = -sin 60° = -√3/2\nGraphs of sin x and cos x are waves between -1 and 1.\nsin x = 0 at 0°, 180°, 360°; greatest value 1 at 90°; least value -1 at 270°\ncos x = 0 at 90° and 270°; it is 1 at 0° and 360° and -1 at 180°\nsin x = 0.5: x = 30° or 150°",
+   "evaluation": "1. In which quadrant is 250°?\n2. State the sign of cos 250°.\n3. Find the exact value of cos 150°.\n4. Find the exact value of sin 210°.\n5. Find the exact value of tan 315°.\n6. Write the greatest and the least values of cos x.\n7. Solve cos x = 1/2 for 0° ≤ x ≤ 360°.\nAnswers:\n1. Third\n2. Negative\n3. -√3/2\n4. -1/2\n5. -1\n6. 1 and -1\n7. 60° and 300°",
+   "conclusion": "Turn the pointer once more. This time the class calls the sign of the sine as it turns. Compare the sketch made in the air at the beginning with the finished graph.",
+   "assignment": "1. Find without tables: (a) sin 135° (b) cos 240° (c) tan 120° (d) cos 330°.\n2. Draw the graph of y = 2 sin x for 0° to 180° at steps of 30°. State its greatest value.\n3. Use your graph of sin x to solve sin x = -0.5 for 0° ≤ x ≤ 360°.\nAnswers:\n1. (a) √2/2 (b) -1/2 (c) -√3 (d) √3/2\n2. y values: 0, 1, 1.7, 2, 1.7, 1, 0; greatest value 2\n3. 210° and 330°",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Unit circle and the signs in the four quadrants",
+     "alt": "A circle of radius 1 round O. The pointer OP makes the angle θ with the x-axis; P has the coordinates cos θ and sin θ. Positive ratios: 1st quadrant all, 2nd sine, 3rd tangent, 4th cosine."
+    },
+    {
+     "n": 2,
+     "title": "Graphs of sin x and cos x",
+     "alt": "Two waves between −1 and 1 from 0° to 360°. sin x starts at 0, cos x (broken) starts at 1. The line y = 0.5 meets the sine curve at 30° and 150°."
+    }
+   ],
+   "same": "s1-maths-3-05"
+  },
+  {
+   "id": "s1-maths-2025-3-05",
+   "term": 3,
+   "week": 5,
+   "topic": "Mensuration",
+   "subtopic": "Arcs, chords, sectors and segments of a circle",
+   "minutes": 80,
+   "covers": [
+    "Mensuration"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. calculate the length of an arc and the perimeter of a sector\n2. calculate the area of a sector\n3. calculate the length of a chord\n4. calculate the area of a minor segment",
+   "materials": "Paper circles, scissors, string, protractor, ruler, tables or calculators",
+   "previous_knowledge": "Students know C = 2πr and A = πr², and the sine ratio.",
+   "introduction": "Fold a paper circle into 8 equal parts and open it. \"Imagine a round cake for a naming ceremony. Eight guests get equal pieces. What fraction of the top does each guest get? What fraction of the sugar line round the edge?\" (1/8 of each.) \"What if a guest gets a piece with an angle of 50°?\" (50/360.) That fraction is the key to the whole lesson.",
+   "presentation": "Step 1: Parts of the circle. Draw a circle and mark two radii OA and OB with angle θ between them. Name the arc AB, the chord AB, the sector (between two radii and an arc) and the segment (between a chord and an arc). Draw Figure 1. Let students shade a sector and a segment on their paper circles and compare.\n\nStep 2: Length of an arc. The arc is the fraction θ/360 of the circumference.\nArc = θ/360 × 2πr\nExample 1: r = 21 cm, θ = 120°, π = 22/7\nArc = 120/360 × 2 × 22/7 × 21\n= 1/3 × 132\n= 44 cm\nPerimeter of the sector = arc + 2r = 44 + 42 = 86 cm\nCommon mistake: giving 44 cm as the perimeter and forgetting the two radii.\n\nStep 3: Area of a sector. In the same way\nArea = θ/360 × πr²\nExample 2: for the same sector\nArea = 1/3 × 22/7 × 21 × 21\n= 1/3 × 1,386\n= 462 cm²\nEnd of the first period.\n\nStep 4: Length of a chord. Draw the perpendicular from O to the chord AB. It bisects the chord and the angle at O. In the right-angled triangle, half the chord = r sin (θ/2). So\nChord AB = 2r sin (θ/2)\nExample 3: r = 12 cm, θ = 70° (Figure 2)\nAB = 2 × 12 × sin 35°\n= 24 × 0.5736\n= 13.8 cm (3 s.f.)\n\nStep 5: Area of a segment. Cut a sector from paper and cut off the triangle OAB. The piece left is the segment.\nArea of segment = area of sector - area of triangle OAB\nArea of triangle OAB = 1/2 × r² × sin θ\nShow where it comes from: base OA = r and height = r sin θ.\nExample 4: r = 14 cm, θ = 90°\nSector = 90/360 × 22/7 × 14 × 14 = 154 cm²\nTriangle = 1/2 × 14 × 14 × 1 = 98 cm²\nSegment = 154 - 98 = 56 cm²\n\nStep 6: Finding the angle. Example 5: an arc of a circle of radius 14 cm is 22 cm long. Find θ.\nCircumference = 2 × 22/7 × 14 = 88 cm\nθ/360 = 22/88 = 1/4\nθ = 90°\nLet students check Example 1 with string on a circle drawn on the floor, if there is time.\n\nBoard summary:\nSector: region between two radii and an arc. Segment: region between a chord and an arc.\nArc = θ/360 × 2πr\nPerimeter of a sector = arc + 2r\nArea of a sector = θ/360 × πr²\nChord = 2r sin (θ/2)\nArea of a segment = θ/360 × πr² - 1/2 r² sin θ\nr = 21 cm, θ = 120°: arc 44 cm, perimeter 86 cm, area 462 cm²\nr = 12 cm, θ = 70°: chord = 24 × sin 35° = 13.8 cm\nr = 14 cm, θ = 90°: segment = 154 - 98 = 56 cm²",
+   "evaluation": "Take π = 22/7 and sin 40° = 0.6428.\n1. Find the length of an arc of a circle of radius 7 cm with an angle of 90° at the centre.\n2. Find the perimeter of the sector in number 1.\n3. Find the area of a sector of radius 6 cm and angle 70°.\n4. Find the length of a chord that subtends 80° at the centre of a circle of radius 15 cm.\n5. Find the area of the minor segment cut off by a chord that subtends 90° at the centre of a circle of radius 7 cm.\n6. What is the difference between a sector and a segment?\nAnswers:\n1. 11 cm\n2. 25 cm\n3. 22 cm²\n4. 30 × 0.6428 = 19.3 cm\n5. 38.5 - 24.5 = 14 cm²\n6. A sector is bounded by two radii and an arc; a segment by a chord and an arc.",
+   "conclusion": "Let students point to the common factor θ/360 in the first two formulas and explain it with the cake. Ask which of the four measurements needs trigonometry (the chord, and with it the triangle in the segment).",
+   "assignment": "Take π = 22/7.\n1. A sector of a circle of radius 10.5 cm has an angle of 240°. Find its arc length and its area.\n2. The pendulum of a clock is 35 cm long and swings through 36°. How far does its tip move in one swing?\n3. Find, to 3 significant figures, the area of the minor segment of a circle of radius 14 cm whose chord subtends 60° at the centre. (sin 60° = 0.8660)\n4. A fan-shaped piece of cloth has radius 21 cm and area 231 cm². Find its angle.\nAnswers:\n1. 44 cm; 231 cm²\n2. 22 cm\n3. 102.67 - 84.87 = 17.8 cm²\n4. 231/1,386 = 1/6, so 60°",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Sector and segment",
+     "alt": "Two circles with centre O. Left: the sector between the radii OA and OB is shaded. Right: the segment between the chord AB and the arc AB is hatched."
+    },
+    {
+     "n": 2,
+     "title": "Length of a chord",
+     "alt": "Triangle OAB in a circle of radius 12 cm. The perpendicular from O cuts the angle of 70° into two angles of 35° and the chord AB into two equal parts."
+    }
+   ],
+   "same": "s1-maths-3-06"
+  },
+  {
+   "id": "s1-maths-2025-3-06",
+   "term": 3,
+   "week": 6,
+   "topic": "Mensuration",
+   "subtopic": "Surface area and volume of prisms, cylinders, cones and pyramids",
+   "minutes": 80,
+   "covers": [
+    "Mensuration"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. calculate the volume and total surface area of a prism and a cylinder\n2. calculate the curved surface area and volume of a cone\n3. calculate the volume and surface area of a square-based pyramid\n4. find a missing dimension when the volume is known",
+   "materials": "Milk tin with its paper label, paper sector for making a cone, cardboard cone and cylinder of the same radius and height, dry sand, ruler",
+   "previous_knowledge": "Students can calculate the areas of triangles, rectangles, circles and sectors, and can use Pythagoras' theorem.",
+   "introduction": "Take the paper label off a milk tin and open it flat. \"What shape is it?\" (A rectangle.) \"Its width is the height of the tin. What is its length?\" Let a student roll it back and discover that the length is the circumference. \"So the curved surface of a cylinder was a rectangle all the time.\"",
+   "presentation": "Step 1: Prisms. A prism has the same cross-section from end to end.\nVolume = area of cross-section × length\nExample 1: a prism 15 cm long has a right-angled triangle with sides 6 cm, 8 cm and 10 cm as its cross-section.\nArea of cross-section = 1/2 × 6 × 8 = 24 cm²\nV = 24 × 15 = 360 cm³\nTotal surface area = 2 × 24 + (6 + 8 + 10) × 15 = 48 + 360 = 408 cm²\n\nStep 2: Cylinder. It is a prism with a circular cross-section.\nV = πr²h\nCurved surface area = 2πrh (the label, opened out in Figure 1)\nTotal surface area = 2πr² + 2πrh = 2πr(r + h)\nExample 2: r = 7 cm, h = 10 cm, π = 22/7\nV = 22/7 × 49 × 10 = 1,540 cm³\nTotal surface area = 2 × 22/7 × 7 × (7 + 10) = 44 × 17 = 748 cm²\nEnd of the first period.\n\nStep 3: Cone. Fill the cardboard cone with sand and pour it into the cylinder of the same radius and height. It takes 3 cones to fill the cylinder.\nV = 1/3 πr²h\nOpen a paper cone to show a sector. Its radius is the slant height l.\nCurved surface area = πrl, where l² = r² + h² (Figure 2, left)\nExample 3: r = 7 cm, h = 24 cm\nl² = 49 + 576 = 625, l = 25 cm\nV = 1/3 × 22/7 × 49 × 24 = 1,232 cm³\nCurved surface = 22/7 × 7 × 25 = 550 cm²\nTotal surface area = 550 + 154 = 704 cm²\nCommon mistake: using h in place of l for the surface. Ask: \"Which height would you measure with a tape along the outside?\" (l.)\n\nStep 4: Pyramid. Like a cone, it is one-third of the prism with the same base and height.\nV = 1/3 × base area × height\nExample 4: a pyramid has a square base of side 10 cm and a height of 12 cm.\nV = 1/3 × 100 × 12 = 400 cm³\nSlant height of a face (Figure 2, right): l² = 12² + 5² = 169, l = 13 cm\nTotal surface area = 100 + 4 × (1/2 × 10 × 13) = 100 + 260 = 360 cm²\n\nStep 5: Missing dimension. Example 5: a cylindrical tin of radius 7 cm holds 2,310 cm³. Find its height.\n22/7 × 49 × h = 2,310\n154h = 2,310\nh = 15 cm\nRemind students that 1,000 cm³ = 1 litre, so this tin holds 2.31 litres.\n\nBoard summary:\nPrism: V = area of cross-section × length; surface = 2 × cross-section + perimeter of cross-section × length\nCylinder: V = πr²h; curved surface = 2πrh; total surface = 2πr(r + h)\nCone: V = 1/3 πr²h; curved surface = πrl; total = πrl + πr²; l² = r² + h²\nPyramid: V = 1/3 × base area × height; surface = base + triangular faces\nCylinder r = 7, h = 10: V = 1,540 cm³, total surface = 748 cm²\nCone r = 7, h = 24: l = 25, V = 1,232 cm³, total surface = 704 cm²\nSquare pyramid, base 10, height 12: V = 400 cm³, total surface = 360 cm²\n1 litre = 1,000 cm³",
+   "evaluation": "Take π = 22/7 unless told otherwise.\n1. The cross-section of a prism has an area of 15 cm² and its length is 20 cm. Find its volume.\n2. Find the volume of a cylinder of radius 3.5 cm and height 12 cm.\n3. Find the curved surface area of the cylinder in number 2.\n4. Find the volume of a cone of radius 6 cm and height 7 cm.\n5. A cone has radius 6 cm and height 8 cm. Find its slant height and its curved surface area in terms of π.\n6. A pyramid has a rectangular base 9 cm by 8 cm and a height of 10 cm. Find its volume.\nAnswers:\n1. 300 cm³\n2. 462 cm³\n3. 264 cm²\n4. 264 cm³\n5. l = 10 cm; 60π cm²\n6. 240 cm³",
+   "conclusion": "Ask students to group the four solids into two families: those with V = base × height (prism, cylinder) and those with one-third of it (pyramid, cone). Let a student repeat how the sand showed the one-third. Those who poured the sand wash their hands.",
+   "assignment": "Take π = 22/7.\n1. A closed cylindrical drum has radius 35 cm and height 90 cm. Find (a) its volume in litres (b) its total surface area in cm².\n2. A conical heap of groundnuts has a base radius of 2.1 m and a height of 2 m. Find its volume.\n3. A tent is a square pyramid with a base of side 6 m and a height of 4 m. Find (a) its volume (b) the area of cloth for the four sloping faces.\n4. A sector of angle 216° and radius 10 cm is folded to form a cone. Find the radius and the height of the cone.\nAnswers:\n1. (a) 346,500 cm³ = 346.5 litres (b) 27,500 cm²\n2. 9.24 m³\n3. (a) 48 m³ (b) slant height 5 m, 60 m²\n4. r = 216/360 × 10 = 6 cm, h = 8 cm",
+   "figures": [
+    {
+     "n": 1,
+     "title": "The curved surface of a cylinder is a rectangle",
+     "alt": "Left: a cylinder of radius 7 cm and height 10 cm. Right: its curved surface opened out as a rectangle 44 cm long and 10 cm high."
+    },
+    {
+     "n": 2,
+     "title": "Height and slant height",
+     "alt": "Left: a cone with radius 7 cm, height 24 cm and slant height 25 cm. Right: a pyramid on a square base of side 10 cm, height 12 cm; the slant height of 13 cm goes from the top to the middle of a side."
+    }
+   ],
+   "same": "s1-maths-3-07"
+  },
+  {
+   "id": "s1-maths-2025-3-07",
+   "term": 3,
+   "week": 7,
+   "topic": "Mensuration",
+   "subtopic": "Spheres, composite solids and frustums",
+   "minutes": 80,
+   "covers": [
+    "Mensuration"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. calculate the surface area and volume of a sphere and a hemisphere\n2. calculate the volume and surface area of simple composite solids\n3. explain what a frustum is\n4. calculate the volume of a frustum of a cone by similar triangles",
+   "materials": "Orange or ball, knife kept by the teacher, plastic bucket, paper cone with the top cut off, picture or sketch of a round hut or a silo",
+   "previous_knowledge": "Students can calculate volumes and surface areas of cylinders, cones and pyramids and know that similar triangles have equal ratios of sides.",
+   "introduction": "Put a bucket on the table. \"Is it a cylinder? Is it a cone?\" Students notice that the top is wider than the bottom, yet there is no point. Hold a paper cone upside down with its tip cut off beside the bucket. \"A bucket is a cone that lost its tip. How can we find how much water it holds?\"",
+   "presentation": "Step 1: Sphere. State the formulas for a sphere of radius r:\nSurface area = 4πr²; volume = 4/3 πr³\nPeel an orange and press the peel into circles of the same radius as the orange: the peel fills about four of them. That agrees with 4πr².\nExample 1: r = 21 cm, π = 22/7\nSurface area = 4 × 22/7 × 21 × 21 = 5,544 cm²\nV = 4/3 × 22/7 × 21 × 21 × 21 = 38,808 cm³\nA hemisphere is half a sphere: V = 2/3 πr³. A solid hemisphere has a curved surface 2πr² and a flat face πr², 3πr² in all.\n\nStep 2: Composite solids. A composite solid is made of simpler ones. Add the volumes. For the surface, add only the parts that can be touched from outside. Draw Figure 1.\nExample 2: a round grain store is a cylinder of radius 7 m and height 6 m with a conical roof 3 m high. Find the volume of space inside.\nCylinder: 22/7 × 49 × 6 = 924 m³\nCone: 1/3 × 22/7 × 49 × 3 = 154 m³\nTotal = 924 + 154 = 1,078 m³\nExample 3: a toy is a cone of radius 3 cm and height 4 cm standing on a hemisphere of radius 3 cm. Find its surface area in terms of π.\nSlant height = √(9 + 16) = 5 cm\nCurved surface of cone = π × 3 × 5 = 15π\nCurved surface of hemisphere = 2 × π × 9 = 18π\nTotal = 33π cm²\nAsk: \"Why do we leave out the circles?\" (They are joined inside.)\nEnd of the first period.\n\nStep 3: Frustum. If a cone or pyramid is cut parallel to its base, the lower part is a frustum. Buckets, lampshades and some baskets have this shape.\nVolume of frustum = volume of whole cone - volume of the small cone cut off\n\nStep 4: The bucket. Example 4: a bucket has a top radius of 15 cm, a bottom radius of 10 cm and a depth of 12 cm. Find its volume.\nSketch the whole cone upside down (Figure 2). Let the height of the missing small cone be h. By similar triangles\nh/10 = (h + 12)/15\n15h = 10h + 120\n5h = 120\nh = 24 cm\nWhole cone: height 24 + 12 = 36 cm, radius 15 cm\nV = 1/3 π × 15² × 36 - 1/3 π × 10² × 24\n= 2,700π - 800π\n= 1,900π\n= about 5,970 cm³ (π = 3.142, 3 s.f.)\nThe bucket holds about 6 litres.\nCommon mistakes: subtracting the radii first, and taking 12 cm as the height of the whole cone.\n\nBoard summary:\nSphere: surface area = 4πr²; V = 4/3 πr³\nHemisphere: V = 2/3 πr³; curved surface = 2πr²\nr = 21 cm: surface 5,544 cm², volume 38,808 cm³\nComposite solid: add the volumes of the parts; for the surface add only the outside parts.\nGrain store: 924 + 154 = 1,078 m³\nFrustum: the part left when the top of a cone or pyramid is cut off parallel to the base.\nV of frustum = V of whole cone - V of small cone\nFind the missing height by similar triangles.\nBucket (15, 10, 12): h/10 = (h + 12)/15, h = 24, whole height 36\nV = 2,700π - 800π = 1,900π = about 5,970 cm³",
+   "evaluation": "1. Find the volume of a sphere of radius 3 cm in terms of π.\n2. Find the surface area of a sphere of radius 7 cm (π = 22/7).\n3. Find the volume of a hemisphere of radius 6 cm in terms of π.\n4. A solid is a cone of radius 3 cm and height 4 cm on a hemisphere of radius 3 cm. Find its volume in terms of π.\n5. What is a frustum? Give one example.\n6. A cone of height 12 cm and radius 6 cm is cut parallel to its base halfway up. Find the volume of the frustum in terms of π.\nAnswers:\n1. 36π cm³\n2. 616 cm²\n3. 144π cm³\n4. 12π + 18π = 30π cm³\n5. The part of a cone or pyramid left when the top is cut off parallel to the base, such as a bucket\n6. The small cone has height 6 cm and radius 3 cm: 144π - 18π = 126π cm³",
+   "conclusion": "Ask a student to explain the bucket problem with the cut paper cone in the hand. Remind the class to draw the whole cone first and to keep π until the last line.",
+   "assignment": "1. A metal ball of radius 6 cm is melted to make small balls of radius 2 cm. How many are made?\n2. A lampshade is a frustum with radii 7 cm and 14 cm and height 9 cm. Find the volume it encloses. (π = 22/7)\n3. A water tank is a cylinder of radius 1.4 m and height 3 m with a hemisphere of the same radius on top. Find its volume to 3 significant figures. (π = 22/7)\nAnswers:\n1. 27\n2. Whole height 18 cm; 3,696 - 462 = 3,234 cm³\n3. 18.48 + 5.75 = 24.2 m³",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Two composite solids",
+     "alt": "Left: a grain store, a cylinder of radius 7 m and height 6 m with a conical roof 3 m high. Right: a toy, a cone of height 4 cm on a hemisphere, both of radius 3 cm."
+    },
+    {
+     "n": 2,
+     "title": "A bucket is a frustum of a cone",
+     "alt": "A bucket 12 cm deep with radius 15 cm at the top and 10 cm at the bottom. Broken lines below it complete the whole cone; the missing small cone is 24 cm high."
+    }
+   ],
+   "same": "s1-maths-3-08"
+  },
+  {
+   "topic": "Mensuration",
+   "subtopic": "Compound shapes, hollow solids and the frustum of a pyramid",
+   "minutes": 80,
+   "objectives": "By the end of the lesson, students should be able to:\n1. find the perimeter and the area of a compound plane shape\n2. find the volume and the surface area of a frustum of a square pyramid\n3. find the volume of a hollow cylinder\n4. solve problems in which one volume is poured into another shape",
+   "materials": "Paper pyramid with its top cut off parallel to the base, piece of pipe or a tin open at both ends, tape or string, ruler, calculators or tables",
+   "previous_knowledge": "Students can find areas of sectors, volumes and surfaces of solids, and the volume of a frustum of a cone.",
+   "introduction": "Put the cut paper pyramid, the pipe and a sketch of a running track on the table. \"Not one of these has a formula of its own on our list. Yet a builder, a well digger and a games master must measure them.\" Ask: \"Which shapes that you know do you see in them?\" (Two pyramids; two cylinders, one inside the other; a rectangle and two half circles.) \"Cut, add, subtract: that is the whole secret of today.\"",
+   "presentation": "Step 1: A compound plane shape. Draw Figure 1. Example 1: a running track goes round a field that is a rectangle 100 m by 70 m with a half circle on each short side. Find the length of one round and the area of the field (π = 22/7).\nTwo half circles of diameter 70 m make one circle of radius 35 m.\nOne round = 2 × 100 + 22/7 × 70 = 200 + 220 = 420 m\nArea = 100 × 70 + 22/7 × 35 × 35 = 7,000 + 3,850 = 10,850 m²\nAsk: \"Why are the two sides of 70 m not part of the round?\" (They lie inside the field.)\n\nStep 2: Frustum of a pyramid. Draw Figure 2. Example 2: a concrete block is a frustum with a square base of side 10 cm, a square top of side 5 cm and a height of 6 cm. Find its volume.\nComplete the pyramid. Let the small pyramid cut off have height h. By similar triangles\nh/5 = (h + 6)/10\n10h = 5h + 30\nh = 6 cm\nWhole pyramid: base 10 cm, height 6 + 6 = 12 cm\nV = 1/3 × 10² × 12 - 1/3 × 5² × 6\n= 400 - 50\n= 350 cm³\n\nStep 3: Its surface. The four sides are trapeziums. The slant height of the whole pyramid is √(12² + 5²) = 13 cm. The cut is halfway up, so the slant height of each trapezium is 6.5 cm.\nOne side = 1/2 × (10 + 5) × 6.5 = 48.75 cm²\nTotal surface = 100 + 25 + 4 × 48.75 = 320 cm²\nCommon mistake: using the height 6 cm in place of the slant height 6.5 cm.\nEnd of the first period.\n\nStep 4: Hollow cylinder. Draw Figure 3. Example 3: a concrete ring for a well has an outer radius of 60 cm, an inner radius of 50 cm and a height of 70 cm. Find the volume of concrete.\nV = πR²h - πr²h = π(R² - r²)h\n= 22/7 × (3,600 - 2,500) × 70\n= 22 × 1,100 × 10\n= 242,000 cm³, or 0.242 m³\nWarn: R² - r² is not (R - r)². Here it is 1,100, not 100.\n\nStep 5: The same volume in a new shape. Example 4: 3.5 cm of rain falls on a flat roof 8 m by 5.5 m, and all of it runs into an empty cylindrical tank of radius 70 cm. How deep is the water in the tank?\nChange all lengths to metres: 3.5 cm = 0.035 m, 70 cm = 0.7 m.\nWater = 8 × 5.5 × 0.035 = 1.54 m³\n22/7 × 0.7 × 0.7 × d = 1.54\n1.54d = 1.54\nd = 1 m\nSay: \"The shape changes, the volume does not.\"\n\nStep 6: Measure. Groups measure the pipe or the open tin: outer and inner diameter and length. They calculate the volume of the material and compare.\n\nBoard summary:\nCompound shape: cut it into shapes you know; add or subtract.\nTrack: round = 200 + 220 = 420 m; area = 7,000 + 3,850 = 10,850 m²\nFrustum of a pyramid: volume of the whole pyramid - volume of the small pyramid\nSides 10 and 5, height 6: h/5 = (h + 6)/10, h = 6\nV = 400 - 50 = 350 cm³\nSurface = two squares + four trapeziums = 100 + 25 + 195 = 320 cm²\nHollow cylinder: V = π(R² - r²)h\nWell ring: 22/7 × 1,100 × 70 = 242,000 cm³\nWhen water or metal changes its shape, the volume stays the same.\nUse one unit for all lengths.",
+   "evaluation": "Take π = 22/7.\n1. A field is a rectangle 40 m by 28 m with a half circle on each side of 28 m. Find the distance round it.\n2. Find the area of the field in number 1.\n3. A frustum of a pyramid has square ends of sides 12 cm and 8 cm and a height of 3 cm. Find the height of the small pyramid cut off.\n4. Find the volume of the frustum in number 3.\n5. A pipe is 14 cm long, with outer radius 7 cm and inner radius 5 cm. Find the volume of its material.\n6. A box 22 cm by 14 cm by 5 cm is full of water. The water is poured into a cylinder of radius 7 cm. How deep is it?\nAnswers:\n1. 80 + 88 = 168 m\n2. 1,120 + 616 = 1,736 m²\n3. h/8 = (h + 3)/12, h = 6 cm\n4. 1/3 × 144 × 9 - 1/3 × 64 × 6 = 432 - 128 = 304 cm³\n5. 22/7 × 24 × 14 = 1,056 cm³\n6. 1,540 ÷ 154 = 10 cm",
+   "conclusion": "Hold up the three objects again. For each one a student says what was added and what was subtracted. Remind the class of three habits: a sketch first, one unit for everything, and π in the last line only.",
+   "assignment": "Take π = 22/7.\n1. A frustum of a pyramid has square ends of sides 6 m and 4 m and a height of 1.5 m. Find its volume.\n2. A concrete pipe is 21 cm long. Its outer radius is 10 cm and its wall is 1 cm thick. Find the volume of concrete.\n3. A half circle of diameter 14 cm is cut out of a sheet of card 20 cm by 10 cm. Find the area that is left.\n4. 5 cm of rain falls on a roof 12 m by 7.7 m and runs into an empty cylindrical tank of radius 1.4 m. How deep is the water?\nAnswers:\n1. h/4 = (h + 1.5)/6, h = 3 m; 1/3 × 36 × 4.5 - 1/3 × 16 × 3 = 54 - 16 = 38 m³\n2. Inner radius 9 cm; 22/7 × 19 × 21 = 1,254 cm³\n3. 200 - 77 = 123 cm²\n4. 4.62 m³ ÷ 6.16 m² = 0.75 m",
+   "id": "s1-maths-2025-3-08",
+   "term": 3,
+   "week": 8,
+   "covers": [
+    "Mensuration"
+   ],
+   "figures": [
+    {
+     "n": 1,
+     "title": "A running track round a field",
+     "alt": "A rectangle 100 m by 70 m with a half circle of radius 35 m on each short side. The short sides are broken lines, because they lie inside the field."
+    },
+    {
+     "n": 2,
+     "title": "Frustum of a square pyramid",
+     "alt": "A block with a square base of side 10 cm, a square top of side 5 cm and a height of 6 cm. Broken lines above it complete the pyramid; the small pyramid cut off has the height h."
+    },
+    {
+     "n": 3,
+     "title": "A concrete ring for a well",
+     "alt": "A hollow cylinder 70 cm high. The outer radius is 60 cm and the radius of the hole is 50 cm."
+    }
+   ]
+  },
+  {
+   "id": "s1-maths-2025-3-09",
+   "term": 3,
+   "week": 9,
+   "topic": "Statistics: Data Presentation",
+   "subtopic": "Frequency tables, bar charts, pie charts and line graphs",
+   "minutes": 80,
+   "covers": [
+    "Data Presentation"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. name ways of collecting data and organise raw data in a frequency table\n2. draw a bar chart and a pie chart for given data\n3. draw and interpret a line graph\n4. choose a suitable chart and notice a misleading one",
+   "materials": "Graph paper, protractor, compasses, ruler, coloured pencils",
+   "previous_knowledge": "Students can tally data and draw simple bar charts and pie charts from junior secondary school.",
+   "introduction": "Draw two bar charts of the same sales, ₦48,000 and ₦50,000. In the first the vertical axis starts from 0; in the second it starts from 47,000. \"Seller B says: I sold three times as much as seller A! Look at my chart.\" Ask which chart is honest and how the other one plays a trick. (On the second, bar B is 3 units high and bar A only 1.)",
+   "presentation": "Step 1: Raw data. We collect data by counting, by measuring, by asking people (interview or questionnaire) or from records such as a register. Here is the number of brothers and sisters of 30 students, collected by asking:\n2 3 1 4 2 0 3 2 5 1\n3 2 4 2 1 3 2 0 4 3\n2 1 3 5 2 3 4 2 1 3\nAsk: \"How many have exactly two?\" It is hard to see. Data in this form are raw. We put them in order with tallies.\nOne student reads, another tallies, the class counts.\nNumber x: 0 | 1 | 2 | 3 | 4 | 5\nFrequency f: 2 | 5 | 9 | 8 | 4 | 2\nCheck: 2 + 5 + 9 + 8 + 4 + 2 = 30.\nThe item with the highest frequency, the mode, is 2.\n\nStep 2: Bar chart. Horizontal axis: number of brothers and sisters; vertical axis: number of students, scale 1 cm to 1 student. Draw bars of equal width with equal gaps, because the numbers are counted separately and nothing lies between 2 and 3. Add a title. Students draw it and compare with Figure 1.\n\nStep 3: Pie chart. The whole circle, 360°, stands for 30 students, so one student has 360/30 = 12°.\n0: 2 × 12 = 24°\n1: 5 × 12 = 60°\n2: 9 × 12 = 108°\n3: 8 × 12 = 96°\n4: 4 × 12 = 48°\n5: 2 × 12 = 24°\nCheck: 24 + 60 + 108 + 96 + 48 + 24 = 360. Draw Figure 2.\nPercentages may also be written: the sector for 2 is 9/30 × 100 = 30%.\nA pie chart shows shares clearly but hides the actual numbers unless they are written in.\nEnd of the first period.\n\nStep 4: Line graph. A line graph shows change with time. The temperature at a school in Bauchi was read every two hours:\nTime: 8 a.m. | 10 a.m. | 12 noon | 2 p.m. | 4 p.m. | 6 p.m.\n°C: 22 | 27 | 32 | 35 | 33 | 28\nPlot time across and temperature up, and join neighbouring points with straight lines (Figure 3). The upright scale of a line graph may start above 0 if it is clearly marked. Ask:\nWhen was it hottest? (2 p.m.)\nIn which two-hour periods was the rise greatest? (8 to 10 and 10 to 12, 5 degrees each.)\nEstimate the temperature at 11 a.m. (About 29.5°C, halfway between 27 and 32.)\nExplain that values between the points are only estimates.\n\nStep 5: Choosing a chart. Groups choose a chart and give a reason: monthly rainfall in one year (line graph or bar chart); how a school spends its money (pie chart); number of students in each arm of SS 1 (bar chart).\nHonest charts have a title, labels, a clear scale and bars that start from 0. Return to seller B.\n\nBoard summary:\nData are collected by counting, measuring, asking or from records. Raw data are data not yet arranged. A frequency table shows how often each value occurs.\nx: 0, 1, 2, 3, 4, 5\nf: 2, 5, 9, 8, 4, 2 (total 30). Mode = 2\nBar chart: equal widths, equal gaps, scale from 0, labels, title. Good for comparing.\nPie chart: angle = f/total × 360°. Here 1 student = 12°.\nAngles: 24°, 60°, 108°, 96°, 48°, 24° (total 360°). Good for shares of a whole.\nLine graph: points joined by straight lines. Good for change with time.\nA chart whose bars do not start from 0 can mislead.",
+   "evaluation": "1. What is meant by raw data? Name two ways of collecting data.\n2. Make a frequency table of these goals: 1, 0, 2, 1, 3, 1, 0, 2, 1, 4, 2, 1.\n3. State the mode of the goals in number 2.\n4. In a survey of 72 people, 27 use a motorcycle. Find the angle of this sector in a pie chart.\n5. A sector of 75° stands for 15 students. How many students are there altogether?\n6. Which chart is best for the height of a plant measured every week?\nAnswers:\n1. Data as collected, not yet arranged. Any two of: counting, measuring, asking (interview, questionnaire), records\n2. 0: 2; 1: 5; 2: 3; 3: 1; 4: 1; total 12\n3. 1\n4. 27/72 × 360 = 135°\n5. 15 × 360/75 = 72\n6. A line graph",
+   "conclusion": "Let students tell what each of the three charts shows well and what it hides. Ask them to keep an eye open for misleading charts in advertisements.",
+   "assignment": "1. The monthly spending of a family in thousands of naira is: food 60, rent 30, school fees 45, transport 25, other things 20. Draw a pie chart and show how the angles were calculated.\n2. The sales of a kiosk on six days were 40, 55, 50, 70, 90 and 85 loaves. Draw a line graph and write two facts it shows.\n3. Collect the ages of 20 people you know. Make a frequency table and draw a bar chart.\nAnswers:\n1. Total 180, so 1 thousand naira = 2°: food 120°, rent 60°, fees 90°, transport 50°, others 40°\n2. Check the plotted points; for example, sales were highest on the fifth day and fell slightly on the second to third day.\n3. Answers vary; the total frequency must be 20.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Bar chart: brothers and sisters of 30 students",
+     "alt": "Six bars with equal gaps for 0, 1, 2, 3, 4 and 5 brothers and sisters. Heights 2, 5, 9, 8, 4 and 2."
+    },
+    {
+     "n": 2,
+     "title": "Pie chart: brothers and sisters of 30 students",
+     "alt": "A circle with sectors of 24°, 60°, 108°, 96°, 48° and 24° for 0, 1, 2, 3, 4 and 5 brothers and sisters."
+    },
+    {
+     "n": 3,
+     "title": "Line graph: temperature during a day",
+     "alt": "Points for 22, 27, 32, 35, 33 and 28 °C from 8 a.m. to 6 p.m., joined by straight lines. The upright scale starts at 20."
+    }
+   ],
+   "from": "s1-maths-3-09"
+  },
+  {
+   "id": "s1-maths-2025-3-10",
+   "term": 3,
+   "week": 10,
+   "topic": "Statistics: Data Presentation",
+   "subtopic": "Grouped data: class intervals, histogram and frequency polygon",
+   "minutes": 80,
+   "covers": [
+    "Data Presentation"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. group raw data in class intervals and make a frequency table\n2. state class limits, class boundaries, class width and class mark\n3. draw a histogram and estimate the mode from it\n4. draw a frequency polygon",
+   "materials": "Graph paper, ruler, pencil, chart with the 40 marks used in the lesson",
+   "previous_knowledge": "Students can make frequency tables and draw bar charts for ungrouped data.",
+   "introduction": "Write the marks of 40 students on the board. \"Suppose I draw a bar chart with one bar for each mark. How many bars shall I need?\" (More than thirty, nearly all of height 1.) \"A picture like that tells us nothing. How do teachers make sense of such marks?\" Students may suggest groups such as the thirties and the forties.",
+   "presentation": "Step 1: Grouping. The marks are:\n52 47 63 35 58 71 44 56 49 67\n61 38 54 73 46 59 50 65 42 57\n68 53 48 60 31 55 76 51 45 62\n57 64 39 54 69 43 58 66 52 74\nLowest 31, highest 76. Use classes of ten: 30-39, 40-49, 50-59, 60-69, 70-79. Classes must not overlap and must hold every mark. Tally with the class, crossing out each mark.\n30-39: 4\n40-49: 8\n50-59: 14\n60-69: 10\n70-79: 4\nTotal 40\n\nStep 2: The words. For the class 40-49:\nClass limits: 40 (lower) and 49 (upper)\nClass boundaries: 39.5 and 49.5, halfway between neighbouring classes, so that no gap is left\nClass width: 49.5 - 39.5 = 10 (not 9)\nClass mark (mid-point): (40 + 49)/2 = 44.5\nStudents write the boundaries and marks for the other classes.\n\nStep 3: Histogram. It looks like a bar chart but the bars touch, because the scale is continuous.\nHorizontal axis: marks, with boundaries 29.5, 39.5, 49.5, 59.5, 69.5, 79.5; 2 cm for each class\nVertical axis: frequency; 1 cm to 2 students\nBars of heights 4, 8, 14, 10, 4 (Figure 1)\nIf all classes have the same width, the height shows the frequency. (With unequal widths it is the area that shows it.)\nEnd of the first period.\n\nStep 4: Mode from the histogram. Add the crossing lines of Figure 1. The tallest bar is the modal class, 50-59. Inside it join the top left corner to the top left corner of the next bar, and the top right corner to the top right corner of the bar before. From the crossing point drop a line to the horizontal axis. It meets it at about 55.5. This is the estimated mode.\n\nStep 5: Frequency polygon. Mark each frequency above the class mark: (34.5, 4), (44.5, 8), (54.5, 14), (64.5, 10), (74.5, 4). Join the points with straight lines. Add a class with frequency 0 at each end, at 24.5 and 84.5, to close the figure (Figure 2). It can also be drawn on the histogram by joining the middle points of the tops of the bars.\n\nStep 6: Reading. Ask: How many scored 60 or more? (10 + 4 = 14.) What percentage is that? (14/40 × 100 = 35%.) Can the table tell us how many scored exactly 57? (No. Grouping hides single values; that is its price.)\nCommon mistakes: leaving gaps in a histogram, and plotting the polygon at the class limits instead of the class marks.\n\nBoard summary:\nLarge sets of data are grouped in classes that do not overlap.\nMarks: 30-39, 40-49, 50-59, 60-69, 70-79\nf: 4, 8, 14, 10, 4 (total 40)\nFor the class 40-49: limits 40 and 49; boundaries 39.5 and 49.5; width 10; class mark 44.5\nHistogram: bars touch; drawn on class boundaries; equal widths, height = frequency\nModal class: the class with the highest frequency, 50-59\nThe mode is estimated from the crossing lines in the tallest bar: about 55.5\nFrequency polygon: join the points (class mark, frequency) with straight lines and close it at zero on both sides.\nGrouping shows the general pattern but hides single values.",
+   "evaluation": "The masses of 30 parcels in kg are grouped as 1-5: 3, 6-10: 7, 11-15: 12, 16-20: 6, 21-25: 2.\n1. State the class boundaries of the class 6-10.\n2. Find the class width.\n3. Find the class mark of 11-15.\n4. State the modal class.\n5. How many parcels have a mass in the class 16-20 or above?\n6. State one difference between a histogram and a bar chart.\n7. Draw the histogram.\nAnswers:\n1. 5.5 and 10.5\n2. 5\n3. 13\n4. 11-15\n5. 8\n6. The bars of a histogram touch and stand on a continuous scale; the bars of a bar chart have gaps. (Other correct answers are possible.)\n7. Bars of heights 3, 7, 12, 6, 2 on the boundaries 0.5, 5.5, 10.5, 15.5, 20.5, 25.5",
+   "conclusion": "Ask students to finish the sentence: \"We group data when ...\" Let them compare their histograms and check the boundaries on the horizontal axis.",
+   "assignment": "1. The heights in cm of 25 seedlings are: 12, 18, 25, 9, 14, 21, 17, 28, 16, 11, 19, 23, 15, 8, 20, 13, 17, 26, 22, 18, 10, 16, 24, 19, 14. Group them in the classes 5-9, 10-14, 15-19, 20-24, 25-29 and make a frequency table.\n2. Draw the histogram and estimate the mode.\n3. Draw the frequency polygon on a separate graph.\nAnswers:\n1. 5-9: 2; 10-14: 6; 15-19: 9; 20-24: 5; 25-29: 3; total 25\n2. Modal class 15-19; mode about 16.6\n3. Points (7, 2), (12, 6), (17, 9), (22, 5), (27, 3), closed at (2, 0) and (32, 0)",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Histogram of the marks of 40 students",
+     "alt": "Five bars that touch, on the boundaries 29.5 to 79.5, with heights 4, 8, 14, 10 and 4. Two lines crossing in the tallest bar give the mode, about 55.5."
+    },
+    {
+     "n": 2,
+     "title": "Frequency polygon of the marks",
+     "alt": "Points at the class marks 34.5, 44.5, 54.5, 64.5 and 74.5 with heights 4, 8, 14, 10 and 4, joined by straight lines and closed at 0 at 24.5 and 84.5."
+    }
+   ],
+   "same": "s1-maths-3-10"
+  }
+ ]
+}

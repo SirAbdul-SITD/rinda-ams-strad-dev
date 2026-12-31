@@ -1,0 +1,419 @@
+{
+ "set": "p1-cultural-and-creative-arts",
+ "source": "https://lmis.nerdcportals.com.ng/viewer/pry_1/12",
+ "official": [
+  {
+   "theme": "Arts and Crafts",
+   "topic": "Arts",
+   "subtopics": [
+    "meaning",
+    "elements",
+    "types",
+    "forms"
+   ],
+   "status": "here",
+   "ours": [
+    "p1-cultural-and-creative-arts-1-01",
+    "p1-cultural-and-creative-arts-1-06"
+   ],
+   "why": "Meaning and forms are taught; the word elements comes later."
+  },
+  {
+   "theme": "Arts and Crafts",
+   "topic": "Scribbling and drawing",
+   "subtopics": [
+    "holding the crayon",
+    "free lines"
+   ],
+   "status": "here",
+   "ours": [
+    "p1-cultural-and-creative-arts-1-02",
+    "p1-cultural-and-creative-arts-1-10",
+    "p1-cultural-and-creative-arts-2-07",
+    "p1-cultural-and-creative-arts-2-08"
+   ],
+   "why": "Fully taught."
+  },
+  {
+   "theme": "Arts and Crafts",
+   "topic": "Letters and numbers",
+   "subtopics": [
+    "tracing",
+    "drawing",
+    "decorating letters and numbers"
+   ],
+   "status": "partly",
+   "ours": [
+    "j3-cultural-and-creative-arts-1-07",
+    "j3-cultural-and-creative-arts-1-08"
+   ],
+   "why": "Lettering is taught only in JSS 3, far too hard for this class; a new lesson is needed."
+  },
+  {
+   "theme": "Arts and Crafts",
+   "topic": "Colours",
+   "subtopics": [
+    "primary and secondary",
+    "colouring",
+    "hand prints"
+   ],
+   "status": "partly",
+   "ours": [
+    "p1-cultural-and-creative-arts-1-04",
+    "p1-cultural-and-creative-arts-1-05"
+   ],
+   "why": "Neat colouring and prints; primary and secondary colours come elsewhere."
+  },
+  {
+   "theme": "Arts and Crafts",
+   "topic": "Crafts",
+   "subtopics": [
+    "meaning",
+    "kinds"
+   ],
+   "status": "here",
+   "ours": [
+    "p1-cultural-and-creative-arts-2-01",
+    "p1-cultural-and-creative-arts-2-02",
+    "p1-cultural-and-creative-arts-2-06",
+    "p1-cultural-and-creative-arts-2-03",
+    "p1-cultural-and-creative-arts-2-04"
+   ],
+   "why": "Fully taught."
+  },
+  {
+   "theme": "Arts and Crafts",
+   "topic": "Decorative artwork",
+   "subtopics": [
+    "patterns on things"
+   ],
+   "status": "here",
+   "ours": [
+    "p1-cultural-and-creative-arts-1-07"
+   ],
+   "why": "A cup and a plate are decorated."
+  },
+  {
+   "theme": "Arts and Crafts",
+   "topic": "Paper crafts",
+   "subtopics": [
+    "tearing",
+    "pasting"
+   ],
+   "status": "here",
+   "ours": [
+    "p1-cultural-and-creative-arts-2-05"
+   ],
+   "why": "Fully taught."
+  },
+  {
+   "theme": "Arts and Crafts",
+   "topic": "Lines",
+   "subtopics": [
+    "straight, wavy, zigzag, round"
+   ],
+   "status": "here",
+   "ours": [
+    "p1-cultural-and-creative-arts-1-02"
+   ],
+   "why": "Fully taught."
+  },
+  {
+   "theme": "Arts and Crafts",
+   "topic": "Shapes and texture",
+   "subtopics": [
+    "shapes",
+    "rough and smooth"
+   ],
+   "status": "partly",
+   "ours": [
+    "p1-cultural-and-creative-arts-1-03"
+   ],
+   "why": "Shapes are taught; texture comes in Primary 4."
+  },
+  {
+   "theme": "Arts and Crafts",
+   "topic": "Art materials and tools",
+   "subtopics": [
+    "names",
+    "use",
+    "care"
+   ],
+   "status": "partly",
+   "ours": [
+    "p1-cultural-and-creative-arts-1-02",
+    "p1-cultural-and-creative-arts-2-01"
+   ],
+   "why": "Tools are used but have no lesson of their own."
+  },
+  {
+   "theme": "Culture and Tradition",
+   "topic": "Culture",
+   "subtopics": [
+    "meaning",
+    "elements",
+    "things we can touch and not touch"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "p1-social-studies-2-01",
+    "p1-social-studies-2-02",
+    "p1-social-and-citizenship-studies-2-08",
+    "p1-social-and-citizenship-studies-2-09"
+   ],
+   "why": "Taught in our Social Studies of the same class."
+  },
+  {
+   "theme": "Culture and Tradition",
+   "topic": "Ceremonies in Nigeria",
+   "subtopics": [
+    "naming",
+    "wedding",
+    "birthday"
+   ],
+   "status": "here",
+   "ours": [
+    "p1-cultural-and-creative-arts-3-04",
+    "p1-cultural-and-creative-arts-3-05"
+   ],
+   "why": "Fully taught."
+  },
+  {
+   "theme": "Culture and Tradition",
+   "topic": "Body beautification",
+   "subtopics": [
+    "meaning",
+    "kinds"
+   ],
+   "status": "here",
+   "ours": [
+    "p1-cultural-and-creative-arts-3-08",
+    "p1-cultural-and-creative-arts-3-09"
+   ],
+   "why": "Fully taught."
+  },
+  {
+   "theme": "Performing Arts and Entertainment",
+   "topic": "Cultural rhymes",
+   "subtopics": [
+    "rhymes with actions"
+   ],
+   "status": "here",
+   "ours": [
+    "p1-cultural-and-creative-arts-1-08",
+    "p1-cultural-and-creative-arts-1-09"
+   ],
+   "why": "Rhymes are fully taught; more of them could come from our own cultures."
+  },
+  {
+   "theme": "Performing Arts and Entertainment",
+   "topic": "Folktales",
+   "subtopics": [
+    "meaning",
+    "moral"
+   ],
+   "status": "here",
+   "ours": [
+    "p1-cultural-and-creative-arts-2-09",
+    "p1-cultural-and-creative-arts-2-10"
+   ],
+   "why": "Fully taught."
+  },
+  {
+   "theme": "Performing Arts and Entertainment",
+   "topic": "Songs",
+   "subtopics": [
+    "kinds",
+    "traditional songs",
+    "festival songs",
+    "actions"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "p2-cultural-and-creative-arts-1-06",
+    "p2-cultural-and-creative-arts-1-07"
+   ],
+   "why": "Fully taught only in Primary 2."
+  }
+ ],
+ "extra": [
+  {
+   "id": "p1-cultural-and-creative-arts-3-01",
+   "topic": "I play that I am somebody",
+   "new_class": "Primary 2 (Playing roles)"
+  },
+  {
+   "id": "p1-cultural-and-creative-arts-3-02",
+   "topic": "At the market",
+   "new_class": "Primary 2 (Playing roles)"
+  },
+  {
+   "id": "p1-cultural-and-creative-arts-3-03",
+   "topic": "Playing without words",
+   "new_class": "Primary 2 (Playing roles)"
+  },
+  {
+   "id": "p1-cultural-and-creative-arts-3-06",
+   "topic": "Sounds we make: drum, shaker and clap",
+   "new_class": "none found in the new lists of Primary 1 and Primary 2"
+  },
+  {
+   "id": "p1-cultural-and-creative-arts-3-07",
+   "topic": "We dance together",
+   "new_class": "Primary 2 (Traditional dance)"
+  },
+  {
+   "id": "p1-cultural-and-creative-arts-3-10",
+   "topic": "We sing, dance, act and show our art",
+   "new_class": "none found in the new lists of Primary 1 and Primary 2"
+  }
+ ],
+ "fit": "add lessons",
+ "proposal": [
+  {
+   "action": "keep",
+   "topic": "Arts",
+   "from": [
+    "p1-cultural-and-creative-arts-1-01",
+    "p1-cultural-and-creative-arts-1-06"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Scribbling and drawing",
+   "from": [
+    "p1-cultural-and-creative-arts-1-02",
+    "p1-cultural-and-creative-arts-1-10",
+    "p1-cultural-and-creative-arts-2-07",
+    "p1-cultural-and-creative-arts-2-08"
+   ],
+   "lessons": 4
+  },
+  {
+   "action": "write",
+   "topic": "Letters and numbers",
+   "from": [
+    "j3-cultural-and-creative-arts-1-07",
+    "j3-cultural-and-creative-arts-1-08"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Colours",
+   "from": [
+    "p2-basic-science-1-09",
+    "p4-cultural-and-creative-arts-2-01"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Crafts",
+   "from": [
+    "p1-cultural-and-creative-arts-2-01",
+    "p1-cultural-and-creative-arts-2-02",
+    "p1-cultural-and-creative-arts-2-06",
+    "p1-cultural-and-creative-arts-2-03",
+    "p1-cultural-and-creative-arts-2-04"
+   ],
+   "lessons": 5
+  },
+  {
+   "action": "keep",
+   "topic": "Decorative artwork",
+   "from": [
+    "p1-cultural-and-creative-arts-1-07"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Paper crafts",
+   "from": [
+    "p1-cultural-and-creative-arts-2-05"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Lines",
+   "from": [
+    "p1-cultural-and-creative-arts-1-02"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Shapes and texture",
+   "from": [
+    "p4-cultural-and-creative-arts-2-03"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "write",
+   "topic": "Art materials and tools",
+   "from": [
+    "p1-cultural-and-creative-arts-2-01"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Culture",
+   "from": [
+    "p1-social-studies-2-01",
+    "p1-social-studies-2-02"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Ceremonies in Nigeria",
+   "from": [
+    "p1-cultural-and-creative-arts-3-04",
+    "p1-cultural-and-creative-arts-3-05"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Body beautification",
+   "from": [
+    "p1-cultural-and-creative-arts-3-08",
+    "p1-cultural-and-creative-arts-3-09"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Cultural rhymes",
+   "from": [
+    "p1-cultural-and-creative-arts-1-08",
+    "p1-cultural-and-creative-arts-1-09"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Folktales",
+   "from": [
+    "p1-cultural-and-creative-arts-2-09",
+    "p1-cultural-and-creative-arts-2-10"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "adapt",
+   "topic": "Songs",
+   "from": [
+    "p2-cultural-and-creative-arts-1-06",
+    "p2-cultural-and-creative-arts-1-07"
+   ],
+   "lessons": 2
+  }
+ ],
+ "checked": true
+}

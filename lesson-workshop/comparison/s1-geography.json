@@ -1,0 +1,409 @@
+{
+ "set": "s1-geography",
+ "source": "lmis.nerdcportals.com.ng/viewer/sss_1/13",
+ "official": [
+  {
+   "theme": "Understanding Geography and Societal Relevance",
+   "topic": "Concept of Geography",
+   "subtopics": [
+    "meaning",
+    "branches",
+    "tools"
+   ],
+   "status": "here",
+   "ours": [
+    "s1-geography-1-01"
+   ],
+   "why": "taught fully"
+  },
+  {
+   "theme": "Understanding Geography and Societal Relevance",
+   "topic": "Career Opportunities in Geography",
+   "subtopics": [
+    "careers",
+    "skills"
+   ],
+   "status": "partly",
+   "ours": [
+    "s1-geography-1-01"
+   ],
+   "why": "one line names some jobs // a lesson on careers and the way to them"
+  },
+  {
+   "theme": "Earth Systems and Environmental Responsibility",
+   "topic": "Physical Features of the Immediate Environment",
+   "subtopics": [
+    "local land and water",
+    "sketch map"
+   ],
+   "status": "here",
+   "ours": [
+    "s1-geography-1-02",
+    "s1-geography-1-03"
+   ],
+   "why": "taught fully"
+  },
+  {
+   "theme": "Earth Systems and Environmental Responsibility",
+   "topic": "The Earth and the Solar System",
+   "subtopics": [
+    "planets",
+    "shape and size of the earth"
+   ],
+   "status": "here",
+   "ours": [
+    "s1-geography-1-04"
+   ],
+   "why": "taught fully"
+  },
+  {
+   "theme": "Earth Systems and Environmental Responsibility",
+   "topic": "Rotation and Revolution",
+   "subtopics": [
+    "day and night",
+    "seasons"
+   ],
+   "status": "here",
+   "ours": [
+    "s1-geography-1-05",
+    "s1-geography-1-06"
+   ],
+   "why": "taught fully"
+  },
+  {
+   "theme": "Earth Systems and Environmental Responsibility",
+   "topic": "Latitudes and Longitudes",
+   "subtopics": [
+    "lines",
+    "position",
+    "time"
+   ],
+   "status": "here",
+   "ours": [
+    "s1-geography-1-07",
+    "s1-geography-1-08"
+   ],
+   "why": "taught fully"
+  },
+  {
+   "theme": "Earth Systems and Environmental Responsibility",
+   "topic": "Weather and Climate",
+   "subtopics": [
+    "elements",
+    "instruments",
+    "climate types"
+   ],
+   "status": "here",
+   "ours": [
+    "s1-geography-2-08",
+    "s1-geography-2-09",
+    "s1-geography-2-10"
+   ],
+   "why": "taught fully"
+  },
+  {
+   "theme": "Nigeria: Resources and Sustainable Development",
+   "topic": "Population and Settlement of Nigeria",
+   "subtopics": [
+    "distribution",
+    "settlement types",
+    "growth of towns"
+   ],
+   "status": "partly",
+   "ours": [
+    "s1-geography-3-05",
+    "s1-geography-1-02",
+    "s2-geography-3-01",
+    "s2-geography-3-02"
+   ],
+   "why": "population is taught // types of settlement and growth of towns, now in SS 2"
+  },
+  {
+   "theme": "Nigeria: Resources and Sustainable Development",
+   "topic": "Economic Activities in the Immediate Environment",
+   "subtopics": [
+    "farming",
+    "trade",
+    "transport",
+    "industry"
+   ],
+   "status": "here",
+   "ours": [
+    "s1-geography-1-03",
+    "s1-geography-3-07",
+    "s1-geography-3-08"
+   ],
+   "why": "taught fully"
+  },
+  {
+   "theme": "Nigeria: Resources and Sustainable Development",
+   "topic": "Nigeria: Location, Position and Size",
+   "subtopics": [
+    "states",
+    "borders",
+    "physical setting"
+   ],
+   "status": "here",
+   "ours": [
+    "s1-geography-3-02",
+    "s1-geography-3-03"
+   ],
+   "why": "taught fully"
+  },
+  {
+   "theme": "Nigeria: Resources and Sustainable Development",
+   "topic": "Natural Resources of Nigeria",
+   "subtopics": [
+    "minerals",
+    "power",
+    "water",
+    "forests"
+   ],
+   "status": "here",
+   "ours": [
+    "s1-geography-3-06"
+   ],
+   "why": "taught fully"
+  },
+  {
+   "theme": "Nigeria: Resources and Sustainable Development",
+   "topic": "Renewable and Non-Renewable Natural Resources",
+   "subtopics": [
+    "difference",
+    "use",
+    "care"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "s2-geography-2-05"
+   ],
+   "why": "taught in our SS 2"
+  },
+  {
+   "theme": "Fieldwork and Spatial Data Analysis",
+   "topic": "Basic Concepts in Map Reading",
+   "subtopics": [
+    "scale",
+    "direction",
+    "symbols",
+    "contours"
+   ],
+   "status": "here",
+   "ours": [
+    "s1-geography-2-01",
+    "s1-geography-2-02",
+    "s1-geography-2-04"
+   ],
+   "why": "taught fully"
+  },
+  {
+   "theme": "Fieldwork and Spatial Data Analysis",
+   "topic": "Geospatial Technologies",
+   "subtopics": [
+    "GIS",
+    "GPS",
+    "remote sensing"
+   ],
+   "status": "partly",
+   "ours": [
+    "s1-geography-3-09",
+    "s1-geography-3-10",
+    "s3-geography-2-10"
+   ],
+   "why": "GIS is taught // GPS and pictures from satellites, now in SS 3"
+  }
+ ],
+ "extra": [
+  {
+   "id": "s1-geography-1-09",
+   "topic": "The Earth and the Solar System: The structure of the earth",
+   "new_class": "none (structure of the earth)"
+  },
+  {
+   "id": "s1-geography-1-10",
+   "topic": "Rocks: Igneous, sedimentary and metamorphic rocks: origin, features and use",
+   "new_class": "SS 2 (Rocks)"
+  },
+  {
+   "id": "s1-geography-2-03",
+   "topic": "Map Reading: Reducing and enlarging maps; measuring area",
+   "new_class": "SS 2 (Map Reduction and Enlargement)"
+  },
+  {
+   "id": "s1-geography-2-05",
+   "topic": "Map Reading: Reading cultural features: settlements, roads and land use",
+   "new_class": "SS 2 (Physical and Cultural Features)"
+  },
+  {
+   "id": "s1-geography-2-06",
+   "topic": "Landforms: Mountains: types, origin and importance",
+   "new_class": "SS 2 (Mountains)"
+  },
+  {
+   "id": "s1-geography-2-07",
+   "topic": "Landforms: Lowlands and plateaus: plains, valleys and basins; the relief of Africa",
+   "new_class": "SS 2 (Lowlands)"
+  },
+  {
+   "id": "s1-geography-3-01",
+   "topic": "Climate: Drawing and reading climate graphs",
+   "new_class": "SS 1 still (Weather and Climate: climate graphs, extra practice)"
+  },
+  {
+   "id": "s1-geography-3-04",
+   "topic": "Regional Geography of Nigeria: Physical setting: climate, vegetation and soils",
+   "new_class": "SS 2 (Climate and Vegetation of Nigeria)"
+  }
+ ],
+ "fit": "add lessons",
+ "proposal": [
+  {
+   "action": "keep",
+   "topic": "Concept of Geography",
+   "from": [
+    "s1-geography-1-01"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Career Opportunities in Geography",
+   "from": [
+    "s1-geography-1-01"
+   ],
+   "lessons": 0
+  },
+  {
+   "action": "write",
+   "topic": "Career Opportunities in Geography (what is lacking: a lesson on careers and the way to them)",
+   "from": [],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Physical Features of the Immediate Environment",
+   "from": [
+    "s1-geography-1-02",
+    "s1-geography-1-03"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "The Earth and the Solar System",
+   "from": [
+    "s1-geography-1-04"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Rotation and Revolution",
+   "from": [
+    "s1-geography-1-05",
+    "s1-geography-1-06"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Latitudes and Longitudes",
+   "from": [
+    "s1-geography-1-07",
+    "s1-geography-1-08"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Weather and Climate",
+   "from": [
+    "s1-geography-2-08",
+    "s1-geography-2-09",
+    "s1-geography-2-10"
+   ],
+   "lessons": 3
+  },
+  {
+   "action": "keep",
+   "topic": "Population and Settlement of Nigeria",
+   "from": [
+    "s1-geography-3-05",
+    "s1-geography-1-02"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Population and Settlement of Nigeria (what is lacking: types of settlement and growth of towns, now in SS 2)",
+   "from": [
+    "s2-geography-3-01",
+    "s2-geography-3-02"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Economic Activities in the Immediate Environment",
+   "from": [
+    "s1-geography-1-03",
+    "s1-geography-3-07",
+    "s1-geography-3-08"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Nigeria: Location, Position and Size",
+   "from": [
+    "s1-geography-3-02",
+    "s1-geography-3-03"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Natural Resources of Nigeria",
+   "from": [
+    "s1-geography-3-06"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Renewable and Non-Renewable Natural Resources",
+   "from": [
+    "s2-geography-2-05"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Basic Concepts in Map Reading",
+   "from": [
+    "s1-geography-2-01",
+    "s1-geography-2-02",
+    "s1-geography-2-04"
+   ],
+   "lessons": 3
+  },
+  {
+   "action": "keep",
+   "topic": "Geospatial Technologies",
+   "from": [
+    "s1-geography-3-09",
+    "s1-geography-3-10"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "adapt",
+   "topic": "Geospatial Technologies (what is lacking: GPS and pictures from satellites, now in SS 3)",
+   "from": [
+    "s3-geography-2-10"
+   ],
+   "lessons": 1
+  }
+ ],
+ "checked": true
+}

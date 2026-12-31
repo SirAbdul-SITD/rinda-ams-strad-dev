@@ -1,0 +1,395 @@
+{
+ "set": "p2-english",
+ "source": "https://lmis.nerdcportals.com.ng/viewer/pry_2/1",
+ "official": [
+  {
+   "theme": "Reading",
+   "topic": "Fluency",
+   "subtopics": [
+    "phrasing",
+    "expression"
+   ],
+   "status": "here",
+   "ours": [
+    "p2-english-2-09"
+   ],
+   "why": "Reading in groups of words with voice."
+  },
+  {
+   "theme": "Reading",
+   "topic": "Comprehension",
+   "subtopics": [
+    "passages on road rules, cleanliness, money and tax"
+   ],
+   "status": "here",
+   "ours": [
+    "p2-english-1-07",
+    "p2-english-3-06"
+   ],
+   "why": "The skill is taught fully; our stories have other themes."
+  },
+  {
+   "theme": "Reading",
+   "topic": "Reading comprehension (informational texts)",
+   "subtopics": [
+    "facts",
+    "finding the answer"
+   ],
+   "status": "here",
+   "ours": [
+    "p2-english-3-02"
+   ],
+   "why": "A true text about the bee with questions."
+  },
+  {
+   "theme": "Reading",
+   "topic": "Vocabulary development",
+   "subtopics": [
+    "synonyms",
+    "antonyms"
+   ],
+   "status": "partly",
+   "ours": [
+    "p2-english-2-08"
+   ],
+   "why": "Opposites are taught; words of the same meaning come only in Primary 6."
+  },
+  {
+   "theme": "Reading",
+   "topic": "Registers",
+   "subtopics": [
+    "words of school, hospital, farm, market, home"
+   ],
+   "status": "elsewhere",
+   "ours": [
+    "p3-english-3-02",
+    "p6-english-3-02"
+   ],
+   "why": "Word groups of kitchen, school, farm, body and market are taught in Primary 3; words of hospital, law, farm and tailor in Primary 6. Must be made easier."
+  },
+  {
+   "theme": "Listening and Speaking",
+   "topic": "Oral comprehension",
+   "subtopics": [
+    "listening and answering"
+   ],
+   "status": "here",
+   "ours": [
+    "p2-english-1-07",
+    "p2-english-2-10"
+   ],
+   "why": "Listening to stories with questions."
+  },
+  {
+   "theme": "Listening and Speaking",
+   "topic": "Introducing individuals",
+   "subtopics": [
+    "myself",
+    "others"
+   ],
+   "status": "here",
+   "ours": [
+    "p2-english-1-02"
+   ],
+   "why": "A whole lesson."
+  },
+  {
+   "theme": "Listening and Speaking",
+   "topic": "Vowel sounds: aural discrimination",
+   "subtopics": [
+    "short and long vowels",
+    "pairs that sound alike"
+   ],
+   "status": "here",
+   "ours": [
+    "p2-english-1-03",
+    "p2-english-1-10",
+    "p2-english-2-03",
+    "p2-english-2-06",
+    "p2-english-3-03",
+    "p2-english-3-07"
+   ],
+   "why": "Short and long vowels are compared by ear in several lessons."
+  },
+  {
+   "theme": "Grammatical Accuracy",
+   "topic": "Adjectives and adverbs",
+   "subtopics": [
+    "describing words",
+    "how things are done"
+   ],
+   "status": "here",
+   "ours": [
+    "p2-english-1-05",
+    "p2-english-3-05"
+   ],
+   "why": "One lesson for each."
+  },
+  {
+   "theme": "Grammatical Accuracy",
+   "topic": "Regular and irregular plurals",
+   "subtopics": [
+    "s, es, children, feet"
+   ],
+   "status": "here",
+   "ours": [
+    "p2-english-2-01"
+   ],
+   "why": "A whole lesson."
+  },
+  {
+   "theme": "Grammatical Accuracy",
+   "topic": "Simple present and past",
+   "subtopics": [
+    "he eats",
+    "played, went"
+   ],
+   "status": "here",
+   "ours": [
+    "p2-english-1-08",
+    "p2-english-2-04",
+    "p2-english-3-04"
+   ],
+   "why": "Two lessons and one that brings the times together."
+  },
+  {
+   "theme": "Grammatical Accuracy",
+   "topic": "Apostrophe in possessives",
+   "subtopics": [
+    "the boy's bag"
+   ],
+   "status": "here",
+   "ours": [
+    "p2-english-2-07",
+    "p2-english-2-05"
+   ],
+   "why": "A whole lesson."
+  },
+  {
+   "theme": "Grammatical Accuracy",
+   "topic": "Present and past continuous",
+   "subtopics": [
+    "is reading",
+    "was reading"
+   ],
+   "status": "partly",
+   "ours": [
+    "p2-english-3-01"
+   ],
+   "why": "Only the present form; was reading comes in Primary 3."
+  },
+  {
+   "theme": "Grammatical Accuracy",
+   "topic": "Sentence formation",
+   "subtopics": [
+    "order of words",
+    "own sentences"
+   ],
+   "status": "here",
+   "ours": [
+    "p2-english-1-01",
+    "p2-english-3-10"
+   ],
+   "why": "Mending and writing sentences."
+  },
+  {
+   "theme": "Grammatical Accuracy",
+   "topic": "Punctuation marks",
+   "subtopics": [
+    "full stop",
+    "comma",
+    "question and exclamation mark",
+    "apostrophe",
+    "colon"
+   ],
+   "status": "partly",
+   "ours": [
+    "p2-english-3-09",
+    "p2-english-2-09",
+    "p2-english-2-07"
+   ],
+   "why": "All but the colon; the marks are spread over three lessons."
+  },
+  {
+   "theme": "Writing",
+   "topic": "Handwriting",
+   "subtopics": [
+    "size",
+    "spacing",
+    "tall and tail letters"
+   ],
+   "status": "here",
+   "ours": [
+    "p2-english-1-04"
+   ],
+   "why": "A whole lesson."
+  }
+ ],
+ "extra": [
+  {
+   "id": "p2-english-1-06",
+   "topic": "Flag, drum, nest, hand",
+   "new_class": "none found in the new lists of Primary 1 and Primary 2"
+  },
+  {
+   "id": "p2-english-1-09",
+   "topic": "The seven days, a beat and rhyming words",
+   "new_class": "none found in the new lists of Primary 1 and Primary 2"
+  },
+  {
+   "id": "p2-english-2-02",
+   "topic": "What happened first, next and at last?",
+   "new_class": "none found in the new lists of Primary 1 and Primary 2"
+  },
+  {
+   "id": "p2-english-3-08",
+   "topic": "Raincoat, football, toothbrush",
+   "new_class": "none found in the new lists of Primary 1 and Primary 2"
+  }
+ ],
+ "fit": "add lessons",
+ "proposal": [
+  {
+   "action": "keep",
+   "topic": "Fluency",
+   "from": [
+    "p2-english-2-09"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Comprehension",
+   "from": [
+    "p2-english-1-07",
+    "p2-english-3-06"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Reading comprehension (informational texts)",
+   "from": [
+    "p2-english-3-02"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Vocabulary development",
+   "from": [
+    "p6-english-1-06"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "adapt",
+   "topic": "Registers",
+   "from": [
+    "p3-english-3-02",
+    "p6-english-3-02"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Oral comprehension",
+   "from": [
+    "p2-english-1-07",
+    "p2-english-2-10"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Introducing individuals",
+   "from": [
+    "p2-english-1-02"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Vowel sounds: aural discrimination",
+   "from": [
+    "p2-english-1-03",
+    "p2-english-1-10",
+    "p2-english-2-03",
+    "p2-english-2-06",
+    "p2-english-3-03",
+    "p2-english-3-07"
+   ],
+   "lessons": 6
+  },
+  {
+   "action": "keep",
+   "topic": "Adjectives and adverbs",
+   "from": [
+    "p2-english-1-05",
+    "p2-english-3-05"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "keep",
+   "topic": "Regular and irregular plurals",
+   "from": [
+    "p2-english-2-01"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Simple present and past",
+   "from": [
+    "p2-english-1-08",
+    "p2-english-2-04",
+    "p2-english-3-04"
+   ],
+   "lessons": 3
+  },
+  {
+   "action": "keep",
+   "topic": "Apostrophe in possessives",
+   "from": [
+    "p2-english-2-07",
+    "p2-english-2-05"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "adapt",
+   "topic": "Present and past continuous",
+   "from": [
+    "p3-english-2-03"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Sentence formation",
+   "from": [
+    "p2-english-1-01",
+    "p2-english-3-10"
+   ],
+   "lessons": 2
+  },
+  {
+   "action": "write",
+   "topic": "Punctuation marks",
+   "from": [
+    "p2-english-3-09"
+   ],
+   "lessons": 1
+  },
+  {
+   "action": "keep",
+   "topic": "Handwriting",
+   "from": [
+    "p2-english-1-04"
+   ],
+   "lessons": 1
+  }
+ ],
+ "checked": true
+}
