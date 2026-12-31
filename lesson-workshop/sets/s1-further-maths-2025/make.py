@@ -34,11 +34,13 @@ Solution: −2 < x < 5. Test x = 0: −10 < 0, true.
 Common mistake: x² > 9 answered by x > 3 only. It is x < −3 or x > 3.
 '''),(' Test x = 0: −1 ≥ 3, false.',''),('|x + 1| > 4: x < −5 or x > 3\n',''),('Step 5: Bring all to one side. Example 7:','Step 5: Unknown below. A fraction has the same signs as a product. Bring all to one side. Example 7:'),
  ('Step 6: Pair work. Solve |3 − x| < 2 and (x − 3)/(x + 2) > 0. (1 < x < 5; x < −2 or x > 3.)','Step 6: Pair work. Solve |3 − x| < 2, x² + x − 6 ≥ 0 and (x − 3)/(x + 2) > 0. (1 < x < 5; x ≤ −3 or x ≥ 2; x < −2 or x > 3.)'),
+ ('Common mistake: writing 3 < x < −5. No number is greater than 3 and less than −5.\n',''),('Signs change at 4 and at 1. Between them both parts are positive. Outside, one is negative.\n',''),
  ('Fraction: bring all to one side','Quadratic: bring all to one side, factorise, make a sign table.\nx² − 3x − 10 < 0: (x + 2)(x − 5) < 0, so −2 < x < 5\nFraction: bring all to one side')],
  'evaluation':[('6. Solve (x − 5)/(x + 3) < 0.','6. Solve x² − 2x − 15 < 0.'),('6. −3 < x < 5','6. (x + 3)(x − 5) < 0, so −3 < x < 5')],
  'assignment':[('4. A loaf of bread','4. Solve 2x² + 5x − 3 ≥ 0.\n5. A loaf of bread'),('4. 485 ≤ m ≤ 515; 490 and 515','4. (2x − 1)(x + 3) ≥ 0: x ≤ −3 or x ≥ 1/2\n5. 485 ≤ m ≤ 515; 490 and 515')]})
 Y.adapt(O+'2-07',3,5,['Trigonometry'],{'topic':'Trigonometry','subtopic':'A short history; radians; exact values from 0° to 360°; secant, cosecant and cotangent',
  'presentation':[('Step 2: Exact values, quickly. Draw','''Step 2: Exact values, quickly. Trigonometry means measuring triangles. More than 2,000 years ago Greek astronomers made tables of chords to calculate the places of stars; scholars in India turned the chord into the sine; scholars of the Islamic world worked with all six ratios. Some values need no table at all, only Pythagoras. Draw'''),
+ ('Common mistake: measuring the related angle from the y-axis.\n',''),('\nsin 120° = √3/2; cos 225° = −1/√2; tan 330° = −1/√3',''),
  ('Step 6: Calling game. You call an angle in radians; one half of the class gives the degrees, the other the sine. (π/6, 3π/2, 5π/4, π.)','Step 6: Calling game. You call an angle in radians, the class gives the degrees and the sine. (π/6, 3π/2, 5π/4, π.)')]})
 for m in '1234':load(Y,D+f't{m}.txt')
 # figures of the joined lesson: steps of a study from 3-09, break-even graph from 3-10 as figure 2

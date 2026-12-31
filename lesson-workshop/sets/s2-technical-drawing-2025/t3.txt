@@ -43,6 +43,7 @@ Change: move, copy, offset, trim, extend, mirror, fillet, array, erase
 Undo and save; snap for exact points
 Gasket (Figure 2): rectangle, fillet R10, circle Ø30 at 50,30, holes Ø8 at 10,10; 90,10; 90,50; 10,50
 Draw in true size; never type a false dimension
+Check: 10,10 to 90,50 is √(80² + 40²) = 89.4 mm
 [evaluation]
 1. What is the command line for?
 2. You are at 40,10 and give @0,35. Which point do you reach?
@@ -287,7 +288,7 @@ subtopic: Shapes of roofs; a gable roof with a rise of 1.2 m in section
 4. calculate the number of roofing sheets.
 [materials] Drawing instruments, A4 paper, stiff card, scissors, two rulers, a cup of water, a small cloth.
 [previous_knowledge] Students can draw a wall with openings in elevation and know sine, cosine and tangent.
-[introduction] Fold a sheet of card and stand it like a tent over two books. Pour a few drops on it: they run off. Now lay the card flat: the drops stay. "So why does anybody build a flat roof?" Collect ideas: cheaper to walk on, looks modern, less wind. "And what must the drawing say so that the carpenter cuts the right length?"
+[introduction] Fold a sheet of card and stand it like a tent over two books. Pour a few drops on it: they run off. Now lay the card flat: the drops stay. "So why does anybody build a flat roof?" Collect ideas: one can walk on it, looks modern, less wind. "And what must the drawing say so that the carpenter cuts the right length?"
 [presentation]
 Step 1: Four shapes. Draw Figure 1.
 Flat roof: a fall of a few degrees, never completely level.

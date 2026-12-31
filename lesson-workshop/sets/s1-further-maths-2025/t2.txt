@@ -27,7 +27,7 @@ Example 2: (3a − 2)³, row 1 3 3 1, with the second number −2:
 Common mistakes: 3a³ in place of (3a)³ = 27a³, and forgetting that the signs change.
 End of the first period.
 
-Step 3: Coefficients without the triangle. For large n the triangle is slow. We write ⁿCᵣ for the number at place r of row n, counting from r = 0. It can be calculated:
+Step 3: Coefficients without the triangle. We write ⁿCᵣ for the number at place r of row n, counting from r = 0. It can be calculated:
 ⁿC₁ = n, ⁿC₂ = n(n − 1)/(1 × 2), ⁿC₃ = n(n − 1)(n − 2)/(1 × 2 × 3)
 r factors above, falling from n; r factors below, rising from 1. The product 1 × 2 × 3 × ... × r is written r! ("r factorial"): 4! = 24.
 Check with row 6: ⁶C₂ = 6 × 5/2 = 15, ⁶C₃ = 6 × 5 × 4/6 = 20.
@@ -40,7 +40,7 @@ Example 4: the coefficient of x³ in (2 + x)⁷: ⁷C₃ × 2⁴ = 35 × 16 = 56
 Common mistake: ¹⁰C₂ × 2 = 90. The 2 must be squared with the x.
 
 Step 5: Powers of numbers. Example 5: 99³ = (100 − 1)³ = 1,000,000 − 30,000 + 300 − 1 = 970,299
-Example 6: 1.01⁶ = 1 + 6 × 0.01 + 15 × 0.0001 + 20 × 0.000001 + ... = 1.06152 to 5 decimal places. The later terms are too small to matter.
+Example 6: 1.01⁶ = 1 + 6 × 0.01 + 15 × 0.0001 + 20 × 0.000001 + ... = 1.06152 to 5 decimal places.
 
 Board summary:
 Pascal's triangle: 1; 1 1; 1 2 1; 1 3 3 1; 1 4 6 4 1; 1 5 10 10 5 1; 1 6 15 20 15 6 1
@@ -118,7 +118,6 @@ Step 5: Another first number. (a + x)ⁿ = aⁿ(1 + x/a)ⁿ. The factor that is 
 Example 3: 1/(5 + x) = 5⁻¹(1 + x/5)⁻¹
 = 1/5 (1 − x/5 + x²/25 − ...)
 = 1/5 − x/25 + x²/125 − ..., valid for −5 < x < 5
-Common mistake: taking out 5 in place of 5⁻¹.
 
 Step 6: The race. √98 = √(100 − 2) = 10(1 − 0.02)^(1/2) = 10(1 − 0.01 − 0.00005 − ...) = 9.8995
 1/0.98 = (1 − 0.02)⁻¹ = 1 + 0.02 + 0.0004 + 0.000008 + ... = 1.020408
@@ -179,7 +178,6 @@ Step 1: Three kinds. Make the tables together, always in the order TT, TF, FT, F
 (p ∨ q) ∧ (~p ∧ ~q): F F F F. Never true: a contradiction.
 p ⇒ (p ∧ q): T F T T. Sometimes true: a contingency.
 The negation of a tautology is a contradiction.
-Most statements of daily life are contingencies: we must look at the world to know whether they are true.
 
 Step 2: Equivalence. Two statements are logically equivalent (≡) if their columns agree in every line. Example 1:
 p | q | p ⇒ q | ~q ⇒ ~p | q ⇒ p
@@ -188,7 +186,6 @@ T | F | F | F | T
 F | T | T | T | F
 F | F | T | T | T
 So p ⇒ q ≡ ~q ⇒ ~p, but p ⇒ q is not equivalent to q ⇒ p.
-Another way to say it: X ≡ Y if X ⇔ Y is a tautology.
 
 Step 3: Three statements. There are 2³ = 8 lines. First column 4 T and 4 F, second TT FF TT FF, third T and F in turn. Draw Figure 1 and fill it in: the last column of [(p ⇒ q) ∧ (q ⇒ r)] ⇒ (p ⇒ r) has only T.
 End of the first period.
@@ -196,7 +193,7 @@ End of the first period.
 Step 4: Arguments. An argument has premises and a conclusion. It is valid if no case exists in which all premises are true and the conclusion is false. That means: (premise 1 ∧ premise 2 ∧ ...) ⇒ conclusion is a tautology. Figure 1 has shown that this argument is valid: "If the tank is full, the tap runs. If the tap runs, the cook has water. So if the tank is full, the cook has water."
 Valid speaks about the form only. Whether the premises are true is another question.
 
-Step 5: Hunting for a case. A table of 8 lines is long. Shorter: suppose that the conclusion is false and try to make all premises true.
+Step 5: Hunting for a case. Shorter than a table: suppose that the conclusion is false and try to make all premises true.
 Example 2: p ∨ q, p ⇒ r, q ⇒ r, so r.
 Suppose r is F. Then p must be F (from p ⇒ r) and q must be F. But then p ∨ q is F. It cannot be done: the argument is valid.
 Example 3: "If Ngozi is in Kano, she is in Nigeria. She is in Nigeria. So she is in Kano."

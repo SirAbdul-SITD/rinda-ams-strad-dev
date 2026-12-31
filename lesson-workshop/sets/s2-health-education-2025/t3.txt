@@ -108,7 +108,7 @@ Town A 60,000: 42% under 15 = 25,200
 2,220 births ÷ 175 = 13 midwives
 Water: 60,000 × 50 litres = 3,000,000 litres a day
 Helps: school for girls, healthy children, free family planning, work, honest figures
-No force
+No force, no blame
 [evaluation]
 1. What is population education?
 2. Which four things change the number of people of a town?
@@ -223,7 +223,7 @@ Step 2: Barriers. Read three failures; groups find the barrier and a cure.
 Others: fear, shame, too much at once, bad time, false news, rumours from former times.
 
 Step 3: A public health message is a short message to many people that asks for one healthy action. Five parts:
-WHO is meant? WHAT shall they do? WHEN and WHERE? WHY, what do they gain? WHO says so?
+WHO is meant? WHAT should they do? WHEN and WHERE? WHY, what do they gain? WHO says so?
 Example: "Mothers of babies: bring your child to the health centre on Saturday from 8 o'clock. The measles vaccine is free and protects its life. Your ward health team."
 Check: one action, short words, true, kind, no fear without a way out. "Smoking kills!" alone makes people look away; "You can stop. Come on Tuesday, we help" opens a door.
 End of the first period.
@@ -231,7 +231,7 @@ End of the first period.
 Step 4: How many act? A town has 8,000 mothers. The campaign reaches 60%: 8,000 × 60 ÷ 100 = 4,800. Of these 75% understand: 4,800 × 75 ÷ 100 = 3,600. Of these one third comes: 1,200. Draw Figure 2.
 1,200 ÷ 8,000 × 100 = 15%. "Where do you repair first?" If the last step rises to two thirds, 2,400 come. So ask those who did NOT come: far away, work on Saturday, bad experience? Then change place and time, not only the poster.
 
-Step 5: Make one. Each group gets an audience and a topic: motorcycle riders, helmet; fathers, nets for children; JSS students, hand washing; old people, blood pressure check. In ten minutes: five parts on five slips, joined to a text of not more than 30 words, read or sung. Another group plays the audience and says back what it shall do. If it says something else, the group writes anew.
+Step 5: Make one. Each group gets an audience and a topic: motorcycle riders, helmet; fathers, nets for children; JSS students, hand washing; old people, blood pressure check. In ten minutes: five parts on five slips, joined to a text of not more than 30 words, read or sung. Another group plays the audience and says back what it is asked to do. If it says something else, the group writes anew.
 Common mistake: the group asks "Did you understand?" Everybody nods. Better: "What will you do tomorrow?"
 
 Board summary:
@@ -240,7 +240,7 @@ Sender, message, channel, receiver, feedback; noise disturbs (Figure 1)
 Barriers: language, cost, wrong sender, shame, too much, wrong time, rumours
 Public health message: short, for many, one action
 Five parts: who, what, when and where, why, who says so
-True, kind, a way out instead of only fear
+True, kind, a way out instead of only fear; ask those who did not come
 Funnel (Figure 2): 8,000, 4,800, 3,600, 1,200 = 15%
 Ask back: "What will you do tomorrow?"
 [evaluation]

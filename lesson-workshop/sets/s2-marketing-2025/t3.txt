@@ -22,7 +22,7 @@ Step 5: Three months ahead. Material is ₦200 a pair, so a pair leaves 800 - 20
 Month 1: 150 × 600 - 80,000 = 90,000 - 80,000 = ₦10,000.
 Month 2: 200 × 600 - 80,000 = 120,000 - 80,000 = ₦40,000.
 Month 3: 240 × 600 - 80,000 = 144,000 - 80,000 = ₦64,000.
-Break-even: 80,000 ÷ 600 = 133.3, so 134 pairs a month. Is there air? In month 1 only 150 - 134 = 16 pairs. If he starts with 100 pairs: 100 × 600 - 80,000 = -₦20,000; the reserve of ₦40,000 carries him for two such months. That is what a reserve is for.
+Break-even: 80,000 ÷ 600 = 133.3, so 134 pairs a month. Is there a safety margin? In month 1 only 150 - 134 = 16 pairs. If he starts with 100 pairs: 100 × 600 - 80,000 = -₦20,000; the reserve of ₦40,000 carries him for two such months. That is what a reserve is for.
 
 Step 6: Look for the weak spot. Groups act as the cooperative and ask three hard questions: Where does "one in four" come from? What happens in the holidays? What if the helper is ill? Then each group begins its own plan with parts 2, 3 and 4 for a business of its choice. Every number gets its source.
 
@@ -33,7 +33,7 @@ Parts: summary, business and aim, product, market and rivals, marketing, people 
 Resources: human, material, money, information.
 Start: ₦220,000; own ₦150,000, cooperative ₦70,000.
 Result of a month = pairs × 600 - 80,000: ₦10,000, ₦40,000, ₦64,000 (Figure 1).
-Break-even: 80,000 ÷ 600 = 134 pairs.
+Break-even: 80,000 ÷ 600 = 133.3, so 134 pairs.
 Every number has a source; the reserve carries weak months.
 @E 1. Define a business plan.
 2. Name its seven parts.
@@ -176,6 +176,8 @@ Answers:
 @S~
 <<<Each group takes its product idea from the envelope.>>>Each group takes the product of its prototype.
 =ad s1-marketing-3-06 3 8 | Packaging and Labelling | Packaging and Labelling | Protect and carry, inform and sell; what the label must say
+@I~
+<<<"This egg shall travel>>>"This egg must travel
 @O define packaging and distinguish primary, secondary and shipping packages.
 state five functions of a package.
 choose a material for a product.
@@ -233,8 +235,7 @@ Step 4: Can we deliver? The workshop makes 7 roofs a day on 22 days: 7 × 22 = 1
 Step 5: Money of the launch. A roof costs ₦6,000 to make and pack and sells at ₦8,500; it leaves ₦2,500. The launch costs: market demonstrations ₦60,000, radio ₦75,000, signs ₦25,000, training of six sellers ₦15,000, reserve ₦25,000. Together 60,000 + 75,000 + 25,000 + 15,000 + 25,000 = ₦200,000. Launch break-even: 200,000 ÷ 2,500 = 80 roofs. After month 1: 160 × 2,500 - 200,000 = 400,000 - 200,000 = ₦200,000. If only 60 are sold: 60 × 2,500 - 200,000 = -₦50,000. Then stop, ask buyers, and do not go to Gboko yet.
 
 Step 6: The plan of eight weeks. Draw Figure 1: tasks in lines, weeks in columns. Weeks 1 to 4 make stock; weeks 2 and 3 print labels and signs; week 4 train sellers; week 5 demonstrations begin; week 5 to 6 radio; week 5 launch; every week from 5 count sales, returns and questions; week 8 look back and decide. Groups draw the same for the product of their prototype with at least six tasks, one name beside each, and answer: What must be finished before the first song?
-
-Step 7: The first buyers teach. Some buy at once, many wait for the opinion of others, a few come last. So treat the first twenty like guests: visit them after a week, mend for nothing, ask for a true word that you may repeat.
+The first buyers teach. Some buy at once, many wait for the opinion of others, a few come last. So treat the first twenty like guests: visit them after a week, mend for nothing, ask for a true word that you may repeat.
 
 Board summary:
 Commercialisation: bringing a tested product to the whole market.

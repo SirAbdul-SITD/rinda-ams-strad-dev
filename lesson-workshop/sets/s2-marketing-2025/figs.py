@@ -69,4 +69,5 @@ for j,(s,a,b,c) in enumerate(R):
 for i in range(9):F.line(x0+w*i,38,x0+w*i,38+34*7,w=1,stroke='grey')
 F.line(x0+4*w,30,x0+4*w,292,w=3);t(F,x0+4*w,306,'Launch: start of week 5','middle',True)
 S.add(I+'3-11',1,F,'Launch plan of eight weeks','A plan with tasks in lines and weeks 1 to 8 in columns. Stock, labels and training come before the launch at the start of week 5; demonstrations, radio and counting follow; in week 8 the firm looks back.')
+g=S.figs[I+'1-02-1'];assert g.count('SS 1 students')==1;S.figs[I+'1-02-1']=g.replace('SS 1 students','SS 2 students')
 S.save()

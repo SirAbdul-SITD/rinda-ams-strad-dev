@@ -178,11 +178,11 @@ make a card for a class dictionary.
 @S Step 1: Why terms? A term is a word with one fixed meaning in a subject. It saves time, avoids quarrels, helps to read about art, and earns marks in the examination. A definition has three parts: the word, the family it belongs to, the mark that sets it apart. "A maquette (word) is a model (family) that is small and made for trying out a sculpture (mark)." Students build definitions in this way for palette, relief and thumbnail.
 
 Step 2: Six families. Draw Figure 1. Mix the cards; six groups collect their family.
-Drawing: contour, hatching, tone, proportion, foreshortening.
-Painting: hue, value, intensity, wash, pigment, binder.
+Drawing: contour, hatching, crosshatching, tone, proportion, foreshortening.
+Painting: hue, tint, value, intensity, wash, pigment, binder.
 Print and textile: block, edition, registration, resist, motif, repeat.
 Sculpture and clay: relief, in the round, armature, maquette, slip, terracotta, kiln.
-Composition: focal point, balance, contrast, rhythm, negative shape, thumbnail.
+Composition: format, focal point, balance, contrast, rhythm, negative shape, thumbnail.
 Kinds of pictures: portrait, landscape, still life, mural, collage, mosaic, abstract.
 New words are explained by a sketch: foreshortening (a thing that points at us looks shorter), collage (glued pieces), mosaic (small stones or tiles set together).
 
@@ -211,7 +211,7 @@ Shade: hue + black; shadow: place without light. Tint: hue + white; tone: how li
 Texture: feel of a surface; pattern: repeated motif.
 Bronze: copper + tin; brass: copper + zinc.
 Foreshortening: what points at us looks shorter. Collage: glued pieces. Mosaic: small stones or tiles.
-Describe: kind, size, line, tone, colour, composition, surface, effect.
+Describe: kind, material, size, line, tone, colour, composition, surface, effect.
 @E 1. Which three parts has a good definition?
 2. Define (a) contour (b) armature (c) resist.
 3. What is the difference between texture and pattern?

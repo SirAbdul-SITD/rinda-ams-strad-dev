@@ -9,7 +9,7 @@ state what to do after a cut, a splash in the eye and a small fire.
 @M Chalkboard, the art room or classroom itself, a blunt knife, an apron, a bucket of sand, clean water, a box with a cloth and plasters.
 @P Students know the tools and materials of the art room and how to care for brushes.
 @I Before the lesson arrange one table wrongly: scissors open at the edge, a jar without a name, a bag strap across the way, a biscuit beside the paint, a wet spot on the floor. Say nothing. Ask the class to stand round it for one minute with hands behind the back. "The accident has not happened yet. Who can see it?"
-@S Step 1: Danger and risk. A danger (hazard) is anything that can hurt: a blade, a dye, water on the floor. A risk is how likely it is that somebody will be hurt, and how badly. A knife in a locked cupboard is a danger with a small risk. The same knife under a sheet of paper has a large risk. So we can seldom remove every danger, but nearly always make the risk smaller.
+@S Step 1: Danger and risk. A danger (hazard) is anything that can hurt: a blade, a dye, water on the floor. A risk is how likely it is that somebody will be hurt, and how badly. A knife in a locked cupboard is a danger with a small risk. The same knife under a sheet of paper has a large risk.
 
 Step 2: The hunt. Pairs walk through the room for eight minutes with paper and pencil. They write down eight dangers in five groups:
 sharp: knives, scissors, wire, lino tools
@@ -17,9 +17,8 @@ poisonous or irritating: dyes, some pigments, spirits, glue with a strong smell
 dust: dry clay, plaster, chalk, sawdust
 fire and heat: hot wax, candles near spirits, a loose cable
 way and floor: bags, wet floor, heavy things on high shelves.
-Write each danger once on the board.
 
-Step 3: Points. Draw Figure 1. How likely? 1 seldom, 2 possible, 3 likely. How bad? 1 a scratch, 2 a doctor is needed, 3 lasting harm. Multiply. 1 to 2: go on with care. 3 to 4: change something first. 6 to 9: stop. Example: thirty students carve lino at the same time without boards, 3 × 2 = 6, stop. Five students carve at a table beside the teacher, each on a board and with the free hand behind the blade: 1 × 2 = 2, go on. Groups judge: wax on an open fire inside the room; sweeping dry clay; a jar of dye in a water bottle.
+Step 3: Points. Draw Figure 1. How likely? 1 seldom, 2 possible, 3 likely. How bad? 1 a scratch, 2 a doctor is needed, 3 lasting harm. Multiply. 1 to 2: go on with care. 3 to 4: change something first. 6 to 9: stop. Example: thirty students carve lino at the same time without boards, 3 × 2 = 6, stop. Five students carve at a table beside the teacher, each on a board and with the free hand behind the blade: 1 × 2 = 2, go on. Groups judge: wax on an open fire inside the room; sweeping dry clay; dye kept in a water bottle. (Stop: melt wax in a water bath outside. Change: wipe up wet. Stop: use a jar with a label.)
 
 End of the first period.
 
@@ -121,7 +120,7 @@ Answers:
 @C All folders stand open like tents. Each student puts in the first sheet, closes the folder and ties the string. Wash hands and wipe the paste off the tables.
 @A 1. Finish the folder at home and design the sign for the front in three trials.
 2. Collect the drawings that you have made so far and write a label for each.
-3. A folder shall hold sheets of 50 cm × 35 cm with 2.5 cm on each side and a back of 3 cm. Find the size of a cover and the open width.
+3. A folder is to hold sheets of 50 cm × 35 cm with 2.5 cm on each side and a back of 3 cm. Find the size of a cover and the open width.
 Answers:
 3. 50 + 5 = 55 cm × 35 + 5 = 40 cm; open width 40 + 3 + 40 = 83 cm.
 @W Thick card is cut by the teacher or with strong scissors on a board, away from the body. Holes are bored on a piece of wood, not in the hand. Paste of starch is kept clean and thrown away when it smells.
@@ -235,7 +234,7 @@ Check: ruler on every depth line.
 @E 1. What is the vanishing point?
 2. Which three kinds of lines are there in one-point perspective?
 3. The viewer sits on the floor. What happens to the eye level?
-4. A frame is 32 cm × 20 cm. The far wall shall be 3/8 of it. Find its size.
+4. A frame is 32 cm × 20 cm. The far wall is to be 3/8 of it. Find its size.
 5. How do you find the right depth of tiles?
 6. Where are the eyes of a standing grown person far away, if the viewer stands on the same floor?
 7. Name one mistake and its cure.

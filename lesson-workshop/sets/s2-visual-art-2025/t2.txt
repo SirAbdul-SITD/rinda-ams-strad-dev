@@ -1,7 +1,11 @@
 =ad s2-visual-art-3-01 2 1 | Modelling
+@S~
+<<<Work that shall be fired>>>Work that is to be fired
 @P Students know the proportions of the head and have painted it in planes of light and dark.
 =keep s2-visual-art-3-02 2 2 | Sculpture;Modelling
 =ad s3-visual-art-1-04 2 3 | Carving;Sculpture
+@A~
+<<<a relief panel 15 cm × 10 cm>>>a relief panel 10 cm × 7 cm
 @P Students know modelling in clay and moulds, and Nigerian carved work from Esie, Benin and Ikom.
 =ad s3-visual-art-1-05 2 4 | Carving
 @P Students know kinds of relief, tools, grain and safety rules. They have drawn a design for a relief panel at home.
@@ -41,7 +45,7 @@ Students look for the five on the objects and find also an exception: the natura
 Step 6: Six questions. Who made it, for whom? Of what? How? What form? What use and meaning? What has changed? Groups answer them for one object; "we do not know, we shall ask ..." is allowed twice. Then discuss: "A carver uses an electric drill. A dyer uses factory dye. Is it still traditional?" Collect what must stay (knowledge, honest name, quality) and what may change (tool, size, buyer).
 
 Board summary:
-Traditional art: handed on from generation to generation with own materials, rules and purposes.
+Traditional art: handed on from generation to generation with its own materials, rules and purposes.
 Forms: carving, casting, pottery, weaving, dyeing, basketry, leather, beads, painting, building.
 Learning: family or guild; watch, do parts, make whole works.
 Material and land: Figure 1.

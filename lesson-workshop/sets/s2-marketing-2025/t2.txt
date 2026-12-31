@@ -18,18 +18,17 @@ Competitors: false tales, stealing secrets, secret price agreements. Honest: com
 Owners and lenders: dressed-up sales figures. Honest: true reports.
 Community: noise, waste, posters on every wall. Honest: ask, clean up.
 Government: bribes, unpaid tax, no permits. Honest: pay and get a receipt.
-
-Step 3: Where ethics becomes law. Under the Federal Competition and Consumer Protection Act of 2018 firms that should be rivals may not agree on prices or share out offers in secret (price-fixing and bid-rigging). The Nigeria Data Protection Act of 2023 protects personal data.
+Some of these wrongs are against the law. Under the Federal Competition and Consumer Protection Act of 2018 firms that should be rivals may not agree on prices or share out offers in secret (price-fixing and bid-rigging). The Nigeria Data Protection Act of 2023 protects personal data.
 
 End of the first period.
 
-Step 4: Research and the internet. Market researchers owe people honesty too. Right: say who asks and what for; ask only those who agree; for children ask the parents; collect only what is needed; keep it locked, delete it later; never sell a list; do not pretend to do a survey in order to sell. A free game that copies all telephone contacts breaks three of these rules.
+Step 3: Research and the internet. Market researchers owe people honesty too. Right: say who asks and what for; ask only those who agree; for children ask the parents; collect only what is needed; keep it locked, delete it later; never sell a list; do not pretend to do a survey in order to sell. A free game that copies all telephone contacts breaks three of these rules.
 
-Step 5: What a bribe costs. Two firms offer 500 school desks. Firm A: ₦18,000 a desk, sound wood. Firm B: ₦21,000 a desk, weak wood, and a gift of ₦200,000 for the buyer of the school. If B wins, the school pays 500 × (21,000 - 18,000) = ₦1,500,000 more. "Which stakeholders were not asked?"
+Step 4: What a bribe costs. Two firms offer 500 school desks. Firm A: ₦18,000 a desk, sound wood. Firm B: ₦21,000 a desk, weak wood, and a gift of ₦200,000 for the buyer of the school. If B wins, the school pays 500 × (21,000 - 18,000) = ₦1,500,000 more. "Which stakeholders were not asked?"
 
-Step 6: Four test questions. For hard cases ask: 1. Is it lawful? 2. Is it fair to everybody concerned? 3. Would I still do it if it stood in the newspaper tomorrow? 4. How would I feel in the place of the other? Groups judge: (a) Your firm finds the lost price list of a rival. (b) A supplier is late because his child is in hospital; the contract allows you to cut his pay.
+Step 5: Four test questions. For hard cases ask: 1. Is it lawful? 2. Is it fair to everybody concerned? 3. Would I still do it if it stood in the newspaper tomorrow? 4. How would I feel in the place of the other? Groups judge: (a) Your firm finds the lost price list of a rival. (b) A supplier is late because his child is in hospital; the contract allows you to cut his pay. Expected: (a) send it back unread; (b) speak with him and agree on a new date.
 
-Step 7: A code. A code of ethics is a written list of rules that a firm gives itself. It works only if everybody knows it, the boss keeps it first, wrongs can be reported without fear, and breaking it has a result. Each group writes five rules for five stakeholders and the line "Wrongs are reported to ...".
+Step 6: A code. A code of ethics is a written list of rules that a firm gives itself. It works only if everybody knows it, the boss keeps it first, wrongs can be reported without fear, and breaking it has a result. Each group writes five rules for five stakeholders and the line "Wrongs are reported to ...".
 
 Board summary:
 Stakeholder: person or group that can affect a firm or is affected by it.
@@ -81,7 +80,7 @@ Step 2: Right conduct. Draw Figure 1 and let the class give a reason for each ru
 6. Give no bribe and take none.
 7. Keep customers' data secret.
 8. Do what was promised after the sale.
-Dress and distance count too: nobody is touched, and a seller is not asked into a closed room alone. A seller has a right to respect as well and may leave when he or she feels unsafe.
+Dress and distance count too: nobody is touched, and a seller does not go into a closed room alone. A seller may also leave when he or she feels unsafe.
 
 Step 3: The law behind the bag. Under the Federal Competition and Consumer Protection Act of 2018, guarded by the FCCPC, a seller must not use force, pressure or false statements, must show the full price and give a record of the sale on request. NAFDAC and SON watch over goods. The Nigeria Data Protection Act of 2023 covers the list of customers. Bribery is a crime, watched by the ICPC and the EFCC.
 
@@ -93,9 +92,9 @@ Step 5: Hard choices. In groups of four, two play and two judge.
 A. A headmaster says, "I order 100 atlases if my name is on an envelope."
 B. Your boss tells you to say that the machine is new; it was repaired.
 C. A colleague signs orders with invented names to reach his target.
-The judges use the questions on the board. Model for A: "Sir, I cannot do that. I can offer the school the normal discount for 100 pieces, in writing." Model for B: "I shall say 'repaired, with six months' guarantee'."
+The judges use the questions on the board. Model for A: "Sir, I cannot do that. I can offer the school the normal discount for 100 pieces, in writing." Model for B: "I shall say 'repaired, with six months' guarantee'." Model for C: "Tell the boss the truth today, or I must do it."
 
-Step 6: Help from the firm. Better: a wage and a small commission in place of commission alone; bonus paid only after 60 days without a return; praise for a customer who comes back.
+Step 6: Help from the firm. Better: a wage and a small commission in place of commission alone; bonus paid only after 60 days without a return.
 
 Board summary:
 Persuade: true reasons. Press: no time or freedom. Deceive: false words or hidden facts.
@@ -128,19 +127,19 @@ Answers:
 @W The role plays name bribery and pressure. No real person, school or firm is accused by name. Students who sell from door to door go only by day, in pairs, and with the consent of their parents.
 =new 2 5 80 | Creating Digital Marketing Platforms | From Account to Website | Kinds of digital platforms and the map of a small selling site
 @O name six kinds of digital marketing platforms.
-compare a page on a network, a place on an online market and an own website.
+compare a page on a network, a place on an online market and a website of your own.
 list what is needed for a website.
 draw the map of a selling website with six pages.
-calculate the yearly cost of an own site and the sales that pay for it.
+calculate the yearly cost of a site of your own and the sales that pay for it.
 @M Chalkboard, large sheets, a computer with a website builder only if the school has one.
 @P From SS 1 students know social media platforms, business accounts and content.
 @I Ask, "Where can a shop stand?" In a market hall (many visitors, rent, rules of the hall), at a friend's wall (free, but he may ask you to leave), or on land of your own (freedom, but nobody passes by unless you call them). Write the three on the board. "Each has a twin on the internet. By the end you can say which is which."
-@S Step 1: The word. A digital marketing platform is an electronic place through which a firm informs, sells to and stays in touch with customers. Six kinds: own website; online market where many firms sell; social media page; messaging app; e-mail; search and map entry, which shows the firm when people look for "tailor near me".
+@S Step 1: The word. A digital marketing platform is an electronic place through which a firm informs, sells to and stays in touch with customers. Six kinds: the website of the firm; online market where many firms sell; social media page; messaging app; e-mail; search and map entry, which shows the firm when people look for "tailor near me".
 
-Step 2: Hall, wall or own land. Draw Figure 1 and fill it with the class.
+Step 2: Hall, wall or your own land. Draw Figure 1 and fill it with the class.
 Online market: visitors are there already; a part of each sale goes to the market; its rules hold.
 Social media page: free start; good for talk; the network decides who sees it.
-Own website: own name, own rules, all goods in order; costs each year; visitors must be brought.
+Your own website: your name, your rules, all goods in order; costs each year; visitors must be brought.
 Most firms join two: the page brings people, the website sells.
 
 Step 3: What a website needs. Domain: the address, for example a name with .com.ng or .ng at the end; it is rented by the year from a registrar. Hosting: room on a computer that is always on. A builder or content management system: a programme with ready patterns, so that nobody must write code. Security: an address that begins with https, so that data travel locked. A way to pay: transfer, card through a licensed payment company, or cash on delivery.
@@ -156,9 +155,9 @@ Step 4: The map of the site. A site map is a plan of all pages and the ways betw
 6. Help: delivery, exchange, privacy, contact.
 Rule of three: from the home page nobody needs more than three clicks to an order.
 
-Step 5: Does it pay? Domain ₦15,000 a year, hosting and builder ₦5,000 a month, pictures ₦25,000 once. First year: 15,000 + 12 × 5,000 + 25,000 = 15,000 + 60,000 + 25,000 = ₦100,000. A pair of sandals leaves a contribution of ₦2,500: 100,000 ÷ 2,500 = 40 pairs a year pay for the site. On the online market 8% of ₦9,000 would go away for each pair, that is 9,000 × 8 ÷ 100 = ₦720. For 40 pairs 40 × 720 = ₦28,800. So a beginner starts on the market; the own site wins when 100,000 ÷ 720 = about 139 pairs a year are sold. (All prices are invented; ask for the real ones.)
+Step 5: Does it pay? Domain ₦15,000 a year, hosting and builder ₦5,000 a month, pictures ₦25,000 once. First year: 15,000 + 12 × 5,000 + 25,000 = 15,000 + 60,000 + 25,000 = ₦100,000. A pair of sandals leaves a contribution of ₦2,500: 100,000 ÷ 2,500 = 40 pairs a year pay for the site. On the online market 8% of ₦9,000 would go away for each pair, that is 9,000 × 8 ÷ 100 = ₦720. For 40 pairs 40 × 720 = ₦28,800. So a beginner starts on the market; a site of her own wins when 100,000 ÷ 720 = about 139 pairs a year are sold. (All prices are invented; ask for the real ones.)
 
-Step 6: Draw your own. Groups draw a site map and a home page on a sheet for one firm: poultry farm, print shop, music teacher, school uniform maker. Then a student of another group plays a customer and "clicks" with the finger: The group counts the clicks and sees where he gets lost.
+Step 6: Draw your own. Groups draw a site map and a home page on a sheet for one firm: poultry farm, print shop, music teacher, school uniform maker. Then a student of another group plays a customer and "clicks" with the finger. The group counts the clicks and sees where he gets lost.
 
 Board summary:
 Digital marketing platform: electronic place through which a firm informs, sells and stays in touch.
@@ -167,10 +166,10 @@ Comparison: Figure 1.
 A website needs: domain, hosting, builder, https, way to pay, somebody who answers.
 Site map (Figure 2): home, products, one product, order and pay, about us, help. At most three clicks to an order.
 First year: 15,000 + 60,000 + 25,000 = ₦100,000 = 40 pairs × ₦2,500.
-Own site instead of 8% fee: pays from about 139 pairs a year.
+A site of your own instead of the 8% fee: pays from about 139 pairs a year.
 @E 1. Name four kinds of digital marketing platforms.
 2. What is (a) a domain (b) hosting?
-3. Give one advantage of an online market and one of an own website.
+3. Give one advantage of an online market and one of a website of your own.
 4. What belongs on the home page?
 5. A site costs ₦8,000 for the domain and ₦4,000 a month. An order leaves ₦1,400. How many orders pay for one year?
 6. Why must the delivery cost be shown before payment?
@@ -178,7 +177,7 @@ Own site instead of 8% fee: pays from about 139 pairs a year.
 Answers:
 1. Any four: website, online market, social media page, messaging app, e-mail, search and map entry.
 2. (a) The address of the site, rented by the year. (b) Room for the site on a computer that is always on.
-3. Market: visitors are there already; own site: own name and rules, no fee for each sale.
+3. Market: visitors are there already; website: your own name and rules, no fee for each sale.
 4. What the firm offers, for whom, a good picture, one clear next step.
 5. 8,000 + 12 × 4,000 = ₦56,000; 56,000 ÷ 1,400 = 40 orders.
 6. Buyers feel cheated and leave when it appears at the end; the full price must be known.
@@ -186,7 +185,7 @@ Answers:
 @C Return to hall, wall and own land. Students name the digital twin of each, and one firm in the town that should have it.
 @A 1. Finish the site map and write the text of the home page in at most 50 words.
 2. Write the help page of Nafisat: delivery time, exchange, how data are used (six sentences).
-3. An online market takes 6% of a price of ₦15,000. An own site costs ₦72,000 a year. From how many sales a year is the own site cheaper?
+3. An online market takes 6% of a price of ₦15,000. A site of your own costs ₦72,000 a year. From how many sales a year is your own site cheaper?
 Answers:
 3. 15,000 × 6 ÷ 100 = ₦900; 72,000 ÷ 900 = 80 sales; it is cheaper from the 81st.
 @W Everything can be done on paper. Students do not enter real names, addresses or bank data and do not open accounts or pay for a domain without a parent, guardian or teacher.
@@ -220,7 +219,7 @@ Share of the askers who buy: radio 8 ÷ 40 × 100 = 20%; digital 6 ÷ 60 × 100 
 
 Step 5: Influencers. An influencer is a person whom many people follow and whose advice they trust. Firms pay or give goods for a recommendation. Rules: the word "advertisement" at the beginning; only what the person has tried; no healing claims, no promise of quick riches; children protected. Count reactions, not followers: person A has 80,000 followers and 400 reactions, 400 ÷ 80,000 × 100 = 0.5%; person B 6,000 and 480, 480 ÷ 6,000 × 100 = 8%. For Ekaette, B is the better partner, if the 6,000 live near enough to buy.
 
-Step 6: The watchman. Advertising in Nigeria is regulated by the Advertising Regulatory Council of Nigeria (ARCON) under an Act of 2022. It wants advertisements that are legal, decent, honest and true; its Advertising Standards Panel examines advertisements before they are shown to the public, and in 2025 a Federal High Court held that advertising on social media is covered too. Radio and television also follow the code of the National Broadcasting Commission (NBC). Groups mark what must go out of: "Doctors say: our tea cures ulcer in 3 days. The only tea in Africa!"
+Step 6: The watchman. Advertising in Nigeria is regulated by the Advertising Regulatory Council of Nigeria (ARCON) under an Act of 2022. It wants advertisements that are legal, decent, honest and true; its Advertising Standards Panel examines advertisements before they are shown to the public, and in 2025 a Federal High Court held that advertising on social media is covered too. Radio and television also follow the code of the National Broadcasting Commission (NBC). Groups mark what must go out of: "Doctors say: our tea cures ulcer in 3 days. The only tea in Africa!" (Out: the doctors, the cure and "only".)
 
 Board summary:
 Advertising: paid message from a named sender to many people through a medium.
@@ -258,6 +257,11 @@ Answers:
 <<<How many know us now?" Many will call 70.>>>How many have met us now?" Many will call 70.
 =ad s2-marketing-2-02 2 9 | Advertising II
 @P Students know what a slogan is, can write a USP for a target group and have planned media.
+@S~
+<<<What is the one thing they shall remember?>>>What is the one thing they should remember?
+<<<What shall they do next?>>>What should they do next?
+@E~
+<<<What shall they do next?>>>What should they do next?
 =new 2 10 80 | Advertising II | Flyer, Radio Jingle and Video Spot | Three small productions from one brief
 @O adapt one message to flyer, radio and video.
 plan the two sides of a flyer.

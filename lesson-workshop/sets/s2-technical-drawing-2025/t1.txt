@@ -176,7 +176,7 @@ Step 4: Check by sum. The back edge is drawn 40 × 100 ÷ (100 + 50) = 26.7 mm h
 With t = 100 mm the size would be half, with t = 300 mm a quarter.
 Common mistake: a kiosk that is too deep, because the depth was measured along the guide line in true length.
 
-Step 5: Finish it. The opening for selling: a rectangle in the front, true shape. A window in the side wall: its upright edges stay upright, upper and lower edge go to VP. The roof stands out: draw a larger, thin box on top. A person beside the kiosk: the eyes of a standing adult lie on the eye level wherever he stands on level ground, only the feet move up or down.
+Step 5: Finish it. The opening for selling: a rectangle in the front, true shape. A window in the side wall: its upright edges stay upright, upper and lower edge go to VP. The roof stands out: draw a larger, thin box on top. A person beside the front: if 40 mm stand for 2.4 m, an adult of 1.7 m is 40 × 1.7 ÷ 2.4 = 28 mm high, farther back smaller. The eye level is then 4.2 m up, as from a balcony.
 
 Board summary:
 Station point SP = eye; picture plane PP = glass; eye level = height of the eye; vanishing point VP on the eye level (Figure 1)
@@ -310,7 +310,7 @@ Step 4: Joint in section. Plates of 12 mm and 15 mm. Draw Figure 2 in this order
 The two plates are hatched in opposite directions. Bolt, nut and washer lie in the cutting plane too, but they are NOT hatched: solid parts are easier to see that way. Between bolt and plate stays a small gap.
 Common mistake: hatching over the bolt, or no gap in the hole.
 
-Step 5: Length. 12 + 15 + 2.4 + 12.8 = 42.2 mm, and the bolt shall stand out about 0.5 d = 8 mm: 50.2 mm. In the shop we take the next longer size, for example 55 mm. The thread must begin before the nut, otherwise the nut stops too early.
+Step 5: Length. 12 + 15 + 2.4 + 12.8 = 42.2 mm, and the bolt should stand out about 0.5 d = 8 mm: 50.2 mm. In the shop we take the next longer size, for example 55 mm. The thread must begin before the nut, otherwise the nut stops too early.
 Pairs calculate the joint of their two pieces of wood and test it with the real bolt.
 
 Board summary:

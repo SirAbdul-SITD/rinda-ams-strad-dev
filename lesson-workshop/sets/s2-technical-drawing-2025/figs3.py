@@ -71,7 +71,7 @@ C_=(0,0);O_=(0,60);cr=30;Lq=140
 def cp(i):return pt(O_,cr,90-30*i)
 def swing(i):P=cp(i);return degrees(atan2(P[0],P[1]))
 sw=[Lq*sin(radians(swing(i))) for i in range(13)];print('  swing',[round(v,1) for v in sw]);
-for v,w in zip(sw,(0,24,46,63,70,57,0)):eq(v,w,.6)
+for v,w in zip(sw,(0,24,46,63,70,56,0)):eq(v,w,.6)
 eq(degrees(asin(30/60)) if 'asin' in globals() else 30,30)
 F=Figure();b=D(F,150,300,1.75)
 b.arc(C_,Lq,58,122,'c');b.circ(O_,cr,'n')
@@ -97,7 +97,7 @@ F.curve([(x9(t/4),y9(sf(t/4))) for t in range(49)],stroke='red',w=2.8)
 for i in range(13):F.dot(x9(i),y9(sw[i]),3)
 F.arrow(x9(4),y9(70)-10,x9(8),y9(70)-10,both=True,w=1.6);F.text(x9(6),y9(70)-20,'way back: 4 parts',size=13);F.arrow(x9(0),y9(70)-10,x9(4)-4,y9(70)-10,w=1.6);F.text(x9(2)-10,y9(70)-20,'forward',size=13);F.arrow(x9(8)+4,y9(70)-10,x9(12),y9(70)-10,w=1.6);F.text(x9(10)+8,y9(70)-20,'forward',size=13)
 F.text(212,y9(-70)+32,'position of the crank',size=13.4);F.text(8,-14,'way of Q in mm',anchor='start',size=13.4)
-fig('2-09',F,'Way of Q against the position of the crank','Curve through 0, 24, 46, 63, 70, 57, 0 and the same below the line. From position 4 to 8 it falls steeply through 140 mm; the way back up needs the eight parts from 8 over 12 to 4.',2)
+fig('2-09',F,'Way of Q against the position of the crank','Curve through 0, 24, 46, 63, 70, 56, 0 and the same below the line. From position 4 to 8 it falls steeply through 140 mm; the way back up needs the eight parts from 8 over 12 to 4.',2)
 # ---- 2-10 CAD
 F=Figure()
 F.rect(8,8,384,206,sw=2.6,r=4);F.rect(8,8,384,28,sw=1.4,fill='lblue');F.rect(8,170,384,22,sw=1.4,fill='lgrey');F.rect(8,192,384,22,sw=1.4,fill='white')

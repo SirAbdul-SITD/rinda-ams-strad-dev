@@ -20,7 +20,6 @@ Step 3: The steps. Draw Figure 1. Example: a school buys bread for 600 boarders.
 2. Build a model. 3. Solve it.
 4. Test it: does it fit what really happens?
 5. Put it into practice, watch it, change it when conditions change.
-Common mistake: stopping at step 3.
 End of the first period.
 
 Step 4: Models. Show a toy car, a sketch of the school and the formula d = 60t. Each stands for something real and leaves many things out. A model is a simplified picture of a real thing, made for a purpose. Three kinds:
@@ -49,7 +48,6 @@ Kinds: iconic (looks like it), analogue (behaves like it), symbolic (mathematics
 Break-even: income = cost
 C = 30,000 + 200x, R = 350x, P = 150x − 30,000; break-even at x = 200
 Profit 45,000: x = 500
-A model is only as good as its assumptions.
 [evaluation]
 1. Explain "operations research" in one sentence.
 2. Name the five steps of an OR study in order.

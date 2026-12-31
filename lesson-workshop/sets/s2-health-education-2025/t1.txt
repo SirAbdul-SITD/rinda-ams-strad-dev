@@ -172,6 +172,7 @@ Blood: plasma, red cells, white cells, platelets
 Small circuit: heart, lungs, heart. Large circuit: heart, body, heart (Figure 1)
 70 ml × 72 beats = 5,040 ml in a minute
 Diseases: high blood pressure, heart attack, stroke, anaemia, rheumatic heart disease
+Causes of anaemia: malaria, hookworm, too little iron
 Stroke signs: face, arm, speech: hospital at once
 Protect: movement, iron-rich food, little salt, no smoke, nets, checks
 [evaluation]
@@ -375,7 +376,7 @@ Notification: report to the health office
 Nets: people ÷ 2; 2,000 ÷ 2 = 1,000 nets = 20 bales
 Used in 26 of 40 homes = 65%
 Not catching: laws, labels, footpaths, checks, vaccines, medicine
-School: report, care, list, inform, watch; no blame
+School: report, care, list, inform, watch, clean; no blame
 [evaluation]
 1. What is the difference between control and eradication?
 2. Which disease of human beings has been eradicated?

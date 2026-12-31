@@ -81,7 +81,7 @@ subtopic: Materials of machine parts; limits and fits with a shaft of 50 mm
 4. write limits on a drawing.
 [materials] Pieces of cast iron, mild steel, brass, aluminium and plastic if possible; a jar with a lid, a pen with a cap, a drawing pin; drawing instruments.
 [previous_knowledge] Students can draw a section and know the signs for thread, gear and bearing.
-[introduction] Pass round a pen with its cap and a jar with a loose lid. "Which one shall slide, which one shall hold?" Then: "I order a shaft of exactly 50 millimetres. Can any workshop make it?" Whatever they say, ask how they would prove it. "Nobody can make exactly 50, and nobody needs it. We only have to say how wrong it may be."
+[introduction] Pass round a pen with its cap and a jar with a loose lid. "Which one should slide, which one should hold?" Then: "I order a shaft of exactly 50 millimetres. Can any workshop make it?" Whatever they say, ask how they would prove it. "Nobody can make exactly 50, and nobody needs it. We only have to say how wrong it may be."
 [presentation]
 Step 1: What is it made of? The material stands in the parts list. Put this table on the board:
 Cast iron: easy to pour into shapes, takes shaking, breaks under a blow. Machine beds, vee-blocks, brake drums.
@@ -105,7 +105,7 @@ Smallest overlap: 50.026 - 50.025 = 0.001 mm. Largest: 50.042 - 50.000 = 0.042 m
 Shaft k6: 50.002 to 50.018 mm. It can be a little gap or a little overlap: transition fit.
 Rule for sums: smallest gap = smallest hole - largest shaft; largest gap = largest hole - smallest shaft.
 
-Step 4: Where is it used? Clearance: a shaft that turns in an oiled bush. Transition: a wheel on a key that shall sit straight and can still be taken off. Interference: a bush in its housing.
+Step 4: Where is it used? Clearance: a shaft that turns in an oiled bush. Transition: a wheel on a key that must sit straight and can still be taken off. Interference: a bush in its housing.
 Class activity: pen and cap, drawing pin in wood, lid on jar, wheel on axle. Students name the fit.
 
 Step 5: On the drawing. Draw Figure 2: a bush pressed into a housing, a shaft turning in the bush. The outer diameter gets the fit H7/p6, the bore H7/f7. In workshops without tables we write the limits as numbers, the larger one above.
@@ -266,6 +266,7 @@ Rib cut across: hatched
 Cutting plane: chain line, thick ends, arrows, letters A
 Holes dimensioned where they are circles
 Rib 58 mm × 58 mm, 45°
+Holes: two of Ø11 in the plate, two of Ø9 in the shelf
 Volume 126.8 cm³ × 7.2 g = 913 g
 [evaluation]
 1. What is the job of the rib?
@@ -409,7 +410,7 @@ Even wall thickness
 1. Why is a pattern larger than the finished part? Give two reasons.
 2. What is draft?
 3. What makes the hole in a casting?
-4. A cast iron part shall be 250 mm long, both ends stay rough. How long is the pattern?
+4. A cast iron part is to be 250 mm long, both ends stay rough. How long is the pattern?
 5. An aluminium part is 60 mm high; the top gets 2 mm for machining. Calculate the height of the pattern.
 6. What does a sharp corner on the drawing of a casting tell the reader?
 Answers:
@@ -460,7 +461,7 @@ So the worker sets the stroke by moving the crank pin in or out. For short strok
 Common mistake: thinking that the crank itself runs faster on the way back.
 
 Step 5: The graph. Draw Figure 2: along the bottom the crank from 0 to 12, upwards the way of Q to the right or left.
-Values in mm: 0: 0; 1: 24; 2: 46; 3: 63; 4: 70; 5: 57; 6: 0; then the same to the other side.
+Values in mm: 0: 0; 1: 24; 2: 46; 3: 63; 4: 70; 5: 56; 6: 0; then the same to the other side.
 From 4 round the bottom to 8 the curve falls steeply: that is the way back, 140 mm in four parts. From 8 over 0 to 4 it needs eight parts for the same way.
 
 Board summary:
@@ -473,7 +474,7 @@ Shorter crank: shorter stroke, ratio nearer to 1
 Way of Q against the crank angle (Figure 2): flat forward, steep back
 Used in shaping machines
 [evaluation]
-1. Why shall the way back be quick?
+1. Why should the way back be quick?
 2. Which part turns evenly?
 3. Where on the crank circle does the lever stand farthest out?
 4. OP = 25 mm, OC = 50 mm. How far does the lever swing to each side?

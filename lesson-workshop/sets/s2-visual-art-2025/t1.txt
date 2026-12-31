@@ -1,6 +1,8 @@
 =ad s1-visual-art-1-08 1 1 | Perspective
 @P From SS 1 students can draw a room and a tiled floor with one vanishing point.
 =ad s2-visual-art-1-04 1 2 | Perspective
+@S~
+<<<a palace that shall impress people>>>a palace that should impress people
 @P Students can draw a box and a simple building with two vanishing points.
 =keep s2-visual-art-1-05 1 3 | Perspective
 =ad s2-visual-art-1-06 1 4 | Nature Study

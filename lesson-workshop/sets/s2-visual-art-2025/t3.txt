@@ -40,7 +40,7 @@ Hold in a nest of cloth; scratch away from the hand; heat only by the teacher.
 3. What is the difference between scraping and carving?
 4. What does pyro-engraving mean?
 5. Name two places or peoples known for decorated calabashes and their technique.
-6. The rim measures 72 cm and shall have 8 fields. How wide is each at the rim?
+6. The rim measures 72 cm and is to have 8 fields. How wide is each at the rim?
 7. Why do motifs become smaller towards the bottom?
 Answers:
 1. The hard dry fruit of a climbing plant, used as vessel or instrument.
@@ -53,7 +53,7 @@ Answers:
 @C The bowls stand on their rims like a small village. The visitor of the day, one student, may knock on three doors and say which house was built with most patience.
 @A 1. Finish the inside or the bottom star and write a label with your technique.
 2. Collect at home five uses of a calabash or shell and one proverb or song about it.
-3. A bowl of 66 cm round the rim shall have motifs of 5 cm with gaps of 1 cm. How many fit?
+3. A bowl of 66 cm round the rim is to have motifs of 5 cm with gaps of 1 cm. How many fit?
 Answers:
 3. 66 ÷ 6 = 11 motifs.
 @W Fire, hot nails and blades are only in the hand of the teacher, outside and away from other people. Students scratch with a nail on a table, away from the holding hand. Cloth before nose and mouth when sanding; wash hands afterwards.
@@ -117,6 +117,9 @@ Answers:
 3. Write a warning of five sentences to a friend who wants to use "black henna" for a birthday.
 @W Only paper is painted, never skin, because pastes can burn or cause a rash. Nobody is asked about marks on his or her body or teased for them. Earth colours are mixed wet, so that no dust is breathed in.
 =ad s3-visual-art-2-08 3 3 | Traditional Craft of Weaving | Traditional Craft of Weaving | Spinning and weaving
+@S~
+<<<A strip shall be 12 cm wide>>>A strip is to be 12 cm wide
+<<<The cloth shall be 1.8 m wide>>>The cloth is to be 1.8 m wide
 @P From junior school students know the card loom; they know structural design and Akwete cloth.
 =new 3 4 80 | Basketry | Basketry | Coiling, plaiting and wickerwork, and a small basket of your own
 @O define basketry and name its materials in Nigeria.
@@ -253,7 +256,7 @@ frame ₦9,000, transport ₦3,000
 sum 14,000 + 24,000 + 9,000 + 3,000 = ₦50,000
 reserve and profit 20%: 50,000 × 20 ÷ 100 = ₦10,000
 price ₦60,000.
-She asks for half before the start: ₦30,000. That pays board, colours, frame and transport: 14,000 + 9,000 + 3,000 = ₦26,000. If the customer says, "I have ₦48,000", what can change? Not her hour, but the size, the frame, the time. Without the frame, and 20% on the rest: 41,000 + 8,200 = ₦49,200. They agree on that.
+She asks for half before the start: ₦30,000. That pays board, colours, frame and transport: 14,000 + 9,000 + 3,000 = ₦26,000. If the customer says, "I have only ₦50,000", what can change? Not her hour, but the size, the frame, the time. Without the frame, and 20% on the rest: 41,000 + 8,200 = ₦49,200. They agree on that.
 
 Step 3: Speak. Order of a talk with a customer: listen, ask (place, size, purpose, date, budget), show two examples, name the price calmly, be silent, write it down. After the sketch the customer agrees in writing; one change is free.
 

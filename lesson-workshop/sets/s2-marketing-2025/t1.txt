@@ -1,7 +1,9 @@
 =ad s1-marketing-2-06 1 1 | Marketing Research
 @P From SS 1 students know the market, the target market and how demand is estimated.
+@I~
+<<<"Which medicine shall he take?">>>"Which medicine should he take?"
 @S~
-<<<Practise: change "Is our canteen good?" into a better one.>>>Better "Is our canteen good?"
+<<<Practise: change "Is our canteen good?" into a better one.>>>Improve "Is our canteen good?"
 <<< For example: "How long do students of SS 1 to SS 3 wait at the canteen at the long break, and how many leave without food?">>> For example: "How long do students of SS 1 to SS 3 wait at the canteen at the long break?"
 <<<Weeks 6 to 10 of this term follow these steps with a survey of our own.>>>The next two lessons follow these steps with a survey of our own.
 <<< Two words are heavy: planned (it is more than listening to a neighbour) and decision (facts that change nothing are wasted money). Uses: to know customers and rivals, to test a product, a price or an advertisement.>>> Uses: to know customers and rivals, to test a product, a price or an advertisement.
@@ -39,6 +41,7 @@ Answers:
 @P Students know the target market and can count and compare the answers of a survey.
 =ad s1-marketing-2-05 1 5 | Marketing Segmentation and Targeting
 @S~
+<<<they shall think of her loaf>>>they are to think of her loaf
 <<<; a large shoe factory; a woman with one sewing machine.>>>; a woman with one sewing machine.
 <<<New costs are ₦60,000 a month. She needs>>>What a loaf leaves after its own cost, 1,100 - 850 = ₦250, is called its contribution. New costs are ₦60,000 a month. She needs
 <<<Each student writes one sentence for a small firm. Partners check three things: one group, one advantage, a proof.>>>Each student writes one sentence for a small firm.
@@ -52,7 +55,7 @@ Answers:
 distinguish private, public, bonded and cooperative warehouses.
 put the work in a store in the right order.
 calculate how many cartons fit into a store.
-compare the cost of an own store and a hired one.
+compare the cost of a private store and a hired place.
 @M Chalkboard, ten matchboxes or exercise books as cartons, a sheet with the plan of a store.
 @P Students know the channels of distribution, middlemen and the contribution of a product.
 @I Say, "Onions are dug in March, but we cook with onions in October. School books are printed for months and sold in three weeks. Where do the goods wait, and who watches over them?" Let students name places: room, barn, container, shop floor. "A place where goods only lie is a heap. When is it a warehouse?"
@@ -77,7 +80,7 @@ End of the first period.
 
 Step 4: How much fits? A store is 6 m long and 4 m wide; cartons may be stacked 2 m high. A carton is 50 cm × 40 cm × 40 cm. Along the length 600 ÷ 50 = 12, along the width 400 ÷ 40 = 10, in the height 200 ÷ 40 = 5. Together 12 × 10 × 5 = 600 cartons. If one third of the floor stays free for walking, 600 × 2 ÷ 3 = 400 cartons fit. A store filled to the door is a trap in a fire.
 
-Step 5: Own or hired? Rukayat trades in rice in Lafia. An own store costs ₦90,000 a month, full or empty. A public warehouse takes ₦250 a bag a month. When are both equal? 90,000 ÷ 250 = 360 bags. She stores 500 bags in four months of the year and 100 bags in eight months. Public: 4 × 500 × 250 + 8 × 100 × 250 = 500,000 + 200,000 = ₦700,000 a year. Own: 12 × 90,000 = ₦1,080,000. The hired place is cheaper by 1,080,000 - 700,000 = ₦380,000. With 500 bags all the year, 12 × 500 × 250 = ₦1,500,000, the own store wins.
+Step 5: Own or hired? Rukayat trades in rice in Lafia. A private store costs ₦90,000 a month, full or empty. A public warehouse takes ₦250 a bag a month. When are both equal? 90,000 ÷ 250 = 360 bags. She stores 500 bags in four months of the year and 100 bags in eight months. Public: 4 × 500 × 250 + 8 × 100 × 250 = 500,000 + 200,000 = ₦700,000 a year. Own: 12 × 90,000 = ₦1,080,000. The hired place is cheaper by 1,080,000 - 700,000 = ₦380,000. With 500 bags all the year, 12 × 500 × 250 = ₦1,500,000, the private store wins.
 
 Step 6: Judge a place. Which room for fertilizer, garri and school books: a cool room beside a river; a dry room on the third floor; a large hall beside a petrol station. Dangers: flood, carrying, fire. Chemicals are never stored with food.
 
@@ -94,7 +97,7 @@ Never store chemicals with food; keep the way out free.
 3. What is a bonded warehouse?
 4. Put in order: pick, receive, put away, send, check, keep.
 5. A room is 5 m × 3 m; cartons of 50 cm × 50 cm × 50 cm may be stacked 2 m high. How many fit without a way to walk?
-6. An own store costs ₦60,000 a month, a public one ₦150 a bag. From how many bags is the own store cheaper?
+6. A private store costs ₦60,000 a month, a public one ₦150 a bag. From how many bags is the private store cheaper?
 7. Why are goods stored off the floor?
 Answers:
 1. The receiving, safe keeping and giving out of goods between production and sale.
