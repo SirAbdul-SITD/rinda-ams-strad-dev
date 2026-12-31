@@ -1,0 +1,795 @@
+{
+ "level": "Primary 4",
+ "subject": "Hausa",
+ "names": [
+  "Hausa",
+  "Hausa Language",
+  "Harshen Hausa",
+  "Hausa Lang"
+ ],
+ "curriculum": "2025",
+ "notes": [
+  {
+   "id": "p4-hausa-2025-1-01",
+   "term": 1,
+   "week": 1,
+   "topic": "Ƙa'idojin Rubutu: Babban Baƙi, Aya da Alamar Tambaya",
+   "subtopic": "Rules of writing: capital letter, full stop and question mark",
+   "minutes": 40,
+   "covers": [
+    "Ƙa'idojin Rubutun Hausa"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. name babban baƙi, aya and alamar tambaya and say when we use them\n2. use a capital letter for people, towns, days and months\n3. end a question with a question mark\n4. correct a short text with mistakes",
+   "materials": "Figure 1 on the board, three cards with a full stop, a question mark and a capital A.",
+   "previous_knowledge": "Pupils know that a sentence begins with a capital letter and ends with a full stop.",
+   "introduction": "Say two sentences with the same words: \"Musa ya zo.\" (Musa has come.) \"Musa ya zo?\" (Has Musa come?) Let the voice go up at the second one. Ask, \"What was different? On paper nobody hears my voice. How can I show it?\"",
+   "presentation": "Step 1: Three signs. Draw Figure 1 on the board. Explain each row:\nbabban baƙi (capital letter): at the beginning of a sentence and of a name\naya (full stop): at the end of a sentence that tells something\nalamar tambaya (question mark): at the end of a question\n\nStep 2: Names with a big letter. Collect names with the class and write them:\npeople: Hadiza, Tunde, Ngozi\ntowns and countries: Sakkwato (Sokoto), Kaduna, Nijeriya (Nigeria)\ndays: Litinin (Monday), Juma'a (Friday)\nmonths: Maris (March), Yuni (June)\nCommon words stay small: yaro (boy), gari (town), rana (day), wata (month).\n\nStep 3: Words that ask. Teach the question words. A sentence with one of them ends with a question mark.\nWa ya zo? (Who came?)\nMe kake so? (What do you like?)\nIna littafina? (Where is my book?)\nYaushe za ka dawo? (When will you come back?)\nNawa ne? (How much is it?)\n\nStep 4: Card game. Give out the three cards. Read a sentence. The pupil with the right card jumps up.\nLadi tana karatu (aya)\nIna Ladi take (alamar tambaya)\nSani yana zaune a Kaduna (aya)\nMe Sani yake yi (alamar tambaya)\nThen ask, \"Which words in these sentences need the capital letter?\" (The first word, and Ladi, Sani and Kaduna.)\n\nStep 5: The clinic of sentences. Write the \"sick\" text on the board. Pupils heal it in their books.\nsunana hadiza. ina zaune a kaduna. ina kake zaune.\nRight: Sunana Hadiza. Ina zaune a Kaduna. Ina kake zaune?\nShow with a finger why each change was needed. Point out that \"Ina zaune\" means \"I live\", but \"Ina kake\" means \"Where are you\". So only the last sentence is a question.\n\nBoard summary:\nƘa'idojin rubutu (rules of writing)\n1. Babban baƙi (capital letter): a farkon jimla (at the beginning of a sentence) and for names.\nHadiza, Kaduna, Nijeriya, Litinin, Maris\n2. Aya (.) at the end of a telling sentence: Musa ya zo.\n3. Alamar tambaya (?) at the end of a question: Musa ya zo?\nKalmomin tambaya (question words): wa (who), me (what), ina (where), yaushe (when), nawa (how much, how many)\nIna littafina? (Where is my book?)\nYaushe za ka dawo? (When will you come back?)",
+   "evaluation": "1. What does \"alamar tambaya\" mean?\n2. Which sign ends the sentence: Wa ya zo\n3. Which sign ends the sentence: Tunde ya zo\n4. Which words need a capital letter: gari, sakkwato, yaro, ngozi?\n5. Which word asks for a time: wa, yaushe or nawa?\n6. Write correctly: ina hadiza take\nAnswers:\n1. Question mark\n2. Alamar tambaya (?)\n3. Aya (.)\n4. Sakkwato, Ngozi\n5. yaushe\n6. Ina Hadiza take?",
+   "conclusion": "Say sentences with your voice only. Pupils draw a point or a question mark in the air: \"Ruwa ya sauka.\" \"Ruwa ya sauka?\" \"Yaushe ruwa ya sauka?\"",
+   "assignment": "1. Write correctly: (a) musa yana zaune a jos (b) me kake so (c) ranar litinin zan tafi makaranta.\n2. Write three questions with wa, me and yaushe.\n3. Write the names of four people of your family with capital letters.\nAnswers:\n1. (a) Musa yana zaune a Jos. (b) Me kake so? (c) Ranar Litinin zan tafi makaranta.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Alamomin rubutu uku (three signs of writing)",
+     "alt": "A table. The capital A is called babban baƙi, the point is called aya, the question mark is called alamar tambaya. Each has an example: Musa ya zo with a full stop, Musa ya zo with a question mark."
+    }
+   ],
+   "same": "p4-hausa-1-02"
+  },
+  {
+   "topic": "Azuzuwan Kalmomi: Suna",
+   "subtopic": "Word classes: the noun, the word that names",
+   "minutes": 40,
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. explain what suna (a noun) is\n2. find nouns for people, places, animals and things in a sentence\n3. write names of people and places with a capital letter\n4. sort twelve words into four groups",
+   "materials": "Twelve word cards, four corners of the room with the signs MUTUM, WURI, DABBA, ABU, Figure 1.",
+   "previous_knowledge": "Pupils know many names of things and write a name with babban baƙi (a capital letter).",
+   "introduction": "Say, \"Yesterday ... went to ... and bought a ...\" and make a sound of humming in the gaps. Pupils protest: \"Who? Where? What?\" Fill the gaps with their ideas: \"Jiya Bala ya je Zariya ya sayi hula.\" (Yesterday Bala went to Zaria and bought a cap.) Say, \"Without these words nobody knows what we talk about.\"",
+   "presentation": "Step 1: Words have families. Say that the words of a language stand in classes, like pupils in a school. The Hausa name is azuzuwan kalmomi (word classes). This year we meet five of them. The first class is suna (noun). A suna names somebody or something.\n\n\nStep 2: Four kinds of names. Draw Figure 1 on the board and read the groups:\nmutum (person): malami (teacher), yarinya (girl), Bala\nwuri (place): kasuwa (market), makaranta (school), Kano\ndabba (animal): saniya (cow), jaki (donkey), agwagwa (duck)\nabu (thing): hula (cap), tebur (table), ruwa (water)\nPupils add one word of their own to each group.\n\n\nStep 3: Corners. Give out the twelve cards. Pupils read their word and walk to the right corner. Each corner calls its words. Then ask, \"Does it name a person, a place, an animal or a thing?\" Exchange the cards and play once more.\n\n\nStep 4: Find the noun. Write these sentences. Pupils read them and draw a line under every suna:\nJaki yana shan ruwa. (The donkey is drinking water.) jaki, ruwa\nTalatu ta je kasuwa. (Talatu went to the market.) Talatu, kasuwa\nMalami yana zaune a kan kujera. (The teacher is sitting on a chair.) malami, kujera\nAsk what the other words do. \"Yana shan\" tells what happens, it does not name anything.\n\n\nStep 5: Big or small letter? Compare: kasuwa, but Kasuwar Kurmi (a market in Kano); yarinya, but Talatu. A name that belongs to one person or one place alone begins with babban baƙi (a capital letter). Pupils write three such names: a friend, a town, a state. Go round and check the first letters.\n\nBoard summary:\nSuna (noun): kalma ce da take ambaton wani ko wani abu. (It is a word that names somebody or something.)\nmutum (person): malami, yarinya, Bala\nwuri (place): kasuwa, makaranta, Kano\ndabba (animal): saniya, jaki, agwagwa\nabu (thing): hula, tebur, ruwa\nJaki yana shan ruwa. (The donkey is drinking water.)\nTalatu ta je kasuwa. (Talatu went to the market.)\nBabban baƙi: Bala, Talatu, Kano, Zariya (names of one person or one place)",
+   "evaluation": "1. What does a suna do?\n2. Give the Hausa word for \"place\".\n3. Which group does \"agwagwa\" belong to?\n4. Find the two nouns: Bala ya sayi hula.\n5. Which words need a capital letter: kano, tebur, talatu?\n6. Write one noun for a person and one for a thing.\nAnswers:\n1. It names a person, a place, an animal or a thing.\n2. Wuri\n3. Dabba (animal)\n4. Bala, hula\n5. Kano, Talatu\n6. For example malami; tebur",
+   "conclusion": "Point quickly to things in the room. The class calls the name and claps when it is right. At last point to yourself: \"Malami!\" or \"Malama!\" or your name.",
+   "assignment": "1. Write three nouns for each group: mutum, wuri, dabba, abu.\n2. Copy and draw a line under the nouns: Yarinya tana sayar da lemo a kasuwa.\n3. Write a sentence with the name of your town.\nAnswers:\n2. yarinya, lemo, kasuwa",
+   "id": "p4-hausa-2025-1-02",
+   "term": 1,
+   "week": 2,
+   "covers": [
+    "Azuzuwan Kalmomin Hausa"
+   ],
+   "figures": [
+    {
+     "n": 1,
+     "title": "Suna: kalmomi masu ambato (nouns: words that name)",
+     "alt": "Four boxes with pictures. Mutum, person: malami, yarinya, Bala. Wuri, place: kasuwa, makaranta, Kano. Dabba, animal: saniya, jaki, agwagwa. Abu, thing: hula, tebur, ruwa."
+    }
+   ]
+  },
+  {
+   "id": "p4-hausa-2025-1-03",
+   "term": 1,
+   "week": 3,
+   "topic": "Hausawa da Sana'o'insu: Mai Sana'a da Aikinsa",
+   "subtopic": "The Hausa people and their crafts: the worker and the work",
+   "minutes": 40,
+   "covers": [
+    "Kalmomi na Al'adu"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. name six workers in Hausa and say what each one does\n2. ask and answer \"Me ... yake yi?\"\n3. say why a village needs many different workers\n4. speak with respect about every honest work",
+   "materials": "Figure 1 on the board, six slips with the names of the workers.",
+   "previous_knowledge": "Pupils know action words such as noma, ɗinki and kamun kifi.",
+   "introduction": "Act without words: beat hot iron with a hammer, wipe your forehead, dip the iron into water: \"Tsss!\" Ask, \"Who am I? What have I made?\" (A blacksmith; perhaps a hoe.) Say that for hundreds of years Hausa towns have been known for skilful workers.",
+   "presentation": "Step 1: Six workers. Teach the word sana'a (a craft or trade by which a person earns a living). Draw Figure 1 on the board. Point, say and repeat:\nmanomi (farmer), maƙeri (blacksmith), masunci (fisherman)\nmaɗinki (tailor), mahauci (butcher), wanzami (traditional barber)\nLet pupils hear that many of these words begin with ma-.\n\nStep 2: Their work. Read each sentence and let pupils act it.\nManomi yana noma hatsi. (The farmer grows grain.)\nMaƙeri yana ƙera fartanya. (The blacksmith makes hoes.)\nMasunci yana kama kifi. (The fisherman catches fish.)\nMaɗinki yana ɗinka riga. (The tailor sews a gown.)\nMahauci yana sayar da nama. (The butcher sells meat.)\nWanzami yana yin aski. (The barber shaves heads.)\n\nStep 3: Women and their crafts. Explain that women too have crafts and trades, at home, in shops and on farms.\nMai kitso tana yin kitso. (The hair plaiter plaits hair.)\nMai saƙa tana saƙa tabarma. (The weaver weaves a mat.)\nMai ƙosai tana sayar da ƙosai. (The bean cake seller sells bean cakes.)\nSay that today men and women may choose their work, for example ɗinki (sewing).\n\nStep 4: Ask and guess. A pupil takes a slip and acts the work. The class asks and answers:\nWane ne wannan? (Who is this?) Maƙeri ne. (He is a blacksmith.)\nMe yake yi? (What does he do?) Yana ƙera fartanya.\n\nStep 5: We need one another. Draw a chain on the board: maƙeri makes a hoe, manomi uses it and grows grain, mahauci and masunci buy the grain and sell meat and fish. Ask, \"What happens to the farmer when there is no blacksmith?\" (No new hoes.) Conclude together: \"Kowace sana'a tana da amfani.\" (Every craft is useful.)\n\nBoard summary:\nsana'a (a craft or trade), mai sana'a (a craft worker)\nmanomi (farmer): yana noma hatsi.\nmaƙeri (blacksmith): yana ƙera fartanya.\nmasunci (fisherman): yana kama kifi.\nmaɗinki (tailor): yana ɗinka riga.\nmahauci (butcher): yana sayar da nama.\nwanzami (barber): yana yin aski.\nmai kitso (hair plaiter): tana yin kitso.\nMe maƙeri yake yi? Yana ƙera fartanya. (What does a blacksmith do? He makes hoes.)\nKowace sana'a tana da amfani. (Every craft is useful.)\nmai ƙosai (bean cake seller): tana sayar da ƙosai.",
+   "evaluation": "1. What does \"sana'a\" mean?\n2. Who catches fish? Give the Hausa word.\n3. Me maɗinki yake yi?\n4. Me mahauci yake yi?\n5. What does \"mai kitso\" do?\n6. Why does a farmer need a blacksmith?\nAnswers:\n1. A craft or trade by which a person earns a living\n2. masunci\n3. Yana ɗinka riga. (He sews a gown.)\n4. Yana sayar da nama. (He sells meat.)\n5. She plaits hair.\n6. The blacksmith makes the hoe with which the farmer works.",
+   "conclusion": "Call a product and let the class name the worker: riga! (maɗinki) nama! (mahauci) kifi! (masunci) fartanya! (maƙeri) Close with \"Kowace sana'a tana da amfani!\"",
+   "assignment": "1. Ask a worker near your home what he or she makes or sells. Write two sentences.\n2. Match: (a) manomi (b) wanzami (c) masunci, with: kifi, hatsi, aski.\n3. Which craft would you like to learn? Write: \"Ina so in koyi ...\"\nAnswers:\n2. (a) hatsi (b) aski (c) kifi",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Masu sana'a shida (six workers)",
+     "alt": "Six pictures: a farmer with a hoe beside his plants, a blacksmith who beats a red-hot iron on an anvil, a fisherman in a boat with a rod, a tailor who sews cloth, a butcher with a knife behind a table with meat, a barber who shaves the head of a seated man."
+    }
+   ],
+   "same": "p4-hausa-1-04"
+  },
+  {
+   "id": "p4-hausa-2025-1-04",
+   "term": 1,
+   "week": 4,
+   "topic": "Waƙa: Littafi, Abokina",
+   "subtopic": "Poem and song: Book, my friend",
+   "minutes": 40,
+   "covers": [
+    "Waƙa"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. say the poem with a steady beat and a clear voice\n2. explain what the poem asks us to do with a book\n3. learn one verse by heart\n4. name three rules for the care of books",
+   "materials": "The poem on the board, one clean book and one damaged book.",
+   "previous_knowledge": "Pupils can sing short Hausa songs and know the words littafi, jaka and hannu.",
+   "introduction": "Show the damaged book and let it \"speak\" in a weak voice: \"Oh, my back! Somebody folded my page. Somebody spilled soup on me!\" Ask, \"What would the book ask of you?\" Collect three wishes.",
+   "presentation": "Step 1: Hear the poem. Read it with a beat, first only in Hausa. Then read line and meaning. It was made for this class.\nLittafi, littafi, abokina, (Book, book, my friend,)\nKana zaune a jakata. (You sit in my bag.)\nNa buɗe ka, ka koya mini (I open you, you teach me)\nLabari da waƙa mai daɗi. (A story and a sweet song.)\n\nLittafi, littafi, abokina, (Book, book, my friend,)\nDa hannu mai tsabta na ɗauke ka. (With a clean hand I picked you up.)\nBa na yaga ka, ba na jiƙa ka, (I do not tear you, I do not wet you,)\nGobe ma ka koya mini! (Tomorrow teach me again!)\n\nStep 2: The words. Teach with the book in your hand: na buɗe (I opened), yaga (to tear), jiƙa (to make wet), hannu mai tsabta (a clean hand), koya mini (teach me). Pupils do the good actions and only play the bad ones in the air.\n\nStep 3: Beat and voices. Clap the beat. Say line after line; the class repeats. Then divide: group A says line one, group B line two, all together lines three and four. Say it once loudly, once softly, and once like a secret.\n\nStep 4: What it says. Ask:\nWane ne abokin yaron? (Who is the friend of the child?) Littafi.\nIna littafi yake zaune? (Where does the book sit?) A jaka.\nMe littafi yake koya mana? (What does the book teach us?) Labari da waƙa.\nIs a book really a person? (No. In a poem we may speak to a thing as if it were a person.)\n\nStep 5: By heart. Wipe out one word of each line, then two, then nearly all, while the class goes on saying the poem. Ask for volunteers for one verse.\n\nStep 6: Our rules. Collect from the class and act them:\nIna wanke hannu kafin karatu. (I wash my hands before reading.)\nBa na rubutu a kan littafi. (I do not write on the book.)\nIna mayar da littafi wurinsa. (I put the book back in its place.)\n\nBoard summary:\nWaƙa: Littafi, Abokina\nLittafi, littafi, abokina,\nKana zaune a jakata.\nNa buɗe ka, ka koya mini\nLabari da waƙa mai daɗi.\n\nLittafi, littafi, abokina,\nDa hannu mai tsabta na ɗauke ka.\nBa na yaga ka, ba na jiƙa ka,\nGobe ma ka koya mini!\nKalmomi (words): yaga (to tear), jiƙa (to make wet), koya mini (teach me)\nIna wanke hannu kafin karatu. (I wash my hands before reading.)\nIna mayar da littafi wurinsa. (I put the book back in its place.)",
+   "evaluation": "1. To whom does the child speak in the poem?\n2. Where does the book sit?\n3. What does \"Ba na yaga ka\" mean?\n4. With what kind of hand does the child pick up the book?\n5. Say one verse, or at least two lines, by heart.\n6. Name one more rule for the care of books.\nAnswers:\n1. To a book (littafi)\n2. In the bag (a jaka)\n3. I do not tear you.\n4. With a clean hand (hannu mai tsabta)\n5. The pupil says the lines with a clear voice.\n6. Example: do not write on it; put it back in its place; keep it away from water and food",
+   "conclusion": "The class says the poem once more while everybody holds a book with both hands. Then all books go neatly into the bags or on the shelf.",
+   "assignment": "1. Learn one verse by heart and say it at home.\n2. Mend or cover one of your books with paper. Ask an adult to help.\n3. Fill in: Littafi, littafi, ____, kana zaune a ____.\nAnswers:\n3. abokina; jakata",
+   "same": "p4-hausa-1-09"
+  },
+  {
+   "topic": "Mutuntakar Ɗan'adam",
+   "subtopic": "Every person has dignity: how we treat each other",
+   "minutes": 40,
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. explain mutunci (dignity) in their own words\n2. read a short text and answer questions on it\n3. say what we do and what we do not do to respect a person\n4. turn an unkind sentence into a kind one",
+   "materials": "Two large paper hearts, one smooth and one creased, a card with \"Kowane mutum yana da mutunci.\", Figure 1.",
+   "previous_knowledge": "Pupils know ladabi (good manners) and gaskiya (truth) from Primary 3 and the words yara, malami and mutum.",
+   "introduction": "Show a smooth paper heart. Tell a short story of a child who is laughed at three times. At each time crease the heart. Then smooth it out with \"Yi haƙuri.\" (Sorry.) Ask, \"Is it as smooth as before?\" Pupils see that unkind words leave marks.",
+   "presentation": "Step 1: The word. Write: ɗan'adam (a human being), mutunci (dignity), mutuntawa (treating with respect). Explain: every person is worth our respect, because he or she is a person. We do not have to earn it with money, strength or good marks. Read together: \"Kowane mutum yana da mutunci.\" (Every person has dignity.)\n\n\nStep 2: Read and understand. Read the text aloud. Then pupils read it in turns. It was written for this class.\nSabon yaro ya zo aji. Sunansa Ibrahim. (A new boy came to the class. His name is Ibrahim.)\nYana tafiya da sanda. (He walks with a stick.)\nWani yaro ya yi masa dariya. (A boy laughed at him.)\nRakiya ta ce, \"Kada ka yi haka. Yana da mutunci kamar kai.\" (Rakiya said, \"Do not do that. He has dignity like you.\")\nTa ce wa Ibrahim, \"Zo ka zauna a nan.\" (She said to Ibrahim, \"Come and sit here.\")\nYaron ya ce, \"Yi haƙuri, Ibrahim.\" (The boy said, \"Sorry, Ibrahim.\")\nYanzu su uku abokai ne. (Now the three of them are friends.)\nAsk: Wane ne sabon yaro? (Who is the new boy?) Me Rakiya ta ce? (What did Rakiya say?)\n\n\nStep 3: What we do. Draw Figure 1 on the board. It shows three good acts:\nMuna gaishe da kowa. (We greet everybody.)\nMuna saurare. (We listen.)\nMuna taimako. (We help.)\nAsk for examples: How do we speak to a cleaner, a beggar, a trader, a child of another language or religion? Before we help somebody, we ask: \"In taimake ka?\" to a man or boy, \"In taimake ki?\" to a woman or girl. (May I help you?)\n\n\nStep 4: What we do not do. Write: \"Kada mu raina kowa.\" (Let us not look down on anybody.) Pupils change these sentences into kind ones: \"You speak funny!\" (\"Tell me that word again, please.\") \"You cannot play, you are slow!\" (\"Come, you can be the goalkeeper.\") \"Go away, new boy!\" (\"Zo ka zauna a nan.\")\n\n\nStep 5: Act it. Groups of four act the story with a new ending that they find themselves. Nobody has to play a part that hurts him or her. After each scene ask, \"Where did you see mutunci?\"\n\nBoard summary:\nMutuntakar Ɗan'adam (human dignity)\nKowane mutum yana da mutunci. (Every person has dignity.)\nMuna gaishe da kowa. (We greet everybody.)\nMuna saurare. (We listen.)\nMuna taimako. (We help.)\nKada mu raina kowa. (Let us not look down on anybody.)\nIn taimake ka? In taimake ki? (May I help you?)\nZo ka zauna a nan. (Come and sit here.)",
+   "evaluation": "1. What does \"mutunci\" mean?\n2. Wane ne sabon yaro a labarin?\n3. Why did Rakiya speak to the boy?\n4. What does \"Kada mu raina kowa\" mean?\n5. Ask a girl in Hausa if you may help her.\n6. Name two acts that show respect.\nAnswers:\n1. Dignity: every person is worth respect.\n2. Ibrahim\n3. He laughed at Ibrahim, and that hurts his dignity.\n4. Let us not look down on anybody.\n5. In taimake ki?\n6. For example greeting and listening",
+   "conclusion": "Hold up the creased heart: \"We cannot undo every mark, but we can say sorry and do better.\" Each pupil greets three others by name in Hausa before the class ends.",
+   "assignment": "1. Write two sentences about how you showed respect to somebody today.\n2. Copy \"Kowane mutum yana da mutunci\" and decorate it.\n3. Match: (a) saurare (b) taimako (c) gaishe da, with: to help, to greet, to listen.\nAnswers:\n3. (a) to listen (b) to help (c) to greet",
+   "id": "p4-hausa-2025-1-05",
+   "term": 1,
+   "week": 5,
+   "covers": [
+    "Mutuntakar Ɗan'adam"
+   ],
+   "figures": [
+    {
+     "n": 1,
+     "title": "Mutunci a aikace (respect in action)",
+     "alt": "Three pictures. Muna gaishe da kowa: a girl greets an old man. Muna saurare: a boy speaks, a girl listens with a hand at her ear. Muna taimako: a girl gives her hand to a boy who walks with a stick."
+    }
+   ],
+   "care": "Read this first: Use no pupil's body, clothes, home or illness as an example. Speak with a pupil who is mocked in the class alone and in a kind way."
+  },
+  {
+   "id": "p4-hausa-2025-1-06",
+   "term": 1,
+   "week": 6,
+   "topic": "Insha'in Baka: Bayanin Hoto",
+   "subtopic": "Speaking before the class: describing a picture",
+   "minutes": 40,
+   "covers": [
+    "Rubutun Insha'i"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. say where things are in a picture with a hagu, a dama, a tsakiya, a sama and a gaba\n2. say what people in the picture are doing\n3. describe a picture in at least five Hausa sentences\n4. draw a picture that a partner describes",
+   "materials": "Figure 1 on the board or on a large sheet, plain paper, pencils.",
+   "previous_knowledge": "Pupils can use akwai (there is), yana and tana, and can speak before the class.",
+   "introduction": "Look through the window with your hand over your eyes. Say, \"Ina ganin bishiya. Ina ganin yaro.\" (I see a tree. I see a boy.) Ask three pupils to look and to say one thing each. Then say, \"Now we shall look into a picture as if it were a window.\"",
+   "presentation": "Step 1: Place words. Teach with your arms before the board:\na hagu (on the left), a dama (on the right), a tsakiya (in the middle)\na sama (above), a gaba (in front)\nPupils point when you say the words, first slowly, then quickly.\n\nStep 2: Look first. Draw Figure 1 on the board. Pupils look at it silently for one minute. Then ask: Me kake gani? Me kike gani? (What do you see?) Collect single words: gida (house), bishiya (tree), akuya (goat), kaji (hens), rana (sun), yarinya (girl), yaro (boy).\n\nStep 3: From word to sentence. Build sentences with akwai (there is, there are) and yana, tana:\nA hagu akwai gida. (On the left there is a house.)\nA dama akwai bishiya. (On the right there is a tree.)\nA tsakiya yarinya tana shara. (In the middle a girl is sweeping.)\nKusa da gida yaro yana ɗauke da bokiti. (Near the house a boy is carrying a bucket.)\nA ƙarƙashin bishiya akwai akuya. (Under the tree there is a goat.)\nA gaba akwai kaji biyu. (In front there are two hens.)\nA sama akwai rana. (Above there is the sun.)\n\nStep 4: A good order. Say that a description needs an order, so that nobody gets lost. Begin and end like this:\n\"Wannan hoto ne na gida. (This is a picture of a home.) ... Ina son wannan hoto domin ... (I like this picture because ...)\"\nSay all sentences in the order left, middle, right, front, above. Two pupils try it with your help, then partners speak to each other.\n\nStep 5: Ears and pencils. Partners sit back to back. One makes a small drawing with three things and describes it: \"A hagu akwai ... A tsakiya akwai ... A sama akwai ...\" The other draws what he or she hears. Compare the two drawings. Change parts.\n\nBoard summary:\nBayanin hoto (describing a picture)\na hagu (left), a dama (right), a tsakiya (middle), a sama (above), a gaba (in front)\nakwai (there is, there are)\nWannan hoto ne na gida. (This is a picture of a home.)\nA hagu akwai gida. (On the left there is a house.)\nA tsakiya yarinya tana shara. (In the middle a girl is sweeping.)\nA dama akwai bishiya. (On the right there is a tree.)\nA gaba akwai kaji biyu. (In front there are two hens.)\nIna son wannan hoto domin ... (I like this picture because ...)",
+   "evaluation": "1. What does \"a tsakiya\" mean?\n2. Me yake a hagu a cikin hoton? (What is on the left in the picture?)\n3. Me yarinya take yi?\n4. Ina akuya take?\n5. Kaji nawa ne a gaba?\n6. Say in Hausa: \"Above there is the sun.\"\nAnswers:\n1. In the middle\n2. Gida (a house)\n3. Tana shara. (She is sweeping.)\n4. A ƙarƙashin bishiya (under the tree)\n5. Biyu (two)\n6. A sama akwai rana.",
+   "conclusion": "Rub out one thing of the drawing while pupils close their eyes. They open them and say in Hausa what is missing: \"Babu akuya!\" (There is no goat!)",
+   "assignment": "1. Draw a picture of your street or yard and write five sentences about it.\n2. Describe a photograph or a picture to somebody at home without showing it.\n3. Fill in: (a) A ____ akwai rana (above). (b) A ____ akwai kaji (in front).\nAnswers:\n3. (a) sama (b) gaba",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Wannan hoto ne na gida (this is a picture of a home)",
+     "alt": "A yard. On the left a house, near it a boy with a bucket. In the middle a girl who sweeps with a broom. On the right a tree with a goat under it. Above the sun. In front two hens."
+    }
+   ],
+   "same": "p4-hausa-2-03"
+  },
+  {
+   "id": "p4-hausa-2025-1-07",
+   "term": 1,
+   "week": 7,
+   "topic": "Ƙa'idojin Rubutu: Ƙugiya da Waƙafi",
+   "subtopic": "Rules of writing: hooked letters in spelling, and the comma",
+   "minutes": 40,
+   "covers": [
+    "Ƙa'idojin Rubutun Hausa"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. write ɓ, ɗ, ƙ and 'y correctly in ten words\n2. choose the right word in pairs such as baki and baƙi\n3. put a comma between the words of a list\n4. write a dictation of four sentences",
+   "materials": "Figure 1 on the board, exercise books, a ruler.",
+   "previous_knowledge": "Pupils can read words with hooked letters and can write a sentence with capital letter and full stop.",
+   "introduction": "Write \"Ina da baki.\" and \"Ina da baƙi.\" Read both and act them: point to your mouth, then run to the door and welcome people. Ask, \"What did one small hook change?\" (baki: mouth; baƙi: visitors.)",
+   "presentation": "Step 1: Pairs of words. Draw Figure 1 on the board. Read each pair, act it, and let pupils write it with a coloured hook:\nbaki (mouth), baƙi (visitors)\nkara (corn stalk), ƙara (to add more)\nkarya (to break), ƙarya (a lie)\nyaya (elder brother or sister), 'ya'ya (children)\nPoint out: the hook is not an ornament. Without it we have another word or no word.\n\nStep 2: The right word. Read a sentence. Pupils write only the right word.\n____ sun zo gidanmu. (Visitors came to our house: Baƙi)\nNa wanke ____ . (I rinsed my mouth. \"My mouth\" is bakina.)\nMusa ya yi ____ . (Musa told a lie: ƙarya)\nTana da ____ uku. (She has three children: 'ya'ya)\n\nStep 3: The comma. Write: \"Na sayi albasa, tumatir, gishiri da wake.\" (I bought onions, tomatoes, salt and beans.) Explain: waƙafi (comma) is a small rest. In a list we put it between the words. Before the last word we write da and no comma. Say it with short stops.\n\nStep 4: Make lists. Pupils finish with three or four things and the right signs:\nIna son ... da ... (I like ...)\nA jakata akwai ... da ... (In my bag there are ...)\nExample: A jakata akwai littafi, fensir, ruwa da biredi. (In my bag there are a book, a pencil, water and bread.)\n\nStep 5: Dictation. Read each sentence three times: once to listen, once to write, once to check.\nBaƙi sun zo da safe. (Visitors came in the morning.)\nƊalibi yana ƙarƙashin bishiya. (The pupil is under the tree.)\nMun ci ƙosai, waina da nama. (We ate bean cakes, rice cakes and meat.)\nKada ka yi ƙarya. (Do not tell a lie.)\nUncover the sentences on the board. Pupils ring their own mistakes and write the word again correctly.\n\nBoard summary:\nɓ, ɗ, ƙ, 'y: we never leave out the hook or the sign.\nbaki (mouth), baƙi (visitors)\nkara (corn stalk), ƙara (to add)\nkarya (to break), ƙarya (a lie)\nyaya (elder brother or sister), 'ya'ya (children)\nWaƙafi (,): the comma, a small rest\nNa sayi albasa, tumatir, gishiri da wake. (I bought onions, tomatoes, salt and beans.)\nBefore the last word: da, no comma.\nBaƙi sun zo da safe. (Visitors came in the morning.)\nMun ci ƙosai, waina da nama. (We ate bean cakes, rice cakes and meat.)",
+   "evaluation": "1. Which word means visitors: baki or baƙi?\n2. Which word means a lie: karya or ƙarya?\n3. What does \"'ya'ya\" mean?\n4. What is the Hausa word for comma?\n5. Put the commas: Na ga kaza akuya saniya da doki.\n6. Write correctly: dalibi yana cikin daki\nAnswers:\n1. baƙi\n2. ƙarya\n3. Children\n4. waƙafi\n5. Na ga kaza, akuya, saniya da doki.\n6. Ɗalibi yana cikin ɗaki.",
+   "conclusion": "Read ten words. Pupils make a hook with one finger whenever they hear a hooked letter: baƙi, baki, ɗaya, doki, ƙofa, kofi, ɓera, biri, ƙarya, kare.",
+   "assignment": "1. Write three sentences with baki, baƙi and 'ya'ya.\n2. Put the commas: (a) Ina son mangwaro ayaba da lemo. (b) Lami Sani Audu da Binta suna wasa.\n3. Copy these words with their hooks: ɓoye, ɗaki, ƙasa, 'yanci, ƙosai.\nAnswers:\n2. (a) Ina son mangwaro, ayaba da lemo. (b) Lami, Sani, Audu da Binta suna wasa.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Kalmomi masu kama (words that look alike)",
+     "alt": "Four rows. Left without hook: baki mouth, kara corn stalk, karya to break, yaya elder brother or sister. Right with a hook or sign: baƙi visitors, ƙara to add more, ƙarya a lie, 'ya'ya children."
+    }
+   ],
+   "same": "p4-hausa-1-08"
+  },
+  {
+   "topic": "Kalmomin Bukukuwa: Biki a Gidanmu da Maƙwabta",
+   "subtopic": "Words of celebrations: feasts in our homes and at our neighbours'",
+   "minutes": 40,
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. name four celebrations in Hausa\n2. use eight words that belong to a celebration\n3. wish somebody well in Hausa on a feast day\n4. write a short invitation",
+   "materials": "Figure 1 on the board, strips of coloured paper, a sheet folded like a card.",
+   "previous_knowledge": "Pupils know the months, days and words for food such as shinkafa and nama.",
+   "introduction": "Drum softly on the table and hang up a strip of coloured paper. \"I smell food. I see new clothes. Children run about. What is going on here?\" (A feast!) Ask for the feasts that pupils know and write them all down.",
+   "presentation": "Step 1: Which feast? Teach biki (celebration), bukukuwa (celebrations). Draw Figure 1 on the board and read:\nSallah: a feast of Muslims\nKirsimeti (Christmas): a feast of Christians\nbikin aure: a wedding\nSabuwar Shekara: the New Year\nSay that friends and neighbours often visit each other on such days, and that a family may also celebrate a good school result or a birthday.\n\n\nStep 2: Eight words. Say, read and act:\nbaƙi (guests), gayyata (invitation)\nado (decoration, dressing up), sababbin tufafi (new clothes)\nabinci (food), kyauta (gift)\nkiɗa (drumming, music), rawa (dance)\nPlay: act one word, and the class calls it.\n\n\nStep 3: Read a short talk. Read it in two voices, then in pairs:\nZainab: Barka da Kirsimeti, Bitrus! (Merry Christmas, Bitrus!)\nBitrus: Yauwa, na gode. Shigo! Ga abinci. (Yes, thank you. Come in! Here is food.)\nZainab: Mama ta aiko muku da kyauta. (Mother has sent you a gift.)\nBitrus: Mun gode ƙwarai. Ni ma zan zo gidanku ranar Sallah. (We thank you very much. I shall come to your house on the day of Sallah, too.)\nAsk, \"What do the two friends do for each other?\"\n\n\nStep 4: Good wishes. Practise with a hand on the chest:\nBarka da Sallah! Barka da Kirsimeti!\nBarka da Sabuwar Shekara! (Happy New Year!)\n\"Barka da\" stands before the name of the day. It is the same word that we use in \"Barka da safiya.\"\n\n\nStep 5: An invitation. A gayyata says who, what, when and where. Write the pattern and read it:\nZuwa ga Bala. (To Bala.)\nIna gayyatar ka bikin karatu a makarantarmu. (I invite you to the reading feast at our school.)\nRana: Juma'a. Lokaci: ƙarfe goma. (Day: Friday. Time: ten o'clock.)\nDaga Lami. (From Lami.)\nTo a girl we write \"Ina gayyatar ki\". Pupils fold a sheet and write their own invitation.\n\nBoard summary:\nbiki (celebration), bukukuwa (celebrations)\nSallah, Kirsimeti, bikin aure (wedding), Sabuwar Shekara (New Year)\nbaƙi (guests), gayyata (invitation), ado (decoration), sababbin tufafi (new clothes)\nabinci (food), kyauta (gift), kiɗa (music), rawa (dance)\nBarka da Sallah! Barka da Kirsimeti!\nZuwa ga Bala. Ina gayyatar ka bikin karatu. (To Bala. I invite you to the reading feast.)\nRana: Juma'a. Lokaci: ƙarfe goma. (Day: Friday. Time: ten o'clock.)",
+   "evaluation": "1. What does \"bukukuwa\" mean?\n2. Give the Hausa word for guests.\n3. How do you wish a friend a happy Sallah?\n4. In the talk: What has Zainab's mother sent?\n5. Which four things must an invitation say?\n6. Write \"I invite you\" to a girl.\nAnswers:\n1. Celebrations or feasts\n2. Baƙi\n3. Barka da Sallah!\n4. A gift (kyauta)\n5. Who, what, when and where\n6. Ina gayyatar ki",
+   "conclusion": "Pupils hold up their invitations and read one line each. End with a little drumming on the desks that grows loud and then falls quite silent.",
+   "assignment": "1. Finish your invitation and draw a border round it.\n2. Write three sentences about a celebration that you liked.\n3. Put in: kyauta, baƙi. ... sun zo gidanmu. Sun kawo mana ...\nAnswers:\n3. Baƙi sun zo gidanmu. Sun kawo mana kyauta. (Guests came to our house. They brought us a gift.)",
+   "id": "p4-hausa-2025-1-08",
+   "term": 1,
+   "week": 8,
+   "covers": [
+    "Kalmomin Bukukuwa"
+   ],
+   "figures": [
+    {
+     "n": 1,
+     "title": "Bukukuwa huɗu (four celebrations)",
+     "alt": "Four pictures. Sallah: two children in new clothes, food on a table and the moon. Kirsimeti: two children, food, a gift and a star. Bikin aure: bride and bridegroom and a drum. Sabuwar Shekara: a calendar leaf with 1 January and a happy child."
+    }
+   ],
+   "care": "Read this first: Let every family's feast stand with equal respect. Nobody is asked what he or she believes, and no gift or new dress is compared."
+  },
+  {
+   "topic": "Azuzuwan Kalmomi: Wakilin Suna da Sifa",
+   "subtopic": "Word classes: the pronoun and the adjective",
+   "minutes": 40,
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. use a pronoun in the place of a name\n2. name the eight Hausa pronouns from ni to su\n3. describe a noun with an adjective\n4. make the form of the adjective fit the noun",
+   "materials": "Eight cards with ni, kai, ke, shi, ita, mu, ku, su, two caps or two bags, one big and one small, Figure 1.",
+   "previous_knowledge": "Pupils know suna (a noun) and can find it in a sentence.",
+   "introduction": "Say, \"Bala woke up. Bala washed Bala's face. Bala ate, and then Bala looked for Bala's bag.\" Pupils groan. \"What is wrong with my story?\" (Too much Bala!) \"We need a small word that can stand for Bala.\"",
+   "presentation": "Step 1: The helper of the noun. Wakili is somebody who stands in for another person, as a class captain sometimes does. Wakilin suna (pronoun) stands in for a noun. Draw Figure 1 on the board and read:\nni (I), kai (you, a boy), ke (you, a girl)\nshi (he), ita (she)\nmu (we), ku (you, many), su (they)\n\n\nStep 2: Point and speak. Eight pupils hold the cards. The class points: to itself \"ni\", to a boy \"kai\", to a girl \"ke\", away to a boy \"shi\", away to a girl \"ita\". With the arm in a circle say \"mu\", to a group \"ku\", to a group far away \"su\". Then answer in sentences:\nWane ne kyaftin? Shi ne. (Who is the captain? It is he.)\nWa ya kawo ruwa? Ita ce. (Who brought water? It is she.)\n\n\nStep 3: The word that describes. Hold up two bags. \"Give me the bag! Which one? The big one!\" A word that tells how a noun is, is called sifa (adjective). Write:\nbabban gida (a big house), babbar mota (a big car)\nƙaramin yaro (a small boy), ƙaramar yarinya (a small girl)\nsabon littafi (a new book), sabuwar riga (a new gown)\nfarin zane (a white cloth), farar hula (a white cap)\n\n\nStep 4: They must fit. Read the pairs once more. The first word changes with the noun. With words of the \"ne\" group, such as gida, yaro and littafi, we hear babban, ƙaramin, sabon, farin. With words of the \"ce\" group, such as mota, yarinya and riga, we hear babbar, ƙaramar, sabuwar, farar. Say the noun, and the class puts the right form before it: ... keke (sabon), ... jaka (sabuwar), ... tebur (babban), ... kujera (babbar).\n\n\nStep 5: Better sentences. Pupils rewrite in their books:\nBala ya zo. Bala ya sayi riga. Riga ce mai kyau.\nOne good answer: \"Bala ya zo. Shi ne ya sayi sabuwar riga.\" (Bala came. It is he who bought a new gown.) Pairs write two sentences with a pronoun and an adjective.\n\nBoard summary:\nWakilin suna (pronoun): ni, kai, ke, shi, ita, mu, ku, su\nWane ne kyaftin? Shi ne. (Who is the captain? It is he.)\nSifa (adjective): a word that describes a noun\nbabban gida, babbar mota (big)\nƙaramin yaro, ƙaramar yarinya (small)\nsabon littafi, sabuwar riga (new)\nfarin zane, farar hula (white)\nSuna, wakilin suna, sifa: three word classes",
+   "evaluation": "1. What does a wakilin suna do?\n2. Which pronoun do we use for a girl who is not here?\n3. Which pronoun means \"we\"?\n4. What does a sifa do?\n5. Choose: babban or babbar mota?\n6. Say in Hausa, \"a new book\".\nAnswers:\n1. It stands in the place of a noun.\n2. Ita\n3. Mu\n4. It describes a noun.\n5. babbar mota\n6. sabon littafi",
+   "conclusion": "Toss a ball of paper. Whoever catches it hears an English word such as \"they\" or \"a small boy\" and says the Hausa. Then the ball goes on.",
+   "assignment": "1. Write the eight pronouns with their English meaning.\n2. Fill in with a word for \"big\": ... gida, ... jaka, ... yaro.\n3. Describe two things in your home with a sifa.\nAnswers:\n2. babban gida, babbar jaka, babban yaro",
+   "id": "p4-hausa-2025-1-09",
+   "term": 1,
+   "week": 9,
+   "covers": [
+    "Azuzuwan Kalmomin Hausa"
+   ],
+   "figures": [
+    {
+     "n": 1,
+     "title": "Wakilan suna (pronouns)",
+     "alt": "Eight boxes with pictures: ni, I; kai, you, a boy; ke, you, a girl; shi, he; ita, she; mu, we; ku, you, many; su, they."
+    }
+   ]
+  },
+  {
+   "id": "p4-hausa-2025-1-10",
+   "term": 1,
+   "week": 10,
+   "topic": "Gajeren Wasan Kwaikwayo: Biredi Uku",
+   "subtopic": "A short play: three loaves of bread",
+   "minutes": 80,
+   "covers": [
+    "Mutuntakar Ɗan'adam"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. read a short play in parts with the right voice\n2. describe the people in the play\n3. practise and act the play in a group\n4. say what the play teaches",
+   "materials": "The play on the board or on cardboard, three small loaves or balls of paper, a stick, a bag, a cloth for the old man.",
+   "previous_knowledge": "Pupils have read a short play and know that words in brackets are not read aloud.",
+   "introduction": "Put three pieces of paper bread before four pupils. Ask, \"How can four people eat three loaves so that everybody is happy?\" Let the four show their way. (For example, each of three gives a piece to the fourth.) Say that three children in a play had to answer the same question.",
+   "presentation": "Step 1: Place and people. Write and read:\nWuri (place): A ƙarƙashin bishiya, da rana (Under a tree, at noon)\nMutane (people): HADIZA, AUDU, NGOZI, TSOHO (an old man)\nAsk pupils to guess from the title what may happen.\n\nStep 2: Listen to the play. Read all parts with different voices.\nHADIZA: Ga biredi uku. Kowa ɗaya! (Here are three loaves. One for each!)\nAUDU: Ina jin yunwa sosai! (I am very hungry!)\nTSOHO: (Yana tafiya a hankali) Sannunku, yara. (He walks slowly. Hello, children.)\nDUKA: Sannu, Baba! (All: Hello, Father!)\nTSOHO: Na yi tafiya mai nisa. Ina jin yunwa. (I have walked a long way. I am hungry.)\nAUDU: (A hankali) Biredi uku ne kawai! (In a low voice. There are only three loaves!)\nNGOZI: To, mu raba shi! (Well, let us share it!)\nHADIZA: Baba, zauna a nan. Ga naka. (Father, sit here. Here is yours.)\nAUDU: (Yana murmushi) Ga kaɗan daga nawa! (He smiles. Here is a little of mine!)\nTSOHO: Na gode, 'ya'yana. Kun yi kirki. (Thank you, my children. You have been kind.)\nNGOZI: Baba, me yake cikin jakarka? (Father, what is in your bag?)\nTSOHO: Labarai! Ni mai ba da labari ne. (Stories! I am a storyteller.)\nAUDU: Ina son labari! (I like stories!)\nTSOHO: To, ku saurara. Ga ta nan, ga ta nan ku! (Well, listen. Here comes a tale!)\nDUKA: Ta zo mu ji ta! (Let it come, we want to hear it!)\n\nStep 3: Read in parts. The class reads after you. Then four pupils read, and the class is DUKA. Ask: Biredi nawa ne? (Uku.) Wa ya zo? (Tsoho.) Who does not want to share at first? How do you know? What has the old man in his bag?\nEnd of the first period.\n\nStep 4: Practise in groups. Groups of four or five share the parts; the fifth pupil helps with forgotten words. They stand up, move and speak without holding the paper before the face. Give them these questions: How does a tired old man walk? How does Audu show with his face that he changes his mind? Allow ten to fifteen minutes and go from group to group.\n\nStep 5: The stage. Two or three groups act. The class greets each group with \"Barka da zuwa!\" (Welcome!) After the play the listeners say one thing that was good and one thing that could be better.\n\nStep 6: What it teaches. Write what pupils say: we share, we respect old people, a kind heart gets joy back. Add a word of care: the children in the play are three together in an open place. A child alone does not go away with a stranger and does not eat what a stranger offers.\n\nBoard summary:\nWasan kwaikwayo: Biredi Uku (Three loaves of bread)\nWuri (place): a ƙarƙashin bishiya (under a tree)\nMutane (people): Hadiza, Audu, Ngozi, Tsoho (an old man)\nIna jin yunwa. (I am hungry.)\nMu raba shi! (Let us share it!)\nBaba, zauna a nan. Ga naka. (Father, sit here. Here is yours.)\nKun yi kirki. (You have been kind.)\nNi mai ba da labari ne. (I am a storyteller.)\n1. Yara suna da biredi uku. (The children have three loaves.)\n2. Tsoho ya zo. Yana jin yunwa. (An old man came. He is hungry.)\n3. Yara sun raba biredi da shi. (The children shared the bread with him.)\n4. Tsoho ya ba su labari. (The old man told them a story.)\nDarasi (lesson): Rabawa tana kawo farin ciki. (Sharing brings joy.)",
+   "evaluation": "1. Where does the play take place?\n2. How many loaves have the children?\n3. Who says first, \"Let us share it\"?\n4. What does \"Ina jin yunwa\" mean?\n5. What does the old man give the children?\n6. What does the play teach us?\nAnswers:\n1. Under a tree (a ƙarƙashin bishiya)\n2. Three (uku)\n3. Ngozi\n4. I am hungry.\n5. Stories (labarai)\n6. Example: We share with others and respect old people.",
+   "conclusion": "The class says the last two lines of the play together, loudly. One pupil who likes tales tells a very short one. Collect the paper loaves for the next group.",
+   "assignment": "1. Read the play at home with three other people.\n2. Write what Audu says and thinks in two short sentences.\n3. Put in order: (a) Sun raba biredi. (b) Tsoho ya zo. (c) Ya ba su labari. (d) Hadiza ta kawo biredi.\nAnswers:\n2. Example: Ina jin yunwa. Biredi uku ne kawai!\n3. d, b, a, c",
+   "same": "p4-hausa-1-10",
+   "care": "Read this first: The play shows kindness to an old man, but children must not share food or leave with strangers when they are alone. Say the word of care in Step 6 clearly."
+  },
+  {
+   "id": "p4-hausa-2025-2-01",
+   "term": 2,
+   "week": 1,
+   "topic": "Ƙa'idojin Rubutu: Haɗe ko Rabe",
+   "subtopic": "Rules of writing: joined or apart",
+   "minutes": 40,
+   "covers": [
+    "Ƙa'idojin Rubutun Hausa"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. join the words for my, your, his, her and our to the noun\n2. write the small word before an action word apart\n3. write a gida, a kan and da kyau as two words\n4. find and correct common mistakes",
+   "materials": "Figure 1 on the board, word cards that can be put together or pulled apart, scissors and gum for the teacher.",
+   "previous_knowledge": "Pupils know littafina, jakata, ya tafi and za ta tafi from talk and reading.",
+   "introduction": "Hold up two cards: \"littafi\" and \"na\". Push them together, then pull them apart, and ask, \"Friends that hold hands, or friends that walk side by side?\" Do the same with \"ya\" and \"tafi\". Say that some words hold hands in Hausa and some do not.",
+   "presentation": "Step 1: They hold hands. Write in two colours: the word that says who owns the thing is joined to the thing.\nlittafi, littafina (my book), littafinka (your book), littafinsa (his book)\nriga, rigata (my gown), rigarta (her gown)\ngida, gidanmu (our house), gidansu (their house)\n\nStep 2: They walk side by side. The small word before the action word stands alone:\nya tafi (he went), ta zo (she came), sun ci (they ate), mun gama (we have finished)\nza ta tafi (she will go), za mu zo (we will come)\nRemember that zan and zai are one word. Also ina, kana, yana, tana, muna and suna are one word each, but the action after them stands apart: yana tafiya.\n\nStep 3: Small words stand alone. Read and write:\na gida (at home), a makaranta (at school), a kan tebur (on the table)\nda kyau (well), ba ni da kuɗi (I have no money), don Allah (please)\n\nStep 4: Hold hands or walk. Draw Figure 1 on the board and compare the two sides. Then call pairs of words: gida + mu, ya + zo, a + gida, riga + ta, sun + tafi. Pupils hold hands with a neighbour for \"joined\" and stand side by side for \"apart\".\n\nStep 5: The repair shop. Write the wrong sentences. Pupils write them right.\nWrong: Yatafi makaranta. Right: Ya tafi makaranta.\nWrong: Na bar littafi na agida. Right: Na bar littafina a gida. (I left my book at home.)\nWrong: Zamu ci abinci dakyau. Right: Za mu ci abinci da kyau.\nWrong: Rigar ta fara ce. (Her gown is white.) Right: Rigarta fara ce.\nNeighbours check each other and explain which rule helped them.\n\nBoard summary:\nHaɗe (joined):\nlittafina (my book), littafinka (your book), rigarta (her gown), gidanmu (our house), gidansu (their house)\nzan, zai, ina, yana, tana, muna, suna\nRabe (apart):\nya tafi (he went), ta zo (she came), sun ci (they ate)\nza ta tafi (she will go), za mu zo (we will come)\nyana tafiya (he is walking)\na gida (at home), a kan tebur (on the table)\nda kyau (well), don Allah (please)\nYa tafi makaranta. (He went to school.)\nNa bar littafina a gida. (I left my book at home.)",
+   "evaluation": "1. Joined or apart: gida + mu?\n2. Joined or apart: ta + zo?\n3. Write correctly: Zata tafi.\n4. Write correctly: Jaka ta tana kan tebur. (My bag is on the table.)\n5. Write correctly: Musa ya huta agida. (Musa rested at home.)\n6. Write in Hausa: \"their house\".\nAnswers:\n1. Joined: gidanmu\n2. Apart: ta zo\n3. Za ta tafi.\n4. Jakata tana kan tebur.\n5. Musa ya huta a gida.\n6. gidansu",
+   "conclusion": "Say an expression. Pupils clap once for joined and twice for apart: rigata, ya tafi, a kan, gidansu, za mu, zan.",
+   "assignment": "1. Write \"my, his, our\" with gida and littafi.\n2. Write correctly: (a) Sunzo gidan mu. (b) Tasayi riga. (c) Zaka zo?\n3. Write four sentences about your home. Use gidanmu and a gida.\nAnswers:\n1. gidana, gidansa, gidanmu; littafina, littafinsa, littafinmu\n2. (a) Sun zo gidanmu. (b) Ta sayi riga. (c) Za ka zo?",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Haɗe ko rabe? (joined or apart?)",
+     "alt": "A table with two columns. Joined: littafina, rigarta, gidanmu. Apart: ya tafi, za mu zo, a gida."
+    }
+   ],
+   "same": "p4-hausa-2-08"
+  },
+  {
+   "topic": "Ƙimar Ɗan'adam: Jakar Kuɗi",
+   "subtopic": "The worth of a person: the lost purse",
+   "minutes": 40,
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. read a short story and tell it in their own words\n2. explain riƙon amana (keeping what is entrusted, honesty)\n3. say what gives a person worth and what does not\n4. say what they would do with something they find",
+   "materials": "An old purse with paper inside, Figure 1, five strips with the words of Step 4.",
+   "previous_knowledge": "Pupils know mutunci (dignity) and that every person deserves respect.",
+   "introduction": "Drop a purse \"by accident\" near the door and walk on. Wait who speaks. Thank the pupil who brings it: \"Na gode. Ka kyauta!\" or, to a girl, \"Kin kyauta!\" (You did well.) Ask the class, \"What is a purse worth? And what is it worth when somebody brings it back?\"",
+   "presentation": "Step 1: New words. Write and read: jakar kuɗi (purse), direba (driver), fasinja (passenger), riƙon amana (honesty with what is entrusted to us), ƙima (worth, value). A price stands on a cap. No price stands on a person.\n\n\nStep 2: Read the story. It was written for this class. Read it aloud; then pupils read it in turns.\nMalam Garba direban keke-napep ne. (Malam Garba is the driver of a keke-napep, a tricycle taxi.)\nDa yamma ya ga jakar kuɗi a cikin kekensa. (In the evening he saw a purse in his tricycle.)\nAkwai kuɗi da yawa a ciki. (There was much money in it.)\nAbokinsa ya ce, \"Yau ka zama mai arziki!\" (His friend said, \"Today you have become rich!\")\nGarba ya ce, \"A'a, wannan ba nawa ba ne.\" (Garba said, \"No, this is not mine.\")\nYa ga katin suna a ciki, ya kira mai jakar. (He saw a name card in it and called the owner of the purse.)\nMatar ta zo tana murna. Ta ce, \"Kana da ƙima!\" (The woman came, happy. She said, \"You are a person of worth!\")\n\n\nStep 3: Understand. Pupils answer in Hausa or English: Me Garba ya gani? (What did Garba see?) Me abokinsa ya ce? (What did his friend say?) Yaya ya sami mai jakar? (How did he find the owner?) Draw Figure 1 on the board. Pupils retell the story from the three pictures.\n\n\nStep 4: What gives worth? Lay out the five strips: kuɗi da yawa (much money), gaskiya (truth), sababbin tufafi (new clothes), aiki da ƙwazo (hard work), riƙon amana (honesty). Groups sort them: What makes people trust a person? Read together: \"Ƙimar mutum ba kuɗinsa ba ce.\" (The worth of a person is not his money.) Say clearly that every person has worth, also when he or she has made a mistake. We can always begin again.\n\n\nStep 5: What would you do? Give cases: You find 500 naira in the class. A trader gives you too much change. A friend tells you a small secret about a surprise. Pupils say what is right and begin with \"Zan ...\" (I will ...), for example \"Zan mayar da kuɗin.\" (I will give back the money.) A secret that makes a child afraid or hurts somebody is different: we tell a grown-up whom we trust.\n\nBoard summary:\nƘimar Ɗan'adam (the worth of a person)\njakar kuɗi (purse), riƙon amana (honesty with entrusted things)\nGarba ya ga jakar kuɗi. (Garba saw a purse.)\n\"Wannan ba nawa ba ne.\" (\"This is not mine.\")\nYa mayar da jakar. (He gave the purse back.)\nƘimar mutum ba kuɗinsa ba ce. (The worth of a person is not his money.)\ngaskiya (truth), aiki da ƙwazo (hard work), riƙon amana\nZan mayar da kuɗin. (I will give back the money.)",
+   "evaluation": "1. What is Malam Garba's work?\n2. Me ya gani a cikin kekensa?\n3. How did he find the owner?\n4. What does \"riƙon amana\" mean?\n5. Complete: Ƙimar mutum ba ... ba ce.\n6. You find a pen on the way to school. Say what you will do.\nAnswers:\n1. He drives a keke-napep.\n2. Jakar kuɗi (a purse)\n3. He found a name card in the purse and called her.\n4. Being honest with things that are entrusted to us\n5. kuɗinsa\n6. For example: Zan mayar da shi. (I will give it back.) I give it to the teacher.",
+   "conclusion": "Pass the empty purse from hand to hand. Each pupil who holds it says one word that gives worth: gaskiya, aiki, taimako, amana. Put it back on your table: \"Riƙon amana!\"",
+   "assignment": "1. Tell the story at home and ask what your family thinks of Garba.\n2. Write two sentences about a person whom you trust. Do not write a secret.\n3. Put in order: (a) Matar ta zo. (b) Garba ya ga jaka. (c) Garba ya kira mai jakar.\nAnswers:\n3. b, c, a",
+   "id": "p4-hausa-2025-2-02",
+   "term": 2,
+   "week": 2,
+   "covers": [
+    "Ƙimar Ɗan'adam"
+   ],
+   "figures": [
+    {
+     "n": 1,
+     "title": "Riƙon amana a cikin labari (honesty in the story)",
+     "alt": "Three pictures. 1 A driver sees a purse in his yellow tricycle: Ya ga jakar kuɗi. 2 He holds the purse and telephones: Ya kira mai jakar. 3 He gives it back to a woman: Ya mayar da ita."
+    }
+   ]
+  },
+  {
+   "id": "p4-hausa-2025-2-03",
+   "term": 2,
+   "week": 3,
+   "topic": "Gabatar da Wasiƙa: Sassanta",
+   "subtopic": "Introducing the letter: its parts",
+   "minutes": 40,
+   "covers": [
+    "Rubuta Wasiƙa"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. say what a letter is and why people write letters\n2. name the five parts of a simple letter in Hausa\n3. put the parts in the right place on a page\n4. read a short letter aloud and answer questions",
+   "materials": "Figure 1 on the board, an old envelope, five strips with the parts of a letter.",
+   "previous_knowledge": "Pupils can write sentences with capital letters, full stops and question marks.",
+   "introduction": "Take a folded paper out of an envelope and read silently. Smile. Pupils will ask, \"What does it say?\" Answer, \"It is a letter. A friend is far away, but she speaks to me on paper.\" Ask who has seen somebody write or receive a letter, or a message on a telephone.",
+   "presentation": "Step 1: What a letter is. Write: \"Wasiƙa saƙo ne a rubuce.\" (A letter is a written message.) We write to somebody who is not with us: to give news, to ask, to thank or to invite. A letter to friends and family is friendly.\n\nStep 2: The five parts. Draw Figure 1 on the board. Explain with the numbers:\n1 adireshi (address): where the writer lives or goes to school, at the top right\n2 kwanan wata (date): under the address\n3 gaisuwa (greeting): \"Zuwa ga ƙawata Amina,\" on the left\n4 saƙo (message): what we want to say\n5 rufewa da suna (closing and name): \"Ƙawarki, Binta\" at the end\n\nStep 3: Read the letter. Read it aloud, then a pupil reads the Hausa and another the English.\n\"Zuwa ga ƙawata Amina, (To my friend Amina,)\nIna fata kina lafiya. Ni ma ina lafiya. (I hope you are well. I too am well.)\nIna gayyatar ki gidanmu ranar Asabar. (I invite you to our house on Saturday.)\nZa mu yi wasa, za mu ci waina. (We will play and eat rice cakes.)\nKi gai da Mama. (Greet your mother.)\nƘawarki, Binta\" (Your friend, Binta)\nQuestions: Wa ta rubuta wasiƙar? (Who wrote the letter?) Binta. Zuwa ga wa? (To whom?) Amina. Yaushe Amina za ta zo? (When will Amina come?) Ranar Asabar.\n\nStep 4: Boy or girl. Show what changes when Sani writes to Musa:\nZuwa ga abokina Musa, (To my friend Musa,)\nIna fata kana lafiya. (I hope you are well.)\nAbokinka, Sani (Your friend, Sani)\n\nStep 5: The mixed letter. Draw an empty page on the board. Five pupils hold the strips and put them where they belong. The class says \"Daidai!\" or helps. Then every pupil draws the empty page in the book with five numbered boxes and writes the Hausa name in each box.\n\nBoard summary:\nWasiƙa saƙo ne a rubuce. (A letter is a written message.)\nSassan wasiƙa (parts of a letter):\n1. adireshi (address): top right\n2. kwanan wata (date): under the address\n3. gaisuwa (greeting): Zuwa ga ƙawata Amina,\n4. saƙo (message): Ina gayyatar ki gidanmu.\n5. rufewa da suna (closing and name): Ƙawarki, Binta\nTo a boy: Zuwa ga abokina Musa, Ina fata kana lafiya.\nTo a girl: Zuwa ga ƙawata Amina, Ina fata kina lafiya.\nWe write letters to give news, to ask, to thank or to invite.",
+   "evaluation": "1. What is a \"wasiƙa\"?\n2. Name three parts of a letter in Hausa.\n3. Where does the address stand?\n4. What comes directly under the address?\n5. Why does Binta write to Amina?\n6. Which part shows who wrote the letter?\nAnswers:\n1. A written message to somebody (saƙo a rubuce)\n2. Any three: adireshi, kwanan wata, gaisuwa, saƙo, rufewa da suna\n3. At the top right\n4. The date (kwanan wata)\n5. To invite her to the house on Saturday\n6. The closing and the name (rufewa da suna)",
+   "conclusion": "Call a number from 1 to 5; the class calls the part. Then call a part, and pupils show with a finger on their desk where it stands on the page.",
+   "assignment": "1. Draw the page of a letter with its five parts and name them.\n2. Write the greeting of a letter (a) to a friend, a boy called Emeka (b) to a friend, a girl called Zainab. The writer of (a) is a boy, the writer of (b) is a girl.\n3. Think of a person to whom you would like to write, and note three things that you want to say.\nAnswers:\n2. (a) Zuwa ga abokina Emeka, (b) Zuwa ga ƙawata Zainab,",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Sassa biyar na wasiƙa (five parts of a letter)",
+     "alt": "A page with five numbered parts: 1 the address of the school at the top right, 2 the date under it, 3 the greeting at the left, 4 the message, 5 the closing and the name at the lower right."
+    }
+   ],
+   "same": "p4-hausa-2-04"
+  },
+  {
+   "id": "p4-hausa-2025-2-04",
+   "term": 2,
+   "week": 4,
+   "topic": "Hausawa da Sana'o'insu: Kayan Aiki da Hajoji",
+   "subtopic": "The Hausa people and their crafts: tools and goods",
+   "minutes": 40,
+   "covers": [
+    "Kalmomi na Al'adu"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. name five tools in Hausa\n2. say which tool belongs to which worker and what is made with it\n3. act a short talk between a buyer and a craft worker\n4. say why we handle tools with care",
+   "materials": "Figure 1 on the board; pictures or safe things only: thread, a mat, a cap, a bowl.",
+   "previous_knowledge": "Pupils know six workers, for example maƙeri and maɗinki, and can count money in Hausa.",
+   "introduction": "Draw a hammer on the board. Say, \"I am never tired, I am hard, and I beat red iron. Whose friend am I?\" (The friend of the blacksmith.) Ask what other workers would lose if somebody took away their tools.",
+   "presentation": "Step 1: Tools. Teach kayan aiki (tools). Draw Figure 1 on the board. Show the left side only and name:\nguduma (hammer), allura da zare (needle and thread), ƙugiya (fish hook), gizago (adze, a tool for cutting wood)\nAdd fartanya (hoe), which they know from the farmer. Ask, \"Where have you met the word ƙugiya before?\" (The hook of ɓ, ɗ and ƙ has the same name.)\n\nStep 2: Goods. Teach haja (a thing for sale), hajoji (goods). Go to the right side of the figure and read each row:\nMaƙeri yana ƙera lauje da guduma. (The blacksmith makes a sickle with a hammer.)\nMaɗinki yana ɗinka hula da allura da zare. (The tailor sews a cap with needle and thread.)\nMasunci yana kama kifi da ƙugiya. (The fisherman catches fish with a hook.)\nMasassaƙi yana sassaƙa turmi da gizago. (The wood carver carves a mortar with an adze.)\n\nStep 3: Questions. Pupils ask and answer in pairs:\nDa me maɗinki yake aiki? (With what does a tailor work?) Da allura da zare.\nWa yake aiki da gizago? (Who works with an adze?) Masassaƙi.\n\nStep 4: At the workshop. Read the talk, then pairs act it with other goods and prices.\nMai saya: Sannu da aiki! Nawa ne wannan turmi? (Buyer: Greetings to you at work! How much is this mortar?)\nMasassaƙi: Naira ɗari tara ne. (Carver: It is 900 naira.)\nMai saya: A rage mini, don Allah. (Please reduce it for me.)\nMasassaƙi: To, kawo naira ɗari takwas. (Well, bring 800 naira.)\nMai saya: Na gode. Allah ya ba da sa'a! (Thank you. May God give success!)\nSay that the prices are only for the game. \"Sannu da aiki\" is the greeting for a person at work.\n\nStep 5: Old and new, safe and proud. Say that many crafts are learnt from parents or from a master, and that today some workers use machines, for example keken ɗinki (a sewing machine). Tools are sharp or heavy: \"Ba na wasa da kayan aiki.\" (I do not play with tools.) A child learns with them only beside an adult.\n\nBoard summary:\nkayan aiki (tools), haja, hajoji (goods for sale)\nmaƙeri: guduma (hammer), lauje (sickle)\nmaɗinki: allura da zare (needle and thread), hula (cap)\nmasunci: ƙugiya (hook), kifi (fish)\nmasassaƙi (wood carver): gizago (adze), turmi (mortar)\nDa me maɗinki yake aiki? Da allura da zare. (With what does a tailor work? With needle and thread.)\nSannu da aiki! (Greeting to a person at work)\nA rage mini, don Allah. (Please reduce it for me.)\nBa na wasa da kayan aiki. (I do not play with tools.)",
+   "evaluation": "1. What does \"kayan aiki\" mean?\n2. Da me maƙeri yake aiki?\n3. Wa yake aiki da ƙugiya?\n4. What does a masassaƙi make in the figure?\n5. How do we greet a person at work?\n6. Ask in Hausa for a lower price.\nAnswers:\n1. Tools\n2. Da guduma. (With a hammer.)\n3. Masunci (the fisherman)\n4. A mortar (turmi)\n5. Sannu da aiki!\n6. A rage mini, don Allah.",
+   "conclusion": "Act a tool in use; the class calls the tool and the worker: \"Guduma! Maƙeri!\" Let the last pupil lead the class out like a trader who calls his goods.",
+   "assignment": "1. Write the names of three tools at home and what people do with them.\n2. Match: (a) allura (b) guduma (c) gizago, with: maƙeri, masassaƙi, maɗinki.\n3. Write a talk of four lines between you and a seller of caps.\nAnswers:\n2. (a) maɗinki (b) maƙeri (c) masassaƙi",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Kayan aiki da hajoji (tools and goods)",
+     "alt": "Four rows with worker, tool and product: maƙeri, hammer, sickle; maɗinki, needle and thread, cap; masunci, fish hook, fish; masassaƙi, adze, wooden mortar."
+    }
+   ],
+   "same": "p4-hausa-2-07",
+   "care": "Read this first: Bring no sharp or heavy tools. Pictures, thread, a mat and a cap are enough. Speak of every craft with respect, because it may be the work of a pupil's family."
+  },
+  {
+   "topic": "Azuzuwan Kalmomi: Aikatau da Bayanau",
+   "subtopic": "Word classes: the verb and the adverb",
+   "minutes": 40,
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. find the verb in a sentence\n2. tell how, where or when something is done with an adverb\n3. build a sentence from all five word classes\n4. correct a sentence that has no verb",
+   "materials": "Word cards in five colours, a box, Figure 1.",
+   "previous_knowledge": "Pupils know suna, wakilin suna and sifa and use action words such as gudu and karatu.",
+   "introduction": "Write only \"Audu ... ruwa.\" Ask, \"What does Audu do with the water?\" Pupils offer: drinks it, brings it, pours it. Each new word gives another picture. \"One small word turns the whole picture. It is the engine of the sentence.\"",
+   "presentation": "Step 1: Aikatau, the engine. The word that tells what somebody does is called aikatau (verb). Listen to \"aiki\" (work) in it. Fill the gap:\nAudu ya sha ruwa. (Audu drank water.)\nAudu ya kawo ruwa. (Audu brought water.)\nAudu ya zubar da ruwa. (Audu poured the water away.)\nPupils act the three sentences and underline sha, kawo and zubar.\n\n\nStep 2: Verb hunt. Read the sentences. Pupils stand up when they hear the verb:\nTalatu ta karanta littafi. (Talatu read a book.) karanta\nYara sun buga ƙwallo. (The children kicked a ball.) buga\nKare ya ci nama. (The dog ate meat.) ci\nThe little words ya, ta and sun tell us who did it: he, she, they.\n\n\nStep 3: Bayanau, the painter. The word or group of words that tells how, where or when is called bayanau (adverb). Listen to \"bayani\" (explanation) in it. Read:\nYaya? (How?) Ya gudu da sauri. (He ran fast.) Ta yi magana a hankali. (She spoke softly.)\nIna? (Where?) Ya zauna a waje. (He sat outside.)\nYaushe? (When?) Sun zo jiya. (They came yesterday.)\nPupils change \"da sauri\" into \"a hankali\" and act the difference.\n\n\nStep 4: All five together. Draw Figure 1 on the board. It is a sentence with a box for each word class:\nSabon malami ya zo jiya. (A new teacher came yesterday.)\nsabon: sifa, malami: suna, zo: aikatau, jiya: bayanau\nThen put \"shi\" for the teacher: \"Shi ya zo jiya.\" (It is he who came yesterday.) shi: wakilin suna. Now we know five word classes.\n\n\nStep 5: Sentence kitchen. Groups draw one card of each colour from the box and make a sentence with ya, ta or sun, for example \"Ƙaramar yarinya ta rubuta wasiƙa da sauri.\" (A small girl wrote a letter fast.) Funny sentences are welcome if every word stands in its place. The class checks: Is there an aikatau?\n\nBoard summary:\nAikatau (verb): yana nuna aiki. (It shows an action.)\nsha, kawo, karanta, buga, ci, gudu, zauna, zo\nBayanau (adverb): yaya, ina ko yaushe (how, where or when)\nda sauri (fast), a hankali (softly), a waje (outside), jiya (yesterday)\nSabon malami ya zo jiya. (A new teacher came yesterday.)\nsifa: sabon; suna: malami; aikatau: zo; bayanau: jiya\nAzuzuwa biyar (five classes): suna, wakilin suna, sifa, aikatau, bayanau",
+   "evaluation": "1. What does an aikatau show?\n2. Find the verb: Bala ya sayi hula.\n3. Which three questions does a bayanau answer?\n4. Find the adverb: Kunkuru ya yi tafiya a hankali.\n5. To which class does \"sabon\" belong?\n6. Repair: Talatu ta ... wasiƙa.\nAnswers:\n1. An action, what somebody does\n2. sayi\n3. How, where and when (yaya, ina, yaushe)\n4. a hankali\n5. Sifa (adjective)\n6. For example: Talatu ta rubuta wasiƙa.",
+   "conclusion": "Call a verb and an adverb: \"Ku tashi a hankali!\" (Stand up slowly!) \"Ku zauna da sauri!\" (Sit down fast!) \"Ku yi rubutu a iska!\" (Write in the air!) The class does it and tells you which word was the bayanau.",
+   "assignment": "1. Write three sentences with these verbs: karanta, kawo, gudu.\n2. Put in a bayanau: Mun ci abinci ... . Baba zai zo ... .\n3. Underline the verb: Mama ta dafa shinkafa. Sun rera waƙa.\nAnswers:\n2. For example: Mun ci abinci a gida. Baba zai zo gobe.\n3. dafa, rera",
+   "id": "p4-hausa-2025-2-05",
+   "term": 2,
+   "week": 5,
+   "covers": [
+    "Azuzuwan Kalmomin Hausa"
+   ],
+   "figures": [
+    {
+     "n": 1,
+     "title": "Azuzuwan kalmomi biyar (five word classes)",
+     "alt": "The sentence Sabon malami ya zo jiya in boxes with arrows: sabon, sifa, adjective; malami, suna, noun; zo, aikatau, verb; jiya, bayanau, adverb. Below: Shi ya zo jiya, with shi, wakilin suna, pronoun."
+    }
+   ]
+  },
+  {
+   "topic": "Matakan Rubutu",
+   "subtopic": "The steps of writing: from an idea to a clean page",
+   "minutes": 40,
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. name the six steps of writing in order\n2. collect ideas in a web and put them in order\n3. write three sentences and improve them\n4. use a small list to check their work",
+   "materials": "An untidy page with crossed-out words, a clean page with the same text, Figure 1, exercise books.",
+   "previous_knowledge": "Pupils know capital letters, full stops, commas, hooked letters and which words are written apart.",
+   "introduction": "Hold up the untidy page and the clean page. \"The same writer made both. Which one came first?\" Say, \"No cook puts raw yam on the plate. She peels, cuts, cooks and tastes. A writer cooks, too.\"",
+   "presentation": "Step 1: Six steps. Draw Figure 1 on the board and read it from top to bottom:\n1. Zaɓi batu. (Choose a topic.)\n2. Tara ra'ayoyi. (Collect ideas.)\n3. Jera su. (Put them in order.)\n4. Yi rubutun farko. (Write a first text.)\n5. Duba, ka gyara. (Look at it and correct it.)\n6. Rubuta da kyau. (Write it neatly.)\nPupils show each step with their hands: point, collect, lay in a row, write, look through a glass, write beautifully.\n\n\nStep 2: Steps 1 and 2 together. The topic of the class is \"Ruwan Sama\" (rain). Write it in the middle of the board and draw lines to ideas: gajimare (clouds), ambaliya (flood), wasa (play), gona (farm), laka (mud), laima (umbrella). All ideas are allowed now. Nobody judges them yet.\n\n\nStep 3: Step 3, the order. Ask, \"What do we see first when it rains? What next? What comes after the rain?\" Number the ideas. Some do not fit into a short text. We leave them out, and that is no loss.\n\n\nStep 4: Step 4, the first text. Write it quickly, with mistakes, while pupils watch:\ngajimare ya taru a sama. sai ruwa ya fara sauka yara suna wasa a Laka.\n(Clouds gathered in the sky. Then rain began to fall. The children play in the mud.)\nSay that in the first text the ideas are more important than the spelling.\n\n\nStep 5: Steps 5 and 6. The class repairs the text with three questions: Are the capital letters right? Is there a full stop at each end? Is every word spelled well? Pupils find the mistakes and write the clean text:\nGajimare ya taru a sama. Sai ruwa ya fara sauka. Yara suna wasa a laka.\nThen each pupil adds one sentence of his or her own. Partners exchange books and check with the three questions.\n\nBoard summary:\nMatakan rubutu (steps of writing):\n1. Zaɓi batu. (Choose a topic.)\n2. Tara ra'ayoyi. (Collect ideas.)\n3. Jera su. (Put them in order.)\n4. Yi rubutun farko. (Write a first text.)\n5. Duba, ka gyara. (Look and correct.)\n6. Rubuta da kyau. (Write it neatly.)\nGajimare ya taru a sama. (Clouds gathered in the sky.)\nSai ruwa ya fara sauka. (Then rain began to fall.)\nYara suna wasa a laka. (The children play in the mud.)",
+   "evaluation": "1. What is the first step of writing?\n2. What do we do in the step \"Jera su\"?\n3. May there be mistakes in the first text? Why?\n4. Name two things that we check in step 5.\n5. Correct: ruwa ya sauka\n6. Which step comes last?\nAnswers:\n1. Zaɓi batu: choose a topic.\n2. We put the ideas in order.\n3. Yes, we correct them in step 5; first the ideas are important.\n4. For example capital letters and full stops, spelling\n5. Ruwa ya sauka.\n6. Rubuta da kyau: write it neatly.",
+   "conclusion": "Six pupils stand in front, each with one step in mind. They call the steps in the right order, a little faster each time. Then the class closes the books: \"Mun gama!\" (We have finished!)",
+   "assignment": "1. Choose a topic: Kasuwa (market) or Gonarmu (our farm). Collect six ideas in a web.\n2. Number your ideas in a good order and bring them to the next lesson of writing.\n3. Put in order: gyara, zaɓi batu, rubutun farko.\nAnswers:\n3. zaɓi batu, rubutun farko, gyara",
+   "id": "p4-hausa-2025-2-06",
+   "term": 2,
+   "week": 6,
+   "covers": [
+    "Ƙa'idojin Rubutun Hausa"
+   ],
+   "figures": [
+    {
+     "n": 1,
+     "title": "Matakan rubutu (steps of writing)",
+     "alt": "Six boxes joined by arrows from top to bottom: zaɓi batu, tara ra'ayoyi, jera su, yi rubutun farko, duba ka gyara, rubuta da kyau."
+    }
+   ]
+  },
+  {
+   "topic": "Rubutun Insha'i: Makarantata",
+   "subtopic": "Writing a composition: my school",
+   "minutes": 80,
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. explain the three parts of a composition\n2. plan a composition with key words\n3. write about their school in at least six sentences\n4. improve and copy their text neatly",
+   "materials": "The model text on the board or on a large sheet, Figure 1, exercise books, a sheet for the fair copy.",
+   "previous_knowledge": "Pupils know the six steps of writing and can describe a picture with akwai, a hagu and a dama.",
+   "introduction": "Close your eyes and say, \"I come from the moon. I have never seen a school. What does it look like? What do you do there all day?\" Pupils tell you one thing each. \"Slowly! I shall forget it. Please write it down for me.\"",
+   "presentation": "Step 1: Three parts. A composition is called insha'i. It has a head, a body and feet. Draw Figure 1 on the board:\nGabatarwa (introduction): what I write about\nJiki (body): what I see, who is there, what we do\nKammalawa (ending): what I think or feel\n\n\nStep 2: Read a model. The school in it is invented. Read it aloud and let pupils find the three parts:\nSunan makarantarmu Firamare ta Bakin Kogi. Tana kusa da kasuwa. (The name of our school is Bakin Kogi Primary School. It is near the market.)\nMuna da ajujuwa shida da ofis ɗaya. A tsakiyar filin akwai babbar bishiya. Malamai suna koya mana Hausa, Turanci da lissafi. Da rana muna wasa a ƙarƙashin bishiyar. (We have six classrooms and one office. In the middle of the field there is a big tree. The teachers teach us Hausa, English and mathematics. At midday we play under the tree.)\nIna son makarantata saboda ina koyon sabon abu kowace rana. (I like my school because I learn something new every day.)\nAsk which words help us: tana kusa da (it is near), muna da (we have), akwai (there is), saboda (because).\n\n\nStep 3: My plan. Pupils draw three boxes and write only key words. Help with questions: Mene ne sunan makarantar? Ina take? Me kuke da shi? Me kuke yi? Me kake so? Go round. A plan with six to ten words is enough.\nEnd of the first period.\n\n\nStep 4: Write the first text. Begin the second period with two plans read aloud. Then all write. They follow the plan, one part after the other, and leave a line free between the lines for corrections. A pupil who needs help may begin with these openings:\nSunan makarantarmu ... . Tana kusa da ... .\nMuna da ... . Akwai ... . Muna ... .\nIna son makarantata saboda ... .\n\n\nStep 5: Look and improve. Partners read each other's text. They say one thing that they like and ask one question. Then every writer checks: babban baƙi, aya, waƙafi, ƙugiya (capital letter, full stop, comma, hooks). Write two frequent mistakes on the board without a name and correct them together.\n\n\nStep 6: The clean copy. Pupils write the text neatly on a sheet, with the title in the middle and a free space before each new part. They may add a drawing. Some read theirs to the class. The listeners say, \"Mun ji daɗi!\" (We enjoyed it!)\n\nBoard summary:\nInsha'i (composition): Makarantata (my school)\n1. Gabatarwa (introduction): Sunan makarantarmu ... . Tana kusa da ... . (The name of our school is ... It is near ...)\n2. Jiki (body): Muna da ajujuwa shida. (We have six classrooms.) Akwai babbar bishiya. (There is a big tree.) Muna wasa da rana. (We play at midday.)\n3. Kammalawa (ending): Ina son makarantata saboda ... . (I like my school because ...)\nDuba (check): babban baƙi, aya, waƙafi, ƙugiya",
+   "evaluation": "1. What is an insha'i?\n2. Name the three parts in Hausa.\n3. What stands in the gabatarwa?\n4. Which word gives a reason: akwai or saboda?\n5. Say in Hausa, \"We have six classrooms.\"\n6. Why do we leave a line free in the first text?\nAnswers:\n1. A composition, a text that we write about one topic\n2. Gabatarwa, jiki, kammalawa\n3. What I write about, for example the name and place of the school\n4. Saboda\n5. Muna da ajujuwa shida.\n6. So that we have room for corrections",
+   "conclusion": "Hang the sheets on a string or lay them out. Each pupil reads the text of another one and puts a small star on the back. Thank the class: now the visitor from the moon knows your school.",
+   "assignment": "1. Read your composition to somebody at home and ask what he or she likes.\n2. Write three sentences about the school of the future: \"A gobe makarantata za ta ...\"\n3. Put in order: kammalawa, gabatarwa, jiki.\nAnswers:\n3. gabatarwa, jiki, kammalawa",
+   "id": "p4-hausa-2025-2-07",
+   "term": 2,
+   "week": 7,
+   "covers": [
+    "Rubutun Insha'i"
+   ],
+   "figures": [
+    {
+     "n": 1,
+     "title": "Sassan insha'i uku (three parts of a composition)",
+     "alt": "Three rows. Gabatarwa, introduction: name and place of the school. Jiki, body: what we have and what we do. Kammalawa, ending: I like my school because."
+    }
+   ]
+  },
+  {
+   "topic": "Kayan Kiɗa",
+   "subtopic": "Musical instruments and how we play them",
+   "minutes": 40,
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. name six instruments in Hausa\n2. say how each one is played\n3. tell on what occasion an instrument is heard\n4. play a simple beat together with things from the classroom",
+   "materials": "Tins, sticks, bottles, an empty carton with rubber bands, Figure 1; a real instrument if somebody can bring one.",
+   "previous_knowledge": "Pupils know kiɗa and rawa from the words of celebrations.",
+   "introduction": "Ask pupils to close their eyes. Tap a tin, pluck a rubber band, blow across a bottle. After each sound ask, \"What did I do with my hand or my mouth?\" (Beat, plucked, blew.) \"You have just found three families of instruments.\"",
+   "presentation": "Step 1: Four ways. Teach the words with a movement:\nbugawa (to beat), kaɗawa (to pluck or shake)\ngogawa (to rub, to bow), busawa (to blow)\nKayan kiɗa are musical instruments. Makaɗi is a drummer or player of music, makaɗa are many of them.\n\n\nStep 2: Six instruments. Draw Figure 1 on the board. Read each name and how it is played:\nganga (drum): ana buga ta. (It is beaten.)\nkalangu (hourglass drum): ana buga shi da sanda. (It is beaten with a stick.)\ngaraya (a lute with two strings): ana kaɗa ta. (It is plucked.)\ngoge (one-stringed fiddle): ana goga shi. (It is bowed.)\nsarewa (flute): ana busa ta. (It is blown.)\nalgaita (a wind instrument with a wide end): ana busa ta. (It is blown.)\nPupils play each one in the air when you call it.\n\n\nStep 3: Where do we hear them? Tell pupils: drums call people to a feast, a farm or a wrestling match. The algaita is often heard before a sarki (a traditional ruler). A player of the garaya may sing about hunters or brave people. Today singers also use guitars and computers. Ask pupils for instruments of their own people, for example udu of the Igbo or dundun of the Yoruba. No music is better than the other.\n\n\nStep 4: Question chain. One pupil asks, the next answers and asks again:\nYaya ake kiɗan ganga? (How is the ganga played?) Ana buga ta.\nYaya ake kiɗan sarewa? Ana busa ta.\nCorrect \"ta\" and \"shi\" by saying the whole sentence once more.\n\n\nStep 5: Our band. Three groups get tins, sticks and rubber bands. Group 1 beats slowly: DUM, DUM. Group 2 answers twice as fast. Group 3 plucks between them. One pupil leads: loud, soft, stop. Then say the verse from \"Littafi, Abokina\" over the beat.\n\nBoard summary:\nKayan kiɗa (musical instruments)\nAna bugawa (beaten): ganga, kalangu\nAna kaɗawa (plucked): garaya\nAna gogawa (bowed): goge\nAna busawa (blown): sarewa, algaita\nmakaɗi (player), makaɗa (players)\nYaya ake kiɗan ganga? Ana buga ta. (How is the drum played? It is beaten.)\nYaya ake kiɗan sarewa? Ana busa ta. (How is the flute played? It is blown.)",
+   "evaluation": "1. What does \"kayan kiɗa\" mean?\n2. Name two instruments that are beaten.\n3. Yaya ake kiɗan sarewa?\n4. Which instrument in the figure is bowed?\n5. What do we call one player of music?\n6. Name an occasion on which people play drums.\nAnswers:\n1. Musical instruments\n2. Ganga, kalangu\n3. Ana busa ta. (It is blown.)\n4. Goge\n5. Makaɗi\n6. For example a wedding, a feast, a wrestling match",
+   "conclusion": "The leader lowers the hands, and the band grows softer and softer until only one finger taps on the desk. Then silence. \"Me kuka ji?\" (What did you hear?) \"Shiru!\" (Silence!)",
+   "assignment": "1. Make an instrument from things that nobody needs any more. Bring it to school.\n2. Ask at home: which instrument did people play at the last feast?\n3. Match: (a) goge (b) garaya (c) algaita, with: ana busawa, ana gogawa, ana kaɗawa.\nAnswers:\n3. (a) ana gogawa (b) ana kaɗawa (c) ana busawa",
+   "id": "p4-hausa-2025-2-08",
+   "term": 2,
+   "week": 8,
+   "covers": [
+    "Kayan Kiɗa"
+   ],
+   "figures": [
+    {
+     "n": 1,
+     "title": "Kayan kiɗa shida (six instruments)",
+     "alt": "Six instruments with their names and the way of playing: ganga, a drum, is beaten; kalangu, an hourglass drum, is beaten with a stick; garaya, a lute with two strings, is plucked; goge, a fiddle, is bowed; sarewa, a flute, is blown; algaita, with a wide end, is blown. Not to scale."
+    }
+   ]
+  },
+  {
+   "topic": "Tsaro: Zaman Lafiya a Gida da Makaranta",
+   "subtopic": "Security: living safely at home and at school",
+   "minutes": 40,
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. explain tsaro (security) and lafiya (health, safety)\n2. name five people who help to keep us safe\n3. say what they can do for the safety of home and school\n4. answer questions on a short text",
+   "materials": "Figure 1 on the board, a key, a whistle, a lamp, chalk.",
+   "previous_knowledge": "Pupils know the road rules \"Tsaya, duba hagu, duba dama\" and the names of workers.",
+   "introduction": "Put a key, a whistle and a lamp on the table. \"These three have the same work. Which?\" Let pupils guess. (They keep us safe: the key locks, the whistle calls, the lamp shows the way.) \"Today we ask who else does this work.\"",
+   "presentation": "Step 1: What is tsaro? Write: \"Tsaro shi ne kare mutane da kayansu.\" (Security is to protect people and their things.) When there is tsaro, we sleep well, go to school and to the market, and play. Zaman lafiya means living in peace.\n\n\nStep 2: Who protects us? Draw Figure 1 on the board and read:\niyaye (parents), malamai (teachers)\nmai gadi (watchman), 'yan sanda (the police)\n'yan kwana-kwana (fire fighters)\nSay what each does: \"Mai gadi yana gadin makaranta.\" (The watchman guards the school.) \"'Yan sanda suna kare jama'a.\" (The police protect the people.) Good neighbours who look after each other belong to it, too.\n\n\nStep 3: Read a short text. It was written for this class:\nDa dare Baba yana rufe ƙofa. (At night Father locks the door.)\nMama tana kashe wuta a murhu. (Mother puts out the fire in the hearth.)\nA makaranta Malam Sule yana tsaye a bakin ƙofa. (At school Malam Sule stands at the gate.)\nYana tambayar kowane baƙo sunansa. (He asks every stranger his name.)\nYara ba sa fita sai da izini. (The children go out only with permission.)\nAsk: Me Baba yake yi da dare? (What does Father do at night?) Why does Malam Sule ask for names?\n\n\nStep 4: Our part. Children do not catch thieves and do not fight. But they can do much. Pupils say and act:\nZan rufe ƙofa. (I will close the door.)\nZan nemi izini. (I will ask for permission.)\nBa zan bi baƙo ba. (I will not go with a stranger.)\nZan gaya wa malami. (I will tell the teacher.)\nSay that this holds also when a person is friendly, brings sweets or says that Mother has sent him.\n\n\nStep 5: Safety walk. Groups look at the classroom or the yard with you: Is there a broken bottle, an open well, a loose wire? They touch nothing. Each group reports one thing: \"Mun ga ...\" (We saw ...). Write a list and give it to the headteacher.\n\nBoard summary:\nTsaro shi ne kare mutane da kayansu. (Security is to protect people and their things.)\nzaman lafiya (living in peace)\niyaye (parents), malamai (teachers), mai gadi (watchman)\n'yan sanda (police), 'yan kwana-kwana (fire fighters)\nMai gadi yana gadin makaranta. (The watchman guards the school.)\nZan nemi izini. (I will ask for permission.)\nBa zan bi baƙo ba. (I will not go with a stranger.)\nZan gaya wa malami. (I will tell the teacher.)",
+   "evaluation": "1. Mene ne tsaro?\n2. Who guards the gate of a school? Give the Hausa word.\n3. Me Mama take yi da dare a cikin karatun?\n4. A stranger says, \"Your mother sent me. Come!\" What do you do?\n5. Say in Hausa, \"I will ask for permission.\"\n6. Who puts out a fire?\nAnswers:\n1. Kare mutane da kayansu. (To protect people and their things.)\n2. Mai gadi\n3. Tana kashe wuta a murhu. (She puts out the fire.)\n4. I do not go with him; I go to a teacher or a grown-up whom I trust.\n5. Zan nemi izini.\n6. 'Yan kwana-kwana (fire fighters)",
+   "conclusion": "Each pupil turns an invisible key in the door and says one sentence with \"Zan ...\" for a safe day. Then all say, \"Zaman lafiya!\"",
+   "assignment": "1. Ask at home what your family does each night to be safe. Write two sentences.\n2. Learn by heart the telephone number of a parent or a relative.\n3. Match: (a) mai gadi (b) 'yan kwana-kwana (c) malamai, with: fire, gate, class.\nAnswers:\n3. (a) gate (b) fire (c) class",
+   "id": "p4-hausa-2025-2-09",
+   "term": 2,
+   "week": 9,
+   "covers": [
+    "Tsaro"
+   ],
+   "figures": [
+    {
+     "n": 1,
+     "title": "Masu kula da tsaro (people who keep us safe)",
+     "alt": "Five pictures: iyaye, parents with a child; malamai, a teacher at the board; mai gadi, a watchman at a gate; 'yan sanda, a police officer; 'yan kwana-kwana, a fire fighter who sprays water on a fire."
+    }
+   ],
+   "care": "Read this first: Speak calmly and give no frightening details. Some pupils may have lived through violence or loss. Do not question them, and offer a quiet talk after the lesson."
+  },
+  {
+   "topic": "Mahawara: Karatu da Safe ko da Yamma?",
+   "subtopic": "Debate: is it better to study in the morning or in the evening?",
+   "minutes": 40,
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. explain mahawara (a debate) and its rules\n2. name the people who take part in a debate\n3. give two reasons in order with \"Na farko\" and \"Na biyu\"\n4. close a short speech politely",
+   "materials": "Two tables or two groups of chairs, a watch or a tin to beat, Figure 1, slips of paper for the vote.",
+   "previous_knowledge": "Pupils can give a reason with \"saboda\" and speak before the class.",
+   "introduction": "Ask two pupils to stand back to back. Whisper to each one, \"You are right.\" Let them say it aloud at the same time: \"I am right!\" \"No, I am right!\" Ask, \"Who has won?\" (Nobody.) \"We need more than a loud voice. We need reasons and rules.\"",
+   "presentation": "Step 1: The people. Mahawara is a debate: two sides speak on one question. Draw Figure 1 on the board:\nshugaba (the chair, who leads)\nɓangare na ɗaya (side one), ɓangare na biyu (side two)\nmai kula da lokaci (the time keeper)\nalƙalai (the judges), masu sauraro (the listeners)\nRules: one speaks, all others listen; we attack an idea, never a person; we stop when the tin is beaten.\n\n\nStep 2: The question. Write: \"Karatu da safe ya fi karatu da yamma.\" (Studying in the morning is better than studying in the evening.) Ɓangare na ɗaya says yes: \"Na yarda.\" Ɓangare na biyu says no: \"Ban yarda ba.\" Pupils are given a side. It is good practice to speak also for an idea that is not your own.\n\n\nStep 3: Hujjoji, the reasons. Hujja is a reason or proof, hujjoji are many. Each side collects three. Help with sentences:\nDa safe jiki yana da ƙarfi. (In the morning the body is strong.)\nDa safe akwai shiru. (In the morning it is quiet.)\nDa yamma akwai lokaci. (In the evening there is time.)\nDa yamma yayana yana taimaka mini. (In the evening my elder brother helps me.)\n\n\nStep 4: A speech has bones. Practise the frame, line by line:\nShugaba, alƙalai, ina gaishe ku. (Chair, judges, I greet you.)\nRa'ayina shi ne ... (My opinion is ...)\nNa farko, ... Na biyu, ... (First, ... Second, ...)\nDon haka, karatu da safe ya fi. Na gode. (Therefore studying in the morning is better. Thank you.)\nEach pupil says the frame with his or her own reasons to a partner.\n\n\nStep 5: The debate. Two speakers from each side speak for one minute each, in turns. The time keeper beats the tin. Three judges listen for clear speech, two good reasons and respect, and then say one thing that each side did well. The listeners vote with a slip of paper. At the end the two sides thank each other.\n\nBoard summary:\nMahawara (debate): Karatu da safe ya fi karatu da yamma. (Studying in the morning is better than in the evening.)\nshugaba (chair), alƙalai (judges), ɓangare (side), hujja (reason)\nShugaba, alƙalai, ina gaishe ku. (Chair, judges, I greet you.)\nRa'ayina shi ne ... (My opinion is ...)\nNa farko, ... (First, ...)\nNa biyu, ... (Second, ...)\nDon haka, ... (Therefore, ...)\nNa gode. (Thank you.)",
+   "evaluation": "1. What is a mahawara?\n2. What does the shugaba do?\n3. Give the Hausa word for a reason or proof.\n4. How do you begin your first reason?\n5. Give one reason for studying in the morning.\n6. Why must we not laugh at a speaker?\nAnswers:\n1. A debate: two sides give reasons for and against one question.\n2. He or she leads the debate.\n3. Hujja\n4. Na farko, ...\n5. For example: Da safe akwai shiru.\n6. We speak against an idea, not against a person.",
+   "conclusion": "Everybody finishes one sentence: \"Ni ina son karatu da ..., saboda ...\" (I like to study in the ..., because ...) Then the chair closes the debate: \"Mahawara ta ƙare. Na gode muku!\" (The debate is over. I thank you!)",
+   "assignment": "1. Write a speech of five sentences for your side with the frame.\n2. Ask three people when they work best. Which side wins at home?\n3. Put in: Na farko, Don haka. ... akwai shiru da safe. ... karatu da safe ya fi.\nAnswers:\n3. Na farko, akwai shiru da safe. Don haka, karatu da safe ya fi.",
+   "id": "p4-hausa-2025-2-10",
+   "term": 2,
+   "week": 10,
+   "covers": [
+    "Mahawara"
+   ],
+   "figures": [
+    {
+     "n": 1,
+     "title": "Wurin mahawara (the place of a debate)",
+     "alt": "A plan. Behind sits the chair, shugaba, beside him the time keeper. Left stands side one, right side two; a red arrow goes to and fro between them. In front sit the judges, alƙalai, and the listeners."
+    }
+   ]
+  },
+  {
+   "id": "p4-hausa-2025-3-01",
+   "term": 3,
+   "week": 1,
+   "topic": "Insha'in Baka: Labarin Abin da Ya Faru",
+   "subtopic": "Speaking before the class: telling what happened",
+   "minutes": 40,
+   "covers": [
+    "Rubutun Insha'i"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. plan a true story with five question words\n2. tell the story in the right order\n3. use sai, bayan haka and a ƙarshe to join the sentences\n4. use the voice and the hands to make a story lively",
+   "materials": "Figure 1 on the board, a chalk box, a ball of paper as an \"egg\".",
+   "previous_knowledge": "Pupils can speak and write about a picture and about their school; they know wa, me, ina and yaushe.",
+   "introduction": "Rush in as if out of breath: \"Yara! Kun ji abin da ya faru?\" (Children! Have you heard what happened?) Stop and say nothing more. Pupils will beg for the rest. Say, \"You see how a good beginning works. Today you learn to tell what happened to you.\"",
+   "presentation": "Step 1: Five questions. Draw Figure 1 on the board. A story that answers them is complete:\nYaushe? (When?) A ina? (Where?) Su wa? (Who?) Me ya faru? (What happened?) Yaya ya ƙare? (How did it end?)\n\nStep 2: A model story. Tell it with hands and voice. Then pupils find the answers to the five questions.\n\"Ranar Litinin muna karatu a aji. (On Monday we were reading in class.)\nSai kaza ta shigo! (Then a hen came in!)\nTa hau kan tebur. Yara suka yi dariya. (She climbed on the table. The children laughed.)\nBayan haka Malama ta kama kazar a hankali. (After that the teacher caught the hen gently.)\nA ƙarshe mun ga ƙwai a cikin akwatin alli!\" (At the end we saw an egg in the chalk box!)\nAnswers: ranar Litinin; a aji; yara, Malama da kaza; kaza ta shigo; mun ga ƙwai.\n\nStep 3: Words that carry the story. Write and explain:\nwata rana (one day), sai (then, suddenly), bayan haka (after that), a ƙarshe (at the end)\nTell the story once more without these words. Ask what is missing. (It is dry and one does not feel the order.)\n\nStep 4: My story. Pupils think quietly for two minutes of something that really happened: a funny event, a visit, a lost thing that was found. They fill five boxes with one word each. Help with verbs: na gani (I saw), na ji (I heard), na faɗi (I fell), na samu (I found), mun yi dariya (we laughed). Say that a very sad or private matter need not be told here; pupils may bring it to you alone.\n\nStep 5: Tell it. Partners tell first, in Hausa as far as possible, with English where a word is missing. Then three or four tell before the class. The listeners ask one question each: \"Me ya sa?\" or \"Sai me ya faru?\" (Then what happened?)\n\nBoard summary:\nLabarin abin da ya faru (the story of what happened)\n1. Yaushe? (When?)\n2. A ina? (Where?)\n3. Su wa? (Who?)\n4. Me ya faru? (What happened?)\n5. Yaya ya ƙare? (How did it end?)\nwata rana (one day), sai (then), bayan haka (after that), a ƙarshe (at the end)\nRanar Litinin muna karatu a aji. (On Monday we were reading in class.)\nSai kaza ta shigo! (Then a hen came in!)\nA ƙarshe mun ga ƙwai a cikin akwatin alli! (At the end we saw an egg in the chalk box!)",
+   "evaluation": "1. Which question asks for the place?\n2. What does \"bayan haka\" mean?\n3. In the model story: Wa ya shigo aji?\n4. In the model story: What was in the chalk box at the end?\n5. Put in order: A ƙarshe mun sami jakar. Wata rana na rasa jakata. Sai muka duba a aji.\n6. Tell one sentence of your own story with sai.\nAnswers:\n1. A ina?\n2. After that\n3. Kaza (a hen)\n4. An egg (ƙwai)\n5. Wata rana na rasa jakata. Sai muka duba a aji. A ƙarshe mun sami jakar.\n6. Example: Sai na ga babban kare.",
+   "conclusion": "Make a story chain. You begin: \"Wata rana na je kasuwa. Sai ...\" Each pupil adds one sentence. Stop with \"A ƙarshe ...\" after eight pupils.",
+   "assignment": "1. Tell your story at home and ask for a story in return.\n2. Write your story in five short sentences, one for each question.\n3. Fill in sai, a ƙarshe or wata rana: ____ muna wasa a fili. ____ ruwa ya sauka. ____ mun koma gida.\nAnswers:\n3. Wata rana; Sai; A ƙarshe",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Tambayoyi biyar na labari (five questions of a story)",
+     "alt": "A table. Five questions, when, where, who, what happened, how did it end, with the answers of the story of the hen that came into the class and laid an egg in the chalk box."
+    }
+   ],
+   "from": "p4-hausa-3-06"
+  },
+  {
+   "topic": "Matsalolin Tsaro",
+   "subtopic": "Problems of security: what can make us unsafe",
+   "minutes": 40,
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. name five problems of security in Hausa\n2. tell what causes some of them\n3. sort problems into those made by people and those made by nature or accidents\n4. ask and answer with \"me ya sa\" (why)",
+   "materials": "Six picture cards or the six drawings of Figure 1, two hoops or chalk circles, chalk.",
+   "previous_knowledge": "Pupils know the meaning of tsaro and the people who protect us.",
+   "introduction": "Draw a peaceful village with a few lines: houses, a road, a river, a school. \"Everybody sleeps well here. But one day ...\" Rub out a piece of the road and let the river grow with blue chalk. \"What could disturb the peace of this village?\" Collect ideas without long stories.",
+   "presentation": "Step 1: The word. Matsala is a problem, matsaloli are problems. \"Matsalolin tsaro\" are things that take safety away from us. We learn their names, because a person who knows a danger can keep away from it and can get help.\n\n\nStep 2: Six problems. Draw Figure 1 on the board and read:\nsata (theft), faɗa (fighting)\ngobara (a fire that gets out of control), haɗarin mota (a road accident)\nambaliya (flood), ƙarya da jita-jita (lies and rumours)\nSay each word twice. Pupils point to the drawing. Tell them that some places also know kidnappers and armed gangs. Soldiers, police and many good people work against them. Children leave this work to adults.\n\n\nStep 3: Two circles. Draw two circles on the floor: \"Mutane ne suka jawo\" (people caused it) and \"Yanayi ko tsautsayi ne\" (weather or accident). Pupils lay the cards. Some belong to both: a fire can come from lightning or from a careless hand. Let pupils give reasons with \"saboda\".\n\n\nStep 4: Why? Practise the question:\nMe ya sa gobara ta tashi? (Why did the fire break out?) Saboda an bar wuta a buɗe. (Because a fire was left uncovered.)\nMe ya sa mota ta yi haɗari? (Why did the car have an accident?) Saboda direba ya yi gudu sosai. (Because the driver was too fast.)\nMe ya sa ambaliya ta zo? (Why did the flood come?) Saboda shara ta toshe magudanar ruwa. (Because rubbish blocked the drain.)\n\n\nStep 5: The rumour game. Whisper a short sentence to the first pupil in a row: \"Akuya ta shiga kasuwa.\" (A goat entered the market.) It goes from ear to ear. The last one says it aloud. Laugh about what has become of it. Then ask, \"What happens when people run or fight because of such news?\" We do not pass on what we have not checked. We ask, \"Wa ya gani?\" (Who saw it?)\n\nBoard summary:\nmatsala (problem), matsaloli (problems)\nsata (theft), faɗa (fighting)\ngobara (fire), haɗarin mota (road accident)\nambaliya (flood), jita-jita (rumours)\nMe ya sa gobara ta tashi? Saboda an bar wuta a buɗe. (Why did the fire break out? Because a fire was left uncovered.)\nMe ya sa ambaliya ta zo? Saboda shara ta toshe magudanar ruwa. (Why did the flood come? Because rubbish blocked the drain.)\nWa ya gani? (Who saw it?)",
+   "evaluation": "1. What does \"matsalolin tsaro\" mean?\n2. Give the Hausa word for theft.\n3. Which problem comes when too much water covers houses and farms?\n4. Me ya sa mota ta yi haɗari a misalinmu?\n5. What is the danger of a rumour?\n6. Which question do we ask before we believe news?\nAnswers:\n1. Problems of security, things that make us unsafe\n2. Sata\n3. Ambaliya (flood)\n4. Saboda direba ya yi gudu sosai. (Because the driver was too fast.)\n5. For example people become afraid or fight because of something that is not true.\n6. Wa ya gani? (Who saw it?)",
+   "conclusion": "Draw the road and the river of the village right again. Pupils say one thing that makes the village safe once more. \"Next time we look for the medicines against these problems.\"",
+   "assignment": "1. Write four problems of security in Hausa with their English meaning.\n2. Ask at home how a drain near your house is kept clean.\n3. Match: (a) gobara (b) ambaliya (c) sata, with: water, fire, a thief.\nAnswers:\n3. (a) fire (b) water (c) a thief",
+   "id": "p4-hausa-2025-3-02",
+   "term": 3,
+   "week": 2,
+   "covers": [
+    "Matsalolin Tsaro"
+   ],
+   "figures": [
+    {
+     "n": 1,
+     "title": "Matsalolin tsaro (problems of security)",
+     "alt": "Six pictures: sata, a person beside an open door and a bag; faɗa, two boys who quarrel; gobara, a house on fire; haɗarin mota, a car that has hit a post; ambaliya, a house and a tree in the water; jita-jita, three children who whisper."
+    }
+   ],
+   "care": "Read this first: Speak calmly, use only the examples of the note and show no pictures of violence. Do not ask pupils what they have lived through. Watch for a child who grows silent."
+  },
+  {
+   "id": "p4-hausa-2025-3-03",
+   "term": 3,
+   "week": 3,
+   "topic": "Rubuta Wasiƙa",
+   "subtopic": "Writing a letter: plan, draft and fair copy",
+   "minutes": 80,
+   "covers": [
+    "Rubuta Wasiƙa"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. choose a person and a reason for a letter\n2. plan the message with three short notes\n3. write a letter with all five parts in the right place\n4. correct the draft and write a clean copy",
+   "materials": "Figure 1 on the board, paper for a draft and a clean sheet for each pupil, a used envelope or folded paper.",
+   "previous_knowledge": "Pupils know the five parts of a letter and the spelling of za mu, a gida and gidanmu.",
+   "introduction": "Tell the class: \"Bala got a book from his uncle. He was so happy that he forgot to say thank you. The uncle waited and waited.\" Ask, \"How can Bala make it good? His uncle lives far away.\" (He writes a letter.)",
+   "presentation": "Step 1: A model letter. Draw Figure 1 on the board as a page. Read the letter with the class and say the English.\n\"Zuwa ga Kawu Audu, (To Uncle Audu,)\nIna fata kana lafiya. Mu ma muna lafiya. (I hope you are well. We too are well.)\nNa gode da littafin da ka aiko mini. (Thank you for the book that you sent me.)\nIna karanta shi kowace rana. (I read it every day.)\nYaushe za ka zo gidanmu? (When will you come to our house?)\nKa gai da Goggo. (Greet Aunt.)\nNaka, Bala\" (Yours, Bala)\nAsk pupils to point to the five parts: adireshi, kwanan wata, gaisuwa, saƙo, rufewa da suna.\n\nStep 2: Whom and why. Pupils choose one reason:\ngodiya (thanks): Na gode da ... (Thank you for ...)\ngayyata (invitation): Ina gayyatar ka ... (to a boy or man), Ina gayyatar ki ... (to a girl or woman)\nlabari (news): Ina so in ba ka labari. (I want to tell you some news.)\nThey write the name of the person and three words for the message on the draft paper.\n\nStep 3: The draft. Pupils write the first version. They need not be afraid of mistakes. Help with useful sentences on the board:\nIna fata kana lafiya. Ina fata kina lafiya. (I hope you are well.)\nZa mu yi wasa tare. (We will play together.)\nIna jiran amsarka. Ina jiran amsarki. (I am waiting for your answer.)\nEnd of the first period.\n\nStep 4: Five questions for checking. Write the list. Partners read each other's draft with it:\n1 Is the address at the top right, with the date under it?\n2 Do greeting, message, closing and name follow?\n3 Capital letters, full stops, question marks?\n4 The hooks ɓ, ɗ, ƙ?\n5 Is it friendly?\n\nStep 5: The clean copy. Pupils write the letter neatly on the clean sheet. Remind them to leave a margin and to write ka to a man and ki to a woman. For safety use the address of the school, not the house, when others will see the letter.\n\nStep 6: The envelope. Show how to fold the paper. On the front stands the name of the person who gets it: \"Zuwa ga: Malam Audu Bello\". Some pupils read their letter to the class if they like; a letter is private, so nobody has to. Put the letters into a class letter box or let pupils carry them to the person.\n\nBoard summary:\nRubuta wasiƙa (writing a letter)\n1. Plan: whom, why, three words\n2. Draft\n3. Check: five parts, capital letters, signs, hooks\n4. Clean copy\nUseful sentences:\nZuwa ga Kawu Audu, (To Uncle Audu,)\nIna fata kana lafiya. Ina fata kina lafiya. (I hope you are well.)\nNa gode da littafin da ka aiko mini. (Thank you for the book that you sent me.)\nIna gayyatar ka gidanmu. Ina gayyatar ki gidanmu. (I invite you to our house.)\nIna jiran amsarka. Ina jiran amsarki. (I am waiting for your answer.)\nNaka, Bala. Taka, Zainab. (Yours: a boy or a girl writes to a man. To a woman: Naki, Taki.)\ngodiya (thanks), gayyata (invitation), labari (news)",
+   "evaluation": "1. Why did Bala write to his uncle?\n2. Where does the date stand?\n3. What does \"Na gode da ...\" mean?\n4. Write the greeting line of a letter to your aunt: Goggo Rabi.\n5. Which sentence do we write to a girl: \"Ina jiran amsarka\" or \"Ina jiran amsarki\"?\n6. Name two things that we check in a draft.\nAnswers:\n1. To thank him for the book\n2. Under the address at the top right\n3. Thank you for ...\n4. Zuwa ga Goggo Rabi,\n5. Ina jiran amsarki.\n6. Any two: the five parts, capital letters, full stops and question marks, hooks, friendly words",
+   "conclusion": "Hold up the letter box. Ask, \"Who will be happy when this letter comes?\" Pupils call the names. Close with \"Ina jiran amsarka!\"",
+   "assignment": "1. Finish your clean copy, if it is not ready.\n2. Read your letter to an adult at home and, if possible, give or send it.\n3. Write the answer that the uncle may send to Bala: a greeting and three sentences.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Wasiƙar Bala zuwa ga Kawu Audu (the letter of Bala to Uncle Audu)",
+     "alt": "A letter without numbers. Top right the address of the school in Bida and the date 14 ga Oktoba. Then the greeting to Kawu Audu, a message of thanks for a book, and at the lower right Naka, Bala."
+    }
+   ],
+   "same": "p4-hausa-3-03"
+  },
+  {
+   "topic": "Hanyoyin Magance Matsalolin Tsaro",
+   "subtopic": "Ways to solve problems of security",
+   "minutes": 40,
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. name a remedy for four problems of security\n2. say in order what to do when they notice a danger\n3. practise a short emergency call in Hausa\n4. write one promise for a safe school",
+   "materials": "Figure 1 on the board, a wooden block or a piece of soap as a telephone, a poster sheet.",
+   "previous_knowledge": "Pupils know six problems of security and the people who protect us.",
+   "introduction": "Draw a lock and a key. \"This lock is a problem. Without a key I stand before it and cry. Last time we met six locks. Who remembers them?\" (sata, faɗa, gobara, haɗarin mota, ambaliya, jita-jita) \"Today we look for the keys.\"",
+   "presentation": "Step 1: Problem and key. Teach magance (to solve, to remedy) and hanya, hanyoyi (way, ways). Draw Figure 1 on the board and read each row:\nsata: rufe ƙofa, a sa ido (close the door, keep watch)\nfaɗa: yi magana, a nemi sulhu (talk, seek reconciliation)\ngobara: kashe wuta, a ajiye ruwa ko yashi (put out the fire after cooking, keep water or sand ready)\nambaliya: share magudanar ruwa (clean the drains)\njita-jita: tambaya kafin ka yarda (ask before you believe)\n\n\nStep 2: Match in the yard. Write problems and remedies on separate slips. Each pupil gets one and looks for the partner. The pairs read both slips aloud. The class says, \"Haka ne!\" (That is right!) or \"A'a!\"\n\n\nStep 3: What a child does. Read and act three steps:\n1. Matsa nesa. (Move away.)\n2. Gaya wa babba. (Tell an adult.)\n3. Kira taimako idan babu babba. (Call for help if there is no adult.)\nIn Nigeria the emergency number is 112. We call it only when there is real danger. A false call takes help away from somebody who needs it.\n\n\nStep 4: A call. Pairs practise with a block as a telephone. Read the example first:\nJami'i: Sannu. Me ya faru? (Officer: Hello. What has happened?)\nHauwa: Gobara ta tashi a kasuwa. (A fire has broken out in the market.)\nJami'i: Ina kuke? (Where are you?)\nHauwa: Unguwar Tudu, kusa da makarantar firamare. (Tudu quarter, near the primary school.)\nJami'i: Yaya sunanki? (What is your name?)\nHauwa: Sunana Hauwa. (My name is Hauwa.)\nAsk, \"Which three things does the officer need?\" (What, where, who.) The place in the talk is invented.\n\n\nStep 5: Peace after a quarrel. Two pupils act a quarrel about a pencil. A third one is mai sulhu, the peacemaker. He or she lets each one speak, asks for a way out and ends with \"Ku yi haƙuri da juna.\" (Bear with each other.) Then the class writes a poster, \"Makaranta mai lafiya\" (a safe school), and each pupil adds a promise with \"Zan ...\" or \"Ba zan ... ba.\"\n\nBoard summary:\nmagance (to solve), hanya, hanyoyi (way, ways)\nsata: rufe ƙofa. (Theft: close the door.)\nfaɗa: yi magana, a nemi sulhu. (Fighting: talk, seek peace.)\ngobara: kashe wuta bayan girki. (Fire: put out the fire after cooking.)\nambaliya: share magudanar ruwa. (Flood: clean the drains.)\n1. Matsa nesa. (Move away.)\n2. Gaya wa babba. (Tell an adult.)\n3. Kira taimako: 112. (Call for help.)\nMe ya faru? Ina kuke? Yaya sunanki? (What happened? Where are you? What is your name?)",
+   "evaluation": "1. What does \"magance\" mean?\n2. Give one remedy against ambaliya.\n3. Name the three steps of a child in order.\n4. Which three things must a caller say?\n5. What does a mai sulhu do?\n6. Why must we not call 112 for fun?\nAnswers:\n1. To solve or remedy a problem\n2. Share magudanar ruwa (clean the drains)\n3. Move away, tell an adult, call for help if there is no adult\n4. What happened, where, and his or her name\n5. He or she makes peace between people who quarrel.\n6. Somebody in real danger may then wait for help.",
+   "conclusion": "Call a problem; the class calls the key: \"Faɗa!\" \"Sulhu!\" \"Ambaliya!\" \"Share magudanar ruwa!\" End with a quiet minute in which everybody thinks of his or her promise.",
+   "assignment": "1. Write a promise for a safe home: \"Zan ...\" and \"Ba zan ... ba.\"\n2. Practise the call at home with a relative, but do not use a real telephone.\n3. Fill in: Gobara ta ... a kasuwa. Matsa ... . Gaya wa ... .\nAnswers:\n3. tashi, nesa, babba",
+   "id": "p4-hausa-2025-3-04",
+   "term": 3,
+   "week": 4,
+   "covers": [
+    "Hanyoyin Magance Matsalolin Tsaro"
+   ],
+   "figures": [
+    {
+     "n": 1,
+     "title": "Matsala da maganinta (a problem and its remedy)",
+     "alt": "Five rows with a problem and a remedy: theft, close the door and keep watch; fighting, talk and seek peace; fire, put it out and keep water ready; flood, clean the drains; rumours, ask before you believe."
+    }
+   ],
+   "care": "Read this first: Children report and stay away; they never search, follow or stop anybody. Explain that 112 is for real emergencies only."
+  },
+  {
+   "id": "p4-hausa-2025-3-05",
+   "term": 3,
+   "week": 5,
+   "topic": "Waƙa: Abota da Ƙarshen Layi",
+   "subtopic": "Poem: friendship, and lines that end alike",
+   "minutes": 40,
+   "covers": [
+    "Waƙa"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. say a poem about friendship with feeling\n2. show the lines that end with the same sound\n3. find words that sound alike at the end\n4. write two lines that end alike",
+   "materials": "The poem on the board, Figure 1 on the board.",
+   "previous_knowledge": "Pupils know the poem \"Littafi, Abokina\" and can clap a beat.",
+   "introduction": "Say three words: \"safiya, dariya, tsintsiya.\" Then \"ruwa, kasuwa, inuwa.\" Ask, \"What does your ear notice?\" (The ends sound alike.) Say, \"Poets love such words. Today your ears look for them.\"",
+   "presentation": "Step 1: Hear the poem. Say it slowly, first in Hausa. It was made for this class. The name of the poem is \"Abota\" (friendship).\nAbokina mai kirki ne, (My friend is kind,)\nAbokina mai dariya ne. (My friend is full of laughter.)\nMuna yin karatu tare, (We study together,)\nMuna yin wasa tare. (We play together.)\n\nIdan ya faɗi, zan ɗaga shi, (If he falls, I will lift him,)\nIdan ya gaji, zan jira shi. (If he is tired, I will wait for him.)\nGa hannuna, ga hannunka, (Here is my hand, here is your hand,)\nGidana ma gidanka! (My house is your house too!)\nGirls who speak about a girl friend say: Ƙawata mai kirki ce ... Idan ta faɗi, zan ɗaga ta.\n\nStep 2: Say it well. The class repeats line by line. Then two groups face each other and take turns: two lines, two lines. At the last two lines they hold out their hands.\n\nStep 3: Ends that agree. Draw Figure 1 on the board. Pupils ring the last word of each line and call the partner: ne and ne, tare and tare, shi and shi, hannunka and gidanka. Explain: one line of a poem is called ɗango. When two lines end alike, the poem is easy to remember and nice to sing.\n\nStep 4: A box of words. Collect words that end alike. Pupils say the meaning.\n-iya: safiya (morning), dariya (laughter), tsintsiya (broom), gaskiya (truth)\n-uwa: ruwa (water), kasuwa (market), inuwa (shade)\nAsk, \"Does suna (name) fit with rana (sun)?\" (No. One ends in -una, the other in -ana.)\n\nStep 5: Young poets. Show two examples:\nNa share ɗaki da tsintsiya, (I swept the room with a broom,)\nMuna aiki da dariya. (We work with laughter.)\nBaba ya tafi kasuwa, (Father went to the market,)\nKaka ya zauna a inuwa. (Grandfather sat in the shade.)\nPairs write two lines with words from the box and read them with a clap at the end of each line.\n\nBoard summary:\nWaƙa: Abota (friendship)\nAbokina mai kirki ne, (kind)\nAbokina mai dariya ne.\nMuna yin karatu tare, (together)\nMuna yin wasa tare.\n\nIdan ya faɗi, zan ɗaga shi, (I will lift him)\nIdan ya gaji, zan jira shi. (I will wait for him)\nGa hannuna, ga hannunka,\nGidana ma gidanka!\nɗango: one line of a poem. Two lines that end alike are easy to remember.\nWords that end alike:\nsafiya (morning), dariya (laughter), tsintsiya (broom), gaskiya (truth)\nruwa (water), kasuwa (market), inuwa (shade)",
+   "evaluation": "1. What is the poem about?\n2. What does the child do when the friend falls?\n3. What does \"Muna yin wasa tare\" mean?\n4. Which word in the poem agrees with hannunka?\n5. Which word ends like kasuwa: rana, inuwa or dariya?\n6. What do we call one line of a poem?\nAnswers:\n1. Friendship (abota)\n2. The child lifts him up. (Zan ɗaga shi.)\n3. We play together.\n4. gidanka\n5. inuwa\n6. ɗango",
+   "conclusion": "The class says the poem once more with handshakes. Three pairs read their own two lines, and everybody claps the beat.",
+   "assignment": "1. Learn the first four lines by heart.\n2. Write two lines of your own that end alike. Draw a small picture beside them.\n3. Put into two groups by their ends: ruwa, safiya, inuwa, gaskiya, kasuwa, dariya.\nAnswers:\n3. -uwa: ruwa, inuwa, kasuwa. -iya: safiya, gaskiya, dariya.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Ƙarshen layi mai kama (lines that end alike)",
+     "alt": "The eight lines of the poem Abota. The last word of each line stands in a box, and curved lines join the pairs: ne and ne, tare and tare, shi and shi, hannunka and gidanka."
+    }
+   ],
+   "same": "p4-hausa-3-04"
+  },
+  {
+   "topic": "Kalmomi na Al'adu: Baƙo a Gida",
+   "subtopic": "Words of our culture: a guest in the house",
+   "minutes": 40,
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. name six things and places in a traditional Hausa home\n2. say how a guest is received, in the right order\n3. act the visit of a guest with greetings\n4. compare it with the custom of their own family",
+   "materials": "A mat or a cloth, a bowl, a cup of water, Figure 1.",
+   "previous_knowledge": "Pupils can greet a visitor with \"Sannu da zuwa!\" and know baƙo and baƙi.",
+   "introduction": "Go outside, clap softly and call, \"Salamu alaikum!\" or \"Gafara dai!\" (Excuse me!) Wait. Ask, \"Why do I not simply walk in?\" Let pupils tell what one does at their door at home before going in.",
+   "presentation": "Step 1: Al'ada. An al'ada is a custom, what a people have done for a long time. Al'adu are many customs. Every people in Nigeria has good ones. Today we visit a traditional Hausa compound.\n\n\nStep 2: Words of the house. Draw Figure 1 on the board and read:\nzaure (the entrance room, where guests are often received)\ntsakar gida (the open yard inside)\ntabarma (mat), buta (a small kettle for washing)\nƙwarya (calabash), fura (balls of millet that are eaten with milk)\ngoro (kola nut, given as a sign of welcome or respect)\nPupils tell which of these they know from home or from grandparents, and by which name.\n\n\nStep 3: In the right order. Read the visit. Pupils act each line:\nBaƙo ya yi sallama. (The guest calls a greeting at the door.)\nMai gida ya ce, \"Maraba! Shigo.\" (The head of the house says, \"Welcome! Come in.\")\nAn shimfiɗa masa tabarma. (A mat is spread for him.)\nAn kawo masa ruwa. (Water is brought to him.)\nSun gaisa a hankali. (They exchange greetings without hurry.)\nAn ba shi abinci. (He is given food.)\nChildren greet older people first and speak with a soft voice. That is called kunya or ladabi, modesty and good manners.\n\n\nStep 4: A proverb. \"Baƙo raɓa ne.\" (A guest is dew.) Ask, \"What does dew do when the sun rises?\" (It goes away.) A guest stays only a short time. So we treat him well while he is with us. The proverb comes from the old people; nobody knows who said it first.\n\n\nStep 5: My custom. Pairs tell each other how their family receives a guest: with garden egg, kola, a drink, a song, a chair? Write some words of other languages on the board beside the Hausa ones. Then two groups play \"Baƙo a gida\", one in a Hausa compound, one in a home of their choice. Remind pupils that a child who is alone at home does not open the door to strangers.\n\nBoard summary:\nal'ada (custom), al'adu (customs)\nzaure (entrance room), tsakar gida (yard)\ntabarma (mat), buta (kettle), ƙwarya (calabash)\nfura (millet balls), goro (kola nut)\nBaƙo ya yi sallama. (The guest calls a greeting.)\n\"Maraba! Shigo.\" (Welcome! Come in.)\nAn shimfiɗa masa tabarma. (A mat is spread for him.)\nAn kawo masa ruwa. (Water is brought to him.)\nBaƙo raɓa ne. (A guest is dew: he does not stay for ever.)",
+   "evaluation": "1. What does \"al'ada\" mean?\n2. What is a zaure used for?\n3. Give the Hausa word for a mat.\n4. What does the guest do before he goes in?\n5. What does \"Baƙo raɓa ne\" teach us?\n6. Put in order: an kawo ruwa, baƙo ya yi sallama, an shimfiɗa tabarma.\nAnswers:\n1. Custom\n2. It is the entrance room, where guests are often received.\n3. Tabarma\n4. He calls a greeting at the door (yana yin sallama).\n5. A guest stays only a short time, so we treat him well.\n6. baƙo ya yi sallama, an shimfiɗa tabarma, an kawo ruwa",
+   "conclusion": "You are the guest now. Say goodbye: \"Na gode da karɓar baƙunci. Sai wani lokaci!\" (Thank you for receiving me as a guest. Until another time!) Two pupils go with you to the door, as good hosts do.",
+   "assignment": "1. Ask an old person: how did people receive a guest when you were small?\n2. Write three sentences about a visit to your home.\n3. Draw a tabarma, a buta and a ƙwarya with their names.",
+   "id": "p4-hausa-2025-3-06",
+   "term": 3,
+   "week": 6,
+   "covers": [
+    "Kalmomi na Al'adu"
+   ],
+   "figures": [
+    {
+     "n": 1,
+     "title": "Kalmomin gida da baƙo (words of the house and the guest)",
+     "alt": "Six pictures with Hausa names: zaure, an entrance room; tabarma, a mat; buta, a kettle; ƙwarya, a calabash; fura, balls of millet; goro, two kola nuts."
+    }
+   ]
+  },
+  {
+   "topic": "Kalmomin Bukukuwa: Bikin Kamun Kifi na Argungu",
+   "subtopic": "Words of celebrations: the fishing festival of Argungu",
+   "minutes": 40,
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. read a text about a festival and find facts in it\n2. use the words for the tools of a fisherman\n3. tell what happens first, next and last\n4. write a caption for a picture",
+   "materials": "Figure 1 on the board, a map of Nigeria, a small net or a string bag, a bowl.",
+   "previous_knowledge": "Pupils know bukukuwa, kiɗa, rawa and the worker masunci (fisherman).",
+   "introduction": "Kneel down, look into an imaginary river, wait ... and splash! Hold up your empty hands: \"It was as big as a goat! It swam away!\" Ask, \"Who would jump into a river with hundreds of other people to catch the biggest fish?\" Show the place on the map: Argungu in Kebbi State.",
+   "presentation": "Step 1: Words of the river. Teach:\nkogi (river), kifi (fish), giwar ruwa (a very big fish, the Nile perch)\nmasunci (fisherman), masunta (fishermen)\nkoma (a hand net), gora (a large round gourd that floats)\ngasa (competition), kyauta (prize, gift)\nPupils act each word.\n\n\nStep 2: Read. Read the text aloud, then in turns. It was written for this class.\nArgungu gari ne a Jihar Kebbi. (Argungu is a town in Kebbi State.)\nA can ake yin bikin kamun kifi. (The fishing festival is held there.)\nMasunta da yawa suna taruwa a bakin kogi. (Many fishermen gather at the bank of the river.)\nKowa yana riƙe da koma da gora. (Everybody holds a hand net and a gourd.)\nDa aka ba da alama, sai su shiga ruwa. (When the sign is given, they go into the water.)\nMakaɗa suna kiɗa a cikin kwale-kwale. (Drummers play in boats.)\nWanda ya kama babban kifi shi ne ya ci gasa. (Whoever catches the big fish wins the competition.)\nBaƙi suna zuwa daga ƙasashe da yawa. (Guests come from many countries.)\n\n\nStep 3: Find the facts. Pupils search the text: Ina Argungu take? (Where is Argungu?) Me masunta suke riƙe da shi? (What do the fishermen hold?) Wa yake cin gasa? (Who wins?) Draw Figure 1 on the board. Tell pupils that the festival is held in the dry season, often in February or March, but that in some years it did not take place. The river is left in peace for a long time before, so that the fish can grow.\n\n\nStep 4: First, next, last. Three pupils show the order in a mime: gathering at the bank, the jump into the water, the weighing of the fish. The class says a sentence for each, with \"Da farko\" (at first), \"Sannan\" (then), \"A ƙarshe\" (at the end).\n\n\nStep 5: A feast at our place. Groups talk: Which festival does our town or village have? What do people wear, eat, play? Each group writes one caption (a line under a picture) in Hausa, for example \"Mutane suna rawa a filin biki.\" (People are dancing on the festival ground.) Say that nobody jumps into a river without adults and without being able to swim.\n\nBoard summary:\nBikin kamun kifi na Argungu (the fishing festival of Argungu)\nkogi (river), masunta (fishermen), koma (hand net), gora (gourd)\ngasa (competition), kyauta (prize)\nArgungu gari ne a Jihar Kebbi. (Argungu is a town in Kebbi State.)\nDa farko masunta suna taruwa. (At first the fishermen gather.)\nSannan su shiga ruwa. (Then they go into the water.)\nA ƙarshe ana auna kifi. (At the end the fish is weighed.)\nWanda ya kama babban kifi shi ne ya ci gasa. (Whoever catches the big fish wins.)",
+   "evaluation": "1. In which state is Argungu?\n2. Me masunta suke riƙe da shi?\n3. Who plays music, and where?\n4. Who wins the competition?\n5. What does \"A ƙarshe\" mean?\n6. Why is the river left in peace for a long time?\nAnswers:\n1. Kebbi State\n2. Koma da gora (a hand net and a gourd)\n3. Makaɗa, the drummers, in boats\n4. The one who catches the biggest fish\n5. At the end\n6. So that the fish can grow",
+   "conclusion": "The class is the river: hands make small waves, then large ones, then none. One pupil \"catches\" a paper fish. All call, \"Ya ci gasa!\" or \"Ta ci gasa!\" (He or she has won!)",
+   "assignment": "1. Draw a fisherman with koma and gora and write a caption.\n2. Write three sentences about a festival in your area with Da farko, Sannan, A ƙarshe.\n3. Fill in: Argungu ... ne a Jihar Kebbi. Kowa yana riƙe da ... da gora.\nAnswers:\n3. gari, koma",
+   "id": "p4-hausa-2025-3-07",
+   "term": 3,
+   "week": 7,
+   "covers": [
+    "Kalmomin Bukukuwa"
+   ],
+   "figures": [
+    {
+     "n": 1,
+     "title": "Bikin kamun kifi na Argungu",
+     "alt": "Three pictures. 1 Five fishermen with hand nets and gourds stand at the river, a drummer sits in a boat: Da farko masunta suna taruwa. 2 A fisherman in the water with a net and a floating gourd: Sannan su shiga ruwa. 3 A big fish hangs on a scale: A ƙarshe ana auna kifi."
+    }
+   ]
+  },
+  {
+   "id": "p4-hausa-2025-3-08",
+   "term": 3,
+   "week": 8,
+   "topic": "Gajeren Wasan Kwaikwayo: Tsohuwa a Bakin Hanya",
+   "subtopic": "A short play: an old woman at the roadside",
+   "minutes": 40,
+   "covers": [
+    "Ƙimar Ɗan'adam"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. read a play with the actions that stand in brackets\n2. show feelings with face and voice\n3. say how the children solve their problem\n4. write two new lines for the play",
+   "materials": "A basket or box, ten balls of paper as oranges, a cloth for the old woman, two chalk lines as a road.",
+   "previous_knowledge": "Pupils have acted \"Biredi Uku\" and know mutunci and ƙima, the dignity and the worth of every person.",
+   "introduction": "Say the word \"Kai!\" in four ways: surprised, angry, happy, tired. Pupils guess the feeling. Then they say \"Kai!\" to a partner in the four ways. Tell them, \"One small word can play four parts. Today your faces must work.\"",
+   "presentation": "Step 1: Place, people, words. Write:\nWuri (place): A bakin hanya, da yamma (At the roadside, in the late afternoon)\nMutane (people): TSOHUWA (an old woman), LAMI, SANI, EMEKA\nTeach: kwando (basket), lemo (orange), ɗauka (to carry), tsaya (stop)\n\nStep 2: Read the play. Read with the English, then the class reads.\nTSOHUWA: (Tana ɗauke da kwando) Wayyo, na gaji! (She is carrying a basket. Oh, I am tired!)\nLAMI: Sannu, Kaka! Zan ɗauki kwandon! (Hello, Grandmother! I will take the basket!)\nSANI: A'a, ni zan ɗauka! (No, I will take it!)\nEMEKA: Ni ne na farko! (I was the first!)\n(Suna jan kwandon. Lemo ya faɗi.) (They pull the basket. The oranges fall.)\nTSOHUWA: Kai! Lemona! (Oh! My oranges!)\nYARA: Ki yi haƙuri, Kaka! (Children: Forgive us, Grandmother!)\nLAMI: Mu raba aiki. Sani, tsinci lemo. Emeka, ɗauki kwando. (Let us share the work. Sani, pick up the oranges. Emeka, take the basket.)\nSANI: Ga su duka. Lemo goma! (Here they all are. Ten oranges!)\nEMEKA: Ku tsaya! Mota tana zuwa. (Stop! A car is coming.)\n(Suna duba hagu, dama, sannan hagu.) (They look left, right, then left again.)\nEMEKA: Yanzu babu mota. Mu tafi! (Now there is no car. Let us go!)\nTSOHUWA: Na gode, 'ya'yana. Hannu da yawa maganin ƙazamar miya! (Thank you, my children. Many hands make a hard job go well!)\n\nStep 3: Feelings. Go through the play and ask how each person feels: tired, eager, angry, sorry, careful, happy. Pupils say the line with that feeling. Ask, \"All three wanted to help. Why did it go wrong at first?\" (Nobody listened; each wanted to be the first.) Then ask, \"How do the children show at the end that the old woman has ƙima (worth)?\" (They say sorry, pick up her fruit and lead her over the road.)\n\nStep 4: Acting. Draw the road with chalk. Groups of four practise five minutes and act. The class watches the road scene like traffic police: Did they stop? Did they look left, right and left again?\n\nStep 5: New lines. Pairs write two more lines: the old woman gives each child something or says a wish. Example:\nTSOHUWA: Ku ɗauki lemo ɗaya-ɗaya. (Take one orange each.)\nYARA: Mun gode, Kaka! (We thank you, Grandmother!)\nEnd with a word of safety: small children cross a busy road only with an adult, and we help others where our parents or teacher can see us.\n\nBoard summary:\nTsohuwa a Bakin Hanya (an old woman at the roadside)\nMutane (people): Tsohuwa, Lami, Sani, Emeka\nkwando (basket), lemo (orange), mota (car)\nZan ɗauki kwandon! (I will take the basket!)\nKi yi haƙuri, Kaka! (Forgive us, Grandmother!)\nMu raba aiki. (Let us share the work.)\nKu tsaya! Mota tana zuwa. (Stop! A car is coming.)\nSuna duba hagu, dama, sannan hagu. (They look left, right, then left again.)\nYanzu babu mota. (Now there is no car.)\nDarasi (lesson): We help together and in order. We look before we cross.",
+   "evaluation": "1. What does the old woman carry?\n2. Why do the oranges fall?\n3. What does Lami say to end the quarrel? Give the meaning.\n4. Lemo nawa Sani ya tsinta? (How many oranges did Sani pick up?)\n5. Where do the children look before they cross?\n6. How does the old woman feel at the end?\nAnswers:\n1. A basket of oranges (kwandon lemo)\n2. The children pull the basket.\n3. Mu raba aiki. (Let us share the work.)\n4. Goma (ten)\n5. Left, right, then left again\n6. Happy and thankful",
+   "conclusion": "Everybody stands at the chalk road. Say together, \"Hagu, dama, sannan hagu!\", look, and cross in pairs. Thank the actors.",
+   "assignment": "1. Read the play at home. Let somebody play the old woman.\n2. Copy your two new lines neatly, with the name of the speaker and two dots.\n3. Put in order: (a) Lemo ya faɗi. (b) Sun ketare hanya. (They crossed the road.) (c) Yara suna jan kwandon. (d) Sani ya tsinci lemo.\nAnswers:\n3. c, a, d, b",
+   "from": "p4-hausa-3-08"
+  },
+  {
+   "topic": "Mahawara: Birni ko Ƙauye?",
+   "subtopic": "Debate: life in the city or life in the village?",
+   "minutes": 40,
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. answer the reason of the other side with \"Na ji, amma ...\"\n2. compare two things with \"ya fi\" and \"ta fi\"\n3. prepare a speech in a group and give everybody a part\n4. judge a debate with three simple questions",
+   "materials": "Two signs BIRNI and ƘAUYE, slips of paper, a tin to beat, Figure 1.",
+   "previous_knowledge": "Pupils have held a debate and know shugaba, ɓangare, hujja, Na farko and Don haka.",
+   "introduction": "Hang BIRNI (city) on the left wall and ƘAUYE (village) on the right wall. Read sentences: \"Here I hear birds in the morning.\" \"Here cars wait in a long line.\" \"Here is a big hospital.\" Pupils point to the wall that fits. Sometimes the hands will point both ways. \"Good! That makes a good debate.\"",
+   "presentation": "Step 1: The question. Write: \"Rayuwa a birni ta fi rayuwa a ƙauye daɗi.\" (Life in the city is more pleasant than life in the village.) Ɓangare na ɗaya speaks for the city, ɓangare na biyu for the village. Rayuwa means life. Ask two pupils to say which place they know, without making fun of any place.\n\n\nStep 2: Reasons on both sides. Draw Figure 1 on the board and read:\nbirni: akwai manyan asibitoci (there are big hospitals); akwai ayyuka da yawa (there is much work); akwai wutar lantarki sau da yawa (there is often electricity)\nƙauye: akwai iska mai tsabta (there is clean air); akwai sabon abinci daga gona (there is fresh food from the farm); maƙwabta sun san juna (neighbours know each other)\nGroups add one more reason to each side.\n\n\nStep 3: The answer. In the first debate each side only spoke. Now we also answer. Write the bridge:\nNa ji abin da ka faɗa, amma ... (I have heard what you said, but ...) To a girl: Na ji abin da kika faɗa, amma ...\nExample: \"Akwai asibiti a birni.\" \"Na ji abin da ka faɗa, amma akwai cunkoso a birni.\" (There is a hospital in the city. I have heard what you said, but the city is crowded.) Pairs throw a reason and an answer to each other three times.\n\n\nStep 4: Prepare. Groups of four share the work: one greets and gives the opinion, two give the reasons, one answers the other side and closes with \"Don haka ...\". Everybody writes his or her own sentence. Six minutes.\n\n\nStep 5: Speak and judge. Two groups debate, then two others. The listeners judge with three questions on a slip: Did they give clear reasons? Did they answer the other side? Did they speak with respect? They put a line for each yes. Count the lines and read the result. Close with the thought that city and village need each other: food goes one way, tools and medicines go the other way.\n\nBoard summary:\nMahawara: birni ko ƙauye? (city or village?)\nRayuwa a birni ta fi rayuwa a ƙauye daɗi. (Life in the city is more pleasant than in the village.)\nbirni: asibitoci (hospitals), ayyuka (work), lantarki (electricity)\nƙauye: iska mai tsabta (clean air), sabon abinci (fresh food), maƙwabta (neighbours)\nNa ji abin da ka faɗa, amma ... (I have heard what you said, but ...)\nDon haka ... (Therefore ...)\nBirni da ƙauye suna buƙatar juna. (City and village need each other.)",
+   "evaluation": "1. What does \"ƙauye\" mean?\n2. Give one reason for life in the city.\n3. Give one reason for life in the village.\n4. How do you begin an answer to the other side?\n5. Compare: Iska a ƙauye ... tsabta. (cleaner) Put in ta fi or ya fi.\n6. Why do city and village need each other?\nAnswers:\n1. Village\n2. For example: Akwai manyan asibitoci.\n3. For example: Akwai iska mai tsabta.\n4. Na ji abin da ka faɗa, amma ... (to a girl: kika faɗa)\n5. ta fi\n6. For example food comes from the village, tools and medicines from the city.",
+   "conclusion": "The pupils walk to the wall of the place where they would like to live when they are grown up. Each group calls one last reason. Then all meet in the middle and shake hands or wave.",
+   "assignment": "1. Write a reason and an answer with \"Na ji abin da ka faɗa, amma ...\".\n2. Ask an older person where he or she liked to live better and why.\n3. Write the opposite side: Birni ya fi ƙauye girma. ... ya fi ... shiru.\nAnswers:\n3. Ƙauye ya fi birni shiru.",
+   "id": "p4-hausa-2025-3-09",
+   "term": 3,
+   "week": 9,
+   "covers": [
+    "Mahawara"
+   ],
+   "figures": [
+    {
+     "n": 1,
+     "title": "Birni ko ƙauye?",
+     "alt": "Two pictures. The city with tall houses, a hospital and a car: hospitals, work, electricity. The village with a hut, a tree, a hen and a field: clean air, fresh food, neighbours."
+    }
+   ]
+  },
+  {
+   "id": "p4-hausa-2025-3-10",
+   "term": 3,
+   "week": 10,
+   "topic": "Maimaitawa: Rediyon Ajinmu",
+   "subtopic": "Revision of the year: the radio of our class",
+   "minutes": 40,
+   "covers": [
+    "Kayan Kiɗa",
+    "Azuzuwan Kalmomin Hausa",
+    "Rubutun Insha'i"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. take part in a class radio programme in Hausa\n2. read, tell or ask something from the work of the year without help\n3. answer questions on word classes, letters, music, safety and good conduct\n4. say what they have learnt and what they want to do better",
+   "materials": "A cardboard box with a cut window as a \"radio\", Figure 1 on the board, the notes of the year.",
+   "previous_knowledge": "Pupils have worked for a year on writing, word classes, letters, poems, plays, debates, customs, music and safety.",
+   "introduction": "Hold the cardboard radio before your face, turn an invisible button and speak, \"Tsss ... Sannunku da zuwa Rediyon Aji na huɗu!\" (Welcome to the radio of Class 4!) Ask, \"What do we hear on the radio?\" (News, songs, stories, talks.) Say that today the class is on the air.",
+   "presentation": "Step 1: The programme. Draw Figure 1 on the board. Give one part to each group and explain the task:\nGroup 1, Labarai (news): three true sentences about the school, with the date of today.\nGroup 2, Kalmomi (words): four words for the listeners, who say the class: suna, sifa, aikatau or bayanau.\nGroup 3, Waƙa (poem): one verse of \"Littafi, Abokina\" or \"Abota\".\nGroup 4, Kiɗa (music): three instruments, how they are played and a short beat on tins.\nGroup 5, Mahawara (debate): one reason for the city and one answer for the village.\n\nStep 2: Preparing. Groups work for eight minutes. Everybody gets something to say. Go round, listen, help, and note two mistakes that many pupils make.\n\nStep 3: On the air. Each group stands behind the radio and speaks through the window for about two minutes. The listeners are quiet, because \"the whole town is listening\". After each part the class calls, \"Mun ji daɗi!\" (We enjoyed it!)\n\nStep 4: Quick quiz. The radio asks, the class answers:\nWhich class is \"sabon\"? (Sifa.)\nDa me maƙeri yake aiki? (Da guduma.)\nYaya ake kiɗan sarewa? (Ana busa ta.)\nJoined or apart: za + mu? (Apart: za mu.)\nMe za ka yi idan ka ga gobara? (Matsa nesa, gaya wa babba.)\nƘimar mutum kuɗinsa ce? (A'a!)\n\nStep 5: Repair and look ahead. Write the two mistakes from Step 2, without names, and let the class correct them. Then each pupil writes: \"A wannan shekara na koyi ...\" (This year I learnt ...) and \"A aji na biyar ina so in ...\" (In Class 5 I want to ...). Some read.\n\nBoard summary:\nRediyon Ajinmu (the radio of our class)\nLabarai (news): Yau 6 ga Yuli ne. (Today is 6th July: write the date of the day.)\nKalmomi (words): suna, wakilin suna, sifa, aikatau, bayanau\nWasiƙa (letter): adireshi, kwanan wata, gaisuwa, saƙo, rufewa da suna\nRubutu (writing): Za mu tafi. Na bar littafina a gida.\nSana'o'i (crafts): Maƙeri yana ƙera fartanya da guduma.\nKiɗa (music): Ana buga ganga. Ana busa sarewa.\nTsaro (safety): Matsa nesa. Gaya wa babba.\nƊan'adam (a human being): Kowane mutum yana da mutunci.\nMun ji daɗi! (We enjoyed it!)\nA wannan shekara na koyi ... (This year I learnt ...)",
+   "evaluation": "1. Which word class is each word: malami, zo, jiya?\n2. Write correctly: zamu tafi gidan ku\n3. Name three parts of a letter in Hausa.\n4. Complete: Kowane mutum yana da ____.\n5. Who works with allura da zare?\n6. Which word means visitors: baki or baƙi?\n7. How do you begin your first reason in a debate?\nAnswers:\n1. suna, aikatau, bayanau\n2. Za mu tafi gidanku.\n3. Any three: adireshi, kwanan wata, gaisuwa, saƙo, rufewa da suna\n4. mutunci\n5. Maɗinki (the tailor)\n6. baƙi\n7. Na farko, ...",
+   "conclusion": "Turn the invisible button once more: \"Nan muka kawo ƙarshen shirinmu. Sai mun haɗu!\" (Here we come to the end of our programme. Until we meet!) Clap for every group.",
+   "assignment": "1. In the holidays listen to a Hausa programme or to people who speak Hausa for five minutes, and write three words that you understood.\n2. Write a short letter to your teacher: what you liked in this year.\n3. Choose a word from each of three word classes and make a sentence with them.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Shirin Rediyon Aji (programme of the class radio)",
+     "alt": "A table with five numbered parts of the programme: labarai, news; kalmomi, words and their classes; waƙa, poem; kiɗa, music; mahawara, debate."
+    }
+   ],
+   "from": "p4-hausa-3-10"
+  }
+ ]
+}
