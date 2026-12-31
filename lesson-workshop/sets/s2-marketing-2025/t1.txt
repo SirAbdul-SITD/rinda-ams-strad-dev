@@ -1,0 +1,235 @@
+=ad s1-marketing-2-06 1 1 | Marketing Research
+@P From SS 1 students know the market, the target market and how demand is estimated.
+@S~
+<<<Practise: change "Is our canteen good?" into a better one.>>>Better "Is our canteen good?"
+<<< For example: "How long do students of SS 1 to SS 3 wait at the canteen at the long break, and how many leave without food?">>> For example: "How long do students of SS 1 to SS 3 wait at the canteen at the long break?"
+<<<Weeks 6 to 10 of this term follow these steps with a survey of our own.>>>The next two lessons follow these steps with a survey of our own.
+<<< Two words are heavy: planned (it is more than listening to a neighbour) and decision (facts that change nothing are wasted money). Uses: to know customers and rivals, to test a product, a price or an advertisement.>>> Uses: to know customers and rivals, to test a product, a price or an advertisement.
+<<<They fit exactly, but cost time and money. So the order is always: secondary first, then primary for the gaps.>>>They fit exactly, but cost time and money. So: secondary first, then primary for the gaps.
+There are two kinds of methods. Quantitative research counts: how many, how much? Qualitative research listens for reasons: why, how, what does it feel like? The bookshop needs both.
+<<<Secondary first, then primary.>>>Secondary first, then primary.
+Quantitative: numbers (how many?). Qualitative: words and reasons (why?).
+@E~
+<<<6. Why must a research question be fixed before the facts are collected?
+Answers:>>>6. Why must a research question be fixed before the facts are collected?
+7. Quantitative or qualitative? (a) 34 of 50 mothers buy on Friday. (b) "I feel ashamed when the seller shouts the price."
+Answers:
+<<<6. Otherwise wrong or useless facts are collected, and money and time are lost.>>>6. Otherwise wrong or useless facts are collected, and money and time are lost.
+7. (a) Quantitative. (b) Qualitative.
+=ad s1-marketing-2-07 1 2 | Marketing Research
+@S~
+<<< Look at Figure 1 and name the parts.>>> Figure 1 shows the parts.
+<<< A good questionnaire has mostly closed questions and one or two open ones.>>>
+<<< Let students draw 5 of 20 numbered slips.>>>
+<<< Exchange the sheets, look for the five faults, and choose the best eight questions of the class.>>> Look for the five faults and choose the best eight of the class.
+<<< Easy to count, but without reasons. Open: "What would you like to change?" New ideas, but hard to count.>>> Easy to count. Open: "What would you like to change?" New ideas, but hard to count.
+<<< Asking all is called a census; it is exact, but dear. A spoon is enough to taste a pot of soup, if the soup has been stirred well. "Stirred" means: each has the same chance to be asked.>>> Asking all is called a census. A spoon is enough to taste a pot of soup, if it has been stirred well: each must have the same chance to be asked.
+<<<Test them on two students of another class before the real work. This is a pilot test.>>>Test them on two students of another class; this is a pilot test. Then each group asks ten students. Rules of honest research (ethics): ask only who agrees, write no names, harm nobody, keep answers secret, and report also what we do not like to hear.
+<<<Pilot test: try the questions on a few people first.>>>Pilot test: try the questions on a few people first.
+Ethics: consent, no names, no harm, secret answers, honest report.
+@E~
+<<<6. Why is it unfair to ask only the buyers in the shop about the shop?
+Answers:>>>6. Why is it unfair to ask only the buyers in the shop about the shop?
+7. State three rules of honest research.
+Answers:
+<<<are not heard, so the result is biased.>>>are not heard, so the result is biased.
+7. Any three: consent, no names, no harm, secret answers, honest report.
+=keep s1-marketing-2-09 1 3 | Marketing Research
+=ad s1-marketing-2-04 1 4 | Marketing Segmentation and Targeting
+@P Students know the target market and can count and compare the answers of a survey.
+=ad s1-marketing-2-05 1 5 | Marketing Segmentation and Targeting
+@S~
+<<<; a large shoe factory; a woman with one sewing machine.>>>; a woman with one sewing machine.
+<<<New costs are ₦60,000 a month. She needs>>>What a loaf leaves after its own cost, 1,100 - 850 = ₦250, is called its contribution. New costs are ₦60,000 a month. She needs
+<<<Each student writes one sentence for a small firm. Partners check three things: one group, one advantage, a proof.>>>Each student writes one sentence for a small firm.
+<<<240 loaves cover the new costs: 60,000 ÷ (1,100 - 850) = 240.>>>Contribution: price less the cost of the piece itself: 1,100 - 850 = ₦250. 60,000 ÷ 250 = 240 loaves cover the new costs.
+=ad s2-marketing-1-03 1 6 | Distribution
+@S~
+<<<belong to physical distribution (week 5); today>>>belong to storage and transport, two lessons of this term; today
+=keep s2-marketing-1-04 1 7 | Distribution
+=new 1 8 80 | Warehousing | Warehousing | What a warehouse does, which kind to choose, and how work runs inside
+@O define warehousing and state six functions of a warehouse.
+distinguish private, public, bonded and cooperative warehouses.
+put the work in a store in the right order.
+calculate how many cartons fit into a store.
+compare the cost of an own store and a hired one.
+@M Chalkboard, ten matchboxes or exercise books as cartons, a sheet with the plan of a store.
+@P Students know the channels of distribution, middlemen and the contribution of a product.
+@I Say, "Onions are dug in March, but we cook with onions in October. School books are printed for months and sold in three weeks. Where do the goods wait, and who watches over them?" Let students name places: room, barn, container, shop floor. "A place where goods only lie is a heap. When is it a warehouse?"
+@S Step 1: Meaning and functions. Warehousing is the receiving, safe keeping and giving out of goods between production and sale. Six functions:
+1. Storage: time between harvest and use is bridged.
+2. Protection: against rain, heat, rats, fire and theft.
+3. Steady supply and price: goods come to market little by little.
+4. Breaking bulk: a lorry load becomes small orders.
+5. Preparing for sale: sorting, packing, labelling.
+6. Credit: goods in a public warehouse can be security for a loan.
+
+Step 2: Four kinds.
+Private warehouse: belongs to one firm for its own goods. Full control, but dear when half empty.
+Public warehouse: anybody may store there for a charge.
+Bonded warehouse: stands under the control of the Nigeria Customs Service; imported goods wait there until the duty is paid.
+Cooperative warehouse: belongs to a group of farmers or traders, who share the cost.
+Cases: a cocoa farmer with 30 neighbours; an importer who cannot pay the duty yet; a soap factory; a trader with toys only in December. Answers: cooperative, bonded, private, public.
+
+Step 3: The way through the store. Draw Figure 1. 1. Receive: count and compare with the delivery note. 2. Check: broken, wet, expired? 3. Put away: heavy goods low, each kind in its place, a card at the shelf. 4. Keep: clean, dry, off the floor on pallets, 50 cm away from the wall. 5. Pick: first in, first out. 6. Send: pack, count again, sign. Six students act the steps with matchboxes; one box is missing.
+
+End of the first period.
+
+Step 4: How much fits? A store is 6 m long and 4 m wide; cartons may be stacked 2 m high. A carton is 50 cm × 40 cm × 40 cm. Along the length 600 ÷ 50 = 12, along the width 400 ÷ 40 = 10, in the height 200 ÷ 40 = 5. Together 12 × 10 × 5 = 600 cartons. If one third of the floor stays free for walking, 600 × 2 ÷ 3 = 400 cartons fit. A store filled to the door is a trap in a fire.
+
+Step 5: Own or hired? Rukayat trades in rice in Lafia. An own store costs ₦90,000 a month, full or empty. A public warehouse takes ₦250 a bag a month. When are both equal? 90,000 ÷ 250 = 360 bags. She stores 500 bags in four months of the year and 100 bags in eight months. Public: 4 × 500 × 250 + 8 × 100 × 250 = 500,000 + 200,000 = ₦700,000 a year. Own: 12 × 90,000 = ₦1,080,000. The hired place is cheaper by 1,080,000 - 700,000 = ₦380,000. With 500 bags all the year, 12 × 500 × 250 = ₦1,500,000, the own store wins.
+
+Step 6: Judge a place. Which room for fertilizer, garri and school books: a cool room beside a river; a dry room on the third floor; a large hall beside a petrol station. Dangers: flood, carrying, fire. Chemicals are never stored with food.
+
+Board summary:
+Warehousing: receiving, safe keeping and giving out of goods between production and sale.
+Functions: storage, protection, steady supply and price, breaking bulk, preparing for sale, credit.
+Kinds: private, public, bonded (Customs, until duty is paid), cooperative.
+Work (Figure 1): receive, check, put away, keep, pick (first in, first out), send.
+Room: 12 × 10 × 5 = 600 cartons; with ways to walk 400.
+Own or hired: 90,000 ÷ 250 = 360 bags a month is the turning point.
+Never store chemicals with food; keep the way out free.
+@E 1. Define warehousing.
+2. State four functions of a warehouse.
+3. What is a bonded warehouse?
+4. Put in order: pick, receive, put away, send, check, keep.
+5. A room is 5 m × 3 m; cartons of 50 cm × 50 cm × 50 cm may be stacked 2 m high. How many fit without a way to walk?
+6. An own store costs ₦60,000 a month, a public one ₦150 a bag. From how many bags is the own store cheaper?
+7. Why are goods stored off the floor?
+Answers:
+1. The receiving, safe keeping and giving out of goods between production and sale.
+2. Any four of the six on the board.
+3. A warehouse under the control of the Customs, where imported goods wait until the duty is paid.
+4. Receive, check, put away, keep, pick, send.
+5. 10 × 6 × 4 = 240 cartons.
+6. 60,000 ÷ 150 = 400; it is cheaper from more than 400 bags a month.
+7. To keep them from damp and rats and to let air pass.
+@C Ask again, "When is a heap a warehouse?" Students answer with six verbs: when goods are received, checked, put away, kept, picked and sent.
+@A 1. Visit a store at school, in a shop or at home. Draw its plan and write two improvements.
+2. A store of 8 m × 5 m; bags lie on pallets of 1 m × 1 m, 20 bags on each. One quarter of the floor stays free. How many bags fit?
+3. A trader stores 300 bags for 5 months and 50 bags for 7 months. Public store ₦200 a bag a month; own store ₦40,000 a month. Which is cheaper in the year?
+Answers:
+2. 40 × 3 ÷ 4 = 30 pallets; 30 × 20 = 600 bags.
+3. Public: 5 × 300 × 200 + 7 × 50 × 200 = 300,000 + 70,000 = ₦370,000; own: 12 × 40,000 = ₦480,000. The public store.
+=new 1 9 80 | Transportation | Transportation | Five ways to move goods, the papers that travel along, and the true cost
+@O explain the role of transport in marketing.
+compare five modes of transport by cost, speed, load and safety.
+name four transport documents and their use.
+calculate the true cost of a way, with losses and waiting.
+choose a mode for given goods.
+@M Chalkboard, five cards with the modes, a map of Nigeria if there is one, exercise books.
+@P Students know the channels of distribution and the functions of a warehouse.
+@I Write three loads on the board: a heart medicine for a hospital in Maiduguri; 900 tonnes of cement for Lokoja; 40 baskets of tomatoes for Ibadan. "You have one hour to decide how each travels. What do you ask first?" Collect: how far, how heavy, how soon, what does it cost, does it spoil?
+@S Step 1: Role. Transport moves goods and people from one place to another. In marketing it creates place utility: a thing becomes useful because it is where it is needed. It widens the market of a producer, joins farm, store and shop, evens out prices between regions, and gives work.
+
+Step 2: Five modes. Draw Figure 1.
+Road: from door to door, everywhere, small and large loads. Bad roads, accidents, delays.
+Rail: heavy loads over long distances at low cost for each tonne. Only between stations.
+Water: the cheapest for very heavy goods, by river and sea. Slow; needs a port or enough water.
+Air: the fastest; for light, dear or urgent goods. Very dear.
+Pipeline: for liquids and gas, day and night. Dear to build; only for one kind of goods.
+Many journeys join two or three: ship, rail, lorry. This is multimodal transport; the container makes it easy.
+
+Step 3: Papers. Waybill: travels with a load by road or air; it says who sends, who receives, what and how much. Consignment note: contract between sender and carrier by road or rail. Bill of lading: for goods by ship; receipt, contract and, in many cases, title to the goods. Delivery note: goes with the goods to the buyer, who counts and signs. Match: a carton is missing on arrival, which paper helps? (The signed waybill or delivery note.)
+
+End of the first period.
+
+Step 4: The true cost. 200 crates of eggs go from Jos to Abuja; a crate is worth ₦5,000. Lorry: ₦180,000 and 4% of the eggs break. Van with racks: ₦240,000 and 1% break.
+Lorry: loss 200 × 5,000 × 4 ÷ 100 = ₦40,000; together 180,000 + 40,000 = ₦220,000.
+Van: loss 200 × 5,000 × 1 ÷ 100 = ₦10,000; together 240,000 + 10,000 = ₦250,000. The lorry is still cheaper by ₦30,000.
+Now the same journey with 200 boxes of medicine worth ₦40,000 each and the same losses. Lorry: 200 × 40,000 × 4 ÷ 100 = ₦320,000; together ₦500,000. Van: 80,000 + 240,000 = ₦320,000. The van wins by ₦180,000. The dearer the load, the more safety pays.
+
+Step 5: Empty on the way back. A lorry costs ₦300,000 for the way there and back and carries 10 tonnes. Full only one way: 300,000 ÷ 10 = ₦30,000 a tonne. If it finds 8 tonnes for the way back: 300,000 ÷ 18 = ₦16,667 a tonne. Never load more than the lorry may carry: overloading breaks roads and axles and costs lives.
+
+Step 6: Choose. Six questions: how heavy, how far, how fast, how dear is the load, can it spoil, what is there? Groups decide the three loads of the beginning and add two: crude oil from field to refinery; cocoa from Ondo to a factory in Europe. Expected: air with a cool box; rail or river if they exist, else road; night lorry; pipeline; road and ship.
+
+Board summary:
+Transport: moving goods and people from place to place. It creates place utility, widens markets and evens out prices.
+Modes (Figure 1): road, rail, water, air, pipeline.
+Papers: waybill, consignment note, bill of lading (ship), delivery note (signed by the buyer).
+True cost = freight + losses + cost of waiting.
+Eggs: lorry 180,000 + 40,000 = ₦220,000; van 240,000 + 10,000 = ₦250,000.
+Medicine: lorry ₦500,000; van ₦320,000. A dear load needs a safe way.
+Return load: 300,000 ÷ 18 = ₦16,667 instead of ₦30,000 a tonne.
+@E 1. What is place utility?
+2. Name the five modes with one strong side each.
+3. Which paper goes with goods by ship?
+4. A load is worth ₦800,000. Way A costs ₦50,000 with 5% loss, way B ₦70,000 with 1% loss. Which is cheaper in truth?
+5. Why does a return load make transport cheaper?
+6. Choose the mode: (a) live fish to the next town (b) 5,000 tonnes of iron ore over 300 km (c) diamonds to another continent.
+7. What should a buyer do before signing a delivery note?
+Answers:
+1. A thing becomes useful because it is where it is needed.
+2. E.g. road: door to door; rail: heavy loads far; water: cheapest for heavy goods; air: fastest; pipeline: day and night for liquids.
+3. The bill of lading.
+4. A: 50,000 + 40,000 = ₦90,000; B: 70,000 + 8,000 = ₦78,000. B.
+5. The cost of the journey is divided by more tonnes.
+6. (a) Road. (b) Rail or water. (c) Air.
+7. Count the goods and look for damage, and write down what is missing.
+@C Point once more at the three loads. The class names for each the mode, the paper and the greatest danger on the way.
+@A 1. Ask a driver or trader what he carries, how far, and what he does on the way back. Write six lines.
+2. 80 baskets of peppers worth ₦12,000 each: open lorry ₦60,000 with 10% loss, covered lorry with crates ₦110,000 with 3% loss. Compare the true costs.
+3. Write a delivery note for 25 cartons of soap from a wholesaler in Onitsha to a shop in Awka, with eight facts.
+Answers:
+2. Open: 60,000 + 80 × 12,000 × 10 ÷ 100 = 60,000 + 96,000 = ₦156,000; covered: 110,000 + 28,800 = ₦138,800. The covered lorry.
+=new 1 10 80 | Consumerism | Consumerism | Rights of the buyer, and the trap of buying more and more
+@O explain the two meanings of the word consumerism.
+state seven rights and five duties of a consumer.
+describe the signs and the harm of buying without need.
+calculate the true cost of buying on credit.
+plan spending with a simple rule.
+@M Chalkboard, seven slips with cases, exercise books.
+@P Students know honest dealing, segments and positioning.
+@I Tell two short stories. "Aunt Kemi's new kettle burnt out on the first day. The shop laughed at her. She took the receipt and went to the consumer office." And: "Cousin Dele has four pairs of white shoes, a new phone each year, and three people whom he owes money." Ask, "Both stories are about consumers. In which is the seller too strong, in which the wish?"
+@S Step 1: One word, two meanings. First: consumerism is the movement of buyers, groups and governments that protects the rights of consumers against bad goods and unfair sellers. Second: consumerism is the way of life in which people buy more and more and measure themselves by what they own.
+
+Step 2: Rights. In Nigeria the Federal Competition and Consumer Protection Act of 2018 gives consumers rights, and the Federal Competition and Consumer Protection Commission (FCCPC) watches over them. Seven slips show them:
+1. The contract is written so that nobody understands it: right to plain language.
+2. Shelf ₦900, till ₦1,050: right to see the true price.
+3. An old phone is sold as new: right to be told that goods are used or repaired.
+4. No receipt is given: right to a record of the sale.
+5. "If you want the rice you must also take the oil": right to choose.
+6. The fan stops on the first day: right to safe goods of good quality, and to return them.
+7. "I shall lock the door until you sign": right to fair dealing without force.
+
+Step 3: Duties. Rights need awake buyers: ask and compare; read the label and test before paying; keep the receipt; use goods as told; complain honestly. Complaint: 1. talk to the seller, with the receipt; 2. write to the firm; 3. go to the FCCPC, or to NAFDAC for food and medicine or SON for the quality of goods; 4. as a last way, the court.
+
+End of the first period.
+
+Step 4: More and more. Materialism is the belief that owning things makes a person valuable and happy. Signs of buying without need (over-consumption): buying because others have it, because it is "only today" or because one is sad; unused goods in the cupboard; borrowed money for a feast. Harm: debt, quarrels at home, waste, no money for illness or school. Draw Figure 1. Which advertisements make people feel small without the product?
+
+Step 5: Credit has a price. A television costs ₦240,000 cash. On credit: ₦60,000 at once and 12 instalments of ₦20,000. Total 60,000 + 12 × 20,000 = 60,000 + 240,000 = ₦300,000. The credit costs 300,000 - 240,000 = ₦60,000. The money borrowed is only 240,000 - 60,000 = ₦180,000, so the charge is 60,000 ÷ 180,000 × 100 = 33.3% of it. If Dele saves ₦20,000 a month instead, he has ₦240,000 after 12 months and pays no charge. Credit is wise for a thing that earns more than it costs, such as a tailor's machine. Beware of lenders who want all telephone contacts and shame people who pay late.
+
+Step 6: A brake. Three questions before each purchase: Do I need it? Can I pay for it without debt? Will I still use it in a year? First what must be, then saving, then wishes.
+
+Board summary:
+Consumerism: 1. the movement that protects the rights of consumers 2. a way of life of buying more and more.
+Rights: plain language, true price, told if goods are used, receipt, choice, safe and good goods and their return, fair dealing. Law: FCCPA of 2018; body: FCCPC.
+Duties: ask and compare, read and test, keep the receipt, use rightly, complain honestly.
+Complaint: seller, firm, FCCPC (NAFDAC, SON), court.
+Materialism: belief that owning things makes a person valuable.
+Harm of over-consumption (Figure 1): debt, quarrels, waste, no reserve.
+Credit: 60,000 + 12 × 20,000 = ₦300,000 for a ₦240,000 television; it costs ₦60,000.
+Three questions: need? pay without debt? still used in a year?
+@E 1. Give the two meanings of consumerism.
+2. State four rights of a consumer.
+3. State three duties of a consumer.
+4. Which body protects consumers in Nigeria under the Act of 2018?
+5. A phone costs ₦90,000 cash or ₦30,000 at once and 6 instalments of ₦13,000. What does the credit cost?
+6. Name three signs of buying without need.
+7. When can buying on credit be wise?
+Answers:
+1. The movement that protects the rights of consumers; the way of life of buying more and more.
+2. Any four from the board.
+3. Any three: ask and compare, read and test, keep the receipt, use the goods as told, complain honestly.
+4. The Federal Competition and Consumer Protection Commission (FCCPC).
+5. 30,000 + 6 × 13,000 = ₦108,000; 108,000 - 90,000 = ₦18,000.
+6. Any three: because others have it, "only today", out of sadness, unused goods, borrowed money for show.
+7. When the thing brings in more than the credit costs, e.g. a tool for work.
+@C Return to Aunt Kemi and Cousin Dele. One half of the class writes a sentence of advice for her, the other half for him.
+@A 1. Write a letter of complaint of eight lines about a school bag that tore after a week. Name date, goods, price, fault and what you want.
+2. A freezer costs ₦320,000 cash or ₦80,000 at once and 10 instalments of ₦30,000. Find the cost of the credit in naira and in per cent of the money borrowed.
+3. Keep a list for a week: three things that you wished for, and what woke the wish.
+Answers:
+2. 80,000 + 10 × 30,000 = ₦380,000; 380,000 - 320,000 = ₦60,000; borrowed 240,000; 60,000 ÷ 240,000 × 100 = 25%.
+@W Money at home is private: no student has to speak about income, debt or what the family owns. Speak of buying habits without shaming anybody.

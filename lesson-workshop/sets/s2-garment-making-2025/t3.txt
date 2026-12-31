@@ -1,0 +1,13 @@
+=keep s2-garment-making-3-01 3 1 | Construction of garments
+=keep s2-garment-making-3-02 3 2 | Construction of garments
+=keep s2-garment-making-3-03 3 3 | Construction of garments
+=keep s2-garment-making-3-04 3 4 | Construction of garments
+=keep s2-garment-making-3-05 3 5 | Construction of garments
+=keep s2-garment-making-3-06 3 6 | Construction of garments
+=keep s2-garment-making-3-07 3 7 | Construction of garments
+=keep s2-garment-making-3-08 3 8 | Construction of garments
+=keep s2-garment-making-3-09 3 9 | Adaptation, alteration and grading of block patterns
+=keep s2-garment-making-1-05 3 10 | Costing and pricing
+=ad s2-garment-making-3-10 3 11 | Modelling and exhibition
+@P Students have designed, drafted, graded, sewn, altered and costed garments and held a small table exhibition in SS 1.
+@S~<<<Next year: skirts, trousers, gowns, jumpers and a business of your own.>>>Next year: more skirts, trousers, gowns, jumpers and a business of your own.

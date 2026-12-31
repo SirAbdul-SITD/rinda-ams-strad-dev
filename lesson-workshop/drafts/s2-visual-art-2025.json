@@ -1,0 +1,974 @@
+{
+ "level": "SS 2",
+ "subject": "Visual Art",
+ "names": [
+  "Visual Art",
+  "Visual Arts",
+  "Fine Art",
+  "Fine Arts",
+  "Creative Arts"
+ ],
+ "curriculum": "2025",
+ "notes": [
+  {
+   "id": "s2-visual-art-2025-1-01",
+   "term": 1,
+   "week": 1,
+   "topic": "Perspective",
+   "subtopic": "Two-point perspective: a box, a building and a street corner",
+   "minutes": 80,
+   "covers": [
+    "Perspective"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. explain eye level, horizon and vanishing point.\n2. construct a box with two vanishing points.\n3. draw a simple building with door, windows and roof.\n4. find and correct mistakes in a perspective drawing.",
+   "materials": "Rulers, pencils, large paper, a carton, thread and pins, chart of Figures 1 and 2.",
+   "previous_knowledge": "From SS 1 students can draw a room and a tiled floor with one vanishing point.",
+   "introduction": "Hold the carton with the front towards the class, then turn it until an edge points at them. \"First you saw a front. Now nobody sees a front. One vanishing point is not enough any more.\" Let two students stretch threads along the upper edges of the carton to show where the lines run.",
+   "presentation": "Step 1: Words again. The horizon line lies at the height of the eyes: whoever sits down has a lower one. A vanishing point is a point on the horizon where lines meet that are parallel in reality and lead away from us. If we look at a side straight on, one point is enough. If we look at a corner, we need two, left and right. Upright edges stay upright.\n\nStep 2: The box. Draw Figure 1 step by step; everybody draws along on a sheet lying wide.\n1 Horizon across the sheet, vanishing points VP1 and VP2 near the two ends, far apart.\n2 The front edge as an upright line, below, across or above the horizon.\n3 From its top and foot, thin lines to VP1 and to VP2.\n4 Two upright lines for the ends of the sides, as wide as you want.\n5 If the box lies below the eye, we see the top: from the upper ends draw lines to the other vanishing points; they cross at the back corner.\n6 Strengthen the edges that are seen.\n\nStep 3: Eye level decides. Students draw three boxes from the same points: one below the horizon (we see the top), one across it (neither top nor bottom), one above (we see the underside). Ask: \"Which box could be a shelf over your head?\"\nEnd of the first period.\n\nStep 4: From box to building. Draw Figure 2. Doors and windows: their level edges run to the same vanishing point as the wall on which they are. Middle of a wall in perspective: draw the diagonals; they cross at the true middle. There an upright line gives the tip of the gable roof. Equal windows become narrower with distance. A person who stands on the same level ground has the eyes on the horizon, near or far.\n\nStep 5: Draw it. Students draw a corner shop or their school block, with a road and one tree. Construction lines thin, final lines strong. Vanishing points may lie outside the paper: pin the sheet on a table and stretch the thread.\n\nStep 6: The doctor. Put a drawing with three mistakes on the board: an upright edge that leans, a window whose lines run to no point, vanishing points at different heights. Pairs find and cure them.\n\nBoard summary:\nHorizon line: at the height of the eye\nVanishing point (VP): point on the horizon where parallel lines that lead away seem to meet\nSide straight on: one VP. Corner towards us: two VPs\nBox (Figure 1): horizon, VP1 and VP2, front edge, lines to both VPs, two upright ends, top\nUpright edges stay upright\nBox below the horizon: top seen. Above: underside seen\nWindows and doors use the VP of their wall (Figure 2)\nMiddle of a wall: crossing of the diagonals",
+   "evaluation": "1. When do we need two vanishing points?\n2. Where do both vanishing points always lie when a box stands on level ground?\n3. Which face of a box is seen when it lies below the horizon?\n4. How do you find the middle of a wall in perspective?\n5. What happens to the horizon when the artist climbs on a chair?\n6. A window's upper edge is level on the paper although the wall runs to VP2. What is wrong?\nAnswers:\n1. When a corner, and not a side, of the thing points towards us.\n2. On the horizon line.\n3. The top.\n4. Draw the diagonals of the wall; they cross at its middle.\n5. It rises with the eye, and more ground can be seen.\n6. The upper edge of the window must also run to VP2 (unless it lies exactly on the horizon).",
+   "conclusion": "Hold up the carton in three heights. The class calls \"top\", \"none\" or \"underside\" and points to the horizon with the flat hand.",
+   "assignment": "1. Draw three matchboxes with the same two vanishing points, one below, one across, one above the horizon.\n2. Draw a bed, a table or a bus in two-point perspective.\n3. Stand at a street or compound corner and make a quick sketch; mark your eye level with a dotted line.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "A box with two vanishing points",
+     "alt": "The horizon carries vanishing point 1 at the left end and vanishing point 2 at the right end. The front edge of the box is upright; from its top and foot broken lines run to both points. Lines from the upper back corners give the top."
+    },
+    {
+     "n": 2,
+     "title": "A building at a corner",
+     "alt": "A house with its corner towards us. The edges of the left wall run to vanishing point 1, those of the right wall, its windows, door and roof ridge to vanishing point 2. Diagonals give the middle of the left wall and the tip of the gable. Two persons, near and far, have their eyes on the horizon."
+    }
+   ],
+   "from": "s1-visual-art-1-08"
+  },
+  {
+   "id": "s2-visual-art-2025-1-02",
+   "term": 1,
+   "week": 2,
+   "topic": "Perspective",
+   "subtopic": "Two-point perspective: dividing and repeating in depth",
+   "minutes": 80,
+   "covers": [
+    "Perspective"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. repeat the rules of a box with two vanishing points.\n2. find the middle of a wall that goes away with the help of its diagonals.\n3. draw a row of equal posts that become smaller in the right way.\n4. draw a house with roof, door and windows in the right places.",
+   "materials": "Drawing paper, long ruler, pencils HB and 2H, eraser, a carton, string and chalk for the board.",
+   "previous_knowledge": "Students can draw a box and a simple building with two vanishing points.",
+   "introduction": "Draw a road to one vanishing point and beside it five poles, all with equal gaps. \"These poles stand 20 metres apart. Does the picture look right?\" The far gaps look much too wide. \"By how much must each gap shrink? No guess is needed: two crossing lines tell us.\"",
+   "presentation": "Step 1: Recall in ten minutes. Turn a carton with one edge to the class. Students draw it as a box below the horizon and name the rules: the horizon lies at the height of the eye; level edges run to VP1 on the left and to VP2 on the right; upright edges stay upright; the two points lie far apart.\n\nStep 2: The middle of a wall. Draw a rectangle seen straight on and its two diagonals. They cross in the middle. This stays true when the wall goes away from us. On the paper the middle is then not half way with the ruler: the near half looks wider than the far half. With the diagonals of each half we find the quarters. Students divide the left wall of their box into two and then into four equal parts.\n\nStep 3: Equal posts. Work Figure 1 line by line; students work with you.\n1. Draw the horizon and one vanishing point on the right. Draw post 1.\n2. Join the top, the middle and the foot of post 1 to the vanishing point.\n3. Draw post 2 where you want it. This is the only free choice.\n4. Draw a line from the top of post 1 through the middle of post 2 down to the foot line. There stands post 3.\n5. Go on from post 2 through the middle of post 3, and so on.\nThe same way gives the poles of a road, the pillars of a corridor and the windows of a school block.\nEnd of the first period.\n\nStep 4: A house. Draw Figure 2. It begins as a box. The crossing diagonals of the end wall give its true middle; an upright line through the crossing carries the tip of the roof. The ridge and the edges of door and windows on the long wall run to the right vanishing point. Students draw the house 12 cm wide.\n\nStep 5: The height of the eye tells a story. Low horizon: a small child looks, houses look tall and strong. Horizon at the height of a standing person: we stand in the street. High horizon: we look from an upstairs window and see roofs. Ask: \"Which horizon do you choose for a palace that shall impress people?\" A low one.\n\nStep 6: Practice. Students add a row of four posts to their house, found with the diagonals. Check: one horizon, uprights upright, gaps that shrink step by step.\n\nBoard summary:\nRules: horizon at the height of the eye; level edges go to VP1 or VP2; upright edges stay upright.\nMiddle of a wall that goes away: crossing point of its diagonals. The near half looks wider than the far half.\nEqual posts (Figure 1): lines from top, middle and foot of post 1 to the VP; from the top of a post through the middle of the next one to the foot line: there stands the following post.\nHouse (Figure 2): the tip of the roof stands above the crossing point of the end wall; edges of door and windows run to the VP of their wall.\nLow horizon: things look tall. High horizon: we see roofs and tops.\nOne picture has one horizon.",
+   "evaluation": "1. On which line do the vanishing points lie?\n2. How do you find the middle of a wall that goes away?\n3. Post 1 and post 2 are drawn. How do you find the place of post 3?\n4. A student draws five poles of a road with equal gaps on the paper. What is wrong?\n5. Where does the tip of a gable roof stand in perspective?\n6. A picture shows the tops of all houses. Is the horizon high or low?\nAnswers:\n1. On the horizon.\n2. Draw the two diagonals of the wall; the crossing point is the middle.\n3. Draw a line from the top of post 1 through the middle of post 2 to the foot line; post 3 stands there.\n4. Equal gaps in nature must become smaller on the paper as they go away.\n5. Above the crossing point of the diagonals of the end wall.\n6. High.",
+   "conclusion": "Two students show the way from post to post at the board with a string while the class says each step aloud. Then look again at the five poles of the introduction and correct them.",
+   "assignment": "1. Draw a fence with six equal posts that goes away to the left.\n2. Draw your classroom block or a shop at a corner in two-point perspective, with a door and three equal windows found with diagonals.\n3. Explain in three sentences why the near half of a wall looks wider than the far half.\nAnswers:\n3. Near things look larger than far things. The near half is closer to the eye, so it covers more of the picture, although both halves are equally long.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Equal posts that go away",
+     "alt": "Six upright posts become shorter and stand closer together towards the vanishing point on the horizon. Red lines run from the top of a post through the middle of the next one to the foot of the following post."
+    },
+    {
+     "n": 2,
+     "title": "A house in two-point perspective",
+     "alt": "The end wall of the house has crossing diagonals; the point of the roof stands above their crossing. Ridge, edge of the roof, door and windows of the long wall run to the right vanishing point."
+    }
+   ],
+   "from": "s2-visual-art-1-04"
+  },
+  {
+   "id": "s2-visual-art-2025-1-03",
+   "term": 1,
+   "week": 3,
+   "topic": "Perspective",
+   "subtopic": "Circles in depth and aerial perspective",
+   "minutes": 80,
+   "covers": [
+    "Perspective"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. draw a circle in perspective inside a square.\n2. draw pots and buckets with ellipses that agree with the height of the eye.\n3. state three signs of aerial perspective.\n4. paint or shade a landscape with three layers of depth.",
+   "materials": "A plastic cup, bucket or calabash bowl, drawing paper, pencils, ruler, one dark poster colour or ink with water, brush.",
+   "previous_knowledge": "Students can draw a box and a house with two vanishing points.",
+   "introduction": "Hold a round bowl upright so that the class sees a full circle. Lower it slowly to the height of the students' eyes. They draw in the air what they see: circle, wide oval, thin oval, line. \"The bowl did not change. What did?\"",
+   "presentation": "Step 1: The circle becomes an ellipse. A circle that is seen at a slant looks like an ellipse, a smooth closed curve without corners. The nearer it comes to the height of the eye, the flatter it is. Exactly at eye height it is a line. Draw Figure 1: the opening of the tin near the eye is flat, the base, which is further below the eye, is rounder.\n\nStep 2: Construct it. A circle touches the four sides of a square in their middle. In perspective we do the same, as in Figure 2:\n1. Draw the square in perspective, with its sides running to the vanishing point.\n2. Draw its two diagonals. The crossing point is the middle of the square.\n3. Through this point draw a line across and a line to the vanishing point. They touch the sides at four points.\n4. Draw a smooth curve through the four points.\nThe near half of the circle looks larger than the far half.\n\nStep 3: Draw a pot. Students place a cup or bucket on a table below eye height. Draw a centre line first, then the ellipses across it. Draw the full ellipse of the base lightly, as if the bucket were glass, then remove the hidden half. Mistakes to correct: pointed ends like an eye; a flat straight base; the upper ellipse rounder than the lower one.\nEnd of the first period.\n\nStep 4: Depth through air. Lines are not the only sign of depth. Between us and a far hill there is much air with dust, smoke and damp. During harmattan everyone in Kano or Jos can see the effect. Aerial perspective means depth shown by tone, colour and detail:\nnear: dark and light in strong contrast, warm and full colours, many details\nfar: pale, weak contrast, bluish or greyish, few details\nAlso use size (far things are smaller) and overlapping (a near tree covers a part of a far house).\n\nStep 5: Three layers. Draw a frame of 20 cm × 14 cm. Mix one dark colour with water in three strengths: weak, middle, strong. First paint the far hills with the weak wash. Let it dry. Then paint the middle layer, trees and roofs, with the middle wash. Last paint the foreground, a tree with branches, a fence, a person, with the strong colour. Without paint, students shade three layers with the pencil. View the pictures from the back of the room: the deeper they look, the better the three tones are separated.\n\nBoard summary:\nA circle seen at a slant looks like an ellipse.\nAt eye height: a line. Further below or above the eye: rounder.\nConstruction: square in perspective, diagonals, two middle lines, smooth curve through four points.\nEllipses have no corners. The base of a bucket is rounder than its opening when both lie below the eye.\nAerial perspective: depth shown by tone, colour and detail.\nNear: strong contrast, warm full colours, many details.\nFar: pale, bluish or greyish, few details.\nOther signs of depth: size, overlapping, height in the picture.\nWork order for a wash landscape: far and pale first, near and dark last.\nDrawings: tin and eye height (Figure 1), circle in a square (Figure 2).",
+   "evaluation": "1. What does a circle look like when it is seen at a slant?\n2. A tray lies exactly at eye height. What do you see?\n3. A bucket stands on the floor in front of you. Which ellipse is rounder, the opening or the base?\n4. At how many points does a circle touch the square round it?\n5. Give three differences between near and far things in aerial perspective.\n6. Why do we paint the far hills first in a wash landscape?\nAnswers:\n1. Like an ellipse.\n2. Only a line, its edge.\n3. The base, because it is further below the eye.\n4. Four, the middle of each side.\n5. Far things are paler, have weaker contrast, are more bluish or greyish and show fewer details (any three).\n6. They are pale and lie behind; the darker near things can be painted over their edge.",
+   "conclusion": "Hold the bowl once more at five heights and let students name the ellipse: line, flat, wide, circle. Ask what harmattan teaches a painter.",
+   "assignment": "1. Draw three cups: one above the eye, one near eye height, one far below it.\n2. Look out in the early morning or at evening. List five things from near to far and describe the tone of each.\n3. Find the mistake: a student has drawn a well with a pointed oval opening and a dark blue mountain with every leaf visible behind it. Correct both in a small sketch.\nAnswers:\n3. The opening needs a smooth ellipse without points. The far mountain must be pale with few details.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Circles below the height of the eye",
+     "alt": "A tin: the opening near the height of the eye is a flat ellipse, the base further down is rounder. Beside it one ring at four heights: a line at eye height, then rounder and rounder."
+    },
+    {
+     "n": 2,
+     "title": "A circle inside a square, flat and in perspective",
+     "alt": "Left a square with diagonals, two middle lines and a circle that touches the four sides. Right the same square in perspective; the circle has become an ellipse that touches the sides at the same four points."
+    }
+   ],
+   "same": "s2-visual-art-1-05"
+  },
+  {
+   "id": "s2-visual-art-2025-1-04",
+   "term": 1,
+   "week": 4,
+   "topic": "Nature Drawing",
+   "subtopic": "Line and tone in drawings of plants and animals",
+   "minutes": 80,
+   "covers": [
+    "Nature Study"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. name four ways of making tone with pencil or pen.\n2. make a tone scale of five steps.\n3. draw a plant from observation from the large form to the detail.\n4. build an animal from simple forms.",
+   "materials": "One leafy twig, flower or okra pod with stalk for each group, a jar with water, pencils HB and 2B, ball pen, drawing paper.",
+   "previous_knowledge": "Students know nature study from SS 1 and can construct depth.",
+   "introduction": "Give each group a leaf and one minute to look. Collect the leaves, mix five of them on a table and ask each group to find its own leaf again. They manage, because of a hole, a bent tip, a thin vein. \"You have just observed. An artist does it all day.\"",
+   "presentation": "Step 1: Four ways of making tone. Draw Figure 1.\nHatching: parallel lines; closer lines look darker.\nCross-hatching: two or more layers of lines that cross.\nStippling: dots; more dots look darker.\nSmudging or blending: soft pencil rubbed with a paper roll or finger.\nHatching that bends with the form, called contour hatching, makes a round stem look round. Students draw five boxes of 2 cm and make a tone scale from white to very dark, first with hatching, then with dots.\n\nStep 2: Observe the plant. Put the twig in water. Ask: How does the stem bend? Do leaves stand opposite each other or one after the other? Which leaves come towards us and look short? A leaf that points to the viewer is foreshortened: it looks short and wide, and one half may hide the other.\n\nStep 3: Draw from large to small.\n1. Lightly draw the direction of the stem and the outer shape of the whole twig, so that it fits the paper.\n2. Mark each leaf with its middle vein as one curved line. This vein gives the direction.\n3. Add the outline of the leaves. Look at the empty shapes between them too; these negative shapes help to correct the drawing.\n4. Add side veins with thin lines that become thinner towards the edge.\n5. Add tone under leaves, in folds and on the side away from the light. Vary the line: heavy in shadow, thin in light.\nDo not tear flowers from other people's gardens. One twig serves a whole group.\nEnd of the first period.\n\nStep 4: Build an animal. Draw Figure 2. A goat begins with two ovals, one for chest and shoulder and one for the hips, joined by the back and belly. Add a small wedge for the head and a tube for the neck. Legs: show that the joint in the middle of the hind leg which bends backwards is the heel, not the knee. The animal walks on its toes. Last come ears, horns, tail, hoofs and hair in the direction in which it grows. Students build the goat 12 cm long, or a hen from one large and one small oval.\n\nStep 5: Finish and compare. Students write their name and date and one note, for example, \"Okra, drawn from life, hatching\". Pairs answer: Which tone technique was used? Which part shows best that the student really looked?\n\nBoard summary:\nTone techniques:\nhatching: parallel lines\ncross-hatching: crossing layers of lines\nstippling: dots\nblending: rubbing soft pencil\nContour hatching bends with the form.\nDrawing a plant: direction and whole shape, middle veins, outlines, side veins, tone.\nNegative shapes: the empty shapes between the things; they help to correct.\nForeshortened leaf: points towards us, looks short.\nDrawing an animal: ovals for chest and hips, back and belly, neck, head, legs, then details.\nThe backward bend in the hind leg of a goat is its heel.\nDrawings: four tone techniques (Figure 1), goat from ovals (Figure 2).",
+   "evaluation": "1. Name four ways of making tone.\n2. How do you make hatching look darker without pressing harder?\n3. What are negative shapes?\n4. Why does a leaf that points towards you look short?\n5. With which forms do you begin the drawing of a goat?\n6. Which joint of the goat's hind leg bends backwards?\nAnswers:\n1. Hatching, cross-hatching, stippling, blending or smudging.\n2. Draw the lines closer together or add a second layer across them.\n3. The empty shapes between and around the things.\n4. It is foreshortened: we see it from its tip, so its length is hidden.\n5. With two ovals, one for the chest and shoulder and one for the hips.\n6. The heel.",
+   "conclusion": "Hang up the plant drawings. Put the twigs beside them and let two students match three drawings with the right twigs. Good observation makes the match easy.",
+   "assignment": "1. Draw an insect, a shell, a cassava leaf or a maize cob from life, at least 12 cm large. Use one tone technique only.\n2. Watch a goat, hen, cat or dog for ten minutes from a safe distance. Make four small drawings of different positions.\n3. Make a tone scale of seven steps with cross-hatching.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Four ways of making tone",
+     "alt": "Four boxes that become darker to the right and four balls with light from the upper left: hatching, cross-hatching, stippling and blending."
+    },
+    {
+     "n": 2,
+     "title": "A goat from simple forms",
+     "alt": "Left two ovals for chest and hips, a wedge for the head, lines for the back, belly and legs with red joints; the bend of the hind leg is the heel. Right the finished goat with horns, ear, beard, tail and hoofs."
+    }
+   ],
+   "from": "s2-visual-art-1-06"
+  },
+  {
+   "id": "s2-visual-art-2025-1-05",
+   "term": 1,
+   "week": 5,
+   "topic": "Painting Still Life",
+   "subtopic": "From arrangement to finished painting",
+   "minutes": 80,
+   "covers": [
+    "Still Life Painting"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. arrange three to five objects into a good still life group.\n2. explain wash, wet-on-wet, dry brush and layering.\n3. paint a still life in water-based colour in the right order.\n4. judge the finished painting with four questions.",
+   "materials": "Bowl or calabash, bottle, fruits or vegetables such as tomatoes, plantain and garden eggs, a cloth, box; poster or water colours, thick paper, flat and round brushes, two jars of water, rags, pencil.",
+   "previous_knowledge": "From SS 1 students know a simple still life in paint. New today: four ways of using the brush, shadow colours, reflected colour and judging the work.",
+   "introduction": "Put a bottle, a bowl and three tomatoes in one straight row, all of them apart. \"Do they talk to each other?\" Ask two students to improve the group until the class is satisfied. They will move things closer and let them overlap. \"You have just composed.\"",
+   "presentation": "Step 1: Arrange. Rules that help: an odd number of objects, 3 or 5; different heights and shapes; overlapping; one main object, not exactly in the middle; a cloth that joins the things; light from one side only. Draw Figure 1: the good group fits into a triangle, the poor group stands like soldiers. Place it on a box so that everybody sees it.\n\nStep 2: Know the techniques. Show each on a strip of paper.\nWash: much water, little colour, spread evenly with a flat brush.\nWet-on-wet: colour set into a wet wash; the edges run softly. Good for sky and round shadows.\nWet-on-dry or layering: a second coat on dry paint; edges are sharp.\nDry brush: little water; the brush skips over the paper and gives a rough surface. Good for baskets and bark.\nTransparent colour needs the white of the paper for its lights, so work from light to dark. Poster colour covers; it can also go from middle tone to dark and to light.\n\nStep 3: Draw and block in. Students look through a small frame of two fingers and choose the part of the group they want. They draw it lightly and large, so that it fills most of the sheet, without shading. Then they cover the whole paper with thin colour: background, table, objects. No white gaps. Look for the big tones with half closed eyes.\nEnd of the first period.\n\nStep 4: Model the forms. When the first coat is dry, give every object three tones: light, middle, shadow. Mix the shadow colour from the colour of the object with a little of its complementary: for a tomato red with a little green. Add the shadow that each object throws on the cloth; it is darkest beside the object. Put reflected colour in: a yellow plantain gives a little yellow to the bowl beside it.\n\nStep 5: Finish. Add highlights on glass and fruit with thick white, only one or two. Sharpen a few edges near the main object and leave others soft. Stop before the painting is tired.\n\nStep 6: Judge. Four questions: Is one object the main one? Do the things stand firmly on the table? Is the light from one side? Do the colours belong together? Students wash brushes with the hair upwards for drying and store them so. Fruit that was not touched with paint can be washed and eaten.\n\nBoard summary:\nStill life: a picture of things that do not move, arranged by the artist.\nGood arrangement: 3 or 5 objects, different heights, overlapping, one main object, one light.\nTechniques:\nwash: thin even coat\nwet-on-wet: soft running edges\nwet-on-dry: layers with sharp edges\ndry brush: rough broken strokes\nOrder of work: light drawing, thin first coat over the whole paper, three tones for each object, cast shadows, highlights, sharp edges at the main object.\nShadow colour: own colour + a little of its complementary, not only black.\nCare of brushes: wash at once, dry with the hair upwards or lying flat.\nDrawing: poor and good arrangement (Figure 1).",
+   "evaluation": "1. Give three rules for arranging a still life.\n2. Which technique gives soft running edges?\n3. You want to show the rough surface of a basket. Which technique do you choose?\n4. Why is the whole paper covered with thin colour first?\n5. How do you mix the shadow colour of a red tomato?\n6. Where is a cast shadow darkest?\nAnswers:\n1. Any three: odd number of objects, different heights, overlapping, one main object, light from one side.\n2. Wet-on-wet.\n3. Dry brush.\n4. No white gaps disturb the eye, and all colours can be compared with each other from the start.\n5. Red with a little green.\n6. Close to the object that throws it.",
+   "conclusion": "Place the paintings below the real group. Each student names one place in the work of a neighbour where the paint gives a feeling of roundness.",
+   "assignment": "1. Arrange three things from your kitchen near a window and make a tone sketch with three tones.\n2. Draw a good and a poor arrangement of the same four objects and write why one is better.\n3. Explain with one example each when you would use wet-on-wet and when wet-on-dry.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "A poor and a good arrangement",
+     "alt": "Left: three tomatoes, a bottle and a bowl stand in one row without touching. Right: the same things overlap on a cloth and fit into a triangle with the bottle at the top."
+    }
+   ],
+   "same": "s2-visual-art-1-08"
+  },
+  {
+   "id": "s2-visual-art-2025-1-06",
+   "term": 1,
+   "week": 6,
+   "topic": "The Human Figure",
+   "subtopic": "Proportions of the body at different ages",
+   "minutes": 80,
+   "covers": [
+    "Figure Painting"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. explain the head as the unit of measure for the human figure.\n2. mark the landmarks of a standing adult figure.\n3. compare the proportions of a child and an adult.\n4. draw a clothed standing figure with right proportions.",
+   "materials": "Drawing paper, pencils, ruler, a strip of paper as long as the head of a volunteer, chalk.",
+   "previous_knowledge": "From SS 1 students know the figure of 7½ to 8 heads. New today: the figure at four ages and the sums that belong to it.",
+   "introduction": "Cut a paper strip as long as the head of one volunteer, from the top of the head to the chin. Let the class guess how many strips fit into the full height. Then a student of the same sex measures along the wall behind the volunteer with chalk marks. Write the result on the board. It will be near 7. Say, \"The body carries its own ruler: the head.\"",
+   "presentation": "Step 1: The unit. Artists of many times have used the head as a unit. An average grown person is about 7½ heads high. For school work we may use 8 heads, because 8 is easy to divide, and the figure looks a little more elegant.\n\nStep 2: The landmarks, a quick recall. Draw Figure 1. On a line of 16 cm mark 8 equal parts of 2 cm. Explain from the top:\nline 1: chin\nline 2: middle of the chest\nline 3: waist, near the navel; the elbow is at the same height\nline 4: hip joint, the middle of the whole figure; the wrist is at this height\nline 6: just below the knee\nline 8: sole of the foot\nThe shoulders are about two head heights wide in men and a little less in women; the hips of many women are wider compared with their shoulders. The hand is as long as the face from chin to hairline. The foot is about one head long.\n\nStep 3: Draw the figure. Students draw the centre line, the 8 parts, an oval for the head, a box for the chest, a box for the hips, then tubes for arms and legs with small circles for the joints. When the tubes are right, they dress the figure: shirt and trousers, or blouse and wrapper. Clothes follow the body beneath; they fold at the elbow, waist and knee.\nEnd of the first period.\n\nStep 4: Grow up. Draw Figure 2. All figures are divided into their own heads:\none year old: 4 heads\nabout four years: 5 heads\nabout nine years: 6 heads\nadult: 7½ heads\nAsk: \"What grows most, the head or the legs?\" The legs. In a baby the middle of the body lies at the navel; in the adult it lies at the hip joint. A common mistake is to draw a child as a small adult. Work an example: a child of four years is drawn 15 cm high. 15 ÷ 5 = 3 cm for the head. An adult drawn 15 cm high has a head of 15 ÷ 7.5 = 2 cm.\n\nStep 5: Family picture. Students draw an adult 15 cm high and beside it a child of about nine years that is 12 cm high. They calculate the head first: 12 ÷ 6 = 2 cm. Both heads are now almost the same size, although the child is shorter. Check each other's work with a paper strip.\n\nBoard summary:\nUnit of measure: the head, from the top of the head to the chin.\nAdult: about 7½ heads; for easy drawing 8 heads.\nLandmarks (8 heads): 1 chin, 2 middle of the chest, 3 waist and elbow, 4 hip joint and wrist, 6 below the knee, 8 sole.\nShoulders: about two head heights wide.\nHand: as long as the face from chin to hairline. Foot: about one head.\nAges: one year 4 heads, four years 5 heads, nine years 6 heads, adult 7½ heads.\nAs a person grows, the legs grow more than the head.\nHead size in a drawing = height of the figure ÷ number of heads.\nDrawings: landmarks (Figure 1), ages (Figure 2).",
+   "evaluation": "1. What is the unit of measure for the figure?\n2. Which part of the body lies at the middle of a standing adult?\n3. A figure of 8 heads is 24 cm high. How high is the head, and how far below the top is the hip joint?\n4. A child of about nine years is drawn 18 cm high. How high is the head?\n5. At which height are the elbow and the wrist when the arm hangs down?\n6. What mistake makes a child look like a small adult?\nAnswers:\n1. The height of the head.\n2. The hip joint.\n3. 24 ÷ 8 = 3 cm; 4 × 3 = 12 cm.\n4. 18 ÷ 6 = 3 cm.\n5. The elbow at the waist (line 3), the wrist at the hip joint (line 4).\n6. Giving the child the 7½ heads of an adult, with a head that is too small and legs that are too long.",
+   "conclusion": "Call out landmarks; students touch the place on their own body: chin, waist, elbow, hip joint, knee. Then ask for the number of heads for four ages.",
+   "assignment": "1. Measure your own height and the height of your head with a paper strip. Calculate how many heads high you are, to one decimal place.\n2. Draw a clothed grandmother or grandfather, 15 cm high, with a grandchild of about four years, 10 cm high.\n3. Explain in three sentences why a baby cannot touch its other ear with the arm laid over its head, but an adult can.\nAnswers:\n2. Head of the adult 15 ÷ 7.5 = 2 cm, head of the child 10 ÷ 5 = 2 cm.\n3. The head of a baby is very large and the arms are short compared with it; later arms and legs grow more than the head.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Landmarks of a figure of eight heads",
+     "alt": "A standing figure of tubes and boxes, divided into eight heads. Line 1 chin, 2 middle of the chest, 3 waist and elbow, 4 hip joint and wrist, 6 below the knee, 8 sole."
+    },
+    {
+     "n": 2,
+     "title": "From one year to grown up",
+     "alt": "Four standing figures divided into their own heads: adult seven and a half heads, about nine years six heads, about four years five heads, one year four heads."
+    }
+   ],
+   "same": "s2-visual-art-1-02"
+  },
+  {
+   "id": "s2-visual-art-2025-1-07",
+   "term": 1,
+   "week": 7,
+   "topic": "The Human Figure",
+   "subtopic": "Gesture drawing and figures in action",
+   "minutes": 80,
+   "covers": [
+    "Figure Painting"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. explain what a gesture drawing is.\n2. show with the line of balance whether a figure stands or falls.\n3. draw a walking, a running and a carrying figure with the tube method.\n4. make five quick drawings of a living model.",
+   "materials": "Old newspaper or cheap paper, charcoal, chalk or soft pencil, a watch, a basin or box as a load.",
+   "previous_knowledge": "Students know the proportions of the body at four ages. New today: the line of action, balance with a load and the tube method.",
+   "introduction": "Ask a student to stand on one foot with the arms at the sides. After a while, with both feet down again, ask him to lift a full school bag with the right hand. The class watches the body: it leans to the left. \"Who told him to lean?\" Nobody: the body looks for balance by itself. \"If we draw him upright with the heavy bag, the picture will look wrong, although nobody can say why.\"",
+   "presentation": "Step 1: Gesture. A gesture drawing is a quick drawing, half a minute to two minutes, that catches the action of the whole body and not the details. Start with one line from the head through the spine into the leg that carries the weight. This is the line of action. In a lively figure it is a curve, not a stiff pole.\n\nStep 2: Balance. Draw Figure 1. Drop an upright line from the pit of the neck. When a person stands on both feet, it falls between the feet. When the weight is on one foot, it falls on that foot. In a running figure it falls in front of the back foot: the body is falling forward and the next step catches it. In a figure with a load, body and load together must balance, so the body leans away from a bag in one hand. A basin on the head goes straight over the feet; therefore a person who carries water on the head walks very upright.\n\nStep 3: From line to tubes. Work the walking figure on the board:\n1. Line of action.\n2. Oval for the head, box for the chest, box for the hips. Chest and hips turn against each other.\n3. Tubes for the legs, then for the arms. The arm swings against the leg: right leg forward, left arm forward.\n4. Joints as small circles; feet and hands as simple wedges.\n5. Clothes and a few folds. Folds run from the points where the cloth is pulled: shoulder, elbow, hip, knee.\nStudents copy the three figures of Figure 1, each about 10 cm high.\nEnd of the first period.\n\nStep 4: Five quick drawings. Volunteers pose in normal school clothes, one after the other: sweeping, carrying a basin, throwing a ball, reading on a chair, tying a shoe lace. Poses must be comfortable and decent. Time: one minute each for the first three, two minutes each for the last two. Rule: nobody uses an eraser. Say during the work, \"Whole body first! Do not start with the eyes!\"\n\nStep 5: Choose and finish. Each student chooses the liveliest of the five drawings and works on it for ten minutes: correct the proportions with the head as unit, add clothes, a ground line and a shadow at the feet. Students test each other's figures with a ruler held upright under the neck.\n\nBoard summary:\nGesture drawing: a quick drawing (½ to 2 minutes) of the action of the whole body.\nLine of action: from the head through the spine to the leg that carries the weight; mostly a curve.\nLine of balance: upright line from the pit of the neck.\nboth feet: falls between the feet\none foot: falls on that foot\nrunning: falls in front of the back foot\nLoad in one hand: the body leans to the other side. Load on the head: straight over the feet.\nTube method: line of action, head, chest, hips, legs, arms, joints, clothes.\nWalking: right leg and left arm go forward together.\nDrawing: three figures in action (Figure 1).",
+   "evaluation": "1. What is a gesture drawing?\n2. Where does the line of balance fall when a person stands on the left foot only?\n3. A boy carries a bucket of water in his right hand. To which side does his body lean, and why?\n4. In a walking figure the left leg is in front. Which arm is in front?\n5. Why do we not begin a gesture drawing with the eyes?\n6. Put in order: clothes, tubes, line of action, head with chest and hips.\nAnswers:\n1. A quick drawing that catches the action of the whole body without details.\n2. On the left foot.\n3. To the left, so that body and bucket together stay in balance.\n4. The right arm.\n5. Time is short and the action of the whole body is what matters; details come last.\n6. Line of action, head with chest and hips, tubes, clothes.",
+   "conclusion": "Spread the finished drawings on the floor. Students guess each action without a word from the artist. A figure that everybody guesses has a good gesture.",
+   "assignment": "1. Draw six people at a market, motor park or football field, each in about one minute. Keep a respectful distance and stop if someone does not wish to be drawn.\n2. Draw a figure that pushes a wheelbarrow, with line of action and line of balance.\n3. Write four sentences about why a carrier with a load on the head walks upright.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Three figures in action",
+     "alt": "Tube figures. The walking figure has the line of balance between the feet. The figure with a bucket in one hand leans to the other side. The running figure leans forward; the line of balance falls in front of the back foot."
+    }
+   ],
+   "from": "s2-visual-art-1-03"
+  },
+  {
+   "id": "s2-visual-art-2025-1-08",
+   "term": 1,
+   "week": 8,
+   "topic": "Figure Painting",
+   "subtopic": "Painting from life: a portrait in colour",
+   "minutes": 80,
+   "covers": [
+    "Figure Painting"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. mix light, middle and dark tones of skin from few colours.\n2. divide a head into planes of light and shadow.\n3. paint a portrait study from life in the order large to small.\n4. explain how warm and cool colours form a face.",
+   "materials": "Poster, acrylic or oil colours: red, yellow ochre or yellow, blue, white, burnt brown if there is any; thick paper or primed board, flat brushes, palette, water or little oil, rags; light from one side.",
+   "previous_knowledge": "Students know the proportions of head and body, mix colours and can draw five tones.",
+   "introduction": "Put five students' hands side by side on a white sheet. \"How many of you are the same brown?\" No two. Lay a brown from the tube beside them: it looks dead. \"Skin is not one colour. It is red at the ear, golden in the light, blue in the shadow.\"",
+   "presentation": "Step 1: Mix. Demonstrate a skin palette of three tones. Middle tone: orange from red and yellow, then a little blue until it is brown. Light tone: part of the middle tone with yellow and a little white; much white makes skin chalky. Dark tone: part of the middle tone with blue and red; no black alone. Hold the brush with paint near the sitter's cheek and compare: lighter or darker, warmer or cooler? Students mix the three tones and paint three patches with name and recipe.\n\nStep 2: See planes. Draw Figure 1. With light from the upper left the forehead, bridge of the nose, cheek and upper chin are light; the front planes in half light are middle; side of the nose, far cheek, eye sockets, underside of nose, lower lip and chin are dark. Three tones already make a head. Details without these planes do not.\n\nStep 3: Draw thinly. Paint the construction of the head with a thin brush in diluted brown: egg, centre line, eye line, shoulders. The head fills about half of the height of the sheet. Leave more space in front of the face than behind it.\nEnd of the first period.\n\nStep 4: Block in. With a flat brush set the dark shapes first, then the middle, then the light, as patches side by side. Paint the background at once too, because the face changes beside it: a dark face glows before a light warm or a dull green background. No features yet for ten minutes.\n\nStep 5: Model and find features. Blend some edges with a clean damp brush: soft on the cheek, hard where bone is near the skin, as on the nose. Eyes are balls in sockets: the white of the eye is grey in the shade. Lips: the upper lip is usually darker, as it looks down. Hair is one dark shape with a soft light on it. Add reflected cool colour at the shadow side and one or two highlights on nose and forehead.\n\nStep 6: Stop and judge. After every break look at the work in a mirror or upside down. Three questions: Can I see where the light comes from? Is the darkest dark in the right place? Is it this person? A likeness comes from proportions, not from many hairs. Clean tools and hands.\n\nBoard summary:\nSkin tones: orange (red + yellow) + a little blue = brown.\nLight tone: + yellow and a little white. Dark tone: + blue and red, no pure black.\nCompare: lighter or darker, warmer or cooler.\nPlanes with light from one side: light (forehead, nose bridge, near cheek), middle (front in half light), dark (eye sockets, side and underside of the nose, far cheek, under lip and chin).\nOrder: thin drawing, dark, middle and light patches, background, blending, features, highlights.\nSoft edge: round flesh. Hard edge: bone, sharp shadow.\nUpper lip darker than lower lip in light from above.\nLikeness comes from proportions.\nDrawing: a head in three tones (Figure 1).",
+   "evaluation": "1. From which colours can you mix a brown skin tone?\n2. Why does too much white spoil a skin tone?\n3. Name three planes of the face that are dark when light comes from above.\n4. Why is the background painted early?\n5. Why is the upper lip often darker than the lower lip?\n6. A friend says, \"Paint each eyelash, then it will look like him.\" What do you answer?\nAnswers:\n1. Red, yellow and a little blue; or red, ochre and blue.\n2. It becomes chalky and cold.\n3. Any three: eye sockets, underside of the nose, under the lower lip, under the chin.\n4. Colours change beside their neighbours, so face and background must be judged together.\n5. It slants inwards and gets less light from above.\n6. Likeness comes from the right proportions and large tones; lashes do not help if these are wrong.",
+   "conclusion": "Place the portraits beside each other without names. The class finds the sitter's best likeness and says which proportion gives it.",
+   "assignment": "1. Paint or shade a self-portrait in three flat tones only, about 20 cm high.\n2. Make a chart of six skin tones of your family with the mixture written beside each.\n3. Explain in three sentences what is meant by hard and soft edges.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "A head built from three tones",
+     "alt": "A head of flat planes with light from the upper left. Forehead, bridge of the nose, near cheek and chin are light; far cheek, eye sockets, side and underside of the nose are dark."
+    }
+   ],
+   "from": "s3-visual-art-1-03"
+  },
+  {
+   "id": "s2-visual-art-2025-1-09",
+   "term": 1,
+   "week": 9,
+   "topic": "Imaginative Composition",
+   "subtopic": "Planning a picture",
+   "minutes": 80,
+   "covers": [
+    "Imaginative Painting Composition"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. define imaginative composition.\n2. use thumbnail sketches to test an idea.\n3. place the focal point with the rule of thirds.\n4. explain how viewpoint, size and overlapping tell a story.",
+   "materials": "Drawing paper, pencils, ruler, a card frame with a window of 6 cm × 4 cm for each pair.",
+   "previous_knowledge": "From SS 1 students know thumbnails, the focal point and the rule of thirds. New today: they plan a whole story with people and choose the viewpoint for a reason.",
+   "introduction": "Read aloud: \"The rain came suddenly. The wind lifted the umbrella of Mama Sade and carried it over the stalls.\" Students close their eyes. Then ask six of them: Where did you stand? What was the largest thing? What colour was the sky? All answers differ. \"One sentence has made forty pictures. Today we learn to build one of them well.\"",
+   "presentation": "Step 1: Meaning. An imaginative composition is a picture that the artist invents from memory, observation and imagination, usually on a given theme, with people in action in a setting. It is not copied from another picture. Common themes are a market, a festival, a harvest, a football match, a wedding, a motor park.\n\nStep 2: Five questions before drawing.\n1. What is the story, in one sentence?\n2. Who is the main person?\n3. Where do we stand: near or far, high or low?\n4. What tells the place: stalls, a mosque or church tower in the distance, a river, a road sign?\n5. What is the weather and the time of day?\nCollect answers for the theme \"Sudden rain in the market\".\n\nStep 3: Build. Draw Figure 1. Divide the frame into thirds with two lines across and two upright. The four crossing points are good places for the focal point, better than the exact middle. Put the horizon on the upper or the lower line, not in the middle. Use three layers: foreground, middle ground, background. Let figures overlap and differ in size. Lead the eye with a road, a row of stalls, a pointing arm or the direction in which people look. Leave a place of rest without details.\nEnd of the first period.\n\nStep 4: Thumbnails. A thumbnail is a very small sketch, here 6 cm × 4 cm, that shows only large shapes and three tones. Draw Figure 2: the same theme from far, near and from above. Students make four different thumbnails of one theme in fifteen minutes. The card window helps to try upright and lying formats.\n\nStep 5: Choose with reasons. Pairs exchange. The partner points at once to the place he sees first. If it is not the main person, the plan needs work: make this person larger, lighter against dark, or alone in an empty place. Then each student draws the chosen thumbnail in the size of the later picture, about 30 cm × 20 cm. The sizes must agree: 6 : 4 = 30 : 20, both are 3 : 2. This drawing is kept for the next lesson.\n\nBoard summary:\nImaginative composition: a picture invented from memory, observation and imagination on a theme, usually with people in action.\nPlan: story in one sentence, main person, viewpoint, place, time and weather.\nRule of thirds: two lines across, two upright; put the focal point at one of the four crossing points.\nDepth: foreground, middle ground, background; overlapping; size.\nLeading lines: road, stalls, arms, looks.\nThumbnail: very small sketch of the large shapes and tones.\nMain person stands out by size, contrast or empty space.\nSketch and picture need the same proportion: 6 cm × 4 cm fits 30 cm × 20 cm (3 : 2).\nDrawings: rule of thirds (Figure 1), three viewpoints (Figure 2).",
+   "evaluation": "1. What is an imaginative composition?\n2. How many crossing points does the rule of thirds give, and what are they used for?\n3. Why should the horizon not lie exactly in the middle?\n4. What is a thumbnail sketch and why is it useful?\n5. Name three ways of making the main person stand out.\n6. A thumbnail is 9 cm × 6 cm. The final paper is 36 cm wide. How high must the picture be?\nAnswers:\n1. A picture that the artist invents from memory, observation and imagination on a theme.\n2. Four; they are good places for the focal point.\n3. It cuts the picture into two equal halves, and neither is more important.\n4. A very small sketch of the large shapes; several ideas can be tested quickly before time and paint are used.\n5. Larger size, strong contrast, an empty place round the person, leading lines or looks (any three).\n6. 36 ÷ 9 = 4, so 6 × 4 = 24 cm.",
+   "conclusion": "Three students describe their plan in one sentence each, \"I stand ..., I look at ..., the main person ...\". Remind the class to bring the large drawing next week.",
+   "assignment": "1. Make three thumbnails for the theme \"At the motor park\" with three different viewpoints.\n2. Observe a busy place for ten minutes and list ten details that prove the place, for example an umbrella with patches or a wheelbarrow full of yams.\n3. Finish the large line drawing for the painting lesson.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "The rule of thirds",
+     "alt": "A market picture divided by two upright and two level lines. The woman with the umbrella stands at the lower right crossing point; a group of people and small stalls are at the left and in the distance."
+    },
+    {
+     "n": 2,
+     "title": "Three viewpoints for one theme",
+     "alt": "Three small sketches of a market: from far with stalls and small people, near with one woman large in front, and from above with round umbrellas and heads."
+    }
+   ],
+   "same": "s2-visual-art-1-09"
+  },
+  {
+   "id": "s2-visual-art-2025-1-10",
+   "term": 1,
+   "week": 10,
+   "topic": "Imaginative Composition",
+   "subtopic": "Painting a market scene",
+   "minutes": 80,
+   "covers": [
+    "Imaginative Painting Composition"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. transfer a planned drawing to painting paper.\n2. choose a colour plan that supports the mood of the picture.\n3. paint a composition from background to foreground.\n4. criticise the work of a classmate in a helpful way.",
+   "materials": "The line drawing of last week, thick paper about 30 cm × 20 cm, poster or water colours, brushes, water jars, rags, soft pencil for the transfer.",
+   "previous_knowledge": "Students have a planned drawing of a market scene and know from painting how colours are mixed and how air makes far things pale.",
+   "introduction": "Describe two paintings of the same market. In the first the colours are orange, yellow and red under a clear sky. In the second they are grey, blue and dull green with one red umbrella. \"What has happened in each market?\" The first is hot and busy, the second wet or sad. \"The people are the same. Colour has told the story.\"",
+   "presentation": "Step 1: Colour plan. Draw Figure 1. Before painting, students colour a thumbnail with only four or five mixed colours. Decide the mood: hot noon, early morning, sudden rain, evening lamps. Choose one ruling group of colours, warm or cool, and one small accent of the opposite group for the main person. Example for sudden rain: greys, blue-violet and dull green, with a red-orange umbrella.\n\nStep 2: Transfer. Rub the back of the line drawing with a soft pencil, lay it on the painting paper, hold it with two clips and go over the main lines with a pointed hard pencil. Transfer only the large shapes. Clean the paper from grey dust.\n\nStep 3: Background first. Paint sky and far trees in thin, pale, cool colours. Then the middle ground: stalls, umbrellas and groups of people as simple shapes of one colour, without faces. A crowd is not thirty complete people. It is a row of round heads of different height with a few arms, scarves and caps in front of a dark mass.\nEnd of the first period.\n\nStep 4: Main persons. Now the foreground with fuller paint and stronger contrast. Paint skin in light, middle and dark brown. Do not outline everything in black: let light shapes stand against dark ones and dark against light. Clothes first in one flat colour, then patterns that bend with the folds. Goods as groups: a heap of oranges is one round mass with a light side; only five or six oranges in front get their own shape.\n\nStep 5: The last ten minutes. Put the work upright and step back three metres, or look at it upside down. Ask: What do I see first? Is a corner empty or too loud? Add the accents: a highlight on a basin, a dark beneath a table, the scarf of the main person. Clean borders give the picture dignity. Students wash brushes, jars and hands.\n\nStep 6: Criticism. In groups of four each picture gets three sentences: I see ..., It works well that ..., I would try .... Words such as ugly or nonsense are not used, because they teach the artist nothing.\n\nBoard summary:\nOrder of painting:\n1. small colour plan with four or five colours\n2. transfer of the large shapes\n3. background: pale, thin, cool\n4. middle ground: groups as simple shapes\n5. foreground: strong contrast, fuller paint\n6. accents and clean borders\nMood through colour: warm colours for heat and joy, greys and cool colours for rain or sadness.\nAccent: a small area of the opposite group of colours at the main person.\nA crowd: a mass of heads of different height with a few clear details in front.\nA heap: one mass with a light side; only the front pieces are finished.\nHelpful criticism: I see ..., it works well that ..., I would try ....\nDrawing: colour plan (Figure 1).",
+   "evaluation": "1. What is a colour plan?\n2. Which part of the picture is painted first, and how?\n3. How do you paint a crowd without drawing every person?\n4. A picture of a rainy market is painted in greys and blues. Which accent would you give to the main person?\n5. Why should we step back from the work?\n6. Change this into helpful criticism: \"Your people are rubbish.\"\nAnswers:\n1. A small colour sketch with a few mixed colours that decides the mood before the painting begins.\n2. The background, in thin, pale and cool colours.\n3. As one mass with heads of different height and a few clear arms, caps or scarves in front.\n4. A warm one, for example a red-orange umbrella or scarf.\n5. From a distance we see the whole: focal point, tones and balance; close by we see only details.\n6. For example: \"The two women in front are lively. I would try to make the legs longer, so that they reach four heads.\"",
+   "conclusion": "Put all pictures in a row on the floor or along the wall. Every student stands beside the picture of a classmate which tells its story most clearly, and one student at each picture explains the choice.",
+   "assignment": "1. Finish your painting. Write a title and three sentences about the mood and the colours.\n2. Make a colour plan for the theme \"Night at the filling station\" or \"Early morning at the river\".\n3. Look at five people in a crowd and draw only their heads and shoulders in a row, with overlapping.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "One market, two colour plans",
+     "alt": "The same small market sketch twice. Hot noon: light yellow, ochre and warm sand with a blue accent on the main person. Sudden rain: greys and dull green with a red-orange umbrella."
+    }
+   ],
+   "from": "s2-visual-art-1-10"
+  },
+  {
+   "objectives": "By the end of the lesson, students should be able to:\n1. name plane shapes and solids and match them.\n2. compose with plane shapes by five actions.\n3. draw nets of a cuboid and a square pyramid and build the solids.\n4. calculate the card needed for a solid.\n5. arrange solids to a composition that is good from all sides.",
+   "materials": "Coloured or black paper, thin card, ruler, compass or lids, scissors with round points, glue, pencil, a torch or the light of a window.",
+   "previous_knowledge": "Students can compose with thirds and balance and draw boxes and circles in depth.",
+   "introduction": "Put a tin, a matchbox, a ball and a funnel of paper on the table and light them from the side. \"The shadow on the wall shows a rectangle, a circle, a triangle. Which thing made which?\" Turn the tin: its shadow changes from circle to rectangle. \"One solid carries several plane shapes in it. Today we compose with both.\"",
+   "presentation": "Step 1: Words. A geometric shape can be built with ruler and compass. Plane shapes (2D) have length and width: circle, square, rectangle, triangle, hexagon. Solids (3D) have depth too: sphere, cube, cuboid, cylinder, cone, pyramid. Match: circle and sphere, square and cube, triangle and cone or pyramid. Look for solids in the town: water tank, silo, block, roof, minaret or tower.\n\nStep 2: Five actions. Give every pair the same poor kit: one circle, two squares, three triangles cut from dark paper. Draw Figure 1 and let them try each action on a white sheet of 20 cm × 20 cm.\nRepeat: equal shapes in a row give rhythm.\nOverlap: one shape covers part of another; depth begins.\nTurn: a square on its corner is awake, on its side it sleeps.\nGrow: small, middle, large gives distance or movement.\nCut: take a piece out; the empty form speaks too.\nThen choose one theme, \"crowd\", \"balance\" or \"fall\", and glue. Only the kit may be used; no picture of a thing.\n\nEnd of the first period.\n\nStep 3: From net to solid. A net is the flat plan of a solid. Cuboid of 6 cm × 4 cm × 10 cm: four walls in a row, 6, 4, 6 and 4 cm wide and 10 cm high, base and top of 6 cm × 4 cm, tabs of 1 cm. Draw Figure 2. Card without tabs: 2 × (6 × 4 + 6 × 10 + 4 × 10) = 2 × (24 + 60 + 40) = 248 cm². Pyramid: a square of 6 cm with a triangle, 6 cm wide and 7 cm high, on each side: 6 × 6 + 4 × 6 × 7 ÷ 2 = 36 + 84 = 120 cm². Draw, score along a ruler with a blunt point, cut, fold, glue. A cylinder is a rolled rectangle; a cone is a piece of a circle.\n\nStep 4: A city of six. Groups put six or seven solids on a base of 30 cm × 30 cm. Use the five actions again, now in space. Rules: one highest solid, not in the middle; heights in three steps; no two gaps equal; a way for the eye to walk through. Turn the base by a quarter each time: it must be good from four sides.\n\nStep 5: Light is a colour. Switch on the torch or go to the window. Side light gives three tones on a cube and long shadows. The shadows belong to the composition. Students draw their city for ten minutes from one side, only with three tones.\n\nStep 6: Compare. \"What can the flat work do that the city cannot?\" (It has one fixed view.) \"And the other way round?\" (It changes with each step.) Architects, set designers and makers of packages think in both.\n\nBoard summary:\nPlane shapes (2D): circle, square, rectangle, triangle, hexagon.\nSolids (3D): sphere, cube, cuboid, cylinder, cone, pyramid.\nFive actions (Figure 1): repeat, overlap, turn, grow, cut.\nNet: flat plan of a solid.\nCuboid 6 × 4 × 10 cm (Figure 2): 2 × (24 + 60 + 40) = 248 cm² of card, without tabs.\nPyramid: 36 + 4 × 21 = 120 cm².\nComposition in space: one highest solid, three heights, unequal gaps, good from four sides.\nLight and shadow belong to it.",
+   "evaluation": "1. What is the difference between a plane shape and a solid?\n2. Which solids belong to the circle and to the triangle?\n3. Name the five actions.\n4. What is a net?\n5. How much card, without tabs, needs a cube with edges of 5 cm?\n6. Why should not all solids of a composition have the same height?\n7. What does a square on its corner express, compared with one on its side?\nAnswers:\n1. A plane shape has length and width, a solid has depth as well.\n2. Circle: sphere (also cylinder, cone); triangle: cone, pyramid.\n3. Repeat, overlap, turn, grow, cut.\n4. The flat plan from which a solid is folded.\n5. 6 × 5 × 5 = 150 cm².\n6. The eye finds no main point and no rhythm.\n7. It looks awake and full of movement; on its side it looks calm.",
+   "conclusion": "Darken the room a little and let one torch travel round the best city like the sun. The class says \"now\" when its shadow is most beautiful.",
+   "assignment": "1. Make two compositions with one circle and four equal rectangles: one calm, one wild.\n2. Draw the net of a box of 8 cm × 5 cm × 3 cm and calculate the card without tabs.\n3. Draw a building of your town only from geometric solids and write their names on it.\nAnswers:\n2. 2 × (8 × 5 + 8 × 3 + 5 × 3) = 2 × (40 + 24 + 15) = 158 cm².",
+   "topic": "Composition with Geometric Shapes",
+   "subtopic": "From a sheet of squares and circles to a small city of solids",
+   "minutes": 80,
+   "id": "s2-visual-art-2025-1-11",
+   "term": 1,
+   "week": 11,
+   "covers": [
+    "Composition with Geometric Shapes 2D and 3D"
+   ],
+   "figures": [
+    {
+     "n": 1,
+     "title": "Five actions with plane shapes",
+     "alt": "Repeat: four equal bars in a row. Overlap: circle, square and triangle cover each other. Turn: a square on its side and one on its corner. Grow: three triangles, small to large. Cut: a circle with a piece taken out."
+    },
+    {
+     "n": 2,
+     "title": "Two nets",
+     "alt": "Left: the net of a cuboid with four walls in a row, 6, 4, 6 and 4 cm wide and 10 cm high, top and base of 6 cm by 4 cm and a tab. Right: the net of a pyramid, a square of 6 cm with four triangles 7 cm high."
+    }
+   ]
+  },
+  {
+   "id": "s2-visual-art-2025-2-01",
+   "term": 2,
+   "week": 1,
+   "topic": "Clay Modelling",
+   "subtopic": "A head built on an armature",
+   "minutes": 80,
+   "covers": [
+    "Modelling"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. define modelling, armature and sculpture in the round.\n2. name the tools of a modeller and their use.\n3. build a small head in clay from the large form to the details.\n4. hollow and dry the work so that it does not crack.",
+   "materials": "Clay or plasticine (about two fists for each group), wooden stick of 20 cm fixed on a small board, old newspaper, string, spatula or old spoon, wire loop tool or bent hairpin, sponge, water, plastic bag.",
+   "previous_knowledge": "Students know the proportions of the head and have painted it in planes of light and dark.",
+   "introduction": "Put a finished clay ball and a pebble on the table. \"The carver takes away until the head is there. What does the modeller do?\" Adds and takes away, as often as needed. \"Clay forgives. That is why many sculptors think with clay first, even when the last work is of stone or metal.\"",
+   "presentation": "Step 1: Words. Modelling is forming a soft material by adding, pressing and taking away. Sculpture in the round can be seen from all sides; relief is joined to a background. An armature is an inner support that carries soft material, like the bones in a body. Tools: fingers first; spatula for pressing and smoothing; wire loop for taking off clay; sponge for the surface; board on which the work can turn.\n\nStep 2: The armature. Draw Figure 1. Fix the stick upright on the board. Tie a firm ball of dry newspaper to its top, about two thirds of the size of the later head. The paper saves clay, makes the wall evenly thick and gives way when the clay shrinks.\n\nStep 3: Large forms. Press clay in small pieces over the paper until the wall is 2 to 3 cm thick. Do not wrap it in one sheet, because air stays inside. Form an egg that leans slightly forward on a strong neck. Turn the board after every few pieces and look from the front, both sides, back and above. Mark the centre line and the eye line with the spatula: half way down. Check that there is enough skull behind the ears.\nEnd of the first period.\n\nStep 4: Planes, then parts. Press in the two eye sockets with the thumbs. Add a wedge for the nose, rolls for eyebrows and lips, small balls for the eyes and thin strips for the lids. Score both surfaces and add slip, that is clay mixed with water to a cream, before a part is joined. Ears come last, from eyebrow to base of the nose. Hair is a mass with a surface pattern, not single threads.\n\nStep 5: Hollow and dry. When the clay is firm like cheese, called leather-hard, cut off the crown with a wire, take out the paper, thin the wall to about 1.5 cm, close the head again with slip and make a small hole underneath for the air. Dry it slowly for one or two weeks in the shade under loose plastic. Work that shall be fired must be fully dry. Plasticine needs no hollowing. Wipe tables with a wet cloth, do not sweep dry clay dust, and wash hands.\n\nBoard summary:\nModelling: forming soft material by adding, pressing and taking away.\nIn the round: seen from all sides. Armature: inner support.\nTools: fingers, spatula, wire loop, sponge, turning board.\nSteps:\n1. stick on a board, ball of newspaper\n2. clay in small pieces, wall 2 to 3 cm\n3. egg shape and neck; centre line and eye line\n4. eye sockets, nose, brows, lips, eyes, ears, hair\n5. join parts with scoring and slip\n6. leather-hard: cut open, take out the paper, wall about 1.5 cm, air hole\n7. dry slowly in the shade\nSlip: clay mixed with water to a cream.\nDrawing: armature and finished head (Figure 1).",
+   "evaluation": "1. What is the difference between modelling and carving?\n2. What is an armature and why does a head need one?\n3. Why is the clay added in small pieces?\n4. What must be done before an ear is joined to the head?\n5. At which stage is the head opened and hollowed?\n6. Why must the head dry slowly?\nAnswers:\n1. The modeller adds and takes away soft material; the carver only takes away hard material.\n2. An inner support; without it the heavy soft head sinks or bends.\n3. So that no air is trapped and the wall becomes even.\n4. Both surfaces are scored and covered with slip.\n5. When the clay is leather-hard, firm like cheese.\n6. Quick drying makes the outside shrink faster than the inside, and the clay cracks.",
+   "conclusion": "Turn the boards slowly past the class. For each head students name the side from which it looks best and one place that needs more clay.",
+   "assignment": "1. Draw your head from three sides: front, side and back.\n2. Model an animal of about 8 cm in clay or in dough of flour, salt and water. Make no leg, ear or tail thinner than your finger.\n3. Explain in three sentences why a thick lump of clay cracks more easily than an even wall.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Armature and finished head",
+     "alt": "Left a head cut open: a stick on a board, a ball of newspaper and a clay wall round it. Right the finished clay head with centre line and eye line."
+    }
+   ],
+   "from": "s2-visual-art-3-01"
+  },
+  {
+   "id": "s2-visual-art-2025-2-02",
+   "term": 2,
+   "week": 2,
+   "topic": "Casting",
+   "subtopic": "Making a mould and a cast of a relief tile",
+   "minutes": 80,
+   "covers": [
+    "Sculpture",
+    "Modelling"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. explain mould, cast, positive, negative and undercut.\n2. prepare a clay relief without undercuts.\n3. take a cast from an open one-piece mould.\n4. name the safety rules for plaster of Paris.",
+   "materials": "Clay, board, strips of card or wood for a frame, spoon, plaster of Paris (or thick paper pulp with starch paste as the cheap way), bowl, water, cooking oil or soap, old brush, newspaper.",
+   "previous_knowledge": "Students can model in clay and know the lost-wax method.",
+   "introduction": "Press a key into a piece of clay and take it out. \"What is this hollow?\" A mould of the key. \"And if I fill it, what do I get? In which direction will the teeth look?\" Let students answer, then press soft clay into the hollow and show the copy.",
+   "presentation": "Step 1: Words. The first model is the positive. The hollow form taken from it is the mould, the negative: where the model stands up, the mould goes in; left and right are changed round. What is formed in the mould is the cast, again a positive. An undercut is a place where the form becomes wider below; there the hard cast is caught and cannot come out. Why cast at all? One soft model gives a lasting work, or many equal works, for example ceiling ornaments, blocks and medals.\n\nStep 2: The relief in clay. Roll a slab of 12 cm × 12 cm, 2 cm thick. Each student or pair sinks a simple motif into it, for example a fish, a leaf or a cock: what shall stand up in the tile is pressed in here, at most 1 cm deep. Sides lean outwards like the walls of a bowl. Letters must be written in mirror form. In this way the clay slab itself is the mould and we save one step.\n\nStep 3: Frame and oil. Draw Figure 1. Put a card frame round the slab, 4 cm high, and seal the outside with clay. Brush the inside thinly with oil or soap water.\nEnd of the first period.\n\nStep 4: Fill. Paper way: press soaked, squeezed paper pulp with starch paste in thin layers into the mould, 1 cm thick, and dry it for several days. Plaster way, done by the teacher: sprinkle plaster into water, never water into plaster, until small islands stay on the surface; stir slowly; pour at once into the mould and tap the board so that air bubbles rise. Plaster becomes warm while it sets, in about half an hour. A thread or strip of cloth in the wet plaster makes it stronger.\n\nStep 5: Open and finish. When the cast is hard and cold, take away the frame and pull off the clay. Clean the edges with a spoon. Dry it for some days, seal it with thin glue and colour it: a dark coat, then wipe the high places, so that the relief shows. Compare cast and mould: which side does the fish look to now?\n\nStep 6: Care. Plaster powder is not breathed in; nobody puts a hand or finger into setting plaster for a cast, because the heat can burn. Rests go into the waste bin, never into a sink or gutter. Wash hands.\n\nBoard summary:\nPositive: model or cast. Negative: mould, the hollow form.\nIn the mould high and low, left and right are changed round. Letters are written in mirror form.\nUndercut: place that holds the cast so that it cannot come out.\nSteps: clay slab with sunk motif, frame, oil, fill, harden, open, clean, colour.\nPlaster: powder into water, stir slowly, pour at once, tap out the air; it becomes warm and sets in about half an hour.\nPaper way: thin layers of pulp and paste, dry for days.\nSafety: do not breathe the powder, no hands in setting plaster, no plaster into the sink, wash hands.\nUses: ornaments, blocks, medals, many equal copies.\nDrawing: section through mould and cast (Figure 1).",
+   "evaluation": "1. What is the difference between a mould and a cast?\n2. Why must the word PEACE or any other word be written in mirror form in the mould?\n3. What is an undercut and why is it a problem?\n4. Why is the mould brushed with oil?\n5. Which is added to which: plaster to water or water to plaster?\n6. Why does nobody put a hand into plaster that is setting?\nAnswers:\n1. The mould is the hollow negative; the cast is the positive formed in it.\n2. Left and right are changed round, so the cast shows the word the right way.\n3. A place where the form is wider inside; the hard cast is caught there.\n4. So that the cast does not stick to it.\n5. Plaster is sprinkled into the water.\n6. It becomes hot and hard and can burn or trap the skin.",
+   "conclusion": "Lay moulds and casts beside each other and let students find the pairs. Ask once more for the four words: positive, negative, mould, cast.",
+   "assignment": "1. Look for five cast things round you, such as blocks, soap, ornaments, engine parts or chocolate. Write from which material each is made.\n2. Draw a section of a good mould and of a mould with an undercut. Mark the bad place.\n3. Write the steps of casting in your own words as seven short orders.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Mould and cast in section",
+     "alt": "Four sections: a clay slab with a hollow whose sides lean outwards inside a frame; the hollow filled with cast material; the cast turned over with the motif standing up; a wrong mould that is wider below and holds the cast."
+    }
+   ],
+   "same": "s2-visual-art-3-02"
+  },
+  {
+   "id": "s2-visual-art-2025-2-03",
+   "term": 2,
+   "week": 3,
+   "topic": "3 Dimensional Art",
+   "subtopic": "Wood carving in relief: kinds, woods, tools and safety",
+   "minutes": 80,
+   "covers": [
+    "Carving",
+    "Sculpture"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. distinguish low relief, high relief, sunk relief and pierced relief.\n2. choose a suitable wood for carving.\n3. name the carver's tools and their use.\n4. state the safety rules for work with sharp tools.",
+   "materials": "A coin, a carved object or picture, offcuts of wood, chisels with covered edges and a mallet shown by the teacher, clamp, drawing paper.",
+   "previous_knowledge": "Students know modelling in clay and moulds, and Nigerian carved work from Esie, Benin and Ikom.",
+   "introduction": "Let students feel a coin with closed eyes and describe the picture. \"A sculpture that is thinner than your fingernail.\" Hold it so that light falls from the side: the head jumps out. Hold it into the light: it disappears. \"The relief carver draws with shadows.\"",
+   "presentation": "Step 1: Carving. Carving is a subtractive way of making sculpture: the artist removes what is not needed. What is cut away does not come back, so planning is half of the work.\n\nStep 2: Kinds of relief. Relief is sculpture that stays joined to a background. Draw Figure 1 with four sections.\nLow relief: the forms rise a little, like on a coin.\nHigh relief: the forms rise by half of their depth or more and are cut under.\nSunk relief: the outline is cut in and the form lies below the surface, as on many Egyptian walls.\nPierced relief: parts of the background are cut right through, for example in screens and chair backs.\nIn south-west Nigeria palace doors and veranda posts were carved with scenes in relief. One famous master was Olowe of Ise, who worked in the early twentieth century; his figures on palace doors rise so far that they seem to walk out of the wood.\n\nStep 3: Wood. Good carving wood is dry, straight in grain and without knots. Soft and easy: obeche. Medium: mahogany, afara. Hard and lasting: iroko; very hard: ebony. The grain is the direction of the fibres. Cutting with or slightly across the grain gives clean chips; cutting against it tears the wood. Green wood splits when it dries, therefore boards are dried slowly in the shade.\nEnd of the first period.\n\nStep 4: Tools. Draw Figure 2 and show the real tools from the hand of the teacher.\nFlat chisel: straight edge, for flat areas and straight cuts.\nGouge: curved edge, for hollows and for removing much wood.\nV-tool: for lines and hair.\nMallet: wooden hammer that drives the tool.\nClamp or vice: holds the work.\nRasp and file: rough shaping. Sandpaper: smoothing. Sharpening stone with oil or water: keeps the edge.\nA sharp tool is safer than a blunt one, because it needs less force and does not slip.\n\nStep 5: Safety. Let students find the reason for each rule.\n1. The work is clamped, never held in the hand or on the knee.\n2. Both hands behind the edge; cut away from the body.\n3. Nobody stands in the direction of the cut.\n4. Tools lie with the edge away from people, are carried with the point down and are counted at the end.\n5. No play, no loose sleeves; goggles against chips, a cloth over nose and mouth when sanding.\n6. A cut is reported at once.\nPractise the grip without cutting: one hand drives, the other guides the blade with the heel of the hand on the wood.\n\nBoard summary:\nCarving: subtractive; wood is taken away.\nRelief: sculpture joined to a background.\nLow relief: rises a little. High relief: rises half or more. Sunk relief: lies below the surface. Pierced relief: background cut through.\nWoods: obeche (soft), mahogany, afara (medium), iroko (hard), ebony (very hard). Dry, straight grain, no knots.\nGrain: direction of the fibres. Do not cut against it.\nTools: flat chisel, gouge, V-tool, mallet, clamp, rasp, sandpaper, sharpening stone.\nSafety: clamp the work, both hands behind the edge, cut away from the body, nobody in front, count the tools, sharp tools only.\nDrawings: four reliefs (Figure 1), tools (Figure 2).",
+   "evaluation": "1. What does subtractive mean?\n2. How does sunk relief differ from low relief?\n3. Name one soft and one hard Nigerian carving wood.\n4. Which tool do you choose for hollows, and which for straight flat cuts?\n5. Why is a blunt chisel more dangerous than a sharp one?\n6. A student holds the wood on his knee and cuts towards himself. Name two rules he breaks.\nAnswers:\n1. Material is taken away to make the form.\n2. In sunk relief the form lies below the surface; in low relief it rises above the background.\n3. For example obeche (soft) and iroko (hard).\n4. The gouge for hollows, the flat chisel for flat and straight cuts.\n5. It needs more force and slips easily.\n6. The work must be clamped, and the cut must go away from the body.",
+   "conclusion": "Play \"Tool of the hour\": describe a task, \"I want to cut hair lines\", and students name the tool and one safety rule.",
+   "assignment": "1. Find three reliefs at home or in town (coin, door, tile, emblem). Draw each and name the kind.\n2. Design a relief panel 15 cm × 10 cm with one animal and one plant. Draw it in full size with pencil tones that show the heights.\n3. Write a notice \"Rules of the carving corner\" with six short rules.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Four kinds of relief in section",
+     "alt": "Four boards cut through. Low relief rises a little from the ground; high relief rises far and is cut under; sunk relief lies below the surface; pierced relief has holes through the board."
+    },
+    {
+     "n": 2,
+     "title": "Tools of the wood carver",
+     "alt": "Flat chisel, gouge and V-tool with the shape of their cutting edges, straight, curved and V-shaped; a wooden mallet; a clamp that holds a board; a rasp."
+    }
+   ],
+   "from": "s3-visual-art-1-04"
+  },
+  {
+   "id": "s2-visual-art-2025-2-04",
+   "term": 2,
+   "week": 4,
+   "topic": "3 Dimensional Art",
+   "subtopic": "Carving a panel in low relief",
+   "minutes": 80,
+   "covers": [
+    "Carving"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. transfer a design to a panel and mark the levels.\n2. carry out the six stages of a low relief.\n3. carve a small panel in a soft material.\n4. explain how light shows a relief.",
+   "materials": "For each student a bar of soap, a block of dry plaster, a slab of leather-hard clay or a piece of soft wood about 10 cm × 7 cm; for soap and clay: spoon handle, blunt table knife, nail; for wood: V-tool and gouge under supervision; carbon paper or soft pencil, clamp, brush.",
+   "previous_knowledge": "Students know kinds of relief, tools, grain and safety rules. They have drawn a design for a relief panel at home.",
+   "introduction": "Draw a fish on the board. \"If I cut away the fish, what do I have? If I cut away everything except the fish?\" Two answers, two reliefs. \"The carver must know before the first cut what is high and what is low. A cut has no eraser.\"",
+   "presentation": "Step 1: Plan the levels. Draw Figure 1, the section. A panel has three levels: the original surface (the highest points), a middle level and the ground. For a soap or clay panel the ground lies 5 mm below the surface, the middle level 2 to 3 mm. Students colour the three levels in their design with three pencil tones: white high, grey middle, dark ground. Leave a frame of 1 cm; it protects the edges and shows the old surface.\n\nStep 2: Transfer. Rub pencil on the back of the design, lay it on the panel, go over the lines. Keep the shapes large: nothing narrower than 4 mm.\nEnd of the first period.\n\nStep 3: Outline and ground. Show each action first.\nStage 1, outline: cut a groove on the outer side of the line. In wood use the V-tool. Never cut under the form, or it breaks.\nStage 2, lower the ground: take away the ground in thin layers from the groove outwards, always with an eye on the depth. A match with a mark at 5 mm serves as a measure.\n\nStep 4: Forms and details.\nStage 3, round the forms: take off the hard edges so that the high forms fall gently to their sides; press the middle level down where one form lies behind another. The part that is nearest to the viewer stays highest.\nStage 4, details: eyes, scales, veins with a nail or V-tool. Leave some places quiet.\nStage 5, texture: small regular gouge marks or dots on the ground let the smooth figure stand out.\nStage 6, finish: soap is wiped with a damp finger, clay is dried, wood is sanded with the grain and rubbed with wax or oil.\n\nStep 5: Test with light. Hold the panel beside the window. Turn it until the light falls from the side. If shadows are too weak, deepen the ground; if a form looks cut out like paper, round it more. Students write title, name and size on a label. Sweep up the chips, wash hands; soap chips can be collected for washing.\n\nBoard summary:\nThree levels: surface (highest), middle, ground (lowest). Example for a small panel: ground 5 mm deep, middle 2 to 3 mm.\nStages of a low relief:\n1. outline: groove on the outer side of the line\n2. lower the ground in thin layers\n3. round the forms, middle level for what lies behind\n4. details\n5. texture on the ground\n6. finish: smooth, wax or oil\nRules: large shapes, frame of 1 cm, no cut under the form, cut with the grain, measure the depth.\nLight from the side shows the relief.\nDrawing: levels in section (Figure 1).",
+   "evaluation": "1. What are the three levels of a relief panel?\n2. On which side of the outline is the groove cut?\n3. Why is the ground taken away in thin layers?\n4. Two birds overlap. Which one is carved higher?\n5. What is the use of a texture on the ground?\n6. Your relief looks flat although it is well cut. What do you try first?\nAnswers:\n1. Surface, middle level and ground.\n2. On the outer side, so that the form keeps its full size.\n3. What is cut away does not come back, and the depth can be checked.\n4. The one that is nearer to the viewer.\n5. It gives contrast, so that the smooth figure stands out.\n6. Turn it so that light falls from the side; then deepen the ground if it is still weak.",
+   "conclusion": "Darken the room a little and move one torch past the panels from the side. Students watch the figures appear and name the best use of levels.",
+   "assignment": "1. Finish your panel and make a rubbing of it with paper and a soft pencil.\n2. Draw the section of a relief with a house in front of a hill: mark surface, middle level and ground.\n3. Write the six stages as instructions for a younger student.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Three levels of a relief panel",
+     "alt": "Section through a panel. The frame and the front bird keep the old surface, the bird behind lies about 2.5 mm lower, the ground lies 5 mm deep."
+    }
+   ],
+   "from": "s3-visual-art-1-05"
+  },
+  {
+   "id": "s2-visual-art-2025-2-05",
+   "term": 2,
+   "week": 5,
+   "topic": "Graphic Design",
+   "subtopic": "The logo: a sign for a school or business",
+   "minutes": 80,
+   "covers": [
+    "Graphics"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. explain logo, trade mark and brand.\n2. name three kinds of logo.\n3. state five qualities of a good logo.\n4. design a logo from a brief through sketches to a clean drawing.",
+   "materials": "Squared and plain paper, ruler, compass, pencil, black pen, one colour.",
+   "previous_knowledge": "From SS 1 students can design motifs and symbols and know pixel and vector pictures.",
+   "introduction": "Show five wrappers or bottle caps for two seconds each, with the name covered by your thumb. Students call the product. \"Nobody has read a word. How did you know?\" A sign has done the work. Do not praise the products; look only at the design.",
+   "presentation": "Step 1: Words. A logo is a simple sign that stands for a person, school, product or organisation. A trade mark is the sign under which a maker sells goods; when it is registered, the law forbids others to use it. The brand is more: all that people think and feel when they see the sign.\n\nStep 2: Three kinds. Draw Figure 1.\nLetter mark: only letters, in a special form.\nPicture mark: only a picture or symbol.\nCombined mark: picture and letters together.\nThe examples in Figure 1 are invented for this lesson.\n\nStep 3: Qualities. Simple: can be drawn from memory. Clear when it is small and when it is large. Works in one colour, for a stamp or a photocopy. Fits the business. Different from others. Lasting, not a fashion of one year. Test: draw a sign 6 cm wide and then 1 cm wide. What disappears was not needed.\nEnd of the first period.\n\nStep 4: The way of the designer. Work an example. Brief: \"Amina's Garden sells vegetables to homes. She is friendly, fresh and honest. The sign is needed on bags, a stall and a stamp.\"\n1. Read the brief and write key words: garden, fresh, leaf, A, basket, morning.\n2. Make ten quick sketches, each 3 cm. Join ideas: a letter A whose cross bar is a leaf.\n3. Choose with the five qualities and not by first love.\n4. Construct the sign on squared paper with ruler and compass: even thickness, same angles.\n5. Test it in black on white, white on black, and small.\n6. Add one colour at the end.\n\nStep 5: Own work. Students choose a brief: a tailor called Danjuma, a school club for reading, a fish farm, a football team of the street. They follow the six steps and hand in key words, sketches and one clean drawing 8 cm wide. It must be their own idea. To change a well-known sign a little is copying and can bring a law case.\n\nStep 6: Speak to the customer. In pairs one is the designer, one the customer. The designer explains in three sentences: what you see, why it fits, where it will be used.\n\nBoard summary:\nLogo: simple sign that stands for a person, school, product or organisation.\nTrade mark: sign under which goods are sold; when registered, nobody else may use it.\nKinds: letter mark, picture mark, combined mark.\nA good logo is\n1. simple\n2. clear when small and large\n3. good in one colour\n4. fitting to the business\n5. different from others and lasting\nWay of work: brief, key words, ten sketches, choice, construction on a grid, test, colour.\nBrief: what the customer needs, for whom and where it will be used.\nDo not copy or change the sign of another company.\nDrawing: three kinds of logo (Figure 1).",
+   "evaluation": "1. What is the difference between a logo and a trade mark?\n2. Name the three kinds of logo.\n3. Why must a logo work in one colour?\n4. Why does a designer draw a logo also in the size of 1 cm?\n5. What is a brief?\n6. A student changes one line in the sign of a big company and uses it. What is wrong with that?\nAnswers:\n1. A logo is any sign that stands for someone; a trade mark is the sign under which goods are sold, and registration protects it.\n2. Letter mark, picture mark, combined mark.\n3. It is also used for stamps, photocopies and newspapers without colour.\n4. To see whether it is still clear when it is small.\n5. The task: what the customer needs, for whom and where it will be used.\n6. It is copying; it misleads people and can bring a law case.",
+   "conclusion": "Hang the logos in one row. The class has one minute; then turn them round. Students draw from memory the one they remember best. It has passed the test.",
+   "assignment": "1. Collect or draw six logos from your area and put them into the three kinds.\n2. Finish your logo in black and in one colour, 8 cm and 2 cm wide.\n3. Write a brief for your own school club in five sentences.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Three kinds of logo (invented)",
+     "alt": "Letter mark: a white M in a black circle. Picture mark: a house with an open book. Combined mark: a letter A whose cross bar is a leaf, with the name Amina’s Garden."
+    }
+   ],
+   "from": "s2-visual-art-3-05"
+  },
+  {
+   "id": "s2-visual-art-2025-2-06",
+   "term": 2,
+   "week": 6,
+   "topic": "Graphic Design",
+   "subtopic": "A poster that is read in three seconds",
+   "minutes": 80,
+   "covers": [
+    "Graphics"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. explain hierarchy, margin, alignment and white space.\n2. calculate a suitable letter height from the reading distance.\n3. plan a poster on a simple grid.\n4. make a poster for an event in the school.",
+   "materials": "Paper of A3 size or two A4 sheets joined, ruler, pencils, poster colours or markers, scissors, coloured paper.",
+   "previous_knowledge": "Students know the parts of a poster and block letters from junior school and can design a logo.",
+   "introduction": "Walk past the class with a folded sheet, open it for three seconds and close it. On it stand one large word, one picture and ten lines of small text. \"What did you read?\" Only the large word. \"A person on a motorcycle gives a poster three seconds. Which word do you give him?\"",
+   "presentation": "Step 1: Hierarchy. Hierarchy means an order of importance that the eye can see. Level 1: the picture and the main message, read from far. Level 2: what, when, where, read from a few steps. Level 3: details such as price and telephone, read close by. Make the levels clearly different: main line at least twice as high as the next. If everything is large, nothing is large.\n\nStep 2: Letter height. A height of 1 cm for every 2 m of distance is comfortable to read. The least height for thick, clear letters is about 1 cm for every 3 m; we calculate with this and never go below it. A poster on the wall of the assembly hall is read from 12 m: 12 ÷ 3 = 4 cm. Details are read from 1.5 m: 1.5 ÷ 3 = 0.5 cm. Dark on light or light on dark, never yellow on white. Use one style of letter, two at most, and write in capital and small letters when the line is long.\n\nStep 3: Grid and space. Draw Figure 1. On A3 upright, 297 mm wide and 420 mm high, leave a margin of 20 mm on all sides. The field is then 297 - 40 = 257 mm wide and 420 - 40 = 380 mm high. Divide it into bands: picture and heading get about two thirds, facts one third. Alignment: lines begin on the same upright line. White space is not lost paper; it is the silence round a word that makes it heard.\nEnd of the first period.\n\nStep 4: Plan. Task: a poster for the \"Inter-house sports\" or for a cleaning day. Students write the message in not more than five words, list the facts, draw three thumbnails with different places for the picture and choose one. A cut-paper silhouette of a runner, a broom or a ball is stronger than a drawing with many details.\n\nStep 5: Make. Work in the order: guide lines, picture, main line, facts, colour. Letters are drawn first in pencil with even spaces; cut-paper letters can be moved until the spacing is right. Two colours and black are enough.\n\nStep 6: Test. Hang the posters and stand 12 m away. Each poster is shown for three seconds. Students write what they have read: message, date, place. The maker then knows what to improve. Spelling and date are checked by a second person before a poster is printed.\n\nBoard summary:\nPoster: message for people who pass by; it is read in about three seconds.\nHierarchy (order of importance):\n1. picture and main line\n2. what, when, where\n3. details\nMain line at least twice as high as the next line.\nLetter height: at least 1 cm for every 3 m of distance (1 cm for 2 m is more comfortable).\nMargin: free edge. Alignment: lines begin on one upright line. White space: empty place that gives strength to the words.\nA3 = 297 mm × 420 mm.\nOne or two letter styles, strong contrast, two colours and black.\nTest: three seconds from far; second person checks spelling and date.\nDrawing: plan of a poster (Figure 1).",
+   "evaluation": "1. What does hierarchy mean in a poster?\n2. A sign is read from 21 m. How high must the letters be at least?\n3. Why should not all words be large?\n4. An A4 sheet is 210 mm × 297 mm. How large is the field inside a margin of 15 mm?\n5. What is white space good for?\n6. Which mistake on a poster for an event is the worst: a pale colour, a wrong date or an ugly border? Give a reason.\nAnswers:\n1. An order of importance that the eye can see, made by size, place and contrast.\n2. 21 ÷ 3 = 7 cm.\n3. Then nothing stands out and the reader does not know where to begin.\n4. 210 - 30 = 180 mm and 297 - 30 = 267 mm.\n5. It separates things and gives strength to the message.\n6. The wrong date, because people come on the wrong day; the poster fails its purpose.",
+   "conclusion": "Count which poster gave most readers the right message, date and place. Ask its maker what he left out to become so clear.",
+   "assignment": "1. Look at three posters or signboards on your way home. Write for each: main line, picture, what can be read from 10 m.\n2. Design a warning sign for a wet floor: at most three words and one picture.\n3. Calculate the least letter heights for signs that are read from 6 m, 15 m and 30 m.\nAnswers:\n3. 2 cm, 5 cm, 10 cm.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Plan of a poster",
+     "alt": "An upright poster of 297 by 420 mm with a margin of 20 mm. The upper two thirds hold the line Run with us and a runner, the lower third the facts. All lines begin on one red upright line."
+    }
+   ],
+   "from": "s2-visual-art-3-06"
+  },
+  {
+   "objectives": "By the end of the lesson, students should be able to:\n1. define traditional art and name eight of its forms.\n2. explain how makers learned and worked.\n3. describe five features of form shared by many Nigerian works.\n4. analyse a work with a plan of six questions.\n5. discuss what may change and what must stay.",
+   "materials": "A calabash, basket, pot, piece of hand-woven cloth or leather work, real or on a chart; chalkboard, exercise books.",
+   "previous_knowledge": "Students know Nok, Ife, Benin and other centres from SS 1 and have modelled, cast and carved.",
+   "introduction": "Hold up a wooden spoon with a carved handle. Ask, \"Is this kitchen or art?\" Vote. Then, \"The word art is short. In many of our languages one word means skill, beauty and pattern at once, such as the Yoruba word ona. The maker of this spoon would not understand our vote.\"",
+   "presentation": "Step 1: Meaning and forms. Traditional art is art that a people hands on from one generation to the next, with its own materials, rules and purposes. Forms: carving in wood, ivory and calabash; casting and forging; pottery; weaving; dyeing; basketry and mats; leather work; beadwork; painting on walls and body; building. Students place each form that they know from home on the board with the name of a town or people.\n\nStep 2: The maker. Skill was learned in a family or guild. Three stages: fetch and prepare material and watch; do simple parts; make whole works under the eye of the master. Tasks were often shared: in many places women make pots, dye cloth and paint walls, and men cast, forge and carve; other places share them otherwise, and today everybody may learn everything. The master is an artist with a name, even when a museum label does not know it.\n\nStep 3: Material tells where. Draw Figure 1 and connect land and work. Savanna: cotton, leather, grass, calabash. Forest: hard wood, raffia, camwood, palm. Rivers: clay, reeds. Metal came by trade and from old mines. Question: Why are large wood carvings fewer in the far north? (Fewer large trees, and other customs.)\n\nEnd of the first period.\n\nStep 4: Purpose. A work belongs to a use: cook and store, dress, honour a ruler, teach, remember the dead, worship, celebrate, trade. When the use dies, the craft often dies too, unless it finds a new one: the talking drum in a studio, aso-oke as a graduation scarf.\n\nStep 5: Five features of form. They are frequent, not laws.\n1. Meaning before likeness: what matters is made large, such as the head.\n2. Clear simple parts: ball, cylinder, cone, fitted together.\n3. Front view and symmetry, calm bearing.\n4. Pattern with rhythm; small breaks keep it alive.\n5. Finish: smooth, oiled, coloured, because the hand is a judge too.\nStudents look for the five on the objects and find also an exception: the natural faces of Ife.\n\nStep 6: Six questions. Who made it, for whom? Of what? How? What form? What use and meaning? What has changed? Groups answer them for one object; \"we do not know, we shall ask ...\" is allowed twice. Then discuss: \"A carver uses an electric drill. A dyer uses factory dye. Is it still traditional?\" Collect what must stay (knowledge, honest name, quality) and what may change (tool, size, buyer).\n\nBoard summary:\nTraditional art: handed on from generation to generation with own materials, rules and purposes.\nForms: carving, casting, pottery, weaving, dyeing, basketry, leather, beads, painting, building.\nLearning: family or guild; watch, do parts, make whole works.\nMaterial and land: Figure 1.\nPurposes: household, dress, honour, teaching, memory, worship, feast, trade.\nFeatures: meaning before likeness; clear parts; front view and symmetry; rhythm; finish.\nSix questions: who, of what, how, form, use and meaning, change.\nA craft lives as long as somebody needs it.",
+   "evaluation": "1. What is traditional art?\n2. Name six of its forms.\n3. How did a young person become a master?\n4. Give two materials of the savanna and two of the forest.\n5. State three features of form that are frequent in traditional sculpture.\n6. Why is the head often made too large?\n7. Give one example of an old craft with a new use.\nAnswers:\n1. Art that a people hands on from generation to generation, with its own materials, rules and purposes.\n2. Any six from the board.\n3. In a family or guild: watching and preparing, doing parts, making whole works under a master.\n4. E.g. cotton, leather, grass, calabash; hard wood, raffia, camwood.\n5. Any three of the five on the board.\n6. Meaning goes before likeness; the head stands for character and destiny.\n7. E.g. aso-oke as graduation scarf.",
+   "conclusion": "Hold up the spoon again. Each student adds one word to the label: who, wood, spoon, rhythm, soup, still used.",
+   "assignment": "1. Analyse one object from home with the six questions. Ask an elder where you do not know.\n2. Draw it from the front and mark one of the five features with an arrow.\n3. \"Old crafts must be protected like old trees.\" Write eight sentences for or against.",
+   "topic": "What Holds Traditional Art Together",
+   "subtopic": "Makers, materials, purpose and rules of form",
+   "minutes": 80,
+   "id": "s2-visual-art-2025-2-07",
+   "term": 2,
+   "week": 7,
+   "covers": [
+    "Fundamentals in Traditional Art Forms"
+   ],
+   "figures": [
+    {
+     "n": 1,
+     "title": "From the land to the work",
+     "alt": "Four rows from land to material to work. Savanna: cotton, leather, grass, calabash for weaving, leather work, coiled baskets. Forest: hard wood, raffia, palm, camwood for carving, mats, body colour. Rivers and valleys: clay and reeds for pots, figures, mats. Mines and trade: tin, copper, iron and glass beads for casting, forging and beadwork."
+    }
+   ]
+  },
+  {
+   "objectives": "By the end of the lesson, students should be able to:\n1. describe motifs from six Nigerian traditions.\n2. apply five moves to one motif.\n3. construct a band of two strands that go over and under.\n4. read positive and negative shape in a pattern.\n5. design a border for a calabash or wall and name its source.",
+   "materials": "Squared paper, pencil, ruler, black pen, thin card, scissors, two strips of paper in different colours.",
+   "previous_knowledge": "From SS 1 students know motif, symbol, five old sources and the rules of respect; they know the features of traditional art.",
+   "introduction": "Take the two strips and cross them again and again, over and under, before the eyes of the class. \"I have invented nothing. This band runs round gowns in Kano, over plaques in Benin and over carved doors in Yorubaland. Why does a thing so simple look so rich?\" Because the eye follows a path and cannot find its end.",
+   "presentation": "Step 1: Where they sit. A decorative motif makes a surface speak. Collect with the class, as in Figure 1.\nHausa: knots and interlaced lines on gowns, leather, fronts of houses.\nYoruba: interlace, birds, combs and leaves on doors, trays, adire.\nIgbo: uli curves; on carved panels and doors sharp stars and cut lines.\nBenin: guilloche, that is a band of two waves that cross; leopard, fish.\nTiv, Nupe, Fulani and others: stripes and squares on cloth, cut patterns on brass and calabash.\nEfik, Ejagham and neighbours: nsibidi signs.\nOne motif often lives with several peoples; neighbours learned from one another by trade and marriage.\n\nStep 2: Five moves. Cut one simple shape from card, 3 cm wide: a leaf, a comb, a lizard's foot. On squared paper make a row with each move.\nShift: again and again, same direction.\nMirror: left and right change.\nTurn: by a quarter or a half.\nChange of size: large, small, large.\nChange of ground: black on white, then white on black.\nWhich row marches, which dances? Two moves together give new bands.\n\nEnd of the first period.\n\nStep 3: Over and under. Construct a plait of two strands as in Figure 2. 1. Rule a band of 3 cm × 18 cm and mark every 3 cm. 2. Draw a wave that touches the upper edge at 0, 6, 12 and 18 cm and the lower edge at 3, 9 and 15 cm. 3. Draw a second wave the other way round. 4. Give both a second line, 6 mm beside the first. 5. At the crossings let strand A go over, then under, then over; rub out what lies below. 6. Fill the eyes with a dot. Count: 18 ÷ 3 = 6 crossings. If the rule over, under is broken once, the band looks torn.\n\nStep 4: The shape between. Blacken the ground of your best row and leave the motif white. Suddenly the gaps are figures too. Old masters planned both. In uli the empty space is even larger than the drawing, and it is not \"nothing left to do\" but silence.\n\nStep 5: A border for a place. Task: a border, 24 cm long, for a calabash, a school door or the edge of a gown. Choose one source, one motif, two moves. Motif 3 cm and gap 1 cm: 24 ÷ 4 = 6 motifs. At the corner turn the motif or set a square with a star. Under it write: source, moves, what is my own. Example: \"Interlace after Hausa embroidery, turned at the corner; the dots are mine.\"\n\nStep 6: Jury. Pairs test: equal gaps, clear at 3 m, source named, no secret sign. One improvement each.\n\nBoard summary:\nDecorative motif: single shape that makes a surface speak.\nSources (Figure 1): Hausa knots; Yoruba interlace and birds; Igbo uli and carved stars; Benin guilloche; Tiv, Nupe, Fulani stripes and cuts; nsibidi.\nFive moves: shift, mirror, turn, change of size, change of ground.\nInterlace (Figure 2): over, under, over; 18 cm ÷ 3 cm = 6 crossings.\nPositive shape: the motif. Negative shape: the ground; both are planned.\nBorder: 24 ÷ (3 + 1) = 6 motifs.\nName the source and your own part; no secret signs.",
+   "evaluation": "1. Name motifs of three Nigerian traditions and where they are used.\n2. What are the five moves?\n3. What is a guilloche?\n4. Which rule must an interlaced band keep?\n5. A border is 45 cm long; motif 4 cm, gap 1 cm. How many motifs fit?\n6. What is negative shape, and why is it planned?\n7. What do you write under a design that uses an old motif?\nAnswers:\n1. E.g. Hausa knots on gowns, uli curves on walls, Benin bands on plaques.\n2. Shift, mirror, turn, change of size, change of ground.\n3. A band of two waves that cross each other.\n4. Each strand goes over and under in turn.\n5. 45 ÷ 5 = 9 motifs.\n6. The shape of the ground between the motifs; it is seen as well and gives rest and rhythm.\n7. The source and what is my own.",
+   "conclusion": "Lay all borders end to end round the room. Walk along them with a finger. Where the finger stumbles, there is work for tomorrow.",
+   "assignment": "1. Draw the plait of two strands again, 5 cm × 30 cm, with a mark every 5 cm. How many crossings has it?\n2. Find a border at home, on cloth, basket, gate or plate. Draw one motif and write which moves were used.\n3. Design a band from the first letter of your name with two moves.\nAnswers:\n1. 30 ÷ 5 = 6 crossings.",
+   "topic": "Indigenous Decorative Motifs at Work",
+   "subtopic": "How a motif is turned, linked and changed into a band",
+   "minutes": 80,
+   "id": "s2-visual-art-2025-2-08",
+   "term": 2,
+   "week": 8,
+   "covers": [
+    "Indigenous Decorative Motifs"
+   ],
+   "figures": [
+    {
+     "n": 1,
+     "title": "Motifs from six traditions",
+     "alt": "Six simplified drawings: an interlaced knot (Hausa), two birds back to back (Yoruba), an uli curve with dots (Igbo), a guilloche band (Benin), stripes and squares (Tiv, Nupe), two arcs that meet (nsibidi, Efik and Ejagham)."
+    },
+    {
+     "n": 2,
+     "title": "A plait of two strands",
+     "alt": "Above: two waves run against each other between marks at 0, 3, 6 to 18 cm; they cross six times. Below: the waves have become bands; strand A goes over at the first crossing, under at the second, over at the third and so on. Dots fill the eyes."
+    }
+   ]
+  },
+  {
+   "objectives": "By the end of the lesson, students should be able to:\n1. distinguish structural and surface design.\n2. describe seven approaches with an example each.\n3. choose an approach for a given order.\n4. make a sampler with resist, print and stitch.\n5. calculate dye and cost for a number of pieces.",
+   "materials": "For each group: four pieces of white cotton of 20 cm × 20 cm, needle, coloured thread, scraps of cloth, a potato or foam block, fabric or poster colour, cold starch paste, brush, iron used by the teacher.",
+   "previous_knowledge": "From SS 1 students know stitched and tied adire and relief printing; they can turn a motif into a band.",
+   "introduction": "Pass round a printed cloth, a woven striped one and an embroidered cap. \"Turn each over.\" The print is pale behind, the woven pattern is the same or changed in colour, the embroidery shows knots. \"The back tells the truth. How did the pattern come into this cloth?\"",
+   "presentation": "Step 1: In or on. In structural design the pattern is made while the cloth is made: weaving with coloured threads, knitting, lace. In surface design the pattern is put on a finished cloth. The back of the cloth is the first witness.\n\nStep 2: Seven approaches. Fill the table of Figure 1 with the class.\n1. Weaving: coloured warp and weft; aso-oke, Akwete.\n2. Dyeing with resist: tie, stitch, starch, or wax as in batik.\n3. Printing: block, screen, roller; ankara.\n4. Painting by hand with brush or feather.\n5. Embroidery: patterns of stitches; the front of a babban riga.\n6. Applique and patchwork: pieces sewn on or together; old horse covers and masquerade costumes.\n7. Digital printing: a design from the computer is sprayed on cloth.\nAsk of each: How many colours? How many equal pieces? How long for one?\n\nStep 3: Choose. 300 metres of school cloth; one gown for a chief; twelve scarves, all different; a flag with a sharp emblem; a large costume from scraps. Answers with reasons: roller or screen; embroidery; resist or hand painting; applique; patchwork.\n\nEnd of the first period.\n\nStep 4: The sampler. A sampler is a trial cloth that shows techniques. Groups of four share the work; each makes one square with the same motif, for instance a leaf.\nSquare A, paste resist: paint the motif thickly with cold starch paste. When it is dry, brush colour over it. Later soak, scrape off the paste, and the leaf is light.\nSquare B, print: dab colour on the block, press straight down, lift; six prints in half drop.\nSquare C, stitch: running stitch round the leaf, satin stitch inside, a vein in back stitch.\nSquare D, applique: cut the leaf with 5 mm to spare, fold the edge under, sew with small slanting stitches.\nThen the four are joined to a cloth of 38 cm × 38 cm, if every seam takes 1 cm on both sides: 20 + 20 - 2 = 38 cm.\n\nStep 5: One leaf, four voices. Hang up the samplers. Which edge is sharpest, which softest? Which square could be made a hundred times by tomorrow, which only once?\n\nStep 6: Count an order. 40 table cloths of 250 g each are to be dyed; 30 g of dye are needed for 1 kg. 40 × 250 = 10,000 g = 10 kg; 10 × 30 = 300 g of dye. A packet of 50 g costs ₦900: 300 ÷ 50 = 6 packets, 6 × 900 = ₦5,400, that is 5,400 ÷ 40 = ₦135 a cloth. Dye water goes on bare ground far from wells and streams, never into them.\n\nBoard summary:\nStructural design: made with the cloth (weaving, knitting). Surface design: put on the finished cloth.\nSeven approaches (Figure 1): weaving, resist dyeing, printing, hand painting, embroidery, applique and patchwork, digital printing.\nChoose by: number of pieces, colours, time, edge, price.\nSampler: trial cloth with several techniques.\nPaste resist: starch keeps the colour away.\nSeam: 20 + 20 - 2 = 38 cm.\nOrder: 10 kg × 30 g = 300 g of dye = 6 packets = ₦5,400, ₦135 a cloth.\nLook at the back: it shows the way of making.",
+   "evaluation": "1. What is the difference between structural and surface design?\n2. Name five approaches with one example each.\n3. What does the starch do in paste resist?\n4. Which approach suits (a) 500 equal T-shirts (b) one precious gown?\n5. How can you see that a pattern was woven and not printed?\n6. 25 shirts of 200 g each are dyed with 30 g of dye for 1 kg. How much dye is needed?\nAnswers:\n1. Structural design is made together with the cloth; surface design is put on the finished cloth.\n2. E.g. weaving: aso-oke; resist: adire; printing: ankara; embroidery: gown; applique: costume.\n3. It keeps the colour away, so that the motif stays light.\n4. (a) Screen or digital printing. (b) Embroidery or hand painting.\n5. The pattern goes through; threads themselves are coloured, also on the back.\n6. 25 × 200 = 5,000 g = 5 kg; 5 × 30 = 150 g.",
+   "conclusion": "Lay the three cloths of the introduction with the back upwards. The class names the approach of each and one that is still missing.",
+   "assignment": "1. Finish your square and write a label: motif, approach, material, time.\n2. Look at five cloths at home, front and back. Name the approach of each.\n3. Design a school scarf: motif, approach, colours, and why you chose this approach.",
+   "topic": "Textile Design Approaches",
+   "subtopic": "Seven ways to put a design on or into cloth, and a sampler",
+   "minutes": 80,
+   "id": "s2-visual-art-2025-2-09",
+   "term": 2,
+   "week": 9,
+   "covers": [
+    "Textile Design Approaches"
+   ],
+   "figures": [
+    {
+     "n": 1,
+     "title": "Seven approaches compared",
+     "alt": "A table of seven approaches. Weaving is structural, in the cloth; resist dyeing, printing, hand painting, embroidery, applique and digital printing are put on the cloth. It gives the kind of edge and what each is good for."
+    }
+   ]
+  },
+  {
+   "id": "s2-visual-art-2025-2-10",
+   "term": 2,
+   "week": 10,
+   "topic": "Textile Design",
+   "subtopic": "Repeat patterns for cloth",
+   "minutes": 80,
+   "covers": [
+    "Textile Design Approaches"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. explain motif, unit and repeat.\n2. draw four kinds of repeat.\n3. make a unit whose edges join without a gap.\n4. calculate how many repeats fit on a cloth.",
+   "materials": "Squared paper, tracing paper or thin white paper, pencil, scissors, sticky tape, two colours, pieces of printed cloth.",
+   "previous_knowledge": "Students can turn and link a motif, know seven ways of textile design and know printing with a block.",
+   "introduction": "Pass round pieces of ankara cloth. \"Find the place where the pattern begins again. Put one finger on a flower and another on the next flower of exactly the same kind.\" Students find that the cloth, five metres long, is one picture that returns again and again.",
+   "presentation": "Step 1: Words. A motif is the single figure, for example a bird. The unit, or repeat, is the smallest piece of the pattern which is repeated: it may hold one motif or many. The size of the unit depends on the machine: the distance round the printing roller, or the width of the screen.\n\nStep 2: Four repeats. Draw Figure 1.\nFull drop: units stand straight beside and below each other, like a chess board without colours.\nHalf drop: every second column is moved down by half a unit. The eye runs in slanting lines; cloth looks lively and joints are hidden. It is the most used in dress cloth.\nBrick: every second row is moved sideways by half a unit, like blocks in a wall.\nMirror: every second unit is turned round.\nStudents draw all four with one simple leaf in boxes of 2 cm.\nEnd of the first period.\n\nStep 3: A unit without a seam. Show the cutting trick of Figure 2.\n1. Draw a motif in the middle of a square of 10 cm; do not touch the edges.\n2. Cut the square from top to bottom through the middle and change the two halves, left to right.\n3. Join with tape. The outer edges now fit each other.\n4. Cut from left to right and change top and bottom halves. Tape again.\n5. Now the old corners meet in the middle. Fill the empty place with small motifs, again without touching the edges.\nTrace the unit four times. Lines run from one unit to the next without a break.\n\nStep 4: Calculate. A cloth is 120 cm wide and 5 m long. The unit is 15 cm wide and 20 cm high. Across: 120 ÷ 15 = 8. Along: 500 ÷ 20 = 25. Together 8 × 25 = 200 units. If the unit were 14 cm wide, 120 ÷ 14 is about 8.6, and the pattern would be cut at the edge; designers avoid this.\n\nStep 5: Colour ways. The same design is printed in several colour schemes, called colour ways. Students colour two units: one for a wedding, one for work clothes. Remember that each colour needs its own screen or roller, so few colours are cheaper. Large motifs suit wide wrappers and curtains, small ones suit shirts and children.\n\nBoard summary:\nMotif: the single figure. Unit (repeat): smallest piece that is repeated.\nKinds of repeat:\nfull drop: straight rows and columns\nhalf drop: every second column half a unit lower\nbrick: every second row half a unit sideways\nmirror: every second unit turned round\nUnit without a seam: draw, cut through the middle, change the halves, tape, fill the new middle.\nNumber of units = (width ÷ width of the unit) × (length ÷ height of the unit).\nExample: 120 cm × 500 cm with a unit of 15 cm × 20 cm: 8 × 25 = 200.\nColour way: the same design in other colours.\nDrawings: four repeats (Figure 1), cutting trick (Figure 2).",
+   "evaluation": "1. What is the difference between a motif and a unit?\n2. How does a half drop differ from a brick repeat?\n3. Why are the halves of the unit changed round?\n4. A cloth is 90 cm wide and 4 m long. The unit is 15 cm × 25 cm high. How many units are printed?\n5. What is a colour way?\n6. Why does a design with six colours cost more than one with two?\nAnswers:\n1. The motif is one figure; the unit is the piece of the pattern that is repeated and may hold several motifs.\n2. In the half drop columns move up or down by half a unit; in the brick repeat rows move sideways.\n3. The outer edges then fit together, and no seam is seen.\n4. 90 ÷ 15 = 6; 400 ÷ 25 = 16; 6 × 16 = 96.\n5. The same design in another set of colours.\n6. Every colour needs its own screen, block or roller and its own printing step.",
+   "conclusion": "Join the units of one row of students to a large cloth on the wall. Search for seams that can still be seen and repair one together.",
+   "assignment": "1. Find a printed cloth at home, measure its unit and name the kind of repeat.\n2. Finish a unit of 10 cm × 10 cm and repeat it four times in a half drop.\n3. A curtain is 150 cm × 200 cm and the unit is 25 cm × 40 cm high. Calculate the number of units.\nAnswers:\n3. 150 ÷ 25 = 6; 200 ÷ 40 = 5; 6 × 5 = 30 units.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Four kinds of repeat",
+     "alt": "Full drop: leaves in straight rows. Half drop: every second column is half a unit lower. Brick: every second row is moved sideways by half a unit. Mirror: every second leaf is turned round."
+    },
+    {
+     "n": 2,
+     "title": "Cutting trick for a unit without a seam",
+     "alt": "1 a motif in the middle of a square is cut from top to bottom; 2 the halves are changed and the square is cut across; 3 the halves are changed again and a star fills the empty middle; 4 six units side by side show whole motifs without a seam."
+    }
+   ],
+   "from": "s2-visual-art-3-08"
+  },
+  {
+   "id": "s2-visual-art-2025-2-11",
+   "term": 2,
+   "week": 11,
+   "topic": "Nigerian Traditional Art",
+   "subtopic": "Masks and carved figures: form and use",
+   "minutes": 80,
+   "covers": [
+    "Fundamentals in Traditional Art Forms",
+    "Sculpture"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. explain the difference between face mask, helmet mask and headdress.\n2. describe four Nigerian masks and two carved figures with people and use.\n3. analyse a mask by form, material and purpose.\n4. design a paper mask with a chosen character.",
+   "materials": "Cardboard, scissors, pencils, colours, raffia or paper strips, string, glue; pictures of masquerades if there are any.",
+   "previous_knowledge": "Students know the old art cultures of Nigeria, the features of traditional art and carving.",
+   "introduction": "Ask who has seen a masquerade. Collect three sentences about it: the sound, the movement, the crowd. \"In a museum the same mask hangs silent on a wall. What is missing?\" Music, costume, dance and people. \"So when we study a mask, we study only one part of a performance.\"",
+   "presentation": "Step 1: Three ways to wear a mask. Draw Figure 1. A face mask covers the face only. A helmet mask is a hollow block over the whole head. A headdress or crest sits on top of the head, and a cloth covers the face. The way of wearing explains the form: a crest is seen from below and from all sides.\n\nStep 2: Four examples.\nGelede (Yoruba, south-west): worn on top of the head with rich cloths. The calm face often carries a scene above it, such as traders, animals or a joke about bad behaviour. The dance honours the power of mothers and elderly women.\nEpa (Yoruba of Ekiti): a heavy helmet with a simple pot-shaped face below and a tall scene above, for example a warrior on a horse or a mother with children. To dance under it is a test of strength.\nAgbogho mmuo, maiden spirit (Igbo, Nri and Awka area): a white face with fine features and high hair with combs, worn by men who dance the ideal of a young woman.\nSkin-covered crest (Ejagham, Cross River): a wooden head covered with animal skin, very lifelike.\nSpeak of the beliefs of others with respect. Students need not share them to describe the work rightly.\nEnd of the first period.\n\nStep 3: Carved figures. Ikenga (Igbo): a figure with horns, the sign of a man's strength and success by his right hand. Ibeji (Yoruba): small twin figures that were cared for when a twin had died; the head is large and carefully dressed, because the head is the seat of character. Both figures belonged to a person or family, not to a gallery.\n\nStep 4: Analyse. Write four headings: people, form, material, purpose. Work the example Gelede with the class, then groups do the others. Useful words: symmetrical, hollow, pierced, projecting, stylised, scarification.\n\nStep 5: Design a mask. Each student chooses a character, for example a wise judge, a greedy trader or a proud cock, and decides which lines express it: calm curves, sharp angles, deep eyes. Fold the cardboard for symmetry, cut, cut a dart in the forehead and chin to give depth, add raffia. The holes for the eyes are marked and cut on the table, never on the face.\n\nBoard summary:\nFace mask: covers the face. Helmet mask: over the whole head. Headdress (crest): on top of the head.\nGelede (Yoruba): calm face with a scene above; honours mothers.\nEpa (Yoruba of Ekiti): heavy helmet with a tall scene.\nAgbogho mmuo (Igbo): white maiden face with high hair, danced by men.\nEjagham crest (Cross River): wooden head covered with skin.\nIkenga (Igbo): horned figure, strength and success.\nIbeji (Yoruba): small twin figures.\nA mask is one part of a performance with costume, music and dance.\nAnalysis: people, form, material, purpose.\nDrawing: three ways to wear a mask (Figure 1).",
+   "evaluation": "1. What is the difference between a face mask and a helmet mask?\n2. Which people dance Gelede, and whom does the dance honour?\n3. Who wears the white maiden mask?\n4. What do the horns of Ikenga stand for?\n5. Why is a crest carved so that it looks good from all sides?\n6. What is lost when a mask hangs in a museum?\nAnswers:\n1. A face mask covers only the face; a helmet mask goes over the whole head.\n2. The Yoruba; mothers and elderly women.\n3. Men who dance the ideal of a young woman.\n4. Strength and success.\n5. It is worn on top of the head and turns with the dancer, so people see it from every side.\n6. Costume, music, movement and the people for whom it was made.",
+   "conclusion": "Students hold up their paper masks. The class guesses the character and names the line or shape that shows it.",
+   "assignment": "1. Finish the mask. Write under it: character, three features, why you chose them.\n2. Ask an older person which masquerades or carved objects belonged to your area and when they were used. Write five sentences with respect.\n3. Draw a table with people, name, form and use for five works of this lesson.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Three ways to wear a mask",
+     "alt": "Three dancers from the side. A face mask tied in front of the face; a helmet mask over the whole head with a small figure above; a headdress on top of the head, with a cloth that covers the face."
+    }
+   ],
+   "from": "s2-visual-art-2-05"
+  },
+  {
+   "objectives": "By the end of the lesson, students should be able to:\n1. describe the way from fruit to vessel.\n2. explain six techniques of calabash decoration.\n3. name places in Nigeria where the craft is known.\n4. divide a round form into equal parts.\n5. decorate a half calabash or a substitute without fire.",
+   "materials": "Half calabashes, or bowls of paper pulp, or coconut shells; string, pencil, nail, old spoon, sandpaper, brown and black colour, brush, damp cloth.",
+   "previous_knowledge": "Students can design a border and know carving, traditional motifs and the rule of cutting away from the body.",
+   "introduction": "Knock on a dry calabash close to the ear of a student, then let it swim in a basin. \"It is light, tight, round and grows on the ground for nothing. Name its jobs.\" Ladle, bowl, float, drum, lamp, bottle, hat, rattle. \"The potter needs fire and the carver a tree. This artist needs a garden and patience.\"",
+   "presentation": "Step 1: From fruit to vessel. The calabash is the hard dry fruit of a climbing plant, the bottle gourd; the round shells of the calabash tree are used in the same way. 1. Harvest when the stalk is dry. 2. Cut or make a hole. 3. Soak for days until the inside is soft. 4. Scrape out flesh and seeds; the smell is strong. 5. Scrape off the thin outer skin. 6. Dry in the shade; wash and rub smooth.\n\nStep 2: Six techniques. Draw Figure 1.\nScraping: the skin is taken off beside the motif; two tones, no depth.\nCarving: the ground is cut away, the motif stands in low relief.\nPressure engraving: a point draws fine lines into the surface.\nScorching: parts are browned by heat.\nPyro-engraving: lines are burnt in with a red-hot blade.\nColouring: dyed, painted, or rubbed with black or white, so that lines appear.\nMost masters join two or three.\n\nStep 3: Where? Oyo in the south-west is known for finely carved and scraped calabashes. In the north-east Tera and Bura artists burn dark lines with hot blades. Fulani women cover milk bowls with engraved patterns; some calabashes are first dyed deep red. A decorated calabash carries milk, food and gifts at a wedding, and it hangs on the wall as the pride of the house. Nobody has to know a secret in order to admire it; but ask the owner what the pattern is called.\n\nEnd of the first period.\n\nStep 4: Divide the round. A bowl measures 60 cm round the rim. For 5 equal fields: 60 ÷ 5 = 12 cm. Lay a string round the rim, cut it, fold or measure it, and mark the points. From each point a string runs over the bottom to find the middle. Draw Figure 2 and pencil the bands: a narrow one at the rim, a wide one below, a star at the bottom. A pattern drawn on flat paper is too wide near the bottom, because the fields become narrow there; so motifs grow smaller towards the middle.\n\nStep 5: Work without fire. 1. Draw lightly on the shell. 2. Hold it in a nest of cloth on the table, not on the knee. 3. Scratch the outline with a nail, short strokes, away from the hand that holds. 4. Scrape the ground beside the motif with the edge of a spoon or with sandpaper. 5. Rub dark colour into the lines and wipe the surface at once; the lines stay dark. 6. Polish with a drop of cooking oil. On paper bowls paint the ground brown and scratch or draw the lines in light colour. The teacher may show one burnt line outside with a hot nail in a wooden handle; students watch from two metres.\n\nStep 6: Turn it. A calabash is a picture without beginning. Turn the works slowly. Is there a jump where the pattern meets itself? How was it hidden? Then sweep up dust and wash hands.\n\nBoard summary:\nCalabash: hard dry fruit of the bottle gourd; vessel, instrument, lamp, gift.\nWay: harvest dry, cut, soak, scrape out, scrape the skin, dry, smooth.\nTechniques (Figure 1): scraping, carving, pressure engraving, scorching, pyro-engraving, colouring.\nKnown for it: Oyo (carving, scraping); Tera and Bura in the north-east (burnt lines); Fulani women (engraved milk bowls).\nDivision (Figure 2): 60 cm ÷ 5 = 12 cm; motifs grow smaller towards the bottom.\nHold in a nest of cloth; scratch away from the hand; heat only by the teacher.",
+   "evaluation": "1. What is a calabash?\n2. Put in order: scrape out, dry, harvest, soak, cut.\n3. What is the difference between scraping and carving?\n4. What does pyro-engraving mean?\n5. Name two places or peoples known for decorated calabashes and their technique.\n6. The rim measures 72 cm and shall have 8 fields. How wide is each at the rim?\n7. Why do motifs become smaller towards the bottom?\nAnswers:\n1. The hard dry fruit of a climbing plant, used as vessel or instrument.\n2. Harvest, cut, soak, scrape out, dry.\n3. Scraping only takes off the skin and gives two tones; carving cuts the ground deeper, so the motif stands in relief.\n4. Lines are burnt in with a red-hot blade or point.\n5. E.g. Oyo: carving and scraping; Tera or Bura: burnt lines; Fulani: engraving.\n6. 72 ÷ 8 = 9 cm.\n7. The fields become narrower there.",
+   "conclusion": "The bowls stand on their rims like a small village. The visitor of the day, one student, may knock on three doors and say which house was built with most patience.",
+   "assignment": "1. Finish the inside or the bottom star and write a label with your technique.\n2. Collect at home five uses of a calabash or shell and one proverb or song about it.\n3. A bowl of 66 cm round the rim shall have motifs of 5 cm with gaps of 1 cm. How many fit?\nAnswers:\n3. 66 ÷ 6 = 11 motifs.",
+   "topic": "Calabash Decoration",
+   "subtopic": "From the fruit to the vessel: six ways of drawing on a round skin",
+   "minutes": 80,
+   "id": "s2-visual-art-2025-3-01",
+   "term": 3,
+   "week": 1,
+   "covers": [
+    "Calabash Decoration"
+   ],
+   "figures": [
+    {
+     "n": 1,
+     "title": "Six ways to decorate a calabash",
+     "alt": "Six half calabashes. Scraping leaves darker leaves on a paler ground; carving makes leaves stand up; pressure engraving gives thin lines; scorching browns round parts; pyro-engraving gives thick dark zigzag lines; colouring shows light dots on a dyed ground."
+    },
+    {
+     "n": 2,
+     "title": "The round divided into five fields",
+     "alt": "A bowl seen from below. Five marks on the rim, 12 cm apart, are joined with the middle. A narrow band runs along the rim, a star sits at the bottom; in each field the motifs grow smaller towards the middle."
+    }
+   ]
+  },
+  {
+   "objectives": "By the end of the lesson, students should be able to:\n1. explain mural and body decoration in traditional life.\n2. describe wall painting and relief of three Nigerian regions.\n3. name four kinds of body decoration with their materials.\n4. design one pattern for a wall and for a hand.\n5. judge dangers and questions of respect.",
+   "materials": "Brown or grey paper for a wall field, outline drawings of a hand on paper, earth colours or poster colour, brushes, thin sticks, chalkboard.",
+   "previous_knowledge": "Students know uli and Hausa motifs, borders and home-made colours.",
+   "introduction": "Draw round your own hand on the board. Beside it draw a wall with a door. \"Both are surfaces that others see before we speak. In many of our villages the same women painted both. Where would you begin on the hand, and where on the wall?\"",
+   "presentation": "Step 1: Two surfaces. A mural is a picture or pattern on a wall. Body decoration is the change of the skin or hair for beauty, feast or a message. They share motifs and hands, but not time: a wall lasts until the next rains, a painted hand one or two weeks.\n\nStep 2: Three regions of walls. Draw Figure 1.\nNorth, for example Zaria and Kano: builders form relief patterns in the last coat of plaster round the entrance, where guests arrive: knots, interlace, zigzags, today also clocks or bicycles.\nSouth-east: Igbo women painted clay walls with uli in black, white, yellow and red earth; long curves, small signs, wide empty space. Often a group worked together before a feast.\nSouth-west: painted shrines and palaces, and houses with bands of colour; the painters renew the picture for the festival.\nWhy is it renewed? Rain washes earth colour away. Renewing also keeps the skill alive.\n\nStep 3: Four kinds on the body.\nPainting: uli, the juice of a plant that turns dark on the skin and fades in about a week; camwood for a red glow; white kaolin.\nLalle (henna): paste of leaves; Hausa, Fulani, Kanuri and others decorate hands and feet for weddings and feasts.\nHair and beads: plaited forms, coral, waist and neck beads.\nMarks cut into the skin: in former times a sign of family or town. They hurt, can carry infections and stay for ever; for children the law and health workers are against them. We only speak about them and mock nobody who has them.\n\nEnd of the first period.\n\nStep 4: From wall to hand. The rule of a wall: large, seen from five steps, follows door and corner. The rule of a hand: small, follows fingers, stops at the joints. Each student designs one motif in uli or knot style and uses it twice: on a paper wall of 40 cm × 30 cm beside a drawn door, and on the paper hand. What had to change? Size, number, direction. If the motif is 12 cm on the wall and 2 cm on the hand, the scale is 12 ÷ 2 = 6 to 1.\n\nStep 5: Work in the old order. Groups of four paint one wall field together. 1. Smooth ground in one earth colour. 2. The oldest hand, today the most careful one, sets the first long line. 3. The others answer it, each from one side. 4. Nobody fills everything; one third stays empty. Of 40 × 30 = 1,200 cm² about 400 cm² remain free.\n\nStep 6: Safe and respectful. \"Black henna\" often holds a strong hair dye that can burn the skin; real henna is brown-red. Needles, unknown pastes and shared blades are dangerous. In class we paint paper, not skin. And: patterns of a shrine or secret society are not decoration for fun.\n\nBoard summary:\nMural: picture or pattern on a wall. Body decoration: change of skin or hair for beauty, feast or message.\nNorth: relief in plaster round the entrance. South-east: uli in black, white, yellow, red. South-west: painted shrines, palaces (Figure 1).\nBody: painting (uli, camwood, kaolin), lalle (henna), hair and beads, skin marks (former times; painful, dangerous).\nWall: large, follows the door. Hand: small, follows the fingers.\nScale: 12 ÷ 2 = 6 to 1.\nOne third stays empty.\nDanger: \"black henna\", needles, shared blades.",
+   "evaluation": "1. What do mural and body decoration have in common, and what divides them?\n2. Where on a Hausa house is most decoration found, and why?\n3. Which four colours were used for uli walls?\n4. What is lalle made of, and when is it used?\n5. Why do we warn against \"black henna\"?\n6. A motif is 15 cm on a wall and 2.5 cm on a hand. Find the scale.\n7. Why were old walls painted again and again?\nAnswers:\n1. Common: motifs, makers, feast; different: size, how long they last, the surface.\n2. Round the entrance, where guests arrive.\n3. Black, white, yellow and red.\n4. Paste of henna leaves; for weddings and feasts.\n5. It often holds a strong hair dye that can burn the skin.\n6. 15 ÷ 2.5 = 6 to 1.\n7. Rain washes the colour away; and the young learn the skill by it.",
+   "conclusion": "Hang the wall fields side by side as one long street and lay the paper hands below. Visitors look for the pairs: which hand belongs to which house? Wash brushes and hands.",
+   "assignment": "1. Ask an older person how houses, hands or hair were decorated for a feast in former days. Write six sentences.\n2. Design a wall band for the entrance of your school in the manner of one region, and name the region.\n3. Write a warning of five sentences to a friend who wants to use \"black henna\" for a birthday.",
+   "topic": "Traditional Mural and Body Decoration",
+   "subtopic": "Two skins for one language: the wall and the human body",
+   "minutes": 80,
+   "id": "s2-visual-art-2025-3-02",
+   "term": 3,
+   "week": 2,
+   "covers": [
+    "Traditional Mural and Body Decoration"
+   ],
+   "figures": [
+    {
+     "n": 1,
+     "title": "Three walls",
+     "alt": "Three walls with a door. North: knots and zigzags in raised plaster round the entrance. South-east: uli with long curves, few signs and much empty space. South-west: painted bands with dots and birds above them."
+    }
+   ]
+  },
+  {
+   "id": "s2-visual-art-2025-3-03",
+   "term": 3,
+   "week": 3,
+   "topic": "Traditional Craft of Weaving",
+   "subtopic": "Spinning and weaving",
+   "minutes": 80,
+   "covers": [
+    "Traditional Craft of Weaving"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. explain how fibre becomes yarn.\n2. name the parts of a spindle and a loom.\n3. draw plain, twill and satin weave.\n4. calculate the number of warp threads for a cloth.",
+   "materials": "Cotton wool or raw cotton, a stick of 25 cm with a clay ball or potato slice as whorl, coloured paper strips 1 cm wide, card loom, thick yarn, squared paper.",
+   "previous_knowledge": "From junior school students know the card loom; they know structural design and Akwete cloth.",
+   "introduction": "Give each student a bit of cotton wool. \"Pull it.\" It tears at once. \"Now pull a little and twist at the same time.\" A thread appears that can carry a pencil. \"You have just repeated one of the oldest inventions, and you wear it on your body.\"",
+   "presentation": "Step 1: From fibre to yarn. Fibres: cotton (plant hair), wool (sheep), silk (silkworm), raffia (leaf), nylon (factory). Cotton is picked, the seeds are taken out (ginning), the fibres are combed into one direction (carding) and spun. Spinning means drawing out fibres and twisting them, so that they hold each other. Two threads twisted together make a ply, which is stronger.\n\nStep 2: The spindle. Draw Figure 1. The parts are the stick, the whorl, a weight that keeps it turning, and the hook or notch. Tie on a thread, lay loose cotton on its end, turn the spindle like a top and let it hang while the hand draws out the fibres. The twist runs up into them. Wind up the thread and begin again. Students try it in pairs.\n\nStep 3: The loom. Weaving crosses two sets of threads: the warp, stretched along the loom, and the weft, carried across. The heddles lift every second warp thread; the gap is the shed. The shuttle takes the weft through the shed; the beater or reed presses it against the cloth. In Nigeria women often use the upright loom for wide cloth, for example at Akwete in Abia State and at Okene in Kogi State. Men weave long narrow strips on the horizontal treadle loom, for example aso-oke at Iseyin in Oyo State; the strips are sewn together.\nEnd of the first period.\n\nStep 4: Three weaves. Draw Figure 2 on squared paper; a dark square means that the warp lies on top.\nPlain: over 1, under 1. Strong, same on both sides.\nTwill: over 2, under 2, and each row moves on by one thread, so a slanting line appears. Jeans are of a twill weave.\nSatin: the thread runs over several and under one, and the binding points lie apart. Smooth and shining, but it catches easily.\nStudents weave the first two with paper strips.\n\nStep 5: Calculate. A strip shall be 12 cm wide with 10 warp threads for each cm: 12 × 10 = 120 threads. The cloth shall be 1.8 m wide: 180 ÷ 12 = 15 strips. The warp is cut longer than the cloth, for example 10% more for knots and shrinking: for 4 m: 4 × 1.1 = 4.4 m. Yarn for one strip: 120 × 4.4 = 528 m.\n\nStep 6: Design a strip. Students colour a strip of 12 × 24 squares: warp stripes first, then blocks of weft. They write the order of colours, for example 20 blue, 10 white, 60 blue, 10 white, 20 blue. Check: the sum is 120.\n\nBoard summary:\nFibre: cotton, wool, silk, raffia, nylon.\nCotton: picking, ginning (seeds out), carding (combing), spinning.\nSpinning: drawing out and twisting. Ply: threads twisted together.\nSpindle: stick, whorl, hook.\nWeaving: crossing warp (lengthwise) and weft (across).\nLoom: warp beam, heddles (lift threads), shed (gap), shuttle (carries the weft), beater (presses).\nUpright loom: wide cloth, for example Akwete. Horizontal loom: narrow strips, for example aso-oke.\nWeaves: plain (over 1, under 1), twill (slanting lines), satin (long floats, shining).\nWarp threads = width × threads for each cm. Example: 12 × 10 = 120.\nDrawings: spindle and shed (Figure 1), three weaves (Figure 2).",
+   "evaluation": "1. What is the work of the whorl on a spindle?\n2. Put in order: spinning, ginning, picking, carding.\n3. What is the shed?\n4. How can you tell twill from plain weave?\n5. A strip is 10 cm wide with 14 warp threads for each cm. How many threads are needed?\n6. How many strips of 10 cm give a wrapper 1.6 m wide?\nAnswers:\n1. Its weight keeps the spindle turning evenly.\n2. Picking, ginning, carding, spinning.\n3. The gap between lifted and lowered warp threads through which the shuttle goes.\n4. Twill shows slanting lines; plain weave looks like a chess board.\n5. 10 × 14 = 140 threads.\n6. 160 ÷ 10 = 16 strips.",
+   "conclusion": "Students look at their clothes with a folded paper ring as a \"microscope\" or simply close by and look for plain weave, twill and knitted parts. Count them on the board.",
+   "assignment": "1. Spin a thread of 50 cm by hand from cotton wool and test how many exercise books it can carry.\n2. Draw a twill on squared paper, 12 × 12 squares.\n3. Interview a weaver, tailor or cloth seller about two Nigerian cloths: fibre, place, use. Write eight sentences.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Spindle and loom",
+     "alt": "Left a hanging spindle: loose cotton above, twisted thread, stick, wound yarn and round whorl. Right a loom from the side: warp threads lifted and lowered form a gap, the shed, with the shuttle in it; behind it the beater and the cloth."
+    },
+    {
+     "n": 2,
+     "title": "Plain, twill and satin weave",
+     "alt": "Three grids. Plain weave looks like a chess board, twill shows slanting lines, satin is nearly all dark with scattered light squares."
+    }
+   ],
+   "from": "s3-visual-art-2-08"
+  },
+  {
+   "objectives": "By the end of the lesson, students should be able to:\n1. define basketry and name its materials in Nigeria.\n2. distinguish coiling, plaiting and wickerwork.\n3. match baskets and their uses.\n4. calculate stakes for a wicker base.\n5. weave a small basket and judge it.",
+   "materials": "For each student or pair: a card disc 9 cm wide, or a cut paper cup; flexible stakes (palm midribs, straws or strips of card); raffia, soft palm leaf, strips of cloth or clean cut plastic bags; scissors, water, one or two real baskets.",
+   "previous_knowledge": "Students know warp and weft, plain weave and interlaced bands.",
+   "introduction": "Ask a student to carry ten oranges across the room in his hands. Three roll away. Give him a basket. \"This is one of the oldest inventions of human beings. No machine makes it well to this day: baskets still leave a human hand.\" Pass the basket round. \"Where did the maker begin? Look for the first stitch.\"",
+   "presentation": "Step 1: Meaning and material. Basketry is the craft of making containers, mats and other things by weaving, coiling or plaiting stiff or half-stiff plant material by hand, mostly without a loom. Materials: raffia palm, leaves and midribs of the oil palm, cane (rattan) and bamboo of the forest; grasses, reeds and leaves of the dum palm in the savanna. They are cut, split, dried, sometimes dyed, and made damp before the work, because dry fibres break.\n\nStep 2: Three techniques. Draw Figure 1.\nCoiling: a bundle of grass is laid in a spiral and each round is sewn to the one before. Tight, firm; for grain, lids and trays, much in the north.\nPlaiting: flat strips cross over and under, like a mat. Bags, mats, hats, fans.\nWickerwork: stiff stakes stand like a star, a soft weaver goes in front of one and behind the next. Market baskets, fish traps, chicken coops, chairs of cane.\nLook at the real baskets: which technique? Baskets can join two of them.\n\nStep 3: Form follows use. Why has a basket for tomatoes gaps, one for flour none? Why is the fish trap a cone inside a tube? Why does a load basket have a round rim and a flat base? Groups find the answers: air; nothing may fall through; the fish swims in and does not find the way out; it sits well on the head and stands well on the floor.\n\nEnd of the first period.\n\nStep 4: The odd number. In plain wickerwork with one weaver the number of stakes must be odd; then the weaver goes in front of a stake in one round and behind it in the next. A base of 9 cm has a rim of about 3.14 × 9 = 28 cm. Stakes stand about 2 cm apart: 28 ÷ 2 = 14; we take 15. Figure 2 shows it with fewer stakes: 7 work, 8 do not. Let students test it with their fingers.\n\nStep 5: Weave. 1. Cut 15 slits of equal distance into the rim of the disc, or cut the wall of the cup into 15 strips. 2. Fix the stakes and bend them up. 3. Tuck in the end of the weaver, go in front, behind, in front. 4. Press each round down with a finger. 5. New weaver: let old and new end lie together over three stakes. 6. Change colour after 5 rounds; two colours in turn give small steps. 7. At 6 cm height bend the stakes over the last round and tuck them into the weave. If a round is 1 cm high, six rounds are needed: 6 ÷ 1 = 6. Pull evenly: too tight and the wall leans in, too loose and it opens like a flower.\n\nStep 6: Test. Three questions: Does it stand? Is the rim closed so that nothing pricks? Can it carry an orange over ten steps?\n\nBoard summary:\nBasketry: making containers and mats by weaving, coiling or plaiting stiff plant material by hand.\nMaterials: raffia, palm leaves and midribs, cane, bamboo; grasses, reeds, dum palm. Damp before work.\nTechniques (Figure 1): coiling (spiral, sewn), plaiting (flat strips), wickerwork (stakes and weaver).\nForm follows use: gaps for air, tight for flour, cone for fish.\nOdd number of stakes for one weaver (Figure 2).\nRim 3.14 × 9 = 28 cm; 28 ÷ 2 = 14, so 15 stakes.\nJoining: old and new end together over three stakes.\nEven pull; closed rim.",
+   "evaluation": "1. What is basketry?\n2. Describe coiling, plaiting and wickerwork in one sentence each.\n3. Name two materials of the forest and two of the savanna.\n4. Why are fibres made damp?\n5. Why is the number of stakes odd?\n6. A base is 14 cm wide; the stakes stand 2 cm apart. How many stakes do you take?\n7. Which technique suits (a) a mat (b) a grain store lid (c) a chicken coop?\nAnswers:\n1. Making containers, mats and other things by hand from stiff or half-stiff plant material.\n2. Coiling: a bundle in a spiral is sewn round by round. Plaiting: flat strips cross. Wickerwork: a soft weaver goes round stiff stakes.\n3. E.g. raffia, cane; grass, dum palm.\n4. Dry fibres break when they are bent.\n5. So that the weaver changes from front to back in each new round.\n6. 3.14 × 14 = 44 cm; 44 ÷ 2 = 22, so 21 or 23.\n7. (a) Plaiting. (b) Coiling. (c) Wickerwork.",
+   "conclusion": "Send one orange from basket to basket through the class. Those whose basket holds it may tell the others their secret. Sweep up the fibres; plant rests go to the compost.",
+   "assignment": "1. Finish the basket and add a handle or a lid of card.\n2. Look for three baskets or mats in your street. Draw a piece of each and name the technique and the maker, if you can ask.\n3. Compare a basket and a plastic bowl in five points: material, time, price, life, what is left at the end.",
+   "topic": "Basketry",
+   "subtopic": "Coiling, plaiting and wickerwork, and a small basket of your own",
+   "minutes": 80,
+   "id": "s2-visual-art-2025-3-04",
+   "term": 3,
+   "week": 4,
+   "covers": [
+    "Basketry"
+   ],
+   "figures": [
+    {
+     "n": 1,
+     "title": "Three techniques of basketry",
+     "alt": "Coiling: a bundle laid in a spiral, each round sewn to the one before. Plaiting: flat strips cross over and under. Wickerwork: a soft weaver goes in front of one stiff stake and behind the next."
+    },
+    {
+     "n": 2,
+     "title": "Odd and even number of stakes from above",
+     "alt": "Left: seven stakes in a ring; in the second round the weaver passes each stake on the other side than in the first. Right: eight stakes; the second round takes the same way as the first, so the weave does not hold."
+    }
+   ]
+  },
+  {
+   "id": "s2-visual-art-2025-3-05",
+   "term": 3,
+   "week": 5,
+   "topic": "African Art",
+   "subtopic": "Asante, Bamana and Dogon art in West Africa",
+   "minutes": 80,
+   "covers": [
+    "Ancient Arts of West Africa"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. locate the Asante, Bamana and Dogon peoples.\n2. describe goldweights, kente, the Chiwara headdress and Dogon carving.\n3. explain how each work served its people.\n4. design a small emblem in the spirit of a goldweight proverb.",
+   "materials": "Clay or plasticine, drawing paper, coloured pencils, strips of coloured paper of 2 cm for a kente model, glue.",
+   "previous_knowledge": "From SS 1 students know the Nigerian art cultures and the lost-wax method; they know weaving, masks and relief.",
+   "introduction": "Say a proverb, \"One finger cannot pick up a stone\", and ask students to draw it without words in one minute. Compare the drawings. \"A people in Ghana made such proverbs in brass, so small that they fit on your palm, and used them in trade every day.\"",
+   "presentation": "Step 1: The Asante. They live in the forest region of central Ghana and belong to the Akan peoples. Gold dust was their money for a long time. To weigh it, traders used small brass weights, mostly cast by the lost-wax method. Older weights have geometric patterns; later ones show animals, people and objects that recall proverbs. A trader's weight was a tool, a sculpture and a saying in one. Kente is cloth of silk or cotton woven by men in long narrow strips which are sewn together. Warp and weft give blocks of strong colour, and patterns have names. It was first a cloth of royalty and is now worn at great occasions. Other works: carved stools, which stand for the soul and unity of a people in the royal Golden Stool, and akuaba dolls with a flat round head.\n\nStep 2: The Bamana. They live mainly in Mali. Chiwara is the name of the being, half antelope, that taught people to farm. Young men dance in pairs with carved antelope headdresses fixed to a basket cap, to praise good farmers. Draw Figure 1. The upright type has tall horns, a neck cut into open zigzag lines and a small body. The male and the female go together, because farming needs both. The female often carries a young one on her back. Bamana women also make bogolan, mud cloth: patterns are drawn with mud that is rich in iron on cloth treated with plant dye.\nEnd of the first period.\n\nStep 3: The Dogon. They live along the Bandiagara cliffs in Mali. Their carvers made upright, quiet figures of wood, granary doors with rows of figures, and masks. The Kanaga mask has a tall cross with two bars; dancers wear many such masks at ceremonies for the dead. The forms are geometric: cylinders, sharp edges, straight lines.\n\nStep 4: Compare. Students fill a table: people, country, work, material, purpose. Then ask, \"What do all three share?\" The works move, are used and speak in signs; the body is simplified; the artist is a trained specialist.\n\nStep 5: Proverb in clay. Each student chooses a proverb from his or her own language, draws an emblem of it and models it in clay, not larger than 5 cm, with one geometric border. Others guess the proverb. Group members who finish early paste paper strips to a kente pattern. Students wash their hands after the clay.\n\nBoard summary:\nAsante (Ghana):\ngoldweights: small brass castings for weighing gold dust; many recall proverbs\nkente: narrow strips woven by men and sewn together; patterns have names\nstools; akuaba dolls with flat round head\nBamana (Mali):\nChiwara: antelope headdress danced in pairs to praise farmers\nbogolan: mud cloth\nDogon (Mali, Bandiagara cliffs):\nwooden figures, granary doors, Kanaga mask with a double-barred cross\nShared features: used in daily life or ceremony, simplified forms, meaning in signs, trained makers.\nDrawing: Chiwara pair and Kanaga mask (Figure 1).",
+   "evaluation": "1. In which country do the Asante live, and in which the Bamana and Dogon?\n2. What were goldweights used for?\n3. How is a wide kente cloth made from a narrow loom?\n4. Which animal is seen in the Chiwara headdress, and what does the dance praise?\n5. Describe the Kanaga mask in one sentence.\n6. Name two things that the art of the three peoples has in common.\nAnswers:\n1. Asante in Ghana; Bamana and Dogon in Mali.\n2. For weighing gold dust, which was money.\n3. Long narrow strips are woven and sewn together side by side.\n4. The antelope; it praises farming and good farmers.\n5. A face mask with a tall cross above it that has two bars.\n6. Any two: used in life or ceremony, simplified forms, signs with meaning, trained makers.",
+   "conclusion": "Lay all proverb emblems on one table as a \"trader's box\". Three students pick a weight and tell the proverb in their language and in English.",
+   "assignment": "1. Draw the Chiwara headdress, the Kanaga mask and a stool. Label people and purpose.\n2. Design a kente strip, 4 cm × 20 cm, with three colours. Give the pattern a name and a meaning.\n3. Write five sentences comparing Asante goldweights with the bronzes of Igbo-Ukwu.\nAnswers:\n3. Shared: metal casting by lost wax, fine details. Different: goldweights are small tools of trade with proverbs; Igbo-Ukwu bronzes are older vessels and ornaments of an important person.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Chiwara pair and Kanaga mask",
+     "alt": "Simple drawings. Male antelope crest with curved horns and an open zigzag neck; female crest with straight horns and a young one on the back; Kanaga face mask with a tall cross that has two bars."
+    }
+   ],
+   "from": "s2-visual-art-2-03"
+  },
+  {
+   "id": "s2-visual-art-2025-3-06",
+   "term": 3,
+   "week": 6,
+   "topic": "African Art",
+   "subtopic": "The art of Ancient Egypt",
+   "minutes": 80,
+   "covers": [
+    "Ancient Arts of Egypt, East and Southern Africa"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. state the purpose of much Egyptian art.\n2. explain five rules of the Egyptian figure.\n3. draw a standing figure according to the Egyptian rules.\n4. describe the pyramid, the statue and the painted relief as forms of Egyptian art.",
+   "materials": "Squared paper or paper and ruler, pencils, coloured pencils in red-brown, yellow, blue, green, black.",
+   "previous_knowledge": "Students can draw a figure in natural proportions, enlarge by squares and know kinds of relief.",
+   "introduction": "Ask a volunteer to stand like this: face to the left, both shoulders to the class, legs to the left, one foot in front of the other. The student wobbles and laughs. \"Can you walk so? Hardly. Yet the artists of a great civilisation drew people like this for about three thousand years. They knew exactly why.\"",
+   "presentation": "Step 1: Land and purpose. Ancient Egypt lay along the River Nile in the north-east of Africa. Its civilisation began more than 5,000 years ago and lasted about 3,000 years. Its king was called pharaoh. The Egyptians believed that life goes on after death. Therefore much of their art was made for tombs and temples: food, servants, boats and prayers in pictures were to serve the dead for ever. A picture had to be complete and clear, not to look like a quick view.\n\nStep 2: Rules of the figure. Draw Figure 1 and let students find the rules.\n1. Head from the side, but the eye from the front.\n2. Shoulders from the front.\n3. Hips, legs and feet from the side, one foot before the other.\n4. The most important person is the largest: hierarchical scale.\n5. Fixed proportions, drawn on a grid of squares, so that every workshop drew alike.\nColours were flat, without shading; men were often painted red-brown and women yellowish. Pictures stand in rows one above the other, called registers, and picture writing, hieroglyphs, explains them.\n\nStep 3: Compare. Ask: \"Which view of an eye shows best that it is an eye? Which view of a foot?\" The Egyptian artist took from each part the clearest view. This is a system, not lack of skill; their drawings of birds and fish are very exact.\nEnd of the first period.\n\nStep 4: Three great forms. Architecture: the pyramids of Giza are royal tombs of stone, more than 4,500 years old. Sculpture: statues of stone or wood look straight ahead, the body is still, arms stay close to the block, and the left foot is often a step in front. We call this look frontality. Relief: pictures cut into limestone walls, low or sunk into the surface, and then painted.\n\nStep 5: Draw by the rules. Students draw a standing person 18 cm high on a light grid of squares of 1 cm. The figure has 18 squares from the sole to the hairline; the knee lies at about 6 squares, the hip at about 9 to 10, the shoulder at about 16. The person holds something from our own time, for example a phone or a school bag. Beside it they write the name in picture signs of their own and colour flat with four colours and a dark outline.\n\nStep 6: Look back. Neighbours check the five rules. Ask: \"Which modern signs also use the clearest view instead of the natural one?\" Traffic signs and toilet signs do.\n\nBoard summary:\nAncient Egypt: civilisation on the Nile, about 3,000 years long.\nPurpose: much art was made for tombs and temples, for life after death.\nRules of the figure:\n1. head from the side, eye from the front\n2. shoulders from the front\n3. hips, legs, feet from the side\n4. most important person largest (hierarchical scale)\n5. fixed proportions on a grid\nFlat colours, dark outline, rows (registers), picture writing (hieroglyphs).\nArchitecture: pyramids of Giza, royal tombs of stone.\nStatues: still, looking straight ahead (frontality), often left foot in front.\nRelief: pictures cut into the wall and painted.\nDrawing: Egyptian figure (Figure 1).",
+   "evaluation": "1. Beside which river did Ancient Egypt develop?\n2. Why was so much Egyptian art made for tombs?\n3. Which parts of the figure are seen from the side and which from the front?\n4. What does hierarchical scale mean?\n5. What are hieroglyphs?\n6. Is it right to say that Egyptian artists could not draw naturally? Give a reason.\nAnswers:\n1. The Nile.\n2. They believed that life goes on after death and that pictures would serve the dead.\n3. Side: head, hips, legs and feet. Front: eye and shoulders.\n4. The most important person is drawn largest.\n5. The picture writing of the Egyptians.\n6. No. They followed rules that show each part in its clearest view; their birds and fish are very exact.",
+   "conclusion": "Repeat the pose of the introduction with the whole class standing. Call the rules one by one, \"Head from the side! Shoulders from the front!\", and let them freeze for three seconds.",
+   "assignment": "1. Draw a row (register) with four people who work at a farm or market. Use the rules and show the most important person largest.\n2. Write a table with two columns, \"natural drawing\" and \"Egyptian drawing\", and four differences.\n3. Explain why a traffic sign and an Egyptian figure have something in common.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "A standing figure by the Egyptian rules",
+     "alt": "A figure on a grid of squares. Head, hips, legs and feet are seen from the side, the eye and the shoulders from the front. From the sole to the hairline are 18 squares; the knee is at 6."
+    }
+   ],
+   "from": "s2-visual-art-2-02"
+  },
+  {
+   "id": "s2-visual-art-2025-3-07",
+   "term": 3,
+   "week": 7,
+   "topic": "African Art",
+   "subtopic": "Central, Southern and East Africa",
+   "minutes": 80,
+   "covers": [
+    "Ancient Arts of Egypt, East and Southern Africa"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. name one art form each of the Kuba, Kongo, Luba, Shona ancestors, Ndebele and Makonde.\n2. describe the walls and stone birds of Great Zimbabwe.\n3. explain what geometric pattern means in Kuba cloth and Ndebele walls.\n4. draw a pattern in the manner of a Kuba textile.",
+   "materials": "Map of Africa on the board, squared paper, black and brown pencils, ruler; stones or blocks of wood for a small dry wall.",
+   "previous_knowledge": "Students know the art of the Asante, Bamana and Dogon.",
+   "introduction": "Give two students a dozen flat stones or wood blocks and ask them to build a wall without mud or cement. It holds when each stone rests on two others. \"In southern Africa people built walls higher than this classroom in the same way, about eight hundred years ago.\"",
+   "presentation": "Step 1: Central Africa. In the basin of the River Congo the forest gives wood and raffia.\nKuba (Democratic Republic of Congo): carved figures of kings who sit cross-legged on a low base, each with his own sign; and raffia cloth. Men weave the plain cloth, women embroider it with cut threads, so that it feels like velvet. The patterns are lines that knot and break. The maker changes the pattern on purpose, so it never becomes boring.\nKongo (around the mouth of the river): powerful wooden figures and gentle figures of mother and child.\nLuba: stools carried by the figure of a standing or kneeling woman, signs of the honour of a ruler.\n\nStep 2: Great Zimbabwe. Draw the map of Figure 1. Between about the 11th and the 15th century a rich town stood here, built by ancestors of today's Shona people. Granite blocks were laid without mortar. The highest wall is about 11 m high; one tower is solid and cone-shaped. Eight birds carved from soapstone stood on stone columns; they probably were signs of the power of the rulers. One bird is now the emblem on the flag of Zimbabwe. In colonial times some Europeans claimed that Africans could not have built it. Archaeology proved them wrong.\nEnd of the first period.\n\nStep 3: Southern and East Africa. Ndebele women in South Africa paint the walls of their houses with large geometric shapes, bright colours and strong black outlines; the same shapes are found in their beadwork. The Makonde of Tanzania and Mozambique are carvers. Their helmet masks have real hair and lively faces, and in the twentieth century they became known for ebony carvings with many figures that climb and hold each other.\n\nStep 4: Analyse a pattern. Draw Figure 2, a pattern in the manner of Kuba cloth. Where does the rule of the pattern hold, and where is it broken? Students find the diamond, the interlacing bands and the place where the scale changes. Compare with Ndebele walls: mirror symmetry, black borders, bright flat areas. Ask: \"Is a pattern without a picture still art? Does it say something?\"\n\nStep 5: Draw. On squared paper students design a panel of 12 × 12 squares with one rule and one place where they break it on purpose. Two tones only. A partner must find the break.\n\nBoard summary:\nKuba (D.R. Congo): seated figures of kings; raffia cloth, woven by men, embroidered by women.\nKongo: wooden figures, mother and child.\nLuba: stools carried by a woman's figure.\nGreat Zimbabwe (about 11th to 15th century): granite walls without mortar, up to about 11 m high; cone-shaped tower; eight soapstone birds.\nNdebele (South Africa): house walls painted by women; geometric shapes, black outlines.\nMakonde (Tanzania, Mozambique): masks and ebony carvings with many figures.\nPattern: a rule that repeats. Kuba artists also break the rule on purpose.\nDrawings: map (Figure 1), pattern (Figure 2).",
+   "evaluation": "1. What do Kuba men and Kuba women each do in the making of raffia cloth?\n2. How were the walls of Great Zimbabwe built?\n3. From which stone are the birds carved, and how many were found?\n4. Who paints the walls of Ndebele houses?\n5. Name the people of Tanzania and Mozambique who are known for ebony carving.\n6. How did people in colonial times explain Great Zimbabwe wrongly, and who corrected it?\nAnswers:\n1. Men weave the plain cloth; women embroider it.\n2. With granite blocks laid one on the other without mortar.\n3. Soapstone; eight.\n4. Women.\n5. The Makonde.\n6. They claimed that Africans had not built it; archaeology showed that ancestors of the Shona did.",
+   "conclusion": "Play \"Where is it?\" Students stand up. Name a work; those who point to the right part of the map on the board remain standing.",
+   "assignment": "1. Draw a map of Africa and enter six peoples or places of the last two lessons, each with a small sign for its art.\n2. Design a front wall for a house in the manner of Ndebele painting, 16 cm × 10 cm, with mirror symmetry.\n3. Write six sentences: \"Great Zimbabwe is a proof of African engineering.\"",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Peoples and places of African art",
+     "alt": "Map of Africa with Asante, Bamana and Dogon in the west, Kongo, Kuba and Luba in the centre, Makonde in the east, Great Zimbabwe and Ndebele in the south. Nigeria is shaded."
+    },
+    {
+     "n": 2,
+     "title": "A pattern that breaks its own rule",
+     "alt": "A panel of black lines on a raffia colour. On the left large diamonds inside each other; at a line on the right the scale changes to small diamonds."
+    }
+   ],
+   "same": "s2-visual-art-2-04"
+  },
+  {
+   "id": "s2-visual-art-2025-3-08",
+   "term": 3,
+   "week": 8,
+   "topic": "Modern Nigerian Art",
+   "subtopic": "Art schools and their styles",
+   "minutes": 80,
+   "covers": [
+    "Emergence of Contemporary Nigerian Arts"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. name six centres of modern art training in Nigeria.\n2. tell formal training from informal workshop training.\n3. describe the special style or idea of four centres.\n4. draw one object in the manner of uli line and in flat areas of strong colour.",
+   "materials": "Map of Nigeria on the board, drawing paper, black pen or brush and ink, coloured pencils or poster colours.",
+   "previous_knowledge": "Students know from junior school the Zaria Art Society and the idea of natural synthesis.",
+   "introduction": "Draw a simple cock on the board in one thin flowing line. Beside it draw the same cock as a block of flat colour shapes. \"Same bird, two teachers. What did each teacher tell the students?\" Collect ideas. \"A school of art is not only a building. It is a way of seeing.\"",
+   "presentation": "Step 1: Two ways to learn. Formal training: polytechnic, college or university with a plan of courses and a certificate. Informal training: workshop or apprenticeship, short or long, without school certificates as a condition. Nigeria has had strong artists from both.\n\nStep 2: The centres. Draw Figure 1 and tell the story of each.\nZaria: the art department of the former Nigerian College of Arts, Science and Technology, now in Ahmadu Bello University. Its students of the late 1950s, among them Uche Okeke, Yusuf Grillo and Simon Okeke, asked for natural synthesis.\nLagos, Yaba: the art school of today's Yaba College of Technology, known for thorough training in painting, sculpture, graphics and textiles.\nNsukka, University of Nigeria: after the civil war Uche Okeke taught here. The Nsukka school uses uli: few, thin, curved lines and much empty space, and also signs such as nsibidi. Its sculptors also work with old wood and used metal.\nIle-Ife, Obafemi Awolowo University: the Ona group of the late 1980s used Yoruba patterns and local materials such as earth colours. Ona is a Yoruba word for art and pattern.\nOsogbo: workshops of the early 1960s, with Ulli Beier, Georgina Beier and Susanne Wenger, opened art to people without art school. Style: strong flat colours, dream-like figures, stories and gods, no perspective.\nBenin City and Auchi: training in sculpture and casting stands near the old guild of Benin; Auchi Polytechnic is known for colourful painting.\nEnd of the first period.\n\nStep 3: Read the style. Draw Figure 2: a bird in uli manner and a bird in Osogbo manner. Ask: Which one uses empty space? Which fills everything? Where is the line more important, where the colour?\n\nStep 4: Try both. Students draw a lizard, pot or tree twice, each 12 cm high. First with not more than eight curved lines, slowly, with the pen. Then with flat areas, dark outline and patterns in every area.\n\nStep 5: Discuss. \"Can an artist belong to a school and still be himself?\" Two groups collect reasons for yes and for no. A useful end: a school gives a language; what you say in it is your own.\n\nBoard summary:\nFormal training: college, polytechnic, university. Informal: workshop, apprenticeship.\nZaria: natural synthesis (Uche Okeke, Yusuf Grillo, Simon Okeke).\nYaba, Lagos: thorough training in all fields.\nNsukka: uli line, few strokes, empty space.\nIfe: Ona group; Yoruba patterns, local materials.\nOsogbo: workshops of the 1960s; flat strong colour, stories, no perspective.\nAuchi: colourful painting. Benin City: sculpture and casting.\nSchool of art also means: a group of artists who share a way of seeing.\nDrawings: map (Figure 1), two styles (Figure 2).",
+   "evaluation": "1. What is the difference between formal and informal art training?\n2. Which art centre is known for the uli line?\n3. What did the students of Zaria mean by natural synthesis?\n4. Give two features of the Osogbo style.\n5. Which group at Ife used Yoruba patterns and local materials?\n6. What are the two meanings of \"art school\"?\nAnswers:\n1. Formal training follows a plan of courses and gives a certificate; informal training takes place in a workshop or with a master.\n2. Nsukka.\n3. Joining the best of old Nigerian art and new methods to something new.\n4. Any two: flat strong colours, dream-like figures, stories, no perspective.\n5. The Ona group.\n6. An institution that teaches art, and a group of artists who share a way of seeing.",
+   "conclusion": "Mix the students' drawings. A student holds up one; the class calls \"line\" or \"colour\" and names the centre that worked in this way.",
+   "assignment": "1. Write a table: centre, State, one special feature. Use six centres.\n2. Draw a goat in uli manner with ten lines at most.\n3. Explain in five sentences which centre you would choose for your own training and why.\nAnswers:\n1. Zaria: Kaduna State; Yaba: Lagos State; Nsukka: Enugu State; Ife and Osogbo: Osun State; Auchi and Benin City: Edo State.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Centres of modern art training",
+     "alt": "Map of Nigeria with Zaria in the north, Osogbo, Ile-Ife and Yaba (Lagos) in the south-west, Auchi and Benin City in the south and Nsukka in the south-east."
+    },
+    {
+     "n": 2,
+     "title": "One bird in two styles",
+     "alt": "Left a bird in a few thin curved lines with much empty space. Right a bird as flat blocks of colour with thick outlines, patterns and a filled background."
+    }
+   ],
+   "same": "s2-visual-art-2-06"
+  },
+  {
+   "id": "s2-visual-art-2025-3-09",
+   "term": 3,
+   "week": 9,
+   "topic": "Modern Nigerian Art",
+   "subtopic": "Pioneers in paint, print, wood and clay",
+   "minutes": 40,
+   "covers": [
+    "Emergence of Contemporary Nigerian Arts"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. name five Nigerian artists beside those learned in junior school.\n2. state the field and one contribution of each.\n3. match artists with materials and techniques.\n4. write a short profile of an artist in the right order.",
+   "materials": "Cards with names and cards with contributions, drawing paper, pencils.",
+   "previous_knowledge": "Students know Aina Onabolu, Ben Enwonwu, Ladi Kwali and Uche Okeke, and the centres of art training.",
+   "introduction": "Quick quiz: \"Who asked for art in schools about 1920? Who made Anyanwu? Whose pots carry lizards? Who used uli?\" Then say, \"Four names are not a history. Today the list grows, and one of today's artists drew something that every newspaper reader laughed at, except the colonial masters.\"",
+   "presentation": "Step 1: Five artists. Write name, field and contribution. Tell the class that you give only plain facts.\nAkinola Lasekan (born 1916, died in the early 1970s), painter, illustrator and cartoonist. He is counted as the first great newspaper cartoonist of Nigeria. In the West African Pilot his drawings mocked colonial rule and supported independence. He also taught art.\nClara Etso Ugbodaga-Ngu, painter, sculptor and teacher. She was one of the first Nigerian teachers in the art department at Zaria and taught young artists of the Zaria Art Society.\nErhabor Emokpae (1934 to 1984), painter, sculptor and graphic artist from Benin City. He worked with strong, simple contrasts such as life and death. Large works on the National Theatre in Lagos are his.\nYusuf Grillo (1934 to 2021), painter, best known for long, elegant figures in blue and violet tones, and for stained glass and mosaic. He led the art department at Yaba for many years.\nSolomon Irein Wangboje (1930 to 1998), printmaker and teacher. His woodcuts and linocuts show daily life and folk stories in strong black and white. He led the art workshops of the Ori Olokun centre in Ile-Ife and later taught in Zaria and Benin City.\n\nStep 2: Techniques in one line each. Cartoon: a drawing that exaggerates in order to make people laugh and think. Woodcut and linocut: the parts that stay white are cut away, the raised parts are inked. Etching: lines are bitten into a metal plate by acid, the plate is inked and printed. Stained glass: pieces of coloured glass joined by lead strips; light shines through. Draw Figure 1, the way of an etching plate from plate to print, and explain that printing gives many originals from one plate.\n\nStep 3: Match. Hand out the cards. Students with names look for students with contributions. Each pair reads its cards aloud and adds one sentence.\n\nStep 4: Write a profile. Order: 1 name and dates, 2 origin and training if known, 3 field and materials, 4 style, 5 works and contribution, 6 own judgement with a reason. Model for sentence 6: \"Lasekan matters to me because he showed that a pencil can take part in politics.\" Never invent a date; write \"about\" or leave it out. Students write a profile of one of the five in six sentences.\n\nBoard summary:\nAkinola Lasekan (born 1916): cartoonist and painter; cartoons in the West African Pilot against colonial rule.\nClara Etso Ugbodaga-Ngu: one of the first Nigerian art teachers at Zaria; painter and sculptor.\nErhabor Emokpae (1934 to 1984): sculptor, painter, graphic artist; works on the National Theatre, Lagos.\nYusuf Grillo (1934 to 2021): painter of long figures in blue tones; stained glass, mosaic; Yaba.\nSolomon Irein Wangboje (1930 to 1998): printmaker; woodcut, linocut; Ori Olokun workshops, Ile-Ife.\nWoodcut, linocut: raised parts print. Etching: lines bitten into a metal plate by acid print.\nOrder of a profile: name and dates, training, field, style, works and contribution, judgement.\nDrawing: from plate to print (Figure 1).",
+   "evaluation": "1. Which artist fought colonial rule with cartoons, and in which newspaper?\n2. Which woman artist taught members of the Zaria Art Society?\n3. For which colours are the paintings of Yusuf Grillo known?\n4. Which artist worked on the National Theatre in Lagos?\n5. What is a print by etching?\n6. Why is a print not called a copy, although many are made?\nAnswers:\n1. Akinola Lasekan, in the West African Pilot.\n2. Clara Etso Ugbodaga-Ngu.\n3. Blue and violet tones.\n4. Erhabor Emokpae.\n5. A print from a metal plate into which acid has bitten the lines.\n6. The artist makes the plate for printing; every print from it is an original work.",
+   "conclusion": "Three students read their profiles without the name. The class names the artist. Praise profiles that contain no invented facts.",
+   "assignment": "1. Draw a cartoon with one picture and one short sentence about a problem of your school, for example litter. Make fun of the problem, not of a person.\n2. Learn the five artists with one contribution each, and add from a newspaper, the radio or a visit one artist who works in your State today.\n3. Write four sentences: \"Teachers of art are as important as famous artists.\"",
+   "figures": [
+    {
+     "n": 1,
+     "title": "From plate to print: etching",
+     "alt": "Four section drawings: 1 a needle scratches lines into the coat on a metal plate; 2 the plate lies in acid, which makes grooves; 3 ink stays in the grooves; 4 a roller presses damp paper on the plate and the paper takes the ink."
+    }
+   ],
+   "same": "s2-visual-art-2-07"
+  },
+  {
+   "objectives": "By the end of the lesson, students should be able to:\n1. define a digital portfolio and compare it with a folder.\n2. photograph a flat work and a solid work rightly.\n3. name files by a clear rule and calculate memory.\n4. plan ten pages with captions on paper.\n5. state four rules for safety and rights.",
+   "materials": "Paper cards of 9 cm × 12 cm, ruler, pencil, two works of each student, a telephone or camera of the teacher if there is one, a white sheet, a window.",
+   "previous_knowledge": "From SS 1 students have a folder with chosen works and know pixels, copyright and labels.",
+   "introduction": "Say, \"An art school in Zaria writes to you: Show us ten works by tomorrow noon. Your folder is in Uyo, the road takes a day and more.\" Let the class find ways. \"A folder travels with a person. A digital portfolio travels alone, and it can be in five places at once. So it must also speak alone.\"",
+   "presentation": "Step 1: Meaning. A digital portfolio is a chosen and ordered collection of works that is stored and shown by computer or telephone: as a PDF file, a presentation, a page on the internet or a folder of pictures. Compare with the folder. Better: light, quick, cheap to copy, can show film and all sides of a sculpture. Worse: needs a device and light, colours may change, the surface cannot be felt, it is easily copied. Good artists have both.\n\nStep 2: Photograph a flat work. Draw Figure 1. 1. Hang or lay it in even light from a window, not in the sun and without flash. 2. Camera exactly in front, lens at the height of the middle; otherwise the sheet becomes a trapezium. 3. Fill the picture, leave a small edge. 4. Hold still, take three. 5. Cut the edge straight; do not beautify the colour: the picture must be true. A solid work: plain ground, light from one side, four views and one detail, a ruler or hand beside it for the size.\n\nStep 3: Names and memory. \"IMG_4471\" says nothing. Rule: surname, number, title, year: \"bello_03_market_2026\". A photograph may need 4 MB, that is megabytes. 30 photographs: 30 × 4 = 120 MB, too much for an e-mail. Made smaller to 0.5 MB each: ten works need 10 × 0.5 = 5 MB. Keep the large originals; use small copies. Store them in two places.\n\nEnd of the first period.\n\nStep 4: Choose and order. Ten pages. 1 name, class, one sentence. 2 the strongest work. 3 to 8 different kinds: drawing, painting, print or cloth, sculpture, design, one work with sketches that show the way. 9 the second strongest. 10 contact through school or parent, date. Every student fills ten cards: small sketch of the work, caption, reason. Lay them in a row. Take away the weakest: is the row better now? Nine good works beat ten with a weak one.\n\nStep 5: Write captions. Title, material, size, year, then one sentence on the thought or the way. Poor: \"This is my nice painting.\" Better: \"Rain at Watt Market. Poster colour, 30 cm × 42 cm, 2026. The red umbrella holds the grey crowd together.\" Same letters and same place on every page; one work on a page; a quiet white or grey ground.\n\nStep 6: Safe and fair. 1. Only own works; group work is named as such. 2. No home address, no telephone number of a child, no photographs of persons without consent. 3. A public page only with parents and school. 4. A small picture with the name in the corner makes theft harder, not impossible. Never pay for an \"exhibition\" that a stranger offers online without asking an adult.\n\nBoard summary:\nDigital portfolio: chosen, ordered works shown by computer or telephone (PDF, presentation, page).\nGood: travels quickly, shows film and all sides. Weak: needs a device, colours change, easy to copy.\nPhotograph (Figure 1): even light, no flash, straight in front, true colours; solid works from four sides.\nFile name: surname_number_title_year.\n30 × 4 MB = 120 MB; ten small copies 10 × 0.5 = 5 MB. Two places.\nTen pages: name, strongest, variety, second strongest, contact.\nCaption: title, material, size, year, one thought.\nOwn works, no private data, consent, parents.",
+   "evaluation": "1. What is a digital portfolio?\n2. Give two strong and two weak sides compared with a folder.\n3. Why must the camera stand exactly in front of a flat work?\n4. Improve the file name \"IMG_0092\" for your third work, a clay cock.\n5. How many MB have 12 pictures of 3.5 MB each?\n6. What belongs in a caption?\n7. Which data do not belong on a public page?\nAnswers:\n1. A chosen and ordered collection of works that is stored and shown by computer or telephone.\n2. Strong: travels quickly, shows many views; weak: needs a device, colours may change (other true answers count).\n3. Otherwise the sheet looks like a trapezium.\n4. E.g. okon_03_clay_cock_2026.\n5. 12 × 3.5 = 42 MB.\n6. Title, material, size, year, one sentence on the thought or way.\n7. Home address, telephone number, pictures of persons without consent.",
+   "conclusion": "Each student walks along the ten cards of a neighbour in silence, as the art school would. At the end he says the one work that he remembers. It should be page 2 or page 9.",
+   "assignment": "1. Finish the ten cards. Write the captions in clean language and let someone check the spelling.\n2. Photograph one work by the rules, if there is a device at home; otherwise draw how you would place light, work and camera.\n3. A messaging app allows 16 MB. How many pictures of 4 MB can be sent at once? How many of 0.5 MB?\nAnswers:\n3. 16 ÷ 4 = 4 pictures; 16 ÷ 0.5 = 32 pictures.",
+   "topic": "Digital Portfolio",
+   "subtopic": "Works on a screen: photograph, choose, order, describe, protect",
+   "minutes": 80,
+   "id": "s2-visual-art-2025-3-10",
+   "term": 3,
+   "week": 10,
+   "covers": [
+    "Digital Portfolio"
+   ],
+   "figures": [
+    {
+     "n": 1,
+     "title": "Photographing a flat work",
+     "alt": "Above, seen from the top: the work hangs on a wall, even light comes from a window at the side, the camera stands straight in front, no flash. Below: the photograph taken rightly shows a true rectangle; taken from too high it shows a trapezium."
+    }
+   ]
+  },
+  {
+   "objectives": "By the end of the lesson, students should be able to:\n1. distinguish four ways in which artists earn money.\n2. work out the price of a commission.\n3. plan an exhibition with a budget.\n4. write a one-page business plan.\n5. handle a complaint and a late payment politely.",
+   "materials": "Chalkboard, sheets with an empty plan, a work of a student as example, exercise books.",
+   "previous_knowledge": "From SS 1 students know the steps of a small art business, cost and price, contract and copyright; they have a portfolio.",
+   "introduction": "Read two messages. \"Good morning. We want a painting for our waiting room. How much?\" and \"My daughter's drawing took five minutes, so why does yours cost money?\" Let pairs write one answer to each in three minutes. Keep them; at the end of the lesson they are written again.",
+   "presentation": "Step 1: Four ways to earn. Own products: cards, bags, pots, made first and sold later. Commission: a customer orders a work. Service: lettering, photographs, classes for children, repair. Rights: the artist keeps the copyright and allows printing for a fee, called a licence. Many live from two or three at once, because income goes up and down. Students give an example for each from their town.\n\nStep 2: Price of a commission. The clinic of Nurse Talatu in Bauchi orders a painting, 80 cm × 60 cm, \"Morning at the river\". Zainab counts:\nboard and colours ₦14,000\nvisits and sketches 4 hours, painting 20 hours: 24 × ₦1,000 = ₦24,000\nframe ₦9,000, transport ₦3,000\nsum 14,000 + 24,000 + 9,000 + 3,000 = ₦50,000\nreserve and profit 20%: 50,000 × 20 ÷ 100 = ₦10,000\nprice ₦60,000.\nShe asks for half before the start: ₦30,000. That pays board, colours, frame and transport: 14,000 + 9,000 + 3,000 = ₦26,000. If the customer says, \"I have ₦48,000\", what can change? Not her hour, but the size, the frame, the time. Without the frame, and 20% on the rest: 41,000 + 8,200 = ₦49,200. They agree on that.\n\nStep 3: Speak. Order of a talk with a customer: listen, ask (place, size, purpose, date, budget), show two examples, name the price calmly, be silent, write it down. After the sketch the customer agrees in writing; one change is free.\n\nEnd of the first period.\n\nStep 4: An exhibition. Six students show 30 works for three days. Costs: hall ₦25,000, cards and posters ₦12,000, lamps and string ₦8,000, water and cleaning ₦5,000: together ₦50,000. Each work sold brings the group 25% of its price, the artist 75%. Average price ₦8,000: 8,000 × 25 ÷ 100 = ₦2,000 a work. 50,000 ÷ 2,000 = 25 works must be sold. Of 30? Too many! So look for changes: a school hall for nothing saves ₦25,000; then 25,000 ÷ 2,000 = 12.5, so 13 works. Tasks: works, hanging, invitations, cash, guides, thanks.\n\nStep 5: Plan on one page. Draw Figure 1 and fill the nine fields for one idea of the group: what, for whom, why with us, where sold, how known, who does what, what we need, costs, income. Two rules: every number has a source, and every field fits on one hand.\n\nStep 6: When it goes wrong. A frame breaks on the way: say sorry, mend it, learn. A customer pays late: remind kindly with the date, then in writing, then ask an adult or the group. A shop prints your drawing on cups: collect proof, write to the shop, ask the Nigerian Copyright Commission or a lawyer. Keep papers for all orders in one file; pay tax and register the name when the business becomes regular.\n\nBoard summary:\nWays to earn: own products, commissions, services, rights (licence).\nCommission: 14,000 + 24,000 + 9,000 + 3,000 = ₦50,000; + 20% = ₦60,000; half before the start.\nLower budget: change size, frame or time, not the pay for an hour.\nTalk: listen, ask, show, name the price, write it down.\nExhibition: costs ₦50,000 ÷ ₦2,000 a work = 25 sales; with a free hall 13.\nPlan in nine fields (Figure 1).\nTrouble: admit, mend, remind in writing, keep proof.\nBusiness name registered; every order on paper.",
+   "evaluation": "1. Name four ways in which artists earn money.\n2. What is a licence?\n3. Material ₦6,000, 9 hours at ₦800, transport ₦800, 25% for reserve and profit. Find the price.\n4. Why is part of the price paid before the start?\n5. An exhibition costs ₦36,000; the group gets 20% of an average price of ₦9,000. How many works must be sold?\n6. A customer wants to pay less. What can be changed without working for nothing?\n7. Someone prints your drawing without asking. What do you do first?\nAnswers:\n1. Own products, commissions, services, rights.\n2. A paid permission to use a work, for instance to print it.\n3. 6,000 + 7,200 + 800 = ₦14,000; 25% = ₦3,500; ₦17,500.\n4. It pays the material and shows that the customer is serious.\n5. 9,000 × 20 ÷ 100 = ₦1,800; 36,000 ÷ 1,800 = 20 works.\n6. Size, frame, material or time.\n7. Collect proof and write to the person politely; then ask for help.",
+   "conclusion": "Write the two answers of the introduction again and read old and new versions aloud. Close the year: each student says which way of earning fits him or her, and which work of the portfolio proves it.",
+   "assignment": "1. Finish the one-page plan of your group and check each number with one real price from the market.\n2. A sign: board ₦5,000, paint ₦3,000, 6 hours at ₦900, reserve and profit 20%. Find the price and the half before the start.\n3. Write a kind reminder to a customer who has owed ₦12,000 for three weeks.\nAnswers:\n2. 5,000 + 3,000 + 5,400 = ₦13,400; 20% = ₦2,680; price ₦16,080; half ₦8,040.",
+   "topic": "The Artist as Entrepreneur",
+   "subtopic": "Commissions, exhibition and a small business plan",
+   "minutes": 80,
+   "id": "s2-visual-art-2025-3-11",
+   "term": 3,
+   "week": 11,
+   "covers": [
+    "Entrepreneurship Art"
+   ],
+   "figures": [
+    {
+     "n": 1,
+     "title": "A business plan on one page",
+     "alt": "Nine fields: what, for whom, why us; where, how known, who; what we need, costs, income. Below: income minus costs is what is left."
+    }
+   ]
+  }
+ ]
+}

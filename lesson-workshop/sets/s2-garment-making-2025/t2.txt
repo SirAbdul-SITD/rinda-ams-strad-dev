@@ -1,0 +1,80 @@
+=keep s2-garment-making-2-01 2 1 | Drafting basic block patterns
+=keep s2-garment-making-2-02 2 2 | Drafting basic block patterns
+=keep s2-garment-making-2-03 2 3 | Style features in garment
+=keep s2-garment-making-2-04 2 4 | Adaptation, alteration and grading of block patterns
+=keep s2-garment-making-2-05 2 5 | Adaptation, alteration and grading of block patterns
+=keep s2-garment-making-2-06 2 6 | Adaptation, alteration and grading of block patterns
+=keep s2-garment-making-2-07 2 7 | Adaptation, alteration and grading of block patterns
+=new 2 8 80 | Style features in garment;Adaptation, alteration and grading of block patterns | Adapting Bodice and Sleeve | Sleeves without the usual armhole: kimono, dolman and raglan
+@O tell set-in, kimono, dolman and raglan sleeves apart.
+develop a kimono sleeve from the bodice block.
+widen it to a dolman sleeve and check the cloth width.
+turn bodice and sleeve blocks into a raglan sleeve.
+@M Paper copies of the front, back and sleeve blocks (scale 1 to 2 or 1 to 4), new paper, ruler, curve, pencil, scissors, glue, tape measure; if possible a buba, a sports shirt with raglan sleeves.
+@P Students have the bodice block with the letters N, S, H and E and the sleeve block, can move darts and have changed a set-in sleeve.
+@I Three students stand up and lift one arm: one in a school shirt, one in a buba or loose top, one in a sports shirt. "Where does the seam run at each shoulder? On which one does the body of the garment rise with the arm?" Let the class draw the three seams in the air.
+@S Step 1: Four families. Set-in: seam round the armhole. Kimono: sleeve and body in one piece, straight. Dolman: also in one piece, very deep under the arm, narrow at the sleeve hem. Raglan: the seam runs from neck to armpit; the shoulder belongs to the sleeve.
+
+Step 2: Kimono. Draw Figure 1, picture 1, on a copy of the back block.
+1. Raise S by 1 cm; the arm needs room.
+2. Draw the line from N through this point and on: 12.5 cm shoulder + 22 cm sleeve = 34.5 cm to T.
+3. Square to it at T: 17 cm. Whole hem 2 × 17 = 34 cm; ease for an arm of 28 cm: 34 - 28 = 6 cm.
+4. Mark 5 cm below E on the side seam. Join it with the sleeve hem by a round curve; a corner tears.
+5. Front: move the bust dart into the waist dart first (week 5), then draw the same lines. Front on back: line and curve agree.
+Clip and tape the seam under the arm; a narrow kimono gets a gusset, a small square of cloth.
+
+Step 3: Does it fit on the cloth? From the centre to T there are 39.9 cm across. Whole width 2 × 39.9 = 79.8 cm, with two hems of 3 cm: 79.8 + 6 = 85.8 cm. Cloth of 115 cm is enough.
+End of the first period.
+
+Step 4: Dolman. Picture 2. The same upper line, but 12.5 + 38 = 50.5 cm; half hem 13 cm; the curve begins 12 cm below E and swings wide. Across: 2 × 55.5 = 111 cm; with two hems of 2 cm 111 + 4 = 115 cm: exactly the width of the cloth. "What do we do?" (Wider cloth, a shorter sleeve, or a seam at the centre back.) Cloth must fall.
+
+Step 5: Raglan. Draw Figure 2; groups cut and glue.
+1. Body: mark R on the neck curve 4 cm from N, on front and back. Join R with H. Write FRONT and BACK on the shoulder parts, then cut them off.
+2. Short sleeve: from armpit to H the armhole measures about 12.8 cm. Mark the same length on the cap from each armpit: H.
+3. Lay the parts on the cap: H on H, S towards T. Glue.
+4. Between the shoulder edges a dart opens, about 13 cm wide at N; it ends in a curve 5 cm below T. Or cut the sleeve through the middle.
+5. Neck: back 7.2 - 4 = 3.2, front 10.9 - 4 = 6.9, sleeve 4 + 4 = 8 cm. Half neck: 3.2 + 6.9 + 8 = 18.1 cm.
+
+Step 6: Choose for a sports shirt (raglan), a loose top (kimono), a blouse of soft crepe (dolman), a uniform (set-in).
+
+Board summary:
+Set-in: seam round the armhole. Kimono, dolman: sleeve and body in one. Raglan: seam from neck to armpit.
+Kimono (Figure 1): S 1 cm higher; N to T = 12.5 + 22 = 34.5 cm; half hem 17 cm; curve from 5 cm below E
+Width: 2 × 39.9 = 79.8 cm; with hems 85.8 cm
+Dolman: N to T = 50.5 cm; half hem 13 cm; curve from 12 cm below E; 111 cm + 4 = 115 cm
+Raglan (Figure 2): R 4 cm from N; cut R to H; shoulder parts on the cap, H on H; shoulder dart
+Neck: 3.2 + 6.9 + 8 = 18.1 cm, unchanged
+Under the arm: round curve, clip, tape or gusset.
+@E 1. How do you recognise a raglan sleeve?
+2. Why is the shoulder point raised for a kimono sleeve?
+3. A kimono sleeve is to be 30 cm long on a shoulder of 13 cm. How long is the line from N to T?
+4. Half the hem is 16 cm. How wide is the whole hem, and what ease has an arm of 27 cm?
+5. The width across is 52 cm from the centre to T; each hem takes 3 cm. Does the whole back fit on cloth of 115 cm?
+6. Which two points must meet when the shoulder parts are laid on the sleeve cap?
+7. What strengthens the seam under the arm?
+Answers:
+1. Its seam runs slanting from the neck to the armpit; the shoulder belongs to the sleeve.
+2. The arm needs room to move, since there is no cap.
+3. 13 + 30 = 43 cm.
+4. 2 × 16 = 32 cm; 32 - 27 = 5 cm.
+5. 2 × 52 + 2 × 3 = 110 cm; yes, 115 - 110 = 5 cm are left.
+6. H on the body part and H on the cap.
+7. A tape sewn along or a gusset; the curve is round and clipped.
+@C The three students lift their arms again. The class now names each sleeve and the piece of the block in which the shoulder lies.
+@A 1. Develop the kimono back in the scale 1 to 4 from your block and write in all measures.
+2. Make the raglan sleeve in paper, close the dart with tape and hold it to the body. What does the dart do to the shape of the shoulder?
+3. Look at ten garments at home or in the street. How many have set-in, raglan or one-piece sleeves?
+@W Read this first: Paper scissors for paper, closed when they lie, handed over with the handles first. Only volunteers show a garment, and nothing is said about bodies. Wide sleeves are kept from fire, food and moving machines. Glue off the hands before cloth is touched.
+=ad s3-garment-making-1-03 2 9 | Adaptation, alteration and grading of block patterns | Adapting the Skirt | From the straight block to flared and gored skirts
+@O~<<<3. draft one panel of an eight-gore skirt.>>>3. draft one panel of a four-gore skirt.
+@P Students have a tested skirt block with two darts in front and back and know the law of spreading from the sleeve.
+@S~<<<Front: 2 × 50 ÷ 10 = 10 cm for each dart. Back: 2 × 48 ÷ 12 = 8 cm for each dart. New hem of the half front: 24.5 + 2 × 10 = 44.5 cm. Half back: 24.5 + 2 × 8 = 40.5 cm. Whole hem: 2 × (44.5 + 40.5) = 170 cm.>>>The skirt is 54 cm long. Front: 2 × 44 ÷ 10 = 8.8 cm for each dart. Back: 2 × 42 ÷ 12 = 7 cm for each dart. New hem of the half front: 24.5 + 2 × 8.8 = 42.1 cm. Half back: 24.5 + 2 × 7 = 38.5 cm. Whole hem: 2 × (42.1 + 38.5) = 161.2 cm.<<<Eight equal gores for our form: at the waist 72 ÷ 8 = 9 cm, at the hip 98 ÷ 8 = 12.25 cm, at the hem as we like, say 22 cm. Draw Figure 2: a centre line of 60 cm; at the top 4.5 cm on each side, at 20 cm depth 6.1 cm on each side, at the hem 11 cm on each side.>>>Four equal gores for our form: at the waist 72 ÷ 4 = 18 cm, at the hip 98 ÷ 4 = 24.5 cm, at the hem as we like, say 40 cm. Draw Figure 2: a centre line of 54 cm; at the top 9 cm on each side, at 20 cm depth 12.25 cm on each side, at the hem 20 cm on each side.<<<Hem round the skirt: 8 × 22 = 176 cm. With seams of 1.5 cm on each side the cloth at the hem of each gore is 22 + 3 = 25 cm wide.>>>Hem round the skirt: 4 × 40 = 160 cm. With seams of 1.5 cm on each side the cloth at the hem of each gore is 40 + 3 = 43 cm wide.<<< Pairs fill a table: style, hem width, number of seams, cloth, for whom or what.>>><<<Many gores mean many seams, so more thread, more pressing time and a higher price.>>>Six or eight gores are possible too; more seams take more thread, more pressing time and raise the price.<<<Front: 2 × 50 ÷ 10 = 10 cm; back: 2 × 48 ÷ 12 = 8 cm per dart
+Hem all round: 2 × (44.5 + 40.5) = 170 cm
+Eight-gore skirt (Figure 2): waist 72 ÷ 8 = 9, hip 98 ÷ 8 = 12.25, hem 22 cm each; round the hem 176 cm>>>Front: 2 × 44 ÷ 10 = 8.8 cm; back: 2 × 42 ÷ 12 = 7 cm per dart
+Hem all round: 2 × (42.1 + 38.5) = 161.2 cm
+Four-gore skirt (Figure 2): waist 72 ÷ 4 = 18, hip 98 ÷ 4 = 24.5, hem 40 cm each; round the hem 160 cm
+@E~<<<2. A dart is 2.5 cm wide and 10 cm long. From its point to the hem are 45 cm. How far does the hem open?>>>2. A dart is 3 cm wide and 12 cm long. From its point to the hem are 40 cm. How far does the hem open?<<<4. Six gores for waist 72 (with ease), hip 99 (with ease) and hem 180 cm in all. Work out the three widths of one gore.>>>4. Six gores for waist 78 (with ease), hip 105 (with ease) and hem 192 cm in all. Work out the three widths of one gore.<<<2. 2.5 × 45 ÷ 10 = 11.25 cm.>>>2. 3 × 40 ÷ 12 = 10 cm.<<<4. 72 ÷ 6 = 12, 99 ÷ 6 = 16.5, 180 ÷ 6 = 30 cm.>>>4. 78 ÷ 6 = 13, 105 ÷ 6 = 17.5, 192 ÷ 6 = 32 cm.
+@A~<<<length 60 cm, at a quarter of the size>>>length 54 cm, at a quarter of the size
+@W Read this first: Paper is cut with paper scissors, closed when they lie, handed over with the handles first. Clear paper strips from the floor. Speak about lines and numbers and never about the bodies of those who will wear the skirt.
+=keep s2-garment-making-2-08 2 10 | Adaptation, alteration and grading of block patterns
+=keep s2-garment-making-2-10 2 11 | Adaptation, alteration and grading of block patterns

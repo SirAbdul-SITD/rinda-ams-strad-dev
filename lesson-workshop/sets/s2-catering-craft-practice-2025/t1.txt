@@ -1,0 +1,319 @@
+=== new 1 1
+cov: 5
+top: Principles of Meal Preparation
+sub: Good ingredients, right stages, sure techniques
+min: 80
+care: The broth is made by you and served warm, not hot, one clean spoon for each student. Ask about allergies first, also to celery. Nobody has to taste the salty cup.
+[obj]1. state seven principles of good meal preparation.
+2. put the six stages of preparation in order and name a mistake at each stage.
+3. explain ten technique words of the kitchen.
+4. test seasoning step by step and calculate salt for a large pot.
+[mat]3 litres of warm vegetable broth without salt, salt, scale or level teaspoon (about 5 g), three jugs marked A, B and C, small spoons, a fresh and a withered carrot, ten word cards, chalk.
+[prev]From SS 1 students know the commodities, the first cuts, the moist and dry methods and the safe temperatures.
+[intro]Tell of two food stalls with the same recipe for bean soup on the wall. Before one stands a queue; before the other sleeps a dog. "Same beans, same street, same price. The recipe is not the secret. What is?" Write every guess on the board: water, salt, love, fire, clean pot, patience.
+[pres]Step 1: Seven principles. Compare the guesses with this list.
+1. Good ingredients: a cook can spoil a good carrot but cannot rescue a bad one. Show both.
+2. Clean hands, tools and food.
+3. Exact amounts.
+4. Everything ready before the fire.
+5. The right heat for the right time.
+6. Seasoning little by little, with tasting.
+7. Served at once, at the right temperature, neat.
+Ask which principle the empty stall may have broken.
+
+Step 2: Six stages. Draw Figure 1 and give a case for each stage.
+Choose: tomatoes with mould inside. Weigh: rice by eye. Prepare: onion pieces of all sizes. Cook: lid lifted every minute. Finish: no tasting, watery sauce. Serve or hold: soup lukewarm for three hours.
+A mistake at the beginning walks through all later stages. It costs a minute to put right at stage 1 and a whole pot at stage 6.
+
+Step 3: Words that are actions. Ten students draw a card and show the action without food; the class says the word.
+Blanch: dip briefly into boiling water, then into cold. Marinate: leave in a seasoned liquid, cold. Sweat: soften in a little fat without colour. Sear: brown quickly on high heat. Deglaze: loosen the brown layer of the pan with liquid. Reduce: boil without lid until less and stronger. Skim: take off foam or fat. Fold: mix gently from below. Baste: spoon hot juice over a roast. Rest: let meat stand before cutting.
+End of the first period.
+
+Step 4: The salt test. Three jugs with 1 litre of broth each. A: no salt. B: 5 g, one level teaspoon. C: 10 g. Students taste A, then B; whoever likes tastes C. They write one word for each. Usually A is flat, in B one tastes the carrot, in C only the salt. Salt shall lift the taste of the food and not replace it. Then add the juice of half a lime to A: also acid lifts taste, so less salt is needed. Herbs and onions help too.
+
+Step 5: The large pot. For 8 litres at 5 g a litre: 8 × 5 = 40 g. A careful cook begins with three quarters: 40 × 0.75 = 30 g, tastes, and adds the last 10 g only if needed. Stock cubes contain much salt: count them. If a pot is too salty, more vegetables and water for a larger amount are the only honest help.
+
+Step 6: Plan a dish. Groups choose bean soup, vegetable rice or yam pottage. They write the six stages with one control question for each, for example "Prepare: are all pieces alike?" The sheets are kept for the whole year.
+
+Board summary:
+Principles: good ingredients, clean, exact, ready before the fire, right heat and time, season and taste, serve at once
+Stages (Figure 1): choose, weigh, prepare, cook, finish, serve or hold
+A mistake at the beginning walks through all stages.
+Words: blanch, marinate, sweat, sear, deglaze, reduce, skim, fold, baste, rest
+Salt lifts the taste; lime, herbs and onions save salt.
+8 litres × 5 g = 40 g; begin with 40 × 0.75 = 30 g, then taste
+[eval]1. State five principles of good meal preparation.
+2. Put in order: finish, weigh, cook, choose, prepare, serve.
+3. Explain the words sweat, deglaze and reduce.
+4. Why is it cheaper to find a mistake at stage 1 than at stage 6?
+5. A pot holds 14 litres of soup at 5 g of salt a litre. How much salt is planned, and with how much do you begin?
+6. What can lift the taste of a soup besides salt?
+Answers:
+1. Any five of: good ingredients, clean work, exact amounts, everything ready, right heat and time, tasting, serving at once.
+2. Choose, weigh, prepare, cook, finish, serve.
+3. Sweat: soften in little fat without colour; deglaze: loosen the brown layer with liquid; reduce: boil without lid until less and stronger.
+4. At stage 1 one bad piece is thrown away; at stage 6 the whole pot with work and fuel.
+5. 14 × 5 = 70 g; 70 × 0.75 = 52.5 g.
+6. Lime juice, onions, herbs, spices, good browning.
+[conc]Go back to the two stalls. Groups write one friendly note to the owner of the empty stall. It names one principle and one action for tomorrow, not a word about bad luck.
+[assi]1. Watch a dish being cooked. Write the six stages as they really happened and one thing that you admire.
+2. Make word cards with small drawings for five technique words.
+3. A caterer cooks 22 litres of stew with 4 g of salt a litre. Find the planned salt and three quarters of it.
+Answers:
+3. 22 × 4 = 88 g; 88 × 0.75 = 66 g.
+=== new 1 4
+cov: 3
+top: Food Commodities II
+sub: Kinds of commodities and how a caterer judges their quality
+min: 80
+care: Raw samples lie in closed bags or on a tray and are not tasted. Groundnuts stay closed if somebody is allergic. All wash hands after the tray work.
+[obj]1. group commodities into ten kinds with uses in the trade.
+2. judge samples by sight, touch and smell.
+3. test a sample and calculate the bad part in percent.
+4. use a season chart for buying.
+[mat]Trays with small samples: rice with some broken grains, beans with a few stones and holed beans, onion, dry and fresh pepper, egg, tin without damage, bent tin, dried fish in a bag; scale or counted beans, paper, chalk.
+[prev]From SS 1 students know the groups of commodities and how to write a purchase specification. They can calculate yield.
+[intro]Blindfold no one, but hold one hand in a bag: "It is dry, smooth, cool, it rattles, and it has a small hole." The class guesses: a bean with a visitor. "This hole has a price. A caterer who buys ten bags of such holes pays for weevils. How does he see it before he pays?"
+[pres]Step 1: Ten kinds. Write the kinds; students add examples and one use.
+1. Cereals and flour. 2. Roots, tubers and plantain. 3. Pulses, nuts and seeds. 4. Vegetables. 5. Fruits. 6. Meat and poultry. 7. Fish and shellfish. 8. Eggs, milk and milk products. 9. Fats and oils. 10. Sugar, salt, spices, herbs and drinks such as tea.
+The storekeeper also sorts by keeping time: perishable (fish), semi-perishable (yam), dry goods (rice). And by the state: fresh, dried, tinned, frozen, ready prepared.
+
+Step 2: Three senses at the gate. The goods stand at the back door. Look: colour, size, damage, insects, date. Touch: firm, dry, heavy for its size. Smell: clean, sour, musty, like kerosene. Do not taste raw goods.
+Good rice: whole grains, dry, no stones, no musty smell. Good beans: smooth, without holes. Onion: dry skin, firm neck. Dried fish: dry, not sticky, no beetles or powder below. Palm oil: clear bright red, no water at the bottom. Tins: no bulge, no deep dent at the seam, no rust. Frozen food: hard, without thick frost inside; much frost often means that it has once thawed.
+Groups go round the trays and write accept or reject with a reason.
+End of the first period.
+
+Step 3: The sample tells the truth. Nobody can look at each bean of a 50 kg bag. So take small amounts from top, middle and bottom, mix them, and weigh 500 g. Sort: 15 g of stones and dust, 35 g of holed beans.
+Bad: 15 + 35 = 50 g; 50 ÷ 500 × 100 = 10%.
+The house allows 5%. In 50 kg there are then about 5 kg of waste. At ₦1,800 a kilogram this is 5 × 1,800 = ₦9,000. The buyer refuses, or he asks for a lower price and sorts by hand. With counted beans the class does the same test: 100 beans, count the bad ones, this is directly the percentage.
+
+Step 4: Season. Draw Figure 1. New yam comes from about August, tomatoes are cheapest in the cool dry months, mangoes from March to June, maize from June to September. Months differ from north to south, so each group corrects the chart for its area. Buying in season gives better quality at a lower price; a menu that asks for tomatoes in the dearest month pays for it.
+
+Step 5: A buyer's card. Each group writes for one commodity: name and kind; three signs of quality; one reason for refusal; how it is stored; best months. Fix the cards on the wall in the order of the ten kinds.
+
+Board summary:
+Ten kinds: cereals; roots, tubers, plantain; pulses, nuts; vegetables; fruits; meat, poultry; fish, shellfish; eggs, milk; fats, oils; sugar, salt, spices, drinks
+Also by keeping time and by state (fresh, dried, tinned, frozen)
+Look, touch, smell; do not taste raw goods.
+Sample: top, middle, bottom, 500 g
+Bad % = (15 + 35) ÷ 500 × 100 = 10%; allowed 5%
+Loss in 50 kg: 5 kg × 1,800 = ₦9,000
+Buy in season (Figure 1).
+Refuse: bulging tins, holes, mould, thick frost in frozen food
+[eval]1. Name six kinds of commodities with one example each.
+2. Give two signs of quality for beans, onions and palm oil.
+3. Why is a sample taken from three places of the bag?
+4. In 400 g of rice there are 12 g of stones and 20 g of broken grain dust. Find the bad part in percent.
+5. A frozen chicken is covered with thick frost inside its bag. What does this tell you?
+6. Why does a wise menu follow the season?
+Answers:
+1. For example cereals, rice; tubers, yam; pulses, cowpeas; vegetables, okra; fruits, mango; fats, palm oil.
+2. Beans smooth, without holes; onions dry skin, firm neck; oil clear bright red, no water below.
+3. Bad goods may lie at the bottom or in the middle, and dust falls down.
+4. 12 + 20 = 32 g; 32 ÷ 400 × 100 = 8%.
+5. It has probably thawed once and been frozen again; it is refused.
+6. Food in season is better, cheaper and easy to get.
+[conc]Hold the closed hand up again: "Smooth, cool, it rattles, and no hole." Everybody signs with a thumb for accept. One student explains what a visitor in the bean costs in a whole bag.
+[assi]1. Test 100 beans, groundnuts or grains of maize at home. Count the bad ones and write the percentage.
+2. Make a season chart for four foods of your market by asking two traders.
+3. A bag of 25 kg of rice has 6% waste. How much clean rice is left, and what does 1 kg of clean rice really cost if the bag cost ₦42,300?
+Answers:
+3. 25 × 0.94 = 23.5 kg; 42,300 ÷ 23.5 = ₦1,800.
+=== new 1 5
+cov: 3
+top: Food Commodities II
+sub: Standard and local measures; practical: weighing the market tin
+min: 80
+care: Spilt grain is swept up at once, or somebody slips. Rice and beans that were handled in class are washed and well cooked, or given to hens.
+[obj]1. name standard units for mass, volume and temperature.
+2. describe local measures and explain why they differ.
+3. find the mass of a local measure by test.
+4. change a purchase in kilograms into tins and compare prices.
+[mat]Two or three local measures (derica tin, mudu bowl, congo, milk tin), about 3 kg of rice and 2 kg of beans, kitchen scale, 1 litre jug, water, ruler or straight stick, table for results, chalk.
+[prev]Students can judge commodities and take a sample.
+[intro]Write a shopping message: "Bring rice for forty, not too much, about the usual tin." Three buyers go to three markets. "What will they bring home?" Let the class act the three buyers with their hands: small tin, large tin, tin with a mountain on top.
+[pres]Step 1: Standard measures. They are the same everywhere: gram and kilogram, millilitre and litre, degree Celsius, minute. Kitchen spoons are fixed too: teaspoon 5 ml, tablespoon 15 ml, cup 250 ml. A standard recipe uses only these. 1,000 g = 1 kg; 1,000 ml = 1 litre.
+
+Step 2: Local measures. Mudu or tiya in many northern markets, congo in the south-west, derica, cigarette cup and milk tin, paint bucket, basket, bunch, heap, tuber. They are quick, cheap and known to all; one needs no battery. But a mudu in one town is not the mudu of the next; bottoms are pushed in; one seller heaps, another strokes flat; and a tin of beans does not weigh the same as a tin of garri. So a caterer turns them into kilograms before planning.
+
+Step 3: Practical: test the tin. Groups work in turns; Figure 1 shows how.
+1. Set the scale to zero with the empty tin.
+2. Fill with rice, stroke flat with the stick, weigh. Do it three times.
+3. Fill heaped, weigh.
+4. Repeat with beans. 5. Fill with water into the jug for the volume.
+One group found with its tin: level rice 845 g, 855 g, 850 g: mean 2,550 ÷ 3 = 850 g; heaped 986 g; level beans 800 g. Heaped rice is 986 - 850 = 136 g more: 136 ÷ 850 × 100 = 16%.
+These are the numbers of one tin; your tin has its own.
+End of the first period.
+
+Step 4: From kilogram to tin. The recipe wants 12 kg of rice. 12 ÷ 0.85 = 14.1, so 15 level tins must be bought. How much is left? 15 × 0.85 = 12.75 kg; 0.75 kg stays in the store.
+Price: one level tin costs ₦1,530: 1,530 ÷ 0.85 = ₦1,800 a kilogram. Another trader sells heaped tins for ₦1,700: 1,700 ÷ 0.986 = about ₦1,724 a kilogram. The dearer tin is the cheaper rice.
+
+Step 5: Fair for both. A tin with a raised bottom cheats the buyer; a buyer who presses the grain down cheats the seller. Agree beforehand: level or heaped? Good houses write purchases in kilograms, weigh at the back door, and write the mass of their own measuring tin on it with paint. Each group writes a label for its tin: rice ... g, beans ... g, water ... ml, date.
+
+Step 6: Quick table. Fill in for the class: what 1 tin holds of rice, beans, and water. Discuss why water is the heaviest or not in your test. Sweep the floor, wash hands.
+
+Board summary:
+Standard: g, kg, ml, litre, °C; teaspoon 5 ml, tablespoon 15 ml, cup 250 ml
+Local: mudu, tiya, congo, derica, milk tin, paint bucket, bunch, heap
+They differ from place to place; level or heaped; each food weighs differently.
+Test: zero, fill, stroke flat, weigh three times, mean
+Our example: 2,550 ÷ 3 = 850 g rice level; heaped 986 g, 16% more
+12 kg ÷ 0.85 = 14.1, so 15 tins
+Price for 1 kg = price of tin ÷ mass: 1,530 ÷ 0.85 = ₦1,800
+Label the tin; write orders in kilograms.
+[eval]1. Name four standard units and four local measures.
+2. Give two reasons why local measures cannot stand in a standard recipe.
+3. Three fillings of a bowl weigh 1,480 g, 1,510 g and 1,510 g. Find the mean.
+4. How many level bowls of 1.5 kg must be bought for 20 kg of beans?
+5. A tin of garri weighs 650 g and costs ₦585. What does a kilogram cost?
+6. What is good about local measures?
+Answers:
+1. For example gram, kilogram, litre, degree Celsius; mudu, congo, derica, milk tin.
+2. They differ from place to place, and level or heaped changes the amount.
+3. 4,500 ÷ 3 = 1,500 g.
+4. 20 ÷ 1.5 = 13.3, so 14 bowls.
+5. 585 ÷ 0.65 = ₦900.
+6. They are quick, cheap, known to everybody and need no power.
+[conc]Send the three buyers out again with a new message. The class writes it so exactly that all three must bring the same amount. Which words had to go?
+[assi]1. Find the volume of two measures at home with water and a bottle of known size.
+2. A caterer needs 9 kg of beans; the tin holds 800 g level. How many tins does she buy, and how much is left over?
+3. Ask a trader how he makes sure that his measure is fair. Write the answer in five lines.
+Answers:
+2. 9 ÷ 0.8 = 11.25, so 12 tins; 12 × 0.8 = 9.6 kg; 0.6 kg is left.
+=== new 1 6
+cov: 6
+top: Kitchen Pests
+sub: Kinds, signs and control in a catering kitchen
+min: 80
+care: Students touch no trap, poison or dead animal. Poison is never used by students and never stands in a food room; a trained person does this work. No kerosene or farm chemical in the kitchen.
+[obj]1. name six pests of catering kitchens with their signs and harm.
+2. find the ways by which pests come in.
+3. order control measures from keeping out to poison.
+4. read a pest log and calculate the decrease.
+[mat]Drawings of pests, torch, a piece of wire netting, a lid, a clean container, sheet for the pest log, chalk; if possible an empty school kitchen for a walk.
+[prev]Students know storage, commodities and hygiene, and how a sample shows weevils.
+[intro]Switch the torch on in a dark corner of the room. "Good evening. We are the night shift. We come at ten, eat what the day shift has dropped, leave our cards on the shelf, and never sign the roster." Who is speaking? Let students name all members of the night shift.
+[pres]Step 1: Who and what harm? A pest is an animal that spoils food, carries germs or damages things. Make the table with the class: pest, sign, what it likes.
+Rats and mice: droppings like dark grains, gnawed bags, greasy tracks; anything, and warmth. They can carry Lassa fever and other germs.
+Cockroaches: egg cases, brown spots, a heavy smell; damp warm cracks, drains, cartons.
+Flies: seen by day; bins, open food; they carry germs on their feet.
+Ants: a line; sugar, meat, crumbs.
+Weevils and moths: holes, dust, threads; grain, flour, beans.
+Birds and cats are welcome elsewhere, but not in a kitchen.
+For the caterer it means also: food thrown away, a closed kitchen, a lost name.
+
+Step 2: Four doors. Draw Figure 1 and let students find them: the gap under the door; the window without netting; the open drain and holes round pipes; and the delivery, for many cockroaches arrive in cartons and egg trays. A young mouse passes a gap as wide as a pencil.
+
+Step 3: What do they want? Food, water, shelter. So the closing work of each evening is pest control: crumbs swept, tables wiped, grease under the stove gone, bins emptied and closed, taps not dripping, no wet cloth, dry goods in tins with lids, cartons out of the house.
+End of the first period.
+
+Step 4: Control in five steps, always in this order.
+1. Keep out: strip of rubber or wood under the door, netting, covers, filled holes, look into deliveries.
+2. Clean and starve.
+3. Watch: sticky traps with number and date behind the fridge and in the store; look each week.
+4. Catch: traps along the wall; infested grain is taken out, frozen, sunned on a hot sheet or thrown away.
+5. Poison last: by a trained person, food and tools removed, time kept, all surfaces washed afterwards, paper filed. Spraying over open food, or powder on shelves, makes guests ill faster than any cockroach.
+Dead animals: thick gloves or a bag turned over the hand, closed bag, bin, hands washed.
+
+Step 5: The log. Figures of an invented canteen, cockroaches in four traps together:
+week 1: 24; week 2: 18; week 3: 9; week 4: 3
+Decrease: 24 - 3 = 21; 21 ÷ 24 × 100 = 87.5%
+In week 2 the cartons were taken away, in week 3 the drain got a cover. Ask, "Why does the kitchen go on counting at 3?" (Eggs hatch later; pests come back.)
+
+Step 6: Inspection walk. Groups with a list look at the school kitchen or the classroom from the door to the bin: open door? gap? crumbs? water? cartons? Each finding gets a name and a day. Report politely to the person in charge.
+
+Board summary:
+Pest: animal that spoils food, carries germs or damages things
+Rats, mice, cockroaches, flies, ants, weevils, moths
+Signs: droppings, gnawing, egg cases, smell, holes, dust
+Four doors (Figure 1): door gap, window, drain and pipes, delivery
+They want food, water, shelter.
+Order: 1 keep out 2 clean and starve 3 watch 4 catch 5 poison last, by a trained person
+Decrease: (24 - 3) ÷ 24 × 100 = 87.5%
+Never spray over food. Report signs at once.
+[eval]1. Name four kitchen pests and one sign of each.
+2. By which four ways do pests enter?
+3. Why is cleaning in the evening more important than spraying in the morning?
+4. Put in order: poison, watch, keep out, catch, clean.
+5. Traps show 40 cockroaches in week 1 and 6 in week 5. Find the decrease in percent.
+6. You find droppings beside a bag of rice. What do you do?
+Answers:
+1. For example rats, droppings; cockroaches, egg cases; ants, a line; weevils, holes in grain.
+2. Gap under the door, window, drain and pipe holes, deliveries.
+3. Without food and water pests cannot stay; spray does not take away the reason and can poison food.
+4. Keep out, clean, watch, catch, poison.
+5. 40 - 6 = 34; 34 ÷ 40 × 100 = 85%.
+6. Touch nothing with bare hands, tell the person in charge, throw away opened or gnawed food, clean, close the hole and set traps.
+[conc]The torch once more: "We of the night shift complain. The door has a strip, the bin has a lid, the drain is closed ..." Students go on with the letter of complaint, one line each.
+[assi]1. Inspect the kitchen or shop of a person who allows it. Write three good points and two doors that are open.
+2. Draw a sign for the evening: "Before we lock up" with six pictures.
+3. A store loses 3 kg of rice a week to mice at ₦1,800 a kilogram. A metal bin costs ₦27,000. After how many weeks has it paid for itself?
+Answers:
+3. 3 × 1,800 = ₦5,400 a week; 27,000 ÷ 5,400 = 5 weeks.
+=== adapt s2-catering-craft-practice-2-01 1 7
+cov: 7
+[prev]In SS 1 students learnt the names and principles of the cooking methods and made stock. They know the seven principles of meal preparation.
+=== new 1 11
+cov: 7
+top: Methods of Cooking
+sub: Good and bad sides of the methods in the trade
+min: 40
+care: No cooking in this lesson. If cooked samples of fish are shown, ask about fish allergy and keep them cold until they are eaten the same hour.
+[obj]1. state good and bad sides of eight cooking methods.
+2. compare the loss in cooking and its cost.
+3. recommend a method for a business with reasons.
+[mat]Eight cards with methods, three cards with businesses, chalk in two colours.
+[prev]Students have braised, grilled and fried and know the ladder of temperatures.
+[intro]Hold a court. "The accused is deep frying. The charge: too much fat, danger of fire, dark oil." Ask for one lawyer for the charge and one for the defence, half a minute each. Do not give a judgement. "First the court must hear seven more methods."
+[pres]Step 1: Witnesses. Give out the cards. Each pair writes one good and one bad side; build the table on the board.
+Boiling: cheap, large amounts, little skill; vitamins pass into the water, pale.
+Steaming: shape, colour and vitamins stay; needs a steamer, no brown crust.
+Stewing: tough cheap cuts become soft, sauce included; slow.
+Braising: rich taste, looks good; slow, needs skill.
+Grilling: quick, little fat, fine smell; must be watched, small pieces only, dries out.
+Roasting and baking: large amounts at once, brown; long, much fuel, meat shrinks.
+Shallow frying: quick, crisp, for orders; needs fat and one person at the pan.
+Deep frying: very quick, crisp; much fat, fire danger, oil must be changed.
+
+Step 2: What is lost has been paid for. A guest shall get 180 g of cooked fish. One trial gave these losses: steamed 10%, grilled 20%, fried 25%. How much raw fish at ₦4,000 a kilogram is needed? Draw Figure 1.
+Steamed: 180 ÷ 0.9 = 200 g; 0.2 × 4,000 = ₦800
+Grilled: 180 ÷ 0.8 = 225 g; 0.225 × 4,000 = ₦900
+Fried: 180 ÷ 0.75 = 240 g; 0.24 × 4,000 = ₦960, and oil besides
+For 100 guests the difference between steamed and fried is 100 × 160 = ₦16,000. But if guests love fried fish and none buys steamed fish, the cheap plate is the dearest one.
+
+Step 3: Choose for a business. Three groups get a card and argue with five words: guest, amount, time, cost, safety.
+A hospital with 200 patients: boiling, steaming, stewing; soft, light, large pots.
+A roadside place with one cook and hungry drivers: stew ready in the pot, some grilling; no deep frying next to the road and the crowd.
+A wedding caterer: roasting and baking in trays, stews; frying in small batches only at the last moment.
+
+Step 4: Combine. Good kitchens join methods to keep the good sides: chicken steamed first and browned briefly on the grill; yam boiled, then roasted; leaves blanched, then tossed. Less time over the fire, less fat, food cooked through. The middle still reaches 75 °C.
+
+Board summary:
+Boiling: cheap, large amounts; vitamins in the water
+Steaming: keeps shape and vitamins; no crust
+Stewing, braising: soft meat, good sauce; slow
+Grilling: quick, little fat; must be watched, dries out
+Roasting, baking: large amounts; long, meat shrinks
+Frying: crisp, quick; fat, fire danger
+Raw amount = cooked portion ÷ part that stays: 180 ÷ 0.9 = 200 g; 180 ÷ 0.8 = 225 g; 180 ÷ 0.75 = 240 g
+Cost of fish: ₦800, ₦900, ₦960
+Choose by guest, amount, time, cost, safety; combine methods.
+[eval]1. State one good and one bad side of steaming and of deep frying.
+2. Which methods suit tough cheap meat, and why?
+3. Cooked portion 150 g, loss 25%. How much raw meat is needed?
+4. Why is grilling difficult for 300 guests at the same minute?
+5. How can two methods be joined for chicken legs?
+6. A dish is cheap to make but nobody orders it. What does the lesson say about it?
+Answers:
+1. Steaming keeps shape and vitamins, but gives no crust; deep frying is quick and crisp, but uses much fat and can start a fire.
+2. Stewing and braising: slow moist heat turns tough tissue into soft gelatine.
+3. 150 ÷ 0.75 = 200 g.
+4. Only a few pieces fit, they must be watched and turned, and they dry out while waiting.
+5. Steam them until nearly done, then brown them briefly on the grill until the middle has 75 °C.
+6. It is dear in the end, because the food is not sold.
+[conc]Let the court give its judgement on deep frying in one sentence: "Allowed, if ..." Collect three conditions and shake hands with both lawyers.
+[assi]1. Choose five dishes sold near your school. Write the method, one good and one bad side for the seller.
+2. A portion of 160 g cooked beef is planned; roasting loses 36%. How much raw beef is needed, and what does it cost at ₦6,000 a kilogram?
+3. Write a defence of boiling in six sentences.
+Answers:
+2. 160 ÷ 0.64 = 250 g; 0.25 × 6,000 = ₦1,500.

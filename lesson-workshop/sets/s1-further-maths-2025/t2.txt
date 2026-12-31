@@ -1,0 +1,244 @@
+@@ 2 8 | new | Binomial Expansion
+topic: Binomial Expansion
+subtopic: Pascal's triangle and the binomial theorem for a whole-number index
+[objectives]
+1. build Pascal's triangle and say why each number is the sum of two others
+2. expand (a + b)ⁿ for small whole numbers n
+3. calculate a binomial coefficient without the triangle
+4. find one single term of an expansion and use an expansion to calculate a power
+[materials] Squared paper, chalkboard, bottle tops for the street game
+[previous_knowledge] Students know the laws of indices, can expand (a + b)² and work with sequences.
+[introduction] Draw a small net of streets: Zainab stands at the top corner and may only walk down to the left or down to the right. "In how many ways can she reach each corner?" Write 1 at every corner of the edges. For the next corners ask: "From which corners can she come?" (Only from the two above.) So the class adds: 2; 3 and 3; 4, 6, 4. "These numbers have a second home, in algebra. Let us find it."
+[presentation]
+Step 1: The pattern. Students multiply out and write the results under each other:
+(a + b)¹ = a + b
+(a + b)² = a² + 2ab + b²
+(a + b)³ = a³ + 3a²b + 3ab² + b³
+The index of a falls, the index of b rises, their sum is always n. The coefficients are the numbers of the street net. Draw Figure 1, Pascal's triangle.
+Why the sum of two neighbours? (a + b)⁴ = (a + b)³ × (a + b). A term with a²b² arises in two ways: 3a²b × b and 3ab² × a. So 3 + 3 = 6.
+
+Step 2: Expanding. Example 1: (x + 3)⁴, row 1 4 6 4 1
+= x⁴ + 4 × x³ × 3 + 6 × x² × 9 + 4 × x × 27 + 81
+= x⁴ + 12x³ + 54x² + 108x + 81
+Test with x = 1: 4⁴ = 256 and 1 + 12 + 54 + 108 + 81 = 256. Correct.
+Example 2: (3a − 2)³, row 1 3 3 1, with the second number −2:
+= (3a)³ + 3(3a)²(−2) + 3(3a)(−2)² + (−2)³
+= 27a³ − 54a² + 36a − 8
+Common mistakes: 3a³ in place of (3a)³ = 27a³, and forgetting that the signs change.
+End of the first period.
+
+Step 3: Coefficients without the triangle. For large n the triangle is slow. We write ⁿCᵣ for the number at place r of row n, counting from r = 0. It can be calculated:
+ⁿC₁ = n, ⁿC₂ = n(n − 1)/(1 × 2), ⁿC₃ = n(n − 1)(n − 2)/(1 × 2 × 3)
+r factors above, falling from n; r factors below, rising from 1. The product 1 × 2 × 3 × ... × r is written r! ("r factorial"): 4! = 24.
+Check with row 6: ⁶C₂ = 6 × 5/2 = 15, ⁶C₃ = 6 × 5 × 4/6 = 20.
+The binomial theorem:
+(a + b)ⁿ = aⁿ + ⁿC₁aⁿ⁻¹b + ⁿC₂aⁿ⁻²b² + ... + bⁿ
+
+Step 4: One term only. The term with bʳ is ⁿCᵣ aⁿ⁻ʳ bʳ. It is term number r + 1.
+Example 3: the coefficient of x² in (1 + 2x)¹⁰: ¹⁰C₂ × 2² = 45 × 4 = 180
+Example 4: the coefficient of x³ in (2 + x)⁷: ⁷C₃ × 2⁴ = 35 × 16 = 560
+Common mistake: ¹⁰C₂ × 2 = 90. The 2 must be squared with the x.
+
+Step 5: Powers of numbers. Example 5: 99³ = (100 − 1)³ = 1,000,000 − 30,000 + 300 − 1 = 970,299
+Example 6: 1.01⁶ = 1 + 6 × 0.01 + 15 × 0.0001 + 20 × 0.000001 + ... = 1.06152 to 5 decimal places. The later terms are too small to matter.
+
+Board summary:
+Pascal's triangle: 1; 1 1; 1 2 1; 1 3 3 1; 1 4 6 4 1; 1 5 10 10 5 1; 1 6 15 20 15 6 1
+Each inner number is the sum of the two above it.
+(a + b)ⁿ = aⁿ + ⁿC₁aⁿ⁻¹b + ⁿC₂aⁿ⁻²b² + ... + bⁿ; n + 1 terms; indices add up to n
+ⁿC₁ = n; ⁿC₂ = n(n − 1)/2; ⁿC₃ = n(n − 1)(n − 2)/6
+r! = 1 × 2 × 3 × ... × r
+(x + 3)⁴ = x⁴ + 12x³ + 54x² + 108x + 81
+(3a − 2)³ = 27a³ − 54a² + 36a − 8
+Term with bʳ: ⁿCᵣ aⁿ⁻ʳ bʳ
+(1 + 2x)¹⁰, term with x²: 45 × 4x² = 180x²
+1.01⁶ = 1.06152 (5 decimal places)
+[evaluation]
+1. Write rows 5 and 6 of Pascal's triangle and use them to write row 7.
+2. Expand (x + 2y)³.
+3. Expand (1 − 2x)⁴.
+4. Calculate ⁸C₂ and ⁸C₃ without the triangle.
+5. Find the coefficient of x³ in (1 + 3x)⁶.
+6. Calculate 102³ with a binomial expansion.
+Answers:
+1. 1 5 10 10 5 1; 1 6 15 20 15 6 1; 1 7 21 35 35 21 7 1
+2. x³ + 6x²y + 12xy² + 8y³
+3. 1 − 8x + 24x² − 32x³ + 16x⁴
+4. 28; 56
+5. 20 × 27 = 540
+6. 1,000,000 + 60,000 + 1,200 + 8 = 1,061,208
+[conclusion] Return to Zainab's streets. "How many ways lead to all corners of row 4 together?" (1 + 4 + 6 + 4 + 1 = 16.) "Why must it be 2⁴?" (At each of 4 corners she has 2 choices.) In algebra: put a = b = 1 into (a + b)⁴.
+[assignment]
+1. Expand (2x + 5)³.
+2. Expand (x − 1/x)⁴ and simplify.
+3. Find the term with a⁴ in (a − 3)⁶.
+4. Find the first three terms of (1 + x/2)⁸.
+5. The coefficient of x² in (1 + x)ⁿ is 55. Find n.
+Answers:
+1. 8x³ + 60x² + 150x + 125
+2. x⁴ − 4x² + 6 − 4/x² + 1/x⁴
+3. 15 × 9 a⁴ = 135a⁴
+4. 1 + 4x + 7x²
+5. n(n − 1) = 110, n = 11
+
+@@ 2 9 | new | Binomial Expansion
+topic: Binomial Expansion
+subtopic: Negative and fractional index; when the series is valid; approximations
+[objectives]
+1. write the first four terms of (1 + x)ⁿ for a negative or fractional index
+2. say for which values of x the series is valid
+3. expand (a + x)ⁿ by first taking out a factor
+4. find good approximations of roots and reciprocals
+[materials] Chalkboard, calculators or square root tables for checking, graph paper
+[previous_knowledge] Students can expand (a + b)ⁿ for whole numbers n and know that a + ar + ar² + ... = a/(1 − r) for −1 < r < 1.
+[introduction] Write on the board: 1/0.98 = ? and √98 = ? "One of you with a calculator, the rest with the head only. Who is nearer after one minute?" Collect the guesses. "Before there were calculators, whole tables were computed with the idea of today: a sum that never ends, of which we need only the first few terms."
+[presentation]
+Step 1: The coefficients again. For a whole number n we found
+(1 + x)ⁿ = 1 + nx + n(n − 1)/2! x² + n(n − 1)(n − 2)/3! x³ + ...
+This way of writing makes sense for n = −1 or n = 1/3 too. Try n = −1:
+1 + (−1)x + (−1)(−2)/2 x² + (−1)(−2)(−3)/6 x³ + ... = 1 − x + x² − x³ + ...
+This is a G.P. with a = 1 and r = −x. Its sum to infinity is 1/(1 + x). So the formula is right here, but only for −1 < x < 1.
+Two differences: for whole n the sum stops by itself, because one factor becomes 0. For every other n it never stops, and x must lie between −1 and 1.
+
+Step 2: Negative index. Example 1: expand 1/(1 + 3x)² to the term in x³. n = −2; in place of x stands 3x. Use brackets.
+(1 + 3x)⁻² = 1 + (−2)(3x) + (−2)(−3)/2 × (3x)² + (−2)(−3)(−4)/6 × (3x)³ + ...
+= 1 − 6x + 27x² − 108x³ + ...
+Valid if −1 < 3x < 1, so −1/3 < x < 1/3.
+Common mistake: 3x² in place of (3x)² = 9x².
+
+Step 3: Fractional index. Example 2: ³√(1 + x) = (1 + x)^(1/3)
+= 1 + 1/3 x + (1/3)(−2/3)/2 x² + (1/3)(−2/3)(−5/3)/6 x³ + ...
+= 1 + x/3 − x²/9 + 5x³/81 − ...
+Put x = 0.06: 1 + 0.02 − 0.0004 + 0.0000133 = 1.019613. A calculator gives ³√1.06 = 1.019613 too.
+End of the first period.
+
+Step 4: Seeing it. Draw Figure 1: the curve y = 1/(1 − x) and the parabola y = 1 + x + x², made of the first three terms of its series. Near x = 0 nobody can tell them apart; near x = 1 the curve runs away. So choose x small: few terms are enough.
+
+Step 5: Another first number. (a + x)ⁿ = aⁿ(1 + x/a)ⁿ. The factor that is taken out keeps its index.
+Example 3: 1/(5 + x) = 5⁻¹(1 + x/5)⁻¹
+= 1/5 (1 − x/5 + x²/25 − ...)
+= 1/5 − x/25 + x²/125 − ..., valid for −5 < x < 5
+Common mistake: taking out 5 in place of 5⁻¹.
+
+Step 6: The race. √98 = √(100 − 2) = 10(1 − 0.02)^(1/2) = 10(1 − 0.01 − 0.00005 − ...) = 9.8995
+1/0.98 = (1 − 0.02)⁻¹ = 1 + 0.02 + 0.0004 + 0.000008 + ... = 1.020408
+Look for a power near the number: 100 for 98, 16 for 17. Pairs find √17 = 4(1 + 1/16)^(1/2) with three terms. (4 + 0.125 − 0.00195 = 4.1230)
+
+Board summary:
+(1 + x)ⁿ = 1 + nx + n(n − 1)/2! x² + n(n − 1)(n − 2)/3! x³ + ...
+n = 0, 1, 2, 3, ...: the sum ends. Any other n: it never ends and is valid only for −1 < x < 1.
+1/(1 + x) = 1 − x + x² − x³ + ...
+1/(1 − x) = 1 + x + x² + x³ + ...
+(1 + 3x)⁻² = 1 − 6x + 27x² − 108x³ + ..., −1/3 < x < 1/3
+(1 + x)^(1/3) = 1 + x/3 − x²/9 + 5x³/81 − ...
+(a + x)ⁿ = aⁿ(1 + x/a)ⁿ, valid for −a < x < a (a > 0)
+1/(5 + x) = 1/5 − x/25 + x²/125 − ...
+√98 = 10(1 − 0.02)^(1/2) = 9.8995
+[evaluation]
+1. Expand (1 + x)⁻³ to the term in x².
+2. Expand (1 + 4x)^(1/2) to the term in x².
+3. For which x is the series of question 2 valid?
+4. Expand 1/(1 − 2x) to the term in x³.
+5. Expand (9 + x)^(1/2) to the term in x².
+6. Use three terms to find 1/1.03 to 4 decimal places.
+Answers:
+1. 1 − 3x + 6x² − ...
+2. 1 + 2x − 2x² + ...
+3. −1/4 < x < 1/4
+4. 1 + 2x + 4x² + 8x³ + ...
+5. 3(1 + x/9)^(1/2) = 3 + x/6 − x²/216 + ...
+6. 1 − 0.03 + 0.0009 = 0.9709
+[conclusion] Compare with the guesses of the introduction and name the nearest one. Ask: "Why may I not put x = 2 into 1/(1 − x) = 1 + x + x² + ...?" (Left −1, right 1 + 2 + 4 + 8 + ... grows without end.) "Which line must stand under every such expansion?" (The values of x for which it is valid.)
+[assignment]
+1. Expand (1 − x)⁻² to the term in x³ and describe the pattern.
+2. Expand 1/(2 + x)³ to the term in x² and state for which x it is valid.
+3. Find √26 to 3 decimal places: write 26 = 25(1 + 0.04).
+4. Expand (1 + x)/(1 − x) to the term in x³.
+5. In the expansion of (1 + kx)⁻² the coefficient of x² is 12. Find the possible values of k.
+Answers:
+1. 1 + 2x + 3x² + 4x³ + ...: the coefficients are the natural numbers
+2. 1/8 (1 + x/2)⁻³ = 1/8 − 3x/16 + 3x²/16 − ...; −2 < x < 2
+3. 5(1 + 0.02 − 0.0002) = 5.099
+4. (1 + x)(1 + x + x² + x³ + ...) = 1 + 2x + 2x² + 2x³ + ...
+5. 3k² = 12, k = 2 or −2
+
+@@ 2 11 | new | Logic
+topic: Logic
+subtopic: Tautology, contradiction and contingency; equivalence; testing arguments
+[objectives]
+1. make a truth table for a statement built from two or three simple statements
+2. decide whether a statement is a tautology, a contradiction or a contingency
+3. show with a table that two statements are logically equivalent
+4. test an argument for validity and give a case against a false one
+[materials] Chalkboard, ruler, cards with T and F
+[previous_knowledge] Students know ~, ∧, ∨, ⇒, ⇔ with their truth tables and the laws of statements.
+[introduction] A fortune teller says to a farmer: "Tomorrow it will rain or it will not rain." Ask: "Will he be right?" (Always.) "Is he a great prophet?" (No, his sentence says nothing about tomorrow.) A second one says: "It will rain and it will not rain." (He can never be right.) "Sentences that are true or false by their form alone need names. And with them we can find out who argues well and who only sounds good."
+[presentation]
+Step 1: Three kinds. Make the tables together, always in the order TT, TF, FT, FF.
+(p ∧ q) ⇒ p: T T T T. Always true: a tautology.
+(p ∨ q) ∧ (~p ∧ ~q): F F F F. Never true: a contradiction.
+p ⇒ (p ∧ q): T F T T. Sometimes true: a contingency.
+The negation of a tautology is a contradiction.
+Most statements of daily life are contingencies: we must look at the world to know whether they are true.
+
+Step 2: Equivalence. Two statements are logically equivalent (≡) if their columns agree in every line. Example 1:
+p | q | p ⇒ q | ~q ⇒ ~p | q ⇒ p
+T | T | T | T | T
+T | F | F | F | T
+F | T | T | T | F
+F | F | T | T | T
+So p ⇒ q ≡ ~q ⇒ ~p, but p ⇒ q is not equivalent to q ⇒ p.
+Another way to say it: X ≡ Y if X ⇔ Y is a tautology.
+
+Step 3: Three statements. There are 2³ = 8 lines. First column 4 T and 4 F, second TT FF TT FF, third T and F in turn. Draw Figure 1 and fill it in: the last column of [(p ⇒ q) ∧ (q ⇒ r)] ⇒ (p ⇒ r) has only T.
+End of the first period.
+
+Step 4: Arguments. An argument has premises and a conclusion. It is valid if no case exists in which all premises are true and the conclusion is false. That means: (premise 1 ∧ premise 2 ∧ ...) ⇒ conclusion is a tautology. Figure 1 has shown that this argument is valid: "If the tank is full, the tap runs. If the tap runs, the cook has water. So if the tank is full, the cook has water."
+Valid speaks about the form only. Whether the premises are true is another question.
+
+Step 5: Hunting for a case. A table of 8 lines is long. Shorter: suppose that the conclusion is false and try to make all premises true.
+Example 2: p ∨ q, p ⇒ r, q ⇒ r, so r.
+Suppose r is F. Then p must be F (from p ⇒ r) and q must be F. But then p ∨ q is F. It cannot be done: the argument is valid.
+Example 3: "If Ngozi is in Kano, she is in Nigeria. She is in Nigeria. So she is in Kano."
+p ⇒ q, q, so p. Suppose p is F and q is T: both premises are true, the conclusion is false. Not valid. (She may be in Enugu.)
+
+Step 6: Judges at work. Groups judge: (a) p ⇒ q, ~q, so ~p. (b) p ⇒ q, ~p, so ~q. (c) p ∨ q, ~p, so q. ((a) valid; (b) not valid, p F and q T; (c) valid.)
+Common mistake: calling an argument valid because its conclusion happens to be true.
+
+Board summary:
+Tautology: true in every line, for example p ∨ ~p
+Contradiction: false in every line, for example p ∧ ~p
+Contingency: true in some lines, false in others
+X ≡ Y: the same column in the truth table; X ⇔ Y is a tautology
+p ⇒ q ≡ ~q ⇒ ~p; not equivalent to q ⇒ p
+n simple statements: 2ⁿ lines
+Valid argument: never all premises true and the conclusion false
+(P₁ ∧ P₂ ∧ ...) ⇒ C is a tautology.
+Short test: suppose C is false and try to make all premises true. Possible: not valid. Impossible: valid.
+Not valid: p ⇒ q, q, so p
+Not valid: p ⇒ q, ~p, so ~q
+[evaluation]
+1. Is ~(p ∧ q) ⇔ (~p ∨ ~q) a tautology, a contradiction or a contingency?
+2. Make the truth table of p ∧ (p ⇒ q). To which simpler statement is it equivalent?
+3. How many lines has a truth table with 4 simple statements?
+4. Classify p ⇒ (q ⇒ p).
+5. Valid or not? "If the light is on, someone is at home. The light is off. So nobody is at home."
+6. Valid or not? p ⇒ ~q, q, so ~p.
+Answers:
+1. A tautology (De Morgan's law)
+2. T F F F; p ∧ q
+3. 16
+4. T T T T: a tautology
+5. Not valid: the light may be off while someone sleeps at home (p F, q T).
+6. Valid: if p were T, then ~q would be T, but q is T.
+[conclusion] Read three sentences; the class answers tautology, contradiction or contingency: "This number is even or odd" (said of a whole number); "Musa is older than himself"; "Musa is older than Ada." (Tautology, contradiction, contingency.)
+[assignment]
+1. Make the truth table of (p ⇒ q) ⇒ (~p ⇒ ~q) and classify the statement.
+2. Show with a truth table that ~(p ⇒ q) ≡ p ∧ ~q.
+3. Test with the short method: p ⇒ q, r ⇒ ~q, r, so ~p.
+4. Write an argument of an advertisement or of a quarrel in symbols and judge it.
+Answers:
+1. T T F T: a contingency
+2. Both columns are F T F F.
+3. Suppose p is T. Then q is T; r is T, so ~q is T. That is impossible: valid.
+4. Students' own work

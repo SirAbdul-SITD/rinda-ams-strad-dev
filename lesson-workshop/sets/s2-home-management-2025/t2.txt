@@ -1,0 +1,545 @@
+=keep s2-home-management-1-10 2 1 | Marriage and planning a family
+=ad s2-home-management-1-02 2 2 | Marriage and planning a family
+@P Students can set up a simple budget (JSS 2) and have planned money for a baby. Net income is new: what a person can really spend after tax and other deductions.
+@S~
+<<<To compare families we do not look at naira but at the share in per cent:>>>To compare families we look at the share in per cent:
+<<<This rule was described in the 19th century by Ernst Engel and is called Engel's law.>>>This is called Engel's law.
+<<<Size and age of the family, values, place, season and health also shape spending.>>>Family size, values, place and season also shape spending.
+<<<In good months the rest goes into a "lean month box"; in lean months the box helps.>>>Good months fill a "lean month box"; in lean months it helps.
+<<<Write down spending every day, look at it weekly together, change the plan each month. A budget is a tool, not a punishment; everybody gets a little for free use.>>>Write down spending daily, look at it together weekly, change the plan monthly. Everybody gets a little for free use.
+<<<
+Write down daily, look weekly, change monthly.>>>
+=new 2 3 80 | Scientific Study of Food Nutrients and Effect of Heat on Nutrients | Scientific Study of Food Nutrients | Tests for starch, sugar, protein, fat and vitamin C
+@O explain what a food test, a reagent and a control are.
+carry out tests for starch, reducing sugar, protein and fat.
+test fruit juice for vitamin C with iodine and starch.
+write observation and conclusion in a table.
+@M Plantain, white bread, ripe banana, onion, egg white in water, soya milk, groundnuts, orange juice; iodine solution, Benedict's solution, sodium hydroxide solution and copper sulphate solution (teacher only), ethanol (optional), brown paper, test tubes or small clear glasses, droppers, spoon, water bath of hot water, goggles, soap.
+@P Students know the six classes of nutrients and their sources from SS 1.
+@I Show two white liquids in glasses, soya milk and flour in water. "One of them feeds muscles, the other gives energy only. You may look, but not taste. How can we find out?" After the guesses say, "A detective asks questions. The drops in these bottles ask the food."
+@S Step 1: Three words. A food test shows by a change of colour or another sign whether a nutrient is present. A reagent is a substance that gives this sign. A control is a sample of which we know the answer; water, for example, must give no change. Rules: small amounts, label each glass, a clean dropper for each liquid, write what you see before what you think. Nothing in this lesson is eaten.
+
+Step 2: Starch. One drop of iodine on a slice of green plantain, on bread, on egg white. Blue-black means starch. Plantain and bread change, egg white stays yellow-brown. Now test water as control.
+
+Step 3: Reducing sugar. Crush ripe banana and onion with a little water; pour 2 cm of the liquid into tubes, add the same amount of Benedict's solution, stand them in very hot water for five minutes. From blue it turns green, yellow, orange to brick red: the more sugar, the redder. Glucose and fruit sugar do this; table sugar does not. "Would green plantain give the same as ripe banana?" (Much less; ripening turns starch into sugar.)
+End of the first period.
+
+Step 4: Protein and fat. The teacher works with the protein test, for sodium hydroxide burns skin and eyes. To 2 cm of egg white in water, or soya milk, add the same amount of dilute sodium hydroxide, then two drops of copper sulphate. Violet means protein; water stays pale blue.
+Fat: rub a crushed groundnut on brown paper, beside it a drop of water. Hold the paper to the light after five minutes. A clear spot that does not dry is fat; the water spot has gone. If there is ethanol: shake crushed food in it, pour the clear part into water; a milky cloud shows fat. Keep flames away.
+
+Step 5: Vitamin C. Mix a pinch of starch paste into a glass of water and one drop of iodine: it becomes blue. Add orange juice drop by drop and stir. Vitamin C takes the colour away. Count the drops: few drops mean much vitamin C. Example: fresh orange 6 drops, bottled drink 24 drops. "How many times as much vitamin C has the fresh juice?" 24 ÷ 6 = 4 times. Same glass, same amount of blue water, or the comparison is not fair.
+
+Step 6: The table. Students draw Figure 1 and add their foods. Then solve the riddle: which of the two white liquids is soya milk? (Violet with the protein test. Flour in water turns blue-black with iodine.) Pour liquids away with much water, wash the glasses and hands.
+
+Board summary:
+Food test: shows by a sign whether a nutrient is present. Reagent: substance that gives the sign. Control: sample with known answer.
+Tests and signs: Figure 1.
+Starch: iodine, blue-black.
+Reducing sugar: Benedict's, heat, green to brick red.
+Protein: sodium hydroxide and copper sulphate, violet.
+Fat: clear spot on paper that does not dry.
+Vitamin C: takes the blue from iodine and starch; few drops = much vitamin C.
+Example: 24 ÷ 6 = 4 times as much in fresh juice
+Write first what you see, then what it means. Never taste.
+@E 1. What is a control, and why is it needed?
+2. Which reagent is used for starch, and which sign shows it?
+3. A food turns Benedict's solution yellow-orange after heating. What do you conclude?
+4. Describe the paper test for fat.
+5. Pepper juice takes the blue away with 5 drops, cabbage juice with 15. How many times as much vitamin C has the pepper juice?
+6. Bean soup is tested: iodine blue-black, protein test violet, paper dry without spot. Which nutrients were found, and which not?
+7. Why does only the teacher handle sodium hydroxide?
+Answers:
+1. A sample with a known answer; it shows that the test works and is clean.
+2. Iodine solution; the colour becomes blue-black.
+3. It contains reducing sugar, a fair amount.
+4. Rub the food on brown paper and wait until water has dried; a clear spot that stays is fat.
+5. 15 ÷ 5 = 3 times.
+6. Starch and protein were found; fat was not found.
+7. It burns skin and eyes.
+@C Hold up the two white liquids again and let a student prove the answer in one minute. "Which question did you ask the food?"
+@A 1. Draw the table of tests without looking at your notes: nutrient, reagent, sign.
+2. Write a plan to find out whether a ripe plantain has more sugar than a green one. What must be equal in both tests?
+3. Three juices need 9, 12 and 36 drops. Put them in order of vitamin C and compare the first with the last.
+Answers:
+3. 9, 12, 36 drops, from much to little; 36 ÷ 9 = 4 times as much in the first.
+@W Read this first: Goggles on. The teacher alone uses sodium hydroxide, copper sulphate and ethanol; no flame near ethanol. Iodine stains. Splash in the eye: rinse 15 minutes with water, then clinic. Nothing is tasted. Ask about nut and egg allergies. Hands are washed at the end.
+=new 2 4 80 | Scientific Study of Food Nutrients and Effect of Heat on Nutrients | Effect of Heat on Nutrients | What cooking does to protein, starch, sugar, fat, vitamins and minerals; practical
+@O explain why food is cooked.
+describe what heat does to each nutrient.
+observe the setting of egg and the thickening of starch.
+compare vitamin C in raw and boiled vegetables.
+write rules that save nutrients.
+@M 3 eggs, plantain or cassava flour, sugar, water, two pots, pan, spoon, safe stove, sweet pepper or green leaves, iodine solution and a little starch paste, droppers, clear glasses, watch, clean plates.
+@P Students can test food for starch and vitamin C.
+@I Break one egg on a plate and lay a hard-boiled one, cut open, beside it. "Same hen, same day. What has eight minutes in hot water done? Can we turn it back?" Nobody can. "Heat signs with ink that does not wash off."
+@S Step 1: Why cook? Heat kills most germs and many poisons lose their strength; food becomes softer, easier to digest and tastier; but some nutrients are lost. The good cook wins the first and keeps the second.
+
+Step 2: Protein. Warm one egg slowly in a pan and watch. The clear part becomes white and firm at about 60 °C and more, the yolk a little later. This is called coagulation: protein sets. Right: tender. Too long or too hot: tough and dry, water runs out. So eggs and fish need little time and mild heat; tough meat with much skin and sinew needs slow moist heat, which turns the sinew into soft gelatine.
+
+Step 3: Starch and sugar. Stir 2 tablespoons of plantain flour into a cup of cold water, then heat and stir. The grains take up water, swell and burst; the liquid becomes thick. This is gelatinisation. Without stirring there are lumps. Dry heat turns starch on the surface brown and sweetish, as in toast.
+Sugar melts, becomes brown at high heat (caramel), then black and bitter. The teacher shows one spoonful; hot sugar burns badly.
+End of the first period.
+
+Step 4: Fat, minerals, vitamins. Fat melts; far too hot it smokes, smells sharp and harms health. Do not use smoking or black oil again and again. Minerals are not destroyed but go into the water. Vitamins: A and D stand normal cooking well; B vitamins and C dissolve in water; C is also destroyed by heat, air, long standing and soda. Draw Figure 1 and complete it.
+
+Step 5: Experiment. Mash a piece of raw sweet pepper with 5 spoons of water. Boil an equal piece for 15 minutes, take it out and mash it with 5 spoons of water. Prepare two equal glasses of blue iodine and starch water. Count the drops until the blue is gone.
+Example: raw 8 drops, boiled 14 drops. What part of the vitamin C is left? 8 ÷ 14 = 0.57, about 57%. Now test the cooking water too: it also takes the blue away. "So where has part of the vitamin gone?" (Into the water that many people pour out.)
+
+Step 6: Rules. Groups turn the results into rules for the kitchen: wash leaves first, cut later; large pieces; little water, already boiling; lid on; short time; use the water for soup; no soda in vegetables; eat at once, do not warm up again and again. Yet do not go too far: beans and cassava must be cooked fully, for raw they hold harmful substances; meat and eggs for children and pregnant women are well done.
+
+Board summary:
+Cooking kills germs, softens, gives taste, but some nutrients are lost.
+Protein: sets (coagulation), about 60 °C and more; too long: tough.
+Starch: swells and thickens (gelatinisation); dry heat: brown.
+Sugar: melts, caramel, burns.
+Fat: melts; do not let it smoke.
+Minerals: go into the water. Vitamin C and B: into the water, C also destroyed by heat and air (Figure 1).
+Pepper: raw 8 drops, boiled 14; 8 ÷ 14 = 0.57, about 57% left
+Rules: wash, then cut; little boiling water; lid; short time; use the water; no soda.
+Beans, cassava, meat: cook fully.
+@E 1. State three reasons for cooking food.
+2. What is coagulation? Give an example.
+3. Why does pap become thick, and why must it be stirred?
+4. Which vitamin is lost most easily, and by what?
+5. Raw cabbage needs 9 drops, boiled cabbage 15. What part of the vitamin C is left?
+6. Give four rules that save nutrients in vegetables.
+7. Why is soda not put into vegetable soup?
+Answers:
+1. For example it kills germs, softens food, gives better taste, destroys harmful substances.
+2. The setting of protein by heat, for example egg white becomes firm.
+3. Starch grains take up water, swell and burst; without stirring lumps form.
+4. Vitamin C; by water, heat, air and long standing.
+5. 9 ÷ 15 = 0.6, that is 60%.
+6. Any four: wash before cutting, large pieces, little boiling water, lid, short time, use the water, eat at once.
+7. Soda destroys vitamin C and part of the B vitamins.
+@C Show the raw and the boiled egg again. Students explain in two sentences to a child of eight what happened, without the word coagulation, then once with it.
+@A 1. Watch vegetables being cooked at home. Which three rules were kept, and which could be added?
+2. Write a short report on the pepper experiment: aim, method, result, conclusion.
+3. Explain why stew meat is cooked for an hour or more but fish only for some minutes.
+@W Read this first: The teacher heats sugar and fat. Raw egg is not tasted, and hands are washed after it. Nothing from the iodine glasses is eaten. Pot handles turn inwards. Burns: clean cool running water for 20 minutes, clinic if large. Ask about egg allergy.
+=new 2 5 80 | Food Storage and Preservation | Food Storage | Why food spoils, where each food is kept, and what waste costs
+@O explain causes of food spoilage.
+group foods by how long they keep.
+store ten foods in the right place.
+apply the rule first in, first out.
+calculate what a family loses through bad storage.
+@M Fresh and dry foods or packets, a slice of bread that has gone mouldy in a closed clear bag, jars with lids, labels, chalkboard.
+@P Students know what heat does to food and how to plan meals.
+@I Pass the closed bag with the mouldy slice round. "Do not open it. Yesterday it was breakfast. Who has eaten here before us?" (Mould.) "What did it need for its feast?" Collect: warmth, water, time, food.
+@S Step 1: Why food spoils. Three enemies:
+1. Living things: bacteria, yeasts, moulds; weevils, flies, rats.
+2. Changes in the food itself: fruit ripens and becomes soft; fat goes rancid in light and air.
+3. Knocks, damp, dirt and heat, which open the door for the others.
+Germs multiply fastest between about 5 °C and 60 °C, the danger zone. In good conditions some bacteria double every 20 minutes: 1 becomes 2, 4, 8; in 2 hours there are 6 doublings, 64 from one. Bad food does not always smell bad.
+
+Step 2: Three groups. Students sort the foods on the table.
+Perishable, hours to a few days: fish, meat, milk, cooked food, leaves, ripe tomatoes.
+Semi-perishable, a week to months: yam, onions, plantain, eggs, oranges.
+Non-perishable, many months if dry: rice, beans, millet, salt, sugar, dried fish, tins.
+
+Step 3: Where to? Draw Figure 1 and place each food.
+Dry store: cool, dark, airy, raised from the floor; grains fully dry, in tight containers; one can add dried whole pepper, but no pesticide of the field. Yams single on racks. Onions in a net, not beside potatoes.
+Refrigerator, at 4 °C or lower: raw meat and fish below, in a closed bowl, so that nothing drips; cooked food above; vegetables in the drawer; milk not in the door.
+Freezer, -18 °C: small portions with date; what has thawed is cooked, not frozen again.
+Without a refrigerator: buy daily; clay pot cooler for leaves (a small pot in a large one, wet sand between them, damp cloth on top); cook little; bring leftovers to the boil before eating.
+End of the first period.
+
+Step 4: Rules for the shelf. First in, first out: old goods stand in front. Label with name and date. "Use by" is about safety, do not eat after it; "best before" is about quality. Kerosene, soap and insect poison never stand near food. Cooked food is not left on the table for more than 2 hours. Cooked rice cools quickly in a flat dish and is eaten soon, for a germ in it survives cooking.
+Throw away: mouldy groundnuts and grain, for the poison aflatoxin is not destroyed by cooking; tins that bulge, leak or are deeply dented; anything of which you are not sure.
+
+Step 5: Count the loss. The Idris family keeps 50 kg of maize in an open sack. Weevils spoil 12%: 50 × 12 ÷ 100 = 6 kg. At ₦700 for a kilogram this is 6 × 700 = ₦4,200. A tight drum costs ₦10,500 and lasts for years. After how many sacks is it paid? 10,500 ÷ 4,200 = 2.5, so with the third sack.
+
+Step 6: Kitchen check. Groups write a check list of eight questions (dry? covered? raised? date? raw apart from cooked? ...) and test the school kitchen or canteen, if allowed, or a drawing of a store on the board with five mistakes.
+
+Board summary:
+Spoilage: by germs and pests, by changes in the food, by knocks, damp and heat.
+Danger zone: about 5 °C to 60 °C. In 2 hours one germ can become 64.
+Perishable: fish, meat, milk, cooked food. Semi-perishable: yam, onions, eggs. Non-perishable: dry rice, beans.
+Places: Figure 1. Raw meat below, cooked food above.
+First in, first out; name and date.
+Never eat: mouldy nuts or grain, bulging tins.
+Loss: 50 × 12 ÷ 100 = 6 kg; 6 × 700 = ₦4,200
+Cooked food: not longer than 2 hours outside.
+@E 1. Name the three groups of causes of spoilage.
+2. Sort: eggs, millet, fresh fish, yam, salt, milk.
+3. Why does raw meat lie below cooked food in the refrigerator?
+4. Explain first in, first out.
+5. A family loses 15% of 40 kg of beans at ₦1,300 a kilogram. How much money is this?
+6. Why are mouldy groundnuts thrown away and not roasted?
+7. How can leaves be kept cool without electricity?
+Answers:
+1. Living things, changes in the food itself, knocks, damp, dirt and heat.
+2. Perishable: fresh fish, milk; semi-perishable: eggs, yam; non-perishable: millet, salt.
+3. Juice with germs could drip on food that is not cooked again.
+4. The oldest goods stand in front and are used first, so that nothing grows too old.
+5. 40 × 15 ÷ 100 = 6 kg; 6 × 1,300 = ₦7,800.
+6. Aflatoxin, a poison of the mould, is not destroyed by heat and harms the liver.
+7. In a clay pot cooler: small pot in a large one with wet sand between, damp cloth on top.
+@C The mouldy bag is thrown away unopened. Each student says which of its four wishes (warmth, water, time, food) can be refused in a kitchen, and how.
+@A 1. Draw a kitchen shelf and place eight foods and three household chemicals correctly.
+2. Look for the dates on five packets at home. Which must be used first?
+3. Start with one germ that doubles every 20 minutes. How many are there after 3 hours?
+Answers:
+3. 180 ÷ 20 = 9 doublings; 2 × 2 nine times gives 512.
+@W Read this first: The bag with mould stays closed and goes into the bin; students with asthma do not handle it. Nothing in the display is tasted. In the school kitchen the group ties hair, washes hands and touches no food. Never ask what a student's family has in store.
+=new 2 6 80 | Food Storage and Preservation | Food Preservation | Aims and methods; practical: drying okro and ginger
+@O explain what preservation is and why families do it.
+connect seven methods with the way in which each stops spoilage.
+dry okro and ginger cleanly.
+calculate the yield of dried food.
+pack and label the product.
+@M Fresh okro and ginger, clean knives and boards, weighing scale or equal cups, clean trays or raffia mats, thin net or clean mosquito netting, hot water, salt, bowls, jars or bags with tight seal, labels, soap.
+@P Students know the causes of spoilage and good places of storage.
+@I Lay a fresh and a dried okro slice (or dried pepper) in two hands of a student. "One keeps three days, the other half a year. What has it lost: taste, food value, weight?" (Mostly water.) "Germs are thirsty. What if we lock the well?"
+@S Step 1: Meaning and aims. Food preservation means treating food so that it keeps for a long time and stays safe and good. Aims: food out of season, less waste at harvest, steady prices, variety, travel, income. A kilogram of okro may cost three times as much in the dry months.
+
+Step 2: How it works. Each method takes something from the germs. Draw Figure 1 and let students add local foods: takes water: drying, salting, smoking, much sugar; takes warmth: chilling, freezing; kills: boiling, bottling; sour: vinegar, fermenting (ogi, ogiri, nono).
+Safety: home bottling of beans, fish, meat or leaves is dangerous, for a germ that lives without air makes a deadly poison. Only sour fruit and high sugar jams are bottled at home. Smoke hot and clean, never over plastic, painted wood or tyres.
+
+Step 3: Get ready. Tie hair, wash hands. Groups choose sound, tender okro and firm ginger without mould; wash in clean water before cutting, let drip. Weigh and write: fresh okro 2 kg.
+
+Step 4: Cut and lay out. Okro: cut off the stalks, slice evenly, about half a centimetre; thin slices dry evenly. Ginger: scrub or scrape, slice thinly. Some cooks dip leaves and vegetables for one minute into boiling water: this stops changes in the food and kills many germs. Try it with half of the okro and compare the colour next week.
+Spread in one layer, slices not touching; cover with net, raised on a table, in sun and wind, far from road, goats and dust. Vegetables rich in vitamin A keep more of it in airy shade. Take the trays in at night and before rain; turn once or twice a day. It takes about 2 to 4 days in dry weather; in the wet season a clean oven or solar drier is better.
+End of the first period.
+
+Step 5: Is it dry, and how much is left? Test: okro breaks with a click, ginger snaps; nothing bends or feels cool.
+Yield: fresh okro is about 90% water. In 2 kg there are 2 × 10 ÷ 100 = 0.2 kg of solids. Well dried food still has about 10% water, so the solids are 90% of it: 0.2 ÷ 0.9 = about 0.22 kg, about 220 g. "Buyers complain that 220 g of dried okro cost as much as 2 kg fresh. What do you explain?"
+
+Step 6: Pack and label. Cool, then pack at once into dry jars or tight bags, fill well, close. Label: name, date, weight, maker. Store dark and dry; look after one week: drops on the glass mean that it was not dry; dry it again at once. If there is mould, throw it away. Clean boards and knives. Plan who turns the trays on which day, and write it on the board.
+
+Board summary:
+Preservation: treating food so that it keeps long and stays safe and good.
+Aims: food out of season, less waste, steady prices, variety, income.
+Methods and how they work: Figure 1.
+Never bottle beans, fish, meat or leaves at home: deadly poison possible.
+Drying: choose, wash, slice evenly, one layer, net, raised, turn, take in at night, 2 to 4 days.
+Dry enough: breaks with a click.
+Yield: 2 × 10 ÷ 100 = 0.2 kg solids; 0.2 ÷ 0.9 = about 0.22 kg dried
+Pack cool and tight; label; look after a week. Mould: throw away.
+@E 1. Define food preservation and state three aims.
+2. How do drying, freezing and vinegar stop germs?
+3. Why are the slices cut evenly and laid in one layer?
+4. Why should beans not be bottled at home?
+5. Pepper has 88% water. How much solid matter is in 5 kg? How much dried pepper with 10% water does this give?
+6. How do you know that okro is dry enough?
+7. Drops appear inside the jar after some days. What do you do?
+Answers:
+1. Treating food so that it keeps long and stays safe and good; for example less waste, food out of season, income.
+2. Drying takes water; freezing takes warmth; vinegar makes the food too sour.
+3. They dry at the same speed, and air reaches all sides.
+4. A germ that lives without air can form a deadly poison in food that is not sour.
+5. 5 × 12 ÷ 100 = 0.6 kg; 0.6 ÷ 0.9 = about 0.67 kg, or 670 g.
+6. It breaks with a click and does not bend.
+7. Take it out and dry it again at once; if there is mould, throw it away.
+@C Each group presents its tray in one sentence: what they took from the germs, and how. Next week the jar is weighed and compared with the calculation.
+@A 1. Turn and guard the trays as planned. Write a drying diary: day, weather, look, weight.
+2. Ask an older person how one food was preserved in the past. Explain which wish of the germs it refuses.
+3. Fresh ginger costs ₦1,800 a kilogram and has 80% water. How much fresh ginger is needed for 1 kg of dried ginger with 10% water, and what does it cost?
+Answers:
+3. 1 kg dried holds 0.9 kg solids; fresh ginger holds 20%: 0.9 ÷ 0.2 = 4.5 kg; 4.5 × 1,800 = ₦8,100.
+@W Read this first: Clean hands, boards and water. The teacher hands out and counts knives; cut away from the fingers. Ginger juice burns the eyes. The hot water stays with the teacher. Food that smells wrong or has mould is not tasted but thrown away.
+=new 2 7 80 | Flour and Flour Mixture | Flour Mixtures | Kinds of flour, what each ingredient does, batters, doughs and raising agents
+@O name flours made in Nigeria and explain gluten.
+state the work of each ingredient in a flour mixture.
+distinguish batters and doughs by their proportions.
+explain three groups of raising agents.
+find causes of failed flour products.
+@M Small samples of wheat flour, cassava, maize, plantain or millet flour; water, four bowls, spoons, baking powder, yeast, sugar, warm water, three clear glasses, a balloon if at hand, measuring cup.
+@P Students know what heat does to starch and protein.
+@I Pour a little warm water on a teaspoon of baking powder in a glass; it foams. "Nobody blew. Who made these bubbles, and what would they do inside a dough?" Prepare at the same time a glass with yeast, sugar and warm water and put it aside: "This one is slower. It is alive."
+@S Step 1: Flour and gluten. Flour is a fine powder of grains, roots, nuts or fruits. Local: maize, millet, sorghum, cassava, yam (elubo), plantain, soya, groundnut. Let groups knead a ball from wheat flour and water and one from cassava flour. Pull: wheat stretches like rubber, cassava breaks. Wheat protein with water forms gluten, a stretchy net that holds gas. Strong flour has much gluten: bread. Soft flour has less: cakes, biscuits. Part of the wheat flour can be replaced: in 500 g with 20% cassava flour there are 500 × 20 ÷ 100 = 100 g of cassava flour and 400 g of wheat flour.
+Keep flour dry, closed, off the floor; sieve it: lumps, weevils and stones stay behind, air comes in. A few people cannot eat gluten.
+
+Step 2: What each ingredient does. Flour: body. Liquid: wets it, makes steam and gluten. Fat: tender, tasty, keeps longer. Sugar: sweet, brown, soft. Egg: binds, holds air, colour, protein. Salt: taste, firm gluten in bread. Raising agent: light.
+
+Step 3: Batter or dough? A batter is thin enough to pour or drop; a dough is thick enough to handle. Draw Figure 1 with the proportions by volume. Groups mix with 4 spoons of flour each: with 4 spoons of water it pours; with 2 it drops; with 1 and a little more it can be handled. "Which product comes from each?"
+End of the first period.
+
+Step 4: Raising agents. A raising agent makes a mixture light by gas or air that grows in the heat.
+Air: sieving, creaming fat with sugar, whisking eggs.
+Steam: from the liquid in a very hot oven.
+Carbon dioxide: chemical, from baking powder, or soda with something sour such as sour milk; biological, from yeast, which lives on sugar in the warm; too hot water kills it. Look at the glass of the beginning: foam. Yeast also makes the taste of bread and needs time.
+Too much soda tastes of soap and leaves brown spots; so measure level spoons. Never use potassium bromate; it is banned in Nigeria because it can cause cancer.
+
+Step 5: Doctor for baked goods. Read a complaint, the class finds the cause:
+Flat and hard: old baking powder, too little liquid, kneaded too much.
+Holes and a peak: oven too hot, mixed too much.
+Sunk in the middle: oven door opened early, too much sugar or raising agent.
+Raw inside, dark outside: oven too hot.
+Crumbly: too much fat, too little liquid.
+Greasy fried dough: fat too cool.
+
+Step 6: Scale a recipe. A recipe for 12 pieces takes 240 g of flour, 90 g of fat and 3 level teaspoons of baking powder. For 40 pieces: 40 ÷ 12 = 3.33 times. Flour: 240 ÷ 12 × 40 = 800 g; fat: 90 ÷ 12 × 40 = 300 g; baking powder: 3 ÷ 12 × 40 = 10 teaspoons. Dividing by 12 first keeps the numbers clean.
+
+Board summary:
+Flour: fine powder of grains, roots, nuts or fruits. Gluten: stretchy net from wheat protein and water; holds gas.
+Work: flour body, liquid steam, fat tender, sugar sweet and brown, egg binds, raising agent light.
+Batters and doughs: Figure 1.
+Raising agents: air, steam, carbon dioxide (baking powder, soda with acid, yeast).
+Bromate is banned.
+Faults: flat (old powder), peak (too hot), sunk (door opened), greasy (fat too cool).
+500 g with 20% cassava flour: 100 g cassava, 400 g wheat
+Recipe: 240 ÷ 12 × 40 = 800 g flour
+@E 1. What is gluten, and why is it important for bread?
+2. State the work of fat, egg and sugar.
+3. How does a batter differ from a dough?
+4. Name the three groups of raising agents with an example each.
+5. Why does yeast fail in boiling water?
+6. A cake has sunk in the middle. Give two likely causes.
+7. A recipe for 15 buns takes 300 g of flour. How much is needed for 50 buns?
+Answers:
+1. A stretchy net of wheat protein and water; it holds the gas, so bread rises.
+2. Fat makes tender; egg binds and holds air; sugar sweetens and browns.
+3. A batter is thin enough to pour or drop; a dough can be handled.
+4. Air (whisked egg), steam (hot oven), carbon dioxide (baking powder, yeast).
+5. Yeast is alive; great heat kills it.
+6. Oven door opened too early; too much sugar or raising agent.
+7. 300 ÷ 15 × 50 = 1,000 g.
+@C Compare the two glasses. "Which one for bread in the morning, which one for guests in twenty minutes?" Students explain why.
+@A 1. List five local dishes made of flour and write: flour, batter or dough, raising agent, cooking method.
+2. Ask a baker or a seller of puff-puff which faults happen and how they are avoided.
+3. A recipe for 12 pieces takes 180 g sugar. How much is needed for 30 pieces? A cup holds 200 g. How many cups are this?
+Answers:
+3. 180 ÷ 12 × 30 = 450 g; 450 ÷ 200 = 2.25 cups.
+@W Read this first: No flame near flour dust. Raw dough and batter are not eaten, for flour and eggs can carry germs. Ask about allergies to wheat, egg, milk and nuts. Balls of dough go into the bin, not the sink. Hands and tables are washed.
+=new 2 8 80 | Flour and Flour Mixture | Baking with Flour | Practical: rock buns, in an oven or in a sand pot
+@O prepare and measure ingredients exactly.
+make rock buns by rubbing in.
+build a simple pot oven and judge its heat.
+judge the product and explain faults.
+work out the cost of one bun.
+@M For 10 buns: 200 g plain flour, 2 level teaspoons baking powder, pinch of salt, 80 g margarine, 80 g sugar, 1 egg, about 3 tablespoons milk, grated coconut or raisins; bowl, sieve, fork, greased tray; oven, or a heavy large pot with lid, dry sand, a ring or stones and a tray that fits in; stove, pot holders.
+@P Students know the work of ingredients, dough and raising agents.
+@I Write on the board: "Why rock buns? Because they look like rocks, not because they feel like rocks." Ask, "Which two mistakes would make them real rocks?" (Too much handling, old baking powder; also baking too long.)
+@S Step 1: Read, divide, wash. Two students read the recipe aloud. Each group shares the roles: weigher, mixer, oven keeper, cleaner. Hair is tied back, hands are washed. If there is no scale: 200 g of flour are about 1 and a half cups of 250 ml, 80 g of sugar about 6 level tablespoons.
+
+Step 2: The oven first. Oven: 200 °C. Without an oven, Figure 1: 3 cm of dry clean sand in a heavy pot, a ring on it, lid on, 15 minutes on a medium flame outdoors or by an open door. Test: a spoon of flour on a lid in the oven turns light brown in about 2 to 3 minutes; if it goes black, it is too hot. Never pour water on hot sand.
+
+Step 3: Rubbing in. Sieve flour, baking powder and salt. Cut the margarine into pieces and rub it in with cool finger tips until it looks like bread crumbs; lift the hands, so that air comes in. "Which raising agents are at work already?" (Air; the powder waits for liquid.) Stir in sugar and coconut.
+
+Step 4: Bind and shape. Beat the egg; add it with 2 tablespoons of milk; mix with a fork to a stiff dough that keeps its shape on the fork; use the third spoon only if it is dry. Stop as soon as it holds together. Set 10 rough heaps with two forks on the greased tray, 4 cm apart.
+End of the first period.
+
+Step 5: Bake. Oven 15 to 20 minutes, pot 20 to 25 minutes. Do not look before 12 minutes: cool air lets them sink. Meanwhile wash up and write down the costs. Ready: golden brown, firm at the edge, a clean stick comes out dry. Cool on a rack or clean upturned basket, or steam makes the bottom wet.
+Cost (invented prices): flour ₦300, margarine ₦280, sugar ₦140, egg ₦200, milk, powder and coconut ₦180, fuel ₦200. Sum: 300 + 280 + 140 + 200 + 180 + 200 = ₦1,300. One bun: 1,300 ÷ 10 = ₦130. "The school shop sells a bun for ₦200. What are the ₦70 for?" (Work, rent, risk, profit.)
+
+Step 6: Judge. Each group shows its best and its poorest bun and scores 1 to 5: look, colour, crumb, taste. Find the reason for faults with the list of last week. Changes for next time: one part of cassava flour in five, less sugar, orange peel. Eat together, cover the rest; clean the tables, switch off, let the sand cool until the next day.
+
+Board summary:
+Rock buns (10): 200 g flour, 2 tsp baking powder, salt, 80 g margarine, 80 g sugar, 1 egg, 2 to 3 tbsp milk, coconut
+1. Heat the oven (200 °C) or sand pot, 15 minutes (Figure 1).
+2. Sieve; rub in fat until like crumbs.
+3. Add sugar, coconut.
+4. Bind with egg and milk: stiff, little handling.
+5. Ten rough heaps, 4 cm apart.
+6. Bake 15 to 20 minutes, pot 20 to 25.
+7. Cool on a rack.
+Ready: golden, stick comes out dry.
+Cost: 1,300 ÷ 10 = ₦130 for one
+Tough: handled too much. Flat: too much milk. Black below: too hot.
+@E 1. Describe rubbing in.
+2. Why should the dough be stiff?
+3. How do you test the heat of an oven without a thermometer?
+4. Why does one not open the oven in the first minutes?
+5. The recipe makes 10 buns with 80 g sugar. How much sugar is needed for 35 buns?
+6. Ingredients and fuel for 35 buns cost ₦4,550. What does one bun cost?
+7. The buns are hard and heavy. Give two causes.
+Answers:
+1. Fat is rubbed into flour with the finger tips until it looks like bread crumbs.
+2. So that the heaps keep their rocky shape and do not run flat.
+3. A little flour on a lid turns light brown in 2 to 3 minutes.
+4. Cool air enters and the buns sink before they are firm.
+5. 80 ÷ 10 × 35 = 280 g.
+6. 4,550 ÷ 35 = ₦130.
+7. For example handled too much, old baking powder, baked too long.
+@C One bun is broken open before the class: "Where do you see the work of the baking powder, the egg, the sugar?" Then the sentence on the board is read again: rocks to look at, not to bite.
+@A 1. Write the recipe for 20 buns.
+2. Bake at home with an adult, or watch somebody bake, and note time, colour and one fault.
+3. Plan a sale of 60 buns at ₦200: cost of all, income, money left. Use the cost of ₦130 for one.
+Answers:
+1. All amounts doubled: 400 g flour, 4 tsp baking powder, 160 g margarine, 160 g sugar, 2 eggs, 4 to 6 tbsp milk.
+3. Cost 60 × 130 = ₦7,800; income 60 × 200 = ₦12,000; left 12,000 - 7,800 = ₦4,200.
+@W Read this first: The teacher stays at the fire. Stove outdoors or with doors open, never charcoal in a closed room. Hot sand holds heat for hours: no water, no children near. Ask about allergies to wheat, egg, milk and coconut, and about fasting. Burns: 20 minutes of clean cool water.
+=new 2 9 80 | Laundry equipment and Tools | Laundry Equipment and Tools | Kinds, choice, safe use and care; machine or hands?
+@O group laundry equipment by the work it does.
+choose equipment for a family.
+use and care for irons, lines and washing machines safely.
+compare the cost of hand and machine washing.
+@M Bucket, basin, scrubbing board or its picture, pegs, line, hanger, iron, iron stand, sprinkler bottle, soft brush, a leaflet of a washing machine if at hand.
+@P Students can iron and fold clothes (SS 1) and know good posture.
+@I Hang a wet cloth on a line with one peg in the middle, another with two pegs at the hem. "Which dries faster, which has fewer creases? It is the same line, with the same pegs." Small knowledge saves an hour of ironing.
+@S Step 1: Five groups. A laundry is the room or place where clothes and linen are washed, dried and ironed. Sort the things on the table by their work and fill Figure 1: collecting, washing, drying, finishing, storing.
+
+Step 2: Good and simple. A basin of smooth plastic or enamel without rust, large enough that the water does not run over. A strong stool for it, so that the back stays straight. A scrubbing board for cuffs, not for silk or knitted things. A line of plastic-covered wire or nylon in sun and wind, higher than the head of a rider and away from electric wires. Pegs of plastic or wood; rusty metal leaves stains. A sieve for starch. Rubber gloves for bleach and long washing.
+What if there is no ironing board? A table with a folded blanket and a clean sheet, tied at the corners.
+
+Step 3: The iron. Three kinds: electric iron (thermostat, some with steam), charcoal iron (no electricity; ash and sparks), flat iron heated on a stove (rare). "Which one fits a village without light, which one a tailor?"
+Rules: hands dry; look at the cable; cable never across a way; the iron stands on its heel or a stand; plug out before filling with water and after work; charcoal iron filled, fanned and emptied outside. Care: cool, then wipe the sole with a damp cloth; for sticky starch a little soda on the cloth; steam irons get clean water and are emptied.
+End of the first period.
+
+Step 4: Washing machine. Twin tub: washing and spinning in two tubs, clothes are moved by hand, needs less power, water can be used twice. Automatic: does all, needs running water and steady current. Front loader: uses least water; top loader: easy to fill.
+Rules: sort, empty pockets, close zips; do not fill more than the leaflet says; little powder; never reach into a moving drum; keep children and animals away; close the tap, plug out, leave the door open to dry; clean the lint sieve each week.
+
+Step 5: Hands or machine? Per week the Pam family has 6 loads. By hand one load takes 80 minutes, with the twin tub 25 minutes of work. Saved: 80 - 25 = 55 minutes; 6 × 55 = 330 minutes, that is 330 ÷ 60 = 5.5 hours a week.
+The machine costs ₦180,000 and lasts about 6 years: 180,000 ÷ 6 = ₦30,000 a year. Current costs ₦600 a week: 52 × 600 = ₦31,200. Together 30,000 + 31,200 = ₦61,200 a year. Time saved: 52 × 5.5 = 286 hours. Price of an hour: 61,200 ÷ 286 = about ₦214. "Would Mrs Pam, a baker, buy it?"
+
+Step 6: Choose for a family. Groups get a case: student in one room; family with a baby and no running water; hostel with 60 beds; a woman who washes for money. They choose five things and give reasons.
+
+Board summary:
+Laundry: place where clothes and linen are washed, dried and ironed.
+Groups: collecting, washing, drying, finishing, storing (Figure 1).
+Choose: smooth, no rust, right size, repair possible, fits water and power.
+Iron: dry hands, sound cable, on its heel, plug out, charcoal outside. Clean the cool sole.
+Machine: sort, pockets, do not overfill, no hand in a moving drum, plug out, door open, clean the sieve.
+Time saved: 6 × 55 = 330 minutes = 5.5 hours a week
+Cost: 30,000 + 31,200 = ₦61,200 a year, about ₦214 for an hour saved
+Pegs at the hem: fewer creases.
+@E 1. Name the five groups of laundry equipment with one example each.
+2. Why are pegs of rusty metal bad?
+3. State four safety rules for an electric iron.
+4. Which machine suits a house without running water? Give a reason.
+5. A machine costs ₦240,000 and lasts 8 years. What is this in a year? The current costs ₦500 a week. What is this in 52 weeks?
+6. How is a washing machine cared for after use?
+Answers:
+1. For example collecting: basket; washing: basin; drying: line; finishing: iron; storing: hanger.
+2. They leave rust stains and can tear the cloth.
+3. Any four: dry hands, sound cable, cable off the way, on its heel, plug out before filling and after work.
+4. Twin tub: it is filled by hand and the water can be used twice.
+5. 240,000 ÷ 8 = ₦30,000; 52 × 500 = ₦26,000.
+6. Close the tap, plug out, wipe, clean the sieve, leave the door open.
+@C Take down the two cloths from the line. Compare creases and wetness. Each student names one tool that he or she will use differently from today.
+@A 1. Make a list of the laundry things at home: group, material, state, needed repair.
+2. Draw the best place for a washing line in your yard and give three reasons.
+3. Ask somebody who washes for money what he or she would buy first, and why.
+@W Read this first: The iron is shown cold and unplugged first; only the teacher switches it on. No wet hands near sockets. Charcoal irons give off a poisonous gas and are used only in the open air. The line hangs above head height and never near electric wires.
+=new 2 10 80 | Laundry Agents | Laundry Agents | Water, soap, detergent, starch, blue and bleach; practical: soap jelly
+@O name laundry agents and the work of each.
+explain hard and soft water with a test.
+compare soap with detergent.
+make soap jelly from soap ends.
+handle bleach and other chemicals safely.
+@M Soap ends, grater or blunt knife, pot, stove, clean water in a measuring cup, clear bottles with lids, tap, well and rain water, a little washing powder, a drop of oil, laundry starch, packets with labels (empty), jars, labels, gloves.
+@P Students know laundry equipment and why cloth holds dirt.
+@I Float a needle or a small paper clip on clean water in a glass (lay it on a scrap of tissue, which sinks). Then add one drop of soapy water at the edge. The needle sinks. "The soap has not touched it. What has it done to the water?" (Broken its skin.)
+@S Step 1: Water. A laundry agent is a substance that helps to clean, whiten, stiffen or soften cloth. Water is the first: it dissolves sugar, salt and sweat and carries dirt away. The needle showed that water has a kind of skin; soap breaks it, so that water wets the cloth.
+Soft water lathers easily: rain, many rivers. Hard water holds dissolved lime; with soap it forms grey scum. Test: the same amount of rain, well and tap water in three bottles, three drops of soapy water in each, shake ten times. Compare the height of the foam. Temporary hardness goes by boiling; washing soda softens both kinds.
+
+Step 2: Soap or detergent? Shake oil and water: they part. Add soap: they mix. One end of the soap holds the oil, the other the water. Fill Figure 1.
+Soap: made from fat or oil with alkali (black soap: palm oil and ash of cocoa pods); kind to skin; scum in hard water.
+Detergent: made in factories; works in cold and hard water, little scum; dries hands, must be rinsed well.
+
+Step 3: Practical: soap jelly. It melts quickly, saves soap ends and suits wool and silk. For 100 g of soap ends take 1 litre of water.
+1. Grate the soap or cut it finely.
+2. Add the water, heat gently and stir until it has melted; it must not boil over.
+3. Pour it into a jar; it sets when cool. Label: soap jelly, date.
+Use 2 tablespoons for a basin of 5 litres.
+Cost: soap ends ₦0 (saved), fuel ₦100. If 1 litre of jelly holds 60 tablespoons, it serves 60 ÷ 2 = 30 washes.
+End of the first period.
+
+Step 4: The helpers. Starch: from cassava, maize or rice; stiffens cotton, gives gloss, keeps dirt off. Not for clothes near the skin of babies. Laundry blue: makes yellowish white look white; dissolve it first, or there are blue spots. Salt: helps some new dark colours not to run; test. Vinegar (one tablespoon to a litre) brightens the last rinse and takes away soap. Softener: makes towels soft, but less able to take up water. Washing soda: for greasy cotton and hard water; not for wool, silk, aluminium.
+
+Step 5: Bleach. Bleach takes colour out and kills germs. Chlorine bleach is only for white cotton and linen; it eats wool, silk, elastic and coloured cloth. Oxygen bleach is milder. Rules: read the label; gloves; open window; measure into cold water; no metal bucket; rinse twice.
+Never mix chlorine bleach with vinegar, lime, toilet cleaner or ammonia: a poisonous gas rises. Never put it into drink bottles. Gas breathed in: out into the air. If it is swallowed: rinse the mouth, do not make the person vomit, hospital at once with the bottle.
+
+Step 6: Choose. Which agents for: a baby's vest (mild soap, good rinsing), a cook's white apron (detergent, soda, perhaps bleach), a silk blouse (soap jelly, vinegar rinse), school shirts (soap or detergent, a little starch at collar and cuffs)?
+
+Board summary:
+Laundry agent: substance that helps to clean, whiten, stiffen or soften cloth.
+Soft water lathers; hard water holds lime and makes scum. Soften: boil or washing soda.
+Soap and detergent: Figure 1.
+Soap jelly: 100 g soap ends, 1 litre water; melt, cool, label. 60 ÷ 2 = 30 washes
+Starch stiffens; blue whitens; vinegar rinses out soap; soda for greasy cotton, not wool, silk, aluminium.
+Chlorine bleach: white cotton and linen only; gloves, cold water, open window.
+Never mix bleach with vinegar, lime, toilet cleaner or ammonia: poisonous gas.
+@E 1. What is a laundry agent?
+2. How do you find out which of two waters is harder?
+3. State two differences between soap and detergent.
+4. For which clothes is soap jelly good?
+5. For 250 g of soap ends, how much water is needed? At 60 tablespoons in a litre and 2 for each wash, how many washes does it give?
+6. Name three things with which bleach is never mixed, and say why.
+7. Why is starch not used for baby vests?
+Answers:
+1. A substance that helps to clean, whiten, stiffen or soften cloth.
+2. Shake equal amounts with equal drops of soapy water; the harder water has less foam and more scum.
+3. For example soap is made of fat and alkali and forms scum in hard water; detergent comes from factories and works in hard and cold water.
+4. Wool, silk and other fine things.
+5. 2.5 litres; 2.5 × 60 = 150 tablespoons; 150 ÷ 2 = 75 washes.
+6. Vinegar or lime, toilet cleaner, ammonia; a poisonous gas rises.
+7. It is stiff and rubs the tender skin.
+@C Repeat the needle on clean water. A student explains the sinking with the words skin, soap and wet. Then each writes the one rule of the day about bleach.
+@A 1. Read the label of a washing powder: amount for a basin, warnings, what it is not good for.
+2. Test two waters near your home with soap and write a report.
+3. A family uses 80 g of powder for a load and changes to 50 g. It has 5 loads a week. How much powder is saved in 4 weeks?
+Answers:
+3. 80 - 50 = 30 g; 30 × 5 × 4 = 600 g.
+@W Read this first: No bleach is opened in class; show empty packets. Never mix cleaning agents. The teacher melts the soap; hot jelly sticks and burns. Gloves for soda. Splash in the eye: rinse with clean water for 15 minutes, then clinic. Keep all agents locked away from children.
+=new 2 11 80 | Stains and Stain Removal | Stains and Stain Removal | Kinds of stains, rules, and a stain clinic
+@O group stains by their origin.
+explain rules for removing stains safely.
+remove three stains from cotton scraps and write a report.
+choose a method for fabric and stain.
+@M White cotton scraps 10 cm × 10 cm, each group four; tea or zobo, ink of a ball pen, groundnut oil, mud; soap, washing-up liquid, salt, lime, a little spirit (teacher), cold and warm water, spoons, old white cloth, basins.
+@P Students know laundry agents and their dangers.
+@I Tell this: "Ali has zobo on his white kaftan one hour before the wedding. His brother calls hot water, his sister salt, his friend bleach. Who is the best friend?" Vote and leave the numbers on the board.
+@S Step 1: What a stain is. A stain is a mark on cloth, of another colour or feel, that normal washing does not remove easily. Dirt lies on the fibre, a stain goes into it. Groups by origin:
+Vegetable: tea, zobo, fruit, grass.
+Animal (protein): blood, egg, milk, sweat.
+Grease: oil, butter, engine oil, lipstick.
+Dye and ink: ball pen, new coloured cloth.
+Mineral: rust, mud. Mould: black dots from damp.
+
+Step 2: Rules. Read one and ask why.
+1. Act at once; fresh stains go easily.
+2. Find out stain and fibre.
+3. Take up what lies on top; dab, do not rub.
+4. Begin with the mildest: cold water, then soap, then chemicals.
+5. Test on a hidden hem.
+6. Work from the edge to the middle, cloth below, from the wrong side.
+7. No hot water on blood, egg or milk: heat sets protein.
+8. Rinse out one agent before you take another. Never mix them.
+9. No iron before the stain has gone.
+
+Step 3: Study the methods. Draw Figure 1. Spirit and kerosene burn: use them in the open air, far from fire, and not on acetate or plastic. Strong or old stains on dear cloth belong to a dry cleaner.
+End of the first period.
+
+Step 4: The stain clinic. Each group makes four spots on numbered scraps: zobo, oil, mud, ball pen ink; let them sit for ten minutes. Then treat half of each spot and leave the other half as control.
+Zobo: rinse in cold water, dab with lime juice and salt, rinse, soap.
+Oil: lay flour on it, brush off, rub in washing-up liquid, warm water.
+Mud: let it dry, brush, soap.
+Ink: old cloth below; the teacher gives a few drops of spirit; dab from the edge, change the place of the cloth below; soap.
+"Which one must wait, and which one must not?" (Mud waits; zobo not.)
+
+Step 5: Report. Table: stain, agent, time, result (gone, pale, still there). Example of a group: zobo pale after 6 minutes, gone after 12; ink pale after 10. Write also what the cloth looks like: hole, pale colour? Compare with other groups: same method, other result? Why?
+
+Step 6: Blood, by word only. In class we do not work with blood. At home: own blood, or gloves for that of others; soak at once in cold salt water for 30 minutes, then soap, then a normal wash. Blood on school clothes from menstruation or a wound is nothing to laugh at; a friend lends a pullover and shows the way to water.
+Return to Ali: hot water sets, bleach may spoil the cloth; cold water, lime, salt and soap are right. Dab, rinse, dry with a towel and in the sun.
+
+Board summary:
+Stain: a mark that goes into the fibre and that normal washing does not easily remove.
+Kinds: vegetable, animal, grease, dye and ink, mineral, mould.
+Rules: at once; know stain and fibre; dab; mildest first; test; edge to middle; rinse between agents; no iron before it is gone.
+Blood, egg, milk: cold water, for heat sets protein.
+Methods: Figure 1.
+Mud: let it dry first.
+Spirit: outdoors, no fire.
+Never mix agents. Bleach only on white cotton, after all else.
+@E 1. What is the difference between dirt and a stain?
+2. Name four groups of stains with one example each.
+3. Why is a blood stain not put into hot water?
+4. How do you treat fresh oil on cotton?
+5. Put in the right order: chemicals, cold water, soap.
+6. Why does one test on a hem first?
+7. State two rules for the use of spirit.
+Answers:
+1. Dirt lies on the fibre and goes with washing; a stain goes into the fibre.
+2. For example vegetable, tea; animal, egg; grease, butter; mineral, rust.
+3. Heat sets the protein in the fibre.
+4. Take it up with flour, brush, rub in washing-up liquid, wash in warm water.
+5. Cold water, soap, chemicals.
+6. The agent may take the colour out or spoil the fibre.
+7. In the open air, away from fire; only a few drops, test first.
+@C Vote again on Ali's three advisers. One student explains what would have happened with each of them.
+@A 1. Make a small stain card for the wall: five stains of your home and the first thing to do.
+2. Test tea on cotton: wash one scrap at once, the other after two days. Write what you see.
+3. Explain to a younger child in four sentences what to do with egg on a uniform.
+@W Read this first: No blood in class. Spirit is kept and given out by the teacher, windows open, no flame. No bleach, no kerosene. Lime juice stings eyes and small cuts. Never make a student's clothes the example. Scraps are dried in the air and binned; hands are washed.

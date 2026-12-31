@@ -1,0 +1,202 @@
+=ad s2-visual-art-3-01 2 1 | Modelling
+@P Students know the proportions of the head and have painted it in planes of light and dark.
+=keep s2-visual-art-3-02 2 2 | Sculpture;Modelling
+=ad s3-visual-art-1-04 2 3 | Carving;Sculpture
+@P Students know modelling in clay and moulds, and Nigerian carved work from Esie, Benin and Ikom.
+=ad s3-visual-art-1-05 2 4 | Carving
+@P Students know kinds of relief, tools, grain and safety rules. They have drawn a design for a relief panel at home.
+=ad s2-visual-art-3-05 2 5 | Graphics
+@P From SS 1 students can design motifs and symbols and know pixel and vector pictures.
+=ad s2-visual-art-3-06 2 6 | Graphics
+@P Students know the parts of a poster and block letters from junior school and can design a logo.
+@S~
+<<<In SS 1 we took 1 cm for 2 m, which is comfortable to read. The least height for thick, clear letters is about 1 cm for every 3 m of distance; we calculate with this and never go below it.>>>A height of 1 cm for every 2 m of distance is comfortable to read. The least height for thick, clear letters is about 1 cm for every 3 m; we calculate with this and never go below it.
+=new 2 7 80 | Fundamentals in Traditional Art Forms | What Holds Traditional Art Together | Makers, materials, purpose and rules of form
+@O define traditional art and name eight of its forms.
+explain how makers learned and worked.
+describe five features of form shared by many Nigerian works.
+analyse a work with a plan of six questions.
+discuss what may change and what must stay.
+@M A calabash, basket, pot, piece of hand-woven cloth or leather work, real or on a chart; chalkboard, exercise books.
+@P Students know Nok, Ife, Benin and other centres from SS 1 and have modelled, cast and carved.
+@I Hold up a wooden spoon with a carved handle. Ask, "Is this kitchen or art?" Vote. Then, "The word art is short. In many of our languages one word means skill, beauty and pattern at once, such as the Yoruba word ona. The maker of this spoon would not understand our vote."
+@S Step 1: Meaning and forms. Traditional art is art that a people hands on from one generation to the next, with its own materials, rules and purposes. Forms: carving in wood, ivory and calabash; casting and forging; pottery; weaving; dyeing; basketry and mats; leather work; beadwork; painting on walls and body; building. Students place each form that they know from home on the board with the name of a town or people.
+
+Step 2: The maker. Skill was learned in a family or guild. Three stages: fetch and prepare material and watch; do simple parts; make whole works under the eye of the master. Tasks were often shared: in many places women make pots, dye cloth and paint walls, and men cast, forge and carve; other places share them otherwise, and today everybody may learn everything. The master is an artist with a name, even when a museum label does not know it.
+
+Step 3: Material tells where. Draw Figure 1 and connect land and work. Savanna: cotton, leather, grass, calabash. Forest: hard wood, raffia, camwood, palm. Rivers: clay, reeds. Metal came by trade and from old mines. Question: Why are large wood carvings fewer in the far north? (Fewer large trees, and other customs.)
+
+End of the first period.
+
+Step 4: Purpose. A work belongs to a use: cook and store, dress, honour a ruler, teach, remember the dead, worship, celebrate, trade. When the use dies, the craft often dies too, unless it finds a new one: the talking drum in a studio, aso-oke as a graduation scarf.
+
+Step 5: Five features of form. They are frequent, not laws.
+1. Meaning before likeness: what matters is made large, such as the head.
+2. Clear simple parts: ball, cylinder, cone, fitted together.
+3. Front view and symmetry, calm bearing.
+4. Pattern with rhythm; small breaks keep it alive.
+5. Finish: smooth, oiled, coloured, because the hand is a judge too.
+Students look for the five on the objects and find also an exception: the natural faces of Ife.
+
+Step 6: Six questions. Who made it, for whom? Of what? How? What form? What use and meaning? What has changed? Groups answer them for one object; "we do not know, we shall ask ..." is allowed twice. Then discuss: "A carver uses an electric drill. A dyer uses factory dye. Is it still traditional?" Collect what must stay (knowledge, honest name, quality) and what may change (tool, size, buyer).
+
+Board summary:
+Traditional art: handed on from generation to generation with own materials, rules and purposes.
+Forms: carving, casting, pottery, weaving, dyeing, basketry, leather, beads, painting, building.
+Learning: family or guild; watch, do parts, make whole works.
+Material and land: Figure 1.
+Purposes: household, dress, honour, teaching, memory, worship, feast, trade.
+Features: meaning before likeness; clear parts; front view and symmetry; rhythm; finish.
+Six questions: who, of what, how, form, use and meaning, change.
+A craft lives as long as somebody needs it.
+@E 1. What is traditional art?
+2. Name six of its forms.
+3. How did a young person become a master?
+4. Give two materials of the savanna and two of the forest.
+5. State three features of form that are frequent in traditional sculpture.
+6. Why is the head often made too large?
+7. Give one example of an old craft with a new use.
+Answers:
+1. Art that a people hands on from generation to generation, with its own materials, rules and purposes.
+2. Any six from the board.
+3. In a family or guild: watching and preparing, doing parts, making whole works under a master.
+4. E.g. cotton, leather, grass, calabash; hard wood, raffia, camwood.
+5. Any three of the five on the board.
+6. Meaning goes before likeness; the head stands for character and destiny.
+7. E.g. aso-oke as graduation scarf.
+@C Hold up the spoon again. Each student adds one word to the label: who, wood, spoon, rhythm, soup, still used.
+@A 1. Analyse one object from home with the six questions. Ask an elder where you do not know.
+2. Draw it from the front and mark one of the five features with an arrow.
+3. "Old crafts must be protected like old trees." Write eight sentences for or against.
+=new 2 8 80 | Indigenous Decorative Motifs | Indigenous Decorative Motifs at Work | How a motif is turned, linked and changed into a band
+@O describe motifs from six Nigerian traditions.
+apply five moves to one motif.
+construct a band of two strands that go over and under.
+read positive and negative shape in a pattern.
+design a border for a calabash or wall and name its source.
+@M Squared paper, pencil, ruler, black pen, thin card, scissors, two strips of paper in different colours.
+@P From SS 1 students know motif, symbol, five old sources and the rules of respect; they know the features of traditional art.
+@I Take the two strips and cross them again and again, over and under, before the eyes of the class. "I have invented nothing. This band runs round gowns in Kano, over plaques in Benin and over carved doors in Yorubaland. Why does a thing so simple look so rich?" Because the eye follows a path and cannot find its end.
+@S Step 1: Where they sit. A decorative motif makes a surface speak. Collect with the class, as in Figure 1.
+Hausa: knots and interlaced lines on gowns, leather, fronts of houses.
+Yoruba: interlace, birds, combs and leaves on doors, trays, adire.
+Igbo: uli curves; on carved panels and doors sharp stars and cut lines.
+Benin: guilloche, that is a band of two waves that cross; leopard, fish.
+Tiv, Nupe, Fulani and others: stripes and squares on cloth, cut patterns on brass and calabash.
+Efik, Ejagham and neighbours: nsibidi signs.
+One motif often lives with several peoples; neighbours learned from one another by trade and marriage.
+
+Step 2: Five moves. Cut one simple shape from card, 3 cm wide: a leaf, a comb, a lizard's foot. On squared paper make a row with each move.
+Shift: again and again, same direction.
+Mirror: left and right change.
+Turn: by a quarter or a half.
+Change of size: large, small, large.
+Change of ground: black on white, then white on black.
+Which row marches, which dances? Two moves together give new bands.
+
+End of the first period.
+
+Step 3: Over and under. Construct a plait of two strands as in Figure 2. 1. Rule a band of 3 cm × 18 cm and mark every 3 cm. 2. Draw a wave that touches the upper edge at 0, 6, 12 and 18 cm and the lower edge at 3, 9 and 15 cm. 3. Draw a second wave the other way round. 4. Give both a second line, 6 mm beside the first. 5. At the crossings let strand A go over, then under, then over; rub out what lies below. 6. Fill the eyes with a dot. Count: 18 ÷ 3 = 6 crossings. If the rule over, under is broken once, the band looks torn.
+
+Step 4: The shape between. Blacken the ground of your best row and leave the motif white. Suddenly the gaps are figures too. Old masters planned both. In uli the empty space is even larger than the drawing, and it is not "nothing left to do" but silence.
+
+Step 5: A border for a place. Task: a border, 24 cm long, for a calabash, a school door or the edge of a gown. Choose one source, one motif, two moves. Motif 3 cm and gap 1 cm: 24 ÷ 4 = 6 motifs. At the corner turn the motif or set a square with a star. Under it write: source, moves, what is my own. Example: "Interlace after Hausa embroidery, turned at the corner; the dots are mine."
+
+Step 6: Jury. Pairs test: equal gaps, clear at 3 m, source named, no secret sign. One improvement each.
+
+Board summary:
+Decorative motif: single shape that makes a surface speak.
+Sources (Figure 1): Hausa knots; Yoruba interlace and birds; Igbo uli and carved stars; Benin guilloche; Tiv, Nupe, Fulani stripes and cuts; nsibidi.
+Five moves: shift, mirror, turn, change of size, change of ground.
+Interlace (Figure 2): over, under, over; 18 cm ÷ 3 cm = 6 crossings.
+Positive shape: the motif. Negative shape: the ground; both are planned.
+Border: 24 ÷ (3 + 1) = 6 motifs.
+Name the source and your own part; no secret signs.
+@E 1. Name motifs of three Nigerian traditions and where they are used.
+2. What are the five moves?
+3. What is a guilloche?
+4. Which rule must an interlaced band keep?
+5. A border is 45 cm long; motif 4 cm, gap 1 cm. How many motifs fit?
+6. What is negative shape, and why is it planned?
+7. What do you write under a design that uses an old motif?
+Answers:
+1. E.g. Hausa knots on gowns, uli curves on walls, Benin bands on plaques.
+2. Shift, mirror, turn, change of size, change of ground.
+3. A band of two waves that cross each other.
+4. Each strand goes over and under in turn.
+5. 45 ÷ 5 = 9 motifs.
+6. The shape of the ground between the motifs; it is seen as well and gives rest and rhythm.
+7. The source and what is my own.
+@C Lay all borders end to end round the room. Walk along them with a finger. Where the finger stumbles, there is work for tomorrow.
+@A 1. Draw the plait of two strands again, 5 cm × 30 cm, with a mark every 5 cm. How many crossings has it?
+2. Find a border at home, on cloth, basket, gate or plate. Draw one motif and write which moves were used.
+3. Design a band from the first letter of your name with two moves.
+Answers:
+1. 30 ÷ 5 = 6 crossings.
+=new 2 9 80 | Textile Design Approaches | Textile Design Approaches | Seven ways to put a design on or into cloth, and a sampler
+@O distinguish structural and surface design.
+describe seven approaches with an example each.
+choose an approach for a given order.
+make a sampler with resist, print and stitch.
+calculate dye and cost for a number of pieces.
+@M For each group: four pieces of white cotton of 20 cm × 20 cm, needle, coloured thread, scraps of cloth, a potato or foam block, fabric or poster colour, cold starch paste, brush, iron used by the teacher.
+@P From SS 1 students know stitched and tied adire and relief printing; they can turn a motif into a band.
+@I Pass round a printed cloth, a woven striped one and an embroidered cap. "Turn each over." The print is pale behind, the woven pattern is the same or changed in colour, the embroidery shows knots. "The back tells the truth. How did the pattern come into this cloth?"
+@S Step 1: In or on. In structural design the pattern is made while the cloth is made: weaving with coloured threads, knitting, lace. In surface design the pattern is put on a finished cloth. The back of the cloth is the first witness.
+
+Step 2: Seven approaches. Fill the table of Figure 1 with the class.
+1. Weaving: coloured warp and weft; aso-oke, Akwete.
+2. Dyeing with resist: tie, stitch, starch, or wax as in batik.
+3. Printing: block, screen, roller; ankara.
+4. Painting by hand with brush or feather.
+5. Embroidery: patterns of stitches; the front of a babban riga.
+6. Applique and patchwork: pieces sewn on or together; old horse covers and masquerade costumes.
+7. Digital printing: a design from the computer is sprayed on cloth.
+Ask of each: How many colours? How many equal pieces? How long for one?
+
+Step 3: Choose. 300 metres of school cloth; one gown for a chief; twelve scarves, all different; a flag with a sharp emblem; a large costume from scraps. Answers with reasons: roller or screen; embroidery; resist or hand painting; applique; patchwork.
+
+End of the first period.
+
+Step 4: The sampler. A sampler is a trial cloth that shows techniques. Groups of four share the work; each makes one square with the same motif, for instance a leaf.
+Square A, paste resist: paint the motif thickly with cold starch paste. When it is dry, brush colour over it. Later soak, scrape off the paste, and the leaf is light.
+Square B, print: dab colour on the block, press straight down, lift; six prints in half drop.
+Square C, stitch: running stitch round the leaf, satin stitch inside, a vein in back stitch.
+Square D, applique: cut the leaf with 5 mm to spare, fold the edge under, sew with small slanting stitches.
+Then the four are joined to a cloth of 38 cm × 38 cm, if every seam takes 1 cm on both sides: 20 + 20 - 2 = 38 cm.
+
+Step 5: One leaf, four voices. Hang up the samplers. Which edge is sharpest, which softest? Which square could be made a hundred times by tomorrow, which only once?
+
+Step 6: Count an order. 40 table cloths of 250 g each are to be dyed; 30 g of dye are needed for 1 kg. 40 × 250 = 10,000 g = 10 kg; 10 × 30 = 300 g of dye. A packet of 50 g costs ₦900: 300 ÷ 50 = 6 packets, 6 × 900 = ₦5,400, that is 5,400 ÷ 40 = ₦135 a cloth. Dye water goes on bare ground far from wells and streams, never into them.
+
+Board summary:
+Structural design: made with the cloth (weaving, knitting). Surface design: put on the finished cloth.
+Seven approaches (Figure 1): weaving, resist dyeing, printing, hand painting, embroidery, applique and patchwork, digital printing.
+Choose by: number of pieces, colours, time, edge, price.
+Sampler: trial cloth with several techniques.
+Paste resist: starch keeps the colour away.
+Seam: 20 + 20 - 2 = 38 cm.
+Order: 10 kg × 30 g = 300 g of dye = 6 packets = ₦5,400, ₦135 a cloth.
+Look at the back: it shows the way of making.
+@E 1. What is the difference between structural and surface design?
+2. Name five approaches with one example each.
+3. What does the starch do in paste resist?
+4. Which approach suits (a) 500 equal T-shirts (b) one precious gown?
+5. How can you see that a pattern was woven and not printed?
+6. 25 shirts of 200 g each are dyed with 30 g of dye for 1 kg. How much dye is needed?
+Answers:
+1. Structural design is made together with the cloth; surface design is put on the finished cloth.
+2. E.g. weaving: aso-oke; resist: adire; printing: ankara; embroidery: gown; applique: costume.
+3. It keeps the colour away, so that the motif stays light.
+4. (a) Screen or digital printing. (b) Embroidery or hand painting.
+5. The pattern goes through; threads themselves are coloured, also on the back.
+6. 25 × 200 = 5,000 g = 5 kg; 5 × 30 = 150 g.
+@C Lay the three cloths of the introduction with the back upwards. The class names the approach of each and one that is still missing.
+@A 1. Finish your square and write a label: motif, approach, material, time.
+2. Look at five cloths at home, front and back. Name the approach of each.
+3. Design a school scarf: motif, approach, colours, and why you chose this approach.
+@W Colours and dyes stay away from eyes, mouth and food pots; wear gloves or plastic bags over the hands. Hot wax and the iron belong only to the teacher. Needles are counted, and dye water is never poured near a well or stream.
+=ad s2-visual-art-3-08 2 10 | Textile Design Approaches
+@P Students can turn and link a motif, know seven ways of textile design and know printing with a block.
+=ad s2-visual-art-2-05 2 11 | Fundamentals in Traditional Art Forms;Sculpture
+@P Students know the old art cultures of Nigeria, the features of traditional art and carving.

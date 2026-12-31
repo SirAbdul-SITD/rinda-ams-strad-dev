@@ -1,0 +1,237 @@
+=== A p4-hausa-1-03 1 1 | 20
+W previous_knowledge
+Pupils can say their names and homes, use shi, ita, -sa and -ta in short sentences, and know that a talk needs a beginning and an end.
+R presentation
+Shekaruna tara. (I am nine years old.)
+=>
+Shekaruna goma. (I am ten years old.)
+R presentation
+Each pupil notes only three words on a slip, for example: tara, kaka, ƙosai.
+=>
+Each pupil notes only three words on a slip, for example: goma, kaka, ƙosai.
+R presentation
+Say that a family is the people who care for one another in a home. It may be large or small.
+=>
+Say that a family (iyali) is the people who care for one another in a home. It may be large or small. Everybody has a task in it: "Kowa yana da aiki a gida." (Everybody has work at home.) Nobody has to tell a sad thing about home before the class.
+R presentation
+2. Tsakiya (middle): Shekaruna tara. Ina zaune tare da kakata. Ina taimaka mata.
+=>
+2. Tsakiya (middle): Shekaruna goma. Ina zaune tare da kakata. Ina taimaka mata.
+R presentation
+I plan with three words: tara, kaka, ƙosai.
+=>
+Kowa yana da aiki a gida. (Everybody has work at home.)
+I plan with three words: goma, kaka, ƙosai.
+W care
+Some pupils live without one or both parents. Speak of "the people at home", accept grandparents, guardians and foster families as a family, and force nobody to speak about home.
+
+=== N 1 2 | 1 | Fasaha da Ƙere-ƙere | Technology and making things: work in the past and now | 40
+O: explain fasaha (technology) in one sentence
+compare the old and the new way of doing four kinds of work
+use "A da ..." and "Yanzu ..." in sentences
+make a paper fan and tell its steps in Hausa
+M: Figure 1 on the board, a sheet of used paper for each pupil, a small stick or a strip of paper to tie, if possible a real hand fan.
+P: Pupils know names of tools such as guduma (hammer) and garma (plough) and short sentences with "ana".
+I: Fan yourself with a book and sigh: "Zafi! Zafi!" (Hot! Hot!) Ask, "What did people use against the heat before there was electricity? What do some people use now?" Say, "Someone had a problem, thought about it and made a thing. That is our lesson today."
+S: Two words. Write and explain:
+Fasaha ita ce amfani da ilimi don sauƙaƙa aiki. (Technology is the use of knowledge to make work easier.)
+Ƙere-ƙere means making things with skill, also new things that nobody had before. Maƙeri (a smith) makes a hoe from iron: "Maƙeri yana ƙera fartanya." A hand fan is technology, and so is a computer.
+
+S: Then and now. Draw Figure 1 on the board. Read each pair with the class. A da means in the past, yanzu means now.
+A da ana niƙa gero da dutse. Yanzu ana niƙa shi da inji. (In the past millet was ground with a stone. Now it is ground with a machine.)
+A da ana ɗaukar kaya da jaki. Yanzu ana ɗaukar kaya da mota. (In the past loads were carried by donkey. Now they are carried by car.)
+A da ana amfani da mafici. Yanzu ana amfani da fanka. (In the past people used a hand fan. Now people use an electric fan.)
+A da ana amfani da fitila. Yanzu ana amfani da lantarki. (In the past people used an oil lamp. Now people use electricity.)
+
+S: Is the old way finished? No. Ask who has seen a donkey with a load or a hand fan this year. The old things still help where there is no fuel or no electricity: "Mafici ba ya buƙatar lantarki." (A hand fan needs no electricity.) A machine is fast, but it costs money and can hurt a careless person. Children keep their hands away from a grinding machine.
+
+S: Say your own pair. Partners choose rubutu (writing), wanki (washing clothes) or saƙo (a message) and build two sentences: "A da ... Yanzu ..." Example: A da ana aika wasiƙa. Yanzu ana aika saƙo da waya. (In the past people sent a letter. Now people send a message by phone.)
+
+S: We make something. Each pupil makes a mafici from used paper while you read the steps:
+1. Ɗauki takarda. (Take paper.)
+2. Ninka ta gaba da baya. (Fold it forwards and backwards.)
+3. Ɗaure ƙasanta. (Tie its lower end.)
+4. Buɗe samanta. (Open its upper part.)
+All fan themselves: "Na yi mafici!" (I have made a fan!) Then ask, "What could we change so that it lasts longer?" An inventor always asks this.
+B: Fasaha da ƙere-ƙere (technology and making things)
+Fasaha ita ce amfani da ilimi don sauƙaƙa aiki. (Technology is the use of knowledge to make work easier.)
+A da (in the past): dutsen niƙa, jaki, mafici, fitila (grinding stone, donkey, hand fan, oil lamp)
+Yanzu (now): inji, mota, fanka, lantarki (machine, car, electric fan, electricity)
+A da ana niƙa gero da dutse. Yanzu ana niƙa shi da inji.
+Maƙeri yana ƙera fartanya. (The smith makes a hoe.)
+Mafici: ɗauki takarda, ninka ta, ɗaure ƙasanta, buɗe samanta.
+E: What does "fasaha" mean?|Technology: the use of knowledge to make work easier
+What does "a da" mean?|In the past
+Complete: A da ana ɗaukar kaya da jaki. Yanzu ana ɗaukar kaya da ...|mota
+What does a maƙeri make in our sentence?|Fartanya (a hoe)
+Name one good thing about a mafici.|It needs no electricity. It costs little.
+Say the first two steps of making a paper fan.|Ɗauki takarda. Ninka ta gaba da baya.
+C: Call an old thing; the class answers with the new one and moves its hands: jaki (mota), mafici (fanka), dutsen niƙa (inji), fitila (lantarki).
+T: Ask an old person at home about one thing that was done in another way in the past. Write two sentences with "A da" and "Yanzu".
+Match: (a) inji (b) fanka (c) mota, with: jaki, dutsen niƙa, mafici.|(a) dutsen niƙa (b) mafici (c) jaki
+Draw a thing that you would like to invent and write what it does.
+
+=== A p5-hausa-2-03 1 3 | 9
+W previous_knowledge
+Pupils know colours, animals and describing words such as babba, sabo and mai kyau.
+
+=== A p5-hausa-2-10 1 4 | 6
+W previous_knowledge
+Pupils know capital letters, the full stop and the hooked letters, can describe a picture and know the six steps of writing.
+R presentation
+Sakin layi (paragraph): several sentences about one thing
+=>
+Insha'in siffantawa (describing composition): it shows what something is like
+Sakin layi (paragraph): several sentences about one thing
+
+=== N 1 5 | 2 | Kwamfuta | The computer: its parts and how we work with it | 40
+O: name four parts of a computer in Hausa
+say what each part does
+put six steps of working with a computer in order
+sit and work at a computer in a healthy and safe way
+M: Figure 1 on the board; a computer or laptop if the school has one, else a carton as screen and a sheet of card with drawn keys.
+P: Pupils know the word kwamfuta and that people write on it.
+I: Walk to the "computer" (real or of card) and shout at it, "Rubuta sunana!" (Write my name!) Wait. Nothing happens. "Why does it not listen?" Say, "A computer does only what we tell it, step by step. Today we learn its parts and the steps."
+S: The parts. Draw Figure 1 on the board. Point, say, repeat:
+allon kwamfuta (the screen): Yana nuna rubutu da hoto. (It shows writing and pictures.)
+madannai (the keyboard): Da su ake rubutu. (With them people write.)
+linzami (the mouse): Yana motsa kibiya a kan allo. (It moves the arrow on the screen.) Many people simply say "maus".
+akwatin kwamfuta (the computer box): Yana sa kwamfuta ta yi aiki. (It makes the computer work.) In a laptop everything is in one piece.
+
+S: What it can do. Read and give an example for each: Kwamfuta tana taimakawa wajen rubutu, lissafi da zane. (A computer helps with writing, sums and drawing.) Tana adana aiki. (It keeps work safe.) Ask, "Who uses one in our town?" Collect: the bank, the hospital, the school office, the tailor who draws patterns. It is fast, but it does not think of us: "Kwamfuta ba ta da zuciya." (A computer has no heart.) The person decides.
+
+S: Six steps. Read the lower part of the figure:
+1. Kunna kwamfuta. (Switch on the computer.)
+2. Buɗe shafi. (Open a page.)
+3. Rubuta sunanka. (Write your name.)
+4. Adana aikinka. (Save your work.)
+5. Rufe shafin. (Close the page.)
+6. Kashe kwamfuta. (Switch off the computer.)
+To a girl we say sunanki and aikinki. Ask, "What happens if we forget step 4?" (The work is gone.)
+
+S: Practise. With a computer, pupils come in pairs and write one name each. Without one, pupils lay the card with keys on the desk and press the letters of their names while the partner writes on the paper screen what was "typed". A third pupil calls the six steps. A capital letter needs two keys at the same time.
+
+S: Healthy and safe. Read and show:
+Bushe hannunka. (Dry your hands.) Water and electricity are dangerous together.
+Zauna a miƙe. (Sit up straight.)
+Hutar da idanunka. (Rest your eyes.) Look out of the window now and then.
+Never push anything into a socket. If a cable is broken, do not touch it: "Gaya wa malami." (Tell the teacher.)
+B: Kwamfuta (computer)
+allon kwamfuta (screen), madannai (keyboard)
+linzami (mouse), akwatin kwamfuta (computer box)
+Kwamfuta tana taimakawa wajen rubutu, lissafi da zane. (A computer helps with writing, sums and drawing.)
+1. Kunna kwamfuta. 2. Buɗe shafi. 3. Rubuta sunanka.
+4. Adana aikinka. 5. Rufe shafin. 6. Kashe kwamfuta.
+kunna (switch on), adana (save), kashe (switch off)
+Bushe hannunka. Zauna a miƙe. Hutar da idanunka.
+E: Which part shows writing and pictures?|Allon kwamfuta (the screen)
+Da me ake rubutu a kwamfuta?|Da madannai. (With the keyboard.)
+What does "adana aikinka" mean?|Save your work.
+What is the first step and what is the last?|Kunna kwamfuta. Kashe kwamfuta.
+Name two things that a computer helps us to do.|Any two: rubutu (writing), lissafi (sums), zane (drawing), keeping work safe
+Why must our hands be dry?|Water and electricity are dangerous together.
+C: Six pupils hold cards with the six steps, mixed up. The class calls until they stand in the right order; then all say the steps, and "switch off" by closing their eyes.
+T: Draw a computer and write the Hausa names on four parts.
+Put in order: (a) Adana aikinka. (b) Kunna kwamfuta. (c) Kashe kwamfuta. (d) Rubuta sunanka.|b, d, a, c
+Ask somebody who works with a computer what he or she uses it for. Write one sentence.
+
+=== K p4-hausa-1-07 1 6 | 11
+=== K p5-hausa-2-07 1 7 | 10
+=== K p5-hausa-1-09 1 8 | 1
+
+=== N 1 9 | 18 | Tsaro: Hadiza ta Ɓace a Kasuwa | Safety: what to do when we are lost in the market | 40
+C1: Speak calmly. Do not ask pupils to tell frightening things before the class. If a child tells you privately of danger or harm, listen, stay calm and follow the child protection rules of the school.
+O: read a short story and answer questions about it
+name four steps to take when they are lost
+say their full name and a phone number of a grown-up in Hausa
+decide whom they can ask for help
+M: Figure 1 on the board, cloths and baskets for a "market", slips with made-up phone numbers.
+P: Pupils know kasuwa, 'yan sanda, mai gadi and the numbers from ɗaya to tara; teach sifili (zero) if it is new.
+I: Let the class make market noise, quietly: "Tumatir! Albasa! Kifi!" Lift your hand: silence. A small voice: "Mama? Mama?" Ask, "What has happened? How does this child feel?"
+S: Words. Write and read: ta ɓace (she is lost), rumfa (market stall), baƙo (a stranger, also a guest), lambar waya (phone number), hankali (calm mind, good sense).
+
+S: Read the story. It was written for this class.
+Hadiza da Mama sun tafi kasuwa. (Hadiza and Mother went to the market.)
+Hadiza ta tsaya tana kallon 'yar tsana. (Hadiza stopped and looked at a doll.)
+Da ta juya, ba ta ga Mama ba! (When she turned round, she did not see Mother!)
+Ba ta yi gudu ba. Ta tsaya a wurin. (She did not run. She stayed at the place.)
+Wani mutum ya ce, "Zo mu tafi." (A man said, "Come, let us go.")
+Hadiza ta ce, "A'a, ina jiran Mama." (Hadiza said, "No, I am waiting for Mother.")
+Ta gaya wa mai rumfar tumatir. (She told the woman of the tomato stall.)
+Ta faɗi sunanta da lambar wayar Mama. (She said her name and Mother's phone number.)
+Ba da daɗewa ba Mama ta zo. (Before long Mother came.)
+
+S: Four steps. Draw Figure 1 on the board. Read and act:
+1. Tsaya a wurin. (Stay at the place.)
+2. Kada ka bi baƙo. (Do not go with a stranger.) To a girl: Kada ki bi baƙo.
+3. Nemi mai taimako. (Look for a helper.)
+4. Faɗi sunanka da lambar waya. (Say your name and a phone number.) To a girl: sunanki.
+Good helpers are a police officer, a guard, a teacher, or a trader at her stall, best a mother with children. Most people are good, but we do not go away with somebody whom our family does not know, even if he promises sweets or knows our name. Then we shout "A'a!" and run to people.
+
+S: Say it clearly. In pairs, one is the trader, one is lost. "Yaya sunanka?" (What is your name?) "Sunana Bala Yusuf." "Mece ce lambar waya?" (What is the phone number?) Pupils read the made-up number from the slip digit by digit, for example 0800 000 1234: sifili, takwas, sifili ... Real numbers are not called out in class; pupils learn them at home.
+
+S: Before we go out. Ask what Hadiza and her mother could agree on before they leave home. Collect: hold hands in the crowd; choose a meeting place, for example the big gate; learn the number by heart. Write: "Mu tsaya tare." (Let us stay together.)
+B: Tsaro: idan na ɓace (safety: if I am lost)
+1. Tsaya a wurin. (Stay at the place.)
+2. Kada ka bi baƙo. Kada ki bi baƙo. (Do not go with a stranger.)
+3. Nemi mai taimako. (Look for a helper.)
+4. Faɗi sunanka da lambar waya. (Say your name and a phone number.)
+Masu taimako (helpers): 'yan sanda, mai gadi, malami, mai rumfa
+Hadiza ta ce, "A'a, ina jiran Mama." (No, I am waiting for Mother.)
+ta ɓace (she is lost), rumfa (stall), baƙo (stranger)
+Mu tsaya tare. (Let us stay together.)
+E: Where did Hadiza get lost?|A kasuwa (in the market)
+Why did she stop?|She looked at a doll.
+What did she say to the man?|"A'a, ina jiran Mama." (No, I am waiting for Mother.)
+Whom did she tell?|The woman of the tomato stall
+Name the four steps in order.|Stay at the place, do not go with a stranger, look for a helper, say your name and a phone number.
+What will you learn by heart at home?|The phone number of a grown-up in the family
+C: Say a sentence; pupils jump for the right one and sit for the wrong one: "Na ɓace. Zan yi gudu." (sit) "Na ɓace. Zan tsaya." (jump) "Zan bi baƙo." (sit) "Zan nemi mai taimako." (jump)
+T: Learn the phone number of a grown-up at home by heart and say it in Hausa. Do not write it on the board of the class.
+Agree with your family on a meeting place for market days.
+Put in order: (a) Mama ta zo. (b) Hadiza ta gaya wa mai rumfa. (c) Hadiza ta ɓace. (d) Ta tsaya a wurin.|c, d, b, a
+
+=== N 1 10 | 8 | Labari daga Hoto: Ƙwallo a Bishiya | A story from pictures: the ball in the tree | 40
+O: say what they see in four pictures in Hausa
+put the pictures into an order that makes sense
+tell the story with Da farko, Sannan, Bayan haka and A ƙarshe
+write one sentence for each picture and an end of their own
+M: Figure 1 on the board (picture 4 covered with paper), a ball or a ball of rags, four sheets for each group.
+P: Pupils can say who does what and where in a sentence and know the words farko, tsakiya and ƙarshe.
+I: Throw the ball up and look up with an open mouth, as if it never came back. Say nothing. Ask, "Me ya faru?" (What has happened?) Let three pupils guess. "I told a story without a word. Pictures do that, too."
+S: Look first. Draw Figure 1 on the board, picture 4 covered. Pupils look for one minute in silence. Then ask four questions about each picture:
+Su wa kake gani? (Whom do you see?)
+A ina suke? (Where are they?)
+Me suke yi? (What are they doing?)
+Yaya suke ji? (How do they feel?)
+
+S: Words for our story. Say and act: ƙwallo (ball), bishiya (tree), ta maƙale (it got stuck), dogon sanda (long stick), girgiza (to shake), ta faɗo (it fell down), suna murna (they are happy).
+
+S: One sentence for each picture. Pupils say their sentences first; then write:
+1. Yara suna wasan ƙwallo. (Children are playing with a ball.)
+2. Ƙwallo ta maƙale a bishiya. (The ball got stuck in the tree.)
+3. Audu ya kawo dogon sanda. (Audu brought a long stick.)
+4. ... What comes now? Every group thinks of its own picture 4 and acts it. Then take the paper away:
+Ƙwallo ta faɗo, yara suna murna! (The ball fell down, the children are happy!)
+
+S: Join the sentences. Four sentences are not yet a story. Add words that lead on: Da farko (first), Sannan (then), Bayan haka (after that), A ƙarshe (at the end). Add what the children say. Tell it once:
+"Da farko yara suna wasan ƙwallo a gaban gida. Sannan ƙwallo ta maƙale a bishiya. Binta ta ce, 'Kash! Me za mu yi?' (Oh dear! What shall we do?) Bayan haka Audu ya kawo dogon sanda, ya girgiza reshe. (After that Audu brought a long stick and shook a branch.) A ƙarshe ƙwallo ta faɗo, kuma duk yara suna murna."
+
+S: Write. Pupils write the story with four or five sentences and give it a title of their own, for example "Ƙwallon Binta". Whoever likes writes another end: a monkey takes the ball, the wind helps. Then partners check capital letters, full stops and hooks. Remind them that it is dangerous to climb thin branches, and that we never use a stick or climb near electric wires.
+B: Labari daga hoto (a story from pictures)
+Look: Su wa? A ina? Me suke yi? Yaya suke ji? (Who? Where? What are they doing? How do they feel?)
+1. Da farko yara suna wasan ƙwallo. (First children play with a ball.)
+2. Sannan ƙwallo ta maƙale a bishiya. (Then the ball got stuck in the tree.)
+3. Bayan haka Audu ya kawo dogon sanda. (After that Audu brought a long stick.)
+4. A ƙarshe ƙwallo ta faɗo. Yara suna murna. (At the end the ball fell down. The children are happy.)
+ta maƙale (it got stuck), ta faɗo (it fell down), sanda (stick), reshe (branch)
+E: Su wa kake gani a hoto na ɗaya?|Yara (children) who play with a ball
+Where did the ball get stuck?|In a tree (a bishiya)
+What did Audu bring?|Dogon sanda (a long stick)
+Which word begins the last sentence of the story?|A ƙarshe (at the end)
+What does "ƙwallo ta faɗo" mean?|The ball fell down.
+Tell another end of the story in one sentence.|For example: Biri ya ɗauki ƙwallo. (A monkey took the ball.)
+C: Tell the story once as a chain: each pupil says one sentence, the last one throws the ball gently to you.
+T: Read your story to someone at home.
+Draw four pictures of something that happened on your way to school. Write one sentence under each.
+Put in order: (a) Bayan haka ya wanke shi. (b) Da farko Sani ya sayi mangwaro. (c) A ƙarshe ya ci shi. (d) Sannan ya koma gida.|b, d, a, c

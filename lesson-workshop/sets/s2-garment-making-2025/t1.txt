@@ -1,0 +1,126 @@
+=keep s2-garment-making-1-01 1 1 | Figure types and fabric selection
+=keep s2-garment-making-1-02 1 2 | Figure types and fabric selection
+=keep s2-garment-making-1-03 1 3 | Figure types and fabric selection;Style features in garment
+=keep s2-garment-making-1-04 1 4 | Sketching of fashion style
+=new 1 5 80 | Concept and methods of obtaining patterns | Concept and Methods of Obtaining Patterns | Good and weak sides of each method, signs on a pattern, and fitting a bought pattern
+@O explain the concept of a pattern and name its three stages.
+compare five methods of obtaining patterns by time, cost and fit.
+read nine signs on a pattern.
+choose the right size of a bought pattern.
+lengthen and shorten a pattern correctly.
+@M A bought pattern, if there is one, or a large paper skirt or bodice shape made by the teacher with the signs of Figure 1; for each pair a small paper shape 20 cm × 30 cm, scissors, ruler, pencil, glue, spare paper.
+@P Students named five ways of getting a pattern in SS 1 and have sketched a style.
+@I Put a sketch on the board, a gown with a swinging skirt. "The customer likes it. The cloth lies here. May I cut now?" Someone says yes. Hold the scissors over the cloth and wait. "What lies between the drawing and the cloth?"
+@S Step 1: The concept. A pattern is a paper or card shape, drawn from measurements, that guides cutting. It is the bridge between sketch and cloth. Three stages: block, working pattern, final pattern. A mistake on paper costs a sheet; a mistake in cloth costs metres.
+
+Step 2: Five methods, good and weak sides. Rows 1 to 5 each defend one method for two minutes, the others attack it.
+Drafting: fits one person or one size, lasts for years; needs training and time.
+Modelling on a form: shows folds at once; needs a form and much cloth.
+Copying a garment: quick and cheap; copies worn and stretched places too.
+Bought pattern: tested, with signs and instructions; standard sizes, costs money, few African styles.
+Free hand: quickest, no paper; the hand must be sure, and a second piece is never quite the same.
+
+Step 3: Which one for whom? Give cases: a school orders 60 equal skirts (drafting and grading); aunt wants her old gown again (copying); a gown with soft folds at the hip (modelling); a beginner with one free Saturday (bought pattern); a buba by tomorrow (free hand).
+Count the cost: a drafted block takes 3 hours at ₦800: 3 × 800 = ₦2,400. It serves for 12 garments: 2,400 ÷ 12 = ₦200 for each. A bought pattern of ₦1,800, used once, costs ₦1,800. "So when is the dear way the cheap one?"
+End of the first period.
+
+Step 4: The signs. Draw Figure 1 line by line; students show each sign on the large shape. A pattern speaks without words, so a tailor in Aba and one in Kano read it alike.
+
+Step 5: Choose the size. A bought pattern has a table:
+size A: bust 84, waist 66, hip 90; size B: 88, 70, 94; size C: 92, 74, 98; size D: 96, 78, 102.
+A blouse, gown or jacket is chosen by the bust, a skirt or trousers by the hip, for these are hard to change. The client has bust 92, waist 72, hip 101. Blouse: size C. Skirt: hip 101 lies between C and D: take D, 102, and make the waist narrower: 78 - 72 = 6 cm in all, that is 6 ÷ 4 = 1.5 cm on each quarter.
+
+Step 6: Longer, shorter. Never cut or add only at the hem, or the shape is lost. Draw a line square to the grain at the double line.
+Longer by 4 cm: cut, lay the parts 4 cm apart on paper, grain line straight, glue, draw the sides smooth.
+Shorter by 3 cm: fold up 1.5 cm deep, for a fold takes away twice its depth; draw the sides smooth.
+Do the same on the partner piece. Pairs try both on their paper shape: 30 + 4 = 34 cm; then 34 - 3 = 31 cm. Partners check the grain with the ruler.
+
+Board summary:
+Pattern: a paper or card shape, drawn from measurements, that guides cutting; bridge between sketch and cloth.
+Stages: block, working pattern, final pattern.
+Drafting: fits, lasts; needs training. Modelling: folds; form and much cloth. Copying: quick; copies faults. Bought: tested; standard sizes. Free hand: quick; depends on the eye.
+Block: 2,400 ÷ 12 = ₦200 for each garment
+Signs: Figure 1.
+Size: blouse and gown by the bust, skirt and trousers by the hip.
+Waist 78 to 72: 6 ÷ 4 = 1.5 cm on each quarter
+Longer: cut at the double line, open, glue. Shorter: fold; 3 cm need a fold 1.5 cm deep.
+Change the partner piece too.
+@E 1. Why is a pattern called a bridge between sketch and cloth?
+2. State one good and one weak side of (a) drafting (b) copying (c) modelling.
+3. What do these mean: a double-headed arrow, a double line across the pattern, one notch?
+4. By which measure is a pattern for trousers chosen, and why?
+5. A pattern is to be 5 cm shorter. How deep is the fold?
+6. A block takes 4 hours at ₦750 and serves for 15 garments. What does it cost for each?
+7. Why must the grain line stay straight when a pattern is lengthened?
+Answers:
+1. The sketch shows the look; the pattern gives the size and shape of each piece for cutting.
+2. For example (a) fits well, needs training (b) quick, copies faults (c) shows folds, needs much cloth.
+3. Grain, lies along the selvedge; place to lengthen or shorten; meet the notch of the partner piece.
+4. By the hip, because the hip is hard to change, the waist easy.
+5. 5 ÷ 2 = 2.5 cm.
+6. 4 × 750 = 3,000; 3,000 ÷ 15 = ₦200.
+7. Otherwise the piece is cut off grain and the garment twists.
+@C Hold the scissors over the cloth once more. The class calls in order what must happen first: measure, choose the method, pattern, signs, check. Then, "Now you may cut."
+@A 1. Draw a pattern piece for a pocket or a short sleeve and put in six of the nine signs.
+2. A client has bust 88, waist 74, hip 94. Choose the size for a blouse and say what must be changed at the waist of each quarter.
+3. Ask a tailor which method he or she uses for whom, and why. Write six lines.
+Answers:
+2. Size B, bust 88; waist 74 - 70 = 4 cm wider, 4 ÷ 4 = 1 cm on each quarter.
+@W Read this first: Paper is cut with paper scissors, and tailor's shears stay for cloth. Scissors lie closed on the table and are handed over with the handles first. Speak of numbers and never of bodies; the client of the examples is invented. Clear paper from the floor, for it is slippery.
+=keep s2-garment-making-1-06 1 6 | Drafting basic block patterns
+=keep s2-garment-making-1-07 1 7 | Drafting basic block patterns
+=keep s2-garment-making-1-08 1 8 | Drafting basic block patterns
+=keep s2-garment-making-1-09 1 9 | Drafting basic block patterns
+=keep s2-garment-making-1-10 1 10 | Drafting basic block patterns
+=ad s3-garment-making-1-02 1 11 | Drafting basic block patterns | Pattern Drafting | The straight skirt block, front and back
+@O take and write down the four measures of a skirt.
+draft the front of a straight skirt block from given measurements.
+draft the back and name three differences from the front.
+share the difference between hip and waist among side seam and darts.
+check a draft with four tests.
+@M Large paper (brown wrapping paper, joined newspaper, old calendars) or half-scale paper, ruler, set square, pencil, tape measure, string, scissors.
+@P Students have drafted bodice and sleeve and know ease, quarters and darts.
+@S Step 1: Four measures, then the frame. A string marks the waist. Measure on the practice form: waist 70, hip 94 at the fullest part, waist to hip 20, length 54 cm. Ease: hip 4, waist 2 cm. Quarters: 98 ÷ 4 = 24.5 and 72 ÷ 4 = 18 cm; difference 24.5 - 18 = 6.5 cm.
+Draw Figure 1; the groups follow, full size or at half scale (divide each number by 2). A is the top left corner. From A straight down: B at 20 cm (hip line), C at 54 cm (hem). AC is the centre front, on the fold.
+Square to the right from B and C, 24.5 cm each: D on the hip line, E on the hem. Join D and E: the lower side seam.
+
+Step 2: Waist and side. The difference of 6.5 cm is shared: 2.5 cm at the side, 4 cm in two darts of 2 cm. From A to the right 24.5 - 2.5 = 22 cm, then 1 cm up: point F. Join A to F with a flat curve that leaves A at a right angle. Draw a slightly rounded hip curve from F to D.
+
+Step 3: The darts. Mark the middle of the first dart 8 cm from A, of the second 15 cm from A, both on the waist curve. Draw the dart lines square down, 10 cm long. Mark 1 cm to each side at the waist and join with the points. Test the waist: 22 - 2 × 2 = 18 cm, the quarter waist.
+End of the first period.
+
+Step 4: The back. Copy the frame, turned round, so that the centre back stands on the right as in Figure 2. Three differences: the centre back is 1 cm lower, because the waist lies lower behind; the darts are 12 cm long, because the seat is fuller and lower; the centre back is a seam and not a fold, since a zip will go there.
+
+Step 5: Four tests before cutting. 1 Quarter waist without darts is 18 cm on both pieces. 2 The side seams F to E of front and back are equally long, about 55.2 cm; lay them on each other. 3 Fold each dart and look whether the waist runs smoothly. 4 All corners at centre front, centre back and hem are square. Then write name, measures, grain, fold or seam and date on each piece. No seam allowance; keep it on card, never cut it up.
+
+Step 6: Another client. Work out together: waist 74, hip 104. Quarters 108 ÷ 4 = 27 and 76 ÷ 4 = 19 cm; difference 27 - 19 = 8 cm. Side 3 cm, left 8 - 3 = 5 cm, two darts of 2.5 cm.
+
+Board summary:
+Measures: waist 70, hip 94, waist to hip 20, length 54 cm
+Quarters with ease: 98 ÷ 4 = 24.5; 72 ÷ 4 = 18; difference 6.5 cm = side 2.5 + darts 2 × 2
+Front (Figure 1): A to B 20 (hip line), A to C 54 (hem), B to D = C to E = 24.5 cm
+F: 22 cm from A and 1 cm up; hip curve F to D
+Front darts at 8 and 15 cm, 2 cm wide, 10 cm long
+Back (Figure 2): centre 1 cm lower, darts 12 cm long, seam at the centre
+Check waist: 22 - 4 = 18 cm
+Tests: waist, side seams equal, folded darts, right angles
+Write name, measures, grain, fold; no seam allowance; keep the block, use copies.
+@E 1. Which four measures are needed for a skirt?
+2. The difference between the hip and waist quarters is 6 cm and the side takes 2 cm. How wide is each of two darts?
+3. Name three differences between front and back block.
+4. Why is the side point of the waist raised by 1 cm?
+5. Work out the difference for waist 66, hip 90 and share it.
+6. Why is the block never cut up?
+Answers:
+1. Waist, hip, waist to hip, length.
+2. 6 - 2 = 4; 4 ÷ 2 = 2 cm.
+3. Back centre 1 cm lower; longer darts (12 cm); centre back seam in place of a fold.
+4. The hip curve makes the side longer; raised, the waist runs smoothly and the hem hangs level.
+5. 94 ÷ 4 = 23.5; 68 ÷ 4 = 17; difference 6.5 cm; for example side 2.5 and two darts of 2 cm.
+6. It is the mother of all styles; changes are made on copies.
+@A 1. Draft the front and back at half scale for waist 74, hip 98, length 50. First work out the quarters and darts.
+2. Explain with a sketch what happens if both darts are as long as the hip line.
+3. Test your draft with the four tests and write the results on it.
+Answers:
+1. 102 ÷ 4 = 25.5; 76 ÷ 4 = 19; difference 6.5; side 2.5 and two darts of 2 cm; at half scale each number is halved.
+@W Read this first: Measure on the dress form. If students measure each other, only volunteers, over clothes, girls with girls and boys with boys, and each calls his or her own hip measure from the tape. No remark on bodies. Scissors lie closed; string and paper are cleared from the floor.

@@ -1,0 +1,396 @@
+@@ 2-02 | 40 | Gina Jumlolin Korewa | Building negative sentences | Gina Jumlolin Korewa
+%o 1. put the two parts of ba ... ba in the right places in a long sentence
+2. make negative commands with kada
+3. use kowa, komai and taɓa in negative sentences
+4. deny one part of a sentence and give the right one (ba ... ba ne, ... ne)
+%m Cards: ba, ba, babu, kada, ne; strips with positive sentences; Figure 1 on the board.
+%k Students know the small words of negation: ba ... ba, ba ya, babu and ban taɓa.
+%i Tell the class: "A mother left a note for her son: 'Ka ci abincin da ke cikin tukunya.' She forgot one small word." Ask, "Wace kalma ce ta manta? Me ya faru da abincin?" (Kada! Ya cinye shi duka.) One small word of refusal can save the soup.
+%p Step 1: Where the second ba stands. Draw Figure 1 on the board. Build it with cards: "Audu bai zo ba." Add more: "Audu bai zo makaranta ba." "Audu bai zo makaranta da wuri jiya ba." The second ba moves to the end and closes the sentence like a door. If a reason follows, the door usually closes before it: "Audu bai zo ba, saboda ba shi da lafiya." Students stand in a row as words and let "ba" walk to its new place each time.
+
+Step 2: The three times once more, now in long sentences. Students make them negative:
+Mun ga malam a kasuwa. (Ba mu ga malam a kasuwa ba.)
+Suna sayar da kifi a nan. (Ba sa sayar da kifi a nan.)
+Za ta kawo ruwa gobe. (Ba za ta kawo ruwa gobe ba.)
+
+Step 3: Do not! For orders we use kada and the plain verb with the person: "Ka buɗe taga. Kada ka buɗe taga." "Ki yi gudu. Kada ki yi gudu." "Ku zauna. Kada ku zauna." For everybody: "Kada a sha taba a nan." Students write three notices for the school: at the well, in the class, at the road.
+
+Step 4: Nobody, nothing, never. The words kowa, komai and ko'ina join the negative:
+Ban ga kowa ba. (I saw nobody.) Ba ta ce komai ba. Ba mu je ko'ina ba.
+With babu: Babu kowa a gida. Babu komai a jaka.
+Up to now: Ban taɓa zuwa teku ba. Not yet: Ban gama ba tukuna.
+
+Step 5: Not this but that. To deny one part only, put it between ba and ba:
+Ba Sani ba ne, Bala ne. Ba jiya ba ne, yau ne. Ba tuwo muka ci ba, shinkafa muka ci.
+Play "Kuskure!": you say something false about the class, "Wannan littafin Kande ne"; a student corrects: "Ba na Kande ba ne, na Asabe ne."
+
+Step 6: The clinic for sentences. Groups heal:
+Ba mu je ba kasuwa. (Ba mu je kasuwa ba.)
+Ba za ta zo. (Ba za ta zo ba.)
+Babu ba kowa a aji. (Babu kowa a aji.)
+Kada ka manta ba. (Kada ka manta.)
+
+Board summary:
+"Ba" ta biyu tana ƙarshen jumla: Audu bai zo makaranta da wuri jiya ba.
+Kafin dalili: Bai zo ba, saboda ba shi da lafiya.
+Umarni: Kada ka buɗe taga. Kada a sha taba a nan. (babu "ba" ta biyu)
+kowa: Ban ga kowa ba. Babu kowa a gida.
+komai: Ba ta ce komai ba.
+taɓa: Ban taɓa zuwa teku ba.
+tukuna: Ban gama ba tukuna.
+Kore sashe ɗaya: Ba Sani ba ne, Bala ne.
+Ba tuwo muka ci ba, shinkafa muka ci.
+Lokaci mai ci yana ɗaukar "ba" ɗaya: Ba sa sayar da kifi.
+%e 1. Kore: Yara sun wanke kwanoni da safe.
+2. Kore: Ku yi magana a lokacin jarrabawa.
+3. Kore: Akwai wani a cikin ɗaki.
+4. Ce ba haka ba ne, ka faɗi gaskiya: Legas ce babban birnin Najeriya.
+5. Gyara: Ba na jin ba Faransanci.
+6. Rubuta jumla ɗaya mai "ban taɓa".
+Answers:
+1. Yara ba su wanke kwanoni da safe ba.
+2. Kada ku yi magana a lokacin jarrabawa.
+3. Babu kowa a cikin ɗaki.
+4. Ba Legas ba ce, Abuja ce.
+5. Ba na jin Faransanci.
+6. Misali: Ban taɓa hawan raƙumi ba.
+%c Read the note of the mother again, and let the class put it right: "Kada ka ci abincin da ke cikin tukunya!" Then say, "Darasi bai ƙare ba." The class denies it: "Ba haka ba ne, darasi ya ƙare!"
+%a 1. Rubuta dokoki biyar na ajinku masu "kada".
+2. Kore: (a) Zan ara maka keke. (b) Mama tana sayen kaza a kasuwa. (c) Wannan alƙalamin nawa ne. (d) Mun ji komai.
+3. Rubuta gajeren labari: Ranar da babu wanda ya zo makaranta. Ka yi amfani da kowa, komai, babu.
+Answers:
+2. (a) Ba zan ara maka keke ba. (b) Mama ba ta sayen kaza a kasuwa. (c) Wannan alƙalamin ba nawa ba ne. (d) Ba mu ji komai ba.
+
+@@ 2-04 | 40 | Kalmomi Masu Sarƙaƙiya | Difficult words: finding the meaning | Kalmomi Masu Sarƙaƙiya
+%o 1. say why a word can be difficult
+2. give two meanings of at least five Hausa words such as wata, rana and ƙasa
+3. use four ways to find the meaning of an unknown word
+4. explain six new words from a short passage in their own words
+%m The passage of Step 4 on the board, Figure 1, a dictionary if the school has one.
+%k Students know the word classes and the work of words in a sentence.
+%i Show a piece of string with three knots. Say, "Sarƙaƙiya is a tangle: thorns, or a knotted rope. If we pull hard, it gets worse. What do we do?" (Mu warware ta a hankali.) Loosen one knot. "Some words are like this. We don't throw away the text, and we don't pull. We loosen the word slowly, and there are ways to do it."
+%p Step 1: Three kinds of knots. Write: "Kalma mai sarƙaƙiya kalma ce da ma'anarta ba ta fito fili nan da nan ba." Name the reasons:
+kalma tana da ma'ana fiye da ɗaya (wata)
+kalma sabuwa ce ga mai karatu (tallafi)
+an gina ta da sassa da yawa (haɗaɗɗiyar kalma); this kind comes next week.
+
+Step 2: One word, two faces. Write the pairs and let students say the meaning:
+Wata ya fito. (na sama) Bayan wata uku ya dawo. (kwana talatin) Wata mace ta zo. (ba a san ta ba)
+Rana ta yi zafi. (ta sama) Ranar kasuwa. (yini)
+Muna son ƙasarmu. (Najeriya) Ta zauna a ƙasa. (ba a kujera ba)
+Farin yadi. (launi) An yi fari bana. (rashin ruwan sama)
+Kai yana ciwo. (gaɓar jiki) Kai ne na farko. (wakilin suna)
+Often the sound is a little different (long or short, high or low), but the letters are the same. So we ask the neighbours of the word.
+
+Step 3: Four ways. Draw Figure 1 on the board:
+1 Karanta gaba da baya: read the sentence before and after.
+2 Duba ginin kalma: do I know a part of it? "masunta" has su: people who catch fish.
+3 Gwada: put a simpler word in its place. Does it fit?
+4 Tambaya ko duba ƙamus.
+
+Step 4: The passage. Students read silently and underline what they do not know. No one asks yet.
+"Bana an yi fari a yankinmu. Shuka ta bushe kafin ta yi 'ya'ya. Manoma suka shiga tasku: babu hatsi a rumbu, babu kuɗi a aljihu. Wata ƙungiya ta kawo tallafi, kowane gida ya sami buhu biyu. Alhaji Sule kuma ya sadaukar da shanunsa huɗu domin marayu. Da damina ta komo, kowa ya yi ajiyar zuciya."
+
+Step 5: Untie the knots. Work on the words with the four ways:
+fari: rashin ruwan sama (the next sentence says that plants dried up)
+tasku: wahala (after the colon we see it: no grain, no money)
+rumbu: ma'ajiyar hatsi
+tallafi: taimako
+sadaukar: bayar da abu mai daraja domin wasu
+ajiyar zuciya: dogon numfashi, a nan alamar samun sauƙi
+For each word ask, "Me ya taimake ka ka gane?" The clue is worth as much as the answer.
+
+Step 6: Own sentences. Pairs write one sentence with each of three new words and read them. The class says if the meaning is right.
+
+Board summary:
+Kalma mai sarƙaƙiya: kalma ce da ma'anarta ba ta fito fili nan da nan ba.
+Dalilai: tana da ma'ana da yawa; sabuwa ce; an gina ta da sassa.
+Ma'ana fiye da ɗaya:
+wata: na sama; kwana talatin; ba a san ta ba
+rana: ta sama; yini
+ƙasa: Najeriya; inda muke tsaye
+fari: launi; rashin ruwan sama
+kai: gaɓar jiki; wakilin suna
+Hanyoyin warwarewa:
+1. karanta gaba da baya
+2. duba ginin kalma
+3. gwada wata kalma
+4. tambaya ko duba ƙamus
+Sababbin kalmomi: tasku: wahala; rumbu: ma'ajiyar hatsi; tallafi: taimako; sadaukar: bayarwa domin wasu
+%e 1. Mece ce kalma mai sarƙaƙiya?
+2. Ba da ma'anoni biyu na "rana".
+3. Mece ce ma'anar "fari" a jumlar: "Fari ya kashe shanu"?
+4. Rubuta hanyoyi uku na gano ma'anar kalma.
+5. Mece ce ma'anar "rumbu"?
+6. Karanta: "Ya makara, saboda haka ya yi hanzari har numfashinsa ya kusa ɗaukewa." Me "hanzari" yake nufi? Me ya nuna maka?
+Answers:
+1. Kalma ce da ma'anarta ba ta fito fili nan da nan ba.
+2. Abin haske a sama; yini
+3. Rashin ruwan sama
+4. Kowane uku: karanta gaba da baya; duba ginin kalma; gwada wata kalma; tambaya ko duba ƙamus
+5. Ma'ajiyar hatsi
+6. Sauri. Ya makara, numfashinsa ya kusa ɗaukewa.
+%c Tie one knot into the string again and give it to a student. While he opens it, he explains one word of today. Hang the string beside the board: a new knot for each new difficult word, untied when the class can use it.
+%a 1. Rubuta jumla biyu da kowace: ƙasa, wata. Kowace jumla da ma'ana dabam.
+2. Ka nemi kalmomi biyar masu wuya a littafi, jarida ko a labaran rediyo. Rubuta jumlar, ma'anar da hanyar da ka bi.
+3. Cike gurbi: tallafi, rumbu, tasku. (a) Mun kai gero ____. (b) Gobara ta sa su cikin ____. (c) Gwamnati ta ba manoma ____.
+Answers:
+1. Misali: Ƙasarmu tana da girma. Littafi ya faɗi ƙasa. Wata yana haske. Wata yarinya ta kira ka.
+3. (a) rumbu (b) tasku (c) tallafi
+
+@@ 2-07 | 40 | Kinin Kalmomi | Words with the same or nearly the same meaning | Kinin Kalmomi
+%o 1. say what kinin kalma is
+2. give the partner of ten words
+3. put three words with nearly the same meaning in order of strength
+4. choose the best word for a sentence and improve a paragraph
+%m Figure 1 on the board, two sets of word cards.
+%k Students can find the meaning of a difficult word from the sentence round it.
+%i Tell the class: "Kakata ta ce, 'Sati mai zuwa zan zo.' Malam ya ce, 'Mako mai zuwa zan zo.' Wa zai fara zuwa?" Let them think for a moment. (Lokaci ɗaya ne! Sati da mako abu ɗaya ne.) Say that Hausa is rich: for many things there are two or three words. A writer who knows them never has to say the same word five times.
+%p Step 1: What kini is. Write: "Kinin kalma kalma ce wadda ma'anarta ta yi kama da ta wata kalma." If two words have the same meaning, we can change one for the other: "Na jira mako biyu. Na jira sati biyu."
+
+Step 2: The pairs. Draw Figure 1 on the board. Read each pair, use the first in a sentence; a student says the same sentence with the second:
+Na gane darasi. (Na fahimci darasi.) The verb fahimta becomes fahimci before its receiver.
+Ka bar shi. (Ka ƙyale shi.)
+Yana da dukiya. (Yana da arziki.)
+Suna rigima. (Suna husuma.)
+Ask which of the two is heard more in the area. Some words belong more to one town than to another; none is "bad Hausa".
+
+Step 3: Not quite twins. Say that kini often means nearly the same. Write three ladders and let the class put them in order, weak to strong:
+tsoro, firgita: "Na ɗan ji tsoro." "Na firgita, na kasa magana."
+ɗumi, zafi, ƙuna: "Ruwan ɗumi don wanka, ruwan zafi don shayi, wuta tana ƙuna."
+so, ƙauna: "Ina son mangwaro. Ina ƙaunar mahaifiyata."
+Ask, "Me ya sa ba a cewa 'Ina ƙaunar biredi'?" It is not a mistake of grammar, but the word is too big for bread.
+
+Step 4: Polite partners. Some partners are used to speak gently. Instead of "ya mutu" people say "ya rasu"; instead of "makaho" some say "mai lalurar gani". In a letter of condolence we choose rasu. Ask for the word that suits a letter to the head: "Ina so ka ba ni" or "Ina roƙo a ba ni"?
+
+Step 5: Repairing a paragraph. Write: "Malam Isa mutumin kirki ne. Yana da kirki ga yara. Matarsa ma tana da kirki. Kowa yana son su saboda suna da kirki." Groups improve it with kini or by joining sentences. One solution: "Malam Isa mutumin kirki ne, yana tausaya wa yara. Matarsa ma mai alheri ce. Kowa yana ƙaunar su."
+
+Step 6: Memory game. Cards lie face down on the desk. A student turns two; if they are partners and he can use one in a sentence, he keeps them.
+
+Board summary:
+Kinin kalma: kalma ce wadda ma'anarta ta yi kama da ta wata kalma.
+mako, sati
+gane, fahimta
+bari, ƙyale
+dukiya, arziki
+rigima, husuma
+ciniki, kasuwanci
+ɗalibi, ɗan makaranta
+gaba ɗaya, baki ɗaya
+Kini ba koyaushe daidai yake ba:
+ɗumi, zafi, ƙuna: daga kaɗan zuwa mai yawa
+so, ƙauna: ƙauna ta fi ƙarfi
+Kalma mai ladabi: ya rasu (ya mutu)
+Amfani: rubutu ya yi daɗi, ba a maimaita kalma ɗaya.
+Bayan canji, a sake karanta jumla: ta dace?
+Misali: Na gane darasi. Na fahimci darasi.
+%e 1. Mene ne kinin kalma?
+2. Rubuta kinin: sati, rigima, ciniki.
+3. Sake rubutawa da wata kalma: Ban gane tambayar ba.
+4. Jera daga kaɗan zuwa mai yawa: ƙuna, ɗumi, zafi.
+5. Wace kalma ta fi dacewa a wasiƙar ta'aziyya: ya mutu ko ya rasu?
+6. Me ya sa marubuci yake amfani da kinin kalmomi?
+Answers:
+1. Kalma ce wadda ma'anarta ta yi kama da ta wata kalma.
+2. mako; husuma; kasuwanci
+3. Ban fahimci tambayar ba.
+4. ɗumi, zafi, ƙuna
+5. Ya rasu
+6. Domin kada ya maimaita kalma ɗaya, rubutunsa kuma ya yi daɗi.
+%c Say a sentence with an exaggerated word, for example "Ina ƙaunar wannan alli!", and let the class bring it down to the right size. Every student writes one new pair into the last page of the notebook.
+%a 1. Rubuta kini ga kowace: gane, dukiya, bari, ɗalibi. Yi jumla da kowane kini.
+2. Ka tambayi mutum biyu daga garuruwa dabam: wace kalma suke amfani da ita don "mako" da "rigima"?
+3. Gyara sakin layin nan: Kasuwar tana da kyau. Kayan suna da kyau. Mutanen suna da kyau.
+Answers:
+1. fahimta, arziki, ƙyale, ɗan makaranta. Misali: Na fahimci maganarka. Allah ya ba shi arziki. Ka ƙyale kyanwar. Shi ɗan makaranta ne.
+3. Misali: Kasuwar tana da tsari. Kayan masu inganci ne. Mutanen suna da fara'a.
+
+@@ 2-08 | 40 | Kishiyoyin Kalmomi | Opposites | Kishiyoyin Kalmomi
+%o 1. say what kishiyar kalma is
+2. give the opposite of twelve words
+3. tell an opposite from a plain negation
+4. use opposites in proverb-like sentences and in a description
+%m Word cards, Figure 1 on the board, a coin.
+%k Students know kinin kalmomi and how to make sentences negative.
+%i Toss a coin and cover it with your hand. "Gaba ko baya?" Do it three times. Say, "Every coin has two faces. Many words also have another face. When I say haske, what does your head answer?" (Duhu!) "Nobody taught you that today. Let us see how many you already carry in your head."
+%p Step 1: What it is. Write: "Kishiyar kalma kalma ce wadda ma'anarta ta saɓa da ta wata kalma." The word kishiya also means the other wife of one's husband; in grammar it only means the opposite. Quick round: you say a word, the class answers.
+haske, duhu; tuna, manta; karɓa, bayar; yabo, zargi; aboki, maƙiyi
+
+Step 2: Opposites in groups. Draw Figure 1 on the board and fill the empty half with the class. Then sort: which are nouns, which verbs?
+Sunaye: riba, asara; rani, damina; gabas, yamma; ilimi, jahilci; farko, ƙarshe
+Aikatau: tashi, zauna; tuna, manta; saya, sayar
+Note that a noun has a noun as opposite and a verb a verb: the opposite of ilimi is not "bai sani ba" but jahilci.
+
+Step 3: Opposite or only no? Compare:
+"Jakar ba ta da nauyi." and "Jakar tana da sauƙin ɗauka." The first only says no; the second tells us the other side.
+"Garba ba mai arziki ba ne." Is he poor? Not necessarily. "Garba talaka ne." This is the opposite.
+"Rana ba ta yi zafi ba yau." Is it cold? Perhaps it is only warm.
+Write: "Korewa tana cewa a'a. Kishiya tana kai mu ɗaya gefen."
+
+Step 4: Mai and marar. For many qualities Hausa builds the opposite with marar (plural marasa) or rashin:
+mai lafiya, marar lafiya; mai amfani, marar amfani
+haƙuri, rashin haƙuri; ladabi, rashin ladabi
+Students build: mai gaskiya (marar gaskiya), tsabta (rashin tsabta; a word of its own: ƙazanta).
+
+Step 5: One word, two opposites. Tsoho: "tsohuwar riga" and "sabuwar riga"; but "tsoho" for a person and "matashi" or "yaro". Ƙasa: "sama da ƙasa". Say, "First ask about whom or what we speak."
+
+Step 6: Sentences with two sides. Read: "Abin da ka manta yau, gobe zai tuna maka da kansa." "Rani lokacin hutu ne, damina lokacin aiki ce." These sentences were made for this class. Groups make one with two opposites (riba, asara; haske, duhu; farko, ƙarshe) and write the best on the board.
+
+Board summary:
+Kishiyar kalma: kalma ce wadda ma'anarta ta saɓa da ta wata kalma.
+haske, duhu; riba, asara; rani, damina
+ilimi, jahilci; yabo, zargi; farko, ƙarshe
+tuna, manta; saya, sayar; karɓa, bayar; tashi, zauna
+Suna yana ɗaukar kishiya suna; aikatau yana ɗaukar aikatau.
+Korewa ba kishiya ba ce:
+Ba mai arziki ba ne. (korewa)
+Talaka ne. (kishiya)
+mai da marar: mai lafiya, marar lafiya; mai amfani, marar amfani
+rashin: haƙuri, rashin haƙuri
+Kalma ɗaya, kishiya biyu: tsoho: sabo (abu), matashi (mutum)
+Misali: Ya sayar da shanu. Ya sayi shanu.
+%e 1. Mece ce kishiyar kalma?
+2. Rubuta kishiyar: riba, manta, damina, zargi.
+3. Kishiya ko korewa: "Ruwan ba shi da zafi"?
+4. Rubuta kishiyar "mai kunya" da marar ko rashin.
+5. Mece ce kishiyar "tsohuwar mota"?
+6. Sake rubutawa da kishiya: Ta sayar da tumakinta a farkon rani.
+Answers:
+1. Kalma ce wadda ma'anarta ta saɓa da ta wata kalma.
+2. asara, tuna, rani, yabo
+3. Korewa
+4. marar kunya (ko: rashin kunya)
+5. sabuwar mota
+6. Ta sayi tumaki a ƙarshen rani. (ko: a ƙarshen damina; a farkon damina)
+%c Toss the coin again. "Gaba": the student gives a word with the same meaning. "Baya": he gives an opposite. Use words of both lessons: arziki, gane, haske, rigima.
+%a 1. Rubuta kishiyar: gabas, tashi, aboki, ilimi, mai hankali, ladabi.
+2. Kwatanta rani da damina a garinku a jimloli takwas. Ka yi amfani da kishiyoyi aƙalla biyar.
+3. Yi jumla ɗaya mai kishiyoyi biyu a ciki, misali: Ya karɓa da hannu ɗaya, ya bayar da ɗaya hannun.
+Answers:
+1. yamma, zauna, maƙiyi, jahilci, marar hankali, rashin ladabi
+
+@@ 2-09 | 40 | Kalmomin Aro | Loan words in Hausa | Kalmomin Aro
+%o 1. say what a loan word (kalmar aro) is and why languages borrow
+2. sort fifteen words by their source: Arabic, English, Kanuri
+3. show how a borrowed word changes its sound and its plural in Hausa
+4. replace needless English words in a sentence by Hausa ones
+%m Word cards, Figure 1 on the board, things such as a pencil, a book and a tin.
+%k Students know the meaning of many Hausa words and how the plural is built.
+%i Put a pencil, a book and a radio (or its picture) on the table. Ask, "Yaya kakan kakanka zai kira wannan?" For the pencil and the radio he had no word, because the thing was not there. When the thing came, its name came with it. Ask, "Shin aro abin kunya ne?" Keep the question open until the end.
+%p Step 1: What borrowing is. Write: "Kalmar aro kalma ce da harshe ya ɗauko daga wani harshe, ya mayar da ita tasa." Unlike a borrowed hoe, a borrowed word is never given back. Why do languages borrow? sababbin abubuwa (mota), ciniki da maƙwabtaka (kasuwa), addini da ilimi (littafi), mulki da makaranta (sakandare).
+
+Step 2: Three big sources. Draw Figure 1 on the board. Explain:
+Larabci: through trade and Islamic learning, for many hundred years: littafi, malami, ilimi, lafiya, alƙalami, sa'a. Many people do not know any more that they are borrowed.
+Turanci: since the time of colonial rule and the new machines: mota, fensir, direba, lauya, kwamfuta, sakandare.
+Kanuri: from the neighbours in Borno: kasuwa, birni.
+Other languages such as Fulfulde, Tamasheq and Yoruba also gave some words. And Hausa gives too: its words live in the languages of its neighbours.
+
+Step 3: New clothes for the word. Say the English word, then the Hausa one. Students find what changed.
+driver, direba; table, tebur; pencil, fensir; bread, burodi ko biredi; bucket, bokiti
+Rules: Hausa has no p of its own, so p becomes f (pencil, fensir). Consonants that stand together are parted by a vowel: br becomes bur or bir. Many words get a vowel at the end.
+
+Step 4: Hausa grammar rules them. The guest eats what the house cooks: the word gets gender and a Hausa plural. Mota ce, motoci; tebur ne, teburori; direba, direbobi; malami, malamai. The verb too: "Ya yi fakin." Students make two sentences with a borrowed word in the plural.
+
+Step 5: Borrow or build? Sometimes Hausa makes its own word: jirgin sama (aeroplane), ɗakin karatu (library), kalmar sirri (password). Ask, "Wanne ya fi muku kyau: 'fasfo' ko 'izinin tafiya'? Me ya sa?" Both ways are alive.
+
+Step 6: Too much salt. Write: "Zan yi submitting assignment ɗina tomorrow, amma na yi forgetting book." Pairs say it in good Hausa: "Zan ba da aikina gobe, amma na manta littafi." Conclude: we borrow when we have no word, not because we are ashamed of ours.
+
+Board summary:
+Kalmar aro: kalma ce da harshe ya ɗauko daga wani harshe, ya mayar da ita tasa.
+Dalilai: sababbin abubuwa, ciniki, addini da ilimi, mulki da makaranta
+Daga Larabci: littafi, malami, ilimi, lafiya, alƙalami
+Daga Turanci: mota, fensir, direba, lauya, kwamfuta
+Daga Kanuri: kasuwa, birni
+Yadda kalma take canjawa:
+p ta zama f: pencil, fensir
+ana sa wasali: bread, burodi
+jinsi da jam'i na Hausa: mota, motoci; direba, direbobi
+Hausa tana gina kalmominta ma: jirgin sama, ɗakin karatu, kalmar sirri
+Aro ba laifi ba ne, amma kada a bar kalmar Hausa da ake da ita.
+%e 1. Mece ce kalmar aro?
+2. Rarraba: littafi, direba, birni, lauya, ilimi.
+3. Me ya faru da harafin p a kalmar "fensir"?
+4. Rubuta jam'in: mota, malami, direba.
+5. Rubuta da Hausa kaɗai: Na gan shi yesterday a library.
+6. Rubuta dalilai biyu da suke sa harshe ya ari kalma.
+Answers:
+1. Kalma ce da harshe ya ɗauko daga wani harshe, ya mayar da ita tasa.
+2. Larabci: littafi, ilimi. Turanci: direba, lauya. Kanuri: birni.
+3. Ya zama f.
+4. motoci, malamai, direbobi
+5. Na gan shi jiya a ɗakin karatu.
+6. Kowane biyu: sababbin abubuwa; ciniki da maƙwabtaka; addini da ilimi; mulki da makaranta
+%c Return to the question: "Aro abin kunya ne?" Let three students answer with a reason. A useful sentence for the end: English itself has borrowed thousands of words from other languages.
+%a 1. Ka kewaya gidanku. Rubuta abubuwa goma waɗanda sunayensu na aro ne a ganinka.
+2. Ga kowace kalma, rubuta jam'i: tebur, bokiti, malama.
+3. Ka zaɓi sana'a ɗaya (gyaran mota, asibiti, ƙwallo). Rubuta kalmomin aro biyar da masu sana'ar suke amfani da su.
+Answers:
+2. teburori, bokitai, malamai
+3. Misali, gyaran mota: injin, taya, birki, fanka, batir
+
+@@ 2-10 | 40 | Maimaitawa: Lokaci, Korewa da Ma'anar Kalmomi | Practice: time, negation and the meaning of words | Shuɗaɗɗen Lokaci; Lokaci Mai Ci; Lokaci Mai Zuwa; Gina Jumlolin Korewa; Kinin Kalmomi; Kishiyoyin Kalmomi
+%o 1. choose the plain or the pointing form in the past and in the present
+2. make sentences of all three times negative without a mistake
+3. replace words by a partner or an opposite so that the sentence still fits
+4. find and correct ten mistakes in a letter
+%m Figure 1 on the board, a die or six numbered slips, the letter of Step 4.
+%k Students have studied the three times, negation, difficult words, partners, opposites and loan words in two terms.
+%i Draw a big football field on the board with a magnet or a chalk ball in the middle. Two teams. Every right answer moves the ball one step towards the goal of the others. First question: "Yaushe ... tashi yau, kai?" (ka) Say that the match goes on through the whole lesson.
+%p Step 1: Warm-up. Draw Figure 1 on the board. It is the map of the forms. Teams get one minute to look, then you cover it. Ask in turn: "ke, jiya, bayan tambaya?" (kika) "su, yanzu, a korewa?" (ba sa) "ni, gobe, a korewa?" (ba zan ... ba) "mu, yanzu, bayan tambaya?" (muke)
+
+Step 2: Plain or pointing. Teams choose and give the reason.
+Ina (kun / kuka) sayi takalma? (kuka: bayan tambaya)
+Takalma (sun / suka) lalace. (sun: bayani kawai)
+Kaka ce (tana / take) kiran mu. (take: bayan ce)
+Mutanen da (suna / suke) jira sun gaji. (suke: bayan da)
+
+Step 3: Throw the die. One team throws, the other gives a sentence, for example "Mun sayar da gero."
+1: kore. (Ba mu sayar da gero ba.)
+2: lokaci mai ci. (Muna sayar da gero.)
+3: lokaci mai zuwa. (Za mu sayar da gero.)
+4: lokaci mai zuwa a korewa. (Ba za mu sayar da gero ba.)
+5: kishiya. (Mun sayi gero.)
+6: tambaya da "yaushe". (Yaushe kuka sayar da gero?)
+Other sentences: Ladi ta tuna da wasiƙar. Yara sun tashi. Na karɓi kuɗi. Ku kun sayi buhu.
+
+Step 4: The letter with ten mistakes. Put it on the board. The team that finds a mistake and corrects it moves the ball.
+"Zuwa ga Rabi,
+Yaushe kin dawo daga Yola? Mu muna lafiya. Jiya ruwa ta sauka, saboda haka ba mun tafi gona. Yanzu baba tana gyaran rufi, ni kuma ina rubuta. Gobe zamu shuka wake. Bazan iya zuwa bikinki, domin mama ba ta da lafiya ba. Kada ki yi fushi.
+Taki, Hauwa"
+Corrected: "Yaushe kika dawo daga Yola? Mu muna lafiya. Jiya ruwa ya sauka, saboda haka ba mu tafi gona ba. Yanzu baba yana gyaran rufi, ni kuma ina rubutu. Gobe za mu shuka wake. Ba zan iya zuwa bikinki ba, domin mama ba ta da lafiya. Kada ki yi fushi."
+The ten: kika; ya sauka; ba mu; ba at the end of that sentence; yana; rubutu; za mu; ba zan; ba after bikinki; no second ba after "ba ta da lafiya".
+
+Step 5: Words. Quick round for both teams: kinin mako (sati); kishiyar riba (asara); ma'anoni biyu na ƙasa; kalmar aro daga Turanci; "ɗakin karatu" da Turanci (library). The ball stops; count the score.
+
+Board summary:
+Bayani: sun zo, suna zuwa. Bayan tambaya, ne, ce, da: suka zo, suke zuwa.
+Yaushe suka zo? Audu ne yake zuwa.
+Korewa:
+jiya: Ba su zo ba.
+yanzu: Ba sa zuwa.
+gobe: Ba za su zo ba.
+umarni: Kada ku zo.
+mallaka: Ba su da mota.
+Aikatau: ya zo, yana zuwa, zai zo; ya ci, yana ci, zai ci.
+Kini: mako, sati; gane, fahimta.
+Kishiya: riba, asara; tuna, manta.
+Jumla ɗaya, fuska shida: ka canja lokaci, korewa, tambaya ko kishiya.
+%e 1. Cike gurbi: Su wa ____ ci jarrabawa? (sun / suka)
+2. Kore: Tana karanta jarida.
+3. Sa a lokaci mai zuwa, ka kore: Direba ya tsaya.
+4. Gyara: Mata ne sun shirya bikin.
+5. Sake rubutawa da kini: Mun jira sati guda.
+6. Sake rubutawa da kishiya: Ya manta sunana.
+Answers:
+1. suka
+2. Ba ta karanta jarida.
+3. Direba ba zai tsaya ba.
+4. Mata ne suka shirya bikin.
+5. Mun jira mako guda.
+6. Ya tuna sunana.
+%c Congratulate both teams. Each student writes down the one form that he still mixes up and one example with it. Say that these notes will be needed next term, because a translator must choose the right time in every sentence.
+%a 1. Rubuta amsar Rabi ga Hauwa a jimloli takwas. Ka yi amfani da lokuta uku da korewa uku.
+2. Ɗauki jumlar "Musa ya sayi raguna." Ka canja ta sau shida kamar a wasan yau.
+3. Rubuta tambaya biyar ga ɗan'ajinku, kowace da kalmar tambaya dabam.
+Answers:
+2. Musa bai sayi raguna ba. Musa yana sayen raguna. Musa zai sayi raguna. Musa ba zai sayi raguna ba. Musa ya sayar da raguna. Yaushe Musa ya sayi raguna?

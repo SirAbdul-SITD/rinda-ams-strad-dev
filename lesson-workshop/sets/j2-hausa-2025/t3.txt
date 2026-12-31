@@ -1,0 +1,654 @@
+@@ 3-01 | 40 | Fassara: Ma'ana da Ka'idoji | Translation: meaning and rules | Fassara | from j3-hausa-2-01
+%o 1. say what translation (fassara) is
+2. explain with an example why we translate meaning and not only words
+3. follow four steps to translate a sentence
+4. use five rules to judge a translation
+%m Figure 1 on the board, a packet of oral rehydration salts, soap or seeds with English instructions.
+%k Students can use the three times and negation in Hausa and know partners of words.
+%i Say in English, "I am all ears." Ask for a word-for-word translation. (Ni duka kunnuwa ne.) Draw a man made of ears on the board. When the laughter is over, ask, "Me nake so in faɗa?" (Ina sauraro da kyau.) Say, "Every word was right, and the sentence was wrong. That is why translation is an art."
+%p Step 1: What it is. Write: "Fassara ita ce mayar da magana ko rubutu daga wani harshe zuwa wani, yayin da ma'anar take nan yadda take." The language we come from is harshen asali, the one we go to is harshen fassara. The one who writes is mai fassara; the one who translates speech on the spot is tafinta.
+
+Step 2: Where it helps. Show the packet. Ask, "Idan wani a gida ba ya karanta Turanci, me zai faru da wannan?" He may use too much or too little. Collect places where translation protects or helps people: asibiti, kotu, banki, gona (umarnin iri da taki), wurin ibada, labarai.
+
+Step 3: Three ways, one good road. Take "The farmer sold his old goat."
+Kalma da kalma: "Manomi sayar nasa tsohuwa akuya." Nobody speaks like that.
+Fassarar ma'ana: "Manomin ya sayar da tsohuwar akuyarsa." The message is complete and the Hausa is natural.
+Fassara mai 'yanci: "Manomin ya rabu da akuyarsa." It is free, but "old" and "sold" are lost.
+For school, medicine and law we choose the second way.
+
+Step 4: Four steps. Draw Figure 1 on the board. Go through them with "Children, do not play near the well."
+1 Karanta ka gane: a warning to many children.
+2 Nemi kalmomi: near the well: kusa da rijiya.
+3 Rubuta: "Yara, kada ku yi wasa kusa da rijiya."
+4 Duba: is anything missing? Would a grandmother say it like this?
+
+Step 5: The rules. Students explain each rule and try the sentence beside it:
+Kada ka ƙara, kada ka rage. ("Two eggs": ƙwai biyu)
+Ka bi tsarin Hausa: sifa da lamba. ("three red caps": jajayen huluna uku)
+Ka kula da jinsi. ("The car is old. It stopped.": Motar tsohuwa ce. Ta tsaya.)
+Ka bar sunan mutum da wuri yadda yake. ("Rose lives in Enugu.": Rose tana zaune a Enugu.)
+Idan ba ka sani ba, ka tambaya. Kada ka yi hasashe.
+
+Board summary:
+Fassara: mayar da magana ko rubutu daga wani harshe zuwa wani, ma'anar tana nan yadda take.
+harshen asali: inda aka fara; harshen fassara: inda aka kai
+mai fassara: yana rubutawa; tafinta: yana faɗa nan take
+Hanyoyi: kalma da kalma; fassarar ma'ana; fassara mai 'yanci
+Matakai huɗu: karanta ka gane, nemi kalmomi, rubuta, duba.
+Ka'idoji:
+1. kada a ƙara ko a rage
+2. a bi tsarin harshen fassara
+3. a kula da jinsi da adadi
+4. a bar sunan mutum da wuri
+5. a tambaya idan ba a sani ba
+Misali: The farmer sold his old goat. Manomin ya sayar da tsohuwar akuyarsa.
+%e 1. Mece ce fassara?
+2. Me ya sa "Ni duka kunnuwa ne" ba fassara mai kyau ba ce?
+3. Rubuta matakai huɗu na fassara.
+4. Fassara: The boy is afraid of the dog.
+5. Fassara: Amina bought two mats.
+6. Me ya ɓace a wannan fassara? "Do not drink this water." "Ku sha wannan ruwa."
+Answers:
+1. Mayar da magana ko rubutu daga wani harshe zuwa wani, ma'anar tana nan yadda take
+2. Domin kalmomi kaɗai aka fassara; ma'anar ita ce "Ina sauraro da kyau".
+3. Karanta ka gane, nemi kalmomi, rubuta, duba
+4. Yaron yana tsoron karen.
+5. Amina ta sayi tabarmi biyu.
+6. "Kada" ta ɓace; ma'ana ta zama akasin haka: Kada ku sha wannan ruwa.
+%c Ask for a sentence that somebody once translated for a visitor or a grandparent. What was hard? End with the last question of the evaluation: one lost word can make a warning into an invitation. A translator checks twice.
+%a 1. Rubuta wurare biyar da ake buƙatar fassara a garinku, da dalili ɗaya kowanne.
+2. Fassara: (a) Open the window. (b) My father is a driver. (c) They did not see the snake.
+3. Ka nemi umarni ɗaya na Turanci a jikin wani kwali ko fakiti. Rubuta shi da fassararsa.
+Answers:
+2. (a) Ka buɗe taga. (b) Mahaifina direba ne. (c) Ba su ga macijin ba.
+
+@@ 3-02 | 40 | Fassarar Kalmomi: Ƙamus da Zaɓen Kalma | Translating words: the dictionary and the right choice | Fassarar Kalmomi
+%o 1. translate fifteen common words of school, health and farming
+2. choose the right Hausa word when an English word has several meanings
+3. name three ways to translate a word that Hausa does not have
+4. use a dictionary in the right order of steps
+%m Figure 1 on the board, a small English and Hausa dictionary if there is one, slips with words.
+%k Students know what translation is, its steps and rules, and can put words into alphabetical order.
+%i Say, "I give you one English word, and you give me one Hausa word: light!" Some say haske, some marar nauyi, some kunna. Write all three. Ask, "Wa ya yi daidai?" Everybody. "A word alone is like a person seen from behind. We must see the face: the sentence in which it stands."
+%p Step 1: Words in fields. It is easier to learn words in groups. Write three fields; students give the Hausa words they know, you add the others:
+Makaranta: pupil, ɗalibi; lesson, darasi; examination, jarrabawa; library, ɗakin karatu; headmaster, shugaban makaranta
+Lafiya: patient, mara lafiya; nurse, ma'aikaciyar jinya; medicine, magani; fever, zazzaɓi; clean, mai tsabta
+Gona: farm, gona; seed, iri; harvest, girbi; fertiliser, taki; rainy season, damina
+Hide one column; the class says it from memory.
+
+Step 2: One word, several doors. Draw Figure 1 on the board. For each English word read the two sentences and choose:
+"I wrote a letter." wasiƙa. "The first letter is A." harafi.
+"Turn right." dama. "Your answer is right." daidai.
+"The bag is light." marar nauyi. "Bring a light." fitila ko haske.
+The same happens from Hausa: "kai" is head or you, "rana" is sun or day.
+
+Step 3: When Hausa has no word. Three ways:
+kalmar aro: bicycle, basukur (also keke); hospital, asibiti; insulin stays insulin
+bayani: aeroplane, jirgin sama, "boat of the sky"; library, ɗakin karatu, "room of reading"
+fassara sashe-sashe: password, kalmar sirri
+Say that the way which people already use is the best. A translator does not invent a word if there is a known one.
+
+Step 4: The dictionary. Show or describe a page. Steps:
+1 Find the first letter, then the second.
+2 Read all meanings, not only the first.
+3 See which class it is: suna, aikatau, sifa.
+4 Put it in your sentence and read it aloud.
+Try with "watch": agogo (suna) or kalla (aikatau)? "I bought a watch." (agogo) "We watch a play." (kalla: Muna kallon wasa.)
+
+Step 5: Word market. Each group gets six slips with English words: well, book, kind, match, hot, drink. They write two Hausa meanings where there are two, with a short sentence. (well: rijiya, lafiya or da kyau; kind: iri, mai kirki; match: ashana, wasa) Groups exchange and check.
+
+Board summary:
+Fassarar kalma: a duba jimlar da kalma take ciki.
+letter: wasiƙa, harafi
+right: dama, daidai
+light: haske, marar nauyi
+kind: iri, mai kirki
+well: rijiya, da kyau
+Kalmomin makaranta: darasi, jarrabawa, ɗakin karatu
+Kalmomin lafiya: mara lafiya, magani, zazzaɓi
+Kalmomin gona: iri, girbi, taki
+Idan babu kalma a Hausa: kalmar aro, bayani, ko fassara sashe-sashe (kalmar sirri).
+Misali: I wrote a letter. Na rubuta wasiƙa. The first letter: harafin farko.
+Amfani da ƙamus: nemi harafi, karanta ma'anoni duka, duba aji, gwada a jumla.
+%e 1. Fassara: examination, medicine, harvest.
+2. Zaɓi: "Your answer is right." (dama / daidai)
+3. Ba da ma'anoni biyu na "letter".
+4. Rubuta hanyoyi uku na fassara kalmar da Hausa ba ta da ita.
+5. Fassara zuwa Turanci: ɗakin karatu, zazzaɓi, iri.
+6. Me ya sa ba a ɗaukar ma'anar farko ta ƙamus kai tsaye?
+Answers:
+1. jarrabawa, magani, girbi
+2. daidai
+3. wasiƙa, harafi
+4. Kalmar aro, bayani, fassara sashe-sashe
+5. library, fever, seed (ko: kind)
+6. Domin kalma tana iya samun ma'anoni da yawa; jumla ce take nuna wadda ta dace.
+%c Say an English word and a small sentence; the class answers with one Hausa word. Begin and end with "light". Students choose five words for their own small dictionary at the back of the notebook, in alphabetical order.
+%a 1. Rubuta ƙaramin ƙamus na kalmomi goma sha biyar game da abinci ko kasuwa, bisa tsarin haruffa.
+2. Fassara kalmar da take cikin baka: (a) He is a (kind) man. (b) What (kind) of rice is this? (c) The (well) is deep.
+3. Rubuta ma'anoni biyu na Turanci na kowace: rana, kai, wata.
+Answers:
+2. (a) mai kirki (b) wace irin / iri (c) rijiya
+3. rana: sun, day; kai: head, you; wata: moon, month (ko: a certain)
+
+@@ 3-03 | 40 | Fassarar Kalmomi: Daga Kalma Zuwa Jumla | Translating words in sentences: person, time and order | Fassarar Kalmomi | from j3-hausa-2-02
+%o 1. choose ka, kin or kun for the English word you
+2. choose ya or ta for the English word it
+3. match English verb forms with the Hausa times
+4. translate a notice and six sentences in both directions
+%m Figure 1 on cardboard, the notice of Step 4 on the board.
+%k Students can choose the right word with a dictionary and know the three times and their negation.
+%i Write "It fell." and drop a pencil, then a bag. Ask for the Hausa each time. (Ya faɗi. Ta faɗi.) "Two words in English, and I cannot even translate them if you do not see what fell." Today the class puts chosen words into whole sentences.
+%p Step 1: Who is meant? Work through; students ask back before they translate:
+You sing well. (Kana waƙa da kyau. Kina waƙa da kyau. Kuna waƙa da kyau.) "Who is it: a boy, a girl or many?"
+It is on the table: littafi: Yana kan tebur. Hula: Tana kan tebur.
+Her brother: "Is he older or younger?" (yayanta, ƙanenta)
+
+Step 2: When does it happen? Draw Figure 1 on the board. Read each row and let students do the same with "He pounds grain" (daka): He pounded. (Ya daka hatsi.) He is pounding. (Yana daka hatsi.) He will pound. (Zai daka hatsi.) He did not pound. (Bai daka hatsi ba.) English shows time at the end of the verb or with a helper; Hausa shows it before the verb.
+
+Step 3: Where does the word stand? Compare the order:
+a tall man: dogon mutum, or mutum mai tsawo
+clean clothes: tufafi masu tsabta
+two goats: awaki biyu
+"Wannan motar tawa ce" is in English "This car is mine." The words ne and ce often become is, but in "Yara suna wasa" the "suna" is translated by are. Students translate: two big pots. (manyan tukwane biyu)
+
+Step 4: A notice. Translate together:
+"PLEASE SWITCH OFF THE LIGHT WHEN YOU LEAVE THE ROOM."
+"DON ALLAH A KASHE WUTA IDAN ZA A FITA DAGA ƊAKI."
+Ask, "Me ya sa 'a kashe', ba 'ka kashe' ba?" The notice speaks to everybody, so Hausa uses a without naming a person.
+
+Step 5: From Hausa into English. Pairs translate; then compare:
+Ana sayar da man fetur a nan. (Petrol is sold here.)
+Hajiya Balki ce ta gina rijiyar. (It was Hajiya Balki who built the well.)
+Yaya aiki? (How is work?)
+Na ji daɗin ganin ku. (I am glad to see you.)
+In the last two the message counts, not every word.
+
+Step 6: Relay. Groups of four: the first writes a short English sentence, the second translates it into Hausa, the third, who does not see the English, translates it back, the fourth compares. If both English sentences say the same, the bridge is strong.
+
+Board summary:
+you: ka, kin, kun (a duba wa ake yi wa magana)
+it: ya ko ta (a duba jinsin suna)
+Lokaci:
+She washed. Ta wanke.
+She is washing. Tana wankewa.
+She will wash. Za ta wanke.
+She did not wash. Ba ta wanke ba.
+Tsari: two goats: awaki biyu; clean clothes: tufafi masu tsabta
+Sanarwa ga kowa: a kashe wuta, a rufe ƙofa
+Ana sayar da mai a nan. Oil is sold here.
+Hajiya ce ta gina rijiyar. It was Hajiya who built the well.
+Binciken mai fassara: a mayar da ita harshen asali, a kwatanta.
+%e 1. Fassara wa yarinya: You are late.
+2. Fassara (kujera): It is broken.
+3. Fassara: We will plant yams.
+4. Fassara: He did not come yesterday.
+5. Fassara zuwa Turanci: Ana koyon ɗinki a nan.
+6. Fassara zuwa Turanci: Yara suna jin yunwa.
+Answers:
+1. Kin makara.
+2. Ta karye.
+3. Za mu shuka doya.
+4. Bai zo jiya ba.
+5. Sewing is learnt here. (ko: Sewing is taught here.)
+6. The children are hungry.
+%c Drop the pencil and the bag again; this time the class gives both languages at once. Remind students of the three questions: wa, yaushe, wane tsari?
+%a 1. Fassara: "My mother sells cloth in the market. Yesterday she sold ten pieces. Tomorrow she will not go, because it is Sunday."
+2. Fassara zuwa Turanci: (a) Ina jin sanyi. (b) Za a rufe kasuwa da yamma. (c) Audu ne ya ci nasara.
+3. Rubuta sanarwa uku da ka gani a gari, da Turanci da Hausa.
+Answers:
+1. Misali: Mahaifiyata tana sayar da yadi a kasuwa. Jiya ta sayar da guda goma. Gobe ba za ta je ba, saboda Lahadi ce.
+2. (a) I am cold. (ko: I feel cold.) (b) The market will be closed in the evening. (c) It was Audu who won.
+
+@@ 3-04 | 40 | Hausa da Intanet | Hausa on the internet: meaning, words and use | Hausa da Intanet
+%o 1. explain in simple Hausa what the internet is
+2. use ten Hausa words of the internet in sentences
+3. name five things that one can find on the internet in Hausa
+4. give two benefits and two dangers for the language and its speakers
+%m A ball of string, paper cards with names of places, Figure 1 on the board. No power or network is needed.
+%k Students know loan words and can translate words in three ways.
+%i Seven students stand in a circle and hold cards: Kano, Lagos, Maiduguri, Yamai, Kumasi, Landan, Jiddah. The ball of string goes from hand to hand until a net is made. Whisper a greeting; it travels along the string to every place. Ask, "Me muka yi?" (Raga! Net!) Say that people have built such a net with wires and radio waves, and that Hausa travels on it every second.
+%p Step 1: What it is. Write: "Intanet ita ce babbar hanyar sadarwa da take haɗa na'urori a duk duniya." It is also called yanar gizo, the web of the spider; strictly speaking the web is only the part with the pages. Someone in Kumasi can read in a moment what someone in Kano wrote. The information does not live in the phone, but in large computers elsewhere.
+
+Step 2: The words. Draw Figure 1 on the board and explain. Students repeat and put them into sentences:
+shafi: takarda ɗaya a yanar gizo
+manhaja: shirin da yake yin aiki a waya ko kwamfuta
+saukewa: kawo abu daga intanet zuwa wayarka
+ɗorawa: kai abu daga wayarka zuwa intanet
+kalmar sirri: mabuɗin asusunka, wanda ba a gaya wa kowa
+asusu: wurin da aka yi maka rajista
+Example: "Na sauke waƙa. Malama ta ɗora hotunan biki a shafin makaranta."
+Terms are still young; some people prefer the English words. Ask which of the three ways of translation each word took. (kalmar sirri: sashe-sashe; intanet: aro)
+
+Step 3: Hausa is there. Collect and write: labarai da rediyo, kundin ilimi, ƙamus, waƙoƙi da wasannin kwaikwayo, darussa, girke-girke, tattaunawa. Hausa is spoken by many millions of people in several countries, so that much is written and spoken in it. Ask, "Me za ku so ku karanta da Hausa, wanda har yanzu babu shi?"
+
+Step 4: Good and danger. Two groups prepare one minute each:
+Amfani: karatu, labarai cikin sauri, 'yan'uwa na nesa, ciniki, adana al'ada (a grandmother's tale can be recorded).
+Haɗari: labaran ƙarya, zamba, ɓata lokaci, batsa, zagi, bad spelling that spreads.
+Write one rule after each danger with the class.
+
+Step 5: Language on the net. Write two messages: "Slm kn ln? zn zo gb" and "Salamu alaikum. Kuna lafiya? Zan zo gobe." Ask, "Wanne ya fi kyau ga malami? ga kakata?" Short forms are a game among friends; good Hausa opens every door. Students write one clean sentence that they would like the whole world to read in Hausa. Read some aloud.
+
+Board summary:
+Intanet: babbar hanyar sadarwa da take haɗa na'urori a duk duniya.
+Kalmomi:
+shafi: takarda ɗaya a yanar gizo
+manhaja: shirin da yake aiki a waya
+saukewa: kawo abu zuwa waya
+ɗorawa: kai abu zuwa intanet
+asusu, kalmar sirri: ba a gaya wa kowa
+Abin da ake samu da Hausa: labarai, ƙamus, darussa, waƙoƙi, girke-girke.
+Amfani: karatu, sadarwa, ciniki, adana al'ada
+Haɗari: labaran ƙarya, zamba, ɓata lokaci
+Misali: Na sauke waƙa. Malama ta ɗora hotuna.
+Mu rubuta Hausa mai kyau a intanet: cikakkun kalmomi, lanƙwasa, alamomi.
+%e 1. Mece ce intanet?
+2. Mene ne bambancin saukewa da ɗorawa?
+3. Me ya sa ba a gaya wa kowa kalmar sirri?
+4. Rubuta abubuwa uku da ake samu da Hausa a intanet.
+5. Rubuta da Hausa mai kyau: "slm mlm, zn mkr yau"
+6. Ba da amfani ɗaya da haɗari ɗaya na intanet.
+Answers:
+1. Babbar hanyar sadarwa ce da take haɗa na'urori a duk duniya.
+2. Saukewa: daga intanet zuwa waya; ɗorawa: daga waya zuwa intanet
+3. Domin wani zai iya shiga asusunmu ya yi ɓarna da sunanmu.
+4. Kowane uku: labarai, ƙamus, darussa, waƙoƙi, girke-girke
+5. Salamu alaikum, Malam. Zan makara yau.
+6. Misali: Amfani: karatu. Haɗari: labaran ƙarya.
+%c Take the string again and let one student drop his end. "Wane gari ya rasa labari?" A language that is not written on the net loses its place in the same way. Those who write good Hausa hold the string.
+%a 1. Rubuta sakin layi na jimloli takwas: Amfanin intanet ga harshen Hausa.
+2. Ka tambayi mutum uku: me suke karantawa ko saurara da Hausa a waya? Rubuta amsoshin a teburi.
+3. Yi jumla da kowace: manhaja, shafi, saukewa.
+Answers:
+3. Misali: Wannan manhaja tana koya mini lissafi. Na karanta shafin makarantarmu. Saukewa tana cin kuɗin data.
+
+@@ 3-05 | 40 | Haruffan Hausa a Waya da Kwamfuta | Writing Hausa letters on a phone and a computer | Hausa da Intanet
+%o 1. explain why ɓ, ɗ, ƙ matter also on a screen
+2. describe three ways to get these letters on a phone or computer
+3. write six sentences on a paper keyboard with all signs
+4. check a typed text with a list of five points
+%m Paper keyboards drawn by the students, Figure 1 on the board, the teacher's phone or the school computer if there is one.
+%k Students know the words of the internet and the rules of Hausa spelling.
+%i Write a message as many phones send it: "Kawuna ya zo daga kasa mai nisa." Ask, "Kawuna: ɗan'uwan mama, ko kawuna, kai da yawa? Kasa ko ƙasa?" Students try the meanings. Say that a reader has to guess again and again, and a searching machine guesses too. Three small letters would help both.
+%p Step 1: Why it matters. Write pairs that a plain keyboard mixes: kasa, ƙasa; kare, ƙare; daki, ɗaki; bare (let alone), ɓare (to peel). Ask who must be specially careful: a journalist, a teacher, a health worker, somebody who writes a name such as Ɗanjuma. On the net many write without hooks because their phone does not show them at once. That is a habit, not a rule.
+
+Step 2: On a phone. Draw Figure 1 on the board and explain. Phones differ, so tell students: try, and ask someone who knows the phone.
+1 Harshe: in the settings of the keyboard look for languages and add Hausa, if the phone has it.
+2 Dogon latsi: press the letter d, b or k for a moment; on some keyboards a small row with other letters opens. Slide to ɗ.
+3 Kwafa: copy the letter from a text in which it stands and paste it.
+
+Step 3: On a computer. Say that there are two usual ways: add the Hausa keyboard in the settings of the computer, or, in a writing program, open the list of symbols (alamomi), look for ɓ, ɗ, ƙ and insert them. Who writes much Hausa can also type plain letters first and change them at the end word by word. Never change every k into ƙ at one stroke: kasuwa would become a wrong word.
+
+Step 4: Typing on paper. Each student draws a keyboard with three rows: q w e r t y u i o p; a s d f g h j k l; z x c v b n m. Under it a long bar for the space, and a key for capital letters. Dictate slowly; students touch the keys with the finger and say what they do:
+"Ɗan'uwana yana ƙasar Ghana." (babban harafi, dogon latsi a d, a, n, alamar ('), u, w, a, n, a, wuri ...)
+"Ɓera ya ɓata ƙofar ɗakina."
+Real devices go round in groups if they are there.
+
+Step 5: Checking before sending. Write the list and use it on this text: "salamu alaikum yaya karatu? zamu yi taro gobe da karfe hudu kada ka makara"
+manyan haruffa; alamomi; lanƙwasa; haɗawa da rabawa; suna da lokaci daidai
+Result: "Salamu alaikum. Yaya karatu? Za mu yi taro gobe da ƙarfe huɗu. Kada ka makara."
+Say that a phone may change a Hausa word into an English one by itself. So we read once more before we send.
+
+Board summary:
+Lanƙwasa tana canja ma'ana a waya kamar a takarda: kasa, ƙasa; kare, ƙare.
+Hanyoyi a waya:
+1. ƙara harshen Hausa a madannai, idan akwai shi
+2. dogon latsi a kan b, d ko k
+3. kwafa da liƙawa
+A kwamfuta: madannan Hausa, ko jerin alamomi.
+Kada a canja kowane k zuwa ƙ gaba ɗaya.
+Kafin a aika, a duba:
+manyan haruffa, alamomi, lanƙwasa, haɗawa da rabawa, suna da lokaci
+Waya tana iya canja kalma da kanta: a sake karantawa.
+Misali: Za mu yi taro gobe da ƙarfe huɗu.
+%e 1. Mene ne bambancin "kare" da "ƙare"?
+2. Rubuta hanyoyi biyu na samun ɗ a waya.
+3. Me ya sa ba za a canja kowane k zuwa ƙ ba?
+4. Gyara: "kanwata ta bude daki"
+5. Me waya take iya yi wa kalmar Hausa da kanta?
+6. Rubuta abubuwa uku da ake dubawa kafin a aika saƙo.
+Answers:
+1. Kare dabba ne; ƙare: abu ya zo ƙarshe.
+2. Kowane biyu: ƙara harshen Hausa; dogon latsi; kwafa da liƙawa
+3. Domin kalmomi kamar kasuwa da kaza suna da k mara lanƙwasa.
+4. Ƙanwata ta buɗe ɗaki.
+5. Tana iya canja ta zuwa kalmar Turanci.
+6. Kowane uku: manyan haruffa, alamomi, lanƙwasa, haɗawa da rabawa, suna da lokaci
+%c Let the class type "Ƙaramin ɗan ɓera" in the air, all fingers at once. Ask everybody to write one clean Hausa message at home, on a phone or on paper, and to show it to somebody.
+%a 1. Rubuta gajeren saƙo na jimloli biyar zuwa ga aboki, da dukan lanƙwasa. Nuna da launi inda za ka yi dogon latsi.
+2. Gyara: "barawon ya shiga dakin kaka ya dauki kudi"
+3. Ka tambayi mai shagon waya ko wani babba yadda ake ƙara harshe a madannai. Rubuta matakan.
+Answers:
+2. Ɓarawon ya shiga ɗakin Kaka, ya ɗauki kuɗi.
+
+@@ 3-06 | 40 | Fassara ta Intanet | Translating with an internet tool | Fassara ta Intanet
+%o 1. describe how one uses a translation tool in five steps
+2. find four usual mistakes in the result of a machine
+3. check a result with three tests
+4. say when a machine must not be trusted alone
+%m Figure 1 on the board, the "machine results" of Step 3 on cardboard, slips for the human machine. No network is needed.
+%k Students can translate by hand and know why person, time and order matter.
+%i Play "human machine". A student sits behind a table with a word list: dog: kare; hot: zafi. Somebody hands in a slip: "Hot dog, please." The machine answers: "Zafi kare, don Allah." Laugh together and ask, "Me injin bai sani ba?" It knew each word and did not know the food. Real tools are much better than this, but they also make mistakes.
+%p Step 1: What the tool is. Write: "Manhajar fassara shiri ne da yake fassara rubutu ko murya daga harshe zuwa harshe nan take." It has seen very many texts of both languages and guesses the most probable sentence. It has more texts for English than for Hausa, so its Hausa is often weaker. It does not know who is speaking, and it is never ashamed to be wrong.
+
+Step 2: Five steps. Draw Figure 1 on the board:
+1 Shirya: write a short, clean sentence with full stops.
+2 Zaɓi harsuna: from which language, into which?
+3 Fassara: read the result.
+4 Bincika: test it.
+5 Gyara: put it into good Hausa.
+Point to the last two: here the human being works, and here is the value of a translator.
+
+Step 3: Find the mistakes. Show these results. Tell the class that they were made up for the lesson and are typical of machines. Pairs say what is wrong and correct them:
+"My sister is late. She missed the bus." Result: "'Yar'uwata ya makara. Ya rasa bas." (jinsi: 'Yar'uwata ta makara. Ta rasa bas.)
+"The spring is over." (in a text about water) Result: "Bazara ta ƙare." (ma'ana: spring here is a source of water: Idon ruwan ya ƙafe.)
+"You are all welcome." Result: "Kana maraba duka." (mutum: Barkanku da zuwa duka.)
+"He kept his word." Result: "Ya ajiye kalmarsa." (magana ta musamman: Ya cika alƙawari.)
+
+Step 4: Three tests. Teach them:
+Gwajin komawa: let the tool translate the Hausa back into English. Is it still the same message? This test is good, but it does not find every mistake.
+Gwajin ƙamus: look up the two most important words.
+Gwajin kunne: read it aloud to somebody who speaks good Hausa. "Bahaushe zai faɗi haka?"
+
+Step 5: When not alone. Discuss: Maganin yaro: may the machine alone translate the dose? (A'a: a pharmacist or nurse must see it.) Court papers? (Mai fassara na ƙwarai.) A joke from a friend? (I.) Private letters, results of a patient, passwords: we do not type them into a tool, because we do not know who can read them. Homework: the machine may help to check a word, but if it does the whole work, who has learnt?
+
+Step 6: Man against machine. Give one sentence: "The old woman's pot fell and broke, but she only smiled." Students translate alone, then compare in groups and choose the best. (Tukunyar tsohuwar ta faɗi ta fashe, amma sai ta yi murmushi kawai.)
+
+Board summary:
+Manhajar fassara: shiri ne da yake fassara rubutu ko murya nan take.
+Matakai: shirya, zaɓi harsuna, fassara, bincika, gyara.
+Kurakuran da aka saba gani:
+1. jinsi: 'yar'uwata "ya makara"
+2. ma'anar kalma: kalma mai ma'ana biyu
+3. mutum: "you" ɗaya ko da yawa
+4. magana ta musamman da karin magana
+Gwaje-gwaje uku: komawa, ƙamus, kunne.
+Kada a dogara da ita kaɗai: magani, kotu, takardu masu muhimmanci.
+Kada a sa mata sirri: kalmar sirri, wasiƙar wani, sakamakon asibiti.
+Na'ura tana taimako; mutum ne yake da alhaki.
+%e 1. Mece ce manhajar fassara?
+2. Jera: bincika, shirya, gyara, fassara, zaɓi harsuna.
+3. Gyara sakamakon nan: "Mama is cooking." "Mama yana dafa abinci."
+4. Mene ne gwajin komawa?
+5. Me ya sa ba za a dogara da na'ura kaɗai ga umarnin magani ba?
+6. Rubuta abu ɗaya da ba za ka sa a manhajar fassara ba.
+Answers:
+1. Shiri ne da yake fassara rubutu ko murya daga harshe zuwa harshe nan take.
+2. shirya, zaɓi harsuna, fassara, bincika, gyara
+3. Mama tana dafa abinci.
+4. Ana mayar da fassarar zuwa harshen asali, a ga ko saƙon bai canja ba.
+5. Domin kuskure ɗaya yana iya cutar da mutum; a tambayi ma'aikacin lafiya.
+6. Misali: kalmar sirri, wasiƙar wani, sakamakon asibiti
+%c The human machine sits down once more. This time a second student, the human checker, stands behind it and improves every answer. Ask, "Wa ya fi muhimmanci, injin ko mai gyara?" Both help, but only one of them understands.
+%a 1. Fassara da kanka: "The baby is asleep. Please speak quietly." Idan akwai manhaja a gida, ka kwatanta da nata.
+2. Rubuta jimloli uku na Turanci da kake tsammani za su ba na'ura wahala. Faɗi dalili.
+3. Gyara: (a) "The girls danced." "'Yan mata ya yi rawa." (b) "I have a headache." "Ina da kai ciwo."
+Answers:
+1. Misali: Jaririn yana barci. Don Allah ku yi magana a hankali.
+3. (a) 'Yan mata sun yi rawa. (b) Ina da ciwon kai. (ko: Kaina yana ciwo.)
+
+@@ 3-07 | 40 | Kayan Koyo na Intanet | Learning materials on the internet | Kayan Koyo na Intanet
+%o 1. name five kinds of learning materials on the internet
+2. choose the kind that fits a learning need
+3. judge a learning page with five questions
+4. plan a week of learning with or without a phone at home
+%m Figure 1 on the board, eight cards with descriptions of materials, exercise books.
+%k Students know the words shafi, manhaja and saukewa and how to check a machine translation.
+%i Tell: "Ladi ta kasa gane yadda ake raba kaso a lissafi. Malaminta ya bayyana sau biyu, amma tana jin kunya ta sake tambaya. Da yamma ta kalli bidiyo a wayar yayanta sau uku, ta tsayar da shi, ta gwada. Washegari ta yi shi a allo." Ask, "Me bidiyon ya yi, abin da malami ba zai iya yi ba?" (It can be stopped and repeated.) "Me malami yake iya yi, abin da bidiyo ba zai iya ba?" (He sees where the mistake is.)
+%p Step 1: The kinds. Write: "Kayan koyo na intanet su ne duk abin da ake samu a intanet domin koyo." Name with an example of use:
+littafin intanet: karatu, ko ba tare da takarda ba
+bidiyo: ganin yadda ake yin abu, misali gwajin kimiyya
+sauti: sauraron labari ko furucin Turanci
+ƙamus da kundin ilimi: neman ma'ana da bayani
+tambayoyin gwaji: shirya jarrabawa
+wasannin koyo: maimaita lissafi ko kalmomi
+
+Step 2: The right tool. Read the needs; students choose from the list and give a reason:
+Kana so ka san ma'anar "photosynthesis". (ƙamus ko kundin ilimi)
+Kana so ka ga yadda ake ɗinkin maɓalli. (bidiyo)
+Kana so ka gwada kanka kafin jarrabawa. (tambayoyin gwaji)
+Kana kan hanya, idonka ya gaji. (sauti)
+
+Step 3: Five questions. Not everything on the net is true or good for a student. Draw Figure 1 on the board and explain:
+1 Wa ya yi shi? A school, a university, a teacher with a name, or nobody?
+2 Yaushe? Old results are dangerous in some subjects.
+3 Ya dace da ajina da manhajar karatunmu?
+4 Akwai misalai da amsoshi?
+5 Yana neman kuɗi ko bayanan kaina? Then stop and ask an adult.
+
+Step 4: Judging. Groups get two cards and give each material a mark from 0 to 5, one for each question with a good answer. Sample cards:
+"Darasi na lissafi. Malami: ... , makaranta: ... An sabunta bana. Akwai misalai 10 da amsoshi. Kyauta ne."
+"KA CI JARRABAWA BA TARE DA KARATU BA! Turo naira 2,000 ka sami amsoshi yau!"
+Discuss the second: it is a trick and it is cheating too.
+
+Step 5: Saving money and time. Data costs money. Collect ideas: a sauke abu inda akwai network kyauta mai aminci, misali a makaranta; a raba shi da abokai; a kalla tare a waya ɗaya; a yi jerin tambayoyi kafin a buɗe waya; a kashe saƙonni lokacin karatu. A phone at night steals sleep.
+
+Step 6: Plan. Each student writes a plan for three days: what, with which material, how long. Those without a phone plan with books, the library, the radio or a friend's phone. The plan is good if it says exactly what will be learnt: not "zan yi lissafi", but "zan koyi raba kaso, tambayoyi goma".
+
+Board summary:
+Kayan koyo na intanet: duk abin da ake samu a intanet domin koyo.
+Nau'o'i: littafin intanet, bidiyo, sauti, ƙamus da kundin ilimi, tambayoyin gwaji, wasannin koyo
+Tambayoyi biyar kafin a yarda:
+1. Wa ya yi shi?
+2. Yaushe?
+3. Ya dace da ajina?
+4. Akwai misalai da amsoshi?
+5. Yana neman kuɗi ko bayanan kaina?
+Tattalin data: a sauke sau ɗaya, a raba da abokai.
+Tsarin koyo: abin da zan koya, da me, minti nawa.
+Intanet ba ta maye gurbin malami ko littafi ba; tana taimaka musu.
+%e 1. Mene ne kayan koyo na intanet?
+2. Wane kayan koyo ne ya dace domin ganin yadda ake haɗa keke?
+3. Rubuta tambayoyi uku da ake yi kafin a yarda da shafi.
+4. Shafi yana cewa "Turo naira 2,000 ka sami amsoshin jarrabawa". Me za ka yi?
+5. Rubuta hanya ɗaya ta tattalin data.
+6. Me malami zai iya yi, wanda bidiyo ba zai iya ba?
+Answers:
+1. Duk abin da ake samu a intanet domin koyo
+2. Bidiyo
+3. Kowane uku: wa ya yi shi? yaushe? ya dace da ajina? akwai misalai? yana neman kuɗi?
+4. Ba zan tura komai ba, zan gaya wa babba; zamba ce kuma satar jarrabawa ce.
+5. Misali: a sauke sau ɗaya a raba da abokai.
+6. Misali: yana ganin inda ɗalibi yake yin kuskure.
+%c Three students read their plan. The class asks only one question: "Me za ka iya yi a ƙarshen kwana uku?" Agree on a day on which everybody tells how it went.
+%a 1. Ka bi tsarinka na kwana uku. Rubuta kowace rana jumla ɗaya: abin da na koya.
+2. Ba abokinka shawara a jimloli biyar: yadda ake koyo da waya ba tare da ɓata lokaci ba.
+3. Haɗa: (a) furucin Turanci (b) ma'anar kalma (c) gwajin kimiyya da: ƙamus, bidiyo, sauti.
+Answers:
+3. (a) sauti (b) ƙamus (c) bidiyo
+
+@@ 3-08 | 40 | Bincike ta Intanet | Searching the internet | Bincike da Aika Saƙo ta Intanet
+%o 1. choose good key words for a question
+2. make a search narrower or wider
+3. read a list of results and choose the best one
+4. note the source and tell the answer in one's own words
+%m Eight "page cards" made of paper as in Step 3, Figure 1 on the board. No network is needed.
+%k Students can judge learning materials with five questions.
+%i Hide the chalk. Say, "Ku nemi abin da na ɓoye!" The class asks, "Mene ne?" Answer only: "Abu." They cannot begin. Then say: "Farin abu, ƙarami, kusa da allo." It is found at once. Ask, "Me ya sa na biyu ya fi sauƙi?" The words of the search decide if we find.
+%p Step 1: What searching is. Write: "Bincike ta intanet shi ne neman bayani ta hanyar rubuta muhimman kalmomi a wurin nema." The searching machine compares our words with the words of very many pages and shows a list of results. It does not know if a page tells the truth. That is our work.
+
+Step 2: Key words. We do not write the whole question, but its bones. Do two together, students do the rest:
+"Me ya sa ganyen rogo na yana yin rawaya?" rogo ganye rawaya
+"Ina so in san yadda ake yin sabulu a gida." yadda ake yin sabulu
+"Wane abinci ne yake ƙara jini?" (abinci ƙara jini)
+"Yaushe aka kafa Jihar Gombe?" (Jihar Gombe kafa shekara)
+If there are too many results, add a word: "rogo ganye rawaya magani". If there are too few, take a word away, try a partner of the word (kini), or search in English: "cassava leaves yellow". Try also without hooks, because many pages are written so.
+
+Step 3: The card internet. Hang up eight cards; each has a title, a writer and two lines. For example:
+Kati na 1: "Cututtukan rogo. Cibiyar binciken noma. An sabunta bara."
+Kati na 2: "Kakata ta ce rogo yana son waƙa. Hira."
+Kati na 3: "Sayi maganin rogo yanzu, zai warkar da komai!"
+The other five are about other things (rogon tafasa, wasan ƙwallo ...). A student calls key words, the class says which cards would appear, then which one to open first and why. (Kati na 1: an san wanda ya rubuta, sabo ne, ya shafi tambaya.)
+
+Step 4: Two witnesses. Draw Figure 1 on the board. Go through the way from question to answer. Stop at step 4: in court one witness is not enough; for an important answer we look for a second page that does not simply copy the first. If they disagree, we ask an expert.
+
+Step 5: Own words and the source. Show a line: "Ganyen rogo yana yin rawaya idan ƙasa ba ta da isasshen abinci ko idan cuta ta kama shi." A student tells it in his own words. Under it we write where it comes from: "Daga: shafin cibiyar binciken noma, an duba 12 ga Mayu." Copying without naming the source is theft of work.
+
+Step 6: Search plan. Pairs choose a question of their own from farming, health, history or sport, and write: tambaya, muhimman kalmomi, kalmar da za a ƙara, wane irin shafi za su yarda da shi.
+
+Board summary:
+Bincike ta intanet: neman bayani ta hanyar rubuta muhimman kalmomi.
+Tambaya: Me ya sa ganyen rogo yake yin rawaya?
+Muhimman kalmomi: rogo ganye rawaya
+Sakamako ya yi yawa: ƙara kalma.
+Sakamako ya yi kaɗan: rage kalma, gwada kini, ko nema da Turanci.
+Zaɓen shafi: wa ya rubuta? yaushe? ya shafi tambayata?
+Shaidu biyu: a kwatanta shafuka biyu.
+Amsa da kalmominka, da sunan inda ka samo ta.
+Kwafa ba tare da faɗin tushe ba satar aiki ce.
+Injin bincike bai san gaskiya ba; mai karatu ne yake dubawa.
+%e 1. Mene ne bincike ta intanet?
+2. Fito da muhimman kalmomi: "Ina so in san yadda ake kare amfanin gona daga fari."
+3. Me za ka yi idan sakamako ya yi kaɗan?
+4. A katunan aji, me ya sa kati na 1 ya fi kati na 3?
+5. Me ya sa muke neman shafi na biyu?
+6. Me ake rubutawa a ƙarƙashin amsa da aka samo daga intanet?
+Answers:
+1. Neman bayani ta hanyar rubuta muhimman kalmomi a wurin nema
+2. Misali: kare amfanin gona fari
+3. Misali: zan rage kalma, in gwada kini, ko in nema da Turanci.
+4. An san wanda ya rubuta kati na 1, kuma sabo ne; kati na 3 talla ne.
+5. Domin mu tabbatar da cewa bayanin gaskiya ne.
+6. Inda aka samo ta (tushe) da ranar da aka duba
+%c Hide the chalk again. The class may call only three words to one student who did not see it. If he finds it, the three words were good. Then ask: "And how do you know that it is my chalk?" Even a found thing must be checked.
+%a 1. Rubuta muhimman kalmomi don tambayoyi huɗu da kake so ka sani.
+2. Ka yi bincike ɗaya, a intanet, a littafi ko ta tambayar mutum biyu. Rubuta amsar da kalmominka, da tushenta.
+3. Me ya sa bai isa a ce "Na gani a intanet"? Rubuta jimloli uku.
+Answers:
+3. Misali: Kowa yana iya rubutu a intanet. Wasu shafuka ƙarya ne. Dole a faɗi wane shafi ne, da wanda ya rubuta.
+
+@@ 3-09 | 40 | Aika Saƙo ta Intanet | Sending messages by the internet | Bincike da Aika Saƙo ta Intanet
+%care Read this first: do not ask students to show their phones or private messages, and let nobody give a real address, number or password. Use only invented names. If a student tells of threats, begging for pictures or a stranger who writes, listen alone and inform the counsellor or head the same day.
+%o 1. name the parts of an e-mail (imel) in Hausa
+2. write a short e-mail to a teacher or an office in good Hausa
+3. choose between e-mail, group message and a call
+4. decide what to do with three kinds of dangerous messages
+%m Figure 1 on the board, paper "screens" drawn by the students, slips with invented messages.
+%k Students can write a formal letter with a heading and a closing, and know kalmar sirri.
+%i Hold up a letter in an envelope and ask what it needs to arrive. (adireshi, kan sarki, kwana biyu ko fiye) "Now the same letter needs no stamp and arrives before you can drink a cup of water. But once it has gone, no postman can bring it back." Write on the board: "Ka karanta sau biyu, ka aika sau ɗaya."
+%p Step 1: The ways. Write with one use each:
+imel: wasiƙar intanet; for offices, applications, documents
+saƙon waya ko na manhaja: gajere, ga wanda ka sani
+saƙon ƙungiya (group): sanarwa ga mutane da yawa
+kira: abu na gaggawa
+Ask, "Gobara ta tashi. Imel ko kira?" (Kira!) "Neman aiki?" (Imel.)
+
+Step 2: The parts of an e-mail. Draw Figure 1 on the board. Compare each part with the formal letter:
+Zuwa: adireshin imel na mai karɓa, with the sign @ in the middle
+Take: dalilin saƙo a kalmomi kaɗan
+Gaisuwa, gundarin saƙo, rufewa da suna
+Haɗe: a picture or paper that travels with it
+There is no postal address and no date to write; the machine adds the date itself.
+
+Step 3: Reading one. Read the body aloud:
+"Take: Neman izinin ziyartar gidan rediyo
+Mai girma Manaja,
+Sunana Rahila Musa, wakiliyar ƙungiyar Hausa ta makarantarmu. Muna neman izini mu ziyarci gidan rediyonku, mu talatin da malaminmu, a ranar Laraba mai zuwa. Muna so mu ga yadda ake karanta labarai.
+Mun gode. Muna jiran amsarku.
+Rahila Musa"
+Ask for the reason, the number, the day and the tone. Show a bad one: "HI!!! MUNA ZUWA RANAR LARABA KU JIRA MU". Capitals sound like shouting, the name is missing, and nobody asked for permission.
+
+Step 4: Writing. Students draw a screen on paper and write an e-mail of five or six sentences: to the head about a broken tap, to a newspaper for thanks, or to a teacher to ask for notes missed through illness. The partner is the receiver, "opens" it and answers in two sentences.
+
+Step 5: Dangerous messages. Read three slips; the class decides:
+"Ka ci kyautar mota! Turo lambar banki." (Zamba. Kada a amsa.)
+"Kada ka gaya wa iyayenka cewa muna magana." (Haɗari. A gaya wa babba yau.)
+"Tura wannan ga mutum ashirin, idan ba haka ba za ka yi rashin sa'a." (Tsoro na ƙarya. A bar shi a nan.)
+Write the rule: "Tsaya. Kada ka amsa. Kada ka goge. Gaya wa babba."
+
+Step 6: Kindness. Before we send, one last question: "Zan iya faɗin wannan a gabansa?" No insults, no pictures of others without asking them, no passing on of private messages.
+
+Board summary:
+Imel: wasiƙar da ake aikawa ta intanet.
+Sassansa: Zuwa, Take, gaisuwa, gundarin saƙo, rufewa da suna, Haɗe
+Take yana faɗin dalili a kalmomi kaɗan.
+Zaɓen hanya: ofis: imel; gaggawa: kira; sanarwa ga ƙungiya: saƙon ƙungiya
+Kafin a aika: adireshi daidai? take? ladabi? lanƙwasa? an haɗa takardar?
+Manyan haruffa duka kamar ihu suke.
+Saƙo mai haɗari: Tsaya. Kada ka amsa. Kada ka goge. Gaya wa babba.
+Kada a tura: kalmar sirri, lambar banki, hoton wani ba tare da izininsa ba.
+Ka karanta sau biyu, ka aika sau ɗaya.
+%e 1. Mene ne imel?
+2. Me ake rubutawa a wurin "Take"?
+3. Rubuta bambanci ɗaya tsakanin wasiƙar takarda da imel.
+4. Wace hanya ce ta dace idan wani ya faɗi, yana buƙatar taimako yanzu?
+5. Me za ka yi da saƙon "Kada ka gaya wa iyayenka"?
+6. Gyara take da gaisuwa: "HEY!!! KU GYARA FAMFO"
+Answers:
+1. Wasiƙar da ake aikawa ta intanet
+2. Dalilin saƙo a kalmomi kaɗan
+3. Misali: Imel yana isa nan take; ba ya buƙatar kan sarki ko rubuta kwanan wata.
+4. Kira
+5. Ba zan amsa ba, ba zan goge ba, zan gaya wa babba a ranar.
+6. Misali: Take: Neman gyaran famfon makaranta. Mai girma Shugaba,
+%c Let students "send" their paper e-mails: they walk to the receiver and lay the paper down. Before they let go they say, "Na karanta sau biyu." Collect two good ones for the wall.
+%a 1. Rubuta imel na jimloli shida zuwa ga ofishin ƙaramar hukuma. Ka nemi kwandunan shara don makarantarku.
+2. Rubuta amsa ta jimloli uku daga ofis.
+3. Rubuta dokoki biyar na ƙungiyar saƙo ta ajinku.
+Answers:
+3. Misali: Ba a zagi. Ba a tura labarin da ba a tabbatar ba. Ba a aika saƙo bayan ƙarfe tara na dare. A rubuta Hausa mai kyau. Ba a tura hoton wani ba tare da izini ba.
+
+@@ 3-10 | 80 | Maimaitawar Shekara: Mujallar Aji | Revision of the year: we make a class magazine | Azuzuwan Kalmomi; Ayyukan Kalmomi a cikin Jumla; Kalmomin Korewa; Labartawa; Gaisuwa; Fassara
+%o 1. answer questions on word classes, time, negation, words and translation
+2. write a report, a translation or a notice for a class magazine without spelling mistakes
+3. correct the text of another student with a list
+4. present one page and say what it shows of the work of the year
+%m Figure 1 on the board, plain sheets, glue or thread, coloured pencils, notebooks of the year. This is a double period: revision first, magazine after.
+%k Students have finished the lessons of the three terms.
+%i Show a few folded sheets without words. "Wannan mujalla ce. Me ya ɓace?" (Rubutu, hotuna, suna.) Tell the class that at the end of the double period it will be full, and that nobody outside will help: everything they need is in the notebooks. Let them propose a name and vote. (For example: Tauraron JSS 2)
+%p Step 1: Is the tool sharp? Before we write we test ourselves. Teams answer in turn, two points for a full sentence:
+Mene ne ajin kowace kalma: "Kai! Ƙaramar akwiya ta gudu jiya"? (Kai: motsin rai; ƙaramar: sifa; akwiya: suna; ta: wakilin suna, wato zagi; gudu: aikatau; jiya: bayanau)
+Mene ne aikin "akwiya" a nan? (mai aiki)
+Kore: Akwiya za ta dawo. (Akwiya ba za ta dawo ba.)
+Yi tambaya: Bala ya kama akwiya. (Wa ya kama akwiya? ko: Me Bala ya kama?)
+
+Step 2: Words and greetings. Quick round: kinin fahimta (gane); kishiyar jahilci (ilimi); kalmar aro daga Larabci (littafi); ma'anoni biyu na fari; amsar "Yaya jiki?" (Da sauƙi.); jaje ko ta'aziyya, idan gida ya ƙone? (jaje)
+
+Step 3: Translation. Both directions, each team one:
+"The rain did not come, but we planted." (Ruwa bai sauka ba, amma mun yi shuka.)
+"Audu ne ya sauke littafin." (It was Audu who downloaded the book.)
+Say where a machine could have been wrong. For every mistake the team finds the page in the notebook and reads the rule.
+End of the first period.
+
+Step 4: The editors' meeting. Draw Figure 1 on the board: the pages of the magazine. Groups of four or five take one page each:
+1 Labari: rahoton wani abu da ya faru a makaranta
+2 Al'ada: gaisuwa ko bikin suna a garinmu
+3 Kalmomi: kini, kishiya, kalmar aro, tambayoyi da amsa
+4 Fassara: gajeren labari da Turanci da Hausa
+5 Intanet: dokoki da shawara
+6 Dariya da hikima: karin magana, kacici-kacici
+
+Step 5: Writing and correcting. Fifteen minutes for the text, about 80 words for a page, first on rough paper. Then the groups exchange pages. The other group checks with the list: lokaci da zagi; korewa; jinsi; haɗawa da rabawa; lanƙwasa; alamomi. It writes corrections softly at the edge and one sentence of praise. The first group makes the clean copy with a title and a small drawing.
+
+Step 6: The magazine is read. Each group reads its page aloud and says one thing: "A wannan shafi mun yi amfani da ..." (for example: sigar bayyanawa, kalmomin aro). Tie the pages together; the magazine goes to the library or to the next JSS 2.
+
+Board summary:
+Abin da muka koya bana:
+1. Azuzuwan kalmomi: suna, wakilin suna, sifa, aikatau, bayanau
+2. Aikin kalma: mai aiki, aikatau, karɓau, bayani
+3. Lokuta: ya zo, yana zuwa, zai zo; da sigar bayyanawa: suka zo, suke zuwa
+4. Korewa: bai zo ba, ba ya zuwa, ba zai zo ba, kada ya zo
+5. Kini, kishiya, kalmomin aro, kalmomi masu sarƙaƙiya
+6. Fassara: ma'ana kafin kalma; a bincika na'ura
+7. Al'ada: gaisuwa, gayya, bikin suna, bikin aure
+8. Intanet: bincike, kayan koyo, saƙo mai ladabi da aminci
+Shafin mujalla: take, rubutu, hoto, sunayen marubuta.
+%e 1. Fito da sifa da bayanau: Sabuwar malama ta zo jiya.
+2. Mene ne aikin "waƙa" a jumlar "Yara sun rera waƙa"?
+3. Cike gurbi: Yaushe ____ gama aikin, ku 'yan aji? (kun / kuka)
+4. Kore: Suna son wake.
+5. Rubuta kini da kishiya: (a) kinin "mako" (b) kishiyar "riba".
+6. Fassara: She will not sell the house.
+7. Me ya kamata a yi da sakamakon manhajar fassara kafin a yi amfani da shi?
+Answers:
+1. Sifa: sabuwar; bayanau: jiya
+2. Karɓau
+3. kuka
+4. Ba sa son wake.
+5. (a) sati (b) asara
+6. Ba za ta sayar da gidan ba.
+7. A bincika shi, a gyara shi.
+%c Hold up the finished magazine and compare it with the empty sheets of the beginning. Every student finishes the sentence "Bana na koyi ..." and signs the last page. Wish them well: "Allah ya kai mu baɗi lafiya."
+%a 1. Ka karanta shafi ɗaya na mujallar ga iyalinka. Rubuta abin da suka ce a zance a labarce.
+2. Rubuta imel ga editan mujallar: abin da ka so, da shawara ɗaya.
+3. A lokacin hutu ka tattara kalmomi goma masu sarƙaƙiya. Ka rubuta ma'anarsu da jumla.

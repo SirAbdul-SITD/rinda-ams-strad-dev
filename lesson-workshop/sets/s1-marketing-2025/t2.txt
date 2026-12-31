@@ -1,0 +1,265 @@
+=ad s1-marketing-3-01 2 1 | Classification of Products and Markets
+@P Students know the four Ps, the kinds of markets and the rules of honest dealing.
+=keep s1-marketing-3-02 2 2 | Classification of Products and Markets
+=new 2 3 80 | Green Marketing | Green Marketing | What makes marketing green: four green Ps and claims that can be checked
+@O define green marketing and distinguish it from ordinary marketing.
+give four reasons why green marketing matters.
+describe the green marketing mix with an example for each P.
+calculate when a refill pack becomes cheaper than throw-away packs.
+judge whether a green claim can be checked.
+@M Chalkboard, an empty refill bag or bottle, an empty sachet, slips with six claims.
+@P Students know the four Ps, the levels of a product and the societal marketing concept.
+@I Lay a sachet and a refillable bottle side by side. "The water in both is drunk in one minute. How long does the packet stay in the world?" Let students guess. The thin plastic stays for very many years, in the gutter, in the field, in the stomach of a goat. "Can a firm earn money and leave less behind? That is our question."
+@S Step 1: Meaning and difference. Green marketing means planning, making, packing, selling and promoting goods in such a way that nature is harmed as little as possible, and telling the truth about it. Let students complete a table with three lines. Aim: ordinary marketing wants satisfied customers and profit; green marketing wants satisfied customers, profit and less harm. Question about a pack: does it protect and sell? Does it protect, sell and leave little waste? After the sale: the job is done; the firm thinks of repair, refill and return.
+
+Step 2: Why it matters. Collect reasons from four sides. Nature: less waste in gutters, so fewer floods in the rains; less wood cut. The buyer: goods that last, refills that cost less, healthier homes. The firm: lower cost, a good name, new customers. The country: new jobs in recycling.
+
+Step 3: The green mix. Draw Figure 1 and fill it for Musa's washing powder in Jos.
+Green product: fewer harmful substances, strong, can be repaired or refilled.
+Green price: the first purchase may cost more, the later ones less; money back for an empty bottle.
+Green place: short ways, full lorries, refill points in kiosks.
+Green promotion: one true message, few leaflets, a sign at the refill point.
+Groups fill the four boxes for a school bag maker, a yoghurt seller or a printer.
+
+End of the first period.
+
+Step 4: Does the refill pay? Musa's powder costs ₦1,200 in a plastic tub each time, or ₦1,800 for a strong tin once and ₦900 for each filling. The tin is sold empty. What does the buyer save at each filling? 1,200 - 900 = ₦300. When is the tin paid? 1,800 ÷ 300 = 6 fillings. From the 7th filling the buyer saves. After 20 fillings: tubs 20 × 1,200 = ₦24,000; tin 1,800 + 20 × 900 = 1,800 + 18,000 = ₦19,800. Saving 24,000 - 19,800 = ₦4,200. Yet 1,800 + 900 = ₦2,700 on the first day is much for a poor buyer. How can Musa help? A smaller tin.
+
+Step 5: Green or only painted green? A false or empty claim about nature is called greenwashing. Hand out the slips; pairs sort them. 1. "Friend of the earth." 2. "This box is made of 80% old paper." 3. "Bring back 5 empty jars and get ₦250." 4. "Our car is good for the air." 5. "New bottle: 20 g of plastic instead of 25 g." 6. "All natural." Checkable: 2, 3, 5. Empty: 1, 4, 6. Number 5: (25 - 20) ÷ 25 × 100 = 20% less plastic. The rule: say what is better, by how much, and compared with what.
+
+Step 6: One small change. Each student chooses a kiosk, canteen or tailor near home and writes: one waste that I saw, one of the four Ps to change, what it costs or saves, one true sentence for the sign.
+
+Board summary:
+Green marketing: planning, making, packing, selling and promoting goods with as little harm to nature as possible, told truthfully.
+Difference: ordinary marketing asks for satisfaction and profit; green marketing asks also what is left behind.
+Importance: less waste, lower cost, healthier homes, good name, new jobs.
+Green mix (Figure 1): product: lasts, can be refilled; price: refill cheaper, money for empties; place: short ways, refill points; promotion: true and checkable.
+Refill: 1,800 ÷ (1,200 - 900) = 6 fillings; cheaper from the 7th. After 20 fillings the saving is ₦4,200.
+Greenwashing: a false or empty claim about nature.
+True claim: what is better, by how much, compared with what.
+@E 1. Define green marketing.
+2. State two differences between green and ordinary marketing.
+3. Give one example of each part of the green mix for a seller of cooking oil.
+4. A shopping bag of cloth costs ₦1,000. Thin bags cost ₦40 each. After how many trips is the cloth bag paid?
+5. A maker reduces a carton from 60 g to 48 g. By what per cent is it lighter?
+6. Why is "All natural" a weak claim?
+7. Give two reasons why green marketing can pay for the firm.
+Answers:
+1. Planning, making, packing, selling and promoting goods with as little harm to nature as possible, told truthfully.
+2. Any two: it looks also at harm, not only at satisfaction and profit; it thinks of the next generation; it cares for the pack after use; it offers refill, repair, return.
+3. E.g. product: oil without waste in a strong bottle; price: cheaper when the bottle is brought; place: refill point in the market; promotion: a sign with the true saving.
+4. 1,000 ÷ 40 = 25 trips.
+5. (60 - 48) ÷ 60 × 100 = 20%.
+6. It does not say what is meant and cannot be checked; many natural things are harmful too.
+7. Any two: less material and power, good name, new customers, less trouble with the law.
+@C Hold up the sachet and the bottle again. Each row says one P that would make people choose the bottle more often.
+@A 1. For three days count the things that your family throws away after one use. Which one could be refilled or left out?
+2. A torch with throw-away cells needs cells for ₦600 a month. A rechargeable torch costs ₦4,500 once and ₦100 a month for charging. The first torch is already there. After how many months is the new one paid?
+3. Write a green mix in four lines for a seller of zobo or kunu.
+4. Write two checkable green sentences for a carpenter who uses leftover wood.
+Answers:
+2. 4,500 ÷ (600 - 100) = 9 months.
+=ad s2-marketing-1-07 2 4 | Merchandising
+@P Students know the classes of consumer goods and the four Ps.
+=ad s3-marketing-2-09 2 5 | Merchandising | | The assortment, the buying plan and prices that fall in steps
+@P Students know the layout of a shop, the rules of the shelf and the profit for each metre.
+@S~
+<<<Merchandise planning means deciding ahead which goods>>>Last week we arranged goods; now we choose them. Merchandise planning means deciding ahead which goods
+<<<Quiet hours are the dead stock of a service; fill>>>Hours without customers cannot be sold tomorrow; fill
+@C Back to the two shops. Each student thinks of one shop in his or her street, writes the word wide or deep for it, and names one line that should be left out.
+=ad s2-marketing-2-01 2 6 | Promotional Mix
+@P Students know the marketing mix and how goods are displayed in a shop.
+@S~
+<<<In the next weeks each tool gets its own lesson.>>>Next week we join the tools in one small campaign; in SS 2 each tool gets lessons of its own.
+<<<price ₦9,000, contribution ₦2,000.>>>price ₦9,000, of which ₦2,000 remain when the cost of the stove is paid.
+<<<₦100,000 ÷ ₦2,000 contribution = 50 stoves>>>₦100,000 ÷ ₦2,000 = 50 stoves
+<<<and pull the goods through the channel>>>and so pull the goods from the maker to the shop
+=new 2 7 80 | Promotional Mix | A Promotion Campaign | One aim, one message, several tools, and a count at the end
+@O define a promotion campaign.
+state the role of each promotion tool in a campaign.
+write a measurable aim and a message for a small campaign.
+share out a budget and calculate the cost of each new customer.
+plan a campaign for a school event in a table of six lines.
+@M Chalkboard, large sheets or old calendars, chalk or markers.
+@P Students know the communication process, the five promotion tools and the steps of a buyer.
+@I Tell of two events on the same Saturday. "The first club hung one poster on Friday night: 11 people came. The second told the class captains two weeks before, sang at assembly, hung three posters and reminded everybody on Friday: 140 came. Both had the same hall and the same music." Ask, "Was the second lucky?" Write the word PLAN on the board.
+@S Step 1: What a campaign is. A promotion campaign is a planned set of messages with one aim and one main idea, sent through several tools during a fixed time. Three things make it a campaign: one aim, one idea, one time plan.
+
+Step 2: Each tool has a role. Write the roles as in a football team.
+Advertising opens the door: it makes many people know.
+Public relations builds trust: a neighbour, a teacher or the local news speaks well of it.
+Personal selling answers doubts, face to face.
+Sales promotion gives the last push: "today".
+Direct marketing reminds a chosen person who has agreed to be reminded.
+Let the class find the roles in the story of the second club: captains (personal selling), song and posters (advertising), reminder on Friday (direct marketing). Which tool was not used? Sales promotion.
+
+Step 3: Six lines of a plan. Copy Figure 1. Work with an invented case: the drama club of a school in Lokoja plays on Friday, 20 days from now.
+1. Aim: sell 200 tickets at ₦300 by the evening before. An aim has a number and a date.
+2. Audience: students of the school, parents, neighbours.
+3. Message: "Laugh with us on Friday." One sentence, the same everywhere.
+4. Tools and days: day 1 captains tell their classes; day 5 five posters; day 10 a short scene at assembly; day 15 letters to parents; day 18 and 19 reminders at the gate.
+5. Budget: at most ₦12,000.
+6. Count: tickets sold each day.
+
+End of the first period.
+
+Step 4: Money. The club spends: posters 5 × ₦800 = ₦4,000; letters 200 × ₦20 = ₦4,000; paint and costumes for the short scene ₦2,500; gate signs ₦1,500. Total: 4,000 + 4,000 + 2,500 + 1,500 = ₦12,000. In the end 240 tickets are sold: 240 × 300 = ₦72,000. The campaign cost 12,000 ÷ 240 = ₦50 for each ticket. Its part of the income: 12,000 ÷ 72,000 × 100 = 16.7%. The aim of 200 is passed by 40, that is 40 ÷ 200 × 100 = 20%.
+
+Step 5: Which tool worked? The sellers asked every tenth buyer, "How did you hear of it?" Of 24 answers 10 named the assembly, 8 the captain, 4 the letter and 2 a poster. In per cent: 10 ÷ 24 × 100 = 41.7%; 8 ÷ 24 × 100 = 33.3%; 4 ÷ 24 × 100 = 16.7%; 2 ÷ 24 × 100 = 8.3%. What will the club change next time? Fewer posters, one more scene. But be careful: perhaps the poster only reminded those who had heard the captain. Several tools help one another.
+
+Step 6: Groups plan. Each group writes the six lines for one event: inter-house sports, a health day, the sale of the school garden's vegetables or a book week. The class checks: Has the aim a number and a date? Is the message one sentence? Is every word true?
+
+Board summary:
+Promotion campaign: a planned set of messages with one aim and one main idea, sent through several tools during a fixed time.
+Roles: advertising makes known; public relations builds trust; personal selling answers doubts; sales promotion gives the last push; direct marketing reminds.
+Plan in six lines (Figure 1): aim with number and date, audience, message, tools and days, budget, count.
+Drama club: cost ₦12,000; 240 tickets; 12,000 ÷ 240 = ₦50 for each ticket.
+Result against aim: 40 ÷ 200 × 100 = 20% above.
+Ask buyers how they heard of it; keep what works.
+@E 1. Define a promotion campaign.
+2. State the role of (a) advertising (b) personal selling (c) sales promotion.
+3. Improve this aim: "We want many visitors."
+4. Name the six lines of a campaign plan.
+5. A campaign costs ₦18,000 and brings 90 new customers. What does each cost?
+6. Of 40 buyers 14 heard of a shop on the radio. What per cent is this?
+7. Why should the message be the same in all tools?
+Answers:
+1. A planned set of messages with one aim and one main idea, sent through several tools during a fixed time.
+2. (a) It makes the offer known to many. (b) It answers questions and doubts. (c) It gives a last push to buy now.
+3. E.g. "150 visitors on Saturday, 14 March." It needs a number and a date.
+4. Aim, audience, message, tools and days, budget, count.
+5. 18,000 ÷ 90 = ₦200.
+6. 14 ÷ 40 × 100 = 35%.
+7. People meet it several times, recognise it and remember it.
+@C Return to the first club with its one poster. Three students each give it one line of advice from today's plan.
+@A 1. Finish the six lines of your group's campaign in your notebook.
+2. A school fair spends ₦9,000 on signs, ₦6,000 on songs and drums and ₦5,000 on letters. 400 visitors pay ₦100 each. Find the total cost, the cost of each visitor and the part of the income in per cent.
+3. Listen for one advertisement that you meet in two places, for example on the radio and on a wall. What is the same in both?
+Answers:
+2. 9,000 + 6,000 + 5,000 = ₦20,000; 20,000 ÷ 400 = ₦50; 20,000 ÷ 40,000 × 100 = 50%.
+=new 2 8 80 | Creating Social Media Platforms for Marketing | Social Media Platforms for a Business | Kinds of platforms and how a firm chooses the right one
+@O define a social media platform.
+describe six kinds of platforms and what each does best.
+compare a personal and a business account.
+choose a platform for a firm with a table of points.
+state three dangers of depending on one platform.
+@M Chalkboard, six cards with the kinds of platforms, exercise books. No phone is needed.
+@P Students know promotion tools, target markets and the six lines of a campaign plan.
+@I Draw three market places on the board without names. "In the first people show pictures and walk past quickly. In the second neighbours chat in small groups. In the third people watch someone at work for ten minutes. You sell birthday cakes. Where do you put your table?" "These three places are in the phone. Today we choose our place before we pay for a table."
+@S Step 1: What a platform is. A social media platform is a website or app on which people make profiles, share content and answer each other. For a firm it is shop window, post box and listening post in one. But it belongs to somebody else, who makes the rules.
+
+Step 2: Six kinds. Students say what a tailor could do with each.
+1. Social networks: page of the firm, groups, events. Good for news and local customers.
+2. Picture platforms: photographs of finished work. Good for clothes, food, hair.
+3. Short video platforms: films of seconds or a few minutes.
+4. Long video platforms: lessons and repairs that people look for again.
+5. Messaging apps: private talk, catalogue, orders. Good for regular customers.
+6. Work networks: firms look for firms and staff.
+Draw Figure 1.
+
+Step 3: Personal or business account. A personal account shows the life of a person. A business account carries the name of the firm, opening hours, address of the shop, phone number of the firm, price list or catalogue, and it gives numbers: how many saw a post, when, from which town. Private life stays private, customers find prices easily, and a worker can take over the page. Never open an account in the name of another. Platforms have age rules; a student works on a business account only with a parent or guardian.
+
+End of the first period.
+
+Step 4: Choose with points. Binta makes school bags in Gombe. Her customers are mothers between 28 and 45, who use a phone in the evening. She gives each platform 1 to 5 points for four questions: Are my customers there? Does it suit my product? Can I do the work? What does it cost in data and time (5 = little)?
+Picture platform: 3 + 5 + 4 + 3 = 15.
+Short video: 2 + 4 + 2 + 2 = 10.
+Messaging app: 5 + 4 + 5 + 4 = 18.
+Social network: 4 + 4 + 4 + 3 = 15.
+She begins with the messaging app. Two platforms share second place. The first question decides: the social network has 4 points there, the picture platform 3.
+
+Step 5: The time it takes. Binta needs 25 minutes for a picture with text and 15 minutes a day for answers. With 3 posts in a week: 3 × 25 + 7 × 15 = 75 + 105 = 180 minutes = 3 hours. Four platforms would take 4 × 3 = 12 hours.
+
+Step 6: Do not build only on rented land. Dangers: the rules change; the account is blocked or stolen; false pages use your name. So keep a customer book with names and phone numbers of people who agreed. Groups now choose a platform with points for one firm: a bakery, a mechanic, a seller of day-old chicks.
+
+Board summary:
+Social media platform: website or app on which people make profiles, share content and answer each other.
+Six kinds (Figure 1): social network, picture, short video, long video, messaging app, work network.
+Business account: name of the firm, hours, address of the shop, catalogue, numbers on views. It stays apart from private life.
+Choose by four questions: Are my customers there? Does it suit the product? Can I do it? What does it cost?
+Binta: messaging app 18, social network 15, picture 15, short video 10 points.
+Time: 3 × 25 + 7 × 15 = 180 minutes a week.
+Dangers: new rules, blocked or stolen account, false pages. Keep your own customer book.
+@E 1. Define a social media platform.
+2. Which kind suits best? (a) a lesson on how to repair a tap (b) orders from regular customers (c) pictures of plaited hair with consent.
+3. State three things found on a business account but seldom on a personal one.
+4. A firm gives a platform 4, 3, 5 and 2 points, another 5, 3, 3 and 3. The first number stands for "customers are there". Which does it choose, and why?
+5. A firm makes 4 posts a week of 30 minutes each and answers for 10 minutes each day. How many hours is this?
+6. Give two dangers of selling only on one platform and one protection.
+Answers:
+1. A website or app on which people make profiles, share content and answer each other.
+2. (a) Long video platform. (b) Messaging app. (c) Picture platform.
+3. Any three: opening hours, address of the shop, price list or catalogue, business phone number, numbers on views.
+4. 4 + 3 + 5 + 2 = 14 and 5 + 3 + 3 + 3 = 14. They are equal; the second goes first because more customers are there.
+5. 4 × 30 + 7 × 10 = 190 minutes, about 3.2 hours.
+6. E.g. the rules change, the account is stolen; protection: own customer book, copy of pictures.
+@C Return to the three market places. Students now name the kind of platform behind each: pictures, messaging, video. Two students say where the cake seller should begin, with a reason.
+@A 1. Ask three adults which kind of platform they use most, and at what hour. Write the answers in a table.
+2. Choose platforms with the four questions for a barber near your home. Show the points.
+3. Write five lines: why should a firm keep its own customer book?
+@W No student opens an account or shows a private one in this lesson. Most platforms have an age limit; work on a business account needs the consent of a parent or guardian.
+=new 2 9 80 | Creating Social Media Platforms for Marketing | A Business Account from the Name to the First Followers | Planning profile, safety and honest growth on paper
+@O list the steps of opening a business account in the right order.
+write a short profile text for a firm.
+make a strong password and explain two-step login.
+calculate the growth of followers and the share who react.
+judge honest and dishonest ways to win followers.
+@M Chalkboard, a paper form for each group (Figure 1), exercise books. No phone is needed.
+@P Students know the kinds of platforms and the difference between a personal and a business account.
+@I Read two profile texts aloud. "Welcome to our page. We are the best. God is good. Follow us." And: "Mama Ebi's smoked fish, Yenagoa. Dry, clean, packed the same day. Orders till 4 p.m. by message." Ask three questions about each: What do they sell? Where? How do I order? Count the answers on the board: none against three.
+@S Step 1: Eight steps. Write them in disorder; the class brings them in order.
+1. Choose the platform and read its rules and age limit.
+2. Use an e-mail address and phone number of the firm, not a private one.
+3. Choose a name: the same as on the signboard, short, easy to spell, not used by another firm.
+4. Set the account to business and choose the kind of trade.
+5. Protect it: strong password, two-step login.
+6. Fill in the profile: picture or logo, text, hours, place, way to order.
+7. Post six useful things before you invite anybody.
+8. Invite: tell present customers, write the name on bags and on the signboard.
+
+Step 2: The profile in 150 signs. A profile text answers four questions: what, for whom, where, how to order. Example: "School bags that last three years. Made in Gombe for pupils of 6 to 16. Repairs free in the first year. Order by message, 9 to 5." Each student writes one for a firm of the street and gives it to a neighbour, who ticks the four questions.
+
+Step 3: Lock the door. A weak password: the name of the firm and 123. A strong one is long and mixed; four words that do not belong together and a number are easy to keep in mind, such as ladder-mango-seven-drum-48 (never use this one). Two-step login means that besides the password a code is needed. Nobody who is honest asks for this code. If the page is stolen, report it to the platform and warn the customers.
+
+End of the first period.
+
+Step 4: Followers. A follower is a person who has chosen to see the posts of a page. Mama Ebi has 120 followers in March and 156 in April. Growth: (156 - 120) ÷ 120 × 100 = 30%. A post in April is liked, answered or shared by 39 persons: 39 ÷ 156 × 100 = 25%. A rival bought 5,000 followers; 20 react: 20 ÷ 5,000 × 100 = 0.4%. "Who will sell more fish?" Bought followers are names without mouths.
+
+Step 5: Honest and dishonest growth. Read out; students stand for honest, sit for dishonest. (a) A sign at the stall: "See our fish today: @..." (b) Paying for 1,000 false accounts. (c) Answering each question within a day. (d) Copying another seller's pictures. (e) Asking a happy customer for two sentences about the fish. (f) Writing praise under your own post with a false name. Honest: a, c, e. Dishonest: b, d, f. Customers appear in pictures only when they agree; children only when a parent agrees.
+
+Step 6: The page on paper. Groups fill Figure 1 for one firm: name, sign, profile text, hours, first six posts by title, who answers messages. Hang the pages on the wall. Everybody "follows" two pages by writing his or her name below.
+
+Board summary:
+Eight steps: platform and rules; e-mail and phone of the firm; name; business setting; password and two-step login; profile; six posts; invite.
+Profile text: what, for whom, where, how to order. Short and true.
+Two-step login: password and code. Never give the code to anybody.
+Follower: person who has chosen to see the posts of a page.
+Growth: (156 - 120) ÷ 120 × 100 = 30%. Share who react: 39 ÷ 156 × 100 = 25%.
+Honest growth: good posts, quick answers, name on bags and signboard, true words of customers.
+Dishonest: bought followers, copied pictures, false praise.
+Pictures of people only with their consent; of children only with that of the parents.
+@E 1. Name the eight steps in short words.
+2. Which four questions does a good profile text answer?
+3. Why does an account need two-step login?
+4. A page grows from 250 to 300 followers. Find the growth in per cent.
+5. Of 300 followers 24 react to a post. What per cent is this?
+6. Why is it useless and wrong to buy followers?
+7. Write a profile text for a shoe mender.
+Answers:
+1. Platform, e-mail and phone, name, business setting, password, profile, first posts, invitation.
+2. What, for whom, where, how to order.
+3. A thief who knows the password still cannot get in without the code.
+4. (300 - 250) ÷ 250 × 100 = 20%.
+5. 24 ÷ 300 × 100 = 8%.
+6. They buy nothing, and the number deceives real customers.
+7. Any text that answers the four questions, e.g. "Shoes and bags mended in one day. Motor park road, Offa. Come in or call before 5 p.m."
+@C Read the first profile text of the introduction once more. The class repairs it together until it answers the four questions.
+@A 1. Write a profile text for a business of your family or street, with the four questions. Do not open an account.
+2. A page had 80 followers in May, 100 in June and 130 in July. Find the growth for each month.
+3. List five things that should never stand in a business profile, with a reason for two of them.
+4. Write the message with which a firm warns its customers that its page was stolen (at most 40 words).
+Answers:
+2. June (100 - 80) ÷ 80 × 100 = 25%; July (130 - 100) ÷ 100 × 100 = 30%.
+3. E.g. home address, password, bank card number, private pictures, names of children. They help thieves or harm the family.
+@W The account is planned on paper only; nobody opens or shows a real one. Business accounts need a parent or guardian. Pictures of people only with consent; no home address, school timetable or bank data.
+=keep s1-marketing-1-10 2 10 | Overview of Marketing

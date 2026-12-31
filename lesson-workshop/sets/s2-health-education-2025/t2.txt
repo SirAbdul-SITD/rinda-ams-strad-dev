@@ -1,0 +1,596 @@
+@@ 2 2 | new | Consumer Health Protection
+topic: Consumer Health Protection
+subtopic: Laws and agencies that guard medicine, food and treatment
+[objectives]
+1. explain what consumer health protection is.
+2. name five laws and what each forbids or demands.
+3. choose the right agency for a complaint.
+4. check a medicine packet and write a complaint.
+[materials] Empty medicine and food packets, paper for letters, cards with four cases.
+[previous_knowledge] Students can compare health products and know the rights of a patient.
+[introduction] Lay two empty tablet packets side by side, as like as twins. "One was filled in a clean factory. The other might have been filled in a back room with chalk. You cannot taste the difference and you cannot see it. Who stands between you and the back room?" Collect: the police? the chemist? nobody? Then: "A row of guards stands there. Today we meet them."
+[presentation]
+Step 1: Meaning. Consumer health protection is everything that law, agencies, sellers and buyers do so that goods and services for health are safe, true and fair. The buyer alone cannot test a tablet, a scan or an injection; that is why the state must do it.
+
+Step 2: Laws. Write the short version of each.
+Food and Drugs Act: no food, medicine or cosmetic that is unfit, dirty or falsely described. Certain serious diseases may not be named in advertisements as something a product cures.
+NAFDAC Act: sets up the agency that registers and inspects food, medicine, cosmetics, chemicals and packaged water.
+Law against counterfeit and fake drugs: punishes those who make, bring in or sell them, and forbids selling medicine in buses and on open markets.
+National Health Act of 2014: care in an emergency may not be refused; facts about a patient are kept private; a patient must be told and must agree.
+Federal Competition and Consumer Protection Act of 2018: right to true information, fair treatment and refund.
+A law on paper protects nobody. It needs people who inspect, and citizens who report.
+
+Step 3: Agencies. Draw Figure 1: the way of a medicine with its guards. NAFDAC: product. Pharmacy Council: pharmacists, pharmacies and licensed shops. Medical and Dental Council, and Nursing Council: doctors, dentists, nurses. SON: standards for goods such as cables, cylinders and helmets. FCCPC: unfair trade and bad service. Environmental health officers: markets, eating places, abattoirs.
+End of the first period.
+
+Step 4: Which door? Read four cases; groups decide.
+1. The tablets have another colour than last month and no registration number. (NAFDAC; also show them to the pharmacist; take none.)
+2. A clinic demands a deposit while a child bleeds. (Emergency care first; then complaint to the ministry of health of the state.)
+3. A nurse tells a neighbour about a test. (Head of the hospital, then the Nursing Council.)
+4. A seller will not take back a broken blood pressure machine. (FCCPC.)
+
+Step 5: Check and complain. On the packet: name, maker with address, registration number, batch, expiry date, seal whole, leaflet. Some packets carry a panel that can be scratched; a code is sent by phone and the answer says whether the code is genuine.
+Sum: an inspector opens 40 boxes and finds 2 with a false number: 2 ÷ 40 × 100 = 5%. "Would you fly with an airline that loses 5%?"
+A complaint says in six lines: who I am, what I bought, where and when, what is wrong, what proof I keep, what I ask for. Keep the packet and the receipt. Pairs write one for case 1.
+Common mistake: throwing the bad medicine away and telling only friends. The next buyer is not warned.
+
+Board summary:
+Consumer health protection: goods and services for health are safe, true and fair
+Laws: Food and Drugs Act; NAFDAC Act; law against fake drugs; National Health Act 2014; consumer protection Act 2018
+Product: NAFDAC. Pharmacy: Pharmacy Council. Doctors and nurses: their councils. Standards: SON. Bad service: FCCPC. Markets: health officers (Figure 1)
+Packet: name, maker, number, batch, expiry, seal
+2 ÷ 40 × 100 = 5% false
+Complaint: who, what, where and when, what is wrong, proof, wish
+Keep packet and receipt; take no doubtful medicine
+[evaluation]
+1. Why can the buyer alone not protect himself against fake medicine?
+2. Which Act says that care in an emergency may not be refused?
+3. Which agency registers medicines and packaged water?
+4. Where do you complain about unfair treatment by a shop?
+5. An inspector finds 6 expired packets among 150. What percentage is this?
+6. Name four things to check on a medicine packet.
+Answers:
+1. He cannot see or taste what is in the tablet; it needs a laboratory.
+2. The National Health Act of 2014.
+3. NAFDAC.
+4. At the FCCPC.
+5. 6 ÷ 150 × 100 = 4%.
+6. For example registration number, expiry date, maker with address, whole seal.
+[conclusion] The two twin packets go round once more. Every student names one check that he or she would do now. The class counts: how many different checks were found?
+[assignment]
+1. Check three packets at home (food, medicine, cosmetic) and make a table: maker, number, expiry date, result.
+2. Write a complaint in six lines about bread with mould that was sold as fresh.
+3. Ask an adult whether the family buys medicine from hawkers. Explain politely why a licensed shop is safer.
+Answers:
+3. In a licensed shop medicine is stored properly, its source is known, and somebody trained can answer questions.
+
+@@ 2 3 | new | Nostrums
+topic: Nostrums
+subtopic: Putting a secret remedy to the test: claims, proof and danger
+care: Read this first: Some families trust such remedies, and somebody may be using one now. Judge claims, not families. Never tell a student to stop a prescribed medicine or to try a remedy; send questions about real illness to a clinic with a parent.
+[objectives]
+1. define nostrum and quack.
+2. find weak claims in an advertisement.
+3. compare a treated and an untreated group by sum.
+4. give safe advice to a person who has bought one.
+[materials] An invented advertisement on a sheet, beans in two colours, a small unlabelled bottle of water.
+[previous_knowledge] Students know the agencies that register medicines and the rules for a packet.
+[introduction] Read out in the voice of a bus seller: "Brothers and sisters! One spoon in the morning, and ulcer, eyes, examination and back pain are finished! My father gave it to me. Only today, only in this bus!" Bow and wait. "Who would buy? Be honest. What exactly was so good, the bottle or the speech?"
+[presentation]
+Step 1: Words. A nostrum is a remedy that is sold with great promises, whose contents are secret or not tested. The word is Latin and means "ours". A quack is a person who pretends to be able to heal without the training. Quackery is his trade.
+A tested herbal medicine with known contents, fixed dose and registration is not a nostrum. The question is not "old or new", "leaf or tablet", but "known and tested, or not".
+
+Step 2: Seven warning lights. Students find them in the advertisement of the bus: helps against everything; secret; works at once; no harm at all; only witnesses, no figures; only today; no address. Give each light one mark. From three marks on: hands off.
+A Nigerian rule: an advertisement for a medicine needs approval by NAFDAC, and it may not promise to cure serious diseases such as cancer or diabetes.
+
+Step 3: Does it work? People say, "45 of 60 got well!" Ask: "Out of how many without it?" An honest test takes two groups that are alike.
+Group with drops: 60 people with a cold, 45 well after a week: 45 ÷ 60 × 100 = 75%.
+Group with coloured water: 60 people, 44 well: 44 ÷ 60 × 100 = 73%.
+Draw Figure 1. One person of 60 is no proof; next time it may be the other way round. Most of the healing was done by the body.
+Three reasons why it seemed to help: the cold was going to end anyway; hope and kind words ease pain; the seller tells only of the 45.
+End of the first period.
+
+Step 4: What can go wrong? Lost time, while a treatable illness grows. Harm: heavy metals, too much alcohol, a real medicine mixed in without a word, wrong dose for a child, clash with other medicine. Harm to kidneys and liver is seen late. Lost money: 2,500 naira a week for 12 weeks are 2,500 × 12 = 30,000 naira.
+Order by danger and explain: drops for a cough; "blood cleaner" for a child with malaria; powder instead of insulin; cream for lighter skin with mercury or strong steroid.
+
+Step 5: Good advice. Role play in pairs: Aunty Bisi, who has diabetes, has bought a bottle. No laughing at her. 1 Ask: "What do you hope for?" 2 Listen. 3 Say one fact: "Without insulin your sugar rises." 4 Offer: "Let us show the bottle to the nurse. I shall come with you." 5 Keep the bottle, so that it can be reported.
+Never say "stop your medicine" and never give a dose yourself.
+
+Board summary:
+Nostrum: remedy with great promises, contents secret or not tested
+Quack: pretends to heal without training
+Warning lights: against everything, secret, at once, no harm, only witnesses, only today, no address
+Fair test: two groups that are alike; 75% with, 73% without (Figure 1)
+Seems to help: natural end, hope, only winners speak
+Dangers: lost time, poison, hidden medicine, clash, money
+Herbal medicine that is tested and registered is not a nostrum
+Advice: ask, listen, one fact, go along to the clinic, report
+[evaluation]
+1. What is a nostrum?
+2. When is a herbal medicine NOT a nostrum?
+3. Name four warning lights in an advertisement.
+4. 30 of 40 people got well with a remedy, 31 of 40 without. What do you conclude?
+5. Why is "lost time" the greatest danger with cancer?
+6. What do you say first to somebody who has bought such a bottle?
+Answers:
+1. A remedy with great promises whose contents are secret or not tested.
+2. When its contents are known, the dose is fixed, and it is tested and registered.
+3. For example helps against everything, secret, no harm at all, only today.
+4. It does not help: 75% and 78% are nearly equal, without it even a little better.
+5. Early treatment can cure; after months of waiting it may be too late.
+6. A friendly question, such as "What do you hope for?", then listen.
+[conclusion] The bus seller comes back and gives his speech again, slower. For each warning light the class raises a hand. By the end nobody's hand is down, and the seller leaves with his bottle.
+[assignment]
+1. Listen to a health advertisement on the radio or in the market. Write down its claims and give marks for the seven lights. Buy nothing.
+2. A family spent 1,800 naira a week for 16 weeks on a powder. Calculate the sum and write what else it could have paid for.
+3. Explain in five sentences to a child why "natural" does not mean "harmless".
+Answers:
+2. 1,800 × 16 = 28,800 naira, for example tests and treatment at a health centre.
+3. A good example: some mushrooms and leaves are natural and poisonous; amount and kind decide.
+
+@@ 2 4 | new | Health Insurance
+topic: Health Insurance
+subtopic: How a family joins, uses its card and compares the cost
+[objectives]
+1. explain health insurance and its main words.
+2. describe the way from joining to treatment.
+3. compare a year with and without insurance.
+4. judge what is fair for poor and for healthy members.
+[materials] Bottle tops as money, a paper card as model of a member's card, calculator if available.
+[previous_knowledge] Students know levels of health care and the rights of a patient.
+[introduction] Tell about two neighbours. "Both have a son with a burst appendix in the same week. One father sells his motorcycle, his tool for work, to pay the hospital. The other one shows a card. Six months later one family has work and the other has debts." Ask: "What did the second father do, and when did he do it?" (Before the illness.)
+[presentation]
+Step 1: The idea. Health insurance: many people pay a small fixed sum in good time into one fund; the fund pays the agreed care for the few who fall ill. Nobody knows who that will be.
+Words: contribution or premium, what is paid each month or year. Enrolled member, whoever is in. Benefit package, the list of care that is paid. Co-payment, a small part that the member pays. Provider, the clinic where the member is registered. Referral, the letter that sends a patient on to a hospital.
+Game with bottle tops: ten students pay one each; one draws "ill" and gets the care worth eight. Two remain for the office. Without the pot he would have to find eight alone.
+
+Step 2: In Nigeria. The National Health Insurance Authority was set up by an Act of 2022, which wants every resident to be insured. There are schemes for workers, schemes of the states, community schemes and private companies. A fund for vulnerable people is planned to pay for the poor, small children, pregnant women, the aged and people with disabilities. Still only a small part of the people is insured. Prices and lists differ: ask the office of your state.
+
+Step 3: The way. Draw Figure 1: join and pay; choose a clinic near home; get the card; when ill go FIRST to this clinic; it treats or refers to a hospital; the fund pays the bill. In an emergency go to the nearest hospital and inform the scheme soon.
+Common mistakes: going straight to the big hospital without a referral; lending the card; joining only when ill, although many schemes have a waiting time.
+End of the first period.
+
+Step 4: The sum. Example with invented prices: a family of five, 12,000 naira for each person a year: 5 × 12,000 = 60,000 naira.
+Year A: three malaria treatments of 9,000 and one operation of 280,000 naira.
+Without insurance: 3 × 9,000 + 280,000 = 307,000 naira, and at once.
+With insurance: 60,000 + co-payment of 10% on 27,000 of medicines = 60,000 + 2,700 = 62,700 naira.
+Year B: all are healthy. Without: 0. With: 60,000 naira. Draw Figure 2.
+"Was the money of year B lost?" Discuss. It paid for others and bought safety, like a spare tyre that was not needed.
+
+Step 5: Is it fair? Two views, two minutes each. "I am young and healthy. Why should I pay for the old?" "I earn little. Must I pay the same as a rich man?" Collect: all are children and old once; a contribution can depend on income; the state pays for the poorest. If only the sick join, the fund is empty soon.
+
+Board summary:
+Health insurance: many pay a little in good time; the fund pays for those who fall ill
+Contribution, member, benefit package, co-payment, provider, referral
+NHIA: authority of 2022; schemes for workers, states, communities, private
+Way (Figure 1): join, choose clinic, card, clinic first, referral, fund pays
+Family of five: 5 × 12,000 = 60,000 naira a year
+Year with an operation (Figure 2): 307,000 without, 62,700 with
+Healthy year: 0 without, 60,000 with
+Join before illness; never lend the card; emergency: nearest hospital
+[evaluation]
+1. What is a premium?
+2. Why must people join before they are ill?
+3. Where does an insured person go first with a cough of three weeks?
+4. A family of four pays 15,000 naira for each person. What is the contribution for a year?
+5. The hospital bill is 90,000 naira, the co-payment 10%. How much does the member pay?
+6. Why is it wrong to lend the card to a cousin?
+Answers:
+1. The fixed sum that a member pays each month or year.
+2. If only sick people joined, the fund could not pay; many schemes also have a waiting time.
+3. To the clinic where he or she is registered.
+4. 60,000 naira.
+5. 9,000 naira.
+6. It is fraud against all members, and wrong facts in the record can harm the patient.
+[conclusion] Play the bottle top game again, now with the rule "you may join after the draw". Nobody pays before, and the pot is empty. The class says the lesson in one sentence.
+[assignment]
+1. Ask at home or at a health centre which scheme there is in your state, what it costs and what it pays. Write down source and date.
+2. Compare for a single person: contribution 14,000 naira; without insurance two treatments of 6,500 and one of 40,000 naira.
+3. Write a dialogue in which a daughter explains to her father, a carpenter, why joining is worthwhile.
+Answers:
+2. Without 53,000 naira, with 14,000 naira and perhaps a small co-payment.
+
+@@ 2 5 | new | Solid Waste Management
+topic: Solid Waste Management
+subtopic: From the bin to the landfill: how a town handles 20 tonnes a day
+[objectives]
+1. define solid waste and name its kinds.
+2. describe six stages of waste management.
+3. calculate the waste of a town and the lorries it needs.
+4. plan a waste point for the school.
+[materials] Gloves, two buckets, a spring balance, clean waste (paper, plastic, tins), soap and water.
+[previous_knowledge] Students know how refuse breeds flies and rats and the words reduce, reuse, recycle.
+[introduction] Weigh the waste of one school day in front of the class, in a bag. Hang it on the balance and let a student read. "Divide by the number of people who made it. Now multiply by the people of our town, and by 365 days. Where does this mountain lie?" Some know the place by its smell.
+[presentation]
+Step 1: Kinds. Solid waste is everything solid that people throw away. From homes: food remains, paper, plastic, ash. From markets: leaves, peel, boxes. From workshops and building: wood, blocks, metal. Dangerous waste: batteries, needles, medicines, chemicals, old electronics; it never goes into the normal bin.
+Waste that rots and waste that does not: sort five things with gloves on. Only the teacher touches glass and tins.
+
+Step 2: Six stages. Draw Figure 1.
+1. Generation: less is best. Own bag, refill, buy without wrapping.
+2. Storage: a bin with a lid, off the ground, near but not beside the kitchen.
+3. Collection: at least twice a week in a hot country, because fly eggs need only about a week to become flies.
+4. Transport: covered lorry, so that nothing is lost on the road.
+5. Treatment: sorting, recycling, composting, special burning at high heat.
+6. Disposal: sanitary landfill: a lined pit, waste pressed and covered with soil every day.
+Ask: "At which stage does it fail in our area?"
+
+Step 3: Count. A town of 40,000 people; each makes about 0.5 kg a day: 40,000 × 0.5 = 20,000 kg = 20 tonnes.
+A lorry takes 5 tonnes: 20 ÷ 5 = 4 journeys every day, also on holidays.
+End of the first period.
+
+Step 4: Less for the landfill. Half of the waste is food and leaves, 15% plastic, 10% paper, 5% metal and glass, 20% ash, sand and other things.
+Food and leaves: 20 × 50 ÷ 100 = 10 tonnes: compost for gardens.
+Plastic, paper, metal and glass: 15 + 10 + 5 = 30%, that is 6 tonnes for recycling.
+Rest: 20 - 10 - 6 = 4 tonnes: ONE lorry instead of four. Draw Figure 2.
+In truth not all can be sorted; if only half succeeds, 12 tonnes remain. Work it out: 4 + 8 = 12, three journeys.
+
+Step 5: Danger and work. Open dumps: rats (Lassa fever), flies, mosquitoes in tins, poisoned wells, smoke, blocked gutters and floods. Burning plastic in the yard gives poisonous smoke. Waste pickers do useful work, but without gloves, shoes and vaccination they pay with their health. They deserve respect and protection.
+Plan for the school: three bins (rots, can be recycled, rest), labels with pictures, a compost corner behind the garden, a rota, a man with a cart twice a week. Who does what until Friday? Write names. Everybody who has handled waste washes hands with soap.
+
+Board summary:
+Solid waste: solid things that people throw away; some is dangerous
+Six stages (Figure 1): generation, storage, collection, transport, treatment, disposal
+Collect at least twice a week: fly eggs become flies in about a week
+40,000 people × 0.5 kg = 20 tonnes a day = 4 lorries of 5 tonnes
+Compost 10 t, recycling 6 t, rest 4 t (Figure 2)
+Landfill: lined pit, pressed, covered every day; not an open dump
+Do not burn plastic. Batteries, needles, medicines: apart
+Wash hands after handling waste
+[evaluation]
+1. What is solid waste?
+2. Put in order: transport, storage, disposal, generation, treatment, collection.
+3. What is the difference between an open dump and a sanitary landfill?
+4. A village of 6,000 people makes 0.4 kg for each person a day. How many kilograms is this?
+5. Half of it is food and leaves. How much can become compost?
+6. Why should waste be collected at least twice a week?
+Answers:
+1. All solid things that people throw away.
+2. Generation, storage, collection, transport, treatment, disposal.
+3. In a landfill the pit is lined and the waste pressed and covered every day; a dump lies open.
+4. 2,400 kg.
+5. 1,200 kg.
+6. Before a week is over, fly eggs become flies; food waste smells and draws rats.
+[conclusion] Hang the bag on the balance again after sorting: only the part for the landfill is left in it. Read the new weight and calculate how many percent were saved. Wash hands.
+[assignment]
+1. Weigh or estimate the waste of your home for three days. Calculate the amount for one person and day.
+2. Draw a plan of your compound or street with a good place for a bin and for compost. Give reasons.
+3. A lorry costs 45,000 naira for a journey. How much does the town save in 30 days if it needs one journey a day instead of four?
+Answers:
+3. 3 × 45,000 × 30 = 4,050,000 naira.
+
+@@ 2 7 | new | Housing
+topic: Housing
+subtopic: Enough room, safe water, firm walls: judging a house and improving it cheaply
+[objectives]
+1. explain why housing is a matter of health.
+2. use five questions to judge housing.
+3. calculate persons for each room and floor space.
+4. plan cheap improvements in the right order.
+[materials] Chalk, tape, sheets for a check list, a torch.
+[previous_knowledge] Students know airing of rooms, diseases of the air and solid waste management.
+[introduction] Draw a rectangle of 3 m by 3.6 m on the floor with chalk. "This is a room. Let one person sleep in it." One student stands in it. Add others until eight stand shoulder to shoulder. "If the one in the corner has tuberculosis, how many breathe his air tonight? If the lamp falls, how many reach the door?" The rectangle says more than a long talk.
+[presentation]
+Step 1: Housing is more than a roof. It is the building, the space in it, water, toilet, light, the surroundings and the safety of being allowed to stay. Good housing protects against rain, heat, insects, thieves, fire and disease, and gives room for sleep, homework and peace.
+Bad housing and disease, let students join pairs: crowd, tuberculosis and meningitis; smoke, cough and eye trouble; standing water, malaria; open food and holes, rats and Lassa fever; no toilet, cholera; loose wires, fire; noise and quarrel, poor sleep and stress.
+
+Step 2: Five questions. The United Nations call a home a slum if one or more of these is missing. Draw Figure 1.
+1. Safe water near enough?
+2. An improved toilet that is not shared by many?
+3. Enough room: not more than three persons in one room?
+4. Lasting building: firm walls and roof, a safe place that is not flooded?
+5. The right to stay: nobody can throw the family out from one day to the next?
+Shame does not belong here. People do not live like this because they are careless, but because rents and land are dear.
+
+Step 3: Calculate. A family of eight has two rooms: 8 ÷ 2 = 4 persons for each room: too crowded.
+One room is 3.6 × 3.0 = 10.8 m². Four sleepers: 10.8 ÷ 4 = 2.7 m² each. With one more room: 8 ÷ 3 = 2.7 persons for each room.
+End of the first period.
+
+Step 4: Where to begin? Money is short. Sort by cost and use.
+No money: open windows every morning; beds not all in one closed room, feet of one beside the head of the next; clear standing water; cook outside or at the open door; keep the way to the door free at night.
+Little money: net on windows, lids for water pots, fill rat holes, lime wash, soap place beside the toilet, a second small window.
+More money: toilet with slab, ceiling, cement floor, new wiring by an electrician.
+Task for groups: "You have 40,000 naira. Nets for windows 12,000, lids and buckets 6,000, slab for the latrine 28,000, paint for the front 15,000." What do you choose? (For example slab and nets: 40,000. The paint can wait.)
+
+Step 5: Not only the family. Government: land plans, building rules, water, drains, protection of tenants. Landlord: roof, toilet, safe wires. Tenant: clean, no overloading of sockets, reports damage. Community: drains, watch, help for the old widow with the broken roof.
+Common mistake: a new house in a flood way because the land was cheap. Ask the neighbours how high the water stood last year.
+
+Board summary:
+Housing: building, space, water, toilet, surroundings, safety to stay
+Bad housing: TB, meningitis, malaria, cholera, Lassa fever, fire, stress
+Five questions (Figure 1): water, toilet, room (not more than 3 persons), lasting building, right to stay
+8 persons ÷ 2 rooms = 4: too crowded
+10.8 m² ÷ 4 = 2.7 m² for each sleeper
+First what costs nothing: air, no standing water, free door
+Then nets, lids, soap place; then slab, floor, wiring
+Duties of government, landlord, tenant, community
+[evaluation]
+1. Name five things that belong to housing besides walls and roof.
+2. Which two diseases spread easily in crowded rooms?
+3. Ten people live in four rooms. How many persons are there for each room? Is it too crowded?
+4. A room is 4 m by 3 m for three sleepers. How much floor has each?
+5. Name two improvements that cost nothing.
+6. What is the duty of a landlord?
+Answers:
+1. For example water, toilet, space, light, safe surroundings, the right to stay.
+2. For example tuberculosis and meningitis.
+3. 2.5; no, it is not more than three.
+4. 12 ÷ 3 = 4 m².
+5. For example open windows every morning and clear standing water.
+6. To keep roof, toilet and wires safe and in order.
+[conclusion] Go back to the chalk room. The class says for how many persons it is right (at most three), where the window, the bed and the free way to the door should be, and draws them in.
+[assignment]
+1. Judge an invented or your own house with the five questions. If it is your own, you need not show the answers.
+2. Calculate persons for each room and floor space for a family of seven in three rooms, sleeping room 3.2 × 2.5 m for two persons.
+3. Write a polite letter of a tenant to the landlord about a leaking roof and a loose wire.
+Answers:
+2. 7 ÷ 3 = 2.3 persons; 8 ÷ 2 = 4 m² each.
+
+@@ 2 8 | new | Accident
+topic: Accident
+subtopic: Before, during and after: road crashes, burns and the accident book
+care: Read this first: Some students may have lost somebody in an accident. Let nobody tell details; no pictures of injured people. Students never test fire, traffic or current. Whoever is troubled may leave with a friend and talk to the counsellor.
+[objectives]
+1. define accident and name five kinds.
+2. sort measures into before, during and after.
+3. explain how speed lengthens the way to stop.
+4. use an accident book to find the dangerous place.
+[materials] Tape or string of 20 m, chalk, a plate, a small ball, sheets for the accident book.
+[previous_knowledge] Students know that person, thing and surroundings cause accidents together.
+[introduction] Drop a ball behind a student's back with the words "Catch!" when it already falls. He is too late. Again, with a warning. Better. "Between seeing and doing lies about one second. On foot that is one step. On a motorcycle at 60 kilometres an hour, how far do you ride in this second?" Let them guess; the answer comes in Step 3.
+[presentation]
+Step 1: Meaning and kinds. An accident is an unplanned event that causes or may cause harm. Kinds by place: home (falls, burns, poison), road, school and sports, work, water. Small children suffer most at home, young men most on the road. Ask why.
+We do not say "nobody could help it". Most accidents can be made rarer or milder.
+
+Step 2: Three moments. Draw Figure 1 as a table. For a motorcycle crash:
+Before, so that it does not happen: brakes, light, sober rider, rest, slow near schools.
+During, so that it harms less: helmet closed under the chin, for rider AND passenger, long trousers, shoes, seat belt in the car.
+After, so that nobody dies who could live: warn the traffic, call 112 or the road safety number 122, first aid, quick hospital.
+The last column shows a hot pot and a small child. Groups make the same column for a kerosene lamp and for a deep well.
+
+Step 3: Speed. At 60 km/h a vehicle goes 60 ÷ 3.6 = 16.7 m in one second. This is the way of the driver's "one second", before he has touched the brake. Then comes the braking.
+Way to stop on a dry road, about: 30 km/h 13 m; 60 km/h 37 m; 90 km/h 70 m. Draw Figure 2 and mark 13 and 37 m in the yard.
+Double speed: nearly three times the way. On wet road, with bald tyres or after alcohol it is still longer. A phone in the hand adds one or two more seconds: at 60 km/h 17 to 33 m of blind driving.
+End of the first period.
+
+Step 4: The accident book. Every accident at school is written down: date, time, place, what happened, what was hurt, what was done. No blame, no gossip.
+Example of one term, 25 entries: stairs 10, sports field 7, laboratory 3, gate and road 3, kitchen 2. Stairs: 10 ÷ 25 × 100 = 40%. What do we do first? Go and look: a broken step, no rail, running after the bell. Mend, mark, one-way rule. Then compare the next term.
+
+Step 5: Burns, the quick rule. Cool at once with clean, running, cool water for about 20 minutes; take off rings; cover loosely with clean cloth or film. No oil, no toothpaste, no egg, no ice. Large burns, burns of face, hands or of a baby: hospital. Clothes on fire: stop, drop, roll. Petrol and kerosene never in drink bottles, never near a flame.
+Say the three moments for burns: pot handle turned in; thick apron; cool water.
+
+Board summary:
+Accident: unplanned event that causes or may cause harm; most can be prevented
+Kinds: home, road, school and sports, work, water
+Before: prevent. During: protect (helmet, belt). After: help quickly (Figure 1)
+60 km/h ÷ 3.6 = 16.7 m in one second
+Way to stop (Figure 2): 30 km/h 13 m, 60 km/h 37 m, 90 km/h 70 m
+Accident book: date, time, place, what, injury, help; 10 of 25 = 40% on the stairs
+Burns: cool water about 20 minutes, cover, no oil
+Call 112; road crash 122
+[evaluation]
+1. What is an accident?
+2. Put into before, during, after: helmet, first aid, good brakes.
+3. How far does a car go in one second at 90 km/h?
+4. Why is the way to stop at double speed much more than double?
+5. In a school 6 of 30 accidents happened in the laboratory. What percentage is this?
+6. What do you do first with a burned hand?
+Answers:
+1. An unplanned event that causes or may cause harm.
+2. During; after; before.
+3. 90 ÷ 3.6 = 25 m.
+4. The way of the first second doubles, but the braking way becomes four times as long.
+5. 20%.
+6. Hold it under clean, cool running water for about 20 minutes.
+[conclusion] Stand at the chalk mark of 37 m and look back to the start. A child runs onto the road there. "Would you stop in time at 60? At 30?" The class makes one rule for the road in front of the school.
+[assignment]
+1. Walk through your home and write five dangers with one measure "before" for each.
+2. Calculate the way in one second at 50 km/h and at 100 km/h.
+3. Design a page for an accident book with six columns and fill in one invented example.
+Answers:
+2. 13.9 m and 27.8 m.
+
+@@ 2 9 | new | Sprains and Dislocation
+topic: Sprains and Dislocation
+subtopic: What happens in the joint, first aid and the way back
+care: Read this first: Practise only on healthy joints, gently, and stop at pain. Nobody pulls or turns a joint. A joint that is out of shape, numb or cold, or cannot bear four steps, belongs in a hospital with an adult on the same day.
+[objectives]
+1. explain sprain, strain and dislocation with a drawing.
+2. tell the signs apart.
+3. give first aid for a sprain in the first three days.
+4. support a dislocated shoulder without moving it.
+[materials] Elastic bandages, triangular cloths, clean cloth and cool water, two sticks and rubber bands as a model of a joint.
+[previous_knowledge] Students know bones, muscles and joints and how to call for help.
+[introduction] Join two sticks end to end with rubber bands. Bend the model gently; it comes back. Twist harder: one band tears a little. Pull: the ends slip past each other. "Three pictures, three injuries. Which one can heal with rest at home, and for which one do we need a doctor today?"
+[presentation]
+Step 1: The joint. Bones meet; ligaments, strong bands, hold bone to bone; tendons tie muscle to bone. Draw Figure 1.
+Sprain: a ligament is stretched or torn. Ankle, knee, wrist, thumb.
+Strain: a muscle or its tendon is stretched or torn. Back of the thigh, lower back.
+Dislocation: a bone has left its place in the joint. Shoulder, finger, elbow, kneecap.
+A bone can be broken at the same time; only an X-ray shows it.
+
+Step 2: Signs. Fill a table.
+Sprain: pain at once, swelling, bruise later, joint can be moved a little with pain.
+Dislocation: great pain, shape is wrong compared with the other side, joint cannot be moved, sometimes tingling or numb.
+Always compare both sides, without shoes and socks if they come off easily.
+
+Step 3: First aid for a sprain. Five words for the first three days: protect, raise, press, cool, wait.
+Protect: stop the game, no weight on it. Raise above the heart. Press: elastic bandage, firm, toes stay warm and pink. Cool with wet cloth for 10 to 15 minutes, several times; ice only wrapped in cloth. Wait with heat, massage and alcohol.
+After two or three days begin gentle movement. Long lying makes the joint stiff.
+Practise in threes over the sock: figure of eight. Check: press a toenail, it turns white and is pink again after two seconds.
+End of the first period.
+
+Step 4: First aid for a dislocation.
+1. Sit or lie comfortably. Do NOT push or pull it back: nerves, vessels and bone can be harmed.
+2. Support it in the position in which it is found: sling for shoulder or elbow, soft cloths round a knee.
+3. Rings and watch off, if it goes easily.
+4. Cool beside it, cloth between.
+5. Nothing to eat or drink, because the doctor may need to give an anaesthetic.
+6. Hospital at once. Cold, white or numb fingers: hurry, call 112.
+Role play: Ngozi has fallen on her arm; two helpers, one watches and corrects.
+Common mistake: the strong uncle or the bonesetter who pulls first. Without a picture nobody knows whether a bone is broken.
+
+Step 5: Hospital or home? Hospital: cannot take four steps; pain on the bone itself; wrong shape; numb; swelling not better after two or three days; a child after a heavy fall.
+Way back: walk without pain, stand on one leg for 30 seconds, run, jump, turn, then play. Who comes back too early sprains the same joint again. Prevention: warm up, level field, laced shoes, balance practice, landing with bent knees.
+
+Board summary:
+Ligament: bone to bone. Tendon: muscle to bone
+Sprain: ligament. Strain: muscle or tendon. Dislocation: bone out of the joint (Figure 1)
+Sprain, first three days: protect, raise, press, cool, wait
+Cool 10 to 15 minutes, cloth between; no heat, no massage
+Then gentle movement
+Dislocation: do not pull; support as found; sling; no food or drink; hospital at once
+Hospital: no four steps, pain on the bone, wrong shape, numb, not better in 2 to 3 days
+Back to play in steps
+[evaluation]
+1. What is torn in a sprain, and what in a strain?
+2. Name two signs of a dislocation.
+3. Why must nobody pull a dislocated finger straight?
+4. How do you check that a bandage is not too tight?
+5. Why does a person with a dislocated shoulder get nothing to eat?
+6. A player cannot take four steps after a fall. What do you do?
+Answers:
+1. In a sprain a ligament, in a strain a muscle or tendon.
+2. For example wrong shape and a joint that cannot be moved.
+3. A bone may be broken; nerves and vessels can be harmed.
+4. The toes stay warm and pink; colour returns within two seconds after pressing.
+5. The doctor may need to give an anaesthetic.
+6. No weight on the foot, support it, bring him to a hospital.
+[conclusion] Hold up the model with the sticks again and show the three injuries in mixed order. The class calls the name and either "care and watch" or "hospital now".
+[assignment]
+1. Draw a table with sprain, strain and dislocation: what is hurt, signs, first aid.
+2. Practise the sling with somebody at home and let them say whether the hand lies a little higher than the elbow.
+3. Write a plan of six steps for an ankle that shall play football again after a sprain.
+Answers:
+3. For example: walk without pain, stand on one leg, slow run, jump on both legs, turn and stop, training with the team; next step only without pain.
+
+@@ 2 10 | new | Agencies Providing First Aid Services
+topic: Agencies Providing First Aid Services
+subtopic: Who comes, what they can do and how to call them
+care: Read this first: Never call an emergency number for practice; a false call can cost a life. Students help only as far as they are safe and trained. After an exercise ask whether anybody was reminded of something hard.
+[objectives]
+1. name seven agencies and their work.
+2. describe the chain of help.
+3. make an emergency call with five facts.
+4. plan a first aid group for the school.
+[materials] Two cups with string or two switched-off phones, role cards, the school first aid box, a sheet for numbers.
+[previous_knowledge] Students can give first aid for sprains, dislocations and burns.
+[introduction] Two students sit back to back with a "phone". One has seen a crash and shouts: "Come quickly, there is blood, hurry, hurry!" and hangs up. The other one stands there with an ambulance and does not know where to go. "He called the right person. What was missing?" Write the missing facts on the board; there will be five.
+[presentation]
+Step 1: Why agencies? The person next to the injured one is always first, that may be you. Yet some things need training, a vehicle and numbers: many injured people, fire, water, a long way. An agency that gives first aid is an organisation whose trained people and equipment stand ready for this.
+
+Step 2: Who does what? Draw Figure 1.
+Nigerian Red Cross Society: volunteers in all states; first aid at events, in crashes and conflicts; courses for schools and villages; tracing of lost relatives.
+St John Ambulance: volunteers with training; duty at sports and public events.
+Federal Road Safety Corps (FRSC): rescue after road crashes, toll-free 122.
+Fire service: fire, trapped people, wells, collapsed buildings.
+NEMA and the agencies of the states (SEMA): disasters such as floods; they bring the others together.
+Hospitals and ambulance services: treatment on the way and in the emergency unit.
+Nigeria Security and Civil Defence Corps and police: secure the place, keep the road free.
+Also: school nurse, factory first aider, life guards at a pool.
+All work together under one number: 112. If 112 does not answer where you are, use the local numbers. That is why a list must hang on the wall.
+
+Step 3: The chain of help. Draw Figure 2. Make the place safe; call; first aid; ambulance; hospital. If one link is weak, the chain breaks. In many places the ambulance takes long, so the first links count double.
+End of the first period.
+
+Step 4: The call. Five facts: WHERE (state, road, landmark, side); WHAT has happened; HOW MANY are hurt; WHICH state they are in (awake? breathing? bleeding?); WAIT for questions, do not hang up first.
+Model: "This is Musa. I am on the road from Zaria to Kano, two kilometres after the bridge, at the filling station. A bus and a motorcycle have crashed. Three people are hurt. One does not wake up but breathes. I am waiting for your questions."
+Pairs practise with new cases: a child in a well; a burn in the laboratory; a fainted runner.
+Common mistake: "near the big tree". Which one?
+
+Step 5: Our own group. A first aid group of a school needs: a teacher who leads, a course with the Red Cross or the health centre, a box that is checked every month, a duty list for sports days, an accident book, a list of numbers.
+How many? The school has 600 students and wants one trained student for every 25: 600 ÷ 25 = 24. Twelve can be trained in each course, so two courses.
+Rules: own safety first, gloves, ask before you touch, protect privacy, no photographs, hand over to the professional and say what you did.
+
+Board summary:
+First at the place: you. Agencies bring training, vehicles and many hands
+Red Cross and St John: volunteers, first aid, courses
+FRSC: road crashes, 122. Fire service: fire and rescue
+NEMA, SEMA: disasters. Hospital: ambulance and treatment. Police, Civil Defence: secure the place (Figure 1)
+Chain (Figure 2): safe, call, first aid, ambulance, hospital
+Call: where, what, how many, which state, wait. General number 112
+School group: teacher, course, box, duty list, book, numbers
+600 ÷ 25 = 24 trained students
+Own safety first; no photographs
+[evaluation]
+1. Which agency is responsible for rescue after road crashes, and under which number?
+2. Name two agencies of volunteers that give first aid.
+3. What are the five facts of an emergency call?
+4. Who brings the helpers together in a great flood?
+5. A school with 450 students wants one first aider for every 30. How many are needed?
+6. Why should you not hang up first?
+Answers:
+1. The Federal Road Safety Corps, 122.
+2. Nigerian Red Cross Society and St John Ambulance.
+3. Where, what, how many, which state, wait for questions.
+4. NEMA and the emergency agency of the state.
+5. 15.
+6. The helper may still need facts or can tell you what to do.
+[conclusion] The two students sit back to back again. This time the caller gives all five facts, and the class counts them on the fingers. The "ambulance" repeats the place. Now it can go.
+[assignment]
+1. Make a sheet for the wall at home: numbers of hospital, fire service, police, road safety and one neighbour with a car. Let an adult check them; do not call for a test.
+2. Write the call for this case: a grandmother has fallen in the kitchen in your own street, she is awake and cannot stand.
+3. Find out whether there is a Red Cross group in your area and what it offers to young people.
+Answers:
+2. It must contain street and house or landmark, fall in the kitchen, one person, awake, cannot stand, waiting for questions.
+
+@@ 2 11 | new | Family Life Challenges
+topic: Family Life Challenges
+subtopic: Infertility, loss, single parents, conflict: understanding and finding help
+care: Read this first: Some students live with these things today. Use invented families only; nobody is asked about home. If a student tells of violence or abuse, listen, believe, promise no secrecy, and bring in the counsellor or social welfare the same day.
+[objectives]
+1. name six challenges of family life.
+2. explain facts about infertility without blame.
+3. describe steps for solving a conflict without violence.
+4. name places of help.
+[materials] Four short stories on cards, a basket with six sticks tied together, sheet for places of help.
+[previous_knowledge] Students know kinds of families and the duties of parents and children.
+[introduction] Hold a bundle of six sticks. "Father, mother, three children, a grandmother." Take one stick out: the bundle becomes loose, but it can be tied again. Pull the string itself: all fall. "What is the string of a family?" Take answers such as respect, money, trust, talk. "Today we look at things that pull at the string, and who helps to tie it again."
+[presentation]
+Step 1: Challenges. A family life challenge is a situation that puts the health, peace or income of a family under pressure. Every family meets some; it is no shame. Collect six: want of money or work; illness or disability; infertility; death of a partner; separation or divorce and life with one parent; quarrel, alcohol and violence. Pregnancy at school age can be one more.
+Effects: poor sleep, worry, high blood pressure, children who miss school, hunger, loneliness.
+
+Step 2: Infertility: facts instead of blame. Doctors speak of infertility when a couple has had regular sex without contraception for 12 months or longer and no pregnancy comes. About one adult in six meets it in life. The cause may lie with the woman, the man, both, or stay unknown. So BOTH go to the clinic.
+Some causes can be prevented: treat infections early, no smoking, little or no alcohol, safe care in birth. Much can be treated. Adoption and fostering through the court and social welfare are a good way too.
+False: "It is always the woman." "It is a curse." Such words have broken many good marriages.
+
+Step 3: Loss and one parent. Read the card of Mrs Danjuma, whose husband has died. The brothers want the house, and she shall shave her head and be shut in. Grief needs time and company. Forcing harmful customs on a widow is an offence under the Act of 2015 against violence, which many states have adopted. A will, a registered marriage and safe papers protect her and the children.
+One parent can bring up strong children. What helps: a clear day, relatives and neighbours, no quarrel through the children, support money that both parents owe.
+End of the first period.
+
+Step 4: Conflict. Quarrel is normal, violence is not. Draw Figure 1, five steps: cool down; each one speaks and the other repeats; name the problem, not the person; look for three ways; agree on one and look again after a week.
+Turn sentences round. "You never help!" becomes "I am tired, please wash the plates today." Pairs turn two more.
+Violence is hitting, forcing, threatening, locking in, taking all the money. It is never the fault of the one who is hurt, and talking alone does not cure it. Safety comes first.
+
+Step 5: Who helps? Draw Figure 2. Trusted relative or neighbour; religious leader; school counsellor; health centre; social welfare department of the local government or state; family court and legal aid; police, 112 in danger. Groups match the four cards with two doors each and say what the first sentence there could be: "I need advice for my family."
+What can a student do? Do your part of the work, speak with one adult, do not carry the burden alone, do not take the place of father or mother.
+
+Board summary:
+Family life challenge: puts health, peace or income of a family under pressure; no shame
+Money, illness, infertility, death, separation, violence
+Infertility: no pregnancy after 12 months; cause in woman, man, both or unknown; both go to the clinic
+Widow: keeps her dignity and her rights
+One parent: clear day, helpers, support from both parents
+Conflict (Figure 1): cool down, listen, problem not person, three ways, agree
+Violence is never the victim's fault: safety first
+Help (Figure 2): relative, counsellor, clinic, social welfare, court, police 112
+[evaluation]
+1. What is a family life challenge?
+2. After which time do doctors speak of infertility?
+3. Why must both partners be examined?
+4. Turn round: "You always waste money!"
+5. Name three things that help a family with one parent.
+6. A friend tells you that he is beaten at home. What do you do?
+Answers:
+1. A situation that puts health, peace or income of a family under pressure.
+2. After 12 months or longer of regular sex without contraception and without pregnancy.
+3. The cause can lie with the woman, the man or both.
+4. For example "I am worried about the money. Can we plan the week together?"
+5. For example a clear day, help of relatives, support money from the other parent.
+6. Listen, believe him, do not keep it secret, go with him to a trusted teacher or counsellor; in danger call 112.
+[conclusion] Tie the six sticks again with a new string. Each group writes one word on the paper round it: a thing that holds a family together in hard times. Leave the list of places of help on the wall.
+[assignment]
+1. Write a story of an invented family that solves a conflict with the five steps.
+2. Make a list with address or office of three places of help in your local government area.
+3. An uncle says, "She has no child, send her away." Write four sentences as an answer, with facts and respect.
+Answers:
+3. For example: the cause can lie with either partner; both should see a doctor; much can be treated; a wife is not sent away for an illness, and adoption is possible.

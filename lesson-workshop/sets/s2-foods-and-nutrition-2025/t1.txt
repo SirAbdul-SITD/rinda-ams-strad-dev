@@ -1,0 +1,759 @@
+=== new 1 1
+cov: 1
+top: Food Preparation and Cooking
+sub: Why food is prepared and cooked; classes of cooking methods
+min: 40
+care: Samples are looked at and smelled, not eaten; raw beans are never tasted. The pan stays cold in this lesson.
+[obj]1. distinguish preparation from cooking.
+2. explain six reasons for preparing and cooking food.
+3. group cooking methods by the way in which heat reaches the food.
+4. calculate how much a dry food gains in the pot.
+[mat]A few raw and a few boiled beans, a slice of raw and of boiled yam, a cold pan, eight paper slips with cooking methods, chalk.
+[prev]From SS 1 students know the single methods of moist and dry heat, kitchen hygiene and the steps from plan to plate.
+[intro]Hand round two beans, one raw and one boiled. Students press them with the thumbnail, smell and compare. "Fire has worked on this bean for an hour, and water for a whole night before. List everything that has changed." Write the list down the left side of the board; it will be needed again.
+[pres]Step 1: Two kinds of work. Preparation is everything done to food before heat or before serving: sorting, washing, peeling, soaking, cutting, grinding, mixing, seasoning, thawing. Cooking is the use of heat to make food ready to eat. Some food is prepared and never cooked, such as an orange. No food is cooked well that was prepared badly: stones in rice stay stones.
+
+Step 2: Why do we do it? Use the list on the board.
+1. Safety: heat to at least 75 °C in the middle kills most germs; soaking and boiling take poison out of cassava and raw kidney beans.
+2. Digestion: starch swells, protein sets, fibre softens, so enzymes can work.
+3. Taste and smell: browning, spices, mixing.
+4. Look: colour, shape, neat pieces.
+5. Variety: maize becomes pap, tuwo, agidi or popcorn.
+6. Keeping: cooked food, cooled quickly, lasts longer than raw fish or milk.
+There is a price: some vitamins, fuel and time are lost. In the next weeks we learn to make this price small.
+
+Step 3: Classes. Students stick the eight slips under the right head. Then draw Figure 1.
+Moist heat, not above 100 °C in an open pot: boiling, simmering, stewing, steaming, poaching.
+Dry heat, 150 to 250 °C: roasting, grilling, baking.
+Hot fat, 150 to 190 °C: shallow frying, deep frying, sautéing (tossing in little fat).
+Two methods in one dish: braising, which means browning first and then cooking slowly with little liquid.
+Waves: a microwave oven makes the water in the food itself hot; it heats, but hardly browns.
+Ask for each class one Nigerian dish.
+
+Step 4: What the pot adds. Dry beans take up water. 500 g of dry beans weigh 1,200 g after boiling.
+1,200 ÷ 500 = 2.4
+So each gram becomes 2.4 g. Who needs 600 g of boiled beans takes 600 ÷ 2.4 = 250 g of dry ones. Meat goes the other way: it loses water and shrinks. A cook must know both, or the pot is too small and the plates too empty.
+
+Board summary:
+Preparation: work on food before heat or serving; cooking: use of heat to make food ready to eat
+Reasons: safety, digestion, taste and smell, look, variety, keeping
+Classes (Figure 1):
+Moist heat: boil, simmer, stew, steam, poach; not above 100 °C in an open pot
+Dry heat: roast, grill, bake; 150 to 250 °C
+Hot fat: sauté, shallow fry, deep fry; 150 to 190 °C
+Two in one: braise. Waves: microwave oven
+Beans: 1,200 ÷ 500 = 2.4 times as heavy after boiling
+600 ÷ 2.4 = 250 g dry beans for 600 g boiled
+[eval]1. What is the difference between preparation and cooking?
+2. Give four reasons for cooking food.
+3. Put into classes: steaming, grilling, sautéing, stewing, baking.
+4. Why does food in an open pot of water never turn brown?
+5. How does braising join two classes?
+6. Dry rice becomes three times as heavy. How much dry rice gives 1.8 kg of boiled rice?
+Answers:
+1. Preparation is all work before heat or serving, such as washing and cutting; cooking is making food ready with heat.
+2. Any four: safety, digestion, taste and smell, look, variety, keeping.
+3. Moist: steaming, stewing; dry: grilling, baking; hot fat: sautéing.
+4. The water stays at about 100 °C, and browning needs more heat.
+5. The food is first browned in a little fat and then cooked slowly in a little liquid.
+6. 1.8 ÷ 3 = 0.6 kg, that is 600 g.
+[conc]Read the list on the left side again. For every change that the class wrote about the bean, one student says which of the six reasons it belongs to.
+[assi]1. Write a day of meals of an invented family and name the class of cooking of each dish.
+2. A cook needs 3 kg of boiled beans. How much dry beans does he weigh out, if they become 2.4 times as heavy?
+3. Explain in four sentences why we could call fire "the first cook of humanity".
+Answers:
+2. 3 ÷ 2.4 = 1.25 kg.
+=== new 1 2
+cov: 1
+top: Food Preparation and Cooking
+sub: Choosing a method; practical: one vegetable, three ways
+min: 80
+care: You light the stove and stand at the pan; two students at a time cook beside you with handles turned inwards. Lids are opened away from the face. Knives are counted.
+[obj]1. ask seven questions before choosing a cooking method.
+2. cook carrots by boiling, steaming and sautéing.
+3. compare mass, colour, bite, taste, time and cost.
+4. recommend a method for a person and a food with reasons.
+[mat]For 12 tasters: 900 g of cleaned carrots, water, 2 tablespoons (30 ml) of oil, salt, pot, steamer or sieve over a pot with a lid, frying pan, scale, watch, three bowls marked A, B and C, 12 spoons, knives, boards, soap.
+[prev]Students can group the cooking methods and give reasons for cooking.
+[intro]Write three names on the board: a toddler with six teeth, a runner in training, a grandfather with high blood pressure. "Each of them gets carrots today. Will you cook them in one way or in three?" Collect guesses; the pans will answer.
+[pres]Step 1: Seven questions. Nobody chooses a method with the eyes closed. Go down Figure 1.
+1. Is the food tough or tender? Tough food needs long moist heat.
+2. Who eats it: child, sick person, hungry worker?
+3. Which nutrients shall stay?
+4. Which taste and look do I want?
+5. How much time is there?
+6. Which tools and fuel are at hand?
+7. What does it cost, also the oil?
+
+Step 2: A fair comparison. Wash hands and carrots. Cut all carrots into slices of half a centimetre, for unequal pieces would spoil the test. Weigh three portions of 300 g. Prepare a table with the lines: mass before, mass after, minutes, colour, bite, taste, cost of oil.
+End of the first period.
+
+Step 3: Cook.
+A, boiling: 300 g into half a litre of boiling water, lid on, 8 minutes, drain. Keep the water and look at its colour.
+B, steaming: 300 g in the sieve over boiling water, lid on, 12 minutes.
+C, sautéing: heat the oil gently, 300 g, toss for 8 minutes; no smoke.
+A pinch of salt for each at the end. Weigh again, put out the fire, serve.
+
+Step 4: Compare. One trial gave these masses; use your own beside them.
+A: 285 g, loss 15 g, 15 ÷ 300 × 100 = 5%
+B: 294 g, loss 6 g, 6 ÷ 300 × 100 = 2%
+C: 252 g, loss 48 g, 48 ÷ 300 × 100 = 16%, although oil was added, because much water went off as steam.
+The water of A is yellow: colour, sugar and vitamins are in it. B is bright and tastes most of carrot. C is brown at the edges, sweet and rich; it holds the most energy, and the fat helps the body to take up carotene. Oil for C: 0.03 litre × 2,400 = ₦72.
+
+Step 5: Decide. Groups choose for the three persons and defend the choice with two of the seven questions. For example the toddler gets steamed carrots, mashed; the runner sautéed ones with rice and beans; the grandfather steamed ones with lime and herbs, without salt. Other answers are right if the reasons are good. Wash up, count the knives, wash hands.
+
+Board summary:
+Seven questions: food, eater, nutrients, taste, time, tools and fuel, cost
+300 g carrots each:
+A boiled 8 min: 285 g, loss 5%; colour and vitamins in the water
+B steamed 12 min: 294 g, loss 2%; bright, most carrot taste
+C sautéed 8 min: 252 g, loss 16%; brown edges, richer, oil ₦72
+Loss % = (before - after) ÷ before × 100
+No method is best for all: say for whom and why.
+Use boiling water in soup or sauce.
+[eval]1. Write five of the seven questions.
+2. Why were all slices cut to the same thickness?
+3. In which bowl was most lost into the water, and how can it be saved?
+4. Why did the sautéed carrots lose the most mass?
+5. 400 g of cabbage weigh 368 g after steaming. Find the loss in percent.
+6. Which method do you advise for tough goat meat, and why?
+Answers:
+1. Any five: food, eater, nutrients, taste and look, time, tools and fuel, cost.
+2. So that only the method was different and the test was fair.
+3. In A, the boiled one; use the water in soup or sauce.
+4. In the hot open pan much water went off as steam.
+5. 400 - 368 = 32 g; 32 ÷ 400 × 100 = 8%.
+6. Stewing or braising: long moist heat makes tough meat tender.
+[conc]Look at the three names again. Each student writes one sentence: "For ... I choose ... because ...". Read out three that differ and accept every one that has a real reason.
+[assi]1. Test at home, with an adult at the stove, one vegetable cooked in two ways. Write a table with five lines.
+2. A cook uses 45 ml of oil at ₦2,400 a litre for each pan. What does the oil for 6 pans cost?
+3. Choose a method for each and give a reason: fresh tilapia for a sick person, old hen, ripe plantain, cocoyam.
+Answers:
+2. 0.045 × 2,400 = ₦108; 6 × 108 = ₦648.
+=== new 1 3
+cov: 1
+top: Food Preparation and Cooking
+sub: Keeping the nutrients from the market to the plate
+min: 40
+care: The glass of leaf water is only looked at and is not drunk. The knife is used by you alone.
+[obj]1. name the five thieves of nutrients.
+2. explain which nutrients are lost easily and which are not.
+3. calculate what is left after several steps.
+4. give ten rules that save nutrients.
+[mat]A handful of waterleaf or spinach, two glasses with clean water, a knife, a small onion, chalk in two colours.
+[prev]Students have compared boiling, steaming and sautéing and saw colour pass into the cooking water.
+[intro]At the start of the lesson, cut half of the leaves very small and put them into glass 1; put the other half whole into glass 2. Leave both in the light and go on with greetings and register. Now hold the glasses up. "Who has taken the green out of the leaves in glass 1? We are looking for a thief."
+[pres]Step 1: Five thieves. Write them as names in a police book.
+Water: takes vitamin C, the B vitamins and some minerals along.
+Heat: breaks vitamin C, folic acid and vitamin B₁, more with every minute.
+Air: attacks vitamin C and vitamin A as soon as food is cut or bruised.
+Light: attacks vitamin B₂ in milk and vitamin A in oil.
+Soda and potash: keep leaves green, but destroy vitamin C and B₁.
+A sixth is the knife that peels too thickly, because much lies just under the skin.
+Protein, starch, fat and most minerals bear heat well; minerals are lost only with water that is thrown away.
+
+Step 2: Two ways of cooking the same leaves. The numbers are an example; the drawing of Figure 1 grows with your words. Both cooks begin with 80 mg of vitamin C.
+Cook A cuts small and soaks half an hour: 70% stay; 80 × 0.7 = 56 mg
+boils long in much water: 40% stay; 56 × 0.4 = 22.4 mg
+keeps the pot warm for two hours: 60% stay; 22.4 × 0.6 = 13.4 mg
+Cook B washes whole, cuts just before cooking: 95% stay; 80 × 0.95 = 76 mg
+cooks 4 minutes with little water, lid on: 70% stay; 76 × 0.7 = 53.2 mg
+serves at once: 53.2 mg.
+53.2 ÷ 13.4 = about 4 times as much, from the same leaves for the same money.
+
+Step 3: Ten rules. Students build each rule from a thief.
+1. Buy fresh, little and often. 2. Store dark and cool. 3. Wash whole. 4. Peel thinly or not at all. 5. Cut late and not too small. 6. Put into boiling water, not cold. 7. Little water, lid on. 8. Short time. 9. No soda or potash. 10. Use the cooking water, serve at once.
+
+Step 4: Exceptions with good reason. Cassava must be soaked and the water thrown away, kidney beans too: here safety comes before vitamins. Meat, fish and eggs are always cooked through. Tomatoes and carrots even gain: heat opens the cells, and with a little oil the body takes up more carotene.
+
+Board summary:
+Thieves: water, heat, air, light, soda and potash
+Lost easily: vitamin C, B vitamins, folic acid
+Stable: protein, starch, fat, minerals (if the water is used)
+Cook A: 80, 56, 22.4, 13.4 mg vitamin C
+Cook B: 80, 76, 53.2 mg: about 4 times as much
+Rules: fresh; dark and cool; wash whole; peel thinly; cut late; boiling water; little water, lid on; short; no soda; use the water, serve at once
+Safety first: soak cassava and kidney beans, throw this water away.
+Carrots and tomatoes: cooked with a little oil, more carotene is used.
+[eval]1. Name four thieves of nutrients and one nutrient that each takes.
+2. Why is the water of boiled cabbage used, but the soaking water of cassava thrown away?
+3. A pepper has 120 mg of vitamin C. Cutting leaves 90%, frying leaves 60% of the rest. How much is left?
+4. Why is potash bad for leaves although they stay green?
+5. Which nutrients bear heat well?
+6. What is gained when carrots are cooked with a little oil?
+Answers:
+1. For example water, vitamin C; heat, folic acid; air, vitamin C; light, vitamin B₂.
+2. Cabbage water contains vitamins and minerals; cassava water contains poison.
+3. 120 × 0.9 = 108; 108 × 0.6 = 64.8 mg.
+4. It destroys vitamin C and vitamin B₁.
+5. Protein, starch, fat and most minerals.
+6. The body can take up more carotene.
+[conc]Pour the green water of glass 1 on the school garden. The class closes the police book: for every thief one student calls the rule that locks him out.
+[assi]1. Observe how vegetables are prepared at home. Which three rules are kept, and which one could be added in a friendly way?
+2. Leaves contain 60 mg of vitamin C. Soaking leaves 75%, cooking 60% of the rest, keeping warm 50% of the rest. How much reaches the plate?
+3. Draw a sign for a school kitchen with one rule and one picture.
+Answers:
+2. 60 × 0.75 = 45; 45 × 0.6 = 27; 27 × 0.5 = 13.5 mg.
+=== adapt s2-foods-and-nutrition-1-06 1 4
+cov: 1
+[prev]Students know the steps of food preparation and the tools of a kitchen from SS 1. They can choose a cooking method.
+=== adapt s2-foods-and-nutrition-3-07 1 8
+cov: 2
+[prev]Students know why food spoils. From JSS 2 they know where each food belongs in a refrigerator.
+=== new 1 9
+cov: 2
+top: Meal Service at Home
+sub: Laying the family table; practical
+min: 80
+care: Practise with empty, unbreakable plates; broken pieces are swept up by an adult. Knives are counted. Students who eat from a mat or a common bowl at home show their way as a good way too.
+[obj]1. give reasons for a well-laid table.
+2. calculate the size of a tablecloth and the number of seats.
+3. lay a table for a family meal in the local and in the international way.
+4. check a table with a list.
+[mat]Two tables pushed together or marked on the floor, tape measure, cloth or clean paper, plates, bowls, cups, spoons, forks, knives, serving spoons, water jug, hand-washing bowl with soap, clean napkins or paper, a low bowl with leaves or flowers, mat for hot pots, chalk.
+[prev]Students can store and prepare food safely. In JSS 1 they laid a place for one person.
+[intro]Set one chair at an empty table and one at a table with a cloth, a cup and a small green twig. Two volunteers sit down. "You both get the same pap. Who feels expected?" Let the class describe the difference without using the word "rich".
+[pres]Step 1: Why lay a table? It saves running while the food gets cold; it keeps food and hands clean; it shows children and guests that they count; it gives the family one hour together. It costs little: soap, a clean cloth and ten minutes.
+
+Step 2: Measure first. A person needs about 60 cm of the table edge. A table is 180 cm long and 80 cm wide: 180 ÷ 60 = 3 persons on each long side, 1 at each end; 2 × 3 + 2 = 8 persons.
+A cloth hangs down 25 cm on every side: length 180 + 2 × 25 = 230 cm; width 80 + 2 × 25 = 130 cm. Groups measure their table and calculate both.
+
+Step 3: The common ground. Whatever the custom, four things come first: the table is wiped, hands are washed, water stands ready, hot pots get a mat. Put the low flowers in the middle, so that people can see each other. No strong perfume near food.
+End of the first period.
+
+Step 4: Practical. Half of the groups lay the local way, half the international way; then they change. Compare with Figure 1.
+Local way, for eba, yam flour or tuwo with soup: hand-washing bowl, jug, soap and towel go round first; for each person a plate for the swallow, a bowl for soup, a cup, a small plate for bones; the covered dishes with one serving spoon each stand in the middle. Where all eat from one bowl, everyone has washed hands and takes only from the side in front.
+International way, for rice, chicken and vegetables: plate in the middle of the place, one thumb's breadth from the edge; fork on the left, knife on the right with the blade to the plate, spoon beside it; cup above the knife; napkin on the left or on the plate. Lay only what is needed: no knife for porridge.
+
+Step 5: Check. Another group goes round with the list: clean cloth, equal gaps, nothing missing, no fingerprints, serving spoon in each dish, water, hand washing, enough room, safe place for small children away from hot soup. One point for each. Then clear the tables in the right order: food first, then plates, then cups, cloth last. Wash up and wash hands.
+
+Board summary:
+A laid table saves steps, keeps food clean and shows respect.
+60 cm of table edge for each person
+Seats: 2 × (180 ÷ 60) + 2 = 8
+Cloth: 180 + 50 = 230 cm long, 80 + 50 = 130 cm wide
+First: wipe table, wash hands, water, mat for hot pots
+Local: washing bowl, plate, soup bowl, cup, covered dishes with serving spoons
+International: fork left, knife right (blade to the plate), spoon, cup above the knife, napkin
+Lay only what the meal needs.
+[eval]1. Give three reasons for laying a table.
+2. How many people can sit at a table of 240 cm by 90 cm with one person at each end?
+3. What size of cloth does this table need, if it hangs down 25 cm on every side?
+4. Name the things that are needed for a meal of tuwo and soup.
+5. On which side lies the fork, and how does the blade of the knife point?
+6. Why has every dish a serving spoon of its own?
+Answers:
+1. Any three: fewer steps, clean food, respect for guests and family, time together.
+2. 240 ÷ 60 = 4 on each side; 2 × 4 + 2 = 10 persons.
+3. 240 + 50 = 290 cm by 90 + 50 = 140 cm.
+4. Washing bowl, soap, towel, plate, soup bowl, cup, covered dishes, serving spoons.
+5. The fork on the left; the blade points to the plate.
+6. So that used spoons and germs do not get into the dish, and allergy foods do not mix.
+[conc]The two volunteers of the beginning choose the table at which they would like to eat and thank the group with one true sentence about its work.
+[assi]1. Lay the table at home for one meal this week. Draw it from above and label it.
+2. Measure a table at home. Calculate the number of seats and the size of a cloth with 20 cm hanging down.
+3. Ask an elder how a meal was served in the family fifty years ago. Write three customs that are still good.
+=== new 1 10
+cov: 2
+top: Meal Service at Home
+sub: Styles of serving, clean serving and good manners
+min: 40
+care: Role play with empty bowls or water only. No custom of a family, people or faith is made fun of.
+[obj]1. describe four ways of serving a family meal.
+2. serve hot food cleanly and in fair portions.
+3. explain good table manners by their reasons.
+4. calculate portions with a ladle.
+[mat]Pot, ladle, bowls, jug, tray, clean cloth, water in place of soup, cards with small scenes, chalk.
+[prev]Students can lay a family table in the local and the international way.
+[intro]Play a short scene with two students: you serve "soup" with the thumb in the bowl, blow on it, taste from the ladle and put the ladle back. The class claps once at each mistake. Then ask, "Which clap was about germs, and which about politeness? Was there one for both?"
+[pres]Step 1: Four ways to serve at home. Draw Figure 1.
+Family style: dishes stand on the table and go round; everybody takes. Friendly, but the first may take too much.
+Plate style: the plates are filled in the kitchen. Fair and warm, good for small children; nobody chooses.
+Help-yourself style: dishes stand on a side table; people walk along. Good for many guests of different tastes.
+Tray style: a complete meal on a tray for a sick or old person or a mother after birth.
+The family may mix them: soup on plates, fruit in a bowl that goes round.
+
+Step 2: Clean serving.
+1. Wash hands, tie the hair, no coughing over the pot.
+2. Hold plates below and at the rim, cups at the handle.
+3. Taste with a clean spoon that does not go back.
+4. One serving spoon for each dish.
+5. Serve hot food steaming, cold food cold; put the lid back.
+6. Ask about allergies, then name what is in the dish.
+7. Hot soup is never passed over a child's head.
+8. After the meal cover the rest and cool it within two hours.
+
+Step 3: How much for each? A pot holds 3.6 litres of soup; the ladle holds 150 ml.
+3,600 ÷ 150 = 24 ladles; for 8 persons 24 ÷ 8 = 3 ladles each.
+If two more guests come: 24 ÷ 10 = 2.4 ladles. Serve 2 each first, that is 20, and 4 are left for a second helping. A small first portion insults nobody if the second is offered with a smile.
+
+Step 4: Manners have reasons. Name the habit; students find the reason.
+Wait until all are served: respect, and food is eaten together.
+Chew with closed mouth, do not talk with a full one: you could choke.
+Take from your side of the bowl: cleanness.
+No phone at the table: people come before pictures.
+Thank the cook; do not speak badly of food before others.
+Offer help with washing up, sons and daughters alike.
+Rules differ: in some families one eats in silence, in others one talks; with the hand or with a fork. The guest watches the host.
+
+Step 5: Scenes. Groups draw a card and play one minute: a child who wants only meat; a guest who may not eat fish; soup spilt on the cloth; grandmother served last. The class proposes a better ending.
+
+Board summary:
+Serving at home: family style, plate style, help-yourself style, tray style
+Clean serving: washed hands, rim and handle, clean tasting spoon, one spoon for each dish, hot food steaming, ask about allergies
+3,600 ÷ 150 = 24 ladles; 24 ÷ 8 = 3 for each person
+Small first portion, second helping offered
+Manners and reasons: wait for all, closed mouth, own side of the bowl, no phone, thanks, help
+Customs differ: watch the host and respect them.
+[eval]1. Which way of serving suits (a) a grandmother in bed (b) thirty guests at a naming ceremony (c) four small children?
+2. Write four rules of clean serving.
+3. Why should nobody talk with a full mouth? Give two reasons.
+4. A pot holds 4.5 litres and the ladle 125 ml. How many ladles are in it, and how many does each of 12 persons get?
+5. You are a guest and do not know the customs. What do you do?
+6. Why is it unfair to serve one person always last?
+Answers:
+1. (a) Tray style (b) help-yourself style (c) plate style.
+2. Any four, for example washed hands, hold the rim, clean tasting spoon, one spoon for each dish.
+3. Food can get into the windpipe, and it is unpleasant for others.
+4. 4,500 ÷ 125 = 36 ladles; 36 ÷ 12 = 3 each.
+5. Watch the host, ask politely and do as he or she does.
+6. The food may be cold, or the best parts are gone, although that person needs them as much.
+[conc]Play the soup scene of the beginning again, now without a single clap. If somebody claps, he or she must name the rule.
+[assi]1. Serve one family meal this week. Write what went well and one thing that you will change.
+2. A pot has 5.4 litres of stew, the ladle holds 180 ml. Fifteen persons eat. How many ladles are there in all and for each?
+3. Write a polite sentence for each case: you are full; you do not eat this food; you would like more; you broke a cup.
+Answers:
+2. 5,400 ÷ 180 = 30 ladles; 30 ÷ 15 = 2 each.
+=== new 2 1
+cov: 3
+top: Meal Planning
+sub: Meaning and principles of planning meals
+min: 40
+care: Use the invented meals. Do not ask students what or how often they eat at home; some may have few meals.
+[obj]1. explain the words meal, menu, meal pattern and meal planning.
+2. give five advantages of planning.
+3. test a meal with six principles.
+4. repair a meal that breaks a principle.
+[mat]Coloured chalk, paper circles as plates, a sheet with the six principles, chalk.
+[prev]Students can read a recipe and a time plan and lay and serve a meal.
+[intro]Draw three plates and colour all of them with the red chalk only: jollof rice, beans in tomato sauce, tomato salad. "Dinner is ready. What do your eyes say before your tongue says anything?" Someone will answer "traffic light". Leave the red plates on the board.
+[pres]Step 1: Words. A meal is food taken at one time of the day. A menu is the list of dishes of a meal. The meal pattern is the number, time and size of meals in a day, for example breakfast, lunch, supper and one snack. Meal planning means deciding beforehand what will be eaten, when, by whom and how it will be prepared, so that the family is well fed with the time, strength and money it has.
+
+Step 2: Why plan? Read the day of two invented cooks. Bisi asks at five in the evening, "What shall I cook?" She runs to the market twice and fries noodles at eight. Hauwa looked at her sheet yesterday and soaked the beans. Students find the advantages: right nutrients, less time and running, less money, less waste, no quarrel, work can be shared.
+
+Step 3: Six principles. Draw Figure 1. Each principle is a question.
+Complete: are an energy food, a body-building food, vegetables or fruit, and water there?
+Different: do colour, taste, softness and way of cooking change?
+Fitting: does it suit age, work, health, faith, hour and weather?
+In season: is it fresh and cheap now?
+Possible: do time, fuel, tools and skill allow it?
+Within the purse: can we pay for it without missing something else?
+
+Step 4: Test and repair. The three red plates: complete, yes; different, no: one colour, one taste, everything in tomato. Pairs repair with two changes, for example beans in palm oil with onion, and cucumber or steamed ugu instead of the tomato salad.
+Next: "Pap, mashed beans, mashed banana for a carpenter who comes home hungry at noon." All is soft and small; it does not fit. Repair: boiled beans with fried plantain, a cabbage salad, and the banana whole.
+Last: "Pounded yam, egusi, goat meat, at ten in the evening for a family with school tomorrow." Too heavy, too late; when could it be served?
+
+Step 5: Share of the day. Many families give about one quarter of the day's food at breakfast, one third at noon, one third in the evening and the rest as a snack. 1/4 + 1/3 + 1/3 = 11/12, so 1/12 is left for the snack. Other patterns are right too, for instance in the fasting month, when the main meals lie before dawn and after sunset. What counts is the whole day.
+
+Board summary:
+Meal: food at one time. Menu: list of its dishes. Meal pattern: number, time and size of meals in a day
+Meal planning: deciding beforehand what, when, for whom and how
+Advantages: nutrients, time, strength, money, less waste, shared work
+Principles:
+1. complete 2. different 3. fitting 4. in season 5. possible 6. within the purse
+Repair one or two things, not everything.
+Day, example: 1/4 breakfast, 1/3 lunch, 1/3 supper, 1/12 snack
+[eval]1. Define meal planning.
+2. What is a meal pattern?
+3. Name five principles and the question that belongs to each.
+4. Which principle does this lunch break: white rice, white fish, boiled potato, milk?
+5. Repair: "Eba, a little pepper soup, soft drink."
+6. Breakfast gives 1/3, lunch 2/5 of the day's food. What part is left for the evening?
+Answers:
+1. Deciding beforehand what will be eaten, when, by whom and how it will be prepared.
+2. The number, time and size of the meals in a day.
+3. Any five of: complete, different, fitting, in season, possible, within the purse, with the question.
+4. Different: all is white and soft; vegetables are missing as well.
+5. For example eba with okra soup, fish or beans, and water with an orange.
+6. 1/3 + 2/5 = 5/15 + 6/15 = 11/15; 4/15 is left.
+[conc]Wipe the red off two of the three plates and let two students colour them anew. The class says which principle now makes the picture bright.
+[assi]1. Plan three meals and a snack for one day of an invented family and test them with the six principles.
+2. Find the fault and repair it: fried yam, fried fish, puff-puff.
+3. Ask three adults who plans the meals in their home and when. What do they find most difficult?
+=== new 2 2
+cov: 3
+top: Meal Planning
+sub: Factors that decide, and a menu for a whole week
+min: 80
+care: Work with the invented Etim family. Nobody has to tell about money, faith or illness at home.
+[obj]1. explain eight factors that a meal planner must consider.
+2. write a week's menu for a family of five.
+3. use one cooking for two meals safely.
+4. calculate the amount of a food for the week.
+[mat]Large sheets with a table of seven days and three meals, food cards or slips, coloured pencils, chalk.
+[prev]Students know the principles of meal planning.
+[intro]Throw a paper ball to a student: "Monday lunch?" The student names a dish and throws on: "Monday supper?" After seven throws stop and read the list aloud. Usually rice stands there four times. "Our mouth plans with memory. Let us see whether paper plans better."
+[pres]Step 1: The family. Mr Etim repairs roofs, Mrs Etim sells cloth until six. Edidiong is sixteen and plays handball, Kufre is nine, and Grandmother chews slowly. They have a gas ring and a small refrigerator that works some hours a day. Saturday is market day.
+
+Step 2: Factors. Find each in the story and add what it means for the plan.
+1. Size and ages of the family: amounts and softness.
+2. Work and sport: a large meal for the roofer, breakfast for the player.
+3. Health and faith: ask, do not guess.
+4. Money for food.
+5. Season and market day: fresh fish and leaves on Saturday and Sunday, dry beans on Thursday.
+6. Time and skill of the cook: short dishes on working days.
+7. Tools, fuel and light: do not count on the refrigerator for days.
+8. Likes and dislikes: a dish that nobody eats is dear.
+
+Step 3: A way to begin. First write the body-building food of each supper, for it is the dearest: fish, beans, eggs, chicken, beans, groundnut soup, fish. Then add the staple, so that no staple stands more than twice in a row. Then vegetables by season and fruit. Last breakfasts, which may repeat: pap with akara, bread with egg, yam with sauce, oats or millet porridge with milk.
+End of the first period.
+
+Step 4: Cook once, eat twice. Draw Figure 1. On Sunday Mrs Etim boils a double amount of beans. Half becomes beans with plantain; the other half is cooled quickly in a flat bowl, stands in the cold within two hours, and becomes bean soup on Monday, boiled well. If there is no light, she cooks only for the day and soaks the next beans overnight instead. Other pairs: yam boiled in the morning, yam balls at noon; tomato base for two days.
+
+Step 5: Groups write. Each group fills the seven days for the Etims. Rule card: beans or groundnuts on at least three days, fish on at least two, a vegetable at two meals of each day, a fruit a day, at most two fried dishes in the week, one dish that Kufre may cook with help. Mark meals that use up leftovers.
+
+Step 6: From menu to amount. One person gets 80 g of dry beans for a bean meal. Five persons, three bean meals:
+80 × 5 = 400 g; 400 × 3 = 1,200 g = 1.2 kg.
+Do the same for rice with 90 g each and two rice meals: 90 × 5 × 2 = 900 g. So the menu writes the shopping list by itself. Exchange the sheets; the other group gives one star and one wish.
+
+Board summary:
+Factors: family size and ages, work, health and faith, money, season and market, time and skill, tools and light, likes
+Order of planning: 1. body-building food 2. staple 3. vegetables and fruit 4. breakfasts 5. check
+Cook once, eat twice: cool in a flat bowl, cold within 2 hours, boil well the next day
+Beans: 80 g × 5 × 3 = 1,200 g
+Rice: 90 g × 5 × 2 = 900 g
+Rule card: beans three days, fish two days, vegetables twice a day, fruit each day, little frying
+[eval]1. Name six factors for planning family meals.
+2. Why does the plan begin with the body-building food?
+3. Why does Mrs Etim plan fresh fish for the weekend?
+4. How are boiled beans kept safely until Monday?
+5. A family of six has garri twice a week, 120 g a person. How much garri does it need?
+6. The refrigerator is off for two days. What must change in the plan?
+Answers:
+1. Any six of: size and ages, work, health and faith, money, season and market, time and skill, tools and light, likes.
+2. It is the dearest part and decides which staple and vegetables fit.
+3. Saturday is market day, and fresh fish keeps only a short time.
+4. Cooled quickly in a flat bowl, covered, in the cold within two hours, boiled well before eating.
+5. 6 × 120 × 2 = 1,440 g.
+6. Cook only for the day; use eggs, dry beans, dried fish and fresh food that is bought daily.
+[conc]Play the ball again, now with the sheets in hand. If a staple comes three times in a row, the ball falls to the floor. The best sheet stays on the wall for the lessons on money.
+[assi]1. Write a menu for three days for an invented family that has only one gas ring, no refrigerator and little money.
+2. A hostel of 40 students eats beans twice a week, 90 g dry beans a person. How many kilograms are needed for 4 weeks?
+3. Interview the person who cooks at home about favourite "cook once, eat twice" dishes. Are they stored safely?
+Answers:
+2. 40 × 90 = 3,600 g; × 2 = 7.2 kg a week; × 4 = 28.8 kg.
+=== new 2 3
+cov: 4
+top: Food Budgeting
+sub: Why a food budget helps, and what happens without a good one
+min: 40
+care: Money at home is private. Use the invented families only, and do not let students compare what their parents earn.
+[obj]1. define budget and food budget.
+2. explain five uses of a food budget.
+3. read a graph of food money in a month.
+4. describe the dangers of a poor budget for health, peace and debt.
+[mat]30 bottle tops or pebbles as money, a calendar page, chalk in two colours.
+[prev]Students can plan a week's menu and calculate the amounts from it.
+[intro]Give one student 30 pebbles: "This is the food money of a month, one for each day." Tell the days quickly: "A friend comes, five pebbles. Chicken on Friday, six. New drinks, four. A birthday, nine ..." After ten days the hand is empty. Hold up the calendar: "And now it is only the tenth."
+[pres]Step 1: Words. A budget is a plan for money, written before it is spent: what comes in, what goes out. A food budget is the part for food: how much, for which foods, for how long. A plan in the head is a wish; a plan on paper is a budget.
+
+Step 2: What it is good for. Collect and explain.
+1. Food lasts until the next income.
+2. The most needed foods are bought first.
+3. Money for rent, school and health stays free.
+4. One sees where money disappears.
+5. The family can save for a large bag, a stove or a feast.
+6. Less quarrel, for all know the plan.
+A budget is not only for poor people. Hotels, schools and hospitals cannot work a day without one.
+
+Step 3: Two families, one month. Draw the axes of Figure 1 and add the two lines while you tell. Both families have ₦80,000 for food for four weeks. The Danladis plan: 80,000 ÷ 4 = ₦20,000 a week. Left after each week: 60,000; 40,000; 20,000; 0.
+The Ibim family spends as it comes: 35,000 in week 1, 25,000 in week 2, 15,000 in week 3. Left: 45,000; 20,000; 5,000. For week 4 there are ₦5,000. They borrow ₦15,000 and must pay back 10% more:
+15,000 × 0.1 = ₦1,500; together ₦16,500.
+So the next month begins with 80,000 - 16,500 = ₦63,500. Ask, "What will week 4 of that month look like?"
+
+Step 4: Dangers of a poor budget.
+For health: feast in week 1, garri alone in week 4; children and pregnant women suffer first.
+For the purse: debts, interest, dear small packets, no reserve for illness.
+For the store: too much bought, some of it spoils.
+For the family: blame and secrets.
+A budget can also be bad although it is written: too strict, wrong prices, no line for guests or transport, forgotten breakfast, nobody else was asked.
+
+Step 5: When money is really short. No plan can make enough out of too little. Then a family needs help: cheaper protein such as beans, a garden, sharing with neighbours, school meals, a cooperative, advice from a social worker. Asking for help is no shame.
+
+Board summary:
+Budget: a written plan for money before it is spent
+Food budget: how much for food, for which foods, for how long
+Uses: food lasts, needed foods first, other needs covered, leaks are seen, saving, peace
+With plan: 80,000 ÷ 4 = ₦20,000 a week
+Without plan: 35,000 + 25,000 + 15,000 = ₦75,000 gone after 3 weeks; ₦5,000 left
+Loan: 15,000 + 10% = ₦16,500 to pay back
+Dangers: poor food at the end, debt, waste, quarrel
+A budget needs true prices and all in the family.
+[eval]1. What is a food budget?
+2. Give four uses of a food budget.
+3. Look at the graph: how much has each family left after week 2?
+4. Why does a loan for food make the next month harder?
+5. A family has ₦105,000 for food for 30 days. How much can it spend a day, and how much in a week?
+6. Name three faults of a budget that exists on paper and still fails.
+Answers:
+1. A written plan of how much money is used for food, for which foods and for how long.
+2. Any four: food lasts, needed foods first, other needs covered, leaks seen, saving, less quarrel.
+3. The Danladis ₦40,000, the Ibims ₦20,000.
+4. The loan and the interest must be paid back, so less is left for food.
+5. 105,000 ÷ 30 = ₦3,500 a day; 7 × 3,500 = ₦24,500 a week.
+6. Any three: too strict, wrong prices, forgotten lines such as transport or guests, not discussed in the family.
+[conc]Hand the 30 pebbles to another student. The class directs each "spending" and the calendar is turned to the end of the month. How many pebbles are left for a small feast on day 30?
+[assi]1. Write to an invented friend whose food money is always finished in week 3. Give three pieces of advice with reasons.
+2. A family borrows ₦20,000 for food with 15% interest. How much does it pay back?
+3. Draw a graph for a family that has ₦60,000 and spends ₦20,000, ₦15,000, ₦15,000 and ₦10,000 in four weeks.
+Answers:
+2. 20,000 × 0.15 = ₦3,000; ₦23,000.
+3. Points: start 60,000; then 40,000; 25,000; 10,000; 0.
+=== new 2 4
+cov: 4
+top: Food Budgeting
+sub: Managing food money: buying well with what there is
+min: 40
+care: Prices are examples; use those of your market. Do not send students to buy, and let nobody be teased for a cheap choice.
+[obj]1. apply eight ways of making food money last.
+2. compare the price of different sizes.
+3. calculate the gain when families buy together.
+4. use an envelope plan for a month.
+[mat]Four envelopes or folded papers, two bottles of different size, slips with "need" and "wish" foods, chalk.
+[prev]Students know what a food budget is and the dangers of living without one.
+[intro]Show the two bottles. "Mama Ngozi's small bottle of palm oil costs ₦1,800, the large can ₦8,800. Her daughter says the small one is cheap." Let the class vote: cheap or dear? Write both numbers on the board and leave the question open until Step 2.
+[pres]Step 1: Need or wish? Students hold up slips: beans, fizzy drink, oil, biscuits, eggs, fresh leaves, instant noodles, salt. Needs are bought first, wishes with what is left. A wish now and then is allowed, but it stands in the plan.
+
+Step 2: Compare what one litre costs. The small bottle holds 0.75 litre: 1,800 ÷ 0.75 = ₦2,400 a litre. The can holds 4 litres: 8,800 ÷ 4 = ₦2,200 a litre. The can is cheaper by ₦200 a litre, 4 × 200 = ₦800 in all. But it helps only a family that has ₦8,800 today, a cool dark place, and uses 4 litres before it becomes rancid.
+
+Step 3: Buy together. One kilogram of tomatoes costs ₦1,100 at the roadside. A basket of 40 kg costs ₦30,000 at the large market: 30,000 ÷ 40 = ₦750 a kilogram. Five families share: 40 ÷ 5 = 8 kg each for 30,000 ÷ 5 = ₦6,000. At the roadside 8 kg would cost 8 × 1,100 = ₦8,800. Saved: 8,800 - 6,000 = ₦2,800 for each family. Condition: they share on the same day, sort out soft fruits, and cook or dry the rest at once.
+
+Step 4: Envelopes. Take the monthly food money of ₦84,000. First take out the dry goods that are bought once: ₦32,000. The rest, 84,000 - 32,000 = ₦52,000, goes into four envelopes: 52,000 ÷ 4 = ₦13,000 for the fresh food of each week. Draw Figure 1. When an envelope is empty, the next is not opened; one cooks from the store. What is left over goes into a jar for the unexpected. The same can be done with four lines in a notebook or four accounts on a phone.
+
+Step 5: Eight ways. Complete the list with the class.
+1. Eat before shopping. 2. Take a list and keep to it. 3. Buy in season. 4. Compare price for one kilogram or litre. 5. Buy large only what keeps. 6. Replace: beans for some meat, small dried fish for large fresh fish. 7. Grow leaves and pepper in a sack or old basin. 8. Waste nothing.
+Never save on breakfast, clean water, vegetables or cooking time.
+
+Board summary:
+Needs first, wishes from the rest
+Price for one litre = price ÷ litres: 1,800 ÷ 0.75 = ₦2,400; 8,800 ÷ 4 = ₦2,200
+Buying together: 30,000 ÷ 40 = ₦750 a kg; each family saves ₦2,800
+Envelopes: 84,000 - 32,000 = ₦52,000; 52,000 ÷ 4 = ₦13,000 a week
+Eight ways: eat first, list, season, compare, large only if it keeps, replace, grow, no waste
+Never save on breakfast, clean water, vegetables.
+[eval]1. What is the difference between a need and a wish? Give an example of each.
+2. Garri: 5 kg for ₦4,250 or 2 kg for ₦1,900. Which is cheaper for a kilogram?
+3. When is the larger packet no gain?
+4. Four families share a bag of onions of 60 kg for ₦48,000. What does each pay, and for how many kilograms?
+5. How do envelopes protect the last week of the month?
+6. Name two things on which a family must not save.
+Answers:
+1. A need keeps the family healthy, for example beans; a wish is pleasant but can wait, for example a fizzy drink.
+2. 4,250 ÷ 5 = ₦850; 1,900 ÷ 2 = ₦950; the 5 kg are cheaper.
+3. When it spoils, cannot be stored, or the money is needed for other food.
+4. 48,000 ÷ 4 = ₦12,000 for 60 ÷ 4 = 15 kg.
+5. Its money is already set apart and is not touched before.
+6. Any two: breakfast, clean water, vegetables, cooking food through.
+[conc]Vote once more on the small bottle and the large can. This time each voter adds the word "if" and a condition. Let three good conditions be copied.
+[assi]1. Compare two sizes of a food in a shop. Write size, price and the price for 1 kg or 1 litre.
+2. A family has ₦72,000 a month, buys dry goods for ₦28,000 and fills four envelopes. How much is in each?
+3. Write five foods that your area has cheaply this month and a dish for each.
+Answers:
+2. 72,000 - 28,000 = 44,000; 44,000 ÷ 4 = ₦11,000.
+=== new 2 5
+cov: 6
+top: Making a Food Budget
+sub: Factors and seven steps
+min: 40
+care: The Hassan family is invented. Do not collect numbers about the income of real families, not even as homework.
+[obj]1. name the factors that decide the size of a food budget.
+2. put the seven steps of a food budget in order.
+3. calculate the food money for a month, a day and a week.
+4. explain why a reserve belongs in the plan.
+[mat]Seven strips of paper with the steps, a sheet with the Hassans' numbers, chalk.
+[prev]Students know the use of a food budget and ways of making food money last.
+[intro]Write a riddle: "I am made before the market and corrected after it. I have numbers but I am not mathematics. If you forget me, the pot tells you at the end of the month. Who am I?" When someone has solved it, ask, "And which number must be known first of all?"
+[pres]Step 1: What decides the size? Go through the factors with one short example each.
+Income: how much, how often, how sure? A trader's income changes each week, a salary does not.
+Family: number, ages, work, pregnancy, illness, guests.
+Prices: place and season.
+What the family has already: farm, garden, hens, stock in the store.
+Skills and tools: who can bake, dry and store, needs less money.
+Other duties: rent, school, transport, health, savings, help for parents.
+Customs and feasts.
+
+Step 2: Seven steps. Give out the strips; the class puts them in order. Then draw Figure 1.
+1. Write the income for a fixed time.
+2. Take off what must be paid and a small reserve.
+3. Fix the amount for food.
+4. Plan the menus for a week.
+5. Write the foods and amounts; take off what is in the store.
+6. Find the prices and add up.
+7. Compare with step 3 and change until it fits.
+After shopping comes the recording; it is the first step of the next budget.
+
+Step 3: The Hassan family. Father, mother, three children. Income ₦200,000 a month. Rent ₦30,000, school ₦24,000, transport ₦22,000, light, water and phone ₦14,000, health and soap ₦12,000, savings and reserve ₦14,000.
+30,000 + 24,000 + 22,000 + 14,000 + 12,000 + 14,000 = ₦116,000
+200,000 - 116,000 = ₦84,000 for food
+84,000 ÷ 200,000 × 100 = 42% of the income
+84,000 ÷ 30 = ₦2,800 a day; 7 × 2,800 = ₦19,600 a week
+Ask, "Is 42% much?" Families with small incomes use a larger share for food than rich ones, because everybody must eat. There is no right percentage for all.
+
+Step 4: Why a reserve? The Hassans keep ₦14,000 for savings and trouble. If a child falls ill or prices jump, the food money stays untouched. If income falls to ₦180,000, what then? The class suggests: first less transport and phone, then cheaper foods, never less food for the children.
+
+Step 5: Who writes it? All who earn, shop and cook sit together. Children of your age can add up, compare prices and remind. A budget that one person makes in secret is rarely kept.
+
+Board summary:
+Factors: income, family, prices, own farm and stock, skills, other duties, customs
+Steps:
+1. income 2. fixed payments and reserve 3. amount for food 4. menus 5. foods and amounts minus stock 6. prices, add up 7. compare and change
+Then: record
+Hassan family: 200,000 - 116,000 = ₦84,000 for food (42%)
+84,000 ÷ 30 = ₦2,800 a day; 7 × 2,800 = ₦19,600 a week
+The reserve protects the food money.
+[eval]1. Name five factors that decide the size of a food budget.
+2. Which step comes directly after "plan the menus"?
+3. Why is the stock in the store taken off the list?
+4. Income ₦150,000, other payments ₦90,000. Find the food money, its percentage and the amount for a day in a month of 30 days.
+5. Why is recording called the first step of the next budget?
+6. A trader's income changes every week. How can she still plan?
+Answers:
+1. Any five: income, size and ages of the family, prices, own farm and stock, skills, other duties, customs.
+2. Writing the foods and amounts and taking off the stock.
+3. It need not be bought again; old goods are used first.
+4. 150,000 - 90,000 = ₦60,000; 60,000 ÷ 150,000 × 100 = 40%; 60,000 ÷ 30 = ₦2,000.
+5. True prices and amounts of this month make the next plan better.
+6. She plans with the income of a weak week and puts the surplus of good weeks into the reserve.
+[conc]Shuffle the seven strips and time the class: how quickly do they hang in the right order again? Keep the number 19,600 in the notebook; next week we go shopping with it on paper.
+[assi]1. Write the seven steps in your own words for a person who sells roasted corn and never went to school.
+2. An invented family has ₦240,000 and pays ₦144,000 for other things. Find the food money for a month, the percentage, and the money for a week of 7 days in a month of 30 days.
+3. List what a family can produce or do itself to need less food money.
+Answers:
+2. 240,000 - 144,000 = ₦96,000; 96,000 ÷ 240,000 × 100 = 40%; 96,000 ÷ 30 × 7 = ₦22,400.
+=== new 2 6
+cov: 6
+top: Making a Food Budget
+sub: Practical: from the menu to a weekly budget that fits
+min: 80
+care: Prices are examples; a price list of today is better. If students ask prices in the market, they go in daylight, in pairs and with leave, and buy nothing.
+[obj]1. change a week's menu into a list of foods with amounts.
+2. take off the stock and calculate the cost.
+3. bring a budget down to the limit without weakening the meals.
+4. present and defend a budget.
+[mat]Menus of the class from week 2, price list, sheets with a table, calculators or phones without network, chalk.
+[prev]Students know the seven steps, and that the Hassan family may spend ₦19,600 a week.
+[intro]Write on the board: "Shopping list: food." Look satisfied. When the class protests, ask what a shopkeeper would need to know. Turn the protest into column heads: what, how much, price for one, cost.
+[pres]Step 1: The list of the Hassans. Five persons, one week. Their menu has rice five times, yam three times, beans three times, eba four times, eggs, fish, much vegetable and a fruit a day. Build Figure 1 line by line; students multiply before you write.
+Rice 2.5 kg × 1,800 = ₦4,500
+Beans 1.5 kg × 1,900 = ₦2,850
+Yam, one large tuber = ₦2,500
+Garri 2 kg × 900 = ₦1,800
+Eggs 12 × 220 = ₦2,640
+Fresh fish 1 kg = ₦3,200
+Tomatoes, peppers, onions = ₦2,400
+Leaves and okra = ₦1,000
+Oil 0.5 litre × 2,500 = ₦1,250
+Fruit = ₦1,500
+Total: ₦23,640
+
+Step 2: Look into the store. There are still 1 kg of rice and half a litre of oil. Take off 1,800 and 1,250:
+23,640 - 1,800 - 1,250 = ₦20,590
+Limit ₦19,600: too much by 20,590 - 19,600 = ₦990.
+End of the first period.
+
+Step 3: Bring it down. Groups search for ₦990 in four minutes. Allowed: change kind, place, season, amount by a little. Forbidden: strike out breakfast, all fruit or the body-building food. One good answer: instead of 1 kg of fresh fish 200 g of small dried fish for ₦2,400, saves ₦800; fruit in season for ₦1,200 instead of ₦1,500, saves ₦300. New total: 20,590 - 800 - 300 = ₦19,490. Left: ₦110. Ask which nutrient suffers. (None: dried fish holds more protein in each gram, small fish eaten whole also give calcium.)
+
+Step 4: The groups' budget. Each group takes one of the menus from the wall, chooses an invented family, writes list, amounts, prices, stock and total, and sets a limit with 7 days × a daily amount that it can defend. Go round and ask: Is there salt? Fuel to cook with? Transport to the market? Often these are forgotten; write one line "small things and fuel".
+
+Step 5: The family council. Each group presents in two minutes. Two others play grandmother and the youngest child and ask: "Where is my soft food?" "Is there something I like?" The class checks one multiplication of each group by calculator and votes: balanced? clear? inside the limit?
+
+Board summary:
+Columns: food, amount, price for one, cost
+Hassan family: list ₦23,640; stock - 1,800 - 1,250; to buy ₦20,590
+Limit ₦19,600; too much ₦990
+Changes: dried fish for fresh fish, - 800; fruit in season, - 300
+New total: ₦19,490; left ₦110
+Do not strike out breakfast, fruit, vegetables or protein.
+Do not forget salt, fuel and transport.
+[eval]1. Which four columns has a budget list?
+2. Find the cost: 3.5 kg of beans at ₦1,900 and 15 eggs at ₦220.
+3. A list adds up to ₦18,300; stock worth ₦2,450 is in the store. How much money is needed?
+4. The limit is ₦15,000 and the list ₦16,200. Suggest two changes that do not weaken the meals.
+5. Which small costs are often forgotten?
+6. Why did the Hassans not simply leave out the eggs and the fish?
+Answers:
+1. Food, amount, price for one unit, cost.
+2. 3.5 × 1,900 = ₦6,650; 15 × 220 = ₦3,300; together ₦9,950.
+3. 18,300 - 2,450 = ₦15,850.
+4. For example cheaper protein such as beans or dried fish, fruit and vegetables in season, another market, buying together.
+5. Salt, spices, fuel, transport.
+6. The children and the adults need the protein, iron and vitamins.
+[conc]Read the first list, "food", once more and lay beside it the best list of the day. One student explains the difference in the voice of the shopkeeper.
+[assi]1. Finish the budget of your group in a clean copy with a short note on the changes.
+2. Rice costs ₦1,800 a kilogram and rises by 10%. What do 2.5 kg cost now, and how much more is this?
+3. Plan the cheapest good breakfast for five persons that you can find, with a list and the total.
+Answers:
+2. New price 1,980; 2.5 × 1,980 = ₦4,950; 4,950 - 4,500 = ₦450 more.
+=== new 2 7
+cov: 6
+top: Making a Food Budget
+sub: Recording what was spent and correcting the plan
+min: 40
+care: Students do not bring the money notes of their families to school. All pages in class are invented.
+[obj]1. keep a cost record with a running balance.
+2. compare plan and spending in groups of foods.
+3. calculate a change of price in percent.
+4. draw conclusions for the next budget.
+[mat]Ruled paper, five crumpled invented receipts, chalk in two colours.
+[prev]Students can make a weekly food budget and bring it inside a limit.
+[intro]Pull the crumpled receipts out of five pockets, one after the other, and look surprised at each. "The budget said ₦19,600. My purse says nothing at all. Where did it go?" Ask what a shop, a church, a mosque or a football club does so that money can be explained.
+[pres]Step 1: Why write it down? Memory keeps the large sums and forgets the small ones. A record shows the truth without blame; it shows true prices for the next plan; it settles quarrels; it teaches a skill that every trader and every household needs. Write on the same day, keep receipts, note also what was given or came from the farm.
+
+Step 2: The page. Five columns: date, what and how much, cost, left. It is a later week of the Hassans with another menu. Begin with its money, ₦19,600.
+Sat: rice 1.5 kg, 2,700; left 16,900
+Sat: beans 1.5 kg, 2,850; left 14,050
+Sat: fresh fish 1 kg, 3,600; left 10,450
+Mon: tomatoes, peppers, onions, 2,300; left 8,150
+Students calculate each "left" before you write it. The last number must agree with the money in the box. If it does not, somebody forgot a line; this is a matter for searching and not for shouting.
+
+Step 3: Plan and truth. At the end of the week put the lines into four groups and draw Figure 1.
+Staples: plan 8,000, spent 7,400
+Body-building foods: plan 6,500, spent 7,900
+Vegetables and fruit: plan 3,400, spent 3,300
+Oil and small things: plan 1,700, spent 1,700
+Plan: 8,000 + 6,500 + 3,400 + 1,700 = ₦19,600
+Spent: 7,400 + 7,900 + 3,300 + 1,700 = ₦20,300
+Too much: 20,300 - 19,600 = ₦700. It lies in the second group: 7,900 - 6,500 = ₦1,400 more. The staples gave back ₦600 and vegetables ₦100.
+
+Step 4: Ask why. Fish had cost ₦3,200 and now ₦3,600: 400 ÷ 3,200 × 100 = 12.5% dearer. That is no fault of the cook. But a chicken wing snack of ₦1,000 was not planned at all. So there are two answers: change the plan where prices have risen; change the habit where money leaked.
+
+Step 5: The next plan. The class decides: next week dried fish twice; one line of ₦500 for "small joys", so that nobody must hide them; the missing ₦700 comes out of the reserve and not out of breakfast. Repeat each week. After four weeks the family knows its numbers better than any adviser.
+
+Board summary:
+Record: date, what and how much, cost, left. Write on the same day, keep receipts.
+Left = money before - cost
+Plan ₦19,600, spent ₦20,300: ₦700 too much
+Compare by groups: staples - 600, body-building foods + 1,400, vegetables and fruit - 100, small things 0
+Price change % = difference ÷ old price × 100 = 400 ÷ 3,200 × 100 = 12.5%
+Prices rose: change the plan. Money leaked: change the habit.
+A record explains; it does not blame.
+[eval]1. Which columns has a cost record?
+2. A family begins with ₦12,000 and spends ₦3,450, ₦1,800 and ₦2,650. How much is left?
+3. The box holds ₦200 less than the page says. What may have happened, and what do you do?
+4. Eggs rise from ₦200 to ₦230. By what percentage?
+5. Plan ₦5,000 for vegetables, spent ₦4,300. Is this always good news? Explain.
+6. Give two uses of a record for the next budget.
+Answers:
+1. Date, what and how much, cost, left.
+2. 12,000 - 3,450 - 1,800 - 2,650 = ₦4,100.
+3. A line was forgotten or added wrongly; search calmly, check the receipts and the sums.
+4. 30 ÷ 200 × 100 = 15%.
+5. Not always: it is good if prices fell, bad if the family ate too few vegetables.
+6. It gives true prices and amounts, and it shows where money leaks.
+[conc]Smooth the five receipts and let five students enter them in the record on the board. "Now my purse can speak." Which entry would you talk about at the family council?
+[assi]1. Keep a record for one week of anything that you use: water in buckets, pages of paper or your pocket money, if you like. Compare with a plan made on the first day.
+2. Plan: staples ₦6,000, protein ₦5,000, vegetables ₦2,500, others ₦1,500. Spent: ₦6,400, ₦4,700, ₦2,900, ₦1,300. Find both totals and the difference.
+3. Rice rises from ₦1,600 to ₦1,840 a kilogram. Find the rise in percent and name two answers of a wise family.
+Answers:
+2. Plan ₦15,000; spent ₦15,300; ₦300 too much.
+3. 240 ÷ 1,600 × 100 = 15%; for example more garri or yam, buying together, a larger bag if it can be stored.

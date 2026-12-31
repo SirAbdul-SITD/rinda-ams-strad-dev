@@ -1,0 +1,177 @@
+@@ 1 8 | new | Equations
+topic: Equations
+subtopic: Quadratic equations: three methods, nature of the roots, sum and product of the roots
+[objectives]
+1. solve a quadratic equation by factors, by completing the square and by the formula
+2. prove the quadratic formula
+3. use the discriminant to say what kind of roots an equation has
+4. find the sum and the product of the roots without solving
+5. form a new equation from the roots of a given one
+[materials] Chalkboard, squared paper, calculators or square root tables for checking
+[previous_knowledge] Students can factorise simple quadratic expressions and calculate with surds.
+[introduction] "I think of two numbers. Their sum is 10 and their product is 21." (3 and 7, quickly found.) "Now the sum is 10 and the product is 22." Give the class one minute. Nobody finds two whole numbers. "They exist, and at the end of this period you will write them down exactly. The key is one equation: x² − 10x + 22 = 0."
+[presentation]
+Step 1: Choose a method. Example 1: 2x² + 5x − 12 = 0. We look for two numbers with the product 2 × (−12) = −24 and the sum 5: 8 and −3.
+2x² + 8x − 3x − 12 = 0
+(2x − 3)(x + 4) = 0, x = 3/2 or x = −4
+Example 2: x² − 10x + 22 = 0 has no simple factors. Complete the square:
+x² − 10x + 25 = −22 + 25
+(x − 5)² = 3
+x = 5 + √3 or x = 5 − √3. These are the two numbers of the introduction.
+
+Step 2: The formula. Do the same with letters: ax² + bx + c = 0, a ≠ 0.
+x² + (b/a)x = −c/a
+(x + b/2a)² = b²/4a² − c/a = (b² − 4ac)/4a²
+x = [−b ± √(b² − 4ac)]/2a
+Example 3: 3x² − 4x − 2 = 0: x = [4 ± √(16 + 24)]/6 = (4 ± 2√10)/6 = (2 ± √10)/3
+Common mistake: with b = −4 writing −b = −4.
+
+Step 3: The discriminant. D = b² − 4ac stands under the root. It decides:
+D > 0: two different real roots; D = 0: two equal roots; D < 0: no real root.
+Example 4: for which k has x² + kx + 16 = 0 equal roots? k² − 64 = 0, k = 8 or k = −8.
+End of the first period.
+
+Step 4: Sum and product. Let α (alpha) and β (beta) be the roots. Then
+ax² + bx + c = a(x − α)(x − β) = ax² − a(α + β)x + aαβ
+Compare both sides: α + β = −b/a and αβ = c/a.
+Let students test it with example 1: 3/2 − 4 = −5/2 and 3/2 × (−4) = −6. Correct.
+
+Step 5: Working without the roots. Example 5: α and β are the roots of 2x² − 6x + 3 = 0.
+α + β = 3, αβ = 3/2
+α² + β² = (α + β)² − 2αβ = 9 − 3 = 6
+1/α + 1/β = (α + β)/αβ = 3 ÷ 3/2 = 2
+α³ + β³ = (α + β)³ − 3αβ(α + β) = 27 − 27/2 = 27/2
+Common mistake: α² + β² = (α + β)².
+
+Step 6: A new equation. Every quadratic can be written as x² − (sum)x + (product) = 0.
+Example 6: roots α² and β² with the α, β of example 5: sum 6, product (αβ)² = 9/4.
+x² − 6x + 9/4 = 0, or 4x² − 24x + 9 = 0
+
+Board summary:
+Quadratic equation: ax² + bx + c = 0, a ≠ 0
+Methods: factors; completing the square; formula x = [−b ± √(b² − 4ac)]/2a
+x² − 10x + 22 = 0: (x − 5)² = 3, x = 5 ± √3
+Discriminant D = b² − 4ac: D > 0 two different real roots; D = 0 equal roots; D < 0 no real roots
+α + β = −b/a; αβ = c/a
+α² + β² = (α + β)² − 2αβ
+1/α + 1/β = (α + β)/αβ
+α³ + β³ = (α + β)³ − 3αβ(α + β)
+Equation with given roots: x² − (sum of roots)x + (product of roots) = 0
+2x² − 6x + 3 = 0: α² + β² = 6; the equation with the roots α², β² is 4x² − 24x + 9 = 0
+[evaluation]
+1. Solve 3x² + x − 10 = 0 by factors.
+2. Solve x² + 6x + 4 = 0 by completing the square.
+3. Without solving, say what kind of roots 5x² − 2x + 1 = 0 has.
+4. Write down the sum and the product of the roots of 4x² + 12x − 5 = 0.
+5. α and β are the roots of x² − 7x + 5 = 0. Find α² + β² and 1/α + 1/β.
+6. Form the equation whose roots are 2/3 and −4.
+Answers:
+1. (3x − 5)(x + 2) = 0; x = 5/3 or −2
+2. (x + 3)² = 5; x = −3 ± √5
+3. D = 4 − 20 = −16: no real roots
+4. −3; −5/4
+5. 49 − 10 = 39; 7/5
+6. Sum −10/3, product −8/3: 3x² + 10x − 8 = 0
+[conclusion] Point at the equation x² − 10x + 22 = 0 again. One student checks the sum of 5 + √3 and 5 − √3, another the product. (10; 25 − 3 = 22.) Ask: "Which method would you choose for x² − 9 = 0, for x² − 9x = 0 and for x² − 9x + 1 = 0?" (Root on both sides; common factor; formula.)
+[assignment]
+1. Solve 2x² − 7x + 4 = 0 by the formula and leave the roots in surd form.
+2. For which values of m has mx² + 12x + 9 = 0 two different real roots?
+3. α and β are the roots of 3x² − 6x + 1 = 0. Find (α − β)².
+4. For the α and β of question 3 form the equation with the roots α + 1 and β + 1.
+5. One root of x² − 12x + c = 0 is three times the other. Find both roots and c.
+Answers:
+1. x = (7 ± √17)/4
+2. 144 − 36m > 0, m < 4, and m ≠ 0
+3. (α + β)² − 4αβ = 4 − 4/3 = 8/3
+4. Sum 4, product 1/3 + 2 + 1 = 10/3; 3x² − 12x + 10 = 0
+5. 4α = 12, α = 3, β = 9, c = 27
+
+@@ 1 9 | new | Equations; Surds
+topic: Equations
+subtopic: Three unknowns; one linear with one quadratic equation; the graph; equations with square roots
+[objectives]
+1. solve three linear equations with three unknowns
+2. solve one linear equation together with one quadratic equation
+3. explain with a graph and with the discriminant how many solutions there are
+4. solve an equation with square roots and refuse false solutions
+[materials] Graph board or squared paper, ruler, chalkboard, a rope 34 m long or a sketch
+[previous_knowledge] Students can solve two linear equations by elimination and substitution, solve quadratic equations and calculate with surds.
+[introduction] "Mr Danladi has 34 m of fence for a rectangular vegetable bed. The path from one corner to the opposite corner is to be exactly 13 m long. How long and how wide is the bed?" Let students try pairs with the sum 17: 10 and 7, 11 and 6 ... Test each with Pythagoras. "Guessing works when the numbers are kind. We want a way that always works."
+[presentation]
+Step 1: Three unknowns. Remove one unknown twice, then two equations are left. Example 1:
+(1) x + y + z = 9
+(2) 2x − y + z = 7
+(3) x + 2y − z = 8
+(1) + (3): 2x + 3y = 17
+(2) + (3): 3x + y = 15, so y = 15 − 3x
+2x + 45 − 9x = 17, x = 4, y = 3, and from (1) z = 2
+Check in (2): 8 − 3 + 2 = 7. Correct.
+Common mistake: removing z the first time and y the second time.
+
+Step 2: One linear, one quadratic. Always start with the linear equation and substitute. The fence:
+x + y = 17 and x² + y² = 169
+y = 17 − x
+x² + 289 − 34x + x² = 169
+x² − 17x + 60 = 0
+(x − 5)(x − 12) = 0
+x = 5, y = 12 or x = 12, y = 5: the bed is 12 m by 5 m.
+
+Step 3: With a product. Example 2: 2x − y = 1 and x² − xy + y² = 7.
+y = 2x − 1
+x² − x(2x − 1) + (2x − 1)² = 7
+3x² − 3x − 6 = 0
+x² − x − 2 = 0, x = 2 or x = −1
+Put x into the linear equation: (2, 3) and (−1, −3). Write the answers in pairs.
+End of the first period.
+
+Step 4: The picture. Example 3: y = x² − 4x + 5 and y = x + 1.
+x² − 4x + 5 = x + 1, x² − 5x + 4 = 0, x = 1 or 4: points (1, 2) and (4, 5)
+Draw Figure 1. The solutions are the points where line and curve meet. Now slide the line down: y = x + k.
+x² − 5x + 5 − k = 0, D = 25 − 4(5 − k) = 5 + 4k
+D > 0: two points; D < 0: none; D = 0, k = −5/4: one point (5/2, 5/4), the line is a tangent.
+
+Step 5: Square roots. Example 4: √(2x + 7) − 2 = x. Leave the root alone, then square.
+√(2x + 7) = x + 2
+2x + 7 = x² + 4x + 4
+x² + 2x − 3 = 0, x = 1 or x = −3
+Test: x = 1: √9 − 2 = 1, correct. x = −3: √1 − 2 = −1, not −3. Only x = 1.
+Squaring can bring in a false solution, because 1² = (−1)². So always test.
+Example 5: √(x + 12) − √x = 2
+x + 12 = 4 + 4√x + x
+√x = 2, x = 4. Test: √16 − √4 = 2. Correct.
+
+Board summary:
+Three unknowns: remove the SAME unknown from two pairs of equations, solve for two unknowns, go back for the third.
+Linear with quadratic: make x or y the subject of the LINEAR equation, substitute, solve, answer in pairs.
+x + y = 17, x² + y² = 169: x² − 17x + 60 = 0; (5, 12), (12, 5)
+2x − y = 1, x² − xy + y² = 7: (2, 3), (−1, −3)
+Line and curve: D > 0 two points, D = 0 tangent, D < 0 no common point
+y = x² − 4x + 5 and y = x + 1: (1, 2), (4, 5)
+Square roots: leave one root alone, square, solve, TEST.
+√(2x + 7) − 2 = x: x = 1 (refuse −3)
+(2 + √x)² = 4 + 4√x + x
+[evaluation]
+1. Solve x + y + z = 6, x − y + z = 2, 2x + y − z = 1.
+2. Solve x + y = 7 and xy = 10.
+3. Solve y = 2x − 3 and x² + y² = 5.
+4. In how many points does the line y = 2x meet the curve y = x² + 1?
+5. Solve √(5x − 1) = 7.
+6. Solve √(x + 6) = x and name the false solution.
+Answers:
+1. (1) − (2): y = 2; then x + z = 4 and 2x − z = −1: x = 1, z = 3
+2. (2, 5) and (5, 2)
+3. 5x² − 12x + 4 = 0, (5x − 2)(x − 2) = 0; (2, 1) and (2/5, −11/5)
+4. x² − 2x + 1 = 0, D = 0: one point (1, 2)
+5. x = 10
+6. x² − x − 6 = 0; x = 3 (−2 is false)
+[conclusion] Let one student stand for the curve with the arms in a U and another hold a ruler as the line. The class calls "two, one, none" while the ruler sinks. Then ask: "Which part of the calculation knows this number?" (The discriminant.)
+[assignment]
+1. A trader sells 1 tin of milk, 2 loaves and 1 soap for 4,400 naira; 2 tins and 1 loaf for 3,600 naira; 1 loaf and 2 soaps for 2,400 naira. Find the price of each.
+2. Solve 3x + y = 7 and x² + y² = 13.
+3. For which c is y = 3x + c a tangent of y = x² + x + 2?
+4. Solve √(3x + 1) − √(x − 1) = 2 and test all results.
+Answers:
+1. m + 2l + s = 4,400, 2m + l = 3,600, l + 2s = 2,400: milk 1,100, loaf 1,400, soap 500 naira
+2. 10x² − 42x + 36 = 0, 5x² − 21x + 18 = 0; x = 3, y = −2 or x = 6/5, y = 17/5
+3. x² − 2x + 2 − c = 0, D = 4 − 8 + 4c = 0, c = 1
+4. 3x + 1 = 4 + 4√(x − 1) + x − 1, so x − 1 = 2√(x − 1), x² − 6x + 5 = 0; x = 1: 2 − 0 = 2, correct; x = 5: 4 − 2 = 2, correct. Both are solutions.

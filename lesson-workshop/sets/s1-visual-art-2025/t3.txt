@@ -1,0 +1,234 @@
+=ad s1-visual-art-1-10 3 1 | Indigenous Nigerian Artforms;Famous Traditional Nigerian and Foreign Artists
+@P In JSS 3 students compared the heads of Nok, Ife and Benin; this year they have modelled in clay.
+=keep s1-visual-art-2-01 3 2 | Indigenous Nigerian Artforms
+=keep s1-visual-art-2-02 3 3 | Indigenous Nigerian Artforms
+=keep s1-visual-art-2-03 3 4 | Indigenous Nigerian Artforms
+=keep s1-visual-art-2-04 3 5 | Indigenous Nigerian Artforms
+=new 3 6 80 | Global Artforms | A Journey through the World's Art | Five stations: star patterns, ink, dots, walls and masks
+@O describe five artforms from different parts of the world.
+name material, place and purpose of each.
+construct an eight-pointed star.
+paint a bamboo with one brush and one colour.
+compare two artforms by likeness and difference.
+@M A map of the world if there is one, compass or round lid, ruler, pencil, black poster colour, round brush, water, paper, cotton buds or sticks for dots.
+@P Students know old Nigerian art, digital and abstract art, and how to describe a work with terms.
+@I Name five things in the room: paper, ink, a printed shirt, a chair, a mirror. "Which people of the world invented paper?" (China.) "Who printed on cloth?" (Many, in many places.) "Our own table is already full of the world. Today we travel with a brush instead of a passport."
+@S Step 1: How to travel. Global artforms are kinds of art from all parts of the world. At each station we ask four questions: Where? Of what? For what? What can I learn? We do not ask, "Is it strange?" To others our own art is far away.
+
+Step 2: Station 1, star patterns. From Morocco to India, and also in the north of Nigeria, artists of the Muslim world cover walls, doors, tiles and books with geometric patterns, plants and beautiful writing. In places of prayer there are as a rule no pictures of people or animals. The pattern has no beginning and no end; it can grow for ever. Draw Figure 1: a circle with radius 6 cm, two squares in it, the second turned by 45 degrees, make a star with eight points. Students construct it and repeat it with a neighbour's star.
+
+Step 3: Station 2, ink. In China painters have worked for more than a thousand years with brush, black ink and water on silk or paper. Mountains, bamboo, birds and writing come from the same brush. Empty paper is mist or sky. The stroke cannot be mended, so the painter first looks long and then paints fast. Try it: a stem from below in four strokes with small gaps, thin branches, leaves pressed down and pulled to a point. Dark near, pale far. One colour is enough.
+
+End of the first period.
+
+Step 4: Station 3, dots. The first peoples of Australia have painted and engraved rocks for many thousands of years, and drawn signs in sand and on the body. In 1971 men at Papunya in the desert began to paint such signs on boards with acrylic colour; many covered the ground with dots. Circles, tracks and lines can tell of water places and journeys of ancestors. Some stories may be told only by those who own them. So we do not copy their signs. We take only the idea: draw your own way to school from above, with dots and signs invented by you.
+
+Step 5: Station 4, walls that speak. In Mexico, from the 1920s, painters such as Diego Rivera covered public buildings with large murals on work, history and rights, so that also people who could not read had a book on the wall. What would a wall in our town tell?
+
+Step 6: Station 5, masks. In many parts of Africa, but also in Japan, Indonesia and among peoples of North America, masks are worn in dance, theatre or ceremony. A mask in a glass case is only a third of the work; the costume, music and dancer are missing. Compare in pairs, with a table of two columns, two of the five stations: material, place, purpose, line and colour, one likeness, one difference.
+
+Board summary:
+Global artforms: kinds of art from all parts of the world.
+Four questions: Where? Of what? For what? What can I learn?
+1 Star patterns: Muslim world, Morocco to India, also northern Nigeria; geometry, plants, writing. Star: two squares in a circle, one turned by 45 degrees (Figure 1).
+2 Ink: China; brush, ink, water; empty paper is mist.
+3 Dots and signs: Australia; Papunya 1971; some stories are not for all.
+4 Murals: Mexico, from the 1920s, Diego Rivera; a book on the wall.
+5 Masks: Africa, Japan, Indonesia, North America; belong to dance.
+Respect: take the idea, not the sacred sign.
+@E 1. Name five artforms of the lesson and a place for each.
+2. How is an eight-pointed star constructed?
+3. What does empty paper mean in Chinese ink painting?
+4. Why do we not copy the signs of Australian painters?
+5. Why did painters in Mexico choose public walls?
+6. "A mask in a museum is only a third of the work." Explain.
+Answers:
+1. Star patterns (Morocco to India), ink painting (China), dots and signs (Australia), murals (Mexico), masks (e.g. Africa, Japan).
+2. Draw a circle and in it two equal squares, the second turned by 45 degrees.
+3. Mist, sky or water.
+4. Some belong to people and stories that are not for everybody.
+5. So that all, also those who could not read, could see their history and rights.
+6. Costume, music and dance are missing.
+@C Fix stars, bamboos and maps of dots in three groups on the wall. Each student says one thing that he or she wants to take home from the journey.
+@A 1. Colour your star so that a net of light and dark appears, and repeat it four times.
+2. Paint a plant from your compound with one brush and black only, with dark, middle and pale strokes.
+3. Write eight sentences: a mural for our market. What does it show, where, and why there?
+=new 3 7 80 | Famous Traditional Nigerian and Foreign Artists | Masters with and without a Name | Workshops of Nok, Igun, Akwete and Adire; Leonardo, Michelangelo, Dürer and Hokusai
+@O explain why many old Nigerian artists are known only by their workshop.
+describe the work of four Nigerian centres.
+describe four foreign masters with one work each.
+match works, materials and makers.
+write a museum label that honours an unknown maker.
+@M Eight cards with names, chalkboard, paper, pencil, a small piece of woven or dyed cloth, a print made in class.
+@P Students know Nok, Ife and Benin, adire, relief printing and the journey through the world's art.
+@I Write two labels on the board. "Drawing of a hare. Albrecht Dürer, 1502." and "Head. Artist unknown, Nigeria." Ask, "Which one had a name in his lifetime?" (Both.) "What has happened to the second name?" Collect: nobody wrote it down, the traveller did not ask, the work was taken away.
+@S Step 1: Name or workshop. In Europe from about 1400 artists more and more signed their works. In Nigeria a work usually belonged to a family, guild or court; people at home knew who had made it, but collectors seldom wrote it down. So today we honour workshops as well as persons. "Unknown" means unknown to us.
+
+Step 2: Four Nigerian centres.
+Nok, central Nigeria, about 2,000 years ago and older: terracotta figures, hollow, with pierced eyes. No name has come down to us.
+Igun Street, Benin City: the guild of brass casters, Igun Eronmwon, worked for the Oba with lost wax. The craft goes from father to son; members still cast there today.
+Akwete, Abia State: women weave wide cotton cloth on an upright loom, with patterns in extra threads. Tradition names Dada Nwakwata, a weaver of the late 19th century, as the one who made it famous; weaving in the region is older.
+Adire: women dyers of Abeokuta, Ibadan and Osogbo; the pattern has a name, the painter often not.
+
+End of the first period.
+
+Step 3: Four foreign masters. Make a table with the class, as in Figure 1.
+Leonardo da Vinci (Italy, 1452 to 1519): painter, engineer, a man who wanted to know everything. Mona Lisa: soft change from light to shadow, sfumato. Thousands of pages with drawings of bodies, water and machines.
+Michelangelo (Italy, 1475 to 1564): sculptor, painter, architect. The marble David, more than 5 m high; the painted ceiling of the Sistine Chapel.
+Albrecht Dürer (Germany, 1471 to 1528): drawings from nature, such as a young hare in water colour (1502), and woodcuts that travelled through Europe, signed with A and D. In 1515 he made a woodcut of a rhinoceros that he had never seen, from a report; so it wears plates like armour.
+Hokusai (Japan, 1760 to 1849): colour woodcuts. "The Great Wave" of about 1831 shows a huge wave and far behind a small Mount Fuji. Many copies were sold at a low price; later his prints taught painters in Europe.
+
+Step 4: What can I learn? Four exercises of four minutes, in our own subjects and not as copies: soft shadow on a cup (Leonardo); a hand with strong muscles (Michelangelo); a chicken feather with every hair (Dürer); a large thing in front, a tiny one behind (Hokusai).
+
+Step 5: A label with honour. Compare: "Cloth, Nigeria." and "Wrapper with woven pattern. Made by a woman weaver of Akwete, Abia State; her name was not written down. Cotton, upright loom." Each student writes such a label for one of the four Nigerian centres. Then ask at home for the name of one maker, a potter, weaver, carver or smith, and write it down with date and place. That is how history is made.
+
+Board summary:
+Many old artists are known only by their workshop, because names were not written down.
+Nok: terracotta. Igun Street, Benin City: brass casters of the Oba, lost wax. Akwete, Abia State: women weavers, upright loom; Dada Nwakwata. Adire: women dyers, indigo and resist.
+Leonardo (1452 to 1519): Mona Lisa, sfumato, notebooks.
+Michelangelo (1475 to 1564): David, Sistine ceiling.
+Dürer (1471 to 1528): hare, woodcuts, sign AD.
+Hokusai (1760 to 1849): Great Wave, colour woodcut.
+Table: Figure 1.
+A good label names maker, place, material, or says honestly what is not known.
+@E 1. Why are many traditional artists called "unknown" today?
+2. Who are the Igun Eronmwon?
+3. What do women in Akwete make, and on which loom?
+4. Match: Mona Lisa, David, young hare, Great Wave with their makers.
+5. What is sfumato?
+6. Why does Dürer's rhinoceros look like a knight in armour?
+7. Which two of the four foreign masters worked much with woodcut?
+Answers:
+1. Their names were known at home, but collectors and travellers did not write them down.
+2. The guild of brass casters in Benin City, who worked for the Oba.
+3. Wide cotton cloth with patterns, on an upright loom.
+4. Leonardo; Michelangelo; Dürer; Hokusai.
+5. A very soft change from light to shadow.
+6. He never saw one; he worked from a report.
+7. Dürer and Hokusai.
+@C Shuffle the cards. Eight students each hold one and say a sentence as if they were the person or the workshop, without the name. The class calls it.
+@A 1. Interview an old craftsperson or a relative: name, place, material, who taught him or her. Write eight sentences.
+2. Draw one thing from nature as exactly as you can and sign it with a sign made of your first letters.
+3. Compare Akwete cloth and a Japanese woodcut in four points: material, tool, many copies or one, use.
+=new 3 8 80 | Famous Contemporary Nigerian and Foreign Artists | Artists of Our Time | Seven artists, their materials and their questions
+@O explain what contemporary art is.
+name five Nigerian or Nigeria-based artists of today with their materials.
+describe the art of Picasso and Kusama.
+match a work with its question.
+plan a work that uses one way of working for a theme of one's own.
+@M Seven cards with facts, clean bottle caps or paper rings, thin string, paper, pencil, colour.
+@P Students know the old centres, abstract art, printing, adire and the foreign masters.
+@I Lay sixteen clean caps on the table. "Rubbish or treasure?" Join four of them with string so that they fold like cloth. "In Nsukka an artist looked at such caps for a long time. Today museums on several continents hang them on their best walls. What did he see that we did not see?"
+@S Step 1: The word. Contemporary art is art of our own time. It uses every material, old and new, and often begins with a question and not with a beautiful thing. We ask of each artist: What is the material? What is the question? (The questions below are our own reading, not words of the artists.)
+
+Step 2: Five from Nigeria. Draw Figure 1, a table, and fill it.
+Nike Davies-Okundaye (born 1951, from Ogidi in Kogi State): textile artist. She learned adire from the women of her family, has helped to bring it back to life and has founded art centres. Question: How does an old craft stay alive?
+Bruce Onobrakpeya (born 1932, from Agbarha-Otor in Delta State): printmaker, one of the Zaria group of 1958, which joined Nigerian and foreign ways. He invented deep-relief ways of printing, among them the plastograph, and began the Harmattan Workshop in 1998. Question: How can a print tell our stories?
+Peju Alatise (from Lagos): trained as an architect, sculptor and writer. "Flying Girls": eight life-size girls with wings, for children who must work in the houses of others. Question: What does a child dream of?
+Victor Ehikhamenor (from Uwessan in Edo State): painter and maker of installations. He fills whole surfaces with signs and lines that remember painted walls at home. Question: Who writes our history?
+El Anatsui (born 1944 in Ghana; came to teach at Nsukka in 1975): thousands of metal caps joined with copper wire to hangings that fall like cloth. Question: What can waste become?
+
+End of the first period.
+
+Step 3: Two from far away.
+Pablo Picasso (Spain, worked in France, 1881 to 1973): with Georges Braque he began Cubism, in which a thing is shown from several sides at once; African sculpture had helped him to see so. He belongs to modern art, the time before ours.
+Yayoi Kusama (Japan, born 1929): dots, pumpkins and rooms with mirrors in which the visitor seems to stand in endless space. Question: Where do I end?
+
+Step 4: Guess. Read a card without the name; groups name artist and material: "wings", "dots and mirrors", "caps and wire", "indigo and hand", "signs over everything", "deep print", "two faces in one".
+
+Step 5: One way, your theme. We do not copy a work. We borrow a way of working and name it. Choose:
+join: 5 × 5 = 25 paper rings or caps to a sheet that folds;
+cover: one shape filled to the edge with signs that you invent;
+repeat: one dot in five sizes, until the paper seems to move;
+turn: one cup seen from three sides in one drawing.
+Theme: something that our town throws away or forgets. Write under it: title, material, "way of working after ...".
+
+Step 6: Talk. "I chose ... because ... . My question is ... ." The class answers the question and does not only praise.
+
+Board summary:
+Contemporary art: art of our own time; every material; often begins with a question.
+Nike Davies-Okundaye: adire, art centres. Bruce Onobrakpeya: prints, plastograph, Harmattan Workshop. Peju Alatise: sculpture, "Flying Girls". Victor Ehikhamenor: signs over whole surfaces. El Anatsui: metal caps and copper wire, Nsukka.
+Pablo Picasso (1881 to 1973): Cubism; modern art. Yayoi Kusama: dots and mirrors.
+Table: Figure 1.
+Borrow a way of working, name it, use your own theme; never copy a work.
+@E 1. What is contemporary art?
+2. Which artist is known for adire and has founded art centres?
+3. What is special about the prints of Bruce Onobrakpeya?
+4. Describe the material and the effect of El Anatsui's hangings.
+5. How many figures belong to "Flying Girls", and for whom do they stand?
+6. Why is Picasso called modern and not contemporary?
+7. A student glues 12 rows of 15 caps. How many caps does she need?
+Answers:
+1. Art of our own time, in every material, often beginning with a question.
+2. Nike Davies-Okundaye.
+3. They are printed in deep relief, for example by his plastograph.
+4. Metal caps joined with copper wire; they hang and fold like shining cloth.
+5. Eight; for children who must work in the houses of others.
+6. He worked in the time before ours; he died in 1973.
+7. 12 × 15 = 180 caps.
+@C Pick up the four joined caps again. "What did he see?" Three students answer in one sentence each, with the word material and the word question.
+@A 1. Finish your work and write the label with "way of working after ...".
+2. Find out about an artist or maker who lives near you: material, place, question. Ask politely and write six sentences.
+3. Which question of the lesson would you like to answer in a work? Make two sketches.
+@W Caps are collected clean and washed; caps with sharp edges are left out. Holes are bored by the teacher. For small hands and for all who have no caps, rings of paper do the same work.
+=keep s2-visual-art-2-09 3 9 | Museum and Gallery
+=ad s2-visual-art-2-10 3 10 | Careers in Visual Arts
+@P Students have drawn, painted, printed and modelled this year and know several Nigerian artists and what they work with.
+@C~
+<<<Remind them to start a portfolio this week.>>>Remind them to put their best work of this week into the portfolio.
+=new 3 11 80 | Entrepreneurship Skills and Process | From Studio to Customer | Skills, steps and sums of a small art business
+@O define an art entrepreneur and name six skills.
+order the seven steps from idea to repeat customer.
+calculate cost, price and profit of a print series.
+write an offer and an answer to a customer.
+prepare a stall for a school exhibition with sale.
+@M Chalkboard, prints or cards made in class, paper, a cash book with four columns, small labels.
+@P Students can print an edition, know careers in art, copyright and a simple contract.
+@I Tell of two friends in Yenagoa. "Ebiere prints wonderful cards. They lie in a box under her bed. Tari prints simple ones. On Fridays he stands at the post office; on Saturdays he writes down which ones people touched but did not buy." Ask, "Who is the better artist? Who is the better entrepreneur? What would happen if they talked to each other?"
+@S Step 1: The word. An entrepreneur sees a need, brings people, material and money together to meet it, and carries the risk. An art entrepreneur does so with drawing, print, cloth, clay, photograph or design. Skills: seeing what people need, planning time, counting, speaking and listening, keeping promises, learning from failure. Students mark for themselves in secret: which is my strongest, which my weakest?
+
+Step 2: Seven steps. Draw Figure 1.
+1. Look: who needs what? 2. Idea: one product with your own style. 3. Trial: make three, ask ten people. 4. Count: cost and price. 5. Make: a small number, equal quality. 6. Offer and sell. 7. Care: ask, thank, improve. Then again from step 1.
+Whoever begins with step 5 has a box under the bed.
+
+Step 3: Need and style. Ebiere asks at a school, a church hall, a wedding planner and a shop for visitors. Result: people look for cards with Nigerian motifs and names in local languages. She chooses greeting cards with a two-colour relief print, a series of five river birds. Groups find a product for one of these: naming ceremonies, small shops without a sign, a clinic for children, visitors of our town.
+
+End of the first period.
+
+Step 4: Count. A series of 60 cards: card and envelopes ₦6,000, ink ₦2,400, block ₦1,600, work 10 hours at ₦500 = ₦5,000, stall and transport ₦3,000. Cost: 6,000 + 2,400 + 1,600 + 5,000 + 3,000 = ₦18,000. One card: 18,000 ÷ 60 = ₦300. She expects that 10% are spoilt: 60 - 6 = 54 good ones. So a good card costs 18,000 ÷ 54 = about ₦333. She sells at ₦500: 54 × 500 = ₦27,000. Profit: 27,000 - 18,000 = ₦9,000, and her work of ₦5,000 is paid already. "What if a shop wants 20% of the price for each card sold?" 500 × 20 ÷ 100 = ₦100; ₦400 are left. Still more than ₦333.
+
+Step 5: Offer. An offer says what, material, size, number, price, time, how to order. Write: "Five river birds of the Delta. Two-colour print by hand on strong card, 15 cm × 10 cm, with envelope. ₦500 each, set of five ₦2,300. Your own text inside: ₦50 more. Three working days." Then practise answers. "Too dear!" "You may take one instead of five; each is printed by hand." "Can you print this famous cartoon?" "That drawing belongs to somebody else. I can design one for you."
+
+Step 6: The school exhibition with sale. Groups take tasks: hanging and labels, prices, cash box with two persons, guides, thanks. Cash book: date, what, in, out. Agree before the sale who gets what, for instance 70% for the maker, 30% for new material. A print sold at ₦1,500: 1,500 × 70 ÷ 100 = ₦1,050 and ₦450.
+
+Board summary:
+Entrepreneur: sees a need, brings people, material and money together, carries the risk.
+Skills: seeing needs, planning, counting, speaking and listening, keeping promises, learning.
+Steps (Figure 1): look, idea, trial, count, make, offer and sell, care.
+60 cards cost ₦18,000; 54 good ones: about ₦333 each. Sold at ₦500: 27,000 - 18,000 = ₦9,000 profit.
+Shop share 20%: ₦100; ₦400 left.
+Offer: what, material, size, number, price, time, how to order.
+Sale at school: labels, prices, cash box with two persons, cash book; 70% maker, 30% material.
+Own designs only.
+@E 1. What is an art entrepreneur?
+2. Name four skills that he or she needs.
+3. Put in order: count, trial, make, look, care, offer and sell, idea.
+4. A series of 40 bookmarks costs ₦6,000; 4 are spoilt. What does a good one cost?
+5. They are sold at ₦250. Find income and profit.
+6. What belongs in an offer?
+7. A customer wants a copy of a stranger's design. What do you answer?
+Answers:
+1. A person who sees a need, brings people, material and money together to meet it with art, and carries the risk.
+2. Any four from the board.
+3. Look, idea, trial, count, make, offer and sell, care.
+4. 6,000 ÷ 36 = about ₦167.
+5. 36 × 250 = ₦9,000; 9,000 - 6,000 = ₦3,000.
+6. What, material, size, number, price, time, how to order.
+7. That it belongs to someone else, and that you can design a new one.
+@C Ebiere and Tari open a firm. The class shares out the seven steps between the two and gives reasons. Last sentence of the year, for the portfolio: "People may need my art for ...".
+@A 1. Find a need in your street that can be met with drawing, print, cloth or clay. Describe the product in five sentences.
+2. 50 painted key holders cost ₦12,500; 5 are spoilt; the price is ₦450. Find the cost of a good one, the income and the profit.
+3. Write an offer for a hand-painted sign for a hairdresser in at most 40 words.
+Answers:
+2. 12,500 ÷ 45 = about ₦278; 45 × 450 = ₦20,250; 20,250 - 12,500 = ₦7,750.
+@W Money of a school sale is counted by two students and the teacher and written down at once. No student sells in the street alone; parents agree beforehand. Personal telephone numbers do not stand on the cards.

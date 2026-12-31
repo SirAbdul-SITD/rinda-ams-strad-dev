@@ -1,0 +1,576 @@
+=new 2 1 80 | Food Nutrients | Food Nutrients | Classes, functions and sources; comparing foods for the family purse
+@O name the six classes of nutrients and give the function of each.
+sort common foods by their main nutrient.
+tell energy-giving, body-building and protective foods apart.
+compare foods by their protein and by the cost of it.
+@M Six cards with the names of the nutrients, foods or empty packets brought by students (beans, rice, crayfish, orange, palm oil, salt), chalkboard, ruler.
+@P Students know from Junior Secondary School that food gives energy, builds the body and protects it.
+@I Two market baskets stand on the table (or on the board). Basket A: yam, garri, bread, sugar. Basket B: rice, beans, ugu, oranges, a little palm oil, crayfish. "Both cost the same. Both fill the stomach. After six months the children of one house are strong, those of the other are pale and often ill. Which house bought A, and what was missing in it?" Collect guesses only.
+@S Step 1: What a nutrient is. A nutrient is a substance in food that the body uses for energy, for growth and repair, or for staying healthy. Food is what we see on the plate, nutrients are what the body takes out of it. Most foods hold several, but one often stands out.
+
+Step 2: The six classes. Hang up the cards; students bring a food to each card and say the function.
+1. Carbohydrates: energy. Yam, rice, millet, plantain, garri.
+2. Proteins: growth and repair. Beans, fish, eggs, meat, milk, groundnuts.
+3. Fats and oils: much energy in a small amount, warmth; they carry vitamins A, D, E and K. Palm oil, groundnut oil, butter.
+4. Vitamins: protect and regulate. Vitamin A for the eyes and skin: palm oil, carrots, ugu. Vitamin C for gums and wounds: oranges, guava, pepper. B vitamins help to use energy: beans, whole grains.
+5. Minerals: calcium for bones and teeth (milk, small fish eaten with bones); iron for the blood (liver, beans, green leaves); iodine for the thyroid gland (iodised salt, sea fish).
+6. Water: carries things round the body and cools it.
+Fibre from leaves, fruits and whole grains is not taken up, but it keeps the bowels moving.
+
+Step 3: Three working groups. Energy-giving foods: carbohydrates and fats. Body-building foods: proteins. Protective foods: vitamins and minerals. Call out a food, students show one, two or three fingers for the group: groundnut oil (1), eggs (2), pawpaw (3), millet (1), crayfish (2). "Beans may be 1 or 2. Why?" (They hold much starch and much protein.)
+End of the first period.
+
+Step 4: Compare foods. Draw Figure 1, the protein in 100 g. The numbers are about right; they change with kind and season. "Which foods build best?" (Groundnuts and dry beans.) Point out: dry beans take up water. 100 g of dry beans become about 250 g when cooked, so 100 g of cooked beans have only 22 ÷ 2.5 = 8.8 g.
+
+Step 5: The price of protein. With invented prices for 100 g: dry beans ₦154, fresh fish ₦360, eggs ₦390. What do 10 g of protein cost?
+Beans: 154 ÷ 22 × 10 = ₦70.
+Fish: 360 ÷ 18 × 10 = ₦200.
+Eggs: 390 ÷ 13 × 10 = ₦300.
+Beans are the cheapest. Rice and beans together give a better protein than each alone, because what one lacks the other brings. Students then find the prices of their own market.
+
+Step 6: Improve basket A. Groups may take out two things and add three. They read out the new basket and name for each food the nutrient. A good answer: less sugar and bread; add beans, a green leaf vegetable and oranges.
+
+Board summary:
+Nutrient: a substance in food that the body uses for energy, growth and repair, or health.
+1. Carbohydrates: energy (yam, rice)
+2. Proteins: growth and repair (beans, fish, eggs)
+3. Fats and oils: much energy, warmth (palm oil)
+4. Vitamins: A eyes, C gums and wounds, B use of energy
+5. Minerals: calcium bones, iron blood, iodine thyroid gland
+6. Water: transport, cooling
+Fibre keeps the bowels moving.
+Groups: energy-giving, body-building, protective.
+Protein in 100 g: Figure 1.
+Cost of 10 g of protein: beans ₦70, fish ₦200, eggs ₦300 (invented prices)
+Rice and beans together: better protein.
+@E 1. What is a nutrient?
+2. Name the six classes of nutrients.
+3. Which nutrient is mainly missing in a meal of yam and palm oil? Add one food.
+4. State the function of iron and one source of it.
+5. A food has 20 g of protein in 100 g. 100 g cost ₦240. What do 10 g of protein cost?
+6. Put in the right group: millet, okro, dried fish, groundnut oil.
+7. Why is it good to eat rice and beans together?
+Answers:
+1. A substance in food that the body uses for energy, for growth and repair, or for staying healthy.
+2. Carbohydrates, proteins, fats and oils, vitamins, minerals, water.
+3. Protein; for example beans, fish or egg.
+4. It is needed for the blood; for example liver, beans, green leaves.
+5. 240 ÷ 20 × 10 = ₦120.
+6. Energy-giving: millet, groundnut oil; protective: okro; body-building: dried fish.
+7. What one protein lacks the other brings; the mixture serves the body better.
+@C Come back to the two baskets. One student speaks for the children of house A: "What we needed was ..." The class adds the names of the nutrients.
+@A 1. Write down what you ate yesterday. Mark each food with the number of its main nutrient, 1 to 6. Which class was rare?
+2. Ask in the market for the price of 1 kg of beans and 1 kg of one kind of fish. What do 100 g of each cost?
+3. Four people each eat 60 g of dry beans. How much protein is this for all, at 22 g in 100 g?
+4. Draw three columns, energy-giving, body-building and protective, with five local foods in each.
+Answers:
+3. 4 × 60 = 240 g; 240 × 22 ÷ 100 = 52.8 g.
+=new 2 2 80 | Nutritional needs of family members | Nutritional Needs of the Family | Babies, children, adolescents, adults, mothers, older and sick people, and a day's menu for them
+@O explain five things that decide what a person needs to eat.
+state the special needs of seven groups of family members.
+correct wrong beliefs about food.
+change one family meal so that it suits each member.
+@M Chalkboard, seven role cards, seven paper plates or sheets of paper, coloured chalk.
+@P Students know the six classes of nutrients and the stages of the family life cycle.
+@I Seven volunteers draw cards and stand in a row: Baby Tari, 4 months; Ebi, 3 years; Preye, 15; Mother, six months pregnant; Father, a farmer; Grandmother, 72; Uncle Timi, who has fever. Ask the class, "If all seven get the same plate of pounded yam with pepper soup, who of them is served well?" Only one or two may stay standing.
+@S Step 1: What decides the need. Five things: age and growth; size and sex; work; health; pregnancy and breastfeeding. A growing body needs more building material for its size than a grown one. A person who digs needs more energy than one who sits.
+
+Step 2: The young. Draw Figure 1 and fill it row by row.
+Babies up to 6 months: breast milk alone, no water, no pap. Where breastfeeding is not possible a health worker advises the family; nobody is blamed.
+From 6 months to 2 years: thick, soft, enriched foods beside breast milk, in small meals; pap with groundnut paste or mashed beans, soft egg, mashed fruit. No honey in the first year. No whole nuts for small children, for they can choke.
+Children: three meals and one or two healthy snacks, protein each day, little sugar.
+Adolescents: they grow fast, so they need plenty of energy food, protein and calcium. Girls lose iron with the monthly bleeding and need beans, green leaves, liver or fish. Leaving out meals to become thin is harmful; bodies differ and grow at their own speed.
+
+Step 3: Adults, mothers, older and sick people.
+Adults: food by the work they do; less fat, salt and sugar.
+Pregnant women: not for two, but better: more protein, iron, folic acid, calcium and fruit. They take the iron and folic acid tablets of the clinic and no alcohol, no clay, no unprescribed medicine.
+Breastfeeding mothers: more food and more to drink.
+Older people: less energy but the same protein and vitamins; soft food, fibre, water, little salt.
+Sick people: small light meals often, much to drink. In diabetes, high blood pressure or kidney illness the clinic's advice comes first.
+End of the first period.
+
+Step 4: False or true? "Eggs make children steal." (False; they build the body.) "A pregnant woman must not eat snails, or the baby will drool." (False.) "Fathers need the meat most." (False; growing children, pregnant women and nursing mothers need protein most for their size.) Speak kindly: such beliefs were handed down in good faith. A family may keep a rule of its faith and find the nutrient in another food.
+
+Step 5: One day, one kitchen. Write the menu: morning, pap with groundnut paste and pawpaw; noon, boiled yam with egg and vegetable sauce; evening, beans porridge with fish and orange. Groups change it for one card each.
+Ebi: pieces cut small, no pepper, two snacks. Preye: a larger helping, a cup of milk or soya milk, extra beans. Mother: extra fish and greens, a snack. Father: the largest helping of yam. Grandmother: yam mashed, less salt. Uncle Timi: pap, the liquid of the sauce, much water. Baby Tari: only breast milk.
+"How many pots were needed?" (No more than for one meal.)
+
+Step 6: Report. Each group lays its paper plate before the role player, who says "thank you" or asks one hard question.
+
+Board summary:
+Needs depend on: age and growth, size and sex, work, health, pregnancy and breastfeeding.
+Figure 1: groups and needs.
+0 to 6 months: breast milk only. From 6 months: enriched soft food beside breast milk.
+Children: protein daily, healthy snacks. Adolescents: energy, protein, calcium; girls more iron.
+Pregnancy: better food, not double; iron and folic acid from the clinic.
+Older people: soft food, fibre, water, little salt.
+Sick people: small light meals, much to drink; clinic's advice first.
+One menu for all: change size, softness, additions.
+@E 1. Name four things that decide what a person needs to eat.
+2. What does a healthy baby of four months get?
+3. Why do adolescent girls need much iron? Name two sources.
+4. Correct: "A pregnant woman must eat for two."
+5. State two changes that make a meal suit an old person.
+6. Change this supper for a child of three: pounded yam, very hot pepper soup, a piece of bony fish.
+7. Who should get protein first when there is little: a growing child or the head of the house? Give a reason.
+Answers:
+1. Any four: age and growth, size and sex, work, health, pregnancy and breastfeeding.
+2. Breast milk only; if this is not possible, what a health worker advises.
+3. They grow and lose iron with the monthly bleeding; for example beans, green leaves, liver, fish.
+4. She needs better food, with more protein, iron and folic acid, not a double amount.
+5. For example mashed or soft food, less salt, more fibre and water.
+6. For example a small helping of soft yam, soup without pepper, fish with all bones taken out.
+7. The growing child, because it builds its body; a fair share for all is the aim.
+@C The seven stand in a row again. Each says one sentence that begins, "My plate is right for me because ..."
+@A 1. Write the changes in today's or yesterday's supper that would suit three different members of a family.
+2. Plan one day of food for a student who plays football in the afternoon.
+3. Ask an older person for one food rule from childhood. Write it down and explain what a health worker would say to it, politely.
+@W Read this first: Never comment on a student's weight, plate or poverty. Some students may be pregnant, nursing, diabetic or hungry; speak to them in private and send them to the clinic. This lesson does not replace a health worker's advice.
+=new 2 3 80 | Meal planning | Meal Planning | Balanced meals, factors, a three-day menu and the problems of planning
+@O explain balanced diet and meal planning.
+explain seven factors in planning family meals.
+write a balanced menu for three days within a sum of money.
+solve common problems of meal planning.
+@M Chalkboard, large paper or notebooks, slips with names of foods, a list of prices from the nearest market.
+@P Students know nutrients and what each member of a family needs.
+@I It is five in the evening in the Yusuf home. Act the scene with three students: "What do we eat?" "I do not know." "There is no pepper." "Again bread?" Ask the class, "How often does this happen in a week, and what does it cost?" (Money, time, temper, health.)
+@S Step 1: Words. A balanced diet contains all classes of nutrients in the right amounts for the person who eats it. Meal planning is deciding ahead what will be eaten, when, by whom and at what cost. A menu is the list of the dishes. A meal need not hold everything, but a day should.
+Draw Figure 1, the family plate: about half vegetables and fruit, a quarter staple, a quarter protein food, with a little oil and water to drink.
+
+Step 2: Why plan? Students complete: we save money because ...; we save time because ...; we eat better because ...; we waste less because ... (what is left of a bunch or a bag has a place in the plan).
+
+Step 3: Seven factors. Each group explains one with an example.
+1. The members: age, health, work, allergies.
+2. The money.
+3. The season and the market: tomatoes are cheap at harvest.
+4. Time, energy and skill of the cook, and the fuel.
+5. Equipment and storage: without a refrigerator fish is bought on the day.
+6. Faith and culture: fasting, foods that a family does not eat.
+7. Variety: colour, taste, softness and cooking method change.
+End of the first period.
+
+Step 4: Write the menu. Study Figure 2. Ask of each day: Where is the protein? Where are the vegetables and the fruit? What is bought once and used twice? (Half the bunch of ugu of Monday goes into the sauce of Tuesday.) Dishes that take long stand on the evening when somebody has time.
+Rules: begin with the protein food, add the staple, then vegetables, then fruit; do not repeat a main dish within two days; write the shopping list from the menu and not the other way round.
+
+Step 5: Count the cost. Shopping for three days, five persons, invented prices: rice ₦2,400; beans ₦1,800; yam ₦3,000; fish ₦3,600; eggs ₦1,500; vegetables, tomatoes, pepper ₦2,700; fruit ₦1,500; oil, salt, pap ₦1,500.
+Sum: 2,400 + 1,800 + 3,000 + 3,600 + 1,500 + 2,700 + 1,500 + 1,500 = ₦18,000.
+For one person and day: 18,000 ÷ 5 ÷ 3 = ₦1,200.
+The family has only ₦16,500. "What do we change?" Not the children's protein: half of the fish (₦1,800) is replaced by beans for ₦300. 18,000 - 1,800 + 300 = ₦16,500.
+
+Step 6: Problems. Match problem and remedy.
+Money runs out at the end of the month: buy dry foods first.
+Members come home at different times: a dish that can be kept covered and heated until it boils.
+A child refuses vegetables: chop them finely, let him or her help to cook.
+Rising prices: change the food, not the nutrient.
+No light: cook only what is eaten.
+Groups now plan two days for a family of their own invention.
+
+Board summary:
+Balanced diet: all classes of nutrients in the right amounts for the person.
+Meal planning: deciding ahead what is eaten, when, by whom and at what cost.
+Family plate (Figure 1): half vegetables and fruit, a quarter staple, a quarter protein food.
+Factors: members, money, season, time and skill, equipment, faith and culture, variety.
+Order: protein, staple, vegetables, fruit; then the shopping list.
+Menu for three days: Figure 2.
+Cost: 18,000 ÷ 5 ÷ 3 = ₦1,200 for one person a day
+Prices rise? Change the food, not the nutrient.
+@E 1. What is a balanced diet?
+2. State three reasons for planning meals.
+3. Name five factors in meal planning.
+4. Why is the shopping list written after the menu?
+5. A family of six spends ₦25,200 on food in four days. What is this for one person a day?
+6. Improve this day: bread and tea; white rice with stew; eba with okro soup without fish.
+7. A family has no refrigerator. Give two rules for its menu.
+Answers:
+1. A diet with all classes of nutrients in the right amounts for the person.
+2. Any three: saves money, saves time, better nutrition, less waste, less quarrel.
+3. Any five: members, money, season, time and skill, equipment, faith and culture, variety.
+4. Then only what is needed is bought, and nothing is forgotten.
+5. 25,200 ÷ 6 ÷ 4 = ₦1,050.
+6. For example add an egg or beans in the morning, vegetables and beans at noon, fish or beans in the soup, and a fruit.
+7. For example buy fish and meat on the day of cooking; cook only what is eaten; use dry foods.
+@C Play the five o'clock scene again, with a menu on the wall. How long does it take now? Each student writes one dish from the menu that he or she can cook.
+@A 1. Plan the meals of a family of four for three days. Mark protein foods with P and vegetables with V.
+2. Write the shopping list for your menu with prices from your market and work out the cost for one person a day.
+3. Write what can be done safely with leftover boiled rice, stew and overripe plantain.
+=new 2 4 80 | Cooking Equipment, Utensils and Table Ware | Cooking Equipment, Utensils and Table Ware | Kinds, right use, safety and cleaning
+@O distinguish cooking equipment, utensils and table ware with examples.
+choose the right tool for a task.
+state safety rules for heat, blades and electricity in the kitchen.
+clean articles of five materials correctly.
+draw and name the table ware for one person.
+@M Clean kitchen things brought by the teacher and students: pot, frying pan, wooden spoon, grater, sieve, bowl, plate, cup, drinking glass, spoon, fork; dish cloth, soap, two basins, clean water. Knives are shown only by the teacher.
+@P Students can plan meals and know the names of many kitchen things from the junior classes.
+@I Put a sieve, a pestle (or a drawing) and a tea cup on the table. "You are alone in a house with only these three things and must make breakfast from maize flour and water. What can you do, and what is impossible?" The class soon asks for a pot and a fire. "So a kitchen is a team, and every member has one job."
+@S Step 1: Three families. Cooking equipment: larger things that give heat, cold or power, or stay in one place: stove, oven, refrigerator, blender, grinding stone. Utensils: smaller things held or moved while we prepare and cook: pots, knives, ladles, sieves, bowls. Table ware: what we eat and drink from and serve with: plates, bowls, cups, glasses, jugs, cutlery, trays. Students sort the things on the table and add two from home to each family.
+
+Step 2: The right tool. Ask, "Which tool for this job, and why?"
+Lift out fried plantain: perforated spoon; the oil runs off.
+Stir pap: wooden spoon; the handle stays cool and does not scratch.
+Fine pepper: grinding stone, mortar or blender.
+Measure flour: cup or scale; the eye is a poor scale.
+Steam moi-moi: pot with a rack and a tight lid.
+A thick, flat pot heats evenly; a thin, bent one burns the food and wastes fuel.
+
+Step 3: Table ware. Draw Figure 1. Dinner plate for the main dish, bowl for soup or pap, side plate for fruit; cup with a handle for hot drinks, glass for cold ones; knife, fork, spoon; jug. Many meals are eaten with the washed right hand; then a bowl of water, soap and a towel belong to the table ware. Materials: ceramic is beautiful but breaks; enamel chips; stainless steel lasts; plastic is light, but hot fat harms it; wood and calabash are light and local.
+End of the first period.
+
+Step 4: Safety. Draw a cross on the board with four fields.
+Heat: pot handles turned inwards; dry cloth for hot pots; lids open away from the face; no plastic bag near the flame; gas is turned off at the cylinder.
+Blades: cut away from the body on a board; carry a knife with its point down; never leave it in soapy water; grate only to a thumb's width from the end.
+Electricity: dry hands; pull out the plug before cleaning a blender; no wet kettle base.
+Health: no cracked cups, chipped enamel or rusty pans; one board for raw meat, one for bread and vegetables.
+
+Step 5: Cleaning by material. Show it with two basins, one for washing and one for rinsing; volunteers follow.
+Order: glasses, cutlery, plates, pots, last the frying pan. Scrape, wash in warm soapy water, rinse, dry in the air on a clean rack.
+Aluminium: soap and soft pad, no soda. Iron: wash, dry at once, rub with a little oil. Wood: wash quickly, never soak. Non-stick: soft sponge only. Glass and ceramic: warm water, not suddenly from hot to cold.
+Burnt pot: soak with water and a spoon of salt overnight, then rub.
+
+Step 6: Buy wisely. A pot for ₦9,000 lasts 6 years, one for ₦4,000 lasts 2 years. In a year: 9,000 ÷ 6 = ₦1,500 and 4,000 ÷ 2 = ₦2,000. "Which one do you choose, and what if there are only ₦5,000 today?" Discuss.
+
+Board summary:
+Equipment: larger things that give heat, cold or power: stove, blender.
+Utensils: smaller things for preparing and cooking: pot, knife, sieve.
+Table ware (Figure 1): plates, bowl, cup, glass, jug, knife, fork, spoon.
+Safety: handles inwards, dry cloth, blades away from the body, plug out before cleaning, no cracked cups.
+Washing order: glasses, cutlery, plates, pots, pan. Scrape, wash, rinse, dry in the air.
+Aluminium: no soda. Iron: dry and oil. Wood: do not soak. Non-stick: soft sponge.
+Cost a year = price ÷ years: 9,000 ÷ 6 = ₦1,500; 4,000 ÷ 2 = ₦2,000
+@E 1. Give two examples each of equipment, utensils and table ware.
+2. Why is a wooden spoon good for stirring hot pap?
+3. State four safety rules for the kitchen.
+4. In which order are these washed: frying pan, glasses, plates, spoons?
+5. How do you care for an iron pan?
+6. A frying pan costs ₦7,500 and lasts 5 years, another ₦3,600 and lasts 2 years. What does each cost in a year?
+7. Why should a cracked cup not be used?
+Answers:
+1. For example stove, blender; pot, sieve; plate, cup.
+2. The handle stays cool and it does not scratch the pot.
+3. Any four from the lesson, for example handles inwards, dry cloth for hot pots, cut away from the body, plug out before cleaning.
+4. Glasses, spoons, plates, frying pan.
+5. Wash, dry at once and rub with a little oil, so that it does not rust.
+6. 7,500 ÷ 5 = ₦1,500; 3,600 ÷ 2 = ₦1,800.
+7. Germs and dirt stay in the crack, and it can break or cut the lip.
+@C Quick quiz without words: a student mimes the use of a tool, the class calls the name, the family and one rule for it. All things are counted, dried and given back.
+@A 1. Make a list of ten kitchen things at home: name, family, material, state.
+2. Draw Figure 1 and add what a family needs that eats with the hand.
+3. Look for three dangers in a kitchen you know. Write a remedy for each.
+@W Read this first: Only the teacher handles knives, the grater and the blender, and no stove is lit in this lesson. Check that glass and enamel brought by students is not cracked. Keep the wet floor dry and count all things at the end.
+=new 2 5 80 | Cooking terms and techniques/methods | Cooking Terms and Methods | The language of recipes; practical: boiled plantain with egg and vegetable sauce
+@O explain twelve cooking terms.
+sort cooking methods into moist heat, dry heat and fat.
+choose a method for a food and give reasons.
+prepare a simple dish by following a recipe.
+judge the dish fairly.
+@M For each group of six: 3 plantains, 3 eggs, 2 tomatoes, 1 onion, 1 pepper, a bunch of ugu or spinach, 2 tablespoons of oil, salt, pot, pan, bowl, spoons, board, knife under supervision, a safe stove, soap and water.
+@P Students know cooking utensils and the safety rules of the kitchen.
+@I Write a recipe line on the board: "Dice the onion, sauté until soft, add the tomatoes, simmer, season and garnish." Ask six students to act out one word each. Some stand still. "The food is here, the fire is here. Only the words are locked. Today we open them."
+@S Step 1: Terms for preparing. Show or act each. Draw Figure 1 for the cuts.
+Slice: cut into flat pieces. Dice: cut into small cubes. Shred: cut into thin strips. Chop: cut into small uneven pieces. Grate: rub against a rough sheet. Whisk: beat quickly to bring in air. Marinate: leave food in a seasoned liquid. Coat: cover with flour or batter.
+
+Step 2: Terms at the fire. Boil: cook in water that bubbles strongly. Simmer: just below boiling, only small bubbles. Sauté: move small pieces in a little hot fat. Season: add salt and spices. Garnish: decorate with something that can be eaten.
+Give a definition, the class calls the term. Then turn it round.
+
+Step 3: Three families of methods.
+Moist heat (water or steam): boiling, simmering, stewing, steaming. Food becomes soft; some vitamins go into the water, so use it for the sauce.
+Dry heat: roasting, grilling, baking. Brown and full of flavour; can dry out or burn.
+Fat: shallow frying, deep frying, sautéing. Quick, tasty, rich in energy.
+"Choose for: tough goat meat (stewing), leaves (steaming or a short sauté), fresh maize (boiling or roasting), a person who must eat little fat (steaming, boiling, grilling)."
+End of the first period.
+
+Step 4: Read and prepare. Read the recipe from beginning to end first. Tie hair back, wash hands. Work is shared: two for plantain, two for vegetables, one at the stove with the teacher beside, one for washing up.
+1. Wash the plantains, cut off the ends, boil them in their skin for about 15 to 20 minutes until a fork goes in.
+2. Wash the leaves in clean water, then shred them. Dice onion and tomatoes, chop the pepper.
+3. Whisk the eggs with a pinch of salt.
+
+Step 5: Cook. Heat 2 tablespoons of oil gently, never until it smokes. Sauté the onion for 2 minutes; add tomatoes and pepper, simmer for 5 minutes; add the leaves for 2 minutes; pour in the eggs, wait, then stir slowly until they are firm. Season. Peel the plantains with a fork, slice, serve with the sauce, garnish with tomato.
+Time for the sauce, with 10 minutes of cutting first: 10 + 2 + 5 + 2 + 3 = 22 minutes; so begin the sauce when the plantain goes on the fire. If fat catches fire: turn off the heat, cover with a lid, never pour water on it.
+
+Step 6: Taste, judge, clean. Everybody uses a clean spoon. Marks from 1 to 5 for taste, softness, colour and tidy work. "Which term was hardest to do well?" Refuse goes into the covered bin, tables and hands are washed.
+
+Board summary:
+Cuts (Figure 1): slice, dice, shred, chop.
+Whisk: beat in air. Marinate: leave in seasoned liquid. Coat: cover with flour or batter.
+Boil: strong bubbles. Simmer: small bubbles. Sauté: little hot fat, moving. Season: salt and spices. Garnish: decorate with food.
+Methods: moist heat (boil, simmer, stew, steam); dry heat (roast, grill, bake); fat (shallow, deep, sauté).
+Dish: plantain 15 to 20 minutes; the sauce takes 10 + 2 + 5 + 2 + 3 = 22 minutes.
+Read the recipe first. Wash leaves before cutting. Burning fat: heat off, lid on, no water.
+@E 1. What is the difference between dicing and shredding?
+2. Explain simmer, season and garnish.
+3. Name two methods with moist heat, two with dry heat and one with fat.
+4. Why are leaves washed before they are cut?
+5. Which method suits tough meat, and why?
+6. What do you do if the oil in a pan begins to burn?
+7. Rice takes 25 minutes and fish 12 minutes. When is the fish put on so that both are ready together?
+Answers:
+1. Dicing gives small cubes, shredding thin strips.
+2. Simmer: cook just below boiling; season: add salt and spices; garnish: decorate with something that can be eaten.
+3. For example boiling, steaming; roasting, baking; shallow frying.
+4. After cutting, vitamins would go out into the washing water.
+5. Stewing: slow moist heat makes it tender, and the juice is eaten too.
+6. Turn off the heat and cover the pan with a lid; no water.
+7. 25 - 12 = 13 minutes after the rice.
+@C Read the recipe line of the beginning again. Now six other students act it, and nobody stands still.
+@A 1. Watch somebody cook at home and write down all actions with the right cooking terms.
+2. Write a recipe of your family in the form: name, for how many, ingredients with amounts, steps, time.
+3. Give a cooking method for each and a reason: egg for a sick person, breadfruit, groundnuts, okro.
+@W Read this first: Ask about egg and other allergies and respect fasting. The teacher stays at the stove; one group cooks at a time if space is small. Keep a lid, a damp cloth and sand ready. Burns: cool under clean running water for 20 minutes, then clinic if large.
+=new 2 6 80 | Meaning, Types and Functions of Clothing | Clothing | Meaning, types and functions; choosing clothes, ironing and folding them
+@O define clothing and name five types.
+explain what clothing does for a person and a family.
+choose clothing for age, work, weather and occasion.
+iron and fold trousers and a skirt correctly.
+@M Two or three garments, a cap, a scarf, an apron; iron (charcoal or electric), a table with a folded blanket and a clean cloth, water in a bowl, a clean thin cloth, hangers. Paper trousers for groups without an iron.
+@P Students know household needs and have cared for their school uniform since the junior classes.
+@I Tell this case. "Sunday, eight o'clock, at a bus stop in Lokoja. Three men wait: one in overalls with grease, one in a white kaftan with cap, one in a blue shirt with a badge. Nobody speaks. Where is each going, and how do you know?" Then ask, "Could we be wrong?" (Yes; clothes speak, but they do not tell everything about a person.)
+@S Step 1: Meaning and types. Clothing means all the articles worn on the body, with shoes, headgear and ornaments. Types by place and use:
+1. Underwear: next to the skin; takes up sweat; changed daily.
+2. Outer wear: shirts, gowns, trousers, wrappers.
+3. Protective wear: apron, boots, raincoat, helmet.
+4. Night wear: loose and soft.
+5. Accessories: belt, scarf, cap, beads, bag.
+Students name an example of each from their own people, for example gele, hula, or the red cap of a titled elder.
+
+Step 2: Functions. Give a question and let the class find the function.
+Why boots in the farm? Protection from thorns, snakes and sun.
+Why a badge? Identification.
+Why black or white at a burial, according to custom? It speaks for us: feeling and respect.
+Why cover the body in public? Modesty; each culture and faith draws the line in its own way.
+Why a new dress at a feast? Beauty and joy.
+Why does a student sit straighter in a clean uniform? Self-respect.
+For the family clothing is also a cost and a store of value: a good wrapper is handed down.
+
+Step 3: Choice. Use Figure 1 as a check list with four questions: Who? What for? Which weather? Which care? Try it: a baby in harmattan (soft, warm, washable); a welder (thick cotton, long sleeves, closed shoes, never nylon, which melts); an interview (clean, simple, fitting); a school trip in the rainy season. Fit: raise the arms, sit, bend; nothing may pinch or slip.
+End of the first period.
+
+Step 4: Iron with a plan. Read the care label. Sort: cool iron for nylon and polyester, medium for wool and silk, hot for cotton and linen. Begin with the coolest. Test on the inside of the hem. Sprinkle cotton lightly. Iron with the grain, not round and round. Dark cloth and trousers are ironed under a thin damp cloth, or they shine.
+Trousers: first the pockets and waist, inside out; then turn; lay the seams of one leg on each other; press the crease from the hem to about the hip; then the other leg.
+Skirt: waistband first, then from the hem upwards; move the skirt round the table.
+Hot irons stand on their heel or a metal rest. Never leave them.
+
+Step 5: Fold and hang. Draw Figure 2. Trousers: 1 crease on crease; 2 fold the hems up to the waist; 3 fold once more. Knitted things are folded, for they grow long on a hanger. Let clothes cool and dry for some minutes before they go into the cupboard, or they crease again and smell.
+Groups practise with clean garments or paper trousers; one checks with the list: seams together, one crease only, edges level.
+
+Step 6: Count the work. Ironing one shirt takes 8 minutes, five shirts at once take 30 minutes. "What is saved?" 5 × 8 = 40; 40 - 30 = 10 minutes, and the iron is heated only once.
+
+Board summary:
+Clothing: all articles worn on the body, with shoes, headgear and ornaments.
+Types: underwear, outer wear, protective wear, night wear, accessories.
+Functions: protection, modesty, identification, respect and feeling, beauty, self-respect; for the family also a value.
+Choice (Figure 1): who, what for, which weather, which care.
+Iron: cool for nylon and polyester, medium for wool and silk, hot for cotton and linen; test inside the hem; damp cloth on dark cloth.
+Trousers: waist, then seam on seam, one crease.
+Folding: Figure 2. Knitted things are folded, not hung.
+An iron is never left alone; it stands on its heel. Plug out.
+@E 1. Define clothing.
+2. Name four types of clothing with an example of each.
+3. State four functions of clothing.
+4. Why does a welder not wear nylon?
+5. In which order are these ironed: linen napkin, polyester blouse, silk scarf?
+6. Why are knitted pullovers not hung up?
+7. How do you avoid shine on dark trousers?
+Answers:
+1. All articles worn on the body, with shoes, headgear and ornaments.
+2. For example underwear, vest; outer wear, gown; protective wear, boots; accessories, belt.
+3. Any four: protection, modesty, identification, respect and feeling, beauty, self-respect.
+4. Nylon melts from sparks and sticks to the skin.
+5. Polyester blouse, silk scarf, linen napkin: from cool to hot.
+6. Their own weight pulls them long.
+7. Iron them under a thin damp cloth or on the wrong side.
+@C Return to the bus stop. Each student writes one sentence that a garment of his or her own "says" and one thing that it cannot say about the wearer.
+@A 1. Choose the clothing of one person for a rainy market day and explain it with the four questions.
+2. Iron and fold one garment at home with an adult near by. Write the order you followed.
+3. Describe a traditional dress of Nigeria: name, parts, when it is worn, what it says. Write with respect.
+@W Read this first: One iron, one user, the teacher beside it. Check cable and plug, keep the cord off the walkway; a charcoal iron is filled and emptied outdoors by an adult. Garments are shown on a table, never judged on a student. Burns: 20 minutes of clean cool water.
+=new 2 7 80 | Textiles I | Textiles I | Kinds and properties of textiles, simple tests, and painting on cloth
+@O explain fibre, yarn and fabric.
+group textiles by the source of their fibres.
+describe six properties and what they mean for use.
+test fabrics safely and write down the result.
+print a simple design on cloth with fabric paint.
+@M Scraps of cotton, polyester, wool or knitted acrylic, and a blend, each 10 cm square and numbered; water, a spoon or dropper, watch, small weights; for printing: washed cotton pieces 20 cm × 20 cm, fabric paint, sponge pieces, leaves with strong veins, old newspaper, water, soap.
+@P Students know types of clothing, iron temperatures and simple facts on fibres from the junior classes.
+@I Give each group four numbered scraps in an envelope without names. "These four have lost their labels. By the end of the first period each group will write a new label for each, and we shall compare." Nobody may ask you for the name.
+@S Step 1: Three words. Textile means every fibre, yarn or cloth. A fibre is a fine hair, the smallest part. Fibres are twisted into yarn; yarn is woven or knitted into fabric. Students pull a thread from a scrap, untwist it and see the fibres.
+
+Step 2: Kinds. Draw Figure 1.
+Natural from plants: cotton, linen, raffia. Natural from animals: wool, silk.
+Man-made from plant matter treated with chemicals: rayon (viscose). Man-made from oil: polyester, nylon, acrylic.
+Blends join two: 65% polyester and 35% cotton dry quickly and still take up some sweat. In a cloth of 400 g these are 400 × 65 ÷ 100 = 260 g of polyester and 400 - 260 = 140 g of cotton.
+
+Step 3: Properties. A property is a quality that a textile has. Ask for each, "For what is this good?"
+Absorbency, taking up water: towels, underwear.
+Strength: school bags, overalls.
+Warmth: blankets.
+Elasticity, going back after stretching: socks.
+Resistance to creases: travel clothes.
+Behaviour in heat: aprons of cotton, not nylon.
+
+Step 4: Tests without fire. We never burn cloth in class: melting drops and fumes are dangerous.
+1. Drop test: one drop of water from 5 cm; time until it is drawn in.
+2. Crush test: press it in the fist for ten seconds; look at the creases.
+3. Touch: cool or warm, smooth or rough, limp or springy.
+4. Drying: wet all pieces, press them in newspaper, hang up; which dries first?
+Example of a result: number 1: drop drawn in after 3 seconds, many creases, cool: cotton. Number 2: drop stands for more than 40 seconds, no creases: polyester. A blend lies between. The care label of the garment tells the truth.
+Groups write their labels; open the solution.
+End of the first period.
+
+Step 5: Paint on cloth. Fabric paint is made to stay in the fibres. Follow Figure 2 and show it first.
+1. The cloth is washed, because new cloth holds starch; iron it and lay it on newspaper.
+2. Plan on paper: one motif, repeated, for example four leaves round the middle.
+3. Dab a thin layer of paint on the veined side of the leaf with the sponge.
+4. Lay it down, cover it with paper, press with the palm, do not shift. Lift it by the stalk.
+5. Let it dry flat for a day. Then iron it on the wrong side as the label of the paint says, so that the colour stays.
+Too much paint gives a blot; too little gives a ghost. Try on a scrap first.
+
+Step 6: Look and clean. Lay all pieces side by side: clear veins, even distance, clean cloth? A set of four such napkins can be sold. Close the paint, wash sponges and hands with soap.
+
+Board summary:
+Fibre, yarn, fabric. Textile: every fibre, yarn or cloth.
+Kinds (Figure 1): natural from plants (cotton, linen), from animals (wool, silk); man-made (rayon, polyester, nylon, acrylic). Blend: two kinds together.
+400 g with 65% polyester: 260 g polyester, 140 g cotton
+Properties: absorbency, strength, warmth, elasticity, resistance to creases, behaviour in heat.
+Tests: drop, crush, touch, drying. Never burn cloth.
+Cotton: drop goes in fast, creases, cool. Polyester: drop stands, no creases, dries fast.
+Leaf print (Figure 2): wash cloth, plan, dab thinly, press, dry flat, iron on the wrong side.
+@E 1. Put in order from small to large: fabric, fibre, yarn.
+2. Sort: silk, nylon, linen, wool, polyester, cotton.
+3. Which property is most important for (a) a towel (b) socks (c) a blanket?
+4. Describe the drop test and its result for cotton.
+5. A blend of 250 g has 40% cotton. How many grams are this, and how many are left for the other fibre?
+6. Why is cloth washed before it is painted?
+7. Why do we not test cloth by burning it in class?
+Answers:
+1. Fibre, yarn, fabric.
+2. Plants: linen, cotton; animals: silk, wool; man-made: nylon, polyester.
+3. (a) absorbency (b) elasticity (c) warmth.
+4. A drop of water is put on the cloth and the time is taken; cotton draws it in within seconds.
+5. 250 × 40 ÷ 100 = 100 g; 250 - 100 = 150 g.
+6. New cloth holds starch and dust; the paint would not enter the fibres.
+7. Melting drops burn the skin and the smoke is harmful.
+@C Each group holds up its best print and says which fibre it is on and how it knows. Decide which motif would sell best on a table cloth.
+@A 1. Read the labels of five things made of cloth at home. Make a table: article, fibre, care.
+2. Test a handkerchief and a school shirt with drop and crush test and explain the result.
+3. Design a border of leaves, circles or triangles for a pillow case on paper, 10 cm × 30 cm.
+@W Read this first: Use only water-based paint made for cloth, with open windows; keep it from eyes and clothes. Do not burn cloth to test it. The teacher irons. Pick leaves without milky or stinging juice, and let all wash their hands at the end.
+=new 2 8 80 | Textiles II | Textiles II | Knitting, crochet, embroidery and sewing compared; practical: a flower on a napkin
+@O describe knitting, crochet, embroidery and sewing and the tools of each.
+tell knitted, crocheted and embroidered work apart.
+work stem stitch and detached chain stitch in a small design.
+judge needlework and suggest how it can earn money.
+@M Examples or drawings of a knitted cap, a crocheted mat, an embroidered cloth; knitting pins, crochet hook; for each student or pair: cotton cloth 15 cm × 15 cm, needle, coloured thread, pencil, small scissors for the group, a tin for needles.
+@P Students know fibres, yarn and fabric and have worked simple stitches in the junior classes.
+@I Pass round a knitted cap and a crocheted mat (or drawings) under the desk, from hand to hand, eyes closed. "Which one stretches? Which one has holes that somebody planned?" Then all look. "One of them was made with two sticks, the other with one hook. Which is which?"
+@S Step 1: Four crafts. Draw Figure 1 and fill it with the class.
+Knitting: loops are pulled through loops on two pins; many loops stay on the pin. Soft, stretches: caps, socks, pullovers.
+Crochet: one hook, only one or few loops are open. Firm or like lace: mats, bags, hats.
+Embroidery: the cloth is there already; stitches decorate it: caps, kaftans, table cloths.
+Sewing: pieces of cloth are joined with stitches: clothes, curtains, bags.
+"Which of them make a fabric, and which work on a fabric?" (The first two make it.)
+
+Step 2: Yarn and tool belong together. Thick yarn needs thick pins or a thick hook. For a mat firm cotton is used, for baby wear soft washable yarn without long hairs. Count before you begin: a sample of 10 cm has 20 stitches; a scarf 18 cm wide needs 18 × 20 ÷ 10 = 36 stitches. This is called working to tension. Whoever leaves out the sample may knit a cap for a giant.
+
+Step 3: Who does it? In Borno and Kano men, too, embroider caps and gowns; women and men crochet and knit everywhere. Needlework is skill, patience and income, and not a matter of sex.
+End of the first period.
+
+Step 4: Prepare the practical. Draw Figure 2 on the board. On the cloth draw lightly with pencil a stalk of 6 cm, two leaves and a flower with five petals of 1 cm in a corner. Thread not longer than the arm; one strand of thick or two of thin thread. Needles stay in the cloth or in the tin, never in the mouth or on the bench.
+
+Step 5: Two stitches. Show slowly, then students follow.
+Stem stitch for the stalk: come up at the beginning of the line; go in 5 mm further on; come up half way back, always on the same side of the thread. The stitches lie like a rope.
+Detached chain stitch for petals and leaves: come up at the middle of the flower; lay a loop and hold it with the thumb; go in at the same hole; come up inside the loop at the tip; one tiny stitch over the loop holds it.
+Finish on the wrong side: run the thread under three stitches, no thick knots.
+Go round. Common faults: thread pulled so that the cloth puckers; loop not held; thread too long and knotted.
+
+Step 6: Judge and value. Partners give up to 2 points each for even stitches, flat cloth, clean back, clean work. Then calculate: a set of 6 napkins takes cloth ₦1,800, thread ₦600 and 6 hours of work at ₦400 an hour. Cost: 1,800 + 600 + 6 × 400 = ₦4,800; for one napkin 4,800 ÷ 6 = ₦800. "At which price would you sell?" Count the needles.
+
+Board summary:
+Four crafts (Figure 1): knitting, two pins, loops through loops, stretches; crochet, one hook, firm or lacy; embroidery, stitches decorate a cloth; sewing, stitches join pieces.
+Tension: 20 stitches in 10 cm; for 18 cm: 18 × 20 ÷ 10 = 36 stitches
+Stem stitch: lines. Detached chain stitch: petals and leaves (Figure 2).
+Thread as long as the arm; finish on the wrong side.
+Needles: in the cloth or in the tin.
+Set of 6 napkins: 1,800 + 600 + 2,400 = ₦4,800; one costs ₦800
+@E 1. Name the tools of knitting, crochet and embroidery.
+2. Which two crafts make a fabric, and which two work on a fabric?
+3. A sample has 24 stitches in 10 cm. How many stitches are needed for 25 cm?
+4. For which part of a flower do we use stem stitch, and for which the detached chain stitch?
+5. Why should the thread not be longer than the arm?
+6. Cloth ₦2,000, thread ₦500, 5 hours at ₦500. What do ten bookmarks cost, and what does one cost?
+7. Where are needles kept during the work?
+Answers:
+1. Knitting: two pins and yarn; crochet: hook and yarn; embroidery: needle, thread and cloth.
+2. Knitting and crochet make it; embroidery and sewing work on it.
+3. 25 × 24 ÷ 10 = 60 stitches.
+4. Stem stitch for the stalk, detached chain stitch for petals and leaves.
+5. It knots, wears thin and takes a long pull at every stitch.
+6. 2,000 + 500 + 5 × 500 = ₦5,000; 5,000 ÷ 10 = ₦500.
+7. In the cloth or in the tin.
+@C Lay the flowers together on one desk: a garden of the class. Each student names one good point in the work on the right and one next step for himself or herself.
+@A 1. Finish the design with a border of stem stitch.
+2. Visit or ask a person who knits, crochets or embroiders: which tools, how long for one piece, at what price is it sold?
+3. A cap needs 90 stitches round. The sample has 18 stitches in 10 cm. How many cm does the cap measure?
+Answers:
+3. 90 ÷ 18 × 10 = 50 cm.
+@W Read this first: Count needles, pins and scissors before and after. Needles are never held in the mouth. Small scissors go from hand to hand with the handles first. A pricked finger is washed and covered, and the piece with blood is put aside.
+=new 2 9 80 | Fabric Construction | Fabric Construction | How cloth is made; machine problems and the right fastening
+@O explain weaving, knitting and felting as ways of making fabric.
+weave a paper sample in plain and twill weave.
+find the cause of six sewing machine problems.
+choose a fastening for a garment and sew on a button with a shank.
+@M Strips of paper in two colours, 1 cm wide; a magnifying glass or a water drop on clear plastic; a sewing machine or its picture; scraps, buttons, needles, thread, press studs, hook and eye, a short zip, matchsticks.
+@P Students can test textiles and work simple embroidery stitches.
+@I Tug at a woven scrap first along the thread, then across, then slantwise. "Same cloth, three answers. It gives most on the slant. How is it built, that it can do that?" Let students look through the glass at the cloth of a sleeve.
+@S Step 1: Ways to make fabric. Weaving: two sets of threads cross at right angles. Lengthwise threads are the warp, crosswise threads the weft. The firm edge at both sides is the selvedge. Knitting: one yarn forms loops. Felting: wet fibres are rubbed and pressed until they hold together; no thread at all. Bonding: fibres are held by glue or heat, as in interfacing. Looms stand in many Nigerian towns; the narrow strips of aso oke are sewn side by side. If a strip is 10 cm wide, a cloth of 1.2 m needs 120 ÷ 10 = 12 strips.
+
+Step 2: Weave in paper. Draw Figure 1. Pairs lay ten warp strips side by side and weave.
+Plain weave: over one, under one; the next row the other way round. Firm, equal on both sides.
+Twill: over two, under two; each row begins one strip further. Slanting lines appear; strong, as in jeans.
+Let pairs lift one corner: which weave holds better? Which has more crossings? (Plain weave.)
+Close weaves last longer. Compare: a cloth with 24 warp and 20 weft threads in 1 cm has 24 + 20 = 44 threads; one with 14 + 12 = 26 is loose and frays.
+End of the first period.
+
+Step 3: When the machine complains. Show the parts on the machine or picture: needle, tension disc, presser foot, feed teeth, bobbin. Study Figure 2: problem, likely cause, remedy. Play doctor: one group plays the sick machine ("My stitches jump!"), another gives the remedy. First steps for nearly every fault: machine off, thread it again, take a new needle, clean out lint. Oil only where the maker allows it, then sew on a scrap.
+
+Step 4: Which fastening? A fastening closes an opening. Lay out what you have.
+Buttons and buttonholes: shirts; last long, easy to repair.
+Press studs: baby wear, where there is little strain.
+Hook and eye: top of a zip, waistbands.
+Zip: skirts, trousers, bags; flat and firm.
+Tape that sticks to tape: for people with weak or stiff hands, for shoes.
+Drawstring or elastic: school shorts, night wear.
+Ask three questions: How strong is the pull? Who opens it? How is it washed? Small loose buttons are not used for babies, for they can be swallowed.
+
+Step 5: Sew on a button. Mark the place. Come up from the wrong side, lay a matchstick on the button, sew four to six times through the holes over the stick. Take the stick out, lift the button, wind the thread three times round under it: this is the shank, which leaves room for the buttonhole side. Fasten off on the wrong side. Test it with a firm pull.
+
+Step 6: Decide. Name a fastening for: grandmother with stiff fingers, the trousers of a mechanic, a pillow case, the back of a child's gown. There are several right answers; the reason counts. Count needles and pins.
+
+Board summary:
+Weaving: warp (lengthwise) and weft (crosswise) cross; selvedge: firm edge.
+Knitting: loops of one yarn. Felting: fibres rubbed and pressed wet. Bonding: glue or heat.
+Figure 1: plain weave, over 1 under 1; twill, over 2 under 2, moved by one each row.
+Machine problems: Figure 2. First: switch off, thread again, new needle, remove lint, test on a scrap.
+Fastenings: button, press stud, hook and eye, zip, sticking tape, drawstring, elastic.
+Ask: how strong is the pull, who opens it, how is it washed?
+Shank: thread wound under the button; room for the cloth.
+@E 1. What are warp and weft?
+2. How does twill differ from plain weave?
+3. Strips of 12 cm are sewn together to a cloth of 1.44 m. How many are needed?
+4. The upper thread breaks again and again. Name two likely causes.
+5. What are the first steps with nearly every machine fault?
+6. Which fastening suits a person with stiff fingers? Give a reason.
+7. What is the shank of a button for?
+Answers:
+1. Warp: lengthwise threads; weft: crosswise threads.
+2. Twill goes over two and under two and moves by one in each row, so slanting lines appear; plain weave goes over one and under one.
+3. 144 ÷ 12 = 12 strips.
+4. For example upper tension too tight, wrong threading, blunt needle, poor thread.
+5. Switch off, thread again, change the needle, remove lint, test on a scrap.
+6. Tape that sticks to tape, or elastic; no small thing has to be held.
+7. It leaves room for the thickness of the cloth with the buttonhole.
+@C Three students each describe one fabric or fastening in the room without naming it; the class guesses how it is made or what it is called.
+@A 1. Weave a paper sample of 10 × 10 strips in a pattern of your own and write the rule.
+2. Look at a loose button at home and sew it on again with a shank.
+3. List the fastenings of eight garments in your home, and say which one you would change and why.
+@W Read this first: The machine is switched off and unplugged while parts are touched; the teacher changes the needle. Fingers stay behind the presser foot. Count needles and pins, and keep small buttons away from little children.
+=keep s1-home-management-3-04 2 10 | Household Linen
+=keep s1-home-management-3-09 2 11 | Wardrobe planning

@@ -1,0 +1,235 @@
+=keep s1-visual-art-2-05 2 1 | Colour and Colour Relationships
+=keep s1-visual-art-2-06 2 2 | Art Techniques;Introduction to Different Artforms
+=keep s1-visual-art-2-07 2 3 | Nature / Life Study
+=ad s1-visual-art-3-02 2 4 | Introduction to Different Artforms;Art Techniques
+@P From JSS students know clay. The teacher and two helpers have cleaned and wedged enough clay before the lesson.
+=keep s1-visual-art-3-04 2 5 | Introduction to Different Artforms;Art Techniques
+=keep s1-visual-art-3-06 2 6 | Introduction to Different Artforms;Art Techniques
+=keep s1-visual-art-3-07 2 7 | Introduction to Different Artforms;Art Techniques
+=new 2 8 80 | Traditional Nigerian Motifs and Contemporary Symbols | Signs That Speak: Old Motifs and New Symbols | Where they come from, what they say, and how to build one
+@O distinguish motif, symbol, icon and logo.
+describe five traditional sources of motifs in Nigeria.
+explain four modern symbols without words.
+state three rules for using traditional signs with respect.
+design a symbol that joins an old form and a new use.
+@M Chalkboard, squared paper, pencil, ruler, compass or a round lid, pieces of patterned cloth, a packet with signs on it.
+@P From JSS students know what a motif is; they have designed a stitched cloth.
+@I Draw without a word three arrows that chase each other in a triangle; then a circle with a short upright stroke at the top; then a wavy line that turns back into a spiral. Ask after each, "Who can read this?" The first two are read by nearly all. The third causes silence. "It is centuries older than the others. Who has forgotten to teach us to read it?"
+@S Step 1: Four words. A motif is a shape from which a design is built; it may only please the eye. A symbol stands for something else, because people have agreed on it. An icon is a small simple picture for a thing or action, such as an envelope for a message. A logo is the sign of one firm, club or office. One sign can be two of these at the same time.
+
+Step 2: Five old sources. Draw Figure 1 with our own drawings in their spirit.
+Uli (Igbo): curves that swell and taper, spirals, dots, much empty space; painted by women on skin and walls. Motifs bear the names of things they resemble.
+Nsibidi (Cross River, among Ejagham, Efik and others): signs that can carry a message; some belong to closed societies.
+Adire (Yoruba): birds, leaves, combs, stars in squares; many cloths have names.
+Arewa (Hausa): interlaced knots and star forms on gowns, leather and house fronts.
+Benin: interlaced bands, leopard and mudfish as signs of royal power.
+Ask each row for one more sign from home: Tiv, Nupe, Kanuri, Ijaw, Ibibio and others.
+
+Step 3: Look closely. Three building laws: 1. few lines, 2. a clear inside and outside, 3. one movement (turn, cross, grow). Students draw one of the five on squared paper, 12 squares wide, and mark which law is strongest.
+
+End of the first period.
+
+Step 4: New symbols. Contemporary symbols must be understood by strangers in a second. Recycling: three arrows in a ring; a student, Gary Anderson, drew it for a contest in 1970. On and off: a circle with a stroke. Wheelchair: a place for people who cannot walk. Skull: poison. Flash: electric danger. Test by looking: Can it be drawn in ten seconds? Is it clear at 1 cm? Does it work in one colour? Find signs on the packet and explain them.
+
+Step 5: Respect. A sign is not only a shape. Rules: ask where it comes from and name the source; do not use sacred or secret signs for a joke or for sale; do not write "ancient meaning" when nobody has told you so. "I do not know the meaning" is an honest answer.
+
+Step 6: Old form, new use. Task: a symbol for one place in our school: library, clinic, tap, sick bay, music room. 1. Think of the action, not the building: reading, helping, drinking. 2. Choose the law of one tradition: the uli curve, the Arewa knot, the adire square. 3. Six tiny trials of 3 cm. 4. Build the best with ruler and lid in a square of 12 cm, solid black. 5. Test: hold it up for two seconds; three students of another group say what it means. If two of three are right, it works: 2 ÷ 3 × 100 = 67%.
+
+Board summary:
+Motif: shape from which a design is built. Symbol: stands for something by agreement. Icon: simple picture for a thing or action. Logo: sign of one firm or group.
+Old sources (Figure 1): uli, nsibidi, adire, Arewa knots, Benin bands.
+Building laws: few lines, clear inside and outside, one movement.
+New symbols: recycling (1970), on and off, wheelchair, poison, electric danger.
+Test: ten seconds, 1 cm, one colour, understood by strangers.
+Respect: ask, name the source, no secret or sacred signs for fun, no invented meanings.
+@E 1. What is the difference between a motif and a symbol?
+2. Describe two marks of uli.
+3. On which things do we find Hausa knots?
+4. Name three modern symbols and their meaning.
+5. Which three tests must a good symbol pass?
+6. A friend prints a secret sign of a society on T-shirts. What do you tell him?
+7. Of 12 people 9 understand a sign. How many per cent is that?
+Answers:
+1. A motif builds a design and may only please; a symbol stands for something else by agreement.
+2. Any two: swelling and tapering curves, spirals, dots, much empty space.
+3. On gowns, leather work and house fronts.
+4. E.g. three arrows: recycling; circle with stroke: on and off; skull: poison.
+5. Drawn quickly, clear when small, works in one colour (or: understood by strangers).
+6. Ask the owners first; such signs are not for sale or fun.
+7. 9 ÷ 12 × 100 = 75%.
+@C The finished symbols are pinned to the doors they belong to. On the next day the class asks three passers-by of another class what they mean.
+@A 1. Ask at home about one old sign, on cloth, wall, pot or skin. Draw it and write who told you about it.
+2. Draw five symbols from packets, roads or telephones and write the meaning.
+3. Design a symbol for "please save water" that works without a word and in one colour.
+=new 2 9 80 | Abstract Art | Abstract Art | From a goat to four shapes, and from shapes to a feeling
+@O explain abstract art and give two roads to it.
+place works on a scale from natural to abstract.
+simplify a thing in four stages.
+compose a non-objective picture that expresses a word.
+speak about an abstract picture with reasons.
+@M Drawing paper, pencil, ruler, poster colour or coloured paper, glue, a chair, a radio or a drum.
+@P Students know the elements, composition, colour and the way from a thing to a motif.
+@I Beat a slow heavy rhythm on the table, then a fast light one. "Draw the first. Draw the second." Nobody asks what the rhythm "is supposed to be". Then say, "Yet before a picture everyone asks, What is it supposed to be? Today we learn to look as we listen."
+@S Step 1: Meaning. Abstract art does not show things as the eye sees them. It works with lines, shapes, colours and textures themselves. There are two roads. Road one begins with a thing and leaves out more and more, until only its strength is left: this is abstraction. Road two begins without any thing; only shapes and colours speak: this is called non-objective art.
+Africa has gone both roads for a very long time: masks turn a face into planes, cloth and mats are built of pure stripes and squares. Around 1910 artists in Europe, among them Wassily Kandinsky, began to paint pictures without things; Piet Mondrian used only straight lines, three primary colours, black, white and grey.
+
+Step 2: The scale. Draw Figure 1: a goat in four stages. 1. Natural: hair, eyes, shadow. 2. Simplified: clear outline, no detail. 3. Geometric: oval, triangle, lines. 4. Abstract: four shapes that hold only the movement. Ask at each stage, "What was thrown away? What became stronger?" Place other things on the scale: a passport photograph (1), a road sign with a cow (2), a carved mask (3), the stripes of a woven cloth (4).
+
+Step 3: Road one. Each student chooses a chair, a bird or a pair of scissors and divides a sheet into four fields. Three minutes for each stage. Rule for stage 4: at most five shapes, and one must be much larger than the others.
+
+End of the first period.
+
+Step 4: Road two. The class draws lots with words: noise, waiting, market, harmattan, quarrel, rest. Do not draw the thing: no lips for noise, no sun for harmattan. Ask instead: Is it round or pointed? Warm or cool? Crowded or empty? Heavy below or above? Make three thumbnails, choose one, and carry it out on 20 cm × 20 cm with colour or cut paper. Limits help: three colours and one grey; two kinds of shapes; one strong contrast.
+
+Step 5: Order in freedom. "A child could do it," some people say. Test it: cover one part of your picture with a finger. If nobody misses it, it is not needed. Turn the picture on each side: in which position does it stand best? An abstract picture has focal point, balance and rhythm like every other; only the names of things are missing.
+
+Step 6: Speak about it. The author is silent. Others say: "I see ... (shapes, colours). It makes me feel ... because ... . I would call it ... ." Only then the word is told. Of 24 students 15 guess it or a word near it: 15 ÷ 24 × 100 = 62.5%. A wrong guess is not a mistake; perhaps the picture says something that the author did not know.
+
+Board summary:
+Abstract art: works with lines, shapes, colours and textures themselves and does not show things as the eye sees them.
+Road 1: from a thing, leaving out more and more (abstraction). Road 2: without any thing (non-objective).
+Scale (Figure 1): natural, simplified, geometric, abstract.
+Africa: masks, woven cloth, mats. Europe from about 1910: Kandinsky, Mondrian.
+Questions: round or pointed, warm or cool, crowded or empty, heavy or light?
+Tests: cover a part; turn the picture.
+Speak: I see ..., I feel ... because ..., I would call it ...
+@E 1. What is abstract art?
+2. What are the two roads to it?
+3. Name the four stages from natural to abstract.
+4. Give two examples of abstraction in African art.
+5. Which colours and shapes would you choose for "rest", and why?
+6. Someone says, "It shows nothing, so it means nothing." Answer in two sentences.
+Answers:
+1. Art that works with lines, shapes, colours and textures themselves and does not show things as the eye sees them.
+2. Leaving out more and more of a thing; or beginning without any thing.
+3. Natural, simplified, geometric, abstract.
+4. E.g. masks with faces of planes, striped woven cloth, patterned mats.
+5. E.g. wide level shapes in cool pale colours, because they are calm and have no sharp contrast.
+6. E.g. Music shows nothing either, yet it can make us sad or glad. Shape and colour act on us in the same way.
+@C Beat the two rhythms of the beginning once more. The class points to the picture on the wall that would dance to each of them.
+@A 1. Take a tool from home through the four stages.
+2. Cut two squares of paper 15 cm wide. Fill one with "Monday morning", the other with "Friday afternoon", only with shapes.
+3. Look at a woven mat or cloth. Describe in five sentences its rhythm, contrast and balance as if it were a painting.
+=new 2 10 80 | Introduction to Different Artforms | Digital Art: Pictures Made of Numbers | Pixels, vectors, layers, and a picture by code on squared paper
+@O explain digital art and name five kinds of it.
+distinguish pixel and vector pictures.
+calculate the number of pixels and the size of a print.
+draw a pixel picture from a code and write a code for a partner.
+judge copying and honest use of digital pictures.
+@M Squared paper, pencil, one coloured pencil, ruler, a magnifying glass or a drop of clear water on a screen; computer or telephone of the teacher only if there is one.
+@P Students know drawing, painting, print and textile work and can plan a design.
+@I Say, "I shall send a drawing through this wall." Put one student with squared paper outside the door and call only numbers: "Row one: 2 white, 4 black, 2 white. Row two: 1 white, 6 black, 1 white." When he returns, his sheet shows part of a round face. "No picture went through the door. What did?"
+@S Step 1: Meaning. Digital art is art that is made or shown with a computer, tablet, telephone or camera. The picture is stored as numbers. Kinds: digital painting, photography and its editing, graphic design, animation, three-dimensional models, art that answers the visitor. Hand and eye are still needed: the machine knows no composition. All that we learned about tone, colour and focal point holds here too.
+
+Step 2: Two ways to store a picture. Draw Figure 1.
+Pixel picture: a net of small squares, each with one colour. Good for photographs and painting. When it is made much larger, steps appear.
+Vector picture: the computer keeps points and curves, for example "circle, middle here, radius 5". It stays sharp at any size. Good for logos and letters.
+Decide: badge for shirt and wall; portrait of a grandmother; road sign. Answers: vector, pixel, vector.
+
+Step 3: Counting. A picture of 1,200 × 800 pixels has 1,200 × 800 = 960,000 pixels, nearly one million, or one megapixel. For a sharp print we need about 300 pixels on one inch (2.54 cm). So 1,200 ÷ 300 = 4 inches, 4 × 2.54 = 10.2 cm wide. "Can it fill a poster of 60 cm?" Only with steps: 1,200 ÷ (60 ÷ 2.54) = about 51 pixels on an inch.
+
+End of the first period.
+
+Step 4: Picture by code. Each student rules a square of 8 × 8 boxes and draws a fish, cup or letter by filling whole boxes. Then the code is written row by row: W for white, B for black, with the number before it: "2W 4B 2W". Check: every row must add up to 8. Partners exchange only the codes, draw and compare. Faults? They have learned what a damaged file is.
+
+Step 5: Layers. In programmes for drawing, parts lie on separate transparent sheets, called layers: ground, figure, letters. One can be changed while the others stay. We build it by hand: ground on paper, figure and letters on two pieces of clear plastic, such as clean sheet covers. Move the figure; try three places. If there is a computer, two groups in turn open a drawing programme, make three layers and save the file under a name with the date. Save often, keep a second copy.
+
+Step 6: Honest work. A picture on the internet has an owner. Take your own photographs, ask, or use works that are clearly set free, and name the source. A filter does not make a stranger's picture yours. Say openly when a program made a picture or part of it by itself. No photograph of a person is changed to mock him or her.
+
+Board summary:
+Digital art: art made or shown with a computer, tablet, telephone or camera; stored as numbers.
+Kinds: digital painting, photography, graphic design, animation, 3D models, interactive art.
+Pixel: small squares; steps when enlarged. Vector: points and curves; sharp at any size (Figure 1).
+1,200 × 800 = 960,000 pixels. Print: about 300 pixels an inch; 1,200 ÷ 300 = 4 inches = 10.2 cm.
+Code: 2W 4B 2W; every row adds up to 8.
+Layers: transparent sheets, changed one by one.
+Honest use: own pictures, permission, source named.
+@E 1. What is digital art?
+2. Which kind of picture stays sharp at any size, and why?
+3. How many pixels has a picture of 3,000 × 2,000?
+4. How wide can a picture of 2,400 pixels be printed at 300 pixels an inch?
+5. Write the code for a row of 8 boxes in which only the two middle ones are black.
+6. What is a layer good for?
+7. A student puts a filter on a photograph from the internet and signs it. Is this right?
+Answers:
+1. Art that is made or shown with a computer, tablet, telephone or camera and stored as numbers.
+2. The vector picture; the computer draws points and curves anew.
+3. 6,000,000 pixels, or 6 megapixels.
+4. 2,400 ÷ 300 = 8 inches; 8 × 2.54 = 20.3 cm.
+5. 3W 2B 3W.
+6. One part can be changed while the others stay.
+7. No; the picture belongs to its maker, who must be asked and named.
+@C Send one more picture through the door, this time a code that a student has written. The class compares the sheet that comes back with the first and counts the wrong boxes.
+@A 1. Draw a pixel picture of 12 × 12 boxes with three tones: W, G for grey, B. Write its code.
+2. How many boxes has a net of 16 × 16? How many are black if a quarter is filled?
+3. Collect six printed pictures and write beside each: pixel or vector? Give the reason.
+Answers:
+2. 16 × 16 = 256; 256 ÷ 4 = 64.
+@W No student needs a telephone for this lesson. Pictures of people are taken and shown only with their consent. Keep water away from cables; only the teacher puts one small drop on a screen to show the pixels.
+=new 2 11 80 | Terminologies in Visual Arts | The Artist's Dictionary | Forty words in families, used in talk and writing
+@O define twenty terms of visual art.
+sort terms into families.
+tell apart pairs of words that are often confused.
+describe a work in eight sentences with the right terms.
+make a card for a class dictionary.
+@M Forty paper cards with terms, chalkboard, one work from a student's portfolio, one pot or carving, exercise books.
+@P Students have drawn, painted, modelled, printed, dyed and designed in two terms and have met most of the words.
+@I Give instructions without a single term: "Take the thing with the hairs, make the bright one less bright, and put the round thing where the eye goes first." Let a volunteer try. Then repeat with terms: "Take the flat brush, lower the intensity of the red, and set the pot at the focal point." Ask, "Which sentence saves time?"
+@S Step 1: Why terms? A term is a word with one fixed meaning in a subject. It saves time, avoids quarrels, helps to read about art, and earns marks in the examination. A definition has three parts: the word, the family it belongs to, the mark that sets it apart. "A maquette (word) is a model (family) that is small and made for trying out a sculpture (mark)." Students build definitions in this way for palette, relief and thumbnail.
+
+Step 2: Six families. Draw Figure 1. Mix the cards; six groups collect their family.
+Drawing: contour, hatching, tone, proportion, foreshortening.
+Painting: hue, value, intensity, wash, pigment, binder.
+Print and textile: block, edition, registration, resist, motif, repeat.
+Sculpture and clay: relief, in the round, armature, maquette, slip, terracotta, kiln.
+Composition: focal point, balance, contrast, rhythm, negative shape, thumbnail.
+Kinds of pictures: portrait, landscape, still life, mural, collage, mosaic, abstract.
+New words are explained by a sketch: foreshortening (a thing that points at us looks shorter), collage (glued pieces), mosaic (small stones or tiles set together).
+
+Step 3: False friends. Pairs explain the difference in one sentence.
+shade (hue + black) and shadow (place without light)
+tint (hue + white) and tone (how light or dark)
+model (person who sits) and to model (form in clay)
+texture (feel of a surface) and pattern (repeated motif)
+copy (made after another's work) and print (one of an edition)
+bronze (copper with tin) and brass (copper with zinc)
+landscape (picture of land; also a sheet that lies) and portrait (picture of a person; also a sheet that stands).
+
+End of the first period.
+
+Step 4: Thirty seconds. Game: a student draws a card and explains the term without saying it; the group guesses. One point for the term, one for a correct definition. If 5 groups each have 8 cards, 40 terms are used: 5 × 8 = 40.
+
+Step 5: Say it with terms. Put up one work. The class writes eight sentences: 1 kind of picture and material; 2 size and format; 3 main lines; 4 tone; 5 colour; 6 focal point and balance; 7 surface; 8 effect. Rule: at least ten terms, underlined, and none of these words: nice, good, thing. Model for the beginning: "This still life in poster colour is in landscape format. A broad contour holds the pot. The value of the ground is dark, so the pale rim becomes the focal point."
+
+Step 6: The class dictionary. Each student makes a card of 10 cm × 15 cm: term, definition with three parts, a drawing of his own, a sentence from our work. Order them by the alphabet, bore a hole and bind them with string. New cards are added all through the next years.
+
+Board summary:
+Term: word with one fixed meaning in a subject.
+Definition: word + family + mark that sets it apart.
+Families: Figure 1.
+Shade: hue + black; shadow: place without light. Tint: hue + white; tone: how light or dark.
+Texture: feel of a surface; pattern: repeated motif.
+Bronze: copper + tin; brass: copper + zinc.
+Foreshortening: what points at us looks shorter. Collage: glued pieces. Mosaic: small stones or tiles.
+Describe: kind, size, line, tone, colour, composition, surface, effect.
+@E 1. Which three parts has a good definition?
+2. Define (a) contour (b) armature (c) resist.
+3. What is the difference between texture and pattern?
+4. Put into families: slip, wash, edition, hatching.
+5. Correct the sentence: "The tree throws a dark shade on the wall, and the red was mixed with white to a tone."
+6. What is foreshortening?
+7. Write two sentences on the pot on the table with four terms.
+Answers:
+1. The word, the family, the mark that sets it apart.
+2. (a) A line that follows the edges of a thing. (b) An inner skeleton that carries the soft material of a sculpture. (c) A material that keeps the dye away from parts of the cloth.
+3. Texture is the feel of a surface; pattern is a motif that is repeated.
+4. Slip: clay; wash: painting; edition: print; hatching: drawing.
+5. The tree throws a dark shadow on the wall, and the red was mixed with white to a tint.
+6. A thing or limb that points at us is drawn shorter than it is.
+7. Any two correct sentences with four terms, e.g. contour, relief, texture, contrast.
+@C Give the first clumsy instruction again. The class translates it aloud into the language of artists.
+@A 1. Finish your card and make a second one for a term that nobody has chosen.
+2. Describe a work from your portfolio in eight sentences with ten terms.
+3. Find the term: (a) small model of a sculpture (b) the space around a thing (c) colour powder (d) print colours meeting in the right place.
+Answers:
+3. (a) Maquette. (b) Negative shape. (c) Pigment. (d) Registration.

@@ -1,0 +1,513 @@
+@@ 3 9 | new | Vectors
+topic: Vectors
+subtopic: The cross product: a third direction, area and perpendicular vectors
+[objectives]
+1. write a vector with the three components i, j and k
+2. state length and direction of the cross product a × b
+3. calculate a × b from components and check the result
+4. find the area of a parallelogram and of a triangle with the cross product
+5. say how the cross product differs from the dot product
+[materials] A corner of the classroom or a box, three sticks, a bottle with a screw cap, squared paper
+[previous_knowledge] Students can use i and j, find magnitudes and calculate the scalar (dot) product.
+[introduction] Hold up a bottle with a screw cap. "My fingers turn the cap round. Do they move up or down?" (Neither, they go round.) "And the cap?" (It moves up when I open it.) "Turning in a plane has something to do with the direction that sticks out of the plane. Today two vectors in a plane give us a third one that sticks out."
+[presentation]
+Step 1: The third direction. Stand in a corner of the classroom: one edge of the floor is the x-axis (i), the other the y-axis (j), the edge going up is the z-axis (k). A bulb that is 4 m along, 3 m across and 2 m up has the position vector 4i + 3j + 2k.
+Length: |xi + yj + zk| = √(x² + y² + z²). Dot product: a · b = x₁x₂ + y₁y₂ + z₁z₂.
+
+Step 2: The cross product. a × b (say "a cross b") is a vector.
+Length: |a × b| = |a| |b| sin θ, the area of the parallelogram with the sides a and b.
+Direction: perpendicular to both. Right hand: fingers along a, bend them towards b, the thumb shows a × b. Draw Figure 1.
+For b × a the thumb points the other way: b × a = −(a × b).
+i × j = k, j × k = i, k × i = j; and i × i = j × j = k × k = 0, because sin 0° = 0.
+
+Step 3: In the plane. Example 1: a = 3i + j, b = i + 2j. Expand and keep the order:
+(3i + j) × (i + 2j) = 3 i × i + 6 i × j + j × i + 2 j × j
+= 0 + 6k − k + 0 = 5k
+The parallelogram has the area 5. In short, for vectors in the plane: (x₁y₂ − y₁x₂)k.
+Common mistake: writing j × i = k.
+End of the first period.
+
+Step 4: Three components. The same expansion gives
+a × b = (y₁z₂ − z₁y₂)i − (x₁z₂ − z₁x₂)j + (x₁y₂ − y₁x₂)k
+Write the rows under each other, cover the column you want and multiply crosswise.
+Example 2: a = i + 2j + 3k, b = 3i + j + 2k
+i: 2 × 2 − 3 × 1 = 1
+j: −(1 × 2 − 3 × 3) = 7
+k: 1 × 1 − 2 × 3 = −5
+a × b = i + 7j − 5k
+Check with the dot product: a · (a × b) = 1 + 14 − 15 = 0 and b · (a × b) = 3 + 7 − 10 = 0. It is perpendicular to both.
+Common mistake: forgetting the minus sign in the j-part. The check finds it.
+
+Step 5: Area of a triangle. Example 3: A farm plot has the corners A(1, 2), B(5, 3), C(3, 8), in units of 10 m.
+AB = 4i + j, AC = 2i + 6j
+AB × AC = (4 × 6 − 1 × 2)k = 22k
+Area = 1/2 × 22 = 11 square units = 1,100 m²
+
+Step 6: Two products compared.
+dot: a number, |a||b| cos θ, zero for perpendicular vectors
+cross: a vector, |a||b| sin θ, zero for parallel vectors, the order changes the sign
+
+Board summary:
+a = xi + yj + zk; |a| = √(x² + y² + z²)
+a × b: a vector, perpendicular to a and to b (right-hand rule)
+|a × b| = |a||b| sin θ = area of the parallelogram
+b × a = −(a × b); parallel vectors: a × b = 0
+i × j = k; j × k = i; k × i = j
+In the plane: a × b = (x₁y₂ − y₁x₂)k
+a × b = (y₁z₂ − z₁y₂)i − (x₁z₂ − z₁x₂)j + (x₁y₂ − y₁x₂)k
+(i + 2j + 3k) × (3i + j + 2k) = i + 7j − 5k
+Check: dot product with a and with b must be 0.
+Area of triangle ABC = 1/2 |AB × AC|
+[evaluation]
+1. Find the length of 2i − 3j + 6k.
+2. Find k × j and 4i × 2j.
+3. |a| = 6, |b| = 5, the angle between them is 30°. Find |a × b|.
+4. Calculate (2i + 5j) × (i + 3j).
+5. Calculate (2i + j − k) × (i − j + 3k) and check it.
+6. Find the area of the triangle with the corners (0, 0), (6, 2), (1, 4).
+Answers:
+1. √(4 + 9 + 36) = 7
+2. −i; 8k
+3. 30 × 1/2 = 15
+4. (6 − 5)k = k
+5. i: 3 − 1 = 2; j: −(6 + 1) = −7; k: −2 − 1 = −3; 2i − 7j − 3k; check: 4 − 7 + 3 = 0 and 2 + 7 − 9 = 0
+6. 1/2 × (24 − 2) = 11
+[conclusion] Two students hold sticks as vectors a and b; the class holds up the right thumb for a × b. Then the students change places: all thumbs turn round. Ask: "When do the sticks give no direction at all?" (When they are parallel.)
+[assignment]
+1. a = 2i + 3j, b = 4i − j. Find a · b and a × b.
+2. Find m if the vectors 3i + mj and 6i + 8j have the cross product 0. What does it mean?
+3. Calculate (i + j + k) × (2i − j + 4k) and check your result.
+4. Show with the cross product that P(1, 1), Q(3, 4) and R(7, 10) lie on one line.
+5. Find a unit vector perpendicular to both 2i + j and j + 2k.
+Answers:
+1. 8 − 3 = 5; (−2 − 12)k = −14k
+2. 24 − 6m = 0, m = 4; the vectors are parallel
+3. 5i − 2j − 3k; checks: 5 − 2 − 3 = 0 and 10 + 2 − 12 = 0
+4. PQ = 2i + 3j, PR = 6i + 9j; 18 − 18 = 0
+5. (2i + j) × (j + 2k) = 2i − 4j + 2k, length √24 = 2√6; (i − 2j + k)/√6 or its opposite
+
+@@ 3 10 | new | Kinematics
+topic: Kinematics
+subtopic: Velocity-time graphs, the equations of motion and motion under gravity
+[objectives]
+1. find acceleration and displacement from a velocity-time graph
+2. derive the four equations of motion with constant acceleration
+3. choose the right equation and solve problems
+4. solve problems of vertical motion under gravity
+[materials] A ruler of 30 cm, graph paper, chalkboard
+[previous_knowledge] Students know speed, velocity and acceleration from Physics, vectors, and can solve quadratic equations.
+[introduction] Hold a ruler upright; a student keeps finger and thumb open at the zero mark. Let the ruler fall without warning; the student catches it. It is caught, say, at 20 cm. "How long did you need to react?" Nobody can say it with a watch. "The ruler is our watch. By the end of the lesson you can read the time from it." Keep the number on the board.
+[presentation]
+Step 1: The graph tells two things. In a velocity-time graph
+the slope is the acceleration, the area under the graph is the displacement.
+Example 1: Between two stops a bus speeds up evenly from 0 to 16 m/s in 20 s, keeps this speed, then brakes evenly to rest in 10 s. The stops are 1,200 m apart. How long does the bus take? Draw Figure 1.
+First part: 1/2 × 20 × 16 = 160 m. Last part: 1/2 × 10 × 16 = 80 m.
+Left for the middle: 1,200 − 240 = 960 m at 16 m/s: 60 s
+Total time 20 + 60 + 10 = 90 s. Accelerations: 16/20 = 0.8 m/s² and −16/10 = −1.6 m/s².
+
+Step 2: The equations. u = first velocity, v = velocity after the time t, a = constant acceleration, s = displacement. The graph is one straight line.
+Slope: a = (v − u)/t, so v = u + at   (1)
+Area of the trapezium: s = 1/2 (u + v)t   (2)
+Put (1) into (2): s = ut + 1/2 at²   (3)
+From (1) t = (v − u)/a; put it into (2): 2as = (v + u)(v − u), so v² = u² + 2as   (4)
+Each equation leaves one letter out. Ask: "Which one has no v?" (3) "Which one has no t?" (4)
+
+Step 3: Choosing. Write down what is given and what is wanted; take the equation with exactly these letters.
+Example 2: A keke at 4 m/s speeds up with 1.5 m/s² for 6 s.
+v = 4 + 9 = 13 m/s; s = 1/2 × (4 + 13) × 6 = 51 m
+Example 3: A train at 30 m/s stops within 225 m. Given u, v, s, wanted a:
+0 = 900 + 2a × 225, a = −2 m/s²; t = (0 − 30)/(−2) = 15 s
+Common mistake: using these equations when the acceleration changes.
+End of the first period.
+
+Step 4: Gravity. Without air resistance every body near the ground has the acceleration g downwards, about 9.8 m/s². We calculate with g = 10 m/s². Choose upwards as positive; then a = −10 on the way up, at the top and on the way down.
+Common mistake: thinking that a = 0 at the highest point. There v = 0, but a is still −10 m/s².
+
+Step 5: A ball thrown up at 18 m/s. Example 4:
+Highest point: v = 0: 0 = 324 − 20s, s = 16.2 m, after t = 1.8 s
+When is it 11.2 m high? 11.2 = 18t − 5t²
+5t² − 18t + 11.2 = 0
+t = (18 ± √(324 − 224))/10 = (18 ± 10)/10 = 0.8 s or 2.8 s
+On the way up and on the way down. Velocities: 18 − 8 = 10 m/s and 18 − 28 = −10 m/s: the same speed, opposite directions.
+
+Step 6: The ruler. u = 0, downwards positive: s = 5t². For s = 0.2 m: t² = 0.04, t = 0.2 s. Pairs measure their own times.
+
+Board summary:
+Velocity-time graph: slope = acceleration; area = displacement
+Constant acceleration only:
+v = u + at
+s = 1/2 (u + v)t
+s = ut + 1/2 at²
+v² = u² + 2as
+Write the given letters and the wanted letter, then choose.
+Bus: 160 m + 960 m + 80 m = 1,200 m; 20 + 60 + 10 = 90 s
+Gravity, upwards positive: a = −g = −10 m/s² all the way
+Thrown up at u: greatest height u²/2g, time to the top u/g
+18 m/s: 16.2 m after 1.8 s; 11.2 m high at 0.8 s and at 2.8 s
+[evaluation]
+Take g = 10 m/s².
+1. A lorry goes from 6 m/s to 18 m/s in 8 s. Find the acceleration and the distance.
+2. A body starts from rest with 3 m/s². How far does it go in 10 s?
+3. A car at 20 m/s brakes with 5 m/s². What is its stopping distance?
+4. A mango falls from a branch 7.2 m high. Find the time and the speed at the ground.
+5. A stone is thrown up at 30 m/s. How high does it rise and when is it back?
+6. What does a velocity-time graph look like that lies below the time axis?
+Answers:
+1. 1.5 m/s²; 1/2 × 24 × 8 = 96 m
+2. 150 m
+3. 0 = 400 − 10s, s = 40 m
+4. 7.2 = 5t², t = 1.2 s; 12 m/s
+5. 45 m; 6 s
+6. The body moves in the negative direction, backwards or down.
+[conclusion] Cover the board. Say three letters that are given and one that is wanted; the class calls the equation: "u, a, t, wanted s"; "u, v, s, wanted a"; "u, v, t, wanted s". (3, 4, 2.) Ask why drivers should keep double the distance when the speed is double. (Even that is not enough for the braking part: v² makes it four times as long.)
+[assignment]
+Take g = 10 m/s².
+1. A bus starts from rest, reaches 15 m/s after 25 s, keeps this speed for 80 s and stops in 15 s. Draw the graph and find the distance.
+2. A cyclist passes a tree at 5 m/s and a bridge 100 m further at 15 m/s. Find the constant acceleration and the time.
+3. A ball is thrown up at 25 m/s. When is it 20 m above the ground?
+4. A stone is dropped from a tower 80 m high; 1 s later a second stone is thrown down after it. With which speed must it start to land at the same time?
+Answers:
+1. 187.5 + 1,200 + 112.5 = 1,500 m
+2. 225 = 25 + 200a, a = 1 m/s²; 10 s
+3. 5t² − 25t + 20 = 0; t = 1 s and 4 s
+4. The first needs 4 s, the second has 3 s: 80 = 3u + 45, u = 35/3 = 11.7 m/s
+
+@@ 3 11 | new | Kinematics
+topic: Kinematics
+subtopic: Relative motion and the first ideas of projectiles
+[objectives]
+1. calculate the velocity of one body relative to another on a line
+2. find relative velocity in the plane by subtracting vectors
+3. steer a boat so that it goes straight across a river
+4. treat the motion of a projectile as two motions at the same time
+5. find time of flight, greatest height and range of a projectile
+[materials] Chalkboard, graph paper, two coins, a table, a ruler
+[previous_knowledge] Students can add and subtract vectors with i and j and use the equations of motion.
+[introduction] "You sit in a bus that stands in a motor park. The bus beside you begins to roll. For a moment you believe that your own bus is moving. Who has felt this?" Let students tell. "Your eyes only see how the other bus moves relative to you. Velocity always needs the question: seen from where?"
+[presentation]
+Step 1: On one line. The velocity of A relative to B is what an observer on B sees: v(A) − v(B).
+A car at 25 m/s overtakes a bus at 20 m/s: seen from the bus it moves at 25 − 20 = 5 m/s.
+A car comes towards the bus at 25 m/s: seen from the bus −25 − 20 = −45 m/s. That is why head-on crashes are so terrible.
+Example 1: Two trains, 180 m and 120 m long, run at 25 m/s and 15 m/s. To pass each other completely they need the sum of the lengths, 300 m.
+Opposite directions: 300/40 = 7.5 s. Same direction: 300/10 = 30 s.
+
+Step 2: In the plane. Subtract the vectors. Example 2: Ship A sails east at 12 km/h, ship B north at 5 km/h.
+v(A) = 12i, v(B) = 5j; A relative to B: 12i − 5j
+Speed √(144 + 25) = 13 km/h, direction tan θ = 5/12, 22.6° south of east.
+So from B it looks as if A were running away towards the south-east, although A sails exactly east.
+Common mistake: adding in place of subtracting.
+
+Step 3: Crossing a river. A canoe makes 5 km/h in still water; the river runs at 3 km/h. The paddler wants to reach the point exactly opposite. Draw Figure 1. He must point the canoe upstream so that its sideways part cancels the current:
+5 sin θ = 3, sin θ = 3/5, θ = 36.9° from the straight line across
+Speed across: √(25 − 9) = 4 km/h. A river 300 m wide takes 0.3/4 h = 4.5 minutes.
+Ask: "What if the river runs at 6 km/h?" (No angle helps; sin θ cannot be 6/5.)
+End of the first period.
+
+Step 4: Two motions at once. Put one coin on the edge of the table and flick another so that it flies off while the first just drops. Listen: one click. The coin that flies forward falls exactly like the coin that drops. So for a projectile without air resistance:
+across: constant velocity, x = ut
+down: free fall, y = 1/2 gt²
+Example 3: A coin leaves a table 1.25 m high at 3 m/s. 1.25 = 5t², t = 0.5 s; it lands 3 × 0.5 = 1.5 m from the foot of the table. Draw Figure 2.
+
+Step 5: Thrown at an angle. Split the first velocity: across u cos θ, upwards u sin θ.
+Example 4: u = 20 m/s, θ = 30°, g = 10 m/s². Upwards 10 m/s, across 10√3 = 17.3 m/s.
+Time to the top: 10/10 = 1 s; time of flight T = 2 s
+Greatest height: 10²/20 = 5 m
+Range: 17.3 × 2 = 34.6 m
+With letters: T = 2u sin θ/g, H = u² sin² θ/2g, R = T × u cos θ.
+Common mistake: using 20 m/s for both directions.
+
+Board summary:
+Velocity of A relative to B = v(A) − v(B)
+Same direction: subtract the speeds; opposite directions: add them.
+12i − 5j: 13 km/h, 22.6° south of east
+Straight across a river: boat speed × sin θ = speed of the river
+Projectile: across constant velocity, up and down constant acceleration g; the two do not disturb each other.
+From a table: h = 1/2 gt², distance = ut
+At an angle: u cos θ across, u sin θ upwards
+Time of flight T = 2u sin θ/g
+Greatest height H = u² sin² θ/2g
+Range R = u cos θ × T
+u = 20 m/s, θ = 30°: T = 2 s, H = 5 m, R = 34.6 m
+[evaluation]
+Take g = 10 m/s².
+1. Two cars drive in the same direction at 30 m/s and 22 m/s. What is the velocity of the faster one relative to the slower one?
+2. v(P) = 7i + 2j, v(Q) = 4i + 6j. Find the velocity of P relative to Q and its size.
+3. A boat with 10 km/h in still water crosses a river of 6 km/h straight. At which speed does it move across?
+4. A ball rolls off a shelf 1.8 m high at 2 m/s. Where does it land?
+5. A stone is thrown with u cos θ = 12 m/s and u sin θ = 15 m/s. Find T, H and R.
+6. A bullet is fired level and another is dropped from the same height at the same time. Which lands first, without air resistance?
+Answers:
+1. 8 m/s forwards
+2. 3i − 4j; 5
+3. 8 km/h
+4. t = 0.6 s; 1.2 m away
+5. T = 3 s; H = 225/20 = 11.25 m; R = 36 m
+6. Both at the same time
+[conclusion] Ask: "Rain falls straight down. Why does a running student get wet in front?" (Relative to her the rain has a part towards her.) Draw it: rain 8 m/s down, runner 6 m/s: 10 m/s relative. Then: "Which part of a ball's velocity never changes in flight?" (The part across.)
+[assignment]
+Take g = 10 m/s².
+1. A train 200 m long at 20 m/s overtakes a cyclist who rides in the same direction at 5 m/s. How long does it take until the whole train has passed him?
+2. Plane A flies north at 240 km/h, plane B east at 180 km/h. Find the speed of A relative to B and its direction.
+3. A box falls out of a plane that flies level at 60 m/s, 500 m above flat ground. Find the time and the distance across.
+4. u = 40 m/s, θ = 30°. Find T, H and R.
+Answers:
+1. 200/15 = 13.3 s
+2. −180i + 240j: 300 km/h, 36.9° west of north
+3. t = 10 s; 600 m
+4. 4 s; 20 m; 40 × √3/2 × 4 = 138.6 m
+
+@@ 3 2 | new | Statistics I: Data Presentation
+topic: Statistics I: Data Presentation
+subtopic: Kinds and collection of data; histogram with unequal classes, frequency polygon and ogive
+[objectives]
+1. tell apart the kinds of data and the ways of collecting them
+2. choose a fair sample
+3. group data and draw a histogram with classes of unequal width
+4. draw a frequency polygon and an ogive
+5. read the median and other values from an ogive
+[materials] Graph paper, ruler, pencil, 60 paper slips with waiting times if wished
+[previous_knowledge] Students know frequency tables, bar charts and the median of a list from junior classes and General Mathematics.
+[introduction] "A clinic says: Most patients wait only 20 to 30 minutes. A mother says: I waited more than an hour. Who is right?" Let the class argue. "Perhaps both. One sentence cannot describe 60 patients. A good picture can, and a bad picture can lie. Today we draw the waiting times so that they tell the truth."
+[presentation]
+Step 1: Kinds of data. Let students sort: colour of a car, number of children, height, blood group.
+Qualitative: words, such as blood group. Quantitative: numbers.
+Discrete: counted, with gaps, such as children: 0, 1, 2. Continuous: measured, every value between is possible, such as time.
+Primary data: collected by ourselves with a question sheet, an interview, by observing or by an experiment. Secondary data: taken from registers, reports and the like; cheaper, but ask who collected them and why.
+
+Step 2: Asking whom? The population is the whole group we want to know about; asking everybody is a census. A sample is a part of it. It is fair if everybody has the same chance: write all names on slips and draw (simple random sample), or take every 10th name of the register after a random start (systematic sample).
+Bad sample: asking only your friends, or only those who come first.
+
+Step 3: Table. The waiting times of 60 patients, in minutes; "10 to 20" means 10 and more, but less than 20.
+time | f | width | f ÷ width
+0 to 10 | 6 | 10 | 0.6
+10 to 20 | 14 | 10 | 1.4
+20 to 30 | 18 | 10 | 1.8
+30 to 50 | 16 | 20 | 0.8
+50 to 80 | 6 | 30 | 0.2
+The last column, the frequency density, says how many patients there are for each minute.
+
+Step 4: Histogram. Its bars touch, because time has no gaps. The AREA of a bar shows the frequency. So with unequal classes the height is the frequency density. Draw Figure 1. Check one bar: 20 × 0.8 = 16 patients.
+Common mistake: drawing the class 30 to 50 with the height 16. It would look nearly as important as 20 to 30, although its patients are spread over twice the time.
+Frequency polygon: for classes of equal width join the points (class middle, frequency). Masses of 30 goats in kg: 5 to 10: 4; 10 to 15: 11; 15 to 20: 9; 20 to 25: 6. Students plot (7.5, 4), (12.5, 11), (17.5, 9), (22.5, 6) and close the line at (2.5, 0) and (27.5, 0).
+End of the first period.
+
+Step 5: Ogive. Add the frequencies as you go: how many waited less than 10, 20, 30, 50, 80 minutes?
+less than | 0 | 10 | 20 | 30 | 50 | 80
+patients | 0 | 6 | 20 | 38 | 54 | 60
+Plot each number at the UPPER end of its class and join the points. Draw Figure 2.
+
+Step 6: Reading it. Median: the 30th patient, about 25.6 minutes. By calculation: 20 + (10/18) × 10 = 25.6.
+How many waited longer than 40 minutes? At 40 the curve shows 46, so 60 − 46 = 14 patients, about 23%.
+So the clinic is right about the fullest class and the mother is not alone. Ask: "Which sentence would you put into a fair report?"
+
+Board summary:
+Data: qualitative (words) or quantitative (numbers); discrete (counted) or continuous (measured)
+Primary: collected by ourselves; secondary: collected by others
+Population: the whole group; sample: a part. Random sample: equal chance for everybody
+Histogram: AREA = frequency; height = frequency density = frequency ÷ class width
+0 to 10: 0.6; 10 to 20: 1.4; 20 to 30: 1.8; 30 to 50: 0.8; 50 to 80: 0.2
+Frequency polygon (equal classes): join the points (class middle, frequency); close it at zero on both sides
+Ogive: cumulative frequency plotted at the upper class boundary
+0, 6, 20, 38, 54, 60
+Median: read at n/2 = 30: about 25.6 minutes
+More than 40 minutes: 60 − 46 = 14 patients
+[evaluation]
+1. Say whether each is discrete or continuous: (a) goals in a match (b) mass of a goat (c) pages of a book.
+2. A student reads rainfall from the records of a weather station. Primary or secondary data?
+3. Why is it not a fair sample of a town to ask people in front of a bank?
+4. A class from 20 to 45 has the frequency 50. How high is its bar in a histogram?
+5. A bar has the width 5 and the height 2.4. What is the frequency?
+6. Read from the table of Step 5 how many patients waited at least 20 but less than 50 minutes.
+Answers:
+1. (a) discrete (b) continuous (c) discrete
+2. Secondary
+3. People without a bank account and those who work at that hour have less chance to be asked.
+4. 50 ÷ 25 = 2
+5. 12
+6. 54 − 20 = 34
+[conclusion] Show the wrong histogram with the bar 30 to 50 as high as 16 beside the right one. Ask: "Which lie does the picture tell?" (That very many patients wait 30 to 50 minutes.) Every student writes one honest sentence about the clinic.
+[assignment]
+1. Ages of 80 people in a village meeting: 10 to 20: 8; 20 to 30: 20; 30 to 40: 24; 40 to 60: 20; 60 to 90: 8 (each time the first number and more, but less than the second). Calculate the frequency densities and draw the histogram.
+2. Draw the ogive for question 1 and read the median.
+3. How many people in question 1 are 50 or older? Use the ogive.
+4. Write three questions for a survey about the way to school. Say how you would choose 30 students out of 600.
+5. Marks of 40 students: 0 to 20: 5; 20 to 40: 9; 40 to 60: 15; 60 to 80: 8; 80 to 100: 3. Draw the frequency polygon.
+Answers:
+1. 0.8, 2.0, 2.4, 1.0, 0.27
+2. Cumulative 8, 28, 52, 72, 80; the 40th: 30 + (12/24) × 10 = 35 years
+3. At 50 the ogive shows 62, so 18 people
+4. For example draw 30 names out of a box, or take every 20th name of the list after a random start
+5. Points (10, 5), (30, 9), (50, 15), (70, 8), (90, 3), closed at (−10, 0) and (110, 0)
+
+@@ 3 1 | new | Problem-Solving and Algorithms; Flowcharts
+topic: Problem-Solving, Algorithms and Flowcharts
+subtopic: Four steps of problem solving, features of an algorithm, pseudocode and flow charts
+[objectives]
+1. name the steps of solving a problem
+2. state the features of a good algorithm
+3. write an algorithm in pseudocode with a decision and with a loop
+4. draw a flow chart with the right signs
+5. test an algorithm with a trace table
+[materials] Chalkboard, ruler, paper cards with the four flow chart signs, chalk
+[previous_knowledge] Students know the discriminant, geometric sequences and the use of formulas.
+[introduction] Be a machine. "Tell me how to write the letter A on the board. I do exactly what you say, nothing else." Students: "Take the chalk." (You take it and wait.) "Draw a line." (You draw it on the desk.) After much laughter: "You knew the way, but you did not say every step. A computer is like this machine: quick, obedient and without any sense. Today we learn to speak to it."
+[presentation]
+Step 1: Solving a problem. Four steps, for people as for machines:
+1. Understand: what is given, what is wanted?
+2. Plan: which method?
+3. Carry out the plan.
+4. Look back: is the answer right, is there a better way?
+An algorithm is the plan written so clearly that anybody, or a machine, can carry it out.
+
+Step 2: Features of an algorithm.
+Input: what goes in (it may be nothing). Output: at least one result.
+Definite: each step has only one meaning. "Add some salt" fails here.
+Finite: it comes to an end.
+Effective: each step can really be done. "Write down all prime numbers" cannot.
+The class judges: "1. Take a number. 2. Add 1. 3. Go to 2." (Not finite, no output.)
+
+Step 3: Pseudocode. It is half language, half program, with a few fixed words: INPUT, OUTPUT, IF ... THEN ... ELSE ... ENDIF, WHILE ... ENDWHILE. The arrow ← means "gets the value".
+Example 1: the kind of roots of ax² + bx + c = 0.
+INPUT a, b, c
+D ← b × b − 4 × a × c
+IF D > 0 THEN OUTPUT "two different real roots"
+ELSE IF D = 0 THEN OUTPUT "equal roots"
+ELSE OUTPUT "no real roots"
+ENDIF
+Test with 1, −6, 9: D = 36 − 36 = 0: equal roots.
+
+Step 4: The same as a picture. Signs: rounded box for start and stop; slanting box for input and output; rectangle for work; diamond for a question with the ways yes and no; arrows for the order. Draw Figure 1 and let students follow it with a finger for 2, 3, 5. (D = −31: no real roots.)
+End of the first period.
+
+Step 5: A loop. Example 2: Amina saves 50,000 naira at 10% interest a year. After how many years has she at least 80,000 naira?
+P ← 50000
+n ← 0
+WHILE P < 80000
+P ← P × 1.1
+n ← n + 1
+ENDWHILE
+OUTPUT n
+Draw Figure 2. Common mistake: forgetting to change P inside the loop. Then it never ends.
+
+Step 6: Trace table. Follow the values by hand:
+n | P | P < 80,000?
+0 | 50,000 | yes
+1 | 55,000 | yes
+2 | 60,500 | yes
+3 | 66,550 | yes
+4 | 73,205 | yes
+5 | 80,525.50 | no
+Output: 5. Check with the G.P.: 50,000 × 1.1⁵ = 80,525.50.
+Groups change the algorithm so that the first amount, the rate and the goal are read in. (INPUT P, r, G; WHILE P < G; P ← P × (1 + r/100).)
+
+Board summary:
+Problem solving: understand, plan, carry out, look back
+Algorithm: a finite list of clear steps that leads from input to output
+Features: input, output, definite, finite, effective
+Pseudocode words: INPUT, OUTPUT, IF THEN ELSE ENDIF, WHILE ENDWHILE; x ← 5 means x gets the value 5
+Flow chart: rounded box = start, stop; slanting box = input, output; rectangle = work; diamond = decision
+Roots: D ← b² − 4ac; D > 0 two different real roots; D = 0 equal; D < 0 none
+Loop: WHILE P < 80000: P ← P × 1.1, n ← n + 1
+A trace table shows all values step by step and finds mistakes.
+[evaluation]
+1. Name the four steps of problem solving.
+2. Which feature is missing in "Boil the yam until it is nice"?
+3. Which flow chart sign has one way in and two ways out?
+4. x ← 3, y ← x + 4, x ← 2 × y. Which value has x at the end?
+5. Write pseudocode that reads two numbers and outputs the larger one.
+6. Make a trace table: S ← 0, k ← 1; WHILE k ≤ 4: S ← S + k × k, k ← k + 1; OUTPUT S.
+Answers:
+1. Understand, plan, carry out, look back
+2. It is not definite: "nice" has no fixed meaning.
+3. The diamond (decision)
+4. y = 7, x = 14
+5. INPUT a, b; IF a > b THEN OUTPUT a ELSE OUTPUT b ENDIF
+6. S: 0, 1, 5, 14, 30; output 30
+[conclusion] Play the machine again, now with the improved instructions of the class for the letter A. Ask: "Which feature did your first instructions lack?" (They were not definite: where, how long, in which direction?)
+[assignment]
+1. Write an algorithm in pseudocode that reads a mark and outputs "pass" for 50 or more, otherwise "try again".
+2. Draw the flow chart for question 1.
+3. Write pseudocode with a loop for the product 1 × 2 × 3 × ... × n and trace it for n = 5.
+4. A phone battery loses 8% of the full charge in every hour. It starts with 100. Write a loop that counts the hours until it is below 20, and give the output.
+Answers:
+1. INPUT m; IF m ≥ 50 THEN OUTPUT "pass" ELSE OUTPUT "try again" ENDIF
+2. Start, input m, diamond m ≥ 50?, yes: output pass, no: output try again, both to stop
+3. INPUT n; F ← 1; k ← 1; WHILE k ≤ n: F ← F × k, k ← k + 1; OUTPUT F. F: 1, 1, 2, 6, 24, 120
+4. B ← 100; h ← 0; WHILE B ≥ 20: B ← B − 8, h ← h + 1; OUTPUT h. After 10 hours 20, so output 11
+
+@@ 2 5 | new | Introduction to Operations Research I
+topic: Introduction to Operations Research I
+subtopic: Network analysis: shortest route, cheapest connection and the critical path
+[objectives]
+1. describe a network with nodes, edges and weights
+2. find the shortest route between two places by labelling
+3. find the cheapest way to connect all places
+4. draw the network of a small project and find its critical path
+[materials] Chalkboard, string and 6 paper cards with letters, coloured chalk
+[previous_knowledge] Students know what operations research is, its steps and what a model does.
+[introduction] Pin six cards with the names of villages on the board and join them with strings. "A nurse drives from A to F with vaccines. There are many ways. How would you find the shortest without trying them all?" One student pulls the string between A and F tight. "The string shows it by itself: the shortest way becomes straight. We have no string on paper, so we need a method."
+[presentation]
+Step 1: Words. A network is a model of things that are connected: roads, water pipes, telephone lines, tasks. The points are nodes, the lines between them edges. A number at an edge is its weight: kilometres, naira or days. Draw Figure 1: six villages and the roads in km.
+
+Step 2: Shortest route. Give each node a label: its shortest distance from A.
+A gets 0. Then always fix the unfixed node with the smallest total.
+C: 2 (from A)
+B: directly 4, over C 2 + 1 = 3. So B: 3
+D: over B 3 + 5 = 8, over C 2 + 8 = 10. So D: 8
+E: over C 2 + 10 = 12, over D 8 + 2 = 10. So E: 10
+F: over D 8 + 6 = 14, over E 10 + 3 = 13. So F: 13
+Go backwards from F to find the way: F from E, E from D, D from B, B from C, C from A. Route A, C, B, D, E, F with 13 km.
+
+Step 3: Joining all. Now all villages shall get electricity, along the roads, with as little cable as possible. Take the shortest edge again and again, but never one that closes a ring:
+BC 1, AC 2, DE 2, EF 3; AB 4 closes a ring, leave it out; BD 5.
+All six are joined: 1 + 2 + 2 + 3 + 5 = 13 km. For n nodes n − 1 edges are enough.
+It is 13 again only because the best route here happens to pass all the villages. Usually the two answers differ.
+End of the first period.
+
+Step 4: A project as a network. A school plans its inter-house sports day. Write the table:
+A mark the field | 3 days | after nothing
+B order the prizes | 6 days | after nothing
+C train the marshals | 2 days | after A
+D run the heats | 4 days | after C
+E hold the final day | 1 day | after B and D
+Draw Figure 2 box by box: an arrow means "must be finished before".
+
+Step 5: Earliest finish. A task starts when ALL tasks before it are finished.
+A 3; B 6; C 3 + 2 = 5; D 5 + 4 = 9; E: after B (6) and D (9), so 9 + 1 = 10
+The project needs at least 10 days. The longest way, A, C, D, E, is the critical path: 3 + 2 + 4 + 1 = 10. A delay there delays the sports day.
+B is not on it. It must be ready on day 9 but is ready on day 6: it has a slack of 3 days.
+
+Step 6: What if? Ask: "The prizes come after 8 days?" (Still 10 days.) "After 11 days?" (12 days; now B, E is critical.) "Where should more helpers be used?" (On the critical path.)
+
+Board summary:
+Network: nodes (points), edges (connections), weights (km, naira, days)
+Shortest route: label each node with its smallest total from the start; go backwards to find the way.
+A 0, C 2, B 3, D 8, E 10, F 13; route A, C, B, D, E, F
+Cheapest connection of all nodes: take the shortest edge again and again, never close a ring; n nodes need n − 1 edges.
+Project: earliest finish = latest finish of the tasks before + own time
+Critical path = longest way = shortest time for the project
+Sports day: A 3, C 2, D 4, E 1: 10 days
+Slack = days a task may be late without delaying the project; B: 3 days
+[evaluation]
+1. What do nodes, edges and weights stand for in a network of water pipes?
+2. Find the shortest distance: P to Q 6, P to R 3, R to Q 2, Q to S 4, R to S 9. From P to S?
+3. Find the smallest total of edges that joins P, Q, R, S in question 2.
+4. How many edges are needed to join 12 places without a ring?
+5. Tasks: X 4 days; Y 3 days after X; Z 5 days after X; W 2 days after Y and Z. Find the shortest time of the project and the critical path.
+6. How much slack has Y in question 5?
+Answers:
+1. For example nodes: taps and junctions; edges: pipes; weights: length or cost
+2. P, R, Q, S: 3 + 2 + 4 = 9
+3. 2 + 3 + 4 = 9
+4. 11
+5. X 4, Y 7, Z 9, W 11: 11 days; X, Z, W
+6. 2 days
+[conclusion] Take the string model again: pull it tight between A and F and compare with the route of Step 2. Ask: "For which question is the shortest way the answer, and for which the longest?" (Travelling; planning the time of a project.)
+[assignment]
+1. Draw a network of five places near your school with distances you estimate, and find the shortest route between two of them.
+2. Towns: A to B 7, A to C 4, B to C 2, B to D 5, C to D 9, D to E 3, C to E 11, D to F 6. Find the shortest route from A to E and the least length of road that joins all six towns.
+3. A small shop is built: P clear the plot 2 days; Q buy blocks 3 days; R foundation 4 days after P; S walls 6 days after Q and R; T roof 3 days after S; U paint 2 days after S; V open the shop 1 day after T and U. Find the shortest time, the critical path and the slack of Q and U.
+Answers:
+1. Students' own work
+2. A, C, B, D, E: 4 + 2 + 5 + 3 = 14; edges 2 + 3 + 4 + 5 + 6 = 20
+3. P 2, Q 3, R 6, S 12, T 15, U 14, V 16: 16 days; P, R, S, T, V; Q 3 days, U 1 day

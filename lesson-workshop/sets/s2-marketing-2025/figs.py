@@ -1,0 +1,72 @@
+import sys;sys.path.insert(0,'/work/ln/tmp/s1-marketing-2025')
+from mk import *
+S=Set('s2-marketing-2025');I='s2-marketing-2025-'
+F=Figure();F.rect(10,30,380,250,fill='none',sw=3)
+for x,s in((60,'IN'),(340,'OUT')):F.rect(x-32,20,64,20,fill='white',sw=1);t(F,x,31,s,'middle',True)
+P=[(20,50,'1 Receive\ncount','lblue'),(20,130,'2 Check\ndamage, date','lblue'),(20,212,'3 Put away\nheavy low','lblue'),(262,212,'4 Keep\nclean, dry','lgreen'),(262,130,'5 Pick\nfirst in,\nfirst out','lgreen'),(262,50,'6 Send\ncount, sign','lgreen')]
+for x,y,s,c in P:box(F,x,y,118,60,s,c,True,14)
+for a in((79,110,79,129),(79,190,79,211),(321,211,321,191),(321,129,321,111)):F.arrow(*a)
+for y in(52,100,148):F.rect(158,y,84,34,fill='lgrey');F.line(158,y+17,242,y+17)
+t(F,200,200,'shelves','middle');F.arrow(140,242,260,242);t(F,200,262,'way kept free','middle',z=13.5)
+S.add(I+'1-08',1,F,'The way of goods through a warehouse','Plan of a store seen from above: goods come in on the left, are received, checked and put away, are kept, picked and sent out on the right. Shelves stand in the middle; the way is kept free.')
+F=tab([['Mode','Cost','Speed','Load','Best for'],['Road','medium','medium','small to large','door to door'],['Rail','low','medium','very large','heavy goods, far'],['Water','lowest','slow','largest','ship to other lands'],['Air','highest','fastest','small','urgent, dear goods'],['Pipeline','low in use','steady','very large','oil, gas, water']],[1,1.15,1.05,1.25,1.7])
+S.add(I+'1-09',1,F,'Five modes of transport compared','A table of road, rail, water, air and pipeline with cost, speed, load and best use.')
+F=Figure();E=[(200,40,'1 Wish','others have it'),(318,130,'2 Purchase','on credit'),(272,250,'3 Short joy','a few days'),(128,250,'4 Bills','money is gone'),(82,130,'5 Bad feeling','a new wish')]
+for x,y,a,b in E:box(F,x-66,y-26,132,52,a+'\n'+b,'lred' if a[0] in'45' else 'lblue')
+for q in((268,52,306,102),(318,158,292,222),(204,252,196,252),(108,222,84,158),(94,102,132,54)):F.arrow(*q)
+t(F,200,146,'Way out:','middle',True);t(F,200,166,'need? no debt?','middle');t(F,200,184,'used in a year?','middle')
+S.add(I+'1-10',1,F,'The circle of buying more and more','Five boxes in a circle: wish, purchase on credit, short joy, bills, bad feeling and a new wish. In the middle stands the way out, three questions before buying.')
+F=Figure();box(F,150,150,100,50,'FIRM','lgreen',True,17)
+W=[(200,24,'Customers'),(330,76,'Workers'),(330,176,'Suppliers'),(330,274,'Middlemen'),(200,326,'Competitors'),(70,274,'Owners,\nlenders'),(70,176,'Community'),(70,76,'Government')]
+for x,y,s in W:box(F,x-58,y-20,116,40,s,'lblue',False,15)
+for a in((200,46,200,148),(270,86,246,148),(252,176,270,176),(246,202,270,262),(200,202,200,304),(154,202,130,262),(130,176,148,176),(130,86,154,148)):F.arrow(*a,both=True) if 'both' in F.arrow.__code__.co_varnames else F.line(*a)
+S.add(I+'2-01',1,F,'Eight stakeholders of a firm','The firm stands in the middle. Lines join it to customers, workers, suppliers, middlemen, competitors, owners and lenders, community and government.')
+F=tab([['Rule','What the buyer hears'],['1 Truth','“It must be cleaned weekly.”'],['2 Need','“You do not need the large one.”'],['3 Time','“Sleep on it.”'],['4 A no counts','“Thank you, good day.”'],['5 Rivals','“Compare our prices.”'],['6 No bribe','“The discount is open to all.”'],['7 Secret data','“I give your number to nobody.”'],['8 Promises','“I came back, as I said.”']],[1,1.9])
+S.add(I+'2-04',1,F,'Eight rules for honest sellers','A table with the rules truth, need, time, a no counts, rivals, no bribe, secret data and promises, each with a sentence that an honest seller says.')
+F=tab([['','Online market','Social page','Own website'],['Like','market hall','wall of a friend','own land'],['Start','quick','free','costs yearly'],['Visitors','are there','the network decides','must be brought'],['Rules','of the market','of the network','own'],['Each sale','a fee','no fee','no fee']],[.95,1.25,1.4,1.25])
+S.add(I+'2-05',1,F,'Three digital places compared','A table that compares online market, social page and own website by likeness, start, visitors, rules and fee for each sale.')
+F=Figure();box(F,130,8,140,50,'1 Home\n“See sandals”','lgreen')
+box(F,130,92,140,50,'2 Products\nthree groups');box(F,130,176,140,50,'3 One product\n“Order”');box(F,130,260,140,50,'4 Order and pay\ndelivery cost','lgreen')
+box(F,6,92,100,50,'5 About us\nworkshop','white');box(F,294,92,100,50,'6 Help\nexchange','white')
+for y,k in((58,1),(142,2),(226,3)):F.arrow(200,y,200,y+33);t(F,210,y+16,'click '+str(k))
+F.line(130,33,56,33);F.arrow(56,33,56,91);F.line(270,33,344,33);F.arrow(344,33,344,91)
+S.add(I+'2-05',2,F,'Site map of a small selling website','Home leads by three clicks to products, one product, and order and pay. From home two more ways lead to About us and Help.')
+F=tab([['Question','Traditional','Digital'],['Media','radio, television, newspaper, billboard, handbill','search, social networks, video, e-mail, website'],['Whom?','everybody in the area','chosen by place, age, interest'],['Without internet?','yes','no'],['Can it answer?','no','yes, at once'],['Counting','an estimate','views, clicks, orders'],['A change','takes days','takes an hour']],[1.1,1.5,1.5])
+S.add(I+'2-07',1,F,'Traditional and digital advertising','A table that compares traditional and digital advertising by media, audience, need for internet, answers, counting and speed of change.')
+F=Figure()
+
+def machine(x,y):
+    F.rect(x,y+34,74,10,fill='lgrey');F.path(f'M{x+58} {y+34} L{x+58} {y+6} L{x+8} {y+6} L{x+8} {y+20} L{x+20} {y+20} L{x+20} {y+16} L{x+44} {y+16} L{x+44} {y+34} Z',fill='lblue');F.line(x+14,y+20,x+14,y+33);F.circle(x+64,y+14,8,fill='white')
+def shirt(x,y,c='lgreen'):F.path(f'M{x} {y+10} L{x+16} {y} L{x+22} {y+6} L{x+34} {y+6} L{x+40} {y} L{x+56} {y+10} L{x+48} {y+24} L{x+42} {y+20} L{x+42} {y+56} L{x+14} {y+56} L{x+14} {y+20} L{x+8} {y+24} Z',fill=c)
+FR=[(8,8,'1','0 to 3 s','six o’clock'),(140,8,'2','3 to 6 s','the machine runs'),(272,8,'3','6 to 9 s','a crooked seam'),(74,150,'4','9 to 12 s','a finished shirt'),(206,150,'5','12 to 15 s','name, day, place')]
+for x,y,n,s,c in FR:
+    F.rect(x,y,120,84,fill='white',sw=2);t(F,x+7,y+13,n,b=True);t(F,x+60,y+97,c,'middle',z=13.5);t(F,x+60,y+114,s,'middle',z=13)
+F.circle(48,52,26,fill='white');F.line(48,52,48,70,w=3);F.line(48,52,48,32,w=2);F.path('M88 28 Q94 20 100 28',fill='none');F.path('M84 34 L104 34 L106 84 L96 84 L94 58 L92 84 L82 84 Z',fill='lblue')
+machine(164,32);F.rect(292,34,80,40,fill='lgreen');F.polyline([(296,56),(306,50),(314,60),(324,48),(334,62),(344,52),(356,58),(368,46)],w=2)
+shirt(106,166);t(F,266,180,'Thread School','middle',True);t(F,266,200,'Saturday','middle');t(F,266,218,'Ilesa','middle')
+S.add(I+'2-10',1,F,'Story board of a video spot','Five frames of three seconds: clock at six with overalls on a hook, a running sewing machine, a crooked seam, a finished shirt, and name, day and place.')
+F=tab([['','Month 1','Month 2','Month 3'],['Pairs','150','200','240'],['Sales × ₦800','120,000','160,000','192,000'],['Material × ₦200','30,000','40,000','48,000'],['Fixed costs','80,000','80,000','80,000'],['Result','10,000','40,000','64,000']],[1.5,1,1,1])
+S.add(I+'3-02',1,F,'Forecast for three months in naira','A table with pairs, sales, material, fixed costs and result for three months: results 10,000, 40,000 and 64,000 naira.')
+F=Figure()
+F.path('M70 60 L200 22 L330 60 L318 70 L200 42 L82 70 Z',fill='lblue')
+for x,y in((84,66),(316,66),(150,52),(250,52)):F.line(x,y,x+(12 if x<200 else -12),148,w=2.5)
+F.rect(80,148,240,22,fill='lgrey')
+for x in(100,142,184,226,268):F.path(f'M{x} 148 L{x} 132 Q{x+16} 116 {x+32} 132 L{x+32} 148 Z',fill='lred')
+t(F,340,40,'roof');F.line(338,42,312,52,w=1);t(F,340,140,'rod');F.line(338,138,308,120,w=1);t(F,18,160,'tray');F.line(50,160,78,160,w=1)
+for i,(a,b) in enumerate([('1 For whom','women who sell bread from a tray'),('2 What','light cloth roof on four rods'),('3 Gain','goods and head stay dry'),('4 Use','opens in half a minute, folds flat'),('5 Price','₦8,500; spare cloth ₦1,500')]):
+    y=186+31*i;F.rect(8,y,384,28,r=4,fill='lgreen' if i%2==0 else 'white');t(F,16,y+14,a,b=True);t(F,130,y+14,b)
+S.add(I+'3-05',1,F,'A product concept in five parts','Drawing of a cloth roof on four rods over a tray with bread, and below it the five parts of the concept: for whom, what, gain, use and price.')
+F=Figure();E=[(200,36,'1 Question','what to find out?'),(322,112,'2 Sketch','with measures'),(322,222,'3 Cheap model','cardboard'),(200,300,'4 Working model','real material'),(78,222,'5 Test','users, table'),(78,112,'6 Change','then again')]
+for x,y,a,b in E:box(F,x-68,y-26,136,52,a+'\n'+b,'lgreen' if a[0]=='5' else 'lblue')
+for q in((269,48,306,85),(322,139,322,195),(306,249,270,290),(131,290,94,249),(78,195,78,139),(94,85,131,48)):F.arrow(*q)
+t(F,200,152,'A fault is','middle');t(F,200,170,'cheap here,','middle',True);t(F,200,188,'dear in the shop','middle')
+S.add(I+'3-06',1,F,'The ring of prototype development','Six boxes in a ring: question, sketch, cheap model, working model, test, change and again to the question.')
+F=Figure();x0=132;w=32;R=[('Make stock',1,4,'lblue'),('Labels, signs',2,3,'lblue'),('Train sellers',4,4,'lblue'),('Demonstrations',5,8,'lgreen'),('Radio',5,6,'lgreen'),('Count, ask',5,8,'lgreen'),('Look back',8,8,'grey')]
+t(F,6,22,'Task / week',b=True)
+for i in range(8):t(F,x0+w*i+w/2,22,str(i+1),'middle',True)
+for j,(s,a,b,c) in enumerate(R):
+    y=38+34*j;F.rect(4,y,x0+8*w-4,34,fill='none',sw=1);t(F,8,y+17,s);F.rect(x0+w*(a-1)+2,y+7,w*(b-a+1)-4,20,r=4,fill=c)
+for i in range(9):F.line(x0+w*i,38,x0+w*i,38+34*7,w=1,stroke='grey')
+F.line(x0+4*w,30,x0+4*w,292,w=3);t(F,x0+4*w,306,'Launch: start of week 5','middle',True)
+S.add(I+'3-11',1,F,'Launch plan of eight weeks','A plan with tasks in lines and weeks 1 to 8 in columns. Stock, labels and training come before the launch at the start of week 5; demonstrations, radio and counting follow; in week 8 the firm looks back.')
+S.save()

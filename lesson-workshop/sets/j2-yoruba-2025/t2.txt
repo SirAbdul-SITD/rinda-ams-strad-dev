@@ -1,0 +1,304 @@
+@@ 2-01 | 40 | Àkàyé: Owó Ìyá Bùkọ́lá | Reading comprehension: buying on credit, saving, budget, loans and fraud
+%o
+1. read a passage on money with understanding
+2. explain àwìn, gbèsè, ètò ìnáwó, owó yíyá, èlé and jìbìtì
+3. work out simple sums from the passage
+4. name three signs of a money fraud and say what to do
+%m The passage below on the board or cardboard, Figure 1 on the board.
+%k Students know àjọ and èsúsú and can find the main points of a passage.
+%i Write on the board: "Ẹ wá gba àwìn lónìí, ẹ san án lọ́la." Ask, "Ṣé ọ̀fẹ́ ni èyí?" Then add a line that people know from shops: "Kò sí àwìn lónìí, ẹ padà wá lọ́la." Let students laugh and explain why the seller hangs it up.
+%p Step 1: Words first. Write and explain, because the passage lives from them:
+àwìn: ọjà tí a gbà láìsan owó rẹ̀ lójú ẹsẹ̀ (credit)
+gbèsè: owó tí a jẹ ẹnì kan (debt)
+ètò ìnáwó: ìwé tí ó ń sọ bí a óò ṣe ná owó (budget)
+owó yíyá: owó tí a gbà, tí a óò dá padà (loan)
+èlé: owó tí a ń san lé e (interest)
+jìbìtì: ọ̀nà ẹ̀tàn láti gba owó ẹlòmíràn (fraud)
+
+Step 2: Reading. The passage was written for this lesson. Silent reading, then aloud:
+"Ìyá Bùkọ́lá ń ta ìrẹsì àti ẹ̀wà. Ọ̀pọ̀ oníbàárà ń ra àwìn lọ́wọ́ rẹ̀. Ní ìparí oṣù, wọ́n jẹ ẹ́ ní gbèsè ₦18,000. Kò rí owó ra ọjà tuntun mọ́.
+Bùkọ́lá ran ìyá rẹ̀ lọ́wọ́. Ó kọ orúkọ gbogbo ẹni tí ó jẹ gbèsè sínú ìwé. Lẹ́yìn náà, wọ́n jọ ṣe ètò ìnáwó fún ₦40,000 tí ó wọlé ní oṣù kan: oúnjẹ, ilé-ìwé, ọkọ̀ àti ìfowópamọ́.
+Ẹgbẹ́ alájẹṣẹ́kù yá ìyá náà ní ₦20,000. Èlé rẹ̀ jẹ́ ₦1,000. Ó ra ọjà, ó sì san gbogbo rẹ̀ láàárín oṣù márùn-ún.
+Ní ọjọ́ kan, ọ̀rọ̀ kan wọlé sórí fóònù: 'O ti jẹ ẹ̀bùn ₦500,000! Fi nọ́ńbà àṣírí báǹkì rẹ ránṣẹ́ kíákíá.' Inú ìyá náà dùn. Ṣùgbọ́n Bùkọ́lá sọ pé, 'Màmá, ìdíje wo ni ẹ wọlé fún?' Wọ́n pa ọ̀rọ̀ náà rẹ́."
+
+Step 3: Checking the sums. Work with the class:
+Loan and interest: 20,000 + 1,000 = 21,000. Each month: 21,000 ÷ 5 = 4,200, so ₦4,200.
+Draw Figure 1 on the board, the budget of ₦40,000. Is anything left? 18,000 + 9,000 + 5,000 + 8,000 = 40,000. Every naira has a task. Ask, "Kí ni yóò ṣẹlẹ̀ bí oúnjẹ bá wọ́n sí i?" (Wọ́n gbọ́dọ̀ dín nǹkan mìíràn kù.)
+
+Step 4: The hook. Look at the message once more. Which words are the hook? "O ti jẹ ẹ̀bùn": a prize without a contest. "Nọ́ńbà àṣírí": nobody honest asks for the secret number. "Kíákíá": they want us to stop thinking. Rule: Dúró. Ronú. Béèrè. Stop, think, ask an adult or the bank itself.
+
+Step 5: Advice. Groups advise three persons in Yoruba: a boy who buys sweets on credit each day; a neighbour who borrows to pay for a party; a sister who wants to save for a dictionary. A loan for work can feed itself; a loan for a party must be fed by others.
+
+Board summary:
+àwìn: ọjà tí a kò tí ì san owó rẹ̀
+gbèsè: owó tí a jẹ ẹnì kan
+ètò ìnáwó: bí a óò ṣe ná owó
+owó yíyá àti èlé: ₦20,000 + ₦1,000 = ₦21,000
+21,000 ÷ 5 = 4,200: ₦4,200 ní oṣù kọ̀ọ̀kan
+ìfowópamọ́: owó tí a fi pamọ́
+Jìbìtì: ẹ̀bùn láìsí ìdíje, ìbéèrè fún nọ́ńbà àṣírí, "kíákíá!"
+Òfin: Dúró. Ronú. Béèrè.
+Má ṣe sọ nọ́ńbà àṣírí báǹkì fún ẹnikẹ́ni.
+Kọ gbogbo gbèsè sílẹ̀. Má ṣe ná ju owó tí ó wọlé lọ.
+%e 1. Kí ni Ìyá Bùkọ́lá ń tà?
+2. Èló ni àwọn oníbàárà jẹ ẹ́ ní gbèsè?
+3. Kí ló dé tí kò fi rí owó ra ọjà tuntun?
+4. Èló ni ó san padà fún ẹgbẹ́ alájẹṣẹ́kù ní gbogbo rẹ̀?
+5. Báwo ni Bùkọ́lá ṣe mọ̀ pé jìbìtì ni ọ̀rọ̀ orí fóònù náà?
+6. Kí ni ìtumọ̀ "ètò ìnáwó"?
+7. Olú yá ₦6,000. Èlé rẹ̀ jẹ́ ₦300. Ó fẹ́ san án ní oṣù mẹ́ta. Èló ni yóò san ní oṣù kọ̀ọ̀kan?
+Answers:
+1. Ìrẹsì àti ẹ̀wà
+2. ₦18,000
+3. Nítorí pé ọ̀pọ̀ oníbàárà ra àwìn, wọn kò sì tí ì san owó
+4. ₦21,000
+5. Ìyá rẹ̀ kò wọlé fún ìdíje kankan; wọ́n sì ń béèrè nọ́ńbà àṣírí.
+6. Ìwé tàbí èrò tí ó ń sọ bí a óò ṣe ná owó
+7. 6,000 + 300 = 6,300; 6,300 ÷ 3 = 2,100: ₦2,100
+%c Say, "Ẹ kú oríire! Ẹ ti jẹ ẹ̀bùn!" in the voice of a cheat. The class answers together: "Dúró! Ronú! Béèrè!"
+%a 1. Ṣe ètò ìnáwó fún ₦10,000 fún ọ̀sẹ̀ kan. Kọ ohun mẹ́rin, kí o sì rí i pé àpapọ̀ rẹ̀ pé.
+2. Kọ ìsọníṣókí àyọkà náà ní gbólóhùn mẹ́rin.
+3. Kọ ìkìlọ̀ kúkúrú (gbólóhùn mẹ́ta) nípa jìbìtì fún àwọn àgbà ní ilé.
+Answers:
+1. Àpẹẹrẹ: oúnjẹ ₦5,000; ọkọ̀ ₦2,000; ìwé ₦1,500; ìfowópamọ́ ₦1,500; àpapọ̀ ₦10,000
+%care Do not ask which families owe money or have lost money to fraud. The sums in the text are invented. A student who has already sent a secret number should tell a parent at once, so that the bank can be called.
+
+@@ 2-02 | 40 | Ìtúpalẹ̀ Àkàyé | Analysing a passage
+%o
+1. take a story apart with six guiding words
+2. tell what the text says from what it lets us guess
+3. describe a character with proof from the text
+4. explain an expression from its context
+%m The story below on the board or cardboard, a small box or bag that can be taken apart, for example a torch or a pen.
+%k Students can read a passage, find the meaning of new words and answer questions of fact and of reason.
+%i Take a pen apart in front of the class and lay the parts side by side. Ask, "Ṣé mo ti ba á jẹ́ ni?" (Rárá.) Name the parts, put them together and write with the pen. "Ìtúpalẹ̀ means to loosen a thing in order to understand it. Today we do it with a story."
+%p Step 1: Six words. Write the tools for a story in a list, each with its question:
+ẹ̀dá ìtàn: ta ni ó wà nínú rẹ̀?
+ibùdó ìtàn: níbo, nígbà wo?
+ìṣòro: kí ni ó ṣòro?
+ìṣẹ̀lẹ̀: kí ni ó tẹ̀lé ara wọn?
+ọnà èdè: ọ̀rọ̀ dídùn wo ni ó wà níbẹ̀?
+ẹ̀kọ́: kí ni a rí kọ́?
+
+Step 2: Reading. The story was written for this lesson:
+"AFÁRÁ ONÍPÁKÓ
+Afárá onípákó kan wà lórí odò kékeré láàárín ìletò wa àti ọjà. Ní òwúrọ̀ ọjọ́ ọjà kan, Sàbáínà rí i pé pákó kan ti já. Ó dúró, kò kọjá.
+'Kí ló dé?' ni Délé béèrè. 'Afárá yìí ti gbó ju bàbá mi lọ. Kò tí ì pa ẹnikẹ́ni!' Ó fò kọjá bí ewúrẹ́.
+Sàbáínà kò fèsì. Ó tú gèlè pupa rẹ̀, ó sì so ó mọ́ ibi tí ó ti já. Ó jókòó sí ẹ̀gbẹ́ odò. Oòrùn mú, ọjà sì ń dún láti òkèèrè.
+Kò pẹ́, Bàbá Àgbẹ̀ dé pẹ̀lú apẹ̀rẹ̀ ńlá lórí. Kò lè rí ẹsẹ̀ ara rẹ̀. Ṣùgbọ́n ó rí àwọ̀ pupa náà. Ó dúró.
+Ní ọ̀sán, Délé ń bọ̀ láti ọjà pẹ̀lú òòlù àti ìṣó. Kò wo ojú Sàbáínà. 'Mú pákó kejì wá,' ni ó sọ."
+
+Step 3: Taking it apart. Use the six words. Ẹ̀dá ìtàn: Sàbáínà, Délé, Bàbá Àgbẹ̀. Ibùdó ìtàn: ẹ̀gbẹ́ odò, ọjọ́ ọjà. Ìṣòro: pákó kan ti já. Ìṣẹ̀lẹ̀: put four events in order. Ọnà èdè: "ó fò kọjá bí ewúrẹ́" (àfiwé). Ẹ̀kọ́: ẹni tí ó bá rí ewu gbọ́dọ̀ kìlọ̀ fún ẹlòmíràn.
+
+Step 4: Between the lines. Some answers stand in the text; others we draw from signs. Ask:
+"Kí ló dé tí Bàbá Àgbẹ̀ kò fi lè rí ẹsẹ̀ rẹ̀?" (Apẹ̀rẹ̀ ńlá wà lórí rẹ̀.)
+"Kí ni Délé ń rò nígbà tí ó padà pẹ̀lú òòlù?" The text does not say it. The signs: he brought nails, he did not look at her. (Ojú ń tì í; ó mọ̀ pé Sàbáínà tọ̀nà.)
+"Kí ni Sàbáínà pàdánù?" (Ọjà àti gèlè rẹ̀.)
+Teach the sentence: "Mo rò pé ..., nítorí pé àyọkà sọ pé ..."
+
+Step 5: Character with proof. Two columns, ìwà and ẹ̀rí. Sàbáínà: ó ní àánú (ó jókòó láti kìlọ̀ fún ẹlòmíràn). Délé: ó ń fi nǹkan ṣeré, ṣùgbọ́n ó ń kọ́ ẹ̀kọ́ (ó mú ìṣó wá). Without proof it is only an opinion. Pairs do the same with Bàbá Àgbẹ̀.
+
+Board summary:
+Ìtúpalẹ̀ àkàyé: kí a tú àyọkà sí wẹ́wẹ́ láti yé e dáadáa
+1. ẹ̀dá ìtàn: ta ni?
+2. ibùdó ìtàn: níbo, nígbà wo?
+3. ìṣòro
+4. ìṣẹ̀lẹ̀ ní ẹsẹẹsẹ
+5. ọnà èdè: àfiwé, àwítúnwí, òwe
+6. ẹ̀kọ́
+Ìbéèrè méjì: ohun tí àyọkà sọ; ohun tí a lè rò láti inú rẹ̀
+Mo rò pé ..., nítorí pé àyọkà sọ pé ...
+Ìwà ẹ̀dá ìtàn gbọ́dọ̀ ní ẹ̀rí láti inú àyọkà.
+òòlù: hammer; ìṣó: nail; fèsì: to answer; já: to break, to snap
+%e 1. Níbo ni ìtàn yìí ti ṣẹlẹ̀?
+2. Kí ni ìṣòro tí ó wà nínú rẹ̀?
+3. Kí ni Sàbáínà fi ṣe àmì ìkìlọ̀?
+4. Fa àfiwé kan jáde nínú ìtàn náà.
+5. Kí ló dé tí Délé fi mú òòlù àti ìṣó wá?
+6. Kọ ìwà Sàbáínà kan àti ẹ̀rí rẹ̀.
+Answers:
+1. Ní ibi afárá lórí odò láàárín ìletò àti ọjà
+2. Pákó kan nínú afárá ti já.
+3. Gèlè pupa rẹ̀
+4. Ó fò kọjá bí ewúrẹ́.
+5. Ó mọ̀ pé Sàbáínà tọ̀nà, ó sì fẹ́ tún afárá náà ṣe.
+6. Àpẹẹrẹ: ó ní sùúrù; ó jókòó nínú oòrùn láti kìlọ̀ fún ẹlòmíràn
+%c Ask, "Ta ni ẹ jọ jù: Sàbáínà tàbí Délé?" Everybody answers only in the mind. Say that Délé too did something good before the story ended.
+%a 1. Lo ọ̀rọ̀ mẹ́fà náà láti tú ìtàn tàbí àlọ́ kan tí o mọ̀ palẹ̀.
+2. Kọ ohun tí Délé àti Sàbáínà sọ fún ara wọn nígbà tí wọ́n ń tún afárá ṣe. Kọ ìlà mẹ́fà.
+3. Kọ ìtumọ̀ "Afárá yìí ti gbó ju bàbá mi lọ" ní ọ̀rọ̀ tìrẹ.
+Answers:
+3. Àpẹẹrẹ: Afárá náà ti pẹ́ púpọ̀; Délé fẹ́ sọ pé kò sí ewu.
+
+@@ 2-03 | 40 | Ọdún Ìbílẹ̀ Tàbí Ayẹyẹ: Ojúde Ọba Àti Igogo | Festivals or celebrations: Ojúde Ọba and Igogo
+%o
+1. tell the difference between ọdún and ayẹyẹ
+2. describe the Ojúde Ọba and the Igogo festival with place and time
+3. compare two festivals in a table
+4. plan the programme of a small cultural day with safety rules
+%m Two short reports from Step 2 on cardboard, paper for the plans.
+%k Students know festivals such as Ọ̀ṣun, Ọlọ́jọ́ and Ìjẹṣu from JSS 1 and customs as a whole.
+%i Gallop across the front of the room on an imaginary horse, stop and greet an imaginary king. Ask, "Ẹṣin ni mo gùn. Ọdún wo ni mo wà?" Some may know pictures of riders in bright cloth. Today the class rides to Ìjẹ̀bú-Òde and then to Ọ̀wọ̀.
+%p Step 1: Two words. Write: "Ọdún máa ń padà wá ní ọdọọdún. Ayẹyẹ máa ń wáyé nígbà tí ohun ayọ̀ kan bá ṣẹlẹ̀." Sort with the class: Ìjẹṣu (ọdún), ìsọmọlórúkọ (ayẹyẹ), Iléyá (ọdún), ìgbéyàwó (ayẹyẹ), ìparí ẹ̀kọ́ (ayẹyẹ), Kérésìmesì (ọdún). A festival is also full of celebration, so people often use both words for it.
+
+Step 2: Two reports. Half of the class reads the first, half the second, then they tell each other:
+"OJÚDE ỌBA. Ìjẹ̀bú-Òde, ní Ìpínlẹ̀ Ògùn, ni wọ́n ti ń ṣe é, ní ọjọ́ kẹta ọdún Iléyá. Ojúde ọba ni ibi gbangba tí ó wà níwájú ààfin. Àwọn ọmọ Ìjẹ̀bú ń wá kí ọba wọn. Wọ́n ń tò ní ẹgbẹ́ẹgbẹ́ gẹ́gẹ́ bí ọjọ́ orí. Ẹgbẹ́ kọ̀ọ̀kan ń wọ aṣọ kan náà. Àwọn ẹlẹ́ṣin ń gun ẹṣin tí a ṣe lọ́ṣọ̀ọ́. Mùsùlùmí, Krìstẹ́nì àti àwọn mìíràn ń péjọ níbẹ̀."
+"IGOGO. Ìlú Ọ̀wọ̀, ní Ìpínlẹ̀ Oǹdó, ni wọ́n ti ń ṣe é ní oṣù kẹsàn-án. Ó ń gba ọjọ́ mẹ́tàdínlógún. Ó jẹ́ ìrántí Ọ̀rọnṣẹ̀n, ìyàwó ọba kan ní àtijọ́. Ọba Ọ̀wọ̀, Ọlọ́wọ̀, ń wọ aṣọ àti ìlẹ̀kẹ̀ bí ti obìnrin láti bu ọlá fún un."
+Point out: in one the people come to their king, in the other the king honours a woman of the past.
+
+Step 3: Side by side. Fill the table: Ibi? Ìgbà? Ìdí? Kí ni a ń rí? Then ask what both have in common. (Ọba, aṣọ àṣà, orin, ìpàdé ọmọ ìlú.) Ask also who earns money on such a day: aránṣọ, onílù, olóúnjẹ, awakọ̀.
+
+Step 4: Ọjọ́ Àṣà. Groups of five plan a cultural day for the school. Each group writes: orúkọ, ọjọ́ àti ibi, ètò ní ẹsẹẹsẹ (at least five points), àwọn tí yóò ṣe iṣẹ́ kọ̀ọ̀kan. No expensive cloth: what is at home is good enough. Every people in the class gets a point in the programme.
+
+Step 5: Safe and clean. Add three rules to the plan: omi mímu wà; ọ̀nà ìjáde ṣí sílẹ̀; a ń kó ìdọ̀tí kúrò lẹ́yìn ayẹyẹ. Those who pass near horses keep a distance and never stand behind them. One group reads its plan; the class asks one question that is not yet answered.
+
+Board summary:
+Ọdún: ó ń padà wá ní ọdọọdún. Ayẹyẹ: ohun ayọ̀ ni ó ń fà á.
+Ojúde Ọba: Ìjẹ̀bú-Òde; ọjọ́ kẹta Iléyá; àwọn ẹgbẹ́ àti ẹlẹ́ṣin ń kí ọba.
+Igogo: Ọ̀wọ̀; oṣù kẹsàn-án; ìrántí Ọ̀rọnṣẹ̀n
+Ìjọra: ọba, aṣọ àṣà, orin, ìpàdé ọmọ ìlú
+Ìwúlò: ìṣọ̀kan, ìtàn, ọrọ̀ ajé
+Ètò Ọjọ́ Àṣà: orúkọ, ọjọ́, ibi, ètò, iṣẹ́ ẹnì kọ̀ọ̀kan
+Ààbò: omi mímu, ọ̀nà ìjáde, ìmọ́tótó
+Má ṣe dúró sí ẹ̀yìn ẹṣin.
+ẹlẹ́ṣin: horse rider; ìṣọ̀kan: unity
+bu ọlá fún: to honour; ààfin: palace
+%e 1. Kí ni ìyàtọ̀ láàárín ọdún àti ayẹyẹ?
+2. Ìlú wo ni wọ́n ti ń ṣe Ojúde Ọba?
+3. Ìgbà wo ni wọ́n ń ṣe é?
+4. Ta ni wọ́n ń rántí ní ọdún Igogo?
+5. Kọ ìjọra méjì láàárín ọdún méjèèjì.
+6. Kọ òfin ààbò méjì fún Ọjọ́ Àṣà.
+Answers:
+1. Ọdún ń padà wá ní ọdọọdún; ayẹyẹ ń wáyé nígbà tí ohun ayọ̀ kan bá ṣẹlẹ̀.
+2. Ìjẹ̀bú-Òde
+3. Ọjọ́ kẹta ọdún Iléyá
+4. Ọ̀rọnṣẹ̀n, ìyàwó ọba kan ní àtijọ́
+5. Méjì nínú ọba, aṣọ àṣà, orin, ìpàdé ọmọ ìlú
+6. Àpẹẹrẹ: omi mímu gbọ́dọ̀ wà; ọ̀nà ìjáde gbọ́dọ̀ ṣí sílẹ̀
+%c Each group calls out the name of its cultural day like a town crier. Ask the head of the school later whether one plan can become real.
+%a 1. Kọ ètò Ọjọ́ Àṣà ẹgbẹ́ yín mọ́ sínú ìwé rẹ.
+2. Kọ gbólóhùn mẹ́fà nípa ayẹyẹ kan tí o lọ. Lo ọ̀rọ̀-àpèjúwe mẹ́ta.
+3. Kọ àwọn wọ̀nyí sí abẹ́ ọdún tàbí ayẹyẹ: ìkómọ, Ìjẹṣu, ìgbéyàwó, Igogo.
+Answers:
+3. Ọdún: Ìjẹṣu, Igogo. Ayẹyẹ: ìkómọ, ìgbéyàwó
+%care Treat every festival as culture and history. Families of different faith take part in different ways or not at all; nobody has to act or sing against their belief.
+
+@@ 2-06 | 40 | Awẹ́-Gbólóhùn | Clauses
+%o
+1. say what a clause (awẹ́ gbólóhùn) is
+2. tell a main clause from a dependent clause with the stop test
+3. name three kinds of dependent clauses by their work
+4. add a fitting clause to a given sentence
+%m Figure 1 on the board, strips of paper with clauses, a cap or basket.
+%k Students know simple, compound and complex sentences and the words nígbà tí, bí, pé, tí and nítorí pé.
+%i Say, "Bí o bá dé ọjà ..." and leave the room. Come back after a few seconds. The class will want to know what comes next. Write the half sentence on the board: "Kí ló dé tí inú yín kò fi balẹ̀?" (Ọ̀rọ̀ náà kò tí ì parí.)
+%p Step 1: What it is. Write: "Awẹ́ gbólóhùn ni apá kan nínú gbólóhùn tí ó ní olùwà àti ọ̀rọ̀-ìṣe tirẹ̀." Awẹ́ is a lobe, as in awẹ́ obì, a lobe of the kola nut: a part of a whole. A clause has a verb. "Ní ọjà" has none, so it is only a phrase (àpólà). Test: ní òwúrọ̀ (àpólà); nígbà tí mo jí (awẹ́); lábẹ́ igi (àpólà); bí òjò bá rọ̀ (awẹ́).
+
+Step 2: Two sorts. Draw Figure 1 on the board, upper part. "Olórí awẹ́ gbólóhùn lè dá dúró. Awẹ́ gbólóhùn afarahẹ kò lè dá dúró." The second leans on the first, as a climbing plant leans on a tree. The stop test: read one part alone and stop. If the listener waits for more, it is afarahẹ.
+"Mo sùn / nígbà tí iná lọ."
+"Bí o bá pè mí, / n óò wá."
+Students say which half can stand alone. (Mo sùn; n óò wá.) Note that the dependent clause may stand first.
+
+Step 3: Three jobs. Look at the lower part of the figure. The kind is named after the work:
+Asàpèjúwe describes a noun; it begins with tí:
+"Ọmọ tí ó wọ fìlà ni àbúrò mi." Ọmọ wo?
+Asàpọ́nlé tells time, condition or reason; it begins with nígbà tí, bí, nítorí pé:
+"Mo sùn nítorí pé ó rẹ̀ mí." Kí ló dé?
+Asọdorúkọ does the work of a noun; it often begins with pé:
+"Mo mọ̀ pé o ń bọ̀." Mo mọ kí ni?
+The question in the ear shows the kind. Some books use other names for these three; the work stays the same.
+
+Step 4: Finding. Students copy, underline the dependent clause and name it:
+Ìwé tí mo rà ti sọnù. (tí mo rà: asàpèjúwe)
+A ó jáde bí òjò bá dá. (bí òjò bá dá: asàpọ́nlé)
+Olùkọ́ sọ pé ìdánwò wà lọ́la. (pé ìdánwò wà lọ́la: asọdorúkọ)
+
+Step 5: Building. Put the strips in the cap. One row draws a main clause, the next a dependent one. Do they fit? "Ewúrẹ́ jẹ iṣu" with "bí o bá pè mí" makes the class laugh, and laughing shows that they have understood the meaning. Then each student completes: "Mo fẹ́ràn olùkọ́ tí ____." "N óò ràn ọ́ lọ́wọ́ bí ____."
+
+Board summary:
+Awẹ́ gbólóhùn: apá gbólóhùn tí ó ní olùwà àti ọ̀rọ̀-ìṣe tirẹ̀
+Àpólà kò ní ọ̀rọ̀-ìṣe: ní ọjà, lábẹ́ igi
+1. Olórí awẹ́ gbólóhùn: ó lè dá dúró. Mo sùn.
+2. Awẹ́ gbólóhùn afarahẹ: kò lè dá dúró. nígbà tí iná lọ
+Oríṣìí afarahẹ mẹ́ta:
+asàpèjúwe (tí): Ọmọ tí ó wọ fìlà ni àbúrò mi.
+asàpọ́nlé (nígbà tí, bí, nítorí pé): Mo sùn nítorí pé ó rẹ̀ mí.
+asọdorúkọ (pé): Mo mọ̀ pé o ń bọ̀.
+Ìdánwò: kà á nìkan, kí o sì dúró.
+%e 1. Kí ni awẹ́ gbólóhùn?
+2. Àpólà ni tàbí awẹ́ gbólóhùn: "lábẹ́ tábìlì"?
+3. Fa olórí awẹ́ gbólóhùn jáde: Bí mo bá dé ilé, n óò jẹun.
+4. Irú awẹ́ wo ni "tí ó pupa" nínú "Aṣọ tí ó pupa ni mo fẹ́"?
+5. Irú awẹ́ wo ni "nítorí pé òjò ń rọ̀"?
+6. Parí rẹ̀: Mo gbọ́ pé ____.
+Answers:
+1. Apá gbólóhùn tí ó ní olùwà àti ọ̀rọ̀-ìṣe tirẹ̀ ni.
+2. Àpólà
+3. N óò jẹun
+4. Asàpèjúwe
+5. Asàpọ́nlé
+6. Àpẹẹrẹ: Mo gbọ́ pé o yege.
+%c Begin a sentence and let a student finish it: "Inú mi máa ń dùn nígbà tí ...", "Mo mọ̀ pé ...", "Oúnjẹ tí mo fẹ́ràn ni ...". The class calls the name of the clause.
+%a 1. Kọ gbólóhùn méjì fún ọ̀kọ̀ọ̀kan: asàpèjúwe, asàpọ́nlé, asọdorúkọ.
+2. Fa ìlà sí abẹ́ awẹ́ afarahẹ: Nígbà tí ilẹ̀ mọ́, a jáde. Ẹni tí ó sáré jù ni ó borí. Adé rò pé mo ti lọ.
+3. So wọ́n pọ̀ kí ọ̀kan di awẹ́ afarahẹ: Òjò rọ̀. A kò lọ sí oko.
+Answers:
+2. Nígbà tí ilẹ̀ mọ́; tí ó sáré jù; pé mo ti lọ
+3. Àpẹẹrẹ: A kò lọ sí oko nítorí pé òjò rọ̀.
+
+@@ 2-09 | 40 | Ẹ̀sìn Àbáláyé Àti Ìgbàlódé | Traditional and modern religions side by side
+%o
+1. explain the words àbáláyé and ìgbàlódé
+2. name the place, day and festivals of worship of three religions
+3. state how Islam and Christianity became part of life in Yoruba land
+4. act respectfully in situations where people of different faith meet
+%m The table of Step 2 on the board, slips with words from the table.
+%k Students know the traditional religion of the Yoruba, its òrìṣà and two rules for talking about faith.
+%i Ask, "Ní àdúgbò yín, àwọn ìró wo ni ó ń jí yín ní òwúrọ̀?" Students name cocks, engines, perhaps the call to prayer or a church bell. Say, "One street, many sounds. How do they live together?"
+%p Step 1: The two words. Write: "Ẹ̀sìn àbáláyé ni ẹ̀sìn tí a jogún láti ayé àtijọ́. Ẹ̀sìn ìgbàlódé ni ẹ̀sìn tí ó dé sí ilẹ̀ Yorùbá lẹ́yìn náà." In Yoruba lessons ìgbàlódé means that they came here later. Both Islam and Christianity are themselves many hundred years old. The word does not say that one is better. This is a lesson on culture; faith itself is taught at home and in the lessons on religion.
+
+Step 2: Side by side. Fill the table with the class. Each group speaks only of facts:
+Ẹ̀sìn àbáláyé: Olódùmarè àti àwọn òrìṣà; ojúbọ; babaláwo, àwòrò; ọdún Ọ̀ṣun, ọdún Ògún
+Ẹ̀sìn Ìsìláàmù: Ọlọ́run (Allah); mọ́ṣáláṣí; ọjọ́ Jímọ̀; àlùfáà, ìmáàmù; ọdún Iléyá, ọdún Ìtúnu Ààwẹ̀
+Ẹ̀sìn Krìstẹ́nì: Ọlọ́run, Jésù; ṣọ́ọ̀ṣì; ọjọ́ Àìkú; olùṣọ́-àgùntàn, àlùfáà; Kérésìmesì, ọdún Àjíǹde
+Some churches meet on Saturday. Explain ojúbọ: the place of worship of an òrìṣà.
+
+Step 3: How they came. Tell in short: Islam came first, with traders and teachers from the north, long before the year 1800. Christian missionaries came to Badagry in 1842 and soon after to Abẹ́òkúta. They opened schools and helped to write Yoruba down; Àjàyí Crowther took part in it. Muslim teachers opened schools for reading the Kùránì. Words show the meeting: àdúrà and àlùfáà came through Islam, ṣọ́ọ̀ṣì came from English.
+
+Step 4: Under one roof. Read the story, written for this lesson:
+"Nínú ẹbí Bàbá Oyèéníyì, Mùsùlùmí ni ẹ̀gbọ́n, Krìstẹ́nì ni àbúrò, bàbá àgbà sì ń ṣe ẹ̀sìn àbáláyé. Ní ọjọ́ Iléyá, wọ́n jọ jẹ ẹran. Ní Kérésìmesì, wọ́n jọ jẹ ìrẹsì. Bí ẹnì kan bá ń gbàdúrà, àwọn yòókù ń dákẹ́."
+Ask, "Kí ni ó ń mú kí wọ́n gbé ní àlàáfíà?" (Ọ̀wọ̀ àti ìfẹ́.) Many Yoruba families look like this.
+
+Step 5: What do we do? Pairs decide: a friend is fasting and you have food in your hand; visitors take off their shoes at a mosque; somebody jokes about the worship of an old man; a friend does not want to join a prayer. Good answers: eat elsewhere or later; do as they do; say "Jọ̀wọ́, má ṣe bẹ́ẹ̀"; leave the friend in peace.
+
+Board summary:
+Ẹ̀sìn àbáláyé: ẹ̀sìn tí a jogún láti ayé àtijọ́
+Ẹ̀sìn ìgbàlódé: ẹ̀sìn tí ó dé lẹ́yìn náà: Ìsìláàmù àti ẹ̀sìn Krìstẹ́nì
+Ibi ìsìn: ojúbọ; mọ́ṣáláṣí; ṣọ́ọ̀ṣì
+Àwọn olórí: babaláwo, àwòrò; ìmáàmù, àlùfáà; olùṣọ́-àgùntàn, àlùfáà
+Ọdún: ọdún Ọ̀ṣun; Iléyá, Ìtúnu Ààwẹ̀; Kérésìmesì, Àjíǹde
+Ìsìláàmù dé pẹ̀lú àwọn oníṣòwò àti olùkọ́ kí ó tó di ọdún 1800.
+Àwọn míṣọ́nnárì Krìstẹ́nì dé Badagry ní ọdún 1842.
+Bí a ṣe lè gbé ní àlàáfíà: bọ̀wọ̀ fún ara wa, má ṣe yẹ̀yẹ́, má fi ipá mú ẹnikẹ́ni.
+%e 1. Kí ni ìtumọ̀ "ẹ̀sìn àbáláyé"?
+2. Níbo ni àwọn Mùsùlùmí ti ń kírun?
+3. Ọjọ́ wo ni ọ̀pọ̀ Krìstẹ́nì ń lọ sí ṣọ́ọ̀ṣì?
+4. Dárúkọ ọdún Mùsùlùmí kan àti ọdún Krìstẹ́nì kan.
+5. Kí ni ó ń mú kí ẹbí Bàbá Oyèéníyì gbé ní àlàáfíà?
+6. Ọ̀rẹ́ rẹ ń gbààwẹ̀. Kí ni ìwọ yóò ṣe bí o bá fẹ́ jẹun?
+Answers:
+1. Ẹ̀sìn tí a jogún láti ayé àtijọ́ ni.
+2. Ní mọ́ṣáláṣí
+3. Ọjọ́ Àìkú
+4. Àpẹẹrẹ: Iléyá; Kérésìmesì
+5. Ọ̀wọ̀ àti ìfẹ́
+6. Àpẹẹrẹ: N óò jẹun ní ibòmíràn tàbí ní àkókò mìíràn.
+%c Let volunteers say "peace" as it is said at home: àlàáfíà, salaam or another word. The class answers with "Àlàáfíà ni".
+%a 1. Kọ ìtàn kúkúrú (gbólóhùn mẹ́fà) nípa aládùúgbò méjì tí ẹ̀sìn wọn yàtọ̀, tí wọ́n sì ń ran ara wọn lọ́wọ́.
+2. Kọ ohun mẹ́ta tí ó jọra nínú ẹ̀sìn mẹ́tẹ̀ẹ̀ta.
+3. Kọ ìkíni tí a ń lò ní ọjọ́ ọdún fún aládùúgbò rẹ.
+Answers:
+2. Àpẹẹrẹ: àdúrà; ìrànlọ́wọ́ fún aláìní; ọ̀wọ̀ fún òbí; ọjọ́ ọdún
+3. Àpẹẹrẹ: Ẹ kú ọdún! Ẹ kú ìyèdún!
+%care Keep to facts and give the three religions the same time and respect. Do not judge which is true, do not ask students to declare their faith, and stop jokes about any worship at once.

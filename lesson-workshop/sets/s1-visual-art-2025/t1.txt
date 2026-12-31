@@ -1,0 +1,253 @@
+=keep s1-visual-art-1-01 1 1 | Introduction to Visual Arts;Introduction to Different Artforms
+=keep s1-visual-art-1-02 1 2 | Art Materials, Tools and Equipment
+=new 1 3 80 | Safety in the Art Studio | Safety in the Art Studio | Finding dangers, judging the risk and acting rightly
+@O distinguish a danger from a risk.
+find eight dangers in an art room.
+judge a risk with a simple point system.
+write safety rules that say why.
+state what to do after a cut, a splash in the eye and a small fire.
+@M Chalkboard, the art room or classroom itself, a blunt knife, an apron, a bucket of sand, clean water, a box with a cloth and plasters.
+@P Students know the tools and materials of the art room and how to care for brushes.
+@I Before the lesson arrange one table wrongly: scissors open at the edge, a jar without a name, a bag strap across the way, a biscuit beside the paint, a wet spot on the floor. Say nothing. Ask the class to stand round it for one minute with hands behind the back. "The accident has not happened yet. Who can see it?"
+@S Step 1: Danger and risk. A danger (hazard) is anything that can hurt: a blade, a dye, water on the floor. A risk is how likely it is that somebody will be hurt, and how badly. A knife in a locked cupboard is a danger with a small risk. The same knife under a sheet of paper has a large risk. So we can seldom remove every danger, but nearly always make the risk smaller.
+
+Step 2: The hunt. Pairs walk through the room for eight minutes with paper and pencil. They write down eight dangers in five groups:
+sharp: knives, scissors, wire, lino tools
+poisonous or irritating: dyes, some pigments, spirits, glue with a strong smell
+dust: dry clay, plaster, chalk, sawdust
+fire and heat: hot wax, candles near spirits, a loose cable
+way and floor: bags, wet floor, heavy things on high shelves.
+Write each danger once on the board.
+
+Step 3: Points. Draw Figure 1. How likely? 1 seldom, 2 possible, 3 likely. How bad? 1 a scratch, 2 a doctor is needed, 3 lasting harm. Multiply. 1 to 2: go on with care. 3 to 4: change something first. 6 to 9: stop. Example: thirty students carve lino at the same time without boards, 3 × 2 = 6, stop. Five students carve at a table beside the teacher, each on a board and with the free hand behind the blade: 1 × 2 = 2, go on. Groups judge: wax on an open fire inside the room; sweeping dry clay; a jar of dye in a water bottle.
+
+End of the first period.
+
+Step 4: Five ways to make a risk smaller, the strongest first. 1. Leave it out: use brushes instead of spray. 2. Exchange it: water paint for oil paint and spirits. 3. Keep apart: one table for cutting, near the teacher. 4. Order: count tools, write names on jars, wipe up at once. 5. Protect: apron, gloves, cloth before nose and mouth. Many people begin with number 5, but a glove does not help somebody who falls over a bag.
+
+Step 5: If it happens. Three acts, and always call the teacher first.
+Cut: press a clean cloth on it, hold the hand high, then plaster or clinic.
+Splash in the eye: clean running water for at least ten to fifteen minutes, do not rub, then see a health worker.
+Small fire: warn all, go out; only the teacher uses sand, a cover or an extinguisher. Never water on burning wax or oil: it throws the flames about.
+Swallowed dye or spirit: do not make the person vomit, take the packet along to the clinic.
+Pairs act the first two; the others count the time.
+
+Step 6: Rules with a reason. "No running!" is soon forgotten. "Walk, because someone may be holding a knife" stays. Each group writes two rules with "because" for one group of dangers. The best ten become the charter of the room.
+
+Board summary:
+Danger: anything that can hurt. Risk: how likely and how bad.
+Five groups: sharp, poisonous, dust, fire and heat, way and floor.
+Points (Figure 1): likely (1 to 3) × bad (1 to 3). 1 to 2 go on with care, 3 to 4 change something, 6 to 9 stop.
+Make it smaller: leave out, exchange, keep apart, order, protect.
+Cut: press, hold high. Eye: water for ten to fifteen minutes, health worker. Fire: warn, go out; no water on hot wax.
+Swallowed: do not make the person vomit; take the packet to the clinic.
+A good rule says "because".
+@E 1. What is the difference between a danger and a risk?
+2. Name the five groups of dangers with one example each.
+3. A thing is possible (2) and needs a doctor (2). How many points has it, and what do you do?
+4. Put in order, the strongest first: protect, leave out, order, keep apart, exchange.
+5. What do you do when dye splashes into an eye?
+6. Why must no water be poured on burning wax?
+7. Change into a rule with a reason: "Do not eat in the art room!"
+Answers:
+1. A danger is anything that can hurt; the risk is how likely and how bad the harm is.
+2. E.g. sharp: knife; poisonous: dye; dust: dry clay; fire and heat: hot wax; way and floor: bags.
+3. 2 × 2 = 4: change something first.
+4. Leave out, exchange, keep apart, order, protect.
+5. Call the teacher, wash with clean running water for ten to fifteen minutes, do not rub, see a health worker.
+6. It throws the burning wax about and makes the fire larger.
+7. E.g. Do not eat here, because colour and dust from your hands go into your mouth.
+@C Go back to the wrong table. Five students each repair one thing and say "because". The table is safe when nobody finds a sixth.
+@A 1. Draw a plan of your kitchen or a workshop and mark five dangers. Give points to two of them.
+2. Design a warning sign without words for one danger in the art room.
+3. Judge: "Ten students share two knives and pass them round." Give points and write two changes.
+Answers:
+3. E.g. likely 3 × bad 2 = 6, stop; one cutting table with boards near the teacher, only two students at a time, knives laid down and not handed over.
+@W The teacher keeps blades, spirits, dyes and fire. The knife for showing is blunt, and nobody lights anything in this lesson. First aid is acted without real blood; for every real accident the school nurse or a clinic is called.
+=new 1 4 80 | Manual Art Portfolio | A Home for Your Works | Kinds of portfolios, and a folder made by hand
+@O define a manual art portfolio.
+name three kinds of portfolios and their purpose.
+calculate the size of a folder for given sheets.
+make a folder with flaps and ties.
+write a label for a work.
+@M For each student or pair: two sheets of strong card (cut cartons), old calendar paper, starch paste, brush, strips of cloth or tape, string, ruler, pencil; a sheet of drawing paper.
+@P Students can name materials of the art room, measure and work safely.
+@I Take from your bag a drawing that is folded twice, with a tea ring on it. "This took three hours." Then lay a flat clean one beside it. "This took one hour. Which of the two artists would you give a job?" Let the class feel that it is unfair, and still true. "Today we build the house, before we have the furniture."
+@S Step 1: What it is. A portfolio is a collection of works that is chosen and arranged to show what a person can do. A manual portfolio is one that can be held in the hands: a folder with real sheets. It protects works, shows growth, and opens doors: for an examination, a school of art, a customer.
+Three kinds. Working portfolio: everything of the year, also trials. Show portfolio: ten to fifteen of the best, for others. Themed portfolio: works for one purpose, such as lettering only.
+
+Step 2: The size. The folder must be larger than the largest sheet. Our sheets are 42 cm × 30 cm (A3). We add 3 cm on each side: 42 + 2 × 3 = 48 cm and 30 + 2 × 3 = 36 cm. So each cover is 48 cm × 36 cm. Between the covers we leave a gap of 2 cm for the back, so that thirty sheets have room. Open width: 36 + 2 + 36 = 74 cm. Draw Figure 1. Groups work out the covers for sheets of 60 cm × 42 cm.
+
+End of the first period.
+
+Step 3: Build. Show each step, then let the class follow.
+1. Mark and cut two covers. If one carton is too small, glue two layers crosswise; this also stops bending.
+2. Lay them side by side with the gap. Glue a strip of cloth, 8 cm wide, over the gap, turn round and glue a second strip inside.
+3. Cover the outside with calendar paper: paste from the middle outwards, press the air out with a cloth, fold the edges over.
+4. Glue three flaps of strong paper, 10 cm wide, to the back cover: top, bottom and side. They hold the sheets.
+5. Bore two holes in each front edge and tie in strings of 25 cm.
+6. Lay it under books to dry until the next day.
+
+Step 4: The front. On the front stand name, class, school year and one sign of your own, not larger than a hand. Few words, large margins. Try it on scrap paper first. A loud cover steals the show from the works.
+
+Step 5: Labels. Each work gets a small label at the back, low at the right: title, material, size (height × width), date. Example: "My left shoe. Pencil on paper. 21 cm × 30 cm. 14 October." Students write one for a drawing of the first weeks. Sheets with chalk or charcoal lie between thin paper; wet works never go in; nothing is folded.
+
+Step 6: What goes in? This year: every finished drawing, one page with tests each month, three designs, a print or cloth, photographs or drawings of things that stand. Once a term we look through it, take out what is weaker than its neighbour and write one sentence on what has grown.
+
+Board summary:
+Portfolio: works chosen and arranged to show what a person can do. Manual: real sheets in a folder.
+Uses: protects, shows growth, opens doors.
+Kinds: working (all), show (ten to fifteen best), themed (one purpose).
+Size: sheet + 3 cm on each side. A3: 48 cm × 36 cm.
+Open width (Figure 1): 36 + 2 + 36 = 74 cm.
+Steps: covers, cloth over the gap, paper, flaps, strings, press.
+Label: title, material, height × width, date.
+Dry works only; thin paper over charcoal; never fold.
+@E 1. What is a manual art portfolio?
+2. Name three kinds of portfolios.
+3. The largest sheet is 60 cm × 42 cm. How large is a cover with 3 cm more on each side?
+4. Why is there a gap between the covers?
+5. What are the flaps for?
+6. Write a label for a painting of a kettle.
+7. Why should the cover not be too loud?
+Answers:
+1. A folder with real works, chosen and arranged to show what a person can do.
+2. Working, show and themed portfolio.
+3. 60 + 6 = 66 cm and 42 + 6 = 48 cm.
+4. So that many sheets have room and the folder can close.
+5. They keep the sheets from falling out.
+6. E.g. "Kettle. Poster colour on paper. 30 cm × 42 cm. 9 November."
+7. The works, not the cover, should be looked at first.
+@C All folders stand open like tents. Each student puts in the first sheet, closes the folder and ties the string. Wash hands and wipe the paste off the tables.
+@A 1. Finish the folder at home and design the sign for the front in three trials.
+2. Collect the drawings that you have made so far and write a label for each.
+3. A folder shall hold sheets of 50 cm × 35 cm with 2.5 cm on each side and a back of 3 cm. Find the size of a cover and the open width.
+Answers:
+3. 50 + 5 = 55 cm × 35 + 5 = 40 cm; open width 40 + 3 + 40 = 83 cm.
+@W Thick card is cut by the teacher or with strong scissors on a board, away from the body. Holes are bored on a piece of wood, not in the hand. Paste of starch is kept clean and thrown away when it smells.
+=new 1 5 80 | Improvisation Techniques | Improvisation Techniques | Making tools and colours from what the town throws away
+@O explain improvisation and give three reasons for it.
+choose a safe substitute for a missing tool.
+make a brush, a pen and a paint from local materials.
+test home-made paint for covering and holding.
+compare the cost of bought and home-made materials.
+@M Chewing sticks, bird feathers, raffia, bottle caps, used tins without sharp edges, soil of two colours, kitchen charcoal, starch paste, one egg or gum arabic, stones for grinding, old cloth, paper.
+@P Students know the materials of the art room, safety and the care of brushes.
+@I Put an empty box on the table. "This is the art shop of our school. It is closed until further notice." Then turn a waste basket over on a newspaper: caps, sticks, a sachet, a feather, a tin. "This one is open day and night. What can we buy here?" Every object gets a new job in one sentence.
+@S Step 1: The word. Improvisation in art means using what is at hand to do the work of something that is missing or too dear. It saves money, uses things again, and gives marks that no bought tool can make. It is not a trick of the poor: artists all over the world build tools of their own. One rule stands above all: a substitute must do the job and must be safe.
+
+Step 2: Table of substitutes. Fill it with the class, as in Figure 1.
+Brush: chewing stick, feather, raffia bundle, sponge on a stick.
+Pen: sharpened bamboo or a strong straw of grass.
+Palette: plate, tile, lid. Easel: chair turned round.
+Clay tools: comb, spoon, shell, broom straw.
+Charcoal: twigs. Drawing board: carton in two layers.
+Ask of each: What does it do better than the bought one? What does it do worse?
+
+Step 3: Three tools. Each student makes one and draws ten different marks with it.
+Stick brush: chew or beat the end of a chewing stick until it is a tuft; a new stick for every person.
+Raffia brush: bind twenty fibres to a stick with thread, cut them level.
+Bamboo pen: the teacher cuts the slanting point; the student rubs it smooth on a stone and splits the tip a little, so that ink stays in.
+
+End of the first period.
+
+Step 4: Paint from the ground. Paint is pigment and binder. Pigments: red and yellow soil, charcoal, white kaolin or chalk. Work in fours.
+1. Dry the soil, rub it fine between two stones, sieve it through cloth. Damp cloth before nose and mouth.
+2. Take two spoons of powder and one spoon of binder: starch paste, dissolved gum arabic, or yolk of egg.
+3. Add water by drops and rub until no grain is felt.
+Never use battery powder, engine oil, bleach or old wall paint: they can poison.
+
+Step 5: Test it. Paint a patch of 4 cm over a black line. Covers well: the line disappears. When it is dry, rub ten times with a finger. Holds well: the finger stays clean. If it comes off like dust, there is too little binder; if it cracks and shines, too much. Change the mixture once and write down the best numbers, such as 2 : 1.
+
+Step 6: Does it pay? A set of six brushes costs ₦3,000, six stick brushes ₦300. A jar of poster colour of 250 g costs ₦1,500; a jar of soil colour needs starch for ₦150 and one hour of work. For thirty students with two jars each the class saves 60 × (1,500 - 150) = 60 × 1,350 = ₦81,000. But soil gives no strong blue. So buy what cannot be made, and make the rest.
+
+Board summary:
+Improvisation: using what is at hand to do the work of something missing or too dear.
+Reasons: saves money, uses things again, gives new marks.
+Rule: it must do the job and be safe.
+Substitutes: Figure 1.
+Paint = pigment (soil, charcoal, kaolin) + binder (starch, gum, yolk) + water. Begin with 2 : 1.
+Tests: covers a black line? Stays on when rubbed?
+Dust: too little binder. Cracks: too much.
+Never: battery powder, engine oil, bleach, old wall paint.
+Saved: 60 × (1,500 - 150) = ₦81,000. Prices are examples.
+@E 1. What is improvisation in art?
+2. Give a substitute for a brush, a palette and an easel.
+3. Name three pigments and two binders that are found locally.
+4. The dry paint comes off on the finger. What is wrong, and what do you do?
+5. Why is battery powder never used as black?
+6. A bought jar costs ₦1,200, a home-made one ₦200. How much do 25 jars save?
+7. Which is the better rule: "buy everything" or "make everything"? Give your own rule.
+Answers:
+1. Using what is at hand to do the work of something that is missing or too dear.
+2. E.g. chewing stick; plate; chair turned round.
+3. Red or yellow soil, charcoal, kaolin; starch, gum arabic, yolk of egg.
+4. Too little binder; add a little and rub again.
+5. It is poisonous.
+6. 25 × 1,000 = ₦25,000.
+7. Buy what cannot be made well or safely, make the rest.
+@C Hang the sheets of marks side by side. The class guesses which mark comes from which tool. Then everybody washes hands and nails, and the egg shells go to the compost.
+@A 1. Make one more tool at home from waste, draw ten marks with it and bring it.
+2. Make a colour chart with four earths or plant colours. Write the mixture under each.
+3. Seventeen parts of powder need how many parts of binder at 2 : 1? How much powder goes with 60 g of binder?
+Answers:
+3. 17 ÷ 2 = 8.5 parts; 60 × 2 = 120 g of powder.
+@W The teacher cuts bamboo and checks tins for sharp edges. Grind outside with a damp cloth before nose and mouth. Each student has a new chewing stick. No battery powder, bleach, oil or old wall paint. Students who react to egg use starch.
+=keep s1-visual-art-1-03 1 6 | Elements and Principles of Art and Design
+=keep s1-visual-art-1-04 1 7 | Elements and Principles of Art and Design
+=keep s1-visual-art-1-05 1 8 | Introduction to Drawing;Art Techniques
+=keep s1-visual-art-1-06 1 9 | Introduction to Drawing;Nature / Life Study
+=keep s1-visual-art-1-07 1 10 | Nature / Life Study
+=new 1 11 80 | Principles of Perspective | One-Point Perspective: a Room You Can Walk Into | Eye level, vanishing point, a tiled floor and things that stand on it
+@O define perspective, eye level, vanishing point and depth line.
+draw a room in one-point perspective.
+divide a floor into equal tiles with a diagonal.
+place a door, a bench and persons at the right height.
+find three mistakes in a perspective drawing.
+@M Drawing paper 30 cm × 21 cm, HB pencil, ruler, eraser, a string of 5 m, chalk, the classroom itself.
+@P Students can measure with the pencil and show depth by overlapping, size and place.
+@I Let two students hold one string each along the left and the right edge of the ceiling, from your eye towards the far wall, while you stand still at the back. "Where would the strings meet if the wall were made of glass and they ran on for ever?" One student after the other stands on your place, closes one eye and points. All fingers show the same height: that of the eye.
+@S Step 1: Four words. Perspective is a way of drawing on a flat surface so that things look as near or far as the eye sees them. The eye level is a level line at the height of the viewer's eye. The vanishing point (VP) is the point on it where lines that run straight away from us seem to meet. These lines are called depth lines. In one-point perspective we look straight at a wall or front. Then there are only three kinds of lines: level ones stay level, upright ones stay upright, and depth lines run to the VP.
+
+Step 2: The empty room. Draw along with Figure 1. The frame is 24 cm × 16 cm.
+1. Eye level 7 cm above the bottom; VP on it, 12 cm from the left.
+2. Far wall: a rectangle 9 cm × 6 cm. Its corners must lie on the lines that join the corners of the frame to the VP. So draw these four lines first, pale, and put the rectangle between them. Its size is 3/8 of the frame: 24 × 3 ÷ 8 = 9 cm and 16 × 3 ÷ 8 = 6 cm.
+3. Now floor, ceiling and side walls are there. Go over the edges.
+
+Step 3: The tiles. Mark the bottom edge of the frame in 8 equal parts of 3 cm and join each mark to the VP, as far as the far wall. Now the trick: draw one diagonal from the left front corner of the floor to the right far corner. Where it crosses a depth line, draw a level line across the floor. The rows become narrower by themselves, and they are right. Test: "Why may we not simply make each row a little smaller by feeling?" Because the eye notices it at once.
+
+End of the first period.
+
+Step 4: Door and window. On the right wall draw two uprights for the door. The nearer one is longer. Its top and foot lie on depth lines to the VP; the foot stands on the edge of the floor. The window on the left wall lies between two depth lines in the same way.
+
+Step 5: People and a bench. All persons of the same size who stand on the same level floor have their eyes at the eye level, if the viewer stands too: near ones are large, far ones small, but the eye line cuts all of them at the eyes. Place three. Children are cut higher or lie wholly below it. Bench: front as a plain rectangle, then depth lines to the VP.
+
+Step 6: Hospital for drawings. Draw three mistakes on the board: a depth line that misses the VP, a leaning upright, a small far person whose feet are on the eye level. Students name the cure. Then partners lay the ruler along every depth line. At last strengthen the near edges and leave the far ones pale; guide lines go out.
+
+Board summary:
+Perspective: things drawn as near or far as the eye sees them.
+Eye level: level line at the height of the viewer's eye. VP: point where depth lines seem to meet.
+One-point: level stays level, upright stays upright, depth lines run to one VP (Figure 1).
+Room 24 × 16 cm: far wall 9 × 6 cm between the lines from the corners to the VP.
+Tiles: equal marks in front, lines to the VP, one diagonal, level lines at the crossings.
+Standing persons of the same size: eyes on the eye level.
+Check: ruler on every depth line.
+@E 1. What is the vanishing point?
+2. Which three kinds of lines are there in one-point perspective?
+3. The viewer sits on the floor. What happens to the eye level?
+4. A frame is 32 cm × 20 cm. The far wall shall be 3/8 of it. Find its size.
+5. How do you find the right depth of tiles?
+6. Where are the eyes of a standing grown person far away, if the viewer stands on the same floor?
+7. Name one mistake and its cure.
+Answers:
+1. The point on the eye level where lines that run away from us seem to meet.
+2. Level, upright and depth lines.
+3. It becomes lower.
+4. 32 × 3 ÷ 8 = 12 cm; 20 × 3 ÷ 8 = 7.5 cm.
+5. Draw a diagonal across the floor and level lines where it crosses the depth lines.
+6. On the eye level, if both are of the same size.
+7. E.g. a depth line misses the VP: lay the ruler from the VP and draw it again.
+@C Lay all rooms side by side: a hotel with thirty rooms. Each student chooses one that he or she would like to enter, and says which line leads in.
+@A 1. Draw your own room or a corridor in one-point perspective, with a tiled floor and two things of furniture.
+2. Draw the same room as an ant sees it, and as a bird under the ceiling sees it. Only the eye level changes.
+3. Find a picture or a view with depth lines. Follow them with a finger and describe in three sentences where they meet.

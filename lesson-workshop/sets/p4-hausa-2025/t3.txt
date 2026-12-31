@@ -1,0 +1,312 @@
+=== A p4-hausa-3-06 3 1 | 2
+R previous_knowledge
+Pupils can speak about their family and describe a picture;
+=>
+Pupils can speak and write about a picture and about their school;
+=== N 3 2 | 13 | Matsalolin Tsaro | Problems of security: what can make us unsafe | 40
+C1: Speak calmly, use only the examples of the note and show no pictures of violence. Do not ask pupils what they have lived through. Watch for a child who grows silent.
+O: name five problems of security in Hausa
+tell what causes some of them
+sort problems into those made by people and those made by nature or accidents
+ask and answer with "me ya sa" (why)
+M: Six picture cards or the six drawings of Figure 1, two hoops or chalk circles, chalk.
+P: Pupils know the meaning of tsaro and the people who protect us.
+I: Draw a peaceful village with a few lines: houses, a road, a river, a school. "Everybody sleeps well here. But one day ..." Rub out a piece of the road and let the river grow with blue chalk. "What could disturb the peace of this village?" Collect ideas without long stories.
+S: The word. Matsala is a problem, matsaloli are problems. "Matsalolin tsaro" are things that take safety away from us. We learn their names, because a person who knows a danger can keep away from it and can get help.
+
+S: Six problems. Draw Figure 1 on the board and read:
+sata (theft), faɗa (fighting)
+gobara (a fire that gets out of control), haɗarin mota (a road accident)
+ambaliya (flood), ƙarya da jita-jita (lies and rumours)
+Say each word twice. Pupils point to the drawing. Tell them that some places also know kidnappers and armed gangs. Soldiers, police and many good people work against them. Children leave this work to adults.
+
+S: Two circles. Draw two circles on the floor: "Mutane ne suka jawo" (people caused it) and "Yanayi ko tsautsayi ne" (weather or accident). Pupils lay the cards. Some belong to both: a fire can come from lightning or from a careless hand. Let pupils give reasons with "saboda".
+
+S: Why? Practise the question:
+Me ya sa gobara ta tashi? (Why did the fire break out?) Saboda an bar wuta a buɗe. (Because a fire was left uncovered.)
+Me ya sa mota ta yi haɗari? (Why did the car have an accident?) Saboda direba ya yi gudu sosai. (Because the driver was too fast.)
+Me ya sa ambaliya ta zo? (Why did the flood come?) Saboda shara ta toshe magudanar ruwa. (Because rubbish blocked the drain.)
+
+S: The rumour game. Whisper a short sentence to the first pupil in a row: "Akuya ta shiga kasuwa." (A goat entered the market.) It goes from ear to ear. The last one says it aloud. Laugh about what has become of it. Then ask, "What happens when people run or fight because of such news?" We do not pass on what we have not checked. We ask, "Wa ya gani?" (Who saw it?)
+B: matsala (problem), matsaloli (problems)
+sata (theft), faɗa (fighting)
+gobara (fire), haɗarin mota (road accident)
+ambaliya (flood), jita-jita (rumours)
+Me ya sa gobara ta tashi? Saboda an bar wuta a buɗe. (Why did the fire break out? Because a fire was left uncovered.)
+Me ya sa ambaliya ta zo? Saboda shara ta toshe magudanar ruwa. (Why did the flood come? Because rubbish blocked the drain.)
+Wa ya gani? (Who saw it?)
+E: What does "matsalolin tsaro" mean?|Problems of security, things that make us unsafe
+Give the Hausa word for theft.|Sata
+Which problem comes when too much water covers houses and farms?|Ambaliya (flood)
+Me ya sa mota ta yi haɗari a misalinmu?|Saboda direba ya yi gudu sosai. (Because the driver was too fast.)
+What is the danger of a rumour?|For example people become afraid or fight because of something that is not true.
+Which question do we ask before we believe news?|Wa ya gani? (Who saw it?)
+C: Draw the road and the river of the village right again. Pupils say one thing that makes the village safe once more. "Next time we look for the medicines against these problems."
+T: Write four problems of security in Hausa with their English meaning.
+Ask at home how a drain near your house is kept clean.
+Match: (a) gobara (b) ambaliya (c) sata, with: water, fire, a thief.|(a) fire (b) water (c) a thief
+=== K p4-hausa-3-03 3 3 | 4
+=== N 3 4 | 14 | Hanyoyin Magance Matsalolin Tsaro | Ways to solve problems of security | 40
+C1: Children report and stay away; they never search, follow or stop anybody. Explain that 112 is for real emergencies only.
+O: name a remedy for four problems of security
+say in order what to do when they notice a danger
+practise a short emergency call in Hausa
+write one promise for a safe school
+M: Figure 1 on the board, a wooden block or a piece of soap as a telephone, a poster sheet.
+P: Pupils know six problems of security and the people who protect us.
+I: Draw a lock and a key. "This lock is a problem. Without a key I stand before it and cry. Last time we met six locks. Who remembers them?" (sata, faɗa, gobara, haɗarin mota, ambaliya, jita-jita) "Today we look for the keys."
+S: Problem and key. Teach magance (to solve, to remedy) and hanya, hanyoyi (way, ways). Draw Figure 1 on the board and read each row:
+sata: rufe ƙofa, a sa ido (close the door, keep watch)
+faɗa: yi magana, a nemi sulhu (talk, seek reconciliation)
+gobara: kashe wuta, a ajiye ruwa ko yashi (put out the fire after cooking, keep water or sand ready)
+ambaliya: share magudanar ruwa (clean the drains)
+jita-jita: tambaya kafin ka yarda (ask before you believe)
+
+S: Match in the yard. Write problems and remedies on separate slips. Each pupil gets one and looks for the partner. The pairs read both slips aloud. The class says, "Haka ne!" (That is right!) or "A'a!"
+
+S: What a child does. Read and act three steps:
+1. Matsa nesa. (Move away.)
+2. Gaya wa babba. (Tell an adult.)
+3. Kira taimako idan babu babba. (Call for help if there is no adult.)
+In Nigeria the emergency number is 112. We call it only when there is real danger. A false call takes help away from somebody who needs it.
+
+S: A call. Pairs practise with a block as a telephone. Read the example first:
+Jami'i: Sannu. Me ya faru? (Officer: Hello. What has happened?)
+Hauwa: Gobara ta tashi a kasuwa. (A fire has broken out in the market.)
+Jami'i: Ina kuke? (Where are you?)
+Hauwa: Unguwar Tudu, kusa da makarantar firamare. (Tudu quarter, near the primary school.)
+Jami'i: Yaya sunanki? (What is your name?)
+Hauwa: Sunana Hauwa. (My name is Hauwa.)
+Ask, "Which three things does the officer need?" (What, where, who.) The place in the talk is invented.
+
+S: Peace after a quarrel. Two pupils act a quarrel about a pencil. A third one is mai sulhu, the peacemaker. He or she lets each one speak, asks for a way out and ends with "Ku yi haƙuri da juna." (Bear with each other.) Then the class writes a poster, "Makaranta mai lafiya" (a safe school), and each pupil adds a promise with "Zan ..." or "Ba zan ... ba."
+B: magance (to solve), hanya, hanyoyi (way, ways)
+sata: rufe ƙofa. (Theft: close the door.)
+faɗa: yi magana, a nemi sulhu. (Fighting: talk, seek peace.)
+gobara: kashe wuta bayan girki. (Fire: put out the fire after cooking.)
+ambaliya: share magudanar ruwa. (Flood: clean the drains.)
+1. Matsa nesa. (Move away.)
+2. Gaya wa babba. (Tell an adult.)
+3. Kira taimako: 112. (Call for help.)
+Me ya faru? Ina kuke? Yaya sunanki? (What happened? Where are you? What is your name?)
+E: What does "magance" mean?|To solve or remedy a problem
+Give one remedy against ambaliya.|Share magudanar ruwa (clean the drains)
+Name the three steps of a child in order.|Move away, tell an adult, call for help if there is no adult
+Which three things must a caller say?|What happened, where, and his or her name
+What does a mai sulhu do?|He or she makes peace between people who quarrel.
+Why must we not call 112 for fun?|Somebody in real danger may then wait for help.
+C: Call a problem; the class calls the key: "Faɗa!" "Sulhu!" "Ambaliya!" "Share magudanar ruwa!" End with a quiet minute in which everybody thinks of his or her promise.
+T: Write a promise for a safe home: "Zan ..." and "Ba zan ... ba."
+Practise the call at home with a relative, but do not use a real telephone.
+Fill in: Gobara ta ... a kasuwa. Matsa ... . Gaya wa ... .|tashi, nesa, babba
+=== K p4-hausa-3-04 3 5 | 5
+=== N 3 6 | 8 | Kalmomi na Al'adu: Baƙo a Gida | Words of our culture: a guest in the house | 40
+O: name six things and places in a traditional Hausa home
+say how a guest is received, in the right order
+act the visit of a guest with greetings
+compare it with the custom of their own family
+M: A mat or a cloth, a bowl, a cup of water, Figure 1.
+P: Pupils can greet a visitor with "Sannu da zuwa!" and know baƙo and baƙi.
+I: Go outside, clap softly and call, "Salamu alaikum!" or "Gafara dai!" (Excuse me!) Wait. Ask, "Why do I not simply walk in?" Let pupils tell what one does at their door at home before going in.
+S: Al'ada. An al'ada is a custom, what a people have done for a long time. Al'adu are many customs. Every people in Nigeria has good ones. Today we visit a traditional Hausa compound.
+
+S: Words of the house. Draw Figure 1 on the board and read:
+zaure (the entrance room, where guests are often received)
+tsakar gida (the open yard inside)
+tabarma (mat), buta (a small kettle for washing)
+ƙwarya (calabash), fura (balls of millet that are eaten with milk)
+goro (kola nut, given as a sign of welcome or respect)
+Pupils tell which of these they know from home or from grandparents, and by which name.
+
+S: In the right order. Read the visit. Pupils act each line:
+Baƙo ya yi sallama. (The guest calls a greeting at the door.)
+Mai gida ya ce, "Maraba! Shigo." (The head of the house says, "Welcome! Come in.")
+An shimfiɗa masa tabarma. (A mat is spread for him.)
+An kawo masa ruwa. (Water is brought to him.)
+Sun gaisa a hankali. (They exchange greetings without hurry.)
+An ba shi abinci. (He is given food.)
+Children greet older people first and speak with a soft voice. That is called kunya or ladabi, modesty and good manners.
+
+S: A proverb. "Baƙo raɓa ne." (A guest is dew.) Ask, "What does dew do when the sun rises?" (It goes away.) A guest stays only a short time. So we treat him well while he is with us. The proverb comes from the old people; nobody knows who said it first.
+
+S: My custom. Pairs tell each other how their family receives a guest: with garden egg, kola, a drink, a song, a chair? Write some words of other languages on the board beside the Hausa ones. Then two groups play "Baƙo a gida", one in a Hausa compound, one in a home of their choice. Remind pupils that a child who is alone at home does not open the door to strangers.
+B: al'ada (custom), al'adu (customs)
+zaure (entrance room), tsakar gida (yard)
+tabarma (mat), buta (kettle), ƙwarya (calabash)
+fura (millet balls), goro (kola nut)
+Baƙo ya yi sallama. (The guest calls a greeting.)
+"Maraba! Shigo." (Welcome! Come in.)
+An shimfiɗa masa tabarma. (A mat is spread for him.)
+An kawo masa ruwa. (Water is brought to him.)
+Baƙo raɓa ne. (A guest is dew: he does not stay for ever.)
+E: What does "al'ada" mean?|Custom
+What is a zaure used for?|It is the entrance room, where guests are often received.
+Give the Hausa word for a mat.|Tabarma
+What does the guest do before he goes in?|He calls a greeting at the door (yana yin sallama).
+What does "Baƙo raɓa ne" teach us?|A guest stays only a short time, so we treat him well.
+Put in order: an kawo ruwa, baƙo ya yi sallama, an shimfiɗa tabarma.|baƙo ya yi sallama, an shimfiɗa tabarma, an kawo ruwa
+C: You are the guest now. Say goodbye: "Na gode da karɓar baƙunci. Sai wani lokaci!" (Thank you for receiving me as a guest. Until another time!) Two pupils go with you to the door, as good hosts do.
+T: Ask an old person: how did people receive a guest when you were small?
+Write three sentences about a visit to your home.
+Draw a tabarma, a buta and a ƙwarya with their names.
+=== N 3 7 | 9 | Kalmomin Bukukuwa: Bikin Kamun Kifi na Argungu | Words of celebrations: the fishing festival of Argungu | 40
+O: read a text about a festival and find facts in it
+use the words for the tools of a fisherman
+tell what happens first, next and last
+write a caption for a picture
+M: Figure 1 on the board, a map of Nigeria, a small net or a string bag, a bowl.
+P: Pupils know bukukuwa, kiɗa, rawa and the worker masunci (fisherman).
+I: Kneel down, look into an imaginary river, wait ... and splash! Hold up your empty hands: "It was as big as a goat! It swam away!" Ask, "Who would jump into a river with hundreds of other people to catch the biggest fish?" Show the place on the map: Argungu in Kebbi State.
+S: Words of the river. Teach:
+kogi (river), kifi (fish), giwar ruwa (a very big fish, the Nile perch)
+masunci (fisherman), masunta (fishermen)
+koma (a hand net), gora (a large round gourd that floats)
+gasa (competition), kyauta (prize, gift)
+Pupils act each word.
+
+S: Read. Read the text aloud, then in turns. It was written for this class.
+Argungu gari ne a Jihar Kebbi. (Argungu is a town in Kebbi State.)
+A can ake yin bikin kamun kifi. (The fishing festival is held there.)
+Masunta da yawa suna taruwa a bakin kogi. (Many fishermen gather at the bank of the river.)
+Kowa yana riƙe da koma da gora. (Everybody holds a hand net and a gourd.)
+Da aka ba da alama, sai su shiga ruwa. (When the sign is given, they go into the water.)
+Makaɗa suna kiɗa a cikin kwale-kwale. (Drummers play in boats.)
+Wanda ya kama babban kifi shi ne ya ci gasa. (Whoever catches the big fish wins the competition.)
+Baƙi suna zuwa daga ƙasashe da yawa. (Guests come from many countries.)
+
+S: Find the facts. Pupils search the text: Ina Argungu take? (Where is Argungu?) Me masunta suke riƙe da shi? (What do the fishermen hold?) Wa yake cin gasa? (Who wins?) Draw Figure 1 on the board. Tell pupils that the festival is held in the dry season, often in February or March, but that in some years it did not take place. The river is left in peace for a long time before, so that the fish can grow.
+
+S: First, next, last. Three pupils show the order in a mime: gathering at the bank, the jump into the water, the weighing of the fish. The class says a sentence for each, with "Da farko" (at first), "Sannan" (then), "A ƙarshe" (at the end).
+
+S: A feast at our place. Groups talk: Which festival does our town or village have? What do people wear, eat, play? Each group writes one caption (a line under a picture) in Hausa, for example "Mutane suna rawa a filin biki." (People are dancing on the festival ground.) Say that nobody jumps into a river without adults and without being able to swim.
+B: Bikin kamun kifi na Argungu (the fishing festival of Argungu)
+kogi (river), masunta (fishermen), koma (hand net), gora (gourd)
+gasa (competition), kyauta (prize)
+Argungu gari ne a Jihar Kebbi. (Argungu is a town in Kebbi State.)
+Da farko masunta suna taruwa. (At first the fishermen gather.)
+Sannan su shiga ruwa. (Then they go into the water.)
+A ƙarshe ana auna kifi. (At the end the fish is weighed.)
+Wanda ya kama babban kifi shi ne ya ci gasa. (Whoever catches the big fish wins.)
+E: In which state is Argungu?|Kebbi State
+Me masunta suke riƙe da shi?|Koma da gora (a hand net and a gourd)
+Who plays music, and where?|Makaɗa, the drummers, in boats
+Who wins the competition?|The one who catches the biggest fish
+What does "A ƙarshe" mean?|At the end
+Why is the river left in peace for a long time?|So that the fish can grow
+C: The class is the river: hands make small waves, then large ones, then none. One pupil "catches" a paper fish. All call, "Ya ci gasa!" or "Ta ci gasa!" (He or she has won!)
+T: Draw a fisherman with koma and gora and write a caption.
+Write three sentences about a festival in your area with Da farko, Sannan, A ƙarshe.
+Fill in: Argungu ... ne a Jihar Kebbi. Kowa yana riƙe da ... da gora.|gari, koma
+=== A p4-hausa-3-08 3 8 | 7
+W previous_knowledge
+Pupils have acted "Biredi Uku" and know mutunci and ƙima, the dignity and the worth of every person.
+R presentation
+(Nobody listened; each wanted to be the first.)
+=>
+(Nobody listened; each wanted to be the first.) Then ask, "How do the children show at the end that the old woman has ƙima (worth)?" (They say sorry, pick up her fruit and lead her over the road.)
+=== N 3 9 | 11 | Mahawara: Birni ko Ƙauye? | Debate: life in the city or life in the village? | 40
+O: answer the reason of the other side with "Na ji, amma ..."
+compare two things with "ya fi" and "ta fi"
+prepare a speech in a group and give everybody a part
+judge a debate with three simple questions
+M: Two signs BIRNI and ƘAUYE, slips of paper, a tin to beat, Figure 1.
+P: Pupils have held a debate and know shugaba, ɓangare, hujja, Na farko and Don haka.
+I: Hang BIRNI (city) on the left wall and ƘAUYE (village) on the right wall. Read sentences: "Here I hear birds in the morning." "Here cars wait in a long line." "Here is a big hospital." Pupils point to the wall that fits. Sometimes the hands will point both ways. "Good! That makes a good debate."
+S: The question. Write: "Rayuwa a birni ta fi rayuwa a ƙauye daɗi." (Life in the city is more pleasant than life in the village.) Ɓangare na ɗaya speaks for the city, ɓangare na biyu for the village. Rayuwa means life. Ask two pupils to say which place they know, without making fun of any place.
+
+S: Reasons on both sides. Draw Figure 1 on the board and read:
+birni: akwai manyan asibitoci (there are big hospitals); akwai ayyuka da yawa (there is much work); akwai wutar lantarki sau da yawa (there is often electricity)
+ƙauye: akwai iska mai tsabta (there is clean air); akwai sabon abinci daga gona (there is fresh food from the farm); maƙwabta sun san juna (neighbours know each other)
+Groups add one more reason to each side.
+
+S: The answer. In the first debate each side only spoke. Now we also answer. Write the bridge:
+Na ji abin da ka faɗa, amma ... (I have heard what you said, but ...) To a girl: Na ji abin da kika faɗa, amma ...
+Example: "Akwai asibiti a birni." "Na ji abin da ka faɗa, amma akwai cunkoso a birni." (There is a hospital in the city. I have heard what you said, but the city is crowded.) Pairs throw a reason and an answer to each other three times.
+
+S: Prepare. Groups of four share the work: one greets and gives the opinion, two give the reasons, one answers the other side and closes with "Don haka ...". Everybody writes his or her own sentence. Six minutes.
+
+S: Speak and judge. Two groups debate, then two others. The listeners judge with three questions on a slip: Did they give clear reasons? Did they answer the other side? Did they speak with respect? They put a line for each yes. Count the lines and read the result. Close with the thought that city and village need each other: food goes one way, tools and medicines go the other way.
+B: Mahawara: birni ko ƙauye? (city or village?)
+Rayuwa a birni ta fi rayuwa a ƙauye daɗi. (Life in the city is more pleasant than in the village.)
+birni: asibitoci (hospitals), ayyuka (work), lantarki (electricity)
+ƙauye: iska mai tsabta (clean air), sabon abinci (fresh food), maƙwabta (neighbours)
+Na ji abin da ka faɗa, amma ... (I have heard what you said, but ...)
+Don haka ... (Therefore ...)
+Birni da ƙauye suna buƙatar juna. (City and village need each other.)
+E: What does "ƙauye" mean?|Village
+Give one reason for life in the city.|For example: Akwai manyan asibitoci.
+Give one reason for life in the village.|For example: Akwai iska mai tsabta.
+How do you begin an answer to the other side?|Na ji abin da ka faɗa, amma ... (to a girl: kika faɗa)
+Compare: Iska a ƙauye ... tsabta. (cleaner) Put in ta fi or ya fi.|ta fi
+Why do city and village need each other?|For example food comes from the village, tools and medicines from the city.
+C: The pupils walk to the wall of the place where they would like to live when they are grown up. Each group calls one last reason. Then all meet in the middle and shake hands or wave.
+T: Write a reason and an answer with "Na ji abin da ka faɗa, amma ...".
+Ask an older person where he or she liked to live better and why.
+Write the opposite side: Birni ya fi ƙauye girma. ... ya fi ... shiru.|Ƙauye ya fi birni shiru.
+=== A p4-hausa-3-10 3 10 | 10,3,2
+W objectives
+By the end of the lesson, pupils should be able to:
+1. take part in a class radio programme in Hausa
+2. read, tell or ask something from the work of the year without help
+3. answer questions on word classes, letters, music, safety and good conduct
+4. say what they have learnt and what they want to do better
+W previous_knowledge
+Pupils have worked for a year on writing, word classes, letters, poems, plays, debates, customs, music and safety.
+R presentation
+Group 2, Kacici-kacici (riddles): two riddles with "Ƙulin-ƙulifita!"
+=>
+Group 2, Kalmomi (words): four words for the listeners, who say the class: suna, sifa, aikatau or bayanau.
+R presentation
+Group 4, Sana'a da abinci (crafts and food): a talk between a buyer and a seller of ƙosai.
+Group 5, Karin magana (proverbs): two proverbs, each with a small story.
+=>
+Group 4, Kiɗa (music): three instruments, how they are played and a short beat on tins.
+Group 5, Mahawara (debate): one reason for the city and one answer for the village.
+R presentation
+Write 365 in Hausa. (ɗari uku da sittin da biyar)
+Wane wata ne na tara? (Satumba.)
+Da me maƙeri yake aiki? (Da guduma.)
+Da me ake yin ƙosai? (Da wake.)
+Joined or apart: za + mu? (Apart: za mu.)
+Mene ne "hular kwano"? (A helmet.)
+=>
+Which class is "sabon"? (Sifa.)
+Da me maƙeri yake aiki? (Da guduma.)
+Yaya ake kiɗan sarewa? (Ana busa ta.)
+Joined or apart: za + mu? (Apart: za mu.)
+Me za ka yi idan ka ga gobara? (Matsa nesa, gaya wa babba.)
+Ƙimar mutum kuɗinsa ce? (A'a!)
+R presentation
+365: ɗari uku da sittin da biyar
+Wasiƙa
+=>
+Kalmomi (words): suna, wakilin suna, sifa, aikatau, bayanau
+Wasiƙa
+R presentation
+Abinci (food): Ana yin ƙosai da wake.
+Tufafi (clothes): Tana ɗaura zani.
+Karin magana (proverbs): Gani ya kori ji. Zomo ba ya kamuwa daga zaune.
+=>
+Kiɗa (music): Ana buga ganga. Ana busa sarewa.
+Tsaro (safety): Matsa nesa. Gaya wa babba.
+Ɗan'adam (a human being): Kowane mutum yana da mutunci.
+W evaluation
+1. Which word class is each word: malami, zo, jiya?
+2. Write correctly: zamu tafi gidan ku
+3. Name three parts of a letter in Hausa.
+4. Complete: Kowane mutum yana da ____.
+5. Who works with allura da zare?
+6. Which word means visitors: baki or baƙi?
+7. How do you begin your first reason in a debate?
+Answers:
+1. suna, aikatau, bayanau
+2. Za mu tafi gidanku.
+3. Any three: adireshi, kwanan wata, gaisuwa, saƙo, rufewa da suna
+4. mutunci
+5. Maɗinki (the tailor)
+6. baƙi
+7. Na farko, ...
+W assignment
+1. In the holidays listen to a Hausa programme or to people who speak Hausa for five minutes, and write three words that you understood.
+2. Write a short letter to your teacher: what you liked in this year.
+3. Choose a word from each of three word classes and make a sentence with them.

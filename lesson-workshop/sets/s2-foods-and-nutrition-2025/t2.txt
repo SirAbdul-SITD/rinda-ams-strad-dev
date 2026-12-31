@@ -1,0 +1,764 @@
+=== new 2 8
+cov: 5
+top: Adapting Meal Plans
+sub: Meals for small children and school children
+min: 40
+care: No whole nuts, hard sweets or fish with bones for small children, and nobody lies down or runs while eating. Ask about groundnut, egg and milk allergies. No child of the community is used as an example.
+[obj]1. explain why a small child needs other meals than an adult.
+2. turn thin pap into a rich meal and calculate the gain in protein.
+3. plan a day with five eating times for a child of three.
+4. pack a safe school lunch.
+[mat]A cup, a small bowl, a tablespoon, groundnut paste, a boiled egg, a little milk powder, mashed ripe banana, a lunch box or leaf, chalk.
+[prev]Students can plan a family's meals and keep them inside a budget.
+[intro]Put a very small cup beside a large soup plate. "This is about the size of the stomach of a two-year-old, and this is how much some people put before the child. The rest is left, and people say: the child does not eat." Ask how a child with a small stomach and fast growth can ever get enough.
+[pres]Step 1: The puzzle of the small child. From one to five years a child grows, runs and learns, but the stomach is small and the teeth are few. So the answer is: often, small, rich, soft. Nutrients that are most often short: protein, iron, vitamin A, calcium, and energy from a little oil. Breast milk goes on beside family food until two years or longer; the clinic tells more.
+
+Step 2: Make the pap rich. Mix before the eyes of the class. One cup of plain maize pap has about 2 g of protein. Add
+1 tablespoon (15 g) of smooth groundnut paste, 25 g in 100 g: 0.15 × 25 = 3.75 g
+1 tablespoon (8 g) of milk powder, 25 g in 100 g: 0.08 × 25 = 2 g
+Together 2 + 3.75 + 2 = 7.75 g, nearly four times as much in the same cup. Mashed banana gives sweetness instead of sugar. Where groundnut is not tolerated, take ground beans that were well cooked, or mashed egg cooked hard.
+The spoon test: good food for a small child stays on the spoon and does not run off like water.
+
+Step 3: A day. Draw Figure 1 and fill it with the class.
+7:00 rich pap; 10:00 pawpaw; 13:00 soft yam with leaf and fish sauce, bones out; 16:00 mashed beans or yoghurt; 19:00 tuwo with groundnut soup.
+Water in between, no fizzy drinks, little salt, no pepper. The portion is taken from the family pot before pepper goes in. The child has a separate plate, so that somebody sees how much is eaten. Do not force or bribe with sweets; offer a new food ten times in a friendly way. A child who does not eat, grows thin or is ill goes to the clinic.
+
+Step 4: From six to twelve. School children need breakfast, or the head is empty at ten. The lunch box has four corners: energy (bread, roasted yam or corn), body-building (bean cake, groundnuts, egg), a washed fruit or vegetable, and a bottle of water. Moist cooked food is safe in the warm for only two hours. So choose dry things: bean cakes fried or baked that morning, roasted groundnuts, bread, a whole banana. A boiled egg stays in its shell and is eaten at the first break. No salad cream and no fish sauce in the box.
+
+Step 5: Repair. Lunch box of an invented boy: biscuits and a red drink. Pairs change it for the same ₦400: for example two bean cakes ₦200, a banana ₦100, groundnuts ₦100, water from home.
+
+Board summary:
+Small child: small stomach, fast growth: often, small, rich, soft
+Rich pap: 2 + 3.75 + 2 = 7.75 g of protein (pap, groundnut paste, milk powder)
+Spoon test: food stays on the spoon.
+Five eating times a day (Figure 1), separate plate, no pepper, little salt
+No whole nuts before five years, no fish bones, no forcing
+School child: breakfast; lunch box with energy, body-building food, fruit, water
+Moist cooked food: only two hours in the warm. Choose dry foods.
+A child who does not eat or grows thin: clinic.
+[eval]1. Why does a child of three need more eating times than an adult?
+2. How can plain pap be made rich without groundnuts?
+3. Calculate the protein: 1 cup of pap 2 g and 20 g of groundnut paste with 25 g in 100 g.
+4. What does the spoon test show?
+5. Name the four corners of a good lunch box with examples.
+6. Why is fish sauce not put into a lunch box?
+Answers:
+1. The stomach is small, but growth and play need much; so food must come often.
+2. With milk powder, mashed egg cooked hard or well-cooked ground beans, and a little oil.
+3. 0.2 × 25 = 5 g; 2 + 5 = 7 g.
+4. Whether the food is thick enough to feed the child well.
+5. Energy, for example roasted yam; body-building food, bean cake; fruit, banana; water.
+6. It spoils quickly in the warm and could make the child ill.
+[conc]Fill the small cup with the rich pap and ask again whether it is "too little for a child". Two students explain to an imaginary grandmother why the cup is small but enough.
+[assi]1. Plan five eating times for a child of four from foods of your area. Mark protein, iron and vitamin A.
+2. Write a kind notice for a nursery school: "What we like to see in lunch boxes".
+3. A cup of millet pap has 3 g of protein. Add 25 g of soya flour with 36 g in 100 g. How much protein is it now?
+Answers:
+3. 0.25 × 36 = 9 g; 3 + 9 = 12 g.
+=== new 2 9
+cov: 5
+top: Adapting Meal Plans
+sub: Teenagers, working adults and older people at one table
+min: 40
+care: Nobody's body, weight or appetite is discussed. No student is told to eat less. Whoever feels weak or worried about eating speaks with you alone, and you help to reach the clinic.
+[obj]1. name the special needs of teenagers, adults and older people.
+2. change one family meal in small ways for four persons.
+3. add up the iron in a meal.
+4. explain why breakfast and regular meals matter for teenagers.
+[mat]Four paper plates with names, slips with foods, a chart of iron in foods, chalk.
+[prev]Students know how meals are adapted to small children and school children.
+[intro]Write four sentences and let the class guess the age. "I have grown seven centimetres since last Sallah." "My back has carried cement since six." "My teeth went before my appetite." "I sit and count other people's money." The four people belong to one household, the Akandes, and one pot waits for them.
+[pres]Step 1: Teenagers. In these years people grow faster than at any time since babyhood, at different ages and in different shapes. That is normal. They need plenty of food, protein for muscle, calcium for bones, iron for blood. Girls lose iron each month and so need more iron than boys. Missing breakfast makes learning hard. Skipping meals, slimming pills or body-building powders harm a growing body. Eat with others, at regular times, until you are full.
+
+Step 2: Adults. Growth has ended, repair goes on. A cement carrier needs large portions and much water with a little salt in the food; a cashier who sits needs smaller portions, the same protein and vegetables, and a walk. During pregnancy and breastfeeding a woman needs more iron, folic acid, protein and calcium; the clinic gives tablets and advice.
+
+Step 3: Older people. They use less energy, but need as much protein, calcium and vitamins as before. Teeth, taste, thirst and money may be weaker. So: soft but not baby food, small bones out, herbs instead of much salt, water offered often, fibre from soft vegetables and fruits, and company, because a person who eats alone eats little.
+
+Step 4: One meal, four plates. The Akandes have eba, okra soup, beans, small dried fish and oranges. Draw Figure 1 and let students fill the last column.
+Tolu, 15: extra beans and fish, more leaves in the okra, an orange.
+Baba Tolu, carrier: a large swallow, much soup, beans, two cups of water more.
+Aunt Sade, cashier: a small swallow, a full bowl of okra and beans.
+Grandfather: soft amala or small eba, fish without bones, okra cut finely, orange peeled and cut.
+No second kitchen is needed: change the amount, the softness and the additions.
+
+Step 5: Iron on Tolu's plate. 100 g contain about: boiled beans 2.5 mg, dark leaves 3 mg, small dried fish 8 mg.
+150 g of beans: 1.5 × 2.5 = 3.75 mg
+100 g of leaves: 1 × 3 = 3 mg
+20 g of dried fish: 0.2 × 8 = 1.6 mg
+Together 3.75 + 3 + 1.6 = 8.35 mg. A girl of her age needs about 15 mg a day, so this meal gives more than half. The orange helps, for vitamin C lets the body take up more iron from plants; tea with the meal hinders it.
+
+Board summary:
+Teenagers: fast growth, all shapes are normal; protein, calcium, iron; breakfast; no slimming pills
+Adults: repair; large portions for heavy work, water; smaller ones for sitting work
+Pregnancy: iron, folic acid, protein, calcium; clinic
+Older people: less energy, same protein, calcium, vitamins; soft, little salt, water, company
+One meal, four plates: change amount, softness, additions
+Iron for Tolu: 3.75 + 3 + 1.6 = 8.35 mg, more than half of 15 mg
+Orange with the meal helps iron, tea hinders it.
+[eval]1. Why do teenage girls need more iron than boys?
+2. What do older people need as much of as before, and what less of?
+3. How are the plates of a cement carrier and a cashier different?
+4. Find the iron in 200 g of boiled beans and 50 g of dark leaves.
+5. Which drink or fruit goes with a meal of beans, and why not tea?
+6. A friend wants to skip breakfast "to look better". What do you answer?
+Answers:
+1. They lose iron with the monthly blood.
+2. As much protein, calcium and vitamins; less energy.
+3. The carrier gets a larger swallow, more soup and more water; the cashier a smaller swallow with full vegetables and beans.
+4. 2 × 2.5 = 5 mg; 0.5 × 3 = 1.5 mg; together 6.5 mg.
+5. An orange or its juice, because vitamin C helps to take up iron; tea hinders it.
+6. For example that a growing body needs regular food, that bodies differ, and that I would like to eat together with him or her.
+[conc]Lay the four paper plates side by side. Each group explains one plate with a sentence that contains the words "because" and "same pot".
+[assi]1. Take a meal of tuwo, bean soup and mango. Write the plates for a football player of 16, an office cleaner and a grandmother.
+2. Find the iron: 120 g of boiled beans, 100 g of dark leaves, 25 g of dried fish.
+3. Write five suggestions for making meals pleasant for an older person who lives alone.
+Answers:
+2. 1.2 × 2.5 = 3 mg; 1 × 3 = 3 mg; 0.25 × 8 = 2 mg; together 8 mg.
+=== new 2 10
+cov: 5
+top: Adapting Meal Plans
+sub: Meals for common health conditions
+min: 40
+care: General knowledge, not treatment. Nobody is asked about an illness and nobody changes medicine. Trouble with breathing after food, a pain crisis or drowsiness after diarrhoea needs a clinic at once: 112.
+[obj]1. state the first rule for meals in illness.
+2. change meals for diarrhoea, sickle cell disorder, milk intolerance and food allergy.
+3. prepare and calculate a sugar and salt solution.
+4. read a menu for hidden dangers.
+[mat]Clean jug with 1 litre mark, level teaspoon, sugar, salt, safe water, a packet of oral rehydration salts if there is one, four case cards, chalk.
+[prev]Students can adapt one family meal to different ages.
+[intro]Tell a case. "At the hostel all get groundnut soup. Emeka's lips begin to swell. His friend says: Eat a little more, you will get used to it." Stop. "What would you do, and what would you never do?" Take the answers in order of time: first, next, later.
+[pres]Step 1: The first rule. Health workers find the illness and decide on treatment. The cook asks, writes it down, and changes the meal so that it stays complete. Food can help the treatment; it does not replace medicine. Nobody is given a diet because of a rumour. The person eats at the common table whenever possible.
+
+Step 2: Diarrhoea. The danger is loss of water and salts. Give drink at once and after every loose stool. Best are oral rehydration salts from the clinic, mixed exactly as the packet says. Until they are there: 1 litre of safe water, 6 level teaspoons of sugar, half a level teaspoon of salt. Show it.
+For half a litre: 6 ÷ 2 = 3 teaspoons of sugar and a quarter teaspoon of salt. Too much salt is dangerous, so measure, taste (not saltier than tears) and make it new each day. Go on feeding: breast milk, soft rice, pap with groundnut paste, banana. Clinic at once: blood, a sunken look, no drinking, drowsiness, a baby.
+
+Step 3: Three more. Draw Figure 1.
+Sickle cell disorder: red blood cells become stiff. Much drink through the day, varied meals with leaves and beans (folic acid), protein, regular meals, no long hours without food; the clinic gives folic acid and says whether iron is needed. Iron tablets are never taken without a test.
+Milk intolerance: milk sugar is badly digested; belly ache and wind. Fermented milk in small amounts is often tolerated; otherwise take calcium from small fish with bones, soya milk with calcium, dark leaves.
+Food allergy: the body's defence reacts, even to traces. The food is left out completely, with separate pot and spoon. Emeka gets no more soup; if breathing is hard, an adult gives him his allergy medicine at once, if he has any, and calls 112.
+In high blood pressure and diabetes, which are studied in SS 3, less salt, regular meals and few sugary drinks help too; the plan comes from the clinic.
+
+Step 4: Read a menu for hidden dangers. "Pancakes, moin-moin with crayfish, salad with salad cream, malt drink." Students find: wheat, egg, milk in the pancakes; egg and crayfish in the moin-moin; egg in the salad cream; much sugar in the malt drink. Case cards: write one safe lunch for each, using as much of the common food as possible.
+
+Board summary:
+First rule: the clinic decides on treatment; the cook changes the meal and keeps it complete.
+Diarrhoea: drink at once; 1 litre safe water + 6 level teaspoons sugar + half a level teaspoon salt; half a litre: 3 and a quarter; go on feeding
+Clinic: blood, no drinking, drowsy, baby
+Sickle cell disorder: much drink, folic acid foods, regular meals; no iron without a test
+Milk intolerance: fermented milk in small amounts, small fish, leaves
+Allergy: leave out completely, own pot and spoon; trouble with breathing: 112
+Look for hidden egg, milk, wheat, crayfish, sugar.
+[eval]1. Who decides on the treatment of an illness, and what does the cook do?
+2. What do you need for 2 litres of sugar and salt solution?
+3. Why must the salt be measured exactly?
+4. What is the difference between milk intolerance and milk allergy?
+5. Name two things that a person with sickle cell disorder needs every day.
+6. Which allergy foods can be hidden in moin-moin?
+Answers:
+1. The health worker; the cook asks, writes it down and changes the meal so that it stays complete.
+2. 2 litres of safe water, 12 level teaspoons of sugar, 1 level teaspoon of salt.
+3. Too much salt is dangerous for the body, above all for a child.
+4. Intolerance: milk sugar is badly digested, small amounts are often tolerated; allergy: the defence reacts to traces, which can be dangerous.
+5. Much drink and regular varied meals, for example with leaves and beans.
+6. Egg, crayfish or fish, sometimes groundnut.
+[conc]Finish the case of Emeka with the class in the right order: stop eating, call an adult, his medicine, 112, stay with him, tell the cook. Everyone copies the six steps.
+[assi]1. Write a notice for a school kitchen: "Before we cook we ask". Use at least four questions.
+2. A jug holds 1.5 litres. How much sugar and salt does it need?
+3. Change this lunch for a person with milk intolerance and for one with egg allergy: rice, moin-moin with egg, custard, orange.
+Answers:
+2. 1.5 × 6 = 9 level teaspoons of sugar; 1.5 × 0.5 = 0.75, three quarters of a level teaspoon of salt.
+3. Milk: orange instead of custard. Egg: beans without egg, and custard only if the packet and recipe have no egg.
+=== new 3 1
+cov: 5 1
+top: Adapting Meal Plans
+sub: Fair portions from one pot; practical: beans and plantain pottage
+min: 80
+care: You drain and lift the hot pot. The crayfish is cooked apart; ask about shellfish allergy first. Knives are counted. Nobody comments on how much another person takes or leaves.
+[obj]1. cook a pottage for ten from a measured recipe.
+2. calculate its cost for each portion.
+3. divide a pot fairly by need.
+4. finish one dish in four different ways.
+[mat]For 10: 600 g dry beans (soaked overnight, half cooked), 4 half-ripe plantains, 200 g ugu, onions, tomatoes and peppers, 60 ml palm oil, salt, 50 g ground crayfish apart, water; pot with lid, small pan, scale, three sizes of spoon or ladle, bowls, soap.
+[prev]Students know how meals are adapted to age and health conditions.
+[intro]Lay a ladle, a tablespoon and a cup on the table. "Fair means that everybody gets the same." Who agrees? Then place a paper crown with "3 years" on one student, "farm worker" on another and "grandmother" on a third, and ask again, "Is the same now fair?"
+[pres]Step 1: Prepare. Wash hands. Teams share the work: one washes and cuts plantain into thick slices; one washes ugu whole, drains it and leaves it uncut; one chops onions, tomatoes and peppers, the peppers in a separate bowl; one writes and times.
+
+Step 2: Cook.
+1. Bring the half-cooked beans to the boil with fresh hot water and onion, lid on, 20 minutes, until they are soft.
+2. Add tomatoes and plantain, simmer 15 minutes. Do not stir hard.
+3. Warm the oil gently in it, no salt yet.
+4. Take out the part for small children and for whoever must have little salt.
+5. Add salt and peppers to the rest, taste with a clean spoon.
+6. Cut the ugu, put it in, lid on, 4 minutes. Beans are soft right through or they stay on the fire.
+
+Step 3: Cost, while it simmers.
+Beans 0.6 kg × 1,900 = ₦1,140; plantain 4 × 300 = ₦1,200; ugu ₦300; onions, tomatoes, peppers ₦700; oil 0.06 litre × 2,400 = ₦144; crayfish ₦250; salt ₦16
+1,140 + 1,200 + 300 + 700 + 144 + 250 + 16 = ₦3,750
+3,750 ÷ 10 = ₦375 for one portion. Fuel is added at the end.
+End of the first period.
+
+Step 4: Fair portions. The pot weighs 3 kg without the pot. Ten people eat: 3 small, 4 middle, 3 large portions. Draw Figure 1.
+Small 200 g: 3 × 200 = 600 g
+Middle 300 g: 4 × 300 = 1,200 g
+Large 400 g: 3 × 400 = 1,200 g
+600 + 1,200 + 1,200 = 3,000 g. It fits. Weigh one portion of each size once; after that use the ladle that holds it. The size of a portion follows work, age and hunger; it is no reward and no punishment. Whoever is still hungry gets more if there is more.
+
+Step 5: Four ways to finish one dish. For the toddler: mashed, no pepper, no salt. For Grandmother: soft plantain, no extra salt, herbs. For the teenager: extra beans and ugu, crayfish if allowed, orange. For the guest with shellfish allergy: from the part without crayfish, with a clean spoon that was not used before. Groups arrange these four plates and explain them.
+
+Step 6: Eat, judge, clear. Is the plantain whole? The ugu green? The oil not swimming? Cool the rest in a flat bowl. Wash up, count the knives, wash hands.
+
+Board summary:
+Beans and plantain pottage for 10: 600 g beans, 4 plantains, 200 g ugu, onions, tomatoes, peppers, 60 ml oil, crayfish apart
+Take the mild part out before salt and pepper.
+Cost: ₦3,750 ÷ 10 = ₦375 each
+Portions: 3 × 200 + 4 × 300 + 3 × 400 = 3,000 g
+Fair = according to need, not equal
+Four finishes: mashed; soft with herbs; extra beans and leaves; without crayfish
+A clean spoon for each dish.
+[eval]1. Why is the ugu cut and added only at the end?
+2. When is the part for small children taken out, and why?
+3. A pot of 4.2 kg is shared: 4 small portions of 200 g, 6 middle ones of 300 g. How many large ones of 400 g are left?
+4. The ingredients for 12 portions cost ₦4,560. Find the cost of one.
+5. Explain the sentence "Fair is not always equal".
+6. How is the guest with shellfish allergy protected?
+Answers:
+1. It keeps its colour and more vitamin C.
+2. Before salt and pepper, because small children need mild food with little salt.
+3. 4 × 200 + 6 × 300 = 800 + 1,800 = 2,600 g; 4,200 - 2,600 = 1,600 g; 1,600 ÷ 400 = 4 portions.
+4. 4,560 ÷ 12 = ₦380.
+5. People need different amounts because of age, work and health; fair is what fits the need.
+6. Crayfish is cooked and served apart, with separate pan and spoon, and the guest is told what is in the dish.
+[conc]Put the crown on again. The three students choose their ladle and give one reason. The rest of the class says "fair" or suggests a better share.
+[assi]1. Cook or watch a one-pot meal at home. Write how it is finished for different people.
+2. Change the recipe for 25 persons. Give beans, plantains, ugu and oil.
+3. Calculate the cost for 25 persons with the prices of the lesson.
+Answers:
+2. Factor 25 ÷ 10 = 2.5: beans 1,500 g, plantains 10, ugu 500 g, oil 150 ml.
+3. 25 × 375 = ₦9,375.
+=== new 3 2
+cov: 7
+top: Food, Nutrition and Health
+sub: How food becomes health
+min: 40
+care: The invented breakfast test is only calculated. Do not test or compare students who have eaten with students who have not.
+[obj]1. define food, nutrition and health and join them in a chain.
+2. describe five functions of food for body, mind and life with others.
+3. judge a simple study with percentages.
+4. name other things that health needs beside food.
+[mat]Five paper links for a chain, glue or pins, a stone, a flower, chalk.
+[prev]Students can plan, budget for and adapt meals for a whole family.
+[intro]Give a student one end of a paper chain with the word "farm" on it, another the end with the word "smile". "There are three links missing between these two. Which?" Collect suggestions. (Food on the plate, digestion and use, a body that works.) Pin the finished chain above the board.
+[pres]Step 1: Three words. Food is anything that people eat or drink to live and to stay well. Nutrition is what the body does with it: taking in, digesting, using, and giving off the rest; it is also the science of this. Health is more than not being ill: body, mind and life with other people are well. Food is the material, nutrition the work, health the result. If one link breaks, the chain breaks: good food does not help if diarrhoea washes it out.
+
+Step 2: Five functions of food. Draw Figure 1.
+1. It gives energy for heartbeat, warmth, work and play.
+2. It builds: children grow, wounds close, hair and skin are renewed. Red blood cells live only about four months, so new ones are made every day, and this needs iron and protein.
+3. It protects and controls: vitamins and minerals, water, fibre.
+4. It helps the mind: the brain is a small part of the body but uses about one fifth of the energy of a resting adult; iron and iodine help learning.
+5. It joins people: a naming ceremony, a harvest, breaking the fast, a shared lunch. It gives comfort and shows who we are.
+
+Step 3: Look at numbers. In an invented school 30 students had a breakfast of bean cakes and pap, 30 came without. At ten o'clock 24 of the first group and 18 of the second solved a puzzle.
+24 ÷ 30 × 100 = 80%; 18 ÷ 30 × 100 = 60%
+What can we say? Breakfast may have helped. What can we not say? Perhaps the second group had also slept less or walked farther. A good test changes only one thing and uses many people. This caution protects us against advertising that says "tests prove".
+
+Step 4: Food is not alone. Health needs also clean water, sleep, movement, clean hands and toilets, vaccines, friendship, safe roads and care in illness. Read three sentences; the class corrects them. "Whoever eats well never falls ill." (Less often and less badly.) "Bitter things clean the blood." (Kidneys and liver do that.) "Expensive food is healthier." (Beans and ugu are cheap and excellent.)
+
+Board summary:
+Food: what we eat or drink to live and stay well
+Nutrition: what the body does with food
+Health: body, mind and life with others are well
+Chain: farm, plate, digestion, a body that works, health
+Functions: energy; building and repair; protection and control; help for the mind; joining people
+Study: 24 of 30 = 80%, 18 of 30 = 60%; ask what else was different
+Health needs also water, sleep, movement, hygiene, vaccines, friends, care.
+[eval]1. Explain the difference between food and nutrition.
+2. Name the five functions of food with an example each.
+3. Why does the body need iron every day although a person is grown up?
+4. In a test 21 of 28 children with breakfast and 14 of 28 without were awake in the last lesson. Give both percentages.
+5. Why does this not yet prove that breakfast was the reason?
+6. Name four things besides food that keep us healthy.
+Answers:
+1. Food is the material that we eat; nutrition is what the body does with it.
+2. Energy for running; building for growth; protection by vitamins; help for the mind by iron and iodine; joining people at a feast.
+3. Red blood cells live only about four months and must be made anew all the time.
+4. 21 ÷ 28 × 100 = 75%; 14 ÷ 28 × 100 = 50%.
+5. The groups may differ in other things such as sleep or the way to school.
+6. Any four: clean water, sleep, movement, hygiene, vaccines, friendship, safety, care in illness.
+[conc]Cut one link of the chain with your fingers. The class says what has happened in real life, for example "spoilt on the way" or "worms", and how it is mended. Do this with two links.
+[assi]1. Write about a meal that joined people in your life or in a story. Which of the five functions were in it?
+2. Find an advertisement for a food. Write its promise, and what one would have to test to believe it.
+3. In a class of 40, 26 brought water. What percentage is this, and how many more are needed for 90%?
+Answers:
+3. 26 ÷ 40 × 100 = 65%; 90% of 40 is 36; 36 - 26 = 10 more.
+=== new 3 3
+cov: 7
+top: Food, Nutrition and Health
+sub: What poor nutrition does in days, years and generations
+min: 40
+care: Invented persons only. Never point at a thin, heavy or small student. A student who is hungry or eats too little is spoken to alone and gets help.
+[obj]1. group the effects of poor nutrition by time.
+2. explain effects on learning, work and illness.
+3. calculate what illness costs a family.
+4. suggest help at home, in school and in the community.
+[mat]A stone and a bowl of water, four sheets with "days", "months", "years", "children's children", chalk.
+[prev]Students know the functions of food, and from SS 1 the three forms of malnutrition.
+[intro]Let a small stone fall into the bowl of water and watch the rings. "The stone is one poor meal, and another, and another. How far do the rings go?" Hang the four sheets on the wall from left to right without a word.
+[pres]Step 1: Which stones? Poor nutrition means too little food, too few vitamins or minerals, too much of some foods, or food that is not used because of illness. Causes stand behind it: low income, war or flood, lost harvest, little knowledge, dirty water, too little time of the mothers, unfair sharing.
+
+Step 2: The rings. Give each group some effects on slips; they hang them under the right sheet and give a reason. Then draw Figure 1.
+Days: tired, cold, bad temper, headache, little attention.
+Months: weight changes without wish, pale inner eyelids, wounds heal slowly, more colds and diarrhoea, late or missing periods.
+Years: a child stays short for the age and may learn more slowly; weak bones; tooth decay; high blood pressure; diabetes.
+Children's children: a mother who was badly fed may have a small, weak baby, who begins life with less store. But the ring can also run the other way: a well-fed girl becomes a strong mother.
+Say clearly: such signs can have other causes too. Only a health worker can tell.
+
+Step 3: School and work. A hungry brain listens badly; an anaemic worker stops more often. An invented family has three children. In the rainy season each was ill for 4 days with diarrhoea. The mother sells fruit and earns ₦3,500 a day, but had to stay at home for 6 of these days. Clinic and medicine cost ₦9,000.
+Lost income: 6 × 3,500 = ₦21,000
+Together: 21,000 + 9,000 = ₦30,000
+School days missed: 3 × 4 = 12
+Soap for a term costs ₦2,400 and boiled water some gas. Ask what the class would buy first.
+
+Step 4: Who can stop the rings? Home: shared fairly, breakfast, beans and leaves, handwashing, breast milk. School: school meal, garden, clean water, friends who share quietly, no teasing. Community and state: clinics, vaccines, fortified salt and flour, roads to the market, help in need. One student can do one thing: write it down.
+
+Board summary:
+Poor nutrition: too little, too few vitamins and minerals, too much of some, or food not used
+Effects:
+Days: tired, no attention
+Months: often ill, wounds heal slowly, pale
+Years: short for age, slower learning, weak bones, bad teeth, high blood pressure, diabetes
+Next generation: small, weak babies
+Signs can have other causes: ask a health worker.
+Cost of illness: 6 × 3,500 + 9,000 = ₦30,000; 12 school days lost
+Help: home, school, community, state
+[eval]1. Give two effects of poor nutrition after days, months and years.
+2. How can poor nutrition of a girl touch her children later?
+3. Why must a pale face not be called anaemia by a classmate?
+4. A father earns ₦4,200 a day and misses 5 days because of illness; medicine costs ₦6,500. What does the illness cost?
+5. Name three causes behind poor nutrition apart from lack of knowledge.
+6. What can a school do? Give three points.
+Answers:
+1. For example days: tired, no attention; months: often ill, wounds heal slowly; years: short for age, weak bones.
+2. She may be weak in pregnancy and have a small, weak baby.
+3. There can be other causes, and only a health worker with a test can tell; it also hurts.
+4. 5 × 4,200 = ₦21,000; 21,000 + 6,500 = ₦27,500.
+5. Any three: low income, war or flood, lost harvest, dirty water, unfair sharing, illness.
+6. For example a school meal, a garden, clean water and soap, no teasing, quiet help.
+[conc]Drop the stone again. This time the class calls out good rings: "a cooked breakfast", "attention at ten", "a finished school year" ... How far do these go?
+[assi]1. Write a story of ten lines in which one change in a kitchen changes a whole year.
+2. In a village 60 of 250 children missed school in June because of diarrhoea; after a new well only 20 did. Give both percentages.
+3. Make a list of places near you where a family in need of food or health advice can ask.
+Answers:
+2. 60 ÷ 250 × 100 = 24%; 20 ÷ 250 × 100 = 8%.
+=== new 3 4
+cov: 8
+top: Nutrition in Disease Prevention
+sub: Food for the body's defence
+min: 40
+care: Say clearly that food does not replace vaccines, clean water or medicine. No herb, bulb or tablet is tried or advised as a cure.
+[obj]1. describe three lines of defence of the body.
+2. match nutrients with their work in defence.
+3. name cheap local foods for each nutrient.
+4. tell facts from myths about "foods that heal".
+[mat]Two tomatoes from the same day (one whole, one that was cut four days ago), a list of myths, chalk.
+[prev]Students know the functions of food and the effects of poor nutrition.
+[intro]Show two tomatoes that have lain in the kitchen for four days, one whole, one cut on the first day. The cut one is soft and mouldy. "Same tomato, same air, same germs. What did the whole one have?" Lead to the skin, and from there to our bodies.
+[pres]Step 1: A house with three lines. Draw Figure 1 and explain it as the defence of a house.
+The wall: skin, and the moist linings of nose, throat, lungs and bowel. They keep most germs out; tears, mucus and stomach acid help.
+The guards: white blood cells that eat every stranger, quickly and without asking.
+The trained team: cells that learn to know one germ exactly and make antibodies, Y-shaped proteins that fit this germ. They remember it. A vaccine trains this team without the illness.
+
+Step 2: What the defence is made of. Build the table with the class.
+Protein: antibodies, new cells; beans, eggs, fish, groundnuts.
+Vitamin A: smooth, moist linings; palm oil, orange-fleshed sweet potato, pawpaw, dark leaves, liver.
+Vitamin C: firm skin, healing, helps the guards; guava, orange, pepper, cashew apple.
+Iron: cells can work and divide; beans, leaves, meat, small fish.
+Zinc: the team grows quickly; beans, groundnuts, melon seed, meat, whole grain.
+Vitamin D: bones and guards; sun on the skin, fatty fish, egg yolk.
+All together act; a single food does not.
+
+Step 3: One vegetable to compare. 100 g of boiled orange-fleshed sweet potato give about 700 micrograms of vitamin A, the white kind nearly none. A teenager needs about 700 to 900 a day.
+Half a tuber, 150 g: 1.5 × 700 = 1,050 micrograms, more than one day. The body stores it in the liver. The white and the orange kind cost about the same at the market. Which one goes into the pot?
+
+Step 4: When illness has come. Fever uses up energy, water and protein, while appetite falls. Give drink, small soft meals, more after recovery than before the illness. A child who had measles needs vitamin A from the clinic.
+
+Step 5: Fact or myth? The class shows thumbs.
+"Garlic makes a vaccine unnecessary." Myth: garlic is a spice; only the vaccine trains the team.
+"Much more vitamin C heals malaria." Myth: malaria needs a test and medicine.
+"Sleep and washing hands belong to defence." Fact.
+"Vitamin tablets are always good." Myth: too much vitamin A or iron is harmful; varied food is enough for most people.
+
+Board summary:
+Three lines: 1. wall (skin, linings) 2. guards (white blood cells) 3. trained team (antibodies)
+Vaccine: trains the team without the illness
+Protein: antibodies; beans, eggs, fish
+Vitamin A: linings; palm oil, orange sweet potato, leaves
+Vitamin C: skin, healing; guava, orange
+Iron and zinc: cells work and divide; beans, meat, melon seed
+150 g orange-fleshed sweet potato: 1.5 × 700 = 1,050 micrograms of vitamin A
+Food strengthens the defence; it does not replace vaccines, clean water or medicine.
+[eval]1. Name the three lines of defence.
+2. Why does lack of protein weaken the defence?
+3. Which vitamin keeps the linings of nose and bowel healthy? Name two sources.
+4. What does a vaccine do?
+5. 100 g of a mango give 55 micrograms of vitamin A. How much do 300 g give, and what part of 825 micrograms is this?
+6. Answer a neighbour who says, "My child eats honey and needs no clinic."
+Answers:
+1. The wall (skin and linings), the guards (white blood cells), the trained team with antibodies.
+2. Antibodies and new cells are made of protein.
+3. Vitamin A; for example palm oil, orange-fleshed sweet potato, pawpaw, dark leaves.
+4. It trains the defence for one germ without the illness.
+5. 3 × 55 = 165 micrograms; 165 ÷ 825 = 1/5.
+6. Good food helps, but it does not replace vaccines, tests and medicine; honey is dangerous for babies under one year.
+[conc]Throw the mouldy tomato into the bin without touching the mould and wash your hands; keep the whole one. Students complete: "My wall gets ..., my guards get ..., my team gets ..." from yesterday's or tomorrow's lunch.
+[assi]1. Plan a cheap lunch that brings all six nutrients of the table. Write which food brings which.
+2. Ask at a clinic or look at a vaccination card: against which illnesses are small children protected? Write five.
+3. Write a friendly answer to an online message that sells "immune tea".
+=== new 3 5
+cov: 8
+top: Nutrition in Disease Prevention
+sub: Diseases that grow slowly with our way of eating
+min: 40
+care: No body is weighed, measured or judged, and nobody is asked who is ill at home. These diseases have many causes; blame helps nobody. Treatment is a matter for the clinic.
+[obj]1. name six diseases that are linked with diet.
+2. separate risks that we can change from those that we cannot.
+3. calculate the sugar in drinks over a year.
+4. suggest changes for a home and a school.
+[mat]An empty drink bottle or a label, a cup of sugar with a teaspoon, a table for two columns, chalk.
+[prev]Students know the defence of the body against germs.
+[intro]Write two lists without heads: "measles, cholera, malaria" and "high blood pressure, tooth decay, type 2 diabetes". "The first come through a door, from outside. How does the second kind come?" Somebody will say "slowly" or "with the spoon". Take both words.
+[pres]Step 1: What are they? Diseases like these are not caught from another person. They grow over years, often without pain. Several causes work together, and food is one that we can influence.
+High blood pressure and stroke: much salt, few fruits and vegetables, little movement, smoking, stress, family.
+Type 2 diabetes: long too much energy and sugary drinks, little movement, family.
+Heart disease: much hard fat, salt, smoking.
+Tooth decay: sugar often, no brushing. The germs on the teeth make acid from sugar.
+Constipation and piles: little fibre and water.
+Some cancers: alcohol, smoking, mouldy nuts with aflatoxin (liver), few fruits and vegetables.
+Thin people can have them too. One cannot see them, so blood pressure is measured.
+
+Step 2: Can or cannot change. Draw Figure 1 empty. Students call out and you write.
+Cannot: age, family, some illnesses from birth.
+Can, by myself: salt, sugar, movement, tobacco, alcohol, brushing teeth.
+Can, together with others: what the school kitchen sells, price of fruit, safe ways to walk, advertising.
+The third group shows that it is not only a matter of "strong will".
+
+Step 3: Sugar that nobody sees. A bottle of sweet malt drink holds 330 ml with 11 g of sugar in 100 ml: 3.3 × 11 = 36.3 g, about 36 g. With 4 g in a teaspoon this is 36 ÷ 4 = 9 teaspoons. Count them into the cup.
+Five bottles a week: 5 × 36 = 180 g. In 52 weeks: 52 × 180 = 9,360 g, more than 9 kg.
+Two bottles a week instead: 52 × 72 = 3,744 g. Water, zobo with little sugar or an orange do the same against thirst.
+
+Step 4: Small changes that carry. Groups choose one and write how it is done tomorrow: half the cubes and more onion, ginger and scent leaf; water jug on the table; fruit at the school gate; fried food less often; walk with a friend; blood pressure check for all adults of the family on one day. Nothing is forbidden for ever; "often" and "rarely" are the words.
+
+Step 5: Medicine and food. Whoever has high blood pressure or diabetes takes the medicine every day, also on good days, and speaks with the health worker before changing food or using herbs.
+
+Board summary:
+Diseases linked with diet: high blood pressure, type 2 diabetes, heart disease, tooth decay, constipation, some cancers
+Not caught from others; slow; many causes
+Cannot change: age, family
+Can change: salt, sugar, movement, tobacco, alcohol, teeth
+Together: school kitchen, prices, safe ways, advertising
+Malt drink 330 ml: about 36 g sugar = 9 teaspoons
+5 a week: 180 g; a year 52 × 180 = 9,360 g
+Less salt and sugar, more fruit, vegetables, fibre, water, movement; checks at the clinic
+[eval]1. How do these diseases differ from measles?
+2. Name four diseases linked with diet and one risk for each.
+3. Give two risks that a person cannot change and three that he or she can.
+4. A drink has 9 g of sugar in 100 ml. How much is in 500 ml, and how many teaspoons of 4 g is it, to the nearest whole one?
+5. Why must adults have their blood pressure measured although they feel well?
+6. What is wrong with the sentence "Diabetics are to blame for it"?
+Answers:
+1. They are not caught from others, grow slowly and have several causes.
+2. For example high blood pressure, salt; diabetes, sugary drinks; tooth decay, sugar often; constipation, little fibre.
+3. Age, family; any three: salt, sugar, movement, tobacco, alcohol, brushing.
+4. 5 × 9 = 45 g; 45 ÷ 4 = 11.25, about 11 teaspoons.
+5. High blood pressure gives no pain for years.
+6. Family, age, prices and other causes work together; blame helps nobody.
+[conc]Give the two lists their heads: "from outside, quickly" and "with our way of living, slowly". Each student writes one thing that could be made easier in the school, and a class speaker takes the best three to the head teacher.
+[assi]1. Read the labels of three drinks. Calculate the sugar of the whole bottle and order them.
+2. A school of 400 sells 150 sugary drinks of 35 g a day. How many kilograms of sugar is this in 20 school days?
+3. Design a small notice for the school kitchen that invites and does not forbid.
+Answers:
+2. 150 × 35 = 5,250 g; 20 × 5,250 = 105,000 g = 105 kg.
+=== new 3 6
+cov: 8
+top: Nutrition in Disease Prevention
+sub: Water and fibre, two quiet helpers; experiment
+min: 40
+care: Nothing of the experiment is drunk. Seeds and bran are not eaten dry, because they can swell in the throat; more fibre always needs more to drink.
+[obj]1. explain how fibre and water protect the bowel, the heart and the kidneys.
+2. show with a simple test that fibre holds water.
+3. raise the fibre of a meal and calculate the gain.
+4. recognise too little water in the body and act.
+[mat]Two equal glasses, 2 tablespoons of bran or ground dry orange peel, 2 tablespoons of sugar, water, a spoon, a stocking or cloth tube with some soft cotton wool, chalk.
+[prev]Students know diseases that are linked with diet. From SS 1 they know what fibre is.
+[intro]Stir the sugar into one glass and the bran into the other at the very start and set both aside. "One of these will vanish and one will work. In the bowel the winner is not the sweet one." Return to the glasses in Step 2.
+[pres]Step 1: Two that give no energy. Water and fibre are often forgotten because they neither fill the purse of a seller nor taste of much. Water carries, dissolves and cools. Fibre is the part of plants that our enzymes cannot digest: skins, bran, cell walls, pectin.
+
+Step 2: Look at the glasses. The sugar is gone, the bran has swollen and holds water. In the bowel swollen fibre makes the stool soft and large. Take the cloth tube: squeeze it when it is nearly empty, then when it holds soft wool. A full soft tube is moved along easily, a thin hard one is not. So fibre and water prevent constipation and piles. Bacteria in the large bowel feed on fibre and make useful acids. Soluble fibre of beans, oats and okra slows the rise of sugar in the blood and carries away some cholesterol. High-fibre meals fill us and lower the risk of cancer of the bowel.
+
+Step 3: Exchange, not addition. Draw Figure 1. Fibre in 100 g, about: white bread 2.5 g, brown bread 6 g, boiled beans 7 g, white rice 0.4 g, orange 2.4 g, orange juice 0.2 g.
+Lunch A: 100 g white bread, 200 g juice: 2.5 + 2 × 0.2 = 2.9 g
+Lunch B: 100 g brown bread, 100 g boiled beans, 100 g orange: 6 + 7 + 2.4 = 15.4 g
+15.4 ÷ 2.9 = about 5 times as much. Raise fibre slowly over two weeks, or the belly will complain with wind.
+
+Step 4: Water. The kidneys need it to wash out waste; too little for years helps stones to form. A person needs more in heat, sport, fever, diarrhoea, breastfeeding. Look at the colour of the urine: pale like straw is good; dark yellow and little means drink. Signs of lack: thirst, dry mouth, headache, dizziness. Go to the shade, drink in small sips; if somebody is confused or cannot drink, call help. Water must be safe: boiled, filtered or from a tested source. Drink also in class: a clean bottle belongs in every bag.
+
+Step 5: Make it easy. Pairs find for each habit a small trick: a jug on the table; beans twice a week more; the washed skin stays on; whole orange instead of juice; brown rice or millet once a week.
+
+Board summary:
+Fibre: plant parts that we cannot digest; swells with water
+Work: soft stool, no constipation; food for good bacteria; slower rise of blood sugar; carries some cholesterol away
+Lunch A 2.9 g, lunch B 15.4 g of fibre: about 5 times as much
+Raise fibre slowly and drink more.
+Water: carries, cools, washes waste out through the kidneys
+Urine pale: good. Dark and little: drink.
+Lack: thirst, dry mouth, headache, dizziness: shade, small sips, help
+Water must be safe.
+[eval]1. What did the glass with bran show?
+2. How do fibre and water prevent constipation?
+3. Name four foods rich in fibre.
+4. A meal has 150 g of boiled beans with 7 g in 100 g and 50 g of brown bread with 6 g in 100 g. Find the fibre.
+5. Why is a whole orange better than its juice?
+6. After sport a friend has a headache and dark urine. What do you do?
+Answers:
+1. Fibre does not dissolve; it swells and holds water.
+2. The stool becomes soft and large, and the bowel can move it along easily.
+3. For example beans, brown bread, millet, okra, orange with its flesh.
+4. 1.5 × 7 = 10.5 g; 0.5 × 6 = 3 g; together 13.5 g.
+5. It still has nearly all its fibre.
+6. Bring him or her into the shade, give safe water in small sips, call help if it does not get better.
+[conc]Hold up both glasses once more. "Who vanished, who worked?" Everybody who has water in the bag drinks two sips together. Then the bran goes to the hens.
+[assi]1. Watch the colour of your urine for two days in private, only for yourself. When did you need to drink more? Write only what you will change.
+2. Change your favourite snack so that it has more fibre. Explain.
+3. A hostel buys 30 kg of white bread a day with 2.5 g of fibre in 100 g. How much more fibre is there in brown bread with 6 g in 100 g?
+Answers:
+3. 30 kg = 300 × 100 g; 300 × 2.5 = 750 g; 300 × 6 = 1,800 g; 1,050 g more.
+=== new 3 7
+cov: 9
+top: Healthy Eating Habits
+sub: Principles, and what pulls at our choices
+min: 40
+care: No food is called dirty or bad, and nobody's lunch is judged. Talk about habits, never about weight or bodies.
+[obj]1. state six principles of healthy eating.
+2. name eight factors that influence what we choose.
+3. look through the tricks of a food advertisement.
+4. compare two snacks by value and price.
+[mat]An invented advertisement on a large sheet, three circles of paper marked "often", "sometimes", "rarely", food slips, chalk.
+[prev]Students know how food prevents disease and how water and fibre help.
+[intro]Ask everyone to write the last thing they bought to eat outside home, or would buy, and one honest reason. Collect only the reasons on the board: "cheap", "near", "my friend had one", "it looked nice", "hungry". "Interesting. Who wrote: because it contains iron?"
+[pres]Step 1: Six principles. A habit is something we do again and again without much thinking. Good habits spare us thinking.
+1. Eat many different foods.
+2. Vegetables or fruit at every meal.
+3. Beans, groundnuts, fish or eggs every day.
+4. Little salt, sugar and hard fat.
+5. Safe water as the main drink.
+6. Regular meals, eaten slowly and in company.
+
+Step 2: Often, sometimes, rarely. Students lay slips into the three circles and argue. Often: beans, tuwo, yam, leaves, fruit, water, boiled egg. Sometimes: fried plantain, meat pie, sweetened yoghurt, white bread. Rarely: fizzy drinks, sweets, very salty snacks. The circle tells how often, not whether a food or its eater is good. On a feast day "rarely" is just right.
+
+Step 3: What pulls at us? Draw Figure 1 and collect:
+Price and money; place (what is sold at the gate); time; friends; family and custom; faith; taste and smell; mood (tired, sad, bored); advertising; knowledge.
+Mark with a star those that can be changed by the class.
+
+Step 4: Look through an advertisement. Read aloud: "TIKITI CRUNCH! Champions eat it. With real vitamin C. Only today two for the price of ... Be one of us!" The class finds the tricks: famous or strong people; one good word that hides sugar and salt; hurry; the wish to belong; bright colours; toys for small children. Ask three questions: What is in it? What does it cost for 100 g? What would I eat instead?
+
+Step 5: Two snacks. A: bun and a sweet drink, ₦900. B: roasted groundnuts, a banana and water from home, ₦250.
+For five days: 5 × 900 = ₦4,500; 5 × 250 = ₦1,250. Saved: 4,500 - 1,250 = ₦3,250.
+B has more protein, fibre, potassium and good fat; A has more sugar. If groundnuts are not possible because of an allergy: a boiled egg or bean cakes. Where B is not sold, how can it come to the gate? (Speak with the seller; bring it from home; school garden.)
+
+Board summary:
+Principles: variety; vegetables or fruit each meal; beans, nuts, fish or eggs daily; little salt, sugar, hard fat; safe water; regular meals in company
+Often, sometimes, rarely: how often, not good or bad people
+Factors: price, place, time, friends, family, faith, taste, mood, advertising, knowledge
+Advertisement: strong people, one good word, hurry, belonging, colours
+Questions: What is in it? Price for 100 g? What instead?
+Snack A ₦900, snack B ₦250: 5 × 650 = ₦3,250 saved in five days
+[eval]1. What is a habit, and why are good habits helpful?
+2. State four principles of healthy eating.
+3. Name five factors that influence our choice of food.
+4. Which trick is used: "Every clever child asks for it"?
+5. Snack C costs ₦700, snack D ₦300. How much does D save in 4 weeks of 5 days?
+6. A food lies in the circle "rarely". May one eat it? Explain.
+Answers:
+1. Something done again and again without much thinking; good ones help even when we are tired or busy.
+2. Any four of the six principles.
+3. Any five: price, place, time, friends, family, faith, taste, mood, advertising, knowledge.
+4. The wish to belong and to be clever; pressure on parents.
+5. 700 - 300 = ₦400; 20 × 400 = ₦8,000.
+6. Yes, now and then or at a feast; the circle tells how often.
+[conc]Look at the reasons on the board from the beginning. Each student turns one of them into a helper: "near" becomes "a banana in my bag is nearer still".
+[assi]1. Watch or listen to one advertisement for food. Write its tricks and answer the three questions.
+2. Write a day with the six principles for a student who leaves home at six in the morning.
+3. Talk with a food seller: what do young people buy most, and what would make fruit easy to sell?
+=== new 3 8
+cov: 9
+top: Healthy Eating Habits
+sub: A small personal plan that lasts
+min: 40
+care: Plans are about foods, water and meal times, never about weight, body size or eating less. Nobody has to show the plan. If a student is afraid of food or skips meals, speak alone and bring in the counsellor or clinic.
+[obj]1. choose one habit that is small, clear and useful.
+2. write a plan with "when" and "then".
+3. keep a tick sheet and calculate the success in percent.
+4. deal with a day on which it fails.
+[mat]A sheet of ruled paper for each student, a length of thread, chalk.
+[prev]Students know the principles of healthy eating and what influences their choices.
+[intro]Ask a student to break one thread; it is easy. Twist twenty threads together: nobody can. "A habit is made like this rope, one thin day after the other. That helps us when the habit is good and troubles us when it is not. Who has a habit that nobody had to order?"
+[pres]Step 1: Good plans and poor plans. Compare on the board.
+"From tomorrow I will eat healthily." Too large, not clear.
+"I will never eat sweets again." Too strict, breaks on day three.
+"When I pack my bag, I put in a bottle of water." Small, clear, tied to something that I do anyway.
+A plan must be: small, clear, useful, possible in my home, and pleasant. It adds something good rather than taking food away.
+
+Step 2: Look first. For two minutes everybody thinks quietly about yesterday, without telling: Was there a breakfast? A vegetable? A fruit? Beans, fish, egg or nuts? Water? Company? Choose one gap that you would like to close. If nothing comes to mind, choose water or fruit.
+
+Step 3: Write it. Form: "When ..., then I ..." Examples:
+When I come home from school, then I wash and eat a fruit.
+When Mother cooks soup, then I wash and cut the leaves.
+When it is Sunday evening, then I soak beans for Monday.
+When we play football, then I drink water before and after.
+Add: What do I need? Who helps me? What do I do if it is not possible? For example no fruit in the house: then a tomato or a cup of water and an early start tomorrow.
+
+Step 4: The tick sheet. Draw Figure 1. Four weeks, seven days each. A tick means "done", a circle means "not done". A circle is no shame. In week 1 a girl has 5 ticks: 5 ÷ 7 × 100 = 71%. In week 2 she has 4: 57%. She asks why: on training days she came home late. So she changes the plan and takes the fruit along. Week 3: 6 ticks, 86%; week 4: 6. In all 5 + 4 + 6 + 6 = 21 of 28 days, 21 ÷ 28 × 100 = 75%. That is a habit on its way. The rule for a bad day: never two circles in a row.
+
+Step 5: Help each other. Pairs tell only what they like to tell and agree on a friendly question once a week: "How is your rope?" No laughing, no prizes for less food, no weighing, no photographs of bodies. For the family: suggest, help and cook, do not preach. Some things a student cannot decide; then choose what is in your hands.
+
+Board summary:
+Good plan: small, clear, useful, possible, pleasant; adds something good
+Form: When ..., then I ...
+Also: what I need, who helps, what if it is not possible
+Tick sheet for 4 weeks (Figure 1)
+Success % = ticks ÷ days × 100: 21 ÷ 28 × 100 = 75%
+Bad day: ask why, change the plan, never two circles in a row
+No weighing, no hunger, no teasing.
+[eval]1. Why is "I will eat healthily" a poor plan?
+2. Write a good plan in the form "When ..., then I ..." for more vegetables.
+3. What does the girl do after week 2, and why is this wise?
+4. In 30 days a boy has 24 ticks. What percentage is this?
+5. What is the rule for a day on which the plan failed?
+6. Name two things that do not belong in a plan for healthy habits.
+Answers:
+1. It is not clear what will be done, when and how; it is too large.
+2. For example: When Mother cooks soup, then I add a bunch of washed leaves.
+3. She looks for the reason and changes the plan, so it fits her days.
+4. 24 ÷ 30 × 100 = 80%.
+5. Never two in a row: begin again the next day.
+6. For example weighing, skipping meals, teasing, forbidding a food for ever.
+[conc]Everyone twists one thread of a class rope and says "I begin with ..." aloud or silently. Hang the rope beside the calendar and look at it again in four weeks.
+[assi]1. Carry out your plan for seven days and keep the sheet. Bring only one sentence to class: what helped you?
+2. Write a plan for a family that wants to use less salt, with three small steps, one for each week.
+3. A class of 35 keeps its plan for 5 days: 35 × 5 possible ticks. It has 140 ticks. What percentage is this?
+Answers:
+3. 35 × 5 = 175; 140 ÷ 175 × 100 = 80%.
+=== new 3 9
+cov: 10
+top: Sustainable Food and Nutrition
+sub: Food, nature and health belong together
+min: 40
+care: The numbers are world averages and differ from farm to farm. Speak with respect of herders, farmers and fishers; no group is blamed.
+[obj]1. explain what sustainable food means.
+2. follow a food through its whole life from soil to plate and back.
+3. compare the water that foods need.
+4. show how nature, food and health act on each other.
+[mat]Three cups of soil, water, a handful of beans, a few vegetable peels, paper bag, chalk in three colours.
+[prev]Students know healthy eating habits. In JSS they learnt about soil, water and air.
+[intro]Put a handful of soil beside a plate. "Who would like some?" Laughter. "And yet you ate it yesterday, only changed a little: as yam, as goat, as pepper." Ask for one food that does not come from soil or water in some way. Nobody will find one.
+[pres]Step 1: The word. Sustainable means that something can go on for a long time without being used up. Sustainable food keeps people healthy today and lets soil, water, forests, animals and people of tomorrow stay healthy too. It has four sides: healthy for the eater, kind to nature, fair and within reach, and fitting to our culture. A food may be good on one side and weak on another.
+
+Step 2: The life of a cowpea. Draw Figure 1, a circle, and tell. Seed in the soil; its roots take in nitrogen with the help of bacteria and leave some for the maize after it. Harvest, drying, a sack, a lorry with diesel, the market, a pot with gas, a plate. Pods feed goats, peels and leftovers become compost, compost feeds the soil. Where the circle is closed, little is lost. Where a plastic bag flies into the river, it is broken. Ask at each station, "What is used here? What could be lost?"
+
+Step 3: The hidden water. To grow 1 kg of food needs, as a world average, about: vegetables 300 litres, maize 1,200, cowpeas and other dry beans 5,000, chicken 4,300, beef 15,000. For protein the picture changes: 1 kg of beans has 220 g of protein, 1 kg of beef about 210 g.
+Beans: 5,000 ÷ 220 = about 23 litres for 1 g of protein
+Beef: 15,000 ÷ 210 = about 71 litres for 1 g
+Beef needs about three times as much for the same protein. Much of this water is rain on grass where no crop would grow, and cattle give milk, manure and income. So the answer is not "never", but "more beans, a little meat, nothing wasted".
+
+Step 4: A two-way street. Nature acts on food: drought, flood, tired soil and few bees give less and dearer food; dirty water makes us ill. Food acts on nature: forests cut for farms or firewood, too much spray, too much fishing, gas from rotting waste. And health lies in the middle. Groups draw one arrow each with an example of their area, for instance: "Trees cut on the slope, soil washed into the river, fewer fish, children with less protein."
+
+Step 5: Old wisdom. Mixed farming, leaves in season, fermenting, sharing after harvest, using every part of the animal, calabash and leaf instead of plastic: much that is called modern was usual in our villages. Collect two more.
+
+Board summary:
+Sustainable: can go on for long without being used up
+Four sides: healthy, kind to nature, fair and within reach, fitting to culture
+Life of a food (Figure 1): soil, plant, harvest, transport, market, kitchen, plate, compost, soil
+Water for 1 kg, about: vegetables 300 l, maize 1,200 l, beans 5,000 l, beef 15,000 l
+For 1 g of protein: beans 23 l, beef 71 l
+Nature acts on food, food acts on nature, health lies between.
+More beans, a little meat, nothing wasted
+Old wisdom: season, mixed farming, fermenting, sharing
+[eval]1. What does sustainable mean?
+2. Name the four sides of sustainable food.
+3. Put in order: kitchen, soil, market, compost, harvest, plate. Begin with soil.
+4. A pot of beans needs 0.5 kg of dry beans. How much water was needed to grow them?
+5. Give one example of how nature acts on food and one of how food acts on nature.
+6. Why is the sentence "Nobody should ever eat beef" too simple?
+Answers:
+1. It can go on for a long time without being used up.
+2. Healthy, kind to nature, fair and within reach, fitting to culture.
+3. Soil, harvest, market, kitchen, plate, compost.
+4. 0.5 × 5,000 = 2,500 litres.
+5. For example drought makes food dear; too much spray harms bees and water.
+6. Cattle also use grass and rain where no crops grow and give milk, manure and income; what counts is how much and how.
+[conc]Put the peels into one of the cups with soil, moisten and cover it. It stays on the window sill until the last lesson. "This is the smallest food factory in the world. Let us see what it makes."
+[assi]1. Follow one food of your last meal back to the soil or water. Write or draw all stations.
+2. A family replaces 2 kg of beef a month by 2 kg of dry beans. How much water is saved in a year?
+3. Ask an elder which foods were eaten in the area in former times and are hardly known today. Why did they disappear?
+Answers:
+2. 15,000 - 5,000 = 10,000 litres for 1 kg; 2 × 10,000 × 12 = 240,000 litres.
+=== new 3 11
+cov: 10
+top: Sustainable Food and Nutrition
+sub: Problems, good choices and a class project; looking back
+min: 80
+care: Waste is weighed with gloves or a tool, no glass or spoilt meat, and hands are washed with soap afterwards. The cup with soil is not smelled from near.
+[obj]1. describe six problems on the way to sustainable food in Nigeria.
+2. calculate food waste of a family and a school.
+3. plan a small project with steps, helpers and a measure of success.
+4. sum up the main ideas of the year.
+[mat]The cup with peels in soil from two weeks ago, large sheets for projects, scale, bucket, gloves, chalk.
+[prev]Students know what sustainable food is and can preserve food by drying, smoking, salt, sugar and acid.
+[intro]Open the cup from the window sill and let students look. The peels are brown, soft, partly gone; perhaps something is sprouting. "Two weeks ago this was waste. What is it now?" Write the answer above the board as the title of the lesson, in the words of the class.
+[pres]Step 1: Six problems. Read each as a short news line; students add what they know.
+1. "Rain came three weeks late": changing climate, drought, flood.
+2. "Tomatoes rot at the roadside": bad roads, no cold stores, no processing.
+3. "Price of beans doubled in a year": poor families cannot choose.
+4. "Fields empty since the attack": conflict drives farmers and herders away.
+5. "Nets with holes too small": too many young fish are caught.
+6. "Drains blocked by sachets": packaging, flood, mosquitoes.
+Add: much advertising for salty and sugary food, and young people who do not want to farm.
+
+Step 2: Our part in numbers. An invented family of six throws away 100 g of food a person each day.
+6 × 100 = 600 g a day; 365 × 0.6 = 219 kg a year.
+With an average price of ₦1,000 a kilogram this is ₦219,000. If they halve it, they save ₦109,500. Then the school: weigh the leftovers of one break, if possible, and multiply by the school days.
+End of the first period.
+
+Step 3: Good choices. Draw Figure 1, six choices from purse to compost, and find an example for each: plan and buy what is needed; season and near; more beans, varied staples such as millet, cocoyam, acha; save fuel and water, lid on; keep and preserve, use leftovers safely; sort waste: peels to compost or goats, bottles used again, no burning of plastic. None of them costs more; most save money.
+
+Step 4: Project. Groups choose one: a leaf garden in sacks; a compost corner; a drying rack for okra; "clean plate week"; a cloth-bag day; a recipe sheet for forgotten foods. Fill in the sheet: aim in one sentence; steps with dates; who does what; what we need; who gives leave; how we measure success (kilograms, bunches, number of bags). Example: "Clean plate week: on Monday 12 kg were left, on Friday 7.5 kg. Less by 12 - 7.5 = 4.5 kg, 4.5 ÷ 12 × 100 = 37.5%."
+
+Step 5: Gallery. The sheets hang on the wall. Everybody goes round with chalk or a pencil and writes one star (what is good) and one question on each. Each group answers its questions.
+
+Step 6: The year on one hand. Thumb: cook so that nutrients stay. First finger: keep it clean and serve it well. Middle finger: plan and budget. Ring finger: adapt to everyone at the table. Little finger: eat for health and for tomorrow. Students repeat the five to a neighbour and tell which finger they use most at home.
+
+Board summary:
+Problems: climate, losses after harvest, prices, conflict, overfishing, packaging
+Family of six: 6 × 100 g = 600 g a day; 365 × 0.6 = 219 kg a year, about ₦219,000; half saved: ₦109,500
+Good choices (Figure 1): plan, season and near, more beans and varied staples, save fuel and water, keep and preserve, sort waste
+Project: aim, steps, people, things, leave, measure
+Clean plate week: 12 kg to 7.5 kg: 37.5% less
+Five fingers: cook, clean and serve, plan and budget, adapt, health and tomorrow
+[eval]1. Name five problems on the way to sustainable food in Nigeria.
+2. Which problem can a drying rack help with?
+3. A family of five wastes 80 g a person each day. How much is it in 30 days?
+4. State four good choices and explain one.
+5. Leftovers fall from 20 kg to 13 kg a week. By what percentage?
+6. What must a project sheet contain?
+Answers:
+1. Any five: climate, losses after harvest, high prices, conflict, overfishing, packaging, advertising.
+2. Losses after harvest: vegetables are dried and do not rot.
+3. 5 × 80 × 30 = 12,000 g = 12 kg.
+4. For example buy in season: fresh, cheap, short way; any four of the six.
+5. 20 - 13 = 7; 7 ÷ 20 × 100 = 35%.
+6. Aim, steps with dates, people, things needed, leave, measure of success.
+[conc]Plant a bean in the cup of new soil. The class writes on it the day and "SS 2". Thank the students for the year: from the raw bean of the first lesson to this one the circle is closed.
+[assi]1. Carry out one step of your project in the holidays and write down what you measured.
+2. Cook, with an adult at the fire, one meal of the year for your family. Write what it cost and what was left over.
+3. A school of 300 saves 20 g of food a person each day. How much is this in 60 school days?
+Answers:
+3. 300 × 20 = 6,000 g = 6 kg a day; 60 × 6 = 360 kg.

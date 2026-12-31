@@ -1,0 +1,489 @@
+@@ 3-01 | 40 | Ayẹyẹ Ọdún: Àwọn Ọdún Wa | Yearly festivals: which ones we have and why
+%cov 2
+%o 1. name three festivals of Yoruba towns and three that are kept all over the country
+2. sort festivals by their reason
+3. read a table of festivals
+4. greet people on a feast day
+%m A calendar, Figure 1 as a table on the board, coloured pencils.
+%k Pupils know ayẹyẹ, ọdún and the greeting Ẹ kú ọdún.
+%i Turn the pages of the calendar slowly. "All these days look alike on paper. But on some of them the whole town smells of food, people come home from far away, and nobody goes to work." Let pupils name such a day and tell only its smell or its sound. The others guess it.
+%p Step 1: Two meanings of ọdún. "Ọdún" is a year: Mo pé ọdún mẹ́wàá. "Ọdún" is also a yearly festival: Ẹ kú ọdún! It comes back again and again, like the year itself. Write: "Ọdún máa ń bọ̀ lọ́dọọdún." (A festival comes every year.)
+
+Step 2: Read the table. Draw Figure 1 on the board. Read one row after the other: the name, the place or people, the reason.
+Ọdún Ọ̀ṣun: Òṣogbo, in August; people remember the bond of the town with the river Ọ̀ṣun.
+Ọdún Iṣu Tuntun: many towns; thanks for the new yam.
+Ọdún Eégún: many Yoruba towns; people remember the ancestors with masks.
+Ọdún Iléyá: Muslims everywhere, Eid al-Adha.
+Kérésìmesì: Christians everywhere, on the twenty-fifth of December.
+Ọjọ́ Òmìnira: all of Nigeria, on the first of October.
+Pupils ask each other: "Níbo ni wọ́n ti ń ṣe Ọdún Ọ̀ṣun?" (Where do they celebrate it?) "Ní Òṣogbo."
+
+Step 3: Why? Sort the festivals into three baskets:
+ìkórè (harvest): Iṣu Tuntun
+ẹ̀sìn àti ìrántí (religion and remembrance): Ọ̀ṣun, Eégún, Iléyá, Kérésìmesì
+orílẹ̀-èdè (the nation): Ọjọ́ Òmìnira
+Other peoples have great days too: the Durbar with horses in the north, the fishing festival of Argungu, the Iri ji of the Igbo, which also greets the new yam. Pupils add what they know from their families.
+
+Step 4: What do festivals do for a town? Collect answers: families meet, children learn songs and history, traders and dancers earn money, visitors come, quarrels are settled. There are hard sides as well: noise, rubbish, crowds. So we say: "Ẹ jẹ́ kí a ṣe ọdún ní àlàáfíà." (Let us celebrate in peace.)
+
+Step 5: Greetings. Practise:
+Ẹ kú ọdún! (Happy festival!)
+Ẹ kú ọdún, ẹ kú ìyèdún! (a fuller greeting: also for having lived to see it)
+Ọdún á yabo! (May the year bring good things!)
+Each pupil draws a small festival card and writes one of the greetings on it, for a neighbour of any faith. We greet, we do not have to take part, and we do not mock a feast that is not ours.
+
+Board summary:
+Ọdún: a year; a yearly festival
+Ọdún Ọ̀ṣun: Òṣogbo
+Ọdún Iṣu Tuntun: the new yam
+Ọdún Eégún: masks, the ancestors
+Ọdún Iléyá: Eid al-Adha
+Kérésìmesì: Christmas
+Ọjọ́ Òmìnira: Independence Day
+Ìdí (reasons): ìkórè (harvest), ẹ̀sìn (religion), ìrántí (remembrance), orílẹ̀-èdè (nation)
+Ẹ kú ọdún! Ẹ kú ìyèdún!
+Ẹ jẹ́ kí a ṣe ọdún ní àlàáfíà. (Let us celebrate in peace.)
+Níbo ni wọ́n ti ń ṣe é? (Where do they celebrate it?)
+%e 1. Name the two meanings of ọdún.
+2. Níbo ni wọ́n ti ń ṣe Ọdún Ọ̀ṣun?
+3. Kí ló dé tí wọ́n fi ń ṣe Ọdún Iṣu Tuntun?
+4. Which festival belongs to the whole nation?
+5. How do you greet people on a feast day?
+6. Name one good and one hard side of a festival.
+Answers:
+1. A year and a yearly festival
+2. Ní Òṣogbo
+3. To give thanks for the new yam
+4. Ọjọ́ Òmìnira (Independence Day)
+5. Ẹ kú ọdún! or Ẹ kú ọdún, ẹ kú ìyèdún!
+6. For example: families meet; there is much noise or rubbish.
+%c Turn the calendar once more. When you stop at a month, the class calls a festival of this month, if it knows one: October, December, August. For feasts of the moon you say, "This one wanders."
+%a 1. Ask an older person about a festival of his or her childhood town. When was it, and what did children do?
+2. Give your card to a neighbour or a friend and tell the class what the person said.
+3. Sort: Kérésìmesì, Ọdún Iṣu Tuntun, Ọjọ́ Òmìnira into ẹ̀sìn, ìkórè, orílẹ̀-èdè.
+Answers:
+3. ẹ̀sìn: Kérésìmesì; ìkórè: Ọdún Iṣu Tuntun; orílẹ̀-èdè: Ọjọ́ Òmìnira
+%care speak of every festival in the same friendly tone, also of traditional religion. Do not let pupils act masks or prayers. Nobody has to say which feasts the family keeps or cannot pay for.
+@@ 3-02 | 40 | Ayẹyẹ Ọdún: Ọdún Iṣu Tuntun ní Ìlú Wa | A festival day: the feast of the new yam
+%cov 2
+%o 1. follow a short report about a festival
+2. put the events of the day in the right order
+3. tell what people do, wear and eat at the feast
+4. write five sentences about a festival that they know
+%m A yam, a drum or a tin, Figure 1 on the board, five event strips.
+%k Pupils know that Ọdún Iṣu Tuntun gives thanks for the new yam and use ní àkọ́kọ́, lẹ́yìn náà, ní ìparí.
+%i Lay the yam on a clean cloth in the middle of the class as if it were a king. "For many months I lay in the dark, under a heap of earth. Rain fell on me, the farmer weeded round me. Today everybody dances because of me. Who am I?"
+%p Step 1: The farmer's year. The farmer plants yam at the beginning of the rains and harvests the first new yams about the middle of the year or in August. In many towns people do not eat them before the day of the feast. First they give thanks. Ask, "What do we feel when we have waited long for something?"
+
+Step 2: Listen to the report. The town and the persons are invented. Read it like a reporter:
+Òní ni Ọdún Iṣu Tuntun ní Ìlú Ayọ̀. Ní òwúrọ̀, àwọn ènìyàn gbá ojú ọ̀nà. Lẹ́yìn náà, àwọn àgbẹ̀ gbé iṣu tuntun wá sí ààfin. Ọba dúpẹ́, ó sì bù iṣu náà jẹ. Gbogbo ènìyàn pariwo pé, "Ẹ kú ọdún!"
+Ní ọ̀sán, àwọn obìnrin àti ọkùnrin gún iyán. Àwọn ọmọ jó pẹ̀lú ìlù. Àlejò jẹun pẹ̀lú wa. Ní ìrọ̀lẹ́, a kó pàǹtírí jọ, a sì lọ sí ilé pẹ̀lú ayọ̀.
+(Today is the feast of the new yam in the town of Ayọ̀. In the morning people swept the roads. After that the farmers brought new yams to the palace. The king gave thanks and ate a piece of the yam. Everybody shouted, "Happy festival!" At noon women and men pounded yam. The children danced to the drum. Visitors ate with us. In the evening we gathered the rubbish and went home with joy.)
+
+Step 3: Five pictures. Draw Figure 1 on the board. Pupils find the sentence for each picture: gbá ojú ọ̀nà, gbé iṣu wá, ọba jẹ iṣu, gún iyán àti jó, kó pàǹtírí jọ. Mix the five event strips; a group brings them into order and reads them.
+
+Step 4: Questions of a reporter. One pupil has a pencil as a microphone and asks people of the town:
+Kí ni ẹ ń ṣe? (What are you doing?) Mo ń gún iyán.
+Báwo ni inú yín ṣe rí? (How do you feel?) Inú mi dùn!
+Kí ló dé tí ẹ fi ń ṣe ọdún yìí? (Why do you celebrate this feast?) A ń dúpẹ́ fún iṣu tuntun.
+
+Step 5: Write. Pupils write five sentences about a festival that they know: name, time, clothes, food, what was best. Beginning: "Orúkọ ọdún náà ni ..." Help words: a wọ aṣọ tuntun, a jẹ ..., a jó, a kí àwọn ẹbí. Pupils whose family keeps no festivals write about a harvest, a visit or a school day.
+
+Board summary:
+Ọdún Iṣu Tuntun (the feast of the new yam)
+1. Ní òwúrọ̀, àwọn ènìyàn gbá ojú ọ̀nà. (swept the roads)
+2. Àwọn àgbẹ̀ gbé iṣu tuntun wá. (brought new yams)
+3. Ọba dúpẹ́, ó sì jẹ iṣu. (gave thanks and ate)
+4. Wọ́n gún iyán, wọ́n sì jó. (pounded yam and danced)
+5. Wọ́n kó pàǹtírí jọ. (gathered the rubbish)
+A ń dúpẹ́ fún iṣu tuntun. (We give thanks for the new yam.)
+ààfin: palace; àlejò: visitor
+%e 1. Ọdún wo ni wọ́n ń ṣe ní Ìlú Ayọ̀?
+2. Ta ni ó kọ́kọ́ jẹ iṣu tuntun náà? (Who ate the new yam first?)
+3. Kí ni wọ́n ṣe ní ìrọ̀lẹ́?
+4. Why do people wait before they eat the new yam?
+5. Kí ni ìtumọ̀ "ààfin"?
+6. Who pounded the yam in the report?
+Answers:
+1. Ọdún Iṣu Tuntun
+2. Ọba (the king)
+3. Wọ́n kó pàǹtírí jọ. (They gathered the rubbish and went home.)
+4. They want to give thanks first.
+5. palace
+6. Women and men, àwọn obìnrin àti ọkùnrin
+%c Let the drum call the strips once more: at each beat a pupil says one event. After the last one everybody calls, "Ẹ kú ọdún!", and the yam goes home with you to the kitchen.
+%a 1. Finish your five sentences and draw the best moment.
+2. Ask a farmer or an older person in which month new yams come to your market.
+3. Put in order: Ọba jẹ iṣu. / Wọ́n kó pàǹtírí jọ. / Àwọn àgbẹ̀ gbé iṣu wá. / Wọ́n gún iyán.
+Answers:
+3. Àwọn àgbẹ̀ gbé iṣu wá. Ọba jẹ iṣu. Wọ́n gún iyán. Wọ́n kó pàǹtírí jọ.
+@@ 3-04 | 40 | Orin Ìbílẹ̀ àti Orin Òde Òní | Traditional songs and modern songs
+%cov 0
+%o 1. name three differences between traditional and modern songs
+2. sort instruments into old and new ones
+3. tell what the words of a song say
+4. choose songs that are good for their age
+%m Things that make sounds (a tin, a bottle with sand, two sticks), Figure 1 on the board.
+%k Pupils know elérin and ègbè, the instruments gángan, ṣẹ̀kẹ̀rẹ̀ and agogo and a song for a feast.
+%i Speak one sentence twice, "Ẹ káàárọ̀, ẹ̀yin ọmọ mi": first slowly with a soft beat on the desk, then fast with a sharp beat and moving shoulders. "The words are the same. What has changed?" Pupils describe the beat, the speed and the feeling.
+%p Step 1: Two houses of music. Orin ìbílẹ̀ is the song of our elders. Often nobody knows who made it; people learnt it by ear at work, at feasts, at bedtime. Orin òde òní is the song of today. We know the singer, it is recorded, and people hear it on the radio, the telephone or at a party.
+
+Step 2: Compare. Draw Figure 1 on the board and read the table:
+Ta ni ó kọ ọ́? (Who made it?) often unknown, or: one singer or a band
+Báwo ni a ṣe ń gbọ́ ọ? (How do we hear it?) from people, or: from machines
+Ohun èlò (instruments): gángan, ṣẹ̀kẹ̀rẹ̀, agogo, or: gìtá, píánò, sound from a computer
+Kí ni ó ń sọ? (What does it tell?) both: joy, love, work, advice, praise, jokes
+The two are relatives and not enemies. Jùjú and fújì, two kinds of Yoruba music, took the talking drum and put it beside the microphone. Many young singers use old proverbs in new songs.
+
+Step 3: Work song and party song. A work song helps people to pull or to pound in the same moment. This one was made for the lesson; clap where it is marked with /:
+Elérin: Gún un o! / (Pound it!)
+Ègbè: Iyán wa dé! / (Our pounded yam has come!)
+Elérin: Ẹ jọ gún un! / (Pound it together!)
+Ègbè: Iyán wa dé! /
+Now groups turn it into a modern song: a quicker beat with tin, bottle and sticks, a new dance step, the same words. Which version is better for work? Which one for a party?
+
+Step 4: Listen to the words. A good beat can carry bad words. Ask three questions about any song:
+Kí ni orin yìí ń sọ? (What does this song say?)
+Ṣé ó ń bú ẹnikẹ́ni? (Does it insult anybody?)
+Ṣé mo lè kọ ọ́ níwájú ìyá àgbà mi? (Can I sing it before my grandmother?)
+If the third answer is no, it is probably not a song for us. Do not play or repeat unfit songs in class.
+
+Step 5: Keep the old ones. Old songs live only as long as somebody sings them. Pupils who know one from home sing two lines and tell for which occasion. Others tell which modern song they like and one good thing that it says. Everybody finishes the sentence: "Mo fẹ́ràn orin ... nítorí pé ..."
+
+Board summary:
+Orin ìbílẹ̀ (traditional song):
+a gbọ́ ọ lẹ́nu àwọn àgbà; gángan, ṣẹ̀kẹ̀rẹ̀, agogo
+Orin òde òní (modern song):
+a gbọ́ ọ lórí rédíò; gìtá, píánò, kọ̀ǹpútà
+jùjú àti fújì: old drums and new machines together
+Kí ni orin yìí ń sọ? (What does this song say?)
+Ṣé ó ń bú ẹnikẹ́ni? (Does it insult anybody?)
+Mo fẹ́ràn orin yìí nítorí pé ó dùn.
+(I like this song because it is sweet.)
+%e 1. Kí ni ìtumọ̀ "orin òde òní"?
+2. Name one difference between old and modern songs.
+3. Sort: gìtá, agogo, ṣẹ̀kẹ̀rẹ̀, píánò.
+4. What did work songs help people to do?
+5. Which question do we ask about the words of a song?
+6. Name something that both kinds of songs have in common.
+Answers:
+1. modern song, song of today
+2. For example: we often do not know who made the old song; we know the singer of the modern one.
+3. Old: agogo, ṣẹ̀kẹ̀rẹ̀. New: gìtá, píánò.
+4. To pull or pound at the same moment
+5. For example: Kí ni orin yìí ń sọ?
+6. For example: both tell of joy, love, work or advice.
+%c Sing the pounding song a last time: the first row in the old way, the second row in the new way, then both together. If it falls into two pieces, laugh and try again slowly.
+%a 1. Let an older person sing you a song of his or her youth. Ask what it was for.
+2. Write two lines for a song about our school, one for the elérin and one for the ègbè.
+3. Compare two songs that you know with one sentence in Yoruba.
+Answers:
+2. For example: Elérin: Ẹ wá sí ilé-ìwé! Ègbè: A ń bọ̀, a ń bọ̀!
+@@ 3-06 | 40 | Aṣọ fún Ìsọmọlórúkọ | Clothes for a naming day
+%cov 3
+%o 1. name the clothes that a family wears on a naming day
+2. use wọ, dé, wé and ró with the right piece of dress
+3. compare the clothes of a naming day and a wedding day
+4. design clothes for a family without buying new ones
+%m Figure 1 on the board, pieces of cloth, a doll or a rolled cloth, coloured pencils.
+%k Pupils know the clothes of the wedding day, aṣọ ẹbí and the word ìsọmọlórúkọ.
+%i Wrap the doll in a soft white cloth and carry it carefully past the pupils. "Ssh! Today this little person is the most important one of all. But look at what he or she wears: no gèlè, no agbádá, no beads. Why?" (It must be soft, light and safe.)
+%p Step 1: The verb belongs to the dress. Repeat with movements:
+wọ aṣọ, wọ bùbá (put on a dress, a blouse or shirt)
+ró ìró (tie the wrapper round the waist)
+wé gèlè (wind the head-tie)
+dé fìlà (put on the cap)
+In English one word, "wear", does it all. In Yoruba "wọ gèlè" sounds strange. Call a piece; pupils answer with the verb.
+
+Step 2: The family on the naming day. Draw Figure 1 on the board and read:
+Ìyá ọmọ wọ bùbá, ó ró ìró, ó sì wé gèlè. (The mother of the child puts on a blouse, ties a wrapper and a head-tie.)
+Bàbá ọmọ wọ bùbá àti ṣòkòtò, ó sì dé fìlà. (The father puts on a shirt and trousers and a cap.)
+Ọmọ náà wọ aṣọ funfun tí ó rọ̀. (The baby wears a soft white dress.)
+Many families like white or light colours on this day, because the feast is in the early morning and stands for a clean, happy beginning. It is a custom, not a law.
+
+Step 3: Naming day and wedding day. Compare in two columns. The wedding: often aṣọ òkè, heavy cloth, strong colours, beads, hundreds of guests. The naming day: lighter cloth such as àdìrẹ, àǹkárá or lace, a morning feast at home. On both days friends and relatives may wear aṣọ ẹbí. Ask, "Why is a light blouse practical for the mother?" (She carries and feeds the baby.)
+
+Step 4: The baby first. Read and let pupils give the reason:
+Aṣọ ọmọ gbọ́dọ̀ mọ́. (The clothes of the baby must be clean.)
+Aṣọ ọmọ gbọ́dọ̀ rọ̀. (They must be soft.)
+No chains, needles or loose threads near its neck and fingers. Visitors wash their hands before they carry the child, and they carry it only when the mother allows it.
+
+Step 5: Design. Each group draws a family of three or four and gives them clothes for the day. The task has a condition: nothing new may be bought. They use what is there: a clean school shirt, the wrapper of the aunt, a cap from last year, one common colour or a small ribbon for everybody. They write under each person one sentence with wọ, ró, wé or dé. Groups show their page, and the class says, "Aṣọ yín dára!" (Your clothes are beautiful!) Families of other peoples wear their own dress; draw these too.
+
+Board summary:
+Aṣọ fún ìsọmọlórúkọ (clothes for a naming day)
+wọ aṣọ, wọ bùbá; ró ìró; wé gèlè; dé fìlà
+Ìyá ọmọ ró ìró, ó sì wé gèlè.
+(The mother ties a wrapper and a head-tie.)
+Bàbá ọmọ wọ bùbá àti ṣòkòtò, ó sì dé fìlà.
+(The father wears shirt, trousers and cap.)
+Ọmọ náà wọ aṣọ funfun tí ó rọ̀.
+(The baby wears a soft white dress.)
+Aṣọ ọmọ gbọ́dọ̀ mọ́, ó sì gbọ́dọ̀ rọ̀.
+(The baby's clothes must be clean and soft.)
+%e 1. Fill in the verb: Bàbá ____ fìlà. Màmá ____ gèlè.
+2. Kí ni ọmọ náà wọ̀?
+3. Which verb goes with ìró?
+4. Name one difference between the clothes of a naming day and of a wedding.
+5. Why must a baby wear no chain?
+6. Must a family buy new clothes for the day?
+Answers:
+1. dé; wé
+2. Aṣọ funfun tí ó rọ̀ (a soft white dress)
+3. ró
+4. For example: lighter cloth on the naming day, heavy aṣọ òkè at the wedding
+5. It can hurt or choke the baby.
+6. No. Clean clothes that are there are enough.
+%c Dress an invisible person together: you say "fìlà", all put it on and call "dé!" With "ìró", "gèlè" and "bùbá" it goes faster and faster. The last one is the baby: everybody rocks it softly.
+%a 1. Ask at home which clothes people wore on your naming day or at another feast, if somebody remembers.
+2. Write three sentences with wọ, wé and dé about your family.
+3. Correct: Màmá wọ gèlè. Bàbá wé fìlà.
+Answers:
+2. For example: Mo wọ bùbá. Màmá wé gèlè. Bàbá dé fìlà.
+3. Màmá wé gèlè. Bàbá dé fìlà.
+@@ 3-07 | 40 | Ètò Kárà-kátà: Ìpolówó Ọjà àti Ìwọ̀n Òtítọ́ | Trade: calling out goods and honest measure
+%cov 5
+%o 1. ask for a price and bargain politely in Yoruba
+2. make a short true call for goods
+3. tell why honest measure matters to seller and buyer
+4. check change and price before leaving a stall
+%m Cups of two sizes, sand or beans, play money, price cards, Figure 1 on the board.
+%k Pupils know olùtajà, oníbàárà, èrè and àdánù and can calculate change.
+%i Hold a cloth over a full basket and call with a singing voice: "Ọsàn dídùn rèé o! Ẹ wá ra ọsàn dídùn!" (Here are sweet oranges! Come and buy sweet oranges!) Ask, "Whose mouth is watering? I showed you nothing. What did my voice do?"
+%p Step 1: The call. Ìpolówó ọjà is the way a seller makes goods known, by calling, singing, on a poster or on the radio. A good call has three things: the name of the goods, one good quality and an invitation:
+Ẹja tútù rèé! Ẹ wá rà á! (Here is fresh fish! Come and buy it!)
+Iṣu tuntun rèé! Ó dára fún iyán! (Here is new yam! It is good for pounded yam!)
+Groups make a call for an object in the room and sing it.
+
+Step 2: True or too much? Compare: "Ọṣẹ yìí ń fọ aṣọ mọ́" (This soap washes clothes clean) and "This soap makes you rich and clever in one day." The second one lies. An advertisement may be merry, but it must be true. Pupils invent an impossible call, laugh, and turn it into an honest one.
+
+Step 3: Bargain. In many markets the first price is not the last one. Draw Figure 1 on the board and read with two voices:
+Oníbàárà: Ẹ káàsán, mà. Èló ni tòmátò yìí? (Good afternoon, ma. How much are these tomatoes?)
+Olùtajà: Ẹgbẹ̀rún náírà ni. (One thousand naira.)
+Oníbàárà: Ó ti wọ́n jù, mà. Ẹ jọ̀ọ́, ẹ dín in kù. (That is too dear, ma. Please reduce it.)
+Olùtajà: Ó dára, ẹ mú ẹgbẹ̀rin náírà wá. (All right, bring eight hundred naira.)
+Oníbàárà: Ẹ ṣé, mà. Owó rèé. (Thank you, ma. Here is the money.)
+Pairs practise with other goods. Both stay friendly, also when no sale comes about. In shops with fixed prices we do not bargain.
+
+Step 4: Honest measure. Fill the big and the small cup with beans. "I sell both as one cup for the same price. Is that right?" Òṣùwọ̀n, the measure, must be the same for everybody. Tricks such as a cup with a thick bottom or stones in the rice are theft. Discuss the case: a trader sees that she has given a customer too little. What does she do? "Ó pè é padà, ó sì fi kún un." (She calls the person back and adds to it.) What does she win? People trust her and come again. Trust is also èrè.
+
+Step 5: Before you leave. The buyer has duties too: ask before touching the goods, pay the agreed price, count the change at the stall, ask for a receipt for dear things. The class plays market for eight minutes: four stalls, a call for each, a bargain, change. One pupil is the inspector of measures and looks into the cups.
+
+Board summary:
+Ìpolówó ọjà: making goods known
+Ẹja tútù rèé! Ẹ wá rà á! (Here is fresh fish! Come and buy it!)
+Èló ni? (How much is it?)
+Ó ti wọ́n jù. (It is too dear.)
+Ẹ jọ̀ọ́, ẹ dín in kù. (Please reduce it.)
+ẹgbẹ̀rún: 1000; ẹgbẹ̀rin: 800
+òṣùwọ̀n: measure
+Olùtajà rere máa ń sọ òtítọ́. (A good seller tells the truth.)
+Ka owó rẹ kí o tó lọ. (Count your money before you go.)
+%e 1. Kí ni ìpolówó ọjà?
+2. How do you ask for the price in Yoruba?
+3. Kí ni ìtumọ̀ "Ẹ dín in kù"?
+4. The price falls from ₦1000 to ₦800. How much does the customer save?
+5. Why does an honest measure also help the seller?
+6. Name one duty of the buyer.
+Answers:
+1. The way in which a seller makes goods known
+2. Èló ni?
+3. Please reduce it, make it cheaper.
+4. ₦200
+5. People trust the seller and come again.
+6. For example: pay the agreed price, count the change, ask before touching
+%c Every stall calls its goods for the last time, all at the same moment, until you raise your hand. In the sudden silence say softly, "Olùtajà rere máa ń sọ òtítọ́." The class repeats it just as softly.
+%a 1. Listen in a market or a street, with an adult, to one call for goods. Write it down. Was it true?
+2. Make a poster for an honest shop with a call in Yoruba.
+3. Write a bargain of four lines between a customer and a seller of caps.
+Answers:
+3. For example: A: Èló ni fìlà yìí? B: Ẹgbẹ̀rún náírà ni. A: Ó ti wọ́n jù. Ẹ dín in kù. B: Ó dára, mú ẹgbẹ̀rin náírà wá.
+@@ 3-08 | 40 | Àríyànjiyàn: Eré Ìta tàbí Eré orí Fóònù? | Debate: games outside or games on the telephone?
+%cov 8
+%o 1. collect reasons for both sides of a question in a table
+2. speak for a side that was given by lot
+3. answer a reason of the other side with an example
+4. write a fair conclusion in two or three sentences
+%m Two cards for drawing lots, Figure 1 as a table on the board, a watch.
+%k Pupils have held a debate about food with opinion, reason and example.
+%i Move your thumbs quickly over an invisible telephone, groan and jump up: "I have won!" Then throw an invisible ball to a pupil and jump up again: "Goal!" Ask, "Which of my two joys was greater? Who thinks so? Who does not?" Write the word eré (game) on the board.
+%p Step 1: The question. "Eré wo ni ó dára jù, eré ìta tàbí eré orí fóònù?" (Which games are better, games outside or games on the telephone?) Eré ìta are, for example, bọ́ọ̀lù, eré sísá and okùn fífò (skipping). Eré orí fóònù are the games on a screen. Pupils who have no telephone can speak about what they have seen.
+
+Step 2: A table for both. Draw Figure 1 on the board. Good debaters first collect for both sides, without taking part for one:
+Eré ìta: Ó ń fún ara ní agbára. (It gives the body strength.) A máa ń rí ọ̀rẹ́. (We meet friends.) But: rain, no space, one can fall.
+Eré orí fóònù: A lè ṣe é nínú ilé. (We can do it in the house.) Àwọn kan ń kọ́ wa ní ìṣirò. (Some teach us sums.) But: the eyes get tired, it costs data, one forgets the time.
+Every group adds one point to each column.
+
+Step 3: The lot decides. Two groups draw a card: ÌTA or FÓÒNÙ. They speak for that side, even if they privately think otherwise. Ask why this is a good exercise. (We learn to understand others.) The groups choose their two best reasons and find an example for each. They have six minutes.
+
+Step 4: The debate. Take turns: speech, speech, answer, answer. For the answer use the bridge:
+O sọ pé ... (You said that ...)
+Ó dára, ṣùgbọ́n ... (Good, but ...)
+Fún àpẹẹrẹ, ... (For example, ...)
+A model: "O sọ pé eré orí fóònù ń kọ́ wa ní ìṣirò. Ó dára, ṣùgbọ́n ojú máa ń rẹ̀ wá. Fún àpẹẹrẹ, àbúrò mi kì í sùn dáadáa lẹ́yìn eré náà." (You said that games on the telephone teach us sums. Good, but our eyes get tired. For example, my younger brother does not sleep well after the game.)
+
+Step 5: A fair end. A conclusion does not have to say that one side is all right and the other all wrong. Write together: "Eré ìta dára fún ara. Eré orí fóònù lè kọ́ wa ní nǹkan. Ṣùgbọ́n kò yẹ kí a ṣe é pẹ́ jù." (Games outside are good for the body. Games on the telephone can teach us something. But we should not play them too long.) Each pupil writes his or her own conclusion in two or three sentences, now with the true opinion.
+
+Board summary:
+Ìbéèrè: Eré wo ni ó dára jù, eré ìta tàbí eré orí fóònù?
+Eré ìta: Ó ń fún ara ní agbára. A máa ń rí ọ̀rẹ́.
+(gives strength; we meet friends)
+Eré orí fóònù: A lè ṣe é nínú ilé. Àwọn kan ń kọ́ wa ní ìṣirò.
+(in the house; some teach us sums)
+O sọ pé ... (You said that ...)
+Ó dára, ṣùgbọ́n ... (Good, but ...)
+Fún àpẹẹrẹ, ... (For example, ...)
+Kò yẹ kí a ṣe é pẹ́ jù. (We should not do it too long.)
+%e 1. Kí ni ìbéèrè àríyànjiyàn wa?
+2. Give one reason for eré ìta in Yoruba.
+3. Give one reason for games on the telephone.
+4. Why do we sometimes speak for a side that is not our own?
+5. Which words introduce an example?
+6. Finish: O sọ pé eré ìta dára. Ó dára, ṣùgbọ́n ...
+Answers:
+1. Eré wo ni ó dára jù, eré ìta tàbí eré orí fóònù?
+2. For example: Ó ń fún ara ní agbára.
+3. For example: A lè ṣe é nínú ilé.
+4. We learn to understand others.
+5. Fún àpẹẹrẹ
+6. For example: a kò lè ṣe é nígbà òjò. (we cannot do it in the rain.)
+%c Collect the hands: who has changed a little? Then go outside or stand up for one minute of a real game without a machine: hop on one leg and count in Yoruba. Ask afterwards how the body feels.
+%a 1. Write down for one day how long you played outside and how long before a screen. No one judges it.
+2. Teach a friend a game of your grandparents. Write its name.
+3. Write two reasons for and one against: school in the afternoon.
+@@ 3-09 | 40 | Ọ̀rọ̀-gbèsì: A Kọ Tiwa | We write a dialogue of our own
+%cov 10
+%o 1. write a dialogue of eight to ten lines from an outline
+2. use question, answer, thanks and surprise in the talk
+3. improve the text with a check list
+4. perform the dialogue with a partner
+%m The outlines from last term or new ones, Figure 1 on the board, paper, two chairs.
+%k Pupils can plan a dialogue with five questions and know name, colon, new line and brackets.
+%i Two pupils read this "dialogue" from the board: A: Ẹ káàárọ̀. B: Ẹ káàárọ̀. A: Ẹ káàárọ̀. B: Ẹ káàárọ̀. Ask, "Would you pay to hear this?" The class says what is missing: a problem, a question, a surprise. "Then let us give the two something to talk about."
+%p Step 1: The skeleton. Look at the outline of Túndé and Àìná at the bus stop once more. Draw Figure 1 on the board: a talk goes up like a hill and comes down again:
+ìkíni (greeting)
+ìṣòro (problem)
+ìbéèrè àti ìdáhùn (question and answer)
+ojútùú (solution)
+ìdágbére (goodbye)
+
+Step 2: The flesh. Write the talk together. Pupils offer lines; one possible result:
+Àìná: Túndé, kí ló ṣẹlẹ̀? Kí ló dé tí o fi ń sunkún? (Túndé, what happened? Why are you crying?)
+Túndé: Mo ti sọ owó ọkọ̀ mi nù. (I have lost my bus money.)
+Àìná: Pẹ̀lẹ́. Ṣé o ti wá a nínú àpò rẹ? (Sorry. Have you looked for it in your bag?)
+Túndé: Bẹ́ẹ̀ ni. Kò sí níbẹ̀. (Yes. It is not there.)
+Àìná: Má ṣe àníyàn. Mo ní owó díẹ̀. A ó jọ lọ. (Do not worry. I have a little money. We shall go together.)
+Túndé: O ṣé gan-an! Mo máa dá a padà ní ọ̀la. (Thank you very much! I shall give it back tomorrow.)
+Àìná: (ó rẹ́rìn-ín) Háà! Kí nìyí nínú bàtà rẹ? (She laughs. Oh! What is this in your shoe?)
+Túndé: Owó mi ni! (It is my money!)
+What is the surprise? Which line shows that Àìná is a good friend?
+
+Step 3: Write in pairs. Each pair takes its outline and writes eight to ten lines. One writes, the other speaks every line aloud: "Would a real person say it like this?" After five lines they change. The talk needs at least one question, one thank you or sorry and one thing in brackets.
+
+Step 4: Check list. Another pair reads the text and ticks:
+Ṣé orúkọ àti kólọ́ọ̀nù wà? (Are name and colon there?)
+Ṣé ẹni tuntun wà lórí ìlà tuntun? (Is a new speaker on a new line?)
+Ṣé àmì ohùn àti àmì ìsàlẹ̀ wà? (Are tone marks and dots there?)
+Ṣé ó parí dáadáa? (Does it end well?)
+Then the authors repair their text.
+
+Step 5: On two chairs. Three or four pairs perform. The listeners say one thing that they liked and one question that is still open. The clean copies are bound into a small class book: "Ìwé Ọ̀rọ̀-gbèsì Kíláàsì Karùn-ún".
+
+Board summary:
+Ọ̀rọ̀-gbèsì: ìkíni, ìṣòro, ìbéèrè àti ìdáhùn, ojútùú, ìdágbére
+(greeting, problem, question and answer, solution, goodbye)
+Àìná: Kí ló ṣẹlẹ̀?
+Túndé: Mo ti sọ owó ọkọ̀ mi nù.
+Àìná: Má ṣe àníyàn. A ó jọ lọ.
+Túndé: O ṣé gan-an!
+Yẹ̀ ẹ́ wò (check):
+1. Orúkọ àti kólọ́ọ̀nù
+2. Ẹni tuntun, ìlà tuntun
+3. Àmì ohùn àti àmì ìsàlẹ̀
+4. Ìparí
+%e 1. Name the five parts of a good dialogue in English.
+2. Kí ni ìṣòro Túndé?
+3. Níbo ni owó náà wà? (Where was the money?)
+4. Kí ni ìtumọ̀ "Má ṣe àníyàn"?
+5. Write an answer for Túndé: "Ṣé o fẹ́ omi?"
+6. What do we check at the end? Name two things.
+Answers:
+1. Greeting, problem, question and answer, solution, goodbye
+2. Ó ti sọ owó ọkọ̀ rẹ̀ nù. (He has lost his bus money.)
+3. Nínú bàtà rẹ̀ (in his shoe)
+4. Do not worry.
+5. For example: Túndé: Bẹ́ẹ̀ ni, jọ̀ọ́. O ṣé.
+6. Any two of: name and colon, new line, marks and dots, a good end
+%c Go back to the first "dialogue" on the board. The class changes just one line so that it becomes interesting, for example: B: Ẹ káàárọ̀. Ajá yín wà lórí tábìlì! (Your dog is on the table!)
+%a 1. Write the clean copy of your dialogue.
+2. Read it at home with somebody who takes the second part.
+3. Continue with three lines: Kẹ́mi: Ta ni ó wà ní ẹnu ọ̀nà?
+Answers:
+3. For example: Ìbùkún: Èmi ni. / Kẹ́mi: Háà! Káàbọ̀! / Ìbùkún: O ṣé. Mo mú ìwé rẹ wá.
+@@ 3-10 | 40 | Àyẹ̀wò Ọdún: Ìdíje Ọ̀rọ̀ | Looking back on the year: a quiz and a letter to ourselves
+%cov 4 5 6
+%o 1. answer questions from the main topics of the year
+2. explain an answer to a partner who was not sure
+3. name one strong point and one aim in Yoruba
+4. write two sentences for the next year
+%m Question cards in five envelopes, Figure 1 on the board, half a sheet of paper for each pupil.
+%k Pupils have worked this year on food, debates, health, character, trade, technology, festivals and dialogues.
+%i Lay five closed envelopes on the table and shake one of them near your ear. "In here live words that you once met. Some wave at you, some hide behind others. We shall find out which are still your friends." Nobody gets a mark today; the point is to discover what we still have to repeat.
+%p Step 1: The board of five. Draw Figure 1 on the board. Four teams choose in turn a field and a value of 1, 2 or 3 points. The team talks for half a minute, then one member answers. If the answer is not complete, the next team may add to it and wins one point. Each member answers once before anybody answers twice.
+
+Step 2: Oúnjẹ àti Ìlera (food and health).
+1: Iyán pẹ̀lú ọbẹ̀ wo? (for example ẹ̀gúsí)
+2: Name three steps of making àkàrà. (soak, peel, grind, mix, fry)
+3: Kí ló dé tí a fi ń se omi? (Germs die in boiling water.)
+Then Ìwà (character).
+1: Kí ni òtítọ́ ní Gẹ̀ẹ́sì? (truth)
+2: Ta ni ọmọlúwàbí? (a person of good character)
+3: Complete and explain: Bí ewé bá pẹ́ lára ọṣẹ, ... (yóò di ọṣẹ; we become like our friends.)
+
+Step 3: Kárà-kátà (trade).
+1: How do you ask for the price? (Èló ni?)
+2: Bought for ₦300, sold for ₦380: èrè tàbí àdánù? (èrè, ₦80)
+3: Why does honest measure bring profit? (People trust and come again.)
+Then Ìmọ̀-ẹ̀rọ (technology).
+1: What is kọ̀ǹpútà? (computer)
+2: Ní àtijọ́ ọkọ́, lónìí ... ? (tírákítọ̀)
+3: Say one rule for safe use of the telephone.
+
+Step 4: Àṣà àti Ọ̀rọ̀ (culture and words).
+1: How do you greet on a feast day? (Ẹ kú ọdún!)
+2: Which verb goes with gèlè, and which with fìlà? (wé, dé)
+3: Speak a dialogue of three lines about a lost book.
+Add up the points. The teams that have finished help the others to find the answers in their notebooks. Mark on the board which field had the fewest right answers; this field gets five more minutes now.
+
+Step 5: A letter to myself. Pupils write on half a sheet:
+Mo mọ ... dáadáa. (I know ... well.)
+Mo fẹ́ kọ́ ... sí i ní kíláàsì kẹfà. (I want to learn more ... in Primary 6.)
+They fold the paper, write their name on it and keep it in their Yoruba book until next year. Whoever wishes reads one sentence aloud. Praise effort, not only points: the pupil who dares to speak more than last year has also won.
+
+Board summary:
+Ìdíje ọ̀rọ̀: oúnjẹ àti ìlera, ìwà, kárà-kátà, ìmọ̀-ẹ̀rọ, àṣà àti ọ̀rọ̀
+ọmọlúwàbí: a person of good character
+èrè: profit; àdánù: loss
+ìmọ̀-ẹ̀rọ: technology
+Ẹ kú ọdún! (Happy festival!)
+wé gèlè, dé fìlà, ró ìró, wọ bùbá
+Mo mọ ... dáadáa. (I know ... well.)
+Mo fẹ́ kọ́ ... sí i ní kíláàsì kẹfà. (I want to learn more ... in Primary 6.)
+Ẹ kú iṣẹ́ ọdún yìí! (Well done for the work of this year!)
+%e 1. Kí ni ìtumọ̀ "ìlera"?
+2. Name two qualities of an ọmọlúwàbí in Yoruba.
+3. Bought for ₦450, sold for ₦400. Èrè tàbí àdánù?
+4. Which machine does the work of the hoe today?
+5. Give an opinion with a reason about your favourite game.
+6. What do we write into brackets in a dialogue?
+Answers:
+1. health
+2. For example: òtítọ́, ọ̀wọ̀
+3. Àdánù, ₦50
+4. Tírákítọ̀ (the tractor)
+5. For example: Bọ́ọ̀lù dára jù nítorí pé ó ń fún ara ní agbára.
+6. What a person does
+%c All stand up. You say the first half of the farewell, "Ẹ kú iṣẹ́ ọdún yìí!", and the class answers, "Ẹ ṣé, olùkọ́ wa! Ẹ kú ìsinmi!" The envelopes are given to the next Primary 5.
+%a 1. Show your notebook at home and explain one topic.
+2. In the holidays, read or tell one Yoruba story every week.
+3. Write down ten words of this year that you do not want to forget.

@@ -1,0 +1,128 @@
+=== K p1-hausa-2-05 2 1 | 12
+=== K p1-hausa-2-06 2 2 | 5,6
+=== A p1-hausa-2-04 2 3 | 20
+W previous_knowledge
+Pupils know animals of their village or town. They met kaza and akuya in the tale of Zomo.
+=== K p1-hausa-3-01 2 4 | 5,6
+=== K p1-hausa-3-02 2 5 | 17
+=== K p1-hausa-3-03 2 6 | 5,6
+=== N 2 7 | 20 | Sunaye: Dabbobin Daji | Names of animals of the bush | 30
+O: name six wild animals in Hausa
+say which animals live at home and which live in the bush
+move or sound like an animal so that others can guess it
+say why we keep away from wild animals
+M: Figure 1 on the board, twelve small papers with an animal drawn or written on each, a long string or a line on the ground.
+P: Pupils know the animals of the home: akuya, tunkiya, saniya, kaza, kare and kyanwa.
+I: Put your arm before your face and swing it slowly like a trunk. Take big, heavy steps through the class. "Who am I? I am bigger than a cow. I do not live in your yard. I drink with my nose!" Let pupils guess in any language. "In Hausa my name is giwa."
+S: Six animals. Draw Figure 1 on the board. Say each name three times. Pupils say it and make a movement.
+zaki (lion): show claws
+giwa (elephant): swing a trunk
+biri (monkey): scratch your side
+kura (hyena): walk with the back low
+zomo (hare): show long ears
+barewa (gazelle): run with light feet
+These are dabbobin daji. Daji means the bush, the wild land far from houses.
+S: Big and small steps. Say a short sentence. Pupils answer "Eh!" (yes) or "A'a!" (no).
+Giwa tana da girma. (The elephant is big.) Eh!
+Zaki yana cin ciyawa. (The lion eats grass.) A'a!
+Zaki yana cin nama. (The lion eats meat.) Eh!
+Biri yana son ayaba. (The monkey likes bananas.) Eh!
+S: Home or bush? Lay the string on the floor. One side is gida (home), the other side is daji (bush). A pupil draws a paper, calls the name of the animal and jumps to the right side: akuya, gida! kura, daji! The class checks. Two pupils may put the same animal on different sides, for example a monkey or a hare. Let them say why.
+S: Who am I? One pupil acts an animal without a word. The class asks, "Kai zaki ne?" (to a boy) or "Ke giwa ce?" (to a girl). The pupil answers "Eh" or "A'a". Copy the teacher's voice for ne and ce. Whoever guesses goes next.
+S: Let them live. Ask, "What do you do when you see a wild animal, even a small monkey?" We do not run to it, feed it or throw stones. We go back quietly and call a grown-up. A snake we never touch. Tell pupils that many wild animals of Nigeria have become few. People keep them safe in parks such as Yankari in Bauchi State.
+B: Dabbobin daji:
+zaki, giwa
+biri, kura
+zomo, barewa
+Giwa tana da girma.
+Zaki yana cin nama.
+(Pupils do not copy the sentences. They draw one animal and may write zomo.)
+E: Point to the picture. What is this? (zaki)|Zaki
+Which animal is very big and has a trunk?|Giwa
+Where does kura live, gida or daji?|Daji
+Say two animals that live at home.|For example akuya and kaza
+You see a monkey near the school. What do you do?|I do not touch or feed it. I go back and tell a grown-up.
+C: The class goes home like animals: first the giwa walk to the door, then the zomo hop, then the barewa run on light feet without a sound. Zaki closes the door.
+T: Act an animal at home. Let your family guess and tell them the Hausa name.
+Draw one animal of the home and one animal of the bush.
+Ask a grown-up which wild animals he or she has seen.
+=== A p2-hausa-1-04 2 8 | 5,6
+R materials
+Letter cards from Primary 1 and new cards g, h, l, y
+=>
+The letter cards that we know and new cards g, h, l, y
+R presentation
+(Pupils copy the four words.)
+=>
+(Pupils copy g, h, l, y and the two words gado and hula.)
+R presentation
+Then point here and there, and one row reads.
+=>
+Do not hurry: ga and ha today with all pupils, la and ya with help.
+W assignment
+1. Read gado, hula, lemo and yaro to somebody at home.
+2. Draw a bed and write ga under it.
+3. Say one word that begins with h.
+Answers:
+3. For example hula, hannu, hoto
+=== A p2-hausa-2-06 2 9 | 22
+W topic
+Wasan Yara
+W subtopic
+Games that children play together
+W objectives
+By the end of the lesson, pupils should be able to:
+1. name two games that children play
+2. play one game with its rules
+3. count the hops in Hausa up to takwas
+4. say "Lokacina ne" and wait for their turn
+W previous_knowledge
+Pupils count to goma in Hausa and play many games after school.
+R presentation
+Wasa means play, and gargajiya means from the time of our grandparents.
+=>
+Wasa means play. Grandparents have played these games, too.
+R presentation
+Next time the stone goes into box 2, and so on.
+=>
+Small children may leave out the stone at first and only hop.
+R presentation
+Wasannin gargajiya:
+=>
+Wasan yara:
+R presentation
+(Pupils copy "Lokacina ne!" and draw the boxes of the game with the numbers.)
+=>
+(Pupils do not copy the words. They draw the boxes of the game with the numbers 1 to 8.)
+R conclusion
+Hop back to the classroom in a line and count each hop up to ashirin.
+=>
+Hop back to the classroom in a line and count the hops up to goma, then begin again.
+=== A p2-hausa-1-07 2 10 | 12
+R presentation
+(Pupils copy the numbers and words for 11, 12 and 20.)
+=>
+(Pupils copy the numbers from 11 to 20. They do not copy the words.)
+R presentation
+Do it with 12, 18, 14 and 20. In quick talk people often say only "sha biyu" for twelve. Pupils may hear this on the market.
+=>
+Do it with 11, 13, 16 and 20.
+W evaluation
+1. Count from eleven to twenty in Hausa.
+2. Which number is "goma sha biyu"?
+3. Say 15 in Hausa.
+4. What comes after "goma sha tara"?
+5. (Lay out 13 stones.) Nawa ne?
+Answers:
+1. goma sha ɗaya, goma sha biyu, goma sha uku, goma sha huɗu, goma sha biyar, goma sha shida, goma sha bakwai, goma sha takwas, goma sha tara, ashirin
+2. 12
+3. Goma sha biyar
+4. Ashirin
+5. Goma sha uku
+W assignment
+1. Count twenty steps in Hausa.
+2. Put twelve seeds or stones in a row and count them for somebody at home.
+3. Write the numbers from 11 to 20.
+Answers:
+3. 11, 12, 13, 14, 15, 16, 17, 18, 19, 20
+=== K p1-hausa-3-06 2 11 | 13,14

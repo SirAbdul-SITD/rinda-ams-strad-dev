@@ -1,0 +1,415 @@
+@@ 1 1 | new | Orthographic Projection
+topic: Orthographic Projection
+subtopic: First angle: a stepped block with a blind hole; the rules of hidden lines
+[objectives]
+1. explain when an edge is drawn as a broken line.
+2. draw front view, plan and view from the left in first angle projection.
+3. draw a blind hole and a through hole with hidden and centre lines.
+4. say which line wins when two lines fall on each other.
+[materials] Drawing instruments, A4 paper, a block of wood or a carton with a second, smaller carton on it, a pen cap.
+[previous_knowledge] In SS 1 students drew a bracket and a wedge block in first and third angle projection.
+[introduction] Hold up a pen cap and a short piece of tube, both with the open end upwards. "From above you see two circles in both. From the front you see the same rectangle. Which one lets water through?" Nobody can tell from outside. "Good drawings answer this question too. They do it with broken lines, and these lines have strict rules."
+[presentation]
+Step 1: The block. Draw Figure 1. Base 90 × 50 × 20 mm. On the left a raised part, 40 mm long, total height 50 mm. Two holes:
+- Ø20 from the top into the raised part, 25 mm deep: a blind hole. The drill leaves a cone of 120° at the bottom. Centre 20 mm from the left end, in the middle of the depth.
+- Ø12 through the base: a through hole, 22 mm from the right end.
+Ask: "Which hole can you see from the front? Which from above?"
+
+Step 2: Plan the sheet. First angle: the object stands between the eye and the plane. Plan BELOW the front view, view from the left on the RIGHT.
+Width 90 + 20 + 50 = 160 mm, height 50 + 20 + 50 = 120 mm. This fits on A4 lying.
+Say aloud together: "What I see from the left, I draw on the right."
+
+Step 3: The views grow together. Draw Figure 2.
+1. Light boxes: 90 × 50, below it 90 × 50, on the right 50 × 50.
+2. Centre lines of both holes in all views.
+3. Plan first, because the holes are circles there: Ø20 and Ø12. The step is a full line 40 mm from the left.
+4. Front view: outline with the step. From the circles go up: two broken lines 20 mm apart down to 25 mm below the top, then the cone; two broken lines 12 mm apart through the base.
+5. View from the left: we look at the tall part. Behind it lies the top of the base, 20 mm high: hidden, so broken. The holes are broken too.
+End of the first period.
+
+Step 4: Rules of hidden lines. Write them as sentences and let students find each one in Figure 2.
+1. An edge that the eye cannot see from this side is broken: short, even dashes.
+2. The dashes touch the outline and touch each other at corners.
+3. If two lines fall on each other, the full line wins over the broken line, and the broken line wins over the centre line.
+4. Do not dimension to a hidden line if another view shows the edge as a full line.
+Common mistake: broken lines for something that is visible from this side, only because it is far away.
+
+Step 5: How deep is the cone? The cone has 120°, so each side leans 30° to the level line. Depth = 10 × tan 30° = 5.8 mm. The hole is called 25 mm deep; the cone comes in addition. Material left below it: 50 - 25 - 5.8 = 19.2 mm.
+Then all line in: circles, level lines, uprights. Dimensions: 90, 50, 50, 40, 20, Ø20 × 25 deep, Ø12.
+
+Board summary:
+First angle: plan below, view from the left on the right (Figure 2)
+Block: base 90 × 50 × 20, raised part 40 long and 50 high (Figure 1)
+Blind hole Ø20 × 25 deep: ends in the part, cone of 120°
+Through hole Ø12: goes right through
+Hidden edge: broken line, dashes touch at the ends and at corners
+Order when lines meet: full, broken, centre line
+Start with the view in which the holes are circles
+Cone below the hole: 10 × tan 30° = 5.8 mm
+[evaluation]
+1. What is the difference between a blind hole and a through hole?
+2. In first angle projection, on which side do you draw the view from the left?
+3. Why is the top of the base a broken line in the view from the left?
+4. A centre line and a hidden line fall on each other. Which one do you draw?
+5. In which view of the block do you begin to draw the holes, and why?
+6. The blind hole is made 30 mm deep, with the same drill. How much material stays below the tip of the cone?
+Answers:
+1. A blind hole ends inside the part; a through hole comes out on the other side.
+2. On the right.
+3. The raised part stands in front of it.
+4. The hidden line.
+5. In the plan, because they are circles there.
+6. 50 - 30 - 5.8 = 14.2 mm.
+[conclusion] Take the pen cap and the tube again. Two students sketch the front view of both on the board, now with broken lines. The class says which one holds water, only from the sketches.
+[assignment]
+1. Finish the sheet with dimensions and the sign of first angle projection.
+2. Draw the three views again with the Ø20 hole going right through the raised part and the base. Which lines change?
+3. Sketch the view from the right. Which edge that was broken is now a full line?
+Answers:
+2. In the front view and in the view from the left the broken lines run down to the ground and the cone disappears; the plan stays the same.
+3. The top of the base, 20 mm high, is now a full line.
+
+@@ 1 2 | new | Orthographic Projection
+topic: Orthographic Projection
+subtopic: Third angle: finding a missing view of a block with a sloping face
+[objectives]
+1. read what a line in a view can mean.
+2. number the corners of a face in two given views.
+3. construct the missing third view in third angle projection.
+4. check the result with a small isometric sketch.
+[materials] Drawing instruments, A4 paper, a piece of soap, yam or clay and a knife for the teacher.
+[previous_knowledge] Students can draw three views in first angle with hidden lines and know the places of the views in third angle.
+[introduction] Draw a square with one level line across it. "This is the front view of a solid. What does it look like?" Collect ideas: a step, a slope that begins at the line, two blocks, a groove. All can be right. "One view is not enough. Two views tell more. Today you get two views and must find the third, like a detective with two witnesses."
+[presentation]
+Step 1: What a line can mean. A line in a view is one of three things:
+1. the edge where two faces meet,
+2. a face seen exactly from its end,
+3. the outline of a round surface.
+Cut a piece of soap with a slope and turn it slowly in front of the class. "Now the slope is an area, now it is a line."
+
+Step 2: The two witnesses. Draw Figure 1: plan above, front view below, third angle.
+Front view: 80 mm long, 45 mm high. The top is level for 50 mm, then a sloping line falls to a height of 20 mm at the right end. A broken level line lies 12 mm above the ground.
+Plan: 80 × 50 mm, a full line across, 50 mm from the left. Two broken lines along the whole length, 15 mm and 35 mm from the front.
+Questions: "Which face is the sloping line?" (The slope, seen from its end.) "Broken lines in both views: what is it?" (A channel in the bottom, 35 - 15 = 20 mm wide and 12 mm deep.)
+
+Step 3: Number the corners. The sloping face has four corners: 1 and 2 on the upper edge, 3 and 4 on the lower edge. Write them into both views. In the front view 1 and 2 lie behind each other, so write 1(2) and 4(3).
+Rule: what stands under each other in plan and front view is the same point.
+End of the first period.
+
+Step 4: The missing view from the right. Third angle: it stands on the RIGHT of the front view. Draw Figure 2.
+1. Heights come level from the front view: 0, 12, 20 and 45 mm.
+2. Depths come from the plan. Front is on the left in this view, back on the right. Take them with the 45° line or with dividers: 0, 15, 35 and 50 mm.
+3. Outline 50 × 45 mm.
+4. The lower edge of the slope: a full level line at 20 mm.
+5. The channel: open at the bottom, 20 wide and 12 deep, full lines, because we look into it.
+Now find corners 1 to 4: they are the rectangle between 20 and 45 mm. It is the slope, but not in its true shape: it looks 25 mm high.
+True length of the slope: √(30² + 25²) = √1525 = 39.1 mm. Only the front view shows it.
+
+Step 5: Prove it. Make a quick isometric sketch from the three views, or cut the soap. Then compare: does every line of the views belong to an edge of the solid? Pairs give each other a new puzzle: a front view and a plan of a block with one step or one slope.
+Common mistake: placing the view on the wrong side, or changing front and back in it.
+
+Board summary:
+A line in a view: an edge, a face seen from its end, or the outline of a round surface
+Finding a view: read both views, look for each face, number its corners, carry heights and depths over
+Heights come from the front view, depths from the plan
+Third angle: plan above, view from the right on the right (Figures 1 and 2)
+Block 80 × 50 × 45: slope from 45 down to 20 mm over 30 mm; channel 20 × 12 in the bottom
+A slope looks shortened in the view from the side: 25 mm; true length √(30² + 25²) = 39.1 mm
+Test: isometric sketch or a model of soap or clay
+[evaluation]
+1. Name the three things that a line in a view can mean.
+2. From which view do you take the heights for the view from the right?
+3. In third angle projection, where does the view from the right stand?
+4. Why is the channel drawn with full lines in the view from the right but with broken lines in the front view?
+5. On another block a slope falls from 45 mm to 5 mm over 30 mm. How long is it in truth?
+6. What does "1(2)" beside a corner mean?
+Answers:
+1. An edge, a face seen from its end, the outline of a round surface.
+2. From the front view.
+3. On the right of the front view.
+4. From the right we look into its open end; from the front it lies behind the front face.
+5. √(30² + 40²) = 50 mm.
+6. Corner 1 is seen, corner 2 lies exactly behind it.
+[conclusion] Return to the square with one line. Let three students draw three different plans that fit it, and the class names the solid each time.
+[assignment]
+1. Finish the three views with dimensions and the sign of third angle projection.
+2. Draw the view from the left of the same block. What is different from the view from the right?
+3. A front view is an L, 60 mm wide and 40 mm high, both arms 15 mm thick. The plan is a rectangle 60 × 30 mm with a line 15 mm from the left. Draw the view from the right and an isometric sketch.
+Answers:
+2. The outline and the channel are the same, but the edge at 20 mm is hidden: the high part stands in front of it.
+3. View from the right: 30 mm wide, 40 mm high, with a full line 15 mm above the ground.
+
+@@ 1 6 | new | Pictorial Drawing
+topic: Perspective Drawing
+subtopic: One-point perspective with measured depth: a market kiosk
+[objectives]
+1. explain with a side view why far things look smaller.
+2. use the words picture plane, station point, eye level and vanishing point.
+3. draw a box in one-point perspective and find its depth with the distance point.
+4. calculate how large a far edge is drawn.
+[materials] Drawing instruments, long ruler, A4 paper, a window pane or a clear plastic folder, a felt pen that can be wiped off, string.
+[previous_knowledge] In JSS 3 students drew boxes and a room in one-point perspective and guessed the depth. They know isometric and oblique drawing.
+[introduction] Hold a clear folder upright in front of one student. She closes one eye and traces the door on it with the pen. "The door is two metres high, your picture is as high as my hand. Who has made it small?" (The distance.) "And if she steps back?" Try it. "Today we do not guess any more how small a thing becomes. We construct it."
+[presentation]
+Step 1: The four words. Draw Figure 1, a view from the side.
+Station point (SP): the place of the eye.
+Picture plane (PP): the clear folder on which the picture appears.
+Eye level: the level line at the height of the eye.
+Vanishing point (VP): the point on the eye level where lines that go straight away meet.
+Lines run from the eye to the top and the foot of each post. The two posts are equally high. The far one takes a smaller piece of the picture plane.
+By similar triangles: picture size = true size × d ÷ (d + t), d = distance from eye to picture, t = distance of the thing behind the picture.
+
+Step 2: The kiosk. Front 60 mm wide and 40 mm high (at scale), 50 mm deep. The front stands in the picture plane, so it is drawn true. Eye level 70 mm above the ground, d = 100 mm.
+Draw Figure 2.
+1. Ground line and front face, 60 × 40 mm.
+2. Eye level 70 mm above the ground line. VP on it, 50 mm to the right of the right side of the front.
+3. Guide lines from the upper corners and from the lower right corner to VP.
+
+Step 3: Measure the depth. The distance point DP lies on the eye level, as far from VP as the eye is from the picture: 100 mm to the left of VP.
+4. From the lower right corner set off the depth, 50 mm, to the RIGHT on the ground line: point M.
+5. Join M to DP. Where this line cuts the guide line from the lower right corner to VP, the box ends.
+6. From there the back edges: upright, then level.
+Why does it work? The line from M to DP is the picture of a line that runs at 45° over the ground. At 45° we go as far back as we go to the side.
+End of the first period.
+
+Step 4: Check by sum. The back edge is drawn 40 × 100 ÷ (100 + 50) = 26.7 mm high and 60 × 100 ÷ 150 = 40 mm wide. Students measure their own drawing: 26 to 27 mm is good.
+With t = 100 mm the size would be half, with t = 300 mm a quarter.
+Common mistake: a kiosk that is too deep, because the depth was measured along the guide line in true length.
+
+Step 5: Finish it. The opening for selling: a rectangle in the front, true shape. A window in the side wall: its upright edges stay upright, upper and lower edge go to VP. The roof stands out: draw a larger, thin box on top. A person beside the kiosk: the eyes of a standing adult lie on the eye level wherever he stands on level ground, only the feet move up or down.
+
+Board summary:
+Station point SP = eye; picture plane PP = glass; eye level = height of the eye; vanishing point VP on the eye level (Figure 1)
+Faces parallel to the picture keep their shape
+Lines that go straight away run to VP
+Depth: distance point DP on the eye level, d away from VP; set off the depth on the ground line and join to DP (Figure 2)
+Picture size = true size × d ÷ (d + t)
+40 × 100 ÷ 150 = 26.7 mm
+Perspective: natural, good for showing; not good for measuring
+[evaluation]
+1. What is the station point?
+2. Where does the vanishing point always lie?
+3. Which edges of the kiosk are drawn in true length?
+4. d = 100 mm. A post of 30 mm stands 50 mm behind the picture plane. How high is it drawn?
+5. How far from VP does the distance point lie?
+6. You see the top of a box in the picture. Is your eye level above or below the top?
+Answers:
+1. The place of the eye of the person who looks.
+2. On the eye level.
+3. The edges of the front, because it stands in the picture plane.
+4. 30 × 100 ÷ 150 = 20 mm.
+5. As far as the eye is from the picture plane, here 100 mm.
+6. Above.
+[conclusion] The student traces the door again from twice the distance to it, with the folder held as before. The class measures both pictures: the second is about half as high. "Which letter of our formula has changed?"
+[assignment]
+1. Draw the kiosk with the eye level only 20 mm above the ground line. What do you see now, and what no longer?
+2. Draw a row of four equal posts, 40 mm high, that stand 0, 50, 100 and 150 mm behind the picture plane, d = 100 mm. Calculate their heights first.
+3. Find a photograph of a street or a corridor. Lay a ruler on two lines that go away and mark the vanishing point.
+Answers:
+1. The top of the kiosk is no longer seen, because the eye is lower than the roof.
+2. 40; 26.7; 20; 16 mm.
+
+@@ 1 7 | new | Pictorial Drawing
+topic: Perspective Drawing
+subtopic: Two-point perspective from the plan: a house that stands at an angle
+[objectives]
+1. tell when two vanishing points are needed.
+2. find both vanishing points from the plan.
+3. draw a box in two-point perspective with a true height line.
+4. choose a good eye level and station point.
+[materials] Drawing instruments, long ruler, A3 paper or two A4 sheets, a carton, chalk, string and two pins for the board.
+[previous_knowledge] Students can draw a kiosk in one-point perspective and know station point, picture plane, eye level and vanishing point.
+[introduction] Put the carton on the table with its front towards the class. "How many vanishing points?" (One.) Turn it slowly until a corner points at them. "Now no face looks straight at you. Which edges are still level and parallel to the board?" (None.) "Two groups of edges run away, one to the left, one to the right. So we need two vanishing points."
+[presentation]
+Step 1: The task. A house, at scale: 60 mm long, 40 mm wide, 35 mm high. In the plan its nearest corner A touches the picture plane PP. The long side makes 30° with PP, so the short side makes 60° with it, because the corner has 90°. The eye SP stands 90 mm in front of A, eye level 60 mm above the ground.
+
+Step 2: Work in the plan. Draw Figure 1.
+1. PP as a level line, A on it, the rectangle behind it with 30° and 60°.
+2. SP 90 mm straight below A.
+3. From SP draw a line parallel to the long side: it meets PP at VR. From SP a line parallel to the short side: it meets PP at VL. These are the vanishing points, seen from above.
+Check: A to VR = 90 ÷ tan 30° = 155.9 mm; A to VL = 90 ÷ tan 60° = 52.0 mm.
+4. Join SP to the corners B and D. Mark where these lines cut PP: 39 mm to the right and 14.4 mm to the left of A.
+Common mistake: drawing the lines from SP not parallel to the sides of the house.
+End of the first period.
+
+Step 3: The picture. Draw Figure 2 below the plan or on a new sheet.
+1. Ground line and eye level, 60 mm apart. Move A, VR, VL and the two marks down to them.
+2. At A an upright of 35 mm. This edge stands in the picture plane, so it is the ONLY one with its true height.
+3. From its top and foot thin lines to VR and to VL.
+4. Uprights through the two marks. They cut off the long and the short side.
+5. From the far upper corners lines to the other vanishing point; they meet at the back corner of the roof. The eye is higher than the house, so we look on the top.
+6. Line in what can be seen.
+
+Step 4: Check and finish. The far edge B lies 60 × sin 30° = 30 mm behind PP. Its height in the picture: 35 × 90 ÷ (90 + 30) = 26.3 mm. Measure it.
+A door in the long side: set off its height on the true height line at A and carry it along to VR. Never measure heights on another edge.
+
+Step 5: Choose well. Try with the carton. SP too near: the edges fall steeply and the house looks wrong. SP too far: it looks flat, almost like an isometric drawing. A good distance is about twice the largest side or a little less. Eye level at the height of a person for a street picture, high above for a picture of the whole compound.
+
+Board summary:
+One-point: one face parallel to the picture. Two-point: the corner towards us, no face parallel
+Plan: from SP parallels to the two sides give VL and VR on PP (Figure 1)
+A to VR = 90 ÷ tan 30° = 155.9 mm; A to VL = 90 ÷ tan 60° = 52.0 mm
+Lines from SP to the corners cut PP: places of the uprights
+Only the edge that touches PP has its true height (Figure 2)
+Long side to VR, short side to VL, uprights stay upright
+Height of the far edge: 35 × 90 ÷ 120 = 26.3 mm
+[evaluation]
+1. When do we use two-point perspective?
+2. How do you find VR in the plan?
+3. Which edge of the house is drawn in true height, and why?
+4. In which direction do all upright edges run in the picture?
+5. SP is 100 mm from PP and a side makes 45° with PP. How far from A is its vanishing point?
+6. The door is 20 mm high. On which edge do you measure this height?
+Answers:
+1. When a corner of the object points towards us and no upright face is parallel to the picture.
+2. Draw a line from SP parallel to the long side until it meets PP.
+3. The edge at A, because it stands in the picture plane.
+4. They stay upright.
+5. 100 ÷ tan 45° = 100 mm.
+6. On the edge at A.
+[conclusion] Stretch strings from the edges of the best drawing on the board to the pins at VL and VR. Do all edges meet? Then ask which of three pictures of the carton, isometric, one-point or two-point, looks most like a photograph.
+[assignment]
+1. Draw the same house with 45° on both sides, SP 90 mm from A, eye level 60 mm.
+2. Draw the house of the lesson with the eye level at 17 mm, about the height of a person. Which face disappears?
+3. Sketch your house or a shop at a corner in two-point perspective and mark the eye level.
+Answers:
+1. Both vanishing points lie 90 mm from A.
+2. The top can no longer be seen; the upper edges fall towards the vanishing points and the lower edges rise.
+
+@@ 2 2 | new | Mechanical Engineering Drawing 3
+topic: Fasteners
+subtopic: Screw threads in the simplified way; bolt, nut and washer in section
+[objectives]
+1. use the words pitch, major diameter and minor diameter.
+2. draw an outside and an inside thread with thick and thin lines.
+3. draw a bolted joint in section from the diameter of the bolt.
+4. calculate the drill for a thread and the length of a bolt.
+[materials] Drawing instruments, A4 paper, a bolt M16 or similar with nut and washer, two pieces of flat wood with a hole.
+[previous_knowledge] Students know the helix, its lead, and the rules of hatching.
+[introduction] Give every bench a bolt and a nut. "Turn the nut once round. How far did it go?" It is hardly to be seen. "Turn it ten times and measure." Divide by ten. "You have just measured the pitch. A drawing that shows every ridge of this helix would take you a week. Engineers use a sign that takes one minute."
+[presentation]
+Step 1: Words. Major diameter: over the ridges; it names the bolt, M16 = metric, 16 mm. Minor diameter: over the grooves. Pitch: from ridge to ridge, for M16 usually 2 mm. The sides of a metric thread make 60°.
+Way of the nut = turns × pitch: 6 turns × 2 = 12 mm.
+Before an inside thread is cut with a tap, a smaller hole is drilled: drill = major diameter - pitch. M16: 16 - 2 = 14 mm.
+
+Step 2: The sign. Draw Figure 1.
+Outside thread: major diameter thick, minor diameter thin INSIDE it. A thick line shows where the thread ends. In the end view: thick circle, three quarters of a thin circle inside it.
+Inside thread in section: drilled hole thick, major diameter thin OUTSIDE it. In the end view: thick circle, three quarters of a thin circle outside it. The hatching crosses the thin line and ends at the thick one.
+Memory help: the thick line is the one your finger can touch.
+For drawing take the minor diameter as about 0.85 d: for M16 about 13.6 mm.
+End of the first period.
+
+Step 3: Sizes from d. For drawing we take, for d = 16 mm:
+head: across the flats 1.5 d = 24 mm, height 0.7 d = 11.2 mm
+nut: height 0.8 d = 12.8 mm
+washer: diameter 2 d = 32 mm, thickness 0.15 d = 2.4 mm
+hole in the plates: 1.1 d = 17.6 mm
+Across the corners the hexagon measures 24 ÷ cos 30° = 27.7 mm. For buying, the tables of the makers count.
+
+Step 4: Joint in section. Plates of 12 mm and 15 mm. Draw Figure 2 in this order: axis, bolt, plates with the wider hole, head, washer, nut, threads, hatching.
+The two plates are hatched in opposite directions. Bolt, nut and washer lie in the cutting plane too, but they are NOT hatched: solid parts are easier to see that way. Between bolt and plate stays a small gap.
+Common mistake: hatching over the bolt, or no gap in the hole.
+
+Step 5: Length. 12 + 15 + 2.4 + 12.8 = 42.2 mm, and the bolt shall stand out about 0.5 d = 8 mm: 50.2 mm. In the shop we take the next longer size, for example 55 mm. The thread must begin before the nut, otherwise the nut stops too early.
+Pairs calculate the joint of their two pieces of wood and test it with the real bolt.
+
+Board summary:
+M16: metric thread, major diameter 16 mm; pitch 2 mm
+Way of the nut = turns × pitch; drill = major diameter - pitch = 14 mm
+Thick where the finger touches; end view: three quarters of a thin circle (Figure 1)
+For drawing: across flats 1.5 d, head 0.7 d, nut 0.8 d, washer 2 d × 0.15 d, hole 1.1 d
+Section (Figure 2): plates hatched in opposite directions; bolt, nut, washer not hatched
+Length = plates + washer + nut + about 0.5 d
+12 + 15 + 2.4 + 12.8 + 8 = 50.2 mm
+[evaluation]
+1. What does M10 mean?
+2. Which line of an inside thread in section is thick?
+3. M20 has a pitch of 2.5 mm. Which drill is needed before cutting the thread?
+4. How far does a nut with a pitch of 1.25 mm move in 8 turns?
+5. Calculate the width across the flats and the height of the head for d = 12 mm.
+6. Which parts of a bolted joint are not hatched in section?
+Answers:
+1. Metric thread with a major diameter of 10 mm.
+2. The drilled hole, the minor diameter.
+3. 20 - 2.5 = 17.5 mm.
+4. 10 mm.
+5. 18 mm; 8.4 mm.
+6. Bolt, nut and washer.
+[conclusion] Call "outside thread" or "inside thread"; students draw the end view in the air: full circle first, then where the thin three quarters go, inside or outside.
+[assignment]
+1. Draw a bolted joint of two plates of 10 mm and 14 mm with a bolt of d = 12 mm in section, scale 2:1.
+2. Calculate the length of this bolt.
+3. Draw a threaded hole M20, 30 mm deep in a drilled hole of 38 mm depth, in section and in the end view.
+Answers:
+2. 10 + 14 + 1.8 + 9.6 + 6 = 41.4 mm; about 45 mm in the shop.
+
+@@ 2 3 | new | Mechanical Engineering Drawing 3
+topic: Fasteners
+subtopic: Keys, pins, studs, locking devices and rivets
+[objectives]
+1. choose between a fastener that can be opened and one that stays.
+2. draw a key between shaft and hub in two sections.
+3. draw a riveted butt joint with one strap.
+4. explain three ways to keep a nut from working loose.
+[materials] Drawing instruments, A4 paper, a bicycle, a split pin, a spring washer, an old belt or bucket with rivets.
+[previous_knowledge] Students can draw a bolted joint in section and know which parts are not hatched.
+[introduction] Turn a bicycle upside down in front of the class. "Find five places where two parts are held together. Which can I open with a spanner? Which only with a hacksaw?" List them on the board in two columns. "Every column has its own rules of drawing."
+[presentation]
+Step 1: Two families. Can be opened: bolt, screw, stud, key, pin. They are for parts that wear out or need cleaning. Stay for ever: rivet, weld, solder, glue. They are light and cannot shake loose.
+Stud: a rod with thread at both ends; it stays in the engine block, the cover goes on it and gets a nut.
+Set screw: no head, it presses a small wheel on a shaft.
+Split pin: a doubled wire that is pushed through a hole and bent open.
+
+Step 2: Key. A pulley on a smooth shaft slips. A key lies half in the shaft and half in the hub, so both turn together. For drawing: width of the key D ÷ 4, thickness D ÷ 6.
+Shaft D = 32 mm: width 8 mm, thickness 5.3 mm. Hub 60 mm.
+Draw Figure 1. Left, the cut ACROSS the shaft: shaft and hub are hatched in opposite directions, the key a third way or left white with its outline. Right, the cut ALONG the axis: the hub is hatched, shaft and key are NOT hatched.
+Rule: solid round and flat parts such as shafts, keys, bolts, rivets and pins are not hatched when the cut runs along them. Across they are hatched.
+End of the first period.
+
+Step 3: Rivets. A rivet has one ready head. It is put through the holes and the other end is hammered or pressed to a second head. Two plates lie end to end with a strap over the joint: a butt joint. Plates and strap 6 mm, rivet d = 10 mm.
+Head: diameter 1.6 d = 16 mm, height 0.7 d = 7 mm
+Distance from the edge 1.5 d = 15 mm
+Distance from rivet to rivet along the joint (pitch) 3 d = 30 mm
+Width of the strap: 4 × 15 = 60 mm, because each plate has a row of rivets with 15 mm on both sides.
+Draw Figure 2: section above, plan below. The hidden edges of the joint under the strap are broken lines.
+Ask: "What happens if a rivet sits 5 mm from the edge?" (The plate tears out.)
+
+Step 4: Nuts that stay. Shaking turns a nut back. Three cures:
+second nut, pressed hard against the first: friction,
+spring washer: it keeps pushing when the joint settles,
+castle nut with a split pin through the bolt: it cannot turn, even when it is loose.
+Where life depends on it, at wheels and steering, the third way is used, and the split pin is new each time.
+Common mistake: believing that a nut is safe because it is tight today.
+
+Step 5: Practice. Students draw Figure 1 at scale 1:1 and name for five places of the bicycle the right fastener.
+
+Board summary:
+Can be opened: bolt, screw, stud, key, pin. Stays: rivet, weld, solder, glue
+Key: width D ÷ 4, thickness D ÷ 6; half in the shaft, half in the hub
+D = 32 mm: 8 mm × 5.3 mm (Figure 1)
+Not hatched when cut along: shafts, keys, bolts, rivets, pins; cut across they are hatched
+Rivet d: head 1.6 d × 0.7 d, edge 1.5 d, pitch 3 d
+Butt joint with strap (Figure 2): d = 10 mm: 16 × 7, 15 and 30 mm; strap 60 mm
+Locking: second nut, spring washer, castle nut with split pin
+[evaluation]
+1. Name two fasteners that can be opened and two that stay.
+2. What is a key for?
+3. Give width and thickness of a key for a shaft of 48 mm by the drawing rule.
+4. When is a shaft hatched and when not?
+5. Rivets of 8 mm: give the distance from the edge and the pitch.
+6. Why is a castle nut with split pin used at a wheel?
+Answers:
+1. For example bolt and key; rivet and weld.
+2. It makes shaft and wheel turn together.
+3. 12 mm and 8 mm.
+4. Hatched when cut across, not hatched when cut along its axis.
+5. 12 mm and 24 mm.
+6. The pin stops the nut from turning, even if it has become loose.
+[conclusion] Point at places of the bicycle: axle nut, chain link, saddle clamp, spoke. Students name the fastener and call "opens" or "stays".
+[assignment]
+1. Draw a pulley hub of 70 mm on a shaft of 40 mm with a key, cut across the shaft.
+2. Draw a butt joint with one strap for plates of 8 mm and rivets of 12 mm in section.
+3. Look at a door, a pot and a gate. Write down one fastener for each and say why it was chosen.
+Answers:
+1. Key 10 mm wide and 6.7 mm thick.
+2. Head 19.2 × 8.4 mm, distance from the edge 18 mm, strap 72 mm wide.

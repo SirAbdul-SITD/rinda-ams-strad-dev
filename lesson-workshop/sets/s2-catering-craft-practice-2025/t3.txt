@@ -1,0 +1,446 @@
+=== adapt s2-catering-craft-practice-3-05 3 3
+cov: 9 1
+[prev]Students know factors of menu planning, types of menu, the menu card and how a recipe is made larger with a factor.
+=== new 3 4
+cov: 9
+top: Menu Structure
+sub: Menus for special groups from one kitchen
+min: 40
+care: Groups are described by needs, not by labels or jokes. No illness of a student is used as an example. A diet for a patient comes from doctor or dietitian.
+[obj]1. name eight groups of guests with special needs.
+2. change one basic menu for five groups.
+3. calculate amounts for a mixed group.
+4. pass on special orders safely.
+[mat]Five order slips in different colours, sheets with a table, chalk.
+[prev]Students know courses, types of menu and the cycle menu of a canteen.
+[intro]Put one large plate on the table and ask six students to stand round it as six guests: a child of five, a footballer, an old man with a stick, a woman who eats nothing from animals, a guest who fasts until sunset, a student who becomes ill from wheat. "Dinner for all, please." What will the cook say first?
+[pres]Step 1: Who is special? Children, older people, patients, sports people, vegetarians, guests with allergies, people who fast or follow food rules, travellers with little time. Special does not mean difficult: each of us belongs to one of these groups at some time.
+
+Step 2: One backbone, small branches. A kitchen cannot cook eight menus. It plans one basic menu that suits most people, and changes as little as possible. Basic lunch: vegetable soup; rice with bean stew, fish and steamed leaves; pawpaw. Fill Figure 1 with the class.
+Children: smaller portion, no pepper, no bones, bright colours.
+Older people: soft, less salt, warm, water offered.
+Vegetarian: no fish, more bean stew; soup from vegetable stock.
+No wheat: soup not thickened with flour; own spoon.
+Sports people: more rice and stew, more to drink, not directly before the match.
+Fasting guests: the same meal later, begun with water, dates or fruit; fresh, not kept warm for hours.
+Because the soup is made from vegetable stock without flour from the beginning, it fits nearly all. This is clever planning.
+
+Step 3: Amounts. A workshop has 60 guests: 40 eat the basic lunch, 8 are vegetarian, 5 may not eat wheat, 7 are children. Fish is 120 g raw a person, 60 g for a child; vegetarians get none.
+40 × 120 + 5 × 120 + 7 × 60 = 4,800 + 600 + 420 = 5,820 g
+Bean stew needs 50 g of dry beans, 100 g for vegetarians, 25 g for children:
+40 × 50 + 8 × 100 + 5 × 50 + 7 × 25 = 2,000 + 800 + 250 + 175 = 3,225 g, about 3.2 kg.
+
+Step 4: The way of a special order. The waiter writes seat, need and dish on a coloured slip; the cook reads it aloud; the plate gets a flag or cover; it goes out first and alone; the waiter names it at the table. Role play with the six guests: one mistake is built in, the class finds it, for example the same spoon in both pots.
+
+Board summary:
+Groups: children, older people, patients, sports people, vegetarians, allergies, fasting and food rules, travellers
+One basic menu, small changes (Figure 1)
+Plan clever bases: vegetable stock, no flour in the soup
+Fish: 4,800 + 600 + 420 = 5,820 g
+Dry beans: 2,000 + 800 + 250 + 175 = 3,225 g
+Special order: coloured slip, read aloud, separate spoon, cover or flag, served first, named at the table
+Diet for a patient: from doctor or dietitian
+[eval]1. Name five groups of guests with special needs.
+2. Why does a kitchen begin with one basic menu?
+3. How is the basic lunch changed for a vegetarian and for a child?
+4. How can one soup suit guests who may not eat wheat or meat?
+5. For 30 guests rice is planned with 90 g raw each, but 6 of them are children with half a portion. How much rice is needed?
+6. Write the way of a special order in the right sequence.
+Answers:
+1. Any five: children, older people, patients, sports people, vegetarians, guests with allergies, fasting guests, travellers.
+2. It saves work, money and mistakes; most people can eat it.
+3. Vegetarian: no fish, more bean stew; child: smaller, mild, no bones.
+4. It is made with vegetable stock and thickened with vegetables and not with flour.
+5. 24 × 90 + 6 × 45 = 2,160 + 270 = 2,430 g.
+6. Slip with seat and need, read aloud, separate tools, cover or flag, served first and named.
+[conc]Serve the six guests in words. Each says "Thank you" and names the one small change that made the plate right for him or her.
+[assi]1. Take a dinner of three courses from an earlier lesson and change it for an older person and for a guest with egg allergy.
+2. A sports camp has 24 players and 4 trainers. Players get 150 g of raw rice, trainers 90 g. How much rice is this for 5 days with one rice meal a day?
+3. Write five questions for a booking form that help the kitchen to plan for special groups.
+Answers:
+2. 24 × 150 + 4 × 90 = 3,960 g; 5 × 3,960 = 19,800 g = 19.8 kg.
+=== new 3 5
+cov: 11
+top: Event Planning in Catering
+sub: Kinds of events, seven steps and the role of the caterer
+min: 80
+care: Only invented hosts and prices. No student is asked what the family spent on a feast or could not pay.
+[obj]1. group events by purpose and name what each needs from the caterer.
+2. put seven steps of event planning in order.
+3. ask a host the right questions.
+4. make a first budget for an event.
+[mat]Cards with ten events, seven step cards, one sheet for each group, chalk.
+[prev]Students can plan menus, write a card, cost dishes and plan the production of a meal.
+[intro]Telephone play: "Good morning, is this the caterer? My sister has had a baby. We want something nice next week." The caller hangs up. "Congratulations! And now? What do you know, and what do you not know?" Collect the missing facts on the left of the board. There will be at least ten.
+[pres]Step 1: Kinds. An event is a planned gathering at a certain time for a purpose. Sort the cards:
+Family: naming ceremony, birthday, wedding, funeral.
+Faith: iftar, thanksgiving, pilgrim meal.
+Business: conference, training, opening of a shop.
+School and sport: prize giving, sports day, excursion.
+Community and state: new yam festival, town meeting, official visit.
+Ask what changes for the caterer: a funeral is quiet and early, a sports day needs hand food and much water, a training needs exact times.
+
+Step 2: Parts of an event. Place, guests, programme, food and drink, service staff, furniture and decoration, sound and light, transport, safety, money. The caterer is responsible for food, drink and service, and must know all others: if the speech is late, the rice waits.
+
+Step 3: Seven steps. Groups order the cards, then draw Figure 1.
+1. Listen: purpose, date, place, number, wishes, money.
+2. Visit the place: water, power, shade, way for the car, toilets.
+3. Offer: menu, service, price, written.
+4. Agree: signature, deposit, last day for the number of guests.
+5. Plan: production, staff, equipment, transport, plan B.
+6. Do: set up, serve, watch.
+7. Look back: clean, return, bill, thank, learn.
+End of the first period.
+
+Step 4: The interview. Return to the telephone. In pairs caterer and host talk again. Good questions: How many adults and children? Morning or evening? Indoors? Is there a kitchen? Which foods must not be served? Who decides? What is the highest amount? The caterer writes and reads everything back. After five minutes the host tells: naming ceremony on Saturday at 10, 80 guests, 20 of them children, family yard, no pork, no alcohol, ₦3,500 for each guest.
+
+Step 5: First budget. Income: 80 × 3,500 = ₦280,000.
+Food and drink 40%: 280,000 × 0.4 = ₦112,000
+Staff 20%: ₦56,000; hiring and transport 15%: ₦42,000; fuel, cleaning and small things 7%: ₦19,600; reserve 5%: ₦14,000
+112,000 + 56,000 + 42,000 + 19,600 + 14,000 = ₦243,600
+Left for the business: 280,000 - 243,600 = ₦36,400, which is 13%. If the host wants to pay only ₦3,000, what can be made smaller without shame? (One dish less, own chairs of the family, buffet instead of waiters.)
+
+Step 6: Role of the caterer. Adviser, planner, buyer, cook, leader of a team, guardian of safety, honest partner. Each group gives an example of one role from the naming.
+
+Board summary:
+Event: planned gathering at a certain time for a purpose
+Kinds: family, faith, business, school and sport, community and state
+Parts: place, guests, programme, food, service, furniture, sound and light, transport, safety, money
+Steps: 1 listen 2 visit 3 offer 4 agree 5 plan 6 do 7 look back
+Naming, 80 guests × ₦3,500 = ₦280,000
+Costs 243,600; left ₦36,400 = 13%
+Caterer: adviser, planner, buyer, cook, leader, guardian of safety
+[eval]1. What is an event? Give an example of three kinds.
+2. Write the seven steps of event planning.
+3. Name six questions for the first talk with a host.
+4. Why does the caterer visit the place before writing the offer?
+5. 120 guests at ₦4,000. How much may food and drink cost at 40%?
+6. Name four roles of a caterer at an event.
+Answers:
+1. A planned gathering at a certain time for a purpose; for example a wedding, a training, a sports day.
+2. Listen, visit, offer, agree, plan, do, look back.
+3. For example date, time, place, number of guests, foods not eaten, highest amount.
+4. Water, power, shade, space and the way for the car decide menu, equipment and price.
+5. 120 × 4,000 = ₦480,000; 480,000 × 0.4 = ₦192,000.
+6. Any four: adviser, planner, buyer, cook, leader, guardian of safety, honest partner.
+[conc]Play the telephone call a third time, now as it should be. The class ticks the missing facts on the left side of the board until none is open.
+[assi]1. Write a question sheet for hosts with twelve lines that you could use tomorrow.
+2. Choose another event and describe in ten lines what makes it different from the naming.
+3. 60 guests at ₦2,800: food 40%, staff 20%, hiring 15%, small things 7%, reserve 5%. What is left?
+Answers:
+3. Income ₦168,000; costs 87% = ₦146,160; left ₦21,840.
+=== new 3 6
+cov: 11
+top: Event Planning in Catering
+sub: Offer, site plan, equipment list and plan B; group project
+min: 80
+care: Real sites are visited only with leave and an adult. Gas, generator and fire stand outside the tent, away from the crowd, handled by adults; an extinguisher and a first aid box are on the list.
+[obj]1. draw a safe site plan for an event.
+2. calculate tables, chairs and equipment with a reserve.
+3. write a clear offer with the points of an agreement.
+4. prepare a plan B for five risks.
+[mat]Squared paper, rulers, string or tape measure, sheets for the offer, chalk; the school yard.
+[prev]Students know kinds of events, the seven steps and the first budget of an event.
+[intro]Measure a small square of two by two metres on the floor and ask eight students to stand in it with imaginary plates. "Enjoy your meal!" They laugh and cannot lift an elbow. "How much room does eating need, and cooking, and running away in case of fire?"
+[pres]Step 1: The case. A training for 45 farmers on the school field, one day, tea break at 10.30, lunch at 1.00. No kitchen; a tap 40 m away; one power socket in the office. We are the caterers.
+
+Step 2: Room. Seated guests need about 1.2 square metres each with table and way: 45 × 1.2 = 54. A tent of 6 m by 10 m has 60 square metres; it fits. Draw Figure 1 step by step: tent with rows; food table on the shady side; hand washing before the food table; clean side and dirty side apart; kitchen outside, down the wind, at least 10 m from the tent; gas and generator beside it, away from the tent; water, bins; two free exits; way for the ambulance. Walk it out in the yard with string.
+
+Step 3: How many things? One table for 6 guests: 45 ÷ 6 = 7.5, so 8 tables; plus 1 for the trainer, 2 for food, 1 for drinks: 12. Chairs: 45 + 1 = 46, with 5% reserve 46 × 1.05 = 48.3, so 49. Plates 46 for lunch and 46 small ones for tea with 10% reserve: 46 × 1.1 = 50.6, so 51 each. The list has columns: thing, number, own or hired, out, back. What is not counted back is paid by the caterer.
+End of the first period.
+
+Step 4: The offer. Each group writes one page: date; host; event, place and time; menu for tea and lunch; number of guests; service (counter); what the caterer brings and what the host gives; price for each person and total; deposit; last day for the number; what happens if the event is put off or fewer come; allergies to be told until ...; signatures. Price for this case ₦3,200: 45 × 3,200 = ₦144,000; deposit 50%: ₦72,000. Clear words save friendships.
+
+Step 5: Plan B. Give five slips; each group answers one, the class adds.
+Rain: side walls, serve inside, dry store for bread.
+Car breaks down: number of a second driver; leave one hour earlier.
+15 more guests: 5% extra food, dry stock such as bread and beans that can be cooked quickly; tell the host the limit.
+Gas empty: second full cylinder.
+A helper is ill: list of two reserve helpers, duties written.
+And food safety: cold boxes, hot boxes, thermometer; lunch leaves the pot above 60 °C or not at all.
+
+Step 6: Gallery. Hang up plans and offers. Every group looks with one pair of eyes: host, health officer, waiter, old guest, fire officer. What does this person miss?
+
+Board summary:
+Room for seated guests: about 1.2 m² each: 45 × 1.2 = 54 m²
+Site plan (Figure 1): tent, food table, hand washing, kitchen 10 m away, gas and generator outside, water, bins, two exits
+Tables 8 + 1 + 2 + 1 = 12; chairs 46 × 1.05, so 49; plates 46 × 1.1, so 51 each
+Offer: who, what, when, where, menu, number, price, deposit, last day, changes, signatures
+45 × 3,200 = ₦144,000; deposit ₦72,000
+Plan B: rain, car, more guests, gas, ill helper
+[eval]1. Name eight things on a site plan.
+2. How much room do 90 seated guests need?
+3. Why does the kitchen stand outside the tent and away from it?
+4. How many chairs do you hire for 80 guests with 5% reserve?
+5. Name six points of an offer.
+6. What is your plan B if the car breaks down on the way?
+Answers:
+1. Any eight: tent, tables, food table, hand washing, kitchen, gas, generator, water, bins, exits, way for the ambulance.
+2. 90 × 1.2 = 108 square metres.
+3. Danger of fire, smoke, heat and accidents with hot pots.
+4. 80 × 1.05 = 84 chairs.
+5. Any six: date, place, time, menu, number, service, price, deposit, last day for the number, changes, signatures.
+6. Call the second driver, tell the host, keep food hot or cold in closed boxes; for this reason one starts an hour earlier.
+[conc]Return to the small square on the floor. Let as many students stay in it as the rule allows (4 ÷ 1.2 = 3.3, so three). The others are led out by the shortest free exit.
+[assi]1. Draw a site plan for a birthday of 30 children in a yard. Mark sun, water, fire and exits.
+2. Write a plan B for no power, a crying lost child, and food that arrives late.
+3. 100 guests sit at tables for 8. How many tables are needed? What does it cost to hire them at ₦700 each and 105 chairs at ₦150?
+Answers:
+3. 100 ÷ 8 = 12.5, so 13 tables; 13 × 700 = ₦9,100; 105 × 150 = ₦15,750; together ₦24,850.
+=== new 3 7
+cov: 12
+top: Menu Planning for Events
+sub: Factors, kinds of event menus and quantities
+min: 80
+care: Plan so that no rice, fish, meat or milk dish stands warm between 5 and 60 °C for more than two hours in all. Allergy foods are written on the plan of every event.
+[obj]1. explain eight factors that decide the menu of an event.
+2. distinguish six kinds of event menus.
+3. plan a menu for a naming within a limit.
+4. calculate amounts for many guests with a reserve.
+[mat]Three briefs on paper, list of dishes with cost for a portion, sheets, chalk.
+[prev]Students can plan events and know menu balance, types of menu and special groups.
+[intro]Give the class a wrong menu for the right people: pepper soup, bony fish and pounded yam for a children's birthday in a park without tables. "Every dish is excellent. The menu is a disaster. How can both be true?" Let students name three reasons before you write the title.
+[pres]Step 1: Factors. Draw Figure 1, a ladder of eight questions.
+Occasion: what do people expect? A naming often has its own foods.
+Guests: number, ages, faith, allergies.
+Time of day and length.
+Place: tables or standing, kitchen, distance.
+Season and weather: nothing with cream in the hot sun.
+Money for each guest.
+Staff and equipment: how many dishes can be finished at the last moment?
+Service: buffet, plates, boxes, passed round.
+
+Step 2: Six kinds of event menus.
+Set menu: all get the same courses; calm, exact.
+Buffet menu: several dishes at one table; choice, less staff, more food.
+Finger food and small chops: for standing guests; two bites, no bones, no dripping sauce.
+Packed meals: sports day, journey; dry, safe without cooling for a short time.
+Tea or coffee break: drink and one small thing, 15 minutes.
+Family-style menu: large bowls on each table.
+Match kinds to events: prize giving in the hall, opening of a shop, excursion, wedding with 300 guests.
+End of the first period.
+
+Step 3: Plan the naming. 80 guests, 20 of them children, 10 o'clock, family yard, no pork, no alcohol, ₦1,400 for food and drink each. Dishes with cost for a portion: small moin-moin 250; bean cakes 150; jollof rice 350; fried rice 420; grilled chicken piece 480; fish in sauce 520; steamed vegetables 120; coleslaw 160; fruit pieces 130; puff-puff 80; zobo 90; water 70.
+One group's plan: moin-moin 250, jollof rice 350, grilled chicken 480, vegetables 120, zobo 90, water 70:
+250 + 350 + 480 + 120 + 90 + 70 = ₦1,360, inside ₦1,400. Children: half portions, mild. A dish without meat: moin-moin without egg or crayfish, with vegetables and rice. Colours: white and orange, red, brown, green. Check the oven and the grill, and what must be done in the last hour.
+
+Step 4: Amounts. 60 adults and 20 children with half portions count as 60 + 20 × 0.5 = 70 full portions; with 5% reserve 70 × 1.05 = 73.5, so 74.
+Raw rice 80 g each: 74 × 80 = 5,920 g, about 6 kg
+Chicken pieces 74, of 180 g raw: 74 × 180 = 13,320 g, about 13.3 kg
+Zobo: 80 guests × 300 ml = 24 litres
+Buffets with many dishes need smaller portions of each; the total on a plate stays about the same.
+
+Step 5: Three briefs. Groups choose: (a) excursion of 35 students, box, ₦1,000; (b) opening of a tailor's shop, 50 standing guests, ₦900; (c) evening meal for 40 fasting guests at sunset, ₦1,600. They write kind of menu, dishes, cost, amounts of two main foods, allergy letters, and one thing that they left out on purpose. Present as an offer to the host, who may ask two hard questions.
+
+Board summary:
+Factors: occasion, guests, time, place, season, money, staff and equipment, service
+Kinds: set, buffet, finger food, packed meals, tea break, family style
+Naming: 250 + 350 + 480 + 120 + 90 + 70 = ₦1,360, limit ₦1,400
+Full portions: 60 + 20 × 0.5 = 70; × 1.05 = 73.5, so 74
+Rice 74 × 80 g = 5.92 kg; chicken 74 × 180 g = 13.3 kg; zobo 24 litres
+Few dishes, well done; one without meat; allergies on the plan
+Not longer than two hours between 5 and 60 °C
+[eval]1. Name six factors for the menu of an event.
+2. Which kind of menu suits (a) guests who stand (b) a bus journey (c) a seminar pause?
+3. What makes a good finger food? Give three points.
+4. A party has 90 adults and 30 children with half portions. How many full portions are cooked with 5% reserve?
+5. A plate costs 350 + 520 + 120 + 130 + 70. Is it inside ₦1,200?
+6. Why are few dishes often better than many?
+Answers:
+1. Any six: occasion, guests, time, place, season, money, staff and equipment, service.
+2. (a) Finger food (b) packed meals (c) tea or coffee break.
+3. Two bites, no bones, no dripping sauce, safe without a plate.
+4. 90 + 15 = 105; 105 × 1.05 = 110.25, so 111 portions.
+5. 350 + 520 + 120 + 130 + 70 = ₦1,190; yes, ₦10 are left.
+6. They are fresh, hot and well done with the hands and stoves that one has; less waste.
+[conc]Repair the children's birthday of the beginning in four lines. A student who plays the birthday child says which line makes the eyes shine.
+[assi]1. Write the menu of an event that you have seen, and what you would change, with reasons. Leave out names.
+2. For 140 adults and 40 children (half portions) with 5% reserve: find the full portions and the raw rice at 80 g.
+3. Plan a packed breakfast for a team that leaves at 6 in the morning. Nothing may spoil within the time.
+Answers:
+2. 140 + 20 = 160; 160 × 1.05 = 168 portions; 168 × 80 = 13,440 g = 13.44 kg.
+=== new 3 8
+cov: 13 11
+top: Time Management in Events
+sub: From the last day back to today, with paper and phone
+min: 80
+care: Phones only for this work, with invented names and numbers. No plan saves time at the cost of cooling, washing hands, rest or safe driving.
+[obj]1. explain why time is the tightest resource of an event.
+2. plan backwards in days and in minutes.
+3. find the longest path of a plan.
+4. use ICT tools for calendar, list, alarm and message.
+5. react to a delay.
+[mat]Long strip of paper or string with pegs, cards with tasks, a clock, a phone if allowed, chalk.
+[prev]Students can write a production plan for a kitchen and plan events with menu and site.
+[intro]Set an alarm to ring in the middle of a sentence. "That was the rice. It is ready. And the guests? They are still in the traffic, and the plates are still in the shop." Ask, "Money can be borrowed, chairs can be hired. What can no caterer borrow?"
+[pres]Step 1: Why time? An event has one start and no second try. Late food spoils a mood, early food spoils itself. Time management means deciding what is done when, by whom, in which order, and leaving air between. It lowers stress, waste, overtime and danger.
+
+Step 2: Backwards in days. The naming is on Saturday at 10. Hang the string and peg the cards; copy Figure 1.
+14 days before: agreement, deposit, book tent and chairs.
+7: final number of guests, order chicken and rice, staff list.
+3: buy dry goods, check gas, print labels.
+1: buy vegetables, cook zobo and cool it, wash and cut, load dry things, chicken marinated in the cold.
+0: cook, load, set up, serve, clean.
+1 after: return, pay, thank, write down.
+
+Step 3: Backwards in minutes. Serving begins at 11.00, after the ceremony. Rice for 74 portions: preparation 30 minutes, cooking 60, packing 15, drive 30, setting up 25, air 20.
+30 + 60 + 15 + 30 + 25 + 20 = 180 minutes = 3 hours
+11.00 minus 3 hours: work on the rice begins at 8.00. Chicken: grill 50, pack 15, drive 30, set up 25, air 20: 140 minutes, begins at 8.40. Moin-moin: 110 minutes with all, begins at 9.10. The rice is the longest path: a minute lost there delays the whole feast. A minute lost at the moin-moin can still be caught up.
+End of the first period.
+
+Step 4: ICT as a helper. Show or draw a phone: shared calendar with the days; list with ticks that all helpers see; alarms with names, "rice off"; group message for changes; map for the way and traffic; photo of the loaded car for the return; sheet for the amounts. Rules: one person changes the plan; everyone answers "seen"; phones do not lie near hot oil or on food boards; the paper copy hangs on the wall, for a battery can be empty.
+Pairs write three alarms and one short message: "Serving moved to 11.20. Rice: keep closed and hot. Reply seen."
+
+Step 5: The delay. The speech lasts 30 minutes longer. What can wait, what cannot? Closed hot boxes above 60 °C: rice and chicken can wait 30 minutes. Vegetables are steamed only when you see the last speaker rise. Zobo stays in ice. Fruit is cut later. A good plan marks each dish with "waits" or "does not wait". Play it: an announcer calls three surprises, and groups move their pegs.
+
+Step 6: Time thieves. Collect and answer: searching keys (one board), double buying (one list), waiting for a decision (one leader), chatting at the wrong moment, too late a start, no sleep. Tired people drive and cut badly, so the plan also has a break and an end.
+
+Board summary:
+Time cannot be borrowed: one start, no second try
+Days: 14 agree, 7 final number, 3 dry goods, 1 prepare, 0 serve, + 1 return
+Rice: 30 + 60 + 15 + 30 + 25 + 20 = 180 minutes; for 11.00 begin at 8.00
+Longest path: the work that decides the whole time; watch it first
+ICT: calendar, shared list, alarm, message, map, photo; paper copy on the wall
+Mark: waits, does not wait. Hot above 60 °C
+One leader changes the plan; all answer "seen".
+[eval]1. Give three reasons for time management at events.
+2. What is done 7 days and what 1 day before the naming?
+3. A dish needs 25 minutes preparation, 70 cooking, 10 packing, 20 driving, 15 setting up and 10 air. When does the work begin for service at 1.00 p.m.?
+4. What is the longest path of a plan?
+5. Name four ICT tools and their use.
+6. The host is 40 minutes late. Which dish do you start only when he arrives, and why?
+Answers:
+1. Food is ready at the right moment, less stress and waste, more safety.
+2. 7 days: final number, orders, staff list; 1 day: vegetables, zobo, cutting, loading.
+3. 25 + 70 + 10 + 20 + 15 + 10 = 150 minutes; begin at 10.30 a.m.
+4. The chain of work that takes most time and decides when all is ready.
+5. For example calendar for days, shared list for tasks, alarm for the pot, message for changes.
+6. Steamed vegetables or fried food: they lose colour or crispness when they wait.
+[conc]Set the alarm again. When it rings, each group has to say in one breath what stands on its plan at this minute and who does it.
+[assi]1. Plan your next school morning backwards from the first bell, with ten minutes of air. Where is the longest path?
+2. Make a plan in days for a school prize giving with tea for 100 guests.
+3. Three dishes need 150, 95 and 125 minutes with everything. Service is at 6.30 p.m. When does each begin?
+Answers:
+3. 4.00 p.m., 4.55 p.m., 4.25 p.m.
+=== new 3 9
+cov: 10
+top: Entrepreneurship in Catering
+sub: Skills, ideas and testing a gap in the market
+min: 80
+care: Interviews are done in pairs, in daylight, near school and with leave. Students collect no money and give no private addresses or numbers.
+[obj]1. explain entrepreneurship and self-reliance.
+2. name eight skills of a catering entrepreneur and judge their level.
+3. find business ideas from problems.
+4. test an idea with a small survey and percentages.
+[mat]Paper slips, a sheet for each group, invented survey answers, chalk.
+[prev]Students can plan, cook, cost, serve and organise events.
+[intro]Tell of three neighbours at a new bus stop. "One says, there is nothing to eat here, what a place! One says, somebody should do something. The third buys two flasks and fifty cups." Ask, "What did the third see that the others also saw? And what did she do before buying five hundred cups?"
+[pres]Step 1: Words. An entrepreneur sees a need, takes a risk with care, and builds something that others gladly pay for. Self-reliance means living by one's skill and work, making decisions, and also helping others to work. It does not mean alone: every caterer needs suppliers, helpers, advice. A person employed by others can work with the same spirit.
+
+Step 2: Eight skills. Write them; each student marks privately 1 to 5.
+Cooking and hygiene; costing and records; planning time; selling and speaking; buying well; leading people; learning new things; staying calm and honest under pressure.
+Nobody has eight fives. Three ways to close a gap: learn, practise with somebody, find a partner. Turn to a neighbour and offer: "I am good at ..., I look for ..."
+
+Step 3: Ideas grow from problems. Groups write problems that they have seen, one on each slip, and turn each into an idea.
+"Night guards find nothing warm": soup in flasks at 9 in the evening.
+"Office people skip breakfast": pap and bean cakes in a box.
+"Guests with diabetes find only sweet drinks": water, unsweetened zobo.
+"Birthday cakes are too dear": small cakes by the piece.
+"Ripe plantain rots": plantain bread or chips.
+"Visitors ask for local food": a regional menu once a week.
+Other fields: school meals, juice bar, spice mixes, dried vegetables, hiring of plates, decorating, teaching.
+End of the first period.
+
+Step 4: Four filters. Each idea goes through Figure 1: Do people want it? Can we make it well and safely? Does it pay? Is it allowed and right (registration, health rules, neighbours, environment)? What falls through goes back to thinking and is not a failure.
+
+Step 5: Ask before you cook. The breakfast box: 40 office workers were asked (invented answers). 26 often come without breakfast; 18 would buy a box at ₦900; 9 only at ₦600; 13 not at all.
+26 ÷ 40 × 100 = 65%; 18 ÷ 40 × 100 = 45%
+18 + 9 + 13 = 40, all counted. Be careful: saying "I would buy" is cheap. Good sellers test with ten real boxes for a week and count again. Good questions are open: "What did you eat this morning?" is better than "Would you like my wonderful box?"
+Groups write five questions for their idea and ask another group.
+
+Step 6: Pitch. In one minute each group tells: the problem, for whom, our idea, why we, the first small test. The class gives one star and one question.
+
+Board summary:
+Entrepreneur: sees a need, takes a careful risk, builds something people gladly pay for
+Self-reliance: living by one's skill and work, deciding, and working with others
+Skills: cooking and hygiene, costing, time, selling, buying, leading, learning, calm honesty
+Ideas grow from problems.
+Four filters (Figure 1): wanted? can we? does it pay? allowed and right?
+Survey: 26 of 40 = 65% without breakfast; 18 of 40 = 45% would buy at ₦900
+First a small test, then a large pot
+[eval]1. What does an entrepreneur do?
+2. Explain self-reliance with an example from catering.
+3. Name five skills and one way to close a gap.
+4. Turn into an idea: "At the clinic, mothers wait for hours with small children and find only sweets."
+5. 54 of 90 students want fruit at break. What percentage is this?
+6. Why is a test with ten boxes better than a promise?
+Answers:
+1. He or she sees a need, takes a careful risk and builds something for which others gladly pay.
+2. For example a cook who sells lunch boxes, decides herself, and gives work to a helper.
+3. Any five of the eight; learn, practise or find a partner.
+4. For example a small stall with boiled eggs, bananas, pap and safe water.
+5. 54 ÷ 90 × 100 = 60%.
+6. People who pay show a real wish; words cost nothing.
+[conc]Back to the bus stop. What did the woman with the two flasks do before she bought five hundred cups? The class answers with the four filters.
+[assi]1. Interview a person who runs a small food business: idea, first day, hardest moment, advice. Write one page without the full name.
+2. Write ten problems that you see on your way to school and one catering idea for three of them.
+3. 75 people were asked: 45 would buy at ₦500, 21 at ₦700. Give both percentages. Which price brings more money if all keep their word?
+Answers:
+3. 60% and 28%; 45 × 500 = ₦22,500, 21 × 700 = ₦14,700: the price of ₦500, if food cost allows it.
+=== new 3 10
+cov: 10
+top: Entrepreneurship in Catering
+sub: A one-page business plan, break-even and a look back on the year
+min: 80
+care: All numbers are invented. Nobody borrows money because of this lesson. A real business needs registration, health checks and the advice of an adult who knows the trade.
+[obj]1. write a business plan on one page.
+2. calculate start-up money, break-even point and profit.
+3. compare ways to find the first money.
+4. show the main skills of the year in a short round.
+[mat]Sheet with nine fields for each group, squared paper, ruler, calculator, chalk.
+[prev]Students can find and test a business idea. They can cost a dish.
+[intro]Draw a boat on the board with the waterline. "This is a small business. Every month it takes in water: rent, phone, wages. Each box sold throws a bucket out. How many boxes must be sold until the boat floats?" Write the number that students guess for the breakfast boxes on the board.
+[pres]Step 1: One page. Nine fields: name; what we sell; to whom; what is special; where and how; who does what; start-up money; costs and price each month; dangers and plan B. A plan is not a promise to a bank; it is a talk with oneself on paper. Fill the first six fields for the breakfast box: pap or tea with bean cakes and an orange, brought to three offices by 8 o'clock, warm, clean, on time.
+
+Step 2: Start-up money. Two flasks ₦36,000; boxes and labels ₦14,000; stove and pot ₦45,000; first goods ₦15,000; registration and health check ₦20,000; reserve ₦20,000.
+36,000 + 14,000 + 45,000 + 15,000 + 20,000 + 20,000 = ₦150,000
+
+Step 3: Break-even. A box is sold for ₦900. Food, box and gas cost ₦540. So each box brings 900 - 540 = ₦360 towards the fixed costs. Fixed costs, which come whether one sells or not: transport ₦24,000, phone and data ₦6,000, helper ₦24,000: ₦54,000 a month.
+54,000 ÷ 360 = 150 boxes a month: here income and costs are equal. Draw Figure 1. Below 150 there is a loss, above it a profit.
+On 22 working days with 12 boxes: 22 × 12 = 264 boxes.
+Profit: 264 × 360 - 54,000 = 95,040 - 54,000 = ₦41,040. From this the owner is also paid. After how many months are the ₦150,000 earned back? 150,000 ÷ 41,040 = 3.7, so in the fourth month, if nothing is taken out. Compare with the guess on the board.
+End of the first period.
+
+Step 4: First money. Savings: slow, no debt. Family and friends: easy, but write it down. Cooperative or savings group: fair, rules. Bank or public loan scheme: larger, interest, papers. Customers who pay beforehand: good for events. Never: lenders who threaten, schemes that promise double money in a week. Start small, borrow little, keep business money and house money in two purses, write each day.
+
+Step 5: Groups finish their page. They take their idea of last week, choose price and costs, calculate contribution, break-even and profit for 20 days. Another group checks one sum and one danger: What if beans become dearer by 20%? For the box: food cost rises from 540 to 600, contribution 300, break-even 54,000 ÷ 300 = 180 boxes. Still floating at 264?
+
+Step 6: The year in six stations. Preparation and commodities; methods; costing and stores; dishes of Nigeria and the world; drinks and menus; events. Each group shows one skill in one minute: a cut on paper, a sum, a tray, a menu line, an alarm plan. The class thanks with one word. Clean the room together, as after every event.
+
+Board summary:
+One page: name, product, guests, what is special, place, people, start-up money, costs and price, dangers
+Start-up: ₦150,000
+Contribution = price - cost of one box = 900 - 540 = ₦360
+Break-even = fixed costs ÷ contribution = 54,000 ÷ 360 = 150 boxes
+Profit = 264 × 360 - 54,000 = ₦41,040 a month
+Money: savings, family, cooperative, bank, customers beforehand; no threatening lenders, no wonder schemes
+Two purses, daily records, small start
+[eval]1. Name six fields of a one-page business plan.
+2. What are fixed costs? Give two examples.
+3. Juice is sold at ₦500; it costs ₦300 to make. Fixed costs are ₦40,000 a month. Find the break-even point.
+4. What is the profit at 320 bottles?
+5. Name two good and one dangerous way of finding the first money.
+6. Why are business money and house money kept apart?
+Answers:
+1. Any six: name, product, guests, what is special, place, people, start-up money, costs and price, dangers.
+2. Costs that come whether one sells or not, for example rent, phone, wages of a helper.
+3. 500 - 300 = 200; 40,000 ÷ 200 = 200 bottles.
+4. 320 × 200 - 40,000 = ₦24,000.
+5. Good: savings, cooperative; dangerous: lenders who threaten or schemes with wonder gains.
+6. One sees whether the business earns or loses, and food for the family does not eat up the goods.
+[conc]Colour the boat above the waterline and write "264" into its sail. Every student signs the boat with one skill that he or she takes on board for SS 3 and for life.
+[assi]1. Write a clean copy of the business plan of your group. Show it to an adult who sells something and note the advice.
+2. Puff-puff: price ₦50, cost ₦28 a piece, fixed costs ₦11,000 a month. How many pieces must be sold to break even? What is the profit at 900 pieces?
+3. Choose one lesson of the year and teach it to somebody at home in ten minutes.
+Answers:
+2. 50 - 28 = ₦22; 11,000 ÷ 22 = 500 pieces; 900 × 22 - 11,000 = ₦8,800.

@@ -1,0 +1,77 @@
+@@ 2 4 | s1-further-maths-3-10 | Introduction to Operations Research I
+topic: Introduction to Operations Research I
+subtopic: Meaning, origin and steps; objective and constraints; kinds of models; a break-even model
+[objectives]
+1. explain what operations research (OR) is and how it began
+2. name the steps of an OR study in order
+3. name the objective and the constraints of a problem
+4. explain what a model is and name three kinds
+5. build, solve and test a break-even model
+[materials] Graph paper, ruler, a map or sketch of the school, a toy car or any small model, chairs for a queue
+[previous_knowledge] Students can plan with inequalities and the corners of a region, and know linear functions.
+[introduction] Let five students queue at your desk. "You need 1, 2, 3, 6 and 8 minutes. I can serve one at a time. In which order shall I call you, so that the total waiting time is smallest?" Longest first: 0 + 8 + 14 + 17 + 19 = 58 minutes. Shortest first: 0 + 1 + 3 + 6 + 12 = 22 minutes. "No new desk, no new worker, only a better decision. That is operations research."
+[presentation]
+Step 1: What it is. Operations research (OR) uses mathematics to find the best way of running something: a bank, a farm, a bus line. What we want to make as large or as small as possible is the objective. The limits of money, time, land and workers are the constraints. When Mama Ngozi planned her baking with inequalities, the profit P = 2x + 3y was the objective function, flour and oven time were the constraints, and the graph with its corners gave the best plan: that was OR already.
+
+Step 2: How it began. Shortly before and during the Second World War (1939 to 1945) teams of scientists in Britain studied the operations of the forces: where to place radar, how large a convoy of ships should be. They could not send more ships, but they could use them better. After the war industry took over the idea; in 1947 George Dantzig found the simplex method for linear programming. Today airlines, hospitals and banks use OR.
+
+Step 3: The steps. Draw Figure 1. Example: a school buys bread for 600 boarders.
+1. Formulate the problem: least cost; bread by 6 a.m.
+2. Build a model. 3. Solve it.
+4. Test it: does it fit what really happens?
+5. Put it into practice, watch it, change it when conditions change.
+Common mistake: stopping at step 3.
+End of the first period.
+
+Step 4: Models. Show a toy car, a sketch of the school and the formula d = 60t. Each stands for something real and leaves many things out. A model is a simplified picture of a real thing, made for a purpose. Three kinds:
+Iconic: looks like the thing: a model house, a globe.
+Analogue: something else behaves in the same way: the column in a thermometer stands for temperature.
+Symbolic: letters, equations, inequalities. OR uses this kind most.
+Advantages: cheap, quick, without danger. Limit: only as good as its assumptions.
+
+Step 5: Break-even. Hauwa makes soap. Rent and tools cost 30,000 naira a month; the material for one bar costs 200 naira; she sells a bar at 350 naira. How many must she sell so that she does not lose?
+x = number of bars; assumption: she sells all bars
+Cost C = 30,000 + 200x, income R = 350x
+Profit P = R − C = 150x − 30,000
+Break-even, R = C: 150x = 30,000, x = 200 bars. Draw Figure 2: left of 200 the cost line is higher, loss; right of it profit.
+For a profit of 45,000 naira: 150x = 75,000, x = 500 bars.
+Common mistake: leaving the fixed cost out because "it is already paid".
+
+Step 6: Testing. She sold 400 bars and earned 24,000 naira, not 30,000. Why? Suppose 5% of the bars are spoilt: R = 350 × 0.95x = 332.5x, P = 132.5x − 30,000; for x = 400: 23,000. Now the model is closer. Model, test, improve: a cycle.
+
+Board summary:
+Operations research (OR): mathematical methods for finding the best decision under limits
+Objective: what is to be greatest or least. Constraints: the limits.
+Origin: teams of scientists in Britain at the time of the Second World War; later industry; simplex method 1947
+Steps: 1. formulate 2. build a model 3. solve 4. test 5. put into practice and watch
+Model: a simplified picture of reality, made for a purpose
+Kinds: iconic (looks like it), analogue (behaves like it), symbolic (mathematics)
+Break-even: income = cost
+C = 30,000 + 200x, R = 350x, P = 150x − 30,000; break-even at x = 200
+Profit 45,000: x = 500
+A model is only as good as its assumptions.
+[evaluation]
+1. Explain "operations research" in one sentence.
+2. Name the five steps of an OR study in order.
+3. A bakery wants the greatest profit with 200 kg of flour and 8 hours of oven time. Name the objective and the constraints.
+4. State the kind of model: (a) a globe (b) a bar chart of sales (c) A = πr².
+5. C = 12,000 + 80x, R = 140x. Find the break-even point and the profit for x = 350.
+6. In question 5 the selling price falls to 120 naira. Find the new break-even point.
+Answers:
+1. For example: the use of mathematical methods to find the best way of running something under given limits.
+2. Formulate, build a model, solve, test, put into practice and watch
+3. Objective: profit; constraints: flour at most 200 kg, oven at most 8 hours
+4. (a) iconic (b) analogue (c) symbolic
+5. 60x = 12,000, x = 200; 21,000 − 12,000 = 9,000
+6. 40x = 12,000, x = 300
+[conclusion] Return to the queue. "Shortest first saves waiting time. Is it always fair?" (Someone with a long job may wait for ever; a sick person must come first.) "So who decides in the end?" (A human being who knows the model and the people.)
+[assignment]
+1. Halima hires a room for 8,000 naira and makes meat pies for 150 naira each, which she sells for 400 naira. Build the model, find the break-even point and the profit for 100 pies.
+2. Change the model of question 1 if 10 of the 100 pies stay unsold.
+3. Four customers need 7, 2, 5 and 4 minutes. Find the total waiting time for the best and for the worst order.
+4. Describe a waste of time or money in your school or market and write the objective and two constraints of a better plan.
+Answers:
+1. P = 250x − 8,000; 32 pies; 17,000 naira
+2. Income 90 × 400 = 36,000, cost 23,000, profit 13,000
+3. 2, 4, 5, 7: 0 + 2 + 6 + 11 = 19 minutes; 7, 5, 4, 2: 0 + 7 + 12 + 16 = 35 minutes
+4. Students' own work

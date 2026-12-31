@@ -1,0 +1,76 @@
+=ad s1-visual-art-1-08 1 1 | Perspective
+@P From SS 1 students can draw a room and a tiled floor with one vanishing point.
+=ad s2-visual-art-1-04 1 2 | Perspective
+@P Students can draw a box and a simple building with two vanishing points.
+=keep s2-visual-art-1-05 1 3 | Perspective
+=ad s2-visual-art-1-06 1 4 | Nature Study
+@P Students know nature study from SS 1 and can construct depth.
+=keep s2-visual-art-1-08 1 5 | Still Life Painting
+=keep s2-visual-art-1-02 1 6 | Figure Painting
+=ad s2-visual-art-1-03 1 7 | Figure Painting
+@P Students know the proportions of the body at four ages. New today: the line of action, balance with a load and the tube method.
+=ad s3-visual-art-1-03 1 8 | Figure Painting | Figure Painting | Painting from life: a portrait in colour
+@P Students know the proportions of head and body, mix colours and can draw five tones.
+=keep s2-visual-art-1-09 1 9 | Imaginative Painting Composition
+=ad s2-visual-art-1-10 1 10 | Imaginative Painting Composition
+@P Students have a planned drawing of a market scene and know from painting how colours are mixed and how air makes far things pale.
+=new 1 11 80 | Composition with Geometric Shapes 2D and 3D | Composition with Geometric Shapes | From a sheet of squares and circles to a small city of solids
+@O name plane shapes and solids and match them.
+compose with plane shapes by five actions.
+draw nets of a cuboid and a square pyramid and build the solids.
+calculate the card needed for a solid.
+arrange solids to a composition that is good from all sides.
+@M Coloured or black paper, thin card, ruler, compass or lids, scissors with round points, glue, pencil, a torch or the light of a window.
+@P Students can compose with thirds and balance and draw boxes and circles in depth.
+@I Put a tin, a matchbox, a ball and a funnel of paper on the table and light them from the side. "The shadow on the wall shows a rectangle, a circle, a triangle. Which thing made which?" Turn the tin: its shadow changes from circle to rectangle. "One solid carries several plane shapes in it. Today we compose with both."
+@S Step 1: Words. A geometric shape can be built with ruler and compass. Plane shapes (2D) have length and width: circle, square, rectangle, triangle, hexagon. Solids (3D) have depth too: sphere, cube, cuboid, cylinder, cone, pyramid. Match: circle and sphere, square and cube, triangle and cone or pyramid. Look for solids in the town: water tank, silo, block, roof, minaret or tower.
+
+Step 2: Five actions. Give every pair the same poor kit: one circle, two squares, three triangles cut from dark paper. Draw Figure 1 and let them try each action on a white sheet of 20 cm × 20 cm.
+Repeat: equal shapes in a row give rhythm.
+Overlap: one shape covers part of another; depth begins.
+Turn: a square on its corner is awake, on its side it sleeps.
+Grow: small, middle, large gives distance or movement.
+Cut: take a piece out; the empty form speaks too.
+Then choose one theme, "crowd", "balance" or "fall", and glue. Only the kit may be used; no picture of a thing.
+
+End of the first period.
+
+Step 3: From net to solid. A net is the flat plan of a solid. Cuboid of 6 cm × 4 cm × 10 cm: four walls in a row, 6, 4, 6 and 4 cm wide and 10 cm high, base and top of 6 cm × 4 cm, tabs of 1 cm. Draw Figure 2. Card without tabs: 2 × (6 × 4 + 6 × 10 + 4 × 10) = 2 × (24 + 60 + 40) = 248 cm². Pyramid: a square of 6 cm with a triangle, 6 cm wide and 7 cm high, on each side: 6 × 6 + 4 × 6 × 7 ÷ 2 = 36 + 84 = 120 cm². Draw, score along a ruler with a blunt point, cut, fold, glue. A cylinder is a rolled rectangle; a cone is a piece of a circle.
+
+Step 4: A city of six. Groups put six or seven solids on a base of 30 cm × 30 cm. Use the five actions again, now in space. Rules: one highest solid, not in the middle; heights in three steps; no two gaps equal; a way for the eye to walk through. Turn the base by a quarter each time: it must be good from four sides.
+
+Step 5: Light is a colour. Switch on the torch or go to the window. Side light gives three tones on a cube and long shadows. The shadows belong to the composition. Students draw their city for ten minutes from one side, only with three tones.
+
+Step 6: Compare. "What can the flat work do that the city cannot?" (It has one fixed view.) "And the other way round?" (It changes with each step.) Architects, set designers and makers of packages think in both.
+
+Board summary:
+Plane shapes (2D): circle, square, rectangle, triangle, hexagon.
+Solids (3D): sphere, cube, cuboid, cylinder, cone, pyramid.
+Five actions (Figure 1): repeat, overlap, turn, grow, cut.
+Net: flat plan of a solid.
+Cuboid 6 × 4 × 10 cm (Figure 2): 2 × (24 + 60 + 40) = 248 cm² of card, without tabs.
+Pyramid: 36 + 4 × 21 = 120 cm².
+Composition in space: one highest solid, three heights, unequal gaps, good from four sides.
+Light and shadow belong to it.
+@E 1. What is the difference between a plane shape and a solid?
+2. Which solids belong to the circle and to the triangle?
+3. Name the five actions.
+4. What is a net?
+5. How much card, without tabs, needs a cube with edges of 5 cm?
+6. Why should not all solids of a composition have the same height?
+7. What does a square on its corner express, compared with one on its side?
+Answers:
+1. A plane shape has length and width, a solid has depth as well.
+2. Circle: sphere (also cylinder, cone); triangle: cone, pyramid.
+3. Repeat, overlap, turn, grow, cut.
+4. The flat plan from which a solid is folded.
+5. 6 × 5 × 5 = 150 cm².
+6. The eye finds no main point and no rhythm.
+7. It looks awake and full of movement; on its side it looks calm.
+@C Darken the room a little and let one torch travel round the best city like the sun. The class says "now" when its shadow is most beautiful.
+@A 1. Make two compositions with one circle and four equal rectangles: one calm, one wild.
+2. Draw the net of a box of 8 cm × 5 cm × 3 cm and calculate the card without tabs.
+3. Draw a building of your town only from geometric solids and write their names on it.
+Answers:
+2. 2 × (8 × 5 + 8 × 3 + 5 × 3) = 2 × (40 + 24 + 15) = 158 cm².
+@W Card is cut with round-pointed scissors; score with a used pen without ink and not with a blade. The torch is not shone into eyes, and nobody looks into the sun. Glue without strong smell is enough.

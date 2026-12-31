@@ -1,0 +1,496 @@
+@@ 1 10 | new | Mechanical Engineering Drawing 1
+topic: Machine Drawing
+subtopic: Conventional signs: threads, springs, gears, bearings, knurls and broken lengths
+[objectives]
+1. explain why engineers use agreed signs instead of true pictures.
+2. draw the signs for thread, spring, gear and rolling bearing.
+3. shorten a long part with break lines.
+4. calculate the three circles of a spur gear.
+[materials] Drawing instruments, A4 paper, a bolt, a spring from a ball pen, a bicycle wheel or gear, an old bearing if there is one.
+[previous_knowledge] Students can draw full and half sections and know the kinds of lines.
+[introduction] Write a capital letter A on the board and ask: "Is this a picture of the sound?" No, it is a sign that everybody has agreed on. Now show the spring of a ball pen. "Draw it exactly in one minute." Stop them after a minute and laugh together. "Machine drawing has its own alphabet. Today you learn six letters."
+[presentation]
+Step 1: Why signs? A thread, a spring or a gear repeats one shape many times. To draw each turn costs time and tells nothing new. The sign shows only size and place; the rest stands in words or in a table. Rule: use the sign that the standard of the drawing gives, and the same sign on the whole sheet.
+
+Step 2: The six signs. Draw Figure 1, one box after the other. Show the real thing first, then the sign.
+1. Outside thread: thick line for the major diameter, thin line for the minor diameter, thick line at the end of the thread.
+2. Spring: a few turns at each end as straight slanting lines; between them only thin chain lines where the turns are left out.
+3. Spur gear: tip circle thick, pitch circle as a thin chain line. The teeth are not drawn.
+4. Rolling bearing: the outline with a cross inside each cut half. The cross shows that something can roll here.
+5. Knurl, the rough grip on a round handle: crossed thin lines on a small part of the surface.
+6. Broken length: a long rod is cut out in the middle; the dimension still gives the full length.
+End of the first period.
+
+Step 3: Three circles of a gear. A gear is known by the number of teeth z and the module m, a size in millimetres that both gears of a pair must share.
+Pitch circle = m × z. Here the gears roll on each other.
+Tip circle = m × (z + 2).
+Root circle = m × (z - 2.5).
+Example m = 3 mm, z = 24: pitch circle 72 mm, tip circle 78 mm, root circle 64.5 mm.
+Two gears with z = 24 and z = 40, both m = 3 mm: distance of the shafts = 3 × (24 + 40) ÷ 2 = 96 mm.
+
+Step 4: The pair of gears. Draw Figure 2 at scale 1:2.
+1. Centre line, both centres 96 mm apart (48 mm on paper).
+2. Pitch circles as chain lines, 72 and 120 mm. They must touch in one point.
+3. Tip circles 78 and 126 mm, thick. They cross each other a little: there the teeth sit in each other's gaps.
+4. Bores of 20 and 30 mm with their centre lines.
+Common mistake: the tip circles are made to touch. Then the teeth would never meet.
+
+Step 5: Read a drawing. Point at a sign on the board; the class says name and one thing that the sign does NOT tell. Thread: it does not tell the pitch. Spring: not the number of turns. Gear: not the number of teeth. So write it: "M16", "8 turns, wire 2 mm", "z = 24, m = 3".
+Fast students draw the sign of a rod with a square end: two thin crossing diagonals on a flat face.
+
+Board summary:
+Signs show size and place; words and tables give the rest (Figure 1)
+Thread: thick major, thin minor diameter. Spring: end turns only
+Gear: tip circle thick, pitch circle chain line, no teeth
+Rolling bearing: outline with a cross. Knurl: crossed thin lines
+Long part: break lines, but full dimension
+Pitch circle m × z; tip circle m × (z + 2); root circle m × (z - 2.5)
+m = 3, z = 24: 72, 78 and 64.5 mm
+Distance of shafts: m × (z1 + z2) ÷ 2 = 96 mm; pitch circles touch (Figure 2)
+[evaluation]
+1. Give two reasons for using conventional signs.
+2. Which circle of a gear is drawn as a thin chain line?
+3. What does a cross inside a small rectangle on a shaft mean?
+4. A gear has m = 2 mm and z = 30. Calculate pitch circle and tip circle.
+5. This gear turns with a gear of 50 teeth. How far apart are the shafts?
+6. A rod of 900 mm is drawn with a break. Which length do you write?
+7. Name one thing about a spring that the sign does not show.
+Answers:
+1. They save time; everybody reads them in the same way.
+2. The pitch circle.
+3. A rolling bearing.
+4. 60 mm; 64 mm.
+5. 2 × (30 + 50) ÷ 2 = 80 mm.
+6. 900 mm.
+7. For example the number of turns.
+[conclusion] Play a quick round: the teacher holds up bolt, spring, wheel and bearing; the student who is called draws the sign on the board in ten seconds.
+[assignment]
+1. Draw a pair of gears with m = 4 mm, z = 15 and z = 25 at scale 1:1. Calculate all pitch and tip circles first.
+2. Draw a rod of 25 mm diameter and 600 mm length with an M16 thread of 40 mm at one end and a knurl at the other, shortened with a break.
+3. Find a machine at home or in a workshop, for example a grinder or a bicycle. Name four parts for which there is a sign.
+Answers:
+1. Pitch circles 60 and 100 mm, tip circles 68 and 108 mm, shafts 80 mm apart.
+
+@@ 1 11 | new | Mechanical Engineering Drawing 1
+topic: Machine Drawing
+subtopic: Materials of machine parts; limits and fits with a shaft of 50 mm
+[objectives]
+1. choose a material for a machine part and give a reason.
+2. calculate limits and tolerance of a size.
+3. tell clearance, interference and transition fit apart by sum.
+4. write limits on a drawing.
+[materials] Pieces of cast iron, mild steel, brass, aluminium and plastic if possible; a jar with a lid, a pen with a cap, a drawing pin; drawing instruments.
+[previous_knowledge] Students can draw a section and know the signs for thread, gear and bearing.
+[introduction] Pass round a pen with its cap and a jar with a loose lid. "Which one shall slide, which one shall hold?" Then: "I order a shaft of exactly 50 millimetres. Can any workshop make it?" Whatever they say, ask how they would prove it. "Nobody can make exactly 50, and nobody needs it. We only have to say how wrong it may be."
+[presentation]
+Step 1: What is it made of? The material stands in the parts list. Put this table on the board:
+Cast iron: easy to pour into shapes, takes shaking, breaks under a blow. Machine beds, vee-blocks, brake drums.
+Mild steel: tough, can be bent and welded. Bolts, plates, shafts for light work.
+Steel with more carbon: can be hardened. Springs, cutting tools.
+Bronze and brass: slide well on steel, do not rust. Bushes, taps.
+Aluminium: light, about a third of the weight of steel. Housings, pots.
+Plastic: quiet, needs little oil, melts early. Small gears, handles.
+Ask for each bench one part: "Why not of glass?"
+
+Step 2: Words for sizes. Basic size: 50 mm. Upper limit: largest size allowed. Lower limit: smallest size allowed. Tolerance = upper limit - lower limit. One thousandth of a millimetre is a micrometre (µm); a hair is roughly 70 µm thick.
+Example: a hole 50 H7 may be from 50.000 to 50.025 mm. Tolerance 0.025 mm = 25 µm.
+Capital letter: hole. Small letter: shaft. The number tells how fine the work is: the smaller, the finer. With H the hole begins at the basic size.
+End of the first period.
+
+Step 3: Three shafts for one hole. Draw Figure 1, the bars. The zero line is 50 mm.
+Shaft f7: 49.950 to 49.975 mm. Always smaller than the hole: clearance fit.
+Smallest gap: 50.000 - 49.975 = 0.025 mm. Largest gap: 50.025 - 49.950 = 0.075 mm.
+Shaft p6: 50.026 to 50.042 mm. Always larger than the hole: interference fit.
+Smallest overlap: 50.026 - 50.025 = 0.001 mm. Largest: 50.042 - 50.000 = 0.042 mm. It must be pressed in.
+Shaft k6: 50.002 to 50.018 mm. It can be a little gap or a little overlap: transition fit.
+Rule for sums: smallest gap = smallest hole - largest shaft; largest gap = largest hole - smallest shaft.
+
+Step 4: Where is it used? Clearance: a shaft that turns in an oiled bush. Transition: a wheel on a key that shall sit straight and can still be taken off. Interference: a bush in its housing.
+Class activity: pen and cap, drawing pin in wood, lid on jar, wheel on axle. Students name the fit.
+
+Step 5: On the drawing. Draw Figure 2: a bush pressed into a housing, a shaft turning in the bush. The outer diameter gets the fit H7/p6, the bore H7/f7. In workshops without tables we write the limits as numbers, the larger one above.
+Common mistake: a narrow tolerance everywhere. Each step finer costs more. A gate hinge does not need micrometres.
+
+Board summary:
+Cast iron: pours well, breaks; steel: tough; bronze: slides; aluminium: light; plastic: quiet
+Tolerance = upper limit - lower limit; 1 µm = 0.001 mm
+Capital letter hole, small letter shaft; H begins at the basic size
+50 H7: 50.000 to 50.025 mm (Figure 1)
+f7 clearance: gap 0.025 to 0.075 mm
+k6 transition: small gap or small overlap
+p6 interference: overlap 0.001 to 0.042 mm
+Turning shaft: clearance; pressed bush: interference (Figure 2)
+As fine as needed, never finer
+[evaluation]
+1. Which material would you choose for a bush, and why?
+2. A size has the limits 30.10 and 29.95 mm. What is the tolerance?
+3. What do the capital letter and the small letter in H7/f7 stand for?
+4. Hole 80.00 to 80.03 mm, shaft 79.94 to 79.97 mm. Calculate the smallest and the largest gap.
+5. Which kind of fit is it in question 4?
+6. Hole 20.00 to 20.02 mm, shaft 20.01 to 20.03 mm. Which kind of fit is it?
+Answers:
+1. Bronze, because it slides well on steel and does not rust.
+2. 0.15 mm.
+3. Capital letter: hole; small letter: shaft.
+4. 80.00 - 79.97 = 0.03 mm; 80.03 - 79.94 = 0.09 mm.
+5. Clearance fit.
+6. Transition fit: with a hole of 20.02 and a shaft of 20.01 there is a gap, with 20.00 and 20.03 an overlap.
+[conclusion] Return to the pen and the jar. Students say clearance or interference, and what would happen if the two were exchanged: a cap that falls off, a lid that nobody can open.
+[assignment]
+1. A hole is 60.00 to 60.03 mm. Give the limits of a shaft with a tolerance of 0.02 mm so that the smallest gap is 0.03 mm.
+2. Calculate the largest gap of task 1.
+3. Make a table of five parts of a bicycle with material and reason.
+Answers:
+1. Largest shaft 60.00 - 0.03 = 59.97 mm, smallest 59.95 mm.
+2. 60.03 - 59.95 = 0.08 mm.
+
+@@ 2 4 | new | Mechanical Engineering Drawing 3
+topic: Assembly Drawing
+subtopic: A flange coupling that joins two shafts: sectional assembly, balloons and parts list
+[objectives]
+1. put single parts together in the right order on paper.
+2. draw a sectional assembly with correct hatching.
+3. number the parts and write a parts list.
+4. check the room for bolts and spanner by sum.
+[materials] Drawing instruments, A4 paper, two sticks of the same thickness, two round tin lids, four small bolts, coloured pencils in two colours.
+[previous_knowledge] Students can draw bolts, nuts and keys, know which parts are not hatched and can calculate a fit.
+[introduction] Hold two sticks end to end. "This one belongs to the motor, that one to the pump. The motor turns. How do we make the pump turn with it?" Glue, tape and nails are offered. "And on Friday the pump goes to be repaired, and the motor stays here." So the joint must hold and must open again. Push a tin lid on each stick and hold the lids together: that is the idea of today's part.
+[presentation]
+Step 1: Know the parts. Sketch each part on the board with its sizes:
+1 Shaft, mild steel, Ø32; two pieces, one from each side.
+2 Flange, cast iron, two pieces: disc Ø120 × 12 mm, hub Ø60; the whole flange is 36 mm long, bore Ø32.
+3 Key, steel, two pieces: 8 mm wide, 5.3 mm thick, 34 mm long.
+4 Bolt M10 with nut, steel, four pieces, on a circle of 92 mm.
+5 Washer, steel, four pieces: Ø20 × 1.5 mm.
+Ask: "Which way does the turning go?" (Shaft, key, flange, bolts, flange, key, shaft.) Trace it with the finger.
+
+Step 2: Check by sum BEFORE you draw.
+Bolt: 12 + 12 + 1.5 + nut 8 + end 5 = 38.5 mm; take 40 mm.
+Nut: 15 mm across the flats, 15 ÷ cos 30° = 17.3 mm across the corners, so it reaches 8.7 mm from its axis.
+From the bolt axis to the hub: 46 - 30 = 16 mm. Room left: 16 - 8.7 = 7.3 mm, enough for a spanner.
+From the bolt axis to the edge: 60 - 46 = 14 mm, also more than 8.7 mm.
+Ask: "What if the bolts sat on a circle of 76 mm?" (38 - 30 - 8.7 is less than nothing: the nut would hit the hub.)
+End of the first period.
+
+Step 3: Draw from the inside out. Draw Figure 1, section along the axis.
+1. Axis, and the upright line where both flanges meet.
+2. Both shafts; their ends stay 2 mm apart in the middle.
+3. Keys, half in the shaft and half in the hub.
+4. Flanges, above and below the axis.
+5. Bolt axes 46 mm from the main axis; bolts, washers, nuts.
+6. Hatching: left flange one way, right flange the other way. Shafts, keys, bolts, washers and nuts are not hatched, because the cut runs along these solid parts.
+Four bolts at equal distances: the plane goes through two of them.
+Common mistake: both flanges hatched in the same direction, so they look like one casting.
+
+Step 4: Balloons and parts list. Every part gets a number in a circle with a thin line that ends in a dot inside the part. The lines do not cross, the circles stand in rows. Draw Figure 2: the parts list above the title block, number 1 at the bottom, so that more parts can be added.
+Columns: number, name, quantity, material.
+
+Step 5: Read it backwards. Pairs write the order of taking apart: nuts and washers, bolts, move the motor away, pull the flange, take out the key. Which part would break first if the pump got stuck? A good design lets a cheap part fail, a key or a bolt, not the shaft.
+In real life a guard covers the coupling: turning bolts catch clothes. On an assembly drawing only main sizes are written: total length, largest diameter, shaft. Each single part has its own drawing.
+
+Board summary:
+Assembly drawing: shows how parts fit and work together
+Way of the turning: shaft, key, flange, bolts, flange, key, shaft
+Sums first: bolt 38.5 mm, take 40 mm; room for the spanner 7.3 mm
+Draw from the inside out: shafts, keys, flanges, bolts (Figure 1)
+Neighbours are hatched in opposite directions
+Not hatched: shafts, keys, bolts, nuts, washers
+Balloon: circle with number, thin line, dot in the part
+Parts list: number, name, quantity, material; begins at the bottom (Figure 2)
+Only main dimensions; each part has its own drawing
+[evaluation]
+1. What does an assembly drawing show that a drawing of one part cannot show?
+2. Through which parts does the turning go from one shaft to the other?
+3. Why are the shafts not hatched here?
+4. What information stands in a parts list?
+5. The flanges are made 15 mm thick instead of 12 mm. Which length does the sum for the bolt give now?
+6. Why are the two flanges hatched in different directions?
+Answers:
+1. How the parts fit together and in which order.
+2. Key, flange, bolts, flange, key.
+3. They are solid parts that are cut along their axis.
+4. Number, name, quantity and material of each part.
+5. 15 + 15 + 1.5 + 8 + 5 = 44.5 mm.
+6. So that the reader sees two parts and not one.
+[conclusion] Two students hold the sticks with the lids again. One names a part of the drawing, the other shows where it would sit. The class checks that no number of the parts list is left out.
+[assignment]
+1. Complete the sheet with title block, parts list and three main dimensions.
+2. Draw one flange alone as a workshop drawing: full section and end view with the four holes, with all dimensions.
+3. Plan a coupling for shafts of 40 mm: hub 72 mm, bolts M12 with 18 mm across the flats. Find a bolt circle that leaves at least 6 mm for the spanner.
+Answers:
+2. The holes for the bolts are 11 mm wide, at 90° to each other on a circle of 92 mm.
+3. Half across the corners 18 ÷ cos 30° ÷ 2 = 10.4 mm; radius at least 36 + 10.4 + 6 = 52.4 mm, so for example a circle of 106 mm.
+
+@@ 2 5 | new | Mechanical Engineering Drawing 4
+topic: Brackets
+subtopic: Working drawing of a ribbed wall bracket with section A-A
+[objectives]
+1. explain what plate, shelf and rib of a bracket do.
+2. draw the bracket in third angle with a sectional front view.
+3. use the rule that a rib is not hatched when it is cut along.
+4. calculate the mass of the bracket from the drawing.
+[materials] Drawing instruments, A4 paper, stiff cardboard, scissors, glue, a small bag of sand or a book as a load.
+[previous_knowledge] Students can draw three views in third angle and full sections, and know bolts in their holes.
+[introduction] Fold a strip of card to an L, hold it against the wall and lay a book on it. It bends. Now glue a triangle of card into the corner and try again. "One small triangle, and it carries the book. Where do you see this triangle at school?" (Shelf, water tank stand, bus shelter.) "Today we draw the real one, so that a foundry could make it."
+[presentation]
+Step 1: The job of each part. The plate goes to the wall and takes two bolts. The shelf carries the load. The rib stops the shelf from bending down: it is pressed along its slope. Without a rib the shelf would have to be much thicker and heavier.
+
+Step 2: Sizes. All parts are 60 mm wide, material cast iron.
+Plate: 12 mm thick, 90 mm high.
+Shelf: 12 mm thick, at the top, reaching 80 mm from the wall.
+Rib: 10 mm thick, in the middle of the width, from the shelf 70 mm from the wall down to the plate, 20 mm above the lower edge. It slopes at 45°, because 70 - 12 = 58 and 78 - 20 = 58.
+Holes: two of Ø11 in the plate, 40 mm above the lower edge; two of Ø9 in the shelf, 52 mm from the wall. All holes lie 15 mm from the side edges, so 30 mm apart.
+
+Step 3: Three views. Draw Figure 1, third angle: plan above, view from the right on the right. Paper: 80 + 20 + 60 = 160 mm wide, 60 + 20 + 90 = 170 mm high.
+1. View from the right first, it shows the holes of the plate as circles and the rib as a narrow strip.
+2. Plan: shelf 80 × 60 mm with two circles; the rib and the plate below are hidden.
+3. Front view as section A-A. The cutting plane runs along the middle of the width, that means along the rib.
+End of the first period.
+
+Step 4: The rule of the rib. The plane goes through the rib, but we do NOT hatch it. If everything were hatched, the bracket would look like one massive wedge. So: plate and shelf hatched as one piece, rib white, with its outline.
+Compare: if the same rib is cut ACROSS, it is hatched.
+The holes do not lie in the plane A-A, so the section does not cut them. We show only their centre lines.
+Mark the plane in the plan: chain line, thick at the ends, arrows in the direction in which we look, letters A.
+
+Step 5: Mass. Volume without holes: plate 1.2 × 6 × 9 = 64.8 cm³; shelf 6.8 × 6 × 1.2 = 48.96 cm³; rib 5.8 × 5.8 ÷ 2 × 1 = 16.82 cm³. Together 130.6 cm³.
+Holes: 2 × 0.95 × 1.2 + 2 × 0.636 × 1.2 = 3.8 cm³. Rest 126.8 cm³.
+Cast iron 7.2 g per cm³: 126.8 × 7.2 = 913 g, a little over 0.9 kg.
+Ask: "How much of it is the rib?" (About one eighth. It gives most of the stiffness for little iron.)
+Dimensions: total sizes outside, holes in the view where they are circles.
+
+Board summary:
+Bracket: holds a part away from a wall. Plate, shelf, rib
+Third angle: plan above, view from the right on the right (Figure 1)
+Section A-A along the rib: rib NOT hatched; plate and shelf hatched
+Rib cut across: hatched
+Cutting plane: chain line, thick ends, arrows, letters A
+Holes dimensioned where they are circles
+Rib 58 mm × 58 mm, 45°
+Volume 126.8 cm³ × 7.2 g = 913 g
+[evaluation]
+1. What is the job of the rib?
+2. Why is the rib not hatched in section A-A?
+3. When would the same rib be hatched?
+4. In which view are the holes of the plate dimensioned?
+5. Calculate the volume of a shelf 100 mm long, 50 mm wide and 10 mm thick in cm³.
+6. What is its mass in aluminium, 2.7 g per cm³?
+Answers:
+1. It stops the shelf from bending under the load.
+2. It is cut along; hatched, it would look like a massive wedge.
+3. When the plane cuts across it.
+4. In the view from the right, where they are circles.
+5. 10 × 5 × 1 = 50 cm³.
+6. 135 g.
+[conclusion] Load the card bracket until it fails and look where it tears. Compare with the drawing: which place would you make thicker? Usually it is the corner between plate and shelf, and there castings get a rounding.
+[assignment]
+1. Finish the working drawing with dimensions, title block and the sign of third angle.
+2. Draw a section across the rib, 30 mm below the top, seen from above.
+3. Change the bracket for a load twice as heavy. Sketch it and give a reason for each change.
+Answers:
+2. Two hatched areas that are joined: the plate 60 × 12 mm and the rib 10 mm thick, standing out from the plate by 70 - 18 - 12 = 40 mm.
+
+@@ 2 6 | new | Mechanical Engineering Drawing 4
+topic: Vee-Block and Clamp
+subtopic: Drawing the set with a round bar in it; the height of the bar
+[objectives]
+1. explain why a vee holds a round bar better than a flat table.
+2. draw a vee-block with its clamp and a bar.
+3. calculate the height of the bar in the vee.
+4. find the largest bar that the block can take.
+[materials] Drawing instruments, A4 paper, a folded card as a vee, a tin or a round stick, a workshop vee-block if there is one.
+[previous_knowledge] Students can draw working drawings with sections and the sign for threads, and know √2 = 1.414.
+[introduction] Lay a round stick on the table and try to draw a straight line along it. It rolls away. Now lay it into the fold of an open card. "Two lines hold it, and it always lies in the middle, thick or thin. Who has seen this in a workshop?" Marking out, drilling across a shaft, measuring whether a bar is round: always the same block.
+[presentation]
+Step 1: The block. Cast iron, the working faces made very flat. Width 70 mm, height 60 mm, length 50 mm. The vee has 90° and is 50 mm wide at the top, so it is 25 mm deep. At its bottom a narrow slot of 4 mm width, so that the corner of a tool or a little dirt does not matter. On both sides a groove, 10 mm high and 8 mm deep, its lower edge 15 mm above the ground: here the clamp takes hold.
+
+Step 2: Draw the block. Draw Figure 1, left. Front view first, for it shows the vee.
+1. Centre line, outline 70 × 60 mm.
+2. From the top 25 mm to each side of the centre; lines at 45° with the set square meet 25 mm deep.
+3. Slot, 4 mm wide and 5 mm deeper than the point of the vee.
+4. Grooves.
+View from the left, on the right in first angle: the outline 50 × 60 mm, the groove as two full lines, the bottom of the vee and of the slot as broken lines.
+End of the first period.
+
+Step 3: Where does the bar lie? The bar touches both faces. The centre, the point of the vee and the touching point make a triangle with 45°. So the centre lies r × √2 above the point of the vee.
+Bar Ø30: r = 15 mm, 15 × 1.414 = 21.2 mm. Point of the vee 60 - 25 = 35 mm above the ground. Centre: 35 + 21.2 = 56.2 mm. Top of the bar: 56.2 + 15 = 71.2 mm.
+The touching points lie r ÷ √2 = 10.6 mm to each side of the middle.
+Largest bar: the touching points may go to the edge, 25 mm from the middle: r = 25 × 1.414 = 35.4 mm, so about Ø70.
+
+Step 4: The clamp. Draw Figure 2. A frame of steel, 10 mm thick, goes round block and bar. Its two feet reach into the grooves. A screw M10 comes through the top bar and presses on the bar from above. Draw in this order: block, bar with its centre from Step 3, frame, screw.
+The bar is cut across, so hatch it. The screw is shown with the sign for threads.
+Common mistake: the bar floats above the vee or cuts into it. Calculate the centre, never guess.
+
+Step 5: Use it safely. Block and clamp sit on the table of a drilling machine. The clamp holds the bar in the block; the block itself must be held as well. Never hold work by hand under a drill. Pairs explain to each other why vee-blocks are sold in equal pairs. (A long shaft needs two supports of the same height.)
+
+Board summary:
+Vee-block: holds round bars in the middle; used for marking, drilling, measuring
+Block 70 × 60 × 50, vee 90°, 50 mm wide, 25 mm deep, slot 4 mm, side grooves (Figure 1)
+Centre of the bar above the point of the vee: r × √2
+Ø30: 15 × 1.414 = 21.2 mm; centre 56.2 mm, top 71.2 mm above the ground
+Touching points: r ÷ √2 from the middle
+Largest bar: r = 25 × 1.414 = 35.4 mm, about Ø70
+Clamp: frame, feet in the grooves, screw M10 (Figure 2)
+Bar cut across: hatched
+[evaluation]
+1. Why does a round bar always lie in the middle of a vee?
+2. What is the slot at the bottom good for?
+3. How far above the point of a 90° vee lies the centre of a bar of 50 mm diameter?
+4. What are the grooves at the sides for?
+5. In which view do you begin, and why?
+6. A vee is 40 mm wide at the top. What is the largest diameter that touches both faces?
+Answers:
+1. It touches both faces, and they lean by the same angle.
+2. Corners of tools and dirt find room there; the bar does not touch the bottom.
+3. 25 × 1.414 = 35.4 mm.
+4. The feet of the clamp take hold there.
+5. In the front view, because it shows the vee.
+6. r = 20 × 1.414 = 28.3 mm, so about 56 mm.
+[conclusion] Put a tin and a thin stick into the fold of the card, one after the other. Students point to the centre of each: both stand above the fold, only at different heights. "Which number decides the height?"
+[assignment]
+1. Draw block, clamp and a bar of 40 mm diameter. Calculate the height of the centre first.
+2. Draw the plan of the block without clamp and bar.
+3. A block has a vee of 60°. Find by an exact drawing how high the centre of a bar of 30 mm lies above the point.
+Answers:
+1. 20 × 1.414 = 28.3 mm above the point, 63.3 mm above the ground.
+3. 30 mm, because 15 ÷ sin 30° = 30.
+
+@@ 2 7 | new | Mechanical Engineering Drawing 5
+topic: Castings
+subtopic: From drawing to pattern: shrinkage, machining allowance, draft, core and rounded corners
+[objectives]
+1. describe how a casting is made in sand.
+2. name the allowances of a pattern and the reason for each.
+3. calculate the sizes of a pattern.
+4. draw a casting with the right roundings and signs.
+[materials] Drawing instruments, A4 paper, a small box with damp sand, a tapered cup or bottle cap, candle wax only for the teacher.
+[previous_knowledge] Students can draw vee-block and bracket and know that both are often made of cast iron.
+[introduction] Press a cup into damp sand and lift it out: a clean hollow. Now try with a box that has straight sides: the walls break. "The sand has just told us the first rule of a pattern. Which one?" (The sides must slope a little.) "There are four more rules. An engineer who forgets them gets a casting that is too small or cracked."
+[presentation]
+Step 1: The way of a casting. A pattern, mostly of wood and almost like the finished part, is pressed into sand. It is taken out. Liquid metal goes into the hollow, becomes solid and is broken out. Holes are made by a core, a body of hard sand laid into the mould. Then only the faces that need it are machined.
+This is work for a foundry. In class we use only sand and our eyes.
+
+Step 2: Allowances. Draw Figure 1: thick the finished part, broken line the casting.
+Shrinkage: metal becomes smaller when it cools. Cast iron about 1 %, aluminium about 1.3 %, steel about 2 %. The pattern is made larger.
+Machining: a face that is cut later gets more metal, here 3 mm.
+Draft: upright faces slope by 1° to 3°, so that the pattern leaves the sand.
+Rounded corners: sharp inner corners crack and tear the sand.
+Core print: a piece on the pattern that leaves a seat for the core.
+
+Step 3: Example. A bearing block of cast iron, 120 mm long, 80 mm wide, 40 mm high, with an upright hole Ø40. Only the top and the hole are machined.
+Length: 120 × 1.01 = 121.2 mm. Width: 80 × 1.01 = 80.8 mm.
+Height: (40 + 3) × 1.01 = 43.4 mm.
+Hole: the wall gives metal all round, so 40 - 2 × 3 = 34 mm in the casting; the core is 34 × 1.01 = 34.3 mm thick.
+Draft 2° on 43.4 mm: 43.4 × tan 2° = 1.5 mm at each side.
+Common mistake: making the hole of the pattern LARGER by the machining allowance.
+End of the first period.
+
+Step 4: The mould. Draw Figure 2: a box in two halves, upper and lower. Between them the parting line. In the hollow stands the core on its prints. The metal goes down the sprue; the riser gives metal back while the casting shrinks and lets the air out.
+Ask: "Which end of the pattern is wider?" (The one at the parting line.)
+
+Step 5: Drawing rules for castings.
+1. Rough inner and outer corners are drawn round; "all fillets R4" as a note saves many dimensions.
+2. A sharp corner on the drawing means: here one face at least is machined.
+3. Walls are of nearly the same thickness; thick lumps cool last and leave hollows.
+4. Machined faces get the surface sign, a tick with its point on the line; without a line across the top it leaves the method open.
+5. The finished part is drawn, not the pattern. The pattern maker adds the allowances. Pattern makers even have rulers on which every division is larger by the shrinkage.
+Students mark on their vee-block or bracket: which faces are machined, which stay rough?
+
+Board summary:
+Casting: pattern in sand, mould, liquid metal, clean, machine
+Shrinkage: cast iron 1 %, aluminium 1.3 %, steel 2 %
+Machining allowance, here 3 mm; draft 1° to 3°; rounded corners; core prints (Figure 1)
+Length 120 × 1.01 = 121.2 mm
+Height (40 + 3) × 1.01 = 43.4 mm
+Hole Ø40: casting 34 mm, core 34.3 mm
+Mould: upper and lower box, parting line, core, sprue, riser (Figure 2)
+Drawing shows the finished part; rough corners round, sharp corner means machined
+Even wall thickness
+[evaluation]
+1. Why is a pattern larger than the finished part? Give two reasons.
+2. What is draft?
+3. What makes the hole in a casting?
+4. A cast iron part shall be 250 mm long, both ends stay rough. How long is the pattern?
+5. An aluminium part is 60 mm high; the top gets 2 mm for machining. Calculate the height of the pattern.
+6. What does a sharp corner on the drawing of a casting tell the reader?
+Answers:
+1. The metal shrinks; some faces need extra metal for machining.
+2. A small slope of upright faces, so that the pattern leaves the sand.
+3. A core of hard sand.
+4. 250 × 1.01 = 252.5 mm.
+5. 62 × 1.013 = 62.8 mm.
+6. At least one of its faces is machined.
+[conclusion] Press cup and box into the sand once more. One student explains with them the words draft, parting line and pattern. Everybody washes their hands afterwards.
+[assignment]
+1. A cast iron block is 200 × 100 × 60 mm with an upright hole of 50 mm. All six faces and the hole get 3 mm. Calculate length, width and height of the pattern and the diameter of the core.
+2. Draw your wall bracket with roundings of R5 and the surface sign at the plate.
+3. Look at a grinding machine, a sewing machine or a pot of aluminium. Name one rounding, one rib and one machined face.
+Answers:
+1. 206 × 1.01 = 208.1 mm; 106 × 1.01 = 107.1 mm; 66 × 1.01 = 66.7 mm; core 44 × 1.01 = 44.4 mm.
+
+@@ 2 9 | new | Mechanical Engineering Drawing 2
+topic: Mechanisms
+subtopic: The quick-return motion of a shaping machine
+[objectives]
+1. describe the parts of a crank and slotted lever mechanism.
+2. draw the lever for twelve positions of the crank.
+3. explain why the way back is faster than the way forward.
+4. calculate the time ratio and the stroke.
+[materials] Drawing instruments, A3 or A4 paper, two strips of card (one with a long slot), drawing pins, soft board.
+[previous_knowledge] Students plotted the paths of points on crank mechanisms and can use the sine.
+[introduction] Pretend to plane a board: push slowly and heavily, pull back quickly. "Why do I not pull back slowly?" (Coming back nothing is cut, it is lost time.) "A motor turns evenly, it cannot hurry. And still a shaping machine pushes slowly and comes back fast. The trick needs one crank and one lever."
+[presentation]
+Step 1: The model. Pin the crank (short strip) at O. Pin the lever with the slot at C, below O. The pin P at the end of the crank slides in the slot. Turn the crank evenly: the lever swings to and fro. Let two students call "one, two, three" while the crank turns by equal steps, and let the others watch the top of the lever. On one side it creeps, on the other it runs.
+
+Step 2: Sizes. Distance O to C: 60 mm. Crank OP: 30 mm. Lever CQ: 140 mm. Draw Figure 1.
+1. O, C and the circle of 30 mm round O.
+2. Twelve points on the circle, 0 at the top, numbered clockwise.
+3. From C a line through each point; on each line set off 140 mm: Q.
+4. All points Q lie on an arc round C. The ram, the part with the tool, moves level with Q.
+The lever stands farthest out where its line only touches the crank circle. There the angle at P is 90°.
+End of the first period.
+
+Step 3: Why quick? In the triangle O, P, C: sin of half the swing = OP ÷ OC = 30 ÷ 60 = 0.5, so 30°. The lever swings 30° to each side.
+The touching points divide the crank circle in two unequal parts. Upper part: 180° + 2 × 30° = 240°. Lower part: 180° - 60° = 120°.
+The crank turns evenly, so time goes with the angle: forward : back = 240 : 120 = 2 : 1.
+If one turn takes 3 seconds, the tool cuts for 2 seconds and is back after 1 second.
+
+Step 4: The stroke. Q moves 140 × sin 30° = 70 mm to each side: stroke 140 mm.
+Shorter crank, 20 mm: sin = 20 ÷ 60 = 0.333, 19.5°. Stroke 2 × 140 × 0.333 = 93 mm. Time ratio (180 + 39) : (180 - 39) = 219 : 141, about 1.6 : 1.
+So the worker sets the stroke by moving the crank pin in or out. For short strokes the return is less quick.
+Common mistake: thinking that the crank itself runs faster on the way back.
+
+Step 5: The graph. Draw Figure 2: along the bottom the crank from 0 to 12, upwards the way of Q to the right or left.
+Values in mm: 0: 0; 1: 24; 2: 46; 3: 63; 4: 70; 5: 57; 6: 0; then the same to the other side.
+From 4 round the bottom to 8 the curve falls steeply: that is the way back, 140 mm in four parts. From 8 over 0 to 4 it needs eight parts for the same way.
+
+Board summary:
+Quick return: slow cutting stroke, fast way back
+Crank at O, slotted lever at C, pin P slides in the slot (Figure 1)
+sin of half the swing = crank ÷ distance OC = 30 ÷ 60; 30°
+Forward 180° + 60° = 240°; back 120°; ratio 2 : 1
+Stroke = 2 × lever × sin of half the swing = 2 × 140 × 0.5 = 140 mm
+Shorter crank: shorter stroke, ratio nearer to 1
+Way of Q against the crank angle (Figure 2): flat forward, steep back
+Used in shaping machines
+[evaluation]
+1. Why shall the way back be quick?
+2. Which part turns evenly?
+3. Where on the crank circle does the lever stand farthest out?
+4. OP = 25 mm, OC = 50 mm. How far does the lever swing to each side?
+5. What is the time ratio in question 4?
+6. How does the worker make the stroke shorter?
+Answers:
+1. No cutting is done then, so the time is lost.
+2. The crank.
+3. Where the line from C touches the circle, with 90° at P.
+4. sin = 0.5: 30°.
+5. 240 : 120 = 2 : 1.
+6. By moving the crank pin nearer to O.
+[conclusion] Turn the card model once more while the class claps on every twelfth. Count the claps forward and back: eight and four. That is the ratio 2 : 1, heard with the ears.
+[assignment]
+1. OP = 35 mm, OC = 70 mm, lever 160 mm. Draw the two end positions and measure the stroke. Check by sum.
+2. One turn takes 1.5 seconds. How long do the way forward and the way back take in task 1?
+3. Where else is a slow way and a quick way useful? Give one example from daily work.
+Answers:
+1. 2 × 160 × 0.5 = 160 mm.
+2. 1 second and 0.5 second.

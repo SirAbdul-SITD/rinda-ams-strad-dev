@@ -1,0 +1,479 @@
+=== adapt s1-catering-craft-practice-2-06 2 1
+cov: 4
+[obj]1. check a delivery and sign only for what is right.
+2. arrange a cold store so that nothing raw drips on ready food.
+3. fill in a requisition and a bin card.
+4. calculate the cost of food used and explain a difference.
+[mat]Delivery note and order written on two sheets, ten empty tins or cartons with dates written on them, ruler, exercise books, chalk.
+[prev]Students can judge commodities, turn local measures into kilograms and keep pests out. They know the three safe temperatures.
+[intro]Lay two exercise books on the table, one full of lines, one empty. "Two canteens each bought ten bags of rice in March. The first can tell where every kilogram went. The second can tell only that the store is empty." Ask, "What did the first one write down, when, and who had to sign?" Keep the answers at the side of the board.
+[pres]Step 1: At the back door. Hang up two sheets. Order: onions 50 kg, eggs 10 trays, frozen chicken 30 kg. Delivery note: the same. But the scale shows 46 kg of onions, two trays have broken eggs, and the chicken is soft and wet. What do we sign? Let pairs decide. Right: onions 46 kg; eggs 8 trays, 2 returned; chicken refused. The changes are written on the note, and driver and storekeeper both sign. Cold goods go to the cold first. Suppliers come at fixed hours, never in the lunch rush, for nobody checks well while guests wait.
+
+Step 2: Each thing in its place. Dry store: cool, airy, racks 15 cm above the floor, closed bins with labels; cleaning agents in another room. Cold store at 5 °C or colder. Draw Figure 1 and ask why raw poultry lies lowest: its juice would drip on everything below. Freezer at about -18 °C, packs flat and dated; thawed food is not frozen again. Two students arrange the dated tins: first in, first out; and whatever has the nearest date goes out first.
+
+Step 3: Nothing leaves without paper. The cook writes a requisition: date, food, amount, dish, signature. The storekeeper gives out the food and writes it on the bin card that hangs beside it. Beans, in kg:
+3 June: balance 40
+4 June: issued 16, balance 24
+5 June: received 50, balance 74
+7 June: issued 18, balance 56
+10 June: issued 22, balance 34
+Students go on: 11 June, issued 14 (20); 12 June, received 60 (80).
+End of the first period.
+
+Step 4: What did we use? At the end of the month everything is counted and valued. A college canteen in Lokoja: stock on 1 June ₦240,000; bought in June ₦1,360,000; stock on 30 June ₦275,000.
+Food used = 240,000 + 1,360,000 - 275,000 = ₦1,325,000
+The requisitions add up to ₦1,272,000. Difference: 1,325,000 - 1,272,000 = ₦53,000; 53,000 ÷ 1,325,000 × 100 = 4%.
+
+Step 5: The surprise count. The card for oil says 28 litres, the shelf holds 25. Groups find three possible reasons and say what they would do: an issue not written, a can that leaked, a wrong balance, somebody who took it. First check the sums and papers, then ask politely, then change what made it possible. Write the true number with date and two signatures; never "repair" a card in secret.
+
+Step 6: Role play. A cook runs in: "Ten kilos of beans, quick, I sign tomorrow!" Play it once badly, once well. Good answer: "The pen is here. It takes twenty seconds."
+
+Board summary:
+Receive: compare order, note and goods; sign only for what is right
+Dry store: cool, airy, 15 cm above the floor, no cleaning agents
+Cold store, 5 °C or colder (Figure 1): ready food; milk, eggs; vegetables; raw fish and meat; raw poultry at the bottom
+Freezer about -18 °C. First in, first out
+Requisition: written request of the cook. Bin card: received, issued, balance
+Food used = opening stock + purchases - closing stock
+240,000 + 1,360,000 - 275,000 = ₦1,325,000
+Difference ₦53,000 = 4%: check papers, ask, improve
+[eval]1. The note says 25 kg of flour, the scale 23 kg. What do you do?
+2. Put these on the shelves from top to bottom: raw chicken, cooked beans, raw fish, eggs.
+3. What is the difference between a requisition and a bin card?
+4. Bin card, garri in kg: balance 35; issued 15; received 40; issued 28. Find the balance after each entry.
+5. Opening stock ₦130,000, purchases ₦560,000, closing stock ₦145,000. Find the food used.
+6. A count shows less than the card. What are your first two steps?
+Answers:
+1. Write 23 kg on the note, let the driver sign as well, and pay only for 23 kg.
+2. Cooked beans, eggs, raw fish, raw chicken.
+3. The requisition is the written request of the cook; the bin card shows what came in, went out and is left.
+4. 20, 60, 32.
+5. 130,000 + 560,000 - 145,000 = ₦545,000.
+6. Check the sums and papers, then ask the people concerned politely.
+[conc]Open the full exercise book from the beginning again. Students name the four papers that made it full: order, delivery note, requisition, bin card. Then each one says which paper the second canteen should begin with tomorrow.
+[assi]1. Draw the food store at home, or an invented one, as it is and as it should be.
+2. Bin card, sugar in kg: balance 26; issued 8; received 25; issued 11; issued 6. Find the last balance. The count gives 24. What do you do?
+3. Opening stock ₦310,000, purchases ₦1,480,000, closing stock ₦290,000, requisitions ₦1,455,000. Find the food used, the difference, and the difference in percent.
+Answers:
+2. 26 - 8 + 25 - 11 - 6 = 26 kg; 2 kg are missing: check entries, spilt sugar and issues without paper.
+3. 310,000 + 1,480,000 - 290,000 = ₦1,500,000; 1,500,000 - 1,455,000 = ₦45,000; 45,000 ÷ 1,500,000 × 100 = 3%.
+=== adapt s1-catering-craft-practice-2-10 2 2
+cov: 4
+sub: The same taste, size and cost every day; practical with bean pottage
+care: The pottage stands above 60 °C or is cooled within two hours. Clean spoons and hands; ask about allergies before tasting. Nobody comments on how much a student eats.
+[obj]1. name the parts of a standard recipe.
+2. change a recipe from 12 to 42 guests with a factor.
+3. explain portion control and name five tools for it.
+4. test a ladle and measure what careless portions cost.
+[mat]One pot of bean pottage of about 3 kg, cooked by the teacher, a ladle or cup, a scale, ten bowls, clean spoons, exercise books, chalk.
+[prev]Students know the methods of cooking, yield, the purchase amount and the work of the store.
+[intro]Read two messages from guests of one canteen: "On Monday your beans were the best in town." "On Thursday I got half a bowl, and it was salty." Say, "The same canteen, the same price, another cook." Ask, "What must hang on the kitchen wall so that Thursday tastes like Monday?"
+[pres]Step 1: The standard recipe. It is a written and tested recipe with which every cook of the house reaches the same result. Draw Figure 1. Its parts: name and number; number and size of portions; ingredients by weight; method in steps with temperature and time; equipment; serving; allergens; cost. "Salt as you like" has no place in it. It helps the guest, the buyer, the new cook and the person who calculates the cost.
+
+Step 2: The factor. Bean pottage for 12 guests: dry beans 900 g; tomato and pepper purée 480 g; onions 240 g; palm oil 120 ml; water 3.6 litres; salt 18 g; spices 12 g. Now 42 guests are expected.
+Factor = 42 ÷ 12 = 3.5
+Beans 900 × 3.5 = 3,150 g; purée 480 × 3.5 = 1,680 g; onions 240 × 3.5 = 840 g; oil 120 × 3.5 = 420 ml; water 3.6 × 3.5 = 12.6 litres; salt 18 × 3.5 = 63 g; spices 12 × 3.5 = 42 g
+Two warnings: begin with three quarters of salt and spices, then taste. And time does not grow by the factor; a large pot heats more slowly and loses less steam, so keep back some water. Students find factor and beans for 30 guests (2.5; 2,250 g).
+End of the first period.
+
+Step 3: Portion control means giving each guest the planned amount. Tools: scale, ladle of known size, scoop, moulds, cutting marks on a tray, bowls of the right size. The recipe gives 3 kg: 3,000 ÷ 12 = 250 g for each. For 42 guests there are 10.5 kg. If the server gives 290 g: 10,500 ÷ 290 = 36.2. Only 36 guests are served, and 42 - 36 = 6 go without.
+
+Step 4: Practical: test the ladle. Fill it level and weigh the contents five times. One class found 124, 126, 127, 123 and 125 g: 625 ÷ 5 = 125 g. So two level ladles make a portion. Ten students each serve one bowl; every bowl is weighed without the weight of the bowl. Aim: 240 to 260 g, 4% up or down. Write the values on the board and find the largest and the smallest. Eat at once or cool quickly; wash up, wash hands.
+
+Step 5: What careless means. A hostel serves 160 bowls a day, each with 40 g too much.
+160 × 40 = 6,400 g = 6.4 kg a day
+At ₦900 a kilogram of cooked beans: 6.4 × 900 = ₦5,760 a day; in 20 days 20 × 5,760 = ₦115,200
+Too little is just as bad: the guest has paid for 250 g. Offer a second helping at a clear price instead of guessing.
+
+Board summary:
+Standard recipe: written and tested; every cook reaches the same result (Figure 1)
+Parts: name, portions, ingredients by weight, method, equipment, serving, allergens, cost
+Factor = new portions ÷ old portions = 42 ÷ 12 = 3.5
+Beans 900 × 3.5 = 3,150 g
+Salt and spices: three quarters first, then taste
+Portion control: the planned amount for each guest
+Tools: scale, ladle, scoop, moulds, marks
+10,500 ÷ 290 = 36 guests instead of 42
+40 g too much in 160 bowls = 6.4 kg = ₦5,760 a day
+[eval]1. What is a standard recipe?
+2. Name five parts of it.
+3. A recipe for 8 needs 600 g of flour. How much is needed for 36?
+4. Why is not all the salt put in at once when a recipe is enlarged?
+5. 9 kg of stew are planned at 225 g. For how many guests is it? For how many at 260 g?
+6. State three tools for portion control.
+Answers:
+1. A written and tested recipe with which every cook of the house reaches the same result.
+2. Any five: name, portions, ingredients, method, equipment, serving, allergens, cost.
+3. Factor 36 ÷ 8 = 4.5; 600 × 4.5 = 2,700 g = 2.7 kg.
+4. A large pot loses less water, and too much salt cannot be taken out.
+5. 9,000 ÷ 225 = 40; 9,000 ÷ 260 = 34.6, so 34.
+6. Any three: scale, ladle, scoop, moulds, cutting marks, bowls of the right size.
+[conc]Go back to the two messages. Students write the answer of the canteen in two sentences; it must contain the words "recipe card" and "ladle". Read three answers aloud.
+[assi]1. Write a dish from home as a standard recipe for 6. Weigh or measure with cups, spoons and time.
+2. A recipe for 18 needs 2.7 kg of yam, 360 ml of oil and 54 g of salt. Calculate the amounts for 60, rounded sensibly.
+3. A canteen gives 20 g of meat too much on 250 plates; meat costs ₦5,500 a kilogram. What does it lose in a day?
+Answers:
+2. Factor 60 ÷ 18 = 3.33: yam 9 kg, oil 1.2 litres, salt 180 g (begin with less).
+3. 250 × 20 = 5,000 g = 5 kg; 5 × 5,500 = ₦27,500.
+=== adapt s1-catering-craft-practice-3-09 2 3
+cov: 4
+[mat]Price list, exercise books, calculators if there are any, long strip of paper for the bar of Figure 1, chalk. All prices are examples; put in those of your market.
+[prev]Students know the standard recipe, yield, portion control and the value of food used in a month.
+[intro]Tell of Chinedu, who fries fish beside a motor park. "A piece costs me ₦700, I sell it for ₦900. Yesterday I sold a hundred. So I am ₦20,000 richer!" Let the class check the sum; it is right. Then ask, "Why did he have to borrow money for gas on the same evening?" List all that he has forgotten.
+[pres]Step 1: What a price must carry. Food cost: the ingredients. Labour cost: wages, also those of the owner. Overheads: gas, light, water, rent, cleaning, repairs, transport. What then remains is the net profit. Selling price less food cost is called gross profit. Many businesses aim at a food cost of about 35 to 45% of the price; a stall and a hotel differ.
+
+Step 2: Cost a dish. Bean pottage with fried plantain and mackerel for 12 guests:
+Beans 0.9 kg × 1,900 = ₦1,710
+Tomato and pepper purée 0.48 kg × 2,000 = ₦960
+Onions 0.24 kg × 1,000 = ₦240
+Oil 0.12 litre × 2,500 = ₦300
+Plantain 12 fingers × 250 = ₦3,000
+Mackerel 1.2 kg × 3,500 = ₦4,200
+Salt and spices ₦150
+Sum: 1,710 + 960 + 240 + 300 + 3,000 + 4,200 + 150 = ₦10,560
+One portion: 10,560 ÷ 12 = ₦880
+Ask which line is the dearest and what would happen if the fish were smaller.
+
+Step 3: The selling price. The food cost shall be 40% of the price.
+Price = 880 ÷ 40 × 100 = ₦2,200
+Gross profit: 2,200 - 880 = ₦1,320. From it labour ₦600 and overheads ₦390 are paid.
+Net profit: 1,320 - 600 - 390 = ₦330; 330 ÷ 2,200 × 100 = 15%
+Draw Figure 1 to scale. A common mistake is to add 40% to the food cost: 880 × 1.4 = ₦1,232. Then food takes 880 ÷ 1,232 × 100 = 71% of the price, and there is nothing for the helper.
+End of the first period.
+
+Step 4: A set lunch. Soup ₦270, main dish ₦880, fruit ₦110: 270 + 880 + 110 = ₦1,260. At 42%: 1,260 ÷ 42 × 100 = ₦3,000. Pairs cost another one with ₦240, ₦760 and ₦200 at 45%: 1,200 ÷ 45 × 100 = about ₦2,667, on the card ₦2,700. Real food cost: 1,200 ÷ 2,700 × 100 = 44.4%.
+
+Step 5: Plan and truth. In one week the house sells for ₦850,000 and uses food for ₦365,500.
+365,500 ÷ 850,000 × 100 = 43%; planned were 40%
+3% of 850,000 = ₦25,500 too much
+Groups look for causes: large portions, waste, dearer goods, theft, wrong bills. Honest cures: use the ladle, buy in season, cook trimmings into stock, train the staff, change the recipe and say so. Less fish than promised or old food is cheating.
+
+Step 6: Advice for Chinedu. 700 ÷ 900 × 100 = 77.8% food cost. At 50% a piece would cost ₦1,400. If his guests cannot pay this, what else? For example a smaller piece with garri or beans, clearly announced; fish bought by the carton with two neighbours; less oil thrown away. Each group gives him three sentences.
+
+Board summary:
+Selling price = food cost + labour + overheads + net profit (Figure 1)
+Gross profit = selling price - food cost
+Food cost of a portion = 10,560 ÷ 12 = ₦880
+Selling price = food cost ÷ wanted percentage × 100 = 880 ÷ 40 × 100 = ₦2,200
+Net profit = 2,200 - 880 - 600 - 390 = ₦330 = 15%
+Food cost % = food cost ÷ sales × 100 = 365,500 ÷ 850,000 × 100 = 43%
+Too high? Ladle, season, trimmings, training. Never cheat.
+[eval]1. Name the four parts of a selling price.
+2. A recipe for 25 costs ₦22,500. Find the food cost of a portion.
+3. Which selling price gives this portion a food cost of 45%?
+4. A plate sells at ₦2,400; food costs ₦900. Find the gross profit and the food cost percentage.
+5. Sales ₦720,000, food used ₦302,400. Is a plan of 40% met?
+6. Give two honest ways to lower the food cost.
+Answers:
+1. Food cost, labour cost, overheads, net profit.
+2. 22,500 ÷ 25 = ₦900.
+3. 900 ÷ 45 × 100 = ₦2,000.
+4. 2,400 - 900 = ₦1,500; 900 ÷ 2,400 × 100 = 37.5%.
+5. 302,400 ÷ 720,000 × 100 = 42%; no, it is 2% too high.
+6. Any two: portion control, less waste, buying in season, using trimmings, training.
+[conc]Chinedu comes back, played by a student: "A hundred pieces again!" The class answers with one question each that he must be able to answer before he calls himself richer.
+[assi]1. Cost one dish of your home for the whole family with today's prices, and for one portion.
+2. Okpa for 30 wraps: bambara nut flour ₦5,400, oil ₦1,500, pepper and salt ₦600, leaves ₦900. Find the cost of one wrap and the price at a food cost of 35%.
+3. Explain to a friend why a full shop can still lose money.
+Answers:
+2. Sum ₦8,400; 8,400 ÷ 30 = ₦280; 280 ÷ 35 × 100 = ₦800.
+=== new 2 4
+cov: 8
+top: Nigerian Dishes
+sub: Dishes of the regions and what makes them special
+min: 80
+care: Speak with respect; no dish or people is laughed at. If samples are tasted: hot from the pot, clean spoons, and ask first about groundnut, beniseed, fish, crayfish and egg allergies.
+[obj]1. describe five features by which a regional cuisine is known.
+2. name three dishes from each of five parts of Nigeria.
+3. explain a dish to a guest in two honest sentences.
+4. plan a week of regional dishes and read its sales.
+[mat]Fifteen cards with names of dishes, small samples such as acha, beniseed, dry okra, ugba, utazi or scent leaf, sheets for menu cards, chalk.
+[prev]From SS 1 students know the kinds of dishes and how a dish card is written. They can cost a dish.
+[intro]Read three orders from a hotel in Abuja. "Gwote for table 4." "Two ekpang nkukwo." "Ikokore, extra fish." Watch the faces. "The new waiter ran to the kitchen three times to ask what these are. How many of the three can we explain together?"
+[pres]Step 1: What makes a cuisine? Five features: the staple that grows there; the usual protein; what thickens and flavours; the favourite methods; the way of eating and the occasions. Climate stands behind most of it: dry savanna gives grain and cattle, forest gives tubers, oil palm and leaves, rivers and coast give fish.
+
+Step 2: A tour. Hand out the cards; students who know a dish speak first. Complete Figure 1 on the board.
+Far north: masa, fermented rice cakes baked in small hollows; tuwo masara with miyan kuka, maize paste with baobab leaf soup; kilishi, thin dried spiced beef. Features: grain, beef, milk, groundnut, drying.
+Middle belt: gwote, acha cooked with leaves and meat; pounded yam with beniseed soup; roasted yam with palm oil and pepper. Features: yam, acha, beniseed.
+South-west: ikokore, pottage of grated water yam with fish; ewa agoyin, mashed beans with dark pepper sauce; efo riro, rich leaf stew. Features: beans, yam, much pepper, palm oil.
+South-east: ofe oha with cocoyam; okpa, steamed bambara nut pudding; nkwobi, spiced cow foot. Features: cocoyam, cassava, ugba, utazi.
+South-south: afang soup; ekpang nkukwo, grated cocoyam and water yam wrapped in leaves; owo soup with starch. Features: fresh fish, periwinkles, many leaves, banga.
+Borders are open: many dishes have several homes, and each family has another recipe.
+End of the first period.
+
+Step 3: Speak to the guest. Two sentences: what it is, how it tastes and what is in it. Example: "Gwote is a soft dish of acha, a small Nigerian grain, cooked with garden leaves and beef. It is mild; it contains beef, and we can make it without." Each group writes such sentences for three dishes and adds allergy letters, G for groundnut, F fish, S shellfish, E egg, and the word beniseed where it is used. Another group asks as a guest: "Is it hot? Can I eat it with a spoon?"
+
+Step 4: From home to hotel. What changes when a home dish goes on a menu card? Standard recipe, equal portions, neat plate or original leaf, hand-washing bowl, ready within 20 minutes. What must not change? The taste, the true main ingredients and the name.
+
+Step 5: Regional week. A restaurant offers one region a day and sells on six days 62, 48, 55, 71, 66 and 58 plates.
+62 + 48 + 55 + 71 + 66 + 58 = 360 plates; 360 ÷ 6 = 60 a day.
+The best day, 71, is 71 - 60 = 11 above the mean. Share of the weakest day: 48 ÷ 360 × 100 = 13.3%. Should the dish of this day be dropped? First ask: rain? unknown name? bad explanation? Groups plan their own week: six days, one dish each, one drink without alcohol from the same region.
+
+Board summary:
+Five features: staple, protein, thickener and flavour, methods, way of eating
+Far north: masa, tuwo masara with miyan kuka, kilishi
+Middle belt: gwote, yam with beniseed soup, roasted yam
+South-west: ikokore, ewa agoyin, efo riro
+South-east: ofe oha, okpa, nkwobi
+South-south: afang, ekpang nkukwo, owo with starch
+Two sentences for the guest: what it is, taste and contents
+On the menu: standard recipe, same portion, true taste and name
+360 plates ÷ 6 days = 60 a day
+[eval]1. State the five features of a regional cuisine.
+2. Name the home region of masa, okpa, gwote and ikokore.
+3. Why are grain dishes at home in the far north and tuber dishes in the forest?
+4. Explain ewa agoyin to a guest in two sentences.
+5. A dish sold 45, 52, 38 and 65 plates on four days. Find the mean.
+6. What must not change when a home dish comes on a hotel menu?
+Answers:
+1. Staple, protein, thickener and flavour, methods, way of eating and occasions.
+2. Far north, south-east, middle belt, south-west.
+3. Grain bears the dry savanna; yam, cassava and cocoyam need the wetter soil of the forest belt.
+4. For example: Soft mashed beans with a dark, fried pepper and onion sauce. It is hot, filling and contains no meat.
+5. 45 + 52 + 38 + 65 = 200; 200 ÷ 4 = 50 plates.
+6. The taste, the true main ingredients and the name.
+[conc]Call the three orders of the beginning again. Three students answer as waiters, without running to the kitchen. The class gives a tip in the form of a nod.
+[assi]1. Interview a person from another region about one dish: ingredients, method, occasion. Write a menu line with allergy letters.
+2. Plan a menu of three courses in which each course comes from another region.
+3. A regional buffet sells 150 plates: 40% south-west, 30% north, the rest others. How many plates is each?
+Answers:
+3. 150 × 0.4 = 60; 150 × 0.3 = 45; 150 - 60 - 45 = 45.
+=== adapt s2-catering-craft-practice-1-10 2 5
+cov: 8
+care: Ask about allergies to shellfish, fish, seeds and nuts. Fill a pot for these guests before the crayfish goes in. Only the teacher heats the palm oil. Cook meat beforehand until the middle has 75 °C.
+[prev]Students know dishes of the regions, mise en place, the standard recipe with its factor and holding above 60 °C.
+=== new 2 6
+cov: 8
+top: Continental Dishes
+sub: What they are, world dishes on our menus, and local replacements
+min: 40
+care: Knowledge and planning only. Some of these dishes are made with wine or pork in their home countries; a caterer says so honestly and offers a version without.
+[obj]1. explain what a Nigerian hotel calls a continental dish.
+2. describe eight world dishes with country and main parts.
+3. replace dear imported parts by local ones and say so on the card.
+4. calculate the saving for a portion.
+[mat]Outline of a world map on the board or a globe, eight name cards, chalk.
+[prev]Students know dishes of the regions of Nigeria and how to explain them to guests.
+[intro]Write four words: goulash, paella, quiche, moussaka. "These are not names of footballers. A guest at the airport hotel has just ordered all four for his family." Ask who dares to say one aloud. Then say them slowly together: GOO-lash, pie-AY-ah, KEESH, moo-sah-KAH.
+[pres]Step 1: The word. In our hotels "continental" first meant dishes of the European continent; today many people use it for all dishes that came from abroad. "Intercontinental" means from several continents. Usual features of European dishes: wheat, potatoes or rice as staple; butter, cream and cheese; herbs rather than hot pepper; separate courses; sauces made from stock; oven dishes; eaten with knife and fork.
+
+Step 2: Eight dishes. Students pin the cards on the map; fill Figure 1.
+Goulash, Hungary: beef stewed with onions and paprika.
+Paella, Spain: rice cooked in a wide pan with saffron, vegetables, chicken or seafood.
+Quiche, France: open pastry with eggs, milk and cheese.
+Moussaka, Greece and Turkey: layers of eggplant and minced meat, baked.
+Shepherd's pie, Britain: minced lamb under mashed potato.
+Risotto, Italy: soft rice stirred with stock and cheese.
+Tagine, Morocco: meat and vegetables steamed slowly in a clay pot with a pointed lid.
+Tacos, Mexico: maize flat bread with filling.
+Look for relatives at home: moussaka and garden egg, tagine and our clay pot, tacos and masa. Cooking joins what maps divide.
+
+Step 3: Replace and say so. Many parts are dear or hard to get. Potato: yam or sweet potato. Eggplant: garden egg. Hard cheese: wara, a soft local cheese, with a little salt. Saffron: a pinch of turmeric for the colour. Paprika: dried tatashe, ground. Thyme: scent leaf. A quiche for 8 portions needs 300 g of cheese. Imported at ₦12,000 a kilogram: 0.3 × 12,000 = ₦3,600; wara at ₦4,000: 0.3 × 4,000 = ₦1,200.
+Saved: 3,600 - 1,200 = ₦2,400; for one portion 2,400 ÷ 8 = ₦300.
+The card says "Quiche with wara", and guests may like it better. To write "French cheese" would be a lie.
+
+Step 4: Build a small menu. Pairs choose a starter, a main dish and a sweet from at least two countries for a guest who eats no pork and drinks no alcohol. Check: does the main part repeat? Is there a vegetable? Can our kitchen do it with one oven? Write allergy letters: quiche W, E, M.
+
+Board summary:
+Continental: first European, today often every dish from abroad
+Features: wheat, potato or rice; butter, cream, cheese; herbs; separate courses; sauces from stock; oven
+Goulash (Hungary), paella (Spain), quiche (France), moussaka (Greece, Turkey), shepherd's pie (Britain), risotto (Italy), tagine (Morocco), tacos (Mexico)
+Replace: potato by yam, eggplant by garden egg, cheese by wara, saffron by turmeric
+Quiche: 3,600 - 1,200 = ₦2,400 saved; ₦300 a portion
+Say it on the card: "Quiche with wara"
+[eval]1. What does continental mean on a Nigerian menu?
+2. Name three features of European dishes.
+3. Give country and main parts of paella, goulash and tagine.
+4. Which local food can replace eggplant, and which potato?
+5. Imported butter for 20 portions costs ₦5,600, a local fat ₦2,400. What is saved for a portion?
+6. Why must a replacement be named on the card?
+Answers:
+1. A dish from Europe, or in a wide sense any dish from abroad.
+2. Any three: wheat or potatoes, dairy foods, herbs, separate courses, sauces from stock, oven dishes.
+3. Spain, rice with vegetables and chicken or seafood; Hungary, beef with onions and paprika; Morocco, meat and vegetables in a clay pot.
+4. Garden egg; yam or sweet potato.
+5. 5,600 - 2,400 = ₦3,200; 3,200 ÷ 20 = ₦160.
+6. Honesty: the guest pays for what the card promises, and may have an allergy or a food rule.
+[conc]The family at the airport hotel waits. Four students bring the four dishes in words, one sentence each, in a voice that would make a tired traveller smile.
+[assi]1. Choose a world dish that was not in the lesson. Write country, main parts, method, and one local replacement.
+2. Write a menu line for "moussaka with garden egg" with allergy letters (minced beef, garden eggs, milk sauce with wheat flour, egg).
+3. A paella for 12 needs 0.8 kg of prawns at ₦15,000 a kilogram. With 0.8 kg of chicken at ₦5,000 instead, what is saved for each portion?
+Answers:
+3. 0.8 × 10,000 = ₦8,000; 8,000 ÷ 12 = about ₦667.
+=== new 2 7
+cov: 8 7
+top: Continental Dishes
+sub: Practical: ratatouille with couscous, a vegetable dish from southern France
+min: 80
+care: Couscous is wheat: who must avoid it gets rice from a separate pot. You pour the boiling water and stand at the pan. Knives are counted; two cutters at a table. Lids open away from the face.
+[obj]1. prepare mise en place for a new dish from a written recipe.
+2. cook ratatouille in the right order and couscous by swelling.
+3. calculate the cost and a selling price.
+4. present and judge the dish.
+[mat]For 10: 1 kg garden eggs, 600 g young pumpkin or courgette, 1 kg tomatoes, 400 g sweet peppers (tatashe), 300 g onions, 4 cloves of garlic, 90 ml oil, thyme and scent leaf, 10 g salt; 600 g couscous, 750 ml boiling water; wide pot, bowl with lid, boards, knives, spoons, plates, soap.
+[prev]Students know features of continental dishes and cook with mise en place, equal pieces and the right heat.
+[intro]Lay garden eggs, tomatoes, peppers and pumpkin in a row. "A farmer in the south of France and a grandmother in Ogbomoso look at the same basket. What does each of them cook?" Collect answers. "Today we go to the first house, and the vegetables will feel at home."
+[pres]Step 1: Read the recipe. Ratatouille (say ra-ta-TOO-yuh) is a stew of summer vegetables. The secret is the order: the hard and dry ones first, the juicy ones last, so nothing becomes mush. Figure 1 shows when each goes in. Couscous is not boiled; it swells in hot water like garri.
+
+Step 2: Mise en place. Four teams. Wash hands and all vegetables. Cubes of 2 cm for garden egg and pumpkin; peppers in strips; onions in slices; tomatoes in quarters; garlic fine. Cut garden eggs last, because they turn brown. Weigh the peelings. All stands in bowls in the order of use.
+End of the first period.
+
+Step 3: Cook. The clock of Figure 1:
+0 minutes: warm the oil, sweat onions 5 minutes without colour.
+5: garden eggs and garlic, stir.
+12: pumpkin and peppers.
+20: tomatoes, thyme, half of the salt; lid on, small fire.
+40: lid off, reduce 5 minutes; taste, rest of the salt if needed, scent leaf.
+45: ready. Pieces are soft and can still be told apart.
+At minute 35 you pour 750 ml of boiling water with a little salt over the couscous, cover it, leave it 5 minutes, and loosen it with a fork.
+
+Step 4: The sum while it simmers.
+Vegetables ₦4,100; oil 0.09 × 2,400 = ₦216; herbs, garlic, salt ₦284; couscous 0.6 × 3,000 = ₦1,800
+4,100 + 216 + 284 + 1,800 = ₦6,400; 6,400 ÷ 10 = ₦640 for a portion
+Selling price at a food cost of 40%: 640 ÷ 0.4 = ₦1,600. A main dish without meat at a good price: who will order it? (Vegetarians, fasting guests, all who like it.)
+
+Step 5: Present and judge. Press couscous into a cup, turn it out in the middle of the plate, ratatouille round it, a leaf on top. Judge from 1 to 5: colour, shape of the pieces, taste, clean rim, temperature. Compare with a Nigerian garden egg stew: what is alike, what is different? (Alike: vegetables, oil, onions. Different: mild, herbs, no fish.) Cool what is left in a flat dish, count knives, wash up, wash hands.
+
+Board summary:
+Ratatouille for 10: 1 kg garden eggs, 600 g pumpkin, 1 kg tomatoes, 400 g peppers, 300 g onions, 90 ml oil, garlic, herbs, salt
+Order: onions, garden eggs, pumpkin and peppers, tomatoes; hard first, juicy last
+45 minutes; small fire, lid on, at the end lid off
+Couscous 600 g + 750 ml boiling water, covered 5 minutes; it is wheat
+₦6,400 ÷ 10 = ₦640; price 640 ÷ 0.4 = ₦1,600
+Judge: colour, shape, taste, rim, temperature
+[eval]1. Why do onions and garden eggs go in before the tomatoes?
+2. How is couscous prepared?
+3. Why does the lid come off for the last five minutes?
+4. Give the amounts of garden eggs and couscous for 35 guests.
+5. A portion costs ₦720. Find the price at a food cost of 45%.
+6. Which guest must not eat couscous, and what does the kitchen offer?
+Answers:
+1. They need more time, and they brown and soften better before juice comes into the pot.
+2. Boiling water is poured over it; covered 5 minutes, then loosened with a fork.
+3. Water goes off and the sauce becomes thicker and stronger.
+4. Factor 3.5: 3.5 kg garden eggs, 2.1 kg couscous.
+5. 720 ÷ 0.45 = ₦1,600.
+6. A guest who may not eat wheat; rice from a separate pot with a separate spoon.
+[conc]Bring a plate to the "grandmother in Ogbomoso", played by a student. She tastes, thinks, and says what she would add. Write her advice as version 2 on the recipe card.
+[assi]1. Write a standard recipe card for the dish with ten lines, allergens included.
+2. Change the recipe for 25 guests: tomatoes, peppers, oil and water for the couscous.
+3. Find another dish of the world that is cooked from vegetables sold in your market. Compare it with a local dish.
+Answers:
+2. Factor 2.5: tomatoes 2.5 kg, peppers 1 kg, oil 225 ml, water 1,875 ml.
+=== adapt s1-catering-craft-practice-3-08 2 8
+cov: 2
+care: Practise with water that is at most hand-warm. No alcohol is brought, served or tasted. Drinking water and cups must be clean, one cup for each person.
+[mat]Clean drinking water, two jugs, glasses or cups, trays, cloths, three cups for the introduction, clean ice if there is any, chalk.
+[prev]From SS 1 students know the order of service and how to hold glasses.
+[intro]Set three cups of water on the table. While the class watches, put your fingers inside the first, drop ice into the second with your bare hand, and fill the third until it runs over. "Three drinks, all free. Which one would you like?" Nobody moves. Let students say what is wrong with each cup and turn the three faults into three rules.
+[pres]Step 1: The drinks list. Drinks are called beverages in the trade. Without alcohol there are cold ones, served at about 6 to 10 °C: water, still or sparkling; juices; soft drinks; zobo, kunu and tigernut milk; milk drinks. And there are hot ones: tea, coffee, cocoa. They quench thirst, refresh, feed, warm and welcome. Zobo, kunu and tigernut milk have no protection against germs: boil the water, use clean closed bottles, keep them cold, sell them on the same day. Ice is food too: only from drinking water, taken with tongs or a scoop.
+Drinks with alcohol belong to licensed houses, to adult guests and trained adult staff. We do not practise with them.
+
+Step 2: The tray. Draw Figure 1. A clean tray that does not slip lies on the flat left hand and lower arm, close to the body. Tall and heavy things stand in the middle, light ones round them. When it is unloaded, take things from both sides in turn, or it tips. Practise in three rounds: empty cups; cups a quarter full; cups three quarters full through a "door" of two chairs. Bend the knees to set it down.
+End of the first period.
+
+Step 3: Cold drinks. Serve from the right. The glass stays on the table and the rim is not touched. Show a bottle and open it in front of the guest, so that he sees it was closed. Pour slowly until the glass is three quarters full, turn the neck as you stop, and catch the drop with the cloth. Offer ice and sugar; refill water without being asked.
+
+Step 4: Hot drinks. Warm the pot and the cups. The cup stands on a saucer with the handle to the right and the spoon beside it. Pour with the spout away from the guest, never over a lap or a child. Say, "Careful, this is hot." Fill to two fingers below the rim; milk, sugar and lemon stand apart. Tea needs water that has just boiled and 3 to 5 minutes; coffee needs water a little below boiling. Today the pot holds only hand-warm water. Groups serve one another a cold and a hot drink; an observer ticks side, height, rim, drop and sentence.
+
+Step 5: How much for 75 guests? A glass of 300 ml is filled with 220 ml. Everyone gets two glasses:
+75 × 2 × 220 = 33,000 ml = 33 litres
+Jugs of 2 litres: 33 ÷ 2 = 16.5, so 17 fillings
+Zobo for a meeting of 45 people, one glass each: 45 × 220 = 9,900 ml. Bottles of 750 ml: 9,900 ÷ 750 = 13.2, so 14 bottles.
+Cost: a litre of pineapple and ginger drink costs ₦600 to make; one glass 0.22 × 600 = ₦132.
+
+Board summary:
+Cold, 6 to 10 °C: water, juice, soft drinks, zobo, kunu, tigernut milk. Hot: tea, coffee, cocoa
+Local drinks: boiled water, clean bottles, cold, same day
+Ice from drinking water, with tongs
+Tray (Figure 1): heavy in the middle, unload from both sides
+Cold: from the right, rim untouched, three quarters full, bottle opened before the guest
+Hot: spout away, warn, handle to the right, two fingers below the rim
+75 × 2 × 220 ml = 33 litres; ÷ 2 = 16.5, so 17 jugs
+One glass: 0.22 × 600 = ₦132
+[eval]1. Name three cold and two hot drinks without alcohol.
+2. Where do heavy things stand on a tray, and how is it unloaded?
+3. How full are a glass of juice and a cup of tea?
+4. Why must kunu be kept cold and sold on the same day?
+5. 60 guests get two glasses of 220 ml each. How many litres is this, and how many fillings of a 2 litre jug?
+6. A waiter takes ice with the glass itself. Give two reasons against it.
+Answers:
+1. For example water, zobo, juice; tea, cocoa.
+2. In the middle; things are taken from both sides in turn, so that it does not tip.
+3. The glass three quarters; the cup to two fingers below the rim.
+4. It has no protection against germs, which grow quickly in the warm.
+5. 60 × 2 × 220 = 26,400 ml = 26.4 litres; 26.4 ÷ 2 = 13.2, so 14 fillings.
+6. The glass can break in the ice, and germs from the hand and the glass come into it.
+[conc]Three students prepare the three cups of the beginning again, this time by the rules, and bring them on a tray. Ask once more, "Which one would you like?" Dry the floor at once.
+[assi]1. Serve water to your family at one meal by the rules of this lesson. What did they notice?
+2. A meeting of 110 persons: each gets a glass of juice of 200 ml and a glass of water of 250 ml. How many cartons of juice of 1 litre and how many bottles of water of 1.5 litres?
+3. Write a drinks card without alcohol with six drinks, each with one line of description and its allergy foods.
+Answers:
+2. Juice 22,000 ml = 22 cartons; water 27.5 ÷ 1.5 = 18.3, so 19 bottles.
+=== new 2 9
+cov: 2
+top: Beverages
+sub: The bar: kinds, tools, staff and responsible service
+min: 80
+care: Knowledge only: no alcohol is brought, tasted, mixed or served; practice is with water. Respect families that avoid alcohol. If a student is troubled by drinking at home, offer a private talk.
+[obj]1. describe kinds of bars and what they sell.
+2. name ten bar tools and their use.
+3. explain the work of the bar staff.
+4. give rules of responsible service.
+5. check bar stock with a sum.
+[mat]Pictures or drawings of bar tools, measuring cup of 50 ml or medicine cup, jug with water, clean glasses or cups, tray, order slips, sheet for stock, chalk.
+[prev]Students know the drinks without alcohol and how they are served.
+[intro]Line up six empty cups and say, "A hotel guest orders six drinks in one breath: water without gas, zobo, pineapple juice, tea, a malt drink and a mixed fruit drink. Who makes them, with which tools, and how does the house know tonight that all six were paid?" The three questions are the plan of the lesson.
+[pres]Step 1: Beverages and bars. Beverages without alcohol: water, juices, local drinks, soft drinks, hot drinks, mixed fruit drinks. Beverages with alcohol: beer and palm wine, wine, spirits. They may be sold only with a licence, to adults, by trained adults.
+A bar is the place where drinks are prepared and given out. Kinds:
+Juice and coffee bar: without alcohol; good near schools, clinics and bus parks.
+Public bar: guests sit or stand at the counter.
+Lounge bar of a hotel: guests sit, waiters serve.
+Dispense bar: hidden from guests; only waiters collect there.
+Function bar: set up for one event, for example at a wedding.
+
+Step 2: Tools. Draw Figure 1. Students match tool and use: opener and corkscrew; jigger, a small measure of 25 or 50 ml; shaker; strainer; long bar spoon; knife and board for fruit; juice squeezer; ice bucket with tongs and scoop; blender; jugs; glasses for each drink; tray, cloths, bin, sink. Large: refrigerator, ice machine, shelves, counter. Glasses are washed hot, rinsed, dried upside down and held at the stem or foot.
+End of the first period.
+
+Step 3: Staff. Bar manager: orders, prices, licence, training. Bartender: prepares drinks, talks with guests, keeps the counter clean. Bar assistant: refills ice, bottles and fruit, washes glasses. Drinks waiter: takes orders and serves at the table. Cashier: bills. All need honesty, a good memory, clean hands and a calm voice.
+Service at the bar: greet, listen, repeat the order, clean glass, measure, serve on a mat or tray, bill, thank.
+Practice: pairs measure 50 ml of water three times and pour it into the jug: 3 × 50 = 150 ml. How exact is it? Then two waiters bring orders for six drinks; the "bartender" repeats them and sets six cups on the tray in the right order.
+
+Step 4: Responsible service. A licensed house serves nobody under the legal age of the place, in most cases 18, and asks for a proof of age. It does not serve a person who is drunk or who is going to drive. It says honestly that alcohol harms an unborn child. It always offers water, food and good drinks without alcohol, and calls a safe way home. No free rounds, no jokes about guests who do not drink. Drinks of unknown origin are never sold: they may contain poison that blinds or kills. Working in catering does not oblige anybody to serve alcohol; there are many houses without it.
+
+Step 5: The night sum. Bottles of water at the bar: 36 at the beginning, 24 brought from the store, 21 left at closing.
+Used: 36 + 24 - 21 = 39 bottles
+At ₦300: 39 × 300 = ₦11,700 should be in the till for water. The till shows ₦11,400. Missing: ₦300, one bottle. Broken, given, forgotten on a bill? It is written down the same night. Small gaps each night are large ones in a year.
+
+Board summary:
+Bars: juice and coffee bar, public bar, lounge bar, dispense bar, function bar
+Tools: opener, corkscrew, jigger, shaker, strainer, bar spoon, knife and board, squeezer, ice bucket and tongs, blender, glasses
+Staff: manager, bartender, assistant, drinks waiter, cashier
+Service: greet, listen, repeat, clean glass, measure, serve, bill, thank
+Alcohol: only with a licence, trained adults, no minors, no drunk guests, no drivers; water and a safe way home
+Used = beginning + brought - left = 36 + 24 - 21 = 39; 39 × 300 = ₦11,700
+[eval]1. Name three kinds of bars and what is special about each.
+2. State the use of a jigger, a strainer and tongs.
+3. Who refills the ice, and who orders the drinks from the supplier?
+4. Name four rules of responsible service.
+5. Juice cartons: 40 at the beginning, 30 brought, 18 left, price ₦1,500. How many were used, and how much money must be there?
+6. Why are glasses held at the stem or foot?
+Answers:
+1. For example juice bar, no alcohol; dispense bar, only for waiters; function bar, set up for one event.
+2. It measures small amounts; it holds back ice and fruit; they take ice without touching it.
+3. The bar assistant; the bar manager.
+4. Any four: licence, no one under the legal age, no drunk guests, no drivers, offer water and food, safe way home, no unknown drinks.
+5. 40 + 30 - 18 = 52; 52 × 1,500 = ₦78,000.
+6. Fingers do not touch the place from which the guest drinks, and the glass stays clean and cool.
+[conc]The six cups again. Answer the three questions of the beginning in three sentences: who, with what, and how the house knows. Then everyone drinks clean water, each from a separate cup.
+[assi]1. Plan a juice bar for your school or bus stop: five drinks, tools, prices, two rules of hygiene.
+2. Zobo bottles: 25 at the beginning, 35 brought, 14 left, ₦400 each. The till shows ₦18,000. What is missing?
+3. Write a short talk between a barman and a guest who wants to drive home after drinking. The barman stays polite and firm.
+Answers:
+2. 25 + 35 - 14 = 46 bottles; 46 × 400 = ₦18,400; ₦400 are missing, one bottle.
+=== adapt s2-catering-craft-practice-3-01 2 10
+cov: 1
+[prev]Students can prepare Nigerian and continental dishes, know their costs and the equipment of a kitchen.
+=== adapt s2-catering-craft-practice-3-02 2 11
+cov: 9
+[prev]Students know menu balance. From SS 1 they know starter, main course and dessert.

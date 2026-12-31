@@ -1,0 +1,70 @@
+=keep s1-marketing-1-01 1 1 | Overview of Marketing
+=keep s1-marketing-1-02 1 2 | Overview of Marketing
+=new 1 3 80 | Overview of Marketing | Scope and History of Marketing | How far marketing reaches, and how it grew in Nigeria
+@O name ten kinds of things that can be marketed.
+arrange eight stages of the history of marketing in Nigeria in the right order.
+explain how money, roads and laws changed marketing.
+convert a barter into a money price.
+describe one old way of marketing that still lives today.
+@M Chalkboard, eight slips of paper with the events of Step 3, a kola nut or a picture of one drawn on the board, exercise books.
+@P Students can define marketing and know its functions.
+@I Put a kola nut on the table. "Four hundred years ago this nut travelled for weeks on the back of a donkey from the forest to the dry north. There was no telephone, no poster and no bank. Yet the buyer in the north knew exactly what he wanted and got it. Who did the marketing?" Collect ideas: the grower, the carrier, the host in the market town, the trader who knew both languages.
+@S Step 1: The scope. The scope of marketing is all that marketing covers. Write ten headings and ask for one Nigerian example of each: goods (garri), services (a haircut), events (a wrestling festival), experiences (a boat ride), persons (a comedian who wants to be booked), places (a waterfall), property (a plot of land), organisations (a school that looks for students), information (a weather report for farmers), ideas (sleep under a net).
+
+Step 2: Before money. Exchanging goods for goods is barter. If 3 fowls buy 1 bag of millet and 2 bags buy 1 goat, how many fowls buy a goat? 3 × 2 = 6. Ask, "What if the owner of the goat wants no fowls?" Then no trade happens. So people used things that everybody accepted: cowrie shells, and in the south also manillas, rings of metal.
+
+Step 3: The line of time. Give the slips in disorder to eight students. The class puts them in a row, then copies Figure 1.
+1. Barter between neighbours: farmers, fishermen, smiths.
+2. Periodic markets, long-distance caravans, cowries and manillas.
+3. Trade with ships from Europe on the coast. For about three centuries it was also a trade in human beings, a great crime. In the nineteenth century palm oil became the main good.
+4. Colonial time: foreign trading firms bought cocoa, groundnuts and palm produce and sold cloth and tools. Railways tied the markets together.
+5. Marketing boards: from 1947 for cocoa, from 1949 for groundnuts, cotton and palm produce. The board alone bought for export, at a price fixed for the season.
+6. After independence in 1960: Nigerian factories, wholesalers, radio, television and agencies for advertising. In the 1970s decrees moved many firms into Nigerian hands.
+7. 1986: the boards were closed, and private traders bought and exported again.
+8. Since about 2001 mobile phones, later the internet, bring seller and buyer together without a stall.
+
+End of the first period.
+
+Step 4: Who won, who lost? Read the case. In a season the board pays the farmer ₦400 a tonne (old prices were small). The world price is ₦520. The board keeps 520 - 400 = ₦120. Next year the world price falls to ₦350, and the board still pays ₦400: it adds ₦50. (Invented numbers.) Two groups speak for and against the board. In fact the boards often kept much and gave back little.
+
+Step 5: A profession. When many people earn their living by marketing, rules are needed. The National Institute of Marketing of Nigeria (NIMN) was set up by an Act of 2003 to regulate the profession. Advertising is watched by the Advertising Regulatory Council of Nigeria (ARCON), under an Act of 2022 (before: APCON).
+
+Step 6: Old roots, new branches. Students match: town crier (loudspeaker, status message), market host who vouched for a stranger (reviews by buyers), periodic market (trade fair), caravan (parcel service). Ask what has stayed: trust.
+
+Board summary:
+Scope of marketing: goods, services, events, experiences, persons, places, property, organisations, information, ideas.
+Barter: exchange of goods for goods. Its weak point: both must want what the other has.
+History in Nigeria (Figure 1): 1. barter 2. periodic markets, caravans, cowries, manillas 3. coastal trade, later palm oil 4. foreign trading firms, railways, coins 5. marketing boards from 1947 6. Nigerian factories and agencies after 1960 7. boards closed in 1986 8. mobile phone since 2001, internet.
+Marketing board: public body that alone bought a crop for export at a fixed price.
+NIMN: regulates the marketing profession (Act of 2003). ARCON: regulates advertising (Act of 2022).
+What stayed: trust between seller and buyer.
+@E 1. What is meant by the scope of marketing?
+2. Name five things other than goods that can be marketed, with an example of each.
+3. State one weakness of barter.
+4. Put in order: marketing boards, mobile phone, cowries, foreign trading firms.
+5. Two yams are exchanged for 5 cups of salt, and 10 cups of salt for one hoe. How many yams buy a hoe?
+6. What did a marketing board do? Give one good and one bad effect for the farmer.
+7. What do the letters NIMN and ARCON stand for?
+Answers:
+1. All the things and activities that marketing covers.
+2. Any five, e.g. service: haircut; event: festival; place: waterfall; person: comedian; idea: sleeping under a net.
+3. Each side must want what the other has; or: values are hard to compare; some goods cannot be divided or stored.
+4. Cowries, foreign trading firms, marketing boards, mobile phone.
+5. 10 cups are 2 × 5 cups, so 2 × 2 = 4 yams.
+6. It alone bought a crop for export at a price fixed for the season. Good: a steady, known price. Bad: the price was often far below the world price.
+7. National Institute of Marketing of Nigeria; Advertising Regulatory Council of Nigeria.
+@C Hold up the kola nut again. Each row names one thing the old trader had to do that a seller on the telephone must still do today: find out, sort, promise, deliver, keep his word.
+@A 1. Ask an older person how goods were bought and sold when he or she was young. Write six lines.
+2. Draw the line of time with one small sign for each stage.
+3. 4 baskets of tomatoes are exchanged for 1 bag of maize, and 3 bags of maize for 1 sheep. How many baskets for 2 sheep? If a basket is worth ₦15,000, what is the price of a sheep?
+4. Name a market in your area that is held every few days. What do people do there besides buying?
+Answers:
+3. 4 × 3 × 2 = 24 baskets; one sheep 12 × 15,000 = ₦180,000.
+@W Step 3 names the trade in enslaved people. Speak of it soberly as a crime against human beings, never as a normal kind of trade and without games. Do not blame today's families or peoples.
+=keep s1-marketing-1-03 1 4 | Marketing Concepts
+=keep s1-marketing-1-04 1 5 | Classification of Products and Markets
+=keep s1-marketing-1-05 1 6 | Classification of Products and Markets
+=keep s1-marketing-1-06 1 7 | Marketing Environment
+=keep s1-marketing-1-07 1 8 | Marketing Environment
+=keep s1-marketing-1-08 1 9 | Marketing Mix
+=keep s1-marketing-1-09 1 10 | Ethical principles and values in marketing

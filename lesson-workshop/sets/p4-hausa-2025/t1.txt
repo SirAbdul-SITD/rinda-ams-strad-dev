@@ -1,0 +1,202 @@
+=== K p4-hausa-1-02 1 1 | 1
+=== N 1 2 | 3 | Azuzuwan Kalmomi: Suna | Word classes: the noun, the word that names | 40
+O: explain what suna (a noun) is
+find nouns for people, places, animals and things in a sentence
+write names of people and places with a capital letter
+sort twelve words into four groups
+M: Twelve word cards, four corners of the room with the signs MUTUM, WURI, DABBA, ABU, Figure 1.
+P: Pupils know many names of things and write a name with babban baƙi (a capital letter).
+I: Say, "Yesterday ... went to ... and bought a ..." and make a sound of humming in the gaps. Pupils protest: "Who? Where? What?" Fill the gaps with their ideas: "Jiya Bala ya je Zariya ya sayi hula." (Yesterday Bala went to Zaria and bought a cap.) Say, "Without these words nobody knows what we talk about."
+S: Words have families. Say that the words of a language stand in classes, like pupils in a school. The Hausa name is azuzuwan kalmomi (word classes). This year we meet five of them. The first class is suna (noun). A suna names somebody or something.
+
+S: Four kinds of names. Draw Figure 1 on the board and read the groups:
+mutum (person): malami (teacher), yarinya (girl), Bala
+wuri (place): kasuwa (market), makaranta (school), Kano
+dabba (animal): saniya (cow), jaki (donkey), agwagwa (duck)
+abu (thing): hula (cap), tebur (table), ruwa (water)
+Pupils add one word of their own to each group.
+
+S: Corners. Give out the twelve cards. Pupils read their word and walk to the right corner. Each corner calls its words. Then ask, "Does it name a person, a place, an animal or a thing?" Exchange the cards and play once more.
+
+S: Find the noun. Write these sentences. Pupils read them and draw a line under every suna:
+Jaki yana shan ruwa. (The donkey is drinking water.) jaki, ruwa
+Talatu ta je kasuwa. (Talatu went to the market.) Talatu, kasuwa
+Malami yana zaune a kan kujera. (The teacher is sitting on a chair.) malami, kujera
+Ask what the other words do. "Yana shan" tells what happens, it does not name anything.
+
+S: Big or small letter? Compare: kasuwa, but Kasuwar Kurmi (a market in Kano); yarinya, but Talatu. A name that belongs to one person or one place alone begins with babban baƙi (a capital letter). Pupils write three such names: a friend, a town, a state. Go round and check the first letters.
+B: Suna (noun): kalma ce da take ambaton wani ko wani abu. (It is a word that names somebody or something.)
+mutum (person): malami, yarinya, Bala
+wuri (place): kasuwa, makaranta, Kano
+dabba (animal): saniya, jaki, agwagwa
+abu (thing): hula, tebur, ruwa
+Jaki yana shan ruwa. (The donkey is drinking water.)
+Talatu ta je kasuwa. (Talatu went to the market.)
+Babban baƙi: Bala, Talatu, Kano, Zariya (names of one person or one place)
+E: What does a suna do?|It names a person, a place, an animal or a thing.
+Give the Hausa word for "place".|Wuri
+Which group does "agwagwa" belong to?|Dabba (animal)
+Find the two nouns: Bala ya sayi hula.|Bala, hula
+Which words need a capital letter: kano, tebur, talatu?|Kano, Talatu
+Write one noun for a person and one for a thing.|For example malami; tebur
+C: Point quickly to things in the room. The class calls the name and claps when it is right. At last point to yourself: "Malami!" or "Malama!" or your name.
+T: Write three nouns for each group: mutum, wuri, dabba, abu.
+Copy and draw a line under the nouns: Yarinya tana sayar da lemo a kasuwa.|yarinya, lemo, kasuwa
+Write a sentence with the name of your town.
+=== K p4-hausa-1-04 1 3 | 8
+=== K p4-hausa-1-09 1 4 | 5
+=== N 1 5 | 6 | Mutuntakar Ɗan'adam | Every person has dignity: how we treat each other | 40
+C1: Use no pupil's body, clothes, home or illness as an example. Speak with a pupil who is mocked in the class alone and in a kind way.
+O: explain mutunci (dignity) in their own words
+read a short text and answer questions on it
+say what we do and what we do not do to respect a person
+turn an unkind sentence into a kind one
+M: Two large paper hearts, one smooth and one creased, a card with "Kowane mutum yana da mutunci.", Figure 1.
+P: Pupils know ladabi (good manners) and gaskiya (truth) from Primary 3 and the words yara, malami and mutum.
+I: Show a smooth paper heart. Tell a short story of a child who is laughed at three times. At each time crease the heart. Then smooth it out with "Yi haƙuri." (Sorry.) Ask, "Is it as smooth as before?" Pupils see that unkind words leave marks.
+S: The word. Write: ɗan'adam (a human being), mutunci (dignity), mutuntawa (treating with respect). Explain: every person is worth our respect, because he or she is a person. We do not have to earn it with money, strength or good marks. Read together: "Kowane mutum yana da mutunci." (Every person has dignity.)
+
+S: Read and understand. Read the text aloud. Then pupils read it in turns. It was written for this class.
+Sabon yaro ya zo aji. Sunansa Ibrahim. (A new boy came to the class. His name is Ibrahim.)
+Yana tafiya da sanda. (He walks with a stick.)
+Wani yaro ya yi masa dariya. (A boy laughed at him.)
+Rakiya ta ce, "Kada ka yi haka. Yana da mutunci kamar kai." (Rakiya said, "Do not do that. He has dignity like you.")
+Ta ce wa Ibrahim, "Zo ka zauna a nan." (She said to Ibrahim, "Come and sit here.")
+Yaron ya ce, "Yi haƙuri, Ibrahim." (The boy said, "Sorry, Ibrahim.")
+Yanzu su uku abokai ne. (Now the three of them are friends.)
+Ask: Wane ne sabon yaro? (Who is the new boy?) Me Rakiya ta ce? (What did Rakiya say?)
+
+S: What we do. Draw Figure 1 on the board. It shows three good acts:
+Muna gaishe da kowa. (We greet everybody.)
+Muna saurare. (We listen.)
+Muna taimako. (We help.)
+Ask for examples: How do we speak to a cleaner, a beggar, a trader, a child of another language or religion? Before we help somebody, we ask: "In taimake ka?" to a man or boy, "In taimake ki?" to a woman or girl. (May I help you?)
+
+S: What we do not do. Write: "Kada mu raina kowa." (Let us not look down on anybody.) Pupils change these sentences into kind ones: "You speak funny!" ("Tell me that word again, please.") "You cannot play, you are slow!" ("Come, you can be the goalkeeper.") "Go away, new boy!" ("Zo ka zauna a nan.")
+
+S: Act it. Groups of four act the story with a new ending that they find themselves. Nobody has to play a part that hurts him or her. After each scene ask, "Where did you see mutunci?"
+B: Mutuntakar Ɗan'adam (human dignity)
+Kowane mutum yana da mutunci. (Every person has dignity.)
+Muna gaishe da kowa. (We greet everybody.)
+Muna saurare. (We listen.)
+Muna taimako. (We help.)
+Kada mu raina kowa. (Let us not look down on anybody.)
+In taimake ka? In taimake ki? (May I help you?)
+Zo ka zauna a nan. (Come and sit here.)
+E: What does "mutunci" mean?|Dignity: every person is worth respect.
+Wane ne sabon yaro a labarin?|Ibrahim
+Why did Rakiya speak to the boy?|He laughed at Ibrahim, and that hurts his dignity.
+What does "Kada mu raina kowa" mean?|Let us not look down on anybody.
+Ask a girl in Hausa if you may help her.|In taimake ki?
+Name two acts that show respect.|For example greeting and listening
+C: Hold up the creased heart: "We cannot undo every mark, but we can say sorry and do better." Each pupil greets three others by name in Hausa before the class ends.
+T: Write two sentences about how you showed respect to somebody today.
+Copy "Kowane mutum yana da mutunci" and decorate it.
+Match: (a) saurare (b) taimako (c) gaishe da, with: to help, to greet, to listen.|(a) to listen (b) to help (c) to greet
+=== K p4-hausa-2-03 1 6 | 2
+=== K p4-hausa-1-08 1 7 | 1
+=== N 1 8 | 9 | Kalmomin Bukukuwa: Biki a Gidanmu da Maƙwabta | Words of celebrations: feasts in our homes and at our neighbours' | 40
+C1: Let every family's feast stand with equal respect. Nobody is asked what he or she believes, and no gift or new dress is compared.
+O: name four celebrations in Hausa
+use eight words that belong to a celebration
+wish somebody well in Hausa on a feast day
+write a short invitation
+M: Figure 1 on the board, strips of coloured paper, a sheet folded like a card.
+P: Pupils know the months, days and words for food such as shinkafa and nama.
+I: Drum softly on the table and hang up a strip of coloured paper. "I smell food. I see new clothes. Children run about. What is going on here?" (A feast!) Ask for the feasts that pupils know and write them all down.
+S: Which feast? Teach biki (celebration), bukukuwa (celebrations). Draw Figure 1 on the board and read:
+Sallah: a feast of Muslims
+Kirsimeti (Christmas): a feast of Christians
+bikin aure: a wedding
+Sabuwar Shekara: the New Year
+Say that friends and neighbours often visit each other on such days, and that a family may also celebrate a good school result or a birthday.
+
+S: Eight words. Say, read and act:
+baƙi (guests), gayyata (invitation)
+ado (decoration, dressing up), sababbin tufafi (new clothes)
+abinci (food), kyauta (gift)
+kiɗa (drumming, music), rawa (dance)
+Play: act one word, and the class calls it.
+
+S: Read a short talk. Read it in two voices, then in pairs:
+Zainab: Barka da Kirsimeti, Bitrus! (Merry Christmas, Bitrus!)
+Bitrus: Yauwa, na gode. Shigo! Ga abinci. (Yes, thank you. Come in! Here is food.)
+Zainab: Mama ta aiko muku da kyauta. (Mother has sent you a gift.)
+Bitrus: Mun gode ƙwarai. Ni ma zan zo gidanku ranar Sallah. (We thank you very much. I shall come to your house on the day of Sallah, too.)
+Ask, "What do the two friends do for each other?"
+
+S: Good wishes. Practise with a hand on the chest:
+Barka da Sallah! Barka da Kirsimeti!
+Barka da Sabuwar Shekara! (Happy New Year!)
+"Barka da" stands before the name of the day. It is the same word that we use in "Barka da safiya."
+
+S: An invitation. A gayyata says who, what, when and where. Write the pattern and read it:
+Zuwa ga Bala. (To Bala.)
+Ina gayyatar ka bikin karatu a makarantarmu. (I invite you to the reading feast at our school.)
+Rana: Juma'a. Lokaci: ƙarfe goma. (Day: Friday. Time: ten o'clock.)
+Daga Lami. (From Lami.)
+To a girl we write "Ina gayyatar ki". Pupils fold a sheet and write their own invitation.
+B: biki (celebration), bukukuwa (celebrations)
+Sallah, Kirsimeti, bikin aure (wedding), Sabuwar Shekara (New Year)
+baƙi (guests), gayyata (invitation), ado (decoration), sababbin tufafi (new clothes)
+abinci (food), kyauta (gift), kiɗa (music), rawa (dance)
+Barka da Sallah! Barka da Kirsimeti!
+Zuwa ga Bala. Ina gayyatar ka bikin karatu. (To Bala. I invite you to the reading feast.)
+Rana: Juma'a. Lokaci: ƙarfe goma. (Day: Friday. Time: ten o'clock.)
+E: What does "bukukuwa" mean?|Celebrations or feasts
+Give the Hausa word for guests.|Baƙi
+How do you wish a friend a happy Sallah?|Barka da Sallah!
+In the talk: What has Zainab's mother sent?|A gift (kyauta)
+Which four things must an invitation say?|Who, what, when and where
+Write "I invite you" to a girl.|Ina gayyatar ki
+C: Pupils hold up their invitations and read one line each. End with a little drumming on the desks that grows loud and then falls quite silent.
+T: Finish your invitation and draw a border round it.
+Write three sentences about a celebration that you liked.
+Put in: kyauta, baƙi. ... sun zo gidanmu. Sun kawo mana ...|Baƙi sun zo gidanmu. Sun kawo mana kyauta. (Guests came to our house. They brought us a gift.)
+=== N 1 9 | 3 | Azuzuwan Kalmomi: Wakilin Suna da Sifa | Word classes: the pronoun and the adjective | 40
+O: use a pronoun in the place of a name
+name the eight Hausa pronouns from ni to su
+describe a noun with an adjective
+make the form of the adjective fit the noun
+M: Eight cards with ni, kai, ke, shi, ita, mu, ku, su, two caps or two bags, one big and one small, Figure 1.
+P: Pupils know suna (a noun) and can find it in a sentence.
+I: Say, "Bala woke up. Bala washed Bala's face. Bala ate, and then Bala looked for Bala's bag." Pupils groan. "What is wrong with my story?" (Too much Bala!) "We need a small word that can stand for Bala."
+S: The helper of the noun. Wakili is somebody who stands in for another person, as a class captain sometimes does. Wakilin suna (pronoun) stands in for a noun. Draw Figure 1 on the board and read:
+ni (I), kai (you, a boy), ke (you, a girl)
+shi (he), ita (she)
+mu (we), ku (you, many), su (they)
+
+S: Point and speak. Eight pupils hold the cards. The class points: to itself "ni", to a boy "kai", to a girl "ke", away to a boy "shi", away to a girl "ita". With the arm in a circle say "mu", to a group "ku", to a group far away "su". Then answer in sentences:
+Wane ne kyaftin? Shi ne. (Who is the captain? It is he.)
+Wa ya kawo ruwa? Ita ce. (Who brought water? It is she.)
+
+S: The word that describes. Hold up two bags. "Give me the bag! Which one? The big one!" A word that tells how a noun is, is called sifa (adjective). Write:
+babban gida (a big house), babbar mota (a big car)
+ƙaramin yaro (a small boy), ƙaramar yarinya (a small girl)
+sabon littafi (a new book), sabuwar riga (a new gown)
+farin zane (a white cloth), farar hula (a white cap)
+
+S: They must fit. Read the pairs once more. The first word changes with the noun. With words of the "ne" group, such as gida, yaro and littafi, we hear babban, ƙaramin, sabon, farin. With words of the "ce" group, such as mota, yarinya and riga, we hear babbar, ƙaramar, sabuwar, farar. Say the noun, and the class puts the right form before it: ... keke (sabon), ... jaka (sabuwar), ... tebur (babban), ... kujera (babbar).
+
+S: Better sentences. Pupils rewrite in their books:
+Bala ya zo. Bala ya sayi riga. Riga ce mai kyau.
+One good answer: "Bala ya zo. Shi ne ya sayi sabuwar riga." (Bala came. It is he who bought a new gown.) Pairs write two sentences with a pronoun and an adjective.
+B: Wakilin suna (pronoun): ni, kai, ke, shi, ita, mu, ku, su
+Wane ne kyaftin? Shi ne. (Who is the captain? It is he.)
+Sifa (adjective): a word that describes a noun
+babban gida, babbar mota (big)
+ƙaramin yaro, ƙaramar yarinya (small)
+sabon littafi, sabuwar riga (new)
+farin zane, farar hula (white)
+Suna, wakilin suna, sifa: three word classes
+E: What does a wakilin suna do?|It stands in the place of a noun.
+Which pronoun do we use for a girl who is not here?|Ita
+Which pronoun means "we"?|Mu
+What does a sifa do?|It describes a noun.
+Choose: babban or babbar mota?|babbar mota
+Say in Hausa, "a new book".|sabon littafi
+C: Toss a ball of paper. Whoever catches it hears an English word such as "they" or "a small boy" and says the Hausa. Then the ball goes on.
+T: Write the eight pronouns with their English meaning.
+Fill in with a word for "big": ... gida, ... jaka, ... yaro.|babban gida, babbar jaka, babban yaro
+Describe two things in your home with a sifa.
+=== K p4-hausa-1-10 1 10 | 6

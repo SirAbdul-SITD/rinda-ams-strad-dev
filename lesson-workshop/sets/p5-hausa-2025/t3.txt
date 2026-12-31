@@ -1,0 +1,199 @@
+=== A p5-hausa-3-01 3 1 | 16
+W previous_knowledge
+Pupils know the family words, ango and amarya, and that people wish each other well at a feast.
+
+=== A p5-hausa-3-08 3 2 | 5
+R presentation
+Rubuta gajeren labari (writing a short story)
+=>
+Insha'in labartawa (a composition that tells a story)
+Rubuta gajeren labari (writing a short story)
+
+=== N 3 3 | 17 | Tattalin Arziki: Jari, Riba da Ajiya | The economy: starting money, profit and savings | 40
+C1: Do not ask what the parents earn or own. All prices are examples of this lesson; prices in your market may be higher or lower.
+O: explain jari, riba and ajiya with a small trade
+read and say thousands of naira in Hausa
+work out the profit of a small trade
+tell buƙata (a need) from sha'awa (a wish)
+M: Figure 1 on the board, slips of paper as play money, bottle tops as goods, a tin with a slit.
+P: Pupils can count in Hausa up to two hundred and know saya (to buy) and sayarwa (to sell).
+I: Put paper money into the tin and shake it: a dull rustle. Shake the empty tin: nothing. Ask, "Which tin helps when the shoes are torn?" Say, "A person who plans with money has tattalin arziki. The word is used for a family and also for the whole country."
+S: Large numbers first. A thousand is dubu, a hundred is ɗari. Read and repeat:
+500: naira ɗari biyar
+1,000: naira dubu ɗaya
+2,000: naira dubu biyu
+3,000: naira dubu uku
+2,500: naira dubu biyu da ɗari biyar
+Write other numbers; pupils say them: 4,000 (dubu huɗu), 1,500 (dubu ɗaya da ɗari biyar).
+
+S: A small trade. The school holds a market day. Draw Figure 1 on the board and read:
+Hajara da Mama sun sayi lemo na naira dubu biyu. (Hajara and Mother bought oranges for 2,000 naira.) This is jari, the money with which we begin.
+Sun sayar da shi naira dubu uku. (They sold them for 3,000 naira.) This is ciniki, the trade.
+Riba ita ce naira dubu ɗaya. (The profit is 1,000 naira.) 3,000 - 2,000 = 1,000.
+Sun ajiye naira ɗari biyar. (They saved 500 naira.) This is ajiya.
+Da sauran sun sayi littafi. (With the rest they bought a book.)
+Explain that riba here means the gain of a trade. In talk about religion the same word is also used for interest on a loan.
+
+S: Play market. Groups get jari: slips worth 1,000 naira. They buy bottle tops from you and sell them to other groups. After ten minutes they work out: How much jari? How much money now? Is there riba, or asara (a loss)? Say that a loss can happen to every trader; one must ask why.
+
+S: Need or wish? Buƙata is something that we cannot do without. Sha'awa is something that we would like. Read: abinci, magani, alewa, takalmin makaranta, abin wasa (food, medicine, sweets, school shoes, a toy). Pupils say "Buƙata ce" or "Sha'awa ce" and give a reason. First we pay for needs, then we save, then come the wishes.
+
+S: The money of the country. A country also has income and costs. Farmers, traders, teachers and drivers work; people pay tax (haraji); the government builds roads, schools and hospitals: "Haraji yana gina makarantu da asibitoci." (Taxes build schools and hospitals.) Therefore everybody who works honestly helps the economy.
+B: Tattalin arziki (the economy, careful use of money)
+jari (starting money): naira dubu biyu (2,000)
+ciniki (trade): naira dubu uku (3,000)
+riba (profit): naira dubu ɗaya (1,000)
+3,000 - 2,000 = 1,000
+ajiya (savings): naira ɗari biyar (500)
+asara (loss), haraji (tax)
+buƙata (a need): abinci, magani (food, medicine)
+sha'awa (a wish): alewa, abin wasa (sweets, a toy)
+First needs, then savings, then wishes.
+E: What is "jari"?|The money with which we begin a trade
+Say in Hausa: 2,500 naira.|Naira dubu biyu da ɗari biyar
+Audu buys groundnuts for 1,000 naira and sells them for 1,500 naira. How much is the riba?|500 naira (naira ɗari biyar)
+What does "ajiya" mean?|Savings
+Buƙata or sha'awa: magani?|Buƙata (a need)
+What does haraji help to build?|Roads, schools and hospitals
+C: Say a word; pupils show it with their hands: jari (open hand), ciniki (hand gives and takes), riba (hand goes up), asara (hand goes down), ajiya (closed fist).
+T: Make a tin or box for savings and write "Ajiya" on it.
+Write three needs and two wishes of a pupil in Hausa or English.
+Hajara buys oranges for 3,000 naira and sells them for 5,000 naira. How much is the profit? Write it in Hausa.|2,000 naira: naira dubu biyu
+
+=== K p5-hausa-2-05 3 4 | 17
+
+=== A p5-hausa-3-07 3 5 | 9
+W previous_knowledge
+Pupils know what a proverb is and have made comparisons with "kamar".
+
+=== A p4-hausa-2-09 3 6 | 7,11
+W previous_knowledge
+Pupils know fura da nono as a drink of midday, ƙwarya (calabash bowl) and commands such as "Zuba ruwa!"
+R presentation
+Board summary:
+Yadda ake dama fura (how fura is mixed)
+=>
+Board summary:
+Bayani (explaining): we tell how a thing is done, step by step
+Yadda ake dama fura (how fura is mixed)
+
+=== N 3 7 | 7 | Muhawara da Bayani: Damina ko Rani? | Debate and explanation: rainy season or dry season? | 40
+O: tell the difference between bayani (explaining) and muhawara (arguing)
+explain the two seasons in Hausa
+argue for one season with opinion, reason and example
+write a short paragraph with an opinion
+M: Figure 1 on the board, a tin with a few grains to make rain, a cloth against the dust, exercise books.
+P: Pupils know ra'ayi, dalili and misali and have held a debate on radio and television. They know damina from planting a tree.
+I: Shake the grains in the tin: rain. Wind the cloth round your mouth and cough: dust. Ask, "Which season is this? And this? Which one do you like better?" Let the class call both answers. "Good. Before we argue, we must know what we are talking about."
+S: First explain. Bayani is an explanation: it says how something is, without taking sides. Draw Figure 1 on the board and read:
+Damina: Ana ruwan sama. (It rains.) Manoma suna shuka. (Farmers plant.) Ciyawa kore ce. (The grass is green.)
+Rani: Ba a ruwan sama. (It does not rain.) Rana tana da zafi. (The sun is hot.) Manoma suna girbi a farkon rani. (Farmers harvest at the beginning of the dry season.)
+Between them comes hunturu (the cold, dusty harmattan time). Say that in the south of Nigeria the rains last longer than in the north.
+
+S: Then argue. Muhawara wants to win the listener. Read two sentences and let pupils say "bayani" or "muhawara":
+Ana ruwan sama a damina. (bayani)
+Damina ta fi rani, domin akwai abinci. (The rainy season is better than the dry season, because there is food.) (muhawara)
+Rani ta fi would be wrong: rani is masculine, so we say "Rani ya fi damina." Damina is feminine: "Damina ta fi rani."
+
+S: Collect points. One half takes damina, the other half rani.
+Damina: Gonaki suna yin kyau. (The farms look fine.) Akwai ruwa a rijiya. (There is water in the well.)
+Rani: Hanya ba ta da laka. (The road has no mud.) Muna wasa a waje. (We play outside.) Ana bukukuwa da yawa. (There are many feasts.)
+
+S: Short debate. Pairs, then four pupils before the class. Each speaks for half a minute: ra'ayi, dalili, misali. The next one begins with "Gaskiya ne, amma ..." (It is true, but ...). The class shows thumbs up when it hears all three steps.
+
+S: Write it. Every pupil writes a paragraph of four or five sentences. Model:
+"Ina son damina. Damina ta fi rani, domin manoma suna shuka. Baba yana shuka masara a gonarmu. Akwai kuma kwaɗi da yawa a bakin ruwa! Saboda haka damina ta fi kyau." (I like the rainy season. It is better than the dry season, because the farmers plant. Father plants maize on our farm. There are also many frogs at the water! Therefore the rainy season is nicer.) Partners look for the opinion, the reason and the example and underline each in another colour.
+B: Bayani (explanation): it says how something is.
+Muhawara (debate): it wants to win the listener.
+damina (rainy season), rani (dry season), hunturu (harmattan)
+A damina ana ruwan sama. (In the rainy season it rains.)
+A rani ba a ruwan sama. (In the dry season it does not rain.)
+Damina ta fi rani, domin manoma suna shuka. (The rainy season is better, because farmers plant.)
+Rani ya fi damina, domin hanya ba ta da laka. (The dry season is better, because the road has no mud.)
+Paragraph: ra'ayi, dalili, misali, saboda haka ... (opinion, reason, example, therefore ...)
+E: What does "damina" mean?|The rainy season
+Bayani or muhawara: "Rani ya fi damina, domin muna wasa a waje."|Muhawara
+What do farmers do in damina?|Suna shuka. (They plant.)
+Give one good thing about rani in Hausa.|For example: Hanya ba ta da laka. Muna wasa a waje.
+Complete with ya or ta: Damina ... fi rani.|ta
+Which three things belong in a paragraph with an opinion?|Ra'ayi, dalili, misali (opinion, reason, example)
+C: Divide the room: rain side and sun side. Pupils walk to the side whose reasons were stronger. Shake the tin, then fan yourself; each side says its best sentence once more.
+T: Finish your paragraph and read it aloud at home.
+Ask a farmer or an old person which work is done in damina and which in rani. Write two sentences.
+Write one sentence of bayani and one of muhawara about your school.|Example: Makarantarmu tana da ajujuwa shida. (bayani) Makarantarmu ta fi kyau, domin tana da bishiyoyi. (muhawara)
+
+=== A p4-hausa-3-09 3 8 | 15
+W previous_knowledge
+Pupils know ango and amarya, the family words, and that a sanarwa needs day, time and place.
+R presentation
+Ask, "Which of your proverbs fits?" (Hannu da yawa maganin ƙazamar miya.)
+=>
+Teach the proverb that fits: "Hannu da yawa maganin ƙazamar miya." (Many hands are the medicine for a dirty soup: together we manage a hard task.)
+
+=== K p5-hausa-3-09 3 9 | 10
+
+=== A p5-hausa-3-10 3 10 | 2,3,9,12,17,18
+W objectives
+By the end of the lesson, pupils should be able to:
+1. read and say large numbers in naira
+2. build correct sentences and arguments
+3. tell facts about modern devices, safety, feasts and crafts
+4. show with one piece of work what they have learnt best
+R presentation
+1 Ƙidaya: read 3,405; 8,120; the time 7:30.
+2 Jimloli: put in order: jiya, Audu, a kasuwa, ya sayi, hula. Then say no: "Ladi ta zo."
+3 Kalmomi: the female of sarki, malami, zakara; the plural of riga, mota, yaro.
+=>
+1 Ƙidaya: read 3,000 and 5,500 naira. Jari is 2,000 naira, ciniki is 3,000 naira: how much is the riba?
+2 Jimloli: put in order: jiya, Audu, a kasuwa, ya sayi, hula. Then add a reason with domin: "Ina son littafi, ..."
+3 Kalmomi: two parts of a computer; the word for a message; the word for the environment.
+R presentation
+4 Al'adu: Who is Gambo? What does a baduku make? Who is under the Hakimi? On which day is the naming ceremony?
+5 Adon magana: complete "Ilimi gishirin ..."; make a comparison with kamar; say the frog twister three times.
+=>
+4 Al'adu: Who are ango and amarya? What does a baduku make? On which day is the naming ceremony? What is on 1 October?
+5 Adon magana: complete "Ilimi gishirin ..."; make a comparison with kamar; say the frog twister three times.
+R presentation
+1 dubu uku da ɗari huɗu da biyar; dubu takwas da ɗari da ashirin; ƙarfe bakwai da rabi
+2 Audu ya sayi hula a kasuwa jiya. Ladi ba ta zo ba.
+3 sarauniya, malama, kaza; riguna, motoci, yara
+4 The child born after twins; things of leather; the Dagaci; the seventh day
+=>
+1 naira dubu uku; naira dubu biyar da ɗari biyar; naira dubu ɗaya
+2 Audu ya sayi hula a kasuwa jiya. Also right: Jiya Audu ya sayi hula a kasuwa. For example: Ina son littafi, domin yana koya mini abubuwa.
+3 any two of allo, madannai, linzami, akwati; saƙo; muhalli
+4 Bridegroom and bride; things of leather; the seventh day; Ranar 'Yancin Kai
+R presentation
+Ƙidaya: 3,405: dubu uku da ɗari huɗu da biyar; 8,120: dubu takwas da ɗari da ashirin
+Agogo: 7:30: ƙarfe bakwai da rabi
+=>
+Ƙidaya: 5,500: naira dubu biyar da ɗari biyar
+Riba: 3,000 - 2,000 = 1,000: naira dubu ɗaya
+R presentation
+Korewa: Ladi ba ta zo ba. (Ladi did not come.)
+Kalmomi: sarki, sarauniya; malami, malama; zakara, kaza; riga, riguna; mota, motoci; yaro, yara
+Al'adu: Gambo, baduku, Hakimi, Dagaci, bikin suna a rana ta bakwai
+=>
+Dalili (reason): Ina son littafi, domin yana koya mini abubuwa. (I like a book, because it teaches me things.)
+Kalmomi: allo (screen), madannai (keyboard), saƙo (message), muhalli (environment)
+Al'adu: ango da amarya, baduku, bikin suna a rana ta bakwai, Ranar 'Yancin Kai
+W evaluation
+1. Read in Hausa: 6,500 naira.
+2. You are lost in the market. What do you do first?
+3. What are the three steps of a strong speech in a debate?
+4. Which part of a computer is madannai?
+5. What does a "marini" do?
+6. Complete: Kwaɗo ya hau kan ____.
+7. What does "Allah ya raya shi" mean, and when do we say it?
+Answers:
+1. naira dubu shida da ɗari biyar
+2. I stay at the place. (Tsaya a wurin.)
+3. ra'ayi, dalili, misali (opinion, reason, example)
+4. The keyboard
+5. He dyes cloth.
+6. kwando
+7. May God let him grow up; at the birth or naming of a boy
+R assignment
+1. Example: Na koyi ƙidaya har dubu goma. Na koyi karya harshe. (I learnt to count to ten thousand. I learnt tongue twisters.)
+=>
+1. Example: Na koyi muhawara. Na koyi karya harshe. (I learnt to debate. I learnt tongue twisters.)

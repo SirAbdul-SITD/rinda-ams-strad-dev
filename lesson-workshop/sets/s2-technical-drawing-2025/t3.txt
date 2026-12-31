@@ -1,0 +1,423 @@
+@@ 2 10 | new | Basic Tools of CAD Software
+topic: Computer Aided Drawing
+subtopic: Screen, commands and points: a gasket with rounded corners
+[objectives]
+1. name the parts of the screen of a drawing program.
+2. give points as absolute, relative and polar values.
+3. choose the right command for drawing and for changing.
+4. write the command list for a plate with holes.
+[materials] A computer with any drawing program and a projector if there is power; if not, squared paper, ruler and slips of paper with commands.
+[previous_knowledge] Students can dimension a plate from two edges and know coordinates from Mathematics.
+[introduction] Send one student to the board with closed eyes and give him orders: "Go to 2 right, 1 up. Draw to 5 right, 1 up." Then give a silly one: "Draw a nice line." He stops. "A computer is like Musa with his eyes closed. It is fast and exact, and it understands only clear orders. Today we learn its language."
+[presentation]
+Step 1: The screen. Draw Figure 1. All drawing programs have the same places, only the pictures on the buttons differ: tool bar, drawing area, the small axes that show x and y, the command line where the program asks and you answer, and the status bar with helpers such as grid and snap.
+Rule for beginners: read the command line. It always says what the program waits for.
+
+Step 2: Three ways to give a point. We write them as many programs do.
+Absolute 30,20: from the origin 30 to the right, 20 up.
+Relative @60,0: from the last point 60 to the right.
+Polar @50<30: from the last point 50 long at 30°. The angle counts anticlockwise from the right.
+Practice: you stand at 30,20. Where do you get with @60,0? (90,20.) With @50<90? (30,70.) With @50<30? x = 30 + 50 × cos 30° = 73.3; y = 20 + 50 × sin 30° = 45.
+
+Step 3: Commands. Draw: line, polyline, circle, arc, rectangle, text, dimension. Change: move, copy, offset (a parallel line at a distance), trim (cut off what is too much), extend, mirror, fillet (round a corner), array (many copies in order), erase. Two friends for every mistake: undo and save. Snap catches ends, middles and centres exactly; the eye never does.
+End of the first period.
+
+Step 4: The gasket. A gasket seals the lid of a small pump: 100 × 60 mm, corners R10, one hole Ø30 in the middle, four holes Ø8, each 10 mm from both edges. Lower left corner at 0,0. Draw Figure 2.
+1. rectangle 0,0 to 100,60
+2. fillet radius 10, at all four corners
+3. circle, centre 50,30, diameter 30
+4. circle, centre 10,10, diameter 8
+5. copy it to 90,10, to 90,50 and to 10,50 (or mirror it twice)
+6. dimension, then save
+Six orders instead of about sixty lines with the pencil. The centre of the corner R10 is the same point as the centre of the small hole: check it.
+
+Step 5: Do it. With computers: pairs, one reads the list, the other types; change after each step. Without: "paper computer". One student calls the orders, the other one draws on squared paper exactly what was said, nothing more. Compare with Figure 2 and find the wrong order.
+Check by sum: the way from hole 10,10 to hole 90,50 is √(80² + 40²) = 89.4 mm. The measuring command must show the same.
+Common mistake: drawing by eye with the mouse and writing the wanted number as dimension text. Then the drawing lies.
+
+Board summary:
+Screen: tool bar, drawing area, axes, command line, status bar (Figure 1)
+Absolute 30,20 from the origin; relative @60,0 from the last point; polar @50<30: length and angle
+Draw: line, circle, arc, rectangle, text, dimension
+Change: move, copy, offset, trim, extend, mirror, fillet, array, erase
+Undo and save; snap for exact points
+Gasket (Figure 2): rectangle, fillet R10, circle Ø30 at 50,30, holes Ø8 at 10,10; 90,10; 90,50; 10,50
+Draw in true size; never type a false dimension
+[evaluation]
+1. What is the command line for?
+2. You are at 40,10 and give @0,35. Which point do you reach?
+3. Which command cuts off a piece of line that is too long?
+4. You are at 0,0 and give @80<60. Calculate the point.
+5. Which command makes a parallel line 12 mm away?
+6. Name two ways to make the second hole of the gasket from the first.
+Answers:
+1. The program says there what it waits for, and shows our orders.
+2. 40,45.
+3. Trim.
+4. x = 80 × cos 60° = 40; y = 80 × sin 60° = 69.3.
+5. Offset.
+6. Copy and mirror (or array).
+[conclusion] Musa closes his eyes again. This time the class gives him the four corners of the gasket, first as absolute, then as relative points. Does he come back to the start? Relative steps of a closed figure always add up to nothing.
+[assignment]
+1. Write the command list for a plate of 120 × 80 mm with corners R12 and four holes Ø10, centres 12 mm from the edges.
+2. Write the corners of this plate as relative points, starting at 0,0.
+3. Draw on squared paper: from 10,10 @60,0, then @0,30, then @-60,0, then back. What is it?
+Answers:
+1. Rectangle 0,0 to 120,80; fillet 12; circles at 12,12; 108,12; 108,68; 12,68.
+2. @120,0; @0,80; @-120,0; @0,-80.
+3. A rectangle of 60 × 30 mm.
+
+@@ 2 11 | new | Basic Tools of CAD Software
+topic: Computer Aided Drawing
+subtopic: Layers, line types, array and plotting to scale: a round flange
+[objectives]
+1. explain what layers are good for.
+2. plan the layers of a drawing with colour, line type and thickness.
+3. calculate the centres of holes on a circle.
+4. choose the scale for printing.
+[materials] Three sheets of clear foil or thin paper, felt pens in three colours, a computer with a drawing program if there is one, squared paper.
+[previous_knowledge] Students know the parts of the screen, the three kinds of points and the commands for drawing and changing.
+[introduction] Lay three clear sheets on each other: on the first the walls of a room, on the second its lamps, on the third its water pipes. "The electrician does not want the pipes." Pull out one sheet. "The plumber does not want the lamps." Put one back, pull out the other. "One drawing, many readers. On the computer such a sheet is called a layer."
+[presentation]
+Step 1: Layers. Each layer has a name, a colour, a line type and a thickness. It can be switched off or locked. What belongs together lies on one layer. Draw Figure 1.
+Outline: black, full, 0.5 mm.
+Centre lines: red, chain line, 0.25 mm.
+Dimensions: blue, full, 0.25 mm.
+In bigger drawings also hidden lines, hatching and text.
+Rule: first choose the layer, then draw. The other way round costs double time.
+
+Step 2: The part. A round flange for a pipe: disc Ø90, bore Ø30, six holes Ø9 on a circle of Ø66, called the pitch circle. Centre at 0,0.
+The holes stand 360 ÷ 6 = 60° apart, the first at 0°. Radius 33 mm.
+Hole 1: 33,0. Hole 2: x = 33 × cos 60° = 16.5; y = 33 × sin 60° = 28.6.
+Hole 3: -16.5,28.6. Hole 4: -33,0. Hole 5: -16.5,-28.6. Hole 6: 16.5,-28.6.
+Without a computer we need all six. The command array needs only one hole, the centre and the number 6.
+End of the first period.
+
+Step 3: The drawing. Draw Figure 2.
+1. Layer centre: two lines through 0,0, each 100 long, and the circle Ø66.
+2. Layer outline: circles Ø90 and Ø30, circle Ø9 at 33,0.
+3. Array in a circle: centre 0,0, six pieces, 360°.
+4. Layer dimension: Ø90, Ø30, Ø66, "6 × Ø9".
+Check by sum: neighbouring centres are 33 mm apart, because six equal sides of a hexagon are as long as the radius. Metal between two holes: 33 - 9 = 24 mm. From hole to edge: 45 - 33 - 4.5 = 7.5 mm.
+
+Step 4: Scale. On the screen everything is drawn in TRUE size, a flange of 90 mm and a house of 12 m. The scale is chosen only for printing. A4 lying has room for about 270 × 180 mm.
+Flange 90 mm: 2:1 gives 180 mm; too tight with dimensions. 1:1 is good.
+House 12 000 × 9000 mm: at 1:50 it is 240 × 180 mm, no room for dimensions; at 1:100 it is 120 × 90 mm: good.
+Letters must still be readable: 3.5 mm high on PAPER. At 1:100 the letter is 350 mm high in the model.
+
+Step 5: Practice and habits. Pairs draw the flange with eight holes, on the computer or on squared paper with three colours. Save under a clear name with date or number: "flange-2". Keep a second copy on another device. Do not open files from strangers.
+Common mistake: everything on one layer. The first change shows the price.
+
+Board summary:
+Layer: like a clear sheet, with name, colour, line type, thickness; can be switched off (Figure 1)
+Outline 0.5 mm full; centre lines 0.25 mm chain; dimensions 0.25 mm full
+First the layer, then the line
+n holes: angle 360° ÷ n; x = r cos a, y = r sin a
+Six holes on Ø66: 33,0 and 16.5,28.6 and so on (Figure 2)
+Array: one hole, centre, number
+Draw in true size; the scale comes with the printing
+House 12 m: 1:100 on A4
+Letter height × scale: 3.5 × 100 = 350 mm
+Save, name clearly, keep a copy
+[evaluation]
+1. What is a layer? Compare it with something.
+2. Which three things are fixed for every layer besides its name?
+3. Eight holes lie on a circle. What is the angle between two of them?
+4. A hole lies at 90° on a pitch circle of 80 mm diameter round 0,0. Give its point.
+5. A workshop is 20 m × 12 m. How large is it on paper at 1:100? Does it fit on A4 lying?
+6. In which size do we draw on the screen?
+Answers:
+1. A sheet on which only things of one kind lie, like clear foils on each other.
+2. Colour, line type and thickness.
+3. 45°.
+4. 0,40.
+5. 200 × 120 mm; yes, with room for dimensions.
+6. In true size.
+[conclusion] Take the foils again. One student names a trade (painter, electrician, plumber), another one pulls out the sheets that this person does not need. Then ask: "Which layers of the flange does the man at the drilling machine need?" All three.
+[assignment]
+1. Calculate the centres of eight holes on a pitch circle of 100 mm round 0,0. Four of them need no calculator.
+2. Write a layer table for the plan of a classroom with at least four layers.
+3. A bridge is 48 m long. Choose a scale so that it fits on A4 lying, and show the sum.
+Answers:
+1. 50,0; 35.4,35.4; 0,50; -35.4,35.4; -50,0; -35.4,-35.4; 0,-50; 35.4,-35.4.
+3. 1:200 gives 240 mm; it fits, better is 1:250 with 192 mm.
+
+@@ 3 1 | new | Introduction to Building Drawing
+topic: Building Drawing
+subtopic: Kinds of foundations, and a ground floor of 300 mm height in section
+[objectives]
+1. choose between strip, pad, raft and pile foundation.
+2. draw a strip foundation with wall and floor in section.
+3. name the layers of a ground floor with the job of each.
+4. calculate the size of a pad foundation.
+[materials] Drawing instruments, A4 paper, a tray with damp sand, two wooden blocks of the same weight but different foot, a brick.
+[previous_knowledge] In JSS 3 students heard how a building is set out. They can draw sections and use scales.
+[introduction] Put a brick upright on damp sand and press; then lay it flat and press again. "The same brick, the same hand. Why does it sink less now?" (The load is spread over more sand.) "A house also stands on soil. What do we draw under it so that it does not sink?" Today we draw what nobody will see any more when the house is finished.
+[presentation]
+Step 1: Building drawing is a new language with old grammar. Views are called plan, elevation and section. Sizes stand in millimetres, scales are small: 1:50 or 1:100 for a house, 1:20 or 1:10 for a detail. Materials get their own hatching: concrete with dots and little triangles, blocks with slanting lines, earth with groups of short strokes.
+
+Step 2: Four foundations. Draw Figure 1.
+Strip: a long band under every wall. Good firm soil, small houses.
+Pad: a thick square plate under one column.
+Raft: one plate under the whole house. Soft soil that settles unevenly.
+Piles: long columns down to firm ground. Swamp, river banks, high buildings.
+Ask for places students know: "Rocky ground near Abeokuta? The creeks of Bayelsa?" The choice belongs to an engineer who has had the soil tested. We draw what the engineer has decided.
+
+Step 3: How large is a pad? The soil may carry only a certain load on each square metre. Area = load ÷ allowed pressure.
+Column load 90 kN, soil 100 kN per m²: 90 ÷ 100 = 0.9 m². Side = √0.9 = 0.95 m; we take 1.0 m × 1.0 m.
+Weak soil, 50 kN per m²: 1.8 m², side 1.34 m, we take 1.35 m.
+End of the first period.
+
+Step 4: Strip foundation and floor. Draw Figure 2 at 1:20. Wall of blocks, 150 mm thick. Begin at the ground line.
+1. Trench 750 mm deep. Concrete strip 450 mm wide, three times the wall, and 150 mm thick, on the bottom. It spreads 150 mm on each side of the wall.
+2. Block wall on its middle.
+3. The top soil inside, 150 mm with roots, is taken away.
+4. Rammed laterite filling, 150 mm, back to the ground line; then hardcore 150 mm; a thin bed of sand 25 mm; the damp-proof membrane; concrete slab 100 mm; screed 25 mm.
+Above the ground: 150 + 25 + 100 + 25 = 300 mm. This is the height of the floor.
+5. Damp-proof course in the wall at the height of the membrane, at least 150 mm above the ground. It must join the membrane.
+
+Step 5: Why each layer? Filling: gives level and firm support. Hardcore: broken stones, water does not climb through large gaps. Sand: so that no stone cuts the membrane. Membrane: keeps damp out. Slab: carries. Screed: makes it smooth for tiles.
+Common mistakes: wall beside the middle of the strip; the damp-proof course below the ground, where rain wets the wall above it.
+A trench is dangerous: nobody climbs into a deep trench without supports.
+
+Board summary:
+Foundation: spreads the load of the house on the soil
+Strip under walls, pad under columns, raft under the whole house, piles to deep firm ground (Figure 1)
+Area = load ÷ allowed pressure; 90 ÷ 100 = 0.9 m²; side 1.0 m
+Strip for a 150 mm wall: 450 mm wide, 150 mm thick (Figure 2)
+Floor from below: filling, hardcore 150, sand 25, membrane, slab 100, screed 25
+150 + 25 + 100 + 25 = 300 mm above the ground
+Damp-proof course: at least 150 mm above the ground, joined to the membrane
+Scales: house 1:50 or 1:100, detail 1:20 or 1:10
+[evaluation]
+1. What is the job of a foundation?
+2. Which foundation would you expect under a house in a swamp?
+3. A column carries 160 kN, the soil may take 80 kN per m². How large is the side of a square pad? Round up to the next 50 mm.
+4. Name the layers of the floor from the hardcore upwards.
+5. What does the damp-proof course do, and how high must it lie?
+6. The strip is 450 mm wide. How long is this on a drawing at 1:20?
+Answers:
+1. It spreads the load so that the soil can carry it.
+2. Piles, or a raft if the engineer allows it.
+3. 2 m²; √2 = 1.414 m, so 1.45 m.
+4. Hardcore, sand, membrane, concrete slab, screed.
+5. It stops damp that climbs in the wall; at least 150 mm above the ground.
+6. 22.5 mm.
+[conclusion] Set the brick in the sand once more, now on a flat piece of wood that is three times as wide. It hardly sinks. Students name the wood ("strip"), the sand ("soil") and the brick ("wall"). Wash hands after working with sand.
+[assignment]
+1. Draw the section of Figure 2 for a wall of 225 mm: strip 675 mm wide and 225 mm thick, trench 900 mm deep.
+2. A pad must carry 120 kN on soil of 150 kN per m². Find its side.
+3. Look at the outside of your house or school. Measure how high the floor lies above the ground at two places and say why they differ.
+Answers:
+2. 0.8 m²; √0.8 = 0.894 m, so 0.90 m.
+
+@@ 3 2 | new | Introduction to Building Drawing
+topic: Building Drawing
+subtopic: A wall of blocks with door and window: elevation, plan and number of blocks
+[objectives]
+1. draw a block wall in stretcher bond.
+2. show door and window with their signs in the plan.
+3. calculate the length of a lintel.
+4. estimate the number of blocks for a wall.
+[materials] Drawing instruments, A4 paper, match boxes or small wooden blocks, a tape.
+[previous_knowledge] Students can draw a strip foundation with wall and floor and know the scales of building drawings.
+[introduction] Build two small walls from match boxes: in one all joints stand above each other, in the other they are moved by half a box. Push both with a finger from the side. "One wall falls apart in columns, the other holds together. No glue was used in either. What made the difference?" Bricklayers call it bond. Then let students look at the wall of the classroom.
+[presentation]
+Step 1: Blocks and bond. A common hollow block is 450 mm long and 225 mm high with its joint, 150 or 225 mm thick. In stretcher bond every course is moved by half a block, 225 mm. At the ends and beside openings half blocks fill the gaps.
+Good planning: lengths and heights are multiples of 225 mm. Then nobody has to cut blocks.
+
+Step 2: The wall. Length 3600 mm = 8 blocks. Height 2700 mm = 12 courses. Door opening 900 × 2025 mm: 2 blocks and 9 courses. Window opening 1350 × 1125 mm: 3 blocks and 5 courses, sill at 900 mm (4 courses), so its head lies at 900 + 1125 = 2025 mm. Heads of door and window on ONE line: that looks calm and saves work.
+
+Step 3: Elevation and plan. Draw Figure 1 at 1:50 (3600 mm become 72 mm).
+1. Outline, then the courses as thin level lines.
+2. Openings: door 450 mm from the left end; window 450 mm from the right end.
+3. Upright joints, moved by half a block in every second course.
+4. Lintels over the openings.
+End of the first period.
+Draw Figure 2, the plan. The cutting plane lies about 1.2 m above the floor, so it goes through the window. What is cut is thick and hatched. Door: opening, thin line for the leaf at 90°, quarter circle for its way. Window: two thin lines for the sill, one line for the glass.
+Questions: "Does the door open to the inside or to the outside? Where is the hinge?"
+
+Step 4: The lintel. It carries the blocks over the opening and needs a bed of 225 mm at each side.
+Door: 900 + 2 × 225 = 1350 mm. Window: 1350 + 450 = 1800 mm. Height one course, 225 mm.
+From door to window there are only 3600 - 450 - 900 - 1350 - 450 = 450 mm. Both beds together need 450 mm: the two lintels touch. So one lintel over both openings is better: 225 + 900 + 450 + 1350 + 225 = 3150 mm.
+
+Step 5: How many blocks? Wall 3.6 × 2.7 = 9.72 m². Door 0.9 × 2.025 = 1.82 m². Window 1.35 × 1.125 = 1.52 m². Lintel 3.15 × 0.225 = 0.71 m². Rest 5.67 m².
+One block with joint covers 0.45 × 0.225 = 0.101 m². 5.67 ÷ 0.10125 = 56 blocks. For breakage add about 5 %: 59 blocks.
+Check by counting: 8 × 12 = 96; minus 2 × 9, minus 3 × 5, minus 7 for the lintel = 56. It agrees.
+Common mistake: forgetting to take off the openings, or taking them off twice.
+
+Board summary:
+Block with joint 450 × 225 mm; stretcher bond: moved by half a block
+Plan in steps of 225 mm
+Wall 3600 × 2700 = 8 blocks × 12 courses (Figure 1)
+Plan (Figure 2): cut at about 1.2 m; cut walls thick; door with leaf and quarter circle; window with thin lines
+Lintel = opening + bed at both sides: 900 + 450 = 1350 mm
+Blocks = (wall - openings - lintel) ÷ 0.101 m²
+96 - 18 - 15 - 7 = 56; with 5 % more: 59
+Heads of door and window on one line
+[evaluation]
+1. Why are the joints moved from course to course?
+2. How many blocks lie in one course of a wall of 5.4 m?
+3. What does the quarter circle beside a door mean in the plan?
+4. A window opening is 1800 mm wide. How long is the lintel with beds of 225 mm?
+5. A wall is 4.5 m long and 2.7 m high without openings. How many blocks does it need, without breakage?
+6. At which height is a plan usually cut, and why there?
+Answers:
+1. The load is spread, and the wall holds together.
+2. 12.
+3. The way of the leaf when the door is opened.
+4. 2250 mm.
+5. 10 × 12 = 120 blocks.
+6. At about 1.2 m, so that doors and windows are cut.
+[conclusion] Students count courses in the classroom wall from floor to window sill and from sill to lintel, and calculate the heights with 225 mm. Two check with the tape. If blocks are hidden by plaster, they count on an outside wall.
+[assignment]
+1. Draw a wall 4050 mm long and 2700 mm high with a door 900 × 2025 mm in the middle, at 1:50, in bond.
+2. Calculate the number of blocks of this wall. The lintel has beds of 225 mm.
+3. Draw the plan signs for a door that opens to the left, one that opens to the right, and a window.
+Answers:
+2. 9 × 12 = 108; minus 2 × 9 = 18; minus 3 for the lintel: 87 blocks, with 5 % about 92.
+
+@@ 3 3 | new | Introduction to Building Drawing
+topic: Building Drawing
+subtopic: Shapes of roofs; a gable roof with a rise of 1.2 m in section
+[objectives]
+1. tell four shapes of roofs apart and draw them.
+2. calculate pitch, rafter and overhang of a gable roof.
+3. draw the section of the roof with the names of the timbers.
+4. calculate the number of roofing sheets.
+[materials] Drawing instruments, A4 paper, stiff card, scissors, two rulers, a cup of water, a small cloth.
+[previous_knowledge] Students can draw a wall with openings in elevation and know sine, cosine and tangent.
+[introduction] Fold a sheet of card and stand it like a tent over two books. Pour a few drops on it: they run off. Now lay the card flat: the drops stay. "So why does anybody build a flat roof?" Collect ideas: cheaper to walk on, looks modern, less wind. "And what must the drawing say so that the carpenter cuts the right length?"
+[presentation]
+Step 1: Four shapes. Draw Figure 1.
+Flat roof: a fall of a few degrees, never completely level.
+Lean-to: one slope; kitchens, bus shelters.
+Gable: two slopes, triangular walls at the ends.
+Hipped: slopes on all four sides; no gable walls, strong in the wind.
+Walk to the window or remember the street: which shapes can students see?
+
+Step 2: Pitch. Span 4.8 m from wall to wall, rise 1.2 m. Half the span is 2.4 m.
+tan of the pitch = 1.2 ÷ 2.4 = 0.5; pitch 26.6°. We may also say "1 in 2".
+Rafter from wall to ridge: √(2.4² + 1.2²) = √7.2 = 2.68 m.
+The roof reaches 600 mm over the wall, measured level: 3.0 m level, 1.5 m of fall. Whole rafter √(3.0² + 1.5²) = 3.35 m.
+Short way: every metre level needs 1.118 m of rafter. 3.0 × 1.118 = 3.35.
+End of the first period.
+
+Step 3: The section. Draw Figure 2 at 1:50.
+1. Both walls, 4.8 m apart (96 mm), and the middle line.
+2. Wall plates on the walls. They spread the load and hold the rafters.
+3. Ridge 1.2 m above the plates (24 mm).
+4. Rafters with overhang. Tie beam from plate to plate: it stops the rafters from pushing the walls apart.
+5. Struts and king post in the middle.
+6. Purlins across the rafters, sheets on the purlins, fascia board at the lower end, ceiling under the tie beam.
+Ask: "What happens without the tie beam?" Show it with two rulers that slide apart under a hand.
+
+Step 4: How many sheets? The building is 7.2 m long, 0.3 m overhang at each gable: 7.8 m. A sheet covers 0.65 m in width: 7.8 ÷ 0.65 = 12 sheets on each side, 24 in all. Length of each sheet: 3.35 m and 50 mm over the fascia: 3.40 m.
+If the shop has only sheets of 3.0 m, two must lap by about 150 mm, the upper one OVER the lower one.
+Common mistake: taking the level length, 3.0 m, instead of the slope.
+
+Step 5: Rain and wind. A steeper roof sheds rain faster but needs more material. A very flat pitch with sheets lets storm rain creep in at the laps. In places with strong storms the roof is tied down: plate to wall with iron straps, rafter to plate with metal. Ask students for roofs that they saw blown off. "Did the sheets go, or the whole roof?" The drawing must show the straps.
+
+Board summary:
+Shapes: flat, lean-to, gable, hipped (Figure 1)
+Pitch: tan = rise ÷ half the span = 1.2 ÷ 2.4 = 0.5; 26.6°
+Rafter: √(2.4² + 1.2²) = 2.68 m; with overhang 3.35 m
+Timbers (Figure 2): wall plate, tie beam, rafter, king post, strut, ridge, purlin, fascia
+Tie beam: stops the walls from being pushed apart
+Sheets: length of the roof ÷ width covered: 7.8 ÷ 0.65 = 12 on each side
+Upper sheet lies over the lower one
+Straps hold the roof in a storm
+[evaluation]
+1. What is the difference between a gable roof and a hipped roof?
+2. Span 6 m, rise 1.5 m. Calculate the pitch.
+3. How long is the rafter from wall to ridge in question 2?
+4. What does the tie beam do?
+5. A roof is 9.1 m long, a sheet covers 0.65 m. How many sheets are needed on one side?
+6. Which sheet lies on top at a lap, and why?
+Answers:
+1. The gable roof has two slopes and triangular end walls; the hipped roof slopes on all four sides.
+2. tan = 1.5 ÷ 3 = 0.5, so 26.6°.
+3. √(9 + 2.25) = 3.35 m.
+4. It stops the rafters from pushing the walls apart.
+5. 14.
+6. The upper one, so that the rain runs over the lap and not into it.
+[conclusion] Two students make a roof with their arms, hands together as ridge. The teacher presses lightly from above: the elbows go apart. A third student holds the cloth tightly between the elbows. "What is the cloth called?" (Tie beam.)
+[assignment]
+1. Draw the section of a lean-to roof: level width 3 m, higher wall 2.7 m, lower wall 2.1 m. Calculate pitch and rafter without overhang.
+2. Make a card model of a hipped roof over a rectangle of 12 × 8 cm.
+3. Draw the roof of a house in your street in elevation and write its shape and the material.
+Answers:
+1. Fall 0.6 m; tan = 0.6 ÷ 3 = 0.2, pitch 11.3°; rafter √(9 + 0.36) = 3.06 m.
+
+@@ 3 4 | new | Introduction to Building Drawing
+topic: Building Drawing
+subtopic: Plan and elevation of a small chemist's shop with a store
+[objectives]
+1. add up walls and rooms to the outside sizes.
+2. draw a floor plan with doors, windows and dimensions.
+3. draw the front elevation from the plan.
+4. calculate floor areas and compare them with the use of the rooms.
+[materials] Drawing instruments, A4 paper, tape, chalk for a plan on the floor.
+[previous_knowledge] Students can draw foundations, walls with door and window signs, and roofs.
+[introduction] Draw with chalk a rectangle of 3 × 3 steps on the floor. "This is a shop. Ask three customers in, put a table as counter, and now the shopkeeper wants to pass." It is tight. "Before anybody buys a block, the plan must tell whether people fit in." Let the class say what a small chemist's shop needs: counter, shelves, a cool store with a lock, light, space to wait.
+[presentation]
+Step 1: Add up. Shop inside 3450 mm wide, store 2400 mm wide, both 3600 mm deep. Outer walls 225 mm, inner wall 150 mm.
+Length outside: 225 + 3450 + 150 + 2400 + 225 = 6450 mm.
+Depth outside: 225 + 3600 + 225 = 4050 mm.
+At 1:50: 129 × 81 mm. On A4 there is room for the plan with dimensions and for the elevation above it.
+
+Step 2: Doors and windows.
+Entrance 1200 mm wide, two leaves, in the front wall of the shop, 450 mm from the inner face of the left wall.
+Shop window 1200 mm wide, in the same wall, 450 mm to the right of the entrance.
+Door to the store 900 mm in the inner wall, 300 mm from the back wall, opening into the store.
+Window of the store 900 mm in the right wall, in the middle; high sill and strong bars, because medicines lie there. A window of the shop 1200 mm in the back wall.
+Check: 450 + 1200 + 450 + 1200 = 3300 mm, smaller than 3450 mm. It fits.
+
+Step 3: The plan. Draw Figure 1.
+1. Thin outer rectangle, then wall thickness, then inner wall.
+2. Openings. 3. Signs for doors and windows.
+4. Thick lines and hatching for the cut walls.
+5. Counter as a thin rectangle, 600 mm deep.
+6. Names of rooms, areas, dimensions in chains: nearest the wall the openings, farther out the total size. North sign.
+End of the first period.
+
+Step 4: Areas. Shop 3.45 × 3.60 = 12.42 m². Store 2.40 × 3.60 = 8.64 m². Outside 6.45 × 4.05 = 26.12 m². So 26.12 - 21.06 = 5.06 m² stand under walls, about a fifth. Students are always surprised.
+Is the shop large enough? Behind the counter 900 mm to work, counter 600 mm: 1.5 m of the depth. For customers 2.1 m remain. Good.
+
+Step 5: Front elevation. Draw Figure 2. Lay the plan under the sheet with the front towards you and carry the edges over.
+Ground line; floor 300 mm higher with two steps; wall 2700 mm; door 2100 mm high; shop window with sill at 900 mm and the same head as the door.
+Lean-to roof that falls to the back: from the front we see only a level fascia, 300 mm outside each wall.
+Seen from the front, the left end of the plan is on the left. Common mistake: the elevation is drawn as in a mirror.
+No inside walls are shown in an elevation, and no hidden lines.
+
+Board summary:
+Outside size = walls + rooms: 225 + 3450 + 150 + 2400 + 225 = 6450 mm; 3600 + 450 = 4050 mm
+Scale 1:50: 129 × 81 mm
+Order: walls, openings, signs, thick lines, names, dimensions, north sign (Figure 1)
+Dimension chains: openings near the wall, total size outside
+Shop 12.42 m², store 8.64 m²; walls take about a fifth
+Elevation (Figure 2): edges come from the plan, heights from the list
+Floor 300 mm above the ground; heads of door and window at 2100 mm
+Elevation: no inner walls, no hidden lines
+[evaluation]
+1. Two rooms of 3000 mm and 3900 mm lie side by side, outer walls 225 mm, inner wall 150 mm. How long is the house outside?
+2. How long is this house on paper at 1:50?
+3. Why has the store a high window with bars?
+4. A room is 4.2 × 3.0 m inside. What is its area?
+5. Which sizes stand in the outermost dimension line?
+6. Name two things that are never shown in an elevation.
+Answers:
+1. 7500 mm.
+2. 150 mm.
+3. Medicines must be safe from thieves, and the wall is needed for shelves.
+4. 12.6 m².
+5. The total sizes.
+6. Inner walls and hidden lines.
+[conclusion] Draw the shop at full size with chalk in the school yard, 6.45 × 4.05 m. Customers, shopkeeper and counter take their places. The class decides which wall it would move, and by how much.
+[assignment]
+1. Finish plan and front elevation at 1:50 with title block and scale.
+2. Draw the elevation of the right side. Which window is seen?
+3. Change the plan so that a customer in a wheelchair can enter. Say what you changed.
+Answers:
+2. The window of the store; the roof line falls to the back.
+3. For example a ramp instead of the steps, 1 m long for every 80 mm of height or longer, a door leaf of at least 900 mm, and a lower part of the counter.

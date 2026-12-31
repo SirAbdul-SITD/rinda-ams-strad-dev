@@ -1,0 +1,197 @@
+=== N 3 1 | 16 | Watannin Shekara | The twelve months of the year | 30
+O: say the twelve months in order
+tell which month it is now and which one comes next
+find the month of their birthday
+M: Twelve cards with the names of the months, a calendar if there is one, Figure 1.
+P: Pupils know the seven days and the words yau and gobe.
+I: Show a calendar and turn page after page. "Another page! And one more! How many times can I turn before the year is old?" Pupils count with you: ɗaya, biyu ... goma sha biyu. "Twelve pages, twelve months, one year."
+S: Four little groups. A month is a wata, many months are watanni. Wata is also the moon in the sky! Say the names in groups of three, with a clap, a stamp, a swing and a turn:
+Janairu, Fabrairu, Maris
+Afrilu, Mayu, Yuni
+Yuli, Agusta, Satumba
+Oktoba, Nuwamba, Disamba
+Pupils hear that the names are cousins of the English ones.
+S: The ring of the year. Draw Figure 1 on the board. Begin at Janairu and go round with the finger. "What comes after Disamba?" Janairu again: a new year begins. Say it in Hausa: "Shekara ɗaya, watanni goma sha biyu." (One year, twelve months.)
+S: Living calendar. Twelve pupils get the cards and stand mixed. The class puts them in order. Each one says the name aloud and steps forward. Then take one card away: "Which month is hiding?" The class calls its name.
+S: Which month now? Ask, "Wane wata ne yanzu?" (Which month is it now?) Pupils look at the calendar and answer: "Yanzu watan Mayu ne." Take the real month. Then ask for the last month and the next one.
+S: Birthdays and seasons. Call the months. Pupils born in that month stand up and are clapped for. A child who does not know the month chooses one for the class to clap in. Then ask, "In which months does it rain here? When is it dry or dusty?" The rains begin earlier in the south of Nigeria than in the north, so answers can differ.
+B: Janairu, Fabrairu, Maris
+Afrilu, Mayu, Yuni
+Yuli, Agusta, Satumba
+Oktoba, Nuwamba, Disamba
+Yanzu watan ... ne.
+(Pupils copy the names of the months.)
+E: How many months has a year? Say it in Hausa.|Goma sha biyu
+Which month comes after Maris?|Afrilu
+Which month is the last one?|Disamba
+Wane wata ne yanzu?|Yanzu watan ... ne. (the real month)
+Name the three months after Yuni.|Yuli, Agusta, Satumba
+C: Pupils walk out in a ring through the door. Each one says the next month. After Disamba the ring begins again with Janairu.
+T: Ask at home in which month you were born. Say it in Hausa.
+Say the twelve months to somebody without looking.
+Put in order: Yuni, Afrilu, Mayu.|Afrilu, Mayu, Yuni
+=== A p2-hausa-3-09 3 2 | 9
+W previous_knowledge
+Pupils know lemo and ayaba, the tens up to ɗari and "Don Allah".
+=== N 3 3 | 6 | Sassauƙan Zane: Gidanmu | A simple drawing: our house, and a talk about it | 30
+O: draw a house step by step from simple shapes
+name five parts of the picture in Hausa
+say three sentences about their drawing
+M: Paper and pencils or slates and chalk, crayons if there are any, Figure 1.
+P: Pupils know murabba'i and da'ira and can say "Ga ..." and "Ina son ..."
+I: Draw one square on the board and stop. "I have drawn something great! Can you see it? It is only one murabba'i now. But wait what it will become." Pupils guess what you will add.
+S: What is zane? Zane is drawing. Say, "Ina zane." (I am drawing.) Pupils move a finger in the air and say it. Everybody can draw. A picture tells something, even if the lines are not straight.
+S: Step by step. Draw Figure 1 on the board, one part after the other. Pupils draw with you and say the word:
+1 bango (wall): a square
+2 rufi (roof): a triangle on top
+3 ƙofa (door) and taga (window)
+4 bishiya (tree) and rana (sun)
+Wait after each part until most pupils are ready. Houses look different in the city, in the village and in other parts of Nigeria. A round room with a pointed roof is right, too.
+S: Make it yours. Pupils add what belongs to their own home: a hen, a well, a mother, a car, a flower. Go round, ask, "Mene ne wannan?" and give the Hausa word if it is missing.
+S: Talk about it. Show your own drawing and say:
+Na zana gida. (I have drawn a house.)
+Ga ƙofa. Ga taga. (Here is a door. Here is a window.)
+Akwai bishiya a waje. (There is a tree outside.)
+Pupils say three sentences about their picture to a partner. The partner listens and asks one question: "Ina taga?" or "Wane ne wannan?"
+S: The gallery. Lay all drawings on the desks. The class walks round with hands on the back, looks and says, "Ya yi kyau!" (It is beautiful!) Three pupils present their picture to all.
+B: Ina zane. (I am drawing.)
+Na zana gida.
+bango, rufi
+ƙofa, taga
+bishiya, rana
+Akwai bishiya a waje.
+(Pupils write "Na zana gida." under their drawing.)
+E: What is "zane"?|Drawing
+Which shape makes the roof in our drawing?|A triangle
+Point to taga in your picture.|The pupil points to the window.
+Say in Hausa, "I have drawn a house."|Na zana gida.
+What can you say when you like a friend's drawing?|Ya yi kyau!
+C: Pupils hold their drawings before their faces and say in one voice, "Na zana gida!" Then they lower them: "Sai anjima!"
+T: Show your drawing at home and say three sentences about it.
+Draw one room of your home and name two things in it in Hausa.
+Fill in: ƙo__ (door), ta__ (window).|ƙofa, taga
+=== K p2-hausa-3-02 3 4 | 3
+=== N 3 5 | 5 | Auna Fahimta: Keken Ɗinki na Baba | Reading and understanding: Father's sewing machine | 30
+O: read a story of eight short sentences
+answer four questions about it
+tell how a machine changes the work of a hand
+M: Figure 1 on the board, a needle and a thread, a piece of cloth, scissors for the teacher only.
+P: Pupils read short sentences and know "Tana ɗinki", "yau" and "riga".
+I: Hold up a needle and sew three very slow stitches. "One ... two ... three. How long do I need for a whole shirt?" Let pupils guess. "Audu's father had the same trouble. Read what happened."
+S: Look first. Draw Figure 1 on the board. "What does the man do in the first picture? What stands before him in the second?" Teach three words: maɗinki (tailor), keken ɗinki (sewing machine), sauri (speed).
+S: Listen. Read the story aloud. It was made for this class.
+Baban Audu maɗinki ne.
+Yana ɗinki da hannu.
+Aikin yana da wuya.
+Yau Baba ya sayi keken ɗinki.
+Yanzu aikin yana da sauri.
+Baba ya ɗinka wa Audu riga.
+Audu ya ce, "Na gode, Baba!"
+Audu yana murna.
+S: What does it mean? Read each sentence again and act it: Audu's father is a tailor. He sews by hand. The work is hard. Today Father has bought a sewing machine. Now the work is quick. Father sews a shirt for Audu. Audu says, "Thank you, Father!" Audu is happy.
+S: Read. The class reads after you, then in rows, then in pairs. Each pair chooses the sentence that it reads best and reads it aloud. The others follow with a finger under the words and help kindly at a hard word.
+S: Think and answer. Ask in Hausa and in English:
+Wane ne maɗinki? (Who is a tailor?) Baban Audu.
+Me Baba ya saya? (What did Father buy?) Keken ɗinki.
+"What was the work like before, and what is it like now?" A machine helps the hand, but a person must still know the craft. Ask for other machines that help: a grinding machine, a phone, a bicycle.
+B: Baban Audu maɗinki ne.
+Yana ɗinki da hannu.
+Yau Baba ya sayi keken ɗinki.
+Yanzu aikin yana da sauri.
+Audu yana murna.
+(Pupils copy two of the sentences.)
+E: Wane ne maɗinki?|Baban Audu
+How does Father sew at the beginning of the story?|By hand (da hannu)
+Me Baba ya saya?|Keken ɗinki (a sewing machine)
+What does Father make for Audu?|A shirt (riga)
+Why is Audu happy?|He has got a new shirt.
+C: One half of the class sews by hand, slowly: "da hannu ... da hannu ..." The other half treads the machine: "da sauri, da sauri!" Then all stop and bow.
+T: Read two sentences from your book to somebody at home.
+Ask a grown-up: which machine makes your work easier?
+Fill in: Baban Audu ... ne.|maɗinki
+=== A p2-hausa-3-07 3 6 | 8
+W previous_knowledge
+Pupils know akuya and kura. They have listened to tales.
+=== N 3 7 | 17 | Na'urorin Zamani Na Koyon Karatu | Modern devices that help us to learn | 30
+C1: Pupils need no device of their own for this lesson. Praise no child for what the family owns, and shame no child for what it does not own.
+O: name four modern devices in Hausa
+say what each one helps us to learn
+tell three rules for using a device safely
+M: Figure 1 on the board, an old phone, a radio or empty cartons with a drawn screen, a piece of chalk.
+P: Pupils know littafi, allo and hoto and the word waya from home.
+I: Hold a carton with a drawn screen before your face and speak like the news on the radio: "Sannunku da warhaka, yara!" (Greetings to you at this time, children!) Lower it: "Who has heard a voice from a box? What did it teach you?"
+S: Four devices. A na'ura is a device or machine. Zamani means our modern time. Draw Figure 1 on the board and say:
+rediyo (radio)
+talabijin (television)
+kwamfuta (computer)
+waya (phone)
+Pupils show each with their hands: a hand at the ear, a square in the air, typing fingers, a hand like a phone.
+S: What do they help with? Read and act:
+Muna jin labari a rediyo. (We hear stories or news on the radio.)
+Muna kallon hotuna a talabijin. (We look at pictures on television.)
+Muna rubutu a kwamfuta. (We write on the computer.)
+Muna koyon karatu a waya. (We learn to read on the phone.)
+S: A lesson from a box. One pupil sits in a carton "television" or stands behind a frame and teaches the class one thing: to count to goma, a letter or a song. The others look and learn. Change three times and thank each little teacher. A book teaches us, too, and it needs no electricity.
+S: Use it well. Say a rule. Pupils repeat it and show it:
+Ask a grown-up first.
+Keep it away from water, and keep your hands dry.
+Do not sit too close, and rest the eyes.
+If you see something that frightens you, stop and tell a grown-up.
+S: True or not true? Pupils stand up if it is right: "A radio has pictures." (no) "We can write on a computer." (yes) "A phone may swim in the bucket." (no) "Books are old, so we need no books." (no)
+B: Na'urorin zamani:
+rediyo, talabijin
+kwamfuta, waya
+Muna jin labari a rediyo.
+Muna rubutu a kwamfuta.
+(Pupils copy the four names and draw one device.)
+E: Name three modern devices in Hausa.|Any three: rediyo, talabijin, kwamfuta, waya
+Which one has a voice but no pictures?|Rediyo
+What does "Muna rubutu a kwamfuta" mean?|We write on the computer.
+Whom do you ask before you use a phone?|A grown-up
+You see something that frightens you. What do you do?|I stop and tell a grown-up.
+C: Switch the class off like a television. Everybody freezes. Touch one shoulder after the other: each pupil wakes up, says the name of one device and goes out.
+T: Ask at home which device your grandparents had when they were children.
+Listen to a radio or to a grown-up for five minutes. Tell one new thing that you heard.
+Fill in: Muna jin labari a ...|rediyo
+=== A p2-hausa-3-06 3 8 | 4
+W previous_knowledge
+Pupils can say what somebody is doing with yana and tana and know "Ina so in sha ruwa" and the days of the week.
+=== N 3 9 | 20 | Mahawara: Kaza ko Akuya? | A first debate: hen or goat? | 30
+O: choose a side and say it in Hausa
+give one reason with "saboda"
+listen to the other side and answer without anger
+M: A picture of a hen and one of a goat, a talking stick, stones for the votes, Figure 1.
+P: Pupils know kaza and akuya, "Ina son ..." and "Ba na son ...".
+I: Hold up the hen in one hand and the goat in the other and let them quarrel: "I am better!" "No, I am better!" "I give eggs!" "And I am strong!" "Stop, stop! Who is right? Today you may decide."
+S: What is a mahawara? In a mahawara two sides talk about one question. Each side tries to show that it is right, with good reasons and good manners. It is not a fight. Our question is: "Wacce ta fi amfani a gida, kaza ko akuya?" (Which is more useful at home, a hen or a goat?)
+S: Words that we need. Say with a movement:
+Kaza ta fi amfani. (The hen is more useful.)
+Akuya ta fi amfani. (The goat is more useful.)
+saboda (because)
+Na yarda. (I agree.) Nod.
+Ban yarda ba. (I do not agree.) Shake your head, but smile.
+S: Find reasons. Draw Figure 1 on the board. Pupils on the left look for reasons for the hen, pupils on the right for the goat. Help them to say:
+Kaza ta fi amfani, saboda tana ba mu ƙwai. (because she gives us eggs)
+Akuya ta fi amfani, saboda tana ba mu nama da madara. (because she gives us meat and milk)
+More reasons may come in any language.
+S: The debate. Two speakers from each side come to the front. Whoever has the talking stick speaks. The others wait. Each speaker begins with "Ina wuni, malama. Ina wuni, abokaina." (Good day, teacher. Good day, my friends.) After each speech the class claps twice, for friends and for the other side alike.
+S: Vote. Every pupil puts a stone beside the hen or beside the goat. Count aloud in Hausa. Say who has more votes and thank both sides. "You may also change your mind when you hear a good reason. That is clever, not weak."
+B: Mahawara: kaza ko akuya?
+Kaza ta fi amfani, saboda tana ba mu ƙwai.
+Akuya ta fi amfani, saboda tana ba mu nama da madara.
+Na yarda. Ban yarda ba.
+(Pupils copy the sentence of their side.)
+E: What is a mahawara?|A talk in which two sides give reasons for a question
+Which word means "because"?|Saboda
+Say in Hausa, "I agree."|Na yarda.
+Give one reason for the hen.|Tana ba mu ƙwai. (She gives us eggs.)
+What do you do while the other side speaks?|I listen and wait for the stick.
+C: The two sides stand in two rows, give each other the hand or wave, and say, "Na gode!"
+T: Ask two people at home: kaza ko akuya? Listen to their reasons.
+Draw the animal of your side and write its name.
+Fill in: Kaza ta fi amfani, ... tana ba mu ƙwai.|saboda
+=== A p2-hausa-3-10 3 10 | 10,4,19
+R presentation
+Nawa ne? One row says a proverb, and one gives a riddle.
+=>
+Nawa ne? One row says six months of the year, and one says what it did yesterday with "Na ..."
