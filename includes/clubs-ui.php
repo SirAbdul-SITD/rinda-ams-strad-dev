@@ -748,10 +748,11 @@ function clubs_print(PDO $pdo, array $viewer, array $c): void
     $school = (string) ($GLOBALS['SCH']['name'] ?? $GLOBALS['school_name'] ?? '');
     $rows = clubs_students($pdo, (int) $c['id'], 'member');
     header('Cache-Control: no-store');
+    require_once __DIR__ . '/paper-script.php';
     echo '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>' . sp_h($c['name']) . ' · members</title><style>'
         . 'body{margin:0;font:14px/1.4 -apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#111827;background:#eef0f3}.bar{padding:12px 16px;background:#fff;border-bottom:1px solid #d1d5db}.bar button{font:inherit;padding:10px 18px;border:0;border-radius:8px;background:#2456d3;color:#fff;cursor:pointer}'
         . '.sheet{max-width:800px;margin:16px auto;padding:24px;background:#fff;box-sizing:border-box;overflow-x:auto}h1{margin:0;font-size:20px}h2{margin:0 0 2px;font-size:13px;color:#4b5563}p{margin:4px 0 16px;color:#4b5563}table{width:100%;border-collapse:collapse}th,td{border:1px solid #9ca3af;padding:6px 8px;text-align:left}'
-        . 'th{background:#f3f4f6;font-size:12px}.box{width:34px}tr{break-inside:avoid}@media print{body{background:#fff}.bar{display:none}.sheet{margin:0;padding:0;max-width:none}@page{size:A4;margin:12mm}}</style></head><body>'
+        . 'th{background:#f3f4f6;font-size:12px}.box{width:34px}tr{break-inside:avoid}@media print{body{background:#fff}.bar{display:none}.sheet{margin:0;padding:0;max-width:none}@page{size:A4;margin:12mm}}</style>' . paper_script() . '</head><body>'
         . '<div class="bar"><button type="button" onclick="print()">Print</button></div><div class="sheet"><h2>' . sp_h($school) . '</h2><h1>' . sp_h($c['name']) . '</h1><p>'
         . sp_h(implode(' · ', array_filter([life_n(count($rows), 'member'), $c['teacher'] ? 'Teacher in charge: ' . $c['teacher'] : '', $c['meets'], $c['place'], date('j F Y')]))) . '</p><table><thead><tr><th>No.</th><th>Name</th><th>Class</th><th>Admission number</th><th>Role</th>'
         . str_repeat('<th class="box"></th>', 4) . '</tr></thead><tbody>';

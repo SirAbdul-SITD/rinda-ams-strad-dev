@@ -550,6 +550,7 @@ function areg_print(array $viewer, array $r, array $period, int $classId): void
   @page{size:A4 landscape;margin:10mm}
   @media print{body{background:#fff}.bar{display:none}.page{margin:0;overflow:visible}.sheet{width:auto;margin:0;padding:0}}
 </style>
+<?php require_once __DIR__ . '/paper-script.php'; echo paper_script(); ?>
 </head>
 <body>
 <div class="bar"><button type="button" onclick="print()">Print</button><a href="<?= sp_h($viewer['self'] . '?' . http_build_query(['class_id' => $classId, 'period' => $period['key']])) ?>">Back</a><span>Paper: A4, on its side (landscape).</span></div>

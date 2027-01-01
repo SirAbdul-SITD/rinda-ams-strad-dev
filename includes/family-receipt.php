@@ -106,6 +106,7 @@ if (!function_exists('family_receipt_render')) {
       @page { margin:16mm; }
     }
   </style>
+<?php require_once __DIR__ . '/paper-script.php'; echo paper_script(); ?>
 </head>
 <body>
   <nav class="bar">
